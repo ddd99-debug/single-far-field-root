@@ -18,10 +18,17 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
-      - name: Validate policy
+      - name: Compile validator
+        run: python3 -m py_compile scripts/validate_pr_policy.py
+      - name: Run policy regression suite
+        run: python3 -m unittest -v tests/test_validate_pr_policy.py
+      - name: Validate live PR policy
         env:
+          PR_AUTHOR_LOGIN: ${{ github.event.pull_request.user.login }}
+          REPOSITORY_OWNER_LOGIN: ${{ github.repository_owner }}
+          BASE_REPOSITORY: ${{ github.event.pull_request.base.repo.full_name }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
           PR_BODY: ${{ github.event.pull_request.body }}
-          HEAD_REF: ${{ github.head_ref }}
         run: >-
           python3 scripts/validate_pr_policy.py
           --base "${{ github.event.pull_request.base.sha }}"

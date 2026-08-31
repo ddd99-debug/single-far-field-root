@@ -2,22 +2,16 @@
 
 ## Roles and devices
 
-- **Device A / GitHub owner (`ddd99-debug`)** is the only Rethlas device, the root adjudicator, and the final merger. Device A decides any canonical promotion and resolves the final merge.
-- **Device B** is the default worker for discovery, independent derivation, counterexample search, literature audit, hostile review, and non-local code. Device B must not treat a route-local result as a terminal or global result.
-- Authors and final auditors must be different people or independently operating roles. The final auditor reconstructs dependencies rather than accepting the author’s summary.
+- **Device A / GitHub owner (`ddd99-debug`)** is the only Rethlas device, root adjudicator, and final merger.
+- **Device B** is the B-first default for discovery, independent derivation, counterexample search, literature audit, hostile review, and non-local code.
+- Authors and final auditors must be separate; missing evidence is not a false claim, and a route-local result is not terminal or global.
 
-## Quota routing
+## Enforced branch policy
 
-Use a B-first quota policy: assign ordinary discovery, audit, derivation, and automation work to Device B before consuming Device A capacity. Reserve Device A for Rethlas and root adjudication that only it can perform.
+The PR validator receives the actual GitHub PR author, repository owner, base repository, and head repository from Actions. It derives the branch class from the actual head branch and requires the top-level PR metadata to match it. `BASE_COMMIT` is exactly the Git merge base of the declared base and head.
 
-## Branches and isolation
+Only an owner-authored (`ddd99-debug`) `root/*` PR on Device A with `ACCOUNT=ddd99-debug` and `CANONICAL_CONTROL_WRITE=ALLOWED` may change `control/**`. A `rethlas/*` PR is valid only for that owner on Device A with `RETHLAS_REQUIRED=TRUE`; no Device B branch name grants either privilege.
 
-Use one of these branch classes: `author/*`, `audit/*`, `blind/*`, `rethlas/*`, `root/*`, or `infra/*`.
+Ordinary collaboration uses GitHub issues, branches, PRs, CI, and review—not manual ZIP transfer. Binary/ZIP or large payloads are rejected on `author/*`, `audit/*`, `rethlas/*`, and `infra/*`. Immutable blind packets are limited to `blind-packets/` on `blind/*`; final immutable archives are limited to `archives/final/` on owner-authored Device A `root/*`. Every permitted payload needs a matching `.sha256` companion whose syntactically valid SHA-256 entry recomputes to the head bytes and names that exact relative path or filename, plus `MANIFEST.md` or `REPRODUCE.md` in the same directory. New Rethlas certificates follow the same exact checksum-binding rule through `CHECKSUMS.sha256`.
 
-Ordinary collaboration takes place through the same root repository. Strictly blind discovery must use a separate sanitized blind repository; branch isolation is not source isolation and must never be represented as such.
-
-Only the root adjudicator may write `control/**`. All other workers must record non-canonical outputs in their allowed task paths and leave promotion to root adjudication.
-
-## Transfers and review
-
-Use issues, branches, pull requests, CI, and review for normal collaboration. ZIP files are reserved for strictly blind packages or final immutable archives; they are not a manual transport mechanism for ordinary rounds. Every pull request names a distinct auditor and states the evidence and scope limits needed for that audit.
+Strict blind discovery uses a separate sanitized blind repository: branch isolation is not source isolation. ZIP is only for the explicitly permitted immutable cases above, never ordinary round-to-round transfer.

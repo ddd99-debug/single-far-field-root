@@ -1,211 +1,143 @@
 #!/usr/bin/env python3
-"""Validate collaboration policy for research pull requests.
+"""Fail-closed policy validation for research pull requests.
 
-The validator deliberately uses only the Python standard library so that it can
-run both in GitHub Actions and in an ordinary local checkout.
+BASE_COMMIT is the exact ``git merge-base <base> <head>`` SHA.  GitHub
+metadata is passed by the workflow rather than inferred from branch names.
 """
-
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
 from pathlib import PurePosixPath
-from typing import Iterable
 
-
-REQUIRED_PR_FIELDS = (
-    "TASK_ID",
-    "DEVICE",
-    "ACCOUNT",
-    "MODEL",
-    "REASONING_LEVEL",
-    "ROLE",
-    "BASE_COMMIT",
-    "BRANCH_CLASS",
-    "RETHLAS_REQUIRED",
-    "CANONICAL_CONTROL_WRITE",
-    "NEW_MATHEMATICS",
-)
-ALLOWED_BRANCH_PREFIXES = (
-    "author/",
-    "audit/",
-    "blind/",
-    "rethlas/",
-    "root/",
-    "infra/",
-)
-AUDIT_ALLOWED_PATHS = (
-    "audit/",
-    "evidence/audits/",
-)
-ALLOWED_ARCHIVE_PATHS = (
-    "archive/",
-    "archives/",
-    "artifacts/archive/",
-)
-MAX_ORDINARY_FILE_BYTES = 1_000_000
-CERTIFICATE_SUFFIXES = (".certificate", ".cert", ".proof", ".olean")
-
+REQUIRED = ("TASK_ID", "DEVICE", "ACCOUNT", "MODEL", "REASONING_LEVEL", "ROLE", "BASE_COMMIT", "BRANCH_CLASS", "RETHLAS_REQUIRED", "CANONICAL_CONTROL_WRITE", "NEW_MATHEMATICS")
+PREFIXES = ("author", "audit", "blind", "rethlas", "root", "infra")
+OWNER = "ddd99-debug"
+BLIND_ARCHIVE = "blind-packets/"
+ROOT_ARCHIVE = "archives/final/"
+MAX_SIZE = 1_000_000
+CERT_SUFFIXES = (".certificate", ".cert", ".proof", ".olean")
 
 class PolicyError(Exception):
-    """A git or input error that must make the policy fail closed."""
+    pass
 
+def git(*args, binary=False):
+    result = subprocess.run(["git", *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+    if result.returncode:
+        raise PolicyError("git {} failed: {}".format(" ".join(args), result.stderr.decode("utf-8", "replace").strip()))
+    return result.stdout if binary else result.stdout.decode("utf-8", "strict")
 
-def run_git(*args: str, text: bool = True) -> str | bytes:
-    completed = subprocess.run(
-        ["git", *args],
-        check=False,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-    if completed.returncode:
-        detail = completed.stderr.decode("utf-8", "replace").strip()
-        raise PolicyError("git {} failed: {}".format(" ".join(args), detail))
-    if text:
-        return completed.stdout.decode("utf-8", "strict")
-    return completed.stdout
-
-
-def resolve_ref(ref: str, fallback_remote: bool = True) -> str:
+def resolve(ref, remote=True):
     candidates = [ref]
-    if fallback_remote and "/" not in ref and not re.fullmatch(r"[0-9a-fA-F]{7,64}", ref):
-        candidates.append("refs/remotes/origin/{}".format(ref))
+    if remote and "/" not in ref and not re.fullmatch(r"[0-9a-fA-F]{7,64}", ref):
+        candidates.append("refs/remotes/origin/" + ref)
     for candidate in candidates:
         try:
-            return str(run_git("rev-parse", "--verify", candidate + "^{commit}")).strip()
+            return git("rev-parse", "--verify", candidate + "^{commit}").strip()
         except PolicyError:
-            continue
+            pass
     raise PolicyError("cannot resolve git ref {!r}".format(ref))
 
-
-def current_branch() -> str:
-    try:
-        return str(run_git("symbolic-ref", "--quiet", "--short", "HEAD")).strip()
-    except PolicyError:
-        return ""
-
-
-def changed_files(base: str, head: str) -> list[tuple[str, tuple[str, ...]]]:
-    raw = run_git("diff", "--name-status", "-z", "{}...{}".format(base, head), text=False)
-    assert isinstance(raw, bytes)
-    pieces = raw.split(b"\0")
-    changes: list[tuple[str, tuple[str, ...]]] = []
-    index = 0
-    while index < len(pieces) - 1:
-        status = pieces[index].decode("utf-8", "strict")
+def changed(base, head):
+    raw = git("diff", "--name-status", "-z", "{}...{}".format(base, head), binary=True)
+    parts, index, result = raw.split(b"\0"), 0, []
+    while index < len(parts) - 1:
+        status = parts[index].decode("utf-8", "strict")
         index += 1
         if not status:
             continue
-        path_count = 2 if status[0] in {"R", "C"} else 1
-        if index + path_count > len(pieces):
-            raise PolicyError("malformed git --name-status output")
-        paths = tuple(pieces[index + offset].decode("utf-8", "strict") for offset in range(path_count))
-        index += path_count
-        changes.append((status, paths))
-    return changes
+        count = 2 if status[0] in "RC" else 1
+        if index + count > len(parts):
+            raise PolicyError("malformed git diff output")
+        paths = tuple(parts[index + offset].decode("utf-8", "strict") for offset in range(count))
+        index += count
+        result.append((status, paths))
+    return result
 
+def show(ref, path):
+    return git("show", "{}:{}".format(ref, path), binary=True)
 
-def is_added_or_modified(status: str) -> bool:
-    return status[0] in {"A", "M", "R", "C", "T"}
+def exists(ref, path):
+    return subprocess.run(["git", "cat-file", "-e", "{}:{}".format(ref, path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False).returncode == 0
 
+def fields_from(body, errors):
+    fields = {}
+    for line in body.splitlines():
+        if not line.strip():
+            break
+        match = re.fullmatch(r"([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*", line)
+        if not match:
+            errors.append("PR metadata must start with KEY = VALUE fields")
+            break
+        key, value = match.groups()
+        if key in fields:
+            errors.append("duplicate PR metadata field: " + key)
+        elif not value:
+            errors.append("empty PR metadata field: " + key)
+        else:
+            fields[key] = value
+    for key in REQUIRED:
+        if key not in fields:
+            errors.append("missing a non-empty required field: " + key)
+    return fields
 
-def path_is_allowed_archive(path: str) -> bool:
-    return path.startswith(ALLOWED_ARCHIVE_PATHS)
+def archive_note_exists(head, path):
+    parent = str(PurePosixPath(path).parent)
+    return any(exists(head, ("" if parent == "." else parent + "/") + name) for name in ("MANIFEST.md", "REPRODUCE.md"))
 
+def valid_checksum_entry(head, manifest_path, target_path, content):
+    """Require well-formed SHA-256 text and an exact target-path binding."""
+    if not exists(head, manifest_path):
+        return False
+    try:
+        lines = show(head, manifest_path).decode("utf-8").splitlines()
+    except UnicodeDecodeError:
+        return False
+    entries = []
+    for line in lines:
+        if not line.strip():
+            continue
+        match = re.fullmatch(r"([0-9a-fA-F]{64})[ \t]+\*?([^\r\n]+)", line)
+        if not match:
+            return False
+        entries.append((match.group(1).lower(), match.group(2)))
+    expected = hashlib.sha256(content).hexdigest()
+    exact_names = {target_path, PurePosixPath(target_path).name}
+    return bool(entries) and any(digest == expected and name in exact_names for digest, name in entries)
 
-def path_is_audit_allowed(path: str) -> bool:
-    if path.startswith(AUDIT_ALLOWED_PATHS):
-        return True
-    parts = PurePosixPath(path).parts
-    return len(parts) >= 3 and parts[0] == "rounds" and parts[2] == "audit"
+def valid_sha256_companion(head, path, content):
+    return valid_checksum_entry(head, path + ".sha256", path, content)
 
-
-def is_certificate(path: str) -> bool:
+def certificate(path):
     lower = path.lower()
-    return "certificate" in PurePosixPath(lower).name or lower.endswith(CERTIFICATE_SUFFIXES)
+    return "certificate" in PurePosixPath(lower).name or lower.endswith(CERT_SUFFIXES)
 
-
-def read_file_at(ref: str, path: str) -> bytes:
-    output = run_git("show", "{}:{}".format(ref, path), text=False)
-    assert isinstance(output, bytes)
-    return output
-
-
-def path_exists_at(ref: str, path: str) -> bool:
-    result = subprocess.run(
-        ["git", "cat-file", "-e", "{}:{}".format(ref, path)],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        check=False,
-    )
-    return result.returncode == 0
-
-
-def read_pr_body(args: argparse.Namespace) -> str:
-    if args.pr_body_file:
-        try:
-            with open(args.pr_body_file, "r", encoding="utf-8") as handle:
-                return handle.read()
-        except OSError as error:
-            raise PolicyError("cannot read PR body file: {}".format(error)) from error
-    if args.pr_body_env:
-        value = os.getenv(args.pr_body_env)
-        if value is None:
-            raise PolicyError("PR body environment variable {!r} is unset".format(args.pr_body_env))
-        return value
-    value = os.getenv("PR_BODY")
-    if value is not None:
-        return value
-    raise PolicyError("provide --pr-body-file, --pr-body-env, or PR_BODY")
-
-
-def validate_pr_body(body: str, errors: list[str]) -> None:
-    for field in REQUIRED_PR_FIELDS:
-        expression = re.compile(r"^\s*{}\s*=\s*(\S(?:.*\S)?)\s*$".format(re.escape(field)), re.MULTILINE)
-        if not expression.search(body):
-            errors.append("PR description is missing a non-empty required field: {}".format(field))
-
-
-def validate_json(path: str, content: bytes, errors: list[str]) -> None:
+def validate_csv(path, content, errors):
     try:
-        json.loads(content.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        errors.append("invalid JSON in {}: {}".format(path, error))
-
-
-def validate_csv(path: str, content: bytes, errors: list[str]) -> None:
-    try:
-        text = content.decode("utf-8")
-        rows = list(csv.reader(text.splitlines(), strict=True))
+        rows = list(csv.reader(content.decode("utf-8").splitlines(), strict=True))
     except (UnicodeDecodeError, csv.Error) as error:
-        errors.append("invalid CSV in {}: {}".format(path, error))
-        return
+        errors.append("invalid CSV in {}: {}".format(path, error)); return
     if not rows:
         return
     header = rows[0]
     if len(header) != len(set(header)):
-        errors.append("CSV header has duplicate columns in {}".format(path))
-        return
-    for number, row in enumerate(rows[1:], start=2):
-        if not row:
-            continue
-        if len(row) != len(header):
-            errors.append("CSV row {} has {} columns; expected {} in {}".format(number, len(row), len(header), path))
+        errors.append("CSV header has duplicate columns in " + path); return
+    for number, row in enumerate(rows[1:], 2):
+        if row and len(row) != len(header):
+            errors.append("CSV row {} has wrong column count in {}".format(number, path))
     if "claim_id" not in header:
         return
-    claim_column = header.index("claim_id")
-    seen: set[str] = set()
-    for number, row in enumerate(rows[1:], start=2):
-        if not row:
+    seen, column = set(), header.index("claim_id")
+    for number, row in enumerate(rows[1:], 2):
+        if not row or len(row) != len(header):
             continue
-        if len(row) != len(header):
-            continue
-        claim_id = row[claim_column].strip()
+        claim_id = row[column].strip()
         if not claim_id:
             errors.append("empty claim_id on CSV row {} in {}".format(number, path))
         elif claim_id in seen:
@@ -213,117 +145,106 @@ def validate_csv(path: str, content: bytes, errors: list[str]) -> None:
         else:
             seen.add(claim_id)
 
-
-def validate_rethlas_certificate(head: str, changed: Iterable[tuple[str, tuple[str, ...]]], errors: list[str]) -> None:
-    added_certificates = [
-        paths[-1]
-        for status, paths in changed
-        if status[0] == "A" and is_certificate(paths[-1])
-    ]
-    for certificate in added_certificates:
-        parent = str(PurePosixPath(certificate).parent)
-        if parent == ".":
-            parent = ""
-        candidates = [
-            "{}{}".format(parent + "/" if parent else "", name)
-            for name in ("CHECKSUMS.sha256", "REPRODUCE.md", "REPLAY.md")
-        ]
-        if not any(path_exists_at(head, candidate) for candidate in candidates):
-            errors.append(
-                "new Rethlas certificate {} lacks CHECKSUMS.sha256, REPRODUCE.md, or REPLAY.md in its directory".format(certificate)
-            )
-
-
-def validate(args: argparse.Namespace) -> list[str]:
-    errors: list[str] = []
+def validate(args):
+    errors = []
     try:
-        base = resolve_ref(args.base)
-        head = resolve_ref(args.head, fallback_remote=False)
-        changed = changed_files(base, head)
-        body = read_pr_body(args)
-    except PolicyError as error:
+        base, head = resolve(args.base), resolve(args.head, False)
+        changes = changed(base, head)
+        if args.pr_body_file:
+            with open(args.pr_body_file, encoding="utf-8") as source:
+                body = source.read()
+        else:
+            body = os.environ[args.pr_body_env]
+    except (OSError, PolicyError) as error:
         return [str(error)]
-
-    branch = args.branch or os.getenv("HEAD_REF") or os.getenv("GITHUB_HEAD_REF") or current_branch()
-    if not branch:
-        errors.append("cannot determine the pull request branch; pass --branch or HEAD_REF")
-    elif not branch.startswith(ALLOWED_BRANCH_PREFIXES):
-        errors.append("branch {!r} does not use an allowed prefix: {}".format(branch, ", ".join(ALLOWED_BRANCH_PREFIXES)))
-
-    validate_pr_body(body, errors)
-    relevant_paths: list[str] = []
-    for status, paths in changed:
-        relevant_paths.extend(paths if status[0] in {"R", "C"} else (paths[-1],))
-    if branch and not branch.startswith("root/"):
-        for path in relevant_paths:
-            if path.startswith("control/"):
-                errors.append("non-root branch {!r} may not modify {}".format(branch, path))
-    if branch and branch.startswith("audit/"):
-        for path in relevant_paths:
-            if not path_is_audit_allowed(path):
-                errors.append("audit branch may modify only audit paths, not {}".format(path))
-    if branch and branch.startswith("rethlas/"):
-        for path in relevant_paths:
-            if path.startswith("control/"):
-                errors.append("rethlas branch may not modify {}".format(path))
-        validate_rethlas_certificate(head, changed, errors)
-
-    for status, paths in changed:
-        if not is_added_or_modified(status):
+    fields = fields_from(body, errors)
+    metadata = {"PR author": args.pr_author, "repository owner": args.repository_owner, "base repository": args.base_repository, "head repository": args.head_repository}
+    for label, value in metadata.items():
+        if not value:
+            errors.append("required GitHub metadata unavailable: " + label)
+    if args.base_repository and "/" in args.base_repository and args.base_repository.split("/", 1)[0] != args.repository_owner:
+        errors.append("base repository does not belong to the actual repository owner")
+    branch_class = args.branch.split("/", 1)[0] if "/" in args.branch else ""
+    if branch_class not in PREFIXES:
+        errors.append("branch {!r} does not use an allowed prefix".format(args.branch))
+    if fields.get("ACCOUNT") and fields["ACCOUNT"] != args.pr_author:
+        errors.append("ACCOUNT does not match actual PR author")
+    if fields.get("BRANCH_CLASS") and fields["BRANCH_CLASS"] != branch_class:
+        errors.append("BRANCH_CLASS does not match actual branch prefix")
+    try:
+        merge_base = git("merge-base", base, head).strip()
+        if fields.get("BASE_COMMIT") != merge_base:
+            errors.append("BASE_COMMIT must equal the merge base {}".format(merge_base))
+    except PolicyError as error:
+        errors.append(str(error))
+    owner_a = args.pr_author == args.repository_owner == OWNER and fields.get("DEVICE") == "A" and fields.get("ACCOUNT") == OWNER and args.head_repository == args.base_repository
+    root_control = owner_a and branch_class == "root" and fields.get("CANONICAL_CONTROL_WRITE") == "ALLOWED"
+    rethlas_allowed = owner_a and branch_class == "rethlas" and fields.get("RETHLAS_REQUIRED") == "TRUE"
+    relevant = [path for _, paths in changes for path in paths]
+    if any(path.startswith("control/") for path in relevant) and not root_control:
+        errors.append("control/** requires an owner-authored root/* PR on Device A with CANONICAL_CONTROL_WRITE=ALLOWED")
+    if branch_class == "rethlas" and not rethlas_allowed:
+        errors.append("rethlas/* requires repository owner ddd99-debug on Device A with RETHLAS_REQUIRED=TRUE")
+    if branch_class == "audit":
+        for path in relevant:
+            allowed = path.startswith(("audit/", "evidence/audits/")) or re.match(r"rounds/[^/]+/audit/", path)
+            if not allowed:
+                errors.append("audit branch may modify only audit paths, not " + path)
+    added_certs = [paths[-1] for status, paths in changes if status[0] == "A" and certificate(paths[-1])]
+    if branch_class == "rethlas":
+        for path in added_certs:
+            parent = str(PurePosixPath(path).parent)
+            prefix = "" if parent == "." else parent + "/"
+            if not valid_checksum_entry(head, prefix + "CHECKSUMS.sha256", path, show(head, path)):
+                errors.append("new Rethlas certificate {} lacks a valid CHECKSUMS.sha256 entry".format(path))
+            if not any(exists(head, prefix + note) for note in ("REPRODUCE.md", "REPLAY.md")):
+                errors.append("new Rethlas certificate {} lacks reproduction evidence".format(path))
+    for status, paths in changes:
+        if status[0] not in "AMRCT":
             continue
         path = paths[-1]
         try:
-            size = int(str(run_git("cat-file", "-s", "{}:{}".format(head, path))).strip())
-            content = read_file_at(head, path)
-        except (PolicyError, ValueError) as error:
-            errors.append("cannot inspect changed file {}: {}".format(path, error))
-            continue
-        archived = path_is_allowed_archive(path)
+            content = show(head, path)
+            size = len(content)
+        except PolicyError as error:
+            errors.append("cannot inspect {}: {}".format(path, error)); continue
         lower = path.lower()
-        if lower.endswith(".zip") and not archived:
-            errors.append("ordinary PR may not add ZIP file {}".format(path))
-        if size > MAX_ORDINARY_FILE_BYTES and not archived:
-            errors.append("ordinary PR file {} is larger than {} bytes".format(path, MAX_ORDINARY_FILE_BYTES))
-        if (b"\0" in content or not _is_utf8(content)) and not archived:
-            errors.append("ordinary PR may not add raw binary file {}".format(path))
+        try:
+            content.decode("utf-8")
+            binary = b"\0" in content
+        except UnicodeDecodeError:
+            binary = True
+        payload = lower.endswith(".zip") or binary or size > MAX_SIZE
+        blind_allowed = branch_class == "blind" and path.startswith(BLIND_ARCHIVE)
+        root_allowed = branch_class == "root" and owner_a and path.startswith(ROOT_ARCHIVE)
+        if payload and not (blind_allowed or root_allowed):
+            errors.append("branch {} may not add archive/binary payload {}".format(branch_class or "unknown", path))
+        if payload and (blind_allowed or root_allowed):
+            if not valid_sha256_companion(head, path, content):
+                errors.append("permitted archive {} lacks a valid companion .sha256".format(path))
+            if not archive_note_exists(head, path):
+                errors.append("permitted archive {} lacks MANIFEST.md or REPRODUCE.md".format(path))
         if lower.endswith(".json"):
-            validate_json(path, content, errors)
+            try:
+                json.loads(content.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as error:
+                errors.append("invalid JSON in {}: {}".format(path, error))
         if lower.endswith(".csv"):
             validate_csv(path, content, errors)
     return errors
 
-
-def _is_utf8(content: bytes) -> bool:
-    try:
-        content.decode("utf-8")
-    except UnicodeDecodeError:
-        return False
-    return True
-
-
-def parse_args() -> argparse.Namespace:
+def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", default=os.getenv("BASE_REF") or os.getenv("GITHUB_BASE_REF"))
-    parser.add_argument("--head", default=os.getenv("HEAD_REF_FOR_POLICY") or os.getenv("GITHUB_SHA") or "HEAD")
-    parser.add_argument("--branch", default=None, help="PR head branch; required when HEAD is detached")
-    parser.add_argument("--pr-body-file", default=None)
-    parser.add_argument("--pr-body-env", default=None)
+    parser.add_argument("--base", required=True); parser.add_argument("--head", required=True); parser.add_argument("--branch", required=True)
+    parser.add_argument("--pr-body-file"); parser.add_argument("--pr-body-env"); parser.add_argument("--pr-author", default=os.getenv("PR_AUTHOR_LOGIN"))
+    parser.add_argument("--repository-owner", default=os.getenv("REPOSITORY_OWNER_LOGIN")); parser.add_argument("--base-repository", default=os.getenv("BASE_REPOSITORY")); parser.add_argument("--head-repository", default=os.getenv("HEAD_REPOSITORY"))
     args = parser.parse_args()
-    if not args.base:
-        parser.error("--base or BASE_REF/GITHUB_BASE_REF is required")
+    if bool(args.pr_body_file) == bool(args.pr_body_env):
+        parser.error("provide exactly one of --pr-body-file or --pr-body-env")
     return args
 
-
-def main() -> int:
-    errors = validate(parse_args())
-    if errors:
-        print("FAIL: research PR policy violations:")
-        for error in errors:
-            print("- {}".format(error))
-        return 1
-    print("PASS: research PR policy validation succeeded")
-    return 0
-
-
 if __name__ == "__main__":
-    sys.exit(main())
+    problems = validate(parse_args())
+    if problems:
+        print("FAIL: research PR policy violations:"); [print("- " + problem) for problem in problems]; sys.exit(1)
+    print("PASS: research PR policy validation succeeded")
