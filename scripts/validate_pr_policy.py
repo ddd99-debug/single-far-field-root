@@ -91,16 +91,28 @@ def archive_note_exists(head, path):
     parent = str(PurePosixPath(path).parent)
     return any(exists(head, ("" if parent == "." else parent + "/") + name) for name in ("MANIFEST.md", "REPRODUCE.md"))
 
-def valid_sha256_companion(head, path, content):
-    companion = path + ".sha256"
-    if not exists(head, companion):
+def valid_checksum_entry(head, manifest_path, target_path, content):
+    """Require well-formed SHA-256 text and an exact target-path binding."""
+    if not exists(head, manifest_path):
         return False
     try:
-        manifest = show(head, companion).decode("utf-8")
+        lines = show(head, manifest_path).decode("utf-8").splitlines()
     except UnicodeDecodeError:
         return False
-    digest = hashlib.sha256(content).hexdigest()
-    return any(line.split() and line.split()[0].lower() == digest for line in manifest.splitlines())
+    entries = []
+    for line in lines:
+        if not line.strip():
+            continue
+        match = re.fullmatch(r"([0-9a-fA-F]{64})[ \t]+\*?([^\r\n]+)", line)
+        if not match:
+            return False
+        entries.append((match.group(1).lower(), match.group(2)))
+    expected = hashlib.sha256(content).hexdigest()
+    exact_names = {target_path, PurePosixPath(target_path).name}
+    return bool(entries) and any(digest == expected and name in exact_names for digest, name in entries)
+
+def valid_sha256_companion(head, path, content):
+    return valid_checksum_entry(head, path + ".sha256", path, content)
 
 def certificate(path):
     lower = path.lower()
@@ -183,8 +195,10 @@ def validate(args):
         for path in added_certs:
             parent = str(PurePosixPath(path).parent)
             prefix = "" if parent == "." else parent + "/"
-            if not exists(head, prefix + "CHECKSUMS.sha256") or not any(exists(head, prefix + note) for note in ("REPRODUCE.md", "REPLAY.md")):
-                errors.append("new Rethlas certificate {} lacks checksum and reproduction evidence".format(path))
+            if not valid_checksum_entry(head, prefix + "CHECKSUMS.sha256", path, show(head, path)):
+                errors.append("new Rethlas certificate {} lacks a valid CHECKSUMS.sha256 entry".format(path))
+            if not any(exists(head, prefix + note) for note in ("REPRODUCE.md", "REPLAY.md")):
+                errors.append("new Rethlas certificate {} lacks reproduction evidence".format(path))
     for status, paths in changes:
         if status[0] not in "AMRCT":
             continue

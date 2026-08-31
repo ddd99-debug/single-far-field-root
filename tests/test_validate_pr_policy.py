@@ -51,7 +51,14 @@ class PolicyTests(unittest.TestCase):
     def test_root_archive_missing_hash(self): self.fails("lacks a valid companion", branch="root/test", author=OWNER, files={"archives/final/x.zip":b"PK\x03\x04", "archives/final/MANIFEST.md":b"note"}, update={"DEVICE":"A", "ACCOUNT":OWNER, "BRANCH_CLASS":"root"})
     def test_authorized_root(self):
         payload=b"PK\x03\x04final"; digest=hashlib.sha256(payload).hexdigest(); self.passes(branch="root/test", author=OWNER, files={"control/x.json":b"{}", "archives/final/final.zip":payload, "archives/final/final.zip.sha256":(digest+"  final.zip\n").encode(), "archives/final/MANIFEST.md":b"reproducible"}, update={"DEVICE":"A", "ACCOUNT":OWNER, "BRANCH_CLASS":"root", "CANONICAL_CONTROL_WRITE":"ALLOWED"})
-    def test_authorized_rethlas(self): self.passes(branch="rethlas/test", author=OWNER, files={"certs/run.certificate":b"certificate", "certs/CHECKSUMS.sha256":b"abc", "certs/REPRODUCE.md":b"replay"}, update={"DEVICE":"A", "ACCOUNT":OWNER, "BRANCH_CLASS":"rethlas", "RETHLAS_REQUIRED":"TRUE"})
+    def test_archive_checksum_wrong_filename(self):
+        payload=b"PK\x03\x04final"; digest=hashlib.sha256(payload).hexdigest(); self.fails("lacks a valid companion", branch="root/test", author=OWNER, files={"archives/final/final.zip":payload, "archives/final/final.zip.sha256":(digest+"  other.zip\n").encode(), "archives/final/MANIFEST.md":b"reproducible"}, update={"DEVICE":"A", "ACCOUNT":OWNER, "BRANCH_CLASS":"root"})
+    def test_rethlas_checksum_malformed(self): self.fails("lacks a valid CHECKSUMS.sha256 entry", branch="rethlas/test", author=OWNER, files={"certs/run.certificate":b"certificate", "certs/CHECKSUMS.sha256":b"not a checksum\n", "certs/REPRODUCE.md":b"replay"}, update={"DEVICE":"A", "ACCOUNT":OWNER, "BRANCH_CLASS":"rethlas", "RETHLAS_REQUIRED":"TRUE"})
+    def test_rethlas_checksum_wrong_digest(self): self.fails("lacks a valid CHECKSUMS.sha256 entry", branch="rethlas/test", author=OWNER, files={"certs/run.certificate":b"certificate", "certs/CHECKSUMS.sha256":(("0"*64)+"  run.certificate\n").encode(), "certs/REPRODUCE.md":b"replay"}, update={"DEVICE":"A", "ACCOUNT":OWNER, "BRANCH_CLASS":"rethlas", "RETHLAS_REQUIRED":"TRUE"})
+    def test_rethlas_checksum_wrong_filename(self):
+        digest=hashlib.sha256(b"certificate").hexdigest(); self.fails("lacks a valid CHECKSUMS.sha256 entry", branch="rethlas/test", author=OWNER, files={"certs/run.certificate":b"certificate", "certs/CHECKSUMS.sha256":(digest+"  other.certificate\n").encode(), "certs/REPRODUCE.md":b"replay"}, update={"DEVICE":"A", "ACCOUNT":OWNER, "BRANCH_CLASS":"rethlas", "RETHLAS_REQUIRED":"TRUE"})
+    def test_authorized_rethlas(self):
+        digest=hashlib.sha256(b"certificate").hexdigest(); self.passes(branch="rethlas/test", author=OWNER, files={"certs/run.certificate":b"certificate", "certs/CHECKSUMS.sha256":(digest+"  certs/run.certificate\n").encode(), "certs/REPRODUCE.md":b"replay"}, update={"DEVICE":"A", "ACCOUNT":OWNER, "BRANCH_CLASS":"rethlas", "RETHLAS_REQUIRED":"TRUE"})
 
 OWNER = "ddd99-debug"
 if __name__ == "__main__": unittest.main()
