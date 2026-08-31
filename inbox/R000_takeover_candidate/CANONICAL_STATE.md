@@ -1,0 +1,1557 @@
+# Canonical State
+
+
+
+```text
+
+TAKEOVER_VERSION = TAKEOVER-001
+
+CANONICAL_ROUND = ROUND027
+
+TERMINAL_STATUS = THEORY_CHECKPOINT_NOT_GOAL_COMPLETE
+
+TERMINAL_UNIQUENESS = NOT_PROVED
+
+TERMINAL_COUNTEREXAMPLE = NOT_CONSTRUCTED
+
+PAIR_REQUIRED = false
+
+FIRST_OPEN_ARROW_ID = OPEN-18.2
+
+````
+
+
+
+This file records the strongest currently legal scoped results supported by
+
+actually available files. It does not infer missing evidence from chat
+
+memory.
+
+
+
+\---
+
+
+
+## 1. Exactly one first open arrow
+
+
+
+### `OPEN-18.2`
+
+
+
+Decide whether there exist
+
+
+
+$$
+
+D_-\\Subset D_+,
+
+\\qquad
+
+\\Gamma_\\pm=\\partial D_\\pm,
+
+\\qquad
+
+\\Omega=D_+\\setminus\\overline{D_-},
+
+$$
+
+
+
+and a field
+
+
+
+$$
+
+U=e^{ikd\\cdot x}+w^s
+
+$$
+
+
+
+such that
+
+
+
+$$
+
+k>0,
+
+\\qquad
+
+d\\in\\mathbb S^2,
+
+$$
+
+
+
+$$
+
+D_\\pm\\subset\\mathbb R^3
+
+\\text{ are bounded }C^\\infty
+
+\\text{ obstacles with connected exteriors},
+
+$$
+
+
+
+$$
+
+(\\Delta+k^2)U=0
+
+\\qquad
+
+\\text{in }
+
+\\mathbb R^3\\setminus\\overline{D_-},
+
+$$
+
+
+
+$$
+
+w^s
+
+\\text{ is a classical Sommerfeld-outgoing field},
+
+$$
+
+
+
+$$
+
+U|_{\\Gamma_-}=U|_{\\Gamma_+}=0,
+
+$$
+
+
+
+$$
+
+\\dim_{\\mathbb C}E_k(\\Omega)=2,
+
+$$
+
+
+
+and the doublet is symmetry-neutral in the frozen ROUND013 sense.
+
+
+
+Equivalently, for a fixed symmetry-neutral PRE-N2 pair, decide whether
+
+
+
+$$
+
+q_{+,d}\\in T_+E_k(\\Omega)
+
+$$
+
+
+
+can occur.
+
+
+
+This is one arrow in two equivalent representations. It is not a claim that
+
+excluding \\(m=2\\) alone proves the full terminal uniqueness theorem.
+
+
+
+\---
+
+
+
+## 2. Strongest legal general-geometry results
+
+
+
+### 2.1 Common exterior field
+
+
+
+If two admissible obstacles have identical complete complex far fields for
+
+the same \\(k,d\\) and coefficient-one plane wave, then their total fields
+
+coincide in the common unbounded exterior component.
+
+
+
+\*\*Status:\*\* `PROVED`.
+
+
+
+### 2.2 Discrepancy eigenspace
+
+
+
+Every genuine bounded physical discrepancy component supplied by the
+
+available solid-hull construction carries a nonzero element of \\(H_0^1\\)
+
+solving the Dirichlet eigenvalue equation at \\(k^2\\).
+
+
+
+The real and imaginary parts of the physical total field are real-linearly
+
+independent there. Consequently the real and complex Dirichlet multiplicity
+
+is at least two.
+
+
+
+\*\*Status:\*\* `PROVED`.
+
+
+
+### 2.3 Global active-product representation
+
+
+
+The available solid-hull construction reduces arbitrary equal-far-field
+
+geometry to finitely many active Dirichlet eigendomains and simultaneous
+
+physical conormal matching conditions.
+
+
+
+This is a representation theorem. It neither excludes nor realizes the
+
+simultaneous active product.
+
+
+
+\*\*Status:\*\* `PROVED_SCOPED`.
+
+
+
+### 2.4 Visible tangent seam exclusion
+
+
+
+Two distinct \\(C^\\infty\\) zero surfaces cannot have a same-tangent contact at
+
+a point visible from the common physical side when a relatively open patch
+
+of the second zero surface accumulates at that point.
+
+
+
+Hidden seams, transverse seams, and point-sequence-only contacts are outside
+
+this theorem.
+
+
+
+\*\*Status:\*\* `PROVED_SCOPED`.
+
+
+
+### 2.5 Half-wavelength theorem
+
+
+
+The working manuscript proves the implication
+
+
+
+$$
+
+kW_d(D_1\\cup D_2)\\le\\pi
+
+\\quad\\Longrightarrow\\quad
+
+D_1=D_2
+
+$$
+
+
+
+under its declared admissibility hypotheses. The safest directly stated
+
+class in that manuscript is bounded real-analytic obstacles with connected
+
+boundary and connected exterior.
+
+
+
+Use for the full terminal \\(C^\\infty\\) class requires a separate exact
+
+regularity-scope audit.
+
+
+
+\*\*Status:\*\* `PROVED_SCOPED_MANUSCRIPT`.
+
+
+
+\---
+
+
+
+## 3. Strongest legal strict-nested and N2 results
+
+
+
+Assume
+
+
+
+$$
+
+D_-\\Subset D_+,
+
+\\qquad
+
+\\Omega=D_+\\setminus\\overline{D_-}.
+
+$$
+
+
+
+### 3.1 Fixed-pair spectral restrictions
+
+
+
+For a fixed nested pair, the set of incident directions producing a
+
+collision is finite and satisfies the frozen bound
+
+
+
+$$
+
+|Z|\\le \\max\\{m-1,0\\},
+
+\\qquad
+
+m=\\dim_{\\mathbb C}E_k(\\Omega).
+
+$$
+
+
+
+A collision implies
+
+
+
+$$
+
+m\\ge2.
+
+$$
+
+
+
+If both \\(d\\) and \\(-d\\) are collision directions, then
+
+
+
+$$
+
+m\\ge4.
+
+$$
+
+
+
+The available volume gate is
+
+
+
+$$
+
+|\\Omega|>\\frac{8\\pi^4}{3k^3}
+
+$$
+
+
+
+when a collision exists.
+
+
+
+\*\*Status:\*\* `PROVED_SCOPED`.
+
+
+
+### 3.2 Collision-N2 compiler
+
+
+
+Under an already established collision and
+
+
+
+$$
+
+m=2,
+
+$$
+
+
+
+the shell is connected and
+
+
+
+$$
+
+E_{k,\\mathbb R}(\\Omega)
+
+=
+
+\\operatorname{span}_{\\mathbb R}\\{\\Re U,\\Im U\\},
+
+$$
+
+
+
+$$
+
+E_k(\\Omega)
+
+=
+
+\\operatorname{span}_{\\mathbb C}\\{U,\\overline U\\}.
+
+$$
+
+
+
+The two obstacle-normal trace maps are injective and the fixed-pair bad
+
+direction set is
+
+
+
+$$
+
+Z=\\{d\\}.
+
+$$
+
+
+
+These conclusions may not be assumed at PRE-N2.
+
+
+
+\*\*Status:\*\* `PROVED_CONDITIONAL`.
+
+
+
+### 3.3 Generalized collision kernel
+
+
+
+In collision-N2, the distributional collision kernel is generated by
+
+
+
+$$
+
+\\delta_d
+
+$$
+
+
+
+and
+
+
+
+$$
+
+\\delta_{-d}
+
+\-\\frac{ik}{2\\pi}CA.
+
+$$
+
+
+
+The smooth tail is mandatory. The second generator is not a pure antipodal
+
+plane wave.
+
+
+
+\*\*Status:\*\* `PROVED_CONDITIONAL`.
+
+
+
+### 3.4 Symmetry-protected doublets
+
+
+
+The symmetry-protected N2 constructions explicitly treated in ROUND013
+
+cannot match the coefficient-one plane-wave atom. The surviving candidate
+
+class is symmetry-neutral accidental multiplicity two.
+
+
+
+\*\*Status:\*\* `PROVED_SCOPED`.
+
+
+
+\---
+
+
+
+## 4. ROUND025 feature results
+
+
+
+For a smooth strict-nested shell eigenfield with obstacle-normal traces
+
+\\(q_\\pm\\), the boundary Herglotz features satisfy
+
+
+
+$$
+
+\\mathcal A_-q_-=\\mathcal A_+q_+.
+
+$$
+
+
+
+The canonical nonlocal \\(j_0\\) cross Gram equals the squared norm of this
+
+common feature.
+
+
+
+The shell DtN pole residue has rank
+
+
+
+$$
+
+\\dim E_k(\\Omega),
+
+$$
+
+
+
+while its cross-wall blocks are finite-rank smoothing operators with zero
+
+principal symbol.
+
+
+
+The feature kernel is exactly the set of shell eigenfields extending to
+
+Dirichlet eigenfunctions of \\(D_+\\).
+
+
+
+After a coefficient-one collision has been established in N2,
+
+
+
+$$
+
+\\operatorname{rank}J\\in\\{1,2\\}.
+
+$$
+
+
+
+Moreover,
+
+
+
+$$
+
+\\operatorname{rank}J=1
+
+\\iff
+
+CA=e^{i\\beta}A,
+
+$$
+
+
+
+and
+
+
+
+$$
+
+\\operatorname{rank}J=2
+
+\\iff
+
+\\Delta_A>0.
+
+$$
+
+
+
+Abstract unitarity, reciprocity, and time reversal do not force rank
+
+collapse.
+
+
+
+\*\*Status:\*\* `PROVED_CONDITIONAL`.
+
+
+
+\---
+
+
+
+## 5. ROUND026 real-range and radiation results
+
+
+
+For a smooth sound-soft obstacle with physical Neumann trace \\(q\\),
+
+
+
+$$
+
+\\mathcal A_\\Gamma q=-4\\pi A,
+
+$$
+
+
+
+and the outgoing single-layer potential satisfies
+
+
+
+$$
+
+S_\\Gamma q=p_d
+
+\\quad\\text{in }D,
+
+\\qquad
+
+S_\\Gamma q=-u^s
+
+\\quad\\text{in the exterior}.
+
+$$
+
+
+
+The fixed-phase relation is equivalent to a real single-layer range
+
+condition:
+
+
+
+$$
+
+CA=e^{i\\beta}A
+
+\\iff
+
+e^{i\\beta/2}p_d|_\\Gamma
+
+\\in
+
+V_\\Gamma\\bigl(H^{-1/2}(\\Gamma;\\mathbb R)\\bigr).
+
+$$
+
+
+
+On real densities,
+
+
+
+$$
+
+\\Re V_\\Gamma
+
+$$
+
+
+
+is real symmetric elliptic Fredholm of order \\(-1\\), while
+
+
+
+$$
+
+\\Im V_\\Gamma
+
+$$
+
+
+
+is smoothing and positive semidefinite. The real range is closed and has the
+
+frozen Fredholm compatibility description.
+
+
+
+For
+
+
+
+$$
+
+q=q_R+iq_I,
+
+\\qquad
+
+a_0=\\|A\\|_2^2,
+
+\\qquad
+
+c_0=\\langle A,CA\\rangle,
+
+$$
+
+
+
+the radiation Gramian is
+
+
+
+$$
+
+\\mathcal R_\\Gamma(q)
+
+=
+
+\\frac{k}{2}
+
+\\begin{pmatrix}
+
+a_0+\\Re c_0 \& \\Im c_0\\\\
+
+\\Im c_0 \& a_0-\\Re c_0
+
+\\end{pmatrix},
+
+$$
+
+
+
+with
+
+
+
+$$
+
+\\det\\mathcal R_\\Gamma(q)
+
+=
+
+\\frac{k^2}{4}\\Delta_A.
+
+$$
+
+
+
+The correct double-boundary normalization is
+
+
+
+$$
+
+\\partial_{\\nu_j}\\Phi_R=2b_j.
+
+$$
+
+
+
+\*\*Status:\*\* `PROVED`.
+
+
+
+\---
+
+
+
+## 6. ROUND027 cross-wall and atomic results
+
+
+
+### 6.1 Cross-wall Poisson descent
+
+
+
+For every finite \\(s\\),
+
+
+
+$$
+
+P_{+-}:
+
+H^{1/2}(\\Gamma_-)\\to H^s(\\Gamma_+)
+
+$$
+
+
+
+is bounded, and
+
+
+
+$$
+
+V_{+-}=P_{+-}V_{--}.
+
+$$
+
+
+
+Furthermore,
+
+
+
+$$
+
+\\ker V_{--}\\subset\\ker V_{+-}.
+
+$$
+
+
+
+Thus the outer cross trace is independent of the chosen representative of
+
+an inner single-layer density.
+
+
+
+No interior nonresonance assumption is required.
+
+
+
+\*\*Status:\*\* `PROVED`.
+
+
+
+### 6.2 Shell Schur trace isomorphism
+
+
+
+The operator
+
+
+
+$$
+
+\\mathcal S_\\Omega
+
+=
+
+V_{++}-P_{+-}V_{-+}
+
+$$
+
+
+
+is elliptic Fredholm of order \\(-1\\) and index zero.
+
+
+
+The outer trace map gives an isomorphism
+
+
+
+$$
+
+T_+:
+
+E_k(\\Omega)
+
+\\overset{\\cong}{\\longrightarrow}
+
+\\ker\\mathcal S_\\Omega.
+
+$$
+
+
+
+The isomorphism is per geometry. Its kernel dimension is not claimed stable
+
+under arbitrary fixed-\\(k\\) perturbation.
+
+
+
+\*\*Status:\*\* `PROVED`.
+
+
+
+### 6.3 Coefficient-one residual
+
+
+
+For the physical outer Neumann trace \\(q_{+,d}\\),
+
+
+
+$$
+
+\\mathcal S_\\Omega q_{+,d}
+
+=
+
+u_{D_-}(\\cdot,d;k)|_{\\Gamma_+},
+
+$$
+
+
+
+and
+
+
+
+$$
+
+G_+\\mathcal S_\\Omega q_{+,d}
+
+=
+
+A_--A_+.
+
+$$
+
+
+
+Therefore, for a fixed strict-nested PRE-N2 pair,
+
+
+
+$$
+
+\\delta_{\\rm CO1}
+
+=
+
+\\operatorname{dist}_{L^2(\\Gamma_+)}
+
+\\bigl(q_{+,d},T_+E_k(\\Omega)\\bigr)
+
+$$
+
+
+
+is basis independent and
+
+
+
+$$
+
+\\delta_{\\rm CO1}=0
+
+\\iff
+
+\\text{the pair is an exact coefficient-one collision}.
+
+$$
+
+
+
+\*\*Status:\*\* `PROVED`.
+
+
+
+### 6.4 Feature transport
+
+
+
+After identifying
+
+
+
+$$
+
+T_+E_k(\\Omega)=\\ker\\mathcal S_\\Omega,
+
+$$
+
+
+
+the transported feature is
+
+
+
+$$
+
+J\\circ(T_+|_{E_k})^{-1}
+
+=
+
+\\mathcal A_+|_{\\ker\\mathcal S_\\Omega}.
+
+$$
+
+
+
+The literal composition \\(J\\circ T_+\\) is not typed.
+
+
+
+Before collision membership, the feature rank may be zero, one, or two.
+
+
+
+\*\*Status:\*\* `PROVED`.
+
+
+
+### 6.5 Scoped explicit exclusions
+
+
+
+If a PRE-N2 doublet lies entirely in a nontrivial
+
+\\(SO(2)_d\\)-representation sector, the explicit coefficient-one functional
+
+
+
+$$
+
+\\Lambda_d(\\rho)
+
+=
+
+\\int_{\\Gamma_+}e^{-ikd\\cdot y}\\rho(y)\\,dS_y
+
+$$
+
+
+
+separates the physical trace from \\(T_+E_k(\\Omega)\\).
+
+
+
+For the concentric pair
+
+
+
+$$
+
+B_{\\pi/k}\\Subset B_{2\\pi/k},
+
+$$
+
+
+
+the atomic margin satisfies
+
+
+
+$$
+
+\\delta_{\\rm CO1}^2
+
+\\ge
+
+\\frac{48\\pi^3}{4\\pi^2+1}.
+
+$$
+
+
+
+After the frozen unitary pullback, a sufficiently small
+
+\\(C^{2,\\alpha}\\)-neighborhood retains a positive margin.
+
+
+
+\*\*Status:\*\* `PROVED_SCOPED`.
+
+
+
+### 6.6 Exact route no-go results
+
+
+
+There is no universal geometry-independent sign or uniform coercivity
+
+theorem for \\(\\mathcal S_\\Omega\\) of the proposed type; the concentric-sphere
+
+model gives
+
+
+
+$$
+
+\\mathcal S_\\Omega 1
+
+=
+
+\-\\frac{\\sin t\\,e^{-it}}{k}.
+
+$$
+
+
+
+At an outer single-layer resonance,
+
+
+
+$$
+
+p_+\\in V_{++}\\ker\\mathcal S_\\Omega
+
+$$
+
+
+
+implies only the coset statement
+
+
+
+$$
+
+q_{\\rm physical}
+
+\\in
+
+\\ker\\mathcal S_\\Omega+\\ker V_{++}.
+
+$$
+
+
+
+It does not identify an arbitrary density with the physical Neumann trace.
+
+
+
+\*\*Status:\*\* `PROVED_NO_GO`.
+
+
+
+\---
+
+
+
+## 7. Frozen outer-sphere auxiliary route
+
+
+
+This route is not the active project route.
+
+
+
+### 7.1 Threshold strip
+
+
+
+Let \\(\\alpha\\) be the first positive zero of spherical \\(j_1\\). On
+
+
+
+$$
+
+\[\\alpha,\\alpha+10^{-16}]
+
+\\times
+
+\[1/8,7/8],
+
+$$
+
+
+
+the two axial fields satisfy
+
+
+
+$$
+
+|B_\\sigma(R,y)|>0.034,
+
+\\qquad
+
+\\sigma=\\pm1.
+
+$$
+
+
+
+\*\*Status:\*\* `PROVED_SCOPED`.
+
+
+
+### 7.2 Central compact atlas
+
+
+
+On
+
+
+
+$$
+
+C=\[\\alpha,81/10]\\times\[1/8,7/8],
+
+$$
+
+
+
+the available ROUND018 master certifies
+
+
+
+$$
+
+Z_+^C=\\varnothing,
+
+\\qquad
+
+Z_-^C=\\{(R_\*,y_\*)\\},
+
+$$
+
+
+
+where the negative-axis root is unique and regular. Hence the two
+
+\\(R\\)-projections do not meet on \\(C\\).
+
+
+
+\*\*Status:\*\* `PROVED_SCOPED`.
+
+
+
+### 7.3 Positive boundary strip
+
+
+
+The available ROUND019 finite-radius master certifies
+
+
+
+$$
+
+Z_+^{\[\\alpha,81/10]\\times\[7/8,1)}
+
+=
+
+\\varnothing.
+
+$$
+
+
+
+The origin strip
+
+
+
+$$
+
+\[\\alpha,81/10]\\times(0,1/8)
+
+$$
+
+
+
+remains unresolved.
+
+
+
+\*\*Status:\*\* `PROVED_SCOPED_WITH_OPEN_COMPLEMENT`.
+
+
+
+### 7.4 PAIR019 analytic checkpoint
+
+
+
+The Borel–Laplace identities, Stokes decomposition, weighted
+
+hypergeometric representations, and the stated all-mode \\(\\rho_n\\) bound are
+
+retained only in the precise scopes reproduced in the assimilated master.
+
+
+
+`PAIR019_FINAL_MASTER.md` is missing, and 41 of the 46 replay-manifest
+
+payloads were not supplied. The local `PAIR019_STOKES_DOUBLING` problem is a
+
+route-local checkpoint, not the project first open arrow.
+
+
+
+\*\*Status:\*\* `CHECKPOINT`.
+
+
+
+\---
+
+
+
+## 8. Revoked claims
+
+
+
+The following claims are not canonical.
+
+
+
+1. \\(b_j=\\partial_{\\nu_j}\\Phi_R\\).
+
+   Correct: \\(\\partial_{\\nu_j}\\Phi_R=2b_j\\).
+
+
+
+2. The inner diagonal real-range equation implies the outer cross-wall
+
+   coefficient-one trace.
+
+
+
+3. An unconditional inverse \\(V_{--}^{-1}\\) exists at an inner Dirichlet
+
+   resonance.
+
+
+
+4. The original ROUND027 F0 quadratic form is correctly typed.
+
+
+
+5. The fixed-\\(k\\) dimension of \\(\\ker\\mathcal S_\\Omega\\) is stable under
+
+   arbitrary smooth wall perturbations.
+
+
+
+6. Full collision-N2 can be used as the starting assumption for an atomic
+
+   collision detector.
+
+
+
+7. \\(J\\circ T_+\\) is the transported feature map.
+
+
+
+8. PRE-N2 feature rank must be one or two.
+
+
+
+9. Positivity of the radiation Gramian implies a positive coefficient-one
+
+   atomic distance.
+
+
+
+10. An arbitrary resonant single-layer density is the physical Neumann
+
+    trace.
+
+
+
+11. The \\(t_\*\\) arbitrary-density model is a coefficient-one
+
+    counterexample.
+
+
+
+12. Abstract unitarity, reciprocity, and time reversal force
+
+    \\(\\Delta_A=0\\).
+
+
+
+13. A generalized Herglotz or standing-wave double nodal sheet is a true
+
+    plane-wave counterexample.
+
+
+
+14. A finite real jet or one vanishing cap determinant certifies a real
+
+    analytic cap.
+
+
+
+15. The interior evaluation of the same exterior CFIE potential equals the
+
+    outgoing punctured-ball continuation.
+
+
+
+16. Failure of the W3 regularity transfer proves physical nonexistence.
+
+
+
+\---
+
+
+
+## 9. Failed or frozen route families
+
+
+
+### Frozen after exact failure
+
+
+
+\* pure antipodal outgoing replacement of the mandatory atom-plus-tail
+
+  channel;
+
+\* abstract unitarity/reciprocity rank-collapse proof;
+
+\* universal local cross-boundary finite-jet pairing;
+
+\* universal Schur sign/coercivity;
+
+\* W3 physical-transfer implication;
+
+\* direct interior-CFIE substitution;
+
+\* finite-jet cap certification;
+
+\* Herglotz-to-plane-wave compact continuation.
+
+
+
+### Frozen auxiliary route
+
+
+
+\* outer-sphere PA0/Stokes computation;
+
+\* high-\\(R\\) and origin-strip paired-axis classification.
+
+
+
+These records remain available but may not displace the current active
+
+route without an explicit root adjudication.
+
+
+
+\---
+
+
+
+## 10. Active route
+
+
+
+```text
+
+ACTIVE_ROUTE =
+
+SYMMETRY_NEUTRAL_PRE_N2_ATOMIC_TRACE_MEMBERSHIP
+
+```
+
+
+
+Work with a strict-nested pair satisfying only
+
+
+
+$$
+
+\\dim_{\\mathbb C}E_k(\\Omega)=2.
+
+$$
+
+
+
+Do not assume a collision.
+
+
+
+The active mathematical decision is
+
+
+
+$$
+
+q_{+,d}\\in T_+E_k(\\Omega)
+
+\\quad\\text{or}\\quad
+
+q_{+,d}\\notin T_+E_k(\\Omega).
+
+$$
+
+
+
+The permitted next theorem must do one of the following:
+
+
+
+1. derive an explicit symmetry-neutral functional or positive margin proving
+
+   nonmembership on a rigorously stated class; or
+
+
+
+2. construct an exact symmetry-neutral accidental-doublet pair satisfying
+
+   the zero-membership equation and all original coefficient-one scattering
+
+   requirements.
+
+
+
+Only after zero membership is established may the feature rank-one/rank-two
+
+fork be used.
+
+
+
+\---
+
+
+
+## 11. Next allowed action
+
+
+
+```text
+
+NEXT_ALLOWED_ACTION =
+
+Work only on a symmetry-neutral PRE-N2 spectral doublet and prove an
+
+explicit positive atomic margin or exact zero membership for
+
+q_(+,d) in T_+E_k(Omega). Apply the rank-one/rank-two fork only after
+
+that membership gate.
+
+```
+
+
+
+```text
+
+PAIR_REQUIRED = false
+
+NUMERICAL_SEED_SEARCH = NOT_AUTHORIZED
+
+NEW_ROUTE_FAMILY = NOT_AUTHORIZED_WITHOUT_ROOT_ADJUDICATION
+
+```
