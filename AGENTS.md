@@ -65,3 +65,25 @@ A completed lane must provide:
 ## Completion condition
 
 A task is complete only when its declared `done_when` conditions are met. Otherwise return `CHECKPOINT` and name exactly one first open arrow.
+
+## Device and quota routing
+
+- Device A is the only Rethlas device and is the GitHub owner/root adjudicator for canonical decisions and final merges.
+- Route ordinary discovery, derivation, counterexample search, literature audit, hostile review, and non-local code to Device B first; consume Device A quota only when its unique Rethlas or root role is needed.
+- A lack of evidence from a standard mathematical tool is not evidence that a mathematical statement is false.
+- Missing evidence and a false claim are distinct audit findings and must be reported separately.
+
+## Branch and path policy
+
+- Branch names use exactly one of `author/*`, `audit/*`, `blind/*`, `rethlas/*`, `root/*`, or `infra/*`.
+- Ordinary collaboration uses the root repository, issues, pull requests, and CI. A strict blind task uses a separate sanitized blind repository: branch isolation is not source isolation.
+- Only the root adjudicator may modify `control/**`; non-root branches must not modify canonical control state.
+- ZIP transfer is limited to strict blind packages and final immutable archives, never ordinary round-to-round collaboration.
+- A route-local result must not be promoted to a terminal or global result without root adjudication and the required evidence.
+
+## Code Review Rules
+
+- Authors and final auditors must be separate; the auditor independently reconstructs dependencies and identifies the first unsupported line.
+- Reviews must distinguish byte changes, hypotheses, dependencies, scope, and proof/computation evidence.
+- No review may promote a claim merely because a model summary, a small residual, a graph, or consensus appears favorable.
+- Final merge remains a Device A / root-adjudicator action after required checks and independent review pass.
