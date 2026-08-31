@@ -16,27 +16,48 @@ The other outcomes are rejected:
 
 - UA_GLOBAL_001_PROVED: rejected because no step forbids a compact slice-balanced, phase-twisting physical pocket.
 - UA_GLOBAL_001_REFUTED_BY_EXACT_PHYSICAL_POCKET: rejected because no exact coefficient-one physical pocket was constructed.
-- CHECKPOINT_NO_NEW_THEOREM: rejected because B1 and D1 are fully proved and strengthen the frozen necessary conditions.
+- CHECKPOINT_NO_NEW_THEOREM: rejected solely because D1 is a genuinely new
+  scope extension. B1 is a fully proved explicit corollary of the frozen
+  current theorem, not a new theorem.
 
-## Audit of Theorem B1
+## Audit of corollary B1
 
 ### Attack B1-a — hidden boundary regularity
 
 No normal trace on \(\partial G\) is used. Since \(u|_G\in H_0^1(G)\), multiplication by a smooth real \(\phi\) preserves \(H_0^1(G)\). The weak Helmholtz equation can be tested with \(\phi u\) under the standard conjugate convention. Its imaginary part is exactly
 
 \[
-\int_G\operatorname{Im}(\overline u\nabla u)\cdot\nabla\phi=0.
+\int_G\operatorname{Im}(\overline u\nabla u)\cdot\nabla\phi\,dx=0.
 \]
 
 The product \(J\) is in \(L^1\) by Cauchy--Schwarz, so zero extension and distributional divergence are legitimate for arbitrary \(G\).
 
 ### Attack B1-b — flux asserted on singular slices
 
-The theorem says “almost every \(t\),” never every \(t\). Coarea applies to the \(L^1\) field. The sliced flux \(F_e\) is an \(L_c^1(\mathbb R)\) distribution with derivative zero, hence an almost-everywhere constant; compact support forces that constant to be zero.
+Define the active set exactly by
+
+\[
+I_e=\left\{t\in\mathbb R:
+\mathcal H^2\bigl(G\cap\{e\cdot x=t\}\bigr)>0\right\}.
+\]
+
+The corollary says “almost every \(t\),” never every \(t\). Coarea applies
+to the \(L^1\) field. The sliced flux \(F_e\) is an
+\(L_c^1(\mathbb R)\) distribution with derivative zero, hence an
+almost-everywhere constant; compact support forces that constant to be zero.
 
 ### Attack B1-c — unjustified sign change
 
-For \(e=d\), \(d\cdot J\) is real analytic in the connected exterior. It is not identically zero because it converges uniformly to \(k\) at infinity. A nonzero real-analytic function has a three-dimensional measure-zero zero set. Fubini gives a surface-measure-zero zero set on almost every slice. A nonempty slice of the open set \(G\) has positive surface measure. Zero integral plus nonzero almost everywhere forces positive and negative subsets. The claim is correctly restricted to almost every nonempty slice.
+This sign conclusion is not part of the general weak-Helmholtz scope.  It is
+made only after imposing the exact coefficient-one physical field, outgoing
+radiation in the connected exterior, and the frozen uniform far-field
+asymptotic. Then, for \(e=d\), \(d\cdot J\) is real analytic in the
+connected exterior and is not identically zero because it converges uniformly
+to \(k\) at infinity. A nonzero real-analytic function has a
+three-dimensional measure-zero zero set. Fubini gives a
+surface-measure-zero zero set for Lebesgue-almost every \(t\in I_d\). Zero
+integral plus nonzero almost everywhere forces positive and negative subsets.
+No sign assertion is made on exceptional or zero-area slices.
 
 ### Attack B1-d — slab argument uses the wrong norm
 
@@ -44,9 +65,17 @@ If \(d\cdot x=t>R_0\), then \(|x|\ge t>R_0\); the entire hyperplane slice lies i
 
 ### Attack B1-e — repackaging frozen progress
 
-ROUND009 (7.53)--(7.55) gives divergence/current balance integrated over the whole pocket and a finite-region negative point. It does not state the Radon/coarea conclusion \(F_e(t)=0\) for all directions, almost-every-slice sign change, longitudinal Laplace moments, or slab confinement. B1 is therefore a strict necessary-condition strengthening and excludes a nontrivial candidate class.
+ROUND009 (7.52) already gives the distributionally divergence-free zero
+extension of the current. Coarea yields the Radon-resolved conclusion
+\(F_e(t)=0\), the longitudinal moments, and, after adding the physical
+hypotheses, the almost-every-active-slice sign change and slab confinement.
+Those consequences are a strict necessary-condition strengthening, but they
+are an explicit corollary of the frozen theorem and not a new independent
+mechanism.
 
-B1_STATUS = PROVED_CANDIDATE_NEW_SCOPED_THEOREM
+B1_CORRECTNESS = CORRECT_AFTER_SCOPE_COMPLETION_AND_NOTATION_REPAIR
+
+B1_NOVELTY = NEW_EXPLICIT_COROLLARY_OF_FROZEN_CURRENT_THEOREM
 
 ## Audit of Theorem D1
 
@@ -70,9 +99,22 @@ uniformly at infinity. Choosing \(x_n=t_nd\) with the sine equal to one contradi
 
 ### Attack D1-d — global overreach
 
-D1 is stated only for a relatively open \(C^2\) patch compactly inside the physical exterior. It does not regularize a capacitary wall and does not exclude an everywhere phase-varying trace. Its relation to frozen multiplicity is stated: it is the new boundary-local strengthening, not a global pocket theorem.
+D1 is stated only for a relatively open \(C^2\) patch compactly inside the
+physical exterior. It does not regularize a capacitary wall and does not
+exclude an everywhere phase-varying trace.
 
-D1_STATUS = PROVED_CANDIDATE_NEW_SCOPED_THEOREM
+ROUND009, Theorem 7.1 already proves real-linear independence of
+\(\operatorname{Re}q\) and \(\operatorname{Im}q\) on every nonempty open
+subpatch of an exposed discrepancy wall arising from a two-obstacle collision.
+D1 reuses exactly that Cauchy/UCP/plane-wave-asymptotic mechanism. Its genuinely
+new content is the strictly larger hypothesis: any regular interior nodal-wall
+patch of one physical field, not necessarily a collision wall. The shared
+mechanism is not new, and the result remains inapplicable to wholly singular or
+merely capacitary walls.
+
+D1_CORRECTNESS = PASS
+
+D1_NOVELTY = GENUINELY_NEW_SCOPE_EXTENSION
 
 ## Rejected proof routes
 
@@ -127,7 +169,7 @@ The first unsupported arrow is:
 \text{coefficient-one physical provenance and outgoing radiation}\\
 +\ \text{arbitrary }H_0^1\text{ pocket}\\
 +\ \text{zero current flux on almost every affine slice}\\
-+\ \text{slice-by-slice backflow and field-dependent confinement}\\
++\ \text{backflow for a.e. }t\in I_d\text{ and field-dependent confinement}\\
 +\ \text{nonconstant Neumann phase on every regular wall patch}
 \end{gathered}
 \Longrightarrow

@@ -4,7 +4,11 @@
 
 The global target allows an arbitrary bounded connected open \(G\) and only the capacity condition \(u|_G\in H_0^1(G)\).  Regular-wall arguments below therefore state their extra hypotheses explicitly.  Four distinct plans were attempted before synthesis.
 
-## New Theorem D1 — local normal-phase variation
+## New Theorem D1 — local normal-phase variation (genuine scope extension)
+
+`D1_CORRECTNESS = PASS`
+
+`D1_NOVELTY = GENUINELY_NEW_SCOPE_EXTENSION`
 
 **Statement.**  Suppose a hypothetical pocket boundary contains a relatively open \(C^2\) hypersurface patch
 
@@ -48,6 +52,21 @@ But the uniform far-field expansion implies
 Along a sequence \(x_n=t_nd\to\infty\) for which the sine equals one, this is impossible.  Thus (D1.1) is false.  The case \(q=0\) is included.  \(\square\)
 
 **What this excludes.**  The theorem eliminates every regular physical pocket whose complex Neumann trace lies locally in one fixed real line.  The frozen multiplicity-two result rules out a globally constant-phase eigenrestriction; D1 is the boundary-local strengthening obtained by Cauchy uniqueness.  It does not address an everywhere phase-twisting trace or a wholly singular/capacitary wall.
+
+### Exact attribution and novelty boundary
+
+ROUND009, Theorem 7.1 already proves that \(\operatorname{Re}q\) and
+\(\operatorname{Im}q\) are real-linearly independent on every nonempty open
+subpatch of an exposed discrepancy wall produced by a two-obstacle collision.
+Its proof uses the same Cauchy-uniqueness, connected-exterior UCP, and
+coefficient-one plane-wave asymptotic mechanism used above.  That shared
+mechanism is frozen progress and is not new here.
+
+D1 has a strictly larger hypothesis: it applies to any relatively open regular
+interior nodal-wall patch of one physical field, whether or not the wall comes
+from a collision with a second obstacle.  This scope extension, rather than the
+proof mechanism, is why `D1_NOVELTY = GENUINELY_NEW_SCOPE_EXTENSION`.  D1 makes
+no claim about a wholly singular or merely capacitary wall.
 
 ## Plan D2 — simplicity and constant phase
 
@@ -131,4 +150,9 @@ The target's \(H_0^1(G)\) hypothesis does not yield a globally smooth, embedded,
 
 `LANE_D_FINAL = NEW_SCOPED_THEOREM_WITH_EXACT_GLOBAL_BLOCKER`
 
-The new scoped theorem is D1.  The exact global blocker is an everywhere phase-twisting normal trace on every regular wall patch, coupled through the nonlocal affine physical equation (D4.2), with singular-capacitary pockets still included in the global quantifier.  No physical pocket was constructed and no deterministic certificate is required.
+The sole new scoped theorem is D1, with `D1_CORRECTNESS = PASS` and
+`D1_NOVELTY = GENUINELY_NEW_SCOPE_EXTENSION`.  The exact global blocker is an
+everywhere phase-twisting normal trace on every regular wall patch, coupled
+through the nonlocal affine physical equation (D4.2), with
+singular-capacitary pockets still included in the global quantifier.  No
+physical pocket was constructed and no deterministic certificate is required.

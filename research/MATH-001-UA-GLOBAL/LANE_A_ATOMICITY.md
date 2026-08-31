@@ -88,10 +88,20 @@ with real-analytic odd \(\phi\) satisfying \(\phi(\pm d)=0\), is nontrivial whil
 
 ## Plan A3 — exact boundary-source self-consistency
 
-For a smooth physical obstacle write
+Let \(\nu_D\) be the unit normal to \(\partial D\) pointing outward from
+\(D\) into \(X_D\), and set \(q_D=\partial_{\nu_D}u_D\) on
+\(\partial D\).  Freeze
 
 \[
-u=p_d-S_{\partial D}q_D,qquad
+S_\Gamma\rho(x)=\int_\Gamma\Phi_k^+(x-y)\rho(y)\,dS_y,
+\qquad (\Delta+k^2)\Phi_k^+=-\delta.
+\]
+
+With this orientation and sign convention, exterior Green representation gives
+\(u_D^s=-S_{\partial D}q_D\).  Thus, for a smooth physical obstacle,
+
+\[
+u=p_d-S_{\partial D}q_D,\qquad
 V_{\partial D}q_D=p_d|_{\partial D},
 \qquad p_d=e^{ikd\cdot x}.
 \tag{A5}

@@ -73,22 +73,32 @@ The frequency derivative detects the source:
 
 for compactly contained pockets. This is an off-shell identity and an arbitrary-pocket analogue of the already frozen ROUND026 crossing; it does not decide one fixed-frequency column.
 
-## Step 2 — new hyperplane-resolved current theorem
+## Step 2 — explicit hyperplane-resolved current corollary
 
-Define
+For any bounded connected open \(G\subset\mathbb R^3\) and any weak
+Helmholtz solution \(u\in H_0^1(G)\), define
 
 \[
-J=\operatorname{Im}(\overline u_D\nabla u_D).
+J=\operatorname{Im}(\overline u\nabla u).
 \]
 
-For every real smooth \(\phi\), the weak equation tested by \(\phi u_D\), followed by taking the imaginary part, gives
+ROUND009 (7.52) already proves that testing the weak equation by \(\phi u\)
+for every real smooth \(\phi\), then taking the imaginary part, gives
 
 \[
-\int_GJ\cdot\nabla\phi\,dx=0.
+\int_G J\cdot\nabla\phi\,dx=0.
 \tag{M4}
 \]
 
-Because \(J\in L^1(G)\), its zero extension is a compactly supported distributionally divergence-free field. For \(e\in S^2\), coarea defines
+Because \(J\in L^1(G)\), its zero extension is a compactly supported
+distributionally divergence-free field. For \(e\in S^2\), set
+
+\[
+I_e=\left\{t\in\mathbb R:
+\mathcal H^2\bigl(G\cap\{e\cdot x=t\}\bigr)>0\right\},
+\]
+
+and use coarea to define
 
 \[
 F_e(t)=\int_{G\cap\{e\cdot x=t\}}e\cdot J\,d\mathcal H^2
@@ -101,7 +111,16 @@ for almost every \(t\). Equation (M4) implies \(F_e'=0\) in distributions. Since
 \tag{M5}
 \]
 
-This is Theorem B1. It strictly strengthens the frozen identity \(\int_GJ=0\). For \(e=d\), analyticity and \(d\cdot J\to k\) imply that \(d\cdot J\) has both signs on almost every nonempty slice. If \(R_0\) satisfies \(d\cdot J>k/2\) outside \(B_{R_0}\), then
+This is B1, a new explicit corollary of the frozen distributional current
+theorem, not a new theorem.  Up to (M5), no physical incidence is used.
+
+Now specialize to the exact coefficient-one physical field \(u=u_D\), with
+outgoing remainder in the connected exterior and the frozen uniform
+far-field asymptotic.  For \(e=d\), analyticity and
+\(d\cdot J\to k\) imply that \(d\cdot J\) has both signs for
+Lebesgue-almost every \(t\in I_d\).  No sign assertion is made for
+exceptional \(t\) or for zero-area slices. If \(R_0\) satisfies
+\(d\cdot J>k/2\) outside \(B_{R_0}\), then
 
 \[
 \boxed{G\subset\{|d\cdot x|\le R_0\}.}
@@ -111,9 +130,9 @@ This is Theorem B1. It strictly strengthens the frozen identity \(\int_GJ=0\). F
 The gauged field \(v=e^{-ikd\cdot x}u_D\) obeys
 
 \[
-\int_{G_t}d\cdot J[v]\,d\mathcal H^2
-=-k\int_{G_t}|v|^2\,d\mathcal H^2
-\quad\text{a.e.}
+\int_{G\cap\{d\cdot x=t\}}d\cdot J[v]\,d\mathcal H^2
+=-k\int_{G\cap\{d\cdot x=t\}}|v|^2\,d\mathcal H^2
+\quad\text{for a.e. }t\in\mathbb R.
 \tag{M7}
 \]
 
@@ -141,7 +160,15 @@ at infinity, a contradiction along a sequence of points parallel to \(d\). There
 \tag{M8}
 \]
 
-This is Theorem D1. It is a boundary-local strengthening of the frozen global multiplicity-two condition. It does not cover an everywhere phase-twisting trace or a wholly singular capacitary wall.
+This is Theorem D1. ROUND009, Theorem 7.1 already proves real-linear
+independence of \(\operatorname{Re}q\) and \(\operatorname{Im}q\) on every
+nonempty open subpatch of an exposed discrepancy wall produced by a
+two-obstacle collision, using the same Cauchy/UCP/asymptotic mechanism. D1
+reuses that frozen mechanism but extends the hypothesis to any regular
+interior nodal-wall patch of a single physical field, whether or not it comes
+from a collision. This strictly larger hypothesis is why
+`D1_NOVELTY = GENUINELY_NEW_SCOPE_EXTENSION`. It does not cover an everywhere
+phase-twisting trace or a wholly singular capacitary wall.
 
 ## Step 4 — construction audit
 
@@ -169,7 +196,22 @@ On an analytic wall, arbitrary analytic complex normal data determine a local He
 
 starts a recursion for all normal jets. Hence local analyticity and finite jets do not encode the incoming atom.
 
-For a smooth pocket, the normal trace belongs to the ordinary interior-eigenvalue kernel of the single-layer map. The missing condition remains the affine coupling
+For a smooth pocket, the normal trace belongs to the ordinary
+interior-eigenvalue kernel of the single-layer map. Before fixing the affine
+coupling, let \(\nu_D\) be the unit normal to \(\partial D\) pointing
+outward from \(D\) into \(X_D\), set
+\(q_D=\partial_{\nu_D}u_D\), and freeze
+
+\[
+S_\Gamma\rho(x)=\int_\Gamma\Phi_k^+(x-y)\rho(y)\,dS_y,
+\qquad (\Delta+k^2)\Phi_k^+=-\delta.
+\]
+
+Exterior Green representation then gives
+\(u_D^s=-S_{\partial D}q_D\), hence
+\(u_D=p_d-S_{\partial D}q_D\) and
+\(V_{\partial D}q_D=p_d|_{\partial D}\). The missing condition remains the
+affine coupling
 
 \[
 V_{\partial D}q_D=p_d|_{\partial D},\qquad
@@ -200,12 +242,22 @@ The hostile synthesis accepts exactly:
 \boxed{\texttt{NEW_SCOPED_THEOREM_WITH_EXACT_GLOBAL_BLOCKER}.}
 \]
 
-New candidate theorems:
+The sole new candidate theorem is:
 
-1. B1 — hyperplane-resolved current cancellation, almost-every-slice sign change, and field-dependent slab confinement for arbitrary \(H_0^1\) pockets.
-2. D1 — local normal-phase variation on every regular interior pocket-wall patch.
+1. D1 — local normal-phase variation on every regular interior pocket-wall
+   patch, a genuinely new scope extension of ROUND009, Theorem 7.1.
 
-Neither theorem proves UA-GLOBAL-001. No exact physical pocket was constructed. Terminal uniqueness and terminal counterexample booleans therefore remain false.
+The new explicit corollary is:
+
+1. B1 — hyperplane-resolved current cancellation for every bounded connected
+   open \(G\) and weak Helmholtz \(u\in H_0^1(G)\), plus
+   almost-every-active-slice sign change and field-dependent slab confinement
+   after imposing the coefficient-one physical hypotheses.
+
+Neither D1 nor B1 proves UA-GLOBAL-001. The final outcome remains
+`NEW_SCOPED_THEOREM_WITH_EXACT_GLOBAL_BLOCKER` solely because D1 is a new
+theorem. No exact physical pocket was constructed. Terminal uniqueness and
+terminal counterexample booleans therefore remain false.
 
 ## First unproved implication
 
@@ -217,7 +269,7 @@ The first remaining arrow is
 u_D=e^{ikd\cdot x}+u_D^s,\quad u_D^s\text{ outgoing},\\
 u_D|_G\in H_0^1(G),\\
 F_e(t)=0\text{ a.e. for every }e,\\
-d\cdot J\text{ has both signs on a.e. active }d\text{-slice},\\
+d\cdot J\text{ has both signs for a.e. }t\in I_d,\\
 G\subset\{|d\cdot x|\le R_0\},\\
 \partial_\nu u_D\text{ phase-twists on every regular wall patch}
 \end{gathered}
