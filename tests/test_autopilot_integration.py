@@ -55,10 +55,13 @@ ALLOWED_PATHS = automation/smoke-output/**
                     print('yuezidd-eng')
                 elif a[:2] == ['api', 'repos/ddd99-debug/single-far-field-root']:
                     print('ddd99-debug/single-far-field-root')
+                elif a and a[0] == 'api' and 'check-runs' in a[-1]:
+                    emit({'check_runs': [
+                        {'name': 'Validate research PR policy', 'status': 'completed', 'conclusion': 'success'},
+                        {'name': 'test', 'status': 'completed', 'conclusion': 'success'},
+                    ]})
                 elif a[:2] == ['api', '--paginate']:
                     emit([[]])
-                elif a and a[0] == 'api' and 'check-runs' in a[-1]:
-                    emit({'check_runs': [{'name': 'required', 'status': 'completed', 'conclusion': 'success'}]})
                 elif a[:2] == ['label', 'list']:
                     emit([])
                 elif a[:2] == ['issue', 'view']:
@@ -92,16 +95,18 @@ ALLOWED_PATHS = automation/smoke-output/**
                 from pathlib import Path
                 a = sys.argv[1:]
                 if a == ['--version']:
-                    print('fake-codex 1.0')
-                elif a == ['--help']:
-                    print('exec --model')
-                elif a and a[0] == 'probe':
-                    print('profile probe ok')
+                    print('fake-codex 1.0 --model')
+                elif a == ['--help'] or a == ['exec', '--help']:
+                    print('exec --model --output-schema --output-last-message')
                 elif a and a[0] == 'exec':
                     target = Path.cwd() / 'automation' / 'smoke-output' / 'proof.txt'
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_text('safe smoke output\\n')
-                    print(json.dumps({'verdict': 'SUCCESS', 'summary': 'ok', 'commit_message': 'AUTOPILOT smoke output', 'tests': [], 'pr_title': 'smoke', 'pr_body': 'fixture'}))
+                    result = {'verdict': 'SUCCESS', 'summary': 'ok', 'commit_message': 'AUTOPILOT smoke output', 'tests': [], 'pr_title': 'smoke', 'pr_body': 'fixture'}
+                    schema = json.loads(Path(a[a.index('--output-schema') + 1]).read_text())
+                    if schema['required'] == ['verdict']:
+                        result = {'verdict': 'DRY_RUN_OK'}
+                    Path(a[a.index('--output-last-message') + 1]).write_text(json.dumps(result))
                 else:
                     raise SystemExit(2)
             """), encoding="utf-8")
@@ -124,28 +129,37 @@ ALLOWED_PATHS = automation/smoke-output/**
                 planner_enabled = false
                 rethlas_enabled = false
                 rethlas_command = ["disabled"]
-                required_checks = ["required"]
+                [autopilot.required_checks]
+                MATHEMATICAL = ["Validate research PR policy"]
+                INFRASTRUCTURE = ["Validate research PR policy", "test"]
 
                 [profiles]
                 math_author = "Sol"
+                math_planner = "Sol-planner"
                 math_audit = "Sol-audit"
                 infra = "Terra"
                 mechanical = "Luna"
 
                 [profile_args]
                 math_author = ["exec", "Sol"]
+                math_planner = ["exec", "Sol-planner"]
                 math_audit = ["exec", "Sol-audit"]
                 infra = ["exec", "Terra"]
                 mechanical = ["exec", "Luna"]
 
                 [profile_probes]
-                math_author = ["probe", "Sol"]
-                math_audit = ["probe", "Sol-audit"]
-                infra = ["probe", "Terra"]
-                mechanical = ["probe", "Luna"]
+                math_author = ["exec", "Sol"]
+                math_planner = ["exec", "Sol-planner"]
+                math_audit = ["exec", "Sol-audit"]
+                infra = ["exec", "Terra"]
+                mechanical = ["exec", "Luna"]
 
                 [profile_capabilities.math_author]
                 workspace_mode = "workspace-write"
+                network_enabled = false
+                merge_enabled = false
+                [profile_capabilities.math_planner]
+                workspace_mode = "read-only"
                 network_enabled = false
                 merge_enabled = false
                 [profile_capabilities.math_audit]

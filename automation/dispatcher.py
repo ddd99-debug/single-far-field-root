@@ -43,9 +43,14 @@ ROLE_PROFILES = {
     # Device A has no author/planner/mechanical invocation in v1; Rethlas is a
     # hard checkpoint before a runner can be selected.
     "A": ("math_audit",),
-    # Planner is deliberately routed through the B mathematical profile.
-    "B": ("math_author", "infra", "mechanical"),
+    # The planner is intentionally distinct: it is Sol/max but read-only.
+    "B": ("math_author", "math_planner", "infra", "mechanical"),
 }
+REQUIRED_CHECKS_BY_KIND = {
+    "MATHEMATICAL": ("Validate research PR policy",),
+    "INFRASTRUCTURE": ("Validate research PR policy", "test"),
+}
+ROOT_AUTHORIZATION_VERSION = "v1"
 
 
 class DispatchError(RuntimeError):
@@ -97,10 +102,18 @@ class Config:
     rethlas_command: list[str]
     profiles: Mapping[str, Profile]
     validations: Mapping[str, list[str]]
-    required_checks: tuple[str, ...]
+    required_checks: Mapping[str, tuple[str, ...]]
+    python_binary: str = "python3"
 
     def active_profiles(self) -> tuple[str, ...]:
         return ROLE_PROFILES[self.role]
+
+    def checks_for(self, task: Task) -> tuple[str, ...]:
+        """Select the immutable task-class check set, never a mutable repair set."""
+        try:
+            return tuple(self.required_checks[task.task_kind])
+        except KeyError as error:
+            raise DispatchError("missing required checks for task class " + task.task_kind) from error
 
     @classmethod
     def from_toml(cls, path: Path) -> "Config":
@@ -142,7 +155,15 @@ class Config:
             )
         if len({profile.arguments for profile in configured_profiles.values()}) != len(configured_profiles):
             raise DispatchError("each local model/reasoning profile requires a distinct exact invocation array")
-        required_checks = tuple(_list(core.get("required_checks"), "required_checks"))
+        configured_checks = core.get("required_checks")
+        if not isinstance(configured_checks, dict):
+            raise DispatchError("required_checks must be an explicit task-class TOML table")
+        required_checks: dict[str, tuple[str, ...]] = {}
+        for task_kind, expected in REQUIRED_CHECKS_BY_KIND.items():
+            checks = tuple(_list(configured_checks.get(task_kind), "required_checks." + task_kind))
+            if checks != expected:
+                raise DispatchError("required_checks.{} must be exactly {}".format(task_kind, ", ".join(expected)))
+            required_checks[task_kind] = checks
         return cls(
             role=role, repository=_text(core.get("repository"), "repository"),
             clone_path=_path(core.get("clone_path"), "clone_path"),
@@ -158,6 +179,7 @@ class Config:
             rethlas_command=_list(core.get("rethlas_command", ["disabled"]), "rethlas_command"),
             profiles=configured_profiles, validations=clean_validations,
             required_checks=required_checks,
+            python_binary=_text(core.get("python_binary", "python3"), "python_binary"),
         )
 
 
@@ -258,6 +280,134 @@ class Dispatcher:
             raise DispatchError("root author identity does not match its immutable contract")
         return source, payload
 
+    @staticmethod
+    def _task_body(raw: Mapping[str, str]) -> str:
+        """Render metadata deterministically; never render untrusted prose."""
+        return "\n".join("{} = {}".format(name, value) for name, value in raw.items())
+
+    @staticmethod
+    def _root_authorization_marker(root_gate_issue: int, task_id: str) -> str:
+        return "<!-- sff-autopilot:root-authorize:{}:{}:{} -->".format(
+            ROOT_AUTHORIZATION_VERSION, root_gate_issue, task_id,
+        )
+
+    @staticmethod
+    def _root_authorization_payload(root_gate_issue: int, authorized_issue_body: str,
+                                    authorized: Task) -> tuple[str, str]:
+        """Bind the exact issued task body and every mutable math boundary."""
+        payload = {
+            "version": ROOT_AUTHORIZATION_VERSION,
+            "root_gate_issue": root_gate_issue,
+            "root_author_task_id": authorized.task_id,
+            "authorized_issue_body": authorized_issue_body,
+            "authorized_issue_body_sha256": hashlib.sha256(authorized_issue_body.encode("utf-8")).hexdigest(),
+            "authorized_metadata": dict(authorized.raw),
+            "base_commit": authorized.base_commit,
+            "target_branch": authorized.target_branch,
+            "task_kind": authorized.task_kind,
+            "research_root": authorized.research_root or "",
+            "allowed_paths": list(authorized.allowed_paths),
+            "validations": list(authorized.validation_names),
+        }
+        encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return base64.urlsafe_b64encode(encoded).decode("ascii"), hashlib.sha256(encoded).hexdigest()
+
+    @staticmethod
+    def _root_authorization_comment(marker: str, root_gate_issue: int, authorized: Task,
+                                    payload_b64: str, digest: str) -> str:
+        payload = json.loads(base64.urlsafe_b64decode(payload_b64.encode("ascii")).decode("utf-8"))
+        return "\n".join((
+            marker,
+            "ROOT_AUTHORIZATION_VERSION = " + ROOT_AUTHORIZATION_VERSION,
+            "ROOT_GATE_ISSUE = " + str(root_gate_issue),
+            "ROOT_AUTHOR_TASK_ID = " + authorized.task_id,
+            "AUTHORIZED_AUTHOR_TASK_B64 = " + payload_b64,
+            "AUTHORIZED_AUTHOR_TASK_SHA256 = " + digest,
+            "AUTHORIZED_AUTHOR_ISSUE_BODY_SHA256 = " + str(payload["authorized_issue_body_sha256"]),
+            "BASE_COMMIT = " + authorized.base_commit,
+            "TARGET_BRANCH = " + authorized.target_branch,
+            "TASK_KIND = " + authorized.task_kind,
+            "RESEARCH_ROOT = " + (authorized.research_root or ""),
+            "ALLOWED_PATHS = " + ",".join(authorized.allowed_paths),
+            "VALIDATIONS = " + ",".join(authorized.validation_names),
+            "Root authorization is immutable data; Device B must verify this owner comment before claim or model execution.",
+        ))
+
+    @staticmethod
+    def _comment_fields(body: str) -> dict[str, str]:
+        fields: dict[str, str] = {}
+        for name, value in re.findall(r"(?m)^([A-Z][A-Z0-9_]*)\s*=\s*([^\r\n]+?)\s*$", body):
+            if name in fields:
+                raise DispatchError("duplicate root authorization comment field")
+            fields[name] = value
+        return fields
+
+    def _verify_root_owner_authorization(self, author_issue: Mapping[str, Any], root: Task) -> None:
+        """Accept one immutable owner-authored root authorization comment only.
+
+        The author task issue and the root-gate issue are independently
+        mutable GitHub objects.  The comment payload cryptographically binds
+        both, and GitHub's immutable comment author is the owner identity.
+        """
+        if root.task_kind != "MATHEMATICAL":
+            return
+        if root.root_gate_issue is None or root.root_gate_marker is None:
+            raise DispatchError("mathematical root task lacks immutable root authorization reference")
+        marker = self._root_authorization_marker(root.root_gate_issue, root.task_id)
+        if root.root_gate_marker != marker:
+            raise DispatchError("mathematical root task marker is not the current authorization version")
+        expected_body = str(author_issue.get("body", ""))
+        for comment in self.github.issue_comments(root.root_gate_issue):
+            if marker not in str(comment.get("body", "")):
+                continue
+            user = comment.get("user", {})
+            if not isinstance(user, dict) or user.get("login") != OWNER_A:
+                continue
+            try:
+                fields = self._comment_fields(str(comment.get("body", "")))
+                encoded = fields["AUTHORIZED_AUTHOR_TASK_B64"]
+                digest = fields["AUTHORIZED_AUTHOR_TASK_SHA256"]
+                raw = base64.urlsafe_b64decode(encoded.encode("ascii"))
+                payload = json.loads(raw.decode("utf-8"))
+            except (KeyError, ValueError, UnicodeDecodeError, json.JSONDecodeError) as error:
+                raise DispatchError("owner root authorization comment is malformed") from error
+            if (not re_full_sha(digest) or hashlib.sha256(raw).hexdigest() != digest or
+                    fields.get("ROOT_AUTHORIZATION_VERSION") != ROOT_AUTHORIZATION_VERSION or
+                    fields.get("ROOT_GATE_ISSUE") != str(root.root_gate_issue) or
+                    fields.get("ROOT_AUTHOR_TASK_ID") != root.task_id or
+                    fields.get("AUTHORIZED_AUTHOR_ISSUE_BODY_SHA256") != hashlib.sha256(expected_body.encode("utf-8")).hexdigest()):
+                raise DispatchError("owner root authorization digest did not verify")
+            expected = {
+                "version": ROOT_AUTHORIZATION_VERSION,
+                "root_gate_issue": root.root_gate_issue,
+                "root_author_task_id": root.task_id,
+                "authorized_issue_body": expected_body,
+                "authorized_issue_body_sha256": hashlib.sha256(expected_body.encode("utf-8")).hexdigest(),
+                "authorized_metadata": dict(root.raw),
+                "base_commit": root.base_commit,
+                "target_branch": root.target_branch,
+                "task_kind": root.task_kind,
+                "research_root": root.research_root or "",
+                "allowed_paths": list(root.allowed_paths),
+                "validations": list(root.validation_names),
+            }
+            if payload != expected:
+                raise DispatchError("owner root authorization does not match the full current author task")
+            # Redundant visible fields make a bad/mismatched comment fail
+            # closed even before an operator decodes the payload.
+            visible = {
+                "BASE_COMMIT": root.base_commit,
+                "TARGET_BRANCH": root.target_branch,
+                "TASK_KIND": root.task_kind,
+                "RESEARCH_ROOT": root.research_root or "",
+                "ALLOWED_PATHS": ",".join(root.allowed_paths),
+                "VALIDATIONS": ",".join(root.validation_names),
+            }
+            if any(fields.get(name) != value for name, value in visible.items()):
+                raise DispatchError("owner root authorization visible contract does not match")
+            return
+        raise DispatchError("mathematical author task lacks a matching owner root authorization comment")
+
     def _root_handoff(self, task: Task, issue: Mapping[str, Any]) -> tuple[Task, dict[str, Any], str, str, int, int]:
         """Return immutable root data for a first or later audit handoff."""
         if "ROOT_AUTHOR_CONTRACT_B64" in task.raw or "ROOT_AUTHOR_CONTRACT_SHA256" in task.raw:
@@ -298,6 +448,10 @@ class Dispatcher:
         root_issue = task.raw.get("ROOT_AUTHOR_ISSUE", "")
         if not root_issue.isdigit() or int(payload["source_issue"]) != int(root_issue):
             raise DispatchError("root author issue changed during task handoff")
+        if root.task_kind == "MATHEMATICAL" and (
+                task.raw.get("ROOT_GATE_ISSUE") != str(root.root_gate_issue) or
+                task.raw.get("ROOT_GATE_MARKER") != root.root_gate_marker):
+            raise DispatchError("root owner authorization reference was not carried through the chain")
 
     def _verify_author_provenance(self, issue: Mapping[str, Any], task: Task, action: str) -> None:
         author = self._author_login(issue)
@@ -315,14 +469,15 @@ class Dispatcher:
             root = self.github.issue(task.root_gate_issue)
             if root.get("state") != "OPEN" and root.get("state") != "CLOSED":
                 raise DispatchError("mathematical author root-gate is not a valid GitHub issue")
-            if not self.github.issue_comment_with_marker(task.root_gate_issue, task.root_gate_marker):
-                raise DispatchError("mathematical author root-gate provenance did not verify")
+            self._verify_root_owner_authorization(issue, task)
         if action == "B-repair":
             root, payload = self._read_root_contract(task)
             self._verify_root_chain(task, root, payload, require_repair=True)
+            self._verify_root_owner_authorization(self.github.issue(int(payload["source_issue"])), root)
         if action == "A-audit":
             root, payload = self._read_root_contract(task)
             self._verify_root_chain(task, root, payload, require_repair=False)
+            self._verify_root_owner_authorization(self.github.issue(int(payload["source_issue"])), root)
             expected = "<!-- sff-autopilot:audit-task:{}:{}:{} -->".format(payload["source_issue"], root.task_id, task.pr_head)
             if expected not in str(issue.get("body", "")):
                 raise DispatchError("audit issue lacks its canonical author-task marker")
@@ -393,7 +548,7 @@ class Dispatcher:
             "B-author": "infra" if task.branch_class == "infra" else "math_author",
             "B-repair": "infra" if task.branch_class == "infra" else "math_author",
             "A-audit": "math_audit", "A-root-gate": "math_audit",
-            "B-planner": "math_author", "A-rethlas": "mechanical",
+            "B-planner": "math_planner", "A-rethlas": "mechanical",
         }[action]
         try:
             if key not in self.config.profiles:
@@ -459,6 +614,11 @@ class Dispatcher:
         marker = "<!-- sff-autopilot:audit-task:{}:{}:{} -->".format(root_issue, root.task_id, pr["headRefOid"])
         if self.github.issue_with_marker(marker):
             return
+        root_auth = ""
+        if root.task_kind == "MATHEMATICAL":
+            root_auth = "ROOT_GATE_ISSUE = {}\nROOT_GATE_MARKER = {}\n".format(
+                root.root_gate_issue, root.root_gate_marker,
+            )
         body = """{marker}
 TASK_ID = {task_id}
 DEVICE = A
@@ -475,12 +635,12 @@ ROOT_AUTHOR_TASK_ID = {root_task_id}
 ROOT_AUTHOR_ISSUE = {root_issue}
 ROOT_AUTHOR_CONTRACT_B64 = {contract_b64}
 ROOT_AUTHOR_CONTRACT_SHA256 = {contract_sha}
-CHAIN_ID = {chain_id}
+{root_auth}CHAIN_ID = {chain_id}
 REPAIR_CYCLE = {cycle}
 EXPECTED_PR_AUTHOR = {expected_author}
 
 Audit the fixed PR head independently. Do not write repository files or merge.
-""".format(marker=marker, task_id=root.task_id, owner=OWNER_A, base=root.base_commit, task_id_lower=root.task_id.lower(), pr_number=pr["number"], pr_head=pr["headRefOid"], root_task_id=root.task_id, root_issue=root_issue, contract_b64=contract_b64, contract_sha=contract_sha, chain_id=self._chain_id(int(pr["number"]), root), cycle=cycle, expected_author=root.expected_pr_author)
+""".format(marker=marker, task_id=root.task_id, owner=OWNER_A, base=root.base_commit, task_id_lower=root.task_id.lower(), pr_number=pr["number"], pr_head=pr["headRefOid"], root_task_id=root.task_id, root_issue=root_issue, contract_b64=contract_b64, contract_sha=contract_sha, root_auth=root_auth, chain_id=self._chain_id(int(pr["number"]), root), cycle=cycle, expected_author=root.expected_pr_author)
         self.github.create_issue("AUTOPILOT audit: {} PR #{} cycle {}".format(root.task_id, pr["number"], cycle), body, OWNER_A, ("agent:A-audit", "autopilot:queued", "canonical:forbidden"))
 
     def _author(self, issue: Mapping[str, Any], task: Task, action: str) -> None:
@@ -546,14 +706,19 @@ Audit the fixed PR head independently. Do not write repository files or merge.
         if self._pr_author(pr) != task.expected_pr_author or pr.get("baseRefName") != "main" or not self._same_repository(pr.get("headRepository")):
             raise DispatchError("PR provenance did not match the task contract")
         self.github.request_review(int(pr["number"]), OWNER_A)
-        self.github.require_named_checks(head, self.config.required_checks)
+        required_checks = self.config.checks_for(task)
+        # The exact pushed SHA is checked before, and again after, the
+        # draft-to-ready transition.  A repair cannot widen this class set.
+        self.github.require_named_checks(head, required_checks)
         pr = self.github.pull(int(pr["number"]))
+        if pr.get("headRefOid") != head:
+            raise DispatchError("PR head changed before moving ready-for-review")
         if pr.get("isDraft", True):
             self.github.ready_pull(int(pr["number"]))
         pr = self.github.pull(int(pr["number"]))
         if pr.get("headRefOid") != head:
             raise DispatchError("PR head changed while moving ready-for-review")
-        self.github.require_named_checks(head, self.config.required_checks)
+        self.github.require_named_checks(head, required_checks)
         self._create_audit_issue(task, pr, issue)
         self.github.edit_issue_labels(int(issue["number"]), add=("autopilot:review",), remove=("autopilot:running", "autopilot:repair"))
         record = self.ledger.get(key)
@@ -578,7 +743,8 @@ Audit the fixed PR head independently. Do not write repository files or merge.
         if (pr.get("state") != "OPEN" or pr.get("headRefOid") != task.pr_head or pr.get("baseRefName") != "main" or
                 self._pr_author(pr) != original.expected_pr_author or not self._same_repository(pr.get("headRepository"))):
             raise DispatchError("audit rejects stale, foreign, wrong-author, or non-main PR head")
-        self.github.require_named_checks(task.pr_head or "", self.config.required_checks)
+        required_checks = self.config.checks_for(original)
+        self.github.require_named_checks(task.pr_head or "", required_checks)
         worktree = audit_worktree(self.config.clone_path, self.config.worktree_root, key, task.pr_head or "")
         fetch_and_verify(self.config.clone_path, self.config.repository)
         ensure_safe_delta(worktree, original.base_commit, task.pr_head or "", lambda path: original.permits(path, "B-author"))
@@ -594,7 +760,7 @@ Audit the fixed PR head independently. Do not write repository files or merge.
         fresh = self.github.pull(task.pr_number or 0)
         if fresh.get("headRefOid") != task.pr_head or self._pr_author(fresh) != original.expected_pr_author or not self._same_repository(fresh.get("headRepository")):
             raise DispatchError("PR changed while audited")
-        self.github.require_named_checks(task.pr_head or "", self.config.required_checks)
+        self.github.require_named_checks(task.pr_head or "", required_checks)
         body = result["summary"]
         if result["findings"]:
             body += "\n\nFindings:\n" + "\n".join("- {}:{} — {}".format(item["path"], item["line"], item["requirement"]) for item in result["findings"])
@@ -650,7 +816,7 @@ Audit the fixed PR head independently. Do not write repository files or merge.
         return True
 
     def _approved_root_for_merged_pr(self, pr: Mapping[str, Any]) -> Task | None:
-        """Resolve an exact-head owner approval back to its immutable root task."""
+        """Resolve the latest exact-head controlling owner review to its root."""
         final_head = str(pr.get("headRefOid", ""))
         body = str(pr.get("body", ""))
         if (pr.get("baseRefName") != "main" or not git_sha(final_head) or
@@ -659,37 +825,53 @@ Audit the fixed PR head independently. Do not write repository files or merge.
                 "CANONICAL_CONTROL_WRITE = FORBIDDEN" not in body or
                 "AUTO_MERGE_MATH = FALSE" not in body):
             return None
-        for review in self.github.pull_reviews(int(pr["number"])):
-            user = review.get("user", {})
-            login = str(user.get("login", "")) if isinstance(user, dict) else ""
-            if login != OWNER_A or review.get("state") != "APPROVED" or review.get("commit_id") != final_head:
+        reviews = self.github.pull_reviews(int(pr["number"]))
+        # GitHub review history is immutable.  Sort its stable submission time
+        # and immutable review ID, not incidental API page order.
+        def review_order(item: tuple[int, Mapping[str, Any]]) -> tuple[str, int, int]:
+            index, review = item
+            review_id = review.get("id")
+            try:
+                stable_id = int(review_id)
+            except (TypeError, ValueError):
+                stable_id = index
+            return str(review.get("submitted_at", "")), stable_id, index
+
+        controlling = [review for _, review in sorted(enumerate(reviews), key=review_order)
+                       if isinstance(review.get("user"), dict) and review["user"].get("login") == OWNER_A and
+                       review.get("commit_id") == final_head and review.get("state") in {"APPROVED", "CHANGES_REQUESTED"}]
+        if not controlling or controlling[-1].get("state") != "APPROVED":
+            return None
+        # A final approval is trustworthy only when it carries the canonical
+        # audit marker.  Any later owner change request at the same SHA wins.
+        review = controlling[-1]
+        matches = re.findall(r"<!-- sff-autopilot:audit-review:(\d+):([A-Z][A-Z0-9-]{2,80}):([0-9a-f]{40}) -->", str(review.get("body", "")))
+        for audit_number, audit_task_id, marker_head in matches:
+            if marker_head != final_head:
                 continue
-            matches = re.findall(r"<!-- sff-autopilot:audit-review:(\d+):([A-Z][A-Z0-9-]{2,80}):([0-9a-f]{40}) -->", str(review.get("body", "")))
-            for audit_number, audit_task_id, marker_head in matches:
-                if marker_head != final_head:
+            try:
+                audit_issue = self.github.issue(int(audit_number))
+                audit = parse_task(str(audit_issue.get("body", "")))
+                root, payload = self._read_root_contract(audit)
+                self._verify_root_chain(audit, root, payload, require_repair=False)
+                expected_task_marker = "<!-- sff-autopilot:audit-task:{}:{}:{} -->".format(payload["source_issue"], root.task_id, final_head)
+                expected_review_marker = _completion_marker("audit-review", int(audit_number), audit, final_head)
+                source = self.github.issue(int(payload["source_issue"]))
+                source_task = parse_task(str(source.get("body", "")))
+                self._verify_root_owner_authorization(source, root)
+                if (audit.task_id != audit_task_id or expected_review_marker not in str(review.get("body", "")) or
+                        expected_task_marker not in str(audit_issue.get("body", "")) or
+                        audit.pr_number != int(pr["number"]) or audit.pr_head != final_head or
+                        source_task.raw != root.raw or self._author_login(source) != OWNER_A or
+                        self._canonical_contract(source, source_task) != (audit.raw.get("ROOT_AUTHOR_CONTRACT_B64"), audit.raw.get("ROOT_AUTHOR_CONTRACT_SHA256")) or
+                        root.task_kind != "MATHEMATICAL" or root.target_branch != pr.get("headRefName") or
+                        root.expected_pr_author != self._pr_author(pr) or
+                        root.raw.get("NEW_MATHEMATICS") != "CANDIDATE_ONLY" or
+                        root.canonical_control_write != "FORBIDDEN" or root.rethlas_required != "FALSE"):
                     continue
-                try:
-                    audit_issue = self.github.issue(int(audit_number))
-                    audit = parse_task(str(audit_issue.get("body", "")))
-                    root, payload = self._read_root_contract(audit)
-                    self._verify_root_chain(audit, root, payload, require_repair=False)
-                    expected_task_marker = "<!-- sff-autopilot:audit-task:{}:{}:{} -->".format(payload["source_issue"], root.task_id, final_head)
-                    expected_review_marker = _completion_marker("audit-review", int(audit_number), audit, final_head)
-                    source = self.github.issue(int(payload["source_issue"]))
-                    source_task = parse_task(str(source.get("body", "")))
-                    if (audit.task_id != audit_task_id or expected_review_marker not in str(review.get("body", "")) or
-                            expected_task_marker not in str(audit_issue.get("body", "")) or
-                            audit.pr_number != int(pr["number"]) or audit.pr_head != final_head or
-                            source_task.raw != root.raw or self._author_login(source) != OWNER_A or
-                            self._canonical_contract(source, source_task) != (audit.raw.get("ROOT_AUTHOR_CONTRACT_B64"), audit.raw.get("ROOT_AUTHOR_CONTRACT_SHA256")) or
-                            root.task_kind != "MATHEMATICAL" or root.target_branch != pr.get("headRefName") or
-                            root.expected_pr_author != self._pr_author(pr) or
-                            root.raw.get("NEW_MATHEMATICS") != "CANDIDATE_ONLY" or
-                            root.canonical_control_write != "FORBIDDEN" or root.rethlas_required != "FALSE"):
-                        continue
-                    return root
-                except (DispatchError, GitHubError, TaskParseError, ValueError):
-                    continue
+                return root
+            except (DispatchError, GitHubError, TaskParseError, ValueError):
+                continue
         return None
 
     def _post_merge_planner_trigger(self) -> None:
@@ -775,16 +957,34 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             if candidate.device != "B" or candidate.account != "yuezidd-eng" or candidate.canonical_control_write != "FORBIDDEN":
                 raise DispatchError("root-gate output did not produce a safe Device B task")
             fields = dict(candidate.raw)
-            marker = "<!-- sff-autopilot:root-authorize:{}:{}:{} -->".format(issue["number"], candidate.task_id, candidate.base_commit)
+            marker = self._root_authorization_marker(int(issue["number"]), candidate.task_id)
             if candidate.task_kind == "MATHEMATICAL":
                 fields["ROOT_GATE_ISSUE"] = str(issue["number"])
                 fields["ROOT_GATE_MARKER"] = marker
-            authorized_body = "\n".join("{} = {}".format(name, value) for name, value in fields.items())
+            authorized_body = self._task_body(fields)
             authorized = parse_task(authorized_body)
             task_marker = _completion_marker("author-task", int(issue["number"]), authorized)
-            self._comment_once(int(issue["number"]), marker, "Root authorized exactly one Device B task: {}.".format(authorized.task_id))
+            author_issue_body = task_marker + "\n" + authorized_body
+            if authorized.task_kind == "MATHEMATICAL":
+                payload_b64, digest = self._root_authorization_payload(int(issue["number"]), author_issue_body, authorized)
+                valid_owner_comment = False
+                for comment in self.github.issue_comments(int(issue["number"])):
+                    user = comment.get("user", {})
+                    if marker in str(comment.get("body", "")) and isinstance(user, dict) and user.get("login") == OWNER_A:
+                        try:
+                            fields_in_comment = self._comment_fields(str(comment.get("body", "")))
+                            valid_owner_comment = fields_in_comment.get("AUTHORIZED_AUTHOR_TASK_SHA256") == digest
+                        except DispatchError:
+                            valid_owner_comment = False
+                if not valid_owner_comment:
+                    self.github.comment_issue(
+                        int(issue["number"]),
+                        self._root_authorization_comment(marker, int(issue["number"]), authorized, payload_b64, digest),
+                    )
+            else:
+                self._comment_once(int(issue["number"]), marker, "Root authorized exactly one Device B task: {}.".format(authorized.task_id))
             if not self.github.issue_with_marker(task_marker):
-                self.github.create_issue("AUTOPILOT author: {}".format(authorized.task_id), task_marker + "\n" + authorized_body, "yuezidd-eng", ("agent:B-author", "autopilot:queued", "canonical:forbidden"))
+                self.github.create_issue("AUTOPILOT author: {}".format(authorized.task_id), author_issue_body, "yuezidd-eng", ("agent:B-author", "autopilot:queued", "canonical:forbidden"))
             final = "completed"
         elif result["verdict"] in {"REVISE", "CHECKPOINT"}:
             final = "blocked"

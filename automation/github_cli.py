@@ -195,6 +195,10 @@ class GitHubCLI:
     def issue_comment_with_marker(self, number: int, marker: str) -> bool:
         """Read issue comments through gh so comment posting survives a crash."""
         _safe_text(marker, "marker")
+        return any(marker in str(comment.get("body", "")) for comment in self.issue_comments(number))
+
+    def issue_comments(self, number: int) -> list[dict[str, Any]]:
+        """Return issue-comment bodies with immutable author metadata."""
         value = self.json("api", "--paginate", "--slurp", "repos/{}/issues/{}/comments?per_page=100".format(self.repository, number))
         pages = value if isinstance(value, list) else []
-        return any(marker in str(comment.get("body", "")) for page in pages if isinstance(page, list) for comment in page if isinstance(comment, dict))
+        return [comment for page in pages if isinstance(page, list) for comment in page if isinstance(comment, dict)]

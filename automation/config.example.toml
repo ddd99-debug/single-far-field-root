@@ -6,8 +6,9 @@ role = "B" # "A" only on the root/audit/Rethlas device
 repository = "ddd99-debug/single-far-field-root"
 clone_path = "/absolute/path/to/single-far-field-root"
 github_login = "yuezidd-eng" # ddd99-debug on Device A
-gh_binary = "gh"
-codex_binary = "codex"
+gh_binary = "/absolute/path/to/gh"
+codex_binary = "/absolute/path/to/codex"
+python_binary = "/absolute/path/to/python3"
 worktree_root = "~/.local/state/sff-autopilot/worktrees"
 state_dir = "~/.local/state/sff-autopilot"
 event_dir = "~/.local/state/sff-autopilot/events"
@@ -20,13 +21,18 @@ rethlas_enabled = false
 # Kept only for backward-compatible local configuration parsing. v1 never
 # executes a Rethlas command; any such task is a hard human checkpoint.
 rethlas_command = ["disabled"]
-required_checks = ["Validate research PR policy", "test"]
+
+[autopilot.required_checks]
+# Mathematical tasks are intentionally not gated on an unrelated test path.
+MATHEMATICAL = ["Validate research PR policy"]
+INFRASTRUCTURE = ["Validate research PR policy", "test"]
 
 [profiles]
 # Each identifier must appear in its own exact invocation array below. The
 # dispatcher runs that array, not a global substitute, and records only the
 # nonsecret identifier plus an argument-array hash.
 math_author = "Sol maximum/Ultra-equivalent"
+math_planner = "Sol maximum/Ultra-equivalent read-only"
 math_audit = "Sol maximum/Ultra-equivalent"
 infra = "Terra xhigh/extremely-high"
 mechanical = "Luna high"
@@ -36,12 +42,14 @@ mechanical = "Luna high"
 # private capability fingerprint cache.
 [profile_args]
 math_author = []
+math_planner = []
 math_audit = []
 infra = []
 mechanical = []
 
 [profile_probes]
 math_author = []
+math_planner = []
 math_audit = []
 infra = []
 mechanical = []
@@ -51,6 +59,10 @@ mechanical = []
 # not declare workspace-only, no-network, no-merge execution.
 [profile_capabilities.math_author]
 workspace_mode = "workspace-write"
+network_enabled = false
+merge_enabled = false
+[profile_capabilities.math_planner]
+workspace_mode = "read-only"
 network_enabled = false
 merge_enabled = false
 [profile_capabilities.math_audit]

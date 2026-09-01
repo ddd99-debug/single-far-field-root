@@ -15,6 +15,7 @@ from automation.task_parser import parse_task, TaskParseError
 def config(role="B", login="yuezidd-eng"):
     profiles = {
         "math_author": Profile("math_author", "Sol", ("exec", "Sol"), ("probe", "Sol"), "workspace-write", False, False),
+        "math_planner": Profile("math_planner", "Sol-planner", ("exec", "Sol-planner"), ("probe", "Sol-planner"), "read-only", False, False),
         "math_audit": Profile("math_audit", "Sol-audit", ("exec", "Sol-audit"), ("probe", "Sol-audit"), "read-only", False, False),
         "infra": Profile("infra", "Terra", ("exec", "Terra"), ("probe", "Terra"), "workspace-write", False, False),
         "mechanical": Profile("mechanical", "Luna", ("exec", "Luna"), ("probe", "Luna"), "workspace-write", False, False),
@@ -24,7 +25,7 @@ def config(role="B", login="yuezidd-eng"):
         github_login=login, gh_binary="gh", codex_binary="codex",
         worktree_root=Path("/tmp/worktrees"), state_dir=Path(tempfile.mkdtemp()), event_dir=Path(tempfile.mkdtemp()),
         max_jobs=1, max_repairs=2, max_chain=3, planner_enabled=False, rethlas_enabled=False,
-        rethlas_command=["disabled"], profiles=profiles, validations={}, required_checks=("required",),
+        rethlas_command=["disabled"], profiles=profiles, validations={}, required_checks={"MATHEMATICAL": ("Validate research PR policy",), "INFRASTRUCTURE": ("Validate research PR policy", "test")},
     )
 
 
@@ -108,7 +109,7 @@ ALLOWED_PATHS = automation/**
     def test_model_profile_probe_failure_is_a_checkpoint(self):
         with tempfile.TemporaryDirectory() as temporary:
             binary = Path(temporary) / "codex"
-            binary.write_text("#!/usr/bin/env python3\nimport sys\nprint('fake' if sys.argv[1:] == ['--version'] else 'exec')\n", encoding="utf-8")
+            binary.write_text("#!/usr/bin/env python3\nimport sys\nprint('fake --model' if sys.argv[1:] == ['--version'] else 'exec --model --output-schema --output-last-message')\n", encoding="utf-8")
             binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
             profile = Profile("math_author", "Sol", ("exec",), ("probe",), "workspace-write", False, False)
             runner = CodexRunner(str(binary), {"math_author": profile}, Path(temporary) / "events")
@@ -128,15 +129,21 @@ ALLOWED_PATHS = automation/**
 import json, os, sys
 from pathlib import Path
 Path(os.environ['PROFILE_LOG']).write_text((Path(os.environ['PROFILE_LOG']).read_text() if Path(os.environ['PROFILE_LOG']).exists() else '') + ' '.join(sys.argv[1:]) + '\\n')
-if sys.argv[1] == 'probe': print('ok')
-elif sys.argv[1] == '--version': print('fake')
-elif sys.argv[1] == '--help': print('exec')
-else: print(json.dumps({'verdict':'SUCCESS','summary':str(os.getenv('GITHUB_TOKEN')),'commit_message':'x','tests':[],'pr_title':'x','pr_body':'x'}))
+if sys.argv[1] == '--version': print('fake --model')
+elif sys.argv[1] == '--help' or sys.argv[1:3] == ['exec', '--help']: print('exec --model --output-schema --output-last-message')
+elif sys.argv[1] == 'exec':
+ payload = {'verdict':'SUCCESS','summary':str(os.getenv('GITHUB_TOKEN')),'commit_message':'x','tests':[],'pr_title':'x','pr_body':'x'}
+ if '--output-schema' in sys.argv:
+  schema = json.loads(Path(sys.argv[sys.argv.index('--output-schema') + 1]).read_text())
+  if schema['required'] == ['verdict']: payload = {'verdict':'DRY_RUN_OK'}
+  Path(sys.argv[sys.argv.index('--output-last-message') + 1]).write_text(json.dumps(payload))
+ else: print(json.dumps(payload))
+else: raise SystemExit(2)
 """, encoding="utf-8")
             binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
             profiles = {
-                "infra": Profile("infra", "Terra", ("exec", "Terra"), ("probe", "Terra"), "workspace-write", False, False),
-                "math_author": Profile("math_author", "Sol", ("exec", "Sol"), ("probe", "Sol"), "workspace-write", False, False),
+                "infra": Profile("infra", "Terra", ("exec", "Terra"), ("exec", "Terra"), "workspace-write", False, False),
+                "math_author": Profile("math_author", "Sol", ("exec", "Sol"), ("exec", "Sol"), "workspace-write", False, False),
             }
             prior = os.environ.copy(); os.environ.update({"PROFILE_LOG": str(log), "GITHUB_TOKEN": "ghp_abcdefghijklmnopqrstuvwxyz123456"})
             try:

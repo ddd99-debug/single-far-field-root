@@ -46,10 +46,15 @@ is requested, created, read, printed, exported, or committed.
 
 The one-command device bootstrap detects the local CLI's advertised selection
 syntax, creates only role-relevant private profiles, validates them once, and
-caches a nonsecret capability fingerprint. Empty queue polling never invokes
+performs a real schema-validated dry run before caching nonsecret capability
+metadata. Empty queue polling never invokes
 Codex. A post-merge planner trigger additionally requires an exact-head
-`ddd99-debug` `APPROVED` review carrying the linked canonical A-audit marker;
-labels alone are never authority.
+`ddd99-debug` latest controlling `APPROVED` review carrying the linked
+canonical A-audit marker; a later same-head `CHANGES_REQUESTED` review wins and
+labels alone are never authority. A mathematical root authorization is an
+owner-authored issue comment whose SHA-256 payload binds the complete issued
+author task, its metadata, base, branch, research root, allowlist, and
+validations; a copied marker or edited task body is not authority.
 
 Device B rejects canonical and Rethlas requests. The v1 Device A Rethlas hook
 is a hard checkpoint: it never runs a Rethlas command, especially not in a

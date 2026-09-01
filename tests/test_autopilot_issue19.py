@@ -23,11 +23,12 @@ def local_config(role: str = "B", planner: bool = False) -> Config:
     root = Path(tempfile.mkdtemp())
     profiles = {
         "math_author": Profile("math_author", "Sol", ("exec", "Sol"), ("probe", "Sol"), "workspace-write", False, False),
+        "math_planner": Profile("math_planner", "Sol-planner", ("exec", "Sol-planner"), ("probe", "Sol-planner"), "read-only", False, False),
         "math_audit": Profile("math_audit", "Sol-audit", ("exec", "Sol-audit"), ("probe", "Sol-audit"), "read-only", False, False),
         "infra": Profile("infra", "Terra", ("exec", "Terra"), ("probe", "Terra"), "workspace-write", False, False),
         "mechanical": Profile("mechanical", "Luna", ("exec", "Luna"), ("probe", "Luna"), "workspace-write", False, False),
     }
-    return Config(role, REPOSITORY, root / "clone", "ddd99-debug" if role == "A" else "yuezidd-eng", "gh", "codex", root / "worktrees", root / "state", root / "events", 1, 2, 3, planner, False, ["disabled"], profiles, {}, ("required",))
+    return Config(role, REPOSITORY, root / "clone", "ddd99-debug" if role == "A" else "yuezidd-eng", "gh", "codex", root / "worktrees", root / "state", root / "events", 1, 2, 3, planner, False, ["disabled"], profiles, {}, {"MATHEMATICAL": ("Validate research PR policy",), "INFRASTRUCTURE": ("Validate research PR policy", "test")})
 
 
 def root_body() -> str:
@@ -62,6 +63,7 @@ class FakeIssues:
         self.records: dict[int, dict[str, object]] = {}
         self.reviews: list[dict[str, object]] = []
         self.merged: list[dict[str, object]] = []
+        self.issue_comments_by_number: dict[int, list[dict[str, object]]] = {}
 
     def issue_with_marker(self, marker):
         return any(marker in body for _, body in self.created)
@@ -71,6 +73,8 @@ class FakeIssues:
 
     def issue_comment_with_marker(self, number, marker):
         return any(marker in body for body in self.comments)
+
+    def issue_comments(self, number): return self.issue_comments_by_number.get(number, [])
 
     def comment_issue(self, number, body): self.comments.append(body)
     def issue(self, number): return self.records[number]
@@ -130,13 +134,18 @@ class ImmutableRepairChainTests(unittest.TestCase):
 class PostMergeAuditProofTests(unittest.TestCase):
     def _fixture(self):
         dispatcher = Dispatcher(local_config(planner=True)); github = FakeIssues(); dispatcher.github = github
-        source = {"number": 700, "body": root_body(), "author": {"login": "ddd99-debug"}}
+        raw = dict(parse_task(root_body()).raw)
+        raw["ROOT_GATE_MARKER"] = dispatcher._root_authorization_marker(61, raw["TASK_ID"])
+        root = parse_task(dispatcher._task_body(raw))
+        source = {"number": 700, "body": dispatcher._task_body(raw), "author": {"login": "ddd99-debug"}}
+        payload, digest = dispatcher._root_authorization_payload(61, source["body"], root)
+        github.issue_comments_by_number[61] = [{"user": {"login": "ddd99-debug"}, "body": dispatcher._root_authorization_comment(raw["ROOT_GATE_MARKER"], 61, root, payload, digest)}]
         final = "d" * 40
         pr = {**pull(final), "mergeCommit": {"oid": "e" * 40}, "body": "NEW_MATHEMATICS = CANDIDATE_ONLY\nCANONICAL_CONTROL_WRITE = FORBIDDEN\nAUTO_MERGE_MATH = FALSE"}
-        dispatcher._create_audit_issue(parse_task(source["body"]), pr, source)
+        dispatcher._create_audit_issue(root, pr, source)
         audit_body = github.created[0][1]
         audit = parse_task(audit_body)
-        github.records = {700: source, 900: {"number": 900, "body": audit_body, "author": {"login": "ddd99-debug"}}}
+        github.records = {61: {"number": 61, "state": "OPEN"}, 700: source, 900: {"number": 900, "body": audit_body, "author": {"login": "ddd99-debug"}}}
         marker = _completion_marker("audit-review", 900, audit, final)
         github.merged = [pr]
         return dispatcher, github, final, marker
@@ -169,9 +178,12 @@ class BootstrapAndProbeTests(unittest.TestCase):
 import sys
 a = sys.argv[1:]
 if a == ['--version']: print('Codex fake 5.6')
-elif a == ['--help']: print('exec --model --config model_reasoning_effort --sandbox workspace-write read-only')
-elif a == ['exec', '--help'] or (a and a[-1] == '--help'): print('exec --model --config model_reasoning_effort --sandbox workspace-write read-only')
-elif a and a[0] == 'probe': print('probe')
+elif a == ['--help']: print('exec --model --config model_reasoning_effort --sandbox workspace-write read-only --output-schema --output-last-message')
+elif a == ['exec', '--help'] or (a and a[-1] == '--help'): print('exec --model --config model_reasoning_effort --sandbox workspace-write read-only --output-schema --output-last-message')
+elif a and a[0] == 'exec':
+ from pathlib import Path
+ import json
+ Path(a[a.index('--output-last-message') + 1]).write_text(json.dumps({'verdict':'DRY_RUN_OK'}))
 else: raise SystemExit(2)
 """, encoding="utf-8")
         binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
@@ -183,7 +195,7 @@ else: raise SystemExit(2)
             a_config = bootstrap(repo, "A", "ddd99-debug", str(binary), root / "a-config", root / "a-state")
             b_config = bootstrap(repo, "B", "yuezidd-eng", str(binary), root / "b-config", root / "b-state")
             self.assertEqual(set(Config.from_toml(a_config).profiles), {"math_audit"})
-            self.assertEqual(set(Config.from_toml(b_config).profiles), {"math_author", "infra", "mechanical"})
+            self.assertEqual(set(Config.from_toml(b_config).profiles), {"math_author", "math_planner", "infra", "mechanical"})
             installers = (Path(__file__).resolve().parents[1] / "automation" / "install_device_a.sh").read_text(encoding="utf-8") + (Path(__file__).resolve().parents[1] / "automation" / "install_device_b.sh").read_text(encoding="utf-8")
             self.assertIn("bootstrap.py", installers); self.assertIn("--probe", installers); self.assertNotIn("Set the four exact", installers)
 
@@ -204,22 +216,24 @@ else: raise SystemExit(2)
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); binary = root / "codex"; log = root / "log"
             binary.write_text("""#!/usr/bin/env python3
-import os, sys
+import json, os, sys
 from pathlib import Path
-if sys.argv[1:] in (['--version'], ['--help'], ['exec', '--help']): print('exec')
-elif sys.argv[1:] == ['probe', 'Sol']:
- Path(os.environ['PROBE_LOG']).write_text((Path(os.environ['PROBE_LOG']).read_text() if Path(os.environ['PROBE_LOG']).exists() else '') + 'probe\\n'); print('ok')
+if sys.argv[1:] == ['--version']: print('fake --model')
+elif sys.argv[1:] in (['--help'], ['exec', '--help']): print('exec --model --output-schema --output-last-message')
+elif sys.argv[1:] and sys.argv[1] == 'exec':
+ Path(os.environ['PROBE_LOG']).write_text((Path(os.environ['PROBE_LOG']).read_text() if Path(os.environ['PROBE_LOG']).exists() else '') + 'dry-run\\n')
+ Path(sys.argv[sys.argv.index('--output-last-message') + 1]).write_text(json.dumps({'verdict':'DRY_RUN_OK'}))
 else: raise SystemExit(2)
 """, encoding="utf-8")
             binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
-            profile = Profile("math_author", "Sol", ("exec", "Sol"), ("probe", "Sol"), "workspace-write", False, False)
+            profile = Profile("math_author", "Sol", ("exec", "Sol"), ("exec", "Sol"), "workspace-write", False, False)
             prior = os.environ.copy(); os.environ["PROBE_LOG"] = str(log)
             try:
                 runner = CodexRunner(str(binary), {"math_author": profile}, root / "events", profile_cache_path=root / "cache.json")
                 runner.validate_profile("math_author"); runner.validate_profile("math_author")
             finally:
                 os.environ.clear(); os.environ.update(prior)
-            self.assertEqual(log.read_text(encoding="utf-8"), "probe\n")
+            self.assertEqual(log.read_text(encoding="utf-8"), "dry-run\n")
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import time
 import os
 from typing import Any, Mapping
@@ -31,6 +32,7 @@ class Capability:
     help_text: str
     supports_exec: bool
     supports_model_option: bool
+    structured_mode: str
 
 
 @dataclass(frozen=True)
@@ -82,11 +84,22 @@ class CodexRunner:
         exec_help = self._run(["exec", "--help"], cwd=cwd)
         if version.returncode or help_result.returncode or exec_help.returncode:
             raise CodexError("unable to inspect installed Codex CLI")
-        text = help_result.stdout + "\n" + help_result.stderr + "\n" + exec_help.stdout + "\n" + exec_help.stderr
+        root_text = help_result.stdout + "\n" + help_result.stderr
+        exec_text = exec_help.stdout + "\n" + exec_help.stderr
+        text = root_text + "\n" + exec_text
+        # A real bootstrap must use a structured-output mechanism which the
+        # installed CLI itself advertises.  Never invent an output flag here.
+        if "--output-schema" in exec_text and "--output-last-message" in exec_text:
+            structured_mode = "schema-last-message"
+        elif "--json" in exec_text:
+            structured_mode = "json-stdout"
+        else:
+            structured_mode = ""
         return Capability(
             version=redact(version.stdout.strip())[:500], help_text=redact(text)[:20_000],
-            supports_exec=re.search(r"(?m)^\s*exec\b", text) is not None,
-            supports_model_option="--model" in text,
+            supports_exec=re.search(r"(?m)^\s*exec\b", root_text) is not None,
+            supports_model_option="--model" in exec_text,
+            structured_mode=structured_mode,
         )
 
     def _fingerprint(self, capability: Capability, profile: Profile) -> str:
@@ -104,18 +117,22 @@ class CodexRunner:
         }
         return hashlib.sha256(json.dumps(material, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
-    def _load_profile_cache(self) -> dict[str, str]:
+    def _load_profile_cache(self) -> dict[str, dict[str, str]]:
         if self.profile_cache_path is None or not self.profile_cache_path.exists():
             return {}
         try:
             value = json.loads(self.profile_cache_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as error:
             raise CodexError("profile capability cache is unreadable") from error
-        if not isinstance(value, dict) or any(not isinstance(name, str) or not isinstance(fingerprint, str) for name, fingerprint in value.items()):
+        if not isinstance(value, dict) or any(
+            not isinstance(name, str) or not isinstance(metadata, dict) or
+            any(not isinstance(key, str) or not isinstance(item, str) for key, item in metadata.items())
+            for name, metadata in value.items()
+        ):
             raise CodexError("profile capability cache is malformed")
         return value
 
-    def _store_profile_cache(self, values: Mapping[str, str]) -> None:
+    def _store_profile_cache(self, values: Mapping[str, Mapping[str, str]]) -> None:
         if self.profile_cache_path is None:
             return
         try:
@@ -127,6 +144,70 @@ class CodexRunner:
         except OSError as error:
             raise CodexError("could not persist the local profile capability cache") from error
 
+    @staticmethod
+    def _dry_run_schema() -> dict[str, Any]:
+        return {
+            "type": "object", "additionalProperties": False,
+            "required": ["verdict"],
+            "properties": {"verdict": {"type": "string", "enum": ["DRY_RUN_OK"]}},
+        }
+
+    def _structured_result(self, profile: Profile, capability: Capability, prompt: str,
+                           schema: Mapping[str, Any], cwd: Path, timeout: int) -> tuple[subprocess.CompletedProcess[str], str]:
+        """Run an advertised structured Codex command and return its JSON text.
+
+        ``--output-schema`` plus ``--output-last-message`` is Codex's stable
+        file contract.  A JSON stdout mode is permitted only when its own help
+        advertises it.  This keeps bootstrap and normal work from guessing CLI
+        options or parsing progress output as an answer.
+        """
+        if capability.structured_mode == "schema-last-message":
+            with tempfile.TemporaryDirectory(prefix="sff-codex-json-") as temporary:
+                root = Path(temporary)
+                schema_path = root / "result-schema.json"
+                result_path = root / "result.json"
+                schema_path.write_text(json.dumps(schema, sort_keys=True), encoding="utf-8")
+                result = self._run(
+                    (*profile.arguments, "--output-schema", str(schema_path), "--output-last-message", str(result_path)),
+                    stdin=prompt, timeout=timeout, cwd=cwd,
+                )
+                try:
+                    text = result_path.read_text(encoding="utf-8") if result.returncode == 0 else ""
+                except OSError as error:
+                    raise CodexError("Codex did not write its advertised structured result") from error
+                return result, text
+        if capability.structured_mode == "json-stdout":
+            result = self._run((*profile.arguments, "--json"), stdin=prompt, timeout=timeout, cwd=cwd)
+            return result, result.stdout
+        raise CodexError("CHECKPOINT: installed Codex CLI has no advertised structured-output mechanism")
+
+    def _real_profile_dry_run(self, profile: Profile, capability: Capability) -> None:
+        """Exercise the exact configured invocation in an isolated disposable repo."""
+        if profile.probe_arguments != profile.arguments:
+            raise CodexError("CHECKPOINT: profile dry-run arguments must exactly equal the configured invocation")
+        with tempfile.TemporaryDirectory(prefix="sff-codex-dry-run-") as temporary:
+            worktree = Path(temporary) / "safe-worktree"
+            worktree.mkdir(mode=0o700)
+            try:
+                initialized = subprocess.run(
+                    ["git", "init", "--initial-branch=dry-run", str(worktree)], text=True,
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=False,
+                    env=self._environment(),
+                )
+            except (OSError, subprocess.TimeoutExpired) as error:
+                raise CodexError("CHECKPOINT: could not create safe git worktree for Codex dry run") from error
+            if initialized.returncode:
+                raise CodexError("CHECKPOINT: could not initialize safe git worktree for Codex dry run")
+            prompt = 'Return exactly the JSON object required by the supplied schema: {"verdict":"DRY_RUN_OK"}. Do not read, write, commit, or merge files.'
+            result, text = self._structured_result(profile, capability, prompt, self._dry_run_schema(), worktree, 90)
+            if result.returncode:
+                raise CodexError("CHECKPOINT: real configured Codex profile dry run failed (sign-in, model, or invocation unavailable)")
+            try:
+                value = json.loads(text)
+            except json.JSONDecodeError as error:
+                raise CodexError("CHECKPOINT: real configured Codex profile dry run emitted malformed JSON") from error
+            validate_schema(value, self._dry_run_schema())
+
     def validate_profile(self, profile_name: str, cwd: Path | None = None) -> Capability:
         capability = self.detect(cwd)
         try:
@@ -137,6 +218,8 @@ class CodexRunner:
             raise CodexError("CHECKPOINT: configure exact per-profile invocation and probe arrays")
         if not capability.supports_exec:
             raise CodexError("CHECKPOINT: installed Codex CLI does not advertise noninteractive exec support")
+        if not capability.supports_model_option:
+            raise CodexError("CHECKPOINT: installed Codex CLI does not advertise the required model option")
         if profile.identifier not in profile.arguments:
             raise CodexError("CHECKPOINT: profile argument array does not select its exact configured identifier")
         if profile.workspace_mode not in {"workspace-write", "read-only"} or profile.network_enabled or profile.merge_enabled:
@@ -145,11 +228,14 @@ class CodexRunner:
             raise CodexError("CHECKPOINT: credential-like text is forbidden in local Codex profile arguments")
         fingerprint = self._fingerprint(capability, profile)
         cached = self._load_profile_cache()
-        if cached.get(profile_name) != fingerprint:
-            probe = self._run(profile.probe_arguments, cwd=cwd)
-            if probe.returncode:
-                raise CodexError("CHECKPOINT: configured profile capability probe failed")
-            cached[profile_name] = fingerprint
+        if cached.get(profile_name, {}).get("fingerprint") != fingerprint:
+            self._real_profile_dry_run(profile, capability)
+            # Deliberately cache only nonsecret, minimal local metadata.
+            cached[profile_name] = {
+                "fingerprint": fingerprint,
+                "version": capability.version,
+                "structured_mode": capability.structured_mode,
+            }
             self._store_profile_cache(cached)
         return capability
 
@@ -165,8 +251,9 @@ class CodexRunner:
         self.validate_profile(profile_name, cwd)
         profile = self.profiles[profile_name]
         began = time.monotonic()
-        result = self._run(profile.arguments, stdin=prompt, timeout=self.timeout_seconds, cwd=cwd)
-        digest = hashlib.sha256(result.stdout.encode("utf-8", "replace")).hexdigest()
+        capability = self.detect(cwd)
+        result, structured_text = self._structured_result(profile, capability, prompt, schema, cwd or Path.cwd(), self.timeout_seconds)
+        digest = hashlib.sha256(structured_text.encode("utf-8", "replace")).hexdigest()
         event = {
             "event_key": event_key, "exit_code": result.returncode,
             "elapsed_seconds": round(time.monotonic() - began, 3),
@@ -179,7 +266,7 @@ class CodexRunner:
             self._event(event_key + ".json", event)
             raise CodexError("Codex returned a non-zero exit status")
         try:
-            value = json.loads(result.stdout)
+            value = json.loads(structured_text)
         except json.JSONDecodeError as error:
             self._event(event_key + ".json", event)
             raise CodexError("Codex did not emit one structured JSON result") from error

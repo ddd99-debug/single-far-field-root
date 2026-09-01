@@ -24,12 +24,14 @@ directories, detects the installed Codex capability syntax, and generates the
 role-relevant private configuration in that one command. It never needs `sudo`.
 It validates each generated profile once and records only a nonsecret
 version/help/invocation fingerprint. Device A configures only its Sol audit/root
-profile; Device B configures its Sol mathematical/planner, Terra infrastructure,
-and Luna mechanical profiles. The timer is enabled only after `dispatcher
---probe` succeeds.
+profile; Device B configures separate Sol/max mathematical-author and
+mathematical-planner profiles (the planner is read-only), Terra infrastructure,
+and Luna mechanical profiles. Each profile performs one bounded real dry run in
+a disposable git worktree and must return fixed schema-validated JSON before it
+is fingerprint-cached. The staging command above does **not** enable the timer.
 
 The bootstrap selects GPT-5.6 Sol/max, Terra/xhigh, and Luna/high only when the
-installed CLI explicitly advertises the needed syntax. If it cannot do so, it
+installed CLI explicitly advertises the needed structured-output syntax. If it cannot do so, it
 fails closed with one copy-pastable interactive bootstrap command—never an
 instruction to hand-edit profile arrays, and never a weaker model fallback. A
 fingerprint cache prevents repeated model/profile probes during empty polling;
@@ -43,16 +45,20 @@ Run one deterministic bounded poll:
 bash automation/run_once.sh
 ```
 
-The user service timer is optional. Enable or stop it with:
+The user service timer is optional. Only after a successful staged install, use
+the explicit enabling form (it reruns the dry-run and dispatcher probe before
+activation):
 
 ```bash
-systemctl --user enable --now sff-autopilot@B.timer
+./automation/install_device_b.sh --repo "$(pwd)" --enable
 systemctl --user disable --now sff-autopilot@B.timer
 ```
 
 The installers first test whether `systemctl --user` works. If it does not, they
 leave the `run_once.sh` command available and print it as the single fallback;
-they do not install cron. See local state with `bash automation/status.sh`.
+they fail closed for unattended operation and do not install cron. Generated
+systemd units persist absolute repository, script, Python, `gh`, and Codex
+paths under a minimal PATH. See local state with `bash automation/status.sh`.
 To pause immediately, disable the timer and do not invoke `run_once.sh`.
 
 `bash automation/uninstall.sh` stops the timer and removes only the private
@@ -67,8 +73,9 @@ correct assignee/labels/device/account, an allowlist, and configured validation
 names. The dispatcher creates or verifies the required labels on each cycle.
 It checks all local and GitHub identities before a mutation.
 
-Author work opens a draft PR, runs configured local tests, waits for required
-GitHub Actions checks, requests `ddd99-debug` review, then marks the PR ready
+Author work opens a draft PR, runs configured local tests, waits for the exact
+task-class GitHub checks before and after readiness (math: policy only;
+infrastructure: policy plus `test`), requests `ddd99-debug` review, then marks the PR ready
 and creates a fixed-head A-audit issue. An approved audit applies
 `autopilot:merge-ready` and `human:merge-required`; it never merges. A rejected
 audit creates one exact-head B-repair issue. Three automatic mathematical chain
