@@ -8,6 +8,7 @@ import subprocess
 
 from automation.dispatcher import Config, DispatchError
 from automation.github_cli import GitHubCLI, GitHubError
+from automation.labels import SMOKE_ISSUE_LABELS, require_labels
 from automation.smoke_contract import issue_body, marker, fields_with_digest
 from automation.worktrees import WorktreeError, current_head, fetch_and_verify
 
@@ -24,12 +25,13 @@ def main(argv: list[str] | None = None) -> int:
         base = current_head(config.clone_path, "origin/main")
         github = GitHubCLI(config.gh_binary, config.repository)
         github.verify_identity(config.github_login)
+        require_labels(github, SMOKE_ISSUE_LABELS)
         contract = fields_with_digest(base)
         exact_marker = marker(base, contract["SMOKE_CONTRACT_SHA256"])
         if github.issue_with_marker(exact_marker):
             print("existing smoke-test issue retained")
             return 0
-        github.create_issue("AUTOPILOT smoke test: protected-path handoff", issue_body(base), "yuezidd-eng", ("agent:B-author", "autopilot:queued", "canonical:forbidden"))
+        github.create_issue("AUTOPILOT smoke test: protected-path handoff", issue_body(base), "yuezidd-eng", SMOKE_ISSUE_LABELS)
         print("queued one harmless Device B smoke-test issue")
         return 0
     except (DispatchError, GitHubError, WorktreeError, subprocess.SubprocessError) as error:

@@ -19,7 +19,8 @@ bash automation/install_device_a.sh --repo "$(pwd)"
 ```
 
 The installer checks `git`, `gh`, and `codex`, verifies the actual GitHub login
-without printing any credential, creates mode-0700/0600 private state/config
+and repository without printing any credential, creates or verifies all sixteen
+canonical autopilot labels, creates mode-0700/0600 private state/config
 directories, detects the installed Codex capability syntax, and generates the
 role-relevant private configuration in that one command. It never needs `sudo`.
 It validates each generated profile once and records only a nonsecret
@@ -31,7 +32,9 @@ highest supported Codex configuration effort and maps this project's
 Ultra/highest local reasoning requirement; it is not an API downgrade. Each
 profile performs one bounded real dry run in a disposable git worktree and must
 return fixed schema-validated JSON before it is fingerprint-cached. The staging
-command above does **not** enable the timer.
+command above does **not** enable the timer. It performs authenticated label
+initialization before its profile dry runs, then rereads the repository labels
+and fails closed if any required name is absent.
 
 The bootstrap requires Codex CLI `0.144.0` or later before any profile dry run,
 then selects GPT-5.6 Sol/xhigh, Terra/xhigh, and Luna/high only when the
@@ -110,9 +113,12 @@ bash automation/run_once.sh --smoke-test-issue
 ```
 
 The helper creates a queued Device B infrastructure issue limited to
-`automation/smoke-output/**`. It uses a versioned SHA-256-bound complete
-metadata contract at the freshly fetched `origin/main` head; a copied marker
-prefix or any changed path/branch/base is rejected. Its normal B-to-A flow must stop at
+`automation/smoke-output/**`. It first requires the staged installer's exact
+canonical source-issue labels; a missing label stops at
+`LABEL_BOOTSTRAP_INCOMPLETE` and it never creates labels itself. It uses a
+versioned SHA-256-bound complete metadata contract at the freshly fetched
+`origin/main` head; a copied marker prefix or any changed path/branch/base is
+rejected. Its normal B-to-A flow must stop at
 `human:merge-required`. It must not be merged and it must not touch research,
 control, evidence, rounds, or inbox paths.
 

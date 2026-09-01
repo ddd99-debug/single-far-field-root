@@ -38,7 +38,7 @@ config="$config_dir/config.toml"
 # One command generates only Device B's mathematical/planner, infrastructure,
 # and mechanical profiles, validates them once, and caches their fingerprints.
 cd "$repo"
-"$python_bin" -m automation.bootstrap --repo "$repo" --role "$role" --login "$login" --gh-binary "$gh_bin" --codex-binary "$codex_bin" --python-binary "$python_bin"
+"$python_bin" -m automation.bootstrap --repo "$repo" --role "$role" --login "$login" --gh-binary "$gh_bin" --codex-binary "$codex_bin" --python-binary "$python_bin" --defer-profile-validation
 "$python_bin" -m automation.dispatcher --config "$config" --probe
 if systemctl --user show-environment >/dev/null 2>&1; then
     mkdir -p "$HOME/.config/systemd/user"

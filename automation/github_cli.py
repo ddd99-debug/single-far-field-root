@@ -55,14 +55,36 @@ class GitHubCLI:
         if name != self.repository:
             raise GitHubError("configured repository identity did not match GitHub")
 
-    def ensure_label(self, name: str, color: str = "1d76db") -> None:
-        _safe_text(name, "label")
-        # Label creation is idempotent; an existing label makes gh return a
-        # nonzero status, so first inspect the server state.
+    def label_names(self) -> set[str]:
+        """Return the current server label names without trusting malformed rows."""
         labels = self.json("label", "list", "--repo", self.repository, "--limit", "200", "--json", "name")
-        if any(item.get("name") == name for item in labels):
-            return
-        self.run("label", "create", name, "--repo", self.repository, "--color", color, "--description", "sff autopilot state")
+        if not isinstance(labels, list):
+            raise GitHubError("label list was not an array")
+        names: set[str] = set()
+        for label in labels:
+            if not isinstance(label, dict) or not isinstance(label.get("name"), str):
+                raise GitHubError("label list contained malformed data")
+            names.add(label["name"])
+        return names
+
+    def ensure_labels(self, names: Iterable[str], color: str = "1d76db") -> None:
+        """Idempotently create a complete named set and reread it exactly once."""
+        required = tuple(names)
+        if not required or len(set(required)) != len(required):
+            raise GitHubError("required labels must be a non-empty unique set")
+        for name in required:
+            _safe_text(name, "label")
+        existing = self.label_names()
+        for name in required:
+            if name not in existing:
+                self.run("label", "create", name, "--repo", self.repository, "--color", color, "--description", "sff autopilot state")
+        missing = tuple(name for name in required if name not in self.label_names())
+        if missing:
+            raise GitHubError("LABEL_BOOTSTRAP_INCOMPLETE: required labels absent after initialization: " + ", ".join(missing))
+
+    def ensure_label(self, name: str, color: str = "1d76db") -> None:
+        """Compatibility wrapper for callers that provision one label."""
+        self.ensure_labels((name,), color)
 
     def list_issues(self, assignee: str, labels: Iterable[str]) -> list[dict[str, Any]]:
         arguments = ["issue", "list", "--repo", self.repository, "--state", "open", "--assignee", assignee]

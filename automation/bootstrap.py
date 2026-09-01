@@ -125,7 +125,8 @@ def _config_text(repo: Path, role: str, login: str, gh_binary: str, codex_binary
 
 
 def bootstrap(repo: Path, role: str, login: str, codex_binary: str, config_root: Path,
-              state_root: Path, gh_binary: str = "gh", python_binary: str | None = None) -> Path:
+              state_root: Path, gh_binary: str = "gh", python_binary: str | None = None,
+              validate_profiles: bool = True) -> Path:
     if role not in SPECS:
         raise BootstrapError("role must be A or B")
     if not (repo / ".git").exists():
@@ -142,9 +143,10 @@ def bootstrap(repo: Path, role: str, login: str, codex_binary: str, config_root:
     ), encoding="utf-8")
     os.chmod(temporary, 0o600)
     os.replace(temporary, config_path)
-    runner = CodexRunner(codex_binary, profiles, state_root / "events", profile_cache_path=state_root / "profile-capabilities.json")
-    for name in profiles:
-        runner.validate_profile(name)
+    if validate_profiles:
+        runner = CodexRunner(codex_binary, profiles, state_root / "events", profile_cache_path=state_root / "profile-capabilities.json")
+        for name in profiles:
+            runner.validate_profile(name)
     return config_path
 
 
@@ -159,6 +161,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config-dir", type=Path)
     parser.add_argument("--state-dir", type=Path)
     parser.add_argument("--interactive", action="store_true")
+    parser.add_argument("--defer-profile-validation", action="store_true",
+                        help="generate the private config; dispatcher --probe validates profiles after label initialization")
     arguments = parser.parse_args(argv)
     config_root = (arguments.config_dir or _private_root("XDG_CONFIG_HOME", "~/.config")).expanduser()
     state_root = (arguments.state_dir or _private_root("XDG_STATE_HOME", "~/.local/state")).expanduser()
@@ -167,6 +171,7 @@ def main(argv: list[str] | None = None) -> int:
             path = bootstrap(
                 arguments.repo.resolve(), arguments.role, arguments.login, arguments.codex_binary,
                 config_root, state_root, arguments.gh_binary, arguments.python_binary,
+                not arguments.defer_profile_validation,
             )
         except CodexError as error:
             if not arguments.interactive or not is_sign_in_failure(error):
@@ -175,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
             path = bootstrap(
                 arguments.repo.resolve(), arguments.role, arguments.login, arguments.codex_binary,
                 config_root, state_root, arguments.gh_binary, arguments.python_binary,
+                not arguments.defer_profile_validation,
             )
         print("bootstrap verified: {}".format(path))
         return 0
