@@ -44,11 +44,17 @@ hidden reasoning. It uses the existing ChatGPT/Codex sign-in opaquely. GitHub
 mutations use the separately existing `gh` authentication opaquely. No API key
 is requested, created, read, printed, exported, or committed.
 
-The one-command device bootstrap detects the local CLI's advertised selection
-syntax, creates only role-relevant private profiles, validates them once, and
-performs a real schema-validated dry run before caching nonsecret capability
-metadata. Empty queue polling never invokes
-Codex. A post-merge planner trigger additionally requires an exact-head
+The one-command device bootstrap requires semantic Codex CLI version `0.144.0`
+or later before it creates any profile or runs a dry run. It maps project
+Ultra/highest local reasoning to Codex `xhigh`, the highest supported Codex
+configuration effort, for GPT-5.6 Sol and Terra; Luna remains `high`. An old or
+malformed version fails closed with the single remediation `codex --upgrade`.
+After the version gate it detects the local CLI's advertised selection syntax,
+creates only role-relevant private profiles, validates them once, and performs
+a real schema-validated dry run before caching nonsecret capability metadata.
+Unavailable models, effort/sandbox rejections, malformed structured output,
+real sign-in failures, quota, and service errors remain hard checkpoints.
+Empty queue polling never invokes Codex. A post-merge planner trigger additionally requires an exact-head
 `ddd99-debug` latest controlling `APPROVED` review carrying the linked
 canonical A-audit marker; a later same-head `CHANGES_REQUESTED` review wins and
 labels alone are never authority. A mathematical root authorization is an

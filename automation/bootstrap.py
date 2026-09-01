@@ -11,15 +11,15 @@ import subprocess
 import sys
 from typing import Iterable
 
-from automation.codex_runner import CodexError, CodexRunner, Profile, interpret_capability, is_sign_in_failure, require_capability, redact
+from automation.codex_runner import CodexError, CodexRunner, Profile, interpret_capability, is_sign_in_failure, require_capability, redact, requires_codex_upgrade
 
 
 REPOSITORY = "ddd99-debug/single-far-field-root"
 SPECS = {
-    "A": (("math_audit", "gpt-5.6-sol", "max", "read-only"),),
+    "A": (("math_audit", "gpt-5.6-sol", "xhigh", "read-only"),),
     "B": (
-        ("math_author", "gpt-5.6-sol", "max", "workspace-write"),
-        ("math_planner", "gpt-5.6-sol", "max", "read-only"),
+        ("math_author", "gpt-5.6-sol", "xhigh", "workspace-write"),
+        ("math_planner", "gpt-5.6-sol", "xhigh", "read-only"),
         ("infra", "gpt-5.6-terra", "xhigh", "workspace-write"),
         ("mechanical", "gpt-5.6-luna", "high", "workspace-write"),
     ),
@@ -179,6 +179,11 @@ def main(argv: list[str] | None = None) -> int:
         print("bootstrap verified: {}".format(path))
         return 0
     except (BootstrapError, CodexError, OSError, subprocess.SubprocessError) as error:
+        if requires_codex_upgrade(error):
+            # The version gate has one copy-pastable remediation. Do not append
+            # the generic bootstrap command, which would make it ambiguous.
+            print(str(error)[:1000], file=sys.stderr)
+            return 2
         interactive = " --interactive" if is_sign_in_failure(error) else ""
         command = "cd {} && {} -m automation.bootstrap --repo {} --role {} --login {}{}".format(
             shlex.quote(str(arguments.repo.resolve())), shlex.quote(arguments.python_binary),

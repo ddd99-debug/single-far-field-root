@@ -84,7 +84,7 @@ class PackageEntrypointSubprocessTests(unittest.TestCase):
 
             arguments = sys.argv[1:]
             if arguments == ["--version"]:
-                print("fake-codex 5.6")
+                print("codex-cli 0.144.0")
             elif arguments == ["--help"]:
                 print("exec")
             elif arguments == ["exec", "--help"]:
