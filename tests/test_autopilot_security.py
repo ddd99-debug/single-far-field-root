@@ -199,13 +199,13 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
         fake = FakeGitHub(); dispatcher.github = fake
         source = {"number": 501, "body": original_body, "author": {"login": "ddd99-debug"}}
         task = parse_task(original_body)
-        pr = {"number": 99, "headRefOid": "a" * 40, "headRefName": "author/math-501"}
+        pr = {"number": 99, "headRefOid": "a" * 40, "headRefName": "author/math-501", "author": {"login": "yuezidd-eng"}, "headRepository": {"nameWithOwner": "ddd99-debug/single-far-field-root"}}
         dispatcher._create_audit_issue(task, pr, source)
         audit = parse_task(fake.created[0][1])
-        restored, payload = dispatcher._read_contract(audit)
+        restored, payload = dispatcher._read_root_contract(audit)
         self.assertEqual(restored.allowed_paths, task.allowed_paths)
         self.assertEqual(restored.validation_names, ("math_check",))
-        dispatcher._create_repair_issue(audit, {**pr, "headRefOid": "b" * 40}, {"findings": [{"path": "research/MATH-501/RESULT.md", "line": 1, "requirement": "repair"}]})
+        dispatcher._create_repair_issue({"number": 701}, audit, {**pr, "headRefOid": "b" * 40}, {"findings": [{"path": "research/MATH-501/RESULT.md", "line": 1, "requirement": "repair"}]})
         repair = parse_task(fake.created[1][1])
         self.assertEqual(repair.allowed_paths, task.allowed_paths)
         self.assertEqual(repair.forbidden_paths, task.forbidden_paths)
@@ -214,11 +214,11 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
         repair_source = {"number": 502, "body": fake.created[1][1], "author": {"login": "ddd99-debug"}}
         dispatcher._create_audit_issue(repair, {**pr, "headRefOid": "c" * 40}, repair_source)
         re_audit = parse_task(fake.created[2][1])
-        re_author, _ = dispatcher._read_contract(re_audit)
+        re_author, _ = dispatcher._read_root_contract(re_audit)
         self.assertEqual(re_author.allowed_paths, task.allowed_paths)
         self.assertEqual(re_author.research_root, task.research_root)
 
-    def test_post_merge_planner_trigger_is_once_only(self):
+    def test_post_merge_label_alone_does_not_trigger(self):
         class FakeGitHub:
             def __init__(self): self.created = []
             def merged_pull_requests(self):
@@ -229,8 +229,7 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
         dispatcher.config = config(); object.__setattr__(dispatcher.config, "planner_enabled", True)
         fake = FakeGitHub(); dispatcher.github = fake
         dispatcher._post_merge_planner_trigger(); dispatcher._post_merge_planner_trigger()
-        self.assertEqual(len(fake.created), 1)
-        self.assertIn("MERGE_SHA = " + "c" * 40, fake.created[0][1])
+        self.assertEqual(len(fake.created), 0)
 
     def test_named_checks_fail_closed_for_pending_failed_or_non_exact_head(self):
         class Checks(GitHubCLI):

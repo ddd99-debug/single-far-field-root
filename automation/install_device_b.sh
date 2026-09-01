@@ -28,14 +28,10 @@ umask 077
 mkdir -p "$config_dir" "$state_dir"
 chmod 700 "$config_dir" "$state_dir"
 config="$config_dir/config.toml"
-if [ ! -e "$config" ]; then
-    cp "$script_dir/config.example.toml" "$config"
-    sed -i "s|/absolute/path/to/single-far-field-root|$escaped_repo|; s|role = \"B\"|role = \"$role\"|; s|github_login = \"yuezidd-eng\"|github_login = \"$login\"|" "$config"
-    chmod 600 "$config"
-fi
-
-codex --help >"$state_dir/codex-help.txt" 2>&1 || true
-codex exec --help >"$state_dir/codex-exec-help.txt" 2>&1 || true
+# One command generates only Device B's mathematical/planner, infrastructure,
+# and mechanical profiles, validates them once, and caches their fingerprints.
+python3 "$script_dir/bootstrap.py" --repo "$repo" --role "$role" --login "$login"
+python3 "$script_dir/dispatcher.py" --config "$config" --probe
 if systemctl --user show-environment >/dev/null 2>&1; then
     mkdir -p "$HOME/.config/systemd/user"
     sed "s|@REPO@|$escaped_repo|g" "$script_dir/systemd/sff-autopilot@.service" >"$HOME/.config/systemd/user/sff-autopilot@.service"
@@ -45,4 +41,4 @@ if systemctl --user show-environment >/dev/null 2>&1; then
 else
     printf 'systemctl --user is unavailable. Fallback: bash %s/run_once.sh\n' "$script_dir"
 fi
-printf 'Inspect the harmless local help captures, then set the four exact per-profile invocation/probe arrays in %s. No token or API key is needed.\n' "$config"
+printf 'Installed verified Device B bootstrap. No token or API key is needed.\n'

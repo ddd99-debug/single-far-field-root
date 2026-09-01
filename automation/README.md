@@ -20,16 +20,20 @@ bash automation/install_device_a.sh --repo "$(pwd)"
 
 The installer checks `git`, `gh`, and `codex`, verifies the actual GitHub login
 without printing any credential, creates mode-0700/0600 private state/config
-directories, and copies a no-secret configuration template. It never needs
-`sudo`. If Codex sign-in is absent, complete its normal interactive sign-in.
+directories, detects the installed Codex capability syntax, and generates the
+role-relevant private configuration in that one command. It never needs `sudo`.
+It validates each generated profile once and records only a nonsecret
+version/help/invocation fingerprint. Device A configures only its Sol audit/root
+profile; Device B configures its Sol mathematical/planner, Terra infrastructure,
+and Luna mechanical profiles. The timer is enabled only after `dispatcher
+--probe` succeeds.
 
-The installer runs `codex --help` and `codex exec --help` as harmless probes.
-Set each documented `profile_args.<role>` and `profile_probes.<role>` array only
-to the exact noninteractive, profile-selecting syntax supported by that device;
-the dispatcher fails closed until every profile is independently configured and
-probed, and never guesses a model or weaker fallback. Each command must read
-the prompt from stdin and emit exactly one result JSON object matching the
-requested schema.
+The bootstrap selects GPT-5.6 Sol/max, Terra/xhigh, and Luna/high only when the
+installed CLI explicitly advertises the needed syntax. If it cannot do so, it
+fails closed with one copy-pastable interactive bootstrap command—never an
+instruction to hand-edit profile arrays, and never a weaker model fallback. A
+fingerprint cache prevents repeated model/profile probes during empty polling;
+it is revalidated only when the local CLI/help/configuration changes.
 
 ## Daily operation
 
@@ -79,7 +83,9 @@ bash automation/run_once.sh --smoke-test-issue
 ```
 
 The helper creates a queued Device B infrastructure issue limited to
-`automation/smoke-output/**`. Its normal B-to-A flow must stop at
+`automation/smoke-output/**`. It uses a versioned SHA-256-bound complete
+metadata contract at the freshly fetched `origin/main` head; a copied marker
+prefix or any changed path/branch/base is rejected. Its normal B-to-A flow must stop at
 `human:merge-required`. It must not be merged and it must not touch research,
 control, evidence, rounds, or inbox paths.
 

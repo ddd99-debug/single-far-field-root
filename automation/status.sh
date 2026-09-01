@@ -13,5 +13,10 @@ fi
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/sff-autopilot"
 printf 'state: %s\n' "$state_dir"
 find "$state_dir" -maxdepth 1 -name 'ledger-*.json' -type f -print 2>/dev/null || true
+if [ -f "$state_dir/profile-capabilities.json" ]; then
+    printf '%s\n' 'profile capability cache: verified fingerprint present'
+else
+    printf '%s\n' 'profile capability cache: missing (run the one-command installer)'
+fi
 systemctl --user is-active "sff-autopilot@B.timer" 2>/dev/null || true
 systemctl --user is-active "sff-autopilot@A.timer" 2>/dev/null || true

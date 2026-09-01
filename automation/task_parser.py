@@ -28,7 +28,7 @@ def _scalar(value: str, name: str) -> str:
     value = value.strip()
     if not value or any(ord(character) < 32 for character in value):
         raise TaskParseError("{} must be a non-empty single-line scalar".format(name))
-    maximum = 200_000 if name == "AUTHOR_CONTRACT_B64" else 500
+    maximum = 200_000 if name in {"AUTHOR_CONTRACT_B64", "ROOT_AUTHOR_CONTRACT_B64"} else 500
     if len(value) > maximum:
         raise TaskParseError("{} is too long".format(name))
     return value

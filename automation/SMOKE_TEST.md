@@ -3,15 +3,16 @@
 Run this only after the autopilot implementation has merged and both devices
 have installed it. Do not run it from the implementation PR.
 
-1. On Device B, confirm the private configuration has a verified exact
-   `codex_noninteractive_args` value and run:
+1. On Device B, run the one-command verified installer first, then run:
 
    ```bash
    bash automation/run_once.sh --smoke-test-issue
    ```
 
 2. Confirm GitHub created one `agent:B-author` / `autopilot:queued` issue whose
-   metadata allowlist is only `automation/smoke-output/**`.
+   metadata allowlist is only `automation/smoke-output/**`, its base equals the
+   freshly fetched `origin/main`, and its versioned marker contains the exact
+   SHA-256 contract digest.
 3. Run the Device B dispatcher once. It should claim the issue, create a draft
    infrastructure PR, run its named tests, await Actions, request Device A,
    mark the PR ready only when checks pass, and create one fixed-head audit

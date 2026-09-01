@@ -175,10 +175,16 @@ class GitHubCLI:
         return any(marker in str(review.get("body", "")) for review in value.get("reviews", []) if isinstance(review, dict))
 
     def merged_pull_requests(self, limit: int = 100) -> list[dict[str, Any]]:
-        value = self.json("pr", "list", "--repo", self.repository, "--state", "merged", "--limit", str(limit), "--json", "number,mergedAt,mergeCommit,headRefOid,baseRefName,author,labels,body")
+        value = self.json("pr", "list", "--repo", self.repository, "--state", "merged", "--limit", str(limit), "--json", "number,mergedAt,mergeCommit,headRefOid,headRefName,baseRefName,author,headRepository,labels,body")
         if not isinstance(value, list):
             raise GitHubError("merged pull request listing was not an array")
         return value
+
+    def pull_reviews(self, number: int) -> list[dict[str, Any]]:
+        """Return immutable review event data, including its exact commit."""
+        value = self.json("api", "--paginate", "--slurp", "repos/{}/pulls/{}/reviews?per_page=100".format(self.repository, number))
+        pages = value if isinstance(value, list) else []
+        return [review for page in pages if isinstance(page, list) for review in page if isinstance(review, dict)]
 
     def issue_with_marker(self, marker: str) -> bool:
         """Search open/closed issues for an idempotency marker without shell text."""

@@ -53,11 +53,12 @@ class CodexRunner:
     local schema.  Prompt text goes to standard input, not a shell command.
     """
 
-    def __init__(self, binary: str, profiles: Mapping[str, Profile], event_dir: Path, timeout_seconds: int = 1800):
+    def __init__(self, binary: str, profiles: Mapping[str, Profile], event_dir: Path, timeout_seconds: int = 1800, profile_cache_path: Path | None = None):
         self.binary = binary
         self.profiles = dict(profiles)
         self.event_dir = event_dir
         self.timeout_seconds = timeout_seconds
+        self.profile_cache_path = profile_cache_path
         if not self.profiles:
             raise CodexError("no local Codex profiles are configured")
         for profile in self.profiles.values():
@@ -75,20 +76,59 @@ class CodexRunner:
         except (OSError, subprocess.TimeoutExpired) as error:
             raise CodexError("Codex command did not complete") from error
 
-    def detect(self) -> Capability:
-        version = self._run(["--version"])
-        help_result = self._run(["--help"])
-        if version.returncode or help_result.returncode:
+    def detect(self, cwd: Path | None = None) -> Capability:
+        version = self._run(["--version"], cwd=cwd)
+        help_result = self._run(["--help"], cwd=cwd)
+        exec_help = self._run(["exec", "--help"], cwd=cwd)
+        if version.returncode or help_result.returncode or exec_help.returncode:
             raise CodexError("unable to inspect installed Codex CLI")
-        text = help_result.stdout + "\n" + help_result.stderr
+        text = help_result.stdout + "\n" + help_result.stderr + "\n" + exec_help.stdout + "\n" + exec_help.stderr
         return Capability(
             version=redact(version.stdout.strip())[:500], help_text=redact(text)[:20_000],
             supports_exec=re.search(r"(?m)^\s*exec\b", text) is not None,
             supports_model_option="--model" in text,
         )
 
-    def validate_profile(self, profile_name: str) -> Capability:
-        capability = self.detect()
+    def _fingerprint(self, capability: Capability, profile: Profile) -> str:
+        material = {
+            "version": capability.version,
+            "help": hashlib.sha256(capability.help_text.encode("utf-8")).hexdigest(),
+            "binary": self.binary,
+            "profile": profile.name,
+            "identifier": profile.identifier,
+            "arguments": profile.arguments,
+            "probe_arguments": profile.probe_arguments,
+            "workspace_mode": profile.workspace_mode,
+            "network_enabled": profile.network_enabled,
+            "merge_enabled": profile.merge_enabled,
+        }
+        return hashlib.sha256(json.dumps(material, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+    def _load_profile_cache(self) -> dict[str, str]:
+        if self.profile_cache_path is None or not self.profile_cache_path.exists():
+            return {}
+        try:
+            value = json.loads(self.profile_cache_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise CodexError("profile capability cache is unreadable") from error
+        if not isinstance(value, dict) or any(not isinstance(name, str) or not isinstance(fingerprint, str) for name, fingerprint in value.items()):
+            raise CodexError("profile capability cache is malformed")
+        return value
+
+    def _store_profile_cache(self, values: Mapping[str, str]) -> None:
+        if self.profile_cache_path is None:
+            return
+        try:
+            self.profile_cache_path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            temporary = self.profile_cache_path.with_suffix(".tmp")
+            temporary.write_text(json.dumps(dict(values), sort_keys=True) + "\n", encoding="utf-8")
+            os.chmod(temporary, 0o600)
+            os.replace(temporary, self.profile_cache_path)
+        except OSError as error:
+            raise CodexError("could not persist the local profile capability cache") from error
+
+    def validate_profile(self, profile_name: str, cwd: Path | None = None) -> Capability:
+        capability = self.detect(cwd)
         try:
             profile = self.profiles[profile_name]
         except KeyError as error:
@@ -103,9 +143,14 @@ class CodexRunner:
             raise CodexError("CHECKPOINT: profile sandbox contract must specify workspace-only, no-network, no-merge execution")
         if any(_SECRET.search(argument) for argument in [*profile.arguments, *profile.probe_arguments]):
             raise CodexError("CHECKPOINT: credential-like text is forbidden in local Codex profile arguments")
-        probe = self._run(profile.probe_arguments)
-        if probe.returncode:
-            raise CodexError("CHECKPOINT: configured profile capability probe failed")
+        fingerprint = self._fingerprint(capability, profile)
+        cached = self._load_profile_cache()
+        if cached.get(profile_name) != fingerprint:
+            probe = self._run(profile.probe_arguments, cwd=cwd)
+            if probe.returncode:
+                raise CodexError("CHECKPOINT: configured profile capability probe failed")
+            cached[profile_name] = fingerprint
+            self._store_profile_cache(cached)
         return capability
 
     def _event(self, name: str, value: Mapping[str, Any]) -> None:
@@ -117,7 +162,7 @@ class CodexRunner:
     def run(self, prompt: str, schema: Mapping[str, Any], profile_name: str, event_key: str, cwd: Path | None = None) -> dict[str, Any]:
         if not isinstance(prompt, str) or len(prompt) > 500_000:
             raise CodexError("prompt is invalid")
-        self.validate_profile(profile_name)
+        self.validate_profile(profile_name, cwd)
         profile = self.profiles[profile_name]
         began = time.monotonic()
         result = self._run(profile.arguments, stdin=prompt, timeout=self.timeout_seconds, cwd=cwd)

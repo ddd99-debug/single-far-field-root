@@ -18,7 +18,9 @@ and (where applicable) the exact PR head. Every process takes a per-role local
 lock and records a JSON ledger keyed by repository, issue, task, role, and head.
 Stable hidden comment markers make comments and spawned audit/repair issues
 idempotent across crashes. A stale GitHub label cannot rerun a ledger-terminal
-job.
+job. The sole non-owner author exception is the post-merge smoke issue: its
+complete metadata is SHA-256-bound to freshly fetched `origin/main`, so a marker
+prefix, stale base, or widened path is not authority.
 
 Task bodies are parsed as a strict single-line metadata grammar. They are never
 shell-evaluated. Validation names select fixed command arrays from private local
@@ -28,6 +30,9 @@ untracked changes, and reject anything outside the issue allowlist. Core
 research-control paths (`control/`, `rounds/`, `evidence/`, and `inbox/`) are
 always forbidden. A mathematical B author/repair can use only its newly created
 and exact `research/<task>/` subtree, preserved by its hash-bound contract.
+Every audit and repair carries that same immutable root author contract, stable
+chain ID, and repair cycle; after two requests for changes, the third becomes a
+human checkpoint rather than a new task identity.
 Audit worktrees are detached, made read-only, and rejected if the auditing
 runner changes them. The dispatcher fetches/prunes and rebinds `origin` before
 each base/head or full-delta decision, and checks the fetched pushed ref.
@@ -38,6 +43,13 @@ summaries plus that result; it deliberately does not save raw model output or
 hidden reasoning. It uses the existing ChatGPT/Codex sign-in opaquely. GitHub
 mutations use the separately existing `gh` authentication opaquely. No API key
 is requested, created, read, printed, exported, or committed.
+
+The one-command device bootstrap detects the local CLI's advertised selection
+syntax, creates only role-relevant private profiles, validates them once, and
+caches a nonsecret capability fingerprint. Empty queue polling never invokes
+Codex. A post-merge planner trigger additionally requires an exact-head
+`ddd99-debug` `APPROVED` review carrying the linked canonical A-audit marker;
+labels alone are never authority.
 
 Device B rejects canonical and Rethlas requests. The v1 Device A Rethlas hook
 is a hard checkpoint: it never runs a Rethlas command, especially not in a

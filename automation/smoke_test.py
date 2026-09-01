@@ -8,6 +8,8 @@ import subprocess
 
 from automation.dispatcher import Config, DispatchError
 from automation.github_cli import GitHubCLI, GitHubError
+from automation.smoke_contract import issue_body, marker, fields_with_digest
+from automation.worktrees import WorktreeError, current_head, fetch_and_verify
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -18,32 +20,19 @@ def main(argv: list[str] | None = None) -> int:
         config = Config.from_toml(args.config)
         if config.role != "B" or config.github_login != "yuezidd-eng":
             raise DispatchError("smoke issue creation is permitted only on configured Device B")
-        base = subprocess.run(["git", "-C", str(config.clone_path), "rev-parse", "origin/main"], check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.strip()
+        fetch_and_verify(config.clone_path, config.repository)
+        base = current_head(config.clone_path, "origin/main")
         github = GitHubCLI(config.gh_binary, config.repository)
         github.verify_identity(config.github_login)
-        marker = "<!-- sff-autopilot:smoke-test-v1:{} -->".format(base)
-        if github.issue_with_marker(marker):
+        contract = fields_with_digest(base)
+        exact_marker = marker(base, contract["SMOKE_CONTRACT_SHA256"])
+        if github.issue_with_marker(exact_marker):
             print("existing smoke-test issue retained")
             return 0
-        body = """{marker}
-TASK_ID = AUTOPILOT-SMOKE-001
-DEVICE = B
-ACCOUNT = yuezidd-eng
-BASE_BRANCH = main
-BASE_COMMIT = {base}
-TARGET_BRANCH = infra/autopilot-smoke-output
-CANONICAL_CONTROL_WRITE = FORBIDDEN
-RETHLAS_REQUIRED = FALSE
-ALLOWED_PATHS = automation/smoke-output/**
-VALIDATIONS = autopilot_tests
-
-Create only a harmless smoke-output artifact and its focused test. This task
-must stop at human:merge-required and must never be merged automatically.
-""".format(marker=marker, base=base)
-        github.create_issue("AUTOPILOT smoke test: protected-path handoff", body, "yuezidd-eng", ("agent:B-author", "autopilot:queued", "canonical:forbidden"))
+        github.create_issue("AUTOPILOT smoke test: protected-path handoff", issue_body(base), "yuezidd-eng", ("agent:B-author", "autopilot:queued", "canonical:forbidden"))
         print("queued one harmless Device B smoke-test issue")
         return 0
-    except (DispatchError, GitHubError, subprocess.SubprocessError) as error:
+    except (DispatchError, GitHubError, WorktreeError, subprocess.SubprocessError) as error:
         print("CHECKPOINT: " + str(error))
         return 2
 
