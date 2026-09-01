@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 from typing import Iterable
@@ -174,8 +175,9 @@ def main(argv: list[str] | None = None) -> int:
         print("bootstrap verified: {}".format(path))
         return 0
     except (BootstrapError, CodexError, OSError, subprocess.SubprocessError) as error:
-        command = "python3 {} --repo {} --role {} --login {} --interactive".format(
-            Path(__file__).resolve(), arguments.repo.resolve(), arguments.role, arguments.login)
+        command = "cd {} && {} -m automation.bootstrap --repo {} --role {} --login {} --interactive".format(
+            shlex.quote(str(arguments.repo.resolve())), shlex.quote(arguments.python_binary),
+            shlex.quote(str(arguments.repo.resolve())), shlex.quote(arguments.role), shlex.quote(arguments.login))
         print("CHECKPOINT: {}. Run exactly: {}".format(str(error)[:1000], command), file=sys.stderr)
         return 2
 

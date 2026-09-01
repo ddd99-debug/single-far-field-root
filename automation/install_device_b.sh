@@ -37,8 +37,9 @@ chmod 700 "$config_dir" "$state_dir"
 config="$config_dir/config.toml"
 # One command generates only Device B's mathematical/planner, infrastructure,
 # and mechanical profiles, validates them once, and caches their fingerprints.
-"$python_bin" "$script_dir/bootstrap.py" --repo "$repo" --role "$role" --login "$login" --gh-binary "$gh_bin" --codex-binary "$codex_bin" --python-binary "$python_bin"
-"$python_bin" "$script_dir/dispatcher.py" --config "$config" --probe
+cd "$repo"
+"$python_bin" -m automation.bootstrap --repo "$repo" --role "$role" --login "$login" --gh-binary "$gh_bin" --codex-binary "$codex_bin" --python-binary "$python_bin"
+"$python_bin" -m automation.dispatcher --config "$config" --probe
 if systemctl --user show-environment >/dev/null 2>&1; then
     mkdir -p "$HOME/.config/systemd/user"
     escaped_script=$(printf '%s' "$script_dir/run_once.sh" | sed 's/[&|]/\\&/g')

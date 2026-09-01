@@ -9,6 +9,9 @@ have installed it. Do not run it from the implementation PR.
    bash automation/run_once.sh --smoke-test-issue
    ```
 
+   The wrapper resolves its own repository root and uses the package entrypoint,
+   so this command may be launched from any directory without `PYTHONPATH`.
+
 2. Confirm GitHub created one `agent:B-author` / `autopilot:queued` issue whose
    metadata allowlist is only `automation/smoke-output/**`, its base equals the
    freshly fetched `origin/main`, and its versioned marker contains the exact

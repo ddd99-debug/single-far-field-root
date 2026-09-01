@@ -37,6 +37,11 @@ instruction to hand-edit profile arrays, and never a weaker model fallback. A
 fingerprint cache prevents repeated model/profile probes during empty polling;
 it is revalidated only when the local CLI/help/configuration changes.
 
+The installer and one-shot shell wrappers resolve the repository from their
+own paths, change into that repository, and invoke package modules with
+`python -m automation.<module>`. They therefore work from an unrelated caller
+directory without setting `PYTHONPATH` or relying on shell startup files.
+
 ## Daily operation
 
 Run one deterministic bounded poll:
