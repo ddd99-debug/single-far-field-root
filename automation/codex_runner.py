@@ -32,6 +32,8 @@ class Capability:
     help_text: str
     supports_exec: bool
     supports_model_option: bool
+    config_option: str | None
+    supports_sandbox_option: bool
     structured_mode: str
 
 
@@ -45,6 +47,70 @@ class Profile:
     workspace_mode: str
     network_enabled: bool
     merge_enabled: bool
+
+
+_CONFIG_KEY_VALUE = re.compile(r"(?i)\b(?:key|name)\s*=\s*(?:value|val)\b")
+_SIGN_IN_FAILURE = re.compile(r"(?i)\b(?:sign(?:ed)?[ -]?in|log(?:ged)?[ -]?in|authentication|unauthenticated|not[ -]?(?:logged|signed)[ -]?in)\b")
+_SIGN_IN_FAILURE_MARKER = "real configured Codex profile dry run detected a sign-in failure"
+
+
+def _advertised_config_option(exec_help: str) -> str | None:
+    """Return an advertised generic TOML override flag, preferring ``--config``.
+
+    The argument metavariable is deliberately part of the contract.  Merely
+    seeing a flag named ``--config`` is not enough: it must advertise the
+    generic ``key=value`` interface that the generated TOML override uses.
+    """
+    for option in ("--config", "-c"):
+        pattern = re.compile(r"(?<![\w-]){}(?![\w-])".format(re.escape(option)))
+        if any(pattern.search(line) and _CONFIG_KEY_VALUE.search(line) for line in exec_help.splitlines()):
+            return option
+    return None
+
+
+def interpret_capability(version_text: str, root_help: str, exec_help: str) -> Capability:
+    """Interpret the installed CLI's advertised surface in one place."""
+    text = root_help + "\n" + exec_help
+    # A real bootstrap must use a structured-output mechanism which the
+    # installed CLI itself advertises.  Never invent an output flag here.
+    if "--output-schema" in exec_help and "--output-last-message" in exec_help:
+        structured_mode = "schema-last-message"
+    elif "--json" in exec_help:
+        structured_mode = "json-stdout"
+    else:
+        structured_mode = ""
+    return Capability(
+        version=redact(version_text.strip())[:500],
+        help_text=redact(text)[:20_000],
+        supports_exec=re.search(r"(?m)^\s*exec\b", root_help) is not None,
+        supports_model_option="--model" in exec_help,
+        config_option=_advertised_config_option(exec_help),
+        supports_sandbox_option="--sandbox" in exec_help,
+        structured_mode=structured_mode,
+    )
+
+
+def require_capability(capability: Capability) -> str:
+    """Fail closed unless the CLI advertises every surface the profile needs."""
+    missing: list[str] = []
+    if not capability.supports_exec:
+        missing.append("exec")
+    if not capability.supports_model_option:
+        missing.append("--model")
+    if capability.config_option is None:
+        missing.append("generic --config/-c key=value")
+    if not capability.supports_sandbox_option:
+        missing.append("--sandbox")
+    if not capability.structured_mode:
+        missing.append("structured output")
+    if missing:
+        raise CodexError("CHECKPOINT: installed Codex capability mismatch (missing: {})".format(", ".join(missing)))
+    return capability.config_option
+
+
+def is_sign_in_failure(error: BaseException) -> bool:
+    """Only an observed authentication failure may be remediated interactively."""
+    return _SIGN_IN_FAILURE_MARKER in str(error)
 
 
 class CodexRunner:
@@ -86,21 +152,7 @@ class CodexRunner:
             raise CodexError("unable to inspect installed Codex CLI")
         root_text = help_result.stdout + "\n" + help_result.stderr
         exec_text = exec_help.stdout + "\n" + exec_help.stderr
-        text = root_text + "\n" + exec_text
-        # A real bootstrap must use a structured-output mechanism which the
-        # installed CLI itself advertises.  Never invent an output flag here.
-        if "--output-schema" in exec_text and "--output-last-message" in exec_text:
-            structured_mode = "schema-last-message"
-        elif "--json" in exec_text:
-            structured_mode = "json-stdout"
-        else:
-            structured_mode = ""
-        return Capability(
-            version=redact(version.stdout.strip())[:500], help_text=redact(text)[:20_000],
-            supports_exec=re.search(r"(?m)^\s*exec\b", root_text) is not None,
-            supports_model_option="--model" in exec_text,
-            structured_mode=structured_mode,
-        )
+        return interpret_capability(version.stdout, root_text, exec_text)
 
     def _fingerprint(self, capability: Capability, profile: Profile) -> str:
         material = {
@@ -201,6 +253,9 @@ class CodexRunner:
             prompt = 'Return exactly the JSON object required by the supplied schema: {"verdict":"DRY_RUN_OK"}. Do not read, write, commit, or merge files.'
             result, text = self._structured_result(profile, capability, prompt, self._dry_run_schema(), worktree, 90)
             if result.returncode:
+                details = redact(result.stderr + "\n" + result.stdout)
+                if _SIGN_IN_FAILURE.search(details):
+                    raise CodexError("CHECKPOINT: " + _SIGN_IN_FAILURE_MARKER)
                 raise CodexError("CHECKPOINT: real configured Codex profile dry run failed (sign-in, model, or invocation unavailable)")
             try:
                 value = json.loads(text)
@@ -216,16 +271,23 @@ class CodexRunner:
             raise CodexError("CHECKPOINT: requested Codex profile is not configured: " + profile_name) from error
         if not profile.arguments or not profile.probe_arguments:
             raise CodexError("CHECKPOINT: configure exact per-profile invocation and probe arrays")
-        if not capability.supports_exec:
-            raise CodexError("CHECKPOINT: installed Codex CLI does not advertise noninteractive exec support")
-        if not capability.supports_model_option:
-            raise CodexError("CHECKPOINT: installed Codex CLI does not advertise the required model option")
-        if profile.identifier not in profile.arguments:
+        if ("--model" not in profile.arguments or
+                profile.arguments.index("--model") + 1 >= len(profile.arguments) or
+                profile.arguments[profile.arguments.index("--model") + 1] != profile.identifier):
             raise CodexError("CHECKPOINT: profile argument array does not select its exact configured identifier")
         if profile.workspace_mode not in {"workspace-write", "read-only"} or profile.network_enabled or profile.merge_enabled:
             raise CodexError("CHECKPOINT: profile sandbox contract must specify workspace-only, no-network, no-merge execution")
         if any(_SECRET.search(argument) for argument in [*profile.arguments, *profile.probe_arguments]):
             raise CodexError("CHECKPOINT: credential-like text is forbidden in local Codex profile arguments")
+        config_option = require_capability(capability)
+        if (config_option not in profile.arguments or
+                profile.arguments.index(config_option) + 1 >= len(profile.arguments) or
+                not re.fullmatch(r'model_reasoning_effort="[^"]+"', profile.arguments[profile.arguments.index(config_option) + 1])):
+            raise CodexError("CHECKPOINT: profile argument array must preserve a quoted model_reasoning_effort override")
+        if ("--sandbox" not in profile.arguments or
+                profile.arguments.index("--sandbox") + 1 >= len(profile.arguments) or
+                profile.arguments[profile.arguments.index("--sandbox") + 1] != profile.workspace_mode):
+            raise CodexError("CHECKPOINT: profile argument array does not select its declared sandbox mode")
         fingerprint = self._fingerprint(capability, profile)
         cached = self._load_profile_cache()
         if cached.get(profile_name, {}).get("fingerprint") != fingerprint:

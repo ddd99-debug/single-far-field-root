@@ -172,7 +172,7 @@ import json, sys
 from pathlib import Path
 a = sys.argv[1:]
 if a == ['--version']: print('Codex 5.6')
-elif a == ['--help'] or a == ['exec', '--help']: print('exec --model --output-schema --output-last-message')
+elif a == ['--help'] or a == ['exec', '--help']: print('exec --model --config <key=value> --sandbox --output-schema --output-last-message')
 elif a and a[0] == 'exec':
     mode = {mode!r}
     if mode == 'signed-out': raise SystemExit(7)
@@ -182,7 +182,8 @@ elif a and a[0] == 'exec':
 else: raise SystemExit(2)
 """.format(mode=mode), encoding="utf-8")
         binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
-        profile = Profile("math_planner", "gpt-5.6-sol", ("exec", "--model", "gpt-5.6-sol"), ("exec", "--model", "gpt-5.6-sol"), "read-only", False, False)
+        invocation = ("exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="max"', "--sandbox", "read-only")
+        profile = Profile("math_planner", "gpt-5.6-sol", invocation, invocation, "read-only", False, False)
         return temporary, CodexRunner(str(binary), {"math_planner": profile}, root / "events", profile_cache_path=root / "cache.json")
 
     def test_real_profile_dry_run_fails_closed_for_signin_model_and_json_failures(self):

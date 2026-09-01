@@ -178,8 +178,8 @@ class BootstrapAndProbeTests(unittest.TestCase):
 import sys
 a = sys.argv[1:]
 if a == ['--version']: print('Codex fake 5.6')
-elif a == ['--help']: print('exec --model --config model_reasoning_effort --sandbox workspace-write read-only --output-schema --output-last-message')
-elif a == ['exec', '--help'] or (a and a[-1] == '--help'): print('exec --model --config model_reasoning_effort --sandbox workspace-write read-only --output-schema --output-last-message')
+elif a == ['--help']: print('exec --model --config <key=value> --sandbox --output-schema --output-last-message')
+elif a == ['exec', '--help'] or (a and a[-1] == '--help'): print('exec --model --config <key=value> --sandbox --output-schema --output-last-message')
 elif a and a[0] == 'exec':
  from pathlib import Path
  import json
@@ -219,14 +219,15 @@ else: raise SystemExit(2)
 import json, os, sys
 from pathlib import Path
 if sys.argv[1:] == ['--version']: print('fake --model')
-elif sys.argv[1:] in (['--help'], ['exec', '--help']): print('exec --model --output-schema --output-last-message')
+elif sys.argv[1:] in (['--help'], ['exec', '--help']): print('exec --model --config <key=value> --sandbox --output-schema --output-last-message')
 elif sys.argv[1:] and sys.argv[1] == 'exec':
  Path(os.environ['PROBE_LOG']).write_text((Path(os.environ['PROBE_LOG']).read_text() if Path(os.environ['PROBE_LOG']).exists() else '') + 'dry-run\\n')
  Path(sys.argv[sys.argv.index('--output-last-message') + 1]).write_text(json.dumps({'verdict':'DRY_RUN_OK'}))
 else: raise SystemExit(2)
 """, encoding="utf-8")
             binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
-            profile = Profile("math_author", "Sol", ("exec", "Sol"), ("exec", "Sol"), "workspace-write", False, False)
+            invocation = ("exec", "--model", "Sol", "--config", 'model_reasoning_effort="max"', "--sandbox", "workspace-write")
+            profile = Profile("math_author", "Sol", invocation, invocation, "workspace-write", False, False)
             prior = os.environ.copy(); os.environ["PROBE_LOG"] = str(log)
             try:
                 runner = CodexRunner(str(binary), {"math_author": profile}, root / "events", profile_cache_path=root / "cache.json")

@@ -88,7 +88,7 @@ class PackageEntrypointSubprocessTests(unittest.TestCase):
             elif arguments == ["--help"]:
                 print("exec")
             elif arguments == ["exec", "--help"]:
-                print("--model --config model_reasoning_effort --sandbox workspace-write read-only --output-schema --output-last-message")
+                print("--model --config <key=value> --sandbox --output-schema --output-last-message")
             elif arguments and arguments[0] == "exec":
                 Path(arguments[arguments.index("--output-last-message") + 1]).write_text(json.dumps({"verdict": "DRY_RUN_OK"}), encoding="utf-8")
             else:

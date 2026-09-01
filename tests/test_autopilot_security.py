@@ -130,7 +130,7 @@ import json, os, sys
 from pathlib import Path
 Path(os.environ['PROFILE_LOG']).write_text((Path(os.environ['PROFILE_LOG']).read_text() if Path(os.environ['PROFILE_LOG']).exists() else '') + ' '.join(sys.argv[1:]) + '\\n')
 if sys.argv[1] == '--version': print('fake --model')
-elif sys.argv[1] == '--help' or sys.argv[1:3] == ['exec', '--help']: print('exec --model --output-schema --output-last-message')
+elif sys.argv[1] == '--help' or sys.argv[1:3] == ['exec', '--help']: print('exec --model --config <key=value> --sandbox --output-schema --output-last-message')
 elif sys.argv[1] == 'exec':
  payload = {'verdict':'SUCCESS','summary':str(os.getenv('GITHUB_TOKEN')),'commit_message':'x','tests':[],'pr_title':'x','pr_body':'x'}
  if '--output-schema' in sys.argv:
@@ -142,8 +142,8 @@ else: raise SystemExit(2)
 """, encoding="utf-8")
             binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
             profiles = {
-                "infra": Profile("infra", "Terra", ("exec", "Terra"), ("exec", "Terra"), "workspace-write", False, False),
-                "math_author": Profile("math_author", "Sol", ("exec", "Sol"), ("exec", "Sol"), "workspace-write", False, False),
+                "infra": Profile("infra", "Terra", ("exec", "--model", "Terra", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"), ("exec", "--model", "Terra", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"), "workspace-write", False, False),
+                "math_author": Profile("math_author", "Sol", ("exec", "--model", "Sol", "--config", 'model_reasoning_effort="max"', "--sandbox", "workspace-write"), ("exec", "--model", "Sol", "--config", 'model_reasoning_effort="max"', "--sandbox", "workspace-write"), "workspace-write", False, False),
             }
             prior = os.environ.copy(); os.environ.update({"PROFILE_LOG": str(log), "GITHUB_TOKEN": "ghp_abcdefghijklmnopqrstuvwxyz123456"})
             try:
@@ -153,7 +153,7 @@ else: raise SystemExit(2)
             finally:
                 os.environ.clear(); os.environ.update(prior)
             self.assertEqual(result["summary"], "None")
-            self.assertIn("exec Terra", log.read_text(encoding="utf-8"))
+            self.assertIn("exec --model Terra", log.read_text(encoding="utf-8"))
             self.assertNotIn("ghp_", (Path(temporary) / "events" / "profile-test.json").read_text(encoding="utf-8"))
 
     def test_stale_audit_head_is_rejected_before_runner_execution(self):
