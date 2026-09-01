@@ -197,7 +197,7 @@ else: raise SystemExit(2)
             self.assertEqual(set(Config.from_toml(a_config).profiles), {"math_audit"})
             self.assertEqual(set(Config.from_toml(b_config).profiles), {"math_author", "math_planner", "infra", "mechanical"})
             installers = (Path(__file__).resolve().parents[1] / "automation" / "install_device_a.sh").read_text(encoding="utf-8") + (Path(__file__).resolve().parents[1] / "automation" / "install_device_b.sh").read_text(encoding="utf-8")
-            self.assertIn("bootstrap.py", installers); self.assertIn("--probe", installers); self.assertNotIn("Set the four exact", installers)
+            self.assertIn("-m automation.bootstrap", installers); self.assertIn("-m automation.dispatcher", installers); self.assertIn("--probe", installers); self.assertNotIn("Set the four exact", installers)
 
     def test_empty_queue_runs_zero_codex_and_profile_probe_cache_reuses_fingerprint(self):
         dispatcher = Dispatcher(local_config())
