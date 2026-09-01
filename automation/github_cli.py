@@ -12,6 +12,9 @@ class GitHubError(RuntimeError):
     pass
 
 
+MAX_PAGINATED_JSON_BYTES = 5_000_000
+
+
 def _safe_text(value: str, label: str) -> str:
     if not isinstance(value, str) or "\x00" in value or len(value) > 200_000:
         raise GitHubError("unsafe " + label)
@@ -46,6 +49,34 @@ class GitHubCLI:
             return json.loads(output)
         except json.JSONDecodeError as error:
             raise GitHubError("gh returned malformed JSON") from error
+
+    def paginated_api_arrays(self, endpoint: str) -> list[Any]:
+        """Read concatenated array pages emitted by ``gh api --paginate``.
+
+        GitHub CLI 2.45 writes one JSON document per REST page but does not
+        support ``--slurp``.  JSON documents need not be line-delimited (a
+        page may be pretty-printed), so decode them from one bounded stream.
+        """
+        _safe_text(endpoint, "GitHub API endpoint")
+        output = self.run("api", endpoint, "--paginate")
+        if len(output.encode("utf-8")) > MAX_PAGINATED_JSON_BYTES:
+            raise GitHubError("paginated GitHub API output exceeded the safe limit")
+        decoder = json.JSONDecoder()
+        pages: list[Any] = []
+        position = 0
+        while position < len(output):
+            while position < len(output) and output[position].isspace():
+                position += 1
+            if position == len(output):
+                break
+            try:
+                page, position = decoder.raw_decode(output, position)
+            except json.JSONDecodeError as error:
+                raise GitHubError("gh returned malformed paginated JSON") from error
+            if not isinstance(page, list):
+                raise GitHubError("gh paginated API page was not an array")
+            pages.extend(page)
+        return pages
 
     def verify_identity(self, expected_login: str) -> None:
         login = self.run("api", "user", "--jq", ".login").strip()
@@ -204,9 +235,10 @@ class GitHubCLI:
 
     def pull_reviews(self, number: int) -> list[dict[str, Any]]:
         """Return immutable review event data, including its exact commit."""
-        value = self.json("api", "--paginate", "--slurp", "repos/{}/pulls/{}/reviews?per_page=100".format(self.repository, number))
-        pages = value if isinstance(value, list) else []
-        return [review for page in pages if isinstance(page, list) for review in page if isinstance(review, dict)]
+        rows = self.paginated_api_arrays("repos/{}/pulls/{}/reviews?per_page=100".format(self.repository, number))
+        if any(not isinstance(review, dict) for review in rows):
+            raise GitHubError("pull review page contained malformed data")
+        return rows
 
     def issue_with_marker(self, marker: str) -> bool:
         """Search open/closed issues for an idempotency marker without shell text."""
@@ -221,6 +253,7 @@ class GitHubCLI:
 
     def issue_comments(self, number: int) -> list[dict[str, Any]]:
         """Return issue-comment bodies with immutable author metadata."""
-        value = self.json("api", "--paginate", "--slurp", "repos/{}/issues/{}/comments?per_page=100".format(self.repository, number))
-        pages = value if isinstance(value, list) else []
-        return [comment for page in pages if isinstance(page, list) for comment in page if isinstance(comment, dict)]
+        rows = self.paginated_api_arrays("repos/{}/issues/{}/comments?per_page=100".format(self.repository, number))
+        if any(not isinstance(comment, dict) for comment in rows):
+            raise GitHubError("issue comment page contained malformed data")
+        return rows

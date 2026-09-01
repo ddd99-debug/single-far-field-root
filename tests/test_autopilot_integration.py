@@ -19,7 +19,7 @@ def git(path: Path, *arguments: str) -> str:
 
 
 class DispatcherIntegrationTests(unittest.TestCase):
-    def test_fake_author_claim_to_ready_pr_without_duplicate_pr(self):
+    def test_fake_gh245_claim_reaches_author_execution_without_premodel_block(self):
         """Exercise fake gh/codex executables through the real dispatcher."""
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -53,6 +53,9 @@ ALLOWED_PATHS = automation/smoke-output/**
                 a = sys.argv[1:]
                 state = Path(os.environ['FAKE_STATE'])
                 def emit(value): print(json.dumps(value))
+                if '--slurp' in a:
+                    sys.stderr.write('unknown flag: --slurp\\n')
+                    raise SystemExit(64)
                 if a[:2] == ['api', 'user']:
                     print('yuezidd-eng')
                 elif a[:2] == ['api', 'repos/ddd99-debug/single-far-field-root']:
@@ -62,8 +65,8 @@ ALLOWED_PATHS = automation/smoke-output/**
                         {'name': 'Validate research PR policy', 'status': 'completed', 'conclusion': 'success'},
                         {'name': 'test', 'status': 'completed', 'conclusion': 'success'},
                     ]})
-                elif a[:2] == ['api', '--paginate']:
-                    emit([[]])
+                elif a and a[0] == 'api' and '--paginate' in a:
+                    emit([])
                 elif a[:2] == ['label', 'list']:
                     emit([{'name': name} for name in json.loads((state / 'labels.json').read_text())])
                 elif a[:2] == ['label', 'create']:
