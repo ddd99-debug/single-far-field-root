@@ -24,11 +24,12 @@ directories, and copies a no-secret configuration template. It never needs
 `sudo`. If Codex sign-in is absent, complete its normal interactive sign-in.
 
 The installer runs `codex --help` and `codex exec --help` as harmless probes.
-Set the one documented `codex_noninteractive_args` configuration field only to
-the exact noninteractive, profile-selecting syntax supported by that device;
-the dispatcher fails closed until it is configured and never guesses a model or
-weaker fallback. The configured command must read the prompt from stdin and
-emit exactly one result JSON object matching the requested schema.
+Set each documented `profile_args.<role>` and `profile_probes.<role>` array only
+to the exact noninteractive, profile-selecting syntax supported by that device;
+the dispatcher fails closed until every profile is independently configured and
+probed, and never guesses a model or weaker fallback. Each command must read
+the prompt from stdin and emit exactly one result JSON object matching the
+requested schema.
 
 ## Daily operation
 

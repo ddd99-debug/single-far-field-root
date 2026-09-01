@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import subprocess
+import time
 from typing import Any, Iterable
 
 
@@ -74,7 +75,7 @@ class GitHubCLI:
         return value
 
     def issue(self, number: int) -> dict[str, Any]:
-        value = self.json("issue", "view", str(number), "--repo", self.repository, "--json", "number,title,body,labels,assignees,state,url")
+        value = self.json("issue", "view", str(number), "--repo", self.repository, "--json", "number,title,body,labels,assignees,state,url,author")
         if not isinstance(value, dict):
             raise GitHubError("issue response was not an object")
         return value
@@ -100,7 +101,7 @@ class GitHubCLI:
         return {"url": url}
 
     def pull_by_branch(self, branch: str) -> dict[str, Any] | None:
-        value = self.json("pr", "list", "--repo", self.repository, "--head", branch, "--state", "open", "--limit", "10", "--json", "number,url,isDraft,headRefOid,headRefName,baseRefName,author")
+        value = self.json("pr", "list", "--repo", self.repository, "--head", branch, "--state", "open", "--limit", "10", "--json", "number,url,isDraft,headRefOid,headRefName,baseRefName,author,headRepository")
         if not value:
             return None
         if len(value) != 1:
@@ -108,7 +109,7 @@ class GitHubCLI:
         return value[0]
 
     def pull(self, number: int) -> dict[str, Any]:
-        value = self.json("pr", "view", str(number), "--repo", self.repository, "--json", "number,url,isDraft,headRefOid,headRefName,baseRefName,author,mergeStateStatus,state")
+        value = self.json("pr", "view", str(number), "--repo", self.repository, "--json", "number,url,isDraft,headRefOid,headRefName,baseRefName,author,headRepository,mergeStateStatus,state,body,labels,mergedAt,mergeCommit")
         if not isinstance(value, dict):
             raise GitHubError("pull request response was not an object")
         return value
@@ -137,12 +138,30 @@ class GitHubCLI:
             arguments.extend(("--add-label", label))
         self.run(*arguments)
 
-    def checks_pass(self, number: int) -> bool:
-        try:
-            self.run("pr", "checks", str(number), "--repo", self.repository, "--required", "--watch", "--interval", "10", timeout=900)
-        except GitHubError:
-            return False
-        return True
+    def named_checks(self, head: str) -> dict[str, dict[str, Any]]:
+        value = self.json("api", "repos/{}/commits/{}/check-runs?per_page=100".format(self.repository, head))
+        checks = value.get("check_runs", []) if isinstance(value, dict) else []
+        return {str(check.get("name")): check for check in checks if isinstance(check, dict) and check.get("name")}
+
+    def require_named_checks(self, head: str, required: Iterable[str], wait_seconds: int = 900) -> None:
+        if not isinstance(head, str) or len(head) != 40 or any(character not in "0123456789abcdef" for character in head):
+            raise GitHubError("named checks require a full exact commit head")
+        names = tuple(required)
+        if not names:
+            raise GitHubError("no named GitHub checks are configured")
+        deadline = time.monotonic() + wait_seconds
+        while True:
+            checks = self.named_checks(head)
+            missing = [name for name in names if name not in checks]
+            pending = [name for name in names if name in checks and checks[name].get("status") != "completed"]
+            failed = [name for name in names if name in checks and checks[name].get("status") == "completed" and checks[name].get("conclusion") != "success"]
+            if failed:
+                raise GitHubError("named GitHub checks failed at exact head: " + ", ".join(failed))
+            if not missing and not pending:
+                return
+            if time.monotonic() >= deadline:
+                raise GitHubError("named GitHub checks are missing or pending at exact head: " + ", ".join(missing + pending))
+            time.sleep(10)
 
     def review_pull(self, number: int, event: str, body: str) -> None:
         if event not in {"APPROVE", "REQUEST_CHANGES", "COMMENT"}:
@@ -154,6 +173,12 @@ class GitHubCLI:
         _safe_text(marker, "marker")
         value = self.json("pr", "view", str(number), "--repo", self.repository, "--json", "reviews")
         return any(marker in str(review.get("body", "")) for review in value.get("reviews", []) if isinstance(review, dict))
+
+    def merged_pull_requests(self, limit: int = 100) -> list[dict[str, Any]]:
+        value = self.json("pr", "list", "--repo", self.repository, "--state", "merged", "--limit", str(limit), "--json", "number,mergedAt,mergeCommit,headRefOid,baseRefName,author,labels,body")
+        if not isinstance(value, list):
+            raise GitHubError("merged pull request listing was not an array")
+        return value
 
     def issue_with_marker(self, marker: str) -> bool:
         """Search open/closed issues for an idempotency marker without shell text."""

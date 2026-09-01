@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import textwrap
 import unittest
+from unittest import mock
 
 from automation.dispatcher import Config, Dispatcher
 
@@ -40,7 +41,7 @@ CANONICAL_CONTROL_WRITE = FORBIDDEN
 RETHLAS_REQUIRED = FALSE
 ALLOWED_PATHS = automation/smoke-output/**
 """.format(base=base)
-            issue = {"number": 17, "title": "fake", "body": body, "labels": [{"name": "agent:B-author"}, {"name": "autopilot:queued"}], "assignees": [{"login": "yuezidd-eng"}], "url": "https://example.invalid/issues/17"}
+            issue = {"number": 17, "title": "fake", "body": body, "labels": [{"name": "agent:B-author"}, {"name": "autopilot:queued"}], "assignees": [{"login": "yuezidd-eng"}], "author": {"login": "ddd99-debug"}, "state": "OPEN", "url": "https://example.invalid/issues/17"}
             (state / "issue.json").write_text(json.dumps(issue), encoding="utf-8")
             fake_gh = bin_dir / "gh"
             fake_gh.write_text(textwrap.dedent("""\
@@ -56,8 +57,12 @@ ALLOWED_PATHS = automation/smoke-output/**
                     print('ddd99-debug/single-far-field-root')
                 elif a[:2] == ['api', '--paginate']:
                     emit([[]])
+                elif a and a[0] == 'api' and 'check-runs' in a[-1]:
+                    emit({'check_runs': [{'name': 'required', 'status': 'completed', 'conclusion': 'success'}]})
                 elif a[:2] == ['label', 'list']:
                     emit([])
+                elif a[:2] == ['issue', 'view']:
+                    emit(json.loads((state / 'issue.json').read_text()))
                 elif a[:2] == ['issue', 'list']:
                     labels = [a[i + 1] for i, v in enumerate(a[:-1]) if v == '--label']
                     emit([json.loads((state / 'issue.json').read_text())] if 'agent:B-author' in labels else [])
@@ -68,13 +73,13 @@ ALLOWED_PATHS = automation/smoke-output/**
                         emit([])
                     else:
                         head = subprocess.check_output(['git', '--git-dir', os.environ['FAKE_BARE'], 'rev-parse', 'refs/heads/infra/smoke-output'], text=True).strip()
-                        emit([{'number': 55, 'url': 'https://example.invalid/pull/55', 'isDraft': True, 'headRefOid': head, 'headRefName': 'infra/smoke-output', 'baseRefName': 'main', 'author': {'login': 'yuezidd-eng'}}])
+                        emit([{'number': 55, 'url': 'https://example.invalid/pull/55', 'isDraft': True, 'headRefOid': head, 'headRefName': 'infra/smoke-output', 'baseRefName': 'main', 'author': {'login': 'yuezidd-eng'}, 'headRepository': {'nameWithOwner': 'ddd99-debug/single-far-field-root'}}])
                 elif a[:2] == ['pr', 'create']:
                     (state / 'pr-created').write_text('1')
                     print('https://example.invalid/pull/55')
                 elif a[:2] == ['pr', 'view']:
                     head = subprocess.check_output(['git', '--git-dir', os.environ['FAKE_BARE'], 'rev-parse', 'refs/heads/infra/smoke-output'], text=True).strip()
-                    emit({'number': 55, 'url': 'https://example.invalid/pull/55', 'isDraft': True, 'headRefOid': head, 'headRefName': 'infra/smoke-output', 'baseRefName': 'main', 'author': {'login': 'yuezidd-eng'}, 'mergeStateStatus': 'CLEAN', 'state': 'OPEN'})
+                    emit({'number': 55, 'url': 'https://example.invalid/pull/55', 'isDraft': True, 'headRefOid': head, 'headRefName': 'infra/smoke-output', 'baseRefName': 'main', 'author': {'login': 'yuezidd-eng'}, 'headRepository': {'nameWithOwner': 'ddd99-debug/single-far-field-root'}, 'mergeStateStatus': 'CLEAN', 'state': 'OPEN'})
                 elif a[:2] == ['issue', 'create']:
                     print('https://example.invalid/issues/18')
                 else:
@@ -90,7 +95,9 @@ ALLOWED_PATHS = automation/smoke-output/**
                     print('fake-codex 1.0')
                 elif a == ['--help']:
                     print('exec --model')
-                elif a == ['exec']:
+                elif a and a[0] == 'probe':
+                    print('profile probe ok')
+                elif a and a[0] == 'exec':
                     target = Path.cwd() / 'automation' / 'smoke-output' / 'proof.txt'
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_text('safe smoke output\\n')
@@ -108,7 +115,6 @@ ALLOWED_PATHS = automation/smoke-output/**
                 github_login = "yuezidd-eng"
                 gh_binary = {gh}
                 codex_binary = {codex}
-                codex_noninteractive_args = ["exec"]
                 worktree_root = {worktrees}
                 state_dir = {state_dir}
                 event_dir = {events}
@@ -118,18 +124,49 @@ ALLOWED_PATHS = automation/smoke-output/**
                 planner_enabled = false
                 rethlas_enabled = false
                 rethlas_command = ["disabled"]
+                required_checks = ["required"]
 
                 [profiles]
                 math_author = "Sol"
-                math_audit = "Sol"
+                math_audit = "Sol-audit"
                 infra = "Terra"
                 mechanical = "Luna"
+
+                [profile_args]
+                math_author = ["exec", "Sol"]
+                math_audit = ["exec", "Sol-audit"]
+                infra = ["exec", "Terra"]
+                mechanical = ["exec", "Luna"]
+
+                [profile_probes]
+                math_author = ["probe", "Sol"]
+                math_audit = ["probe", "Sol-audit"]
+                infra = ["probe", "Terra"]
+                mechanical = ["probe", "Luna"]
+
+                [profile_capabilities.math_author]
+                workspace_mode = "workspace-write"
+                network_enabled = false
+                merge_enabled = false
+                [profile_capabilities.math_audit]
+                workspace_mode = "read-only"
+                network_enabled = false
+                merge_enabled = false
+                [profile_capabilities.infra]
+                workspace_mode = "workspace-write"
+                network_enabled = false
+                merge_enabled = false
+                [profile_capabilities.mechanical]
+                workspace_mode = "workspace-write"
+                network_enabled = false
+                merge_enabled = false
             """).format(clone=json.dumps(str(clone)), gh=json.dumps(str(fake_gh)), codex=json.dumps(str(fake_codex)), worktrees=json.dumps(str(root / "worktrees")), state_dir=json.dumps(str(root / "state")), events=json.dumps(str(root / "events"))), encoding="utf-8")
-            prior = os.environ.copy(); os.environ.update({"FAKE_STATE": str(state), "FAKE_BARE": str(bare)})
+            prior = os.environ.copy(); os.environ.update({"FAKE_STATE": str(state), "FAKE_BARE": str(bare), "FAKE_HEAD": base})
             try:
                 dispatcher = Dispatcher(Config.from_toml(config))
-                self.assertEqual(dispatcher.run_once(), 1)
-                self.assertEqual(dispatcher.run_once(), 0)
+                with mock.patch("automation.dispatcher.fetch_and_verify"):
+                    self.assertEqual(dispatcher.run_once(), 1)
+                    self.assertEqual(dispatcher.run_once(), 0)
             finally:
                 os.environ.clear(); os.environ.update(prior)
             self.assertTrue((state / "pr-created").exists())

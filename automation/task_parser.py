@@ -21,14 +21,15 @@ _SHA = re.compile(r"^[0-9a-f]{40}$")
 _BRANCH = re.compile(r"^(author|infra|audit|blind|rethlas|root)/[A-Za-z0-9][A-Za-z0-9._/-]{0,120}$")
 _LOGIN = re.compile(r"^[A-Za-z0-9-]{1,39}$")
 _PATH_PART = re.compile(r"^[A-Za-z0-9._*?/-]+$")
-_PROTECTED = ("control/", "rounds/", "evidence/", "inbox/", "research/")
+_PROTECTED = ("control/", "rounds/", "evidence/", "inbox/")
 
 
 def _scalar(value: str, name: str) -> str:
     value = value.strip()
     if not value or any(ord(character) < 32 for character in value):
         raise TaskParseError("{} must be a non-empty single-line scalar".format(name))
-    if len(value) > 500:
+    maximum = 200_000 if name == "AUTHOR_CONTRACT_B64" else 500
+    if len(value) > maximum:
         raise TaskParseError("{} is too long".format(name))
     return value
 
@@ -89,16 +90,28 @@ class Task:
     validation_names: tuple[str, ...]
     pr_number: int | None
     pr_head: str | None
+    task_kind: str
+    research_root: str | None
+    root_gate_issue: int | None
+    root_gate_marker: str | None
+    expected_pr_author: str
     raw: Mapping[str, str]
 
     @property
     def branch_class(self) -> str:
         return self.target_branch.split("/", 1)[0]
 
-    def permits(self, path: str) -> bool:
+    def permits(self, path: str, action: str = "B-author") -> bool:
         """Whether a repository-relative changed path is within this task."""
         if path.startswith(_PROTECTED):
             return False
+        if path.startswith("research/"):
+            if self.task_kind != "MATHEMATICAL" or not self.research_root:
+                return False
+            if action not in {"B-author", "B-repair"}:
+                return False
+            if not (path == self.research_root or path.startswith(self.research_root + "/")):
+                return False
         if any(fnmatchcase(path, pattern) for pattern in self.forbidden_paths):
             return False
         return any(fnmatchcase(path, pattern) for pattern in self.allowed_paths)
@@ -145,6 +158,31 @@ def parse_task(body: str) -> Task:
         raise TaskParseError("PR_HEAD must be a full lowercase SHA-1")
     if (pr_number is None) != (pr_head is None):
         raise TaskParseError("PR_NUMBER and PR_HEAD must be supplied together")
+    task_kind = data.get("TASK_KIND", "INFRASTRUCTURE")
+    if task_kind not in {"MATHEMATICAL", "INFRASTRUCTURE"}:
+        raise TaskParseError("TASK_KIND must be MATHEMATICAL or INFRASTRUCTURE")
+    research_root = data.get("RESEARCH_ROOT")
+    if research_root is not None:
+        if not re.fullmatch(r"research/[A-Za-z0-9][A-Za-z0-9._-]{0,120}", research_root):
+            raise TaskParseError("RESEARCH_ROOT must name one exact research/<task> directory")
+    if task_kind == "MATHEMATICAL":
+        if research_root is None:
+            raise TaskParseError("MATHEMATICAL tasks require an exact RESEARCH_ROOT")
+        if allowed != (research_root + "/**",):
+            raise TaskParseError("MATHEMATICAL ALLOWED_PATHS must be exactly RESEARCH_ROOT/**")
+        if not data["TARGET_BRANCH"].startswith("author/"):
+            raise TaskParseError("MATHEMATICAL tasks require an author/* target branch")
+    elif research_root is not None:
+        raise TaskParseError("INFRASTRUCTURE tasks may not declare RESEARCH_ROOT")
+    root_gate_issue = _optional_int(data, "ROOT_GATE_ISSUE")
+    root_gate_marker = data.get("ROOT_GATE_MARKER")
+    if task_kind == "MATHEMATICAL" and (root_gate_issue is None or root_gate_marker is None) and data.get("PROPOSAL") != "TRUE":
+        raise TaskParseError("MATHEMATICAL tasks require root-gate provenance")
+    if root_gate_marker is not None and (len(root_gate_marker) > 240 or "<!-- sff-autopilot:root-authorize:" not in root_gate_marker):
+        raise TaskParseError("ROOT_GATE_MARKER is not an autopilot authorization marker")
+    expected_pr_author = data.get("EXPECTED_PR_AUTHOR", "yuezidd-eng")
+    if not _LOGIN.fullmatch(expected_pr_author):
+        raise TaskParseError("EXPECTED_PR_AUTHOR has an invalid format")
     return Task(
         task_id=data["TASK_ID"], device=data["DEVICE"], account=data["ACCOUNT"],
         base_branch=data["BASE_BRANCH"], base_commit=data["BASE_COMMIT"],
@@ -153,10 +191,13 @@ def parse_task(body: str) -> Task:
         rethlas_required=data["RETHLAS_REQUIRED"], allowed_paths=allowed,
         forbidden_paths=forbidden, validation_names=validation_names,
         pr_number=pr_number, pr_head=pr_head, raw=data,
+        task_kind=task_kind, research_root=research_root,
+        root_gate_issue=root_gate_issue, root_gate_marker=root_gate_marker,
+        expected_pr_author=expected_pr_author,
     )
 
 
-def ensure_changed_paths(paths: Iterable[str], task: Task) -> None:
-    rejected = [path for path in paths if not task.permits(path)]
+def ensure_changed_paths(paths: Iterable[str], task: Task, action: str = "B-author") -> None:
+    rejected = [path for path in paths if not task.permits(path, action)]
     if rejected:
         raise TaskParseError("task path allowlist rejected: " + ", ".join(sorted(rejected)))

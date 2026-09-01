@@ -24,9 +24,13 @@ Task bodies are parsed as a strict single-line metadata grammar. They are never
 shell-evaluated. Validation names select fixed command arrays from private local
 configuration; issue text cannot supply commands. Author worktrees begin at the
 declared base (or fixed audited head for repair), inspect both tracked and
-untracked changes, and reject anything outside the issue allowlist or in a
-protected research/control path. Audit worktrees are detached and rejected if
-the auditing runner changes them.
+untracked changes, and reject anything outside the issue allowlist. Core
+research-control paths (`control/`, `rounds/`, `evidence/`, and `inbox/`) are
+always forbidden. A mathematical B author/repair can use only its newly created
+and exact `research/<task>/` subtree, preserved by its hash-bound contract.
+Audit worktrees are detached, made read-only, and rejected if the auditing
+runner changes them. The dispatcher fetches/prunes and rebinds `origin` before
+each base/head or full-delta decision, and checks the fetched pushed ref.
 
 Codex receives the issue body only as delimited untrusted data over stdin. The
 runner accepts one schema-validated JSON result and persists fixed event
@@ -35,7 +39,6 @@ hidden reasoning. It uses the existing ChatGPT/Codex sign-in opaquely. GitHub
 mutations use the separately existing `gh` authentication opaquely. No API key
 is requested, created, read, printed, exported, or committed.
 
-Device B rejects canonical and Rethlas requests. Device A's Rethlas hook needs
-all of: actual owner login, Device A assignment/label/metadata, a `rethlas/*`
-task, `RETHLAS_REQUIRED = TRUE`, `rethlas_enabled = true`, and a local explicit
-command. It otherwise reports a checkpoint. No path invokes merge.
+Device B rejects canonical and Rethlas requests. The v1 Device A Rethlas hook
+is a hard checkpoint: it never runs a Rethlas command, especially not in a
+writable clone. No path invokes merge.

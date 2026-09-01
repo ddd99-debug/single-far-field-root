@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import time
+import os
 from typing import Any, Mapping
 
 
@@ -15,12 +16,13 @@ class CodexError(RuntimeError):
     pass
 
 
-_SECRET = re.compile(r"(?i)(api[_-]?key|token|password|authorization|bearer)\s*([=:])\s*(?:bearer\s+)?[^\s,;]+")
+_SECRET = re.compile(r"(?i)(api[_-]?key|token|password|authorization|bearer)\s*([=:])\s*(?:bearer\s+)?[^\s,;]+|\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{16,})\b")
+_ENV_SECRET = re.compile(r"(?i)(token|secret|password|authorization|api[_-]?key|credential)")
 
 
 def redact(value: str) -> str:
     """Keep useful failure context while removing credential-like values."""
-    return _SECRET.sub(lambda match: match.group(1) + match.group(2) + "[REDACTED]", value)
+    return _SECRET.sub(lambda match: ((match.group(1) or "credential") + (match.group(2) or "=") + "[REDACTED]"), value)
 
 
 @dataclass(frozen=True)
@@ -31,6 +33,18 @@ class Capability:
     supports_model_option: bool
 
 
+@dataclass(frozen=True)
+class Profile:
+    """A local, explicitly configured Codex profile invocation contract."""
+    name: str
+    identifier: str
+    arguments: tuple[str, ...]
+    probe_arguments: tuple[str, ...]
+    workspace_mode: str
+    network_enabled: bool
+    merge_enabled: bool
+
+
 class CodexRunner:
     """The exact CLI arguments come only from local configuration.
 
@@ -39,17 +53,25 @@ class CodexRunner:
     local schema.  Prompt text goes to standard input, not a shell command.
     """
 
-    def __init__(self, binary: str, configured_args: list[str], event_dir: Path, timeout_seconds: int = 1800):
+    def __init__(self, binary: str, profiles: Mapping[str, Profile], event_dir: Path, timeout_seconds: int = 1800):
         self.binary = binary
-        self.configured_args = list(configured_args)
+        self.profiles = dict(profiles)
         self.event_dir = event_dir
         self.timeout_seconds = timeout_seconds
-        if any(not isinstance(item, str) or "\x00" in item for item in self.configured_args):
-            raise CodexError("configured Codex arguments are not safe strings")
+        if not self.profiles:
+            raise CodexError("no local Codex profiles are configured")
+        for profile in self.profiles.values():
+            if any(not isinstance(item, str) or "\x00" in item for item in [*profile.arguments, *profile.probe_arguments]):
+                raise CodexError("configured Codex arguments are not safe strings")
 
-    def _run(self, arguments: list[str], stdin: str | None = None, timeout: int = 30, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
+    @staticmethod
+    def _environment() -> dict[str, str]:
+        """Do not pass inherited token variables to the model subprocess."""
+        return {key: value for key, value in os.environ.items() if not _ENV_SECRET.search(key)}
+
+    def _run(self, arguments: list[str] | tuple[str, ...], stdin: str | None = None, timeout: int = 30, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
         try:
-            return subprocess.run([self.binary, *arguments], input=stdin, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, check=False, cwd=cwd)
+            return subprocess.run([self.binary, *arguments], input=stdin, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, check=False, cwd=cwd, env=self._environment())
         except (OSError, subprocess.TimeoutExpired) as error:
             raise CodexError("Codex command did not complete") from error
 
@@ -65,12 +87,25 @@ class CodexRunner:
             supports_model_option="--model" in text,
         )
 
-    def validate_profile(self, requested_profile: str) -> Capability:
+    def validate_profile(self, profile_name: str) -> Capability:
         capability = self.detect()
-        if not self.configured_args:
-            raise CodexError("CHECKPOINT: configure codex_noninteractive_args after inspecting local Codex help")
-        if requested_profile and not capability.supports_model_option and "--model" not in self.configured_args:
-            raise CodexError("CHECKPOINT: installed Codex help does not expose the configured model-selection mechanism")
+        try:
+            profile = self.profiles[profile_name]
+        except KeyError as error:
+            raise CodexError("CHECKPOINT: requested Codex profile is not configured: " + profile_name) from error
+        if not profile.arguments or not profile.probe_arguments:
+            raise CodexError("CHECKPOINT: configure exact per-profile invocation and probe arrays")
+        if not capability.supports_exec:
+            raise CodexError("CHECKPOINT: installed Codex CLI does not advertise noninteractive exec support")
+        if profile.identifier not in profile.arguments:
+            raise CodexError("CHECKPOINT: profile argument array does not select its exact configured identifier")
+        if profile.workspace_mode not in {"workspace-write", "read-only"} or profile.network_enabled or profile.merge_enabled:
+            raise CodexError("CHECKPOINT: profile sandbox contract must specify workspace-only, no-network, no-merge execution")
+        if any(_SECRET.search(argument) for argument in [*profile.arguments, *profile.probe_arguments]):
+            raise CodexError("CHECKPOINT: credential-like text is forbidden in local Codex profile arguments")
+        probe = self._run(profile.probe_arguments)
+        if probe.returncode:
+            raise CodexError("CHECKPOINT: configured profile capability probe failed")
         return capability
 
     def _event(self, name: str, value: Mapping[str, Any]) -> None:
@@ -79,17 +114,20 @@ class CodexRunner:
         # raw assistant output is intentionally never persisted.
         (self.event_dir / name).write_text(json.dumps(value, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 
-    def run(self, prompt: str, schema: Mapping[str, Any], profile: str, event_key: str, cwd: Path | None = None) -> dict[str, Any]:
+    def run(self, prompt: str, schema: Mapping[str, Any], profile_name: str, event_key: str, cwd: Path | None = None) -> dict[str, Any]:
         if not isinstance(prompt, str) or len(prompt) > 500_000:
             raise CodexError("prompt is invalid")
-        self.validate_profile(profile)
+        self.validate_profile(profile_name)
+        profile = self.profiles[profile_name]
         began = time.monotonic()
-        result = self._run(self.configured_args, stdin=prompt, timeout=self.timeout_seconds, cwd=cwd)
+        result = self._run(profile.arguments, stdin=prompt, timeout=self.timeout_seconds, cwd=cwd)
         digest = hashlib.sha256(result.stdout.encode("utf-8", "replace")).hexdigest()
         event = {
             "event_key": event_key, "exit_code": result.returncode,
             "elapsed_seconds": round(time.monotonic() - began, 3),
-            "stdout_sha256": digest,
+            "stdout_sha256": digest, "profile": profile.name,
+            "profile_identifier": profile.identifier,
+            "profile_args_sha256": hashlib.sha256("\0".join(profile.arguments).encode("utf-8")).hexdigest(),
             "stderr_summary": redact(result.stderr.strip())[:500],
         }
         if result.returncode:
@@ -104,6 +142,9 @@ class CodexRunner:
             self._event(event_key + ".json", event)
             raise CodexError("Codex result must be a JSON object")
         validate_schema(value, schema)
+        if _SECRET.search(json.dumps(value, sort_keys=True)):
+            self._event(event_key + ".json", event)
+            raise CodexError("Codex result contains credential-like data")
         event["result"] = value
         self._event(event_key + ".json", event)
         return value

@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import tempfile
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
-from automation.state_machine import JobLedger, StateError, transition
+from automation.state_machine import JobLedger, StateError, process_lock, transition
 
 
 class StateMachineTests(unittest.TestCase):
@@ -34,6 +36,14 @@ class StateMachineTests(unittest.TestCase):
             self.assertEqual(ledger.bump_chain(key, 1), 1)
             with self.assertRaisesRegex(StateError, "human checkpoint"):
                 ledger.bump_chain(key, 1)
+
+    def test_complete_cycle_lock_rejects_a_second_dispatcher_process(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            lock = Path(temporary) / "dispatcher-B.lock"
+            probe = "from pathlib import Path; from automation.state_machine import process_lock; import sys\ntry:\n with process_lock(Path(sys.argv[1])): pass\nexcept Exception: raise SystemExit(7)\n"
+            with process_lock(lock):
+                result = subprocess.run([sys.executable, "-c", probe, str(lock)], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            self.assertEqual(result.returncode, 7)
 
 
 if __name__ == "__main__":

@@ -8,7 +8,9 @@ local checkpoint and leaves GitHub's mathematical state untouched.
 from __future__ import annotations
 
 import argparse
+import base64
 from dataclasses import dataclass
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -16,11 +18,11 @@ import subprocess
 import sys
 from typing import Any, Iterable, Mapping
 
-from automation.codex_runner import CodexError, CodexRunner
+from automation.codex_runner import CodexError, CodexRunner, Profile
 from automation.github_cli import GitHubCLI, GitHubError
-from automation.state_machine import JobLedger, JobRecord, StateError
+from automation.state_machine import JobLedger, JobRecord, StateError, process_lock
 from automation.task_parser import Task, TaskParseError, ensure_changed_paths, parse_task
-from automation.worktrees import WorktreeError, audit_worktree, author_worktree, changed_paths, commit_all, current_head, push, verify_base
+from automation.worktrees import WorktreeError, audit_worktree, author_worktree, changed_between, changed_paths, commit_all, current_head, ensure_fresh_research_root, ensure_safe_delta, fetch_and_verify, push, stage_and_validate, verify_base, verify_remote_branch
 
 
 OWNER_A = "ddd99-debug"
@@ -39,6 +41,14 @@ ROLE_ACTIONS = {
 
 class DispatchError(RuntimeError):
     pass
+
+
+def re_full_sha(value: object) -> bool:
+    return isinstance(value, str) and len(value) == 64 and all(character in "0123456789abcdef" for character in value)
+
+
+def git_sha(value: object) -> bool:
+    return isinstance(value, str) and len(value) == 40 and all(character in "0123456789abcdef" for character in value)
 
 
 def _path(value: Any, field: str) -> Path:
@@ -67,7 +77,6 @@ class Config:
     github_login: str
     gh_binary: str
     codex_binary: str
-    codex_args: list[str]
     worktree_root: Path
     state_dir: Path
     event_dir: Path
@@ -77,8 +86,9 @@ class Config:
     planner_enabled: bool
     rethlas_enabled: bool
     rethlas_command: list[str]
-    profiles: Mapping[str, str]
+    profiles: Mapping[str, Profile]
     validations: Mapping[str, list[str]]
+    required_checks: tuple[str, ...]
 
     @classmethod
     def from_toml(cls, path: Path) -> "Config":
@@ -94,17 +104,39 @@ class Config:
         if role not in {"A", "B"}:
             raise DispatchError("role must be A or B")
         profiles = raw.get("profiles", {})
+        profile_args = raw.get("profile_args", {})
+        profile_probes = raw.get("profile_probes", {})
+        profile_capabilities = raw.get("profile_capabilities", {})
         validations = raw.get("validations", {})
-        if not isinstance(profiles, dict) or not isinstance(validations, dict):
-            raise DispatchError("profiles and validations must be TOML tables")
+        if not all(isinstance(value, dict) for value in (profiles, profile_args, profile_probes, profile_capabilities, validations)):
+            raise DispatchError("profiles, profile arguments, capabilities, and validations must be TOML tables")
         clean_validations = {str(name): _list(command, "validations." + str(name)) for name, command in validations.items()}
+        required_profiles = ("math_author", "math_audit", "infra", "mechanical")
+        missing_profiles = [name for name in required_profiles if name not in profiles]
+        if missing_profiles:
+            raise DispatchError("missing required local profiles: " + ", ".join(missing_profiles))
+        configured_profiles: dict[str, Profile] = {}
+        for name in required_profiles:
+            capability = profile_capabilities.get(name)
+            if not isinstance(capability, dict):
+                raise DispatchError("missing capability contract for profile " + name)
+            configured_profiles[name] = Profile(
+                name=name, identifier=_text(profiles[name], "profiles." + name),
+                arguments=tuple(_list(profile_args.get(name), "profile_args." + name, allow_empty=True)),
+                probe_arguments=tuple(_list(profile_probes.get(name), "profile_probes." + name, allow_empty=True)),
+                workspace_mode=_text(capability.get("workspace_mode"), "profile_capabilities." + name + ".workspace_mode"),
+                network_enabled=bool(capability.get("network_enabled", True)),
+                merge_enabled=bool(capability.get("merge_enabled", True)),
+            )
+        if len({profile.arguments for profile in configured_profiles.values()}) != len(configured_profiles):
+            raise DispatchError("each local model/reasoning profile requires a distinct exact invocation array")
+        required_checks = tuple(_list(core.get("required_checks"), "required_checks"))
         return cls(
             role=role, repository=_text(core.get("repository"), "repository"),
             clone_path=_path(core.get("clone_path"), "clone_path"),
             github_login=_text(core.get("github_login"), "github_login"),
             gh_binary=_text(core.get("gh_binary", "gh"), "gh_binary"),
             codex_binary=_text(core.get("codex_binary", "codex"), "codex_binary"),
-            codex_args=_list(core.get("codex_noninteractive_args"), "codex_noninteractive_args", allow_empty=True),
             worktree_root=_path(core.get("worktree_root"), "worktree_root"),
             state_dir=_path(core.get("state_dir"), "state_dir"),
             event_dir=_path(core.get("event_dir"), "event_dir"),
@@ -112,8 +144,8 @@ class Config:
             max_chain=int(core.get("max_auto_chain", 3)), planner_enabled=bool(core.get("planner_enabled", False)),
             rethlas_enabled=bool(core.get("rethlas_enabled", False)),
             rethlas_command=_list(core.get("rethlas_command", ["disabled"]), "rethlas_command"),
-            profiles={str(name): _text(profile, "profiles." + str(name)) for name, profile in profiles.items()},
-            validations=clean_validations,
+            profiles=configured_profiles, validations=clean_validations,
+            required_checks=required_checks,
         )
 
 
@@ -145,20 +177,95 @@ class Dispatcher:
         self.config = config
         self.github = GitHubCLI(config.gh_binary, config.repository)
         self.ledger = JobLedger(config.state_dir, config.role)
-        self.codex = CodexRunner(config.codex_binary, config.codex_args, config.event_dir)
+        self.codex = CodexRunner(config.codex_binary, config.profiles, config.event_dir)
 
     def verify_environment(self) -> None:
         if not (self.config.clone_path / ".git").exists():
             raise DispatchError("configured clone_path is not a git repository")
+        fetch_and_verify(self.config.clone_path, self.config.repository)
         self.github.verify_identity(self.config.github_login)
         required_login = OWNER_A if self.config.role == "A" else self.config.github_login
         if self.config.github_login != required_login:
             raise DispatchError("Device A must use the repository-owner GitHub login")
+        # Probe every configured route before any GitHub mutation.  The caller
+        # cannot substitute a generic/default profile for a sensitive action.
+        for profile_name in self.config.profiles:
+            self.codex.validate_profile(profile_name)
         for label in ALL_LABELS:
             self.github.ensure_label(label)
 
     def _task_key(self, issue: Mapping[str, Any], task: Task, action: str, head: str = "") -> str:
         return self.ledger.key(self.config.repository, int(issue["number"]), task.task_id, action, head)
+
+    @staticmethod
+    def _author_login(issue: Mapping[str, Any]) -> str:
+        author = issue.get("author", {})
+        return str(author.get("login", "")) if isinstance(author, dict) else ""
+
+    @staticmethod
+    def _pr_author(pr: Mapping[str, Any]) -> str:
+        author = pr.get("author", {})
+        return str(author.get("login", "")) if isinstance(author, dict) else ""
+
+    def _same_repository(self, repository: Any) -> bool:
+        return isinstance(repository, dict) and repository.get("nameWithOwner") == self.config.repository
+
+    @staticmethod
+    def _canonical_contract(issue: Mapping[str, Any], task: Task) -> tuple[str, str]:
+        """Serialize the exact original author task for audit/repair replay."""
+        payload = {
+            "source_issue": int(issue["number"]), "source_author": Dispatcher._author_login(issue),
+            "task_body": str(issue.get("body", "")), "metadata": dict(task.raw),
+        }
+        raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        return base64.urlsafe_b64encode(raw).decode("ascii"), hashlib.sha256(raw).hexdigest()
+
+    @staticmethod
+    def _read_contract(task: Task) -> tuple[Task, dict[str, Any]]:
+        encoded = task.raw.get("AUTHOR_CONTRACT_B64", "")
+        expected = task.raw.get("AUTHOR_CONTRACT_SHA256", "")
+        if not encoded or not re_full_sha(expected):
+            raise DispatchError("audit/repair task lacks a hash-bound original author contract")
+        try:
+            raw = base64.urlsafe_b64decode(encoded.encode("ascii"))
+            payload = json.loads(raw.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise DispatchError("author contract is malformed") from error
+        if hashlib.sha256(raw).hexdigest() != expected or not isinstance(payload, dict):
+            raise DispatchError("author contract hash did not verify")
+        source = parse_task(str(payload.get("task_body", "")))
+        if payload.get("metadata") != dict(source.raw):
+            raise DispatchError("author contract metadata/body mismatch")
+        if not isinstance(payload.get("source_issue"), int) or payload.get("source_author") != OWNER_A:
+            raise DispatchError("author contract did not originate from the repository owner")
+        return source, payload
+
+    def _verify_author_provenance(self, issue: Mapping[str, Any], task: Task, action: str) -> None:
+        author = self._author_login(issue)
+        smoke = "<!-- sff-autopilot:smoke-test-v1:" in str(issue.get("body", ""))
+        if action in {"B-author", "B-repair"} and author != OWNER_A and not (action == "B-author" and smoke):
+            raise DispatchError("author/repair issue was not created by the repository owner")
+        if task.task_kind == "MATHEMATICAL" and action == "B-author":
+            if author != OWNER_A or task.root_gate_issue is None or task.root_gate_marker is None:
+                raise DispatchError("mathematical author task lacks owner root-gate authorization")
+            root = self.github.issue(task.root_gate_issue)
+            if root.get("state") != "OPEN" and root.get("state") != "CLOSED":
+                raise DispatchError("mathematical author root-gate is not a valid GitHub issue")
+            if not self.github.issue_comment_with_marker(task.root_gate_issue, task.root_gate_marker):
+                raise DispatchError("mathematical author root-gate provenance did not verify")
+        if action == "B-repair":
+            original, _ = self._read_contract(task)
+            if (original.task_kind != task.task_kind or original.allowed_paths != task.allowed_paths or
+                    original.forbidden_paths != task.forbidden_paths or original.validation_names != task.validation_names or
+                    original.research_root != task.research_root or original.expected_pr_author != task.expected_pr_author):
+                raise DispatchError("repair task does not exactly preserve the original author contract")
+        if action == "A-audit":
+            original, payload = self._read_contract(task)
+            expected = "<!-- sff-autopilot:audit-task:{}:{}:{} -->".format(payload["source_issue"], original.task_id, task.pr_head)
+            if expected not in str(issue.get("body", "")):
+                raise DispatchError("audit issue lacks its canonical author-task marker")
+        if action == "A-root-gate" and "<!-- sff-autopilot:root-gate-task:" not in str(issue.get("body", "")):
+            raise DispatchError("root-gate issue lacks its canonical planner marker")
 
     def _validate_task_identity(self, issue: Mapping[str, Any], task: Task, action: str) -> None:
         if self.config.github_login not in _issue_assignees(issue):
@@ -170,6 +277,8 @@ class Dispatcher:
                 raise DispatchError("Device B task requests forbidden canonical or Rethlas privilege")
             if action != "B-planner" and task.branch_class not in {"author", "infra"}:
                 raise DispatchError("Device B author/repair branch class is invalid")
+            if task.task_kind == "MATHEMATICAL" and action in {"B-author", "B-repair"} and task.branch_class != "author":
+                raise DispatchError("mathematical author/repair tasks require an author/* branch")
         if action == "A-audit" and task.branch_class != "audit":
             raise DispatchError("A audit task must use an audit/* task branch")
         if action == "A-root-gate" and task.branch_class != "root":
@@ -179,6 +288,7 @@ class Dispatcher:
                 raise DispatchError("Rethlas hook authorization did not match all A-only gates")
         if action in {"B-repair", "A-audit"} and (task.pr_number is None or task.pr_head is None):
             raise DispatchError("repair/audit tasks require a fixed PR number and HEAD")
+        self._verify_author_provenance(issue, task, action)
 
     def _comment_once(self, issue_number: int, marker: str, body: str) -> None:
         if not self.github.issue_comment_with_marker(issue_number, marker):
@@ -221,10 +331,15 @@ class Dispatcher:
             "B-author": "infra" if task.branch_class == "infra" else "math_author",
             "B-repair": "infra" if task.branch_class == "infra" else "math_author",
             "A-audit": "math_audit", "A-root-gate": "math_audit",
-            "B-planner": "math_author", "A-rethlas": "mechanical",
+            "B-planner": "math_audit", "A-rethlas": "mechanical",
         }[action]
         try:
-            return self.config.profiles[key]
+            if key not in self.config.profiles:
+                raise KeyError(key)
+            required_mode = "read-only" if action in {"A-audit", "A-root-gate", "B-planner"} else "workspace-write"
+            if self.config.profiles[key].workspace_mode != required_mode:
+                raise DispatchError("configured profile {} does not satisfy {} workspace contract".format(key, required_mode))
+            return key
         except KeyError as error:
             raise DispatchError("missing configured model profile " + key) from error
 
@@ -255,11 +370,11 @@ class Dispatcher:
             if result.returncode:
                 raise DispatchError("configured validation failed: " + name)
 
-    def _ensure_clean_allowed(self, worktree: Path, task: Task) -> list[str]:
+    def _ensure_clean_allowed(self, worktree: Path, task: Task, action: str) -> list[str]:
         paths = changed_paths(worktree)
         if not paths:
             raise DispatchError("task produced no repository changes")
-        ensure_changed_paths(paths, task)
+        ensure_changed_paths(paths, task, action)
         return paths
 
     @staticmethod
@@ -273,7 +388,9 @@ class Dispatcher:
         }
         return "\n".join("{} = {}".format(key, value) for key, value in fields.items()) + "\n"
 
-    def _create_audit_issue(self, task: Task, pr: Mapping[str, Any], issue_number: int) -> None:
+    def _create_audit_issue(self, task: Task, pr: Mapping[str, Any], issue: Mapping[str, Any]) -> None:
+        issue_number = int(issue["number"])
+        contract_b64, contract_sha = self._canonical_contract(issue, task)
         marker = "<!-- sff-autopilot:audit-task:{}:{}:{} -->".format(issue_number, task.task_id, pr["headRefOid"])
         if self.github.issue_with_marker(marker):
             return
@@ -289,42 +406,87 @@ RETHLAS_REQUIRED = FALSE
 ALLOWED_PATHS = audit/**
 PR_NUMBER = {pr_number}
 PR_HEAD = {pr_head}
+AUTHOR_ISSUE = {author_issue}
+AUTHOR_CONTRACT_B64 = {contract_b64}
+AUTHOR_CONTRACT_SHA256 = {contract_sha}
+EXPECTED_PR_AUTHOR = {expected_author}
 
 Audit the fixed PR head independently. Do not write repository files or merge.
-""".format(marker=marker, task_id=task.task_id, owner=OWNER_A, base=task.base_commit, task_id_lower=task.task_id.lower(), pr_number=pr["number"], pr_head=pr["headRefOid"])
+""".format(marker=marker, task_id=task.task_id, owner=OWNER_A, base=task.base_commit, task_id_lower=task.task_id.lower(), pr_number=pr["number"], pr_head=pr["headRefOid"], author_issue=issue_number, contract_b64=contract_b64, contract_sha=contract_sha, expected_author=task.expected_pr_author)
         self.github.create_issue("AUTOPILOT audit: {} PR #{}".format(task.task_id, pr["number"]), body, OWNER_A, ("agent:A-audit", "autopilot:queued", "canonical:forbidden"))
 
     def _author(self, issue: Mapping[str, Any], task: Task, action: str) -> None:
         key = self._claim(issue, task, action)
+        fetch_and_verify(self.config.clone_path, self.config.repository)
+        verify_base(self.config.clone_path, task.base_commit)
         worktree = author_worktree(self.config.clone_path, self.config.worktree_root, key, task.target_branch, task.base_commit)
+        start_head = task.base_commit
         if action == "B-repair":
             pr = self.github.pull(task.pr_number or 0)
-            if pr.get("state") != "OPEN" or pr.get("headRefOid") != task.pr_head or pr.get("headRefName") != task.target_branch:
+            if (pr.get("state") != "OPEN" or pr.get("headRefOid") != task.pr_head or
+                    pr.get("headRefName") != task.target_branch or pr.get("baseRefName") != "main" or
+                    self._pr_author(pr) != task.expected_pr_author or not self._same_repository(pr.get("headRepository"))):
                 raise DispatchError("repair issue does not match the current fixed PR head and branch")
             if current_head(worktree) != task.pr_head:
                 raise DispatchError("repair worktree does not start at the audited PR head")
-        result = self.codex.run(self._prompt(action, issue, task, worktree), _schema("author_result.schema.json"), self._profile(action, task), "{}-{}".format(action, issue["number"]), cwd=worktree)
-        if result["verdict"] != "SUCCESS":
-            raise DispatchError("Codex returned " + result["verdict"])
-        self._ensure_clean_allowed(worktree, task)
-        self._run_validations(worktree, task)
-        head = commit_all(worktree, result["commit_message"])
+            start_head = task.pr_head or ""
+        elif current_head(worktree) != task.base_commit:
+            raise DispatchError("new author worktree did not start at exact declared BASE_COMMIT")
+        if action == "B-author" and task.task_kind == "MATHEMATICAL":
+            ensure_fresh_research_root(worktree, task.base_commit, task.research_root or "")
+        head_before = current_head(worktree)
+        result: Mapping[str, Any] | None = None
+        # A committed task head is recoverable after a crash: validate and
+        # continue the publish state machine rather than asking Codex to redo it.
+        if head_before == start_head:
+            result = self.codex.run(self._prompt(action, issue, task, worktree), _schema("author_result.schema.json"), self._profile(action, task), "{}-{}".format(action, issue["number"]), cwd=worktree)
+            if result["verdict"] != "SUCCESS":
+                raise DispatchError("Codex returned " + result["verdict"])
+            if current_head(worktree) != head_before:
+                raise DispatchError("model-created commit or HEAD change is forbidden")
+            self._ensure_clean_allowed(worktree, task, action)
+            self._run_validations(worktree, task)
+            if current_head(worktree) != head_before:
+                raise DispatchError("validation-created commit or HEAD change is forbidden")
+            self._ensure_clean_allowed(worktree, task, action)
+            stage_and_validate(worktree, lambda path: task.permits(path, action))
+            head = commit_all(worktree, str(result["commit_message"]))
+            # Re-fetch after the model and validations, before accepting the
+            # complete local delta.  This also catches a changed origin URL.
+            fetch_and_verify(self.config.clone_path, self.config.repository)
+            ensure_safe_delta(worktree, start_head, head, lambda path: task.permits(path, action))
+            self.ledger.mark_mutation(key, "commit:" + head)
+        else:
+            head = head_before
+            fetch_and_verify(self.config.clone_path, self.config.repository)
+            ensure_safe_delta(worktree, start_head, head, lambda path: task.permits(path, action))
         push(worktree, task.target_branch)
+        self.ledger.mark_mutation(key, "push:" + head)
+        fetch_and_verify(self.config.clone_path, self.config.repository)
+        verify_remote_branch(self.config.clone_path, task.target_branch, head)
         pr = self.github.pull_by_branch(task.target_branch)
         if pr is None:
-            body = self._pr_metadata(task, "autopilot infrastructure implementer") + "\n" + result["pr_body"]
-            pr = self.github.create_pull(result["pr_title"], body, task.target_branch, draft=True)
+            role = "autopilot infrastructure implementer" if task.task_kind == "INFRASTRUCTURE" else "autopilot mathematical author"
+            body = self._pr_metadata(task, role) + "\n" + (str(result["pr_body"]) if result else "Recovered committed author task; contract is hash-bound in the audit handoff.")
+            title = str(result["pr_title"]) if result else "AUTOPILOT: " + task.task_id
+            pr = self.github.create_pull(title, body, task.target_branch, draft=True)
+            self.ledger.mark_mutation(key, "pr:" + str(pr["number"]))
         if pr.get("headRefOid") != head:
             pr = self.github.pull(int(pr["number"]))
             if pr.get("headRefOid") != head:
                 raise DispatchError("remote PR head did not match the pushed author commit")
+        if self._pr_author(pr) != task.expected_pr_author or pr.get("baseRefName") != "main" or not self._same_repository(pr.get("headRepository")):
+            raise DispatchError("PR provenance did not match the task contract")
         self.github.request_review(int(pr["number"]), OWNER_A)
-        if not self.github.checks_pass(int(pr["number"])):
-            raise DispatchError("required GitHub checks have not passed; draft PR remains open")
+        self.github.require_named_checks(head, self.config.required_checks)
         pr = self.github.pull(int(pr["number"]))
         if pr.get("isDraft", True):
             self.github.ready_pull(int(pr["number"]))
-        self._create_audit_issue(task, pr, int(issue["number"]))
+        pr = self.github.pull(int(pr["number"]))
+        if pr.get("headRefOid") != head:
+            raise DispatchError("PR head changed while moving ready-for-review")
+        self.github.require_named_checks(head, self.config.required_checks)
+        self._create_audit_issue(task, pr, issue)
         self.github.edit_issue_labels(int(issue["number"]), add=("autopilot:review",), remove=("autopilot:running", "autopilot:repair"))
         record = self.ledger.get(key)
         record.state = "review"
@@ -334,16 +496,36 @@ Audit the fixed PR head independently. Do not write repository files or merge.
 
     def _audit(self, issue: Mapping[str, Any], task: Task) -> None:
         key = self._claim(issue, task, "A-audit")
+        original, contract = self._read_contract(task)
+        source_issue = self.github.issue(int(contract["source_issue"]))
+        if self._author_login(source_issue) != OWNER_A:
+            raise DispatchError("audit author contract source issue is no longer owner-authored")
+        source_task = parse_task(str(source_issue.get("body", "")))
+        if source_task.raw != original.raw or self._canonical_contract(source_issue, source_task) != (task.raw.get("AUTHOR_CONTRACT_B64"), task.raw.get("AUTHOR_CONTRACT_SHA256")):
+            raise DispatchError("audit author contract no longer matches its source issue")
+        fetch_and_verify(self.config.clone_path, self.config.repository)
+        verify_base(self.config.clone_path, original.base_commit)
         pr = self.github.pull(task.pr_number or 0)
-        if pr.get("state") != "OPEN" or pr.get("headRefOid") != task.pr_head or pr.get("baseRefName") != "main":
-            raise DispatchError("audit rejects stale or non-main PR head")
+        if (pr.get("state") != "OPEN" or pr.get("headRefOid") != task.pr_head or pr.get("baseRefName") != "main" or
+                self._pr_author(pr) != original.expected_pr_author or not self._same_repository(pr.get("headRepository"))):
+            raise DispatchError("audit rejects stale, foreign, wrong-author, or non-main PR head")
+        self.github.require_named_checks(task.pr_head or "", self.config.required_checks)
         worktree = audit_worktree(self.config.clone_path, self.config.worktree_root, key, task.pr_head or "")
+        fetch_and_verify(self.config.clone_path, self.config.repository)
+        ensure_safe_delta(worktree, original.base_commit, task.pr_head or "", lambda path: original.permits(path, "B-author"))
         result = self.codex.run(self._prompt("A-audit", issue, task, worktree), _schema("audit_result.schema.json"), self._profile("A-audit", task), "A-audit-{}".format(issue["number"]), cwd=worktree)
         if changed_paths(worktree):
             raise DispatchError("audit worktree was modified; refusing to submit an audit")
+        if result["rethlas_required"]:
+            raise DispatchError("CHECKPOINT: audit requires Rethlas; v1 never runs a Rethlas command in a writable clone")
+        if result["verdict"] == "APPROVE" and result["findings"]:
+            raise DispatchError("APPROVE must not carry findings")
+        if result["verdict"] == "REQUEST_CHANGES" and not result["findings"]:
+            raise DispatchError("REQUEST_CHANGES requires at least one precise finding")
         fresh = self.github.pull(task.pr_number or 0)
-        if fresh.get("headRefOid") != task.pr_head:
+        if fresh.get("headRefOid") != task.pr_head or self._pr_author(fresh) != original.expected_pr_author or not self._same_repository(fresh.get("headRepository")):
             raise DispatchError("PR changed while audited")
+        self.github.require_named_checks(task.pr_head or "", self.config.required_checks)
         body = result["summary"]
         if result["findings"]:
             body += "\n\nFindings:\n" + "\n".join("- {}:{} — {}".format(item["path"], item["line"], item["requirement"]) for item in result["findings"])
@@ -368,36 +550,75 @@ Audit the fixed PR head independently. Do not write repository files or merge.
         marker = "<!-- sff-autopilot:repair-task:{}:{} -->".format(pr["number"], pr["headRefOid"])
         if self.github.issue_with_marker(marker):
             return
-        chain_task = audit_task.task_id.removesuffix("-AUDIT")
+        original, payload = self._read_contract(audit_task)
+        chain_task = original.task_id
         chain_key = self.ledger.key(self.config.repository, int(pr["number"]), chain_task, "repair-chain")
         self.ledger.bump_repair(chain_key, self.config.max_repairs)
-        allowed = audit_task.raw.get("AUTHOR_ALLOWED_PATHS", "automation/**")
-        body = """{marker}
-TASK_ID = {task_id}-REPAIR
+        repair = dict(original.raw)
+        repair.update({
+            "TASK_ID": original.task_id + "-REPAIR", "DEVICE": "B", "ACCOUNT": "yuezidd-eng",
+            "BASE_BRANCH": "main", "BASE_COMMIT": original.base_commit,
+            "TARGET_BRANCH": str(pr["headRefName"]), "CANONICAL_CONTROL_WRITE": "FORBIDDEN",
+            "RETHLAS_REQUIRED": "FALSE", "PR_NUMBER": str(pr["number"]),
+            "PR_HEAD": str(pr["headRefOid"]), "AUTHOR_ISSUE": str(payload["source_issue"]),
+            "AUTHOR_CONTRACT_B64": audit_task.raw["AUTHOR_CONTRACT_B64"],
+            "AUTHOR_CONTRACT_SHA256": audit_task.raw["AUTHOR_CONTRACT_SHA256"],
+            "EXPECTED_PR_AUTHOR": original.expected_pr_author,
+        })
+        body = marker + "\n" + "\n".join("{} = {}".format(key, value) for key, value in repair.items()) + "\n\nApply only the following fixed audit findings:\n" + json.dumps(result["findings"], sort_keys=True) + "\n"
+        self.github.create_issue("AUTOPILOT repair: PR #{}".format(pr["number"]), body, "yuezidd-eng", ("agent:B-repair", "autopilot:queued", "canonical:forbidden"))
+
+    def _post_merge_planner_trigger(self) -> None:
+        """Queue one bounded planner trigger per human-merged mathematical PR."""
+        if self.config.role != "B" or not self.config.planner_enabled:
+            return
+        for pr in self.github.merged_pull_requests():
+            labels = {str(label.get("name")) for label in pr.get("labels", []) if isinstance(label, dict)}
+            body = str(pr.get("body", ""))
+            if (pr.get("baseRefName") != "main" or self._pr_author(pr) != "yuezidd-eng" or
+                    not {"autopilot:merge-ready", "human:merge-required"}.issubset(labels) or
+                    "NEW_MATHEMATICS = FORBIDDEN" in body):
+                continue
+            merge = pr.get("mergeCommit") or {}
+            merge_sha = str(merge.get("oid", "")) if isinstance(merge, dict) else ""
+            if not git_sha(merge_sha):
+                continue
+            marker = "<!-- sff-autopilot:post-merge-planner:{}:{} -->".format(pr["number"], merge_sha)
+            if self.github.issue_with_marker(marker):
+                continue
+            chain_key = self.ledger.key(self.config.repository, 0, "mathematical-auto-chain", "B-planner")
+            self.ledger.bump_chain(chain_key, self.config.max_chain)
+            trigger = """{marker}
+TASK_ID = AUTOPILOT-PLAN-{number}
 DEVICE = B
 ACCOUNT = yuezidd-eng
 BASE_BRANCH = main
-BASE_COMMIT = {base}
-TARGET_BRANCH = {branch}
+BASE_COMMIT = {merge}
+TARGET_BRANCH = infra/post-merge-planner-{number}
 CANONICAL_CONTROL_WRITE = FORBIDDEN
 RETHLAS_REQUIRED = FALSE
-ALLOWED_PATHS = {allowed}
-PR_NUMBER = {number}
-PR_HEAD = {head}
+ALLOWED_PATHS = automation/**
+TASK_KIND = INFRASTRUCTURE
+MERGED_PR = {number}
+MERGE_SHA = {merge}
 
-Apply only the following fixed audit findings:\n{findings}
-""".format(marker=marker, task_id=audit_task.task_id, base=audit_task.base_commit, branch=pr["headRefName"], allowed=allowed, number=pr["number"], head=pr["headRefOid"], findings=json.dumps(result["findings"], sort_keys=True))
-        self.github.create_issue("AUTOPILOT repair: PR #{}".format(pr["number"]), body, "yuezidd-eng", ("agent:B-repair", "autopilot:queued", "canonical:forbidden"))
+Create exactly three bounded planning proposals from this fixed, human-merged mathematical PR. This is read-only planning and cannot authorize a task directly.
+""".format(marker=marker, number=pr["number"], merge=merge_sha)
+            self.github.create_issue("AUTOPILOT planner trigger: merged PR #{}".format(pr["number"]), trigger, "yuezidd-eng", ("agent:B-planner", "autopilot:queued", "canonical:forbidden"))
+            self.ledger.mark_mutation(chain_key, "planner-trigger:" + merge_sha)
 
     def _planner(self, issue: Mapping[str, Any], task: Task) -> None:
         if not self.config.planner_enabled:
             raise DispatchError("planner is disabled in the local device configuration")
         key = self._claim(issue, task, "B-planner")
-        result = self.codex.run(self._prompt("B-planner", issue, task, self.config.clone_path), _schema("planner_result.schema.json"), self._profile("B-planner", task), "B-planner-{}".format(issue["number"]), cwd=self.config.clone_path)
+        fetch_and_verify(self.config.clone_path, self.config.repository)
+        verify_base(self.config.clone_path, task.base_commit)
+        worktree = audit_worktree(self.config.clone_path, self.config.worktree_root, key + "-planner", task.base_commit)
+        result = self.codex.run(self._prompt("B-planner", issue, task, worktree), _schema("planner_result.schema.json"), self._profile("B-planner", task), "B-planner-{}".format(issue["number"]), cwd=worktree)
+        if changed_paths(worktree):
+            raise DispatchError("planner worktree was modified")
         if result["verdict"] != "PROPOSE" or len(result["proposals"]) != 3:
             raise DispatchError("planner must return exactly three bounded proposals")
-        chain_key = self.ledger.key(self.config.repository, 0, "mathematical-auto-chain", "B-planner")
-        self.ledger.bump_chain(chain_key, self.config.max_chain)
         marker = _completion_marker("root-gate-task", int(issue["number"]), task)
         if not self.github.issue_with_marker(marker):
             body = """{marker}
@@ -420,15 +641,28 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
 
     def _root_gate(self, issue: Mapping[str, Any], task: Task) -> None:
         key = self._claim(issue, task, "A-root-gate")
-        result = self.codex.run(self._prompt("A-root-gate", issue, task, self.config.clone_path), _schema("planner_result.schema.json"), self._profile("A-root-gate", task), "A-root-gate-{}".format(issue["number"]), cwd=self.config.clone_path)
+        fetch_and_verify(self.config.clone_path, self.config.repository)
+        verify_base(self.config.clone_path, task.base_commit)
+        worktree = audit_worktree(self.config.clone_path, self.config.worktree_root, key + "-root", task.base_commit)
+        result = self.codex.run(self._prompt("A-root-gate", issue, task, worktree), _schema("planner_result.schema.json"), self._profile("A-root-gate", task), "A-root-gate-{}".format(issue["number"]), cwd=worktree)
+        if changed_paths(worktree):
+            raise DispatchError("root-gate worktree was modified")
         if result["verdict"] == "AUTHORIZE" and len(result["proposals"]) == 1:
             proposal = result["proposals"][0]
             candidate = parse_task(proposal)
             if candidate.device != "B" or candidate.account != "yuezidd-eng" or candidate.canonical_control_write != "FORBIDDEN":
                 raise DispatchError("root-gate output did not produce a safe Device B task")
-            marker = _completion_marker("author-task", int(issue["number"]), candidate)
-            if not self.github.issue_with_marker(marker):
-                self.github.create_issue("AUTOPILOT author: {}".format(candidate.task_id), marker + "\n" + proposal, "yuezidd-eng", ("agent:B-author", "autopilot:queued", "canonical:forbidden"))
+            fields = dict(candidate.raw)
+            marker = "<!-- sff-autopilot:root-authorize:{}:{}:{} -->".format(issue["number"], candidate.task_id, candidate.base_commit)
+            if candidate.task_kind == "MATHEMATICAL":
+                fields["ROOT_GATE_ISSUE"] = str(issue["number"])
+                fields["ROOT_GATE_MARKER"] = marker
+            authorized_body = "\n".join("{} = {}".format(name, value) for name, value in fields.items())
+            authorized = parse_task(authorized_body)
+            task_marker = _completion_marker("author-task", int(issue["number"]), authorized)
+            self._comment_once(int(issue["number"]), marker, "Root authorized exactly one Device B task: {}.".format(authorized.task_id))
+            if not self.github.issue_with_marker(task_marker):
+                self.github.create_issue("AUTOPILOT author: {}".format(authorized.task_id), task_marker + "\n" + authorized_body, "yuezidd-eng", ("agent:B-author", "autopilot:queued", "canonical:forbidden"))
             final = "completed"
         elif result["verdict"] in {"REVISE", "CHECKPOINT"}:
             final = "blocked"
@@ -438,21 +672,13 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
         record = self.ledger.get(key); record.state = final; self.ledger.update(key, record)
 
     def _rethlas(self, issue: Mapping[str, Any], task: Task) -> None:
-        if self.config.role != "A" or self.config.github_login != OWNER_A or not self.config.rethlas_enabled or self.config.rethlas_command == ["disabled"]:
-            raise DispatchError("CHECKPOINT: the local A-only Rethlas hook is not explicitly configured")
-        key = self._claim(issue, task, "A-rethlas")
-        try:
-            completed = subprocess.run(self.config.rethlas_command, cwd=self.config.clone_path, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=1800, check=False)
-        except (OSError, subprocess.TimeoutExpired) as error:
-            raise DispatchError("configured A-only Rethlas command did not complete") from error
-        if completed.returncode:
-            raise DispatchError("configured A-only Rethlas command failed")
-        self.github.edit_issue_labels(int(issue["number"]), add=("autopilot:completed",), remove=("autopilot:running",))
-        record = self.ledger.get(key); record.state = "completed"; self.ledger.update(key, record)
+        raise DispatchError("CHECKPOINT: v1 never executes Rethlas; create an isolated guarded rethlas/* handoff outside this dispatcher")
 
     def _dispatch_one(self, action: str, issue: Mapping[str, Any]) -> None:
+        issue = self.github.issue(int(issue["number"]))
         task = parse_task(str(issue.get("body", "")))
         self._validate_task_identity(issue, task, action)
+        fetch_and_verify(self.config.clone_path, self.config.repository)
         verify_base(self.config.clone_path, task.base_commit)
         if action in {"B-author", "B-repair"}:
             self._author(issue, task, action)
@@ -468,7 +694,12 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             raise DispatchError("unknown dispatcher action")
 
     def run_once(self) -> int:
+        with process_lock(self.config.state_dir / ("dispatcher-{}.lock".format(self.config.role))):
+            return self._run_once_locked()
+
+    def _run_once_locked(self) -> int:
         self.verify_environment()
+        self._post_merge_planner_trigger()
         processed = 0
         for label in ROLE_ACTIONS[self.config.role]:
             action = label.removeprefix("agent:")
@@ -513,9 +744,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         config = Config.from_toml(arguments.config)
         if arguments.probe:
-            runner = CodexRunner(config.codex_binary, config.codex_args, config.event_dir)
-            for name, profile in config.profiles.items():
-                runner.validate_profile(profile)
+            runner = CodexRunner(config.codex_binary, config.profiles, config.event_dir)
+            for name in config.profiles:
+                runner.validate_profile(name)
                 print("profile {}: local capability accepted".format(name))
             return 0
         return 0 if Dispatcher(config).run_once() >= 0 else 1

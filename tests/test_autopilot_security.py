@@ -1,22 +1,30 @@
 from __future__ import annotations
 
 import unittest
+import os
 from pathlib import Path
 import stat
 import tempfile
 
-from automation.codex_runner import CodexRunner, redact, validate_schema, CodexError
+from automation.codex_runner import CodexRunner, Profile, redact, validate_schema, CodexError
 from automation.dispatcher import Config, DispatchError, Dispatcher
+from automation.github_cli import GitHubCLI, GitHubError
 from automation.task_parser import parse_task, TaskParseError
 
 
 def config(role="B", login="yuezidd-eng"):
+    profiles = {
+        "math_author": Profile("math_author", "Sol", ("exec", "Sol"), ("probe", "Sol"), "workspace-write", False, False),
+        "math_audit": Profile("math_audit", "Sol-audit", ("exec", "Sol-audit"), ("probe", "Sol-audit"), "read-only", False, False),
+        "infra": Profile("infra", "Terra", ("exec", "Terra"), ("probe", "Terra"), "workspace-write", False, False),
+        "mechanical": Profile("mechanical", "Luna", ("exec", "Luna"), ("probe", "Luna"), "workspace-write", False, False),
+    }
     return Config(
         role=role, repository="ddd99-debug/single-far-field-root", clone_path=Path("/nonexistent"),
-        github_login=login, gh_binary="gh", codex_binary="codex", codex_args=["exec"],
+        github_login=login, gh_binary="gh", codex_binary="codex",
         worktree_root=Path("/tmp/worktrees"), state_dir=Path(tempfile.mkdtemp()), event_dir=Path(tempfile.mkdtemp()),
         max_jobs=1, max_repairs=2, max_chain=3, planner_enabled=False, rethlas_enabled=False,
-        rethlas_command=["disabled"], profiles={"math_author":"Sol", "math_audit":"Sol", "infra":"Terra", "mechanical":"Luna"}, validations={},
+        rethlas_command=["disabled"], profiles=profiles, validations={}, required_checks=("required",),
     )
 
 
@@ -51,6 +59,19 @@ ALLOWED_PATHS = automation/**
         task = parse_task(body)
         with self.assertRaisesRegex(DispatchError, "Rethlas"):
             Dispatcher(config())._validate_task_identity(issue(body), task, "B-author")
+
+    def test_rethlas_hook_is_a_hard_checkpoint(self):
+        with self.assertRaisesRegex(DispatchError, "never executes Rethlas"):
+            Dispatcher(config("A", "ddd99-debug"))._rethlas({}, parse_task("""TASK_ID = RETHLAS-301
+DEVICE = A
+ACCOUNT = ddd99-debug
+BASE_BRANCH = main
+BASE_COMMIT = 0123456789abcdef0123456789abcdef01234567
+TARGET_BRANCH = rethlas/checkpoint
+CANONICAL_CONTROL_WRITE = FORBIDDEN
+RETHLAS_REQUIRED = TRUE
+ALLOWED_PATHS = certs/**
+"""))
 
     def test_b_cannot_escalate_to_root_or_wrong_assignee(self):
         body = """TASK_ID = INFRA-304
@@ -89,15 +110,44 @@ ALLOWED_PATHS = automation/**
             binary = Path(temporary) / "codex"
             binary.write_text("#!/usr/bin/env python3\nimport sys\nprint('fake' if sys.argv[1:] == ['--version'] else 'exec')\n", encoding="utf-8")
             binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
-            runner = CodexRunner(str(binary), ["exec"], Path(temporary) / "events")
-            with self.assertRaisesRegex(CodexError, "model-selection"):
-                runner.validate_profile("Sol")
+            profile = Profile("math_author", "Sol", ("exec",), ("probe",), "workspace-write", False, False)
+            runner = CodexRunner(str(binary), {"math_author": profile}, Path(temporary) / "events")
+            with self.assertRaisesRegex(CodexError, "does not select"):
+                runner.validate_profile("math_author")
 
     def test_systemd_unavailable_fallback_is_documented_without_cron(self):
         installer = (Path(__file__).resolve().parents[1] / "automation" / "install_device_b.sh").read_text(encoding="utf-8")
         self.assertIn("systemctl --user", installer)
         self.assertIn("Fallback", installer)
         self.assertNotIn("crontab", installer)
+
+    def test_profiles_are_distinctly_invoked_and_token_environment_is_sanitized(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            binary, log = Path(temporary) / "codex", Path(temporary) / "log"
+            binary.write_text("""#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+Path(os.environ['PROFILE_LOG']).write_text((Path(os.environ['PROFILE_LOG']).read_text() if Path(os.environ['PROFILE_LOG']).exists() else '') + ' '.join(sys.argv[1:]) + '\\n')
+if sys.argv[1] == 'probe': print('ok')
+elif sys.argv[1] == '--version': print('fake')
+elif sys.argv[1] == '--help': print('exec')
+else: print(json.dumps({'verdict':'SUCCESS','summary':str(os.getenv('GITHUB_TOKEN')),'commit_message':'x','tests':[],'pr_title':'x','pr_body':'x'}))
+""", encoding="utf-8")
+            binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+            profiles = {
+                "infra": Profile("infra", "Terra", ("exec", "Terra"), ("probe", "Terra"), "workspace-write", False, False),
+                "math_author": Profile("math_author", "Sol", ("exec", "Sol"), ("probe", "Sol"), "workspace-write", False, False),
+            }
+            prior = os.environ.copy(); os.environ.update({"PROFILE_LOG": str(log), "GITHUB_TOKEN": "ghp_abcdefghijklmnopqrstuvwxyz123456"})
+            try:
+                runner = CodexRunner(str(binary), profiles, Path(temporary) / "events")
+                schema = {"type":"object", "additionalProperties":False, "required":["verdict","summary","commit_message","tests","pr_title","pr_body"], "properties":{"verdict":{"type":"string","enum":["SUCCESS"]},"summary":{"type":"string"},"commit_message":{"type":"string"},"tests":{"type":"array"},"pr_title":{"type":"string"},"pr_body":{"type":"string"}}}
+                result = runner.run("task", schema, "infra", "profile-test")
+            finally:
+                os.environ.clear(); os.environ.update(prior)
+            self.assertEqual(result["summary"], "None")
+            self.assertIn("exec Terra", log.read_text(encoding="utf-8"))
+            self.assertNotIn("ghp_", (Path(temporary) / "events" / "profile-test.json").read_text(encoding="utf-8"))
 
     def test_stale_audit_head_is_rejected_before_runner_execution(self):
         body = """TASK_ID = INFRA-401
@@ -120,8 +170,83 @@ PR_HEAD = 1111111111111111111111111111111111111111
         dispatcher = Dispatcher(config("A", "ddd99-debug"))
         dispatcher.github = FakeGitHub()
         fixed_issue = {"number": 77, "body": body, "labels": [{"name": "agent:A-audit"}, {"name": "autopilot:queued"}], "assignees": [{"login": "ddd99-debug"}]}
-        with self.assertRaisesRegex(DispatchError, "stale"):
+        with self.assertRaisesRegex(DispatchError, "hash-bound"):
             dispatcher._audit(fixed_issue, parse_task(body))
+
+    def test_author_audit_repair_reaudit_contract_chain(self):
+        original_body = """TASK_ID = MATH-501
+DEVICE = B
+ACCOUNT = yuezidd-eng
+BASE_BRANCH = main
+BASE_COMMIT = 0123456789abcdef0123456789abcdef01234567
+TARGET_BRANCH = author/math-501
+CANONICAL_CONTROL_WRITE = FORBIDDEN
+RETHLAS_REQUIRED = FALSE
+ALLOWED_PATHS = research/MATH-501/**
+FORBIDDEN_PATHS = research/OLDER/**
+VALIDATIONS = math_check
+TASK_KIND = MATHEMATICAL
+RESEARCH_ROOT = research/MATH-501
+ROOT_GATE_ISSUE = 61
+ROOT_GATE_MARKER = <!-- sff-autopilot:root-authorize:61:MATH-501:0123456789abcdef0123456789abcdef01234567 -->
+EXPECTED_PR_AUTHOR = yuezidd-eng
+"""
+        class FakeGitHub:
+            def __init__(self): self.created = []
+            def issue_with_marker(self, marker): return any(marker in body for _, body in self.created)
+            def create_issue(self, title, body, assignee, labels): self.created.append((title, body)); return {"url": "https://example.invalid"}
+        dispatcher = Dispatcher(config())
+        fake = FakeGitHub(); dispatcher.github = fake
+        source = {"number": 501, "body": original_body, "author": {"login": "ddd99-debug"}}
+        task = parse_task(original_body)
+        pr = {"number": 99, "headRefOid": "a" * 40, "headRefName": "author/math-501"}
+        dispatcher._create_audit_issue(task, pr, source)
+        audit = parse_task(fake.created[0][1])
+        restored, payload = dispatcher._read_contract(audit)
+        self.assertEqual(restored.allowed_paths, task.allowed_paths)
+        self.assertEqual(restored.validation_names, ("math_check",))
+        dispatcher._create_repair_issue(audit, {**pr, "headRefOid": "b" * 40}, {"findings": [{"path": "research/MATH-501/RESULT.md", "line": 1, "requirement": "repair"}]})
+        repair = parse_task(fake.created[1][1])
+        self.assertEqual(repair.allowed_paths, task.allowed_paths)
+        self.assertEqual(repair.forbidden_paths, task.forbidden_paths)
+        self.assertEqual(repair.validation_names, task.validation_names)
+        self.assertEqual(repair.research_root, task.research_root)
+        repair_source = {"number": 502, "body": fake.created[1][1], "author": {"login": "ddd99-debug"}}
+        dispatcher._create_audit_issue(repair, {**pr, "headRefOid": "c" * 40}, repair_source)
+        re_audit = parse_task(fake.created[2][1])
+        re_author, _ = dispatcher._read_contract(re_audit)
+        self.assertEqual(re_author.allowed_paths, task.allowed_paths)
+        self.assertEqual(re_author.research_root, task.research_root)
+
+    def test_post_merge_planner_trigger_is_once_only(self):
+        class FakeGitHub:
+            def __init__(self): self.created = []
+            def merged_pull_requests(self):
+                return [{"number": 70, "baseRefName": "main", "author": {"login": "yuezidd-eng"}, "labels": [{"name": "autopilot:merge-ready"}, {"name": "human:merge-required"}], "body": "NEW_MATHEMATICS = ALLOWED_CANDIDATE", "mergeCommit": {"oid": "c" * 40}}]
+            def issue_with_marker(self, marker): return any(marker in body for _, body in self.created)
+            def create_issue(self, title, body, assignee, labels): self.created.append((title, body)); return {"url": "https://example.invalid"}
+        dispatcher = Dispatcher(config())
+        dispatcher.config = config(); object.__setattr__(dispatcher.config, "planner_enabled", True)
+        fake = FakeGitHub(); dispatcher.github = fake
+        dispatcher._post_merge_planner_trigger(); dispatcher._post_merge_planner_trigger()
+        self.assertEqual(len(fake.created), 1)
+        self.assertIn("MERGE_SHA = " + "c" * 40, fake.created[0][1])
+
+    def test_named_checks_fail_closed_for_pending_failed_or_non_exact_head(self):
+        class Checks(GitHubCLI):
+            def __init__(self, payload):
+                super().__init__("unused", "ddd99-debug/single-far-field-root")
+                self.payload = payload
+            def named_checks(self, head):
+                return self.payload
+        head = "a" * 40
+        Checks({"required": {"status": "completed", "conclusion": "success"}}).require_named_checks(head, ("required",), wait_seconds=0)
+        with self.assertRaisesRegex(GitHubError, "failed"):
+            Checks({"required": {"status": "completed", "conclusion": "failure"}}).require_named_checks(head, ("required",), wait_seconds=0)
+        with self.assertRaisesRegex(GitHubError, "missing or pending"):
+            Checks({"required": {"status": "in_progress", "conclusion": None}}).require_named_checks(head, ("required",), wait_seconds=0)
+        with self.assertRaisesRegex(GitHubError, "full exact"):
+            Checks({}).require_named_checks("abc", ("required",), wait_seconds=0)
 
 
 if __name__ == "__main__":

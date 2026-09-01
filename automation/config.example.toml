@@ -8,9 +8,6 @@ clone_path = "/absolute/path/to/single-far-field-root"
 github_login = "yuezidd-eng" # ddd99-debug on Device A
 gh_binary = "gh"
 codex_binary = "codex"
-# Set this only after inspecting `codex --help` and `codex exec --help` on the
-# device.  The dispatcher refuses to guess flags or silently downgrade models.
-codex_noninteractive_args = []
 worktree_root = "~/.local/state/sff-autopilot/worktrees"
 state_dir = "~/.local/state/sff-autopilot"
 event_dir = "~/.local/state/sff-autopilot/events"
@@ -20,16 +17,53 @@ max_repair_cycles = 2
 max_auto_chain = 3
 planner_enabled = true
 rethlas_enabled = false
-# Device A only; replace with one explicitly chosen local command array.
+# Kept only for backward-compatible local configuration parsing. v1 never
+# executes a Rethlas command; any such task is a hard human checkpoint.
 rethlas_command = ["disabled"]
+required_checks = ["Validate research PR policy", "test"]
 
 [profiles]
-# These values document the intended routing.  Their exact CLI selection must
-# be embedded in the locally verified codex_noninteractive_args above.
+# Each identifier must appear in its own exact invocation array below. The
+# dispatcher runs that array, not a global substitute, and records only the
+# nonsecret identifier plus an argument-array hash.
 math_author = "Sol maximum/Ultra-equivalent"
 math_audit = "Sol maximum/Ultra-equivalent"
 infra = "Terra xhigh/extremely-high"
 mechanical = "Luna high"
+
+# Populate only after harmless local capability probes. These arrays are never
+# evaluated by a shell. Empty arrays are intentional checkpoints, not defaults.
+[profile_args]
+math_author = []
+math_audit = []
+infra = []
+mechanical = []
+
+[profile_probes]
+math_author = []
+math_audit = []
+infra = []
+mechanical = []
+
+# This is a required per-profile wrapper/configuration contract. The wrapper
+# must enforce these properties; the dispatcher rejects any profile that does
+# not declare workspace-only, no-network, no-merge execution.
+[profile_capabilities.math_author]
+workspace_mode = "workspace-write"
+network_enabled = false
+merge_enabled = false
+[profile_capabilities.math_audit]
+workspace_mode = "read-only"
+network_enabled = false
+merge_enabled = false
+[profile_capabilities.infra]
+workspace_mode = "workspace-write"
+network_enabled = false
+merge_enabled = false
+[profile_capabilities.mechanical]
+workspace_mode = "workspace-write"
+network_enabled = false
+merge_enabled = false
 
 # Task issues may request a name below, never an arbitrary shell command.
 # Commands are arrays and execute without a shell.

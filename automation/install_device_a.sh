@@ -45,4 +45,4 @@ if systemctl --user show-environment >/dev/null 2>&1; then
 else
     printf 'systemctl --user is unavailable. Fallback: bash %s/run_once.sh\n' "$script_dir"
 fi
-printf 'Rethlas remains disabled until all A-only gates and a local explicit command are configured. Set only codex_noninteractive_args after local capability inspection.\n'
+printf 'Rethlas remains disabled. Set the four exact per-profile invocation/probe arrays only after local capability inspection.\n'

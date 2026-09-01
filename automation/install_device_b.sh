@@ -45,4 +45,4 @@ if systemctl --user show-environment >/dev/null 2>&1; then
 else
     printf 'systemctl --user is unavailable. Fallback: bash %s/run_once.sh\n' "$script_dir"
 fi
-printf 'Inspect the harmless local help captures, then set only codex_noninteractive_args in %s. No token or API key is needed.\n' "$config"
+printf 'Inspect the harmless local help captures, then set the four exact per-profile invocation/probe arrays in %s. No token or API key is needed.\n' "$config"
