@@ -11,7 +11,7 @@ import subprocess
 import sys
 from typing import Iterable
 
-from automation.codex_runner import CodexError, CodexRunner, Profile, redact
+from automation.codex_runner import CodexError, CodexRunner, Profile, interpret_capability, is_sign_in_failure, require_capability, redact
 
 
 REPOSITORY = "ddd99-debug/single-far-field-root"
@@ -44,16 +44,13 @@ def _private_root(variable: str, fallback: str) -> Path:
     return Path(os.environ.get(variable, fallback)).expanduser() / "sff-autopilot"
 
 
-def _require_exact_syntax(binary: str) -> tuple[str, str, str]:
+def _require_exact_syntax(binary: str) -> str:
+    """Return the documented generic config flag needed by generated profiles."""
     version = _run(binary, ("--version",))
     help_text = _run(binary, ("--help",))
     exec_help = _run(binary, ("exec", "--help"))
-    available = help_text + "\n" + exec_help
-    required = ("exec", "--model", "--config", "model_reasoning_effort", "--sandbox", "workspace-write", "read-only")
-    missing = [item for item in required if item not in available]
-    if missing:
-        raise BootstrapError("installed Codex capability mismatch (missing: {})".format(", ".join(missing)))
-    return redact(version.strip())[:500], help_text, exec_help
+    capability = interpret_capability(version, help_text, exec_help)
+    return require_capability(capability)
 
 
 def _toml_value(value: str) -> str:
@@ -64,10 +61,10 @@ def _array(values: Iterable[str]) -> str:
     return "[{}]".format(", ".join(_toml_value(value) for value in values))
 
 
-def _profiles(role: str) -> dict[str, Profile]:
+def _profiles(role: str, config_option: str) -> dict[str, Profile]:
     result: dict[str, Profile] = {}
     for name, model, reasoning, sandbox in SPECS[role]:
-        invocation = ("exec", "--model", model, "--config", "model_reasoning_effort={}".format(reasoning), "--sandbox", sandbox)
+        invocation = ("exec", "--model", model, config_option, 'model_reasoning_effort={}'.format(_toml_value(reasoning)), "--sandbox", sandbox)
         # The runner dry-runs this exact invocation in a disposable git
         # worktree using only a structured mechanism advertised by ``exec
         # --help``.  A help-only probe is not an authentication/model check.
@@ -133,8 +130,8 @@ def bootstrap(repo: Path, role: str, login: str, codex_binary: str, config_root:
         raise BootstrapError("role must be A or B")
     if not (repo / ".git").exists():
         raise BootstrapError("--repo is not a Git clone")
-    _require_exact_syntax(codex_binary)
-    profiles = _profiles(role)
+    config_option = _require_exact_syntax(codex_binary)
+    profiles = _profiles(role, config_option)
     config_root.mkdir(parents=True, exist_ok=True, mode=0o700)
     state_root.mkdir(parents=True, exist_ok=True, mode=0o700)
     config_path = config_root / "config.toml"
@@ -166,18 +163,26 @@ def main(argv: list[str] | None = None) -> int:
     config_root = (arguments.config_dir or _private_root("XDG_CONFIG_HOME", "~/.config")).expanduser()
     state_root = (arguments.state_dir or _private_root("XDG_STATE_HOME", "~/.local/state")).expanduser()
     try:
-        if arguments.interactive:
+        try:
+            path = bootstrap(
+                arguments.repo.resolve(), arguments.role, arguments.login, arguments.codex_binary,
+                config_root, state_root, arguments.gh_binary, arguments.python_binary,
+            )
+        except CodexError as error:
+            if not arguments.interactive or not is_sign_in_failure(error):
+                raise
             subprocess.run([arguments.codex_binary, "login"], check=True)
-        path = bootstrap(
-            arguments.repo.resolve(), arguments.role, arguments.login, arguments.codex_binary,
-            config_root, state_root, arguments.gh_binary, arguments.python_binary,
-        )
+            path = bootstrap(
+                arguments.repo.resolve(), arguments.role, arguments.login, arguments.codex_binary,
+                config_root, state_root, arguments.gh_binary, arguments.python_binary,
+            )
         print("bootstrap verified: {}".format(path))
         return 0
     except (BootstrapError, CodexError, OSError, subprocess.SubprocessError) as error:
-        command = "cd {} && {} -m automation.bootstrap --repo {} --role {} --login {} --interactive".format(
+        interactive = " --interactive" if is_sign_in_failure(error) else ""
+        command = "cd {} && {} -m automation.bootstrap --repo {} --role {} --login {}{}".format(
             shlex.quote(str(arguments.repo.resolve())), shlex.quote(arguments.python_binary),
-            shlex.quote(str(arguments.repo.resolve())), shlex.quote(arguments.role), shlex.quote(arguments.login))
+            shlex.quote(str(arguments.repo.resolve())), shlex.quote(arguments.role), shlex.quote(arguments.login), interactive)
         print("CHECKPOINT: {}. Run exactly: {}".format(str(error)[:1000], command), file=sys.stderr)
         return 2
 

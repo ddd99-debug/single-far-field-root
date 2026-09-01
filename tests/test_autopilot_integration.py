@@ -97,7 +97,7 @@ ALLOWED_PATHS = automation/smoke-output/**
                 if a == ['--version']:
                     print('fake-codex 1.0 --model')
                 elif a == ['--help'] or a == ['exec', '--help']:
-                    print('exec --model --output-schema --output-last-message')
+                    print('exec --model --config <key=value> --sandbox --output-schema --output-last-message')
                 elif a and a[0] == 'exec':
                     target = Path.cwd() / 'automation' / 'smoke-output' / 'proof.txt'
                     target.parent.mkdir(parents=True, exist_ok=True)
@@ -141,18 +141,18 @@ ALLOWED_PATHS = automation/smoke-output/**
                 mechanical = "Luna"
 
                 [profile_args]
-                math_author = ["exec", "Sol"]
-                math_planner = ["exec", "Sol-planner"]
-                math_audit = ["exec", "Sol-audit"]
-                infra = ["exec", "Terra"]
-                mechanical = ["exec", "Luna"]
+                math_author = ["exec", "--model", "Sol", "--config", 'model_reasoning_effort="max"', "--sandbox", "workspace-write"]
+                math_planner = ["exec", "--model", "Sol-planner", "--config", 'model_reasoning_effort="max"', "--sandbox", "read-only"]
+                math_audit = ["exec", "--model", "Sol-audit", "--config", 'model_reasoning_effort="max"', "--sandbox", "read-only"]
+                infra = ["exec", "--model", "Terra", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"]
+                mechanical = ["exec", "--model", "Luna", "--config", 'model_reasoning_effort="high"', "--sandbox", "workspace-write"]
 
                 [profile_probes]
-                math_author = ["exec", "Sol"]
-                math_planner = ["exec", "Sol-planner"]
-                math_audit = ["exec", "Sol-audit"]
-                infra = ["exec", "Terra"]
-                mechanical = ["exec", "Luna"]
+                math_author = ["exec", "--model", "Sol", "--config", 'model_reasoning_effort="max"', "--sandbox", "workspace-write"]
+                math_planner = ["exec", "--model", "Sol-planner", "--config", 'model_reasoning_effort="max"', "--sandbox", "read-only"]
+                math_audit = ["exec", "--model", "Sol-audit", "--config", 'model_reasoning_effort="max"', "--sandbox", "read-only"]
+                infra = ["exec", "--model", "Terra", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"]
+                mechanical = ["exec", "--model", "Luna", "--config", 'model_reasoning_effort="high"', "--sandbox", "workspace-write"]
 
                 [profile_capabilities.math_author]
                 workspace_mode = "workspace-write"
