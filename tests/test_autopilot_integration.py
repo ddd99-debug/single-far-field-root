@@ -95,7 +95,7 @@ ALLOWED_PATHS = automation/smoke-output/**
                 from pathlib import Path
                 a = sys.argv[1:]
                 if a == ['--version']:
-                    print('fake-codex 1.0 --model')
+                    print('codex-cli 0.144.0')
                 elif a == ['--help'] or a == ['exec', '--help']:
                     print('exec --model --config <key=value> --sandbox --output-schema --output-last-message')
                 elif a and a[0] == 'exec':
@@ -134,25 +134,25 @@ ALLOWED_PATHS = automation/smoke-output/**
                 INFRASTRUCTURE = ["Validate research PR policy", "test"]
 
                 [profiles]
-                math_author = "Sol"
-                math_planner = "Sol-planner"
-                math_audit = "Sol-audit"
-                infra = "Terra"
-                mechanical = "Luna"
+                math_author = "gpt-5.6-sol"
+                math_planner = "gpt-5.6-sol"
+                math_audit = "gpt-5.6-sol"
+                infra = "gpt-5.6-terra"
+                mechanical = "gpt-5.6-luna"
 
                 [profile_args]
-                math_author = ["exec", "--model", "Sol", "--config", 'model_reasoning_effort="max"', "--sandbox", "workspace-write"]
-                math_planner = ["exec", "--model", "Sol-planner", "--config", 'model_reasoning_effort="max"', "--sandbox", "read-only"]
-                math_audit = ["exec", "--model", "Sol-audit", "--config", 'model_reasoning_effort="max"', "--sandbox", "read-only"]
-                infra = ["exec", "--model", "Terra", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"]
-                mechanical = ["exec", "--model", "Luna", "--config", 'model_reasoning_effort="high"', "--sandbox", "workspace-write"]
+                math_author = ["exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"]
+                math_planner = ["exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "read-only"]
+                math_audit = ["exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "read-only"]
+                infra = ["exec", "--model", "gpt-5.6-terra", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"]
+                mechanical = ["exec", "--model", "gpt-5.6-luna", "--config", 'model_reasoning_effort="high"', "--sandbox", "workspace-write"]
 
                 [profile_probes]
-                math_author = ["exec", "--model", "Sol", "--config", 'model_reasoning_effort="max"', "--sandbox", "workspace-write"]
-                math_planner = ["exec", "--model", "Sol-planner", "--config", 'model_reasoning_effort="max"', "--sandbox", "read-only"]
-                math_audit = ["exec", "--model", "Sol-audit", "--config", 'model_reasoning_effort="max"', "--sandbox", "read-only"]
-                infra = ["exec", "--model", "Terra", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"]
-                mechanical = ["exec", "--model", "Luna", "--config", 'model_reasoning_effort="high"', "--sandbox", "workspace-write"]
+                math_author = ["exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"]
+                math_planner = ["exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "read-only"]
+                math_audit = ["exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "read-only"]
+                infra = ["exec", "--model", "gpt-5.6-terra", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"]
+                mechanical = ["exec", "--model", "gpt-5.6-luna", "--config", 'model_reasoning_effort="high"', "--sandbox", "workspace-write"]
 
                 [profile_capabilities.math_author]
                 workspace_mode = "workspace-write"

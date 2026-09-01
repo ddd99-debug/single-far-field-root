@@ -21,6 +21,18 @@ _SECRET = re.compile(r"(?i)(api[_-]?key|token|password|authorization|bearer)\s*(
 _ENV_SECRET = re.compile(r"(?i)(token|secret|password|authorization|api[_-]?key|credential)")
 
 
+# GPT-5.6 support is a Codex CLI compatibility contract, not an API model
+# fallback. Keep this as a string for clear user-facing remediation, and parse
+# it with the standard library below rather than adding a version dependency.
+MIN_GPT56_CODEX_CLI = "0.144.0"
+UPGRADE_REMEDIATION = "codex --upgrade"
+_SEMVER = re.compile(
+    r"(?<![0-9.])(?P<major>0|[1-9][0-9]*)\.(?P<minor>0|[1-9][0-9]*)\."
+    r"(?P<patch>0|[1-9][0-9]*)(?P<prerelease>-(?:[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
+    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?![0-9.])"
+)
+
+
 def redact(value: str) -> str:
     """Keep useful failure context while removing credential-like values."""
     return _SECRET.sub(lambda match: ((match.group(1) or "credential") + (match.group(2) or "=") + "[REDACTED]"), value)
@@ -50,8 +62,54 @@ class Profile:
 
 
 _CONFIG_KEY_VALUE = re.compile(r"(?i)\b(?:key|name)\s*=\s*(?:value|val)\b")
-_SIGN_IN_FAILURE = re.compile(r"(?i)\b(?:sign(?:ed)?[ -]?in|log(?:ged)?[ -]?in|authentication|unauthenticated|not[ -]?(?:logged|signed)[ -]?in)\b")
+_SIGN_IN_FAILURE = re.compile(
+    r"(?i)\b(?:not\s+(?:signed|logged)\s+in|unauthenticated|"
+    r"authentication\s+(?:is\s+)?(?:required|failed)|login\s+(?:is\s+)?required|"
+    r"please\s+(?:sign|log)\s+in)\b"
+)
+_MODEL_OR_VERSION_FAILURE = re.compile(
+    r"(?is)(?:\b(?:model|entitlement|subscription|plan|gpt-[0-9]|codex\s+cli|cli\s+version)\b.{0,160}"
+    r"\b(?:unavailable|not\s+available|not\s+supported|unsupported|not\s+enabled|not\s+entitled|"
+    r"denied|forbidden|requires?\s+(?:a\s+)?(?:newer\s+)?(?:version|upgrade))\b|"
+    r"\b(?:unavailable|not\s+available|not\s+supported|unsupported|not\s+enabled|not\s+entitled|"
+    r"denied|forbidden)\b.{0,160}\b(?:model|entitlement|subscription|plan|gpt-[0-9]|codex\s+cli)\b)"
+)
 _SIGN_IN_FAILURE_MARKER = "real configured Codex profile dry run detected a sign-in failure"
+
+
+def _semantic_version(version_text: str) -> tuple[tuple[int, int, int], bool, str] | None:
+    """Parse one SemVer-like CLI version using only the standard library.
+
+    The CLI's output includes a product prefix (for example, ``codex-cli
+    0.135.0``), so the gate accepts exactly one semantic version token rather
+    than depending on one particular prefix. A prerelease of the exact minimum
+    is correctly ordered below that final release.
+    """
+    matches = list(_SEMVER.finditer(version_text))
+    if len(matches) != 1:
+        return None
+    match = matches[0]
+    return (
+        (int(match.group("major")), int(match.group("minor")), int(match.group("patch"))),
+        match.group("prerelease") is not None,
+        match.group(0),
+    )
+
+
+def require_minimum_gpt56_codex_cli(version_text: str) -> None:
+    """Fail closed before any GPT-5.6 profile dry run on an old/malformed CLI."""
+    minimum = (0, 144, 0)
+    parsed = _semantic_version(version_text)
+    if parsed is None:
+        reason = "installed Codex CLI did not report one parseable semantic version"
+    else:
+        version, prerelease, rendered = parsed
+        if version > minimum or (version == minimum and not prerelease):
+            return
+        reason = "installed Codex CLI {} is below required {}".format(rendered, MIN_GPT56_CODEX_CLI)
+    raise CodexError(
+        "CHECKPOINT: {}. Run exactly: {}".format(reason, UPGRADE_REMEDIATION)
+    )
 
 
 def _advertised_config_option(exec_help: str) -> str | None:
@@ -70,6 +128,7 @@ def _advertised_config_option(exec_help: str) -> str | None:
 
 def interpret_capability(version_text: str, root_help: str, exec_help: str) -> Capability:
     """Interpret the installed CLI's advertised surface in one place."""
+    require_minimum_gpt56_codex_cli(version_text)
     text = root_help + "\n" + exec_help
     # A real bootstrap must use a structured-output mechanism which the
     # installed CLI itself advertises.  Never invent an output flag here.
@@ -111,6 +170,20 @@ def require_capability(capability: Capability) -> str:
 def is_sign_in_failure(error: BaseException) -> bool:
     """Only an observed authentication failure may be remediated interactively."""
     return _SIGN_IN_FAILURE_MARKER in str(error)
+
+
+def requires_codex_upgrade(error: BaseException) -> bool:
+    """Identify the one version-gate path with its one authorized remediation."""
+    return UPGRADE_REMEDIATION in str(error)
+
+
+def _dry_run_failure_classification(details: str) -> str:
+    """Classify only bounded, redacted CLI text for bootstrap remediation."""
+    if _SIGN_IN_FAILURE.search(details):
+        return "sign-in"
+    if _MODEL_OR_VERSION_FAILURE.search(details):
+        return "model-or-version"
+    return "other"
 
 
 class CodexRunner:
@@ -254,9 +327,12 @@ class CodexRunner:
             result, text = self._structured_result(profile, capability, prompt, self._dry_run_schema(), worktree, 90)
             if result.returncode:
                 details = redact(result.stderr + "\n" + result.stdout)
-                if _SIGN_IN_FAILURE.search(details):
+                classification = _dry_run_failure_classification(details)
+                if classification == "sign-in":
                     raise CodexError("CHECKPOINT: " + _SIGN_IN_FAILURE_MARKER)
-                raise CodexError("CHECKPOINT: real configured Codex profile dry run failed (sign-in, model, or invocation unavailable)")
+                if classification == "model-or-version":
+                    raise CodexError("CHECKPOINT: real configured Codex profile dry run failed (configured model entitlement or CLI compatibility unavailable)")
+                raise CodexError("CHECKPOINT: real configured Codex profile dry run failed (configured invocation or service unavailable)")
             try:
                 value = json.loads(text)
             except json.JSONDecodeError as error:

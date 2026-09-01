@@ -58,4 +58,4 @@ else
     printf 'CHECKPOINT: systemctl --user is unavailable. Fallback (one manual run only): /bin/bash %s/run_once.sh --config %s\n' "$script_dir" "$config" >&2
     exit 2
 fi
-printf 'Installed verified Device B bootstrap. No token or API key is needed.\n'
+printf 'Installed verified Device B bootstrap: GPT-5.6 Sol and Terra use xhigh, the highest supported Codex configuration effort. No token or API key is needed.\n'

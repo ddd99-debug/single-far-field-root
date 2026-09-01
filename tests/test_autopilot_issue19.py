@@ -177,7 +177,7 @@ class BootstrapAndProbeTests(unittest.TestCase):
         binary.write_text("""#!/usr/bin/env python3
 import sys
 a = sys.argv[1:]
-if a == ['--version']: print('Codex fake 5.6')
+if a == ['--version']: print('codex-cli 0.144.0')
 elif a == ['--help']: print('exec --model --config <key=value> --sandbox --output-schema --output-last-message')
 elif a == ['exec', '--help'] or (a and a[-1] == '--help'): print('exec --model --config <key=value> --sandbox --output-schema --output-last-message')
 elif a and a[0] == 'exec':
@@ -218,7 +218,7 @@ else: raise SystemExit(2)
             binary.write_text("""#!/usr/bin/env python3
 import json, os, sys
 from pathlib import Path
-if sys.argv[1:] == ['--version']: print('fake --model')
+if sys.argv[1:] == ['--version']: print('codex-cli 0.144.0')
 elif sys.argv[1:] in (['--help'], ['exec', '--help']): print('exec --model --config <key=value> --sandbox --output-schema --output-last-message')
 elif sys.argv[1:] and sys.argv[1] == 'exec':
  Path(os.environ['PROBE_LOG']).write_text((Path(os.environ['PROBE_LOG']).read_text() if Path(os.environ['PROBE_LOG']).exists() else '') + 'dry-run\\n')
@@ -226,8 +226,8 @@ elif sys.argv[1:] and sys.argv[1] == 'exec':
 else: raise SystemExit(2)
 """, encoding="utf-8")
             binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
-            invocation = ("exec", "--model", "Sol", "--config", 'model_reasoning_effort="max"', "--sandbox", "workspace-write")
-            profile = Profile("math_author", "Sol", invocation, invocation, "workspace-write", False, False)
+            invocation = ("exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write")
+            profile = Profile("math_author", "gpt-5.6-sol", invocation, invocation, "workspace-write", False, False)
             prior = os.environ.copy(); os.environ["PROBE_LOG"] = str(log)
             try:
                 runner = CodexRunner(str(binary), {"math_author": profile}, root / "events", profile_cache_path=root / "cache.json")

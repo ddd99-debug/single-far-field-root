@@ -43,7 +43,7 @@ ROLE_PROFILES = {
     # Device A has no author/planner/mechanical invocation in v1; Rethlas is a
     # hard checkpoint before a runner can be selected.
     "A": ("math_audit",),
-    # The planner is intentionally distinct: it is Sol/max but read-only.
+    # The planner is intentionally distinct: it is GPT-5.6 Sol/xhigh but read-only.
     "B": ("math_author", "math_planner", "infra", "mechanical"),
 }
 REQUIRED_CHECKS_BY_KIND = {

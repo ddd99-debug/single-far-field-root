@@ -58,4 +58,4 @@ else
     printf 'CHECKPOINT: systemctl --user is unavailable. Fallback (one manual run only): /bin/bash %s/run_once.sh --config %s\n' "$script_dir" "$config" >&2
     exit 2
 fi
-printf 'Installed verified Device A audit/root bootstrap. Rethlas remains a hard checkpoint.\n'
+printf 'Installed verified Device A audit/root bootstrap: GPT-5.6 Sol uses xhigh, the highest supported Codex configuration effort. Rethlas remains a hard checkpoint.\n'

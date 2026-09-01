@@ -24,18 +24,25 @@ directories, detects the installed Codex capability syntax, and generates the
 role-relevant private configuration in that one command. It never needs `sudo`.
 It validates each generated profile once and records only a nonsecret
 version/help/invocation fingerprint. Device A configures only its Sol audit/root
-profile; Device B configures separate Sol/max mathematical-author and
-mathematical-planner profiles (the planner is read-only), Terra infrastructure,
-and Luna mechanical profiles. Each profile performs one bounded real dry run in
-a disposable git worktree and must return fixed schema-validated JSON before it
-is fingerprint-cached. The staging command above does **not** enable the timer.
+profile; Device B configures separate GPT-5.6 Sol/xhigh mathematical-author and
+mathematical-planner profiles (the planner is read-only), GPT-5.6 Terra/xhigh
+infrastructure, and GPT-5.6 Luna/high mechanical profiles. `xhigh` is the
+highest supported Codex configuration effort and maps this project's
+Ultra/highest local reasoning requirement; it is not an API downgrade. Each
+profile performs one bounded real dry run in a disposable git worktree and must
+return fixed schema-validated JSON before it is fingerprint-cached. The staging
+command above does **not** enable the timer.
 
-The bootstrap selects GPT-5.6 Sol/max, Terra/xhigh, and Luna/high only when the
-installed CLI explicitly advertises the needed structured-output syntax. If it cannot do so, it
-fails closed with one copy-pastable interactive bootstrap command—never an
-instruction to hand-edit profile arrays, and never a weaker model fallback. A
-fingerprint cache prevents repeated model/profile probes during empty polling;
-it is revalidated only when the local CLI/help/configuration changes.
+The bootstrap requires Codex CLI `0.144.0` or later before any profile dry run,
+then selects GPT-5.6 Sol/xhigh, Terra/xhigh, and Luna/high only when the
+installed CLI explicitly advertises the needed structured-output syntax. An old
+or malformed CLI fails closed with this one exact remediation command:
+`codex --upgrade`. It never requests an API key, uses `sudo`, or silently falls
+back to an older model. A supported version still fails closed for unavailable
+models, rejected efforts or sandboxes, invalid structured output, real sign-in
+failures, quota, and service errors. A fingerprint cache prevents repeated
+model/profile probes during empty polling; it is revalidated only when the
+local CLI/help/configuration changes.
 
 The installer and one-shot shell wrappers resolve the repository from their
 own paths, change into that repository, and invoke package modules with
