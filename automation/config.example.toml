@@ -1,0 +1,38 @@
+# Copy to ~/.config/sff-autopilot/config.toml with mode 0600.  It contains no
+# token, API key, or Codex credential; both tools use their existing local
+# sign-in/credential manager state opaquely.
+[autopilot]
+role = "B" # "A" only on the root/audit/Rethlas device
+repository = "ddd99-debug/single-far-field-root"
+clone_path = "/absolute/path/to/single-far-field-root"
+github_login = "yuezidd-eng" # ddd99-debug on Device A
+gh_binary = "gh"
+codex_binary = "codex"
+# Set this only after inspecting `codex --help` and `codex exec --help` on the
+# device.  The dispatcher refuses to guess flags or silently downgrade models.
+codex_noninteractive_args = []
+worktree_root = "~/.local/state/sff-autopilot/worktrees"
+state_dir = "~/.local/state/sff-autopilot"
+event_dir = "~/.local/state/sff-autopilot/events"
+poll_seconds = 120
+max_jobs_per_cycle = 1
+max_repair_cycles = 2
+max_auto_chain = 3
+planner_enabled = true
+rethlas_enabled = false
+# Device A only; replace with one explicitly chosen local command array.
+rethlas_command = ["disabled"]
+
+[profiles]
+# These values document the intended routing.  Their exact CLI selection must
+# be embedded in the locally verified codex_noninteractive_args above.
+math_author = "Sol maximum/Ultra-equivalent"
+math_audit = "Sol maximum/Ultra-equivalent"
+infra = "Terra xhigh/extremely-high"
+mechanical = "Luna high"
+
+# Task issues may request a name below, never an arbitrary shell command.
+# Commands are arrays and execute without a shell.
+[validations]
+python_compile = ["python3", "-m", "py_compile", "automation/dispatcher.py"]
+autopilot_tests = ["python3", "-m", "unittest", "-v", "tests/test_autopilot_task_parser.py"]

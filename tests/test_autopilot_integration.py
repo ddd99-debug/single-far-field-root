@@ -1,0 +1,142 @@
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import tempfile
+import textwrap
+import unittest
+
+from automation.dispatcher import Config, Dispatcher
+
+
+def git(path: Path, *arguments: str) -> str:
+    return subprocess.run(["git", *arguments], cwd=path, check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.strip()
+
+
+class DispatcherIntegrationTests(unittest.TestCase):
+    def test_fake_author_claim_to_ready_pr_without_duplicate_pr(self):
+        """Exercise fake gh/codex executables through the real dispatcher."""
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            bare, clone, bin_dir, state = root / "remote.git", root / "clone", root / "bin", root / "fake-state"
+            subprocess.run(["git", "init", "--bare", str(bare)], check=True, stdout=subprocess.DEVNULL)
+            clone.mkdir(); git(clone, "init", "--initial-branch=main")
+            git(clone, "config", "user.name", "fixture"); git(clone, "config", "user.email", "fixture@example.invalid")
+            (clone / "README.md").write_text("fixture\n", encoding="utf-8")
+            git(clone, "add", "README.md"); git(clone, "commit", "-m", "base")
+            git(clone, "remote", "add", "origin", str(bare)); git(clone, "push", "-u", "origin", "main")
+            base = git(clone, "rev-parse", "HEAD")
+            bin_dir.mkdir(); state.mkdir()
+            body = """TASK_ID = SMOKE-001
+DEVICE = B
+ACCOUNT = yuezidd-eng
+BASE_BRANCH = main
+BASE_COMMIT = {base}
+TARGET_BRANCH = infra/smoke-output
+CANONICAL_CONTROL_WRITE = FORBIDDEN
+RETHLAS_REQUIRED = FALSE
+ALLOWED_PATHS = automation/smoke-output/**
+""".format(base=base)
+            issue = {"number": 17, "title": "fake", "body": body, "labels": [{"name": "agent:B-author"}, {"name": "autopilot:queued"}], "assignees": [{"login": "yuezidd-eng"}], "url": "https://example.invalid/issues/17"}
+            (state / "issue.json").write_text(json.dumps(issue), encoding="utf-8")
+            fake_gh = bin_dir / "gh"
+            fake_gh.write_text(textwrap.dedent("""\
+                #!/usr/bin/env python3
+                import json, os, subprocess, sys
+                from pathlib import Path
+                a = sys.argv[1:]
+                state = Path(os.environ['FAKE_STATE'])
+                def emit(value): print(json.dumps(value))
+                if a[:2] == ['api', 'user']:
+                    print('yuezidd-eng')
+                elif a[:2] == ['api', 'repos/ddd99-debug/single-far-field-root']:
+                    print('ddd99-debug/single-far-field-root')
+                elif a[:2] == ['api', '--paginate']:
+                    emit([[]])
+                elif a[:2] == ['label', 'list']:
+                    emit([])
+                elif a[:2] == ['issue', 'list']:
+                    labels = [a[i + 1] for i, v in enumerate(a[:-1]) if v == '--label']
+                    emit([json.loads((state / 'issue.json').read_text())] if 'agent:B-author' in labels else [])
+                elif a[:2] == ['search', 'issues']:
+                    emit([])
+                elif a[:2] == ['pr', 'list']:
+                    if not (state / 'pr-created').exists():
+                        emit([])
+                    else:
+                        head = subprocess.check_output(['git', '--git-dir', os.environ['FAKE_BARE'], 'rev-parse', 'refs/heads/infra/smoke-output'], text=True).strip()
+                        emit([{'number': 55, 'url': 'https://example.invalid/pull/55', 'isDraft': True, 'headRefOid': head, 'headRefName': 'infra/smoke-output', 'baseRefName': 'main', 'author': {'login': 'yuezidd-eng'}}])
+                elif a[:2] == ['pr', 'create']:
+                    (state / 'pr-created').write_text('1')
+                    print('https://example.invalid/pull/55')
+                elif a[:2] == ['pr', 'view']:
+                    head = subprocess.check_output(['git', '--git-dir', os.environ['FAKE_BARE'], 'rev-parse', 'refs/heads/infra/smoke-output'], text=True).strip()
+                    emit({'number': 55, 'url': 'https://example.invalid/pull/55', 'isDraft': True, 'headRefOid': head, 'headRefName': 'infra/smoke-output', 'baseRefName': 'main', 'author': {'login': 'yuezidd-eng'}, 'mergeStateStatus': 'CLEAN', 'state': 'OPEN'})
+                elif a[:2] == ['issue', 'create']:
+                    print('https://example.invalid/issues/18')
+                else:
+                    print('')
+            """), encoding="utf-8")
+            fake_codex = bin_dir / "codex"
+            fake_codex.write_text(textwrap.dedent("""\
+                #!/usr/bin/env python3
+                import json, sys
+                from pathlib import Path
+                a = sys.argv[1:]
+                if a == ['--version']:
+                    print('fake-codex 1.0')
+                elif a == ['--help']:
+                    print('exec --model')
+                elif a == ['exec']:
+                    target = Path.cwd() / 'automation' / 'smoke-output' / 'proof.txt'
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text('safe smoke output\\n')
+                    print(json.dumps({'verdict': 'SUCCESS', 'summary': 'ok', 'commit_message': 'AUTOPILOT smoke output', 'tests': [], 'pr_title': 'smoke', 'pr_body': 'fixture'}))
+                else:
+                    raise SystemExit(2)
+            """), encoding="utf-8")
+            fake_gh.chmod(fake_gh.stat().st_mode | stat.S_IXUSR); fake_codex.chmod(fake_codex.stat().st_mode | stat.S_IXUSR)
+            config = root / "config.toml"
+            config.write_text(textwrap.dedent("""\
+                [autopilot]
+                role = "B"
+                repository = "ddd99-debug/single-far-field-root"
+                clone_path = {clone}
+                github_login = "yuezidd-eng"
+                gh_binary = {gh}
+                codex_binary = {codex}
+                codex_noninteractive_args = ["exec"]
+                worktree_root = {worktrees}
+                state_dir = {state_dir}
+                event_dir = {events}
+                max_jobs_per_cycle = 1
+                max_repair_cycles = 2
+                max_auto_chain = 3
+                planner_enabled = false
+                rethlas_enabled = false
+                rethlas_command = ["disabled"]
+
+                [profiles]
+                math_author = "Sol"
+                math_audit = "Sol"
+                infra = "Terra"
+                mechanical = "Luna"
+            """).format(clone=json.dumps(str(clone)), gh=json.dumps(str(fake_gh)), codex=json.dumps(str(fake_codex)), worktrees=json.dumps(str(root / "worktrees")), state_dir=json.dumps(str(root / "state")), events=json.dumps(str(root / "events"))), encoding="utf-8")
+            prior = os.environ.copy(); os.environ.update({"FAKE_STATE": str(state), "FAKE_BARE": str(bare)})
+            try:
+                dispatcher = Dispatcher(Config.from_toml(config))
+                self.assertEqual(dispatcher.run_once(), 1)
+                self.assertEqual(dispatcher.run_once(), 0)
+            finally:
+                os.environ.clear(); os.environ.update(prior)
+            self.assertTrue((state / "pr-created").exists())
+            self.assertTrue((root / "events" / "B-author-17.json").exists())
+            self.assertTrue((root / "state" / "ledger-B.json").exists())
+            self.assertEqual(git(clone, "show", "refs/remotes/origin/infra/smoke-output:automation/smoke-output/proof.txt"), "safe smoke output")
+
+
+if __name__ == "__main__":
+    unittest.main()
