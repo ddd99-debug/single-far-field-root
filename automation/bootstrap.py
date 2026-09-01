@@ -117,8 +117,8 @@ def _config_text(repo: Path, role: str, login: str, gh_binary: str, codex_binary
         ))
     lines.extend((
         "", "[validations]",
-        "python_compile = [\"python3\", \"-m\", \"py_compile\", \"automation/dispatcher.py\"]",
-        "autopilot_tests = [\"python3\", \"-m\", \"unittest\", \"-v\", \"tests/test_autopilot_*.py\"]",
+        "python_compile = {}".format(_array((python_binary, "-m", "py_compile", "automation/dispatcher.py"))),
+        "autopilot_tests = {}".format(_array((python_binary, "-m", "unittest", "discover", "-v", "-s", "tests", "-p", "test_autopilot_*.py"))),
         "",
     ))
     return "\n".join(lines)
@@ -131,6 +131,9 @@ def bootstrap(repo: Path, role: str, login: str, codex_binary: str, config_root:
         raise BootstrapError("role must be A or B")
     if not (repo / ".git").exists():
         raise BootstrapError("--repo is not a Git clone")
+    resolved_python = python_binary or sys.executable
+    if not os.path.isabs(resolved_python):
+        raise BootstrapError("--python-binary must be an absolute executable path")
     config_option = _require_exact_syntax(codex_binary)
     profiles = _profiles(role, config_option)
     config_root.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -138,7 +141,7 @@ def bootstrap(repo: Path, role: str, login: str, codex_binary: str, config_root:
     config_path = config_root / "config.toml"
     temporary = config_path.with_suffix(".tmp")
     temporary.write_text(_config_text(
-        repo, role, login, gh_binary, codex_binary, python_binary or sys.executable,
+        repo, role, login, gh_binary, codex_binary, resolved_python,
         config_root, state_root, profiles,
     ), encoding="utf-8")
     os.chmod(temporary, 0o600)

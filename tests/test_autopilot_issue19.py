@@ -11,7 +11,7 @@ from unittest import mock
 from automation.bootstrap import bootstrap
 from automation.codex_runner import CodexRunner, Profile
 from automation.dispatcher import Config, DispatchError, Dispatcher, _completion_marker
-from automation.smoke_contract import fields_with_digest, issue_body
+from automation.smoke_contract import branch_for_base, fields_with_digest, issue_body
 from automation.task_parser import parse_task
 
 
@@ -93,7 +93,11 @@ class SmokeContractTests(unittest.TestCase):
                 forged = body.replace("automation/smoke-output/**", changed)
                 with self.assertRaisesRegex(DispatchError, "exact current smoke"):
                     dispatcher._verify_author_provenance({**issue, "body": forged}, parse_task(forged), "B-author")
-            for forged in (body.replace("infra/autopilot-smoke-output", "infra/other"), body.replace(BASE, "2" * 40), body.replace("smoke-test-v2", "smoke-test-v2-forged")):
+            for forged in (
+                body.replace(branch_for_base(BASE), "infra/autopilot-smoke-output-static"),
+                body.replace(BASE, "2" * 40),
+                body.replace("smoke-test-v3", "smoke-test-v2"),
+            ):
                 with self.assertRaisesRegex(DispatchError, "exact current smoke"):
                     dispatcher._verify_author_provenance({**issue, "body": forged}, parse_task(forged), "B-author")
             changed_hash = body.replace(fields_with_digest(BASE)["SMOKE_CONTRACT_SHA256"], "0" * 64)

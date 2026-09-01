@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
         github.create_issue("AUTOPILOT smoke test: protected-path handoff", issue_body(base), "yuezidd-eng", SMOKE_ISSUE_LABELS)
         print("queued one harmless Device B smoke-test issue")
         return 0
-    except (DispatchError, GitHubError, WorktreeError, subprocess.SubprocessError) as error:
+    except (DispatchError, GitHubError, WorktreeError, subprocess.SubprocessError, ValueError) as error:
         print("CHECKPOINT: " + str(error))
         return 2
 
