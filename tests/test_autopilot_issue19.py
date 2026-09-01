@@ -1,0 +1,240 @@
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import stat
+import subprocess
+import tempfile
+import unittest
+from unittest import mock
+
+from automation.bootstrap import bootstrap
+from automation.codex_runner import CodexRunner, Profile
+from automation.dispatcher import Config, DispatchError, Dispatcher, _completion_marker
+from automation.smoke_contract import fields_with_digest, issue_body
+from automation.task_parser import parse_task
+
+
+REPOSITORY = "ddd99-debug/single-far-field-root"
+BASE = "1" * 40
+
+
+def local_config(role: str = "B", planner: bool = False) -> Config:
+    root = Path(tempfile.mkdtemp())
+    profiles = {
+        "math_author": Profile("math_author", "Sol", ("exec", "Sol"), ("probe", "Sol"), "workspace-write", False, False),
+        "math_planner": Profile("math_planner", "Sol-planner", ("exec", "Sol-planner"), ("probe", "Sol-planner"), "read-only", False, False),
+        "math_audit": Profile("math_audit", "Sol-audit", ("exec", "Sol-audit"), ("probe", "Sol-audit"), "read-only", False, False),
+        "infra": Profile("infra", "Terra", ("exec", "Terra"), ("probe", "Terra"), "workspace-write", False, False),
+        "mechanical": Profile("mechanical", "Luna", ("exec", "Luna"), ("probe", "Luna"), "workspace-write", False, False),
+    }
+    return Config(role, REPOSITORY, root / "clone", "ddd99-debug" if role == "A" else "yuezidd-eng", "gh", "codex", root / "worktrees", root / "state", root / "events", 1, 2, 3, planner, False, ["disabled"], profiles, {}, {"MATHEMATICAL": ("Validate research PR policy",), "INFRASTRUCTURE": ("Validate research PR policy", "test")})
+
+
+def root_body() -> str:
+    return """TASK_ID = MATH-700
+DEVICE = B
+ACCOUNT = yuezidd-eng
+BASE_BRANCH = main
+BASE_COMMIT = {base}
+TARGET_BRANCH = author/math-700
+CANONICAL_CONTROL_WRITE = FORBIDDEN
+RETHLAS_REQUIRED = FALSE
+ALLOWED_PATHS = research/MATH-700/**
+FORBIDDEN_PATHS = research/OLD/**
+VALIDATIONS = math_check
+TASK_KIND = MATHEMATICAL
+RESEARCH_ROOT = research/MATH-700
+ROOT_GATE_ISSUE = 61
+ROOT_GATE_MARKER = <!-- sff-autopilot:root-authorize:61:MATH-700:{base} -->
+EXPECTED_PR_AUTHOR = yuezidd-eng
+NEW_MATHEMATICS = CANDIDATE_ONLY
+""".format(base=BASE)
+
+
+def pull(head: str) -> dict[str, object]:
+    return {"number": 99, "headRefOid": head, "headRefName": "author/math-700", "baseRefName": "main", "author": {"login": "yuezidd-eng"}, "headRepository": {"nameWithOwner": REPOSITORY}}
+
+
+class FakeIssues:
+    def __init__(self):
+        self.created: list[tuple[str, str]] = []
+        self.comments: list[str] = []
+        self.records: dict[int, dict[str, object]] = {}
+        self.reviews: list[dict[str, object]] = []
+        self.merged: list[dict[str, object]] = []
+        self.issue_comments_by_number: dict[int, list[dict[str, object]]] = {}
+
+    def issue_with_marker(self, marker):
+        return any(marker in body for _, body in self.created)
+
+    def create_issue(self, title, body, assignee, labels):
+        self.created.append((title, body)); return {"url": "https://example.invalid/issues/1"}
+
+    def issue_comment_with_marker(self, number, marker):
+        return any(marker in body for body in self.comments)
+
+    def issue_comments(self, number): return self.issue_comments_by_number.get(number, [])
+
+    def comment_issue(self, number, body): self.comments.append(body)
+    def issue(self, number): return self.records[number]
+    def pull_reviews(self, number): return self.reviews
+    def merged_pull_requests(self): return self.merged
+
+
+class SmokeContractTests(unittest.TestCase):
+    def test_exact_smoke_contract_rejects_marker_prefix_and_every_wider_allowlist(self):
+        dispatcher = Dispatcher(local_config())
+        body = issue_body(BASE)
+        issue = {"number": 71, "body": body, "author": {"login": "yuezidd-eng"}}
+        with mock.patch("automation.dispatcher.fetch_and_verify"), mock.patch("automation.dispatcher.current_head", return_value=BASE):
+            dispatcher._verify_author_provenance(issue, parse_task(body), "B-author")
+            for changed in (".github/**", "scripts/**", "automation/**"):
+                forged = body.replace("automation/smoke-output/**", changed)
+                with self.assertRaisesRegex(DispatchError, "exact current smoke"):
+                    dispatcher._verify_author_provenance({**issue, "body": forged}, parse_task(forged), "B-author")
+            for forged in (body.replace("infra/autopilot-smoke-output", "infra/other"), body.replace(BASE, "2" * 40), body.replace("smoke-test-v2", "smoke-test-v2-forged")):
+                with self.assertRaisesRegex(DispatchError, "exact current smoke"):
+                    dispatcher._verify_author_provenance({**issue, "body": forged}, parse_task(forged), "B-author")
+            changed_hash = body.replace(fields_with_digest(BASE)["SMOKE_CONTRACT_SHA256"], "0" * 64)
+            with self.assertRaisesRegex(DispatchError, "exact current smoke"):
+                dispatcher._verify_author_provenance({**issue, "body": changed_hash}, parse_task(changed_hash), "B-author")
+            with self.assertRaisesRegex(Exception, "duplicate"):
+                parse_task(body + "\nALLOWED_PATHS = automation/smoke-output/**\n")
+
+
+class ImmutableRepairChainTests(unittest.TestCase):
+    def test_full_two_request_changes_cycles_then_human_checkpoint_without_duplicate_repair(self):
+        dispatcher = Dispatcher(local_config())
+        github = FakeIssues(); dispatcher.github = github
+        source = {"number": 700, "body": root_body(), "author": {"login": "ddd99-debug"}}
+        root = parse_task(source["body"])
+        first = pull("a" * 40)
+        dispatcher._create_audit_issue(root, first, source)
+        audit1 = parse_task(github.created[0][1])
+        self.assertTrue(dispatcher._create_repair_issue({"number": 801}, audit1, first, {"findings": [{"path": "research/MATH-700/RESULT.md", "line": 1, "requirement": "first"}]}))
+        repair1 = parse_task(github.created[1][1])
+        second = pull("b" * 40)
+        dispatcher._create_audit_issue(repair1, second, {"number": 802, "body": github.created[1][1], "author": {"login": "ddd99-debug"}})
+        audit2 = parse_task(github.created[2][1])
+        self.assertTrue(dispatcher._create_repair_issue({"number": 803}, audit2, second, {"findings": [{"path": "research/MATH-700/RESULT.md", "line": 2, "requirement": "second"}]}))
+        repair2 = parse_task(github.created[3][1])
+        third = pull("c" * 40)
+        dispatcher._create_audit_issue(repair2, third, {"number": 804, "body": github.created[3][1], "author": {"login": "ddd99-debug"}})
+        audit3 = parse_task(github.created[4][1])
+        self.assertFalse(dispatcher._create_repair_issue({"number": 805}, audit3, third, {"findings": [{"path": "research/MATH-700/RESULT.md", "line": 3, "requirement": "third"}]}))
+        self.assertEqual(len(github.created), 5)
+        self.assertEqual(repair1.raw["REPAIR_CYCLE"], "1")
+        self.assertEqual(repair2.raw["REPAIR_CYCLE"], "2")
+        self.assertEqual(repair1.raw["CHAIN_ID"], repair2.raw["CHAIN_ID"])
+        self.assertNotIn("REPAIR-REPAIR", repair2.task_id)
+        self.assertTrue(any("No third repair issue" in comment for comment in github.comments))
+
+
+class PostMergeAuditProofTests(unittest.TestCase):
+    def _fixture(self):
+        dispatcher = Dispatcher(local_config(planner=True)); github = FakeIssues(); dispatcher.github = github
+        raw = dict(parse_task(root_body()).raw)
+        raw["ROOT_GATE_MARKER"] = dispatcher._root_authorization_marker(61, raw["TASK_ID"])
+        root = parse_task(dispatcher._task_body(raw))
+        source = {"number": 700, "body": dispatcher._task_body(raw), "author": {"login": "ddd99-debug"}}
+        payload, digest = dispatcher._root_authorization_payload(61, source["body"], root)
+        github.issue_comments_by_number[61] = [{"user": {"login": "ddd99-debug"}, "body": dispatcher._root_authorization_comment(raw["ROOT_GATE_MARKER"], 61, root, payload, digest)}]
+        final = "d" * 40
+        pr = {**pull(final), "mergeCommit": {"oid": "e" * 40}, "body": "NEW_MATHEMATICS = CANDIDATE_ONLY\nCANONICAL_CONTROL_WRITE = FORBIDDEN\nAUTO_MERGE_MATH = FALSE"}
+        dispatcher._create_audit_issue(root, pr, source)
+        audit_body = github.created[0][1]
+        audit = parse_task(audit_body)
+        github.records = {61: {"number": 61, "state": "OPEN"}, 700: source, 900: {"number": 900, "body": audit_body, "author": {"login": "ddd99-debug"}}}
+        marker = _completion_marker("audit-review", 900, audit, final)
+        github.merged = [pr]
+        return dispatcher, github, final, marker
+
+    def test_exact_head_owner_approval_is_required_before_one_planner_trigger(self):
+        dispatcher, github, final, marker = self._fixture()
+        cases = (
+            [],
+            [{"user": {"login": "collaborator"}, "state": "APPROVED", "commit_id": final, "body": marker}],
+            [{"user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": "f" * 40, "body": marker}],
+            [{"user": {"login": "ddd99-debug"}, "state": "COMMENTED", "commit_id": final, "body": marker}],
+            [{"user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": final, "body": "approval without canonical marker"}],
+        )
+        for reviews in cases:
+            github.reviews = reviews
+            dispatcher._post_merge_planner_trigger()
+            self.assertEqual(len([title for title, _ in github.created if title.startswith("AUTOPILOT planner")]), 0)
+        github.reviews = [{"user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": final, "body": marker + "\napproved"}]
+        dispatcher._post_merge_planner_trigger(); dispatcher._post_merge_planner_trigger()
+        triggers = [(title, body) for title, body in github.created if title.startswith("AUTOPILOT planner")]
+        self.assertEqual(len(triggers), 1)
+        self.assertIn("MERGE_SHA = " + "e" * 40, triggers[0][1])
+
+
+class BootstrapAndProbeTests(unittest.TestCase):
+    def _repo_and_codex(self, root: Path) -> tuple[Path, Path]:
+        repo, binary = root / "repo", root / "codex"
+        repo.mkdir(); subprocess.run(["git", "init", "--initial-branch=main", str(repo)], check=True, stdout=subprocess.DEVNULL)
+        binary.write_text("""#!/usr/bin/env python3
+import sys
+a = sys.argv[1:]
+if a == ['--version']: print('Codex fake 5.6')
+elif a == ['--help']: print('exec --model --config model_reasoning_effort --sandbox workspace-write read-only --output-schema --output-last-message')
+elif a == ['exec', '--help'] or (a and a[-1] == '--help'): print('exec --model --config model_reasoning_effort --sandbox workspace-write read-only --output-schema --output-last-message')
+elif a and a[0] == 'exec':
+ from pathlib import Path
+ import json
+ Path(a[a.index('--output-last-message') + 1]).write_text(json.dumps({'verdict':'DRY_RUN_OK'}))
+else: raise SystemExit(2)
+""", encoding="utf-8")
+        binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+        return repo, binary
+
+    def test_one_command_device_a_and_b_bootstrap_write_only_role_profiles(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); repo, binary = self._repo_and_codex(root)
+            a_config = bootstrap(repo, "A", "ddd99-debug", str(binary), root / "a-config", root / "a-state")
+            b_config = bootstrap(repo, "B", "yuezidd-eng", str(binary), root / "b-config", root / "b-state")
+            self.assertEqual(set(Config.from_toml(a_config).profiles), {"math_audit"})
+            self.assertEqual(set(Config.from_toml(b_config).profiles), {"math_author", "math_planner", "infra", "mechanical"})
+            installers = (Path(__file__).resolve().parents[1] / "automation" / "install_device_a.sh").read_text(encoding="utf-8") + (Path(__file__).resolve().parents[1] / "automation" / "install_device_b.sh").read_text(encoding="utf-8")
+            self.assertIn("bootstrap.py", installers); self.assertIn("--probe", installers); self.assertNotIn("Set the four exact", installers)
+
+    def test_empty_queue_runs_zero_codex_and_profile_probe_cache_reuses_fingerprint(self):
+        dispatcher = Dispatcher(local_config())
+        dispatcher.config.clone_path.mkdir(parents=True); (dispatcher.config.clone_path / ".git").mkdir()
+        class EmptyGitHub:
+            def verify_identity(self, login): pass
+            def ensure_label(self, label): pass
+            def merged_pull_requests(self): return []
+            def list_issues(self, assignee, labels): return []
+        class NeverCodex:
+            def validate_profile(self, name): raise AssertionError("empty queue probed Codex")
+            def run(self, *args, **kwargs): raise AssertionError("empty queue invoked Codex")
+        dispatcher.github = EmptyGitHub(); dispatcher.codex = NeverCodex()
+        with mock.patch("automation.dispatcher.fetch_and_verify"):
+            self.assertEqual(dispatcher.run_once(), 0)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary); binary = root / "codex"; log = root / "log"
+            binary.write_text("""#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+if sys.argv[1:] == ['--version']: print('fake --model')
+elif sys.argv[1:] in (['--help'], ['exec', '--help']): print('exec --model --output-schema --output-last-message')
+elif sys.argv[1:] and sys.argv[1] == 'exec':
+ Path(os.environ['PROBE_LOG']).write_text((Path(os.environ['PROBE_LOG']).read_text() if Path(os.environ['PROBE_LOG']).exists() else '') + 'dry-run\\n')
+ Path(sys.argv[sys.argv.index('--output-last-message') + 1]).write_text(json.dumps({'verdict':'DRY_RUN_OK'}))
+else: raise SystemExit(2)
+""", encoding="utf-8")
+            binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+            profile = Profile("math_author", "Sol", ("exec", "Sol"), ("exec", "Sol"), "workspace-write", False, False)
+            prior = os.environ.copy(); os.environ["PROBE_LOG"] = str(log)
+            try:
+                runner = CodexRunner(str(binary), {"math_author": profile}, root / "events", profile_cache_path=root / "cache.json")
+                runner.validate_profile("math_author"); runner.validate_profile("math_author")
+            finally:
+                os.environ.clear(); os.environ.update(prior)
+            self.assertEqual(log.read_text(encoding="utf-8"), "dry-run\n")
+
+
+if __name__ == "__main__":
+    unittest.main()

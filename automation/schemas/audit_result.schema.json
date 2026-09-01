@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "summary", "findings", "rethlas_required"],
+  "properties": {
+    "verdict": {"type": "string", "enum": ["APPROVE", "REQUEST_CHANGES", "COMMENT"]},
+    "summary": {"type": "string", "maxLength": 12000},
+    "rethlas_required": {"type": "boolean"},
+    "findings": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["path", "line", "requirement"],
+        "properties": {
+          "path": {"type": "string", "maxLength": 500},
+          "line": {"type": "integer"},
+          "requirement": {"type": "string", "maxLength": 4000}
+        }
+      }
+    }
+  }
+}

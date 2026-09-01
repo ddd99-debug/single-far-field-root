@@ -1,0 +1,33 @@
+name: autopilot-policy
+
+on:
+  pull_request:
+    paths:
+      - 'automation/**'
+      - 'tests/test_autopilot_*.py'
+      - '.github/workflows/autopilot-policy.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'automation/**'
+      - 'tests/test_autopilot_*.py'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile dispatcher
+        run: python3 -m py_compile automation/*.py
+      - name: Test autopilot without external APIs or secrets
+        run: python3 -m unittest -v tests/test_autopilot_*.py
+      - name: Preserve existing PR policy checks
+        run: |
+          python3 -m py_compile scripts/validate_pr_policy.py
+          python3 -m unittest -v tests/test_validate_pr_policy.py

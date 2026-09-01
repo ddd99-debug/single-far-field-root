@@ -1,0 +1,85 @@
+# Copy to ~/.config/sff-autopilot/config.toml with mode 0600.  It contains no
+# token, API key, or Codex credential; both tools use their existing local
+# sign-in/credential manager state opaquely.
+[autopilot]
+role = "B" # "A" only on the root/audit/Rethlas device
+repository = "ddd99-debug/single-far-field-root"
+clone_path = "/absolute/path/to/single-far-field-root"
+github_login = "yuezidd-eng" # ddd99-debug on Device A
+gh_binary = "/absolute/path/to/gh"
+codex_binary = "/absolute/path/to/codex"
+python_binary = "/absolute/path/to/python3"
+worktree_root = "~/.local/state/sff-autopilot/worktrees"
+state_dir = "~/.local/state/sff-autopilot"
+event_dir = "~/.local/state/sff-autopilot/events"
+poll_seconds = 120
+max_jobs_per_cycle = 1
+max_repair_cycles = 2
+max_auto_chain = 3
+planner_enabled = true
+rethlas_enabled = false
+# Kept only for backward-compatible local configuration parsing. v1 never
+# executes a Rethlas command; any such task is a hard human checkpoint.
+rethlas_command = ["disabled"]
+
+[autopilot.required_checks]
+# Mathematical tasks are intentionally not gated on an unrelated test path.
+MATHEMATICAL = ["Validate research PR policy"]
+INFRASTRUCTURE = ["Validate research PR policy", "test"]
+
+[profiles]
+# Each identifier must appear in its own exact invocation array below. The
+# dispatcher runs that array, not a global substitute, and records only the
+# nonsecret identifier plus an argument-array hash.
+math_author = "Sol maximum/Ultra-equivalent"
+math_planner = "Sol maximum/Ultra-equivalent read-only"
+math_audit = "Sol maximum/Ultra-equivalent"
+infra = "Terra xhigh/extremely-high"
+mechanical = "Luna high"
+
+# Reference schema only. Do not edit these arrays manually: the one-command
+# installer writes just the role-relevant, detected profile invocations and a
+# private capability fingerprint cache.
+[profile_args]
+math_author = []
+math_planner = []
+math_audit = []
+infra = []
+mechanical = []
+
+[profile_probes]
+math_author = []
+math_planner = []
+math_audit = []
+infra = []
+mechanical = []
+
+# This is a required per-profile wrapper/configuration contract. The wrapper
+# must enforce these properties; the dispatcher rejects any profile that does
+# not declare workspace-only, no-network, no-merge execution.
+[profile_capabilities.math_author]
+workspace_mode = "workspace-write"
+network_enabled = false
+merge_enabled = false
+[profile_capabilities.math_planner]
+workspace_mode = "read-only"
+network_enabled = false
+merge_enabled = false
+[profile_capabilities.math_audit]
+workspace_mode = "read-only"
+network_enabled = false
+merge_enabled = false
+[profile_capabilities.infra]
+workspace_mode = "workspace-write"
+network_enabled = false
+merge_enabled = false
+[profile_capabilities.mechanical]
+workspace_mode = "workspace-write"
+network_enabled = false
+merge_enabled = false
+
+# Task issues may request a name below, never an arbitrary shell command.
+# Commands are arrays and execute without a shell.
+[validations]
+python_compile = ["python3", "-m", "py_compile", "automation/dispatcher.py"]
+autopilot_tests = ["python3", "-m", "unittest", "-v", "tests/test_autopilot_task_parser.py"]
