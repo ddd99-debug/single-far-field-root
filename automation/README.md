@@ -44,6 +44,14 @@ failures, quota, and service errors. A fingerprint cache prevents repeated
 model/profile probes during empty polling; it is revalidated only when the
 local CLI/help/configuration changes.
 
+Every structured invocation, including the disposable profile dry run, ends in
+one explicit `-` sentinel: `codex exec ... -`. The runner supplies the prompt
+only through standard input (`subprocess.run(input=prompt, text=True)`), so
+large issue bodies and multiline text never enter argv, an environment variable,
+or a persistent file. A profile array containing a positional prompt, `-`, or
+`--` is rejected before execution to prevent duplicate or ambiguous prompt
+sources.
+
 The installer and one-shot shell wrappers resolve the repository from their
 own paths, change into that repository, and invoke package modules with
 `python -m automation.<module>`. They therefore work from an unrelated caller

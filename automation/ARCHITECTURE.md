@@ -37,12 +37,18 @@ Audit worktrees are detached, made read-only, and rejected if the auditing
 runner changes them. The dispatcher fetches/prunes and rebinds `origin` before
 each base/head or full-delta decision, and checks the fetched pushed ref.
 
-Codex receives the issue body only as delimited untrusted data over stdin. The
-runner accepts one schema-validated JSON result and persists fixed event
-summaries plus that result; it deliberately does not save raw model output or
-hidden reasoning. It uses the existing ChatGPT/Codex sign-in opaquely. GitHub
-mutations use the separately existing `gh` authentication opaquely. No API key
-is requested, created, read, printed, exported, or committed.
+Codex receives the issue body only as delimited untrusted data over stdin. Each
+structured command ends with exactly one explicit `-` sentinel (`codex exec
+... -`) to force that transport on every supported CLI version; the runner
+passes the prompt through `subprocess.run(input=prompt, text=True)`. Large task
+bodies therefore remain out of argv, environment variables, and persistent
+files. Profile arrays may not provide a positional prompt, `-`, or `--`, which
+prevents duplicate or ambiguous prompt sources. The runner accepts one
+schema-validated JSON result and persists fixed event summaries plus that
+result; it deliberately does not save raw model output or hidden reasoning. It
+uses the existing ChatGPT/Codex sign-in opaquely. GitHub mutations use the
+separately existing `gh` authentication opaquely. No API key is requested,
+created, read, printed, exported, or committed.
 
 The one-command device bootstrap requires semantic Codex CLI version `0.144.0`
 or later before it creates any profile or runs a dry run. It maps project
