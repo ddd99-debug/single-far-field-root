@@ -11,6 +11,7 @@ import unittest
 from unittest import mock
 
 from automation.dispatcher import Config, Dispatcher
+from automation.labels import ALL_LABELS
 
 
 def git(path: Path, *arguments: str) -> str:
@@ -43,6 +44,7 @@ ALLOWED_PATHS = automation/smoke-output/**
 """.format(base=base)
             issue = {"number": 17, "title": "fake", "body": body, "labels": [{"name": "agent:B-author"}, {"name": "autopilot:queued"}], "assignees": [{"login": "yuezidd-eng"}], "author": {"login": "ddd99-debug"}, "state": "OPEN", "url": "https://example.invalid/issues/17"}
             (state / "issue.json").write_text(json.dumps(issue), encoding="utf-8")
+            (state / "labels.json").write_text(json.dumps(ALL_LABELS), encoding="utf-8")
             fake_gh = bin_dir / "gh"
             fake_gh.write_text(textwrap.dedent("""\
                 #!/usr/bin/env python3
@@ -63,7 +65,12 @@ ALLOWED_PATHS = automation/smoke-output/**
                 elif a[:2] == ['api', '--paginate']:
                     emit([[]])
                 elif a[:2] == ['label', 'list']:
-                    emit([])
+                    emit([{'name': name} for name in json.loads((state / 'labels.json').read_text())])
+                elif a[:2] == ['label', 'create']:
+                    labels = json.loads((state / 'labels.json').read_text())
+                    if a[2] not in labels:
+                        labels.append(a[2])
+                        (state / 'labels.json').write_text(json.dumps(labels))
                 elif a[:2] == ['issue', 'view']:
                     emit(json.loads((state / 'issue.json').read_text()))
                 elif a[:2] == ['issue', 'list']:

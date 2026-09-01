@@ -21,6 +21,7 @@ from typing import Any, Iterable, Mapping
 
 from automation.codex_runner import CodexError, CodexRunner, Profile
 from automation.github_cli import GitHubCLI, GitHubError
+from automation.labels import ALL_LABELS, provision_all_labels
 from automation.smoke_contract import verifies as verifies_smoke_contract
 from automation.state_machine import JobLedger, JobRecord, StateError, process_lock
 from automation.task_parser import Task, TaskParseError, ensure_changed_paths, parse_task
@@ -28,13 +29,6 @@ from automation.worktrees import WorktreeError, audit_worktree, author_worktree,
 
 
 OWNER_A = "ddd99-debug"
-ALL_LABELS = (
-    "agent:B-author", "agent:B-repair", "agent:B-planner", "agent:A-audit",
-    "agent:A-root-gate", "agent:A-rethlas", "autopilot:queued",
-    "autopilot:claimed", "autopilot:running", "autopilot:review",
-    "autopilot:repair", "autopilot:merge-ready", "autopilot:blocked",
-    "autopilot:completed", "human:merge-required", "canonical:forbidden",
-)
 ROLE_ACTIONS = {
     "B": ("agent:B-author", "agent:B-repair", "agent:B-planner"),
     "A": ("agent:A-audit", "agent:A-root-gate", "agent:A-rethlas"),
@@ -223,8 +217,7 @@ class Dispatcher:
             raise DispatchError("Device A must use the repository-owner GitHub login")
         # Bootstrap validates profiles once and stores a nonsecret fingerprint.
         # Empty queue polling must never cause a Codex/model invocation.
-        for label in ALL_LABELS:
-            self.github.ensure_label(label)
+        provision_all_labels(self.github)
 
     def _task_key(self, issue: Mapping[str, Any], task: Task, action: str, head: str = "") -> str:
         return self.ledger.key(self.config.repository, int(issue["number"]), task.task_id, action, head)
@@ -1061,16 +1054,20 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--once", action="store_true", help="run one bounded polling cycle")
-    parser.add_argument("--probe", action="store_true", help="inspect local Codex capability without running a task")
+    parser.add_argument("--probe", action="store_true", help="initialize GitHub labels and inspect local Codex capability without running a task")
     arguments = parser.parse_args(argv)
     if arguments.once == arguments.probe:
         parser.error("provide exactly one of --once or --probe")
     try:
         config = Config.from_toml(arguments.config)
         if arguments.probe:
-            runner = CodexRunner(config.codex_binary, config.profiles, config.event_dir, profile_cache_path=config.state_dir / "profile-capabilities.json")
+            # Staged installation must authenticate and bootstrap all labels
+            # before the profile dry runs.  This branch never polls, claims,
+            # creates a task, branch, commit, PR, review, or merge.
+            dispatcher = Dispatcher(config)
+            dispatcher.verify_environment()
             for name in config.active_profiles():
-                runner.validate_profile(name)
+                dispatcher.codex.validate_profile(name)
                 print("profile {}: local capability accepted".format(name))
             return 0
         return 0 if Dispatcher(config).run_once() >= 0 else 1

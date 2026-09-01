@@ -3,7 +3,9 @@
 Run this only after the autopilot implementation has merged and both devices
 have installed it. Do not run it from the implementation PR.
 
-1. On Device B, run the one-command verified installer first, then run:
+1. On Device B, run the one-command verified installer first. It verifies the
+   GitHub identity and repository and provisions or rereads the complete
+   canonical label vocabulary without enabling a timer. Then run:
 
    ```bash
    bash automation/run_once.sh --smoke-test-issue
@@ -30,5 +32,7 @@ have installed it. Do not run it from the implementation PR.
    inbox byte may change.
 
 The local job ledger and GitHub comment markers make rerunning these steps
-idempotent. If any identity, head, label, profile, or path check fails, stop at
-the reported checkpoint rather than bypassing it.
+idempotent. If the smoke helper finds that one of its required source-issue
+labels is absent, it stops at `LABEL_BOOTSTRAP_INCOMPLETE` rather than creating
+or widening labels. If any identity, head, label, profile, or path check fails,
+stop at the reported checkpoint rather than bypassing it.

@@ -204,7 +204,7 @@ else: raise SystemExit(2)
         dispatcher.config.clone_path.mkdir(parents=True); (dispatcher.config.clone_path / ".git").mkdir()
         class EmptyGitHub:
             def verify_identity(self, login): pass
-            def ensure_label(self, label): pass
+            def ensure_labels(self, labels): pass
             def merged_pull_requests(self): return []
             def list_issues(self, assignee, labels): return []
         class NeverCodex:
