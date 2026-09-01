@@ -74,7 +74,12 @@ _MODEL_OR_VERSION_FAILURE = re.compile(
     r"\b(?:unavailable|not\s+available|not\s+supported|unsupported|not\s+enabled|not\s+entitled|"
     r"denied|forbidden)\b.{0,160}\b(?:model|entitlement|subscription|plan|gpt-[0-9]|codex\s+cli)\b)"
 )
+_PROMPT_TRANSPORT_FAILURE = re.compile(
+    r"(?i)\b(?:no\s+prompt\s+provided\s+via\s+stdin|"
+    r"(?:empty|missing)\s+(?:prompt|stdin)|prompt\s+transport)\b"
+)
 _SIGN_IN_FAILURE_MARKER = "real configured Codex profile dry run detected a sign-in failure"
+_PROFILE_OPTIONS_WITH_VALUES = frozenset({"--model", "--config", "-c", "--sandbox"})
 
 
 def _semantic_version(version_text: str) -> tuple[tuple[int, int, int], bool, str] | None:
@@ -179,11 +184,58 @@ def requires_codex_upgrade(error: BaseException) -> bool:
 
 def _dry_run_failure_classification(details: str) -> str:
     """Classify only bounded, redacted CLI text for bootstrap remediation."""
+    if _PROMPT_TRANSPORT_FAILURE.search(details):
+        return "prompt-transport"
     if _SIGN_IN_FAILURE.search(details):
         return "sign-in"
     if _MODEL_OR_VERSION_FAILURE.search(details):
         return "model-or-version"
     return "other"
+
+
+def _require_prompt_safe_profile_arguments(arguments: tuple[str, ...], profile_name: str,
+                                           source: str) -> None:
+    """Reject configured positional prompt sources before invoking ``codex exec``.
+
+    Profiles contain the ``exec`` subcommand followed by options and their
+    values.  The only positional prompt source is supplied later by this
+    runner as one terminal ``-`` sentinel, with the actual prompt passed to
+    ``subprocess.run(input=...)``.  A configured bare argument could instead
+    be interpreted as a prompt; a configured ``-`` would create a second stdin
+    source.  Neither is safe or portable across supported Codex CLI versions.
+    """
+    if not arguments or arguments[0] != "exec":
+        raise CodexError("CHECKPOINT: profile {} {} must begin with codex exec".format(profile_name, source))
+    index = 1
+    while index < len(arguments):
+        argument = arguments[index]
+        if argument in {"-", "--"}:
+            raise CodexError(
+                "CHECKPOINT: profile {} {} contains a configured stdin sentinel or positional terminator".format(
+                    profile_name, source
+                )
+            )
+        if not argument.startswith("-"):
+            raise CodexError(
+                "CHECKPOINT: profile {} {} contains a positional prompt or unbound option value".format(
+                    profile_name, source
+                )
+            )
+        if argument in _PROFILE_OPTIONS_WITH_VALUES:
+            if index + 1 >= len(arguments):
+                raise CodexError(
+                    "CHECKPOINT: profile {} {} has an option without its required value".format(profile_name, source)
+                )
+            value = arguments[index + 1]
+            if value in {"-", "--"}:
+                raise CodexError(
+                    "CHECKPOINT: profile {} {} contains a configured stdin sentinel or positional terminator".format(
+                        profile_name, source
+                    )
+                )
+            index += 2
+        else:
+            index += 1
 
 
 class CodexRunner:
@@ -286,6 +338,16 @@ class CodexRunner:
         advertises it.  This keeps bootstrap and normal work from guessing CLI
         options or parsing progress output as an answer.
         """
+        if not isinstance(prompt, str) or not prompt:
+            raise CodexError("CHECKPOINT: prompt transport requires a non-empty prompt")
+        _require_prompt_safe_profile_arguments(profile.arguments, profile.name, "arguments")
+
+        def invocation(*structured_options: str) -> tuple[str, ...]:
+            arguments = (*profile.arguments, *structured_options, "-")
+            if arguments[-1] != "-" or arguments.count("-") != 1:
+                raise CodexError("CHECKPOINT: structured Codex invocation must have exactly one terminal stdin sentinel")
+            return arguments
+
         if capability.structured_mode == "schema-last-message":
             with tempfile.TemporaryDirectory(prefix="sff-codex-json-") as temporary:
                 root = Path(temporary)
@@ -293,7 +355,7 @@ class CodexRunner:
                 result_path = root / "result.json"
                 schema_path.write_text(json.dumps(schema, sort_keys=True), encoding="utf-8")
                 result = self._run(
-                    (*profile.arguments, "--output-schema", str(schema_path), "--output-last-message", str(result_path)),
+                    invocation("--output-schema", str(schema_path), "--output-last-message", str(result_path)),
                     stdin=prompt, timeout=timeout, cwd=cwd,
                 )
                 try:
@@ -302,7 +364,7 @@ class CodexRunner:
                     raise CodexError("Codex did not write its advertised structured result") from error
                 return result, text
         if capability.structured_mode == "json-stdout":
-            result = self._run((*profile.arguments, "--json"), stdin=prompt, timeout=timeout, cwd=cwd)
+            result = self._run(invocation("--json"), stdin=prompt, timeout=timeout, cwd=cwd)
             return result, result.stdout
         raise CodexError("CHECKPOINT: installed Codex CLI has no advertised structured-output mechanism")
 
@@ -328,6 +390,8 @@ class CodexRunner:
             if result.returncode:
                 details = redact(result.stderr + "\n" + result.stdout)
                 classification = _dry_run_failure_classification(details)
+                if classification == "prompt-transport":
+                    raise CodexError("CHECKPOINT: PROMPT_TRANSPORT_REJECTED")
                 if classification == "sign-in":
                     raise CodexError("CHECKPOINT: " + _SIGN_IN_FAILURE_MARKER)
                 if classification == "model-or-version":
@@ -364,6 +428,10 @@ class CodexRunner:
                 profile.arguments.index("--sandbox") + 1 >= len(profile.arguments) or
                 profile.arguments[profile.arguments.index("--sandbox") + 1] != profile.workspace_mode):
             raise CodexError("CHECKPOINT: profile argument array does not select its declared sandbox mode")
+        _require_prompt_safe_profile_arguments(profile.arguments, profile.name, "arguments")
+        _require_prompt_safe_profile_arguments(profile.probe_arguments, profile.name, "probe_arguments")
+        if profile.probe_arguments != profile.arguments:
+            raise CodexError("CHECKPOINT: profile dry-run arguments must exactly equal the configured invocation")
         fingerprint = self._fingerprint(capability, profile)
         cached = self._load_profile_cache()
         if cached.get(profile_name, {}).get("fingerprint") != fingerprint:
@@ -384,7 +452,7 @@ class CodexRunner:
         (self.event_dir / name).write_text(json.dumps(value, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 
     def run(self, prompt: str, schema: Mapping[str, Any], profile_name: str, event_key: str, cwd: Path | None = None) -> dict[str, Any]:
-        if not isinstance(prompt, str) or len(prompt) > 500_000:
+        if not isinstance(prompt, str) or not prompt or len(prompt) > 500_000:
             raise CodexError("prompt is invalid")
         self.validate_profile(profile_name, cwd)
         profile = self.profiles[profile_name]
@@ -401,7 +469,11 @@ class CodexRunner:
             "stderr_summary": redact(result.stderr.strip())[:500],
         }
         if result.returncode:
+            classification = _dry_run_failure_classification(redact(result.stderr + "\n" + result.stdout))
+            event["failure_classification"] = classification
             self._event(event_key + ".json", event)
+            if classification == "prompt-transport":
+                raise CodexError("PROMPT_TRANSPORT_REJECTED: Codex rejected the stdin prompt transport")
             raise CodexError("Codex returned a non-zero exit status")
         try:
             value = json.loads(structured_text)
