@@ -121,6 +121,23 @@ class FakeRestGh:
                         {"name": "Validate research PR policy", "status": "completed", "conclusion": "success"},
                         {"name": "test", "status": "completed", "conclusion": "success"},
                     ]})
+                elif "/pulls/" in endpoint and "/reviews" in endpoint:
+                    if ("--method" not in arguments or
+                            arguments[arguments.index("--method") + 1] != "POST" or
+                            "--input" not in arguments or arguments[arguments.index("--input") + 1] != "-"):
+                        save(); raise SystemExit(87)
+                    try:
+                        payload = json.loads(stdin)
+                    except json.JSONDecodeError:
+                        save(); raise SystemExit(88)
+                    state["payloads"].append({"endpoint": endpoint, "payload": payload})
+                    states = {"APPROVE": "APPROVED", "REQUEST_CHANGES": "CHANGES_REQUESTED", "COMMENT": "COMMENTED"}
+                    if (not isinstance(payload, dict) or payload.get("event") not in states or
+                            not isinstance(payload.get("commit_id"), str) or
+                            not isinstance(payload.get("body"), str)):
+                        save(); raise SystemExit(89)
+                    state["reviews"].append({"body": payload["body"], "commit_id": payload["commit_id"], "state": states[payload["event"]]})
+                    emit({"commit_id": payload["commit_id"], "state": states[payload["event"]]})
                 elif "/comments" in endpoint:
                     emit([])
                 else:
@@ -270,7 +287,7 @@ TASK_KIND = INFRASTRUCTURE
 EXPECTED_PR_AUTHOR = yuezidd-eng
 """.format(base=base)
             root_task = parse_task(source_body)
-            audit_body = """TASK_ID = INFRA-570
+            audit_body_template = """TASK_ID = INFRA-570
 DEVICE = A
 ACCOUNT = ddd99-debug
 BASE_BRANCH = main
@@ -283,13 +300,12 @@ PR_NUMBER = 570
 PR_HEAD = {head}
 ROOT_AUTHOR_TASK_ID = INFRA-570
 ROOT_AUTHOR_ISSUE = 57
-ROOT_AUTHOR_CONTRACT_B64 = eA
+ROOT_AUTHOR_CONTRACT_B64 = {encoded}
 ROOT_AUTHOR_CONTRACT_SHA256 = {digest}
 CHAIN_ID = ddd99-debug/single-far-field-root|570|INFRA-570
 REPAIR_CYCLE = 0
 EXPECTED_PR_AUTHOR = yuezidd-eng
-""".format(base=base, head=head, digest="c" * 64)
-            audit_task = parse_task(audit_body)
+"""
             fake.update(
                 source_issue={"number": 57, "body": source_body, "author": {"login": "ddd99-debug"}},
                 pr={
@@ -311,7 +327,7 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
                  "INFRASTRUCTURE": ("Validate research PR policy", "test")},
             )
             audit_issue = {
-                "number": 571, "body": audit_body,
+                "number": 571, "body": "",
                 "labels": [{"name": "agent:A-audit"}, {"name": "autopilot:queued"}],
                 "assignees": [{"login": "ddd99-debug"}],
             }
@@ -319,9 +335,11 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
             environment.start()
             try:
                 dispatcher = Dispatcher(config)
-                with mock.patch.object(dispatcher, "_read_root_contract", return_value=(root_task, {"source_issue": 57})), \
-                     mock.patch.object(dispatcher, "_verify_root_chain"), \
-                     mock.patch.object(dispatcher, "_canonical_contract", return_value=("eA", "c" * 64)), \
+                encoded, digest = dispatcher._canonical_contract({"number": 57, "body": source_body, "author": {"login": "ddd99-debug"}}, root_task)
+                audit_body = audit_body_template.format(base=base, head=head, encoded=encoded, digest=digest)
+                audit_task = parse_task(audit_body)
+                audit_issue["body"] = audit_body
+                with \
                      mock.patch("automation.dispatcher.fetch_and_verify"), \
                      mock.patch("automation.dispatcher.verify_base"), \
                      mock.patch("automation.dispatcher.audit_worktree", return_value=root), \
@@ -340,9 +358,13 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
             })
             self.assertGreaterEqual(len(state["pr_read_heads"]), 2)
             self.assertTrue(all(value == head for value in state["pr_read_heads"]))
-            review = next(call for call in state["invocations"] if call[:2] == ["pr", "review"])
-            self.assertIn("--approve", review)
-            self.assertIn(head, review[review.index("--body") + 1])
+            review_endpoint = "repos/ddd99-debug/single-far-field-root/pulls/570/reviews"
+            review = next(call for call in state["invocations"] if call[:2] == ["api", review_endpoint] and "--method" in call)
+            self.assertEqual(review[review.index("--input") + 1], "-")
+            review_payload = next(item["payload"] for item in state["payloads"] if item["endpoint"] == review_endpoint)
+            self.assertEqual(review_payload["event"], "APPROVE")
+            self.assertEqual(review_payload["commit_id"], head)
+            self.assertIn(head, review_payload["body"])
             self.assertTrue(any(
                 call[:2] == ["api", "repos/ddd99-debug/single-far-field-root/issues/570/labels"] and "--method" in call
                 for call in state["invocations"]

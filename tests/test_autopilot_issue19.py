@@ -67,7 +67,7 @@ NEW_MATHEMATICS = CANDIDATE_ONLY
 
 
 def pull(head: str) -> dict[str, object]:
-    return {"number": 99, "headRefOid": head, "headRefName": "author/math-700", "baseRefName": "main", "author": {"login": "yuezidd-eng"}, "headRepository": {"nameWithOwner": REPOSITORY}}
+    return {"number": 99, "state": "OPEN", "isDraft": False, "headRefOid": head, "headRefName": "author/math-700", "baseRefName": "main", "author": {"login": "yuezidd-eng"}, "headRepository": {"nameWithOwner": REPOSITORY}}
 
 
 class FakeIssues:
@@ -126,6 +126,7 @@ class ImmutableRepairChainTests(unittest.TestCase):
         dispatcher = Dispatcher(local_config())
         github = FakeIssues(); dispatcher.github = github
         source = {"number": 700, "body": root_body(), "author": {"login": "ddd99-debug"}}
+        github.records[700] = source
         root = parse_task(source["body"])
         first = pull("a" * 40)
         dispatcher._create_audit_issue(root, first, source)
@@ -156,6 +157,7 @@ class PostMergeAuditProofTests(unittest.TestCase):
         raw["ROOT_GATE_MARKER"] = dispatcher._root_authorization_marker(61, raw["TASK_ID"])
         root = parse_task(dispatcher._task_body(raw))
         source = {"number": 700, "body": dispatcher._task_body(raw), "author": {"login": "ddd99-debug"}}
+        github.records[700] = source
         payload, digest = dispatcher._root_authorization_payload(61, source["body"], root)
         github.issue_comments_by_number[61] = [{"user": {"login": "ddd99-debug"}, "body": dispatcher._root_authorization_comment(raw["ROOT_GATE_MARKER"], 61, root, payload, digest)}]
         final = "d" * 40
@@ -163,7 +165,7 @@ class PostMergeAuditProofTests(unittest.TestCase):
         dispatcher._create_audit_issue(root, pr, source)
         audit_body = github.created[0][1]
         audit = parse_task(audit_body)
-        github.records = {61: {"number": 61, "state": "OPEN"}, 700: source, 900: {"number": 900, "body": audit_body, "author": {"login": "ddd99-debug"}}}
+        github.records.update({61: {"number": 61, "state": "OPEN"}, 900: {"number": 900, "body": audit_body, "author": {"login": "ddd99-debug"}}})
         marker = _completion_marker("audit-review", 900, audit, final)
         github.merged = [pr]
         return dispatcher, github, final, marker

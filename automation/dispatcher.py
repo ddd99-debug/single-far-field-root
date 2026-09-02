@@ -22,13 +22,15 @@ from typing import Any, Iterable, Mapping
 from automation.codex_runner import CodexError, CodexRunner, Profile, redact
 from automation.github_cli import GitHubCLI, GitHubError
 from automation.labels import ALL_LABELS, provision_all_labels
-from automation.smoke_contract import verifies as verifies_smoke_contract
+from automation.smoke_contract import SMOKE_EXPECTED_AUTHOR, verifies as verifies_smoke_contract
 from automation.state_machine import JobLedger, JobRecord, StateError, process_lock
 from automation.task_parser import Task, TaskParseError, ensure_changed_paths, parse_task
 from automation.worktrees import WorktreeError, audit_worktree, author_worktree, changed_between, changed_paths, commit_all, current_head, ensure_fresh_research_root, ensure_safe_delta, fetch_and_verify, push, stage_and_validate, verify_base, verify_remote_branch
 
 
 OWNER_A = "ddd99-debug"
+CONTRACT_SOURCE_OWNER = "OWNER_AUTHORED"
+CONTRACT_SOURCE_EXACT_SMOKE_V3 = "EXACT_CURRENT_SMOKE_V3"
 ROLE_ACTIONS = {
     "B": ("agent:B-author", "agent:B-repair", "agent:B-planner"),
     "A": ("agent:A-audit", "agent:A-root-gate", "agent:A-rethlas"),
@@ -336,18 +338,89 @@ class Dispatcher:
                 isinstance(owner, Mapping) and isinstance(owner.get("login"), str) and
                 owner.get("login") == expected_owner)
 
+    def _require_exact_root_pr(self, pr: Mapping[str, Any], root: Task, head: str,
+                               context: str) -> None:
+        """Require the immutable root task's exact open, ready PR identity."""
+        if (not git_sha(head) or not isinstance(pr, Mapping) or pr.get("state") != "OPEN" or
+                pr.get("isDraft") is not False or pr.get("headRefOid") != head or
+                pr.get("headRefName") != root.target_branch or pr.get("baseRefName") != "main" or
+                self._pr_author(pr) != root.expected_pr_author or not self._same_repository(pr)):
+            raise DispatchError("{} rejects stale, draft, foreign, wrong-branch, wrong-author, or non-main PR head".format(context))
+
     @staticmethod
-    def _canonical_contract(issue: Mapping[str, Any], task: Task) -> tuple[str, str]:
-        """Serialize the exact original author task for audit/repair replay."""
-        payload = {
+    def _contract_payload(issue: Mapping[str, Any], task: Task) -> dict[str, Any]:
+        """Return the one stable root-contract payload shape.
+
+        Keeping this shape unchanged preserves the byte semantics of existing
+        owner-authored contracts.  Non-owner authority is never encoded as a
+        caller-controlled flag; it is derived from the live source below.
+        """
+        return {
             "source_issue": int(issue["number"]), "source_author": Dispatcher._author_login(issue),
             "task_body": str(issue.get("body", "")), "metadata": dict(task.raw),
         }
+
+    @staticmethod
+    def _encode_contract_payload(payload: Mapping[str, Any]) -> tuple[str, str]:
         raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
         return base64.urlsafe_b64encode(raw).decode("ascii"), hashlib.sha256(raw).hexdigest()
 
-    @staticmethod
-    def _decode_contract(encoded: str, expected: str) -> tuple[Task, dict[str, Any]]:
+    def _verify_contract_source_authority(self, source_issue: Mapping[str, Any], source: Task,
+                                          payload: Mapping[str, Any] | None = None) -> str:
+        """Classify one root-contract source, failing closed on every other case.
+
+        The only non-owner class is the complete, current, hash-bound v3 smoke
+        issue.  A marker, task ID, branch, assignee, PR author, or digest by
+        itself is deliberately not an authority grant.
+        """
+        if not isinstance(source_issue, Mapping):
+            raise DispatchError("root contract source issue was malformed")
+        number = source_issue.get("number")
+        body = source_issue.get("body")
+        if not isinstance(number, int) or isinstance(number, bool) or number < 1:
+            raise DispatchError("root contract source issue must have a positive integer number")
+        if not isinstance(body, str):
+            raise DispatchError("root contract source issue body was malformed")
+        try:
+            parsed = parse_task(body)
+        except TaskParseError as error:
+            raise DispatchError("root contract source issue task was malformed") from error
+        if dict(parsed.raw) != dict(source.raw):
+            raise DispatchError("root contract source issue no longer matches parsed task metadata")
+
+        expected_payload = self._contract_payload(source_issue, parsed)
+        if payload is not None:
+            if not isinstance(payload, Mapping) or dict(payload) != expected_payload:
+                raise DispatchError("root contract payload no longer matches its live source issue")
+
+        author = self._author_login(source_issue)
+        if author == OWNER_A:
+            return CONTRACT_SOURCE_OWNER
+        if author != SMOKE_EXPECTED_AUTHOR:
+            raise DispatchError("root contract source is neither owner-authored nor the exact smoke authority")
+
+        # The smoke verifier compares every frozen v3 field (including the
+        # marker and digest) to the fetched origin/main SHA.  Keep the explicit
+        # base comparison as a second, easy-to-audit stale-main gate.
+        fetch_and_verify(self.config.clone_path, self.config.repository)
+        fetched_main = current_head(self.config.clone_path, "origin/main")
+        if fetched_main != parsed.base_commit:
+            raise DispatchError("exact current smoke source is stale after origin/main advanced")
+        if not verifies_smoke_contract(body, parsed.raw, fetched_main):
+            raise DispatchError("non-owner root contract source is not the exact current smoke contract (v3)")
+        if (parsed.task_kind != "INFRASTRUCTURE" or parsed.device != "B" or
+                parsed.account != SMOKE_EXPECTED_AUTHOR or
+                parsed.expected_pr_author != SMOKE_EXPECTED_AUTHOR):
+            raise DispatchError("exact smoke source did not retain frozen Device-B authority fields")
+        return CONTRACT_SOURCE_EXACT_SMOKE_V3
+
+    def _canonical_contract(self, issue: Mapping[str, Any], task: Task) -> tuple[str, str]:
+        """Serialize a verified original author task for audit/repair replay."""
+        self._verify_contract_source_authority(issue, task)
+        return self._encode_contract_payload(self._contract_payload(issue, task))
+
+    def _decode_contract(self, encoded: str, expected: str,
+                         source_issue: Mapping[str, Any] | None = None) -> tuple[Task, dict[str, Any]]:
         if not encoded or not re_full_sha(expected):
             raise DispatchError("task lacks a hash-bound root author contract")
         try:
@@ -357,18 +430,21 @@ class Dispatcher:
             raise DispatchError("author contract is malformed") from error
         if hashlib.sha256(raw).hexdigest() != expected or not isinstance(payload, dict):
             raise DispatchError("author contract hash did not verify")
-        source = parse_task(str(payload.get("task_body", "")))
+        if not isinstance(payload.get("source_issue"), int) or isinstance(payload.get("source_issue"), bool) or payload["source_issue"] < 1:
+            raise DispatchError("author contract source issue must be a positive integer")
+        if not isinstance(payload.get("task_body"), str) or not isinstance(payload.get("metadata"), dict):
+            raise DispatchError("author contract payload was malformed")
+        source = parse_task(payload["task_body"])
         if payload.get("metadata") != dict(source.raw):
             raise DispatchError("author contract metadata/body mismatch")
-        if not isinstance(payload.get("source_issue"), int) or payload.get("source_author") != OWNER_A:
-            raise DispatchError("author contract did not originate from the repository owner")
+        live_source = source_issue if source_issue is not None else self.github.issue(int(payload["source_issue"]))
+        self._verify_contract_source_authority(live_source, source, payload)
         return source, payload
 
-    @staticmethod
-    def _read_root_contract(task: Task) -> tuple[Task, dict[str, Any]]:
+    def _read_root_contract(self, task: Task) -> tuple[Task, dict[str, Any]]:
         encoded = task.raw.get("ROOT_AUTHOR_CONTRACT_B64", "")
         expected = task.raw.get("ROOT_AUTHOR_CONTRACT_SHA256", "")
-        source, payload = Dispatcher._decode_contract(encoded, expected)
+        source, payload = self._decode_contract(encoded, expected)
         if (task.raw.get("ROOT_AUTHOR_TASK_ID") != source.task_id or
                 task.raw.get("ROOT_AUTHOR_ISSUE") != str(payload["source_issue"])):
             raise DispatchError("root author identity does not match its immutable contract")
@@ -510,9 +586,20 @@ class Dispatcher:
             digest = task.raw["ROOT_AUTHOR_CONTRACT_SHA256"]
             cycle = self._repair_cycle(task)
             return root, payload, encoded, digest, int(payload["source_issue"]), cycle
-        encoded, digest = self._canonical_contract(issue, task)
-        root, payload = self._decode_contract(encoded, digest)
-        return root, payload, encoded, digest, int(issue["number"]), 0
+        # A Device-B smoke source is mutable GitHub data.  Re-read it at the
+        # last possible point before serializing the immutable root contract.
+        # The source visible at claim time must still be byte-identical.
+        source_issue = self.github.issue(int(issue["number"]))
+        if (source_issue.get("number") != issue.get("number") or
+                source_issue.get("body") != issue.get("body") or
+                self._author_login(source_issue) != self._author_login(issue)):
+            raise DispatchError("author source issue changed before immutable audit handoff")
+        source_task = parse_task(str(source_issue.get("body", "")))
+        if dict(source_task.raw) != dict(task.raw):
+            raise DispatchError("author source metadata changed before immutable audit handoff")
+        encoded, digest = self._canonical_contract(source_issue, source_task)
+        root, payload = self._decode_contract(encoded, digest, source_issue)
+        return root, payload, encoded, digest, int(source_issue["number"]), 0
 
     def _chain_id(self, pr_number: int, root: Task) -> str:
         return "{}|{}|{}".format(self.config.repository, pr_number, root.task_id)
@@ -549,14 +636,14 @@ class Dispatcher:
 
     def _verify_author_provenance(self, issue: Mapping[str, Any], task: Task, action: str) -> None:
         author = self._author_login(issue)
-        if action in {"B-author", "B-repair"} and author != OWNER_A:
-            if action != "B-author":
-                raise DispatchError("author/repair issue was not created by the repository owner")
-            # This is the only non-owner exception.  It is a complete, current
-            # hash-bound smoke contract, not a marker-prefix capability.
-            fetch_and_verify(self.config.clone_path, self.config.repository)
-            if not verifies_smoke_contract(str(issue.get("body", "")), task.raw, current_head(self.config.clone_path, "origin/main")):
-                raise DispatchError("non-owner author issue is not the exact current smoke contract")
+        if action == "B-author":
+            # This is the only non-owner entry point.  The classifier admits
+            # the complete current v3 smoke contract, never a partial signal.
+            self._verify_contract_source_authority(issue, task)
+        elif author != OWNER_A:
+            # Repairs, planners, audits, root gates, canonical operations, and
+            # Rethlas retain strict repository-owner issue authority.
+            raise DispatchError("non-author task issue was not created by the repository owner")
         if task.task_kind == "MATHEMATICAL" and action == "B-author":
             if author != OWNER_A or task.root_gate_issue is None or task.root_gate_marker is None:
                 raise DispatchError("mathematical author task lacks owner root-gate authorization")
@@ -567,11 +654,15 @@ class Dispatcher:
         if action == "B-repair":
             root, payload = self._read_root_contract(task)
             self._verify_root_chain(task, root, payload, require_repair=True)
-            self._verify_root_owner_authorization(self.github.issue(int(payload["source_issue"])), root)
+            source_issue = self.github.issue(int(payload["source_issue"]))
+            self._verify_contract_source_authority(source_issue, root, payload)
+            self._verify_root_owner_authorization(source_issue, root)
         if action == "A-audit":
             root, payload = self._read_root_contract(task)
             self._verify_root_chain(task, root, payload, require_repair=False)
-            self._verify_root_owner_authorization(self.github.issue(int(payload["source_issue"])), root)
+            source_issue = self.github.issue(int(payload["source_issue"]))
+            self._verify_contract_source_authority(source_issue, root, payload)
+            self._verify_root_owner_authorization(source_issue, root)
             expected = "<!-- sff-autopilot:audit-task:{}:{}:{} -->".format(payload["source_issue"], root.task_id, task.pr_head)
             if expected not in str(issue.get("body", "")):
                 raise DispatchError("audit issue lacks its canonical author-task marker")
@@ -711,9 +802,7 @@ class Dispatcher:
 
     def _create_audit_issue(self, task: Task, pr: Mapping[str, Any], issue: Mapping[str, Any]) -> None:
         root, payload, contract_b64, contract_sha, root_issue, cycle = self._root_handoff(task, issue)
-        if (pr.get("headRefName") != root.target_branch or self._pr_author(pr) != root.expected_pr_author or
-                not self._same_repository(pr)):
-            raise DispatchError("audit handoff PR no longer matches immutable root author contract")
+        self._require_exact_root_pr(pr, root, str(pr.get("headRefOid", "")), "audit handoff")
         marker = "<!-- sff-autopilot:audit-task:{}:{}:{} -->".format(root_issue, root.task_id, pr["headRefOid"])
         if self.github.issue_with_marker(marker):
             return
@@ -835,17 +924,14 @@ Audit the fixed PR head independently. Do not write repository files or merge.
         original, contract = self._read_root_contract(task)
         self._verify_root_chain(task, original, contract, require_repair=False)
         source_issue = self.github.issue(int(contract["source_issue"]))
-        if self._author_login(source_issue) != OWNER_A:
-            raise DispatchError("audit author contract source issue is no longer owner-authored")
         source_task = parse_task(str(source_issue.get("body", "")))
-        if source_task.raw != original.raw or self._canonical_contract(source_issue, source_task) != (task.raw.get("ROOT_AUTHOR_CONTRACT_B64"), task.raw.get("ROOT_AUTHOR_CONTRACT_SHA256")):
+        self._verify_contract_source_authority(source_issue, source_task, contract)
+        if source_task.raw != original.raw:
             raise DispatchError("audit author contract no longer matches its source issue")
         fetch_and_verify(self.config.clone_path, self.config.repository)
         verify_base(self.config.clone_path, original.base_commit)
         pr = self.github.pull(task.pr_number or 0)
-        if (pr.get("state") != "OPEN" or pr.get("headRefOid") != task.pr_head or pr.get("baseRefName") != "main" or
-                self._pr_author(pr) != original.expected_pr_author or not self._same_repository(pr)):
-            raise DispatchError("audit rejects stale, foreign, wrong-author, or non-main PR head")
+        self._require_exact_root_pr(pr, original, task.pr_head or "", "audit")
         required_checks = self.config.checks_for(original)
         self.github.require_named_checks(task.pr_head or "", required_checks)
         worktree = audit_worktree(self.config.clone_path, self.config.worktree_root, key, task.pr_head or "")
@@ -861,17 +947,19 @@ Audit the fixed PR head independently. Do not write repository files or merge.
         if result["verdict"] == "REQUEST_CHANGES" and not result["findings"]:
             raise DispatchError("REQUEST_CHANGES requires at least one precise finding")
         fresh = self.github.pull(task.pr_number or 0)
-        if fresh.get("headRefOid") != task.pr_head or self._pr_author(fresh) != original.expected_pr_author or not self._same_repository(fresh):
-            raise DispatchError("PR changed while audited")
+        self._require_exact_root_pr(fresh, original, task.pr_head or "", "post-audit")
         self.github.require_named_checks(task.pr_head or "", required_checks)
         body = result["summary"]
         if result["findings"]:
             body += "\n\nFindings:\n" + "\n".join("- {}:{} — {}".format(item["path"], item["line"], item["requirement"]) for item in result["findings"])
         review_marker = _completion_marker("audit-review", int(issue["number"]), task, task.pr_head or "")
         if not self.github.pull_review_with_marker(task.pr_number or 0, review_marker):
-            self.github.review_pull(task.pr_number or 0, result["verdict"], review_marker + "\n" + body)
+            self.github.review_pull(task.pr_number or 0, result["verdict"], review_marker + "\n" + body, task.pr_head or "")
+        reviewed = self.github.pull(task.pr_number or 0)
+        self._require_exact_root_pr(reviewed, original, task.pr_head or "", "post-review")
+        self.github.require_named_checks(task.pr_head or "", required_checks)
         if result["verdict"] == "REQUEST_CHANGES":
-            if self._create_repair_issue(issue, task, fresh, result):
+            if self._create_repair_issue(issue, task, reviewed, result):
                 target_state, labels = "repair", ("autopilot:repair",)
             else:
                 target_state, labels = "blocked", ("autopilot:blocked",)
@@ -892,6 +980,8 @@ Audit the fixed PR head independently. Do not write repository files or merge.
             return True
         original, payload = self._read_root_contract(audit_task)
         self._verify_root_chain(audit_task, original, payload, require_repair=False)
+        source_issue = self.github.issue(int(payload["source_issue"]))
+        self._verify_contract_source_authority(source_issue, original, payload)
         chain_id = self._chain_id(int(pr["number"]), original)
         chain_key = self.ledger.key(self.config.repository, int(pr["number"]), original.task_id, "repair-chain")
         try:

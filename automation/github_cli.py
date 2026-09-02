@@ -311,11 +311,22 @@ class GitHubCLI:
                 raise GitHubError("named GitHub checks are missing or pending at exact head: " + ", ".join(missing + pending))
             time.sleep(10)
 
-    def review_pull(self, number: int, event: str, body: str) -> None:
+    def review_pull(self, number: int, event: str, body: str, commit_id: str) -> None:
+        """Submit a formal review bound to one exact immutable PR head."""
+        number = _positive_number(number, "pull request number")
         if event not in {"APPROVE", "REQUEST_CHANGES", "COMMENT"}:
             raise GitHubError("unsupported review event")
-        flag = {"APPROVE": "--approve", "REQUEST_CHANGES": "--request-changes", "COMMENT": "--comment"}[event]
-        self.run("pr", "review", str(number), "--repo", self.repository, flag, "--body", _safe_text(body, "review body"))
+        if not isinstance(commit_id, str) or len(commit_id) != 40 or any(character not in "0123456789abcdef" for character in commit_id):
+            raise GitHubError("review requires a full exact commit head")
+        endpoint = self._endpoint("/pulls/{}/reviews".format(number))
+        response = self._post_json(endpoint, {
+            "body": _safe_text(body, "review body"), "event": event, "commit_id": commit_id,
+        })
+        expected_state = {
+            "APPROVE": "APPROVED", "REQUEST_CHANGES": "CHANGES_REQUESTED", "COMMENT": "COMMENTED",
+        }[event]
+        if not isinstance(response, dict) or response.get("commit_id") != commit_id or response.get("state") != expected_state:
+            raise GitHubError("formal review response was not bound to the exact requested head")
 
     def pull_review_with_marker(self, number: int, marker: str) -> bool:
         _safe_text(marker, "marker")

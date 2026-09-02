@@ -213,14 +213,18 @@ ROOT_GATE_MARKER = <!-- sff-autopilot:root-authorize:61:MATH-501:0123456789abcde
 EXPECTED_PR_AUTHOR = yuezidd-eng
 """
         class FakeGitHub:
-            def __init__(self): self.created = []
+            def __init__(self, source): self.created = []; self.source = source
             def issue_with_marker(self, marker): return any(marker in body for _, body in self.created)
             def create_issue(self, title, body, assignee, labels): self.created.append((title, body)); return {"url": "https://example.invalid"}
-        dispatcher = Dispatcher(config())
-        fake = FakeGitHub(); dispatcher.github = fake
+            def issue(self, number):
+                if number != self.source["number"]:
+                    raise AssertionError("unexpected source issue")
+                return self.source
         source = {"number": 501, "body": original_body, "author": {"login": "ddd99-debug"}}
+        dispatcher = Dispatcher(config())
+        fake = FakeGitHub(source); dispatcher.github = fake
         task = parse_task(original_body)
-        pr = {"number": 99, "headRefOid": "a" * 40, "headRefName": "author/math-501", "author": {"login": "yuezidd-eng"}, "headRepository": {"nameWithOwner": "ddd99-debug/single-far-field-root"}}
+        pr = {"number": 99, "headRefOid": "a" * 40, "headRefName": "author/math-501", "baseRefName": "main", "isDraft": False, "state": "OPEN", "author": {"login": "yuezidd-eng"}, "headRepository": {"nameWithOwner": "ddd99-debug/single-far-field-root"}}
         dispatcher._create_audit_issue(task, pr, source)
         audit = parse_task(fake.created[0][1])
         restored, payload = dispatcher._read_root_contract(audit)

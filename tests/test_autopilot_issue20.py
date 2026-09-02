@@ -222,7 +222,7 @@ class Issue20FinalReviewAndInstallerTests(unittest.TestCase):
         source_task = parse_task(source_body)
         pr = {
             "number": 820, "headRefOid": "c" * 40, "headRefName": "author/math-820",
-            "baseRefName": "main", "author": {"login": "yuezidd-eng"},
+            "baseRefName": "main", "isDraft": False, "state": "OPEN", "author": {"login": "yuezidd-eng"},
             "headRepository": {"nameWithOwner": REPOSITORY},
             "body": "NEW_MATHEMATICS = CANDIDATE_ONLY\nCANONICAL_CONTROL_WRITE = FORBIDDEN\nAUTO_MERGE_MATH = FALSE",
         }
@@ -233,10 +233,11 @@ class Issue20FinalReviewAndInstallerTests(unittest.TestCase):
             def pull_reviews(self, number): return self.reviews
             def issue(self, number): return self.records[number]
         github = GitHub(); dispatcher.github = github
+        github.records = {700: {"number": 700, "body": source_body, "author": {"login": "ddd99-debug"}}}
         dispatcher._create_audit_issue(source_task, pr, {"number": 700, "body": source_body, "author": {"login": "ddd99-debug"}})
         audit_body = github.created[0][1]
         audit = parse_task(audit_body)
-        github.records = {700: {"number": 700, "body": source_body, "author": {"login": "ddd99-debug"}}, 900: {"number": 900, "body": audit_body, "author": {"login": "ddd99-debug"}}}
+        github.records[900] = {"number": 900, "body": audit_body, "author": {"login": "ddd99-debug"}}
         audit_marker = _completion_marker("audit-review", 900, audit, pr["headRefOid"])
         github.reviews = [
             {"id": 4, "submitted_at": "2026-01-01T00:00:00Z", "user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": pr["headRefOid"], "body": audit_marker},
