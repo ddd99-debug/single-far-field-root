@@ -23,24 +23,35 @@ from automation.codex_runner import CodexError, CodexRunner, Profile, redact
 from automation.github_cli import GitHubCLI, GitHubError
 from automation.labels import ALL_LABELS, LABELS, provision_all_labels
 from automation.smoke_contract import SMOKE_EXPECTED_AUTHOR, verifies as verifies_smoke_contract
-from automation.state_machine import JobLedger, JobRecord, StateError, process_lock
+from automation.state_machine import JobLedger, JobRecord, StateError, process_lock, transition
 from automation.task_parser import Task, TaskParseError, ensure_changed_paths, parse_task
 from automation.worktrees import WorktreeError, audit_worktree, author_worktree, changed_between, changed_paths, commit_all, current_head, ensure_fresh_research_root, ensure_safe_delta, fetch_and_verify, push, stage_and_validate, verify_base, verify_remote_branch
 
 
 OWNER_A = "ddd99-debug"
+DEVICE_B = SMOKE_EXPECTED_AUTHOR
 CONTRACT_SOURCE_OWNER = "OWNER_AUTHORED"
 CONTRACT_SOURCE_EXACT_SMOKE_V3 = "EXACT_CURRENT_SMOKE_V3"
-GENERATED_HANDOFF_AUTHOR = SMOKE_EXPECTED_AUTHOR
+GENERATED_HANDOFF_AUTHOR = DEVICE_B
+POST_MERGE_PLANNER_VERSION = "v1"
 _GENERATED_HANDOFF_ACTIVE_STATES = frozenset((
     LABELS["QUEUED"], LABELS["CLAIMED"], LABELS["RUNNING"],
 ))
+_PLANNER_SOURCE_STATES = frozenset((*_GENERATED_HANDOFF_ACTIVE_STATES, LABELS["COMPLETED"]))
 _ROOT_GATE_TASK_MARKER = re.compile(
     r"<!-- sff-autopilot:root-gate-task:([1-9][0-9]*):([A-Z][A-Z0-9-]{2,80}): -->"
+)
+_POST_MERGE_PLANNER_MARKER = re.compile(
+    r"<!-- sff-autopilot:post-merge-planner:v1:([1-9][0-9]*):"
+    r"([0-9a-f]{40}):([0-9a-f]{40}):([A-Z][A-Z0-9-]{2,80}) -->"
 )
 ROLE_ACTIONS = {
     "B": ("agent:B-author", "agent:B-repair", "agent:B-planner"),
     "A": ("agent:A-audit", "agent:A-root-gate", "agent:A-rethlas"),
+}
+ACTION_LABELS = {
+    action_label.removeprefix("agent:"): action_label
+    for action_labels in ROLE_ACTIONS.values() for action_label in action_labels
 }
 ROLE_PROFILES = {
     # Device A has no author/planner/mechanical invocation in v1; Rethlas is a
@@ -287,9 +298,9 @@ class Dispatcher:
             raise DispatchError("configured clone_path is not a git repository")
         fetch_and_verify(self.config.clone_path, self.config.repository)
         self.github.verify_identity(self.config.github_login)
-        required_login = OWNER_A if self.config.role == "A" else self.config.github_login
+        required_login = OWNER_A if self.config.role == "A" else DEVICE_B
         if self.config.github_login != required_login:
-            raise DispatchError("Device A must use the repository-owner GitHub login")
+            raise DispatchError("configured device role does not use its fixed authenticated GitHub login")
         # Bootstrap validates profiles once and stores a nonsecret fingerprint.
         # Empty queue polling must never cause a Codex/model invocation.
         provision_all_labels(self.github)
@@ -355,26 +366,35 @@ class Dispatcher:
             raise DispatchError("{} rejects stale, draft, foreign, wrong-branch, wrong-author, or non-main PR head".format(context))
 
     @staticmethod
-    def _require_generated_handoff_envelope(issue: Mapping[str, Any], action_label: str) -> None:
-        """Require the exact active GitHub envelope emitted by a B-to-A handoff.
+    def _require_generated_issue_envelope(issue: Mapping[str, Any], action_label: str,
+                                          assignee: str,
+                                          allowed_states: Iterable[str]) -> None:
+        """Require the exact GitHub envelope emitted by a dispatcher create.
 
         The GitHub issue author is deliberately *not* inferred from the
         assignee.  A real Device-B ``gh issue create --assignee ddd99-debug``
-        call is authored by Device B.  This envelope is therefore only used
-        after the immutable author has been classified as the B account.
+        call is authored by Device B.  Creator classification and assignee
+        verification therefore remain separate checks.
         """
         if issue.get("state") != "OPEN":
-            raise DispatchError("generated handoff issue is not open")
-        if _issue_assignees(issue) != {OWNER_A}:
-            raise DispatchError("generated handoff issue must be assigned only to Device A")
+            raise DispatchError("generated issue is not open")
+        if _issue_assignees(issue) != {assignee}:
+            raise DispatchError("generated issue does not have its one exact assignee")
         labels = _issue_labels(issue)
-        state_labels = labels & _GENERATED_HANDOFF_ACTIVE_STATES
+        allowed = frozenset(allowed_states)
+        state_labels = labels & allowed
         expected = {action_label, LABELS["CANONICAL_FORBIDDEN"]}
         # The dispatcher creates exactly these labels, then changes only the
         # one active state label while recovering a crash.  Any extra or
-        # conflicting label makes a B-authored object fail closed.
+        # conflicting label makes a generated object fail closed.
         if len(state_labels) != 1 or labels - state_labels != expected:
-            raise DispatchError("generated handoff issue labels are not its canonical active state")
+            raise DispatchError("generated issue labels are not its canonical state")
+
+    @staticmethod
+    def _require_generated_handoff_envelope(issue: Mapping[str, Any], action_label: str) -> None:
+        Dispatcher._require_generated_issue_envelope(
+            issue, action_label, OWNER_A, _GENERATED_HANDOFF_ACTIVE_STATES,
+        )
 
     @staticmethod
     def _require_one_canonical_marker(body: str, prefix: str, expected: str,
@@ -706,27 +726,148 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             proposals, sort_keys=True,
         ) + "\n"
 
+    @staticmethod
+    def _validated_planner_proposals(proposals: object, planner: Task) -> list[Task]:
+        """Validate the complete Device-B boundary of three proposed tasks."""
+        if (not isinstance(proposals, list) or len(proposals) != 3 or
+                any(not isinstance(proposal, str) or len(proposal) > 16_000
+                    for proposal in proposals)):
+            raise DispatchError("planner handoff must contain exactly three bounded proposals")
+        try:
+            candidates = [parse_task(proposal) for proposal in proposals]
+        except TaskParseError as error:
+            raise DispatchError("planner handoff contained a non-task proposal") from error
+        if len({candidate.task_id for candidate in candidates}) != 3:
+            raise DispatchError("planner handoff proposals must have three distinct task identities")
+        for candidate in candidates:
+            if (candidate.device != "B" or candidate.account != DEVICE_B or
+                    candidate.base_commit != planner.base_commit or
+                    candidate.branch_class not in {"author", "infra"} or
+                    candidate.canonical_control_write != "FORBIDDEN" or
+                    candidate.rethlas_required != "FALSE" or
+                    candidate.expected_pr_author != DEVICE_B or
+                    candidate.pr_number is not None or candidate.pr_head is not None):
+                raise DispatchError("planner proposal escaped its exact Device-B base and authority boundary")
+        return candidates
+
+    @staticmethod
+    def _post_merge_planner_marker(pr_number: int, pr_head: str, merge_sha: str,
+                                   root_task_id: str) -> str:
+        return "<!-- sff-autopilot:post-merge-planner:{}:{}:{}:{}:{} -->".format(
+            POST_MERGE_PLANNER_VERSION, pr_number, pr_head, merge_sha, root_task_id,
+        )
+
+    def _require_current_approved_merged_root(self, pr: Mapping[str, Any],
+                                              expected_merge: str = "",
+                                              expected_head: str = "",
+                                              expected_root_task: str = "") -> tuple[Task, str, str]:
+        """Resolve one live, current-main merged mathematical PR and its root."""
+        number = pr.get("number") if isinstance(pr, Mapping) else None
+        merge = pr.get("mergeCommit") if isinstance(pr, Mapping) else None
+        merge_sha = str(merge.get("oid", "")) if isinstance(merge, Mapping) else ""
+        pr_head = str(pr.get("headRefOid", "")) if isinstance(pr, Mapping) else ""
+        if (not isinstance(number, int) or isinstance(number, bool) or number < 1 or
+                pr.get("state") != "MERGED" or pr.get("isDraft") is not False or
+                not isinstance(pr.get("mergedAt"), str) or not pr.get("mergedAt") or
+                pr.get("baseRefName") != "main" or self._pr_author(pr) != DEVICE_B or
+                not self._same_repository(pr) or not git_sha(pr_head) or not git_sha(merge_sha)):
+            raise DispatchError("post-merge planner source is not one exact merged same-repository PR")
+        if expected_merge and merge_sha != expected_merge:
+            raise DispatchError("post-merge planner trigger changed its exact merge SHA")
+        if expected_head and pr_head != expected_head:
+            raise DispatchError("post-merge planner trigger changed its exact PR head")
+        root = self._approved_root_for_merged_pr(pr)
+        if root is None or root.task_kind != "MATHEMATICAL":
+            raise DispatchError("post-merge planner source lacks an exact-head owner-approved mathematical root")
+        if expected_root_task and root.task_id != expected_root_task:
+            raise DispatchError("post-merge planner trigger changed its root author task")
+        fetch_and_verify(self.config.clone_path, self.config.repository)
+        if current_head(self.config.clone_path, "origin/main") != merge_sha:
+            raise DispatchError("post-merge planner trigger is not based on the exact current origin/main")
+        return root, pr_head, merge_sha
+
+    def _post_merge_planner_trigger_body(self, pr_number: int, pr_head: str,
+                                         merge_sha: str, root: Task) -> str:
+        marker = self._post_merge_planner_marker(pr_number, pr_head, merge_sha, root.task_id)
+        return """{marker}
+TASK_ID = AUTOPILOT-PLAN-{number}
+DEVICE = B
+ACCOUNT = {device_b}
+BASE_BRANCH = main
+BASE_COMMIT = {merge}
+TARGET_BRANCH = infra/post-merge-planner-{number}
+CANONICAL_CONTROL_WRITE = FORBIDDEN
+RETHLAS_REQUIRED = FALSE
+ALLOWED_PATHS = automation/**
+TASK_KIND = INFRASTRUCTURE
+EXPECTED_PR_AUTHOR = {device_b}
+POST_MERGE_TRIGGER_VERSION = {version}
+MERGED_PR = {number}
+MERGED_PR_HEAD = {pr_head}
+MERGE_SHA = {merge}
+ROOT_AUTHOR_TASK_ID = {root_task}
+
+Create exactly three bounded planning proposals from this fixed, human-merged mathematical PR. This is read-only planning and cannot authorize a task directly.
+""".format(
+            marker=marker, number=pr_number, device_b=DEVICE_B, merge=merge_sha,
+            version=POST_MERGE_PLANNER_VERSION, pr_head=pr_head,
+            root_task=root.task_id,
+        )
+
+    def _verify_generated_planner_trigger(self, issue: Mapping[str, Any],
+                                          task: Task) -> None:
+        """Admit only the exact Device-B object rendered from a live merge."""
+        if self._author_login(issue) != DEVICE_B:
+            raise DispatchError("generated planner trigger was not created by Device B")
+        self._require_generated_issue_envelope(
+            issue, LABELS["B_PLANNER"], DEVICE_B, _PLANNER_SOURCE_STATES,
+        )
+        body = issue.get("body")
+        if not isinstance(body, str):
+            raise DispatchError("generated planner trigger body was malformed")
+        try:
+            body_task = parse_task(body)
+        except TaskParseError as error:
+            raise DispatchError("generated planner trigger metadata was malformed") from error
+        if dict(body_task.raw) != dict(task.raw):
+            raise DispatchError("generated planner trigger metadata did not match its GitHub body")
+        markers = re.findall(r"<!-- sff-autopilot:post-merge-planner:[^>]* -->", body)
+        if len(markers) != 1:
+            raise DispatchError("generated planner trigger lacks one unique canonical marker")
+        match = _POST_MERGE_PLANNER_MARKER.fullmatch(markers[0])
+        if match is None:
+            raise DispatchError("generated planner trigger marker was malformed")
+        pr_number = int(match.group(1))
+        pr_head, merge_sha, root_task_id = match.group(2), match.group(3), match.group(4)
+        pr = self.github.pull(pr_number)
+        if pr.get("number") != pr_number:
+            raise DispatchError("generated planner trigger did not resolve its exact merged PR")
+        root, live_head, live_merge = self._require_current_approved_merged_root(
+            pr, merge_sha, pr_head, root_task_id,
+        )
+        expected_title = "AUTOPILOT planner trigger: merged PR #{}".format(pr_number)
+        if issue.get("title") != expected_title:
+            raise DispatchError("generated planner trigger title was not canonical")
+        expected_body = self._post_merge_planner_trigger_body(
+            pr_number, live_head, live_merge, root,
+        )
+        if body != expected_body:
+            raise DispatchError("B-authored planner issue was not the exact canonical dispatcher trigger")
+
     def _verify_bounded_planner_source(self, source_issue: Mapping[str, Any],
                                        source: Task) -> None:
-        """Verify the owner-issued parent consumed by Device B's planner.
-
-        A root gate may be created by Device B, but its parent remains a
-        repository-owner-issued, bounded planner task.  This is intentionally
-        narrower than treating every B-authored A-root-gate issue as trusted.
-        """
-        if self._author_login(source_issue) != OWNER_A:
-            raise DispatchError("root-gate planner source was not created by the repository owner")
-        if source_issue.get("state") != "OPEN":
-            raise DispatchError("root-gate planner source is not open")
-        if _issue_assignees(source_issue) != {GENERATED_HANDOFF_AUTHOR}:
-            raise DispatchError("root-gate planner source is not assigned only to Device B")
-        labels = _issue_labels(source_issue)
-        active = {LABELS["RUNNING"], LABELS["COMPLETED"]}
-        state_labels = labels & active
-        expected = {LABELS["B_PLANNER"], LABELS["CANONICAL_FORBIDDEN"]}
-        if len(state_labels) != 1 or labels - state_labels != expected:
-            raise DispatchError("root-gate planner source labels are not a bounded active/completed planner state")
-        if (source.device != "B" or source.account != GENERATED_HANDOFF_AUTHOR or
+        """Verify an owner task or the one exact Device-B post-merge trigger."""
+        author = self._author_login(source_issue)
+        if author == DEVICE_B:
+            self._verify_generated_planner_trigger(source_issue, source)
+            return
+        if author != OWNER_A:
+            raise DispatchError("root-gate planner source has no accepted immutable creator")
+        self._require_generated_issue_envelope(
+            source_issue, LABELS["B_PLANNER"], DEVICE_B, _PLANNER_SOURCE_STATES,
+        )
+        if (source.device != "B" or source.account != DEVICE_B or
+                source.task_kind != "INFRASTRUCTURE" or source.branch_class != "infra" or
                 source.canonical_control_write != "FORBIDDEN" or
                 source.rethlas_required != "FALSE"):
             raise DispatchError("root-gate planner source did not retain the Device-B bounded planner contract")
@@ -770,6 +911,11 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
         )
         if body != expected_body:
             raise DispatchError("B-authored audit issue was not the exact canonical dispatcher handoff")
+        expected_title = "AUTOPILOT audit: {} PR #{} cycle {}".format(
+            root.task_id, pr["number"], self._repair_cycle(task),
+        )
+        if issue.get("title") != expected_title:
+            raise DispatchError("B-authored audit issue title was not canonical")
 
     def _verify_generated_root_gate_handoff(self, issue: Mapping[str, Any],
                                             task: Task) -> None:
@@ -811,19 +957,131 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             proposals = json.loads(body[len(prefix):])
         except json.JSONDecodeError as error:
             raise DispatchError("root-gate issue planner proposals were malformed") from error
-        if (not isinstance(proposals, list) or len(proposals) != 3 or
-                any(not isinstance(proposal, str) or len(proposal) > 16_000 for proposal in proposals)):
-            raise DispatchError("root-gate issue did not preserve exactly three bounded planner proposals")
-        try:
-            parsed_proposals = [parse_task(proposal) for proposal in proposals]
-        except TaskParseError as error:
-            raise DispatchError("root-gate issue contained a non-task planner proposal") from error
-        if any(candidate.device != "B" or candidate.account != GENERATED_HANDOFF_AUTHOR or
-               candidate.canonical_control_write != "FORBIDDEN" or
-               candidate.rethlas_required != "FALSE" for candidate in parsed_proposals):
-            raise DispatchError("root-gate issue planner proposals escaped the Device-B bounded contract")
+        self._validated_planner_proposals(proposals, planner)
         if body != self._root_gate_handoff_body(planner_number, planner, proposals):
             raise DispatchError("B-authored root-gate issue was not the exact canonical dispatcher handoff")
+        if issue.get("title") != "AUTOPILOT root gate: {}".format(planner.task_id):
+            raise DispatchError("B-authored root-gate issue title was not canonical")
+
+    def _root_gate_proposals(self, issue: Mapping[str, Any]) -> list[str]:
+        """Recover the exact three live-source proposals bound into a root gate."""
+        body = issue.get("body")
+        if not isinstance(body, str):
+            raise DispatchError("root-gate issue body was malformed")
+        markers = re.findall(r"<!-- sff-autopilot:root-gate-task:[^>]* -->", body)
+        if len(markers) != 1:
+            raise DispatchError("root-gate issue lacks one exact planner marker")
+        match = _ROOT_GATE_TASK_MARKER.fullmatch(markers[0])
+        if match is None:
+            raise DispatchError("root-gate issue planner marker was malformed")
+        planner_number = int(match.group(1))
+        planner_issue = self.github.issue(planner_number)
+        planner = parse_task(str(planner_issue.get("body", "")))
+        if planner.task_id != match.group(2):
+            raise DispatchError("root-gate planner marker changed its source task")
+        self._verify_bounded_planner_source(planner_issue, planner)
+        prefix = self._root_gate_handoff_prefix(planner_number, planner)
+        if not body.startswith(prefix):
+            raise DispatchError("root-gate issue changed its canonical planner header")
+        try:
+            proposals = json.loads(body[len(prefix):])
+        except json.JSONDecodeError as error:
+            raise DispatchError("root-gate proposals were malformed") from error
+        self._validated_planner_proposals(proposals, planner)
+        if body != self._root_gate_handoff_body(planner_number, planner, proposals):
+            raise DispatchError("root-gate issue changed its canonical proposal payload")
+        return proposals
+
+    def _latest_owner_decision_at_head(self, pr_number: int,
+                                       head: str) -> Mapping[str, Any] | None:
+        """Return GitHub's latest immutable owner decision at one exact HEAD."""
+        reviews = self.github.pull_reviews(pr_number)
+
+        def review_order(item: tuple[int, Mapping[str, Any]]) -> tuple[str, int, int]:
+            index, review = item
+            review_id = review.get("id")
+            try:
+                stable_id = int(review_id)
+            except (TypeError, ValueError):
+                stable_id = index
+            return str(review.get("submitted_at", "")), stable_id, index
+
+        controlling = [
+            review for _, review in sorted(enumerate(reviews), key=review_order)
+            if isinstance(review.get("user"), dict) and
+            review["user"].get("login") == OWNER_A and
+            review.get("commit_id") == head and
+            review.get("state") in {"APPROVED", "CHANGES_REQUESTED", "DISMISSED"}
+        ]
+        return controlling[-1] if controlling else None
+
+    def _verify_repair_source_audit(self, issue: Mapping[str, Any],
+                                    task: Task) -> None:
+        """Bind an owner-created repair to the exact A change request it follows."""
+        raw_number = task.raw.get("SOURCE_AUDIT_ISSUE", "")
+        if not raw_number.isdigit() or int(raw_number) < 1:
+            raise DispatchError("repair task lacks its exact source audit Issue")
+        audit_number = int(raw_number)
+        audit_issue = self.github.issue(audit_number)
+        if audit_issue.get("number") != audit_number:
+            raise DispatchError("repair source audit Issue number changed")
+        self._require_generated_issue_envelope(
+            audit_issue, LABELS["A_AUDIT"], OWNER_A,
+            (LABELS["RUNNING"], LABELS["REPAIR"]),
+        )
+        try:
+            audit = parse_task(str(audit_issue.get("body", "")))
+        except TaskParseError as error:
+            raise DispatchError("repair source audit task was malformed") from error
+        root, payload = self._read_root_contract(audit)
+        self._verify_root_chain(audit, root, payload, require_repair=False)
+        source_issue = self.github.issue(int(payload["source_issue"]))
+        self._verify_contract_source_authority(source_issue, root, payload)
+        self._verify_root_owner_authorization(source_issue, root)
+        expected_review_marker = _completion_marker(
+            "audit-review", audit_number, audit, audit.pr_head or "",
+        )
+        if task.raw.get("SOURCE_AUDIT_REVIEW_MARKER") != expected_review_marker:
+            raise DispatchError("repair task changed its source audit review marker")
+        review = self._latest_owner_decision_at_head(
+            task.pr_number or 0, task.pr_head or "",
+        )
+        review_body = str(review.get("body", "")) if review is not None else ""
+        review_markers = re.findall(r"<!-- sff-autopilot:audit-review:[^>]* -->", review_body)
+        if (review is None or review.get("state") != "CHANGES_REQUESTED" or
+                review_markers != [expected_review_marker]):
+            raise DispatchError("repair task lacks the latest exact-head owner REQUEST_CHANGES review")
+        if (audit.pr_number != task.pr_number or audit.pr_head != task.pr_head or
+                audit.raw.get("ROOT_AUTHOR_CONTRACT_B64") != task.raw.get("ROOT_AUTHOR_CONTRACT_B64") or
+                audit.raw.get("ROOT_AUTHOR_CONTRACT_SHA256") != task.raw.get("ROOT_AUTHOR_CONTRACT_SHA256") or
+                audit.raw.get("CHAIN_ID") != task.raw.get("CHAIN_ID") or
+                self._repair_cycle(task) != self._repair_cycle(audit) + 1):
+            raise DispatchError("repair task changed its exact audit contract or cycle")
+        live_pr = self.github.pull(task.pr_number or 0)
+        if (live_pr.get("state") != "OPEN" or
+                live_pr.get("headRefName") != task.target_branch or
+                live_pr.get("baseRefName") != "main" or
+                self._pr_author(live_pr) != task.expected_pr_author or
+                not self._same_repository(live_pr)):
+            raise DispatchError("repair task no longer names the same open Device-B PR")
+        audit_author = self._author_login(audit_issue)
+        if audit_author == DEVICE_B:
+            contract_b64, contract_sha = self._canonical_contract(source_issue, root)
+            expected_body = self._audit_handoff_body(
+                root, contract_b64, contract_sha, int(payload["source_issue"]),
+                self._repair_cycle(audit),
+                {"number": audit.pr_number, "headRefOid": audit.pr_head},
+            )
+            expected_title = "AUTOPILOT audit: {} PR #{} cycle {}".format(
+                root.task_id, audit.pr_number, self._repair_cycle(audit),
+            )
+            if audit_issue.get("body") != expected_body or audit_issue.get("title") != expected_title:
+                raise DispatchError("repair source was not the exact Device-B audit handoff")
+        elif audit_author != OWNER_A:
+            raise DispatchError("repair source audit has no accepted immutable creator")
+        expected_title = "AUTOPILOT repair: PR #{}".format(task.pr_number)
+        if issue.get("title") != expected_title:
+            raise DispatchError("repair Issue title was not canonical")
 
     def _chain_id(self, pr_number: int, root: Task) -> str:
         return "{}|{}|{}".format(self.config.repository, pr_number, root.task_id)
@@ -864,9 +1122,15 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             # This is the only non-owner entry point.  The classifier admits
             # the complete current v3 smoke contract, never a partial signal.
             self._verify_contract_source_authority(issue, task)
+        elif action == "B-planner":
+            # An owner may issue an ordinary bounded planner task.  Device B
+            # may create only the canonical post-merge trigger reconstructed
+            # from the live merged PR, exact owner review, and current main.
+            self._verify_bounded_planner_source(issue, task)
+            return
         elif author == OWNER_A:
             # Ordinary externally supplied tasks retain strict repository-owner
-            # authority.  The two B-created A handoffs below are deliberately
+            # authority.  The B-created A handoffs below are deliberately
             # typed exceptions, not an assignee-derived owner identity.
             pass
         elif author == GENERATED_HANDOFF_AUTHOR and action == "A-audit":
@@ -876,8 +1140,8 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             self._verify_generated_root_gate_handoff(issue, task)
             return
         else:
-            # Repairs, planners, canonical operations, Rethlas, and arbitrary
-            # B-authored audit/root-gate lookalikes remain owner-only.
+            # Repairs, canonical operations, Rethlas, and arbitrary B-authored
+            # planner/audit/root-gate lookalikes remain owner-only.
             raise DispatchError("non-author task issue was not created by the repository owner")
         if task.task_kind == "MATHEMATICAL" and action == "B-author":
             if author != OWNER_A or task.root_gate_issue is None or task.root_gate_marker is None:
@@ -889,9 +1153,17 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
         if action == "B-repair":
             root, payload = self._read_root_contract(task)
             self._verify_root_chain(task, root, payload, require_repair=True)
+            expected_repair_marker = "<!-- sff-autopilot:repair-task:{}:{} -->".format(
+                task.pr_number, task.pr_head,
+            )
+            self._require_one_canonical_marker(
+                str(issue.get("body", "")), "<!-- sff-autopilot:repair-task:",
+                expected_repair_marker, "repair",
+            )
             source_issue = self.github.issue(int(payload["source_issue"]))
             self._verify_contract_source_authority(source_issue, root, payload)
             self._verify_root_owner_authorization(source_issue, root)
+            self._verify_repair_source_audit(issue, task)
         if action == "A-audit":
             root, payload = self._read_root_contract(task)
             self._verify_root_chain(task, root, payload, require_repair=False)
@@ -901,12 +1173,14 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             expected = "<!-- sff-autopilot:audit-task:{}:{}:{} -->".format(payload["source_issue"], root.task_id, task.pr_head)
             if expected not in str(issue.get("body", "")):
                 raise DispatchError("audit issue lacks its canonical author-task marker")
-        if action == "A-root-gate" and "<!-- sff-autopilot:root-gate-task:" not in str(issue.get("body", "")):
-            raise DispatchError("root-gate issue lacks its canonical planner marker")
+        if action == "A-root-gate":
+            if "<!-- sff-autopilot:root-gate-task:" not in str(issue.get("body", "")):
+                raise DispatchError("root-gate issue lacks its canonical planner marker")
+            self._root_gate_proposals(issue)
 
     def _validate_task_identity(self, issue: Mapping[str, Any], task: Task, action: str) -> None:
-        if self.config.github_login not in _issue_assignees(issue):
-            raise DispatchError("issue is not assigned to the authenticated GitHub user")
+        if _issue_assignees(issue) != {self.config.github_login}:
+            raise DispatchError("issue is not assigned only to the authenticated GitHub user")
         if task.device != self.config.role or task.account != self.config.github_login:
             raise DispatchError("issue metadata does not match this device/account")
         if action in {"B-author", "B-repair", "B-planner"}:
@@ -925,7 +1199,34 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
                 raise DispatchError("Rethlas hook authorization did not match all A-only gates")
         if action in {"B-repair", "A-audit"} and (task.pr_number is None or task.pr_head is None):
             raise DispatchError("repair/audit tasks require a fixed PR number and HEAD")
+        try:
+            action_label = ACTION_LABELS[action]
+        except KeyError as error:
+            raise DispatchError("unknown dispatcher action envelope") from error
+        self._require_generated_issue_envelope(
+            issue, action_label, self.config.github_login,
+            _GENERATED_HANDOFF_ACTIVE_STATES,
+        )
         self._verify_author_provenance(issue, task, action)
+
+    def _reread_and_verify_task(self, issue: Mapping[str, Any], task: Task,
+                                action: str) -> tuple[Mapping[str, Any], Task]:
+        """Rebind a long-running transition to the same live GitHub Issue."""
+        number = issue.get("number") if isinstance(issue, Mapping) else None
+        if not isinstance(number, int) or isinstance(number, bool) or number < 1:
+            raise DispatchError("task issue number is not a positive integer")
+        live = self.github.issue(number)
+        if (live.get("number") != number or live.get("body") != issue.get("body") or
+                self._author_login(live) != self._author_login(issue)):
+            raise DispatchError("task issue changed during the production transition")
+        try:
+            live_task = parse_task(str(live.get("body", "")))
+        except TaskParseError as error:
+            raise DispatchError("task issue became malformed during the production transition") from error
+        if dict(live_task.raw) != dict(task.raw):
+            raise DispatchError("task metadata changed during the production transition")
+        self._validate_task_identity(live, live_task, action)
+        return live, live_task
 
     def _comment_once(self, issue_number: int, marker: str, body: str) -> None:
         if not self.github.issue_comment_with_marker(issue_number, marker):
@@ -941,13 +1242,13 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             elif "autopilot:claimed" not in labels:
                 raise DispatchError("issue is neither queued nor claimed")
             self._comment_once(int(issue["number"]), _completion_marker("claim", int(issue["number"]), task), "Claimed by Device {} for {}.".format(self.config.role, action))
-            record.state = "claimed"
+            record.state = transition(record.state, "claimed")
             self.ledger.update(key, record)
         if record.state not in {"claimed", "running"}:
             raise DispatchError("task ledger is already terminal or stale")
         if record.state == "claimed":
             self.github.edit_issue_labels(int(issue["number"]), add=("autopilot:running",), remove=("autopilot:claimed",))
-            record.state = "running"
+            record.state = transition(record.state, "running")
             self.ledger.update(key, record)
         return key
 
@@ -956,7 +1257,7 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
         try:
             record = self.ledger.get(key)
             if record.state in {"queued", "claimed", "running", "review", "repair"}:
-                record.state = "blocked"
+                record.state = transition(record.state, "blocked")
                 self.ledger.update(key, record)
             self.github.edit_issue_labels(int(issue["number"]), add=("autopilot:blocked",), remove=("autopilot:queued", "autopilot:claimed", "autopilot:running"))
             self._comment_once(
@@ -1044,7 +1345,11 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
         body = self._audit_handoff_body(
             root, contract_b64, contract_sha, root_issue, cycle, pr,
         )
-        self.github.create_issue("AUTOPILOT audit: {} PR #{} cycle {}".format(root.task_id, pr["number"], cycle), body, OWNER_A, ("agent:A-audit", "autopilot:queued", "canonical:forbidden"))
+        self.github.create_issue(
+            "AUTOPILOT audit: {} PR #{} cycle {}".format(root.task_id, pr["number"], cycle),
+            body, OWNER_A,
+            (LABELS["A_AUDIT"], LABELS["QUEUED"], LABELS["CANONICAL_FORBIDDEN"]),
+        )
 
     def _author(self, issue: Mapping[str, Any], task: Task, action: str) -> None:
         key = self._claim(issue, task, action)
@@ -1091,6 +1396,19 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             head = head_before
             fetch_and_verify(self.config.clone_path, self.config.repository)
             ensure_safe_delta(worktree, start_head, head, lambda path: task.permits(path, action))
+        # The model and validations may be long-running.  Re-read the complete
+        # authority envelope before the first external publication, not only
+        # after a branch and PR already exist.
+        self._reread_and_verify_task(issue, task, action)
+        if action == "B-repair":
+            live_repair_pr = self.github.pull(task.pr_number or 0)
+            if (live_repair_pr.get("state") != "OPEN" or
+                    live_repair_pr.get("headRefOid") != task.pr_head or
+                    live_repair_pr.get("headRefName") != task.target_branch or
+                    live_repair_pr.get("baseRefName") != "main" or
+                    self._pr_author(live_repair_pr) != task.expected_pr_author or
+                    not self._same_repository(live_repair_pr)):
+                raise DispatchError("repair authority changed before publishing its new head")
         push(worktree, task.target_branch)
         self.ledger.mark_mutation(key, "push:" + head)
         fetch_and_verify(self.config.clone_path, self.config.repository)
@@ -1122,10 +1440,11 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
         if pr.get("headRefOid") != head:
             raise DispatchError("PR head changed while moving ready-for-review")
         self.github.require_named_checks(head, required_checks)
-        self._create_audit_issue(task, pr, issue)
+        live_issue, live_task = self._reread_and_verify_task(issue, task, action)
+        self._create_audit_issue(live_task, pr, live_issue)
         self.github.edit_issue_labels(int(issue["number"]), add=("autopilot:review",), remove=("autopilot:running", "autopilot:repair"))
         record = self.ledger.get(key)
-        record.state = "review"
+        record.state = transition(record.state, "review")
         record.head = head
         self.ledger.update(key, record)
         self._comment_once(int(issue["number"]), _completion_marker("author-complete", int(issue["number"]), task, head), "PR #{} is ready for independent Device A audit at {}.".format(pr["number"], head))
@@ -1157,6 +1476,9 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             raise DispatchError("APPROVE must not carry findings")
         if result["verdict"] == "REQUEST_CHANGES" and not result["findings"]:
             raise DispatchError("REQUEST_CHANGES requires at least one precise finding")
+        live_issue, live_task = self._reread_and_verify_task(issue, task, "A-audit")
+        if live_task.raw != task.raw:
+            raise DispatchError("audit task changed before formal review")
         fresh = self.github.pull(task.pr_number or 0)
         self._require_exact_root_pr(fresh, original, task.pr_head or "", "post-audit")
         self.github.require_named_checks(task.pr_head or "", required_checks)
@@ -1169,8 +1491,11 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
         reviewed = self.github.pull(task.pr_number or 0)
         self._require_exact_root_pr(reviewed, original, task.pr_head or "", "post-review")
         self.github.require_named_checks(task.pr_head or "", required_checks)
+        # A review event is immutable, but repair creation and merge-ready
+        # labels are separate effects.  Revalidate the live Issue before either.
+        live_issue, live_task = self._reread_and_verify_task(issue, task, "A-audit")
         if result["verdict"] == "REQUEST_CHANGES":
-            if self._create_repair_issue(issue, task, reviewed, result):
+            if self._create_repair_issue(live_issue, live_task, reviewed, result):
                 target_state, labels = "repair", ("autopilot:repair",)
             else:
                 target_state, labels = "blocked", ("autopilot:blocked",)
@@ -1181,7 +1506,7 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             target_state, labels = "review", ("autopilot:review",)
         self.github.edit_issue_labels(int(issue["number"]), add=labels, remove=("autopilot:running",))
         record = self.ledger.get(key)
-        record.state = target_state
+        record.state = transition(record.state, target_state)
         self.ledger.update(key, record)
         self._comment_once(int(issue["number"]), _completion_marker("audit-complete", int(issue["number"]), task, task.pr_head or ""), "Audit submitted: {}. No merge was performed.".format(result["verdict"]))
 
@@ -1203,7 +1528,7 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             return False
         repair = dict(original.raw)
         repair.update({
-            "TASK_ID": "REPAIR-{}-{}".format(hashlib.sha256(original.task_id.encode("utf-8")).hexdigest()[:12].upper(), cycle), "DEVICE": "B", "ACCOUNT": "yuezidd-eng",
+            "TASK_ID": "REPAIR-{}-{}".format(hashlib.sha256(original.task_id.encode("utf-8")).hexdigest()[:12].upper(), cycle), "DEVICE": "B", "ACCOUNT": DEVICE_B,
             "BASE_BRANCH": "main", "BASE_COMMIT": original.base_commit,
             "TARGET_BRANCH": str(pr["headRefName"]), "CANONICAL_CONTROL_WRITE": "FORBIDDEN",
             "RETHLAS_REQUIRED": "FALSE", "PR_NUMBER": str(pr["number"]),
@@ -1213,9 +1538,17 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
             "ROOT_AUTHOR_CONTRACT_SHA256": audit_task.raw["ROOT_AUTHOR_CONTRACT_SHA256"],
             "CHAIN_ID": chain_id, "REPAIR_CYCLE": str(cycle),
             "EXPECTED_PR_AUTHOR": original.expected_pr_author,
+            "SOURCE_AUDIT_ISSUE": str(audit_issue["number"]),
+            "SOURCE_AUDIT_REVIEW_MARKER": _completion_marker(
+                "audit-review", int(audit_issue["number"]), audit_task,
+                str(pr["headRefOid"]),
+            ),
         })
         body = marker + "\n" + "\n".join("{} = {}".format(key, value) for key, value in repair.items()) + "\n\nApply only the following fixed audit findings:\n" + json.dumps(result["findings"], sort_keys=True) + "\n"
-        self.github.create_issue("AUTOPILOT repair: PR #{}".format(pr["number"]), body, "yuezidd-eng", ("agent:B-repair", "autopilot:queued", "canonical:forbidden"))
+        self.github.create_issue(
+            "AUTOPILOT repair: PR #{}".format(pr["number"]), body, DEVICE_B,
+            (LABELS["B_REPAIR"], LABELS["QUEUED"], LABELS["CANONICAL_FORBIDDEN"]),
+        )
         self.ledger.mark_mutation(chain_key, "repair-issue:{}:{}".format(cycle, pr["headRefOid"]))
         return True
 
@@ -1224,31 +1557,16 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
         final_head = str(pr.get("headRefOid", ""))
         body = str(pr.get("body", ""))
         if (pr.get("baseRefName") != "main" or not git_sha(final_head) or
-                self._pr_author(pr) != "yuezidd-eng" or not self._same_repository(pr) or
+                self._pr_author(pr) != DEVICE_B or not self._same_repository(pr) or
                 "NEW_MATHEMATICS = CANDIDATE_ONLY" not in body or
                 "CANONICAL_CONTROL_WRITE = FORBIDDEN" not in body or
                 "AUTO_MERGE_MATH = FALSE" not in body):
             return None
-        reviews = self.github.pull_reviews(int(pr["number"]))
-        # GitHub review history is immutable.  Sort its stable submission time
-        # and immutable review ID, not incidental API page order.
-        def review_order(item: tuple[int, Mapping[str, Any]]) -> tuple[str, int, int]:
-            index, review = item
-            review_id = review.get("id")
-            try:
-                stable_id = int(review_id)
-            except (TypeError, ValueError):
-                stable_id = index
-            return str(review.get("submitted_at", "")), stable_id, index
-
-        controlling = [review for _, review in sorted(enumerate(reviews), key=review_order)
-                       if isinstance(review.get("user"), dict) and review["user"].get("login") == OWNER_A and
-                       review.get("commit_id") == final_head and review.get("state") in {"APPROVED", "CHANGES_REQUESTED"}]
-        if not controlling or controlling[-1].get("state") != "APPROVED":
+        review = self._latest_owner_decision_at_head(int(pr["number"]), final_head)
+        if review is None or review.get("state") != "APPROVED":
             return None
         # A final approval is trustworthy only when it carries the canonical
         # audit marker.  Any later owner change request at the same SHA wins.
-        review = controlling[-1]
         matches = re.findall(r"<!-- sff-autopilot:audit-review:(\d+):([A-Z][A-Z0-9-]{2,80}):([0-9a-f]{40}) -->", str(review.get("body", "")))
         for audit_number, audit_task_id, marker_head in matches:
             if marker_head != final_head:
@@ -1282,37 +1600,25 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
         """Queue one bounded planner trigger only after cryptographic audit proof."""
         if self.config.role != "B" or not self.config.planner_enabled:
             return
-        for pr in self.github.merged_pull_requests():
-            merge = pr.get("mergeCommit") or {}
-            merge_sha = str(merge.get("oid", "")) if isinstance(merge, dict) else ""
-            if not git_sha(merge_sha):
+        for summary in self.github.merged_pull_requests():
+            number = summary.get("number") if isinstance(summary, Mapping) else None
+            if not isinstance(number, int) or isinstance(number, bool) or number < 1:
                 continue
-            root = self._approved_root_for_merged_pr(pr)
-            if root is None:
+            try:
+                pr = self.github.pull(number)
+                root, pr_head, merge_sha = self._require_current_approved_merged_root(pr)
+            except (DispatchError, GitHubError, TaskParseError, ValueError):
                 continue
-            marker = "<!-- sff-autopilot:post-merge-planner:{}:{} -->".format(pr["number"], merge_sha)
+            marker = self._post_merge_planner_marker(number, pr_head, merge_sha, root.task_id)
             if self.github.issue_with_marker(marker):
                 continue
-            chain_key = self.ledger.key(self.config.repository, int(pr["number"]), root.task_id, "B-planner")
+            chain_key = self.ledger.key(self.config.repository, number, root.task_id, "B-planner")
             self.ledger.bump_chain(chain_key, self.config.max_chain)
-            trigger = """{marker}
-TASK_ID = AUTOPILOT-PLAN-{number}
-DEVICE = B
-ACCOUNT = yuezidd-eng
-BASE_BRANCH = main
-BASE_COMMIT = {merge}
-TARGET_BRANCH = infra/post-merge-planner-{number}
-CANONICAL_CONTROL_WRITE = FORBIDDEN
-RETHLAS_REQUIRED = FALSE
-ALLOWED_PATHS = automation/**
-TASK_KIND = INFRASTRUCTURE
-MERGED_PR = {number}
-MERGE_SHA = {merge}
-ROOT_AUTHOR_TASK_ID = {root_task}
-
-Create exactly three bounded planning proposals from this fixed, human-merged mathematical PR. This is read-only planning and cannot authorize a task directly.
-""".format(marker=marker, number=pr["number"], merge=merge_sha, root_task=root.task_id)
-            self.github.create_issue("AUTOPILOT planner trigger: merged PR #{}".format(pr["number"]), trigger, "yuezidd-eng", ("agent:B-planner", "autopilot:queued", "canonical:forbidden"))
+            trigger = self._post_merge_planner_trigger_body(number, pr_head, merge_sha, root)
+            self.github.create_issue(
+                "AUTOPILOT planner trigger: merged PR #{}".format(number), trigger,
+                DEVICE_B, (LABELS["B_PLANNER"], LABELS["QUEUED"], LABELS["CANONICAL_FORBIDDEN"]),
+            )
             self.ledger.mark_mutation(chain_key, "planner-trigger:" + merge_sha)
 
     def _planner(self, issue: Mapping[str, Any], task: Task) -> None:
@@ -1327,12 +1633,17 @@ Create exactly three bounded planning proposals from this fixed, human-merged ma
             raise DispatchError("planner worktree was modified")
         if result["verdict"] != "PROPOSE" or len(result["proposals"]) != 3:
             raise DispatchError("planner must return exactly three bounded proposals")
+        live_issue, live_task = self._reread_and_verify_task(issue, task, "B-planner")
+        self._validated_planner_proposals(result["proposals"], live_task)
         marker = _completion_marker("root-gate-task", int(issue["number"]), task)
         if not self.github.issue_with_marker(marker):
-            body = self._root_gate_handoff_body(int(issue["number"]), task, result["proposals"])
-            self.github.create_issue("AUTOPILOT root gate: {}".format(task.task_id), body, OWNER_A, ("agent:A-root-gate", "autopilot:queued", "canonical:forbidden"))
+            body = self._root_gate_handoff_body(int(live_issue["number"]), live_task, result["proposals"])
+            self.github.create_issue(
+                "AUTOPILOT root gate: {}".format(task.task_id), body, OWNER_A,
+                (LABELS["A_ROOT_GATE"], LABELS["QUEUED"], LABELS["CANONICAL_FORBIDDEN"]),
+            )
         self.github.edit_issue_labels(int(issue["number"]), add=("autopilot:completed",), remove=("autopilot:running",))
-        record = self.ledger.get(key); record.state = "completed"; self.ledger.update(key, record)
+        record = self.ledger.get(key); record.state = transition(record.state, "completed"); self.ledger.update(key, record)
 
     def _root_gate(self, issue: Mapping[str, Any], task: Task) -> None:
         key = self._claim(issue, task, "A-root-gate")
@@ -1342,10 +1653,18 @@ Create exactly three bounded planning proposals from this fixed, human-merged ma
         result = self.codex.run(self._prompt("A-root-gate", issue, task, worktree), _schema("planner_result.schema.json"), self._profile("A-root-gate", task), "A-root-gate-{}".format(issue["number"]), cwd=worktree)
         if changed_paths(worktree):
             raise DispatchError("root-gate worktree was modified")
+        live_issue, live_task = self._reread_and_verify_task(issue, task, "A-root-gate")
+        if live_task.raw != task.raw:
+            raise DispatchError("root-gate task changed before owner authorization")
+        issued_proposals = self._root_gate_proposals(live_issue)
         if result["verdict"] == "AUTHORIZE" and len(result["proposals"]) == 1:
             proposal = result["proposals"][0]
+            if proposal not in issued_proposals:
+                raise DispatchError("root gate attempted to authorize a task outside its exact issued proposals")
             candidate = parse_task(proposal)
-            if candidate.device != "B" or candidate.account != "yuezidd-eng" or candidate.canonical_control_write != "FORBIDDEN":
+            if (candidate.device != "B" or candidate.account != DEVICE_B or
+                    candidate.canonical_control_write != "FORBIDDEN" or
+                    candidate.rethlas_required != "FALSE"):
                 raise DispatchError("root-gate output did not produce a safe Device B task")
             fields = dict(candidate.raw)
             marker = self._root_authorization_marker(int(issue["number"]), candidate.task_id)
@@ -1375,14 +1694,17 @@ Create exactly three bounded planning proposals from this fixed, human-merged ma
             else:
                 self._comment_once(int(issue["number"]), marker, "Root authorized exactly one Device B task: {}.".format(authorized.task_id))
             if not self.github.issue_with_marker(task_marker):
-                self.github.create_issue("AUTOPILOT author: {}".format(authorized.task_id), author_issue_body, "yuezidd-eng", ("agent:B-author", "autopilot:queued", "canonical:forbidden"))
+                self.github.create_issue(
+                    "AUTOPILOT author: {}".format(authorized.task_id), author_issue_body,
+                    DEVICE_B, (LABELS["B_AUTHOR"], LABELS["QUEUED"], LABELS["CANONICAL_FORBIDDEN"]),
+                )
             final = "completed"
         elif result["verdict"] in {"REVISE", "CHECKPOINT"}:
             final = "blocked"
         else:
             raise DispatchError("root gate produced an invalid structured decision")
         self.github.edit_issue_labels(int(issue["number"]), add=("autopilot:" + final,), remove=("autopilot:running",))
-        record = self.ledger.get(key); record.state = final; self.ledger.update(key, record)
+        record = self.ledger.get(key); record.state = transition(record.state, final); self.ledger.update(key, record)
 
     def _rethlas(self, issue: Mapping[str, Any], task: Task) -> None:
         raise DispatchError("CHECKPOINT: v1 never executes Rethlas; create an isolated guarded rethlas/* handoff outside this dispatcher")

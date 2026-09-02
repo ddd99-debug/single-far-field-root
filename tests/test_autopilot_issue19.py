@@ -92,6 +92,8 @@ class FakeIssues:
 
     def comment_issue(self, number, body): self.comments.append(body)
     def issue(self, number): return self.records[number]
+    def pull(self, number):
+        return next(item for item in self.merged if item.get("number") == number)
     def pull_reviews(self, number): return self.reviews
     def merged_pull_requests(self): return self.merged
 
@@ -161,10 +163,15 @@ class PostMergeAuditProofTests(unittest.TestCase):
         payload, digest = dispatcher._root_authorization_payload(61, source["body"], root)
         github.issue_comments_by_number[61] = [{"user": {"login": "ddd99-debug"}, "body": dispatcher._root_authorization_comment(raw["ROOT_GATE_MARKER"], 61, root, payload, digest)}]
         final = "d" * 40
-        pr = {**pull(final), "mergeCommit": {"oid": "e" * 40}, "body": "NEW_MATHEMATICS = CANDIDATE_ONLY\nCANONICAL_CONTROL_WRITE = FORBIDDEN\nAUTO_MERGE_MATH = FALSE"}
+        pr = pull(final)
         dispatcher._create_audit_issue(root, pr, source)
         audit_body = github.created[0][1]
         audit = parse_task(audit_body)
+        pr.update({
+            "state": "MERGED", "mergedAt": "2026-01-01T00:00:00Z",
+            "mergeCommit": {"oid": "e" * 40},
+            "body": "NEW_MATHEMATICS = CANDIDATE_ONLY\nCANONICAL_CONTROL_WRITE = FORBIDDEN\nAUTO_MERGE_MATH = FALSE",
+        })
         github.records.update({61: {"number": 61, "state": "OPEN"}, 900: {"number": 900, "body": audit_body, "author": {"login": "ddd99-debug"}}})
         marker = _completion_marker("audit-review", 900, audit, final)
         github.merged = [pr]
@@ -179,12 +186,14 @@ class PostMergeAuditProofTests(unittest.TestCase):
             [{"user": {"login": "ddd99-debug"}, "state": "COMMENTED", "commit_id": final, "body": marker}],
             [{"user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": final, "body": "approval without canonical marker"}],
         )
-        for reviews in cases:
-            github.reviews = reviews
-            dispatcher._post_merge_planner_trigger()
-            self.assertEqual(len([title for title, _ in github.created if title.startswith("AUTOPILOT planner")]), 0)
-        github.reviews = [{"user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": final, "body": marker + "\napproved"}]
-        dispatcher._post_merge_planner_trigger(); dispatcher._post_merge_planner_trigger()
+        with mock.patch("automation.dispatcher.fetch_and_verify"), \
+             mock.patch("automation.dispatcher.current_head", return_value="e" * 40):
+            for reviews in cases:
+                github.reviews = reviews
+                dispatcher._post_merge_planner_trigger()
+                self.assertEqual(len([title for title, _ in github.created if title.startswith("AUTOPILOT planner")]), 0)
+            github.reviews = [{"user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": final, "body": marker + "\napproved"}]
+            dispatcher._post_merge_planner_trigger(); dispatcher._post_merge_planner_trigger()
         triggers = [(title, body) for title, body in github.created if title.startswith("AUTOPILOT planner")]
         self.assertEqual(len(triggers), 1)
         self.assertIn("MERGE_SHA = " + "e" * 40, triggers[0][1])

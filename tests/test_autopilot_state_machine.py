@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import tempfile
 import subprocess
 import sys
@@ -14,6 +15,7 @@ class StateMachineTests(unittest.TestCase):
         self.assertEqual(transition("queued", "claimed"), "claimed")
         self.assertEqual(transition("running", "repair"), "repair")
         self.assertEqual(transition("running", "merge-ready"), "merge-ready")
+        self.assertEqual(transition("running", "completed"), "completed")
         with self.assertRaises(StateError):
             transition("queued", "merge-ready")
 
@@ -36,6 +38,25 @@ class StateMachineTests(unittest.TestCase):
             self.assertEqual(ledger.bump_chain(key, 1), 1)
             with self.assertRaisesRegex(StateError, "human checkpoint"):
                 ledger.bump_chain(key, 1)
+
+    def test_adversarial_ledger_fields_fail_closed(self):
+        malformed = (
+            {"state": "forged"},
+            {"state": "queued", "mutations": "not-a-list"},
+            {"state": "queued", "mutations": ["duplicate", "duplicate"]},
+            {"state": "queued", "repair_cycles": -1},
+            {"state": "queued", "chain_count": True},
+            {"state": "queued", "head": "not-an-exact-head"},
+            {"state": "queued", "authority_override": "owner"},
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            ledger = JobLedger(Path(temporary), "B")
+            key = ledger.key("owner/repo", 3, "INFRA-003", "B-author")
+            for record in malformed:
+                with self.subTest(record=record):
+                    ledger.path.write_text(json.dumps({key: record}), encoding="utf-8")
+                    with self.assertRaises(StateError):
+                        ledger.get(key)
 
     def test_complete_cycle_lock_rejects_a_second_dispatcher_process(self):
         with tempfile.TemporaryDirectory() as temporary:

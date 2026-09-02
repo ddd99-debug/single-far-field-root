@@ -137,7 +137,11 @@ PROPOSAL = TRUE
 """.format(base=BASE)
         worktree = Path(tempfile.mkdtemp())
         class GitHub:
-            def __init__(self): self.created = []
+            def __init__(self): self.created = []; self.current_issue = None
+            def issue(self, number):
+                if self.current_issue is None or self.current_issue["number"] != number:
+                    raise AssertionError("unexpected planner issue read")
+                return self.current_issue
             def issue_with_marker(self, marker): return False
             def create_issue(self, *arguments): self.created.append(arguments); return {"url": "https://example.invalid/82"}
             def edit_issue_labels(self, *arguments, **kwargs): pass
@@ -145,10 +149,28 @@ PROPOSAL = TRUE
             def __init__(self): self.profile = ""
             def run(self, *arguments, **kwargs):
                 self.profile = arguments[2]
-                return {"verdict": "PROPOSE", "proposals": [proposal, proposal, proposal]}
+                return {
+                    "verdict": "PROPOSE",
+                    "proposals": [
+                        proposal.replace("MATH-821", "MATH-82{}".format(index))
+                        for index in range(1, 4)
+                    ],
+                }
         github, runner = GitHub(), Runner()
         dispatcher.github, dispatcher.codex = github, runner
-        issue = {"number": 820, "body": planner_body, "labels": [], "assignees": []}
+        issue = {
+            "number": 820, "title": "owner planner", "body": planner_body,
+            "author": {"login": "ddd99-debug"},
+            "labels": [
+                {"name": "agent:B-planner"}, {"name": "autopilot:queued"},
+                {"name": "canonical:forbidden"},
+            ],
+            "assignees": [{"login": "yuezidd-eng"}], "state": "OPEN",
+        }
+        github.current_issue = issue
+        record = dispatcher.ledger.get("planner-key")
+        record.state = "running"
+        dispatcher.ledger.update("planner-key", record)
         with mock.patch.object(dispatcher, "_claim", return_value="planner-key"), \
              mock.patch("automation.dispatcher.fetch_and_verify"), \
              mock.patch("automation.dispatcher.verify_base"), \

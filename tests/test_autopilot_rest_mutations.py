@@ -37,7 +37,7 @@ class FakeRestGh:
                 "headRepository": {"nameWithOwner": REPOSITORY},
                 "state": "OPEN",
             },
-            "source_issue": {},
+            "source_issue": {}, "audit_issue": {},
         }), encoding="utf-8")
         script = root / "fake_gh.py"
         script.write_text(textwrap.dedent("""\
@@ -152,7 +152,9 @@ class FakeRestGh:
                 state["reviews"].append({"body": arguments[arguments.index("--body") + 1]})
                 save()
             elif arguments[:2] == ["issue", "view"]:
-                emit(state["source_issue"])
+                number = int(arguments[2])
+                audit_issue = state.get("audit_issue", {})
+                emit(audit_issue if audit_issue.get("number") == number else state["source_issue"])
             elif arguments[:2] == ["issue", "edit"]:
                 state["issue_edits"].append(arguments)
                 save()
@@ -287,7 +289,8 @@ TASK_KIND = INFRASTRUCTURE
 EXPECTED_PR_AUTHOR = yuezidd-eng
 """.format(base=base)
             root_task = parse_task(source_body)
-            audit_body_template = """TASK_ID = INFRA-570
+            audit_body_template = """<!-- sff-autopilot:audit-task:57:INFRA-570:{head} -->
+TASK_ID = INFRA-570
 DEVICE = A
 ACCOUNT = ddd99-debug
 BASE_BRANCH = main
@@ -327,9 +330,14 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
                  "INFRASTRUCTURE": ("Validate research PR policy", "test")},
             )
             audit_issue = {
-                "number": 571, "body": "",
-                "labels": [{"name": "agent:A-audit"}, {"name": "autopilot:queued"}],
+                "number": 571, "title": "owner audit", "body": "",
+                "author": {"login": "ddd99-debug"},
+                "labels": [
+                    {"name": "agent:A-audit"}, {"name": "autopilot:queued"},
+                    {"name": "canonical:forbidden"},
+                ],
                 "assignees": [{"login": "ddd99-debug"}],
+                "state": "OPEN",
             }
             environment = mock.patch.dict(os.environ, {"REST_MUTATION_STATE": str(fake.state_path)})
             environment.start()
@@ -339,6 +347,7 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
                 audit_body = audit_body_template.format(base=base, head=head, encoded=encoded, digest=digest)
                 audit_task = parse_task(audit_body)
                 audit_issue["body"] = audit_body
+                fake.update(audit_issue=audit_issue)
                 with \
                      mock.patch("automation.dispatcher.fetch_and_verify"), \
                      mock.patch("automation.dispatcher.verify_base"), \

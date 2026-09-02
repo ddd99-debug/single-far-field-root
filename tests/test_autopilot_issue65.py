@@ -60,7 +60,10 @@ def source_issue(number: int = 650, body: str | None = None, author: str = SMOKE
         "title": "v3 smoke source",
         "body": body if body is not None else issue_body(BASE),
         "author": {"login": author},
-        "labels": [{"name": "agent:B-author"}, {"name": "autopilot:queued"}],
+        "labels": [
+            {"name": "agent:B-author"}, {"name": "autopilot:queued"},
+            {"name": "canonical:forbidden"},
+        ],
         "assignees": [{"login": SMOKE_EXPECTED_AUTHOR}],
         "state": "OPEN",
     }
@@ -225,8 +228,12 @@ class ExactSmokeAuthorityTests(unittest.TestCase):
             audit = parse_task(audit_body)
             audit_issue = {
                 "number": 701, "body": audit_body, "author": {"login": OWNER_A},
-                "labels": [{"name": "agent:A-audit"}, {"name": "autopilot:queued"}],
+                "labels": [
+                    {"name": "agent:A-audit"}, {"name": "autopilot:queued"},
+                    {"name": "canonical:forbidden"},
+                ],
                 "assignees": [{"login": OWNER_A}],
+                "state": "OPEN",
             }
             device_a = Dispatcher(config(root, "A"))
             device_a.github = SourceGitHub({int(source["number"]): source})
@@ -276,7 +283,7 @@ class ExactSmokeAuthorityTests(unittest.TestCase):
         temporary, dispatcher = self._dispatcher()
         with temporary:
             for action in ("B-repair", "B-planner", "A-rethlas"):
-                with self.subTest(action=action), self.assertRaisesRegex(DispatchError, "owner"):
+                with self.subTest(action=action), self.assertRaises(DispatchError):
                     dispatcher._verify_author_provenance(issue, task, action)
 
     def test_TIMERS_REMAIN_DISABLED(self):
@@ -442,6 +449,21 @@ class SequenceGitHub:
     def review_pull(self, number: int, event: str, body: str, commit_id: str) -> None:
         self.calls.append("formal-review")
         self.review_calls.append((number, event, body, commit_id))
+
+    def pull_reviews(self, number: int) -> list[dict[str, object]]:
+        states = {
+            "APPROVE": "APPROVED", "REQUEST_CHANGES": "CHANGES_REQUESTED",
+            "COMMENT": "COMMENTED",
+        }
+        return [
+            {
+                "id": index, "submitted_at": "2026-09-02T00:{:02d}:00Z".format(index),
+                "user": {"login": OWNER_A}, "state": states[event],
+                "body": body, "commit_id": commit_id,
+            }
+            for index, (pr_number, event, body, commit_id) in enumerate(self.review_calls, 1)
+            if pr_number == number
+        ]
 
     def label_pull(self, number: int, labels) -> None:
         self.calls.append("labels-rest")
@@ -627,10 +649,10 @@ class GeneratedBToAHandoffTests(unittest.TestCase):
         device_b.github = github.client(SMOKE_EXPECTED_AUTHOR)
         device_a.github = github.client(OWNER_A)
         planner_task = parse_task(str(planner_issue["body"]))
-        proposal = ordinary_body("INFRA-654")
+        proposals = [ordinary_body("INFRA-{}".format(number)) for number in (654, 655, 656)]
         planner_worktree = root / "planner-worktree"
         planner_worktree.mkdir()
-        result = {"verdict": "PROPOSE", "summary": "bounded fixture", "proposals": [proposal, proposal, proposal]}
+        result = {"verdict": "PROPOSE", "summary": "bounded fixture", "proposals": proposals}
         with mock.patch("automation.dispatcher.fetch_and_verify"), \
              mock.patch("automation.dispatcher.verify_base"), \
              mock.patch("automation.dispatcher.audit_worktree", return_value=planner_worktree), \

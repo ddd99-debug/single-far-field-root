@@ -245,9 +245,14 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
 
     def test_post_merge_label_alone_does_not_trigger(self):
         class FakeGitHub:
-            def __init__(self): self.created = []
+            def __init__(self): self.created = []; self.pr = None
             def merged_pull_requests(self):
-                return [{"number": 70, "baseRefName": "main", "author": {"login": "yuezidd-eng"}, "labels": [{"name": "autopilot:merge-ready"}, {"name": "human:merge-required"}], "body": "NEW_MATHEMATICS = ALLOWED_CANDIDATE", "mergeCommit": {"oid": "c" * 40}}]
+                self.pr = {"number": 70, "baseRefName": "main", "author": {"login": "yuezidd-eng"}, "labels": [{"name": "autopilot:merge-ready"}, {"name": "human:merge-required"}], "body": "NEW_MATHEMATICS = ALLOWED_CANDIDATE", "mergeCommit": {"oid": "c" * 40}}
+                return [self.pr]
+            def pull(self, number):
+                if self.pr is None or self.pr["number"] != number:
+                    raise AssertionError("unexpected merged PR read")
+                return self.pr
             def issue_with_marker(self, marker): return any(marker in body for _, body in self.created)
             def create_issue(self, title, body, assignee, labels): self.created.append((title, body)); return {"url": "https://example.invalid"}
         dispatcher = Dispatcher(config())

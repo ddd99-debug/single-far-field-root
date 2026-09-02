@@ -21,7 +21,7 @@ STATES = frozenset({
 _ALLOWED = {
     "queued": {"claimed", "blocked"},
     "claimed": {"running", "blocked"},
-    "running": {"review", "repair", "merge-ready", "blocked"},
+    "running": {"review", "repair", "merge-ready", "blocked", "completed"},
     "review": {"repair", "merge-ready", "blocked", "completed"},
     "repair": {"claimed", "blocked", "review"},
     "merge-ready": {"completed"},
@@ -106,7 +106,37 @@ class JobLedger:
             raise StateError("ledger is unreadable: " + str(self.path)) from error
         if not isinstance(value, dict):
             raise StateError("ledger root must be an object")
+        for key, record in value.items():
+            if not isinstance(key, str) or not key:
+                raise StateError("ledger key must be a non-empty string")
+            self._validate_record(record)
         return value
+
+    @staticmethod
+    def _validate_record(raw: object) -> None:
+        """Reject corrupted counters or states before they can grant a replay."""
+        if not isinstance(raw, dict):
+            raise StateError("ledger record must be an object")
+        known = {"state", "mutations", "repair_cycles", "chain_count", "head"}
+        if set(raw) - known:
+            raise StateError("ledger record contains unknown fields")
+        state = raw.get("state", "queued")
+        mutations = raw.get("mutations", [])
+        repair_cycles = raw.get("repair_cycles", 0)
+        chain_count = raw.get("chain_count", 0)
+        head = raw.get("head", "")
+        if not isinstance(state, str) or state not in STATES:
+            raise StateError("ledger record has an unknown state")
+        if (not isinstance(mutations, list) or
+                any(not isinstance(item, str) or not item or len(item) > 240 for item in mutations) or
+                len(mutations) != len(set(mutations))):
+            raise StateError("ledger mutation history is malformed")
+        for name, count in (("repair_cycles", repair_cycles), ("chain_count", chain_count)):
+            if not isinstance(count, int) or isinstance(count, bool) or count < 0:
+                raise StateError("ledger {} is malformed".format(name))
+        if (not isinstance(head, str) or
+                (head and (len(head) != 40 or any(character not in "0123456789abcdef" for character in head)))):
+            raise StateError("ledger head is malformed")
 
     def _save(self, value: dict[str, dict[str, object]]) -> None:
         self.state_dir.mkdir(parents=True, exist_ok=True)
@@ -138,6 +168,7 @@ class JobLedger:
     def update(self, key: str, record: JobRecord) -> None:
         if record.state not in STATES:
             raise StateError("cannot store an unknown state")
+        self._validate_record(record.as_dict())
         with process_lock(self.lock_path):
             ledger = self._load()
             ledger[key] = record.as_dict()
@@ -167,6 +198,8 @@ class JobLedger:
             return True
 
     def bump_repair(self, key: str, maximum: int) -> int:
+        if not isinstance(maximum, int) or isinstance(maximum, bool) or maximum < 1:
+            raise StateError("maximum repair cycles must be a positive integer")
         record = self.get(key)
         if record.repair_cycles >= maximum:
             raise StateError("maximum repair cycles reached")
@@ -175,6 +208,8 @@ class JobLedger:
         return record.repair_cycles
 
     def bump_chain(self, key: str, maximum: int) -> int:
+        if not isinstance(maximum, int) or isinstance(maximum, bool) or maximum < 1:
+            raise StateError("maximum automatic chain must be a positive integer")
         record = self.get(key)
         if record.chain_count >= maximum:
             raise StateError("maximum automatic chain reached; human checkpoint required")
