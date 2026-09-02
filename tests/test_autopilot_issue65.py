@@ -41,12 +41,12 @@ def profiles() -> dict[str, Profile]:
     }
 
 
-def config(root: Path, role: str) -> Config:
+def config(root: Path, role: str, planner: bool = False) -> Config:
     login = OWNER_A if role == "A" else SMOKE_EXPECTED_AUTHOR
     return Config(
         role, REPOSITORY, root / ("clone-" + role), login, "gh", "codex",
         root / ("worktrees-" + role), root / ("state-" + role), root / ("events-" + role),
-        1, 2, 3, False, False, ["disabled"], profiles(), {},
+        1, 2, 3, planner, False, ["disabled"], profiles(), {},
         {
             "MATHEMATICAL": ("Validate research PR policy",),
             "INFRASTRUCTURE": ("Validate research PR policy", "test"),
@@ -80,6 +80,20 @@ VALIDATIONS = autopilot_tests
 TASK_KIND = INFRASTRUCTURE
 EXPECTED_PR_AUTHOR = yuezidd-eng
 """.format(task_id=task_id, base=BASE)
+
+
+def planner_body(task_id: str = "PLAN-650") -> str:
+    return """TASK_ID = {task_id}
+DEVICE = B
+ACCOUNT = yuezidd-eng
+BASE_BRANCH = main
+BASE_COMMIT = {base}
+TARGET_BRANCH = infra/{task_lower}
+CANONICAL_CONTROL_WRITE = FORBIDDEN
+RETHLAS_REQUIRED = FALSE
+ALLOWED_PATHS = automation/**
+TASK_KIND = INFRASTRUCTURE
+""".format(task_id=task_id, task_lower=task_id.lower(), base=BASE)
 
 
 def mathematical_body() -> str:
@@ -141,7 +155,7 @@ class ExactSmokeAuthorityTests(unittest.TestCase):
         self.assertEqual(payload["source_author"], SMOKE_EXPECTED_AUTHOR)
         self.assertEqual(payload["source_issue"], issue["number"])
 
-    def test_owner_contract_encoding_remains_byte_compatible(self):
+    def test_OWNER_AUTHORED_EXISTING_CHAINS_CONTRACT_ENCODING_UNCHANGED(self):
         body = ordinary_body()
         owner = source_issue(651, body, OWNER_A)
         temporary, dispatcher = self._dispatcher()
@@ -156,7 +170,7 @@ class ExactSmokeAuthorityTests(unittest.TestCase):
         self.assertEqual(encoded, base64.urlsafe_b64encode(raw).decode("ascii"))
         self.assertEqual(digest, hashlib.sha256(raw).hexdigest())
 
-    def test_b_authored_ordinary_infrastructure_and_mathematics_are_rejected(self):
+    def test_NONOWNER_ORDINARY_TASKS_REJECTED(self):
         self._assert_nonowner_rejected(source_issue(652, ordinary_body()))
         self._assert_nonowner_rejected(source_issue(653, mathematical_body()))
 
@@ -256,16 +270,16 @@ class ExactSmokeAuthorityTests(unittest.TestCase):
             with self.assertRaises(DispatchError):
                 dispatcher._read_root_contract(audit)
 
-    def test_nonowner_cannot_authorize_repair_planner_root_gate_or_rethlas(self):
+    def test_nonowner_cannot_authorize_repair_planner_or_rethlas(self):
         issue = source_issue(671, ordinary_body("INFRA-671"), SMOKE_EXPECTED_AUTHOR)
         task = parse_task(str(issue["body"]))
         temporary, dispatcher = self._dispatcher()
         with temporary:
-            for action in ("B-repair", "B-planner", "A-audit", "A-root-gate", "A-rethlas"):
+            for action in ("B-repair", "B-planner", "A-rethlas"):
                 with self.subTest(action=action), self.assertRaisesRegex(DispatchError, "owner"):
                     dispatcher._verify_author_provenance(issue, task, action)
 
-    def test_timers_remain_disabled_in_the_issue65_authority_repair(self):
+    def test_TIMERS_REMAIN_DISABLED(self):
         root = Path(__file__).resolve().parents[1]
         for name in ("install_device_a.sh", "install_device_b.sh"):
             text = (root / "automation" / name).read_text(encoding="utf-8")
@@ -299,8 +313,30 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
         )
 
 
+class SequenceGitHubClient:
+    """One authenticated Device-A or Device-B view of the shared fake GitHub."""
+
+    def __init__(self, backend: "SequenceGitHub", authenticated_login: str):
+        self.backend = backend
+        self.authenticated_login = authenticated_login
+
+    def create_issue(self, title: str, body: str, assignee: str, labels) -> dict[str, object]:
+        return self.backend._create_issue(self.authenticated_login, title, body, assignee, labels)
+
+    def create_pull(self, title: str, body: str, branch: str, draft: bool = True) -> dict[str, object]:
+        return self.backend._create_pull(self.authenticated_login, title, body, branch, draft)
+
+    def __getattr__(self, name: str):
+        return getattr(self.backend, name)
+
+
 class SequenceGitHub:
-    """In-memory two-device GitHub fixture; it never merges or runs a timer."""
+    """Shared fake GitHub with separate immutable Device-A/B authenticated actors.
+
+    An Issue's ``author`` is the client that created it; ``assignees`` are a
+    distinct field.  The fixture deliberately rejects a shared implicit
+    creator so a future test cannot accidentally model A's assignee as author.
+    """
 
     def __init__(self, source: dict[str, object]):
         self.issues = {int(source["number"]): source}
@@ -313,6 +349,11 @@ class SequenceGitHub:
         self.labels: set[str] = set()
         self.pr: dict[str, object] | None = None
         self.next_issue = 701
+
+    def client(self, authenticated_login: str) -> SequenceGitHubClient:
+        if authenticated_login not in {OWNER_A, SMOKE_EXPECTED_AUTHOR}:
+            raise AssertionError("unexpected fixture authenticated actor")
+        return SequenceGitHubClient(self, authenticated_login)
 
     def issue(self, number: int) -> dict[str, object]:
         self.calls.append("source-read:{}".format(number))
@@ -339,12 +380,13 @@ class SequenceGitHub:
         self.calls.append("pr-read-branch")
         return self.pr if self.pr is not None and self.pr["headRefName"] == branch else None
 
-    def create_pull(self, _title: str, _body: str, branch: str, draft: bool = True) -> dict[str, object]:
+    def _create_pull(self, creator: str, _title: str, _body: str, branch: str,
+                     draft: bool = True) -> dict[str, object]:
         self.calls.append("pr-create")
         self.pr = {
             "number": 700, "state": "OPEN", "isDraft": draft,
             "headRefOid": HEAD, "headRefName": branch, "baseRefName": "main",
-            "author": {"login": SMOKE_EXPECTED_AUTHOR},
+            "author": {"login": creator},
             "headRepository": {"nameWithOwner": REPOSITORY},
         }
         return self.pr
@@ -373,12 +415,20 @@ class SequenceGitHub:
             raise AssertionError("unexpected ready")
         self.pr["isDraft"] = False
 
-    def create_issue(self, title: str, body: str, assignee: str, labels) -> dict[str, object]:
-        self.calls.append("audit-create" if "agent:A-audit" in labels else "repair-create")
+    def _create_issue(self, creator: str, title: str, body: str, assignee: str,
+                      labels) -> dict[str, object]:
+        if "agent:A-audit" in labels:
+            self.calls.append("audit-create")
+        elif "agent:A-root-gate" in labels:
+            self.calls.append("root-gate-create")
+        elif "agent:B-repair" in labels:
+            self.calls.append("repair-create")
+        else:
+            self.calls.append("issue-create")
         number = self.next_issue
         self.next_issue += 1
         issue = {
-            "number": number, "title": title, "body": body, "author": {"login": OWNER_A},
+            "number": number, "title": title, "body": body, "author": {"login": creator},
             "labels": [{"name": name} for name in labels], "assignees": [{"login": assignee}],
             "state": "OPEN",
         }
@@ -409,8 +459,8 @@ class ExactSmokeProductionSequenceTests(unittest.TestCase):
         github = SequenceGitHub(source)
         device_b = Dispatcher(config(root, "B"))
         device_a = Dispatcher(config(root, "A"))
-        device_b.github = github
-        device_a.github = github
+        device_b.github = github.client(SMOKE_EXPECTED_AUTHOR)
+        device_a.github = github.client(OWNER_A)
         root_task = parse_task(str(source["body"]))
         author_result = {
             "verdict": "SUCCESS", "summary": "smoke fixture", "commit_message": "fixture smoke",
@@ -464,9 +514,13 @@ class ExactSmokeProductionSequenceTests(unittest.TestCase):
             device_a._audit(audit_issue, audit_task)
         return github, device_b, device_a, source
 
-    def test_actual_b_authored_v3_source_completes_two_device_production_sequence(self):
+    def test_REAL_B_CREATED_A_AUDIT_AUTHOR__A_AUDIT_ASSIGNEE__EXACT_GENERATED_A_AUDIT_ACCEPTED__EXACT_B_SMOKE_TWO_DEVICE_SEQUENCE__FORMAL_REVIEW_BOUND_TO_EXACT_HEAD__NO_AUTO_MERGE(self):
         github, _device_b, _device_a, source = self._run_sequence("APPROVE")
         self.assertEqual(source["author"], {"login": SMOKE_EXPECTED_AUTHOR})
+        audits = [item for item in github.created if "agent:A-audit" in {label["name"] for label in item["labels"]}]
+        self.assertEqual(len(audits), 1)
+        self.assertEqual(audits[0]["author"], {"login": SMOKE_EXPECTED_AUTHOR})
+        self.assertEqual(audits[0]["assignees"], [{"login": OWNER_A}])
         self.assertEqual(github.reviewer_requests, [700])
         self.assertTrue(all(head == HEAD for head in github.check_heads))
         self.assertEqual(len(github.review_calls), 1)
@@ -487,7 +541,7 @@ class ExactSmokeProductionSequenceTests(unittest.TestCase):
         self.assertFalse(any("merge" in call for call in github.calls))
 
     def test_smoke_request_changes_carries_exact_b_contract_through_one_bounded_repair_replay(self):
-        github, device_b, _device_a, source = self._run_sequence("REQUEST_CHANGES")
+        github, device_b, device_a, source = self._run_sequence("REQUEST_CHANGES")
         repairs = [item for item in github.created if "agent:B-repair" in {label["name"] for label in item["labels"]}]
         self.assertEqual(len(repairs), 1)
         repair_issue = repairs[0]
@@ -510,6 +564,131 @@ class ExactSmokeProductionSequenceTests(unittest.TestCase):
         self.assertEqual(re_audit.raw["REPAIR_CYCLE"], "1")
         self.assertIn("ROOT_AUTHOR_CONTRACT_B64", re_audit.raw)
         self.assertEqual(source["author"], {"login": SMOKE_EXPECTED_AUTHOR})
+        self.assertEqual(reaudits[-1]["author"], {"login": SMOKE_EXPECTED_AUTHOR})
+        self.assertEqual(reaudits[-1]["assignees"], [{"login": OWNER_A}])
+        with mock.patch("automation.dispatcher.fetch_and_verify"), \
+             mock.patch("automation.dispatcher.current_head", return_value=BASE):
+            device_a._validate_task_identity(reaudits[-1], re_audit, "A-audit")
+
+
+class GeneratedBToAHandoffTests(unittest.TestCase):
+    """Adversarial provenance tests for the two narrow B-created A handoffs."""
+
+    def _new_audit_handoff(self, source: dict[str, object] | None = None):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        source = source or source_issue()
+        github = SequenceGitHub(source)
+        device_b = Dispatcher(config(root, "B"))
+        device_a = Dispatcher(config(root, "A"))
+        device_b.github = github.client(SMOKE_EXPECTED_AUTHOR)
+        device_a.github = github.client(OWNER_A)
+        source_task = parse_task(str(source["body"]))
+        github.pr = {
+            "number": 700, "state": "OPEN", "isDraft": False,
+            "headRefOid": HEAD, "headRefName": source_task.target_branch,
+            "baseRefName": "main", "author": {"login": SMOKE_EXPECTED_AUTHOR},
+            "headRepository": {"nameWithOwner": REPOSITORY},
+        }
+        with mock.patch("automation.dispatcher.fetch_and_verify"), \
+             mock.patch("automation.dispatcher.current_head", return_value=BASE):
+            device_b._create_audit_issue(source_task, github.pr, source)
+        audit_issue = next(
+            item for item in github.created
+            if "agent:A-audit" in {label["name"] for label in item["labels"]}
+        )
+        return github, device_b, device_a, source, audit_issue
+
+    @staticmethod
+    def _accept_audit(device_a: Dispatcher, audit_issue: dict[str, object]) -> None:
+        with mock.patch("automation.dispatcher.fetch_and_verify"), \
+             mock.patch("automation.dispatcher.current_head", return_value=BASE):
+            device_a._validate_task_identity(
+                audit_issue, parse_task(str(audit_issue["body"])), "A-audit",
+            )
+
+    def _new_root_gate_handoff(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        planner_issue = {
+            "number": 720, "title": "owner planner source", "body": planner_body(),
+            "author": {"login": OWNER_A},
+            "labels": [
+                {"name": "agent:B-planner"}, {"name": "autopilot:queued"},
+                {"name": "canonical:forbidden"},
+            ],
+            "assignees": [{"login": SMOKE_EXPECTED_AUTHOR}], "state": "OPEN",
+        }
+        github = SequenceGitHub(planner_issue)
+        device_b = Dispatcher(config(root, "B", planner=True))
+        device_a = Dispatcher(config(root, "A"))
+        device_b.github = github.client(SMOKE_EXPECTED_AUTHOR)
+        device_a.github = github.client(OWNER_A)
+        planner_task = parse_task(str(planner_issue["body"]))
+        proposal = ordinary_body("INFRA-654")
+        planner_worktree = root / "planner-worktree"
+        planner_worktree.mkdir()
+        result = {"verdict": "PROPOSE", "summary": "bounded fixture", "proposals": [proposal, proposal, proposal]}
+        with mock.patch("automation.dispatcher.fetch_and_verify"), \
+             mock.patch("automation.dispatcher.verify_base"), \
+             mock.patch("automation.dispatcher.audit_worktree", return_value=planner_worktree), \
+             mock.patch("automation.dispatcher.changed_paths", return_value=[]), \
+             mock.patch.object(device_b.codex, "run", return_value=result):
+            device_b._validate_task_identity(planner_issue, planner_task, "B-planner")
+            device_b._planner(planner_issue, planner_task)
+        root_gate_issue = next(
+            item for item in github.created
+            if "agent:A-root-gate" in {label["name"] for label in item["labels"]}
+        )
+        return github, device_b, device_a, planner_issue, root_gate_issue
+
+    @staticmethod
+    def _accept_root_gate(device_a: Dispatcher, root_gate_issue: dict[str, object]) -> None:
+        device_a._validate_task_identity(
+            root_gate_issue, parse_task(str(root_gate_issue["body"])), "A-root-gate",
+        )
+
+    def test_REAL_B_CREATED_A_AUDIT_AUTHOR__A_AUDIT_ASSIGNEE__EXACT_GENERATED_A_AUDIT_ACCEPTED(self):
+        _github, _device_b, device_a, _source, audit_issue = self._new_audit_handoff()
+        self.assertEqual(audit_issue["author"], {"login": SMOKE_EXPECTED_AUTHOR})
+        self.assertEqual(audit_issue["assignees"], [{"login": OWNER_A}])
+        self._accept_audit(device_a, audit_issue)
+
+    def test_ARBITRARY_B_AUTHORED_A_AUDIT_REJECTED(self):
+        github, _device_b, device_a, _source, audit_issue = self._new_audit_handoff()
+        rejected = dict(audit_issue)
+        rejected["number"] = 702
+        rejected["body"] = str(audit_issue["body"]).replace(
+            "ALLOWED_PATHS = audit/**", "ALLOWED_PATHS = automation/**", 1,
+        )
+        github.issues[702] = rejected
+        with self.assertRaisesRegex(DispatchError, "canonical"):
+            self._accept_audit(device_a, rejected)
+
+    def test_REAL_B_CREATED_A_ROOT_GATE_AUTHOR__EXACT_GENERATED_A_ROOT_GATE_ACCEPTED(self):
+        _github, _device_b, device_a, _planner, root_gate_issue = self._new_root_gate_handoff()
+        self.assertEqual(root_gate_issue["author"], {"login": SMOKE_EXPECTED_AUTHOR})
+        self.assertEqual(root_gate_issue["assignees"], [{"login": OWNER_A}])
+        self._accept_root_gate(device_a, root_gate_issue)
+
+    def test_ARBITRARY_B_AUTHORED_A_ROOT_GATE_REJECTED(self):
+        github, _device_b, device_a, _planner, root_gate_issue = self._new_root_gate_handoff()
+        rejected = dict(root_gate_issue)
+        rejected["number"] = 722
+        rejected["body"] = str(root_gate_issue["body"]).replace(
+            "ALLOWED_PATHS = automation/**", "ALLOWED_PATHS = audit/**", 1,
+        )
+        github.issues[722] = rejected
+        with self.assertRaises(DispatchError):
+            self._accept_root_gate(device_a, rejected)
+
+    def test_OWNER_AUTHORED_EXISTING_CHAINS_UNCHANGED(self):
+        owner_source = source_issue(651, ordinary_body("INFRA-651"), OWNER_A)
+        _github, device_b, device_a, source, audit_issue = self._new_audit_handoff(owner_source)
+        device_b._validate_task_identity(source, parse_task(str(source["body"])), "B-author")
+        self._accept_audit(device_a, audit_issue)
 
 
 if __name__ == "__main__":

@@ -18,11 +18,22 @@ and (where applicable) the exact PR head. Every process takes a per-role local
 lock and records a JSON ledger keyed by repository, issue, task, role, and head.
 Stable hidden comment markers make comments and spawned audit/repair issues
 idempotent across crashes. A stale GitHub label cannot rerun a ledger-terminal
-job. The sole non-owner author exception is the post-merge smoke issue: its
-complete v3 metadata is SHA-256-bound to freshly fetched `origin/main`. Its
+job. The sole non-owner *source-task* exception is the post-merge smoke issue:
+its complete v3 metadata is SHA-256-bound to freshly fetched `origin/main`. Its
 branch is deterministically base-qualified as
 `infra/autopilot-smoke-output-<first-12-base-hex>`, so a copied marker,
 static-v2 branch, stale base, or widened path is not authority.
+
+GitHub keeps an Issue creator immutable and separate from its assignee. Thus a
+Device B `issue create --assignee ddd99-debug` call creates a B-authored,
+A-assigned Issue. The dispatcher admits such a non-owner A-audit or A-root-gate
+only when its full canonical dispatcher-generated handoff body, unique marker,
+assignee, active state labels, and live upstream contract all verify. Audit
+handoffs additionally bind the exact source Issue, immutable root contract,
+PR number and HEAD, and chain ID; root-gates bind an owner-issued bounded
+planner source and exactly three bounded proposals. Every ordinary externally
+supplied non-owner task, and every lookalike B-authored audit/root-gate Issue,
+fails closed.
 
 Task bodies are parsed as a strict single-line metadata grammar. They are never
 shell-evaluated. Validation names select fixed command arrays from private local

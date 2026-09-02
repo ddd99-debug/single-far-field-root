@@ -217,6 +217,12 @@ class GitHubCLI:
         self.run("issue", "comment", str(number), "--repo", self.repository, "--body", _safe_text(body, "comment"))
 
     def create_issue(self, title: str, body: str, assignee: str, labels: Iterable[str]) -> dict[str, Any]:
+        """Create as the authenticated ``gh`` actor and assign independently.
+
+        GitHub derives the immutable Issue author from the current CLI session;
+        the ``assignee`` flag names only the recipient and is never author
+        provenance.
+        """
         arguments = ["issue", "create", "--repo", self.repository, "--title", _safe_text(title, "issue title"), "--body", _safe_text(body, "issue body"), "--assignee", assignee]
         for label in labels:
             arguments.extend(("--label", label))
