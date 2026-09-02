@@ -95,6 +95,11 @@ A runnable issue needs the strict metadata defined in
 correct assignee/labels/device/account, an allowlist, and configured validation
 names. The dispatcher creates or verifies the required labels on each cycle.
 It checks all local and GitHub identities before a mutation.
+Generated validation profiles are fixed argv arrays rooted at the staged
+installer's resolved absolute Python executable. They run with `shell=False`;
+unittest uses its `discover -s tests -p test_autopilot_*.py` arguments rather
+than shell glob expansion. A failed validation produces only a bounded,
+credential- and email-redacted diagnostic.
 
 Author work opens a draft PR, runs configured local tests, waits for the exact
 task-class GitHub checks before and after readiness (math: policy only;
@@ -117,8 +122,10 @@ The helper creates a queued Device B infrastructure issue limited to
 canonical source-issue labels; a missing label stops at
 `LABEL_BOOTSTRAP_INCOMPLETE` and it never creates labels itself. It uses a
 versioned SHA-256-bound complete metadata contract at the freshly fetched
-`origin/main` head; a copied marker prefix or any changed path/branch/base is
-rejected. Its normal B-to-A flow must stop at
+`origin/main` head. The v3 target branch is
+`infra/autopilot-smoke-output-<first-12-base-hex>`, derived only after the
+entire base SHA validates; a copied marker prefix, static v2 branch, or any
+changed path/branch/base is rejected. Its normal B-to-A flow must stop at
 `human:merge-required`. It must not be merged and it must not touch research,
 control, evidence, rounds, or inbox paths.
 

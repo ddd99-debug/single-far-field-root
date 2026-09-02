@@ -16,8 +16,10 @@ have installed it. Do not run it from the implementation PR.
 
 2. Confirm GitHub created one `agent:B-author` / `autopilot:queued` issue whose
    metadata allowlist is only `automation/smoke-output/**`, its base equals the
-   freshly fetched `origin/main`, and its versioned marker contains the exact
-   SHA-256 contract digest.
+   freshly fetched `origin/main`, its v3 branch is
+   `infra/autopilot-smoke-output-<first-12-base-hex>`, and its versioned marker
+   contains the exact SHA-256 contract digest. A retained static-v2 worktree is
+   not a valid target and must not be reused or cleaned.
 3. Run the Device B dispatcher once. It should claim the issue, create a draft
    infrastructure PR, run its named tests, await Actions, request Device A,
    mark the PR ready only when checks pass, and create one fixed-head audit

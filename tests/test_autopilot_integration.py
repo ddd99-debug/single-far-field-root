@@ -189,7 +189,7 @@ ALLOWED_PATHS = automation/smoke-output/**
             try:
                 dispatcher = Dispatcher(Config.from_toml(config))
                 with mock.patch("automation.dispatcher.fetch_and_verify"):
-                    self.assertEqual(dispatcher.run_once(), 1)
+                    self.assertEqual(dispatcher.run_once(), 0)
                     self.assertEqual(dispatcher.run_once(), 0)
             finally:
                 os.environ.clear(); os.environ.update(prior)

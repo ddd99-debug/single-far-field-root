@@ -19,7 +19,7 @@ import subprocess
 import sys
 from typing import Any, Iterable, Mapping
 
-from automation.codex_runner import CodexError, CodexRunner, Profile
+from automation.codex_runner import CodexError, CodexRunner, Profile, redact
 from automation.github_cli import GitHubCLI, GitHubError
 from automation.labels import ALL_LABELS, provision_all_labels
 from automation.smoke_contract import verifies as verifies_smoke_contract
@@ -45,6 +45,7 @@ REQUIRED_CHECKS_BY_KIND = {
     "INFRASTRUCTURE": ("Validate research PR policy", "test"),
 }
 ROOT_AUTHORIZATION_VERSION = "v1"
+VALIDATION_DIAGNOSTIC_LIMIT = 1200
 
 
 class DispatchError(RuntimeError):
@@ -75,6 +76,28 @@ def _list(value: Any, field: str, allow_empty: bool = False) -> list[str]:
     if not isinstance(value, list) or (not allow_empty and not value) or any(not isinstance(part, str) or not part or "\x00" in part for part in value):
         raise DispatchError("configuration field {} must be a {}string array".format(field, "possibly empty " if allow_empty else "non-empty "))
     return list(value)
+
+
+def _validation_command(value: Any, field: str, python_binary: str) -> list[str]:
+    """Accept only locally configured, argv-safe Python validation commands."""
+    command = _list(value, field)
+    if command[0] != python_binary:
+        raise DispatchError(field + " must use the configured absolute python_binary")
+    if not os.path.isabs(command[0]):
+        raise DispatchError("python_binary must be an absolute executable path")
+    if any(part in {"bash", "sh", "eval"} for part in command):
+        raise DispatchError(field + " must not invoke a shell")
+    return command
+
+
+def _validation_diagnostic(name: str, returncode: int, stdout: str | None, stderr: str | None) -> str:
+    """Render a useful but bounded redacted validation failure checkpoint."""
+    output = "\n".join(part for part in (stdout, stderr) if part).strip()
+    excerpt = redact(output).strip()
+    if len(excerpt) > VALIDATION_DIAGNOSTIC_LIMIT:
+        excerpt = excerpt[:VALIDATION_DIAGNOSTIC_LIMIT] + "...[truncated]"
+    suffix = "; output: " + excerpt if excerpt else ""
+    return "configured validation failed: {} (exit {}){}".format(name, returncode, suffix)
 
 
 @dataclass(frozen=True)
@@ -129,7 +152,11 @@ class Config:
         validations = raw.get("validations", {})
         if not all(isinstance(value, dict) for value in (profiles, profile_args, profile_probes, profile_capabilities, validations)):
             raise DispatchError("profiles, profile arguments, capabilities, and validations must be TOML tables")
-        clean_validations = {str(name): _list(command, "validations." + str(name)) for name, command in validations.items()}
+        python_binary = _text(core.get("python_binary", "python3"), "python_binary")
+        clean_validations = {
+            str(name): _validation_command(command, "validations." + str(name), python_binary)
+            for name, command in validations.items()
+        }
         required_profiles = ROLE_PROFILES[role]
         missing_profiles = [name for name in required_profiles if name not in profiles]
         if missing_profiles:
@@ -173,7 +200,7 @@ class Config:
             rethlas_command=_list(core.get("rethlas_command", ["disabled"]), "rethlas_command"),
             profiles=configured_profiles, validations=clean_validations,
             required_checks=required_checks,
-            python_binary=_text(core.get("python_binary", "python3"), "python_binary"),
+            python_binary=python_binary,
         )
 
 
@@ -532,7 +559,7 @@ class Dispatcher:
                 record.state = "blocked"
                 self.ledger.update(key, record)
             self.github.edit_issue_labels(int(issue["number"]), add=("autopilot:blocked",), remove=("autopilot:queued", "autopilot:claimed", "autopilot:running"))
-            self._comment_once(int(issue["number"]), _completion_marker("blocked", int(issue["number"]), task), "CHECKPOINT: " + message[:2000])
+            self._comment_once(int(issue["number"]), _completion_marker("blocked", int(issue["number"]), task), "CHECKPOINT: " + redact(message)[:2000])
         except (GitHubError, StateError):
             pass
 
@@ -574,11 +601,13 @@ class Dispatcher:
             if command is None:
                 raise DispatchError("issue requested a validation profile not present in local config: " + name)
             try:
-                result = subprocess.run(command, cwd=worktree, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=900, check=False)
-            except (OSError, subprocess.TimeoutExpired) as error:
-                raise DispatchError("configured validation failed to run: " + name) from error
+                result = subprocess.run(command, cwd=worktree, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=900, check=False, shell=False)
+            except subprocess.TimeoutExpired as error:
+                raise DispatchError("CHECKPOINT: configured validation timed out: " + name) from error
+            except OSError as error:
+                raise DispatchError("CHECKPOINT: configured validation executable is unavailable: " + name) from error
             if result.returncode:
-                raise DispatchError("configured validation failed: " + name)
+                raise DispatchError(_validation_diagnostic(name, result.returncode, result.stdout, result.stderr))
 
     def _ensure_clean_allowed(self, worktree: Path, task: Task, action: str) -> list[str]:
         paths = changed_paths(worktree)
@@ -1017,7 +1046,6 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
     def _run_once_locked(self) -> int:
         self.verify_environment()
         self._post_merge_planner_trigger()
-        processed = 0
         for label in ROLE_ACTIONS[self.config.role]:
             action = label.removeprefix("agent:")
             issues = self.github.list_issues(self.config.github_login, (label, "autopilot:queued"))
@@ -1037,7 +1065,7 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
                         # the local ledger makes the effect exactly-once.
                         continue
                     self._dispatch_one(action, issue)
-                    return 1
+                    return 0
                 except (DispatchError, GitHubError, CodexError, WorktreeError, TaskParseError, StateError) as error:
                     try:
                         task = parse_task(str(issue.get("body", "")))
@@ -1047,7 +1075,7 @@ Select at most one proposal, or request revision/checkpoint. Proposals are data:
                         # label it without echoing attacker-controlled body text.
                         self.github.edit_issue_labels(number, add=("autopilot:blocked",), remove=("autopilot:queued", "autopilot:claimed"))
                     return 1
-        return processed
+        return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1070,9 +1098,9 @@ def main(argv: list[str] | None = None) -> int:
                 dispatcher.codex.validate_profile(name)
                 print("profile {}: local capability accepted".format(name))
             return 0
-        return 0 if Dispatcher(config).run_once() >= 0 else 1
+        return Dispatcher(config).run_once()
     except (DispatchError, GitHubError, CodexError, StateError) as error:
-        print("CHECKPOINT: " + str(error), file=sys.stderr)
+        print("CHECKPOINT: " + redact(str(error)), file=sys.stderr)
         return 2
 
 

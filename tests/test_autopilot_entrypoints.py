@@ -16,6 +16,7 @@ import unittest
 REPOSITORY = "ddd99-debug/single-far-field-root"
 
 from automation.labels import ALL_LABELS, SMOKE_ISSUE_LABELS
+from automation.dispatcher import Config
 
 
 class _TemporaryFixture:
@@ -286,6 +287,20 @@ class PackageEntrypointSubprocessTests(unittest.TestCase):
                 calls = systemctl_log.read_text(encoding="utf-8")
                 self.assertIn("--user daemon-reload", calls)
                 self.assertNotIn("enable --now", calls)
+
+    def test_staged_installers_regenerate_absolute_shell_free_validation_arrays(self):
+        for role in ("A", "B"):
+            with self.subTest(role=role), self._fixture() as fixture:
+                _temporary, repo, _unrelated, environment, _systemctl_log = fixture
+                config_path = self._install(repo, repo, environment, role)
+                config = Config.from_toml(config_path)
+                python_binary = str((Path(environment["PATH"].split(os.pathsep)[0]) / "python3").resolve())
+                self.assertEqual(config.python_binary, python_binary)
+                self.assertEqual(config.validations["python_compile"][0], python_binary)
+                self.assertEqual(
+                    config.validations["autopilot_tests"],
+                    [python_binary, "-m", "unittest", "discover", "-v", "-s", "tests", "-p", "test_autopilot_*.py"],
+                )
 
     def test_run_once_uses_package_imports_under_minimal_environment(self):
         with self._fixture() as fixture:

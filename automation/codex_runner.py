@@ -18,6 +18,7 @@ class CodexError(RuntimeError):
 
 
 _SECRET = re.compile(r"(?i)(api[_-]?key|token|password|authorization|bearer)\s*([=:])\s*(?:bearer\s+)?[^\s,;]+|\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{16,})\b")
+_EMAIL = re.compile(r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b")
 _ENV_SECRET = re.compile(r"(?i)(token|secret|password|authorization|api[_-]?key|credential)")
 
 
@@ -35,7 +36,8 @@ _SEMVER = re.compile(
 
 def redact(value: str) -> str:
     """Keep useful failure context while removing credential-like values."""
-    return _SECRET.sub(lambda match: ((match.group(1) or "credential") + (match.group(2) or "=") + "[REDACTED]"), value)
+    value = _SECRET.sub(lambda match: ((match.group(1) or "credential") + (match.group(2) or "=") + "[REDACTED]"), value)
+    return _EMAIL.sub("[REDACTED_EMAIL]", value)
 
 
 @dataclass(frozen=True)

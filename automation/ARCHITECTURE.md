@@ -19,12 +19,16 @@ lock and records a JSON ledger keyed by repository, issue, task, role, and head.
 Stable hidden comment markers make comments and spawned audit/repair issues
 idempotent across crashes. A stale GitHub label cannot rerun a ledger-terminal
 job. The sole non-owner author exception is the post-merge smoke issue: its
-complete metadata is SHA-256-bound to freshly fetched `origin/main`, so a marker
-prefix, stale base, or widened path is not authority.
+complete v3 metadata is SHA-256-bound to freshly fetched `origin/main`. Its
+branch is deterministically base-qualified as
+`infra/autopilot-smoke-output-<first-12-base-hex>`, so a copied marker,
+static-v2 branch, stale base, or widened path is not authority.
 
 Task bodies are parsed as a strict single-line metadata grammar. They are never
 shell-evaluated. Validation names select fixed command arrays from private local
-configuration; issue text cannot supply commands. Author worktrees begin at the
+configuration; issue text cannot supply commands. Generated validation arrays
+use the installer's absolute Python path and explicit unittest discovery with
+`shell=False`; failure diagnostics are bounded and redacted. Author worktrees begin at the
 declared base (or fixed audited head for repair), inspect both tracked and
 untracked changes, and reject anything outside the issue allowlist. Core
 research-control paths (`control/`, `rounds/`, `evidence/`, and `inbox/`) are
