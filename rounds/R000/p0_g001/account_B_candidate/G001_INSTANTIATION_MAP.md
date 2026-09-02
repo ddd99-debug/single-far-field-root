@@ -44,12 +44,28 @@ EXACT_STATEMENT = Restrictions of homogeneous harmonic polynomials give a comple
 EXACT_HYPOTHESES = Unit sphere S^2 with its surface measure; complex-valued L^2 functions, and smoothness for the strengthened convergence statement.
 EVIDENCE_MODE = COMPLETE_DERIVATION
 EVIDENCE_PATH_OR_PACKET_MEMBER = G001_RELLICH_COMPONENT.md
-SOURCE_SHA256 = ee2c4e5895cb2f60889c6341222c6c48512299e7765bd6bdc6c3cbdd4b20cc5c
+SOURCE_SHA256 = c873fcd678a649c42d16de9f42ef26ae5537d99da4ae299d5f1967e3cf9b5dec
 EXACT_LOCATION = Section 2, equations (R3)--(R5), including the Fischer-decomposition and polynomial-density argument
 PROJECT_OBJECT = The trace omega -> w(r,omega) for each r>R
 HYPOTHESIS_BY_HYPOTHESIS_INSTANTIATION = AN-SELF-001 makes the exterior trace smooth. The Euclidean polar Laplacian supplies the eigenvalue. Fischer decomposition reduces coordinate polynomials to harmonic restrictions; the explicit lattice approximation argument makes those polynomials dense; orthogonality and Gram--Schmidt give the stated basis.
 CONCLUSION_USED = Coefficientwise radial ODEs are legitimate, and vanishing of all spherical coefficients reconstructs a zero trace.
 SCOPE_NOT_USED = No finite-mode truncation, numerical completeness claim, or unproved interchange of the far-field limit with an infinite series.
+```
+
+## Record RAD-SELF-001
+
+```text
+RESULT_ID = RAD-SELF-001
+EXACT_STATEMENT = For every integer n>=0 and real z>0, the two explicitly defined finite sums H_n^+ and H_n^- solve z^2 H''+2z H'+(z^2-n(n+1))H=0; have W(H_n^+,H_n^-)=-2i/z^2 under W(f,g)=fg'-f'g; obey the derived n=0,1 formulas and three-term recurrence; form a basis for every solution on an interval in z>0; and have the stated fixed-n leading and differentiated asymptotics with outgoing phase (-i)^(n+1), incoming phase i^(n+1), and FF1 factor 1/k after z=kr.
+EXACT_HYPOTHESES = n is a nonnegative integer; z>0; k>0 for the change z=kr; all coefficient sums are finite.
+EVIDENCE_MODE = COMPLETE_DERIVATION
+EVIDENCE_PATH_OR_PACKET_MEMBER = G001_RELLICH_COMPONENT.md
+SOURCE_SHA256 = c873fcd678a649c42d16de9f42ef26ae5537d99da4ae299d5f1967e3cf9b5dec
+EXACT_LOCATION = Section 3, equations (R8)--(R15)
+PROJECT_OBJECT = The two radial modes for each projected coefficient a_nm in equation (R7)
+HYPOTHESIS_BY_HYPOTHESIS_INSTANTIATION = The coefficient ratio in (R8b) cancels every power in the radial ODE for arbitrary n. Real-axis conjugation gives the incoming equation. The finite Laurent leading terms and the exact Wronskian differential identity give -2i/z^2. A factorial identity including all endpoint coefficients proves the retained recurrence. The nonzero initial-data determinant plus the written integral argument gives unique decomposition. Direct finite differentiation and z=kr give the phase, 1/k, and Sommerfeld residuals.
+CONCLUSION_USED = Every a_nm has a unique outgoing/incoming decomposition; Sommerfeld removes its incoming coefficient; FF1 identifies its outgoing coefficient as b_nm=(-i)^(n+1)c_nm/k.
+SCOPE_NOT_USED = No named special-function fact, external citation, symbolic check, finite-mode calculation, uniform-in-n assertion, or exterior boundary condition.
 ```
 
 ## Record AN-SELF-001
@@ -76,10 +92,10 @@ EXACT_STATEMENT = A complex H^1_loc Helmholtz solution on E_R={|x|>R} satisfying
 EXACT_HYPOTHESES = R>0; k>0; distributional homogeneous Helmholtz equation on E_R; L^2 Sommerfeld radiation; FF1 far-field convergence; zero far-field coefficient.
 EVIDENCE_MODE = COMPLETE_DERIVATION
 EVIDENCE_PATH_OR_PACKET_MEMBER = G001_RELLICH_COMPONENT.md
-SOURCE_SHA256 = ee2c4e5895cb2f60889c6341222c6c48512299e7765bd6bdc6c3cbdd4b20cc5c
+SOURCE_SHA256 = c873fcd678a649c42d16de9f42ef26ae5537d99da4ae299d5f1967e3cf9b5dec
 EXACT_LOCATION = REL-SELF-001 and Sections 1--6, equations (R1)--(R23)
 PROJECT_OBJECT = v=w restricted to E_R
-HYPOTHESIS_BY_HYPOTHESIS_INSTANTIATION = TOP-SELF-001 places E_R inside the common PDE component. LIN-SELF-001 supplies the PDE and radiation condition. Equality of complete complex FF1 data gives zero far field. SH-SELF-001 supplies the convergent coefficient expansion. The exact Hankel recurrence fixes (-i)^(n+1)/k, Sommerfeld kills every incoming coefficient, and the zero far field kills every outgoing coefficient.
+HYPOTHESIS_BY_HYPOTHESIS_INSTANTIATION = TOP-SELF-001 places E_R inside the common PDE component. LIN-SELF-001 supplies the PDE and radiation condition. Equality of complete complex FF1 data gives zero far field. SH-SELF-001 supplies the convergent coefficient expansion. RAD-SELF-001 supplies the exact general-n finite-sum radial basis, its unique decomposition, phase, differentiated residuals, and (-i)^(n+1)/k FF1 coefficient. Sommerfeld kills every incoming coefficient, and the zero far field kills every outgoing coefficient.
 CONCLUSION_USED = w=0 on R^3\closure(B_R), the G001-D open zero set.
 SCOPE_NOT_USED = No trace or boundary condition on partial B_R, partial D1, or partial D2; no FF2 factor; no conclusion inside the ball.
 ```
@@ -121,7 +137,7 @@ SCOPE_NOT_USED = No cancellation between different incidences and no obstacle-eq
 \[
 \text{TOP-SELF-001}+\text{LIN-SELF-001}
 \longrightarrow
-\text{AN-SELF-001}+\text{SH-SELF-001}
+\text{AN-SELF-001}+\text{SH-SELF-001}+\text{RAD-SELF-001}
 \longrightarrow
 \text{REL-SELF-001}
 \longrightarrow

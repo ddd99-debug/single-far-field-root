@@ -157,83 +157,320 @@ uncontrolled infinite sum with the PDE.
 
 ## 3. Radial solutions and exact outgoing/incoming asymptotics
 
-Let `\(j_n\)` and `\(y_n\)` be the spherical Bessel functions and set
+We construct the two radial modes rather than importing named special
+functions.  For every integer `\(n\ge0\)`, `\(0\le\ell\le n\)`, and real
+`\(z>0\)`, put
 
 \[
-h_n^{(1)}=j_n+iy_n,\qquad h_n^{(2)}=j_n-iy_n.
+A_{n\ell}:=\frac{(n+\ell)!}{\ell!(n-\ell)!2^\ell},
+\qquad
+\alpha_n:=(-i)^{n+1},\qquad \beta_n:=i^{n+1},
 \]
 
-Their Wronskian is nonzero for positive real argument:
+and define the exact finite sums
 
 \[
-W(h_n^{(1)},h_n^{(2)})(z)=-\frac{2i}{z^2}.
+\begin{aligned}
+H_n^+(z)
+&:=(-i)^{n+1}\frac{e^{iz}}z
+  \sum_{\ell=0}^n
+  i^\ell\frac{(n+\ell)!}
+  {\ell!(n-\ell)!(2z)^\ell},\\
+H_n^-(z)
+&:=\overline{H_n^+(z)}
+=i^{n+1}\frac{e^{-iz}}z
+  \sum_{\ell=0}^n
+  (-i)^\ell\frac{(n+\ell)!}
+  {\ell!(n-\ell)!(2z)^\ell}.
+\end{aligned}
 \tag{R8}
 \]
 
-Thus elementary second-order ODE uniqueness applied to (R7) yields constants
-`\(c_{nm},d_{nm}\in\mathbb C\)` such that
+Everything needed about these functions will now be derived from (R8).
+
+### 3.1 Direct verification of the radial ODE
+
+Fix `\(n\)` and write `\(N=n(n+1)\)`,
 
 \[
-a_{nm}(r)
-=c_{nm}h_n^{(1)}(kr)+d_{nm}h_n^{(2)}(kr).
-\tag{R9}
+P_n(z):=\sum_{\ell=0}^n q_\ell z^{-\ell},
+\qquad q_\ell:=i^\ell A_{n\ell},
+\qquad F_n(z):=z^{-1}P_n(z).
 \]
 
-For completeness, the asymptotic constants used below follow from the exact
-initial functions
+Thus `\(H_n^+=\alpha_ne^{iz}F_n\)`.  For
+`\(\mathcal L_nH:=z^2H''+2zH'+(z^2-N)H\)`, direct differentiation gives
 
 \[
-h_0^{(1)}(z)=-i\frac{e^{iz}}z,\qquad
-h_1^{(1)}(z)=-\frac{e^{iz}}z\left(1+\frac{i}{z}\right)
+\alpha_n^{-1}e^{-iz}\mathcal L_nH_n^+
+=z^2F_n''+(2iz^2+2z)F_n'+(2iz-N)F_n
+\]
+
+and, after collecting equal powers of `\(z^{-1}\)`,
+
+\[
+\alpha_n^{-1}e^{-iz}\mathcal L_nH_n^+
+=\sum_{\ell=0}^{n-1}
+\left(
+[\ell(\ell+1)-N]q_\ell
+-2i(\ell+1)q_{\ell+1}
+\right)z^{-\ell-1}.
+\tag{R8a}
+\]
+
+The sum is empty when `\(n=0\)`.  There is no omitted terminal term: its
+coefficient is `\([n(n+1)-N]q_n=0\)`.  The factorials in (R8) give, for
+`\(0\le\ell<n\)`,
+
+\[
+\frac{q_{\ell+1}}{q_\ell}
+=\frac{i(n-\ell)(n+\ell+1)}{2(\ell+1)}
+=\frac{i[N-\ell(\ell+1)]}{2(\ell+1)}.
+\tag{R8b}
+\]
+
+Consequently
+`\(2i(\ell+1)q_{\ell+1}=[\ell(\ell+1)-N]q_\ell\)`, so every coefficient
+in (R8a) is zero.  Hence
+
+\[
+z^2(H_n^+)''+2z(H_n^+)'+(z^2-n(n+1))H_n^+=0.
+\tag{R8c}
+\]
+
+The differential operator in (R8c) has real coefficients on `\(z>0\)`.
+Conjugating the already-verified identity therefore proves the same equation
+for `\(H_n^-\)`.
+
+### 3.2 Exact Wronskian and linear independence
+
+The constant coefficient is `\(A_{n0}=1\)`.  When `\(n\ge1\)`, the next
+coefficient is `\(A_{n1}=N/2\)`; when `\(n=0\)` that term is absent and
+`\(N=0\)`.  Thus (R8), by finite termwise differentiation, gives
+
+\[
+\begin{aligned}
+H_n^+(z)
+ &=\alpha_ne^{iz}
+   \left(z^{-1}+\frac{iN}{2}z^{-2}+O_n(z^{-3})\right),\\
+(H_n^+)'(z)
+ &=\alpha_ne^{iz}
+   \left(iz^{-1}-\left(1+\frac N2\right)z^{-2}
+   +O_n(z^{-3})\right),\\
+H_n^-(z)
+ &=\beta_ne^{-iz}
+   \left(z^{-1}-\frac{iN}{2}z^{-2}+O_n(z^{-3})\right),\\
+(H_n^-)'(z)
+ &=\beta_ne^{-iz}
+   \left(-iz^{-1}-\left(1+\frac N2\right)z^{-2}
+   +O_n(z^{-3})\right).
+\end{aligned}
+\tag{R8d}
+\]
+
+The remainder bounds are explicit.  For `\(z\ge1\)`, the omitted tail in
+`\(F_n\)` has modulus at most
+`\((\sum_{\ell=2}^n A_{n\ell})z^{-3}\)`, and its derivative has modulus at
+most `\((\sum_{\ell=2}^n(\ell+1)A_{n\ell})z^{-4}\)`; an empty sum is zero.
+The conjugate tail has the same bounds.
+
+These are identities with finite Laurent remainders, not asymptotic facts
+imported from elsewhere.  Use the convention
+`\(W(f,g)=fg'-f'g\)`.  Since `\(\alpha_n\beta_n=1\)`, (R8d) yields
+
+\[
+z^2W(H_n^+,H_n^-)(z)=-2i+O_n(z^{-1})
+\quad(z\to\infty).
+\]
+
+On the other hand, substituting (R8c) for the two second derivatives gives
+directly
+
+\[
+W'=H_n^+(H_n^-)''-(H_n^+)''H_n^-=-\frac2zW,
+\qquad (z^2W)'=0.
+\]
+
+Therefore the constant value is fixed by the displayed limit, and for every
+`\(z>0\)`
+
+\[
+W(H_n^+,H_n^-)(z)=-\frac{2i}{z^2}.
+\tag{R8e}
+\]
+
+In particular the two finite-sum solutions are linearly independent.
+
+### 3.3 Initial formulas and the retained recurrence
+
+Putting `\(n=0\)` and `\(n=1\)` directly into (R8) gives
+
+\[
+\begin{aligned}
+H_0^+(z)&=-i\frac{e^{iz}}z,&
+H_1^+(z)&=-\frac{e^{iz}}z\left(1+\frac{i}{z}\right),\\
+H_0^-(z)&=i\frac{e^{-iz}}z,&
+H_1^-(z)&=-\frac{e^{-iz}}z\left(1-\frac{i}{z}\right).
+\end{aligned}
 \tag{R10}
 \]
 
-and the recurrence
+The retained three-term relation also follows coefficientwise from the same
+finite sums.  Extend `\(A_{p\ell}\)` by zero when `\(\ell<0\)` or
+`\(\ell>p\)`.  For `\(n\ge1\)` and `\(0\le\ell\le n+1\)`,
 
 \[
-h_{n+1}^{(1)}(z)
-=\frac{2n+1}{z}h_n^{(1)}(z)-h_{n-1}^{(1)}(z).
+A_{n+1,\ell}=A_{n-1,\ell}+(2n+1)A_{n,\ell-1}.
+\tag{R10a}
+\]
+
+For `\(1\le\ell\le n-1\)`, this follows from the explicit subtraction
+
+\[
+\begin{aligned}
+A_{n+1,\ell}-A_{n-1,\ell}
+&=\frac{(n+\ell-1)!}
+ {\ell!(n+1-\ell)!2^\ell}
+ \bigl[(n+\ell)(n+\ell+1)
+       -(n-\ell)(n-\ell+1)\bigr]\\
+&=(2n+1)A_{n,\ell-1}.
+\end{aligned}
+\]
+
+The endpoint `\(\ell=0\)` is `\(1=1\)`.  At the other two endpoints the
+identity is respectively
+
+\[
+\frac{(2n+1)!}{n!2^n}
+=(2n+1)\frac{(2n-1)!}{(n-1)!2^{n-1}},
+\qquad
+\frac{(2n+2)!}{(n+1)!2^{n+1}}
+=(2n+1)\frac{(2n)!}{n!2^n},
+\]
+
+so (R10a) holds for the complete coefficient range.  It implies
+
+\[
+P_{n+1}=P_{n-1}+i(2n+1)z^{-1}P_n.
+\]
+
+Using `\(\alpha_{n-1}=i\alpha_n\)` and
+`\(\alpha_{n+1}=-i\alpha_n\)` now gives, without an induction hypothesis,
+
+\[
+H_{n+1}^+(z)
+=\frac{2n+1}{z}H_n^+(z)-H_{n-1}^+(z)
+\quad(n\ge1).
 \tag{R11}
 \]
 
-Induction in (R11) shows that `\(h_n^{(1)}(z)\)` is `\(e^{iz}/z\)`
-times a finite polynomial in `\(z^{-1}\)` whose constant term is
-`\((-i)^{n+1}\)`.  Hence, for fixed `\(n\)` and positive real
-`\(z\to\infty\)`,
+Conjugation proves the identical recurrence for `\(H_n^-\)`.
+
+### 3.4 Unique decomposition of every projected coefficient
+
+For a coefficient from (R7), define
+`\(\widetilde a_{nm}(z):=a_{nm}(z/k)\)` on `\(z>kR\)`.  Direct substitution
+in (R7) shows that `\(\widetilde a_{nm}\)` satisfies (R8c).  Fix any
+`\(z_0>kR\)`.  Because the determinant of
 
 \[
-h_n^{(1)}(z)
-=(-i)^{n+1}\frac{e^{iz}}z+O(z^{-2}).
+\begin{pmatrix}
+H_n^+(z_0)&H_n^-(z_0)\\
+(H_n^+)'(z_0)&(H_n^-)'(z_0)
+\end{pmatrix}
+\]
+
+is the nonzero number in (R8e), there are unique
+`\(c_{nm},d_{nm}\in\mathbb C\)` matching both
+`\(\widetilde a_{nm}(z_0)\)` and `\(\widetilde a_{nm}'(z_0)\)`.
+
+For completeness, equality away from `\(z_0\)` does not rely on an unnamed
+ODE theorem.  The difference `\(q\)` between `\(\widetilde a_{nm}\)` and
+that linear combination satisfies (R8c) with `\(q(z_0)=q'(z_0)=0\)`.  With
+`\(Y=(q,q')^{\mathsf T}\)`, this is
+
+\[
+Y'=M(z)Y,
+\qquad
+M(z)=
+\begin{pmatrix}
+0&1\\
+-(1-N/z^2)&-2/z
+\end{pmatrix}.
+\]
+
+On any compact interval in `\((kR,\infty)\)`, let
+`\(C=\sup\|M(z)\|<\infty\)`.  On a subinterval of length
+`\(\delta\)` starting at a point where `\(Y=0\)`, integration gives
+`\(\sup\|Y\|\le C\delta\sup\|Y\|\)`.  Choosing
+`\(C\delta<1\)` forces `\(Y=0\)` there.  A finite chain of such
+subintervals reaches every point of any compact segment containing
+`\(z_0\)`, and every `\(z>kR\)` lies on such a segment.  Hence
+
+\[
+a_{nm}(r)=c_{nm}H_n^+(kr)+d_{nm}H_n^-(kr)
+\quad(r>R),
+\tag{R9}
+\]
+
+and the constants are unique.
+
+### 3.5 General-`\(n\)` leading and differentiated asymptotics
+
+The finite Laurent remainders in (R8d) can be differentiated term by term.
+For each fixed `\(n\)` and the fixed `\(k>0\)`, substituting `\(z=kr\)`
+gives, as `\(r\to\infty\)`,
+
+\[
+H_n^+(kr)
+=\alpha_ne^{ikr}\left(
+ \frac1{kr}+\frac{iN}{2k^2r^2}+O_{n,k}(r^{-3})
+ \right),
+\qquad
+r e^{-ikr}H_n^+(kr)=\frac{\alpha_n}{k}+O_{n,k}(r^{-1}),
 \tag{R12}
-\]
-
-For real `\(z\)`, `\(h_n^{(2)}(z)=\overline{h_n^{(1)}(z)}\)`, so
-
-\[
-h_n^{(2)}(z)
-=i^{n+1}\frac{e^{-iz}}z+O(z^{-2}).
-\tag{R13}
-\]
-
-Because the recurrence gives a finite Laurent polynomial, these expansions
-may be differentiated term by term.  Substitution of `\(z=kr\)` gives
-
-\[
-r(\partial_r-ik)h_n^{(1)}(kr)=O(r^{-1}),
-\tag{R14}
 \]
 
 and
 
 \[
-r(\partial_r-ik)h_n^{(2)}(kr)
-=-2i\,i^{\,n+1}e^{-ikr}+O(r^{-1}).
+H_n^-(kr)
+=\beta_ne^{-ikr}\left(
+ \frac1{kr}-\frac{iN}{2k^2r^2}+O_{n,k}(r^{-3})
+ \right).
+\tag{R13}
+\]
+
+More precisely, if `\(F_n=z^{-1}P_n\)`, then
+`\((d/dz-i)H_n^+=\alpha_ne^{iz}F_n'\)`.  Differentiating the finite sum
+and using the exact chain-rule identity
+`\(r(\partial_r-ik)H(kr)=z(d/dz-i)H(z)|_{z=kr}\)` therefore gives
+
+\[
+r(\partial_r-ik)H_n^+(kr)
+=-\alpha_ne^{ikr}\left(
+ \frac1{kr}+\frac{iN}{k^2r^2}+O_{n,k}(r^{-3})
+ \right)=O_{n,k}(r^{-1}).
+\tag{R14}
+\]
+
+For `\(H_n^-\)`, the same direct calculation has the additional derivative
+of `\(e^{-iz}\)` and gives
+
+\[
+r(\partial_r-ik)H_n^-(kr)
+=-2i\,\beta_ne^{-ikr}
+-\frac{(N+1)\beta_n}{kr}e^{-ikr}
++O_{n,k}(r^{-2}).
 \tag{R15}
 \]
 
-Equations (R12)--(R15) include the exact `\(1/k\)` factor after converting
-`\(z^{-1}\)` to `\((kr)^{-1}\)`; no `\(4\pi\)` factor belongs to this
-FF1 field expansion.
+Thus the phase is exactly `\(\alpha_n=(-i)^{n+1}\)` for the outgoing
+mode and `\(\beta_n=i^{n+1}\)` for the incoming mode.  The exact
+`\(1/k\)` in the FF1 leading coefficient is displayed in (R12); it comes
+only from `\(z^{-1}=(kr)^{-1}\)`.  The estimates are uniform in `\(r\)`
+for each fixed projected mode, which is all the coefficientwise arguments
+below require.  No `\(4\pi\)` factor belongs to this FF1 field expansion.
 
 ## 4. Sommerfeld eliminates every incoming coefficient
 
@@ -265,7 +502,7 @@ d_{nm}=0
 and each radial coefficient is purely outgoing:
 
 \[
-a_{nm}(r)=c_{nm}h_n^{(1)}(kr).
+a_{nm}(r)=c_{nm}H_n^+(kr).
 \tag{R19}
 \]
 

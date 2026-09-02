@@ -29,10 +29,19 @@ fields there.
 The load-bearing route is completely derived in this directory:
 
 1. domain, component, PDE, radiation, and complex-linearity typing;
-2. an exterior-of-a-ball spherical-harmonic Rellich argument;
+2. an exterior-of-a-ball spherical-harmonic Rellich argument whose radial
+   modes are exact general-`n` finite sums, with coefficientwise proofs of
+   the ODE, Wronskian, recurrence, unique decomposition, and asymptotics;
 3. local analyticity of distributional constant-coefficient Helmholtz
    solutions from a cutoff/fundamental-solution identity;
 4. connected-open-set analytic continuation.
+
+The fixed-HEAD owner audit of the first candidate accepted G001-A/B/C/E/F,
+FF1, topology, spherical-harmonic completeness, distributional analyticity,
+and connected UCP, and isolated the first missing derivation at the old
+radial-basis line.  Section 3 of `G001_RELLICH_COMPONENT.md` now replaces
+that named-function package by the exact finite sums and general-`n` proofs.
+The already-accepted components are otherwise unchanged.
 
 No external source is load-bearing.  The supplied ROUND009 and ROUND025
 files are used only to identify the pre-existing gap and the frozen FF1
@@ -45,7 +54,7 @@ Three admissible plans were tested before selecting the proof route.
 | Plan | Rellich | UCP | Disposition |
 |---|---|---|---|
 | A | packet-contained named theorem | packet-contained named theorem | Rejected: the packet itself says the exact primary-source bytes and UCP closure are absent. |
-| B | complete spherical-harmonic/Hankel derivation | complete local-analyticity plus connected-continuation derivation | Selected and completed. |
+| B | complete spherical-harmonic/general-`n` finite-sum radial derivation | complete local-analyticity plus connected-continuation derivation | Selected and completed. |
 | C | newly retrieved primary-source bytes | newly retrieved primary-source bytes | Not needed; it would add provenance and copyright/access risk without strengthening the complete derivations. |
 
 The exact statement, variables, definitions, and exclusions are frozen in
@@ -97,7 +106,7 @@ manifest passed.
 | Artifact | Role |
 |---|---|
 | `G001_EXACT_STATEMENT.md` | target, notation, FF1 convention, A--F chain, domain/PDE proof |
-| `G001_RELLICH_COMPONENT.md` | complete exterior Rellich derivation |
+| `G001_RELLICH_COMPONENT.md` | complete exterior Rellich derivation, including the exact general-`n` finite-sum radial basis |
 | `G001_UCP_COMPONENT.md` | complete analyticity and interior-UCP derivation |
 | `G001_INSTANTIATION_MAP.md` | theorem/lemma evidence records and hypothesis mapping |
 | `G001_HOSTILE_SELF_AUDIT.md` | required adversarial attacks and verifier result |
@@ -115,8 +124,10 @@ sidecar check:
   sha256sum -c R000_P0_G001_AUTHORITY_REPAIR_PACKET.zip.sha256)
 sha256sum -c rounds/R000/p0_g001/account_B_candidate/SHA256SUMS.txt
 python3 -m json.tool rounds/R000/p0_g001/account_B_candidate/RESULT.json >/dev/null
+python3 -m py_compile scripts/validate_pr_policy.py
+python3 -m unittest -v tests/test_validate_pr_policy.py
 git diff --check
 ```
 
-An independent Device-A fixed-HEAD evidence audit remains mandatory before
-any canonical promotion.
+An independent Device-A fixed-HEAD re-audit remains mandatory before any
+canonical promotion.
