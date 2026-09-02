@@ -137,13 +137,24 @@ PROPOSAL = TRUE
 """.format(base=BASE)
         worktree = Path(tempfile.mkdtemp())
         class GitHub:
-            def __init__(self): self.created = []; self.current_issue = None
+            def __init__(self): self.created = []; self.current_issue = None; self.records = {}
             def issue(self, number):
-                if self.current_issue is None or self.current_issue["number"] != number:
-                    raise AssertionError("unexpected planner issue read")
-                return self.current_issue
-            def issue_with_marker(self, marker): return False
-            def create_issue(self, *arguments): self.created.append(arguments); return {"url": "https://example.invalid/82"}
+                if self.current_issue is not None and self.current_issue["number"] == number:
+                    return self.current_issue
+                return self.records[number]
+            def issue_with_marker(self, marker): return bool(self.issues_with_marker(marker))
+            def issues_with_marker(self, marker):
+                return [item for item in self.records.values() if marker in str(item.get("body", ""))]
+            def create_issue(self, title, body, assignee, labels):
+                self.created.append((title, body, assignee, labels))
+                number = 821
+                self.records[number] = {
+                    "number": number, "title": title, "body": body,
+                    "author": {"login": "yuezidd-eng"},
+                    "assignees": [{"login": assignee}],
+                    "labels": [{"name": label} for label in labels], "state": "OPEN",
+                }
+                return {"url": "https://example.invalid/issues/821", "number": number}
             def edit_issue_labels(self, *arguments, **kwargs): pass
         class Runner:
             def __init__(self): self.profile = ""
@@ -175,6 +186,7 @@ PROPOSAL = TRUE
              mock.patch("automation.dispatcher.fetch_and_verify"), \
              mock.patch("automation.dispatcher.verify_base"), \
              mock.patch("automation.dispatcher.audit_worktree", return_value=worktree), \
+             mock.patch("automation.dispatcher.current_head", return_value=task.base_commit), \
              mock.patch("automation.dispatcher.changed_paths", return_value=[]):
             dispatcher._planner(issue, task)
         self.assertEqual(runner.profile, "math_planner")
@@ -249,17 +261,27 @@ class Issue20FinalReviewAndInstallerTests(unittest.TestCase):
             "body": "NEW_MATHEMATICS = CANDIDATE_ONLY\nCANONICAL_CONTROL_WRITE = FORBIDDEN\nAUTO_MERGE_MATH = FALSE",
         }
         class GitHub:
-            def __init__(self): self.created = []; self.reviews = []
-            def issue_with_marker(self, marker): return False
-            def create_issue(self, *arguments): self.created.append(arguments); return {"url": "https://example.invalid"}
+            def __init__(self): self.created = []; self.reviews = []; self.records = {}
+            def issue_with_marker(self, marker): return bool(self.issues_with_marker(marker))
+            def issues_with_marker(self, marker):
+                return [item for item in self.records.values() if marker in str(item.get("body", ""))]
+            def create_issue(self, title, body, assignee, labels):
+                self.created.append((title, body, assignee, labels))
+                number = 900
+                self.records[number] = {
+                    "number": number, "title": title, "body": body,
+                    "author": {"login": "yuezidd-eng"},
+                    "assignees": [{"login": assignee}],
+                    "labels": [{"name": label} for label in labels], "state": "OPEN",
+                }
+                return {"url": "https://example.invalid/issues/900", "number": number}
             def pull_reviews(self, number): return self.reviews
             def issue(self, number): return self.records[number]
         github = GitHub(); dispatcher.github = github
-        github.records = {700: {"number": 700, "body": source_body, "author": {"login": "ddd99-debug"}}}
+        github.records[700] = {"number": 700, "body": source_body, "author": {"login": "ddd99-debug"}}
         dispatcher._create_audit_issue(source_task, pr, {"number": 700, "body": source_body, "author": {"login": "ddd99-debug"}})
         audit_body = github.created[0][1]
         audit = parse_task(audit_body)
-        github.records[900] = {"number": 900, "body": audit_body, "author": {"login": "ddd99-debug"}}
         audit_marker = _completion_marker("audit-review", 900, audit, pr["headRefOid"])
         github.reviews = [
             {"id": 4, "submitted_at": "2026-01-01T00:00:00Z", "user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": pr["headRefOid"], "body": audit_marker},

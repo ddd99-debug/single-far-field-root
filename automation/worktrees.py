@@ -100,6 +100,10 @@ def _content(repository: Path, ref: str, path: str) -> bytes | None:
 
 
 def ensure_safe_delta(repository: Path, start: str, end: str, permits: Callable[[str], bool]) -> list[str]:
+    try:
+        _run(repository, "merge-base", "--is-ancestor", start, end)
+    except WorktreeError as error:
+        raise WorktreeError("task head is not descended from its exact authorized start") from error
     paths = changed_between(repository, start, end)
     rejected = [path for path in paths if not permits(path)]
     if rejected:

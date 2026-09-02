@@ -333,6 +333,9 @@ class SequenceGitHubClient:
     def create_pull(self, title: str, body: str, branch: str, draft: bool = True) -> dict[str, object]:
         return self.backend._create_pull(self.authenticated_login, title, body, branch, draft)
 
+    def comment_issue(self, number: int, body: str) -> None:
+        self.backend._comment_issue(self.authenticated_login, number, body)
+
     def __getattr__(self, name: str):
         return getattr(self.backend, name)
 
@@ -349,7 +352,7 @@ class SequenceGitHub:
         self.issues = {int(source["number"]): source}
         self.calls: list[str] = []
         self.created: list[dict[str, object]] = []
-        self.comments: list[tuple[int, str]] = []
+        self.comments: list[dict[str, object]] = []
         self.check_heads: list[str] = []
         self.reviewer_requests: list[int] = []
         self.review_calls: list[tuple[int, str, str, str]] = []
@@ -369,11 +372,17 @@ class SequenceGitHub:
     def issue_with_marker(self, marker: str) -> bool:
         return any(marker in str(item.get("body", "")) for item in self.issues.values())
 
-    def issue_comment_with_marker(self, _number: int, marker: str) -> bool:
-        return any(marker in body for _, body in self.comments)
+    def issues_with_marker(self, marker: str) -> list[dict[str, object]]:
+        return [item for item in self.issues.values() if marker in str(item.get("body", ""))]
 
-    def comment_issue(self, number: int, body: str) -> None:
-        self.comments.append((number, body))
+    def issue_comment_with_marker(self, _number: int, marker: str) -> bool:
+        return any(marker in str(comment.get("body", "")) for comment in self.comments)
+
+    def _comment_issue(self, creator: str, number: int, body: str) -> None:
+        self.comments.append({"number": number, "body": body, "user": {"login": creator}})
+
+    def issue_comments(self, number: int) -> list[dict[str, object]]:
+        return [comment for comment in self.comments if comment["number"] == number]
 
     def edit_issue_labels(self, number: int, add=(), remove=()) -> None:
         self.calls.append("claim-or-label:{}".format(number))
@@ -441,7 +450,7 @@ class SequenceGitHub:
         }
         self.issues[number] = issue
         self.created.append(issue)
-        return {"url": "https://example.invalid/issues/{}".format(number)}
+        return {"url": "https://example.invalid/issues/{}".format(number), "number": number}
 
     def pull_review_with_marker(self, _number: int, marker: str) -> bool:
         return any(marker in body for _, _, body, _ in self.review_calls)
@@ -494,8 +503,10 @@ class ExactSmokeProductionSequenceTests(unittest.TestCase):
             "summary": "audit fixture",
         }
 
-        def current(_path, ref=None):
-            return BASE if ref == "origin/main" else BASE
+        def current(path, ref=None):
+            if ref == "origin/main":
+                return BASE
+            return HEAD if Path(path) == audit_worktree else BASE
 
         def author_run(*_args, **_kwargs):
             github.calls.append("B-model")
@@ -656,6 +667,7 @@ class GeneratedBToAHandoffTests(unittest.TestCase):
         with mock.patch("automation.dispatcher.fetch_and_verify"), \
              mock.patch("automation.dispatcher.verify_base"), \
              mock.patch("automation.dispatcher.audit_worktree", return_value=planner_worktree), \
+             mock.patch("automation.dispatcher.current_head", return_value=planner_task.base_commit), \
              mock.patch("automation.dispatcher.changed_paths", return_value=[]), \
              mock.patch.object(device_b.codex, "run", return_value=result):
             device_b._validate_task_identity(planner_issue, planner_task, "B-planner")

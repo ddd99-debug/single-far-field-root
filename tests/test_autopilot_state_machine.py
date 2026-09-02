@@ -31,13 +31,16 @@ class StateMachineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             ledger = JobLedger(Path(temporary), "A")
             key = ledger.key("owner/repo", 2, "MATH-001", "A-audit", "a" * 40)
-            self.assertEqual(ledger.bump_repair(key, 2), 1)
-            self.assertEqual(ledger.bump_repair(key, 2), 2)
-            with self.assertRaisesRegex(StateError, "maximum repair"):
-                ledger.bump_repair(key, 2)
-            self.assertEqual(ledger.bump_chain(key, 1), 1)
-            with self.assertRaisesRegex(StateError, "human checkpoint"):
-                ledger.bump_chain(key, 1)
+            self.assertEqual(ledger.reserve_counter(key, "repair_cycles", "repair-1", 2), 1)
+            self.assertEqual(ledger.commit_counter(key, "repair_cycles", "repair-1"), 1)
+            self.assertEqual(ledger.reserve_counter(key, "repair_cycles", "repair-2", 2), 2)
+            self.assertEqual(ledger.commit_counter(key, "repair_cycles", "repair-2"), 2)
+            with self.assertRaisesRegex(StateError, "maximum bounded counter"):
+                ledger.reserve_counter(key, "repair_cycles", "repair-3", 2)
+            self.assertEqual(ledger.reserve_counter(key, "chain_count", "chain-1", 1), 1)
+            self.assertEqual(ledger.commit_counter(key, "chain_count", "chain-1"), 1)
+            with self.assertRaisesRegex(StateError, "maximum bounded counter"):
+                ledger.reserve_counter(key, "chain_count", "chain-2", 1)
 
     def test_adversarial_ledger_fields_fail_closed(self):
         malformed = (

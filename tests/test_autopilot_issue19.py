@@ -12,6 +12,7 @@ from unittest import mock
 from automation.bootstrap import bootstrap
 from automation.codex_runner import CodexRunner, Profile
 from automation.dispatcher import Config, DispatchError, Dispatcher, _completion_marker
+from automation.labels import LABELS
 from automation.smoke_contract import branch_for_base, fields_with_digest, issue_body
 from automation.task_parser import parse_task
 
@@ -80,15 +81,29 @@ class FakeIssues:
         self.issue_comments_by_number: dict[int, list[dict[str, object]]] = {}
 
     def issue_with_marker(self, marker):
-        return any(marker in body for _, body in self.created)
+        return bool(self.issues_with_marker(marker))
+
+    def issues_with_marker(self, marker):
+        return [record for record in self.records.values() if marker in str(record.get("body", ""))]
 
     def create_issue(self, title, body, assignee, labels):
-        self.created.append((title, body)); return {"url": "https://example.invalid/issues/1"}
+        self.created.append((title, body))
+        number = 800 + len(self.created)
+        creator = "ddd99-debug" if LABELS["B_REPAIR"] in labels or LABELS["B_AUTHOR"] in labels else "yuezidd-eng"
+        self.records[number] = {
+            "number": number, "title": title, "body": body,
+            "author": {"login": creator}, "assignees": [{"login": assignee}],
+            "labels": [{"name": label} for label in labels], "state": "OPEN",
+        }
+        return {"url": "https://example.invalid/issues/{}".format(number), "number": number}
 
     def issue_comment_with_marker(self, number, marker):
         return any(marker in body for body in self.comments)
 
-    def issue_comments(self, number): return self.issue_comments_by_number.get(number, [])
+    def issue_comments(self, number):
+        rows = list(self.issue_comments_by_number.get(number, []))
+        rows.extend({"body": body, "user": {"login": "yuezidd-eng"}} for body in self.comments)
+        return rows
 
     def comment_issue(self, number, body): self.comments.append(body)
     def issue(self, number): return self.records[number]
@@ -130,20 +145,35 @@ class ImmutableRepairChainTests(unittest.TestCase):
         source = {"number": 700, "body": root_body(), "author": {"login": "ddd99-debug"}}
         github.records[700] = source
         root = parse_task(source["body"])
+        def request_changes(audit_number, audit_task, pr, finding):
+            marker = _completion_marker("audit-review", audit_number, audit_task, pr["headRefOid"])
+            github.reviews.append({
+                "id": len(github.reviews) + 1,
+                "submitted_at": "2026-09-02T00:{:02d}:00Z".format(len(github.reviews) + 1),
+                "user": {"login": "ddd99-debug"}, "state": "CHANGES_REQUESTED",
+                "commit_id": pr["headRefOid"],
+                "body": dispatcher._audit_review_body(marker, {
+                    "summary": "repair required", "findings": [finding],
+                }),
+            })
+            return {"findings": [finding]}
         first = pull("a" * 40)
         dispatcher._create_audit_issue(root, first, source)
         audit1 = parse_task(github.created[0][1])
-        self.assertTrue(dispatcher._create_repair_issue({"number": 801}, audit1, first, {"findings": [{"path": "research/MATH-700/RESULT.md", "line": 1, "requirement": "first"}]}))
+        finding1 = {"path": "research/MATH-700/RESULT.md", "line": 1, "requirement": "first"}
+        self.assertTrue(dispatcher._create_repair_issue({"number": 801}, audit1, first, request_changes(801, audit1, first, finding1)))
         repair1 = parse_task(github.created[1][1])
         second = pull("b" * 40)
         dispatcher._create_audit_issue(repair1, second, {"number": 802, "body": github.created[1][1], "author": {"login": "ddd99-debug"}})
         audit2 = parse_task(github.created[2][1])
-        self.assertTrue(dispatcher._create_repair_issue({"number": 803}, audit2, second, {"findings": [{"path": "research/MATH-700/RESULT.md", "line": 2, "requirement": "second"}]}))
+        finding2 = {"path": "research/MATH-700/RESULT.md", "line": 2, "requirement": "second"}
+        self.assertTrue(dispatcher._create_repair_issue({"number": 803}, audit2, second, request_changes(803, audit2, second, finding2)))
         repair2 = parse_task(github.created[3][1])
         third = pull("c" * 40)
         dispatcher._create_audit_issue(repair2, third, {"number": 804, "body": github.created[3][1], "author": {"login": "ddd99-debug"}})
         audit3 = parse_task(github.created[4][1])
-        self.assertFalse(dispatcher._create_repair_issue({"number": 805}, audit3, third, {"findings": [{"path": "research/MATH-700/RESULT.md", "line": 3, "requirement": "third"}]}))
+        finding3 = {"path": "research/MATH-700/RESULT.md", "line": 3, "requirement": "third"}
+        self.assertFalse(dispatcher._create_repair_issue({"number": 805}, audit3, third, request_changes(805, audit3, third, finding3)))
         self.assertEqual(len(github.created), 5)
         self.assertEqual(repair1.raw["REPAIR_CYCLE"], "1")
         self.assertEqual(repair2.raw["REPAIR_CYCLE"], "2")

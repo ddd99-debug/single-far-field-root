@@ -76,6 +76,24 @@ class WorktreeSafetyTests(unittest.TestCase):
             with self.assertRaisesRegex(WorktreeError, "already exists"):
                 ensure_fresh_research_root(root, head, "research/MATH-001")
 
+    def test_recovered_head_must_descend_from_exact_authorized_start(self):
+        temporary, root, base = self.repository()
+        with temporary:
+            destination = root / "automation"
+            destination.mkdir()
+            (destination / "one.py").write_text("one\n", encoding="utf-8")
+            git(root, "add", ".")
+            git(root, "commit", "-m", "first sibling")
+            first = git(root, "rev-parse", "HEAD")
+            git(root, "checkout", "-b", "sibling", base)
+            destination.mkdir()
+            (destination / "two.py").write_text("two\n", encoding="utf-8")
+            git(root, "add", ".")
+            git(root, "commit", "-m", "second sibling")
+            second = git(root, "rev-parse", "HEAD")
+            with self.assertRaisesRegex(WorktreeError, "not descended"):
+                ensure_safe_delta(root, first, second, lambda path: path.startswith("automation/"))
+
     def test_noncanonical_origin_is_rejected_before_fetch(self):
         temporary, root, _ = self.repository()
         with temporary:

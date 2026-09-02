@@ -125,6 +125,9 @@ class ActorGitHubClient:
     def issue_with_marker(self, marker: str) -> bool:
         return self.backend.issue_with_marker(marker)
 
+    def issues_with_marker(self, marker: str) -> list[dict[str, object]]:
+        return self.backend.issues_with_marker(marker)
+
     def edit_issue_labels(self, number: int, add=(), remove=()) -> None:
         self.backend.edit_issue_labels(self.authenticated_login, number, tuple(add), tuple(remove))
 
@@ -233,6 +236,12 @@ class ActorGitHub:
 
     def issue_with_marker(self, marker: str) -> bool:
         return any(marker in str(issue.get("body", "")) for issue in self.issues.values())
+
+    def issues_with_marker(self, marker: str) -> list[dict[str, object]]:
+        return [
+            self.issue(number) for number, issue in sorted(self.issues.items())
+            if marker in str(issue.get("body", ""))
+        ]
 
     def edit_issue_labels(self, actor: str, number: int, add: tuple[str, ...],
                           remove: tuple[str, ...]) -> None:
@@ -562,22 +571,21 @@ class ProductionCallSiteInventoryTests(unittest.TestCase):
             ("create_issue", "_create_audit_issue"): 1,
             ("create_issue", "_create_repair_issue"): 1,
             ("create_issue", "_post_merge_planner_trigger"): 1,
-            ("create_issue", "_planner"): 1,
-            ("create_issue", "_root_gate"): 1,
+            ("create_issue", "create_root_gate"): 1,
+            ("create_issue", "create_author_task"): 1,
             ("create_pull", "_author"): 1,
             ("request_review", "_author"): 1,
             ("ready_pull", "_author"): 1,
-            ("review_pull", "_audit"): 1,
+            ("review_pull", "_ensure_formal_review"): 1,
             ("label_pull", "_audit"): 1,
             ("edit_issue_labels", "_claim"): 2,
-            ("edit_issue_labels", "_block"): 1,
             ("edit_issue_labels", "_author"): 1,
             ("edit_issue_labels", "_audit"): 1,
             ("edit_issue_labels", "_planner"): 1,
             ("edit_issue_labels", "_root_gate"): 1,
-            ("edit_issue_labels", "_run_once_locked"): 1,
+            ("edit_issue_labels", "_set_issue_state"): 1,
+            ("comment_issue", "_ensure_exact_comment"): 1,
             ("comment_issue", "_comment_once"): 1,
-            ("comment_issue", "_root_gate"): 1,
         })
         self.assertEqual(
             self._calls(root / "automation" / "dispatcher.py", mutation_names),
@@ -966,9 +974,15 @@ class AuthorityMutationMatrixTests(unittest.TestCase):
                 review_marker = _completion_marker(
                     "audit-review", int(audit["number"]), audit_task, HEAD,
                 )
+                findings = [{
+                    "path": "automation/smoke-output/proof.txt", "line": 1,
+                    "requirement": "bounded repair",
+                }]
                 owner.review_pull(
                     int(context["pr_number"]), "REQUEST_CHANGES",
-                    review_marker + "\nrepair required", HEAD,
+                    harness.a._audit_review_body(review_marker, {
+                        "summary": "repair required", "findings": findings,
+                    }), HEAD,
                 )
                 owner.edit_issue_labels(
                     int(audit["number"]), add=(LABELS["REPAIR"],),
@@ -976,10 +990,7 @@ class AuthorityMutationMatrixTests(unittest.TestCase):
                 )
                 harness.a._create_repair_issue(
                     audit, audit_task, harness.github.pull(int(context["pr_number"])),
-                    {"findings": [{
-                        "path": "automation/smoke-output/proof.txt", "line": 1,
-                        "requirement": "bounded repair",
-                    }]},
+                    {"findings": findings},
                 )
                 candidate = _created_issue(harness.github, LABELS["B_REPAIR"])
                 if case == "creator":

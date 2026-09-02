@@ -229,7 +229,10 @@ class GitHubCLI:
         url = self.run(*arguments).strip()
         if not url.startswith("https://"):
             raise GitHubError("gh did not return a GitHub issue URL")
-        return {"url": url}
+        match = re.search(r"/issues/([1-9][0-9]*)/?\Z", url)
+        if match is None:
+            raise GitHubError("gh returned an Issue URL without a positive number")
+        return {"url": url, "number": int(match.group(1))}
 
     def pull_by_branch(self, branch: str) -> dict[str, Any] | None:
         value = self.json("pr", "list", "--repo", self.repository, "--head", branch, "--state", "open", "--limit", "10", "--json", "number,url,isDraft,headRefOid,headRefName,baseRefName,author,headRepository,headRepositoryOwner")
@@ -354,9 +357,32 @@ class GitHubCLI:
 
     def issue_with_marker(self, marker: str) -> bool:
         """Search open/closed issues for an idempotency marker without shell text."""
+        return bool(self.issues_with_marker(marker))
+
+    def issues_with_marker(self, marker: str) -> list[dict[str, Any]]:
+        """Return every Issue containing an exact marker, then refresh each one.
+
+        This deliberately uses the repository Issues REST collection instead
+        of search indexing.  Publication recovery must observe a just-created
+        Issue after an ambiguous client failure and must detect duplicates,
+        including closed or malformed marker-bearing objects.
+        """
         _safe_text(marker, "marker")
-        value = self.json("search", "issues", marker, "--repo", self.repository, "--limit", "10", "--json", "body")
-        return any(marker in str(item.get("body", "")) for item in value)
+        rows = self.paginated_api_arrays(
+            "repos/{}/issues?state=all&per_page=100".format(self.repository),
+        )
+        numbers: list[int] = []
+        for item in rows:
+            if not isinstance(item, dict):
+                raise GitHubError("repository Issue page contained malformed data")
+            # The REST Issues collection also contains pull requests.
+            if "pull_request" in item or marker not in str(item.get("body", "")):
+                continue
+            number = _positive_number(item.get("number"), "marker-bearing Issue number")
+            if number in numbers:
+                raise GitHubError("marker-bearing Issue listing contained a duplicate number")
+            numbers.append(number)
+        return [self.issue(number) for number in numbers]
 
     def issue_comment_with_marker(self, number: int, marker: str) -> bool:
         """Read issue comments through gh so comment posting survives a crash."""

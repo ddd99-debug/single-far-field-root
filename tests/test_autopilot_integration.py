@@ -97,6 +97,12 @@ ALLOWED_PATHS = automation/smoke-output/**
                         {'name': 'Validate research PR policy', 'status': 'completed', 'conclusion': 'success'},
                         {'name': 'test', 'status': 'completed', 'conclusion': 'success'},
                     ]})
+                elif a and a[0] == 'api' and a[1].endswith('/comments?per_page=100') and '--paginate' in a:
+                    emit(json.loads((state / 'comments.json').read_text()) if (state / 'comments.json').exists() else [])
+                elif a and a[0] == 'api' and a[1].endswith('/issues?state=all&per_page=100') and '--paginate' in a:
+                    rows = [json.loads((state / 'issue.json').read_text())]
+                    if (state / 'audit.json').exists(): rows.append(json.loads((state / 'audit.json').read_text()))
+                    emit(rows)
                 elif a and a[0] == 'api' and '--paginate' in a:
                     emit([])
                 elif a[:2] == ['label', 'list']:
@@ -107,10 +113,12 @@ ALLOWED_PATHS = automation/smoke-output/**
                         labels.append(a[2])
                         (state / 'labels.json').write_text(json.dumps(labels))
                 elif a[:2] == ['issue', 'view']:
-                    emit(json.loads((state / 'issue.json').read_text()))
+                    emit(json.loads((state / ('audit.json' if a[2] == '18' else 'issue.json')).read_text()))
                 elif a[:2] == ['issue', 'list']:
                     labels = [a[i + 1] for i, v in enumerate(a[:-1]) if v == '--label']
-                    emit([json.loads((state / 'issue.json').read_text())] if 'agent:B-author' in labels else [])
+                    source = json.loads((state / 'issue.json').read_text())
+                    source_labels = {item['name'] for item in source['labels']}
+                    emit([source] if set(labels) <= source_labels else [])
                 elif a[:2] == ['search', 'issues']:
                     emit([])
                 elif a[:2] == ['pr', 'list']:
@@ -135,12 +143,25 @@ ALLOWED_PATHS = automation/smoke-output/**
                 elif a[:2] == ['issue', 'create']:
                     body = a[a.index('--body') + 1]
                     (state / 'audit.json').write_text(json.dumps({
-                        'body': body, 'assignee': 'ddd99-debug',
-                        'labels': ['agent:A-audit', 'autopilot:queued', 'canonical:forbidden'],
+                        'number': 18, 'title': a[a.index('--title') + 1], 'body': body,
+                        'author': {'login': 'yuezidd-eng'},
+                        'assignees': [{'login': 'ddd99-debug'}], 'assignee': 'ddd99-debug',
+                        'labels': [{'name': 'agent:A-audit'}, {'name': 'autopilot:queued'}, {'name': 'canonical:forbidden'}],
+                        'state': 'OPEN', 'url': 'https://example.invalid/issues/18',
                     }), encoding='utf-8')
                     print('https://example.invalid/issues/18')
-                elif a[:2] in (['issue', 'comment'], ['issue', 'edit']):
-                    pass
+                elif a[:2] == ['issue', 'comment']:
+                    comments = json.loads((state / 'comments.json').read_text()) if (state / 'comments.json').exists() else []
+                    comments.append({'body': a[a.index('--body') + 1], 'user': {'login': 'yuezidd-eng'}})
+                    (state / 'comments.json').write_text(json.dumps(comments), encoding='utf-8')
+                elif a[:2] == ['issue', 'edit']:
+                    item = json.loads((state / 'issue.json').read_text())
+                    names = {label['name'] for label in item['labels']}
+                    for index, value in enumerate(a[:-1]):
+                        if value == '--add-label': names.add(a[index + 1])
+                        elif value == '--remove-label': names.discard(a[index + 1])
+                    item['labels'] = [{'name': name} for name in sorted(names)]
+                    (state / 'issue.json').write_text(json.dumps(item), encoding='utf-8')
                 else:
                     sys.stderr.write('unexpected fake gh invocation: ' + ' '.join(a) + '\\n')
                     raise SystemExit(67)
@@ -261,7 +282,7 @@ ALLOWED_PATHS = automation/smoke-output/**
             self.assertEqual(git(clone, "show", "refs/remotes/origin/infra/smoke-output:automation/smoke-output/proof.txt"), "safe smoke output")
             audit = json.loads((state / "audit.json").read_text(encoding="utf-8"))
             self.assertEqual(audit["assignee"], "ddd99-debug")
-            self.assertIn("agent:A-audit", audit["labels"])
+            self.assertIn("agent:A-audit", {label["name"] for label in audit["labels"]})
             self.assertIn("audit-task:17:SMOKE-001:" + head, audit["body"])
             if os.name != "nt":
                 self.assertIn("PR_HEAD = " + head, audit["body"])

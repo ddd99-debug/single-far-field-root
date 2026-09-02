@@ -27,7 +27,7 @@ class FakeRestGh:
         self.state_path = root / "state.json"
         self.state_path.write_text(json.dumps({
             "labels": ["existing-label"], "reviewers": [], "mode": "",
-            "invocations": [], "payloads": [], "reviews": [],
+            "invocations": [], "payloads": [], "reviews": [], "comments": [],
             "issue_edits": [], "pr_read_heads": [],
             "pr": {
                 "number": 570, "url": "https://example.invalid/pull/570",
@@ -122,8 +122,10 @@ class FakeRestGh:
                         {"name": "test", "status": "completed", "conclusion": "success"},
                     ]})
                 elif "/pulls/" in endpoint and "/reviews" in endpoint:
-                    if ("--method" not in arguments or
-                            arguments[arguments.index("--method") + 1] != "POST" or
+                    if "--method" not in arguments:
+                        emit(state["reviews"])
+                        raise SystemExit(0)
+                    if (arguments[arguments.index("--method") + 1] != "POST" or
                             "--input" not in arguments or arguments[arguments.index("--input") + 1] != "-"):
                         save(); raise SystemExit(87)
                     try:
@@ -136,10 +138,17 @@ class FakeRestGh:
                             not isinstance(payload.get("commit_id"), str) or
                             not isinstance(payload.get("body"), str)):
                         save(); raise SystemExit(89)
-                    state["reviews"].append({"body": payload["body"], "commit_id": payload["commit_id"], "state": states[payload["event"]]})
+                    review = {
+                        "id": len(state["reviews"]) + 1,
+                        "submitted_at": "2026-09-02T00:00:00Z",
+                        "user": {"login": "ddd99-debug"},
+                        "body": payload["body"], "commit_id": payload["commit_id"],
+                        "state": states[payload["event"]],
+                    }
+                    state["reviews"].append(review)
                     emit({"commit_id": payload["commit_id"], "state": states[payload["event"]]})
                 elif "/comments" in endpoint:
-                    emit([])
+                    emit(state["comments"])
                 else:
                     save(); sys.stderr.write("unexpected api endpoint\\n"); raise SystemExit(85)
             elif arguments[:2] == ["pr", "view"]:
@@ -159,6 +168,10 @@ class FakeRestGh:
                 state["issue_edits"].append(arguments)
                 save()
             elif arguments[:2] == ["issue", "comment"]:
+                state["comments"].append({
+                    "body": arguments[arguments.index("--body") + 1],
+                    "user": {"login": "ddd99-debug"},
+                })
                 save()
             else:
                 save(); sys.stderr.write("unexpected fake gh invocation: " + " ".join(arguments) + "\\n"); raise SystemExit(86)
@@ -352,6 +365,7 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
                      mock.patch("automation.dispatcher.fetch_and_verify"), \
                      mock.patch("automation.dispatcher.verify_base"), \
                      mock.patch("automation.dispatcher.audit_worktree", return_value=root), \
+                     mock.patch("automation.dispatcher.current_head", return_value=head), \
                      mock.patch("automation.dispatcher.ensure_safe_delta"), \
                      mock.patch("automation.dispatcher.changed_paths", return_value=[]), \
                      mock.patch.object(dispatcher.codex, "run", return_value={

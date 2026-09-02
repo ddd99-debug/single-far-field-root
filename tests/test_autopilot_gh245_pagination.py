@@ -226,6 +226,33 @@ class GitHub245PaginationTests(unittest.TestCase):
              (5, "CHANGES_REQUESTED", "b", "2026-01-01T00:01:00Z")],
         )
 
+    def test_marker_issue_reader_includes_closed_filters_prs_and_refreshes_objects(self):
+        marker = "<!-- sff-autopilot:canonical-marker -->"
+        summaries = [
+            {"number": 71, "body": marker, "state": "closed"},
+            {"number": 72, "body": marker, "pull_request": {"url": "ignored"}},
+            {"number": 73, "body": "unrelated"},
+        ]
+        canonical = {
+            "number": 71, "title": "canonical", "body": marker,
+            "state": "CLOSED", "author": {"login": "yuezidd-eng"},
+        }
+        with mock.patch.object(
+            self.github, "paginated_api_arrays", return_value=summaries,
+        ) as pages, mock.patch.object(
+            self.github, "issue", return_value=canonical,
+        ) as issue:
+            self.assertEqual(self.github.issues_with_marker(marker), [canonical])
+        pages.assert_called_once_with(
+            "repos/{}/issues?state=all&per_page=100".format(REPOSITORY),
+        )
+        issue.assert_called_once_with(71)
+
+        with mock.patch.object(self.github, "paginated_api_arrays", return_value=[
+            {"number": 71, "body": marker}, {"number": 71, "body": marker},
+        ]), self.assertRaisesRegex(GitHubError, "duplicate number"):
+            self.github.issues_with_marker(marker)
+
     def test_empty_page_stream(self):
         self.fake.raw("comments", " \n\t ")
         self.assertEqual(self.github.issue_comments(46), [])

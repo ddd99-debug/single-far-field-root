@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 from automation.codex_runner import CodexRunner, Profile, redact, validate_schema, CodexError
-from automation.dispatcher import Config, DispatchError, Dispatcher
+from automation.dispatcher import Config, DispatchError, Dispatcher, _completion_marker
 from automation.github_cli import GitHubCLI, GitHubError
 from automation.task_parser import parse_task, TaskParseError
 
@@ -213,13 +213,19 @@ ROOT_GATE_MARKER = <!-- sff-autopilot:root-authorize:61:MATH-501:0123456789abcde
 EXPECTED_PR_AUTHOR = yuezidd-eng
 """
         class FakeGitHub:
-            def __init__(self, source): self.created = []; self.source = source
-            def issue_with_marker(self, marker): return any(marker in body for _, body in self.created)
-            def create_issue(self, title, body, assignee, labels): self.created.append((title, body)); return {"url": "https://example.invalid"}
+            def __init__(self, source):
+                self.created = []; self.source = source; self.records = {source["number"]: source}; self.reviews = []
+            def issue_with_marker(self, marker): return bool(self.issues_with_marker(marker))
+            def issues_with_marker(self, marker): return [item for item in self.records.values() if marker in str(item.get("body", ""))]
+            def create_issue(self, title, body, assignee, labels):
+                number = 600 + len(self.created)
+                creator = "ddd99-debug" if "agent:B-repair" in labels else "yuezidd-eng"
+                record = {"number": number, "title": title, "body": body, "author": {"login": creator}, "assignees": [{"login": assignee}], "labels": [{"name": label} for label in labels], "state": "OPEN"}
+                self.created.append((title, body)); self.records[number] = record
+                return {"url": "https://example.invalid/issues/{}".format(number), "number": number}
             def issue(self, number):
-                if number != self.source["number"]:
-                    raise AssertionError("unexpected source issue")
-                return self.source
+                return self.records[number]
+            def pull_reviews(self, _number): return self.reviews
         source = {"number": 501, "body": original_body, "author": {"login": "ddd99-debug"}}
         dispatcher = Dispatcher(config())
         fake = FakeGitHub(source); dispatcher.github = fake
@@ -230,7 +236,15 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
         restored, payload = dispatcher._read_root_contract(audit)
         self.assertEqual(restored.allowed_paths, task.allowed_paths)
         self.assertEqual(restored.validation_names, ("math_check",))
-        dispatcher._create_repair_issue({"number": 701}, audit, {**pr, "headRefOid": "b" * 40}, {"findings": [{"path": "research/MATH-501/RESULT.md", "line": 1, "requirement": "repair"}]})
+        findings = [{"path": "research/MATH-501/RESULT.md", "line": 1, "requirement": "repair"}]
+        review_marker = _completion_marker("audit-review", 701, audit, "b" * 40)
+        fake.reviews = [{
+            "id": 1, "submitted_at": "2026-09-02T00:00:00Z",
+            "user": {"login": "ddd99-debug"}, "state": "CHANGES_REQUESTED",
+            "commit_id": "b" * 40,
+            "body": dispatcher._audit_review_body(review_marker, {"summary": "repair", "findings": findings}),
+        }]
+        dispatcher._create_repair_issue({"number": 701}, audit, {**pr, "headRefOid": "b" * 40}, {"findings": findings})
         repair = parse_task(fake.created[1][1])
         self.assertEqual(repair.allowed_paths, task.allowed_paths)
         self.assertEqual(repair.forbidden_paths, task.forbidden_paths)

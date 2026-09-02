@@ -16,9 +16,26 @@ merged audited mathematical PR
 issue assignee, required labels, task metadata, base reachability, branch class,
 and (where applicable) the exact PR head. Every process takes a per-role local
 lock and records a JSON ledger keyed by repository, issue, task, role, and head.
-Stable hidden comment markers make comments and spawned audit/repair issues
-idempotent across crashes. A stale GitHub label cannot rerun a ledger-terminal
-job. The sole non-owner *source-task* exception is the post-merge smoke issue:
+Every action-label envelope is polled in queued, claimed, running, and terminal
+states. Recovery admits only the five reachable active GitHub/ledger pairs:
+`queued/queued`, `claimed/queued`, `claimed/claimed`, `running/claimed`, and
+`running/running`; all other active pairs fail closed. External effects precede
+the durable terminal ledger state, which precedes the terminal GitHub label.
+The two possible crash boundaries at that tail are reconciled explicitly.
+Schema-validated model output is atomically checkpointed from inside the runner
+before the model call returns, bound to the action, prompt digest, profile,
+schema, and exact pre-model worktree HEAD. A cold restart reuses that decision
+and never invokes the model again after this durable point.
+
+Stable hidden markers make comments and spawned handoffs idempotent across
+crashes, but marker presence alone is never success. The dispatcher enumerates
+all open and closed repository Issues through the paginated REST collection,
+rejects duplicate markers, rereads the unique object, and verifies its complete
+canonical title, body, immutable creator, sole assignee, labels, open state,
+and legal lifecycle state. Repair and planner-chain counters use an atomic
+reservation followed by canonical object readback and an atomic commit, so a
+failed create consumes no slot and an ambiguous successful create cannot
+duplicate one. The sole non-owner *source-task* exception is the post-merge smoke issue:
 its complete v3 metadata is SHA-256-bound to freshly fetched `origin/main`. Its
 branch is deterministically base-qualified as
 `infra/autopilot-smoke-output-<first-12-base-hex>`, so a copied marker,
@@ -49,18 +66,18 @@ and therefore has no new immutable creator.
 | T02 | exact smoke source, `smoke_test.main -> create_issue` | B (`yuezidd-eng`) | Issue / B | B only | Exact v3 marker and digest, freshly fetched `origin/main`, deterministic branch, exact allowlist, B-author + queued + canonical-forbidden. |
 | T03 | claim, `_claim -> edit_issue_labels` | action device | — | source Issue | One exact action label, one active state, canonical-forbidden, sole authenticated assignee, and ledger `queued -> claimed -> running`. |
 | T04 | claim/status/checkpoint, `_comment_once -> comment_issue` | action device | Comment / action device | source Issue | Status comments are idempotency data only. The sole authority-bearing comment is T16 and requires owner authorship. |
-| T05 | author or bounded repair commit and push, `_author` | B | Git commit and remote branch / B git identity is not GitHub Issue authority | exact `author/*` or `infra/*` branch | Exact base (or audited repair HEAD), safe delta, allowlist, validations, pushed-ref readback. |
+| T05 | author or bounded repair commit and push, `_author` | B | Git commit and remote branch / B git identity is not GitHub Issue authority | exact `author/*` or `infra/*` branch | Exact base (or audited repair HEAD), durable model binding, descendant-only safe delta, allowlist, validations, pushed-ref readback, and post-commit cold restart. |
 | T06 | PR publication, `_author -> create_pull` | B | Pull request / B | base `main` | Same repository, exact target branch and pushed HEAD, B expected author, initially draft; never merge. |
 | T07 | owner review request, `_author -> request_review` | B | — | reviewer A | Bounded REST POST and readback for `ddd99-debug`; assignee/reviewer is not PR creator. |
 | T08 | checks and ready transition, `_author -> ready_pull` | B | — | exact PR | Required named checks run on the exact pushed HEAD before and after ready; HEAD, branch, repository and author are reread. |
 | T09 | first audit handoff, `_create_audit_issue -> create_issue` | B | Issue / B | A only | Canonical title/body/marker, source Issue number and immutable author, source-contract digest, PR number and exact HEAD, branch, chain and cycle 0. |
-| T10 | formal audit, `_audit -> review_pull` | A (`ddd99-debug`) | Pull-request review / A | exact PR `commit_id` | Live audit Issue and source contract are reread after the model; PR/checks are reread before and after the REST review. |
+| T10 | formal audit, `_audit -> review_pull` | A (`ddd99-debug`) | Pull-request review / A | exact PR `commit_id` | Live audit Issue and source contract are reread after the model; PR/checks are reread before and after the REST review; the detached worktree remains exactly at `PR_HEAD` before/after the model and before every publication. |
 | T11 | approved human stop, `_audit -> label_pull` | A | — | exact PR and audit Issue | Adds merge-ready + human-merge-required only after exact-head APPROVE; no production merge call exists. |
-| T12 | repair handoff, `_create_repair_issue -> create_issue` | A | Issue / A | B only | Exact source audit Issue, latest A `REQUEST_CHANGES` review and `commit_id`, audit/root contract, source Issue, PR number/HEAD/branch, owner marker, fixed findings, and cycle 1 or 2; no third repair. |
+| T12 | repair handoff, `_create_repair_issue -> create_issue` | A | Issue / A | B only | Exact source audit Issue, latest A `REQUEST_CHANGES` review ID/body digest/`commit_id`, canonical findings digest and encoded payload, full repair-body reconstruction, audit/root contract, source Issue, PR number/HEAD/branch, and atomically committed cycle 1 or 2; no third repair. |
 | T13 | repaired-head re-audit, `_author -> _create_audit_issue` | B | Issue / B | A only | Same root/source contract and chain; new exact PR HEAD and incremented bounded cycle; canonical title/body/labels. |
 | T14 | post-merge planner trigger, `_post_merge_planner_trigger -> create_issue` | B | Issue / B | B only | Canonical v1 title/body/marker binds merged PR number, exact PR HEAD, merge SHA, mathematical root task, latest controlling A approval, and exact current `origin/main`. |
-| T15 | planner handoff, `_planner -> create_issue` | B | Issue / B | A only | Live T14 or owner planner source is reread after the model; exactly three distinct B proposals retain the same base, B author, safe branch, no PR binding, canonical-forbidden and Rethlas false. |
-| T16 | mathematical root authorization, `_root_gate -> comment_issue` | A | Comment / A | root-gate Issue | SHA-256 payload binds the complete selected author Issue body, task metadata, base, branch, research root, paths and validations. Only an A-authored matching comment grants mathematical authority. |
+| T15 | planner handoff, `_planner -> create_issue` | B | Issue / B | A only | Live T14 or owner planner source is reread after the model; exactly three distinct B proposals retain the same base, B author, safe branch, no PR binding, canonical-forbidden and Rethlas false; the read-only planner remains exactly at `BASE_COMMIT` through publication. |
+| T16 | mathematical root authorization, `_root_gate -> comment_issue` | A | Comment / A | root-gate Issue | SHA-256 payload binds the complete selected author Issue body, task metadata, base, branch, research root, paths and validations. Only one exact A-authored matching comment grants mathematical authority, and the root-gate worktree stays at `BASE_COMMIT`. |
 | T17 | authorized author task, `_root_gate -> create_issue` | A | Issue / A | B only | Selected text must be one exact T15 proposal; task marker binds root-gate Issue and task. Mathematical tasks also carry the T16 reference and payload. |
 | T18 | terminal/block/Rethlas boundary, action handlers and `_block` | action device | Optional status comment / action device | current Issue and local ledger | Only declared state-machine transitions are stored; malformed ledger fields fail closed. Rethlas always checkpoints, timers stay disabled, and no automatic merge occurs. |
 
@@ -121,8 +138,12 @@ Every audit and repair carries that same immutable root author contract, stable
 chain ID, and repair cycle; after two requests for changes, the third becomes a
 human checkpoint rather than a new task identity.
 Audit worktrees are detached, made read-only, and rejected if the auditing
-runner changes them. The dispatcher fetches/prunes and rebinds `origin` before
-each base/head or full-delta decision, and checks the fetched pushed ref.
+runner changes them or switches their clean HEAD. The same exact-HEAD rule
+applies to planner and root-gate worktrees before and after the model and before
+each authority-bearing effect. The dispatcher fetches/prunes and rebinds
+`origin` before each base/head or full-delta decision, requires every recovered
+author head to descend from its authorized start, and checks the fetched pushed
+ref.
 
 Codex receives the issue body only as delimited untrusted data over stdin. Each
 structured command ends with exactly one explicit `-` sentinel (`codex exec

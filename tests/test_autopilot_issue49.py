@@ -83,8 +83,18 @@ class _QueueGitHub:
         self.label_edits: list[tuple[int, tuple[str, ...], tuple[str, ...]]] = []
         self.comments: list[str] = []
 
-    def list_issues(self, _assignee: str, labels: tuple[str, str]) -> list[dict[str, object]]:
-        return list(self.issues) if labels[1] == "autopilot:queued" else []
+    def list_issues(self, _assignee: str, labels: tuple[str, ...]) -> list[dict[str, object]]:
+        if labels != ("agent:B-author",):
+            return []
+        values: list[dict[str, object]] = []
+        for issue in self.issues:
+            value = dict(issue)
+            value.setdefault("labels", [
+                {"name": "agent:B-author"}, {"name": "autopilot:queued"},
+                {"name": "canonical:forbidden"},
+            ])
+            values.append(value)
+        return values
 
     def edit_issue_labels(self, number: int, add=(), remove=()) -> None:
         self.label_edits.append((number, tuple(add), tuple(remove)))
@@ -109,6 +119,18 @@ class _MemoryLedger:
 
     def update(self, key: str, record: JobRecord) -> None:
         self.records[key] = record
+
+    def contains(self, key: str) -> bool:
+        return key in self.records
+
+    def store_model_checkpoint(self, key, action, input_sha, head, result) -> None:
+        record = self.get(key)
+        record.model_checkpoint = {
+            "action": action, "input_sha256": input_sha,
+            "worktree_head": head, "result": dict(result),
+            "result_sha256": "0" * 64,
+        }
+        self.update(key, record)
 
 
 class ShellFreeValidationTests(unittest.TestCase):
@@ -304,6 +326,7 @@ class ShellFreeValidationTests(unittest.TestCase):
                  mock.patch("automation.dispatcher.verify_base"), \
                  mock.patch("automation.dispatcher.author_worktree", return_value=root), \
                  mock.patch("automation.dispatcher.current_head", return_value=task.base_commit), \
+                 mock.patch("automation.dispatcher.changed_paths", return_value=[]), \
                  mock.patch.object(dispatcher.codex, "run", return_value=result), \
                  mock.patch.object(dispatcher, "_ensure_clean_allowed", return_value=["automation/ok.py"]), \
                  mock.patch.object(dispatcher, "_run_validations", side_effect=DispatchError("configured validation failed")), \
@@ -403,7 +426,7 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
                 "url": "https://example.invalid/issues/494",
             }
             state = root / "state.json"
-            state.write_text(json.dumps({"issue": issue, "operations": []}), encoding="utf-8")
+            state.write_text(json.dumps({"issue": issue, "operations": [], "comments": []}), encoding="utf-8")
             fake_gh = bin_dir / "gh"
             fake_gh.write_text(textwrap.dedent("""\
                 #!{python}
@@ -428,8 +451,11 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
                     state["operations"].append("edit " + " ".join(arguments))
                     save()
                 elif arguments[:2] == ["issue", "comment"]:
+                    state["comments"].append({{"body": arguments[arguments.index("--body") + 1], "user": {{"login": "yuezidd-eng"}}}})
                     state["operations"].append("comment")
                     save()
+                elif arguments and arguments[0] == "api" and "/comments" in arguments[1]:
+                    print(json.dumps(state["comments"]))
                 elif arguments[:2] in (["search", "issues"], ["pr", "list"]):
                     print("[]")
                 else:

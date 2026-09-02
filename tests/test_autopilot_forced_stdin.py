@@ -145,6 +145,23 @@ class ForcedStdinTransportTests(unittest.TestCase):
             self._assert_forced_stdin(record, prompt)
             self.assertIn("--json", record["argv"])
 
+    def test_schema_validated_result_is_checkpointed_before_runner_returns(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            runner, _log = self._runner(root, version="codex-cli 0.152.0")
+            observed: list[dict[str, object]] = []
+
+            def checkpoint(value: dict[str, object]) -> None:
+                self.assertFalse((root / "events" / "checkpoint-order.json").exists())
+                observed.append(value)
+
+            result = runner.run(
+                "checkpoint before return", self._schema(), "infra",
+                "checkpoint-order", result_callback=checkpoint,
+            )
+            self.assertEqual(observed, [result])
+            self.assertTrue((root / "events" / "checkpoint-order.json").exists())
+
     def test_empty_prompt_fails_closed_without_starting_the_cli(self):
         with tempfile.TemporaryDirectory() as temporary:
             runner, log = self._runner(Path(temporary), version="codex-cli 0.149.1")

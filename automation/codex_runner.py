@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import time
 import os
-from typing import Any, Mapping
+from typing import Any, Callable, Mapping
 
 
 class CodexError(RuntimeError):
@@ -461,7 +461,10 @@ class CodexRunner:
         # raw assistant output is intentionally never persisted.
         (self.event_dir / name).write_text(json.dumps(value, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 
-    def run(self, prompt: str, schema: Mapping[str, Any], profile_name: str, event_key: str, cwd: Path | None = None) -> dict[str, Any]:
+    def run(self, prompt: str, schema: Mapping[str, Any], profile_name: str,
+            event_key: str, cwd: Path | None = None,
+            result_callback: Callable[[dict[str, Any]], None] | None = None
+            ) -> dict[str, Any]:
         if not isinstance(prompt, str) or not prompt or len(prompt) > 500_000:
             raise CodexError("prompt is invalid")
         self.validate_profile(profile_name, cwd)
@@ -497,6 +500,12 @@ class CodexRunner:
         if _SECRET.search(json.dumps(value, sort_keys=True)):
             self._event(event_key + ".json", event)
             raise CodexError("Codex result contains credential-like data")
+        # The dispatcher supplies an atomic-ledger callback.  Invoke it inside
+        # the runner, after schema/secret validation but before returning, so
+        # a crash at the model-call boundary cannot expose a result without a
+        # durable replay checkpoint.
+        if result_callback is not None:
+            result_callback(dict(value))
         event["result"] = value
         self._event(event_key + ".json", event)
         return value
