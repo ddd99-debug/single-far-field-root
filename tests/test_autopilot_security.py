@@ -209,12 +209,12 @@ VALIDATIONS = math_check
 TASK_KIND = MATHEMATICAL
 RESEARCH_ROOT = research/MATH-501
 ROOT_GATE_ISSUE = 61
-ROOT_GATE_MARKER = <!-- sff-autopilot:root-authorize:61:MATH-501:0123456789abcdef0123456789abcdef01234567 -->
+ROOT_GATE_MARKER = <!-- sff-autopilot:root-authorize:v1:61:MATH-501 -->
 EXPECTED_PR_AUTHOR = yuezidd-eng
 """
         class FakeGitHub:
             def __init__(self, source):
-                self.created = []; self.source = source; self.records = {source["number"]: source}; self.reviews = []
+                self.created = []; self.source = source; self.records = {source["number"]: source}; self.reviews = []; self.comments = {}; self.pr = None
             def issue_with_marker(self, marker): return bool(self.issues_with_marker(marker))
             def issues_with_marker(self, marker): return [item for item in self.records.values() if marker in str(item.get("body", ""))]
             def create_issue(self, title, body, assignee, labels):
@@ -225,32 +225,48 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
                 return {"url": "https://example.invalid/issues/{}".format(number), "number": number}
             def issue(self, number):
                 return self.records[number]
+            def issue_comments(self, number): return self.comments.get(number, [])
+            def pull(self, number):
+                if self.pr is None or self.pr["number"] != number: raise GitHubError("fixture PR absent")
+                return self.pr
             def pull_reviews(self, _number): return self.reviews
         source = {"number": 501, "body": original_body, "author": {"login": "ddd99-debug"}}
-        dispatcher = Dispatcher(config())
+        dispatcher = Dispatcher(config("A", "ddd99-debug"))
         fake = FakeGitHub(source); dispatcher.github = fake
         task = parse_task(original_body)
-        pr = {"number": 99, "headRefOid": "a" * 40, "headRefName": "author/math-501", "baseRefName": "main", "isDraft": False, "state": "OPEN", "author": {"login": "yuezidd-eng"}, "headRepository": {"nameWithOwner": "ddd99-debug/single-far-field-root"}}
+        authorization, authorization_sha = dispatcher._root_authorization_payload(
+            61, original_body, task,
+        )
+        fake.comments[61] = [{
+            "user": {"login": "ddd99-debug"},
+            "body": dispatcher._root_authorization_comment(
+                task.root_gate_marker or "", 61, task,
+                authorization, authorization_sha,
+            ),
+        }]
+        pr = {"number": 99, "headRefOid": "b" * 40, "headRefName": "author/math-501", "baseRefName": "main", "isDraft": False, "state": "OPEN", "author": {"login": "yuezidd-eng"}, "headRepository": {"nameWithOwner": "ddd99-debug/single-far-field-root"}}
+        fake.pr = pr
         dispatcher._create_audit_issue(task, pr, source)
         audit = parse_task(fake.created[0][1])
         restored, payload = dispatcher._read_root_contract(audit)
         self.assertEqual(restored.allowed_paths, task.allowed_paths)
         self.assertEqual(restored.validation_names, ("math_check",))
         findings = [{"path": "research/MATH-501/RESULT.md", "line": 1, "requirement": "repair"}]
-        review_marker = _completion_marker("audit-review", 701, audit, "b" * 40)
+        audit_issue = fake.records[600]
+        review_marker = _completion_marker("audit-review", 600, audit, "b" * 40)
         fake.reviews = [{
             "id": 1, "submitted_at": "2026-09-02T00:00:00Z",
             "user": {"login": "ddd99-debug"}, "state": "CHANGES_REQUESTED",
             "commit_id": "b" * 40,
             "body": dispatcher._audit_review_body(review_marker, {"summary": "repair", "findings": findings}),
         }]
-        dispatcher._create_repair_issue({"number": 701}, audit, {**pr, "headRefOid": "b" * 40}, {"findings": findings})
+        dispatcher._create_repair_issue(audit_issue, audit, pr, {"findings": findings})
         repair = parse_task(fake.created[1][1])
         self.assertEqual(repair.allowed_paths, task.allowed_paths)
         self.assertEqual(repair.forbidden_paths, task.forbidden_paths)
         self.assertEqual(repair.validation_names, task.validation_names)
         self.assertEqual(repair.research_root, task.research_root)
-        repair_source = {"number": 502, "body": fake.created[1][1], "author": {"login": "ddd99-debug"}}
+        repair_source = fake.records[601]
         dispatcher._create_audit_issue(repair, {**pr, "headRefOid": "c" * 40}, repair_source)
         re_audit = parse_task(fake.created[2][1])
         re_author, _ = dispatcher._read_root_contract(re_audit)
@@ -261,7 +277,14 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
         class FakeGitHub:
             def __init__(self): self.created = []; self.pr = None
             def merged_pull_requests(self):
-                self.pr = {"number": 70, "baseRefName": "main", "author": {"login": "yuezidd-eng"}, "labels": [{"name": "autopilot:merge-ready"}, {"name": "human:merge-required"}], "body": "NEW_MATHEMATICS = ALLOWED_CANDIDATE", "mergeCommit": {"oid": "c" * 40}}
+                self.pr = {"number": 70, "state": "MERGED", "isDraft": False,
+                           "mergedAt": "2026-09-02T00:00:00Z", "headRefOid": "b" * 40,
+                           "headRefName": "author/math-70", "baseRefName": "main",
+                           "author": {"login": "yuezidd-eng"},
+                           "headRepository": {"nameWithOwner": "ddd99-debug/single-far-field-root"},
+                           "labels": [{"name": "autopilot:merge-ready"}, {"name": "human:merge-required"}],
+                           "body": "NEW_MATHEMATICS = ALLOWED_CANDIDATE",
+                           "mergeCommit": {"oid": "c" * 40}}
                 return [self.pr]
             def pull(self, number):
                 if self.pr is None or self.pr["number"] != number:

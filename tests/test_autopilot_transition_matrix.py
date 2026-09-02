@@ -161,6 +161,9 @@ class ActorGitHubClient:
     def require_named_checks(self, head: str, required) -> None:
         self.backend.require_named_checks(head, tuple(required))
 
+    def named_checks(self, head: str) -> dict[str, dict[str, str]]:
+        return self.backend.named_checks(head)
+
     def review_pull(self, number: int, event: str, body: str, commit_id: str) -> None:
         self.backend.review_pull(
             self.authenticated_login, number, event, body, commit_id,
@@ -175,8 +178,14 @@ class ActorGitHubClient:
     def label_pull(self, number: int, labels) -> None:
         self.backend.label_pull(self.authenticated_login, number, tuple(labels))
 
-    def merged_pull_requests(self, limit: int = 100) -> list[dict[str, object]]:
-        return self.backend.merged_pull_requests(limit)
+    def pull_labels(self, number: int) -> set[str]:
+        return self.backend.pull_labels(number)
+
+    def remove_pull_label(self, number: int, label: str) -> None:
+        self.backend.remove_pull_label(self.authenticated_login, number, label)
+
+    def merged_pull_requests(self) -> list[dict[str, object]]:
+        return self.backend.merged_pull_requests()
 
 
 class ActorGitHub:
@@ -304,6 +313,19 @@ class ActorGitHub:
     def require_named_checks(self, head: str, required: tuple[str, ...]) -> None:
         self.checks.append((head, required))
 
+    def named_checks(self, head: str) -> dict[str, dict[str, str]]:
+        names = {
+            name for checked_head, required in self.checks
+            if checked_head == head for name in required
+        }
+        return {
+            name: {
+                "name": name, "status": "completed", "conclusion": "success",
+                "head_sha": head,
+            }
+            for name in names
+        }
+
     def review_pull(self, creator: str, number: int, event: str, body: str,
                     commit_id: str) -> None:
         state = {
@@ -327,9 +349,18 @@ class ActorGitHub:
         self.pulls[number]["labels"] = _labels(*sorted(names))
         self.mutations.append(("pull-labels", actor, number, labels))
 
-    def merged_pull_requests(self, limit: int) -> list[dict[str, object]]:
+    def pull_labels(self, number: int) -> set[str]:
+        return _label_names(self.pulls[number])
+
+    def remove_pull_label(self, actor: str, number: int, label: str) -> None:
+        names = _label_names(self.pulls[number])
+        names.discard(label)
+        self.pulls[number]["labels"] = _labels(*sorted(names))
+        self.mutations.append(("pull-unlabel", actor, number, label))
+
+    def merged_pull_requests(self) -> list[dict[str, object]]:
         rows = [copy.deepcopy(pr) for pr in self.pulls.values() if pr["state"] == "MERGED"]
-        return rows[:limit]
+        return rows
 
     def merge_for_fixture(self, number: int, merge_sha: str) -> None:
         self.pulls[number]["state"] = "MERGED"
@@ -569,18 +600,19 @@ class ProductionCallSiteInventoryTests(unittest.TestCase):
         }
         expected = Counter({
             ("create_issue", "_create_audit_issue"): 1,
-            ("create_issue", "_create_repair_issue"): 1,
+            ("create_issue", "create_repair"): 1,
             ("create_issue", "_post_merge_planner_trigger"): 1,
+            ("create_issue", "create_planner"): 1,
             ("create_issue", "create_root_gate"): 1,
             ("create_issue", "create_author_task"): 1,
             ("create_pull", "_author"): 1,
             ("request_review", "_author"): 1,
             ("ready_pull", "_author"): 1,
             ("review_pull", "_ensure_formal_review"): 1,
-            ("label_pull", "_audit"): 1,
+            ("review_pull", "_publish_merge_gate_revocation"): 1,
+            ("label_pull", "_publish_merge_gate"): 1,
             ("edit_issue_labels", "_claim"): 2,
             ("edit_issue_labels", "_author"): 1,
-            ("edit_issue_labels", "_audit"): 1,
             ("edit_issue_labels", "_planner"): 1,
             ("edit_issue_labels", "_root_gate"): 1,
             ("edit_issue_labels", "_set_issue_state"): 1,
@@ -671,9 +703,12 @@ class ProductionEntryTransitionTests(unittest.TestCase):
             self.assertEqual(pr["state"], "OPEN")
             self.assertIsNone(pr["mergedAt"])
             reviews = github.pull_reviews(int(pr["number"]))
-            self.assertEqual(len(reviews), 1)
+            self.assertEqual(len(reviews), 2)
             self.assertEqual(reviews[0]["user"]["login"], OWNER)
             self.assertEqual(reviews[0]["commit_id"], HEAD)
+            self.assertEqual(reviews[0]["state"], "APPROVED")
+            self.assertEqual(reviews[1]["state"], "COMMENTED")
+            self.assertIn("sff-autopilot:merge-gate:v1", str(reviews[1]["body"]))
             self.assertEqual(_label_names(pr), {LABELS["MERGE_READY"], LABELS["HUMAN_MERGE_REQUIRED"]})
             self.assertEqual(_label_names(audit), {
                 LABELS["A_AUDIT"], LABELS["CANONICAL_FORBIDDEN"],
@@ -748,14 +783,21 @@ class ProductionEntryTransitionTests(unittest.TestCase):
             proposals = [_math_proposal("MATH-NEXT-{}".format(index)) for index in range(1, 4)]
             with mock.patch.object(harness.b.codex, "run", return_value={
                      "verdict": "PROPOSE", "summary": "bounded", "proposals": proposals,
-                 }), mock.patch.object(harness.a.codex, "run", return_value={
-                     "verdict": "AUTHORIZE", "summary": "owner authorized",
-                     "proposals": [proposals[0]],
                  }):
                 self.assertEqual(harness.b.run_once(), 0)
                 planner = _created_issue(harness.github, LABELS["B_PLANNER"])
                 self.assertEqual(planner["author"]["login"], DEVICE_B)
                 self.assertEqual(planner["assignees"], [{"login": DEVICE_B}])
+            planner_task = parse_task(str(planner["body"]))
+            bound = harness.b._bind_auto_chain_proposals(proposals, planner_task)
+            with mock.patch.object(harness.a.codex, "run", return_value={
+                     "verdict": "AUTHORIZE", "summary": "owner authorized",
+                     "proposals": [bound[0]],
+                }):
+                self.assertEqual(harness.a.run_once(), 0)
+                # The historical merged fixture carries pre-gate advisory
+                # labels.  Device A first revokes that stale pair, then handles
+                # the queued root gate on the next bounded cycle.
                 self.assertEqual(harness.a.run_once(), 0)
 
             root_gate = _created_issue(harness.github, LABELS["A_ROOT_GATE"])
@@ -915,7 +957,7 @@ class AuthorityMutationMatrixTests(unittest.TestCase):
                     candidate["title"] = "copied planner"
                 elif case == "marker":
                     candidate["body"] = str(candidate["body"]).replace(
-                        "post-merge-planner:v1:", "post-merge-planner:v2:", 1,
+                        "post-merge-planner:v2:", "post-merge-planner:v3:", 1,
                     )
                 elif case == "source_issue":
                     source = harness.github.issues[int(context["source_number"])]
@@ -983,10 +1025,6 @@ class AuthorityMutationMatrixTests(unittest.TestCase):
                     harness.a._audit_review_body(review_marker, {
                         "summary": "repair required", "findings": findings,
                     }), HEAD,
-                )
-                owner.edit_issue_labels(
-                    int(audit["number"]), add=(LABELS["REPAIR"],),
-                    remove=(LABELS["QUEUED"],),
                 )
                 harness.a._create_repair_issue(
                     audit, audit_task, harness.github.pull(int(context["pr_number"])),

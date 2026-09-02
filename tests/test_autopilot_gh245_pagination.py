@@ -59,6 +59,23 @@ class FakeGh245:
                         sys.stdout.write((state / "comments.raw").read_text(encoding="utf-8"))
                 elif "/pulls/" in endpoint and "/reviews" in endpoint:
                     sys.stdout.write((state / "reviews.raw").read_text(encoding="utf-8"))
+                elif "/pulls?state=closed" in endpoint:
+                    emit([{
+                        "number": 245, "merged_at": "2026-09-02T00:00:00Z",
+                        "merge_commit_sha": "b" * 40, "draft": False,
+                        "body": "fixture", "user": {"login": "yuezidd-eng"},
+                        "head": {
+                            "sha": "a" * 40, "ref": "infra/gh245-provenance",
+                            "repo": {"id": "R_fake", "name": "single-far-field-root",
+                                     "full_name": "ddd99-debug/single-far-field-root",
+                                     "owner": {"login": "ddd99-debug"}},
+                        },
+                        "base": {
+                            "ref": "main",
+                            "repo": {"full_name": "ddd99-debug/single-far-field-root"},
+                        },
+                        "labels": [],
+                    }])
                 else:
                     sys.stderr.write("unexpected api endpoint\\n")
                     raise SystemExit(2)
@@ -147,12 +164,17 @@ class GitHub245PaginationTests(unittest.TestCase):
         merged = self.github.merged_pull_requests()
         self.assertEqual(by_branch["headRepositoryOwner"]["login"], "ddd99-debug")
         self.assertEqual(viewed["headRepository"]["name"], "single-far-field-root")
-        self.assertEqual(merged[0]["headRepository"]["id"], "R_fake")
+        self.assertEqual(merged[0]["headRepository"]["nameWithOwner"], REPOSITORY)
         readers = [arguments for arguments in self.fake.invocations() if arguments[:2] in (["pr", "list"], ["pr", "view"])]
-        self.assertEqual(len(readers), 3)
+        self.assertEqual(len(readers), 2)
         for arguments in readers:
             fields = set(arguments[arguments.index("--json") + 1].split(","))
             self.assertTrue({"headRepository", "headRepositoryOwner"} <= fields)
+        self.assertTrue(any(
+            arguments and arguments[0] == "api" and "/pulls?state=closed" in arguments[1]
+            and "--paginate" in arguments
+            for arguments in self.fake.invocations()
+        ))
 
     def test_canonical_head_repository_identity_accepts_new_and_gh245_shapes(self):
         dispatcher = self._dispatcher()

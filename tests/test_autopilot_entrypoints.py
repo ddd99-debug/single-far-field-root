@@ -116,6 +116,13 @@ class PackageEntrypointSubprocessTests(unittest.TestCase):
                 print(os.environ.get("FAKE_GH_LOGIN", "yuezidd-eng"))
             elif arguments[:2] == ["api", "repos/ddd99-debug/single-far-field-root"]:
                 print("ddd99-debug/single-far-field-root")
+            elif (arguments and arguments[0] == "api" and len(arguments) > 1 and
+                  arguments[1].startswith("repos/ddd99-debug/single-far-field-root/issues?")):
+                value = state()
+                rows = value.get("issues", [])
+                if "state=open" in arguments[1]:
+                    rows = [item for item in rows if item.get("state") == "OPEN"]
+                print(json.dumps(rows))
             elif arguments[:2] == ["label", "list"]:
                 value = state()
                 value["label_list_calls"] += 1
@@ -145,9 +152,25 @@ class PackageEntrypointSubprocessTests(unittest.TestCase):
                     raise SystemExit(1)
                 value = state()
                 value["issues_created"] += 1
+                number = 21 + value["issues_created"]
+                value.setdefault("issues", []).append({
+                    "number": number,
+                    "title": arguments[arguments.index("--title") + 1],
+                    "body": arguments[arguments.index("--body") + 1],
+                    "labels": [{"name": name} for name in labels],
+                    "assignees": [{"login": arguments[arguments.index("--assignee") + 1]}],
+                    "author": {"login": os.environ.get("FAKE_GH_LOGIN", "yuezidd-eng")},
+                    "user": {"login": os.environ.get("FAKE_GH_LOGIN", "yuezidd-eng")},
+                    "state": "OPEN", "created_at": "2026-09-02T00:00:00Z",
+                    "html_url": "https://example.invalid/issues/{}".format(number),
+                })
                 save(value)
                 log("issue create")
-                print("https://example.invalid/issues/22")
+                print("https://example.invalid/issues/{}".format(number))
+            elif arguments[:2] == ["issue", "view"]:
+                number = int(arguments[2])
+                found = next(item for item in state().get("issues", []) if item["number"] == number)
+                print(json.dumps(found))
             else:
                 print("")
         """)
@@ -203,7 +226,8 @@ class PackageEntrypointSubprocessTests(unittest.TestCase):
         config_home, state_home = root / "config", root / "state"
         github_state = root / "github-state.json"
         github_state.write_text(json.dumps({
-            "issues_created": 0, "label_creates": [], "label_list_calls": 0, "labels": [],
+            "issues_created": 0, "issues": [], "label_creates": [],
+            "label_list_calls": 0, "labels": [],
         }), encoding="utf-8")
         environment = os.environ.copy()
         environment.update({

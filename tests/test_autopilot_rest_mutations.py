@@ -110,7 +110,9 @@ class FakeRestGh:
                         elif state["mode"] == "incomplete_label_response":
                             emit([{"name": label} for label in state["labels"]])
                         else:
-                            state["labels"] = labels
+                            # GitHub's POST /issues/{number}/labels endpoint is
+                            # additive.  It must never model a full-set replace.
+                            state["labels"] = sorted(set(state["labels"]) | set(labels))
                             emit([{"name": label} for label in state["labels"]])
                     elif state["mode"] == "malformed_label_readback":
                         emit({"labels": []})
@@ -118,8 +120,8 @@ class FakeRestGh:
                         emit([{"name": label} for label in state["labels"]])
                 elif "/check-runs" in endpoint:
                     emit({"check_runs": [
-                        {"name": "Validate research PR policy", "status": "completed", "conclusion": "success"},
-                        {"name": "test", "status": "completed", "conclusion": "success"},
+                        {"name": "Validate research PR policy", "status": "completed", "conclusion": "success", "head_sha": state["pr"]["headRefOid"]},
+                        {"name": "test", "status": "completed", "conclusion": "success", "head_sha": state["pr"]["headRefOid"]},
                     ]})
                 elif "/pulls/" in endpoint and "/reviews" in endpoint:
                     if "--method" not in arguments:
@@ -227,7 +229,7 @@ class RestMutationTests(unittest.TestCase):
     def test_reviewer_malformed_or_wrong_response_fails_closed(self):
         for mode, error in (
             ("malformed_reviewer_response", "response was malformed"),
-            ("malformed_reviewer_readback", "readback was malformed"),
+            ("malformed_reviewer_readback", "REST readback failed after mutation"),
             ("wrong_reviewer_readback", "absent from REST readback"),
         ):
             with self.subTest(mode=mode):
@@ -248,14 +250,16 @@ class RestMutationTests(unittest.TestCase):
         self.assertEqual(len(posts), 1)
         self.assertEqual(posts[0][posts[0].index("--input") + 1], "-")
         payload = next(item["payload"] for item in state["payloads"] if item["endpoint"] == label_endpoint)
-        self.assertEqual(set(payload["labels"]), set(state["labels"]))
-        self.assertIn("existing-label", payload["labels"])
+        self.assertEqual(set(payload["labels"]), {
+            "autopilot:merge-ready", "human:merge-required",
+        })
+        self.assertNotIn("existing-label", payload["labels"])
         self.assertFalse(any(call[:2] == ["pr", "edit"] for call in state["invocations"]))
 
     def test_pr_label_malformed_or_incomplete_response_fails_closed(self):
         for mode, error in (
-            ("malformed_label_readback", "readback was not an array"),
-            ("malformed_label_response", "mutation response was not an array"),
+            ("malformed_label_readback", "paginated API page was not an array"),
+            ("malformed_label_response", "mutation response was malformed"),
             ("incomplete_label_response", "absent from mutation response"),
         ):
             with self.subTest(mode=mode):

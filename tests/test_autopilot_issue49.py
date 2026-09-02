@@ -89,12 +89,21 @@ class _QueueGitHub:
         values: list[dict[str, object]] = []
         for issue in self.issues:
             value = dict(issue)
+            value.setdefault("author", {"login": "ddd99-debug"})
+            value.setdefault("assignees", [{"login": "yuezidd-eng"}])
+            value.setdefault("state", "OPEN")
             value.setdefault("labels", [
                 {"name": "agent:B-author"}, {"name": "autopilot:queued"},
                 {"name": "canonical:forbidden"},
             ])
             values.append(value)
         return values
+
+    def issue(self, number: int) -> dict[str, object]:
+        for issue in self.list_issues("", ("agent:B-author",)):
+            if int(issue["number"]) == number:
+                return issue
+        raise AssertionError("fixture Issue was not found")
 
     def edit_issue_labels(self, number: int, add=(), remove=()) -> None:
         self.label_edits.append((number, tuple(add), tuple(remove)))
@@ -445,6 +454,12 @@ EXPECTED_PR_AUTHOR = yuezidd-eng
                     print(json.dumps([{{"name": name}} for name in {labels!r}]))
                 elif arguments[:2] == ["issue", "list"]:
                     print(json.dumps([state["issue"]] if "agent:B-author" in arguments else []))
+                elif (arguments and arguments[0] == "api" and
+                      "/issues?state=open&" in arguments[1]):
+                    item = dict(state["issue"])
+                    item.update({{"created_at": "2026-09-02T00:00:00Z",
+                                 "html_url": item["url"], "user": item["author"]}})
+                    print(json.dumps([item] if "agent%3AB-author" in arguments[1] else []))
                 elif arguments[:2] == ["issue", "view"]:
                     print(json.dumps(state["issue"]))
                 elif arguments[:2] == ["issue", "edit"]:

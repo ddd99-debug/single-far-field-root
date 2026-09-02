@@ -90,15 +90,22 @@ ALLOWED_PATHS = automation/smoke-output/**
                     else:
                         reviewer = (state / 'reviewer').read_text(encoding='utf-8') if (state / 'reviewer').exists() else ''
                         emit({'users': ([{'login': reviewer}] if reviewer else [])})
-                elif a and a[0] == 'api' and 'check-runs' in a[-1]:
+                elif a and a[0] == 'api' and any('check-runs' in value for value in a):
+                    endpoint = next(value for value in a if 'check-runs' in value)
                     with (state / 'checks.jsonl').open('a', encoding='utf-8') as destination:
-                        destination.write(json.dumps(a[-1].split('/commits/', 1)[1].split('/', 1)[0]) + '\\n')
+                        destination.write(json.dumps(endpoint.split('/commits/', 1)[1].split('/', 1)[0]) + '\\n')
                     emit({'check_runs': [
                         {'name': 'Validate research PR policy', 'status': 'completed', 'conclusion': 'success'},
                         {'name': 'test', 'status': 'completed', 'conclusion': 'success'},
                     ]})
                 elif a and a[0] == 'api' and a[1].endswith('/comments?per_page=100') and '--paginate' in a:
                     emit(json.loads((state / 'comments.json').read_text()) if (state / 'comments.json').exists() else [])
+                elif a and a[0] == 'api' and '/issues?state=open&' in a[1] and '--paginate' in a:
+                    source = json.loads((state / 'issue.json').read_text())
+                    source['created_at'] = '2026-09-02T00:00:00Z'
+                    source['html_url'] = source['url']
+                    source['user'] = source['author']
+                    emit([source] if 'agent%3AB-author' in a[1] else [])
                 elif a and a[0] == 'api' and a[1].endswith('/issues?state=all&per_page=100') and '--paginate' in a:
                     rows = [json.loads((state / 'issue.json').read_text())]
                     if (state / 'audit.json').exists(): rows.append(json.loads((state / 'audit.json').read_text()))
@@ -269,7 +276,8 @@ ALLOWED_PATHS = automation/smoke-output/**
                 dispatcher = Dispatcher(Config.from_toml(config))
                 with mock.patch("automation.dispatcher.fetch_and_verify"):
                     first_run = dispatcher.run_once()
-                    self.assertEqual(first_run, 0)
+                    invocation_log = (state / "invocations.jsonl").read_text(encoding="utf-8")
+                    self.assertEqual(first_run, 0, invocation_log)
                     self.assertEqual(dispatcher.run_once(), 0)
             finally:
                 os.environ.clear(); os.environ.update(prior)
@@ -294,7 +302,7 @@ ALLOWED_PATHS = automation/smoke-output/**
             ready = next(index for index, value in enumerate(invocations) if value[:2] == ["pr", "ready"])
             reread = next(index for index, value in enumerate(invocations) if index > ready and value[:2] == ["pr", "view"])
             audit_create = next(index for index, value in enumerate(invocations) if value[:2] == ["issue", "create"])
-            check_indices = [index for index, value in enumerate(invocations) if value and value[0] == "api" and "check-runs" in value[-1]]
+            check_indices = [index for index, value in enumerate(invocations) if value and value[0] == "api" and any("check-runs" in part for part in value)]
             self.assertLess(created, ready)
             self.assertTrue(any(index < ready for index in check_indices))
             self.assertTrue(any(reread < index < audit_create for index in check_indices))

@@ -33,12 +33,23 @@ class StateMachineTests(unittest.TestCase):
             key = ledger.key("owner/repo", 2, "MATH-001", "A-audit", "a" * 40)
             self.assertEqual(ledger.reserve_counter(key, "repair_cycles", "repair-1", 2), 1)
             self.assertEqual(ledger.commit_counter(key, "repair_cycles", "repair-1"), 1)
+            self.assertEqual(
+                ledger.committed_counter_value(key, "repair_cycles", "repair-1"),
+                1,
+            )
+            self.assertEqual(
+                ledger.pending_counter_reservations("repair_cycles")[0]["phase"],
+                "committed",
+            )
+            self.assertEqual(ledger.finalize_counter(key, "repair_cycles", "repair-1"), 1)
             self.assertEqual(ledger.reserve_counter(key, "repair_cycles", "repair-2", 2), 2)
             self.assertEqual(ledger.commit_counter(key, "repair_cycles", "repair-2"), 2)
+            self.assertEqual(ledger.finalize_counter(key, "repair_cycles", "repair-2"), 2)
             with self.assertRaisesRegex(StateError, "maximum bounded counter"):
                 ledger.reserve_counter(key, "repair_cycles", "repair-3", 2)
             self.assertEqual(ledger.reserve_counter(key, "chain_count", "chain-1", 1), 1)
             self.assertEqual(ledger.commit_counter(key, "chain_count", "chain-1"), 1)
+            self.assertEqual(ledger.finalize_counter(key, "chain_count", "chain-1"), 1)
             with self.assertRaisesRegex(StateError, "maximum bounded counter"):
                 ledger.reserve_counter(key, "chain_count", "chain-2", 1)
 

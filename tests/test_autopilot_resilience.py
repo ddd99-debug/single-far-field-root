@@ -155,6 +155,19 @@ class DurableGitHubClient:
     def require_named_checks(self, head: str, required) -> None:
         self.backend.checks.append((head, tuple(required)))
 
+    def named_checks(self, head: str):
+        names = {
+            name for recorded_head, required in self.backend.checks
+            if recorded_head == head for name in required
+        }
+        return {
+            name: {
+                "name": name, "status": "completed", "conclusion": "success",
+                "head_sha": head,
+            }
+            for name in names
+        }
+
     def ready_pull(self, number: int) -> None:
         self.backend.ready_pull(self.login, number)
 
@@ -169,6 +182,12 @@ class DurableGitHubClient:
 
     def label_pull(self, number: int, labels) -> None:
         self.backend.label_pull(self.login, number, tuple(labels))
+
+    def pull_labels(self, number: int) -> set[str]:
+        return _label_names(self.backend.pull(number))
+
+    def remove_pull_label(self, number: int, label: str) -> None:
+        self.backend.remove_pull_label(self.login, number, label)
 
     def merged_pull_requests(self, limit: int = 100):
         return self.backend.merged_pull_requests(limit)
@@ -365,6 +384,14 @@ class DurableGitHub:
             self.mutations["pull-label"] += 1
         self.cut.around("pull-label", effect)
 
+    def remove_pull_label(self, _actor: str, number: int, label: str) -> None:
+        def effect():
+            names = _label_names(self.pulls[number])
+            names.discard(label)
+            self.pulls[number]["labels"] = _labels(*sorted(names))
+            self.mutations["pull-unlabel"] += 1
+        self.cut.around("pull-unlabel", effect)
+
     def merged_pull_requests(self, limit: int):
         return [self.pull(number) for number, pr in self.pulls.items()
                 if pr["state"] == "MERGED"][:limit]
@@ -484,6 +511,7 @@ class ProcessCrashOracle:
         original_store = ledger.store_model_checkpoint
         original_reserve = ledger.reserve_counter
         original_commit = ledger.commit_counter
+        original_finalize = ledger.finalize_counter
 
         def update(key, record):
             return self.cut.around("ledger-update:" + record.state,
@@ -505,11 +533,16 @@ class ProcessCrashOracle:
             return self.cut.around("ledger-commit:" + field,
                                    lambda: original_commit(key, field, marker))
 
+        def finalize_counter(key, field, marker):
+            return self.cut.around("ledger-finalize:" + field,
+                                   lambda: original_finalize(key, field, marker))
+
         ledger.update = update
         ledger.mark_mutation = mark
         ledger.store_model_checkpoint = store
         ledger.reserve_counter = reserve
         ledger.commit_counter = commit_counter
+        ledger.finalize_counter = finalize_counter
 
     def add_smoke(self) -> int:
         created = self.github.add_issue(
@@ -746,7 +779,8 @@ class ColdRestartSmokeTests(unittest.TestCase):
                 oracle.cut.clear()
                 oracle.finish("A", audit, "MERGE_READY")
                 self.assertEqual(oracle.model_calls["A-audit"], 1)
-                self.assertEqual(oracle.github.creations["review-create"], 1)
+                # One controlling APPROVE plus one immutable COMMENT gate.
+                self.assertEqual(oracle.github.creations["review-create"], 2)
                 pr = next(iter(oracle.github.pulls.values()))
                 self.assertEqual(
                     _label_names(pr),
@@ -868,7 +902,8 @@ class ColdRestartSmokeTests(unittest.TestCase):
                 oracle.cut.clear()
                 oracle.finish("A", reaudit, "MERGE_READY")
                 self.assertEqual(oracle.model_calls["A-audit"], 2)
-                self.assertEqual(oracle.github.creations["review-create"], 2)
+                # REQUEST_CHANGES, then APPROVE, then its immutable COMMENT gate.
+                self.assertEqual(oracle.github.creations["review-create"], 3)
                 pr = next(iter(oracle.github.pulls.values()))
                 self.assertEqual(
                     _label_names(pr),
@@ -1148,7 +1183,8 @@ class AuthorityObjectRecoveryTests(unittest.TestCase):
                     fresh._post_merge_planner_trigger()
                 planners = oracle.issues_with_label(LABELS["B_PLANNER"])
                 self.assertEqual(len(planners), 1)
-                key = fresh.ledger.key(REPOSITORY, pr_number, root.task_id, "B-planner")
+                chain_id, _depth = fresh._automatic_chain(root)
+                key = fresh._auto_chain_key(chain_id)
                 record = fresh.ledger.get(key)
                 self.assertEqual(record.chain_count, 1)
                 self.assertEqual(record.counter_reservations, {})

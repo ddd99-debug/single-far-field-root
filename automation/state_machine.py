@@ -24,7 +24,10 @@ _ALLOWED = {
     "running": {"review", "repair", "merge-ready", "blocked", "completed"},
     "review": {"repair", "merge-ready", "blocked", "completed"},
     "repair": {"claimed", "blocked", "review"},
-    "merge-ready": {"completed"},
+    # A commit-bound human gate is revocable when its PR HEAD or controlling
+    # owner review changes.  This is not a merge action; it is stale-authority
+    # cleanup after a previously valid approval.
+    "merge-ready": {"blocked", "completed"},
     "blocked": set(),
     "completed": set(),
 }
@@ -81,6 +84,7 @@ class JobRecord:
     head: str = ""
     model_checkpoint: dict[str, object] | None = None
     counter_reservations: dict[str, dict[str, object]] | None = None
+    merge_cursor: dict[str, object] | None = None
 
     def as_dict(self) -> dict[str, object]:
         return {
@@ -88,6 +92,7 @@ class JobRecord:
             "repair_cycles": self.repair_cycles, "chain_count": self.chain_count,
             "head": self.head, "model_checkpoint": self.model_checkpoint,
             "counter_reservations": self.counter_reservations or {},
+            "merge_cursor": self.merge_cursor,
         }
 
 
@@ -122,7 +127,7 @@ class JobLedger:
             raise StateError("ledger record must be an object")
         known = {
             "state", "mutations", "repair_cycles", "chain_count", "head",
-            "model_checkpoint", "counter_reservations",
+            "model_checkpoint", "counter_reservations", "merge_cursor",
         }
         if set(raw) - known:
             raise StateError("ledger record contains unknown fields")
@@ -133,6 +138,7 @@ class JobLedger:
         head = raw.get("head", "")
         model_checkpoint = raw.get("model_checkpoint")
         reservations = raw.get("counter_reservations", {})
+        merge_cursor = raw.get("merge_cursor")
         if not isinstance(state, str) or state not in STATES:
             raise StateError("ledger record has an unknown state")
         if (not isinstance(mutations, list) or
@@ -177,15 +183,47 @@ class JobLedger:
         if not isinstance(reservations, dict) or set(reservations) - {"repair_cycles", "chain_count"}:
             raise StateError("ledger counter reservations are malformed")
         for field, reservation in reservations.items():
-            if not isinstance(reservation, dict) or set(reservation) != {"marker_sha256", "value"}:
+            if (not isinstance(reservation, dict) or
+                    set(reservation) not in (
+                        {"marker_sha256", "value"},
+                        {"marker", "marker_sha256", "value"},
+                        {"marker", "marker_sha256", "phase", "value"},
+                    )):
                 raise StateError("ledger counter reservation is malformed")
+            marker = reservation.get("marker")
             marker_sha = reservation.get("marker_sha256")
+            phase = reservation.get("phase", "reserved")
             value = reservation.get("value")
             if (not isinstance(marker_sha, str) or len(marker_sha) != 64 or
                     any(character not in "0123456789abcdef" for character in marker_sha) or
                     not isinstance(value, int) or isinstance(value, bool) or value < 1 or
-                    value != raw.get(field, 0) + 1):
+                    phase not in {"reserved", "committed"}):
                 raise StateError("ledger counter reservation fields are malformed")
+            current = raw.get(field, 0)
+            if ((phase == "reserved" and value != current + 1) or
+                    (phase == "committed" and value != current)):
+                raise StateError("ledger counter reservation value is malformed")
+            if marker is not None:
+                if (not isinstance(marker, str) or not marker or len(marker) > 1000 or
+                        JobLedger._marker_digest(marker) != marker_sha):
+                    raise StateError("ledger counter reservation marker did not verify")
+            if phase == "committed":
+                completion = JobLedger._counter_completion(field, value, marker_sha)
+                if completion not in mutations:
+                    raise StateError("committed counter reservation lacks its completion")
+        if merge_cursor is not None:
+            if not isinstance(merge_cursor, dict) or set(merge_cursor) != {
+                    "version", "merged_at", "number", "merge_sha"}:
+                raise StateError("ledger merge cursor is malformed")
+            merged_at = merge_cursor.get("merged_at")
+            number = merge_cursor.get("number")
+            merge_sha = merge_cursor.get("merge_sha")
+            if (merge_cursor.get("version") != "v1" or
+                    not isinstance(merged_at, str) or not merged_at or len(merged_at) > 80 or
+                    not isinstance(number, int) or isinstance(number, bool) or number < 1 or
+                    not isinstance(merge_sha, str) or len(merge_sha) != 40 or
+                    any(character not in "0123456789abcdef" for character in merge_sha)):
+                raise StateError("ledger merge cursor fields are malformed")
 
     def _save(self, value: dict[str, dict[str, object]]) -> None:
         self.state_dir.mkdir(parents=True, exist_ok=True)
@@ -217,6 +255,8 @@ class JobLedger:
             counter_reservations={
                 str(name): dict(value) for name, value in raw.get("counter_reservations", {}).items()
             },
+            merge_cursor=(dict(raw["merge_cursor"])
+                          if isinstance(raw.get("merge_cursor"), dict) else None),
         )
 
     def contains(self, key: str) -> bool:
@@ -302,13 +342,60 @@ class JobLedger:
             if current >= maximum:
                 raise StateError("maximum bounded counter reached")
             value = current + 1
-            reservations[field] = {"marker_sha256": marker_sha, "value": value}
+            reservations[field] = {
+                "marker": marker, "marker_sha256": marker_sha,
+                "phase": "reserved", "value": value,
+            }
             raw["counter_reservations"] = reservations
             raw.setdefault("state", "queued")
             ledger[key] = raw
             self._validate_record(raw)
             self._save(ledger)
             return value
+
+    def pending_counter_reservations(self, field: str) -> list[dict[str, object]]:
+        """Return bounded plaintext identities needed for cold reconciliation."""
+        if field not in {"repair_cycles", "chain_count"}:
+            raise StateError("unknown bounded counter")
+        with process_lock(self.lock_path):
+            ledger = self._load()
+        pending: list[dict[str, object]] = []
+        for key, raw in sorted(ledger.items()):
+            reservation = raw.get("counter_reservations", {}).get(field)
+            if reservation is None:
+                continue
+            marker = reservation.get("marker")
+            if not isinstance(marker, str):
+                raise StateError(
+                    "legacy pending counter lacks a recoverable marker identity",
+                )
+            pending.append({
+                "key": key, "field": field, "marker": marker,
+                "phase": str(reservation.get("phase", "reserved")),
+                "value": int(reservation["value"]),
+            })
+        return pending
+
+    def committed_counter_value(self, key: str, field: str,
+                                marker: str) -> int | None:
+        """Return the exact completed value for one marker, if it exists."""
+        if field not in {"repair_cycles", "chain_count"}:
+            raise StateError("unknown bounded counter")
+        marker_sha = self._marker_digest(marker)
+        prefix = "counter:{}:".format(field)
+        with process_lock(self.lock_path):
+            raw = self._load().get(key, {})
+            self._validate_record(raw)
+        matches: list[int] = []
+        for mutation in raw.get("mutations", []):
+            if mutation.startswith(prefix) and mutation.endswith(":" + marker_sha):
+                parts = mutation.split(":")
+                if len(parts) != 4 or not parts[2].isdigit():
+                    raise StateError("completed counter reservation is malformed")
+                matches.append(int(parts[2]))
+        if len(matches) > 1:
+            raise StateError("completed counter reservation was duplicated")
+        return matches[0] if matches else None
 
     def commit_counter(self, key: str, field: str, marker: str) -> int:
         """Commit one reserved slot exactly once after canonical readback."""
@@ -338,12 +425,130 @@ class JobLedger:
             mutations = list(raw.get("mutations", []))
             mutations.append(self._counter_completion(field, value, marker_sha))
             raw["mutations"] = mutations
-            del reservations[field]
+            pending["phase"] = "committed"
+            reservations[field] = pending
             raw["counter_reservations"] = reservations
             ledger[key] = raw
             self._validate_record(raw)
             self._save(ledger)
             return value
+
+    def finalize_counter(self, key: str, field: str, marker: str) -> int:
+        """Forget a reconciled publication journal after post-commit readback."""
+        if field not in {"repair_cycles", "chain_count"}:
+            raise StateError("unknown bounded counter")
+        marker_sha = self._marker_digest(marker)
+        prefix = "counter:{}:".format(field)
+        with process_lock(self.lock_path):
+            ledger = self._load()
+            raw = ledger.get(key, {})
+            self._validate_record(raw)
+            completion_value: int | None = None
+            for mutation in raw.get("mutations", []):
+                if mutation.startswith(prefix) and mutation.endswith(":" + marker_sha):
+                    parts = mutation.split(":")
+                    if len(parts) != 4 or not parts[2].isdigit():
+                        raise StateError("completed counter reservation is malformed")
+                    completion_value = int(parts[2])
+                    break
+            if completion_value is None:
+                raise StateError("bounded counter publication was not committed")
+            reservations = dict(raw.get("counter_reservations", {}))
+            pending = reservations.get(field)
+            if pending is None:
+                return completion_value
+            if (not isinstance(pending, dict) or
+                    pending.get("marker_sha256") != marker_sha or
+                    pending.get("phase") != "committed" or
+                    int(pending.get("value", 0)) != completion_value):
+                raise StateError("bounded counter publication is not ready to finalize")
+            del reservations[field]
+            raw["counter_reservations"] = reservations
+            ledger[key] = raw
+            self._validate_record(raw)
+            self._save(ledger)
+            return completion_value
+
+    def release_counter(self, key: str, field: str, marker: str) -> bool:
+        """Release one exact pending or latest committed slot after invalidation.
+
+        A completed slot may be rolled back only while it is the newest value;
+        this is used when post-mutation authority reread proves that a child was
+        stale at its publication boundary.  It cannot rewrite older history.
+        """
+        if field not in {"repair_cycles", "chain_count"}:
+            raise StateError("unknown bounded counter")
+        marker_sha = self._marker_digest(marker)
+        prefix = "counter:{}:".format(field)
+        with process_lock(self.lock_path):
+            ledger = self._load()
+            raw = ledger.get(key, {})
+            self._validate_record(raw)
+            reservations = dict(raw.get("counter_reservations", {}))
+            pending = reservations.get(field)
+            if isinstance(pending, dict) and pending.get("marker_sha256") == marker_sha:
+                phase = pending.get("phase", "reserved")
+                del reservations[field]
+                raw["counter_reservations"] = reservations
+                if phase == "committed":
+                    current = raw.get(field, 0)
+                    value = pending.get("value")
+                    completion = self._counter_completion(field, int(value), marker_sha)
+                    mutations = list(raw.get("mutations", []))
+                    if current != value or completion not in mutations:
+                        raise StateError("committed counter publication cannot be released")
+                    mutations.remove(completion)
+                    raw["mutations"] = mutations
+                    raw[field] = int(current) - 1
+                ledger[key] = raw
+                self._validate_record(raw)
+                self._save(ledger)
+                return True
+            current = raw.get(field, 0)
+            if not isinstance(current, int) or isinstance(current, bool) or current < 1:
+                return False
+            completion = self._counter_completion(field, current, marker_sha)
+            mutations = list(raw.get("mutations", []))
+            if completion not in mutations:
+                return False
+            mutations.remove(completion)
+            raw["mutations"] = mutations
+            raw[field] = current - 1
+            ledger[key] = raw
+            self._validate_record(raw)
+            self._save(ledger)
+            return True
+
+    def advance_merge_cursor(self, key: str, merged_at: str, number: int,
+                             merge_sha: str) -> dict[str, object]:
+        """Atomically advance the repository merge scan after full handling."""
+        candidate: dict[str, object] = {
+            "version": "v1", "merged_at": merged_at,
+            "number": number, "merge_sha": merge_sha,
+        }
+        with process_lock(self.lock_path):
+            ledger = self._load()
+            raw = ledger.get(key, {})
+            proposed = dict(raw)
+            proposed["merge_cursor"] = candidate
+            proposed.setdefault("state", "queued")
+            self._validate_record(proposed)
+            existing = raw.get("merge_cursor")
+            if isinstance(existing, dict):
+                old_position = (str(existing["merged_at"]), int(existing["number"]))
+                new_position = (merged_at, number)
+                if new_position < old_position:
+                    raise StateError("merge cursor cannot move backwards")
+                if new_position == old_position:
+                    if existing != candidate:
+                        raise StateError("merge cursor identity changed at one position")
+                    return dict(existing)
+            raw["merge_cursor"] = candidate
+            raw.setdefault("state", "queued")
+            ledger[key] = raw
+            self._validate_record(raw)
+            self._save(ledger)
+            return candidate
 
     def store_model_checkpoint(self, key: str, action: str, input_sha256: str,
                                worktree_head: str, result: dict[str, Any]) -> None:

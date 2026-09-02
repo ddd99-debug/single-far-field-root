@@ -25,16 +25,20 @@ have installed it. Do not run it from the implementation PR.
    mark the PR ready only when checks pass, and create one fixed-head audit
    issue.
 4. Run the Device A dispatcher once. The audit must submit a formal review.
-   An approval labels the PR `autopilot:merge-ready` and
-   `human:merge-required`; it must not merge. A request for changes must create
+   An approval must publish the immutable exact-head owner merge-gate artifact;
+   `autopilot:merge-ready` and `human:merge-required` are advisory labels only.
+   Verify the artifact with
+   `python3 -m automation.verify_merge_gate --config <device-a-config> --pr <n>`.
+   Neither dispatcher nor verifier may merge. A request for changes must create
    exactly one fixed-head Device B repair issue.
 5. Inspect `git diff main...<smoke-branch>`: only
    `automation/smoke-output/**` may be present. Close the smoke PR manually
    after verifying the handoff. No mathematical, control, evidence, rounds, or
    inbox byte may change.
 
-The local job ledger and GitHub comment markers make rerunning these steps
-idempotent. If the smoke helper finds that one of its required source-issue
+The local job ledger and canonical GitHub markers make rerunning these steps
+idempotent after cold-start reconciliation; they do not form a transaction
+across REST calls. If the smoke helper finds that one of its required source-issue
 labels is absent, it stops at `LABEL_BOOTSTRAP_INCOMPLETE` rather than creating
 or widening labels. If any identity, head, label, profile, or path check fails,
 stop at the reported checkpoint rather than bypassing it.

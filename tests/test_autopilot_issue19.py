@@ -61,7 +61,7 @@ VALIDATIONS = math_check
 TASK_KIND = MATHEMATICAL
 RESEARCH_ROOT = research/MATH-700
 ROOT_GATE_ISSUE = 61
-ROOT_GATE_MARKER = <!-- sff-autopilot:root-authorize:61:MATH-700:{base} -->
+ROOT_GATE_MARKER = <!-- sff-autopilot:root-authorize:v1:61:MATH-700 -->
 EXPECTED_PR_AUTHOR = yuezidd-eng
 NEW_MATHEMATICS = CANDIDATE_ONLY
 """.format(base=BASE)
@@ -78,6 +78,7 @@ class FakeIssues:
         self.records: dict[int, dict[str, object]] = {}
         self.reviews: list[dict[str, object]] = []
         self.merged: list[dict[str, object]] = []
+        self.pulls: dict[int, dict[str, object]] = {}
         self.issue_comments_by_number: dict[int, list[dict[str, object]]] = {}
 
     def issue_with_marker(self, marker):
@@ -102,12 +103,14 @@ class FakeIssues:
 
     def issue_comments(self, number):
         rows = list(self.issue_comments_by_number.get(number, []))
-        rows.extend({"body": body, "user": {"login": "yuezidd-eng"}} for body in self.comments)
+        rows.extend({"body": body, "user": {"login": "ddd99-debug"}} for body in self.comments)
         return rows
 
     def comment_issue(self, number, body): self.comments.append(body)
     def issue(self, number): return self.records[number]
     def pull(self, number):
+        if number in self.pulls:
+            return self.pulls[number]
         return next(item for item in self.merged if item.get("number") == number)
     def pull_reviews(self, number): return self.reviews
     def merged_pull_requests(self): return self.merged
@@ -140,11 +143,21 @@ class SmokeContractTests(unittest.TestCase):
 
 class ImmutableRepairChainTests(unittest.TestCase):
     def test_full_two_request_changes_cycles_then_human_checkpoint_without_duplicate_repair(self):
-        dispatcher = Dispatcher(local_config())
+        dispatcher = Dispatcher(local_config("A"))
         github = FakeIssues(); dispatcher.github = github
         source = {"number": 700, "body": root_body(), "author": {"login": "ddd99-debug"}}
         github.records[700] = source
         root = parse_task(source["body"])
+        authorization, authorization_sha = dispatcher._root_authorization_payload(
+            61, source["body"], root,
+        )
+        github.issue_comments_by_number[61] = [{
+            "user": {"login": "ddd99-debug"},
+            "body": dispatcher._root_authorization_comment(
+                root.root_gate_marker or "", 61, root,
+                authorization, authorization_sha,
+            ),
+        }]
         def request_changes(audit_number, audit_task, pr, finding):
             marker = _completion_marker("audit-review", audit_number, audit_task, pr["headRefOid"])
             github.reviews.append({
@@ -158,22 +171,25 @@ class ImmutableRepairChainTests(unittest.TestCase):
             })
             return {"findings": [finding]}
         first = pull("a" * 40)
+        github.pulls[99] = first
         dispatcher._create_audit_issue(root, first, source)
         audit1 = parse_task(github.created[0][1])
         finding1 = {"path": "research/MATH-700/RESULT.md", "line": 1, "requirement": "first"}
-        self.assertTrue(dispatcher._create_repair_issue({"number": 801}, audit1, first, request_changes(801, audit1, first, finding1)))
+        self.assertTrue(dispatcher._create_repair_issue(github.records[801], audit1, first, request_changes(801, audit1, first, finding1)))
         repair1 = parse_task(github.created[1][1])
         second = pull("b" * 40)
+        github.pulls[99] = second
         dispatcher._create_audit_issue(repair1, second, {"number": 802, "body": github.created[1][1], "author": {"login": "ddd99-debug"}})
         audit2 = parse_task(github.created[2][1])
         finding2 = {"path": "research/MATH-700/RESULT.md", "line": 2, "requirement": "second"}
-        self.assertTrue(dispatcher._create_repair_issue({"number": 803}, audit2, second, request_changes(803, audit2, second, finding2)))
+        self.assertTrue(dispatcher._create_repair_issue(github.records[803], audit2, second, request_changes(803, audit2, second, finding2)))
         repair2 = parse_task(github.created[3][1])
         third = pull("c" * 40)
+        github.pulls[99] = third
         dispatcher._create_audit_issue(repair2, third, {"number": 804, "body": github.created[3][1], "author": {"login": "ddd99-debug"}})
         audit3 = parse_task(github.created[4][1])
         finding3 = {"path": "research/MATH-700/RESULT.md", "line": 3, "requirement": "third"}
-        self.assertFalse(dispatcher._create_repair_issue({"number": 805}, audit3, third, request_changes(805, audit3, third, finding3)))
+        self.assertFalse(dispatcher._create_repair_issue(github.records[805], audit3, third, request_changes(805, audit3, third, finding3)))
         self.assertEqual(len(github.created), 5)
         self.assertEqual(repair1.raw["REPAIR_CYCLE"], "1")
         self.assertEqual(repair2.raw["REPAIR_CYCLE"], "2")
@@ -208,20 +224,21 @@ class PostMergeAuditProofTests(unittest.TestCase):
         return dispatcher, github, final, marker
 
     def test_exact_head_owner_approval_is_required_before_one_planner_trigger(self):
-        dispatcher, github, final, marker = self._fixture()
         cases = (
-            [],
-            [{"user": {"login": "collaborator"}, "state": "APPROVED", "commit_id": final, "body": marker}],
-            [{"user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": "f" * 40, "body": marker}],
-            [{"user": {"login": "ddd99-debug"}, "state": "COMMENTED", "commit_id": final, "body": marker}],
-            [{"user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": final, "body": "approval without canonical marker"}],
+            lambda _final, _marker: [],
+            lambda final, marker: [{"user": {"login": "collaborator"}, "state": "APPROVED", "commit_id": final, "body": marker}],
+            lambda _final, marker: [{"user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": "f" * 40, "body": marker}],
+            lambda final, marker: [{"user": {"login": "ddd99-debug"}, "state": "COMMENTED", "commit_id": final, "body": marker}],
+            lambda final, _marker: [{"user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": final, "body": "approval without canonical marker"}],
         )
         with mock.patch("automation.dispatcher.fetch_and_verify"), \
-             mock.patch("automation.dispatcher.current_head", return_value="e" * 40):
-            for reviews in cases:
-                github.reviews = reviews
+             mock.patch("automation.dispatcher.verify_base"):
+            for make_reviews in cases:
+                dispatcher, github, final, marker = self._fixture()
+                github.reviews = make_reviews(final, marker)
                 dispatcher._post_merge_planner_trigger()
                 self.assertEqual(len([title for title, _ in github.created if title.startswith("AUTOPILOT planner")]), 0)
+            dispatcher, github, final, marker = self._fixture()
             github.reviews = [{"user": {"login": "ddd99-debug"}, "state": "APPROVED", "commit_id": final, "body": marker + "\napproved"}]
             dispatcher._post_merge_planner_trigger(); dispatcher._post_merge_planner_trigger()
         triggers = [(title, body) for title, body in github.created if title.startswith("AUTOPILOT planner")]

@@ -104,10 +104,24 @@ credential- and email-redacted diagnostic.
 Author work opens a draft PR, runs configured local tests, waits for the exact
 task-class GitHub checks before and after readiness (math: policy only;
 infrastructure: policy plus `test`), requests `ddd99-debug` review, then marks the PR ready
-and creates a fixed-head A-audit issue. An approved audit applies
-`autopilot:merge-ready` and `human:merge-required`; it never merges. A rejected
-audit creates one exact-head B-repair issue. Three automatic mathematical chain
-steps or two repair cycles force a human/root checkpoint.
+and creates a fixed-head A-audit issue. An approved audit publishes an immutable
+owner merge-gate artifact bound to the repository, PR, exact HEAD, controlling
+review and named-check results. `autopilot:merge-ready` and
+`human:merge-required` are advisory UI hints, not authority. Verify a gate with
+`python3 -m automation.verify_merge_gate --config <device-a-config> --pr <n>`;
+the verifier never merges. Before B replaces an existing PR HEAD, it publishes
+a denial-only immutable revocation bound to the old gate and replacement HEAD,
+then proves the old gate no longer verifies. A rejected audit creates one exact-head B-repair
+issue. One global automatic-chain identity follows descendants across PR
+numbers; depths one through three are bounded and depth four forces a
+human/root checkpoint. Two repair cycles likewise force a checkpoint.
+
+GitHub Issue queues, marker readback, PR labels, named checks and merged PR
+history use bounded paginated REST collection. The repository-level merged-PR
+cursor prevents a long offline interval from truncating older eligible work.
+Child creation and local counters are not one cross-service transaction:
+typed ambiguous outcomes retain a two-phase marker reservation for cold-start
+reconciliation before any counter is finalized.
 
 ## Smoke test after merge
 
@@ -126,14 +140,15 @@ versioned SHA-256-bound complete metadata contract at the freshly fetched
 `infra/autopilot-smoke-output-<first-12-base-hex>`, derived only after the
 entire base SHA validates; a copied marker prefix, static v2 branch, or any
 changed path/branch/base is rejected. Its normal B-to-A flow must stop at
-`human:merge-required`. It must not be merged and it must not touch research,
+the exact-head merge-gate verifier with advisory `human:merge-required`. It
+must not be merged and it must not touch research,
 control, evidence, rounds, or inbox paths.
 
 ## Verification
 
 ```bash
-python3 -m py_compile automation/*.py
+python3 -m py_compile automation/*.py scripts/validate_pr_policy.py
 python3 -m unittest -v tests/test_autopilot_*.py
-python3 -m py_compile scripts/validate_pr_policy.py
 python3 -m unittest -v tests/test_validate_pr_policy.py
+git diff --check
 ```

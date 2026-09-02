@@ -7,13 +7,23 @@ import re
 import subprocess
 import time
 from typing import Any, Iterable
+from urllib.parse import quote
 
 
 class GitHubError(RuntimeError):
     pass
 
 
+class TransientReadFailure(GitHubError):
+    """A GitHub read did not yield a trustworthy complete response yet."""
+
+
+class AmbiguousMutationOutcome(GitHubError):
+    """A GitHub mutation may have succeeded before the client failed."""
+
+
 MAX_PAGINATED_JSON_BYTES = 5_000_000
+MAX_PAGINATED_OBJECTS = 20_000
 _REPOSITORY_COMPONENT = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9_.-]{0,99})\Z")
 _LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})\Z")
 _LABEL = re.compile(r"[^\x00\r\n]{1,50}\Z")
@@ -74,11 +84,14 @@ class GitHubCLI:
         return result.stdout
 
     def json(self, *arguments: str, **kwargs: Any) -> Any:
-        output = self.run(*arguments, **kwargs)
+        try:
+            output = self.run(*arguments, **kwargs)
+        except GitHubError as error:
+            raise TransientReadFailure("GitHub read failed before complete JSON was available") from error
         try:
             return json.loads(output)
         except json.JSONDecodeError as error:
-            raise GitHubError("gh returned malformed JSON") from error
+            raise TransientReadFailure("gh returned malformed JSON") from error
 
     def _post_json(self, endpoint: str, payload: dict[str, Any]) -> Any:
         """POST one bounded, local JSON payload through gh stdin without a shell."""
@@ -90,7 +103,10 @@ class GitHubCLI:
             raise GitHubError("GitHub API payload could not be serialized") from error
         if "\x00" in encoded or len(encoded.encode("utf-8")) > 20_000:
             raise GitHubError("unsafe GitHub API payload")
-        return self.json("api", endpoint, "--method", "POST", "--input", "-", stdin=encoded)
+        try:
+            return self.json("api", endpoint, "--method", "POST", "--input", "-", stdin=encoded)
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome("GitHub POST outcome is ambiguous") from error
 
     @staticmethod
     def _logins(value: Any, key: str, context: str) -> set[str]:
@@ -120,9 +136,16 @@ class GitHubCLI:
 
     def _pull_labels(self, number: int) -> set[str]:
         endpoint = self._endpoint("/issues/{}/labels?per_page=100".format(number))
-        return self._label_set(self.json("api", endpoint), "pull-request label readback")
+        return self._label_set(
+            self.paginated_api_arrays(endpoint), "pull-request label readback",
+        )
 
-    def paginated_api_arrays(self, endpoint: str) -> list[Any]:
+    def pull_labels(self, number: int) -> set[str]:
+        """Return every label on a PR through the paginated Issue-label API."""
+        return self._pull_labels(_positive_number(number, "pull request number"))
+
+    def paginated_api_arrays(self, endpoint: str,
+                             array_field: str | None = None) -> list[Any]:
         """Read concatenated array pages emitted by ``gh api --paginate``.
 
         GitHub CLI 2.45 writes one JSON document per REST page but does not
@@ -130,7 +153,16 @@ class GitHubCLI:
         page may be pretty-printed), so decode them from one bounded stream.
         """
         _safe_text(endpoint, "GitHub API endpoint")
-        output = self.run("api", endpoint, "--paginate")
+        if array_field is not None and (
+                not isinstance(array_field, str) or
+                re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,80}", array_field) is None):
+            raise GitHubError("unsafe paginated array field")
+        try:
+            output = self.run("api", endpoint, "--paginate")
+        except GitHubError as error:
+            raise TransientReadFailure(
+                "paginated GitHub read failed before all pages were available",
+            ) from error
         if len(output.encode("utf-8")) > MAX_PAGINATED_JSON_BYTES:
             raise GitHubError("paginated GitHub API output exceeded the safe limit")
         decoder = json.JSONDecoder()
@@ -145,9 +177,17 @@ class GitHubCLI:
                 page, position = decoder.raw_decode(output, position)
             except json.JSONDecodeError as error:
                 raise GitHubError("gh returned malformed paginated JSON") from error
+            if array_field is not None:
+                if not isinstance(page, dict):
+                    raise TransientReadFailure(
+                        "gh paginated API page was not an object",
+                    )
+                page = page.get(array_field)
             if not isinstance(page, list):
                 raise GitHubError("gh paginated API page was not an array")
             pages.extend(page)
+            if len(pages) > MAX_PAGINATED_OBJECTS:
+                raise GitHubError("paginated GitHub API output exceeded the object limit")
         return pages
 
     def verify_identity(self, expected_login: str) -> None:
@@ -190,14 +230,40 @@ class GitHubCLI:
         self.ensure_labels((name,), color)
 
     def list_issues(self, assignee: str, labels: Iterable[str]) -> list[dict[str, Any]]:
-        arguments = ["issue", "list", "--repo", self.repository, "--state", "open", "--assignee", assignee]
-        for label in labels:
-            arguments.extend(("--label", label))
-        arguments.extend(("--limit", "100", "--json", "number,title,body,labels,assignees,url"))
-        value = self.json(*arguments)
-        if not isinstance(value, list):
-            raise GitHubError("issue list was not an array")
-        return value
+        login = _reviewer_login(assignee)
+        required = tuple(_label_name(label) for label in labels)
+        if not required or len(set(required)) != len(required):
+            raise GitHubError("Issue action labels must be a non-empty unique sequence")
+        endpoint = self._endpoint(
+            "/issues?state=open&assignee={}&labels={}&sort=created&direction=asc&per_page=100".format(
+                quote(login, safe=""), quote(",".join(required), safe=","),
+            ),
+        )
+        rows = self.paginated_api_arrays(endpoint)
+        issues: list[dict[str, Any]] = []
+        for item in rows:
+            if not isinstance(item, dict):
+                raise GitHubError("open Issue page contained malformed data")
+            if "pull_request" in item:
+                continue
+            number = _positive_number(item.get("number"), "open Issue number")
+            created = item.get("created_at")
+            if (not isinstance(created, str) or not created or
+                    not isinstance(item.get("title"), str) or
+                    not isinstance(item.get("body"), str) or
+                    not isinstance(item.get("labels"), list) or
+                    not isinstance(item.get("assignees"), list)):
+                raise GitHubError("open Issue page omitted required queue fields")
+            issues.append({
+                "number": number, "title": item["title"], "body": item["body"],
+                "labels": item["labels"], "assignees": item["assignees"],
+                "url": item.get("html_url", ""), "createdAt": created,
+                "state": "OPEN", "author": item.get("user", {}),
+            })
+        issues.sort(key=lambda item: (str(item["createdAt"]), int(item["number"])))
+        if len({int(item["number"]) for item in issues}) != len(issues):
+            raise GitHubError("open Issue pagination returned a duplicate number")
+        return issues
 
     def issue(self, number: int) -> dict[str, Any]:
         value = self.json("issue", "view", str(number), "--repo", self.repository, "--json", "number,title,body,labels,assignees,state,url,author")
@@ -211,10 +277,16 @@ class GitHubCLI:
             arguments.extend(("--add-label", label))
         for label in remove:
             arguments.extend(("--remove-label", label))
-        self.run(*arguments)
+        try:
+            self.run(*arguments)
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome("Issue-label mutation outcome is ambiguous") from error
 
     def comment_issue(self, number: int, body: str) -> None:
-        self.run("issue", "comment", str(number), "--repo", self.repository, "--body", _safe_text(body, "comment"))
+        try:
+            self.run("issue", "comment", str(number), "--repo", self.repository, "--body", _safe_text(body, "comment"))
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome("Issue-comment mutation outcome is ambiguous") from error
 
     def create_issue(self, title: str, body: str, assignee: str, labels: Iterable[str]) -> dict[str, Any]:
         """Create as the authenticated ``gh`` actor and assign independently.
@@ -226,12 +298,15 @@ class GitHubCLI:
         arguments = ["issue", "create", "--repo", self.repository, "--title", _safe_text(title, "issue title"), "--body", _safe_text(body, "issue body"), "--assignee", assignee]
         for label in labels:
             arguments.extend(("--label", label))
-        url = self.run(*arguments).strip()
+        try:
+            url = self.run(*arguments).strip()
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome("Issue-create outcome is ambiguous") from error
         if not url.startswith("https://"):
-            raise GitHubError("gh did not return a GitHub issue URL")
+            raise AmbiguousMutationOutcome("gh did not return a GitHub issue URL")
         match = re.search(r"/issues/([1-9][0-9]*)/?\Z", url)
         if match is None:
-            raise GitHubError("gh returned an Issue URL without a positive number")
+            raise AmbiguousMutationOutcome("gh returned an Issue URL without a positive number")
         return {"url": url, "number": int(match.group(1))}
 
     def pull_by_branch(self, branch: str) -> dict[str, Any] | None:
@@ -252,16 +327,22 @@ class GitHubCLI:
         arguments = ["pr", "create", "--repo", self.repository, "--base", "main", "--head", branch, "--title", _safe_text(title, "PR title"), "--body", _safe_text(body, "PR body")]
         if draft:
             arguments.append("--draft")
-        url = self.run(*arguments).strip()
+        try:
+            url = self.run(*arguments).strip()
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome("pull-request create outcome is ambiguous") from error
         if not url.startswith("https://"):
-            raise GitHubError("gh did not return a PR URL")
+            raise AmbiguousMutationOutcome("gh did not return a PR URL")
         found = self.pull_by_branch(branch)
         if found is None:
-            raise GitHubError("created PR could not be read back")
+            raise AmbiguousMutationOutcome("created PR could not be read back")
         return found
 
     def ready_pull(self, number: int) -> None:
-        self.run("pr", "ready", str(number), "--repo", self.repository)
+        try:
+            self.run("pr", "ready", str(number), "--repo", self.repository)
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome("ready-for-review mutation outcome is ambiguous") from error
 
     def request_review(self, number: int, reviewer: str) -> None:
         number = _positive_number(number, "pull request number")
@@ -270,12 +351,31 @@ class GitHubCLI:
             return
         endpoint = self._endpoint("/pulls/{}/requested_reviewers".format(number))
         response = self._post_json(endpoint, {"reviewers": [reviewer]})
-        if reviewer not in self._logins(response, "requested_reviewers", "requested reviewer response"):
-            raise GitHubError("requested reviewer was absent from mutation response")
-        if reviewer not in self._requested_reviewers(number):
-            raise GitHubError("requested reviewer was absent from REST readback")
+        try:
+            in_response = reviewer in self._logins(
+                response, "requested_reviewers", "requested reviewer response",
+            )
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome(
+                "requested-reviewer mutation response was malformed",
+            ) from error
+        if not in_response:
+            raise AmbiguousMutationOutcome(
+                "requested reviewer was absent from mutation response",
+            )
+        try:
+            present = reviewer in self._requested_reviewers(number)
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome(
+                "requested-reviewer REST readback failed after mutation",
+            ) from error
+        if not present:
+            raise AmbiguousMutationOutcome(
+                "requested reviewer was absent from REST readback",
+            )
 
     def label_pull(self, number: int, labels: Iterable[str]) -> None:
+        """Add PR labels without replacing or reconstructing its existing set."""
         number = _positive_number(number, "pull request number")
         requested = tuple(_label_name(label) for label in labels)
         if not requested or len(set(requested)) != len(requested):
@@ -283,22 +383,61 @@ class GitHubCLI:
         existing = self._pull_labels(number)
         if set(requested).issubset(existing):
             return
-        desired = tuple(sorted(existing | set(requested)))
         endpoint = self._endpoint("/issues/{}/labels".format(number))
-        returned = self._label_set(
-            self._post_json(endpoint, {"labels": list(desired)}),
-            "pull-request label mutation response",
+        try:
+            returned = self._label_set(
+                self._post_json(endpoint, {"labels": list(requested)}),
+                "pull-request label mutation response",
+            )
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome(
+                "pull-request label mutation response was malformed",
+            ) from error
+        if not set(requested).issubset(returned):
+            raise AmbiguousMutationOutcome("pull-request labels were absent from mutation response")
+        try:
+            readback = self._pull_labels(number)
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome("pull-request label readback failed after mutation") from error
+        if not set(requested).issubset(readback):
+            raise AmbiguousMutationOutcome("pull-request labels were absent from REST readback")
+
+    def remove_pull_label(self, number: int, label: str) -> None:
+        """Remove one advisory PR label and require complete paginated readback."""
+        number = _positive_number(number, "pull request number")
+        name = _label_name(label)
+        if name not in self._pull_labels(number):
+            return
+        endpoint = self._endpoint(
+            "/issues/{}/labels/{}".format(number, quote(name, safe="")),
         )
-        if not set(desired).issubset(returned):
-            raise GitHubError("pull-request labels were absent from mutation response")
-        readback = self._pull_labels(number)
-        if not set(desired).issubset(readback):
-            raise GitHubError("pull-request labels were absent from REST readback")
+        try:
+            self.run("api", endpoint, "--method", "DELETE")
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome("GitHub label removal outcome is ambiguous") from error
+        try:
+            remains = name in self._pull_labels(number)
+        except GitHubError as error:
+            raise AmbiguousMutationOutcome(
+                "removed PR label could not be read back",
+            ) from error
+        if remains:
+            raise AmbiguousMutationOutcome("removed PR label remained after REST readback")
 
     def named_checks(self, head: str) -> dict[str, dict[str, Any]]:
-        value = self.json("api", "repos/{}/commits/{}/check-runs?per_page=100".format(self.repository, head))
-        checks = value.get("check_runs", []) if isinstance(value, dict) else []
-        return {str(check.get("name")): check for check in checks if isinstance(check, dict) and check.get("name")}
+        endpoint = "repos/{}/commits/{}/check-runs?filter=latest&per_page=100".format(
+            self.repository, head,
+        )
+        checks = self.paginated_api_arrays(endpoint, array_field="check_runs")
+        result: dict[str, dict[str, Any]] = {}
+        for check in checks:
+            if not isinstance(check, dict) or not isinstance(check.get("name"), str):
+                raise TransientReadFailure("named-check page contained malformed data")
+            name = str(check["name"])
+            if name in result:
+                raise TransientReadFailure("named-check pagination returned a duplicate name")
+            result[name] = check
+        return result
 
     def require_named_checks(self, head: str, required: Iterable[str], wait_seconds: int = 900) -> None:
         if not isinstance(head, str) or len(head) != 40 or any(character not in "0123456789abcdef" for character in head):
@@ -335,18 +474,57 @@ class GitHubCLI:
             "APPROVE": "APPROVED", "REQUEST_CHANGES": "CHANGES_REQUESTED", "COMMENT": "COMMENTED",
         }[event]
         if not isinstance(response, dict) or response.get("commit_id") != commit_id or response.get("state") != expected_state:
-            raise GitHubError("formal review response was not bound to the exact requested head")
+            raise AmbiguousMutationOutcome(
+                "formal review response was not bound to the exact requested head",
+            )
 
     def pull_review_with_marker(self, number: int, marker: str) -> bool:
         _safe_text(marker, "marker")
         value = self.json("pr", "view", str(number), "--repo", self.repository, "--json", "reviews")
         return any(marker in str(review.get("body", "")) for review in value.get("reviews", []) if isinstance(review, dict))
 
-    def merged_pull_requests(self, limit: int = 100) -> list[dict[str, Any]]:
-        value = self.json("pr", "list", "--repo", self.repository, "--state", "merged", "--limit", str(limit), "--json", "number,mergedAt,mergeCommit,headRefOid,headRefName,baseRefName,author,headRepository,headRepositoryOwner,labels,body")
-        if not isinstance(value, list):
-            raise GitHubError("merged pull request listing was not an array")
-        return value
+    def merged_pull_requests(self) -> list[dict[str, Any]]:
+        """Enumerate every merged main PR in deterministic merge order."""
+        endpoint = self._endpoint(
+            "/pulls?state=closed&base=main&sort=created&direction=asc&per_page=100",
+        )
+        rows = self.paginated_api_arrays(endpoint)
+        pulls: list[dict[str, Any]] = []
+        for item in rows:
+            if not isinstance(item, dict):
+                raise GitHubError("closed pull-request page contained malformed data")
+            merged_at = item.get("merged_at")
+            if merged_at is None:
+                continue
+            head = item.get("head")
+            base = item.get("base")
+            user = item.get("user")
+            if (not isinstance(merged_at, str) or not merged_at or
+                    not isinstance(head, dict) or not isinstance(base, dict) or
+                    not isinstance(user, dict) or not isinstance(user.get("login"), str)):
+                raise GitHubError("merged pull-request page omitted required fields")
+            number = _positive_number(item.get("number"), "merged pull request number")
+            head_repo = head.get("repo")
+            base_repo = base.get("repo")
+            head_owner = head_repo.get("owner") if isinstance(head_repo, dict) else None
+            pulls.append({
+                "number": number, "state": "MERGED", "isDraft": bool(item.get("draft", False)),
+                "mergedAt": merged_at, "mergeCommit": {"oid": item.get("merge_commit_sha")},
+                "headRefOid": head.get("sha"), "headRefName": head.get("ref"),
+                "baseRefName": base.get("ref"), "author": {"login": user["login"]},
+                "headRepository": ({"nameWithOwner": head_repo.get("full_name"),
+                                    "name": head_repo.get("name")}
+                                   if isinstance(head_repo, dict) else None),
+                "headRepositoryOwner": ({"login": head_owner.get("login")}
+                                        if isinstance(head_owner, dict) else None),
+                "baseRepository": ({"nameWithOwner": base_repo.get("full_name")}
+                                    if isinstance(base_repo, dict) else None),
+                "labels": item.get("labels", []), "body": item.get("body") or "",
+            })
+        pulls.sort(key=lambda item: (str(item["mergedAt"]), int(item["number"])))
+        if len({int(item["number"]) for item in pulls}) != len(pulls):
+            raise GitHubError("merged pull-request pagination returned a duplicate number")
+        return pulls
 
     def pull_reviews(self, number: int) -> list[dict[str, Any]]:
         """Return immutable review event data, including its exact commit."""

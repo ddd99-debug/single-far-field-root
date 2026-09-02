@@ -425,6 +425,15 @@ class SequenceGitHub:
         if tuple(required) != ("Validate research PR policy", "test"):
             raise AssertionError("wrong infrastructure checks")
 
+    def named_checks(self, head: str) -> dict[str, dict[str, str]]:
+        return {
+            name: {
+                "name": name, "status": "completed", "conclusion": "success",
+                "head_sha": head,
+            }
+            for name in ("Validate research PR policy", "test")
+        }
+
     def ready_pull(self, number: int) -> None:
         self.calls.append("ready")
         if self.pr is None or number != self.pr["number"]:
@@ -479,6 +488,17 @@ class SequenceGitHub:
         if self.pr is None or number != self.pr["number"]:
             raise AssertionError("unexpected label mutation")
         self.labels.update(labels)
+
+    def pull_labels(self, number: int) -> set[str]:
+        if self.pr is None or number != self.pr["number"]:
+            raise AssertionError("unexpected label read")
+        return set(self.labels)
+
+    def remove_pull_label(self, number: int, label: str) -> None:
+        if self.pr is None or number != self.pr["number"]:
+            raise AssertionError("unexpected label removal")
+        self.calls.append("labels-remove")
+        self.labels.discard(label)
 
 
 class ExactSmokeProductionSequenceTests(unittest.TestCase):
@@ -556,10 +576,13 @@ class ExactSmokeProductionSequenceTests(unittest.TestCase):
         self.assertEqual(audits[0]["assignees"], [{"login": OWNER_A}])
         self.assertEqual(github.reviewer_requests, [700])
         self.assertTrue(all(head == HEAD for head in github.check_heads))
-        self.assertEqual(len(github.review_calls), 1)
+        self.assertEqual(len(github.review_calls), 2)
         number, event, body, commit_id = github.review_calls[0]
         self.assertEqual((number, event, commit_id), (700, "APPROVE", HEAD))
         self.assertIn(HEAD, body)
+        gate_number, gate_event, gate_body, gate_commit = github.review_calls[1]
+        self.assertEqual((gate_number, gate_event, gate_commit), (700, "COMMENT", HEAD))
+        self.assertIn("sff-autopilot:merge-gate:v1", gate_body)
         self.assertEqual(github.labels, {"autopilot:merge-ready", "human:merge-required"})
         self.assertEqual(sum(call == "audit-create" for call in github.calls), 1)
         self.assertLess(github.calls.index("B-model"), github.calls.index("commit"))
