@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import stat
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -14,6 +16,19 @@ from automation.task_parser import parse_task
 
 REPOSITORY = "ddd99-debug/single-far-field-root"
 BASE = "a" * 40
+
+
+def fake_python_executable(root: Path, name: str, source: str) -> Path:
+    script = root / (name + ".py")
+    script.write_text(source, encoding="utf-8")
+    if os.name == "nt":
+        binary = root / (name + ".cmd")
+        binary.write_text('@"{}" "%~dp0{}.py" %*\r\n'.format(sys.executable, name), encoding="utf-8")
+    else:
+        binary = root / name
+        binary.write_text(source, encoding="utf-8")
+        binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+    return binary
 
 
 def config(role: str = "B", planner: bool = True) -> Config:
@@ -166,8 +181,7 @@ class Issue20BootstrapTests(unittest.TestCase):
     def _runner(self, mode: str):
         temporary = tempfile.TemporaryDirectory()
         root = Path(temporary.name)
-        binary = root / "codex"
-        binary.write_text("""#!/usr/bin/env python3
+        binary = fake_python_executable(root, "codex", """#!/usr/bin/env python3
 import json, sys
 from pathlib import Path
 a = sys.argv[1:]
@@ -180,8 +194,7 @@ elif a and a[0] == 'exec':
     out = Path(a[a.index('--output-last-message') + 1])
     out.write_text('not json' if mode == 'malformed' else json.dumps({{'verdict':'DRY_RUN_OK'}}))
 else: raise SystemExit(2)
-""".format(mode=mode), encoding="utf-8")
-        binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+""".format(mode=mode))
         invocation = ("exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "read-only")
         profile = Profile("math_planner", "gpt-5.6-sol", invocation, invocation, "read-only", False, False)
         return temporary, CodexRunner(str(binary), {"math_planner": profile}, root / "events", profile_cache_path=root / "cache.json")

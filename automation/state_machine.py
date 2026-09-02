@@ -43,26 +43,29 @@ def process_lock(path: Path) -> Iterator[None]:
     """One local process lock on both Linux/WSL and Windows."""
     path.parent.mkdir(parents=True, exist_ok=True)
     handle = path.open("a+", encoding="utf-8")
+    locked = False
     try:
         if os.name == "nt":
             import msvcrt
             handle.seek(0)
             handle.write("0")
             handle.flush()
+            handle.seek(0)
             msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
         else:
             import fcntl
             fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        locked = True
         yield
     except OSError as error:
         raise StateError("another autopilot process holds " + str(path)) from error
     finally:
         try:
-            if os.name == "nt":
+            if locked and os.name == "nt":
                 import msvcrt
                 handle.seek(0)
                 msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
-            else:
+            elif locked:
                 import fcntl
                 fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
         finally:

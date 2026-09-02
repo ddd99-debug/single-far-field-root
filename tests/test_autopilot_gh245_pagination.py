@@ -71,6 +71,18 @@ class FakeGh245:
                 comments_path.write_text(json.dumps(comments), encoding="utf-8")
             elif arguments[:2] == ["issue", "edit"]:
                 pass
+            elif arguments[:2] == ["pr", "list"]:
+                emit([{
+                    "number": 245, "headRefOid": "a" * 40,
+                    "headRepository": {"id": "R_fake", "name": "single-far-field-root"},
+                    "headRepositoryOwner": {"id": "U_fake", "login": "ddd99-debug"},
+                }])
+            elif arguments[:2] == ["pr", "view"]:
+                emit({
+                    "number": 245, "headRefOid": "a" * 40,
+                    "headRepository": {"id": "R_fake", "name": "single-far-field-root"},
+                    "headRepositoryOwner": {"id": "U_fake", "login": "ddd99-debug"},
+                })
             else:
                 sys.stderr.write("unexpected fake gh invocation\\n")
                 raise SystemExit(2)
@@ -109,11 +121,81 @@ class GitHub245PaginationTests(unittest.TestCase):
         self.environment.stop()
         self.temporary.cleanup()
 
+    def _dispatcher(self) -> Dispatcher:
+        profiles = {
+            name: Profile(name, name, ("exec", name), ("exec", name), "workspace-write", False, False)
+            for name in ("math_author", "math_planner", "infra", "mechanical")
+        }
+        config = Config(
+            "B", REPOSITORY, self.root / "clone", "yuezidd-eng", str(self.fake.binary), "codex",
+            self.root / "worktrees", self.root / "state", self.root / "events", 1, 2, 3,
+            False, False, ["disabled"], profiles, {},
+            {"MATHEMATICAL": ("Validate research PR policy",),
+             "INFRASTRUCTURE": ("Validate research PR policy", "test")},
+        )
+        return Dispatcher(config)
+
     def test_gh_245_help_without_slurp_accepted_and_runtime_has_no_slurp(self):
         self.fake.raw("comments", "[]")
         self.assertIn("--paginate", self.github.run("api", "--help"))
         self.assertEqual(self.github.issue_comments(46), [])
         self.assertTrue(all("--slurp" not in arguments for arguments in self.fake.invocations()))
+
+    def test_pr_readers_request_head_repository_owner_on_gh245(self):
+        by_branch = self.github.pull_by_branch("infra/gh245-provenance")
+        viewed = self.github.pull(245)
+        merged = self.github.merged_pull_requests()
+        self.assertEqual(by_branch["headRepositoryOwner"]["login"], "ddd99-debug")
+        self.assertEqual(viewed["headRepository"]["name"], "single-far-field-root")
+        self.assertEqual(merged[0]["headRepository"]["id"], "R_fake")
+        readers = [arguments for arguments in self.fake.invocations() if arguments[:2] in (["pr", "list"], ["pr", "view"])]
+        self.assertEqual(len(readers), 3)
+        for arguments in readers:
+            fields = set(arguments[arguments.index("--json") + 1].split(","))
+            self.assertTrue({"headRepository", "headRepositoryOwner"} <= fields)
+
+    def test_canonical_head_repository_identity_accepts_new_and_gh245_shapes(self):
+        dispatcher = self._dispatcher()
+        self.assertTrue(dispatcher._same_repository({
+            "headRepository": {"id": "R_full", "nameWithOwner": REPOSITORY},
+        }))
+        self.assertTrue(dispatcher._same_repository({
+            "headRepository": {"id": "R_fake", "name": "single-far-field-root"},
+            "headRepositoryOwner": {"id": "U_fake", "login": "ddd99-debug"},
+        }))
+
+    def test_canonical_head_repository_identity_rejects_adversarial_shapes(self):
+        dispatcher = self._dispatcher()
+        matching_author = {"author": {"login": "yuezidd-eng"}}
+        invalid = {
+            "same-name-different-owner": {
+                "headRepository": {"name": "single-far-field-root"},
+                "headRepositoryOwner": {"login": "fork-owner"},
+            },
+            "same-owner-different-name": {
+                "headRepository": {"name": "different-repository"},
+                "headRepositoryOwner": {"login": "ddd99-debug"},
+            },
+            "missing-owner": {"headRepository": {"name": "single-far-field-root"}},
+            "deleted-head-repository": {"headRepository": None},
+            "malformed-head-repository": {"headRepository": []},
+            "contradictory-name-with-owner": {
+                "headRepository": {"nameWithOwner": "other-owner/single-far-field-root", "name": "single-far-field-root"},
+                "headRepositoryOwner": {"login": "ddd99-debug"},
+            },
+            "contradictory-full-fallback": {
+                "headRepository": {"nameWithOwner": REPOSITORY, "name": "different-repository"},
+                "headRepositoryOwner": {"login": "ddd99-debug"},
+            },
+            "fork-with-same-name": {
+                "headRepository": {"id": "independently-untrusted", "name": "single-far-field-root"},
+                "headRepositoryOwner": {"login": "fork-owner"},
+            },
+            "author-identity-alone": matching_author,
+        }
+        for name, pr in invalid.items():
+            with self.subTest(name=name):
+                self.assertFalse(dispatcher._same_repository(pr))
 
     def test_single_page_comments(self):
         self.fake.raw("comments", '[{"id": 1, "body": "first", "user": {"login": "ddd99-debug"}}]')
@@ -171,17 +253,7 @@ class GitHub245PaginationTests(unittest.TestCase):
 
     def test_claim_and_block_comments_work_on_gh245(self):
         self.fake.dynamic_comments()
-        profiles = {
-            name: Profile(name, name, ("exec", name), ("exec", name), "workspace-write", False, False)
-            for name in ("math_author", "math_planner", "infra", "mechanical")
-        }
-        config = Config(
-            "B", REPOSITORY, self.root / "clone", "yuezidd-eng", str(self.fake.binary), "codex",
-            self.root / "worktrees", self.root / "state", self.root / "events", 1, 2, 3,
-            False, False, ["disabled"], profiles, {},
-            {"MATHEMATICAL": ("Validate research PR policy",),
-             "INFRASTRUCTURE": ("Validate research PR policy", "test")},
-        )
+        dispatcher = self._dispatcher()
         task = parse_task("""TASK_ID = INFRA-245
 DEVICE = B
 ACCOUNT = yuezidd-eng
@@ -193,7 +265,6 @@ RETHLAS_REQUIRED = FALSE
 ALLOWED_PATHS = automation/**
 """)
         issue = {"number": 245, "labels": [{"name": "autopilot:queued"}]}
-        dispatcher = Dispatcher(config)
         dispatcher._claim(issue, task, "B-author")
         dispatcher._block(issue, task, "B-author", "fixture failure")
 

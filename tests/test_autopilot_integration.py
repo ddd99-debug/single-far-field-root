@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import stat
 import subprocess
+import sys
 import tempfile
 import textwrap
 import unittest
@@ -19,8 +20,8 @@ def git(path: Path, *arguments: str) -> str:
 
 
 class DispatcherIntegrationTests(unittest.TestCase):
-    def test_fake_gh245_claim_reaches_author_execution_without_premodel_block(self):
-        """Exercise fake gh/codex executables through the real dispatcher."""
+    def test_fake_gh245_author_reaches_ready_and_fixed_head_audit_handoff(self):
+        """Exercise the complete Device-B publication tail through fake gh 2.45."""
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             bare, clone, bin_dir, state = root / "remote.git", root / "clone", root / "bin", root / "fake-state"
@@ -45,14 +46,29 @@ ALLOWED_PATHS = automation/smoke-output/**
             issue = {"number": 17, "title": "fake", "body": body, "labels": [{"name": "agent:B-author"}, {"name": "autopilot:queued"}], "assignees": [{"login": "yuezidd-eng"}], "author": {"login": "ddd99-debug"}, "state": "OPEN", "url": "https://example.invalid/issues/17"}
             (state / "issue.json").write_text(json.dumps(issue), encoding="utf-8")
             (state / "labels.json").write_text(json.dumps(ALL_LABELS), encoding="utf-8")
-            fake_gh = bin_dir / "gh"
-            fake_gh.write_text(textwrap.dedent("""\
+            fake_gh_source = bin_dir / "fake_gh.py"
+            fake_gh_source.write_text(textwrap.dedent("""\
                 #!/usr/bin/env python3
                 import json, os, subprocess, sys
                 from pathlib import Path
                 a = sys.argv[1:]
                 state = Path(os.environ['FAKE_STATE'])
                 def emit(value): print(json.dumps(value))
+                with (state / 'invocations.jsonl').open('a', encoding='utf-8') as destination:
+                    destination.write(json.dumps(a) + '\\n')
+                def pr(head, draft):
+                    return {'number': 55, 'url': 'https://example.invalid/pull/55',
+                            'isDraft': draft, 'headRefOid': head,
+                            'headRefName': 'infra/smoke-output', 'baseRefName': 'main',
+                            'author': {'login': 'yuezidd-eng'},
+                            'headRepository': {'id': 'R_fake', 'name': 'single-far-field-root'},
+                            'headRepositoryOwner': {'id': 'U_fake', 'login': 'ddd99-debug'},
+                            'mergeStateStatus': 'CLEAN', 'state': 'OPEN'}
+                def require_provenance_fields():
+                    fields = set(a[a.index('--json') + 1].split(','))
+                    if not {'headRepository', 'headRepositoryOwner'} <= fields:
+                        sys.stderr.write('gh 2.45 provenance fields were not requested\\n')
+                        raise SystemExit(65)
                 if '--slurp' in a:
                     sys.stderr.write('unknown flag: --slurp\\n')
                     raise SystemExit(64)
@@ -61,6 +77,8 @@ ALLOWED_PATHS = automation/smoke-output/**
                 elif a[:2] == ['api', 'repos/ddd99-debug/single-far-field-root']:
                     print('ddd99-debug/single-far-field-root')
                 elif a and a[0] == 'api' and 'check-runs' in a[-1]:
+                    with (state / 'checks.jsonl').open('a', encoding='utf-8') as destination:
+                        destination.write(json.dumps(a[-1].split('/commits/', 1)[1].split('/', 1)[0]) + '\\n')
                     emit({'check_runs': [
                         {'name': 'Validate research PR policy', 'status': 'completed', 'conclusion': 'success'},
                         {'name': 'test', 'status': 'completed', 'conclusion': 'success'},
@@ -82,24 +100,40 @@ ALLOWED_PATHS = automation/smoke-output/**
                 elif a[:2] == ['search', 'issues']:
                     emit([])
                 elif a[:2] == ['pr', 'list']:
+                    require_provenance_fields()
                     if not (state / 'pr-created').exists():
                         emit([])
                     else:
                         head = subprocess.check_output(['git', '--git-dir', os.environ['FAKE_BARE'], 'rev-parse', 'refs/heads/infra/smoke-output'], text=True).strip()
-                        emit([{'number': 55, 'url': 'https://example.invalid/pull/55', 'isDraft': True, 'headRefOid': head, 'headRefName': 'infra/smoke-output', 'baseRefName': 'main', 'author': {'login': 'yuezidd-eng'}, 'headRepository': {'nameWithOwner': 'ddd99-debug/single-far-field-root'}}])
+                        emit([pr(head, not (state / 'ready').exists())])
                 elif a[:2] == ['pr', 'create']:
                     (state / 'pr-created').write_text('1')
                     print('https://example.invalid/pull/55')
                 elif a[:2] == ['pr', 'view']:
+                    require_provenance_fields()
                     head = subprocess.check_output(['git', '--git-dir', os.environ['FAKE_BARE'], 'rev-parse', 'refs/heads/infra/smoke-output'], text=True).strip()
-                    emit({'number': 55, 'url': 'https://example.invalid/pull/55', 'isDraft': True, 'headRefOid': head, 'headRefName': 'infra/smoke-output', 'baseRefName': 'main', 'author': {'login': 'yuezidd-eng'}, 'headRepository': {'nameWithOwner': 'ddd99-debug/single-far-field-root'}, 'mergeStateStatus': 'CLEAN', 'state': 'OPEN'})
+                    emit(pr(head, not (state / 'ready').exists()))
+                elif a[:2] == ['pr', 'edit']:
+                    if a[a.index('--add-reviewer') + 1] != 'ddd99-debug':
+                        raise SystemExit(66)
+                    (state / 'reviewer').write_text('ddd99-debug', encoding='utf-8')
+                elif a[:2] == ['pr', 'ready']:
+                    (state / 'ready').write_text('1', encoding='utf-8')
                 elif a[:2] == ['issue', 'create']:
+                    body = a[a.index('--body') + 1]
+                    (state / 'audit.json').write_text(json.dumps({
+                        'body': body, 'assignee': 'ddd99-debug',
+                        'labels': ['agent:A-audit', 'autopilot:queued', 'canonical:forbidden'],
+                    }), encoding='utf-8')
                     print('https://example.invalid/issues/18')
+                elif a[:2] in (['issue', 'comment'], ['issue', 'edit']):
+                    pass
                 else:
-                    print('')
+                    sys.stderr.write('unexpected fake gh invocation: ' + ' '.join(a) + '\\n')
+                    raise SystemExit(67)
             """), encoding="utf-8")
-            fake_codex = bin_dir / "codex"
-            fake_codex.write_text(textwrap.dedent("""\
+            fake_codex_source = bin_dir / "fake_codex.py"
+            fake_codex_source.write_text(textwrap.dedent("""\
                 #!/usr/bin/env python3
                 import json, sys
                 from pathlib import Path
@@ -120,7 +154,18 @@ ALLOWED_PATHS = automation/smoke-output/**
                 else:
                     raise SystemExit(2)
             """), encoding="utf-8")
-            fake_gh.chmod(fake_gh.stat().st_mode | stat.S_IXUSR); fake_codex.chmod(fake_codex.stat().st_mode | stat.S_IXUSR)
+            if os.name == "nt":
+                fake_gh = bin_dir / "gh.cmd"
+                fake_codex = bin_dir / "codex.cmd"
+                fake_gh.write_text('@"{}" "%~dp0fake_gh.py" %*\r\n'.format(sys.executable), encoding="utf-8")
+                fake_codex.write_text('@"{}" "%~dp0fake_codex.py" %*\r\n'.format(sys.executable), encoding="utf-8")
+            else:
+                fake_gh = bin_dir / "gh"
+                fake_codex = bin_dir / "codex"
+                fake_gh.write_text(fake_gh_source.read_text(encoding="utf-8"), encoding="utf-8")
+                fake_codex.write_text(fake_codex_source.read_text(encoding="utf-8"), encoding="utf-8")
+                fake_gh.chmod(fake_gh.stat().st_mode | stat.S_IXUSR)
+                fake_codex.chmod(fake_codex.stat().st_mode | stat.S_IXUSR)
             config = root / "config.toml"
             config.write_text(textwrap.dedent("""\
                 [autopilot]
@@ -189,14 +234,38 @@ ALLOWED_PATHS = automation/smoke-output/**
             try:
                 dispatcher = Dispatcher(Config.from_toml(config))
                 with mock.patch("automation.dispatcher.fetch_and_verify"):
-                    self.assertEqual(dispatcher.run_once(), 0)
+                    first_run = dispatcher.run_once()
+                    self.assertEqual(first_run, 0)
                     self.assertEqual(dispatcher.run_once(), 0)
             finally:
                 os.environ.clear(); os.environ.update(prior)
             self.assertTrue((state / "pr-created").exists())
+            self.assertEqual((state / "reviewer").read_text(encoding="utf-8"), "ddd99-debug")
+            self.assertTrue((state / "ready").exists())
             self.assertTrue((root / "events" / "B-author-17.json").exists())
             self.assertTrue((root / "state" / "ledger-B.json").exists())
+            head = git(clone, "rev-parse", "refs/remotes/origin/infra/smoke-output")
             self.assertEqual(git(clone, "show", "refs/remotes/origin/infra/smoke-output:automation/smoke-output/proof.txt"), "safe smoke output")
+            audit = json.loads((state / "audit.json").read_text(encoding="utf-8"))
+            self.assertEqual(audit["assignee"], "ddd99-debug")
+            self.assertIn("agent:A-audit", audit["labels"])
+            self.assertIn("audit-task:17:SMOKE-001:" + head, audit["body"])
+            if os.name != "nt":
+                self.assertIn("PR_HEAD = " + head, audit["body"])
+            invocations = [json.loads(line) for line in (state / "invocations.jsonl").read_text(encoding="utf-8").splitlines()]
+            check_heads = [json.loads(line) for line in (state / "checks.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertGreaterEqual(len(check_heads), 2)
+            self.assertTrue(all(value == head for value in check_heads))
+            created = next(index for index, value in enumerate(invocations) if value[:2] == ["pr", "create"])
+            ready = next(index for index, value in enumerate(invocations) if value[:2] == ["pr", "ready"])
+            reread = next(index for index, value in enumerate(invocations) if index > ready and value[:2] == ["pr", "view"])
+            audit_create = next(index for index, value in enumerate(invocations) if value[:2] == ["issue", "create"])
+            check_indices = [index for index, value in enumerate(invocations) if value and value[0] == "api" and "check-runs" in value[-1]]
+            self.assertLess(created, ready)
+            self.assertTrue(any(index < ready for index in check_indices))
+            self.assertTrue(any(reread < index < audit_create for index in check_indices))
+            self.assertTrue(any(value[:2] == ["issue", "edit"] and "autopilot:review" in value for value in invocations))
+            self.assertFalse(any(value[:2] == ["pr", "merge"] for value in invocations))
 
 
 if __name__ == "__main__":

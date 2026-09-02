@@ -267,8 +267,16 @@ class CodexRunner:
 
     def _run(self, arguments: list[str] | tuple[str, ...], stdin: str | None = None, timeout: int = 30, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
         try:
-            return subprocess.run([self.binary, *arguments], input=stdin, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, check=False, cwd=cwd, env=self._environment())
-        except (OSError, subprocess.TimeoutExpired) as error:
+            result = subprocess.run(
+                [self.binary, *arguments], input=stdin.encode("utf-8") if stdin is not None else None,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout,
+                check=False, cwd=cwd, env=self._environment(),
+            )
+            return subprocess.CompletedProcess(
+                result.args, result.returncode,
+                result.stdout.decode("utf-8", "strict"), result.stderr.decode("utf-8", "strict"),
+            )
+        except (OSError, UnicodeDecodeError, subprocess.TimeoutExpired) as error:
             raise CodexError("Codex command did not complete") from error
 
     def detect(self, cwd: Path | None = None) -> Capability:

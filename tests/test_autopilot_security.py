@@ -4,12 +4,26 @@ import unittest
 import os
 from pathlib import Path
 import stat
+import sys
 import tempfile
 
 from automation.codex_runner import CodexRunner, Profile, redact, validate_schema, CodexError
 from automation.dispatcher import Config, DispatchError, Dispatcher
 from automation.github_cli import GitHubCLI, GitHubError
 from automation.task_parser import parse_task, TaskParseError
+
+
+def fake_python_executable(root: Path, name: str, source: str) -> Path:
+    script = root / (name + ".py")
+    script.write_text(source, encoding="utf-8")
+    if os.name == "nt":
+        binary = root / (name + ".cmd")
+        binary.write_text('@"{}" "%~dp0{}.py" %*\r\n'.format(sys.executable, name), encoding="utf-8")
+    else:
+        binary = root / name
+        binary.write_text(source, encoding="utf-8")
+        binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+    return binary
 
 
 def config(role="B", login="yuezidd-eng"):
@@ -108,9 +122,10 @@ ALLOWED_PATHS = automation/**
 
     def test_model_profile_probe_failure_is_a_checkpoint(self):
         with tempfile.TemporaryDirectory() as temporary:
-            binary = Path(temporary) / "codex"
-            binary.write_text("#!/usr/bin/env python3\nimport sys\nprint('codex-cli 0.144.0' if sys.argv[1:] == ['--version'] else 'exec --model --output-schema --output-last-message')\n", encoding="utf-8")
-            binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+            binary = fake_python_executable(
+                Path(temporary), "codex",
+                "#!/usr/bin/env python3\nimport sys\nprint('codex-cli 0.144.0' if sys.argv[1:] == ['--version'] else 'exec --model --output-schema --output-last-message')\n",
+            )
             profile = Profile("math_author", "Sol", ("exec",), ("probe",), "workspace-write", False, False)
             runner = CodexRunner(str(binary), {"math_author": profile}, Path(temporary) / "events")
             with self.assertRaisesRegex(CodexError, "does not select"):
@@ -124,8 +139,8 @@ ALLOWED_PATHS = automation/**
 
     def test_profiles_are_distinctly_invoked_and_token_environment_is_sanitized(self):
         with tempfile.TemporaryDirectory() as temporary:
-            binary, log = Path(temporary) / "codex", Path(temporary) / "log"
-            binary.write_text("""#!/usr/bin/env python3
+            log = Path(temporary) / "log"
+            binary = fake_python_executable(Path(temporary), "codex", """#!/usr/bin/env python3
 import json, os, sys
 from pathlib import Path
 Path(os.environ['PROFILE_LOG']).write_text((Path(os.environ['PROFILE_LOG']).read_text() if Path(os.environ['PROFILE_LOG']).exists() else '') + ' '.join(sys.argv[1:]) + '\\n')
@@ -139,8 +154,7 @@ elif sys.argv[1] == 'exec':
   Path(sys.argv[sys.argv.index('--output-last-message') + 1]).write_text(json.dumps(payload))
  else: print(json.dumps(payload))
 else: raise SystemExit(2)
-""", encoding="utf-8")
-            binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+""")
             profiles = {
                 "infra": Profile("infra", "Terra", ("exec", "--model", "Terra", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"), ("exec", "--model", "Terra", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"), "workspace-write", False, False),
                 "math_author": Profile("math_author", "gpt-5.6-sol", ("exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"), ("exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write"), "workspace-write", False, False),
