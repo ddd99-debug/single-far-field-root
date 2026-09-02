@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 import subprocess
 import time
 from typing import Any, Iterable
@@ -13,6 +14,9 @@ class GitHubError(RuntimeError):
 
 
 MAX_PAGINATED_JSON_BYTES = 5_000_000
+_REPOSITORY_COMPONENT = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9_.-]{0,99})\Z")
+_LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})\Z")
+_LABEL = re.compile(r"[^\x00\r\n]{1,50}\Z")
 
 
 def _safe_text(value: str, label: str) -> str:
@@ -21,12 +25,38 @@ def _safe_text(value: str, label: str) -> str:
     return value
 
 
+def _positive_number(value: int, label: str) -> int:
+    if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+        raise GitHubError(label + " must be a positive integer")
+    return value
+
+
+def _reviewer_login(value: str) -> str:
+    if not isinstance(value, str) or not _LOGIN.fullmatch(value):
+        raise GitHubError("unsafe reviewer login")
+    return value
+
+
+def _label_name(value: str) -> str:
+    if (not isinstance(value, str) or not _LABEL.fullmatch(value) or
+            value != value.strip()):
+        raise GitHubError("unsafe label")
+    return value
+
+
 class GitHubCLI:
     def __init__(self, binary: str, repository: str):
         self.binary = binary
         self.repository = repository
-        if "/" not in repository or repository.startswith("/"):
+        parts = repository.split("/") if isinstance(repository, str) else []
+        if len(parts) != 2 or not all(_REPOSITORY_COMPONENT.fullmatch(part) for part in parts):
             raise GitHubError("repository must be owner/name")
+
+    def _endpoint(self, suffix: str) -> str:
+        """Build an API path only below this configured repository."""
+        if not isinstance(suffix, str) or not suffix.startswith("/") or "\x00" in suffix:
+            raise GitHubError("unsafe GitHub API endpoint")
+        return "repos/{}{}".format(self.repository, suffix)
 
     def run(self, *arguments: str, stdin: str | None = None, timeout: int = 60) -> str:
         command = [self.binary, *arguments]
@@ -49,6 +79,48 @@ class GitHubCLI:
             return json.loads(output)
         except json.JSONDecodeError as error:
             raise GitHubError("gh returned malformed JSON") from error
+
+    def _post_json(self, endpoint: str, payload: dict[str, Any]) -> Any:
+        """POST one bounded, local JSON payload through gh stdin without a shell."""
+        if not endpoint.startswith("repos/{}/".format(self.repository)):
+            raise GitHubError("GitHub API endpoint escaped configured repository")
+        try:
+            encoded = json.dumps(payload, separators=(",", ":"), ensure_ascii=True)
+        except (TypeError, ValueError) as error:
+            raise GitHubError("GitHub API payload could not be serialized") from error
+        if "\x00" in encoded or len(encoded.encode("utf-8")) > 20_000:
+            raise GitHubError("unsafe GitHub API payload")
+        return self.json("api", endpoint, "--method", "POST", "--input", "-", stdin=encoded)
+
+    @staticmethod
+    def _logins(value: Any, key: str, context: str) -> set[str]:
+        if not isinstance(value, dict) or not isinstance(value.get(key), list):
+            raise GitHubError(context + " was malformed")
+        logins: set[str] = set()
+        for user in value[key]:
+            if not isinstance(user, dict) or not isinstance(user.get("login"), str):
+                raise GitHubError(context + " contained a malformed user")
+            logins.add(user["login"])
+        return logins
+
+    @staticmethod
+    def _label_set(value: Any, context: str) -> set[str]:
+        if not isinstance(value, list):
+            raise GitHubError(context + " was not an array")
+        names: set[str] = set()
+        for label in value:
+            if not isinstance(label, dict) or not isinstance(label.get("name"), str):
+                raise GitHubError(context + " contained a malformed label")
+            names.add(_label_name(label["name"]))
+        return names
+
+    def _requested_reviewers(self, number: int) -> set[str]:
+        endpoint = self._endpoint("/pulls/{}/requested_reviewers".format(number))
+        return self._logins(self.json("api", endpoint), "users", "requested reviewer readback")
+
+    def _pull_labels(self, number: int) -> set[str]:
+        endpoint = self._endpoint("/issues/{}/labels?per_page=100".format(number))
+        return self._label_set(self.json("api", endpoint), "pull-request label readback")
 
     def paginated_api_arrays(self, endpoint: str) -> list[Any]:
         """Read concatenated array pages emitted by ``gh api --paginate``.
@@ -183,13 +255,36 @@ class GitHubCLI:
         self.run("pr", "ready", str(number), "--repo", self.repository)
 
     def request_review(self, number: int, reviewer: str) -> None:
-        self.run("pr", "edit", str(number), "--repo", self.repository, "--add-reviewer", reviewer)
+        number = _positive_number(number, "pull request number")
+        reviewer = _reviewer_login(reviewer)
+        if reviewer in self._requested_reviewers(number):
+            return
+        endpoint = self._endpoint("/pulls/{}/requested_reviewers".format(number))
+        response = self._post_json(endpoint, {"reviewers": [reviewer]})
+        if reviewer not in self._logins(response, "requested_reviewers", "requested reviewer response"):
+            raise GitHubError("requested reviewer was absent from mutation response")
+        if reviewer not in self._requested_reviewers(number):
+            raise GitHubError("requested reviewer was absent from REST readback")
 
     def label_pull(self, number: int, labels: Iterable[str]) -> None:
-        arguments = ["pr", "edit", str(number), "--repo", self.repository]
-        for label in labels:
-            arguments.extend(("--add-label", label))
-        self.run(*arguments)
+        number = _positive_number(number, "pull request number")
+        requested = tuple(_label_name(label) for label in labels)
+        if not requested or len(set(requested)) != len(requested):
+            raise GitHubError("pull-request labels must be a non-empty unique sequence")
+        existing = self._pull_labels(number)
+        if set(requested).issubset(existing):
+            return
+        desired = tuple(sorted(existing | set(requested)))
+        endpoint = self._endpoint("/issues/{}/labels".format(number))
+        returned = self._label_set(
+            self._post_json(endpoint, {"labels": list(desired)}),
+            "pull-request label mutation response",
+        )
+        if not set(desired).issubset(returned):
+            raise GitHubError("pull-request labels were absent from mutation response")
+        readback = self._pull_labels(number)
+        if not set(desired).issubset(readback):
+            raise GitHubError("pull-request labels were absent from REST readback")
 
     def named_checks(self, head: str) -> dict[str, dict[str, Any]]:
         value = self.json("api", "repos/{}/commits/{}/check-runs?per_page=100".format(self.repository, head))

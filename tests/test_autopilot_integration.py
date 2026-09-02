@@ -76,6 +76,20 @@ ALLOWED_PATHS = automation/smoke-output/**
                     print('yuezidd-eng')
                 elif a[:2] == ['api', 'repos/ddd99-debug/single-far-field-root']:
                     print('ddd99-debug/single-far-field-root')
+                elif a and a[0] == 'api' and '/requested_reviewers' in a[1]:
+                    if '--method' in a:
+                        if a[a.index('--method') + 1] != 'POST' or '--input' not in a or a[a.index('--input') + 1] != '-':
+                            sys.stderr.write('reviewer mutation did not use POST stdin transport\\n')
+                            raise SystemExit(68)
+                        payload = json.load(sys.stdin)
+                        if payload != {'reviewers': ['ddd99-debug']}:
+                            sys.stderr.write('reviewer mutation payload was not bounded JSON\\n')
+                            raise SystemExit(69)
+                        (state / 'reviewer').write_text('ddd99-debug', encoding='utf-8')
+                        emit({'requested_reviewers': [{'login': 'ddd99-debug'}]})
+                    else:
+                        reviewer = (state / 'reviewer').read_text(encoding='utf-8') if (state / 'reviewer').exists() else ''
+                        emit({'users': ([{'login': reviewer}] if reviewer else [])})
                 elif a and a[0] == 'api' and 'check-runs' in a[-1]:
                     with (state / 'checks.jsonl').open('a', encoding='utf-8') as destination:
                         destination.write(json.dumps(a[-1].split('/commits/', 1)[1].split('/', 1)[0]) + '\\n')
@@ -114,9 +128,8 @@ ALLOWED_PATHS = automation/smoke-output/**
                     head = subprocess.check_output(['git', '--git-dir', os.environ['FAKE_BARE'], 'rev-parse', 'refs/heads/infra/smoke-output'], text=True).strip()
                     emit(pr(head, not (state / 'ready').exists()))
                 elif a[:2] == ['pr', 'edit']:
-                    if a[a.index('--add-reviewer') + 1] != 'ddd99-debug':
-                        raise SystemExit(66)
-                    (state / 'reviewer').write_text('ddd99-debug', encoding='utf-8')
+                    sys.stderr.write('GraphQL: Projects (classic) is being deprecated (repository.pullRequest.projectCards)\\n')
+                    raise SystemExit(66)
                 elif a[:2] == ['pr', 'ready']:
                     (state / 'ready').write_text('1', encoding='utf-8')
                 elif a[:2] == ['issue', 'create']:
@@ -265,6 +278,13 @@ ALLOWED_PATHS = automation/smoke-output/**
             self.assertTrue(any(index < ready for index in check_indices))
             self.assertTrue(any(reread < index < audit_create for index in check_indices))
             self.assertTrue(any(value[:2] == ["issue", "edit"] and "autopilot:review" in value for value in invocations))
+            reviewer_endpoint = "repos/ddd99-debug/single-far-field-root/pulls/55/requested_reviewers"
+            reviewer_posts = [index for index, value in enumerate(invocations) if value[:2] == ["api", reviewer_endpoint] and "--method" in value]
+            self.assertEqual(len(reviewer_posts), 1)
+            reviewer_post = invocations[reviewer_posts[0]]
+            self.assertEqual(reviewer_post[reviewer_post.index("--input") + 1], "-")
+            self.assertTrue(any(index > reviewer_posts[0] and value[:2] == ["api", reviewer_endpoint] and "--method" not in value for index, value in enumerate(invocations)))
+            self.assertFalse(any(value[:2] == ["pr", "edit"] for value in invocations))
             self.assertFalse(any(value[:2] == ["pr", "merge"] for value in invocations))
 
 
