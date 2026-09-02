@@ -154,7 +154,7 @@ class GitHubCLI:
         return {"url": url}
 
     def pull_by_branch(self, branch: str) -> dict[str, Any] | None:
-        value = self.json("pr", "list", "--repo", self.repository, "--head", branch, "--state", "open", "--limit", "10", "--json", "number,url,isDraft,headRefOid,headRefName,baseRefName,author,headRepository")
+        value = self.json("pr", "list", "--repo", self.repository, "--head", branch, "--state", "open", "--limit", "10", "--json", "number,url,isDraft,headRefOid,headRefName,baseRefName,author,headRepository,headRepositoryOwner")
         if not value:
             return None
         if len(value) != 1:
@@ -162,7 +162,7 @@ class GitHubCLI:
         return value[0]
 
     def pull(self, number: int) -> dict[str, Any]:
-        value = self.json("pr", "view", str(number), "--repo", self.repository, "--json", "number,url,isDraft,headRefOid,headRefName,baseRefName,author,headRepository,mergeStateStatus,state,body,labels,mergedAt,mergeCommit")
+        value = self.json("pr", "view", str(number), "--repo", self.repository, "--json", "number,url,isDraft,headRefOid,headRefName,baseRefName,author,headRepository,headRepositoryOwner,mergeStateStatus,state,body,labels,mergedAt,mergeCommit")
         if not isinstance(value, dict):
             raise GitHubError("pull request response was not an object")
         return value
@@ -228,7 +228,7 @@ class GitHubCLI:
         return any(marker in str(review.get("body", "")) for review in value.get("reviews", []) if isinstance(review, dict))
 
     def merged_pull_requests(self, limit: int = 100) -> list[dict[str, Any]]:
-        value = self.json("pr", "list", "--repo", self.repository, "--state", "merged", "--limit", str(limit), "--json", "number,mergedAt,mergeCommit,headRefOid,headRefName,baseRefName,author,headRepository,labels,body")
+        value = self.json("pr", "list", "--repo", self.repository, "--state", "merged", "--limit", str(limit), "--json", "number,mergedAt,mergeCommit,headRefOid,headRefName,baseRefName,author,headRepository,headRepositoryOwner,labels,body")
         if not isinstance(value, list):
             raise GitHubError("merged pull request listing was not an array")
         return value

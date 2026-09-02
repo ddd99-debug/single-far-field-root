@@ -5,7 +5,9 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
+import automation.worktrees as worktrees
 from automation.worktrees import WorktreeError, ensure_fresh_research_root, ensure_safe_delta, fetch_and_verify, stage_and_validate
 
 
@@ -41,9 +43,26 @@ class WorktreeSafetyTests(unittest.TestCase):
                 stage_and_validate(root, lambda path: path.startswith("automation/"))
             git(root, "reset")
             (destination / "secret.txt").unlink()
-            os.symlink("../README.md", destination / "link")
-            with self.assertRaisesRegex(WorktreeError, "symlinks"):
-                stage_and_validate(root, lambda path: path.startswith("automation/"))
+            if os.name != "nt":
+                os.symlink("../README.md", destination / "link")
+                with self.assertRaisesRegex(WorktreeError, "symlinks"):
+                    stage_and_validate(root, lambda path: path.startswith("automation/"))
+            else:
+                link = subprocess.run(
+                    ["git", "hash-object", "-w", "--stdin"], cwd=root,
+                    input=b"../README.md", stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                    check=True,
+                ).stdout.decode("ascii").strip()
+                git(root, "update-index", "--add", "--cacheinfo", "120000,{},automation/link".format(link))
+                self.assertEqual(git(root, "diff", "--cached", "--name-only"), "automation/link")
+                original_run = worktrees._run
+                def retain_staged_link(repository, *arguments, **kwargs):
+                    if arguments == ("add", "--all"):
+                        return ""
+                    return original_run(repository, *arguments, **kwargs)
+                with mock.patch("automation.worktrees._run", side_effect=retain_staged_link):
+                    with self.assertRaisesRegex(WorktreeError, "symlinks"):
+                        stage_and_validate(root, lambda path: path.startswith("automation/"))
 
     def test_complete_delta_and_fresh_research_root(self):
         temporary, root, base = self.repository()

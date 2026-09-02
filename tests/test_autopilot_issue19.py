@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -17,6 +18,19 @@ from automation.task_parser import parse_task
 
 REPOSITORY = "ddd99-debug/single-far-field-root"
 BASE = "1" * 40
+
+
+def fake_python_executable(root: Path, name: str, source: str) -> Path:
+    script = root / (name + ".py")
+    script.write_text(source, encoding="utf-8")
+    if os.name == "nt":
+        binary = root / (name + ".cmd")
+        binary.write_text('@"{}" "%~dp0{}.py" %*\r\n'.format(sys.executable, name), encoding="utf-8")
+    else:
+        binary = root / name
+        binary.write_text(source, encoding="utf-8")
+        binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+    return binary
 
 
 def local_config(role: str = "B", planner: bool = False) -> Config:
@@ -176,9 +190,9 @@ class PostMergeAuditProofTests(unittest.TestCase):
 
 class BootstrapAndProbeTests(unittest.TestCase):
     def _repo_and_codex(self, root: Path) -> tuple[Path, Path]:
-        repo, binary = root / "repo", root / "codex"
+        repo = root / "repo"
         repo.mkdir(); subprocess.run(["git", "init", "--initial-branch=main", str(repo)], check=True, stdout=subprocess.DEVNULL)
-        binary.write_text("""#!/usr/bin/env python3
+        binary = fake_python_executable(root, "codex", """#!/usr/bin/env python3
 import sys
 a = sys.argv[1:]
 if a == ['--version']: print('codex-cli 0.144.0')
@@ -189,8 +203,7 @@ elif a and a[0] == 'exec':
  import json
  Path(a[a.index('--output-last-message') + 1]).write_text(json.dumps({'verdict':'DRY_RUN_OK'}))
 else: raise SystemExit(2)
-""", encoding="utf-8")
-        binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+""")
         return repo, binary
 
     def test_one_command_device_a_and_b_bootstrap_write_only_role_profiles(self):
@@ -218,8 +231,8 @@ else: raise SystemExit(2)
         with mock.patch("automation.dispatcher.fetch_and_verify"):
             self.assertEqual(dispatcher.run_once(), 0)
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary); binary = root / "codex"; log = root / "log"
-            binary.write_text("""#!/usr/bin/env python3
+            root = Path(temporary); log = root / "log"
+            binary = fake_python_executable(root, "codex", """#!/usr/bin/env python3
 import json, os, sys
 from pathlib import Path
 if sys.argv[1:] == ['--version']: print('codex-cli 0.144.0')
@@ -228,8 +241,7 @@ elif sys.argv[1:] and sys.argv[1] == 'exec':
  Path(os.environ['PROBE_LOG']).write_text((Path(os.environ['PROBE_LOG']).read_text() if Path(os.environ['PROBE_LOG']).exists() else '') + 'dry-run\\n')
  Path(sys.argv[sys.argv.index('--output-last-message') + 1]).write_text(json.dumps({'verdict':'DRY_RUN_OK'}))
 else: raise SystemExit(2)
-""", encoding="utf-8")
-            binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+""")
             invocation = ("exec", "--model", "gpt-5.6-sol", "--config", 'model_reasoning_effort="xhigh"', "--sandbox", "workspace-write")
             profile = Profile("math_author", "gpt-5.6-sol", invocation, invocation, "workspace-write", False, False)
             prior = os.environ.copy(); os.environ["PROBE_LOG"] = str(log)

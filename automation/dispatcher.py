@@ -259,8 +259,43 @@ class Dispatcher:
         author = pr.get("author", {})
         return str(author.get("login", "")) if isinstance(author, dict) else ""
 
-    def _same_repository(self, repository: Any) -> bool:
-        return isinstance(repository, dict) and repository.get("nameWithOwner") == self.config.repository
+    def _same_repository(self, pr: Mapping[str, Any]) -> bool:
+        """Fail closed unless a PR head names this configured repository exactly.
+
+        Newer GitHub CLI releases expose ``headRepository.nameWithOwner``.
+        GitHub CLI 2.45 instead exposes ``headRepository.name`` and the
+        separate ``headRepositoryOwner.login``.  A PR author, repository ID,
+        branch, or either component on its own is never repository proof.
+        """
+        if not isinstance(pr, Mapping):
+            return False
+        repository = pr.get("headRepository")
+        if not isinstance(repository, Mapping):
+            return False
+        name_with_owner = repository.get("nameWithOwner")
+        if name_with_owner is not None:
+            # A full identity is authoritative.  Never fall back to separate
+            # fields when it disagrees, and reject any supplied contradiction.
+            if not isinstance(name_with_owner, str) or name_with_owner != self.config.repository:
+                return False
+            expected_owner, separator, expected_name = self.config.repository.partition("/")
+            if not separator or not expected_owner or not expected_name or "/" in expected_name:
+                return False
+            name = repository.get("name")
+            if name is not None and name != expected_name:
+                return False
+            owner = pr.get("headRepositoryOwner")
+            if owner is not None:
+                if not isinstance(owner, Mapping) or owner.get("login") != expected_owner:
+                    return False
+            return True
+        expected_owner, separator, expected_name = self.config.repository.partition("/")
+        if not separator or not expected_owner or not expected_name or "/" in expected_name:
+            return False
+        owner = pr.get("headRepositoryOwner")
+        return (isinstance(repository.get("name"), str) and repository.get("name") == expected_name and
+                isinstance(owner, Mapping) and isinstance(owner.get("login"), str) and
+                owner.get("login") == expected_owner)
 
     @staticmethod
     def _canonical_contract(issue: Mapping[str, Any], task: Task) -> tuple[str, str]:
@@ -631,7 +666,7 @@ class Dispatcher:
     def _create_audit_issue(self, task: Task, pr: Mapping[str, Any], issue: Mapping[str, Any]) -> None:
         root, payload, contract_b64, contract_sha, root_issue, cycle = self._root_handoff(task, issue)
         if (pr.get("headRefName") != root.target_branch or self._pr_author(pr) != root.expected_pr_author or
-                not self._same_repository(pr.get("headRepository"))):
+                not self._same_repository(pr)):
             raise DispatchError("audit handoff PR no longer matches immutable root author contract")
         marker = "<!-- sff-autopilot:audit-task:{}:{}:{} -->".format(root_issue, root.task_id, pr["headRefOid"])
         if self.github.issue_with_marker(marker):
@@ -675,7 +710,7 @@ Audit the fixed PR head independently. Do not write repository files or merge.
             pr = self.github.pull(task.pr_number or 0)
             if (pr.get("state") != "OPEN" or pr.get("headRefOid") != task.pr_head or
                     pr.get("headRefName") != task.target_branch or pr.get("baseRefName") != "main" or
-                    self._pr_author(pr) != task.expected_pr_author or not self._same_repository(pr.get("headRepository"))):
+                    self._pr_author(pr) != task.expected_pr_author or not self._same_repository(pr)):
                 raise DispatchError("repair issue does not match the current fixed PR head and branch")
             if current_head(worktree) != task.pr_head:
                 raise DispatchError("repair worktree does not start at the audited PR head")
@@ -725,7 +760,7 @@ Audit the fixed PR head independently. Do not write repository files or merge.
             pr = self.github.pull(int(pr["number"]))
             if pr.get("headRefOid") != head:
                 raise DispatchError("remote PR head did not match the pushed author commit")
-        if self._pr_author(pr) != task.expected_pr_author or pr.get("baseRefName") != "main" or not self._same_repository(pr.get("headRepository")):
+        if self._pr_author(pr) != task.expected_pr_author or pr.get("baseRefName") != "main" or not self._same_repository(pr):
             raise DispatchError("PR provenance did not match the task contract")
         self.github.request_review(int(pr["number"]), OWNER_A)
         required_checks = self.config.checks_for(task)
@@ -763,7 +798,7 @@ Audit the fixed PR head independently. Do not write repository files or merge.
         verify_base(self.config.clone_path, original.base_commit)
         pr = self.github.pull(task.pr_number or 0)
         if (pr.get("state") != "OPEN" or pr.get("headRefOid") != task.pr_head or pr.get("baseRefName") != "main" or
-                self._pr_author(pr) != original.expected_pr_author or not self._same_repository(pr.get("headRepository"))):
+                self._pr_author(pr) != original.expected_pr_author or not self._same_repository(pr)):
             raise DispatchError("audit rejects stale, foreign, wrong-author, or non-main PR head")
         required_checks = self.config.checks_for(original)
         self.github.require_named_checks(task.pr_head or "", required_checks)
@@ -780,7 +815,7 @@ Audit the fixed PR head independently. Do not write repository files or merge.
         if result["verdict"] == "REQUEST_CHANGES" and not result["findings"]:
             raise DispatchError("REQUEST_CHANGES requires at least one precise finding")
         fresh = self.github.pull(task.pr_number or 0)
-        if fresh.get("headRefOid") != task.pr_head or self._pr_author(fresh) != original.expected_pr_author or not self._same_repository(fresh.get("headRepository")):
+        if fresh.get("headRefOid") != task.pr_head or self._pr_author(fresh) != original.expected_pr_author or not self._same_repository(fresh):
             raise DispatchError("PR changed while audited")
         self.github.require_named_checks(task.pr_head or "", required_checks)
         body = result["summary"]
@@ -842,7 +877,7 @@ Audit the fixed PR head independently. Do not write repository files or merge.
         final_head = str(pr.get("headRefOid", ""))
         body = str(pr.get("body", ""))
         if (pr.get("baseRefName") != "main" or not git_sha(final_head) or
-                self._pr_author(pr) != "yuezidd-eng" or not self._same_repository(pr.get("headRepository")) or
+                self._pr_author(pr) != "yuezidd-eng" or not self._same_repository(pr) or
                 "NEW_MATHEMATICS = CANDIDATE_ONLY" not in body or
                 "CANONICAL_CONTROL_WRITE = FORBIDDEN" not in body or
                 "AUTO_MERGE_MATH = FALSE" not in body):
