@@ -45,7 +45,12 @@ REQUIRED_CHECKS_BY_KIND = {
     "INFRASTRUCTURE": ("Validate research PR policy", "test"),
 }
 ROOT_AUTHORIZATION_VERSION = "v1"
-VALIDATION_DIAGNOSTIC_LIMIT = 1200
+VALIDATION_DIAGNOSTIC_LIMIT = 8000
+_VALIDATION_CREDENTIAL_ENV = re.compile(
+    r"(?i)(?:api[_-]?key|access[_-]?key|private[_-]?key|token|secret|"
+    r"password|authorization|credential|bearer|(?:^|[_-])key(?:[_-]|$))"
+)
+_VALIDATION_ENV_BLOCKLIST = frozenset({"GIT_ASKPASS", "NETRC", "SSH_AUTH_SOCK"})
 
 
 class DispatchError(RuntimeError):
@@ -90,14 +95,48 @@ def _validation_command(value: Any, field: str, python_binary: str) -> list[str]
     return command
 
 
+def _validation_environment() -> dict[str, str]:
+    """Construct the reproducible, credential-free environment for validations."""
+    environment = {
+        key: value for key, value in os.environ.items()
+        if not key.upper().startswith("PYTHON")
+        and key.upper() not in _VALIDATION_ENV_BLOCKLIST
+        and not _VALIDATION_CREDENTIAL_ENV.search(key)
+    }
+    environment.update({"PYTHONDONTWRITEBYTECODE": "1", "PYTHONHASHSEED": "0"})
+    return environment
+
+
+def _bounded_head_tail(value: str, limit: int) -> str:
+    """Keep failure context from both ends without exceeding ``limit``."""
+    if len(value) <= limit:
+        return value
+    marker = "\n... [output truncated; head and tail retained] ...\n"
+    if limit <= len(marker):
+        return marker[:limit]
+    remaining = limit - len(marker)
+    head = remaining // 2
+    tail = remaining - head
+    return value[:head] + marker + value[-tail:]
+
+
 def _validation_diagnostic(name: str, returncode: int, stdout: str | None, stderr: str | None) -> str:
-    """Render a useful but bounded redacted validation failure checkpoint."""
-    output = "\n".join(part for part in (stdout, stderr) if part).strip()
-    excerpt = redact(output).strip()
-    if len(excerpt) > VALIDATION_DIAGNOSTIC_LIMIT:
-        excerpt = excerpt[:VALIDATION_DIAGNOSTIC_LIMIT] + "...[truncated]"
-    suffix = "; output: " + excerpt if excerpt else ""
-    return "configured validation failed: {} (exit {}){}".format(name, returncode, suffix)
+    """Render a redacted, bounded failure checkpoint with head and tail context."""
+    prefix = "configured validation failed: {} (exit {})".format(name, returncode)
+    if len(prefix) >= VALIDATION_DIAGNOSTIC_LIMIT:
+        return prefix[:VALIDATION_DIAGNOSTIC_LIMIT]
+    output = "\n\n".join(
+        "{}:\n{}".format(label, value.strip())
+        for label, value in (("stdout", stdout), ("stderr", stderr)) if value
+    )
+    if not output:
+        return prefix
+    separator = "\n--- redacted validation output (bounded head/tail) ---\n"
+    available = VALIDATION_DIAGNOSTIC_LIMIT - len(prefix) - len(separator)
+    if available <= 0:
+        return prefix
+    excerpt = _bounded_head_tail(redact(output).strip(), available)
+    return prefix + separator + excerpt
 
 
 @dataclass(frozen=True)
@@ -594,7 +633,10 @@ class Dispatcher:
                 record.state = "blocked"
                 self.ledger.update(key, record)
             self.github.edit_issue_labels(int(issue["number"]), add=("autopilot:blocked",), remove=("autopilot:queued", "autopilot:claimed", "autopilot:running"))
-            self._comment_once(int(issue["number"]), _completion_marker("blocked", int(issue["number"]), task), "CHECKPOINT: " + redact(message)[:2000])
+            self._comment_once(
+                int(issue["number"]), _completion_marker("blocked", int(issue["number"]), task),
+                "CHECKPOINT: " + _bounded_head_tail(redact(message), VALIDATION_DIAGNOSTIC_LIMIT),
+            )
         except (GitHubError, StateError):
             pass
 
@@ -636,7 +678,11 @@ class Dispatcher:
             if command is None:
                 raise DispatchError("issue requested a validation profile not present in local config: " + name)
             try:
-                result = subprocess.run(command, cwd=worktree, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=900, check=False, shell=False)
+                result = subprocess.run(
+                    command, cwd=worktree, env=_validation_environment(), text=True,
+                    stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                    timeout=900, check=False, shell=False,
+                )
             except subprocess.TimeoutExpired as error:
                 raise DispatchError("CHECKPOINT: configured validation timed out: " + name) from error
             except OSError as error:

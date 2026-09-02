@@ -145,11 +145,40 @@ class ShellFreeValidationTests(unittest.TestCase):
 
             dispatcher = Dispatcher(parsed)
             task = _task("autopilot_tests")
-            with mock.patch("automation.dispatcher.subprocess.run", wraps=subprocess.run) as run:
+            injected = {
+                "PYTHONPATH": str(root / "injected-path"),
+                "PYTHONHOME": str(root / "injected-home"),
+                "PYTHONSTARTUP": str(root / "startup.py"),
+                "PYTHONUTF8": "1",
+                "GITHUB_TOKEN": "github-token-must-not-reach-validation",
+                "AWS_ACCESS_KEY_ID": "access-key-must-not-reach-validation",
+                "SFF_CREDENTIAL": "credential-must-not-reach-validation",
+                "SSH_AUTH_SOCK": str(root / "ssh-agent.sock"),
+                "LANG": "C.UTF-8",
+                "ISSUE61_ORDINARY_OS_VARIABLE": "retained",
+            }
+            with mock.patch.dict(os.environ, injected, clear=False), \
+                 mock.patch("automation.dispatcher.subprocess.run", wraps=subprocess.run) as run:
                 dispatcher._run_validations(repository, task)
             validation_calls = [call for call in run.call_args_list if call.args and call.args[0] == expected]
             self.assertEqual(len(validation_calls), 1)
-            self.assertIs(validation_calls[0].kwargs["shell"], False)
+            call = validation_calls[0]
+            self.assertIs(call.kwargs["shell"], False)
+            self.assertEqual(call.kwargs["cwd"], repository)
+            self.assertEqual(call.kwargs["stdin"], subprocess.DEVNULL)
+            environment = call.kwargs["env"]
+            self.assertEqual(environment["PYTHONDONTWRITEBYTECODE"], "1")
+            self.assertEqual(environment["PYTHONHASHSEED"], "0")
+            self.assertEqual(environment["PATH"], os.environ["PATH"])
+            self.assertEqual(environment["HOME"], os.environ["HOME"])
+            self.assertEqual(environment["LANG"], "C.UTF-8")
+            self.assertEqual(environment["ISSUE61_ORDINARY_OS_VARIABLE"], "retained")
+            for variable in (
+                "PYTHONPATH", "PYTHONHOME", "PYTHONSTARTUP", "PYTHONUTF8",
+                "GITHUB_TOKEN", "AWS_ACCESS_KEY_ID", "SFF_CREDENTIAL", "SSH_AUTH_SOCK",
+            ):
+                self.assertNotIn(variable, environment)
+            self.assertFalse(list(repository.rglob("__pycache__")))
 
     def test_bootstrap_rejects_an_ambient_python_validation_executable(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -186,14 +215,24 @@ class ShellFreeValidationTests(unittest.TestCase):
             self.assertEqual(_git(stale_v2, "branch", "--show-current"), "infra/autopilot-smoke-output")
             self.assertEqual(_git(smoke_worktree, "branch", "--show-current"), v3_branch)
 
-    def test_validation_failure_has_bounded_redacted_diagnostic_and_block_comment(self):
+    def test_validation_failure_has_bounded_redacted_head_tail_diagnostic_and_block_comment(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
+            script = textwrap.dedent("""\
+                import sys
+                print("HEAD-START token=" + "x" * 40)
+                print("person" + "@example.invalid")
+                print("q" * 9000)
+                print("FAIL: test_tail (tests.TestTail)", file=sys.stderr)
+                print("Traceback (most recent call last):", file=sys.stderr)
+                print('  File "tests/test_tail.py", line 9, in test_tail', file=sys.stderr)
+                print("ValueError: retained failure tail", file=sys.stderr)
+                print("Ran 113 tests in 1.000s", file=sys.stderr)
+                print("FAILED (failures=1)", file=sys.stderr)
+                raise SystemExit(7)
+            """)
             command = [
-                sys.executable, "-c",
-                "import sys; print('token=' + 'x' * 40); "
-                "print('person' + '@example.invalid'); "
-                "print('useful detail ' + 'z' * 4000); sys.exit(7)",
+                sys.executable, "-c", script,
             ]
             dispatcher = Dispatcher(_config(root, {"failing": command}))
             task = _task("failing")
@@ -201,11 +240,18 @@ class ShellFreeValidationTests(unittest.TestCase):
                 dispatcher._run_validations(root, task)
             diagnostic = str(raised.exception)
             self.assertIn("failing (exit 7)", diagnostic)
+            self.assertIn("HEAD-START token=[REDACTED]", diagnostic)
             self.assertIn("token=[REDACTED]", diagnostic)
             self.assertIn("[REDACTED_EMAIL]", diagnostic)
+            self.assertIn("[output truncated; head and tail retained]", diagnostic)
+            self.assertIn("FAIL: test_tail", diagnostic)
+            self.assertIn("Traceback (most recent call last):", diagnostic)
+            self.assertIn("ValueError: retained failure tail", diagnostic)
+            self.assertIn("Ran 113 tests in 1.000s", diagnostic)
+            self.assertIn("FAILED (failures=1)", diagnostic)
             self.assertNotIn("x" * 40, diagnostic)
             self.assertNotIn("person@example.invalid", diagnostic)
-            self.assertLess(len(diagnostic), VALIDATION_DIAGNOSTIC_LIMIT + 200)
+            self.assertLessEqual(len(diagnostic), VALIDATION_DIAGNOSTIC_LIMIT)
 
             github = _QueueGitHub([])
             dispatcher.github = github
@@ -213,8 +259,23 @@ class ShellFreeValidationTests(unittest.TestCase):
             dispatcher._block({"number": 49}, task, "B-author", diagnostic)
             self.assertEqual(len(github.comments), 1)
             self.assertIn("CHECKPOINT: configured validation failed", github.comments[0])
+            self.assertIn("FAIL: test_tail", github.comments[0])
+            self.assertIn("FAILED (failures=1)", github.comments[0])
             self.assertNotIn("x" * 40, github.comments[0])
             self.assertNotIn("person@example.invalid", github.comments[0])
+            comment_body = github.comments[0].split("\n", 1)[1]
+            self.assertLessEqual(len(comment_body), VALIDATION_DIAGNOSTIC_LIMIT + len("CHECKPOINT: "))
+
+    def test_nonzero_validation_exit_blocks_without_retry(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            dispatcher = Dispatcher(_config(root, {"failing": [sys.executable, "-c", "raise SystemExit(17)"]}))
+            task = _task("failing")
+            result = subprocess.CompletedProcess(dispatcher.config.validations["failing"], 17, "", "")
+            with mock.patch("automation.dispatcher.subprocess.run", return_value=result) as run:
+                with self.assertRaisesRegex(DispatchError, "failing \\(exit 17\\)"):
+                    dispatcher._run_validations(root, task)
+            self.assertEqual(run.call_count, 1)
 
     def test_validation_timeout_and_missing_executable_are_distinct_checkpoints(self):
         dispatcher = Dispatcher(_config(Path(tempfile.mkdtemp()), {"profile": [sys.executable, "-c", "pass"]}))
