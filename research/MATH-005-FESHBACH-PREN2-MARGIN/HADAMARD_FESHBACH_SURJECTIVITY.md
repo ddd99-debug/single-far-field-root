@@ -2,53 +2,148 @@
 
 ## Fixed-space spectral reduction
 
-Let \(\Gamma_+^0=\partial D_+^0\), and keep \(D_-^0\) fixed.  For a
-small real scalar height \(H\) on \(\Gamma_+^0\), let
+Let \(\Gamma_+^0=\partial D_+^0\), and keep \(D_-^0\) fixed. For the
+finite parameter \(p=(t,a_0,a_c,a_s)\), put
+\(H_p=th_*+a_0h_0+a_ch_c+a_sh_s\). For small real \(p\), let
 
 \[
- \Gamma_+(H)=\{x+H(x)\nu_+(x):x\in\Gamma_+^0\}.
+ \Gamma_+(p)=\{x+H_p(x)\nu_+(x):x\in\Gamma_+^0\}.
 \tag{H.1}
 \]
 
-A tubular extension gives a diffeomorphism \(\Phi_H:\Omega_0\to\Omega_H\)
-which is the identity near \(\Gamma_-^0\) and has (H.1) as its outer
-trace.  Conjugating the Dirichlet Laplacian by the unitary map containing
-the square root of the volume Jacobian gives a self-adjoint compact-resolvent
-operator \(A(H)\) on \(L^2(\Omega_0)\).  In every finite-dimensional family
-of the heights used below, \(A(H)\) is a real-analytic family with common
-domain \(H^2(\Omega_0)\cap H_0^1(\Omega_0)\).
-
-Choose a positively oriented circle \(\gamma\) around \(k^2\) which contains
-no other point of \(\sigma(A(0))\).  For small \(H\),
+Choose an outer-wall collar
+\(x=y-s\nu_+(y)\), \(y\in\Gamma_+^0\), \(0\le s<\rho\), and a smooth
+cutoff \(\chi\) equal to one at \(s=0\) and zero for \(s\ge2\rho/3\).
+Define
 
 \[
- P(H)=\frac{1}{2\pi i}\int_\gamma (z-A(H))^{-1}\,dz
+ \Phi_p(y-s\nu_+(y))
+ =y-s\nu_+(y)+\chi(s)H_p(y)\nu_+(y)
+\tag{H.1a}
+\]
+
+in the collar and set \(\Phi_p=\mathrm{id}\) elsewhere. After decreasing
+the parameter ball, \(D\Phi_p\) is uniformly close to the identity, so
+\(\Phi_p:\Omega_0\to\Omega_p\) is an orientation-preserving smooth
+diffeomorphism, is the identity near \(\Gamma_-^0\), and has (H.1) as its
+outer trace. Write
+
+\[
+ J_p=\det D\Phi_p>0,
+ \qquad G_p=D\Phi_p^{-1}D\Phi_p^{-T}.
+\tag{H.1b}
+\]
+
+Both coefficient fields are real analytic in \(p\) in every fixed smooth
+coefficient norm required below. The map
+
+\[
+ U_p:L^2(\Omega_0)\longrightarrow L^2(\Omega_p),
+ \qquad (U_pv)(\Phi_p(x))=J_p(x)^{-1/2}v(x),
+\tag{H.1c}
+\]
+
+is unitary. Direct change of variables gives the pulled operator
+
+\[
+ A_p:=U_p^{-1}(-\Delta^D_{\Omega_p})U_p,
+ \qquad
+ A_pv=-J_p^{-1/2}\operatorname{div}
+ \left(J_pG_p\nabla(J_p^{-1/2}v)\right).
+\tag{H.1d}
+\]
+
+Set
+
+\[
+ {\cal D}=H^2(\Omega_0)\cap H_0^1(\Omega_0),
+ \qquad {\cal H}=L^2(\Omega_0).
+\tag{H.1e}
+\]
+
+Composition by \(\Phi_p\) and multiplication by \(J_p^{\pm1/2}\) are
+isomorphisms on \(H^2\) and preserve zero trace. Global Dirichlet
+\(H^2\)-regularity on the smooth domains therefore gives
+\(D(A_p)={\cal D}\) as a set for every small real \(p\). Formula (H.1d)
+and product estimates give
+
+\[
+ p\longmapsto A_p\quad\hbox{real analytic in }
+ {\cal B}({\cal D},{\cal H}).
+\tag{H.1f}
+\]
+
+Unitary equivalence makes each \(A_p\) self-adjoint, and Rellich compactness
+makes its resolvent compact. This proves the asserted common-domain analytic
+operator family rather than assuming it.
+
+For \(z\) on a positively oriented circle \(\gamma\) enclosing \(k^2\)
+and no other point of \(\sigma(A_0)\), the map
+\(z-A_0:{\cal D}\to{\cal H}\) is an isomorphism. Compactness of \(\gamma\)
+and (H.1f) make
+\(\|(A_p-A_0)(z-A_0)^{-1}\|_{{\cal B}({\cal H})}<1\) uniformly on
+\(\gamma\) for small \(p\). After complexifying the finite parameter, the
+coefficient operations in (H.1d) remain holomorphic in a smaller
+polydisc. The exact factorization gives the locally normally convergent
+series, uniformly on \(\gamma\),
+
+\[
+ (z-A_p)^{-1}
+ =(z-A_0)^{-1}\sum_{m=0}^{\infty}
+ \left[(A_p-A_0)(z-A_0)^{-1}\right]^m
+ \quad\hbox{in }{\cal B}({\cal H},{\cal D}).
+\tag{H.1g}
+\]
+
+Thus \(p\mapsto(z-A_p)^{-1}\) is real analytic in the stronger
+\({\cal B}(L^2,H^2\cap H_0^1)\) topology.
+
+Consequently, for small \(p\),
+
+\[
+ P(p)=\frac{1}{2\pi i}\int_\gamma (z-A_p)^{-1}\,dz
 \tag{H.2}
 \]
 
-is analytic and has rank two.  Starting from the real orthonormal basis
+is analytic in \({\cal B}({\cal H},{\cal D})\). Shrink the parameter
+neighborhood so that
+\(\delta:=\lVert P(p)-P(0)\rVert_{{\cal B}({\cal H})}<1\). If
+\(x\in\operatorname{ran}P(0)\) and \(P(p)x=0\), then
+\(\lVert x\rVert\leq\delta\lVert x\rVert\), so \(x=0\). Thus
+\(P(p)|_{\operatorname{ran}P(0)}\) is injective and
+\(2\leq\dim\operatorname{ran}P(p)\). Interchanging \(P(0)\) and \(P(p)\)
+gives the reverse inequality. Hence \(P(p)\) has rank two. Starting from
+the real orthonormal basis
 \((\phi_c,\phi_s)\) in (B.7), set
 
 \[
- v_j(H)=P(H)\phi_j,\qquad
- e_j(H)=\sum_{\ell=c,s}v_\ell(H)
-       [G(H)^{-1/2}]_{\ell j},
+ v_j(p)=P(p)\phi_j,\qquad
+ e_j(p)=\sum_{\ell=c,s}v_\ell(p)
+       [G(p)^{-1/2}]_{\ell j},
  \quad
- G_{\ell j}(H)=\langle v_j(H),v_\ell(H)\rangle.
+ G_{\ell j}(p)=\langle v_j(p),v_\ell(p)\rangle.
 \tag{H.3}
 \]
 
-The positive inverse square root is analytic near the identity.  Thus
-\((e_c,e_s)\) is a real-analytic real orthonormal frame for the exact Riesz
-subspace.  Define the exact reduced matrix
+Here \(G(p)=I+E(p)\), with \(E(p)\) analytic and \(\lVert E(p)\rVert<1\)
+after one more shrink. The locally uniformly convergent finite-matrix series
 
 \[
- M(H)_{ij}=\langle A(H)e_j(H),e_i(H)\rangle,
+ G(p)^{-1/2}=\sum_{m=0}^{\infty}{-1/2\choose m}E(p)^m
+\tag{H.3a}
+\]
+
+is the positive inverse square root and is analytic. Thus
+\((e_c,e_s)\) is a real-analytic real orthonormal frame for the exact Riesz
+subspace in the \(H^2\) topology. Define the exact reduced matrix
+
+\[
+ M(p)_{ij}=\langle A_pe_j(p),e_i(p)\rangle,
  \qquad i,j\in\{c,s\}.
 \tag{H.4}
 \]
 
-This is a real symmetric \(2\times2\) matrix.  It is not a formal
+This is a real symmetric \(2\times2\) matrix. It is not a formal
 first-order effective Hamiltonian: it is the matrix of the full perturbed
 operator on its exact invariant two-dimensional spectral subspace.
 

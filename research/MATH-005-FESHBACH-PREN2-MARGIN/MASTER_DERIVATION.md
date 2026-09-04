@@ -101,10 +101,31 @@ constructs no counterexample to one.
 ## Concrete seed and edge cases
 
 The seed and normalization are in
-[BASE_TOROIDAL_SEED.md](BASE_TOROIDAL_SEED.md).  The meridian gap separates
-the \(j=1\) angular bands from all \(j\ge2\) bands, strict monotonicity in
-\(|\ell|\) isolates the \(\ell=\pm n\) pair, and a global dilation pins its
-eigenvalue to \(k^2\).  The real eigenbasis is
+[BASE_TOROIDAL_SEED.md](BASE_TOROIDAL_SEED.md). The \(\ell\)-sector is
+not a formal differential expression: it is the operator associated with
+the closed form on
+\(L^2(A_\varepsilon,r\,dr\,dz)\), with form domain \(H_0^1\) and exact
+operator domain \(H^2\cap H_0^1\). On the fixed annulus \(A\), min--max
+gives
+\[
+ \frac{R-b\varepsilon}{R+b\varepsilon}\lambda_j(A)
+ \le\varepsilon^2\mu_{0,j}\le
+ \frac{R+b\varepsilon}{R-b\varepsilon}\lambda_j(A).
+\tag{M.4a}
+\]
+Consequently the first gap is at least
+\[
+ \varepsilon^{-2}\left[
+ \frac{R-b\varepsilon}{R+b\varepsilon}\lambda_2(A)
+ -\frac{R+b\varepsilon}{R-b\varepsilon}\lambda_1(A)\right],
+\tag{M.4b}
+\]
+whose bracket tends to the positive simple-principal-eigenvalue gap.
+This direct estimate supplies (B.3), separates the \(j=1\) angular bands
+from all \(j\ge2\) bands, and replaces the former thin-annulus
+norm-resolvent slogan. Strict form ordering in \(|\ell|\) isolates the
+\(\ell=\pm n\) pair, and a global dilation pins its eigenvalue to \(k^2\).
+The real eigenbasis is
 
 \[
  \phi_c=F_n\cos(n\theta),\qquad
@@ -166,16 +187,30 @@ proof step.
 
 ### 1. The exact matrix derivative
 
-The normal graph is pulled back by a tubular diffeomorphism and the
-Dirichlet Laplacian is unitarily conjugated to an analytic self-adjoint
-compact-resolvent family \(A(H)\) with fixed Hilbert space and operator
-domain.  A contour enclosing only \(k^2\) defines a rank-two analytic
-Riesz projection.  Projecting the base vectors and applying their analytic
-Gram inverse square root gives a real orthonormal frame \(e_c(H),e_s(H)\).
+For \(p=(t,a_0,a_c,a_s)\), the collar formula (H.1a) defines
+\(\Phi_p:\Omega_0\to\Omega_p\). With
+\(J_p=\det D\Phi_p\), \(G_p=D\Phi_p^{-1}D\Phi_p^{-T}\), and
+\((U_pv)\circ\Phi_p=J_p^{-1/2}v\), direct change of variables gives
+\[
+ A_pv=-J_p^{-1/2}\operatorname{div}
+       [J_pG_p\nabla(J_p^{-1/2}v)].
+\tag{M.6a}
+\]
+The exact common domain is
+\({\cal D}=H^2(\Omega_0)\cap H_0^1(\Omega_0)\), and
+\(p\mapsto A_p\) is real analytic in
+\({\cal B}({\cal D},L^2)\). For \(z\) on the fixed contour, the
+factorization of \(z-A_p\) around \(A_0\) has a uniformly convergent
+Neumann series in
+\({\cal B}(L^2,{\cal D})\). Thus the resolvent and Riesz projection are
+analytic all the way into \(H^2\), not merely in \(L^2\). Norm-close
+projections preserve rank two. Projecting the base vectors and applying
+their analytic Gram inverse square root gives a real orthonormal
+\(H^2\)-analytic frame \(e_c(p),e_s(p)\).
 The matrix
 
 \[
- M(H)_{ij}=\langle A(H)e_j(H),e_i(H)\rangle
+ M(p)_{ij}=\langle A_pe_j(p),e_i(p)\rangle
 \tag{M.7}
 \]
 
@@ -213,7 +248,10 @@ traceless symmetric matrices.  The common coefficient
 \tag{M.10}
 \]
 
-is strictly positive by the Hopf lemma.  The exact derivative matrix has
+is strictly positive because a vanishing outer Neumann trace, together with
+the Dirichlet condition, would let the zero extension invoke the accepted
+`UCP-SELF-001` component and annihilate the normalized shell eigenfunction.
+The exact derivative matrix has
 determinant \(\pi^3C_+^3/2\), so it is an isomorphism onto
 \(\operatorname{Sym}(2,\mathbb R)\).
 
@@ -275,25 +313,73 @@ stabilizer is exactly trivial for every small \(t\ne0\).
 ### 5. Physical margin
 
 Surface-Jacobian pullback puts all trace spaces on
-\(L^2(\Gamma_+^0)\).  Analytic \(H^2\) dependence of the eigenframe gives
-analytic outer normal traces; their Gram formula gives a norm-continuous
-orthogonal trace-space projector \(\Pi_t\).
+\(L^2(\Gamma_+^0)\). If \(F_t=D\Phi_t\), then
+\[
+ \nu_t\circ\Phi_t=\frac{F_t^{-T}\nu_0}{|F_t^{-T}\nu_0|},
+ \qquad J_{\partial,t}=J_t|F_t^{-T}\nu_0|,
+\tag{M.14a}
+\]
+and the complete transformed eigentrace is
+\[
+ {\cal N}_tv=J_{\partial,t}^{1/2}
+ \left[
+ \frac{F_t^{-T}\nu_0}{|F_t^{-T}\nu_0|}
+ \mathbin{\cdot}F_t^{-T}\nabla(J_t^{-1/2}v)
+ \right]_{\Gamma_+^0}.
+\tag{M.14b}
+\]
+The \(H^2\to H^{1/2}\) trace theorem makes
+\({\cal N}_te_j(t)\) real analytic in \(H^{1/2}\). Same-wall Cauchy
+uniqueness makes the two columns independent; their exact Gram formula
+then gives a norm-continuous real-analytic orthogonal projector \(\Pi_t\)
+on the fixed \(L^2\) space.
 
-For the exterior field, truncate by a fixed sphere and impose its exact
-outgoing Dirichlet-to-Neumann condition.  A diffeomorphism equal to the
-identity near that sphere gives an analytic family of elliptic operators
+For the exterior field, truncate by a fixed sphere and impose the exact
+outgoing Dirichlet-to-Neumann map
+\[
+ \Lambda_RY_{\ell m}^R
+ =k\frac{(h_\ell^{(1)})'(kR)}{h_\ell^{(1)}(kR)}Y_{\ell m}^R.
+\tag{M.14c}
+\]
+The finite positive Bessel square identity proves every denominator
+nonzero and \(\operatorname{Re}\lambda_\ell<0\); the Wronskian proves
+\(\operatorname{Im}\lambda_\ell>0\); the fixed-argument order asymptotic
+gives \(|\lambda_\ell|\le C(1+\ell)\), including all low modes.
+
+On \(V=\{u\in H^1(G_0):\gamma_{\Gamma_0}u=0\}\), the form
+\[
+ a(u,v)=\int_{G_0}(\nabla u\cdot\nabla\bar v-k^2u\bar v)
+ -\langle\Lambda_R\gamma_Ru,\gamma_Rv\rangle
+\tag{M.14d}
+\]
+becomes coercive after adding \((k^2+1)(u,v)_{L^2}\). Compactness of
+\(H^1\hookrightarrow L^2\) makes the unshifted map Fredholm of index zero.
+An element of its kernel glues to its outgoing sphere continuation; the
+imaginary flux identity gives zero far field, and the instantiated Rellich
+theorem gives a zero kernel.
+
+For arbitrary
+\((f,g)\in L^2(G_0)\times H^{1/2}(S_R)\), the full \(H^2\) Cauchy-trace
+right inverse supplies a lift with zero value and outer normal \(g\).
+Subtracting it leaves a homogeneous DtN condition; gluing across \(S_R\)
+and local interior and boundary regularity yield \(H^2(G_0)\). Hence the
+strong map
 
 \[
- {\mathscr L}_t:
+ {\mathscr L}_0:
  \{v\in H^2:v|_{\Gamma_+^0}=0\}
  \longrightarrow L^2\times H^{1/2}.
 \tag{M.15}
 \]
 
-The base operator is Fredholm of index zero and has trivial kernel by
-outgoing uniqueness; it is therefore invertible.  Analytic inversion and
-the \(H^2\) normal-trace theorem prove continuity, indeed analyticity, of
-the pulled-back physical \(q^+_{+,d}(t)\) in \(H^{1/2}\).
+is a bounded isomorphism. An explicitly written exterior-collar
+diffeomorphism equal to the identity near \(S_R\) gives
+\({\mathscr L}_t\in{\cal B}(X,Y)\) on the same \(X,Y\). Its
+Neumann-series inverse is analytic. Applied to the fixed datum
+\((0,(\partial_r-\Lambda_R)e^{ikd\cdot x})\), it is exactly the pullback
+of the coefficient-one physical total field. The normalized
+inverse-transpose normal formula (C.9a) then proves real analyticity of the
+physical \(q^+_{+,d}(t)\) in \(H^{1/2}\).
 
 At the axial seed, \(q^+_{+,d}(0)\) has angular weight zero and the
 eigentrace plane has weights \(\pm n\).  They are orthogonal.  The physical
@@ -332,16 +418,19 @@ so the theorem holds for the originally fixed direction \(d\).
 No executable, numerical, symbolic, or interval assertion is load-bearing.
 The exact proof can be replayed in this order:
 
-1. verify the sector gap and positive factor in
+1. verify the weighted realization, fixed-annulus min--max gap, and
+   positive factor in
    [BASE_TOROIDAL_SEED.md](BASE_TOROIDAL_SEED.md);
-2. repeat the three elementary angular integrations and determinant in
+2. verify the collar pullback, common \(H^2\) domain, strong resolvent,
+   then repeat the three elementary angular integrations and determinant in
    [HADAMARD_FESHBACH_SURJECTIVITY.md](HADAMARD_FESHBACH_SURJECTIVITY.md);
 3. apply the stated analytic IFT and fixed-contour rank argument in
    [ANALYTIC_IFT_AND_SPECTRAL_GAP.md](ANALYTIC_IFT_AND_SPECTRAL_GAP.md);
 4. compare the two unmatched Fourier coefficients after the complete
    rigid-motion reduction in
    [SYMMETRY_NEUTRALITY.md](SYMMETRY_NEUTRALITY.md); and
-5. follow the fixed-space projector and transparent-boundary operator
+5. follow the transformed \(H^{1/2}\) eigentrace/projector calculation and
+   the variational Fredholm, strong-isomorphism, and physical-pullback
    argument in
    [CO1_MARGIN_CONTINUITY.md](CO1_MARGIN_CONTINUITY.md).
 
@@ -358,9 +447,10 @@ certificate directory is not created.
 - No alternate outer-wall trace is used as a membership datum.
 - No Herglotz wave, arbitrary boundary datum, or altered frequency appears.
 - No generic simplicity or codimension slogan replaces (H.12).
+- No norm-resolvent slogan replaces the fixed-annulus bounds (B.3b)--(B.3c).
 - No finite residual replaces the exact analytic equation (M.13).
-- No historical shape-continuity sentence replaces the fixed-domain
-  derivation (C.7)--(C.10).
+- No principal-symbol/index slogan replaces the complete fixed-domain
+  transparent-boundary derivation (C.6a)--(C.10).
 - The G-001--G-004 bridge is consumed as a dependency and is not re-proved.
 
 The detailed calculations and the hostile audit are distributed among the

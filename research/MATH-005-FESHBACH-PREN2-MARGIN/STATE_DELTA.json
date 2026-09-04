@@ -2,6 +2,9 @@
   "task_id": "MATH-005-FESHBACH-SYMMETRY-NEUTRAL-PREN2",
   "base_commit": "75bc7323ceb61237b45165eb55bc344d99b6ad32",
   "branch": "author/math005-feshbach-pren2-margin",
+  "owner_audited_parent_head": "c0a0049a0fafc04824e444d7d66d9abd01968fa4",
+  "owner_review_id": 5108048589,
+  "owner_issue_audit_comment_id": 5533914796,
   "target": "OPEN-18.2 / symmetry-neutral PRE-N2 coefficient-one membership",
   "verdict": "PROVED",
   "final_outcome": "NEW_SYMMETRY_NEUTRAL_PREN2_NONCOLLISION_FAMILY",
@@ -9,6 +12,11 @@
   "corrected_membership_datum": "q_plus = outer-obstacle physical Neumann trace for the fixed coefficient-one plane wave",
   "base_seed": {
     "geometry": "scaled thin real-analytic toroidal shell",
+    "meridian_hilbert_space": "L2(A_epsilon, r dr dz)",
+    "meridian_form_domain": "H_0^1(A_epsilon)",
+    "meridian_operator_domain": "H^2(A_epsilon) intersect H_0^1(A_epsilon)",
+    "meridian_self_adjoint_compact_resolvent": true,
+    "gap_proof": "fixed-annulus two-sided min-max inequality, not a norm-resolvent limit",
     "angular_sectors": [
       "-n",
       "+n"
@@ -19,7 +27,7 @@
   },
   "hadamard_feshbach": {
     "formula": "DM(0)[h]_ij = - integral_Gamma_plus h partial_nu(phi_i) partial_nu(phi_j) dS",
-    "positive_factor": "C_plus > 0 by the Hopf boundary lemma",
+    "positive_factor": "C_plus > 0 by zero extension and the accepted UCP-SELF-001 component",
     "controls": [
       "1",
       "cos(2n theta)",
@@ -39,6 +47,11 @@
     "breaks_full_inner_torus_stabilizer": true
   },
   "analytic_closure": {
+    "collar_diffeomorphism_explicit": true,
+    "jacobian_unitary_pulled_operator_explicit": true,
+    "common_domain": "H^2(Omega_0) intersect H_0^1(Omega_0)",
+    "operator_analyticity": "B(H^2 intersect H_0^1,L2)",
+    "resolvent_analyticity": "B(L2,H^2 intersect H_0^1) by uniform Neumann series",
     "equation": "M(t,a(t)) = k^2 I_2",
     "a_at_zero": [
       0,
@@ -54,6 +67,45 @@
     "exact_k2_multiplicity": 2,
     "third_eigenvalue_excluded": true
   },
+  "trace_continuity": {
+    "eigentrace_formula": "surface-Jacobian unitary times normalized inverse-transpose normal applied to the gradient of the Jacobian-unitary eigenfunction",
+    "eigentrace_space": "H^(1/2)(Gamma_plus_0)",
+    "column_independence": "zero extension across the same wall plus imported UCP-SELF-001",
+    "projector_formula": "Q (Q* Q)^(-1) Q*",
+    "projector_topology": "operator norm on fixed L2"
+  },
+  "physical_scattering_bridge": {
+    "artificial_boundary": "fixed sphere S_R",
+    "dtn_frequency_scope": "every k>0 with every angular mode explicit",
+    "dtn_mode_properties": [
+      "no real-frequency Hankel denominator zero",
+      "negative real multiplier part",
+      "positive imaginary multiplier part",
+      "order-one multiplier growth"
+    ],
+    "variational_space": "V = H1(G_0) with zero obstacle Dirichlet trace and free S_R trace",
+    "fredholm_index": 0,
+    "kernel": "zero by outgoing gluing, flux identity, and Rellich",
+    "strong_operator": "L_0:X->L2(G_0) x H^(1/2)(S_R)",
+    "strong_domain": "X = H2(G_0) with zero obstacle Dirichlet trace",
+    "strong_isomorphism": true,
+    "surjectivity_proof": "full H2 Cauchy lift plus gluing and local H2 regularity",
+    "moving_pullback": "explicit exterior collar equal to identity near S_R",
+    "inverse_analyticity": "operator-norm Neumann series",
+    "datum": "(0,(partial_r-Lambda_R) exp(ik d dot x))",
+    "physical_normal_trace": "analytic in H^(1/2) after exact normalized inverse-transpose and surface-Jacobian pullback"
+  },
+  "theorem_instantiation": {
+    "schema": [
+      "PRIMARY_SOURCE",
+      "THEOREM_NUMBER",
+      "EXACT_HYPOTHESES",
+      "EXPLICIT_INSTANTIATION",
+      "EXACT_CONCLUSION_USED"
+    ],
+    "all_load_bearing_external_theorems_carded": true,
+    "analytic_inverse_steps_derived_by_neumann_series": true
+  },
   "new_scoped_theorems": [
     "an exact prescribed-k^2 multiplicity-two analytic shell curve with a genuine free tangent",
     "trivial common Euclidean stabilizer for every sufficiently small nonzero curve parameter",
@@ -63,9 +115,13 @@
   "gates": {
     "corrected_qplus": "PASS",
     "base_toroidal_m2": "PASS",
+    "weighted_meridian_realization": "PASS",
+    "fixed_annulus_minmax_gap": "PASS",
     "hadamard_matrix_formula": "PASS",
     "three_control_surjectivity": "PASS",
     "free_symmetry_breaking_mode": "PASS",
+    "common_domain_analytic_operator": "PASS",
+    "strong_resolvent_analyticity": "PASS_B_L2_H2",
     "analytic_ift": "PASS",
     "exact_k2_double_eigenvalue": "PASS",
     "no_third_eigenvalue": "PASS",
@@ -73,24 +129,31 @@
     "symmetry_neutrality": "PASS_TRIVIAL_COMMON_STABILIZER",
     "physical_qplus_continuity": "PASS_H1_2",
     "trace_space_projector_continuity": "PASS_OPERATOR_NORM",
+    "transparent_boundary_isomorphism": "PASS_ALL_K_POSITIVE",
+    "load_bearing_theorem_instantiation": "PASS",
     "positive_coefficient_one_margin": "PASS_UNIFORM"
   },
   "hostile_countermechanism": {
     "status": "NO_EXACT_OBSTRUCTION_FOUND",
     "attacks_closed": [
       "Hadamard matrix rank",
+      "weighted meridian realization",
+      "fixed-annulus min-max gap",
+      "common H2 operator domain and L2-to-H2 resolver",
       "free-mode visibility",
       "analytic frame gauge",
       "loss of free parameter",
       "third eigenvalue",
       "restored symmetry",
       "physical trace continuity",
+      "all-mode transparent DtN Fredholm and strong isomorphism",
+      "exact external-theorem instantiation",
       "trace provenance",
       "collision chronology"
     ]
   },
   "first_new_unproved_arrow": null,
-  "why_not_equivalent_renaming": "The proof computes a nonzero 3-by-3 control determinant, solves the full exact matrix equation, classifies and kills the full common stabilizer, and proves fixed-space trace continuity with a quantitative margin.",
+  "why_not_equivalent_renaming": "The proof realizes the weighted sector, derives a direct fixed-annulus gap, constructs the common-domain analytic operator and strong resolver, computes a nonzero 3-by-3 control determinant, solves the full exact matrix equation, classifies and kills the full common stabilizer, and proves the all-frequency physical trace bridge with a quantitative margin.",
   "open18_2_status": "UNDECIDED_GLOBALLY_LOCAL_NONCOLLISION_FAMILY_PROVED",
   "ua_global_001_status": "UNCHANGED_OPEN",
   "terminal_uniqueness": false,

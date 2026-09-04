@@ -23,8 +23,11 @@ and put
 \tag{I.2}
 \]
 
-The pulled operator, Riesz projection, normalized frame, and therefore
-\({\cal F}\) are real analytic in the four real parameters.  At the seed,
+The collar construction (H.1a)--(H.1f), the explicit
+\({\cal B}(L^2,H^2\cap H_0^1)\) Neumann-series resolvent (H.1g), and the
+Gram normalization (H.3) prove that the pulled operator, Riesz projection,
+normalized \(H^2\) frame, and therefore \({\cal F}\) are real analytic in
+the four real parameters. At the seed,
 
 \[
  {\cal F}(0,0)=0,\qquad
@@ -102,9 +105,9 @@ Let
 \tag{I.10}
 \]
 
-and take \(\gamma=\{z:|z-k^2|=g_0/3\}\) in (H.2).  Norm-resolvent
-continuity of the fixed-space analytic family allows \(\epsilon\) to be
-reduced so that \(\gamma\) remains in the resolvent set and
+and take \(\gamma=\{z:|z-k^2|=g_0/3\}\) in (H.2). The uniform
+factorization and Neumann series in (H.1g) allow \(\epsilon\) to be reduced
+so that \(\gamma\) remains in the resolvent set and
 
 \[
  \operatorname{rank}P(t,a(t))=\operatorname{rank}P(0)=2.

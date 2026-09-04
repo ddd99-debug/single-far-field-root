@@ -6,11 +6,43 @@ The mandated attacks do not produce an exact obstruction.  The earliest
 candidate failure points were tested in proof order so that a later
 argument could not conceal an earlier defect.
 
+The owner fixed-head blockers were replayed in dependency order:
+
+1. The meridian sector now has an explicit weighted Hilbert space, closed
+   \(H_0^1\) form, self-adjoint representation, exact
+   \(H^2\cap H_0^1\) operator domain, and compact resolvent.
+2. The fixed-annulus inequalities (B.3b)--(B.3c), not a norm-resolvent
+   slogan, give the quantitative first gap.
+3. The collar map, Jacobian-unitary conjugation, common domain, and uniform
+   \({\cal B}(L^2,H^2)\) Neumann-series resolvent are written in
+   (H.1a)--(H.1g).
+4. The full inverse-transpose/surface-cofactor trace (C.1c), same-wall
+   independence proof, and Gram formula close the projector arrow.
+5. The all-mode sphere DtN calculation, coercive-shift Fredholm proof,
+   Rellich kernel proof, Cauchy lift, gluing regularity, strong isomorphism,
+   and exterior collar close the physical-trace arrow.
+6. PRIOR_ART_DELTA.md gives the exact five-field card for every
+   load-bearing external theorem used in the new proof and for the imported
+   `UCP-SELF-001` component reused in the repairs. Frozen owner-accepted
+   predecessor identities remain explicitly outside that new-theorem gate.
+
+No item in this replay changes the previously accepted Hadamard matrix,
+control determinant, free tangent, entrywise IFT algebra, rank-two contour
+logic, or stabilizer calculation.
+
 ## Attack 1: the seed has more than two modes
 
-For \(j\ge2\), min--max comparison gives
-\(\mu_{\ell,j}\ge\mu_{0,2}>\mu_{n,1}\).  For the first radial band, the
-strictly ordered potentials \(\ell^2r^{-2}\) make
+On the fixed annulus, min--max gives
+\[
+ \frac{R-b\varepsilon}{R+b\varepsilon}\lambda_j(A)
+ \le\varepsilon^2\mu_{0,j}\le
+ \frac{R+b\varepsilon}{R-b\varepsilon}\lambda_j(A),
+\]
+and the resulting explicit lower bound on
+\(\mu_{0,2}-\mu_{0,1}\) proves (B.3) for small \(\varepsilon\).
+Thus, for \(j\ge2\),
+\(\mu_{\ell,j}\ge\mu_{0,2}>\mu_{n,1}\). For the first radial band, testing
+the higher-sector ground state in the lower-sector quotient makes
 \(\mu_{\ell,1}\) strictly increasing in \(|\ell|\).  Hence only
 \(\ell=\pm n\) occurs at the selected value.  Scaling preserves
 multiplicity.  This attack fails.
@@ -36,9 +68,11 @@ The exact images are
  \begin{pmatrix}0&1\\1&0\end{pmatrix}.
 \]
 
-Their coordinate determinant is \(\pi^3C_+^3/2\).  The Hopf lemma makes
-\(C_+>0\), so no vanishing meridional coefficient can destroy
-surjectivity.  This attack fails.
+Their coordinate determinant is \(\pi^3C_+^3/2\).  The zero-extension
+argument and accepted `UCP-SELF-001` component make \(C_+>0\): otherwise
+both Cauchy traces would vanish on the outer torus and the normalized shell
+eigenfunction would be zero. Thus no vanishing meridional coefficient can
+destroy surjectivity. This attack fails.
 
 ## Attack 4: the nominal free mode perturbs the doublet
 
@@ -97,15 +131,19 @@ The seed walls have positive separation and the outer wall has a positive
 tubular radius.  The analytic height tends to zero in every \(C^m\) norm.
 After shrinking the interval it remains an embedded normal graph, stays
 inside the tubular neighborhood, and remains disjoint from the fixed inner
-wall.  The isotopy extension theorem carries the base solid outer torus to
-the perturbed one, so its physical exterior remains connected.  This
+wall. The ambient collar diffeomorphism (H.1a) itself carries the base
+solid outer torus to the perturbed one and is the identity away from its
+collar, so its physical exterior remains connected. This
 attack fails.
 
 ## Attack 11: the trace-space projector is discontinuous
 
-The rank-two Riesz frame is analytic in the common \(H^2\) domain.  Its
-two pulled outer normal traces are analytic in \(H^{1/2}\) and remain
-linearly independent by same-wall Cauchy uniqueness.  The exact Gram
+The uniform contour factorization (H.1g) makes the rank-two Riesz frame
+analytic in the common \(H^2\) domain. Formula (C.1c) includes the
+normalized inverse-transpose normal, derivative of the Jacobian-unitary
+factor, and surface cofactor. Its two pulled outer normal traces are
+therefore analytic in \(H^{1/2}\) and remain linearly independent by the
+zero-extension same-wall argument. The exact Gram
 formula
 \(\Pi_t={\cal Q}_t({\cal Q}_t^*{\cal Q}_t)^{-1}{\cal Q}_t^*\)
 then gives operator-norm continuity.  No choice of eigenvalue branches is
@@ -113,12 +151,21 @@ used.  This attack fails.
 
 ## Attack 12: the physical Neumann trace has no proved shape continuity
 
-The proof does not import the unsupported historical sentence.  It places
-the coefficient-one exterior problem in a fixed ball with the exact
-outgoing Dirichlet-to-Neumann condition, pulls it to a fixed \(H^2\)
-space, proves invertibility from Fredholm theory and Rellich uniqueness,
-and applies analytic inversion.  The transformed normal trace is then
-analytic in \(H^{1/2}\).  This attack fails.
+The proof does not import the unsupported historical sentence. For every
+\(k>0\), its spherical-Hankel identities prove the exact outgoing DtN
+denominators, signs, and order-one bounds mode by mode, including the low
+modes. On \(V\), the shifted form is coercive; compactness makes the
+unshifted map Fredholm of index zero; outgoing gluing, the exact imaginary
+flux identity, and Rellich give a zero kernel. The full \(H^2\) Cauchy lift
+and two-sided gluing then prove the strong map
+\[
+ {\mathscr L}_0:X\longrightarrow L^2(G_0)\times H^{1/2}(S_R)
+\]
+is onto as well as one-to-one. The exterior collar is written explicitly,
+is fixed near \(S_R\), and gives an operator-norm analytic family on the
+same \(X\). Its displayed Neumann series and physical-normal formula
+(C.9a) make the coefficient-one trace analytic in \(H^{1/2}\). This
+attack fails.
 
 ## Attack 13: the positive seed margin belongs to the wrong field
 

@@ -78,6 +78,13 @@ must satisfy
 \tag{S.6}
 \]
 
+Here the analytic curve is the exact one produced from the explicit
+common-domain operator (H.1d), its
+\({\cal B}(L^2,H^2\cap H_0^1)\) contour resolvent (H.1g), and the
+entrywise equation \(M(t,a(t))=k^2I_2\). Thus the symmetry calculation is
+attached to the repaired exact spectral curve; it does not rely on an
+unsupported domain-perturbation slogan.
+
 The angular frequency one part occurs only in the first term of (S.5).
 Since \(t\ne0\), its equality in (S.6) is
 
