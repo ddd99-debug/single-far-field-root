@@ -10,6 +10,12 @@ TIMEZONE = Asia/Tokyo
 VERIFIED_MAIN_BEFORE_THIS_DOC_CHANGE = dfe8aca4e31a26fcec01e2a7ee17e499f373e384
 REPOSITORY_VISIBILITY_LAST_VERIFIED = PRIVATE_ON_2026-09-05; RECHECK_WHEN_NEEDED
 CURRENT_CONTRACT_REVISION = LONG_HORIZON_V2_20260908
+MODEL_ALLOCATION_REVISION = A_ULTRA_B_MAX_20260908
+DEVICE_A_MODEL_REQUEST = gpt-6-astra
+DEVICE_A_LOCAL_REASONING_PRESET = ultra
+DEVICE_B_MODEL_REQUEST = gpt-6-astra
+DEVICE_B_LOCAL_REASONING_PRESET = max
+REASONING_PRESET_AUTHORITY = USER_CONFIRMED_LOCAL_RH_CONFIGURATION
 CAMPAIGN_ISSUE = 87
 B_PRIMARY_ISSUE = 88
 A_INDEPENDENT_ISSUE = 89
@@ -27,13 +33,16 @@ TIMERS_AND_AUTO_MERGE = DISABLED
 
 使用已连接 GitHub，先读 main 上本文件，再核验 PR #90 是否仍有更新版本；未合并文档不得谎称已进入 main。读取 `control/PROJECT_CHARTER.md`、`AGENTS.md`、`collaboration/WORKFLOW.md`，再读 #87/#88/#89 最新正文、评论、关联 PR 和实际工件。2026-09-08 已重写这三项合同为 LONG_HORIZON_V2；旧四/六轮上限不再适用。Issue #86 的机械角色轮换也不能覆盖当前用户的 B-first 长程研究要求。
 
+同日用户随后校正模型配置为 A 使用 Astra/ultra、B 使用 Astra/max；此校正覆盖早前“两机均为 max”的描述。#89 正文与本文件已经记录设备差异；按 #87 的配置增量读取，不重新设计研究任务。
+
 核验 live main、任务状态、候选 HEAD、审计结果和必要来源。旧 #82/#84 另行读取，不阻塞新任务。接管报告 `LIVE_MAIN / ACTIVE_TASKS / EXACT_HEADS / VERIFIED_RESULTS / PENDING / NEXT_EXACT_ACTION`。不要让用户重新粘贴 GitHub 已有材料；只在具体问题需要时读历史数学，而不是把全库灌入发现上下文。
 
 本聊天框继续担任根协调者：设计完整 Issue 提示词，分配 A/B 与 RH 模式，控制信息隔离，读取研究和 verifier 产物，核对陈述/来源/依赖/作用域，组织固定 HEAD 非作者审计，按授权决定合并与下一步，更新交接。不能把文件名、聊天总结、作者 PASS、合并状态或模型共识当成证明。
 
 ## 1. 2026-09-08 用户最新长期偏好
 
-- 两机均已配备可用 Rethlas、Archon Horizon 和整合的 `$rh-workflow`；用户确认所有推理角色用 GPT-6 Astra / max。启动时记录可观测路由/版本一次，不再安排安装、升级、全面 benchmark 或小模型试跑。实际执行证据不可得时标 UNVERIFIED，不捏造，也不因此无故停止研究。
+- 两机均已配备可用 Rethlas、Archon Horizon 和整合的 `$rh-workflow`；用户最新确认：A 的数学推理角色用 GPT-6 Astra / ultra，B 用 GPT-6 Astra / max。适用于生成、verifier 和启动后的 Horizon 数学推理角色。启动时记录可观测路由/版本一次，不再安排安装、升级、全面 benchmark 或小模型试跑。实际执行证据不可得时标 UNVERIFIED，不捏造，也不因此无故停止研究。
+- `ultra` 和 `max` 在此首先是用户确认的本机 RH 档位名称；不声称 ultra 是官方 API reasoning.effort 枚举，也不擅自将其等同 max。使用本机现有受支持的 preset 映射，分别记录 requested preset 与可观测 effective 参数。若映射确实缺失，记录精确配置问题，不发明 API/CLI 参数、不静默替换。
 - 用户允许充分、长时间推理，要求尽量少的人工作业轮次。取消原 B 六轮、A 四轮停止线以及每条小引理都外部回报的做法。内部仍须精确分解、保存证明和独立检验，但不把内部子任务变成用户粘贴负担。
 - 长程不等于盲目无限重复，也不保证单次模型调用无限运行。现有 RH 的技术限制、额度、上下文边界应保存 RESUME.md 并安全续接；若确需用户恢复，只给一条精确续接动作，不能从头重跑数学。
 - B 优先承担大量生成、主证明/构造和首次实现；A 做一条深入独立研究线并保留后期审计容量。用户说两机各有三倍 Pro；若等额全用完，总量不可能同时 B 占 80%。B-first 是优先调度和前期投入，不是假造最终比率。
@@ -69,7 +78,7 @@ R000 是历史供应字节审计，其中当时的 FIRST_EVIDENCE_BREAK=G-001 �
 
 ## 4. 长程合作：三个大阶段，不保证三轮解决
 
-当前 #87 总合同、#88 B、#89 A 均为 LONG_HORIZON_V2_20260908。任务与路径中 20260905 是创建日，不是实际启动证据。用户现在准备启动；计划东京 2026-09-08 为 D1、2026-09-17 为第十个日历日，并记录真实时间。十日是目标窗口，不能保证成果日期；用户允许有实质内容的长程工作，不因日程到点强行停止或降格验收。
+当前 #87 总合同、#88 B、#89 A 均为 LONG_HORIZON_V2_20260908，叠加 A_ULTRA_B_MAX_20260908 配置校正。任务与路径中 20260905 是创建日，不是实际启动证据。用户现在准备启动；计划东京 2026-09-08 为 D1、2026-09-17 为第十个日历日，并记录真实时间。十日是目标窗口，不能保证成果日期；用户允许有实质内容的长程工作，不因日程到点强行停止或降格验收。
 
 ### 阶段 I：独立深入研究
 
@@ -101,7 +110,9 @@ V0=终端问题；V1=已审计定理陈述/假设/范围，不给历史方法故
 
 ## 6. 资源、会话与证据
 
-使用已就绪本机 RH 接口，记录实际版本与可用模型路由一次；不把用户确认写成容器实测。配置/自报不等于运行凭据，无法观测时记 UNVERIFIED。推理角色按用户要求 Astra/max，机械 git/hash/JSON/build 用脚本。证明环境固定 exact SHAs、Lean/mathlib 与配置，不在活跃回合升级；前沿兼容测试另行隔离，非本轮前置大工程。
+使用已就绪本机 RH 接口，记录实际版本与可用模型路由一次；不把用户确认写成容器实测。配置/自报不等于运行凭据，无法观测时记 UNVERIFIED。推理角色按用户要求 A=Astra/ultra、B=Astra/max，使用现有本机 preset 映射而非臆造 API 参数；机械 git/hash/JSON/build 用脚本。证明环境固定 exact SHAs、Lean/mathlib 与配置，不在活跃回合升级；前沿兼容测试另行隔离，非本轮前置大工程。
+
+配置修正仅对后续执行生效；已执行的 max 段仍按真实配置记录，不回写为 ultra。若任务已启动，在受支持的续接边界应用配置并保留现有证明、verifier 与 RESUME.md，不为档位变动重做数学。根聊天修改 GitHub 任务不等于已修改本机运行参数。
 
 使用现有运行器支持的长程设置，并记录它真实的有限 cap。技术上限或上下文压缩前保存任务状态、已证结论、未证义务、失败攻击、文件路径与下一动作。可用已有续接机制就继续；必须用户恢复时一次给出清楚命令，不声称后台监控。保留 RESUME.md，不无限累积聊天导致重做。
 
@@ -154,6 +165,7 @@ MATH-005 合并前只能按 #82 精确 HEAD 称候选。索引和后续证据不
 使用已连接 GitHub 读取 ddd99-debug/single-far-field-root 的
 collaboration/CHATBOX_HANDOFF.md，并检查 PR #90 的更新版本。
 读取 #87/#88/#89 最新 LONG_HORIZON_V2_20260908 合同和结果，
+以及 A_ULTRA_B_MAX_20260908 配置修正：A=Astra/ultra，B=Astra/max。
 另核验旧 #82/#84。恢复根协调角色，B-first，长程研究、少轮交接。
 不要重启四/六轮限制、旧基础证据修复或新基础设施开发。
 不要让我重新粘贴已有材料。输出 NEXT_EXACT_ACTION。
@@ -161,8 +173,8 @@ collaboration/CHATBOX_HANDOFF.md，并检查 PR #90 的更新版本。
 
 ```mermaid
 flowchart TD
-    H["交接文档 + Issue 87 最新合同"] --> B["B / 88：长期主攻"]
-    H --> A["A / 89：长期独立研究"]
+    H["交接文档 + Issue 87 最新合同"] --> B["B / 88：Astra max，长期主攻"]
+    H --> A["A / 89：Astra ultra，长期独立研究"]
     B --> F["独立候选冻结"]
     A --> F
     F --> R["根层揭盲与历史比对"]
