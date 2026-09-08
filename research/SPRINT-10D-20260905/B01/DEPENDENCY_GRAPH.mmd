@@ -1,0 +1,95 @@
+flowchart TD
+    Input["IMMUTABLE TARGET: fixed k and d; coefficient-one plane; full complex far field; smooth bounded sound-soft obstacles in R3 with connected exteriors"]
+    Rellich["CITED_WITH_HYPOTHESES: Rellich and exterior unique continuation"]
+    KS["CITED_WITH_HYPOTHESES: Krahn-Szego on bounded open sets"]
+    GL["CITED_WITH_HYPOTHESES: Garofalo-Lin 1986 Theorem 1.2(i); reflected real equation in dimension four"]
+
+    C1["PROVED / actual verifier: disagreement eigenspace and volume obstruction"]
+    C3["PROVED / actual verifier: at most countable fixed-data fibers"]
+    C4["PROVED / actual verifier: finite boundary order and rational visible crossing angles"]
+    Contact["PROVED / actual verifier: visible contacts are whole shared components or finitely many transverse closed curves"]
+    Finite["PROVED / actual verifier: finite fiber for each boundary-component bound; common ball and bounded inclusion chains"]
+    Phase["PROVED / actual verifier: nontrivial phase winding in physical disagreement chambers"]
+    Unique["CONJECTURAL: every original fixed-data fiber has at most one member"]
+
+    Input --> Rellich
+    Rellich --> C1
+    KS --> C1
+    C1 --> C3
+    GL --> C4
+    C4 --> Contact
+    Contact --> Finite
+    C1 --> Phase
+    C3 -. "UNPROVED: countable does not imply singleton" .-> Unique
+    Finite -. "UNPROVED: exclude two isolated candidates; no uniform component bound proved" .-> Unique
+    Phase -. "UNPROVED: physical winding exclusion" .-> Unique
+
+    Seed["PROVED within complete checked proofs: auxiliary degree-0/3 annular seed; incoming field is not the target plane"]
+    C5["PROVED / actual verifier: weighted axisymmetric shape operator has index -3"]
+    C6["PROVED / actual verifier and exact certificate: original seed fails prescribed first-order plane forcing"]
+    C7["PROVED / actual verifier and exact certificate: amplitude/phase repair gives actual analytic axisymmetric first-order coefficients"]
+    C8["PROVED / actual verifier and exact certificates: unique transverse compatibility root in [5.8658,5.8660]"]
+    C9["PROVED / actual verifier: unique formal coefficients to all orders in the specified parametrization; no convergence claim"]
+    C10["PROVED / actual verifier: smooth-parameter families of analytic nested obstacles have flat physical far-field difference under explicit mixed incidence"]
+    C11["PROVED / actual verifier and exact certificates: any compatible first displacement has normalized L2 size greater than 5e13/k and both signs greater than 5e11/k in magnitude; no nonlinear interval bound"]
+    C12["PROVED / actual verifier: translated physical balls refute exact entire-angular invariance; quadratic phase commutator has order zero, while the real boundary-variable change retains order one"]
+    C13["PROVED / actual verifier: analytic real-root and phase chart; conditional material identities; compact phase derivative below width difference log(b/a), excluding bounded left inverses after fixed finite gauges/controls and bounded coordinate changes"]
+    Convergence["CONJECTURAL: exact nonlinear mixed-incidence family with identical far fields at nonzero parameters"]
+    Pure["CONJECTURAL: continue with bounded regular admissible geometry to the exact pure plane"]
+    Counterexample["CONJECTURAL: two distinct original admissible obstacles with identical prescribed far field"]
+
+    Seed --> C5
+    C5 --> C6
+    C5 --> C7
+    C7 --> C8
+    C8 --> C9
+    C9 --> C10
+    C7 --> C11
+    C12 -. "Quadratic cancellation alone supplies no nonlinear inverse" .-> Convergence
+    C13 -. "More singular or geometry-dependent analytic spaces remain unexcluded" .-> Convergence
+    C9 -. "Alternative unproved construction: parameter-series convergence" .-> Convergence
+    C10 -. "FIRST OPEN ARROW: solve the projected coupled phase equations in a physical field space allowing moving singularities, with propagation-loss control, to correct the nonzero-parameter residual exactly" .-> Convergence
+    Convergence -. "UNPROVED: global continuation and properness" .-> Pure
+    Pure -. "Requires exact physical Dirichlet/radiation and all original quantifiers" .-> Counterexample
+
+    C2["PROVED / actual verifier: finite one-center outgoing multipoles cannot supply a compact zero surface"]
+    Angular["PROVED / actual verifier: auxiliary reciprocal unitary angular countermodel; no obstacle realization"]
+    Complex["PROVED / actual verifier: auxiliary branch-gluing countermodel fails Dirichlet traces; single complex-source monopole has no compact zero surface"]
+    Multicenter["PROVED / actual verifier: no smooth compact zero surface for a plane plus finitely many real-center monopoles"]
+    FiniteSources["PROVED / actual verifier: the obstruction extends to finitely many real-center Cartesian outgoing multipoles; no infinite-source limit claim"]
+    Torus["PROVED / actual verifier: two nested analytic solid tori have zero scattering for an explicit auxiliary Herglotz field with nonzero winding; wrong incidence for the terminal target"]
+    Cylinder["PROVED / actual verifier: all-mode analytic first variation toward a plane in a flat periodic product model; not the Euclidean torus operator"]
+    TorusAudit["PROVED / actual verifier: model zero-mean entire forcing can have no distributional zero-sector preimage; a specified cutoff diametric Green contribution is nonzero"]
+    Ax["CITED_WITH_HYPOTHESES: functional Ax-Schanuel rank bound and analytic-containment theorem"]
+    Composition["PROVED / actual verifier: auxiliary full-composition countermodel has formal jets and flat errors but no exact entire solution; not a scattering model"]
+    FormalInference["REFUTED: formal solvability and flat errors automatically imply an exact nonlinear solution"]
+    TorusRangeInference["REFUTED in the checked model: analyticity and scalar mean compatibility alone imply transfer-range membership"]
+    Picard["CITED_WITH_HYPOTHESES: Little Picard for the auxiliary entire-function countermodel"]
+    FiniteRoute["REFUTED: finite real-center outgoing multipole construction for a nonempty target obstacle"]
+    AngularRoute["REFUTED: equality of one incident column forces equality of arbitrary reciprocal analytic unitary operators"]
+    GlueRoute["REFUTED without Dirichlet traces: far-field equality forces equality on bounded overlap components"]
+    C2 --> FiniteRoute
+    Ax --> Multicenter
+    Multicenter --> FiniteRoute
+    Ax --> FiniteSources
+    FiniteSources --> FiniteRoute
+    Torus -. "UNPROVED: exact continuation with the prescribed single-plane incoming field" .-> Counterexample
+    Cylinder --> TorusAudit
+    TorusAudit -. "UNPROVED: range for the special actual forcing and invertibility of the complete Euclidean torus transfer" .-> Counterexample
+    Picard --> Composition
+    Composition --> FormalInference
+    TorusAudit --> TorusRangeInference
+    Angular --> AngularRoute
+    Complex --> GlueRoute
+
+    Kernel["LEAN CHECKED / KERNEL_ONLY: exponential-polynomial nonvanishing on a nonempty complex open set"]
+    FormalBoundary["FORMALIZATION INTERFACE: algebraic-germ reduction and scattering/background steps remain informal"]
+    Kernel --> FormalBoundary
+    FormalBoundary -. "Selected kernel within the already informally verified C2 proof; no whole-scattering Lean claim" .-> C2
+
+    classDef checked fill:#e7f5e9,stroke:#2a723f,color:#173d22;
+    classDef open fill:#fff1d6,stroke:#9a6414,color:#553600;
+    classDef failed fill:#fce8e8,stroke:#9a3f3f,color:#632828;
+    class C1,C3,C4,Contact,Finite,Phase,Seed,C5,C6,C7,C8,C9,C10,C11,C12,C13,C2,Angular,Complex,Multicenter,FiniteSources,Torus,Cylinder,TorusAudit,Composition,Kernel checked;
+    class Unique,Convergence,Pure,Counterexample,FormalBoundary open;
+    class FiniteRoute,AngularRoute,GlueRoute,FormalInference,TorusRangeInference failed;

@@ -1,0 +1,9 @@
+# Frozen primary research assessment
+
+The primary naturally completed its original session 01a07dec-134e-7a91-b53c-d593f31a9bf0 at 2026-09-08T04:06:18Z. Its thirteen complete scoped candidates passed actual native verification. The original terminal alternatives remain unresolved. The author explicitly assessed the completed geometric derivation and physical inverse attack as ready for independent full-proof assessment. No controller interruption ended the line.
+
+This export contains selected unchanged mathematical files from checkpoints/assessment_v1. The whole LOCAL snapshot was hash-verified before export. Native memory, private transcripts, operational instruction copies and public article files remain local. A byte-identical source/proof already delivered under proofs/primary is referenced by the native-path-aliases.json mapping rather than duplicated here.
+
+The complete RESULT and ASSESSMENT preserve both checked results and explicitly labeled author-only derivations. In particular, the separate global purity/compactness discussion was not submitted as its own additional verifier theorem. Exact candidate statements and the actual reports determine the scope of every acceptance. The author's statement that no formalization result is assumed describes its informal argument; the controller separately supplies the completed selected Horizon kernel and its actual evidence.
+
+Native references to candidates/<candidate>/ map to proofs/primary/<candidate>/ at the package root. References to byte-identical consolidated files are resolved by native-path-aliases.json. The original annular seed is at evidence/seed-freezes/seed2-degenerate-annulus-before-synthesis.md. Local downloads/ references identify public literature in the source registries and file receipts, not missing package articles.
