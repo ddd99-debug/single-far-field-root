@@ -1,52 +1,56 @@
-# Resume — continuation 004
+# Resume — continuation 005
 
-Recorded 2026-09-08T16:24:50.221336+00:00. Contract A_INDEPENDENT_RELAY_V1_20260908, device A,
-Astra/ultra. Original Goal UNRESOLVED and ACTIVE. This is a progress turn,
-not a repeated blocking condition; do not mark complete for these results.
+Recorded 2026-09-08T18:11:54.476741+00:00. Contract A_INDEPENDENT_RELAY_V1_20260908, device A,
+Astra/ultra. Original Goal UNRESOLVED and ACTIVE. This is a substantive
+progress turn, not a repeated blocked observation. No scoped PASS or native
+exit completes the original Goal.
 
-Read RESULT.md, VERIFICATION_INDEX.md and RUN_MANIFEST.json. All twelve
-fresh complete native requests and the native lead have finished. Do not
-rerun a completed/uncertain one-shot script or infer a running process from
-an earlier historical checkpoint. Same native lead session:
-01a080e6-c84c-7ea0-83d0-6ad034d1a93b; existing verifier8093.
-Native flat_crossing_candidate remains NOT_RUN and is not a premise.
+Read RESULT.md, VERIFICATION_INDEX.md and RUN_MANIFEST.json. All 12
+listed exact fresh native submissions and the same native lead have finished.
+Do not rerun completed or uncertain one-shot scripts. Native lead session:
+01a080e6-c84c-7ea0-83d0-6ad034d1a93b; existing verifier8093. Historical
+live checkpoints do not mean their subprocesses remain running.
 
-M14 forces physical rotational symmetry from finite azimuthal content.
-The native geometry/global proofs reduce surviving equal-data pairs to
-separated closed zero components or rational closed crossing replacements.
-M19 classifies ALL finite-point jet phase exceptions. M20/M21 close bounded
-and unbounded dark amplitudes; M22 closes critical bright modes, including
-phase alignment and double brightness. M23 supplies a single uniform
-h,rho,epsilon0 for the two-window screen's entire neighborhood of the
-second j1 pole, with no prescribed detuning/aperture relation. Large
-detuning and the sequential uniform quantifier are explicitly proved.
-All declared mathematical dependencies were submitted in full.
+New full-class structure: a uniform common containing ball, a finite list
+of common unbounded exteriors for every reference, finite upper cones and
+inclusion chains, and a finite generated possibly nonsmooth outer envelope.
+The complex-component proof sharpens the count to J=floor(M/2). Each
+bounded boundary-component stratum of the same-data family is finite; no
+uniform component-count bound or singleton conclusion is supplied.
 
-First OPEN original arrow: eliminate or exactly realize a distinct
-physical pair in the surviving closed-component/crossing configurations.
-The two-window detuning gap is now CLOSED in its concentric sandwich
-scope. Do not repeat the stale assertion that dark/bright divergent
-amplitudes in that same family remain open. General off-axis or enclosing
-old-material components, different source geometry and actual moving
-outer walls remain outside this result. No original pair was built.
+All finite-source exclusions below concern the total field with the same
+prescribed coefficient-one incident plane wave.
 
-Do not restart the original-before-B phase, activate B, alter old frozen
-mathematics, or merge. No minimum time/token/loop applies. New hypotheses
-may be explored, but acceptance needs full proof or reproducible evidence.
+New physical tests: universal imaginary-DtN distributional range obstruction
+for nonempty obstacles, and real smooth shell eigenfunction trace spaces
+that defeat the proposed automatic range bridge. Two real monopoles have
+no C1 zero surface. Three-center first-jet feasibility is insufficient,
+with an exact actual second-order mismatch. The complete three-axial-source
+proof covers singular branches; later complete proofs remove the center-
+geometry restriction and treat arbitrary finite real and complex point
+multipoles on the stipulated connected outgoing branch domain containing
+an exterior ball. Complex-root completion, independent sign monodromy and
+nonreal incident-phase exclusion are expanded in the complete M31 proof.
+No finite-source limit is a bridge to arbitrary physical scattered fields.
 
-Prior publication base fed7ec2b584e2ca66576deef11ceeb169827267d;
-622 old files preserved or backed up for the six rolling entry points.
-Before a later continuation inspect current Issue89, PR91, local/remote
-HEAD and live process states. Same author branch:
-author/sprint10d-a01-independent-control. All writes stay within
-research/SPRINT-10D-20260905/A01/independent_relay_001/.
-Publication receipts are private in .runtime/publication/continuation004/.
+First original open arrow: use the full zero Dirichlet and prescribed-plane
+conditions to exclude, or exactly realize, two distinct smooth admissible
+fillings behind these envelopes, including nested and crossing cases.
+The explicit outgoing pocket example fails its full Dirichlet condition;
+the shell examples do not carry the prescribed plane. None is an original
+counterexample. Sphere scans and isolated certified evaluations are not
+global nonvanishing theorems.
 
-No Lean theorem build/axiom audit, credit redemption/purchase, install,
-upgrade, paid API switch, B branch/Goal mutation or merge was performed.
-User has encouraged continued research and stated reset cards are
-available. Last saved shared weekly usage was 84%; not task billing.
-Authorization to update same draft PR91 and EDIT the consolidated
-Issue89 comment5585525216 persists. Historical checkpoints are historical.
+All 931 previously published files were preserved or backed up for exactly
+six rolling entry points. Base 2dd5ec4614616fc5cf733fa66c9fb42e2003c935.
+Before continuing inspect current Issue89, PR91, actual local/remote HEAD,
+and any live runtime. Same author branch author/sprint10d-a01-independent-control.
+Keep all writes in this relay. Do not reset the original-first/pre-B
+judgment, activate B, alter frozen mathematics, merge, install or upgrade.
 
-Earlier research remains frozen in continuation_003/ and prior relay directories.
+No Lean theorem build or axiom audit is claimed. Account/reset facts are
+in runtime/USAGE_BOUNDARY.json, distinguished from task billing. Publication
+authorization for the same draft PR91 and consolidated Issue89 comment
+5585525216 persists. Private receipts are under .runtime/publication/continuation005/.
+
+Previous rounds remain frozen in continuation_004/ and earlier relay directories.
