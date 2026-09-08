@@ -1,0 +1,29 @@
+--- actual_N_interval_evaluation_v1.py
++++ actual_N_interval_evaluation_v2.py
+@@ -11,7 +11,7 @@
+ ctx.prec = 2048
+ OUT = Path(__file__).resolve().parent
+ N = 129
+-TARGETS = (2, 12, 20, 40, 60, 80)
++TARGETS = (2, 12, 20) + tuple(range(40, 85))
+ 
+ def df(n):
+     v = 1
+@@ -110,7 +110,7 @@
+ for l in range(1,N):
+     P.append(scale(plus(scale([acb(0)]+P[-1],2*l+1),scale(P[-2],-l)),arb(1)/(l+1)))
+ P1=[deriv(p) for p in P]; P2=[deriv(p) for p in P1]
+-B = arb(10)**30
++B = arb(10)**5
+ assert eps_linear < 1
+ error_q_sup=100*B*eps_linear
+ outrows=[]; qboth=[]
+@@ -142,7 +142,7 @@
+     sig=tau[l].imag
+     assert sig>0
+     forced=nl/sig
+-    rows.append({'degree':l,'q_a_infinite':str(qa),'q_b_infinite':str(qb),'n_l_infinite':str(nl),'sigma_l':str(sig),'forced_C_l_infinite':str(forced),'n_excludes_zero':not nl.contains(0),'absolute_C_lower_than_claim':None})
++    rows.append({'degree':l,'q_a_infinite':str(qa),'q_b_infinite':str(qb),'n_l_infinite':str(nl),'sigma_l':str(sig),'forced_C_l_infinite':str(forced),'n_excludes_zero':not nl.contains(0),'phase_normalized_n':str((-1)**(l//2)*nl*df(2*l-1)/b**l)})
+     print(json.dumps(rows[-1]),flush=True)
+ result={'status':'ACTUAL_INFINITE_COEFFICIENT_ENCLOSURES_CONDITIONAL_ON_COMPLETE_M33_INVERSE_PROOF','precision_bits':ctx.prec,'finite_cutoff':N,'roots':{'a':abox,'b':bbox},'error_bounds':{'finite_S_bound':str(M),'Q130':str(Q130),'eps_S':str(epsS),'eps_linear':str(eps_linear),'error_q_sup':str(error_q_sup)},'finite_function_bounds':outrows,'rows':rows,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'scope':'Exact actual full q(K,L,P) and output transfer retained. Finite coefficient values do not establish nonrapid decrease, positive exponential type, second-order impossibility, or the original Goal.'}
+ (OUT/'actual_N_interval_evaluation.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
