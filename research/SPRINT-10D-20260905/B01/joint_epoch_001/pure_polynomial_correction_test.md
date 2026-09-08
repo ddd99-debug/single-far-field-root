@@ -1,0 +1,103 @@
+# All-degree hostile test of the pure spherical Newton step
+
+Status: complete author derivation, not part of the frozen J14 request and not separately checked by the native verifier. This tests a restricted correction class in the actual pure-plane derivative. It is not either original terminal alternative, and it does not exclude an infinite analytic or smooth shape correction.
+
+## Precise claim under investigation
+
+At the saved radii 0<a<1 and b=a+2pi>6, let U_a be the actual coefficient-one plane-wave total field for the inner ball, g_a=partial_r U_a(a,.), g_b=partial_r U_a(b,.), and P=P_(a,b) the outgoing trace transfer. There are no polynomials h_a(mu),h_b(mu), even with complex coefficients, satisfying the entire full angular Newton equation
+
+    U_a(b,mu)-P(g_a h_a)(mu)+g_b(mu)h_b(mu)=0
+
+for every real mu in [-1,1]. Thus for every polynomial shape pair, some actual unprojected linear residual remains. This does not provide a uniform lower bound over all polynomial degrees or rule out convergence to a nonpolynomial correction.
+
+## Coefficient bounds
+
+Use unnormalized Legendre coefficients in this note. Write the actual field as
+
+    U_a(r,mu)=exp(ir mu)+s_a(r,mu),
+    s_a(r,mu)=-sum_(l>=0)(2l+1)i^l j_l(a)
+                          [h_l(r)/h_l(a)]P_l(mu).
+
+The outgoing trace bounds proved directly in J14 give
+
+    |h_l(b)/h_l(a)| <=C(a/b)^l,
+    |h_l'(b)/h_l(b)| <=C(l+1),
+    1/|h_l(a)| <=C a^(l+1)/(2l-1)!!.
+
+Each constant absorbs finitely many low degrees. The second bound follows from h_l'/h_l=-(l+1)/r+z_l'/z_l on the fixed positive radius. The regular series
+
+    j_l(a)=a^l/(2l+1)!! * sum_(m>=0)
+             [(-a^2)^m/(2^m m! product_(q=1)^m(2l+2q+1))]
+
+shows |j_l(a)|<=C a^l/(2l+1)!!. Set t0=a^2/b and d_l=(2l-1)!!, d_0=1. Therefore the unnormalized coefficients of s_a(b,.) and partial_r s_a(b,.) are bounded by
+
+    C(l+1)^q t0^l/d_l                                           (Q1)
+
+with q=0 and q=1 respectively. These estimates concern the actual infinite outgoing series, not a finite-source model.
+
+At the inner sphere the Wronskian gives the unnormalized coefficients
+
+    (g_a)_l=-i(2l+1)i^l/(a^2 h_l(a)),
+
+so |(g_a)_l|<=C(l+1)a^l/d_l.
+
+Multiplication by a fixed polynomial H of degree m changes a Legendre coefficient only by a finite band of offsets of size at most m. Indeed, the coefficient of P_l in H P_n vanishes if |l-n|>m, using polynomial degree and orthogonality after interchanging l,n. Its magnitude is at most (2l+1)||H||_infinity on the real interval, by the integral projection formula and |P_l|,|P_n|<=1. For fixed offset j, the quotient d_l/d_(l+j) is bounded by a fixed power of l+1, and a^j is a fixed constant. It follows that the coefficients of g_a h_a are bounded by C(l+1)^q a^l/d_l for some finite q depending on the polynomial degree. Applying P then gives (Q1) with t0=a^2/b. Finitely many low indices are absorbed into C.
+
+## Entire-angular growth estimate
+
+The Legendre recurrence implies for complex z
+
+    |P_l(z)| <=(1+2|z|)^l.
+
+To check induction put M=1+2|z|. The recurrence bound is at most 2|z|M^l+M^(l-1), which is no larger than M^(l+1), since M^2-2|z|M-1=M-1>=0. The initial two cases hold.
+
+Since d_l>=l!, a coefficient bound (Q1) implies normal convergence on every complex disk. Along z=-iT, T>=0, it gives
+
+    |F(-iT)| <=C sum_(l>=0)(l+1)^q[t0(1+2T)]^l/l!
+              <=C_q(1+T)^q exp(2t0 T).                       (Q2)
+
+The last estimate follows by expanding the polynomial (l+1)^q in falling factorials and summing the exponential series; its constant absorbs exp(t0). Multiplication by the polynomial h_b changes only the polynomial factor in (Q2).
+
+Thus
+
+    s_a(b,mu)+h_b(mu)partial_r s_a(b,mu)-P(g_a h_a)(mu)
+
+is an entire function obeying (Q2) for some finite power q. These estimates also justify every projection, multiplication and analytic continuation used above.
+
+## Contradiction for a finite polynomial correction
+
+The plane-wave portion of the full Newton residual is exactly
+
+    exp(ib mu)[1+i mu h_b(mu)].                              (Q3)
+
+The bracket is a polynomial which is not identically zero, since its value at mu=0 is one. If the Newton residual were zero on [-1,1], the identity theorem for entire functions would equate (Q3) to the negative of the outgoing expression bounded in (Q2).
+
+Along mu=-iT, the absolute value of (Q3) is exp(bT) times the absolute value of a nonzero polynomial in T. It is bounded below by c exp(bT)T^d for all sufficiently large T, for that polynomial's degree d. But b>6 and a<1 imply
+
+    2t0=2a^2/b<1/3<b.
+
+This contradicts (Q2). The proposed polynomial correction cannot solve the actual full Newton equation.
+
+## Consequence for the computational attempt
+
+The finite projection computations can solve their selected equations, but they must leave an actual omitted angular residual at every finite degree. The proof explains a precise mechanism: the outgoing pieces generated by finite polynomial shape controls have slower entire-angular growth than the uncancelled incoming plane factor. The numerical norms are not used anywhere in this argument.
+
+An infinite shape function can have its own complex singularities or exponential growth and is outside this polynomial bound. Allowing those actual functions is required for any further constructive attempt. This author test supplies no all-mode inverse, convergence estimate or original counterexample.
+
+## Hostile test of a tempting extension to all real entire shapes
+
+The stronger assertion that reality and angular entirety preserve the incoming exponential lower bound is false. Define the real-entire even function
+
+    H(z)=-(2/sqrt(pi)) integral_0^1 exp(s^2 z^2) ds
+        =-(2/sqrt(pi)) sum_(n>=0) z^(2n)/(n!(2n+1)).
+
+Uniform convergence on compact disks proves entirety; the coefficients are real. At z=-iT, T>0, substitution u=sT gives
+
+    H(-iT)=-erf(T)/T,
+    1+T H(-iT)=erfc(T).
+
+Here erf(T)=(2/sqrt(pi)) integral_0^T exp(-u^2)du, and the Gaussian integral makes erfc(T)=(2/sqrt(pi)) integral_T^infinity exp(-u^2)du. Since u/T>=1 on that integration interval,
+
+    0<erfc(T)<=exp(-T^2)/(sqrt(pi)T).
+
+Therefore the plane factor exp(ibz)[1+iz H(z)], on z=-iT, is bounded by exp(bT-T^2)/(sqrt(pi)T); it has no exponential-b lower bound there. This H is smooth and real on [-1,1] and hence is an admissible infinitesimal radial shape direction. It is not claimed to solve the Newton equation: the outgoing terms must still match the full entire function. The example refutes only the attempted extension of the polynomial growth argument to arbitrary real-entire shapes. It identifies precisely why the finite polynomial obstruction cannot be promoted to the physical infinite-dimensional class.

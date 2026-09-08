@@ -1,0 +1,7 @@
+ANALYTIC-SCALE BOOKKEEPING ADDENDUM (root working deduction; requires the same independent check)
+
+R1 and R2 can control an initial fixed-width residual without establishing an infinite nonlinear correction. In any proposed shrinking-width iteration with sigma_(n+1)=sigma_n-eta_n, positive limiting width requires sum eta_n < sigma_0. A scheme that spends the full fixed spherical transfer loss eta=log(b/a)>0 on every step cannot meet that condition from a finite initial width. This diagnoses THAT implementation only, not nonlinear nonexistence. A viable alternative must explicitly justify summable effective losses, a geometry-adapted formulation/range in which the loss is not repeatedly paid, or a different convergent correction argument. 'Start with a very large analytic width' is not alone a proof of infinite-iteration closure.
+
+Also, C10/R2 gives: for each prescribed finite complex angular domain, flatness holds on a sufficiently small parameter interval. It does not give a single nonzero parameter with bounds on arbitrarily large angular domains. Do not exchange these quantifiers to claim the actual nonzero-parameter field lies in an entire-angular nonlinear invariant space.
+
+Before committing most of the new budget to G_EXACT, state an explicit E1 or E2 connection to G_PURE. The local positive pure-plane data gap is not a global obstruction, but it prevents treating local mixed-incidence correction as an almost-completed terminal counterexample.
