@@ -1,0 +1,7 @@
+Fix the originally prescribed k>0 and d in S2 and the coefficient-one incident plane exp(ik x dot d). Let D_- subset D_+ be bounded open subsets of R3 with C-infinity one-sided boundaries and connected exteriors. Neither obstacle nor either boundary is assumed connected. Let their complete physical sound-soft solutions have outgoing scattered fields and equal full complex far-field functions in the same normalization.
+
+Then partial D_- intersect partial D_+ is open and closed in each boundary. At every common point the boundaries coincide on a neighborhood with the same interior side. In particular their intersection consists of entire connected boundary components, so an equal-data nested pair cannot be formed by a smooth local peeling or cavity opening that joins a retained boundary component to a departing one.
+
+If partial D_+ is connected and the boundaries meet, D_-=D_+. Consequently, when partial D_+ is connected, any distinct nonempty admissible D_- contained in D_+ with equal full far field must have positive distance between the two boundaries. This applies to every smooth reference obstacle with connected boundary, including every ball, without assuming any analytic continuation across its boundary.
+
+This is a scoped necessary-condition and contact-uniqueness theorem. It leaves strictly separated nested pairs and arbitrary nonnested pairs unresolved. It is not original alternative A and supplies no example for alternative B.
