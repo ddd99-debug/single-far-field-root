@@ -1,0 +1,11 @@
+# Resume: continuation 008
+
+Observed 2026-09-08T23:17:58.379951+00:00. Original Goal UNRESOLVED / ACTIVE. Contract A_INDEPENDENT_RELAY_V1_20260908, Device A, gpt-6-astra/ultra native banners; effective backend UNVERIFIED. B paused and untouched. Same author branch and draft PR91. No reset redeemed, installation, paid fallback or merge.
+
+Read RESULT.md and VERIFICATION_INDEX.md for the exact mathematical scope. 10 complete native requests are terminal correct/0/0. Both native generation lead handles were consumed (original exit1 quota; recovery exit0). Do not rerun completed requests or generation leads merely to create activity. Their exact bindings are in runtime/COMPLETED_NATIVE_RUNS.json and runtime/NATIVE_LEAD_COMPLETION_BINDING.json.
+
+Substantive new conclusions: actual completed contrast N not E2 and arbitrary-first-velocity impossibility for the fixed linear incident path; complete curved-incidence second-order repair; actual every-fixed-finite-N realization; exact entire-function-space countertests and normalized linear interpolation. The original full fixed-plane problem has neither proof nor exact counterexample. Full finite N handles all finite orders; raising N again is not a new bridge.
+
+Continue from ROOT_RESEARCH_BOUNDARY_AFTER_FINITE_ORDER.md and log_radius_inverse_test/ with its exact acceptance boundary. Further research may test nonlinear convergence, new necessary conditions or a direct original-plane method; these are open directions, not prescribed routes. No verified new idea is required before starting exploratory work or testing an unproved hypothesis. A continuous linear right inverse, formal jets, auxiliary incidents and exact auxiliary physical pairs do not prove the original claim. Even a local exact auxiliary family would still need a justified path to epsilon=1 and admissible full boundaries there.
+
+Published baseline e480ce88094aca85bee883dffeac67926a3c9f4a: 2373 relay files; six rolling backups exact. All new work stays in this relay. Do not overwrite frozen science or older continuations. Final publication receipts are in private .runtime/publication/continuation008; read them for actual committed HEAD and CI rather than inferring publication from this precommit file. Publication may not yet have happened when this file was written.
