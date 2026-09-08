@@ -1,32 +1,35 @@
 # Chatbox Root Coordinator Handoff
 
 ```text
-HANDOFF_SCHEMA = CHATBOX-ROOT-HANDOFF-V6
+HANDOFF_SCHEMA = CHATBOX-ROOT-HANDOFF-V7
 REPOSITORY = ddd99-debug/single-far-field-root
 DOCUMENT_ROLE = OPERATIONAL_MEMORY_AND_EVIDENCE_INDEX
 MATHEMATICAL_AUTHORITY = FALSE
 LAST_UPDATED_DATE = 2026-09-08
 TIMEZONE = Asia/Tokyo
-CURRENT_POLICY = AUTONOMOUS_TERMINAL_V1_20260908
-ACTIVE_RESEARCH_CONTRACT = ISSUE_88_LATEST_BODY
-PRIMARY_RESEARCH_DEVICE = B
-A_ROLE = ON_DEMAND_NONAUTHOR_REVIEW_OR_RELAY
-DEFAULT_CONCURRENT_A_RESEARCH = NOT_REQUESTED
+BASELINE_POLICY = AUTONOMOUS_TERMINAL_V1_20260908
+CURRENT_EVENT = USER_APPROVED_ON_DEMAND_A_RELAY_AFTER_B_IMPASSE
+ACTIVE_EXECUTION_CONTRACT = ISSUE_89_LATEST_BODY
+ACTIVE_CONTRACT_REVISION = A_INDEPENDENT_RELAY_V1_20260908
+A_EXECUTION_STATUS = AUTHORIZED_AWAITING_USER_LOCAL_START; NOT_STARTED_BY_ROOT
+A_DISPATCH_COMMENT = 89 / 5584692901
+B_HOLD_COMMENT = 88 / 5584696227
+B_GOAL_STATUS_LAST_REPORTED = BLOCKED
+B_RESUME_OR_NEW_RUN_BY_ROOT = NONE
+NORMAL_BUDGET_PRIORITY = B_FIRST_WITH_EVENT_TRIGGERED_A_REVIEW_OR_RELAY
 CHATBOX_ROUTE_ADVICE = OPTIONAL_AND_FALSIFIABLE
-A_SCHEDULING_ISSUE_COMMENT = 89 / 5581372643
-JOINT_001_DISPOSITION_COMMENT = 93 / 5581377536
-JOINT_001_STATUS = CLOSED_COMPLETED_AS_DELIVERY_PHASE; NOT_TERMINAL_SUCCESS
 A_PR = 91
 A_LATEST_DELIVERED_HEAD = 025b3c2e8cc54a2b924f5b7866550214164127f1
 B_PR = 92
-B_LATEST_DELIVERED_HEAD = 2d302df43d5a094ed948416cc5b43ecae66d6dc1
+B_LATEST_DELIVERED_HEAD = 7a0e1423a4ee468bb715884724e70793f1a06f0c
 A_FIRST_FROZEN_HEAD = 7f5cc78f0e17cbf74f0ebca7e8949383b44be066
 B_FIRST_FROZEN_HEAD = c7699df4c96d5c1101f5832fe42ac9f493e4d1f7
 DEVICE_A_MODEL_PRESET = GPT-6 Astra / local ultra
 DEVICE_B_MODEL_PRESET = GPT-6 Astra / local max
-REVEAL_STATUS = POST_REVEAL; LATEST_FROZEN_A_B_PACKAGES_AUTHORIZED
+REVEAL_STATUS = FRESH_CONTEXT_POST_REVEAL_REASSESSMENT; NOT_NEW_HISTORY_NAIVE_BLINDNESS
 PENDING_HANDOFF_PR = 90
 HANDOFF_BRANCH = root/sprint10d-20260905-handoff
+PREVIOUS_HANDOFF_COMMIT = 76b1c2b63ba4c90e243ac56889df12df5509aac2
 LAST_KNOWN_MAIN = dfe8aca4e31a26fcec01e2a7ee17e499f373e384; RECHECK_LIVE
 REPOSITORY_VISIBILITY_LAST_CHECK = PRIVATE_ON_2026-09-05; RECHECK_WHEN_NEEDED
 LEGACY_PR_AUDIT = 82 / 84
@@ -34,131 +37,113 @@ LEGACY_CLOSEOUT_BLOCKS_NEW_DISCOVERY = FALSE
 AUTOMATION_REBUILD_TIMERS_AUTO_MERGE = FORBIDDEN
 ```
 
-## 0. 新聊天框如何接管
+## 0. 新聊天框接管
 
-先使用连接的 GitHub 读取 main 上本文件，再核验 PR #90 是否仍有未合并的更新版。未合并更新不得称已进入 main。读取 `control/PROJECT_CHARTER.md`、必要发布政策、Issue #88 最新正文、Issue #89 最新调度评论及 PR #91/#92 实际 HEAD/交付。当前以 `AUTONOMOUS_TERMINAL_V1_20260908` 为准，不再执行旧并行和根指定路线合同。
+先用连接的 GitHub 读 main 上本文件，再核验 PR #90 的未合并更新；不把候选文档称为已进入 main。读取 `control/PROJECT_CHARTER.md`、必要发布规则、Issue #89 当前正文与有效补充、Issue #88 最新交付和调度评论、PR #91/#92 实际 HEAD。用户已同意现在启用 A，不再执行旧“A 一直待命”的指令；本地启动仍需用户实际操作。
 
-Issue #87 是历史总合同；本次追加其最新政策评论时工具返回“无法确定请求的安全状态”而拦截，未发布、未重试绕过。因此不能让 #87 旧正文覆盖已经实际修改的 #88、新 #89 调度评论和本交接增量。Issue #93 已在完成本轮交付后关闭，其证明备忘仍可查，未来方法指挥已撤销。
+最新合同是 #89 `A_INDEPENDENT_RELAY_V1_20260908`。它属于 #88 自主终端政策中的按需接力，不恢复旧路线指挥。#93 已按完成交付阶段关闭，非解决猜想；其数学内容仅为可选备忘。#87 曾有一条更新评论被工具安全状态拦截且未重试，因此不能假定其旧正文包含全部最新政策。当前以成功发布的 #88/#89 和本交接增量为准。
 
-接管输出 `LIVE_MAIN / ACTIVE_CONTRACT / EXACT_HEADS / EVIDENCE_STATUS / NEXT_EXACT_ACTION`。GitHub 已有内容直接读取，不让用户重新粘贴。只为当前问题读取具体历史，不一次性给研究者灌入所有旧叙事。旧 #82/#84 可独立处理，不作为新研究启动条件。
+接管报告 `LIVE_MAIN / ACTIVE_CONTRACT / EXACT_HEADS / EVIDENCE_STATUS / LOCAL_EXECUTION_KNOWN_OR_UNKNOWN / NEXT_EXACT_ACTION`。GitHub 已有内容直接读取，不让用户重新粘贴；不能从仓库文本推断本机实时进程。旧 #82/#84 单独处理，不阻塞本任务。更早详细记录保留在 PREVIOUS_HANDOFF_COMMIT 和原数学路径，不复制长证明进本索引。
 
-## 1. 最新长期决策：固定目标，不固定数学方法
+## 1. 用户长期要求：固定目标，研究者自主选路
 
-用户明确担心本聊天框反复指定路线会把更强的本地团队带偏，也观察到 A/B 全题探索有重复。因此后续默认：B 围绕原始 Goal 自主长期主攻；A 不同时重复整题，而是按数学事件介入审查或接力。
+用户担心根聊天反复指定数学路线会锚定更强的本地团队，要求减少人工转发，允许充分长程研究。根聊天负责原始目标、证据/来源/版本、必要独立检查与交接；任何数学建议可被拒绝、修正或反驳，没有特殊证明权威。不能让执行者为证明根建议正确而工作。
 
-根聊天的职责收缩为保持原始问题、证据与来源/版本、必要独立审查和交接。提出的任何数学建议都可被研究者拒绝、修正或反驳，没有特殊证据优先级。不得要求研究者为了证明根建议正确而继续投入。若根发现具体错误，应展示精确失败行、假设冲突或反模型，而不是仅凭偏好封闭路线。
+环壳、解析尺度、R1--R4、G_EXACT/G_PURE、E1/E2 是特定机制的资料，不是穷尽分类或所有解法必经关口。既不强迫继续，也不因旧或有局部障碍而一概禁止。A/B可自主研究唯一性、反例、旧方法改进或新机制，不逐引理申请许可。
 
-特别撤销 Issue #93 的必经路线含义：环壳、固定/移动解析尺度、R1--R4、G_EXACT/G_PURE、E1/E2 都是已知特定机制的资料，不是求解原始猜想的穷尽分类或所有方法必须完成的任务。既不强迫继续，也不因为它们旧或遇到局部障碍就一概禁止。B 可自主选择唯一性、反例、旧路线修正或新机制，无需为每条引理/路线变化外部请示。
+正常由B优先持续主攻，A不默认重复并行整题。关键归约、完整候选、实质争议、已记录僵局或B可用研究容量不足时启用A；不必等B余额归零。当前正是该事件触发，A接力而B暂缓。B-first不是永久禁用A，也不是必须耗尽某个账号。
 
-不再机械安排 A/B/B 作者轮换、固定多条盲轨配额、每条引理一个 Issue 或每次局部 PASS 后交回根。可以内部精确分解，但减少人类转发。新控制会话可减轻旧聊天的路线权威；已有数学工件保留，不能把新会话当成删除历史或重新从零证明的理由。
+中文Markdown，操作说明简明，实质回答有流程图；完整合同放GitHub。用户手动启动，本聊天仅在实际回合操作，不后台监控。没有保证十日或固定轮数成功。无机械A/B/B轮换、固定路线数/引理数/最低token/最低时间。内部可以分解和反复修复，但不每个节点新建Issue/PR。
 
-## 2. 不变的终端目标
+## 2. 不变数学目标与证据规则
 
-唯一权威是 `control/PROJECT_CHARTER.md`。先固定 k>0 和 d∈S²，入射严格为同一个系数一平面波 exp(i k x·d)。D 是 R³ 中有界开集，边界 C∞，外域 R³\closure(D) 连通。散射场在整个物理外域满足 Helmholtz，且在无穷远 outgoing；总场=入射+散射场，在障碍物边界为零。
+权威：`control/PROJECT_CHARTER.md`。先固定k>0、d∈S²，同一个系数一入射exp(i k x·d)。D为R³有界开集，边界C∞，外域R³\closure(D)连通。散射场在完整外域满足Helmholtz并出射；总场=入射+散射场，在全部障碍边界为零。
 
-两个合法出口：对原完整 admissible 类别证明同一固定 k,d 的全部观察方向完整复远场相等必有 D1=D2；或构造这同一固定 k,d/系数一入射下两个不同 admissible 障碍物精确同远场。
+唯一性需覆盖原完整类别：固定k,d下全观察方向的完整复远场相等推出D1=D2。反例需这同一k,d与入射下两个不同admissible障碍物精确等数据。不能加障碍物/边界连通、凸、解析、星形、对称、嵌套、尺寸、特征重数或有限参数条件替代一般唯一性。更光滑反例可属于原类。辅助入射、平坦或小残差、有限模态相等、局部no-go或Lean核不等于终端结果。
 
-没有障碍物自身/边界连通、凸、解析、星形、对称、嵌套、尺寸、固定谱重数或有限参数额外假设。更光滑反例可以属于原类；更窄唯一性是 scoped。辅助入射、单纯平坦残差、有限模态相等、浮点逼近、一个局部 no-go 或形式核证明都不是终端结果。
+净化输入：commit `fa3578365f746775da00d0a07058751b7e7391da`，`prompts/SPRINT10D_20260905/BLIND_TERMINAL.md`，SHA256 `a3dce1f6ee5e58e2d8a39dfbe625f27e3612517e48ca055b517552fb403dcce3`。本文件数学部分保持不变；其中最初盲轨的访问/路线数程序由当前#89分阶段访问合同替代，不修改原输入来隐藏此区别。
 
-净化原始输入固定为 commit `fa3578365f746775da00d0a07058751b7e7391da`，路径 `prompts/SPRINT10D_20260905/BLIND_TERMINAL.md`，SHA256 `a3dce1f6ee5e58e2d8a39dfbe625f27e3612517e48ca055b517552fb403dcce3`。本次不修改它或 Charter。
-
-## 3. 当前执行安排
-
-B=`yuezidd-eng`，A=`ddd99-debug`。现有两机 `$rh-workflow` 均可调 Rethlas、fresh verifier、Archon Horizon、Lean。用户配置：B所有数学角色Astra/max，A为Astra/ultra。本机preset和可观测effective routing分开记录，未知写UNVERIFIED，不发明API枚举、不据此断言档位优劣、不无故重做环境。
-
-### B：启动/继续原始 Goal
-
-执行 Issue #88 当前正文，保留 PR #92 和分支 `author/sprint10d-b01-terminal-discovery`，在最新可核验 head 上续写。当前新写集为 `research/SPRINT-10D-20260905/B01/autonomous_epoch_001/`；旧first/joint工件不改字节。新上下文仍使用同一发布分支，不并发多个写者。
-
-Goal应是数学终端成果，不是“完成Issue/报告/某组引理”。使用本机支持的Goal控件与RH；已配置Goal不等于子代理自动使用相同goal，控制器须核验适用状态。官方CLI支持 `/goal <objective>`、`/goal`查看及pause/resume/edit；具体本机UI/工具能力以实际为准，不臆造API、CLI或无限单次调用能力。
-
-研究者按需读取已授权的A/B最新冻结结果与来源，保留状态标签；可检索公共一手文献和特定历史证据，不读私有活跃推理/控制器全文。当前是POST_REVEAL，不冒称完全盲。可用精确结果，但无需先把所有691个文件重审一遍才能探索；当选为承重依赖时再完整检查对应证据。
-
-### A：保存成果，按需介入
-
-本轮已交付，不默认启动下一高成本研究/形式化/重复审计。保留PR91、精确工件和RESUME。若本机尚有工作，先安全保存并按受支持方式暂停；GitHub调度评论本身没有停止任何进程，不强杀或丢数据。
-
-激活A的事件：关键归约在大额投入前需要检查、完整候选、确切争议、经过实质尝试的僵局、B可用研究容量不足。无需等B额度归零。A接力可继续也可改变方法，不必维护B或根层偏好。被审证明若A参与生成，换未贡献的新上下文并说明代理独立性限制；不是独立人类同行评审。
-
-### 预算与根权限
-
-B优先是主要生成和时间上的优先调度，不是“先把B烧到零”。留双方检查/修复容量，未知余额不估成精确token。用户两机等额3倍Pro若全用完，在同单位下最终是50:50，不能同时承诺80%归B；不强制花掉余量满足比例。尊重真实窗口/限制，不购额、兑重置、付费API fallback、擅降模型或绕过限制。
-
-根聊天只在用户回合实际操作，不监控本机后台。未经授权不改主分支/控制/隐私/权限。科研终端目标无成功日期或最少轮数保证，十日只是目标窗口，不降低验收。
-
-## 4. 最新 JOINT-001 成果快照
-
-2026-09-08 本次读取了实际PR元数据、指定交付评论、A限定陈述和B整合报告的作用域/开头。不是全包字节重放、全链独立数学审计、文献新颖性审查或新Lean运行。以下为所供应工件的精确状态摘要，不是根晋升。
-
-### A / PR91
-
-最新交付head `025b3c2e8cc54a2b924f5b7866550214164127f1`，open/draft/unmerged。相较首次43文件，本轮新增147文本；当前PR190文件。报告：Issue89 comment `5580671977`。
-
-路径 `research/SPRINT-10D-20260905/A01/joint_epoch_001/`，入口 `SCOPED_STATEMENT.md`、`SCOPED_PROOF.md`、`AUDIT_REPORT.md`、`verification.json`、`NATIVE_VERIFICATION_HISTORY.json`、`RESUME.md`。
-
-限定结果：固定种子传播逆与实际移动球面传播的乘积具有高频指数失配；在明确真实物理外迹上，固定种子迭代修正发散，包括纯平面波版本。混合入射版本有全有限宽度平坦性，纯波版本不称小/平坦残差。几何适配对角逆可解对应外迹方程，但会改内边界迹，未证明真实耦合形变或碰撞。它不排除所有修正算法、函数空间或物理场。
-
-4次实际native核验的报告：001 correct；002 correct；003因误称总场出射而wrong；004修正总场/散射场区别后完整限定链correct/0 errors/0 gaps。源拒绝保留。A先冻结选定B链的非贡献审查，再发展自身新命题；自身新命题的作者侧验证不等于最终跨设备审查。
-
-运行偏差：002曾下载/运行临时Python3.13.7，违反已有环境限制；随后据报告用原Python3.12.14重放受影响三份证书输出逐字节一致，003/004亦用原解释器。不得抹除偏差或借此推断整个数学为假。无本轮Lean证明，Horizon doctor仅环境检查。用户报告目标计数994513 tokens和约1h44min，不推算为实际剩余额度。
-
-### B / PR92
-
-最新交付head `2d302df43d5a094ed948416cc5b43ecae66d6dc1`，open/non-draft/unmerged。首次399文件保持，本轮新增102，当前PR501文件。报告：Issue88 comment `5581109809`。
-
-路径 `research/SPRINT-10D-20260905/B01/joint_epoch_001/`，入口 `RESULT.md`、`candidates/J15_integrated_v2/proof.md`、`evidence/verification-map.json`、`DEPENDENCIES.json`、`RESUME.md`。
-
-最强限定报告是实际非线性range测试：对指定sigma<beta<sigma+log(b/a)，outer graph `r_epsilon(mu)=b+epsilon/(cosh(beta)-mu)`在所选解析shape空间中可任意接近外球面，但实际系数一平面入射下的内球散射总场外迹不属于指定内解析trace空间经实际moving transfer的range。完整无限outgoing field参与；同心纯波情况仍是正对照。只反驳所测试的free product neighborhood/range断言，不排除特殊共同选择几何、其他空间或全部反例方案。
-
-4个新native请求：J14v1拒绝其错误包含非线性continuous gauges的范围；v2改为齐次连续实线性gauges后通过；J15v1及扩展v2通过。最终检查29个证明条目，覆盖重叠，不是29个独立终端定理。无新Horizon/Lean，首次C2指数多项式核KERNEL_ONLY仍保留。
-
-据交付报告新102文件字节/JSON/checksum/policy/CI通过，新增加的diff检查通过；首次冻结的空白诊断仍保留。根未独立重放全套，不能把这些报告升级为root complete audit。用户报告本轮约2h22min，不从时长推导数学正确性。
-
-### 当前总状态
+标准定理可精确引用并核验假设，不重写教材；新增承重命题须证明。数学正确、证据完备、新颖性和canonical promotion分别记录。检索失败/缺字节不是命题为假。历史R000是当时供应字节的审计，旧G-001缺口不推翻后来合并的G-001--G-004修复；不得因此从头重启证据管理。no-go只约束其明确对象/假设，未找到证明不是穷尽证明。
 
 ```text
-JOINT_001 = SUBSTANTIVE_SCOPED_CHECKPOINTS_DELIVERED
 TERMINAL_UNIQUENESS = NOT_PROVED_IN_ACCEPTED_RECORD
 TERMINAL_COUNTEREXAMPLE = NOT_CONSTRUCTED_IN_ACCEPTED_RECORD
-G_EXACT_G_PURE = UNRESOLVED_WITHIN_PREVIOUS_CONSTRUCTION_ROUTE
-E2_SEQUENCE = NOT_CONSTRUCTED
-ROOT_PROMOTION_THIS_TURN = NONE
+RECENT_A_B_RESULTS = SCOPED_CANDIDATES_WITH_REPORTED_NATIVE_CHECKS
+ROOT_PROMOTION_THIS_DISPATCH = NONE
 A_PR91_B_PR92 = UNMERGED
 ```
 
-本轮价值是精确否定若干修正/值域推理。不是“没有新价值”，也不是“只有沿该路线修好才能解决原猜想”。下一任务不再将这些first arrows强加为唯一研究目标。
+## 3. B 的最新僵局状态与解释边界
 
-## 5. 早期结果与历史如何使用
+本次实时读PR92确认HEAD=`7a0e1423a4ee468bb715884724e70793f1a06f0c`，open/non-draft/unmerged，592文件。作者报告Goal经过三次无进展复核后BLOCKED，研究和Horizon进程已结束。根聊天未读取其C盘实时RESUME，也未完整重放这些592文件；不能把报告当本机实时探针或最终数学认证。
 
-首次A/B分别固定在页首两个first heads；保留最初隔离样本，不揭盲后回写。A已知谱重数、相位周期和抽象热核/幺正反模型；B也有类似结构，另有按boundary components有界的有限fiber、有限实源/多极排除，以及辅助degree0/3种子、一阶相容性修复、全阶形式jets、实际mixed-incidence平坦族。
+B自主阶段的N16否定特定标量动量单调性，N17给嵌套接触刚性，N18限制可见相交集合，N19给非Dirichlet辅助场与单复源排除。均有报告的实际scoped verifier接受，仍留下分离/许可交叉/隐藏等构型；不是原始唯一性或合格反例。N18选定八个Lean声明有作者报告的编译/axiom/reviewer证据，范围为KERNEL_ONLY，完整PDE/几何与原猜想未形式化。声明和源依赖仍须按使用范围检查。
 
-C10形式/平坦不等于非零参数精确相等；辅助入射不是指定平面波。B已形式化的C2指数多项式非零核不包括全部algebraic-germ、散射或非线性存在定理。原25个scoped请求和30个可观测数学session不是终端认证。
+当前依据入口，均在上述B HEAD：
 
-R1--R4与pure-incidence笔记留在已关闭Issue93及对应原文件，必要时查看；不再复制为当前操作指令。G_EXACT/G_PURE只描述那条混合入射构造链。对另一条有效唯一性证明或直接纯波构造，不能强求通过它们。
+```text
+research/SPRINT-10D-20260905/B01/autonomous_epoch_001/RESULT.md
+research/SPRINT-10D-20260905/B01/autonomous_epoch_001/checkpoint_002/RESULT.md
+research/SPRINT-10D-20260905/B01/autonomous_epoch_001/checkpoint_002/RESUME.md
+research/SPRINT-10D-20260905/B01/autonomous_epoch_001/checkpoint_002/audits/PHYSICAL_GAP_REVIEW.md
+research/SPRINT-10D-20260905/B01/autonomous_epoch_001/checkpoint_002/audits/CURRENT_PHYSICAL_BRIDGE_SOURCES.md
+```
 
-历史G-001--G-004桥接和MATH-004物理迹来源修正有后续合并审计记录。R000附件是在当时供应字节下的审计；旧G-001缺口不覆盖后续修复。missing evidence不等于false claim，路线分支选择不等于一般蕴含。旧#82/#84保持其数学合同，单独收尾，不重启为当前任务的前置。
+冻结RESUME里的ACTIVE是较早观察；Issue88/PR92的后续BLOCKED不是伪造矛盾。先前报告的账户44%使用/56%剩余及后续46%/54%是共享窗口历史观察，不是本轮实时余额或精确费用。
 
-## 6. 长程研究与停止判据
+上一根评估将停滞区分为真实局部数学缺口、外层阻塞复核、可能的旧结论锚定；没有证据诊断“信心不足”。官方Goal三回合阻塞规则与回报相符，但不等于本机版本逐字验证，也不等于三次新长程数学研究。不要修改原生安全/停止规则或重复点恢复冒充新探索。
 
-区分：局部命题正确性、原目标覆盖、native进程退出、整项Goal状态。scoped PASS、报告/PR完成、进程exit0、某组引理结束均不自动说明原目标已完成。旧四/六轮限制不恢复，也不设最低时长/最低token。
+本次根操作只是核验当前元数据、更新#89任务及交接；既不声称B所有数学已过独立审查，也不声称知道最后三回合全部本机执行过程。
 
-目标未闭、有具体可执行动作、无真实停止边界时，用现有支持续接推进；不因第一方法失败就交回用户。严重停滞可自主改方法，也可保存合理僵局证据请求A。不要无限重试相同失败、捏造成功或硬撑到耗尽额度。完整候选需非作者审查、用户叫停、真实运行/额度边界、证据充分的研究僵局均是合法交接事件。
+## 4. 当前动作：A 独立判断后实质接力
 
-现有RESUME保存精确问题、已证/未证义务、失败测试、工件路径及可修订的下一动作。技术resume不等于自动激活Goal；本机能力需核验，不发明命令。若只能人工恢复，一次给出精确动作，不重做数学或创建新daemon。
+已成功发布#89替换合同 `A_INDEPENDENT_RELAY_V1_20260908` 及comment `5584692901`。#88 comment `5584696227`登记B保留当前状态、A按需接力。未新建研究Issue/作者PR，也没有由根启动/停止本机进程。
 
-## 7. 证据、形式化和发布
+A在新的控制/研究上下文使用现有Astra/ultra RH；不复用旧对话作为路线指令。保留已获得数学，不清零。先给研究lead原始题目和需要的精确限定陈述，让其独立形成初步判断；随后比较B僵局叙事与相关完整证明。初步判断可为论证尝试或可检验问题，不要求预先有新定理；不设置额外人工冻结门。若理解陈述需要完整证明，可提前取用并记录，而不是被访问格式阻断。
 
-真正使用的标准定理给一手来源、精确假设和实例化，不重写教材；新承重步骤必须证明。正确性、证据充分、新颖性和canonical promotion分别记录。检索失败不当反例；证明缩小到scoped可以合法保留但不能标原始Goal完成。
+这是fresh-context post-reveal，不冒称A从未接触任何历史。没有必要先审查全部592文件。实际使用某个承重结果时，才完整读相应证明、假设、拒绝/修复和证书。B的BLOCKED和根建议不是结论权威。A既不必认同B，也不必为制造新颖性找出不存在的错误。
 
-fresh verifier检查完整陈述/证明，保存真实拒绝、修复、JSON；模型多数不当证明。Horizon由研究者按关键性选择，冻结有实质价值命题后启动，不形式化无关易题凑流程。记录REQUIRED/KERNEL_ONLY/DEFERRED、Lean定义/量词/全部参数/typeclass、axioms和build，防止把未证桥作为theorem参数。数值承重须源码、raw、完整误差/尾界及存在/排除证书。
+探索准入：明确且可实际执行的数学问题。证明验收：严格证据。这两者分开；不能要求先有被验证的新想法才启动产生新想法的研究。允许标记暂设假设并测试，不能把它们放进终端证明当已知。不得只查“有没有新输入/进程”、重述B缺口或写路线清单后自动结束；有实质下一步就继续原任务。
 
-一条分支一个写者，普通整合任务一个Issue+原作者PR。冻结头不force-push/rebase删除；新增自己目录，不改对方、main/control、历史文件、scripts/tests/workflows或输入。集成审查绑定base/author SHA与测试树，改动使相关批准失效；优先保留作者HEAD的merge commit。squash时比已验证integration tree与最终tree，不误比含不同main变化的author tree。
+A可自主研究完整唯一性、精确构造或任何有效方法，不给新PDE/拓扑/环壳路线配额。原问题始终是Goal，局部审查完成不标原Goal完成。真正完整候选、能显著改变B后续投入的已验证数学输入、真实工具/容量边界、用户停止或实质探索后的新僵局可以集中交接；无强制无限运行。
 
-CI确定性，不调模型。manifest不哈希自身或CHECKSUMS，CHECKSUMS覆盖其他文件。不要重复输出每个小引理的完整工件集或PDF。GitHub存净化证明/来源/真verifier/源码/配置hash/重放说明；credentials、原始私有生成记录、live `.archon-horizon/`/memory/session/locks和可重建缓存留本机。不要同步本机控制面，不擅自下载替换runtime或升级证明环境。
+A发布：继续 `author/sprint10d-a01-independent-control` / PR91，从实际最新兼容HEAD继续，不能按旧SHA回退。新增仅放 `research/SPRINT-10D-20260905/A01/independent_relay_001/`。同一PR保存初步判断、研究证明、scope比对、实际verifier、RESUME及必要manifest/checksum/证书。既有190文件和旧失败记录不重写。不得改B、control、scripts/tests/workflows或原输入。
 
-PR90文档仍保持未合并以尊重旧#84 main-delta约束；本次不改任何数学PR HEAD或主分支。仓库最后可见性private仅历史快照，发布前重查；私有不等于secret vault。重大结果依Charter接受专家审查，A/B同一用户的代理检查不冒称独立人类审稿。
+A产出实质可检验输入后，再决定交B主攻或由A继续；没有保证这轮必然解除僵局。B当前不需再发提示词、不自动恢复，A无跨设备进程权限。B-first作为通常预算路由保留。
 
-## 8. 历史入口与维护
+## 5. 单条启动、Goal与本机执行
+
+用户曾指出先发/goal、再发RH要求会让第一步提前开始长思考。以后给一条完整启动消息，同时包含原始目标、先读取本机 `$rh-workflow` 和GitHub合同的顺序、模型/写集/停止边界。不要又要求发两条启动消息或开两个研究任务。目标不是“完成Issue/报告”。实际Goal状态以本机可观测结果为准；自然语言声称激活不够。
+
+保持用户现有配置：A数学角色Astra/ultra，B Astra/max；local preset不等于已证官方API枚举，不发明参数、不擅自等同。missing effective receipt记UNVERIFIED，不因此无故停止或重装。环境只记录一次；禁止下载替代runtime、升级/benchmark整个环境、模型降档、购额/兑重置、额外付费API或绕限。
+
+一个A实质lead加独立verifier与有界现成子任务即可，不无穷递归团队。保存原始问题、已证/未证、精确失败和下一动作；支持续接就从工件续接，技术run结束不是数学完成。也不重复相同空转、编造成功或设最低token/小时。遵守实际Goal生命周期与用户停止，不能用prompt绕过其安全边界。
+
+A/B均留最终检查/修复容量。用户各3倍Pro若等额全用，最终同单位比例为50:50；前期B优先不等于最终80%。未知预算记UNKNOWN，时间/CLI tokens不当精确计费。根聊天不承诺后台监管或未来主动结果。
+
+## 6. 已保留的早期成果与来源
+
+A首次43文件：`7f5cc78...`，谱重数、相位绕数、全模态incoming、热核/幺正点质量核反模型。第一verifier因H0¹+连续不推出所有边界点零而拒绝，第二版明确逐点条件并由物理腔另证，scoped通过；不改变原始物理类。
+
+B首次399文件：`c7699df...`，辅助degree0/3种子、C6一阶失败、C7修复、C8横截、C9形式全阶、C10参数光滑/空间解析flat族，C11位移下界、C12移动奇性、C13传播阻碍；另外有有限fiber、有限多极排除、辅助环面。C2指数多项式核曾选择性Lean化，不是整个散射证明。25次scoped接受、30个模型context不等于独立新定理数或终端认证。
+
+JOINT-001已交付：A HEAD=`025b3c2...`，新增147文件；B HEAD=`2d302df...`，新增102文件。A固定种子修正的物理残差发散与几何适配对角正控；B指定解析空间中的实际moving-range反模型。均限定于相应算法、图像与空间，不排除一切构造。A第三核验纠正总场/出射散射场混同，第二核验临时Python偏差后来用原环境重放，保留原记录；B J14非法扩大到非线性gauges被拒后修复，J15扩大链报告29条通过，仍scoped。两边本joint阶段无新全套Lean结论。
+
+这些文献/数学新颖性未由本交接认证。G_EXACT/G_PURE和E1/E2未闭只是旧混合入射路线状态，不决定A当前必须研究什么。所有详细版本可从原提交和V6 handoff取回，不能用摘要替代承重证明。
+
+## 7. 验证、出版和安全边界
+
+fresh verifier检查实际完整陈述/证明，重大修复后重验，不只验末段；原拒绝和修复保存。作者侧模型检查不等于跨设备最终认证，模型多数不证明。A参与过的贡献不能由自己作非作者审稿；隔离新上下文仍须说明代理独立性的限制，不冒称独立人类同行评审。
+
+Horizon按承重价值选择，不为走流程形式化易题。冻结重要命题/证明后可在同任务中使用，非每引理人工交接；不运行无边界 `horizon run '*'`。标REQUIRED/KERNEL_ONLY/DEFERRED；查Lean定义、量词、所有参数/typeclass、公理和build，防止未证桥作为假设造成伪闭合。计算存在/排除要源码/raw/全误差与尾界；小残差只算诊断。
+
+一分支一写者；原PR追加，不force-push/rebase抹历史，不改对方或主分支。最终集成审查绑定base、author SHA和被测试的集成树，变更使对应批准失效；默认保留作者HEAD的merge commit，squash要比较已验集成树和最终树。CI仅确定性，不调用模型；普通checkpoint不自动晋升。
+
+manifest不自哈希或哈希CHECKSUMS，CHECKSUMS覆盖其他工件而不自身。GitHub存净化数学/来源/真verifier/Lean/证书/环境hash；凭据、.env、原始私有生成记录、活跃 `.archon-horizon/`/memory/session/locks以及可重建缓存留本机。两机不网盘或Git同步活跃控制面。PDF是可选阅读工件，不每次修复生成。
+
+PR90继续未合并，尊重旧#84 main-delta约束；新任务读已提交输入不等该PR合并。不改#82数学HEAD或canonical控制。private为历史可见性快照，发布前实时核验，不擅自改public或账户/权限；private不是secret vault。终端成果依Charter外部专家审查要求处理。
+
+## 8. 历史入口及更新纪律
 
 ```text
 control/PROJECT_CHARTER.md
@@ -175,27 +160,27 @@ research/MATH-004-OPEN18_2-CO1-FIRST-EXIT/**
 evidence/R000/library_materialized/R000_EVIDENCE_IMPORT_PACKET/**
 ```
 
-索引与后续证据冲突时说明冲突，不静默改状态；旧缺失raw不由hash反造。关键用户政策、任务状态或合并变化在实际聊天执行中更新交接；没有后台自动更新。先读最新blob再写原PR90，未合并就明说，旧详细数学版本由Git保存。
+索引/历史状态与后来证据冲突时标明，不静默清零或升级。旧raw不可由hash反造。每次根级授权、模型、路线权限、交付或合并变更，在实际回合更新文档或可见Issue增量，不承诺自动后台更新。先读当前blob SHA再写，旧细节留Git。main与PR候选版本分开。
 
 接管简句：
 
 ```text
-读取 ddd99-debug/single-far-field-root 的 collaboration/CHATBOX_HANDOFF.md，
-核验PR90最新未合并版本。执行Issue88当前 AUTONOMOUS_TERMINAL_V1_20260908
-政策：B原始Goal自主主攻，A按需审查/接力。读取91/92真实最新提交和报告，
-旧93已归档为非强制数学备忘。不强求环壳、R1--R4或E1/E2；不把原问题清零。
-恢复证据/目标/交接角色，给出NEXT_EXACT_ACTION。
+读取 ddd99-debug/single-far-field-root 的 CHATBOX_HANDOFF.md 和PR90最新版本，
+核验89的 A_INDEPENDENT_RELAY_V1_20260908 与88最新状态、91/92的真实HEAD。
+当前B已有blocked交付；用户已批准A按需独立判断与接力，待本机实际启动。
+保持原始数学目标，不强制旧路线，不清零历史，不重建工具。
+恢复证据/目标/交接角色并报告NEXT_EXACT_ACTION。
 ```
 
 ```mermaid
 flowchart TD
-    T["固定原始目标与验收"] --> B["B：Goal + RH；自主选择与切换方法"]
-    B --> K{"关键审查、完整候选、僵局或容量边界？"}
-    K -->|否则且有实质进展| B
-    K -->|需要另一方| A["A：新的非作者检查或接力"]
-    A --> V["完整证据检验；必要形式化/计算重放"]
-    V --> D["候选通过、修复或明确未决"]
-    D --> B
-    H["历史与根建议：可选、需检验"] -.按需读取.-> B
-    C["根聊天：目标、证据、GitHub交接"] -.不指定必经路线.-> B
+    B["B：固定checkpoint；保持blocked"] --> A["用户启动A / Issue89 / ultra"]
+    A --> J["新上下文：原问题与精确陈述<br/>先形成独立判断"]
+    J --> R["按需对照B完整证明与僵局报告<br/>自主选择并实际研究"]
+    R --> V["fresh verifier；必要关键核形式化"]
+    V --> O["同一PR91集中交付"]
+    O --> D{"有何实质结果？"}
+    D -->|新可检验输入| C["用户/根决定B续攻或A继续"]
+    D -->|完整候选| E["完整非作者与终端验收"]
+    D -->|新僵局或真实运行边界| F["精确保存；不声称全局无解"]
 ```
