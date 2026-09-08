@@ -1,3 +1,11 @@
+# 当前独立接力入口：continuation_002
+
+本续轮新增七份完整限定 fresh 检查，均 correct / 0 critical errors / 0 gaps；原始完整目标仍 UNRESOLVED。当前结果、继续状态与运行总账见 [continuation_002/RESULT.md](continuation_002/RESULT.md)、[RESUME.md](continuation_002/RESUME.md)、[验证索引](continuation_002/VERIFICATION_INDEX.md)、[RUN_MANIFEST.json](continuation_002/RUN_MANIFEST.json)。
+
+以下是提交 fc83f5ba0c3761456ffbdbb879a0d53011a98fe0 的历史正文，保留其当时范围；父级旧 RUN_MANIFEST、STATE_DELTA 与图表同属该历史快照，不覆盖本续轮的新状态。冻结证明和输入不变。
+
+---
+
 # A independent relay 001 — integrated resume
 
 CONTRACT_REVISION = A_INDEPENDENT_RELAY_V1_20260908

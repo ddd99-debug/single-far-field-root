@@ -17,25 +17,18 @@ TERMINAL_VERDICT = CHECKPOINT
 ORIGINAL_GOAL = UNRESOLVED
 MERGED = FALSE
 
-本 PR 保留此前 A 原始成果与 JOINT-001 成果，并在 Issue #89 当前独立接力合同下增加 independent_relay_001。原始同一固定 k,d、系数一平面波、三维有界 C∞ 障碍且个体外域连通的完整问题仍未解决。本次不以限定定理替代完整唯一性，也未构造精确同远场障碍对。
+本 PR 保留此前 A、JOINT-001 与 independent_relay_001 成果，继续 Issue #89 的 A 独立接力。原始同一固定 k,d、系数一平面波、三维有界 C∞ 障碍且各自外域连通的完整唯一性／精确物理反例仍未解决。
 
-本轮实际数学结果：
+本续轮增加了三项主要限定结果：有限维真实零延拓空间推出至多 3^(n−1) 个障碍；任意三个不同物理零延拓线性独立；任意不同同数据障碍对所产生的有界 Dirichlet 差域必须支持非零整数相位环流。三者都没有加入两两公共外域连通条件，但有限维性、排除两个孤立候选、排除物理差域环流仍待证明。
 
-- M1：任意单一实中心的有限出射多极，叠加指定平面波，不能出现非空 C1 二维零曲面片；物理远场关于每个实中心均需无限球谐次数。精确声软球展开同时证明该有限项排除不能直接传递到紧集 C∞ 极限。
-- M2：任一参考场给全部同数据障碍统一定位；在显式“两两共同外域连通”条件下，得到基于 Dirichlet 谱计数的有限歧义界 2^floor(N/2)，并覆盖整个法向图 collar，无图的导数界。界可大于一，不能推出全局唯一性。薄法向图附近局部唯一性已有 Stefanov–Uhlmann（2004），不宣称本轮发现。
-- M3：撤去共同外域连通条件后，证明 q_R(v_i,v_j)=-B_ij+B_i0+B_0j 的隐藏边界修正，以及“有限物理场包络 ⇒ 边界包含于基底边界之并”。物理负半定性及有限维前提仍未证明。代数正定矩阵、局部双模盒子均是辅助攻击，不是物理反例。
-- 单方向出射偶极子严格检验了两篇公共一手证明的 Rellich 桥接。球面高频浮点近零在精确二进制点、Arb 和无限尾界下被排除；重放逐字节一致，只排除一个点。
+实际反例攻击包括：出射圆盘势的整平面波增量、两面Dirichlet屏的符号延拓、满足标量光学恒等式却违反完整零边界的光滑隐藏分支构造。随后严格排除了这个半球源族全部实缩放、所有满足该标量恒等式的复缩放及明确范围的同号同轴叠加的声软实现。混合符号精确轴线零点的局部曲率障碍由两套不同表达式的Arb计算复核；533134点真实球总场扫描没有留下可信涡环候选，不能推断无涡环。这些辅助模型不是原题物理反例。
 
-本轮四次独立 native verifier 完整提交均返回 correct / 0 critical errors / 0 gaps。精确 statement、proof、request、native prompt、实际原始输出及运行绑定保存在 verification/；M2 v1 是提交前修订稿，并非虚构的拒绝记录。进一步的有限胞腔/无共享开片计数、球面小半径导数界不在四份裁决的覆盖内。作者侧核验不等于跨设备最终非作者认证或 Lean 内核证明。
+本续轮七次完整限定 native fresh 提交均 correct / 0 critical errors / 0 gaps，另保留前轮四次完整提交。精确statement、完整proof、request、native prompt、原始报告与实际运行绑定均归档。M7/M8按完整候选目录名区分两个并行作者的编号；不把辅助推论、几何例子或计算自动归入邻近裁决。M6已成功保存HTTP响应后的本地GBK打印故障保留真实收据与对象一致性复核，未重跑或伪造拒绝。
 
-新的数学 lead 先读精确原题、保存初判，再收到选定 A/B 完整证明和失败记录；控制端已见 Issue 历史摘要，故明确称 fresh-post-reveal reassessment。初判与旧 A 相位/重数结果重合，不计新颖性。22 份指定来源逐字节校验。公共一手文献的有限搜索不构成新颖性认证。
+新数学lead先读原题、保存初判，再读选定A/B完整材料的顺序及真实时间戳仍保留。有限一手检索不构成新颖性证书；Stefanov–Uhlmann（2004）的局部唯一性和差域构造不宣称本轮原创。原始Goal仍active，CHECKPOINT来自实质研究后的新开放步骤，不等于原始任务完成。
 
-当前所选推广的第一未闭合箭头是：任意原始物理同数据有限族的隐藏边界压缩矩阵是否负半定。已推导其确切形式，测试局部与代数条件不足，并继续攻击了有限包络到计数的步骤；物理符号、计数、孤立候选排除仍有缺口。这不是 B 的旧僵局结论，也不是必须遵循的下一条路线。原始 Goal 保持 active/UNRESOLVED。本轮集中交付是实际研究后的新 checkpoint，不是 quota 耗尽、报告完成或子进程退出所带来的终端成功。
+已有native Rethlas与同一lead会话实际continuation；可见模型GPT-6 Astra/ultra，内部后端映射UNVERIFIED。无安装升级、额度购买/重置或额外付费API。Horizon仅保留既有doctor/版本健康记录，本轮未编译Lean定理或做公理审计。账户额度37% used只是共享窗口观察，不是本任务账单。旧运行偏差和旧wrong裁决保留，不被本轮correct覆盖。
 
-本轮使用已有 Rethlas 原生运行器，native lead 同会话 continuation，fresh verifier 单独会话；可见模型/推理配置为 gpt-6-astra / ultra，实际后端映射 UNVERIFIED。Horizon doctor 成功，未运行本轮 Lean 定理 build/axiom audit。无安装升级、重置、购买或额外收费 API。共享额度观察从 6% 到 20% used 是账户窗口快照，不是本任务账单。旧 JOINT-001 的运行偏差、原 wrong 裁决及重放修复记录仍原样保留，不被本轮四份 correct 覆盖或抹除。
+新增内容仅在 research/SPRINT-10D-20260905/A01/independent_relay_001/，主研究包 continuation_002/。父级滚动入口和PR说明更新，原先控制正文逐字节备份；冻结数学材料保持不变。B保持暂停，未改B分支或Goal，未修改main/control、不自审批准、不合并。私有完整日志、内存、运行控制和下载PDF不上传。
 
-新文件仅位于 research/SPRINT-10D-20260905/A01/independent_relay_001/。入口 RESULT.md、RESUME.md、VERIFICATION_INDEX.md、RUN_MANIFEST.json、REPRODUCE.md、CHECKSUMS.sha256。实际 Git/JSON/哈希/输入/策略检查记录在该目录和集中 Issue #89 评论。私有完整日志、运行控制、缓存和下载的 PDF 不上传。B 未启动、Goal/分支未改动，main/control、旧冻结材料均保留。
-
-既有成果仍在 research/SPRINT-10D-20260905/A01/ 与 joint_epoch_001/：物理相位/谱限制，以及几何变化时冻结球面传播逆的高阶指数失配、相应完整修正记录。其限定范围和未闭合物理条件以原始材料为准，不因本轮追加而提升。
-
-关联 #89；历史 JOINT-001 关联 #93。PR 保持 draft/open，不自审批准、不合并、不关闭原始问题。
+入口 continuation_002/RESULT.md、RESUME.md、VERIFICATION_INDEX.md、RUN_MANIFEST.json、REPRODUCE.md、CHECKSUMS.sha256。实际哈希、请求绑定、旧文件保留、暂存区逐字节及作者分支策略检查一并记录。关联 #89；历史JOINT-001关联 #93。PR保持draft/open，原始问题不关闭。
