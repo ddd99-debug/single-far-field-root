@@ -1,0 +1,25 @@
+--- initial
++++ frozen
+@@ -6,10 +6,15 @@
+ from pathlib import Path
+ from math import prod
+ import json
++import argparse
+ from flint import arb, acb, acb_mat, fmpq, ctx
+ 
+ ctx.prec = 768
+ out = Path(__file__).resolve().parent
++parser = argparse.ArgumentParser(description=__doc__)
++parser.add_argument("--output", type=Path, default=out/"complex_dipole_certificate.json",
++                    help="Fresh JSON destination; use a new path when replaying a frozen packet.")
++args = parser.parse_args()
+ 
+ def g(q):
+     x = arb(q)
+@@ -122,5 +127,5 @@
+     "scope":"Finite inverse and root enclosures, to be combined with the complete all-tail argument.",
+     "nonlinear_equal_data_family":"NOT_ESTABLISHED",
+ }
+-(out/"complex_dipole_certificate.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
++args.output.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+ print(json.dumps({k:v for k,v in result.items() if k not in ("blocks","root_a","root_b")},indent=2))

@@ -1,0 +1,17 @@
+Initial build_audit_packet.py execution, installed Python, exit code 1:
+Traceback (most recent call last):
+  File "build_audit_packet.py", line 18, in <module>
+    records[channel] = [json.loads(line)["record"] for line in data.decode("utf-8").splitlines() if line.strip()]
+KeyError: 'record'
+
+Cause: write_verification_output also appends a direct report payload to the
+verification_reports channel, whereas memory_append uses a record wrapper.
+The packaging reader was corrected to accept both native formats. The initial
+script is preserved as build_audit_packet_initial.py. No mathematical input,
+certificate, finding, or verification.json was changed by this correction.
+
+Correction after inspecting the actual channel formats: the unwrapped records
+are automatic event_type=memory_append entries in events.jsonl. The initial
+attribution to verification_reports above was incorrect; its entries do have
+record wrappers. The reader's get('record', entry) fix correctly handles the
+actual two event formats. The original diagnostic is preserved for audit.
