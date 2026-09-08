@@ -1,0 +1,130 @@
+\section{Leading terms over a flat positive gap}
+
+The source is the complete staged N18 proof \cite{n18-staged}, \texttt{references/rethlas/n18-flat-gap-20260908/blueprint\_verified.md}, especially \texttt{lem:factor-at-a-positive-gap-disk}. Its statement is a necessary condition for equal-data obstacle pairs; it does not resolve fixed-incidence uniqueness or construct a physical counterexample. The local argument below translates the tangent endpoint to zero. Continuity and homogeneity suffice for the analytic producer, so it is stated more generally than for polynomials. Let $E$ be a real inner-product space and give $E\times\mathbb R$ its product norm. In finite dimension this norm and the Euclidean norm define the same little-o estimates.
+
+\begin{lemma}[Entry into a tangent ball]
+\label{lem:n18-tangent-ball-entry}
+\dcref{N18, lem:factor-at-a-positive-gap-disk}
+\lean{RHNative.N18FlatGap.eventually_smul_mem_tangent_ball}
+\leanok
+Let $r>0$, $x,\xi\in E$, $\|x\|=r$, and $\langle x,\xi\rangle>0$. Then $s\xi\in B_r(x)$ for all sufficiently small $s>0$.
+\end{lemma}
+\begin{proof}
+The inner-product inequality implies $\xi\ne0$. Put $c=\langle x,\xi\rangle>0$ and $b=\|\xi\|^2>0$. For all sufficiently small $s>0$ we have $sb<2c$, and then
+\[
+\|s\xi-x\|^2=r^2+s^2b-2sc=r^2+s(sb-2c)<r^2.
+\]
+Both norms and $r$ are nonnegative, so $\|s\xi-x\|<r$.
+\end{proof}
+
+\begin{lemma}[Rescaling an arbitrarily flat gap]
+\label{lem:n18-flat-gap-rescaling}
+\dcref{N18, lem:factor-at-a-positive-gap-disk}
+\lean{RHNative.N18FlatGap.tendsto_gap_div,RHNative.N18FlatGap.tendsto_rescaled_graph,RHNative.N18FlatGap.tendsto_graph}
+\leanok
+Let $w:E\to\mathbb R$ satisfy $w(y)=o(\|y\|)$ at zero, including $w(0)=0$. For $\xi\ne0$, as $s\downarrow0$,
+\[
+\frac{w(s\xi)}s\longrightarrow0,\qquad
+b(s):=(\xi,w(s\xi)/s)\longrightarrow(\xi,0),\qquad
+v(s):=(s\xi,w(s\xi))\longrightarrow0.
+\]
+For $s>0$, $v(s)=s b(s)$ and $v(s)\ne0$.
+\end{lemma}
+\begin{proof}
+The little-o assumption gives $w(s\xi)/\|s\xi\|\to0$. Since $\|s\xi\|=s\|\xi\|$ for $s>0$, multiplication by the constant $\|\xi\|$ gives the first limit. The product limit gives the second. The identity $v(s)=s b(s)$ then gives the third. The first coordinate of $v(s)$ is nonzero. This uses no positive lower bound for $w$ and no finite order of $w$.
+\end{proof}
+
+\begin{lemma}[Normalized Taylor remainder]
+\label{lem:n18-normalized-remainder}
+\uses{lem:n18-flat-gap-rescaling}
+\dcref{N18, lem:factor-at-a-positive-gap-disk}
+\lean{RHNative.N18FlatGap.tendsto_normalized_remainder}
+\leanok
+Let $n\ge0$, $a,A:E\times\mathbb R\to\mathbb R$, and
+\[
+a(v)-A(v)=o(\|v\|^n)
+\]
+as nonzero $v\to0$ in $H=\{(y,t):t\ge0\}$. Let $w(y)=o(\|y\|)$ at zero, $\xi\ne0$, and suppose $w(s\xi)\ge0$ eventually as $s\downarrow0$. Then
+\[
+\frac{a(v(s))-A(v(s))}{s^n}\longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+By the preceding lemma, $v(s)\to0$, $v(s)\ne0$, and eventually $v(s)\in H$. Thus the quotient
+$R(s)=(a(v(s))-A(v(s)))/\|v(s)\|^n$ tends to zero. Because $\|v(s)\|=s\|b(s)\|$ for $s>0$,
+\[
+\frac{a(v(s))-A(v(s))}{s^n}=R(s)\|b(s)\|^n.
+\]
+The second factor tends to $\|(\xi,0)\|^n$, a finite number. Their product tends to zero. All denominators are nonzero, including when $n=0$, for which their powers are one.
+\end{proof}
+
+\begin{theorem}[Leading trace vanishes in inward directions]
+\label{thm:n18-positive-gap-trace}
+\uses{lem:n18-tangent-ball-entry,lem:n18-flat-gap-rescaling,lem:n18-normalized-remainder}
+\dcref{N18, lem:factor-at-a-positive-gap-disk}
+\lean{RHNative.N18FlatGap.trace_eq_zero_of_positive_tangent_disk}
+\leanok
+Let $n\ge0$, $a,A:E\times\mathbb R\to\mathbb R$, and $w:E\to\mathbb R$. Suppose $A$ is continuous and $A(sv)=s^n A(v)$ for every real $s$ and $v$. Suppose $a(v)-A(v)=o(\|v\|^n)$ on the punctured closed upper half-space at zero, and $w(y)=o(\|y\|)$ at zero, including $w(0)=0$. Let $r>0$ and $\|x\|=r$. In a neighborhood of zero assume that $y\in B_r(x)$ implies $w(y)>0$ and $a(y,w(y))=0$. Then $A(\xi,0)=0$ whenever $\langle x,\xi\rangle>0$.
+\end{theorem}
+\begin{proof}
+Fix such a $\xi$; it is nonzero. The entry lemma and $s\xi\to0$ imply eventually $w(s\xi)>0$ and $a(v(s))=0$. The remainder lemma applies. Homogeneity and $v(s)=s b(s)$ imply
+\[
+\frac{A(v(s))}{s^n}=A(b(s))\longrightarrow A(\xi,0).
+\]
+Adding the normalized remainder proves $a(v(s))/s^n\to A(\xi,0)$. The same quotient is eventually zero. Uniqueness of the right-sided limit gives $A(\xi,0)=0$.
+\end{proof}
+
+\begin{lemma}[The whole trace vanishes]
+\label{lem:n18-whole-trace}
+\uses{thm:n18-positive-gap-trace}
+\lean{RHNative.N18FlatGap.trace_eq_zero}
+\leanok
+Under the preceding theorem's hypotheses, $A(y,0)=0$ for every $y\in E$.
+\end{lemma}
+\begin{proof}
+If $\langle x,y\rangle\ge0$, then for every $t>0$ we have
+$\langle x,y+tx\rangle=\langle x,y\rangle+t\|x\|^2>0$. The theorem gives $A(y+tx,0)=0$, and continuity as $t\downarrow0$ gives $A(y,0)=0$. If $\langle x,y\rangle<0$, apply this result to $-y$ and use $A(-y,0)=(-1)^n A(y,0)$, whose coefficient is nonzero.
+\end{proof}
+
+\begin{corollary}[Continuous multilinear polynomial formulation]
+\label{cor:n18-multilinear-trace}
+\uses{lem:n18-whole-trace}
+\lean{RHNative.N18FlatGap.multilinear_trace_eq_zero}
+\leanok
+Let $P:(E\times\mathbb R)^n\to\mathbb R$ be a continuous $n$-linear map and put $A(v)=P(v,\ldots,v)$. If the little-o, tangent-ball and gap hypotheses of the trace theorem hold for this $A$, then $P((\xi,0),\ldots,(\xi,0))=0$ for every $\xi\in E$.
+\end{corollary}
+\begin{proof}
+The diagonal map is continuous, so continuity of $P$ gives continuity of $A$. Multilinearity gives $A(sv)=s^n A(v)$, with the empty product equal to one for $n=0$. Thus the whole-trace lemma applies. This is the continuous multilinear diagonal representation of a homogeneous polynomial.
+\end{proof}
+
+\begin{lemma}[Harmonic square-factor obstruction]
+\label{lem:n18-harmonic-square-factor}
+\notready
+A real harmonic polynomial on Euclidean space divisible by the square of a nonzero real linear form is zero.
+\end{lemma}
+\begin{proof}
+An orthogonal change of coordinates and a nonzero constant multiple turn the linear form into the last coordinate $z$. Harmonicity is preserved by this orthogonal change. Write $P(y,z)=\sum_{j=0}^N z^j P_j(y)$, setting $P_j=0$ for $j>N$. Divisibility by $z^2$ gives $P_0=P_1=0$. Comparing coefficients in $\Delta P=0$ gives $(j+2)(j+1)P_{j+2}=-\Delta_yP_j$ for every $j\ge0$. Induction on even and odd indices makes every coefficient zero, since $(j+2)(j+1)\ne0$ in $\mathbb R$.
+\end{proof}
+
+\begin{corollary}[Algebraic end of the positive-gap argument]
+\label{cor:n18-polynomial-contradiction}
+\uses{lem:n18-whole-trace,lem:n18-harmonic-square-factor}
+\dcref{N18, lem:factor-at-a-positive-gap-disk}
+\notready
+In addition to the trace theorem's hypotheses in a finite-dimensional base, suppose $A$ is a polynomial and $P$ is a nonzero harmonic polynomial with
+$P(J(Y,T))=T A(Y,T)$ for an invertible linear map $J$. These hypotheses are inconsistent.
+\end{corollary}
+\begin{proof}
+The whole-trace lemma gives $A(Y,0)=0$. Expanding in $T$ shows its constant coefficient polynomial is zero, hence $A(Y,T)=T B(Y,T)$ for a polynomial $B$. Thus $P(J(Y,T))=T^2B(Y,T)$. Composing with $J^{-1}$ gives $P=\ell^2(B\circ J^{-1})$, with the nonzero linear form $\ell=\operatorname{pr}_T\circ J^{-1}$. The harmonic square-factor obstruction contradicts $P\ne0$. No invariance of harmonicity under the generally nonorthogonal map $J$ is asserted.
+\end{proof}
+
+\begin{remark}[Analytic and geometric source interfaces]
+\label{rem:n18-external-interfaces}
+\dcref{N18, lem:physical-components-and-common-field; lem:finite-boundary-order; lem:factor-at-a-positive-gap-disk; lem:no-oppositely-oriented-visible-tangency}
+The source supplies finite boundary order for a nontrivial real physical Helmholtz component by a four-dimensional harmonic lift, boundary normal coordinates, odd reflection, and Garofalo--Lin Theorem 1.2(i) \cite{garofalo-lin-1986} for uniformly elliptic Lipschitz divergence-form operators. The full reflected weak-equation and infinite-order integral argument is in the staged source. It also supplies the smooth factor $a(y,t)=\int_0^1\partial_t\widetilde u(y,st)\,ds$, extraction of its leading Taylor polynomial, harmonicity and nonzeroness of the physical leading term, and the relation $P\circ J=T A$. These are separate analytic interfaces. Visibility of a nearest-zero tangent endpoint and the global obstacle geometry are further interfaces. The local trace theorem neither establishes these inputs nor changes the physical obstacle class.
+\end{remark}
+
+\begin{thebibliography}{2}
+\bibitem{n18-staged} Rethlas, \emph{N18 visible-intersection rigidity for arbitrary smooth pairs}, complete staged statement and proof, 8 September 2026, \texttt{references/rethlas/n18-flat-gap-20260908/blueprint\_verified.md}; author-side verifier run \texttt{20260908T093904Z\_e79de5201280}.
+\bibitem{garofalo-lin-1986} N. Garofalo and F.-H. Lin, \emph{Monotonicity Properties of Variational Integrals, $A_p$ Weights and Unique Continuation}, Indiana Univ. Math. J. 35 (1986), 245--268, Theorem 1.2(i), DOI 10.1512/iumj.1986.35.35015. The instantiation is part of the external finite-boundary-order interface in the staged N18 proof.
+\end{thebibliography}

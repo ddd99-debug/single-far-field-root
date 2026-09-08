@@ -1,0 +1,111 @@
+\chapter{The exponential-polynomial contradiction}
+
+The source is the frozen proof \cite{C2}, Lemma
+\texttt{lem:exponential\_algebraic\_germs}, equation (2) and its following
+paragraph. This chapter isolates exactly that contradiction, including analytic
+continuation from a nonempty complex open set. The local holomorphic inverse
+and the algebraic-extension argument producing equation (2) are separate
+interfaces. No assertion about compact surfaces or physical scattering follows
+from this chapter alone; neither terminal obstacle alternative is resolved.
+
+\begin{lemma}[Polynomial decay against an exponential]
+\label{lem:polynomial-exponential-decay}
+\dcref{C2, lem:exponential_algebraic_germs, paragraph following (2)}
+\lean{RHKernel.polynomial_mul_exp_neg_tendsto}
+\leanok
+For every $p\in\mathbb C[X]$, $a\in\mathbb C$, and real $b>0$,
+\[
+  p(at)e^{-bt}\longrightarrow 0\quad(t\to+\infty,\ t\in\mathbb R).
+\]
+\end{lemma}
+\begin{proof}
+Write $p(X)=\sum_{n=0}^N c_nX^n$. For each $n$, set $u=bt$, so $u$ tends
+to $+\infty$. The power series for the real exponential gives
+$e^u\geq u^{n+1}/(n+1)!$ for $u>0$; consequently
+$0\leq u^ne^{-u}\leq (n+1)!/u\to0$.
+Thus $c_na^nt^ne^{-bt}=c_na^nb^{-n}u^ne^{-u}\to0$.
+Summing these finitely many limits proves the assertion, also for $p=0$.
+\end{proof}
+
+\begin{lemma}[A nonzero polynomial cannot decay along a ray]
+\label{lem:polynomial-ray-nondecay}
+\dcref{C2, lem:exponential_algebraic_germs, final paragraph}
+\lean{RHKernel.polynomial_ray_not_tendsto_zero}
+\leanok
+For every $p\in\mathbb C[X]$ with $p\ne0$ and every $a\in\mathbb C$ with
+$a\ne0$, the function $t\mapsto p(at)$ does not tend to $0$ as real
+$t\to+\infty$.
+\end{lemma}
+\begin{proof}
+If $\deg p=0$, $p$ is a nonzero constant, so uniqueness of limits proves the
+claim. Otherwise let $d=\deg p\geq1$ and let $c_d\ne0$ be its leading
+coefficient. Division by $t^d$ gives
+$p(at)/t^d\to c_da^d\ne0$, because every lower power of $t$ divided by
+$t^d$ tends to zero. Hence, for all sufficiently large $t$,
+$|p(at)|\geq |c_da^d|t^d/2$, which tends to infinity. This excludes a zero
+limit.
+\end{proof}
+
+\begin{lemma}[No global exponential-polynomial identity]
+\label{lem:exponential-polynomial-global}
+\uses{lem:polynomial-exponential-decay,lem:polynomial-ray-nondecay}
+\dcref{C2, lem:exponential_algebraic_germs, equation (2)}
+\lean{RHKernel.exponentialPolynomial_not_forall_eq_zero}
+\leanok
+For every $k\in\mathbb R\setminus\{0\}$, every $m\in\mathbb N$, and every
+family $p_0,\ldots,p_m\in\mathbb C[X]$ with $p_m\ne0$, it is false that
+\[
+ \sum_{j=0}^{m}p_j(z)e^{ikjz}=0\qquad\text{for every }z\in\mathbb C.
+\]
+\end{lemma}
+\begin{proof}
+Put $a=(ik)^{-1}=-i/k$, which is nonzero. Suppose the identity holds everywhere.
+Substitute $z=at$ for real $t$. Since $ikj(at)=jt$, multiplication by the
+nonzero number $e^{-mt}$ gives
+\[
+ p_m(at)=-\sum_{j=0}^{m-1}p_j(at)e^{-(m-j)t}.
+\]
+Each $m-j$ on the right is positive, so polynomial-exponential decay and the
+finite sum rule imply $p_m(at)\to0$. This contradicts polynomial ray
+nondecay. When $m=0$ the right side is the empty sum, identically zero, so the
+same argument covers that case without an extra assumption.
+\end{proof}
+
+\begin{lemma}[Continuation of a local zero identity]
+\label{lem:exponential-polynomial-continuation}
+\dcref{C2, lem:exponential_algebraic_germs, sentence after (2)}
+\lean{RHKernel.exponentialPolynomial_eq_zero_of_eqOn}
+\leanok
+For every real $k$, every $m\in\mathbb N$, every family
+$p_0,\ldots,p_m\in\mathbb C[X]$, and every nonempty open set $U\subseteq
+\mathbb C$, if $F(z)=\sum_{j=0}^m p_j(z)e^{ikjz}$ vanishes on $U$, it
+vanishes on all of $\mathbb C$.
+\end{lemma}
+\begin{proof}
+Polynomial evaluation and the exponential are entire; multiplication,
+composition with a complex linear map, and finite sums preserve analyticity.
+Thus $F$ and the constant zero function are analytic at every complex point.
+Choose $z_0\in U$. Since $U$ is open, they agree on a neighborhood of $z_0$.
+The analytic identity principle on the connected space $\mathbb C$ implies
+that they agree everywhere. No connectedness of $U$, nonzero frequency, or
+nonzero coefficient is needed for this implication.
+\end{proof}
+
+\begin{theorem}[Exponential-polynomial kernel]
+\label{thm:exponential-polynomial-kernel}
+\uses{lem:exponential-polynomial-global,lem:exponential-polynomial-continuation}
+\dcref{C2, lem:exponential_algebraic_germs, equation (2) and following paragraph}
+\lean{RHKernel.exponentialPolynomial_not_eqOn_zero}
+\leanok
+For every real $k\ne0$, every $m\in\mathbb N$, every family
+$p_0,\ldots,p_m\in\mathbb C[X]$ with $p_m\ne0$, and every nonempty complex
+open set $U\subseteq\mathbb C$, the function
+\[
+ F(z)=\sum_{j=0}^{m}p_j(z)e^{ikjz}
+\]
+does not vanish identically on $U$.
+\end{theorem}
+\begin{proof}
+If $F$ vanished on $U$, continuation would make it vanish everywhere,
+contradicting the global exponential-polynomial lemma.
+\end{proof}

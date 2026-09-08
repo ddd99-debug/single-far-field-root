@@ -1,0 +1,83 @@
+[HORIZON] ◈ REQUIRED · 1 active protection: I-0001 " Protect the exact 
+exponential-po..." — consult before editing: `horizon inbox list --mine --status
+open --kind protection --json`
+[HORIZON] ◈ session running 16m56s, 360 tokens out
+[HORIZON] Another Horizon Lean check is active; waiting for its resource slot.
+RHKernel.polynomial_mul_exp_neg_tendsto : ∀ (p : Polynomial.{0} ℂ) (a : ℂ) (b : ℝ),
+  LT.lt.{0} 0 b →
+    Filter.Tendsto.{0, 0}
+      (fun t =>
+        HMul.hMul.{0, 0, 0} (Polynomial.eval.{0} (HMul.hMul.{0, 0, 0} a ↑t) p)
+          ↑(Real.exp (HMul.hMul.{0, 0, 0} (Neg.neg.{0} b) t)))
+      Filter.atTop.{0} (nhds.{0} 0)
+RHKernel.polynomial_ray_not_tendsto_zero : ∀ (p : Polynomial.{0} ℂ),
+  Ne.{1} p 0 →
+    ∀ (a : ℂ),
+      Ne.{1} a 0 →
+        ¬Filter.Tendsto.{0, 0} (fun t => Polynomial.eval.{0} (HMul.hMul.{0, 0, 0} a ↑t) p) Filter.atTop.{0} (nhds.{0} 0)
+RHKernel.exponentialPolynomial_not_forall_eq_zero : ∀ (k : ℝ),
+  Ne.{1} k 0 →
+    ∀ (m : ℕ) (p : Fin (HAdd.hAdd.{0, 0, 0} m 1) → Polynomial.{0} ℂ),
+      Ne.{1} (p (Fin.last m)) 0 →
+        ¬∀ (z : ℂ),
+            Eq.{1}
+              (∑ j,
+                HMul.hMul.{0, 0, 0} (Polynomial.eval.{0} z (p j))
+                  (Complex.exp (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Complex.I ↑k) ↑↑j) z)))
+              0
+RHKernel.exponentialPolynomial_eq_zero_of_eqOn : ∀ (k : ℝ) (m : ℕ)
+  (p : Fin (HAdd.hAdd.{0, 0, 0} m 1) → Polynomial.{0} ℂ) (U : Set.{0} ℂ),
+  IsOpen.{0} U →
+    Set.Nonempty.{0} U →
+      Set.EqOn.{0, 0}
+          (fun z =>
+            ∑ j,
+              HMul.hMul.{0, 0, 0} (Polynomial.eval.{0} z (p j))
+                (Complex.exp (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Complex.I ↑k) ↑↑j) z)))
+          (fun x => 0) U →
+        ∀ (z : ℂ),
+          Eq.{1}
+            (∑ j,
+              HMul.hMul.{0, 0, 0} (Polynomial.eval.{0} z (p j))
+                (Complex.exp (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Complex.I ↑k) ↑↑j) z)))
+            0
+RHKernel.exponentialPolynomial_not_eqOn_zero : ∀ (k : ℝ),
+  Ne.{1} k 0 →
+    ∀ (m : ℕ) (p : Fin (HAdd.hAdd.{0, 0, 0} m 1) → Polynomial.{0} ℂ),
+      Ne.{1} (p (Fin.last m)) 0 →
+        ∀ (U : Set.{0} ℂ),
+          IsOpen.{0} U →
+            Set.Nonempty.{0} U →
+              ¬Set.EqOn.{0, 0}
+                  (fun z =>
+                    ∑ j,
+                      HMul.hMul.{0, 0, 0} (Polynomial.eval.{0} z (p j))
+                        (Complex.exp
+                          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} Complex.I ↑k) ↑↑j) z)))
+                  (fun x => 0) U
+'RHKernel.polynomial_mul_exp_neg_tendsto' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'RHKernel.polynomial_ray_not_tendsto_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'RHKernel.exponentialPolynomial_not_forall_eq_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'RHKernel.exponentialPolynomial_eq_zero_of_eqOn' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'RHKernel.exponentialPolynomial_not_eqOn_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+{
+  "schema_version": 1,
+  "fingerprint": "22416d4883f1e2f1",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "/home/mathlab/rh-native-b/horizon/lean/KernelAxioms.lean"
+  ],
+  "cwd": "lean",
+  "status": "passed",
+  "ok": true,
+  "returncode": 0,
+  "timed_out": false,
+  "reused": false,
+  "wait_seconds": 0.0,
+  "duration_seconds": 1.596,
+  "started_at": "2026-09-07T23:57:11.849550+00:00",
+  "finished_at": "2026-09-07T23:57:13.445570+00:00",
+  "finished_epoch": 1788825433.44557
+}

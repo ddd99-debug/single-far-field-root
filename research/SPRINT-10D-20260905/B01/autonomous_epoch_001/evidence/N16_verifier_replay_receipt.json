@@ -1,0 +1,50 @@
+{
+  "scope": "Exact observed verifier certificate execution tool call and result only; no reasoning transcript",
+  "native_session": "01a0803c-e936-7433-80e5-d5731307609a",
+  "source_session_sha256": "273698e5aa93940453d4fc59d41e18c29b8fccc3ebeff1db5ff43d5805d003e2",
+  "executed_certificate_sha256": "989af4a92394522cc0faf1c4a0d9fc59104fc668dfb3106ad3b3038f20b023a9",
+  "source_equals_author_certificate": true,
+  "events": [
+    {
+      "timestamp": "2026-09-08T09:03:07.622Z",
+      "ordinal": 65,
+      "type": "response_item",
+      "payload": {
+        "type": "custom_tool_call",
+        "id": "ctc_02e3f15ede4c7911016a9fcf3d406087d08d3fc3fc4d4aedc7",
+        "status": "completed",
+        "call_id": "call_iJdSm65QtZwMpVbkkaVf36os",
+        "name": "exec",
+        "input": "text(await tools.exec_command({cmd:\"python3 - <<'PY'\\nimport contextlib\\nimport io\\nimport json\\nimport runpy\\nfrom pathlib import Path\\nfrom fractions import Fraction as F\\nroot = Path('results/20260908T085748Z_e4e79d8aa38e')\\nbuf = io.StringIO()\\nwith contextlib.redirect_stdout(buf):\\n    ns = runpy.run_path(str(root / 'exact_certificate.py'))\\noutput = buf.getvalue()\\n(root / 'exact_certificate_output.json').write_text(output)\\nprint(output)\\n# Cross-check the geometric ratio at its worst (smallest) degree.\\nratio7 = F(29,27) / (15*12*14*2)\\nassert ratio7 < F(1,4)\\nassert ns['tail'] == F(1,8515584000)\\nassert F(1001,1000)*ns['tail'] == F(13,110592000000)\\nassert F(28,1000) < F(23649,832791)\\nassert F(23653,832786) < F(29,1000)\\ndetails = {\\n    'certificate_assertions': 'passed',\\n    'tail_ratio_at_degree_7': str(ratio7),\\n    'cprime_lower_from_equation_9': str(F(23649,832791)),\\n    'cprime_upper_from_equation_9': str(F(23653,832786)),\\n    'actual_finite_interval_endpoints': {\\n        key: [str(F(ns[key].lo,ns['S'])), str(F(ns[key].hi,ns['S']))]\\n        for key in ('bump','dilation','positive_bump')\\n    }\\n}\\n(root / 'certificate_audit.json').write_text(json.dumps(details,indent=2)+'\\\\n')\\nprint(json.dumps({key:value for key,value in details.items() if key != 'actual_finite_interval_endpoints'},indent=2))\\nPY\",\"max_output_tokens\":2500}));\n",
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "01a0803c-e98a-7a61-9459-bc4c3ca75d16",
+          "create_time": 1788858171.82265
+        }
+      }
+    },
+    {
+      "timestamp": "2026-09-08T09:03:07.698Z",
+      "ordinal": 68,
+      "type": "response_item",
+      "payload": {
+        "type": "custom_tool_call_output",
+        "id": "ctco_01a08041-bfb2-7323-ac03-2624ae857ef0",
+        "call_id": "call_iJdSm65QtZwMpVbkkaVf36os",
+        "output": [
+          {
+            "type": "input_text",
+            "text": "Script completed\nWall time 0.1 seconds\nOutput:\n"
+          },
+          {
+            "type": "input_text",
+            "text": "{\"chunk_id\":\"0dab95\",\"wall_time_seconds\":0.000003684,\"exit_code\":0,\"original_token_count\":232,\"output\":\"{\\n  \\\"arithmetic\\\": \\\"outward integer intervals, scale 10^60; exact rational Taylor endpoints\\\",\\n  \\\"last_far_field_degree\\\": 6,\\n  \\\"last_normal_trace_degree\\\": 12,\\n  \\\"finite_bump_derivative\\\": [\\n    \\\"-23652/1000000\\\",\\n    \\\"-23650/1000000\\\"\\n  ],\\n  \\\"finite_dilation_derivative\\\": [\\n    \\\"832787/1000000\\\",\\n    \\\"832790/1000000\\\"\\n  ],\\n  \\\"finite_strictly_positive_bump_derivative\\\": [\\n    \\\"-22820/1000000\\\",\\n    \\\"-22815/1000000\\\"\\n  ],\\n  \\\"tail_bound_for_bump_and_dilation\\\": \\\"1/8515584000\\\",\\n  \\\"tail_bound_for_positive_bump\\\": \\\"13/110592000000\\\",\\n  \\\"each_tail_less_than\\\": \\\"1/100000000\\\",\\n  \\\"conclusion\\\": \\\"The full derivative for ((1-mu)/2)^6+1/1000 lies strictly between -23/1000 and -22/1000; the full dilation derivative lies strictly between 832/1000 and 834/1000.\\\"\\n}\\n\\n{\\n  \\\"certificate_assertions\\\": \\\"passed\\\",\\n  \\\"tail_ratio_at_degree_7\\\": \\\"29/136080\\\",\\n  \\\"cprime_lower_from_equation_9\\\": \\\"7883/277597\\\",\\n  \\\"cprime_upper_from_equation_9\\\": \\\"23653/832786\\\"\\n}\\n\"}"
+          }
+        ],
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "01a0803c-e98a-7a61-9459-bc4c3ca75d16",
+          "create_time": 1788858187.6986837
+        }
+      }
+    }
+  ]
+}
