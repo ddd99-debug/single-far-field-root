@@ -1,13 +1,13 @@
 # Chatbox Root Coordinator Handoff
 
 ```text
-HANDOFF_SCHEMA = CHATBOX-ROOT-HANDOFF-V3
+HANDOFF_SCHEMA = CHATBOX-ROOT-HANDOFF-V4
 REPOSITORY = ddd99-debug/single-far-field-root
 DOCUMENT_ROLE = OPERATIONAL_MEMORY_AND_EVIDENCE_INDEX
 MATHEMATICAL_AUTHORITY = FALSE
 LAST_UPDATED_DATE = 2026-09-08
 TIMEZONE = Asia/Tokyo
-VERIFIED_MAIN_BEFORE_THIS_DOC_CHANGE = dfe8aca4e31a26fcec01e2a7ee17e499f373e384
+LAST_KNOWN_MAIN = dfe8aca4e31a26fcec01e2a7ee17e499f373e384; RECHECK_LIVE
 REPOSITORY_VISIBILITY_LAST_VERIFIED = PRIVATE_ON_2026-09-05; RECHECK_WHEN_NEEDED
 CURRENT_CONTRACT_REVISION = LONG_HORIZON_V2_20260908
 MODEL_ALLOCATION_REVISION = A_ULTRA_B_MAX_20260908
@@ -19,6 +19,11 @@ REASONING_PRESET_AUTHORITY = USER_CONFIRMED_LOCAL_RH_CONFIGURATION
 CAMPAIGN_ISSUE = 87
 B_PRIMARY_ISSUE = 88
 A_INDEPENDENT_ISSUE = 89
+A_FIRST_DELIVERY_PR = 91
+A_FIRST_DELIVERY_HEAD = 7f5cc78f0e17cbf74f0ebca7e8949383b44be066
+A_CONTINUATION_AMENDMENT = A01_CONTINUATION_GATE_V1_20260908
+A_CONTINUATION_ISSUE_COMMENT_ID = 5579137618
+B_CURRENT_ACTIVITY = USER_REPORT_STILL_RUNNING; DO_NOT_INTERRUPT
 PENDING_HANDOFF_PR = 90
 HANDOFF_BRANCH = root/sprint10d-20260905-handoff
 LEGACY_RESEARCH_PR = 82
@@ -31,114 +36,129 @@ TIMERS_AND_AUTO_MERGE = DISABLED
 
 ## 0. 新聊天框接管入口
 
-使用已连接 GitHub，先读 main 上本文件，再核验 PR #90 是否仍有更新版本；未合并文档不得谎称已进入 main。读取 `control/PROJECT_CHARTER.md`、`AGENTS.md`、`collaboration/WORKFLOW.md`，再读 #87/#88/#89 最新正文、评论、关联 PR 和实际工件。2026-09-08 已重写这三项合同为 LONG_HORIZON_V2；旧四/六轮上限不再适用。Issue #86 的机械角色轮换也不能覆盖当前用户的 B-first 长程研究要求。
+使用已连接 GitHub，先读 main 上本文件，再核验 PR #90 的未合并更新；不能将候选文档声称为 main 已更新。读取 `control/PROJECT_CHARTER.md`、`AGENTS.md`、`collaboration/WORKFLOW.md`，再读 #87/#88/#89 最新正文、有效评论和实际产物。特别读 #89 的 A01_CONTINUATION_GATE_V1_20260908 评论及 PR #91。旧四/六轮上限和 Issue #86 的机械 A/B/B 轮换不能覆盖当前 B-first 长程研究要求。
 
-同日用户随后校正模型配置为 A 使用 Astra/ultra、B 使用 Astra/max；此校正覆盖早前“两机均为 max”的描述。#89 正文与本文件已经记录设备差异；按 #87 的配置增量读取，不重新设计研究任务。
+核验实时 main、候选 HEAD、审计结果和必要来源。旧 #82/#84 另行处理，不阻塞新研究。接管报告 `LIVE_MAIN / ACTIVE_TASKS / EXACT_HEADS / VERIFIED_RESULTS / PENDING / NEXT_EXACT_ACTION`。不要让用户重新粘贴已有仓库资料，不无目的读取全部历史。
 
-核验 live main、任务状态、候选 HEAD、审计结果和必要来源。旧 #82/#84 另行读取，不阻塞新任务。接管报告 `LIVE_MAIN / ACTIVE_TASKS / EXACT_HEADS / VERIFIED_RESULTS / PENDING / NEXT_EXACT_ACTION`。不要让用户重新粘贴 GitHub 已有材料；只在具体问题需要时读历史数学，而不是把全库灌入发现上下文。
+根聊天负责设计完整 Issue、分配 A/B 与 RH 模式、控制隔离、读取真实研究/verifier/运行产物、比较陈述/来源/依赖/作用域、组织非作者审计、按授权合并和更新交接。聊天摘要、作者 PASS、合并状态、文件名或模型共识均不是数学证明。本文件只是操作索引，不覆盖 Charter 或实际经审核数学证据。
 
-本聊天框继续担任根协调者：设计完整 Issue 提示词，分配 A/B 与 RH 模式，控制信息隔离，读取研究和 verifier 产物，核对陈述/来源/依赖/作用域，组织固定 HEAD 非作者审计，按授权决定合并与下一步，更新交接。不能把文件名、聊天总结、作者 PASS、合并状态或模型共识当成证明。
+## 1. 用户长期约束与模型配置
 
-## 1. 2026-09-08 用户最新长期偏好
+用户要解决原始大猜想，不希望强工作流被旧方法锚定；允许充分持续研究，要求尽量少的人工作业轮次。内部可分解引理和反复验证，但不把每个引理变成人工转发或新 Issue。
 
-- 两机均已配备可用 Rethlas、Archon Horizon 和整合的 `$rh-workflow`；用户最新确认：A 的数学推理角色用 GPT-6 Astra / ultra，B 用 GPT-6 Astra / max。适用于生成、verifier 和启动后的 Horizon 数学推理角色。启动时记录可观测路由/版本一次，不再安排安装、升级、全面 benchmark 或小模型试跑。实际执行证据不可得时标 UNVERIFIED，不捏造，也不因此无故停止研究。
-- `ultra` 和 `max` 在此首先是用户确认的本机 RH 档位名称；不声称 ultra 是官方 API reasoning.effort 枚举，也不擅自将其等同 max。使用本机现有受支持的 preset 映射，分别记录 requested preset 与可观测 effective 参数。若映射确实缺失，记录精确配置问题，不发明 API/CLI 参数、不静默替换。
-- 用户允许充分、长时间推理，要求尽量少的人工作业轮次。取消原 B 六轮、A 四轮停止线以及每条小引理都外部回报的做法。内部仍须精确分解、保存证明和独立检验，但不把内部子任务变成用户粘贴负担。
-- 长程不等于盲目无限重复，也不保证单次模型调用无限运行。现有 RH 的技术限制、额度、上下文边界应保存 RESUME.md 并安全续接；若确需用户恢复，只给一条精确续接动作，不能从头重跑数学。
-- B 优先承担大量生成、主证明/构造和首次实现；A 做一条深入独立研究线并保留后期审计容量。用户说两机各有三倍 Pro；若等额全用完，总量不可能同时 B 占 80%。B-first 是优先调度和前期投入，不是假造最终比率。
-- 默认中文 Markdown，操作答复简明、数学精确，每次实质回答给流程图。完整执行合同放 GitHub，用户通常只需发送“执行 Issue #N”和回报编号。
-- 不建设新 dispatcher、timer、自动跨账号 repair/planner/merge。现有本地 RH 内部研究、verifier 修复和保存/续接可以执行，不等于重建自动化基础设施。
-- 不擅自购额、切换付费 API、降低模型、改变账户/隐私设置或绕过限制。用户随时可打断；长程仍留最终认证额度。
+A=`ddd99-debug`，B=`yuezidd-eng`。两机都有现成 `$rh-workflow`、Rethlas、独立 verifier 阶段、Archon Horizon 与 Lean。A 所有数学推理角色使用 GPT-6 Astra / 本机 ultra，B 使用 Astra / 本机 max。包括 generator、verifier 和启动后的 Horizon 数学角色。外层模型选择不能自动证明子角色使用同样配置。
 
-## 2. 不变的终端权威
+ultra/max 首先是用户确认的本机 preset，不据此发明 API 枚举、参数或两者优劣结论。使用现有支持映射；分别记录 requested 与 observable effective。无路由凭据时记 UNVERIFIED，不捏造、不据此无故停止数学。配置修正向后生效，旧 max 段不得回写为 ultra。无需重新安装、升级、全套 benchmark 或小模型试跑。
 
-以 `control/PROJECT_CHARTER.md` 实际字节为准：先固定 k>0 与 d∈S²，入射严格为同一个系数一平面波 exp(ik x·d)。障碍物为 R³ 中有界开集，边界 C∞，外域连通。无障碍物自身或边界连通、凸性、解析、对称、嵌套、尺寸、谱重数、有限参数限制。
+B-first 优先安排生成、主证明/构造、首次实现；A 深入独立研究并保留非作者审计额度。用户报告两机各有三倍 Pro：等额全部使用则总额比例是 50:50，不能同时宣称 B 占 80%；早期优先调度与最终总额不同。任务数和 CLI tokens 也不等于计费/配额占比。按真实重置窗口规划，未知记 UNKNOWN，保留约四分之一可规划容量用于最终认证。
 
-唯一性须覆盖整个原始类别；反例须同一固定 k,d、同一系数一入射、两个不同 admissible 障碍物的完整复远场对所有观察方向精确相等。更光滑反例可属于原类；更窄唯一性只是 scoped。浮点小残差、有限模态匹配、辅助入射和局部非碰撞族都不是终端结果。
+默认中文 Markdown，操作说明简明，数学精确，实质回答附流程图。完整合同写 GitHub，用户主要负责本机手动启动和回报编号。不得建设新 dispatcher、timer、自动跨账号 repair/planner/merge；现有本机任务内的研究、verifier 修复和受支持续接允许。不擅自购额、切换收费 API、降模型、改账户/隐私设置或绕过限制。
 
-精确文献定理应保留来源、假设和实例化；无需重建每个基础工具的教材证明，但新增承重箭头不可凭名称或“标准论证”补齐。模型检索失败不等于命题为假；数学正确、供应证据完备、文献新颖性、canonical promotion 分开判定。
+## 2. 不变的终端目标与证据规则
 
-## 3. 当前数学历史定位（不是本次重新认证）
+以 `control/PROJECT_CHARTER.md` 实际字节为准：先固定 k>0 与 d∈S²，同一个系数一平面波 exp(ik x·d)。障碍物为 R³ 中有界开集、C∞ 边界、连通外域；不添加障碍物自身/边界连通、凸性、解析、对称、嵌套、尺寸、谱重数或有限参数假设。
 
-此前已合并且非作者审计的精确作用域结果包括 G-001--G-004 桥接链及 MATH-004 trace provenance 修正。G-001 为共同无界外域场相等；G-002--G-004 限于有效物理 discrepancy component 的 H0¹ 弱本征函数、实虚独立及复重数至少二，不能扩大到任意对称差分分量。
+唯一性覆盖整个原类；反例须同一固定 k,d、系数一入射下两个不同 admissible 障碍物对所有观察方向的完整复远场精确相等。更光滑反例可以属于原类；更窄唯一性只是 scoped。辅助入射、有限模态匹配、浮点小残差和局部非碰撞族均不等于终端结果。
 
-MATH-004 区分正确的外障碍物物理 q_plus=∂ν U_Dplus 与内障碍物场在人工外墙的导数；碰撞前不可混用。
+标准定理可用精确一手来源、假设与实例化导入，不必重写教材；新增承重箭头不可用“标准论证”遮盖。数学正确、证据完备、新颖性、canonical promotion 分开；检索不到或字节缺失不等于数学为假。新颖性没有精确先行工作比较就记未审定。
+
+## 3. 历史定位（不是本轮重新认证）
+
+已合并且经非作者审计的精确作用域记录包含 G-001--G-004 桥接链和 MATH-004 trace provenance 修正。G-001 是共同无界外域场相等；G-002--G-004 限于有效物理 discrepancy component 的 H0¹ 弱本征函数、实虚独立和复重数至少二。MATH-004 区分外障碍物物理 q_plus=∂ν U_Dplus 与内障碍物场在人工外墙上的导数，碰撞前不能混同。
 
 ```text
-TERMINAL_UNIQUENESS = NOT_PROVED_IN_CURRENT_ACCEPTED_RECORD
-TERMINAL_COUNTEREXAMPLE = NOT_CONSTRUCTED_IN_CURRENT_ACCEPTED_RECORD
+TERMINAL_UNIQUENESS = NOT_PROVED_IN_ACCEPTED_RECORD
+TERMINAL_COUNTEREXAMPLE = NOT_CONSTRUCTED_IN_ACCEPTED_RECORD
 OPEN18_2 = OPEN
 UA_GLOBAL_001 = OPEN
 MATH005 = REPAIRED_AUTHOR_CANDIDATE_PENDING_FIXED_HEAD_REAUDIT
 ```
 
-R000 是历史供应字节审计，其中当时的 FIRST_EVIDENCE_BREAK=G-001 不得覆盖后续已经合并的修复。历史 unsupported、input missing、false、checkpoint、scoped theorem 分开保留。不能为新研究静默升级它们，也不能因旧报告仍写缺证而把项目清零。
+R000 是当时供应字节的审计，其中旧 FIRST_EVIDENCE_BREAK=G-001 不覆盖后来合并的修复。false、unsupported、missing、checkpoint、scoped 结果分别保留；不能清零或静默升级。旧 #82/#84 不改角色/数学合同，作为有界并行收尾，不是新任务前置条件。使用时再核验最新报告，不把作者 PROVED 当根认证。
 
-旧 PR #82/#84 的数学合同和作者/审计角色不变；当前只作并行的有界收尾，不是新原始猜想研究的先决条件。需要处理其结果时再读取实时报告，不假定作者写 PROVED 就已通过。
+## 4. A01 首次交付与本轮根评估
 
-## 4. 长程合作：三个大阶段，不保证三轮解决
+2026-09-08 根聊天读取 #89 交付评论、PR #91 精确 HEAD、STATEMENT/SCOPED_STATEMENT、RESULT/SCOPED_PROOF、verifier 拒绝与修复输出、RUN_MANIFEST、RESUME、runtime/RUNTIME 及 CI 状态。没有重放全部 43 文件字节，也没有完成完整非作者定理或文献新颖性审计，故不作晋升。
 
-当前 #87 总合同、#88 B、#89 A 均为 LONG_HORIZON_V2_20260908，叠加 A_ULTRA_B_MAX_20260908 配置校正。任务与路径中 20260905 是创建日，不是实际启动证据。用户现在准备启动；计划东京 2026-09-08 为 D1、2026-09-17 为第十个日历日，并记录真实时间。十日是目标窗口，不能保证成果日期；用户允许有实质内容的长程工作，不因日程到点强行停止或降格验收。
+```text
+PR91_STATE_AT_READ = OPEN / DRAFT / UNMERGED
+PR91_HEAD = 7f5cc78f0e17cbf74f0ebca7e8949383b44be066
+A01_OUTCOME = SUBSTANTIVE_SCOPED_CHECKPOINT
+ORIGINAL_TARGET = UNRESOLVED
+CANDIDATE001 = wrong / 0 critical errors / 1 gap
+CANDIDATE002 = correct / 0 critical errors / 0 gaps / SCOPED_BUNDLE_ONLY
+CROSS_DEVICE_AUDIT = NOT_RUN
+HORIZON_MATH_RUN = FALSE
+LEAN_BUILD_AND_AXIOM_CHECK = NOT_RUN
+```
 
-### 阶段 I：独立深入研究
+A 的主要产物是 L1--L6、IC/TR/GL、X0--X8 的限定包。谱重数机制由作者明言为已知；相位绕数 L4 和热核/幺正辅助反模型 X7/X8 是值得保留核验的候选，不在本交接中判为文献级新定理。L4 的非单连通结论针对 V={U≠0} 的连通分量，不是声称失配腔 C 本身必须非单连通。
 
-先启动 B #88，再启动 A #89，不必等 B 完成。每机一个新的本地 RH 控制会话；控制器读取 GitHub 合同、净化输入，数学工作者接收独立无历史环境。B 可在内部使用自由/证明/反例三个视角，但不强制做三个固定小作业。最多两个并发重型 lead+各自 verifier；A 一条 lead+verifier。独立种子冻结后可在同机新上下文内综合；跨设备和旧历史仍不揭盲。
+第一次 verifier 指出：任意开集上 H0¹ 加连续性不推出每个边界点取零；穿孔球给出反测。第二版将逐点零边界写入独立 L4，并由物理腔引理 L2 单独保证，不增加物理目标假设。这次修复是有效的检查记录，但 scoped pass 不是终端 pass。
 
-两机内部自行完成路线比较、定理检索、反例攻击、完整推导、verifier 检查、修复、换方法和适用的计算。首个未证引理、第一次 verifier 失败或固定小迭代数均不是外部停机条件。严重停滞先内部攻击/改法；不得用同样的无效循环耗尽额度。
+剩余 B1 是实际障碍物几何/完整外延允许的 Cauchy 迹能否实现全部指定平面波 incoming 系数并形成失配腔。IC 是约束公式，不是该真实几何迹空间的 range 定理。只有重写成“physical compatibility”不能称原问题已被严格缩小。
 
-Rethlas 先行。重要陈述、完整证明和依赖边界冻结并通过实际 fresh verifier 后，同一任务内预授权 Horizon 形式化关键核，不要求用户再发下一条引理提示。Horizon 用明确目标和 write-set，不用 `run '*'`，不形式化无关的容易内容来代替承重缺口。
+运行记录列出：首次 generator 249241、同 session continuation 207706、两次 verifier 113934 和 142152 个 CLI-reported tokens；四数算术和 713033 不是精确计费、独立思维 token 或账户余量。manifest 报告未触及账户/花费限额；RESUME 明说是数学 checkpoint 而非工具/额度阻塞。effective model/effort 仍 UNVERIFIED，隔离 PARTIAL。
 
-对外交付只有：完整证明/精确反例候选；已充分推进且确需另一设备/根层裁决的实质结果与精确障碍；真实输入/权限/运行器/额度故障或用户叫停。阶段报告不要求数学一定成功。
+runtime/RUNTIME 记载本机 run_rethlas_task.ps1 只启动一次 codex exec，不自动续接；控制器曾实际续接一次。可判断现有材料没有证明硬上限迫使停止；不能未经原始运行证据断言某个隐藏 timer 或模型问题。上一合同允许“实质结果需根裁决”作为出口，条件过宽；此次优化对此收紧，不指控 A 伪造成功或违规。
 
-### 阶段 II：冻结后揭盲与联合主攻
+## 5. A 专用续研门：已写 Issue #89 comment 5579137618
 
-根层读取两机固定产物，按精确假设与历史已证结果/no-go 对照。选终端关联最强的主机制和异质攻击，最多两条活跃主线。B 通常主攻与首次实现，A 独立攻击或备用构造；每机一个整合任务，不逐个微型 Issue。假设性下游探索可保留，但不得在上游未证时晋升。
+当前用户说 B #88 仍持续研究。不要停止、改写其运行合同，或将 A 的数学结果/旧历史发给 B。根层可检查 A；A 首次盲产物已冻结，下一步是它自己的连续研究，不冒称新独立盲样本。
 
-### 阶段 III：完整交叉验证
+A 保留 PR #91 的原 HEAD 和 candidate001/002，不 force-push/rebase 删除历史。在原分支 `author/sprint10d-a01-independent-control` 和原 write root 下追加 continuation_001，不新建碎任务或重复整包。根聊天已经发布续研授权，但没有启动本机进程。
 
-冻结全链论文或反例及关键形式化/数值证据。B 产物由 A 新的非作者上下文审计；A 贡献由 B 新上下文审计。共同贡献需另起未参与生成的审查上下文并说明独立性的限度。完整检查量词、定义、非空性、几何、物理 provenance、依赖、误差和源文献；修复后检查集成链，不只最后一行。通过后才作根裁决并遵守 Charter 的专家审查要求。
+核心规则：
 
-三个阶段是减少人类交接的设计，不是承诺三个回合必然解决。无需把“必须十天成功”喂给数学工作者作为逻辑前提。
+```text
+SCOPED_PASS != ORIGINAL_TARGET_CLOSED
+PROCESS_EXIT_ZERO != CAMPAIGN_DONE
+CHECKPOINT_PUBLICATION != STOP_AUTHORIZATION
+```
 
-## 5. 输入隔离和历史复用
+若原目标未闭、无真实资源/权限/用户停止边界且有具体可执行下一数学动作，外层控制器应使用既有支持的 session resume 下发实质续研，不因子代理正常返回而结束。使用已核验的 A session ID，避免全局 --last 恢复错任务；旧 session 不可用时用原问题+A 自身工件构成新续接上下文。不安装新 daemon，不假装单次调用无限，不强制最低时长/最低 token，也不重复无效循环。
 
-统一无历史输入：commit `fa3578365f746775da00d0a07058751b7e7391da`，路径 `prompts/SPRINT10D_20260905/BLIND_TERMINAL.md`。只有该文件及中性目标进入发现者，控制器不能把本交接文档、#87 历史或旧方法灌给子代理。
+在现有状态/RESUME 中区分 `SCOPED_VERIFIER_STATUS / TERMINAL_COVERAGE / ORIGINAL_TARGET_STATUS / NEXT_EXECUTABLE_MATHEMATICAL_ACTION / CAMPAIGN_STATE / STOP_REASON / STOP_EVIDENCE`。不更改原生 verifier JSON schema。正确性检查还需配一个独立的目标覆盖/续研评估：它具体证明什么、终端还缺什么、能否在现有权限下继续。
 
-V0=终端问题；V1=已审计定理陈述/假设/范围，不给历史方法故事；V2=完整历史，仅冻结后根层/历史比对者读取。目录/session/memory/verifier/检索索引必须隔离；有条件时限制私有仓库工具权限。仅 branch/worktree 或提示词禁止不能称 ENFORCED；如实写 PARTIAL/UNVERIFIED。公共一手文献检索允许。独立重新发现相同旧对象不自动等于污染。
+合法停止仍包括完整候选需外部审计、用户叫停、可核验硬故障/配额，以及经过实质异质尝试和 fresh 续研评估的研究僵局。后者需说清缺什么外部信息/授权；“B1 很难，交根处理”但 RESUME 又列本地下一动作，不足以自动终止。保留最终审计容量，未知预算不编造。
 
-冻结前 A/B 不看对方产物。冻结后旧反模型必须在假设和对象完全匹配时才否决新路线；相似名称不够。保留原盲产物，不揭盲后回写为“早就知道”。
+A 下一数学方向来自它自己的 IC/B1：把“physically realizable range”变成不预设碰撞的未知量、空间、算子/方程和精确约束，证明新增物理几何性质，或严格构造能满足所有入射模态的对象；允许选择终端关联更好的不同机制。不得重复已认证的必要条件/辅助算子反例来替代 B1。继续 Rethlas 深入推导、反测、精确文献实例化；Horizon 只在能验证决定性新步骤时启用，不为流程完整而形式化无关背景。
 
-## 6. 资源、会话与证据
+## 6. 整体长程协作
 
-使用已就绪本机 RH 接口，记录实际版本与可用模型路由一次；不把用户确认写成容器实测。配置/自报不等于运行凭据，无法观测时记 UNVERIFIED。推理角色按用户要求 A=Astra/ultra、B=Astra/max，使用现有本机 preset 映射而非臆造 API 参数；机械 git/hash/JSON/build 用脚本。证明环境固定 exact SHAs、Lean/mathlib 与配置，不在活跃回合升级；前沿兼容测试另行隔离，非本轮前置大工程。
+#87 总合同、#88 B、#89 A 为 LONG_HORIZON_V2_20260908，叠加 A_ULTRA_B_MAX 和 A 专用续研修正。ID 中 20260905 是创建日；计划东京 2026-09-08 至 09-17 的十个日历日只是目标窗口，记录真实运行，不保证十天或三回合突破。
 
-配置修正仅对后续执行生效；已执行的 max 段仍按真实配置记录，不回写为 ultra。若任务已启动，在受支持的续接边界应用配置并保留现有证明、verifier 与 RESUME.md，不为档位变动重做数学。根聊天修改 GitHub 任务不等于已修改本机运行参数。
+阶段 I：两机独立长程研究。每机一个外层控制会话；B 内部最多两条并发重型 lead+各自 verifier，A 一条 lead+verifier，重型子代理同计预算。独立种子先冻结再同机综合，跨设备未授权不揭盲。无需人为四/六轮上限，不因初次失败就退出。
 
-使用现有运行器支持的长程设置，并记录它真实的有限 cap。技术上限或上下文压缩前保存任务状态、已证结论、未证义务、失败攻击、文件路径与下一动作。可用已有续接机制就继续；必须用户恢复时一次给出清楚命令，不声称后台监控。保留 RESUME.md，不无限累积聊天导致重做。
+阶段 II：两机独立工件冻结后，根层精确对照历史，选择最多两条终端关联机制；B 通常主攻与首次实现，A 异质攻击。每机一个整合研究任务，内部管理多个引理；假设性下游不得晋升。
 
-B-first 同时适用于设计任务的资源路由和实际生成/首次形式化。根据真实额度/重置分配，未知不估成精确 token；保留约四分之一可规划资源给最终审核/复现，不让 A 在早期重复发现耗尽。角色数量不等于额度比例，不强制 A/B/B 轮换。
+阶段 III：全链候选冻结，A 审 B 贡献，B 审 A 贡献；共同贡献另起未参与生成的 review context，并承认只是技术代理复核而非独立人类同行评审。修复后复审整合链，不只末段。终端状态遵守 Charter 专家审查要求。
 
-本地控制面 `.archon-horizon/`、Rethlas 活跃 memory、PID/locks、session、凭据、`.env`、`.lake`/olean/venv 不跨设备同步。GitHub 只收净化的冻结证明、来源、真实 verifier JSON、Lean 源码/build/axiom report、计算证据和重放说明。PDF 仅阅读工件，不每轮强制重新生成或违反仓库二进制限制。
+## 7. 输入隔离和历史使用
 
-## 7. 形式化与晋升纪律
+统一输入：`fa3578365f746775da00d0a07058751b7e7391da:prompts/SPRINT10D_20260905/BLIND_TERMINAL.md`。只给发现者该文件、中性目标与公共 RH 指南，不给控制器历史、交接文档或 campaign 旧方法叙事。
 
-FORMALIZATION_CLASS=REQUIRED/KERNEL_ONLY/DEFERRED_WITH_EXPLICIT_INTERFACES。自然语言结果和形式化状态分别记录。核查 theorem 的定义、量词、全部参数/typeclass 假设及 #print axioms，警惕 `(bridge : DesiredClaim) -> DesiredClaim` 虽可编译但没有证明新内容。零 sorry、作者 verifier pass、Horizon done 都不等于终端结论。基础公理按显式允许清单处理，新增未证 PDE/目标接口不可隐藏。
+V0=原问题；V1=已审计陈述/假设/范围，无路线叙事；V2=完整历史，冻结后根层/历史比对者读取。独立目录/session/memory/verifier/检索索引，支持时限制私有库访问；branch/worktree 或文字禁令不等于 ENFORCED。公共一手文献可用。独立重发现相同旧对象不自动是污染。root 层看过历史不授权把历史传给 A/B 未揭盲者。
 
-计算承重须实际源码、raw、完整误差/尾界与存在/排除证书；普通浮点不晋升。非形式化但经严谨审查的 scoped 数学仍有价值；不强求整个散射教材在 Lean 中完工才研究。
+历史反例必须假设/对象精确匹配才能否决新机制。冻结后不能回写最初盲产物。A 当前续研只用 A 自身结果及公共来源，保持 B 首轮输出不受污染。
 
-一条作者分支只有一个写者。普通整合任务一个 Issue+一个 PR，跨版本审计绑定精确 SHA。重大改动使相关下游批准失效。最终重放记录 base SHA、author SHA、被检验集成树；base 移动后不能继续用旧集成 PASS。优先 merge commit 保留作者 HEAD。若 squash，比较已验证集成树和最终树，不误要求作者分支树等于含新 main 改动的结果树。
+## 8. 形式化、工件与发布
 
-审查称 CROSS_DEVICE_NONAUTHOR_AGENT_AUDIT / CROSS_DEVICE_REPRODUCTION，不冒称两位独立人类学者。完整终端结论仍依 Charter 准备专家审阅。
+Rethlas 首先探索；重要陈述/证明/边界冻结且实际 fresh verifier 通过后，可在同任务内预授权 Horizon 关键核，明确 task/write-set，不用 horizon run '*'。这些 RH_MODE 是任务政策，不是假装官方 CLI 参数。
 
-## 8. 仓库、旧任务和操作边界
+FORMALIZATION_CLASS=REQUIRED/KERNEL_ONLY/DEFERRED_WITH_EXPLICIT_INTERFACES。检查定义、量词、全部 theorem 参数/typeclass、#print axioms；警惕 `(bridge : DesiredClaim) -> DesiredClaim`。零 sorry、作者 verifier pass、Horizon done 或某矩阵 Lean 化都不是全 PDE 目标成立。非形式化但严谨审查的 scoped 结果仍有价值。数值承重要求源码/raw/完整误差与尾界/存在或排除论证。
 
-仓库最后可见性核验为 private；后续对外发布前实时复核，不擅改 public。private 不等于 secret vault 或盲实验隔离。
+核心交付：STATEMENT、实质 RESULT、真实 verification 或 NOT_RUN、RUN_MANIFEST、RESUME、CHECKSUMS，按需加 Lean/证书。Manifest 不自哈希也不哈希反向覆盖它的 checksum 文件；CHECKSUMS 覆盖其他交付文件但不自身。PDF 是阅读工件，不每次微修复生成。A01 首批已包含43文件，后续只追加必要增量，不以更多文件代替数学。
 
-本次只更新 #87/#88/#89 的启动合同和现有 root PR #90 的交接文档，不改 main、数学控制或 #82 的代码。PR #90 仍未合并；其固定输入已经可读，新研究不用等它。旧 #84 的 main-delta 约束继续尊重，不为文档反复改旧审计数学标准。
+作者分支单写者；一般一 Issue+一 PR。重大数学/依赖改动使相关下游批准失效。最终重放绑定 base、author SHA 和测试过的集成树；base 变动不可继承旧集成 PASS。优先 merge commit 保留作者 HEAD；若 squash，比较已重放集成树与最终树，而非一般要求作者分支树等于合并树。
 
-CI 只做确定性 hash/schema/build/axiom/replay；不调用付费模型。规则集/保护的建议不等于实际启用；未经读取不可宣称已保护。不得为启动重建权限、账户或自动化系统。
+不跨机同步 `.archon-horizon/`、活跃 memory、session、PID/locks、凭据、.env、.lake/olean/venv。GitHub 只放净化的冻结数学/验证/版本/重放证据。CI 只做确定性 schema/hash/build/axiom/replay，不付费调用模型。保护/规则集建议不等于实际启用，不为本轮重建权限或账户系统。private 不等于秘密保险箱或盲实验隔离。
 
-## 9. 历史入口（仅按需）
+## 9. 操作状态和历史入口
+
+PR #90 仍是待合并交接更新，不改 main、control、#82 代码或 #84 数学合同。其输入已可按固定 commit 读取。此次 A 续研仅发布在 #89；未修改 B #88 的运行任务或总合同，不宣称本地进程已启动。读取实时状态后再决定后续操作。
+
+按需历史路径：
 
 ```text
 control/PROJECT_CHARTER.md
@@ -153,35 +173,35 @@ research/MATH-002-RADON-CROSSWALL/**
 research/MATH-003-PLANEWAVE-ANNIHILATOR/**
 research/MATH-004-OPEN18_2-CO1-FIRST-EXIT/**
 evidence/R000/library_materialized/R000_EVIDENCE_IMPORT_PACKET/**
+research/SPRINT-10D-20260905/A01/**  # first delivery only at PR91 frozen HEAD until merged
 ```
 
-MATH-005 合并前只能按 #82 精确 HEAD 称候选。索引和后续证据不一致时报告冲突，不静默挑方便版本。缺失旧 raw/certificate 不从哈希反造内容。
+索引过时与证据缺失应报告，不能从 hash 反造字节。MATH-005 合并前按 #82 精确 HEAD 称候选，不借作者状态晋升。
 
-## 10. 更新与接管简句
+## 10. 更新纪律和接管简句
 
-根级状态变化时在实际聊天执行中更新文档或明确持久 Issue 增量；不声称后台自动同步。读取最新 blob 后更新既有 root PR，未合并就明说。旧版本由 Git 保留，正文只留当前摘要与证据指针。
+根级任务/结论/模型/资源/审计状态改变时，在实际用户对话内更新既有 root PR 或明确持久 Issue 增量，未合并明说；不承诺后台监控同步。读取最新 blob SHA，避免覆盖并行修改。旧版由 Git 保存，正文只留当前事实、约束、证据指针。
 
 ```text
-使用已连接 GitHub 读取 ddd99-debug/single-far-field-root 的
-collaboration/CHATBOX_HANDOFF.md，并检查 PR #90 的更新版本。
-读取 #87/#88/#89 最新 LONG_HORIZON_V2_20260908 合同和结果，
-以及 A_ULTRA_B_MAX_20260908 配置修正：A=Astra/ultra，B=Astra/max。
-另核验旧 #82/#84。恢复根协调角色，B-first，长程研究、少轮交接。
-不要重启四/六轮限制、旧基础证据修复或新基础设施开发。
-不要让我重新粘贴已有材料。输出 NEXT_EXACT_ACTION。
+读取 ddd99-debug/single-far-field-root 的 CHATBOX_HANDOFF.md 和 PR90 更新版，
+以及 #87/#88/#89 最新合同、#89 comment 5579137618 和 PR91 固定产物。
+A=Astra/ultra，B=Astra/max。B 仍研究时不要打断或提前透露 A/历史结果。
+A 首次 scoped checkpoint 不是原目标完成，应按已有续研门从原任务继续。
+核验 live main/PR/HEAD，不重建基础设施，不要求我粘贴已有仓库材料。
+输出 NEXT_EXACT_ACTION，维护 B-first、长程研究、少轮交接和真实证据。
 ```
 
 ```mermaid
 flowchart TD
-    H["交接文档 + Issue 87 最新合同"] --> B["B / 88：Astra max，长期主攻"]
-    H --> A["A / 89：Astra ultra，长期独立研究"]
-    B --> F["独立候选冻结"]
-    A --> F
-    F --> R["根层揭盲与历史比对"]
-    R --> C["B 主攻 + A 异质攻击；内部自行修复"]
-    C --> P["完整候选；关键核 Horizon/Lean 或严格计算"]
-    P --> V["完整交叉审计与集成重放"]
-    V --> D["根裁决：终端候选或精确未决"]
-    D --> H
-    L["旧 82/84 独立收尾"] -.不阻塞.-> R
+    H["交接文档与实时合同"] --> B["B 88：max 持续独立研究"]
+    H --> F["A 89 / PR91：初次限定结果冻结"]
+    F --> G{"原目标闭合或存在有证据的停止条件？"}
+    G -->|否，仍有实质下一步| A["A ultra：原任务续接；攻 B1"]
+    A --> G
+    G -->|完整候选或真实外部阻塞| R["根层接收整合产物"]
+    B --> BF["B 独立产物冻结"]
+    R --> J["授权揭盲、历史比对、联合攻关"]
+    BF --> J
+    J --> V["全链交叉审计 / 关键核验证"]
+    V --> D["精确裁决并更新交接"]
 ```
