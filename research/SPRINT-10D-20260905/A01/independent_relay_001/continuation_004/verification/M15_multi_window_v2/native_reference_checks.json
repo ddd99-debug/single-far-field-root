@@ -1,0 +1,81 @@
+[
+  {
+    "location": "Section 6 software interface/enclosure documentation",
+    "referenced_statement": "x.bessel_j(n) evaluates J_n(x); arb.upper() returns an exact binary upper bound rounded toward positive infinity; Arb midpoint/radius operations and display conversions are outward enclosures.",
+    "context_expansion": "Checked current primary FLINT/python-flint docs and the installed python-flint 0.7.1 runtime docstrings. These are software interface documents, not external-paper theorem citations. The mathematical infinite tail was reconstructed independently.",
+    "arxiv_match_found": null,
+    "arxiv_search_not_applicable": "Software documentation; no external-paper theorem invocation.",
+    "web_match_found": true,
+    "sources": [
+      "https://flintlib.org/doc/arb_hypgeom.html",
+      "https://python-flint.readthedocs.io/en/latest/arb.html"
+    ],
+    "critical_errors": [],
+    "gaps": [],
+    "evidence": "results/20260908T153158Z_9e6058ae7eca/certificate/installed_arb_docstrings.txt"
+  },
+  {
+    "location": "Sections 1, 3, 5, 6 and 8: DLMF spherical Bessel definitions",
+    "referenced_statement": "For nonnegative integer n, j_n(z)=sqrt(pi/(2z))*J_(n+1/2)(z), and z^2 j_n''+2z j_n'+(z^2-n(n+1))j_n=0.",
+    "arxiv_match_found": true,
+    "arxiv_context": "Definition 3.1 of arXiv:1704.01791 matches the positive-real spherical Bessel normalization, but is not the cited NIST source; other retrieved identities were not imported.",
+    "web_match_found": true,
+    "source_urls": [
+      "https://dlmf.nist.gov/10.47"
+    ],
+    "context_expansion": "DLMF 10.47.1 and 10.47.3 concern the unmodified spherical Bessel function of the first kind with exactly this order shift and radial ODE. The model uses nonnegative integer degree and real nonnegative arguments; origin values are regular power-series extensions, and certificate arguments are strictly positive.",
+    "application_check": "The radial Rayleigh identity in section 3 uses this ODE; the certificate uses this positive-real conversion to J. No modified-Bessel or Hankel normalization is substituted.",
+    "critical_errors": [],
+    "gaps": [],
+    "status": "matched_and_applicable"
+  },
+  {
+    "location": "Sections 1, 5.1 and 8: recurrence and fixed-argument convergence",
+    "referenced_statement": "j_(n-1)(z)+j_(n+1)(z)=((2n+1)/z)j_n(z), and J_nu(z)~(e*z/(2*nu))^nu/sqrt(2*pi*nu) as nu tends to positive infinity for fixed nonzero z.",
+    "arxiv_match_found": false,
+    "arxiv_context": "arXiv:1611.00304 Proposition 1 supplies compatible spherical large-degree expansions and derivatives, but no exact cited NIST source match; unrelated large-argument results were rejected as inapplicable.",
+    "web_match_found": true,
+    "source_urls": [
+      "https://dlmf.nist.gov/10.51",
+      "https://dlmf.nist.gov/10.19",
+      "https://dlmf.nist.gov/10.53"
+    ],
+    "context_expansion": "10.51.1–2 explicitly include j_n and state integer ranges; 10.19.1 is the fixed-argument, increasing-order regime, not large-argument asymptotics. 10.53.1 gives j_n(z)=z^n sum_{k>=0}(-z^2/2)^k/[k!(2n+2k+1)!!].",
+    "application_check": "Combining the exact normalized power series with its decreasing-ratio estimate gives a uniform 1+O(1/n) factor on bounded real z, the needed geometric quotient, and bounds for differentiated series. This independently checks the uniform-compact specialization instead of inferring derivative convergence merely from pointwise asymptotic equivalence.",
+    "critical_errors": [],
+    "gaps": [],
+    "status": "matched_and_applicable"
+  },
+  {
+    "location": "Sections 3, 4 and 8: Hunter analyticity and unique continuation",
+    "referenced_statement": "Hunter Theorem 2.10: a C2 harmonic function in an open subset of R^n is real analytic. Corollary 2.11: two harmonic functions on a connected open set whose derivatives of every multi-index agree at one point agree throughout that set.",
+    "arxiv_match_found": false,
+    "arxiv_context": "Returned results concerned dbar systems, multi-valued energy minimizers and nonlinear Liouville equations. Their definitions and hypotheses are different; none was used.",
+    "web_match_found": true,
+    "source_urls": [
+      "https://www.math.ucdavis.edu/~hunter/pdes/pde_notes.pdf"
+    ],
+    "source_locator": "Printed pages 24–25, PDF pages 29–30 (zero-based).",
+    "context_expansion": "The actual Corollary 2.11 assumes equality of all derivatives at one point, which follows from equality on a nonempty open set. Theorem 2.10 assumes C2 harmonicity and requires no boundary regularity.",
+    "application_check": "For a Helmholtz solution H with Δ_x H=-k^2 H, U(x,t)=exp(k*t)H(x) satisfies Δ_(x,t)U=exp(k*t)(Δ_x H+k^2 H)=0 on B_R×R. Apply to real and imaginary parts. The cylinder is connected; agreement on a nonempty open subset supplies equal derivatives. This verifies exactly the continuation used for F-E and P(L)F.",
+    "critical_errors": [],
+    "gaps": [],
+    "status": "matched_and_applicable"
+  },
+  {
+    "location": "Sections 6 and 8: Arb enclosure and Bessel interface",
+    "referenced_statement": "python-flint arb represents midpoint-radius real enclosures; x.bessel_j(n) evaluates J_n(x); upper() gives an outward upper bound. FLINT arb_hypgeom_bessel_j evaluates the real Bessel function J_nu(z).",
+    "arxiv_match_found": null,
+    "arxiv_context": "Software API documentation is not an external-paper theorem. Direct primary documentation and the installed-runtime execution are the applicable checks.",
+    "web_match_found": true,
+    "source_urls": [
+      "https://flintlib.org/doc/arb_hypgeom.html",
+      "https://python-flint.readthedocs.io/en/latest/arb.html"
+    ],
+    "context_expansion": "The exact x.bessel_j(n) order/argument convention agrees with the source. Radius construction is outward-rounded and upper() returns a value rounded toward +infinity. The viewed online pages identify FLINT 3.7.0-dev and python-flint 0.9.0, newer than the reported installed FLINT 3.2.0 and python-flint 0.7.1.",
+    "application_check": "The proof explicitly acknowledges newer online documentation and claims only the installed versions recorded by execution. The finite sum uses only enclosed arithmetic, exact rational coefficient conversion and denominators disjoint from zero. The positive tail is added through a symmetric ball with outward upper radius.",
+    "critical_errors": [],
+    "gaps": [],
+    "status": "matched_and_applicable"
+  }
+]
