@@ -16,14 +16,14 @@ TERMINAL_VERDICT = CHECKPOINT
 ORIGINAL_GOAL = UNRESOLVED
 MERGED = FALSE
 
-本 PR 继续 A 独立接力至 continuation_010。原始完整固定系数一平面波 Goal 仍 UNRESOLVED / ACTIVE。
+本 PR 继续 A 独立接力至 continuation_011。原始固定系数一平面波完整唯一性/精确物理反例 Goal 仍 ACTIVE / UNRESOLVED。
 
-全部既定 canonical 场与图面 jets 现由同一解析环域族实现。该族的出射场在固定共同球形外域上收敛，远场和正规波补偿项也具有共同参数半径；整个空间入射的存在由精确系数判据及正测度二分刻画，其实际增长分支尚未判定。最高方位模递归剔除了全部高阶五维图面控制，但仍缺实际正规化 Cramer 分子的非消去估计。
+本轮对原始物理同数据对证明隐藏共同外域的逐对统一正距离。两球精确层势构造给真实回流，并推广至任意非空物理背景的每个非空外域开集：先选定一个合适球心，随后添加所有足够小半径的分离球均可产生回流，完整远场变化首项明确非零，障碍闭包和远场可逼近原对象。这个结论没有生成同数据对。
 
-直接物理路线证明了无界公共外域可达接触点的相切重合和横截有理角限制，包含任意 C∞ 平坦接触；隐藏接触未分类，分离边界及允许的可达有理角相交尚未排除，未得到完整唯一性。另有显式解析双零边界族，全部有限 jets 整而共同全局半径零，足够小正参数下不能另选 entire+outgoing 分解。这个辅助反检验具有不同首阶，不是原平面反例。
+辅助双外域分支例子明确缺完整Dirichlet条件。另有真实球Green场对指定整球单Dirac像源引理的完整反驳，以及任意幅度高阶解析零图在幅度5同时匹配光学改写后的共轭平移矩及非共轭平移矩的精确构造；后者仍违反光学定理和改写前的 extinction 式、缺原平面入射。旧有限源、时反演、对称和基本应力结果经完整针对性比较后标为重发现，不计新结论。
 
-五个完整 native fresh 请求及完整输出见 continuation_010/VERIFICATION_INDEX.md。实际计算、失败/修订、M59历史 live-log 哈希例外及非终止hook记录保留。没有 Lean 定理构建或公理审计；可见配置 Astra/ultra，有效后端 UNVERIFIED。
+六项完整native fresh输入输出及范围见 continuation_011/VERIFICATION_INDEX.md。实际初判、两次原生研究、严格推导、失败路线、原作者修订和全部终态绑定保存。没有 Lean 定理构建或公理审计；可见配置 Astra/ultra，有效后端 UNVERIFIED。
 
-保持同一作者分支；4168个旧relay Git文件中六个滚动入口备份，其余4162份冻结。新材料只在 continuation_010。实际index/HEAD、两级清单和未修改仓库规则检查在文稿生成后执行，最终回执另存。没有安装升级、购买、控制器重置兑换、付费fallback、模型降级、B修改或合并。
+保留4509个既有relay文件，六个滚动入口原样备份，4503份科学文件冻结，新材料仅在continuation_011。实际index/HEAD、完整两级清单和未改动仓库规则在文稿生成后执行；最终远端发布回执另存。用户自行重置，控制器兑换零次；没有安装升级、购买、付费fallback、模型降级、B修改或合并。
 
-完整入口：research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_010/RESULT.md。
+完整入口：research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_011/RESULT.md。

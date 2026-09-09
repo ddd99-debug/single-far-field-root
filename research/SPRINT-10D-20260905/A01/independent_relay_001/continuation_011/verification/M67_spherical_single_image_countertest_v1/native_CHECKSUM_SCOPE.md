@@ -1,0 +1,1 @@
+CHECKSUMS.sha256 covers the stable files listed in it, including the verified JSON, reports, source extraction, rendered pages and retrieval records. It excludes CHECKSUMS.sha256 itself and the live runtime-owned log.md, which is held open by the running harness. No mathematical claim depends on that live transcript.

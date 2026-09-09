@@ -1,0 +1,47 @@
+--- before/.runtime/freeze_c011.py
++++ after/.runtime/freeze_c011.py
+@@ -30,7 +30,7 @@
+  if any(re.match(br'^[ \t]* \t',line) for line in s.splitlines()):flags.append('-space-before-tab')
+  if flags:rules.append(p.relative_to(relay).as_posix()+' whitespace=cr-at-eol,'+','.join(flags))
+ old=(c/'baseline_controller/.gitattributes').read_text(encoding='utf-8')
+-(relay/'.gitattributes').write_text(old+'\n# Preserve exact continuation 010 source bytes; file-specific observed whitespace.\n'+'\n'.join(rules)+'\n',encoding='utf-8')
++(relay/'.gitattributes').write_text(old+'\n# Preserve exact continuation 011 source bytes; file-specific observed whitespace.\n'+'\n'.join(rules)+'\n',encoding='utf-8')
+ for root in [c,relay]:
+  target=root/'CHECKSUMS.sha256'
+  selected=sorted(relay/n for n in names if (relay/n).is_relative_to(root) and relay/n!=target)
+--- before/.runtime/final_validation_c011.py
++++ after/.runtime/final_validation_c011.py
+@@ -8,6 +8,7 @@
+ assert head != 'c9c3c0aa135da936e4cd8fc5ed5af2e9d1e7676e'
+ assert not subprocess.check_output(['git','status','--porcelain'],cwd=repo).strip()
+ script=repo/'scripts/validate_pr_policy.py';original=sha(script)
++assert original=='760916468ccb40dd59db46078959265cc25b8679593ee5b74d672bd92740e7a0', 'Repository policy bytes must remain frozen'
+ env=dict(os.environ);n=int(env.get('GIT_CONFIG_COUNT','0'))
+ env['GIT_CONFIG_COUNT']=str(n+1);env['GIT_CONFIG_KEY_'+str(n)]='core.longpaths';env['GIT_CONFIG_VALUE_'+str(n)]='true'
+ record={'started_utc':datetime.now(timezone.utc).isoformat(),'head':head,'unchanged_repository_policy_script_sha256':original,'previous_failure_receipts':[],'configuration':'core.longpaths=true only in validation child process','persistent_configuration_changed':False,'proof_request_response_or_certificate_changed':False}
+--- before/.runtime/github_continuation011.py
++++ after/.runtime/github_continuation011.py
+@@ -33,6 +33,12 @@
+  save(relay/'continuation_011/inputs/PREPUBLICATION_INPUT.json',record);print(json.dumps(record))
+ elif sys.argv[1]=='publish':
+  assert p['head']['sha']==head
++ assert not subprocess.check_output(['git','status','--porcelain'],cwd=repo).strip(), 'Publication requires clean reviewed worktree'
++ base=relay.relative_to(repo).as_posix()
++ published_pr_body=subprocess.check_output(['git','show',head+':'+base+'/PR_BODY.md'],cwd=repo).decode('utf-8')
++ published_issue_report=subprocess.check_output(['git','show',head+':'+base+'/continuation_011/ISSUE_REPORT.md'],cwd=repo).decode('utf-8')
++ assert published_pr_body==(relay/'PR_BODY.md').read_text(encoding='utf-8')
++ assert published_issue_report==(relay/'continuation_011/ISSUE_REPORT.md').read_text(encoding='utf-8')
+  old=json.loads((private/'old_comment.json').read_text(encoding='utf-8'));current=api('issues/comments/5585525216')
+  assert current['body']==old['body'],'Consolidated comment changed; inspect before editing'
+  issue=api('issues/89');entry=json.loads((relay/'continuation_011/inputs/CURRENT_INPUT.json').read_text(encoding='utf-8'))
+@@ -43,8 +49,8 @@
+  tree=json.loads((private/'final_committed_tree.stdout.txt').read_text(encoding='utf-8'))
+  assert final['head']==tree['head_observed']==head and final['status']=='PASS_PUBLICATION_INTEGRITY_AND_REPOSITORY_POLICY'
+  assert final['final_pr_policy']['exit_code']==0 and tree['status']=='PASS_PUBLICATION_INTEGRITY'
+- changed=api('pulls/91',{'title':'A01 independent relay: hidden exterior separation and physical backflow','body':(relay/'PR_BODY.md').read_text(encoding='utf-8')},'PATCH')
+- report=(relay/'continuation_011/ISSUE_REPORT.md').read_text(encoding='utf-8').replace('CURRENT_COMMIT_SHA',head)
++ changed=api('pulls/91',{'title':'A01 independent relay: hidden exterior separation and physical backflow','body':published_pr_body},'PATCH')
++ report=published_issue_report.replace('CURRENT_COMMIT_SHA',head)
+  report+='\n\n本机提交树与两级校验清单核验通过：实际'+str(tree['published_relay_files'])+'个relay文件，其中本轮'+str(tree['published_continuation_files'])+'个。未改动的仓库规则脚本完整通过；局部数学验证与发布完整性检查均不等于原始 Goal 完成。\n'
+  report+='\n\n<details>\n<summary>此前 c9c3c0a 集中报告（原样保留）</summary>\n\n'+old['body']+'\n\n</details>\n'
+  assert len(report)<65536
