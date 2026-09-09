@@ -1,57 +1,52 @@
-# A01 continuation 011 — complete research checkpoint, original Goal open
+# A01 continuation 012 — current input and research checkpoint
 
-CONTRACT_REVISION=A_INDEPENDENT_RELAY_V1_20260908; DEVICE=A.
-Visible model gpt-6-astra / ultra; effective backend UNVERIFIED.
-Original Goal ACTIVE / UNRESOLVED. No original full uniqueness proof or
-exact same-plane physical counterpair has been established.
+**Current mathematical state, 2026-09-09 06:40 UTC:** both native research stages
+and all five complete fresh checks M69–M73 have finished; every handle is consumed.
+There is no live native job to restart or poll. Original Goal ACTIVE / UNRESOLVED.
+Publication is being finalized. Before any publication replay, read the actual
+`.runtime/publication/continuation012/FINAL_READBACK.json` if present and compare
+local/remote HEAD. The chronological entries below preserve their original times;
+earlier launch and pending-verdict statements are historical snapshots.
 
-Read continuation_011/RESULT.md, VERIFICATION_INDEX.md, and the actual
-complete proofs. M63–M68 are six terminal complete fresh correct/0/0
-requests, each with full scope, source/response/native bindings and
-terminal checksum audit. All native lead and HTTP handles are consumed.
-No local PASS, report, or process exit closes the original Goal.
+Original Goal ACTIVE / UNRESOLVED. CONTRACT_REVISION=A_INDEPENDENT_RELAY_V1_20260908;
+Device A; gpt-6-astra / ultra; effective backend UNVERIFIED. Previous turn:progress.
+Current published HEAD cbc31110bc4738c0203b4244ccc22937d6f030b0; same author branch
+and PR91. C011 and earlier scientific bytes frozen,4818baseline files,6backups.
 
-The same fresh native session 01a08429-2481-7033-92cd-317a0106ccbb ran
-first pass70357 and official resumed pass75036, both actual exit0.
-The source snapshots and all failed/alternate derivations are preserved.
-The initial judgment predates selective old-proof exposure.
+Read continuation_012/INITIAL_RESEARCH_STATE.md and inputs/. Two bounded
+helpers are actually assigned ellipsoid-eigenspace global extension and
+smooth zero-surface analyticity, in .runtime/c012_ellipsoid_extension and
+.runtime/c012_smooth_zero_geometry. No new conclusion is accepted.
+The new native lead input is prepared; inspect the actual launch receipt
+before saying it runs. Health/doctor handle30354 was actually started.
 
-Physical delta: hidden overlap is uniformly separated for each equal-data
-pair; two analytic balls can have backflow; every nonempty physical
-background has an open dense set of points with nonzero transverse
-current. In every nonempty exterior open set, first choose a suitable
-fixed centre; all sufficiently small added-ball radii then produce
-backflow with strictly NONZERO first-order far-field change.
-The convergent data are not identical.
+No original full proof/counterpair or new fresh verdict yet. User manually
+reset earlier;7-percent entry usage,1 remaining card,0 controller redemptions.
+No B, install/upgrade, purchase, paid fallback, Goal mutation or merge.
 
-Auxiliary countertests: two smooth branch geometries explicitly fail
-Dirichlet everywhere; the exact whole-ball single-Dirac reflection
-assertion is false for an actual outgoing Green field; high radial
-graphs at amplitude5 match the optically rewritten conjugated moment
-and the nonconjugated moment, but fail both the scalar optical theorem
-and the pre-optical extinction form. None is an original physical
-counterpair. The M67
-fresh source is the exact WIAS version; the author-hosted journal copy
-comparison is separate and does not claim no later correction exists.
 
-The arbitrary closed zero boundary inside a physical exterior remains
-unexcluded/unrealized; adding a disjoint component is only one original
-subcase. Finite dimensional eigenspaces do not imply finite angular
-support. Complete old N2/N3/M1/M12/M14/M31 and C007 comparisons delimit
-rediscoveries. C010 canonical analytic realization and outgoing
-convergence remain preserved; actual entire-incidence growth remains open.
+Actual launch: native C012 fresh session01a0848b-e114-7631-b021-2fc25584b009
+started2026-09-09T05:02:33.4199118Z with actual exec handle7203, Astra/ultra.
+Do not duplicate; poll that handle for actual liveness. Health/doctor30354
+consumedexit0; verifier8093 healthy; local/upstream Rethlas/Horizon match,
+existing dirty files preserved. mathlib85e3a25e006c35636f0e53b0e9296caca2685bc0.
+No C012 Lean theorem build or axiom audit. Nonfatal banner warnings retained.
+The smooth-zero-surface helper found the exact key theorem already in M32;
+it is checking the complete old proof rather than claiming a rediscovery
+new. The ellipsoid helper is testing a commuting-operator/hyperbolic global
+continuation mechanism; no full conclusion accepted or fresh request yet.
 
-Continue from these complete concrete inputs or change method. New
-unproved hypotheses may be tested, with no preverified-idea gate.
-Do not simply rerun old blocked reports or repeat local requests.
-No B actions, installations/upgrades, purchases, extra paid APIs,
-model downgrades or merge. User manually reset; controller redeemed zero.
-No C011 Lean theorem build or axiom audit; environment checks are not proofs.
 
-Previous published HEAD c9c3c0aa135da936e4cd8fc5ed5af2e9d1e7676e;
-same author/sprint10d-a01-independent-control and PR91.
-C010 and earlier science frozen:4509 baseline files, six exact rolling
-backups,4503 immutable science files. New work only continuation_011.
-Final actual commit/push/CI/readback receipts, executed after this text
-was written, are under .runtime/publication/continuation011/.
-Inspect those actual receipts before claiming publication completion.
+Verified checkpoint 2026-09-09T05:38:23.477271+00:00: M69/M70/M71 actual transports all consumed exit0, correct/0/0. All complete native prompt bindings and private checksum sets checked. Same-session postcomparison actually started05:33:35 UTC with handle25508; it is active, do not duplicate. First-pass61checksumrows all match. C012 publication not yet performed; original Goal ACTIVE / UNRESOLVED.
+
+
+Checkpoint 2026-09-09T06:00:36.489821+00:00: actual postcomparison25508 consumed exit0 (finished05:58:52 UTC). All59 private native checksum rows match; complete source/selected proof exports bound. New exact physical zero-vector-force/all-origin-torque satellite main proof remains SHA6c03ccb3521e549e0a1713418738687e50979eb8d3c79eeedea9982bcc311da5. Fresh M72 actually runs under handle35550, started05:55:44 UTC; do not duplicate. Its statement also mentions a separate old total-force support claim whose complete proof was not appended; inspect full fresh reconstruction before claiming complete-statement closure. Whole main proof, exact Fraction replay and independent complete author review are recorded, no PDE certification inferred from arithmetic. C012 remains unpublished; original Goal ACTIVE/UNRESOLVED. No B/environment/reset/merge changes.
+
+
+Checkpoint 2026-09-09T06:13:55.686419+00:00: M72 actual handle35550 consumed exit0, correct/0/0. Root read the entire native RESULT, 21-statement/four-source sequential audit and both complete independent slices. Fresh retrieved and fully checked the separately cited old 13476-byte momentum proof; original request was not rewritten. Native checksum observation has35 matching non-log rows and1 terminal-log mismatch; original manifest retained, separate controller final-log snapshot and exact observation saved. No mathematical/source/request/verdict bytes repaired. Allfour scoped checks recorded. A bounded new public-primary2026ATD coefficient/curvature test is active; no new fresh request yet. C012 not yet committed/published. Original Goal ACTIVE/UNRESOLVED.
+
+
+Checkpoint 2026-09-09T06:20:17.143529+00:00: full new ATD2026 cone/G/D/curvature statement3544B and proof17159B were read, independently recomputed and byte-exact submitted as M73; author source hash654480d8e9182e1524c69734616e6cbaf9fec8863bb9dce0f9f9e72a0d7cb623. Actual handle46204 ACTIVE, started06:17:26 UTC. Do not duplicate. Both native generation phases and M69-72 are terminal. No M73 verdict yet. Local-identity test fields are not claimed to be physical obstacle fields or main-theorem counterexamples. Same PR91/comment5585525216 publication still pending after final scope review, actual index/HEAD/policy gates. All actual inputs, sources and author freeze records saved. Original Goal ACTIVE/UNRESOLVED.
+
+
+Prepublication mathematical checkpoint 2026-09-09T06:34:26.678856+00:00: both native generation stages and allfive fresh requests are actually terminal and consumed. M69-73 complete scoped correct/0/0; no original theorem/counterpair. M73 full native RESULT and both ancillary audit reports read; 73 native checksum rows match with live log explicitly excluded. Source-lane AUDIT_FAILED is about tested source formulas, not rejection of M73. No native session remains to poll/restart. Final full scientific report is continuation_012/RESULT.md. Next publication actions: final scope addendum, exact export inventory, freeze, actual index gate, same-author commit, committed HEAD plus unchanged PR policy, push, samePR91/comment5585525216 update, CI and exact readback. Before doing any of those again on resume, inspect .runtime/publication/continuation012/FINAL_READBACK.json and actualGit/remoteHEAD; publication may already have completed after this frozen checkpoint. Preserve all earlier raw requests/proofs/reports and original Goal ACTIVE. No B/installation/API purchase/reset redemption/merge.
