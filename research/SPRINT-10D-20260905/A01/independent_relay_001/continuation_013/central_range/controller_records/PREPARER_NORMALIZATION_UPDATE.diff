@@ -1,0 +1,153 @@
+--- prepare_m79_before_normalization.py
++++ prepare_m79.py
+@@ -14,6 +14,7 @@
+ REFS = GEN/'data'/(PID+'.refs')
+ LOGS = GEN/'logs'/PID
+ MEM = GEN/'memory'/PID
++NORMALIZATION = RELAY/'.runtime/c013_m79_normalization'
+ DEST = RELAY/'continuation_013/central_range'
+ CANDIDATE = 'M79_all_tangent_classification_and_invariant_second_order_range'
+ VALIDATOR = RELAY/'continuation_013/runtime/validate_continuation.py'
+@@ -30,11 +31,20 @@
+     'preserve_and_freeze.py':'d2626bb83d9b427cefb233eb71f75d77a80b85f32f3286a63e8cc07491a0da68',
+ }
+ EXPECTED_STATUS = 'b3600d765dd96d05c3c1567e5da59ce0afd2f26ae5735112a7bfb00f7faf476a'
++NORMALIZED_EXPECTED = {
++    'build_normalized.py':'abe67e6fab4168fc9286e1a0398d24490d8a2ee90f43c411bca979b598157be6',
++    'DERIVATIVE_NOTATION_CLARIFICATION.md':'333042c325522376df8a5823eebe0be857cc5729501b3eaa32415403a6ee28fc',
++    'NORMALIZATION_BINDING.json':'0322a8b603595ae2fb78c6a9b8557284a28e10b71409273cce9573e715475271',
++    'NORMALIZED_STATEMENT.md':'580127d1fc574e755092f03f07b98b80b7defe86fa3d8ff822f9bbd7b42d1093',
++    'STATEMENT_NORMALIZATION.diff':'c01284fc1803e8d60c04a8e7cb101a53e991709537a201e2e70d5f1936ee470b',
++}
+ CONTROLLER_FILES = ['prepare_m79.py','FRESH_SCOPE.txt','README.md',
+     'ROOT_FINAL_SOURCE_AUTHORIZATION.md','EXPORT_PLAN.json','ASSEMBLY_AUDIT.json',
+     'NATIVE_MANIFEST_AUDIT.json','REPLAY_RECORD_AUDIT.json','m79_spec.json',
+     'REQUEST_PREVIEW_BINDING.json','HELPER_V1_TO_V2.diff','HELPER_REPORT_V1_TO_V2.diff',
+-    'PREPARE_REPORT.md','DRY_RUN_CHECK.json','PREPARATION_CHECKSUMS.sha256']
++    'PREPARE_REPORT.md','DRY_RUN_CHECK.json','prepare_m79_before_normalization.py',
++    'PREPARER_NORMALIZATION_UPDATE.diff','FINAL_NORMALIZATION_AUDIT.json',
++    'AUDIT.log.txt','PREPARATION_CHECKSUMS.sha256']
+ 
+ def digest(raw): return hashlib.sha256(raw).hexdigest()
+ def sha(p): return digest(p.read_bytes())
+@@ -177,6 +187,31 @@
+     if isinstance(value,list):return any(forbidden_record(x) for x in value)
+     return False
+ 
++def normalization_check():
++    for name,wanted in NORMALIZED_EXPECTED.items():assert sha(NORMALIZATION/name)==wanted,name
++    tree=ast.parse(text(NORMALIZATION/'build_normalized.py'))
++    strings={t.id:ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
++        for t in n.targets if isinstance(t,ast.Name) and t.id in ('old','new')}
++    raw=(SRC/'STATEMENT.md').read_bytes();normalized=(NORMALIZATION/'NORMALIZED_STATEMENT.md').read_bytes()
++    assert raw.count(strings['old'])==1
++    assert raw.replace(strings['old'],strings['new'],1)==normalized
++    diff=''.join(difflib.unified_diff(raw.decode('utf-8').splitlines(True),normalized.decode('utf-8').splitlines(True),
++        fromfile='author/STATEMENT.md',tofile='controller/NORMALIZED_STATEMENT.md'))
++    assert diff.encode('utf-8')==(NORMALIZATION/'STATEMENT_NORMALIZATION.diff').read_bytes()
++    binding=jread(NORMALIZATION/'NORMALIZATION_BINDING.json')
++    assert binding['source_relative']==rel(SRC/'STATEMENT.md') and binding['source_sha256']==digest(raw)
++    assert binding['source_bytes']==len(raw)==6629
++    assert binding['normalized_sha256']==digest(normalized) and binding['normalized_bytes']==len(normalized)==6797
++    assert binding['replacement_count']==1 and binding['all_other_original_bytes_preserved']
++    assert binding['original_statement_and_complete_proof_modified'] is False
++    assert sha(SRC/'PROOF.md')==EXPECTED['PROOF.md']
++    return {'source_statement_sha256':digest(raw),'normalized_statement_sha256':digest(normalized),
++        'normalized_statement_bytes':len(normalized),'single_exact_byte_replacement_verified':True,
++        'exact_diff_reconstructed':True,'unchanged_complete_proof_sha256':EXPECTED['PROOF.md'],
++        'clarification_sha256':NORMALIZED_EXPECTED['DERIVATIVE_NOTATION_CLARIFICATION.md'],
++        'all_five_controller_sources_hash_bound':True,
++        'scope':'Explicit root preflight amendment of Conclusion 1; fresh acceptance target is the complete normalized statement plus unchanged full proof and complete clarification. Literal original statement retained as history, not submitted as an accepted assertion.'}
++
+ def collect():
+     statusp=LOGS/'run_status.json';assert sha(statusp)==EXPECTED_STATUS
+     status=jread(statusp);assert status['state']=='terminal' and status['exit_code']==0
+@@ -196,7 +231,7 @@
+         assert record['manifest_sha256']==actual['manifest_sha256'] and record['entries']==actual['count']
+         assert record['checked']==[{'path':(RELAY/r['source_relative']).relative_to(GEN).as_posix(),'sha256':r['sha256']} for r in actual['entries']]
+     assert len(preservation['reports'])==5
+-    assembly=assembly_check();replay=replay_check()
++    assembly=assembly_check();replay=replay_check();normalization=normalization_check()
+     frozen={r['source_relative'] for r in main['entries']}
+     files=[];excerpts=[];excluded=[];seen_sources=set()
+     def target_name(desired):
+@@ -244,6 +279,8 @@
+     for n in ['obtain-immediate-conclusions','direct-proving','construct-counterexamples','search-math-results']:
+         add(GEN/'.agents/skills'/n/'SKILL.md','native_records/skills/'+n+'/SKILL.md','actual locally applied native workflow instruction')
+     for m in old:add(RELAY/m['manifest'],'native_records/earlier_manifests/'+Path(m['manifest']).parent.name+'.sha256','complete retained original freeze')
++    for name in sorted(NORMALIZED_EXPECTED):
++        add(NORMALIZATION/name,'controller_normalization/'+name,'complete explicit root statement amendment, clarification and exact byte provenance')
+     assert frozen<={r['source_relative'] for r in files}|{r['source_relative'] for r in excluded}
+     assert len({r['export_relative'].casefold() for r in files+excerpts})==len(files)+len(excerpts)
+     manifests_found={rel(p) for b in [SRC,REFS] for p in b.rglob('CHECKSUMS.sha256')}
+@@ -251,13 +288,16 @@
+     return {'candidate':CANDIDATE,'destination_relative_to_relay':rel(DEST),'terminal_status':status,
+         'terminal_status_sha256':EXPECTED_STATUS,'main_manifest':main,'nested_manifests':nested,
+         'old_manifests':old,'all_discovered_current_manifests_checked':True,'all_frozen_entries_accounted_for':True,
+-        'assembly':assembly,'replay':replay,'files':files,'excerpts':excerpts,'excluded_private_files':excluded,
++        'assembly':assembly,'replay':replay,'normalization':normalization,
++        'files':files,'excerpts':excerpts,'excluded_private_files':excluded,
+         'governing_tools':[{'source_relative':rel(p),'sha256':sha(p),'bytes':p.stat().st_size} for p in [VALIDATOR,SUBMITTER,M78_PREPARER]],
+         'public_export_executed':False,'native_verifier_submitted':False,'mathematical_acceptance_claimed':False,
+         'authorization':'Root explicitly authorized final preparation after actual terminal exit0. Existing user authorization covers this same continuation_013 public directory; root alone reviews and executes local export/submission. No new user permission needed.',
+         'noncyclic':'Original generation-cwd and helper/audit-relative source manifests are copied unchanged. Canonical source/export mappings are in EXPORT_BINDING; EXPORT_CHECKSUMS excludes itself and is never hashed by that binding.'}
+ 
+-APPEND=['SOURCES.md','FAILURES.md','COMPARISON.md','REPRODUCE.md','STATE_DELTA.json',
++APPEND=['STATEMENT.md','controller_normalization/DERIVATIVE_NOTATION_CLARIFICATION.md',
++    'controller_normalization/STATEMENT_NORMALIZATION.diff','controller_normalization/NORMALIZATION_BINDING.json',
++    'SOURCES.md','FAILURES.md','COMPARISON.md','REPRODUCE.md','STATE_DELTA.json',
+     'kernel_helper/REPRODUCE.md','kernel_helper/STATE_DELTA.json','kernel_helper/check_algebra_v1.py',
+     'kernel_helper/EXACT_ALGEBRA.json','kernel_helper/EXACT_ALGEBRA.stdout.txt','kernel_helper/EXACT_ALGEBRA_V2.stdout.txt',
+     'support/m78/SOURCES.md','support/m78/FAILURES.md','support/m78/REPRODUCE.md',
+@@ -272,13 +312,14 @@
+ def make_spec(plan):
+     lookup={r['original_relative_path']:r for r in plan['files']}
+     return {'candidate':CANDIDATE,'author_source':rel(DEST/'PROOF.md'),'author_source_sha256':EXPECTED['PROOF.md'],
+-        'statement_source':rel(DEST/'STATEMENT.md'),'statement_source_sha256':EXPECTED['STATEMENT.md'],
++        'statement_source':rel(DEST/'controller_normalization/NORMALIZED_STATEMENT.md'),
++        'statement_source_sha256':NORMALIZED_EXPECTED['NORMALIZED_STATEMENT.md'],
+         'append_complete_files':[{'path':rel(DEST/lookup[n]['export_relative']),'sha256':lookup[n]['export_sha256']} for n in APPEND],
+         'fresh_scope':text(HERE/'FRESH_SCOPE.txt')}
+ 
+ def request_preview(plan,spec):
+     lookup={rel(DEST/r['export_relative']):RELAY/r['source_relative'] for r in plan['files']}
+-    statement=text(SRC/'STATEMENT.md');proof=text(SRC/'PROOF.md')
++    statement=text(NORMALIZATION/'NORMALIZED_STATEMENT.md');proof=text(SRC/'PROOF.md')
+     for item in spec['append_complete_files']:
+         p=lookup[item['path']]
+         assert sha(p)==item['sha256']
+@@ -296,6 +337,8 @@
+         'append_complete_file_count':len(APPEND),'submitter_sha256':sha(SUBMITTER),
+         'direct_full_family_json_count':0,'full_family_export_count':2,
+         'direct_inverse_bound_rows':8253,'every_inverse_row_requires_fresh_recomputation':True,
++        'statement_acceptance_target':'Complete explicitly normalized statement; original author statement appended only as disclosed history.',
++        'complete_original_proof_unchanged':True,'complete_clarification_diff_binding_appended':True,
+         'request_written_or_sent':False,'scope':'Exact read/append/JSON emulation of the existing submitter, with Windows text newline translation explicitly accounted for. No request directory created.'}
+ 
+ def payload_base(plan):
+@@ -321,6 +364,7 @@
+         'excluded_private_files':plan['excluded_private_files'],'native_terminal_status_sha256':EXPECTED_STATUS,
+         'native_manifest_sha256':EXPECTED['CHECKSUMS.sha256'],'noncyclic':plan['noncyclic'],
+         'source_assembly_is_normalized':True,'whole_source_exports_are_byte_exact':True,
++        'explicit_statement_amendment':plan['normalization'],
+         'mathematical_acceptance_claimed':False,'native_verifier_submitted':False}
+     payload['EXPORT_BINDING.json']=encode(binding)
+     validator=load_module('m79_public_validator',VALIDATOR)
+@@ -337,6 +381,7 @@
+     put('ASSEMBLY_AUDIT.json',plan['assembly'])
+     put('NATIVE_MANIFEST_AUDIT.json',{k:plan[k] for k in ['terminal_status','terminal_status_sha256','main_manifest','nested_manifests','old_manifests']})
+     put('REPLAY_RECORD_AUDIT.json',plan['replay'])
++    put('FINAL_NORMALIZATION_AUDIT.json',plan['normalization'])
+     spec=make_spec(plan);put('m79_spec.json',spec);put('REQUEST_PREVIEW_BINDING.json',request_preview(plan,spec))
+     for a,b,n in [('check_algebra_v1.py','check_algebra.py','HELPER_V1_TO_V2.diff'),
+                   ('EXACT_ALGEBRA.json','EXACT_ALGEBRA_V2.json','HELPER_REPORT_V1_TO_V2.diff')]:
+@@ -349,7 +394,8 @@
+         'old_manifest_rows':[m['count'] for m in plan['old_manifests']],
+         'nested_manifest_rows':[m['count'] for m in plan['nested_manifests']],
+         'planned_native_payload_plus_binding_and_checksum':len(payload),
+-        'later_controller_whole_files':len(CONTROLLER_FILES),'isolated_unmodified_validator_result':check})
++        'later_controller_whole_files':len(CONTROLLER_FILES),'isolated_unmodified_validator_result':check,
++        'complete_normalized_statement_bound':True,'original_statement_and_proof_unchanged':True})
+     print(json.dumps({'prepared':True,'exported':False,'submitted':False,'main_rows':plan['main_manifest']['count'],
+         'whole_files':len(plan['files']),'excerpts':len(plan['excerpts']),'proof_bytes':304744,'assembly_sources':15,
+         'compact_rows_checked':8253,'candidate':CANDIDATE}))

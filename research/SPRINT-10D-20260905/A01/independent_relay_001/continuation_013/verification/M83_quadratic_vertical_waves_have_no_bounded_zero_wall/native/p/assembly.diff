@@ -1,0 +1,47 @@
+--- logs/assembly_attempt_1.py.txt
++++ logs/assembly_attempt_2.py.txt
+@@ -74,7 +74,7 @@
+     }
+     write_new("STATE_DELTA.json", json.dumps(delta, ensure_ascii=False, indent=2) + "\n")
+ 
+-    diagram = '''flowchart TD
++    diagram = """flowchart TD
+     H["T1 exact global hypotheses and alleged bounded zero wall"] --> S1["Section 1: nonzero phase and trapped global positive component N"]
+     S1 --> S2["Section 2: finite maximal positive fibers; v = -u_YY > 0; v_Y = 0"]
+     S1 --> S3["Section 3: compact superlevels and truncations; u in H_0^1; energy identity"]
+@@ -96,7 +96,7 @@
+     S --> SEP
+     F["Five-row manifest and read-only check"] --> B["Byte integrity evidence only"]
+     X["Physical exterior total field"] -. "UNPROVED: entire and directional-polynomial extension" .-> H
+-'''
++"""
+     write_new("DEPENDENCY_GRAPH.mmd", diagram)
+ 
+     report = [
+--- logs/assembly_attempt_2.py.txt
++++ logs/assembly_attempt_3.py.txt
+@@ -38,7 +38,7 @@
+     assert len(statements) == 10 and len(references) == 1
+ 
+     events = records("events")
+-    freeze = next(entry["record"] for entry in events if entry["record"].get("event") == "frozen_source_readonly_check")
++    freeze = next(entry["record"] for entry in events if entry.get("record", {}).get("event") == "frozen_source_readonly_check")
+     raw = freeze["result"]
+     integrity = json.loads(raw["output"])
+     assert raw["exit_code"] == 0 and integrity["manifest_rows"] == 5
+--- logs/assembly_attempt_3.py.txt
++++ assemble_audit.py
+@@ -126,11 +126,11 @@
+         "Read the exact STATEMENT.md and all eight sections of PROOF.md in the unchanged source directory ../c013_quadratic_vertical_exploration relative to the verification workspace. The source hashes are recorded in logs/freeze_check.stdout.json. Reconstruct the deductions in the ten ordered statement-check records and inspect the single external-reference inventory record. These are analytic verification records, not a numerical proof program.\n",
+         "For byte integrity, from the verification workspace run:\n",
+         "```powershell\n& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' -B '../c013_quadratic_vertical_exploration/freeze_packet.py' --check\n```\n",
+-        "Run the original checker at that source path: the copy in logs is a source archive and has a different directory base. Do not rerun --freeze on the source. The artifact assembler only formats and checks existing verifier records; it performs no mathematical calculation and uses exclusive creation for its report outputs. CHECKSUMS.sha256 covers all regular files in this output directory except itself.\n",
++        "Run the original checker at that source path: the copy in logs is a source archive and has a different directory base. Do not rerun --freeze on the source. The artifact assembler only formats and checks existing verifier records; it performs no mathematical calculation and uses exclusive creation for its report outputs. CHECKSUMS.sha256 covers the stable regular files in this output directory, excluding itself and the runtime-managed live log.md.\n",
+     ])
+     write_new("RESULT.md", "\n".join(report))
+ 
+-    paths = sorted(path for path in BASE.rglob("*") if path.is_file() and path.name != "CHECKSUMS.sha256")
++    paths = sorted(path for path in BASE.rglob("*") if path.is_file() and path != BASE / "CHECKSUMS.sha256" and path != BASE / "log.md")
+     manifest = "".join(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(BASE).as_posix()}\n" for path in paths)
+     write_new("CHECKSUMS.sha256", manifest)
+     print(json.dumps({"status": "written", "run_id": RUN_ID, "native_verdict": payload["verdict"], "output_files_hashed": len(paths), "statement_records": len(statements), "critical_errors": len(critical), "gaps": len(gaps)}, indent=2))

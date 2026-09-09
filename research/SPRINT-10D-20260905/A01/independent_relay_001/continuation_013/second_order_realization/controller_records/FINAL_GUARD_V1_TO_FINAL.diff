@@ -1,0 +1,13 @@
+--- retained_versions/certify_second_order_load_v1.py
++++ certify_second_order_load.py
+@@ -20,7 +20,9 @@
+ ns=runpy.run_path(str(probe),run_name='__main__')
+ N=ns['N']; a=ns['a']; b=ns['b']; S=ns['S']; Y=ns['Y']; X=ns['X']
+ assert N==448 and a/b>arb(1)/2
+-assert max(abs(v) for v in S)<10**6
++# Test every enclosure separately. Python max on ball comparisons is not
++# itself a certified supremum operation when interval order is undecided.
++assert all(abs(v)<10**6 for v in S)
+ 
+ def D(l): return prod(range(1,2*l,2))
+ def E(l): return D(l)*(2*l+1)

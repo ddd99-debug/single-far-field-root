@@ -1,0 +1,101 @@
+--- preparer_attempt_1/export_m80.py
++++ final_preparer/export_m80.py
+@@ -242,8 +242,15 @@
+     assert b"supplied auxiliary code hash mismatch" in block
+     assert b"bb98c5f193f64f2ca0b24290cda6d6e9f72cea801b8af1676b3e7bea5f88b8e8" in block
+     footer_matches=list(re.finditer(rb"(?m)^\d{4}-\d\d-\d\dT[^\r\n]+WARN[^\r\n]+after_agent hook failed[^\r\n]*",log))
+-    assert len(footer_matches)==1
+-    footer_start=footer_matches[0].start()
++    assert len(footer_matches)==3
++    for i,warning in enumerate(footer_matches[:-1],1):
++        warning_end=log.find(b"\n",warning.end())+1
++        assert warning_end>warning.end()
++        row,_=excerpt_record(RELAY,run/"log.md",log,out,
++            "log/hook_"+str(i)+".txt",warning.start(),warning_end,
++            record_scope="Complete earlier native after_agent hook warning line.")
++        excerpts.append(row)
++    footer_start=footer_matches[-1].start()
+     footer=log[footer_start:]
+     assert b"os error 206" in footer and b"tokens used" in footer
+     token_line=re.search(rb"(?m)^tokens used\r?\n([0-9,]+)\r?\n",footer)
+@@ -277,7 +284,7 @@
+         "mathematical_acceptance_by_preparer":False,"original_goal_completed":False}
+     assert native["verdict"]=="correct" and not report["critical_errors"] and not report["gaps"]
+     assert len({r["export_relative"].casefold() for r in files+excerpts})==len(files)+len(excerpts)
+-    assert len(files)==39 and len(excerpts)==3
++    assert len(files)==39 and len(excerpts)==5
+     source_inventory=[{"source_relative":name,"bytes":len(raw),"sha256":digest(raw),
+         "snapshot_relative":"snapshots/f"+str(i).zfill(3)+".bin"}
+         for i,(name,raw) in enumerate(sorted(SOURCES.items()),1)]
+@@ -298,6 +305,8 @@
+  "NATIVE_MANIFEST_CHECK.json":"p/manifests.json","ARITHMETIC_BYTE_OBSERVATION.json":"p/bytes.json",
+  "ARITHMETIC_SOURCE.diff":"p/code.diff","CORE_BINDING.json":"p/core.json","CORE_SOURCE.diff":"p/core.diff",
+  "SOURCE_SNAPSHOT_BINDING.json":"p/snapshot.json","COUNTS.json":"p/counts.json","README.md":"p/readme.md",
++ "PREP_ATTEMPT_1.json":"p/attempt1.json","export_m80_attempt1.py":"p/attempt1.py",
++ "PREP_SCRIPT.diff":"p/fix.diff",
+ }
+ 
+ def metadata_payload(plan):
+@@ -324,7 +333,7 @@
+     checked=mod.check_exports({plan["destination_relative_to_relay"]+"/"+n:b
+         for n,b in payload.items()},require_current=False)
+     assert checked["complete_selected_binding_rows_checked"]==len(rows)
+-    assert checked["selected_excerpt_rows_checked"]==3
++    assert checked["selected_excerpt_rows_checked"]==len(plan["excerpts"])
+     payload["EXPORT_CHECKSUMS.sha256"]=checksum_bytes(payload)
+     assert max(len(str(safe(out,name))) for name in payload)<260
+     return payload,checked
+@@ -380,8 +389,9 @@
+ by this preparer. This is a separate provenance correction, not a mathematical
+ failure and not an edit to the native correct/0/0 verdict.
+ 
+-The original footer's after_agent hook failure (Windows os error 206) is also
+-retained together with the native final JSON and reported token line. Banner
++All three after_agent hook failures (Windows os error 206) are retained:
++two earlier complete warning lines and the terminal footer together with
++the native final JSON and reported token line. Banner
+ warnings are retained in the exact banner excerpt. They are operational log
+ events; their presence is not hidden by the terminal exit 0 reported by root.
+ 
+@@ -395,15 +405,22 @@
+ checks. All ten JSONL source files (five frozen and five live) are safe whole
+ files and exported completely, with original bytes and line endings.
+ 
+-The three native-log excerpts are exact contiguous byte ranges: the complete
++The five native-log excerpts are exact contiguous byte ranges: the complete
+ initial banner; the one actual unescaped traceback including its final line
+-terminator; and the terminal warning/token/final-JSON footer. They do not
++terminator; two earlier complete hook-warning lines; and the terminal
++warning/token/final-JSON footer. They do not
+ replace the hash binding for the full private log. Full original authored
+ review records are retained independently of these excerpts.
+ 
+ ## Preparation and root-owned execution
+ 
+ Only this new private preparation directory was written by the subagent.
++The first private preparation attempt expected one after_agent warning and
++stopped before creating the export plan when it found three. Its script and
++tool-observation record are preserved as attempt 1. The corrected preparer
++retains all three warnings; PREP_SCRIPT.diff gives the complete preparation
++script change. This was a preparer assertion failure, not a native rerun or
++a change to any mathematical evidence.
+ The compatible lossless_export_core.py is copied byte-for-byte from the
+ root-read M79 preparation core; CORE_SOURCE.diff is empty and its hashes
+ are explicit. The unchanged publication validator is used only through its
+@@ -462,6 +479,11 @@
+             "first_extractor_extra_LF_bytes":1,"native_arithmetic_records":16,
+             "preparer_solver_or_native_calls":0,"public_writes":0})
+         put("README.md",make_readme(plan).encode("utf-8"))
++        prep_diff="".join(difflib.unified_diff(
++            (HERE/"export_m80_attempt1.py").read_text(encoding="utf-8").splitlines(True),
++            (HERE/"export_m80.py").read_text(encoding="utf-8").splitlines(True),
++            fromfile="preparer_attempt_1/export_m80.py",tofile="final_preparer/export_m80.py"))
++        put("PREP_SCRIPT.diff",prep_diff.encode("utf-8"))
+         payload,checked=metadata_payload(plan)
+         for name,raw in payload.items():put("preview/"+name,raw)
+         jout("PURE_BINDING_CHECK.json",{"check_scope":"Isolated byte map, not actual Git/publication",
+@@ -529,4 +551,3 @@
+ if __name__=="__main__":
+     if hasattr(sys.stdout,"reconfigure"):sys.stdout.reconfigure(encoding="utf-8")
+     main()
+-

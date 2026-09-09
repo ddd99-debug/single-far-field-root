@@ -1,0 +1,18 @@
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command '$auditDir = Join-Path (Get-Location) '"'results/20260909T120652Z_46f5a9be1db2'; "'$manifestPath = Join-Path $auditDir '"'CHECKSUMS.sha256'; "'$manifestLines = Get-Content -LiteralPath $manifestPath; $expectedNames = @(); foreach ($line in $manifestLines) { $parts = $line -split '"'  ', 2; "'$expectedNames += $parts[1]; $targetPath = Join-Path $auditDir $parts[1]; $actualHash = (Get-FileHash -LiteralPath $targetPath -Algorithm SHA256).Hash.ToLowerInvariant(); if ($actualHash -ne $parts[0]) { throw "Output hash mismatch: $($parts[1])" } }; $actualNames = @(Get-ChildItem -LiteralPath $auditDir -Recurse -File | Where-Object { $_.FullName -ne $manifestPath } | ForEach-Object { [System.IO.Path]::GetRelativePath($auditDir, $_.FullName).Replace('"'\\','/') }); if (@(Compare-Object ("'$expectedNames | Sort-Object) ($actualNames | Sort-Object)).Count -ne 0) { throw '"'Output inventory mismatch' }; "'$finalJsonPath = Join-Path $auditDir '"'verification.json'; "'$payload = Get-Content -LiteralPath $finalJsonPath -Raw | ConvertFrom-Json; if ($payload.verdict -ne '"'correct' -or "'$payload.verification_report.critical_errors.Count -ne 0 -or $payload.verification_report.gaps.Count -ne 0 -or $payload.repair_hints -ne '"'') { throw 'Verdict mismatch' }; [pscustomobject]@{ status='PASS'; verification_path="'$finalJsonPath; verification_sha256=(Get-FileHash -LiteralPath $finalJsonPath -Algorithm SHA256).Hash.ToLowerInvariant(); output_manifest_rows=$manifestLines.Count; native_verdict=$payload.verdict; required_round_files_present=((Test-Path -LiteralPath (Join-Path $auditDir '"'RESULT.md')) -and (Test-Path -LiteralPath (Join-Path "'$auditDir '"'STATE_DELTA.json')) -and (Test-Path -LiteralPath (Join-Path "'$auditDir '"'DEPENDENCY_GRAPH.mmd'))) } | ConvertTo-Json" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\verification
+ exited 1 in 286ms:
+Get-FileHash: 
+Line |
+   2 |  … tualHash = (Get-FileHash -LiteralPath $targetPath -Algorithm SHA256). …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | The process cannot access the file 'G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\verification\results\20260909T120652Z_46f5a9be1db2\log.md' because it is being used by another process.
+InvalidOperation: 
+Line |
+   2 |  …  $parts[1]; $actualHash = (Get-FileHash -LiteralPath $targetPath -Alg …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | You cannot call a method on a null-valued expression.
+Exception: 
+Line |
+   2 |  … h -ne $parts[0]) { throw "Output hash mismatch: $($parts[1])" } }; $a …
+     |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Output hash mismatch: log.md

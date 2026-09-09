@@ -1,0 +1,13 @@
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command '$auditDir = Join-Path (Get-Location) '"'results/20260909T120652Z_46f5a9be1db2'; "'$manifestPath = Join-Path $auditDir '"'CHECKSUMS.sha256'; "'$liveLogPath = Join-Path $auditDir '"'log.md'; "'$stableFiles = @(Get-ChildItem -LiteralPath $auditDir -Recurse -File | Where-Object { $_.FullName -ne $manifestPath -and $_.FullName -ne $liveLogPath } | Sort-Object FullName); $hashLines = @($stableFiles | ForEach-Object { (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() + '"'  ' + [System.IO.Path]::GetRelativePath("'$auditDir, $_.FullName).Replace('"'\\','/') }); [System.IO.File]::WriteAllText("'$manifestPath, ($hashLines -join "`n") + "`n", [System.Text.UTF8Encoding]::new($false)); foreach ($line in (Get-Content -LiteralPath $manifestPath)) { $parts = $line -split '"'  ', 2; if ((Get-FileHash -LiteralPath (Join-Path "'$auditDir $parts[1]) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $parts[0]) { throw '"'Stable output checksum mismatch' } }; "'$finalJsonPath = Join-Path $auditDir '"'verification.json'; "'$finalPayload = Get-Content -LiteralPath $finalJsonPath -Raw | ConvertFrom-Json; if ($finalPayload.verdict -ne '"'correct' -or "'$finalPayload.verification_report.critical_errors.Count -ne 0 -or $finalPayload.verification_report.gaps.Count -ne 0 -or $finalPayload.repair_hints -ne '"'') { throw 'Final verdict mismatch' }; [pscustomobject]@{status='PASS'; stable_output_manifest_rows="'$hashLines.Count; excluded_live_file='"'log.md'; verification_sha256=(Get-FileHash -LiteralPath "'$finalJsonPath -Algorithm SHA256).Hash.ToLowerInvariant(); verdict=$finalPayload.verdict; result_exists=(Test-Path -LiteralPath (Join-Path $auditDir '"'RESULT.md')); state_delta_exists=(Test-Path -LiteralPath (Join-Path "'$auditDir '"'STATE_DELTA.json')); dependency_graph_exists=(Test-Path -LiteralPath (Join-Path "'$auditDir '"'DEPENDENCY_GRAPH.mmd'))} | ConvertTo-Json" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\verification
+ succeeded in 311ms:
+{
+  "status": "PASS",
+  "stable_output_manifest_rows": 19,
+  "excluded_live_file": "log.md",
+  "verification_sha256": "c26b12ebcfcaa0a165af36fb848ddc4053f1febbee17bffff096f4fc0ce1789c",
+  "verdict": "correct",
+  "result_exists": true,
+  "state_delta_exists": true,
+  "dependency_graph_exists": true
+}

@@ -1,65 +1,34 @@
-# C012 complete native fresh checks
+# C013 当前验证入口
 
-Original Goal ACTIVE / UNRESOLVED. All five rows below are complete scoped
-theorem/proof checks, not an unrestricted inverse-obstacle proof. Visible
-configuration gpt-6-astra / ultra; effective backend UNVERIFIED. No Lean
-theorem, axiom audit or canonical promotion is claimed.
+TERMINAL_VERDICT = CHECKPOINT
+ORIGINAL_GOAL = UNRESOLVED
 
-| ID | Complete checked object | Exact limit | Native run |
-|---|---|---|---|
-| M69 | Global regular extension of every ellipsoidal Dirichlet eigenfunction and its original-plane physical exclusion | Whole CLOSED SOLID ellipsoid must lie in G; no arbitrary-zero-surface exclusion or growth claim | 20260909T051722Z_2689d55a8e51 |
-| M70 | All-class finite-dimensional angular-distribution difference kernel, plus exact actual-obstacle atomic one-dimensional kernel | Constructed pair is distinguished by EVERY single plane wave; finite dimension does not exclude delta_d generally | 20260909T052534Z_f52194a13078 |
-| M71 | Exact failure of global eigenfunction extension for arbitrarily small analytic strictly convex perturbations of a sphere | Real exterior-pole eigenfunction, not an original plane-plus-outgoing physical example | 20260909T052151Z_41d1373cfb82 |
-| M72 | Exact original-plane force-free and all-origin torque-free physical satellite with two-sided nonzero full far-field change | A component's force is zero, not the complete obstacle force; the data are strictly UNEQUAL. Constants belong to one fixed background and fixed interval | 20260909T055544Z_8eeec7a37aa0 |
-| M73 | Exact completed ATD cone/Green identities, local source-formula countertests, changed Dirichlet trace identity and curvature moments | Local analytic fields have no demonstrated physical obstacle realization; neither the source physical main theorem nor original uniqueness is refuted | 20260909T061726Z_1bec7f4651ae |
+下表区分数学判词与最后接受，范围和实际版本以 [C013 详细索引](continuation_013/VERIFICATION_INDEX.md) 为准。证据截点：2026-09-09 12:39:04 UTC。
 
-Every result is `correct`, with zero critical errors and zero gaps.
-Each verification directory preserves request.json, exact statement.md and
-proof.md, real HTTP response, TRANSPORT.json, NATIVE_RUN_BINDING.json and
-selected exact native reports. Binding compares the ENTIRE statement and
-proof with the actual native prompt and checks the response equals native
-verification.json. Private native checksums were actually rechecked, not
-assumed from their existence. Full private transcripts and source PDFs stay
-outside Git.
+| ID | 完整检查的明确范围 | 实际状态 |
+|---|---|---|
+| M74 | 双障碍的赤道正阶 D′ 核；有限测度核零，每个 δ_d 区分该对。 | correct／0／0，已接受。 |
+| M75 | 一个双分量物理障碍的节点环与周期区域；粗糙完整零迹差异区的必要条件。 | correct／0／0，已接受。 |
+| M76 v1 | 一般 v 的两个归一化错误。 | **wrong／2／0，拒绝保留。** |
+| M76 v2 | 修复后完整能量反检验；测试波没有完整有界零壁面。 | correct／0／0，仅 v2 接受。 |
+| M77 | 分离、光滑、连通、旋转零室的谱约束与实形变范围；仅投影 V。 | correct／0／0，已接受。 |
+| M78 | 固定辅助基点完整二阶 load、共振、无限光滑范围和 mode 200 界。 | correct／0／0，已接受；63＋37 条清单匹配。 |
+| M79 | 规范实际 Wβ 的全方位角齐次分类、全 β 二阶范围等价及固定 U0 的 η 球族。 | correct／0／0，已接受；107＋74 条匹配。 |
+| M80 | 任意有限阶分布 T1–T4：one-way、正法向平面、有限 jet／代价、完整壁面归约。 | correct／0／0，已接受；native 清单 26，准备清单 140 匹配。 |
+| M81 | QG／PC／VF／SJ／SW／PB／SA 七组：精确图类、全谱例、球面片、物理桥梁和多项式类。 | correct／0／0，已接受；78＋17 条匹配。 |
+| M82 | 精确 ω_Y² 湮灭类的鞍形全分类、非测度大圆例及仿射 entire 全壁面排除。 | correct／0／0，已接受；原 41 匹配＋1 日志差异，嵌套 13 匹配。 |
+| M83 | 全空间实解析 Helmholtz 波的精确 ∂e³ 湮灭类，无非空有界完整零壁面；边界不要求光滑或连通。 | correct／0／0，已接受；最终 19 当前匹配，旧 17 按历史映射回收。 |
 
-M70 was submitted with proof SHA
-292cc08462882b047f387e93ecea2bffdf8370a52579bc8e64779ff9149b1c7f.
-The final native author version adds only a two-line common-normalization
-remark. The submitted v1 is retained; a verdict on v1 is not relabeled as
-a fresh run on later bytes. Its complete exact arithmetic script was part
-of the request and checks eight rational inequalities only.
 
-M72's original request did not embed the complete separate old total-force
-support proof. Fresh explicitly retrieved its full 13476 bytes and checked
-all nine sections, as recorded in the full force audit and final sequential
-dependency reconciliation. The actual retrieved SHA is
-93cde1a6771cdcec9ba984d65642d517e6df10c021665dbe01e7a6fb3e346014.
-The original request remains unchanged. COMPLETE_SUPPORT_RETRIEVAL.json
-binds this real extra source, and complete_sequence/ saves all 21 statement
-checks, four primary-source checks and the actual finite algebra execution.
 
-M72's native checksum manifest has 35 matching non-log rows and one
-nonmatching log.md row caused by further terminal logging. Both original
-native manifest and mismatch are preserved. A separately named controller
-terminal log snapshot binds the observed final bytes; it is not a rewritten
-native all-match claim. See NATIVE_INTEGRITY_OBSERVATION.json. The root
-publication manifest and actual Git tree gate additionally bind every
-selected public export; they do not evaluate mathematical truth.
 
-M32 smooth-zero-surface analyticity is reuse, and M42 already covers the
-core abstract operator obstruction. They were not resubmitted merely to
-obtain duplicate local acceptance. The new native helper's alternative
-abstract construction and the background resonance-response calculation
-are retained as author research, without their own new native acceptance.
+M79 每个 β 的可解性等价于 β=0，不是只允许 β=0；η 族只在固定 η 内同数据。M80 的局部图和有限 jet 不给出完整壁面；其成本实际用幂多项式而非 Chebyshev 定理。M81 QG 必须定号，PC 为全谱非紧零面，VF 须精确湮灭式，PB 只排除非空物理障碍的直接 entire 认同，SA 有限秩不外推任意次数。M83 不覆盖更高方向次数。
 
-Horizon doctor was actually run at entry. No C012 Lean compilation,
-kernel theorem, opaque mathematical bridge or axiom audit was performed.
+Potthast 宽泛 C1 算子范数断言的限制、M80 额外末尾 LF 及原叙述更正、M81 原 seal 的真实 exit 1 与后续独立导出、M82 原清单差异均保留。正确判词、字节一致和原题完成是不同证据层次。
 
-M73 actual complete root result and both source/portability reports were read.
-Its 73 native checksum rows all match; CHECKSUM_SCOPE.md explicitly excludes
-the runtime-owned live log. The source lane AUDIT_FAILED concerns the source
-formulas being countertested; its label is not a failed candidate verdict.
-The portability CHECKPOINT concerns the original unsolved physical arrow.
-COMPLETION_AND_LANE_LABELS.json and complete_audits/ preserve these distinctions.
+B 暂停；无新 Lean 编译或公理审计。可见 gpt-6-astra／ultra，实际 backend UNVERIFIED；用户手动 reset，controller 兑换 0 次。历史索引冻结，前一滚动版本见 [基线备份](continuation_013/baseline_controller/VERIFICATION_INDEX.md)。
 
-Historical indices remain frozen; the prior rolling index is byte-exact in continuation_012/baseline_controller/VERIFICATION_INDEX.md.
+最终提交与 CI 以[同一 Issue 集中评论的实际回读](https://github.com/ddd99-debug/single-far-field-root/issues/89#issuecomment-5585525216)为准。
+
+
+发布格式补充：首次未推送提交因 13 个文本大小超限被原 policy 拒绝；12 个原 JSON 改用可逐字节恢复的公开描述符和文本片，根 SHA 清单分页。原证明与证书字节、26 份来源绑定和旧基线保持；恢复方法与物理／逻辑哈希区别见[发布格式记录](continuation_013/runtime/PUBLICATION_FORMAT.md)。这项工程修复不新增数学判词，最终 policy 和远端状态以实际回读为准。

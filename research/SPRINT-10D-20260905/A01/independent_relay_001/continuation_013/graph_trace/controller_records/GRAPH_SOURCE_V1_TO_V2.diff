@@ -1,0 +1,30 @@
+--- check_graph_mechanisms_v1.py
++++ check_graph_mechanisms.py
+@@ -80,8 +80,8 @@
+ N=80
+ b=[F(1)]; db=[F(0)]
+ for n in range(1,N):
+-    b.append(6*b[n-1]/(4*n*n)+(b[n-2] if n>=2 else 0)/(16*n*n))
+-    db.append((b[n-1]+6*db[n-1])/(4*n*n)+(db[n-2] if n>=2 else 0)/(16*n*n))
++    b.append(6*b[n-1]/(4*n*n)+(b[n-2] if n>=2 else F(0))/(16*n*n))
++    db.append((b[n-1]+6*db[n-1])/(4*n*n)+(db[n-2] if n>=2 else F(0))/(16*n*n))
+ A=F(6,4*N*N); B=F(1,16*N*N)
+ tail=((A+B)*b[-1]+B*b[-2])/(1-A-B)
+ dtail=((A+B)*db[-1]+B*db[-2]+F(1,4*N*N)*(b[-1]+tail))/(1-A-B)
+@@ -92,13 +92,13 @@
+ def values(lam):
+     aa=[arb(1)]; dd=[arb(0)]
+     for n in range(1,N):
+-        aa.append(-lam*aa[n-1]/(4*n*n)-(aa[n-2] if n>=2 else 0)/(16*n*n))
+-        dd.append(-(aa[n-1]+lam*dd[n-1])/(4*n*n)-(dd[n-2] if n>=2 else 0)/(16*n*n))
++        aa.append(-lam*aa[n-1]/(4*n*n)-(aa[n-2] if n>=2 else arb(0))/(16*n*n))
++        dd.append(-(aa[n-1]+lam*dd[n-1])/(4*n*n)-(dd[n-2] if n>=2 else arb(0))/(16*n*n))
+     return pad(sum(aa,arb(0)),tail),pad(sum(dd,arb(0)),dtail),pad(sum((2*n*v for n,v in enumerate(aa)),arb(0)),rtail)
+ left_value=values(arb(5))[0]; right_value=values(arb(6))[0]
+ check('phi_5_at_one_positive',left_value>0)
+ check('phi_6_at_one_negative',right_value<0)
+-whole_derivative=values(arb(F(11,2),F(1,2)))[1]
++whole_derivative=values(arb(ballq(F(11,2)),ballq(F(1,2))))[1]
+ check('lambda_derivative_negative_on_5_6',whole_derivative<0)
+ lo,hi=F(5),F(6)
+ for _ in range(210):
