@@ -16,12 +16,14 @@ TERMINAL_VERDICT = CHECKPOINT
 ORIGINAL_GOAL = UNRESOLVED
 MERGED = FALSE
 
-本 PR 保存 A 独立接力到 continuation008 的实际研究。原始三维、系数一单平面、完整 C∞ 声软类别保持不变，Goal 仍 UNRESOLVED / ACTIVE。
+本 PR 继续 A 独立接力至 continuation_009，原始完整固定系数一平面波 Goal 仍 UNRESOLVED / ACTIVE。
 
-本轮补齐实际完整中心缺陷的复扇区证明：外层主项恰好抵消，但下一项严格非零，因此实际 N 不属于 E2。在 k=1、a<b 为 j1 前两个正零点的两球基点，令 U0=j1(r)(theta_x+i theta_y)、p=e^(iz)，任意光滑实一阶速度均不能修复辅助线性入射路径 (1−epsilon)U0+epsilon p 的二阶全远场匹配。允许高阶整入射修正后，完整真实构造可达每个固定有限 N，远场差 O(epsilon^(N+1))。后者没有无限级数收敛或 epsilon=1 可行图面的保证。
+本轮将有限阶辅助构造推进为同一条真实 C∞ 曲线，完整复远场差平坦至全部阶；五个实内边界控制进一步实现保留全 jet 的精确壳层零迹。另一解析壳层族精确匹配 canonical Eulerian 一阶切向。尚未证明这些壳层场的全空间入射＋出射实现，原平面要求的 q=C_b p_d 也未达到。
 
-精确复极点、增长与 Taylor 半径反检验定位非线性函数空间困难；正确归一化线性逆只需要 supergeometric 数据就可给出全局整入射。另有完整无限秩算子反模型、原始平面球强度证书、辅助物理对及全部相等核分类。辅助物理对均被每个原始单平面区分，未作为原反例。
+实际物理射线下界排除分布 Herglotz 二阶曲率，同时光滑/解析逐参数 Herglotz 反检验表明 jet 可以逃出该类。原物理零区域的计数加强为 3N≤M。线性值域及连续逆族反检验、辅助精确 flat 修复实例给出明确的可解性边界。
 
-完整请求、fresh native 输出、独立审查、可复核计算及实际失败记录见 continuation_008/VERIFICATION_INDEX.md。没有 Lean 定理构建或公理审计，不将局部验证冒充原始 Goal 完成。保留实际 quota 退出及随后原生恢复；没有兑换重置、安装升级、付费 fallback 或模型降级。
+完整 fresh 请求和输出见 continuation_009/VERIFICATION_INDEX.md。M55 首版 correct 仍保留作者发现的空壳层范围问题；接受的是完整再送验的 M55v2。原目标空障碍物分支单独证明。M54/M56 从额度失败后的原独立 session 恢复完成，未计为新的 fresh；M53 历史 live-log checksum 例外保留。第三轮 native 额度 exit1 后的控制器装配不写成模型正常完成。
 
-对旧HEAD e480ce8的2373个relay文件核对，六个滚动入口原样备份，其余旧科学材料冻结；全部新路径在授权relay。本文件生成时，最终实际Git index/提交树和两级校验清单、未改动仓库规则检查尚待执行；只有实际通过后才允许发布，其终态回执另存。B不动，不合并。完整入口：research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_008/RESULT.md。
+保持原作者分支及旧科学材料，3336 个旧 relay Git 文件中六个滚动入口原样备份，其余3330份冻结。实际 index/HEAD、两级清单及未改动规则检查在生成本文件后执行，最终实际回执另存。未运行 Lean 定理 build/公理审计；可见模型 Astra/ultra，有效后端 UNVERIFIED。没有安装升级、购买、重置兑换、付费 fallback、模型降级、B 修改或合并。
+
+完整入口：research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_009/RESULT.md。

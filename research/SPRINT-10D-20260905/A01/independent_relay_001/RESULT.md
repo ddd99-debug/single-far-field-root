@@ -1,3 +1,3 @@
-# Current continuation 008
+# A01 independent relay
 
-Original Goal **UNRESOLVED / ACTIVE**. New work proves the actual second-order obstruction on the specified linear incident path, constructs every fixed finite order with curved entire incidents, and tests the nonlinear entire-function-space bridge. The original full uniqueness proof or exact physical counterexample is still missing. Read [complete result](continuation_008/RESULT.md) and [exact coverage](continuation_008/VERIFICATION_INDEX.md). Old scientific material remains frozen; former rolling entries are backed up byte for byte.
+原始 Goal UNRESOLVED / ACTIVE。当前完整研究、接受范围与开放物理条件见 [continuation_009/RESULT.md](continuation_009/RESULT.md)。旧科学材料保持冻结，历史滚动入口原样保存在各轮 baseline_controller。没有原固定平面唯一性证明或精确反例。

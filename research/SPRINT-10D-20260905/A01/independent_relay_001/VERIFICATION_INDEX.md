@@ -1,3 +1,3 @@
-# Current verification index
+# A01 verification index
 
-See [continuation 008](continuation_008/VERIFICATION_INDEX.md) for all complete requests, exact statements, native run bindings and limits. No HORIZON_LEAN_VERIFIED or original Goal completion is claimed. Earlier index bytes are in continuation_008/baseline_controller/VERIFICATION_INDEX.md.
+当前完整请求/输入/实际输出及恢复会话见 [continuation_009/VERIFICATION_INDEX.md](continuation_009/VERIFICATION_INDEX.md)。此前冻结结果见 [continuation_008/VERIFICATION_INDEX.md](continuation_008/VERIFICATION_INDEX.md) 及其历史入口。原始 Goal 未解决；局部 native verdict 与发布完整性均非原题证明。
