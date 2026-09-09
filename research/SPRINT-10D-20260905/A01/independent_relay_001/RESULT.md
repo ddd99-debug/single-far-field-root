@@ -1,3 +1,3 @@
 # A01 independent relay
 
-原始 Goal UNRESOLVED / ACTIVE。当前完整研究、接受范围与开放物理条件见 [continuation_009/RESULT.md](continuation_009/RESULT.md)。旧科学材料保持冻结，历史滚动入口原样保存在各轮 baseline_controller。没有原固定平面唯一性证明或精确反例。
+原始 Goal ACTIVE / UNRESOLVED。当前完整研究、接受边界及未证物理条件见 [continuation_010/RESULT.md](continuation_010/RESULT.md)。原固定平面唯一性或精确反例尚未得到。旧科学材料冻结，滚动入口有原样备份。

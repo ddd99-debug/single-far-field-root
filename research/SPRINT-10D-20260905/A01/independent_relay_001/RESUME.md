@@ -1,33 +1,34 @@
-# A01 continuation 009 — research checkpoint
+# A01 continuation 010 — research checkpoint
 
-Original Goal ACTIVE / UNRESOLVED. Contract A_INDEPENDENT_RELAY_V1_20260908,
-Device A, GPT-6 Astra / ultra. All nine c009 complete requests are terminal;
-M55v1 remains preserved history and M55v2 is the accepted explicit scope.
-M54/M56 completed by same independent native-session recovery after quota
-failure. All original and resumed handles have been consumed by controller.
+Original Goal ACTIVE / UNRESOLVED. Contract A_INDEPENDENT_RELAY_V1_20260908;
+Device A; visible GPT-6 Astra / ultra, effective backend UNVERIFIED.
+Read continuation_010/RESULT.md and VERIFICATION_INDEX.md. All five complete
+scoped native requests M58–M62 are terminal. Both native research calls are
+terminal; exact actual exits and source/probe records are exported. Never
+infer original Goal completion from those exits or local verdicts.
 
-Read continuation_009/RESULT.md and VERIFICATION_INDEX.md. The new actual
-single smooth auxiliary family has flat full far-field contrast to every
-order. Flat spectral repair gives an exact shell field preserving all jets;
-the analytic local construction preserves the actual first tangent only.
-The repaired q's global entire/Herglotz Cauchy range membership and exactly
-q=C_b p_d remain unproved. No original fixed-plane pair or full uniqueness.
-The new root analytic Cauchy-gauge proposal is in
-continuation_009/NEXT_RESEARCH_INPUT.md and has a separate author precheck;
-it is not covered by the nine completed statements. Continue actually
-testing it and the precise global condition, or choose a different
-original-target method; no preverified-idea gate applies.
+The actual all-jet analytic canonical family now has uniform outgoing convergence on a fixed common spherical exterior and
+far-field convergence. Its entire-incidence radius remains unclassified.
+The highest channel has an exact control-independent recursion, but no
+decisive canonical lower bound. The separate explicit analytic two-zero
+family with zero common global radius is NOT the canonical family.
+Visible-contact rigidity is proved in the original physical class, but
+does not classify hidden contacts and does not exclude separated unequal
+components or permitted visible rational-angle crossings. The M61 native
+input is v1; v2 only clarifies this residual scope, with all supporting
+proofs and the theorem unchanged. Later native appendices are author-side
+arguments, not additional fresh verdicts. Local no-plane exclusion is
+retained; no unsupported endpoint t=1 continuation is asserted.
 
-Third native lead actually ended quota exit1. Controller later executed the
-already-written finalizer; 142 frozen files and 72 static hashes checked.
-That event is not a native model completion. M53 historical live-log hash
-exception is preserved. Lean theorem build/axiom audit NOT_RUN. No reset
-card redeemed, purchase/install/upgrade/fallback/merge/B action.
+Continue from the complete second native research and its precise next
+inputs, or change mathematical method. New hypotheses may be tested; no
+preverified-idea gate. No B work, installation, upgrade, purchase, paid
+fallback, model downgrade or merge. Controller redeemed zero resets.
+No Lean theorem build or axiom audit. Historical log/hash exceptions and
+failed computations are preserved. C009 and earlier science are frozen.
 
-The baseline published HEAD before this continuation is
-39614c1f6d7876bd64e124bc6d82921fb5be4c7b. All new science is c009; six rolling
-entry files have exact snapshots and 3330 prior scientific files are frozen.
-Publication continues the same author branch and PR91; final actual HEAD,
-Git-tree checks, repository policy and Issue89/CI/readback receipts are
-under .runtime/publication/continuation009/. Inspect actual receipts before
-claiming publication completion. Do not redefine or mark the Goal complete.
+Previous published HEAD:1c39ec80bc180dbb1e9bc6250a68c1f6d9ca1ebb.
+Same author/sprint10d-a01-independent-control branch and PR91.
+Final publication/CI/readback receipts are under
+.runtime/publication/continuation010/. Inspect actual receipts before
+claiming publication completion; the original mathematical Goal is open.
