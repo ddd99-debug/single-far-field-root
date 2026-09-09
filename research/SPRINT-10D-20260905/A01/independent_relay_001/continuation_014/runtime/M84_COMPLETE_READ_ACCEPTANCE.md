@@ -1,0 +1,15 @@
+# M84 root acceptance of the complete scoped packet
+
+Disposition: ACCEPTED_SCOPED_MATHEMATICS. Original Goal ACTIVE / UNRESOLVED.
+
+Root read the entire five-file frozen author packet: 393c10 and 0d188f. The exact author statement SHA is c01d1014437245492b287ef3505f711e8db965cd0fa6757c6e792204a6fbbd6e; proof SHA is 2d130dde5b601d4e3dfb5089e1a1fa7dccb175fb7836e793570a8b65422102e1. Complete submitted text also includes SOURCES and RESEARCH_NOTES. Root directly checked the decisive primary DLMF identities. Full native RESULT and reference checks were read at 6f9f4e; all 17 statement checks at 6556d6; both actual helper complete finals at 97746d. Provisional pending reference entries are resolved by the final reference comparisons, not discarded.
+
+Actual POST request SHA: 56dbddee9a0dd2bb048bad222b702bdb8fa4c3e6edfb23ecf4cfc326f075a80e. Native run 20260909T135609Z_c01d10144372. Actual process 71984 was consumed with exit 0 at c8c369. Native correct / 0 critical errors / 0 gaps is supporting independent review; the following scope is the controller's decision after full reading.
+
+Accepted: the exact compact smooth source strictly below H whose unit-plane-plus-outgoing total field has the specified nonhorizontal zero cap above H; the full L1 angular representation above H with grazing and evanescent terms for compact finite-order sources supported strictly below H; the stated evanescent nontriviality, phase independence, and complete-sphere obstruction. Neither the incident delta nor a generally false L2 trace claim is substituted for the scattered spectrum. Nonradiating sources are not excluded by a claim about nonzero upper fields.
+
+The compact source is not an admissible sound-soft obstacle. Its source support does not supply a complete zero boundary. The constructed ball crosses H. M84 therefore refutes the arbitrary-source PATCH assertion only; it does not refute general CLOSED or construct an original equal-far-field pair. M86 supplies a subsequent negative physical-realization result for this particular source; it does not rewrite this frozen M84 packet.
+
+Root read NATIVE_RUN_BINDING, original-source manifest observation, scope and fixed copier, and the lossless primitives (5a0285, 105066). Public export actually executed at 197833: 23 whole files + 15 exact excerpts + 2 metadata; all 8 original native and 5 original author manifest rows matched their own bases. Full raw retrieval/general session logs remain private, explicitly separate from the public selection. Three OS206 hooks and the initial active-log hashing failure/correction are preserved. No silent new proof version was introduced.
+
+No Lean theorem compilation, numerical certificate or formal axiom audit is claimed. Configured/requested gpt-6-astra / ultra; effective backend UNVERIFIED. The final nine-role registry binds the actual complete request, response, transport, full prompt, run/export metadata and this acceptance; a byte validator does not establish mathematical truth or human/model reading.

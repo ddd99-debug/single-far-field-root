@@ -1,0 +1,29 @@
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command '$ErrorActionPreference = '"'Stop'
+"'$runAudit = '"'20260909T141218Z_7489759620f7'
+"'$workspaceAudit = (Get-Location).Path
+$resultAudit = (Resolve-Path -LiteralPath ('"'results/' + "'$runAudit)).Path
+$memoryAudit = (Resolve-Path -LiteralPath ('"'memory/' + "'$runAudit)).Path
+$payloadAudit = Get-Content -LiteralPath (Join-Path $resultAudit '"'verification.json') -Raw | ConvertFrom-Json
+if ("'$payloadAudit.verdict -ne '"'correct' -or @("'$payloadAudit.verification_report.critical_errors).Count -ne 0 -or @($payloadAudit.verification_report.gaps).Count -ne 0 -or $payloadAudit.repair_hints -ne '"'') { throw 'Verdict invariant failed' }
+"'$recordsAudit = @(Get-Content -LiteralPath (Join-Path $memoryAudit '"'statement_checks.jsonl') | ForEach-Object { "'$_ | ConvertFrom-Json })
+$referencesAudit = @(Get-Content -LiteralPath (Join-Path $memoryAudit '"'reference_checks.jsonl') | ForEach-Object { "'$_ | ConvertFrom-Json })
+if ($recordsAudit.Count -ne 16 -or $referencesAudit.Count -ne 9) { throw '"'Memory record counts failed' }
+"'$validationAudit = [ordered]@{ verification_json_parsed = $true; native_schema_validation = $true; verdict_invariant = $true; statement_records = $recordsAudit.Count; reference_records = $referencesAudit.Count; mathematical_numerical_computation = $false; note = '"'This file records artifact consistency checks, not numerical certification.' }
+"'$validationAudit | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $resultAudit '"'IO_VALIDATION.json') -Encoding utf8
+"'$manifestAudit = Join-Path $resultAudit '"'CHECKSUMS.sha256'
+"'$liveLogAudit = Join-Path $resultAudit '"'log.md'
+"'$filesAudit = @(Get-ChildItem -LiteralPath $resultAudit,$memoryAudit -File -Recurse | Where-Object { $_.FullName -ne $manifestAudit -and $_.FullName -ne $liveLogAudit } | Sort-Object FullName)
+$linesAudit = @($filesAudit | ForEach-Object { $relativeAudit = $_.FullName.Substring($workspaceAudit.Length + 1).Replace('"'\\','/'); (Get-FileHash -LiteralPath "'$_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() + '"'  ' + "'$relativeAudit })
+$linesAudit | Set-Content -LiteralPath $manifestAudit -Encoding ascii
+foreach ($lineAudit in (Get-Content -LiteralPath $manifestAudit)) { $partsAudit = $lineAudit -split '"'  ',2; "'$actualAudit = (Get-FileHash -LiteralPath (Join-Path $workspaceAudit $partsAudit[1]) -Algorithm SHA256).Hash.ToLowerInvariant(); if ($actualAudit -ne $partsAudit[0]) { throw ('"'Hash mismatch: ' + "'$partsAudit[1]) } }
+[pscustomobject]@{ verification = '"'correct'; statement_records = "'$recordsAudit.Count; reference_records = $referencesAudit.Count; verified_hashes = $linesAudit.Count; output = (Join-Path $resultAudit '"'verification.json'); manifest = "'$manifestAudit } | ConvertTo-Json' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\verification
+ succeeded in 320ms:
+{
+  "verification": "correct",
+  "statement_records": 16,
+  "reference_records": 9,
+  "verified_hashes": 16,
+  "output": "G:\\RH_A01_20260908_001\\publication\\research\\SPRINT-10D-20260905\\A01\\independent_relay_001\\.runtime\\verification\\results\\20260909T141218Z_7489759620f7\\verification.json",
+  "manifest": "G:\\RH_A01_20260908_001\\publication\\research\\SPRINT-10D-20260905\\A01\\independent_relay_001\\.runtime\\verification\\results\\20260909T141218Z_7489759620f7\\CHECKSUMS.sha256"
+}

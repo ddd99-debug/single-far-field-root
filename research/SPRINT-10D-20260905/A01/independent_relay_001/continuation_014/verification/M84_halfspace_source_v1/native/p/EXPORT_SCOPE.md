@@ -1,0 +1,5 @@
+M84 native 完整科学审计导出：原 verification.json、RESULT、17条statement checks、完整reference checks、state/dependency graph、原prompt与memory均保留原字节。两位实际helper的完整final原始JSON记录及lead接收记录以精确source SHA/byte ranges保留；*.reader.md 是完整JSON output_text值的UTF-8可读派生，不冒称原始session字节。
+
+原native 8行CHECKSUMS与author 5行manifest实际全部匹配；原8行包含2份raw检索响应，它们与1.32MB一般日志仍留private，不把原manifest的8行误称公开选择清单。公开文件由独立EXPORT_BINDING/EXPORT_CHECKSUMS覆盖。初次活动日志Get-FileHash失败、错误提前completion、strict8行修正及两helper加lead共3条hook OS206都保留。
+
+API wrapper真实存有完整request/prompt，worker RESULT中未另行归档input proof的说法照原文保留；p/run.json解释这两层。原始verdict correct/0/0与原题未解范围不改。此private preparer不作root最终数学接受，不产生新verifier/数学/Lean，不改变既有public source。

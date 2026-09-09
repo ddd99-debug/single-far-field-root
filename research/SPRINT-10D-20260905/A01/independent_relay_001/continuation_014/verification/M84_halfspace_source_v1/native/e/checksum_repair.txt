@@ -1,0 +1,20 @@
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command '$ErrorActionPreference = '"'Stop'
+"'$auditRunPath = (Resolve-Path -LiteralPath '"'results/20260909T135609Z_c01d10144372').Path
+"'$auditStableFiles = @('"'DEPENDENCY_GRAPH.mmd', 'RESULT.md', 'STATE_DELTA.json', 'raw/arxiv_search.json', 'raw/web_retrieval.json', 'reference_checks.json', 'statement_checks.json', 'verification.json')
+"'$auditManifestLines = foreach ($auditRelativePath in $auditStableFiles) { $auditHash = (Get-FileHash -LiteralPath (Join-Path $auditRunPath $auditRelativePath) -Algorithm SHA256).Hash.ToLowerInvariant(); $auditHash + '"'  ' + "'$auditRelativePath }
+Set-Content -LiteralPath (Join-Path $auditRunPath '"'CHECKSUMS.sha256') -Value "'$auditManifestLines -Encoding ascii
+$auditManifestRead = @(Get-Content -LiteralPath (Join-Path $auditRunPath '"'CHECKSUMS.sha256'))
+if ("'$auditManifestRead.Count -ne 8) { throw '"'Incorrect checksum manifest size.' }
+foreach ("'$auditManifestLine in $auditManifestRead) { $auditParts = $auditManifestLine -split '"'  ', 2; if ("'$auditParts[0] -notmatch '"'"'^[a-f0-9]{64}$'"') { throw 'Malformed checksum.' }; "'$auditRecomputed = (Get-FileHash -LiteralPath (Join-Path $auditRunPath $auditParts[1]) -Algorithm SHA256).Hash.ToLowerInvariant(); if ($auditParts[0] -ne $auditRecomputed) { throw ('"'Checksum mismatch: ' + "'$auditParts[1]) } }
+$auditPayload = Get-Content -LiteralPath (Join-Path $auditRunPath '"'verification.json') -Raw | ConvertFrom-Json
+if ("'$auditPayload.verdict -ne '"'correct' -or "'$auditPayload.verification_report.critical_errors.Count -ne 0 -or $auditPayload.verification_report.gaps.Count -ne 0 -or $auditPayload.repair_hints -ne '"'') { throw 'Written payload violates strict contract.' }
+[pscustomobject]@{ verified_artifact_count = "'$auditManifestRead.Count; checksum_status = '"'all matched'; verdict = "'$auditPayload.verdict; live_runtime_log = '"'excluded from stable artifact manifest' } | ConvertTo-Json" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\verification
+ succeeded in 220ms:
+{
+  "verified_artifact_count": 8,
+  "checksum_status": "all matched",
+  "verdict": "correct",
+  "live_runtime_log": "excluded from stable artifact manifest"
+}
+

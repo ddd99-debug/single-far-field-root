@@ -1,0 +1,42 @@
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command '$auditRunPath = (Resolve-Path -LiteralPath '"'results/20260909T135609Z_c01d10144372').Path
+"'$auditPayload = Get-Content -LiteralPath (Join-Path $auditRunPath '"'verification.json') -Raw | ConvertFrom-Json
+if ("'$auditPayload.verdict -ne '"'correct' -or "'$auditPayload.verification_report.critical_errors.Count -ne 0 -or $auditPayload.verification_report.gaps.Count -ne 0 -or $auditPayload.repair_hints -ne '"'') { throw 'Written verification payload violates the strict verdict contract.' }
+"'$auditRequiredFiles = @('"'verification.json', 'RESULT.md', 'STATE_DELTA.json', 'DEPENDENCY_GRAPH.mmd', 'statement_checks.json', 'reference_checks.json', 'raw/arxiv_search.json', 'raw/web_retrieval.json')
+foreach ("'$auditRequiredFile in $auditRequiredFiles) { if (-not (Test-Path -LiteralPath (Join-Path $auditRunPath $auditRequiredFile) -PathType Leaf)) { throw ('"'Missing artifact: ' + "'$auditRequiredFile) } }
+$auditManifestLines = foreach ($auditFile in (Get-ChildItem -LiteralPath $auditRunPath -Recurse -File | Where-Object { $_.Name -ne '"'CHECKSUMS.sha256' } | Sort-Object FullName)) { "'$auditRelativePath = $auditFile.FullName.Substring($auditRunPath.Length + 1).Replace('"'\\', '/'); "'$auditHash = (Get-FileHash -LiteralPath $auditFile.FullName -Algorithm SHA256).Hash.ToLowerInvariant(); $auditHash + '"'  ' + "'$auditRelativePath }
+Set-Content -LiteralPath (Join-Path $auditRunPath '"'CHECKSUMS.sha256') -Value "'$auditManifestLines -Encoding ascii
+$auditManifestRead = Get-Content -LiteralPath (Join-Path $auditRunPath '"'CHECKSUMS.sha256')
+foreach ("'$auditManifestLine in $auditManifestRead) { $auditParts = $auditManifestLine -split '"'  ', 2; "'$auditRecomputed = (Get-FileHash -LiteralPath (Join-Path $auditRunPath $auditParts[1]) -Algorithm SHA256).Hash.ToLowerInvariant(); if ($auditParts[0] -ne $auditRecomputed) { throw ('"'Checksum mismatch: ' + "'$auditParts[1]) } }
+[pscustomobject]@{ verdict = $auditPayload.verdict; critical_errors = $auditPayload.verification_report.critical_errors.Count; gaps = $auditPayload.verification_report.gaps.Count; checksummed_files = $auditManifestRead.Count; output = (Join-Path $auditRunPath '"'verification.json') } | ConvertTo-Json" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\verification
+ succeeded in 386ms:
+Get-FileHash: 
+Line |
+   7 |  … uditHash = (Get-FileHash -LiteralPath $auditFile.FullName -Algorithm  …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | The process cannot access the file 'G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\verification\results\20260909T135609Z_c01d10144372\log.md' because it is being used by another process.
+InvalidOperation: 
+Line |
+   7 |  … ('\', '/'); $auditHash = (Get-FileHash -LiteralPath $auditFile.FullNa …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | You cannot call a method on a null-valued expression.
+Get-FileHash: 
+Line |
+  10 |  … computed = (Get-FileHash -LiteralPath (Join-Path $auditRunPath $audit …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | The process cannot access the file 'G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\verification\results\20260909T135609Z_c01d10144372\log.md' because it is being used by another process.
+InvalidOperation: 
+Line |
+  10 |  … it '  ', 2; $auditRecomputed = (Get-FileHash -LiteralPath (Join-Path  …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | You cannot call a method on a null-valued expression.
+{
+  "verdict": "correct",
+  "critical_errors": 0,
+  "gaps": 0,
+  "checksummed_files": 10,
+  "output": "G:\\RH_A01_20260908_001\\publication\\research\\SPRINT-10D-20260905\\A01\\independent_relay_001\\.runtime\\verification\\results\\20260909T135609Z_c01d10144372\\verification.json"
+}
+
+mcp: verification_agent/memory_append started
+mcp: verification_agent/memory_append (completed)

@@ -1,0 +1,16 @@
+# C014 controller preliminary judgment
+
+The original fixed k>0, coefficient-one exp(ik x·d), unrestricted smooth sound-soft obstacle problem remains ACTIVE / UNRESOLVED. This is a history-aware continuation with a new native mathematical context, not a history-naive experiment. The previous turn made actual mathematical and publication progress. Current worktree/remote head is 74ac3fb0516c579debce99748b570367cb86c6e8; Issue 89 full body has just been fetched/read and is unchanged. Full comments were fetched but their bodies have not yet been printed for this C014 judgment. The controller retains earlier knowledge; no new B proof or impasse narrative was read before this note.
+
+The important distinction for a new test is between an entire angular-spectrum field and an actual physical exterior field. Choose the incident direction as vertical, e=d. Above a plane z=H strictly beyond the original obstacle, the physical field has the formal angular-spectrum form
+
+    U(x',z)=exp(ikz)+<A(ξ), exp(i ξ·x'+i γ(ξ)(z-H))>,
+    γ(ξ)=sqrt(k²-|ξ|²), Re γ>=0, Im γ>=0.
+
+This is a proposed starting representation to establish in the appropriate distribution/trace class, not a proved premise in this note. Propagating and evanescent frequencies must both be retained, including the grazing circle. A radiating trace on a two-dimensional plane can decay only as 1/|x'|, so an unqualified L² assertion is already suspect. A compact real angular cap model cannot simply replace this physical spectrum.
+
+Concrete falsifiable question: can a coefficient-one plane plus a radiating field generated strictly below z=H have an open zero graph, or a whole bounded zero boundary, wholly above H? Distinguish point/ring zeros, arbitrary local graphs, positive-normal conditions, global graph conditions and whole closed boundaries. For a first exact countertest, plane plus one outgoing monopole forces a zero point to satisfy both r=|a| and a phase condition; these equations suggest a circle rather than a wall. This is only an auxiliary source model and is not an admissible physical obstacle construction. Test multiple sources or an exact non-entire eigenfunction continuation against any broader proposed exclusion.
+
+Potential original-target use is limited and must be proved: if an equal-data obstacle has a boundary patch beyond a supporting plane of the other, their common exterior field vanishes on that patch. Even an exclusion for patches above a plane would initially constrain support heights, not resolve hidden/crossing parts or arbitrary rough difference regions. Conversely a compact-source auxiliary counterexample still needs two actual admissible obstacles with the same original incidence. Neither direction supplies that bridge automatically.
+
+The new native lead is free to choose a different original-physical mechanism. This concrete supporting test is not a route instruction for it. A separate bounded helper may study the upper-halfspace interface while the lead pursues the full target. No finite-degree extension of M83, numerical fit, special obstacle class, or existing local verifier acceptance will be substituted for the original endpoint. Relevant complete old statements/proofs should be fetched only when an actual dependency is identified.
