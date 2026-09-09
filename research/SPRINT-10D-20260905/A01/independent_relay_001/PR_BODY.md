@@ -16,14 +16,14 @@ TERMINAL_VERDICT = CHECKPOINT
 ORIGINAL_GOAL = UNRESOLVED
 MERGED = FALSE
 
-本 PR 继续 A 原作者分支至 C014。原始固定 k、d、系数一平面波、三维光滑声软完整类别保持；Goal ACTIVE／UNRESOLVED，无全类证明或精确物理反例。
+本 PR 继续 A 原作者分支至 C015，保持同一固定 k>0、d、系数一平面波、完整复远场及原始三维光滑声软完整类别。数学目标 UNRESOLVED；最后实际 Goal UI 状态 paused，未更改。
 
-C014 新的完整结果是：对半径 1/k 的球的远场，任意原始 admissible 竞争者都等于该球。完整 Hankel 无限尾先将所有可能边界限制在半径 2/k 内，再用正能量和粗糙差异区零延拓；竞争者没有预设尺寸、形状、嵌套或连通障碍限制。该结论只针对具体参考球数据，不能外推完整原题。
+本轮给出由完整远场系数定义的有限外包半径，对所有同数据竞争者有效，没有竞争者尺寸先验。粗糙填充差异域的真实 H¹₀ 构造与谱估计给出体积下界 3π²/(2√2 k³)，从而限制差异分支数及严格嵌套链长度。局部法向图唯一性的 endpoint 已是经典结果；数据外包球、局部离散和有限嵌套链仍不足以证明全纤维有限或唯一。非嵌套差异须保留公共外域空腔，缩小零球壁的穿孔域构造不是物理反例。[完整几何证明](continuation_015/geometric_boundary_assembly/PROOF.md)
 
-另构造严格位于 H 以下的 C∞ 紧支撑源，其单位平面波加出射场在 H 以上有精确非水平零球冠；随后用上述球刚性排除了这一源的下方物理实现和任意形状完整上方零域。一般源的 CLOSED 仍未解决。原生 Rethlas 实际完成辅助入射形变攻击、小球法向导数下界和浮点扫描；扫描无严密误差证书。每个非零分支必须有绕数的证明经完整比较确认重推早期 M8，不计新突破。
+物理应力推导保留完整加权恒等式，并证明全部指数牵引量 B_D(τ,ω) 确定障碍。第一条缺失桥仍是“同远场 ⇒ 全部 B 相等”；有符号体积能量差不能被丢弃。M89 的解析互易 F_j=(2π/k)A_j 各自在全部分布上注入，相应 S_j=I+ikF_j/(2π) 酉，却有包含 δ_d 的四维差核及精确真实球公共列；第二算子没有构造成障碍。这是对抽象推理的反测试，不是原题物理对。[完整分布与 Cayley 证明](continuation_015/distributional_and_cayley/PROOF.md)
 
-M84、M85、M86 三个完整 fresh native 输入实际 correct／0／0、进程均 exit 0，完整 root 阅读后有限范围接受。实际请求/响应、完整 prompt、全部科学审查和 helper finals 有精确绑定，包含 M86 helper 第二 turn。所有失败与 source-copy LF 差异保留。无新 Lean theorem build 或公理审计，现有 Horizon doctor 成功只属环境健康检查。可见 Astra／ultra，实际 backend UNVERIFIED；用户手动 reset，controller 兑换 0 次。B 暂停，未合并。
+M87 的对称及有限刚体轨道结论限定 Rd=d；M88 精确展示复频率趋近实频时的一阶边界缺陷。M87–M90 均已完成 fresh 核验及 root 全文 scoped 接受，M90 实际 exit 0、correct/0/0。[M90 完整接受记录](continuation_015/runtime/M90_COMPLETE_READ_ACCEPTANCE.md)承载实际证据与导出回执。[研究报告](continuation_015/RESULT.md) · [验证索引](continuation_015/VERIFICATION_INDEX.md)
 
-当前[完整研究报告](continuation_014/RESULT.md)、[验证索引](continuation_014/VERIFICATION_INDEX.md)和[RESUME](continuation_014/RESUME.md)。C013 及更早科学材料保留；上一完整滚动 PR 说明见[精确基线备份](continuation_014/baseline_controller/PR_BODY.md)。新 C014 以 74ac3fb 为物理基线，6716 个旧文件不可变，六个滚动入口有原字节备份。两级 checksum 和完整输入 registry 的工程检查不等于数学证明。
+[C014 冻结结果](continuation_014/RESULT.md)及其[验证记录](continuation_014/VERIFICATION_INDEX.md)完整保留：具体半径 1/k 球对任意原始 admissible 竞争者的刚性不能提升为全类唯一；严格位于 H 以下的紧支撑源零球冠不是物理反例，一般源 CLOSED 仍开。HNS 2008 每点非解析条件与未读 2013 终版、Liu–Sun–Zhang v1 与未读期刊终版继续分开。相位/单极子重推和经典局部 endpoint 不计新突破。
 
-最终实际提交、原仓库 policy、同一 PR 的两项 CI 与 Issue 回读，以[既有 Issue 89 集中评论](https://github.com/ddd99-debug/single-far-field-root/issues/89#issuecomment-5585525216)为准；不会将未完成的命令写成通过。
+无新 Lean theorem build；可见 Astra/ultra，backend UNVERIFIED。B 暂停且未操作；controller reset 兑换零次，无安装、升级、购买或合并。上一滚动 PR 说明见[原字节备份](continuation_015/baseline_controller/PR_BODY.md)。精确发布 HEAD、未改动的原 policy 检查、CI 和远端回读状态，由实际发布回执及同一 Issue 的集中评论承载；本冻结正文不预写未来提交或成功结果。

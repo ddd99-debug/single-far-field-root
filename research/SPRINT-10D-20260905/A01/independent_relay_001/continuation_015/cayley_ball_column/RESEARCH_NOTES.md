@@ -1,0 +1,15 @@
+# Actual independent attack and completion record
+
+The root's entire stronger candidate was read before derivation. The first checks were the physical ball normalization and the all-degree signs of j_l(1), y_l(1), since a sign change would invalidate the positive reactance perturbation. The calculation confirmed both and sharpened the qualitative decay assertion to r_l<2l/[(sin1+cos1)(2l+1)!]. A separate l=0 calculation gives S1=e^(-2i), confirming the Cayley phase. In particular R1 is not being assigned the earlier exponential T's norm bound: r0=tan1 is larger than one, which the Cayley argument fully permits.
+
+Next, the real/imaginary resolvent components were written as delta minus analytic correction and a purely analytic smoothing image. This made the two singular-support constraints and two low-degree independence tests exact. The Gram argument was rebuilt with the actual four distributions, not assumed from the earlier three-vector example. The critical positivity question on all D' was discharged by a square-root projection norm and an H^-s approximation limit.
+
+The most delicate candidate sentence concerned the general R2 resolvent on distributions. An L2 inverse cannot simply be applied to a delta. The proof now constructs Q_sigma=R-sigma i R C_sigma R as an analytic smoothing kernel and defines C_sigma^D=I-sigma i Q_sigma; both inverse identities are then proved by approximation. This simultaneously proves the analytic regularity of the smoothing correction. The noncommuting difference formula was checked from the ordered inverse identity, rather than by commuting the two generators.
+
+No load-bearing error was found. The wording “all kernels” was narrowed to smoothing kernels: S_j and resolvents have an identity term. Strict positivity was also distinguished from coercivity, and injective smoothing A_j from an automorphism of D'. These are clarifications of the genuine construction, not assumptions added to evade a failure.
+
+FULL_AUDIT.md was written as the actual independent audit. The root then requested an independent submission packet; STATEMENT.md, PROOF.md and SOURCES.md make the same complete derivation directly readable without treating the root's exploratory file as a theorem. The final proof also makes infinite rank of each A_j and their difference explicit. Earlier weak-model audit files were not changed.
+
+The optional M86 physical consequence was intentionally omitted. Its full proof was not reread, no old PASS was used, and neither physical realization nor nonrealization of A2 is included here. The root is responsible for combining this packet with any separate native Claim I proof. No such proof was read or merged in this bounded task.
+
+Only this new private directory was written. No new native/model service, subprocess model call, installation, subagent, Git, B, public file or Goal operation occurred. The configured inherited model was used; no claim of independently verified backend identity is made. Hash freezing covers actual source/file bytes and author-side status only, never an invented future verifier result.
