@@ -1,0 +1,98 @@
+",
++          "arxiv_id": "2203.06329",
++          "theorem_id": "Proposition 2.9"
++        }
++      ],
++      "endpoint": "https://leansearch.net/thm/search"
++    },
++    "isError": false
++  }
++}
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_complex_order/INITIAL_ASSESSMENT.md b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_complex_order/INITIAL_ASSESSMENT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..dca45d653e129b24029b8639c1a76bbf80b6bcda
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_complex_order/INITIAL_ASSESSMENT.md
+@@ -0,0 +1,21 @@
++# Initial assessment — saved before matching-reference access
++
++Problem: relay001/continuation_016_complex_order
++RH_MODE: RETHLAS_ONLY. Visibility: original task, native AGENTS.md, local skill instructions and this lane's fresh work; matching references have NOT yet been opened. One lead; no helpers, other models, or verifier. Required configured model gpt-6-astra/ultra; effective backend identity UNVERIFIED.
++
++## Original alternatives and exact quantifiers
++A asks injectivity for every bounded open smooth obstacle with connected exterior at the one already fixed positive k and direction d, using the full complex far field of the coefficient-one incident plane wave. Boundary and obstacle may be disconnected. B asks one pair of distinct such obstacles at those same k,d with exactly equal far fields. Neither a class-restricted uniqueness statement nor an asymptotic/numerical pair suffices.
++
++## Immediate assessment from the original statement alone
++Subtracting two physical total fields cancels the prescribed incident field on the common exterior. The difference is an outgoing homogeneous Helmholtz field with zero far field under data equality. The usual Rellich/unique-continuation route would imply equal fields in the unbounded common component, but this is currently a prospective external dependency, not yet source-checked or used as a proved premise. Even if established it does not identify the two boundaries: the key geometric question is whether one such complex total field can support two admissible zero-boundary obstacle realizations. Real and imaginary parts must vanish on the same surface, so solving one real nodal equation or using an arbitrary incident wave cannot substitute.
++
++Three genuinely different mechanisms worth distinguishing: (1) prove that the shared physical field cannot have two admissible enclosing zero surfaces; (2) explicitly construct such a field and two surfaces while proving the incident-plus-outgoing decomposition and coefficient-one normalization; (3) prove a route-specific analytic obstruction in an exact scattering/spectral identity, then prove its relation to (1) or (2). The assigned central signed sum, as yet unread, belongs only to route (3) until all source definitions and bridges are checked. I will pursue the assigned analytic route without importing acceptance.
++
++## Concrete first counterattack
++Before accepting a critical claim 'small pointwise remainder implies small signed sum', compare its error after the absolute binomial norm with the cancellation scale. For an illustrative auxiliary functional T_n f = sum_j (-1)^j binom(n,j) f(j/n), T_n 1=0 but unrestricted pointwise errors bounded by epsilon can have |T_n e|=2^n epsilon by choosing e(j/n)=epsilon(-1)^j. Thus arbitrary fixed algebraic-order control is insufficient for an exponentially cancelling transform. This is an exact adverse example for a generic implication, not an assertion about the unread actual sum. A complex-order or growing-order mechanism must constrain the remainder analytically across the whole contour/saddle range, including endpoints and singularities, before interchanging truncation and summation.
++
++## Proposed scrutiny and scope
++Read the actual signed-sum definitions and selected proofs only after this file and native assessment memory are saved. Derive an exact complex-degree interpolation or growing-order expansion of the actual object; locate poles/branch points and test whether the claimed uniform region crosses them. Check mode normalization, range of indices, saddle branches, zeros versus poles, and whether an exponentially small discarded component becomes decisive after cancellation. Exact or arbitrary-precision tests will be diagnostic unless separately justified as exact computations/certificates. No inherited acceptance, final verification, or physical endpoint is claimed.
++
++First open arrow at this pre-reference stage: a proved uniform analytic/growing-order remainder for the actual signed sum => a justified quantitative signed-sum conclusion on its original index range. Its definition and the relation to A/B remain to be read and checked.
++
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_complex_order/retrieve_primary.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_complex_order/retrieve_primary.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b3ae28cb8c1a6c058d3790fe9fff8a576c121889
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_complex_order/retrieve_primary.py
+@@ -0,0 +1,38 @@
++from pathlib import Path
++from urllib.request import Request, urlopen
++from html.parser import HTMLParser
++import hashlib, json, datetime
++
++ROOT = Path.cwd()
++OUT = ROOT / 'data/relay001/continuation_016_complex_order.refs/retrieval'
++OUT.mkdir(parents=True, exist_ok=True)
++class Extract(HTMLParser):
++    def __init__(self):
++        super().__init__(); self.parts=[]; self.skip=0
++    def handle_starttag(self, tag, attrs):
++        if tag in ('script','style'): self.skip+=1
++        if tag in ('p','div','section','tr','h1','h2','h3','h4'): self.parts.append('\n')
++        if tag == 'math':
++            a=dict(attrs)
++            if a.get('alttext'): self.parts.append(a['alttext'])
++    def handle_endtag(self, tag):
++        if tag in ('script','style'): self.skip-=1
++    def handle_data(self,data):
++        if not self.skip: self.parts.append(data)
++
++records=[]
++for page in ('10.2','10.4','10.47','10.19','5.5','5.9'):
++    url='https://dlmf.nist.gov/'+page
++    rec={'url':url,'retrieved_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
++    try:
++        with urlopen(Request(url,headers={'User-Agent':'Research source archiver'}),timeout=40) as response:
++            raw=response.read()
++        html_path=OUT/(page+'.html'); html_path.write_bytes(raw)
++        p=Extract();p.feed(raw.decode('utf-8'))
++        txt='\n'.join(line.strip() for line in ''.join(p.parts).splitlines() if line.strip())
++        txt_path=OUT/(page+'.txt');txt_path.write_text(txt,encoding='utf-8')
++        rec.update(html_path=str(html_path.relative_to(ROOT)),text_path=str(txt_path.relative_to(ROOT)),sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw))
++    except Exception as exc:
++        rec['failure']=repr(exc)
++    records.append(rec);print(json.dumps(rec),flush=True)
++(OUT/'retrieval_manifest.json').write_text(json.dumps(records,indent=2),encoding='utf-8')
+
+ succeeded in 12048ms:
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command 'Get-Content -LiteralPath logs/relay001/continuation_016_complex_order/retrieve_primary.stdout.txt -Raw
+Get-Content -LiteralPath logs/relay001/continuation_016_complex_order/retrieve_primary.stderr.txt -Raw' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 152ms:
+{"url": "https://dlmf.nist.gov/10.2", "retrieved_utc": "2026-09-10T15:27:23.183162+00:00", "html_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\10.2.html", "text_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\10.2.txt", "sha256": "05517dd14f1daa6769a364272c171b7597d91ce87e3bba5f43bec394debafc5a", "bytes": 151199}
+{"url": "https://dlmf.nist.gov/10.4", "retrieved_utc": "2026-09-10T15:27:25.509056+00:00", "html_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\10.4.html", "text_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\10.4.txt", "sha256": "5ae85b3a43d0904eaa9de5d15f876968babb9a4d345243a160ab3a77beec96cf", "bytes": 106357}
+{"url": "https://dlmf.nist.gov/10.47", "retrieved_utc": "2026-09-10T15:27:26.414975+00:00", "html_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\10.47.html", "text_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\10.47.txt", "sha256": "a850b31c2da3cebf085f1769bb35ea703c5672d0f7100ed1f9ab9fac4092264b", "bytes": 203297}
+{"url": "https://dlmf.nist.gov/10.19", "retrieved_utc": "2026-09-10T15:27:28.422022+00:00", "html_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\10.19.html", "text_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\10.19.txt", "sha256": "4b8e90da416acc4bfbd626e89cf3cc3c102dbe7c73915efe7d3f301c84797a6c", "bytes": 228744}
+{"url": "https://dlmf.nist.gov/5.5", "retrieved_utc": "2026-09-10T15:27:31.395472+00:00", "html_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\5.5.html", "text_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\5.5.txt", "sha256": "4c58c53a4aae2030b40e8c325438df886cfa2c960932352acd2c504eb465b988", "bytes": 77010}
+{"url": "https://dlmf.nist.gov/5.9", "retrieved_utc": "2026-09-10T15:27:32.354173+00:00", "html_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\5.9.html", "text_path": "data\\relay001\\continuation_016_complex_order.refs\\retrieval\\5.9.txt", "sha256": "2baa8b4e640b2a46d42d6914fbfb987829f1d5b82502d44ad327e563d814b57e", "bytes": 242724}
+
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "rg -n -A 12 -B 3 '5.9.10|5.9.11|Binet|Re' data/relay001/continuation_016_complex_order.refs/retrieval/5.9.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 178ms:

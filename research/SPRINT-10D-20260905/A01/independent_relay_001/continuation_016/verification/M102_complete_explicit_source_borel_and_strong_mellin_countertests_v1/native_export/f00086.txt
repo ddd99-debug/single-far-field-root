@@ -1,0 +1,37 @@
+from pathlib import Path
+import hashlib,json,subprocess,sys,time
+base=Path(__file__).resolve().parent
+src=base/'restored'
+out=base/'native_reproduction'
+out.mkdir(exist_ok=False)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def copybytes(a,b):
+    b.parent.mkdir(parents=True,exist_ok=True)
+    with b.open('xb') as f:f.write(a.read_bytes())
+    assert sha(a)==sha(b)
+cases=[('native','owned_checks_v1.py','logs/owned_checks_v1.stdout.txt'),('native','owned_checks_v2.py','logs/owned_checks_v2.stdout.txt'),('native','owned_checks_v3.py','logs/owned_checks_v3.stdout.txt'),('native','exact_root_brackets.py','logs/exact_root_brackets.stdout.json'),('root_reproduction','owned_checks_v3.py','owned_checks_v3.py.stdout'),('root_reproduction','exact_root_brackets.py','exact_root_brackets.py.stdout'),('independent_borel','exact_checks.py','EXACT_OUTPUT.json')]
+reports=[]
+for group,name,expected in cases:
+    dest=out/group/name.removesuffix('.py')
+    dest.mkdir(parents=True)
+    code=dest/name
+    copybytes(src/group/name,code)
+    if 'owned_checks' in name:
+        copybytes(src/group/'decimal_backend.py',dest/'decimal_backend.py')
+    start=time.time()
+    run=subprocess.run([sys.executable,'-X','utf8','-B',str(code)],cwd=dest,capture_output=True,timeout=90)
+    (dest/'stdout.raw').write_bytes(run.stdout)
+    (dest/'stderr.raw').write_bytes(run.stderr)
+    result={'group':group,'source':name,'sha256':sha(code),'exit_code':run.returncode,'seconds':time.time()-start,'source_unchanged':sha(code)==sha(src/group/name)}
+    if run.returncode==0:
+        actual=(dest/'EXACT_OUTPUT.json').read_bytes() if group=='independent_borel' else run.stdout
+        original=(src/group/expected).read_bytes()
+        result['all_parsed_json_values_equal']=json.loads(actual)==json.loads(original)
+        result['raw_json_bytes_equal']=actual==original
+        assert result['all_parsed_json_values_equal']
+    else:
+        result['diagnostic_failure']=run.stderr.decode('utf-8',errors='replace')
+        assert name=='owned_checks_v1.py'
+    reports.append(result)
+    print(json.dumps(result),flush=True)
+(out/'REPRODUCTION.json').write_text(json.dumps({'scope':'Finite diagnostics only; no infinite theorem certified. No code modified.','executions':reports},indent=2),encoding='utf-8')

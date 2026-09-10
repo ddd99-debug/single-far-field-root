@@ -1,0 +1,9 @@
+# Public primary-source check after the M104/M105 submissions
+
+Checked through actual web search and primary pages on 2026-09-10 UTC, while the two submitted verifiers were running. This is a source-scope check, not a theorem premise or an exhaustive literature claim. No mathematical input in either running request was changed.
+
+- Genqian Liu, [arXiv:1610.03237, current record](https://arxiv.org/abs/1610.03237): the search abstract claims the general single-wave uniqueness result, but the primary record explicitly reports a gap and marks v8, dated 18 April 2021, withdrawn. The search abstract cannot be used as an accepted proof. This check does not diagnose the old proof's particular gap.
+- Narek Hovsepyan and Michael S. Vogelius, [Scattering of plane waves, v1](https://arxiv.org/html/2509.19716v1), 24 September 2025: Sections 2--3 concern two-dimensional penetrable inhomogeneities and whether one plane wave scatters. Assumptions H1--H2, equations (2.3)--(2.8), and Remark 3.6 make the scope explicit. Nonzero scattering by one object does not compare the nonzero far fields of two sound-soft obstacles. No result from this paper was substituted for the requested three-dimensional injectivity theorem.
+- Xiaoxu Xu, Guanqiu Ma and Guanghui Hu, [Detection of a piecewise linear crack with one incident wave, v1](https://arxiv.org/html/2405.05179v1), 8 May 2024: Theorem 2.1 treats sound-soft cracks on boundaries of convex polygons in two dimensions. Its proof uses straight-line reflection and extension. The geometric hypothesis does not apply to the full smooth three-dimensional obstacle class here.
+
+The actual primary-page inspections covered the cited definitions and theorem ranges, not all proofs in these papers. No novelty priority is claimed for the present finite-multipole result or auxiliary branch obstruction. The original mathematical target remains unresolved by this research.

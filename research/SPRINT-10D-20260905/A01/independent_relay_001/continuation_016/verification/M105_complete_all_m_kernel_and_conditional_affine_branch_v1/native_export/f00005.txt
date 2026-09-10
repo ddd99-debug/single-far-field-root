@@ -1,0 +1,147 @@
+# Independent audit: M105 Sections 2--5
+
+Run: `20260910T213953Z_72acfb11afe8`.
+
+RH_MODE = AUDIT_RH. Allowed history: the current user submission and fresh reasoning in this helper only. No earlier author/verifier verdict, private project history, other lane result, or canonical control state was used. This is an independent analytical subreview, not a formal proof-assistant run and not a computational replay. The parent is separately replaying the current F0--F2 certificate. Model configuration requested by the parent is the required gpt-6-astra / ultra; backend identity is not independently attested here.
+
+## Scope and dependencies
+
+The reviewed conclusions are all-m bounded-sequence invertibility, paired homogeneous injectivity on rapid inner traces, and the full smooth outgoing first-variation kernel. I read and reconstructed Sections 2, 3, 4, and 5 in their textual order. The precise root choice and the finite F0--F2 calculations remain locally deferred to the parent's required exact replay; this deferral is not acceptance of an oracle hypothesis for the complete packet.
+
+The analytical reconstruction found no substantive missing implication in Sections 2--5. It did find one literal false endpoint in the displayed universal inequality (11). This must be retained in a strict report even though its correction changes none of the proof's uses.
+
+## Section 2: radial estimates
+
+1. Formula (4) has the correct spherical outgoing normalization. For l=0 it gives h_0=-i e^{ir}/r; for l=1 the squared modulus is r^{-2}(1+r^{-2}). The radial equation for z=r h_l gives the stated third-order equation for K=|z|^2. The finite polynomial formula makes K a polynomial in r^{-1}, and the conjugation symmetry makes its odd powers vanish. Inserting K=sum C_v r^{-2v} yields
+
+   C_{v+1}=(2v+1)[l(l+1)-v(v+1)]C_v/[2(v+1)].
+
+   This recurrence, C_0=1, and its termination at v=l prove the stated positive coefficient formula and C_l=((2l-1)!!)^2.
+
+2. The descending contribution ratio is justified without a sampled tail. With k=l-v, where 1<=k<=l, the ratio of the v=l-k term to the v+1 term in K is
+
+   2(l-k+1)r^2 / [(2l-2k+1)k(2l-k+1)].
+
+   It is at most 2r^2/[(l+1)k], because for v=l-k>=0,
+
+   (2v+1)(l+v+1)-(v+1)(l+1)=v(l+2v+2)>=0.
+
+   Thus the lower bound is the top term, and summing the factorial majorant gives the upper bound (5) after taking square roots. The l=0 case is immediate from h_0.
+
+3. The j_l series has leading term r^l/(2l+1)!! and successive absolute coefficient ratio r^2/[2v(2l+2v+1)]. Bounding its new odd factors below by 2l+3 gives (6). The Wronskian argument independently proves h_l(r) has no positive real zero.
+
+4. The double-factorial leading terms cancel exactly in the q-ratio. Applying the two sides of (5) at a,b and orders j,j+2 gives
+
+   |q_{j+2}/q_j| <= (a/b)^2 exp(b^2/(j+3)+a^2/(j+1)).
+
+   For j>=128 the exponent is less than 64/131+81/516<2/3. Since a/b<3/5 and exp(2/3)<2, the resulting bound is less than 18/25<3/4. This proves |d_j|>|q_j|/4. The finite omitted terms of the exp-series after degree three are indeed bounded geometrically by ratio 2/15.
+
+5. Expanding q_j yields
+
+   delta_j=2i[y_j(b)j_j(a)-j_j(b)y_j(a)]/|h_j(a)|^2.
+
+   Dividing the triangle inequality by |q_j| gives the first inequality (9), since |y|<=|h|. The ratio |j_j(r)|/|h_j(r)| is at most
+
+   r^{2j+1} exp(r^2/[2(2j+3)]) / [(2j-1)!!(2j+1)!!].
+
+   At r<=8, j>=128 its exponential factor is less than two, so the E_j bound and |delta_j|/|q_j|<=4E_j hold. Equation (10) follows exactly by cancellation, and 64/(257*259)<1/1000 is valid at the first tail degree.
+
+6. Nonnegativity of kappa on j>=m>=0 holds: at j=m and m+1 it vanishes; at larger j both numerator factors are positive. The weak comparison kappa_j^(m)<=j(j-1)/[2(2j+1)] holds throughout the range.
+
+   **Detected literal error (11):** the subsequent strict inequality j(j-1)/[2(2j+1)]<j/4 is false at j=m=0, where it reads 0<0. It is true for every j>=1. All subsequent tail applications have j>=128, so this is a local endpoint error, not a counterexample to the operator or kernel conclusion. Repair it by saying that the last comparison is strict for j>=1, or using a weak comparison everywhere.
+
+7. In the used range j>=128, |p_j|<16 kappa_j E_j<=4j E_j. For t_j, the same calculation first gives
+
+   |t_j| < 16(kappa_{j+2}+1) E_{j+2}|q_{j+2}/q_j|
+          <=3(j+6)E_{j+2},
+
+   and hence the weaker displayed bound (12). Replacing complex modulus by coefficient l1 norm costs at most two.
+
+8. The diagonal correction in A-I is p_n-t_{n-2}, so its norm is bounded by the sum of their separate norms. The four-term row bound is therefore the stated
+
+   8[(n-2)E_{n-2}+(n+4)E_n+nE_n+(n+6)E_{n+2}].
+
+   Even replacing E_n,E_{n+2} by E_{n-2} bounds this by (32n+64)E_{n-2}<64(n+6)E_{n-2}. All indices used satisfy j>=m and the tail threshold j>=128.
+
+9. The purely integer tail bound is correct. The six specified dyadic ranges contribute exponents 384+160+64+24+8+2=642 to the lower bound on 128!. The unused factors are at least one. Thus E_128<=2^(772-1284)=2^-512. Since 2^350>10^105, 10^5 E_128<10^-100. The sequence (n+6)E_{n-2} strictly decreases for n>=130 by the ratio estimate, so the first bound 136 E_128 controls its entire infinite range. No numerical extrapolation is involved.
+
+## Section 3: all-m domination and inverse
+
+1. Direct common-denominator subtraction gives exactly (15). Its numerator is nonnegative for 0<=m<=j-1. Its endpoint m=j-1 gives equality, consistent with kappa_j^(j-1)=kappa_j^(j)=0. No use outside this domain is needed.
+
+2. When m>=m_* and j>=m, iteration of this comparison gives kappa_j^(m)<=kappa_j^(m_*); similarly kappa_{j+2}^(m)+1<=kappa_{j+2}^(m_*)+1. The other quotients in p,t depend on j alone. Positive real scaling commutes with the coefficient l1 norm. Therefore the individual p,t bounds follow. This does not rely on comparing a cancelled diagonal expression.
+
+3. For m>=5, n in [m+2,129] implies n>=7 and n-2>=m>=5, so every comparison is on its legitimate range and belongs to F2's complete row list. For n>=max(130,m+2), the analytic bound applies. For m>=128 the first index is at least 130, so no finite row is required. The two putative lower variables x_m and x_{m+1} enter with zero coefficients p_m,p_{m+1}, so they do not impose an unstated datum.
+
+4. On the Banach space of bounded complex sequences with norm sup_n(|Re x_n|+|Im x_n|), a row coefficient majorant is a valid operator majorant. Thus ||A_m-I||<=151/250<1. The Neumann inverse and bound 250/99 follow from the convergent operator geometric series. This conclusion is invertibility of the actual entire bounded-sequence operator, rather than of a truncation.
+
+5. For m=0,...,4, H_m is the complete principal head through degree 129. In A-A_0 the last two head rows have precisely the upper couplings t_128 and t_129; all tail rows have the full A-I expression, including couplings to x_128,x_129. Bounds (12)--(14) control both directions. No coupling is omitted.
+
+6. A_0^{-1} has norm at most max(10^6,1)=10^6 by F1. Consequently the norm of A_0^{-1}(A-A_0) is less than 10^-94 and its Neumann inverse exists. The argument handles every m<=4 after the finite F1 check. Failure of the separate m=4 sufficient four-term norm test does not bear on this LU plus tail proof.
+
+## Section 4: exact paired reduction
+
+1. The identity tP_l'=lP_l+sum(2j+1)P_j is obtained from the telescoping derivative identity and holds with j<=l-2 of the same parity. Differentiating m times gives tP_l^(m+1)=(l-m)P_l^(m)+sum(2j+1)P_j^(m); the mP_l^(m) Leibniz term is exactly accounted for. Terms j<m vanish.
+
+2. Differentiating the Legendre ODE m times gives the second displayed identity. Eliminating tP_l^(m+1) leaves coefficient
+
+   2(m+1)(l-m)-l(l+1)+m(m+1)=-(l-m)(l-m-1).
+
+   Multiplying by rho^m therefore gives (18), including all low degrees and parities.
+
+3. For fixed m, polynomial bounds in l on R_l^(m) and its angular derivatives show that rapid inner traces permit projection and the indicated double sums. At b, q_l is bounded (indeed geometrically decreasing up to a uniform constant) by (5); hence the outer sums converge as well.
+
+4. Put M_j=(j-m)(j-m-1), L_j=2(m+1)(2j+1). The inner projected equation is
+
+   -M_j x_j+L_j sum_{l>=j+2, parity}x_l=conjugate(c_j h_j(a)).
+
+   The outer equation replaces x_l by q_l x_l and the right side by beta_j times this inner right side. Subtracting proves (19), with exactly kappa_j=M_j/L_j. This includes j=m,m+1.
+
+5. Subtracting (19) at j and j+2 gives, on its left,
+
+   (q_{j+2}-beta_j)x_{j+2}+d_j sum_{l>=j+4, parity}x_l
+     =d_j X_{j+2}+delta_{j+2}x_{j+2}.
+
+   Its right side is kappa_j delta_j x_j-kappa_{j+2}delta_{j+2}x_{j+2}. Division by the certified nonzero d_j therefore gives (20), with precisely the stated p_j,t_j and no integration constant.
+
+6. X_n-X_{n+2}=x_n and the two instances of (20) give (2) exactly. A rapid sequence is bounded, so the established inverse forces x=0. The actual original inner equation then gives c_j h_j(a)=0 for every j>=m, including the two low degrees. Since h_j(a) is nonzero, both fields vanish.
+
+7. This direction does not require reconstruction from an arbitrary bounded solution, surjectivity of paired wall forcing, or an unexamined parity constant at infinity. It is a necessary reduction starting from the genuine convergent tail sums.
+
+## Section 5: Fourier completeness and scalar remainder
+
+1. Smooth traces have arbitrarily rapid orthonormal spherical harmonic coefficients by repeated integration by parts with the spherical Laplacian. The normalization (22) is correct:
+
+   ||R_l^(m)e^{ik phi}||_{L2(S2)}^2=4pi(l+m)!/[(2l+1)(l-m)!], m=|k|.
+
+   For each fixed m this norm and its reciprocal grow at most polynomially in l. Hence the unnormalized coefficients are rapid. No uniform estimate as m tends to infinity is needed.
+
+2. Separation gives each radial coefficient a j_l,y_l combination. The outgoing condition excludes its incoming part, leaving a multiple of h_l. Smoothness at a and h_l(a)!=0 identify the rapid inner trace. This is exactly the class used by Section 4.
+
+3. From G_k=-A_r rho H_{k-1} and reality H_{-s}=conjugate(H_s), one gets G_{m+2}=conjugate(G_{-m}) at both walls. The pairs (-m,m+2) for m>=0 are disjoint and exhaust all integer orders except 1. Since each pair is identically zero, Fourier completeness leaves only order 1 without any interchange involving m-dependent inverse norms. Pole division is unnecessary: the identities follow off the poles and extend by smoothness.
+
+4. The order-one scalar amplitude is real on both walls because G/chi is real. Orthogonality of the real R_l^(1) gives the two scalar equations p_l y_l(r)+q_l j_l(r)=0 at r=a,b for c_l=p_l+iq_l. This permits general complex coefficients; it does not silently set q_l=0.
+
+5. The function z=rj_1(r) has no zero in (a,b), vanishes at both ends, and obeys -z''+2z/r^2=z. The compact-support ground-state identity (24) follows by expansion and integration by parts. Its left side extends continuously to H_0^1(a,b), and nonnegativity extends by density. For l>=2 the additional potential [l(l+1)-2]/r^2 is bounded below by a strictly positive constant. Thus the corresponding quadratic form is strictly positive on nonzero H_0^1 functions.
+
+6. If the scalar two-wall determinant vanished, a nonzero real combination f=r(alpha j_l+beta y_l) would vanish at a,b. It belongs to H_0^1, solves the radial equation, and is nonzero by the Wronskian. Integration by parts gives zero for the strictly positive form, a contradiction. The determinant argument is valid for every l>=2.
+
+7. For l=1, j_1(a)=j_1(b)=0 and y_1(a),y_1(b) are nonzero. Hence p_1=0 and q_1=eta is an arbitrary real constant. This is exactly G=i eta h_1 chi. At each wall the Wronskian gives y_1=-1/(r^2 A_r), so G/chi=-eta y_1 is real and H=eta y_1/A_r is a constant smooth height. This verifies the converse, including the poles.
+
+## Independent adverse attempt
+
+The critical implication attacked was: outgoing paired amplitudes with rapid inner traces and the conjugacy relation at both roots imply the zero pair.
+
+* The natural resonance attack uses j_1(a)=j_1(b)=0, which does create a nonzero outgoing field with real order-one scalar values at both walls: i eta h_1 chi. This satisfies the full smooth first-variation assumptions and would contradict a claimed zero kernel. The stated conclusion retains it, so it does not refute the candidate.
+* The same resonance cannot be inserted as a free low paired variable. In each pair the upper-sector coefficients start at m+2; x_m=x_{m+1}=0. When the genuine tail equations are used, the original inner equation forces the low c_m,c_{m+1} as well. There is no free lower coefficient supported at the scalar resonance.
+* Arbitrary nonzero finite upper traces can enforce the relation at a single wall: for m=0, x_2=1 yields R_2^(2)=2(P_0-P_2), and one can select the two lower-sector coefficients accordingly. At b the same finite construction would additionally require q_2=beta_0 and q_2=beta_2. It therefore does not satisfy the full two-wall hypothesis, and the full A_m inverse excludes all possible rapid corrections. This checks that the reduction uses both wall relations and does not claim a false one-wall result.
+
+No hypothesis-satisfying counterexample to the candidate kernel was found. The exact j=m=0 counterexample refutes only the strict universal comparison printed in (11).
+
+## First false line and repair
+
+First false line within this reviewed range: Section 2, (11), the universal strict inequality at j=m=0. Change the last '<' to '<=' on the global range, or explicitly add j>=1 for strictness. Every later use has j>=128; all substantive analytical conclusions in Sections 2--5 are supported after this local correction, provided the parent establishes the complete finite certificate.
+
+## Reproducibility and limitations
+
+The displayed identities above can be checked by finite algebra, the supplied convergent Bessel series, and the indicated norm/density arguments. This helper made no numerical claims and ran no hidden scripts or theorem prover. It did not authenticate the supplied old execution-history labels, restore raw JSON bytes, or replay F0--F2; those belong to the parent's separate exact computation. It did not assess Sections 6--8 or the selected forced-field construction. It makes no claim about actual QTAIL failure, a nonlinear branch reaching the coefficient-one plane wave, or either original inverse-obstacle alternative.

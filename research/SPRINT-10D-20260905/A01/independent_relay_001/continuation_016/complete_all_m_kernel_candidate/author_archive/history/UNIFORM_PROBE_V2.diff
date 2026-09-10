@@ -1,0 +1,37 @@
+--- test_uniform_m4.py
++++ test_uniform_m_v2.py
+@@ -23,25 +23,26 @@
+ q=[hb[j]/ha[j] for j in range(134)]
+ delta=[Z(0,I(2)*(yb[j]*ja[j]-jb[j]*ya[j])/(ja[j]*ja[j]+ya[j]*ya[j])) for j in range(134)]
+ ds=[q[j+2].conj()-q[j].conj() for j in range(132)]
+-m=4
++m=int(sys.argv[1])
++assert 4<=m<=127
+ kap=[I(Fraction((j-m)*(j-m-1),2*(m+1)*(2*j+1))) for j in range(134)]
+-p=[delta[j]*kap[j]/ds[j] for j in range(4,132)]
+-t=[-delta[j+2]*(kap[j+2]+I(1))/ds[j] for j in range(4,132)]
++p=[delta[j]*kap[j]/ds[j] for j in range(m,132)]
++t=[-delta[j+2]*(kap[j+2]+I(1))/ds[j] for j in range(m,132)]
+ # Each row sum bounds ||A-I|| even without exploiting cancellation in its diagonal.
+ rows=[]
+-for n in range(6,130):
+- values=[p[n-2-4].norm1(),t[n-2-4].norm1(),p[n-4].norm1(),t[n-4].norm1()]
++for n in range(m+2,130):
++ values=[p[n-2-m].norm1(),t[n-2-m].norm1(),p[n-m].norm1(),t[n-m].norm1()]
+  bound=sum(values,I(0))
+  rows.append({'n':n,'component_norm_bounds':[v.out() for v in values],'row_bound':bound.out()})
+ maxrow=max(rows,key=lambda row:int(row['row_bound'][1]))
+ finish=datetime.now(timezone.utc).isoformat()
+ report={'kind':'EXACT_FINITE_DIAGNOSTIC_FOR_ALL_M_HYPOTHESIS','started_utc':start,'finished_utc':finish,
+  'arithmetic_source_sha256':expected,'new_driver_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+- 'arithmetic_scale':str(Q),'m':4,'degrees':[6,129],
++ 'arithmetic_scale':str(Q),'m':4,'degrees':[m+2,129],
+  'root_intervals':[a.out(),b.out()],'root_endpoint_function_intervals':[sa,sb],
+  'complete_rows':rows,'maximum_row':maxrow,'strictly_less_than_one':int(maxrow['row_bound'][1])<Q,
+  'maximum_bound_as_exact_fraction':str(Fraction(int(maxrow['row_bound'][1]),Q)),
+  'source_unchanged':SOURCE.read_bytes()==raw,
+- 'scope':'Finite m4 full four-term l1 bounds only; monotonic domination of every m>=4 and analytic infinite tails remain separate proof obligations.'}
+-with (ROOT/'M4_UNIFORM_DIAGNOSTIC.json').open('x',encoding='utf8') as f:json.dump(report,f,indent=2);f.write('\n')
++ 'scope':'Finite selected-m full four-term l1 bounds only; monotonic domination of every larger m and analytic infinite tails remain separate proof obligations.'}
++with (ROOT/f'M{m}_UNIFORM_DIAGNOSTIC_V2.json').open('x',encoding='utf8') as f:json.dump(report,f,indent=2);f.write('\n')
+ print(json.dumps({k:v for k,v in report.items() if k not in ['complete_rows','root_intervals','root_endpoint_function_intervals']},indent=2))

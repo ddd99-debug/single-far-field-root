@@ -1,0 +1,1 @@
+Actual launch 864879 failed before Python started because its redirection target directory was absent. The shell reported exit0 despite the nonterminating Out-File error; this is not a successful computation. No mathematical conclusion is drawn. Root discovered this immediately in f97e38 and created the intended in-scope directory before retrying.

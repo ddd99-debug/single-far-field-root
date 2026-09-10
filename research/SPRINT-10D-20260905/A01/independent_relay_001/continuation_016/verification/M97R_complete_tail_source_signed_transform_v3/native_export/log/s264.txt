@@ -1,0 +1,1504 @@
+"
++  },
++  "limitations": "Three attempted direct TeX endpoints returned tool errors. Successful primary HTML contains the complete requested formulas; no mathematical gap inferred from the failed encodings. No retrieved paper theorem used without contextual matching."
++}
++
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/reproduce_exact.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/reproduce_exact.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..4d69f56b43ce6a5cf099d94ae84f228264d02a15
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/reproduce_exact.py
+@@ -0,0 +1,87 @@
++"""Run decoded, unchanged submitted sources and compare complete evidence."""
++from pathlib import Path
++from datetime import datetime, timezone
++import hashlib, json, subprocess, sys
++
++run=Path(__file__).resolve().parent
++tree=run/'reproduction'
++rawlogs=run/'fresh_raw_logs';rawlogs.mkdir(exist_ok=False)
++actual=tree/'results/relay001/continuation_016_actual_source'
++signed=tree/'results/relay001/continuation_016_signed_transform'
++root=tree/'root_multiplier/continuation_016/root_multiplier_crosscheck'
++given=run/'submitted_companions'
++def sha(b):return hashlib.sha256(b).hexdigest()
++expected={
++ 'actual_block_02_certificate.json':(125460,'7dfe6350e70cb77a6b6d0450755a66b6291be9cba954c2651d1c0f53f1445472'),
++ 'actual_algebra_checks.json':(1660,'e7546be7d5ab71d67016006ddad14d7784decc3dfa21b2874e9a3ae03eded108'),
++ 'signed_block_02_certificate.json':(125460,'ec2a9b01a3b2f685f22b46b78ceda177f30da588687b422def78840854b9adae'),
++ 'radial_head_check.json':(138744,'50a7dcaf12dacb7af95e460072351084947ee9734a309b1b8299a47a523584cb'),
++ 'transform_checks.json':(2368,'5e416c4b53ba1ab620f1f83f5b8e7b876395c593394a9e4df19b780fc5b4a592'),
++ 'reduction_checks.json':(2107,'0fb79d7f1edf368c6db2eeb2039adebef5b257e79d6a8f515ce8e1c23b12075c'),
++ 'exact_output.json':(2325,'d55174a89f6e92fa5d0a5c61e73ce7a905938932568242a70d41a31c1c0c89ea'),
++ 'decay_output.json':(831,'7d7908e8ed87333e002137654c94ee0df3465247d45cd62070216709a16b3728')}
++receipt={'started_at_utc':datetime.now(timezone.utc).isoformat(),'python':sys.executable,'python_version':sys.version,'python_sha256':sha(Path(sys.executable).read_bytes()),'source_pairs':[],'embedded_originals':[],'runs':[]}
++for name in ('certify_blocks.py','matched_source.py','quadratic_base.py','algebra_checks.py'):
++    a=(actual/name).read_bytes();b=(signed/name).read_bytes()
++    assert a.count(b'continuation_016_actual_source')==1
++    assert a.replace(b'continuation_016_actual_source',b'continuation_016_signed_transform')==b
++    receipt['source_pairs'].append({'name':name,'actual_sha256':sha(a),'signed_sha256':sha(b),'exactly_one_lane_name_replacement':True})
++originals={}
++for name,(length,digest) in expected.items():
++    enclosed=(given/name).read_bytes()
++    # Exclude the one blank line framing the code fence. No byte within the payload is changed.
++    assert enclosed[length:]==b'\r\n'
++    original=enclosed[:length]
++    assert sha(original)==digest
++    originals[name]=original
++    receipt['embedded_originals'].append({'name':name,'bytes':length,'sha256':digest,'fence_suffix_hex':enclosed[length:].hex(),'all_internal_bytes_preserved':True})
++
++jobs=[
++ ('actual_m02',actual,['certify_blocks.py','02'],'actual_block_02_certificate.json',tree/'logs/relay001/continuation_016_actual_source/block_02_certificate.json'),
++ ('actual_angular',actual,['-c','import json, matched_source; print(json.dumps(matched_source.exact_checks(),indent=2))'],None,None),
++ ('actual_algebra',actual,['algebra_checks.py'],'actual_algebra_checks.json',tree/'logs/relay001/continuation_016_actual_source/algebra_checks.json'),
++ ('signed_m02',signed,['certify_blocks.py','02'],'signed_block_02_certificate.json',tree/'logs/relay001/continuation_016_signed_transform/block_02_certificate.json'),
++ ('signed_radial_head',signed,['radial_head_check.py'],'radial_head_check.json',tree/'logs/relay001/continuation_016_signed_transform/radial_head_check.json'),
++ ('signed_transform',signed,['transform_checks.py'],'transform_checks.json',tree/'logs/relay001/continuation_016_signed_transform/transform_checks.json'),
++ ('signed_reduction',signed,['reduction_checks.py'],'reduction_checks.json',tree/'logs/relay001/continuation_016_signed_transform/reduction_checks.json'),
++ ('root_exact',root,['exact_check.py'],'exact_output.json',None),
++ ('root_decay',root,['decay_check.py'],'decay_output.json',None)]
++
++def differences(a,b,p=''):
++    if type(a)!=type(b):return [{'path':p,'expected':a,'actual':b}]
++    if isinstance(a,dict):
++        if set(a)!=set(b):return [{'path':p,'expected_keys':list(a),'actual_keys':list(b)}]
++        return sum((differences(a[k],b[k],p+'/'+k) for k in a),[])
++    if isinstance(a,list):
++        if len(a)!=len(b):return [{'path':p,'expected_length':len(a),'actual_length':len(b)}]
++        return sum((differences(x,y,p+'/'+str(i)) for i,(x,y) in enumerate(zip(a,b))),[])
++    return [] if a==b else [{'path':p,'expected':a,'actual':b}]
++
++for label,cwd,args,expected_name,dest in jobs:
++    cmd=[sys.executable,'-X','utf8','-B']+args
++    start=datetime.now(timezone.utc).isoformat()
++    p=subprocess.run(cmd,cwd=cwd,capture_output=True)
++    for suffix,data in [('stdout',p.stdout),('stderr',p.stderr)]:
++        with (rawlogs/(label+'.'+suffix)).open('xb') as f:f.write(data)
++    entry={'name':label,'command':cmd,'cwd':str(cwd),'started_at_utc':start,'finished_at_utc':datetime.now(timezone.utc).isoformat(),'exit_code':p.returncode,'stdout_bytes':len(p.stdout),'stderr_bytes':len(p.stderr)}
++    receipt['runs'].append(entry)
++    assert p.returncode==0,(label,p.stderr)
++    data=dest.read_bytes() if dest else p.stdout
++    entry.update({'output_bytes':len(data),'output_sha256':sha(data)})
++    if expected_name:
++        original=originals[expected_name]
++        diff=differences(json.loads(original),json.loads(data))
++        entry.update({'expected_companion':expected_name,'complete_raw_byte_identical':original==data,'complete_parsed_differences':diff})
++        if label=='root_exact':
++            assert len(diff)==3 and all(x['path'].startswith('/source_bindings/') and x['path'].endswith('/path') for x in diff)
++        else:assert not diff
++    else:
++        obs=json.loads((given/'ANGULAR_EXACT_OBSERVATION.json').read_bytes())
++        assert json.loads(data)==obs['angular']
++        assert sha((actual/'matched_source.py').read_bytes())==obs['source_code_sha256']
++        assert sha((actual/'quadratic_base.py').read_bytes())==obs['base_code_sha256']
++        entry['complete_angular_subobject_and_source_hashes_equal']=True
++    print(json.dumps(entry),flush=True)
++receipt['finished_at_utc']=datetime.now(timezone.utc).isoformat()
++receipt['scope']='Fresh exact arithmetic reproduction; no Decimal main, no infinite theorem or endpoint conclusion inferred from process exit.'
++with (run/'EXACT_REPRODUCTION_RECEIPT.json').open('x',encoding='utf-8',newline='\n') as f:json.dump(receipt,f,indent=2)
+
+codex
+{
+  "verification_report": {
+    "summary": "Fresh complete verification found no critical errors or reasoning gaps in the submitted scoped M97 candidate. The audit covers S1–S3, every tail and actual-source result and METHOD, the required original m0/generic dependencies, every signed-transform result and METHOD, and root multiplier Sections 1–7. It verifies the actual scalar QTAIL equivalence, separate radial nonvanishing arguments, uniform infinite estimates, exact order-1/3 remainder and type, necessary sqrt(2ab) QTAIL bound, complete signed transforms, overflow estimate, and conditional exact multiplier type contraction. The stronger inner D estimate supplies the relative Taylor denominator; no signed lower bound is inferred from individual amplitudes.\n\nAll 13 executable sources and 3 documentary inputs passed V3 binary size/hash checks. Nine required exact runs succeeded: seven complete outputs matched byte-for-byte, the full angular subobject matched, and root exact_output differed only in three expected absolute paths. Mathematical values, source hashes and documentary lengths agreed. Referenced normalizations were checked arxiv-first against [DLMF 34.3](https://dlmf.nist.gov/34.3#E21), [18.5](https://dlmf.nist.gov/18.5#E8), and [10.49](https://dlmf.nist.gov/10.49#E6). Ordered findings and raw evidence are preserved in this run directory.\n\nThis verdict accepts the scoped candidate only. The first open arrow remains signed equation (35): positive root limsup for the exact central alternating sum. QTAIL, distinct QTAIL4, and original alternatives A/B remain unresolved. No prior verdict, rounded diagnostic, model agreement, or formalization was an acceptance premise. Effective backend identity remains UNVERIFIED.",
+    "critical_errors": [],
+    "gaps": []
+  },
+  "verdict": "correct",
+  "repair_hints": ""
+}
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/ALL_CHECKS.json b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/ALL_CHECKS.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..5ac19e9f83f6fa5fc94ed90ad595c032e77409e0
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/ALL_CHECKS.json
+@@ -0,0 +1,649 @@
++{
++  "run_id": "20260910T150302Z_26a35c4e7c4b",
++  "statement_checks": [
++    {
++      "timestamp_utc": "2026-09-10T15:18:41.743627+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "Statement: original target and fresh combined scope",
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": [],
++        "checks": [
++          "Frozen k>0, d in S2, coefficient-one exp(ik x dot d), arbitrary smooth admissible obstacles and full complex far field are unchanged.",
++          "The submission asserts auxiliary M02/scalar/tail/transform/multiplier statements. It explicitly does not assert original alternatives A/B, QTAIL, QTAIL4 or a signed-sum lower bound; the open endpoint is not misclassified as a missing step in a claimed endpoint proof.",
++          "No old verifier, author crosscheck, inherited hash or model agreement used as acceptance premise."
++        ]
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:18:41.765870+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "AUTHOR_BRIDGE_REPAIR S1 (prompt lines 1332–1395)",
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": [],
++        "checks": [
++          "Literal eps^2/2 Taylor convention gives V+2H W_r+H^2 U0_rr+K U0_r=0; I''=0 implies outgoing V.",
++          "At either wall W=F, U0_r=A chi, U0_rr=-2A chi/r; H=-F/(A chi) is real because v=u*. The displayed Cartesian expression gives the pole extension.",
++          "Dividing by chi and taking imaginary part removes all three real terms; the zero Fourier coefficient of F F_r/chi^2 is (u v_r+v u_r)/rho^2, producing precisely the factor 2 in g.",
++          "With wall u=rho^2 E*, Im(E u_r+E* v_r)=Im(E*B); coefficient conjugation yields the entire G=(E*B-E B*)/(iA).",
++          "Factorial M02 bounds make E and B finite exponential type. Rodrigues plus Cauchy on radius l/T gives factorial antiderivative Legendre coefficients, and normal differentiation identifies g_l. Forward M02 dependency checked later in packet."
++        ]
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:18:41.788566+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "AUTHOR_BRIDGE_REPAIR S3 (prompt lines 1396–1442)",
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": [],
++        "checks": [
++          "Exact root normalization sin(a)=a cos(a), 4<a<9/2 gives y2>0, y3<0 because 15/256+9/16-1=-97/256.",
++          "y4/y3>7/a>1 and R_(l+1)>(2l+1)/a-1>=9/a-1>1 propagate y_l(a)<0 for all l>=3; y1=-1/(a^2 A_a) is separately nonzero.",
++          "Ground-state identity for Z=-r j1>0 on (a,b) extends its left-form inequality by H01 density. Raising the potential gives coercivity >=[l(l+1)-2]/b^2.",
++          "If Delta_l=0 the explicitly given radial function is Dirichlet and nonzero since f'(a)=-1/a by Wronskian. Integration of its equation contradicts coercivity. This independently proves Delta_l nonzero, without conflating it with y_l(a) nonzero."
++        ]
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:18:41.812070+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "AUTHOR_BRIDGE_REPAIR S2 (prompt lines 1443–1546)",
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": [],
++        "checks": [
++          "Outgoing separation gives sigma=alpha_sc+i s and Im(sigma h)=alpha_sc y+s j. Both wall equations and their Cramer quotients have the stated signs.",
++          "Flux divergence vanishes for actual F. Wall conjugacy gives azimuthal flux pi A rho g; integration of (1-t^2)P_l' gives 4/3 delta_l1. The r^2 factors and opposite inner normal imply exactly the l1 compatibility.",
++          "Y_l=(omega_x+i omega_y)P_l'(omega_z) has norm squared 4pi l(l+1)/(2l+1), eigenvalue -l(l+1). Repeated Laplacian integration and polynomial smooth norms prove smooth trace iff rapid unnormalized coefficients.",
++          "Every weighted sum in QTAIL is equivalent to the corresponding all-N pointwise decay. Necessity follows from |s|<=|sigma|; sufficiency uses alpha_sc h=(h/y)g_a-(j/y)s h, bounded radial quotients and factorial g.",
++          "Positive |h|^2 expansion gives |h(r)/h(a)|<=a/r. Adjacent recurrences give polynomial derivative and uniform Sommerfeld majorants, so rapid series define an actual smooth outgoing solution for r>=a.",
++          "Multiplying the rapid s h bound by |j_b-Q j_a|/|h_a| proves S11 with all weights. The equivalence is only the projected m1 two-wall problem, not existence of a full jet or nonlinear family."
++        ]
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:18:41.833639+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "NEW_AUTHOR_CLARIFICATIONS (prompt lines 1559–1663)",
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": [],
++        "checks": [
++          "The integral polynomial for P_j has modulus <=1 on [-1,1]; its recurrence/normalization identify P_j, including endpoints. Telescoping derivative identity yields sup |P_l^(s)|<=C_s(1+l)^(2s).",
++          "Ambient derivatives of (x+iy)P_l'(z) are <=C_m(1+l)^(2m+2). Tangent rotations span globally and finite smooth charts transfer these bounds to all C^m norms without polar division.",
++          "The relative d/(L_nD_n) estimate expressly imports the nonzero leading constants of actual-source (22). Combining this eventual lower bound with the uniform U_(n+2s)/U_n bound reduces the correction to a convergent rising-factorial sum <=C(exp(gamma^2/[4(n-1/2)])-1). It does not infer a denominator lower bound merely from D/U=O(1/n).",
++          "Root Sections1–7 are treated as new author mathematics, not historical audit authority."
++        ]
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:37.892798+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "V3 source recovery and computational grounding (prompt lines 1665–2163)",
++        "checks": [
++          "Normative V3 strict decoder recovered 13 executable sources and 3 documentary inputs by exclusive binary writes into a new reproduction root. Every declared length, canonical base64 value and SHA256 passed; mixed LF/CRLF retained.",
++          "Inspected interval arithmetic: integer floor/ceil encloses each operation, nonzero divisors are tested, trigonometric and j-series remainders use explicit decreasing term bounds, and j1=0 is imposed only at the certified defining roots.",
++          "Four actual-to-signed source comparisons have exactly one lane-name replacement and no arithmetic change. Every inherited finite M02 premise is bound to its current unchanged source; historical hashes are not substituted.",
++          "All nine required exact executions succeeded. Seven complete raw outputs are byte-identical; complete angular subobject and hashes agree; root exact differs only in three absolute documentary path strings. All remaining values, source hashes and documentary lengths agree. See EXACT_REPRODUCTION_RECEIPT.json."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:37.914673+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "TAIL Lemma 1 (2220–2311)",
++        "checks": [
++          "Projected both wall equations with the exact order-two angular identity, including degrees 0/1 and plane-wave coefficient (2j+1)i^j j_j. Verified G_j=(-i)^j h_j(a)delta_j/4.",
++          "Two parity differences give recurrence (3). Conversely Y_j-Y_(j+2)=x_(j+2), followed by the limit at infinity, recovers the full equations without an arbitrary parity constant.",
++          "Fresh interval LU checks every pivot and inverse row bound; M02 head 2–129 has norm <13. Analytic j>=128 bounds control d,p,t, both head-tail couplings and the whole unsampled perturbation. The weaker inverse bound 10^6 times tail <10^-100 is <10^-94.",
++          "Bounded inverse plus factorial forcing implies factorial x by rearranging the recurrence. Reconstruction gives factorial c_l h_l(a); angular derivatives converge and both pole identities hold."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:37.937607+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "TAIL Lemma 2 (2312–2373)",
++        "checks": [
++          "j-series remainder is bounded by w^2 exp(w)/2. Reversed finite Hankel product has coefficient error <=10(1+s)^4/l^2, treating s^2<=l, s^2>l and omitted s>l separately.",
++          "Summing that polynomial majorant with 1/s! gives the stated uniform remainder and permits radial derivatives on compact positive annuli. The signs and r^2/(4l) corrections for h,y are correct.",
++          "The positive |h|^2 finite polynomial has leading B_l^2 and yields required modulus bounds. For l>=128, |j/h|<1 excludes y zeros; its small-r sign fixes negativity. Q>0 and Q_(l+2)/Q_l<3/4 follow with a strict margin.",
++          "Quotient expansion gives Q and its ratio; theta has positive b-dominated asymptotic, with the a term exponentially smaller. No low-degree theta positivity is assumed."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:37.960635+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "TAIL Proposition 3 (2374–2422)",
++        "checks": [
++          "Compared recurrence forcing with p,t perturbations using bounded x; correction is smaller than the proposed factorial leading term by every inverse power.",
++          "f_l has the negative phase and correction -(2b^2-a^2)/(4l); f_l/f_(l-2)=O(l^-2). Subtracting gives the positive C_a and phase (-i)^l.",
++          "Multiplication by h_l(r)/h_l(a) yields C_r=C_a(a/r)^3 and correction -(2b^2-r^2)/(4l). Bounds hold in all sufficiently large integer degrees."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:37.982325+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "TAIL Proposition 4 (2423–2562)",
++        "checks": [
++          "Exact q-Q=-Q theta/(eta+i) and delta=2iQ theta/(1+eta^2) give the factorial-cubed upper remainder before any leading-term argument.",
++          "In the subtracted recurrence, p_(l-2)x0_(l-2) is the largest term. Forcing error is relative O(l^-3), same-degree terms O(l^-6), and p itself has relative O(l^-2). This proves (20), not just a fitted asymptotic.",
++          "Checked the three double-factorial indices, positive H_l and phase i(-i)^l. Direct radial transport error is relatively O(l^-7), so the stated leading transport remains valid.",
++          "log H_l=l log(beta b^2/8)-3 log(l!)+O(log l). Legendre leading coefficients add 2^l and transport replaces beta by gamma_r. Absolute factorial-series majorants give type <=3[b^4/(4r)]^(1/3).",
++          "On z=iR, (-i)^l P_l''(iR) has negative real coefficients. Beyond a finite head the imaginary contributions have one sign. A saddle degree near (b^4 R/(4r))^(1/3) proves the matching lower bound; the head polynomial cannot cancel it. Exact order 1/3, type and directional limit follow."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.003627+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "TAIL Proposition 5 (2563–2633)",
++        "checks": [
++          "Differentiated before wall restriction, reconstructed u with the same angular map, and used j y'-j' y=1/r^2. The radiation term is -i(2n+1)(-i)^n/[r^2 conj(h_n)].",
++          "Wall conjugacy gives the exact entire source identity including poles; no real-radial replacement is made.",
++          "Differentiated uniform radial majorants give lambda_(n+2)-conj(lambda_n)=-2/r+O(n^-2). The adjacent parity tail dominates at a, while the incident commutator dominates at b, with the stated coefficients and signs."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.026433+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "TAIL Proposition 6 and METHOD (2634–2862)",
++        "checks": [
++          "Actual scalar S2 gives s_l=dgamma_l/[j_l(b)-Q_l j_l(a)]. Its all-N rapid trace condition and the radial bounds imply the full weighted mismatch bound.",
++          "Factorial input/product bounds prove finite exponential type without QTAIL. Under QTAIL, double-factorial coefficient scale (ab/4)^l/(l!)^2 and angular scale 2R give the exact upper square-root type sqrt(2ab).",
++          "Polynomials and the zero function are allowed. No sufficiency or mismatch lower bound is inferred.",
++          "METHOD's E=B annihilation example and opposite-direction exponential example have their stated scope; sharp first-field remainder alone cannot establish Im(E*B) or signed-mismatch growth. Rounded diagnostic arrays are explicit nonpremises."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.054740+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ACTUAL-SOURCE Lemma 0 (2869–3086)",
++        "checks": [
++          "Reconstructed the actual forced input through the checked M02 recurrence, finite inverse and all-degree tail. Forward dependencies in S1/S2 are discharged by this same actual input.",
++          "Rotation of tail leading terms yields U and positive V; degree-two V ratio is gamma_r^2 b^4/(64l^6)(1+O(l^-1)).",
++          "X_b=q X_a implies exact real/imaginary transport. theta_l U_l/V_l=O(l^-7) gives V_b=Q V_a(1+O(l^-7)); the real correction is superpolynomially small, hence the stated O(l^-8).",
++          "Factorial angular coefficients times polynomial radial derivative bounds converge on every compact annulus r>0. No root-specialized numerical routine is used at an interior radius."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.076794+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ACTUAL-SOURCE Lemma 1 (3087–3143)",
++        "checks": [
++          "Weighted P_l' orthogonality gives the exact normalization (2l+1)/(2l(l+1)); degree and parity support retain every lower shell.",
++          "Differentiating P_m' and integrating the Legendre product equation gives the Gaunt factor L+j(j+1)-n(n+1) with G=one-half the triple integral.",
++          "Leading monomials give the top K and the two-step shift ratio, including m=2,n=0 endpoints. P2''P_n=3(P'_(n+1)-P'_(n-1))/(2n+1) confirms signed lower coefficients.",
++          "Primary DLMF reference normalization checked separately after arxiv-first retrieval. Kernel proof is also locally complete."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.099740+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ACTUAL-SOURCE Lemma 2 (3144–3178)",
++        "checks": [
++          "i^n(-i)^j=(-1)^((j-n)/2) on parity tails. -i/conj(h_n)=(y_n-i j_n)/|h_n|^2.",
++          "Separated each diagonal, tail and incident term into real and imaginary parts. Both formulas (19),(20), including sigma_j+sigma_n and the two forcing signs, agree exactly.",
++          "Factorial bounds and polynomial radial multipliers justify absolute convergence."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.122739+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ACTUAL-SOURCE Lemma 3 (3179–3238)",
++        "checks": [
++          "At a, radiation terms relative to n V_(n+2) are polynomial times alpha^(2n); adjacent V tail gives T_n/V_(n+2)=8n/a+O(1). Adjacent U tail supplies the nonzero D_a/U_a=2beta^2/(an)(1+O(n^-1)).",
++          "At b, diagonal radiation dominates T. First corrections in j_j(b)y_j(b) cancel, giving sigma_j(b)/theta_j=(2j+1)/b(1+O(j^-2)).",
++          "Division by the sharp V_(j+2) estimate converts its relative O(j^-2) to a bounded O(1) error after the j^2 leading term. Adding the adjacent V tail proves the full shifted outer expression in (24).",
++          "Derived both T/V powers and outer D/U constant with uniform bounds for all sufficiently large degrees; no finite fit used."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.143658+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ACTUAL-SOURCE Lemma 4 (3239–3284)",
++        "checks": [
++          "For odd l, direct complex multiplication cancels UD and VT and retains both UT and VD with factor 2(-i)^(m+n)(-1)^m.",
++          "The UT bijection old(m,n)=(new n+2,new m-2) preserves total degree and maps the full allowed range exactly, with no endpoint loss.",
++          "m+n=l+1+2s yields every sign in (27). Polynomial kernel bounds and factorial sequence decay imply absolute convergence before the all-shell regrouping."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.183494+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ACTUAL-SOURCE Lemma 5 (3285–3336)",
++        "checks": [
++          "Applied the angular operator to rho^m f(t)e^(im phi), then the m=0 and m=2 Helmholtz equations to uE. Reconstructed every forcing term in (29), including -uE, the 2t cross term and +4uE/r^2.",
++          "Actual wall identities give W=0 and W_r=A_r g. Scalar determinant coercivity supplies the unique homogeneous z with the displayed two endpoint values.",
++          "Green's identity [r^2(z W'-z'W)]_a^b gives exactly g_b-Q g_a, including measure r^2 and inner minus sign. z changes endpoint sign, so no positivity consequence is inferred."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.208683+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ACTUAL-SOURCE Lemma 6 (3337–3359)",
++        "checks": [
++          "Multiplied exact top-kernel ratio (2m+1)n/[(m-1)(2n-1)], degree-one V ratio and inverse U ratio; the result is b^2 n/(4m^3)(1+O(m^-1+n^-1)).",
++          "Uniform ratio comparison in fixed cubic-scale windows proves the stated local unsigned maximal-term scale. It does not prove a complex saddle or a signed lower bound."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.230686+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ACTUAL-SOURCE Theorem 7 and METHOD (3360–3628)",
++        "checks": [
++          "Two-step U ratio and exact shifted K reduce both cross terms to a common top weight. At a the bracket is 2beta^2/(am)+O(m^-2+n^-1).",
++          "At b the constant term cancels D_b/U_b; the shifted outer T formula leaves 2b/(cm)+O(m^-2+n^-1).",
++          "Q_m Q_n/Q_l=alpha^2(1+O(m^-1+n^-1)) on m+n=l+1. Combining both walls gives Lambda=2[b/A_b-b^4/(a^3 A_a)]>0 with the stated uniform error.",
++          "Relative error is O(m^-1+m/n), hence O(l^-1/3) on every fixed delta/C cubic window. Eventual signs prove positivity only of individual matched top amplitudes.",
++          "Checked the exact factorial-cubed alternating annihilation identity by an index shift; METHOD's unshifted bracket 2-b^4 n^2/(8m^6) and both-radius type comparisons also agree. No lower bound for (27) is claimed."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.251684+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "GENERIC_COUPLED_COMPLETE_PROOF, required m0/scalar dependencies (3635–4167)",
++        "checks": [
++          "Read the complete generic text and isolated its actually used m0/scalar dependency boundary. Order-m angular identity specializes at m=0 to exactly the submitted M02 incidence, kappa, forcing, tridiagonal coefficients and reconstruction.",
++          "Checked the spherical Hankel finite formula and positive modulus expansion by recurrence; root isolation follows from sin r-r cos r, monotonicity between relevant half-period endpoints and certified sign brackets.",
++          "Interval LU plus rational tail bounds give the bounded inverse on the prescribed parity space. Both finite-to-infinite couplings, inverse norm and limiting residual at infinity are included; factorial forcing and radial convergence do not follow merely from an exit code.",
++          "Scalar Dirichlet nonresonance uses the ground-state quadratic form; incident and outgoing conventions agree with S1/S2.",
++          "Unrelated M13/M24/M35, changed incidence paths and higher jets are retained documentary material, expressly outside the newly asserted premises. No GEOMETRY or endpoint claim is imported."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.273675+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "M02_COMPLETE_PROOF, original m0 dependency (4174–4614)",
++        "checks": [
++          "Read the separate older full m0 proof, distinguished from the generic file called M02_COMPLETE_PROOF in signed references. The explicit current mapping is consistent.",
++          "Independently checked the m0 angular identity, two-wall elimination, recurrence/converse at infinity, forced coefficient reconstruction and smooth pole continuation.",
++          "Historical certificate filenames/hashes are not current identity claims. COMPUTATIONAL_GROUNDING rebinds every used finite premise to the current exact 8670-byte M02 source and reproduced complete certificate.",
++          "Analytic infinite bounds, including positive Hankel polynomial, all unsampled tail rows, source factorial estimates and outgoing continuation, complete the finite certificate argument."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.297436+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "SIGNED Lemma 0 (7956–8098)",
++        "checks": [
++          "All actual-input premises are discharged by S1–S3, the tail and actual-source proofs, generic m0 arguments and fresh exact computations. This is not conditional on an earlier verdict.",
++          "Low y_l(a) nonvanishing holds by the all-degree proof and is additionally reproduced in all 128 exact head rows. The finite head and high-degree Q asymptotic supply global |Q_l|<=M alpha^(l+1).",
++          "Actual U/V/D/T signs, factorial/factorial-cubed bounds, two-radius errors and radial-before-wall continuation agree with the definitions. The stronger inner D asymptotic is explicitly used where needed."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.322436+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "SIGNED Lemma 1 (8100–8158)",
++        "checks": [
++          "Derived the positive polynomial formula and exact coefficient factor L_n(n+1/2)_s/s!, including n=0/1 contributions from all higher Legendre degrees.",
++          "Uniform U ratio and rising-factorial cancellation bound the whole s>=1 sum; the first shell contributes gamma_r^2/(4n), and all s>=2 contribute O(n^-2).",
++          "Eventual nonzero D constants supply a legitimate relative denominator and the same all-s O(n^-1) estimate, with an extra harmless n/(n+2s) at a.",
++          "Degree-two V,T ratios bound the full higher-shell correction by exp(C/n^5)-1, proving relative O(n^-5). Factorial and cubic-factorial Taylor bounds follow from the same normal-convergence majorants."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.348406+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "SIGNED Lemma 2 (8160–8193)",
++        "checks": [
++          "E(iw)=-(F_U''+iF_V''); coefficient star in t combines conjugation with w reflection. Expanded both products and projected even part, obtaining all four terms and factor 1/A.",
++          "The finite convolution reindexing uses q=n+2-m and derivative indices q+2,m-2. Even n gives common sign (-1)^m and exact endpoints 2<=m<=n+2.",
++          "The spectral phase P_l'(iw)=i^(l-1)S_l' identifies odd l with even w without replacing g/rho by g."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.370408+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "SIGNED Lemma 3 (8195–8273)",
++        "checks": [
++          "Differentiated Legendre equation gives eigenvalue l(l+1) on S_l'. The lower bidiagonal polynomial matrix and finite interpolation yield the Newton formula and correct spectral node indices.",
++          "Node difference 2|h-k|(2n+2h+2k+3)>=(4n+10)|h-k| yields the barycentric bound with (1+alpha^2)^j/j!, including j=0.",
++          "Inserting a factorial Taylor bound gives absolute local convergence and CM alpha^2 exp(T^2/5)exp(alpha T|w|).",
++          "Factorial spectral estimates for Taylor partial sums, or the explicit E_sigma argument in the root note, identify this extension with the actual spectral action. The exact w^2 example rules out dilation."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.392398+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "SIGNED Lemma 4 (8275–8337)",
++        "checks": [
++          "Applied the complete spectral multiplier to the even source; removal of odd l<129 changes it by a polynomial of degree at most 126.",
++          "Source type bounds gamma_r and contraction alpha give Psi type at most b. QTAIL supplies order <=1/2 with the exact sqrt(2ab) upper type.",
++          "Cauchy estimates and Stirling show ordinary exponential type equals limsup_even |n!k_n|^(1/n).",
++          "The Borel equivalence uses single-valued continuation on the entire punctured plane: Cauchy coefficient bounds on every circle force zero root limsup, and zero root limsup conversely gives normal convergence on every punctured compact annulus. No actual continuation or singularity is assumed."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.414420+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "SIGNED Theorem 5 (8339–8398)",
++        "checks": [
++          "Absolute bound k!|J(m,q)|<=C H^k binom(k+2,m)/(m!)^2 covers both products and all finite edge indices after absorbing polynomial factors.",
++          "This majorant and the divided-difference bound justify every infinite interchange before signed summation, giving the exact lower j limit max(0,ceil((m-n-2)/2)).",
++          "In the overflow range m>n+2, take out 1/((n+3)!)^2, bound the m-binomial sum by 2^(k+2), and sum the remaining exponential j-majorant. Division by n! proves C K^n/(n!)^3.",
++          "Both resulting functions are entire; overflow has order <=1/3. Triangle inequalities preserve strictly positive exponential type between central and complete functions, without removing overflow from a positive QTAIL obligation."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.437621+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "SIGNED Proposition 6 and METHOD (8400–8656)",
++        "checks": [
++          "Checked derivative-ratio expansions (30),(31), complete internal Legendre sums and their uniform remainders.",
++          "J_a/W=-2beta^2/(am)+error; J_b/W_b=-2b/(cm)+error after the outer constant cancels. The Taylor transport ratio retains alpha^2, yielding precisely -Lambda/m.",
++          "For every j>=1, inner J is bounded by C W(q+2j)/m. The factorial quotient is <=4^j for q>=n/2; the divided-difference series gives a uniform O(1/(mn)) correction.",
++          "Negative exact amplitudes on cubic windows do not determine the alternating sum. The all-inverse-powers coefficient perturbation example is positive and has the asserted different signed growth, by its n=floor(x) term and Stirling.",
++          "METHOD retains the N180 sign failure and treats N300/N500 agreement as rounded diagnostics. Its sectorial/Borel continuation proposal is a future step, not a hidden premise."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.458632+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ROOT multiplier note Section 1 (8675–8712)",
++        "checks": [
++          "Triangular S_l' basis diagonalizes the lower bidiagonal matrix. Induction using (xp)[d0,...,dj]=dj p[d0,...,dj]+p[d0,...,d(j-1)] proves the full finite matrix formula.",
++          "Finite interpolation at the distinct nodes proves (C) for arbitrary prescribed complex q values, with path factor n!/(n-2j)! and no q0."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.480353+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ROOT multiplier note Section 2 (8714–8730)",
++        "checks": [
++          "Minimum same-parity eigenvalue spacing is 10. Lagrange denominators are >=10^j h!(j-h)!, giving M/(5^j j!).",
++          "q1=-1,q3=1 gives divided difference 1/5 and T_q w^2=w^2+2/5, so the stated uniform constant is sharp."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.502364+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ROOT multiplier note Section 3 (8732–8759)",
++        "checks": [
++          "Absolute double series factors after n=h+2j and has majorant CM exp(sigma|w|+sigma^2/5). The extension is independent of the bounding constants.",
++          "E_sigma is a weighted l1 Banach space with dense Taylor polynomials. Monomial norm estimates give ||T_q||<=M exp(sigma^2/5) and a unique bounded extension.",
++          "The larger coefficient-supremum class is correctly distinguished; density is not asserted in its supremum norm.",
++          "Cauchy/Stirling with intermediate type parameters proves finite-type input belongs to every E_sigma above its type, so a bounded multiplier does not increase finite exponential type."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.524614+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ROOT multiplier note Section 4 (8761–8789)",
++        "checks": [
++          "Exact Legendre coefficient ratios in the Taylor norm equal sigma^(2s)/s! times the product of 1/[2(2l-2v-1)], with every denominator positive.",
++          "||S_l'||_sigma<=B_l sigma^(-(l-1)) exp(sigma^2/2) and B_l<=2^l l! prove absolute E_sigma convergence of factorial spectral partial sums for sigma>2K.",
++          "Continuity therefore identifies Taylor extension and spectral multiplication without an implicit interchange."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.545623+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ROOT multiplier note Section 5 (8791–8819)",
++        "checks": [
++          "Actual entire input is the quotient g_r/rho, with phase i^(l-1) after rotation. Star becomes coefficient conjugation and reflection; absolute norms are preserved.",
++          "Derivative-order 0/2 versions of the norm bound and checked upstream factorial estimates make E and B finite type. Product inequality follows from a binomial term <=1.",
++          "Weighted derivative orthogonality plus Taylor remainder gives exactly bound (H), with the factor 1/3. Polynomial factors can be absorbed into a larger factorial constant.",
++          "Normal convergence, polynomial density in weighted L2 and the identity theorem identify the reconstructed entire quotient. All actual Q head and tail premises are independently established."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.569575+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ROOT multiplier note Section 6 (8821–8827)",
++        "checks": [
++          "Fresh unchanged Fraction execution reproduced all 615 vector comparisons, 6615 divided-difference checks, 33075 norm-term checks, 2205 coefficient-ratio checks and 205 norm sums.",
++          "Complete output differs only in three expected absolute documentary path strings. Mathematical fields, script/source hashes and source lengths agree. Historical tool chunk identifiers are not treated as new execution evidence.",
++          "Finite checks supplement the independent general proof; they are not an infinite theorem premise."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.592579+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ROOT multiplier note Section 7 (8829–8897)",
++        "checks": [
++          "Decay upper bound uses the smallest node index h+1, giving E_sigma to E_(alpha sigma) norm M alpha^2 exp(sigma^2/5) and type <=alpha tau.",
++          "Defined reciprocal multiplier as zero on the finite head and 1/q_l on the tail. Its unbounded growth is handled by a new largest-node divided-difference estimate, proving the reciprocal norm bound directly.",
++          "Composition T_r T_q=I-H extends from polynomials by the two bounded maps. H has a closed finite-dimensional polynomial range; low q zeros are fully allowed.",
++          "Subtracting a polynomial preserves positive finite type, so the reciprocal estimate yields exact type alpha tau. This does not assert an indicator, a ray limit or noncancellation in a difference.",
++          "Fresh decay execution reproduced 1521 decay and 1521 reciprocal bounds, 9126 changed-norm terms and 225 exact inverse compositions; its separate raw output is byte-identical."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.613356+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "ROOT_MULTIPLIER_CONTINUITY_CANDIDATE (8904–8998)",
++        "checks": [
++          "All finite, entire and appended spectral-identification statements agree with the independently proved Sections 1–5.",
++          "Historical low-denominator cautions are discharged by the current S3 and exact head evidence, not by an earlier agreement. The original bounded-multiplier scope is compatible with the separately added Section 7."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:29:38.635365+00:00",
++      "channel": "statement_checks",
++      "record": {
++        "location": "Final combined dependency and scope adjudication",
++        "checks": [
++          "Every forward dependency required by the two bounded sub-audits is discharged by the root's current-packet S1/S2/S3, m0/generic, exact reproduction and reference checks. No conditional upstream marker remains as a gap in the submitted scoped chain.",
++          "No missing evidence is called a false claim; no finite computation, prior verdict or model agreement substitutes for an infinite proof. Effective backend identity remains UNVERIFIED despite requested gpt-6-astra/ultra.",
++          "Exactly one continuing research arrow is signed (35): prove positive root limsup for the exact complete central alternating sum. This is explicitly unclaimed, so it is not a defect in the scoped theorem package.",
++          "QTAIL, fixed-I3 QTAIL4 and original alternatives A/B remain undecided. No original obstacle hypothesis, incident normalization or quantifier is altered."
++        ],
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    }
++  ],
++  "reference_checks": [
++    {
++      "timestamp_utc": "2026-09-10T15:30:21.330430+00:00",
++      "channel": "reference_checks",
++      "record": {
++        "location": "ACTUAL-SOURCE Lemma 1; DLMF 34.3.19 and 34.3.21",
++        "reference": "https://dlmf.nist.gov/34.3#E19 ; https://dlmf.nist.gov/34.3#E21",
++        "assumptions": "Nonnegative integer Legendre degrees; P_l(1)=1; ordinary Wigner 3j convention with all magnetic indices zero. Integrals use dt on [-1,1].",
++        "arxiv_first": "Full statement searched first. arXiv:1502.07562 Theorem A.4 is related but uses normalized L_k and a probability density, so its displayed normalization was not directly substituted. Other hits do not supply the cited exact formulation.",
++        "primary_comparison": "NIST 34.3.19 gives the Legendre product with coefficients (2l+1) times the squared 3j symbol. NIST 34.3.21 gives the polar-angle triple integral with factor 2. The change t=cos(theta) therefore gives G=(1/2) integral P_l P_j P_n=(3j)^2, exactly the submitted convention. The derivative-kernel specialization is independently derived in the local proof.",
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:30:21.352174+00:00",
++      "channel": "reference_checks",
++      "record": {
++        "location": "SIGNED_SOURCE_SCOPE; DLMF 18.5.8; rotated Legendre formula",
++        "reference": "https://dlmf.nist.gov/18.5#E8",
++        "assumptions": "n is a nonnegative integer. Specialize Jacobi parameters alpha=beta=0, hence P_n(1)=1; the expression is a polynomial identity.",
++        "arxiv_first": "Searched the complete finite Jacobi statement. Returned Jacobi orthogonality/quadrature/moment statements (arXiv:1803.07732, 1708.09837, 2009.14301) do not match that finite formula and were not imported.",
++        "primary_comparison": "NIST 18.5.8 has precisely the finite binomial sum described by the packet. At alpha=beta=0 it has the Legendre normalization. The rotated coefficient identity is proved directly by the supplied polynomial expansion; no asymptotic conclusion is imported from this source.",
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    },
++    {
++      "timestamp_utc": "2026-09-10T15:30:21.377514+00:00",
++      "channel": "reference_checks",
++      "record": {
++        "location": "SIGNED_SOURCE_SCOPE and m0/tail radial identities; DLMF 10.49.1 and 10.49.6",
++        "reference": "https://dlmf.nist.gov/10.49#E1 ; https://dlmf.nist.gov/10.49#E6",
++        "assumptions": "Integer n>=0, complex z!=0; outgoing spherical Hankel function h_n^(1)=j_n+i y_n, not the incoming or cylindrical function.",
++        "arxiv_first": "Searched the full finite spherical Hankel expression. arXiv:1907.09746 Definition 5.4 supplies a related outgoing formula but retrieved order notation was ambiguous. Other hits concern cylindrical/umbral definitions. None was used as a black-box theorem.",
++        "primary_comparison": "NIST 10.49.1 specifies a_k(n+1/2)=(n+k)!/[2^k k!(n-k)!] through k=n and zero thereafter. Substitution into 10.49.6 gives exactly the packet's outgoing finite sum, with the same i powers. NIST 10.49.3 and 10.49.5 also confirm the j1,y0,y1 initial conventions. The recurrence supplies an independent local derivation.",
++        "status": "checked",
++        "critical_errors": [],
++        "gaps": []
++      }
++    }
++  ],
++  "failed_checks": []
++}
++
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/DEPENDENCY_GRAPH.mmd b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/DEPENDENCY_GRAPH.mmd
+new file mode 100644
+index 0000000000000000000000000000000000000000..55e2a793a7c588deda4d8e57284c6711cee5dea6
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/DEPENDENCY_GRAPH.mmd
+@@ -0,0 +1,40 @@
++flowchart TD
++  P["Frozen original fixed k,d coefficient-one problem"]
++  B["V3 binary recovery: 13 executable + 3 documentary files"]
++  E["Fresh exact M02/head/algebra computations"]
++  I["m0/generic analytic tails + parity reconstruction"]
++  M["Actual bounded factorial M02 solution"]
++  S["S1 Taylor source + S3 two nonvanishing proofs"]
++  Q["S2 projected scalar solution iff QTAIL"]
++  T["Sharp first-field tail: order 1/3 and exact type"]
++  A["Actual U,V,D,T; full signed angular source and volume identity"]
++  W["All-weight QTAIL mismatch bound; sqrt(2ab) necessary type"]
++  N["Signed exact Taylor and divided-difference transform"]
++  O["Central/overflow identity; overflow order at most 1/3"]
++  R["Root multiplier Sections 1-7: norm, identification, exact conditional type"]
++  L["Individual matched amplitudes: Lambda/m and -Lambda/m"]
++  X["OPEN: exact central alternating-sum positive root limsup (35)"]
++  F["Conditional exclusion of this selected QTAIL route"]
++  Z["Original alternatives A/B remain unresolved"]
++  B --> E
++  E --> M
++  I --> M
++  M --> S
++  S --> Q
++  M --> T
++  M --> A
++  T --> A
++  Q --> W
++  A --> W
++  A --> N
++  R --> N
++  N --> O
++  A --> L
++  N --> L
++  O -. "requires signed lower bound" .-> X
++  L -. "does not imply" .-> X
++  X --> F
++  W --> F
++  P --> Z
++  F -. "does not resolve" .-> Z
++
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/RESULT.md b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/RESULT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8c0e9664b16d596d869e44308983bd17c0677b7e
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/RESULT.md
+@@ -0,0 +1,88 @@
++# Complete independent M97 verification
++
++CHECKPOINT
++
++Run: 20260910T150302Z_26a35c4e7c4b. RH_MODE=AUDIT_RH.
++Requested mathematical model policy: gpt-6-astra / ultra. Effective backend identity: UNVERIFIED.
++Allowed visibility: this submitted packet, primary public formula sources, and fresh work within this verification workspace.
++
++The strict verifier verdict is **correct for the submitted scoped candidate**: zero critical errors and zero reasoning gaps. This is not a verdict that either original obstacle alternative is proved. The verification task's done conditions are met by the complete ordered audit, reference checks, exact reproduction, and native verification.json. The research task retains the one open arrow stated below.
++
++## Statement, hypotheses and scope
++
++The fixed k>0, fixed direction d, coefficient-one exp(ik x dot d), full complex far-field measurement, and unrestricted smooth admissible-obstacle class remain unchanged. No connectedness of D or its boundary, nesting, symmetry, analyticity, finite-dimensionality, or extra measurement assumption is added.
++
++The accepted mathematics concerns the actual forced M02 first variation on the auxiliary consecutive j1-root spheres a,b; its scalar second derivative, sharp first-field tail, actual quadratic source, exact signed transform, and general radial multipliers. The spheres are not certified physical obstacles with identical plane-wave scattering. No nonlinear wall family is constructed.
++
++The audit covers all S1/S2/S3 repairs and clarifications; all six tail results and full METHOD; all eight actual-source results and full METHOD; every needed m0/scalar/analytic argument in the complete generic and older m0 proofs; all seven signed-transform results and full METHOD; and the complete root multiplier note Sections 1–7 and original candidate. Unrelated higher coupled blocks and changed-incidence jets are preserved as nonpremise documentary material according to the explicit submitted boundary.
++
++## Proof and dependency audit
++
++The root checked the Taylor eps^2/2 convention, outgoing incident second derivative, real smooth H and pole continuation, exact m=1 projection and source factor 2. The all-degree y_l(a) proof uses the y2/y3 seeds and ratio induction. The separate determinant proof uses the positive ground-state quadratic form and nonzero Wronskian-normalized Dirichlet candidate.
++
++Both scalar equations use the real and imaginary parts of the actual outgoing sigma_l. The l=1 flux identity gives its compatibility. Cartesian Y_l=(omega_x+i omega_y)P_l'(omega_z), polynomial smooth norms, exact L2 normalization and repeated Laplacian integration prove smooth trace iff rapid coefficients. Hankel ratio and derivative bounds justify outgoing continuation and the dominated Sommerfeld limit. Thus QTAIL is equivalent exactly to this projected two-wall scalar problem.
++
++Current finite interval LU and the analytic all-degree tail bound establish the actual M02 inverse. The recurrence is equivalent to both original wall equations because its parity constants vanish at infinity. Reconstructed coefficients are factorial, including low degrees and pole identities. Positive-radius compact-annulus continuation follows from actual radial series.
++
++The tail proof supplies uniform radial remainder inequalities and their needed derivatives. Its cubic-factorial correction has the checked phase i(-i)^l and three double-factorial indices. On z=iR the large-degree imaginary contributions have one sign; a saddle-degree lower bound and an absolute series upper bound prove exact order 1/3 and type 3[b^4/(4r)]^(1/3). This lower bound belongs to the first-field remainder only.
++
++The actual commutator's Wronskian forcing and all real/imaginary signs are correct. The sharp inner D asymptotic has a nonzero leading coefficient, supplying the denominator needed by the later relative Taylor estimate. The outer shifted T estimate retains its essential bounded O(1) error. The kernel calculation, both conjugate terms, two-index shift, every angular shell, volume PDE and Green identity were checked. The matched top amplitude has Lambda/m with its stated uniform error and window positivity; no lower bound for its alternating sum follows.
++
++The signed transform retains every internal Legendre monomial and every radial divided difference. Its unbounded sums have absolute majorants before rearrangement. The overflow estimate is cubic-factorial and therefore preserves a positive exponential-type test. Its complete matched amplitudes have -Lambda/m with the full-j uniform correction. The QTAIL implication retains every rapid weight and gives the exact necessary square-root type sqrt(2ab). The Borel equivalence uses single-valued holomorphy on the entire punctured plane and Cauchy/Laurent bounds, without assuming an actual continuation.
++
++All root multiplier assertions were independently checked: finite bidiagonal/Newton formula, sharp 1/(5^j j!) bound, same-space E_sigma estimate, density and coefficient-supremum distinction, spectral quotient/phase identification, and products. The decay extension and direct reciprocal estimate prove exact positive finite type contraction after a finite head projection; low head zeros are permitted. No assertion about a particular ray or cancellation in a difference is obtained.
++
++The two bounded mathematical audit reports listed below record the small deductions. Their upstream dependency markers are discharged by the root checks and reproduction in this run; their agreement itself is not a premise. The exact cancellation examples and METHOD limitations were also checked.
++
++## Exact computational evidence
++
++The normative V3 decoder recovered all 13 executable sources and 3 documentary inputs into a new isolated tree. All sizes and SHA256 hashes passed, including mixed LF/CRLF bytes. Four actual-to-signed adaptations are exactly one lane-name replacement each. No original source or raw output was modified.
++
++Nine required runs used only the installed interpreter:
++C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe.
++
++- Actual M02: complete 125460-byte certificate matched its supplied raw bytes and source hash.
++- Actual angular helper: all 880 rational cases and signed examples matched the complete supplied angular subobject.
++- Actual algebra: complete raw output matched.
++- Signed M02, all 128 low-degree radial rows, transform and reduction: all four complete raw outputs matched.
++- Root exact: all mathematical fields, file lengths and hashes matched. Only its three absolute documentary source path strings differ, as expected in the new tree.
++- Root decay: complete separate raw output matched.
++
++All nine exits were zero with empty stderr. Seven whole outputs were byte-identical; the remaining two comparisons are explicitly described above. Exact outputs support finite premises and bookkeeping. The general infinite results depend on the proofs, not these exits.
++
++Large Decimal diagnostics are explicit nonpremises and were not rerun. The preserved small-cutoff sign failure is not replaced by selected agreement. Historical tool chunk IDs are not represented as fresh execution evidence. No Lean run or axiom audit is claimed.
++
++## Reference checks
++
++Each cited formula was queried through search_arxiv_theorems first, then checked against primary NIST context. Related normalized Legendre, Jacobi and spherical-Hankel search hits were not silently substituted for the cited conventions.
++
++The Legendre product and triple-integral normalizations agree with [DLMF 34.3.19 and 34.3.21](https://dlmf.nist.gov/34.3#E21). The Jacobi specialization uses nonnegative integer degree and alpha=beta=0 in [DLMF 18.5.8](https://dlmf.nist.gov/18.5#E8). The finite outgoing spherical Hankel identity uses n>=0, z!=0 and the coefficients in [DLMF 10.49.1 and 10.49.6](https://dlmf.nist.gov/10.49#E6). Their specializations and the further local deductions have no mismatched normalization. Three failed direct TeX encoding requests do not remove the complete successful primary HTML evidence.
++
++## First unproved arrow
++
++Prove signed equation (35):
++
++    limsup_(n even -> infinity)
++      |2 n! sum_(m=2)^(n+2) (-1)^m M_n(m)|^(1/n) > 0,
++
++where every M_n(m) is the exact infinite expression (25).
++
++This single research arrow is expressly unclaimed by the candidate. The theorem package establishes reductions toward it, so its absence is not a defect in an asserted conclusion. No QTAIL or QTAIL4 decision, nonzero Borel singularity, nonlinear wall family, physical endpoint pair, original alternative A or alternative B is certified. Even proving this arrow would only exclude the selected auxiliary route.
++
++## Evidence and reproducibility
++
++- verification.json: native strict verdict and report.
++- ALL_CHECKS.json: all 38 ordered statement checks, 3 reference checks and zero failed checks.
++- ROOT_ORDERED_CHECKS.json: detailed root consolidation and dependency discharge.
++- audit_tail_actual/audit_notes.md: complete local deductions for tail and actual-source claims.
++- audit_signed_multiplier/ORDERED_AUDIT.md: complete local deductions for signed and root multiplier claims.
++- packet_extraction_receipt.json, decode.stdout.json: packet framing and normative binary recovery.
++- EXACT_REPRODUCTION_RECEIPT.json: commands, interpreter identity, timestamps, full hashes and exact metadata differences.
++- submitted_companions, reproduction, fresh_raw_logs: unchanged recovery input, physical decoded files, raw fresh stdout/stderr and certificates.
++- references/REFERENCE_CHECKS.json and RETRIEVAL_RAW.json: manual comparisons and retrieval evidence.
++- CHECKSUMS.sha256: all stable owned artifacts; excludes itself and the externally managed log.md.
++
++For a new reproduction, create another fresh audit directory inside this workspace; copy only prompt.md, recover_packet_files.py and reproduce_exact.py there as binary bytes. Run recover_packet_files.py, then reproduce_exact.py with the same installed interpreter and flags -X utf8 -B. These scripts refuse existing recovery/log roots. They extract named accompanying files only; they do not divide or decide mathematical proof items. Recheck the source and full-output comparisons in the new receipt. Review all mathematical sections in their submitted order and independently repeat the displayed infinite bounds.
++
++No prior wrong report, previous agreement or author-side crosscheck is an acceptance premise. No canonical state, branch, other workspace, runtime or original source was changed.
++
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/ROOT_ORDERED_CHECKS.json b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/ROOT_ORDERED_CHECKS.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..5751dc1ead88d5e8fe38e46161c0d1706183bd78
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/ROOT_ORDERED_CHECKS.json
+@@ -0,0 +1,387 @@
++[
++  {
++    "location": "V3 source recovery and computational grounding (prompt lines 1665–2163)",
++    "checks": [
++      "Normative V3 strict decoder recovered 13 executable sources and 3 documentary inputs by exclusive binary writes into a new reproduction root. Every declared length, canonical base64 value and SHA256 passed; mixed LF/CRLF retained.",
++      "Inspected interval arithmetic: integer floor/ceil encloses each operation, nonzero divisors are tested, trigonometric and j-series remainders use explicit decreasing term bounds, and j1=0 is imposed only at the certified defining roots.",
++      "Four actual-to-signed source comparisons have exactly one lane-name replacement and no arithmetic change. Every inherited finite M02 premise is bound to its current unchanged source; historical hashes are not substituted.",
++      "All nine required exact executions succeeded. Seven complete raw outputs are byte-identical; complete angular subobject and hashes agree; root exact differs only in three absolute documentary path strings. All remaining values, source hashes and documentary lengths agree. See EXACT_REPRODUCTION_RECEIPT.json."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "TAIL Lemma 1 (2220–2311)",
++    "checks": [
++      "Projected both wall equations with the exact order-two angular identity, including degrees 0/1 and plane-wave coefficient (2j+1)i^j j_j. Verified G_j=(-i)^j h_j(a)delta_j/4.",
++      "Two parity differences give recurrence (3). Conversely Y_j-Y_(j+2)=x_(j+2), followed by the limit at infinity, recovers the full equations without an arbitrary parity constant.",
++      "Fresh interval LU checks every pivot and inverse row bound; M02 head 2–129 has norm <13. Analytic j>=128 bounds control d,p,t, both head-tail couplings and the whole unsampled perturbation. The weaker inverse bound 10^6 times tail <10^-100 is <10^-94.",
++      "Bounded inverse plus factorial forcing implies factorial x by rearranging the recurrence. Reconstruction gives factorial c_l h_l(a); angular derivatives converge and both pole identities hold."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "TAIL Lemma 2 (2312–2373)",
++    "checks": [
++      "j-series remainder is bounded by w^2 exp(w)/2. Reversed finite Hankel product has coefficient error <=10(1+s)^4/l^2, treating s^2<=l, s^2>l and omitted s>l separately.",
++      "Summing that polynomial majorant with 1/s! gives the stated uniform remainder and permits radial derivatives on compact positive annuli. The signs and r^2/(4l) corrections for h,y are correct.",
++      "The positive |h|^2 finite polynomial has leading B_l^2 and yields required modulus bounds. For l>=128, |j/h|<1 excludes y zeros; its small-r sign fixes negativity. Q>0 and Q_(l+2)/Q_l<3/4 follow with a strict margin.",
++      "Quotient expansion gives Q and its ratio; theta has positive b-dominated asymptotic, with the a term exponentially smaller. No low-degree theta positivity is assumed."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "TAIL Proposition 3 (2374–2422)",
++    "checks": [
++      "Compared recurrence forcing with p,t perturbations using bounded x; correction is smaller than the proposed factorial leading term by every inverse power.",
++      "f_l has the negative phase and correction -(2b^2-a^2)/(4l); f_l/f_(l-2)=O(l^-2). Subtracting gives the positive C_a and phase (-i)^l.",
++      "Multiplication by h_l(r)/h_l(a) yields C_r=C_a(a/r)^3 and correction -(2b^2-r^2)/(4l). Bounds hold in all sufficiently large integer degrees."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "TAIL Proposition 4 (2423–2562)",
++    "checks": [
++      "Exact q-Q=-Q theta/(eta+i) and delta=2iQ theta/(1+eta^2) give the factorial-cubed upper remainder before any leading-term argument.",
++      "In the subtracted recurrence, p_(l-2)x0_(l-2) is the largest term. Forcing error is relative O(l^-3), same-degree terms O(l^-6), and p itself has relative O(l^-2). This proves (20), not just a fitted asymptotic.",
++      "Checked the three double-factorial indices, positive H_l and phase i(-i)^l. Direct radial transport error is relatively O(l^-7), so the stated leading transport remains valid.",
++      "log H_l=l log(beta b^2/8)-3 log(l!)+O(log l). Legendre leading coefficients add 2^l and transport replaces beta by gamma_r. Absolute factorial-series majorants give type <=3[b^4/(4r)]^(1/3).",
++      "On z=iR, (-i)^l P_l''(iR) has negative real coefficients. Beyond a finite head the imaginary contributions have one sign. A saddle degree near (b^4 R/(4r))^(1/3) proves the matching lower bound; the head polynomial cannot cancel it. Exact order 1/3, type and directional limit follow."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "TAIL Proposition 5 (2563–2633)",
++    "checks": [
++      "Differentiated before wall restriction, reconstructed u with the same angular map, and used j y'-j' y=1/r^2. The radiation term is -i(2n+1)(-i)^n/[r^2 conj(h_n)].",
++      "Wall conjugacy gives the exact entire source identity including poles; no real-radial replacement is made.",
++      "Differentiated uniform radial majorants give lambda_(n+2)-conj(lambda_n)=-2/r+O(n^-2). The adjacent parity tail dominates at a, while the incident commutator dominates at b, with the stated coefficients and signs."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "TAIL Proposition 6 and METHOD (2634–2862)",
++    "checks": [
++      "Actual scalar S2 gives s_l=dgamma_l/[j_l(b)-Q_l j_l(a)]. Its all-N rapid trace condition and the radial bounds imply the full weighted mismatch bound.",
++      "Factorial input/product bounds prove finite exponential type without QTAIL. Under QTAIL, double-factorial coefficient scale (ab/4)^l/(l!)^2 and angular scale 2R give the exact upper square-root type sqrt(2ab).",
++      "Polynomials and the zero function are allowed. No sufficiency or mismatch lower bound is inferred.",
++      "METHOD's E=B annihilation example and opposite-direction exponential example have their stated scope; sharp first-field remainder alone cannot establish Im(E*B) or signed-mismatch growth. Rounded diagnostic arrays are explicit nonpremises."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ACTUAL-SOURCE Lemma 0 (2869–3086)",
++    "checks": [
++      "Reconstructed the actual forced input through the checked M02 recurrence, finite inverse and all-degree tail. Forward dependencies in S1/S2 are discharged by this same actual input.",
++      "Rotation of tail leading terms yields U and positive V; degree-two V ratio is gamma_r^2 b^4/(64l^6)(1+O(l^-1)).",
++      "X_b=q X_a implies exact real/imaginary transport. theta_l U_l/V_l=O(l^-7) gives V_b=Q V_a(1+O(l^-7)); the real correction is superpolynomially small, hence the stated O(l^-8).",
++      "Factorial angular coefficients times polynomial radial derivative bounds converge on every compact annulus r>0. No root-specialized numerical routine is used at an interior radius."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ACTUAL-SOURCE Lemma 1 (3087–3143)",
++    "checks": [
++      "Weighted P_l' orthogonality gives the exact normalization (2l+1)/(2l(l+1)); degree and parity support retain every lower shell.",
++      "Differentiating P_m' and integrating the Legendre product equation gives the Gaunt factor L+j(j+1)-n(n+1) with G=one-half the triple integral.",
++      "Leading monomials give the top K and the two-step shift ratio, including m=2,n=0 endpoints. P2''P_n=3(P'_(n+1)-P'_(n-1))/(2n+1) confirms signed lower coefficients.",
++      "Primary DLMF reference normalization checked separately after arxiv-first retrieval. Kernel proof is also locally complete."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ACTUAL-SOURCE Lemma 2 (3144–3178)",
++    "checks": [
++      "i^n(-i)^j=(-1)^((j-n)/2) on parity tails. -i/conj(h_n)=(y_n-i j_n)/|h_n|^2.",
++      "Separated each diagonal, tail and incident term into real and imaginary parts. Both formulas (19),(20), including sigma_j+sigma_n and the two forcing signs, agree exactly.",
++      "Factorial bounds and polynomial radial multipliers justify absolute convergence."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ACTUAL-SOURCE Lemma 3 (3179–3238)",
++    "checks": [
++      "At a, radiation terms relative to n V_(n+2) are polynomial times alpha^(2n); adjacent V tail gives T_n/V_(n+2)=8n/a+O(1). Adjacent U tail supplies the nonzero D_a/U_a=2beta^2/(an)(1+O(n^-1)).",
++      "At b, diagonal radiation dominates T. First corrections in j_j(b)y_j(b) cancel, giving sigma_j(b)/theta_j=(2j+1)/b(1+O(j^-2)).",
++      "Division by the sharp V_(j+2) estimate converts its relative O(j^-2) to a bounded O(1) error after the j^2 leading term. Adding the adjacent V tail proves the full shifted outer expression in (24).",
++      "Derived both T/V powers and outer D/U constant with uniform bounds for all sufficiently large degrees; no finite fit used."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ACTUAL-SOURCE Lemma 4 (3239–3284)",
++    "checks": [
++      "For odd l, direct complex multiplication cancels UD and VT and retains both UT and VD with factor 2(-i)^(m+n)(-1)^m.",
++      "The UT bijection old(m,n)=(new n+2,new m-2) preserves total degree and maps the full allowed range exactly, with no endpoint loss.",
++      "m+n=l+1+2s yields every sign in (27). Polynomial kernel bounds and factorial sequence decay imply absolute convergence before the all-shell regrouping."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ACTUAL-SOURCE Lemma 5 (3285–3336)",
++    "checks": [
++      "Applied the angular operator to rho^m f(t)e^(im phi), then the m=0 and m=2 Helmholtz equations to uE. Reconstructed every forcing term in (29), including -uE, the 2t cross term and +4uE/r^2.",
++      "Actual wall identities give W=0 and W_r=A_r g. Scalar determinant coercivity supplies the unique homogeneous z with the displayed two endpoint values.",
++      "Green's identity [r^2(z W'-z'W)]_a^b gives exactly g_b-Q g_a, including measure r^2 and inner minus sign. z changes endpoint sign, so no positivity consequence is inferred."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ACTUAL-SOURCE Lemma 6 (3337–3359)",
++    "checks": [
++      "Multiplied exact top-kernel ratio (2m+1)n/[(m-1)(2n-1)], degree-one V ratio and inverse U ratio; the result is b^2 n/(4m^3)(1+O(m^-1+n^-1)).",
++      "Uniform ratio comparison in fixed cubic-scale windows proves the stated local unsigned maximal-term scale. It does not prove a complex saddle or a signed lower bound."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ACTUAL-SOURCE Theorem 7 and METHOD (3360–3628)",
++    "checks": [
++      "Two-step U ratio and exact shifted K reduce both cross terms to a common top weight. At a the bracket is 2beta^2/(am)+O(m^-2+n^-1).",
++      "At b the constant term cancels D_b/U_b; the shifted outer T formula leaves 2b/(cm)+O(m^-2+n^-1).",
++      "Q_m Q_n/Q_l=alpha^2(1+O(m^-1+n^-1)) on m+n=l+1. Combining both walls gives Lambda=2[b/A_b-b^4/(a^3 A_a)]>0 with the stated uniform error.",
++      "Relative error is O(m^-1+m/n), hence O(l^-1/3) on every fixed delta/C cubic window. Eventual signs prove positivity only of individual matched top amplitudes.",
++      "Checked the exact factorial-cubed alternating annihilation identity by an index shift; METHOD's unshifted bracket 2-b^4 n^2/(8m^6) and both-radius type comparisons also agree. No lower bound for (27) is claimed."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "GENERIC_COUPLED_COMPLETE_PROOF, required m0/scalar dependencies (3635–4167)",
++    "checks": [
++      "Read the complete generic text and isolated its actually used m0/scalar dependency boundary. Order-m angular identity specializes at m=0 to exactly the submitted M02 incidence, kappa, forcing, tridiagonal coefficients and reconstruction.",
++      "Checked the spherical Hankel finite formula and positive modulus expansion by recurrence; root isolation follows from sin r-r cos r, monotonicity between relevant half-period endpoints and certified sign brackets.",
++      "Interval LU plus rational tail bounds give the bounded inverse on the prescribed parity space. Both finite-to-infinite couplings, inverse norm and limiting residual at infinity are included; factorial forcing and radial convergence do not follow merely from an exit code.",
++      "Scalar Dirichlet nonresonance uses the ground-state quadratic form; incident and outgoing conventions agree with S1/S2.",
++      "Unrelated M13/M24/M35, changed incidence paths and higher jets are retained documentary material, expressly outside the newly asserted premises. No GEOMETRY or endpoint claim is imported."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "M02_COMPLETE_PROOF, original m0 dependency (4174–4614)",
++    "checks": [
++      "Read the separate older full m0 proof, distinguished from the generic file called M02_COMPLETE_PROOF in signed references. The explicit current mapping is consistent.",
++      "Independently checked the m0 angular identity, two-wall elimination, recurrence/converse at infinity, forced coefficient reconstruction and smooth pole continuation.",
++      "Historical certificate filenames/hashes are not current identity claims. COMPUTATIONAL_GROUNDING rebinds every used finite premise to the current exact 8670-byte M02 source and reproduced complete certificate.",
++      "Analytic infinite bounds, including positive Hankel polynomial, all unsampled tail rows, source factorial estimates and outgoing continuation, complete the finite certificate argument."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "SIGNED Lemma 0 (7956–8098)",
++    "checks": [
++      "All actual-input premises are discharged by S1–S3, the tail and actual-source proofs, generic m0 arguments and fresh exact computations. This is not conditional on an earlier verdict.",
++      "Low y_l(a) nonvanishing holds by the all-degree proof and is additionally reproduced in all 128 exact head rows. The finite head and high-degree Q asymptotic supply global |Q_l|<=M alpha^(l+1).",
++      "Actual U/V/D/T signs, factorial/factorial-cubed bounds, two-radius errors and radial-before-wall continuation agree with the definitions. The stronger inner D asymptotic is explicitly used where needed."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "SIGNED Lemma 1 (8100–8158)",
++    "checks": [
++      "Derived the positive polynomial formula and exact coefficient factor L_n(n+1/2)_s/s!, including n=0/1 contributions from all higher Legendre degrees.",
++      "Uniform U ratio and rising-factorial cancellation bound the whole s>=1 sum; the first shell contributes gamma_r^2/(4n), and all s>=2 contribute O(n^-2).",
++      "Eventual nonzero D constants supply a legitimate relative denominator and the same all-s O(n^-1) estimate, with an extra harmless n/(n+2s) at a.",
++      "Degree-two V,T ratios bound the full higher-shell correction by exp(C/n^5)-1, proving relative O(n^-5). Factorial and cubic-factorial Taylor bounds follow from the same normal-convergence majorants."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "SIGNED Lemma 2 (8160–8193)",
++    "checks": [
++      "E(iw)=-(F_U''+iF_V''); coefficient star in t combines conjugation with w reflection. Expanded both products and projected even part, obtaining all four terms and factor 1/A.",
++      "The finite convolution reindexing uses q=n+2-m and derivative indices q+2,m-2. Even n gives common sign (-1)^m and exact endpoints 2<=m<=n+2.",
++      "The spectral phase P_l'(iw)=i^(l-1)S_l' identifies odd l with even w without replacing g/rho by g."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "SIGNED Lemma 3 (8195–8273)",
++    "checks": [
++      "Differentiated Legendre equation gives eigenvalue l(l+1) on S_l'. The lower bidiagonal polynomial matrix and finite interpolation yield the Newton formula and correct spectral node indices.",
++      "Node difference 2|h-k|(2n+2h+2k+3)>=(4n+10)|h-k| yields the barycentric bound with (1+alpha^2)^j/j!, including j=0.",
++      "Inserting a factorial Taylor bound gives absolute local convergence and CM alpha^2 exp(T^2/5)exp(alpha T|w|).",
++      "Factorial spectral estimates for Taylor partial sums, or the explicit E_sigma argument in the root note, identify this extension with the actual spectral action. The exact w^2 example rules out dilation."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "SIGNED Lemma 4 (8275–8337)",
++    "checks": [
++      "Applied the complete spectral multiplier to the even source; removal of odd l<129 changes it by a polynomial of degree at most 126.",
++      "Source type bounds gamma_r and contraction alpha give Psi type at most b. QTAIL supplies order <=1/2 with the exact sqrt(2ab) upper type.",
++      "Cauchy estimates and Stirling show ordinary exponential type equals limsup_even |n!k_n|^(1/n).",
++      "The Borel equivalence uses single-valued continuation on the entire punctured plane: Cauchy coefficient bounds on every circle force zero root limsup, and zero root limsup conversely gives normal convergence on every punctured compact annulus. No actual continuation or singularity is assumed."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "SIGNED Theorem 5 (8339–8398)",
++    "checks": [
++      "Absolute bound k!|J(m,q)|<=C H^k binom(k+2,m)/(m!)^2 covers both products and all finite edge indices after absorbing polynomial factors.",
++      "This majorant and the divided-difference bound justify every infinite interchange before signed summation, giving the exact lower j limit max(0,ceil((m-n-2)/2)).",
++      "In the overflow range m>n+2, take out 1/((n+3)!)^2, bound the m-binomial sum by 2^(k+2), and sum the remaining exponential j-majorant. Division by n! proves C K^n/(n!)^3.",
++      "Both resulting functions are entire; overflow has order <=1/3. Triangle inequalities preserve strictly positive exponential type between central and complete functions, without removing overflow from a positive QTAIL obligation."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "SIGNED Proposition 6 and METHOD (8400–8656)",
++    "checks": [
++      "Checked derivative-ratio expansions (30),(31), complete internal Legendre sums and their uniform remainders.",
++      "J_a/W=-2beta^2/(am)+error; J_b/W_b=-2b/(cm)+error after the outer constant cancels. The Taylor transport ratio retains alpha^2, yielding precisely -Lambda/m.",
++      "For every j>=1, inner J is bounded by C W(q+2j)/m. The factorial quotient is <=4^j for q>=n/2; the divided-difference series gives a uniform O(1/(mn)) correction.",
++      "Negative exact amplitudes on cubic windows do not determine the alternating sum. The all-inverse-powers coefficient perturbation example is positive and has the asserted different signed growth, by its n=floor(x) term and Stirling.",
++      "METHOD retains the N180 sign failure and treats N300/N500 agreement as rounded diagnostics. Its sectorial/Borel continuation proposal is a future step, not a hidden premise."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ROOT multiplier note Section 1 (8675–8712)",
++    "checks": [
++      "Triangular S_l' basis diagonalizes the lower bidiagonal matrix. Induction using (xp)[d0,...,dj]=dj p[d0,...,dj]+p[d0,...,d(j-1)] proves the full finite matrix formula.",
++      "Finite interpolation at the distinct nodes proves (C) for arbitrary prescribed complex q values, with path factor n!/(n-2j)! and no q0."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ROOT multiplier note Section 2 (8714–8730)",
++    "checks": [
++      "Minimum same-parity eigenvalue spacing is 10. Lagrange denominators are >=10^j h!(j-h)!, giving M/(5^j j!).",
++      "q1=-1,q3=1 gives divided difference 1/5 and T_q w^2=w^2+2/5, so the stated uniform constant is sharp."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ROOT multiplier note Section 3 (8732–8759)",
++    "checks": [
++      "Absolute double series factors after n=h+2j and has majorant CM exp(sigma|w|+sigma^2/5). The extension is independent of the bounding constants.",
++      "E_sigma is a weighted l1 Banach space with dense Taylor polynomials. Monomial norm estimates give ||T_q||<=M exp(sigma^2/5) and a unique bounded extension.",
++      "The larger coefficient-supremum class is correctly distinguished; density is not asserted in its supremum norm.",
++      "Cauchy/Stirling with intermediate type parameters proves finite-type input belongs to every E_sigma above its type, so a bounded multiplier does not increase finite exponential type."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ROOT multiplier note Section 4 (8761–8789)",
++    "checks": [
++      "Exact Legendre coefficient ratios in the Taylor norm equal sigma^(2s)/s! times the product of 1/[2(2l-2v-1)], with every denominator positive.",
++      "||S_l'||_sigma<=B_l sigma^(-(l-1)) exp(sigma^2/2) and B_l<=2^l l! prove absolute E_sigma convergence of factorial spectral partial sums for sigma>2K.",
++      "Continuity therefore identifies Taylor extension and spectral multiplication without an implicit interchange."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ROOT multiplier note Section 5 (8791–8819)",
++    "checks": [
++      "Actual entire input is the quotient g_r/rho, with phase i^(l-1) after rotation. Star becomes coefficient conjugation and reflection; absolute norms are preserved.",
++      "Derivative-order 0/2 versions of the norm bound and checked upstream factorial estimates make E and B finite type. Product inequality follows from a binomial term <=1.",
++      "Weighted derivative orthogonality plus Taylor remainder gives exactly bound (H), with the factor 1/3. Polynomial factors can be absorbed into a larger factorial constant.",
++      "Normal convergence, polynomial density in weighted L2 and the identity theorem identify the reconstructed entire quotient. All actual Q head and tail premises are independently established."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ROOT multiplier note Section 6 (8821–8827)",
++    "checks": [
++      "Fresh unchanged Fraction execution reproduced all 615 vector comparisons, 6615 divided-difference checks, 33075 norm-term checks, 2205 coefficient-ratio checks and 205 norm sums.",
++      "Complete output differs only in three expected absolute documentary path strings. Mathematical fields, script/source hashes and source lengths agree. Historical tool chunk identifiers are not treated as new execution evidence.",
++      "Finite checks supplement the independent general proof; they are not an infinite theorem premise."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ROOT multiplier note Section 7 (8829–8897)",
++    "checks": [
++      "Decay upper bound uses the smallest node index h+1, giving E_sigma to E_(alpha sigma) norm M alpha^2 exp(sigma^2/5) and type <=alpha tau.",
++      "Defined reciprocal multiplier as zero on the finite head and 1/q_l on the tail. Its unbounded growth is handled by a new largest-node divided-difference estimate, proving the reciprocal norm bound directly.",
++      "Composition T_r T_q=I-H extends from polynomials by the two bounded maps. H has a closed finite-dimensional polynomial range; low q zeros are fully allowed.",
++      "Subtracting a polynomial preserves positive finite type, so the reciprocal estimate yields exact type alpha tau. This does not assert an indicator, a ray limit or noncancellation in a difference.",
++      "Fresh decay execution reproduced 1521 decay and 1521 reciprocal bounds, 9126 changed-norm terms and 225 exact inverse compositions; its separate raw output is byte-identical."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "ROOT_MULTIPLIER_CONTINUITY_CANDIDATE (8904–8998)",
++    "checks": [
++      "All finite, entire and appended spectral-identification statements agree with the independently proved Sections 1–5.",
++      "Historical low-denominator cautions are discharged by the current S3 and exact head evidence, not by an earlier agreement. The original bounded-multiplier scope is compatible with the separately added Section 7."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "Final combined dependency and scope adjudication",
++    "checks": [
++      "Every forward dependency required by the two bounded sub-audits is discharged by the root's current-packet S1/S2/S3, m0/generic, exact reproduction and reference checks. No conditional upstream marker remains as a gap in the submitted scoped chain.",
++      "No missing evidence is called a false claim; no finite computation, prior verdict or model agreement substitutes for an infinite proof. Effective backend identity remains UNVERIFIED despite requested gpt-6-astra/ultra.",
++      "Exactly one continuing research arrow is signed (35): prove positive root limsup for the exact complete central alternating sum. This is explicitly unclaimed, so it is not a defect in the scoped theorem package.",
++      "QTAIL, fixed-I3 QTAIL4 and original alternatives A/B remain undecided. No original obstacle hypothesis, incident normalization or quantifier is altered."
++    ],
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  }
++]
++
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/STATE_DELTA.json b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/STATE_DELTA.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..c7ca85242ceeec66feb3afe4ee5870d687366d3a
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/STATE_DELTA.json
+@@ -0,0 +1,33 @@
++{
++  "run_id": "20260910T150302Z_26a35c4e7c4b",
++  "RH_MODE": "AUDIT_RH",
++  "allowed_history_visibility": "current submitted packet, primary public formula sources, fresh isolated verification",
++  "terminal_verdict": "CHECKPOINT",
++  "verification_task": {
++    "done": true,
++    "strict_verdict": "correct",
++    "critical_errors": 0,
++    "gaps": 0,
++    "statement_check_records": 38,
++    "reference_check_records": 3,
++    "all_required_exact_runs": 9
++  },
++  "research_task": {
++    "original_goal_completed": false,
++    "QTAIL": "undecided",
++    "QTAIL4": "distinct and undecided",
++    "alternative_A": "unresolved",
++    "alternative_B": "unresolved",
++    "first_open_arrow": "SIGNED equation (35): limsup over even n of |2 n! sum_(m=2)^(n+2) (-1)^m M_n(m)|^(1/n)>0 for exact infinite amplitudes (25)."
++  },
++  "scope": "Acceptance is limited to the submitted combined scoped theorem/proof package and its stated dependency boundary.",
++  "canonical_changes": [],
++  "source_mutations": [],
++  "runtime_changes": [],
++  "git_changes": [],
++  "requested_model": "gpt-6-astra",
++  "requested_reasoning_effort": "ultra",
++  "effective_backend_identity": "UNVERIFIED",
++  "formalization_claim": false
++}
++
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/finalize_artifacts.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/finalize_artifacts.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..723eac0c92692268f031f0dd83413d0ef9b7f7c0
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/finalize_artifacts.py
+@@ -0,0 +1,60 @@
++"""Verify the native output and immutable reproduction bytes, then hash owned artifacts."""
++from pathlib import Path
++from datetime import datetime, timezone
++import hashlib
++import json
++
++run = Path(__file__).resolve().parent
++def digest(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++assert digest(run / 'prompt.md') == 'e2619c3bd7db58c1145ab42eae1857c9d597a459986efc0188ff3a73fadb4de3'
++payload = json.loads((run / 'verification.json').read_text(encoding='utf-8'))
++assert set(payload) == {'verification_report', 'verdict', 'repair_hints'}
++assert payload['verdict'] == 'correct' and payload['repair_hints'] == ''
++assert payload['verification_report']['critical_errors'] == []
++assert payload['verification_report']['gaps'] == []
++checks = json.loads((run / 'ALL_CHECKS.json').read_text(encoding='utf-8'))
++assert len(checks['statement_checks']) == 38 and len(checks['reference_checks']) == 3
++assert checks['failed_checks'] == []
++for channel in ('statement_checks', 'reference_checks'):
++    for entry in checks[channel]:
++        assert entry['record']['critical_errors'] == [] and entry['record']['gaps'] == []
++
++bundle = json.loads((run / 'submitted_companions/FULL_REPRODUCTION_BYTES_V3.json').read_text(encoding='utf-8'))
++assert len(bundle['files']) == 16
++for entry in bundle['files']:
++    path = run / 'reproduction' / entry['path']
++    assert path.stat().st_size == entry['bytes']
++    assert digest(path) == entry['sha256']
++receipt = json.loads((run / 'EXACT_REPRODUCTION_RECEIPT.json').read_text(encoding='utf-8'))
++assert len(receipt['runs']) == 9
++assert all(x['exit_code'] == 0 and x['stderr_bytes'] == 0 for x in receipt['runs'])
++assert sum(x.get('complete_raw_byte_identical', False) for x in receipt['runs']) == 7
++assert next(x for x in receipt['runs'] if x['name'] == 'actual_angular')['complete_angular_subobject_and_source_hashes_equal']
++root = next(x for x in receipt['runs'] if x['name'] == 'root_exact')
++assert len(root['complete_parsed_differences']) == 3
++assert all(x['path'].startswith('/source_bindings/') and x['path'].endswith('/path') for x in root['complete_parsed_differences'])
++required = ('RESULT.md', 'STATE_DELTA.json', 'DEPENDENCY_GRAPH.mmd', 'verification.json',
++            'ALL_CHECKS.json', 'ROOT_ORDERED_CHECKS.json', 'EXACT_REPRODUCTION_RECEIPT.json',
++            'audit_tail_actual/audit_notes.md', 'audit_signed_multiplier/ORDERED_AUDIT.md',
++            'references/REFERENCE_CHECKS.json', 'references/RETRIEVAL_RAW.json')
++assert all((run / p).is_file() for p in required)
++final = {'finished_at_utc': datetime.now(timezone.utc).isoformat(),
++         'native_output_verified': True, 'verification_sha256': digest(run / 'verification.json'),
++         'statement_records': 38, 'reference_records': 3, 'failed_records': 0,
++         'all_16_recovered_files_still_byte_exact': True, 'all_9_required_exact_runs_verified': True,
++         'scope': 'Artifact and output consistency only; no additional mathematical inference.',
++         'checksum_exclusions': ['CHECKSUMS.sha256', 'log.md (externally managed)']}
++with (run / 'FINALIZATION_RECEIPT.json').open('x', encoding='utf-8', newline='\n') as f:
++    json.dump(final, f, ensure_ascii=False, indent=2)
++    f.write('\n')
++files = sorted((p for p in run.rglob('*') if p.is_file() and p != run / 'CHECKSUMS.sha256'
++                and p != run / 'log.md'), key=lambda p: p.relative_to(run).as_posix())
++lines = [digest(p) + '  ' + p.relative_to(run).as_posix() for p in files]
++with (run / 'CHECKSUMS.sha256').open('x', encoding='ascii', newline='\n') as f:
++    f.write('\n'.join(lines) + '\n')
++for line in (run / 'CHECKSUMS.sha256').read_text(encoding='ascii').splitlines():
++    expected, relative = line.split('  ', 1)
++    assert digest(run / relative) == expected
++print(json.dumps({'status': 'written_and_read_back', 'checksummed_files': len(files), **final}, indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/recover_packet_files.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/recover_packet_files.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..2ac0fa9af6627be05a6f2a6db73d490973efc6bd
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/recover_packet_files.py
+@@ -0,0 +1,37 @@
++"""Recover only explicitly supplied companion files; do not segment proof items."""
++from pathlib import Path
++import hashlib, json, subprocess, sys
++
++run = Path(__file__).resolve().parent
++prompt = run / 'prompt.md'
++raw = prompt.read_bytes()
++lines = raw.splitlines(keepends=True)
++out = run / 'submitted_companions'
++out.mkdir(exist_ok=False)
++specs = [
++ ('FULL_REPRODUCTION_BYTES_V3.json',1668,1802),
++ ('decode_reproduction_v3.py',1809,1842),
++ ('actual_block_02_certificate.json',4621,7516),
++ ('actual_algebra_checks.json',7523,7576),
++ ('ANGULAR_EXACT_OBSERVATION.json',7583,7615),
++ ('signed_block_02_certificate.json',9005,11900),
++ ('radial_head_check.json',11907,13862),
++ ('transform_checks.json',13869,14111),
++ ('reduction_checks.json',14118,14180),
++ ('exact_output.json',14187,14256),
++ ('decay_output.json',14263,14284),
++]
++receipt={'prompt_bytes':len(raw),'prompt_sha256':hashlib.sha256(raw).hexdigest(),'files':[]}
++for name,first,last in specs:
++    data=b''.join(lines[first-1:last])
++    with (out/name).open('xb') as f: f.write(data)
++    if name.endswith('.json'): json.loads(data)
++    receipt['files'].append({'name':name,'first_line':first,'last_line':last,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()})
++with (run/'packet_extraction_receipt.json').open('x',encoding='utf-8',newline='\n') as f: json.dump(receipt,f,indent=2)
++cmd=[sys.executable,'-X','utf8','-B',str(out/'decode_reproduction_v3.py'),'--bundle',str(out/'FULL_REPRODUCTION_BYTES_V3.json'),'--new-root',str(run/'reproduction')]
++p=subprocess.run(cmd,capture_output=True)
++for name,data in [('decode.stdout.json',p.stdout),('decode.stderr.txt',p.stderr)]:
++    with (run/name).open('xb') as f:f.write(data)
++print(json.dumps({'exit_code':p.returncode,'command':cmd,'stdout_bytes':len(p.stdout),'stderr_bytes':len(p.stderr),'extraction':receipt},indent=2))
++if p.returncode: print(p.stderr.decode('utf-8',errors='replace'))
++sys.exit(p.returncode)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/references/REFERENCE_CHECKS.json b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/references/REFERENCE_CHECKS.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..d948c07329b17b994eaed4a282f7a88750051f1f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/references/REFERENCE_CHECKS.json
+@@ -0,0 +1,33 @@
++[
++  {
++    "location": "ACTUAL-SOURCE Lemma 1; DLMF 34.3.19 and 34.3.21",
++    "reference": "https://dlmf.nist.gov/34.3#E19 ; https://dlmf.nist.gov/34.3#E21",
++    "assumptions": "Nonnegative integer Legendre degrees; P_l(1)=1; ordinary Wigner 3j convention with all magnetic indices zero. Integrals use dt on [-1,1].",
++    "arxiv_first": "Full statement searched first. arXiv:1502.07562 Theorem A.4 is related but uses normalized L_k and a probability density, so its displayed normalization was not directly substituted. Other hits do not supply the cited exact formulation.",
++    "primary_comparison": "NIST 34.3.19 gives the Legendre product with coefficients (2l+1) times the squared 3j symbol. NIST 34.3.21 gives the polar-angle triple integral with factor 2. The change t=cos(theta) therefore gives G=(1/2) integral P_l P_j P_n=(3j)^2, exactly the submitted convention. The derivative-kernel specialization is independently derived in the local proof.",
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "SIGNED_SOURCE_SCOPE; DLMF 18.5.8; rotated Legendre formula",
++    "reference": "https://dlmf.nist.gov/18.5#E8",
++    "assumptions": "n is a nonnegative integer. Specialize Jacobi parameters alpha=beta=0, hence P_n(1)=1; the expression is a polynomial identity.",
++    "arxiv_first": "Searched the complete finite Jacobi statement. Returned Jacobi orthogonality/quadrature/moment statements (arXiv:1803.07732, 1708.09837, 2009.14301) do not match that finite formula and were not imported.",
++    "primary_comparison": "NIST 18.5.8 has precisely the finite binomial sum described by the packet. At alpha=beta=0 it has the Legendre normalization. The rotated coefficient identity is proved directly by the supplied polynomial expansion; no asymptotic conclusion is imported from this source.",
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "location": "SIGNED_SOURCE_SCOPE and m0/tail radial identities; DLMF 10.49.1 and 10.49.6",
++    "reference": "https://dlmf.nist.gov/10.49#E1 ; https://dlmf.nist.gov/10.49#E6",
++    "assumptions": "Integer n>=0, complex z!=0; outgoing spherical Hankel function h_n^(1)=j_n+i y_n, not the incoming or cylindrical function.",
++    "arxiv_first": "Searched the full finite spherical Hankel expression. arXiv:1907.09746 Definition 5.4 supplies a related outgoing formula but retrieved order notation was ambiguous. Other hits concern cylindrical/umbral definitions. None was used as a black-box theorem.",
++    "primary_comparison": "NIST 10.49.1 specifies a_k(n+1/2)=(n+k)!/[2^k k!(n-k)!] through k=n and zero thereafter. Substitution into 10.49.6 gives exactly the packet's outgoing finite sum, with the same i powers. NIST 10.49.3 and 10.49.5 also confirm the j1,y0,y1 initial conventions. The recurrence supplies an independent local derivation.",
++    "status": "checked",
++    "critical_errors": [],
++    "gaps": []
++  }
++]
++
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/references/RETRIEVAL_RAW.json b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/references/RETRIEVAL_RAW.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..067eecc73ec1589220005f3de6cc25d20d90e31a
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T150302Z_26a35c4e7c4b/references/RETRIEVAL_RAW.json
+@@ -0,0 +1,129 @@
++{
++  "queries": [
++    "For nonnegative integers i,j,l, Legendre polynomials normalized by P_n(1)=1 satisfy P_i(x)P_j(x)=sum_l (2l+1) ((i j l;0 0 0))^2 P_l(x), and (1/2) integral_{-1}^{1} P_i(x)P_j(x)P_l(x) dx=((i j l;0 0 0))^2. NIST DLMF 34.3.19 and 34.3.21, Wigner 3j Gaunt normalization.",
++    "For nonnegative integer n, Jacobi polynomial P_n^(alpha,beta)(x)=2^(-n) sum_{l=0}^{n} binom(n+alpha,l) binom(n+beta,n-l) (x-1)^(n-l)(x+1)^l; alpha=beta=0 gives Legendre P_n(1)=1. NIST DLMF 18.5.8.",
++    "For integer n>=0 and z!=0 the outgoing spherical Hankel function h_n^(1)(z)=exp(i z) sum_{v=0}^{n} i^(v-n-1)(n+v)!/[2^v v!(n-v)! z^(v+1)], with h_n^(1)=j_n+i y_n. NIST DLMF 10.49.6."
++  ],
++  "arxiv_results": [
++    {
++      "status": "fulfilled",
++      "value": {
++        "content": [
++          {
++            "type": "text",
++            "text": "

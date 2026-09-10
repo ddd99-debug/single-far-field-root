@@ -1,0 +1,35 @@
+from pathlib import Path
+import json,copy,hashlib
+root=Path(__file__).resolve().parent
+bundle=json.loads((root/'transport/SOURCE_BYTES.json').read_text())
+reports=json.loads((root/'transport/REPORT_VALUES.json').read_text())
+paths={r['id']:root/'restored'/r['restore_path'] for r in bundle['files']}
+def eq(a,b,path='$'):
+    assert type(a) is type(b),(path,type(a),type(b))
+    if isinstance(a,dict):
+        assert a.keys()==b.keys(),path
+        return sum(eq(a[k],b[k],path+'.'+k) for k in a)
+    if isinstance(a,list):
+        assert len(a)==len(b),path
+        return sum(eq(x,y,path+'['+str(i)+']') for i,(x,y) in enumerate(zip(a,b)))
+    assert a==b,(path,a,b)
+    return 1
+values={};rows=[]
+for row in reports['records']:
+    if row['encoding']=='complete_json_value': val=row['value']
+    else:
+        val=copy.deepcopy(values[row['base']])
+        for patch in row['replacements']:
+            at=val
+            for key in patch['path'][:-1]:at=at[key]
+            key=patch['path'][-1]
+            eq(at[key],patch['old'])
+            at[key]=patch['new']
+    raw=paths[row['id']].read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==row['raw_sha256']
+    leaves=eq(val,json.loads(raw.decode('utf-8-sig')))
+    values[row['id']]=val
+    rows.append({'id':row['id'],'typed_leaf_values':leaves,'match':True})
+out={'reports':len(rows),'typed_scalar_leaves':sum(x['typed_leaf_values'] for x in rows),'all_types_and_values_equal':True,'rows':rows}
+(root/'TYPED_JSON_READBACK.json').write_text(json.dumps(out,indent=2),encoding='utf-8')
+print(json.dumps({k:v for k,v in out.items() if k!='rows'}))

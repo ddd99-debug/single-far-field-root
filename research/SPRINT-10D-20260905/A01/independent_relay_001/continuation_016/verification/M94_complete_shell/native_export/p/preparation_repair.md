@@ -1,0 +1,1 @@
+Actual preparation6a497a exited1 before HTTP: guessed SOURCES.md absent. Inventory82f41f showed actual SOURCES_AND_SCOPE.md. Existing statement bytes verified unchanged; proof/spec/binding created after repair. No duplicate native request.

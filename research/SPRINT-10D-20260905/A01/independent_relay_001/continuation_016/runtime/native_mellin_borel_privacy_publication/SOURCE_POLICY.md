@@ -1,0 +1,1 @@
+Raw-session allowlist: complete authored assistant final, lifecycle records, CommandExecution and McpToolCall items only, after recursive rejection of guardian/encrypted/system/developer structures and opaque payload strings. Prior third-party exclusions always remain. Standalone author artifacts have separate whole-source bindings.

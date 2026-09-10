@@ -1,0 +1,98 @@
+"""Data-only final readback and checksum seal. Does not execute mathematical sources."""
+from pathlib import Path
+import hashlib, json
+from datetime import datetime, timezone
+
+ROOT=Path(__file__).resolve().parent
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+def inside(path, parent=ROOT):
+    resolved=path.resolve()
+    resolved.relative_to(parent.resolve())
+    return resolved
+def readj(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
+def putj(name, value):
+    target=inside(ROOT/name)
+    target.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8",newline="\n")
+
+receipt=readj(ROOT/"restored"/"RESTORATION_RECEIPT.json")
+rows=receipt["restored_files"]
+assert len(rows)==148
+for row in rows:
+    path=inside(ROOT/"restored"/row["path"], ROOT/"restored")
+    raw=path.read_bytes()
+    assert len(raw)==row["bytes"], row["id"]
+    assert digest(raw)==row["sha256"], row["id"]
+
+typed=readj(ROOT/"TYPED_JSON_READBACK.json")
+assert typed["reports"]==47 and typed["typed_scalar_leaves"]==6225
+assert typed["all_types_and_values_equal"] is True
+assert all(row["match"] is True for row in typed["rows"])
+
+# Verify duplicate snapshots and assembled proof containment without executing either.
+native=ROOT/"restored"/"native"
+source=ROOT/"restored"/"independent_borel"/"sources"
+duplicates=[]
+for name in ["SOURCE_DEFINITION.md","PROOF_KERNELS.md","PROOF_TELESCOPES.md","PROOF_BOREL.md","ADVERSE_CHECKS.md","SOURCE_BINDINGS.json"]:
+    assert (native/name).read_bytes()==(source/name).read_bytes(), name
+    duplicates.append(name)
+blueprint=(native/"blueprint.md").read_text(encoding="utf-8")
+for name in ["SOURCE_DEFINITION.md","PROOF_KERNELS.md","PROOF_TELESCOPES.md","PROOF_BOREL.md"]:
+    assert (native/name).read_text(encoding="utf-8") in blueprint, name
+
+helper_files=0
+for sub in ["abstract_closure","counterexamples"]:
+    parent=ROOT/sub
+    for line in (parent/"CHECKSUMS.sha256").read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        sha, rel=line.split(maxsplit=1)
+        path=inside(parent/rel.strip(),parent)
+        assert digest(path.read_bytes())==sha.lower(), str(path)
+        helper_files+=1
+
+payload=readj(ROOT/"verification.json")
+assert set(payload)=={"verification_report","verdict","repair_hints"}
+report=payload["verification_report"]
+assert payload["verdict"]=="wrong"
+assert report["critical_errors"]==[] and len(report["gaps"])==1
+assert payload["repair_hints"].strip()
+assert report["gaps"][0]["location"]=="native/PROOF_BOREL.md §7, first paragraph"
+state=readj(ROOT/"STATE_DELTA.json")
+assert state["strict_verdict"]==payload["verdict"]
+assert state["active_critical_errors"]==0 and state["active_gaps"]==1
+coverage=readj(ROOT/"READ_COVERAGE.json")
+for rel in coverage["root_complete_mathematical_reads"]+coverage["root_additional_context_reads"]:
+    assert (ROOT/"restored"/rel).is_file(), rel
+for rels in coverage["agent_complete_mathematical_reads"].values():
+    for rel in rels:
+        assert (ROOT/"restored"/rel).is_file(), rel
+
+result={
+ "status":"FINAL_OUTPUT_AND_SOURCE_READBACK_PASS",
+ "created_utc":datetime.now(timezone.utc).isoformat(),
+ "restored_selected_files_rechecked":148,
+ "all_restored_lengths_and_sha256_equal":True,
+ "typed_json_receipt":{"records":47,"scalar_leaves":6225,"all_types_and_values_equal":True},
+ "native_snapshots_byte_equal":duplicates,
+ "blueprint_contains_all_four_native_proof_texts":True,
+ "helper_checksummed_files_rechecked":helper_files,
+ "verification_json_bytes":(ROOT/"verification.json").stat().st_size,
+ "verification_json_sha256":digest((ROOT/"verification.json").read_bytes()),
+ "strict_verdict":payload["verdict"],
+ "active_critical_errors":0,
+ "distinct_active_gaps":1,
+ "no_original_mathematical_source_modified":True,
+ "scope":"Mechanical final readback only; mathematical reading and deductions are recorded separately."
+}
+putj("FINAL_READBACK.json",result)
+excluded={"CHECKSUMS.sha256","log.md"}
+files=sorted(p for p in ROOT.rglob("*") if p.is_file() and p.relative_to(ROOT).as_posix() not in excluded)
+lines=[digest(p.read_bytes())+"  "+p.relative_to(ROOT).as_posix() for p in files]
+(ROOT/"CHECKSUMS.sha256").write_text("\n".join(lines)+"\n",encoding="utf-8",newline="\n")
+for line in lines:
+    sha,rel=line.split(maxsplit=1)
+    assert digest(inside(ROOT/rel.strip()).read_bytes())==sha
+print(json.dumps({"status":result["status"],"strict_verdict":payload["verdict"],"files_checksummed":len(files),"verification_sha256":result["verification_json_sha256"]},ensure_ascii=False))
+

@@ -1,0 +1,1062 @@
+"
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reproduce.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reproduce.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1193102d6682be28c44b646d41a8eefe006d7ed1
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reproduce.py
+@@ -0,0 +1,43 @@
++from pathlib import Path
++import json, hashlib, subprocess, sys, datetime
++
++root=Path(__file__).resolve().parent
++restored=root/'restored'
++out=root/'reproduction'
++out.mkdir(exist_ok=False)
++rows=json.loads((restored/'RESTORATION_RECEIPT.json').read_text())['restored_files']
++byid={r['id']:r for r in rows}
++ids=['NATIVE_CODE_certify_blocks','NATIVE_CODE_quadratic_base','NATIVE_CODE_transform_checks','NATIVE_CODE_reduction_checks','NATIVE_CODE_new_exact_tests','NATIVE_CODE_new_exact_tests_v2','MELLIN_CODE','INTERFACE_CODE']
++for id in ids:
++    row=byid[id];raw=(restored/row['path']).read_bytes()
++    assert hashlib.sha256(raw).hexdigest()==row['sha256']
++    dest=out/row['path'];dest.parent.mkdir(parents=True,exist_ok=True)
++    dest.write_bytes(raw)
++gen=out/'generation'
++(gen/'logs/relay001/continuation_016_mixed_lower').mkdir(parents=True)
++tasks=[('NATIVE_CODE_certify_blocks',['02'],'NATIVE_REPORT_block_02_certificate',0),('NATIVE_CODE_transform_checks',[],'NATIVE_REPORT_transform_checks',0),('NATIVE_CODE_reduction_checks',[],'NATIVE_REPORT_reduction_checks',0),('NATIVE_CODE_new_exact_tests',[],None,1),('NATIVE_CODE_new_exact_tests_v2',[],'NATIVE_REPORT_new_exact_tests',0),('MELLIN_CODE',[],'MELLIN_EXACT_OUTPUT',0),('INTERFACE_CODE',[],'INTERFACE_EXACT_OUTPUT',0)]
++def differences(a,b,path=''):
++    if type(a)!=type(b):return [{'path':path,'original':a,'replayed':b}]
++    if isinstance(a,dict):
++        if a.keys()!=b.keys():return [{'path':path,'original_keys':list(a),'replayed_keys':list(b)}]
++        return [d for k in a for d in differences(a[k],b[k],path+'/'+str(k))]
++    if isinstance(a,list):
++        if len(a)!=len(b):return [{'path':path,'original_length':len(a),'replayed_length':len(b)}]
++        return [d for i,(x,y) in enumerate(zip(a,b)) for d in differences(x,y,path+'/'+str(i))]
++    return [] if a==b else [{'path':path,'original':a,'replayed':b}]
++receipt=[]
++for id,args,rid,expected in tasks:
++    script=out/byid[id]['path']
++    cmd=[sys.executable,'-Xutf8','-B',str(script)]+args
++    start=datetime.datetime.now(datetime.timezone.utc).isoformat()
++    with (out/(id+'.stdout.log')).open('wb') as so,(out/(id+'.stderr.log')).open('wb') as se:
++        proc=subprocess.run(cmd,cwd=gen if id.startswith('NATIVE') else script.parent,stdout=so,stderr=se)
++    item={'id':id,'command':cmd,'started_utc':start,'exit_code':proc.returncode,'expected_exit':expected,'source_sha256':hashlib.sha256(script.read_bytes()).hexdigest()}
++    if rid and proc.returncode==0:
++        original=(restored/byid[rid]['path']).read_bytes();current=(out/byid[rid]['path']).read_bytes()
++        item.update({'report_id':rid,'raw_original_sha256':hashlib.sha256(original).hexdigest(),'raw_replayed_sha256':hashlib.sha256(current).hexdigest(),'all_value_differences':differences(json.loads(original),json.loads(current))})
++        item['all_mathematical_values_equal']=all(x['path'] in ('/timestamp_utc','/at_utc','/python') for x in item['all_value_differences'])
++    receipt.append(item)
++    (out/'REPRODUCTION_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({'id':id,'exit':proc.returncode,'differences':item.get('all_value_differences'),'math_equal':item.get('all_mathematical_values_equal')},ensure_ascii=False),flush=True)
++    assert proc.returncode==expected
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/root_statement_checks.json b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/root_statement_checks.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..8e5ff5b262b46d8f6faae8c8111f40c0ee2531d8
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/root_statement_checks.json
+@@ -0,0 +1,397 @@
++[
++  {
++    "order": 1,
++    "location": "M99 scope and source boundary",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Extracted seven scoped acceptance groups and distinguished them from both original physical alternatives.",
++      "Frozen forcing, finite heads, same-carrier requirements, fixed delta and positive exponent ranges retained.",
++      "Historical author/verifier/model labels used only as provenance, never as mathematical premises."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 2,
++    "location": "NATIVE_BLUEPRINT / AUDIT Section 1: radial definitions and angular elimination",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "J series and y recurrence match spherical normalization; finite Hankel formula holds from degrees 0,1 and recurrence.",
++      "Legendre ODE plus telescoping derivative identity gives the complete parity-tail expansion.",
++      "Rodrigues integration yields (2j+1)i^j j_j(r), preserving coefficient-one forcing.",
++      "Eliminating conjugate outgoing coefficients and taking two same-parity differences gives exactly the stated p,t,f recurrence."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 3,
++    "location": "NATIVE_BLUEPRINT / AUDIT Section 1: radial bounds and PT",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "For K=|r h_l|² the third-order ODE yields the displayed positive coefficients C_v and top coefficient B_l².",
++      "Descending coefficient ratios sum to exp(2r²/(l+1)); square root gives the Hankel upper bound.",
++      "The absolutely convergent j series gives the displayed majorant.",
++      "alpha<3/5, exp(2/3)<2 and the rational margin 18/25<3/4 bound q shifts and d from below.",
++      "Exact quotient algebra bounds delta,p,t; epsilon ratio 64/((2j+1)(2j+3)) is below 1/1000 for j>=128."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 4,
++    "location": "NATIVE_BLUEPRINT / AUDIT Section 1: finite inverse and infinite inverse",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Replayed exact original certify_blocks.py 02 with unchanged source SHA; all 128 interval-LU row bounds and all recorded values agree.",
++      "Integer floor/ceiling arithmetic encloses every real and complex operation; nonzero divisions require a strictly positive squared-modulus lower bound.",
++      "181-term sine/cosine/j sums have rigorous twice-next-term remainder; root signs and tangent branches isolate precisely a,b.",
++      "The maximum inverse bound is strictly below 13; 10^5 epsilon_128<10^-100 holds exactly.",
++      "The head plus identity differs from the full operator by the PT row-sum bound including both joining directions; Neumann product<13*10^-100<1.",
++      "Bounded solution becomes factorial by rearranging the recurrence; no finite residual substitutes for the inverse."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 5,
++    "location": "NATIVE_BLUEPRINT / AUDIT Section 1: reconstruction",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Y_j=p_j x_j+t_j x_(j+2)+f_j tends to zero; summing Y_j-Y_(j+2)=x_(j+2) restores the exact parity tails including j=0,1.",
++      "The eliminated residual is constant on each parity and tends to zero, hence vanishes.",
++      "The displayed conjugate(c_j) restores both wall equations with the original incident coefficients.",
++      "Factorial traces justify all fixed radial/angular derivatives on compact annuli."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 6,
++    "location": "NATIVE_BLUEPRINT / AUDIT Section 2: real comparison and factorial-cubed bridge",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "The reversed Hankel coefficient product has O((1+s)^4/l²) remainder; exponential moments control both sum and radial derivative.",
++      "Uniform high-degree j,y expansions justify comparison denominator bounds and geometric transport.",
++      "Exact q-Q and delta identities give factorial-square relative errors; multiplying by factorial forcing/solution gives x-x0 and U-U0,V factorial-cubed bounds.",
++      "Wronskian and differentiation before wall restriction give the full D,T formulas, including the plane term and every parity index.",
++      "eta'=-1/(r²y²) makes zeta-lambda0 factorial-fourth-power; sigma is factorial-square. Subtraction yields D-D0,T factorial-cubed.",
++      "Polynomially weighted parity tails preserve these bounds by eventual geometric majorants; finite specified heads are absorbed, not deleted."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 7,
++    "location": "NATIVE_BLUEPRINT / AUDIT Section 2: angular source and radial operator",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Rodrigues gives [w^n]S_(n+2s)/(B_n/n!)=(n+1/2)_s/s!; absolute coefficient sums <=3^l justify all conversions.",
++      "F3 is closed under fixed derivatives/reflection/products using the factorial convolution majorant sum binom(n,k)^3<=8^n.",
++      "Coefficient conjugation and evenization give exactly all four mixed products with the displayed signs and factor 1/A_r.",
++      "Every term in C-C0 has two F3 factors, so the bridge is F3.",
++      "Low inner y divisors follow from y1>0,y2>0,y3<0,y4/y3>1 and recurrence induction; high quotients obey M alpha^(l+1).",
++      "Triangular L spectral interpolation yields full Newton divided differences; node separation gives the stated bound and locally uniform spectral agreement."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 8,
++    "location": "NATIVE_BLUEPRINT / AUDIT Section 2: central and overflow",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "J(m,q) includes both products and the precise two-degree index shift.",
++      "All-index Newton/source substitution yields M_n(m), with j minimum exactly max(0,ceil((m-n-2)/2)).",
++      "The factorial/cubic majorant k!|J|<=C H^k binom(k+2,m)/(m!)² holds also at q=0,1 after polynomial absorption.",
++      "For m>n+2, replace (m!)^-2 by ((n+3)!)^-2; the complete j-exponential sum is bounded.",
++      "Thus overflow, Psi-Psi0 and central-Psi0 have F3 coefficient bounds; absolute convergence justifies the reindexing."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 9,
++    "location": "NATIVE_BLUEPRINT / AUDIT Section 3: complete error transfer",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Tonelli and differentiated geometric series prove the gap-dependent product norm estimate for s>R.",
++      "Finite path expansion uses total row sums, not an additional factor 2^depth; all endpoints are within the proved bounded range.",
++      "Exact retained-head errors propagate under every diagonal/upper-tail/radial map with coefficient <=CD^l(l+1)^q.",
++      "Angular leakage is bounded in all Taylor degrees by the stated factorial moment; spectral support is never mistaken for Taylor support.",
++      "For fixed delta, L=floor(delta N^(1/3)) and inverse gap O(N), remaining costs are exp(4l log l+O_delta(l+log l)).",
++      "Comparison factors preserve the precise gamma_r rate through all angular shells and derivatives.",
++      "The Newton formula proves ||Qf||_(alpha s)<=M alpha²exp(s²/5)||f||_s; inner/outer norm gaps match exactly.",
++      "Choosing 3kappa/delta²<c'<c<1/4 proves original transfer; coefficient extraction and the fixed F3 bridge justify the coefficient estimate only."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 10,
++    "location": "NATIVE_SHARPER_PATH_ERROR / layerwise-bound",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "At depth s the least index is l-2s, and eta decreases on the entire used range.",
++      "Induction bounds total absolute path weight by product eta(l-2s), with bounded endpoints.",
++      "log eta(j)<=-2(j-2)log(j-2)+O(j+log j).",
++      "Exact sum m(l-m-1)=3l²/16+O(l), m=floor(l/4), yields -(3/8)l²log l+O(l²).",
++      "Every fixed 0<d<3/8 follows by strict slack; constants include B and are independent of output N."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 11,
++    "location": "NATIVE_SHARPER_PATH_ERROR / improved-complete-transfer",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "The approximants and all maps remain unchanged; only the sharper input error is inserted.",
++      "All factorial-moment costs absorb into d-d' slack.",
++      "3kappa/delta²<d'<d<3/8 and L²log L/(N^(2/3)logN)->delta²/3 prove kappa<delta²/8.",
++      "Extraction and F3 coefficient bridge preserve the claimed b^N factor; no moving-delta result follows."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 12,
++    "location": "NATIVE_HEAD_SENSITIVITY_PROOF / definitions and comparison-leading",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "R is real-affine because comparison U0,D0 are fixed and only V,T depend affinely on the input with the original plane term.",
++      "x^[N,delta] retains degree 2 for all sufficiently large N; the response is exactly independent of x.",
++      "f0's phase and leading constant give U0_l=C_r gamma_r^(l-2)/(2l-3)!!(1+O(1/l)).",
++      "The uniform shifted ratio and rising-factorial cancellation bound every s>=1 angular contribution by O(1/n).",
++      "Therefore n!u0_n=2C_r gamma_r^-2 n gamma_r^n(1+O(1/n)).",
++      "The root clarification's commutator difference <=C(s+1), proved from differentiated radial remainder or the supplied fixed-shift recurrence, gives the intermediate O(U0_n/n) tail; the plane term and angular conversion give n!|d0_n|<=C(n+1)gamma_r^n."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 13,
++    "location": "NATIVE_HEAD_SENSITIVITY_PROOF / degree-two-response",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "delta x2=i gives deltaU2(a)=0,deltaV2(a)=-1; at b these are Im(q2),-Re(q2).",
++      "The full T map changes only degrees 0,2 with the stated signs; the plane term cancels.",
++      "S2=(3w²+1)/2 and both reflected products yield HS1 exactly in every even degree; odd coefficients vanish.",
++      "The b degree-two T term gives K N³ b^N(1+O(1/N)); the remaining b terms are O(N b^N).",
++      "At a deltaT2=0; the complete Newton sum maps its O(N beta^N) bound to O(N b^N), retaining all j.",
++      "j1 root identities h2=-A(1+i z_r), monotonic z_r and opposite A signs give Im(q2)>0 and K>0.",
++      "Coefficient limsup/Cauchy arguments prove exact exponential type b."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 14,
++    "location": "NATIVE_HEAD_SENSITIVITY_PROOF / corollary, Borel singularity and adverse test",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Two distinct sub-b-type values would have difference a nonzero scalar multiple of H of type b, a contradiction.",
++      "The approximant relation is exact real affinity; epsilon=0 is not proved nonexceptional.",
++      "Even generating series for N³t^N gives 3/(1-t)^4 leading divergence; O(N²b^N) coefficient errors give O((zeta-b)^-3).",
++      "Hence BH=3K b³/(zeta-b)^4+O((zeta-b)^-3) on real zeta down to b.",
++      "The perturbed recurrence has degree-four residual -i p2, nonzero by Im(q2) and d2; it supplies no second physical field."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 15,
++    "location": "NATIVE_BOREL_PROOF / product-and-domain and rules",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Termwise Laurent differentiation gives the exact coefficient convolution with (q+m)!.",
++      "The exterior absolute sum is controlled by C rho^A(m+A)!/(rho-R)^(m+A+1), summable against F3 coefficients.",
++      "On compact subsets of a specified continuation domain, Cauchy gives M m!h^-m, proving local normal convergence of the entire operator.",
++      "Derivative, multiplication and reflection rules follow by absolute Laurent reindexing, including the minus sign for reflection.",
++      "No continuation domain or nonzero singularity is inferred from the operator identity alone."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 16,
++    "location": "NATIVE_BOREL_PROOF / actual product application and radial PDE",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "The corrected single notation u_B=BU makes u2B exactly B(U'').",
++      "The B3 signs follow individually from reflection and B(eF), and each small symbol V'',T belongs to F3.",
++      "Factorial spectral bounds for finite-type f and polynomial radial-derivative bounds give a common exterior Borel domain.",
++      "Every y_l spectral term solves the spherical radial ODE with L eigenvalue l(l+1).",
++      "B(w²f'') and B(4wf') cancel the first derivative terms, proving B5 with the low-coefficient terms retained.",
++      "Substitution yields B4; the characteristic families alone do not choose singular propagation, and H_r(a) remains part of the spectral data."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 17,
++    "location": "NATIVE_BOREL_PROOF / near-circle criterion and adverse models",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "|Bf(zeta)|<=s^-1||f||_s for |zeta|>=s gives the near-circle bound with s=b+1/N.",
++      "An F3 bridge has normally convergent Borel series on every punctured compact set.",
++      "If the full exterior germ extends single-valuedly through the punctured plane, annular contour deformation/Cauchy bounds on every radius force coefficient limsup zero; the converse follows from the series.",
++      "The paired products in the supplied U=e^gamma w,D=U'',V=Phi3,T=V'' adverse model cancel exactly at each radius.",
++      "The model is not the forced recurrence; the free-head exception remains possible at epsilon=0."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 18,
++    "location": "ROOT_MIXED_CLARIFICATIONS",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "The weak separate lambda bound alone is correctly distinguished from the stronger difference estimate.",
++      "Uniform y'/y=-(l+1)/r+O(1/l) implies difference <=C(s+1) for all s>=1.",
++      "The uniform U0 quotient bounds the (s+1)-weighted tail by O(n^-2); multiplication by 2(2n+1) proves O(U0_n/n).",
++      "The Borel notation clarification changes no formula or continuation assertion."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 19,
++    "location": "ROOT_LOCAL_PATH / complete abstract finite identity",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Every expanded index lies within the specified finite interval.",
++      "Induction produces exactly the load paths of lengths 0 through N-1 and depth-N endpoint remainder.",
++      "The absolute row-sum bound includes both outgoing edges and gives B eta^N even without eta<1.",
++      "Fixed-depth holomorphy requires all shifted coefficients/loads on the same open set and follows by finite products/sums; no interpolation of x is asserted."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 20,
++    "location": "ROOT_LOCAL_PATH / actual PT interface and limitations",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "epsilon_128<=2^-512 follows from factorial block lower bound 128!>=2^642 and epsilon<=16*64^128/(128!)².",
++      "D_j stays away from zero and normalized row sum <=16(j+6)epsilon_(j-2).",
++      "J=l-2(floor(l/4)-1), all endpoint indices>=130; monotonic majorant proves the displayed worst-layer error.",
++      "J=l/2+O(1), depth=l/4+O(1) gives -l²logl/4+O(l²).",
++      "Unbounded endpoints, altered forcing, and floor(Re nu/4) holomorphy objections are valid and are not used as inferences."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 21,
++    "location": "ROOT_TRANSFER and ROOT_FIXED_DELTA",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Checked each product, all-degree leakage, actual map, sharp comparison rate, Newton norm, extraction and fixed-delta step independently as detailed in the native transfer checks.",
++      "Earlier complex blueprint Lemma4/5/Theorem6 labels are discharged by the complete M02/source/signed-transform proofs and native AUDIT in this payload, not omitted sections.",
++      "The hypothetical b^N exp(-C N^(1/3)) lower would transfer by triangle inequality, but is not claimed.",
++      "F3 is used only at degree N; no vanishing norm of a fixed bridge or uniform delta->0 is asserted."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 22,
++    "location": "UPSTREAM_ACTUAL_SOURCE_PROOF / load-bearing Lemmas 0,1,2 and source definition",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "The actual recurrence and first-field reconstruction match the freshly checked M02 proof.",
++      "Common-denominator q-Q errors and factorial forcing prove the needed F3 radiation bounds before any asymptotic lower is invoked.",
++      "Differentiated finite Hankel remainder controls zeta differences without differentiating an uncontrolled O-term.",
++      "The integral angular kernel is obtained from weighted derivative-Legendre orthogonality and self-adjoint integration by parts, with all boundary terms vanishing.",
++      "The full commutator is differentiated before restricting to walls; rotating gives exactly the D,T plane and parity terms.",
++      "The scalar source normalization agrees with the literal trace-jet derivation supplied later; individual-amplitude and volume claims not needed here do not enlarge acceptance."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 23,
++    "location": "UPSTREAM_M02_COMPLETE_PROOF / load-bearing Lemmas 1-4 for m=0",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Specialized the generic angular identity and coupled inverse to m=0 only; no M13/M24/M35 certificate is a premise.",
++      "Checked forcing, finite matrix rows, infinite tail couplings, rapid-to-bounded uniqueness and reconstruction at both low degrees.",
++      "Factorial radial/angular convergence on annuli and dominated Sommerfeld limit justify the actual outgoing first field.",
++      "The coefficient-one plane and auxiliary sphere normalization agree literally with the native definitions."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 24,
++    "location": "UPSTREAM_NEW_AUTHOR_BRIDGE_REPAIR / S1 and S3; clarifications",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Second derivative convention eps²/2 produces exactly V+2H W_r+H²U0_rr+K U0_r=0.",
++      "F/chi real at the wall permits the imaginary projection; Fourier averaging gives g=2 Im(u v_r+v u_r)/(A rho).",
++      "Using u=rho²E* and v=rho²E gives G=(E*B-E B*)/(iA), with polar extension.",
++      "Low inner y induction proves the actual Q_l denominator conditions independently of scalar determinant nonvanishing.",
++      "The ground-state quadratic-form proof separately establishes scalar determinant nonvanishing; these notions are not conflated.",
++      "Polynomial Legendre derivative/Cartesian rotation estimates justify the smooth trace and factorial source uses; unrelated higher-jet statements are outside the current target."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 25,
++    "location": "UPSTREAM_SIGNED_TRANSFORM_PROOF / load-bearing Lemmas 0-4 and Theorem 5",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Checked exact angular conversion, star convention, evenization, source signs, all-shell indices and complete spectral Newton action.",
++      "The stronger D premise is explicitly present in complete ACTUAL_SOURCE Lemma3 and the clarification; the native main route needs only its proved upper bound.",
++      "The actual C_a has type<=beta and C_b type<=b because U,D have those sharp types and V,T have type zero.",
++      "Q contracts type by alpha and preserves F3; overflow's entire F3 estimate follows by the complete factorial/binomial majorant.",
++      "Consequently the actual full-source type upper dependency for interface T2 is discharged without a signed lower or common-carrier premise."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 26,
++    "location": "UPSTREAM_TAIL_PROOF / load-bearing radial, comparison and source proofs",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Positive finite Hankel polynomial and precise j-series tails reproduce the all-index radial majorants.",
++      "The reversed-product error handles s²<=l and s²>l separately, including omitted s>l exponential terms; summation and radial differentiation have explicit finite exponential moments.",
++      "Subtracting the real comparison from the exact recurrence gives the displayed factorial-cubed terms, with no solution replacement.",
++      "Full radial transport difference is given by the exact eta quotient, preserving the F3 class on the fixed shell.",
++      "The exact commutator/source matches the literal scalar bridge; QTAIL and sharp single-correction lower statements are not used to infer actual signed-source noncancellation."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 27,
++    "location": "AUTHOR_NATIVE_RADIAL_BRIDGE / supplementary radial proof",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "For integer n>=128 the uniform |j/h|<1 bound proves y has no zero on (0,8]; small-r recurrence fixes its negative sign.",
++      "Exact y_z'=z y_z/r-y_(z+1) and normalized Gamma recurrence give the shifted B^Y quotient.",
++      "Native Theorem2 at fixed N=128 yields B^Y=1+u/(nu-1)+O(x^-2), separately at nu and nu+1.",
++      "Their difference is O(x^-2), the denominator is uniformly nonzero, and |nu|<=sqrt(5)x gives y_z'/y_z=-(z+1)/r+O(x^-1).",
++      "This supplies the needed commutator difference without a moving cutoff derivative or forced-solution interpolation."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  },
++  {
++    "order": 28,
++    "location": "Executable sources and archived failures",
++    "status": "passed_with_scoped_dependencies_discharged",
++    "deductions_checked": [
++      "Inspected complete interval, polynomial, Mellin and interface programs before execution; only unchanged restored bytes were copied into a new contained execution tree.",
++      "Replayed M02, transform, reduction, v2 head/Borel, Mellin and interface programs using the permitted installed interpreter.",
++      "Every original/replayed JSON key and value was compared recursively; only v2 timestamp_utc and interface at_utc differ.",
++      "Archived v1 reproduces exit1 TypeError; it is not promoted into a successful certificate.",
++      "All source bindings, original reports, diffs and failure logs remain preserved; computational checks support only their exact finite claims."
++    ],
++    "critical_errors": [],
++    "gaps": []
++  }
++]
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "Get-Content -LiteralPath 'results/20260910T175349Z_a776f6647fa4/helpers/good_translation_endpoint/REPORT.md','results/20260910T175349Z_a776f6647fa4/helpers/good_translation_endpoint/statement_checks.json'" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\verification
+ succeeded in 193ms:
+# Independent audit of groups 3, 4 and 6
+
+RH_MODE = AUDIT_RH. History visibility was restricted to the current supplied prompt and mandated local verification skills. No older run, control file, source path outside this run, historical verdict, branch, active worker output or physical-source identification was used. This report is advisory evidence for the root adjudicator and changes no claim ledger.
+
+The submitted abstract mathematics in these groups passes this audit: 29 sequential records contain 142 explicit checked deductions, with **zero critical errors and zero gaps**. The source was read directly in its markdown order. ROOT_ENDPOINT appears first; its good-radii dependency was kept pending until the complete later GOOD_RADII_PROOF was checked and then discharged. Historical author labels were not premises.
+
+## Theorems and exact hypotheses
+
+1. **Good radii.** One fixed nonzero entire G satisfies log max(1,M_G(t)) <= C(1+t^p), with fixed C>0, 0<p<1, 0<q<1-p and A>0. For every sufficiently large R, a common measurable subset of [R,2R] of measure at least R/4 gives zero-free closed annuli, logarithmic derivative O(R^(p-1) log R), minimum modulus exp(-O(R^p log R)), and the stated uniform complex-shift ratio. The fixed finite-family and nonzero fixed-scale extensions hold. Constants retain dependence on functions and normalizations.
+2. **Translation operators.** E_p consists of entire functions bounded by A exp(B|z|^p) for some fixed A,B>0, with 0<p<1. Every analytic germ acts by a normally convergent derivative series, with all fixed differentiated double series convergent absolutely on compact sets. Products compose, nonzero constant germs are invertible, and a nonzero germ of zero order ell has exactly the polynomials of degree less than ell as its kernel. Complex measures require a positive exponential moment. The explicit pushforward measure realizes every analytic germ, with exact factorial cancellation; convolution realizes composition. The extra good-circle ratio requires 0<p<1/2 and p<q<1-p.
+3. **Complete Mellin endpoint.** The complete coefficient representation acts on one and the same F=exp(gamma z)G, gamma>0, with nonzero G of the specified fixed p<1/2 growth. The interval endpoint theta lies strictly between 0 and 1, K is L1 on the full interval and holomorphic near 1, and every error coefficient satisfies the exact bound C_e theta^n. If the combined constant is nonzero, H/F tends to that constant on selected positive radii. If the constant is zero but the combined endpoint germ has finite nonzero order m, r^(m+1)H/F tends to kappa m!/gamma^(m+1). H and both parity combinations have exact type gamma.
+
+## Dependency reconstruction
+
+The good-radii argument is noncircular. It first derives the multiplicity-aware Jensen zero count and reciprocal tail, selects radii by positive distance sums, and proves a minimum for the already constructed canonical product. Only then does the proof bound the real part of the zero-free quotient logarithm and use Schwarz plus Cauchy estimates to force its exponential factor to be constant. This establishes the exact genus-zero factorization used for the logarithmic derivative and minimum modulus. The shift ratio is obtained by an ODE on each segment, without requiring an annular logarithm. The common finite-family argument uses the union of zero multisets, not cancellation-prone product ratios.
+
+For translation operators, the load-bearing bound is d_n=n!(eBp/n)^(n/p), whose supergeometric decay for p<1 dominates every fixed geometric coefficient growth and polynomial counting factor. It justifies germ composition and every fixed differentiated double series. The exponential moment justifies all full translation integrals and their interchanges. In the representing measure, the t integral is exactly n!, cancelling the Taylor denominator. Measure inverses and operator inverses remain distinct.
+
+For the Mellin endpoint, the geometric remainder is retained and has a strict exponent sigma<gamma by Cauchy's absolute coefficient estimate. The full endpoint integral is split at u=R^q: the local part uses the good-radius relative estimate and the holomorphic Taylor germ, while the long part uses L1 mass, the minimum modulus and exp(-gamma R^q). The conditions q>p and p+q<1 have separate uses. The opposite ray is bounded by exponents below gamma; hence the two parity combinations retain the positive-ray lower. The coefficient/type equivalence follows from Cauchy and elementary factorial logarithm bounds and requires no coefficient signs.
+
+## Counterexamples checked
+
+The exact adverse models pass: prescribed bad radii; full shift-tube failure at q=1-p; countably infinite families with a common growth upper bound; missing normalization uniformity; product-ratio cancellation; annular winding; the order-one boundary; nonanalytic derivative coefficients; finite measure tails with divergent translation integral; nonzero mass annihilating exp(z) at p=1; nonzero measures with identically zero holomorphic symbol; zero mass with a nonzero operator; cancellation of combined Mellin endpoints; and smaller type when only the geometric remainder survives.
+
+## References
+
+ArXiv theorem search was performed first. It returned matching Jensen and order-below-one factorization statements, but not the combined auxiliary-bound query. The named primary source was then checked directly. Tao's Theorem 2, Proposition 8, Lemma 16, Exercises 10 and 19, and Theorem 22 match the specified background uses. In particular, order below one means canonical genus zero and a constant exponential polynomial; this is distinct from a finite growth bound at an endpoint exponent. The supplied proof derives every needed special case internally. [Tao, 246B Notes 1](https://terrytao.wordpress.com/2020/12/23/246b-notes-1-zeroes-poles-and-factorisation-of-meromorphic-functions/)
+
+Raw retrieval outputs are retained in raw_reference_tool_outputs.json; source matching and application checks are in reference_checks.json. Unrelated search hits were not used.
+
+## First unsupported implication and scope limits
+
+No unsupported implication or false line was found within the assigned statements under their exact hypotheses. No statement here identifies an actual acoustic source or proves forced noncancellation. The first open application arrow is: **construct the exact complete representation of the actual signed source on one common F with a nonzero combined endpoint datum.** That arrow is explicitly excluded from the accepted abstract scope, so its absence is not an error in these scoped theorems.
+
+This audit did not run Lean, execute numerical tests, infer a theorem from finite diagnostics, or promote any canonical claim. It supplies no physical endpoint or original-problem verdict.
+
+## Reproducibility
+
+Read the current run's prompt.md directly: ROOT_ENDPOINT starts at line 2747; the good-radii blocks at lines 5920–6501; the translation blocks at lines 6502–6983. The original source headings and formulas are the locators used in statement_checks.json. Recheck its 142 deductions in source order and inspect reference_checks.json plus raw_reference_tool_outputs.json. All audit outputs remain under this helper directory. CHECKSUMS.sha256 binds the output files, excluding itself. There are no computational mathematical claims requiring an executable certificate.
+
+**Scoped terminal verdict: PROVED.**
+
+{
+  "RH_MODE": "AUDIT_RH",
+  "allowed_history": "Only current supplied prompt.md and mandated local verification skills; no historical sources, runs, control state, branches or other workspaces read.",
+  "scope": [
+    3,
+    4,
+    6
+  ],
+  "read_order": [
+    "ROOT_ENDPOINT (dependency deferred)",
+    "GOOD_RADII_STATEMENT",
+    "GOOD_RADII_PROOF",
+    "GOOD_RADII_ADVERSE_EXAMPLES",
+    "GOOD_RADII_SOURCES_AND_SCOPE",
+    "TRANSLATION_STATEMENT",
+    "TRANSLATION_PROOF",
+    "TRANSLATION_DEPENDENCY_AUDIT"
+  ],
+  "theorem_statement": "The fixed-function good-radii theorem, analytic-germ translation operators on E_p, and conditional complete SAME-F Mellin endpoint under their exact supplied hypotheses.",
+  "critical_errors": [],
+  "gaps": [],
+  "first_unproved_or_false_line": null,
+  "checks": [
+    {
+      "location": "ROOT_ENDPOINT: exact statement and deferred dependency",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "stated complete coefficient representation",
+        "GOOD_RADII_PROOF §§1–7 (discharged later in textual order)"
+      ],
+      "checked_deductions": [
+        "Fix gamma>0, nonzero entire G with log max(1,M_G(s))<=C(1+s^p), 0<p<1/2, theta in (0,1), and one complete representation a_n=c+integral_theta^1 t^n K(t)dt+e_n for every n>=0.",
+        "The same F=exp(gamma z)G must be used throughout. K is integrable on the full positive interval and agrees near 1 with a holomorphic germ; |e_n|<=C_e theta^n includes every finite alteration.",
+        "The interval p<q<1-p is nonempty exactly under the imposed p<1/2. Historical pending-proof language is not a premise: the full later good-radii proof supplies the lemma."
+      ],
+      "scope_limitations": "Conditional abstract result; no actual acoustic representation or effective nonzero germ is proved."
+    },
+    {
+      "location": "ROOT_ENDPOINT: exact identity and geometrically small remainder (7)–(8)",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "Cauchy coefficient estimate",
+        "absolute local convergence"
+      ],
+      "checked_deductions": [
+        "|a_n|<=|c|+||K||_1+C_e because 0<theta<=t<=1. Thus the multiplier series converges locally absolutely since the entire Taylor series of F does.",
+        "On compact z-sets, sum |[z^n]F|(t|z|)^n is bounded uniformly in t in [theta,1]; multiplication by |K(t)| gives an integrable majorant. Termwise integration gives the exact identity retaining E.",
+        "For eta>0, Cauchy on radius (1+eta)s gives sum |[z^n]F|s^n<=M_F((1+eta)s)sum(1+eta)^(-n)=((1+eta)/eta)M_F((1+eta)s).",
+        "Apply the last bound at s=theta r and choose theta(1+eta)<1. Then M_E(r)<=C_2 exp(sigma r+C_3(1+r^p)), sigma=gamma theta(1+eta)<gamma.",
+        "The integral part of (7) is bounded by (|c|+||K||_1)exp(gamma r+C(1+r^p)); together with the retained E bound this supplies tau(H)<=gamma without assuming that arbitrary bounded multipliers contract maximum modulus.",
+        "The good-radius lower bound at positive r in [R,2R] gives |F(r)|>=exp(gamma r-C_1R^p log R). Since R^p log R=o(r), E(r)/F(r) is exponentially small, including after multiplication by any fixed power of r."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "ROOT_ENDPOINT: complete endpoint integral (9)–(11)",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "ROOT_ENDPOINT (7)–(8)",
+        "GOOD_RADII_PROOF T2"
+      ],
+      "checked_deductions": [
+        "Set u=r(1-t), with dt=-du/r. Dividing by F(r) gives exactly (9), with exp(-gamma u), integration range [0,(1-theta)r], and prefactor 1/r.",
+        "Since q<1, R^q<(1-theta)r for large R. The shift h=-u lies in the full good-radius tube for u<=R^q, so G(r-u)/G(r)=1+O(epsilon_R) uniformly, epsilon_R=R^(p+q-1)log R=o(1).",
+        "When c=0 and the holomorphic germ is nonzero, isolation of its zero at 1 yields finite m and nonzero kappa. Since R^q/r->0, its Taylor remainder is uniformly O((u/r)^(m+1)) on the whole short interval.",
+        "Multiplication by the ratio estimate and integration of u^m exp(-gamma u) gives the leading term in (10), with relative-ratio error O(epsilon_R r^(-m-1)) and germ-remainder error O(r^(-m-2)). Cross-error is absorbed because epsilon_R is bounded.",
+        "The full gamma moment equals m!/gamma^(m+1) by change of variables and m integrations by parts. Its omitted tail beyond R^q is polynomial times exp(-gamma R^q).",
+        "On theta r<=tr<=r, growth of G and the same minimum modulus give |G(tr)/G(r)|<=exp(C_4R^p log R). The long interval has exp(-gamma r(1-t))<=exp(-gamma R^q), so its absolute integral is <=||K||_1 exp(-gamma R^q+C_4R^p log R).",
+        "q>p makes the long part smaller than every fixed negative power of r. These estimates plus E prove (4). If c!=0, boundedness of K near 1 gives a short integral O(1/r), and the same long estimate proves (3), including a zero germ."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "ROOT_ENDPOINT: opposite ray, exact type and parity coefficients",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "ROOT_ENDPOINT asymptotics",
+        "Cauchy coefficient bounds"
+      ],
+      "checked_deductions": [
+        "At -r the cF term and integral over t>=theta are bounded by C exp(-gamma theta r+C'(1+r^p)); E(-r) obeys the strict-type sigma estimate. This verifies (12) including the complete error.",
+        "A nonzero limit in (3) or (4) yields |H(r)|>=C_7 r^(-m_0)exp(gamma r-C_1R^p log R) for large selected r, with m_0=0 or m+1.",
+        "Both exponents in (12) are strictly less than gamma, while polynomial and R^p log R terms are o(r); hence H(-r)/H(r)->0.",
+        "Consequently H(r) and H(r)+/-H(-r) have logarithmic growth gamma along the unbounded selected radii. The uniform upper bound from (7) gives exactly tau=gamma for all three functions.",
+        "For an entire f of finite exponential type, if limsup(n!|f_n|)^(1/n)<A, a finite-head-adjusted bound |f_n|<=C A^n/n! implies M_f(r)<=C exp(Ar). Conversely M_f(r)<=C exp(Ar) and Cauchy at n/A imply (n!|f_n|)^(1/n)<=A times a factor tending to 1.",
+        "The factorial limit needed in the last step follows from Stirling or elementary integral bounds log n!=n log n-n+O(log n). Taking A down to type proves the coefficient/type formula.",
+        "The even sum has all odd coefficients zero; since gamma>0, its coefficient limsup gamma occurs on an unbounded even subsequence. The odd difference likewise has type gamma. There is no coefficient-sign assumption."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "ROOT_ENDPOINT: counterattacks and application boundary",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [],
+      "checked_deductions": [
+        "The constants 1 and -1 give exact cancellation on the same F; separate nonzero summands do not ensure a nonzero combined constant or germ.",
+        "The exact identity (-1)^n/(n+1)=integral_0^1(-t)^n dt produces a negative-interval endpoint. A bare integer O(1/n) estimate does not justify replacing that operator with the claimed positive-interval representation.",
+        "With c=K=0 and e_n=theta^n, the full multiplier is F(theta z); the already proved good-radius lower bound shows tau(F)=gamma, so its scaled type is gamma theta.",
+        "If all combined endpoint data vanish, no positive gamma lower is asserted. The limitation p<1/2 is used precisely for the two strict inequalities on q."
+      ],
+      "scope_limitations": "First open application arrow is construction of the stipulated complete SAME-F representation with a nonzero combined endpoint for the actual signed source; it is expressly outside the target."
+    },
+    {
+      "location": "GOOD_RADII_STATEMENT: hypotheses and quantifiers",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [],
+      "checked_deductions": [
+        "G is one fixed non-identically-zero entire function; all constants may depend on its normalization, C,p,q,A. The imposed bound has a fixed finite growth constant, not merely order<=p.",
+        "Increasing C over a compact radius interval extends an eventual growth bound to all t>=0 by continuity of maximum modulus.",
+        "The target set has measure at least R/4 for every sufficiently large R, and all its radii work for the entire closed annulus and all complex shifts simultaneously.",
+        "Finite families and nonzero fixed scales remain fixed before R tends to infinity; the identically zero function, arbitrary varying families and uniformity over scales are excluded."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "GOOD_RADII_PROOF §1: Jensen identity and zero count",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "isolation of zeros",
+        "mean-value formula"
+      ],
+      "checked_deductions": [
+        "Factor the finite multiplicity at zero as G=z^m g, g(0)=c!=0; all remaining zeros are enumerated with multiplicity. Compact disks contain finitely many zeros.",
+        "For each t>=1 choose s in [2t,3t] avoiding the finitely many zero moduli. Factoring all zeros inside |z|=s leaves a zero-free holomorphic function on a neighborhood of the closed disk, which has a logarithm there.",
+        "The real part of that logarithm has its center value equal to its circular mean. For each |a|<s, the uniformly convergent logarithm series for 1-(a/s)e^(-i theta) has real mean zero, yielding mean log|s e^(i theta)-a|=log s.",
+        "Combining factors gives Jensen exactly with log|c| and multiplicities. Dividing G by s^m only decreases its log bound because s>=1.",
+        "Each zero |a|<=t contributes at least log 2. Thus n(t)log2<=C(1+(3t)^p)-log|c|, and the displayed B=[C(1+3^p)+|log|c||]/log2 bounds n(t)/t^p for t>=1."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "GOOD_RADII_PROOF §1: reciprocal tail (6)",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "zero count (5)"
+      ],
+      "checked_deductions": [
+        "The dyadic annuli (2^jX,2^(j+1)X] partition all zeros beyond X, including boundary cases exactly once.",
+        "Each term in annulus j is <=(2^jX)^(-1), and its count is <=n(2^(j+1)X).",
+        "Summing gives B 2^p X^(p-1)sum_j 2^((p-1)j), which is finite since p<1 and equals the displayed B_* bound.",
+        "Only finitely many nonzero zeros have modulus<=1, so the full reciprocal sum is finite, including arbitrary multiplicities."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "GOOD_RADII_PROOF §2: excluded intervals and positive averaging",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "zero count (5)"
+      ],
+      "checked_deductions": [
+        "Set H=A R^q and N=n(4R). q<1 ensures H<=R/2 for large R, and p+q<1 ensures 4HN<=R/2.",
+        "Removing open intervals of length 4H around the N zero moduli removes at most 4HN measure, even with repeated intervals; E_R therefore has measure>=R/2.",
+        "For rho<=4R and r in [R,2R], |r-rho|<=4R. On E_R the distance to every listed modulus is>=2H. Bounding the two sides of rho by two copies of integral_(2H)^(4R) dt/t proves (8).",
+        "S_R is a nonnegative finite sum; Markov at threshold 8N R^(-1)log(2R/H) removes at most R/4. Thus J_R has measure>=R/4 and satisfies both (10) and (11).",
+        "When N=0 the explicit definition J_R=E_R=[R,2R] avoids division by zero and gives zero sums. The construction is measurable and independent of angles or shifts."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "GOOD_RADII_PROOF §3: canonical product and lower bound",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "summable reciprocal zeros",
+        "E_R distances"
+      ],
+      "checked_deductions": [
+        "On a fixed compact disk, late factors satisfy |z/a_n|<=1/2. Their logarithm series is bounded by 2T/|a_n|, hence converges normally. Its exponential is holomorphic and nowhere zero.",
+        "Multiplying the finite initial factors proves P entire with exactly the given zeros and multiplicities, including empty and finite products; no factorization of G has yet been assumed.",
+        "For r in E_R and ||w|-r|<=H, |w|<=3R. Each near zero satisfies |w-a_n|>=|r-|a_n||-H>=H and |1-w/a_n|>=H/(4R).",
+        "For |a_n|>4R one has |w/a_n|<=3/4; log|1-w/a_n|>=log(1-|w/a_n|)>=-4|w|/|a_n|.",
+        "Passing from finite products to the normally convergent nonzero far tail gives log|P(w)|>=-N log(4R/H)-12R T(4R). This is >=-K_0R^p log R and excludes every zero on the annulus.",
+        "The lower product estimate uses only the constructed P and zero counts, so its later use to prove factorization is noncircular."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "GOOD_RADII_PROOF §4: remove the entire exponential factor",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "product lower bound (13)",
+        "zero multiplicities",
+        "Schwarz and Cauchy estimates"
+      ],
+      "checked_deductions": [
+        "G/(z^mP) extends across each removable quotient singularity to an entire zero-free Q. Since the plane is simply connected, Q'/Q has an entire primitive F, with additive constant chosen so exp(F(0))=Q(0)=c.",
+        "Differentiating Q exp(-F) gives zero; its value at zero is 1. Thus G=z^mP exp(F).",
+        "On any selected circle |z|=r in E_R, Re F=log|G|-m log r-log|P|<=K_1R^p log R because r>=1 and the growth and product bounds apply.",
+        "The harmonic maximum principle bounds Re F throughout |z|<=R for every sufficiently large R.",
+        "For f(0)=0 and Re f<=D>0 on |z|<=2T, 2D-f never vanishes and phi=f/(2D-f) has |phi|<=1. Schwarz gives |phi|<=1/2 on |z|<=T, and f=2D phi/(1+phi) gives |f|<=2D there.",
+        "Apply this to f=F-F(0), D=1+max(0,sup_(|z|<=2T)Re(F-F(0)))=O(T^p log T). Cauchy yields |F^(k)(0)|<=k!O(T^(p-k)log T)->0 for every k>=1 since p<1.",
+        "All nonconstant Taylor coefficients vanish, so exp(F)=c and the precise factorization (15) follows."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "GOOD_RADII_PROOF §5: logarithmic derivative and minimum modulus",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "factorization (15)",
+        "J_R positive sum",
+        "tail (6)"
+      ],
+      "checked_deductions": [
+        "The tail logarithm can be differentiated locally uniformly away from zeros: its derivative 1/(w-a_n) is bounded by 2/|a_n| for large n. Thus G'/G=m/w+sum1/(w-a_n).",
+        "On the selected annulus |w|>=R-H>=R/2, so |m/w|<=2m/R. For a near zero, d_n=|r-|a_n||>=2H gives |w-a_n|>=d_n-H>=d_n/2.",
+        "For a far zero |a_n|>4R, |w|<=3R gives |w-a_n|>=|a_n|/4.",
+        "These bounds give 2m/R+2S_R(r)+4T(4R), and substitution of (5),(6),(11) gives the uniform K_2R^(p-1)log R estimate.",
+        "For larger R, |w|>=1. From (15), m log|w|>=0; adding log|c| to the product lower bound proves log|G(w)|>=-K_3R^p log R. Dependence on c is retained."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "GOOD_RADII_PROOF §6: uniform complex shifts",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "zero-free annulus",
+        "logarithmic derivative bound"
+      ],
+      "checked_deductions": [
+        "For any |z|=r and |h|<=H, every point z+th, 0<=t<=1, remains in the closed annulus by the reverse triangle inequality.",
+        "No segment point is a zero. The scalar ODE for G(z+th)/G(z) gives the exact exponential of integral_0^1 hG'/G(z+th)dt.",
+        "The integral has modulus<=A K_2R^(p+q-1)log R=o(1), uniformly in r,z,h. The exponential inequality |exp(v)-1|<=2|v| for |v|<=1 yields (3).",
+        "No global logarithm on the annulus is needed; h=0 and all complex directions are included."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "GOOD_RADII_PROOF §7: common finite family and fixed scales",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "individual factorization",
+        "union zero count"
+      ],
+      "checked_deductions": [
+        "For a finite fixed family, the union multiset of nonzero zeros has count <=(sum B_j)t^p. A single radius selection controls every individual nonnegative distance sum by the union sum.",
+        "Far tails, origin multiplicities and normalization constants are fixed; maxima over finitely many bounds give a single K and R0 for every family entry.",
+        "The proof does not deduce individual ratios from a product ratio; it uses positive bounds that pass from the union to each function.",
+        "For c_j!=0, F_j(z)=G_j(c_jz) is nonzero entire and has the same exponent p with constants multiplied by |c_j|^p.",
+        "With A_*=max(1,max|c_j|^(-1)), the shifts h/c_j and h have size<=A_*R^q whenever |h|<=R^q. Applying the common theorem to F_j proves both numerator variants and their minimum moduli.",
+        "A zero scale with G_j(0)!=0 is a constant; if G_j(0)=0 it is excluded because the ratios are undefined."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "GOOD_RADII_ADVERSE_EXAMPLES A1–A2",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "canonical-product construction"
+      ],
+      "checked_deductions": [
+        "For zeros 2^n, sum2^(-n)<infinity. Splitting log M at ceil(log_2R) gives O((log R)^2) from the first factors and tail<=1. Hence this fixed entire function lies in every fixed positive-p growth class but vanishes on infinitely many prescribed radii.",
+        "For P_lambda with zeros lambda n^(1/p), the reciprocal sum converges since 1/p>1. Monotonicity gives sum_n log(1+(R/lambda)n^(-1/p))<=integral_0^infinity log(1+(R/lambda)t^(-1/p))dt.",
+        "Scaling t=(R/lambda)^p s gives I_p(R/lambda)^p. Near zero logarithmic singularity is integrable; near infinity the integrand is <=s^(-1/p), so I_p is finite.",
+        "For r in [R,2R] and n=floor((r/lambda)^p), a_n<=r<a_(n+1). The mean-value bound on x^(1/p) gives the stated upper bound on the gap.",
+        "After dividing by R^(1-p), that uniform bound tends to lambda^p 2^(1-p)/p. Choosing fixed lambda sufficiently small makes every such r within R^(1-p) of a real zero.",
+        "If the denominator is nonzero, z=r,h=a_n-r reaches that zero within the endpoint tube; otherwise the circle already fails. Thus no selected radius can rescue the full zero-free shift assertion for q=1-p or larger q."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "GOOD_RADII_ADVERSE_EXAMPLES A3–A5",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [],
+      "checked_deductions": [
+        "The polynomials 1-z/n have G_n(0)=1 and |G_n(z)|<=1+|z|, giving a common fixed-p upper bound. For every r a nearest integer n has |r-n|<=1/2; a permitted shift reaches that function's zero. Thus an infinite-family common tube fails despite common upper bounds.",
+        "The constants exp(-T) have the same upper growth bound, but for fixed R and a proposed family-independent K,R0, T>K R^p log R contradicts the minimum modulus. Function-dependent normalization constants are essential.",
+        "At z=2,h=-4, z-1 has ratio -3 and z+1 has ratio -1/3; their product ratio is 1. This exact algebraic example rejects the product-to-individual implication only, as stated."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "GOOD_RADII_ADVERSE_EXAMPLES A6–A8",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [],
+      "checked_deductions": [
+        "G=z winds once around any large annulus, so a global holomorphic logarithm there cannot exist; nevertheless its segment ratio 1+h/z satisfies the theorem.",
+        "For fixed cz^m, the nonzero zero multiset is empty; m/z and the fixed normalization directly satisfy all estimates. Zero itself is correctly excluded.",
+        "For e^z at the outside boundary p=1, shift 1 gives ratio e. This does not contradict the theorem, since there is no positive q<1-p.",
+        "An order rho<1 gives an exact finite bound at any fixed p>rho. Order<=p alone at a boundary does not give finite p-type. An order-zero fixed function permits any fixed p>0.",
+        "Nonzero fixed scales are covered, whereas scale or function dependence on R needs new uniform estimates. This is a scope warning, not an assertion that every varying family must fail."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_STATEMENT: class and parameters",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [],
+      "checked_deductions": [
+        "E_p is a union of growth classes |F(z)|<=A exp(B|z|^p) with A,B fixed for each function, 0<p<1; it is closed under finite sums by enlarging A,B and includes polynomials and zero.",
+        "The good-radii hypothesis log max(1,M_G(R))<=C(1+R^p) and membership in this growth class are equivalent after changing fixed constants; this p is a growth exponent, not a factorial Taylor denominator exponent.",
+        "Measure operators require a strictly positive exponential moment; germ operators require a positive analytic radius. The additional ratio theorem separately imposes p<1/2 and p<q<1-p."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_PROOF §1: derivative majorant",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "Cauchy formula"
+      ],
+      "checked_deductions": [
+        "For 0<p<1, concavity/subadditivity gives (u+v)^p<=u^p+v^p. Cauchy on |h|=s centered at z therefore yields |F^(n)(z)|<=A exp(B|z|^p)n!exp(Bs^p)/s^n.",
+        "For n>=1, minimizing the exponent gives s=(n/(Bp))^(1/p) and d_n=n!(eBp/n)^(n/p), with d_0=1 handling F itself.",
+        "Using n!<=n^n gives d_n<=(eBp)^(n/p)n^(-(1/p-1)n). Its nth root tends to zero because 1/p-1>0.",
+        "Every fixed polynomially weighted geometric sum sum(n+1)^s L^n d_n converges by the root test. Constants in the derivative estimate are uniform over n and z; each fixed derivative lies in E_p."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_PROOF §2: analytic germ convergence",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "derivative majorant"
+      ],
+      "checked_deductions": [
+        "Analyticity on a disk containing |w|=epsilon gives |a_n|<=M epsilon^(-n) by Cauchy's coefficient formula.",
+        "The absolute operator series is bounded by A exp(B|z|^p) M sum epsilon^(-n)d_n; the sum is finite and independent of z.",
+        "This proves local normal convergence, entire sum and membership in E_p with the same B. The operator depends only on the Taylor germ, not the choice of epsilon."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_PROOF §2: all differentiated double series and composition",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "derivative weighted sums",
+        "local uniform Cauchy differentiation"
+      ],
+      "checked_deductions": [
+        "Choose one L and coefficient constants with |a_j|<=M1L^j and |b_k|<=M2L^k. There are n+1 ordered pairs j+k=n.",
+        "The double absolute sum is bounded by A exp(B|z|^p)M1M2sum(n+1)L^n d_n, which is finite uniformly on compact z-sets.",
+        "For each fixed derivative order j, normal convergence permits termwise differentiation by Cauchy on a slightly larger compact neighborhood. The derivative series also has an absolute shifted-d_n majorant.",
+        "For each further fixed s, sum(n+1)L^n d_(n+s) converges by replacing n+s with m in the weighted-geometric bound; thus every stated differentiated double series is normal.",
+        "Absolute summability permits applying psi(D), interchanging j,k sums and grouping by n=j+k. The finite inner convolution is precisely the Taylor coefficient of psi phi, so the operator identity (4) is exact."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_PROOF §2: reciprocal and exact kernel",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "germ composition"
+      ],
+      "checked_deductions": [
+        "If psi(0)!=0, continuity supplies a smaller disk with |psi/psi(0)-1|<1/2. The geometric series constructs a genuine analytic reciprocal germ.",
+        "Composition with that germ gives both operator inverse identities on all E_p.",
+        "For a nonzero germ of finite zero order ell, psi=w^ell phi with phi(0)!=0. Invertibility of phi(D) and composition show psi(D)F=0 iff D^ell F=0.",
+        "The entire Taylor series gives D^ell F=0 iff F is a polynomial of degree<ell. ell=0 means F=0; the identically zero germ is correctly separated and annihilates the whole class."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_PROOF §3: integrability and entireness of general measures",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "subadditive growth",
+        "dominated Morera"
+      ],
+      "checked_deductions": [
+        "An exponential moment M_a is finite with a>0, so mu has finite total variation.",
+        "|F(z+h)|<=A exp(B|z|^p)exp(B|h|^p). The maximum of Bx^p-ax occurs at x=(Bp/a)^(1/(1-p)) and equals B(1-p)(Bp/a)^(p/(1-p)).",
+        "This supplies the absolute integral and displayed uniform growth bound (5), preserving E_p.",
+        "The same integrable bound works on every compact set of z; dominated convergence gives continuity, and Fubini over finite triangle contours gives Morera holomorphy."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_PROOF §3: symbol, Taylor interchange and injectivity",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "derivative summability",
+        "exponential moment"
+      ],
+      "checked_deductions": [
+        "For |w|<a, exponential expansion is dominated by exp(|w||h|), yielding the analytic symbol and its exact Taylor coefficients integral h^n/n! dmu.",
+        "The inequality (a|h|)^n/n!<=exp(a|h|) gives absolute nth moment bound M_a a^(-n).",
+        "Combining that moment bound with |F^(n)(z)| and summability of a^(-n)d_n gives (7), absolutely and uniformly on compact z-sets.",
+        "Thus the full Taylor expansion F(z+h) can be integrated termwise and T_mu=psi_mu(D). Its constant symbol is mu(C), so nonzero mass gives injectivity and the reciprocal-germ inverse from §2."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_PROOF §3: complex convolution",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "Fubini absolute integration"
+      ],
+      "checked_deductions": [
+        "Choose an exponent a>0 admitted by both measures. Total variation of their convolution is at most the pushforward of product total variations.",
+        "Since exp(a|h+k|)<=exp(a|h|)exp(a|k|), the convolution has moment <=M_a(mu)M_a(nu).",
+        "The bound |F(z+h+k)|<=A exp(B|z|^p)exp(B|h|^p)exp(B|k|^p) is absolutely integrable against the product variation.",
+        "Fubini therefore gives T_mu T_nu=T_(mu*nu). Expanding or directly integrating exp(w(h+k)) gives the product symbol near zero, consistently with germ composition."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_PROOF §4: representing measure and exact factorial cancellation",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "Cauchy coefficients",
+        "integer factorial integral"
+      ],
+      "checked_deductions": [
+        "The density psi(epsilon exp(i theta))exp(-t)/(2pi) is integrable on the angular-times-positive-t domain. Its measurable pushforward defines a finite complex measure.",
+        "|h|=t/epsilon implies its exponential moment is <=M integral_0^infinity exp(-(1-a/epsilon)t)dt=M/(1-a/epsilon) for every 0<a<epsilon.",
+        "The angular mean of psi is psi(0), and integral exp(-t)dt=1, so the total mass is psi(0). Substituting dw/w=i dtheta gives exactly the stated contour formula.",
+        "The integral of the absolute Taylor majorant is <=Msum |F^(n)(z)|epsilon^(-n)/n! times integral exp(-t)t^n dt.",
+        "Integration by parts gives that t integral as n!, with vanishing boundary terms. The n! cancels precisely the Taylor denominator; the remaining sum converges normally by §1.",
+        "Cauchy's angular coefficient integral produces a_n, so the resulting operator is exactly sum a_n F^(n). There is no extra factorial.",
+        "The nth holomorphic moment is n!a_n. For any |s|<epsilon choose |s|<a<epsilon; the exponential-moment bound justifies the symbol expansion there, giving psi(s).",
+        "All admissible epsilon produce the same germ operator. The representing measures need not be unique, and an operator inverse does not imply convolution equal to delta_0 as a measure."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_PROOF §5: p=1 and holomorphic-moment counterexamples",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [],
+      "checked_deductions": [
+        "For F=exp(z), psi=1-w has psi(0)=1 but psi(D)F=F-F'=0. This is outside E_p for p<1 and refutes extension to p=1.",
+        "The discrete measure delta_0-exp(-1)delta_1 has all exponential moments and nonzero mass, yet T_mu exp(z)=exp(z)-exp(-1)exp(z+1)=0.",
+        "Normalized angular measure on the unit circle minus delta_0 is a nonzero compactly supported measure with every holomorphic moment, including mass, zero. The translated Cauchy mean-value identity shows its operator vanishes for every entire F.",
+        "For delta_1-delta_0 the symbol exp(w)-1 has a simple zero at zero, so §2 gives exactly the constants as its kernel. Zero mass alone does not mean zero operator."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_PROOF §5: nonanalytic coefficients and insufficient tails",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [],
+      "checked_deductions": [
+        "For F=sum z^n/(n!)^3, the positive diagonal terms occur in the cube of sum r^(n/3)/n!, giving |F(z)|<=exp(3|z|^(1/3)); thus F lies in E_(1/3).",
+        "F^(n)(0)=1/(n!)^2. Choosing nonanalytic coefficients a_n=(n!)^2 makes each operator summand at zero equal to 1, so the series diverges.",
+        "The positive discrete measure sum_(j>=1)2^(-j)delta_(j^3) has finite total mass.",
+        "For j>=2 and k=floor(j/2), positivity gives F(j^3)>=j^(3k)/(k!)^3. Since k!<=k^k and k<=j/2, this is >=2^(3k)>=2^(3j/2-3).",
+        "Multiplying by 2^(-j) gives terms bounded below by 2^(j/2-3), so the integral diverges. Finite variation alone therefore fails even in the p<1/2 range."
+      ],
+      "scope_limitations": ""
+    },
+    {
+      "location": "TRANSLATION_PROOF §6: full uniform good-circle ratio",
+      "status": "checked",
+      "critical_errors": [],
+      "gaps": [],
+      "dependencies": [
+        "GOOD_RADII_PROOF T1–T2",
+        "measure entireness already established"
+      ],
+      "checked_deductions": [
+        "The growth bound of G supplies the exact good-radii hypothesis after changing constants. A single chosen circle provides both the minimum modulus and all shifts |h|<=R^q.",
+        "Split the exact integral at H=R^q. On |h|<=H, subtract the truncated mass; absolute variation bounds the result by K R^(p+q-1)log R times |mu|(C).",
+        "For the outer part, growth plus minimum modulus gives |G(z+h)/G(z)|<=A exp(B(2R)^p+K R^p log R)exp(B|h|^p), uniformly on |z|=r.",
+        "For all sufficiently large H, B|h|^p<=a|h|/2 when |h|>H. Multiplying by exp(-a|h|) and integrating with M_a gives the tail bound exp(K'R^p log R-aR^q/2).",
+        "The omitted mass is bounded by M_a exp(-aR^q). These are absolute estimates valid for complex measures, with no cancellation assumed.",
+        "p+q<1 makes the local error vanish; q>p makes the tail vanish. Both strict conditions are used and force the p<1/2 restriction of this geometric argument.",
+        "The same bound applies to every fixed analytic germ via its representing measure, and to a reciprocal germ when it exists. Nonzero mass then separates the ratio from zero on the good circles."
+      ],
+      "scope_limitations": "All original integrals already converge by §3; the good-radius lower bound is used only in the quotient estimate. Parameter-varying measures need additional uniform hypotheses."
+    }
+  ]
+}
+
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/extract_transport.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/extract_transport.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1c96612a6b58166263d27f84f6ff0e68c8a2dbdb
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/extract_transport.py
+@@ -0,0 +1,25 @@
++from pathlib import Path
++import hashlib, json, subprocess, sys
++
++root = Path(__file__).resolve().parent
++prompt = (root / 'prompt.md').read_text(encoding='utf-8-sig')
++proof = prompt.split('. Proof:\n', 1)[1]
++out = root / 'transport'
++out.mkdir(exist_ok=False)
++(out / 'PROOF.md').write_text(proof, encoding='utf-8', newline='\n')
++for name in ('decode_sources.py', 'SOURCE_BYTES.json', 'REPORT_VALUES.json'):
++    marker = '# Complete accompanying file: ' + name + '\n'
++    tail = proof.split(marker, 1)[1]
++    fence = tail.index('```')
++    start = tail.index('\n', fence) + 1
++    end = tail.index('\n```', start)
++    data = tail[start:end] + '\n'
++    (out / name).write_text(data, encoding='utf-8', newline='\n')
++command = [sys.executable, '-Xutf8', '-B', str(out / 'decode_sources.py'), str(out / 'SOURCE_BYTES.json'), str(out / 'PROOF.md'), str(out / 'REPORT_VALUES.json'), str(root / 'restored')]
++with (out / 'decoder.stdout.log').open('wb') as so, (out / 'decoder.stderr.log').open('wb') as se:
++    result = subprocess.run(command, stdout=so, stderr=se, cwd=root)
++receipt = {'input_prompt_sha256':hashlib.sha256((root/'prompt.md').read_bytes()).hexdigest(), 'command':command, 'exit_code':result.returncode}
++(out / 'execution.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')
++print(json.dumps(receipt, indent=2))
++print((out / 'decoder.stdout.log').read_text())
++print((out / 'decoder.stderr.log').read_text())
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reference_arxiv_0.json b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reference_arxiv_0.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..724ec13f2a5d7d380ca882daabe4222f238aff9c
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reference_arxiv_0.json
+@@ -0,0 +1,37 @@
++{
++  "status": "fulfilled",
++  "value": {
++    "content": [
++      {
++        "type": "text",
++        "text": "

@@ -1,0 +1,1 @@
+Exact unchanged-source root reproduction. The script refuses to overwrite an existing exact_output.json. To reproduce, copy only exact_attacks.py to a new empty directory and run it with the existing Python. This public copy preserves the actual original output and must not be executed in place. See RECEIPT.json for finite scope and actual commands.

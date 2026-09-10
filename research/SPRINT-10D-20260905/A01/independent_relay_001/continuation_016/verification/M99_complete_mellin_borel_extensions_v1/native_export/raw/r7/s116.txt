@@ -1,0 +1,171 @@
+"
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reproduce.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reproduce.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1193102d6682be28c44b646d41a8eefe006d7ed1
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reproduce.py
+@@ -0,0 +1,43 @@
++from pathlib import Path
++import json, hashlib, subprocess, sys, datetime
++
++root=Path(__file__).resolve().parent
++restored=root/'restored'
++out=root/'reproduction'
++out.mkdir(exist_ok=False)
++rows=json.loads((restored/'RESTORATION_RECEIPT.json').read_text())['restored_files']
++byid={r['id']:r for r in rows}
++ids=['NATIVE_CODE_certify_blocks','NATIVE_CODE_quadratic_base','NATIVE_CODE_transform_checks','NATIVE_CODE_reduction_checks','NATIVE_CODE_new_exact_tests','NATIVE_CODE_new_exact_tests_v2','MELLIN_CODE','INTERFACE_CODE']
++for id in ids:
++    row=byid[id];raw=(restored/row['path']).read_bytes()
++    assert hashlib.sha256(raw).hexdigest()==row['sha256']
++    dest=out/row['path'];dest.parent.mkdir(parents=True,exist_ok=True)
++    dest.write_bytes(raw)
++gen=out/'generation'
++(gen/'logs/relay001/continuation_016_mixed_lower').mkdir(parents=True)
++tasks=[('NATIVE_CODE_certify_blocks',['02'],'NATIVE_REPORT_block_02_certificate',0),('NATIVE_CODE_transform_checks',[],'NATIVE_REPORT_transform_checks',0),('NATIVE_CODE_reduction_checks',[],'NATIVE_REPORT_reduction_checks',0),('NATIVE_CODE_new_exact_tests',[],None,1),('NATIVE_CODE_new_exact_tests_v2',[],'NATIVE_REPORT_new_exact_tests',0),('MELLIN_CODE',[],'MELLIN_EXACT_OUTPUT',0),('INTERFACE_CODE',[],'INTERFACE_EXACT_OUTPUT',0)]
++def differences(a,b,path=''):
++    if type(a)!=type(b):return [{'path':path,'original':a,'replayed':b}]
++    if isinstance(a,dict):
++        if a.keys()!=b.keys():return [{'path':path,'original_keys':list(a),'replayed_keys':list(b)}]
++        return [d for k in a for d in differences(a[k],b[k],path+'/'+str(k))]
++    if isinstance(a,list):
++        if len(a)!=len(b):return [{'path':path,'original_length':len(a),'replayed_length':len(b)}]
++        return [d for i,(x,y) in enumerate(zip(a,b)) for d in differences(x,y,path+'/'+str(i))]
++    return [] if a==b else [{'path':path,'original':a,'replayed':b}]
++receipt=[]
++for id,args,rid,expected in tasks:
++    script=out/byid[id]['path']
++    cmd=[sys.executable,'-Xutf8','-B',str(script)]+args
++    start=datetime.datetime.now(datetime.timezone.utc).isoformat()
++    with (out/(id+'.stdout.log')).open('wb') as so,(out/(id+'.stderr.log')).open('wb') as se:
++        proc=subprocess.run(cmd,cwd=gen if id.startswith('NATIVE') else script.parent,stdout=so,stderr=se)
++    item={'id':id,'command':cmd,'started_utc':start,'exit_code':proc.returncode,'expected_exit':expected,'source_sha256':hashlib.sha256(script.read_bytes()).hexdigest()}
++    if rid and proc.returncode==0:
++        original=(restored/byid[rid]['path']).read_bytes();current=(out/byid[rid]['path']).read_bytes()
++        item.update({'report_id':rid,'raw_original_sha256':hashlib.sha256(original).hexdigest(),'raw_replayed_sha256':hashlib.sha256(current).hexdigest(),'all_value_differences':differences(json.loads(original),json.loads(current))})
++        item['all_mathematical_values_equal']=all(x['path'] in ('/timestamp_utc','/at_utc','/python') for x in item['all_value_differences'])
++    receipt.append(item)
++    (out/'REPRODUCTION_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({'id':id,'exit':proc.returncode,'differences':item.get('all_value_differences'),'math_equal':item.get('all_mathematical_values_equal')},ensure_ascii=False),flush=True)
++    assert proc.returncode==expected
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "Get-Content -LiteralPath 'results/20260910T175349Z_a776f6647fa4/restored/mixed/TRANSFER.md' | Select-Object -Skip 178 -First 70" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\verification
+ succeeded in 172ms:
+
+for all sufficiently large real integer l and r=a,b. Quotient differences
+Q_(l+2)-Q_l have modulus at least c alpha^(l+1), where alpha=a/b;
+this is Lemma4's high-degree inequality, not a low-degree divisor claim.
+Therefore the exact comparison H_l=j_l(b)-Q_l j_l(a) satisfies
+|H_l|<=C b^l/(2l+1)!!. Its formula for f^0 gives
+|f^0_l|<=C beta^l/(2l+1)!!. The two fixed shifts in x^0_l=f^0_(l-2)-f^0_l
+and transport by y_l(r)/y_l(a) then imply
+
+    |U^0_l(r)|<=C(l+1)^a0 gamma_r^l/B_l                     (12)
+
+for some integer a0. Fixed shifts only add polynomial factors, not a
+change to gamma_r. All excluded finitely many terms can be absorbed.
+
+In D^0's exact formula (15), the plane contribution (2l+1)/(r^2y_l(r))
+has the same bound, since r<=gamma_r. The recurrence for y gives
+|lambda^0_l|=|y_l'/y_l|<=C(l+1). Its differences are at most C(l+s+1).
+The parity tail in (15) preserves (12), after increasing its polynomial
+power: the successive ratio of gamma_r^l/B_l is gamma_r^2/[(2l+1)(2l+3)],
+and all fixed polynomial weights give a uniformly summable tail. Hence
+(12) holds also for D^0, with a possibly larger exponent.
+
+Now use the EXACT angular coefficient identity (16) of that blueprint:
+
+    [w^q]F_Z=(B_q/q!)sum_(s>=0)(q+1/2)_s Z_(q+2s)/s!.
+
+The convention B_0=(-1)!!=1 is used. The identity
+B_(q+2s)/B_q=2^(2s)(q+1/2)_(2s) gives
+
+    |[w^q]F_Z|
+     <= C gamma_r^q/q! sum_(s>=0)
+       (q+2s+1)^a0 (gamma_r^2/4)^s
+                              /[s!(q+s+1/2)_s].
+
+Since (q+s+1/2)_s>=(1/2)^s and
+q+2s+1<=(q+1)(2s+1), the sum is at most C'(q+1)^a0.
+The remaining exponential series with polynomial factors in s converges.
+This proves (11). A fixed derivative preserves the same geometric rate
+by cancellation of its factorial shift, proving the last assertion.
+
+## 5. Full radial spectral operator and complete mismatch
+
+The exact radial operator is Q(S_l')=Q_l S_l', Q_l=y_l(b)/y_l(a), l>=1.
+Complex_order Theorem6 proves all its inner divisors nonzero and
+|Q_l|<=M alpha^(l+1). Its complete divided-difference formula implies
+
+    ||Q f||_(alpha s) <= M alpha^2 exp(s^2/5)||f||_s.           (13)
+
+To verify the norm inequality rather than import a verdict, write its
+coefficient formula (29), take absolute values and use
+
+    |Delta_(n,j)|<=M alpha^(n+2)(1+alpha^2)^j/[(4n+10)^j j!].
+
+After setting k=n+2j, each summand relative to k!|f_k|/s^k is at most
+M alpha^2[s^2(1+alpha^2)/10]^j/j!. Sum over j and use alpha<1.
+Nonnegative rearrangement proves (13), with no finite radial truncation.
+
+Retain U^0,D^0 exactly, and put
+
+    C_r^[N](w)={F_(V^[N])''(-w)F_(D^0)(w)
+                 +F_(V^[N])''(w)F_(D^0)(-w)
+                 -F_(U^0)''(-w)F_(T^[N])(w)
+                 -F_(U^0)''(w)F_(T^[N])(-w)}/A_r,
+    Psi^[N]=C_b^[N]-Q C_a^[N], A_r=j_1'(r).                 (14)
+
+This definition keeps both conjugate products, every angular shell and
+the whole radial operator. It is an approximant to the exact reduced
+mismatch Psi^0 in complex_order Lemma5 and Theorem6. For every
+
+                         0<kappa<1/12,
+
+mcp: verification_agent/memory_append started
+mcp: verification_agent/memory_append (completed)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/extract_transport.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/extract_transport.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1c96612a6b58166263d27f84f6ff0e68c8a2dbdb
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/extract_transport.py
+@@ -0,0 +1,25 @@
++from pathlib import Path
++import hashlib, json, subprocess, sys
++
++root = Path(__file__).resolve().parent
++prompt = (root / 'prompt.md').read_text(encoding='utf-8-sig')
++proof = prompt.split('. Proof:\n', 1)[1]
++out = root / 'transport'
++out.mkdir(exist_ok=False)
++(out / 'PROOF.md').write_text(proof, encoding='utf-8', newline='\n')
++for name in ('decode_sources.py', 'SOURCE_BYTES.json', 'REPORT_VALUES.json'):
++    marker = '# Complete accompanying file: ' + name + '\n'
++    tail = proof.split(marker, 1)[1]
++    fence = tail.index('```')
++    start = tail.index('\n', fence) + 1
++    end = tail.index('\n```', start)
++    data = tail[start:end] + '\n'
++    (out / name).write_text(data, encoding='utf-8', newline='\n')
++command = [sys.executable, '-Xutf8', '-B', str(out / 'decode_sources.py'), str(out / 'SOURCE_BYTES.json'), str(out / 'PROOF.md'), str(out / 'REPORT_VALUES.json'), str(root / 'restored')]
++with (out / 'decoder.stdout.log').open('wb') as so, (out / 'decoder.stderr.log').open('wb') as se:
++    result = subprocess.run(command, stdout=so, stderr=se, cwd=root)
++receipt = {'input_prompt_sha256':hashlib.sha256((root/'prompt.md').read_bytes()).hexdigest(), 'command':command, 'exit_code':result.returncode}
++(out / 'execution.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')
++print(json.dumps(receipt, indent=2))
++print((out / 'decoder.stdout.log').read_text())
++print((out / 'decoder.stderr.log').read_text())
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reference_arxiv_0.json b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reference_arxiv_0.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..724ec13f2a5d7d380ca882daabe4222f238aff9c
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/verification/results/20260910T175349Z_a776f6647fa4/reference_arxiv_0.json
+@@ -0,0 +1,37 @@
++{
++  "status": "fulfilled",
++  "value": {
++    "content": [
++      {
++        "type": "text",
++        "text": "

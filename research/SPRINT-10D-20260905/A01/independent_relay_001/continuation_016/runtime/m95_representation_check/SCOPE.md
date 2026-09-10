@@ -1,0 +1,7 @@
+# M95 representation check only
+
+Both complete transport requests were reconstructed from their exact statements, full assembled proof sources and every complete attachment. Ten compact JSON files were independently parsed with duplicate-key rejection, exact Decimal real-number parsing, exact integers, and recursive type-sensitive comparisons; every scalar, key sequence and array entry agrees. Three code attachments and both original mathematical sources retain their physical source hashes. Four current certificate embedded code hashes still identify the unchanged 8,671-byte code. Original raw certificate hashes remain distinct from compact-derivative hashes.
+
+The old saved HTTP 500 and exact native turn/start input_too_large error are preserved. Its actual stable native prompt is 1,073,583 characters. The new actual stable native prompt is 873,399 characters, 175,177 below the 1,048,576 cap, and matches its full request exactly. This checks length/representation only, not backend acceptance or completion.
+
+No current verifier mathematical output, current native log, verdict or session was read. An initial RUNNING transport metadata record was observed during inventory; no later status is claimed. No mathematics, model call, retry, native execution or export was performed. Only this private check directory was written. Source hashes were reread unchanged. The old native path resolves physically under `.runtime/verification/results/`, not the initially suggested nonexistent `.runtime/nativeverification/results/`.

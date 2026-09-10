@@ -1,0 +1,102 @@
+"""Fresh replay of supplied canonical code, complete JSON comparison.
+
+Run with the already installed generation interpreter. No installation or
+network, and no execution of the imported original module's old main.
+"""
+from pathlib import Path
+from datetime import datetime, timezone
+import hashlib
+import json
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+RESTORED = ROOT / 'restored'
+REPLAY = ROOT / 'replay'
+LOGS = ROOT / 'replay_logs'
+REPLAY.mkdir(exist_ok=False)
+LOGS.mkdir(exist_ok=False)
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+sources = {
+    'exact_all_m_certificate.py': ('42e5e179b422f2523f176ecfd3a3b92f4111b74bcc73f1cf981c2a3fe1d0e19f', 5668),
+    'original_interval_source.py': ('91fa5744c9d1d424e0ee4d472bf404b7c7b9ee7a4184765fec15617d393fcc82', 8674),
+}
+for name, (digest, length) in sources.items():
+    raw = (RESTORED / name).read_bytes()
+    assert sha(raw) == digest and len(raw) == length
+    (REPLAY / name).write_bytes(raw)
+command = [sys.executable, '-X', 'utf8', '-B', str(REPLAY / 'exact_all_m_certificate.py')]
+started = datetime.now(timezone.utc).isoformat()
+with (LOGS / 'stdout.txt').open('wb') as out, (LOGS / 'stderr.txt').open('wb') as err:
+    result = subprocess.run(command, cwd=REPLAY, stdout=out, stderr=err, check=False)
+execution = {'command': command, 'cwd': str(REPLAY), 'python': sys.version,
+             'started_utc': started, 'finished_utc': datetime.now(timezone.utc).isoformat(),
+             'returncode': result.returncode, 'original_main_executed': False,
+             'source_hashes_before_after': {name: {'before': digest, 'after': sha((REPLAY/name).read_bytes())}
+                                            for name, (digest, _) in sources.items()}}
+(LOGS / 'execution.json').write_text(json.dumps(execution, indent=2)+'\n', encoding='utf-8')
+assert result.returncode == 0, result.returncode
+comparisons = []
+def leaf_count(value):
+    if isinstance(value, dict): return sum(leaf_count(v) for v in value.values())
+    if isinstance(value, list): return sum(leaf_count(v) for v in value)
+    return 1
+for name in [*(f'HEAD_M{m}.json' for m in range(5)), 'M5_ALL_FINITE_ROWS.json', 'CERTIFICATE.json']:
+    old_raw = (RESTORED/'raw_reports'/name).read_bytes()
+    new_raw = (REPLAY/name).read_bytes()
+    old = json.loads(old_raw)
+    new = json.loads(new_raw)
+    changed_timestamps = {}
+    if name == 'CERTIFICATE.json':
+        for key in ('started_utc', 'finished_utc'):
+            changed_timestamps[key] = {'supplied': old.pop(key), 'replayed': new.pop(key)}
+    assert old == new, name
+    comparisons.append({'name': name, 'complete_json_equal_except_permitted_timestamps': True,
+                        'permitted_timestamp_differences': changed_timestamps,
+                        'byte_equal': old_raw == new_raw, 'supplied_sha256': sha(old_raw),
+                        'replayed_sha256': sha(new_raw), 'compared_scalar_leaves': leaf_count(old)})
+
+Q = 10**110
+head_rows = 0
+pivot_components = 0
+for m in range(5):
+    report = json.loads((REPLAY/f'HEAD_M{m}.json').read_bytes())
+    assert report['m'] == m and int(report['arithmetic_scale']) == Q
+    bounds = []
+    for parity, block in enumerate(report['blocks']):
+        assert block['degrees'] == list(range(m+2+parity, 130, 2))
+        assert block['parity_relative_to_start'] == parity
+        assert len(block['pivots']) == len(block['multipliers']) == len(block['degrees']) == len(block['inverse_row_upper_numerators'])
+        for pivot in block['pivots']:
+            r, i = [[int(v) for v in interval] for interval in pivot]
+            assert r[0] <= r[1] and i[0] <= i[1]
+            assert not (r[0] <= 0 <= r[1] and i[0] <= 0 <= i[1])
+            pivot_components += 2
+        for value in block['inverse_row_upper_numerators']:
+            n = int(value)
+            assert 0 <= n < 13*Q
+            bounds.append(n)
+    head_rows += len(bounds)
+    assert len(bounds) == 128-m
+    assert max(bounds) == int(report['computed_inverse_upper_numerator'])
+rows_report = json.loads((REPLAY/'M5_ALL_FINITE_ROWS.json').read_bytes())
+assert rows_report['m'] == 5 and int(rows_report['arithmetic_scale']) == Q
+assert [row['n'] for row in rows_report['rows']] == list(range(7,130))
+for row in rows_report['rows']:
+    values = list(map(int, row['component_upper_numerators']))
+    assert len(values) == 4 and min(values) >= 0
+    assert sum(values) == int(row['sum_upper_numerator'])
+    assert sum(values)*250 < 151*Q
+assert head_rows == 630
+assert rows_report['maximum_row'] == max(rows_report['rows'], key=lambda r: int(r['sum_upper_numerator']))
+for name, (digest, length) in sources.items():
+    assert sha((REPLAY/name).read_bytes()) == digest
+summary = {'status': 'EXACT_REPLAY_AND_FULL_READBACK_PASSED', 'comparisons': comparisons,
+           'head_rows_checked': head_rows, 'complex_pivots_checked': pivot_components//2,
+           'm5_rows_checked': len(rows_report['rows']), 'all_code_bytes_unchanged': True,
+           'permitted_normalizations': ['CERTIFICATE.started_utc', 'CERTIFICATE.finished_utc'],
+           'scope': 'Finite evidence only; mathematical interpretation and infinite proof require analytic audit.'}
+(ROOT/'REPLAY_COMPARISON.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')
+print(json.dumps(summary, indent=2))

@@ -1,0 +1,3418 @@
+
+web search: 
+web search: site.dlmf.nist.gov Legendre polynomial explicit representation 14.3.8 ...
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+mcp: reasoning_agent/branch_update started
+mcp: reasoning_agent/branch_update (completed)
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command 'New-Item -ItemType Directory -Force -Path results/relay001/continuation_016_signed_transform,logs/relay001/continuation_016_signed_transform,data/relay001/continuation_016_signed_transform.refs/retrieval | Out-Null' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 162ms:
+codex
+The exact transform exposes a useful distinction: the radial multiplier also mixes Taylor degrees; it is not just a dilation. I’ve derived those mixing coefficients as divided differences of the actual Bessel ratios. I’ll check the identity with rational arithmetic, then use it to test the full finite-source transforms, keeping those diagnostics separate from an infinite-tail conclusion.
+apply patch
+patch: completed
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_signed_transform\prepare_sources.py
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/prepare_sources.py" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 122ms:
+[
+  {
+    "name": "quadratic_base.py",
+    "change": "Exactly one lane-name replacement; no mathematical or arithmetic changes.",
+    "original_sha256": "356bdb22c5fe642296754a433d07d9f3fd53338b4316cf41446a7fecad4eb853",
+    "adapted_sha256": "3fca0829018ee351e4a3636bea9e76d3194be02d445f0a49f55a66135082342a"
+  },
+  {
+    "name": "matched_source.py",
+    "change": "Exactly one lane-name replacement; no mathematical or arithmetic changes.",
+    "original_sha256": "21e0ffa74e38bb83b52cd2bb703f5f778f1352553dd978e5574a7af69783c52e",
+    "adapted_sha256": "331e9ac8b35348929201ddbf823c6679b8d93bd995e4697b9b9d989c03adcf64"
+  },
+  {
+    "name": "certify_blocks.py",
+    "change": "Exactly one lane-name replacement; no mathematical or arithmetic changes.",
+    "original_sha256": "417fee98d818877f0c29f28317ec2c8a7371141d87c72cf4ff8c592fd870a5b1",
+    "adapted_sha256": "1e610f184a32b7c0f21cd182fd8f328497c191baa6f9c24cc68e56e9b208ee35"
+  },
+  {
+    "name": "algebra_checks.py",
+    "change": "Exactly one lane-name replacement; no mathematical or arithmetic changes.",
+    "original_sha256": "1bf4432a8264617248d49d5648e0f428e24ea513df7ff676d5cdf55aafbdb354",
+    "adapted_sha256": "b0129564e53a026c9da234cdd8a708203b23ddfc63f06c602ed4dd264a143510"
+  }
+]
+
+
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+
+apply patch
+patch: completed
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_signed_transform\transform_checks.py
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_signed_transform\transform_diagnostics.py
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d90b76b952ea39b14136ce431803d56a8c152f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+@@ -0,0 +1,99 @@
++"""Exact checks of the full conjugate product and Newton radial transfer."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++
++def add(a,b):
++    z=list(a)+[F(0)]*max(0,len(b)-len(a))
++    for i,v in enumerate(b): z[i]+=v
++    return z
++def mul(a,b):
++    z=[F(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b): z[i+j]+=v*w
++    return z
++def der(a): return [i*a[i] for i in range(1,len(a))]
++def minus(a): return [(-1)**i*v for i,v in enumerate(a)]
++def combo(coef,basis):
++    z=[F(0)]*max(map(len,basis))
++    for v,p in zip(coef,basis):
++        for i,w in enumerate(p): z[i]+=v*w
++    return z
++def trim(p):
++    p=list(p)
++    while len(p)>1 and p[-1]==0:p.pop()
++    return p
++def project(p,basis):
++    rem=list(p); out=[F(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        v=rem[n]/basis[n+1][n];out[n+1]=v
++        for k,c in enumerate(basis[n+1]):rem[k]-=v*c
++    assert all(v==0 for v in rem)
++    return out
++def dd(ns,qs):
++    vals=[qs[n] for n in ns]
++    xs=[n*(n+1) for n in ns]
++    for j in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+j]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++def newton(p,qs):
++    z=[F(0)]*len(p)
++    for n,v in enumerate(p):
++        for j in range(n//2+1):
++            ns=list(range(n+1,n-2*j,-2))
++            z[n-2*j]+=v*F(factorial(n),factorial(n-2*j))*dd(ns,qs)
++    return z
++
++def main():
++    N=10; ps=q.poly_basis(2*N+4)
++    ss=[[abs(v) for v in p] for p in ps]
++    derivs=[der(p) for p in ss]
++    U=[F(2*l+1,l+1) for l in range(N+1)]
++    V=[F(l*l-3,l+2) for l in range(N+1)]
++    DD=[F(3*l-2,l+3) for l in range(N+1)]
++    TT=[F(l**3-5,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    Fu,Fv,Fd,Ft=[combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++    dU,dV=der(der(Fu)),der(der(Fv))
++    transformed=add(add(mul(minus(dV),Fd),mul(dV,minus(Fd))),
++                    [-v for v in add(mul(minus(dU),Ft),mul(dU,minus(Ft)))])
++    # Independently form E*(t)B(t), take 2 Im, then rotate t=iw and evenize.
++    phases=[(F(1),F(0)),(F(0),F(-1)),(F(-1),F(0)),(F(0),F(1))]
++    Er=[F(0)]*(N+1);Ei=Er.copy();Br=Er.copy();Bi=Er.copy()
++    for l in range(N+1):
++        pr,pi=phases[l%4]
++        xr,xi=pr*U[l]-pi*V[l],pr*V[l]+pi*U[l]
++        br,bi=pr*DD[l]-pi*TT[l],pr*TT[l]+pi*DD[l]
++        for k,v in enumerate(der(der(ps[l]))):Er[k]+=xr*v;Ei[k]+=xi*v
++        for k,v in enumerate(ps[l]):Br[k]+=br*v;Bi[k]+=bi*v
++    actual=add(mul(Er,Bi),[-v for v in mul(Ei,Br)])
++    rotated=[2*(-1)**(k//2)*v if k%2==0 else F(0) for k,v in enumerate(actual)]
++    assert trim(rotated)==trim(transformed)
++    tests=[]
++    for selector in range(3):
++        qs=[F((i+2)**selector,3**i*(i+1)) for i in range(len(ps))]
++        for n in range(19):
++            p=[F(0)]*n+[F(1)]
++            spectral=project(p,derivs)
++            back=combo([v*qs[l] for l,v in enumerate(spectral)],derivs[:len(spectral)])
++            result=newton(p,qs)
++            assert trim(back)==trim(result)
++            tests.append([selector,n])
++    # Explicit failure of treating the spectral power multiplier as dilation.
++    alpha=F(2,3);qs=[alpha**(l+1) for l in range(len(ps))]
++    example=newton([F(0),F(0),F(1)],qs)
++    assert example==[(alpha**4-alpha**2)/5,F(0),alpha**4]
++    out={'kind':'EXACT_RATIONAL_IDENTITIES','product_degree':N,
++         'odd_product_identity':True,'newton_cases':tests,
++         'power_multiplier_on_w_squared':[str(v) for v in example],
++         'scope':'Polynomial identity checks supporting all-degree proofs; not an actual QTAIL certificate.',
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/transform_checks.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(out,indent=2))
++if __name__=='__main__':main()
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf534d275f4df25ef6fe5c1cec4569cec8497644
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+@@ -0,0 +1,107 @@
++"""Actual finite M02 source; complete polynomial transform at both radii.
++
++Rounded diagnostics only. N is the first-field degree; B=N+40 retains more
++incident commutator terms. No infinite-tail or error-enclosure claim.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++from decimal import Decimal as D
++import quadratic_base as q
++
++def wall(r,e,nb):
++    j,y,h,dj,dh=q.bessel(r,nb)
++    Z=[q.phase(n)*(e[n]*h[n] if n<len(e) else q.C()) for n in range(nb+1)]
++    U=[z.r for z in Z];V=[z.i for z in Z]
++    sig=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(nb+1)]
++    zet=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(nb+1)]
++    DD=[];TT=[]
++    for n in range(nb+1):
++        dd=2*n*(n-1)*sig[n]*V[n]+(2*n+1)*y[n]*sig[n]
++        tt=-2*n*(n-1)*sig[n]*U[n]-(2*n+1)*j[n]*sig[n]
++        for m in range(n+2,len(e),2):
++            sign=(-1)**((m-n)//2);dz=zet[m]-zet[n];ss=sig[m]+sig[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd);TT.append(tt)
++    return {'A':j[0],'U':U[:len(e)],'V':V[:len(e)],'D':DD,'T':TT,'y':y,'j':j}
++def angular(v,ss,order=0):
++    ans=[D(0)]*max(1,len(v)-order)
++    for l,c in enumerate(v):
++        for k in range(order,l+1):
++            w=ss[l][k]
++            for z in range(order):w*=k-z
++            ans[k-order]+=c*w
++    return ans
++def conv(a,b):
++    z=[D(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b):z[i+j]+=v*w
++    return z
++def source(w,ss):
++    u2=angular(w['U'],ss,2);v2=angular(w['V'],ss,2)
++    dd=angular(w['D'],ss);tt=angular(w['T'],ss)
++    # Even part combines both reflected cross products exactly.
++    x=conv([(-1)**k*v for k,v in enumerate(v2)],dd)
++    y=conv([(-1)**k*v for k,v in enumerate(u2)],tt)
++    return [2*(a-b)/w['A'] if k%2==0 else D(0) for k,(a,b) in enumerate(zip(x,y))]
++def project(p,ss):
++    rem=list(p);out=[D(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        if n%2:continue
++        l=n+1;v=rem[n]/(l*ss[l][l]);out[l]=v
++        for k in range(1,l+1):rem[k-1]-=v*k*ss[l][k]
++    return out
++def evaluate(p,w):
++    z=D(0)
++    for v in reversed(p):z=z*w+v
++    return z
++def fmt(v):return format(v,'.90E')
++def main():
++    N=int(sys.argv[1]);prec=int(sys.argv[2]);q.getcontext().prec=prec
++    nb=N+40; nout=N+nb+2
++    a,b=q.root('4.5'),q.root('7.7');alpha=a/b
++    print('constructing actual forced first field',N,prec,flush=True)
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e,nb),wall(b,e,nb)
++    print('constructing full transformed polynomials',flush=True)
++    ps=q.poly_basis(nout)
++    ss=[[abs(q.fd(v)) for v in p] for p in ps]
++    ca,cb=source(wa,ss),source(wb,ss)
++    ga,gb=project(ca,ss),project(cb,ss)
++    ja,ya,_,_,_=q.bessel(a,len(ga));jb,yb,_,_,_=q.bessel(b,len(ga))
++    Q=[yb[l]/ya[l] for l in range(len(ga))]
++    mismatch=[gb[l]-Q[l]*ga[l] for l in range(len(ga))]
++    transported=angular([Q[l]*ga[l] for l in range(len(ga))],ss,1)
++    allphi=angular(mismatch,ss,1)
++    # Difference between output and high-degree output is recorded, not dropped.
++    hiphi=angular([v if l>=129 else D(0) for l,v in enumerate(mismatch)],ss,1)
++    rows=[]
++    for val in ('1','2','4','6','8','10','12','16','20'):
++        w=D(val);vv=evaluate(allphi,w);hi=evaluate(hiphi,w)
++        bval=evaluate(cb,w);aval=evaluate(transported,w)
++        naive=alpha*alpha*evaluate(ca,alpha*w)
++        rows.append({'w':val,'full_mismatch':fmt(vv),'high_odd_mismatch':fmt(hi),
++                     'outer':fmt(bval),'transported_inner':fmt(aval),
++                     'log_abs_full_over_w':fmt(abs(vv).ln()/w) if vv else None,
++                     'full_over_exp_bw':fmt(vv/((b*w).exp())),
++                     'naive_dilation_error_over_full':fmt((aval-naive)/vv) if vv else None,
++                     'identity_roundoff_abs':fmt(abs(vv-bval+aval)),
++                     'scope':'Finite diagnostic only; larger w can exceed the degree cutoff window.'})
++    out={'kind':'ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM','N':N,'B':nb,'precision':prec,
++         'elementary_stop':'1e-225','root_stop':'1e-210','roots':[str(a),str(b)],
++         'all_lower_shells_of_finite_input':True,'rows':rows,
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++         'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest(),
++         'raw':{'first_inner_trace':[[str(z.r),str(z.i)] for z in x],
++                'wall_a':{k:[str(v) for v in wa[k]] for k in ('U','V','D','T')},
++                'wall_b':{k:[str(v) for v in wb[k]] for k in ('U','V','D','T')},
++                'rotated_g_a':[str(v) for v in ga],'rotated_g_b':[str(v) for v in gb],
++                'rotated_mismatch':[str(v) for v in mismatch]},
++         'scope':'No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim.'}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_signed_transform/transform_N{N}_P{prec}.json'
++    if dest.exists():raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({k:v for k,v in out.items() if k!='raw'},indent=2),flush=True)
++if __name__=='__main__':main()
+
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d90b76b952ea39b14136ce431803d56a8c152f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+@@ -0,0 +1,99 @@
++"""Exact checks of the full conjugate product and Newton radial transfer."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++
++def add(a,b):
++    z=list(a)+[F(0)]*max(0,len(b)-len(a))
++    for i,v in enumerate(b): z[i]+=v
++    return z
++def mul(a,b):
++    z=[F(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b): z[i+j]+=v*w
++    return z
++def der(a): return [i*a[i] for i in range(1,len(a))]
++def minus(a): return [(-1)**i*v for i,v in enumerate(a)]
++def combo(coef,basis):
++    z=[F(0)]*max(map(len,basis))
++    for v,p in zip(coef,basis):
++        for i,w in enumerate(p): z[i]+=v*w
++    return z
++def trim(p):
++    p=list(p)
++    while len(p)>1 and p[-1]==0:p.pop()
++    return p
++def project(p,basis):
++    rem=list(p); out=[F(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        v=rem[n]/basis[n+1][n];out[n+1]=v
++        for k,c in enumerate(basis[n+1]):rem[k]-=v*c
++    assert all(v==0 for v in rem)
++    return out
++def dd(ns,qs):
++    vals=[qs[n] for n in ns]
++    xs=[n*(n+1) for n in ns]
++    for j in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+j]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++def newton(p,qs):
++    z=[F(0)]*len(p)
++    for n,v in enumerate(p):
++        for j in range(n//2+1):
++            ns=list(range(n+1,n-2*j,-2))
++            z[n-2*j]+=v*F(factorial(n),factorial(n-2*j))*dd(ns,qs)
++    return z
++
++def main():
++    N=10; ps=q.poly_basis(2*N+4)
++    ss=[[abs(v) for v in p] for p in ps]
++    derivs=[der(p) for p in ss]
++    U=[F(2*l+1,l+1) for l in range(N+1)]
++    V=[F(l*l-3,l+2) for l in range(N+1)]
++    DD=[F(3*l-2,l+3) for l in range(N+1)]
++    TT=[F(l**3-5,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    Fu,Fv,Fd,Ft=[combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++    dU,dV=der(der(Fu)),der(der(Fv))
++    transformed=add(add(mul(minus(dV),Fd),mul(dV,minus(Fd))),
++                    [-v for v in add(mul(minus(dU),Ft),mul(dU,minus(Ft)))])
++    # Independently form E*(t)B(t), take 2 Im, then rotate t=iw and evenize.
++    phases=[(F(1),F(0)),(F(0),F(-1)),(F(-1),F(0)),(F(0),F(1))]
++    Er=[F(0)]*(N+1);Ei=Er.copy();Br=Er.copy();Bi=Er.copy()
++    for l in range(N+1):
++        pr,pi=phases[l%4]
++        xr,xi=pr*U[l]-pi*V[l],pr*V[l]+pi*U[l]
++        br,bi=pr*DD[l]-pi*TT[l],pr*TT[l]+pi*DD[l]
++        for k,v in enumerate(der(der(ps[l]))):Er[k]+=xr*v;Ei[k]+=xi*v
++        for k,v in enumerate(ps[l]):Br[k]+=br*v;Bi[k]+=bi*v
++    actual=add(mul(Er,Bi),[-v for v in mul(Ei,Br)])
++    rotated=[2*(-1)**(k//2)*v if k%2==0 else F(0) for k,v in enumerate(actual)]
++    assert trim(rotated)==trim(transformed)
++    tests=[]
++    for selector in range(3):
++        qs=[F((i+2)**selector,3**i*(i+1)) for i in range(len(ps))]
++        for n in range(19):
++            p=[F(0)]*n+[F(1)]
++            spectral=project(p,derivs)
++            back=combo([v*qs[l] for l,v in enumerate(spectral)],derivs[:len(spectral)])
++            result=newton(p,qs)
++            assert trim(back)==trim(result)
++            tests.append([selector,n])
++    # Explicit failure of treating the spectral power multiplier as dilation.
++    alpha=F(2,3);qs=[alpha**(l+1) for l in range(len(ps))]
++    example=newton([F(0),F(0),F(1)],qs)
++    assert example==[(alpha**4-alpha**2)/5,F(0),alpha**4]
++    out={'kind':'EXACT_RATIONAL_IDENTITIES','product_degree':N,
++         'odd_product_identity':True,'newton_cases':tests,
++         'power_multiplier_on_w_squared':[str(v) for v in example],
++         'scope':'Polynomial identity checks supporting all-degree proofs; not an actual QTAIL certificate.',
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/transform_checks.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(out,indent=2))
++if __name__=='__main__':main()
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf534d275f4df25ef6fe5c1cec4569cec8497644
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+@@ -0,0 +1,107 @@
++"""Actual finite M02 source; complete polynomial transform at both radii.
++
++Rounded diagnostics only. N is the first-field degree; B=N+40 retains more
++incident commutator terms. No infinite-tail or error-enclosure claim.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++from decimal import Decimal as D
++import quadratic_base as q
++
++def wall(r,e,nb):
++    j,y,h,dj,dh=q.bessel(r,nb)
++    Z=[q.phase(n)*(e[n]*h[n] if n<len(e) else q.C()) for n in range(nb+1)]
++    U=[z.r for z in Z];V=[z.i for z in Z]
++    sig=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(nb+1)]
++    zet=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(nb+1)]
++    DD=[];TT=[]
++    for n in range(nb+1):
++        dd=2*n*(n-1)*sig[n]*V[n]+(2*n+1)*y[n]*sig[n]
++        tt=-2*n*(n-1)*sig[n]*U[n]-(2*n+1)*j[n]*sig[n]
++        for m in range(n+2,len(e),2):
++            sign=(-1)**((m-n)//2);dz=zet[m]-zet[n];ss=sig[m]+sig[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd);TT.append(tt)
++    return {'A':j[0],'U':U[:len(e)],'V':V[:len(e)],'D':DD,'T':TT,'y':y,'j':j}
++def angular(v,ss,order=0):
++    ans=[D(0)]*max(1,len(v)-order)
++    for l,c in enumerate(v):
++        for k in range(order,l+1):
++            w=ss[l][k]
++            for z in range(order):w*=k-z
++            ans[k-order]+=c*w
++    return ans
++def conv(a,b):
++    z=[D(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b):z[i+j]+=v*w
++    return z
++def source(w,ss):
++    u2=angular(w['U'],ss,2);v2=angular(w['V'],ss,2)
++    dd=angular(w['D'],ss);tt=angular(w['T'],ss)
++    # Even part combines both reflected cross products exactly.
++    x=conv([(-1)**k*v for k,v in enumerate(v2)],dd)
++    y=conv([(-1)**k*v for k,v in enumerate(u2)],tt)
++    return [2*(a-b)/w['A'] if k%2==0 else D(0) for k,(a,b) in enumerate(zip(x,y))]
++def project(p,ss):
++    rem=list(p);out=[D(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        if n%2:continue
++        l=n+1;v=rem[n]/(l*ss[l][l]);out[l]=v
++        for k in range(1,l+1):rem[k-1]-=v*k*ss[l][k]
++    return out
++def evaluate(p,w):
++    z=D(0)
++    for v in reversed(p):z=z*w+v
++    return z
++def fmt(v):return format(v,'.90E')
++def main():
++    N=int(sys.argv[1]);prec=int(sys.argv[2]);q.getcontext().prec=prec
++    nb=N+40; nout=N+nb+2
++    a,b=q.root('4.5'),q.root('7.7');alpha=a/b
++    print('constructing actual forced first field',N,prec,flush=True)
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e,nb),wall(b,e,nb)
++    print('constructing full transformed polynomials',flush=True)
++    ps=q.poly_basis(nout)
++    ss=[[abs(q.fd(v)) for v in p] for p in ps]
++    ca,cb=source(wa,ss),source(wb,ss)
++    ga,gb=project(ca,ss),project(cb,ss)
++    ja,ya,_,_,_=q.bessel(a,len(ga));jb,yb,_,_,_=q.bessel(b,len(ga))
++    Q=[yb[l]/ya[l] for l in range(len(ga))]
++    mismatch=[gb[l]-Q[l]*ga[l] for l in range(len(ga))]
++    transported=angular([Q[l]*ga[l] for l in range(len(ga))],ss,1)
++    allphi=angular(mismatch,ss,1)
++    # Difference between output and high-degree output is recorded, not dropped.
++    hiphi=angular([v if l>=129 else D(0) for l,v in enumerate(mismatch)],ss,1)
++    rows=[]
++    for val in ('1','2','4','6','8','10','12','16','20'):
++        w=D(val);vv=evaluate(allphi,w);hi=evaluate(hiphi,w)
++        bval=evaluate(cb,w);aval=evaluate(transported,w)
++        naive=alpha*alpha*evaluate(ca,alpha*w)
++        rows.append({'w':val,'full_mismatch':fmt(vv),'high_odd_mismatch':fmt(hi),
++                     'outer':fmt(bval),'transported_inner':fmt(aval),
++                     'log_abs_full_over_w':fmt(abs(vv).ln()/w) if vv else None,
++                     'full_over_exp_bw':fmt(vv/((b*w).exp())),
++                     'naive_dilation_error_over_full':fmt((aval-naive)/vv) if vv else None,
++                     'identity_roundoff_abs':fmt(abs(vv-bval+aval)),
++                     'scope':'Finite diagnostic only; larger w can exceed the degree cutoff window.'})
++    out={'kind':'ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM','N':N,'B':nb,'precision':prec,
++         'elementary_stop':'1e-225','root_stop':'1e-210','roots':[str(a),str(b)],
++         'all_lower_shells_of_finite_input':True,'rows':rows,
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++         'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest(),
++         'raw':{'first_inner_trace':[[str(z.r),str(z.i)] for z in x],
++                'wall_a':{k:[str(v) for v in wa[k]] for k in ('U','V','D','T')},
++                'wall_b':{k:[str(v) for v in wb[k]] for k in ('U','V','D','T')},
++                'rotated_g_a':[str(v) for v in ga],'rotated_g_b':[str(v) for v in gb],
++                'rotated_mismatch':[str(v) for v in mismatch]},
++         'scope':'No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim.'}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_signed_transform/transform_N{N}_P{prec}.json'
++    if dest.exists():raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({k:v for k,v in out.items() if k!='raw'},indent=2),flush=True)
++if __name__=='__main__':main()
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/certify_blocks.py 02 *> logs/relay001/continuation_016_signed_transform/certify_02.stdout.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/transform_diagnostics.py 180 400 *> logs/relay001/continuation_016_signed_transform/transform_N180_P400.stdout.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 630ms:
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/transform_checks.py *> logs/relay001/continuation_016_signed_transform/transform_checks.stdout.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 294ms:
+ succeeded in 4218ms:
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d90b76b952ea39b14136ce431803d56a8c152f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+@@ -0,0 +1,99 @@
++"""Exact checks of the full conjugate product and Newton radial transfer."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++
++def add(a,b):
++    z=list(a)+[F(0)]*max(0,len(b)-len(a))
++    for i,v in enumerate(b): z[i]+=v
++    return z
++def mul(a,b):
++    z=[F(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b): z[i+j]+=v*w
++    return z
++def der(a): return [i*a[i] for i in range(1,len(a))]
++def minus(a): return [(-1)**i*v for i,v in enumerate(a)]
++def combo(coef,basis):
++    z=[F(0)]*max(map(len,basis))
++    for v,p in zip(coef,basis):
++        for i,w in enumerate(p): z[i]+=v*w
++    return z
++def trim(p):
++    p=list(p)
++    while len(p)>1 and p[-1]==0:p.pop()
++    return p
++def project(p,basis):
++    rem=list(p); out=[F(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        v=rem[n]/basis[n+1][n];out[n+1]=v
++        for k,c in enumerate(basis[n+1]):rem[k]-=v*c
++    assert all(v==0 for v in rem)
++    return out
++def dd(ns,qs):
++    vals=[qs[n] for n in ns]
++    xs=[n*(n+1) for n in ns]
++    for j in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+j]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++def newton(p,qs):
++    z=[F(0)]*len(p)
++    for n,v in enumerate(p):
++        for j in range(n//2+1):
++            ns=list(range(n+1,n-2*j,-2))
++            z[n-2*j]+=v*F(factorial(n),factorial(n-2*j))*dd(ns,qs)
++    return z
++
++def main():
++    N=10; ps=q.poly_basis(2*N+4)
++    ss=[[abs(v) for v in p] for p in ps]
++    derivs=[der(p) for p in ss]
++    U=[F(2*l+1,l+1) for l in range(N+1)]
++    V=[F(l*l-3,l+2) for l in range(N+1)]
++    DD=[F(3*l-2,l+3) for l in range(N+1)]
++    TT=[F(l**3-5,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    Fu,Fv,Fd,Ft=[combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++    dU,dV=der(der(Fu)),der(der(Fv))
++    transformed=add(add(mul(minus(dV),Fd),mul(dV,minus(Fd))),
++                    [-v for v in add(mul(minus(dU),Ft),mul(dU,minus(Ft)))])
++    # Independently form E*(t)B(t), take 2 Im, then rotate t=iw and evenize.
++    phases=[(F(1),F(0)),(F(0),F(-1)),(F(-1),F(0)),(F(0),F(1))]
++    Er=[F(0)]*(N+1);Ei=Er.copy();Br=Er.copy();Bi=Er.copy()
++    for l in range(N+1):
++        pr,pi=phases[l%4]
++        xr,xi=pr*U[l]-pi*V[l],pr*V[l]+pi*U[l]
++        br,bi=pr*DD[l]-pi*TT[l],pr*TT[l]+pi*DD[l]
++        for k,v in enumerate(der(der(ps[l]))):Er[k]+=xr*v;Ei[k]+=xi*v
++        for k,v in enumerate(ps[l]):Br[k]+=br*v;Bi[k]+=bi*v
++    actual=add(mul(Er,Bi),[-v for v in mul(Ei,Br)])
++    rotated=[2*(-1)**(k//2)*v if k%2==0 else F(0) for k,v in enumerate(actual)]
++    assert trim(rotated)==trim(transformed)
++    tests=[]
++    for selector in range(3):
++        qs=[F((i+2)**selector,3**i*(i+1)) for i in range(len(ps))]
++        for n in range(19):
++            p=[F(0)]*n+[F(1)]
++            spectral=project(p,derivs)
++            back=combo([v*qs[l] for l,v in enumerate(spectral)],derivs[:len(spectral)])
++            result=newton(p,qs)
++            assert trim(back)==trim(result)
++            tests.append([selector,n])
++    # Explicit failure of treating the spectral power multiplier as dilation.
++    alpha=F(2,3);qs=[alpha**(l+1) for l in range(len(ps))]
++    example=newton([F(0),F(0),F(1)],qs)
++    assert example==[(alpha**4-alpha**2)/5,F(0),alpha**4]
++    out={'kind':'EXACT_RATIONAL_IDENTITIES','product_degree':N,
++         'odd_product_identity':True,'newton_cases':tests,
++         'power_multiplier_on_w_squared':[str(v) for v in example],
++         'scope':'Polynomial identity checks supporting all-degree proofs; not an actual QTAIL certificate.',
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/transform_checks.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(out,indent=2))
++if __name__=='__main__':main()
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf534d275f4df25ef6fe5c1cec4569cec8497644
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+@@ -0,0 +1,107 @@
++"""Actual finite M02 source; complete polynomial transform at both radii.
++
++Rounded diagnostics only. N is the first-field degree; B=N+40 retains more
++incident commutator terms. No infinite-tail or error-enclosure claim.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++from decimal import Decimal as D
++import quadratic_base as q
++
++def wall(r,e,nb):
++    j,y,h,dj,dh=q.bessel(r,nb)
++    Z=[q.phase(n)*(e[n]*h[n] if n<len(e) else q.C()) for n in range(nb+1)]
++    U=[z.r for z in Z];V=[z.i for z in Z]
++    sig=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(nb+1)]
++    zet=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(nb+1)]
++    DD=[];TT=[]
++    for n in range(nb+1):
++        dd=2*n*(n-1)*sig[n]*V[n]+(2*n+1)*y[n]*sig[n]
++        tt=-2*n*(n-1)*sig[n]*U[n]-(2*n+1)*j[n]*sig[n]
++        for m in range(n+2,len(e),2):
++            sign=(-1)**((m-n)//2);dz=zet[m]-zet[n];ss=sig[m]+sig[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd);TT.append(tt)
++    return {'A':j[0],'U':U[:len(e)],'V':V[:len(e)],'D':DD,'T':TT,'y':y,'j':j}
++def angular(v,ss,order=0):
++    ans=[D(0)]*max(1,len(v)-order)
++    for l,c in enumerate(v):
++        for k in range(order,l+1):
++            w=ss[l][k]
++            for z in range(order):w*=k-z
++            ans[k-order]+=c*w
++    return ans
++def conv(a,b):
++    z=[D(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b):z[i+j]+=v*w
++    return z
++def source(w,ss):
++    u2=angular(w['U'],ss,2);v2=angular(w['V'],ss,2)
++    dd=angular(w['D'],ss);tt=angular(w['T'],ss)
++    # Even part combines both reflected cross products exactly.
++    x=conv([(-1)**k*v for k,v in enumerate(v2)],dd)
++    y=conv([(-1)**k*v for k,v in enumerate(u2)],tt)
++    return [2*(a-b)/w['A'] if k%2==0 else D(0) for k,(a,b) in enumerate(zip(x,y))]
++def project(p,ss):
++    rem=list(p);out=[D(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        if n%2:continue
++        l=n+1;v=rem[n]/(l*ss[l][l]);out[l]=v
++        for k in range(1,l+1):rem[k-1]-=v*k*ss[l][k]
++    return out
++def evaluate(p,w):
++    z=D(0)
++    for v in reversed(p):z=z*w+v
++    return z
++def fmt(v):return format(v,'.90E')
++def main():
++    N=int(sys.argv[1]);prec=int(sys.argv[2]);q.getcontext().prec=prec
++    nb=N+40; nout=N+nb+2
++    a,b=q.root('4.5'),q.root('7.7');alpha=a/b
++    print('constructing actual forced first field',N,prec,flush=True)
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e,nb),wall(b,e,nb)
++    print('constructing full transformed polynomials',flush=True)
++    ps=q.poly_basis(nout)
++    ss=[[abs(q.fd(v)) for v in p] for p in ps]
++    ca,cb=source(wa,ss),source(wb,ss)
++    ga,gb=project(ca,ss),project(cb,ss)
++    ja,ya,_,_,_=q.bessel(a,len(ga));jb,yb,_,_,_=q.bessel(b,len(ga))
++    Q=[yb[l]/ya[l] for l in range(len(ga))]
++    mismatch=[gb[l]-Q[l]*ga[l] for l in range(len(ga))]
++    transported=angular([Q[l]*ga[l] for l in range(len(ga))],ss,1)
++    allphi=angular(mismatch,ss,1)
++    # Difference between output and high-degree output is recorded, not dropped.
++    hiphi=angular([v if l>=129 else D(0) for l,v in enumerate(mismatch)],ss,1)
++    rows=[]
++    for val in ('1','2','4','6','8','10','12','16','20'):
++        w=D(val);vv=evaluate(allphi,w);hi=evaluate(hiphi,w)
++        bval=evaluate(cb,w);aval=evaluate(transported,w)
++        naive=alpha*alpha*evaluate(ca,alpha*w)
++        rows.append({'w':val,'full_mismatch':fmt(vv),'high_odd_mismatch':fmt(hi),
++                     'outer':fmt(bval),'transported_inner':fmt(aval),
++                     'log_abs_full_over_w':fmt(abs(vv).ln()/w) if vv else None,
++                     'full_over_exp_bw':fmt(vv/((b*w).exp())),
++                     'naive_dilation_error_over_full':fmt((aval-naive)/vv) if vv else None,
++                     'identity_roundoff_abs':fmt(abs(vv-bval+aval)),
++                     'scope':'Finite diagnostic only; larger w can exceed the degree cutoff window.'})
++    out={'kind':'ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM','N':N,'B':nb,'precision':prec,
++         'elementary_stop':'1e-225','root_stop':'1e-210','roots':[str(a),str(b)],
++         'all_lower_shells_of_finite_input':True,'rows':rows,
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++         'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest(),
++         'raw':{'first_inner_trace':[[str(z.r),str(z.i)] for z in x],
++                'wall_a':{k:[str(v) for v in wa[k]] for k in ('U','V','D','T')},
++                'wall_b':{k:[str(v) for v in wb[k]] for k in ('U','V','D','T')},
++                'rotated_g_a':[str(v) for v in ga],'rotated_g_b':[str(v) for v in gb],
++                'rotated_mismatch':[str(v) for v in mismatch]},
++         'scope':'No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim.'}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_signed_transform/transform_N{N}_P{prec}.json'
++    if dest.exists():raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({k:v for k,v in out.items() if k!='raw'},indent=2),flush=True)
++if __name__=='__main__':main()
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command 'Get-Content -LiteralPath logs/relay001/continuation_016_signed_transform/transform_N180_P400.stdout.txt | Select-Object -First 180; Get-Content -LiteralPath logs/relay001/continuation_016_signed_transform/certify_02.stdout.txt | Select-Object -First 30' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 0ms:
+constructing actual forced first field 180 400
+constructing full transformed polynomials
+{
+  "kind": "ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM",
+  "N": 180,
+  "B": 220,
+  "precision": 400,
+  "elementary_stop": "1e-225",
+  "root_stop": "1e-210",
+  "roots": [
+    "4.493409457909064175307880927280322082215583872290040802895823961926950314597104098729057809455879691521769219861014280085689509738371692267865232281587533364363425577692477721831528335612619062174324320955254458428171819812876991645644859500252120547636481381494614010799770260496844708711110795690197840215164487703250164823713147872785215255451249103085978720462683355461356746619322265965655676003",
+    "7.725251836937707164195068933062986626378159304610791186649328216729645001682688816184504845740695786972777713469883904422993011687088415610438018641385353417483985825518674472833961627469493205472780231482520378512323876425630800516875331892037201792027246835834216953806266617923689180303382697523492820257430994784923378991940486753044946559829180957469287533483329973877797361084062167620446595917"
+  ],
+  "all_lower_shells_of_finite_input": true,
+  "rows": [
+    {
+      "w": "1",
+      "full_mismatch": "1.371374833931481920224179801340723350373141166447380003529585295990131530740665588761101022E+5",
+      "high_odd_mismatch": "-1.085240047912539944505885494384305357844642004802692888977964494894182961604672883181363597E-77",
+      "outer": "1.398619954739352250128739592839110500745871342400554943279465773240432025783452633266223905E+5",
+      "transported_inner": "2.724512080787032990455979149838715037273017595317493974988047725030049504278704450512288291E+3",
+      "log_abs_full_over_w": "1.182873923002938092237022566709211954862506074486661254042802059467700716478455463750684270E+1",
+      "full_over_exp_bw": "6.055108525298078061663866281490166145687233875475916267528159016401645795105441451723994294E+1",
+      "naive_dilation_error_over_full": "2.338136740264912746235687175196233311832204058495928055068763334613196503071157175131619766E+1",
+      "identity_roundoff_abs": "3.690000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-394",
+      "scope": "Finite diagnostic only; larger w can exceed the degree cutoff window."
+    },
+    {
+      "w": "2",
+      "full_mismatch": "2.986669324473593352053980773373699028037741362051847029253536452363136398021373661204765511E+11",
+      "high_odd_mismatch": "-2.317166788055394758320327306819569864729983890274224759329866624918850651597405451035325450E-46",
+      "outer": "2.149729861745326314169418183836481723888247476376428568233977360705703312781891166271696324E+11",
+      "transported_inner": "-8.369394627282670378845625895372173041494938856754184610195590916574330852394824949330691872E+10",
+      "log_abs_full_over_w": "1.321129742557177402156367785471151616765932742217534852330182160313762141056566988617922933E+1",
+      "full_over_exp_bw": "5.822622754241013798492927597995021639456812845077458201841404478351378896557471710142090430E+4",
+      "naive_dilation_error_over_full": "2.221182656054371620731086040322943993014629794116396986554218954711513226588420895642184583E+0",
+      "identity_roundoff_abs": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-388",
+      "scope": "Finite diagnostic only; larger w can exceed the degree cutoff window."
+    },
+    {
+      "w": "4",
+      "full_mismatch": "1.125595485171610576734023734197226616894712437033718785741456744622279342188736055772921072E+21",
+      "high_odd_mismatch": "-4.051548482892108983644736451159517418554394630803351797763644946849528590149165794816219719E-10",
+      "outer": "6.950250858006276448119991475298262859093052851935160201445525883531621537496389179918858715E+20",
+      "transported_inner": "-4.305703993709829319220245866674003309854071518402027655969041562691171884390971377810352009E+20",
+      "log_abs_full_over_w": "1.211814979216084723383894893420014840503872156600631315681945627188976043584595957567811861E+1",
+      "full_over_exp_bw": "4.278045172812781450629904360821920739259924635921618071309665086049354358770890047478370112E+7",
+      "naive_dilation_error_over_full": "5.710527006756726310759092655396072678512950070168961409756873365210203926547280160563886376E-1",
+      "identity_roundoff_abs": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-379",
+      "scope": "Finite diagnostic only; larger w can exceed the degree cutoff window."
+    },
+    {
+      "w": "6",
+      "full_mismatch": "2.475852620275736211062972837223153768684602344745058531472537400461241600323285329574672737E+29",
+      "high_odd_mismatch": "-5.355516284449959418195275059978183288960457476521006547776755651767592870967080409326251472E+12",
+      "outer": "1.520469765345806196054364596323573789783583711456493194032276527110011199082251713050710717E+29",
+      "transported_inner": "-9.553828549299300150086082408995799789010186332885653374402608733512304012410336165239620201E+28",
+      "log_abs_full_over_w": "1.128025875442742941947609127311749991819426638638189103346260482837064248928909347889126692E+1",
+      "full_over_exp_bw": "1.834506793493945528778570616129222409130117146015802473404323097719329375908849207361526777E+9",
+      "naive_dilation_error_over_full": "2.667191602281869391434751586546209040993562349110642529037061330037313259952859235035659875E-1",
+      "identity_roundoff_abs": "1.400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-370",
+      "scope": "Finite diagnostic only; larger w can exceed the degree cutoff window."
+    },
+    {
+      "w": "8",
+      "full_mismatch": "5.359643927543069086927931871397355625919737147528045492829692766289929732000156423753838185E+36",
+      "high_odd_mismatch": "-4.209065008781259441842319689540749339310662506638135617436665022666266899521045709024995410E+28",
+      "outer": "5.928229105318167908434278727502428831191161357123676761095994246392026502248195391851320097E+36",
+      "transported_inner": "5.685851777750988215063468561050732052714242095956312682663014801020967702480389680974819118E+35",
+      "log_abs_full_over_w": "1.057149511115414478511118033384937828559001008006696917729316270865206830090041134910896060E+1",
+      "full_over_exp_bw": "7.742157200038561045240172266285479759769253366295348794208357741722675689722855265731314119E+9",
+      "naive_dilation_error_over_full": "-1.899366119737558498551134821229616108158260616392651416721148744066050933473141343480552161E-1",
+      "identity_roundoff_abs": "3.700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-363",
+      "scope": "Finite diagnostic only; larger w can exceed the degree cutoff window."
+    },
+    {
+      "w": "10",
+      "full_mismatch": "-1.202203833904020517284859937064847315019431528718502280025405213230870737153791939954043808E+45",
+      "high_odd_mismatch": "-1.135237204216851678450697007193307736808516934602519965074952739253829913729430481974513843E+41",
+      "outer": "-3.651068283415072719414760228485138327857670445358343996148614702928795687093128698000258664E+44",
+      "transported_inner": "8.370970055625132453433839142163334822336644841826678804105437429379911684444790701540179420E+44",
+      "log_abs_full_over_w": "1.038004855854232778787724513602897486231804034973247970632881716456176701665918577320821089E+1",
+      "full_over_exp_bw": "-3.385600168839589146943965728969652884400528972279464440768086998804942335248856023437443602E+11",
+      "naive_dilation_error_over_full": "2.810274860304296435897313160616970145786900021315334026125467793951091377372535964115084054E-1",
+      "identity_roundoff_abs": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-354",
+      "scope": "Finite diagnostic only; larger w can exceed the degree cutoff window."
+    },
+    {
+      "w": "12",
+      "full_mismatch": "-1.033626247037930815853811757289124278846566838644801405232013523762974538160594462349484328E+53",
+      "high_odd_mismatch": "-2.040660600933081295391249621077973813396928754457903704822287862402709416475221682137019072E+51",
+      "outer": "-4.075255415089373231937837513660820183631367308326798542339104321237559628089420197150550541E+52",
+      "transported_inner": "6.261007055289934926600280059230422604834301078121215509981030916392185753516524426344292734E+52",
+      "log_abs_full_over_w": "1.017250693135118766547063060145007727250655098345642505017861114790358891975857738497022022E+1",
+      "full_over_exp_bw": "-5.674826652200722781140721579703422419442646161045016652820110217540596647638061919145229600E+12",
+      "naive_dilation_error_over_full": "1.819051833460013297890137269261812891148160214444757400410628240348990489205128311192935612E-1",
+      "identity_roundoff_abs": "1.100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-346",
+      "scope": "Finite diagnostic only; larger w can exceed the degree cutoff window."
+    },
+    {
+      "w": "16",
+      "full_mismatch": "-1.311010568086123772152240467598984311493771267096924168584496237154112012476270180460026235E+68",
+      "high_odd_mismatch": "-1.065515327210677573036962062088132095021360657429578954312351756041289410632244256717223790E+68",
+      "outer": "-5.632034505628849127194336407177991534945375098826373572271621676687423112192847351311047774E+67",
+      "transported_inner": "7.478071175232388594328068268811851579992337572142868113573340694853697012569854453289214577E+67",
+      "log_abs_full_over_w": "9.802911536839499538646935572439504792806322551145785268747640654166490498104798586897133655E+0",
+      "full_over_exp_bw": "-2.735635853747807402584907075801698274853213083855228759357352465294305459231617907954579961E+14",
+      "naive_dilation_error_over_full": "1.157545384311706160850287886333939193608416047343604414421063479806275587927534615056588437E-1",
+      "identity_roundoff_abs": "1.900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-331",
+      "scope": "Finite diagnostic only; larger w can exceed the degree cutoff window."
+    },
+    {
+      "w": "20",
+      "full_mismatch": "1.304242710590386059786439412432004767957738697435188685441937684393324416426832387477201629E+84",
+      "high_odd_mismatch": "1.304261924678551541446524344346997871861344582794771463494554447131529795111790220079414066E+84",
+      "outer": "1.583865624691885801383633164647882207902177554031973102899472090683321939108294788067765114E+84",
+      "transported_inner": "2.796229141014997415971937522158774399444388565967844174575344062899975226814624005905634854E+83",
+      "log_abs_full_over_w": "9.684138519271902049963386943990001867487967287577536111301959647943973553607375010319321883E+0",
+      "full_over_exp_bw": "1.034364331720033675741467073328169120584886812082830494166234331845586525552555773454920826E+17",
+      "naive_dilation_error_over_full": "-4.189786813539986767829793098007242829466676150682530068308414103654666476245315498999806816E-2",
+      "identity_roundoff_abs": "5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-315",
+      "scope": "Finite diagnostic only; larger w can exceed the degree cutoff window."
+    }
+  ],
+  "source_sha256": "823159c74e14aad9d6c04a2d4e18835b73be724c3b5f41ff2539ce1a0aebc19d",
+  "base_sha256": "3fca0829018ee351e4a3636bea9e76d3194be02d445f0a49f55a66135082342a",
+  "scope": "No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim."
+}
+{
+  "certificate_kind": "EXACT_INTEGER_INTERVAL_FINITE_BLOCK_PLUS_RATIONAL_TAIL",
+  "source_sha256": "1e610f184a32b7c0f21cd182fd8f328497c191baa6f9c24cc68e56e9b208ee35",
+  "block": "02",
+  "arithmetic_scale": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "endpoint_interpretation": "each stored endpoint integer is divided by arithmetic_scale",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "root_intervals": [
+    [
+      "449340945790906417530788092728032208221558387229004080289582396192695030000000000000000000000000000000000000000",
+      "449340945790906417530788092728032208221558387229004080289582396192695040000000000000000000000000000000000000000"
+    ],
+    [
+      "772525183693770716419506893306298662637815930461079118664932821672964500000000000000000000000000000000000000000",
+      "772525183693770716419506893306298662637815930461079118664932821672964510000000000000000000000000000000000000000"
+    ]
+  ],
+  "root_endpoint_function_intervals": [
+    [
+      [
+        "6402443449220833959996122159981419537112",
+        "6402443449220833959996122159981419538163"
+      ],
+      [
+        "-37458608756183952991486904875424038251328",
+        "-37458608756183952991486904875424038250298"
+      ]
+    ],
+    [
+      [
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/transform_diagnostics.py 300 500 *> logs/relay001/continuation_016_signed_transform/transform_N300_P500.stdout.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d90b76b952ea39b14136ce431803d56a8c152f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+@@ -0,0 +1,99 @@
++"""Exact checks of the full conjugate product and Newton radial transfer."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++
++def add(a,b):
++    z=list(a)+[F(0)]*max(0,len(b)-len(a))
++    for i,v in enumerate(b): z[i]+=v
++    return z
++def mul(a,b):
++    z=[F(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b): z[i+j]+=v*w
++    return z
++def der(a): return [i*a[i] for i in range(1,len(a))]
++def minus(a): return [(-1)**i*v for i,v in enumerate(a)]
++def combo(coef,basis):
++    z=[F(0)]*max(map(len,basis))
++    for v,p in zip(coef,basis):
++        for i,w in enumerate(p): z[i]+=v*w
++    return z
++def trim(p):
++    p=list(p)
++    while len(p)>1 and p[-1]==0:p.pop()
++    return p
++def project(p,basis):
++    rem=list(p); out=[F(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        v=rem[n]/basis[n+1][n];out[n+1]=v
++        for k,c in enumerate(basis[n+1]):rem[k]-=v*c
++    assert all(v==0 for v in rem)
++    return out
++def dd(ns,qs):
++    vals=[qs[n] for n in ns]
++    xs=[n*(n+1) for n in ns]
++    for j in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+j]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++def newton(p,qs):
++    z=[F(0)]*len(p)
++    for n,v in enumerate(p):
++        for j in range(n//2+1):
++            ns=list(range(n+1,n-2*j,-2))
++            z[n-2*j]+=v*F(factorial(n),factorial(n-2*j))*dd(ns,qs)
++    return z
++
++def main():
++    N=10; ps=q.poly_basis(2*N+4)
++    ss=[[abs(v) for v in p] for p in ps]
++    derivs=[der(p) for p in ss]
++    U=[F(2*l+1,l+1) for l in range(N+1)]
++    V=[F(l*l-3,l+2) for l in range(N+1)]
++    DD=[F(3*l-2,l+3) for l in range(N+1)]
++    TT=[F(l**3-5,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    Fu,Fv,Fd,Ft=[combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++    dU,dV=der(der(Fu)),der(der(Fv))
++    transformed=add(add(mul(minus(dV),Fd),mul(dV,minus(Fd))),
++                    [-v for v in add(mul(minus(dU),Ft),mul(dU,minus(Ft)))])
++    # Independently form E*(t)B(t), take 2 Im, then rotate t=iw and evenize.
++    phases=[(F(1),F(0)),(F(0),F(-1)),(F(-1),F(0)),(F(0),F(1))]
++    Er=[F(0)]*(N+1);Ei=Er.copy();Br=Er.copy();Bi=Er.copy()
++    for l in range(N+1):
++        pr,pi=phases[l%4]
++        xr,xi=pr*U[l]-pi*V[l],pr*V[l]+pi*U[l]
++        br,bi=pr*DD[l]-pi*TT[l],pr*TT[l]+pi*DD[l]
++        for k,v in enumerate(der(der(ps[l]))):Er[k]+=xr*v;Ei[k]+=xi*v
++        for k,v in enumerate(ps[l]):Br[k]+=br*v;Bi[k]+=bi*v
++    actual=add(mul(Er,Bi),[-v for v in mul(Ei,Br)])
++    rotated=[2*(-1)**(k//2)*v if k%2==0 else F(0) for k,v in enumerate(actual)]
++    assert trim(rotated)==trim(transformed)
++    tests=[]
++    for selector in range(3):
++        qs=[F((i+2)**selector,3**i*(i+1)) for i in range(len(ps))]
++        for n in range(19):
++            p=[F(0)]*n+[F(1)]
++            spectral=project(p,derivs)
++            back=combo([v*qs[l] for l,v in enumerate(spectral)],derivs[:len(spectral)])
++            result=newton(p,qs)
++            assert trim(back)==trim(result)
++            tests.append([selector,n])
++    # Explicit failure of treating the spectral power multiplier as dilation.
++    alpha=F(2,3);qs=[alpha**(l+1) for l in range(len(ps))]
++    example=newton([F(0),F(0),F(1)],qs)
++    assert example==[(alpha**4-alpha**2)/5,F(0),alpha**4]
++    out={'kind':'EXACT_RATIONAL_IDENTITIES','product_degree':N,
++         'odd_product_identity':True,'newton_cases':tests,
++         'power_multiplier_on_w_squared':[str(v) for v in example],
++         'scope':'Polynomial identity checks supporting all-degree proofs; not an actual QTAIL certificate.',
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/transform_checks.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(out,indent=2))
++if __name__=='__main__':main()
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf534d275f4df25ef6fe5c1cec4569cec8497644
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+@@ -0,0 +1,107 @@
++"""Actual finite M02 source; complete polynomial transform at both radii.
++
++Rounded diagnostics only. N is the first-field degree; B=N+40 retains more
++incident commutator terms. No infinite-tail or error-enclosure claim.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++from decimal import Decimal as D
++import quadratic_base as q
++
++def wall(r,e,nb):
++    j,y,h,dj,dh=q.bessel(r,nb)
++    Z=[q.phase(n)*(e[n]*h[n] if n<len(e) else q.C()) for n in range(nb+1)]
++    U=[z.r for z in Z];V=[z.i for z in Z]
++    sig=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(nb+1)]
++    zet=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(nb+1)]
++    DD=[];TT=[]
++    for n in range(nb+1):
++        dd=2*n*(n-1)*sig[n]*V[n]+(2*n+1)*y[n]*sig[n]
++        tt=-2*n*(n-1)*sig[n]*U[n]-(2*n+1)*j[n]*sig[n]
++        for m in range(n+2,len(e),2):
++            sign=(-1)**((m-n)//2);dz=zet[m]-zet[n];ss=sig[m]+sig[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd);TT.append(tt)
++    return {'A':j[0],'U':U[:len(e)],'V':V[:len(e)],'D':DD,'T':TT,'y':y,'j':j}
++def angular(v,ss,order=0):
++    ans=[D(0)]*max(1,len(v)-order)
++    for l,c in enumerate(v):
++        for k in range(order,l+1):
++            w=ss[l][k]
++            for z in range(order):w*=k-z
++            ans[k-order]+=c*w
++    return ans
++def conv(a,b):
++    z=[D(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b):z[i+j]+=v*w
++    return z
++def source(w,ss):
++    u2=angular(w['U'],ss,2);v2=angular(w['V'],ss,2)
++    dd=angular(w['D'],ss);tt=angular(w['T'],ss)
++    # Even part combines both reflected cross products exactly.
++    x=conv([(-1)**k*v for k,v in enumerate(v2)],dd)
++    y=conv([(-1)**k*v for k,v in enumerate(u2)],tt)
++    return [2*(a-b)/w['A'] if k%2==0 else D(0) for k,(a,b) in enumerate(zip(x,y))]
++def project(p,ss):
++    rem=list(p);out=[D(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        if n%2:continue
++        l=n+1;v=rem[n]/(l*ss[l][l]);out[l]=v
++        for k in range(1,l+1):rem[k-1]-=v*k*ss[l][k]
++    return out
++def evaluate(p,w):
++    z=D(0)
++    for v in reversed(p):z=z*w+v
++    return z
++def fmt(v):return format(v,'.90E')
++def main():
++    N=int(sys.argv[1]);prec=int(sys.argv[2]);q.getcontext().prec=prec
++    nb=N+40; nout=N+nb+2
++    a,b=q.root('4.5'),q.root('7.7');alpha=a/b
++    print('constructing actual forced first field',N,prec,flush=True)
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e,nb),wall(b,e,nb)
++    print('constructing full transformed polynomials',flush=True)
++    ps=q.poly_basis(nout)
++    ss=[[abs(q.fd(v)) for v in p] for p in ps]
++    ca,cb=source(wa,ss),source(wb,ss)
++    ga,gb=project(ca,ss),project(cb,ss)
++    ja,ya,_,_,_=q.bessel(a,len(ga));jb,yb,_,_,_=q.bessel(b,len(ga))
++    Q=[yb[l]/ya[l] for l in range(len(ga))]
++    mismatch=[gb[l]-Q[l]*ga[l] for l in range(len(ga))]
++    transported=angular([Q[l]*ga[l] for l in range(len(ga))],ss,1)
++    allphi=angular(mismatch,ss,1)
++    # Difference between output and high-degree output is recorded, not dropped.
++    hiphi=angular([v if l>=129 else D(0) for l,v in enumerate(mismatch)],ss,1)
++    rows=[]
++    for val in ('1','2','4','6','8','10','12','16','20'):
++        w=D(val);vv=evaluate(allphi,w);hi=evaluate(hiphi,w)
++        bval=evaluate(cb,w);aval=evaluate(transported,w)
++        naive=alpha*alpha*evaluate(ca,alpha*w)
++        rows.append({'w':val,'full_mismatch':fmt(vv),'high_odd_mismatch':fmt(hi),
++                     'outer':fmt(bval),'transported_inner':fmt(aval),
++                     'log_abs_full_over_w':fmt(abs(vv).ln()/w) if vv else None,
++                     'full_over_exp_bw':fmt(vv/((b*w).exp())),
++                     'naive_dilation_error_over_full':fmt((aval-naive)/vv) if vv else None,
++                     'identity_roundoff_abs':fmt(abs(vv-bval+aval)),
++                     'scope':'Finite diagnostic only; larger w can exceed the degree cutoff window.'})
++    out={'kind':'ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM','N':N,'B':nb,'precision':prec,
++         'elementary_stop':'1e-225','root_stop':'1e-210','roots':[str(a),str(b)],
++         'all_lower_shells_of_finite_input':True,'rows':rows,
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++         'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest(),
++         'raw':{'first_inner_trace':[[str(z.r),str(z.i)] for z in x],
++                'wall_a':{k:[str(v) for v in wa[k]] for k in ('U','V','D','T')},
++                'wall_b':{k:[str(v) for v in wb[k]] for k in ('U','V','D','T')},
++                'rotated_g_a':[str(v) for v in ga],'rotated_g_b':[str(v) for v in gb],
++                'rotated_mismatch':[str(v) for v in mismatch]},
++         'scope':'No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim.'}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_signed_transform/transform_N{N}_P{prec}.json'
++    if dest.exists():raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({k:v for k,v in out.items() if k!='raw'},indent=2),flush=True)
++if __name__=='__main__':main()
+
+ succeeded in 19999ms:
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command 'Get-Content -LiteralPath logs/relay001/continuation_016_signed_transform/transform_N300_P500.stdout.txt | Select-Object -Last 20' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 175ms:
+      "identity_roundoff_abs": "3.300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-431",
+      "scope": "Finite diagnostic only; larger w can exceed the degree cutoff window."
+    },
+    {
+      "w": "20",
+      "full_mismatch": "-6.003061155137037584534703828131305200377080618579655850888824812298345542359909199169876317E+82",
+      "high_odd_mismatch": "-6.001139746320489418526210636631994810016492082621378045627148538477807673864125938948605490E+82",
+      "outer": "-2.643796894767867012044498473740001436772492508170909435238913823371429355034227129747413740E+82",
+      "transported_inner": "3.359264260369170572490205354391303763604588110408746415649910988926916187325682069422462576E+82",
+      "log_abs_full_over_w": "9.530212357857934283472253915502531357882402907265327723824715355371198826351728476828949800E+0",
+      "full_over_exp_bw": "-4.760887133650955110770057827891795178012506878011287456662274180617542958350992297940268115E+15",
+      "naive_dilation_error_over_full": "8.607130403833832376524518858362359251383871649622580168261484953190096758766924326178079427E-2",
+      "identity_roundoff_abs": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000E-417",
+      "scope": "Finite diagnostic only; larger w can exceed the degree cutoff window."
+    }
+  ],
+  "source_sha256": "823159c74e14aad9d6c04a2d4e18835b73be724c3b5f41ff2539ce1a0aebc19d",
+  "base_sha256": "3fca0829018ee351e4a3636bea9e76d3194be02d445f0a49f55a66135082342a",
+  "scope": "No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim."
+}
+
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d90b76b952ea39b14136ce431803d56a8c152f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+@@ -0,0 +1,99 @@
++"""Exact checks of the full conjugate product and Newton radial transfer."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++
++def add(a,b):
++    z=list(a)+[F(0)]*max(0,len(b)-len(a))
++    for i,v in enumerate(b): z[i]+=v
++    return z
++def mul(a,b):
++    z=[F(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b): z[i+j]+=v*w
++    return z
++def der(a): return [i*a[i] for i in range(1,len(a))]
++def minus(a): return [(-1)**i*v for i,v in enumerate(a)]
++def combo(coef,basis):
++    z=[F(0)]*max(map(len,basis))
++    for v,p in zip(coef,basis):
++        for i,w in enumerate(p): z[i]+=v*w
++    return z
++def trim(p):
++    p=list(p)
++    while len(p)>1 and p[-1]==0:p.pop()
++    return p
++def project(p,basis):
++    rem=list(p); out=[F(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        v=rem[n]/basis[n+1][n];out[n+1]=v
++        for k,c in enumerate(basis[n+1]):rem[k]-=v*c
++    assert all(v==0 for v in rem)
++    return out
++def dd(ns,qs):
++    vals=[qs[n] for n in ns]
++    xs=[n*(n+1) for n in ns]
++    for j in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+j]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++def newton(p,qs):
++    z=[F(0)]*len(p)
++    for n,v in enumerate(p):
++        for j in range(n//2+1):
++            ns=list(range(n+1,n-2*j,-2))
++            z[n-2*j]+=v*F(factorial(n),factorial(n-2*j))*dd(ns,qs)
++    return z
++
++def main():
++    N=10; ps=q.poly_basis(2*N+4)
++    ss=[[abs(v) for v in p] for p in ps]
++    derivs=[der(p) for p in ss]
++    U=[F(2*l+1,l+1) for l in range(N+1)]
++    V=[F(l*l-3,l+2) for l in range(N+1)]
++    DD=[F(3*l-2,l+3) for l in range(N+1)]
++    TT=[F(l**3-5,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    Fu,Fv,Fd,Ft=[combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++    dU,dV=der(der(Fu)),der(der(Fv))
++    transformed=add(add(mul(minus(dV),Fd),mul(dV,minus(Fd))),
++                    [-v for v in add(mul(minus(dU),Ft),mul(dU,minus(Ft)))])
++    # Independently form E*(t)B(t), take 2 Im, then rotate t=iw and evenize.
++    phases=[(F(1),F(0)),(F(0),F(-1)),(F(-1),F(0)),(F(0),F(1))]
++    Er=[F(0)]*(N+1);Ei=Er.copy();Br=Er.copy();Bi=Er.copy()
++    for l in range(N+1):
++        pr,pi=phases[l%4]
++        xr,xi=pr*U[l]-pi*V[l],pr*V[l]+pi*U[l]
++        br,bi=pr*DD[l]-pi*TT[l],pr*TT[l]+pi*DD[l]
++        for k,v in enumerate(der(der(ps[l]))):Er[k]+=xr*v;Ei[k]+=xi*v
++        for k,v in enumerate(ps[l]):Br[k]+=br*v;Bi[k]+=bi*v
++    actual=add(mul(Er,Bi),[-v for v in mul(Ei,Br)])
++    rotated=[2*(-1)**(k//2)*v if k%2==0 else F(0) for k,v in enumerate(actual)]
++    assert trim(rotated)==trim(transformed)
++    tests=[]
++    for selector in range(3):
++        qs=[F((i+2)**selector,3**i*(i+1)) for i in range(len(ps))]
++        for n in range(19):
++            p=[F(0)]*n+[F(1)]
++            spectral=project(p,derivs)
++            back=combo([v*qs[l] for l,v in enumerate(spectral)],derivs[:len(spectral)])
++            result=newton(p,qs)
++            assert trim(back)==trim(result)
++            tests.append([selector,n])
++    # Explicit failure of treating the spectral power multiplier as dilation.
++    alpha=F(2,3);qs=[alpha**(l+1) for l in range(len(ps))]
++    example=newton([F(0),F(0),F(1)],qs)
++    assert example==[(alpha**4-alpha**2)/5,F(0),alpha**4]
++    out={'kind':'EXACT_RATIONAL_IDENTITIES','product_degree':N,
++         'odd_product_identity':True,'newton_cases':tests,
++         'power_multiplier_on_w_squared':[str(v) for v in example],
++         'scope':'Polynomial identity checks supporting all-degree proofs; not an actual QTAIL certificate.',
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/transform_checks.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(out,indent=2))
++if __name__=='__main__':main()
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf534d275f4df25ef6fe5c1cec4569cec8497644
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+@@ -0,0 +1,107 @@
++"""Actual finite M02 source; complete polynomial transform at both radii.
++
++Rounded diagnostics only. N is the first-field degree; B=N+40 retains more
++incident commutator terms. No infinite-tail or error-enclosure claim.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++from decimal import Decimal as D
++import quadratic_base as q
++
++def wall(r,e,nb):
++    j,y,h,dj,dh=q.bessel(r,nb)
++    Z=[q.phase(n)*(e[n]*h[n] if n<len(e) else q.C()) for n in range(nb+1)]
++    U=[z.r for z in Z];V=[z.i for z in Z]
++    sig=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(nb+1)]
++    zet=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(nb+1)]
++    DD=[];TT=[]
++    for n in range(nb+1):
++        dd=2*n*(n-1)*sig[n]*V[n]+(2*n+1)*y[n]*sig[n]
++        tt=-2*n*(n-1)*sig[n]*U[n]-(2*n+1)*j[n]*sig[n]
++        for m in range(n+2,len(e),2):
++            sign=(-1)**((m-n)//2);dz=zet[m]-zet[n];ss=sig[m]+sig[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd);TT.append(tt)
++    return {'A':j[0],'U':U[:len(e)],'V':V[:len(e)],'D':DD,'T':TT,'y':y,'j':j}
++def angular(v,ss,order=0):
++    ans=[D(0)]*max(1,len(v)-order)
++    for l,c in enumerate(v):
++        for k in range(order,l+1):
++            w=ss[l][k]
++            for z in range(order):w*=k-z
++            ans[k-order]+=c*w
++    return ans
++def conv(a,b):
++    z=[D(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b):z[i+j]+=v*w
++    return z
++def source(w,ss):
++    u2=angular(w['U'],ss,2);v2=angular(w['V'],ss,2)
++    dd=angular(w['D'],ss);tt=angular(w['T'],ss)
++    # Even part combines both reflected cross products exactly.
++    x=conv([(-1)**k*v for k,v in enumerate(v2)],dd)
++    y=conv([(-1)**k*v for k,v in enumerate(u2)],tt)
++    return [2*(a-b)/w['A'] if k%2==0 else D(0) for k,(a,b) in enumerate(zip(x,y))]
++def project(p,ss):
++    rem=list(p);out=[D(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        if n%2:continue
++        l=n+1;v=rem[n]/(l*ss[l][l]);out[l]=v
++        for k in range(1,l+1):rem[k-1]-=v*k*ss[l][k]
++    return out
++def evaluate(p,w):
++    z=D(0)
++    for v in reversed(p):z=z*w+v
++    return z
++def fmt(v):return format(v,'.90E')
++def main():
++    N=int(sys.argv[1]);prec=int(sys.argv[2]);q.getcontext().prec=prec
++    nb=N+40; nout=N+nb+2
++    a,b=q.root('4.5'),q.root('7.7');alpha=a/b
++    print('constructing actual forced first field',N,prec,flush=True)
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e,nb),wall(b,e,nb)
++    print('constructing full transformed polynomials',flush=True)
++    ps=q.poly_basis(nout)
++    ss=[[abs(q.fd(v)) for v in p] for p in ps]
++    ca,cb=source(wa,ss),source(wb,ss)
++    ga,gb=project(ca,ss),project(cb,ss)
++    ja,ya,_,_,_=q.bessel(a,len(ga));jb,yb,_,_,_=q.bessel(b,len(ga))
++    Q=[yb[l]/ya[l] for l in range(len(ga))]
++    mismatch=[gb[l]-Q[l]*ga[l] for l in range(len(ga))]
++    transported=angular([Q[l]*ga[l] for l in range(len(ga))],ss,1)
++    allphi=angular(mismatch,ss,1)
++    # Difference between output and high-degree output is recorded, not dropped.
++    hiphi=angular([v if l>=129 else D(0) for l,v in enumerate(mismatch)],ss,1)
++    rows=[]
++    for val in ('1','2','4','6','8','10','12','16','20'):
++        w=D(val);vv=evaluate(allphi,w);hi=evaluate(hiphi,w)
++        bval=evaluate(cb,w);aval=evaluate(transported,w)
++        naive=alpha*alpha*evaluate(ca,alpha*w)
++        rows.append({'w':val,'full_mismatch':fmt(vv),'high_odd_mismatch':fmt(hi),
++                     'outer':fmt(bval),'transported_inner':fmt(aval),
++                     'log_abs_full_over_w':fmt(abs(vv).ln()/w) if vv else None,
++                     'full_over_exp_bw':fmt(vv/((b*w).exp())),
++                     'naive_dilation_error_over_full':fmt((aval-naive)/vv) if vv else None,
++                     'identity_roundoff_abs':fmt(abs(vv-bval+aval)),
++                     'scope':'Finite diagnostic only; larger w can exceed the degree cutoff window.'})
++    out={'kind':'ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM','N':N,'B':nb,'precision':prec,
++         'elementary_stop':'1e-225','root_stop':'1e-210','roots':[str(a),str(b)],
++         'all_lower_shells_of_finite_input':True,'rows':rows,
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++         'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest(),
++         'raw':{'first_inner_trace':[[str(z.r),str(z.i)] for z in x],
++                'wall_a':{k:[str(v) for v in wa[k]] for k in ('U','V','D','T')},
++                'wall_b':{k:[str(v) for v in wb[k]] for k in ('U','V','D','T')},
++                'rotated_g_a':[str(v) for v in ga],'rotated_g_b':[str(v) for v in gb],
++                'rotated_mismatch':[str(v) for v in mismatch]},
++         'scope':'No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim.'}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_signed_transform/transform_N{N}_P{prec}.json'
++    if dest.exists():raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({k:v for k,v in out.items() if k!='raw'},indent=2),flush=True)
++if __name__=='__main__':main()
+
+codex
+I’ve obtained a bound for the full transform: the radial multiplier’s extra Taylor degrees converge absolutely, and its contribution beyond the central index range has entire order at most \(1/3\). That part cannot cancel a positive exponential-type contribution. The remaining obstacle is now an explicit central alternating sum with all lower-shell and two-radius effects retained. The finite diagnostics also show a cutoff-sensitive sign change at a large argument, so I’m checking that before drawing any numerical interpretation.
+apply patch
+patch: completed
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_signed_transform\analyze_diagnostics.py
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_signed_transform\radial_head_check.py
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81125a2b34db421166c59fa147490503e892868e
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+@@ -0,0 +1,36 @@
++"""Compare cutoffs and inspect actual finite full-transform Borel coefficients."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from decimal import Decimal as D, getcontext
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++HERE=Path(__file__).resolve().parent
++LOG=HERE.parents[2]/'logs/relay001/continuation_016_signed_transform'
++inputs=[LOG/name for name in sys.argv[1:]]
++reports=[json.loads(p.read_text(encoding='utf-8')) for p in inputs]
++getcontext().prec=max(r['precision'] for r in reports)
++rows=[];borels=[]
++for i,r in enumerate(reports):
++    if i:
++        for old,new in zip(reports[i-1]['rows'],r['rows']):
++            x,y=D(old['full_mismatch']),D(new['full_mismatch'])
++            rows.append({'N_old':reports[i-1]['N'],'N_new':r['N'],'w':new['w'],
++                         'relative_cutoff_change':str(abs(x-y)/max(abs(y),D('1e-9999')))})
++    g=[D(x) for x in r['raw']['rotated_mismatch']]
++    ps=q.poly_basis(len(g))
++    for n in (20,40,60,80,100,128,160,200,240,280,320,400):
++        if n+30>=r['N']:continue
++        coeff=sum((g[l]*q.fd(abs(ps[l][n+1]))*D(n+1) for l in range(n+1,len(g),2)),D(0))
++        val=coeff*D(factorial(n))
++        borels.append({'N':r['N'],'Taylor_degree':n,'normalized_Borel_coefficient':format(val,'.90E'),
++                       'abs_nth_root':str((abs(val).ln()/n).exp()) if val else None})
++out={'kind':'ROUNDED_CUTOFF_AND_BOREL_DIAGNOSTICS','input_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
++     'cutoff_comparisons':rows,'borel_rows':borels,
++     'scope':'All are finite rounded actual-source diagnostics, not infinite asymptotics or enclosures.',
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++dest=LOG/('analysis_'+'_'.join(str(r['N']) for r in reports)+'.json')
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(out,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f147416db4312ccbea5a92df9e8d10a4cb6f8a1c
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+@@ -0,0 +1,23 @@
++"""Certify all low-degree y denominators for the exact radial multiplier."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++import certify_blocks as c
++a,sa=c.root_interval('4.4934094579090641753078809272803220822155838722900408028958239619269503')
++b,sb=c.root_interval('7.7252518369377071641950689330629866263781593046107911866493282167296450')
++_,ya,_=c.bessel(a,128);_,yb,_=c.bessel(b,128)
++rows=[]
++for l in range(1,129):
++    assert ya[l].lo>0 or ya[l].hi<0
++    quotient=yb[l]/ya[l]
++    rows.append({'degree':l,'y_a':ya[l].out(),'y_b':yb[l].out(),'Q':quotient.out()})
++out={'kind':'EXACT_INTEGER_INTERVAL_RADIAL_HEAD','scale':str(c.Q),'degrees':[1,128],
++     'rows':rows,'root_signs':[sa,sb],
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++     'certificate_module_sha256':hashlib.sha256(Path(c.__file__).read_bytes()).hexdigest(),
++     'scope':'No low-degree y_a zero; tail nonvanishing has a separate analytic proof.'}
++dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/radial_head_check.json'
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps({k:v for k,v in out.items() if k!='rows'},indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d90b76b952ea39b14136ce431803d56a8c152f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+@@ -0,0 +1,99 @@
++"""Exact checks of the full conjugate product and Newton radial transfer."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++
++def add(a,b):
++    z=list(a)+[F(0)]*max(0,len(b)-len(a))
++    for i,v in enumerate(b): z[i]+=v
++    return z
++def mul(a,b):
++    z=[F(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b): z[i+j]+=v*w
++    return z
++def der(a): return [i*a[i] for i in range(1,len(a))]
++def minus(a): return [(-1)**i*v for i,v in enumerate(a)]
++def combo(coef,basis):
++    z=[F(0)]*max(map(len,basis))
++    for v,p in zip(coef,basis):
++        for i,w in enumerate(p): z[i]+=v*w
++    return z
++def trim(p):
++    p=list(p)
++    while len(p)>1 and p[-1]==0:p.pop()
++    return p
++def project(p,basis):
++    rem=list(p); out=[F(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        v=rem[n]/basis[n+1][n];out[n+1]=v
++        for k,c in enumerate(basis[n+1]):rem[k]-=v*c
++    assert all(v==0 for v in rem)
++    return out
++def dd(ns,qs):
++    vals=[qs[n] for n in ns]
++    xs=[n*(n+1) for n in ns]
++    for j in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+j]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++def newton(p,qs):
++    z=[F(0)]*len(p)
++    for n,v in enumerate(p):
++        for j in range(n//2+1):
++            ns=list(range(n+1,n-2*j,-2))
++            z[n-2*j]+=v*F(factorial(n),factorial(n-2*j))*dd(ns,qs)
++    return z
++
++def main():
++    N=10; ps=q.poly_basis(2*N+4)
++    ss=[[abs(v) for v in p] for p in ps]
++    derivs=[der(p) for p in ss]
++    U=[F(2*l+1,l+1) for l in range(N+1)]
++    V=[F(l*l-3,l+2) for l in range(N+1)]
++    DD=[F(3*l-2,l+3) for l in range(N+1)]
++    TT=[F(l**3-5,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    Fu,Fv,Fd,Ft=[combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++    dU,dV=der(der(Fu)),der(der(Fv))
++    transformed=add(add(mul(minus(dV),Fd),mul(dV,minus(Fd))),
++                    [-v for v in add(mul(minus(dU),Ft),mul(dU,minus(Ft)))])
++    # Independently form E*(t)B(t), take 2 Im, then rotate t=iw and evenize.
++    phases=[(F(1),F(0)),(F(0),F(-1)),(F(-1),F(0)),(F(0),F(1))]
++    Er=[F(0)]*(N+1);Ei=Er.copy();Br=Er.copy();Bi=Er.copy()
++    for l in range(N+1):
++        pr,pi=phases[l%4]
++        xr,xi=pr*U[l]-pi*V[l],pr*V[l]+pi*U[l]
++        br,bi=pr*DD[l]-pi*TT[l],pr*TT[l]+pi*DD[l]
++        for k,v in enumerate(der(der(ps[l]))):Er[k]+=xr*v;Ei[k]+=xi*v
++        for k,v in enumerate(ps[l]):Br[k]+=br*v;Bi[k]+=bi*v
++    actual=add(mul(Er,Bi),[-v for v in mul(Ei,Br)])
++    rotated=[2*(-1)**(k//2)*v if k%2==0 else F(0) for k,v in enumerate(actual)]
++    assert trim(rotated)==trim(transformed)
++    tests=[]
++    for selector in range(3):
++        qs=[F((i+2)**selector,3**i*(i+1)) for i in range(len(ps))]
++        for n in range(19):
++            p=[F(0)]*n+[F(1)]
++            spectral=project(p,derivs)
++            back=combo([v*qs[l] for l,v in enumerate(spectral)],derivs[:len(spectral)])
++            result=newton(p,qs)
++            assert trim(back)==trim(result)
++            tests.append([selector,n])
++    # Explicit failure of treating the spectral power multiplier as dilation.
++    alpha=F(2,3);qs=[alpha**(l+1) for l in range(len(ps))]
++    example=newton([F(0),F(0),F(1)],qs)
++    assert example==[(alpha**4-alpha**2)/5,F(0),alpha**4]
++    out={'kind':'EXACT_RATIONAL_IDENTITIES','product_degree':N,
++         'odd_product_identity':True,'newton_cases':tests,
++         'power_multiplier_on_w_squared':[str(v) for v in example],
++         'scope':'Polynomial identity checks supporting all-degree proofs; not an actual QTAIL certificate.',
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/transform_checks.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(out,indent=2))
++if __name__=='__main__':main()
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf534d275f4df25ef6fe5c1cec4569cec8497644
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+@@ -0,0 +1,107 @@
++"""Actual finite M02 source; complete polynomial transform at both radii.
++
++Rounded diagnostics only. N is the first-field degree; B=N+40 retains more
++incident commutator terms. No infinite-tail or error-enclosure claim.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++from decimal import Decimal as D
++import quadratic_base as q
++
++def wall(r,e,nb):
++    j,y,h,dj,dh=q.bessel(r,nb)
++    Z=[q.phase(n)*(e[n]*h[n] if n<len(e) else q.C()) for n in range(nb+1)]
++    U=[z.r for z in Z];V=[z.i for z in Z]
++    sig=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(nb+1)]
++    zet=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(nb+1)]
++    DD=[];TT=[]
++    for n in range(nb+1):
++        dd=2*n*(n-1)*sig[n]*V[n]+(2*n+1)*y[n]*sig[n]
++        tt=-2*n*(n-1)*sig[n]*U[n]-(2*n+1)*j[n]*sig[n]
++        for m in range(n+2,len(e),2):
++            sign=(-1)**((m-n)//2);dz=zet[m]-zet[n];ss=sig[m]+sig[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd);TT.append(tt)
++    return {'A':j[0],'U':U[:len(e)],'V':V[:len(e)],'D':DD,'T':TT,'y':y,'j':j}
++def angular(v,ss,order=0):
++    ans=[D(0)]*max(1,len(v)-order)
++    for l,c in enumerate(v):
++        for k in range(order,l+1):
++            w=ss[l][k]
++            for z in range(order):w*=k-z
++            ans[k-order]+=c*w
++    return ans
++def conv(a,b):
++    z=[D(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b):z[i+j]+=v*w
++    return z
++def source(w,ss):
++    u2=angular(w['U'],ss,2);v2=angular(w['V'],ss,2)
++    dd=angular(w['D'],ss);tt=angular(w['T'],ss)
++    # Even part combines both reflected cross products exactly.
++    x=conv([(-1)**k*v for k,v in enumerate(v2)],dd)
++    y=conv([(-1)**k*v for k,v in enumerate(u2)],tt)
++    return [2*(a-b)/w['A'] if k%2==0 else D(0) for k,(a,b) in enumerate(zip(x,y))]
++def project(p,ss):
++    rem=list(p);out=[D(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        if n%2:continue
++        l=n+1;v=rem[n]/(l*ss[l][l]);out[l]=v
++        for k in range(1,l+1):rem[k-1]-=v*k*ss[l][k]
++    return out
++def evaluate(p,w):
++    z=D(0)
++    for v in reversed(p):z=z*w+v
++    return z
++def fmt(v):return format(v,'.90E')
++def main():
++    N=int(sys.argv[1]);prec=int(sys.argv[2]);q.getcontext().prec=prec
++    nb=N+40; nout=N+nb+2
++    a,b=q.root('4.5'),q.root('7.7');alpha=a/b
++    print('constructing actual forced first field',N,prec,flush=True)
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e,nb),wall(b,e,nb)
++    print('constructing full transformed polynomials',flush=True)
++    ps=q.poly_basis(nout)
++    ss=[[abs(q.fd(v)) for v in p] for p in ps]
++    ca,cb=source(wa,ss),source(wb,ss)
++    ga,gb=project(ca,ss),project(cb,ss)
++    ja,ya,_,_,_=q.bessel(a,len(ga));jb,yb,_,_,_=q.bessel(b,len(ga))
++    Q=[yb[l]/ya[l] for l in range(len(ga))]
++    mismatch=[gb[l]-Q[l]*ga[l] for l in range(len(ga))]
++    transported=angular([Q[l]*ga[l] for l in range(len(ga))],ss,1)
++    allphi=angular(mismatch,ss,1)
++    # Difference between output and high-degree output is recorded, not dropped.
++    hiphi=angular([v if l>=129 else D(0) for l,v in enumerate(mismatch)],ss,1)
++    rows=[]
++    for val in ('1','2','4','6','8','10','12','16','20'):
++        w=D(val);vv=evaluate(allphi,w);hi=evaluate(hiphi,w)
++        bval=evaluate(cb,w);aval=evaluate(transported,w)
++        naive=alpha*alpha*evaluate(ca,alpha*w)
++        rows.append({'w':val,'full_mismatch':fmt(vv),'high_odd_mismatch':fmt(hi),
++                     'outer':fmt(bval),'transported_inner':fmt(aval),
++                     'log_abs_full_over_w':fmt(abs(vv).ln()/w) if vv else None,
++                     'full_over_exp_bw':fmt(vv/((b*w).exp())),
++                     'naive_dilation_error_over_full':fmt((aval-naive)/vv) if vv else None,
++                     'identity_roundoff_abs':fmt(abs(vv-bval+aval)),
++                     'scope':'Finite diagnostic only; larger w can exceed the degree cutoff window.'})
++    out={'kind':'ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM','N':N,'B':nb,'precision':prec,
++         'elementary_stop':'1e-225','root_stop':'1e-210','roots':[str(a),str(b)],
++         'all_lower_shells_of_finite_input':True,'rows':rows,
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++         'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest(),
++         'raw':{'first_inner_trace':[[str(z.r),str(z.i)] for z in x],
++                'wall_a':{k:[str(v) for v in wa[k]] for k in ('U','V','D','T')},
++                'wall_b':{k:[str(v) for v in wb[k]] for k in ('U','V','D','T')},
++                'rotated_g_a':[str(v) for v in ga],'rotated_g_b':[str(v) for v in gb],
++                'rotated_mismatch':[str(v) for v in mismatch]},
++         'scope':'No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim.'}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_signed_transform/transform_N{N}_P{prec}.json'
++    if dest.exists():raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({k:v for k,v in out.items() if k!='raw'},indent=2),flush=True)
++if __name__=='__main__':main()
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/radial_head_check.py *> logs/relay001/continuation_016_signed_transform/radial_head_check.stdout.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/transform_diagnostics.py 500 600 *> logs/relay001/continuation_016_signed_transform/transform_N500_P600.stdout.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 497ms:
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81125a2b34db421166c59fa147490503e892868e
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+@@ -0,0 +1,36 @@
++"""Compare cutoffs and inspect actual finite full-transform Borel coefficients."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from decimal import Decimal as D, getcontext
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++HERE=Path(__file__).resolve().parent
++LOG=HERE.parents[2]/'logs/relay001/continuation_016_signed_transform'
++inputs=[LOG/name for name in sys.argv[1:]]
++reports=[json.loads(p.read_text(encoding='utf-8')) for p in inputs]
++getcontext().prec=max(r['precision'] for r in reports)
++rows=[];borels=[]
++for i,r in enumerate(reports):
++    if i:
++        for old,new in zip(reports[i-1]['rows'],r['rows']):
++            x,y=D(old['full_mismatch']),D(new['full_mismatch'])
++            rows.append({'N_old':reports[i-1]['N'],'N_new':r['N'],'w':new['w'],
++                         'relative_cutoff_change':str(abs(x-y)/max(abs(y),D('1e-9999')))})
++    g=[D(x) for x in r['raw']['rotated_mismatch']]
++    ps=q.poly_basis(len(g))
++    for n in (20,40,60,80,100,128,160,200,240,280,320,400):
++        if n+30>=r['N']:continue
++        coeff=sum((g[l]*q.fd(abs(ps[l][n+1]))*D(n+1) for l in range(n+1,len(g),2)),D(0))
++        val=coeff*D(factorial(n))
++        borels.append({'N':r['N'],'Taylor_degree':n,'normalized_Borel_coefficient':format(val,'.90E'),
++                       'abs_nth_root':str((abs(val).ln()/n).exp()) if val else None})
++out={'kind':'ROUNDED_CUTOFF_AND_BOREL_DIAGNOSTICS','input_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
++     'cutoff_comparisons':rows,'borel_rows':borels,
++     'scope':'All are finite rounded actual-source diagnostics, not infinite asymptotics or enclosures.',
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++dest=LOG/('analysis_'+'_'.join(str(r['N']) for r in reports)+'.json')
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(out,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f147416db4312ccbea5a92df9e8d10a4cb6f8a1c
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+@@ -0,0 +1,23 @@
++"""Certify all low-degree y denominators for the exact radial multiplier."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++import certify_blocks as c
++a,sa=c.root_interval('4.4934094579090641753078809272803220822155838722900408028958239619269503')
++b,sb=c.root_interval('7.7252518369377071641950689330629866263781593046107911866493282167296450')
++_,ya,_=c.bessel(a,128);_,yb,_=c.bessel(b,128)
++rows=[]
++for l in range(1,129):
++    assert ya[l].lo>0 or ya[l].hi<0
++    quotient=yb[l]/ya[l]
++    rows.append({'degree':l,'y_a':ya[l].out(),'y_b':yb[l].out(),'Q':quotient.out()})
++out={'kind':'EXACT_INTEGER_INTERVAL_RADIAL_HEAD','scale':str(c.Q),'degrees':[1,128],
++     'rows':rows,'root_signs':[sa,sb],
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++     'certificate_module_sha256':hashlib.sha256(Path(c.__file__).read_bytes()).hexdigest(),
++     'scope':'No low-degree y_a zero; tail nonvanishing has a separate analytic proof.'}
++dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/radial_head_check.json'
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps({k:v for k,v in out.items() if k!='rows'},indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d90b76b952ea39b14136ce431803d56a8c152f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+@@ -0,0 +1,99 @@
++"""Exact checks of the full conjugate product and Newton radial transfer."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++
++def add(a,b):
++    z=list(a)+[F(0)]*max(0,len(b)-len(a))
++    for i,v in enumerate(b): z[i]+=v
++    return z
++def mul(a,b):
++    z=[F(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b): z[i+j]+=v*w
++    return z
++def der(a): return [i*a[i] for i in range(1,len(a))]
++def minus(a): return [(-1)**i*v for i,v in enumerate(a)]
++def combo(coef,basis):
++    z=[F(0)]*max(map(len,basis))
++    for v,p in zip(coef,basis):
++        for i,w in enumerate(p): z[i]+=v*w
++    return z
++def trim(p):
++    p=list(p)
++    while len(p)>1 and p[-1]==0:p.pop()
++    return p
++def project(p,basis):
++    rem=list(p); out=[F(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        v=rem[n]/basis[n+1][n];out[n+1]=v
++        for k,c in enumerate(basis[n+1]):rem[k]-=v*c
++    assert all(v==0 for v in rem)
++    return out
++def dd(ns,qs):
++    vals=[qs[n] for n in ns]
++    xs=[n*(n+1) for n in ns]
++    for j in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+j]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++def newton(p,qs):
++    z=[F(0)]*len(p)
++    for n,v in enumerate(p):
++        for j in range(n//2+1):
++            ns=list(range(n+1,n-2*j,-2))
++            z[n-2*j]+=v*F(factorial(n),factorial(n-2*j))*dd(ns,qs)
++    return z
++
++def main():
++    N=10; ps=q.poly_basis(2*N+4)
++    ss=[[abs(v) for v in p] for p in ps]
++    derivs=[der(p) for p in ss]
++    U=[F(2*l+1,l+1) for l in range(N+1)]
++    V=[F(l*l-3,l+2) for l in range(N+1)]
++    DD=[F(3*l-2,l+3) for l in range(N+1)]
++    TT=[F(l**3-5,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    Fu,Fv,Fd,Ft=[combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++    dU,dV=der(der(Fu)),der(der(Fv))
++    transformed=add(add(mul(minus(dV),Fd),mul(dV,minus(Fd))),
++                    [-v for v in add(mul(minus(dU),Ft),mul(dU,minus(Ft)))])
++    # Independently form E*(t)B(t), take 2 Im, then rotate t=iw and evenize.
++    phases=[(F(1),F(0)),(F(0),F(-1)),(F(-1),F(0)),(F(0),F(1))]
++    Er=[F(0)]*(N+1);Ei=Er.copy();Br=Er.copy();Bi=Er.copy()
++    for l in range(N+1):
++        pr,pi=phases[l%4]
++        xr,xi=pr*U[l]-pi*V[l],pr*V[l]+pi*U[l]
++        br,bi=pr*DD[l]-pi*TT[l],pr*TT[l]+pi*DD[l]
++        for k,v in enumerate(der(der(ps[l]))):Er[k]+=xr*v;Ei[k]+=xi*v
++        for k,v in enumerate(ps[l]):Br[k]+=br*v;Bi[k]+=bi*v
++    actual=add(mul(Er,Bi),[-v for v in mul(Ei,Br)])
++    rotated=[2*(-1)**(k//2)*v if k%2==0 else F(0) for k,v in enumerate(actual)]
++    assert trim(rotated)==trim(transformed)
++    tests=[]
++    for selector in range(3):
++        qs=[F((i+2)**selector,3**i*(i+1)) for i in range(len(ps))]
++        for n in range(19):
++            p=[F(0)]*n+[F(1)]
++            spectral=project(p,derivs)
++            back=combo([v*qs[l] for l,v in enumerate(spectral)],derivs[:len(spectral)])
++            result=newton(p,qs)
++            assert trim(back)==trim(result)
++            tests.append([selector,n])
++    # Explicit failure of treating the spectral power multiplier as dilation.
++    alpha=F(2,3);qs=[alpha**(l+1) for l in range(len(ps))]
++    example=newton([F(0),F(0),F(1)],qs)
++    assert example==[(alpha**4-alpha**2)/5,F(0),alpha**4]
++    out={'kind':'EXACT_RATIONAL_IDENTITIES','product_degree':N,
++         'odd_product_identity':True,'newton_cases':tests,
++         'power_multiplier_on_w_squared':[str(v) for v in example],
++         'scope':'Polynomial identity checks supporting all-degree proofs; not an actual QTAIL certificate.',
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/transform_checks.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(out,indent=2))
++if __name__=='__main__':main()
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf534d275f4df25ef6fe5c1cec4569cec8497644
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+@@ -0,0 +1,107 @@
++"""Actual finite M02 source; complete polynomial transform at both radii.
++
++Rounded diagnostics only. N is the first-field degree; B=N+40 retains more
++incident commutator terms. No infinite-tail or error-enclosure claim.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++from decimal import Decimal as D
++import quadratic_base as q
++
++def wall(r,e,nb):
++    j,y,h,dj,dh=q.bessel(r,nb)
++    Z=[q.phase(n)*(e[n]*h[n] if n<len(e) else q.C()) for n in range(nb+1)]
++    U=[z.r for z in Z];V=[z.i for z in Z]
++    sig=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(nb+1)]
++    zet=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(nb+1)]
++    DD=[];TT=[]
++    for n in range(nb+1):
++        dd=2*n*(n-1)*sig[n]*V[n]+(2*n+1)*y[n]*sig[n]
++        tt=-2*n*(n-1)*sig[n]*U[n]-(2*n+1)*j[n]*sig[n]
++        for m in range(n+2,len(e),2):
++            sign=(-1)**((m-n)//2);dz=zet[m]-zet[n];ss=sig[m]+sig[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd);TT.append(tt)
++    return {'A':j[0],'U':U[:len(e)],'V':V[:len(e)],'D':DD,'T':TT,'y':y,'j':j}
++def angular(v,ss,order=0):
++    ans=[D(0)]*max(1,len(v)-order)
++    for l,c in enumerate(v):
++        for k in range(order,l+1):
++            w=ss[l][k]
++            for z in range(order):w*=k-z
++            ans[k-order]+=c*w
++    return ans
++def conv(a,b):
++    z=[D(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b):z[i+j]+=v*w
++    return z
++def source(w,ss):
++    u2=angular(w['U'],ss,2);v2=angular(w['V'],ss,2)
++    dd=angular(w['D'],ss);tt=angular(w['T'],ss)
++    # Even part combines both reflected cross products exactly.
++    x=conv([(-1)**k*v for k,v in enumerate(v2)],dd)
++    y=conv([(-1)**k*v for k,v in enumerate(u2)],tt)
++    return [2*(a-b)/w['A'] if k%2==0 else D(0) for k,(a,b) in enumerate(zip(x,y))]
++def project(p,ss):
++    rem=list(p);out=[D(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        if n%2:continue
++        l=n+1;v=rem[n]/(l*ss[l][l]);out[l]=v
++        for k in range(1,l+1):rem[k-1]-=v*k*ss[l][k]
++    return out
++def evaluate(p,w):
++    z=D(0)
++    for v in reversed(p):z=z*w+v
++    return z
++def fmt(v):return format(v,'.90E')
++def main():
++    N=int(sys.argv[1]);prec=int(sys.argv[2]);q.getcontext().prec=prec
++    nb=N+40; nout=N+nb+2
++    a,b=q.root('4.5'),q.root('7.7');alpha=a/b
++    print('constructing actual forced first field',N,prec,flush=True)
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e,nb),wall(b,e,nb)
++    print('constructing full transformed polynomials',flush=True)
++    ps=q.poly_basis(nout)
++    ss=[[abs(q.fd(v)) for v in p] for p in ps]
++    ca,cb=source(wa,ss),source(wb,ss)
++    ga,gb=project(ca,ss),project(cb,ss)
++    ja,ya,_,_,_=q.bessel(a,len(ga));jb,yb,_,_,_=q.bessel(b,len(ga))
++    Q=[yb[l]/ya[l] for l in range(len(ga))]
++    mismatch=[gb[l]-Q[l]*ga[l] for l in range(len(ga))]
++    transported=angular([Q[l]*ga[l] for l in range(len(ga))],ss,1)
++    allphi=angular(mismatch,ss,1)
++    # Difference between output and high-degree output is recorded, not dropped.
++    hiphi=angular([v if l>=129 else D(0) for l,v in enumerate(mismatch)],ss,1)
++    rows=[]
++    for val in ('1','2','4','6','8','10','12','16','20'):
++        w=D(val);vv=evaluate(allphi,w);hi=evaluate(hiphi,w)
++        bval=evaluate(cb,w);aval=evaluate(transported,w)
++        naive=alpha*alpha*evaluate(ca,alpha*w)
++        rows.append({'w':val,'full_mismatch':fmt(vv),'high_odd_mismatch':fmt(hi),
++                     'outer':fmt(bval),'transported_inner':fmt(aval),
++                     'log_abs_full_over_w':fmt(abs(vv).ln()/w) if vv else None,
++                     'full_over_exp_bw':fmt(vv/((b*w).exp())),
++                     'naive_dilation_error_over_full':fmt((aval-naive)/vv) if vv else None,
++                     'identity_roundoff_abs':fmt(abs(vv-bval+aval)),
++                     'scope':'Finite diagnostic only; larger w can exceed the degree cutoff window.'})
++    out={'kind':'ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM','N':N,'B':nb,'precision':prec,
++         'elementary_stop':'1e-225','root_stop':'1e-210','roots':[str(a),str(b)],
++         'all_lower_shells_of_finite_input':True,'rows':rows,
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++         'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest(),
++         'raw':{'first_inner_trace':[[str(z.r),str(z.i)] for z in x],
++                'wall_a':{k:[str(v) for v in wa[k]] for k in ('U','V','D','T')},
++                'wall_b':{k:[str(v) for v in wb[k]] for k in ('U','V','D','T')},
++                'rotated_g_a':[str(v) for v in ga],'rotated_g_b':[str(v) for v in gb],
++                'rotated_mismatch':[str(v) for v in mismatch]},
++         'scope':'No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim.'}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_signed_transform/transform_N{N}_P{prec}.json'
++    if dest.exists():raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({k:v for k,v in out.items() if k!='raw'},indent=2),flush=True)
++if __name__=='__main__':main()
+
+ succeeded in 38610ms:
+web search: 
+web search: https://dlmf.nist.gov/18.5#E8
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81125a2b34db421166c59fa147490503e892868e
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+@@ -0,0 +1,36 @@
++"""Compare cutoffs and inspect actual finite full-transform Borel coefficients."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from decimal import Decimal as D, getcontext
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++HERE=Path(__file__).resolve().parent
++LOG=HERE.parents[2]/'logs/relay001/continuation_016_signed_transform'
++inputs=[LOG/name for name in sys.argv[1:]]
++reports=[json.loads(p.read_text(encoding='utf-8')) for p in inputs]
++getcontext().prec=max(r['precision'] for r in reports)
++rows=[];borels=[]
++for i,r in enumerate(reports):
++    if i:
++        for old,new in zip(reports[i-1]['rows'],r['rows']):
++            x,y=D(old['full_mismatch']),D(new['full_mismatch'])
++            rows.append({'N_old':reports[i-1]['N'],'N_new':r['N'],'w':new['w'],
++                         'relative_cutoff_change':str(abs(x-y)/max(abs(y),D('1e-9999')))})
++    g=[D(x) for x in r['raw']['rotated_mismatch']]
++    ps=q.poly_basis(len(g))
++    for n in (20,40,60,80,100,128,160,200,240,280,320,400):
++        if n+30>=r['N']:continue
++        coeff=sum((g[l]*q.fd(abs(ps[l][n+1]))*D(n+1) for l in range(n+1,len(g),2)),D(0))
++        val=coeff*D(factorial(n))
++        borels.append({'N':r['N'],'Taylor_degree':n,'normalized_Borel_coefficient':format(val,'.90E'),
++                       'abs_nth_root':str((abs(val).ln()/n).exp()) if val else None})
++out={'kind':'ROUNDED_CUTOFF_AND_BOREL_DIAGNOSTICS','input_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
++     'cutoff_comparisons':rows,'borel_rows':borels,
++     'scope':'All are finite rounded actual-source diagnostics, not infinite asymptotics or enclosures.',
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++dest=LOG/('analysis_'+'_'.join(str(r['N']) for r in reports)+'.json')
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(out,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f147416db4312ccbea5a92df9e8d10a4cb6f8a1c
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+@@ -0,0 +1,23 @@
++"""Certify all low-degree y denominators for the exact radial multiplier."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++import certify_blocks as c
++a,sa=c.root_interval('4.4934094579090641753078809272803220822155838722900408028958239619269503')
++b,sb=c.root_interval('7.7252518369377071641950689330629866263781593046107911866493282167296450')
++_,ya,_=c.bessel(a,128);_,yb,_=c.bessel(b,128)
++rows=[]
++for l in range(1,129):
++    assert ya[l].lo>0 or ya[l].hi<0
++    quotient=yb[l]/ya[l]
++    rows.append({'degree':l,'y_a':ya[l].out(),'y_b':yb[l].out(),'Q':quotient.out()})
++out={'kind':'EXACT_INTEGER_INTERVAL_RADIAL_HEAD','scale':str(c.Q),'degrees':[1,128],
++     'rows':rows,'root_signs':[sa,sb],
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++     'certificate_module_sha256':hashlib.sha256(Path(c.__file__).read_bytes()).hexdigest(),
++     'scope':'No low-degree y_a zero; tail nonvanishing has a separate analytic proof.'}
++dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/radial_head_check.json'
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps({k:v for k,v in out.items() if k!='rows'},indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d90b76b952ea39b14136ce431803d56a8c152f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+@@ -0,0 +1,99 @@
++"""Exact checks of the full conjugate product and Newton radial transfer."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++
++def add(a,b):
++    z=list(a)+[F(0)]*max(0,len(b)-len(a))
++    for i,v in enumerate(b): z[i]+=v
++    return z
++def mul(a,b):
++    z=[F(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b): z[i+j]+=v*w
++    return z
++def der(a): return [i*a[i] for i in range(1,len(a))]
++def minus(a): return [(-1)**i*v for i,v in enumerate(a)]
++def combo(coef,basis):
++    z=[F(0)]*max(map(len,basis))
++    for v,p in zip(coef,basis):
++        for i,w in enumerate(p): z[i]+=v*w
++    return z
++def trim(p):
++    p=list(p)
++    while len(p)>1 and p[-1]==0:p.pop()
++    return p
++def project(p,basis):
++    rem=list(p); out=[F(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        v=rem[n]/basis[n+1][n];out[n+1]=v
++        for k,c in enumerate(basis[n+1]):rem[k]-=v*c
++    assert all(v==0 for v in rem)
++    return out
++def dd(ns,qs):
++    vals=[qs[n] for n in ns]
++    xs=[n*(n+1) for n in ns]
++    for j in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+j]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++def newton(p,qs):
++    z=[F(0)]*len(p)
++    for n,v in enumerate(p):
++        for j in range(n//2+1):
++            ns=list(range(n+1,n-2*j,-2))
++            z[n-2*j]+=v*F(factorial(n),factorial(n-2*j))*dd(ns,qs)
++    return z
++
++def main():
++    N=10; ps=q.poly_basis(2*N+4)
++    ss=[[abs(v) for v in p] for p in ps]
++    derivs=[der(p) for p in ss]
++    U=[F(2*l+1,l+1) for l in range(N+1)]
++    V=[F(l*l-3,l+2) for l in range(N+1)]
++    DD=[F(3*l-2,l+3) for l in range(N+1)]
++    TT=[F(l**3-5,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    Fu,Fv,Fd,Ft=[combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++    dU,dV=der(der(Fu)),der(der(Fv))
++    transformed=add(add(mul(minus(dV),Fd),mul(dV,minus(Fd))),
++                    [-v for v in add(mul(minus(dU),Ft),mul(dU,minus(Ft)))])
++    # Independently form E*(t)B(t), take 2 Im, then rotate t=iw and evenize.
++    phases=[(F(1),F(0)),(F(0),F(-1)),(F(-1),F(0)),(F(0),F(1))]
++    Er=[F(0)]*(N+1);Ei=Er.copy();Br=Er.copy();Bi=Er.copy()
++    for l in range(N+1):
++        pr,pi=phases[l%4]
++        xr,xi=pr*U[l]-pi*V[l],pr*V[l]+pi*U[l]
++        br,bi=pr*DD[l]-pi*TT[l],pr*TT[l]+pi*DD[l]
++        for k,v in enumerate(der(der(ps[l]))):Er[k]+=xr*v;Ei[k]+=xi*v
++        for k,v in enumerate(ps[l]):Br[k]+=br*v;Bi[k]+=bi*v
++    actual=add(mul(Er,Bi),[-v for v in mul(Ei,Br)])
++    rotated=[2*(-1)**(k//2)*v if k%2==0 else F(0) for k,v in enumerate(actual)]
++    assert trim(rotated)==trim(transformed)
++    tests=[]
++    for selector in range(3):
++        qs=[F((i+2)**selector,3**i*(i+1)) for i in range(len(ps))]
++        for n in range(19):
++            p=[F(0)]*n+[F(1)]
++            spectral=project(p,derivs)
++            back=combo([v*qs[l] for l,v in enumerate(spectral)],derivs[:len(spectral)])
++            result=newton(p,qs)
++            assert trim(back)==trim(result)
++            tests.append([selector,n])
++    # Explicit failure of treating the spectral power multiplier as dilation.
++    alpha=F(2,3);qs=[alpha**(l+1) for l in range(len(ps))]
++    example=newton([F(0),F(0),F(1)],qs)
++    assert example==[(alpha**4-alpha**2)/5,F(0),alpha**4]
++    out={'kind':'EXACT_RATIONAL_IDENTITIES','product_degree':N,
++         'odd_product_identity':True,'newton_cases':tests,
++         'power_multiplier_on_w_squared':[str(v) for v in example],
++         'scope':'Polynomial identity checks supporting all-degree proofs; not an actual QTAIL certificate.',
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/transform_checks.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(out,indent=2))
++if __name__=='__main__':main()
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf534d275f4df25ef6fe5c1cec4569cec8497644
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+@@ -0,0 +1,107 @@
++"""Actual finite M02 source; complete polynomial transform at both radii.
++
++Rounded diagnostics only. N is the first-field degree; B=N+40 retains more
++incident commutator terms. No infinite-tail or error-enclosure claim.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++from decimal import Decimal as D
++import quadratic_base as q
++
++def wall(r,e,nb):
++    j,y,h,dj,dh=q.bessel(r,nb)
++    Z=[q.phase(n)*(e[n]*h[n] if n<len(e) else q.C()) for n in range(nb+1)]
++    U=[z.r for z in Z];V=[z.i for z in Z]
++    sig=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(nb+1)]
++    zet=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(nb+1)]
++    DD=[];TT=[]
++    for n in range(nb+1):
++        dd=2*n*(n-1)*sig[n]*V[n]+(2*n+1)*y[n]*sig[n]
++        tt=-2*n*(n-1)*sig[n]*U[n]-(2*n+1)*j[n]*sig[n]
++        for m in range(n+2,len(e),2):
++            sign=(-1)**((m-n)//2);dz=zet[m]-zet[n];ss=sig[m]+sig[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd);TT.append(tt)
++    return {'A':j[0],'U':U[:len(e)],'V':V[:len(e)],'D':DD,'T':TT,'y':y,'j':j}
++def angular(v,ss,order=0):
++    ans=[D(0)]*max(1,len(v)-order)
++    for l,c in enumerate(v):
++        for k in range(order,l+1):
++            w=ss[l][k]
++            for z in range(order):w*=k-z
++            ans[k-order]+=c*w
++    return ans
++def conv(a,b):
++    z=[D(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b):z[i+j]+=v*w
++    return z
++def source(w,ss):
++    u2=angular(w['U'],ss,2);v2=angular(w['V'],ss,2)
++    dd=angular(w['D'],ss);tt=angular(w['T'],ss)
++    # Even part combines both reflected cross products exactly.
++    x=conv([(-1)**k*v for k,v in enumerate(v2)],dd)
++    y=conv([(-1)**k*v for k,v in enumerate(u2)],tt)
++    return [2*(a-b)/w['A'] if k%2==0 else D(0) for k,(a,b) in enumerate(zip(x,y))]
++def project(p,ss):
++    rem=list(p);out=[D(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        if n%2:continue
++        l=n+1;v=rem[n]/(l*ss[l][l]);out[l]=v
++        for k in range(1,l+1):rem[k-1]-=v*k*ss[l][k]
++    return out
++def evaluate(p,w):
++    z=D(0)
++    for v in reversed(p):z=z*w+v
++    return z
++def fmt(v):return format(v,'.90E')
++def main():
++    N=int(sys.argv[1]);prec=int(sys.argv[2]);q.getcontext().prec=prec
++    nb=N+40; nout=N+nb+2
++    a,b=q.root('4.5'),q.root('7.7');alpha=a/b
++    print('constructing actual forced first field',N,prec,flush=True)
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e,nb),wall(b,e,nb)
++    print('constructing full transformed polynomials',flush=True)
++    ps=q.poly_basis(nout)
++    ss=[[abs(q.fd(v)) for v in p] for p in ps]
++    ca,cb=source(wa,ss),source(wb,ss)
++    ga,gb=project(ca,ss),project(cb,ss)
++    ja,ya,_,_,_=q.bessel(a,len(ga));jb,yb,_,_,_=q.bessel(b,len(ga))
++    Q=[yb[l]/ya[l] for l in range(len(ga))]
++    mismatch=[gb[l]-Q[l]*ga[l] for l in range(len(ga))]
++    transported=angular([Q[l]*ga[l] for l in range(len(ga))],ss,1)
++    allphi=angular(mismatch,ss,1)
++    # Difference between output and high-degree output is recorded, not dropped.
++    hiphi=angular([v if l>=129 else D(0) for l,v in enumerate(mismatch)],ss,1)
++    rows=[]
++    for val in ('1','2','4','6','8','10','12','16','20'):
++        w=D(val);vv=evaluate(allphi,w);hi=evaluate(hiphi,w)
++        bval=evaluate(cb,w);aval=evaluate(transported,w)
++        naive=alpha*alpha*evaluate(ca,alpha*w)
++        rows.append({'w':val,'full_mismatch':fmt(vv),'high_odd_mismatch':fmt(hi),
++                     'outer':fmt(bval),'transported_inner':fmt(aval),
++                     'log_abs_full_over_w':fmt(abs(vv).ln()/w) if vv else None,
++                     'full_over_exp_bw':fmt(vv/((b*w).exp())),
++                     'naive_dilation_error_over_full':fmt((aval-naive)/vv) if vv else None,
++                     'identity_roundoff_abs':fmt(abs(vv-bval+aval)),
++                     'scope':'Finite diagnostic only; larger w can exceed the degree cutoff window.'})
++    out={'kind':'ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM','N':N,'B':nb,'precision':prec,
++         'elementary_stop':'1e-225','root_stop':'1e-210','roots':[str(a),str(b)],
++         'all_lower_shells_of_finite_input':True,'rows':rows,
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++         'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest(),
++         'raw':{'first_inner_trace':[[str(z.r),str(z.i)] for z in x],
++                'wall_a':{k:[str(v) for v in wa[k]] for k in ('U','V','D','T')},
++                'wall_b':{k:[str(v) for v in wb[k]] for k in ('U','V','D','T')},
++                'rotated_g_a':[str(v) for v in ga],'rotated_g_b':[str(v) for v in gb],
++                'rotated_mismatch':[str(v) for v in mismatch]},
++         'scope':'No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim.'}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_signed_transform/transform_N{N}_P{prec}.json'
++    if dest.exists():raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({k:v for k,v in out.items() if k!='raw'},indent=2),flush=True)
++if __name__=='__main__':main()
+
+apply patch
+patch: completed
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_signed_transform\retrieve_primary.py
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81125a2b34db421166c59fa147490503e892868e
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+@@ -0,0 +1,36 @@
++"""Compare cutoffs and inspect actual finite full-transform Borel coefficients."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from decimal import Decimal as D, getcontext
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++HERE=Path(__file__).resolve().parent
++LOG=HERE.parents[2]/'logs/relay001/continuation_016_signed_transform'
++inputs=[LOG/name for name in sys.argv[1:]]
++reports=[json.loads(p.read_text(encoding='utf-8')) for p in inputs]
++getcontext().prec=max(r['precision'] for r in reports)
++rows=[];borels=[]
++for i,r in enumerate(reports):
++    if i:
++        for old,new in zip(reports[i-1]['rows'],r['rows']):
++            x,y=D(old['full_mismatch']),D(new['full_mismatch'])
++            rows.append({'N_old':reports[i-1]['N'],'N_new':r['N'],'w':new['w'],
++                         'relative_cutoff_change':str(abs(x-y)/max(abs(y),D('1e-9999')))})
++    g=[D(x) for x in r['raw']['rotated_mismatch']]
++    ps=q.poly_basis(len(g))
++    for n in (20,40,60,80,100,128,160,200,240,280,320,400):
++        if n+30>=r['N']:continue
++        coeff=sum((g[l]*q.fd(abs(ps[l][n+1]))*D(n+1) for l in range(n+1,len(g),2)),D(0))
++        val=coeff*D(factorial(n))
++        borels.append({'N':r['N'],'Taylor_degree':n,'normalized_Borel_coefficient':format(val,'.90E'),
++                       'abs_nth_root':str((abs(val).ln()/n).exp()) if val else None})
++out={'kind':'ROUNDED_CUTOFF_AND_BOREL_DIAGNOSTICS','input_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
++     'cutoff_comparisons':rows,'borel_rows':borels,
++     'scope':'All are finite rounded actual-source diagnostics, not infinite asymptotics or enclosures.',
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++dest=LOG/('analysis_'+'_'.join(str(r['N']) for r in reports)+'.json')
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(out,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f147416db4312ccbea5a92df9e8d10a4cb6f8a1c
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+@@ -0,0 +1,23 @@
++"""Certify all low-degree y denominators for the exact radial multiplier."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++import certify_blocks as c
++a,sa=c.root_interval('4.4934094579090641753078809272803220822155838722900408028958239619269503')
++b,sb=c.root_interval('7.7252518369377071641950689330629866263781593046107911866493282167296450')
++_,ya,_=c.bessel(a,128);_,yb,_=c.bessel(b,128)
++rows=[]
++for l in range(1,129):
++    assert ya[l].lo>0 or ya[l].hi<0
++    quotient=yb[l]/ya[l]
++    rows.append({'degree':l,'y_a':ya[l].out(),'y_b':yb[l].out(),'Q':quotient.out()})
++out={'kind':'EXACT_INTEGER_INTERVAL_RADIAL_HEAD','scale':str(c.Q),'degrees':[1,128],
++     'rows':rows,'root_signs':[sa,sb],
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++     'certificate_module_sha256':hashlib.sha256(Path(c.__file__).read_bytes()).hexdigest(),
++     'scope':'No low-degree y_a zero; tail nonvanishing has a separate analytic proof.'}
++dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/radial_head_check.json'
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps({k:v for k,v in out.items() if k!='rows'},indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/retrieve_primary.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/retrieve_primary.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6acfab69d099a4ed77aef69f7f9351b331d9d6e5
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/retrieve_primary.py
+@@ -0,0 +1,28 @@
++"""Retrieve only primary mathematical formula sources, inside this lane."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from urllib.request import urlopen, Request
++from html.parser import HTMLParser
++import json,hashlib
++ROOT=Path(__file__).resolve().parents[3]
++DEST=ROOT/'data/relay001/continuation_016_signed_transform.refs/retrieval'
++class Text(HTMLParser):
++    def __init__(self):super().__init__();self.parts=[]
++    def handle_data(self,data):
++        if data.strip():self.parts.append(data.strip())
++rows=[]
++for path in ('18.5','10.49','18.5.E8.tex','10.49.E6.tex'):
++    url='https://dlmf.nist.gov/'+path
++    name=path.replace('.E','_E')+('' if path.endswith('.tex') else '.html')
++    dest=DEST/name
++    if dest.exists():raise FileExistsError(dest)
++    with urlopen(Request(url,headers={'User-Agent':'Mathematical-source-audit/1.0'}),timeout=30) as response:
++        data=response.read()
++    dest.write_bytes(data)
++    if name.endswith('.html'):
++        parser=Text();parser.feed(data.decode('utf-8'))
++        dest.with_suffix('.txt').write_text('\n'.join(parser.parts)+'\n',encoding='utf-8')
++    rows.append({'url':url,'local':str(dest.relative_to(ROOT)),'sha256':hashlib.sha256(data).hexdigest()})
++(DEST/'manifest.json').write_text(json.dumps(rows,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(rows,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d90b76b952ea39b14136ce431803d56a8c152f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+@@ -0,0 +1,99 @@
++"""Exact checks of the full conjugate product and Newton radial transfer."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++
++def add(a,b):
++    z=list(a)+[F(0)]*max(0,len(b)-len(a))
++    for i,v in enumerate(b): z[i]+=v
++    return z
++def mul(a,b):
++    z=[F(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b): z[i+j]+=v*w
++    return z
++def der(a): return [i*a[i] for i in range(1,len(a))]
++def minus(a): return [(-1)**i*v for i,v in enumerate(a)]
++def combo(coef,basis):
++    z=[F(0)]*max(map(len,basis))
++    for v,p in zip(coef,basis):
++        for i,w in enumerate(p): z[i]+=v*w
++    return z
++def trim(p):
++    p=list(p)
++    while len(p)>1 and p[-1]==0:p.pop()
++    return p
++def project(p,basis):
++    rem=list(p); out=[F(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        v=rem[n]/basis[n+1][n];out[n+1]=v
++        for k,c in enumerate(basis[n+1]):rem[k]-=v*c
++    assert all(v==0 for v in rem)
++    return out
++def dd(ns,qs):
++    vals=[qs[n] for n in ns]
++    xs=[n*(n+1) for n in ns]
++    for j in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+j]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++def newton(p,qs):
++    z=[F(0)]*len(p)
++    for n,v in enumerate(p):
++        for j in range(n//2+1):
++            ns=list(range(n+1,n-2*j,-2))
++            z[n-2*j]+=v*F(factorial(n),factorial(n-2*j))*dd(ns,qs)
++    return z
++
++def main():
++    N=10; ps=q.poly_basis(2*N+4)
++    ss=[[abs(v) for v in p] for p in ps]
++    derivs=[der(p) for p in ss]
++    U=[F(2*l+1,l+1) for l in range(N+1)]
++    V=[F(l*l-3,l+2) for l in range(N+1)]
++    DD=[F(3*l-2,l+3) for l in range(N+1)]
++    TT=[F(l**3-5,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    Fu,Fv,Fd,Ft=[combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++    dU,dV=der(der(Fu)),der(der(Fv))
++    transformed=add(add(mul(minus(dV),Fd),mul(dV,minus(Fd))),
++                    [-v for v in add(mul(minus(dU),Ft),mul(dU,minus(Ft)))])
++    # Independently form E*(t)B(t), take 2 Im, then rotate t=iw and evenize.
++    phases=[(F(1),F(0)),(F(0),F(-1)),(F(-1),F(0)),(F(0),F(1))]
++    Er=[F(0)]*(N+1);Ei=Er.copy();Br=Er.copy();Bi=Er.copy()
++    for l in range(N+1):
++        pr,pi=phases[l%4]
++        xr,xi=pr*U[l]-pi*V[l],pr*V[l]+pi*U[l]
++        br,bi=pr*DD[l]-pi*TT[l],pr*TT[l]+pi*DD[l]
++        for k,v in enumerate(der(der(ps[l]))):Er[k]+=xr*v;Ei[k]+=xi*v
++        for k,v in enumerate(ps[l]):Br[k]+=br*v;Bi[k]+=bi*v
++    actual=add(mul(Er,Bi),[-v for v in mul(Ei,Br)])
++    rotated=[2*(-1)**(k//2)*v if k%2==0 else F(0) for k,v in enumerate(actual)]
++    assert trim(rotated)==trim(transformed)
++    tests=[]
++    for selector in range(3):
++        qs=[F((i+2)**selector,3**i*(i+1)) for i in range(len(ps))]
++        for n in range(19):
++            p=[F(0)]*n+[F(1)]
++            spectral=project(p,derivs)
++            back=combo([v*qs[l] for l,v in enumerate(spectral)],derivs[:len(spectral)])
++            result=newton(p,qs)
++            assert trim(back)==trim(result)
++            tests.append([selector,n])
++    # Explicit failure of treating the spectral power multiplier as dilation.
++    alpha=F(2,3);qs=[alpha**(l+1) for l in range(len(ps))]
++    example=newton([F(0),F(0),F(1)],qs)
++    assert example==[(alpha**4-alpha**2)/5,F(0),alpha**4]
++    out={'kind':'EXACT_RATIONAL_IDENTITIES','product_degree':N,
++         'odd_product_identity':True,'newton_cases':tests,
++         'power_multiplier_on_w_squared':[str(v) for v in example],
++         'scope':'Polynomial identity checks supporting all-degree proofs; not an actual QTAIL certificate.',
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/transform_checks.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(out,indent=2))
++if __name__=='__main__':main()
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf534d275f4df25ef6fe5c1cec4569cec8497644
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+@@ -0,0 +1,107 @@
++"""Actual finite M02 source; complete polynomial transform at both radii.
++
++Rounded diagnostics only. N is the first-field degree; B=N+40 retains more
++incident commutator terms. No infinite-tail or error-enclosure claim.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++from decimal import Decimal as D
++import quadratic_base as q
++
++def wall(r,e,nb):
++    j,y,h,dj,dh=q.bessel(r,nb)
++    Z=[q.phase(n)*(e[n]*h[n] if n<len(e) else q.C()) for n in range(nb+1)]
++    U=[z.r for z in Z];V=[z.i for z in Z]
++    sig=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(nb+1)]
++    zet=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(nb+1)]
++    DD=[];TT=[]
++    for n in range(nb+1):
++        dd=2*n*(n-1)*sig[n]*V[n]+(2*n+1)*y[n]*sig[n]
++        tt=-2*n*(n-1)*sig[n]*U[n]-(2*n+1)*j[n]*sig[n]
++        for m in range(n+2,len(e),2):
++            sign=(-1)**((m-n)//2);dz=zet[m]-zet[n];ss=sig[m]+sig[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd);TT.append(tt)
++    return {'A':j[0],'U':U[:len(e)],'V':V[:len(e)],'D':DD,'T':TT,'y':y,'j':j}
++def angular(v,ss,order=0):
++    ans=[D(0)]*max(1,len(v)-order)
++    for l,c in enumerate(v):
++        for k in range(order,l+1):
++            w=ss[l][k]
++            for z in range(order):w*=k-z
++            ans[k-order]+=c*w
++    return ans
++def conv(a,b):
++    z=[D(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b):z[i+j]+=v*w
++    return z
++def source(w,ss):
++    u2=angular(w['U'],ss,2);v2=angular(w['V'],ss,2)
++    dd=angular(w['D'],ss);tt=angular(w['T'],ss)
++    # Even part combines both reflected cross products exactly.
++    x=conv([(-1)**k*v for k,v in enumerate(v2)],dd)
++    y=conv([(-1)**k*v for k,v in enumerate(u2)],tt)
++    return [2*(a-b)/w['A'] if k%2==0 else D(0) for k,(a,b) in enumerate(zip(x,y))]
++def project(p,ss):
++    rem=list(p);out=[D(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        if n%2:continue
++        l=n+1;v=rem[n]/(l*ss[l][l]);out[l]=v
++        for k in range(1,l+1):rem[k-1]-=v*k*ss[l][k]
++    return out
++def evaluate(p,w):
++    z=D(0)
++    for v in reversed(p):z=z*w+v
++    return z
++def fmt(v):return format(v,'.90E')
++def main():
++    N=int(sys.argv[1]);prec=int(sys.argv[2]);q.getcontext().prec=prec
++    nb=N+40; nout=N+nb+2
++    a,b=q.root('4.5'),q.root('7.7');alpha=a/b
++    print('constructing actual forced first field',N,prec,flush=True)
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e,nb),wall(b,e,nb)
++    print('constructing full transformed polynomials',flush=True)
++    ps=q.poly_basis(nout)
++    ss=[[abs(q.fd(v)) for v in p] for p in ps]
++    ca,cb=source(wa,ss),source(wb,ss)
++    ga,gb=project(ca,ss),project(cb,ss)
++    ja,ya,_,_,_=q.bessel(a,len(ga));jb,yb,_,_,_=q.bessel(b,len(ga))
++    Q=[yb[l]/ya[l] for l in range(len(ga))]
++    mismatch=[gb[l]-Q[l]*ga[l] for l in range(len(ga))]
++    transported=angular([Q[l]*ga[l] for l in range(len(ga))],ss,1)
++    allphi=angular(mismatch,ss,1)
++    # Difference between output and high-degree output is recorded, not dropped.
++    hiphi=angular([v if l>=129 else D(0) for l,v in enumerate(mismatch)],ss,1)
++    rows=[]
++    for val in ('1','2','4','6','8','10','12','16','20'):
++        w=D(val);vv=evaluate(allphi,w);hi=evaluate(hiphi,w)
++        bval=evaluate(cb,w);aval=evaluate(transported,w)
++        naive=alpha*alpha*evaluate(ca,alpha*w)
++        rows.append({'w':val,'full_mismatch':fmt(vv),'high_odd_mismatch':fmt(hi),
++                     'outer':fmt(bval),'transported_inner':fmt(aval),
++                     'log_abs_full_over_w':fmt(abs(vv).ln()/w) if vv else None,
++                     'full_over_exp_bw':fmt(vv/((b*w).exp())),
++                     'naive_dilation_error_over_full':fmt((aval-naive)/vv) if vv else None,
++                     'identity_roundoff_abs':fmt(abs(vv-bval+aval)),
++                     'scope':'Finite diagnostic only; larger w can exceed the degree cutoff window.'})
++    out={'kind':'ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM','N':N,'B':nb,'precision':prec,
++         'elementary_stop':'1e-225','root_stop':'1e-210','roots':[str(a),str(b)],
++         'all_lower_shells_of_finite_input':True,'rows':rows,
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++         'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest(),
++         'raw':{'first_inner_trace':[[str(z.r),str(z.i)] for z in x],
++                'wall_a':{k:[str(v) for v in wa[k]] for k in ('U','V','D','T')},
++                'wall_b':{k:[str(v) for v in wb[k]] for k in ('U','V','D','T')},
++                'rotated_g_a':[str(v) for v in ga],'rotated_g_b':[str(v) for v in gb],
++                'rotated_mismatch':[str(v) for v in mismatch]},
++         'scope':'No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim.'}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_signed_transform/transform_N{N}_P{prec}.json'
++    if dest.exists():raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({k:v for k,v in out.items() if k!='raw'},indent=2),flush=True)
++if __name__=='__main__':main()
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/retrieve_primary.py *> logs/relay001/continuation_016_signed_transform/retrieve_primary.stdout.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 4427ms:
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81125a2b34db421166c59fa147490503e892868e
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+@@ -0,0 +1,36 @@
++"""Compare cutoffs and inspect actual finite full-transform Borel coefficients."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from decimal import Decimal as D, getcontext
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++HERE=Path(__file__).resolve().parent
++LOG=HERE.parents[2]/'logs/relay001/continuation_016_signed_transform'
++inputs=[LOG/name for name in sys.argv[1:]]
++reports=[json.loads(p.read_text(encoding='utf-8')) for p in inputs]
++getcontext().prec=max(r['precision'] for r in reports)
++rows=[];borels=[]
++for i,r in enumerate(reports):
++    if i:
++        for old,new in zip(reports[i-1]['rows'],r['rows']):
++            x,y=D(old['full_mismatch']),D(new['full_mismatch'])
++            rows.append({'N_old':reports[i-1]['N'],'N_new':r['N'],'w':new['w'],
++                         'relative_cutoff_change':str(abs(x-y)/max(abs(y),D('1e-9999')))})
++    g=[D(x) for x in r['raw']['rotated_mismatch']]
++    ps=q.poly_basis(len(g))
++    for n in (20,40,60,80,100,128,160,200,240,280,320,400):
++        if n+30>=r['N']:continue
++        coeff=sum((g[l]*q.fd(abs(ps[l][n+1]))*D(n+1) for l in range(n+1,len(g),2)),D(0))
++        val=coeff*D(factorial(n))
++        borels.append({'N':r['N'],'Taylor_degree':n,'normalized_Borel_coefficient':format(val,'.90E'),
++                       'abs_nth_root':str((abs(val).ln()/n).exp()) if val else None})
++out={'kind':'ROUNDED_CUTOFF_AND_BOREL_DIAGNOSTICS','input_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
++     'cutoff_comparisons':rows,'borel_rows':borels,
++     'scope':'All are finite rounded actual-source diagnostics, not infinite asymptotics or enclosures.',
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++dest=LOG/('analysis_'+'_'.join(str(r['N']) for r in reports)+'.json')
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(out,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f147416db4312ccbea5a92df9e8d10a4cb6f8a1c
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+@@ -0,0 +1,23 @@
++"""Certify all low-degree y denominators for the exact radial multiplier."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++import certify_blocks as c
++a,sa=c.root_interval('4.4934094579090641753078809272803220822155838722900408028958239619269503')
++b,sb=c.root_interval('7.7252518369377071641950689330629866263781593046107911866493282167296450')
++_,ya,_=c.bessel(a,128);_,yb,_=c.bessel(b,128)
++rows=[]
++for l in range(1,129):
++    assert ya[l].lo>0 or ya[l].hi<0
++    quotient=yb[l]/ya[l]
++    rows.append({'degree':l,'y_a':ya[l].out(),'y_b':yb[l].out(),'Q':quotient.out()})
++out={'kind':'EXACT_INTEGER_INTERVAL_RADIAL_HEAD','scale':str(c.Q),'degrees':[1,128],
++     'rows':rows,'root_signs':[sa,sb],
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++     'certificate_module_sha256':hashlib.sha256(Path(c.__file__).read_bytes()).hexdigest(),
++     'scope':'No low-degree y_a zero; tail nonvanishing has a separate analytic proof.'}
++dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/radial_head_check.json'
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps({k:v for k,v in out.items() if k!='rows'},indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/retrieve_primary.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/retrieve_primary.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6acfab69d099a4ed77aef69f7f9351b331d9d6e5
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/retrieve_primary.py
+@@ -0,0 +1,28 @@
++"""Retrieve only primary mathematical formula sources, inside this lane."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from urllib.request import urlopen, Request
++from html.parser import HTMLParser
++import json,hashlib
++ROOT=Path(__file__).resolve().parents[3]
++DEST=ROOT/'data/relay001/continuation_016_signed_transform.refs/retrieval'
++class Text(HTMLParser):
++    def __init__(self):super().__init__();self.parts=[]
++    def handle_data(self,data):
++        if data.strip():self.parts.append(data.strip())
++rows=[]
++for path in ('18.5','10.49','18.5.E8.tex','10.49.E6.tex'):
++    url='https://dlmf.nist.gov/'+path
++    name=path.replace('.E','_E')+('' if path.endswith('.tex') else '.html')
++    dest=DEST/name
++    if dest.exists():raise FileExistsError(dest)
++    with urlopen(Request(url,headers={'User-Agent':'Mathematical-source-audit/1.0'}),timeout=30) as response:
++        data=response.read()
++    dest.write_bytes(data)
++    if name.endswith('.html'):
++        parser=Text();parser.feed(data.decode('utf-8'))
++        dest.with_suffix('.txt').write_text('\n'.join(parser.parts)+'\n',encoding='utf-8')
++    rows.append({'url':url,'local':str(dest.relative_to(ROOT)),'sha256':hashlib.sha256(data).hexdigest()})
++(DEST/'manifest.json').write_text(json.dumps(rows,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(rows,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d90b76b952ea39b14136ce431803d56a8c152f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+@@ -0,0 +1,99 @@
++"""Exact checks of the full conjugate product and Newton radial transfer."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++
++def add(a,b):
++    z=list(a)+[F(0)]*max(0,len(b)-len(a))
++    for i,v in enumerate(b): z[i]+=v
++    return z
++def mul(a,b):
++    z=[F(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b): z[i+j]+=v*w
++    return z
++def der(a): return [i*a[i] for i in range(1,len(a))]
++def minus(a): return [(-1)**i*v for i,v in enumerate(a)]
++def combo(coef,basis):
++    z=[F(0)]*max(map(len,basis))
++    for v,p in zip(coef,basis):
++        for i,w in enumerate(p): z[i]+=v*w
++    return z
++def trim(p):
++    p=list(p)
++    while len(p)>1 and p[-1]==0:p.pop()
++    return p
++def project(p,basis):
++    rem=list(p); out=[F(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        v=rem[n]/basis[n+1][n];out[n+1]=v
++        for k,c in enumerate(basis[n+1]):rem[k]-=v*c
++    assert all(v==0 for v in rem)
++    return out
++def dd(ns,qs):
++    vals=[qs[n] for n in ns]
++    xs=[n*(n+1) for n in ns]
++    for j in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+j]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++def newton(p,qs):
++    z=[F(0)]*len(p)
++    for n,v in enumerate(p):
++        for j in range(n//2+1):
++            ns=list(range(n+1,n-2*j,-2))
++            z[n-2*j]+=v*F(factorial(n),factorial(n-2*j))*dd(ns,qs)
++    return z
++
++def main():
++    N=10; ps=q.poly_basis(2*N+4)
++    ss=[[abs(v) for v in p] for p in ps]
++    derivs=[der(p) for p in ss]
++    U=[F(2*l+1,l+1) for l in range(N+1)]
++    V=[F(l*l-3,l+2) for l in range(N+1)]
++    DD=[F(3*l-2,l+3) for l in range(N+1)]
++    TT=[F(l**3-5,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    Fu,Fv,Fd,Ft=[combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++    dU,dV=der(der(Fu)),der(der(Fv))
++    transformed=add(add(mul(minus(dV),Fd),mul(dV,minus(Fd))),
++                    [-v for v in add(mul(minus(dU),Ft),mul(dU,minus(Ft)))])
++    # Independently form E*(t)B(t), take 2 Im, then rotate t=iw and evenize.
++    phases=[(F(1),F(0)),(F(0),F(-1)),(F(-1),F(0)),(F(0),F(1))]
++    Er=[F(0)]*(N+1);Ei=Er.copy();Br=Er.copy();Bi=Er.copy()
++    for l in range(N+1):
++        pr,pi=phases[l%4]
++        xr,xi=pr*U[l]-pi*V[l],pr*V[l]+pi*U[l]
++        br,bi=pr*DD[l]-pi*TT[l],pr*TT[l]+pi*DD[l]
++        for k,v in enumerate(der(der(ps[l]))):Er[k]+=xr*v;Ei[k]+=xi*v
++        for k,v in enumerate(ps[l]):Br[k]+=br*v;Bi[k]+=bi*v
++    actual=add(mul(Er,Bi),[-v for v in mul(Ei,Br)])
++    rotated=[2*(-1)**(k//2)*v if k%2==0 else F(0) for k,v in enumerate(actual)]
++    assert trim(rotated)==trim(transformed)
++    tests=[]
++    for selector in range(3):
++        qs=[F((i+2)**selector,3**i*(i+1)) for i in range(len(ps))]
++        for n in range(19):
++            p=[F(0)]*n+[F(1)]
++            spectral=project(p,derivs)
++            back=combo([v*qs[l] for l,v in enumerate(spectral)],derivs[:len(spectral)])
++            result=newton(p,qs)
++            assert trim(back)==trim(result)
++            tests.append([selector,n])
++    # Explicit failure of treating the spectral power multiplier as dilation.
++    alpha=F(2,3);qs=[alpha**(l+1) for l in range(len(ps))]
++    example=newton([F(0),F(0),F(1)],qs)
++    assert example==[(alpha**4-alpha**2)/5,F(0),alpha**4]
++    out={'kind':'EXACT_RATIONAL_IDENTITIES','product_degree':N,
++         'odd_product_identity':True,'newton_cases':tests,
++         'power_multiplier_on_w_squared':[str(v) for v in example],
++         'scope':'Polynomial identity checks supporting all-degree proofs; not an actual QTAIL certificate.',
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/transform_checks.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(out,indent=2))
++if __name__=='__main__':main()
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf534d275f4df25ef6fe5c1cec4569cec8497644
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+@@ -0,0 +1,107 @@
++"""Actual finite M02 source; complete polynomial transform at both radii.
++
++Rounded diagnostics only. N is the first-field degree; B=N+40 retains more
++incident commutator terms. No infinite-tail or error-enclosure claim.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++from decimal import Decimal as D
++import quadratic_base as q
++
++def wall(r,e,nb):
++    j,y,h,dj,dh=q.bessel(r,nb)
++    Z=[q.phase(n)*(e[n]*h[n] if n<len(e) else q.C()) for n in range(nb+1)]
++    U=[z.r for z in Z];V=[z.i for z in Z]
++    sig=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(nb+1)]
++    zet=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(nb+1)]
++    DD=[];TT=[]
++    for n in range(nb+1):
++        dd=2*n*(n-1)*sig[n]*V[n]+(2*n+1)*y[n]*sig[n]
++        tt=-2*n*(n-1)*sig[n]*U[n]-(2*n+1)*j[n]*sig[n]
++        for m in range(n+2,len(e),2):
++            sign=(-1)**((m-n)//2);dz=zet[m]-zet[n];ss=sig[m]+sig[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd);TT.append(tt)
++    return {'A':j[0],'U':U[:len(e)],'V':V[:len(e)],'D':DD,'T':TT,'y':y,'j':j}
++def angular(v,ss,order=0):
++    ans=[D(0)]*max(1,len(v)-order)
++    for l,c in enumerate(v):
++        for k in range(order,l+1):
++            w=ss[l][k]
++            for z in range(order):w*=k-z
++            ans[k-order]+=c*w
++    return ans
++def conv(a,b):
++    z=[D(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b):z[i+j]+=v*w
++    return z
++def source(w,ss):
++    u2=angular(w['U'],ss,2);v2=angular(w['V'],ss,2)
++    dd=angular(w['D'],ss);tt=angular(w['T'],ss)
++    # Even part combines both reflected cross products exactly.
++    x=conv([(-1)**k*v for k,v in enumerate(v2)],dd)
++    y=conv([(-1)**k*v for k,v in enumerate(u2)],tt)
++    return [2*(a-b)/w['A'] if k%2==0 else D(0) for k,(a,b) in enumerate(zip(x,y))]
++def project(p,ss):
++    rem=list(p);out=[D(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        if n%2:continue
++        l=n+1;v=rem[n]/(l*ss[l][l]);out[l]=v
++        for k in range(1,l+1):rem[k-1]-=v*k*ss[l][k]
++    return out
++def evaluate(p,w):
++    z=D(0)
++    for v in reversed(p):z=z*w+v
++    return z
++def fmt(v):return format(v,'.90E')
++def main():
++    N=int(sys.argv[1]);prec=int(sys.argv[2]);q.getcontext().prec=prec
++    nb=N+40; nout=N+nb+2
++    a,b=q.root('4.5'),q.root('7.7');alpha=a/b
++    print('constructing actual forced first field',N,prec,flush=True)
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e,nb),wall(b,e,nb)
++    print('constructing full transformed polynomials',flush=True)
++    ps=q.poly_basis(nout)
++    ss=[[abs(q.fd(v)) for v in p] for p in ps]
++    ca,cb=source(wa,ss),source(wb,ss)
++    ga,gb=project(ca,ss),project(cb,ss)
++    ja,ya,_,_,_=q.bessel(a,len(ga));jb,yb,_,_,_=q.bessel(b,len(ga))
++    Q=[yb[l]/ya[l] for l in range(len(ga))]
++    mismatch=[gb[l]-Q[l]*ga[l] for l in range(len(ga))]
++    transported=angular([Q[l]*ga[l] for l in range(len(ga))],ss,1)
++    allphi=angular(mismatch,ss,1)
++    # Difference between output and high-degree output is recorded, not dropped.
++    hiphi=angular([v if l>=129 else D(0) for l,v in enumerate(mismatch)],ss,1)
++    rows=[]
++    for val in ('1','2','4','6','8','10','12','16','20'):
++        w=D(val);vv=evaluate(allphi,w);hi=evaluate(hiphi,w)
++        bval=evaluate(cb,w);aval=evaluate(transported,w)
++        naive=alpha*alpha*evaluate(ca,alpha*w)
++        rows.append({'w':val,'full_mismatch':fmt(vv),'high_odd_mismatch':fmt(hi),
++                     'outer':fmt(bval),'transported_inner':fmt(aval),
++                     'log_abs_full_over_w':fmt(abs(vv).ln()/w) if vv else None,
++                     'full_over_exp_bw':fmt(vv/((b*w).exp())),
++                     'naive_dilation_error_over_full':fmt((aval-naive)/vv) if vv else None,
++                     'identity_roundoff_abs':fmt(abs(vv-bval+aval)),
++                     'scope':'Finite diagnostic only; larger w can exceed the degree cutoff window.'})
++    out={'kind':'ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM','N':N,'B':nb,'precision':prec,
++         'elementary_stop':'1e-225','root_stop':'1e-210','roots':[str(a),str(b)],
++         'all_lower_shells_of_finite_input':True,'rows':rows,
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++         'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest(),
++         'raw':{'first_inner_trace':[[str(z.r),str(z.i)] for z in x],
++                'wall_a':{k:[str(v) for v in wa[k]] for k in ('U','V','D','T')},
++                'wall_b':{k:[str(v) for v in wb[k]] for k in ('U','V','D','T')},
++                'rotated_g_a':[str(v) for v in ga],'rotated_g_b':[str(v) for v in gb],
++                'rotated_mismatch':[str(v) for v in mismatch]},
++         'scope':'No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim.'}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_signed_transform/transform_N{N}_P{prec}.json'
++    if dest.exists():raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({k:v for k,v in out.items() if k!='raw'},indent=2),flush=True)
++if __name__=='__main__':main()
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/analyze_diagnostics.py transform_N180_P400.json transform_N300_P500.json transform_N500_P600.json *> logs/relay001/continuation_016_signed_transform/analysis_180_300_500.stdout.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "Get-Content -LiteralPath data/relay001/continuation_016_signed_transform.refs/retrieval/18.5_E8.tex; Get-Content -LiteralPath data/relay001/continuation_016_signed_transform.refs/retrieval/10.49_E6.tex; Select-String -LiteralPath data/relay001/continuation_016_signed_transform.refs/retrieval/18.5.txt -Pattern '18.5.8','Jacobi','Legendre' -Context 2,4; Select-String -LiteralPath data/relay001/continuation_016_signed_transform.refs/retrieval/10.49.txt -Pattern '10.49.6','10.49.1','spherical Hankel' -Context 2,5" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 254ms:

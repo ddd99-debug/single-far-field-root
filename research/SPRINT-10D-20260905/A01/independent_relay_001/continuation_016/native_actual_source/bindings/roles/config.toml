@@ -1,0 +1,36 @@
+model = "gpt-6-astra"
+model_reasoning_effort = "ultra"
+personality = "pragmatic"
+
+[features]
+multi_agent = true
+
+[agents]
+default_subagent_model = "gpt-6-astra"
+default_subagent_reasoning_effort = "ultra"
+max_threads = 2
+max_depth = 1
+job_max_runtime_seconds = 3600
+
+[agents.subgoal-prover]
+description = "An agent that proves all the subgoals in a subgoal decomposition plan."
+config_file = "./agents/subgoal-prover.toml"
+
+[notice]
+hide_full_access_warning = true
+
+[notice.model_migrations]
+"gpt-5.2-codex" = "gpt-5.3-codex"
+"gpt-5.2" = "gpt-5.3-codex"
+"gpt-5.3-codex" = "gpt-5.4"
+"gpt-5.4" = "gpt-5.6-sol"
+
+[mcp_servers.reasoning_agent]
+command = "C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe"
+args = ["G:/RH_A01_20260908_001/publication/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/mcp/server.py"]
+cwd = "G:/RH_A01_20260908_001/publication/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/.codex"
+tool_timeout_sec = 3600
+
+[mcp_servers.reasoning_agent.env]
+VERIFY_PROOF_URL = "http://127.0.0.1:8093/verify"
+

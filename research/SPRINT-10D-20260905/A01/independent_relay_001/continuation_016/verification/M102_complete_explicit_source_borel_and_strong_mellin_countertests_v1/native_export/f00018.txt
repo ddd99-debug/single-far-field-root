@@ -1,0 +1,35 @@
+"""Compare complete fresh diagnostic artifacts with the restored input bytes."""
+from pathlib import Path
+import hashlib
+import json
+
+HERE = Path(__file__).resolve().parent
+RESTORED = HERE.parent / "restored"
+records = []
+for lane in ("angular", "algebra"):
+    source = RESTORED / lane
+    fresh = HERE / (lane + "_exec")
+    source_code = (source / "exact_checks.py").read_bytes()
+    fresh_code = (fresh / "exact_checks.py").read_bytes()
+    supplied_bytes = (source / "EXACT_OUTPUT.json").read_bytes()
+    fresh_bytes = (fresh / "EXACT_OUTPUT.json").read_bytes()
+    supplied = json.loads(supplied_bytes)
+    actual = json.loads(fresh_bytes)
+    assert source_code == fresh_code
+    assert supplied == actual
+    assert supplied_bytes == fresh_bytes
+    records.append({
+        "lane": lane,
+        "unchanged_source_bytes": True,
+        "complete_json_value_equal": True,
+        "complete_output_bytes_equal": True,
+        "code_sha256": hashlib.sha256(source_code).hexdigest(),
+        "output_sha256": hashlib.sha256(fresh_bytes).hexdigest(),
+        "output_byte_length": len(fresh_bytes),
+        "finite_scope_only": True,
+    })
+report = {"status": "EXACT_REPRODUCTION", "records": records}
+raw = json.dumps(report, indent=2) + "\n"
+with (HERE / "reproduction_comparison.json").open("x", encoding="utf-8", newline="\n") as handle:
+    handle.write(raw)
+print(raw, end="")

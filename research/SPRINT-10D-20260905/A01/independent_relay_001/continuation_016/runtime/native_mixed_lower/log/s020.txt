@@ -1,0 +1,171 @@
+"
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mixed_lower/INITIAL_ASSESSMENT.md b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mixed_lower/INITIAL_ASSESSMENT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..770dce30e6a7349e7e5e60b1832f20bc92249002
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mixed_lower/INITIAL_ASSESSMENT.md
+@@ -0,0 +1,27 @@
++# Original-first initial assessment
++
++Recorded after reading the actual workspace AGENTS.md and the complete authoritative task, before opening or listing any matching reference file. Native memory was initialized first. Assessment drafting time: 2026-09-10T16:28Z (filesystem save time is recorded separately).
++
++Problem id: relay001/continuation_016_mixed_lower.
++RH_MODE: RETHLAS_ONLY. Visibility: original problem and task only at this gate; matching staged references become allowed only after both saves. One lead; no delegation, other model call, or verifier call. Required configuration gpt-6-astra/ultra; effective backend identity UNVERIFIED.
++
++## Frozen alternatives
++For the already fixed k>0 and d in S^2, in R^3, the coefficient-one incident plane wave is exp(i k x dot d). For every bounded open C-infinity obstacle with connected exterior (without connectedness of obstacle or boundary or further geometric restrictions), alternative A is injectivity of the full complex far-field function for this one incidence and frequency. Alternative B requires two distinct such obstacles with exactly equal full complex far fields for this same incident wave. Neither auxiliary positivity nor restricted uniqueness establishes either alternative.
++
++## Independent preliminary assessment
++Equality of far fields suggests first recovering equality of the outgoing scattered fields in the unbounded common exterior through a precisely stated Rellich theorem and unique continuation. That standard reduction, still to be source-checked if used, does not itself identify inaccessible boundary components. The difficult geometric step is excluding two different admissible zero boundaries for the same physical total field. A real-frequency Helmholtz solution on a bounded region can vanish on its boundary; therefore an argument relying only on a bounded nodal region needs more than local PDE and Dirichlet data. Physical incidence, the connected exterior, and outgoing radiation must remain in any terminal dependency chain.
++
++Up to three distinct mechanisms are worth separating: (1) analytic continuation plus an obstruction to competing zero boundaries for a coefficient-one plane wave and outgoing scattered field; (2) coercivity/positive-type of a full signed source expression that is explicitly proved to encode the physical comparison; (3) construction of a shared physical total field with two smooth admissible zero boundaries. This lane selects mechanism (2) only as an auxiliary research route pending the supplied exact definitions. I have not read those definitions or inherited any acceptance.
++
++An error-transfer theorem could provide a quantitative comparison between a retained approximation and the true expression. Such a comparison is not a signed lower: a separate lower for the retained expression is necessary unless positivity of the full source can be proved directly. Small tails, pointwise positivity, and finite positive matrix samples each need not control all signed quadratic forms. Any uniform assertion must state exactly how support, bandwidth, polynomial degree, coefficient norms, and resolution are quantified.
++
++## Concrete first counterattack
++For a proposed H => signed lower C, keep H exactly and choose signed coefficients/polynomials which annihilate the leading positive part, so the retained oscillatory or mixed part decides the sign. Check the two-point positive-type determinant first (|K(t)| <= K(0)), then higher moment/Toeplitz minors and degree-growing near-null vectors. If the only available H is a truncation error estimate, subtract a small rank-one negative term on a null direction: proximity to a nonnegative form alone cannot imply nonnegativity without a quantified margin. This is a test blueprint, not a claimed counterexample to the still-unread actual retained kernel.
++
++For the original physical route, a bounded Dirichlet eigenfunction is an adverse auxiliary model against the inference 'a bounded zero boundary is impossible'; it is not a physical counterexample because incident-wave normalization and radiation have not been met. I will not silently replace those requirements.
++
++## First unresolved implication at this pre-reference gate
++The actual auxiliary hypotheses (not yet read) imply a signed lower for the actual retained-head approximant with the required uniform quantifiers, or imply positive-type of the actual full source directly.
++
++No theorem, source status, earlier verifier status, physical endpoint, or terminal conclusion is accepted here.
++
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mixed_lower/prepare_lane.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mixed_lower/prepare_lane.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..42ae6554952ac513c33b243151d1098f80126e61
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mixed_lower/prepare_lane.py
+@@ -0,0 +1,68 @@
++"""Lane-local source binding, exact source adaptation, and evidence structure audit."""
++from pathlib import Path
++import json, hashlib, difflib, datetime
++from fractions import Fraction
++ROOT=Path.cwd()
++PID="relay001/continuation_016_mixed_lower"
++REF=ROOT/"data"/(PID+".refs")
++OUT=ROOT/"results"/PID
++LOG=ROOT/"logs"/PID
++OUT.mkdir(parents=True,exist_ok=True); LOG.mkdir(parents=True,exist_ok=True)
++ARC=OUT/"archive"; ARC.mkdir(exist_ok=True)
++def sha(b): return hashlib.sha256(b).hexdigest()
++def save(path,raw):
++    if path.exists(): raise FileExistsError(path)
++    path.write_bytes(raw)
++binding=json.loads((REF/"REFS_BINDINGS.json").read_text(encoding="utf-8"))
++checks=[]
++for line in (REF/"CHECKSUMS.sha256").read_text().splitlines():
++    digest,rel=line.split(None,1); rel=rel.strip()
++    path=(REF/rel).resolve()
++    assert path.is_relative_to(REF.resolve())
++    raw=path.read_bytes()
++    assert sha(raw)==digest,(rel,sha(raw),digest)
++    checks.append({"path":str(path.relative_to(ROOT)),"bytes":len(raw),"sha256":digest})
++# Read every JSON evidence value, validate endpoint structures without treating labels as premises.
++evidence=[]
++for rel in ("complex_evidence/block_02_certificate.json","original_evidence/block_02_certificate.json","original_evidence/radial_head_check.json","complex_evidence/radial_interval_tests.json"):
++    data=json.loads((REF/rel).read_text(encoding="utf-8"))
++    if "blocks" in data:
++        scale=int(data["arithmetic_scale"])
++        assert int(data["computed_inverse_bound_numerator"])<13*scale
++        nr=0
++        for block in data["blocks"]:
++            assert len(block["degrees"])==len(block["pivots"])==len(block["multipliers"])==len(block["inverse_row_bound_numerators"])
++            for z in block["pivots"]+block["multipliers"]:
++                for lo,hi in z: assert int(lo)<=int(hi)
++            for num in block["inverse_row_bound_numerators"]: assert 0<int(num)<13*scale
++            nr+=len(block["degrees"])
++        assert Fraction(*map(int,data["tail_exact_rational"]))<Fraction(1,10**100)
++        evidence.append({"path":rel,"degree_rows_read":nr,"inverse_bound_numerator":data["computed_inverse_bound_numerator"],"interpretation":"Structure and exact recorded rational inequalities checked; fresh arithmetic execution supplies independent finite evidence."})
++    elif "rows" in data:
++        for row in data["rows"]:
++            for key in ("y_a","y_b","Q"):
++                lo,hi=map(int,row[key]); assert lo<=hi
++            lo,hi=map(int,row["y_a"]); assert lo>0 or hi<0
++        evidence.append({"path":rel,"degree_rows_read":len(data["rows"]),"interpretation":"Every inner divisor interval excludes zero; analytic low-divisor proof independently available."})
++    else: evidence.append({"path":rel,"samples_read":len(data["tests"]),"interpretation":"Conditional analytic-theorem instantiations, not a uniform-domain proof."})
++orig=(REF/"original_code/certify_blocks.py").read_bytes()
++comp=(REF/"complex_code/certify_blocks.py").read_bytes()
++diff="".join(difflib.unified_diff(orig.decode().splitlines(True),comp.decode().splitlines(True),fromfile="staged_original",tofile="staged_complex"))
++save(ARC/"staged_certificate_difference.diff",diff.encode())
++assert orig.replace(b"continuation_016_signed_transform",b"continuation_016_complex_order")==comp
++adaptations=[]
++for rel in ("complex_code/certify_blocks.py","original_code/quadratic_base.py","original_code/transform_checks.py","original_code/reduction_checks.py"):
++    raw=(REF/rel).read_bytes()
++    old=b"continuation_016_complex_order" if rel.startswith("complex_code") else b"continuation_016_signed_transform"
++    assert raw.count(old)==1,(rel,raw.count(old))
++    new=raw.replace(old,b"continuation_016_mixed_lower")
++    name=Path(rel).name
++    save(ARC/(name+".original"),raw)
++    save(OUT/name,new)
++    delta="".join(difflib.unified_diff(raw.decode().splitlines(True),new.decode().splitlines(True),fromfile=rel,tofile=name))
++    save(ARC/(name+".diff"),delta.encode())
++    adaptations.append({"staged":rel,"original_sha256":sha(raw),"executed":str((OUT/name).relative_to(ROOT)),"adapted_sha256":sha(new),"replacement_count":1,"change":"output destination only; mathematics and numerical logic unchanged"})
++report={"timestamp_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"complete_manifest_loaded":True,"bound_files":checks,"evidence_read":evidence,"adaptations":adaptations,"original_source_paths_followed":False}
++save(LOG/"source_binding_and_adaptation.json",(json.dumps(report,indent=2)+"\n").encode())
++print(json.dumps({"timestamp_utc":report["timestamp_utc"],"bound_files":len(checks),"evidence":evidence,"adaptations":adaptations},indent=2))
++
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command 'Get-Content -LiteralPath logs/relay001/continuation_016_mixed_lower/block_02.stdout.txt | Select-Object -First 65' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 176ms:
+{
+  "certificate_kind": "EXACT_INTEGER_INTERVAL_FINITE_BLOCK_PLUS_RATIONAL_TAIL",
+  "source_sha256": "f4bd8cb6543f88a16893409dbd7e44849663333e4c5c95db3fee603fc563a56e",
+  "block": "02",
+  "arithmetic_scale": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "endpoint_interpretation": "each stored endpoint integer is divided by arithmetic_scale",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "root_intervals": [
+    [
+      "449340945790906417530788092728032208221558387229004080289582396192695030000000000000000000000000000000000000000",
+      "449340945790906417530788092728032208221558387229004080289582396192695040000000000000000000000000000000000000000"
+    ],
+    [
+      "772525183693770716419506893306298662637815930461079118664932821672964500000000000000000000000000000000000000000",
+      "772525183693770716419506893306298662637815930461079118664932821672964510000000000000000000000000000000000000000"
+    ]
+  ],
+  "root_endpoint_function_intervals": [
+    [
+      [
+        "6402443449220833959996122159981419537112",
+        "6402443449220833959996122159981419538163"
+      ],
+      [
+        "-37458608756183952991486904875424038251328",
+        "-37458608756183952991486904875424038250298"
+      ]
+    ],
+    [
+      [
+        "-1289163635082723307363767905641444430450",
+        "-1289163635082723307363767905641444428045"
+      ],
+      [
+        "75324148504585532144072906534568343844948",
+        "75324148504585532144072906534568343847394"
+      ]
+    ]
+  ],
+  "all_d_0_through_131_certified_nonzero": true,
+  "finite_head_degrees": [
+    2,
+    129
+  ],
+  "finite_inverse_norm_bound": "1000000 (complex l1 coefficient norm)",
+  "sharper_inverse_bound_rational": "13",
+  "computed_inverse_bound_numerator": "1290895963803409619158796325908867589164476620047623324326475672206560275204328465338342487524576939611858352622",
+  "tail_operator_bound": "1e-100",
+  "neumann_product_bound": "1e-94",
+  "scope": "Exact finite inequalities for M02, M13, M24 or M35; uniform infinite-tail argument is separate proof text. No nonlinear pair, original alternative, or verifier acceptance."
+}
+
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/logs/relay001/continuation_016_mixed_lower/search_arxiv_01.json b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/logs/relay001/continuation_016_mixed_lower/search_arxiv_01.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0004b05079123cd682a11978586f4f6cc09c9266
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/logs/relay001/continuation_016_mixed_lower/search_arxiv_01.json
+@@ -0,0 +1 @@
++{"content":[{"type":"text","text":"

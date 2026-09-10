@@ -1,0 +1,251 @@
+",
++        "arxiv_id": "0812.1219",
++        "theorem_id": "Lemma 3"
++      }
++    ],
++    "endpoint": "https://leansearch.net/thm/search"
++  },
++  "isError": false
++}
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/INITIAL_ASSESSMENT.md b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/INITIAL_ASSESSMENT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..c3b3c70796873f7d935e5164dcefd70506c7ad6e
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/INITIAL_ASSESSMENT.md
+@@ -0,0 +1,34 @@
++# Original-first initial assessment
++
++Problem id: relay001/continuation_016_mellin_borel
++RH_MODE: RETHLAS_ONLY
++Visibility at assessment: native AGENTS.md and complete task markdown only, plus the local immediate-conclusions skill. No matching reference directory listing or file has been opened.
++Requested lead: gpt-6-astra / ultra. Effective backend identity: UNVERIFIED.
++One lead, no helpers, no verifier, no verified output.
++
++## Original alternatives and quantifiers
++
++At the already fixed k>0 and d in S^2, with the coefficient-one incident plane wave exp(ik x dot d), either prove equality of the full complex far field implies equality of EVERY pair of bounded smooth sound-soft obstacles with connected exterior, without connectedness of the obstacles or their boundaries and without geometric/spectral restrictions; or construct two distinct admissible obstacles for the same k,d and exactly equal far fields. A restricted uniqueness result or an auxiliary entire-function theorem is not either alternative.
++
++## Independent initial reasoning
++
++The natural first reduction to inspect is equality of the physical total fields in the unbounded component of the common exterior, using the exact outgoing uniqueness theorem. This reduction alone leaves possibly bounded complementary regions and does not determine the unknown boundaries. Any argument integrating over a region between boundaries must allow k^2 to be a Dirichlet eigenvalue; that is permitted by the problem. No spectral nonresonance may be inserted. Equality of exterior solutions also does not by itself prove that a putative new nodal boundary is smooth, bounds an open set with connected exterior, or leaves the field outgoing with the same incident amplitude.
++
++Three mechanisms worth distinguishing are: (1) exclude or construct an additional closed zero surface of the same physical total field; (2) propagate geometric boundary information through analytic continuation and singularities; (3) derive a sharp analytic growth obstruction in an explicitly defined auxiliary response and then justify a map from that obstruction to physical geometry. These are possibilities, not established implications. The task's Mellin/Borel terminology suggests the third may be assigned, but I have not read its definitions or source proofs. I cannot infer the forced function, admissible endpoint, or required lower bound before those definitions.
++
++An auxiliary growth route can at most establish a theorem about its precise forced analytic object until the physical bridge is proved. Generic coefficients, a freely chosen initial head, finite truncations, absolute-value majorants, or floating-point growth do not establish a signed lower bound for the prescribed full value. A proof of a local Mellin singularity must additionally justify the full continuation and show that every other signed contribution fails to cancel it.
++
++## Concrete first counterattack
++
++Attack the candidate implication 'same exterior field plus a bounded intervening zero-boundary region forces that field to vanish': keep the fixed positive k, allow a bounded domain whose Dirichlet spectrum contains k^2, and use a nonzero Dirichlet eigenfunction. This defeats the bare bounded-domain uniqueness step, although it is not a physical obstacle counterexample because extending it to one coefficient-one incident wave plus an outgoing scattered field is an additional unsolved requirement.
++
++For the auxiliary route, once its actual definitions are known, test the critical H=>C by retaining every forced coefficient and comparing the full signed response to its purported dominant endpoint contribution. Try to exhibit an exact cancellation or a boundary term overlooked by a local transform, before attempting a singularity/lower-bound proof. A free-head counterexample may diagnose an invalid generic lemma but must not replace this forced-value test.
++
++## Initial status and next dependency
++
++No original alternative is proved or refuted. First preliminary unresolved implication: common physical exterior field => exclusion (or admissible construction) of a second smooth closed zero boundary. The assigned auxiliary first arrow will be fixed after the saved gate and complete staged-reference audit.
++
++## Reproducibility
++
++Read AGENTS.md and data/relay001/continuation_016_mellin_borel.md; initialize native memory for this exact problem id; save this assessment to native immediate_conclusions and this file before opening any matching reference file. The native append response and actual filesystem save timestamps are recorded separately in gate events and GATE_RECORD.json.
++
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/endpoint_exact_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/endpoint_exact_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..8863c1df9159905f245ef1c929103bc11bef3b68
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/endpoint_exact_checks.py
+@@ -0,0 +1,30 @@
++"""Finite rational algebra and exact actual-radius constants; no asymptotic fit."""
++from pathlib import Path
++from fractions import Fraction as F
++import json,hashlib,datetime,sys
++import certify_blocks as ci
++ROOT=Path.cwd().resolve();OUT=ROOT/'results/relay001/continuation_016_mellin_borel';LOG=ROOT/'logs/relay001/continuation_016_mellin_borel'
++tests=[]
++for a,b in [(F(4),F(8)),(F(9,2),F(31,4)),(F(3),F(5))]:
++    c=(a/b)**2;beta=b*b/a;cB=a*a/(b*(1-c))
++    for z in [F(1,10),F(1,100),F(1,1000)]:
++        rb=-2*(1-c)/(c*b)*(2+z)/(2+3*z)+8*z/(b*(2+3*z)*(2+z))
++        residual=-2-cB*rb
++        exact=-4*z*(2+(1-c)*z)/((1-c)*(2+3*z)*(2+z))
++        assert residual==exact
++        tests.append({'a':str(a),'b':str(b),'inverse_degree':str(z),'outer_residual':str(residual),'closed_rational_expression':str(exact)})
++    d=(b*b-a*a)/4+beta*beta*(c-1)/4
++    assert d==-(b*b-a*a)**2/(4*a*a)
++    assert (a/b)**2*d/b==-(b*b-a*a)**2/(4*b**3)
++a,_=ci.root_interval('4.4934094579090641753078809272803220822155838722900408028958239619269503')
++b,_=ci.root_interval('7.7252518369377071641950689330629866263781593046107911866493282167296450')
++ja,_,_=ci.bessel(a,2);jb,_,_=ci.bessel(b,2)
++Aa,Ab=ja[0],jb[0];alpha=a/b;c=alpha*alpha
++Lambda=ci.I(2)*(b/Ab-b**4/(a**3*Aa))
++positive_W_constant=Lambda/(b*(ci.I(1)-c))
++radial_d=-(b*b-a*a)**2/(ci.I(4)*a*a)
++log_constant=(b*b-a*a)**2/(ci.I(4)*b**3)
++assert Aa.hi<0<Ab.lo and Lambda.lo>0 and positive_W_constant.lo>0 and radial_d.hi<0 and log_constant.lo>0
++report={'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'python':sys.version,'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'interval_arithmetic_source_sha256':hashlib.sha256((OUT/'certify_blocks.py').read_bytes()).hexdigest(),'rational_identity_checks':tests,'radial_defect_algebra_cases':3,'scale':str(ci.Q),'root_intervals':[a.out(),b.out()],'constants':{'A_a':Aa.out(),'A_b':Ab.out(),'Lambda':Lambda.out(),'Lambda_over_b_one_minus_c':positive_W_constant.out(),'radial_relative_1_over_n_coefficient':radial_d.out(),'radial_Borel_log_coefficient':log_constant.out()},'scope':'Exact finite constants and rational identities only. No computed coefficient of the forced infinite W or Psi0, no signed-growth certificate, no verifier.'}
++p=LOG/'endpoint_exact_checks.json';assert not p.exists();p.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(report,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..49ccb2e62d76b5a9b2b0b54926fb61b3066f9933
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/prepare_sources.py
+@@ -0,0 +1,84 @@
++"""Confined byte binding, full structural evidence audit, and pre-run adaptation."""
++from pathlib import Path
++from fractions import Fraction
++import hashlib,json,difflib,datetime
++ROOT=Path.cwd().resolve()
++PID='relay001/continuation_016_mellin_borel'
++REF=ROOT/'data'/f'{PID}.refs'
++OUT=ROOT/'results'/PID
++LOG=ROOT/'logs'/PID
++def sha(b):return hashlib.sha256(b).hexdigest()
++def save(p,b):
++    p=p.resolve();assert p.is_relative_to(OUT) or p.is_relative_to(LOG)
++    p.parent.mkdir(parents=True,exist_ok=True)
++    assert not p.exists(),str(p)
++    p.write_bytes(b)
++bindings=[]
++for line in (REF/'CHECKSUMS.sha256').read_text(encoding='utf-8-sig').splitlines():
++    expected,name=line.split(None,1);name=name.strip().replace('\\','/')
++    p=(REF/name).resolve();assert p.is_relative_to(REF)
++    b=p.read_bytes();assert sha(b)==expected.lower(),name
++    bindings.append({'path':str(p.relative_to(ROOT)),'bytes':len(b),'sha256':sha(b)})
++manifest=json.loads((REF/'REFS_BINDINGS.json').read_text(encoding='utf-8-sig'))
++# Check every staged binding; origin paths are never resolved or read.
++manifest_checked=[]
++def walk(v):
++    if isinstance(v,dict):
++        if 'staged_relative_path' in v:
++            p=(REF/v['staged_relative_path']).resolve();assert p.is_relative_to(REF)
++            b=p.read_bytes();assert len(b)==v['bytes'] and sha(b)==v['sha256']
++            manifest_checked.append(v['staged_relative_path'])
++        for x in v.values():walk(x)
++    elif isinstance(v,list):
++        for x in v:walk(x)
++walk(manifest)
++evidence=[]
++for p in sorted(REF.rglob('*.json')):
++    j=json.loads(p.read_text(encoding='utf-8-sig'))
++    def leaves(v):
++        if isinstance(v,dict):return sum(leaves(x) for x in v.values())
++        if isinstance(v,list):return sum(leaves(x) for x in v)
++        return 1
++    row={'path':str(p.relative_to(REF)),'all_leaf_values_parsed':leaves(j),'sha256':sha(p.read_bytes())}
++    if isinstance(j,dict) and j.get('block')=='02' and 'blocks' in j:
++        Q=int(j['arithmetic_scale']);assert Q==10**110
++        def interval(v):
++            lo,hi=map(int,v);assert lo<=hi;return lo,hi
++        roots=[interval(v) for v in j['root_intervals']]
++        assert Fraction(4)<Fraction(roots[0][0],Q)<Fraction(roots[0][1],Q)<Fraction(9,2)
++        assert Fraction(77,10)<Fraction(roots[1][0],Q)<Fraction(roots[1][1],Q)<8
++        for pair in j['root_endpoint_function_intervals']:
++            lo,hi=map(interval,pair);assert lo[1]<0<hi[0] or hi[1]<0<lo[0]
++        degrees=[];nrows=0;mx=0
++        for block in j['blocks']:
++            ns=block['degrees'];assert ns==list(range(2+block['parity'],130,2))
++            assert len(ns)==len(block['pivots'])==len(block['multipliers'])==len(block['inverse_row_bound_numerators'])
++            for piv in block['pivots']:
++                re,im=map(interval,piv);assert not(re[0]<=0<=re[1] and im[0]<=0<=im[1])
++            for z in block['multipliers']:
++                for v in z:interval(v)
++            for value in block['inverse_row_bound_numerators']:
++                value=int(value);assert 0<value<13*Q;mx=max(mx,value)
++            degrees+=ns;nrows+=len(ns)
++        assert sorted(degrees)==list(range(2,130))
++        assert mx==int(j['computed_inverse_bound_numerator'])
++        assert Fraction(*map(int,j['tail_exact_rational']))<Fraction(1,10**100)
++        row.update({'all_rows_checked':nrows,'all_pivots_exclude_zero':True,'maximum_inverse_numerator':str(mx),'scale':str(Q),'mathematical_scope':'Stored enclosures structurally checked; rerun source independently supplies arithmetic.'})
++    evidence.append(row)
++adapt=[]
++for name,dest in [('mixed_code/certify_blocks.py','certify_blocks.py'),('local_mellin/exact_attacks.py','local_mellin_exact.py')]:
++    original=(REF/name).read_bytes();new=original
++    if 'certify' in name:
++        old=b'continuation_016_mixed_lower';assert new.count(old)==1
++        new=new.replace(old,b'continuation_016_mellin_borel')
++    else:
++        assert new.count(b"with_name('exact_output.json')")==1
++        new=new.replace(b"with_name('exact_output.json')",b"with_name('local_mellin_exact_output.json')")
++    save(OUT/'archive'/('staged_'+dest),original)
++    save(OUT/dest,new)
++    diff=''.join(difflib.unified_diff(original.decode().splitlines(True),new.decode().splitlines(True),fromfile=name,tofile=dest))
++    save(OUT/'archive'/(dest+'.adaptation.diff'),diff.encode())
++    adapt.append({'source':name,'original_sha256':sha(original),'adapted':str((OUT/dest).relative_to(ROOT)),'adapted_sha256':sha(new),'diff':str((OUT/'archive'/(dest+'.adaptation.diff')).relative_to(ROOT))})
++report={'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'bindings':bindings,'manifest_staged_entries_checked':manifest_checked,'complete_json_structure_checks':evidence,'adaptations_saved_before_execution':adapt,'scope':'No status or source label is a proof premise. No origin path read. No source executed by this preparation script.'}
++save(LOG/'source_binding_and_adaptation.json',(json.dumps(report,indent=2)+'\n').encode())
++print(json.dumps({'bound_files':len(bindings),'manifest_entries':len(manifest_checked),'json_files_fully_parsed':len(evidence),'adaptations':adapt},indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/retrieve_definitions.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/retrieve_definitions.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..7659db0eb13a33b5ad60e0e1379a4668be8f8cae
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/retrieve_definitions.py
+@@ -0,0 +1,33 @@
++from pathlib import Path
++from urllib.request import urlopen,Request
++from html.parser import HTMLParser
++import hashlib,json,datetime,traceback
++ROOT=Path.cwd().resolve();PID='relay001/continuation_016_mellin_borel'
++DEST=ROOT/'data'/f'{PID}.refs'/'retrieval';DEST.mkdir(parents=True,exist_ok=True)
++class Text(HTMLParser):
++    def __init__(self):super().__init__();self.parts=[];self.skip=0
++    def handle_starttag(self,tag,attrs):
++        if tag in ('script','style'):self.skip+=1
++        if self.skip:return
++        a=dict(attrs)
++        if 'alttext' in a:self.parts.append('\n'+a['alttext']+'\n')
++        if tag in ('p','div','tr','section','h1','h2','h3'):self.parts.append('\n')
++    def handle_endtag(self,tag):
++        if tag in ('script','style') and self.skip:self.skip-=1
++    def handle_data(self,data):
++        if not self.skip:self.parts.append(data)
++rows=[]
++for page in ['10.2','10.4','10.47','5.5','5.9']:
++    url='https://dlmf.nist.gov/'+page
++    row={'url':url,'start_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
++    try:
++        with urlopen(Request(url,headers={'User-Agent':'mathematical-source-audit'}),timeout=45) as response:
++            raw=response.read();row['http_status']=response.status;row['final_url']=response.url
++        html=DEST/f'DLMF_{page}.html';assert not html.exists();html.write_bytes(raw)
++        parser=Text();parser.feed(raw.decode('utf-8'));text='\n'.join(line.strip() for line in ''.join(parser.parts).splitlines() if line.strip())+'\n'
++        txt=DEST/f'DLMF_{page}.txt';assert not txt.exists();txt.write_text(text,encoding='utf-8')
++        row.update({'html':str(html.relative_to(ROOT)),'html_sha256':hashlib.sha256(raw).hexdigest(),'text':str(txt.relative_to(ROOT)),'text_sha256':hashlib.sha256(txt.read_bytes()).hexdigest()})
++    except Exception:
++        row['failure']=traceback.format_exc()
++    row['end_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat();rows.append(row);print(json.dumps(row),flush=True)
++p=DEST/'RETRIEVAL.json';assert not p.exists();p.write_text(json.dumps(rows,indent=2)+'\n',encoding='utf-8')
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/run_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/run_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81067eda50f9b4b90496557912b2978db8e916a0
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_mellin_borel/run_checks.py
+@@ -0,0 +1,16 @@
++from pathlib import Path
++import subprocess,sys,hashlib,json,datetime
++ROOT=Path.cwd().resolve();PID='relay001/continuation_016_mellin_borel'
++OUT=ROOT/'results'/PID;LOG=ROOT/'logs'/PID
++cmds=[('m02',[str(OUT/'certify_blocks.py'),'02']),('local_mellin',[str(OUT/'local_mellin_exact.py')])]
++rows=[]
++for name,args in cmds:
++    start=datetime.datetime.now(datetime.timezone.utc).isoformat()
++    command=[sys.executable,'-Xutf8','-B']+args
++    result=subprocess.run(command,cwd=ROOT,capture_output=True)
++    for suffix,data in [('stdout',result.stdout),('stderr',result.stderr)]:
++        path=LOG/f'{name}.{suffix}.txt';assert not path.exists();path.write_bytes(data)
++    row={'name':name,'command':command,'start_utc':start,'end_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'returncode':result.returncode,'source_sha256':hashlib.sha256(Path(args[0]).read_bytes()).hexdigest(),'stdout_sha256':hashlib.sha256(result.stdout).hexdigest(),'stderr_sha256':hashlib.sha256(result.stderr).hexdigest()}
++    rows.append(row);print(json.dumps(row),flush=True)
++path=LOG/'execution.json';assert not path.exists();path.write_text(json.dumps(rows,indent=2)+'\n',encoding='utf-8')
++if any(r['returncode'] for r in rows):sys.exit(1)
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command '$start=(Get-Date).ToUniversalTime().ToString('"'o'); & 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' -Xutf8 -B results/relay001/continuation_016_mellin_borel/endpoint_exact_checks.py 1> logs/relay001/continuation_016_mellin_borel/endpoint_exact_checks.stdout.txt 2> logs/relay001/continuation_016_mellin_borel/endpoint_exact_checks.stderr.txt; "'$rc=$LASTEXITCODE; [ordered]@{start_utc=$start;end_utc=(Get-Date).ToUniversalTime().ToString('"'o');returncode="'$rc;command='"'permitted python -Xutf8 -B results/relay001/continuation_016_mellin_borel/endpoint_exact_checks.py'} | ConvertTo-Json | Set-Content -LiteralPath logs/relay001/continuation_016_mellin_borel/endpoint_execution.json -Encoding utf8; Get-Content -LiteralPath logs/relay001/continuation_016_mellin_borel/endpoint_execution.json,logs/relay001/continuation_016_mellin_borel/endpoint_exact_checks.stderr.txt -Raw" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 274ms:
+{
+  "start_utc": "2026-09-10T17:31:41.0070173Z",
+  "end_utc": "2026-09-10T17:31:41.1148690Z",
+  "returncode": 0,
+  "command": "permitted python -Xutf8 -B results/relay001/continuation_016_mellin_borel/endpoint_exact_checks.py"
+}
+
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command 'Get-Content -LiteralPath data/relay001/continuation_016_mellin_borel.refs/retrieval/DLMF_10.47.txt | Select-Object -First 455; Get-Content -LiteralPath data/relay001/continuation_016_mellin_borel.refs/retrieval/DLMF_5.9.txt | Select-Object -First 150' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 205ms:

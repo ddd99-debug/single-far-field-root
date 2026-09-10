@@ -1,0 +1,20 @@
+--- assemble_packet.py
++++ assemble_packet_v2.py
+@@ -49,7 +49,7 @@
+ immediate=[json.loads(s) for s in (MEM/'immediate_conclusions.jsonl').read_text(encoding='utf-8').splitlines() if s.strip()]
+ first=next(x for x in immediate if x['record'].get('kind')=='mandatory_original_first_initial_assessment')
+ events=[json.loads(s) for s in (MEM/'events.jsonl').read_text(encoding='utf-8').splitlines() if s.strip()]
+-gate=next(x for x in events if x['record'].get('event')=='both_original_first_saves_completed_before_any_matching_reference_access')
++gate=next(x for x in events if x.get('record',{}).get('event')=='both_original_first_saves_completed_before_any_matching_reference_access')
+ assert sha((HERE/'INITIAL_ASSESSMENT.md').read_bytes()).upper()==gate['record']['assessment_sha256']
+ putj('GATE_RECEIPT.json',{'problem_id':PID,'native_memory_save':first['timestamp_utc'],
+  'assessment_file_save_utc':gate['record']['assessment_save_utc'],
+@@ -58,7 +58,7 @@
+  'both_saves_recorded_before_reference_access_utc':gate['timestamp_utc'],
+  'first_matching_content_read':'LANE_OBJECTIVE.md, REFERENCE_SCOPE.md, FIRST_READ_INDEX.md, in the subsequent sequential tool operation',
+  'effective_backend_identity':'UNVERIFIED','helpers':0,'verifier_calls':0})
+-for a,b in [('owned_checks_v1.py','owned_checks_v2.py'),('owned_checks_v2.py','owned_checks_v3.py')]:
++for a,b in [('owned_checks_v1.py','owned_checks_v2.py'),('owned_checks_v2.py','owned_checks_v3.py'),('assemble_packet.py','assemble_packet_v2.py')]:
+     aa=(HERE/a).read_text(encoding='utf-8').splitlines(keepends=True)
+     bb=(HERE/b).read_text(encoding='utf-8').splitlines(keepends=True)
+     put(a[:-3]+'_to_'+b[:-3]+'.diff',''.join(difflib.unified_diff(aa,bb,fromfile=a,tofile=b)))

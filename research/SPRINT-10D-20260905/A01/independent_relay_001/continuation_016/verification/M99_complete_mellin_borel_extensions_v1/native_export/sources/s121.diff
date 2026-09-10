@@ -1,0 +1,20 @@
+--- new_exact_tests.py
++++ new_exact_tests_v2.py
+@@ -34,7 +34,7 @@
+     assert borel(prod(e,p))==applied
+     # Reflection uses -Bf(-zeta), not +Bf(-zeta).
+     reflected={j:(-1)**j*v for j,v in p.items()}
+-    br={k:-((-1)**k)*v for k,v in B.items()}
++    br={k:-(1 if k%2==0 else -1)*v for k,v in B.items()}
+     assert borel(reflected)==br
+     cases.append({"degree":n,"B_L_identity":True,"B_product_identity":True,"B_reflection_identity":True})
+ a,_=ci.root_interval("4.4934094579090641753078809272803220822155838722900408028958239619269503")
+@@ -55,7 +55,7 @@
+ assert (za-zb).lo>0
+ # Actual recurrence excludes the finite perturbation: p2 != 0.
+ q4=hb[4]/ha[4];d2=q4.conj()-q2.conj()
+-p2=ci.I(F(1,5))*(q2-q2.conj())/d2
++p2=(q2-q2.conj())*ci.I(F(1,5))/d2
+ assert p2.r.lo>0 or p2.r.hi<0 or p2.i.lo>0 or p2.i.hi<0
+ def lower_magnitude(z):
+     def bound(i):

@@ -1,0 +1,35 @@
+"""Extract only the present request, preserving original prompt separately.
+
+This is mechanical packet extraction, not proof segmentation or verification.
+"""
+from pathlib import Path
+import hashlib, json, re
+
+ROOT = Path(__file__).resolve().parent
+raw = (ROOT / 'prompt.md').read_bytes()
+prompt = raw.decode('utf-8').replace('\r\n', '\n')
+prefix = 'Run_id: 20260910T213953Z_72acfb11afe8. Statement: '
+suffix = '\n\nUse AGENTS.md to verify the above proof for the statement.'
+assert prompt.startswith(prefix) and prompt.endswith(suffix)
+body = prompt[len(prefix):-len(suffix)]
+statement, proof = body.split('. Proof:\n', 1)
+request = {'statement': statement, 'proof': proof}
+archive_marker = '# Complete accompanying file: SOURCE_BYTES.json\n\n```text\n'
+archive_text = proof.split(archive_marker, 1)[1].split('\n```', 1)[0]
+archive = json.loads(archive_text)
+decoder_marker = '# Complete accompanying file: decode_complete_sources.py\n\n```python\n'
+decoder = proof.split(decoder_marker, 1)[1].split('\n```', 1)[0]
+output = ROOT / 'packet'
+output.mkdir(exist_ok=False)
+for name, data in [('request.json', (json.dumps(request, ensure_ascii=False, indent=2)+'\n').encode()),
+                   ('SOURCE_BYTES.json', archive_text.encode()),
+                   ('display_decoder.py', decoder.encode())]:
+    (output / name).write_bytes(data)
+receipt = {'prompt_bytes': len(raw), 'prompt_sha256': hashlib.sha256(raw).hexdigest(),
+           'statement_characters': len(statement), 'proof_characters': len(proof),
+           'prefix_characters_requested': archive['proof_prefix_characters'],
+           'actual_prefix_sha256': hashlib.sha256(proof[:archive['proof_prefix_characters']].encode()).hexdigest(),
+           'expected_prefix_sha256': archive['proof_prefix_utf8_sha256'],
+           'scope': 'Only current-run supplied prompt. CRLF transport converted to LF for logical request extraction, original prompt preserved.'}
+(output / 'EXTRACTION_RECEIPT.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')
+print(json.dumps(receipt, indent=2))
