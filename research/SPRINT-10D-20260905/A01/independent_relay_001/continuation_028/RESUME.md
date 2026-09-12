@@ -1,0 +1,3 @@
+# C028 continuation
+
+Original Goal ACTIVE/UNRESOLVED. Read native_phase_014 RESULT/RESUME/NET/ACCEPT and complete S/P/req1/resp1 plus S2/P2/req2/resp2. Both actual fresh requests correct, zero errors/gaps, for specified exposed spherical contacts and local all-order jet assertions only. The plus-distance equal-radius case is NOT COVERED. Whole original uniqueness, separated zero walls and an exact physical counterpair remain unresolved. Full B dependency, failed downstream uses and exact finite jet diagnostics are preserved. TAN/LIMIT/EX and A60 next resonance are author-only. Phase015 continues the same explicit Astra/ultra session autonomously toward the original target. B remains paused; no Goal/control change.
