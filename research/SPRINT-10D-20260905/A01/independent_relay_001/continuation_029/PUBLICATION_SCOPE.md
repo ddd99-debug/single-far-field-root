@@ -1,0 +1,9 @@
+# C029 publication scope
+
+The immutable phase015 packet preserves all four actual complete statements/proofs, exact requests/responses, carrying certificate programs and their complete outputs, exploratory source/output pairs, unsubmitted drafts, failed hypotheses, repairs, author acceptance, incremental research map and dependency graph. P5 contains the complete carrying proof; hashes and old verdicts are not premises. Execution bindings independently match exact UTF-8 bytes and both response representations. Scope acceptance was performed by the explicit Astra/ultra author and fresh verifier, not by the outer execution role.
+
+The strongest theorem determines each reference in a restricted infinite-dimensional C3-open class near B_(4/k)(c) among ALL original admissible competitors under the SAME fixed coefficient-one plane. It does not determine arbitrary first obstacles and is not an original counterpair. The neighborhood epsilon is existential, not a numerically certified deformation radius. The known second-eigenvalue principle and earlier zero-free family are identified in RESEARCH_MAP; no exhaustive literature novelty claim is made.
+
+The full downloaded third-party papers/extractions and raw search responses stay in the frozen private source set, together with download and duplicate response/author materializer scripts. The exact export/exclusion manifest records every source. Those exclusions do not remove any carrying proof from P5. Native phase016 is ongoing: only its launch evidence is included, with no mathematical verdict transferred from phase015. Unexposed backend identity remains UNVERIFIED; no new Horizon/Lean result or final nonauthor original-goal audit is claimed.
+
+Original Goal ACTIVE / UNRESOLVED. Same author branch and PR91; update only the author's existing Issue89 report. No B/control/Goal mutation, merge, installation, model change or quota operation.

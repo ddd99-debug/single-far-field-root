@@ -1,0 +1,18 @@
+# Phase015 terminal resume — same original session
+
+Terminal verdict CHECKPOINT; original Goal UNRESOLVED. No Goal/control mutation. Device A, RETHLAS_ONLY, configured Astra/ultra lead and fresh independent verifier, backend UNVERIFIED. Earlier phases and inputs remain frozen. All phase015 submissions, failed attempts, drafts and outputs must remain immutable after root pins them.
+
+Read RESULT/NET/ACCEPT, then exact S5/P5/req5/resp5 for the strongest result. P5 contains the complete P4 carrying proof and actual certificate code/output. Actual requests1,3,4,5 all returned correct0 errors0 gaps. req2 and req2b were NEVER submitted. BIND checks exact strings and both returned representations; no old verdict or hash is a mathematical premise.
+
+Strongest physical result: an infinite-dimensional C3-open class of actual nonspherical C-infinity reference obstacles near B_(4/k)(c) has singleton full far-field fibers against ALL original admissible competitors at the same fixed k,d and coefficient-one plane. Its proof uses a general criterion: zero-free exterior U0 forces D1 subset D0, and lambda2(D0)>k² excludes a proper competitor using the two independent real physical fields. The latter spectral principle is established background, not new here. ann4 proves the complete reference field zero-free and spec proves lambda2(B4)>1. No restriction is imposed on the competitor.
+
+STAB/P5 execute the next nonlinear physical step: exact transparent outgoing boundary at r8 with fixed plane datum, bounded inverse on the fixed annulus, uniform H3/C1 pullback estimates through the whole real wall, H2 trace/full-mode infinity control and spectral min-max stability. Every reference is solved with the original plane, not an auxiliary incidence. The epsilon is proved to exist but is not a numerical radius for the C3 neighborhood. No C-infinity derivative bounds beyond C3, analytic path, finite jet or finite-dimensional shape parameter is required.
+
+The modulus bound and global HB repair failed on actual selected fields; FAIL preserves their scopes and precision/encoding repairs. The complete current sign remains unclassified, and none of these tests excludes older canonical affine/exponential-gap families. No new argument transports an arbitrary same-data pair into this reference regime. Phase009 finiteness remains distinct from singleton. Phase013 already supplied a particular zero-free nonspherical small-obstacle family; it is not a dependency here. RESEARCH_MAP contains the bounded comparison with that statement, C017, Ikehata/Gintides and Potthast.
+
+Exactly one first open original physical arrow:
+Exclude an actual distinct admissible same-data pair for the original fixed coefficient-one plane whose two members are not covered by the proved zero-free-exterior/second-eigenvalue reference criterion; an exact admissible such pair would instead settle the counterexample alternative.
+
+This checkpoint follows a completed substantive physical proof package, not an invented claim that all methods are exhausted. A subsequent route must address an actual pair outside the present reference criterion or realize an exact original counterpair; it need not retain this method. Do not replay the refuted positivity arguments or infer full-class uniqueness from this open class. Original completion still requires every original condition and the proper final nonauthor audit.
+
+AUDIT checks the exact original input and full inventoried phase014 packet unchanged; CHECKSUMS records every new file. No support agent/B, Git/publication, model/settings/services, installs, quotas, control or Goal operations occurred. No Horizon/Lean result is asserted. All local tools used installed components only. Root handles publication.
