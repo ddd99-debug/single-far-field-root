@@ -1,0 +1,1 @@
+P2d.md and req2d.json preserve the exact UNsubmitted first materialization of request2. They were deterministically reconstructed from the two subsequent notation/path edits and match the SHA256 values printed at that first materialization. Actual request2 is req2.json, with the explicit a_*,c_*,E_l definitions and correct current raw-log path. No verdict belongs to req2d.
