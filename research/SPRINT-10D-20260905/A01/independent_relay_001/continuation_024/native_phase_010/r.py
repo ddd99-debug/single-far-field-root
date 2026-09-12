@@ -1,0 +1,23 @@
+from pathlib import Path
+p=Path(__file__).resolve().parent
+if not str(p).startswith('\\\\?\\'): p=Path('\\\\?\\'+str(p))
+s=r'''# Test of a nonradial nested continuation from the scalar pair
+
+Post-request author reasoning, NOT part of req1 and not claimed independently verified. This is a path test with explicit extra hypotheses, not a restriction imposed on original uniqueness.
+
+Suppose one tries to repair the scalar pair using arbitrary nonradial entire incidences, arbitrary nonradial outgoing fields and moving nested walls. Require a continuous parameter interval, strictly nested walls whose intervening shells Omega_s stay bounded, connected and smooth, with local C1-continuous diffeomorphisms between nearby closed shells. Suppose at every parameter there is a nonzero common entire-incidence/outgoing total field, so its shell restriction is a nonzero Dirichlet eigenfunction at the same fixed k^2. At one parameter use the pair in S/P, whose first shell eigenvalue is exactly k^2 and simple.
+
+Then k^2 must remain the first eigenvalue throughout such an interval. Here is the full spectral argument behind this author test. Pull back the Dirichlet and L2 forms by the shell diffeomorphisms. C1 continuity and nonvanishing Jacobians give relative inequalities (1-epsilon)a_s<=a_t<=(1+epsilon)a_s and similarly for the mass form b, with epsilon tending to zero. The min-max quotients therefore make each ordered eigenvalue lambda_j continuous. The existence of the ordered spectrum follows from compactness of H_0^1 into L2 on a bounded shell: extend by zero to a fixed cube and use its sine series, whose high-frequency L2 tails are bounded by the H1 norm divided by the squared cutoff. The usual variational construction on successive orthogonal complements then gives the ordered eigenvalues and min-max formula.
+
+The first eigenvalue of each connected smooth shell is simple. A variational minimizer can be replaced by its absolute value without changing its energy or norm. The Euler equation and interior elliptic regularity make this nonnegative eigenfunction smooth inside. It is superharmonic since -Delta v=lambda_1 v>=0; the ball mean-value inequality implies that an interior zero forces it to vanish in a ball and hence everywhere. Thus v>0. The compact-support ground-state identity and H_0^1 density from P.md then show that its eigenspace has dimension one. In particular lambda_2>lambda_1.
+
+Let T be the parameter set where lambda_1=k^2. This set is closed by continuity and is nonempty at the scalar example. It is also open: at a point of T, lambda_2>k^2, so lambda_2 remains above k^2 nearby. Since k^2 remains SOME eigenvalue at every parameter by the actual nonzero common field, it must equal lambda_1 nearby. Connectedness of the interval gives T equal to the whole interval. This is a spectral-index argument, not a finite Taylor-jet or finite-tail approximation.
+
+At every such parameter the real shell ground state spans the full complex kernel, so the actual total field is a complex scalar multiple of a real field on the shell. Analytic continuation on the connected inner exterior makes the same constant-phase property hold on that whole exterior. Such a field cannot be exp(ik d dot x)+an outgoing field: choose a nonzero complex scalar alpha making alpha U real. Along x=c d+R e, e perpendicular to d, the outgoing term is O(1/R), whereas Im(alpha exp(ikc)) would have to vanish for every real c. No alpha!=0 has this property. Thus the prescribed plane endpoint cannot be reached while the stated connected nested-shell path hypotheses hold.
+
+This checks a repair broader than the radial coefficient ansatz in ATTACK: arbitrary nonradial fields still cannot evade the ground-state index without leaving these geometric/nonzero-field path hypotheses. It does NOT prove that a physical pair cannot cease to be nested, change its continuation component, or be reached by a different degenerate base. No first-contact assertion is imported from phase009 without its carrying proof, and no boundary degeneration is assumed admissible. In particular the canonical dipole shell starts at a different eigenvalue cluster and is not covered by this scalar ground-state argument.
+
+The route decision is to retain the exact angular counterattack and reject automatic L2 regularization as a general proof mechanism. The scalar pair is not a replacement for the canonical full first-field construction: its single-plane extraction is exactly blocked. No general estimate for the nonradial globally entire two-frame problem has been obtained here.
+'''
+(p/'REPAIR.md').write_bytes(s.encode('utf-8'))
+print('REPAIR.md written')
