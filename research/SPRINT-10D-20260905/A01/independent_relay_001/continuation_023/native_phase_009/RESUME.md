@@ -1,0 +1,15 @@
+# Resume after phase009
+
+Terminal lane verdict CHECKPOINT; original Goal UNRESOLVED. Preserve this complete source packet and phase001--008. Same session/problem_id, fixed k,d and coefficient-one plane, full original obstacle class. No repeat initial judgment, B review or broad history comparison.
+
+Strongest new result: full-class unconditional fixed-plane far-field fiber finiteness. Read S.md, complete P.md (including exact C.md carrying statement/proof), N.md, actual req1/resp1, ACCEPT, RESULT and NET. Fresh actual native verification returned correct, no errors/gaps. Both response representations and exact request/proof bindings are checked in INTEGRITY. No historical PASS is a premise for a new application.
+
+The proof first rules out infinite boundary vanishing by a direct harmonic-lift weighted-frequency argument with an O(r^2) center shift. It then excludes a cone of a second zero sheet tangent to a smooth Dirichlet wall, even for flat positive gaps. Three actual homogeneous-family members supply common oriented tangency at every opening edge; an accessible disk supplies the cone. Therefore each opening is clopen in any other fixed compact smooth boundary. Finitely many components exclude an infinite homogeneous family. The complete finite-menu reduction then excludes an infinite original fiber. No normalization, source-free limit or geometric compactness assumption is used.
+
+Exactly one first open physical arrow: Exclude or exactly realize a distinct pair remaining in the finite same-plane fiber, including separated nested whole zero walls for one actual p+s.
+
+ATTACK.md and PAIR.md preserve the executed post-request tests and are not covered by the verdict. The third-member tangency inference does not apply automatically to an isolated pair. A transverse actual contact has only the weaker two-plane leading-jet condition; a separated nested pair has no opening edge. The actual bounded-difference Green energy is compatible with nonzero eigenfields and retains normal-derivative surface sources. No admissible intersection/smoothing or a third same-hull member was constructed for a general pair.
+
+The canonical affine/exponential-gap families retain their earlier full first field and all-mode domains; their nonzero-parameter entire incidence remains unexcluded. Their incidence/common outgoing data vary, so this fixed-fiber theorem does not classify that path. A new proof using them must obtain their full carrying F/core mathematics rather than old verdicts.
+
+Next route choice is autonomous. A substantive next step must handle an actual isolated pair or the original global continuation condition; merely recounting finiteness or adding a condition excluded from the original class is not original completion. The checkpoint follows a closed general physical gap and the executed downstream pair tests, not just one auxiliary verifier response. There is no active verifier or subprocess. New work must go to a later user-authorized output directory if this packet has been frozen.

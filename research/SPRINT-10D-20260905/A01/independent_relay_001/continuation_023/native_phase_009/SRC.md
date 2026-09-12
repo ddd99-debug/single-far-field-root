@@ -1,0 +1,13 @@
+# Actual source and tooling audit
+
+The exact original input was re-read in this phase. Native memory_init, memory_search, memory_append, branch_update and search_arxiv_theorems were actually used in the same problem_id. The first two contact queries returned irrelevant mixed-boundary/free-boundary/analytic-boundary results, retained in the actual tool transcript and summarized in native memory. search.json preserves the complete subsequent actual full-fiber query result. No returned Maxwell, elastic, polyhedral or free-boundary theorem is a carrying premise.
+
+Primary BG: https://arxiv.org/pdf/1605.02363, Banerjee--Garofalo, arXiv:1605.02363v1. Download and extraction succeeded with the exact byte/hash records in dl.json. BG.pdf/BG.txt are retained. The statement, definitions, weighted first-variation proof, shifted-center comparison and dyadic iteration in Sections 3--7 were read. An initial web HTML request returned a cache miss; the actual PDF retrieval succeeded. N.md proves the exact needed qualitative smooth-boundary constant-coefficient case directly, including its positive boundary term and every radius comparison, so no unprovided theorem proof is a black box.
+
+Primary KZ: https://arxiv.org/pdf/2102.07281, Kenig--Zhao. The PDF and extracted text were obtained and retained as retrieval evidence. The full 78-page singular-set proof was not read or imported. It is not in the dependency graph.
+
+Frozen C015 f018 was re-read only for the bounded stated-conclusion comparison. Its absent carrying proof is not used. LZ/LY provenance remains exactly as documented in the reproduced phase008 proof; no newly claimed outside-scope application is made.
+
+Installed Python C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe and installed pdftotext D:/texlive/2023/bin/windows/pdftotext.exe were executed. No installation or upgrade. b.py materializes the initial proposal and downloads; p.py materializes exact statement/proof/request; ss.py saves the actual theorem-search result; sv1.py saves the actual native verifier result with write_bytes; a.py/n.py preserve downstream attacks; i.py/c.py perform binding/preservation checks and reports. The proof is exact analysis, not a finite-mode or floating-point scattering computation. No numerical certificate or formal proof claim is made.
+
+The actual verify_proof_service was used at its existing configured endpoint/timeout. No model setting, backend route, service, Goal, B task, Git or publication operation was changed. Backend identity remains UNVERIFIED. Do not rerun these builders against the frozen packet; use a new authorized output directory for any future replay or repair.

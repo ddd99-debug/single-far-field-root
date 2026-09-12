@@ -1,0 +1,14 @@
+# Compact phase009 scope comparison
+
+The completed phase006 map and the frozen phase008 map remain unchanged. Only the newly consequential finiteness/contact relation is compared here.
+
+| Source assertion | Relation to phase009 accepted theorem | Proof status and use |
+|---|---|---|
+| C015 supplied f018.md: data radius, finite inclusion chains, volume per filled-difference component; explicitly leaves nonnested fiber finiteness open. It also reports earlier local discreteness/no continuous path. | Full-fiber finiteness is stronger than these stated conclusions. The local contact tool is not counted as a new local-discreteness principle. | f018's exact statement was re-read. Its absent carrying proof is not imported. The required radius/menu facts are rederived in the complete phase008 proof supplied in req1. |
+| Phase008 S1/P and S2b/P2b: finite complete exterior menus and finite upper fibers; infinite fixed-hull reduction; actual source-bearing compactness, macroscopic cavities and shrinking openings. | The new accepted theorem closes the remaining infinite fixed-hull alternative via three-member geometry and accessible tangent contact. It does not improve the numerical cavity constant or use a source-free limit. | Exact S1/P mathematics is reproduced in C/P/req1 and independently checked afresh with the candidate. S2b compactness and its old verdict are not premises. |
+| Phase008 EDGE: at a relative opening edge every field has zero value/gradient and common exterior jets. | The new argument proves the needed edge geometry directly, adds common tangency using a third actual member, chooses an accessible contact, and excludes it through finite boundary order. | EDGE was read, but is not used as a historical certified premise. Its proof and scope stay frozen. |
+| Banerjee--Garofalo 1605.02363v1, Theorem 1.1, carrying frequency/shifted-center proof. | Classical boundary unique continuation supplies the method. N proves the exact qualitative constant-coefficient smooth-boundary case directly, with harmonic lift and every weighted boundary term. No claim of novelty for boundary unique continuation. | Primary PDF/text obtained and relevant proof read. The general variable-coefficient theorem is stated for provenance and not used as a black box. Kenig--Zhao's downloaded longer singular-set paper is not a dependency. |
+
+The finite original fiber need not yet be a singleton. The actual post-submission pair test is ATTACK.md and is outside req1's verification scope. No global literature-priority claim is made. The earlier canonical affine/exponential-gap global-incidence route remains unchanged and unexcluded; no F/core application is claimed in phase009.
+
+Actual status at checkpoint: S/P/req1 received a fresh native correct verdict with no errors or gaps, preserved in resp1. Accepted scope is full-class fiber finiteness; original uniqueness remains unresolved. No historical missing-proof label has been treated as falsity.
