@@ -1,0 +1,13 @@
+# Exact phase008 net increment
+
+The new accepted physical conclusion is a finite menu of actual unbounded common-exterior regions relative to any one coefficient-one-plane anchor, for its ENTIRE same-data fiber. Its complete upper fiber is finite, including nonnested supersets. A uniform menu bound implies that any infinite fiber contains an infinite subfamily with one fixed pairwise filled hull.
+
+The downstream actual-field test then proves that such a subfamily can be chosen with total bounded common-exterior cavity volume >3pi^2/(32k^3) for EVERY distinct pair. Its same fixed hull has pairwise disjoint nonempty exterior openings of positive areas tending to zero, and the fields match the complete actual exterior Cauchy data there. These are necessary conditions on the original physical objects, with no incidence substitution and no artificial residual. They sharpen the finiteness route by isolating macroscopic cavities together with vanishing-area openings.
+
+Not counted anew: the Fourier/Bessel phase-space inequality; physical real/imaginary independence; a containing radius from plane dominance; eigenvolume bounds on inclusion chains or on one pair's filled differences; the general warning that a shell inverse or formal jets do not imply entire incidence. The C015 supplied statement already contains the radius/chain/per-pair results and the common-cavity warning. The bounded comparison is in RESEARCH_MAP.md. No global historical novelty claim is made.
+
+Actual verification: req1/resp1 and req2b/resp2 are fresh native correct results, zero errors/gaps, with full exact statements and all carrying proofs supplied. Earlier drafts S/P0 and S2/P2/req2, all source retrieval failures, and all author attacks remain preserved. EDGE.md is a later author-only critical-edge derivation outside these verdicts.
+
+Original closure: none. Finite exterior menus are not finite obstacle fibers; the macroscopic cavity and shrinking-opening alternative is still permitted by the original class. The compact restricted fields retain boundary sources, and the actual amplitudes/trace norms have no proved uniform control that would rule this out. Even full-fiber finiteness would not exclude two isolated competitors.
+
+The phase007 affine and exponential-gap constructions remain unexcluded with their exact full first field and stated source domains. No fixed-nonzero-parameter entire incidence was proved or disproved for them in this phase. The separate finiteness attack was chosen because it supplied a new full-class physical counting estimate, not because an outer summary ruled out those constructions.

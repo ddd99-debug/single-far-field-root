@@ -1,0 +1,9 @@
+# Actual tooling and reproducibility
+
+Installed Python C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe executed the saved deterministic scripts. Installed pdftotext D:/texlive/2023/bin/windows/pdftotext.exe extracted the downloaded primary author PDF. No runtime/package installation or upgrade occurred. Only this phase directory and existing append-only native memory were written.
+
+b.py materialized the initial claim/proof and froze an integrity snapshot. f.py produced S1/P/req1 and an exact algebraic constant check; a.py preserved the first cavity draft; a2.py produced the complete second request including its carrying statement and the opening proof. req2 was never submitted; req2b was. ss/ss2 retain actual native theorem-search outputs. dl.py and src0.json preserve the successful author-paper download and failed LY retrieval. sv1.py/sv2.py materialize the exact actual tool-result JSON values using write_bytes. m.py preserved the preliminary comparison/dependencies; r.py preserved an active resume. e.py records the author-only edge test. c.py performs final bindings/integrity and writes the final checkpoint. Re-running builders in this frozen packet is not authorized; inspect their exact code and use a fresh later output directory if replay is needed.
+
+There is no finite-mode scattering computation and no floating-point PDE evidence. The value in check.json is display-only after the exact rational constant-square identity. The mathematical Fourier integrals, source-bearing energy restrictions and topological coding are proved in the submitted text. No Horizon/Lean claim is made.
+
+All live requests used the actual native verify_proof_service at its configured endpoint/timeout; no replacement API route or configuration change was used. Each actual response is retained completely in text and structured representations. The original problem is not declared solved by these scoped checks.

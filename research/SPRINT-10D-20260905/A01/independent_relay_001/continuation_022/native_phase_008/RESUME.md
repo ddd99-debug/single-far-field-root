@@ -1,0 +1,19 @@
+# Resume after the genuine phase008 researched checkpoint
+
+Original Goal UNRESOLVED; terminal lane verdict CHECKPOINT. Same session/problem_id and original coefficient-one plane at the fixed k,d. Preserve all earlier files, exact requests/responses and rejected/unsubmitted drafts. Do not repeat initial judgment, B review, or the completed broad historical comparison.
+
+Read RESULT.md, NET.md, S1/P, S2b/P2b, actual resp1/resp2, ATTACK.md, REPAIR.md and EDGE.md as needed. Both exact submitted candidates were freshly checked correct with no errors/gaps; full statements/proofs are included, not represented by hashes or old verdicts. INTEGRITY.json binds both response representations. These are scoped physical conclusions, not original completion.
+
+Strongest accepted new result: relative to any actual same-plane obstacle, finitely many unbounded common-exterior regions occur across the full fiber; its actual upper fiber is finite. Uniformity gives an infinite pairwise fixed-hull subfamily if a fiber is infinite. Actual restricted-field compactness forces every pair of a further subfamily to have bounded common-exterior cavity volume >3pi^2/(32k^3). On the same hull the exterior openings are pairwise disjoint, positive in area but shrinking to zero, and match the actual full exterior Cauchy data.
+
+Exactly one first open physical arrow for this retained route: Exclude or exactly realize the homogeneous actual same-plane family with one fixed pairwise filled hull, matching exterior Cauchy data, shrinking disjoint openings and macroscopic bounded common-exterior cavities.
+
+The tested limit argument does not remove the boundary sources of zero extension. Neither normalized amplitudes nor the actual trace-to-interior control have a proved uniform bound. A finite physical inner-anchor cover would suffice for finiteness but was not constructed. Flat reflection does not transport the Helmholtz equation across curved walls. EDGE.md additionally proves author-side that a relative opening edge is on every obstacle boundary, with a common zero gradient and common exterior Taylor jets. EDGE is outside the submitted/verified claims; no all-openings-have-edges, convergent Taylor series, or boundary continuation conclusion is asserted.
+
+A concrete further test would have to use the fixed actual exterior Cauchy data to control the source-bearing eigenfields through these vanishing-area openings, INCLUDING their critical edge sets, or produce an exact physical construction meeting the same data. An arbitrary load or perforated-domain countermodel cannot classify that actual family. Even a proof of whole-fiber finiteness would leave excluding a distinct finite pair. Route choice remains mathematical and autonomous; no theorem quota or repetition is requested.
+
+The phase007 actual affine and exponential-gap families remain unexcluded and retain the full canonical first field; their fixed-nonzero-parameter entire incidence is unchanged and undecided by this phase. No rollback to formal jets or promotion of their old source estimates occurred. This phase chose a different full-class physical finiteness estimate; do not infer that the source construction failed.
+
+Primary grounding: LZ.pdf/LZ.txt contains the author paper; its full relevant reflection proof was read and its flat hypotheses prevent a general smooth-wall application. LY original proof could not be downloaded; the exact needed phase-space bound is proved directly. C015 f018 was compared only at the statement level; its absent proof was not imported. The compact comparison is in RESEARCH_MAP.md, with the earlier broad comparison retained by reference.
+
+All new results are phase008 and append-only native memory. No Goal/control/Git/B/service/settings/installation/quota/publication action occurred. There is no active verifier or subprocess when this final checkpoint is written. Outer publication remains external to the native mathematical role.
