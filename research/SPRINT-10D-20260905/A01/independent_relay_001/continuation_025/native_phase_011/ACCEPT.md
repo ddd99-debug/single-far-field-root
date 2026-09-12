@@ -1,0 +1,9 @@
+# Scoped author acceptance after repair
+
+Accept exactly S2.md/P2.md submitted in actual req2.json, which includes the repaired characteristic theorem and full canonical carrying closure. The fresh independent native verify_proof_service returned correct with critical_errors=[] and gaps=[]. Both supplied response representations are identical and bind to the exact unchanged statement; full tool value retained in resp2.json. No inaccessible raw HTTP-byte or unexposed backend identity assertion is made. Configured role pair is gpt-6-astra/ultra; backend UNVERIFIED.
+
+The first actual req1 returned wrong with one gap: arbitrary finite-dimensional projection could destroy exact Dirichlet domain membership. Preserve S/P/req1/resp1 unchanged. Nr/Pr repair this with fixed compactly supported moment corrections, and the full repaired proof is inside P2. The original statement's arbitrary-smooth-subspace quantifier is retained. This is a real failed submission followed by a fresh check, not an old PASS reused as proof.
+
+Accepted scope: ACTUAL full inner/outer normal densities and all source moments continue in a complex-azimuth annulus |t|(|lambda|+|lambda|^-1)<epsilon; the outgoing and regular branches continue in the stated radial-cover domains; the complete first field and real physical walls remain intact. Intrinsic inner characteristic circles before either affine crossing obstruct any whole-sphere complex-azimuth path of complemented Sobolev inverses. Necessary characteristic source/trace identities are conditional on actual field continuation there.
+
+This does not decide the ACTUAL entire-incidence subspace at nonzero t, does not establish a source singularity, and does not prove original uniqueness or an original counterpair. ATTACK/h and CONE/cone are post-request author tests, outside the fresh verdict except for formulas already explicitly present in P2. No final root nonauthor audit or publication is claimed.

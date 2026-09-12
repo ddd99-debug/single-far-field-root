@@ -1,0 +1,2 @@
+# Phase011 live resume
+Status: active research; original goal UNRESOLVED. Phase010 full packet and phase007 actual source-domain/crossing proofs have been read; phase004 F and phase007 core source obtained. No earlier PASS is a premise. NEXT_ACTION.md states the selected new anisotropic actual-inner-wall test. No candidate is yet accepted and no verifier is active. Write only phase011 and append-only native memory. The one permitted support role was already used in phase002; do not spawn another.

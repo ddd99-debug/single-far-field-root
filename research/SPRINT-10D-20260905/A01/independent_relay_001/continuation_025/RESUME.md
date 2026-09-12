@@ -1,0 +1,3 @@
+# C025 continuation
+
+Original Goal ACTIVE/UNRESOLVED. Read native_phase_011 RESULT/RESUME/NET/ACCEPT and full S2/P2/req2/resp2. Preserve actual req1 wrong (one Dirichlet-domain gap), repaired Nr/Pr and rejected/unsubmitted sources. Accepted scope is actual-source azimuthal continuation at fixed radial bounds plus the characteristic whole-sphere Sobolev inverse obstruction; no original uniqueness or counterpair. ATTACK/h and CONE/cone are author-only downstream tests outside the verdict except formulas explicitly in P2. Both actual canonical families remain unexcluded. Phase012 continues autonomous original-target research in the same explicit Astra/ultra native session. Preserve the original Goal and B pause.
