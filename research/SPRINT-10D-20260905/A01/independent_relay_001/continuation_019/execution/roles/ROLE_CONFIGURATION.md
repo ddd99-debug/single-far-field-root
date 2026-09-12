@@ -1,0 +1,28 @@
+# Execution and mathematical roles — 2026-09-12
+
+The user supplement was read in full and adopted at the completed C018 mathematical-run checkpoint. Original Goal, session, contract A_INDEPENDENT_RELAY_V1_20260908, Device A, author branch and frozen results are preserved. This checkpoint is not original-goal completion.
+
+## Effective responsibility boundary
+
+After the user changes the outer conversation to Astra / High, the outer role handles status, deterministic checks, calls, continuation, file location and authorized publication. Mathematical route decisions, rejection arguments, proofs, theorem combination and final mathematical acceptance belong to explicitly configured gpt-6-astra / ultra mathematical roles. Short summaries do not authorize the outer role to discard substantive routes. Fresh verification must obtain and inspect all load-bearing dependencies; hashes and prior PASS labels do not replace mathematical review.
+
+The existing Rethlas lead carries research, route selection and theorem combination. Its independently configured verifier supplies non-author mathematical checks; any final mathematical acceptance must also remain within an explicit ultra role. Do not substitute outer native agents whose model or effort merely inherits a downgraded conversation. Future launches must retain both explicit settings and record observable launch metadata.
+
+## Evidence checked, without service restart or model test
+
+- Rethlas generation: `.runtime/c018_native_lead_001/generation/.codex/config.toml` explicitly sets `model = gpt-6-astra`, `model_reasoning_effort = ultra`, and both matching `default_subagent_*` settings. Its `.codex/agents/subgoal-prover.toml` independently specifies both model and effort. Existing `resume_002/NATIVE_START_CONFIRMATION.json` records the native session header reporting Astra / ultra. The launcher `C:/Users/dell/src/dongbin-ai4math-workflow/scripts/run_rethlas_task.ps1` obtains both component settings and passes model and effort explicitly; this path does not activate another mathematical workflow.
+- Independent verifier: live GET `http://127.0.0.1:8092/health` returned model `gpt-6-astra`, reasoning_effort `ultra`. `C:/Users/dell/src/Rethlas/agents/verification/api/server.py` reads its own paired model/effort environment settings and builds the Codex command with both `-m` and `--config model_reasoning_effort=...`. This is an external service, not an inheriting outer sub-agent.
+- Horizon: `G:/AI4Math/horizon-conjecture-lab/config.yaml` selects the Codex harness with model `gpt-6-astra` and options.effort `ultra`. `C:/Users/dell/src/Archon-Horizon/src/archon_horizon/config/harnesses.py`, function `_build_codex`, passes `-m cfg.model` and `-c model_reasoning_effort=...`. Its project `.codex/config.toml` explicitly sets both top-level settings and both default-subagent settings to Astra / ultra. Generated per-role TOMLs do not individually override model/effort: their intended configuration is the explicit Horizon-local defaults. No Horizon mathematical run was launched for this check; do not claim role-by-role runtime observation.
+
+Configuration and observable command/header identity are verified to the extent stated. Unexposed actual backend routing/model identity remains UNVERIFIED. No automatic model changes, upgrades, service restarts, scheduler creation, quota purchase or redemption occurred.
+
+## Continuation obligations
+
+The full attached supplement is retained verbatim as USER_SUPPLEMENT.md. Its compact semantic deduplication, incremental RESEARCH_MAP, optional C015 reassessment and next-publication synthesis remain pending; they do not delay the requested outer-setting confirmation and are not a whole-history gate. Preserve the exact comparison groups and scope distinctions in the supplement. Mathematical decisions about the next proposition and its net contribution are assigned to the ultra lead.
+
+C018 is frozen in local commit a4afe4d145dc522ec343deeb6a83ca057eafbf40, parent e08bc68db9459223029c051b941d75ec139c69c1. Original full uniqueness/counterexample goal remains unresolved. Publication remains pending: existing local policy validation completed successfully once; read its exact validation receipt and already validated publisher configuration, then continue ordinary non-force push and guarded updates of PR91 and the existing Issue89 report. Do not rerun the long unchanged policy merely for this responsibility checkpoint. Keep this new incremental checkpoint separate from frozen C018.
+## Live recheck at user confirmation checkpoint — 2026-09-12
+
+The attached supplement was read in full again at this checkpoint. Both model and reasoning effort were rechecked directly in the Rethlas generation and subgoal-prover configurations, the live verifier health response and actual verifier/lead command lines, and Horizon harness plus project-local defaults. They remain explicitly gpt-6-astra / ultra independently of the outer conversation. Native lead PID 7336 and fresh verifier launcher PID 14412 were alive; neither was interrupted. The original Goal is still active. The repaired joint request 4 remains pending at this observation. Unexposed backend routing remains UNVERIFIED; Horizon has configuration evidence, not a newly observed mathematical run.
+
+The earlier pending-status paragraph is historical: C018 publication subsequently completed at a4afe4d145dc522ec343deeb6a83ca057eafbf40, and phase_004/RESEARCH_MAP.md now contains the compact incremental comparisons and corrected novelty scope. Further consolidated publication remains part of the original ongoing research. No model setting, service, frozen artifact or Goal was changed by this recheck.

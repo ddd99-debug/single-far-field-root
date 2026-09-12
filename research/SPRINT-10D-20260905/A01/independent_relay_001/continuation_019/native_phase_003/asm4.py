@@ -1,0 +1,9 @@
+"""Fresh complete logarithmic-wall physical residual proof closure."""
+from pathlib import Path
+import hashlib,json
+p=Path('\\\\?\\'+str(Path(__file__).resolve().parent))
+statement='\n\n'.join((p/n).read_text(encoding='utf-8') for n in ['S2.md','S3.md','SL.md'])
+proof='\n\n'.join((p/n).read_text(encoding='utf-8') for n in ['P2.md','P3.md','P4.md','FLAT.md','LOG.md'])
+(p/'proof4.md').write_text(proof,encoding='utf-8')
+(p/'req4.json').write_text(json.dumps({'statement':statement,'proof':proof},ensure_ascii=False),encoding='utf-8')
+print(json.dumps({'statement_characters':len(statement),'proof_characters':len(proof),'proof_sha256':hashlib.sha256(proof.encode()).hexdigest()}))

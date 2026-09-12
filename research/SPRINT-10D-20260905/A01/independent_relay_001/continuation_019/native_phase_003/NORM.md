@@ -1,0 +1,3 @@
+# Explicit normalization of the compatible first self-mode
+
+In S1.md and its immutable req1.json, “lambda h_1(r)Psi with real phase-compatible coefficient” means the one-real-dimensional coefficient line that makes the first wall velocity real. Explicitly it is i eta h_1(r)Psi with eta real, or equivalently lambda h_1(r)Psi/h_1(a) with lambda real. Since h_1(R)=i y_1(R) at both j_1 zeros, the ratios of these wall traces to kappa_R Psi are real. An arbitrary real multiple of the unnormalized h_1 is not phase compatible. This spells out the condition already imposed in the selected statement; the actual submitted request and response are preserved.
