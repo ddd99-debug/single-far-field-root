@@ -1,0 +1,5 @@
+# Route decision after the actual crossing test
+
+The fresh affine crossing calculation has nonreal angle limits but occurs outside the proved outgoing domain. I do not infer failure of the physical affine family. I constructed the exponential-gap coupled repair (E) because its two complex angular graphs never meet, while an exact six-control Schur equation preserves the full real shell kernel and the prescribed first field. This changes higher geometry and permits individual complex radius zeros; it does not retain LOG's global nonvanishing-radius class.
+
+The actual residual test in ATTACK.md has been executed symbolically on the true finite-incidence scattering response. The trace interpolation across the now nonzero gap fails Helmholtz, and the full bounded-shell correction returns exactly to the actual eigenspace source condition. A further right inverse must put these actual loads in the globally entire-incidence/outgoing domain. The original affine family remains unexcluded; (E) is a concrete coupled alternative, not a declaration that its entire tail is better or that the old family is false.
