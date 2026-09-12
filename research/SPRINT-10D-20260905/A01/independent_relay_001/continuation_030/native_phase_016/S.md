@@ -1,0 +1,14 @@
+# Exposed component rigidity for the original physical pair
+
+Fix k>0 and d in S^2. For j=1,2 let D_j be any bounded open one-sided C-infinity obstacle in R^3 with connected exterior G_j=R^3\closure(D_j). No connectedness of the obstacle or its boundary is required. Let U_j=exp(ik x dot d)+u_j^s be its sound-soft total field: (Delta+k^2)U_j=0 in G_j, U_j=0 on ALL of Gamma_j=boundary(D_j), and u_j^s is outgoing. Suppose their FULL COMPLEX far fields agree for this same coefficient-one incident plane. Write E for the unbounded connected component of G_1 intersect G_2, and n_j for the outward normal of D_j.
+
+Define C to be the set of q in Gamma_1 intersect Gamma_2 with a neighborhood in which the two boundaries coincide, their obstacle sides coincide, and their common exterior half-neighborhood belongs to E. Define T to be the set of q in Gamma_1 intersect Gamma_2 intersect boundary(E) where n_1(q) and n_2(q) are not parallel. Then:
+
+1. Gamma_1 intersect Gamma_2 intersect boundary(E) is the disjoint union C union T. At an exposed contact with n_1=n_2 the boundaries coincide locally as in C. An exposed contact with n_1=-n_2 is impossible.
+2. C is a finite union of entire connected components of EACH Gamma_j, with the same outward orientations. In particular any common relatively open boundary patch incident to E propagates to complete shared boundary components.
+3. T is a compact smooth one-dimensional embedded manifold without boundary, thus a finite disjoint union of embedded circles (possibly empty). On each connected circle the angle arccos(n_1 dot n_2) is a constant in pi times Q intersect (0,pi).
+4. If every connected boundary component of each obstacle contains a point of C, then D_1=D_2. In particular this holds if both boundaries are connected and they share an exposed relatively open patch.
+
+Concrete physical application: let c in R^3 and R_1,R_2 be positive C-infinity functions on S^2, and let D_j={c+r omega:0<=r<R_j(omega)}. If R_1=R_2 on a nonempty open set and their far fields for the fixed coefficient-one plane agree, then R_1=R_2 everywhere. Consequently two distinct smooth localized radial cavity/dent replacements, retaining an open part of the original surface, cannot be an exact original counterpair. The conclusion is exact, with no smallness or spectral hypothesis. The radial assumption is ONLY for this application, not for assertions 1--4.
+
+Scope: this is a necessary structure theorem for any original same-data pair and an exclusion of the specified local replacement mechanism. It does not force exposed contact, a common patch, or connected boundaries in the original class. It does not exclude separated nested whole zero walls, additional wholly separate boundary components, or the remaining transverse constant-rational-angle configurations. No equality of fields in bounded components of G_1 intersect G_2 is assumed. It is not full original uniqueness and supplies no counterpair.
