@@ -1,0 +1,15 @@
+# Root test of the plane-modulus route
+
+This is an exploratory general physical argument and its falsification test, not a new accepted theorem or a solution of the original goal. The original fixed coefficient-one plane wave and unrestricted smooth obstacle class are retained.
+
+For a physical obstacle, let P=S q be the outgoing single-layer potential in the convention of NEXT_GENERAL_ATTEMPT_002.md. The exact interior condition is P=p throughout D. Therefore |P|=1 in D. One possible additional use of the single-plane condition would be a global modulus estimate for P which forces rigidity when two distinct interior reproduction regions occur.
+
+The local rigidity is valid but does not propagate across the source sheet. In a simply connected open region where a Helmholtz solution has modulus one, write P=exp(i phi). Its equation yields Delta phi=0 and |grad phi|^2=k^2. Applying Delta to the latter and using the former gives 2|Hess phi|^2=0, so phi is affine and P is a plane wave there. In this problem that merely recovers the already prescribed interior field. Across each obstacle boundary, the source density is precisely the permitted normal-derivative jump; no zero jump follows from interior modulus one.
+
+Outside the sheet, the identity Delta |P|^2=2(|grad P|^2-k^2|P|^2) has no fixed sign. The modulus inequality (Delta+k^2)|P| >= 0 also has the wrong sign and spectral regime for a global maximum principle. The native first phase had already identified the corresponding sign obstruction for the total field. Applying it to the reproduced outgoing field does not repair it.
+
+The more concrete hypothesis |P|<=1 throughout the exterior was actually tested on the exact physical plane-wave scattering solution for a sound-soft ball. The computation in physical_amplitude_probe/ uses the convergent physical partial-wave representation, with double arithmetic and truncations at angular orders 64 and 96. At k=1, radius a=3, forward-axis radius r=3.75, it returns |P|=1.0567417312702396; at a=5, r=7.85 it returns 1.1681567341864667. The two cutoffs agree in this arithmetic and the corresponding boundary residuals are approximately 3.2e-16 and 2.4e-16. These are strong numerical adverse tests, not rigorous tail/rounding certificates. They preclude accepting the proposed modulus bound on the basis of this exploration; no rigorous counterexample theorem is claimed here.
+
+Consequently the constant modulus of the prescribed interior plane has not supplied a general physical inequality linking BOTH reproduction conditions. Neither the local affine-phase calculation nor the numerical adverse test is counted as a closed physical gap. The remaining task is to use the two normal-derivative jumps and their common outgoing continuation jointly, rather than assume an exterior modulus bound or discard resonance directions.
+
+The additional root web queries about single-plane eigenvalue multiplicity and two nodal surfaces returned unrelated results; none was used as mathematical evidence. The exact primary monotonicity factorization and its finite-dimensional exception are being examined separately against the actual physical T1 pair.
