@@ -1,0 +1,7 @@
+# Public source audit for the unresolved transform route
+
+The actual native theorem search and web fallback are retained in memory. The only newly downloaded paper is W. Pauls and U. Frisch, *A Borel transform method for locating singularities of Taylor and Fourier series*, paper_id=PaulsFrisch2007, arXiv:nlin/0609025v2. The PDF and extracted text are in public_sources, with HTTP status, extraction exit code and SHA256 in FETCH_LOG.json. The introductory definitions, Section II, and Sections IV--V were read, including the explanation of the proof method.
+
+Their convention is F(z)=sum a_n z^n/n!, with inverse-power Borel--Laplace series sum a_n/Z^(n+1). Section IV, equations (33), (36)--(39), relates directional exponential growth to the supporting function of the convex singularity set. It expressly supplies a heuristic explanation and refers elsewhere for the full proof. Section V gives finite-data asymptotic interpolation and discusses truncation limits.
+
+No theorem from this paper is used in either submitted proof. For the current physical forcing, the relevant analytic continuation and singularity structure have not been proved. Interpolating finite coefficients would not establish them. Thus this source clarifies the missing analytic step; it does not certify nonlinear noncancellation or close the original problem. The spherical-Bessel formulas used in the actual proofs remain the separately stated and checked DLMF formulas.
