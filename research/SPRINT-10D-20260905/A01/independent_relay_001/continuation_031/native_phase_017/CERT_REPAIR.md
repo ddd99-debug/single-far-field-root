@@ -1,0 +1,3 @@
+# Directed-enclosure implementation review
+
+cert0.py and CERT0.json retain the first executed draft and output. Before any verifier submission, author review found that the preconditioner norm had been summed with the default nearest rounding; the endpoint intervals require an outward upper sum. cert.py uses ROUND_CEILING addition for that norm, directed negation, exact Decimal comparisons instead of a diagnostic float comparison, and explicit radius bounds. An unnecessary overwritten pi expression was removed. The updated certificate is replayed; no first-draft output is a proof premise and no actual verifier failure has been erased.

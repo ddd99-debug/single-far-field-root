@@ -1,0 +1,11 @@
+# Author acceptance and exact scope
+
+Actual req1 submitted S.md and the COMPLETE P.md, including the exact base reconstruction, all-mode reduction, analytic infinite-tail inverse, directed finite certificate source/output, entire real velocities and outgoing reconstruction. The native independent verifier returned correct, with zero critical errors and zero gaps. It reports an independent Appendix-A replay and agreement of all 86 certificate fields with Appendix B. resp1.json retains the whole returned object; resp1_text.json and resp1_struct.json retain its two representations. BIND.json checks their equality, the exact returned statement, and the unchanged request statement/proof bytes.
+
+The lead accepts precisely S(i)--(iii) within its first-order auxiliary-base scope, after inspecting the complete proof, infinite estimates, actual certificate and full response. The acceptance is mathematical author acceptance plus fresh author-side independent verification, not the final nonauthor original-goal audit. The configured mathematical pair is gpt-6-astra / ultra; unexposed backend identity remains UNVERIFIED.
+
+At u=0 no global phase allows the specified plane insertion, including arbitrary smooth real nonaxisymmetric velocities. Some u in (.08,.09) and a global phase do allow it, with full real entire-angular velocities and a true outgoing first field W=p-q0+S on the whole physical exterior. The small fixed core and infinite tail are BOTH carrying evidence. Neither a floating-point determinant nor an old PASS is a premise.
+
+Excluded from this acceptance: ATTACK.md, C2.json, C2_FIX.json, the numerical location/uniqueness of u_*, exact second-order nonexistence for the affine incidence, exact validity of the proposed second-order controls, nonlinear convergence and the prescribed-plane endpoint. Their evidence is author derivation and clearly marked finite computation only. No phase017 rejected verifier request exists; req_d1 and P_d1 are unsubmitted drafts. cert0/CERT0 and mix/mixlib/mix.json are retained rejected computational drafts with their repair notes.
+
+The original Goal is UNRESOLVED. No original counterpair, whole-class uniqueness theorem, Horizon build, Lean axiom audit, final nonauthor audit, Git action or Goal modification is claimed.
