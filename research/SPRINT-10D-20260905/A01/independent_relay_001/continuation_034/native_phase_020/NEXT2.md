@@ -1,0 +1,5 @@
+# Precise next claim executed after the propagation theorem
+
+Claim: the actual compatible l0/l3 full-W tangent extends, for every sufficiently small real parameter, to two distinct admissible whole zero walls for a globally entire common incidence (1-t)q0+t p+c1(t)Q1+c2(t)Q2, with c_j=O(t^2), and a nonzero common outgoing field. The original pure-plane endpoint remains downstream.
+
+Physical obstacle: prior work supplied actual source continuation, a frozen base inverse and finite compatibility cancellation, but had not implemented a convergent real-wall correction on the actual residual. The new route uses N's exact angular gain, R's actual deformed real inverse, and J's uniform finite-derivative geometry neighborhood plus a conformal Newton iteration. It retains both axes, the variable modulus, tangential residual term, nonlinear flux and full W. S2/P2/req2 is the complete executed candidate, currently in fresh verification. No geometric or analytic-path hypothesis replaces the original uniqueness class.
