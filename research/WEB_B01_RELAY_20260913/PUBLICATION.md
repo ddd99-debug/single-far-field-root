@@ -4,14 +4,26 @@ PUBLISH_STATUS = PARTIALLY_PUBLISHED
 OUTPUT_BRANCH = author/web-b01-relay-20260913
 DRAFT_PR = 94
 
-初始提交 f32759972099bf385e121a6ef3d8b4c35b295c20 已发布并回读原字节 R001/v001、R002/v001 的完整 RESULT.md，以及准确的部分发布入口。历史正文中的 NOT_PUBLISHED 是原创建状态，不回写旧稿。
+## 实际已发布及本次增量
 
-本次增量加入 R008/v001 完整可读证明、check_same_width.py、extract_input.py、INPUT_BOUNDS.json、check_identities.py、identities.txt、run2/certificate.json、checks_final.txt、REPLAY.json。其新算术可仅使用标准库和所附输入快照重放。快照的六个系数范数与Q区间来自旧R007候选，并不是对这些输入的重新认证。
+初始提交f32759972099bf385e121a6ef3d8b4c35b295c20发布原字节R001/v001和R002/v001的完整RESULT.md；历史正文的NOT_PUBLISHED创建状态不改写。
 
-完整旧R001–R007归档有177文件；其中仅上述两个旧证明已按原路径入库，其他175个原包路径尚未作为原字节文件全部传入。尤其旧R003–R007完整证明、所有旧生成代码和完整raw输出仍不能从本远端快照重放。不要用新输入快照、一个哈希或摘要代替缺失承重证据。
+提交10fc82db68e59a7c5928996d283e852edaad859d已发布并回读R008/v001完整证明、新代码、输入快照、raw证书、标准输出、246项恒等式检查及重放绑定。
 
-完整原包 WEB_B01_RELAY_20260913_R007.zip 在原会话保留，2946232字节，SHA-256 26c38d63fb0a8c10002c9ecbe04d995a2715ec3eb507d565a7aaf34779c4b3db。后续完整R008本地ZIP保留全部原版本，不重算旧成果。
+本次继续在相同Draft PR加入R008/v002完整证明、check_real_border.py、extract_input.py、check_identities.py、INPUT_BOUNDS.json、run1/run2原始证书、标准输出、320项代数检查输出、REPLAY.json、版本CHECKSUMS及前版HANDOFF/LATEST快照。新算术直接读取附带输入快照即可重放，不调用旧solver；extract_input只用于从完整本地依赖包重新提取同值快照。
 
-当前Git写接口只接收显式文本，没有本地文件上传参数。已有git的无凭据直连尝试因DNS失败。没有安装CLI、提取凭据或改权限。一次R007长文本传送未通过原blob核对，未挂入分支；写能力存在但完整大证据传输没有完成。这不是服务端拒绝全部写入。
+## 旧材料缺失不可被快照替代
 
-归档仅是待审 WEB_CHAT_RESEARCH；Rethlas/Horizon/Lean/独立审查本次未运行，正式数学状态未改。若非RH归档需要额外仓库策略批准，由根协调者在此Draft PR处理；本会话不修改检查、规则、control或PR91，不自行合并。PUBLISHED_CHECKSUMS.sha256只覆盖实际发布子集，完整本地CHECKSUMS.sha256覆盖完整本地包，两者不可混同。
+完整原R007包177文件，目前只有其中两份旧RESULT按原路径原字节发布；其余175个原包路径尚未全部转移。尤其R003–R007完整证明、旧生成程序及原始JSON/日志不能从此远端快照完整重放。R008的输入快照只使本次新常数核算可复现，不补全旧输入的全尾、完整方程和审查证据。
+
+原WEB_B01_RELAY_20260913_R007.zip在本会话保留，2946232字节，SHA-256为26c38d63fb0a8c10002c9ecbe04d995a2715ec3eb507d565a7aaf34779c4b3db。新R008完整本地ZIP保留全部旧字节及本次全部生成代码与raw，不以摘要替代。
+
+当前Git写接口接收显式文本，但无本地文件上传参数；已有git的无凭据直连尝试因DNS失败。没有安装CLI、提取凭据或改权限。一次R007长文本传送未通过原blob核对，未挂入分支。写能力存在，但大依赖包传输没有完成，不虚报完整发布。
+
+## 审查和状态边界
+
+所有材料是待审WEB_CHAT_RESEARCH，AUTHOR_CHECKED_CANDIDATE。没有运行本地RH或新非作者审查，没有修改正式数学状态、control、AGENTS、CI、规则、PR91或主干，没有合并。归档所需额外策略批准留给根协调者在同一Draft PR处理，不改检查来求通过。
+
+本次得到当前预测点的完整实加边逆并实施一次受控非线性更新，但两个整入射控制尚未精确消除，指定源双零壁步仍NOT_CERTIFIED。入库不等于数学晋升。
+
+PUBLISHED_CHECKSUMS.sha256覆盖实际发布子集，版本内CHECKSUMS覆盖该已发布版本，完整本地根CHECKSUMS另覆盖累积本地包。各清单用途不同。SOURCE_HEAD是冻结数学输入；发布后实际OUTPUT_HEAD在工具回读及交接记录中报告，LATEST不作自引用。
