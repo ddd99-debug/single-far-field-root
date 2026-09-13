@@ -1,0 +1,9 @@
+# Phase019 selected actual-source test
+
+Proposed claim, not yet accepted: an axisymmetric analytic wall sufficiently close to a sphere on a fixed complex angular neighborhood has an ACTUAL outgoing Dirichlet scattered field whose all-degree multipoles obey a source-radius bound strictly inside that sphere. Use the entire prescribed incidence (including coefficient-one plane and finite entire controls), not freely prescribed surface loads. Prove this by holomorphic perturbation of the actual exterior combined-field equation under transverse complex rotations, followed by a quantitative lower bound for the rotated zonal harmonic. This gives regularity at both physical axis points directly in three dimensions.
+
+Application to test: for the actual annular meridian maps Phi_t and variable inner modulus Q=q_t, choose fixed margins r0<Q<r1 and r1>Q^2/r0. Determine whether the available angular neighborhood supplies an interior source sphere covering a slightly smaller requested annulus, with t allowed to depend on those margins. No radius/parameter quantifiers are interchanged. Then evaluate whether the resulting source bound places the actual coupled two-wall residual in the range required by the existing real-wall inverse.
+
+Why this is needed: phase018 excludes only a finite-pole Schwarz-composition construction. Its off-axis reflection argument did not control the physical axis or the actual density. Earlier rotation estimates for bounded shell eigenfields are a technique antecedent; they did not solve this exterior Dirichlet source-continuation application or its coupled residual test. Even success here does not impose a second zero wall or the pure-plane endpoint.
+
+Original first open physical arrow: a nonzero-parameter real-wall/outgoing solution of (N), or a justified coupled replacement preserving the complete prescribed first field and globally entire common incidence. Exact plane endpoint remains downstream. Original UNRESOLVED.

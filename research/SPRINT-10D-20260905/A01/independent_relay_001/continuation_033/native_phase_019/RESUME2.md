@@ -1,0 +1,8 @@
+# Phase019 live resume
+Req1 returned WRONG, one critical scope error and zero gaps: unrestricted regular controls could be nonaxisymmetric. Complete raw response and both extracted representations are preserved and bound in BIND1. Both interval certificates independently replayed exactly. S/P/req1 remain unchanged.
+
+Req2 is ACTUALLY RUNNING in native verify_proof_service, functions cell27, submitted after req1 terminal. Exact S2/P2/req2 explicitly require axisymmetric controls and add explicit degree1/2 controls with exact -I compatibility vectors and stable bounded Bezout elimination at actual complex normal zeros. No acceptance until fresh verdict. The actual mathematical backend is configured Astra/ultra; unexposed routing UNVERIFIED.
+
+Further author work outside req2: FINITE.md proves an exact finite-dimensional correction of the ACTUAL nonzero-parameter residual using analytic coefficients of those two entire modes; it is not yet submitted. KERNEL/K_MARGIN/AXIS test the exact outgoing branch and its complex-axis endpoint, but do not prove the exact-width deformed inverse. NEXT_TEST specifies that operator target. ATTACK retains the strict-width failure of a direct frozen inverse inference, not an actual-source obstruction.
+
+First open physical arrow: a nonzero-parameter real-wall/outgoing solution of the complete coupled equation with full prescribed W and globally entire incidence. The exact plane endpoint remains downstream. Original UNRESOLVED. All new files are phase019 only and append-only native memory. No B/support/Goal/Git/config/service changes. Do not rerun pack/start scripts over future frozen records.
