@@ -1,0 +1,10 @@
+# Phase023 selected physical claim/test
+Same session/problem, Device A, RH_MODE=RETHLAS_ONLY; lead and fresh verifiers configured gpt-6-astra / ultra, backend UNVERIFIED.
+
+Attempt to replace the small-neighborhood outgoing propagation inverse by an actual Fredholm inverse on an increasing angular-weight space. The conformally pulled-back axisymmetric Helmholtz equation has the fixed spherical principal part and an actual analytic scalar potential. The full outgoing Green kernel loses one polynomial angular order at the critical increasing weight. Test whether its volume perturbation is compact WITHOUT a smallness assumption, and whether the ACTUAL gauged exterior DtN differs from the spherical outgoing DtN by a compact lower-order operator on the terminal angular space. Neither assertion about the moving geometry is assumed true.
+
+If both estimates hold, physical outgoing uniqueness would remove the kernel and continue the exact propagation operator despite failure of a small Neumann bound. Apply the result to the actual two-source quadratic residual, not an arbitrary forcing surrogate; then determine what remains for the real-wall inverse and finite entire controls. This would remove a particular source-domain obstruction at a potential singular continuation point, not automatically give a global pair or endpoint.
+
+Prior phase020 proves a local small-perturbation analytic inverse. Phase022 proves actual Sobolev nonclosedness and only a conditional analytic quotient argument. Neither gives this non-small actual outgoing/domain step. Avoid replacing the true exterior DtN by an imposed spherical Robin condition, suppressing low Helmholtz modes, or inferring physical failure from a failed estimate.
+
+Exactly one first open original physical arrow remains construction of actual coefficient-free distinct whole-wall pairs approaching t=1 with the uniform meridian holomorphic width, derivative and positive difference-quotient bounds of phase021. This proposed mechanism is one attempt toward it; the original full-class alternatives remain unchanged.

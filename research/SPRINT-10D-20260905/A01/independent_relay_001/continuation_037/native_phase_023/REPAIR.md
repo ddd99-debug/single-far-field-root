@@ -1,0 +1,8 @@
+# Actual req1 failure and complete repair
+Actual req1 S/P returned WRONG with one critical error and zero gaps. The full response and both representations are preserved in resp1/BIND1. Its quadratic clause omitted axisymmetry of the complete W. Zonal values on two walls do not force the full field to be zonal: the verifier supplied an exact added j1(kr)Y11 eigenfield whose trace vanishes but whose normal changes the quadratic source. The author checked the stated radial ratios and accepts the failure.
+
+A3/S3/P3/req3 explicitly require the actual complete U,W and entire incidences q,qdot in that quadratic application to be axisymmetric about the fixed axis. The spare-width chain is explicit: U at +4delta, gamma_U at +3delta, W at +3delta, gamma_W at +2delta, products at the final widths. This repairs the scoped theorem, not the original full-class target. No nonzonal first field is silently changed to a projection.
+
+The repair also includes the complete new B2 analytic real-wall symbol, its full actual base computation, finite-index calculation and exact nonlinear flux coordinate. These were OUTSIDE req1. Req2 S2/P2 remains an UNSUBMITTED draft containing the old quadratic scope; it is neither a failed call nor a passed object. Req3 is the new complete candidate to submit after req1 has terminated. No submitted byte or actual response is changed.
+
+The small real-z collar extension is stated explicitly as a physical diffeomorphism in A3. The original outer certificate still uses the actual real outgoing inverse, not a substituted boundary operator. No stronger endpoint angular estimate or nonlinear Lyapunov-Schmidt theorem is included in req3.
