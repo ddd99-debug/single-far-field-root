@@ -1,0 +1,2 @@
+# Unsubmitted draft corrections
+C/P2/req2 were never submitted. Author preflight removed an unnecessary and false sufficient inequality before the correct logarithmic Newton convergence argument, corrected the reflected normalized Green exponent to the source-coordinate v-prime, and supplied the projected-target hyperplane identification as width varies. C2/P2b/req2b contain the complete corrected candidate. No actual verdict or submitted byte was altered.
