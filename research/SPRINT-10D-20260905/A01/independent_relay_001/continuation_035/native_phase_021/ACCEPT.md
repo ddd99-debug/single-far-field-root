@@ -1,0 +1,11 @@
+# Phase021 exact author acceptance
+Original problem remains UNRESOLVED. These are scoped mathematical conclusions, not a final nonauthor audit.
+
+1. ACCEPTED: actual req1/S/P, response resp1, zero critical errors and gaps. Complete proof C,N,R,J was read and included, then K supplied the uniform physical cylinder, exact coefficient expansion and winding. Acceptance covers all boundary modes and physical axes, actual nonzero outgoing reconstruction and exact local control removal. It does not supply a fixed-base derivative for a moving-base zero selection or a plane endpoint.
+2. REJECTED complete submission: actual req2b/S2/P2b, resp2, zero critical errors and one evidence gap in G6. The q0 application lacked its definition and uniform bounds. This is missing evidence, not a counterexample to conditional compactness. Both returned forms and all failed bytes are preserved.
+3. ACCEPTED: actual req3c/S3/P3c, resp3, zero critical errors and gaps. The repair explicitly defines q0 before G and proves its full sphere-integral derivative bound. The complete proof includes G's actual small-obstacle source estimate with scaled coupling, its noncollapse energy inequality, outgoing variational continuity, and T's exact translation and normalization. I checked that the plane remains coefficient one, both physical sources move with their walls, no modulus/field bounds are assumed in place of proof, and the positive geometric constants and analytic width remain HYPOTHESES. This accepts the position-free conditional endpoint criterion, not existence of its global physical sequence.
+
+G1--G5 and G6 with its repaired premise are carrying parts of accepted P3c. G.md alone and failed P2b are not silently rewritten as accepted complete packets. No previous verdict is used as a proof premise.
+Unsubmitted drafts: req2/P2, req3/P3, req3b/P3b. They are not failed service calls.
+D's later global regular-family derivative and energy tests and AUDIT's post-submission normalization/source checks are not included in the independent verdicts. Their conditional assumptions remain visible; no extra theorem is counted.
+Configured roles: gpt-6-astra / ultra; backend identity unexposed UNVERIFIED. No new support role, formalization or final audit.
