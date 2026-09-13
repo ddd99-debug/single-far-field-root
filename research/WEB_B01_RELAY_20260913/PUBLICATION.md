@@ -1,29 +1,11 @@
-# WEB-B01 发布范围与缺失材料
+# WEB-B01 发布范围 — R010 增量
 
-PUBLISH_STATUS = PARTIALLY_PUBLISHED
-OUTPUT_BRANCH = author/web-b01-relay-20260913
-DRAFT_PR = 94
+输出分支 author/web-b01-relay-20260913；集中Draft PR #94，目标main。所有改动只在research/WEB_B01_RELAY_20260913/。数学SOURCE_HEAD保持4bb6c4d5158b7ab438e3005011f223e639820ead，不以发布HEAD替换。
 
-## 实际已发布及本次增量
+本次R010按原授权Git tree/commit流程加入完整RESULT、必要标准库代码、INPUT、SOURCES、原始结构JSON、stdout、REPLAY、重放说明和校验清单。只有实际提交并回读核验后才报告该增量已发布；最终SHA在PR正文和本地PUBLICATION_READBACK.json中记录，索引不自引用提交SHA。
 
-初始提交f32759972099bf385e121a6ef3d8b4c35b295c20发布原字节R001/v001和R002/v001的完整RESULT.md；历史正文的NOT_PUBLISHED创建状态不改写。
+总体归档仍PARTIALLY_PUBLISHED：原字节旧证明仅R001、R002及R008两个新版本等已入库；旧R003–R007证据链未完全迁入，R009全文未提交。前次R009的create_tree工具层阻断是原次请求事实，原记录保留。本次只发起新的R010增量，不重试旧失败payload、不换接口绕过、不提取凭据或安装CLI。
 
-提交10fc82db68e59a7c5928996d283e852edaad859d已发布并回读R008/v001完整证明、新代码、输入快照、raw证书、标准输出、246项恒等式检查及重放绑定。
+R010主结果是明确逐壁解析径向类内的非接触紧化，未数值化间隙下界，未证明全分支类界，未认证指定非零盒或原终端。其完整分析不依赖R008数值逆；R009出口应用及旧局部族实例化保留各自承重前件，哈希不替代缺失证明。
 
-本次继续在相同Draft PR加入R008/v002完整证明、check_real_border.py、extract_input.py、check_identities.py、INPUT_BOUNDS.json、run1/run2原始证书、标准输出、320项代数检查输出、REPLAY.json、版本CHECKSUMS及前版HANDOFF/LATEST快照。新算术直接读取附带输入快照即可重放，不调用旧solver；extract_input只用于从完整本地依赖包重新提取同值快照。
-
-## 旧材料缺失不可被快照替代
-
-完整原R007包177文件，目前只有其中两份旧RESULT按原路径原字节发布；其余175个原包路径尚未全部转移。尤其R003–R007完整证明、旧生成程序及原始JSON/日志不能从此远端快照完整重放。R008的输入快照只使本次新常数核算可复现，不补全旧输入的全尾、完整方程和审查证据。
-
-原WEB_B01_RELAY_20260913_R007.zip在本会话保留，2946232字节，SHA-256为26c38d63fb0a8c10002c9ecbe04d995a2715ec3eb507d565a7aaf34779c4b3db。新R008完整本地ZIP保留全部旧字节及本次全部生成代码与raw，不以摘要替代。
-
-当前Git写接口接收显式文本，但无本地文件上传参数；已有git的无凭据直连尝试因DNS失败。没有安装CLI、提取凭据或改权限。一次R007长文本传送未通过原blob核对，未挂入分支。写能力存在，但大依赖包传输没有完成，不虚报完整发布。
-
-## 审查和状态边界
-
-所有材料是待审WEB_CHAT_RESEARCH，AUTHOR_CHECKED_CANDIDATE。没有运行本地RH或新非作者审查，没有修改正式数学状态、control、AGENTS、CI、规则、PR91或主干，没有合并。归档所需额外策略批准留给根协调者在同一Draft PR处理，不改检查来求通过。
-
-本次得到当前预测点的完整实加边逆并实施一次受控非线性更新，但两个整入射控制尚未精确消除，指定源双零壁步仍NOT_CERTIFIED。入库不等于数学晋升。
-
-PUBLISHED_CHECKSUMS.sha256覆盖实际发布子集，版本内CHECKSUMS覆盖该已发布版本，完整本地根CHECKSUMS另覆盖累积本地包。各清单用途不同。SOURCE_HEAD是冻结数学输入；发布后实际OUTPUT_HEAD在工具回读及交接记录中报告，LATEST不作自引用。
+全部成果为网页作者侧候选。LOCAL_RH_ACTION=NONE；INDEPENDENT_AUDIT=NOT_RUN；CANONICAL_PROMOTION=NOT_PERFORMED。未改control、PR91、AGENTS、CI、规则、权限或主干，不自行合并。完整累积ZIP在本会话提供，保留全部历史原字节。
