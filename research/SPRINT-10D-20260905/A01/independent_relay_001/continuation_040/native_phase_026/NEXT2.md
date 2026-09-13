@@ -1,0 +1,1 @@
+Test a compatible integer orientation of the actual completed physical derivative, to retain the two local signed contributions if they can no longer be separated. The full base-field factorization and the orientation-cover repair are executed in ATTACK. This is outside req1/req2; no global orientation or new physical component is claimed.
