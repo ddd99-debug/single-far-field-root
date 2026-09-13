@@ -1,0 +1,10 @@
+# Phase022 selected physical test
+Same problem/session, Device A, RH_MODE=RETHLAS_ONLY. Lead and fresh independent verifier configured gpt-6-astra / ultra; unexposed backend UNVERIFIED. Original Goal UNRESOLVED.
+
+Test whether failure of a finite augmented real-wall inverse can be crossed using other finite entire-incidence controls. The first exact proposed claim is a characterization of ALL continuous compatibility functionals of the actual two-wall derivative: they should be precisely shell eigenfields whose normal derivatives are pointwise real-orthogonal to the actual field normals on BOTH complete walls. This is to be derived from the actual exterior Dirichlet Green function and all entire Herglotz variations, with no deleted source, no nonzero-normal division and no finite angular truncation.
+
+Downstream tests: determine when the only such condition is the actual flux; then determine whether this removes the global continuation obstruction or merely characterizes a dense range. In particular test closedness for the actual separated-wall derivative with finitely many incidence controls in real Sobolev spaces, and compare the precise function-space issue with the phase020 analytic source inverse. The proposal is unproved at initiation. A continuous annihilator calculation alone will not be called a nonlinear inverse.
+
+Phase021 supplied the actual local coefficient-free pairs and a conditional endpoint criterion. It did not characterize all physical derivative annihilators along a possible global solution relation or prove closed range there. The current attempt addresses that specific missing singular-point mechanism; it does not impose nesting or multiplicity assumptions on the original uniqueness target.
+
+Exactly one first open physical arrow remains actual continuation producing coefficient-free t_n->1 pairs with the uniform meridian geometry needed by phase021, or an independently justified replacement reaching the original target. No original completion is claimed.
