@@ -1,15 +1,16 @@
-# WEB-B01 publication scope — R015
+# WEB-B01 发布状态 — 上传恢复 / 2026-09-14
 
-OUTPUT_BRANCH = author/web-b01-relay-20260913
-DRAFT_PR = 94
-LATEST_RESULT = WEB-B01-R015/v001/RESULT.md
 OVERALL_DEPENDENCY_ARCHIVE = PARTIALLY_PUBLISHED
-SOURCE_HEAD = 4bb6c4d5158b7ab438e3005011f223e639820ead
+本次无数学推导、旧solver、PDE数值、RH或独立审查执行。正式数学状态不变。
 
-The R015 core consists of its complete RESULT, immutable HANDOFF, INPUT, new standard-library code, full raw JSON, stdout, actual author replay record, sources, reproduction notes, predecessor binding and checksums. New publication is established only by the authorized branch commit and fixed-SHA readback, recorded separately; this file has no self-referential OUTPUT_HEAD.
+R011：全部19个原文件已补入a8cc1475f494884249618df367c1105cc13fc5fa，完整目录树4de552b8636803bb4a1baa958532d2c68ea3d759与本地源一致。原失败报告保留为历史，不代表当前未发布。
 
-R015 strengthens the admitted C038 matched Fredholm charts to analytic finite-parameter charts using the correct doubled real complexification, normalized complex modulus estimates and a common complex parameter ball throughout scale Newton. An accumulating exact physical sequence in such a chart yields a nonconstant physical analytic arc without an externally supplied finite analytic slice. It does not establish the matching hypotheses for all R010 physical limits, global orientation, a specific numerical step, unbounded z or the original terminal result.
+R012–R014：已存在核心未更改。
+R015远端原稿：v001保留提交53ebc6b6ff5d77b83421227def068055e5df24f7的全部原字节。
+R015会话导出稿：11个核心原文件保存在exported_v001_20260914/，原目录树ce38c860fa08828bc40a5162b7651a59b2a5711e。不能覆盖同号异版。详细差异见WEB-B01-R015/VARIANTS_20260914.md。
 
-Only the new core and six mutable WEB entry points change in this increment. Existing versioned proofs, code and raw files are not rewritten. R009/R010/R012/R013/R014 remain as published. R011 and the complete R003–R007 historical chain remain incompletely backfilled. The actual new carrying C038/A,B,C2 and C039/A proofs are directly readable at the immutable historical source commit; an INPUT hash does not substitute for any proof.
+尚缺：R003–R007完整旧链及源包中部分历史快照/回读文件。大型原始JSON尚未全部转移，不能只因证明或摘要已提交而报告全链完成。只接收完整原文件，不以重算替代原始证据。
 
-No local RH, Rethlas, Horizon, Lean or independent audit was run, and no canonical state was promoted. PR91, main, control, AGENTS, CI, permissions and rules are not modified. The PR remains Draft; no merge or review approval is requested or performed. PUBLISHED_CHECKSUMS covers only the actual publication subset, excluding itself; the cumulative local archive uses its separate root CHECKSUMS.
+源包361文件及360项内部SHA-256均通过，ZIP SHA-256为95c23a088dffde715a303ec30f5c16e7178d94c85f052123d0a4ee4ee9cd5298。PUBLISHED_CHECKSUMS只覆盖目前实际入库文件，不是该源包完整清单。
+
+只在author/web-b01-relay-20260913下research/WEB_B01_RELAY_20260913更新；PR94保持Draft，不合并，不改PR91、main、control、规则或权限。发布前后实际HEAD及文件回读报告独立记录，索引不自嵌包含自身的提交SHA。

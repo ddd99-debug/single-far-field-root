@@ -1,42 +1,32 @@
-# WEB-B01 HANDOFF — R015 / v001
+# WEB-B01 HANDOFF — 上传恢复检查点 / 2026-09-14
 
-BATCH_INPUT_HEAD = 5742249cc68207599eb85ad013cfc9767283f42c
-HISTORICAL_MATHEMATICAL_SOURCE_HEAD = 4bb6c4d5158b7ab438e3005011f223e639820ead
-OUTPUT_BRANCH = author/web-b01-relay-20260913
-DRAFT_PR = 94
+本次只恢复上传，不产生新数学、不重算旧程序。数学入口仍为 R015。
 EXECUTION_MODE = WEB_CHAT_RESEARCH
 MATHEMATICAL_STATUS = AUTHOR_CHECKED_CANDIDATE
-LOCAL_RH_ACTION = NONE
 INDEPENDENT_AUDIT = NOT_RUN
+LOCAL_RH_ACTION = NONE
 CANONICAL_PROMOTION = NOT_PERFORMED
 ORIGINAL_GOAL = UNRESOLVED
+OUTPUT_BRANCH = author/web-b01-relay-20260913
+DRAFT_PR = 94
+OVERALL_ARCHIVE_STATUS = PARTIALLY_PUBLISHED
 
-## 本轮准确增量
+## 已完成与需要保留的版本差异
 
-R014得到独立小椭圆中的完整(m,p)，其剩余导数紧；本批不再修改外壁消元，而回到C038已经合格的匹配Fredholm域。对原仿射实解析整源，证明完整有限增广解图及全部有限失配c在一个共同正复参数球上范数全纯，实切片为参数实解析。不是从旧C2/C1直接推断解析。
+R011 的全部19个源文件已在提交 a8cc1475f494884249618df367c1105cc13fc5fa 中补传。其全文、程序、两份完整raw、stdout、输入、来源、重放、历史失败记录及冻结入口均按原字节保留。旧 PUBLICATION_STATUS 的 NOT_PUBLISHED 是历史记录，不代表当前状态。
 
-新承重环节：出射与反射incoming两个分量共同复化；真实有限喷射复杂外域的严格余量保持；复杂Q的增长权在全算子中先抵消。新的全次数Hankel倒序majorant及匹配Fourier评价公式给统一复域，不对单独Q^-N求导。全部真实法向、移动Q、非零残差切向项保留。加边在同一个低空间对上的复邻域可逆，源/几何非线性余项在高空间控制。
+R012–R014 已发布的核心版本保持不变。R015/v001 已存在于提交53ebc6b6ff5d77b83421227def068055e5df24f7；这与原答复的“未发布”状态不同。
 
-在同一个有限复参数球上作尺度Newton，delta_n=d/[(n+1)(n+2)]、总损失d一次固定。双指数残差majorant使所有复几何留在证书球，并在固定正宽度的C32范数中一致收敛；极限全纯。实参数的c=0通过实际通量恢复为两道完整零壁，无新增永久入射。
+本地 R015 ZIP 中的同号 v001 与远端不是同字节。远端原版仍在 WEB-B01-R015/v001/；导出原版11个核心文件整体保存在 WEB-B01-R015/exported_v001_20260914/，不改正文编号或代码。两个版本没有进行数学合并或审查，见 WEB-B01-R015/VARIANTS_20260914.md。
 
-## 有限极限的新继续性
+## 数学接力只读取完整原稿
 
-一个已经进入合格匹配图且是不同精确记录积聚点的有限物理极限，自动具有有限实解析零关系c(lambda,alpha)=0。利用proper实解析一致化，可取一条经过该点的非恒定物理解析弧；若积聚记录z非零，可使弧在小的非零参数处也z非零。无需预先给解析底路径或外部有限解析内壁切片；原两控制可退化。
+远端原稿：WEB-B01-R015/v001/RESULT.md；对应固定HANDOFF同目录。
+会话导出原稿：WEB-B01-R015/exported_v001_20260914/RESULT.md；对应固定HANDOFF同目录。
+两者必须分开识别。归档不选择哪版数学更正确，不改变任何原候选状态。
 
-不能称这条弧是原任意连续路径的解析重参数化，也不能保证u或|z|指定方向穿过。可能折返、零速度、重走。源区间端点不是被消除的出口。已知C039小参数精确序列使该结论有原源的实际非空接合，但不新增远处数值范围、不重报旧非零存在。
+## 尚未完成的上传
 
-## 第一仍未证的桥
+R003–R007 的完整旧链尚未全部进入远端，包括大型原始JSON。其他源包中的历史回读/根快照尚有缺项。不得将R011补传和R015两版保存描述成全链完成。下一动作是原字节批量补传这些文件，或在有网络及既有Git认证的环境应用完整增量包；不能运行数学代码重造raw。
 
-尚未从R010逐壁径向物理紧性推出所有极限的C038共同子午匹配证书、真实符号非退化或匹配图拓扑收敛。只有合格Fredholm子类取得本次解析有限图/弧；R014其余物理极限仍保留完整无限函数失配。全局行列式取向、相容大隔离域、u内区间控制和|z|无界未证明。不能从本结果复制全局+2指标。
-
-没有新的指定非零参数盒，没有原始完整唯一性或系数一平面波反例候选。
-
-## 证据与发布
-
-最新完整稿 WEB-B01-R015/v001/RESULT.md；verify_analytic_chart.py、INPUT、完整run1/analytic_chart_checks.json、checks.txt、REPLAY、SOURCES、README_REPRODUCE及版本校验清单均保存。54个Hankel倒序系数、20个匹配幂次实例和17个dyadic递推实例只核对新一般证明的代数，不代替PDE/全纯迭代定理。2个本地旧文件只哈希，旧solver未执行；作者重放字节一致，不是独立审查。
-
-本批真正承重的匹配证明为历史SHA下C038/A、B、最终C2；C039/A给已存在物理序列。这些完整原路径均可通过历史SHA读取。R011正文及R003–R007旧证据链仍部分缺远端，本批不以其未上传文件作为新增解析化证明的承重替代。
-
-R015发布只由同一分支的实际新提交和固定SHA回读确认，见本段PUBLICATION_READBACK/PUBLICATION_STATUS。所有旧版本字节保留；正式control、PR91、main、规则和本地RH均不操作。
-
-WEB_SESSION_STATE=CONTINUE
+本地源包 WEB_B01_RELAY_20260913_R015.zip 含361个文件，360项内部校验全部通过。其SHA-256为95c23a088dffde715a303ec30f5c16e7178d94c85f052123d0a4ee4ee9cd5298。已存在远端文件不得覆盖；仅当前WEB根发布入口可以准确更新。PR保持Draft，不动PR91、main、control、规则、权限或RH。
