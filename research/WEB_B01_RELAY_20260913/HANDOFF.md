@@ -1,44 +1,36 @@
-# WEB-B01 HANDOFF — R026 / v003_shadow_divisor
+# WEB-B01 HANDOFF — R026 / v004_spectral_block
 
-BATCH_INPUT_HEAD=be1a620e700186e29bc5279fda8bd38973d4a638
+BATCH_INPUT_HEAD=a09c7b72d222a67c3e39de53f13efb3556112cbf
 HISTORICAL_SOURCE_HEAD=4bb6c4d5158b7ab438e3005011f223e639820ead
 OUTPUT_BRANCH=author/web-b01-relay-20260913
 DRAFT_PR=94
 MATHEMATICAL_STATUS=AUTHOR_CHECKED_CANDIDATE
 INDEPENDENT_AUDIT=NOT_RUN
 LOCAL_RH_ACTION=NONE
-CANONICAL_PROMOTION=NOT_PERFORMED
 ORIGINAL_TERMINAL_A_B=UNRESOLVED
 
-## 同一实际场的新障碍
+## 当前净增量
 
-复用R026/v002的真实倒数环域及R025全载荷响应，不重证条件零图。
-C=Psi_+(Sigma_-)是一条已合法外域O_+的严格内圈；其填充影域B包含[-1,1]，完整闭包在O_+内。
-不要求额外标准椭圆、h+2L轮廓或新内缩。原源、整个F=0及真实outgoing散射保持。
+本版不再增加未认证除子测试。对一个已有原源精确双零壁、z!=0且壳层轴对称Dirichlet重数恰为2的记录，构造整个Riesz谱簇的实对称矩阵H，S=k^2I-H。重数2是明确的新作用域，不对未知全分支断言。
 
-对原源z!=0，若D_r恒等退化，约化相位rho_+=b_+/b_+#满足rho_+(C(theta))=rho_-(cos theta)。
-令nu为b_+在B内不平衡非实零因子的正重数和，r_-为整个[-1,1]内约化rho_-'的零数（含端点重数）。
-新必要关系是nu>=1、r_-<=2nu-2。仅实临界零或共轭平衡零因子不能单独造成这种恒等退化。
-由规范Riemann映射到圆盘后，相位为无约消的2nu次有理函数；边界临界数精确2r_-+2，
-其导数分子次数最多4nu-2。两轴贡献与共同实零的约消不可遗漏。
+在非零残差位置也精确有B_R F=S m：B是外壁对两条真实簇特征函数Neumann迹的完整积分，m是实际总场的整个壳层投影。原源使C_m=[Re m,Im m]在参考点正定且近邻可逆。两个固定实多项式给B的右逆J，Q=I-JB。完整输出同构为F <-> (S,r=QF)，定义在实际包含F的移动实余维1超平面内；F=0 iff S=0且整个r=0。r不有限维化。
 
-若实际有限零极限z_*!=0且保持R026径向域条件，除子平衡或违反上述计数即可排除D恒零；
-随后选一个实际好圈，再接已有完整有限失配和极限接纳。不要假设实重根在近邻不会裂开；
-先在极限选好圈，再以D的连续性保持。全部c_fin=0仍是物理解必要条件。
+DS到Sym_2满射，而且只需三个真实外径向方向。其Jacobian是f=(Jgeom d1^2,Jgeom d1 d2,Jgeom d2^2)的完整正Gram矩阵。唯一延拓保证三函数独立；不需要实际符号好圈或原两控制逆。有限隐函数定理只消这三项谱方程，得到局部余维3谱子流形；所有原源零记录必须落在其上，但仍须解全部辐射余项。
 
-## 下一承重义务
+低实两墙导数的准确块为Lrad direct_sum I3（先取真实通量目标）。全部原source列只进入Lrad行。若Fredholm，ind(L:全目标)=ind Lrad-1。删除的三维块在源决定的框架中正向：det[n,M(E11),M(E12+E21),M(E22)]=det C_m>0。没有把这项局部识别冒充旧+2或全局取向。
 
-尚未在未知远处记录认证nu、r_-或具体非零喷射。下一步应对同一个实际场取得影域全边界
-Rouche包围/零因子证据及真实内壁相位驻点计数，或由PDE先验估计排除必要关系。
-不能把必要条件增多写成普遍非退化，也不能再用响应几何例子代替F=0。
-缺匹配域、恒等符号、孤立坏圈、全局取向、u端点及纯平面波源预算仍分别开放。
+## 第一未证步骤与方法选择
 
-## 计算及发布
+现在可将真正的高频/辐射障碍定位到谱保持流形上的完整r，或Lrad；三项谱 splitting 不必再当成未知全形状逆的一部分。已有物理有限极限若仍谱二重、源非零且域保持，三维谱块不会单独退化，即使符号尚无好圈。
 
-完整RESULT、标准库代码、全部raw/stdout、INPUT、REPLAY、SOURCES及三份准确全文已冻结。
-两种有理相位模型只证明代数计数界可取等号；它们不是物理场。四种实共同因子检查说明
-原始Wronskian的零不能直接计为相位驻点。作者重放不等于独立审查。
-本版发布状态只认publication_v003/READBACK.json的实际分支更新和固定SHA回读。
-R015既定选择、v001/v002和正式状态不改；旧历史归档仍部分完成。
+没有证明r=0可穿过坏圈，没有新物理零点或谱数值。谱重数升至3+、几何域失去、正tau消失、u端点和纯平面波源预算仍独立开放。谱保持路径不是物理零路径；三个可解谱方向不是可以删除三个旧c_fin坐标。完整F=Z c_fin仍须全部c_fin=0。
+
+下一项应在这个准确 reduced radiation operator 上寻找额外对称/强制性，或给具体实际源记录的完整r证据；不再重复谱子流形存在性。
+
+## 字节和执行
+
+完整RESULT、标准库verify_spectral_block.py、全部raw/stdout、REPLAY、INPUT、SOURCES及四份旧完整证明已保全。代码做精确矩阵/Gram/Green符号代数，不计算实际壳层谱、PDE值或新零；第二目录同作者重放字节一致，非独立审查。R015及v001--v003未改。
+
+发布只认publication_v004/READBACK.json中的真实branch更新和固定SHA回读。旧归档仍部分完成。未运行本地RH、旧根或二阶solver。
 
 WEB_SESSION_STATE=CONTINUE

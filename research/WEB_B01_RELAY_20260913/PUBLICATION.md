@@ -1,15 +1,21 @@
-# WEB-B01 R026/v003 publication index
+# WEB-B01 R026/v004 publication index
 
 Branch author/web-b01-relay-20260913; existing Draft PR94.
-Input HEAD be1a620e700186e29bc5279fda8bd38973d4a638.
-Latest complete proof: WEB-B01-R026/v003_shadow_divisor/RESULT.md.
+Input HEAD a09c7b72d222a67c3e39de53f13efb3556112cbf.
+Latest full proof: WEB-B01-R026/v004_spectral_block/RESULT.md.
+Core tree: 8f07a4c09899808609ce5b7884396adfd2c139db.
 
-The frozen core includes full proof, same-author review, executable check, complete raw/stdout,
-replay, exact INPUT and three full bearing source copies. Copies do not imply full old code/raw backfill.
-CURRENT_CHECKSUMS binds this core plus five current roots and excludes itself; old checksum snapshots stay historical.
-No previous version is overwritten. Publication requires branch update and fixed-SHA readback,
-recorded separately in publication_v003/READBACK.json; this index embeds no self-referential commit SHA.
+The 15-file core contains the complete proof, versioned handoff, executable check, full raw/stdout,
+replay, exact INPUT, source scope, same-author review and four full bearing proof copies.
+CURRENT_CHECKSUMS binds this core and five root entries; it excludes itself. No old version is modified.
+Full proof copies do not imply full historical code/raw backfill; dependency archive remains partial.
 
-The new result is a same-physical-field shadow-divisor obstruction and phase-critical counting bound,
-not automatic nondegeneracy, a new physical point or a terminal result. All finite mismatches still must vanish.
-Independent audit and local RH are NOT_RUN. The historical dependency archive is still partial.
+New candidate: exact off-zero spectral/radiation decomposition near an existing original-source double-zero record
+with nonzero plane-wave term and axisymmetric shell multiplicity exactly two. Three real spectral equations
+are transverse by true outer-wall shape directions. The remaining radiation residual stays infinite-dimensional;
+its vanishing, a new physical zero, universal nondegeneracy and terminal completion are not claimed.
+Same-domain index and finite-block orientation are not the old global +2 claim.
+
+Publication requires actual branch update plus fixed-SHA readback, recorded separately under
+WEB-B01-R026/publication_v004/READBACK.json. No self-referential commit SHA is embedded here.
+No actual spectral solver, old solver, local RH or independent audit was run.
