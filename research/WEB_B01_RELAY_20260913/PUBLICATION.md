@@ -1,7 +1,9 @@
-# R023 发布索引
+# R024 本批发布索引
 
-输出分支author/web-b01-relay-20260913，Draft PR94。数学输入HEAD为2687559312ad98be5ee56457a68b8eebda935714；提交前已读取并整合的父HEAD为aeebed3e76a072c7f33e6d91c885093795726ed2。不可变R023/v001核心tree为62781b32630e2dc838db8f9f69ed9cfa6ba0651a，含12文件。只认分支更新及固定SHA回读，不把tree或blob当作发布成功。
+输出分支author/web-b01-relay-20260913，集中Draft PR94。数学输入aeebed3e76a072c7f33e6d91c885093795726ed2，发布父提交f35a8e914cf59d8bfcdfacf6a1c2f3c45d80ff17；两者不可混同。完整版本树5e13189a75f5805266821b356aa35aaee4da8583。实际成功仅以分支更新和固定SHA回读确认，不以本文件预报成功。
 
-旧版本化文件不改。另存CONCURRENT_INPUT_NOTE解释远端新R022协变稿与本批附件R022相位轮廓稿的不同；后者完整原文在R023/sources，不覆盖前者。必要R022正文已携带，不宣称R021/R022附件其余raw或R003–R007全历史链已补齐。CURRENT只绑定本批核心、并发记录及五个根入口，不包括自身；旧PUBLISHED_CHECKSUMS不用来验证新根。
+本批15个核心文件包含完整RESULT、code、两份完整raw、两个stdout、INPUT、REPLAY、SOURCES、AUTHOR_REVIEW、README、CHECKSUMS与两份准确原文。新增并发来源说明，更新六个WEB根入口；不改变任何既有版本化文件。CURRENT只绑定本核心、来源说明与五个根入口，排除它自身。旧PUBLISHED_CHECKSUMS仍为历史快照，不校验本批根入口。
 
-全部为作者候选，无RH、独立审查或正式晋升，无新双零点或原题终端。
+两份附件原文通过独立sources路径保全，不覆盖远端R022/R023另版。传输中发现的不匹配孤立blob均未挂入发布树，最终仅使用与原件哈希完全匹配的blob；原证明及旧证据未被重写。R021以及其他旧链全归档没有在本批执行，不声明DEPENDENCY_ARCHIVE_COMPLETE。
+
+新检查为作者执行的精确几何/代数检查，不是独立PDE审查。无RH、旧solver或正式状态晋升，无新原源双零点、无终端A/B。
