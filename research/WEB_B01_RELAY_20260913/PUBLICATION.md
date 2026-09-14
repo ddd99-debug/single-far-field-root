@@ -1,12 +1,15 @@
-# WEB-B01 R026/v002 publication index
+# WEB-B01 R026/v003 publication index
 
-Output branch: author/web-b01-relay-20260913. Existing Draft PR94.
-Batch input: 299a664d01ee57c4f59fc079e01ba197608c5e6b.
-Latest: WEB-B01-R026/v002_reciprocal_symbol/RESULT.md.
-Core tree: 337da92da63bd035312833ddd5f93cb5ff7158b2.
+Branch author/web-b01-relay-20260913; existing Draft PR94.
+Input HEAD be1a620e700186e29bc5279fda8bd38973d4a638.
+Latest complete proof: WEB-B01-R026/v003_shadow_divisor/RESULT.md.
 
-The 15-file core contains the complete proof, executable check, full raw/stdout, replay, exact inputs, author review and four full bearing sources. CURRENT_CHECKSUMS binds this core and five root entries, excluding itself. Previous versions are unchanged; the historical dependency archive remains partial.
+The frozen core includes full proof, same-author review, executable check, complete raw/stdout,
+replay, exact INPUT and three full bearing source copies. Copies do not imply full old code/raw backfill.
+CURRENT_CHECKSUMS binds this core plus five current roots and excludes itself; old checksum snapshots stay historical.
+No previous version is overwritten. Publication requires branch update and fixed-SHA readback,
+recorded separately in publication_v003/READBACK.json; this index embeds no self-referential commit SHA.
 
-The new candidate identifies actual reciprocal phase coordinates and legal original-field jet points, retains both critical factors, and provides same-domain radial/normal and relative-circle index identities. It does not certify a new physical jet, a new zero, universal nondegeneracy, or the terminal problem. All c_fin must still vanish.
-
-Publication is established only by branch update and fixed-SHA readback, not by isolated blobs or this index. The final readback record is saved separately under publication_v002. No independent audit, local RH, canonical promotion, or old-solver execution is claimed.
+The new result is a same-physical-field shadow-divisor obstruction and phase-critical counting bound,
+not automatic nondegeneracy, a new physical point or a terminal result. All finite mismatches still must vanish.
+Independent audit and local RH are NOT_RUN. The historical dependency archive is still partial.
