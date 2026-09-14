@@ -1,24 +1,27 @@
-# WEB-B01 R026/v009 publication index
+# WEB-B01 R026/v010 publication index
 
 Branch: author/web-b01-relay-20260913; existing Draft PR94.
-Mathematical input: 35ab56ee03ce3f02ddb99653769d3dc82a09969e.
-The concurrent 5edd7e25111fa1d4320a8030857c17a993cc0594 only archives the prior readback and is preserved.
-Latest proof: WEB-B01-R026/v009_polynomial_jet_radiation/RESULT.md.
-Core tree: e9c6f04017679fd997e3a78d2542997aa36a1a38.
+Input HEAD: fb2e92b5d35c77073ee0206e4d95d503d78a8562.
+Latest full proof: WEB-B01-R026/v010_entire_type_radiation/RESULT.md.
+Frozen 13-file core tree: 9ec92631ead66a0396e2074035c8852e0363e074.
 
-The 13-file frozen core contains the complete proof, versioned handoff, new exact code,
-whole raw/stdout, replay, provenance, and two exact bearing source texts.
-The attached auxiliary-v008 proof is preserved under the new sources path, not written over
-remote v008_adjoint_nonlinear_obstruction. Its full historical code/raw remain in the retained
-attachment archive; this does not claim all old dependency archives are remotely complete.
+This core contains complete RESULT/HANDOFF, executable checks, entire raw/stdout,
+replay, source scopes and two unchanged full source texts. The remote v009 proof
+is a separately pinned, already fully readable dependency, not claimed to be copied
+into this core. The user-supplied different-byte v009 archive is preserved unchanged
+in the downloadable delta, not written over the existing repository path.
 
-The new exclusion is local near the original auxiliary spheres and requires the specified
-polynomial-jet inner-family condition. It includes actual nearby triaxial ellipsoids and finite
-spherical-harmonic inner models; it is not general obstacle uniqueness or a new physical zero.
-All infinite-mode residual conditions and the original source remain intact.
+CURRENT_CHECKSUMS covers the 13 core files and five root entries, excluding itself.
+It is not a full historical inventory. No old mathematical version, active R015,
+formal state, rules or permissions is modified. Historical archive remains partial.
 
-Publication requires actual non-force branch update and fixed-SHA readback, recorded at
-WEB-B01-R026/publication_v009/READBACK.json only after those actions succeed.
-Until archived, that path is pending rather than an existing remote receipt. Any subsequent
-log-only commit is distinct from LAST_VERIFIED_MATH_COMMIT and changes no mathematics.
-No local RH, historical solver, numerical PDE or independent audit was run.
+The candidate proves a whole-angle type budget and a genuine infinite-tail
+inner-family nonlinear exclusion near the auxiliary spheres. No new physical zero,
+source interval, full radiation inverse or original plane-wave terminal is claimed.
+No old solver, local RH or independent audit was run.
+
+Only a real non-force branch update and fixed-SHA readback establish publication.
+After that execution, its log is archived separately at
+WEB-B01-R026/publication_v010_entire_type/READBACK.json.
+Until that log write succeeds, the path is pending rather than an existing artifact.
+The log-only archive SHA is distinct from the mathematical commit SHA.
