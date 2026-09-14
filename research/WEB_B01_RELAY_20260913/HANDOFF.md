@@ -1,6 +1,6 @@
-# WEB-B01 HANDOFF — R020 / v001
+# WEB-B01 HANDOFF — R022 / v001
 
-BATCH_INPUT_HEAD=9fef3952bebc86c67ae58d06edeb95966c27c16e
+BATCH_INPUT_HEAD=2687559312ad98be5ee56457a68b8eebda935714
 HISTORICAL_SOURCE_HEAD=4bb6c4d5158b7ab438e3005011f223e639820ead
 OUTPUT_BRANCH=author/web-b01-relay-20260913
 DRAFT_PR=94
@@ -11,26 +11,28 @@ LOCAL_RH_ACTION=NONE
 CANONICAL_PROMOTION=NOT_PERFORMED
 ORIGINAL_GOAL=UNRESOLVED
 
-## 本批关闭的实际义务
+## 数学净增量
 
-R015活跃保全版和两份旧字节均不变。本批承接R019 chi<epsilon<epsilon0的实际整圈门，不重证合格后局部图。
+R015既定活跃保全版不改。R021已读完整；近球小扰动构造与C038已有部分重合，不重新计为成果。
 
-在固定R010解析径向类（同一个Bernstein域、上界M、正实半径上下界）内，真实完整零Dirichlet总场具有统一正的内侧复带；两项内缩Cauchy数据有统一线性源范数界，并在几何/源有限极限下于共同较小复域连续。无需内壁凸、外壁零迹、原两控制可逆或符号前件。
+R022对旋转协变的完整外域延拓Xi_zeta=R_-zeta Xi(R_zeta x)，以真实几何/系数全宽强椭圆性、一个实物理逆和解析Fredholm论证，删除C038的全带预解式相对小扰动条件(c)。固定圆球参考域上的实旋转酉算子给T(zeta+t)=C_t T(zeta)C_-t。任何复奇点会形成水平线段，与单复参数Fredholm奇点离散矛盾。端宽度只需系数连续极限；有限Schur行列式的零边界反射排除边界奇点，不增加H+epsilon。
 
-承重一致化不是从逐点解析性取下确界：明确一手Remark2.6.8的常数依赖，由固定球面解析图、实际radial Jacobian、统一系数解析模、实外问题C0/H1和基础H2界逐项控制。Taylor和Montel/唯一延拓给统一半径及真实极限识别。半径与幅度常数尚未数值化。
+全带真实逆于闭带一致有界，并在有共同纯几何证书的有限参数紧类中连续、有界。常数未数值化。不能把旧非协变截断的几何证书直接移给新扩展；必须先固定完整实Xi，再整体旋转并核验其Jacobian/强椭圆余量。
 
-完整变径向方程(11)、递推(13)及两项Cauchy尾(15)–(17)保留全部角导数，固定t微分，包含评价点运动。临界法向不作除法。可供后续真正区间Cauchy数据验收，但本批没有重算旧根/响应或产生数值零点。
+在该类中，C038的已完成jet试探计算如今无需(c)就给终端DtN B=-A+C，C:A_H^(1/4)->A_H^(3/4)。完整向内Volterra使用K_r=(1-e^-2rA)/(2A)、W_r=e^-rA V(-r)e^rA，保留不交换次序及H-r权。规范内值图T=I+紧；其核由同一实际出射场的完整内零唯一性排除，故满射。得到E:A_sigma^(1/4)->A_H^(1/4)实际临界同构，H=sigma+L。
 
-若有限极限另外具有R019凸性、相容子午环域/规范与chi(P*)<epsilon_c，便可选统一内缩面，整圈数据域越过L的余量、法向界和极限收敛不再另假定。未知极限的这项几何预算未验证，完整C038任意载荷算子证书未获得。
+内缩a只在sigma-a>0和真实辅助面合法时使用，同一场精确满足E_inner,outer=E_aux,outer E_inner,aux；完整法向保留一阶多项式损失。没有用R020三个特定场的域替代所有载荷；没有把E的复Dirichlet同构当成实两墙形状逆。
 
 ## 第一未证数学步骤
 
-量化可用的解析估计常数以比较实际chi，或建立目标极限的子午匹配几何/任意载荷终端估计。统一单壁内带只是排除了它在本固定解析类内塌缩这一机制；不排除chi过大或Phi没有所需大环域。原控制有限秩退化、合法圈上的符号零/恒等退化、根本没有算子域以及u端点仍分开。无|z|无界、无新原源双零壁、无原始终端A/B。
+目标有限物理极限是否具有本稿的旋转协变完整外域延拓，以及全宽Jacobian、强椭圆性和共同子午规范界。R010/R020没有自动提供这些条件。本稿只去掉其后的独立复预解式小扰动前件，不使所有物理极限合格。
+
+真正的Schwarz符号退化、有限控制秩损失、所有失配恰为零、移动宽度的完整非线性/指标识别与u区间出口仍分别开放。没有新数值双零点、|z|无界序列或原系数一平面波终端。
 
 ## 证据与发布分开
 
-最新完整稿WEB-B01-R020/v001/RESULT.md。源码verify_uniform_collar.py，全部run1/uniform_collar_checks.json、checks.txt、INPUT、REPLAY、SOURCES、README和版本清单。三个承重全文在sources原字节保全，避免覆盖远端另一R018/v001。
+最新完整稿WEB-B01-R022/v001/RESULT.md；完整代码verify_covariant_resolvent.py、run1/covariant_resolvent_checks.json、stdout、INPUT、REPLAY和SOURCES同版本冻结。新检查仅验证有限协变/非协变模型、完整Volterra核、jet积分与配对指数；不作PDE数值认证或非作者审查。
 
-当前远端已知R017及“源二次符号”R018核心在9fef3952提交；此前R019未挂入分支。本批实际发布由PUBLICATION_READBACK.json确认，不以blob或本地LATEST当成功。R003–R007全旧链仍未全部迁入，本批不做全归档。R015不重做版本/权限工程。
+R021原完整交付仍保存在先前附件，当前远端最后核验为R020的2687559312ad98be5ee56457a68b8eebda935714。R022是否已发布只以PUBLICATION_READBACK.json及实际分支新SHA为准，不以本地LATEST或blob计数。R003–R007完整旧链及其他归档缺项不在本批重建。
 
 WEB_SESSION_STATE=CONTINUE
