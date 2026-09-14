@@ -1,16 +1,22 @@
-# WEB-B01 发布状态 — 上传恢复 / 2026-09-14
+# WEB-B01 发布入口 — R016 / 2026-09-14
 
-OVERALL_DEPENDENCY_ARCHIVE = PARTIALLY_PUBLISHED
-本次无数学推导、旧solver、PDE数值、RH或独立审查执行。正式数学状态不变。
+授权分支 author/web-b01-relay-20260913，集中 Draft PR #94；不合并，不修改PR91或正式数学状态。
+本批输入HEAD：098ffecccf3a2b63372b630d007e79d29c50f89e。
 
-R011：全部19个原文件已补入a8cc1475f494884249618df367c1105cc13fc5fa，完整目录树4de552b8636803bb4a1baa958532d2c68ea3d759与本地源一致。原失败报告保留为历史，不代表当前未发布。
+## 本批新增
 
-R012–R014：已存在核心未更改。
-R015远端原稿：v001保留提交53ebc6b6ff5d77b83421227def068055e5df24f7的全部原字节。
-R015会话导出稿：11个核心原文件保存在exported_v001_20260914/，原目录树ce38c860fa08828bc40a5162b7651a59b2a5711e。不能覆盖同号异版。详细差异见WEB-B01-R015/VARIANTS_20260914.md。
+R015两份原稿完整保留，新增ACTIVE_SELECTION_20260914.md和ACTIVE_VERSION.json，一次固定活跃目录为WEB-B01-R015/exported_v001_20260914/。不修改原v001或导出保全版，不混用代码/raw。
 
-尚缺：R003–R007完整旧链及源包中部分历史快照/回读文件。大型原始JSON尚未全部转移，不能只因证明或摘要已提交而报告全链完成。只接收完整原文件，不以重算替代原始证据。
+新增WEB-B01-R016/v001全部核心：完整RESULT、固定HANDOFF、verify_symbol_obstruction.py、INPUT、全部run1/symbol_obstruction_checks.json、checks.txt、REPLAY、SOURCES、README_REPRODUCE和CHECKSUMS。数学主结果是同一实际场的恒等符号退化相位约束，未证明所有有限极限的合法匹配域或普遍z非零排除。
 
-源包361文件及360项内部SHA-256均通过，ZIP SHA-256为95c23a088dffde715a303ec30f5c16e7178d94c85f052123d0a4ee4ee9cd5298。PUBLISHED_CHECKSUMS只覆盖目前实际入库文件，不是该源包完整清单。
+本批根CURRENT_CHECKSUMS.sha256只绑定本批新增/更新文件（清单自身除外）；版本CHECKSUMS只绑定本段核心。历史PUBLISHED_CHECKSUMS.sha256按098ffecc快照保留，不能校验本批更新后的根入口。当前提交身份须读实际分支HEAD及固定SHA回读，避免清单自引用。
 
-只在author/web-b01-relay-20260913下research/WEB_B01_RELAY_20260913更新；PR94保持Draft，不合并，不改PR91、main、control、规则或权限。发布前后实际HEAD及文件回读报告独立记录，索引不自嵌包含自身的提交SHA。
+## 旧证据范围
+
+R011的完整19个源文件已经在a8cc1475f494884249618df367c1105cc13fc5fa补传。R015远端原稿和导出保全稿都在本批输入HEAD存在。过去NOT_PUBLISHED记录保留其历史语义。R003–R007完整旧链及部分历史附件仍未全部迁入，DEPENDENCY_ARCHIVE_COMPLETE=false；本批不重新计算raw或把归档变成主任务。
+
+## 状态纪律
+
+CORE_PUBLISHED仅在新提交挂入授权分支并完成固定SHA核验后成立；单独blob/tree不算发布。实际SHA和回读记录由本批PUBLICATION_READBACK.json及答复报告。若工具被安全层拦截，不换接口绕过。
+
+所有数学仍为AUTHOR_CHECKED_CANDIDATE。新脚本仅核对精确代数/结构，作者重放不是独立审查。本地RH、Rethlas、Horizon、Lean、旧solver与新PDE离散化均未运行；原终端A/B未完成。
