@@ -29,6 +29,6 @@ R010在固定k、固定轴、共同原点的解析径向类内，证明实际系
 
 最新完整证明：WEB-B01-R010/v001/RESULT.md。SOURCES.md给准确外部定理、页面、假设实例化与实际阅读状态。标准库verify_noncontact.py给17组平方因子矩阵、12组径向能量、12组弦长、6组源紧化检查及两个允许交叉/重合反检验。6个旧文件只作哈希核对；未运行旧solver。原始JSON、stdout和作者字节一致重放均保存；这些不替代一般解析证明，也不是非作者审查。
 
-远端旧链仍部分发布，R009前次阻塞记录不改写。本轮新增R010使用原授权Git tree流程；实际提交与回读以PUBLICATION_STATUS/READBACK和分支HEAD为准，未自行合并。完整累积本地ZIP保留R001–R010所有旧字节和新输出。
+R009/v001 的完整证明、代码、INPUT、原始 JSON、stdout、重放记录及冻结交接已按原字节补入同一 Draft PR；R010/v001 核心继续保留，最新数学入口不回退。R009/PUBLICATION_BLOCKED.json 是前次失败的历史记录，保持原字节，不代表本次补传状态。R003–R007 的完整旧依赖仍未全部迁入，因此总体 PARTIALLY_PUBLISHED；不能用 INPUT 哈希替代旧证明。此次仅补传与核验，没有重算数学或运行 RH。实际提交以分支 HEAD、PR 正文及本次回读报告为准。
 
 WEB_SESSION_STATE=CONTINUE
