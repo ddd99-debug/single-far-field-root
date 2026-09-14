@@ -1,7 +1,6 @@
-# WEB-B01 HANDOFF — R025 / v002_nonelliptic_domain
+# WEB-B01 HANDOFF — R026 / v001_jordan_zero_bridge
 
-BATCH_INPUT_HEAD=f35a8e914cf59d8bfcdfacf6a1c2f3c45d80ff17
-PUBLICATION_PARENT_SEEN=f880f343e7fa2a3e861fb7d76be75f2b48b339f6
+BATCH_INPUT_HEAD=a83a1d3cb00f3f1971fe55ad7a589c4d3525d19b
 HISTORICAL_SOURCE_HEAD=4bb6c4d5158b7ab438e3005011f223e639820ead
 OUTPUT_BRANCH=author/web-b01-relay-20260913
 DRAFT_PR=94
@@ -9,30 +8,28 @@ MATHEMATICAL_STATUS=AUTHOR_CHECKED_CANDIDATE
 LOCAL_RH_ACTION=NONE
 INDEPENDENT_AUDIT=NOT_RUN
 CANONICAL_PROMOTION=NOT_PERFORMED
-ORIGINAL_GOAL=UNRESOLVED
+ORIGINAL_TERMINAL_A_B=UNRESOLVED
 
-## 本批新增与并发重叠分开
+## 新数学入口
 
-R025/v001_jordan_index已独立冻结一般Jordan目标的完整指数/面积去核及真实outgoing去核，得到无需近球小性的全载荷匹配。在发布前发现远端R024/v001也已取得相近核心；该重叠不作为相对于新远端的重复进展。v001及全部raw/代码不改，v002明确增加一个严格不被其标准椭圆G0/G2覆盖的合法响应类。
+R026将R025的一般相位Jordan全载荷响应接到原源的完整有限失配零关系。与R024_phase_scale相比，删除全局近球/近椭圆小性以及固定外父解析余量；保留真实合法Jordan域、正tau、复正常单位和实际好圈。没有新增响应几何作为主要成果。
 
-本版R025/v002_nonelliptic_domain为最新完整RESULT。直接引用同批v001的全算子证明，原字节也在本版sources。真正新实例：c=2/5、exp(tau)=6/5，R_-=1+mu/2、R_+=(11/10)(1+mu/2)。整个实角间隙>=1/20，辅助c球严格内含。相位方程F_e(w)=w/[1+e x(w)]=K exp(i alpha)以完整二次式反解，e=t/2，K为3或33/10，0<=t<=1。根号实部>=5/12、分母模>=7/20，单位圈像上界2<K；故整条几何路径有正规相位Jordan圈。R和真实法向metric在正确内部均无零，由辩值原理与完整同伦证明，不是角采样。
+关键新增是一般非凸端轮廓的局部层：phi_R=w/R，phi_R(mu)=K0 exp(s+i alpha)，故mu_s=-i mu_alpha。管状邻域、正规性和全圈分离给一侧嵌套及距离，不要求凸性。完整有限阶模式余项和Cauchy投影把R025延到C32端点；主项指数零与真实整壁出射唯一性给全载荷onto。
 
-因此这整条有限幅度、非球双壁路径上的全部出射Dirichlet响应及逆存在且连续，一致逆界只证存在。它不是物理双零壁路径，原源F未证明为零。
+在一个已存在的原源精确零记录、实际Delta整圈非零处，真正的Fredholm核/余核给固定有限多项式失配Zc和实规范Lambda。一般Jordan移动域给eps<=b delta^40、轮廓漂移Cdelta^-36 eps、完整物理余项Cdelta^-80 eps^2。可和Newton总损失8delta0，保持tau>0；所有c均保留。结果是F(R,lambda)=Zc，c=0才是原源双零壁。局部唯一性在共同较低域比较，不平均不同空间的逆。
 
-## 为什么这个域比标准椭圆条件严格大
+有限物理零序列若在端点拓扑中保持几何余量并有好符号极限，则F=0传到极限，尾序列被新完整图覆盖。有限c的实解析零集经准确使用的proper一致化给局部实际解析像路径，故与已有物理分量接合。不承诺指定参数方向通过或单调。
 
-端点R=A(1+mu/2)在mu=-2为零。任何闭标准E_H要满足R无零，必须cosh H<2。此时外圈相位最小模<=正实点相位<(2+sqrt3)/(2A)<2/A，而实单位圈相位最大模=2/A。故不存在任何H,K同时满足并发R024的G0与G2。不能通过再调一个标准宽度修复。
+## 第一未证步骤
 
-实际相位Jordan内部却避开该零。内端正实边界mu=2+2sqrt39/3>6，说明标准左右对称椭圆包络会添加原正确域外的零。这是纯几何域障碍，不是符号退化或PDE无解。
+未知起始分量是否确有非近球且满足这些条件的有限极限，仍未建立；未计算更远物理点。新定理排除的是该条件类内的旧近球证书退出/固定外宽度消失这一接纳障碍，不是所有有限出口。真实Delta退化、域失去正规/无零/正tau、跨圈指标和全局取向、u窗口端点、|z|无界且|u|/|z|趋零均独立开放。
 
-## 下一实际箭头
+后续应针对实际零分量的这些几何/符号余量或原生有限失配c=0，不再单独扩展响应几何例子。原辅助双球仅作为旧非空实例，不重算根或响应；没有无证调用旧Q周期或+2。
 
-未知零分量是否取得这种几何相位域仍未证。现在可在较宽非椭圆域上使用全载荷响应，但原实两墙失配/符号、全部有限失配为零、全尺度闭合和跨圈/全局取向仍要分别证明。没有把R024_phase_scale的局部好圈定理自动移到这个大类。u端点、|z|无界和|u|/|z|趋零仍开放，原系数一平面波终端未完成。
+## 证据与发布
 
-## 字节与发布
+完整证明RESULT.md；verify_jordan_zero_bridge.py仅检查非凸管的法向符号、面积和弦长精确代数，并核对4份承重全文原字节。run1全部raw、checks.txt及REPLAY.json保存；它不是PDE Newton、数值逆认证或独立审查。重放命令：python verify_jordan_zero_bridge.py --out NEW_DIRECTORY。
 
-v001完整14文件与v002完整核心同时保全；v001原稿/代码/raw和旧R015选择不改。远端另版R024/v001不覆盖。旧来源复制只声称复制准确全文，不声称R021--R024全部历史raw都已归档。此次实际发布由publication/READBACK.json确认，blob或独立树不算发布。
-
-新v002标准库脚本仅检查二次相位、严格全域/全路径预算和椭圆不可能性代数；raw/stdout在新目录同作者重放逐字节一致。没有运行旧solver、PDE离散化、本地RH或独立审查。
+必要旧全文放在本版本sources唯一路径，不覆盖同号异主题稿。R015既定选择不变。发布成功只认研究段publication/READBACK.json中的真实分支更新和固定SHA回读；本文件不写自引用提交SHA。旧归档完整性仍为false，未恢复本地RH。
 
 WEB_SESSION_STATE=CONTINUE
