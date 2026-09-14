@@ -1,7 +1,7 @@
-# WEB-B01 HANDOFF — R026 / v007_resonant_radiation_gluing
+# WEB-B01 HANDOFF — R026 / v008_adjoint_nonlinear_obstruction
 
-BATCH_INPUT_HEAD=09b6cb451af3fb8cac94fb5332437ca45d036868
-LAST_INPUT_MATH_COMMIT=3c7f347d626b3bd36faec832819d4c7a794cb1ac
+BATCH_INPUT_HEAD=14a36bc304f837a05216a0d2aff3ae30d59cfd4c
+HISTORICAL_SOURCE_HEAD=4bb6c4d5158b7ab438e3005011f223e639820ead
 OUTPUT_BRANCH=author/web-b01-relay-20260913
 DRAFT_PR=94
 MATHEMATICAL_STATUS=AUTHOR_CHECKED_CANDIDATE
@@ -9,32 +9,30 @@ INDEPENDENT_AUDIT=NOT_RUN
 LOCAL_RH_ACTION=NONE
 ORIGINAL_TERMINAL_A_B=UNRESOLVED
 
-## 当前数学，不再继续纯平移路线
+## 输入差分与保留
 
-对任意真实光滑嵌套对，在固定k²的整个有限特征空间E_R上取外Neumann迹空间M_R。相容Dirichlet迹C_R=ker B_R，目标Z_R=H^(-1/2)/M_R。内部只解E_R正交补上的相容问题，定义N_R^perp；外部用真实outgoing DtN。A_R f=[N_R^perp f-Lambda_out f]在实边界Sobolev范数中为有界双射。逆是外墙单层面源加内障碍物Dirichlet校正的实际外迹；面源中M_R恰好产生壳层特征函数延零，因此恰是应取的商。无新增辐射核，不假定强虚部coercivity。
+远端新增v007_resonant_radiation_gluing：实H^(1/2)相容迹到H^(-1/2)/谱Neumann空间的实际粘合同构，及给定解析几何弧上的源恢复。它与本会话附件v007_fixed_inner_radiation不是同一稿；两者均保留。本版不重作R015选择或旧根/二阶计算，不回滚任何旧数学。
 
-完整原源的外迹F=U_-^q|Gamma_+精确满足A_R F=[g_R(q)]，其中g_R(q)=partial_n U_+^q是外障碍物总场的Neumann迹，离零时不得与U_-^q的法向混用。F=0 iff g_R(q)属于M_R；有完整H^(1/2)迹范数与H^(-1/2)商距离双侧比较。S=0上r=F，故这是同一个完整辐射方程。
+## 净增量
 
-这求逆的是场迹，不是非刚性形状L_rad。它不证明旧临界解析范数的逆，不修复不闭几何值域，也不移植旧+2。
+1. 在已有z0!=0、轴对称谱二重的精确零点，实迹连续的Lrad余核可由incoming面源场v表示。v在内壁为零，外壁法向跳跃psi；完整E伴随为partial_nu- v。全部几何消去条件为两壁上的Re(b_+ conjugate(psi))=0和Re(b_- conjugate(partial_nu- v))=0，允许临界零、按分布理解。谱乘子可准确吸收；唯一代表冗余是psi=i t gamma_+。非零约化伴随必有非零完整远场。
 
-## 实际原源对偶
+2. 原三个源方向对同一伴随类的配对由conjugate(v)的反向远场值和完整l=3矩给出。远端v007已有源对偶，本版新增的是与所有谱切向几何的两壁边界条件、及规范/辐射核的准确对应。没有证明源商秩或满射，也不把闭包相容当值域成员关系。
 
-在本稿实Sobolev拓扑中，正常失配商的连续实对偶由eta in ker B表示。取外障碍物outgoing解W_eta，边界conj(eta)。完整混合互易式integral conj(eta)g(p_omega)=4pi W_eta^infinity(-omega)。原三源相容性于是由一个反向farfield值和一个完整P3矩表达。只有在eta确实消去全部几何值域时才是余核测试；值域不闭时只检验闭包。未证明三个原源张满此商，也未把所有临界解析泛函当成实Sobolev连续泛函。
+3. 真正内壁响应K=-E b_-在任意固定有限实Sobolev阶紧且单射。用有限多项式校正构造谱切向、中心化且源测试导数为零的弱零单位方向h_n，epsilon_n=||K h_n||>0趋零。没有有限列/规范能够在这些实范数中给上半Fredholm估计。
 
-## 真正非线性接续及准确前件
+4. 用实际有限IFT把rho_n h_n落实为真实S=0几何；最简版本原源完全固定。增强版本同时非线性解出v005的四项完整辐射测试，源与位置校正O(rho_n²)。整个F满足(3/4)rho_n epsilon_n<=||F||<=(5/4)rho_n epsilon_n，故严格非零而相对几何大小趋零。不是数值压小旧残差，不是新全零点；它否定的是实迹粘合逆直接升级为同实范数形状逆的可能捷径。可取解析壁并留在已给解析邻域，但不声称临界解析范数也有该退化。
 
-在已有z0!=0、轴对称壳层谱二重的原源零参考点，复用v005三源列的自动实独立性。原F对lambda全局仿射，因此固定三个完整测试的左逆给显式lambda_*(R)=lambda0-[ell P(R)]^-1 ell F(R,lambda0)。所有充分强几何邻近的精确原源零，无论预先源参数是否有界，都必须取这个唯一参数，并有局部Lipschitz源界。
+## 第一未证步骤
 
-若确实给定穿过t=0的强实解析几何弧R(t)，且其上有互异t_n->0的完整原源零，源参数自动等于lambda_*(R(t_n))。完整Banach值解析恒等定理使F(R(t),lambda_*(R(t)))在双侧全零。无符号好圈或几何导数满射前件，不从一阶可解升级；积聚记录必须是真实全零，不是近似值。可用于谱保持非刚性弧，但本批没有构造未知分支所需的这条弧或新t_n。C∞几何不能替代端点实解析性。
+要推进真正的非刚性全零继续，仍须在原匹配解析拓扑中处理这个双壁radiating伴随的全部解及原源商秩，或获得同等的完整非线性零集机制。自然实迹对偶不能未经证明覆盖不连续于实范数的解析余核。新反向序列没有证明距完整零集的下界，也不判断完整Lrad是非闭值域还是无限维核。
 
-## 下一未证步骤
+全部S=0、四项测试=0与整个F=0分别记录。v004中r=F只在谱流形上按完整离零恒等式使用；移动B/Q/输出及切向项保留。旧F=Z c_fin仍需所有c_fin=0。无新物理零、源区间、|z|无界、旧+2转移或纯平面波终端。
 
-首选在中心化谱方向上研究D_R Khat的实际值域/余核；或者证明起始物理分量的某个新的有限几何端点具有上述强参数解析延拓。所有F=Zc_fin仍要求全部c_fin=0，v005的整个Rrem未自动消失。一般非刚性继续、旧解析余核识别、全局取向和纯平面波端仍开放。
+## 保存和发布
 
-## 冻结、计算和发布
+新标准库脚本只核验incoming Green符号、谱对偶代表公式、七项Jacobian三角块和二阶余项预算。没有求实际PDE/谱/余核/序列系数；新目录同作者重放不等于独立审查。旧v007固定内壁核心从原ZIP按字节复用，历史NOT_PUBLISHED文本保留。
 
-完整RESULT、标准库新代码、全部raw/stdout、INPUT、REPLAY和五份准确旧全文保全。代码核对11个完整Wronskian、55个实际球面出射flux恒等式、16个商代数和7个源恢复模型及移动算子项；不是目标PDE、谱或新零认证。旧脚本、RH和非作者审查未运行。
-
-发布只认本轮publication_v007的真实分支更新和固定SHA回读记录。数学提交与可能的日志归档提交分开。旧版本、R015、正式状态和PR91不改；历史全链归档仍部分完成。
+只有真实分支更新和固定SHA回读后可称发布。publication_v008/READBACK.json仅在执行后产生；数学SHA与后续日志归档SHA分开。旧历史归档仍部分完成。
 
 WEB_SESSION_STATE=CONTINUE
