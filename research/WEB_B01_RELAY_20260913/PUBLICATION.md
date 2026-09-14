@@ -1,21 +1,25 @@
-# WEB-B01 R026/v004 publication index
+# WEB-B01 R026/v005 publication index
 
 Branch author/web-b01-relay-20260913; existing Draft PR94.
-Input HEAD a09c7b72d222a67c3e39de53f13efb3556112cbf.
-Latest full proof: WEB-B01-R026/v004_spectral_block/RESULT.md.
-Core tree: 8f07a4c09899808609ce5b7884396adfd2c139db.
+Input HEAD 38c23bcbe498f489215f068101a996eb3a6c0ff3.
+Latest full proof: WEB-B01-R026/v005_translation_radiation/RESULT.md.
+Core tree: 009fc97dcbdf5aa33b6d3779b987084af2638a7b.
 
-The 15-file core contains the complete proof, versioned handoff, executable check, full raw/stdout,
-replay, exact INPUT, source scope, same-author review and four full bearing proof copies.
-CURRENT_CHECKSUMS binds this core and five root entries; it excludes itself. No old version is modified.
-Full proof copies do not imply full historical code/raw backfill; dependency archive remains partial.
+The 15-file frozen core includes full RESULT/HANDOFF, executable checks, complete raw/stdout,
+replay, exact input identities, source scope, author review and four complete bearing source copies.
+CURRENT_CHECKSUMS binds those 15 files, five current root files and the original v004 readback log;
+it excludes itself. No prior versioned mathematical file is modified. The historical archive remains partial.
 
-New candidate: exact off-zero spectral/radiation decomposition near an existing original-source double-zero record
-with nonzero plane-wave term and axisymmetric shell multiplicity exactly two. Three real spectral equations
-are transverse by true outer-wall shape directions. The remaining radiation residual stays infinite-dimensional;
-its vanishing, a new physical zero, universal nondegeneracy and terminal completion are not claimed.
-Same-domain index and finite-block orientation are not the old global +2 claim.
+The already-existing local v004 readback log is backfilled at
+WEB-B01-R026/publication_v004/READBACK.json, by original bytes from the supplied v004 archive.
+Its statements describe the earlier v004 publication, not a newly rerun audit. This repairs the earlier
+remote dangling pointer without fabricating history. The v005 readback is generated only after real
+branch update and fixed-SHA reads, and will be separately archived at
+WEB-B01-R026/publication_v005/READBACK.json. If this archival step has not succeeded, that path is pending,
+not an established published artifact. Final status is reported with the actual SHA, outside this index.
 
-Publication requires actual branch update plus fixed-SHA readback, recorded separately under
-WEB-B01-R026/publication_v004/READBACK.json. No self-referential commit SHA is embedded here.
-No actual spectral solver, old solver, local RH or independent audit was run.
+The new candidate proves genuine original-source translation rigidity and automatic rank four of
+actual source/translation radiation columns in the spectral-double scope, with nonlinear four-test
+elimination. It does not solve the entire residual, compute a new physical zero, or prove the original terminal.
+K_src quotient rank and full radiation inverse remain unresolved. Candidate mathematics and publication
+are separate statuses. No old solver, local RH or independent audit was run.
