@@ -1,21 +1,14 @@
-# WEB-B01 R026/v006 publication index
+# WEB-B01 R026/v007 publication index
 
-Branch: author/web-b01-relay-20260913; existing Draft PR94.
-Input HEAD: 6fa711c1e47a84881a05472688e89b69aee448a0.
-Latest: WEB-B01-R026/v006_finite_multiplicity_radiation/RESULT.md.
-Core tree: 0f2feb4945c781c5f2fa49abe533f4e491170181.
+Branch author/web-b01-relay-20260913; existing Draft PR94.
+Input HEAD 09b6cb451af3fb8cac94fb5332437ca45d036868.
+Latest WEB-B01-R026/v007_resonant_radiation_gluing/RESULT.md.
+Frozen core tree af0a85136dc273b168ef7446dfb202da263a9820.
 
-The immutable 15-file core contains the full proof, code, entire raw/stdout, replay,
-versioned handoff, exact source identities and four unmodified source texts.
-CURRENT_CHECKSUMS binds that core plus five root files and excludes itself.
-No prior mathematical version is overwritten; the historical archive is still partial.
+Full proof, complete code/raw/stdout, INPUT, replay and five exact source texts are readable in the immutable version. No old version is overwritten. The historical dependency archive remains partial.
 
-The candidate removes the spectral-double restriction for a full-radiation rigid-orbit
-obstruction, and gives a finite axial nonlinear contact budget. It does not construct a
-new physical point, solve the nonrigid residual, or settle the original pure-plane target.
-No old solver, actual spectrum calculation, local RH or independent review was run.
+New candidate: automatic resonant radiation trace/Neumann-quotient gluing; exact original-source normal mismatch and physical dual; conditional two-sided nonlinear continuation along a given analytic geometry arc with accumulating exact zeros. Neither the critical analytic shape inverse nor a new nonrigid physical arc is claimed.
 
-Only a successful non-force branch update and fixed-SHA readback establish publication.
-The resulting record belongs at WEB-B01-R026/publication_v006/READBACK.json;
-until it is actually archived that pointer is pending, not proof of a remote file.
-Any log-only archive commit is distinct from LAST_VERIFIED_MATH_COMMIT.
+Publication only follows actual branch update and fixed-SHA readback. The new log is recorded under WEB-B01-R026/publication_v007/READBACK.json after those reads; until actually archived that pointer is pending. A log-only archival commit is distinct from LAST_VERIFIED_MATH_COMMIT.
+
+No actual new zero, old solver, local RH or independent audit.
