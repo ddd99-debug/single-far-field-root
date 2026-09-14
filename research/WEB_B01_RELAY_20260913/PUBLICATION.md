@@ -1,17 +1,12 @@
-# WEB-B01 本批发布范围 — R018 与 R017 原字节补传
+# WEB-B01 本次数学发布索引 — R020
 
-OUTPUT_BRANCH = author/web-b01-relay-20260913
-DRAFT_PR = 94
-BATCH_INPUT_HEAD = 14a6f1dacc70c8e96cc5f12143c38cfeb50be992
-DEPENDENCY_ARCHIVE_COMPLETE = false
+输出分支 author/web-b01-relay-20260913，集中 Draft PR94。
+本批输入 HEAD：9fef3952bebc86c67ae58d06edeb95966c27c16e。
+待挂载的不可变核心：WEB-B01-R020/v001，Git tree f1a9161ad2515800ef6d57d6ac3b3d6912b25ebe。
+是否成功只由实际分支更新、固定提交回读和PR的head_sha确认；孤立blob/树不算发布。本文不写包含自身的提交SHA。
 
-本批目标树新增 R018/v001 的10个不可变核心文件，并将 R017/v001 的10个原核心文件原字节补传。R017程序没有重跑；旧HANDOFF中的NOT_PUBLISHED是历史，不能用来替代当前提交/回读状态。根LATEST指向本树实际挂载的R018正文与配套代码/raw。
+核心13文件含完整证明、源码、全部raw、stdout、INPUT、作者重放、来源/复现说明、清单及3份原字节承重全文。未改变既有研究版本。CURRENT_CHECKSUMS只绑定本批13核心及5根入口，排除其自身；旧PUBLISHED_CHECKSUMS是历史快照，不用于验证新根。
 
-R017版本树：92c87e847bc791235d9ab64884e9aaa2c3a55b22。
-R018版本树：8b0617feefee4806d6c3cd2b538d8419e1ba5b69。
+R017与远端R018源二次符号稿已在输入提交发布。附件R018内缩积分面稿及R019主证明在本次sources/另路径保全；不覆盖远端同号稿，不宣称R019其余代码/raw已经全迁入。R011此前已补传，R003–R007完整旧链仍部分缺失。
 
-仅创建blob、tree或未挂分支的commit不算发布成功；实际成功必须以分支更新及固定提交回读确认。最后核验数学提交另记录于PR正文及本会话PUBLICATION_READBACK，不在本文件写入包含自身的commit SHA。
-
-R011核心此前已补传；R015两版及既定活跃选择不改。R003–R007完整旧链仍未全部进入远端。R018直接使用的历史C039/ATTACK及C038/B在固定SOURCE_HEAD可读；只按本轮承重需要保留来源，不重建旧raw。
-
-CURRENT_CHECKSUMS.sha256只绑定本批20个核心文件及5个WEB根入口。旧PUBLISHED_CHECKSUMS.sha256仍是098ffecc快照，不能用它校验已经更新的根入口。全部数学保持AUTHOR_CHECKED_CANDIDATE，无非作者审查、无RH、无正式状态晋升。
+R020是作者证明候选，不是独立审查或正式晋升。新脚本运行与作者新目录重放已完成，未运行旧solver、RH、Rethlas、Horizon、Lean；无新原源双零点、无|z|无界、无原题终端A/B。
