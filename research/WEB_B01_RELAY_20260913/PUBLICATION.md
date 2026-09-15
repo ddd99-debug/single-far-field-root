@@ -1,27 +1,25 @@
-# WEB-B01 R026/v010 publication index
+# WEB-B01 R026/v011 publication index
 
 Branch: author/web-b01-relay-20260913; existing Draft PR94.
-Input HEAD: fb2e92b5d35c77073ee0206e4d95d503d78a8562.
-Latest full proof: WEB-B01-R026/v010_entire_type_radiation/RESULT.md.
-Frozen 13-file core tree: 9ec92631ead66a0396e2074035c8852e0363e074.
+Input HEAD: 43eae1c779b8a7e3abbfa129e14b506101a3a5c0.
+Latest full proof: WEB-B01-R026/v011_source_compactification/RESULT.md.
+Frozen 14-file core tree: 22f171e62f62e8d4c80121b1882060b272dc8c03.
 
-This core contains complete RESULT/HANDOFF, executable checks, entire raw/stdout,
-replay, source scopes and two unchanged full source texts. The remote v009 proof
-is a separately pinned, already fully readable dependency, not claimed to be copied
-into this core. The user-supplied different-byte v009 archive is preserved unchanged
-in the downloadable delta, not written over the existing repository path.
+The immutable core includes the complete proof, versioned handoff, executable new
+algebra checks, whole raw/stdout, replay, input identities, source scopes, author
+checks and three unchanged source texts. Current checksums cover this core plus
+five WEB root entries and exclude the checksum file itself. It is not a complete
+historical archive. No previous mathematical version or R015 selection is modified.
 
-CURRENT_CHECKSUMS covers the 13 core files and five root entries, excluding itself.
-It is not a full historical inventory. No old mathematical version, active R015,
-formal state, rules or permissions is modified. Historical archive remains partial.
+The new results concern complete original-source compatibility across source-rank
+loss. Full nonlinear curves are proved under actual exact-zero accumulation in a
+given finite analytic geometry family (or given analytic geometry arc). No new
+physical zero sequence, source rank, source interval or terminal instance is computed.
+The complete orthogonal residual is never discarded on the strength of Gram tests.
+No old solver, local RH or independent review was run.
 
-The candidate proves a whole-angle type budget and a genuine infinite-tail
-inner-family nonlinear exclusion near the auxiliary spheres. No new physical zero,
-source interval, full radiation inverse or original plane-wave terminal is claimed.
-No old solver, local RH or independent audit was run.
-
-Only a real non-force branch update and fixed-SHA readback establish publication.
-After that execution, its log is archived separately at
-WEB-B01-R026/publication_v010_entire_type/READBACK.json.
-Until that log write succeeds, the path is pending rather than an existing artifact.
-The log-only archive SHA is distinct from the mathematical commit SHA.
+Only successful non-force branch update and fixed-SHA readback establish publication.
+The resulting actual record is archived separately at
+WEB-B01-R026/publication_v011_source_compactification/READBACK.json.
+Before that write succeeds the pointer is pending, not evidence of a remote file.
+A log-only archive HEAD is distinct from the mathematical publication SHA.
