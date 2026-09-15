@@ -1,40 +1,63 @@
-# WEB-B01 GOAL20 — 第6轮交接
+# WEB-B01 GOAL20 — 第13轮交接
 
 CAMPAIGN_ID=WEB-B01-GOAL20-20260915
-CAMPAIGN_ROUND=6/20
-COMPLETED_RESEARCH_REPLIES=6
+CAMPAIGN_ROUND=13/20
+COMPLETED_RESEARCH_REPLIES=13
 TOTAL_RESEARCH_REPLIES=20
-LATEST_LOCAL=WEB-B01-R026/v019_goal20_current_source_jacobian/RESULT.md
-PARENT_LOCAL=WEB-B01-R026/v018_goal20_flux_bordered_step/RESULT.md
+LATEST_LOCAL=WEB-B01-R026/v026_goal20_oblique_head_reduction/RESULT.md
+PARENT_LOCAL=WEB-B01-R026/v025_goal20_matched_head_assembly/RESULT.md
+INPUT_REMOTE_HEAD=1362f50855041b9506a5b96a18ef6ee3ddfebb15
 OUTPUT_BRANCH=author/web-b01-relay-20260913
 DRAFT_PR=94
-INPUT_REMOTE_HEAD=c5e6f368e4612fa9abfa6153613478e22c569c47
+PUBLICATION_RECORD=publication/READBACK.json
 MATHEMATICAL_STATUS=AUTHOR_CHECKED_PARTIAL_RESULT
 INDEPENDENT_AUDIT=NOT_RUN
 LOCAL_RH_ACTION=NONE
 ORIGINAL_PLANE_WAVE_TERMINAL=UNRESOLVED
 
-## 新关闭的义务
+## 不改变的实际对象
 
-固定原M256内壁、u,z。三条原源响应A,B,P经整个层势校正后均为真内Dirichlet场；U=A+(u+i/10)B+zP是同一个原场的新表示，不是更换物理对象。直接全层势矩和完整角尾替代较粗的外观察球传播界；源导数包含外根移动和投影随u变化的项。
+仍为第9轮算子定义的下降但非零端点R*=R^c+k、u*=u^c+du、z*=z^c+dz。
+没有新下降步、没有新零点、没有重求相容根或重算131维候选逆。
+第11轮同相位域、完整J同构与导数实现按准确前件使用，不将第12轮有理矩阵当完整Schur块。
 
-当前真源列代入原v018的源子块后，||I-B_old^-1 B_cur||∞严格在(1.13943,1.13945)。原未变乘积sup范数的直接Neumann门因此不成立；不能靠细化同一个上界救回，也不说明当前完整DF不可逆。
+## 本轮关闭的义务
 
-已替换完整源列，几何G仍冻结。完整高/低/幅度混合系统的Schur矩阵det在(500637.965712,500637.965715)，逆sup范数<388.833。完整真右端给|du|<3.055552e-15、|dx|<6.921666e-37、|dy|<4.906890e-37，||k||rho<8.465782e-11，rho=1.002，k36=0。全实C0/C1/C2界分别<7.848402e-10、5.877495e-8、4.444048e-6。区间包含0，不把中点作精确更新。
+实际内相位w=A zeta(1+epsilon)，A=1.0003；整个epsilon界<2.278870283579222e-5。
+使用p0=1、pn=2A^-n Tn（n>=1），即原128维物理多项式子空间的另一基。
+U_N=J B_N保留完整Fourier高尾，H_N=P_N U_N。
+一般全频证明给||U_N-I_N||2<.005796715、||H_N^-1||2<1.005830513。
+L_N=U_N H_N^-1=I_N+Gamma_N，整个坐标高尾||Gamma_N||2<.005830513。
+剪切I+Gamma_N P_N与其逆I-Gamma_N P_N均有界，源三列不变，幅度仍是物理Legendre36行。
+这不是PDE形状逆，也不是删尾。
 
-源单独变化、当前内壁固定的整个非线性相位余项A_9.95范数<3.997e-26，归一高范数<5.233e-25，包含源盒混合符号、真实外根的二阶导数和完整径向尾。不是联合形状余项。
+完整D_K分块[A B;C E]右乘斜剪切，成为[A+B Gamma,B;C+E Gamma,E]。
+在E真正验为可逆后，Schur块中的B Gamma准确与B E^-1 E Gamma抵消；右端与物理高变量恢复也一致。
+故不必另行将有限Hmap逆误认成完整J^-1：可直接用物理多项式斜头装配。
+但高补空间仍是J^-1 H_{>=128}；其真算子识别、高块逆及完整反馈都没有被删除。
+
+另对有限生成中心而非实际无限端点，认证zeta环域1/1.1<|zeta|<1.1的相位延拓。
+全圈固定点image<.000772406、Lip<.030458836；不是给实际端点强加1.1宽度。
+1024个准确单位根求积的纯内端混叠行和界：Legendre Hmap<1.811e-30，Tinner<1.858e-25，
+三个有限源内残差<1.934e-34，原组合内残差<1.771e-37，全部128个含内输运的几何内方程<1.271e-26。
+完整正/负频混叠、每列解析主控、所有几何出射系数都计入。
+这是连续内投影误差分量，不含浮点评价、不含外端投影、不含遗漏出射响应，也不是最终Schur误差。
 
 ## 第一剩余义务
 
-使用J_hyb=(冻结几何，当前真源列)，处理[D_R T-J_geom]k、纯几何余项及D_R D_lambda T混合余项，在共同合法移动匹配域中联合吸收。所有正相位和幅度必须同时零，正权通量才恢复第零行。源列差现在已消除，不再用第5轮旧源列。三维Schur逆不是完整当前DF逆。
+在上述准确斜分块下，验证当前物理高块及其逆，完成内Dirichlet/导数校正、源高行反馈和真实幅度的Schur装配。
+还有外端求积/舍入与有限中心到原端点的完整转移。旧1.4775e-15是无结构充分预算，不是已取得的误差。
+不能把坐标尾的准确抵消扩张成辐射紧余项消失。不能把小aliasing上界当完整矩阵接受。
+全正相位、幅度及全部c_fin仍须同时零，再由通量恢复常数行；所有移动项保留。
+原纯平面波终点与新的有限幅度全零点都未取得。
 
-v017的当前固定记录非零结论保留；第1轮定性分支保留。没有新的F=0、全部c_fin=0、源可达区间或纯平面波端点。RH和独立审查均未运行。
+## 恢复与发布
 
-## 复算与发布边界
+code/certify_oblique_head.py从六项原件和全部192x128/192x3保存系数重放新完整证书。
+code/replay_lift_core.py为主提升界的自含精确有理重放，inputs/LIFT_INPUT.json是原证书字段提取；不是PDE独立复核。
+三个新程序的3份JSON及3份stdout在两个目录逐字节相同；REPLAY.json给精确范围。
+完整第12轮ZIP原字节随包携带。大输入及全raw若未入库，远端必须标PARTIAL_EVIDENCE。
+实际发布与最后HEAD以publication/READBACK.json为准，不用本地LATEST冒充分支更新。
 
-code/是完整新验算程序，data/是实际生成且按准确有理数接受的384项近似；run1/、run2/保留全部原始JSON与径向中间数组。REPLAY.json精确列明逐字节相同的最终文件；分阶段恢复的stdout不冒称全同。旧依赖按INPUT.json原字节保留。
-
-本轮写入接口已出现，实际发布状态以publication/READBACK.json为准。完整重放包先本地冻结；远端若只完成核心文字/接受门发布，须明确标记PARTIAL_EVIDENCE，不能声称完整数组或v014–v018旧链全部已经上传。
-
-CAMPAIGN_ROUND = 6/20
+CAMPAIGN_ROUND = 13/20
 WEB_SESSION_STATE=CONTINUE
