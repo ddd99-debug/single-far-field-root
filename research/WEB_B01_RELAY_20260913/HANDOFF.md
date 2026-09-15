@@ -1,52 +1,40 @@
-# WEB-B01 HANDOFF — R026/v013_spectral_residual_domains
+# WEB-B01 GOAL20 — 第6轮交接
 
-BATCH_INPUT_HEAD=29175edf4944ab697b12460ba641f2314c290188
+CAMPAIGN_ID=WEB-B01-GOAL20-20260915
+CAMPAIGN_ROUND=6/20
+COMPLETED_RESEARCH_REPLIES=6
+TOTAL_RESEARCH_REPLIES=20
+LATEST_LOCAL=WEB-B01-R026/v019_goal20_current_source_jacobian/RESULT.md
+PARENT_LOCAL=WEB-B01-R026/v018_goal20_flux_bordered_step/RESULT.md
 OUTPUT_BRANCH=author/web-b01-relay-20260913
 DRAFT_PR=94
-MATHEMATICAL_STATUS=AUTHOR_CHECKED_CANDIDATE
+INPUT_REMOTE_HEAD=c5e6f368e4612fa9abfa6153613478e22c569c47
+MATHEMATICAL_STATUS=AUTHOR_CHECKED_PARTIAL_RESULT
 INDEPENDENT_AUDIT=NOT_RUN
 LOCAL_RH_ACTION=NONE
-ORIGINAL_TERMINAL_A_B=UNRESOLVED
+ORIGINAL_PLANE_WAVE_TERMINAL=UNRESOLVED
 
-## 本轮真正新增
+## 新关闭的义务
 
-沿用附件v012完整尾和远端v012_stable_tail_reconstruction，不重作其高行或极点内壁族。
-现在证明：从原辅助双球出发，只动外壁的解析多项式族
-R=b+epsilon mu+t0(epsilon)+t1(epsilon)P3+t2(epsilon)P3²，
-可由原二重谱簇的三项有限校正精确保持S=0，t(0)=t'(0)=0。
-原内球及原q_(u,0)固定。其完整F和相位g=Im(gamma#F)
-在每个复零点R(rho)=0处均有4倍重数的真正极点；P3的零都在实段内，
-不能消去这些极点。因此r=F非零，且F/g不属于任何固定有限指数型阶乘空间。
-这是真实谱保持记录的非线性定义域障碍，不是抽象反模型或数值小残差。
-每个epsilon喷射却都是多项式，故全阶整角喷射不推出非零参数残差整角。
+固定原M256内壁、u,z。三条原源响应A,B,P经整个层势校正后均为真内Dirichlet场；U=A+(u+i/10)B+zP是同一个原场的新表示，不是更换物理对象。直接全层势矩和完整角尾替代较粗的外观察球传播界；源导数包含外根移动和投影随u变化的项。
 
-## 已完成的定义域修复
+当前真源列代入原v018的源子块后，||I-B_old^-1 B_cur||∞严格在(1.13943,1.13945)。原未变乘积sup范数的直接Neumann门因此不成立；不能靠细化同一个上界救回，也不说明当前完整DF不可逆。
 
-在完整Legendre系数空间C_H（sup H^n|f_n|）中，H>1/q、rho=qH>1，
-同一参考K的高尾有收敛Neumann逆。前向移位被rho^-j缩小，后向移位的rho³
-由真正Hankel虚部chi_n控制；并未删相位。全部低行ell=Kkappa-Im(gamma#f)
-保留为次数<=N+2多项式。固定相位提升Zell=c ell/(alpha v)，
-Im(gamma#Zell)=ell，Bezout常数式恢复实h，整个式为
-E(gamma_-kappa)-gamma h=f+Zell。只有ell=0才是原线性相容。
+已替换完整源列，几何G仍冻结。完整高/低/幅度混合系统的Schur矩阵det在(500637.965712,500637.965715)，逆sup范数<388.833。完整真右端给|du|<3.055552e-15、|dx|<6.921666e-37、|dy|<4.906890e-37，||k||rho<8.465782e-11，rho=1.002，k36=0。全实C0/C1/C2界分别<7.848402e-10、5.877495e-8、4.444048e-6。区间包含0，不把中点作精确更新。
 
-对任何有限半径相位右端R(g)>1/q，所有前缀重建内尾均满足精确式
-R(kappa)=qR(g)。因而对本轮实际谱保持残差，有限前缀无法把修正尾变成entire。
-既不需要把场有理极点当成物理奇点，也不借有限控制改变原许可入射。
+源单独变化、当前内壁固定的整个非线性相位余项A_9.95范数<3.997e-26，归一高范数<5.233e-25，包含源盒混合符号、真实外根的二阶导数和完整径向尾。不是联合形状余项。
 
-## 第一仍未证义务
+## 第一剩余义务
 
-上述是参考球面的完整高行/低行增广线性求解，不是实际非球导数逆。
-还需在移动几何的匹配有限解析域中控制真实导数差与非线性余项，并同时解所有ell
-或旧c_fin。不能把新谱族S=0当作全零族；本轮明确证明其F非零。
-没有新物理零、新源区间、一般非线性继续、旧+2传递或纯平面波终端。
-所有DB/DQ、离零切向与移动输出项保持，原RH及旧求解器未运行。
+使用J_hyb=(冻结几何，当前真源列)，处理[D_R T-J_geom]k、纯几何余项及D_R D_lambda T混合余项，在共同合法移动匹配域中联合吸收。所有正相位和幅度必须同时零，正权通量才恢复第零行。源列差现在已消除，不再用第5轮旧源列。三维Schur逆不是完整当前DF逆。
 
-## 证据与发布
+v017的当前固定记录非零结论保留；第1轮定性分支保留。没有新的F=0、全部c_fin=0、源可达区间或纯平面波端点。RH和独立审查均未运行。
 
-完整RESULT、标准库检查代码、全部raw/stdout、四份原字节来源和前版ZIP保存。
-新计算只核验谱切向积分、三阶径向相位、复极点主项、相位提升/Bezout和配对权；
-没有求谱校正曲线、复根、截点N或低行矩阵数值。两目录作者重放一致，不是独立审查。
-发布必须以publication_v013_spectral_residual_domains/READBACK.json中的真实分支更新
-及固定SHA读取为准；日志归档SHA与数学SHA分开。旧同号版本和R015选择不改。
+## 复算与发布边界
 
+code/是完整新验算程序，data/是实际生成且按准确有理数接受的384项近似；run1/、run2/保留全部原始JSON与径向中间数组。REPLAY.json精确列明逐字节相同的最终文件；分阶段恢复的stdout不冒称全同。旧依赖按INPUT.json原字节保留。
+
+本轮写入接口已出现，实际发布状态以publication/READBACK.json为准。完整重放包先本地冻结；远端若只完成核心文字/接受门发布，须明确标记PARTIAL_EVIDENCE，不能声称完整数组或v014–v018旧链全部已经上传。
+
+CAMPAIGN_ROUND = 6/20
 WEB_SESSION_STATE=CONTINUE
