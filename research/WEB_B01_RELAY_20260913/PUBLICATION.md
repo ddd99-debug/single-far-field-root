@@ -1,19 +1,20 @@
-# WEB-B01 R026/v012 publication index
+# R026/v013 publication index
 
-Output branch: author/web-b01-relay-20260913. Existing Draft PR94 only.
-Input HEAD: 74827f363a77dc41cddb621f3f847d10cb341d47.
-Latest complete proof: WEB-B01-R026/v012_stable_tail_reconstruction/RESULT.md.
+Output: author/web-b01-relay-20260913; existing Draft PR94.
+Input HEAD: 29175edf4944ab697b12460ba641f2314c290188.
+Latest full proof: WEB-B01-R026/v013_spectral_residual_domains/RESULT.md.
+Immutable 15-file core tree: 5fd4f4172920d000bcdc229cd4d5777066f35ae8.
 
-The versioned core contains the complete proof, code, complete raw/stdout, replay,
-author review and four exact source texts. Attached v011 modal material and remote
-v011 source compactification remain distinct; neither old version is overwritten.
-CURRENT_CHECKSUMS covers this core and the five other root entries, not historical archives.
+The core includes complete proof, code, all raw/stdout, source scopes and four full unchanged source texts.
+The attached v012 factorial proof is preserved under a unique sources path, not written over the remote v012 stable-tail proof.
+The predecessor ZIP is included in the downloadable delta, not a substitute for readable current proof.
+CURRENT_CHECKSUMS covers this core and five root entries, excluding itself; it is not a full historical inventory.
 
-Full high rows are solved. Finite low rows, a convergent nonlinear all-zero construction
-and the original pure-plane terminal remain unsolved. No actual cutoff, low-row rank,
-old root, PDE values or independent audit was computed. Local RH was not run.
+The mathematical result addresses actual nonlinear residual domains and their complete reference high-tail reconstruction.
+The constructed spectral curve has nonzero radiation. No full physical zero or terminal is claimed.
+No old solver, local RH or independent audit ran; no old version or formal state is changed.
 
-Publication requires a real non-force branch update and fixed-SHA readback.
-The executed log is then archived at WEB-B01-R026/publication_v012_stable_tail/READBACK.json.
-Until actually written, that path is pending, not evidence of an existing remote file.
-A log-only archive SHA is distinct from the mathematical SHA.
+Publication requires successful non-force branch update and fixed-SHA readback.
+The actual execution log will be separately archived at
+WEB-B01-R026/publication_v013_spectral_residual_domains/READBACK.json.
+Before that archival write, this path is pending, not an existing log. Math and archival SHAs are distinct.

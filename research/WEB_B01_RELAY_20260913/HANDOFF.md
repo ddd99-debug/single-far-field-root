@@ -1,6 +1,6 @@
-# WEB-B01 HANDOFF — R026/v012_stable_tail_reconstruction
+# WEB-B01 HANDOFF — R026/v013_spectral_residual_domains
 
-BATCH_INPUT_HEAD=74827f363a77dc41cddb621f3f847d10cb341d47
+BATCH_INPUT_HEAD=29175edf4944ab697b12460ba641f2314c290188
 OUTPUT_BRANCH=author/web-b01-relay-20260913
 DRAFT_PR=94
 MATHEMATICAL_STATUS=AUTHOR_CHECKED_CANDIDATE
@@ -8,28 +8,45 @@ INDEPENDENT_AUDIT=NOT_RUN
 LOCAL_RH_ACTION=NONE
 ORIGINAL_TERMINAL_A_B=UNRESOLVED
 
-## 当前真正新增
+## 本轮真正新增
 
-由原辅助场 alpha<0<beta 自动证明一个具体六次多项式在闭单位盘无零。完整实两墙带状矩阵在剥离 q^(n+1) 外传播后，是该前向移位多项式加范数小余项；全部 outgoing 虚部和两个向后移位保留。每个紧 u 区间可选统一有限 N，得到 c0 上所有高行的实际 Neumann 逆，不另假设符号或数值秩。
+沿用附件v012完整尾和远端v012_stable_tail_reconstruction，不重作其高行或极点内壁族。
+现在证明：从原辅助双球出发，只动外壁的解析多项式族
+R=b+epsilon mu+t0(epsilon)+t1(epsilon)P3+t2(epsilon)P3²，
+可由原二重谱簇的三项有限校正精确保持S=0，t(0)=t'(0)=0。
+原内球及原q_(u,0)固定。其完整F和相位g=Im(gamma#F)
+在每个复零点R(rho)=0处均有4倍重数的真正极点；P3的零都在实段内，
+不能消去这些极点。因此r=F非零，且F/g不属于任何固定有限指数型阶乘空间。
+这是真实谱保持记录的非线性定义域障碍，不是抽象反模型或数值小残差。
+每个epsilon喷射却都是多项式，故全阶整角喷射不推出非零参数残差整角。
 
-与阶乘权空间的第二个完整逆比较，任意光滑相容内壁方向自动 entire。若平面方向 z!=0，Legendre 系数具有准确四周期首项：kappa_n/[tau^n/(2n-1)!!]=Theta Im[(u-i/10)z i^n]+O(1/n)，tau=b²/a，Theta=beta/[q s0 v(alpha q³-beta)]>0。相邻两项的归一平方和趋于 Theta²(u²+v²)|z|²；指数型恰等于 tau。不是此前仅有的 limsup 下界或十四项窗口门。若强迫零型，则内尾也零型。
+## 已完成的定义域修复
 
-给低内壁系数和原源后，全部高尾唯一重建。整个线性余迹准确为 -i delta/gamma#，delta 是次数至多 N+2 的实多项式；只有全部低系数为零才解完线性方程。未计算该有限矩阵的秩或新相容根，不传递旧+2。
+在完整Legendre系数空间C_H（sup H^n|f_n|）中，H>1/q、rho=qH>1，
+同一参考K的高尾有收敛Neumann逆。前向移位被rho^-j缩小，后向移位的rho³
+由真正Hankel虚部chi_n控制；并未删相位。全部低行ell=Kkappa-Im(gamma#f)
+保留为次数<=N+2多项式。固定相位提升Zell=c ell/(alpha v)，
+Im(gamma#Zell)=ell，Bezout常数式恢复实h，整个式为
+E(gamma_-kappa)-gamma h=f+Zell。只有ell=0才是原线性相容。
 
-## 已落实的非线性内容
+对任何有限半径相位右端R(g)>1/q，所有前缀重建内尾均满足精确式
+R(kappa)=qR(g)。因而对本轮实际谱保持残差，有限前缀无法把修正尾变成entire。
+既不需要把场有理极点当成物理奇点，也不借有限控制改变原许可入射。
 
-对原辅助点出发的真正全零路径，全部有限阶角喷射自动 entire；首次非零平面阶 M 的内壁系数具有同一准确尾首项，后续类型至多 floor(n/M)b²/a。低阶外壁中可能的多项式分母，只有在完整零式下才由 gamma 与 gamma# 互素消除。常数未作全阶收敛控制，所以不是新零路径构造。
+## 第一仍未证义务
 
-另有完整逐点非线性排除：内壁有限参数 C² 族的一阶方向为互异 c_j>1 的 1/(c_j-mu)，允许 O_C^(2,theta)(|p|²) 曲率；任意近外壁、紧 u 区间及全部小复 z 下，||F||C0>=c(|p|+||h||C0+|z|)。这类内壁有稠密无限角尾、有限复极点，不受旧零型或缺尾例子直接排除。证明先用新尾整性排除有限维核，再取得完整下界并吸收真实二阶余项；不是把 Gram 正定当作F=0。
+上述是参考球面的完整高行/低行增广线性求解，不是实际非球导数逆。
+还需在移动几何的匹配有限解析域中控制真实导数差与非线性余项，并同时解所有ell
+或旧c_fin。不能把新谱族S=0当作全零族；本轮明确证明其F非零。
+没有新物理零、新源区间、一般非线性继续、旧+2传递或纯平面波终端。
+所有DB/DQ、离零切向与移动输出项保持，原RH及旧求解器未运行。
 
-## 仍未完成与下一个可执行义务
+## 证据与发布
 
-高行已解，(20)所有低行仍需真实相容；所有旧 c_fin=0 仍保留。要得到新非线性继续，需让这些低行与非线性高尾同时为零，并建立整参数级数或尺度迭代的统一收敛常数。不能把有限阶可构造喷射升级为路径，也不能把非零参数处的有限复奇点和其参数 Taylor 系数的整性混同。
-
-本稿仍在原辅助双球处求尾逆，未证明任意非近球形变后的相同逆。完整非近球零图、谱—辐射分裂、远端 v011_source_compactification 原文均保留；不把它们的条件输入假定已在未知分支实现。S=0上r=F、全部移动/DB/DQ项不删除。本地RH、旧根、二阶及独立审查均未运行。
-
-## 文件与发布
-
-RESULT、完整新代码/raw/stdout、INPUT、作者重放及四份原字节前件已冻结；v011窗口稿与远端同号源紧化稿分开保全，不覆盖。数学发布只以真实非强制分支更新和固定SHA回读为准，日志在 publication_v012_stable_tail/。未认证实际N、低行秩、新源区间、物理点或原终端。
+完整RESULT、标准库检查代码、全部raw/stdout、四份原字节来源和前版ZIP保存。
+新计算只核验谱切向积分、三阶径向相位、复极点主项、相位提升/Bezout和配对权；
+没有求谱校正曲线、复根、截点N或低行矩阵数值。两目录作者重放一致，不是独立审查。
+发布必须以publication_v013_spectral_residual_domains/READBACK.json中的真实分支更新
+及固定SHA读取为准；日志归档SHA与数学SHA分开。旧同号版本和R015选择不改。
 
 WEB_SESSION_STATE=CONTINUE
