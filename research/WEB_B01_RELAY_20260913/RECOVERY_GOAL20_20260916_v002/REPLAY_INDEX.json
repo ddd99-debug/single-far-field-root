@@ -1,0 +1,279 @@
+{
+  "scope": "Original command blocks and original dependency paths; preserved without running mathematics.",
+  "rounds": [
+    {
+      "round": 1,
+      "original_version": "v014_goal20_secondary_bifurcation",
+      "readme": null,
+      "exact_original_command_blocks": [],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v014_goal20_secondary_bifurcation/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v014_goal20_secondary_bifurcation/INPUT.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 2,
+      "original_version": "v015_goal20_nonlinear_defect_checkpoint",
+      "readme": null,
+      "exact_original_command_blocks": [],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v015_goal20_nonlinear_defect_checkpoint/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v015_goal20_nonlinear_defect_checkpoint/INPUT.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 3,
+      "original_version": "v016_goal20_full_dirichlet_correction",
+      "readme": null,
+      "exact_original_command_blocks": [],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v016_goal20_full_dirichlet_correction/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v016_goal20_full_dirichlet_correction/INPUT.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 4,
+      "original_version": "v017_goal20_paired_complex_correction",
+      "readme": null,
+      "exact_original_command_blocks": [],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v017_goal20_paired_complex_correction/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v017_goal20_paired_complex_correction/INPUT.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 5,
+      "original_version": "v018_goal20_flux_bordered_step",
+      "readme": null,
+      "exact_original_command_blocks": [],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v018_goal20_flux_bordered_step/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v018_goal20_flux_bordered_step/INPUT.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 6,
+      "original_version": "v019_goal20_current_source_jacobian",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v019_goal20_current_source_jacobian/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python code/certify_source_fields.py --approx data/current_sources.json --out replay/source_fields\npython code/certify_source_a.py --approx data/current_a_source.json --out replay/source_a\npython code/certify_direct_layer_moments.py --field-cert replay/source_fields/source_fields_certificate.json --out replay/moments\npython code/certify_current_source_jacobian.py --approx data/current_sources.json --field-cert replay/source_fields/source_fields_certificate.json --a-approx data/current_a_source.json --a-cert replay/source_a/source_a_certificate.json --moments replay/moments/direct_layer_moment_certificate.json --weight 9.95 --out replay/jac_H\npython code/certify_current_source_jacobian.py --approx data/current_sources.json --field-cert replay/source_fields/source_fields_certificate.json --a-approx data/current_a_source.json --a-cert replay/source_a/source_a_certificate.json --moments replay/moments/direct_layer_moment_certificate.json --weight 1 --out replay/jac_real\npython code/certify_current_source_border.py --analytic replay/jac_H/current_source_jacobian_certificate.json --real replay/jac_real/current_source_jacobian_certificate.json --out replay/border\npython code/certify_source_nonlinearity.py --jac-dir replay/jac_H --moments replay/moments/direct_layer_moment_certificate.json --source-border replay/border/current_source_border_certificate.json --out replay/nonlinear\npython code/verify_current_source_algebra.py --out replay/algebra\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v019_goal20_current_source_jacobian/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v019_goal20_current_source_jacobian/INPUT.json",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v019_goal20_current_source_jacobian/dependencies/WEB-B01-R026/v018_goal20_flux_bordered_step/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v019_goal20_current_source_jacobian/dependencies/WEB-B01-R026/v018_goal20_flux_bordered_step/INPUT.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 7,
+      "original_version": "v020_goal20_material_geometry_jacobian",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v020_goal20_material_geometry_jacobian/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python \"$V/code/restore_parent.py\" --archive archives/WEB_B01_GOAL20_ROUND06_CURRENT_SOURCE_JACOBIAN.zip --dest restored_round06\nD=restored_round06/WEB_B01_RELAY_20260913/WEB-B01-R026/v019_goal20_current_source_jacobian\n",
+        "python \"$V/code/certify_geometry_trace.py\" --input \"$D\" --approx \"$V/data/geometry_direction_M512.json\" --out replay/trace\npython \"$V/code/certify_material_layer.py\" --input \"$D\" --approx \"$V/data/geometry_direction_M512.json\" --trace replay/trace/geometry_trace_certificate.json --out replay/material\npython \"$V/code/certify_geometry_response.py\" --input \"$D\" --approx \"$V/data/geometry_direction_M512.json\" --material replay/material/material_layer_certificate.json --weight 9.95 --out replay/response_H --phase assemble\npython \"$V/code/certify_geometry_response.py\" --input \"$D\" --approx \"$V/data/geometry_direction_M512.json\" --material replay/material/material_layer_certificate.json --weight 9.95 --out replay/response_H --phase evaluate\npython \"$V/code/certify_geometry_response.py\" --input \"$D\" --approx \"$V/data/geometry_direction_M512.json\" --material replay/material/material_layer_certificate.json --weight 1 --out replay/response_real --phase assemble\npython \"$V/code/certify_geometry_response.py\" --input \"$D\" --approx \"$V/data/geometry_direction_M512.json\" --material replay/material/material_layer_certificate.json --weight 1 --out replay/response_real --phase evaluate\npython \"$V/code/certify_geometry_border_action.py\" --input \"$D\" --analytic replay/response_H/geometry_response_certificate.json --real replay/response_real/geometry_response_certificate.json --approx \"$V/data/geometry_direction_M512.json\" --out replay/action_final\npython \"$V/code/certify_rank_one_geometry.py\" --input \"$D\" --action replay/action_final/geometry_border_action_certificate.json --dual \"$V/data/geometry_dual_67.json\" --approx \"$V/data/geometry_direction_M512.json\" --out replay/rank_one_final\npython \"$V/code/verify_geometry_algebra.py\" --input \"$D\" --out replay/algebra/geometry_algebra_checks.json\npython \"$V/code/verify_acceptance.py\" --run replay --out replay/ACCEPTANCE.json\n",
+        "python \"$V/code/generate_geometry_direction.py\" --input \"$D\" --M 512 --dps 130 --out generated/geometry_direction_M512.json\npython \"$V/code/generate_geometry_dual.py\" --input \"$D\" --out generated/geometry_dual_67.json\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v020_goal20_material_geometry_jacobian/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v020_goal20_material_geometry_jacobian/INPUT.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 8,
+      "original_version": "v021_goal20_joint_material_step",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v021_goal20_joint_material_step/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python \"$V/code/restore_inputs.py\" --archive archives/WEB_B01_GOAL20_ROUND07_MATERIAL_GEOMETRY_JACOBIAN.zip --dest restored\nD=restored/round06/WEB_B01_RELAY_20260913/WEB-B01-R026/v019_goal20_current_source_jacobian\nO=restored/round07/WEB_B01_RELAY_20260913/WEB-B01-R026/v020_goal20_material_geometry_jacobian\n",
+        "python \"$V/code/reconstruct_joint_step.py\" --r6 \"$D\" --r7 \"$O\" --out replay/reconstruction --stage all --approximants \"$V/data/linear_approximants_original.json\"\npython \"$V/code/certify_joint_material.py\" --r6 \"$D\" --r7 \"$O\" --step replay/reconstruction/joint_step_reconstruction.json --fields \"$V/data/generated/joint_fields.json\" --out replay/joint_material --stage arrays\npython \"$V/code/certify_joint_material.py\" --r6 \"$D\" --r7 \"$O\" --step replay/reconstruction/joint_step_reconstruction.json --fields \"$V/data/generated/joint_fields.json\" --out replay/joint_material --stage evaluate\npython \"$V/code/certify_joint_outer_root.py\" --r6 \"$D\" --material replay/joint_material/joint_material_certificate.json --out replay/joint_root\npython \"$V/code/certify_joint_phase_domains.py\" --r6 \"$D\" --material replay/joint_material/joint_material_certificate.json --root replay/joint_root/joint_outer_root_certificate.json --out replay/phase_domains\npython \"$V/code/verify_joint_identities.py\" --r6 \"$D\" --out replay/joint_algebra.json\npython \"$V/code/verify_acceptance.py\" --run replay --out replay/ACCEPTANCE.json\n",
+        "# 不给--approximants时会生成五条点近似，但仍必须通过其后完整残差检查。\npython \"$V/code/reconstruct_joint_step.py\" --r6 \"$D\" --r7 \"$O\" --out generated_linear --stage all\npython \"$V/code/generate_joint_fields.py\" --r6 \"$D\" --step replay/reconstruction/joint_step_reconstruction.json --out generated_fields --stage prepare --start 0 --end 512\npython \"$V/code/generate_joint_fields.py\" --r6 \"$D\" --step replay/reconstruction/joint_step_reconstruction.json --out generated_fields --stage first\npython \"$V/code/generate_joint_fields.py\" --r6 \"$D\" --step replay/reconstruction/joint_step_reconstruction.json --out generated_fields --stage second\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v021_goal20_joint_material_step/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v021_goal20_joint_material_step/INPUT.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 9,
+      "original_version": "v022_goal20_verified_joint_descent",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v022_goal20_verified_joint_descent/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python \"$V/code/restore_inputs.py\" --archive archives/WEB_B01_GOAL20_ROUND08_JOINT_MATERIAL_STEP.zip --dest restored\npython \"$V/code/replay.py\" --inputs restored/paths.json --out replay\n",
+        "export GOAL20_INPUT_PATHS=\"$PWD/restored/paths.json\"\nexport GOAL20_RUN_DIR=\"$PWD/replay\"\nmkdir \"$GOAL20_RUN_DIR\"\npython \"$V/code/refine_material.py\" --out \"$GOAL20_RUN_DIR\"\npython \"$V/code/outer_arrays.py\" --out \"$GOAL20_RUN_DIR\"\npython \"$V/code/rotated_energy_moments.py\" --out \"$GOAL20_RUN_DIR\"\npython \"$V/code/endpoint_root.py\" --out \"$GOAL20_RUN_DIR\"\npython \"$V/code/certify_endpoint.py\" --out \"$GOAL20_RUN_DIR\"\npython \"$V/code/balanced_joint_action.py\" --out \"$GOAL20_RUN_DIR\"\npython \"$V/code/certify_acceptance.py\" --out \"$GOAL20_RUN_DIR\"\npython \"$V/code/verify_new_identities.py\" --out \"$GOAL20_RUN_DIR\"\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v022_goal20_verified_joint_descent/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v022_goal20_verified_joint_descent/INPUT.json",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v022_goal20_verified_joint_descent/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 10,
+      "original_version": "v023_goal20_uniform_geometry_operator",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v023_goal20_uniform_geometry_operator/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python code/certify_uniform_geometry.py --out replay_new/certificate\npython code/verify_identities.py --out replay_new/identity_checks.json\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v023_goal20_uniform_geometry_operator/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v023_goal20_uniform_geometry_operator/INPUT.json",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v023_goal20_uniform_geometry_operator/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 11,
+      "original_version": "v024_goal20_same_phase_fredholm",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v024_goal20_same_phase_fredholm/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python code/certify_same_phase.py --out replay_certificate\npython code/verify_identities.py --out replay_identities\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v024_goal20_same_phase_fredholm/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v024_goal20_same_phase_fredholm/INPUT.json",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v024_goal20_same_phase_fredholm/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 12,
+      "original_version": "v025_goal20_matched_head_assembly",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v025_goal20_matched_head_assembly/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "sha256sum -c CHECKSUMS.sha256\n",
+        "python code/check_finite_rational.py --prefix run1/binary128/head128 --out replay/finite128\npython code/check_finite_rational.py --prefix run1/binary64_control/head128 --out replay/finite64\npython code/check_input_gap.py --out replay/input_gap\npython code/verify_transport_identities.py --out replay/algebra\n",
+        "mkdir -p replay\npython code/prepare_input.py --out replay/generator_input.txt\ncmp inputs/generator_input.txt replay/generator_input.txt\n",
+        "g++ -O2 -std=c++17 code/assemble_matched_head.cpp -lquadmath -o replay/assemble128\nmkdir -p replay/assembly128\nreplay/assemble128 inputs/generator_input.txt 128 192 1024 replay/assembly128/head128 > replay/assembly128/generator.stdout\n\ng++ -O2 -std=c++17 -DUSE_BINARY64 code/assemble_matched_head.cpp -lquadmath -o replay/assemble64\nmkdir -p replay/assembly64\nreplay/assemble64 inputs/generator_input.txt 128 192 1024 replay/assembly64/head128 > replay/assembly64/generator.stdout\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v025_goal20_matched_head_assembly/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v025_goal20_matched_head_assembly/INPUT.json",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v025_goal20_matched_head_assembly/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 13,
+      "original_version": "v026_goal20_exact_phase_lift",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v026_goal20_exact_phase_lift/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python code/replay_all.py --out /一个不存在的新输出目录\n",
+        "python code/certify_phase_lift.py --out /tmp/round13_new/lift\npython code/certify_structured_transfer.py --lift /tmp/round13_new/lift --out /tmp/round13_new/structured\npython code/verify_identities.py --out /tmp/round13_new/algebra\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v026_goal20_exact_phase_lift/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v026_goal20_exact_phase_lift/INPUT.json",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v026_goal20_exact_phase_lift/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 14,
+      "original_version": "v027_goal20_eventual_high_block",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v027_goal20_eventual_high_block/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python code/certify_tail_limit.py --out /tmp/goal20_r14_replay/limit\npython code/verify_operator_identities.py --out /tmp/goal20_r14_replay/identities\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v027_goal20_eventual_high_block/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v027_goal20_eventual_high_block/INPUT.json",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v027_goal20_eventual_high_block/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 15,
+      "original_version": "v028_goal20_quantitative_trace_tails",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v028_goal20_quantitative_trace_tails/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python code/certify_trace_tails.py --out replay/final > replay-final.stdout\npython code/verify_identities.py --out replay/identities > replay-identities.stdout\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v028_goal20_quantitative_trace_tails/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v028_goal20_quantitative_trace_tails/INPUT.json",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v028_goal20_quantitative_trace_tails/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 16,
+      "original_version": "v029_goal20_coupled_field_tail",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v029_goal20_coupled_field_tail/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python code/certify_coupled_tail.py --out replay/certificate\npython code/verify_identities.py --out replay/identities\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v029_goal20_coupled_field_tail/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v029_goal20_coupled_field_tail/INPUT.json",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v029_goal20_coupled_field_tail/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 17,
+      "original_version": "v030_goal20_abel_normalized_high_block",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v030_goal20_abel_normalized_high_block/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python code/certify_abel_high_block.py --out replay/certificate\npython code/verify_identities.py --out replay/identities\n",
+        "python code/verify_archive.py /path/to/WEB_B01_GOAL20_ROUND17_ABEL_NORMALIZED_HIGH_BLOCK.zip\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v030_goal20_abel_normalized_high_block/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v030_goal20_abel_normalized_high_block/INPUT.json",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v030_goal20_abel_normalized_high_block/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 18,
+      "original_version": "v031_goal20_schur_feedback",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v031_goal20_schur_feedback/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "B=\"$PWD\"\npython code/certify_finite_feedback.py --input run1/feedback192 --out replay/check192\npython code/certify_finite_feedback.py --input run1/feedback256 --out replay/check256\npython code/check_feedback_scope.py --root \"$B\" --cert-root \"$B/replay\" --out replay/scope\npython code/verify_identities.py --out replay/identities\n",
+        "g++ -O2 -std=gnu++17 code/assemble_mixed_feedback.cpp -lquadmath -o /tmp/round18_mixed\ng++ -O2 -std=gnu++17 code/schur_candidates.cpp -lquadmath -o /tmp/round18_schur\ng++ -O2 -std=gnu++17 code/invert_saved_high.cpp -lquadmath -o /tmp/round18_high_inverse\nmkdir -p regenerated/mixed384 regenerated/feedback192 regenerated/feedback256\n/tmp/round18_mixed \"$PWD/inputs/generator_input.txt\" \"$PWD/inputs/head128_source_outgoing.txt\" \\\n  384 1024 \"$PWD/regenerated/mixed384/mixed\"\nfor R in 192 256; do\n  /tmp/round18_schur regenerated/mixed384/mixed_matrix.txt regenerated/mixed384/mixed_rhs.txt \\\n    128 \"$R\" \"regenerated/feedback$R/schur\"\n  /tmp/round18_high_inverse \"regenerated/feedback$R/schur_A.txt\" \\\n    \"regenerated/feedback$R/schur_A_inverse.txt\"\n  python code/certify_finite_feedback.py --input \"regenerated/feedback$R\" --out \"regenerated/check$R\"\ndone\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v031_goal20_schur_feedback/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v031_goal20_schur_feedback/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 19,
+      "original_version": "v032_goal20_continuous_adjoint_gate",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v032_goal20_continuous_adjoint_gate/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python code/certify_continuous_adjoint.py --root \"$PWD\" --out replay/acceptance\npython code/verify_identities.py --out replay/identities\n",
+        "python code/verify_archive.py /absolute/path/to/WEB_B01_GOAL20_ROUND19_CONTINUOUS_ADJOINT_GATE.zip\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v032_goal20_continuous_adjoint_gate/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v032_goal20_continuous_adjoint_gate/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    },
+    {
+      "round": 20,
+      "original_version": "v033_goal20_final_continuous_checkpoint",
+      "readme": "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v033_goal20_final_continuous_checkpoint/README_REPLAY.md",
+      "exact_original_command_blocks": [
+        "python code/certify_inward_coefficient.py --root \"$PWD\" --out replay/acceptance\npython code/verify_contour_identities.py --out replay/identities\n",
+        "python code/verify_archive.py /absolute/path/to/WEB_B01_GOAL20_ROUND20_FINAL_CHECKPOINT.zip\n"
+      ],
+      "dependency_and_input_manifests": [
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v033_goal20_final_continuous_checkpoint/CHECKSUMS.sha256",
+        "research/WEB_B01_RELAY_20260913/WEB-B01-R026/v033_goal20_final_continuous_checkpoint/INPUT_FILES.json"
+      ],
+      "replay_executed_by_recovery": false
+    }
+  ]
+}
