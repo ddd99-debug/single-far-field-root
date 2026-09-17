@@ -1,0 +1,12 @@
+# Actual call and preservation record
+
+- Same problem_id/native session, native memory_init executed before new reasoning; initial judgment/B review not restarted. Exact original input and complete phase039 final files plus both complete returns read.
+- Native memory_search and two search_arxiv_theorems calls executed. MEM_SEARCH, THM_SEARCH, THM2 preserve returned objects. Native memory_append and branch_update record decisions, complete submitted proof, actual failure boundary and scoped acceptance.
+- Public primary web searches retained in WEB1/WEB2. Ordinary HTTP406 and403 retrieval failures retained in FETCH/FETCH3; export.arxiv.org primary PDF retrieval and installed Poppler extraction succeeded. No credentials/services/packages changed.
+- build.py materialized exact S/A/F; cert.py ran with installed Python and exact fractions, all10 checks true. cert0 source/output preserve the preflight version with an uninformative identical-polynomial comparison; cert.py repairs that comparison by independently constructing both polynomial sides. There was no failed mathematical verifier submission or claimed PDE certificate from finite arithmetic.
+- seal.py assembled complete P and req1 via write_bytes. Actual local verifier health explicitly gpt-6-astra/ultra. Actual native verify_proof_service called once on exact req1, no extra paid API or model route. Correct0critical/0gaps; complete native returned object and both representations in resp1_raw/resp1/resp1_text. Statements/representations checked equal. ACCEPT1 records scoped author review.
+- E derived while req1 ran. build2.py assembled exact S2/P2/req2 with complete P carried anew. HEALTH2 again explicitly gpt-6-astra/ultra. Actual native verify_proof_service called once on req2. At writing this record its return is pending; final returned objects and acceptance will be appended, not inferred.
+
+Tool-exposed verifier schema accepts statement/proof only; the user-prescribed timeout is3600 seconds and that schema exposes no timeout argument to override. No service setting or model setting was changed. Hidden backend remains UNVERIFIED. No Horizon, support agent, B/WEB task, Goal, control, Git or publication action occurred.
+
+Actual req2 returned correct with zero critical errors and zero gaps. Full response representations preserved and compared; exact statement/proof bindings checked. Scoped author acceptance after complete proof/report review is in ACCEPT.md. No resubmission or mathematical rejection occurred.
