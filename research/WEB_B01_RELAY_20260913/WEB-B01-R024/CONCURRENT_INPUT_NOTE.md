@@ -1,0 +1,9 @@
+# R024 并发输入与原件隔离
+
+数学批输入为 aeebed3e76a072c7f33e6d91c885093795726ed2；发布前实际分支已前进到 f35a8e914cf59d8bfcdfacf6a1c2f3c45d80ff17。本批不是该并发R023提交的创建者；新的提交以该最新HEAD为父，保留其全部版本化内容。
+
+远端R023/v001正文blob为6c2acd644ff1606d1c22d527b5693f8b51e481d7，代码verify_bilateral_transfer.py。它与本批附件原稿不同。本批准确前件存为R024/v001/sources/R023_RESULT_original.md，22593字节，blob e18054c2a20bdd520f9e77ce227dca5a8f98bdaa。未合并两份正文，未覆盖任何R023路径。
+
+附件R022相位稿同样用唯一来源路径保全：R024/v001/sources/R022_PHASE_CONTOUR_RESULT_original.md，blob d96b0d05457f8d263313ac04147a765c2238b697；不覆盖远端R022协变复外域稿。
+
+R024主增量是删除近球Neumann前件的独立能量/Fredholm论证。没有把并发稿的未读差分算成本批已审前提。R015活跃选择不变。发布范围是本批完整核心及必要来源，不宣称旧全链归档完成。

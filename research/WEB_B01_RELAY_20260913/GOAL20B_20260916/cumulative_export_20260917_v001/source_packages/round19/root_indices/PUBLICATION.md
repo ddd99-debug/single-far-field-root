@@ -1,0 +1,11 @@
+# 当前增量发布状态
+
+EXPORT_STATUS=EXPORT_READY
+PUBLISH_STATUS=PUBLISH_PENDING
+PUBLICATION_OWNER=USER_AUTHORIZED_LOCAL_GIT
+WEB_GITHUB_MODE=READ_ONLY
+CAMPAIGN_ROUND=19/20
+
+本轮增量只在网页运行时保存并导出，未执行GitHub写入，没有新data_commit或固定SHA发布回读收据。
+本地唯一发布者依原约定机械导入。上述状态不改写任何旧版本的历史状态，不表示整个旧档案的发布审计。
+当前完整数学入口见LATEST.json；第20轮是本批下一次正常研究回复，不自动开启新批。

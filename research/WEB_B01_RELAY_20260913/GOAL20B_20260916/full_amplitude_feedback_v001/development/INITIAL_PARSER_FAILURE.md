@@ -1,0 +1,1 @@
+Initial current-round execution exited with TypeError before any numerical acceptance output. The historical S19 source intervals use lower/upper rational dictionaries rather than lo_integer/hi_integer. The final parser supports both exact formats and compares their rational endpoints. No input interval, physical datum or acceptance gate was changed.

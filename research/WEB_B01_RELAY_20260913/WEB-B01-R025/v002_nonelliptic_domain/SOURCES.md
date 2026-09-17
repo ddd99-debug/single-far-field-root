@@ -1,0 +1,7 @@
+# R025/v002 精确来源
+
+主响应定理：sources/R025_v001_RESULT_original.md，原字节Git blob 23346ddd8b1addb84dd835f9ceec8b86dc797ed3；同批v001_jordan_index完整代码/raw/来源也原样保留。其核心依赖的R022相位估计和基础一手来源见v001的SOURCES.md，不混用远端另一同号稿。
+
+并发比较仅使用固定提交f880f343e7fa2a3e861fb7d76be75f2b48b339f6中research/WEB_B01_RELAY_20260913/WEB-B01-R024/v001/RESULT.md的G0--G2定义。实际连续读到第140行；随后141--320读取被响应截断，不声称已经完整复核整篇。该稿blob为73ba1114971f6ecebd60dc4ce5eac747ac6c46fd。它不是附件v001_phase_scale。
+
+本版相位反解、完整全角域、法向单位以及不存在标准椭圆G0/G2证书的证明在RESULT中自行展开。不借用并发稿未读的分析补证；不作全球新颖性声明。与同批v001重叠的机制明确不重复计数。

@@ -1,0 +1,11 @@
+# 本轮开发输出：均非物理接受输入
+
+最初Python探索曾误把原candidate_M256中以10^17缩放的z坐标当成物理z；正式prepare_input.py已在两个z坐标上除以10^17。保留的rejected_pre_source_scale_*仅说明这个失败，不作为数学或数值结论。该Python脚本含开发时路径，不是正式复算入口。
+
+assemble_before_discrete_inner_transport.cpp及三个quad*目录属于加入内相位残差输运前的探索。其有限尺寸比较只用于定位装配，不能作为真实尾收敛证书。正式run1/run2使用的代码已保留chi_- r_M' h。
+
+128/256/2048配置在前台调用时限内未完成，timed_out_128_256_2048.stdout只记录实际已输出部分，未产生被接受的完整矩阵。
+
+binary64控制版的初次类型别名编译问题修复后才产生正式run1；未单独保存的编译器输出不在此补造。actual_run1_binary64_generator.cpp明确using Q=double，但继承了BINARY128的meta首行标签。便携版首行改为EXPLORATORY_FLOATING_ASSEMBLY_NOT_CERTIFIED。旧meta不覆盖；除首行外，两次meta及全部数值数组相同。
+
+实际run1的两个C++原稿保留，正式code/是可携带入口。编译/求解只生成候选数组；它们均未被声明为PDE接受门。
