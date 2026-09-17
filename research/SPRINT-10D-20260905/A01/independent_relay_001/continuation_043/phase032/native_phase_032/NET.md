@@ -1,0 +1,11 @@
+# Phase032 net increment
+
+For ACTUAL nested same-plane pair sequences with decreasing inner obstacles approaching a positive-capacity zero-volume compact K with connected complement, the full unnormalized shell field cannot disappear. Along a subsequence the shell/outer masks converge in L1 to an actual characteristic function, the shell fields converge strongly in H1, and BOTH actual signed normal sources converge strongly in H^-1. A fixed smooth test a positive distance from K detects a nonzero limiting outer source. No outer curvature, component-count, collar or radius bound is assumed; the radius bound is derived from actual scattering continuity. This exact conditional statement and complete proof received one fresh correct0/0 verdict and scoped author acceptance.
+
+This is a new application/closure of the source-and-mass loss issue in this specified degeneration mechanism. Classical Mosco convergence, outgoing foundations, support-volume bounds, and the signed entire-moment identity are antecedents, not new discoveries. The binary-mask/strong-gradient argument and fixed outer-source detector are the specific added deductions.
+
+NO unrestricted original-class uniqueness or exact admissible counterpair increment was obtained. The positive-capacity regime is not excluded, and no actual endpoint or B_n sequence was produced. In particular a nonzero normal source is compatible with all the proved entire-moment cancellations; source recovery does not supply source removability.
+
+The downstream actual oblate-screen test, AUTHOR_ONLY in ATTACK, uses both whole boundaries and uniform local face estimates. At nonzero face normal derivative, a second wall cannot collapse onto that face. Both regular faces give a neighborhood where the limiting outer field is zero. The attempted uniform extension through critical face zeros and the edge remains unsupported. The exact reflection identity does not eliminate one-sided criticality, and small exceptional support alone would not erase nearby zero-interface sources.
+
+Exactly one first open arrow for this tested route: from the captured actual bounded nodal selection to either an admissible complete second wall or a contradiction, including its critical/edge contacts and both sources. Other original routes remain unexcluded; this route is not imposed on the full problem.

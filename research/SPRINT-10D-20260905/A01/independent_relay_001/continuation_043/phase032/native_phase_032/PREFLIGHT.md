@@ -1,0 +1,1 @@
+Unsubmitted initial S/P/req1 drafts retained as draft_*. The exterior convergence wording was made explicitly compact-subset C^m convergence, exactly as proved in section2. No actual verifier failure or prior accepted file was changed.
