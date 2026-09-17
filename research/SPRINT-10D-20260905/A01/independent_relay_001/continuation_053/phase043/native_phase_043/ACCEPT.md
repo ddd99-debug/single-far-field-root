@@ -1,0 +1,7 @@
+# Scoped author acceptance
+
+The single actual req1 S/P returned correct with zero critical errors and zero gaps. I inspected the complete available returned report, the exact S/P and its complete F before accepting A-C only. The independent health readback explicitly reports gpt-6-astra / ultra; hidden routing remains UNVERIFIED. The request, exact returned text, structured object and wrapper are retained. RESPONSE_BIND checks the exposed representations and unchanged exact input; no unexposed service-prompt inspection is claimed here.
+
+The accepted expansion includes the actual old-wall response and every sphere mode. The open-dense separation statement is conditional on a hypothetical ACTUAL distinct original pair and constructs no such pair. The extra perturbation-data uniqueness implication does not create those data from the original measurement. Backscatter blindness is at -d and must not be confused with the forward optical identity at d.
+
+No mathematical submission was rejected in this phase. The path preflight draft was never submitted and is preserved exactly. ATTACK and its optical/center-selection repairs are outside the request and remain AUTHOR_ONLY. No independent verdict is transferred to them. The rational coefficient check is a sanity check, not the all-mode proof. No Horizon/Lean build or final nonauthor original-scope audit occurred. Earlier rejected requests remain unchanged in frozen predecessors.
