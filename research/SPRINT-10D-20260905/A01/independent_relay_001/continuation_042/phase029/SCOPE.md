@@ -1,0 +1,7 @@
+# Completed phase029 staging — pending concentrated publication
+
+Private byte-identical staging only; no new mathematical run or acceptance. The native author accepted only actual reqA S/P1, whose complete actual fresh report returns correct0critical/0gaps. This proves the stated small-frequency screen trace/whole-wall flux/oblate-limit claims and the global uniform-frequency differentiation countertest. It does not prove all-frequency trace positivity, general physical compactness, original uniqueness or an original admissible counterpair. The screen is not an original admissible solid. The small-size no-wall consequence overlaps the coarse energy antecedent and is explicitly not counted as a new original uniqueness advance.
+
+P/req1 are unsubmitted drafts. REPAIR is author-only outside reqA and does not obtain larger-frequency signs. Operational WRITE_ERR/BUILD_ERR are preserved, not mathematical rejections. Exact finite coordinate code and actual verifier replay output are included, not interpreted as a field certificate. Full third-party paper/raw searches remain private; complete submitted proof and all ordered verification evidence are retained.
+
+Phase029 actually terminated and was frozen before export. Same native session phase030 now continues independently; no live phase030 artifact is in this snapshot. Original Goal ACTIVE / UNRESOLVED; Horizon/Lean NOT_COVERED. Staging does not publish, merge, mutate control/Goal or replace substantive research.
