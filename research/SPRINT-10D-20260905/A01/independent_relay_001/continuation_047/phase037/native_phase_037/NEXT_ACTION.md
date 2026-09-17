@@ -1,0 +1,13 @@
+# Phase037 proposed actual endpoint test
+
+Same original session and fixed coefficient-one plane. Exploratory claim: for any fixed admissible A strictly inside an admissible O, construct actual common outside obstacles C_epsilon, all contained in one fixed ball and individually smooth with connected exteriors for both unions, such that the complete second-wall residual of U_(A union C_epsilon) on boundary(O) tends to zero and the two actual full far fields approach each other. Test whether the limit is an admissible zero or instead closes the access to an interior cavity. This addresses phase036's genuinely unproved zero-infimum step; it is not a counterpair inferred from small residual.
+
+Concrete proposed geometry: choose radii R<L surrounding O, with k^2 outside the cavity Dirichlet spectra of B_R minus closure(A) and B_R minus closure(O). Use the analytic almost-closed shell
+ C_epsilon={R<r<L, (r-R)(L-r)(1-z/r)>epsilon^2}.
+Its positive-axis aperture stays open for every positive epsilon; as epsilon tends to zero it fills the annulus up to an axis segment. Verify boundary regularity, all exterior topology and the choice of R rather than assume them.
+
+Carrying PDE test: on a fixed outer ball use zero-extended ACTUAL total fields and the exact outgoing DtN. The Dirichlet subspaces decrease to the space vanishing on the entire annulus; test both Mosco implications, limiting injectivity including the interior cavity spectrum, a uniform actual inverse and strong H1 convergence. Obtain full target trace and all-mode far-field convergence by fixed source-free collars. Keep the limiting normal source as a distribution, not a zero-moment erasure.
+
+Physical role and remaining premises: if the construction works it proves inf J=0 by actual original-plane objects, even with bounded support. It does not establish attainment. The hostile endpoint test is exact connectedness of the limiting exterior: a closed annulus isolates the cavity. In particular no phase032 hypothetical equal-data sequence is to be assumed or substituted. The approximate fields must remain genuine scattering solutions, not auxiliary incidences or arbitrary loads.
+
+Antecedents: phase036 proved local strict descent, not this actual bounded-support sequence or zero infimum. Its concentric exclusion provides a separate optional countertest of attainment. Phase031/032 convergence and source-retention techniques are background; obtain every needed proof before reuse. A generic statement of Mosco convergence is not enough without the actual spaces and limit kernel. If the cavity resonance or geometry check fails, repair it explicitly before acceptance. This is a chosen counterexample-construction test, not a restriction on original full-class uniqueness.
