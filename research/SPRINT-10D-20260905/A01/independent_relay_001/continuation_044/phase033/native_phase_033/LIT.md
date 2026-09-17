@@ -1,0 +1,9 @@
+# Primary retrieval and applicability
+
+Two actual native search_arxiv_theorems queries were made. SEARCH.json preserves the returned objects. The time-reversal/scattering query returned unrelated operator/quantum material; the touching/non-overlap query returned mainly penetrable-corner or two-dimensional polygon results. None supplies a carrying theorem for the present smooth sound-soft fixed-plane class. No missing search hit is treated as falsity or novelty evidence.
+
+Web primary retrieval located Rainer Kress, *Uniqueness and numerical methods in inverse obstacle scattering*, at https://num.math.uni-goettingen.de/bibi/preprintserie/preprints/kress/kress-sapporo1.pdf . The exact downloaded PDF and extracted text are K.pdf and K.txt; K_DL.json records the actual URL, size, SHA256 and successful installed pdftotext extraction. The definitions and full relevant section2 proof were read, including the nearby warning about bounded common-exterior cavities in the Schiffer argument.
+
+The relevant exact conclusion is: two disjoint sound-soft obstacles cannot give the same full far-field pattern for one plane wave. Its proof glues the equal outgoing fields to an entire outgoing field, then uses Rellich to get zero, contradicting the incident plane's nonzero boundary value. The tutorial uses a bounded domain with connected complement and smooth boundary. We do not silently import a disconnected-overlap equality or transplant an all-incident-directions argument to one plane. Req1 supplies its own complete topology and actual gluing proof, with allowed obstacle components.
+
+paper_id=Kress-kress-sapporo1; theorem_id=section2 unnumbered disjoint-obstacle argument; arXiv_id=not given. Classical separation, Rellich, harmonic-lift analyticity and smooth elliptic boundary regularity are stated and their needed mechanisms supplied in the complete candidate. No other searched paper or claimed full-uniqueness result is a dependency.

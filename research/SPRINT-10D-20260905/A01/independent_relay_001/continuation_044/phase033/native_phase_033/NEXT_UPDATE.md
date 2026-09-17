@@ -1,0 +1,9 @@
+# Executed extension of NEXT_ACTION
+
+The retrieved primary Kress tutorial, section2, already states disjoint-obstacle exclusion. Its full definitions and proof were read in K.txt, together with the nearby explicit warning that equality is only known in the unbounded common exterior. Accordingly the disjoint conclusion is treated as background/evidence completion, not a new theorem claim.
+
+The actual topology argument gives a more useful extension. If an original same-data pair has NO exposed transverse contact, every component of the boundary of its unbounded common exterior is a complete original boundary component. The corresponding bounded solids are mutually separated and exhaust the union. Every other original component lies strictly inside one of those solids. This constructs an admissible union AND intersection, with connected exteriors, rather than assuming a smooth zero envelope.
+
+Gluing the actual fields on the proved common exterior and across each complete outer collar then gives every independent inner/outer cluster hybrid as a genuine same-plane sound-soft obstacle. In particular the intersection and union form an exact nested same-data pair whenever the given pair is distinct. Common full components remain as a physical background and are not removed. Signed sources are tracked by actual compact shell fields for each replacement.
+
+This is the selected complete candidate. For an arbitrary original pair it gives an exact dichotomy: either an exposed transverse rational-angle circle (the full carrying phase016 result), or the new actual nested-pair reduction. It does not prove that either kind of pair exists or is impossible. It supplies no deformation and does not replace the original class by connected boundaries or nesting. The immediate downstream test is whether common-core deletion or hybrid recombination can force a contradiction; any unsupported step will be preserved.
