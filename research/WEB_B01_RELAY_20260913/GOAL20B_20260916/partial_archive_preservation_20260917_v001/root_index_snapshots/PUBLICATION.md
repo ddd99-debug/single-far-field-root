@@ -1,0 +1,18 @@
+# GOAL20B 累计导出状态
+
+FORMAT=WEB_GIT_PAYLOAD_V1
+BATCH_ID=GOAL20B-20260916-cumulative-rounds01-20-available-v001-80195d1125
+REPOSITORY=ddd99-debug/single-far-field-root
+BRANCH=author/web-b01-relay-20260913
+EXPORT_STATUS=EXPORT_READY
+PUBLISH_STATUS=PUBLISH_PENDING
+PUBLICATION_OWNER=USER_AUTHORIZED_LOCAL_GIT
+GITHUB_WRITE_EXECUTED=false
+FULL_20_ROUND_ARCHIVE_COMPLETE=false
+MISSING_ORIGINAL_ROUNDS=15,20
+
+仅本次新增的累计归档元数据和原18轮可用文件被打包。所有原数学文件、代码和执行日志保持原字节。相同路径相同字节仅保存一份；不同路径的必要输入副本不改路径、不作硬替换。每轮原发布清单与旧六入口已保存历史快照。
+
+44项旧依赖按原输入清单固定在`bdc5b66b35475e3b9ff58c4ebe64ab176985a286`及具体路径和SHA-256；本次核对本地/旧归档原字节，不宣称重新从GitHub逐文件回读。未嵌套旧ZIP。
+
+当前导出的数据提交SHA尚不存在；本地发布和固定SHA回读没有由本次操作执行。不要把归档完整性或哈希相等当作数学重放通过。

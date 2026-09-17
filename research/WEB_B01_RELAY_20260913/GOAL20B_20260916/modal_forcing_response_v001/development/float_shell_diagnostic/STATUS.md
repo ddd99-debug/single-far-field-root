@@ -1,0 +1,1 @@
+FLOAT64 DIAGNOSTIC ONLY. Uses numpy and the named original round18 archive; it was executed only for route selection. No bound or conclusion in the acceptance program uses these numbers. Original machine input SHA256 values are in its JSON. It is not part of the standard-library replay and is not an independent PDE check.

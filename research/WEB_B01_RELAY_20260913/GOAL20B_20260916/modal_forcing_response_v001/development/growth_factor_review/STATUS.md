@@ -1,0 +1,1 @@
+Not accepted: review against the actual parent checker showed that raw full_remainder_K0/K1 were still on B0; growth**5 must be applied. check01 was exploratory, not final evidence. No physical result uses those pre-review values.
