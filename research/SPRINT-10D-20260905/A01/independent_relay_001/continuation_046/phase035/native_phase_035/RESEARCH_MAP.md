@@ -1,0 +1,17 @@
+# Incremental comparison — phase035
+
+Original Goal remains ACTIVE/UNRESOLVED. This is a bounded semantic comparison, not a whole-history review. No global priority claim.
+
+| Exact antecedent / present object | Proof/evidence inspected | Relation and actual use |
+|---|---|---|
+| phase014 S2/P2: local exposed spherical-patch exclusions for squared center distance R1^2+R2^2-R1R2, and plus-distance when R1!=R2 | Full P2 and its B finite-boundary-order argument read. Exact B copied into present P with complete proof. | Background contact mechanism. Its equal-radius plus-distance exception is the configuration tested here; the old exclusions are not re-counted or used as verdict premises. |
+| phase014 EX/jet2: equal-radius plus-distance recurrences at n=3,6,9,12 retaining A'' | Complete author-only EX and code inspected; no historical verdict attached to these tests. | New proof/physical application: present symbolic identity is in Q(n), valid for every least degree; present COMPLETE-circle Fourier quantization and polynomial rotational projector turn it into an actual original-plane contradiction. Scope also changes: the current physical theorem needs spherical bands around the whole circle, not merely a local arc. |
+| phase034 exact critical-circle S/P(A-C) for ONE actual two-ball obstacle | Current final RESULT/ACCEPT/NET/RESUME read; its mechanism is not a carrying mathematical premise. | Hostile scope comparison: a critical circle on one wall supplies no second zero trace. Present proof uses both physical wall traces. No new claim about that old certificate; no replay. |
+| phase033 actual-pair structural dichotomy | Final current-user exact scope retained; its proof is not used as a premise of S(A-C). | Present exclusion removes only a specified subset of possible exposed contacts. No deduction that every remaining pair reaches this configuration or that nested pairs are excluded. |
+| phase013 phase-lift result and phase027 time-reversal calculation | Relevant native-memory exact records inspected before selecting this route. | Duplication screen only: no new phase/current or time-reversal theorem is claimed. |
+| Cao--Diao--Liu--Zou arXiv1909.10174, Definition1.1 and Theorem2.7 with its proof | Full relevant primary text read from preserved complete PDF/text. | Diagnostic context only. Flat interior nodal planes and nonresonant angle differ from the current curved one-sided resonant physical setup. No black-box theorem is imported. |
+| phase035 ATTACK | Exact operator substitution M=1+4partial_phi^2 and leading-amplitude test executed | AUTHOR_ONLY outside req1. Local nonperiodic ODE solutions remove the finite mode bound; no full physical countermodel is inferred. Repeated derivative factors lack a proved terminating order bound/infinite-domain estimate. |
+
+Actual submitted scope is exactly S/P in req1. Fresh verification and author acceptance, when returned, are recorded separately in ACCEPT/response files. The first unresolved transfer is a corresponding whole-field constraint for an arbitrary actual exposed contact without the full-circle spherical-band hypothesis. Separated nested walls remain outside this route's conclusion.
+
+The phase017 historical requested inputs WERE delivered; the correction is retained. The adopted ADDENDUM and optional fixed WEB snapshot remain as in earlier receipts; no WEB mathematics was imported in phase035. No original-goal nonauthor audit or formalization is claimed.

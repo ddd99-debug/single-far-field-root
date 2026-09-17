@@ -1,0 +1,19 @@
+# Phase036 terminal research checkpoint
+
+Same native session 01a09429-b8f7-78d0-977a-047ebcf47f70; problem_id c018_original/C018_NATIVE_LEAD_001; CONTRACT_REVISION A_INDEPENDENT_RELAY_V1_20260908; Device A, RETHLAS_ONLY. Lead and actual independent verifier explicitly gpt-6-astra/ultra; hidden backend UNVERIFIED. Original Goal ACTIVE/UNRESOLVED. B/WEB paused. All predecessors preserved.
+
+Read RESULT, ACCEPT, NET and exact S2/P2 when continuing this route. Actual req1 S/P(A)-(D) and req2 S2/P2(A)-(E) each returned fresh correct0/0. Exact raw objects and source bindings are resp1/resp2 and BIND1/BIND2. The second proof includes the full first proof and endpoint argument; no old PASS or hash is needed as a premise. No unchanged numerical certificate was replayed; these are analytic proofs.
+
+Strongest accepted result: every positive actual whole-wall L2 residual in the stated nested test configuration admits a strict decrease by one real sufficiently small remote sound-soft ball added to the common background, with fixed coefficient-one plane and all interactions. However fixed concentric spherical walls cannot be completed by ANY admissible common outside background: full shell energy and genuine continuation contradict the plane. Consequently this design has no attained minimizer despite the available physical descent directions.
+
+Executed repairs, AUTHOR_ONLY outside requests: ATTACK's actual normalized adjoint has a volume source; its nonradiation identity is RM=J, not a contradiction. COUPLED gives the outer target-wall shape derivative without division at zeros, and the actual expanding-sphere escape R~3/b while J~4pi b^2 and the entire sphere stays zero-free. Thus neither unnormalized strict decrease nor the tested normalization has supplied admissible attainment/geometry. Do not reinterpret these failures as original physical nonexistence.
+
+First open arrow: obtain an actual admissible nonround A,O,C with whole-wall residual J=0 for the fixed coefficient-one plane, rather than only strict residual descent.
+
+A concrete next test, if choosing to retain this mechanism, is whether the ACTUAL normalized source can be nonradiating simultaneously with vanishing of the actual real target-wall variation density partial_nu|U|^2+(H-R)|U|^2, while the field is the fixed-plane outgoing solution and all geometry remains admissible. Both the volume source and the inner/common boundary conditions must be kept. This is an unproved exploratory condition, not an assumed singular physical point, a promised inverse or a substitute for attaining zero. Fixed concentric shells are excluded by (E); enlarging spherical targets is an executed bad normalization limit, not a route to a pair. It is also legitimate to choose a stronger original method; no method label is mandatory and no claim that all routes are exhausted has been made.
+
+The adopted ADDENDUM remains in force; its earlier receipt and phase017 input-delivery correction are unchanged. No optional WEB result was imported, and no broad history/B re-audit occurred. Initial bounded-real-incidence repair was deduplicated against phase010's exact bounded two-atom physical construction.
+
+Primary grounding: actual native theorem searches and public Ramm PDF text retrieval; complete relevant derivation read. Two local download attempts returned HTTP406 and are preserved. No local PDF/extracted text success is claimed; P independently reconstructs every needed estimate. Scope/novelty comparison in RESEARCH_MAP; no worldwide priority claim.
+
+This is an honest researched checkpoint after a complete physical action and executed downstream counterattacks. No original final nonauthor audit, Horizon/Lean coverage, account/model/service change, reset, installation, support launch, Goal/control/Git/PR/Issue mutation or publication was performed. No top-level old blueprint was changed. Future work belongs to a new authorized phase after this source freeze.
