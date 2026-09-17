@@ -1,0 +1,7 @@
+# Scoped author acceptance
+
+One actual complete req1 S/P returned correct with zero critical errors and zero gaps. I inspected the complete available returned report and the full proof before accepting precisely A-C. The health readback explicitly reports gpt-6-astra / ultra; hidden backend routing remains UNVERIFIED. The exact input, wrapper, returned text and structured object are retained. Response binding checks both representations and exact statement, and confirms unchanged statement/proof/parent bytes. No internal verifier workspace or unexposed prompt comparison is invented.
+
+A carries every physical component normal source, the full evanescent spectrum and the true incident-plane branch. B is an ACTIVE VOLUME SOURCE approximation, not a sound-soft obstacle; its source norm necessarily diverges. C uses the complete physical fixed-D outgoing solution map to prove divergence of the whole old-wall Dirichlet residual. It supplies no uniform varying-obstacle bound. No old PASS or hash replaces the proof.
+
+There was one mathematical submission and no rejected submission or repair in phase042. The exact phase041 rejection remains unchanged in its predecessor. No original uniqueness/counterpair result, actual second wall, or physical half-space exclusion has been accepted. ATTACK is later author-only reasoning outside req1. No Horizon/Lean build or final nonauthor original-goal audit was performed.
