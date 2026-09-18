@@ -1,0 +1,16 @@
+# Actual calls and reproduction boundary
+
+Session01a09429-b8f7-78d0-977a-047ebcf47f70, phase047, DeviceA, RH_MODE=RETHLAS_ONLY. Lead explicitly gpt-6-astra/ultra, backend UNVERIFIED. No support, B or WEB session was launched.
+
+- Native memory_init was called for the SAME problem_id, followed by append-only memory_append and branch_update records. No new Goal was created and no Goal state tool was used.
+- Complete required046 reports and available actual return were read; NUMERICAL_SUMMARY.json is the actual summary filename. No046 certificate or solver was rerun. Its numerical data are not premises of this phase's theorem.
+- Two actual search_arxiv_theorems calls: preliminary nested-scattering/operator query, then time-reversal/Herglotz query. The latter full object is search_native.json; the former actual output remains in the native tool transcript. Actual web fallback is search_web.json.
+- retrieve.py downloaded the primary PDF and invoked the already installed Poppler executable, exit0. RETRIEVAL.json records exact source/bytes/extraction. Relevant complete definitions/proofs were read as recorded in LIT.
+- cert.py ran ONCE with the already installed Python, exit0, and produced CERT.json. It is a new exact Fraction calculation, not an unchanged predecessor replay. Source is complete and output is included verbatim in P.
+- materialize.py assembled exact S/P/req1 once after the pointwise-normalization repair was added. A read-only GET of the EXISTING verifier health returned model=gpt-6-astra, reasoning_effort=ultra. No setting was changed. VERIFIER_HEALTH.json preserves the response.
+- One actual native verify_proof_service call submitted the exact req1 strings. VERIFY_START.json records the start and configuration boundary. The exposed native schema accepts statement/proof only, so no fictitious timeout/model argument was sent. The existing native prescribed timeout is3600 seconds. Actual returned objects, when available, are saved without relabeling; ACCEPT records final mathematical review.
+- ATTACK was written after submission and is OUTSIDE req1. It has no inherited correct verdict. No final original-scope nonauthor audit or Horizon/Lean build is claimed.
+
+Reproduction, if a later substantive change warrants it: execute cert.py with C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe. It uses only the standard library. No installation, replacement runtime, package manager or paid API is involved. Materialization and verification need not be rerun for unchanged evidence. Full predecessor source preservation is respected; new files remain in phase047 and append-only native memory.
+
+Final status: the sole actual call returned correct0critical0gaps. Its complete available statement/report was read; archive_response.py saved the exact returned text string and checked equality with the structured object and exact request. ACCEPT is A-E only. No private internal file visibility is claimed. A finalization patch preflight error is separately preserved; no request or response was changed. finalize.py installs the final RESUME while preserving its pending version and writes the manifest and noncanonical state-delta artifact only.
