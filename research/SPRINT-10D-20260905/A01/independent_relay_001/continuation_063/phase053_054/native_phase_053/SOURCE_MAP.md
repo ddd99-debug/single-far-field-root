@@ -1,0 +1,11 @@
+# Complete scope and dependency map
+
+Authoritative target read: data/c018_original/C018_NATIVE_LEAD_001.md. Predecessor context read: required phase052 RESULT/ACCEPT/NET/RESUME/REJECTION/ATTACK/FAIL and both complete resp*_content_exact. No prior correct verdict is used as a mathematical premise; in particular052's feedback theorem is not applied to the two-component geometry.
+
+INPUTS records exact bytes copied from phase052/response_search.py and peak_c.json. The kernel provides standard-library QR/linear algebra/Legendre utilities; no solver convergence or physical-field theorem is inherited. All current source counts/configurations are explicit, so the earlier ns metadata discrepancy is not imported as a dimension fact.
+
+New source chain: joint_response -> tangent_search -> deterministic make_axial_repair/tangent_axial. AXIAL_REPAIR records the source/output identities and exact conceptual changes. geometry_probe provides the same-geometry hostile test. independent_checks imports the base response class (hence the old spherical geometry report; see ERRATA), re-solves two denser spaces, and records all complex values, phase corrections and target-azimuth changes. release_test explicitly selects the axial class and recomputes full derivatives/fields with locally released coefficient bounds. All are noncarrying finite computation.
+
+Research chain: NEXT_ACTION precedes the attack; DERIVATION retains all source and response terms; REPAIR and RELEASE_TEST record actual hypothesis/formulation changes; FAIL records unsupported physical implications. Kirsch primary PDF/text/rendered statement and LITERATURE_FETCH/LITERATURE preserve actual retrieval and applicability. SEARCH files preserve native outputs. No external theorem is accepted as an uninspected bridge.
+
+No S/P/request/response files for a new theorem exist in053 because no complete new mathematical candidate exists. ACCEPT explicitly records no new acceptance or submission. RESULT/NET/RESUME/RESEARCH_MAP/STATE_DELTA/DEPENDENCY_GRAPH are checkpoint records. STATUS is preserved as an in-progress record and superseded by final records, not silently rewritten. CHECKSUMS is deterministic evidence binding, not mathematical verification.
