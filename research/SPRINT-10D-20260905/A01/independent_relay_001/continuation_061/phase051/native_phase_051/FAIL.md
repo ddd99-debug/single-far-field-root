@@ -1,0 +1,17 @@
+# Actual failures and repairs, phase051
+
+The proposed uniqueness bridge was strict inclusion increase of the longitudinal transport functional T_d. Its first unsupported line was the inference from a nonnegative far-field weight and positive pressure MAGNITUDE to order under inclusion. The new full-background sign calculation gives actual smaller and larger values after a positive-radius ball addition. A further small outward displacement gives strict nesting while preserving each strict sign. This is a countertest of the proposed physical order, not a same-data pair. The complete candidate is not accepted until its actual fresh return is inspected.
+
+The two-whole-wall repair was executed in P_BODY section7: translation stress balance has no contradiction; dilation retains 2k^2 integral_shell |U|^2. Equal far fields do not license deleting this volume term or equating the dilation moments. No new full-class implication follows from these classical identities alone.
+
+Operational and numerical chronology:
+
+1. Initial rg --files under default ignore rules returned exit1 although the data directory exists. Explicit --hidden --no-ignore located the exact original input, which was read. No missing input was fabricated.
+2. Combined long read outputs were truncated by the tool budget. Phase050 ATTACK/FAIL and complete phase043/P were read again separately; no partial output is claimed as a complete carrying-proof read. Other required phase050 records and the complete final req2 return were visible/read. No predecessor file was changed.
+3. A bounded native memory query for scattering-matrix monotonicity returned overlong phase030/039 material. It was used only to recognize the prior frequency-scalar mechanism, not as a proof premise. No broad history rereview or reacceptance occurred.
+4. An attempted phase036/A.md read found no file at that path. The available complete RESULT/ATTACK were read only for semantic comparison. Its theorem is not imported; complete phase043 Green/small-ball proof and F are the carrying source instead.
+5. The PMC open returned a browser-check page. The first institutional PDF URL from search returned404; fetch_primary.py and LIT_FETCH.json preserve it. The distinct institutional repository URL succeeded HTTP200 and Poppler exit0; exact bytes/text and LIT_FETCH2 are retained. No credential/account/service workaround was used.
+6. sanity.py's first ray test failed to agree at the expected asymptotic scale. Direct addition-theorem reconstruction identified a spurious divisor(2l+1) in both the V_g and its outgoing F_g coefficient sums. The correct identity is integral_S2 P_l(omega dot d) exp(-ir omega dot theta)d omega=4pi(-i)^l j_l(r)P_l(theta dot d), with NO such divisor. repair_sanity.py generates sanity2.py by changing just these two factors and the output filename. The original source, output and log remain. The proof defines V_g by the exact integral and had no such divisor; no submitted proof change is involved.
+7. The repaired floating results agree with the stress/optical normalization near machine rounding and have bounded sampled R(R K-h) over the tested radii. These are finite binary64 checks, not tail/interval bounds or a theorem about the limiting sequence. The analytic proof carries the claim.
+
+The pressure test closes no original general physical gap. In particular strict descent or sign change of this observable does not imply that two FULL far fields ever agree.
