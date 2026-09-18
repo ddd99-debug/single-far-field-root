@@ -1,0 +1,11 @@
+# Author proof audit before and during the fresh review
+
+The complete exact S/P(A-D) is a scoped physical test, not the original theorem. The native lead remains gpt-6-astra / ultra; backend identity UNVERIFIED. Fresh service health separately reported both configured values. No support role was launched.
+
+Checked directly: coefficient-one plane expansion; sign i/k in the full far field; Wronskian denominator nonzero; uniform factorial convergence including outgoing normalization and boundary derivatives; singular Frobenius series with its post-l tail, not a large-order estimate by assertion; eventual common sign of the real modal coefficients; positive Legendre expansion about 1; exact factorial cancellation yielding cosh; finite low-mode polynomial subtraction for arbitrary radius; translation preserving the original incident coefficient; full signed physical normal source and its nonzero patch property; whole punctured-domain continuation; both cutoff volume terms; finite-order point-source obstruction; actual total trace on every different concentric radius.
+
+For k=a=1 the universal coefficient constants were proved by the normalized y_l recurrence and telescoping inequalities for EVERY l, not a finite sample. The numerical code uses rational interval operations and completes its finite sum by that full-mode bound. Its scaled logarithm column is diagnostic only. A v0 display-rounding issue was corrected before submission and both versions preserved. The corrected run returned actual exit0.
+
+No earlier accepted theorem is a carrying dependency. The initially proposed angular-regularity bridge was detected as already refuted in bounded native memory and stopped; no fresh novelty claimed for it or its unexecuted quadrature variant. Prior simple-spectrum/nodal stability/Green/partial-wave principles remain antecedents. The new result is the executed complex-growth/physical-source repair test, not a general inverse uniqueness increment.
+
+ATTACK is later author-only interpretation. The original physical gap remains a complete actual second-wall constraint; neither the leading nor secondary growth calculation supplies it for arbitrary geometry. No original formalization/build/axiom audit is claimed.

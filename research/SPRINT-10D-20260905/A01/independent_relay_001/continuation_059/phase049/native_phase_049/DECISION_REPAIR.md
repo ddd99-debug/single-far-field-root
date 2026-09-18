@@ -1,0 +1,11 @@
+# Executed change in the proposed test
+
+The regularity statement in NEXT_ACTION concerns **all finite angular measures**, not just a single plane. An author construction was explored: approximate the real entire radial wave j0 by a positive finite spherical quadrature, add a small real cos(r)/r field, and retain its first two complete transverse zero surfaces. The total real field would be incident (finite atoms minus an imaginary smooth density) plus a nonzero outgoing monopole. This keeps actual obstacles, radiation and both whole walls; only the incident measure is auxiliary.
+
+This tests and can refute the chosen all-measure regularity bridge. It cannot refute a pure-plane-only claim. The next downstream test is whether these exact walls can be carried toward an unpaired plane atom by allowing complex fields and real wall changes. The shell between the first two zeros has a positive eigenfield, so its first eigenvalue is simple. This gives a full-field atomic pairing constraint and a spectral-neighborhood obstruction, not an inference from finitely many jets.
+
+The simple-eigenvalue principle and nodal stability are classical antecedents, not new discoveries. Phase020's RESULT and ACCEPT were located because their declared local auxiliary families also warn against angular regularity; their 164845-byte carrying proof was not read or imported here. The present countertest is reconstructed independently. No association with a historical verdict is a dependency.
+
+The subsequent bounded memory query found the exact earlier failure: phase010 already refuted automatic angular L2 smoothing by an actual nonzero-outgoing two-wall field with two atoms; phase047 reconstructed it. Thus the purported new bridge is a DUPLICATE. The quadrature variant and simple-spectrum repair are NOT advanced as new candidates or submitted. No mathematical claim is imported from a memory verdict. The historical overlap itself is sufficient to stop duplicating the proposal. No original pair or general uniqueness follows.
+
+The replacement is NEXT_ACTION_2.md: complex-observation growth of the actual original-plane far field, with a full infinite-mode physical ball hostile test. This is a different global constraint, not another angular-kernel reformulation.
