@@ -1,0 +1,15 @@
+# Actual regular-zero references and density of globally unique references
+
+Fix k>0 and d in S2, and p(x)=exp(ik d dot x) with coefficient one. An admissible obstacle is a bounded open one-sided C-infinity subset D of R3 whose exterior G_D=R3 minus closure(D) is connected; any permitted finite number of components is allowed. Write U_D=p+u_D^s for the actual outgoing sound-soft total field and F_D for its full complex far field. The empty obstacle is also allowed when comparing competitors.
+
+(A) Suppose D has no nonempty relatively open real-analytic boundary patch and the real map (Re U_D,Im U_D):G_D->R2 has rank two at every zero. Then for EVERY admissible E, F_E=F_D implies E=D. There is no geometric, analytic, nesting, size, spectral or connectivity-of-components restriction on E.
+
+(B) Let D be any fixed nonempty admissible obstacle, and let V be any nonempty open subset of G_D on which U_D is nowhere zero. There exist finitely many distinct centers z_j in V (possibly none when no controls are needed) such that arbitrarily small positive radii a_j give an admissible obstacle D_a=D union the disjoint balls B_(a_j)(z_j), with closures separated from D and one another, having the following property. For a smooth positive boundary defining function rho on G_(D_a), equal to exterior normal distance near its whole boundary and equal to1 outside a compact set, U_(D_a)/rho extends smoothly to that boundary and is transverse to zero both on the interior and on the boundary restriction. In particular its interior complex zeros are regular. This property persists under all sufficiently small C^r smooth ambient diffeomorphisms of D_a supported in a fixed ball, for some finite r. Centers may be confined to an arbitrarily small exterior open set; constants are not uniform as that set approaches the old wall. The assertion about arbitrarily small radii means a sequence of positive radius vectors tending to zero for the fixed centers, not all radius vectors.
+
+(C) For every nonempty admissible D, every eta>0 and every nonnegative integer m, there is a nonempty admissible E with no open real-analytic boundary patch, with regular interior complex zeros, such that
+
+ d_H(closure E,closure D)<eta,   ||F_E-F_D||_(C^m(S2))<eta.
+
+Every such constructed E is uniquely determined among ALL original admissible competitors by the same fixed k,d coefficient-one plane, by(A). One may obtain E by adding finitely many arbitrarily small balls close to D and then applying an arbitrarily small smooth ambient deformation. No density in a fixed-topology C-infinity class is asserted. This is a density theorem for globally unique REFERENCES, not a full-class uniqueness theorem: it does not prove an arbitrary given D unique, exclude every exceptional pair, transport a same-data pair through the perturbations, or construct an original counterpair.
+
+All fields in(A)-(C) are the exact original-plane outgoing fields and vanish on every old and new boundary. Neither prescribed point-source forcing nor an auxiliary incident field replaces the scattering problem.

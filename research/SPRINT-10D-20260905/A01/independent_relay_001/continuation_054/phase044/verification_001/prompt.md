@@ -1,0 +1,212 @@
+Run_id: 20260917T234708Z_4fd6c40cb31f. Statement: # Actual regular-zero references and density of globally unique references
+
+Fix k>0 and d in S2, and p(x)=exp(ik d dot x) with coefficient one. An admissible obstacle is a bounded open one-sided C-infinity subset D of R3 whose exterior G_D=R3 minus closure(D) is connected; any permitted finite number of components is allowed. Write U_D=p+u_D^s for the actual outgoing sound-soft total field and F_D for its full complex far field. The empty obstacle is also allowed when comparing competitors.
+
+(A) Suppose D has no nonempty relatively open real-analytic boundary patch and the real map (Re U_D,Im U_D):G_D->R2 has rank two at every zero. Then for EVERY admissible E, F_E=F_D implies E=D. There is no geometric, analytic, nesting, size, spectral or connectivity-of-components restriction on E.
+
+(B) Let D be any fixed nonempty admissible obstacle, and let V be any nonempty open subset of G_D on which U_D is nowhere zero. There exist finitely many distinct centers z_j in V (possibly none when no controls are needed) such that arbitrarily small positive radii a_j give an admissible obstacle D_a=D union the disjoint balls B_(a_j)(z_j), with closures separated from D and one another, having the following property. For a smooth positive boundary defining function rho on G_(D_a), equal to exterior normal distance near its whole boundary and equal to1 outside a compact set, U_(D_a)/rho extends smoothly to that boundary and is transverse to zero both on the interior and on the boundary restriction. In particular its interior complex zeros are regular. This property persists under all sufficiently small C^r smooth ambient diffeomorphisms of D_a supported in a fixed ball, for some finite r. Centers may be confined to an arbitrarily small exterior open set; constants are not uniform as that set approaches the old wall. The assertion about arbitrarily small radii means a sequence of positive radius vectors tending to zero for the fixed centers, not all radius vectors.
+
+(C) For every nonempty admissible D, every eta>0 and every nonnegative integer m, there is a nonempty admissible E with no open real-analytic boundary patch, with regular interior complex zeros, such that
+
+ d_H(closure E,closure D)<eta,   ||F_E-F_D||_(C^m(S2))<eta.
+
+Every such constructed E is uniquely determined among ALL original admissible competitors by the same fixed k,d coefficient-one plane, by(A). One may obtain E by adding finitely many arbitrarily small balls close to D and then applying an arbitrarily small smooth ambient deformation. No density in a fixed-topology C-infinity class is asserted. This is a density theorem for globally unique REFERENCES, not a full-class uniqueness theorem: it does not prove an arbitrary given D unique, exclude every exceptional pair, transport a same-data pair through the perturbations, or construct an original counterpair.
+
+All fields in(A)-(C) are the exact original-plane outgoing fields and vanish on every old and new boundary. Neither prescribed point-source forcing nor an auxiliary incident field replaces the scattering problem.
+. Proof:
+# Complete proof
+
+## 1. Fixed-domain foundation, Green kernel and source maps
+
+The complete fixed-domain outgoing proof F is appended. We use its invertible truncated variational form, all-harmonic exterior radiation operator, smooth boundary estimates, Rellich implication and interior analyticity. These statements apply at each fixed smooth domain, not uniformly over arbitrary moving geometries. A boundary lift gives the outgoing solution for any smooth Dirichlet trace: flatten a collar, extend a smooth trace, and subtract that extension in the invertible form. At Sobolev order H^(1/2), the local Fourier extension exp(-t sqrt(1+|xi|^2)) supplies the bounded H1 lift. Likewise a compactly supported source f in L2 gives an H1 solution with norm bounded by its L2 norm. For sources bounded in H^s and fixed support, the iterated flattened-chart difference quotient estimates in F give an H^(s+2) bound on a fixed smaller region up to the inner wall. These statements also hold for differences of sources. Their constants refer to one fixed domain.
+
+Set Phi(x)=exp(ik|x|)/(4pi|x|), so (Delta+k^2)Phi=-delta_0. Define G_D(x,z)=Phi(x-z)+H_D(x,z), where H_D is the outgoing homogeneous correction with whole-boundary trace -Phi(.-z). It is smooth jointly away from boundary-source collisions and analytic in each interior variable. Smoothness in x up to an old boundary and smooth dependence on an interior z follow from the same fixed inverse and boundary estimates. Analyticity in z follows by applying that bounded inverse to the convergent analytic source-boundary series. For x,z interior the regular part is jointly analytic locally. No analytic extension through D is asserted.
+
+Green's second identity, with small spheres around distinct poles and a large sphere at infinity, gives G_D(x,z)=G_D(z,x), without complex conjugation. Both inner-wall traces vanish. On the outer sphere the leading ik products of the two outgoing fields cancel and the remaining integrated difference tends to zero. The small-sphere fundamental coefficients give the asserted symmetry. This also proves the source representation v(x)=-integral G_D(x,z)f(z)dz for an outgoing Dirichlet solution of (Delta+k^2)v=f with interior compact smooth f: differentiate to get f and use exterior uniqueness.
+
+Uniformly on fixed x compact sets, including every fixed boundary derivative, source expansion and the bounded correction map give
+
+ G_D(x,R omega)=exp(ikR)/(4pi R)[U_D(x;-omega)+O(R^-1)].       (1)
+
+Here U_D(.;alpha) is the actual solution for the unit plane of direction alpha, used only to prove a kernel identity, not supplied as extra measured data. Symmetry gives G_D^infinity(omega,x)=U_D(x;-omega)/(4pi). The same formula with partial_(nu_x) holds at a fixed boundary point. Dependence on omega is smooth and real analytic. Also U_D(R omega;d)=exp(ikR d dot omega)+O(R^-1). F supplies the complete expansions, including derivatives.
+
+We will use the elementary zero-Cauchy-data implication at a smooth boundary patch. If a homogeneous Helmholtz field on one side has zero value and zero normal derivative on an open patch, extension by zero through that patch is a distributional homogeneous solution: both interface terms in Green's formula vanish. Interior elliptic regularity and analyticity make it an analytic solution, zero on an open side. It is identically zero locally, then on its connected original domain. Thus a nonzero total plane field cannot have both Cauchy data identically zero on any open wall patch. This argument does not require the wall to be analytic.
+
+## 2. Nonzero Poisson kernel at every wall point
+
+For every y in partial D, P_y(z)=partial_(nu_x)G_D(y,z) is not identically zero on G_D. We give a source proof to include possible critical zeros of the original plane's normal derivative.
+
+Take smooth exterior Fermi coordinates (s,t), t>=0, near y. The Helmholtz operator has the form partial_t^2+b(s,t)partial_t+L_tang(s,t,partial_s)+k^2, with smooth coefficients and leading normal coefficient1. Pick a compactly supported smooth a_1(s) equal to1 near y, and a_0=0. For a fixed integer q>=4 choose a_2,...,a_(q+2) successively in the finite polynomial sum a_j(s)t^j so that the coefficients of t^0,...,t^q in its Helmholtz image vanish. The coefficient at order j contains (j+2)(j+1)a_(j+2) plus known lower terms, so this recursion is possible. All coefficients remain supported in the patch. Multiply by a cutoff in t equal to1 near0 and extend by zero elsewhere on the exterior to obtain a compact smooth w with zero whole-boundary trace and partial_nu w(y)=1. Its source f=(Delta+k^2)w is O(t^(q+1)) with the corresponding differentiated Taylor bounds near the wall.
+
+Let f_delta cut off f for t<delta and agree with f for t>2delta, using a smooth cutoff with derivatives O(delta^-j). Then f_delta is compactly supported strictly in G_D and f_delta->f in H^q: for derivatives of order j<=q the cutoff-layer terms are O(delta^(q+1-j)) on a region of volume O(delta), and the remaining omitted derivatives also tend to zero. Let w_delta solve the outgoing zero-Dirichlet source problem for f_delta. The fixed source estimate of Section1 gives w_delta->w in H^(q+2) on a collar, hence in C1 up to its wall. If P_y were identically zero, the source representation, whose integrand is separated from the wall for each delta, would give partial_nu w_delta(y)=0. Its limit contradicts partial_nu w(y)=1. This proves the assertion.
+
+P_y is outgoing and homogeneous in z throughout G_D. If its far field were identically zero, Rellich and unique continuation would make it identically zero, a contradiction. Thus partial_nu U_D(y;-omega) is nonzero for some omega by(1). Similarly, for every interior x, U_D(x;-omega) is nonzero for some omega: otherwise G_D(x,.) would have zero far field and vanish off its pole by Rellich and unique continuation, contradicting its nonzero fundamental singularity. Removing one point from a connected open subset of R3 leaves it connected, by small-ball detours of paths. The nonzero direction in either case can be chosen different from -d, by continuity of the coefficient in omega.
+
+## 3. Actual real rank-two control from centers in any exterior open set
+
+Fix any nonempty open V in G_D on which U_D(.;d) is nonzero. For an interior x outside closure V define K_x(z)=U_D(z;d)G_D(x,z). For a boundary y define K_y(z)=U_D(z;d)P_y(z). In each case the complex values K(z), z in V, span C as a REAL vector space.
+
+If the span had dimension at most one, there would be c!=0 such that Im(cK(z))=0 on V. This is a real analytic identity in z. It extends throughout G_D minus{x} in the interior case, or G_D in the boundary case. Choose omega!=-d for which the coefficient A(omega) in Section2 is nonzero. Then(1) gives
+
+ K(R omega)=exp(ikR(1+d dot omega)) A(omega)/(4pi R)+O(R^-2).  (2)
+
+The positive number k(1+d dot omega) allows sequences of real R tending infinity with any two chosen limiting phases, for example ones making c A exp(ikR(1+d dot omega)) purely real nonzero and purely imaginary nonzero. Multiplying Im(cK)=0 by R on the latter sequence contradicts(2). Thus the span is two-dimensional. Dividing K_x by any positive fixed smooth defining function at x does not change the assertion. The proof uses continuation of a kernel identity in its SOURCE variable, not extra data for the original inverse problem. The actual centers remain in V; they are not sent to infinity physically.
+
+## 4. Exact many-ball family and its full derivative
+
+Fix any finite list of distinct centers z_1,...,z_N in a relatively compact subset of V. Balls with sufficiently small positive radii a_j have disjoint closures in G_D. The augmented exterior is connected: each path entering a ball can be replaced by a path in a small surrounding annulus, and the finitely many disjoint annuli can be chosen separated. The obstacle D_a is therefore admissible.
+
+Use the exact background layers
+
+ U_a(x)=U_D(x)+sum_j a_j integral_(S2) G_D(x,z_j+a_j t) mu_j(t)dS_t.           (3)
+
+The jth new-wall equation, evaluated at z_i+a_i s, is
+
+ S_ii(a_i)mu_i + sum_(j!=i) a_j integral G_D(z_i+a_i s,z_j+a_j t)mu_j(t)dS_t
+       =-U_D(z_i+a_i s),                                                   (4)
+
+where S_ii has kernel a_i G_D(z_i+a_i s,z_i+a_i t). Work with the entire spaces (L2(S2))^N -> (H1(S2))^N. At a=0 the diagonal kernel is 1/(4pi|s-t|). Its eigenvalue on every degree-l spherical harmonic is1/(2l+1), from the Newton expansion and addition formula, so it is an isomorphism L2->H1. The diagonal difference is O(a_i) in that operator norm; the cross terms are O(a_j). To check the norm including all modes, subtract 1/(4pi r) from exp(ik a_i r)/(4pi r), r=|s-t|. The first remainder is constant O(a_i); the rest and its first tangential s derivative are O(a_i^2). Background and off-diagonal kernels and those derivatives are smooth bounded. Cauchy-Schwarz in t bounds both the L2 output and its first tangential derivatives. This also proves smooth parameter dependence of every order: the exponential series and the smooth interior kernels may be differentiated in a on a small parameter neighborhood, with their first tangential derivatives uniformly controlled. At negative radii this is just a mathematical kernel extension via exp(ik a_i|s-t|)/(4pi|s-t|); all scattering claims use positive radii only.
+
+Thus the block inverse exists by a norm-convergent Neumann series near0, and the solved full densities depend C-infinity on a. At0, mu_j=-U_D(z_j), since the constant harmonic eigenvalue is1. Differentiating(3) on any fixed compact set separated from the centers, up to the old wall, gives
+
+ partial_(a_j) U_a(x)|_(a=0)=-4pi U_D(z_j)G_D(x,z_j).                     (5)
+
+This is a complete field derivative, not a finite-mode approximation. Smooth old-boundary derivatives follow by differentiating the smooth background kernel there; every layer has exactly zero old trace. Division by old normal distance is also smooth: a function f zero at t=0 obeys f(s,t)/t=integral_0^1 partial_t f(s,lambda t)dlambda. Formula(5) therefore holds for the quotient, with G/t replaced at the boundary by P_y. The same exact layers give convergence U_a->U_D in each fixed local C^m norm away from the centers, in the divided norm up to the old wall, and in weighted outgoing norms at infinity, and F_(D_a)->F_D in every C^m angular norm. Norm constants may depend on the fixed centers and their separations. The actual old-wall normal reaction is the corresponding derivative of G_D in(3), and is not omitted.
+
+The solved layer is outgoing, has zero total trace on EVERY old and new boundary, and is homogeneous in the actual exterior. Fixed-domain uniqueness identifies it with the original-plane physical U_(D_a). No arbitrary source strength is chosen: all mu_j solve(4).
+
+## 5. No new complex zeros in the complete collars of the added balls
+
+This step is needed because convergence away from the centers alone would not control new zero walls close to the balls. Fix small disjoint closed neighborhoods B_(2delta_j)(z_j) in V; decrease their radii so k delta_j<pi/4. In B_(2delta_j) write the actual field as v_j plus the free outgoing single layer of sphere j, where
+
+ v_j(x)=U_D(x)+sum_(i!=j) a_i integral G_D(x,z_i+a_i t)mu_i(t)dS_t
+                    +a_j integral H_D(x,z_j+a_j t)mu_j(t)dS_t.
+
+It is homogeneous and analytic in the WHOLE neighborhood, has uniform C^2 bounds, and converges there to U_D as all radii tend0. In particular v_0:=v_j(z_j) stays bounded away from zero. Decompose it exactly as
+
+ v_j(z_j+x)=v_0 j_0(k|x|)+g(x),   j_0(s)=sin(s)/s,
+
+where g is a homogeneous Helmholtz solution, g(0)=0 and |g(x)|<=C|x| with a uniform C^2 bound. The actual sphere response separates linearly into these two incident fields, because the free small-sphere Dirichlet layer is invertible by the same L2->H1 proof. For the radial part its exact total solution is
+
+ v_0 [j_0(kr)-j_0(ka)h_0(kr)/h_0(ka)]
+       =v_0 exp(-ika) sin(k(r-a))/(kr),     a=a_j, r=|x|.                   (6)
+
+For g, its trace g(a s) has H1(S2) norm O(a). The scaled solved free density consequently has L2 norm O(a), and on r=delta_j its outgoing layer is O(a^2/delta_j). Its total field e therefore has boundary values zero at r=a and |e|<=C delta_j at r=delta_j, for 0<a<delta_j/2. All constants are independent of sufficiently small a and of the other small radii.
+
+An explicit real radial Helmholtz function on this annulus is
+
+ b(r)=(delta_j/r) sin(k(r-a))/sin(k(delta_j-a)),
+
+with values0 and1 at the inner and outer boundaries and positive values between. The Dirichlet maximum principle for Delta+k^2 holds on this annulus since k^2<lambda_1(B_(delta_j))=pi^2/delta_j^2<=lambda_1(annulus). One elementary proof of the ball inequality is to set w=r f(r,omega), use integral_0^delta |partial_r f|^2 r^2 dr=integral_0^delta |partial_r(rf)|^2 dr for functions with zero outer trace (the endpoint terms vanish), apply the interval Dirichlet Poincare inequality, and retain the nonnegative angular energy. A negative-part test then proves comparison for the Helmholtz operator. Apply it to C delta_j b plus or minus Re e and Im e. It gives |e|<=sqrt(2) C delta_j b. Since sine(s)/s is positive and uniformly bounded above and below on[0,pi/4], and a<delta_j/2,
+
+ b(r)<=C'(1-a/r),
+ |e|/(1-a/r)<=C'' delta_j,        a<r<=delta_j.                            (7)
+
+Meanwhile the factor in(6) divided by1-a/r is exp(-ika) sin(k(r-a))/(k(r-a)), which tends uniformly to1 as delta_j tends0. Choose the fixed delta_j small enough relative to the nonzero U_D(z_j), then all radii small enough that v_0 stays close to that value. Equations(6)-(7) show the complete quotient U_a/(1-a/r) is nowhere zero on a<r<=delta_j, with a uniform positive lower bound in modulus. The quotient extends continuously and smoothly to r=a by its zero trace and elliptic smoothness. The same positive lower bound holds at that limit, so the actual boundary normal derivative is nonzero there. The constants may depend on the centers; no uniform estimate as centers collide or approach D is required.
+
+## 6. Finite-dimensional transversality, including the old boundary
+
+Choose R so large that |U_D|>=3/4 outside B_R; this follows from the unit plane and the outgoing O(1/r) remainder. Choose a smooth positive rho_D equal to normal distance near partial D and to1 away from a compact collar. The quotient W_D=U_D/rho_D extends smoothly to the old boundary. Its zero set in closure(G_D) intersect closure(B_R) is compact. It misses any fixed relatively compact subset of V on which U_D is nonzero. If this zero set is empty, no ball controls are necessary and the following conclusion already holds.
+
+Otherwise fix a smaller nonempty relatively compact open V_0 in V where U_D is bounded away from zero. For each point of that compact zero set, Section3 supplies two centers in V_0 for which the two derivatives in(5), divided by rho_D and interpreted at the old wall as in Section4, are real linearly independent. Continuity preserves this property in a neighborhood of that point. A finite cover supplies a finite list of centers; they may all be taken distinct, since independence is open and deleting finitely many points from V_0 does not destroy its span. Use exactly these centers in(3)-(4).
+
+On the complement of sufficiently small fixed neighborhoods of the centers, a joint map (x,a)->W_a(x):=U_a(x)/rho_D(x) is C-infinity up to the old boundary and for a in a neighborhood of0. Its parameter derivative has real rank two on a neighborhood of the compact old zero set when |a| is sufficiently small. Away from that neighborhood, W_a remains nonzero by compactness and uniform convergence. The artificial sphere boundaries around the centers lie in the nonzero regions controlled by Section5. Outside B_R, increasing R first if needed, the uniform weighted estimate from(3) makes U_a nonzero. Therefore every possible zero not already excluded lies where the joint parameter derivative has rank two. This applies both to the interior map and its restriction x in partial D.
+
+We recall and prove the smooth finite-dimensional fact used here. If a C-infinity map f:X times I->R^s is a submersion along f=0, where X is a finite-dimensional smooth manifold and I an open subset of R^N, then for almost every a in I, f(.,a) is transverse to0. The implicit function theorem makes Z=f^-1(0) a smooth manifold. The projection Z->I has surjective derivative at (x,a) exactly when D_x f is onto: the tangent equation is D_x f v+D_a f b=0, and, since the combined derivative is onto, solvability for all b is equivalent to surjectivity of D_x f. Thus the assertion is Sard's theorem for that projection, applied in countably many charts.
+
+For completeness the C-infinity Sard statement needed here has the following elementary proof. For f:R^n->R^m work locally on compact cubes and induct on n. If n<m the image has m-measure zero by a Lipschitz cube cover, with O(delta^-n) images of diameter O(delta). At a critical point where some first derivative is nonzero, change coordinates to make the first component a coordinate; slice at that coordinate. The remaining map has dimensions n-1,m-1 and is critical on the relevant slice. Induction and Fubini, using compact subpieces for measurability, give a null critical-value set there (this case is empty for m=1). It remains to treat C_1={Df=0}. Let C_j consist of points where all derivatives of orders1 through j vanish. On C_j minus C_(j+1), some derivative of order j has nonzero gradient, so its zero set is a smooth hypersurface containing C_j locally. The restriction of f to it is critical because Df=0; induction on n handles its values. These pieces are covered by countably many charts. On C_q, Taylor's theorem at a point in each cube that meets C_q bounds the image of C_q in that cube by a ball of diameter O(delta^(q+1)). Its total m-measure is bounded by O(delta^(m(q+1)-n)), tending to0 for q sufficiently large. This proves Sard, with the dimension-zero case immediate. Coordinate changes are locally Lipschitz on compact subcharts and preserve null sets. Only C-infinity maps are used, never a C1 unequal-dimension Sard assertion.
+
+Apply the fact separately to the interior x-manifold and to the OLD boundary x-manifold, using the finite zero neighborhood just described; countable charts cover them. Intersect their two full-measure sets of parameters. This intersection meets every sufficiently small positive cube (0,epsilon)^N. Choose radii there. Then W_a is transverse to zero in the interior and on partial D. Near new balls Section5 gives no zeros of the quotient by their boundary distance. A new positive defining function rho_a can be chosen equal to rho_D near the old wall, to r-a near each new wall, and positive elsewhere, equal to1 at infinity. Multiplication by a nonvanishing smooth real factor preserves transversality at zeros. Hence U_a/rho_a has precisely the property in(B). This proves the existence assertion for arbitrarily small positive radius vectors, and not for every such vector.
+
+## 7. Stability under actual smooth ambient changes
+
+At the now fixed selected D_a, choose a containing sphere on whose outside the field is uniformly nonzero. All zeros of its divided field are in a compact manifold with boundary. Real rank two at those zeros, and rank two for the boundary restriction at its boundary zeros, have positive lower singular-value bounds on small compact zero neighborhoods. The field is bounded away from zero on their compact complement. These properties persist under sufficiently small C1 changes of the divided field and its boundary restriction.
+
+We justify such changes for actual obstacles. Let T be a smooth ambient diffeomorphism close to identity in C^r, supported strictly inside that containing sphere, with r for example at least8. Pull the Helmholtz variational problem for T(D_a) back to the fixed truncated exterior X. Its coefficients are
+
+ A_T=det(DT) (DT)^-1 (DT)^-T,       n_T=det(DT),
+
+in the form integral_X(A_T grad v dot grad conjugate w-k^2 n_T v conjugate w) minus the SAME exterior DtN term on the containing sphere. The inner trace space is unchanged and the outer forcing partial_r p-T_k p is unchanged because T is identity there. For T sufficiently C1 close to identity, this operator differs by a small bounded map H1->(H1)' from the fixed invertible one in F. A Neumann series gives a uniformly bounded inverse and H1 convergence of the pulled-back total solution to U_a. Real uniform ellipticity is retained because DT stays close to identity. This is a fixed local real perturbation argument, not a complex global-width estimate.
+
+The local difference equation has forcing made from (A_T-I)grad U_a and (n_T-1)U_a. Tangential difference quotients in fixed flattened inner charts, the elliptic equation for the second normal derivative, and interior cutoff estimates give convergence in H^s for any fixed s allowed by the C^r coefficient convergence. Taking r>=8 gives C2 convergence on the whole compact truncated exterior (use H^s embedding with s>7/2). This estimate can also be obtained by applying the same estimates to the difference after its H1 bound; all coefficients and finitely many derivatives are uniformly bounded. Both pulled-back total fields have zero inner trace. Their quotients by a fixed defining function consequently converge in C1 by the integral formula in Section4. On the physical new domain, rho_a composed with T^-1 is a positive defining function; replacing it by actual distance near the boundary multiplies the quotient by a nonzero smooth factor. Interior and boundary transversality are unchanged. The exterior outgoing map applied on the fixed outer sphere gives convergence of the far fields in every fixed C^m and uniform weighted convergence beyond that sphere. There the total field remains nonzero. This proves the stability assertion of(B) for all sufficiently small smooth C^r diffeomorphisms, with constants depending on the selected actual obstacle.
+
+## 8. Dense nowhere-analytic boundaries inside that physical neighborhood
+
+A compact smooth embedded surface admits arbitrarily small C-infinity perturbations with no open analytic patch. Here small C-infinity means arbitrarily close in any prescribed open neighborhood for the usual Frechet topology, so one may in particular impose the small C^r bound in Section7. We provide the argument to specify its scope.
+
+Use normal graphs of sufficiently C1-small smooth scalar functions over the compact surface, a Frechet open set. Such graphs are embedded and realized by ambient diffeomorphisms supported in disjoint tubular collars, via a cutoff in normal distance. A finite collection of fixed Euclidean graph projections covers all sufficiently small graphs; take countably many closed rational disks with nonempty interior compactly inside their graph domains. An analytic surface patch has, in one such Euclidean chart and on one smaller disk, graph derivatives bounded by M L^|alpha| |alpha|! for some positive integers M,L and every multiindex alpha. This follows from its convergent local real power series on a slightly larger disk, or its local complex power series and Cauchy estimates.
+
+For each chart,disk,M,L, the set satisfying these bounds is closed relative to that Frechet open set, by continuity of every graph derivative. It has empty interior. To see this at a member, a smooth graph perturbation supported inside the chart can be made arbitrarily small in the finitely many derivative norms defining any given open neighborhood, yet have a derivative of some larger order q exceed twice the specified M L^q q! bound at a point inside the disk. For instance take a cutoff equal to1 near that point times N^(-s-1) sin(N x_1+theta), where s bounds the finitely many controlled derivative orders and q>s+1; choose the phase so the qth derivative has maximal absolute value at the point, then N large. The old qth derivative is bounded by the prescribed bound and cannot cancel a perturbation larger than twice it. Local graph changes are realized by the normal-graph parametrization, which is a smooth continuous chart with continuous inverse for small embeddings; equivalently use a vertical ambient diffeomorphism supported within the Euclidean chart. The finite low-order smallness and embedding constraints are retained.
+
+The Frechet space of smooth normal displacements on a compact surface is complete in the metric sum_(j>=0) 2^-j min(1,||f-g||_(C^j)), and every open subset is a Baire space. The standard nested-closed-ball proof gives Baire here: recursively choose a closed metric ball of radius<2^-j inside the preceding open ball avoiding the jth closed nowhere-dense set; completeness supplies a point in their intersection. Consequently the complement of the countable union of the preceding closed sets is dense. Every surface there has no analytic open patch, since any such patch would meet one of the disks and satisfy one of the factorial bounds. Apply this to all finitely many whole boundary components at once. The chosen perturbation lies in the physical stability neighborhood of Section7. Thus it preserves regular complex exterior zeros while making every boundary patch nowhere analytic. No analytic continuation through the old solid, nor a topology change during this final deformation, is used.
+
+## 9. Actual two-obstacle uniqueness criterion
+
+We prove(A), independently of genericity. Let E be an arbitrary admissible competitor with F_E=F_D. The scattered difference is outgoing with zero full far field. F gives U_E=U_D on the UNBOUNDED common exterior Omega, and nowhere else is equality assumed.
+
+Suppose D is not contained in closure E. Pick q in D outside closure E, join q to infinity in the connected G_E, and take the last point y of this path in closure D before it leaves a large containing ball. The set of path times in closure D is nonempty compact, so this last point exists and lies on partial D, strictly exterior to E. After it the path is in Omega. In a small smooth boundary chart at y disjoint from closure E, the connected exterior half-chart meets that final path and hence lies wholly in Omega. It follows that the analytic field U_E, defined on BOTH sides of this patch, vanishes on the patch. Its normal derivative is not identically zero on any such open patch by the zero-Cauchy-data argument in Section1. At some point choose a constant phase so that the real part of U_E has nonzero gradient. The analytic implicit function theorem represents its zero set there by an analytic surface. Since the smooth wall patch is a two-dimensional submanifold contained in that regular surface, it coincides locally (or use the same graph projection and uniqueness of the implicit graph). This contradicts D having no analytic open patch. Thus D is contained in closure E.
+
+For one-sided smooth open E, int(closure E)=E: a boundary graph has exterior points in every neighborhood of a boundary point. Since D is open, D subset closure E implies D subset E. If E differs from D, regular openness also implies E has a point outside closure D; otherwise E subset D by the same reasoning. Repeat the last-exit path argument with the roles reversed, producing an exposed patch of partial E strictly in G_D with its outside half-chart in Omega. There U_D=U_E=0 on the whole patch by boundary continuity. But the real map (Re U_D,Im U_D) has rank two at each of these zeros. Its implicit zero set is locally one-dimensional and cannot contain a smooth two-dimensional patch (its tangent space would have to lie in a one-dimensional kernel). Contradiction. Hence E=D. If E is empty the first patch argument still works; if D is empty, its far field is zero and Rellich would make a nonempty competitor's total field equal to the nowhere-zero plane in its connected exterior, contradicting its boundary trace. The empty case is therefore unique as well, although density in(C) is stated only for nonempty D.
+
+## 10. Approximation near an arbitrary original obstacle and exact scope
+
+Let D be any nonempty admissible obstacle and fix eta>0 and m. Some point on its boundary has nonzero normal derivative: otherwise both Cauchy data would vanish on every boundary patch, contradicting Section1 and the unit incident plane. Near such a point there is a nonempty exterior open V with compact closure in G_D, all of whose points have distance less than eta/4 from closure D and on which U_D never vanishes. Choose the centers furnished by(B) in a smaller such V. Their finite number and separations are now fixed. Take the positive radius vector supplied by Section6 small enough that every new ball is within eta/2 of closure D and that ||F_(D_a)-F_D||_(C^m)<eta/2. The latter follows from the exact layers and all-mode inverse in Section4; the radii can be chosen arbitrarily small within the full-measure parameter set. Since D is included in D_a, the Hausdorff distance of their closures is then <eta/2.
+
+Next choose a nowhere-analytic perturbation from Section8 sufficiently small to retain Section7's regular-zero property, to move every point by less than eta/2 (with strict margins if necessary), and to change the far field in C^m by less than eta/2. Its image E is smooth, bounded, one-sided and has connected exterior because it is an ambient diffeomorphic image of D_a. It has precisely the SAME fixed coefficient-one incident plane and an outgoing scattered field by Section7's actual variational construction. All boundary traces are exactly zero. The two triangle inequalities give(C), and Section9 gives uniqueness of this E among ALL original admissible competitors.
+
+This is a construction of nearby REFERENCES with singleton fibers, not a construction of a second member of any fiber. In particular, the balls and the final wall changes need not preserve F_D exactly. The theorem neither shows that D itself has regular zeros or a nowhere-analytic boundary, nor that an isolated hypothetical ambiguity can be deformed along with these operations. The original full target therefore remains unresolved. The full-class missing transfer is elimination or realization of the exceptional original pairs, not any omitted premise inside(A)-(C).
+
+## 11. Dependencies, antecedents and reproduction
+
+All carrying arguments are Sections1-10 and complete Appendix F. The elementary implicit function theorem, convergent Neumann inverse, finite-dimensional Taylor theorem, Fourier/Sobolev estimates, Green identity and Baire construction are used in their explicitly described settings. Sard's required smooth finite-dimensional version is proved in Section6. No numerical cutoff, measured extra incident direction or unprovided inverse-scattering theorem is a premise.
+
+Contextual primary reference only: N. Honda, G. Nakamura, M. Sini, *Analytic extention and reconstruction of obstacles from few measurements for elliptic second order operators*, RICAM report2008-05, February18,2008, https://ricamwww.ricam.oeaw.ac.at/files/reports/08/rep08-05.pdf, Sections2.1-2.2, Theorem2.2 and Corollaries2.3-2.4. The report's nonanalytic-boundary local nonextension mechanism is an antecedent. Its proof was read. Its analytic critical-set stratification and reconstruction theorem are NOT invoked: for the smooth patch in Section9 the zero-Cauchy-data extension and implicit function theorem suffice. The later paper is Math. Ann.355(2013),401-427, DOI10.1007/s00208-012-0786-0; no claim of byte identity of versions is made. There is no worldwide priority assertion.
+
+The phase043 full-background small-ball mechanism is also an antecedent; Sections1,3-6 supply every part actually used here, including the new simultaneous controls and complete new-ball collars. F is copied byte-exact from its previously read complete text. The deterministic build materializes statement, complete proof and request. No certificate needs numerical replay because this is an analytic existence proof. Acceptance requires a fresh independent check of this entire submitted scope; no old verdict is a proof premise.
+
+
+# Appendix F: complete fixed-domain carrying proof
+
+## 2. Actual analytic dependence for a fixed smooth obstacle
+
+Here are the outgoing and variational foundations needed for differentiating the ACTUAL fields. Let R enclose the closure of a fixed obstacle D with positive distance, set X=B_R minus closure(D), and let V be the H1(X) functions with zero trace on the whole inner boundary. For the empty obstacle use V=H1(B_R). Smooth boundary charts and the one-dimensional trace inequality give the bounded trace V->H^(1/2)(S_R). Compactness H1(X)->L2(X) follows by a finite smooth-chart extension to a fixed cube and truncating the cube Fourier modes: the squared high-frequency L2 norm is bounded by M^-2 times the H1 norm squared. The same Fourier construction on the sphere gives its trace spaces. A local extension is obtained by flattening a boundary graph, reflecting across the flat face and multiplying by a finite partition of unity; bounded first chart derivatives preserve H1. Thus these compactness assertions do not assume compactness of a family of moving geometries.
+
+The nonnegative reference form
+ a_0(v,v)=integral_X |grad v|^2+sum_lm (l+1)/R |gamma v_lm|^2
+is equivalent to the H1(X) norm. For its lower bound, otherwise normalized v_n would have gradients and outer traces tending0. Compactness gives an L2 limit constant on X and with zero outer trace, hence zero, a contradiction. X is connected: a path in the connected full exterior can have its excursions outside B_R replaced by arcs in the obstacle-free spherical collar. The usual upper trace bound gives the other inequality. This also covers the empty obstacle.
+
+For completeness the full radial outgoing operator, including low modes, is as follows. For l>=0,
+ h_l(z)=exp(iz) sum_{j=0}^l i^(j-l-1)(l+j)!/[2^j j!(l-j)!] z^(-j-1).
+It is obtained by substituting an outgoing finite inverse-power ansatz into
+ h''+2h'/z+[1-l(l+1)/z^2]h=0;
+the leading coefficient is (-i)^(l+1), and the recursion fixes every coefficient. Equivalently
+ h_l(z)=-i(2l-1)!! z^(-l-1)exp(iz) B_l(z),
+ B_l(z)=sum_{m=0}^l (-iz)^m/m! product_{h=0}^{m-1} 2(l-h)/(2l-h),
+where (-1)!!=1 and B_0=1. For a fixed complex disk |z|<=M the products are in[0,1]. Their difference from1 is at most m(m-1)/(2l) for m<=l, by 1-product(1-a_h)<=sum a_h and 2l-h>=l. For m>l the missing coefficient is bounded by m^2/l. Summing m^2 M^m/m! shows
+ B_l(z)=exp(-iz)+O_M(1/l).
+Cauchy's integral formula on the disk of radius M+1 gives this estimate for every fixed number of derivatives on |z|<=M as well. In particular B_l'/B_l=-i+O_M(1/l) for all sufficiently large l.
+
+For positive real lambda the outgoing h_l(lambda R) never vanishes. One can either use the positive amplitude identity proved in section5 or the following Wronskian: the real and imaginary parts j_l,y_l have j_l y_l'-j_l' y_l=1/z^2, fixed from l=0 and preserved by the radial recursion. Consequently they cannot vanish together. Near any fixed k>0, finitely many low denominators therefore remain nonzero on a common complex neighborhood, while the preceding B_l estimate handles every higher mode. The exterior outgoing DtN is the analytic diagonal operator
+ T_lambda,l=lambda h_l'(lambda R)/h_l(lambda R)
+     =-(l+1)/R+lambda[i+B_l'(lambda R)/B_l(lambda R)].
+It is bounded H^(1/2)->H^(-1/2), analytic in that operator norm near k, and T_lambda-T_0 has entries O(1/l) at large l. It is compact between these trace spaces, because its tail operator norm is bounded by a constant times (l+1)^-2. No small-frequency assumption is made.
+
+The form on V
+ a_lambda(v,w)=integral_X(grad v dot grad conjugate(w)-lambda^2 v conjugate(w))
+                  -<T_lambda gamma v,gamma w>
+is an analytic compact perturbation of the coercive form a_0. Identifying V with its dual by a_0, this is I plus a compact operator. The elementary Fredholm alternative for such an operator follows, for example, by contradiction on the orthogonal complement of its finite-dimensional kernel: an approximate null sequence has a convergent subsequence because its compact image converges; its range is closed, and applying the same fact to its adjoint gives the range orthogonal complement. Finite-rank approximation gives index zero, stable under norm-small changes from I plus finite-rank operators.
+
+At real k the kernel is zero. Extend a homogeneous solution by its full outgoing harmonic series outside S_R. Its imaginary Green identity on X gives Im<T_k gamma v,gamma v>=0, whereas
+ Im T_k,l=1/[k R^2 |h_l(kR)|^2]>0.
+Every outer trace coefficient is therefore zero; the solution is zero in the collar and then in the connected exterior. Unique continuation here follows from interior analyticity of the constant-coefficient Helmholtz equation: exp(kt)v(x) is harmonic in one extra real variable, and harmonic mean-value derivative estimates imply analyticity. Thus a_k is invertible. The inverse near k is analytic by the ordinary Neumann series for a_k^-1(a_lambda-a_k), not by a hypothetical uniform global resolvent bound.
+
+The total solution is precisely the solution in V to
+ a_lambda(U_lambda,w)=<partial_r p_lambda-T_lambda p_lambda,gamma w>.
+It is analytic in H1(X), has zero whole inner trace, and U_lambda-p_lambda satisfies the exact outgoing boundary relation on S_R. Smoothness up to the fixed inner boundary, and analytic dependence in each fixed Sobolev order locally there, follow by local elliptic estimates. To spell out the needed mechanism: in flattened smooth charts the Dirichlet trace is homogeneous; testing tangential difference quotients of a cutoff solution gives one extra tangential derivative and the elliptic equation gives the second normal derivative. Iteration, with the fixed chart coefficients and parameter in a compact neighborhood, bounds H^(m+2) on smaller charts by the H^m forcing and H1 solution. Interior charts use the same cutoff Fourier estimate. Apply these estimates also to each parameter-difference equation, or to the analytic H1 Cauchy integral, to obtain the asserted derivative convergence. No chart degeneration or moving-boundary estimate is being claimed.
+
+All harmonic series used here are the genuine outgoing fields. The reciprocal of h_l(lambda R) decays factorially at fixed R, uniformly near real k, by the B_l bound. Hence a trace in H^(1/2) gives an absolutely convergent far-field series with every angular derivative; the finite outgoing radial polynomials give the asymptotic expansion and its derivatives. Equivalently the same expansion follows by Green representation with smooth Cauchy data on a larger sphere. This proves that F_D(lambda) is analytic into C^m(S^2) for every fixed m, and in particular L2. It also proves the Rellich implication used below: an outgoing field with zero full far field has all its harmonic coefficients zero outside a sphere, and then is zero in its connected domain.
+
+
+
+
+Use AGENTS.md to verify the above proof for the statement.

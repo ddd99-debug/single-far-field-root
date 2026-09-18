@@ -1,0 +1,17 @@
+# Author proof stress tests before the fresh return
+
+This is author checking, not independent acceptance. Req1 is unchanged after submission.
+
+1. Centers are ACTUAL finite points in any chosen nonzero exterior V. The ray at infinity in Section3 tests an analytic kernel identity only; it does not enlarge the physical support or add measured incidences. Source-direction fields appear in a proved mixed identity, not as original data.
+2. The boundary Poisson argument does not assume the fixed plane's normal derivative is nonzero at each point. It constructs compact test sources only to prove the Green kernel cannot vanish identically at one wall point. The actual geometric response thereafter retains the exact fixed plane.
+3. Parameter radii have a smooth mathematical extension through zero only for Sard. All selected physical radii are strictly positive. The all-mode L2->H1 block inverse includes every old-wall reaction and every ball interaction.
+4. Uniform convergence away from the ball centers would be insufficient. Equations(6)-(7) control the quotient all the way to each new boundary. The exact radial identity is sin(kr)-sin(ka)exp(ik(r-a))=exp(-ika)sin(k(r-a)). The annulus comparison uses k delta<pi/4, not a global Helmholtz maximum principle.
+5. Parametric transversality is applied to the divided field on the OLD boundary separately from the interior. It is not applied to the raw total trace, which is identically zero there. On the NEW boundaries the divided field is nonzero by the actual collar estimate. A positive defining-function change multiplies the divided field by a nonzero factor at zeros.
+6. The finite-dimensional Sard proof uses C-infinity regularity. No C1 Sard assertion with unequal dimensions is made. Positive parameter cubes have positive measure, so the selected radii can tend to zero without claiming every radius works.
+7. The final surface perturbation is real smooth, supported inside a fixed sphere. Pullback retains the true outgoing DtN and the exact unit-plane outer forcing. It is a local bounded-inverse perturbation at an already fixed admissible geometry; no global or complex-width inverse is assumed.
+8. The nowhere-analytic Baire step changes actual entire boundaries within that stability neighborhood. It does not assume analyticity of the normal coordinates; analytic patches are tested in fixed EUCLIDEAN graph projections. Its high-derivative perturbations remain small in the finitely many norms required by the physical stability estimate.
+9. The competitor may have arbitrary components and topology. The last-exit path is taken in its connected physical exterior, and equality is used only on the unbounded common exterior. No equality is propagated into a buried common component or solid.
+10. The final metric is Hausdorff distance plus the actual full far-field C^m norm, for each fixed m. Extra small components are expressly permitted. This is not density in a fixed-component normal-graph topology.
+11. The physical downstream test is in ATTACK.md and is outside req1. It demonstrates the missing uniform sublevel condition under a hypothetical original pair. It does not infer actual zeros of the perturbations near each point of the old competing wall, and does not assert existence of that pair.
+
+No numerical finite-cutoff evidence carries this candidate. Deterministic build_output.json records materialization, not a mathematical certificate. No Horizon/Lean invocation was made.
