@@ -1,0 +1,9 @@
+# Saved pause point — phase059 archive
+
+Continue the SAME original task 01a080e3-282a-72b1-9b37-66bc1ef76205 and native session 01a09429-b8f7-78d0-977a-047ebcf47f70 only after a later explicit research instruction. Contract A_INDEPENDENT_RELAY_V1_20260908, Device A, mathematical roles Astra Ultra. Do not create a new Goal/root, resume infinite dispatch, launch phase060 or alter canonical/B.
+
+This request authorizes publishing phase059 only. All mature mathematical bytes are under phase059/; RESULT.md, LITERATURE_COMPARISON.md, SOURCE_MANIFEST.json and ARCHIVE_VALIDATION.json describe acceptance and provenance. The original Goal was actually observed paused before this archival operation; the archival publisher makes no Goal state mutation. Original conjecture remains unresolved. Fresh correct applies only to exact S(A–B), not the later ATTACK, literature comparison or original conjecture.
+
+Local/remote separation is deliberate: local author HEAD 006686eddaa0575e1fe113c3b28612000d0020ee contains unpublished C064. The publication is a sibling based directly on verified remote d90ecd7aad8fe085b9b5a6397d5f8f617e828b56 and adds only continuation_065. It must NOT include C064 or publish the dirty root RESUME. The local branch/index/worktree and C064 are preserved. After publication local and remote author tips therefore diverge; do not blindly push local HEAD, reset the workspace, or rewrite either history. Consult the local publication receipt for the actual new remote commit before any later authorized reconciliation.
+
+PR91 remains draft/open/unmerged. The archive's commit and exact-head required-CI observation are in the publication receipt and the new Issue89 report. Source historical checksums are preserved as phase059/SOURCE_CHECKSUMS.sha256; this archive uses root CHECKSUMS.sha256. Original evidence acceptance/rejection records are copied without alteration. No new formalization or mathematics was run to make this archive.
