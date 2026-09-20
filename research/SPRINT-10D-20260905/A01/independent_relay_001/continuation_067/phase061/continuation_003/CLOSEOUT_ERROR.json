@@ -1,0 +1,13 @@
+{
+  "initial_orchestration_error": "Error: closeout read failed; nested result was not emitted before throw",
+  "reproduction_command": "@'\nfrom pathlib import Path\nimport json,hashlib\np=Path('results/c018_original/C018_NATIVE_LEAD_001/phase_061/continuation_003')\nbad=[]; count=0\nfor line in (p/'CHECKSUMS.sha256').read_text(encoding='utf-8').splitlines():\n h,n=line.split('  ',1); f=p/n; count+=1\n if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest()!=h: bad.append(n)\nfiles=[f for f in p.rglob('*') if f.is_file()]\nold=json.loads((p/'parent_PROGRESS_before_pointer_exact.json').read_text(encoding='utf-8'))\nnew=json.loads((p.parent/'PROGRESS.json').read_text(encoding='utf-8'))\nprior_keys_unchanged=all(new.get(k)==v for k,v in old.items() if k!='continuation_003_pointer')\ntexts={n:(p/n).read_text(encoding='utf-8') for n in ['RESULT.md','ACCEPT.md','ACCEPT_REQ2.md','RESUME.md','POST_LOCAL_DECISION.md','ATTACK.md','DEGENERATE_TEST.md','ERRATA.md']}\nprint(json.dumps({'checked_manifest_entries':count,'actual_files':len(files),'mismatches':bad,'prior_parent_progress_keys_unchanged':prior_keys_unchanged,'manifest_sha256':hashlib.sha256((p/'CHECKSUMS.sha256').read_bytes()).hexdigest(),'texts':texts},ensure_ascii=False))\n'@ | & 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' -",
+  "actual_reproduced_result": {
+    "chunk_id": "3e46a0",
+    "wall_time_seconds": 0.1950585,
+    "exit_code": 1,
+    "original_token_count": 47,
+    "output": "Traceback (most recent call last):\r\n  File \"<stdin>\", line 13, in <module>\r\nUnicodeEncodeError: 'gbk' codec can't encode character '\\xb2' in position 10992: illegal multibyte sequence\r\n"
+  },
+  "repair": "Use JSON ensure_ascii=True for console transport only; source research files remain UTF8 and unchanged",
+  "mathematical_rejection": false
+}

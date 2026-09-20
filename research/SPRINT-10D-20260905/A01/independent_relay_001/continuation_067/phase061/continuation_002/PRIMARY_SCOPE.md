@@ -1,0 +1,7 @@
+# Targeted sources and deduplication
+
+Actual native theorem query and full exposed response are saved in native_search_exposed.json. It asked for the bounded proportional-component statement. Returned arXiv1909.10174 Theorem5.6 uses two incident directions, impedance/rational obstacle hypotheses and an extra nonvanishing condition; arXiv2212.09369 uses point-source superpositions/phaseless data; arXiv2401.00236 uses elastic Cauchy data across a frequency interval. None is imported as a theorem for the present same-plane smooth class. The native result is not a novelty or nonexistence certificate.
+
+Actual public web lookup used the phrases 'sound-soft bounded common exterior proportional fields' and 'Borges Lai 2020 axis symmetric scatterers Theorem3.1 plane wave'. The directly relevant primary record is https://arxiv.org/abs/2005.01541 . Complete relevant theorem/proof text was already available and actually read in phase060/Borges_Lai_2005.01541v1.txt. Its exact scope and limits are recorded in DEDUP_ADDENDUM.md. No new source theorem was needed for the submitted proof: all carrying finite-order/contact/topology arguments are present as complete text from phase033 and explicitly adapted in the new core.
+
+There is no claim to have surveyed all literature or to have established worldwide novelty. Public lookup was targeted; no B/WEB research task was started. The polynomial corner tests are direct computations and the topological follow-through is proved directly, not inferred from the absence of a search hit.

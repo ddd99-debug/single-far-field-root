@@ -1,0 +1,3 @@
+# Actual rejection record
+
+No mathematical rejection occurred in continuation003: exactly two actual complete requests returned correct0/0. No VERIFIER service/transport failure occurred. The support's first primary-PDF mirror failed with EOF and its dependent extraction/search reported a missing file; the publisher retry succeeded, with the full actual log retained. All earlier historical wrong verdicts and repairs remain unchanged in their original frozen records. Timestamp corrections in ERRATA are operational mistakes, not mathematical rejections. Author-only failed implications are recorded in FAIL/ATTACK/DEGENERATE_TEST and were never submitted as original proofs.

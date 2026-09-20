@@ -1,0 +1,4 @@
+PROVED within the submitted scope: (A)-(D) and extension (E). Sequential verification confirms the full real adjoint, complete second shape response, dense real span, shell interface, and the Hessian symbol R^2 db(tau)dtheta(tau)/|xi|. A negative symbol yields one fixed smooth real direction with actual descent for both sufficiently small signs of t; local minima therefore satisfy the stated monotone phase-lock condition. The cited foundations were checked directly in [Joshi-Lionheart](https://arxiv.org/pdf/math/9911212v3), [Lakshtanov](https://arxiv.org/pdf/0810.3268v3), and [Costabel-Le Louer](https://arxiv.org/pdf/1002.1541v1). E3's phrase 'finite-rank Q' is a nonmaterial wording slip: I-Q is finite rank, and boundedness of Q proves the required estimate. No critical error or proof gap remains. The monotone phase-locked case, attained zero, and original inverse problem remain unresolved.
+
+Critical errors: []
+Gaps: []
