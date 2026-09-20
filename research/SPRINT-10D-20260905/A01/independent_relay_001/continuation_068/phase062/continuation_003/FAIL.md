@@ -1,0 +1,8 @@
+# Precisely tested failed transfers
+
+1. The older one-field normalized nonradiation contradiction remains unavailable: its retained volume source yields an identity. It was repaired here using TWO actual fields and, in the real-proportional case, the outgoing product Wv at actual mass-neutral centers. This is a successful local repair, not an original terminal.
+2. Strict actual descent plus exact positive shell mass, bounded support and Cauchy old response does NOT force J->0 or a legal limit. Accepted req1(D) constructs an actual finite-step sequence with positive limiting J and nonzero limiting shell mass; infinitely many isolated spheres accumulate and destroy C1 admissibility.
+3. Exact positive mass, bounded support, one common component, bounded actual H1 fields and J->0 do NOT force the actual complete A-field trace on B to approach0. Accepted req2 gives trace squared limit4kM0/pi>0. The full A inverse diverges and a nonzero cavity field/source survives; the common annulus disconnects the exterior.
+4. The genuine finite-radius rank2 local inverse gives only a local objective neighborhood. Its continuation size depends on actual derivative/inverse and geometry allowances. No uniform global length or attained zero is proved. The specific E=0 endpoint design has no finite zero for any allowed common C, so extending that seed cannot produce an original pair.
+
+None of these is a theorem that all fixed-M controls, all nonround shells, isolated pairs or other original mechanisms fail. General fixed-M zero infimum and legal attainment remain unproved. No numerical search or truncated residual is used as a nonexistence certificate.

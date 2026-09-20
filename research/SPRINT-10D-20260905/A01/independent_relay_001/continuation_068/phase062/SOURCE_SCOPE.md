@@ -1,0 +1,11 @@
+# Targeted source and dependency scope
+
+The complete exact phase061 A-E submitted statement/proof and actual structured return/binding were read. The Q/I-Q slip and S(D) contribution correction are retained. The old shape response, DtN kernel, radiation and exact shell matching are reused only at that scope. Their proofs will accompany any new carrying submission. The new regular-zero/phase-contour work does not invoke an old verdict as a premise.
+
+Native theorem searches for the stationary Hessian/vortex and small-obstacle differentiable expansion returned magnetic Schrodinger, Ginzburg-Landau, bounded spectral-capacity and different perturbation statements. None supplies the present physical result. Exact outputs are saved; no theorem is imported from these hits.
+
+Primary Bui-Thanh and Ghattas, ICES11-20, *Analysis of the Hessian for Inverse Scattering Problems. Part I: Inverse Shape Scattering of Acoustic Waves*, was downloaded and extracted. Its setup, adjoint/Hessian derivation and section6 through Theorems4-6 were read. The paper uses observed scattered-field misfit and an incoming volume-forced adjoint, primarily a planar star-shaped chart; it does not classify this self-consistent shell-Q stationary system. Its separated-observation Gauss-Newton compactness proof is contextual confirmation of an already used foundation, not a new carrying theorem. The section6 claim that a sum of two mutually adjoint invertible compositions is thereby invertible is not a valid general inference and is not used here; no claim about the whole paper is made from this observation.
+
+The attempted PMC download for Bonnet/Guzina returned HTTP200 but contains a recaptcha challenge, not the article. The bytes and original transport receipt are preserved. Public web text was accessible; neither challenge bytes nor unread source is a mathematical premise. No workaround or credential/service change was attempted. The needed fixed-background scaled single-layer argument is developed directly instead.
+
+All new downloads are inside phase062/primary, following the current user's stricter output directory rather than the generic skill downloads path. No outside research path, private verifier transcript, broad-history audit or worldwide priority claim is used.
