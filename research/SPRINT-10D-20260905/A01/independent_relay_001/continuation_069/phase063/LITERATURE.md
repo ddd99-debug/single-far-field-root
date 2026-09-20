@@ -1,0 +1,9 @@
+# Targeted primary context, with exact limits
+
+Native search_arxiv_theorems was used for the full local Helmholtz Runge/trace question. Its relevant hit was Xuezhu Lu, arXiv:2206.15006, Proposition A.1; the other hits concerned nonlocal/parabolic/elastic or unrelated boundary-domain equations and are not imported.
+
+The actual retrieved PDF is **v1**, 30June2022, despite the prematurely chosen local suffix v3. Its complete introductory definitions and Proposition A.1 plus its full proof were read from the extracted text. It treats a bounded smooth M, U⊂M with connected M\clU, a common boundary patch V and disjoint input patch Γ, and density in H¹(U) of solutions driven by arbitrary compactly supported Dirichlet data on Γ. Its proof uses bounded-domain inverses (the earlier discussion excludes the relevant Dirichlet eigenvalues), a dual source and boundary unique continuation. This is useful antecedent duality technique, NOT a theorem supplying the present positive passive-ball cone, fixed unit-plane control, exterior inverse, or nonlinear mass constraint. We do not import its inverse assumptions or proof as a black box. Our complete argument is given directly in P_CORE section2 and uses the existing actual exterior Green operator, a signed surface AND volume dual, and remote phase oscillation.
+
+Actual permitted URL: https://arxiv.org/pdf/2206.15006 . See primary/FETCH.json for status200, bytes/hash and successful installed-pdftotext extraction. Public web search also returned Colton/Sleeman Helmholtz Runge and Colton Herglotz density sources; no uninspected theorem from them is used. No priority claim is made.
+
+Classical Green, Rellich, smooth Dirichlet regularity, real separation, finite-dimensional eigenspaces and the real IFT are antecedents. Exact old outgoing/multi-ball arguments used here are reproduced in the new full proof with immutable source bindings. None is advertised as a new inverse-scattering discovery.

@@ -1,0 +1,10 @@
+# Operational records
+
+Initial launch guard looked for prior continuation003/REQUEST_STATUS.json, which does not exist. No process was launched and no execution/staging directory was created. Read the actual saved PROGRESS.json instead: pending_requests=0, in_flight_verification=null, in_flight_helpers=[], previous same-native execution exited0. Guard corrected to those actual fields before retry. This is a file-location error, not a mathematical rejection or verifier failure.
+
+At18:48 UTC the root snapshot reader expected the old exposed-text rendition filename resp1_text.exact.txt, whereas the new continuation deliberately used resp1_text.patch.txt plus resp1_text.exact_utf8.txt. The reader stopped before binding later requests; no mathematical file or actual return changed. It was generalized to inspect the actually present rendition name, verify parsed semantics and separately bind the wrapper's exact UTF8 string. The rerun succeeded and froze the new actual request. This was a root evidence-reader filename error, not a failed verifier call or a mathematical rejection.
+
+A broad root history text search was truncated; the relevant phase004 local lemma, phase059 constant-phase passage and phase061 exact statement/proof were subsequently read directly. Two guessed uppercase phase004 proof filenames did not exist; the actual lowercase proof3.md was located and read. These search misses did not establish any mathematical result or absence claim.
+## Later root observations, same stage
+
+At the start of native execution 003, a directory listing preceded creation of its output directory and returned a missing-path result. The same native process remained active; the directory was subsequently observed. No duplicate launch or mathematical failure was inferred. A targeted `rg --files` under the existing ignored .runtime directory returned no files until repeated with explicit `--hidden --no-ignore`; the exact staged inputs were then read. Neither event was a verifier request, rejection or evidence change.

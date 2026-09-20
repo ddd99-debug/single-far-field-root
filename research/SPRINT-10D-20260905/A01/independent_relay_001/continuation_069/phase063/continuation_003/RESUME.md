@@ -1,0 +1,13 @@
+# Same-session dependent checkpoint
+
+UUID01a09429-b8f7-78d0-977a-047ebcf47f70; problem c018_original/C018_NATIVE_LEAD_001. HISTORY_AWARE, DeviceA, RH_MODE=RETHLAS_ONLY. Same terminal_stage_20260921; no reset or new master. Stage start2026-09-20T17:12:01Z, no new model calls after2026-09-21T00:12:01Z, hard deadline01:12:01Z. Mathematical configuration Astra/ultra, hidden backend UNVERIFIED. Outer Goal actually paused and untouched.
+
+Read RESULT, ACCEPT and POST_ACCEPTANCE_DECISION. Exact accepted new object is SUBMITTED_STATEMENT.md / SUBMITTED_PROOF.md, A-D ONLY. Actual req1 returned correct0critical0gaps at19:38:52Z on2026-09-20. Entire exposed return read, exact binding in RESPONSE_BINDING_REQ1. Current continuation1/1/0 pending; stage5/5/0. No new mathematical rejection/resubmission; old continuation002 wrong3critical0gaps remains immutable. EXEC_STORE_ERROR is a real orchestration error before memory writing, repaired without another verification call.
+
+Actual new results: full planar finite-ball nonattainment; exact order-n degree2n+1 Cauchy grading; full radial continuation radius c epsilon^(-1/2); all-common-shape support exclusion; complete actual fixed-template relocation exclusion for sufficiently small epsilon depending on the template. True E,N(E),Q and all original unit-plane sources remain. The root proposals were unverified inputs, independently derived and tested; old spectral/parity/gluing arguments were supplied as proofs, not verdict premises.
+
+The finite north aperture truly blocks the plane and retains a three-dimensional exterior, but is not a candidate. Old mouth conditions fail and no old verdict is imported. The analytic-family fixed-pole test shows why grading is essential. The support condition concerns maximum support only; one far ball meets it and still fails actual T=0. No bound on arbitrary changing templates, no uniform small-T estimate, no legal endpoint, no full-class reduction.
+
+First open arrow: full actual Cauchy matching with a common geometry changing beyond the proved support/template restrictions. ONE next decision: change to a nonperturbative shell without the forced planar parity before further whole-wall correction, rather than continue finite retained balls or rigid relocation here. No alternative root is asserted.
+
+No native request, helper or process remains in flight at final save. See FINAL_CHECK and CHECKSUMS for actual final UTC and exact files. No numerical certificate or formalization; original UNRESOLVED, terminal CHECKPOINT. No automatic redispatch, background wakeup, publication or Goal action. Earlier RESUME_PENDING and all prior records are historical and preserved; this file states the completed status.

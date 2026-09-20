@@ -1,0 +1,10 @@
+# Actual errors and chronology
+
+- The first native memory search returned large embedded historical documents; displaying it with a combined file read exceeded the output budget. The FULL raw result was saved separately. The exact original input, phase022 statement and needed complete proof sections were subsequently read in bounded calls. No full-history audit was performed.
+- Some combined web/source outputs were display-truncated. Exact native search returns were saved; the useful primary PDF, extracted text and complete relevant first-derivative proof were read separately. No unexposed text or private verifier transcript is claimed.
+- NEXT_ACTION's minute label18:17Z was a drafting label; the actual save/tool and memory chronology governs. The first PROGRESS drafting minute is likewise superseded by actual UTC records from update_progress.py, whose history is append-only.
+- Actual req1 returned WRONG with THREE critical errors and zero gaps. See REJECTION_REQ1 and complete actual raw representations. The two projection maps are isomorphisms but not mutual inverses; strict versus boundary aperture access matters; and the imported Green label collided with the new A-only definition. All three are repaired in NEW files, without changing any frozen old input or its status.
+- In the old phase063 matching proof, G_A meant the full A/C background. In new req1, G_A was explicitly A-only elsewhere. The rejection concerns this complete new import as written. Req2 supplies the full D=A∪C inverse, names its kernel G_D, verifies every old wall, and preserves the exact old bytes separately from the explicitly adapted appendix. Neither raw nor adapted text is falsely called byte-identical.
+- The patch-rendered response text has one extra final LF. Exact exposed UTF8 text is separately extracted from the returned wrapper; binding records distinguish both. JSON serialization is not a raw HTTP transcript.
+
+No service restart, timeout edit, installation, model/account/permission change, helper, numerical campaign, Git/GitHub/Goal operation or historical counter reset occurred. Mathematical rejection and tool/display issues are distinct.

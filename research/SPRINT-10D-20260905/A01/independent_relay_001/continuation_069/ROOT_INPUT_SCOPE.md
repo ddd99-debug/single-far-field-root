@@ -1,0 +1,13 @@
+# Required input reading and true state
+
+Same original task, Goal and native UUID. Actual initial clock2026-09-20T17:12:01Z; actual Goal paused, counters67679946 tokens and297566 seconds; exposed API has no resume operation. This limitation was reported before the user's separately authorized bounded same-session research. Final pause will use the actual API. No second master or automatic infinite redispatch.
+
+Read latest prior PAUSE_HANDOFF/ROUTE_SELF_REVIEW, continuation068 RESULT, both exact continuation003 submitted statements and ACCEPT/actual structured fresh reports, P_CORE and full second proof with outgoing appendix, and TRACE_BRIDGE. The frozen native request originals were byte-compared to all eleven specified published statement/proof/return/binding/acceptance/bridge files before dispatch; see staged BASELINE_INPUT_BINDING. Complete reused dependencies remain available to the original native lead and will be included when bearing. No whole-history replay or new verdict for old material.
+
+Req1 accepts only actual two-background local exact-M insertion/control, local two-scalar inverse and scoped physical stalling/gain claims. Req2 separately accepts the fixed-A/B E=0 resonant endpoint countertest. Neither establishes a legal complete zero wall. TRACE_BRIDGE is author research; its glued source +zδB cancels the actual A/C Green single-layer source -zδB, preserving all A/C sources. No inherited fresh scope applies; any new bearing submission must carry this argument.
+
+Live private remote author ref and PR head both matched e9a39390b2ae859ecd8c63a39ee5e94dc10c8d3b; local HEAD006686eddaa0575e1fe113c3b28612000d0020ee and index/working divergence preserved. Current Issue89 body and35 supplements saved locally; latest stage correction used. No C064 math or ancestry authorized for publication.
+
+Read-only runtime inspection: official Rethlas887cc46427636bbdd235160a112f9a30ae81d040 matches upstream,45 preexisting dirty entries preserved; native Horizon c8885e05f1d0dff40f727ec45d5238b3c80b6336 matches upstream and is clean. Original independent lead/support configs and verifier health report gpt-6-astra/ultra. Hidden backend remains UNVERIFIED. Existing native Horizon doctor encountered unchanged Windows execution-policy block; no bypass, installation, permission/account/service change or test migration. No Lean compilation or formalization claim.
+
+Native single-dispatch resumed the original UUID at2026-09-20T17:20:42.748334Z. This is actual execution, not an outer Goal active-state claim. Stage remains original-UNRESOLVED while mathematics is in progress. All new native outputs constrained to phase063; old scopes and frozen evidence unchanged.

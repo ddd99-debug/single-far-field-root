@@ -1,0 +1,7 @@
+# Targeted primary-source cost check — context only, no imported theorem
+
+Read2026-09-20: Angkana Rüland and Mikko Salo, *Quantitative Runge Approximation and Inverse Problems*, arXiv1708.06307; primary [arXiv PDF](https://arxiv.org/pdf/1708.06307) and [author PDF](https://users.jyu.fi/~salomi/pub/Classical_Runge_L12.pdf). Inspected assumptions and Theorems1–3, dual argument, and Section4 proofs through Theorem3 (PDF pp1–8). Second author-PDF fetch timed out; arXiv fetch succeeded. No unavailable section claimed read.
+
+The paper's bounded-domain setting assumes compactly nested Lipschitz domains, connected complement and a nonresonant larger Dirichlet problem. It bounds active outer boundary control exponentially in inverse approximation tolerance; an extension of the target to a larger intermediate domain yields a polynomial bound. The proof uses quantitative unique continuation and a singular-value cutoff. These are boundary-input estimates.
+
+The physical problem here retains a shell hole, actual outgoing A/C background, positive-radius sound-soft insertions, all feedback and the fixed original plane. The cited theorem does not itself bound the number, total radii, separations or nonlinear response of those insertions. No estimate is imported into the physical system without a separate proof of that conversion. This is a targeted possible-cost comparison, not a terminal result or a claim that qualitative density implies integrable geometric correction.
