@@ -1,0 +1,13 @@
+# Actual post-review decision
+
+2026-09-21T10:52:37Z. The corrected local result is accepted, but that is not the reason for stopping this bounded stage. The following dependent physical tests were actually executed and reviewed after reading the full returned report.
+
+The finite response is order one relative to U_A on the entire target at the same positive mass. Thus the earlier weak common-ball image is crossed. The actual detuning path raises finite cavity amplitude at bounded integrated cost, while keeping the complete trace small; its large cavity derivative is not a full-T inverse. At fixed positive aperture, the actual-channel lower bound prevents a whole zero on the complete nearby target class. Taking the fixed-mass endpoint sequence toward small trace closes the channel, loses reach and incurs a necessary divergent preparation budget. It has no original-admissible limiting pair.
+
+The proposed finite real-target repair was carried through, not left as an infinitesimal formula: it solves one phase exactly with O(eta) displacement and O(eta^2) full-transport remainder. Its fixed-field, fixed-phase iteration is idempotent, leaving a nonzero imaginary trace. The independent accepted neighborhood obstruction applies to that actual target too. The separate B-response test also showed precisely why small A trace cannot be promoted to a J or same-data estimate without new coupled response information.
+
+These tests leave a researched boundary for THIS explicit finite implementation: its simple subshell cannot supply a legal complete second wall, and the small-trace route pays for sealing access. No additional scalar detuning or repetition of the same phase repair changes that endpoint restriction. A new target/common geometry or a genuinely new full complex control would be needed. No global impossibility is inferred, and no already-verified-new-idea prerequisite is imposed on future research.
+
+ONE recommended next decision: replace this simple-subshell implementation with a genuinely two-phase target and test a finite common-wall correction of the actual residual's remaining complex phase while keeping a positive-width exterior channel. Do not spend the next step refining this scalar amplitude rate or repeating weak remote-ball descent.
+
+The stage ends at a safe CHECKPOINT after actual substantive derivation, two hostile repairs, fresh verification and dependent physical tests. It is not a terminal original solution and not a runtime/service obstruction. No pending request or helper remains, no phase067 is dispatched, and no background wakeup is promised.
