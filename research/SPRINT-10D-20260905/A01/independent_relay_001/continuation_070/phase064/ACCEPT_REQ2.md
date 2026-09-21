@@ -1,0 +1,9 @@
+# Scoped author acceptance of actual request2
+
+The actual second fresh call completed at2026-09-21 06:13:10 UTC with verdict correct, zero critical errors and zero gaps. The entire exposed statement/report was read on return and reread with its exact file representation at06:15:32Z. No additional private service transcript or internal audit record is claimed visible.
+
+Author acceptance is ONLY I-III of SUBMITTED_STATEMENT_REQ2.md,4958 UTF8 bytes, SHA256 bc80c6cf9beaaae082e6d0fc4aead3f2799af28a7c06051bf4837b319e5f0f52, with SUBMITTED_PROOF_REQ2.md,168054 bytes, SHA256 7f4fcbf2e4f90d0a705748c903ecb27a109ca8eb22e4771a0d309667be118d9e. RETURN_BINDING_REQ2 verifies exact request strings, returned statement and structured/wrapper equality. No repair or mathematical rejection occurred in this request.
+
+The proof constructs the specified real exact-multiplicity branch and its exact Green tangent, excludes only the qualified jointly holomorphic homogeneous continuation through a pole, and excludes the specified outgoing quadrature under any one real B-wall velocity with phase-independent coefficients. It does not prove persistent poles for positive parameters, infinite angular support at every fixed positive epsilon, a physical matched base, or exclusion of additional outgoing fields. The final physical interpretation is conditional on an actual match and retains every common wall.
+
+The report's word PROVED is scoped to this standalone I-III extension. It is NOT the stage/original terminal verdict. C070 terminal grade is CHECKPOINT; original full alternative UNRESOLVED. Later additive repair, nonzero seed continuity, unitarily transported T derivative and shielding curvature-cost notes are author synthesis outside this exact request. Mathematical configuration gpt-6-astra/ultra was retained; effective backend identity UNVERIFIED. Formalization NOT_RUN.

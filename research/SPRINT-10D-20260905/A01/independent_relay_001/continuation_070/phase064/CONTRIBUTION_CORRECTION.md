@@ -1,0 +1,9 @@
+# Additive contribution and terminology corrections
+
+No submitted statement, proof, return or acceptance is changed by this note.
+
+1. The local spectral IFT and exact multiplicity control are classical/old tools. The new physical consequences are request1 B's continuation test after actual symmetry breaking and D's actual full-T phase margin with a stated cumulative-control budget. A and C alone are not terminal progress.
+2. Request2 proves the specified Green tangent and the qualified continuation/whole-wall obstruction, not a persistent-pole theorem at each nonzero parameter. Labels such as nonpolynomial or infinite-angular escape in author/root route notes are navigation only: no result establishes a particular infinite harmonic support for every fixed positive epsilon. The precise accepted statement is I-III.
+3. The extra Dirichlet repair in ADDITIVE_REPAIR_TEST eliminates W for ALL real velocities, not only zero velocities: W+E[-rG-W_B,-r_Cg_C-W_C]=E[-rG,-r_Cg_C]. This follows from actual exterior uniqueness and linearity and is made explicit in ACTUAL_NONZERO_DIRECTION. It supplies no extra physical control parameter and no proof that the remaining normal equation is unsolvable.
+4. The final next decision must start at a specified ACTUAL nonzero-residual geometry, not the hypothetical matched base used in request2's conditional interpretation. Its derivative is w_A|B+r partial_nuB u+(H_B r/2)T in unitary L2 transport, with all A/C response and current spectral constraints. This is a scoped author formula/decision, not a new accepted nonlinear inverse.
+5. Neither design exclusion proves that a successful construction must be nonperturbative. General original competitors, local branches outside the proved grading, unbounded control budgets and finite geometries beyond the tested cases remain unclassified. No worldwide novelty claim is made.

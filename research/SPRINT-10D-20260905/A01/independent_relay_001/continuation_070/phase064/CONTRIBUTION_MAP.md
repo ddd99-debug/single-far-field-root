@@ -1,0 +1,19 @@
+# Old facts, new scope, and original-target effect
+
+This is the C070 contribution map. Original alternative UNRESOLVED. Mathematical agreement is evidence, not a premise. Current actual request receipts and ACCEPT files control the scoped status.
+
+| Item | Reused complete fact | New work | Physical consequence and limit |
+|---|---|---|---|
+| Request1 A | Annular spectrum, real Hadamard matrix, full Riesz/form perturbation | Explicit joint rank-three correction with odd free mode, complete doublet/gaps, injective odd variation | Removes the old horizontal-evenness inference on this exact branch; no matching field supplied |
+| Request1 B | Exact angular grading/radial IVP method, complete Cauchy splice, full remote response estimate | Grading checked for the corrected two-parameter branch; actual A-only trace floor replaces parity after filling | Excludes matching for all permitted common supports inside the proved radius, and rigid placements of each fixed template at its own threshold; not all local symmetry breaking |
+| Request1 C | Ground-state simplicity, compactness/min-max, cyclic real representation | Explicit smooth three-room tree shell with complete exact doublet and fixed-k scaling | Valid nonsimple design; alone neither a seed nor terminal progress |
+| Request1 D | Fixed-domain reduced resolvent, actual scattering continuity and constant-phase contradiction | Full room trace/phase-Gram estimate for the actual field, uniform geometric budget, differentiated ambient-flow bounds | Positive complete T floor in the pinching limit under bounded physical control cost, with positive bounded M; not a bound over all geometries or all fixed positive necks |
+| Request2 I-II | Full corrected eigenspace machinery and actual inner-ball Green kernel | Explicit smooth Green-generated spectral velocity, exact derivative, qualified singular continuation obstruction | Tests a local branch beyond the prior grading premise; does not establish persistent finite-parameter poles or a physical zero wall |
+| Request2 III | Actual real shape trace and physical two-phase necessity | Complete reflection algebra for any independent coefficient pair, excluding the specified outgoing quadrature | Fails a whole real-wall equation, not finite moments; additional outgoing corrections remain allowed |
+| Later author tests | Old actual shielding, exterior Dirichlet response and continuity | Curvature/log-cost audit; exact additional-response formula and remaining normal equation; four-common-ball actual seed identification | Scope/repair tests only, outside both fresh submissions; no additional accepted theorem count |
+
+No worldwide priority is asserted. Classical spectral IFT, phase rigidity, elliptic regularity, unique continuation, compactness and the old remote/weighted estimates are antecedents. A and C are construction tools, not the claimed terminal payoff. Request1's genuinely new physical content is B and D. Request2 tests a specific proposed coupling after B; it is not a proof that every local route fails.
+
+There is no new exact-M descent theorem in C070 and no obtained root. Prior complete-F/exact-M local descent is retained at its exact scope: it does not supply integrated cost, a uniform geometric class, or an endpoint. No J-small implication is added. J>0 is inferred only where the complete exact old matching equivalence and T!=0 apply. M lower and upper bounds in D are separately proved, and its phase-Gram margin is not substituted by mass.
+
+The changed original obstruction is therefore route-specific physical implementability: old parity can be removed while full continuation still excludes this branch; a nonperturbative localized shell loses the needed actual phase relation within controlled budgets; the specified Green repair fails its real whole trace. General nested ambiguity, transverse contact and arbitrary common geometries remain. No global comparison reduction is asserted.

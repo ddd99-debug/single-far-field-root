@@ -1,0 +1,9 @@
+# Scoped author acceptance of actual request1
+
+Actual native request1 returned correct, zero critical errors, zero gaps at 2026-09-21 05:55:17 UTC. Its entire exposed returned statement and verification_report were read. No private verifier transcript or additional internal deduction record is claimed visible. The exposed report is the complete report available to this lead.
+
+The author accepts EXACTLY A-D of SUBMITTED_STATEMENT_REQ1.md with the complete proof SUBMITTED_PROOF_REQ1.md. The submitted statement is10300 UTF8 bytes, SHA256 cca0a92f25dc0e758905c3d4cb4d575c47050240fb28448098869131fd21e4b3; proof143820 bytes, SHA256 6219798d834ba99e86ebed3b1db89bbe2d94e8b9ee39bf48e6860ed719541f42. The first prepared packet without the tensor norm clarification was not dispatched and remains unmodified. No mathematical rejection or proof repair followed this request.
+
+The scope audit retains: A's nonzero-t interval may depend on fixed epsilon; B requires the actual all-order angular degree bound and carries shape/template-dependent relocation thresholds; C has only a positive fixed-delta doublet/singlet gap, not a uniform one; D fixes support, separation, template and flow norm budgets and only obstructs the pinching limit. All E are complete, Q belongs to the actual geometry, all unit-plane interactions remain, and the room lower bound is for actual T, not arbitrary residuals. Positive bounded M is separate from the phase-Gram margin. A-D do not prove an original pair or original full-class uniqueness.
+
+GREEN_TANGENT_FOLLOWTHROUGH and the logarithmic shielding-cost computation in ATTACK were outside request1. They do not inherit this verdict. The new I-III candidate is separately prepared for fresh review, not appended to request1's accepted scope. Original UNRESOLVED; backend identity UNVERIFIED; formalization NOT_RUN.

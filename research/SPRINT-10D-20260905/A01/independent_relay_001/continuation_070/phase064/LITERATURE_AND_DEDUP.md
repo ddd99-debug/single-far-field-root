@@ -1,0 +1,16 @@
+# Targeted actual sources and antecedents
+
+The native memory initialization preserved the same original memory. The first broad search display was truncated; its useful nonaffine-control hit was followed to phase040/NONAFFINE and read completely. A targeted read of phase003/NONLINEAR Attempt2 and phase011/D Lemma1 confirms that finite Schur-complement spectral control is OLD. The current triple-to-double rescaled frame is an implementation tool, not a claimed first spectral IFT. The weighted-angular full continuation in phase011/D and exact-order grading in phase063/C3 are also antecedents. The new claim tests the actual physical support consequence after genuine parity breaking and a different required-T localization cost.
+
+Actual native search output is SEARCH1_RAW.json. It returned mainly off-target items and a Haddad--Montenegro eigenbranch theorem. Its title/numbering differs from the retrieved version, so no snippet was imported as a theorem.
+
+Primary arXiv1505.02453v1 was downloaded200 and extracted with the existing pdftotext. Exact receipt/hash in primary/FETCH.json. I read its domain/diffeomorphism definitions, Theorem1, Proposition1 and its proof, Theorem2 and its full proof (sections2/3). These concern branches under a SIMPLE first-variation pencil root, whereas the present goal retains a DOUBLE eigenvalue. It supplies contextual Hadamard/degenerate-IFT techniques only; the full correct compressed matrix argument is proved directly here. No claim about this paper's worldwide novelty or current title is made beyond the exact retrieved bytes.
+
+Primary Abatangelo--Felli--Terracini1307.7930v1: the direct Python PDF request actually failed HTTP406, retained in FETCH.json. The actual public web primary HTML/PDF succeeded; the introduction and model definitions were read. The context is weighted dumbbells with specified junction nondegeneracy and sharp rates. No rate, multiplicity or convergence theorem is imported. The new proof gives its own full min-max/zero-extension convergence for the explicit three-room shell. I do not claim a complete read of this paper's sharp-asymptotic proof.
+
+Public primary URLs: https://arxiv.org/pdf/1505.02453v1 ; https://arxiv.org/html/1307.7930v1 ; https://arxiv.org/pdf/1307.7930v1 . The source comparison is contextual; all carrying claims have complete proofs in the new core and exact supplied dependency.
+
+The root's additional coupled-block, room-Gram and spectral attack notes were read in full at the05:25 checkpoint. Their proposed Gram estimate is independently derived by the complete fixed-room reduced resolvent; the geometry/response compactness is supplied instead of presumed. Their status remains AUTHOR_RESEARCH input. The current correct/incorrect status will be determined only by actual fresh review of the complete new candidate, not these notes or old verdicts.
+
+
+Request2 targeted native search is SEARCH2_RAW.json. It returned four off-topic thermoelastic/Cauchy-regularization/graph/Maxwell records; none is a premise. The full new proof supplies the actual Green/reflection and spectral correction arguments with complete exact old dependencies. ROOT_FOLLOWTHROUGH_VERIFICATION and ROOT_FINAL_ROUTE_SCOPE were subsequently read in full; adopted scope identities were independently rederived. Their proposals are not verifier evidence.
