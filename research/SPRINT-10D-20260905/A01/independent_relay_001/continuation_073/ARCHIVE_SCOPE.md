@@ -1,0 +1,9 @@
+# Curated publication scope
+
+Only continuation_073 is added: this bounded phase067, its exact current author instructions, necessary complete mathematical dependencies, actual fresh return/input bindings, and truthful scope/recovery records. No unpublished C064, unrelated stage, private native transcript, raw memory/web/arXiv response, third-party full paper/rendering, account information or credential is published. SOURCE_FETCH.json is only the inspected small public-source fetch/extraction receipt.
+
+Accepted only the exact submitted A-D. Both old embedded dependencies are proofs, not verdict premises. Finite two-phase retraction and detached-common-wall applications remain AUTHOR_RESEARCH. Every pre-dispatch variant, actual response representation and preparation clarification is preserved separately. No mathematical rejection occurred in this phase; previous phases' rejected and accepted records remain unchanged.
+
+Publication uses the existing private Issue89/PR91/author-branch flow and alternate Git index, sole parentcac0308e84240a7ef08758ae6175f733f676dd71. Local C064-containing HEAD/index and intentional divergence remain unchanged. No force push, reset, merge or canonical edit. The PR body is near its limit, so only its final compact C072 pointer is replaced by C073; all substantive prior text and comments remain. The full current report is added to Issue89.
+
+The original Goal was actually observed paused and has no exposed resume method. Separately authorized bounded same-native research ended normally with no pending fresh request. Final authenticated remote byte readback, exact-commit CI and actual same-Goal pause confirmation occur after immutable archive construction and are reported in local closeout and final chat. No unseen control-plane transition or future action is claimed complete here. Original UNRESOLVED.

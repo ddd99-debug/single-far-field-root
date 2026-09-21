@@ -1,0 +1,13 @@
+# Reproducibility and proof boundary
+
+Run `python -B VERIFY_ARCHIVE.py` in this archive using the existing Python runtime. It is a read-only byte/hash/binding check, not another mathematical review. The script checks CHECKSUMS, exact submitted strings, complete embedded phase040/phase033 proof bytes, the actual exposed wrapper/text/structured return association, and the prepared-but-never-dispatched distinction. It does not contact a model.
+
+Mathematical reading order: submitted A-D; P_CORE sections1-4 for actual moving-boundary regularity and trace/current-Gram bound; section5 for full angular tunneling, both cutoff commutators and the true complement inverse; section6 for actual wall Taylor/cost; section7 for E-plus, its common collar, complete normal-trace injectivity and continuation only through fluid segments. Read the appended full dependencies where used. The union extension specifically uses exposed-component rigidity, not inaccessible-field equality.
+
+One native fresh req1 returned correct with no critical errors/gaps. The accepted statement is8,830 bytes, complete proof85,598 bytes. Root inputs were frozen before return. The return does not echo the proof, so association relies on immutable request bytes, actual native dispatch and exposed return. Root snapshots preserve the initial response text rendition with an added LF and the exact unchanged wrapper string separately; the native author also preserved both. This representation correction is not a new verdict or resubmission.
+
+Pre-dispatch S0/P_CORE0 and pre_dispatch_v1 are preserved as preparation history; they were never reviewed. Author follow-through, attacks and recommendations do not automatically inherit acceptance. Historical checksums are named SOURCE_CHECKSUMS; the root current CHECKSUMS covers the curated archive. Raw source retrieval and third-party papers are deliberately excluded and listed in SOURCE_MANIFEST.
+
+Rethlas local/upstream887cc46427636bbdd235160a112f9a30ae81d040,45 preexisting dirty entries preserved. Horizon local/upstreamc8885e05f1d0dff40f727ec45d5238b3c80b6336,clean at initial observation. Configured lead/helper and live verifier report gpt-6-astra/ultra; hidden backend UNVERIFIED. The existing fresh timeout3600 was unchanged. No new mathematical numerical campaign or certificate was executed by the author; old exact finite arithmetic is embedded and the verifier reports checking it.
+
+Native Horizon doctor failed under the unchanged Windows script execution policy; no override/install/upgrade occurred. Configured Lean4v4.34.0-rc2 and mathlib85e3a25e006c35636f0e53b0e9296caca2685bc0. Lean compilation NOT_RUN, original formalization NOT_COVERED. Publication and CI validate repository/archive policy, not original mathematics.
