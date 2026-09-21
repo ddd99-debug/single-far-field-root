@@ -1,0 +1,5 @@
+# Actual return-binding preparation error
+
+The first attempt to run the saved BIND_REQ2.js through `eval` in the existing Node tool returned `Code generation from strings disallowed for this context`. No setting, permission or service was changed. The binding program had not run and RETURN_BINDING_REQ2.json had not yet been produced by that attempt. The native verification itself had already completed correct0/0 and was unaffected; there was no mathematical rejection or resubmission.
+
+The same ordinary filesystem/hash operations are next issued directly as source through the tool's documented code argument, without eval, Function construction, configuration change or any outside-workspace access. This is the normal supported execution form, not a permissions bypass. The exact submitted inputs and actual returned wrapper remain unchanged. The preceding memory entry's binding path identified the intended binding artifact; successful creation is recorded separately after the direct execution.
