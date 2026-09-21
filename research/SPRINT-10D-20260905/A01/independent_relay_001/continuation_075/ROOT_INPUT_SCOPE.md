@@ -1,0 +1,11 @@
+# C075 input and continuity scope
+
+Current user instruction saved separately controls this finite stage. Same original task01a080e3-282a-72b1-9b37-66bc1ef76205, nativeUUID01a09429-b8f7-78d0-977a-047ebcf47f70. Actual get_goal returned paused with counters67679946tokens/297566seconds; no resume API is exposed and no status transition is invented. No same-UUID process was observed at initial inspection, previous execution ended0, and previous requests are2/2/0 with helpers0. Launch repeats the no-duplicate checks immediately before use.
+
+Root read the local rh-workflow skill, root and generation AGENTS, exact C074 final statement, the new P_CORE_REQ2 derivation, ATTACK, accepted return/bindings, RESUME and latest saved handoff/route review. Complete C033/F040 are reused at the exact already-read mathematical scope; final submitted proof carries them in full. No whole-history review or fresh-blind takeover is re-enacted. The orthogonal nozero theorem is not a verdict for zero twist or another angle, and the local helicoid countertest remains a countertest, not a physical obstacle pair.
+
+Read-only runtime inspection confirms lead/support configs and verifier health independently gpt-6-astra/ultra. Hidden backend identity UNVERIFIED. Rethlas local/upstream887cc46427636bbdd235160a112f9a30ae81d040 with45 preexisting dirty entries, Horizon local/upstreamc8885e05f1d0dff40f727ec45d5238b3c80b6336 clean. No settings/services/files were reset, upgraded or installed. Original native workspace remains unchanged except new stage inputs/results and append-only memory.
+
+Private remote author branch is exactly the requested6d6bfcee01b7d2e1500e624e3cca1682a6eb2777; localHEAD006686eddaa0575e1fe113c3b28612000d0020ee intentionally remains divergent with unpublishedC064. Same draftPR91 and Issue89 preserved. Root handles publication; native author may not operate GitHub, Goal, credentials or quotas. Current authorization overrides generic B-first routing and any stale unlimited continuation prose. B and Danus are not started.
+
+Window starts2026-09-21T17:05:02Z; no new model dispatch after2026-09-22T00:05:02Z and hard safe-save01:05:02Z. RH_MODE=RETHLAS_ONLY, HISTORY_AWARE. Goal remains originalUNRESOLVED; scoped acceptance, publication and process exit do not complete it.
