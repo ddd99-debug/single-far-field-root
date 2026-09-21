@@ -1,0 +1,13 @@
+# Executed follow-through decision — C071
+
+The integer interval certificate now closes the actual full-field nonzero-gradient test. It does not close a second wall. Root's five current attack notes were read in full on2026-09-21; they remain proposals. The half-turn attack is mathematically valid: the initially chosen descent and even correcting controls preserve the actual response's half-turn invariance, while the isolated xy doublet is anti-invariant.
+
+The new follow-through is stronger than adding a generic asymmetric target direction. Keep the ACTUAL inner-ball/four-common-ball response fixed. On every sufficiently small C-infinity deformation of the outer annulus, without ANY target symmetry or isospectral restriction, the full three-mode cluster has rank-two odd first inner-normal moments. A reduced full Dirichlet resolvent and inner boundary estimate imply
+
+    sigma_K(u) <= C ( ||u|B||_L2(B) + |ell_x(u)|+|ell_y(u)| ).
+
+Here K is a fixed fluid subregion and ell_i are the actual inner normal-trace integrals against n_i. For the original half-turn-invariant common geometry both moments vanish; the original unit-plane field has sigma_K(u)>0. Thus a positive actual T floor persists across ALL these target perturbations, even those breaking every target reflection. The proof must retain nonresonant members of the complete cluster and their boundary-forced coefficients; it cannot apply the resonant projection as though every cluster eigenvalue equalled k².
+
+This is the first decisive hostile test of target-only nonlinear continuation, not another symmetry label. The proposed repair is then actual C motion: choose four finite positive balls in two reflected x pairs at z=+/-R, with kR=pi/4+pi n and n sufficiently large. Two antisymmetric radius changes and two paired y translations should give a REAL rank-four map onto these two complex moments. The leading coefficients come from the FULL Dirichlet Green function of A, and the exact finite-ball layer inverse must justify its C1 remainder and positive-radius realization. This changes the test centers from the initially recorded fixed dimensionless points; the previous choice and certificate remain unchanged. The complete-gradient sign transfers to any such fixed centers for sufficiently small positive ball radius. No approximate point source is called the physical field.
+
+Required downstream check: compare the genuine local moment range with the finite amplitude demanded by the displayed T floor. A small-ball rank-four inverse alone must not become a whole-wall inverse, a near-root, or enough accumulated correction. Record the actual small-radius and center-displacement cost. Original UNRESOLVED; no fresh request yet.

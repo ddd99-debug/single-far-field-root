@@ -1,0 +1,23 @@
+# Carrying route attack: retained half-turn symmetry and a contraction-compatible escape
+
+NEW ROOT AUTHOR REASONING, NOT ACCEPTED. Please test this BEFORE treating a repeated q_odd path as physical progress toward a root. It is an optional falsifiable mathematical attack, not a demand to follow a preset route. Exact old finite-group/access results should be reused if this is already covered.
+
+Let R_pi=(x,y,z)->(-x,-y,z). At the saved C070 seed, A is a ball, the four equal common balls at (+/-3,0,+/-1) after scaling are R_pi invariant, and the incident plane exp(ikz) is invariant. Exterior uniqueness makes the ACTUAL u_(A union C) invariant. The original exact xy double eigenspace transforms as -I under R_pi. The Green-generated outer-wall velocity rho=-h_R/g_x is even in x and y separately (h_R and g_x both odd x; both even y), so its exact corrected branch should retain R_pi by equivariance/uniqueness of the correctors. Provided its COMPLETE eigenspace is still this isolated doublet, its character remains -I. Thus T=0 would force u in an anti-invariant eigenspace despite invariant u, hence u=0 on the shell, contradiction. This is an ALL-small-branch physical exclusion for the symmetric common geometry, not just the old s=0 continuity argument. Check every parity in the exact submitted proof, and deduplicate the old group theorem rather than counting it anew.
+
+The newly chosen q=Re(conj(T)(partial_nu u+H T/2)) is invariant under R_pi; its horizontal-odd component remains R_pi invariant because the reflections commute. A path built only from that seed and R_pi-even correcting controls therefore stays in this excluded symmetry class. Exact area does not repair this. This does not invalidate one-step contraction; it limits its endpoint.
+
+There is a potentially quantitative obstruction even on the DIRECT free-spectrum path near the old annulus. In the R_pi-even sector the original l=1 triplet contributes ONLY n_z; the xy doublet is odd. Every other EVEN-sector Dirichlet eigenvalue stays a fixed distance from k^2 in a sufficiently small actual shell neighborhood. Denote the single nearby even real eigenfunction by psi. For invariant physical u, let f=u-<u,psi>psi and solve the zero-boundary reduced Dirichlet equation Lw=f in the even sector with w perpendicular to psi. The COMPLETE remaining gap gives a uniform H2 bound and hence ||partial_nuB w||L2<=C||f||L2. Green's identity with Lu=0 and u|A=0 then gives ||f||L2<=C||T||L2. On a fixed fluid subregion K common to these shells,
+
+ sigma_K(u)=min_theta||Im(exp(-i theta)u)||L2(K)
+       <=dist(u,complex span(psi)) <=C||T||.
+
+For fixed actual A/C field sigma_K(u)>0 by original-plane unique continuation. Thus a positive T floor should persist through both exact-spectrum and variable-spectrum paths within this R_pi-symmetric geometric neighborhood, even if the even singlet crosses k^2. This uses a COMPLETE reduced sector resolvent, not the collapsing full xy/z gap. General noninvariant fields or geometries are not covered. If C changes while retaining symmetry/controlled compact response, the positive phase margin needs its actual proof, not an assumed bound.
+
+Possible repair that is worth ACTUALLY executing: add a real R_pi-ODD outer velocity r_break to the verified R_pi-even descent r_desc. All old Hadamard products g_i g_j and H are R_pi-even, so r_break is tangent to the full spectral and area constraints at the symmetric base. Since a,T and r_desc are even, a*r_break is odd. The whole L2 cross terms vanish exactly. If h_desc has a proved strict linear contraction, then
+
+ ||T+A(h_desc+delta r_break)||^2
+   =||T+A h_desc||^2+delta^2||a r_break||^2.
+
+An explicitly small NONZERO delta can therefore preserve a quantitative contraction while breaking the obstructing half-turn at FIRST shape order. Exact finite correcting controls have zero initial derivative for both directions. Their higher-order corrections, complete eigenspace, actual nonlinear remainder, gap/area and legal geometry still need full treatment. If the initial target is the nonsymmetric-in-z Green seed but remains R_pi invariant, the same half-turn decomposition may apply with the CURRENT basis/constraint matrix. No free complex control is introduced.
+
+This repair would be more meaningful than a pure q_odd contraction trapped in the retained physical sector. It still supplies neither a near-root nor enough accumulated cost control. A pure symmetry-breaking odd direction alone cannot linearly contract at the invariant base: its cross term with T is zero and it only adds a positive square. That first-order silence does not exclude nonlinear or combined corrections. Do not infer global uniqueness or that all endpoint paths preserve the symmetry.

@@ -1,0 +1,9 @@
+# Reproduction and evidence boundaries
+
+Read RESULT and each exact SUBMITTED_STATEMENT before using its SUBMITTED_PROOF. Both complete proofs include their full critical dependencies. The first includes pole_certificate_v2.py and its actual JSON output, with complete analytic all-mode tail bounds; the second derives the full differentiated three-sphere inverse and its real Hessian. A finite multipole fit is never the statement.
+
+The certificate uses only the existing Python standard library. Preserve the archived output: copy the script to a new directory before running, since it writes beside itself. Use the same existing permitted interpreter recorded in phase065/REPRO.md. Compare all fields except its actual timestamp. The native independent reports state that this reproduction was performed; no private verifier transcript or raw HTTP capture is claimed available.
+
+ROOT_ARCHIVE_BINDING and root_checks bind actual request strings, exact submitted UTF8 files, returned statements, exposed JSON objects and wrapper text blocks. The service echoes the statement but not the proof: the complete proof is bound by its actual prepared/dispatched request, unchanged file bytes and caller-side records, not a fabricated returned proof echo. Raw retrieval bodies/private logs are excluded; their hashes and exclusion reasons remain in SOURCE_MANIFEST. SOURCE_CHECKSUMS are historical source inventories; CHECKSUMS covers this exact curated archive.
+
+The exact small-ball physical fields are analytically defined by the complete boundary inverse. No specific numerical e,b threshold, eta, actual near-root or repeated-step optimizer was certified. No new numerical campaign, dependency installation, model fallback, permission/account/service change or formalization occurred. The private publication policy/commit/tree guard and remote byte readback are administrative validation, not mathematical acceptance.
