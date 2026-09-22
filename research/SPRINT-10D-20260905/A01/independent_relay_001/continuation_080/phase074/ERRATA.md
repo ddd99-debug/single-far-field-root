@@ -1,0 +1,14 @@
+# Actual failures and repairs
+
+1. Initial diagnostic NumPy import failed in the permitted installed interpreter. Failed source and TOOL_FAILURE_NUMPY.json preserved; a separate standard-library source ran. No installation or runtime switch.
+2. The first refined Bernstein response source recomputed its control vector while intended as a same-geometry refit. Original source/output preserved. REFINEMENT_GEOMETRY_ERRATUM documents the separate fixed-geometry repair; only the latter's exact data carry A-D.
+3. Recovery read attempted fs74.readdirSync on fs/promises and failed. Repaired with promises methods; TOOL_READ_METHOD_ERROR preserved. No mathematics affected.
+4. Initial proof assembly found a common-prefix final-blank-line mismatch before any request. PROOF_ASSEMBLY_PREFIX_ERROR preserved. The reconstructed common prefix/body split was repaired exactly before req1.
+5. Actual req1 returned wrong0critical1gap: an extraneous sphere-subfamily uniqueness sentence lacked supplied support. Complete req1 rejected. Req2 removed that noncarrying sentence and narrowed the corresponding scope paragraph; A-D and all code/data unchanged. Actual req2 correct0/0 accepted ONLY A-D. The removed assertion was not proved false or added to the accepted result.
+6. The first nonrigid finite trial run stopped at negative sqrt; increasing only interval precision in v2 did not repair fixed transcendental-tail amplification. Both source/error records and v2 pre-sqrt values preserved. V3 increased interval precision and the explicit exponential/Bessel truncation orders together; it completed. Geometry, correction order6 and t=.1 stayed unchanged.
+7. V3's broad shape-disk error majorant was about207.765, so it certified no physical decrease. V4 evaluated the SAME finite trial's complete residual coefficients7-18 and whole angular Laurent bounds, leaving19+ to Cauchy. No new correction modes or free coefficients were introduced.
+8. Req3 prepared-v0 had an extra formatting LF in each of five embedded code blocks. Prepared statement/proof/request binding preserved. Five separating LFs were removed before dispatch so embedded sources match raw bytes exactly. This is preparation provenance, not a mathematical rejection.
+
+Later requests and their actual verdicts must be read in REQUEST_STATUS and the corresponding complete returns. No source/output status is retroactively rewritten; author-only follow-through has no inherited acceptance.
+
+9. Actual req3 returned wrong0critical1gap: its full fixed-domain frequency argument did not establish moving-boundary differentiability, and a fixed regular-plane tail cannot be used as o(t). Rejected statement/proof/request/complete return preserved. Req4 adds the complete actual shape repair and new uniform F, with unchanged E coefficients/code/output. This is a substantive dependency repair, separate from every preparation/runtime error.

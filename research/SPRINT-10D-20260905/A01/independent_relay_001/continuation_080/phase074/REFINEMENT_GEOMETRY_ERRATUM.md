@@ -1,0 +1,2 @@
+# Actual refinement geometry correction
+The first refinement source recomputed the projected-gradient coefficients at a changed quadrature before fitting. Its geometry is not asserted byte-identical to the first run, despite the preparatory tool title saying same endpoint. The source/output remain. A separate fixed-geometry repair explicitly loads the exact stored original beta decimal values before all new responses. No mathematical service rejection occurred. The fixed-geometry result is the carrying trial if later certified.

@@ -1,0 +1,15 @@
+# Root final mathematical scope assessment
+
+Original full-class single-far-field problem UNRESOLVED. The stage supplies finite-wavelength actual complete-response correction and a path-specific nonattainment bound, not a controlled non-diagonal near-root.
+
+Req2 A-D is correct with zero critical errors/gaps: actual base residual, all-real-direction bounded-control obstruction, two rational Bernstein nonlinear steps with complete tail/error and protected geometry, and the full nonrigid second-variation countertest. Req4 E-F is separately correct with zero critical errors/gaps: actual nonrigid finite contractions despite adverse initial linearized norm; complete endpoint error and geometry estimates; the actual norm>14/k on the entire specified |t|<=.2 line.
+
+The root read the full new proof cores, exact carrying excerpts, all new certificate sources, both rejected returns, exact repairs and final exposed reports. Requests were frozen and dispatch observed; returned statements and unchanged full proof hashes are bound. The service exposes no proof echo or private verifier transcript. All changed certificate programs were independently replayed and exact output objects matched; integrity checks are not additional theorem verdicts.
+
+Req1 wrong/0 critical/1 gap concerned an unsupported additional sphere-subfamily endpoint assertion, removed in req2. Req3 wrong/0 critical/1 gap concerned actual moving-obstacle differentiability, not the finite endpoint numerical inequalities. Req4 includes the missing complete proof with the original full outgoing boundary condition, moving-domain inverse, full infinite series and O(t^3) residual. Neither rejection is erased or retroactively accepted. Prepared req3-v0 is never counted as a dispatch; five final LFs were removed before actual dispatch, with both byte versions preserved.
+
+The following distinctions control interpretation: (i) failure of checked sufficient uniqueness hypotheses is not matching evidence; (ii) the two correction paths are separate branches from the base, not one combined iteration; (iii) bounded first-order obstruction is not nonlinear impossibility; (iv) nonrigid finite descent is not cumulative root reachability; (v) uniform path norm>14/k excludes that bounded path only; (vi) t=.2 majorant .7.. .701 is not an actual error lower bound; (vii) no general competing-pair path reduction is assumed.
+
+Previously proved foundations are reproduced with exact scope, including full outgoing estimates and fixed-domain solvability. Phase058 is method provenance for real two-response control and non-diagonal cautions; phase073 is retained calibration. No C079 re-verification, no automatic F040 dependency, no phase059/060 rerun. The present finite response proof does not reuse invalid small-scale capacity/Neumann estimates.
+
+One recommended next decision is a new nonrigid actual direction at the second Bernstein endpoint, with an updated complete response and controlled remainder/cost. No authority to automatically dispatch a subsequent stage is inferred. Models configured Astra/ultra; hidden backend UNVERIFIED. Lean NOT_RUN/NOT_COVERED, canonical unchanged.
