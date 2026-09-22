@@ -1,0 +1,13 @@
+# C079 actual input and execution boundary
+
+Same original task and same native UUID, HISTORY_AWARE. The current user instruction and eight-hour boundary are saved. Actual Goal API returned paused with no exposed resume; this separately authorized finite native stage does not simulate an active Goal state. Historical counters remain 67679946 tokens and 297566 seconds as actually exposed by the Goal interface, without interpreting them as fresh billing.
+
+Current local rh-workflow and repository/native AGENTS contracts were read. Current Issue89 body was read; all45 comments and current PR payload match the previous completed publication, with no added, changed or removed supplement. Latest remote is the requested13b66fa853c6bd7013ac2dd7257d3bf4fd55fcb6; original local unpublished C064 HEAD006686eddaa0575e1fe113c3b28612000d0020ee/index/divergence remain.
+
+Read C078 RESULT, exact A-D and E, both actual fresh report scopes, REAL_CONTROL_RETURN_TEST, RESUME and final pause/route review. The full C078 proofs were already read in this SAME task's immediately preceding stage; their exact native/published/fixed-commit bytes are bound without repeating their mathematics. Author-only real control has no inherited verdict and no opposite-wall trace in overlapping solid regions. Exact unit-plane input remains unchanged.
+
+Directed phase058 reading: RESULT, exact submitted A-C, FULL_EQUATION and DUAL_DECISION. The accepted full-real-space bound belongs to the physical balls1/k,2/k and only bounded exact linear cancellation; its downstream coalescence path is author-only and is not a non-diagonal endpoint. The native lead may read the full exact proof/certificate and ATTACK only as needed; no instruction to rerun it or promote it to the inversion seed.
+
+Observed no same-UUID native process and the previous exit0 with request2/2/0 and no new support. Author and existing support independently configure Astra/ultra; verifier health also reports gpt-6-astra/ultra. Effective backend UNVERIFIED. Both official runtime heads match read-only upstream: Rethlas887cc46427636bbdd235160a112f9a30ae81d040, Horizon c8885e05f1d0dff40f727ec45d5238b3c80b6336. All45 preexisting Rethlas changes are preserved. Fresh native Horizon doctor is still blocked by Windows script execution policy; no bypass, restart, installation or environment change. Lean not run.
+
+Stage07:17:02Z; no new model calls after14:17:02Z; safe-save15:17:02Z. The research must connect ACTUAL Delta evidence, its real-direction correction and nonlinear cost to explicit non-diagonal geometry margins. No mathematical success or near-root is asserted by this entry check. Original UNRESOLVED; no automatic next stage.

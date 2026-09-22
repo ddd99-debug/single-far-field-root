@@ -1,0 +1,11 @@
+# C079 saved recovery point
+
+Recorded 2026-09-22T09:03:24.817295+00:00. Same original Goal/task 01a080e3-282a-72b1-9b37-66bc1ef76205; native session 01a09429-b8f7-78d0-977a-047ebcf47f70; original problem c018_original/C018_NATIVE_LEAD_001. Baseline13b66fa853c6bd7013ac2dd7257d3bf4fd55fcb6. Original UNRESOLVED. No next phase or unbounded dispatcher.
+
+Both same-stage native executions actually exited0. Execution002 only reconciled the next decision with the known small-support exclusion; it did not modify any submitted proof or request. Fresh3/3/0: req1 and req2 rejected, req3 exact A-E accepted. Support0. Mathematical-role configurations Astra/ultra, hidden backend UNVERIFIED. The Goal control plane was observed paused and exposes no resume operation; the separate native work was explicitly authorized. The final actual Goal-pause/publication receipt will be appended locally after remote readback, without rewriting this immutable archive.
+
+Read RESULT.md, ROOT_SCOPE_ASSESSMENT.md, phase073/SUBMITTED_STATEMENT_REQ3.md, phase073/SUBMITTED_PROOF_REQ3.md, phase073/ACCEPT.md and the actual returns/bindings. Preserve rejected first/second submissions. Then read phase073/route_closeout_002/ROUTE_ASSESSMENT.md: it supersedes the preserved recommendation to keep chasing the micro-scale seed. Old pre_closeout records remain historical. The current recommendation is one finite-wavelength asymmetric intersecting real-control test outside applicable known uniqueness envelopes, with new actual responses and full error/cost evidence; there is no certified such near-root yet.
+
+Keep source author-only follow-through separate from exact A-E acceptance. The current C2alpha graph-cost floor is not a C0/Hausdorff bound and does not exclude larger motions. No continuation is authorized by this file itself; follow the user's next controlling request.
+
+Publication is solely continuation_079 on the existing private author/PR91/Issue89 path. Local unpublished C064 HEAD/index/divergence remain; canonical unchanged, no merge. No environment/model/account/permission change occurred. Native source inventories are historical; use this archive's root CHECKSUMS and VERIFY_ARCHIVE.py for the curated bytes.
