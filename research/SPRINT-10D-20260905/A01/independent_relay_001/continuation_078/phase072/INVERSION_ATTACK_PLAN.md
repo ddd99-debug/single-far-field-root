@@ -1,0 +1,9 @@
+# Complete non-C3 transfer test — AUTHOR_RESEARCH
+
+Choose two finite solid tori with meridian disks (rho-R)^2+(z±h)^2<a^2, R>3a, h=a/2. Their full two contact circles have constant rational angle pi/3. Invert about the off-axis fluid point c=(b,0,0), b>R+2a, with radius L>0. This specifies entire smooth non-C3 obstacles, not merely contact jets. Both actual original-unit-plane scattering problems on their images are retained. No same-data base or physical second wall is assumed.
+
+Proposed transfer mechanism to test: Kelvin transport might carry complete common germs/global Cauchy matching from the symmetric walls to these asymmetric walls. Hostile calculation: in three dimensions the Kelvin weight L/|x-c| changes constant k^2 to k^2 L^4/|x-c|^4. In cylindrical coordinates about the old axis this is an infinite angular convolution, and the original unit incoming plane becomes a fixed singular oscillatory datum at the inversion point. The entire transformed boundary system and both actual responses must be used.
+
+Decisive steps: (i) prove all geometry/topology and loss of C3; (ii) derive exact full transformed PDE and incidence, with no truncated modes; (iii) test whole-character and finite angular closure, including a quantitative actual incoming angular-tail constraint; (iv) derive the real full-field correction equation and a nonzero interior correction lower bound. If transport fails, test whether allowing the complete volume correction leaves an executable two-wall equality, rather than claiming all correction impossible.
+
+Physical payoff if successful: either a legitimate global transfer of a complete zero-wall mechanism, or an exact full-geometry/global countertest showing precisely why that mechanism cannot preserve the original physical input. No inversion image is called a near-root, and a failure is not general uniqueness.
