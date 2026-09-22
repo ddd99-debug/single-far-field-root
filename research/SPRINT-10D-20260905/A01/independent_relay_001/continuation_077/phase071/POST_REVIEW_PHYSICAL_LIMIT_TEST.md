@@ -1,0 +1,11 @@
+# Post-return physical limit check — AUTHOR_RESEARCH
+
+Executed after the actual correct A-D return. This is a scope check using the actual direct problem, not a new theorem request or a second physical wall.
+
+Take ANY admissible finite C3-invariant obstacle K, including the genuinely nonrotational displaced torus of the submitted geometric construction. Align its axis with the original fixed d, without changing k,d or unit amplitude. The actual solution U_K=p+s satisfies U_K(Qx)=U_K(x) throughout G_K. Indeed the rotated field is defined on exactly the same exterior, has exactly the same incident plane because Q fixes d, has zero trace on EVERY wall, and its scattered part remains outgoing. Their difference is outgoing with homogeneous Dirichlet trace. Green's identity on the exterior truncated by a sphere gives zero imaginary far-field flux, hence zero far field; the full outgoing expansion and connected-exterior unique continuation give zero difference. No extra incident datum or freely prescribed load is used.
+
+Accordingly the C3 identity by itself is NOT globally impossible for an actual prescribed-plane field. On the surrounding sphere the right side of the exact outgoing Cauchy equation is C3-invariant in this axial case: all its nontrivial character coefficients are zero while the degree0 coefficient remains nonzero and is permitted by A. This confirms why B genuinely requires nonaxial d. The physical solution on one obstacle does not supply its required finite contact vanishing order or a second whole zero boundary.
+
+The specified finite C0 barrier is separately excluded for axial d by C's tied-face argument; this does not extend the axial Cauchy contradiction to arbitrary common shapes. Neither a nonzero mean nor C3 symmetry is a physical root test.
+
+Final decision: the new theorem changes complete coupled global compatibility in its exact finite-symmetry/access and specified finite-barrier scopes. Full-period angular profiles require a different inhomogeneous boundary system; the executed finite forced-resonance test gives no contradiction or controlled exact correction. No currently demonstrated physical base supports iterating those local coefficients to the original datum. This is the researched stopping boundary, not a service/resource blockage or all-route exhaustion.

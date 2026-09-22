@@ -1,0 +1,11 @@
+# Working global mechanism — AUTHOR_RESEARCH
+
+Choose alpha=pi/3 (or2pi/3), constant D4=-7 kappa^3 sin(alpha)/128. Both full local wall graphs and sides are 2pi/3-periodic in theta, but at least one genuinely varies; coefficients2,3 vanish. Higher coefficients are unrestricted within that exact finite symmetry, e.g. an epsilon cos(3theta)t^5 term. This is not continuous rotation.
+
+For any actual same-data pair, apply the three exact rotation-character projectors locally on each true exterior. Each projected field solves Helmholtz, vanishes on its own whole local wall, and agrees with its mate on the exposed common sector. If nonzero, C033 gives finite transverse order n. The exact circular first resonance gives n divisible3 and A_theta theta+[1/4+(7/16)(n+1)(n+2)]A=0. Periodicity requires an integer m and 16m^2=7n^2+21n+18. Modulo3 forces m divisible3. Therefore both nontrivial character fields vanish in the entire local actual collar, not merely in finite jets. Every later resonance is contained in the remaining invariant block; none can create a forbidden character because the exact wall/PDE operator commutes with the finite group.
+
+This permits m0: a leading e^(3i theta)H3 field under a real cos(3theta)t^5 wall variation forces degree7 boundary coefficient (3epsilon/2)(1+e^(6i theta)). No fixed sparse Fourier support is claimed. This is a necessary first variation only, not a physical base or full correction.
+
+Global domain K is the actual intersection of G1 with its two rotated copies. If the local common fluid collar meets K's unbounded component, analytic continuation of the finite sums gives U1(Rx)=U1(x) near infinity. The exact all-mode outgoing sphere equation then requires the incident plane's C3 nontrivial character datum to vanish. For d not parallel to the axis, its l1,m=+/-1 coefficient is nonzero. Thus global completion is impossible under this exact access condition. Access is not inferred from connected G1. A globally C3 obstacle is one sufficient case; arbitrary geometry elsewhere is allowed if access is independently checked.
+
+Next hostile test: specify finite C-infinity nonrotational toroidal geometries with an actual group-safe radial corridor, then test the finite aperture barrier when corridor is removed. Do not call missing access a physical realization.
