@@ -1,0 +1,7 @@
+# Exact correction to the rough-trace countertest wording
+
+The memory record at 2026-09-26T04:50:36 used the overly broad target phrase "the ambient distribution determines the full conormal functional." Taken as information-theoretic determination with the domain and PDE known, this is not refuted. Indeed the compact Helmholtz source determines its compactly supported zero-extension solution by uniqueness, and that solution then determines every conormal pairing.
+
+The precise false shortcut tested by the half-slit cube is different: arbitrary H1(Omega)/H01(Omega) traces cannot automatically be represented by ambient smooth restrictions, and their conormal pairings cannot be identified directly with pairing the compact source against an arbitrary ambient extension without an extension/density theorem. The one-sided test has different traces on the two sheet sides, whereas every ambient continuous function has the same trace on both sides. The sheet terms cancel for ambient test functions but give 2pi/3 for the displayed one-sided quotient trace.
+
+The explicit function, domain, eigenvalue and integral in EXACT_HOSTILE_TESTS.md remain correct. No claim of noninjectivity of the map from Dirichlet eigenfunctions to their complete compact sources is made. This distinction must accompany any downstream use of the countertest. The earlier overly broad memory record is preserved, not silently deleted.
