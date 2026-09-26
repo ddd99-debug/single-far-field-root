@@ -1,0 +1,4 @@
+# Supporting B3 scope correction — additive, outside req1
+The independent physics reviewer identified a missing hypothesis in B3 PROOF Lemma4: its proof of diagonal background-Green equality requires the source center z to lie in E, the UNBOUNDED component of the common exterior. Replace only that lemma's phrase 'true common-fluid center' by 'center z in E'. The proof then approaches z through E, where the Rellich equality is actually known. A bounded hidden common-fluid pocket is not available for that limit.
+
+The B3 main common-ball splitting statement already quantifies z in E. Its main stated scope is unchanged. The broader lemma without the hypothesis is unproved, not shown false here. Original B3 bytes are preserved; this addendum is a review repair, not a native service acceptance. B3 is not included in req1 A-C.

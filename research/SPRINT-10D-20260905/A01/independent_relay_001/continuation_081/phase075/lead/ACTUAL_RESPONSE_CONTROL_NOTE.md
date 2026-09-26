@@ -1,0 +1,7 @@
+# Lead current-response bridge — author research, no fresh verdict
+
+At a current strictly star-shaped body, let U be actual unit-plane total field and V its complete outgoing trial with trace b=V|Gamma. The error e=U-V is outgoing with trace-b. Its normal derivative has the full Rellich estimate in C080; both signed layers remain. For radial control rho omega, the true boundary derivative is-rho partial_r U, not-rho partial_nu U. A candidate derivative W has discrepancy R=W+rho partial_r V; the actual derivative correction trace is-R-rho partial_r e. Radial decomposition gives partial_r e=(omega dot nu)partial_nu e+omega_t dot grad_Gamma(-b), so only the whole first-derivative residual is needed in L2.
+
+A direct L2 boundary-to-farfield estimate is available from bilinear reciprocity with the ACTUAL opposite plane response at every observation direction. The sign and norm must be derived with solid-outward normals, and the plane response is bounded by applying the same star-shaped estimate to its scattered part. This avoids needing an unproved H2 residual upgrade merely to certify a farfield derivative. Constants can be conservative; the current field and all walls cannot be frozen at the radius6 base.
+
+This is an independently derived entry point, not a new terminal claim or an accepted result. A3 independently reports the same usable route; authors have not read each other's drafts. Main remaining need is actual nonlinear endpoint/cumulative geometry, not this identity alone.

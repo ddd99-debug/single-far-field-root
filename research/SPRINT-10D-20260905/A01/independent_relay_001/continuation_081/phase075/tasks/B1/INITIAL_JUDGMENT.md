@@ -1,0 +1,7 @@
+# C081 B1 initial judgment
+
+2026-09-26. RH_MODE=RETHLAS_ONLY; history-aware bounded support author, gpt-6-astra/ultra requested, backend unverified. Initial exposure: exact original input and COMMON_INPUT only, plus the local methodological skills. No current sibling drafts read.
+
+Let G0 be the unbounded component of G1 intersect G2. Equality of the physical far fields gives U1=U2 only on G0. A global reduction must retain bounded common-fluid components H and the overlap core closure(D1) intersect closure(D2). The promising direct test is a distributional gluing/Cauchy compatibility identity for the zero extensions of the ACTUAL total fields. It can retain all components and all sources without assuming globally equal analytic branches. I will test whether its imaginary boundary pairing forces hidden-branch equality or a useful restriction on the overlap core. An exact local branch/trace model is needed to challenge any positivity claim. No source term may be discarded on a common wall merely because both Dirichlet traces vanish.
+
+Initial hypothesis: compactness of the difference alone is unlikely to impose positive energy at a real frequency; a new restriction must retain the phase information in the two physical Cauchy traces. First candidate open arrow: the signed compact-source identity plus actual one-plane-wave normalization implies either hidden-branch equality or rigidity of at least one discrepant chamber.
