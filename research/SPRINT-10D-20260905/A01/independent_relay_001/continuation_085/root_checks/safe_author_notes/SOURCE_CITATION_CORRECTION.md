@@ -1,0 +1,3 @@
+# Additive source correction
+
+2026-09-26: the contextual Part II topological-sensitivity article is by Frédérique Le Louër and María-Luisa Rapún, Engineering Computations 39(1), 272–312 (2022), DOI10.1108/EC-06-2021-0341; the earlier SEARCH_SCOPE attribution to Costabel/Le Louër was mistaken. Primary author listing https://www.utc.fr/~flelouer/recherche.html and repository https://oa.upm.es/92644/ were exposed. The repository fulltext was restricted; no complete proof was read or imported from this article. Martin DOI10.1121/10.0014346 was downloaded and fully read independently in R2/R3, and constants are derived directly. This correction changes no mathematical premise.

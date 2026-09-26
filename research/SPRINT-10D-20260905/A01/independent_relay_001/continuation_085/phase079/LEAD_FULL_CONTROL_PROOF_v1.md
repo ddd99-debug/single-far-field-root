@@ -1,0 +1,37 @@
+# Full common-wall control obstruction — complete new argument
+Status AUTHOR CANDIDATE. Necessary fixed-domain PDE, roughrestriction and finiteparameter differentiation foundations are supplied in R1's complete proof and C084's full fixed inverse; this proof restates the carrying assertions with their precise use. No verdict is premise.
+
+## 1. Physical comparison and rough eigenspace
+The original pair is in the one-active form of exactC084II. E is common unboundedfluid, K*compact connected filledcomponent separatedfromC, Ω=intK*∩Gj nonempty for at leastonej. For anypair of outgoingfields Vj with identical sourcepoles inE, zero trace on allAj, and same whole farfield, their difference has removable poles and iszeroonE byRellich andcontinuation. Their restrictions toΩ havezero wholeboundary: at ownAjwall byDirichlet; at a boundarypointΩ inGj it is a foreignAjwall on∂E, andVj agreesfromE withtheforeign zero-wallfield. C isseparatedandnosourcepoleliesΩ.
+EachVj is smoothup to ownphysicalwall and locallyLipschitz there withzerotrace, extendedzeroacrossownAj only in aneighborhoodofK*. ItsrestrictiontoΩ extendedzerooutsideΩ isLipschitzandcompact. Boundaryvalueszeroensure |v(x)|≤L dist(x,∂Ω); or truncations ofrealandimagparts atvalueε giveH1convergence bydominatedconvergenceand supportscompactlyinΩ. Hencev∈H01(Ω) regardless infinitelymanycomponents/crossings orroughboundary. It satisfieshomogeneousHelmholtzinsideΩ. The same applies originalUj becauseoriginalsagreeE. H01(Ω) compactlyembedsL2(Ω) viazeroextensiontoafixedballandRellichcompactness, so thecomplete eigenspace has finitecomplexdimensionm and iscomplexificationofitsrealpart. These areoldroughcomparisonfoundations; fullproofiscarriedinR1.
+
+## 2. Finitely many centers can lie in the entire real control range
+Suppose z1,...,zN are distinctexceptionalcenters, eachU(z_l)≠0. Choose realh_l∈X with A h_l=b(z_l). Define onthetruepuncturedGj
+V_j,l=w_j[h_l]+4π U(z_l)G_j(·,z_l).
+Signs: Δfar(V_l)=A h_l+4πU(z_l)(G2∞−G1∞)=b−b=0. BothVfields haveidenticalnormalizedsourcecoefficient−4πU(z_l)δ_zl. Theiractualdifferenceisanalyticthroughz_l, outgoingandzeroonE. They havezeroAjtrace. Thusv_l=V_j,l|Ω liesincompleteE_k(Ω).
+TheNrestrictionsarecomplexlinearlyindependent: a vanishingcombinationinΩ continuesinconnectedGj minusfinitelymanyz_l. Removingfinitelymanypoints preservespathconnectedness inR3 byfinitesphericaldetours. Nearz_l theunique coefficient of1/|x−z_l| is c_l U(z_l); theboundary-driven w_j are regularthere andotherGreenpoles areelsewhere. Thusc_l=0foralll. Thisalgebrausescomplexlinearcombinations only fortheproof; every h_l wasrealphysicalderivative.
+Morestrongly the2N+2functions
+{v_l}_{l=1}^N,{conj(v_l)}_{l=1}^N,U_j|Ω,conj(U_j)|Ω
+arecomplexlinearlyindependent. Suppose a relation. ContinueitonconnectedpuncturedGj. Atinfinity, V_j,l isoutgoingO(1/r), itsconjugateincomingO(1/r), while U_j=p+O(1/r), conjU_j=barp+O(1/r). Evaluatingx=t d+R e withunit e⊥d, fixedarbitraryt andR→infinitygives αe^{ikt}+βe^{-ikt}=0forallt; α=β=0. The remainingoutgoingcombinationequalsan incomingcombination. Anyfieldbothoutgoingandincominghaszero exterioramplitude: writingatx=rθ, e^{ikr}F(θ)=e^{-ikr}H(θ)+O(1/r), taketwo radialsubsequencese^{2ikr}=1and−1toforceF=H=0, thenRellichandcontinuationgivezerobothfields. Separatepointpoles thenforceall remainingcoefficientszero.
+Therefore2N+2≤m. IfZ_Xhadmorethan floor((m−2)/2)points, selectingthatmanydistinctpointsviolatesinequality. This provesA. NoclaimaboutU=0centersismade.
+
+## 3. Actual local shape and ball response, complete norms
+Let normalgraphvelocityextensionTh=Id+Vh be supportedinafixedcompactcollar ofK_P, disjointK*, z andoutersphereΣ. A boundedlinear extension X→C^{2,α}_c exists bysmoothcollarcoordinatesandH5surfaceembedding; chooseα∈(0,1). For||h||_X small, ||DVh||∞<1/2, givingaglobaldiffeomorphism bycontractioninverse. BothcompleteobstaclesaretransformedbySAMETh, whichisidentitynearK*andz. Thus individualexteriorconnectivity/smoothness(forhC∞), allcomponentsandpositiveclearancesarepreserved. Original differenceinsideK*isunchanged; anoriginalstrictdifferenceball remainsa differencewitness.
+OnΣfixed, pullbacktotalfields tofixedtruncatedexteriors. Thefullformsare
+B_j(h)(v,φ)=∫[detDTh DTh^-1 DTh^-T ∇v·∇barφ−k² detDTh vbarφ]−⟨Λ_outγv,γφ⟩.
+WholeinnerDirichlettracezero. RHS⟨(∂r−Λ_out)p,γφ⟩ isunchangedbecauseTh=IdnearΣ. Thefixed B_j(0) isinvertiblebythefulloutgoingDtN/RellichFredholmproof. CoefficientsareC²asboundedoperatorsofh∈X, and smallnormNeumanninversion aroundB_j(0) suppliesuniformC²solutionmaps. FullfarfieldmapfromΣtraceisboundedlinear, retainingallangularmodes. HenceF(h,0)=Ah+R(h), ||R(h)||≤K0||h||². DifferentiatingthepullbackandwholezeroDirichlettracegivesactualEulerianwj[h], outgoing, boundary−h q onC andzeroAj. No virtualtargetwallisintroduced.
+Atfixedsource/observationcompactnearz, interiorellipticestimatesonfixedunchangedballs giveC²shape dependence ofU_j,h andregularGreenH_j,h, withuniformfixedsource spatialderivatives. Thisfollowsby applyingthesamevariationalinverse tofullDirichletGreencorrection, then interior estimates awaywalls/pole. ThefarfieldofGreenhasthesamedependence.
+Foraddedball, exactscaledoperator onS2 isV0+a(ik/(4π)+H_j,h(z,z))P+O(a²): R2 givesfull L2→H1 estimatesandV0inverse (eigenvalues1/(2l+1)). Constantsuniformover||h||≤δ byprecedingbounds. The exact wholewallsolve gives
+f_j(h,a)=f_j(h,0)−4πa U_j,h(z)G_j,h∞(·,z)+O_Y(a²),
+uniformin h. Nofiniteprojectionorfree-spacebackgroundreplacement. ShapeLipschitzdependence givesb_h(z)=b(z)+O_Y(||h||). CombiningprovesB'sremainder.
+Thecommonballliesintruefluid withcollarpositiveclearance. Removingitpreservesconnectedexteriors bydetouringapathbetweenitsfirstandlasthits on a slightlylargersphere containedinthefluid. OldCresponsesretainedbyfullGreen. ThenewphysicalsolutionsidentifiedbyfullDirichletandoutgoinguniqueness.
+
+## 4. Compactness and actual cost lower bound
+A:X→Yisboundedandcompact. Indeed boundarydata−hq mappedbyfixedexteriorDirichletsolutiontoanyfarfieldsobolevH^s(S2); bounddependsfixedobstacle/geometry ands, no uniforminverseforshapeasserted. Boundedness X→H^{1/2}(∂D) andsmoothseparatedΣkernelgivea boundedmapX→H1(S2), hencecompactintoL2. EquivalentlyusecompactH5→C²andtheboundedshape-derivativemapC²→Y.
+TheclosedballBM⊂X isweaklycompact(reflexiveHilbert). A iscompactlinear, soA(BM) isstronglycompactandclosed: everysequencehasweaklyconvergentsubsequenceh_n⇀h∈BM andAh_n→Ah. Since−bnotinran_R A (rangeisarealsubspace), it isnotinA(BM); henceδM=dist(−b,A(BM))>0.
+Foractualsmoothh with||h||≤Ma, putg=h/a∈BM. ThefullestimateB gives
+||F(h,a)||≥a||b+Ag||−K a²(M²+M+1)≥aδM−K a²(M²+M+1).
+Thedisplayedpositivea thresholdprovesC, togetherwiththeexplicitlocalgeometryradiusandMa≤δ. If a_n↓0,h_n→0 andF(h_n,a_n)=0 but||h_n||/a_n failedtotend∞, a subsequencewouldhavefiniteboundM, contradictingthisinequality. No existenceofsuchrepairsorlowerpowerlaw beyondthiscostdivergenceisasserted.
+
+## 5. Hostile physical limit and first remaining arrow
+This is anactualdata-specific obstruction evenallowingALL realcommonwallvelocities inX. It doesNOT ruleoutcontrolcostsqrt(a), roughercontrolnorms, activematerialchanges orisolatedexactpairs. Acompactderivativeisneverinverted. Thebasepairishypothetical; addingaballBREAKSequality, ratherthanconstructingacounterpair. Originalhypothesisdoesnotassertstabilityundercommonbackgroundchanges, so nooriginaluniquenessfollows. Fulloriginalgapremainsstaticself-consistencyatfixedbackground.
