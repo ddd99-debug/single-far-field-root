@@ -1,0 +1,10 @@
+# Reproduce C086 evidence
+
+1. Read the current USER_ATTACHMENT and original input; preserve original fixed k,d/unit amplitude and all components.
+2. Check INPUT_BINDING_REQ1.json against the exact frozen UTF8 statement/proof and req1.json parsed values. The JSON file hash includes its saved formatting/newline; statement/proof value hashes do not refer to JSON escapes.
+3. The complete new proof is P_CORE.md; P.md carries all exact old topology/physical/rough-defect dependencies and the exact rational code/output. dependencies/EXTRACTION_BINDING.json records exact source substrings and hashes. No prior verdict is a premise.
+4. Inspect both independent review folders. R4 v1 scope was already-one-active; V2 works directly on ORIGINAL components. Source-space localization is only in H01 of the true disjoint defect union, never a source-free global field. R1 selected scope is ONLY assertions1–4; optional background extension stays separate.
+5. The R1 exact certificate can be rerun with the already-installed C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe -X utf8 on a COPY placed inside phase080. It writes a JSON beside the copy. Use existing stdlib only. Both independent reviewers already reran byte-identical copies and obtained JSON SHA012954438b0ce97c16417bb587e4bb2f32ace70bc37fe8432ea406558250eac8. The analytic all-mode tail is essential.
+6. Supporting R3 exact algebra has an independent separate-author reconstruction in tasks/R1/review_R3, not native fresh acceptance. Old R3 PROOF_v1 and current PROOF are both retained with VERSION_RECORD.
+7. Root torus proposals and R2 independent reconstruction use a DIFFERENT entire incidence. Do not promote them to original-plane candidates. Their complete source/phase/background scope and original-return failure are explicit.
+8. Read every actual exposed fresh response and binding when completed. A pending call, a local review, a tool exit or a checksum is not a service verdict or original completion. No private verifier logs or wire receipts are used.

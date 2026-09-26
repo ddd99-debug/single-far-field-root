@@ -1,0 +1,9 @@
+# C086 distinctions, corrections and preserved failures
+
+- V1 R4 was correct at its explicit one-active symmetry scope. A proposed assembly extrapolation through C084 recombination was unsupported: an original group can permute several active filled components. Both independent reviewers identified this. V1 is unchanged; V2 proves the needed direct ORIGINAL-component argument and separately reviewed localization. This was an author-scope repair before fresh, not a fresh mathematical rejection.
+- R3 announced proof hash635b2845 before adding a complete-trace lower-bound paragraph. The assigned cross-review observed the changed e62dc4 hash. Exact old bytes were recovered and hash-verified as PROOF_v1.md; both versions and VERSION_RECORD remain. The cross-review binds current e62 only. This is a disclosed version event, not a mathematical rejection.
+- Initial lead task-table code used an undefined temporary name and failed before writes; corrected. Large raw-memory materialization twice exceeded the existing64000-byte tool-input limit; bounded chunks repaired it without changing limits. A read of a guessed R4 follow-through filename failed; the actual TERMINAL_FOLLOWTHROUGH.md was then located and read. These are operational errors, not false mathematics.
+- R1 optional BACKGROUND_EXTENSION was mentioned in its author statement but excluded from selected S/P and both main reviews. Later quotient/projective, finite-source and root torus applications receive no inherited A-D verdict.
+- Universal individual phase-half-plane positivity is REFUTED by the selected actual-field countertest. General pair-specific coercivity and original uniqueness are not refuted or proved. The two-phase spectral fact and Schiffer/character methods have classical and historical antecedents.
+
+Fresh request status is governed by REQUEST_STATUS.json; no rejection or correct verdict is invented before the actual return.
