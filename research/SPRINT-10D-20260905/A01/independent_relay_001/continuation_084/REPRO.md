@@ -1,0 +1,11 @@
+# Reproduction and evidence boundary
+
+1. Read RESULT.md and the exact complete statement in phase078/SUBMITTED_STATEMENT_REQ1.md. Part II assumes a hypothetical original pair; Part III is an auxiliary-response exclusion. No original solution is claimed.
+2. Read phase078/SUBMITTED_PROOF_REQ1.md in full. It includes exact complete old phase059 statement/proof and B4 foundations. Separate minimal historical dependencies live under dependencies/c065/ and dependencies/c083/, pinned to the fixed baseline. C033 is needed for the separately reviewed R2 repaired-pair contact test, not as an exposed-contact assumption in Part II.
+3. Compare req1.json, REQ1_INPUT_BINDING.json, the actual return files and REQ1_RETURN_BINDING.json. Root independently saved exact request/statement/proof and exposed actual return bytes in root_checks/request_snapshots/req1/. A returned proof echo was not exposed; do not invent one.
+4. Read both independent reviewer families, actual rejected post-local draft, repairs and scope boundaries. Reviewer-origin hostile fixtures are diagnostics unless separately reviewed. Author checksum files describe their original local source inventories, which include deliberately omitted private material; the root CHECKSUMS.sha256 and SOURCE_MANIFEST.json govern this curated archive.
+5. Run `python -B VERIFY_ARCHIVE.py` inside this archive to check complete file hashes, deduplicated-source mappings and exact request/return associations. This does not invoke models or verify mathematics.
+
+Current-stage exact algebra and floating diagnostic scripts are preserved with actual execution output. Required packages were not installed; the missing-SymPy failure and standard-library repair remain. Floating quadrature and residuals are not physical certificates. Safe .txt aliases preserve exact original mathematical-output bytes and hashes; there is no re-execution hidden in the alias step.
+
+Private model transcripts, configuration, credentials, account identifiers, coordination, retrieved full papers and raw searches are excluded. No C064 artifact or unrelated local material is selected. The original native and Goal identities, real terminal receipts and scoped acceptance are retained. Private GitHub publication/readback and CI are independent administrative checks, not mathematical promotion.

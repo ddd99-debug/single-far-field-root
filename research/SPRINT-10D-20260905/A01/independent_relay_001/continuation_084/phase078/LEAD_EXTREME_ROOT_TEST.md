@@ -1,0 +1,13 @@
+# Lead independent extreme-root calculation
+
+AUTHOR_RESEARCH supporting R4's proposed actual-field rigidity, not yet accepted. This is not a finite-mode scattering approximation: the premise is an EXACT finite rotational annihilator of an actual physical total field.
+
+Let coefficients b_m(r)=delta_m0 p(r)+r^{-1}exp(ikr)a_m+O(r^{-2}), finite indices -N<=m<=M, with both extreme a_M,a_-N nonzero. Assume p(r)=unit_constant exp(ikr cos(theta)), theta strictly between0 andpi. Define F_r(z)=sum b_m z^{m+N}; H_r(z)=sum conjugate(b_m) z^{M-m}. These encode a possible common root, including roots OFF the unit circle.
+
+If both have a common root along r_n->infinity, no finite nonzero root limit is possible because the m0 plane terms dominate on compact annuli. Therefore pass to root tending0 or infinity. For infinity, F/z^N=0 gives b_M z^M=-p(1+o(1)); H/z^M=0 gives conjugate(b_-N) z^N=-conjugate(p)(1+o(1)). Terms below the extreme are lower powers of z and comparable r^-1; this must be justified uniformly along the finite collection. Hence M,N>0, |z|^M~r/|a_M|, |z|^N~r/|a_-N|, and M=N. Dividing yields eta(r)^2 -> conjugate(a_-M)/a_M, eta=exp(ikr)/p. For root tending0, the analogous necessary value is conjugate(a_M)/a_-M. If either side has no nonzero modes, the corresponding equation is dominated by p and cannot have that escaping root.
+
+Since eta(r)^2 travels the whole unit circle repeatedly for theta!=0, choose an arbitrarily large radial sequence on which eta(r)^2 is a fixed unit number avoiding these at most two values. No common root can occur for all those radii. This contradicts an identically vanishing resultant. Extreme farfield zeros at particular theta are handled by choosing one theta where both are nonzero; analyticity and Rellich ensure such theta exists when both modes are genuinely present.
+
+Exact hostile polynomial check: with epsilon=1/10 and p=1, b_1=b_-1=epsilon, F=H=epsilon z^2+z+epsilon has two common real negative roots OFF the unit circle. So resultant0 does NOT imply a real-angular zero. With b_1=b_-1=i epsilon, F=i epsilon z^2+z+i epsilon, H=-i epsilon z^2+z-i epsilon; adding gives2z, which cannot be a common root because the constants are nonzero. The outgoing radial phase, not a unit-circle-root shortcut, is the new needed ingredient.
+
+Unclosed in this independent note: all exact physical hypotheses, global extraction of the coefficient resultant from local rotation orbits crossing actual walls, and inference from no transverse physical wall to rotational invariance. R4 is writing those complete arguments. No continuation through solids is used in this algebraic lemma.
