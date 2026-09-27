@@ -1,0 +1,29 @@
+# Actual nonnested reflected pair: infinitely many signed relative channels
+
+AUTHOR_RESEARCH, C087 lead follow-through. This is a fully solved physical covariance/uniqueness diagnostic, not an original same-data pair and not a free abstract unitary matrix. It tests extending the nested finite-negative-correction route to general comparison geometry.
+
+Fix original k>0,d and choose a unit e perpendicular to d. Put D1=B_(2/k)(-4e/k), D2=B_(2/k)(4e/k). Both complete smooth balls are disjoint, with connected individual and common exteriors. Reflection R x=x-2(e·x)e swaps them and preserves the ORIGINAL plane exp(ikd·x). Let Jg(omega)=g(Romega), unitary self-adjoint on angular L2. Use D2 relative-proof normalization s=e^(ikr)F_jg/(4pi r), c=k/(8pi²), S_j=I+icF_j, K=S1*(F2-F1), C=(K+K*)/2. All full responses and all angular modes are retained.
+
+## 1. Exact anti-symmetry
+Physical reflection covariance gives S2=J S1 J; this follows by substituting U1^g(Rx), whose incident density is Jg, in the full second Dirichlet problem. Complete exterior uniqueness fixes the solution, with no extra measured data. Let T=S1*S2=I+icK. Physical unitarity gives T unitary. Hence C=(T-T*)/(2ic), and
+ J T J=S2*S1=T*, so J C J=-C.
+C is compact self-adjoint with smooth kernel.
+
+## 2. C has infinite rank for the actual pair
+The coincidence kernel ker(F2-F1) on L2 is finite-dimensional. Indeed if g is in it, actual fields agree on the connected common exterior by Rellich. U1 is defined and analytic on the whole ball D2 because the closed balls are separated; its full trace on boundary D2 equals the zero trace of U2. Thus U1|D2 belongs to the finite full Dirichlet eigenspace E(D2,k²). The restriction map from ker(F2-F1) into E is injective: if U1 vanishes on that ball, continuation in connected G1 makes U1 zero; then the entire Herglotz incident Hg equals an outgoing field outside a ball. An entire outgoing homogeneous Helmholtz solution is zero by imaginary flux and spherical Rellich, so Hg=0 and g=0. Herglotz injectivity follows by the complete spherical harmonic expansion (each coefficient is a nonzero multiple of g_lm times j_l(kr), which is not identically zero). E is finite-dimensional by H01 compact embedding and the eigenfunction energy identity. No spectral nonresonance or truncated channel assumption is needed.
+
+Consequently F2-F1 has infinite rank. So does T-I=ic S1*(F2-F1). If C had finite rank, the compact normal operator T-I would, by its orthogonal spectral decomposition, have only finitely many nonzero eigenvalues except possibly those with Im(T-eigenvalue)=0. The latter can only be T-eigenvalue -1 (the value+1 gives zero difference), and -1 has finite multiplicity because T-I is compact. All other nonzero eigenvalues contribute nonzero C-eigenvalues. Thus C finite rank would force T-I finite rank, contradiction. Equivalently, this is the continuous functional calculus for the unitary I+compact T. Therefore C has infinite rank.
+
+By J C J=-C, every nonzero eigenvalue lambda is accompanied by -lambda with the same multiplicity. Infinite rank now implies infinitely many positive and infinitely many negative eigenvalues. Neither C nor -C can become nonnegative after ANY finite-rank self-adjoint correction: choose a negative spectral subspace of dimension greater than the correction rank and a nonzero vector in its intersection with the correction kernel. This rules out a general finite-exception positive-form extension of the nested argument on this actual nonnested family.
+
+## 3. Actual original-plane consequence
+The original distribution delta_d is reflection-invariant because Rd=d. Take smooth J-invariant probability caps tending to it. Anti-symmetry gives <Cg,g>=0 for each cap, and the smooth-kernel limit yields <C delta_d,delta_d>=0 exactly.
+
+Nevertheless the full actual plane-wave residual is nonzero. Translation covariance between the two balls gives f2(theta)=exp(-8i theta·e) f1(theta), in the stated full-normalization convention. The far field f1 is nonzero analytic: zero would force the scattered field zero and contradict its whole trace -p. The nonconstant phase cannot equal one on an open patch where f1 is nonzero. Thus f2-f1 is a nonzero full function.
+
+Unitary relative scattering gives Im K=(c/2)(F2-F1)*(F2-F1). Its smooth diagonal at d is therefore Im<K delta_d,delta_d>=(c/2)||f2-f1||²>0. Thus zero of the relative REAL energy at the original plane is not a same-data condition. The full imaginary part correctly retains the nonzero physical residual. No individual incoming field has been called outgoing.
+
+## 4. Carrying proof and scope
+The exact full exterior existence/regularity, unitarity constants, complete spherical Rellich, and smooth angular kernels are those reconstructed in tasks/D2/RELATIVE_PROOF_V2.md Appendix A, read completely by the lead. If this candidate is submitted, append those full arguments rather than importing a verdict. The finite eigenspace and Herglotz-injectivity arguments above are complete at their stated classical scope and are not claimed new. The new test is the exact physical anti-symmetry plus infinite signed spectrum and its original-plane zero-real-energy witness.
+
+The obstacles are not asserted same-data; their complete difference is proved nonzero. Balls and reflection serve as hostile exact diagnostics for a proposed GENERAL comparison-energy implication, not as a counterpair search family. No arbitrary operator, deleted background, changed incidence, or near-root is used. This does not exclude a nonlinear/data-specific mechanism exploiting the complete complex relative response. Original UNRESOLVED. First failed arrow: nested identity-plus-compact positivity can be transferred to arbitrary nonnested geometry with only finitely many exceptional channels. The exact actual pair above disproves that arrow.

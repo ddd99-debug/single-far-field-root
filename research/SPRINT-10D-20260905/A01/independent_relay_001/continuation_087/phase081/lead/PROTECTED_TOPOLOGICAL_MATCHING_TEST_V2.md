@@ -1,0 +1,15 @@
+# Lead construction test: topological finite-data matching versus protected geometry
+AUTHOR_RESEARCH; no original solution or new theorem priority.
+
+Attempt: use Borsuk-Ulam on many real shape controls to force equality of a growing number of ACTUAL far-field coordinates, then pass to a compact smooth nondiagonal endpoint. This concerns actual scattering maps, not freely prescribed far fields.
+
+A precise geometric obstruction occurs before any scattering surrogate. Let h:S^N->C^1(S^2;R) be continuous and odd, h(-a)=-h(a). Suppose every h(a) has sup norm at least delta>0 and Lipschitz constant at most M in spherical geodesic distance. Choose a finite geodesic eta-net X={x1,...,xm}, eta<delta/M (constant functions whenM0 are handled separately). If N>=m, Borsuk-Ulam applied to a->(h(a)(x1),...,h(a)(xm)) gives a with all samples zero. The Lipschitz bound then gives ||h(a)||infty<=M eta<delta, contradiction. Since S2 has eta-nets of cardinal at most C max(1,eta^-2), any family of increasing parameter-sphere dimension with fixed positive separation delta must lose a uniform first-derivative bound. Conversely a uniformly C1-bounded odd family has some parameter with sup deformation O(M/sqrt N), using a net of at mostNpoints. Exact constants can be supplied via latitude-longitude grids if this is made carrying.
+
+For the physical radial-obstacle application ADD the explicit hypothesis that every individual h(a) is C-infinity (continuity of the parameter map and the uniform bound above are only in C1). Then D_a={r<R+h(a)(omega)} and its antipodal companion are actual C-infinity finite obstacles whenever R+h>0. Without this added per-parameter smoothness they are only C1 and not original-admissible. Their radial wall separation is2||h(a)||infty. The theorem does not say that a particular Borsuk-Ulam root has small separation; it says the entire high-dimensional parameter sphere cannot have uniform separation and uniform slope. Thus the proposed all-parameter protected-distinctness premise fails, and selecting roots with separation still requires a separate theorem. No all-mode exact root or impossible original pair follows.
+
+A compact smooth Hilbert-cube coefficient family also contains diagonal-near parameter vectors e_N with rapid-decaying amplitudes. Continuity/full outgoing tails alone do not rule out that the finite-data coincidence points land there. A selected sequence could nevertheless remain separated; this has NOT been excluded. No finite residual or endpoint existence claimed.
+
+First open construction arrow: a data-specific mechanism selecting complete-data-correcting shapes with quantitative separation and cumulative regularity, beyond dimension counting. This test is outside current fresh scope and does not justify replacing the original target by radial graphs.
+
+## Review repair
+Independent GEOMETRY reviewer caught the omitted per-parameter C-infinity assumption in the physical application. The original file remains frozen as reviewed; this V2 corrects the scope, no original theorem is claimed and no fresh request has occurred.

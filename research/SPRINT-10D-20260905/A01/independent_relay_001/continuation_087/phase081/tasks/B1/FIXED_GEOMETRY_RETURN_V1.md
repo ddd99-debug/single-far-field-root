@@ -1,0 +1,160 @@
+# Lowest postrotation flux on the complete component-level return space
+
+Status: AUTHOR_RESEARCH. This is the lead-requested bounded follow-through after the initial B1 proof and PHASE_SENSITIVE_RETURN.md were frozen. Read in full: B2/STATEMENT.md, B2/PROOF.md, B2/HOSTILE_TESTS_AND_RETURN.md; then used the released STRATEGY/CONCENTRATION_COMPARISON.md only as a scoped task packet. No author-level result is relabeled independently verified.
+
+## 1. Exact fixed-geometry object and dependency boundary
+
+Fix an actual admissible geometry D with m connected material components D_j and connected exterior G, together with the original k>0,d and p=exp(ikd·x). For λ∈C^m, let w_λ be the unique outgoing scalar Helmholtz field on G with the complete boundary value λ_jp on every part of ∂D_j. Define
+
+q_λ=(∂ν−ikν·d)w_λ,
+A_λ=w_λ^∞.
+
+The B2 kernel result used here, with its full assumptions, is:
+
+  for B_dq=T(νq)−∇Γq+Hνq+ikdq on the complete C∞ wall of a bounded nonempty obstacle with connected exterior, λ↦q_λ is a linear isomorphism C^m→ker B_d; its returned outgoing vector is (∇−ikd)w_λ. Original unit-plane sound softness is exactly λ*=(-1,...,-1).
+
+Source identifier: local paper_id=C087-B2-static-return, theorem=STATEMENT items 1–2, complete proof=B2/PROOF §§1–4. It is an author proof, not a fresh-service premise. Its topology repair uses a globally curl-free zero extension; its proof was read rather than inferred from a verdict. The calculations below can also be read directly for the explicitly defined family w_λ, without needing the converse kernel classification.
+
+The existing exterior Dirichlet solvability and outgoing uniqueness assumptions are stated and reconstructed in B2/PROOF §1. No interior nonresonance or simple exterior topology is imposed.
+
+## 2. Lowest nonaxial full-wall functional: exact matrix reduction
+
+Let q^(j)=q_(e_j), w^(j)=w_(e_j), a_j=A_(e_j) for the standard coordinate vectors in C^m. Thus
+
+q_λ=Σλ_jq^(j), w_λ=Σλ_jw^(j), A_λ=Σλ_ja_j.
+
+For a real constant b define β=b·ν and
+
+F_b(q)=βq,
+G_b(q)=b_T·∇Γq−Hβq−ik(b·d)q.
+
+These are the full trace and normal trace of T_bw_λ, even when λ has unequal levels. To see why no zero-wall premise is smuggled in, use w_λ=λ_jp tangentially on each component: (∇−ikd)w_λ has normal trace νq. The gauge equation for w_λ/p, whose tangential trace is constant, yields exactly G_b above. This is B2/PROOF §2, or follows by direct tangential differentiation and the wall Helmholtz equation.
+
+For X=a×x with a arbitrary, put X_n=X·ν and X_T=X−X_nν. With S(t)=∂tν, set
+
+F_ab(q)=X_nG_b(q)+X_T·∇ΓF_b(q),
+
+G_ab(q)=X_n[-HG_b(q)−ΔΓF_b(q)−k²F_b(q)]
+         +X_T·∇ΓG_b(q)
+         +[(a×ν)−S(X_T)]·∇ΓF_b(q).              (2.1)
+
+These are exactly the two traces of R_aT_bw_λ. All curvature and source terms are retained. Define the geometry-dependent complex m×m matrix
+
+M_(e;a,b)[j,l]
+ =(1/(2i))∫Γ[conj(F_e(q^(j)))G_ab(q^(l))
+             −F_ab(q^(l))conj(G_e(q^(j)))]dS.     (2.2)
+
+The lowest phase-sensitive wall functional on the entire B2 kernel is therefore
+
+K_D(e;a,b;λ)=λ* M_(e;a,b) λ.                    (2.3)
+
+Outgoing Green flux proves, with no restriction on λ,
+
+M_(e;a,b)[j,l]
+ =k³∫S² m_e conjugate(a_j)R_a^S(m_ba_l)dθ,      (2.4)
+
+where m_b=b·(θ−d). This is the requested complete lowest-order reduction, not a list of higher operators.
+
+There are two distinct residuals:
+
+* The same-domain Cauchy residual T F_ab(q_λ)−G_ab(q_λ) is identically zero for every λ, since R_aT_bw_λ is already an actual outgoing field on G.
+* The data-fitting residual λ*M_(e;a,b)λ−K_measured(e;a,b) need not be zero. Equation (2.4) alone does not set it to zero: its right side contains the candidate A_λ, not automatically the measured f.
+
+Thus adding the homogeneous Cauchy identity cannot select physical levels, while imposing actual measured values can constrain them. A single chosen matrix is not claimed sufficient for arbitrary m.
+
+## 3. Forward linear datum as a complete-wall row
+
+The exact scalar return has the single-layer representation
+
+w_λ=−S_kq_λ in G,
+A_λ(θ)=−(1/(4π))∫Γexp(−ikθ·x)q_λ(x)dS.         (3.1)
+
+To verify this representation for unequal levels, extend w_λ into D_j as λ_jp. This is a declared mathematical continuation of the auxiliary return, not the original physical field inside a solid. The trace is continuous, its normal derivative jump is q_λ, and therefore its whole-space Helmholtz source is q_λδΓ. Subtracting −S_kq_λ leaves an entire outgoing homogeneous field, which is zero. This proves (3.1) directly with all component sources retained.
+
+Define the row
+
+ℓ_j=a_j(d)=−(1/(4π))∫Γconj(p)q^(j)dS.
+
+Then the measured forward condition is the linear equation
+
+ℓ·λ=f_measured(d).                              (3.2)
+
+It is already contained in the original full complex measurement. It is not a new incidence or an additional observation assumption.
+
+## 4. Fixed-geometry determination including the global phase
+
+### Claim
+
+On this fixed D, let f be a nonzero analytic target far field with f(d)≠0. There is at most one λ whose complete phase-sensitive hierarchy from PHASE_SENSITIVE_RETURN.md agrees with that of f and whose forward value (3.2) agrees with f(d). If f is the actual original unit-plane response of this same D, that unique λ is λ*=(-1,...,-1).
+
+### Proof
+
+First the linear map L_D:λ↦A_λ is injective. If A_λ=0, outgoing uniqueness gives w_λ=0 on connected G. Its complete trace λ_jp then vanishes, and p never vanishes, so every λ_j=0. In particular the a_j are linearly independent analytic functions.
+
+By the explicit hierarchy reconstruction in PHASE_SENSITIVE_RETURN §5, equal complete constant-coefficient and postrotation Gram values give A_λ=c f for a constant |c|=1. This argument uses the measured values, not the automatic Cauchy identities. The forward equation gives c f(d)=f(d), so c=1. Therefore A_λ=f. Injectivity of L_D gives uniqueness of λ.
+
+For the actual same-geometry physical target, λ*=(-1,...,-1) is already a solution by definition. The optical theorem gives Im f(d)=k∫|f|²/(4π)>0, so the nonzero-forward condition holds, and uniqueness forces λ=λ*. QED.
+
+This is a fixed-geometry return. The target f may come from an unknown different obstacle, in which case the claim says at most one λ fits on a given candidate D; it does not say a fit exists or that any fitting λ must equal (-1,...,-1). The latter equality remains the candidate's original sound-soft normalization check.
+
+### Finite-dimensional consequence, without a finite-mode substitution
+
+At fixed D every real or imaginary hierarchy entry is a Hermitian quadratic form in λ, by splitting matrices such as (2.2) into Hermitian real/imaginary parts. Their real linear span has dimension at most m². Choose a basis from those actual forms. Equality of this finite basis of quadratic values implies equality of the entire hierarchy, because every other form is its real linear combination. Together with (3.2), it therefore suffices for the claim above.
+
+This is only a geometry-dependent finite-dimensional algebraic reduction after D and its complete response basis are fixed. It gives no uniform differential-order bound, no stability estimate, and no replacement of the original complete far-field requirement by a finite-mode fit on unknown geometry. No finite truncation is used in the proof.
+
+## 5. Exact hostile tests on the complete kernel
+
+### Unequal levels on B2's two-component geometry
+
+Use exactly the B2 geometry D=B_(1/k)(0)∪B_(1/k)((4/k)e), e⊥d. Its auxiliary λ=(-1,0) satisfies every homogeneous differential Cauchy identity and (2.4). The physical original response of this same union has λ*=(-1,-1).
+
+The two cannot have identical complete enlarged Gram data. If they did, section 4's projective step and injectivity would give (-1,0)=c(-1,-1) for |c|=1, which is impossible. Thus at least one measured hierarchy value differs, even though each candidate's identity residual is zero. No particular lowest-order matrix is claimed to distinguish this pair without calculation; the contradiction is for the proved complete data collection.
+
+### Global phase on one component
+
+For m=1, all homogeneous flux values scale by |λ|². Relative to the physical λ*=-1, any λ=-c with |c|=1 has the same complete homogeneous Gram hierarchy. It is a valid B2 kernel member, but U=p+w_λ has trace (1-c)p and is not physical sound soft unless c=1. The nonzero measured forward value forces c=1 exactly. Hence the linear anchor is necessary even on a connected obstacle.
+
+The scalar optical theorem alone does not replace that measured complex anchor: PHASE_SENSITIVE_RETURN §8 shows its two algebraic phase choices when Re f(d)≠0. In the unequal-level kernel the original optical theorem is not an automatic physical identity at all, because U fails the complete zero-wall condition.
+
+### Why a zero forward anchor cannot be claimed to work on all kernel members
+
+For m≥2, the nonzero row ℓ has a nontrivial kernel. It is nonzero because its value at λ*=(-1,...,-1) is the nonzero physical forward amplitude. Choose λ0≠0 with ℓ·λ0=0. For m=2 one exact choice is (ℓ_2,−ℓ_1), and the general case is elementary linear algebra. Then λ0 and exp(iα)λ0 have the same full homogeneous Gram hierarchy and the same zero forward value for every α, despite being distinct return fields for nontrivial phase.
+
+This is an exact auxiliary boundary-return test, not an original obstacle pair. It shows why the nonzero-forward hypothesis in section 4 is necessary. The original physical target satisfies it by the optical theorem.
+
+## 6. Explicit lowest-order pair residual and the terminal boundary
+
+Now let D^(1),D^(2) be two independent admissible candidate geometries, with their own kernels, bases and maps L_D1,L_D2. Let their returned outgoing far fields be f1,f2 and δf=f1−f2. For the lowest mixed observable,
+
+K_1−K_2
+=k³∫ m_e[conj(δf)R_a^S(m_b f1)
+          +conj(f2)R_a^S(m_b δf)]dθ.            (6.1)
+
+This is an exact factorization, obtained by adding and subtracting conj(f2)R_a^S(m_b f1). In wall-source terms set
+
+μ=q1δΓ1−q2δΓ2.
+
+Equation (3.1) gives δf(θ)=−(1/(4π)) μhat(kθ). Thus (6.1) is forced to vanish by the original full-complex same-data condition. It contains no leftover same-data pair residual after all terms are retained. It does not imply μ=0 or support coincidence.
+
+For an original hypothetical pair, the two physical vectors are separately λ1*=(-1,...,-1) and λ2*=(-1,...,-1), with potentially different dimensions. The fixed-geometry theorem recovers each vector on its own geometry. What is left is exactly
+
+L_D1(λ1*)=L_D2(λ2*)  ⇒  D1=D2.                 (6.2)
+
+Injectivity of each individual L_D does not imply (6.2). They are different maps on different domains. Rellich identifies w1,w2 only on the unbounded common exterior; it does not supply w2 on the whole true exterior of D1, nor identify the two hidden-fluid fields. There is no common complete wall on which the fixed-geometry zero-trace proof can be repeated.
+
+The compact source and the differentiated interface layer remain exactly those in PHASE_SENSITIVE_RETURN §9 and B2/PROOF §6. In particular no part of this finite-dimensional return removes any original wall load or turns the source difference into a homogeneous cavity mode.
+
+## 7. Result and exactly one open physical arrow
+
+The measured phase-sensitive values plus the nonzero measured forward datum determine the B2 levels on a FIXED geometry; the full source-preserving lowest functional has been reduced explicitly to a quadratic matrix form. The unequal-level and zero-forward tests were executed analytically on the complete return space. Across unknown geometries the same lowest residual factors entirely through the already vanishing characteristic Fourier trace of the signed wall source, so no new pair-specific coercive remainder survives.
+
+First open arrow: prove injectivity of the joint physical map D↦L_D(-1,...,-1) using a new source-support or geometric comparison that does not already assume complete common-domain continuation.
+
+Original status remains UNRESOLVED. This packet does not recommend generating more automatic differential identities as the next step.
+
+## 8. Reproducibility and source scope
+
+Reproduce (2.2)–(2.4) by substituting q_λ=Σλ_jq^(j) in the complete trace formula (2.1) and applying Hermitian Green flux. Reproduce (3.1) by the continuous piecewise extension and its normal jump. The fixed-geometry uniqueness then uses only outgoing uniqueness, the already written hierarchy phase-reconstruction proof, and the nonzero measured forward scalar. Reproduce (6.1) by one exact expansion; no numerical field evaluation is required.
+
+The targeted native theorem query for this fixed-geometry return was actually run; its raw output is search_fixed_geometry_raw.json and its unrelated results are not used. The explicit B2 dependency above was read with its complete proof and remains author-level. No extra incidence, physical point source, full response operator measurement, numerical equality, or verifier result is assumed.
