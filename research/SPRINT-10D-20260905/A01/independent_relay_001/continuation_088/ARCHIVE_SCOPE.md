@@ -1,0 +1,13 @@
+# C088 exact publication scope
+
+The original problem is UNRESOLVED. Actual native exit and all three completed fresh returns have been observed. Final carrying acceptance is REQ1 A–E and corrected REQ3 F–J; the actual correct REQ2 return remains preserved with its explicit literal-zero exception.
+
+The mathematical sources are complete authored proofs and explicit calculation certificates. Their original author/reviewer preparation labels remain unchanged, including failed attempts and repaired versions. Only exact frozen statements bound to actual fresh returns receive the stated Rethlas evidence level; a module's extra claims and later applications do not inherit it. There is no Lean proof, no fabricated backend identity, and no original-plane counterexample or controlled near-root.
+
+The public archive is limited to continuation_088 on the existing private author branch, with a new commit whose sole parent is the observed remote baseline fcbe86325a79aa1a05e0eafd1efe82623aa5abf5. Local divergent HEAD, original index, C064, old evidence and canonical state remain unchanged. PR91 remains unmerged. ROOT_CONTROL, private model transcripts, raw search/memory payloads, configuration and full third-party papers are excluded. The existing code used by the publisher is not evidence that C064 research is included.
+
+Source hashes bind complete bytes. Repeated frozen statement/proof/request copies are deliberate input-return evidence. They do not count as separate mathematical results. Historical carrying exterior proofs are reproduced inside the submitted packets; historical verdicts are not substitutes for their hypotheses and arguments. The finite nodal construction is credited as old, while the new claims concern actual complete-response estimates and carefully stated exclusions.
+
+The R5 finite-geometry numerical attempt did not certify a small complete far-field discrepancy. Its original report, actual bounded summary, code, tool limitation and exact geometry correction are distinct from accepted analytical claims. Raw coefficient streams and runtime log bodies remain private under the existing publication rules; the archive must not claim they were uploaded. Exact rational source/output certificates for carrying algebra are included where selected, with independent reconstruction reports. Those certificates do not by themselves check the infinite-dimensional PDE proof.
+
+The local checksum/binding checker is a byte-integrity program, not a mathematical verifier. Remote readback, policy and CI are likewise not mathematical acceptance. No claim of worldwide priority is made.

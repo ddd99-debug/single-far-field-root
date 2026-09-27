@@ -1,0 +1,14 @@
+# C088 R4 proof-byte preservation
+
+This record corrects an evidence-management mistake. Two all-N proof revisions were made at the same filename after reviewers had bound earlier hashes. The original bytes are now recovered and preserved under distinct immutable filenames, each checked against its independently recorded SHA256. This is not a claim that the earlier artifacts were continuously stored at those new filenames.
+
+1. `FINITE_ORDER_RETURN_PROOF_V1_INITIAL_40b13928.md`: SHA256 `40b13928ab86d1c0a78825f9b52a91a671d3530872d2729b616c3e1e611bd0be`. Initial complete all-N proof. Exact first heading was supplied from the root's actual earlier tool-read output: “All finite orders: no smooth activation of the original plane from a high-multiplicity radial coincidence”. Its full reconstructed bytes match the previously bound hash.
+2. `FINITE_ORDER_RETURN_PROOF_V2_TITLE_ONLY_2310b203.md`: SHA256 `2310b2038af7a8be5f99be926cfd5fd897845453dcd9b2120bff1b9448d9f7e7`. Only the heading changed to “No finite-order activation of the original plane from a high-multiplicity radial coincidence”. Every later byte is identical to version1. The old bound sentence was recovered by a finite candidate-string search against the known SHA256. The search wrote the matching version successfully; its first stdout attempt failed because the default console encoding could not print a superscript2. A separate direct hash command and the retained verification script confirmed the bytes, so the print failure was not treated as success evidence.
+3. `FINITE_ORDER_RETURN_PROOF.md`: immutable SHA256 `2fc2a70f68a588536653e6de0ba81d90712f5a7ad7541e930aa6b423446adcf3`. Only one sentence changed from version2: “Then 0<A=s/B<s/L<5/6 and B<299/42, hence B²<56.” became “Then 0<A=s/B<s/L<5/6. Using additionally pi<22/7 gives B<44/7+5/6=299/42, hence B²<56.” This makes the already-used elementary pi upper bound explicit; it does not change the theorem or induction.
+4. `ANALYTIC_STATIC_RETURN_PROOF.md`: immutable SHA256 `b70e56ea010d91be41a48433ae618c9b1a640ecf67ebe2d38dabb95648497634`. Its preliminary, unfrozen H¹->H^-1 shorthand was clarified to X_j->X_j* before this freeze; X_j is the fixed zero-inner-trace H¹ space. No later change has been made.
+
+`check_preserved_versions.py` reads all four files, verifies all four SHA256 hashes, checks the exact title-only byte difference, and checks the exact sole bounds-sentence difference. Its actual JSON and stdout are retained. No theorem follows from hashing. Independent reviews retain their own correct version bindings; no review of an earlier file is relabeled as a review of later bytes.
+
+The earlier simple-seed C1 proof and high-E C1 predecessor remain separately preserved. The first complete packet remains in `FIRST_PACKET_*` snapshots. From this record onward every proof labeled frozen remains immutable; a substantive or editorial revision must use a distinct filename.
+
+Terminal verdict: CHECKPOINT.

@@ -1,0 +1,14 @@
+# C088 reproducibility and provenance
+
+All paths below are relative to this phase unless stated. Work only in the existing generation workspace; no installation or service restart is required or authorized.
+
+1. Read the exact original data/c018_original/C018_NATIVE_LEAD_001.md and staged terminal_stage_20260927b authorization. C088 is a history-aware bounded continuation, not a new problem.
+2. Read SUBMITTED_STATEMENT_REQ1.md with SUBMITTED_PROOF_REQ1.md and RETURN_BINDING_REQ1.json. The latter binds exact strings to the actually exposed native response; A–E only.
+3. Read frozen REQ2 files and ERRATA_REQ2_ZERO_PARAMETER.md together. REQ2 actually returned correct0/0, but its literal zero boundary is known false and is not licensed by that verdict. The complete repaired REQ3 has separately frozen inputs, actual correct0/0 return and RETURN_BINDING_REQ3.json; this is the final carrying F-J statement.
+4. The complete submitted proofs reproduce every bearing analytic module, exact algebra code/output, and the necessary complete C087 Appendix A exterior foundation. No old verdict is used as a proof premise. Module byte hashes are in the input bindings.
+5. Exact algebra can be replayed with the already installed interpreter, without package changes. Core author scripts: tasks/R3/resonant_schur_exact.py and tasks/R3/critical_cutoff/gaunt_axisymmetric_exact.py. Independent reconstructions: reviews/GEOMETRY/CRITICAL_ANGULAR_INDEPENDENT.py, reviews/PHYSICS/CRITICAL_exact_checks.py and reviews/ANALYSIS/ERROR_COST_EXACT_CHECKS.py. Read each script first and run only inside a separate phase-local replay directory if it writes output, so frozen logs are never overwritten. Their exact source and actual stdout/JSON are already preserved. These finite rational checks support identities; the full analytic tail and PDE proofs remain necessary.
+6. R5 numerical/MFS reports are NOT exact PDE certificates. Do not replace their failed error bound by their finite residual or rerun unavailable MATLAB as a prerequisite.
+7. Native theorem searches and primary source extracts are preserved in sources and task/review folders. The relevant definitions and proof paths are recorded by each carrying module. No global priority claim is made.
+8. All role creation, follow-up and completion records use actual exposed canonical IDs; underlying UUIDs and backend request concurrency are not exposed. TASK_TABLE is an observation table, not an invented backend ledger.
+9. A wrapper JSON is a serialization of the exposed MCP return, not raw HTTP. respN_text.txt preserves the exact exposed text block without an added newline. Proof echo is not assumed; exact input proof hashes bind the request.
+10. Formalization was NOT_RUN/NOT_FORMALIZED. The outer doctor observation is not a Lean proof. Original mathematical status remains UNRESOLVED.
