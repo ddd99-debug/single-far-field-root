@@ -1,0 +1,93 @@
+{
+  "scope": "Exact five-endpoint binding and full embedded code/data comparison; v0 assertion incorrectly compared irrelevant removed diagnostic keys, retained for audit",
+  "files": [
+    {
+      "file": "FROZEN_ENDPOINTS.json",
+      "sha256": "b5d1322f5d32e6d2367e00044ecda3d3956e43c0a60fc6e23f39a3b44dc638ef",
+      "binding_matches": true,
+      "embedded_matches": true
+    },
+    {
+      "file": "reproduce_wall.py",
+      "sha256": "fad410305b1d80ce685a36ec843c5353ee406c8aac372a7835de8eb3f608dfb0",
+      "binding_matches": true,
+      "embedded_matches": true
+    },
+    {
+      "file": "reproduce_norms.py",
+      "sha256": "e8ed22f96b00062f59d7c0274183f4ccfcd9c0bf33a7e363330b749d1ed5e97e",
+      "binding_matches": true,
+      "embedded_matches": true
+    },
+    {
+      "file": "reproduce_aggregate.py",
+      "sha256": "be4d86863d6d3de58469967072a5eb01b416efe3adbd452e36ba765495859e5e",
+      "binding_matches": true,
+      "embedded_matches": true
+    },
+    {
+      "file": "STATEMENT.md",
+      "sha256": "d829a289cebb11ea6acc2f3fa93cba7df7831c0c533e9308e278e681441ba5d1",
+      "binding_matches": true,
+      "embedded_matches": null
+    },
+    {
+      "file": "PROOF.md",
+      "sha256": "111a4aee96bda21d8d7480e5fa547625cb468ded606ce1f80387640e9544ae6f",
+      "binding_matches": true,
+      "embedded_matches": null
+    }
+  ],
+  "decimal_count": 1640,
+  "all_decimal_roundtrips_exact": true,
+  "original_four_carrying_fixtures_identical": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "path_costs": [
+    "1/2",
+    "1/2",
+    "9202151663323983/25000000000000000",
+    "5631099285845121/12500000000000000"
+  ],
+  "total_cost": "1818574009400569/1000000000000000",
+  "code_changes": {
+    "reproduce_wall.py": [
+      "--- whole_trace_certificate.py",
+      "+++ reproduce_wall.py",
+      "@@ -85,7 +85,7 @@",
+      " NJ=20;CELLS=512;RHO=I.rat(1,64)",
+      " import sys",
+      " CASE=int(sys.argv[1])",
+      "-source=json.loads((out/'CERT_INPUTS.json').read_text(encoding='utf-8'))[CASE]",
+      "+source=json.loads((out/'FROZEN_ENDPOINTS.json').read_text(encoding='utf-8'))[CASE]",
+      " def dec(v):",
+      "  f=Fraction(str(v));return I.rat(f.numerator,f.denominator)",
+      " def crabs(c):return c.r.abs()+c.i.abs()",
+      "@@ -168,5 +168,5 @@",
+      "   maxd=max(maxd,db.h)",
+      "  records.append({'side':side,'M':M,'K':K.record(),'tail_value':rem.record(),'tail_derivative':drem.record(),'sup_value_upper':I(0,maxv,True).record(),'sup_dmu_upper':I(0,maxd,True).record(),'largest_cell':largest_cell})",
+      "  print(json.dumps(records[-1]),flush=True)",
+      "-result={'scope':'Whole real meridian plus poles, exact rational geometry and finite outgoing trial; outward Taylor jets and complex Cauchy remainder','dyadic_bits':P,'cells':CELLS,'jet_order':NJ,'rho':'1/64','source':'CERT_INPUTS.json','case':CASE,'records':records}",
+      "+result={'scope':'Whole real meridian plus poles, exact rational geometry and finite outgoing trial; outward Taylor jets and complex Cauchy remainder','dyadic_bits':P,'cells':CELLS,'jet_order':NJ,'rho':'1/64','source':'FROZEN_ENDPOINTS.json','case':CASE,'records':records}",
+      " (out/f'TRACE_{CASE:02d}.json').write_text(json.dumps(result,indent=2),encoding='utf-8')"
+    ],
+    "reproduce_norms.py": [
+      "--- all_angle_certificate.py",
+      "+++ reproduce_norms.py",
+      "@@ -124,7 +124,7 @@",
+      "  co=[C(dec(z[0]),dec(z[1]))*cip(-(n+1))/ha[n] for n,z in enumerate(data['coeffs'])]",
+      "  return pcomb(Ps,co)",
+      " ",
+      "-source=json.loads((out/'CERT_INPUTS.json').read_text(encoding='utf-8'))",
+      "+source=json.loads((out/'FROZEN_ENDPOINTS.json').read_text(encoding='utf-8'))",
+      " records=[]",
+      " for data in source:",
+      "  fp=trialpoly(data['plus']);fm=trialpoly(data['minus']);nn=normpair(fp,fm)"
+    ],
+    "reproduce_aggregate.py": []
+  },
+  "block_count": 11
+}

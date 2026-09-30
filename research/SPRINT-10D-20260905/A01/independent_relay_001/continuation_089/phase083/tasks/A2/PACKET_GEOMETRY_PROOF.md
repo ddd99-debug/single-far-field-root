@@ -1,0 +1,19 @@
+# Explicit admissibility, protected path and physical scaling
+
+All normalized coordinates use the same fixed target k through y=k O^T x, Oe3=d. If U(y)=exp(iy3)+s(y), then U_phys(x)=U(k O^T x) has the SAME coefficient-one incidence exp(ikx·d), Helmholtz wavenumber k, outgoing scattered field, and f_phys(hat x)=f_y(O^T hat x)/k. This proves the scale/rotation return rather than changing the original frequency.
+
+The polynomial B_j^8(t)=binom(8,j)t^j(1−t)^(8−j) is nonnegative on[0,1] and sums to1. For each beta in[-1/5,9/5]^9, the radius r(mu)=6+sum beta_j B_j^8((mu+1)/2) lies in[29/5,39/5]. Differentiation of the Bernstein basis gives |r_mu|<=8 and |r_mumu|<=56; a unit-speed great circle therefore has |r'|<=8 and |r''|<=64. The positive analytic radial surface X=c+r omega bounds a complete embedded one-sided analytic solid about c. Every point outside it can escape radially from c, so its exterior is connected.
+
+For radial access from the COMMON origin, its outward normal is (r omega−grad_S r)/sqrt(r²+|grad_S r|²). With c=±2e3,
+
+X·nu=[r²+r c·omega−c·grad_S r]/sqrt(r²+|grad_S r|²)>0,
+
+because the numerator is at least(29/5)(19/5)−16=151/25. The origin lies inside both obstacles. Every ray can only cross a boundary outwards, hence exits each solid once; this gives common and individual radial access. Each obstacle contains open B_(19/5)(0), their closures lie inside B10, and their union contains open B_sqrt(741/25)(0): for any ray choose the center with nonnegative projection, so its squared distance from that chosen center is strictly less than741/25+4=(29/5)². The strictly smaller closed B5 is contained in the union's interior, and closed B_(7/2) is contained in each individual interior.
+
+The fixed closed balls P±=closed B_(1/4)(±(15/2)e3) remain strictly in their own solids with clearance at least1/20: their closed1/20 neighborhoods are within radius29/5 of their own centers. They stay at distance at least29/20 from the opposite closure, since the minimum distance from a point in P± to the opposite center is37/4 and the maximal opposite radius is39/5. Their centers themselves are at distance at least17/10 from the opposite closure and belong to their own solid; thus d_H(closure D+,closure D−)>=17/10. Both obstacles are mutually noncontained. All these lengths divide by k physically.
+
+The optional nonzonal extension and its reach proof are reproduced separately below. For the active zonal box, along a unit-speed great circle |X''|<=64+16+39/5<88. A radial chord obeys |X(omega)−X(eta)|>=2(29/5)sin(s/2)>=2(29/5)s/pi, where s is their spherical distance. Since the initial tangent is normal-orthogonal, |nu_X·(X(eta)−X(omega))|<44s². Thus chord² divided by twice the absolute normal chord is greater than4(29/5)²/(88pi²)>3/20. Two nearest points to a point at distance less than3/20 would contradict this bound after subtracting their equal-distance equations. Hence every boundary has reach>3/20, independently of the selected endpoint coefficients.
+
+Every coefficient segment joining two frozen endpoints remains in the convex box. Its material velocity is eta(omega)omega, eta=sum_j (beta_new,j−beta_old,j) B_j^8, whose absolute value is at most max_j|beta_new,j−beta_old,j|. Summing these exact bounds proves the asserted finite path cost. The endpoint coefficient decimals are exact rationals; every eta in a proof is the exact difference of its endpoint rationals, not a separately rounded diagnostic optimizer number.
+
+These box and path restrictions define a construction subclass. They are not added hypotheses on, or a reduction of, the original all-obstacle question. The retained updates have genuinely varying Bernstein coefficients and are not rigid translations. All complete fields include the whole original walls, including the interacting portions that are inaccessible from the opposite obstacle; no opposite-wall evaluation is made.

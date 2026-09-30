@@ -1,0 +1,5 @@
+# Retained exact-arithmetic precision limitation
+
+At L96, the positive Hankel reciprocal majorant6^97/(191!!) is smaller than2^-256. The old fixed-denominator implementation encloses it above by2^-256; subsequent multiplication by the large inverse-power Hankel sum makes this bound enormous. The L96/P256 complete-wall outputs accordingly report bounds near6.6e20, and the first derivative-source partial output reports d0≈8.1e12. Those are conservative but unusable enclosures, not evidence of physically large residuals.
+
+The repair increases the existing pure-integer interval arithmetic precision to512 bits, with all geometry, incident data, trial coefficients and analytic inequalities unchanged. No runtime, package, executable, model or service is replaced. P256 sources, raw outputs and in-flight results are retained. New outputs have the REF512 prefix and the carrying JSON records its actual denominator. The physical binder explicitly converts lower-precision exact intervals before combining them.
