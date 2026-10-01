@@ -1,0 +1,19 @@
+--- seed_interval_original.py
++++ seed_interval.py
+@@ -2,7 +2,7 @@
+ from fractions import Fraction as F
+ from pathlib import Path
+ from math import factorial
+-import json,time
++import json,time,os
+ getcontext().prec=100
+ DN=Context(prec=100,rounding=ROUND_FLOOR);UP=Context(prec=100,rounding=ROUND_CEILING)
+ class I:
+@@ -195,6 +195,6 @@
+ assert D(answers[1]['determinant'][0])>0 and D(answers[2]['determinant'][1])<0
+ out={'scope':'Directed Decimal finite certificate WITH separately proved full infinite-tail bounds; not an original counterpair or nonlinear path','precision':100,'L':L,'N':N,'pi':PI.out(),'a':a.out(),'b':b.out(),'q':q.out(),'alpha':alpha.out(),'beta':beta.out(),'gamma':gamma.out(),'radial_tail_seeds':radial_checks,'j_over_y_uniform_seed_bound':small.out(),'analytic_tail_row_bound':Qtail.out(),'all_parameter_cells':cells,'endpoint_certificates':answers,'claims_checked':['original epsilon=.1 mixing has no compatible overall phase','some real mixing u in (.08,.09) has a nonzero real compatibility vector','full row>=3 inverse on bounded coefficient sequences throughout the repair interval'],'does_not_claim':['nonlinear path','pure-plane endpoint','original full uniqueness','exact original counterpair']}
+ p=Path(__file__).resolve().parent
+-if not str(p).startswith('\\\\?\\'):p=Path('\\\\?\\'+str(p))
++if os.name == 'nt' and not str(p).startswith('\\\\?\\'):p=Path('\\\\?\\'+str(p))
+ p.joinpath('CERT.json').write_bytes((json.dumps(out,indent=2)+'\n').encode('utf-8'))
+ print(json.dumps(out),flush=True)
