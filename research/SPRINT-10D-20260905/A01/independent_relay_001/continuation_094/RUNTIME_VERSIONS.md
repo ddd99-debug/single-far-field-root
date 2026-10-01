@@ -1,0 +1,9 @@
+# C094 actual runtime scope
+
+The read-only component observations are in runtime/HEALTH_AND_VERSIONS.json. Rethlas local and official upstream HEAD both 887cc46427636bbdd235160a112f9a30ae81d040; its existing dirty changes were preserved. Archon-Horizon local and official upstream HEAD both c8885e05f1d0dff40f727ec45d5238b3c80b6336; clean. The first exploratory upstream query used incorrect guessed repository URLs and returned repository-not-found. The actual configured origin URLs were then queried successfully. This was a tool lookup error, not mathematical evidence or an environment upgrade.
+
+Verifier http://127.0.0.1:8092/health actually returned HTTP200, status ok, configured gpt-6-astra and ultra. The original configured verifier timeout3600 remains unchanged. Effective hidden backend identity UNKNOWN.
+
+The native Horizon doctor action completed with exit0. It reported Horizon0.1.5, task/run launching disabled, max_parallel_sessions0, CodexCLI0.155.0, configured account login, safe markers and resolver checks passing. This was read-only health inspection, not a mathematical Horizon run. Lean actual4.34.0-rc2, commit6a10ac8c22beadecabdbb0919c2b50214762f91d. Actual WSL mathlib HEAD85e3a25e006c35636f0e53b0e9296caca2685bc0 was separately read. NOT_FORMALIZED: no Lean compilation or axiom audit was performed in C094.
+
+Same original native lead finite execution started2026-10-01T16:26:51.553315+00:00, UUID01a09429-b8f7-78d0-977a-047ebcf47f70, Astra/ultra, run-only native max_threads4. No shared configuration edited, no service restarted. Actual launch receipts retained in runtime/native_execution_001. Original control-plane Goal01a080e3-282a-72b1-9b37-66bc1ef76205 remains paused: there is no Goal resume interface, and the original finite native exec-resume is not represented as one.
