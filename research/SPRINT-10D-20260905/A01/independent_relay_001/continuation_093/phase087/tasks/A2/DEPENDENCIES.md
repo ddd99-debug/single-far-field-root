@@ -1,0 +1,13 @@
+# Dependencies and their exact roles
+
+- Original input: data/c018_original/C018_NATIVE_LEAD_001.md, fixed k,d and coefficient-one exp(ik x.d), one-sided smooth obstacles with connected own exteriors, only scattered field outgoing. Never replaced.
+- C093 BOUNDARY.json, USER_ATTACHMENT.md, BRIEF.md, COMMON_INPUT.md: operational scope, not mathematical premises.
+- input/C090/phase084/SUBMITTED_STATEMENT_REQ1.md and its complete relevant proof: own-exterior scattering foundation and shape calculus context. No stronger inverse theorem inferred.
+- references/Stefanov_Uhlmann_2004/obst.txt, complete proof of Theorem1 and its lemmas: closes the earlier small-enclosing-volume route. Not a premise of the torus construction.
+- NIST DLMF 10.2.2--4, 10.5 and 10.8.1--2: standard integer Bessel definitions/series/Wronskian. The carrying torus file derives the uniform estimates rather than importing fixed-order asymptotics into an infinite sum. URLs: https://dlmf.nist.gov/10.2, https://dlmf.nist.gov/10.5, https://dlmf.nist.gov/10.8; paper_id DLMF; no arXiv id.
+- Argatov--Sabina, Acoustic diffraction by a thin soft torus, Wave Motion45(2008)846--856, DOI10.1016/j.wavemoti.2008.03.001: primary abstract inspected, FORMAL asymptotic in the wrong whole-object frequency regime; NOT used as a theorem.
+- Historical phase017 S/P: actual l0/l3 auxiliary seed and its repaired full first derivative; credited as old. Historical phase020 S2/END and phase021 S/RESULT: local nonlinear claim and endpoint scope, read for exact return requirements. Their complete nonlinear proof is not yet an A2 premise; phase020 P2 read was truncated. The lead owns the complete reconstruction and any permitted promotion.
+- No numerical scattering, numerical optimization, external model session, verifier, Git, Goal or Device B operation was used by A2. Searches returned no ready theorem for the large-major-radius fixed-tube limit. Raw earlier torus search returns are retained.
+- DLMF10.9.9, https://dlmf.nist.gov/10.9: exact real-argument integral identities checking the Hankel normalization, not a torus theorem. The integral substitution and outgoing ODE argument are supplied directly.
+- S/GENERAL_LOCAL_INPUT_SECTION.md: complete new lead-authored extension read at the lead's request for author critique, not an independent audit or inherited theorem. CONDITIONAL_TERMINAL_RETURN.md keeps its required section hypothesis explicit.
+- exact_symbolic_checks.py did NOT run its assertions: the installed interpreter lacks sympy. The actual failure is preserved in exact_symbolic_checks.log. No successful symbolic certificate is claimed.

@@ -1,0 +1,10 @@
+# C093 A3 author claims and exact scope
+
+RH_MODE=RETHLAS_ONLY; requested gpt-6-astra/ultra; effective backend UNKNOWN. This is AUTHOR evidence, not a nonauthor audit. The original unit-plane problem remains UNRESOLVED.
+
+1. **Annihilator hostile identity.** For every actual original obstacle, all constant-vector plane-annihilator energy identities retain the complete tangential phase current and reduce to the intensity tensor in INITIAL_DERIVATION.md. Exact translations preserve that tensor while changing the full complex far field. It is not an injective terminal bridge.
+2. **Time-reversal closure.** The one data-determined conjugate incidence has physical total field exactly conjugate(U). Iteration and linearity stay in span_C{U,conjugate(U)}, so they do not create a larger chamber eigenspace. Complete proof: TIME_REVERSAL_ATTEMPT.md.
+3. **Bare density-regularization countertest.** Explicit finite atomic cosine incidence admits two complete nested analytic physical zero walls and exactly zero scattering for both. The refined pair has exact entire-incidence ambiguity kernel span_C{h}, and so cannot realize a single plane or two independent real phases. Complete proofs and exact rational logs: ATOMIC_INCIDENCE_HOSTILE_TEST.md and SPECTRAL_RETURN_REFINEMENT.md. This is strictly AUXILIARY MULTI-PLANE illumination.
+4. **Distant-torus operator support.** The exact axisymmetric torus CFIE tends to the actual 2D disk CFIE with L2 error O(A^-1/2), after retaining the opposite arc and logarithmic diagonal. Original plane illumination tends locally to an O(1) conical Bessel field, while complete axisymmetric local-source feedback is O(R^-1). Complete author derivation: TORUS_OPERATOR_TEST.md. This requires finite fixed cone parameters away from endpoints, fixed cross-section and separated normalized centers. No full three-dimensional inverse is claimed.
+
+The single current terminal gap is the nonlinear physical return from the torus-generated incidence AND Green-operator perturbation to two exact real whole walls sharing that same finite background. The old phase020/021 statements do not, by themselves, supply that extension.

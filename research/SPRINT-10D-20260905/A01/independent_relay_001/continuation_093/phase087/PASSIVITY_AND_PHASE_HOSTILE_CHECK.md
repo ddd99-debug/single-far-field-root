@@ -1,0 +1,13 @@
+# Hostile check: passive illumination, phase and spectral consistency
+
+AUTHOR_FOLLOWTHROUGH. This is a check against proposed objections to the already frozen proof, not additional carrying evidence or a new accepted theorem.
+
+The proposed O(1) local response and O(1/R) local feedback refer to different ACTUAL loads on the same finite remote torus collection. The original plane has modulus1 on each real torus. A central outgoing field with uniformly bounded fixed-sphere Cauchy data has O(1/R) boundary values there by its full Green representation. The same uniformly bounded axisymmetric combined-field inverse therefore yields different density sizes. Evaluation near the center integrates over torus area of order R against kernels of order1/R, so a plane-driven density can give an O(1) field. This is not a uniform operator gain on a fixed compact obstacle class; aperture and support grow with the selected finite R. The proof separately bounds all mutual torus interactions before applying these estimates.
+
+The local input is a regular Helmholtz function on the central complex neighborhood. Its imaginary net flux through a containing sphere is zero by Green's identity, as is true for every regular complex Helmholtz field there. That automatic property does not rule out approximation by another actual regular local field. No arbitrary incoming angular density is claimed measured or imposed. The torus radii are real geometric parameters and the density is always solved from the same plane.
+
+A full zero shell containing two independent real components requires a multiple real Dirichlet eigenspace. The candidate does not derive multiplicity from a farfield residual or use it as sufficient matching evidence. It starts from an explicit auxiliary l0/l3 doublet and supplies an actual complete real boundary inverse and analytic iteration; the whole shell equations themselves retain the spectral constraint. At the proposed physical joint root the exterior problem identifies the field, rather than selecting a free cavity eigenfunction.
+
+The degree uses continuous periodic real geometric parameters. No differentiability of their arccos parameterization is needed for finite-dimensional topological degree; each selected torus boundary is itself analytic. No variable complex phase branch is introduced, since the only arg is that of a fixed nonzero disk coefficient.
+
+These observations do not validate a missing operator estimate. The full uniform norm estimates, exact-width central inverse and local-input extension are the carrying statements under actual req1 verification. No positivity contradiction or acceptance is inferred from the absence of a simple energy objection.
