@@ -1,0 +1,7 @@
+# Primary source scope
+
+Actual native theorem searches are preserved; their hits did not supply the selected global physical sign theorem. No search snippet is a premise. Targeted memory search found old translation covariance, forward graph formulas and unrelated source/repair tests, not an inherited version of the present endpoint-elimination S argument. This is a limited deduplication, not a worldwide priority claim.
+
+Lakshtanov, arXiv:0810.3268v3, downloaded and extracted by A2 using existing tools; lead read setup pp2-3 and complete Theorem1 proof, especially equation6, plus surrounding definitions. For outgoing smooth exterior u, material-outward normal and amplitude u_infinity in exp(ikr)/r normalization, Im integral conjugate(u) partial_nu u=k||u_infinity||². Our f=4pi u_infinity gives k||f||²/(16pi²). The candidate independently reproduces the Green proof and does not import impedance coercivity or an inverse-control theorem. Complete local file: tasks/A2/primary/0810.3268.txt. PDF, extraction and actual retrieval receipts are preserved there.
+
+Web search identified the standard translation property in arXiv:2005.01541 and phaseless translation-invariance papers. Those identities are directly derived from actual own-domain uniqueness in the candidate; no unavailable full paper theorem is imported. The exact exposed web search return is WEB_TRANSLATION_SEARCH.json. No new literature result or priority is claimed.

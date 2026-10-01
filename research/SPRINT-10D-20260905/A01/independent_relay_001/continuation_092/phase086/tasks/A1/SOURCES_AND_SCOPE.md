@@ -1,0 +1,19 @@
+# Actual source work and dependency boundary
+
+Native MCP search was actually called twice. Exact exposed wrappers/structured results are SEARCH1_RAW.json and SEARCH2_RAW.json. Search 1 asked the full physical stationary-residual question; returned coefficient-inverse and slab partial-data theorems required different operators and many boundary inputs. None applies. Search 2 asked the actual translated-pair mechanism; returned arXiv:1907.05249 Theorem 4.1 (2D acoustic-elastic phase law), arXiv:1610.05855 Theorem 3.1 (rough-surface translation law), and arXiv:1610.05879 Theorem 2.2 (2D two-plane phaseless setting), together with an unrelated elastic medium theorem. Their different dimension, incident field or physical boundary problem prevent importing them as the present result. Their statements are not proof premises.
+
+Public web search identified David Colton, Joe Coyle and Peter Monk, *Recent Developments in Inverse Acoustic Scattering Theory*, University of Delaware primary-host PDF:
+
+https://udspace.udel.edu/bitstreams/aba7c14c-5cb1-4fdc-afb2-2fb2fa5ba136/download
+
+Initial tool opening returned its original text with definitions, 3D sound-soft Helmholtz exterior problem, outward material normal, Sommerfeld condition, fundamental solution exp(ikr)/(4πr), boundary representation (1.7), and its own far-field convention exp(ikr)u∞/r. Thus the present f equals 4π times that paper's u∞. Search output also exposed Theorem 4.3's full-far-field-operator Green identity and part of its proof, but full subsequent text retrieval timed out. Local PDF download was attempted with Invoke-WebRequest, curl and the already installed Python urllib; all failed TLS/EOF. No PDF was obtained or successfully extracted. An optional PyMuPDF import also failed because that package is not installed. No package or replacement runtime was installed.
+
+Accordingly this survey is background context only. It is NOT claimed fully read, locally extracted, or used for an imported theorem. The exact forward optical coefficient used in the selected proof is reconstructed entirely in PROOF.md §3 from the given actual scattered field and the directly retained C090 representation. No general scattering-operator identity is promoted to one-input inverse rigidity. The initial raw web result is preserved in SEARCH_WEB_RAW.json; actual tool errors are preserved in TOOL_ERRORS.json.
+
+The carrying local source is the pinned complete C090 statement/proof: complete own-exterior existence, outgoing uniqueness, smooth angular data, real finite-parameter graph derivatives and reciprocal kernel, with all components retained. C090 full proof §§1–8, its exact statement and actual return were read. Only its proved forward scope is used. The old return is not itself a premise.
+
+The nominated complete C091 req1 proof §§1–9, its statement/return, LEAD_ATTACK and A1 ATTEMPT_FULL, and both route reviews were read. The near-diagonal family is not used. The global authors' stress, incoming, backward and quotient arguments were inspected as prior author research, not inherited acceptance.
+
+C067 complete req2 statement/proof and its errata/contribution correction were read. C068 RESULT, complete bearing initial phase/Hessian proof sections, req2 core §§1–6 and additive rotation correction were read. Their older projected normal/common-wall objective differs from the present complete two-own-farfield objective; their exact local symbol and conditional seed limitations are comparison material. No unavailable continuation paper or old narrative is used.
+
+No worldwide novelty assertion is made. The actual project increment is the exact longitudinal/ transverse correlation derivative relation for the self-generated |f_D|² density and its consequence for the full current-normal Hessian at true whole-wall stationarity. All standard phase, flux, shape and Green identities are credited as reused groundwork.

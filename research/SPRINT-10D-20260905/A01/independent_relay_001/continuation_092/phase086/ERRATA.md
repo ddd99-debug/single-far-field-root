@@ -1,0 +1,7 @@
+# C092 errors and scope corrections
+
+1. One lead memory proof_steps record manually supplied utc=2026-10-01T09:29:00Z. This was not an actual time observation. The append-only correction records the true memory tool timestamp 2026-10-01T09:28:12.508559+00:00; do not use the manual field. No entry was erased or reset.
+2. Early large memory/text displays were truncated. Current carrying proofs were reread in bounded raw-string slices; object-inspection truncation is not proof access. Full exact staged input hashes matched before use.
+3. Some author/reviewer auxiliary scripts initially imported unavailable sympy, pypdf or fitz. Actual errors and successful permitted standard-library/pdftotext fallbacks are preserved in the role folders. No installation or runtime replacement occurred; no scattering numeric solve was run.
+4. V2 says the acute-forward condition is an explicit restriction. This means a retained additional hypothesis, NOT a claim that an actual physical pair violating it has been constructed or that its complement is nonempty. Individual positive optical imaginary parts alone do not logically establish its sign. No such missing physical countertest is invented.
+5. V1, V2, A2 saturation and lead follow-through have separate author/reviewer/service scopes. V1 independent review is not V2 acceptance; A2 has no independent/fresh verdict; later author calculations never inherit the selected service scope.
