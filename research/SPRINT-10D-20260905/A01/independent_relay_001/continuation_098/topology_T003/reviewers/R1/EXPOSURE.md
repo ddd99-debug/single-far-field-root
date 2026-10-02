@@ -1,0 +1,9 @@
+# R1 exposure and authority declaration
+
+Requested role: fresh NONAUTHOR R1, fork none, gpt-6-astra / ultra; backend execution identity UNKNOWN. The runtime exposed no independently attestable model identity or effort setting. No model helper, nested agent, verifier, Goal, Git, service, configuration, account, database or install action was issued. RH_MODE=RETHLAS_ONLY.
+
+Unavoidable ambient user instructions exposed the C097/topology_T002 authorization, preceding c018_topology/T001, same root-owned topology Goal/thread 01a0fb2c-a632-7ac3-bb69-45d6ec7d9611, C096 frozen repaired T/P/G/F, C095 manuscript, C064/canonical preservation, candidate E and author A/B/C route descriptions, C098 no-automatic-continuation label, and generic verdict vocabulary. None supplies a mathematical premise. No historical verdict about the present theorem was supplied or read.
+
+The allowed packet itself exposes C033/C096/C095 nondependency labels, V1/V2/V3 repair narrative, historical author/B default paths in both code files, a source_author_binding hash, and an alias manifest listing V1/V2 and diagnostic logs. Only V3 mathematical evidence in this packet is used. Those outside paths and historical artifacts were not opened. No other review, stage RESULT/RESUME, author directory, memory record or verifier output was read.
+
+Reads are confined to the allowed packet and R1 directory (plus tool-provided metadata/runtime version, not external file content). Initial file inventory also revealed the packet CHECKSUMS.sha256 filename; its contents were not read. All writes are under R1. The unavailable Python version probe returned exit 1 and no version text; Node v24.21.0 is available and will be used. No process was left by the version probe. This tooling failure is preserved here and does not affect the mathematics.

@@ -1,0 +1,28 @@
+'use strict';
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const dir=__dirname,own=path.dirname(dir),base=path.join(process.cwd(),'results/c018_topology/T003');
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const write=(name,b)=>fs.writeFileSync(path.join(own,name),b,{flag:'wx'});
+const read=(root,name)=>fs.readFileSync(path.join(root,name));
+const baseline=JSON.parse(read(dir,'PRESERVATION_BASELINE.json'));
+const check=(root,f)=>{if(sha(read(root,f.path))!==f.sha256)throw Error('preservation mismatch '+f.path);};
+for(const f of baseline.old_packet)check(path.join(base,'submission01_equator'),f);
+for(const f of baseline.original_r1)check(own,f);check(own,baseline.old_r1_checksum_file);
+const diff=JSON.parse(read(dir,'DIFF_EVIDENCE.json'));
+for(const f of diff.new_packet)check(path.join(base,'submission02_equator'),f);
+const stamp=new Date().toISOString();
+write('RUNTIME_SUBMISSION02.json',JSON.stringify({role:'R1',new_role_created:false,rh_mode:'RETHLAS_ONLY',recorded_utc:stamp,review_complete:true,returned_requests:[{operation:'submission02_audit/check_revision.cjs',exit_code:0,spawned_processes:0,yielded_session:false}],arithmetic_rerun:false,services_requested:[],nested_models_requested:[],owned_processes_pending:[],owned_requests_pending:[],prior_r1_files_unchanged:baseline.original_r1.length+1,submission01_files_unchanged:baseline.old_packet.length,submission02_files_unchanged:diff.new_packet.length,safe_to_return:true,finalization:'Synchronous local evidence finalizer; successful tool return must be observed before final response.'},null,2)+'\n');
+write('submission02_audit/PRESERVATION_FINAL.json',JSON.stringify({utc:stamp,original_r1_files_checked:baseline.original_r1.length+1,submission01_files_checked:baseline.old_packet.length,submission02_files_checked:diff.new_packet.length,all_unchanged:true,errors:[],pending:[]},null,2)+'\n');
+const newFiles=['ADDENDUM_SUBMISSION02.md','RUNTIME_SUBMISSION02.json',...fs.readdirSync(dir).map(n=>'submission02_audit/'+n)].sort();
+const archive=path.join(dir,'archive_text');fs.mkdirSync(archive);
+const aliases=[];
+for(const rel of newFiles){const b=read(own,rel);if(b.length>=900000)throw Error('unexpected large evidence file');const name='submission02_audit/archive_text/'+rel.replaceAll('/','__')+'.txt';write(name,b);aliases.push({source:rel,bytes:b.length,sha256:sha(b),concat_order:[name],reassembled_sha256:sha(read(own,name))});}
+write('submission02_audit/ARCHIVE_TEXT_MANIFEST.json',JSON.stringify({exact_bytes:true,maximum_part_bytes:900000,entries:aliases},null,2)+'\n');
+const evidence=[...newFiles,...aliases.map(e=>e.concat_order[0]),'submission02_audit/ARCHIVE_TEXT_MANIFEST.json'].sort().map(rel=>{const b=read(own,rel);return {path:rel,bytes:b.length,sha256:sha(b)};});
+const binding={role:'R1',same_nonauthor_context:true,verdict:'PROVED',scope:'complete literal revised K40 theorem and stated corollaries only',bound_utc:stamp,statement_path:'results/c018_topology/T003/submission02_equator/STATEMENT.md',statement_sha256:diff.statement_sha256,proof_path:'results/c018_topology/T003/submission02_equator/PROOF.md',proof_sha256:diff.revised_proof_sha256,old_statement_sha256:diff.statement_sha256,old_proof_sha256:diff.old_proof_sha256,original_r1_review_sha256:diff.original_r1_review_sha256,original_r1_binding_sha256:diff.original_r1_binding_sha256,submission02_binding_sha256:sha(read(path.join(base,'submission02_equator'),'BINDING.json')),revision_diff_sha256:diff.revision_diff_sha256,addendum_sha256:sha(read(own,'ADDENDUM_SUBMISSION02.md')),complete_diff_independently_verified:true,statement_proof_equivalent_in_scope:true,mathematical_hypotheses_changed:false,mathematical_dependencies_changed:false,mathematical_claim_changed:false,mathematical_proof_argument_changed:false,executable_code_changed:false,documentary_proof_bytes_changed:true,fence_payloads_exact:true,prior_independent_reconstruction_applies_after_new_reassessment:true,automatic_acceptance_transfer:false,arithmetic_rerun:false,first_new_unsupported_implication:null,reviewer_added_carrying_mathematics:false,required_new_carrying_mathematics:false,backend_execution_identity:'UNKNOWN',owned_requests_pending:[],files:evidence};
+write('BINDING_SUBMISSION02.json',JSON.stringify(binding,null,2)+'\n');
+const all=[...evidence.map(e=>e.path),'BINDING_SUBMISSION02.json'].sort();
+write('CHECKSUMS_SUBMISSION02.sha256',all.map(rel=>sha(read(own,rel))+'  '+rel).join('\n')+'\n');
+for(const f of baseline.old_packet)check(path.join(base,'submission01_equator'),f);
+for(const f of baseline.original_r1)check(own,f);check(own,baseline.old_r1_checksum_file);
+console.log(JSON.stringify({completed:true,addendum_sha256:binding.addendum_sha256,binding_sha256:sha(read(own,'BINDING_SUBMISSION02.json')),new_checksum_entries:all.length,old_files_preserved:true,arithmetic_rerun:false,pending_requests:[]}));
