@@ -1,0 +1,7 @@
+# C100 private archive guide
+
+Begin with RESULT.md. GLOBAL_RETURN_OR_OBSTRUCTION.md, STATEMENT.md and PROOF.md provide the complete scoped mathematical delivery; their detailed author dependencies, corrections, exact scripts and actual outputs are under topology_T005/. The immutable independent input is topology_T005/review_packet01/ and each nonauthor report, exposure, byte binding and reproduction is in topology_T005/reviews/R1/ or R2/. Read append-only scope/sign/provenance corrections with preserved drafts.
+
+ROOT_ADJUDICATION.json records exact files read and the limited evidence grade. FINAL_CONTROL_STATE.json and execution_evidence/ contain actual supported status reads and role closures; raw native events, private transcripts and complete configurations remain local. Public full papers/downloads are not included; identifiers and file hashes document noncarrying retrieval. Mathematical outputs are retained under byte-exact text aliases where necessary, not silently discarded as logs.
+
+The private publication helper uses a sole-parent commit based on 560a46045a1b415a566534b27744262057a8646d, an alternate index and a content allowlist. It does not rewrite the local branch/index, include the C064 ancestor, edit canonical or merge PR91. PREPARED.json/PUBLISHED.json/REMOTE_READBACK.json are post-freeze local receipts rather than self-referential entries in their own commit. Full immutable remote bytes are checked before final reporting. CI and publication have no mathematical acceptance meaning.
