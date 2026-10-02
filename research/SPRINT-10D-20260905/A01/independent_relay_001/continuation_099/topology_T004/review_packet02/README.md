@@ -1,0 +1,3 @@
+# Exact clarification object 02
+
+This object consists of immutable review_packet01 (manifest SHA256 168ceeb95bfcbba7eeaa38c0b1a4ff7bb5ba2833149ecb10ed81d93a8b679c9f) together with FINAL_CLARIFICATIONS.md and the exact updated lead documents listed here. It is a boundary-audit clarification, NOT a proof-service submission. No original packet or original report was edited. No peer verdict is provided. Independently inspect the exact clarification and its affected scope against the original complete proofs. Retain the original report and issue a separately named addendum with exact byte bindings. Do not add a carrying theorem or treat the clarification as an accepted proof. Public-paper packaging is operational only.

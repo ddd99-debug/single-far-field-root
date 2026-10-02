@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const b='results/c018_topology/T004',sha=x=>crypto.createHash('sha256').update(x).digest('hex'),read=p=>fs.readFileSync(p),json=p=>JSON.parse(read(p));
+const manifestRaw=read(b+'/review_packet02/MANIFEST.json');
+const expected='2c40bb1a797a33ce35eea343d8491c3187b0d37d862a21c7317008ccf67a425c';
+const entries=json(b+'/review_packet02/MANIFEST.json').entries.map(e=>{const v=read(b+'/review_packet02/'+e.path);return{path:'review_packet02/'+e.path,sha256:sha(v),bytes:v.length,ok:sha(v)===e.sha256&&v.length===e.bytes};});
+const reportPins={R1:'c2bcea40e58a433168aabd23943e4d2be4276b12fa93ed4e0d9ce8a3e187f7f0',R2:'045562e2ea5807a17267a44736118fee9adcf534c7284e4c90bdd9e77e27c366'};
+const reports=Object.entries(reportPins).map(([r,s])=>{const p=b+'/reviews/'+r+'/REPORT.md',v=read(p);return{path:p,sha256:sha(v),bytes:v.length,ok:sha(v)===s};});
+const addenda=['R1','R2'].map(r=>{const p=b+'/reviews/'+r+'/ADDENDUM_02.md',v=read(p);const state=json(b+'/reviews/'+r+'/FINAL_CONTROL_STATE_ADDENDUM02.json');return{role:r,path:p,sha256:sha(v),bytes:v.length,actual_control_state:state};});
+const aliases=json(b+'/ARCHIVE_EVIDENCE_INDEX.json').mathematical_aliases.map(a=>({source:a.source,sha256:sha(read(a.source)),reconstructed_sha256:sha(Buffer.concat(a.parts.map(p=>read(p.path)))),ok:sha(read(a.source))===a.sha256&&sha(Buffer.concat(a.parts.map(p=>read(p.path))))===a.sha256}));
+const reproduction=['reviews/R1/reproduction001/logs/exact_geometry_cost_v1.json','reviews/R2/reproduction01/logs/exact_geometry_cost_v1.json'].map(p=>({path:p,sha256:sha(read(b+'/'+p)),byte_identical:read(b+'/'+p).equals(read(b+'/authors/A/logs/exact_geometry_cost_v1.json'))}));
+const all_match=sha(manifestRaw)===expected&&entries.every(x=>x.ok)&&reports.every(x=>x.ok)&&aliases.every(x=>x.ok)&&reproduction.every(x=>x.byte_identical);
+const out={utc:new Date().toISOString(),clarification_manifest_sha256:sha(manifestRaw),all_match,entries,reports,addenda,aliases,reproduction,note:'Control-state semantics were read by lead and are recorded verbatim here; byte checks alone do not attest global queues or mathematical truth.'};
+fs.writeFileSync(b+'/evidence/FINAL_REVIEW_BINDINGS_CHECK.json',JSON.stringify(out,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({all_match,clarification_files:entries.length,original_reports_unchanged:reports.every(x=>x.ok),addenda:addenda.map(x=>({role:x.role,sha256:x.sha256})),geometry_reproductions:reproduction}));
+if(!all_match)process.exitCode=2;

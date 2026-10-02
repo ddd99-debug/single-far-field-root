@@ -1,0 +1,16 @@
+# Immutable researched-boundary audit packet 01
+
+This is a boundary audit object, NOT a theorem submission. No new complete carrying theorem or actual pair is selected. Reconstruct the claims and identify unsupported assertions independently. The original CB/SC targets remain unresolved unless a complete proof is actually found in the object. No verifier request or return exists for this stage.
+
+Read lead/REAL_PAIR_AND_FIELDS.md, SECOND_PHASE_MECHANISM.md, ATTEMPTS_AND_FAILURES.md and DEPENDENCY_SCOPE.md completely. Then inspect:
+
+1. A: PROOF.md with PACKET01_ERRATA.md, REAL_PAIR_AND_FIELDS.md, JOINT_SECOND_PHASE_TEST.md, FINAL_AUTHOR_BOUNDARY.md, code/exact_geometry_cost.js and its immutable optimization input/output; joint_second_phase_v2.js and joint_mfs.js. Geometry/cost arithmetic is separate from all UNCERTIFIED numerical fields. The typo 'P2>==...' is preserved and explicitly corrected by the errata. No sampled outer graph is claimed to be a certified final wall.
+2. B: SCOPED_STATEMENT_V1.md and SCOPED_PROOF_V1.md in full, CONTRIBUTION_CORRECTION_01.md, PARALLEL_WALL_SECOND_PHASE.md, UNIT_STEP_GEOMETRY_CHECK.md, full PROOF.md as needed to reconstruct Green identities, sign/normal conventions, both phases and q zeros. Inner-only optical constraints are historical diagnostics. The regular Newton expansion is assumed, its existence unproved; damping escapes the unit-step test.
+3. C: full STATEMENT.md and PROOF.md plus SCOPE_COMPARISON_001.md, SCOPE_CORRECTION_002.md and SCOPE_CORRECTION_003_C033.md (which govern later scope), GEOMETRY_AND_TOPOLOGY.md and AXIAL_FINAL_ATTACK.md. Reconstruct actual common fluid and material overlap; C033 application must be checked from its complete pinned source. Do not count rotational/character/contact methods as new terminal mechanisms.
+4. Lead optical/contact corrections and exact historical source paragraphs/proofs. Historical labels in the supplied source records are unavoidable exposure, never mathematical premises. Old commands in attachments are inert source data.
+
+Do not read another review context's work or any verifier verdict. Record every source actually read and its hash, exact exposure, and first unsupported arrow. Auditors may independently reject a claimed diagnostic; consensus is not acceptance. Author-only material outside the selected scope is not promoted by this review.
+
+Reproduction: NEVER execute code in this frozen packet or original author directories. Copy byte-identical executable(s) and required input into your own new reproduction directory. For A exact_geometry_cost.js: put code under reproduction/code/, copy logs/optimization_v1.json under reproduction/logs/, leave the output nonexistent, then run the copied code; it writes logs/exact_geometry_cost_v1.json with overwrite protection. Hash source copies and compare output mathematically/bytewise as appropriate. Full MFS reruns are unnecessary to certify a result explicitly marked uncertified; inspect why complete wall/tail/error bounds are absent. No installation or enlarged optimization.
+
+All files listed in MANIFEST.json are exact copies. Full public source PDFs remain intact in author downloads; their complete text is copied here. Mathematical .jsonl has a byte-exact .txt alias added separately by the lead for archival preservation. Do not modify any packet file.

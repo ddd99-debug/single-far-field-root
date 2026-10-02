@@ -1,0 +1,10 @@
+# R2 execution record
+
+- Initial read: packet README, manifest and complete four lead core documents. Native PowerShell SHA256/length loop checked all 152 entries without mismatch.
+- Created `audit_io.py` within R2. The attempted Python helper batch returned shell exit code 1 and no output. Command discovery found WindowsApps Python launchers, but no working Python execution was established. No Python-dependent result is claimed and no installation occurred. The unused source remains for an honest record.
+- Created and used `audit_io.js` with existing Node v24.21.0. Reads and source hashes were appended to `read_events.jsonl`; integrity checks went to `PACKET_INTEGRITY.json`.
+- Created fresh `reproduction01/` with overwrite-protected copies of only A's exact geometry executable and its immutable optimization input. Ran that copied geometry executable once, exit code 0. Standard output/error and the byte-identical generated JSON are retained. Copy and output hashes are in `reproduction01/REPRODUCTION_BINDINGS.json`.
+- Read A/B/C mathematics and complete relevant supplied historical proofs, with public-source text ranges recorded. No original MFS executable was run. No MFS code was imported into an executing audit script.
+- Ran `static_counterchecks.js` once, exit code 0: independent literal-decimal path arithmetic, exact integer contact/source constants, and selected saved-log summaries. It performs no scattering computation and confers no field certification.
+- One large public-source display was truncated; Borges-Lai definitions and the complete theorem proof were reread in smaller ranges. A later noisy search result was truncated, while the subsequent short source files were displayed; no theorem is based on an unseen search excerpt. Read extents retain the original events and rereads.
+- All shell/tool calls were synchronous and returned. No child context, background helper, review/verifier request, install, configuration change, Git or Goal action occurred. R2 files alone were written.

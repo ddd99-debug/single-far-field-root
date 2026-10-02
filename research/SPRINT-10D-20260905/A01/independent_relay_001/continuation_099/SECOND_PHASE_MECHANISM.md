@@ -1,0 +1,9 @@
+# Actual second-phase information and its limit
+
+The standard differential and one-phase implicit formulas are reused interfaces, not new C099 results. For the current actual inner solution and full outer test wall, L(h,t)=Kh+qt with both controls real. At q=0 the full complex residual equation persists. A perpendicular scalar equation away from q=0 does not establish smooth real divisibility through its zeros.
+
+The main analytic follow-through is in topology_T004/authors/B/PARALLEL_WALL_SECOND_PHASE.md and UNIT_STEP_GEOMETRY_CHECK.md. With the true a on the fixed ellipsoid and complete outgoing Lambda_0, A h=Im(conj(a)Lambda_0(ah)) satisfies integral h A h=gamma ||(P_0[ah])^infinity||^2, gamma=k/(16pi^2). This proves smooth-real injectivity only. A regular exact Newton expansion requires A h2=(1/3) div_Sigma Im(conj(a) grad_Sigma a), h_delta=delta^2 h2+O(delta^3), t_delta=-delta+delta^2(h2-H/2)+O(delta^3). H is div_Sigma nu. The strong uniform expansions are hypotheses, not proved existence of controls. Their undamped graph step has gap -H delta^2/2+O(delta^3)<0; fixed damping below one escapes. The actual RHS range/cost and a separated endpoint remain open.
+
+The fixed-outer optical annihilator psi_F=i(q-Lambda_in F) obeys (psi_F,Kh)_R=0 and (psi_F,F)_R=-M with M=gamma||f_--f_+||^2. This is old C089 optical-chord structure, now explicitly realized in these boundary variables. Joint outer motion supplies a nonzero scalar moment at actual parallel pairs; compensating that moment does not solve the complete function equation.
+
+A's actual approximate combined test goes beyond merely displaying L. Full motion exceeded the selected geometry and damping supplied only sampled, uncertified improvement. No full tail, physical-error, legal-neighborhood and repeated-correction budget has been established. The remaining positive-gap requirement is local to the selected nested strategy, not imposed on all original CB/SC counterpairs.
