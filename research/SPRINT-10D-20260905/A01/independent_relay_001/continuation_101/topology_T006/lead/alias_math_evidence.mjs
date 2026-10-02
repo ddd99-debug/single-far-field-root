@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const source='results/c018_topology/T006/authors/B/evidence/radial_exact_polynomials.output.json';
+const b=fs.readFileSync(source);
+const alias='results/c018_topology/T006/evidence/B_EXACT_RADIAL_POLYNOMIAL_OUTPUT.txt';
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+fs.writeFileSync(alias,b,{flag:'wx'});
+const record={source,alias,bytes:b.length,sha256:sha(b),byte_exact:sha(fs.readFileSync(alias))===sha(b),scope:'Six finite rational radial determinant polynomials only; not an infinite-tail or scattering certificate.',reproduction:'Read source script and execute Function(source)(); script uses exact BigInt rational coefficients. Preserve frozen source/output; reproduce in an independent current-stage directory.'};
+fs.writeFileSync('results/c018_topology/T006/evidence/B_MATH_ALIAS_BINDING.json',JSON.stringify(record,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify(record));

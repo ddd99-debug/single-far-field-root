@@ -1,0 +1,9 @@
+# C101 route assessment and one next decision
+
+The same native lead actually compared three purposes: full centered source forcing/cost, physical weighted radiating near-adjoint attack, and nonlinear finite-inner/all-outer exclusion. The source/cost and adjoint approaches were pushed beyond their first identities and met specific failures: retained plane-wave curvature term without real inverse, parameter rather than geometry cost, nonzero normalized adjoint defect with factorially small true forcing, and unproved deformed transfer. Neither provides the requested off-chart exact-range bound or a strict general obstruction.
+
+The independent nonlinear competitor eliminates the outer wall before analytic curve selection and tracks every pre-plane jet through the actual scattering problem. It adds a precise restriction beyond a finite-moment or first-derivative test, but stays in a local finite-inner class. The proof keeps all outer modes, not an approximation. An actual full plane response first generates an infinite transverse phase tail which every finite inner/source predecessor cannot cancel. There is no uniform-N radius; unrestricted inner motion is not excluded.
+
+Main gate remains unsatisfied: no controlled actual positive-t state outside the old chart with source-specific repair and cumulative legal geometry. A local theorem passing independent review/fresh does not provide that gate. Discovery therefore stopped after substantive competing calculations, without filling the 12h maximum or adding standard lemmas for labels.
+
+One recommended decision: abandon fixed finite-inner local return and require actual infinite-inner control/cost for the complete p phase tail before another continuation commitment. This is a scheme-specific research decision, not a reduction of all CB/SC geometry or a prediction of a counterexample. No automatic next stage.

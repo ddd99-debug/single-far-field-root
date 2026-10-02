@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const stage=path.resolve('results/c018_topology/T006');
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const read=p=>JSON.parse(fs.readFileSync(path.join(stage,p),'utf8'));
+const s=read('STATE_DELTA.json');if(s.safe_to_pause!==true||s.owned_requests_pending!==0||s.verification_service_pending!==0)throw Error('not safe');
+const required=['RESULT.md','STATEMENT.md','PROOF.md','ACTUAL_STATE_DOMAIN.md','SOURCE_SPECIFIC_ESTIMATE.md','GEOMETRY_VS_GAUGE_COST.md','INCIDENT_CONTROL_ENDPOINT.md','DEPENDENCY_SCOPE.md','ATTEMPTS_AND_FAILURES.md','REUSE_MAP.md','REVIEW_COVERAGE.md','COMPUTATION_ACCOUNT.md','ROLE_REGISTRY.md','ROLE_EXPOSURE.md','REQUEST_REGISTRY.json','RESUME.md','PAUSE_HANDOFF.md','STATE_DELTA.json','DEPENDENCY_GRAPH.mmd','CHECKSUMS.sha256'];
+for(const p of required)if(!fs.statSync(path.join(stage,p)).size)throw Error('empty '+p);
+const checksum=fs.readFileSync(path.join(stage,'CHECKSUMS.sha256'));
+let count=0;for(const line of checksum.toString('utf8').trim().split(/\r?\n/)){
+ const m=line.match(/^([0-9a-f]{64})\s+(.+)$/i);if(!m)throw Error('checksum format');const p=path.resolve(stage,m[2]);
+ if(!p.startsWith(stage+path.sep))throw Error('checksum outside current stage');if(sha(fs.readFileSync(p))!==m[1].toLowerCase())throw Error('checksum mismatch '+m[2]);count++;
+}
+const files=['submission01/STATEMENT.md','submission01/PROOF.md','reviews/R1/REPORT.md','reviews/R2/REPORT.md','verification01/REQUEST.json','verification01/RESPONSE.json','verification01/FINAL_BINDING.json','evidence/FINAL_INTEGRITY.json','evidence/FINAL_REVIEW_INTEGRITY.json','RESULT.md','STATE_DELTA.json'].map(p=>({path:p,sha256:sha(fs.readFileSync(path.join(stage,p)))}));
+const ready={utc:new Date().toISOString(),problem_id:'c018_topology/T006',stage:'C101',native_lead:'01a0fb2c-a632-7ac3-bb69-45d6ec7d9611',predecessor:'c018_topology/T005',baseline:'31e2f8d81b27c189c7e67a2755442c879aa2b6de',safe_to_pause:true,terminal_verdict:'CHECKPOINT',contribution_status:'NO_NEW_TERMINAL_BRIDGE',CB:'UNRESOLVED',SC:'UNRESOLVED',accepted_scope:'Exact local finite-inner / arbitrary nearby smooth outer physical exclusion in submission01 only',off_chart_actual_forcing_geometric_cost:'NOT_ESTABLISHED',evidence:'Two independent fresh NONAUTHOR reports; one exact verify_proof_service return correct; NOT_FORMALIZED',authors_returned_closed:3,reviewers_returned_closed:2,actual_service_submissions:1,actual_service_pending:0,owned_pending_requests:[],hidden_global_queue:'UNKNOWN',backend_execution_identity:'UNKNOWN',requested_model:'gpt-6-astra',requested_reasoning_effort:'ultra',first_open_arrow:s.first_open_arrow,next_decision:s.next_decision,write_scope_exception:'Five original R2 review files remain untouched in workspace-root reviews/R2 after abbreviated lead prompt; byte-exact current-stage copies bound by evidence/R2_PATH_PRESERVATION.json. Root owns disposition.',goal_status:'Not queried, changed or attested by mathematical lead; root performs supported pause/readback',publication:'None by mathematical lead; public full papers/extractions LOCAL_ONLY; root owns archive/readback',no_automatic_next_stage:true,checksum_entries_verified:count,checksums_sha256:sha(checksum),files};
+fs.writeFileSync(path.join(stage,'FINAL_READY.json'),JSON.stringify(ready,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({final_ready_path:path.join(stage,'FINAL_READY.json'),safe_to_pause:true,owned_pending:0,checksum_entries_verified:count,checksums_sha256:ready.checksums_sha256,final_ready_sha256:sha(fs.readFileSync(path.join(stage,'FINAL_READY.json')))}));

@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const stage=path.resolve('results/c018_topology/T006');
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const read=p=>fs.readFileSync(path.join(stage,p));
+const req=JSON.parse(read('verification01/REQUEST.json').toString('utf8'));
+const ret=JSON.parse(read('verification01/RESPONSE.json').toString('utf8'));
+const body=ret.structuredContent||JSON.parse(ret.content.find(x=>x.type==='text').text);
+const packet='submission01';
+const exact={statement:Buffer.from(req.statement,'utf8').equals(read(packet+'/STATEMENT.md')),proof:Buffer.from(req.proof,'utf8').equals(read(packet+'/PROOF.md'))};
+const reports=[{role:'R1',path:'reviews/R1/REPORT.md',expected:'ba8f9891488d1861cd35cd6a4a1f9e422c2b26858b39dfa46f84e560c0cf17ef'},{role:'R2',path:'reviews/R2/REPORT.md',expected:'57522af673ca695af9e9f10d508b269959c7875f25cd138138696751dcb77e4d'}].map(x=>({...x,sha256:sha(read(x.path)),match:sha(read(x.path))===x.expected}));
+const files=['verification01/REQUEST.json','verification01/REQUEST_BINDING.json','verification01/REVIEW_GATE.json','verification01/CALL_STARTED.json','verification01/RESPONSE.json','verification01/CALL_RETURNED.json',packet+'/STATEMENT.md',packet+'/PROOF.md'].map(p=>({path:p,bytes:read(p).length,sha256:sha(read(p))}));
+const record={utc:new Date().toISOString(),packet,actual_service_submissions:1,actual_service_pending:0,literal_service_verdict:body.verdict,tool_is_error:ret.isError===true,critical_errors:body.verification_report?.critical_errors,gaps:body.verification_report?.gaps,exact_request_matches_frozen_bytes:exact,echoed_statement_matches_request:body.statement===req.statement,files,reports,formalization:'NOT_FORMALIZED',scope:'Only local finite-inner/unrestricted-outer physical exclusion',CB:'UNRESOLVED',SC:'UNRESOLVED',new_terminal_bridge:false,service_internal_audits:'Mentioned only by service report; not separately observed or counted as native reviewer contexts',backend:'UNKNOWN'};
+fs.writeFileSync(path.join(stage,'verification01','FINAL_BINDING.json'),JSON.stringify(record,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify(record,null,2));
+if(!exact.statement||!exact.proof||reports.some(x=>!x.match))process.exitCode=1;
