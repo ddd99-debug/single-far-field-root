@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const stage=path.resolve('results/c018_topology/T007');
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const read=p=>fs.readFileSync(p);
+const json=p=>JSON.parse(read(p).toString('utf8').replace(/^\uFEFF/,''));
+function walk(p){return fs.readdirSync(p).sort().flatMap(n=>{const f=path.join(p,n);return fs.statSync(f).isDirectory()?walk(f):[f];});}
+const integrity=json(path.join(stage,'evidence/FINAL_INTEGRITY.json'));
+if(!integrity.pass)throw new Error('Final integrity did not pass');
+const memory=json(path.join(stage,'evidence/MEMORY_BINDING.json'));
+if(memory.files.some(x=>sha(read(path.resolve(x.path)))!==x.sha256))throw new Error('Memory changed after binding');
+const out=path.join(stage,'CHECKSUMS.sha256');
+if(fs.existsSync(out)||fs.existsSync(path.join(stage,'FINAL_READY.json')))throw new Error('Seal/readiness already exists');
+const rows=walk(stage).filter(p=>!['CHECKSUMS.sha256','FINAL_READY.json'].includes(path.relative(stage,p).replaceAll('\\','/'))).map(p=>({path:path.relative(stage,p).replaceAll('\\','/'),bytes:read(p).length,sha256:sha(read(p))})).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+fs.writeFileSync(out,rows.map(x=>x.sha256+'  '+x.path).join('\n')+'\n',{flag:'wx'});
+const parsed=read(out).toString('utf8').trimEnd().split('\n').map(line=>{const m=line.match(/^([a-f0-9]{64})  (.+)$/);if(!m)throw new Error('Invalid generated checksum');return {path:m[2],sha256:m[1]};});
+const mismatches=parsed.filter(x=>sha(read(path.join(stage,x.path)))!==x.sha256);
+const names=['RESULT.md','STATEMENT.md','PROOF.md','COMPUTATION_ACCOUNT.md','ROLE_REGISTRY.md','STATE_DELTA.json','CHECKSUMS.sha256','evidence/FINAL_INTEGRITY.json','evidence/MEMORY_BINDING.json','evidence/ACCOUNT_CORRECTION_BINDING.json'];
+const bindings=Object.fromEntries(names.map(p=>[p,{bytes:read(path.join(stage,p)).length,sha256:sha(read(path.join(stage,p)))}]));
+const result={utc:new Date().toISOString(),pass:mismatches.length===0,files_bound:rows.length,checksum_readback_mismatches:mismatches.length,excluded_from_digest:['CHECKSUMS.sha256','FINAL_READY.json'],memory_binding_unchanged:true,bindings};
+console.log(JSON.stringify(result));
+if(mismatches.length)process.exitCode=1;
