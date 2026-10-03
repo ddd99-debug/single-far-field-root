@@ -1,0 +1,3 @@
+# Exact review object
+
+Read STATEMENT.md and FULL_PROOF.md completely. The latter includes both full proofs, exact scope and the full internal torus source. Independently reconstruct both claims and their complete physical, operator, topology and source obligations. No prior verdict is provided. No numerical certificate is used. Do not read author status files, historical/current reviews, service records or a peer report before freezing your first report. Bind every file by SHA256 in your report. Record any accidental exposure. A diagnosed gap requires lead-authored repair and a new immutable packet; do not write a carrying repair and accept it yourself.
