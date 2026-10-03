@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const [source,startArg,endArg]=process.argv.slice(2);
+const cwd=path.resolve('.'),p=path.resolve(source),r=path.relative(cwd,p);
+if(r.startsWith('..')||path.isAbsolute(r))throw new Error('Read outside workspace');
+const b=fs.readFileSync(p),lines=b.toString('utf8').split(/\r?\n/);
+const start=startArg?Number(startArg):1,end=endArg?Math.min(Number(endArg),lines.length):lines.length;
+if(start<1||end<start)throw new Error('Invalid lines');
+const rec={utc:new Date().toISOString(),path:r.replaceAll('\\','/'),sha256:crypto.createHash('sha256').update(b).digest('hex'),bytes:b.length,total_lines:lines.length,start,end};
+fs.appendFileSync('results/c018_topology/T008/evidence/LEAD_READ_LOG.jsonl',JSON.stringify(rec)+'\n');
+console.log(JSON.stringify(rec));
+for(let i=start-1;i<end;i++)console.log((i+1)+': '+lines[i]);
