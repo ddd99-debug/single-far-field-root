@@ -1,0 +1,13 @@
+# Current literature and historical account
+
+Lead used one generic native search_arxiv_theorems request and one generic web fallback for differentiable parameter dependence in analytic-scale Newton iterations. Returned abstract Newton/Nash-Moser statements are navigation only and are not imported. Exact raw returns are LOCAL_ONLY in execution_evidence/LEAD_SEARCH_001_LOCAL_ONLY.json. No downloaded source theorem is yet a carrying dependency.
+
+Root supplied Bierstone–Milman1988 PDF/text locally under current refs/.public_local_only and an author-level rectilinearization-to-arc proposal. The lead read the proposal, but has not yet imported a theorem from the paper. Theorem0.2 is rectilinearization, not literally a curve-selection statement. Author B has been directed to the actual full primary source if that alternative becomes useful. Genuine analyticity of d would still be required.
+
+Full C095 central, infinite_inverse, analytic_foundations, certificate, corrected ERRATUM_1364 and newly staged editorial_scope have been read. All directed C104 S/P/RESULT/RESUME/scope/attempts and A spectral repair originals, C102 B local-selection/source-specific/source-lambda originals and C103 baseline/core/B full core original have been read. Verdict labels were exposed in history-aware navigation and are not mathematical premises. No reviewers exist yet.
+
+## Lead primary-source reading update, 2026-10-03 15:06 UTC
+
+The lead read Bierstone--Milman (1988), Theorem0.2, definitions2.1,3.1,5.4, its full proof on printed pp32--33, the full neighboring Lemma5.3 proof, Theorem5.1 proof and Corollary4.9 proof in the supplied extracted text. Theorem0.2's exact formulas were independently inspected in a local render of PDF page3 (printed p6); the quadrant definition and proof were inspected in PDF pages29--30 (printed pp32--33). The theorem is rectilinearization of a finite-dimensional subanalytic subset, with finite analytic maps, compact preimage covering sets and unions of quadrants. It is not an infinite-dimensional wall-space theorem and is not literally a curve-selection statement.
+
+The compact-preimage/quadrant arc derivation is conditional on the ACTUAL d being analytic. No application to the physical section is claimed until that premise is proved. The external paper is identified by DOI10.1007/BF02699126 and Numdam PMIHES_1988__67__5_0; no arXiv identifier is asserted. Source PDF/text and all local render images remain LOCAL_ONLY, excluded from reviewer packets and intended private mathematical archive. A stage-authored statement/application proof may cite this source without copying its corpus.

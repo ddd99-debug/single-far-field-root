@@ -1,0 +1,16 @@
+# Attempts, failures and preserved corrections
+
+1. Analytic individual iterates plus convergence do not prove an analytic limit. The finite-C2 shrinking-disk/finite-difference route was developed and retained; it does not authorize analytic arc selection. The selected stronger proof separately establishes the full uniform complex operator estimate, paired flux and one common external domain. Independent reconstruction is pending.
+2. Real flux positivity cannot be transferred to complex parameters. The new two-slot bilinear identity uses SAME complex geometry/Q, fixed-coefficient reflection and nonzero scalar -8pi i b²v alpha. Conjugating moving Q or dropping weighted area is invalid.
+3. A finite-band seed multiplier does not make the full deformed multiplier finite-band. The exact Q^-N transport controls the complete remainder; the shifted high rows and both low rows remain. The normalized Y basis adds the fixed shift factor; the exact formulas use the original P_l convention.
+4. Endpoint determinant signs do not prove a simple root. B's exact old-data analysis identifies an unresolved signed derivative/curvature inequality. A crude unsigned bound is too weak. No simple root or decimal coordinates were manufactured; the actual analytic arc avoids that premise.
+5. c_sec is not the physical response core C_S. The actual shifted Q-response matrix, weighted constant and recovered real center are retained in the final packet. The source derivative is counted once.
+6. Geometry has a factor t because its seed is parameter-independent; the seed outgoing field/source does not. Source/field rates are only integrable in general. A C3 geometry bound alone does not control an analytic normalized inverse; the local operator budget uses a fixed-space composite analytic map.
+7. Packet01 was an initial unreviewed assembly with stale internal cross-references/conditional-scope prose. It is preserved unchanged. Packet02 corrects those references and binds the first independent review object. No service call or rejection attaches to packet01.
+8. Python's silent unsuccessful small-algebra attempt, a missing optional py lookup, a nonexistent navigation-path read, and an account-edit patch mismatch are tool/operational errors, not mathematical rejection. Sources/empty returns and error records remain. No installs or workarounds occurred.
+
+No proof of impossibility follows from the missing G2 range estimate. No new terminal bridge is claimed. The only proposed carrying result is the complete local G1 chain under review.
+
+9. Root identified ambiguous global-H1 wording in packet02 statement conclusion1. Packet03 explicitly restricts H1 to the fixed truncated exterior with exact outer DtN; the full outgoing reconstruction remains separate. This matches the existing Part V proof and is a scope clarification, not a global weighted-H1 theorem. Both packets and reviewer notification returns are preserved.
+
+Final classification: packet03 passed both independent reconstructions and the one actual verifier call. There was no mathematical service rejection, timeout or repair resubmission. The earlier packet02 global-H1 interpretation remains explicitly excluded. The unresolved simple-root attempt and every earlier conditional proof remain author history, not retroactively accepted in full. G2 remains the first open arrow beyond local G1.

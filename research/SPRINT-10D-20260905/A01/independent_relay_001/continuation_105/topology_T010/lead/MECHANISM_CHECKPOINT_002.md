@@ -1,0 +1,11 @@
+# C105 concrete mechanism checkpoint before90min
+
+Saved 2026-10-03 approximately15:51UTC, T0=14:22:02, gate15:52:02. The earlier mechanism checkpoint and all author derivations are preserved.
+
+Actual object: the complete selected C095 affine-input augmented section, not a assumed differentiable zero graph. The candidate new estimate is uniform smallness of the full complexified normalized augmented operator on the actual shifted weighted spaces, independent of the shrinking loss delta. The proof retains same-Q reflected companions, the full output multiplier remainder, both control columns, both boundary normals and complete head/tail feedback. Bilinear paired Green gives the nonzero weighted scalar needed for a complex quadratic majorant. One fixed external parameter domain then supports uniform convergence at a positive final spatial width.
+
+The actual core d=c_sec/t is consequently analytic in this candidate. Old exact small-positive-t zeros and endpoint invertibility supply an accumulation point; the fully checked primary finite-dimensional rectilinearization argument produces a ramified arc without a simple-root assumption. B's actual root derivative route remains unresolved and its failed unsigned majorant is retained.
+
+Positive-state follow-through is explicit: s0=s_*/4, t0=t(s0), actual selected state; complete C_S versus c_sec bridge with shifted Q_j,z, weighted constant and recovered center; bounded wall/center majorant V, separate integrable source/full-field budget; finite delta_s from real geometry/operator/source margins; both exact walls and outgoing response at the endpoint; radial ball topology and degree7 temporal differentness. This is G1 within OLD SECTION, not G2. The carried forcing is the particular full derivative of (1-t)q_z+t p with its determined real rates, not arbitrary p forcing.
+
+Three authors have returned and close_agent completed for each. Two fresh nonauthors are independently reviewing the exact packet03, following an explicitly disclosed H1 truncated-domain clarification from packet02. No service call yet. New float scattering/scans/optimization0. Two small exact author rational products, no old certificate replay. CB/SC remain unresolved. First unproved route arrow: a protected actual state region and continuation bounds beyond old SECTION. No FINAL_READY and no automatic C106.
