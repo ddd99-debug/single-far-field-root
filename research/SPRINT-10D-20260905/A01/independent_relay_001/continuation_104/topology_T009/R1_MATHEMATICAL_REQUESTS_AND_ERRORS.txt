@@ -1,0 +1,15 @@
+1. Source write: exact_algebra.py through apply_patch; returned {}.
+2. Exec command exactly:
+python -I -S 'results/c018_topology/T009/reviews/R1/exact_algebra.py' 2>&1 | Tee-Object -FilePath 'results/c018_topology/T009/reviews/R1/exact_algebra_output.txt'
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Response:
+{"chunk_id":"a67afe","wall_time_seconds":0.2742091,"exit_code":9009,"original_token_count":0,"output":""}
+3. First JavaScript source-wrapper request failed at parse time with:
+Script error:
+SyntaxError: Unexpected identifier '$'
+The cause was two unescaped inner template literals in a String.raw template. This failure made no filesystem write and ran no arithmetic.
+4. Corrected source write: exact_algebra.js through apply_patch; returned {}.
+5. Successful execution request exactly:
+try { const out = Function(load("R1ExactJS"))(); store("R1ExactOutput",out); text(out); } catch(e){store("R1ExactError",String(e));text(String(e));}
+R1ExactJS was exactly the body of exact_algebra.js. Full successful output is exact_algebra_v8_output.txt.
+Reproduction: run the saved body as a JavaScript Function body in a BigInt-capable V8 runtime. The function returns the output string. It has no network/filesystem side effects or project-code dependencies.

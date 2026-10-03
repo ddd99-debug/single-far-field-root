@@ -1,0 +1,121 @@
+{
+  "role": "R1",
+  "packet": "submission02",
+  "history_visibility": "Bound statement/proof/metadata only; own artifacts and own append receipts.",
+  "tools_used": [
+    "functions.exec",
+    "exec_command (PowerShell)",
+    "apply_patch",
+    "mcp__reasoning_agent__memory_append"
+  ],
+  "metadata_discovery": "Filtered ALL_TOOLS for memory capability declarations; later filtered agent send/close names, which returned no matches. No agent lifecycle call was made.",
+  "shell_requests": [
+    {
+      "purpose": "Initial binding",
+      "command": "Get-Location\nGet-Item -LiteralPath 'results/c018_topology/T009/submission02/STATEMENT.md','results/c018_topology/T009/submission02/SERVICE_PROOF.md','results/c018_topology/T009/submission02/BINDING.json','results/c018_topology/T009/submission02/CHECKSUMS.sha256' | Select-Object FullName,Length\nGet-FileHash -Algorithm SHA256 -LiteralPath 'results/c018_topology/T009/submission02/STATEMENT.md','results/c018_topology/T009/submission02/SERVICE_PROOF.md'\nGet-Content -Raw -LiteralPath 'results/c018_topology/T009/submission02/BINDING.json'\nGet-Content -Raw -LiteralPath 'results/c018_topology/T009/submission02/CHECKSUMS.sha256'",
+      "exit_code": 0,
+      "result": "Hashes match; four named files only."
+    },
+    {
+      "purpose": "Combined exact input read",
+      "command": "Get-Content -Raw -LiteralPath 'results/c018_topology/T009/submission02/STATEMENT.md'\nGet-Content -Raw -LiteralPath 'results/c018_topology/T009/submission02/SERVICE_PROOF.md'",
+      "exit_code": 0,
+      "result": "Raw response saved; combined functions display truncated, subsequently repaired by full numbered reads."
+    },
+    {
+      "purpose": "Numbered proof lines 1-230",
+      "command": "$r1Lines = Get-Content -LiteralPath 'results/c018_topology/T009/submission02/SERVICE_PROOF.md'\nfor ($r1Index = 0; $r1Index -lt $r1Lines.Count; $r1Index++) { if ($r1Index -ge 0 -and $r1Index -lt 230) { '{0:D4}: {1}' -f ($r1Index+1),$r1Lines[$r1Index] } }",
+      "exit_code": 0
+    },
+    {
+      "purpose": "Remaining proof lines and full numbered statement",
+      "command": "$r1Lines = Get-Content -LiteralPath 'results/c018_topology/T009/submission02/SERVICE_PROOF.md'\nfor ($r1Index = 230; $r1Index -lt $r1Lines.Count; $r1Index++) { '{0:D4}: {1}' -f ($r1Index+1),$r1Lines[$r1Index] }\n$r1Statement = Get-Content -LiteralPath 'results/c018_topology/T009/submission02/STATEMENT.md'\nfor ($r1Index = 0; $r1Index -lt $r1Statement.Count; $r1Index++) { 'S{0:D3}: {1}' -f ($r1Index+1),$r1Statement[$r1Index] }",
+      "exit_code": 0
+    },
+    {
+      "purpose": "Owned output directory creation",
+      "command": "$r1Target = Join-Path (Get-Location).Path 'results/c018_topology/T009/reviews/R1'\nif (-not (Test-Path -LiteralPath $r1Target)) { New-Item -ItemType Directory -Path $r1Target | Out-Null }\nGet-ChildItem -LiteralPath $r1Target -File | Select-Object Name,Length",
+      "exit_code": 0,
+      "result": "Directory empty."
+    },
+    {
+      "purpose": "Attempted exact Python algebra",
+      "command": "python -I -S 'results/c018_topology/T009/reviews/R1/exact_algebra.py' 2>&1 | Tee-Object -FilePath 'results/c018_topology/T009/reviews/R1/exact_algebra_output.txt'\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }",
+      "response": {
+        "chunk_id": "a67afe",
+        "wall_time_seconds": 0.2742091,
+        "exit_code": 9009,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "purpose": "End-of-review binding recheck",
+      "command": "$r1Packet = 'results/c018_topology/T009/submission02'\nGet-Date -AsUTC -Format o\nGet-FileHash -Algorithm SHA256 -LiteralPath \"$r1Packet/STATEMENT.md\",\"$r1Packet/SERVICE_PROOF.md\",\"$r1Packet/BINDING.json\",\"$r1Packet/CHECKSUMS.sha256\" | Select-Object Path,Hash | ConvertTo-Json",
+      "response": {
+        "chunk_id": "b93e41",
+        "wall_time_seconds": 0.1855651,
+        "exit_code": 0,
+        "original_token_count": 310,
+        "output": "2026-10-03T12:22:05.3425624Z\r\n[\r\n  {\r\n    \"Path\": \"G:\\\\RH_A01_20260908_001\\\\publication\\\\research\\\\SPRINT-10D-20260905\\\\A01\\\\independent_relay_001\\\\continuation_097\\\\native\\\\generation\\\\results\\\\c018_topology\\\\T009\\\\submission02\\\\STATEMENT.md\",\r\n    \"Hash\": \"A27E3528D325339DC9671CB58EFD71A44B72CDC37B22BCA818638C4B956CC20C\"\r\n  },\r\n  {\r\n    \"Path\": \"G:\\\\RH_A01_20260908_001\\\\publication\\\\research\\\\SPRINT-10D-20260905\\\\A01\\\\independent_relay_001\\\\continuation_097\\\\native\\\\generation\\\\results\\\\c018_topology\\\\T009\\\\submission02\\\\SERVICE_PROOF.md\",\r\n    \"Hash\": \"22C14AB78D639AA648F21DD9262E32CF568DAFAFCE176CB3954FDE6A3919E3F5\"\r\n  },\r\n  {\r\n    \"Path\": \"G:\\\\RH_A01_20260908_001\\\\publication\\\\research\\\\SPRINT-10D-20260905\\\\A01\\\\independent_relay_001\\\\continuation_097\\\\native\\\\generation\\\\results\\\\c018_topology\\\\T009\\\\submission02\\\\BINDING.json\",\r\n    \"Hash\": \"FD8E453EF69097A3A431F5EF42B38515CB049162520CF2C4587C9F26437F1A12\"\r\n  },\r\n  {\r\n    \"Path\": \"G:\\\\RH_A01_20260908_001\\\\publication\\\\research\\\\SPRINT-10D-20260905\\\\A01\\\\independent_relay_001\\\\continuation_097\\\\native\\\\generation\\\\results\\\\c018_topology\\\\T009\\\\submission02\\\\CHECKSUMS.sha256\",\r\n    \"Hash\": \"32C2B11D4B7A1E0B67990B902D53F84E9F1B42548A8E9339CEE028F7C22E3059\"\r\n  }\r\n]\r\n"
+      }
+    },
+    {
+      "purpose": "First report hash and freeze timestamp",
+      "command": "$r1Report = Get-Item -LiteralPath 'results/c018_topology/T009/reviews/R1/FIRST_REPORT.md'\n[pscustomobject]@{ path=$r1Report.FullName; bytes=$r1Report.Length; sha256=(Get-FileHash -Algorithm SHA256 -LiteralPath $r1Report.FullName).Hash.ToLowerInvariant(); frozen_utc=(Get-Date -AsUTC -Format o) } | ConvertTo-Json",
+      "response": {
+        "chunk_id": "6f1ac4",
+        "wall_time_seconds": 0.1874508,
+        "exit_code": 0,
+        "original_token_count": 91,
+        "output": "{\r\n  \"path\": \"G:\\\\RH_A01_20260908_001\\\\publication\\\\research\\\\SPRINT-10D-20260905\\\\A01\\\\independent_relay_001\\\\continuation_097\\\\native\\\\generation\\\\results\\\\c018_topology\\\\T009\\\\reviews\\\\R1\\\\FIRST_REPORT.md\",\r\n  \"bytes\": 30509,\r\n  \"sha256\": \"0edf5756f48919fe99fc1b5d32446a5cc337dd33e0987eb75edeadc9b6b0f535\",\r\n  \"frozen_utc\": \"2026-10-03T12:27:52.1398997Z\"\r\n}\r\n"
+      }
+    }
+  ],
+  "exact_v8_execution": {
+    "source": "exact_algebra.js",
+    "request": "try { const out = Function(load(\"R1ExactJS\"))(); store(\"R1ExactOutput\",out); text(out); } catch(e){store(\"R1ExactError\",String(e));text(String(e));}",
+    "output": "exact_algebra_v8_output.txt",
+    "first_failed_wrapper": "failed_js_request.txt",
+    "first_failure": "SyntaxError: Unexpected identifier '$'"
+  },
+  "append_only_memory": [
+    {
+      "channel": "events",
+      "event": "independent_review_started",
+      "returned_utc": "2026-10-03T12:11:29.219924+00:00",
+      "status": "ok"
+    },
+    {
+      "channel": "verification_reports",
+      "event": "independent_reconstruction_interim",
+      "returned_utc": "2026-10-03T12:14:39.188878+00:00",
+      "status": "ok"
+    },
+    {
+      "channel": "verification_reports",
+      "event": "reconstruction_before_first_report",
+      "returned_utc": "2026-10-03T12:21:06.294710+00:00",
+      "status": "ok"
+    },
+    {
+      "channel": "verification_reports",
+      "event": "first_report_frozen",
+      "receipt": "memory_freeze_receipt.json"
+    }
+  ],
+  "files_written": "Only this R1 directory, plus explicitly authorized role-tagged append-only memory entries. No preexisting input or report overwritten.",
+  "pending_mathematical_requests": [],
+  "pending_administrative": "Final owned checksum/readback, final reply, lead close_agent.",
+  "not_performed": [
+    "descendants",
+    "verification-service",
+    "public retrieval",
+    "other reports",
+    "Goal/Git/GitHub",
+    "accounts/config/services/DB",
+    "archive",
+    "new numerical scattering",
+    "installs"
+  ]
+}
