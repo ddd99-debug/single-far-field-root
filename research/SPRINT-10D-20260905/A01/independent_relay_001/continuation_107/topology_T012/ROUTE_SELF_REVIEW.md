@@ -1,0 +1,11 @@
+# Route self-review at the researched boundary
+
+The first required C106 corpus gate was saved before physical discovery. The lead independently reconstructed conclusive B predecessor substitutions, read relevant complete actual-source predecessors, and supplied one finite object for N's targeted follow-up. P/A started after the first gate and relevant lead source screen; N's additional exact-device follow-up completed after their launch. No complete semantic or novelty clearance was asserted or required to test the object. The final three metadata corrections change copy provenance only.
+
+The physical competition retained one shared whole-connected finite geometry and the exact original plane. The construction lane attempted global real outer elimination and regularization; the counterattack used the actual full adjoint, radiation pairing and complete shell rather than a free complex load. The lead derived the correct two-exterior response and directly tested a restrictive source-preserving field reduction. The unresolved all-mode source equation, not a topology or matrix surrogate, remained central.
+
+There is no small residual, actual inverse cost, lawful Newton step, root-preserving bridge, or original endpoint. A fixed regularization's failure is a consequence of an old annihilator. The restricted field and shell tests do not exclude the full pair or make a new terminal mechanism. Repeating these calibrations would not supply the missing source input, so the route stops at this substantive boundary before the maximum clock allowance. The window is a maximum, not a duty to consume four hours.
+
+No whole-CB uniqueness claim, SC reduction, thin-tube degree transfer, old axial inverse, discarded cap/source, nonaxisymmetric mode truncation or free loop amplitude is adopted. No library installation, floating field computation or old certificate replay was used. No artificial independent review/service request was made to turn preparation into an accepted result.
+
+Exactly one next decision is recorded in RESULT: stop automatic expansion of this mechanism pending separately authorized new source-specific full-range/cost input. All stage evidence and failures remain saved; no C108 follows automatically.

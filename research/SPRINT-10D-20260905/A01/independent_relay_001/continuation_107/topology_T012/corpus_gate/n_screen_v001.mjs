@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const base='inputs/c107',out='results/c018_topology/T012/corpus_gate';
+const jl=n=>fs.readFileSync(path.join(base,n),'utf8').split(/\r?\n/).filter(Boolean).map(JSON.parse);
+const units=jl('CLAIM_INDEX.jsonl'),blobs=jl('BLOB_INDEX.jsonl');
+const mode=process.argv[2],pat=process.argv[3]||'.',re=new RegExp(pat,'i');
+let rows=[];
+if(mode==='units') rows=units.filter(u=>!/(native_export|session\d|transcript|REFERENCE_SEARCH|RAW\.json)/i.test(u.path)&&re.test(u.heading)).map(u=>({id:u.id,path:u.path,heading:u.heading.slice(0,220)}));
+if(mode==='legacy') rows=units.filter(u=>/R000.*(ROUND|PAIR).*MASTER/i.test(u.path)&&re.test(u.heading)).map(u=>({id:u.id,path:u.path,heading:u.heading.slice(0,220)}));
+if(mode==='aliases') rows=blobs.flatMap(b=>b.aliases.filter(a=>re.test(a.path)).map(a=>({oid:b.blob_oid,lines:b.line_count,path:a.path,introduced_commits:a.introduced_commits,minimal:b.minimal_locatable_commits})));
+const record={utc:new Date().toISOString(),argv:process.argv.slice(1),count:rows.length,rows};
+fs.appendFileSync(path.join(out,'N_SCREEN_REQUEST_OUTPUT.jsonl'),JSON.stringify(record)+'\n');
+console.log(JSON.stringify({count:rows.length,displayed:Math.min(rows.length,Number(process.argv[4]||80)),machine_only:true}));
+for(const r of rows.slice(0,Number(process.argv[4]||80)))console.log(JSON.stringify(r));
