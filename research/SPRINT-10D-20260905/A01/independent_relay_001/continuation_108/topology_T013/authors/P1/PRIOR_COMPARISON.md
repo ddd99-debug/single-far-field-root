@@ -1,0 +1,18 @@
+# P1 exact prior comparison
+
+No historical verdict is a mathematical premise. Manifest and BLOB_INDEX bindings are preserved in SOURCE_BINDINGS.json. The old C068 main req2 and continuation_002 req2b are different documents.
+
+| Current calculation | Nearest exact predecessor | Scope comparison |
+|---|---|---|
+| Actual H1 recovery and outgoing inverse on shrinking finite tubes | C068 continuation_002 req2b, commit e9a39390b2ae859ecd8c63a39ee5e94dc10c8d3b, proof blob ee387c97ce5e4b202142b8331765d58909c66359, lines 1–86 and 962–1008 | Same logarithmic cutoff and full-form compactness proof. Literal F1 attaches remote balls away from old walls. Current attached central/torus roots require the explicit smooth old-wall cutoff; no new method or world-first claim. |
+| C1 response on a fixed moving remote patch; phase integration | C073 phase067 complete proof blob ff65ca8edae9a25441544307e80f6258cd8582d1, indexed commit 7a2a32e819927914a20de23757bb9a962529282c, main lines 1–196, especially 28–82 | Same uniform-chart estimates and sign integral. Only regular patches away from roots qualify. Detached note alone was not substituted for the full predecessor. No old multiphase existence theorem is imported. |
+| Common exposed patch propagation | C033 complete carrying excerpt, manifest commit 775d031945188554f909ac1c3d1db8028b8598ca, blob ea6128eca8aca5a3e794922fabfc5f129869ebbc | Exact assertions 1–2 apply to smooth one-sided complete walls, same fixed plane and accessible common exterior. Connected boundaries then give equality of materials. Full finite-order proof read. |
+| Tree of torus nodes | C096 PROOF, manifest blob fbc9990071038115bc9aae5fb39730739b728130, lines 61–74 | Tree joins connect boundaries and retain handles; CB only. Current proof includes explicit central witness and path clearance. |
+| New-wall whole-trace lower bound | C100 topology_T005 authors/B/PROOF, blob 434a12fee051b964a438f1abf4d86901011406df, commit 31e2f8d81b27c189c7e67a2755442c879aa2b6de, full 147 lines read | B1 already makes a trace comparison fail on a connector-crossed separator for an explicit auxiliary reference. Current test uses conditional actual old physical normal and a fixed root segment, then goes beyond frozen-field comparison via actual response convergence. The lower bound alone is not a new bridge. |
+| Real shape derivative, source compatibility | C068 staged main req2 full main 1–134; C069 req2 main 1–81 | Those exact formulas/obstructions are old. Failure of an arbitrary full-residual inverse does not prove failure for the actual finite-star source. |
+| Resonant finite response | C072 phase066 proof main 1–223 and C073 main 1–196 | Actual excitation/multiphase techniques already exist. More channels or isolated resonance do not supply the missing fixed-plane real correction. |
+| SECTION and physical realization | C095 d7f9ef175a4f5cb9b2b5474d73e645a9c8bf7dd5, five fully read central/physical/parameter/inverse/foundation files | Whole-ball axisymmetric local input and conditional full physical root are distinct. Root entry breaks the old local domain and sector assumptions; this is not a universal replacement impossibility theorem. |
+| Thin geometry and actual-source caveats | C106 bound physical-return discussion; C107 record | These are scope/history comparisons, not unseen proof imports. C106 firstness remains unresolved; C107 lawful genus-two candidate residual remains undetermined. No inverse restart. |
+
+The actual small-star estimate and exclusion are author-written specializations of the old methods. Exact-family firstness is unestablished. No carrying contribution or novelty is inferred from a new filename, independent rederivation or agreement with P2/lead.
+
