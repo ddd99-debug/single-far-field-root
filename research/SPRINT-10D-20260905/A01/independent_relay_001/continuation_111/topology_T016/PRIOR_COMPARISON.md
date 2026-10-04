@@ -1,0 +1,16 @@
+# Exact increment and nearest read predecessors
+
+This comparison is restricted to the directed, actually read chain. It is not a full-corpus first-proof certificate. Worldwide novelty and novelty over every C107 extracted unit remain UNKNOWN. Index labels and old acceptance are not premises.
+
+| Current object | Nearest exact predecessor | Old scope | Current difference |
+|---|---|---|---|
+| Same real full seed A,T,V,L,R,C | C095 complete infinite_inverse/certificate; C105_B_SEED sections1--5 | Exact plane-phase columns, full bidirectional tail inverse, endpoint signs, seed analyticity | Definitions and complete inverse reused unchanged; not a new result. |
+| N=R22 C12-R12 C22 | C110 B003--006 and C105 chord | Exact signed target/reduction; old unsigned sufficient bound failed | One fixed symbolic dual trial with full residual now encloses N>108 on all I. Standard dual identity is preparation; actual source/row substitution and error are the increment. |
+| Strict F' | C105_B_SEED sections3--7; C105_B_CHORD | Complete derivative identities, endpoint chord and sufficient thresholds; no simple-root proof | Same12 head/32 recurrence/two feedback passes with independent first jets enclose F'<-4,800,000. Whole V' tail and inverse derivative error paid. |
+| Two local t-graphs | C105 common-domain analytic section and zero-control arc | Analytic d, existence of an arc, possibly ramified t(s), no proved nonsingular normalized Jacobian | Actual new simple root supplies nonsingular normalized parameter Jacobian and exactly two small-positive-t graphs. Existing arc parametrization need not become order1. Standard IFT itself is not new. |
+| Complete SECTION-generated residual repair | C105 section/high recovery/physical map; C110 corrected source/center interfaces | Exact augmented section and actual zero arc, not arbitrary two-parameter controllability | R_phys=-Gamma c on the same actual geometry, positive-width complete Gamma, local real parameter inverse and costs geometry E vs source/field E/t. Only this residual class is covered. |
+| Gamma angular width | C095 an:cfie plus actual old analytic charts | Whole outgoing forward inverse near sphere | Separated-kernel/ellipse coefficient proof explicitly pays a positive smaller width for the two complete response columns. Standard analytic-kernel mechanism; supporting lemma, not principal novelty. |
+| Correct centered row | C110 CENTER_FRAME_MATH_REPAIR_007 | Centered x3 vs uncentered y3-z; full gauge/source correction | Reused. Zero-wall translation identity used only at full zeros; off-zero states use exact finite maps and actual transport. |
+| Quadratic cokernel/adjoint work | C110 C004, C103/C037 source variations | Existing full second variation/flux diagnostics | Current B/C failed sign and order shortcuts preserved as AUTHOR diagnostics. No beta nonzero theorem adopted; no claim of firstness for these formulas. |
+
+No C095 physical ring/degree/torus terminal argument is imported. No C109 critical-width theorem or C110 erroneous centered x3-z author row is needed. The current proof does not enlarge OLD SECTION and yields no original-p near-root or endpoint. It is a local source-specific control increment if the exact packet survives the independent gates; it is not M3 or terminal T.

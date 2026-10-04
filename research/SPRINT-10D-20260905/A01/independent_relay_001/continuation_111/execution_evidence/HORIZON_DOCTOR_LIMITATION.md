@@ -1,0 +1,7 @@
+# Actual current doctor denial — no bypass
+
+The official installed launcher was invoked read-only as `powershell.exe -NoProfile -File .../run_horizon_conjecture_lab.ps1 -Action doctor` at2026-10-04T15:12:22Z. It returned exit1 before executing the doctor body: Windows script execution policy disabled scripts, SecurityError/UnauthorizedAccess. Full returned output and typed receipt are preserved. No ExecutionPolicy override, alternate interpreter/transport, service restart, installation, or permission modification was attempted after that denial. This is a tool/environment limitation, not a mathematical rejection or successful initialization.
+
+Current Rethlas verifier health GET independently returned healthy, with declared gpt-6-astra/ultra (actual hidden backend UNKNOWN). Current official checkout remote/HEAD/dirty state were read without updates. The earlier C110 successful doctor is historical evidence only, not a current successful run. Horizon is not used to formalize this stage. Lean build NOT_RUN, formalization NOT_FORMALIZED.
+
+Read-only project files specify leanprover/lean4:v4.34.0-rc2 and mathlib manifest rev85e3a25e006c35636f0e53b0e9296caca2685bc0; these are configured versions, not current compiler execution proof. The current attachment expressly authorizes file-record mathematics after native permission denials. Rethlas mathematics proceeds in the same supported native session; no unsupported initializer is simulated.

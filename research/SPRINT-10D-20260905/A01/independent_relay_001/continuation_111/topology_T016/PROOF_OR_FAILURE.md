@@ -1,0 +1,9 @@
+# Complete proof and preserved failures
+
+The complete current theorem is frozen at packet001/STATEMENT.md. Its full proof is packet001/PROOF.md together with COLLAR_LEMMA.md and the exactly bound full dependency/code/output corpus described by packet001/DEPENDENCIES.md. The main proof does not pretend to be independent of that supplied complete corpus. For a self-contained service reading, verification001/ACTUAL_ARGUMENTS.json contains the statement and the entire assembled mathematical proof/corpus inline, including all code, literal certificate outputs and enclosure lemmas. The tool request was actually attempted and denied by approval policy; no mathematical return was produced.
+
+Both fresh independent reports on the unchanged packet are frozen under reviews/R1 and reviews/R2 and support all declared local conclusions. Their reconstructions are additional evidence, not premises of the proof or a substitute service verdict. LEAD_ADJUDICATION_001 records the actual proof assessment before the call. No carrying repair or later mathematical packet exists.
+
+Failures are preserved under authors/A (first support12 enclosure), authors/B (unclosed quadratic sign and original local-lift wording), authors/C (order/finite-adjoint shortcut tests), execution001 (memory/read-path tool errors), reviews/R2 (failed checker representation and wrapper), and verification001 (actual approval denial). These are different kinds of failure and have not been collapsed into a mathematical rejection of the local theorem.
+
+The first unproved arrow beyond this complete LOCAL result is a protected actual zero-control range beyond OLD SECTION with full source/field/geometry costs. No original-p endpoint/near-root, arbitrary-residual control, global uniqueness or CB/SC completion is claimed. No blueprint_verified or Lean acceptance file is produced from a denied service call.
