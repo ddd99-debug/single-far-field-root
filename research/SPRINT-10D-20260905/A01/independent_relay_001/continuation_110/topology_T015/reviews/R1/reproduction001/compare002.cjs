@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+if(path.resolve(process.cwd())!==path.resolve(__dirname))throw Error('Own reproduction cwd only');
+const read=n=>fs.readFileSync(path.join(__dirname,n));
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const parsed=n=>JSON.parse(read(n).toString('utf8').replace(/^\uFEFF/,''));
+const exact=parsed('RETURNED_EXACT_003.json'),cross=parsed('RETURNED_CROSSCHECK_004.json');
+const envelope=parsed('EXPECTED_CROSSCHECK_004.json');
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const numerator=45102n*262337137n+139041n*729698008n;
+const majorant=2n*13n*407n*407n*729n;
+const result={scope:'R1 byte-identical-source exact-rational reproduction',initial_attempt:{command:'node ./reproduce.cjs',exit_code:1,error:'Literal JSON mismatch seed_source_pairing_crosscheck_004.js',cause:'Reviewer compared the raw function return to the archived wrapper envelope instead of its output member; both function calls completed and their raw outputs were written. No mathematical mismatch inferred.'},comparisons:{exact003_raw_equals_archived:equal(exact,parsed('EXPECTED_EXACT_003.json')),cross004_raw_equals_archived_output:equal(cross,envelope.output),cross004_raw_equals_exact003:equal(cross,exact),exact003_bytes_equal:read('RETURNED_EXACT_003.json').equals(read('EXPECTED_EXACT_003.json'))},source_and_output_hashes:Object.fromEntries(['seed_source_pairing_exact_003.js','seed_source_pairing_crosscheck_004.js','C095_CERT.json','EXPECTED_EXACT_003.json','EXPECTED_CROSSCHECK_004.json','RETURNED_EXACT_003.json','RETURNED_CROSSCHECK_004.json','reproduce.cjs','compare002.cjs'].map(n=>[n,hash(read(n))])),exact_checks:{corrected_numerator:String(numerator),denominator:'1000000000000',lower_bound_above_113:numerator>113n*10n**12n,rank_threshold_cancels_113:4520000n===113n*40000n,majorant:String(majorant),excess_numerator:String(majorant*100n-45071962616n),excess_denominator:'100',inverse_norm_bound:249937n<13n*20132n},det:exact.raw_det_on_I,det_derivative:exact.raw_det_derivative_on_I,completed_utc:new Date().toISOString()};
+if(!Object.values(result.comparisons).every(Boolean))throw Error('Actual result mismatch');
+fs.writeFileSync(path.join(__dirname,'REPRODUCTION_RECEIPT002.json'),JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+process.stdout.write(JSON.stringify(result,null,2)+'\n');

@@ -1,0 +1,7 @@
+# Local-only records and archive boundary
+
+No public full paper or extracted public corpus is copied into either frozen review packet or mathematical_evidence001. The two reviewers consulted the already staged Bierstone–Milman text for the old finite-dimensional arc argument; the extracted source SHA256 is 740a6252efb6c14752ac8920dba19ed6d8cd11832f01bd083c77eacf863faead, with actual partial reading ranges and source path recorded by each reviewer. That source remains LOCAL_ONLY. Its review use does not make the entire paper or its extraction part of the intended private mathematical archive.
+
+Raw command/source-read logs and private model/runtime streams are not converted into public or archive-oriented aliases. Existing local logs remain preserved. The final local checksum inventory may bind their hashes without authorizing their publication. A read log is not a mathematical certificate or an independent proof.
+
+The mathematical_evidence001 whitelist contains only exact mathematical outputs and narrowly scoped reproduction receipts, with source/alias hashes and no reformatting. Complete scripts, frozen statements and derivations, independent reports, mathematical errata/diffs, actual scoped request/return receipts, and source-hash inventories are intended stage evidence. The root alone applies its guarded private archive policy; the mathematical lead performs no Git, remote write, publication, merge or Goal action.

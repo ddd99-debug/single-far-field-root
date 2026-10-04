@@ -1,0 +1,17 @@
+# C110 saved researched boundary
+
+Current stage: c018_topology/T015, same Goal/native reference 01a0fb2c-a632-7ac3-bb69-45d6ec7d9611; predecessor T014. T0 2026-10-04T11:41:28Z retained. No automatic C111. This is a safe handoff record, not authorization for another research turn.
+
+Read RESULT.md first, then SOURCE_SPECIFIC_SOLUTION_OR_FAILURE.md, ACTUAL_STATE_BUDGET.md, REAL_OPERATOR_AND_EFFECTIVE_CORE.md and NONLINEAR_STEP_AND_GEOMETRY_BUDGET.md. The exact current independent-audit object is review_packet002; read its ERRATA.md and complete CENTER_FRAME_MATH_REPAIR_007.md along with its mathematical corpus. Packet001 and the original first reports remain immutable rejected/superseded evidence for the mixed center-frame assertion.
+
+What exists: an explicitly earlier positive S_base on the SAME C105 auxiliary zero-control arc, with the C109 long-annulus/real-fluid/pole/normal/source and separate A/B physical forward budgets checked. Original S0 is not newly certified. Ball-like topology, positive gap, all physical walls and full outgoing response remain. This is APPLICATION_TO_OLD_LOCAL_STATE, not a larger region.
+
+Actual source work went beyond that application. The complete seed raw source R is nonsingular by tiny exact rational enclosure; J=L T^-1 V contains the full large high feedback. A proposed global trace shortcut fails. A weaker signed rank target is explicit, but its full-inverse pairing is unbounded by the current argument; a particular unsigned majorant quantitatively fails. The quadratic actual adjoint pairing has exact zero constant flux and retains angular-current/commutator terms with uncomputed sign. Neither rank one nor a new nonlinear correction follows. Whole source/core formulas, costs and errors are saved, not replaced by labels.
+
+Center repair: use ell_c(h)=V^-1∫_boundaryA x3 h on centered A. Only uncentered Ahat uses y3-z. The new proof synchronizes fields and source, all high kernels, both Laurent means, second moments and graph acceleration. The original wrong B001/C002 and historical C109 H-full author paragraph remain untouched. Accepted C109 forward S/P and old C105 proof are unchanged.
+
+Both independent nonauthors returned bound packet002 addenda with CHECKPOINT after their original first reports. R2 originally rejected the center-frame bookkeeping; R1 later acknowledges its first report missed that error. Exact audit coverage and computation limits are in REVIEW_COVERAGE.md. No service request, service rejection, service acceptance or Lean build occurred: NOT_SUBMITTED, NOT_FORMALIZED.
+
+Only first open arrow: controlled permitted-real nonlinear source/core solvability with strong costs enabling protection beyond OLD SECTION. Auxiliary (1-t)q_z is not gone; CB and SC remain UNRESOLVED, no original-p pair/near-root. Future expressly authorized finite discovery may investigate the actual signed full-inverse/adjoint quantity without a prevalidated inverse prerequisite; this handoff initiates none.
+
+Process: 3 authors + 2 fresh nonauthors, all gpt-6-astra/ultra requests with fork_context=false, all actually returned/closed; pending owned service/role requests 0. Backend and hidden global queue UNKNOWN. Actual memory init failed twice; authorized file-record continuation is documented in execution001, with startup/history bytes preserved. No native-memory success or Goal status is attested. Root alone owns same-Goal pause/readback and the private additive archive.

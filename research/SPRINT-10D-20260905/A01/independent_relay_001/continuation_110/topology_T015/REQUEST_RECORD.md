@@ -1,0 +1,13 @@
+# Actual owned request record
+
+Initial native memory: two actual memory_init calls, both returned approval/never denial. The exact first argument/return is under startup001 and the second under startup002. No successful memory initialization, append/search/branch call, direct-memory imitation or bypass occurred. Explicit continuation authorization then permitted ordinary current-stage file records; execution001/DEVIATION and AUTHOR_DISPATCH_AND_DEVIATION preserve it.
+
+Author dispatch: three genuinely new gpt-6-astra/ultra, fork_context=false contexts A/B/C, with no descendants. Their actual requests/UUIDs and subsequent bounded follow-through steering are preserved in execution001. Actual final and close returns for all three are in REVIEW_DISPATCH_AND_AUTHOR_CLOSE.json. C's one theorem-search request returned the same approval denial, with no import or retry. No other public query was made by the lead in this stage.
+
+Independent review dispatch: two genuinely new contexts R1/R2 after the authors closed, on exact packet001. Their complete prompts, model/effort settings and actual spawn returns are preserved. Each first report returned; no peer/service verdict was supplied. The mathematical center-frame defect was repaired by the lead, new packet002 frozen, then the same contexts received the exact repair request. FIRST_REPORT_AND_REPAIR_DISPATCH.json retains both first returns and actual queued submission receipts. This adds no new context.
+
+Both packet002 addenda actually returned. R2 close is separately saved and both final/close returns are in REVIEW_FINAL_AND_CLOSE.json. Total new children = 5; discovery peak including lead = 4; active/pending owned children now = 0. All requests explicitly gpt-6-astra/ultra; actual backend UNKNOWN. Current stage remains RETHLAS_ONLY; R1's original AUDIT_RH metadata error is acknowledged in its addendum without a mode-changing API.
+
+Proof verification: verify_proof_service issued/returned/pending = 0/0/0, NOT_SUBMITTED. There is no hidden claimed service request, rejection or correctness return. The independent R2 AUDIT_FAILED is a mathematical review finding, not a service tool outcome. No Lean request/build occurred.
+
+Synchronous file/code executions and actual tool failures are recorded in COMPUTATION_ACCOUNT and each role's exact receipts. B's old current-stage unrounded rational attempt was terminated with no result, preserved separately from returned repaired versions. No running mathematical process is left. Hidden global queues are UNKNOWN. No Goal/Git/GitHub/config/service/account/database/publication request was issued by the math lead, and no automatic C111 or scheduled follow-up was created.
