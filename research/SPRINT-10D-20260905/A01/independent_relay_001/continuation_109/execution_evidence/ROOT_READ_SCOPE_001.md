@@ -1,0 +1,11 @@
+# Initial root read scope
+
+Complete current human C109 attachment and actual installed rh-workflow SKILL.md were read. The generation workspace AGENTS.md was read in full. C108 RESULT, PRIOR_COMPARISON and RESUME were read fully. The used H derivation, actual-state file, fluid-collar proof, multiplier countertest, scope/gauge addendum, repaired seed bound and source/core follow-through were read in tool returns. Failed seed draft was compared at its erroneous seed-majorant section through the end; BYTE_ACCOUNT.json read fully. No original failed proof or reconstruction status was changed.
+
+C095 analytic_foundations was read in the used actual exterior conormal, complex-rotation, gauge, full Green/exact-width, and corrected r=0,4 Leibniz passages. Other sections and C105/C102 full proof bodies are delegated for exact current use; file staging/integrity checks do not imply full root mathematical reading. C105 state/width definitions were located by targeted text search. No whole-corpus semantic review or theorem-firstness certificate is claimed.
+
+Actual bindings: same topology Goal/native and old Goal read back paused before finite entry; remote author head c10bb40d20fb2b72b48fe07bce5ef1169f13f5e4; no C109 preexisting increment. PR91 private, draft, open, unmerged. Latest Issue89 addition is the exact C108 comment 5977209769. Supported thread/resume plus turn/start executed the same native reference; new Goal/lead creation zero. Separate Goal active and process in-progress receipts exist. Backend execution/hidden global request count UNKNOWN.
+
+Helper adaptation receipt precedes a literal prior_problem_id correction from T012 to T013 in the new launch helper. Only the new helper changed; no old helper or Goal objective changed. Current source is the actual launcher used, with actual native request/return receipts under runtime/native_execution_001. This correction is operational, not mathematical.
+
+No model tests, configuration changes, installation, upgrades, service restarts, database changes, floating scattering, optimization, scans, numerical continuation or large interval sweeps were performed. Read-only Horizon doctor returned exit0 and disclosed the installed Lean/Lake versions; no formalization occurred.

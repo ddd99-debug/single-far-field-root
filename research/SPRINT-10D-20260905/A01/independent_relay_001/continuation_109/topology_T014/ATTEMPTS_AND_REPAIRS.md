@@ -1,0 +1,20 @@
+# Preserved attempts, failures and repairs
+
+1. C108's frozen H seed draft, correction and BYTE_ACCOUNT were read without modification. Attack-prior003 refines the classification: two termwise coefficient estimates were unjustified, but the displayed aggregate upper bound remains true because its exact slack is positive. This does not erase the faulty proof or promote a later object.
+2. Lead TWO_SIDED_LENS_ATTEMPT_001 developed the farther-real-level route. CRITICAL_COLLAR_DRAFT002 retained the actual remote trace and replaced an assumed finite weighted norm by capped weights and physical low-output estimates.
+3. draft003 assembled the complete lens/DtN/Volterra proof. Its reverse metric constant was referenced but not explicitly defined; RADIAL_AND_SCOPE_COMPLETION004 supplied it and the full outer-sphere radial facts. packet01 is a new immutable binding; earlier draft bytes are retained. No earlier acceptance exists.
+4. H-forward's first manifest inspection used the wrong key and a not-yet-created role output path. This was a shell/input error, not a mathematical rejection. Its request record is preserved.
+5. Lead proof-assembly invocation initially failed at JavaScript parsing of a PowerShell newline expression. No nested tool executed or file changed. requests/TOOL_ERROR001.json records the actual SyntaxError; the repaired assembly used Environment.NewLine.
+6. Attack-prior's wrong boundary-file path and public DOI/arXiv-source navigation errors are preserved in its request account. H-full canceled a finished-purpose read-only rg lookup and recorded exit1, plus an unused nonexistent placeholder read. None is a mathematical rejection.
+7. Physical outgoing uniqueness proves pure complex transfer injectivity. Applying it to the real shape map would incorrectly erase nonzero wall data. The actual inverse-source transformation was tested instead; it preserves the real phase-symbol zero set on legal reciprocal charts.
+8. Old full annular closeness was initially described too strongly as a fixed-S0 far-level certificate. H-full005 preserves that text and appends the controlling qualification: its new sufficient threshold is not deduced at the original S0 and widths. No shrink, earlier arc point or unknown field in solid is substituted.
+9. H-full's stronger all-input polynomial-order shortcut was replaced by paid-width absorption of the actual normal derivative. File007 gives precise source UPPER bounds, not a real lower/range bound.
+10. The fixed-wall time-reversal/rank-two kernel test in H-full004 was compared with old C011 and not adopted as a new construction or obstruction. Actual S0 rank classification was not supplied, and fixed-wall rigidity would not settle moving-wall correction.
+11. The nonlinear source, curvature, barycenter and flux formulas were recognized as C037 section5 scope after a full prior read. Their reconstruction is not a new terminal result.
+12. A generic public theorem search produced no imported theorem. Lack of a hit was not evidence of absence or novelty. Hu–Nicholls and Galkowski–Toth remain scope background only.
+
+No mathematical executable or floating calculation was used. No old certificate was rerun. Later independent review/service outcomes, if any, must be recorded separately with their exact packet binding; they cannot be projected onto these drafts.
+
+13. Both independent first reports covered packet01's full theorem. R2 recommended making c's already-used real foliation domain explicit. Lead packet02 adds only “ in [a,b]”; both same independent reviewers reread and bound the complete revised statement/proof. This was a statement clarification, not a mathematical service rejection. Packet01 was unsubmitted and is preserved.
+14. One exact service call on packet02 plus complete scope/prior returned correct, with empty critical_errors and gaps. No proof bytes were edited after that call. The actual source/core application is still not a new-range theorem. No later author work is relabeled service-accepted.
+
