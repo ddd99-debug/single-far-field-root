@@ -1,0 +1,13 @@
+# Actual read scope and exposure
+
+SOURCE_READ_CATALOG.json is the exact path/scope inventory. SOURCE_MANIFEST.json adds observed whole-file SHA256 values, byte sizes and comparison to staged manifests. Whole-file hashing is not represented as whole-file reading. Initial large combined outputs sometimes truncated; the C111 proof was subsequently read completely in one bounded return. INPUT_MANIFEST_C116 was parsed for targeted paths, not used for a corpus recensus.
+
+The mandatory C116 USER_TASK, USER_AUTHORIZATION, root BOUNDARY_C116 and shared exact family were read before mathematical derivation. The first guessed refs/BOUNDARY path was absent and the existing root file was then read. Current C116 instructions superseded stale routes and required local owned-file persistence. The local immediate-conclusions and counterexample skills were read; their MCP/search steps were not invoked, following the explicit current prohibition.
+
+C095 central, infinite_inverse, physical_realization, parameter_order and compact_return were read in full. Analytic_foundations was read at the complete radial/CFIE/source and projected-correction proof scope needed for this role. C105 was read at the complete Parts III–V and IX.3–4 scope, not re-audited as an entire historical submission. C111 PROOF and STATEMENT were read in full, without rerunning the seed certificate. C115 DEFINITIONS and DEPENDENCIES were read, but its frozen predictors and c/t bottom row were not imported.
+
+C100 p002_PROOF was discovered to be an index. The complete targeted C100/C101 proofs were then read from same-workspace originals and the exact supplied supplements. The C101 finite-source chart-exit predecessor was followed through its explicit referenced path. C104 author-C PROOF and STATEMENT were read in full after root supplied their exact aliases. The root proposal was read as a proposal, not as proof; actual rank two remains a state-specific hypothesis in this role's substitution.
+
+Current lead001 was read after DERIVATION_001. The lead002 OLD_LOCAL interpretation was provided by a user steering message; this role did not read that file or inherit its conclusions as proofs. No current reviewer packet/report or verification return was opened. No independent review is claimed. Historical proof texts can mention their own statuses; none is a mathematical premise here.
+
+All inspected filesystem paths were inside the current generation workspace. No public retrieval, private-source upload, Git/GitHub, Goal, account, database, service/configuration or installation operation occurred. The discovery tools inventory was inspected once as metadata only; the prohibited memory/search/verifier tools were never called. Handle34478 remained UNKNOWN and was not probed.

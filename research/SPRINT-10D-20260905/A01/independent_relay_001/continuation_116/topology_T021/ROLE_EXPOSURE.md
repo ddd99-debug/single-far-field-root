@@ -1,0 +1,9 @@
+# C116 actual role exposure
+
+The lead and A/B/C are authors. All were history-aware within the current task and exact same-family sources, with explicit Astra/ultra and forkfalse. No current role is advertised as blind or as an independent reviewer.
+
+Lead read the directed C115 packet002 proof, dependencies and both final historical reviewer addenda. These are old-scope navigation, not current acceptance. The lead also read all current mathematical derivations and root author proposals/corrections. A read current lead001/002; B read lead001/002 and A001-003 including the complete response; C read lead001 and root/C104 author material. Exact additional scopes and truncations are in each role's READ_SCOPE/REQUEST_RECORD. Supplemental steering was openly shared and preserved.
+
+There are no current nonauthor first reports, peer-review verdicts or verifier verdicts to inherit. No hidden instructions, private raw model event streams or unrelated account material are included in the intended stage archive. Actual request arguments/returns saved by the lead are visible operational receipts, not reconstructions presented as original transcripts.
+
+Final addendum superseding that initial no-review status: two new independent nonauthors were subsequently dispatched at root's bounded closeout direction, after all author closes. Both FIRST_REPORT files are now frozen. R1/R2 record no peer report, current author/lead RESULT, or historical reviewer/service artifact exposure before their first reports. Their disclosed source-internal status/editorial language is retained. R2 read the provenance clarification after writing its first report and explicitly left it unchanged; R1 read it before freezing. The lead read both full first reports after they were written; neither report was sent to the other reviewer. No verifier verdict exists. R1's AUDIT_RH header is a preserved role label, not a service/configuration action; stage mode remains RETHLAS_ONLY.

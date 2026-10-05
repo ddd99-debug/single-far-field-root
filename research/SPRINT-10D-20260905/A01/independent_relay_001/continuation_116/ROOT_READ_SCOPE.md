@@ -1,0 +1,21 @@
+# C116 root discovery read scope
+
+Complete text reads (not full independent proof audits): user C116 original; rh-workflow SKILL.md; current C115 RESULT and exact packet002 PROOF (three untruncated segments) with both final addenda and current definitions/dependency qualifications; C111 original STATEMENT and complete PROOF; C095 central.tex and compact_return.tex; C100 full GLOBAL_RETURN_OR_OBSTRUCTION, CENTERED_RANGE_ADDENDUM01, author A GLOBAL_RETURN_OR_OBSTRUCTION, and scoped statement/proof-index; C101 INCIDENT_CONTROL_ENDPOINT and REAL_CONTROLS_AND_DEPARTURE plus scoped statement; C104 author C corpus PROOF/STATEMENT; C107 CORPUS_INDEX_USAGE, with targeted lines only of C106_NOVELTY_MATRIX and REUSE_AND_CORRECTIONS.
+
+Current discovery mathematics read fully through the observed versions: ACTUAL_AUGMENTED_SEED_FAMILY, lead001-002, authors/A DERIVATION001-005, authors/B DERIVATION001-002, authors/C DERIVATION001-004 and C RESULT, AUGMENTED_RESPONSE_AND_CONTROL_DRIFT, PRIOR_FRAMEWORK_AND_NEW_DELTA, ENDPOINT_CONTROL_AND_GEOMETRY_BUDGET. These author files have no inherited fresh verdict.
+
+The initial broad INPUT_MANIFEST search was output-truncated and is not a full semantic manifest/corpus read. The C107 corpus remains primarily indexed/unadjudicated; no all-corpus novelty claim is made. C105 and complete C095 infinite_inverse/analytic_foundations are supplied carrying dependencies inspected in prior scoped work and by the native authors as their individual read records state; this discovery record does not claim a newly repeated entire root audit of those originals.
+
+Root's tentative fixed-wall rank-two proposal was matched to the old C104 actual proof and corrected separately. The C104 author proof assumes actual rank two; no unchanged-anchor spectral membership was established by citation. All original proposal/correction bytes and the timestamp correction remain. Hashing/copying supplementary originals or 5,410 protected old native files is byte preservation, not mathematical proof reading.
+
+No external paper theorem imported, model test, fresh service submission or Lean compilation occurred in these root reads. Actual independent review and final read coverage will be recorded separately when returned.
+
+
+## Final root review and operational reading
+FULL current frozen REVIEW_OBJECT, B003, A005, LEAD002, SHARED_FAMILY, A002 with corrections, both literal first reports and READ_SCOPE/REQUEST_RECORD, complete ERRATA_AND_SCOPE_QUALIFICATION, updated RESULT/RESUME, mathematical syntheses and attempts, process/role/close records. C111 whole proof was fully read again. C105 main-body portions III.4 and VII (approximately lines 417–519 and 986–1087) were additionally inspected directly; no new whole root audit of its 221,567-byte assembly or all old executables is claimed. Native reviewers' fuller source scope is their own explicit record, not imputed to root.
+
+Structured large hash registries were sometimes output-truncated. Their complete semantic reading is not claimed. Exact hashes/source correspondence and current preservation are independently performed by packaging checks; those are bytes, not mathematics. Full certificate replay programs, numerical old output arrays and collateral collar lemma may be copied for self-contained prerequisite availability without claiming a new root audit or revalidation.
+
+FULL existing bounded publication/curation/privacy/whitespace/pause-source entries were read before limited current-label adaptations. No credentials/raw private transcript/config bytes exported. Root final archive approval means the exact recorded mathematical status, privacy, failure history and dependency SCOPE were checked; it is not acceptance of all inherited claims or a full historical proof audit. Exact current source pins accompany runtime receipts.
+
+Root noncarrying tool errors: a few guessed path names were absent, a readiness read preceded file creation, and aggregate metadata/search outputs were truncated. They created no mathematical premise; later exact paths/structured metadata were used. No denied permission/service was retried. A guessed timestamp in prior-scope note is preserved with ROOT_PRIOR_SCOPE_TIMESTAMP_CORRECTION, which labels exact original-read time UNKNOWN rather than inventing it.

@@ -1,0 +1,8 @@
+# Authentic C116 prompt lineage
+Original task byte copy and initial SHA/input metadata were frozen before dispatch. The visible current user request is saved as UTF-8 text; original raw chat transport encoding is unavailable and is not claimed. ROOT_INITIAL_DISPATCH_ACTUAL_ARGUMENTS/TOOL_RETURN binds the actual same-native request and return; NATIVE_STAGE_PROMPT is its saved text.
+
+Root supplements actual sequences: full prior source staging; current proposed physical/rank-two research; old C104 premise correction; bounded independent closeout; legacy C115 dependency-provenance clarification; actual R1 scope qualification. Every actual argument/return is in prompt_lineage, with original text revisions preserved. lead006 also lives in dispatch; it is the exact same visible supplement, not a reconstructed historical prompt.
+
+Native sequences000–040 include the original attachment/authorization, exact authors'003 args/005 spawn returns, midturn006–013 steerings/returns (including timestamp correction007), authors'014–021 actual wait/close receipts, bounded-review directive022, reviewers023/024 independent requests/returns, provenance clarification027–029, and actual reviewer close036/037/039/040. Genuine separate child UUIDs were used, no parallel reuse of main UUID. Current mathematics and source hashes are bound by frozen review_packet001 and final native CHECKSUMS.
+
+No hidden system/developer prompt, private chain of thought, full private transcript or account credential is exported. Prompt order alone is not asserted to prove mathematical causation. Original copies, drafts and corrections remain distinct. TASK_TO_RESULT and native mapping link actual requests to research/failures/not-obtained outcomes.
