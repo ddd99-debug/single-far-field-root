@@ -1,0 +1,11 @@
+# Author-authored repair and complete scope change
+
+Packet001 and both independent first reports remain byte-unchanged. The first object is not correct literally and receives no inherited acceptance. Packet002 is a new exact object produced by build_packet002.ps1; PACKET002_EXACT_REPLACEMENTS.json preserves every old/new replacement literal and the entire added definition file. No reviewer wrote and self-accepted this repair.
+
+1. Add 0<Q<1, closure(A) subset B and each connected whole exterior. Add the full regular outward-nested real foliation and the independently checkable orientation partial_s X_r=r sqrt(J_r)nu_r. The original omitted orientation is a mathematical hypothesis defect, not just a spelling change. It admitted Q=2, Phi=-1/w with the wrong material-normal sign. The new hypothesis deliberately excludes that counterexample and matches the declared intended actual geometry; no new theorem proving orientation on every arbitrary geometry is claimed.
+2. Replace the proof's inference from a round example by direct use of this explicit geometric orientation. The coefficient and upper-bound formulas themselves are unchanged.
+3. Add DEFINITIONS.md with full spaces and real maps for the optional old-anchor compatibility discussion: T0, complete N/F reduction, T on inner normal plus two real controls, actual C_c/C_lambda, pi_c, Kcompat, lambda=(u,chi), d=c_sec/t0, G=D_lambda d and e_u. A complete old C1 section and old bounded inverse/transversality are now explicit additional hypotheses, not derived from historical names. Part III proves the conditional sign and 1/t0 formula from these hypotheses. It does not prove them in a new region or restore a discarded physical constant.
+4. Replace the overbroad noncommutation assertion by the precise statement that real-linearity alone does not justify the exchange. Special commuting cases are not excluded.
+5. Clarify that the coordinate cost uses the stated normalized physical input spaces; dimensional k factors and arbitrary differently scaled norms are not silently identified.
+
+No new favorable number, physical correction, state, range, tube, endpoint, service request or formalization is added. Claims I-II remain limited conditional coefficient/coordinate conclusions. The old graph and new source-return obligations remain as in lead007/008 and C007.
