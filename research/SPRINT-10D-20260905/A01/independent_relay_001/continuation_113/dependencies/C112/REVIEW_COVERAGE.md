@@ -1,0 +1,13 @@
+# Same-C112 independent audit coverage
+
+Audit object: topology_T017/audit001/packet001, PACKET_BINDING SHA256 b7925da11a63b235aefa904daa572161cdb483f94850736d8db4f63e4e9a9dbb. It contains fourteen research assertions A1–A5/B1–B5/C1–C4, not a new chart/terminal theorem.
+
+Both fresh NONAUTHOR contexts were requested explicitly as Astra/ultra with fork_context=false. Actual backend UNKNOWN. R1 and R2 each read all twelve current mathematical files completely, reconstructed all actually used original scopes, and independently froze before peer exposure or substantive clarification. R1 froze at 02:01:37.0994502Z and R2 at 02:02:01.4673143Z. Each returned PROVED14/UNPROVED0/REJECTED0/UNCOVERED0 at the exact qualified local or conditional scope, with owned pending0. Both normal completion/close returns are preserved. No current object edit or carrying reviewer repair occurred.
+
+R1 read C105 mathematical body lines1–1442; R2 read PartsI–V,VII–X and the final theorem, excluding PartVI. Appended duplicate corpus/receipt bodies and large raw arithmetic arrays were not falsely FULL. The C095/C108/C111 required originals were read at their full recorded carrying scopes, with static additional arithmetic source and selected scalar evidence inspection. No arithmetic replay occurred. Their exact READ_BINDINGS/EXPOSURE and first-report hashes are supplied.
+
+Root read both complete FIRST_REPORTs and EXPOSURE records after their freezes; it also read both scoped source registries and actual closure receipts. Root had observed preparatory REQUEST_STATUS files before seeing the bound reports but supplied no findings to either role and altered no object. Root adjudication is not a third blind review. Earlier author synthesis stays separately frozen; the independent audit was an append-only substep within the same C112, same T0, same Goal/native lead, not C113 or a new research context for the main controller.
+
+Preserve A003's pre-existing centering convention repair and A004's actual collar/source qualifications with A001/A002. PROVED does not instantiate unpaid constants, expand coverage or imply M3. Fresh service NOT_EXECUTED / NO_MATHEMATICAL_VERDICT; prior automatic denial retained without retry. NOT_FORMALIZED.
+
+Full reports: [R1](topology_T017/audit001/reviewers/R1/FIRST_REPORT.md), [R2](topology_T017/audit001/reviewers/R2/FIRST_REPORT.md). Root byte checker binds all listed frozen artifacts, every recorded source, the unmodified 84-file author seal, 263 inputs, 4445 old native files and four configuration-source hashes. Hash checks are not semantic reading or backend execution evidence.

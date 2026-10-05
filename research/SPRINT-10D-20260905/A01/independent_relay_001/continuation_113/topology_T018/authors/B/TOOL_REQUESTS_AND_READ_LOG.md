@@ -1,0 +1,20 @@
+# Actual requests, read commands and errors
+
+Role: bounded AUTHOR B. All source reads and writes stayed within the generation workspace. Writes were confined to this author's B directory. No descendant, memory/search-memory, verifier, Goal, Git/GitHub, service/config/account/database, installation, publication or public-search request was made. Requested model/effort: gpt-6-astra/ultra; actual backend UNKNOWN. No model identity test was attempted.
+
+Only PowerShell read/discovery commands, apply_patch file writes, clock reads, and the source/hash binding script were used. Source mathematics was read directly with Get-Content and selected line ranges; paths were discovered using rg --files -uu and targeted rg -n. The initial broad available-tool metadata inspection did not invoke any mathematical service. There is no computational scattering output, numerical continuation, optimization, finite certificate replay or executable mathematical claim.
+
+READ_SCOPE.json records the complete used paths and the exact partial/full distinction. The earliest read-only stdout remains in the session transcript and is not fabricated here as a verbatim historical log. bind_artifacts.ps1 re-emits the declared source-read scope into READ_OUTPUTS.txt with current SHA256 labels as a reproducible TEXT READ, not a re-executed mathematical certificate. Mutable shared-source bytes are distinguished from the observed tested hash when applicable. Hashing a file does not upgrade its mathematical read scope.
+
+Important actual recent command/output records:
+
+- `Get-Content -LiteralPath 'inputs/c110/C109/PROOF.md' | Select-Object -Skip 213 -First 180`: returned the actual moving-domain, gauge, Riccati, full lens and conormal proof, exit0. The preceding lines1-213 and the subsequent `Select-Object -Skip 393` together cover the full file. Followed by full STATEMENT read; no external theorem was imported.
+- `Get-Content -LiteralPath 'results/c018_topology/T018/ACTUAL_TUBE_AND_SOURCE.md'`: returned definition001 and appended002 in full, including Hg correction.
+- An attempted read of `data/c018_topology/T018/refs/BOUNDARY_C113.json` failed: file not found. `rg --files -uu` located root `BOUNDARY_C113.json`, then read in full. The wrong alias was not a mathematical source.
+- An attempted read/search of `inputs/c108/C095/manuscript/sections/analytic_foundations.tex` failed: file not found. `rg --files -uu inputs/c108/C095` located `manuscript/appendices/analytic_foundations.tex`. The appendices file is the actual manifest alias and the sole used source. Later reads filled lines147-289 and587-735, making its claimed read scope1-1244.
+- Earlier wildcard-style discovery of `data/c018_topology/T018*` failed under the shell; explicit existing paths were used instead. Some batched early source output truncated. Full mandatory originals were subsequently read in smaller chunks; only C107 REUSE_AND_CORRECTIONS remains explicitly PARTIAL and directional.
+- `Get-Content -LiteralPath 'results/c018_topology/T018/LEAD_ROTATED_CONORMAL_DIFFERENCE_004.md'`: returned full lead004, exit0. `Get-FileHash -Algorithm SHA256 -LiteralPath ...`: returned B0994D45DF45F93F3B534E3F74C035F58B36F7CDF35ACDB992B7CA48B7447DA1. Author hostile check006 binds only those tested bytes.
+- `(Get-Content -LiteralPath 'INPUT_MANIFEST_C113.json' -Raw | ConvertFrom-Json).entries.Count`: returned309. Its entire JSON was parsed for source bindings; this is not309 proof reads.
+- `Get-Content -LiteralPath 'data/c018_topology/T018.md'` and full `.../refs/USER_TASK.md` were re-read during closeout, with current C113 boundary overriding generic/stale instructions.
+
+All analytic derivations are persisted in the numbered Markdown files, including failed shortcuts and repaired scopes. Source/hash production commands and their compact actual outputs are in BIND_OUTPUT.txt. Author state is CHECKPOINT with exactly one first open arrow in RESULT.md. No verifier or independent-review verdict is claimed. Hidden global queue UNKNOWN; owned pending requests0.

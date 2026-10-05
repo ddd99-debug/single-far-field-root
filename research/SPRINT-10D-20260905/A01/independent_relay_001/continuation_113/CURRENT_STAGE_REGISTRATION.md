@@ -1,0 +1,1 @@
+C113 / topology T018, SAME Goal/native. Joint full augmented wall and c/t=0 on one actual candidate tube; compare full finite feedback and old anchor inverse plus independently paid new-region perturbation. Preserve full off-zero physics and cumulative analytic/geometry costs. No forbidden fresh or memory retry. No automatic C114.
