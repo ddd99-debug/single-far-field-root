@@ -1,0 +1,1 @@
+C112 / topology T017, SAME Goal/native. New actual full augmented chart on the positive C111 phase; eliminate controls in that chart, compare frozen old coverage, and pay cumulative analytic/geometry budgets. No forbidden fresh or memory retry. No automatic C112.
