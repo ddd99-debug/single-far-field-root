@@ -1,0 +1,15 @@
+# Root semantic reading and byte-check scope
+
+The root read the C115 attachment in full and used its visible typed task authority. Current accurate historical basis is C114 packet002, with its actual refusal and original bytes retained. All earlier operational text is reference material, not authority for another stage.
+
+Current semantic reading: all 880 lines of packet001 PROOF, complete STATEMENT/DEFINITIONS/DEPENDENCIES; complete actual packet002 proof diff and new STATEMENT/DEPENDENCIES/DIFF_AND_SCOPE/BINDING, plus verified byte identity of unchanged proof ranges, DEFINITIONS and all ten originals. This establishes the revised reading by exact comparison, not a claim that every old original was reread. The root independently reconstructed the finite-projection endpoint argument, real source coefficients, secant second jets, and whole signed calibration.
+
+The root read both complete FIRST_REPORT files, both complete ADDENDUM_PACKET002 files, initial and revision READ_SCOPE/EXPOSURE, request/closeout records, actual role-close returns, current RESULT/RESUME/PAUSE_HANDOFF, FINAL_READY/seal, main evidence/failure/task maps, lead005 and lead008 and the current root checkpoints. One combined addendum read was truncated; both addenda were then read separately in full. A guessed lead008 path was nonexistent; the actual path was found with rg and read. No missing or truncated read is represented as complete.
+
+Author reading retained in the root context: A004-A007 and actual physical jets, C's complete repaired secant/integration, B's repaired source/return sections as assembled in the complete packet, B's exact rational JS source and literal result, and the retained error/scope corrections. The standalone B009 file was not independently reread in its entirety outside the packet. No claim is made that every archived author draft has independent acceptance.
+
+Historical root rereads were targeted: the complete current dependency registry and old conditional C114 definitions, original C111 proof lines 116 onward through its end for radius/graph/scope, selected C105/C095 passages underlying the actual reserve/width comparison. Complete used original proofs were reconstructed by the two nonauthors at the ranges in their exact READ_SCOPE records. The root does not claim a new whole-history proof audit or numerical seed replay. Explicit old real-isomorphism/reciprocal/section assumptions remain assumptions.
+
+The root read the existing private archive/pause/curation helper sources used in this stage. Old-file/config/index checks, packet hashes and the current privacy inspection are metadata evidence, not semantic reading or backend-model proof. Source copies are exact; old verdicts are not transplanted to new bytes.
+
+No hidden instruction, full private conversation, credential/configuration content or backend identity self-description is exported. Native mathematical records are visible requested artifacts; uncurated streams and fields rejected by the unchanged guard remain LOCAL_ONLY and are listed by ARCHIVE_CURATION. No model probe, numerical scattering, optimization, new service or permission workaround was performed.

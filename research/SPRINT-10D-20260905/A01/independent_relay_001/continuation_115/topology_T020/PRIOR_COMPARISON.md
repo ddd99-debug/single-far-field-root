@@ -1,0 +1,21 @@
+# Current mathematical comparison to exact predecessors
+
+No source firstness is inferred from filenames, search absence, timestamps, historical labels or the583-entry byte inventory. The comparison below concerns the exact used sources; broader documented-corpus novelty remains UNKNOWN. Frozen C114 packet001 and both rejections remain unchanged. C114 packet002 has only its declared conditional scope.
+
+| Current item | Exact nearest source and actual substitution | Current scope |
+|---|---|---|
+| Actual anchor, full graph derivatives and normalized c_sec/t | inputs/c112/C111/topology_T016/packet001/PROOF.md sections5–9; old C105 common-parameter analytic proof, not individual analytic iterates | OLD attained graph, t0=tau_old/4 unchanged; no larger state interval |
+| Complete real high/core map K | inputs/c115/C114/topology_T019/review_packet002/DEFINITIONS.md; C095 infinite_inverse full shifted rows/Hilbert completion and analytic_foundations an:real-inverse | OLD full inverse and section premises; K's existence/normalization not a new-region inverse |
+| K D_xi R=0, K D_lambda R=-t0 G and K Q2 | The declared old T inverse and actual full-zero geometry derivative, differentiated along the actual old graph | STANDARD/OLD_COROLLARY; no separate service submission |
+| Finite three-response decomposition | C114 authors/C/NONLINEAR_TUBE_AND_BUDGET_006.md (C6.1) | Exact specialization to the predictor; current M_xi I* is retained, not a new matching theorem |
+| Physical second/third derivatives and chart terms | C112 authors/C/OFF_ZERO_FULL_PDE_DERIVATION_002.md complete PDE/area/transport/source/flux; C114 packet002 PROOF(9) | Second-order antecedent reused, third-order differentiation explicit; generic chain rule not terminal progress |
+| Correct center | inputs/c111/C110/topology_T015/review_packet002/math/CENTER_FRAME_MATH_REPAIR_007.md and ERRATA.md | Centered row uses x3, not x3-z; both walls/source/field translated once; no free source coordinate |
+| Rotated current-geometry outgoing coefficient bound | C095 analytic_foundations an:cfie/an:source/an:trial/an:rotation, plus C111 collar lemma and C113 packet002 Part I | OLD physical forward method applied to an explicit predictor. Guarded full-tail bound does not establish that the new required segment satisfies its guards |
+| General L2-to-strong analytic inference failure | C095 exact radial asymptotics/width matching; preceding C109/C111 scope cautions | Calibration with arbitrary spherical Dirichlet modes; not an obstruction for the actual predictor or original-plane pair |
+| Finite real source secant | C114 complete finite source decomposition and current source linearity; B's actual real parameter path | Concrete AUTHOR mechanism test. Original beta normalization is wrong and preserved; repaired formulas require exact separate binding. No novelty certificate or new state |
+| Real source/phase cost and exact two-coordinate feasibility | C111 source-vs-geometry budget, C114 full finite phase/source distinction; complete current M used here | Standard finite algebra on physical sources; no arbitrary complex loads, no reduction of full wall residual to two columns |
+| Full nonlinear correction and constant | C095 an:projected-correction/an:complex-Q/an:iteration; C112 complete physical flux; C113 complete transported equation | Requires actual full real response, current flux margin, delta^-15/delta^-40 losses and all nonlinear terms. No such new-domain closure established merely by the forward bound |
+
+The C114 first-review objections were independently reread at their full relevant source/core/nonlinear scopes in both FIRST_REPORTs and both packet002 addenda. Their exact conditional definitions were used directly; reviewer conclusions were not premises. Current A/B/C files remain AUTHOR_RESEARCH and have no inherited C114 acceptance.
+
+The physical construction class remains analytic strictly nested axial ball-like materials, complete own exteriors, all zero walls at actual states, fixed original k,d recovered by x=Oy/k. It is not a reduction of full CB/SC. Every new trial is auxiliary for t<1. No current theorem rules out other geometry/source paths or either target class.
