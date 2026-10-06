@@ -1,0 +1,13 @@
+# B009 — exposure and execution append-only supplement
+
+New FULL reads after B002: A001/A002/A003; C002/C003; lead002/lead003; C081 B4 OID 6732cfb7aca00c08ed38d11fc765c205435104c2 (body completed by tail reread); C081 foundations OID 410a80c53423ad8ed4c5d318f5c8fcfefba83ac3 (F1/F2 separately reread); C082 A2 OID 0056ca470586723a45b06af3b1dc438a5540ef4b (beginning reread); C081 C1 OID 08f5236cda592564050872b2e1ff399688274b48; C081 C4 OID 1db06035cfac73fd8d8a2c58cea8314f50eb08e7; C120 packet005 PROOF_C. B003 records the precise PARTIAL M75/M11 boundary and complete C017 candidate read. No service or historical audit verdict was used as a premise.
+
+Dispatch binding read in full from T026/prompt_lineage/spawn_B_args.json and spawn_B_return.json: requested gpt-6-astra/ultra, fork_context=false; observed returned agent_id 01a111fa-9372-7e42-b521-4d4a409bea39, nickname Goodall. This is a dispatch receipt, not a backend identity test. Backend remains UNKNOWN.
+
+The nonexistent guessed A/004_ALL_ORDER_SOURCE_RESTRICTIONS.md read failed and changed no file. Other failed path/glob probes were read-only. No rejection was retried or bypassed. The current author has never called MCP memory_init/search/append/branch or theorem search, under the explicit no-retry instruction. Local append-only evidence is not mislabeled MCP memory.
+
+Public generic search flow: queries on nonvanishing complex eigenfunctions, phase winding, and phase-only scattering. arXiv:1605.07397 abstract concerns compact-manifold common zeros; it was not applicable or used. Later results on phaseless farfields concerned additional superposed incidents, reference scatterers or intensity data, and were not imported into these pointwise-phase arguments. No public source was used as a theorem premise, no private proof/candidate was uploaded, and no new paper download was necessary for the self-contained calculations. The HTML request for arXiv:1605.07397 returned an error; its abstract read succeeded. These are retrieval observations only.
+
+Skills actually applied: local obtain-immediate-conclusions, direct-proving and construct-counterexamples for the numbered mathematical screens; query-memory/search-math-results procedures were adapted to directed local reads and generic public searches because current known-denial restrictions override generic MCP routes. construct-toy-examples was read for the complete first-wall/source scope test. No global skill file was read.
+
+Latest live clock recorded before closeout work: 2026-10-06T16:22:33Z, within the finite discovery budget. Time was not reset. This bounded return does not consume the remaining lead budget or make a stage-stop decision.

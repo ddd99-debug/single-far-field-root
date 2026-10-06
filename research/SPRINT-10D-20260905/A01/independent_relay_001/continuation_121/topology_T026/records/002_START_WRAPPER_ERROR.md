@@ -1,0 +1,3 @@
+# Actual wrapper error before author dispatch
+
+The initial shared-object/lead-note patch succeeded. The subsequent attempt to reuse a functions store value from the preceding user turn failed with `failed to serialize JavaScript value: expected value at line 1 column 1`. That cross-turn store value was unavailable; no spawn argument or spawn call had yet been reached in the script. The current workspace root is now supplied as its explicit authorized path. No denied tool is retried, no model test or new lead is created. This is an orchestration serialization error, not a mathematical rejection.
