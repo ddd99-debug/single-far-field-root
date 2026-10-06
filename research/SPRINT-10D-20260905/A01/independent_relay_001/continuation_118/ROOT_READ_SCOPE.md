@@ -1,0 +1,11 @@
+# Root reading scope, not hash-as-proof
+
+FULL current task attachment and relevant native skill/workspace instructions were read. The earlier root turn read the required C117 RESULT, RESUME, adjudication and actual post-archive recovery, lead001–005/007, A009/A010, B007, NATURAL_CONTROL_DRIFT and ACTUAL_FAMILY_AND_SOURCE at the scopes saved by that turn. This root's final judgment does not require or claim semantic review of all 1040 staged aliases or 5811 preserved old files.
+
+Current COMPLETE mathematical reads: ACTUAL_OBJECT_AND_SPACES, FULL_VECTOR_TRIAL_AND_DEFECT, GEOMETRY_CONTROL_AND_NONLINEAR_BUDGET, OLD_NEW_DOMAIN_COMPARISON, CLAIM_VS_PRIORS, ATTEMPTS_AND_FAILURES, RESULT, RESUME; lead001–006; A001–005; B001–005; C001–004. The authors' final reports and actual close statuses are also inspected. Author read scopes/bindings record their own full/partial/truncated reads, without converting them into root reading.
+
+Old supporting reads this stage: C095 infinite_inverse FULL; C111_PROOF FULL; C112_OFF_ZERO_PDE FULL; A002_COMPLETE_RESPONSE FULL. C105_PROOF PARTIAL: III.1–7 complete and selected IV/V/VII/IX interfaces; combined output truncation prevents a FULL claim for the 221567-byte composite. C110 center repair and other C095 foundations/central/certificate/supporting code have targeted or inherited source context; no whole-file fresh root review or certificate replay is claimed. Where the preceding compacted record leaves an exact last-line read uncertain, mark PARTIAL rather than FULL. Selected dependency copying and SHA validation alone are HASH_ONLY.
+
+The C107 index was searched directionally by the native lead; its located sources were read in the native scopes. Root does not claim a whole-corpus or world literature novelty audit. No new floating scattering, MFS, optimization, scans, numerical continuation or large interval exhaustion ran. Frozen certificate programs are copied only as historical source, not executed/reverified.
+
+Exact dispatch/return, model-request parameters, role IDs, lifecycle and Git state are metadata evidence. Backend model identity remains UNKNOWN. Configuration hashes are preservation checks; no private contents or hidden reasoning/private transcript is exported. Raw source-read streams, event JSONL, thread history and API snapshots remain local.
