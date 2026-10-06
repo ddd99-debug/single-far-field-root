@@ -1,0 +1,14 @@
+# Final carrying scope and exact provenance
+
+Selected object: review_packet005, BINDING SHA256 3e3247b3a9731deef8e2eec43ee03a1d09a36443db21f9a2992819c516660d5c. Its full statement/proof/dependency corpus is self-contained at the declared standard fixed-smooth-domain elliptic/trace, compact spectral/analytic perturbation, ODE and elementary analytic/Fourier uniqueness level. No historical verdict or model agreement is a premise. No C095 real inverse, topology surgery, auxiliary SECTION or old winding is used.
+
+A reuses the confocal separation/high-tail contradiction and adds complete own-response focal density, arbitrary-exponential summability, endpoint-safe projection, interior analyticity/full support and Fourier identification. Directed FULL predecessor reads include C048 argument efdccb1ca9bc6938dc7140c1c0c956a936cee9a1, C097 proof d8f1be2585dbfb473eaaccebdb572f655985c3f3 and C106 proof 875c39e01fc981675139f32d7f035aac80a9a53f. C048 has different all-m/common-external-component scope; no blanket strengthening is claimed.
+
+B carries only the exact complete seed spectrum from C103/C104, fully reproduced, and actual spectral-family construction. The high tail is excluded analytically, not by finite computation. C/D reuse the complete polynomial-annihilator flux and jet interface explicitly present in C087 A2 HIGHER_ORDER_FOLLOWTHROUGH, OID b259829474be7b0af502987c3a1d8bb3e92e3cc5, read FULL. Their actual signed first variation, finite selector and real-form conflict on this family are derived in full. D supplies no new geometric neighborhood beyond ordinary continuity, as lead010 explains.
+
+Whole C107 corpus firstness is unadjudicated; keyword/index hits are navigation only. Other historical proofs reported FULL by an author are not automatically lead FULL reads. The 1109-entry initial/final input comparison is BYTE_ONLY. Root proposals are author contributions, not independent review. Public paper corpora and private runtime streams are not included in these mathematical packets; no new public retrieval was used.
+
+Original packets001–004, both original reports, all subsequent distinct reports, mistakes and runtime failures remain immutable. Packet002's unqualified axial-data sentence and other overbroad prose were corrected only in packet003 and carried unchanged thereafter. Later C/D do not inherit earlier review acceptance. Service NOT_SUBMITTED; NOT_FORMALIZED.
+
+
+Final editorial/provenance record: ERRATA_AND_FINAL_QUALIFICATIONS.md is separately bound. Its D line28 clarification was already reconstructed in both packet005 reports; no carrying dependency or conclusion changes. The installed Python path came from the ROOT coordinator's execution-support005 and visible forwarding lineage. Reviewer wording based on an incoming “user” channel does not change that origin. No public fulltext or private model-event corpus is included.

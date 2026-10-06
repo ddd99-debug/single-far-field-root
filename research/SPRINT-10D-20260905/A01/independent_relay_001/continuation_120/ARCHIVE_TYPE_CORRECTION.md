@@ -1,0 +1,7 @@
+C120 archive type correction — no mathematical change
+
+The first unpublished preparation object 04fa483220f6801781c215617682124091ad74ee failed the unchanged cumulative policy (exit1) because one actual ZERO-BYTE reviewer stdout was named .json. Initial policy/diff/approval/preparation records and the original curation are preserved in archive_correction_002. There was no push or GitHub write attempt for that object.
+
+The native original reviews/R1/exact_checks.stdout.json stays unchanged. Its byte-exact archive alias is now topology_T025/reviews/R1/exact_checks.stdout.json.txt (0 bytes, SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855). This is the failed unqualified Python's actual empty output, not the subsequent successful exact check; exact_checks.run.json and exact_checks.actual_output.json retain those separate actual returns. No empty output is invented or changed into a successful computation.
+
+All native proof/review/erratum bytes and mathematical decisions are unchanged. Checksum manifests use original native names; apply this one documented archive alias when resolving them. The current publication scope/readiness is runtime/publication_corrected_002; runtime/publication records the failed first preparation. No permission, policy, privacy rule, model/configuration or canonical change. The unchanged full policy will run on the corrected additive object. Whitespace, if any, requires its own exact CURRENT diagnostic review.

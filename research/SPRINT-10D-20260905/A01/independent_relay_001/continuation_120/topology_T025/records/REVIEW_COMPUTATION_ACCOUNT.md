@@ -1,0 +1,9 @@
+# Actual independent review arithmetic and preservation
+
+R1's initial unqualified python command returned process exit9009; the exec wrapper exited1, with empty mathematical stdout/stderr. Its Python source and exact error/metadata remain. R1 then independently executed its saved BigInt rational JavaScript expression successfully. The output reconstructs Q0 through Q6 and the displayed finite angular integrals. The all-l>=7 tail is proved analytically, not computed. The subsequently supplied installed Python path was not used by R1, and no replay is claimed.
+
+R2's initial unqualified python attempt returned exec exit1 with no diagnostic output/capture file. Its JavaScript rational check succeeded. After receiving ONLY the installed executable path, R2 ran the saved standard-library Fraction script through that exact executable with exit0. Both successful actual outputs are preserved, along with the unsuccessful command metadata. R2's later packet003 Python script performs only byte/text/diff auditing, not a new mathematical computation.
+
+The lead read the complete actual arithmetic outputs, each first report and execution/exposure records. No output alone certifies the infinite-tail, actual spectral family or physical scattering theorem. The reviewers reconstructed these mathematical interfaces separately. No permission denial was retried, no install/PATH/configuration change was made, and no public query, source upload, service call, numerical PDE computation or formal proof was performed by either reviewer.
+
+Reviewer source/output files already have archive-friendly .py/.js/.txt/.json names and lie outside raw log folders. Byte-exact .txt aliases of mathematical JSON outputs/run records will be bound in the final alias inventory; originals remain untouched. No private model streams are aliased.
