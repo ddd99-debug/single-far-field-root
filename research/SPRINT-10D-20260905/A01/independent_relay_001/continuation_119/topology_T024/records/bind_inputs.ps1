@@ -1,0 +1,12 @@
+$ErrorActionPreference='Stop'
+$base=(Get-Location).Path
+$out=[IO.Path]::GetFullPath((Join-Path $base 'results/c018_topology/T024'))
+function SaveNew($p,$text){if(Test-Path -LiteralPath $p){throw 'Immutable output exists'};[IO.File]::WriteAllText($p,$text,[Text.UTF8Encoding]::new($false))}
+$manifest=Get-Content -Raw -LiteralPath 'INPUT_MANIFEST_C119.json'|ConvertFrom-Json
+$rows=@(foreach($e in $manifest.entries){$p=[IO.Path]::GetFullPath((Join-Path $base $e.staged_path));if(-not $p.StartsWith($base+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Input escape'};$sha=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant();$bytes=(Get-Item -LiteralPath $p).Length;[ordered]@{path=$e.staged_path;sha256=$sha;bytes=$bytes;match=($sha -eq $e.sha256 -and $bytes -eq $e.bytes)}})
+$r=[ordered]@{time_utc=[DateTime]::UtcNow.ToString('o');scope='Mechanical manifest byte comparison only, not semantic proof audit';manifest_sha256=(Get-FileHash -LiteralPath 'INPUT_MANIFEST_C119.json' -Algorithm SHA256).Hash.ToLowerInvariant();count=$rows.Count;matches=@($rows|Where-Object {$_.match}).Count;rows=$rows}
+SaveNew (Join-Path $out 'records/INPUT_BINDING_CHECK.json') ($r|ConvertTo-Json -Depth 5)
+$aliases=@(foreach($name in @('data/c018_topology/T024.md','data/c018_topology/T024/refs/USER_TASK.md','data/c018_topology/T024/refs/USER_AUTHORIZATION.md','data/c018_topology/T024/refs/ROOT_ANALYTIC_TEST_001.md','BOUNDARY_C119.json','INPUT_MANIFEST_C119.json')){
+ $p=Join-Path $base $name;$leaf=if($name -eq 'data/c018_topology/T024.md'){'ACTUAL_OWNER_DISPATCH.md'}else{Split-Path -Leaf $name};$dest=Join-Path $out ('prompt_lineage/'+$leaf);if(Test-Path -LiteralPath $dest){throw 'Alias exists'};[IO.File]::WriteAllBytes($dest,[IO.File]::ReadAllBytes($p));[ordered]@{source=$name;alias=('prompt_lineage/'+$leaf);bytes=(Get-Item -LiteralPath $p).Length;sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}})
+SaveNew (Join-Path $out 'records/CURRENT_TASK_BINDING.json') ([ordered]@{observed_utc=[DateTime]::UtcNow.ToString('o');scope='Exact visible local task sources; raw owner transport envelope not exported';timing='Sources were read before derivation; this binding snapshot is later and is not claimed to predate work';aliases=$aliases}|ConvertTo-Json -Depth 5)
+[pscustomobject]@{count=$r.count;matches=$r.matches;aliases=$aliases.Count;time_utc=$r.time_utc}|ConvertTo-Json

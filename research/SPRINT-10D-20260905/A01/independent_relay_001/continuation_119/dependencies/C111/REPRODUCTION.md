@@ -1,0 +1,5 @@
+# Safe exact reproduction
+
+Never execute the frozen packet's code directory in place. Copy its four code/input files into a NEW empty directory under your own current-stage reproduction area. Bind the copied source SHA256 to SOURCE_BINDINGS.json. With the existing Node runtime run node recurrence_trial_002.js and node determinant_derivative_001.js in that NEW directory. The former writes beside its source; the latter uses wx and rejects overwrite. No installation, network, old inverse replay, scan or additional trial is necessary. Compare output JSON bytes with the byte-exact .txt aliases in outputs/. The original author/lead code and output remain unchanged outside this packet; SOURCE_BINDINGS records the two path-only substitutions. Mathematical outputs, not raw model logs, are aliased.
+
+Expected N-output SHA256 c339002d14754b02b2c878c070ed2180c48c1f3d0668b7e752822f8996025f7e; Fprime-output SHA256 1562013fedc701a8e212aa0338632767f0ef0b55cb03f2e92f50bce0acc9941d. Arithmetic validity, full tails and physical arguments must be read; reproducing bytes alone is not independent mathematical validation.

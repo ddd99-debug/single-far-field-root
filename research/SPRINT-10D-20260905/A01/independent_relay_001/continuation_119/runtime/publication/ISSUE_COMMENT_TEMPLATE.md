@@ -1,0 +1,15 @@
+<!-- A01-C119-T -->
+C119 actual-field/strong-response closeout. Same native topology lead and Goal; original unit-plane endpoint, full walls, complete source and outgoing scattered response preserved.
+
+CB/SC remain UNRESOLVED. No new actual augmented/zero-control state or protected range, no original-plane endpoint. At the same S_b the complete source/wall test gives R'=-t_bF, R''=-2F+t_bK, including BOTH outgoing derivative contributions. The actual stress/Gram test is only a necessary lower diagnostic, with actual sign unevaluated. Twice-moving flux retains the signed negative radiation term -2t_b q_B(F), complete source/tangential terms and actual area; K is not automatically homogeneous-compatible. No useful complete source-specific strong upper gain or nonlinear/geometry certificate followed.
+
+Auxiliary exact all-degree Laurent recovery has generic loss49/4 instead of a coarse15, with D13Phi, all tails, means/modulus/poles/current weighted constant and both controls paid. It has not beaten the already paid actual-source section-curvature baseline; nonlinear40 and cumulative8delta0 costs remain. It does not enlarge a state, region or endpoint. The first missing arrow is a useful actual-F complete strong budget beyond the WHOLE old cover. Unique decision: freeze the tested joint-transport/strong-recovery method; no automatic C120 or renamed generic extension.
+
+AUTHOR_RESEARCH only. No mature new carrying packet: independent nonauthor review NOT_DISPATCHED, fresh NOT_SUBMITTED, NOT_FORMALIZED. Author concurrence, hashes and archive/CI are not mathematical acceptance. Targeted prior comparison only, global/corpus firstness UNKNOWN. C117/C118 author status and old accepted/rejected evidence unchanged. Native lead001's wrong chart sign is frozen and repaired by lead002; root radial note001 was correct, with the overbroad binding note clarified separately.
+
+Same actual turn completed without error; all three fresh native authors completed then actual normal-close returned. Supported set/get confirms same topology Goal paused and old Goal unchanged paused; own client exit0. Historical counters not reset; backend/global queue/legacy34478 UNKNOWN. No model tests, configuration/service/permissions/DB edits or new numerical scattering. C064, local fork/HEAD/index, C095 and canonical preserved; PR91 remains unmerged.
+
+Immutable result: https://github.com/ddd99-debug/single-far-field-root/blob/{{HEAD}}/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_119/RESULT.md
+Complete joint derivation: https://github.com/ddd99-debug/single-far-field-root/blob/{{HEAD}}/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_119/topology_T024/JOINT_FIELD_TRANSPORT_AND_FORCING.md
+Full recovery and actual-budget comparison: https://github.com/ddd99-debug/single-far-field-root/blob/{{HEAD}}/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_119/topology_T024/STRONG_RESPONSE_AND_FULL_TAIL.md
+All actual visible dispatch/repair returns, failures, scoped dependencies and lifecycle evidence are in this C119-only additive archive.

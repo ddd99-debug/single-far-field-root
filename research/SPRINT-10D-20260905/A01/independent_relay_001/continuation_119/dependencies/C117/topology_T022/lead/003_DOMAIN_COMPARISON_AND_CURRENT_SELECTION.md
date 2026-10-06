@@ -1,0 +1,9 @@
+# Whole-domain comparison and current main effort
+
+The old domain hierarchy is not one interval: (i) the seed full inverse admits a complex u strip; (ii) the complete deformed real/paired inverse and forward recovery are on a small complex STATE neighborhood; (iii) the selected iteration has a common external input/parameter neighborhood; (iv) C111 chooses smaller root/sign disks and a tau; (v) C116 may shrink a feedback label disk further. Leaving (iv) or (v) is not leaving (ii) or (iii). No fixed numerical maximum radius was supplied for the whole old section. A new claimed range must be paid independently rather than produced by renaming these existential constants.
+
+Current primary effort remains the complete normalized actual-source response, combining lead001/002 with A's full high-return test and B's signed actual extractor. The endpoint comparison exposed a correct quadratic remainder but did not improve the full inverse/control/projection bounds. The first unproved arrow is a useful complete real response and nonlinear protection estimate on a state set beyond the WHOLE old sufficient domain, with actual solvability there.
+
+C's competing protection calculation isolates the actual flux scalar through the outer material's own response. The finite-plane spherical mean has a positive margin for t<=1/2 and bounded controls do not contribute to its spherical mean. A real-geometry perturbation test is ongoing. Even if closed, this pays one scalar obligation only; it gives no matched A/B, no b_R reciprocal on a complex ellipse, no high inverse or control return bound. Its downstream usefulness must be tested against those remaining obligations.
+
+No current route is declared impossible. No augmented family beyond old coverage, zero-control increment, original-plane pair or terminal contribution is established. A seed lower bound is limited diagnostic material; it does not replace the requested upper response/region problem.
