@@ -1,0 +1,25 @@
+$taskRoot=(Get-Location).Path
+$stage=Join-Path $taskRoot 'results/c018_topology/T028'
+$manifests=Get-ChildItem -LiteralPath (Join-Path $stage 'authors') -Recurse -File -Filter '*.sha256'
+$reports=foreach($mf in $manifests){
+ $rows=@()
+ foreach($line in Get-Content -LiteralPath $mf.FullName){
+  if(-not $line.Trim()){continue}
+  if($line -notmatch '^([a-fA-F0-9]{64})\s+\*?(.+)$'){throw 'Invalid manifest line'}
+  $expected=$Matches[1].ToLowerInvariant()
+  $rel=$Matches[2].Trim()
+  $target=[IO.Path]::GetFullPath((Join-Path $mf.DirectoryName $rel))
+  $prefix=$mf.DirectoryName+[IO.Path]::DirectorySeparatorChar
+  if(-not $target.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase)){throw 'Manifest target outside author directory'}
+  $actual=(Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant()
+  $rows+=[ordered]@{path=$rel;equal=($expected -eq $actual)}
+ }
+ [ordered]@{manifest=$mf.FullName.Substring($stage.Length+1);count=$rows.Count;all_equal=(@($rows|Where-Object {-not $_.equal}).Count -eq 0);failures=@($rows|Where-Object {-not $_.equal})}
+}
+$sourceRows=foreach($r in (Get-Content -LiteralPath (Join-Path $stage 'INPUT_HASH_CHECK_001.json') -Raw|ConvertFrom-Json)){
+ $actual=(Get-FileHash -LiteralPath (Join-Path $taskRoot $r.path) -Algorithm SHA256).Hash.ToLowerInvariant()
+ [ordered]@{path=$r.path;equal=($actual -eq $r.expected)}
+}
+$result=[ordered]@{at_utc=[DateTime]::UtcNow.ToString('o');kind='BYTE_INTEGRITY_NOT_MATHEMATICAL_VERIFICATION';author_manifests=@($reports);frozen_sources_count=@($sourceRows).Count;frozen_sources_all_equal=(@($sourceRows|Where-Object {-not $_.equal}).Count -eq 0);source_failures=@($sourceRows|Where-Object {-not $_.equal})}
+$result|ConvertTo-Json -Depth 8|Set-Content -LiteralPath (Join-Path $stage 'evidence/AUTHOR_AND_INPUT_INTEGRITY_001.json') -Encoding utf8
+$result|ConvertTo-Json -Depth 8

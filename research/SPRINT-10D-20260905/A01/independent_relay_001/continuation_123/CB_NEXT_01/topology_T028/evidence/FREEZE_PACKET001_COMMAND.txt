@@ -1,0 +1,25 @@
+$taskRoot = (Get-Location).Path
+$stage = Join-Path $taskRoot 'results/c018_topology/T028'
+$packet = Join-Path $stage 'review_packet001'
+if (Test-Path -LiteralPath $packet) { throw 'Packet already exists; do not overwrite' }
+New-Item -ItemType Directory -Path $packet | Out-Null
+$records = foreach ($name in @('STATEMENT.md','PROOF.md','DEPENDENCIES.md')) {
+  $src = Join-Path (Join-Path $stage 'drafts/candidate001') $name
+  $dst = Join-Path $packet $name
+  Copy-Item -LiteralPath $src -Destination $dst
+  $sh = (Get-FileHash -LiteralPath $src -Algorithm SHA256).Hash.ToLowerInvariant()
+  $dh = (Get-FileHash -LiteralPath $dst -Algorithm SHA256).Hash.ToLowerInvariant()
+  if ($sh -ne $dh) { throw 'Copy mismatch' }
+  [ordered]@{name=$name;bytes=(Get-Item -LiteralPath $dst).Length;sha256=$dh;source=('drafts/candidate001/'+$name);source_sha256=$sh}
+}
+$binding = [ordered]@{
+  object='T028_UNIFORM_TWO_TRANSLATION_FIRST_WALL_001'
+  frozen_utc=[DateTime]::UtcNow.ToString('o')
+  requested_scope='Every fixed k,R>0 and transverse nonzero real a; every complex c including epsilon-dependent weights; small nonzero separation and a fixed annulus'
+  contribution='Restricted source-generator mechanism; no pair, new state/range, global CB or SC theorem'
+  dependency_boundary='PROOF.md contains the complete carrying derivation; no numerical certificate or historical verdict imported'
+  files=@($records)
+}
+$binding | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $packet 'FROZEN_BINDING.json') -Encoding utf8
+$records | ForEach-Object { $_.sha256+'  '+$_.name } | Set-Content -LiteralPath (Join-Path $packet 'CHECKSUMS.sha256') -Encoding utf8
+$binding | ConvertTo-Json -Depth 8

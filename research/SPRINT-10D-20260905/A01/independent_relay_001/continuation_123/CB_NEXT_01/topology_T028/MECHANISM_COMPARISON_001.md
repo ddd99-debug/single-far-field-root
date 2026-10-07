@@ -1,0 +1,12 @@
+# First actual mechanism comparison
+Recorded 2026-10-07 08:12:44 UTC; scheduled comparison 08:08:58Z. This record is later than that target; no earlier save is claimed.
+
+All claims here remain AUTHOR_RESEARCH. CB/SC remain unresolved.
+
+A's complete complex-source beam fails its real phase/amplitude wall test. Its actual K=7 sphere has paid all-mode outgoing response and auxiliary continuation, but supplies no second real wall. C098 K=40 already excludes arbitrary enclosing inner walls; changing radius is calibration. B003 retains the actual all-mode cap current but its proposed termwise positivity fails for the physical l=0,3 coefficients. C004 is an actual residual outside transfer range when the inner material misses the sphere's singular center; C005 pays that complex range when it encloses the center, without paying real geometry. Its source-cost bound is not a wall bound. M001–004 phase/cutoff/linearization are old tools or preparation.
+
+Selection: one bounded joint-source follow-through on the SAME nested two-material source problem, using M005. The concrete source calibration remains the actual B=ball(7/k) response continued to G_A for an enclosing-origin A; no radius sweep or claim of a new candidate. We test whether its source correlation gives a useful REAL two-wall correction and pays the moving-B term G_B[h_B Lambda_B F]. The full physically generated quantities a,b,F,V_B remain, not arbitrary loads. No inverse or near-root is assumed before trying this.
+
+A tests a lawful real trial and full complex defect, including normal zeros. B tests the complete physical source pairing and whether either wall's response can cancel the transverse defect; both actual fields and all modes are retained. C attacks actual norm/geometry transfer and joint off-zero transport. The exact secant optical identity is OLD, not a new theorem. Its signed quadratic scalar alone cannot bound the strong full defect. If this bounded attempt still yields only that unpaid full response, stop this mechanism rather than polishing interfaces or adding another radius. No independent review is warranted without a genuinely new complete carrying estimate.
+
+First current missing arrow: an actual source-specific joint REAL correction with a full tail/strong-geometry error bound sufficient to produce a second complete zero wall or a new protected original-p state. Neither absence of an estimate nor A's selected generator failure is a nonexistence theorem.

@@ -1,0 +1,1 @@
+Received on current same finite turn; no process restart or new role. A/B/C already received exact K40 vs K7 scope guidance in A_steer04/B_steer05/C_steer04. Comparison remains08:08:58Z. Current new-candidate count0; no independent review dispatched. Root observations are operational/author input, not independent proof evidence. Goal remains root-owned.

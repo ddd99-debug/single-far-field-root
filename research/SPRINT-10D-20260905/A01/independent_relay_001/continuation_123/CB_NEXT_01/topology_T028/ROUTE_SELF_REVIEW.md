@@ -1,0 +1,13 @@
+# Route self-review
+
+The main finite task asked for full original-plane realization or genuinely informative nonlocal incompatibility on the same actual field/wall object. Three fresh authors and the lead competed on phase, complete source continuation and real response; after comparison they concentrated on the actual sphere-derived source and two real walls. The exact K=7 sphere was calibration, not credited as a new K40 certificate or a constructed pair. C098 scope, C089 optical ancestry and source-range qualifications are recorded separately from any proof truth.
+
+The complete two-translation generator module tests every complex coefficient, including parameter-dependent coefficients tending arbitrarily fast to either pure translation. Its nonautomatic local ingredient is the uniform exact division at both endpoint fields, combined with full source/radiation and first-exit bookkeeping. The optical circle, Bessel recurrences, outgoing uniqueness and scalar implicit-root tools are reused/standard. Broader corpus/world novelty is UNKNOWN; only the explicitly read comparison supports the stated increment.
+
+The stage did not stop after A011 or its first correct return. A015/B006/B008/C010/C011 and M005/M007 actually followed the nontranslation joint real-wall correction through its coherent defect and complete radiation/normal/area terms. This remains AUTHOR_RESEARCH because the useful source-specific strong gain and nonlinear geometry budget were not paid. The separate generator module does not certify those estimates.
+
+No actual original-p equal-data pair, controlled near-root or protected matching range is supplied. The two pure translated sphere examples individually obey the original plane, but their existence is not a new matched pair. CB and SC remain UNRESOLVED. A theorem about first-wall weights is not global uniqueness and does not exclude all second returns of a pure translate.
+
+Independent review is bound to exact packet bytes and does not arise from author consensus, ROOT reading or hash tests. Packet001 and both first reports are preserved. Packet002 has only the derivative-factor precision change and requires separately bound checks. No known denied service is retried. NOT_SUBMITTED and NOT_FORMALIZED remain exact evidence grades.
+
+Unique next decision: finish this finite stage at the documented mechanism boundary and stop automatic expansion of this generator/sphere route. Any future explicitly authorized discovery may explore a genuinely different nontranslation full-field/real-wall mechanism without first possessing a validated inverse or near-root. There is no authorization or promise of another batch here.
