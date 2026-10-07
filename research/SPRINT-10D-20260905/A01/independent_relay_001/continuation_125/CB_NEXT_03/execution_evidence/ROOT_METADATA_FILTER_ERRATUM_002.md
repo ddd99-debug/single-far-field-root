@@ -1,0 +1,1 @@
+The9b9aa5 optional metadata listing compared LastWriteTimeUtc with a date cast lacking explicit ToUniversalTime; its empty result is not evidence that no mathematical file was written. The corrected observation uses an explicit UTC comparison. No source or mathematical claim was changed.

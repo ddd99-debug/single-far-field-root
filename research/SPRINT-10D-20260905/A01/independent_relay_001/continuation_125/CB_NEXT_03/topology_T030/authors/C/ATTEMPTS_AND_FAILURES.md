@@ -1,0 +1,23 @@
+# C numbered attempts and rejections
+
+All records are AUTHOR_RESEARCH; no verdict-as-premise or acceptance by author consensus.
+
+1. **C001: full original traces.** Derived exact signs and physical provenance in whole H^{-1/2}/H^{1/2} spaces. Outcome: standard preparation only. First failed inference: a connected whole wall does not close the zero-collar set when the opponent field's true domain changes.
+2. **C002: join legal cells into complete own-fluid pockets.** Reconstructed H^1_0 membership without a Lipschitz assumption on artificial boundaries, finite dimension of complete eigenspaces and finite number of pockets. Proved each component has a legal exposed foreign port. Complete normal observation is injective and reconstructs every hidden/discrepancy field with a fixed-geometry bound. Outcome: useful global analytic author consequence, based on OLD G002 and standard Cauchy uniqueness; no claimed novel terminal restriction.
+3. **C003: whole-source selector and cell spaces.** Retained own interior resonant kernel; added the exact impedance combination to select the actual p source. Retained all outer-sphere harmonics and the full forcing. Defined the assembled trace quotient and weak conormal identities; proved the critical H^{1/2} mask obstruction. Outcome: exact algebraic equivalence and space repairs; not a geometry inverse.
+4. **C004: actual-plane incompatibility of the recovered pocket system.** Tried connected trace support, finite rank versus all plane modes, Gram positivity, material nonresonance and independent-cell arguments. None yields the required source incompatibility. The first two operator shortcuts have distinct explicit scope counterexamples or missing hypotheses; no actual original-p matched pair was built.
+
+Failures preserved, not erased: initial broad index query overreturned/truncated; one mistyped source OID failed and was repaired to the actual indexed path; two direct public-source download attempts failed with authentication/TLS errors; no known-denied MCP service was retried. See REQUEST_RECORD_001/002 and READ_RECORD_001/002 for exact coverage distinctions.
+
+ONE first open arrow: prove or disprove that whole-original-boundary connectedness and the SAME actual plane source make the two recovered nonzero complete-pocket systems incompatible with all remaining true-fluid Cauchy/source matching relations.
+
+## Appended continuation attempts5–10; earlier entries preserved
+
+5. **C005: exact B001 reflection-parity test.** An alternate actual-source obstruction was derived. Subsequent M/ROOT steering identifies B001 as already OLD-size excluded, so no new range or candidate is claimed; C009 preserves the correction. No further radius or finite-jet variant was pursued in the final follow-through.
+6. **C006: actual hidden-seam kink.** Derived the normal-source kink of the cross-wall trace. Strong own-field smoothness does not pay H^(3/2) across the other wall or global H2 for V. The actual edge datum must be retained.
+7. **C007: complete pocket overlap norm.** The fixed-geometry overlap norm is strictly below one and gives a positive bound after substitution of actual q[p]. The attempted positivity-to-contradiction inference fails: the bound organizes a nonzero compact defect and does not conflict with vanishing far field. No new generic norm variant was pursued.
+8. **C008: independent M004 attack.** A true clopen separation allows a commutator-free cutoff and allocates whole connected source surfaces. Complete-source outgoing uniqueness excludes the separated branch. The global comparison field must be sigma=W-p=-Sq, while physical s is used only on G. Connected S does not supply connected interior, positive width or lawful C084 regrouping.
+9. **C009: preserved scope delta.** B001's old exclusion and author-only evidence remain explicit; earlier derivations were not erased or promoted.
+10. **C010: final hidden common-patch source test.** Actual same-side open cancellation q1-q2=0 gives homogeneous V across a zero common-material half, then equality in a definite J and the old C033 clopen global conclusion. Distinct materials therefore forbid that open cancellation. On opposite sides the same signed jump can cancel without a zero half; the zero-propagation implication is unsupported, not refuted by a fabricated actual pair. The combined whole-wall/connected-support proof retains this distinction.
+
+Final ONE first open arrow: exclude or realize a connected compact ACTUAL defect satisfying every original-p pocket/hidden Cauchy and whole-source relation for different lawful CB materials. All steers through the final return request have been processed; this is not a whole-target proof or acceptance.
