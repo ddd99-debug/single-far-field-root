@@ -1,0 +1,7 @@
+# Append-only correction and actual size screen for M002
+
+The original lead002 remains unchanged. C1/006 correctly notes that the two displayed linear outer graphs are exact first jets at the equator, not exact two-sided graph functions. The opposite cap carries a nonzero flat eta term away from the equator. All normal-angle statements used only those first jets and remain the intended assertions; a full graph equality was overstated.
+
+A second important scope point: C1/006 fixed the cap scale to r about 1 in y=kx. That particular pair lies in B_(1.052), and any bounded discrepancy pocket lies there. Under hypothetical equal data the old G002 argument gives a nonzero Dirichlet Helmholtz eigenfunction at eigenvalue 1 on such a pocket. Domain monotonicity and the ball eigenvalue pi^2/(1.052)^2>1 exclude it already. Thus this fixed small instance is OLD small-size calibration; its exterior-to-hidden implication holds vacuously under an impossible antecedent. It must not become a new static exclusion.
+
+The geometric access counterexample itself is scale independent and remains valid. For a substantive physical test outside this calibration one may use the SAME cap construction scaled by a finite L/k, for example L=10; that changes the actual fields and spectrum and inherits no response assertion from the small version. Mere scaling, spectral necessity and hidden-angle mismatch remain preparation, not a new matching mechanism. The exact larger-source arrow would still need proof.

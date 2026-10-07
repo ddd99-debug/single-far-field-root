@@ -1,0 +1,5 @@
+# Actual visible second continuing-A2 steer (UTF-8 serialization)
+
+Existing A2 Astra/max: I FULL read your012. Its exact finite source/gauge and beta² terms are substantive attempt, but please check lead/007_A2_FINITE_ENDPOINT_THIN_SCREEN.md: the actual shell endpoint is already excluded by radial energy after sqrt(rho*r) conjugation, all corrugation terms retained as positive square. Preserve012 and append adjudication, do not call its endpoint a surviving root. Do not merely enlarge parameters and repeat the same unevaluated inverse. At the imminent first convergence identify whether the source correlation F6 supplies ANY mathematically executable new estimate on a nonscreened finite region of the SAME object. If none, state that actual boundary precisely; we will concentrate on the strongest nonstandard module and at most one real competitor, not manufacture variants. No whole-stage close or denied tool.
+
+Observed at the same active A2 context. The requested lead file was read FULL immediately. Its exact radial calculation is independently checked in 017. No new endpoint or direction was launched after this steer.

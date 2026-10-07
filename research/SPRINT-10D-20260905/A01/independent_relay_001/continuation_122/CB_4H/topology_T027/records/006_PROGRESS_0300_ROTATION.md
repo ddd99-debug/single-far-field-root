@@ -1,0 +1,7 @@
+# Second fifteen-minute progress record
+
+Saved during 02:59Z working interval; T0 02:29:34Z unchanged. Six independent research identities have now actually been dispatched in staged rotation: first-wave A1/B1/C1 have returned; A2/B2/C2 are fresh Astra/max/forkfalse contexts. A1/C1 close receipts reported completed. B1 had returned, but its queued final steer appears to have reactivated it: close reported running, then owned wait reported not_found. That exact qualification is preserved, not called a completed-status close.
+
+New substantive first-wave content: A1's finite centerline comparison uses exact exposed contact angles and remains an application of C033; different-radius actual matching remains open. B1 derived an all-degree two-cylinder response obstruction, but lead M003 confirms the original pair already satisfies the old thin-pocket Poincare exclusion. C1 explicitly distinguishes exposed and hidden contacts, corrects the small-scale calibration, and supplies an actual reflected-source four-real-eigenfield necessity at a larger same-family scale. That count does not prove matching or exclusion.
+
+Second wave is tasked on the same three physical devices/families, with source-specific finite feedback, full tails and hidden-cell coupling. No current exact pair, controlled nondiagonal near-root, useful new protected range or full-CB theorem. Research continues toward the 03:24:34–03:34:34 evidence decision; no batch closeout.
