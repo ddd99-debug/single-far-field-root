@@ -1,0 +1,7 @@
+# Reading and checking this archive
+
+Read phase060/SUBMITTED_STATEMENT.md and the COMPLETE phase060/SUBMITTED_PROOF.md. P_CORE.md is only the new portion; it does not alone include all dependencies. req1.json contains the exact submitted semantic statement/proof strings. Compare their UTF-8 bytes with the submitted files and the hashes/offsets in EXACT_INPUT_BINDING.json. Compare RETURNED_STATEMENT.md with the input (ROOT derivation, if used, is recorded separately); compare resp1_text_00.txt and resp1_structured.json semantically. The resp1.json wrapper and binding notes preserve the actual exposed tool object, not raw HTTP transport bytes. No proof echo was exposed. Hashes locate evidence, they do not prove mathematical truth.
+
+No numerical certificate or external private proof is needed. Supporting059 mathematics is fully appended to the submitted text. Native source/build/retrieval scripts are historical reproducibility records and may refer to their original staged workspace; do not launch them or call a verifier just to read this package. Native raw literature-search excerpts and full third-party PDF/text are retained privately, with excluded hashes in SOURCE_MANIFEST.json; LITERATURE.md supplies the precise assessed source scope and URL. No evidence statuses were changed by this selection.
+
+Root CHECKSUMS.sha256 covers this published archive, excluding itself. Any phase060/SOURCE_CHECKSUMS.sha256 is the unchanged original source manifest and may mention excluded private retrieval files.

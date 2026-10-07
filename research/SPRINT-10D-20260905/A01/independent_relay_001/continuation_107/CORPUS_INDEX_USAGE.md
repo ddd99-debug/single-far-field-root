@@ -1,0 +1,17 @@
+# C107 corpus index scope and effective reading rules
+
+The frozen range consists of currently readable advertised refs, open/closed PR heads, explicitly mentioned readable full commit SHAs, and their reachable histories in the separate bare mirror. It does not certify deleted/unreferenced uploads, local-only C064, inaccessible objects, or private transcripts. No original worktree fetch/index/HEAD change was used.
+
+`CORPUS_SCOPE.json` binds the range and exclusions. There are 261 readable reachable commits, 69 initially advertised refs and 234 mirror refs after explicit object pinning. The UTF-8 mathematical-location census after the legacy-location supplement contains 20,709 unique blobs and 92,886 machine-extracted units. Binary/code assets are object-enumerated, not executed or fully audited as proofs. The body cache is LOCAL_ONLY; exact original content remains at the bound uploaded commits/OIDs.
+
+`corpus_archive/INDEX_RECONSTRUCTION.json` binds complete byte-exact shards of CLAIM_INDEX.jsonl, BLOB_INDEX.jsonl, and C106_PRIOR_HITS.jsonl. Concatenate each source's listed shard bytes in order, without separators or newline conversion, then check its length and SHA256. This respects the unchanged 1,000,000-byte file policy. No source proof is compressed or altered by this metadata representation.
+
+The original machine index is retained as initially extracted. Apply `CORPUS_PRIORITY_ERRATUM_001.json` to its three named blob OIDs: their effective alias-union minima were independently checked against actual Git source objects and ancestor queries. Initial minima and N's earlier discrepancy records remain reproducible. These are copy-introduction minima, not first theorem proofs. Incomparable introductions are UNORDERED; timestamps do not order them.
+
+The legacy supplement reclassifies eligible ROUND/PAIR/library aliases. Use the final BLOB_INDEX alias union and `CORPUS_SUPPLEMENT_RECEIPT.json`; a pre-supplement exclusion list or alias census is not an effective final exclusion of those added sources. Original raw extraction inventories remain locally hash-bound.
+
+CLAIM_INDEX is an extraction index, not a proposition-by-proposition semantic verdict. Detected dimension, boundary condition, or incidence words are not certified hypotheses; UNKNOWN/UNADJUDICATED quantifiers, topology, norms, uniformity and dependencies remain unknown. Failed/rejected headings record prior attempts, not established premises. Fresh labels, source-text reading, machine matches, CI, and a file's first appearance do not establish novelty.
+
+The manual C106_NOVELTY_MATRIX and REUSE_AND_CORRECTIONS make thirteen scoped decisions. The saved targeted screen separately compares the selected physical mechanism with read predecessors. The final N text-read snapshot has 36 FULL, 9 PARTIAL and 20,664 INDEX_ONLY sources; FULL means complete text reading, not an audit of every proposition and every dependency. `native_metadata_archive/INDEX_RECONSTRUCTION.json`, when assembled at actual closeout, preserves exact initial and final proof-read coverage records and all complementary unread ranges. All other machine units remain independently UNADJUDICATED. No whole-corpus semantic novelty certificate or world-first claim is issued.
+
+Correctness, documented-corpus novelty, and terminal CB/SC contribution must be read separately in RESULT and ROOT_ADJUDICATION. Unaccepted author tests do not inherit C106 or other historical verdicts. Frozen original mathematical files and every prior acceptance/rejection remain unchanged.

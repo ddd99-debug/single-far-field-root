@@ -1,0 +1,1 @@
+Classic local obstacle uniqueness, full original theorem/proof retrieved. No global uniqueness inference; no novelty claim for rough comparison-domain H01. Paper normalization must be checked against current 4pi convention.

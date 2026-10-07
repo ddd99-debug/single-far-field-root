@@ -1,0 +1,11 @@
+# Actual post-result decision
+
+This is not a stop at the first local correct. After deriving and submitting A-E, the continuation executed the concrete dependent component-count repair: a tree of thin solid tubes, full actual-field recovery with logarithmic cost, a diagonal connected-component sequence, and an exact unattained example using the old one-mode obstruction. That complete F1-F3 candidate was independently checked and accepted in a separate actual request.
+
+The researched boundary is now specific. The insertion rule gives a genuine physical decrease at every positive residual, but conservative finite steps remain positive; their available estimates do not force a divergent relative-step sum. An actual strict-descent sequence can retain a positive limit. The actual zero-infimum packing loses shell mass and seals the exterior. The derived finite-component repair removes component-count growth but still has collapsing reach and the same inadmissible limit; its cost estimate requires increasingly small tube thickness for controlled error. The fixed one-mode example proves the infimum can be unattained in the actual physical class, so no general attainment theorem follows from these controls.
+
+There is no remaining concrete correction step supplied by these bounds that gives a legal finite zero while retaining nondegenerate geometry and nonzero actual shell field. Extending the small-insertion estimate beyond its controlled radius, or interpreting a variational inverse as a full nonlinear real-shape inverse, would be unsupported. We do not declare all methods or all isolated pairs impossible.
+
+Therefore consolidate this bounded P continuation at a researched mechanism boundary, with both requests completed and no in-flight work. This is not a runtime/quota/service obstruction or an original completion. The stage clock and all counters remain unchanged; no later stage, helper or dispatcher is launched.
+
+ONE recommended next decision: determine exact attainable range of the full self-consistent real-normal boundary response on a nondegenerate finite geometry class with a positive lower bound on the ACTUAL shell mass, before attempting further residual descent there. This requires new physical control, not an assumed inverse or more unconstrained ball/tube polishing.

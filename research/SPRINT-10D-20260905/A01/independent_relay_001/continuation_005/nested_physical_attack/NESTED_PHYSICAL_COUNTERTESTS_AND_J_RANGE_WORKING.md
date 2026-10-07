@@ -1,0 +1,537 @@
+# Physical phase wrapping, a distributional radiation-range obstruction, and a genuine shell countertest
+
+Author-side candidate, 2026-09-09. This file contains proofs, not a verifier decision. The unrestricted single-plane-wave obstacle uniqueness problem remains unresolved. No pair constructed here has equal data for the prescribed plane wave. The two countertests below concern two proposed intermediate implications, and their input classes are stated explicitly.
+
+## 1. Setting and precise results
+
+Let $k>0$. An obstacle $D\subset\mathbb R^3$ is bounded, has $C^\infty$ boundary $\Gamma$, and has connected exterior $G_D=\mathbb R^3\setminus\overline D$. Its exterior normal points from the material into $G_D$. For the coefficient-one plane wave
+
+\[
+p_d(x)=e^{ikx\cdot d},\qquad d\in S^2,
+\]
+
+write $U_D=p_d+u_D^s$, where $u_D^s$ is outgoing and $U_D|_\Gamma=0$, and write $g_D=\partial_\nu U_D$. All assertions are at this same, fixed $k$.
+
+Let $P_D^+$ be the outgoing exterior Dirichlet Poisson operator, $T_D^+=\partial_\nu P_D^+$ its Dirichlet-to-Neumann map, and $T_D^-$ the incoming analogue. We use
+
+\[
+J_D=\frac{T_D^+-T_D^-}{2i}.
+\tag{1.1}
+\]
+
+For real Dirichlet data, this is the ordinary imaginary part of the outgoing normal derivative. Reciprocity and Green's identity give $T_D^-=(T_D^+)^*$ on the usual Sobolev duality, so (1.1) is also the operator imaginary part. The proof below constructs its unique smoothing extension to all distributions on $\Gamma$.
+
+The complete conclusions are:
+
+1. Actual strictly nested concentric sound-soft balls can have identical full far field for a nonzero **$L^2$ Herglotz input**, while a scattering eigenphase moves strictly through a complete turn. Thus a strict phase derivative alone does not exclude an endpoint kernel.
+2. For every admissible $D$, every $d\in S^2$, and every $|\zeta|=1$,
+   \[
+   \operatorname{Im}(\zeta g_D)\notin J_D\bigl(\mathcal E'(\Gamma;\mathbb C)\bigr).
+   \tag{1.2}
+   \]
+   This includes, in particular, the $H^{1/2}$ version. The distributional conclusion includes the boundary-regularity justification, not an assumption that a rough Poisson field has classical traces.
+3. For each prescribed $k>0$, there are actual bounded smooth obstacles $\overline D\subset H=B_R$ and a nonzero real solution
+   \[
+   (\Delta+k^2)W=0\text{ in }H\setminus\overline D,
+   \qquad W=0\text{ on all of }\partial(H\setminus\overline D),
+   \tag{1.3}
+   \]
+   whose outer normal derivative satisfies
+   \[
+   \partial_r W|_{\partial B_R}\notin
+   J_{B_R}\bigl(\mathcal E'(\partial B_R;\mathbb C)\bigr).
+   \tag{1.4}
+   \]
+   Consequently the full, genuine Dirichlet shell equations do **not** imply the radiation-range membership needed to combine them with (1.2).
+
+We also prove a calibration result: one plane wave distinguishes concentric balls of different radii, despite conclusion 1. This identifies an actual additional physical constraint which the phase-wrap argument discards.
+
+## 2. A physical phase-wrap countertest
+
+Fix $0<R_1<R_2=R_1+\pi/k$. Use the incident Herglotz wave
+
+\[
+v(x)=\frac1{4\pi}\int_{S^2}e^{ikx\cdot\omega}\,d\omega=j_0(kr),
+\quad r=|x|.
+\]
+
+Its angular density is the nonzero $L^2(S^2)$ function $1/(4\pi)$. It is not a single plane wave. The exact total field outside a sound-soft ball $B_R$ is
+
+\[
+U_R(r)=j_0(kr)-\frac{j_0(kR)}{h_0^{(1)}(kR)}h_0^{(1)}(kr)
+=e^{-ikR}\frac{\sin(k(r-R))}{kr}.
+\tag{2.1}
+\]
+
+Here $j_0(z)=\sin z/z$ and $h_0^{(1)}(z)=-ie^{iz}/z$. Equation (2.1) vanishes at $r=R$; its second term is outgoing. Exterior uniqueness therefore identifies it as the physical total field.
+
+Both factors on the right of (2.1) change sign when $R$ increases by $\pi/k$. Hence
+
+\[
+U_{R_2}(r)=U_{R_1}(r)\qquad(r>R_2),
+\tag{2.2}
+\]
+
+and the two actual scattering operators have a common nonzero $L^2$ input with equal full far field. No approximation or limiting obstacle is involved.
+
+In the standard partial-wave convention in which free scattering is the identity, the radial scattering eigenvalue is
+
+\[
+S_0(R)=1-2\frac{j_0(kR)}{h_0^{(1)}(kR)}=e^{-2ikR}.
+\tag{2.3}
+\]
+
+Its continuous phase lift (-2kR) has the strictly negative derivative (-2k), but $S_0(R_2)=S_0(R_1)$. Reversing a scattering-matrix convention reverses the phase orientation and leaves the complete-turn obstruction unchanged. The intervening shell carries the nonzero Dirichlet solution (2.1), so interior eigenvalues or full turns cannot be silently excluded.
+
+This refutes the implication “strict one-signed phase flow implies that an endpoint difference has no kernel.” It does not refute any claim restricted to the prescribed plane-wave input.
+
+## 3. Why the same example cannot preserve one plane-wave column
+
+For a ball centered at the origin, separation of variables for $p_d$ gives
+
+\[
+u_{B_R}^s(r,\theta;d)=
+-\sum_{l=0}^\infty i^l(2l+1)
+\frac{j_l(kR)}{h_l^{(1)}(kR)}h_l^{(1)}(kr)
+P_l(\theta\cdot d),\qquad r>R.
+\tag{3.1}
+\]
+
+Since $h_l^{(1)}(kr)\sim(-i)^{l+1}e^{ikr}/(kr)$, its far field is
+
+\[
+u_{B_R}^{\infty}(\theta;d)=\frac{i}{k}
+\sum_{l=0}^\infty(2l+1)\frac{j_l(kR)}{h_l^{(1)}(kR)}P_l(\theta\cdot d).
+\tag{3.2}
+\]
+
+Orthogonality of the Legendre polynomials shows that equality of these functions for two radii forces equality of $j_l(kR)/h_l^{(1)}(kR)$ for every $l$. For each fixed $z>0$,
+
+\[
+j_l(z)=\frac{z^l}{(2l+1)!!}(1+o(1)),\quad
+y_l(z)=-\frac{(2l-1)!!}{z^{l+1}}(1+o(1)),
+\]
+
+and therefore
+
+\[
+\frac{j_l(z)}{h_l^{(1)}(z)}
+=\frac{i z^{2l+1}}{(2l+1)!!(2l-1)!!}(1+o(1)).
+\tag{3.3}
+\]
+
+These formulas follow either from the defining series or the fixed-argument large-order formulas in [NIST DLMF 10.19](https://dlmf.nist.gov/10.19), together with the spherical definitions in [10.47](https://dlmf.nist.gov/10.47). If $R_2>R_1$, (3.3) implies
+
+\[
+\left|\frac{j_l(kR_2)/h_l^{(1)}(kR_2)}{j_l(kR_1)/h_l^{(1)}(kR_1)}\right|
+=\left(\frac{R_2}{R_1}\right)^{2l+1}(1+o(1))\longrightarrow\infty.
+\tag{3.4}
+\]
+
+For sufficiently large $l$ both denominators in (3.4) are nonzero. Thus equal far field for the one plane wave forces equal radii. A common center different from the origin adds the same translation factor $e^{ikc\cdot(d-\theta)}$, which cancels in the comparison.
+
+The physical ingredient here is the simultaneous determination of every angular-momentum coefficient by one plane wave in a radial geometry. General obstacles do not share this diagonalization; this proof makes no claim for them.
+
+## 4. Distributional construction of the imaginary Poisson field
+
+We record the standard analytic tools used here: the smooth bounded-domain Dirichlet Green operator at a non-eigenvalue, extended to boundary distributions by transposition; smooth elliptic boundary regularity; the outgoing exterior Dirichlet problem with a compactly supported smooth source; and unique continuation for Helmholtz solutions. The following construction supplies the rough-boundary step explicitly.
+
+### 4.1 A real local Poisson operator
+
+Choose a sufficiently thin exterior tubular collar $C$ of $\Gamma$, with inner boundary $\Gamma$ and outer boundary $\Sigma$. Compactness and smoothness give such a collar even when $\Gamma$ has several components. A one-dimensional Poincare inequality on its normal fibers, and uniform bounds on the normal-coordinate Jacobian, give
+
+\[
+\|w\|_{L^2(C)}^2\le C_0 a^2\|\nabla w\|_{L^2(C)}^2
+\qquad(w\in H_0^1(C)),
+\]
+
+where $a$ is its width. Choose $a$ so small that $C_0a^2k^2<1$. In particular $k^2$ is not a Dirichlet eigenvalue in this collar.
+
+Let $Q\mu$ be the collar solution with traces $\mu$ on $\Gamma$ and zero on $\Sigma$. For smooth $\mu$ this is the usual Dirichlet solution. For a distribution $\mu$, define it by pairing $\mu$ with the Dirichlet Poisson kernel of $C$, or equivalently by transposition with the Dirichlet Green operator. The kernel is real because the differential operator and the nonresonant boundary problem are real. Thus $Q\mu$ is real if $\mu$ is real.
+
+For every compact set in the collar at positive distance from $\Gamma$, this kernel is smooth in both its spatial and boundary variables. Consequently the restriction of $Q\mu$ to such a set is $C^\infty$, depends continuously on $\mu$ in every fixed negative Sobolev space, and has bounds in every $C^m$ norm. This is an off-diagonal statement about the ordinary bounded-domain Green kernel; it does not posit any smoothness of $Q\mu$ at its rough inner trace.
+
+### 4.2 Cutoff and a smooth-source correction
+
+Choose a real smooth cutoff $\chi$ supported before $\Sigma$, equal to one near $\Gamma$, with all derivatives supported a positive distance from both boundary components. Regard $\chi Q\mu$, extended by zero beyond its collar support, as a distribution in $G_D$, and set
+
+\[
+f_\mu=(\Delta+k^2)(\chi Q\mu)
+=[\Delta,\chi]Q\mu\in C_c^\infty(G_D).
+\tag{4.1}
+\]
+
+There is no contribution at the support edge, since the cutoff vanishes on a neighborhood of it. The commutator is supported away from the rough inner boundary. In particular, for every (s,m), the map $\mu\mapsto f_\mu$ is continuous from $H^{-s}(\Gamma)$ to $C^m$ on one fixed compact interior support.
+
+Let $w_\mu$ be the unique outgoing solution
+
+\[
+(\Delta+k^2)w_\mu=-f_\mu\text{ in }G_D,
+\qquad w_\mu|_\Gamma=0.
+\tag{4.2}
+\]
+
+It is smooth up to $\Gamma$; its source is smooth and separated from the boundary. Exterior solvability here holds at every real $k>0$; it requires no interior nonresonance for $D$. Local regularity and the fixed-frequency solution operator give continuity of $\mu\mapsto w_\mu$ into all smooth norms on compact subsets of $\overline{G_D}$.
+
+Define the distributional outgoing Dirichlet solution by
+
+\[
+P_D^+\mu=\chi Q\mu+w_\mu.
+\tag{4.3}
+\]
+
+It solves the homogeneous equation in $G_D$, has generalized trace $\mu$, and is outgoing. For smooth $\mu$ it is the usual Poisson solution by exterior uniqueness. For real $\mu$, its potentially singular first summand is real. Hence
+
+\[
+\operatorname{Im}P_D^+\mu=\operatorname{Im}w_\mu
+\in C^\infty(\overline{G_D}),\qquad
+\operatorname{Im}P_D^+\mu|_\Gamma=0.
+\tag{4.4}
+\]
+
+Here smoothness on the noncompact closure means smoothness on every compact portion. Its classical normal derivative is
+
+\[
+J_D\mu:=\partial_\nu\operatorname{Im}w_\mu
+\in C^\infty(\Gamma)\qquad(\mu\text{ real}),
+\tag{4.5}
+\]
+
+extended complex-linearly. On smooth real data this agrees with (1.1). The estimates just established show
+
+\[
+J_D:H^{-s}(\Gamma)\longrightarrow H^m(\Gamma)
+\quad\text{continuously for every }s,m.
+\tag{4.6}
+\]
+
+This construction is independent of the auxiliary collar and cutoff: smooth data give the same operator, and smooth approximations converge to every distribution in some fixed negative Sobolev norm. Equation (4.6) forces the extensions from any two constructions to agree. Equally, (4.4), away from the boundary, is the continuous extension of the imaginary part of the classical outgoing Poisson operator. Thus its meaning does not depend on a choice of rough classical trace.
+
+Outside a large ball, (4.3) is just $w_\mu$; its outgoing far-field expansion gives
+
+\[
+P_D^+\mu(x)=O(|x|^{-1})
+\tag{4.7}
+\]
+
+uniformly in direction. This remains true for every boundary distribution of finite order.
+
+## 5. The radiation-range exclusion for the physical plane-wave normal derivative
+
+### 5.1 The $H^{1/2}$ theorem
+
+Suppose $J_D\mu=\operatorname{Im}(\zeta g_D)$ for some $\mu\in H^{1/2}(\Gamma;\mathbb C)$. The right side is real. Since $J_D$ has a real kernel, taking real parts permits us to assume $\mu$ real. Put $V=P_D^+\mu$, and
+
+\[
+Z=\operatorname{Im}(\zeta U_D)-\operatorname{Im}V.
+\]
+
+This is an $H^1_{\rm loc}$ real Helmholtz solution, including up to the boundary. Its Dirichlet trace is zero, and its normal derivative is
+
+\[
+\partial_\nu Z=\operatorname{Im}(\zeta g_D)-J_D\mu=0
+\]
+
+in the Sobolev trace sense. Extending $Z$ by zero across any boundary patch gives a weak homogeneous Helmholtz solution because both traces vanish. Interior unique continuation shows $Z=0$ near the patch, then throughout the connected exterior.
+
+Consequently
+
+\[
+\operatorname{Im}(\zeta p_d(x))
+=\operatorname{Im}V(x)-\operatorname{Im}(\zeta u_D^s(x))
+=O(|x|^{-1}).
+\tag{5.1}
+\]
+
+Writing $\zeta=e^{i\alpha}$ and taking $x=t_nd$ with $kt_n+\alpha=\pi/2+2\pi n$ contradicts (5.1). These points lie in the exterior for all large $n$. This proves (1.2) for $H^{1/2}$ data.
+
+### 5.2 The full distribution theorem
+
+Now allow any $\mu\in\mathcal E'(\Gamma;\mathbb C)$, again replacing it by its real part. Construct $V$ by (4.3). Equations (4.4)-(4.5) show that $\operatorname{Im}V$ is smooth up to the boundary, with classical Dirichlet trace zero and classical normal trace $J_D\mu$. Thus the same $Z$ is a smooth Helmholtz solution with zero Cauchy data. The identical unique-continuation and far-field argument proves (1.2).
+
+The role of the collar construction is essential: no step asserts that $V$ itself has a smooth Dirichlet trace when $\mu$ is a distribution. Only its imaginary part has that regularity, because the entire boundary-singular part in (4.3) is real.
+
+## 6. A genuine smooth shell whose eigenfunction flux is outside the range
+
+This construction uses the same prescribed $k>0$. Set
+
+\[
+a=k^{-1},\quad R=(1+\pi)k^{-1},\quad b=(16k)^{-1},\quad \rho=16,
+\quad H=B_R.
+\tag{6.1}
+\]
+
+Write $Z_0=kR=1+\pi$. For $l\ge0$, define the real radial solution
+
+\[
+\phi_l(r)=kR^2\bigl[j_l(kR)y_l(kr)-y_l(kR)j_l(kr)\bigr].
+\tag{6.2}
+\]
+
+The spherical Bessel Wronskian $j_l(z)y_l'(z)-j_l'(z)y_l(z)=z^{-2}$ gives
+
+\[
+\phi_l(R)=0,\qquad\phi_l'(R)=1.
+\tag{6.3}
+\]
+
+The identity is also recorded in [NIST DLMF 10.50](https://dlmf.nist.gov/10.50). The product $\phi_l(r)P_l(\omega\cdot e_3)$ solves Helmholtz for $r>0$. Moreover,
+
+\[
+\phi_0(r)=\frac{R\sin(k(r-R))}{kr},\quad
+\phi_0(a)=0,\quad\phi_0'(a)=-\frac Ra=-Z_0.
+\tag{6.4}
+\]
+
+### 6.1 Full convergence, including differentiated series
+
+Define
+
+\[
+V(r,\omega)=\sum_{l=1}^\infty16^{-l}\phi_l(r)P_l(\omega\cdot e_3).
+\tag{6.5}
+\]
+
+We prove convergence on the entire fixed annular neighborhood
+
+\[
+I=[a/2,R+a/2].
+\]
+
+For $z$ in any compact interval $[m,M]\subset(0,\infty)$, the defining series for $j_l$ gives, for each derivative order $s$,
+
+\[
+|\partial_z^s j_l(z)|\le C_s(l+1)^s\frac{z^l}{(2l+1)!!}.
+\tag{6.6}
+\]
+
+One can see the uniform bound directly: after removing the leading factor, the $n$-th series term is bounded by $[M^2/(2(2l+3))]^n/n!$. Differentiation introduces at most a factor $m^{-s}(l+2n)^s$, whose exponentially weighted sum has the stated polynomial bound.
+
+The exact finite formula, also given by [NIST DLMF 10.49.1 and 10.49.6](https://dlmf.nist.gov/10.49),
+
+\[
+h_l^{(1)}(z)=\frac{(-i)^{l+1}e^{iz}}z
+\sum_{n=0}^l\frac{(l+n)!}{n!(l-n)!}\left(\frac{i}{2z}\right)^n
+\tag{6.7}
+\]
+
+similarly gives
+
+\[
+|\partial_z^s y_l(z)|\le C_s(l+1)^s\frac{(2l-1)!!}{z^{l+1}}.
+\tag{6.8}
+\]
+
+For completeness, compare the term $n=l-t$ in the absolute-value sum in (6.7) with the term $n=l$. Its ratio is
+
+\[
+\frac{(l)_t}{(2l)_t}\frac{(2z)^t}{t!}\le\frac{z^t}{t!},
+\]
+
+since each factor $(l-j)/(2l-j)\le1/2$. Their sum is at most $e^M$. Differentiating (6.7) gives only fixed powers of (l+1) and $m^{-1}$. Since $y_l=\operatorname{Im}h_l^{(1)}$ on the positive real axis, (6.8) follows. The harmless $l=0$ case can be covered by increasing the constants.
+
+The quotient $(2l-1)!!/(2l+1)!!=1/(2l+1)$, inserted in (6.2), now bounds every fixed radial derivative by a polynomial in (l+1) times
+
+\[
+(R/r)^l+(r/R)^l.
+\]
+
+On $I$,
+
+\[
+\max\{R/r,r/R\}\le
+\max\{2(1+\pi),1+[2(1+\pi)]^{-1}\}<9<16.
+\tag{6.9}
+\]
+
+Every fixed smooth angular derivative of $P_l(\omega\cdot e_3)$ has a polynomial bound in (l+1). For example this follows from $-\Delta_{S^2}P_l=l(l+1)P_l$, the bound $\|P_l\|_{L^2}\le\sqrt{4\pi}$, elliptic estimates, and Sobolev embedding on the fixed sphere. Combining these bounds proves, for every integer $m\ge0$,
+
+\[
+\|\phi_l(r)P_l(\omega\cdot e_3)\|_{C^m(I\times S^2)}
+\le C_m(l+1)^{N_m}9^l.
+\tag{6.10}
+\]
+
+Thus (6.5) converges with all derivatives, by comparison with $\sum(l+1)^{N_m}(9/16)^l$. It solves Helmholtz term by term on the open annulus $a/2<r<R+a/2$. Since Helmholtz has constant analytic coefficients, interior analytic elliptic regularity makes $V$ real analytic there. In particular the construction supplies an analytic neighborhood of both future shell boundaries, rather than merely a formal spherical series.
+
+Equations (6.3) and the established differentiated convergence give the exact outer traces
+
+\[
+V(R,\omega)=0,\qquad
+\partial_rV(R,\omega)=\sum_{l=1}^\infty16^{-l}P_l(\omega\cdot e_3).
+\tag{6.11}
+\]
+
+### 6.2 A definite nonzero perturbation and the entire inner boundary
+
+Let $K=[a-b,a+b]\times S^2$, and define the finite constants
+
+\[
+M_0=\sup_K|V|,\qquad M_1=\sup_K|\partial_rV|.
+\]
+
+Choose the specific positive real number
+
+\[
+\eta=\frac12\min\left\{1,
+\frac{Z_0b}{4(1+M_0)},
+\frac{Z_0}{4(1+M_1)}\right\}>0,
+\qquad W=\phi_0+\eta V.
+\tag{6.12}
+\]
+
+This is an actual choice in terms of the explicitly convergent series (6.5), not a sequence with an unspecified limit. The estimates above also provide convergent majorants for its defining bounds.
+
+On ([a-b,a+b]), put $x=kr$ and $u=x-1$. Then $|u|\le1/16$, and differentiation of (6.4) gives
+
+\[
+\phi_0'(r)=Z_0\frac{-x\cos u+\sin u}{x^2}\le-\frac{Z_0}{2}.
+\tag{6.13}
+\]
+
+Indeed $x\ge15/16$, $x\le17/16$, $\cos u\ge1-1/512$, and $|\sin u|\le1/16$; substitution gives a bound strictly stronger than (6.13). Thus
+
+\[
+\phi_0(a-b)\ge Z_0b/2,\qquad
+\phi_0(a+b)\le-Z_0b/2.
+\]
+
+The choice (6.12) gives
+
+\[
+W(a-b,\omega)>0,\quad W(a+b,\omega)<0,\quad
+\partial_rW(r,\omega)\le-Z_0/4<0\text{ on }K.
+\tag{6.14}
+\]
+
+For every $\omega$, the intermediate value theorem and strict monotonicity therefore give exactly one zero $a_\eta(\omega)\in(a-b,a+b)$. The analytic implicit function theorem makes $a_\eta$ an analytic function on $S^2$; local definitions agree by uniqueness of the zero. Define
+
+\[
+D=\{r\omega:0\le r<a_\eta(\omega),\ \omega\in S^2\}.
+\tag{6.15}
+\]
+
+Its radius is bounded below by $a-b>0$, so it is a bounded smooth star-shaped obstacle with connected exterior. Its closure is strictly inside $H$, since $a+b<R$. The entire boundary of the connected smooth shell $\Omega=H\setminus\overline D$ consists of $\partial D$ and $\partial H$. By construction $W$ vanishes on both complete components, and it solves Helmholtz on a neighborhood of $\overline\Omega$.
+
+Its outer normal derivative is
+
+\[
+q(\omega):=\partial_rW(R,\omega)
+=1+\eta\sum_{l=1}^\infty16^{-l}P_l(\omega\cdot e_3).
+\tag{6.16}
+\]
+
+Since $|P_l(t)|\le1$ for $-1\le t\le1$, and $\eta\le1/2$, we have $q\ge1-\eta/15>0$. Hence $W\not\equiv0$, and $W\in H_0^1(\Omega)$ is a genuine Dirichlet eigenfunction at eigenvalue $k^2$. No assertion about a single-plane-wave scattering field was used to produce it.
+
+### 6.3 Its flux cannot be $J_{B_R}$ of any distribution
+
+Pull back boundary data on $\partial B_R$ to the unit sphere. On each spherical harmonic of degree $l$, the outgoing Poisson solution has radial factor
+
+\[
+\frac{h_l^{(1)}(kr)}{h_l^{(1)}(kR)},
+\]
+
+and hence $T_{B_R}^+$ has multiplier $kh_l^{(1)\prime}(kR)/h_l^{(1)}(kR)$. The Wronskian gives the strictly positive multiplier
+
+\[
+\gamma_l:=J_{B_R}|_{\mathcal H_l}
+=\frac1{kR^2|h_l^{(1)}(kR)|^2}.
+\tag{6.17}
+\]
+
+Choose normalized zonal harmonics $Y_{l0}=\sqrt{(2l+1)/(4\pi)}P_l(\omega\cdot e_3)$. Equation (6.16) has coefficients, for every $l\ge1$,
+
+\[
+q_{l0}=\eta16^{-l}\sqrt{\frac{4\pi}{2l+1}}.
+\tag{6.18}
+\]
+
+If $J_{B_R}\mu=q$ for any distribution $\mu$, its harmonic coefficients would necessarily be
+
+\[
+\mu_{l0}=\eta16^{-l}\sqrt{\frac{4\pi}{2l+1}}
+\,kR^2|h_l^{(1)}(kR)|^2.
+\tag{6.19}
+\]
+
+The necessity follows by applying both sides to each smooth harmonic; the smoothing extension in Section 4 agrees on this diagonal basis with (6.17). The fixed-argument asymptotics used in (3.3) give
+
+\[
+|h_l^{(1)}(kR)|^2=
+\frac{[(2l-1)!!]^2}{(kR)^{2l+2}}(1+o(1)).
+\tag{6.20}
+\]
+
+Since $(2l-1)!!=(2l)!/(2^ll!)$, Stirling's formula yields
+
+\[
+\log|\mu_{l0}|=2l\log l+O(l).
+\tag{6.21}
+\]
+
+In contrast, the spherical harmonic coefficients of a distribution on the compact sphere have at most polynomial growth: finite distribution order bounds them by a fixed $C^m$ norm of $Y_{l0}$, and the elliptic estimates used above bound that norm by a power of (l+1). Equation (6.21) contradicts this necessary condition. The same argument works for complex distributions. This proves (1.4).
+
+The countertest is stronger than a failure of $H^{1/2}$ solvability: no distribution of any finite order on the entire outer boundary can be a preimage. It uses actual smooth material $D$, the full outer sphere, the complete shell boundary, and exactly the prescribed $k$.
+
+## 7. What the complete physical boundary equations give for a nested pair
+
+Let $D\subset H$ be actual admissible sound-soft obstacles. For any angular distribution $f\in\mathcal E'(S^2)$, its incident field
+
+\[
+p_f(x)=\langle f(\omega),e^{ikx\cdot\omega}\rangle
+\]
+
+is a smooth entire Helmholtz solution. Let $U_D^f$ denote its physical total field, and define the complete trace map
+
+\[
+\mathcal T_{D,H}f=U_D^f|_{\partial H}.
+\]
+
+Traces on any shared components are zero. Let $\mathcal G_H$ map exterior Dirichlet data on $\partial H$ to its outgoing far field. Exterior Dirichlet uniqueness and Rellich's lemma give the exact physical factorization
+
+\[
+F_H-F_D=-\mathcal G_H\mathcal T_{D,H},\qquad
+\ker(F_H-F_D)=\ker\mathcal T_{D,H}
+\quad\text{on }\mathcal E'(S^2).
+\tag{7.1}
+\]
+
+To check it, $U_H^f-U_D^f$ is outgoing in $G_H$, has boundary value $-U_D^f$, and has far field $(F_H-F_D)f$. The map $\mathcal G_H$ is injective because a zero far field makes that outgoing solution zero.
+
+Thus a common plane-wave column is exactly the full equation
+
+\[
+\mathcal T_{D,H}\delta_d=0.
+\tag{7.2}
+\]
+
+If $\overline D\subset H$, the restricted $U_D$ then solves the complete Dirichlet shell problem. Section 6 shows that this shell property alone does not put its real or imaginary normal traces in the range of $J_H$. In particular the intended argument
+
+\[
+\text{Dirichlet shell solution}
+\Longrightarrow \operatorname{Im}(\zeta g_H)\in J_H(\mathcal E')
+\Longrightarrow\text{contradiction with (1.2)}
+\]
+
+has no valid first implication from the shell property alone. Section 6 refutes the more basic universal assertion that shell eigenfunction fluxes belong to this range. It does not refute an implication with further genuine global plane-wave hypotheses; establishing such an implication would be new work.
+
+Nothing in (7.1) assumes that an additional zero component bounds only fluid. The filled-union reduction can produce extra outer zero components enclosing old material; their fluid region has inner boundary components, exactly the geometry that cannot be discarded here. General nested configurations with shared components or added disconnected material require their full boundary trace equation (7.2), not an unannounced replacement by a fluid-only nodal domain.
+
+## 8. Full-text monotonicity check and remaining scope
+
+The public full text of Albicker and Griesmaier, *Monotonicity in inverse obstacle scattering on unbounded domains*, was checked at Theorem 3.2, Remark 3.3, Definition 5.1/Lemma 5.2, Theorems 5.3 and 5.5, and their proofs. Its sound-soft factorization is
+
+\[
+F_D=-G_D S_D^*G_D^*.
+\]
+
+Theorem 5.3 characterizes a probing inclusion by
+$B\subseteq D\iff\operatorname{Re}F_D\le_{\rm fin}-H_B^*H_B$, on $L^2(S^2)$; $H_B$ is a Herglotz trace operator. The finite order permits an unknown finite-dimensional exceptional subspace. This is not a pointwise comparison of two single-incidence columns. Theorem 5.5's mixed-boundary test additionally has interior nonresonance hypotheses. None supplies (7.2)'s exclusion for $\delta_d$. [Public primary full text](https://publikationen.bibliothek.kit.edu/1000117730/100668100).
+
+Griesmaier and Harrach, *Monotonicity in inverse medium scattering on unbounded domains* (2018), Theorem 3.2, instead treats penetrable real media. Its comparison uses the real part of $\mathscr S_{q_1}^*(F_{q_2}-F_{q_1})$, tested on $g\in V^\perp\subset L^2(S^2)$ for some finite-dimensional $V$. It is neither an obstacle theorem nor a comparison valid automatically on every distributional input. [Author's public primary full text]$https://www.math.uni-frankfurt.de/~harrach/publications/farfield_monotonicity.pdf$.
+
+Approximating $\delta_d$ by $L^2$ cap densities does not repair this scope: their $L^2$ norms diverge and they need not lie in $V^\perp$. Even if the basis of $V$ were smooth, subtracting its projection would generally change the distributional limit to $\delta_d-P_V\delta_d$. A known zero column on $\delta_d$ gives no zero column on that altered input. Unknown exceptional directions cannot be discarded by a density assertion.
+
+For clarity, Galkowski, Marchand, Wang, and Zworski, *The Scattering Phase: Seen at Last*, discuss monotonicity with respect to frequency and its failure under strong trapping; they also distinguish monotonicity with respect to obstacle inclusion in their low-energy discussion. Those are different assertions. Section 2 above tests obstacle-size phase winding directly, without misusing a frequency counterexample. [Public primary full text]$https://discovery.ucl.ac.uk/10181263/7/Galkowski_23m1547147.pdf$.
+
+The present proof package establishes (1.2), supplies two exact physical countertests, and proves the concentric-ball calibration. It does not exclude (7.2) for arbitrary actual smooth nested obstacles. In particular, a finite-dimensional shell eigenspace, density of Herglotz waves, or the abstract analytic/reciprocal/unitary conditions do not fill the missing distributional range implication.

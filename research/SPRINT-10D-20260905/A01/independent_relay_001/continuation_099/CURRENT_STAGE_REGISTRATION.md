@@ -1,0 +1,6 @@
+# C099 / topology T004 finite stage registration
+Same topology Goal/native; original CB/SC objective and all counters retained unchanged.
+Current authority is USER_TASK.md and BOUNDARY.json. Historical C096-C098 dates and no-C099 clauses do not control this explicitly authorized finite stage.
+Study genuine nonspherical joint real two-wall matching for the same original coefficient-one plane; direct inner-source complete response, its complete outer trace, and the second phase real control condition. Keep a bounded nonnested competitor and independent rigidity attack. Fixed K40 sphere seed is closed, no axis completion or neighboring-radius scan.
+Max3 authors plus2 nonauthor reviewers,5 distinct child contexts,peak4 including same lead,no nested agents. Existing Astra Ultra request configuration unchanged. No Goal/objective creation, old native resume, config/service/DB/account changes, C095 editing, C064 push, fork/index reset, canonical promotion, public release, merge or automatic C100. Outer root solely owns Goal and publication.
+Unified T0=2026-10-02T14:48:20Z; first concrete checkpoint16:18:20Z; route decision17:48:20Z; mechanism-boundary check20:48:20Z; stop new exploration23:48:20Z; hard end2026-10-03T02:48:20Z. Maxima only; preserve3h review/closeout.

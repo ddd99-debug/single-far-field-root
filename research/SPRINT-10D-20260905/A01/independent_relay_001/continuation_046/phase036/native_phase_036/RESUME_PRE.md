@@ -1,0 +1,7 @@
+# Phase036 live research state
+
+Same session, original Goal ACTIVE/UNRESOLVED. New route: use actual common remote obstacles to decrease a complete proposed second-wall residual, retaining the same coefficient-one plane and all multiple scattering. S/P is a complete standalone candidate: actual residual outgoing source has nonzero far field when J>0; the exact small-ball expansion is proved using the background Green layer and all-mode unit-sphere inverse; remote phase sequences yield strict decrease for actual finite-radius balls. At an attained J=0 restriction supplies an original pair. Attainment, zero infimum and compactness are NOT established.
+
+Fresh independent gpt-6-astra/ultra verification is next; no phase036 acceptance or verdict yet. The initial bounded-entire-incidence repair was deduplicated against phase010's actual bounded two-atom construction and not counted anew. Native memory/theorem search and public primary retrieval used; Ramm primary relevant derivation read through web PDF, two direct HTTP406 downloads preserved, no service or account workaround. No old theorem or verdict is a carrying premise of the new proof. Keep all predecessors frozen.
+
+Next downstream test: determine whether decreasing the unnormalized trace merely suppresses the whole shell field, and whether a normalization preserving nonzero shell mass retains the nonradiating-source argument. Keep the exact volume source in that test. A positive-residual descent direction is neither a physical second wall nor an attained minimizer.

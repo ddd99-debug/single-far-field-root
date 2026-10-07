@@ -1,0 +1,10 @@
+# Preserved attempted routes and repairs
+
+1. The initial finite-order cone tangent argument was identified by the lead as covered by phase033. Reading the exact carrying proof confirmed the stronger arbitrary-accumulating-open-set lemma. That entire route was discarded as duplicate; it is not new output.
+2. The initial filling draft unnecessarily asserted O=G_A. This equality need not follow under topological regularization because a nodal slit can be restored. The complete draft is preserved as PROOF_v0_FALSE_SLIT_EQUALITY_PRESERVED.md. The carrying proof now uses G_A=int(closure(O)), proves its connectedness from dense connected O, and uses the already defined actual U2 across any restored slit. No field is evaluated through an old solid.
+3. The first executable geometry script imported SymPy, which the installed interpreter lacks. The exact source is preserved as geometry_test_v0_SYMPY_UNAVAILABLE.py and the actual error as geometry_v0_FAILURE.log. It made no mathematical output. The repair is elementary exact polynomial elimination using only fractions; it executed successfully without any install.
+4. A proposed blanket conclusion 'every comparison-origin V fills legally' is not proved, and the transverse-seam theorem conditionally supplies actual components incompatible with that operation. This is not advertised as a logical refutation with an existing same-data counterpair; no such pair was constructed.
+5. A proposed converse 'all V are unfillable, so no pair exists' is unsupported. A floating component or a shell surrounding only buried complete components may evade exposed-wall preservation. The given D1 need not be nested over D2.
+6. Setting U1=U2 in a hidden common-fluid pocket remains unsupported. The exact geometry test retains such a pocket and distinguishes its buried seam from the exposed seam. It is a geometry test only.
+
+First remaining implication: show that every surviving actual comparison geometry is impossible, or construct one exact legal pair with complete fixed-plane Cauchy matching. The present branch only forbids a specific canonical filling mechanism.

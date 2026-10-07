@@ -1,0 +1,13 @@
+# Seed-continuation source scope supplement
+
+This supplements, and does not rewrite, SOURCE_SCOPE.md. FULL means semantic reading, not acceptance. Hashes separately bind current captured bytes.
+
+FULL: inputs/c108/C095/manuscript/appendices/infinite_inverse.tex and certificate.tex; inputs/c108/C105/CORE_NORMALIZATION_AND_RANK.md, ROOT_SEED_RATIONAL_PHASE_REDUCTION_003.md and ROOT_ANALYTIC_BRANCH_SCOPE_TEST_004.md. FULL original predecessors: results/c018_topology/T010/authors/B/COMPLETE_SEED_AND_DERIVATIVE.md and SHARP_CHORD_COMPARISON_002.md. Their old derivative tails, analyticity and signed chord calculation are not additions in this round.
+
+FULL C107 duplicate sources: corpus_text/a1a91c44f95874f759594d1412dabe875ee9cdff.txt, 9b1fa2cc6a1db5c1900255d33cbdbb9ba297cc8a.txt, and edeab0b345048d2121f72d57f61c235d389b51f7.txt. The last is the actual full old CERT JSON passed into the tiny new rational script. No old solve was executed. Additional PARTIAL C105 PROOF read: complete precondition/cover/solve_point/output-serialization region around lines3756–3845. The whole assembled appended corpus remains PARTIAL. Rpre and hs are local arrays; the returned JSON serializes norms/errors/core/determinants, not their entries. This was checked from the code itself.
+
+FULL current author exposure: A/FINAL_POINT_AND_SCOPE_004.md; C/SEED_RANK_STRUCTURE_TEST_003.md and SEED_QUADRATIC_PAIRING_TEST_004.md; lead/SEED_PENCIL_SIGN_TEST_003.md, SEED_SECOND_CORE_AND_TRANSVERSALITY_004.md and FIXED_LENS_NORM_CHECK_005.md. One combined output was truncated in C004's ending; the complete ending was read separately, including phase parity, conditional t-transversality and scope. These exposed author derivations are not independent reviews. No unproved source pairing from them is imported. The lead's reproduction code/output was NOT read; its reproduction is recorded as human-reported author checking only.
+
+New B004–B006 scope: raw-source calibration, actual full-feedback endpoint pairings, a sufficient but unproved signed rank threshold, and failure of one specified coarse majorant. No rank/root-order/transverse-range conclusion. Repository/world firstness is not claimed. No external/public theorem was newly imported, downloaded or used as a black box.
+
+All new math execution uses staged data and small exact integer/rational formulas. Current peer hashes in the binding are captures at audit time; they do not retroactively certify that earlier read versions were byte-identical. The current A004 and C003–C004/lead files listed above were read after their visible updates. Inputs and original T010 sources are frozen. No file outside the authorized workspace was read.

@@ -1,0 +1,11 @@
+# Reproduction and evidence boundaries
+
+Run `python VERIFY_ARCHIVE.py` in a checkout/scratch copy of this archive. It verifies CHECKSUMS, exact complete submitted statement/proof/request bindings, actual exposed wrapper/text/structured-return equivalence and root snapshot bytes. It is not a mathematical proof checker and deliberately does not equate a service verdict with unrestricted acceptance.
+
+Read the complete REQ1 and repaired REQ3 statements/proofs before using a result. The complete needed exterior foundations and new analytic modules are embedded; the verdict is not a missing dependency. REQ2's original input and actual correct return remain visible alongside the zero-sequence countertest and complete repair. No raw HTTP wire or verifier proof echo is claimed.
+
+Finite exact algebra is reproducible with the existing Python standard library. Principal sources include phase082/tasks/R3/resonant_schur_exact.py and its exact JSON; phase082/tasks/R3/critical_cutoff/gaunt_axisymmetric_exact.py and JSON; and the separately authored geometry/physics exact angular and spectral checks under phase082/reviews. They certify rational identities/signs and finite spectral exclusions; the complete PDE, infinite-mode, shape-regularity and remainder arguments require reading the proof. Run scripts only in a scratch mirror if they write output or expect their recorded native relative paths. Frozen aliases are retained where selected; source inventories remain historical, whereas root CHECKSUMS covers the precise curated archive.
+
+The R5 attempted numerical response has no certified small-error result. Its code, bounded result, error-bound analysis, tool failure and scope correction are retained; original raw coefficient streams and runtime logs remain private, so no claim is made that those raw streams are included. No installation or new numerical run is needed to validate the analytic claims. No Lean compilation was performed; NOT_FORMALIZED.
+
+Environment and true process/request/child termination observations are recorded in EXECUTION_RECEIPT.json and root_checks/PUBLIC_RUNTIME_SUMMARY.json. Configured Astra/ultra is recorded separately from unmeasured backend identity/concurrency. Private model transcripts, credentials, full third-party papers and raw retrieval payloads are omitted.

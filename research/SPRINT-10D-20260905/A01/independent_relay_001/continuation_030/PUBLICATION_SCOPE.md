@@ -1,0 +1,9 @@
+# C030 publication scope
+
+This packet contains the immutable phase016 complete original physical S/P theorem, its full finite-boundary-order dependency B and historical no-cone source T, the exact actual request and complete fresh response with both native representations, author acceptance, full downstream ATTACK, incremental comparison and dependency graph. Deterministic outer bindings confirm exact UTF-8 bytes and full carrying extraction. Mathematical acceptance belongs to the explicitly configured Astra/ultra author and fresh verifier, not the outer execution role.
+
+The accepted result is necessary exposed-contact/component structure for every original same-data pair and the stated localized radial replacement exclusion. It does not force a shared exposed patch or contact. Separated whole walls and retained transverse configurations remain unexcluded. It proves no full original uniqueness or exact original counterpair, and has no final nonauthor original-goal audit or Horizon/Lean coverage.
+
+ATTACK is outside req1. Its ordinary finite-cover end count and finite rigid-motion field transformations are author-side adaptation tests, not a blanket obstruction to all transplantation. The old finite-order, no-cone and rational nodal-angle primitives are explicitly distinguished from the new composition/application. No old verdict is a mathematical premise.
+
+Full third-party BD.pdf/BD.txt, raw search and memory payloads, duplicate author materializers and the broader private checksum remain in the frozen private source set. Exact included/excluded source identities are listed in SOURCE_EXPORT_MANIFEST. Complete carrying proofs remain available in P. Phase017 is ongoing and only its actual launch evidence is exported here. Prior frozen records, the same author branch/PR91 and B's paused state are preserved.

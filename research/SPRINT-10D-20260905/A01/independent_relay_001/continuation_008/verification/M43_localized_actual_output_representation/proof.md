@@ -1,0 +1,6607 @@
+# Localized Mellin transfer of the complete actual defect
+
+Author: finite_span_attack, GPT-6 Astra/ultra, 2026-09-09.
+Bounded continuation008 research. No native verification was run here.
+
+This is an unconditional new representation of the actual four-channel
+defect, with an arbitrarily small exponential-type error in addition to
+the already known order-1/3 error. It uses a local Mellin density and a
+Volterra resolvent, not a nonexistent full finite-measure Mellin transform.
+The integral acts on each completed product. A separate exact test shows
+that the strict entire-amplitude endpoint class proposed in M40 is not
+preserved even by transfer of a pure carrier. Neither result proves that
+the final actual defect is nonzero at its largest endpoint.
+
+## 1. Fixed actual definitions and dependencies
+
+Use k=1, d=e_z and the two specified positive j_1 roots a<b. Set
+xi=a/b, beta=b^2/a, h_l=j_l+i y_l, tau_l=h_l(b)/h_l(a), and
+kappa_R=j_1'(R). All these are the fixed quantities in the complete M33
+first-order construction, not freely adjustable model parameters.
+
+For an entire function f, f#(t)=conj(f(conj(t))),
+Im_# f=(f-f#)/(2i), Ev f=(f(t)+f(-t))/2. Pi removes the constant
+coefficient in the basis P_l', l>=1. Define
+
+    T(P_l')=Re(tau_l)P_l',  V(P_l')=nu_l P_l',
+
+where nu_l=y_l(b)/y_l(a) for all sufficiently large l, and the finite
+initial real values are exactly the fixed M35 values. They are not changed.
+
+The complete actual data and standing comparison are
+
+    K_R=sum alpha_(R,l)P_l'',
+    L_R=sum lambda_(R,l)alpha_(R,l)P_l'',
+    P_R=sum lambda_(R,l)(B bar(alpha_R))_lP_l+G_R,
+    alpha_(a,l)=Y_l, alpha_(b,l)=tau_l Y_l,
+    lambda_(R,l)=h_l'(R)/h_l(R),
+    G_R=sum [-i(2l+1)i^l/(R^2h_l(R))]P_l,
+    (Bu)_j=-j(j-1)u_j+2(2j+1)sum_(l>j,l=j mod 2)u_l.
+
+The exact Y is the unique bounded solution-derived sequence in the full
+M33 construction. In particular the coefficient-one plane residual G_R
+is retained. The complete M35 proof supplies standing K_R^0,L_R^0,P_R^0
+and proves that their three differences are entire of order at most 1/3.
+Let E_s mean a bound C exp(A(1+|t|)^(1/s)) with finite constants.
+
+Put, exactly as in the full M40 reduction,
+
+    E_R=K_R-K_R^0,
+    H_R=P_R-(1-t^2)L_R#,
+    H_R^0=P_R^0-(1-t^2)(L_R^0)#,
+    h_R=H_R-H_R^0,
+    X_R^0=K_R^0 H_R^0,
+    X_R^1=E_R H_R^0,
+    X_R^2=K_R^0 h_R,
+    X_R^3=E_R h_R.
+
+All X_R^j are entire of exponential type and X_R^3 is E_3. The load is
+
+    q_R=-Im_#(K_R H_R)/kappa_R,
+    N=Pi(T q_a-q_b).
+
+Define the completed inner and outer sums
+
+    A=(X_a^0+X_a^1+X_a^2)/kappa_a,
+    B=(X_b^0+X_b^1+X_b^2)/kappa_b.                 (1.1)
+
+The exact carrying reduction is
+
+    N=-Im_# Pi(V A-B)+R_3,  R_3 in E_3.          (1.2)
+
+Here R_3=-Im_#Pi[V X_a^3/kappa_a-X_b^3/kappa_b]
++Pi(T-V)q_a. For the even part one may replace A,B by
+
+    A_e=Ev[(X_a^1+X_a^2)/kappa_a],
+    B_e=Ev[(X_b^1+X_b^2)/kappa_b],               (1.3)
+
+and R_3 by Ev R_3. These are four actual completed mixed products.
+No factor in any X is transferred separately.
+
+The full proofs of these carrying facts are the frozen M33 construction,
+M35 decomposition, M34 range audit and M40 completed-channel reduction.
+The latter includes a finite-data load countermodel. That countermodel
+remains valid and is not used as though it obeyed the actual load law.
+No verifier verdict is a mathematical premise.
+
+## 2. Localized Mellin formula for normalized Neumann coefficients
+
+For R>0 define, at each integer l>=0,
+
+    u_l(R)=-R^(l+1)y_l(R)/(2l-1)!!,
+    A_R=R^2/4.
+
+The symbol A_R in this section is a scalar, unrelated to (1.1).
+The exact elementary Bessel series proved in the full M37 text is
+
+    u_l(R)=sum_(m>=0)(-A_R)^m/[m!(1/2-l)_m].      (2.1)
+
+For 0<x<1 set
+
+    f_R(x)=sum_(m>=1) A_R^m x^(-m-1/2)(1-x)^(m-1)
+                                      /[m!(m-1)!]
+          = R I_1(R sqrt((1-x)/x))/(2x sqrt(1-x)). (2.2)
+
+The series defines I_1 here: I_1(2sqrt z)/sqrt z
+=sum_(j>=0)z^j/[j!(j+1)!]. Thus (2.2) requires no choice of square
+root in its series definition. The function is positive for real 0<x<1
+and is analytic through x=1, with f_R(1)=A_R. It grows too quickly at
+x=0 to give a full finite-measure moment representation.
+
+**Theorem 2.1.** For every fixed 0<delta<1 there is a finite constant
+C_(R,delta), independent of the integer l, such that
+
+    u_l(R)=1+integral_delta^1 f_R(x)x^l dx+e_(R,l),
+    |e_(R,l)|<=C_(R,delta)delta^l,  l>=0.         (2.3)
+
+The error is not asserted to vanish. It includes the complete portion
+of (2.1) beyond m=l. This formula is local near the moment endpoint 1.
+
+**Proof.** For 1<=m<=l the summand of (2.1) is positive, and the beta
+integral, evaluated by m-1 integrations by parts, gives exactly
+
+    (-A_R)^m/[m!(1/2-l)_m]
+       = A_R^m/[m!(m-1)!]
+              integral_0^1 x^(l-m-1/2)(1-x)^(m-1)dx. (2.4)
+
+Indeed the last integral is
+(m-1)!/[(l-m+1/2)(l-m+3/2)...(l-1/2)].
+All factors are positive, including when m=l.
+
+The missing integral over [0,delta] in the sum of (2.4) is at most
+
+    sum_(m=1)^l A_R^m delta^(l-m+1/2)
+                   /[m!(m-1)!(l-m+1/2)]
+       <=2sqrt(delta)delta^l
+                   sum_(m>=1)(A_R/delta)^m/[m!(m-1)!]. (2.5)
+
+This has the required bound, with a convergent explicit constant.
+
+It remains to bound two tails, neither of which is silently omitted.
+Writing m=l+s, s>=1, one has
+
+    |(1/2-l)_(l+s)|=(1/2)_l(1/2)_s.
+
+Since (l+s)!>=l!s!, the absolute tail of (2.1) satisfies
+
+    sum_(m>l)|(-A_R)^m/[m!(1/2-l)_m]|
+      <= A_R^l/[l!(1/2)_l]
+                   sum_(s>=1) A_R^s/[s!(1/2)_s].  (2.6)
+
+The last sum is finite. Also (1/2)_l>=l!/2^l, so the prefactor is
+at most (2A_R)^l/(l!)^2, smaller than C delta^l for every fixed delta.
+
+On [delta,1], uniform convergence in (2.2) permits termwise integration.
+The portion with m>l is bounded by
+
+    delta^(-1/2) sum_(m>l)(A_R/delta)^m/[m!(m-1)!]. (2.7)
+
+It too is bounded by C delta^l: for any D>0 the series in (2.7)
+has a factorially decreasing tail, and this follows directly by
+bounding the term ratio D/[m(m+1)] by, for example, delta/2 beyond
+a fixed index and absorbing the preceding finite indices into C.
+Equations (2.5)--(2.7) prove (2.3), including l=0 after increasing C.
+QED.
+
+No limiting contour at x=0 and no finite-part integral is involved.
+The fact that delta can be arbitrarily small does not assert uniform
+control of C_(R,delta) as delta tends to zero.
+
+## 3. The quotient is a local Volterra resolvent
+
+Put x=e^(-y) and define the real analytic function on 0<=y<infinity
+
+    rho_R(y)=e^(-y)f_R(e^(-y))
+       =A_R exp(y/2) sum_(j>=0)[A_R(exp(y)-1)]^j/[j!(j+1)!]. (3.1)
+
+The last series is entire in complex y; in particular its apparent
+value at y=0 is removable. The first values are
+
+    rho_R(0)=R^2/4,
+    rho_R'(0)=R^2/8+R^4/32.                       (3.2)
+
+Fix L>0. Ordinary additive convolution on [0,L] is
+(f*g)(y)=integral_0^y f(y-v)g(v)dv. There is a unique real analytic
+solution m=m_(a,b) of
+
+    m+rho_a*m=rho_b-rho_a                         (3.3)
+
+on every finite interval, with consistent restrictions as L changes.
+In fact it is entire in complex y, using the series construction below.
+For completeness its locally uniformly convergent formula is
+
+    m=sum_(n>=0)(-1)^n rho_a^{*n}*(rho_b-rho_a),  (3.4)
+
+where the n=0 term is rho_b-rho_a. If both input functions have
+supremum at most M on [0,L], the n-th term is bounded by
+2M^(n+1)y^n/n!. On each complex disk the same bound holds with |y|,
+convolutions taken along the segment from 0 to y, and the supremum of
+the entire input functions on that disk. This proves entire analyticity.
+Uniqueness follows
+by iterating the homogeneous convolution equation and using the same
+factorial bound. In particular no reciprocal complex-degree function
+and no unknown zeros of such a reciprocal are used.
+
+**Theorem 3.1.** For every L>0, at all integer l>=0,
+
+    nu_l=xi^(l+1)[1+integral_0^L m(y)e^(-ly)dy]
+                   +r_(L,l),
+    |r_(L,l)|<=C_L (xi e^(-L))^l.                (3.5)
+
+The finite initial values of nu remain the actual fixed ones; their
+contribution is part of r_(L,l). The first density values are exactly
+
+    m(0)=(b^2-a^2)/4,
+    m'(0)=(b^2-a^2)/8+(b^2-a^2)^2/32.             (3.6)
+
+**Proof.** Write A_l=integral_0^L rho_a(y)e^(-ly)dy,
+B_l=integral_0^L rho_b(y)e^(-ly)dy, and
+M_l=integral_0^L m(y)e^(-ly)dy. Theorem 2.1 gives
+u_l(a)=1+A_l+O(e^(-lL)) and u_l(b)=1+B_l+O(e^(-lL)).
+Multiplying the two finite Laplace integrals and splitting the square
+[0,L]^2 at y+v=L gives, by (3.3),
+
+    (1+A_l)(1+M_l)-(1+B_l)
+       =integral_{0<=y,v<=L, y+v>L}
+                         rho_a(y)m(v)e^(-l(y+v))dy dv. (3.7)
+
+Its absolute value is at most C_L e^(-lL). The errors from replacing
+1+A_l,1+B_l by u_l(a),u_l(b) have the same bound, since M_l is bounded
+uniformly in l. Further, u_l(a) tends to 1 by (2.3), so its absolute
+value is bounded below by 1/2 for large l. Division yields
+u_l(b)/u_l(a)=1+M_l+O(e^(-lL)). At these indices,
+nu_l=xi^(l+1)u_l(b)/u_l(a). This proves (3.5) in the tail; any fixed
+finite initial differences have the displayed bound after increasing
+C_L. Finally evaluating (3.3) and its first derivative at zero yields
+m(0)=rho_b(0)-rho_a(0) and
+m'(0)=rho_b'(0)-rho_a'(0)-rho_a(0)m(0). Substitution of (3.2) proves
+(3.6). QED.
+
+For example, integration by parts near y=0, with the remaining interval
+bounded exponentially, gives the legitimate integer asymptotic
+
+    xi^(-l-1)nu_l
+       =1+(b^2-a^2)/(4l)
+          +[(b^2-a^2)/8+(b^2-a^2)^2/32]/l^2+O(l^-3).
+
+Replacing l by n+1 reproduces both radial coefficients of the complete
+M37 proof. Unlike a mere inverse-degree expansion, (3.5) retains the
+whole density on a finite interval and an exponentially small remainder.
+
+## 4. Exact geometric Gegenbauer transfer and its angular integral
+
+For 0<s<1 let
+
+    S_s f=sum_(n>=0)s^(n+2) f_n^G C_n^(3/2),
+    f=sum f_n^G C_n^(3/2),  C_n^(3/2)=P_(n+1)'.
+
+It acts on the coefficients of the completed f. Define its coefficient
+generator
+
+    J_f(z)=sum_(n>=0) [(3)_n/n!] f_n^G z^n.      (4.1)
+
+This is entire for every f of exponential type. For all complex t,
+and either choice of sqrt(t^2-1),
+
+    S_s f(t)= (2s^2/pi) integral_-1^1 sqrt(1-u^2)
+                   J_f(s[t+u sqrt(t^2-1)])du.     (4.2)
+
+The independence of the square-root choice follows by u -> -u. Thus
+(4.2) is a single-valued entire expression despite its convenient
+square-root notation. There is no angular contour crossing problem.
+
+The generator is explicitly determined by the Taylor coefficients a_m
+of the completed f, without an inverse angular problem:
+
+    J_f(z)=sum_(n>=0) (3)_n z^n/[2^n(3/2)_n]
+        sum_(r>=0) a_(n+2r)(n+2r)!
+                   /[n!4^r r!(n+5/2)_r].         (4.3a)
+
+This is the exact derivative-Legendre projection, followed by (4.1).
+The bounds below justify both sums locally uniformly. In particular
+each a_m in (4.3a) is obtained from the fully multiplied actual X, not
+from moving the output transform through its two factors.
+
+Here is an elementary verification. For the probability measure
+dmu(u)=(2/pi)sqrt(1-u^2)du, its even moments are
+E u^(2r)=(1/2)_r/(2)_r and its odd moments vanish, by a beta integral.
+The polynomials
+
+    p_n(t)=[(3)_n/n!] E[t+u sqrt(t^2-1)]^n
+
+therefore have the integral generating function
+sum p_n(t)z^n=E[1-z(t+u sqrt(t^2-1))]^-3.
+Expanding in the u term and inserting the moments gives
+
+    [1-zt]^-3 sum_(r>=0) (3)_(2r)/(2r)!
+         (1/2)_r/(2)_r [z^2(t^2-1)/(1-zt)^2]^r
+       =[1-2tz+z^2]^-3/2.
+
+For the last equality, (3)_(2r)(1/2)_r/[(2r)!(2)_r]
+=(3/2)_r/r!. This is exactly the Gegenbauer generating series and
+proves p_n=C_n^(3/2). Uniform convergence then proves (4.2).
+
+We record estimates needed for the complete error, not just individual
+terms. If f is entire of exponential type, for some B,C its ordinary
+Taylor coefficients satisfy |a_n|<=C B^n/n!. The exact projection
+formula from M37 gives
+
+    |f_n^G|<= C B^n/[2^n(3/2)_n]
+                                  exp(B^2/[4(n+5/2)]). (4.3)
+
+It follows that J_f has exponential type at most B/2, with an inessential
+polynomial factor absorbed by replacing B by any larger number. Formula
+(4.2), or absolute summation of its coefficients, shows that S_s f has
+type at most B s, in the same enlarged-constant sense. More generally,
+if diagonal coefficients d_(n+1) obey |d_(n+1)|<=C_0 s^n, then
+
+    Df=sum d_(n+1) f_n^G C_n^(3/2)
+
+is entire of type at most B s. Indeed the integral polynomial bound is
+|C_n^(3/2)(t)|<=[(3)_n/n!](2|t|+1)^n; insert (4.3) and absorb the
+polynomial ratio (3)_n/(3/2)_n in an arbitrarily small geometric factor.
+All these statements are uniform on the full complex t plane for fixed
+f,s. They do not suppose its spectral coefficients have a common phase.
+
+## 5. Application to the complete actual channels, with a small-type error
+
+Combining (3.5) with the definitions in Section 4 gives the exact identity
+for every entire completed f of exponential type:
+
+    V f=S_xi f+integral_0^L e^y m(y)S_(xi e^-y)f dy+R_L f,
+    (R_L f)_l=r_(L,l)f_l.                         (5.1)
+
+The factor e^y is necessary: e^y(xi e^-y)^(l+1)
+=xi^(l+1)e^(-ly). Every coefficient and factor in (5.1) is fixed.
+The integral is a Bochner integral of entire functions on each compact
+t set, justified directly by the uniform series bounds in Section 4.
+By (3.5),(4.3), for every epsilon>0 one may choose L large enough that
+
+    |R_L f(t)|<=C_epsilon exp(epsilon |t|)         (5.2)
+
+for all complex t. The constant may depend on epsilon, f and the fixed
+physical radii. Finite-mode conventions are included in R_L f; their
+polynomial contributions also satisfy (5.2).
+
+**Theorem 5.1 (actual complete defect).** For every epsilon>0 choose L
+so that (5.2) holds for the actual A of (1.1). Then exactly
+
+    N(t)=-Im_# Pi{
+       S_xi A(t)+integral_0^L e^y m(y)S_(xi e^-y)A(t)dy-B(t)
+                         }+R_3(t)+r_epsilon(t),  (5.3)
+
+where R_3 is the actual explicit E_3 remainder in (1.2), r_epsilon
+is real-entire, and |r_epsilon(t)|<=C_epsilon exp(epsilon|t|).
+The same formula for Ev N uses exactly the actual four completed
+products (1.3), Ev R_3 and an even real-entire r_epsilon.
+
+**Proof.** Substitute (5.1) for V A in the exact identity (1.2), and
+set r_epsilon=-Im_#Pi R_L A. The error estimate holds globally and
+therefore also after # and Pi. The even identity follows from the
+corresponding exact carrying reduction and the real parity-preserving
+operators. This proves the theorem without an assumed endpoint factorization.
+QED.
+
+In particular, on the positive imaginary ray, the first term in braces
+in (5.3) is the explicit double integral obtained by substituting
+
+    S_s A(iT)=(2s^2/pi) integral_-1^1 sqrt(1-u^2)
+                   J_A(i s[T+u sqrt(T^2+1)])du     (5.4)
+
+into its finite y integral. To apply Im_# one also retains the identical
+formula with A replaced by A#. It is not the numerical imaginary part
+of (5.4). Formula (5.4) is also valid for the actual four-product A_e.
+The generator J_A is formed after those products, using the exact
+projection (4.3) before taking its bound. It is not a product of
+generators of K and H.
+
+This is a legal global representation, hence a legal formula on every
+closed sector. Its continuous endpoint density m is explicit through
+(2.2),(3.3), including the first two endpoint coefficients (3.6). It
+keeps all orders of the transfer and supplies a total controllable
+small-type remainder. It does not yet give the large-argument asymptotic
+of the actual completed generator J_A near the endpoint u=1.
+
+For this reason (5.3) is a concrete alternative to the overly rigid
+entire-amplitude ansatz; it is not already a proof that its two-radius
+and #-completed endpoint coefficient is nonzero. Choosing epsilon<b
+does, however, separate the exact remaining integral from an error that
+cannot by itself carry type b. No assertion that the error is E_2 follows
+from arbitrarily small exponential type, and none is used.
+
+## 6. Why the strict entire-amplitude endpoint class fails under actual V
+
+The density's first two coefficients can also be checked at the actual
+output endpoint, rather than just in a coefficientwise asymptotic. The
+angular projection and all-tail Poisson argument in M37, with an exactly
+geometric multiplier s^(l+1), give, uniformly for s in the fixed compact
+interval [xi e^-L,xi] and every fixed z>0,
+
+    S_s(exp(-izt))(iT)=s^2 exp(zsT)
+              [1+g_1(s)/T+g_2(s)/T^2+O(T^-3)],
+    g_1(s)=z(s^2-1)/(4s),
+    g_2(s)=g_1(s)^2/2+3(1-s^2)/(8s^2).           (6.0)
+
+Uniformity follows from precisely the same bounds: the Poisson mean is
+zsT, bounded above and below by positive multiples of T, and every
+angular remainder is uniformly bounded in that compact interval.
+No radial asymptotic is needed for (6.0), since its multiplier is exactly
+geometric. In the integral term of (5.1) make the exact substitution
+u=1-e^-y. Its prefactors cancel: e^y s^2 dy=xi^2 du. After dividing by
+xi^2 exp(zxi T), the resulting integrand is
+
+    m(-log(1-u)) exp(-zxi T u)
+         [1+g_1(xi(1-u))/T+g_2(xi(1-u))/T^2+O(T^-3)].
+
+Expand only on a fixed small u interval. The complement is exponentially
+small; the first interval has an O(u^2) Taylor remainder bounded by a
+constant, which integrates to O(T^-3). Thus the integral contributes
+
+    m(0)/(zxi T)
+      +[m'(0)/(z^2xi^2)+g_1(xi)m(0)/(zxi)]/T^2+O(T^-3).
+
+Choose L so that R_L(exp(-izt)) has type strictly below zxi. This is
+possible by (5.2), and makes its normalized contribution exponentially
+small. Adding (6.0) at s=xi therefore gives the exact full-tail
+coefficient identities
+
+    c_1=g_1(xi)+m(0)/(zxi),
+    c_2=g_2(xi)+m'(0)/(z^2xi^2)+g_1(xi)m(0)/(zxi).
+
+Equations (3.6) recover
+c_1=(1-xi^2)(b^2-z^2)/(4zxi) and
+c_2=c_1^2/2+[(b^2-a^2)+3z^2(1-xi^2)]/(8z^2xi^2).
+This verifies the continuous output density, its e^y factor and both
+endpoint shifts against the complete carrier transport. It is a
+calculation for that explicit test function, not a substitution of it
+for the actual completed A in (5.3).
+
+This is an exact test of the proposed representation class, with the
+same a,b,xi,nu and V as in (5.3); it is not a replacement for actual A.
+The full M37 pure-carrier calculation proves
+
+    V(exp(-ibt))(iT)
+       =xi^2 exp(aT)[1+c_2/T^2+O(T^-3)],
+    c_2=(1-xi^2)/(2xi^2)>0.                       (6.1)
+
+All spectral tails and angular corrections are included in that formula.
+It therefore contains no inference from a formal alternating sum.
+
+**Proposition 6.1.** There are no entire F,G,Z_0 such that
+
+    V(exp(-ibt))=exp(-iat)F+exp(iat)G+Z_0,         (6.2)
+
+with F,G bounded by C exp(A(1+|t|)^sigma), sigma<1/2, and Z_0 in E_2.
+
+**Proof.** First note the following stronger form of the slit-plane
+lemma: an entire function of order bounded by sigma<1/2 which is bounded
+on one ray is constant. Rotate the ray to the negative real axis, choose
+sigma<s<1/2 and use the branch z^s with argument in (-pi,pi). On the slit
+plane Re z^s>=cos(pi s)|z|^s. The maximum principle for
+F(z)exp(-eta z^s) on a cut annulus makes the outer boundary tend to zero,
+while the slit is bounded and the small circle tends to |F(0)|. Let
+eta decrease to zero; F is bounded entire and hence constant by Cauchy's
+derivative estimate.
+
+If (6.2) held, divide its value at iT by exp(aT). Formula (6.1) would
+give F(iT)=xi^2[1+c_2/T^2+O(T^-3)]+O(exp(-aT+O(sqrt T))), since G
+has sublinear growth. Thus F is bounded on that ray, hence constant;
+its limiting value is xi^2. But then (6.2) would make the difference
+between the left side of (6.1) and xi^2 exp(aT) at most
+exp(O(sqrt T))+exp(-aT+O(T^sigma)). Formula (6.1) makes the same
+difference asymptotic to xi^2 c_2 exp(aT)/T^2, a contradiction. QED.
+
+Even permitting finitely many isolated endpoint poles in amplitudes
+does not by itself specify how actual branch or continuous-density
+contributions are to be represented. Proposition 6.1 proves only the
+failure of the strict entire-amplitude class (6.2). It does not prove
+that actual N has such a contribution after all cancellations.
+
+## 7. Exact new result and remaining calculation
+
+The new affirmative conclusions are the localized moment theorem (2.3),
+the quotient resolvent (3.5) and its application (5.3) to the fixed actual
+six/four completed channels. These give an executable local endpoint
+calculus with arbitrary small-type total error and no complex-degree
+interpolation. The density coefficients (3.6) recover the M37 radial
+corrections and provide checks on shifts and the factor e^y.
+
+The final noncancellation has not been proved. More precisely, the
+unresolved calculation is now the joint large-T behavior of the exact
+generators J_A and J_(A#) in (5.4), and comparison with B and B#, after
+the finite real y integration in (5.3). This calculation retains the
+actual fixed-plane load law. The old finite-data load countermodel
+cannot be substituted for A,B; conversely, the fact that large finite
+actual coefficients are known does not supply this joint asymptotic.
+
+The failed hypothesis retained here is closure of the strict M40 entire
+endpoint-amplitude class under V. Proposition 6.1 disproves that closure.
+It does not turn failure of that representation into an actual N
+nonrange conclusion. The continuous local density in (5.3), rather than
+a newly assumed entire endpoint amplitude, is the supplied alternative.
+
+No native, Git/GitHub, Goal, B, installation, paid operation, or recursive
+team was used. All new files are confined to the authorized c008 directory.
+The unrestricted original fixed-plane obstacle Goal remains unresolved
+by the bounded results here.
+
+
+# Complete accompanying file: proof.md
+
+```text
+# Complete output channels and a sign-free endpoint contrast
+
+Author: finite_span_attack, GPT-6 Astra/ultra, 2026-09-09.
+Complete bounded research candidate. No native check was started here.
+
+This note gives an exact reduction of the actual N to six completed
+products, or four mixed products for its even part, modulo an error of
+growth order at most 1/3. It proves a sign-free sufficient-and-necessary
+criterion within an explicitly stated paired-endpoint representation.
+It also constructs a load-level countermodel retaining the actual output
+operator, radiation carrier and any finite set of actual load coefficients,
+yet having a polynomial completed defect. That countermodel deliberately
+does not satisfy the fixed physical first-order load law. It identifies
+what that load law must still supply; it is not an obstacle counterexample.
+
+## 1. Exact actual data and function classes
+
+Use k=1, d=e_z, and the first two positive zeros a<b of j_1. Put
+xi=a/b, beta=b^2/a, h_l=j_l+i y_l, tau_l=h_l(b)/h_l(a), and
+kappa_R=j_1'(R), R=a,b. Both kappas are nonzero real numbers.
+For F entire set F#(t)=conj(F(conj(t))) and
+
+    Im_# F=(F-F#)/(2i),  Re_# F=(F+F#)/2,
+    Ev F=(F(t)+F(-t))/2.
+
+These are operations on entire functions; Im_# at a nonreal argument
+is not the numerical imaginary part at that argument.
+
+Write f=sum_(l>=1) f_l P_l' and let Pi remove its l=1 term, a
+constant. Define the actual and real-comparison output operators
+
+    T f=sum Re(tau_l) f_l P_l',
+    V f=sum nu_l f_l P_l',
+
+where nu_l=y_l(b)/y_l(a) at all sufficiently large indices and the
+finitely many lower values are those in the fixed M35 convention.
+Both operators have real coefficients and commute with #, t -> -t,
+Ev and Pi. They act on a completed function's output coefficients.
+
+For s>0 denote by E_s the entire functions obeying
+
+    |F(t)|<=C exp(A(1+|t|)^(1/s))                    (1.1)
+
+for some finite constants C,A. Only s=1,3,5 below is needed.
+The sequence class A_s is |f_l|<=C A^l/(l!)^s.
+
+The complete M33/M35 data give actual K_R,L_R,P_R and standing
+comparisons K_R^0,L_R^0,P_R^0, all in E_1, with
+
+    E_R=K_R-K_R^0,
+    F_R=L_R-L_R^0,
+    D_R=P_R-P_R^0                                  (1.2)
+
+in E_3. Their respective displayed angular coefficients are A_3.
+All physical G_R, C_R and J_R terms are already part of these exact
+P_R and L_R. No one of them is deleted in the following definitions.
+The standing functions obey
+
+    (K_R^0)#(t)=K_R^0(-t),
+    (L_R^0)#(t)=L_R^0(-t),
+    (P_R^0)#(t)=P_R^0(-t).                          (1.3)
+
+The actual load and completed defect are exactly
+
+    q_R=-[K_R P_R+(1-t^2)K_R# L_R
+                   -K_R# P_R#-(1-t^2)K_R L_R#]/(2i kappa_R),
+    N=Pi(T q_a-q_b).                               (1.4)
+
+The actual q_R belong to E_1, have real derivative-Legendre
+coefficients, and (T-V)q_a belongs to E_5. The last fact follows
+coefficientwise from Re tau_l-nu_l in A_4 and q_(a,l) in A_1.
+These are mathematical consequences of the complete frozen proofs,
+not consequences inferred from a verifier verdict.
+
+## 2. Closure needed to discard only genuinely small terms
+
+For integer s>=1, membership in E_s is equivalent to an A_s bound
+on the derivative-Legendre coefficients, with changed constants.
+Here is the direction needed for products. Cauchy's estimate at a
+radius proportional to n^s gives ordinary Taylor coefficients bounded
+by C A^n/(n!)^s; the elementary bounds for log(n!) suffice, and
+fixed polynomial factors are absorbed into A^n. The Taylor tail
+starting at degree l-1 has the same factorial bound on [-1,1].
+Projection onto P_l' with weight 1-t^2 annihilates lower polynomials.
+The supremum of P_l' and its weighted squared norm
+2l(l+1)/(2l+1) cost only polynomial factors. Thus the output
+coefficients have an A_s bound. Conversely the finite Legendre
+coefficient formula or recurrence bounds the absolute coefficient
+sum by a fixed geometric factor times a polynomial, giving (1.1)
+from A_s by sum x^l/(l!)^s<=exp(s x^(1/s)).
+
+In particular a finite product of two E_3 functions is E_3. This
+is an ordinary product bound exp(A r^(1/3))exp(B r^(1/3)), not a
+claim that angular multiplication is coefficientwise or produces A_6.
+Polynomial multiplication, #, reflection, Ev and Pi preserve E_3.
+The geometrically bounded multipliers nu_l and Re tau_l preserve
+A_s, hence V and T preserve E_s. The same reasoning shows E_5
+is contained in E_3, which is contained in E_2.
+
+This justifies discarding an E_3 times E_3 product for the E_2
+necessary outgoing-growth test. It does not justify discarding an
+E_1 times E_3 product. Those products are retained below.
+
+## 3. Exact six-channel actual reduction
+
+Define the exact linear difference
+
+    H_R=P_R-(1-t^2)L_R#,
+    H_R^0=P_R^0-(1-t^2)(L_R^0)#,
+    h_R=H_R-H_R^0=D_R-(1-t^2)F_R#.                 (3.1)
+
+Then h_R is E_3, H_R^0 is E_1, and a direct identity gives
+
+    q_R=-Im_#(K_R H_R)/kappa_R.                    (3.2)
+
+Indeed K H-K# H# equals exactly the four numerator terms of
+(1.4), including their signs. This operation retains the physical
+plane residual inside P. In particular it uses L#, not L, in H.
+
+At each radius set
+
+    X_R^0=K_R^0 H_R^0,
+    X_R^1=E_R H_R^0,
+    X_R^2=K_R^0 h_R,
+    X_R^3=E_R h_R.                                 (3.3)
+
+These four products sum exactly to K_R H_R. Define
+
+    Z_6=V(X_a^0+X_a^1+X_a^2)/kappa_a
+                          -(X_b^0+X_b^1+X_b^2)/kappa_b,
+    Z_3=V X_a^3/kappa_a-X_b^3/kappa_b,
+    R_N=-Im_# Pi Z_3+Pi(T-V)q_a.                   (3.4)
+
+**Theorem 3.1.** For the actual first-order field,
+
+    N=-Im_# Pi Z_6+R_N,  R_N in E_3.               (3.5)
+
+Consequently N belongs to E_2 if and only if Im_# Pi Z_6 does.
+Every potentially larger contribution in this exact reduction is
+one of the six completed products in Z_6, followed by the output
+V and the final # projection. No endpoint type has been assigned
+to a product merely from the forward type of one of its factors.
+
+**Proof.** By Section 2, X_R^3 is E_3 and therefore Z_3 is E_3.
+The other term of R_N is E_5 by (1.4). Thus R_N is E_3.
+Use (3.2), K H=sum X^j, and commutation of the real output
+operators with Im_# and Pi to expand Pi(V q_a-q_b); then add
+Pi(T-V)q_a. This gives (3.5) exactly. Since E_3 is contained in
+E_2 and E_2 is closed under subtraction, the equivalence follows.
+QED.
+
+The complete actual even part has a smaller exact reduction. By
+(1.3), (H_R^0)#(t)=H_R^0(-t). Hence (X_R^0)#(t)=X_R^0(-t).
+The real parity-preserving V has the same property on V X_a^0.
+Their Im_# contributions are therefore odd. Set
+
+    Z_4=V(E_a H_a^0+K_a^0 h_a)/kappa_a
+                             -(E_b H_b^0+K_b^0 h_b)/kappa_b.
+
+**Corollary 3.2.** Exactly,
+
+    Ev N=-Im_# Ev Pi Z_4+Ev R_N.                    (3.6)
+
+Thus the E_2 test on the actual even part reduces to four mixed
+completed products. No pure standing term can be used to infer
+its sign. The small pure-radiation product is still retained in
+R_N with its explicit formula, not set to zero.
+
+The v3 sign countertest concerns this even part: degrees 77 and
+79 give even P_l', and their phase-normalized coefficients have
+opposite signs. That does not contradict (3.6); no sign of its
+four mixed terms was assumed. It rules out imposing one common
+sign on them simply to turn (3.6) into a lower bound.
+
+## 4. Exact output kernels for all six channels
+
+The complete M37 kernel is
+
+    E_nu(w,t)=sum_(n>=0) nu_(n+1) w^n/[2^n(3/2)_n]
+                      0F1(n+5/2;w^2/4) P_(n+1)'(t).
+
+It is entire jointly in w,t. For any complete product X in (3.3),
+form its ordinary Taylor coefficients x_m and its Borel transform
+B_X(w)=sum m!x_m/w^(m+1). On a common sufficiently large circle,
+
+    V X(t)=(2 pi i)^-1 integral B_X(w)E_nu(w,t)dw.   (4.1)
+
+In particular the three inner and three outer potentially large
+channels have the single exact expression
+
+    Z_6(t)=(2 pi i)^-1 integral {
+       [B_(X_a^0)+B_(X_a^1)+B_(X_a^2)]E_nu(w,t)/kappa_a
+       -[B_(X_b^0)+B_(X_b^1)+B_(X_b^2)]exp(wt)/kappa_b }dw. (4.2)
+
+The circle is outside the convergence radii of all six transforms,
+which exist because all six products are E_1. Formula (4.2) is
+an exact checkable list of the complete channels before phase
+projection; (3.5) supplies that last projection. It contains no
+factorization of V(fg), no contour displacement across an unproved
+cut, and no truncation of a factorially small coefficient remainder.
+
+It is not yet a classification of their Borel endpoint singularities.
+The known positive-ray asymptotics of K^0 alone do not prove that
+any of the six B_X in (4.2) has an isolated finite endpoint germ
+with a specified coefficient. The obstruction in Section 7 below
+shows why a nonzero transferred carrier by itself cannot fill this
+missing inference.
+
+## 5. A sign-free analytic lemma
+
+**Lemma 5.1.** If F is a nonzero entire function satisfying
+|F(t)|<=C exp(A(1+|t|)^sigma) with 0<=sigma<1/2, then on every
+fixed ray
+
+    limsup_(r->infinity) r^-1 log|F(r exp(i theta))|=0. (5.1)
+
+In particular no eventual sign or fixed phase is needed to exclude
+exponential decay on a ray.
+
+**Proof.** The upper bound in (5.1) is immediate. If its limsup
+were negative, F would tend to zero and be bounded along that ray.
+Rotate it to the negative real axis. Choose sigma<s<1/2 and use
+the branch of z^s with argument in (-pi,pi). On this slit plane,
+Re z^s>=cos(pi s)|z|^s>0. If |F|<=M on the slit, apply the
+maximum principle to F(z)exp(-epsilon z^s) on a large disk cut
+along the slit and with a small concentric disk removed. Its
+outer boundary tends uniformly to zero as the large radius tends
+to infinity, since s>sigma. The two slit boundaries are bounded
+by M. The small-circle bound tends to |F(0)|<=M. Hence
+|F(z)exp(-epsilon z^s)|<=M throughout the slit plane. Let
+epsilon decrease to zero. F is bounded on the plane and therefore
+constant by Cauchy's estimate for its derivative. Its decay along
+the ray makes that constant zero, a contradiction. QED.
+
+Only the elementary maximum principle and Cauchy estimate were
+used; no sector theorem with unstated order restrictions is needed.
+In particular the strict threshold sigma<1/2 matters.
+
+**Theorem 5.2 (paired-endpoint contrast).** Suppose for some b>0
+an entire complex function Z has an exact representation
+
+    Z(t)=exp(-ibt)F(t)+exp(+ibt)G(t)+Z_0(t),         (5.2)
+
+where F,G obey a common bound of order sigma<1/2 and Z_0 is E_2.
+Let r be E_2 with r#=r and define the completed real-entire function
+
+    M(t)=-Im_# Pi Z(t)+r(t).
+
+Put A=F-G#. Then:
+
+    A=0 identically  => M is E_2;
+    A not identically 0 =>
+       limsup_(T->infinity) T^-1 log|M(iT)|=b.       (5.3)
+
+Therefore within the exact hypotheses (5.2), M is E_2 if and
+only if the endpoint contrast F-G# vanishes identically. One
+certified nonzero Taylor coefficient of that contrast is enough
+for the second conclusion; no uniform sign pattern is required.
+
+**Proof.** Since # exchanges the two carriers, the large part of
+Z-Z# is exactly
+
+    exp(-ibt)A(t)-exp(+ibt)A#(t).                   (5.4)
+
+If A=0 it vanishes. If A is nonzero, Lemma 5.1 gives arbitrarily
+large T with |A(iT)|>=exp(-epsilon T), for every epsilon>0.
+On that sequence the first term in (5.4) has magnitude at least
+exp((b-epsilon)T). The second is at most exp(-bT+O(T^sigma));
+the Z_0, r and removed-constant terms are exp(O(sqrt(T))). For
+epsilon<b/2, these cannot cancel the first term when T is large.
+The triangle inequality therefore gives limsup at least b-epsilon.
+The global upper bounds give limsup at most b. Let epsilon decrease
+to zero. This proves (5.3) and the equivalence. QED.
+
+For the positive conclusion when A is nonzero, Z_0 need only satisfy
+|Z_0(iT)|+|Z_0(-iT)|<=C exp((b-delta)T) for some delta>0.
+Choose epsilon<delta/2 in the same proof. If A vanishes in this
+weaker setting, only the remaining smaller exponential type is
+deduced, not membership in E_2. Thus smaller positive endpoints
+can be retained when testing an isolated largest pair.
+
+The even part has the exact contrast
+
+    A_ev(t)=[A(t)-A#(-t)]/2.                       (5.5)
+
+Indeed Ev Z has coefficients [F(t)+G(-t)]/2 and
+[G(t)+F(-t)]/2 at the two endpoints. Applying the theorem to
+Ev Z proves the same alternatives with A_ev in place of A.
+In the E_2-remainder setting, Ev M is E_2 if and only if A_ev=0.
+For A(t)=sum a_n t^n, a nonzero even contrast is certified by
+a_n-(-1)^n conj(a_n)!=0 at any one index. No assertion that all
+such coefficients have a common sign occurs here.
+
+For example, if an exact largest-endpoint decomposition is obtained
+for each completed channel V X_a^j and X_b^j, j=0,1,2, with
+endpoint factors F_(R,j),G_(R,j), the obligatory combined contrast
+is
+
+    A=sum_(j=0)^2 [F_(a,j)-G_(a,j)#]/kappa_a
+                     -[F_(b,j)-G_(b,j)#]/kappa_b.  (5.6)
+
+The inner factors in (5.6) belong to the already transferred products;
+they are not products of separately transferred factors. For the
+actual even part, j=0 drops and (5.5) must still be applied to the
+remaining four-channel sum. Equations (5.5),(5.6) give exact
+bookkeeping for a proposed common endpoint, without asserting
+that the required actual endpoint decompositions have been proved.
+
+This theorem directly concerns the final phase-completed function,
+not merely R_rad or one field factor. Its contrast condition is
+essential: taking G=F# makes the two large carrier contributions
+#-real and removes them exactly from Im_#, even if F is nonzero
+and has an essential Borel singularity. For the actual N, (3.5)
+would allow applying this theorem to Z_6, but representation (5.2)
+and the nonzero actual contrast have not been established.
+
+## 6. A complete two-radius load countermodel with any finite data
+
+The following negative test retains the actual output multiplier and
+the actual small radiation function, not an unrelated local operator.
+It is stated precisely at the level of entire loads, where it is true.
+
+Let R=R_rad have the actual M35 coefficient asymptotic
+
+    R(t)=i gamma sum_(l>=2)(-i)^l b^(3l)(1+epsilon_l)P_l''(t)
+                     /[(2l-3)!!(2l-1)!!(2l+1)!!],
+    gamma>0, epsilon_l=O(1/l).
+
+Set F(t)=exp(-i beta t)R(t) and q_*(t)=Re_# F(t). Fix an integer
+J>=2 and arbitrary real numbers A_l,B_l, 1<=l<=J. Let q_*,l
+denote its derivative-Legendre coefficients, and define exactly
+
+    A_poly=sum_(l=1)^J(A_l-q_*,l)P_l',
+    q_a^*=q_*+A_poly,
+    P=sum_(l=1)^J[Re(tau_l)A_l-B_l]P_l',
+    q_b^*=T q_a^*-P.                               (6.1)
+
+**Theorem 6.1.** These two loads are real-entire and of exponential
+type. They have exactly the prescribed first J coefficients A_l,B_l,
+and their actual completed-output defect is the polynomial
+
+    Pi(T q_a^*-q_b^*)=Pi P.                        (6.2)
+
+Nevertheless each load has a nonzero large forward carrier:
+
+    log|q_a^*(iT)|
+       =beta T+(3b/4^(1/3))T^(1/3)+o(T^(1/3)),
+    log|q_b^*(iT)|
+       =bT+(3b/4^(1/3))xi^(1/3)T^(1/3)+o(T^(1/3)). (6.3)
+
+In particular the completed defect can satisfy the E_2 test while
+both completed radius loads retain the same large carriers and the
+actual nonzero radiation function used by M37.
+
+If also B_1=tau_1 A_1, these loads admit a smooth outgoing isolated
+m=1 second-order field meeting the two required imaginary traces;
+thus the countertest can satisfy the entire central range condition,
+not merely its necessary E_2 growth test.
+
+**Proof of the algebraic assertions.** The scalar operators T, Pi
+and Re_# have real coefficients and preserve the appropriate entire
+spaces. Thus all coefficients in (6.1) are real. Projection onto
+the first J degrees and direct substitution prove the interpolation
+and (6.2). Nothing requires moving T through the product defining F.
+
+**Proof of (6.3).** M35 proves
+log|R(iT)|=(3b/4^(1/3))T^(1/3)+o(T^(1/3)) and R in E_3.
+Consequently F#(iT)=exp(-beta T)R#(iT) is exponentially smaller
+than F(iT). The finite polynomial does not affect the first formula.
+
+For clarity the transfer of Re_# F must be checked, rather than
+inferred from the numerical real part of the transferred value.
+The full proof of M37 constructs positive numbers c_n and complex
+d_n with d_n/c_n ->1 such that
+
+    F(t)=-i sum (-i)^n d_n t^n,
+    C(s):=sum c_n s^n=exp(beta s)A(s),
+    A(s)=sum a_n s^n, a_n>0,
+    (n+1)c_(n+1)<=K c_n, A in E_3.
+
+The exact alternating Gegenbauer projection, with its entire tail
+bounded, gives
+
+    F_n^G=-i(-i)^n L_n^-1 c_n(1+o(1)),
+    L_n=2^n(3/2)_n/n!.
+
+These statements follow from the explicit Taylor coefficient formula
+and a_(n+1)<=b^3a_n/[4(n+1)^3]; they are proved in the complete
+M37 text and are used as mathematical lemmas here. Taking Re_#
+keeps the real spectral coefficients: the odd n have leading
+coefficient -i(-i)^n L_n^-1 c_n, while the even n contribute only
+o(L_n^-1 c_n). At iT the retained odd n all have phase -i.
+Their positive sum is asymptotically one half of C(xi T), since
+
+    sum_(n odd)c_n s^n=[C(s)-C(-s)]/2,
+    |C(-s)|<=exp(-beta s+O(s^(1/3)))=o(C(s)).
+
+The angular correction at iT lies between 1 and exp(n/(4T^2));
+C'<=K C bounds its effect on the whole positive sum by 1+O(1/T).
+The o(1) spectral errors have total magnitude o(C(xi T)) after
+discarding a fixed finite set, exactly as in M37. Therefore
+
+    (V q_*)(iT) ~ -i xi^2 C(xi T)/2.
+
+The same holds for T: (T-V)q_* is E_5 by its A_4 multiplier
+and the A_1 coefficients of q_*. The finite polynomials in (6.1)
+are negligible. The positive-series comparison in M37 gives
+R(is)/[-i A(s)] ->1, so A(s) has the M35 order-1/3 logarithmic
+growth. Since beta xi=b, the second formula of (6.3) follows.
+
+For the optional central-range assertion, let p_l be the coefficient
+of P in (6.1). At l>=2 put
+
+    C_l^*=p_l/Im(tau_l),
+    c_l^*=C_l^*-i q_(a,l)^*.
+
+The first part has finite support, and q_(a,l)^* decreases factorially;
+therefore c_l^* is rapidly decreasing. At l=1 choose any real part
+and imaginary part -A_1. Since tau_1 is real, B_1=tau_1 A_1 is
+exactly the remaining trace compatibility. The outgoing series
+
+    Z(r,theta,phi)=sum_(l>=1)c_l^* h_l(r)/h_l(a)
+                    exp(i phi)sqrt(1-t^2)P_l'(t)
+
+has a smooth inner trace and the usual outgoing smooth extension for
+r>=a, as established in the full M34 range proof. Directly,
+Im c_l^*=-q_(a,l)^* and
+Im(tau_l c_l^*)=p_l-Re(tau_l)q_(a,l)^*=-q_(b,l)^*.
+Thus it has the two prescribed central imaginary traces. This
+is only the isolated m=1 range statement and asserts no other
+azimuthal or nonlinear physical condition. QED.
+
+Take J=84 and choose A_l,B_l to be the exact first 84 coefficients
+of the actual physical q_a,q_b. This is an explicit construction:
+those numbers are the finite weighted integrals of the exact M33
+fields. The model then agrees with all those exact values and hence
+with every v3 enclosure there, including the m_79 sign and the large
+finite forced coefficients. Its later defect coefficients are zero.
+The actual l=1 Green compatibility gives B_1=tau_1 A_1, so this
+choice also satisfies the optional full isolated-central-range assertion.
+Thus even all these finite observations plus the actual output
+operator and nonzero transferred radiation carrier do not, by
+themselves, establish actual nonrange.
+
+The exact condition deliberately missing from (6.1) is
+
+    q_R^* = Q(K_R,L_R,P_R)
+
+for the fixed, already determined physical first-order fields and
+their coefficient-one plane residual G_R. In particular q_b^* was
+chosen by output completion, rather than computed from that fixed
+P_b. This countermodel is not claimed to meet the physical Helmholtz,
+Dirichlet or two-sphere first-order identities for those fields.
+It is not a nonunique obstacle pair. It isolates the extra physical
+information that must rule out the cancellation, rather than adding
+a sign or endpoint hypothesis to the original Goal.
+
+## 7. What closed and the first remaining obstruction
+
+The actual reduction (3.5) and its even version (3.6) are unconditional
+consequences of the complete M33/M35 formulas. They improve the list
+of potentially large actual channels without assuming that a mixed
+term is small. Formula (4.2) is an exact output-kernel representation
+for the completed channels. Theorem 5.2 is a sign-free endpoint
+criterion for the final phase projection. Theorem 6.1 is a precise
+countertest to inferring nonrange from large completed loads, finite
+coefficient enclosures, and the M37 single-carrier theorem alone.
+
+The actual first missing step is still identifiable: obtain a valid
+isolated-endpoint representation of the actual Z_6 (or its even
+four-channel part) and prove its completed contrast F-G# is nonzero.
+A forward asymptotic for K^0 does not supply the reflected factor
+in E H^0 or K^0 h. A nonzero R_rad does not decide the sum of those
+channels at both radii. Nor does it decide the # projection even if
+that sum has a nonzero complex carrier. These are separate possible
+cancellations, explicitly exhibited by (5.4) and (6.1).
+
+The failed exploratory inference retained here was: a nonzero actual
+order-1/3 radiation endpoint, transported with a large carrier by M37,
+must survive the completed N. Equations (5.4) and (6.1) refute that
+inference at its stated information level. No positive coefficient
+ansatz is adopted after the actual m_77/m_79 reversal.
+
+No new numerical probe was run. The latest v3 full-tail proof and
+the selected interval records were read; their computations were not
+rerun and no interval center was substituted for an exact physical
+coefficient in a purported proof. No native, Git, Goal, B or frozen
+file action occurred. The original fixed-plane physical Goal remains
+unresolved by these bounded statements.
+
+
+# Complete accompanying file: proof.md
+
+```text
+# Exact output transfer, two carrier corrections, and a radiation test
+
+Author: finite_span_attack, GPT-6 Astra/ultra. 2026-09-09.
+Status: complete bounded mathematical candidate; no native verification run.
+
+This note acts on the completed product, in the output basis P_l'. It
+does not move the transfer to individual input factors. Its new conclusions
+are an exact entire carrier kernel, an all-tail two-term transport expansion,
+a matching-phase mixed-radiation transport theorem, and an exact obstruction
+to an unrestricted reflected-ray inference. None proves noncancellation of
+the actual second-order defect N.
+
+## 1. Definitions and precise conclusions
+
+Let 0<a<b, put xi=a/b and D=b^2-a^2, and let y_l,j_l,h_l=j_l+i y_l
+be the spherical Neumann, regular Bessel, and outgoing Hankel functions.
+Choose an integer l_0 sufficiently large that y_l(a),y_l(b)<0 for
+l>=l_0. Define the real sequence
+
+    nu_l=y_l(b)/y_l(a), l>=l_0,
+
+and choose any fixed finite real values at the remaining indices.
+In the actual application a,b are the first two positive j_1 zeros;
+the low values are Re[h_l(b)/h_l(a)], as in the frozen M35 comparison.
+No conclusion below is uniform in changing the radii, the finite values,
+or the fixed positive carrier parameter z.
+
+Write C_n=C_n^(3/2)=P_(n+1)' and expand an entire function of exponential
+type as f=sum_(n>=0) f_n^G C_n. Define
+
+    V f=sum_(n>=0) nu_(n+1) f_n^G C_n.                 (1.1)
+
+This is exactly V_1 in the actual output equation. The removed l=1
+component of N is a constant; it can be removed after applying (1.1).
+
+The following statements are proved in full below.
+
+**A. Exact carrier kernel.** Put
+
+    E_nu(w,t)=sum_(n>=0) nu_(n+1) w^n/[2^n(3/2)_n]
+                    0F1(n+5/2;w^2/4) C_n(t).        (1.2)
+
+This is entire jointly in w,t, and equals V(exp(wt)). If
+f(t)=sum a_m t^m has exponential type and B_f(w)=sum m!a_m/w^(m+1),
+then on any positively oriented circle lying outside the convergence
+radius of this last Laurent series,
+
+    V f(t)=(1/(2 pi i)) integral B_f(w) E_nu(w,t) dw. (1.3)
+
+Thus (1.3) is an exact Borel-kernel action on a completed product f.
+It does not assume a complex-degree interpolation or an endpoint germ.
+
+**B. Two transport corrections.** For each fixed z>0, as T tends to
+positive infinity,
+
+    (V exp(-izt))(iT)=xi^2 exp(z xi T)
+                     [1+c_1/T+c_2/T^2+O(T^-3)],     (1.4)
+
+where
+
+    c_1=(1-xi^2)(b^2-z^2)/(4z xi),
+    c_2=c_1^2/2+[D+3z^2(1-xi^2)]/(8z^2 xi^2).       (1.5)
+
+In particular the first correction vanishes at z=b, but then
+
+    c_2=(1-xi^2)/(2xi^2)>0.                         (1.6)
+
+All finitely modified modes contribute only a polynomial and do not
+alter (1.4). Reflection and conjugation give the corresponding growing
+ray statement for exp(+izt) at -iT. No claim on its decaying ray iT is
+implicit in (1.4).
+
+**C. Actual radiation mixed-carrier test.** Suppose
+
+    R(t)=i gamma sum_(l>=2) (-i)^l b^(3l)(1+epsilon_l)
+                P_l''(t)/[(2l-3)!!(2l-1)!!(2l+1)!!], (1.7)
+
+where gamma>0 and epsilon_l=O(1/l), allowed to be complex. Then for
+every fixed z>0,
+
+    (V[exp(-izt)R(t)])(iT)
+           /[xi^2 exp(z xi T)R(i xi T)] ->1.         (1.8)
+
+The denominator is nonzero for every sufficiently large T. In particular,
+
+    log |V[exp(-izt)R(t)](iT)|
+      =z xi T+(3b/4^(1/3)) xi^(1/3) T^(1/3)
+                      +o(T^(1/3)).                 (1.9)
+
+The actual R_rad=K_b-V_2 K_a satisfies (1.7), with gamma=a C and
+C=xi/[2b^2(1-xi^2)], by the complete exact first-order/M35 derivation
+recorded in Section 8. Statement C is a test on this specified function,
+not an assertion that it is an uncanceled summand of actual N.
+
+**D. Reflected-ray countertest.** Even within the allowed finite
+conventions of M35, the high-degree real Neumann tail does not determine
+a universal relative decaying-ray law
+
+    (V exp(+izt))(iT) ~ xi^2 exp(-z xi T).           (1.10)
+
+Two permissible choices can differ by a nonzero polynomial on this ray.
+This exact test identifies why (1.4) must not be reflected to a decaying
+ray without retaining the finite modes and the complete kernel.
+
+## 2. Projection onto the derivative-Legendre output basis
+
+The leading coefficient of C_n is
+
+    L_n=2^n(3/2)_n/n!,
+
+and its squared norm with weight 1-t^2 on [-1,1] is
+2(n+1)(n+2)/(2n+3). Rodrigues' formula, followed by n integrations
+by parts, shows that the coefficient of C_n in t^(n+2r) is
+
+    beta_(n,r)=L_n^-1 (n+2r)!/
+                    [n! 4^r r! (n+5/2)_r], r>=0.  (2.1)
+
+The endpoint terms in those integrations vanish because the
+Rodrigues factor is (1-t^2)^(n+1). To check the ratio without relying
+on normalization conventions, divide the r-th integral by the r=0
+integral. The derivative contributes (n+2r)!/[n!(2r)!], and the
+beta integral contributes
+
+    integral t^(2r)(1-t^2)^(n+1) dt /
+    integral (1-t^2)^(n+1) dt
+                =(2r)!/[4^r r! (n+5/2)_r].
+
+For r=0 the coefficient is L_n^-1 by degree and leading coefficient.
+This proves (2.1). Opposite parity gives zero, and degrees below n
+give zero by orthogonality.
+
+If f(t)=sum a_m t^m has exponential type, its output coefficient is
+therefore exactly
+
+    f_n^G=L_n^-1 sum_(r>=0) a_(n+2r)(n+2r)!/
+                   [n!4^r r!(n+5/2)_r].            (2.2)
+
+Taylor convergence on [-1,1] justifies integration term by term.
+Substitution of a_m=w^m/m! proves (1.2). In particular the full
+alternating sum for exp(-izt) is retained in 0F1, rather than
+replaced with its leading term before its tail is bounded.
+
+For fixed compact sets of w and t, the 0F1 term in (1.2) is bounded
+by exp(|w|^2/[4(n+5/2)]). The absolute polynomial coefficient sum
+of C_n is bounded by a fixed geometric factor times a polynomial
+in n; this follows either from the Legendre recurrence and one
+derivative, or directly from its finite formula. The denominator
+(3/2)_n grows at least as n!, while |nu_(n+1)|<=C xi^(n+2) by
+Section 3. Thus (1.2) converges locally uniformly on C^2.
+
+The Laurent series B_f converges uniformly on any larger circle.
+The standard coefficient-extraction integral
+f(t)=(2 pi i)^-1 integral exp(wt)B_f(w)dw follows from uniform
+convergence there. Formula (2.2), or uniform integration on [-1,1],
+then permits projection under the contour integral. The joint local
+uniform convergence of (1.2) permits summing those projected terms.
+This proves (1.3) for every complex t. In particular one must first
+form f=fg when applying this representation to a product; (1.3)
+does not factor into two such integrals with separate multipliers.
+
+## 3. Radial coefficient expansion with a controlled whole tail
+
+For large l the exact power series is
+
+    -R^(l+1)y_l(R)/(2l-1)!!
+             =0F1(1/2-l;-R^2/4).                    (3.1)
+
+One elementary derivation uses j_l(R)=sqrt(pi/(2R))J_(l+1/2)(R),
+the power series for J, and y_l=(-1)^(l+1)j_(-l-1), verified by
+the spherical recurrence and its l=0 values. The initial series
+coefficient and the gamma half-integer recurrence give exactly
+(3.1). Its parameter is a noninteger half-integer, so no denominator
+vanishes.
+
+Set l=n+1. For m<=floor(n/2), each factor in
+(-n-1/2)_m has modulus at least n/2. Thus the terms with 3<=m
+in this range are bounded by the tail of exp(R^2/(2n)), of order
+O(n^-3). For m>floor(n/2), retain the first floor(n/2) factors
+of size at least n/2 and bound every remaining factor below by 1/2.
+The entire absolute tail is then at most
+
+    n^(-floor(n/2)) exp(R^2/2),
+
+up to an inessential fixed factor. This is smaller than every
+fixed power of n^-1. Consequently (3.1), including its full
+infinite tail, gives
+
+    -R^(n+2)y_(n+1)(R)/(2n+1)!!
+      =1+R^2/(4n)+(R^4/32-R^2/8)/n^2+O(n^-3).       (3.2)
+
+This also proves negativity and nonvanishing for large n. Division
+of the two expansions gives
+
+    nu_(n+1)=xi^(n+2)
+      [1+D/(4n)+(D^2/32-D/8)/n^2+O(n^-3)].           (3.3)
+
+The remainder constants depend only on the fixed radii. Finitely
+many prescribed values preserve the global geometric upper bound.
+There is no assertion that all low y_l(a) are nonzero.
+
+The positive-parameter 0F1 series has the simpler uniform tail bound
+obtained from (n+5/2)_m>=n^m. Hence, for fixed z,
+
+    0F1(n+5/2;-z^2/4)
+      =1-z^2/(4n)+(5z^2/8+z^4/32)/n^2+O(n^-3).      (3.4)
+
+Multiplication of (3.3) and (3.4) gives
+
+    xi^(-n-2)nu_(n+1) 0F1(n+5/2;-z^2/4)
+          =1+A/n+B/n^2+O(n^-3),                    (3.5)
+
+where
+
+    A=(D-z^2)/4,
+    B=(D-z^2)^2/32+(5z^2-D)/8.                     (3.6)
+
+This coefficient asymptotic will be used only within the full-tail
+argument below, not on a possibly alternating reflected sum.
+
+## 4. All-index angular bounds and Poisson summation
+
+At iT, T>0, every term in the finite formula for C_n has phase i^n.
+Writing
+
+    C_n(iT)=i^n L_n T^n E_n(T),
+
+one has E_n(T)>=1. Its r-th lower-power term divided by the preceding
+term is
+
+    (n-2r+2)(n-2r+1)/[4r(n-r+3/2)T^2]
+                                             <=n/(4rT^2). (4.1)
+
+The inequality follows by expansion, or from
+(n-2r+2)(n-2r+1)<=n(n-r+3/2) for 1<=r<=floor(n/2).
+Therefore
+
+    1<=E_n(T)<=exp(n/(4T^2))                         (4.2)
+
+for all n, not merely in a bounded saddle window. Its first two
+lower-power terms are
+
+    n(n-1)/[4(n+1/2)T^2],
+    n(n-1)(n-2)(n-3)/[32(n+1/2)(n-1/2)T^4].         (4.3)
+
+The terms after these are bounded by
+exp(n/(4T^2))(n/(4T^2))^3/6.
+
+Let mu=z xi T and let X have Poisson distribution of mean mu.
+Apart from finitely many initial polynomial terms, formulas (1.2)
+and (3.5) give the normalized expression in (1.4) as
+
+    E[(1+A/X+B/X^2+O(X^-3)) E_X(T)].                 (4.4)
+
+The expression with inverse powers is used only for sufficiently
+large X. For all other indices the original exact coefficient is
+used. They have exponentially small normalized contribution.
+
+Here is the full-tail justification of (4.4). The normalized exact
+radial coefficient in (3.5) is uniformly bounded at all indices;
+(4.2) supplies exp(X/(4T^2)) as an all-index angular bound. The
+Poisson generating identity E exp(sX)=exp(mu(exp(s)-1)) and fixed
+positive/negative choices of s show that X outside [mu/2,2mu]
+has exponentially small contribution, also with this angular weight.
+This follows directly from exponential Markov bounds, adjusting s
+by 1/(4T^2). The same holds for fixed initial modes. Thus a uniform
+asymptotic estimate in the central interval can be summed with a
+rigorously negligible entire complement.
+
+On that interval, (4.3) and its remainder give
+
+    E_X(T)=1+X/(4T^2)-3/(8T^2)
+                           +X^2/(32T^4)+O(T^-3).   (4.5)
+
+For example, the error in the first rational coefficient is
+O(1/(XT^2)), that in the second is O(X/T^4), and all higher
+terms are O(X^3/T^6); these are O(T^-3) there.
+
+The needed Poisson identities, with any fixed low indices omitted,
+are
+
+    E X=mu, E X^2=mu^2+mu,
+    E(1/X)=1/mu+1/mu^2+O(mu^-3),
+    E(1/X^2)=1/mu^2+O(mu^-3).                       (4.6)
+
+For completeness, expand 1/X about mu to the cubic term on the
+central interval. Its remaining exact term is
+(X-mu)^4/(mu^4 X). The identities
+E(X-mu)=0, E(X-mu)^2=mu, E(X-mu)^3=mu,
+E(X-mu)^4=3mu^2+mu, obtained by differentiating the generating
+function, bound the remainder by O(mu^-3). The exponentially
+small tails justify using full centered moments. A quadratic
+expansion proves the second inverse-moment identity in the same
+way. This proves (4.6) without a formal saddle approximation.
+
+Multiplying (3.5) and (4.5), then using (4.6), yields
+
+    c_1=A/(z xi)+z xi/4,
+    c_2=(A+B)/(z^2 xi^2)-3/8+z^2 xi^2/32+A/4.        (4.7)
+
+Substitution of (3.6) gives (1.5), and z=b gives (1.6).
+All omitted terms have expectation O(T^-3) by the central bounds
+and the controlled complement. This completes the proof of B.
+
+## 5. A phase-controlled transfer lemma for completed functions
+
+We first prove a reusable lemma. Suppose c_n>0 satisfy
+
+    (n+1)c_(n+1)<=K c_n,                            (5.1)
+
+and let d_n/c_n ->1, possibly with complex d_n. Put
+
+    F(t)=-i sum_(n>=0)(-i)^n d_n t^n,
+    C(s)=sum_(n>=0)c_n s^n.
+
+Assume C(s) dominates every fixed polynomial as s tends to positive
+infinity. Then
+
+    (V F)(iT)/[-i xi^2 C(xi T)] ->1.                (5.2)
+
+In particular F(i xi T)/[-i C(xi T)] ->1, so one can replace the
+denominator in (5.2) by xi^2 F(i xi T).
+
+**Proof.** Formula (2.2) gives the exact coefficient
+
+    F_n^G=-i(-i)^n L_n^-1
+       sum_(r>=0)(-1)^r d_(n+2r)(n+2r)!/
+                      [n!4^r r!(n+5/2)_r].         (5.3)
+
+By (5.1), c_(n+2r)/c_n<=K^(2r)n!/(n+2r)!.
+Since |d_m|<=C_0 c_m at all m, the absolute contribution of every
+r>=1 in (5.3), divided by c_n, is at most
+
+    C_0[exp(K^2/[4(n+5/2)])-1]=O(1/n).             (5.4)
+
+Thus, after controlling the full alternating tail,
+
+    F_n^G=-i(-i)^n L_n^-1 c_n(1+o(1)).              (5.5)
+
+Multiply by nu_(n+1)=xi^(n+2)(1+O(1/n)) and evaluate with (4.2).
+The unperturbed positive sum is between C(xi T) and
+C(xi T exp(1/(4T^2))). Differentiating its positive series and
+using (5.1) gives C'(s)<=K C(s) for s>=0. The ratio of these
+two bounds is therefore at most
+
+    exp(K xi T[exp(1/(4T^2))-1])=1+O(1/T).          (5.6)
+
+For the o(1) coefficient errors, discard a fixed finite set and
+make the remaining relative errors arbitrarily small. The finite
+part is polynomial and is negligible by the assumed growth of C;
+the remaining absolute error is bounded by the same positive sum.
+This proves (5.2). The assertion for F follows by the identical
+positive-series argument without E_n. QED.
+
+This lemma explicitly controls the alternating projection in (5.3).
+It is not valid just because a spectral sequence has a pointwise
+O(1/n) asymptotic: its positive Taylor comparison and factorial
+ratio (5.1) are load-bearing assumptions.
+
+## 6. Application to the exact radiation model
+
+Let R be (1.7), first set all epsilon_l=0, and write
+
+    R_0(t)=-i sum_(n>=0)(-i)^n a_n t^n, a_n>0.
+
+The finite Legendre formula shows explicitly that
+
+    a_n=gamma sum_(r>=0) b^(3l)/
+           [(2l-3)!!(2l-1)!!(2l+1)!!]
+           (2n+4+2r)!/[2^(n+2+2r)r!(n+2+r)!n!],
+    l=n+2+2r.                                      (6.1)
+
+There are no alternating summands in (6.1): the Legendre sign
+(-1)^r cancels the phase gained by shifting l by 2r. The actual
+Taylor coefficient is a_n(1+eta_n), where eta_n is a positive
+weighted average of epsilon_(n+2+2r). Consequently eta_n=O(1/n).
+
+Compare each r-th summand at n+1 with the same summand at n.
+Its exact ratio is
+
+    b^3(2n+5+2r)/
+       [(n+1)(2l-1)(2l+1)(2l+3)]
+                   <=b^3/[4(n+1)^3].               (6.2)
+
+Indeed 2n+5+2r<=2l+1 and
+(2l-1)(2l+3)>=(2n+3)(2n+7)>=4(n+1)^2.
+Summing the positive terms proves
+
+    a_(n+1)<=A a_n/(n+1)^3, A=b^3/4.               (6.3)
+
+For z>0 define
+
+    c_n=sum_(m=0)^n z^(n-m)a_m/(n-m)!,
+    d_n=sum_(m=0)^n z^(n-m)a_m(1+eta_m)/(n-m)!.
+
+These are exactly the Taylor comparisons for exp(-izt)R(t).
+From (6.3), differentiation of exp(zs)sum a_m s^m gives
+(n+1)c_(n+1)<=(z+A)c_n. Also d_n/c_n ->1. To see the latter
+without assuming a saddle formula, fix M. After factoring z^n/n!,
+the numerator weight from m<=M is O(n^M), whereas the single
+positive term m=M+1 in c_n is bounded below by a positive
+constant times n^(M+1). Thus the proportion at every fixed
+finite set of m tends to zero. The remaining eta_m are uniformly
+small when M is large. This proves the claimed ratio.
+
+Finally C(s)=exp(zs)sum a_n s^n>=a_0 exp(zs), so it dominates
+every polynomial. The lemma of Section 5 now proves (1.8), acting
+on the full product exp(-izt)R rather than on its separate factors.
+
+For completeness the exact growth of R used in (1.9) can be checked
+directly. In the imaginary-ray sum, let c_l=(2l)!/[2^l(l!)^2] be
+the leading coefficient of P_l. Apart from gamma and T^-2, the
+positive ideal coefficient is
+
+    l(l-1)c_l/[(2l-3)!!(2l-1)!!(2l+1)!!]
+       =4^-l r_l/(l!)^3,
+    r_l=l(l-1)(2l-1)/(2l+1) *16^l/binom(2l,l)^2.
+
+For l>=2 the elementary central-binomial bounds give
+(3/10)l^2<=r_l<=9l^4. The exact differentiated-Legendre lower
+terms at iT have the same phase and a multiplier between 1 and
+exp(l/(2T^2)). Thus, with x=b^3T/4, the ideal positive sum has
+logarithm 3x^(1/3)+o(T^(1/3)): the term l=floor(x^(1/3)) gives
+the lower bound by log(l!)=l log l-l+O(log(l+1)); for the upper
+bound absorb a polynomial in l into exp(epsilon l) and use
+sum x^l/(l!)^3<=exp(3x^(1/3)), then let epsilon decrease to zero.
+The all-index extra factor exp(l/(2T^2)) replaces x by
+x exp(1/(2T^2)) and has no effect on the limit. The complex
+epsilon_l errors tend uniformly to zero in the tail, so rotating
+by i leaves an eventually positive real part bounded below by
+half of that tail. The finitely many discarded terms are polynomial.
+Hence R(iT) is eventually nonzero and
+
+    log|R(iT)|=(3b/4^(1/3))T^(1/3)+o(T^(1/3)).       (6.4)
+
+Combining (6.4) with (1.8) proves (1.9).
+
+## 7. Exact reflected-ray obstruction from permissible finite modes
+
+The growing-ray theorem cannot be converted into a relative statement
+on the opposite ray by discarding low modes. Here is a test using
+precisely the conventions allowed by the frozen comparison.
+
+For every sufficiently large l, the regular Bessel power series gives
+j_l(a)>0,j_l(b)>0, and
+
+    nu_l j_l(a)/j_l(b)=xi^(2l+1)(1+O(1/l))<1.
+
+The Wronskian-free algebraic identity
+
+    Re[h_l(b)/h_l(a)]-nu_l
+       =[j_l(b)-nu_l j_l(a)]j_l(a)/|h_l(a)|^2        (7.1)
+
+is therefore strictly positive at every sufficiently large l.
+Choose two valid cutoff conventions whose l_0 values differ by one
+at such an index l_*. Their V operators differ only by the nonzero
+scalar (7.1) at that degree.
+
+Choose z=a. By (2.2), the coefficient of P_(l_*)' in exp(+iat) is
+nonzero for large l_*: the 0F1 factor is 1+O(1/l_*) and its
+prefactor is nonzero. The difference of the two transferred fields
+is thus exactly a nonzero constant times P_(l_*)'(t). At iT this
+is a nonzero polynomial, whose magnitude has polynomial growth.
+If both cutoffs obeyed (1.10), their difference would be
+o(exp(-a xi T)), a contradiction. This proves statement D.
+
+This is not an assertion about which of the two complete transforms
+has which additional asymptotic component. It is an exact obstruction
+to inferring a universal relative reflected-decay law from the common
+infinite tail. Finite polynomials themselves satisfy the order-1/2
+necessary bound, but multiplying them by standing carriers can matter
+in the actual quadratic defect. The finite conventions cancel between
+the full standing and radiation decomposition only when every term
+is retained; the countertest does not change actual N.
+
+## 8. Actual dependencies, use, and unresolved point
+
+The kernel and pure-carrier statements A, B, D above depend only on
+the fixed radial functions and have been proved here without M33 or
+M34 verdicts. The radiation statement C is proved for the explicit
+class (1.7). Its actual application uses the following mathematical
+identities from the complete frozen first-order proof and M35:
+
+    Y_l=C(-i)^l (b^2/a)^l/(2l-3)!! [1+O(1/l)],
+    rho_l=h_l(b)/h_l(a)-y_l(b)/y_l(a)
+       =i a(ab)^l/[(2l-1)!!(2l+1)!!] [1+O(1/l)],
+    R_rad=sum_(l>=2)rho_lY_l P_l''.
+
+Their product is (1.7) with gamma=aC. The first identity is a
+consequence of the actual bounded solution HS=q and its entire
+analytic tail estimate, not a fit to computed coefficients. The
+second follows by the exact expression
+rho_l=[j_l(b)-nu_l j_l(a)]/h_l(a), the regular Bessel series and
+(3.2). The complete carrying source texts are:
+
+- continuation_006/shape_incidence_continuation/
+  COMPLEX_L1_FIRST_ORDER_CONSTRUCTION.md, SHA-256
+  7981c6d507e0aaf211ca8a2c865c645b4a330a121b1cffbcf8759c93f9504b11.
+- The same directory/HIGHER_ORDER_ASYMPTOTIC_NOTE.md, SHA-256
+  ed4ba69fbf8310c9e72f148ab9d30196550d3129d6bf2283bbc4a6b2a863a2b3.
+- continuation_006/actual_noncancellation_followup/
+  TRIPLE_FACTORIAL_DECOMPOSITION.md, SHA-256
+  c31e8ec896c57355bd94135cb20a3cc98fff9a04a1123ab69ec6e7b1fb48a03f.
+- The same directory/ENDPOINT_RESEARCH_BOUNDARY.md, read in full.
+- continuation_006/second_order_independent_attack/
+  SECOND_ORDER_RANGE_AUDIT.md, SHA-256
+  a91253e626e5fb8b5ba34dfc1d0ab2ccd9bf376bbb3e4fa9349f8c8c6053fd65.
+
+In that exact application the completed load is
+
+    q_R=-[K_R P_R+(1-t^2)K_R# L_R
+               -K_R# P_R#-(1-t^2)K_R L_R#]/(2i kappa_R),
+    N_nu=sum_(l>=2)[nu_l q_(a,l)-q_(b,l)]P_l'.
+
+Formula (1.3) applies to q_a as written. Statement C supplies one
+rigorously transported mixed radiation carrier, but q_a has not
+been decomposed into a sum for which that carrier has a uniquely
+nonzero coefficient at an isolated endpoint. In particular its
+counterpropagating factors, finite polynomial cross terms, and
+possible equal-endpoint cancellation with q_b remain present.
+The matching-phase hypotheses of Section 5 have not been proved
+for the actual completed q_a or N_nu. No assertion of actual N
+growth follows from the present results.
+
+No complex angular-order interpolation or unproved Mellin inversion
+was used. A separately communicated identity for integer-order radial
+coefficients has a positive integral part and a finite-segment correction;
+it is not a proved finite-measure Mellin representation of the ratio
+nu_l. The other investigation reports exponential growth at the zero
+endpoint of a proposed normalized-y generating-function cut, so a
+finite-measure or quotient-Mellin bridge has not been established.
+Neither that report nor a contour displacement, quotient-zero estimate,
+or vertical-growth estimate is a premise here. The explicit carrier
+kernel (1.2) avoids those assumptions, at the cost of retaining a
+complete spectral sum in its endpoint analysis.
+
+No original same-data pair, nonlinear plane endpoint, all-orders
+continuation, or unrestricted physical uniqueness theorem is claimed.
+No frozen source, repository control file, Goal, B, native process,
+or publication was changed or started by this bounded task.
+
+
+# Complete accompanying file: SPECIAL_CARRIER_PRODUCT_IDENTITY.md
+
+```text
+# Exact explanation of the z=b cancellation
+
+This supporting identity was suggested by azimuthal_audit during direct
+coordination and independently checked here. It is not a cancellation
+claim about N. It explains the vanishing c_1 and positive c_2 of the
+complete output-transfer theorem by a separate exact coefficient identity.
+
+The convergent plane Legendre series and its termwise derivative give
+
+    exp(-izt)=sum_(l>=1) (2l+1)(-i)^(l-1) j_l(z)/z *P_l'(t).
+
+This also follows directly from the exact 0F1 projection in the main
+proof, so no additional expansion premise is needed. At every
+sufficiently large index define
+
+    M_l=[b j_l(b)y_l(b)]/[a j_l(a)y_l(a)].
+
+Its denominators are nonzero there. At these indices one has exactly
+
+    nu_l [(2l+1)(-i)^(l-1)j_l(b)/b]
+       =xi^2 M_l [(2l+1)(-i)^(l-1)j_l(a)/a].
+
+Thus V exp(-ibt)=xi^2 M exp(-iat) modulo finitely many modes, where
+M acts on the complete output expansion. If some low j_l(a) is zero,
+the undivided left-hand side is kept and placed into that finite
+polynomial. In particular no division by the resonant j_1(a)=0 is
+made in the actual two-sphere setting.
+
+The convergent regular and irregular Bessel series, with the whole-tail
+bounds of the main proof, yield
+
+    R j_l(R)y_l(R)
+       =-1/(2l+1) [1+R^2/(2l^2)+O(l^-3)].
+
+To see the cancellation explicitly, the first regular correction is
+-R^2/[2(2l+3)] and the first irregular correction is
++R^2/[2(2l-1)]. Their sum is
+2R^2/[(2l-1)(2l+3)]=R^2/(2l^2)+O(l^-3).
+The R^4 coefficients at order l^-2 are 1/32+1/32-1/16=0;
+terms of degree at least R^6 have magnitude O(l^-3) for fixed R
+by the proved full series estimates. Therefore
+
+    M_l=1+(b^2-a^2)/(2l^2)+O(l^-3).
+
+There is no 1/l term. On the forward ray for exp(-iat), the same
+whole Poisson-summation estimates used in the main proof show that
+the l^-2 multiplier contributes 1/(a^2T^2)+O(T^-3), relative to
+exp(aT). Finite polynomials are exponentially negligible there.
+Consequently
+
+    V exp(-ibt)(iT)
+      =xi^2 exp(aT)[1+(b^2-a^2)/(2a^2T^2)+O(T^-3)],
+
+in agreement with c_1=0 and c_2=(1-xi^2)/(2xi^2)>0.
+This exact regular-irregular product identity shows why a leading
+coefficient transport alone would miss the first surviving correction.
+
+```
+
+
+# Complete accompanying file: exact_coefficient_checks_stdlib.py
+
+```python
+"""Exact coefficient checks with Python's standard library only.
+
+Finite exact checks, not a substitute for the all-index written proof.
+The original SymPy attempt and its import failure are preserved separately.
+"""
+from fractions import Fraction as F
+from math import factorial
+from pathlib import Path
+import json
+import sys
+
+def add(a,b):
+    out=[F(0)]*max(len(a),len(b))
+    for j,v in enumerate(a):out[j]+=v
+    for j,v in enumerate(b):out[j]+=v
+    return out
+def scale(a,c):return [v*c for v in a]
+def legendre(n):
+    if n==0:return [F(1)]
+    a,b=[F(1)],[F(0),F(1)]
+    for j in range(1,n):
+        a,b=b,scale(add(scale([F(0)]+b,2*j+1),scale(a,-j)),F(1,j+1))
+    return b
+def derivative(a):return [j*a[j] for j in range(1,len(a))]
+def rf(x,n):
+    ans=F(1)
+    for j in range(n):ans*=x+j
+    return ans
+def integral_weighted_monomial_times(a,p):
+    out=F(0)
+    for j,v in enumerate(a):
+        m=j+p
+        if m%2==0:out+=v*(F(2,m+1)-F(2,m+3))
+    return out
+
+projection=[]
+for n in range(9):
+    cn=derivative(legendre(n+1))
+    leading=cn[-1]
+    norm=F(2*(n+1)*(n+2),2*n+3)
+    assert leading==2**n*rf(F(3,2),n)/factorial(n)
+    for r in range(6):
+        observed=integral_weighted_monomial_times(cn,n+2*r)/norm
+        claimed=F(factorial(n+2*r),factorial(n)*4**r*factorial(r))/(
+            leading*rf(n+F(5,2),r))
+        assert observed==claimed,(n,r,observed,claimed)
+        projection.append({'n':n,'r':r,'coefficient':str(observed)})
+
+angular=[]
+for n in range(2,13):
+    cn=derivative(legendre(n+1))
+    observed=-cn[n-2]/cn[n]
+    claimed=F(n*(n-1),1)/(4*(n+F(1,2)))
+    assert observed==claimed
+    if n>=4:
+        observed2=cn[n-4]/cn[n]
+        claimed2=F(n*(n-1)*(n-2)*(n-3),1)/(32*(n+F(1,2))*(n-F(1,2)))
+        assert observed2==claimed2
+    angular.append({'n':n,'first_lower_positive_ratio':str(observed)})
+
+class Poly:
+    """Rational polynomials in three variables D,z,xi."""
+    def __init__(self,value=0):
+        self.p={k:F(v) for k,v in value.items() if v} if isinstance(value,dict) else ({(0,0,0):F(value)} if value else {})
+    def __add__(self,other):
+        other=other if isinstance(other,Poly) else Poly(other)
+        out=self.p.copy()
+        for k,v in other.p.items():out[k]=out.get(k,F(0))+v
+        return Poly(out)
+    __radd__=__add__
+    def __neg__(self):return Poly({k:-v for k,v in self.p.items()})
+    def __sub__(self,other):return self+-1*other
+    def __rsub__(self,other):return other+-self
+    def __mul__(self,other):
+        other=other if isinstance(other,Poly) else Poly(other)
+        out={}
+        for k,v in self.p.items():
+            for h,w in other.p.items():
+                q=tuple(a+b for a,b in zip(k,h))
+                out[q]=out.get(q,F(0))+v*w
+        return Poly(out)
+    __rmul__=__mul__
+    def __pow__(self,n):
+        out=Poly(1)
+        for _ in range(n):out=out*self
+        return out
+    def substitute(self,values):
+        out=Poly()
+        for k,v in self.p.items():
+            term=Poly(v)
+            for e,val in zip(k,values):term=term*val**e
+            out=out+term
+        return out
+    def record(self):return [{'powers_D_z_xi':list(k),'coefficient':str(v)} for k,v in sorted(self.p.items())]
+
+D,z,x=Poly({(1,0,0):1}),Poly({(0,1,0):1}),Poly({(0,0,1):1})
+A=(D-z*z)*F(1,4)
+B=(D-z*z)**2*F(1,32)+(5*z*z-D)*F(1,8)
+delta=D-z*z+z*z*x*x
+assert not (4*A+z*z*x*x-delta).p
+c2_scaled_raw=32*(A+B)-12*z*z*x*x+z**4*x**4+8*A*z*z*x*x
+c2_scaled_compact=delta**2+4*(D+3*z*z*(1-x*x))
+assert not (c2_scaled_raw-c2_scaled_compact).p
+special_delta=delta.substitute([z*z*(1-x*x),z,x])
+assert not special_delta.p
+special_c2_scaled=c2_scaled_compact.substitute([z*z*(1-x*x),z,x])
+assert not (special_c2_scaled-16*z*z*(1-x*x)).p
+
+# The radial second coefficient of y_b/y_a: use aa=D, bb=z as
+# independent dummy indeterminates in this purely polynomial identity.
+aa,bb=D,z
+ya1,yb1=aa*F(1,4),bb*F(1,4)
+ya2,yb2=aa*aa*F(1,32)-aa*F(1,8),bb*bb*F(1,32)-bb*F(1,8)
+ratio2=yb2+ya1*ya1-ya2-yb1*ya1
+ratio2_claim=(bb-aa)**2*F(1,32)-(bb-aa)*F(1,8)
+assert not (ratio2-ratio2_claim).p
+
+result={
+    'arithmetic':'Python standard-library arbitrary integers and Fraction; no floating-point arithmetic',
+    'python_version':sys.version,
+    'projection_checks':projection,
+    'angular_checks':angular,
+    'c2_times_32_z_squared_xi_squared':c2_scaled_compact.record(),
+    'z_equals_b_c1':'0',
+    'z_equals_b_c2':'(1-xi^2)/(2xi^2)',
+    'all_assertions_satisfied':True,
+    'scope':'Exact finite algebra checks only. Whole-tail and limiting claims are proved in EXACT_OUTPUT_TRANSFER.md. No actual-N noncancellation test.'}
+out=Path(__file__).with_name('exact_coefficient_checks_stdlib.json')
+out.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({'all_assertions_satisfied':True,'projection_count':len(projection),
+    'angular_count':len(angular),'z_equals_b_c2':result['z_equals_b_c2'],'output':str(out)},indent=2))
+
+```
+
+
+# Complete accompanying file: exact_coefficient_checks_stdlib.json
+
+```text
+{
+  "arithmetic": "Python standard-library arbitrary integers and Fraction; no floating-point arithmetic",
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "projection_checks": [
+    {
+      "n": 0,
+      "r": 0,
+      "coefficient": "1"
+    },
+    {
+      "n": 0,
+      "r": 1,
+      "coefficient": "1/5"
+    },
+    {
+      "n": 0,
+      "r": 2,
+      "coefficient": "3/35"
+    },
+    {
+      "n": 0,
+      "r": 3,
+      "coefficient": "1/21"
+    },
+    {
+      "n": 0,
+      "r": 4,
+      "coefficient": "1/33"
+    },
+    {
+      "n": 0,
+      "r": 5,
+      "coefficient": "3/143"
+    },
+    {
+      "n": 1,
+      "r": 0,
+      "coefficient": "1/3"
+    },
+    {
+      "n": 1,
+      "r": 1,
+      "coefficient": "1/7"
+    },
+    {
+      "n": 1,
+      "r": 2,
+      "coefficient": "5/63"
+    },
+    {
+      "n": 1,
+      "r": 3,
+      "coefficient": "5/99"
+    },
+    {
+      "n": 1,
+      "r": 4,
+      "coefficient": "5/143"
+    },
+    {
+      "n": 1,
+      "r": 5,
+      "coefficient": "1/39"
+    },
+    {
+      "n": 2,
+      "r": 0,
+      "coefficient": "2/15"
+    },
+    {
+      "n": 2,
+      "r": 1,
+      "coefficient": "4/45"
+    },
+    {
+      "n": 2,
+      "r": 2,
+      "coefficient": "2/33"
+    },
+    {
+      "n": 2,
+      "r": 3,
+      "coefficient": "56/1287"
+    },
+    {
+      "n": 2,
+      "r": 4,
+      "coefficient": "14/429"
+    },
+    {
+      "n": 2,
+      "r": 5,
+      "coefficient": "28/1105"
+    },
+    {
+      "n": 3,
+      "r": 0,
+      "coefficient": "2/35"
+    },
+    {
+      "n": 3,
+      "r": 1,
+      "coefficient": "4/77"
+    },
+    {
+      "n": 3,
+      "r": 2,
+      "coefficient": "6/143"
+    },
+    {
+      "n": 3,
+      "r": 3,
+      "coefficient": "24/715"
+    },
+    {
+      "n": 3,
+      "r": 4,
+      "coefficient": "6/221"
+    },
+    {
+      "n": 3,
+      "r": 5,
+      "coefficient": "36/1615"
+    },
+    {
+      "n": 4,
+      "r": 0,
+      "coefficient": "8/315"
+    },
+    {
+      "n": 4,
+      "r": 1,
+      "coefficient": "8/273"
+    },
+    {
+      "n": 4,
+      "r": 2,
+      "coefficient": "16/585"
+    },
+    {
+      "n": 4,
+      "r": 3,
+      "coefficient": "16/663"
+    },
+    {
+      "n": 4,
+      "r": 4,
+      "coefficient": "88/4199"
+    },
+    {
+      "n": 4,
+      "r": 5,
+      "coefficient": "88/4845"
+    },
+    {
+      "n": 5,
+      "r": 0,
+      "coefficient": "8/693"
+    },
+    {
+      "n": 5,
+      "r": 1,
+      "coefficient": "8/495"
+    },
+    {
+      "n": 5,
+      "r": 2,
+      "coefficient": "16/935"
+    },
+    {
+      "n": 5,
+      "r": 3,
+      "coefficient": "16/969"
+    },
+    {
+      "n": 5,
+      "r": 4,
+      "coefficient": "104/6783"
+    },
+    {
+      "n": 5,
+      "r": 5,
+      "coefficient": "104/7429"
+    },
+    {
+      "n": 6,
+      "r": 0,
+      "coefficient": "16/3003"
+    },
+    {
+      "n": 6,
+      "r": 1,
+      "coefficient": "64/7293"
+    },
+    {
+      "n": 6,
+      "r": 2,
+      "coefficient": "480/46189"
+    },
+    {
+      "n": 6,
+      "r": 3,
+      "coefficient": "320/29393"
+    },
+    {
+      "n": 6,
+      "r": 4,
+      "coefficient": "80/7429"
+    },
+    {
+      "n": 6,
+      "r": 5,
+      "coefficient": "384/37145"
+    },
+    {
+      "n": 7,
+      "r": 0,
+      "coefficient": "16/6435"
+    },
+    {
+      "n": 7,
+      "r": 1,
+      "coefficient": "64/13585"
+    },
+    {
+      "n": 7,
+      "r": 2,
+      "coefficient": "32/5187"
+    },
+    {
+      "n": 7,
+      "r": 3,
+      "coefficient": "64/9177"
+    },
+    {
+      "n": 7,
+      "r": 4,
+      "coefficient": "16/2185"
+    },
+    {
+      "n": 7,
+      "r": 5,
+      "coefficient": "2176/294975"
+    },
+    {
+      "n": 8,
+      "r": 0,
+      "coefficient": "128/109395"
+    },
+    {
+      "n": 8,
+      "r": 1,
+      "coefficient": "128/51051"
+    },
+    {
+      "n": 8,
+      "r": 2,
+      "coefficient": "128/35581"
+    },
+    {
+      "n": 8,
+      "r": 3,
+      "coefficient": "128/29325"
+    },
+    {
+      "n": 8,
+      "r": 4,
+      "coefficient": "256/52785"
+    },
+    {
+      "n": 8,
+      "r": 5,
+      "coefficient": "256/50025"
+    }
+  ],
+  "angular_checks": [
+    {
+      "n": 2,
+      "first_lower_positive_ratio": "1/5"
+    },
+    {
+      "n": 3,
+      "first_lower_positive_ratio": "3/7"
+    },
+    {
+      "n": 4,
+      "first_lower_positive_ratio": "2/3"
+    },
+    {
+      "n": 5,
+      "first_lower_positive_ratio": "10/11"
+    },
+    {
+      "n": 6,
+      "first_lower_positive_ratio": "15/13"
+    },
+    {
+      "n": 7,
+      "first_lower_positive_ratio": "7/5"
+    },
+    {
+      "n": 8,
+      "first_lower_positive_ratio": "28/17"
+    },
+    {
+      "n": 9,
+      "first_lower_positive_ratio": "36/19"
+    },
+    {
+      "n": 10,
+      "first_lower_positive_ratio": "15/7"
+    },
+    {
+      "n": 11,
+      "first_lower_positive_ratio": "55/23"
+    },
+    {
+      "n": 12,
+      "first_lower_positive_ratio": "66/25"
+    }
+  ],
+  "c2_times_32_z_squared_xi_squared": [
+    {
+      "powers_D_z_xi": [
+        0,
+        2,
+        0
+      ],
+      "coefficient": "12"
+    },
+    {
+      "powers_D_z_xi": [
+        0,
+        2,
+        2
+      ],
+      "coefficient": "-12"
+    },
+    {
+      "powers_D_z_xi": [
+        0,
+        4,
+        0
+      ],
+      "coefficient": "1"
+    },
+    {
+      "powers_D_z_xi": [
+        0,
+        4,
+        2
+      ],
+      "coefficient": "-2"
+    },
+    {
+      "powers_D_z_xi": [
+        0,
+        4,
+        4
+      ],
+      "coefficient": "1"
+    },
+    {
+      "powers_D_z_xi": [
+        1,
+        0,
+        0
+      ],
+      "coefficient": "4"
+    },
+    {
+      "powers_D_z_xi": [
+        1,
+        2,
+        0
+      ],
+      "coefficient": "-2"
+    },
+    {
+      "powers_D_z_xi": [
+        1,
+        2,
+        2
+      ],
+      "coefficient": "2"
+    },
+    {
+      "powers_D_z_xi": [
+        2,
+        0,
+        0
+      ],
+      "coefficient": "1"
+    }
+  ],
+  "z_equals_b_c1": "0",
+  "z_equals_b_c2": "(1-xi^2)/(2xi^2)",
+  "all_assertions_satisfied": true,
+  "scope": "Exact finite algebra checks only. Whole-tail and limiting claims are proved in EXACT_OUTPUT_TRANSFER.md. No actual-N noncancellation test."
+}
+
+```
+
+
+# Complete accompanying file: proof.md
+
+```text
+# An exact standing/actual decomposition with a nonzero radiation remainder
+
+Complete author candidate, 2026-09-08 UTC. This is a new linear spectral
+decomposition of the specified first-order field, together with exact
+identities for its quadratic load. It does not assert noncancellation
+of the full second-order defect N, a second-order obstruction, or a
+solution of the original fixed-plane obstacle problem.
+
+## 1. Explicit first-order dependency and notation
+
+Set k=1, d=e_z. Let a,b be the unique roots of sin r−r cos r in
+(4.493,4.494) and (7.725,7.726). Set ξ=a/b, β=b²/a,
+h_l=j_l+i y_l, τ_l=h_l(b)/h_l(a), and κ_R=j_1'(R), R=a,b.
+The base field is U_0=j_1(r)(θ_x+iθ_y).
+
+We use the exact first-order solution proved in the complete frozen
+COMPLEX_L1_FIRST_ORDER_CONSTRUCTION.md, SHA256
+7981c6d507e0aaf211ca8a2c865c645b4a330a121b1cffbcf8759c93f9504b11.
+That proof, including its finite interval certificate and analytic tail
+argument, is a carrying dependency, not an earlier verdict.
+
+Here are the actual sequences from that proof. Put Y_0=Y_1=0,
+
+    δ_j=τ_j−bar(τ_j),       d_j=j(j−1)/(2(2j+1)),
+    r_j=(−i)^j[j_j(b)−bar(τ_j)j_j(a)]/2,
+    e_j=τ_j−bar(τ_(j−2)),   q_j=(r_(j−2)−r_j)/e_j.
+
+The bounded sequence S, indexed by j≥2, is the unique solution HS=q,
+where
+
+    (HS)_j =
+       [1+d_jδ_j/e_j+d_(j−2)δ_(j−2)/e_j]S_j
+       −[d_(j−2)δ_(j−2)/e_j]S_(j−2)
+       −[(1+d_j)δ_j/e_j]S_(j+2).
+
+Missing S_0,S_1 terms have zero coefficients. Every e_j is nonzero.
+Define Y_j=S_j−S_(j+2). The proved solution satisfies the complete
+infinite boundary system and has supergeometric decay.
+For the positive carrier statement in Section 7 we also use the
+explicit tail consequence, derived again below where needed,
+
+    Y_l=C(−i)^l β^l/(2l−3)!! [1+O(1/l)],
+    C=ξ/[2b²(1−ξ²)]>0.                                  (1)
+
+Its complete derivation is in HIGHER_ORDER_ASYMPTOTIC_NOTE.md,
+SHA256 ed4ba69fbf8310c9e72f148ab9d30196550d3129d6bf2283bbc4a6b2a863a2b3.
+No numerical values of Y are used in this new proof.
+
+Let B be the real angular coefficient operator
+
+    (Bu)_j=−j(j−1)u_j
+                 +2(2j+1)Σ_(l>j, l≡j mod 2)u_l.         (2)
+
+Thus (1−t²)Σu_lP_l''(t)=Σ(Bu)_jP_j(t).
+The actual boundary functions are
+
+    α_a,l=Y_l,             α_b,l=τ_lY_l,
+    K_R=Σ_(l≥2)α_R,l P_l'',
+    λ_R,l=h_l'(R)/h_l(R)=C_R,l+iJ_R,l,
+    L_R=Σ_(l≥2)λ_R,l α_R,l P_l'',
+    G_R=Σ_(l≥0)g_R,lP_l,
+    g_R,l=−i(2l+1)i^l/[R²h_l(R)],
+    P_R=Σ_(l≥0)λ_R,l(B bar(α_R))_lP_l+G_R.              (3)
+
+The last line is the actual azimuth-zero radial derivative, by the
+complete first-order boundary equation and the spherical Wronskian.
+
+## 2. The factorial sequence classes
+
+For each positive integer s let A_s consist of sequences u_l for which
+there are finite A,C>0 such that
+
+    |u_l|≤C A^l/(l!)^s for every l≥0.                    (4)
+
+Finite alterations do not change membership. Conjugation, fixed index
+shifts, multiplication by polynomial or geometric factors, finite sums,
+and parity tail summation preserve A_s. Division by a sequence whose
+absolute value is bounded below by cη^l, c,η>0, also preserves A_s.
+Coefficientwise products satisfy A_s·A_t⊂A_(s+t).
+Also A_(s+1)⊂A_s.
+
+For completeness, a fixed shift changes factorials only by a polynomial,
+and every polynomial is bounded by a fixed exponential. For a tail,
+l!/(l+m)!≤1/m!, so
+
+    Σ_(m≥0) A^(l+m)/((l+m)!)^s
+       ≤ A^l/(l!)^s Σ_(m≥0) A^m/(m!)^s.
+
+This proves the claimed tail closure and hence closure under B in (2).
+The other assertions follow directly from (4).
+
+These are assertions about spectral coefficients. Multiplication of
+the associated entire functions is not coefficientwise multiplication:
+it mixes angular degrees. In particular an A_3 field times an A_1 field
+is not generally an A_3 field. No such closure is used below.
+
+If u∈A_s, any of Σu_lP_l, Σu_lP_l' or Σu_lP_l'' is entire and obeys
+
+    |F(t)|≤C_0 exp(C_1(1+|t|)^(1/s)).                    (5)
+
+Indeed the sum of absolute polynomial coefficients of P_l is at most
+3^l, by its recurrence; differentiation introduces only a polynomial
+factor in l. Absorb that factor into an exponential in (4). With
+M=1+|t|, the resulting sum is bounded by
+Σ(BM)^l/(l!)^s≤exp(s(BM)^(1/s)). The last inequality follows by
+retaining terms of degree sl in the exponential series and using
+(sl)!/(l!)^s≤s^(sl).
+
+Conversely, every entire function with a bound C exp(B|t|) has its
+coefficients in the P_l' expansion in A_1. Cauchy's estimate at radius
+n/B bounds its Taylor coefficients by C(eB/n)^n. The elementary
+factorial estimate n!=exp(n log n−n+O(log(n+1))) then bounds them by
+C B_1^n/n!. Taylor tails on [-1,1] have the same factorial bound,
+up to fixed index shifts. Projecting such a tail onto P_l' with the
+positive weight 1−t² changes the bound only by a polynomial in l,
+because ||P_l'||²_(L²(1−t²))=2l(l+1)/(2l+1).
+Orthogonality removes the preceding Taylor polynomial. This proves
+the assertion. Ordinary multiplication of finitely many entire
+functions of exponential type preserves exponential type and hence
+this A_1 coefficient conclusion.
+
+## 3. The explicit real radial comparison
+
+Choose a sufficiently large integer L such that, for l≥L−2,
+y_l(a),y_l(b) are negative, and, for j≥L,
+
+    ν_l:=y_l(b)/y_l(a)>0,
+    |ν_j−ν_(j−2)|≥c ξ^(j−1),
+    |e_j|≥c ξ^(j−1)                                    (6)
+
+for some c>0. These conditions are proved below; the construction
+does not rely on a numerical choice of L.
+For the finitely many l<L−2, define ν_l=Re τ_l.
+
+For j≥L put
+
+    r_j^0=(−i)^j[j_j(b)−ν_j j_j(a)]/2,
+    e_j^0=ν_j−ν_(j−2),
+    S_j^0=(r_(j−2)^0−r_j^0)/e_j^0.
+
+Set S_j^0=0 for 2≤j<L, and define
+
+    Y_j^0=S_j^0−S_(j+2)^0,  j≥2,
+    Y_0^0=Y_1^0=0,
+    α_a,l^0=Y_l^0,       α_b,l^0=ν_lY_l^0.              (7)
+
+In r_(L−2)^0 and r_(L−1)^0 use the same displayed r^0 formula.
+This is an explicit comparison sequence: it sets the real-transfer
+tail operator to the identity and solves its forcing by division.
+It is not claimed to satisfy the physical plane-wave boundary problem.
+
+The needed radial facts follow from the all-order bounds already
+proved in the first-order dependency:
+
+    |j_l(R)|≤R^l/(2l+1)!!,
+    (2l−1)!! R^(−l−1)≤|h_l(R)|
+      ≤(2l−1)!! R^(−l−1)exp(R²/(l+1)).                 (8)
+
+On 0<R≤b the ratio |j_l|/|h_l| tends uniformly to zero as l grows.
+Thus y_l cannot vanish there for sufficiently large l, and its
+small-positive-R sign is negative. Since |h_l|²=j_l²+y_l²,
+
+    y_l(R)=−(2l−1)!!R^(−l−1)[1+O(1/l)],
+    ν_l=ξ^(l+1)[1+O(1/l)].                             (9)
+
+Consequently e_j^0=ξ^(j−1)(ξ²−1)[1+O(1/j)], and the
+same leading formula holds for e_j. This proves (6).
+
+At each of the two radii, j_l, 1/h_l and, at the defined large
+indices, 1/y_l belong to A_1. This follows from (8), the lower
+bound |y_l|≥|h_l|/2 for large l, and (2l−1)!!≥l!.
+The finite initial values can be chosen arbitrarily for these
+sequence-class statements.
+
+The exact transfer error is
+
+    ρ_l:=τ_l−ν_l=[j_l(b)−ν_l j_l(a)]/h_l(a), l≥L−2.   (10)
+
+The numerator is real and in A_1, since ν_l is geometrically bounded.
+Therefore ρ∈A_2. Taking the real part gives the stronger fact
+
+    Re τ_l−ν_l
+       =[j_l(b)−ν_lj_l(a)]j_l(a)/|h_l(a)|² ∈A_4.      (11)
+
+All finite initial definitions are harmless. In particular
+δ_l=τ_l−bar(τ_l)∈A_2, and e_j−e_j^0∈A_2.
+
+## 4. Exact triple-factorial remainder in the first-order field
+
+**Theorem 4.1.** With the actual and comparison sequences defined
+above,
+
+    S∈A_1, Y∈A_1, Y^0∈A_1,
+    S−S^0∈A_3, Y−Y^0∈A_3,
+    α_R−α_R^0∈A_3, R=a,b.                            (12)
+
+In particular
+
+    K_R=K_R^0+E_R,
+    K_R^0=Σα_R,l^0P_l'',
+    |E_R(t)|≤C exp(C'(1+|t|)^(1/3)).                  (13)
+
+**Proof.** Each r_j is in A_1. Division by the geometric lower
+bound for e_j in (6) shows q∈A_1. Every one of the three entries
+in row j of H−I is a polynomial factor times δ_j/e_j or
+δ_(j−2)/e_j, hence belongs to A_2 as a sequence in j.
+
+The already proved boundedness of S first gives
+S−q=−(H−I)S∈A_2, since each row has only three entries.
+It follows that S∈A_1. Apply the same row identity a second time:
+each coefficient is in A_2 and the corresponding shifted S
+sequence is in A_1. Coefficientwise multiplication now gives
+
+    S−q∈A_3.                                        (14)
+
+This is a bootstrap on the exact infinite equation, not an
+estimate on a truncation.
+
+For j≥L, r_j−r_j^0=−(−i)^j bar(ρ_j)j_j(a)/2∈A_3.
+Also
+
+    1/e_j−1/e_j^0=(e_j^0−e_j)/(e_j e_j^0)∈A_2,
+
+using the two geometric lower bounds. In the difference between
+q_j and S_j^0, the difference of the r numerators divided by
+e_j is in A_3; the original real-comparison numerator is in
+A_1 and multiplies the above A_2 reciprocal difference.
+Thus q−S^0∈A_3. Combine with (14), then take the fixed shift
+difference to obtain Y−Y^0∈A_3 and Y^0∈A_1.
+Finally
+
+    α_b−α_b^0=τ(Y−Y^0)+ρY^0∈A_3,
+
+while the inner assertion is immediate. The finite initial
+indices affect none of these memberships. Formula (5) proves
+(13). QED.
+
+Every Y_l^0 is (−i)^l times a real number. This is immediate
+from (7), including the finite zero convention. The real ν_l
+preserve that property. Hence, for F#(t)=bar(F(bar(t))),
+
+    (K_R^0)#(t)=K_R^0(−t),
+    K_R#(t)−K_R(−t)=E_R#(t)−E_R(−t).                  (15)
+
+The last difference has growth at most order 1/3.
+Equation (15) does not bound K_R(−iT), and therefore does not
+prove slow growth of K_R#(iT).
+
+## 5. Linear radial transforms have the same controlled remainder
+
+For l≥L−2 set μ_R,l=y_l'(R)/y_l(R); for lower indices
+choose μ_R,l=C_R,l. These are real. Define
+
+    g_R,l^0=−(2l+1)i^l/[R² y_l(R)], l≥L−2,
+    g_R,l^0=0 for lower indices,
+    G_R^0=Σg_R,l^0P_l,
+    L_R^0=Σμ_R,l α_R,l^0P_l'',
+    P_R^0=Σμ_R,l(B bar(α_R^0))_lP_l+G_R^0.           (16)
+
+The derivative recurrence shows μ_R,l and λ_R,l are bounded
+by a constant times l+1. The exact Wronskian yields
+
+    λ_R,l−μ_R,l=−1/[R²y_l(R)h_l(R)] ∈A_2,
+    J_R,l=1/[R²|h_l(R)|²] ∈A_2.                      (17)
+
+The difference between g_R,l and g_R,l^0 is
+
+    (2l+1)i^l j_l(R)/[R²y_l(R)h_l(R)] ∈A_3.         (18)
+
+Closure of B and Theorem 4.1 now show that the coefficients of
+
+    K_R−K_R^0,  L_R−L_R^0,
+    P_R−P_R^0,  G_R−G_R^0                            (19)
+
+in their displayed respective bases all belong to A_3.
+Indeed every new term is either a polynomially bounded
+multiplier times an A_3 difference, or an A_2 multiplier
+times an A_1 standing coefficient.
+
+In addition, J_R^(2)K_R and J_R^(0)((1−t²)K_R#)
+have A_3 coefficients. This proves order-1/3 growth for the
+individual J-smoothed factors. It does not prove order-1/3
+growth for their products with K_R.
+
+For reference, (17) can be sharpened in its real part:
+C_R,l−μ_R,l=−j_l(R)/[R²y_l(R)|h_l(R)|²]∈A_4.
+This sharper fact is not needed for (19).
+
+## 6. An explicit nonpolynomial small radiation component
+
+The linear transfer of an entire K-basis series is denoted
+
+    V_2(Σu_lP_l'')=Σν_lu_lP_l''.
+
+Define the actual pair remainder
+
+    R_rad(t)=K_b(t)−V_2 K_a(t)
+            =Σ_(l≥2)ρ_lY_lP_l''(t).                  (20)
+
+Then R_rad has A_3 coefficients by (10),(12). It also equals
+E_b−V_2E_a exactly, because α_b^0=ν α_a^0.
+
+This entire function is nonpolynomial, and its precise positive-ray
+logarithmic growth is
+
+    lim_(T→∞) T^(−1/3) log|R_rad(iT)|
+                    =3b/4^(1/3)>0.                  (21)
+
+Thus the sublinear-order radiation component is demonstrably
+nontrivial. It is not an assumed reflected polynomial remainder.
+
+**Proof.** The elementary Bessel asymptotic
+j_l(R)=R^l/(2l+1)!![1+O(1/l)] follows directly from its convergent
+power series, since the ratio after the leading term is O(1/l).
+Equations (9),(10) imply
+
+    ρ_l=i a(ab)^l/[(2l−1)!!(2l+1)!!][1+O(1/l)].
+
+The correction ν_lj_l(a)/j_l(b) is O(ξ^(2l+1)).
+Multiplying by (1) gives the actual nonzero coefficient asymptotic
+
+    ρ_lY_l=i a C(−i)^l b^(3l)/
+       [(2l−3)!!(2l−1)!!(2l+1)!!] [1+O(1/l)].       (22)
+
+In particular infinitely many of these coefficients are nonzero.
+If R_rad were a polynomial, multiplication by
+(1−t²)e^(2iφ) would have only finitely many spherical-harmonic
+degrees. Orthogonality would force its higher coefficients in
+(20) to vanish. This proves nonpolynomiality.
+
+To prove (21), at iT the polynomial P_l'' has the exact form
+
+    P_l''(iT)=i^(l−2)l(l−1)c_lT^(l−2)E_l(T),
+    c_l=(2l)!/[2^l(l!)²],
+    1≤E_l(T)≤exp(l/(2T²)), T≥1.                      (23)
+
+These are the all-index positive coefficient bounds proved in
+UNIFORM_SUMMATION_SUPPLEMENT.md; they also follow immediately
+from the finite Legendre coefficient formula.
+The leading phases in (22),(23) are all −i.
+
+Let x=b³T/4. The positive sum with E_l=1 has terms
+whose logarithms, apart from the common T^−2 and constants, are
+
+    l log x−3 log(l!)+O(log(l+1)).
+
+This follows from c_l/(2l−1)!!=1/l! and
+(2l−1)!!=2^l l! exp(O(log(l+1))).
+Equivalently each coefficient differs from
+4^−l/(l!)³ only by positive factors bounded above and
+below by fixed powers of l+1.
+
+A single term l=floor(x^(1/3)) and
+log(l!)=l log l−l+O(log(l+1)) give a lower bound
+exp(3x^(1/3)−O(log(x+1))), up to the common polynomial factor.
+For an upper bound, any fixed polynomial factor in l is
+bounded by C_epsilon exp(epsilon l). Therefore
+
+    Σ_(l≥2)(l+1)^M x^l/(l!)³
+       ≤C_epsilon exp(3(exp(epsilon)x)^(1/3)).
+
+Let epsilon decrease to zero. The E_l bound in (23) replaces
+x by x exp(1/(2T²)), which does not alter the normalized
+logarithmic limit. Finally the O(1/l) complex error in (22)
+cannot cancel this positive sum: discard finitely many initial
+terms, bound the remaining relative error by any prescribed
+small constant, and observe that the initial polynomial terms
+are negligible compared with the lower exponential bound.
+This proves (21). QED.
+
+No nonvanishing theorem for the second-order defect N follows
+from the nonvanishing of R_rad.
+
+## 7. The actual quadratic remainder is retained, not discarded
+
+For entire F set F#(t)=bar(F(bar(t))) and write s²=1−t².
+Define the quadratic expression
+
+    Q(K,L,P)=−[KP+s²K#L−K#P#−s²KL#]/(2iκ_R).
+
+The actual central forcing is q_R=Q(K_R,L_R,P_R);
+the standing comparison is q_R^0=Q(K_R^0,L_R^0,P_R^0).
+Put E=K−K^0, F=L−L^0, H=P−P^0 at the same R.
+Then exactly
+
+    q_R−q_R^0=−1/(2iκ_R) {
+       E P^0+K^0 H+E H
+       +s²[E# L^0+(K^0)# F+E# F]
+       −E#(P^0)#−(K^0)#H#−E#H#
+       −s²[E(L^0)#+K^0F#+E F#] }.                   (24)
+
+Each E,F,H has the A_3 field bound. Terms such as E P^0,
+K^0 H and s²E#L^0 are still products with exponential-type
+standing functions. They are not asserted to have order 1/3
+or order 1/2. In particular (24) cannot be omitted in an
+endpoint argument.
+
+Because the standing coefficients have the indicated phase
+parities and μ_R,l are real,
+
+    (K_R^0)#(t)=K_R^0(−t),
+    (L_R^0)#(t)=L_R^0(−t),
+    (P_R^0)#(t)=P_R^0(−t).
+
+Thus q_R^0(−t)=−q_R^0(t). This parity says nothing about
+the size of the exact correction (24).
+
+## 8. The output transfer has a smaller exact replacement error
+
+Write q_R(t)=Σ_(l≥1)q_R,lP_l'(t), and define
+
+    N(t)=Σ_(l≥2)[Re τ_l q_a,l−q_b,l]P_l'(t),
+    N_ν(t)=Σ_(l≥2)[ν_l q_a,l−q_b,l]P_l'(t).           (25)
+
+Every actual q_R is entire of exponential type: the linear
+factors in (3) have A_1 coefficients, and (2) of Section 7
+uses only their finite sums and products. More explicitly,
+use the formula defining Q in Section 7. Section 2 therefore
+gives q_R,l∈A_1.
+Together with (11) this proves
+
+    (Re τ_l−ν_l)q_a,l∈A_5,
+    |N(t)−N_ν(t)|≤C exp(C'(1+|t|)^(1/5)).             (26)
+
+Consequently the independent necessary outgoing condition
+|N(t)|≤C exp(C' sqrt(1+|t|)) holds for N if and only if it
+holds for N_ν, with possibly different constants. The transfer
+in N_ν still acts on the completed product's output coefficients;
+it is not split between the two input factors.
+
+By (24) the remaining exact decomposition is
+
+    N_ν=V_1 q_a^0−q_b^0
+                 +V_1(q_a−q_a^0)−(q_b−q_b^0),          (27)
+
+up to the removed degree-one polynomial, where
+V_1(Σu_lP_l')=Σν_lu_lP_l'.
+The correction in (27) retains all cross terms (24).
+The standing part is odd in t. The actual even part can be
+produced by the radiation corrections in (24), and is not
+proved small by this parity decomposition.
+
+## 9. Exact Borel representation of the small field remainder
+
+This provides a precise endpoint interpretation of (13), without
+assuming an endpoint description for K_R^0.
+If E=Σu_lP_l'' with u∈A_3, its ordinary Taylor coefficients e_n
+also satisfy |e_n|≤C A^n/(n!)³: bound the absolute coefficients
+of P_l'' by l²3^l and sum the tail l≥n.
+Hence its ordinary Borel transform
+
+    B_E(ζ)=Σ_(n≥0) n! e_n ζ^(−n−1)                   (28)
+
+converges locally uniformly for every ζ≠0, and is bounded
+near zero by C|ζ|^−1 exp(C'/sqrt(|ζ|)).
+For every r>0 one has the exact identity
+
+    E(t)=(1/(2πi))∮_(|ζ|=r) exp(ζt)B_E(ζ)dζ.          (29)
+
+The proof is uniform absolute convergence on the circle followed
+by coefficient extraction. Thus the only possible finite Borel
+singularity of this remainder is at zero. For R_rad in Section 6
+that singularity is essential: a pole would make its Taylor
+series a polynomial, contrary to (22).
+
+Equations (28),(29) locate the Borel remainder exactly. They do
+not give a Borel representation with a proved isolated endpoint
+for the explicit standing sequence (7), nor do they eliminate
+the endpoint contributions of the cross terms (24).
+
+## 10. Exact conclusion and unresolved endpoint
+
+The actual first-order field admits the explicit comparison (7)
+with rigorously triple-factorial linear remainders. A nonzero
+pair radiation component has exact order 1/3 growth (21).
+The genuine output transfer may be replaced by the real ν
+transfer modulo an order-1/5 function. These conclusions use
+the exact full infinite solution; no finite coefficient test
+or unreliable reflected-ray probe is used.
+
+The actual second-order noncancellation remains unproved.
+The precise remaining object is (27), with all cross terms
+(24), and the output ν multiplier left in its correct place.
+Its inner forward exponent compresses to the same b as the
+outer one. Determining the relevant Borel endpoint germ of
+the standing term and its radiation cross terms, or proving
+a lower bound for this completed combination, is not supplied
+by (12), (21) or (26).
+
+In particular an exponential carrier times an order-1/3
+remainder can still have positive exponential type, and can
+also participate in cancellation with another such product.
+Neither a formal inverse-power tail expansion nor the proven
+nonzero radiation remainder settles the endpoint germ of N.
+This is an explicit unresolved step of this bounded route,
+not a declaration that the original Goal is blocked.
+
+
+# Complete accompanying file: proof.md
+
+```text
+# Second-order compatibility and outgoing range at the complex dipole base
+
+Independent bounded mathematical audit, 2026-09-09. Author: finite_span_attack.
+No native verifier was called for this report. All claims below are scoped
+to the auxiliary two-sphere continuation problem. The original inverse
+obstacle problem with coefficient-one plane incidence remains unresolved.
+
+Dependency tags:
+
+- `UNCONDITIONAL_FROM_AUXILIARY_SPHERICAL_BASE`: Sections 1–6, 9 and 10.
+- `CONDITIONAL_ON_EXPLICIT_FIRST_ORDER_FIELD`: Sections 7–8 and the
+  application of Section 6 to that field. The field is specified below;
+  no earlier native verdict is used as a mathematical premise.
+- `UNRESOLVED_ACTUAL_FORCING_NONCANCELLATION`: Section 11.
+
+The conclusions are: the Taylor and angular identities are correct; for
+the first two positive j_1 roots there are no other shell resonances;
+the single remaining real Green compatibility is automatic. Nevertheless,
+the m=1 outgoing phase problem has a separate, exact infinite range
+condition. A real-analytic forcing can satisfy every shell compatibility
+and fail that condition. For the actual plane-generated forcing, the
+precise range defect and a useful entire-function growth test are derived,
+but failure of its range condition is not proved here.
+
+## 1. Base, conventions and second-order Taylor equation
+
+Set k=1, d=e_z, r=|x|, t=theta_z, and
+
+    s=sqrt(1-t^2),  Psi=theta_x+i theta_y=s exp(i phi),
+    U_0(x)=j_1(r) Psi(theta).
+
+Let a<b be the first two positive zeros of j_1; equivalently they are the
+zeros of sin r-r cos r in (pi,3pi/2) and (2pi,5pi/2). They are simple.
+Write kappa_R=j_1'(R), R=a,b. All spherical area integrals below use
+dOmega, rather than the area measure R^2 dOmega on the physical sphere.
+The outgoing spherical Hankel convention is h_l=j_l+i y_l.
+
+Assume a twice differentiable candidate expansion, in a topology strong
+enough to differentiate the boundary equation twice,
+
+    U_epsilon=U_0+epsilon W+epsilon^2 Z+o(epsilon^2),
+    r_R(epsilon,theta)=R+epsilon f_R(theta)+epsilon^2 g_R(theta)
+                        +o(epsilon^2),
+
+where f_R,g_R are real smooth. For a linear incident path, Z is purely
+outgoing. Since j_1''(R)=-2 kappa_R/R, Taylor expansion at fixed theta gives
+
+    W_R+kappa_R Psi f_R=0,                                  (1.1)
+    Z_R+f_R partial_r W_R+kappa_R Psi(g_R-f_R^2/R)=0.          (1.2)
+
+Define
+
+    Q_R=f_R partial_r W_R,  h_R=g_R-f_R^2/R.
+
+Thus the second-order problem is
+
+    Z_R+Q_R+kappa_R Psi h_R=0,  h_R real.                    (1.3)
+
+There is no angular Taylor derivative for a fixed-angle radial graph.
+The factor 1/2 in the second radial Taylor term is precisely what gives
+-kappa_R Psi f_R^2/R. This term belongs in the reconstructed g_R even
+though it is absorbed into h_R when solving the phase equation.
+
+For the additive incident path U_0+epsilon exp(iz), W=W_p=exp(iz)+V.
+For the interpolating path (1-epsilon)U_0+epsilon exp(iz), W=W_p-U_0.
+They have the same traces (1.1), and their Q_R differ by
+-kappa_R Psi f_R. This difference is a real multiple of Psi. Consequently
+it changes the real second displacement but none of the phase or
+imaginary-projection conditions used below.
+
+If W_p has azimuthal sectors 0,2 and f_R has sectors -1,1, Q_R has sectors
+-1,1,3. Reality of (Z_R+Q_R)/Psi requires the m=3 amplitude to be the
+conjugate of the m=-1 amplitude, and the m=1 amplitude to be real.
+Smooth extension of this quotient at the poles remains a separate
+condition; all sufficiency statements below check it in the m=1 block.
+
+## 2. The associated-Legendre identity holds at every degree
+
+Use the Condon–Shortley convention
+
+    P_n^1=-s P_n',  P_n^3=-s^3 P_n'''.
+
+Then, for every n>=3,
+
+    P_n^3=-(n-1)(n-2)P_n^1
+           +4 sum_{1<=j<=n-2, j=n mod 2}(2j+1)P_j^1.       (2.1)
+
+Here is an all-degree proof. Differentiating the Legendre differential
+equation gives
+
+    (1-t^2)P_n'''=4tP_n''-(n-1)(n+2)P_n'.
+
+The usual polynomial derivative recurrence yields
+
+    tP_n'=nP_n+P_{n-1}',
+    tP_n''=(n-1)P_n'+P_{n-1}'',
+    P_{n-1}'=sum_{0<=j<=n-2, j=n mod 2}(2j+1)P_j.
+
+Substitution gives
+
+    (1-t^2)P_n'''=-(n-1)(n-2)P_n'
+                     +4 sum_{1<=j<=n-2, j=n mod 2}(2j+1)P_j'.
+
+Multiplying by -s proves (2.1). The j=0 derivative vanishes. Thus (2.1)
+is not inferred from any finite matrix experiment. The accompanying
+exact rational polynomial check is only a transcription check.
+
+This triangular identity alone proves neither invertibility nor range
+surjectivity for the resulting m=-1/3 radial commutator.
+
+## 3. Complete shell resonance classification for these two radii
+
+**Proposition 3.1.** On the annulus A={a<r<b}, the complex Dirichlet
+kernel of Delta+1 is exactly
+
+    span_C { j_1(r) theta_x, j_1(r) theta_y,
+             j_1(r) theta_z }.                              (3.1)
+
+In particular it has complex dimension three. No angular degree other
+than l=1 resonates between these two spheres.
+
+**Proof.** Separating spherical harmonics and writing psi(r)=r u_l(r),
+the radial equation is
+
+    -psi''+l(l+1)r^(-2) psi=psi,  psi(a)=psi(b)=0.            (3.2)
+
+Since a,b are consecutive simple zeros, phi(r)=-rj_1(r)>0 on (a,b).
+It solves (3.2) for l=1. For compactly supported smooth psi,
+integration by parts gives the ground-state identity
+
+    integral_a^b (|psi'|^2+(2/r^2-1)|psi|^2) dr
+        = integral_a^b phi^2 |(psi/phi)'|^2 dr >=0.          (3.3)
+
+By density the nonnegative left-hand side extends to every H_0^1
+function. For l>=2, adding the strictly positive term
+[l(l+1)-2] integral |psi|^2/r^2 rules out a nonzero solution of (3.2).
+For l=1, a second-order ODE with the left endpoint value zero has a
+one-dimensional solution space once its derivative is chosen; hence
+its radial kernel is exactly the span of rj_1.
+
+For l=0, a nonzero solution would require b-a to be an integer multiple
+of pi. The root intervals give pi/2<b-a<3pi/2, so that multiple could
+only be pi. But b=a+pi would imply tan b=tan a=a, whereas tan b=b.
+This is impossible. Separation of variables proves (3.1). The positive
+roots used here are indeed the first two: sin r-r cos r is positive
+before its first crossing in (pi,3pi/2), and tan r-r is strictly
+increasing between its poles with exactly one positive zero in each
+of the displayed intervals. Simplicity follows either from its
+derivative r sin r or from uniqueness for the radial ODE. QED.
+
+This proof uses consecutiveness. It does not assert the same resonance
+classification for an arbitrary pair of positive j_1 roots.
+
+## 4. All shell Green conditions reduce to one real scalar
+
+For smooth complex boundary values s_a,s_b, the Dirichlet problem
+
+    (Delta+1)Z=0 on A,  Z|r=a=s_a,  Z|r=b=s_b
+
+is solvable if and only if
+
+    b^2 kappa_b integral theta s_b dOmega
+       -a^2 kappa_a integral theta s_a dOmega=0 in C^3.      (4.1)
+
+Necessity is Green's identity against (3.1), with the inner normal
+equal to -partial_r. For sufficiency, extend the boundary data smoothly
+into the annulus and solve the resulting zero-Dirichlet inhomogeneous
+equation. The self-adjoint Dirichlet Laplacian has compact resolvent;
+its eigenfunction expansion solves on the orthogonal complement of
+the kernel, and orthogonality is exactly (4.1). Elliptic regularity
+then supplies a smooth solution. This is ordinary bounded-annulus
+solvability; no outgoing extension is asserted in this paragraph.
+
+Apply (4.1) to s_R=-Q_R-kappa_R Psi h_R. If Q_R has sectors -1,1,3,
+the theta_z equation is zero. We may restrict real h_R to sectors
+0,2,-2, which also contribute zero to the theta_z equation. Put
+
+    C=b^2 kappa_b integral (theta_x,theta_y)Q_b dOmega
+       -a^2 kappa_a integral (theta_x,theta_y)Q_a dOmega.
+
+For an arbitrary real h,
+
+    integral (theta_x,theta_y) Psi h dOmega
+       =(A_xx+iA_xy, A_xy+iA_yy),
+    A_uv=integral theta_u theta_v h dOmega in R.             (4.2)
+
+The image of (4.2) is exactly the three-dimensional real subspace
+
+    {(v_x,v_y) in C^2 : Im v_x-Re v_y=0}.                   (4.3)
+
+To see surjectivity, let h range over the real span of theta_x^2,
+theta_x theta_y, theta_y^2. Its moment map is the Gram matrix of
+these three independent functions. That matrix is positive definite,
+because a nonzero quadratic of this form cannot vanish identically
+on the sphere. These functions have only sectors 0,2,-2. Since the
+nonzero weights b^2 kappa_b^2 and a^2 kappa_a^2 do not change the
+image, h at just one boundary can remove every component of C in
+(4.3). The sole remaining real compatibility is therefore
+
+    Im integral bar(Psi)
+       [b^2 kappa_b Q_b-a^2 kappa_a Q_a] dOmega=0.           (4.4)
+
+Thus (4.4), not six independent real obstructions, is the complete
+shell Fredholm obstruction after allowing the unknown real second
+displacements in the prescribed sectors.
+
+For Q_R=f_R partial_r W_R and (1.1), (4.4) is automatic. Indeed
+J=Im(bar(W) grad W) has div J=0 because W solves a real-coefficient
+Helmholtz equation throughout A. Its integrated radial flux gives
+
+    b^2 Im integral bar(W_b) partial_r W_b dOmega
+       =a^2 Im integral bar(W_a) partial_r W_a dOmega.
+
+Substitute W_R=-kappa_R Psi f_R with f_R real. The result is precisely
+(4.4). This proves that there is no further *shell resonance*
+obstruction in this setting. It does not prove the outgoing phase
+problem solvable.
+
+## 5. The exact m=1 outgoing phase equations
+
+Use the positive convention
+
+    T_l(t)=s P_l'(t)=-P_l^1(t),
+    N_l=integral |exp(i phi)T_l|^2 dOmega
+       =4pi l(l+1)/(2l+1),  l>=1.                          (5.1)
+
+In particular exp(i phi)T_1=Psi. Write the m=1 part of Q_R as
+
+    Q_R^(1)=exp(i phi) sum_{l>=1} qtilde_R,l T_l(t),
+    q_R,l=Im qtilde_R,l in R.
+
+A smooth outgoing m=1 field exterior to the inner sphere has the form
+
+    Z^(1)=exp(i phi) sum_{l>=1} c_l [h_l(r)/h_l(a)]T_l(t).
+
+Set tau_l=h_l(b)/h_l(a), sigma_l=Im tau_l. The two phase equations in
+this sector are
+
+    Im c_l=-q_a,l,
+    Im(tau_l c_l)=-q_b,l.                                  (5.2)
+
+There are no zero denominators sigma_l for l>=2. In fact sigma_l=0
+is equivalent to the real two-by-two determinant of j_l,y_l at a,b
+being zero, hence to a nonzero real radial solution vanishing at both
+endpoints. Proposition 3.1 excludes it. At l=1, tau_1 is real, and
+
+    q_b,1=tau_1 q_a,1                                     (5.3)
+
+is required; Re c_1 is free. The Wronskian j_1 y_1'-j_1' y_1=r^(-2)
+at a root yields
+
+    1/y_1(R)=-R^2 kappa_R,
+    tau_1=y_1(b)/y_1(a)=a^2 kappa_a/(b^2 kappa_b).
+
+Consequently (5.3) equals (4.4), with the common normalization N_1.
+For l>=2, (5.2) determines exactly
+
+    c_l=C_l-i q_a,l,
+    C_l=[Re(tau_l) q_a,l-q_b,l]/sigma_l.                    (5.4)
+
+No conjugate of an outgoing solution is being treated as outgoing.
+Only the real and imaginary parts of its numerical boundary
+coefficients have been separated.
+
+## 6. A necessary and sufficient smooth range criterion for this block
+
+Call a sequence rapidly decreasing if sup_l (1+l)^m|c_l|<infinity for
+every integer m>=0. Suppose the m=1 data have the smooth divisibility
+
+    Q_R^(1)=Psi F_R(t),  F_R in C^infinity([-1,1]).
+
+Then the isolated m=1 part of (1.3) admits a smooth outgoing Z^(1)
+on r>=a and real smooth axisymmetric h_a,h_b if and only if (5.3)
+holds and the sequence C_l in (5.4), l>=2, is rapidly decreasing.
+
+**Proof.** Smooth spherical harmonic coefficients are rapidly
+decreasing. In this unnormalized convention the squared norm (5.1)
+is only polynomial in l, so the same characterization applies.
+Thus necessity follows from (5.4).
+
+Conversely, q_a,l are rapidly decreasing by smoothness. Choose any
+Re c_1 and the coefficients (5.4). The resulting inner sphere data
+are smooth. Their unique outgoing spherical Poisson solution has the
+displayed radial coefficients. The series and every spatial derivative
+converge on r>=a locally: the ratios h_l(r)/h_l(a) and fixed radial
+derivatives are bounded by a fixed polynomial in l uniformly on each
+compact radial interval [a,L], as follows from the Hankel estimates
+in Section 9 and h_l'=h_{l-1}-(l+1)h_l/r. Thus the solution is smooth
+up to the inner sphere; alternatively this is the smooth exterior
+Dirichlet solution for those data.
+
+The phase equations make (Z_R^(1)+Q_R^(1))/Psi real away from the
+poles. It extends smoothly across them: its Z contribution is
+sum c_l [h_l(R)/h_l(a)]P_l'(t), which converges with every derivative
+on [-1,1], since fixed derivatives of P_l grow only polynomially in
+l there. Dividing by kappa_R gives the required real h_R. QED.
+
+Therefore failure of this criterion excludes any full second-order
+solution, even if additional azimuthal sectors are allowed: the m=1
+projection of the real h term is controlled only by the real m=0
+component of h. Passing finite truncations is insufficient.
+
+## 7. Exact actual forcing and its weighted-current identity
+
+Here we apply the preceding formulas to the explicitly constructed
+plane direction, conditional on the stated smooth first-order field.
+The author source uses
+
+    V=sum_{l>=0} X_l h_l(r)/h_l(a) P_l(t)
+       +exp(2i phi) sum_{l>=2} Y_l h_l(r)/h_l(a)
+                                   (1-t^2)P_l''(t),
+    W_p=exp(irt)+V,
+    K_R(t)=sum_{l>=2} Y_l h_l(R)/h_l(a) P_l''(t),
+    W_p(R)=(1-t^2)bar(K_R)+Psi^2 K_R,
+    f_R=-(Psi K_R+bar(Psi)bar(K_R))/kappa_R.                 (7.1)
+
+The coefficients X_l,Y_l decrease faster than every geometric
+sequence in the source's construction. In particular K_R is entire
+in t. A bar on these functions in formulas restricted to real t means
+ordinary complex conjugation; its entire extension is K_R^#(t)
+=overline(K_R(overline(t))).
+
+Define the complete radial derivatives
+
+    A_R(t)=partial_r[exp(irt)+sum X_l h_l(r)/h_l(a)P_l(t)]|R,
+    L_R(t)=sum Y_l h_l'(R)/h_l(a)P_l''(t).
+
+Then partial_r W_p=A_R+Psi^2 L_R. Multiplication in (7.1) gives the
+actual three quadratic amplitudes, including their signs:
+
+    Q_R^(-1)=-exp(-i phi) s bar(K_R) A_R/kappa_R,
+    Q_R^(1) =-exp( i phi) s [K_R A_R
+                              +(1-t^2)bar(K_R)L_R]/kappa_R,
+    Q_R^(3) =-exp(3i phi) s^3 K_R L_R/kappa_R.              (7.2)
+
+Thus the m=1 forcing is smoothly divisible by Psi, and its quotient
+extends to an entire function of t. This is the actual expression
+whose projection enters (5.4); a different analytic forcing is not
+a substitute for its analysis.
+
+There is a useful coordinate-free expression for those coefficients.
+Define
+
+    F_l(R)=Im integral P_l'(t) bar(W_p(R)) partial_r W_p(R)
+                   dOmega.
+
+Then exactly
+
+    q_R,l=-F_l(R)/(kappa_R N_l).                            (7.3)
+
+Indeed the projection test function is Psi P_l', and from (1.1)
+the imaginary part of bar(Psi) f_R partial_r W_p equals
+-Im(bar(W_p)partial_r W_p)/kappa_R. Other azimuthal sectors integrate
+to zero. Formula (7.3) follows.
+
+Set J=Im(bar(W_p)grad W_p). Weighted integration of div J=0 gives
+
+    b^2 F_l(b)-a^2 F_l(a)
+       =integral_A grad(P_l'(t)) dot J dx
+       =integral_A [P_l''(t)/r](d-t e_r) dot J dx.           (7.4)
+
+For l=1 the right side vanishes because P_1'=1, recovering the
+automatic compatibility. For l>=2 it is a genuine bulk term.
+Ordinary current conservation therefore supplies no automatic
+vanishing identity for every higher weighted moment. Formula (7.4)
+does not assert that the actual bulk term, or the different transfer
+defect in (5.4), is necessarily nonzero.
+
+Replacing W_p by W_p-U_0 changes Q_R by -kappa_R Psi f_R. Its m=1
+projection has real coefficients (the m=0 part of real f_R is real),
+so every q_R,l and all range conclusions are unchanged.
+
+## 8. Entire growth is a necessary test for the actual defect
+
+The following converts the small denominator issue into a precise
+analytic target. Define the exact transfer defect function
+
+    N(t)=sum_{l>=2} n_l P_l'(t),
+    n_l=Re(tau_l) q_a,l-q_b,l.                              (8.1)
+
+For the actual forcing (7.2), this is an entire function. To justify
+the coefficient assertion directly, if F is entire then its Taylor
+polynomials approximate it uniformly on [-1,1] faster than every
+geometric rate. Weighted orthogonality of P_l' against lower-degree
+polynomials with weight 1-t^2 bounds its derivative-Legendre
+coefficient by that approximation error times a polynomial in l.
+Thus q_R,l are supergeometrically decreasing. Multiplication by
+Re tau_l preserves that property, since tau_l is geometrically
+bounded. This proves local uniform convergence of (8.1).
+
+**Necessary growth condition.** If the actual m=1 second-order problem
+has a smooth outgoing solution, there are finite constants C_0,C_1
+such that, for every complex t,
+
+    |N(t)| <= C_0 exp(C_1 sqrt(1+|t|)).                     (8.2)
+
+**Proof.** By Section 6, n_l=sigma_l C_l with C_l rapidly decreasing.
+Section 9 gives |sigma_l|<=C (ab)^l/(D_l E_l), where
+D_l=(2l-1)!! and E_l=(2l+1)!!. Since D_l>=l! and E_l>=(l+1)!,
+we may use the weaker denominator (l!)^2. The elementary Legendre
+recurrence bounds the sum of absolute polynomial coefficients of
+P_l by 3^l. Hence, with M=1+|t|,
+
+    |P_l'(t)|<=l 3^l M^l.
+
+Rapid decrease makes l|C_l| uniformly bounded. The absolute sum in
+(8.1) is consequently bounded by a constant times
+
+    sum_{l>=0} (3ab M)^l/(l!)^2 <= exp(2 sqrt(3ab M)).
+
+The last inequality follows, for x>=0, by bounding the even terms of
+exp(2 sqrt x): 4^l/(2l)! >=1/(l!)^2. This proves (8.2). QED.
+
+In particular, strictly positive exponential growth along any complex
+ray for the exact N would rule out a smooth second derivative. More
+generally, any established growth exceeding order 1/2 suffices.
+No such lower bound for the actual N is proved in this report.
+
+## 9. Rigorous small denominators and an exact hostile forcing
+
+For real R>0 the elementary spherical identities imply
+
+    |j_l(R)|<=R^l/E_l,
+    D_l R^(-l-1)<=|h_l(R)|
+          <=D_l R^(-l-1)exp(R^2/(l+1)).                     (9.1)
+
+For clarity these are all-order bounds. The first follows from
+
+    j_l(R)=R^l/[2^(l+1)l!] integral_{-1}^1
+                    exp(iRs)(1-s^2)^l ds
+
+and the beta integral. For the second use the finite positive identity
+
+    |h_l(R)|^2=sum_{m=0}^l
+       [(2m)!(l+m)!/(2^(2m)(m!)^2(l-m)!)] R^(-2m-2).
+
+The m=l term is D_l^2 R^(-2l-2). Relative to it, the ratio between
+successive terms p-1 and p, p=l-m, is
+
+    2(l-p+1)R^2/[p(2l-2p+1)(2l-p+1)]
+       <=2R^2/[p(l+1)].
+
+The exponential series bounds the sum by exp(2R^2/(l+1)); take square
+roots. The finite identity can also be proved by the initial values
+and the spherical recurrence; it is recorded in DLMF 10.49.17–18.
+
+As j_l,y_l are real on the positive axis,
+
+    |sigma_l|
+      <=|j_l(b)|/|h_l(a)|
+          +|j_l(a)||h_l(b)|/|h_l(a)|^2
+      <= a(ab)^l/(D_l E_l)
+          [1+(a/b)^(2l+1)exp(b^2/(l+1))]
+      <= C(a,b)(ab)^l/(D_l E_l).                           (9.2)
+
+Thus the denominators in (5.4) are superfactorially small even though
+they are all nonzero for l>=2.
+
+Consider now the explicit analytic forcing, distinct from (7.2),
+
+    Q_a=0,
+    Q_b=i exp(i phi) sum_{l>=2} T_l(t)/l!
+       =i Psi sum_{l>=2} P_l'(t)/l!.                       (9.3)
+
+Its quotient by Psi is entire, so it is globally real analytic on
+the sphere and smoothly divisible at both poles. It has no l=1
+coefficient. All shell Green conditions are therefore satisfiable
+by the real second displacements, by Section 4. Every finite m=1
+system is also solvable. But (5.4) forces
+
+    |C_l|=1/[l! |sigma_l|]
+       >=D_l E_l/[C(a,b) l! (ab)^l]
+       >=(l+1)!/[C(a,b)(ab)^l] -> infinity.                (9.4)
+
+It cannot be the boundary sequence of a smooth outgoing field.
+This gives an exact counterexample to the implication
+“analytic forcing plus all shell Green compatibilities implies
+outgoing phase solvability.” It is not a counterexample to second
+order solvability for the specific plane-generated forcing.
+
+## 10. The remaining l=1 freedom has a genuine auxiliary realization
+
+The free real coefficient in the normalized l=1 channel is not an
+extra scalar obstruction. There is an exact auxiliary family with
+the original Herglotz incident field U_0 fixed. For small real delta set
+
+    C(delta)=(exp(2i delta)-1)/2,
+    U_delta=[j_1(r)+C(delta)h_1(r)]Psi
+           =exp(i delta)[cos(delta)j_1(r)-sin(delta)y_1(r)]Psi.
+
+The implicit function theorem gives real simple roots a(delta),b(delta)
+near a,b of cos(delta)j_1-sin(delta)y_1. Both complete spherical
+boundaries are zero boundaries of the same total field, and its
+scattered part C(delta)h_1 Psi is outgoing with its source at the
+origin, hidden in both balls. Their individual exteriors are connected.
+
+At delta=0, C'(0)=i and
+
+    R'(0)=y_1(R)/kappa_R,
+    partial_delta U_delta|0=i h_1(r)Psi.
+
+At r=a the normalized boundary coefficient i h_1(a)=-y_1(a) is real,
+exactly the free direction in (5.4). Taking delta of order epsilon^2
+illustrates the second-order homogeneous freedom. This family uses
+the complex Herglotz incident field j_1 Psi, not coefficient-one
+plane incidence. It provides no original-goal counterexample.
+
+## 11. What remains open for the actual plane direction
+
+The source's exact first-order tail equation HS=q implies, for large j,
+
+    |S_j-q_j|<=30j H^*_(j-2) ||S||_infinity,
+    H_l^*=8^(2l+1)/[(2l-1)!!(2l+1)!!].
+
+Thus its leading tail is indeed controlled by the explicit forcing q,
+with a superfactorial correction. This statement alone does not
+establish the asymptotics of (8.1): (7.2) contains products of K with
+its conjugate and with complete incident and outgoing radial
+derivatives, followed by a transfer difference between two radii.
+Possible cancellation must be treated at that combined level.
+
+The root's 768-bit finite-matrix probe shows very large forced
+coefficients stable across cutoffs 48,64,80. It explicitly does not
+enclose the infinite first-order tail. Its output is therefore useful
+diagnostic evidence, not a proof that C_l fails rapid decrease.
+
+An independently checked basis conversion: in the recorded probe,
+
+    T=+(K D0+bar(K)D2)/kappa_R
+
+is used before imaginary projection. The controller confirms that
+the probe uses the negative Condon–Shortley basis P_l^1=-sP_l',
+whereas this report uses T_l=+sP_l'. In (7.2), Q_R^(1)=-exp(i phi)s T;
+its projection against P_l^1 therefore has the positive integrand
+implemented in that program. Consequently its stored q_a,q_b and
+`forced_inner_coefficient_real` are the negatives of the q and C
+defined in (5.4). Their magnitudes and the growth diagnostic are
+unchanged. This is a basis conversion, not a mathematical sign error.
+This audit preserves the source bytes and records that conversion.
+
+The first exact unclosed condition is now explicit: prove that the
+actual sequence
+
+    [Re(tau_l)q_a,l-q_b,l]/Im(tau_l)
+
+is not rapidly decreasing, or prove a lower growth bound contradicting
+(8.2) for the entire function (8.1). Neither shell compatibility nor
+a finite sequence of large coefficients settles this. The coupled
+m=-1/3 outgoing range also remains independent; this report does not
+certify its infinite inverse. No claim of a nonlinear continuation,
+or of its impossibility, is made.
+
+## 12. Inputs, sources and reproducibility boundary
+
+Full author files read for this audit (relative to continuation_006):
+
+- `root_second_order/SECOND_ORDER_RESEARCH.md`, SHA-256
+  `4c304b14ccce0aa16d7e3e1f5e79dd22b3c4265cd219802309e438e221f8f6ec`.
+- `shape_incidence_continuation/COMPLEX_L1_FIRST_ORDER_CONSTRUCTION.md`,
+  SHA-256 `7981c6d507e0aaf211ca8a2c865c645b4a330a121b1cffbcf8759c93f9504b11`.
+- `root_second_order/actual_forcing_arb_probe.py`, SHA-256
+  `3ec898b4b8c8766fa24b26131577c1487b73f5e5f5bd81d2cd4a712b28b09c6e`.
+
+The diagnostic JSON header and representative entries were read, not
+promoted to an infinite certificate:
+
+- `root_second_order/actual_forcing_arb_probe.json`, SHA-256
+  `2073f7a193cbd5283b65f51ce64b790ba39669bc52a0e60fe1986777dd132a43`.
+
+Primary normalization locators are
+[DLMF 10.50.1, spherical Wronskian](https://dlmf.nist.gov/10.50.E1),
+[DLMF 14.7, associated Legendre polynomials](https://dlmf.nist.gov/14.7),
+and [DLMF 10.49.18, finite Hankel-square identity](https://dlmf.nist.gov/10.49.E18). The Taylor,
+all-resonance exclusion, moment-map reduction, exact range test,
+weighted-current identity and hostile forcing are derived here.
+
+`exact_angular_checks.py` uses only the Python standard library and
+exact rational arithmetic. Its finite checks are supporting
+transcription tests, while Sections 2–9 contain the all-degree proofs.
+No Arb finite block was rerun here. No native verifier, installation,
+publication or B work was performed. The report is an author-level
+independent mathematical audit awaiting any controller-selected review.
+
+
+# Complete accompanying file: HOMOGENEOUS_KERNEL_AND_ROBUSTNESS.md
+
+```text
+# The homogeneous kernel and robustness of the m=1 second-order defect
+
+Independent exact companion, 2026-09-09. No native verifier was called.
+This concerns only the auxiliary complex dipole base, not an original
+coefficient-one plane counterexample.
+
+Dependency tags:
+
+- `UNCONDITIONAL_FROM_AUXILIARY_SPHERICAL_BASE` for the transfer-sign theorem.
+- `CONDITIONAL_ON_EXPLICIT_M0_M2_COMMUTATOR_INJECTIVITY` for the complete
+  kernel classification and robustness for all first-order solutions.
+
+The stated injectivity premise is exactly the homogeneous infinite
+operator treated in Sections 3–7 of the full first-order author proof,
+not a conclusion inferred from a finite truncation or an earlier PASS.
+The argument below does not reproduce that finite Arb certificate.
+It makes the premise precise, derives the full-kernel conclusion from
+it, and proves that its only freedom cannot alter the nonresonant
+m=1 second-order forcing.
+
+## 1. Exact all-degree signs of the outgoing transfer factors
+
+Let a,b be the first two positive roots of j_1; k=1. Put
+
+    tau_l=h_l(b)/h_l(a),  h_l=j_l+i y_l.
+
+Then
+
+    Im tau_0<0,  Im tau_1=0,  Im tau_l>0 for every l>=2.     (1.1)
+
+**Proof.** Since h_l has no positive real zero, choose a continuous
+argument alpha_l(r) on [a,b]. The Wronskian gives
+
+    alpha_l'(r)=Im(h_l'(r)/h_l(r))
+               =1/[r^2|h_l(r)|^2]>0.                       (1.2)
+
+Use the exact positive polynomial
+
+    |h_l(r)|^2=sum_{m=0}^l c_lm r^(-2m-2),
+    c_lm=(2m)!(l+m)!/[2^(2m)(m!)^2(l-m)!].                 (1.3)
+
+For each fixed m>=1 its coefficient strictly increases with l>=m:
+
+    c_(l+1),m/c_lm=(l+1+m)/(l+1-m)>1.
+
+The m=0 coefficient is one, and the additional coefficients are
+positive. In particular |h_l(r)|^2>|h_1(r)|^2 for every l>=2 and r>0.
+
+From h_1(r)=-exp(ir)(1+i/r)/r, a continuous argument is
+alpha_1=r+pi+atan(1/r). At a and b, tan R=R and the two roots lie in
+successive positive tangent branches, so
+
+    b-a=pi+atan b-atan a,
+    alpha_1(b)-alpha_1(a)=pi.                              (1.4)
+
+Equations (1.2)–(1.4) imply
+
+    0<alpha_l(b)-alpha_l(a)<pi,  l>=2.
+
+Thus their sine, and hence Im tau_l, is positive. For l=1 the sine
+vanishes. Finally h_0=-i exp(ir)/r, so its argument increment is b-a,
+which by (1.4) belongs to (pi,3pi/2). This sine is negative. QED.
+
+The identity (1.3) and its elementary bounds are included in Section 9
+of SECOND_ORDER_RANGE_AUDIT.md. This proof establishes the strict
+signs for all angular degrees without numerical sampling.
+
+## 2. The precise m=0/2 injectivity premise
+
+Write Psi=theta_x+i theta_y, t=theta_z, and Q_l(t)=(1-t^2)P_l''(t).
+Define B on rapidly decreasing coefficient sequences by
+
+    (BY)_j=-j(j-1)Y_j
+           +2(2j+1)sum_{l>j, l=j mod 2}Y_l,
+    Y_0=Y_1=0.
+
+The premise is:
+
+    [B diag(tau)-diag(bar(tau))B]Y=0
+      and Y rapidly decreasing  ==>  Y=0.                 (2.1)
+
+In the first-order proof this follows from bounded invertibility on
+ell-infinity of the explicit tridiagonal tail operator. More precisely,
+put S_j=sum_{l>=j,l=j mod 2}Y_l, delta_j=tau_j-bar(tau_j),
+d_j=j(j-1)/[2(2j+1)] and e_j=tau_j-bar(tau_(j-2)). Subtracting rows
+turns (2.1) into HS=0 with
+
+    (HS)_j=[1+d_j delta_j/e_j+d_(j-2)delta_(j-2)/e_j]S_j
+      -[d_(j-2)delta_(j-2)/e_j]S_(j-2)
+      -[(1+d_j)delta_j/e_j]S_(j+2),  j>=2.                  (2.2)
+
+Missing S_0,S_1 terms have zero coefficients. The full author proof
+shows all e_j nonzero and H invertible on ell-infinity by a finite
+Arb inverse together with a quantitative infinite-tail estimate.
+For the present theorem it is enough to assume precisely (2.1).
+
+## 3. Complete homogeneous kernel under that premise
+
+**Theorem 3.1.** Assume (2.1). Let W be a smooth outgoing Helmholtz
+solution on r>=a such that
+
+    W(R theta)=Psi(theta) h_R(theta),  R=a,b,
+    h_a,h_b real and smooth on S^2.                        (3.1)
+
+Then
+
+    W(x)=t_0 i h_1(r)Psi(theta) for some real t_0.          (3.2)
+
+In particular the homogeneous first-order kernel is one-dimensional
+over R. All boundary and outgoing hypotheses in this statement are
+part of the theorem; it does not classify arbitrary shell solutions.
+
+**Proof.** An azimuthal mode m of W corresponds to mode m-1 of h_R.
+Because h_R is real, its modes occur in conjugate pairs. Hence the
+W phase condition decomposes into independent pairs
+
+    m <--> 2-m,
+
+with the singleton m=1. Smooth azimuthal projections are obtained by
+integration of the rotation action and preserve both Helmholtz and
+outgoing radiation. Keeping the real h_R modes -1,1 gives the paired
+W sectors 0,2 and preserves (3.1), including smooth pole behavior.
+
+Write that pair as
+
+    W_02=sum X_l h_l(r)/h_l(a) P_l(t)
+       +exp(2i phi)sum Y_l h_l(r)/h_l(a) Q_l(t).
+
+Smoothness implies rapid decrease of X,Y; the nonunit harmonic norms
+are polynomial in l, which does not change this property. At r=a,
+the phase condition says W_0=bar(W_2) as polar amplitudes, giving
+X=bar(BY). At r=b it says diag(tau)X=bar(B diag(tau)Y). Taking the
+conjugate of the latter and eliminating X gives exactly (2.1).
+Therefore Y=0 and X=0.
+
+Subtract this zero pair and call the remaining outgoing field W_*.
+It still satisfies (3.1), and has no m=0 or m=2 modes. Pointwise,
+
+    bar(W_*(a,theta)) W_*(b,theta)
+        =|Psi(theta)|^2 h_*,a(theta)h_*,b(theta) in R.
+
+Using an orthonormal spherical harmonic basis and writing c_lm for
+the inner coefficients, orthogonality gives
+
+    0=Im integral bar(W_*(a))W_*(b) dOmega
+      =sum_(l,m) Im(tau_l)|c_lm|^2.                        (3.3)
+
+The sum converges absolutely, since the boundary data are smooth
+and tau_l are bounded. There is no l=0 contribution: its only
+azimuthal mode would be m=0, already removed. By (1.1), every l>=2
+coefficient in (3.3) vanishes. Only l=1 remains.
+
+Of the l=1 possibilities, m=0 is absent. The m=-1 phase partner
+would be m=3, which cannot occur at degree one, so (3.1) also forces
+m=-1 to vanish. Thus W_*(a)=c Psi with c real, and outgoing separation
+gives W=c h_1(r)Psi/h_1(a). Since h_1(a)=i y_1(a) and y_1(a) is
+nonzero real, this is exactly (3.2). Conversely i h_1(R)=-y_1(R)
+at either root, so every field (3.2) satisfies (3.1). QED.
+
+## 4. The nonresonant m=1 quadratic defect is invariant
+
+Take the additive particular plane direction W_p=exp(iz)+V in
+azimuthal sectors 0,2, with real f_p,R in sectors -1,1 and
+
+    W_p(R)=-kappa_R Psi f_p,R.
+
+By Theorem 3.1, every other smooth outgoing correction for the same
+incident direction differs by
+
+    W_t=W_p+t i h_1(r)Psi,  t in R.
+
+Its velocity is
+
+    f_t,R=f_p,R+t f_0,R,
+    f_0,R=y_1(R)/kappa_R,                                 (4.1)
+
+because i h_1(R)=-y_1(R). For Q_t,R=f_t,R partial_r W_t(R),
+
+    Q_t,R-Q_p,R
+      =t[f_p,R i h_1'(R)Psi+f_0,R partial_r W_p(R)]
+         +t^2 f_0,R i h_1'(R)Psi.                         (4.2)
+
+The bracket has only azimuthal sectors 0,2: its first term is a
+product of modes -1,1 with mode 1, and its second is a real constant
+times the 0,2 derivative. Hence it makes no m=1 contribution. The
+last term is a constant multiple of Psi and therefore lies entirely
+in (l,m)=(1,1). It follows exactly that
+
+    q_t,R,l=q_p,R,l for every l>=2.                        (4.3)
+
+Here q means the imaginary coefficient in the positive basis
+exp(i phi)s P_l', as in the range audit. Consequently the entire
+nonresonant transfer defect N(t) of that audit, and the rapid-decay
+condition for C_l, are independent of the homogeneous freedom.
+
+For completeness the l=1 imaginary increment is t^2 y_1(R), since
+Im(i h_1'(R))=j_1'(R)=kappa_R. It satisfies the resonance relation
+automatically because tau_1=y_1(b)/y_1(a).
+
+For the interpolating incidence derivative W_p-U_0, the same claim
+holds. Its extra derivative -kappa_R Psi, multiplied by real f,
+does not contribute to any imaginary m=1 coefficient of degree
+l>=2. No incident-path convention is being silently changed.
+
+Thus any rigorous nonresonant m=1 second-order obstruction for the
+explicit particular plane direction would apply to every smooth
+first-order solution of that direction, under (2.1). The obstruction
+itself is not established by this kernel theorem.
+
+## 5. Proof boundary
+
+This companion uses the complete first-order author statement/proof
+as an explicit conditional source for (2.1), at SHA-256
+`7981c6d507e0aaf211ca8a2c865c645b4a330a121b1cffbcf8759c93f9504b11`.
+It does not claim a separate fresh verification of that certificate.
+The transfer sign proof and reduction of all other azimuthal sectors
+are independent exact calculations.
+
+The auxiliary base is a complex Herglotz field. There is no continuation
+to the target coefficient-one plane, no exact original same-data pair,
+and no claim that first-order kernel classification is an implicit
+function theorem. The actual higher-order noncancellation problem
+remains exactly as specified in Section 11 of the range audit.
+
+```
+
+
+# Complete accompanying file: exact_angular_checks.py
+
+```python
+"""Exact rational transcription tests; not substitutes for all-degree proofs.
+
+Standard library only. No floating arithmetic, special-function packages,
+native verifier, or first-order finite matrix computation is used.
+"""
+from fractions import Fraction as F
+from pathlib import Path
+import json
+
+
+def trim(p):
+    p = list(p)
+    while len(p) > 1 and p[-1] == 0:
+        p.pop()
+    return p
+
+
+def add(p, q):
+    r = [F(0)] * max(len(p), len(q))
+    for j, c in enumerate(p):
+        r[j] += c
+    for j, c in enumerate(q):
+        r[j] += c
+    return trim(r)
+
+
+def scale(p, c):
+    return trim([F(c) * x for x in p])
+
+
+def mul(p, q):
+    r = [F(0)] * (len(p) + len(q) - 1)
+    for j, c in enumerate(p):
+        for k, d in enumerate(q):
+            r[j + k] += c * d
+    return trim(r)
+
+
+def der(p):
+    return trim([j * p[j] for j in range(1, len(p))] or [F(0)])
+
+
+def integ(p):
+    return sum((2 * p[j] / (j + 1) for j in range(0, len(p), 2)), F(0))
+
+
+MAX_DEGREE = 64
+P = [[F(1)], [F(0), F(1)]]
+for l in range(1, MAX_DEGREE):
+    P.append(scale(add(scale(mul([0, 1], P[-1]), 2*l+1),
+                       scale(P[-2], -l)), F(1, l+1)))
+
+checks_D = []
+checks_norm = []
+for n in range(1, MAX_DEGREE+1):
+    dp = der(P[n])
+    norm = integ(mul([1, 0, -1], mul(dp, dp)))
+    exact_norm = F(2*n*(n+1), 2*n+1)
+    assert norm == exact_norm
+    checks_norm.append(n)
+    if n >= 3:
+        # Divide the Condon–Shortley identity by -sqrt(1-t^2).
+        lhs = mul([1, 0, -1], der(der(dp)))
+        rhs = scale(dp, -(n-1)*(n-2))
+        for j in range(1, n-1):
+            if j % 2 == n % 2:
+                rhs = add(rhs, scale(der(P[j]), 4*(2*j+1)))
+        assert trim(lhs) == trim(rhs)
+        checks_D.append(n)
+
+# Moment map in basis (theta_x^2, theta_x theta_y, theta_y^2),
+# after dividing its Gram matrix by 4*pi/15.
+gram = [[F(3), F(0), F(1)],
+        [F(0), F(1), F(0)],
+        [F(1), F(0), F(3)]]
+principal_minors = [gram[0][0], gram[0][0]*gram[1][1],
+                    gram[1][1]*(gram[0][0]*gram[2][2]-gram[0][2]**2)]
+assert principal_minors == [F(3), F(3), F(8)]
+
+result = {
+    "status": "PASS_EXACT_FINITE_TRANSCRIPTION_CHECKS",
+    "arithmetic": "fractions.Fraction; no rounding or truncation error",
+    "D_degrees": checks_D,
+    "derivative_Legendre_norm_degrees": checks_norm,
+    "scaled_Gram_principal_minors": [str(x) for x in principal_minors],
+    "scope": "Finite exact angular checks only. All-degree identities, range theorem, "
+             "and resonance proof are analytic in the companion report. "
+             "No actual quadratic-forcing tail or nonlinear construction is certified."
+}
+path = Path(__file__).with_name("exact_angular_checks.json")
+path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(result, indent=2))
+
+```
+
+
+# Complete accompanying file: exact_angular_checks.json
+
+```text
+{
+  "status": "PASS_EXACT_FINITE_TRANSCRIPTION_CHECKS",
+  "arithmetic": "fractions.Fraction; no rounding or truncation error",
+  "D_degrees": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "derivative_Legendre_norm_degrees": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "scaled_Gram_principal_minors": [
+    "3",
+    "3",
+    "8"
+  ],
+  "scope": "Finite exact angular checks only. All-degree identities, range theorem, and resonance proof are analytic in the companion report. No actual quadratic-forcing tail or nonlinear construction is certified."
+}
+
+```
+
+
+# Complete accompanying file: FULL_FIRST_ORDER_KERNEL.md
+
+```text
+# Full first-order freedom at the complex dipole base
+
+Root author candidate, not yet independently or natively verified.
+It is a complete linearized kernel statement using the explicitly identified
+certified infinite operator in the first-order construction as a dependency.
+That full proof and certificate must accompany any fresh submission; a
+previous verdict alone is not its mathematical premise.
+
+Fix k=1, a,b the two roots isolated in the first-order construction,
+Psi(theta)=theta_x+i theta_y, h_l=j_l+i y_l, and tau_l=h_l(b)/h_l(a).
+Write kappa_R=j1'(R), R=a,b. All radial and azimuthal fields below use
+the entire spherical geometry, including the poles.
+
+## The claim
+
+Suppose W is an outgoing homogeneous Helmholtz solution for r>a, smooth
+up to r=a, and there are real smooth functions rho_a,rho_b on S2 such that
+
+    W(R theta)=Psi(theta)rho_R(theta),  R=a,b.                 (1)
+
+Then for a single real constant c,
+
+    W(r,theta)=c h1(r)/h1(a) Psi(theta),
+    rho_a=c,  rho_b=c tau_1.                                 (2)
+
+Conversely every real c gives such a solution. Thus the kernel of the full
+real shape/common-outgoing-field linear problem is exactly one dimensional
+over the reals. In particular it is not necessary to assume that a possible
+competing linearized solution has only the azimuthal modes of the chosen
+ansatz. The assertion classifies all smooth outgoing homogeneous additions.
+
+## 1. Signs of the radial transfer coefficients
+
+The root intervals place a in (pi,3*pi/2) and b in (2*pi,5*pi/2).
+For g(r)=sin r-r cos r one has g'=r sin r. Thus g is strictly decreasing
+from a to 2*pi and strictly increasing from 2*pi to b, with g<0 throughout
+(a,b). Therefore w(r)=-r j1(r)=-g(r)/r is positive there, vanishes at the
+endpoints, and solves
+
+    -w''+2 w/r^2=w.
+
+For compactly supported smooth z in (a,b), integration by parts gives
+
+    integral [|z'|^2+(2/r^2-1)|z|^2] dr
+           = integral w^2 |(z/w)'|^2 dr >=0.                 (3)
+
+The inequality extends to H_0^1(a,b) by density and boundedness of the
+potential. Consequently for l>=2 and nonzero z in that space,
+
+    integral [|z'|^2+(l(l+1)/r^2-1)|z|^2] dr
+       >= [l(l+1)-2]/b^2 integral |z|^2 dr >0.              (4)
+
+Set D_l(a,r)=j_l(a)y_l(r)-y_l(a)j_l(r). It is zero at r=a and has
+positive derivative 1/a^2 there by the spherical Wronskian. If it had
+another zero s in (a,b], the nonzero radial function r D_l(a,r) on
+(a,s), extended by zero to (s,b), would lie in H_0^1(a,b). Its differential
+equation and zero endpoint values would make the left side of (4) zero,
+a contradiction. Thus D_l(a,b)>0 for every l>=2. Since
+
+    Im(tau_l)=D_l(a,b)/|h_l(a)|^2,
+
+we have Im(tau_l)>0 for every l>=2. At l=1 both j values vanish,
+so tau_1=y1(b)/y1(a) is real and nonzero. No assertion of a generic
+simple annular spectrum is used. The one possibly negative l=0
+transfer coefficient will be handled by the separate certified block.
+
+## 2. Decompose real phase traces by paired azimuthal orders
+
+The restriction W_a has a convergent smooth spherical harmonic expansion
+in an orthonormal complex harmonic basis Y_lm. Its outer-sphere trace is
+obtained by multiplying each degree-l coefficient by tau_l. This follows
+from the unique outgoing spherical Dirichlet solution. The sequence tau_l
+is bounded and decreases geometrically at large l, by the complete Hankel
+bounds in the first-order proof.
+
+Expand the real function rho_R in azimuthal Fourier modes. Its mode p is
+the conjugate of its mode -p. Multiplication by Psi=sin(theta)exp(i phi)
+pairs the azimuthal modes m=1+p and m=1-p. For p=0 retain m=1 alone;
+for p>=1 take the entire pair. Projection onto each such pair commutes
+with the radial outgoing solution operator, since that operator depends
+only on l. Rotational Fourier projection preserves smoothness at poles.
+
+Each projected pair W^(p) still has the form Psi times a real smooth
+function on both spheres. Therefore pointwise
+conjugate(W_a^(p)) W_b^(p) is real. Parseval on the sphere gives
+
+    0 = Im integral conjugate(W_a^(p)) W_b^(p) dtheta
+      = sum_{l,m in this pair} Im(tau_l) |c_lm|^2.           (5)
+
+The series is absolutely convergent; W_a is smooth and tau is bounded.
+
+For p>=2 neither member of the pair has m=0. Thus no l=0 term occurs.
+Every l>=2 summand is strictly positive unless its coefficient is zero,
+by Section 1. Formula (5) removes them all. For p>=3 this removes the
+whole pair. For p=2 a possible l=1,m=-1 term remains, but its paired
+m=3 amplitude has already vanished. The real phase relation then forces
+the m=-1 amplitude to vanish also. Hence every p>=2 pair is zero.
+
+For p=0 the only possible survivor is l=1,m=1. It has the form c Psi;
+(1) forces c real. Its outer transfer is c tau_1 Psi and is compatible
+because tau_1 is real.
+
+## 3. The exceptional m=0,2 pair has zero kernel
+
+The p=1 pair is exactly the homogeneous version of the complete m=0/2
+system in COMPLEX_L1_FIRST_ORDER_CONSTRUCTION.md. In its unnormalized
+notation write W_a=X_l P_l+exp(2i phi)Y_l Q_l, with
+Q_l=(1-t^2)P_l'' and Y_0=Y_1=0. The smoothness of W_a implies rapid
+coefficient decrease in these bases (their norms differ from orthonormal
+ones only by powers of l). Thus the parity tail sums S_j=sum_{l>=j}Y_l
+are bounded and all required sums converge absolutely.
+
+The inner real phase relation gives X=conjugate(BY). The outer one gives
+
+    [B diag(tau)-diag(conjugate(tau))B]Y=0.
+
+The exact residual subtraction in Section 4 of the cited complete proof
+then gives HS=0, where H is its full two-parity operator on ell-infinity.
+Sections 5--7 and the actual Arb certificate prove that H has a bounded
+inverse, not merely that finitely many modes have nonsingular matrices.
+Hence S=0, Y=0, and X=0. This disposes of the exceptional pair.
+
+Combining all Fourier projections yields (2). Conversely (2) is outgoing,
+smooth at both spheres, and has the stated real phase traces because
+tau_1 is real. This proves the claim.
+
+## 4. Consequence for the actual plane-direction second-order forcing
+
+Let W_* be the constructed first-order field for the interpolation
+(1-epsilon)U0+epsilon plane, with real shape speeds f_*,R. Any other
+first-order solution for this SAME incident derivative differs by a
+homogeneous solution (2). Its corresponding speed differs by the real
+constant -c tau_R/kappa_R, where tau_a=1 and tau_b=tau_1.
+
+The additive version W_p=plane+V has only azimuthal modes 0,2 and
+f_* has only modes -1,1. The interpolating W_*=W_p-U0 has one additional
+m=1, l=1 component. The kernel field also has only m=1,l=1, and its
+shape speed is constant on each sphere.
+
+In the quadratic Taylor forcing Q_R=f_R partial_r W(R), cross products
+of a kernel field with the additive W_p/f_* have only modes 0,2.
+Kernel squared terms, and its cross term with -U0, have only degree
+l=1,m=1. Therefore the central m=1 forcing coefficients in ALL degrees
+l>=2 are unchanged by the one real kernel parameter.
+
+The other Taylor term is a real multiple of kappa_R Psi and can be
+absorbed by the real second-order normal speed; it contributes no
+imaginary phase forcing after division by Psi. Thus if the actual
+nonresonant central m=1 forcing from the constructed solution fails the
+smooth outgoing range criterion, no other first-order solution for this
+linear incident path can repair it by a homogeneous addition.
+
+This statement does NOT prove that the actual forcing fails that range
+criterion. The observed finite coefficient growth remains exploratory;
+the exact infinite asymptotic/noncancellation question is open. It also
+does not exclude different nonlinear paths of incident fields or prove
+anything resembling original fixed-plane global uniqueness.
+
+```
+
+
+# Complete accompanying file: COMPLEX_L1_FIRST_ORDER_CONSTRUCTION.md
+
+```text
+# A genuinely complex spherical base admits the full plane-wave first-order direction
+
+Complete author candidate, including a finite Arb certificate and an analytic
+infinite-tail proof. No native verifier was called by this author.
+This is a statement about first derivatives, not an exact nonlinear equal-data
+family and not a counterexample to single-plane inverse-obstacle uniqueness.
+
+## 1. Exact statement
+
+First set k=1 and d=e_z. Let a and b be the unique roots of
+sin r−r cos r in, respectively,
+
+    4493/1000 < a < 4494/1000,
+    7725/1000 < b < 7726/1000.                 (1.1)
+
+The root isolation and uniqueness are included in the certificate below.
+They are positive simple zeros of j_1. Write
+
+    Ψ(θ)=θ_x+iθ_y,  U_0(x)=j_1(r)Ψ(θ).
+
+This is the entire Herglotz incident field with density
+(ω_x+iω_y)/(4πi) on S². Its scattered field for either ball B_a or B_b
+is exactly zero, since U_0 vanishes on both complete spheres.
+Set κ_R=j_1'(R), R=a,b; these are nonzero real numbers.
+
+**Theorem C.** There exist real analytic, real-valued normal velocities
+f_a,f_b on S² such that, for the actual obstacles
+
+    D_ε={rθ:0≤r<a+εf_a(θ)},
+    H_ε={rθ:0≤r<b+εf_b(θ)}
+
+and the common incident field
+
+    v_ε=(1−ε)U_0+ε exp(ix_z),                 (1.2)
+
+the two physical scattered far fields have equal derivatives at ε=0.
+In particular their difference is o(ε) in the usual smooth far-field
+topology. For sufficiently small real ε the obstacles are smooth,
+bounded, strictly nested and have connected exteriors.
+
+The velocities are valid at both polar zeros of Ψ, with no division
+singularity; in fact f_a=f_b=0 at those poles. All angular degrees in the
+incident plane and outgoing correction are included.
+
+For any prescribed k>0 and d∈S², rotation and x↦kx give the same theorem
+with radii a/k,b/k and physical velocities f_a/k,f_b/k. The coefficient
+of the plane at the target endpoint ε=1 is one. **No continuation to
+ε=1, and no exact far-field equality for ε≠0, is proved.**
+
+## 2. The exact first-order physical boundary problem
+
+For real normal speed f_R, the Eulerian derivative of the physical total
+field obeys the complete Dirichlet equation
+
+    W(Rθ)=−κ_R f_R(θ)Ψ(θ).                   (2.1)
+
+For the incident path (1.2) it must have the form
+
+    W=exp(ix_z)+V−U_0,
+
+where V is outgoing and homogeneous Helmholtz outside B_a. If a common
+V satisfies (2.1) on both spheres, uniqueness of the exterior Dirichlet
+problem identifies V with both physical scattered-field derivatives.
+Their full far-field derivatives therefore agree.
+
+This characterization is the sound-soft domain derivative: differentiating
+U_ε((R+εf_R)θ)=0 gives (2.1). The physical differentiability and outgoing
+property follow from the fixed-domain variational proof of Kirsch,
+Theorem 2.1, with the linear incident perturbation added. Smooth
+Herglotz incident data are obtained by integration of the same formula.
+The paper treats real C² deformations in dimension three; the analytic
+velocities constructed here satisfy that requirement.
+[Primary full text, pp. 83–87](https://www.sam.math.ethz.ch/~hiptmair/Seminars/SHAPECALC/Papers/KIR93.pdf).
+
+Since U_0=0 on both spheres, we first construct
+
+    W_p=exp(ix_z)+V
+
+with the boundary values in (2.1). Then W=W_p−U_0 has exactly those same
+boundary values and the correct incident derivative for (1.2).
+
+## 3. A complete smooth azimuthal ansatz
+
+Put t=θ_z=cos θ and let φ be azimuth away from the poles. Define
+
+    Q_l(t)=(1−t²)P_l''(t), l≥2.
+
+Then Q_l(t)e^(2iφ) is the smooth spherical harmonic of degree l and
+azimuthal order two, in an unnormalized convention. We seek
+
+    V(r,θ)=Σ_(l≥0) X_l [h_l(r)/h_l(a)] P_l(t)
+           +e^(2iφ) Σ_(l≥2) Y_l [h_l(r)/h_l(a)] Q_l(t),       (3.1)
+
+where h_l=j_l+i y_l is outgoing. Convergence with every derivative will
+be proved, not assumed. No other azimuthal sectors are required.
+
+For a function W_p=W_0(t)+e^(2iφ)W_2(t), the identity
+
+    W_0(t)=conjugate(W_2(t))                 (3.2)
+
+at a sphere is sufficient for the real-phase boundary condition. We
+will also establish the required polar vanishing, rather than infer
+smoothness from (3.2) alone.
+
+Let B be the infinite triangular coefficient matrix in the identity
+
+    Q_l=−l(l−1)P_l
+          +2Σ_(0≤j<l, j≡l mod 2)(2j+1)P_j.                (3.3)
+
+Thus
+
+    (BY)_j=−j(j−1)Y_j
+              +2(2j+1)Σ_(l>j, l≡j mod 2)Y_l,             (3.4)
+
+with Y_0=Y_1=0. Identity (3.3) follows from the Legendre differential
+equation and the telescoping derivative identity
+P_l'=Σ_(j<l, l−j odd)(2j+1)P_j. The latter follows by telescoping
+P'_(j+1)−P'_(j−1)=(2j+1)P_j; inserting
+tP_j=((j+1)P_(j+1)+jP_(j−1))/(2j+1) proves (3.3), including its
+top coefficient. Hence this angular multiplication identity is valid
+at all degrees, not merely at the tested truncations.
+
+Use
+
+    p_l(R)=(2l+1)i^l j_l(R),
+    d_l(R)=conjugate(p_l(R))=(2l+1)(−i)^l j_l(R),
+    τ_l=h_l(b)/h_l(a).
+
+The incident plane has coefficients p_l(R). At r=a, (3.2) is achieved
+exactly by
+
+    X_l=conjugate((BY)_l)−p_l(a).            (3.5)
+
+The same condition at r=b is then equivalent to the infinite system
+
+    [B diag(τ)−diag(conjugate(τ)) B]Y
+          =d(b)−diag(conjugate(τ))d(a).     (3.6)
+
+These are complex equations for Y; the real shape velocities will be
+recovered from the resulting full boundary traces.
+
+## 4. Exact reduction to a tridiagonal infinite operator
+
+Set
+
+    δ_j=τ_j−conjugate(τ_j),
+    d_j^*=j(j−1)/(2(2j+1)),
+    R_j=[d_j(b)−conjugate(τ_j)d_j(a)]/[2(2j+1)].
+
+The symbol d_j^* is a real scalar and is distinct from the incident
+coefficient d_j(R).
+
+Introduce tail sums and their inverse relation
+
+    S_j=Σ_(l≥j, l≡j mod 2)Y_l,  j≥2,
+    Y_j=S_j−S_(j+2).                         (4.1)
+
+For j≥2 put
+
+    e_j=τ_j−conjugate(τ_(j−2)),
+    q_j=(R_(j−2)−R_j)/e_j.                  (4.2)
+
+Every e_j is nonzero, by the finite certificate for j≤129 and the
+analytic estimate below for j≥128.
+
+Define H on the sequences indexed by j≥2, with two parity blocks, by
+
+    (HS)_j =
+      [1+d_j^*δ_j/e_j+d_(j−2)^*δ_(j−2)/e_j]S_j
+      −[d_(j−2)^*δ_(j−2)/e_j]S_(j−2)
+      −[(1+d_j^*)δ_j/e_j]S_(j+2).           (4.3)
+
+The term with S_0 or S_1 is absent because d_0^*=d_1^*=0. We solve
+
+    HS=q.                                   (4.4)
+
+Here is an algebraic verification of the reduction. Divide row j of
+(3.6) by 2(2j+1), and denote its residual by
+
+    L_j=Σ_(l>j, l≡j mod 2)(τ_l−conjugate(τ_j))Y_l
+             −d_j^*δ_jY_j−R_j.
+
+Substituting (4.1) directly gives
+
+    L_(j−2)−L_j=e_j(HS)_j−(R_(j−2)−R_j).   (4.5)
+
+Thus (4.4), together with L_j→0, implies every row of (3.6), including
+rows zero and one. The decay proving this limit is supplied below.
+No low-degree boundary equations are discarded.
+
+## 5. Uniform all-order Hankel estimates
+
+For real z>0 let D_l=(2l−1)!! and E_l=(2l+1)!!. We use
+
+    D_l z^(−l−1) ≤ |h_l(z)|
+          ≤ D_l z^(−l−1) exp(z²/(l+1)).     (5.1)
+
+For completeness, the exact positive-coefficient identity is
+
+    |h_l(z)|²=Σ_(m=0)^l
+      [(2m)!(l+m)!/(2^(2m)(m!)²(l−m)!)] z^(−2m−2).         (5.2)
+
+It is the elementary spherical-function identity in NIST DLMF
+10.49.17–18. The m=l summand is D_l²z^(−2l−2).
+After dividing by that leading summand and writing p=l−m, successive
+positive terms have ratio
+
+    2(l−p+1)z² /
+      [p(2l−2p+1)(2l−p+1)] ≤ 2z²/[p(l+1)].
+
+Their sum lies between 1 and exp(2z²/(l+1)), proving (5.1).
+[Exact primary identity](https://dlmf.nist.gov/10.49.E18).
+
+We also use
+
+    |j_l(z)|≤z^l/E_l  for real z>0.          (5.3)
+
+Indeed the integral
+
+    j_l(z)=z^l/(2^(l+1)l!) ∫_(-1)^1 exp(izs)(1−s²)^l ds
+
+is obtained by expanding the exponential and evaluating the elementary
+beta integrals. The absolute value of the exponential is one, and the
+integral of the weight gives (5.3). This argument also establishes that
+the bound holds at every order.
+
+Put q=a/b, so 0<q<3/5, and
+
+    H_l^*=8^(2l+1)/(D_l E_l).                (5.4)
+
+This H_l^* is a scalar bound, not the operator H. Since 4<a<5 and
+7<b<8, (5.1) gives, for j≥128,
+
+    |τ_j|/|τ_(j−2)|
+      ≤q² exp(64/(j+1)+25/(j−1)) <3/4.
+
+The last inequality follows at j=128 and improves thereafter; the
+certificate verifies its strict numerical constant with Arb. Also
+exp(−25/127)>4/5. It follows that
+
+    |e_j|≥|τ_(j−2)|−|τ_j| > q^(j−1)/5.      (5.5)
+
+For l≥126, using h=j+iy and real j,y,
+
+    |δ_l|=2|Im(h_l(b)/h_l(a))|
+      ≤2[ |j_l(b)|/|h_l(a)|
+                + |j_l(a)||h_l(b)|/|h_l(a)|² ]
+      ≤2q^(l+1)H_l^* [1+q^(2l+1)exp(64/(l+1))]
+      ≤8q^(l+1)H_l^*.                       (5.6)
+
+The last constant is deliberately loose; exp(64/127)<2.
+Combining (5.5)–(5.6), for j≥128,
+
+    |δ_j/e_j| <15H_j^*,
+    |δ_(j−2)/e_j| <40H_(j−2)^*.             (5.7)
+
+Since 0≤d_j^*≤j/4, the sum of the absolute values in row j of H−I
+is at most
+
+    15(1+j/2)H_j^*+20(j−2)H_(j−2)^*
+      ≤30j H_(j−2)^*.                       (5.8)
+
+Finally
+
+    H_(l+1)^*/H_l^*=64/[(2l+1)(2l+3)].       (5.9)
+
+Thus jH_(j−2)^* decreases for j≥130. These are bounds for the entire
+infinite tail, with no truncated-spectrum inference.
+
+## 6. Finite certified blocks and the infinite inverse
+
+Let F consist of the even indices 2,4,...,128 and odd indices
+3,5,...,129. Let H_F be the two corresponding 64 by 64 principal
+blocks of (4.3). Define H_0 to act as H_F on F and as the identity
+on all remaining indices.
+
+The accompanying program certify_complex_dipole.py uses 768-bit
+Arb/Acb ball arithmetic. It does the following finite checks:
+
+1. It brackets the unique a,b in (1.1), proving opposite endpoint signs
+   and a fixed nonzero derivative sign for sin r−r cos r. It refines
+   each bracket by 320 exact rational bisections. The resulting root
+   intervals have width below 10^−99.
+2. On those entire intervals it computes h_l by its exact two-term
+   initial formulas and the three-term recurrence. It verifies e_j≠0
+   for j=2,...,129.
+3. It constructs both matrices H_F and obtains verified ball enclosures
+   for their inverses. Every row sum of absolute inverse entries is
+   strictly below 1000. Thus ||H_0^−1||_(∞→∞)<1000.
+4. It verifies the elementary exponential constants used above and the
+   exact rational inequality
+
+       30·130·H_128^* < 10^−200.             (6.1)
+
+The actual run completed with status PASS. Its root intervals, all
+128 inverse row-sum enclosures and the stated bounds are saved in
+complex_dipole_certificate.json. This certified finite computation,
+together with Sections 5–7, is a premise of this computer-assisted
+proof. The exploratory NumPy calculations are not premises.
+
+By (5.8), all tail rows j≥130 of H−H_0 have row sum at most the
+left side of (6.1). The only additional entries are the omitted
+finite-to-tail upper entries in rows 128 and 129. By (5.7) their
+magnitudes are at most 15(1+j/4)H_j^*, also below (6.1).
+Therefore
+
+    ||H−H_0||_(∞→∞)<10^−200,
+    ||H_0^−1(H−H_0)||<10^−197<1/2.          (6.2)
+
+The ordinary convergent Neumann series on ℓ∞ proves that the full
+infinite H is invertible, with ||H^−1||<2000.
+The certificate proves a finite inverse; (6.2) is the explicit bridge
+from it to the infinite problem.
+
+## 7. The solution and all angular derivatives converge
+
+The forcing q in (4.2) is bounded and decreases faster than every
+geometric sequence. To see this, cancel the factor 2j+1 to write
+
+    R_j=(−i)^j[j_j(b)−conjugate(τ_j)j_j(a)]/2.
+
+Bounds (5.1), (5.3), q=a/b>1/2 and (5.5) show for large j, with an
+absolute constant C independent of j,
+
+    |q_j| ≤ C 16^j/(2j−3)!!.                (7.1)
+
+The finitely many remaining q_j are finite because e_j≠0.
+The ratio of successive factorial factors proves the stated
+supergeometric decrease.
+
+Let S=H^−1q∈ℓ∞. From each tail row of HS=q,
+
+    |S_j|≤|q_j|+30jH_(j−2)^* ||S||∞.        (7.2)
+
+Both terms on the right decrease faster than every geometric sequence.
+Thus S, and consequently Y_j=S_j−S_(j+2), have that same property.
+Their parity sums telescope absolutely to S_j. Formula (3.4) also
+defines supergeometrically decreasing BY, because multiplying by a
+polynomial in j and summing a rapidly decreasing tail preserve this
+property. The incident coefficients p_l(a) have the same decay by
+(5.3); hence X from (3.5) does too.
+
+The Legendre polynomials and each fixed derivative grow at most
+geometrically with l on every compact subset of the complex t-plane,
+as follows directly from their finite coefficient formula. Thus
+
+    K_a(t)=Σ_(l≥2)Y_l P_l''(t),
+    K_b(t)=Σ_(l≥2)τ_lY_l P_l''(t)            (7.3)
+
+are entire functions of t. Here |τ_l| is at most geometrically
+decreasing for large l by (5.1), so the second series has the same
+property.
+
+For r in any compact subset of [a,∞), the ratios h_l(r)/h_l(a) and
+each fixed radial derivative are bounded by a geometric factor
+times a fixed power of l. Formula (5.1) gives the ratio bound;
+the derivative identity h_l'=h_(l−1)−(l+1)h_l/r and induction give
+the derivatives. Hence (3.1) converges with all spatial derivatives
+up to r=a and solves Helmholtz term by term.
+
+It is outgoing: equivalently, take its smooth inner-sphere Dirichlet
+data and the unique outgoing spherical Poisson solution. Its modal
+coefficients are exactly X_l/h_l(a) and Y_l/h_l(a), which proves
+equality with (3.1), outgoing radiation and a smooth full far field.
+No attempt is made to pass an infinite sum through a nonuniform
+large-radius asymptotic without this exterior uniqueness argument.
+
+Finally each original residual L_j tends to zero by the established
+decay, while (4.5) makes it constant along each parity. Thus L_j=0
+for every j≥0, and all of (3.6) holds.
+
+## 8. Real analytic velocities, including the poles
+
+At the sphere R_i, put T_l=1 for i=a and T_l=τ_l for i=b. The
+m=2 angular part is
+
+    W_2(t)=(1−t²)K_i(t),  K_i=Σ T_lY_lP_l''.
+
+The exact infinite system gives W_0=conjugate(W_2). Therefore the
+whole trace, now written without singular azimuthal coordinates, is
+
+    W_p(R_iθ)
+      =(θ_x²+θ_y²)conjugate(K_i(θ_z))
+            +(θ_x+iθ_y)² K_i(θ_z)
+      =2Ψ(θ) Re(Ψ(θ)K_i(θ_z)).              (8.1)
+
+Define on the entire sphere
+
+    f_i(θ)=−2 Re(Ψ(θ)K_i(θ_z))/κ_i.          (8.2)
+
+These functions are real-valued and real analytic. At either pole,
+θ_x=θ_y=0, so f_i=0. Equation (8.1), not only a phase equation
+away from the poles, proves exactly
+
+    W_p(R_iθ)=−κ_iΨ(θ)f_i(θ)
+
+at every boundary point, with every required smooth extension.
+The m=0 trace vanishes to order at least two at the poles because it
+contains θ_x²+θ_y². Thus no pole compatibility has been suppressed
+by dividing by the vanishing base normal derivative.
+
+## 9. Return to the physical shape derivative
+
+The real analytic f_a,f_b define legitimate real radial shape paths
+for sufficiently small |ε|. Their suprema are finite, so positivity
+and the fixed gap b−a guarantee smooth strictly nested star-shaped
+obstacles and connected exteriors.
+
+For the interpolation (1.2), take
+
+    W=exp(ix_z)+V−j_1(r)Ψ.
+
+The last term vanishes on both base spheres. By (8.1)–(8.2), W
+satisfies the complete shape boundary condition (2.1) for both.
+Its incident part is exactly the derivative of (1.2), and V is a
+single genuine outgoing Helmholtz field. The derivative
+characterization in Section 2 and exterior uniqueness prove Theorem C.
+
+For use in higher-order calculations, the exact normalization is:
+
+    X_l=conjugate((BY)_l)−(2l+1)i^l j_l(a),
+    V as in (3.1),
+    W=exp(ix_z)+V−U_0,
+    f_i as in (8.2).
+
+For the additive path U_0+εexp(ix_z), the first derivative is instead
+W_p. Its radial derivative differs by κ_iΨ from that of W at each
+sphere. These two incidence paths must not be silently identified
+in a second-order expansion.
+
+## 10. What the construction does and does not establish
+
+The complete complex phase Ψ enables a real smooth boundary response
+that is absent at constant-phase real-angular bases. The radial
+full-spectrum no-go result does not extend to all Herglotz bases.
+
+This construction is an **exact first-order solvability result** for
+the prescribed plane-minus-base incidence derivative. It includes a
+certified infinite angular solution and the full polar boundary
+conditions. It is stronger than feasibility of finitely many modes
+or of phase constraints alone.
+
+It does not construct any nonzero-ε pair with exactly equal full
+far fields. At second and later orders the common field must satisfy
+new constraints, and a differentiable or convergent nonlinear
+continuation to the single-plane endpoint has not been proved.
+The unrestricted original inverse-obstacle Goal remains unresolved.
+
+## 11. Reproduction and source boundary
+
+The finite certificate uses the already installed interpreter
+C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe
+with python-flint Arb/Acb. Run certify_complex_dipole.py and compare
+its full JSON output artifact and recorded checksums. No NumPy
+value, approximate root or floating residual is imported into the
+certificate or analytic tail argument.
+
+The positive Hankel-square identity was checked directly in NIST
+DLMF 10.49.17–18. The recurrence and initial spherical functions
+agree with DLMF 10.49 and 10.51. Kirsch's Theorem 2.1 and its
+fixed-domain proof were read from the primary paper linked in
+Section 2. Only these stated tools are borrowed; the infinite
+coupled system, tail inverse and polar reconstruction are derived
+above.
+
+The exploratory program complex_dipole_probe.py and its original
+floating output remain separate historical research evidence.
+Their truncated residuals and stable coefficients are not an
+existence proof. No package was installed and no native verification
+or publication was performed by this author.
+
+```
+
+
+# Complete accompanying file: certify_complex_dipole.py
+
+```python
+"""Rigorous finite-block certificate used with the written analytic tail proof.
+
+Arb/Acb ball arithmetic only. Does not assert a nonlinear equal-data family.
+The earlier numpy probe remains separate and is not a premise.
+"""
+from pathlib import Path
+from math import prod
+import json
+import argparse
+from flint import arb, acb, acb_mat, fmpq, ctx
+
+ctx.prec = 768
+out = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--output", type=Path, default=out/"complex_dipole_certificate.json",
+                    help="Fresh JSON destination; use a new path when replaying a frozen packet.")
+args = parser.parse_args()
+
+def g(q):
+    x = arb(q)
+    return x.sin() - x*x.cos()
+
+def sign(x):
+    if x > 0:
+        return 1
+    if x < 0:
+        return -1
+    raise ArithmeticError("Unresolved sign")
+
+def interval(left,right):
+    return arb(arb((left+right)/2),arb((right-left)/2))
+
+def isolate(left,right,expected_derivative_sign):
+    left,right=fmpq(left),fmpq(right)
+    original=[str(left),str(right)]
+    box=interval(left,right)
+    assert sign(box*box.sin()) == expected_derivative_sign
+    sl,sr=sign(g(left)),sign(g(right))
+    assert sl*sr == -1
+    for _ in range(320):
+        mid=(left+right)/2
+        sm=sign(g(mid))
+        if sm==sl:
+            left=mid
+        else:
+            right=mid
+    assert sign(g(left))*sign(g(right)) == -1
+    return interval(left,right), {
+        "initial_rational_bracket":original,
+        "left":str(left),"right":str(right),
+        "derivative_sign_on_initial_interval":expected_derivative_sign,
+        "signs_at_final_endpoints":[sign(g(left)),sign(g(right))],
+    }
+
+a,abracket=isolate("4493/1000","4494/1000",-1)
+b,bbracket=isolate("7725/1000","7726/1000",1)
+assert 4 < a and a < 5 and 7 < b and b < 8
+assert a/b < arb(3)/5
+
+def hankels(z,n):
+    s,c=z.sin(),z.cos()
+    h=[acb(s/z,-c/z),acb(s/z**2-c/z,-c/z**2-s/z)]
+    for l in range(1,n):
+        h.append((2*l+1)*h[-1]/z-h[-2])
+    return h
+
+ha,hb=hankels(a,131),hankels(b,131)
+tau=[hb[j]/ha[j] for j in range(132)]
+delta=[v-v.conjugate() for v in tau]
+d=[fmpq(j*(j-1),2*(2*j+1)) for j in range(132)]
+blocks=[]
+for start,last in ((2,128),(3,129)):
+    indices=list(range(start,last+1,2))
+    size=len(indices)
+    mat=acb_mat(size,size)
+    for row,j in enumerate(indices):
+        scale=tau[j]-tau[j-2].conjugate()
+        assert not scale.contains(0)
+        mat[row,row]=(scale+arb(d[j])*delta[j]+arb(d[j-2])*delta[j-2])/scale
+        if row:
+            mat[row,row-1]=-arb(d[j-2])*delta[j-2]/scale
+        if row+1<size:
+            mat[row,row+1]=-(1+arb(d[j]))*delta[j]/scale
+    inv=mat.inv()
+    row_bounds=[]
+    for row in range(size):
+        bound=sum((abs(inv[row,col]) for col in range(size)),arb(0))
+        assert bound < 1000
+        row_bounds.append(str(bound))
+    # A simple finite certificate suffices; no tiny floating determinant is used.
+    blocks.append({
+        "first_index":start,"last_index":last,"dimension":size,
+        "inverse_exists_for_entire_root_boxes":True,
+        "inverse_infinity_norm_strict_upper_bound":1000,
+        "inverse_row_sum_enclosures":row_bounds,
+    })
+
+# Written estimates apply to every j>=128, not merely tested values:
+# |tau_j|/|tau_(j-2)| <= (3/5)^2 exp(64/129+25/127) < 3/4,
+# and exp(-25/127)>4/5. Hence |e_j| >= q^(j-1)/5.
+assert (arb(3)/5)**2*(arb(64)/129+arb(25)/127).exp() < arb(3)/4
+assert (-arb(25)/127).exp() > arb(4)/5
+assert (arb(64)/127).exp() < 2
+
+def H(j):
+    odd1=prod(range(1,2*j,2))
+    odd2=odd1*(2*j+1)
+    return fmpq(8**(2*j+1),odd1*odd2)
+
+# All tail rows and both finite-to-tail entries are bounded by this number.
+tail_bound=30*130*H(128)
+assert tail_bound < fmpq(1,10**200)
+assert 1000*tail_bound < fmpq(1,2)
+# H_(j+1)/H_j = 64/((2j+1)(2j+3)); j H_(j-2) decreases thereafter.
+assert fmpq(64,255*257) < fmpq(1,1000)
+
+result={
+    "status":"PASS",
+    "arithmetic":"python-flint Arb/Acb directed ball arithmetic",
+    "precision_bits":ctx.prec,
+    "root_a":abracket,"root_b":bbracket,
+    "a_ball":str(a),"b_ball":str(b),
+    "blocks":blocks,
+    "analytic_tail_row_bound":"30*130*H_128 < 10^-200",
+    "block_diagonal_inverse_norm_upper_bound":1000,
+    "neumann_product_bound":"1000*10^-200 < 1/2",
+    "scope":"Finite inverse and root enclosures, to be combined with the complete all-tail argument.",
+    "nonlinear_equal_data_family":"NOT_ESTABLISHED",
+}
+args.output.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+print(json.dumps({k:v for k,v in result.items() if k not in ("blocks","root_a","root_b")},indent=2))
+
+```
+
+
+# Complete accompanying file: complex_dipole_certificate.json
+
+```text
+{
+  "status": "PASS",
+  "arithmetic": "python-flint Arb/Acb directed ball arithmetic",
+  "precision_bits": 768,
+  "root_a": {
+    "initial_rational_bracket": [
+      "4493/1000",
+      "2247/500"
+    ],
+    "left": "9597864349178165361558206902802229576982524922792388154257663505608499994921334270248707133918121517/2135987035920910082395021706169552114602704522356652769947041607822219725780640550022962086936576000",
+    "right": "4798932174589082680779103451401114788491262461396194077128831752804249997460667135124353566959060759/1067993517960455041197510853084776057301352261178326384973520803911109862890320275011481043468288000",
+    "derivative_sign_on_initial_interval": -1,
+    "signs_at_final_endpoints": [
+      1,
+      -1
+    ]
+  },
+  "root_b": {
+    "initial_rational_bracket": [
+      "309/40",
+      "3863/500"
+    ],
+    "left": "1650103777292313891102388014664129035198479880827083477893152501664470439144015243468027380660569467/213598703592091008239502170616955211460270452235665276994704160782221972578064055002296208693657600",
+    "right": "16501037772923138911023880146641290351984798808270834778931525016644704391440152434680273806605694671/2135987035920910082395021706169552114602704522356652769947041607822219725780640550022962086936576000",
+    "derivative_sign_on_initial_interval": 1,
+    "signs_at_final_endpoints": [
+      -1,
+      1
+    ]
+  },
+  "a_ball": "[4.493409457909064175307880927280322082215583872290040802895823961926950314597104098729057809455879691 +/- 5.53e-100]",
+  "b_ball": "[7.725251836937707164195068933062986626378159304610791186649328216729645001682688816184504845740695787 +/- 3.24e-100]",
+  "blocks": [
+    {
+      "first_index": 2,
+      "last_index": 128,
+      "dimension": 64,
+      "inverse_exists_for_entire_root_boxes": true,
+      "inverse_infinity_norm_strict_upper_bound": 1000,
+      "inverse_row_sum_enclosures": [
+        "[7.8679979281726199453711549009360463201290453849766100823102583754912649285590209474994607733509 +/- 7.47e-95]",
+        "[2.9244109908460450389833985301297168789636482654401841284557790487153869886207712172622606689948 +/- 4.81e-95]",
+        "[2.02645315004018846098736167226383724342344503301624412159940423256465350440744490604511306464527 +/- 8.99e-96]",
+        "[1.67641957021934224212728929886835836041051658459325847912137836793333232886461414949947384094831 +/- 5.08e-96]",
+        "[1.65174758668075417582211697274530459565513427077976169878383713032521043648238803527256619109163 +/- 6.86e-96]",
+        "[1.18090211548282118543271367973302932190301440786093283107670307009407284623378474244069526337751 +/- 3.89e-96]",
+        "[1.00429373177575749180306527345308961070069374110609567098448264680728848965989546347235602273155 +/- 1.24e-96]",
+        "[1.00004458885270395912900688609063177530817389050328193083997978852809505944593201212743925461764 +/- 2.73e-96]",
+        "[1.00000026785418873402889060401031946842476993417546549008749054987488465430317095224199084970043 +/- 3.69e-96]",
+        "[1.00000000090670952603462120172237609081968650170667854111843127536331294515173677777735521453543 +/- 6.80e-96]",
+        "[1.00000000000186906602865790212506476896798063110910746545851228671747220696417080999645297458126 +/- 8.38e-96]",
+        "[1.00000000000000249050214896098620572159918193377946746631428648161288974555190790157584749309517 +/- 7.69e-96]",
+        "[1.00000000000000000224621105577968406354669274312598935226703809819183670873218063245514358417495 +/- 8.11e-96]",
+        "[1.0000000000000000000014226127111227997320348570826829307250523077704031221176728760947742379387 +/- 5.10e-95]",
+        "[1.0000000000000000000000006520627144239740447879739695457171480145371017730249425355939343391995 +/- 4.62e-95]",
+        "[1.0000000000000000000000000002218264063461281342449293910151418243556522169128396551032894838139 +/- 4.50e-95]",
+        "[1.0000000000000000000000000000000572232999225559456478627985579128043020396330286621245132201659 +/- 1.89e-95]",
+        "[1.0000000000000000000000000000000000114023600054529109719638619723449283384211834063380126199024 +/- 1.41e-95]",
+        "[1.0000000000000000000000000000000000000017834996052327885113900803200674947914589205812621222596 +/- 6.38e-95]",
+        "[1.0000000000000000000000000000000000000000002221063107496294939890611161691212304229003006817125 +/- 1.77e-95]",
+        "[1.0000000000000000000000000000000000000000000000223005965112877421004664409305402180201460079196 +/- 3.29e-95]",
+        "[1.0000000000000000000000000000000000000000000000000018256446374549715275484658354490322595780998 +/- 3.94e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000001230962410977706499651963288157951368989 +/- 5.28e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000068986919060023390374192083120182862 +/- 3.00e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000003240299663367052248098242882477 +/- 2.59e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000128525547456180301284580553 +/- 3.40e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000004335059497420438507132 +/- 3.53e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000125134396847903743 +/- 6.95e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000003109541811574 +/- 7.40e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000066884769 +/- 3.40e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001252 +/- 6.58e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.15e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.19e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.38e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.57e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.76e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.95e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 5.14e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 5.34e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 5.53e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 5.73e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 5.92e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 6.12e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 6.31e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 6.51e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 6.71e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 6.90e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.10e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.30e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.50e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.70e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.90e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.10e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.30e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.50e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.70e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.90e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.10e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.30e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.50e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.71e-95]",
+        "[1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.91e-95]",
+        "[1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 1.02e-94]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.76e-95]"
+      ]
+    },
+    {
+      "first_index": 3,
+      "last_index": 129,
+      "dimension": 64,
+      "inverse_exists_for_entire_root_boxes": true,
+      "inverse_infinity_norm_strict_upper_bound": 1000,
+      "inverse_row_sum_enclosures": [
+        "[3.9958706755890231540356342640874647984121150483603866534214529613288546012645478960735624774095 +/- 2.74e-95]",
+        "[2.40466020754363882704834613012573841284501057078416504675566370501176038994866009940905521029537 +/- 5.83e-96]",
+        "[1.83654568272244449096480252253452206920735913513686656724629972676945465643300342852843519397367 +/- 2.89e-96]",
+        "[1.65688108980569522523919026741259126359803351582658878592796259759784479357512467687658280163342 +/- 5.86e-96]",
+        "[1.49881269008950223926415578067648109933735658635351142830176719286739735068091101137325426030803 +/- 6.53e-96]",
+        "[1.03510700905169104755305404187091931843129924671909271422449332927335956789352530189455589485790 +/- 2.43e-96]",
+        "[1.00045947679197694783258851755386633648141650850710282275882333732284919588608033659089311180047 +/- 2.07e-96]",
+        "[1.00000373206664321581140059495042898784433274765958101202049483540617967699746357467455423763623 +/- 5.18e-96]",
+        "[1.00000001665469923512608698545219824971799358784957032144029755173006978748199294402348782322559 +/- 3.76e-96]",
+        "[1.00000000004361989683208763809536487467018164156786804174643673343729276098183920749653853842469 +/- 7.85e-96]",
+        "[1.00000000000007182590409362596297017704348474074063893775379712534048701325531218735030457926020 +/- 8.81e-96]",
+        "[1.00000000000000007833928192123619960492381711319419918247671788111391800595621559866006902281699 +/- 5.77e-96]",
+        "[1.00000000000000000005896358190275649657650236050579927452662048914943384655539799234565263621068 +/- 6.95e-96]",
+        "[1.0000000000000000000000316602351823172331790534291331678831000367743033424652488090717869660168 +/- 4.05e-95]",
+        "[1.0000000000000000000000000124658025977355632340727806898258180252671817861609185952312153367947 +/- 4.74e-95]",
+        "[1.0000000000000000000000000000036837074531943027048127938098407861478453951615058346877783005854 +/- 2.82e-95]",
+        "[1.0000000000000000000000000000000008333783583901599467428875218789601462454499800639735087711274 +/- 1.59e-95]",
+        "[1.0000000000000000000000000000000000001468501649784754048723305100012167836743799885386339044763 +/- 3.11e-95]",
+        "[1.0000000000000000000000000000000000000000204613742181591286827511765464121230829928797180791321 +/- 2.05e-95]",
+        "[1.0000000000000000000000000000000000000000000022846146936605024784871691218535338087369330037042 +/- 2.50e-95]",
+        "[1.0000000000000000000000000000000000000000000000002068538897427440384166161072960609374919755046 +/- 3.66e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000153499699800033385949978837097722837802102 +/- 2.99e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000009425644049587869526230537474540036508 +/- 4.36e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000483116051003580755652667030512532 +/- 7.08e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000020833854061944804077056657719 +/- 6.48e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000761400901538000708752135 +/- 2.74e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000023739636469482083179 +/- 3.22e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000635355514837481 +/- 5.66e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000014679335957 +/- 4.14e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000294326 +/- 7.73e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005 +/- 4.89e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.10e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.28e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.47e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.66e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 4.86e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 5.05e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 5.24e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 5.43e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 5.63e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 5.82e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 6.02e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 6.21e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 6.41e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 6.61e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 6.80e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.00e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.20e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.40e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.60e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 7.80e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.00e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.20e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.40e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.60e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.80e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.00e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.20e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.40e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.61e-95]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 9.81e-95]",
+        "[1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 1.01e-94]",
+        "[1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 1.03e-94]",
+        "[1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 8.85e-95]"
+      ]
+    }
+  ],
+  "analytic_tail_row_bound": "30*130*H_128 < 10^-200",
+  "block_diagonal_inverse_norm_upper_bound": 1000,
+  "neumann_product_bound": "1000*10^-200 < 1/2",
+  "scope": "Finite inverse and root enclosures, to be combined with the complete all-tail argument.",
+  "nonlinear_equal_data_family": "NOT_ESTABLISHED"
+}
+
+```
+
+
+# Complete accompanying file: FAR_FIELD_TOPOLOGY_ADDENDUM.md
+
+```text
+# Smooth far-field topology from the physical shape derivative
+
+Separate clarification appended before the first fresh submission.
+The two frozen author manuscripts and their hashes remain unchanged.
+This supplies the explicit topology bridge used by Theorem C's o(ε)
+conclusion. It is not a repair following a native rejection.
+
+Let Γ be either smooth base sphere and let its real C² deformation be
+extended to an ambient C² vector field A that vanishes outside a fixed
+ball. Choose a fixed sphere Σ enclosing that support and both all
+sufficiently small perturbed obstacles. Choose the truncation sphere
+in the fixed-domain variational proof still farther out, so a whole
+collar of Σ is fixed by the deformation.
+
+For the fixed base incident field, Kirsch's proof gives convergence
+of the pulled-back total-field difference quotient in H¹ on the
+fixed truncated exterior region. On the collar of Σ the pullback
+is the identity, so the ordinary total-field quotient converges
+in H¹ there to the Eulerian derivative. The extension is zero there,
+so the material and Eulerian derivatives coincide there as well.
+For the linear incident path v_ε=v_0+εw in this packet, linearity
+adds the fixed-domain scattering response to w. The same
+fixed-domain invertibility argument gives continuity of that response
+under the shape perturbation. Thus the scattered-field remainder
+
+    E_ε = (u_ε^s−u_0^s)/ε − V
+
+converges to zero in H¹ on this fixed collar, where V is the
+outgoing scattered-field derivative. These statements also follow
+directly by letting the right-hand side of Kirsch's fixed-domain
+variational equation vary linearly with the incident field. No
+normal derivative of a moving-boundary remainder is inferred
+from H¹ convergence on a moving boundary.
+
+Trace continuity on the fixed smooth sphere gives
+
+    φ_ε := E_ε|_Σ → 0 in H^(1/2)(Σ).
+
+For every nonzero small ε, E_ε is a genuine outgoing Helmholtz
+solution exterior to Σ. The outgoing exterior Dirichlet-to-Neumann
+operator T_Σ at the fixed positive wavenumber is bounded
+
+    T_Σ : H^(1/2)(Σ) → H^(−1/2)(Σ).
+
+Consequently its Neumann trace is T_Σφ_ε and also tends to zero.
+There is no interior-eigenvalue exception: this is the unique
+outgoing exterior Dirichlet problem. On a sphere its boundedness
+can alternatively be read from the exact Hankel multipliers.
+
+In the normalization E(x)=e^(ik|x|)E∞(x/|x|)/|x|+O(|x|^−2),
+the fixed-sphere Green formula reads
+
+    E_ε∞(xhat) = (1/(4π)) ∫_Σ
+       [φ_ε(y) ∂_(ν_y)e^(−ik xhat·y)
+               − (T_Σφ_ε)(y)e^(−ik xhat·y)] dS_y.       (1)
+
+The second term is interpreted by Sobolev duality. The first can
+likewise be interpreted by duality or ordinary integration.
+For every nonnegative integer m, all observation-direction
+derivatives of the two kernels through order m are smooth in y,
+with their relevant Sobolev norms bounded uniformly for
+xhat∈S². Differentiating (1), using finitely many sphere charts,
+and applying the dual norm bounds therefore gives
+
+    ||E_ε∞||_(C^m(S²))
+       ≤ C_(m,Σ,k) (||φ_ε||_(H^(1/2))
+                         +||T_Σφ_ε||_(H^(−1/2)))
+       ≤ C'_(m,Σ,k)||φ_ε||_(H^(1/2)) → 0.              (2)
+
+Thus the physical far-field difference quotient converges to
+V∞ in every C^m norm. The constants may depend on m; uniformity
+over all m at once is neither asserted nor needed for the usual
+C∞ topology.
+
+Apply this argument separately to the two real shape paths in
+Theorem C. Their outgoing derivatives are the same field V.
+Their base scattered fields are both zero. Subtracting the two
+relations (2) proves
+
+    ||u_(D_ε)∞ − u_(H_ε)∞||_(C^m(S²)) = o(|ε|)
+        for every fixed m≥0.
+
+This is exactly the stated smooth-topology first-order equality.
+It gives no equality at nonzero ε and no nonlinear continuation.
+
+The primary proof used here is Kirsch (1993), Theorem 2.1,
+printed pp. 83–87: fixed-domain H¹ convergence appears at the
+end of p. 86 and start of p. 87, with the material/Eulerian
+identification and far-field representation at pp. 85–87.
+[Direct primary PDF](https://people.math.ethz.ch/~hiptmair/Seminars/SHAPECALC/Papers/KIR93.pdf).
+The C^m estimate (2) is the explicit deduction from that proof
+and the smooth fixed-sphere far-field kernel, rather than a
+verbatim claim about the topology in Kirsch's theorem statement.
+
+```
+
+
+# Complete accompanying file: SOURCE_AUDIT.md
+
+```text
+# Primary source scope
+
+Checked during continuation006 on 2026-09-08 UTC.
+Only URLs, exact locators and our own source-scope notes are stored here;
+no downloaded publisher PDF or full extracted paper is included.
+
+## Kirsch: the physical shape derivative
+
+Andreas Kirsch, The domain derivative and two applications in inverse
+scattering theory, Inverse Problems 9 (1993), 81–96.
+[Primary paper PDF](https://www.sam.math.ethz.ch/~hiptmair/Seminars/SHAPECALC/Papers/KIR93.pdf).
+
+Theorem 2.1 is on printed page 83; its fixed-domain variational proof
+continues through pages 83–87. Section 2 was read from the full primary
+PDF, including the three-dimensional setting and the complete Dirichlet
+shape term. The applied result is differentiability under real C²
+boundary perturbations: the derivative is outgoing and its boundary
+trace is the negative normal speed times the base normal derivative.
+The paper's far-field conclusion is also used.
+
+The incident-field variation and the Herglotz base in this packet are
+handled by linearity and integration of that fixed-incident formula.
+This extension is explained in both manuscripts; it is not presented
+as a separately quoted theorem from Kirsch. It supplies no nonlinear
+implicit-function theorem for equal-data obstacle pairs.
+
+The first primary PDF retrieval succeeded. Two later confirmation opens
+returned a web-tool Internal Error; those failures do not add source
+evidence, and no claim is made that they independently reread the PDF.
+
+## NIST DLMF: exact spherical identities
+
+[Section 10.49](https://dlmf.nist.gov/10.49), specifically equations
+10.49.3 and 10.49.5, gives the j_0,j_1,y_0,y_1 initial formulas.
+Equation 10.49.6 fixes the outgoing h_l convention.
+
+[Equations 10.49.17–18](https://dlmf.nist.gov/10.49.E18) give the exact
+finite positive-coefficient expansion for j_l(z)²+y_l(z)².
+For positive real z this equals |h_l(z)|². The formulas, including
+their factorial coefficients and summation limits, were read directly.
+The manuscript derives its uniform upper and lower Hankel bounds from
+these exact identities; the exponential inequalities are our estimates.
+
+[Equations 10.51.1–2](https://dlmf.nist.gov/10.51) supply the three-term
+recurrence and the derivative recurrence, for the spherical j,y,h
+families. These were directly checked again before freezing.
+The certificate uses their exact initial values and recurrence in
+interval arithmetic.
+
+The general large-radius convention is also consistent with
+[Section 10.52](https://dlmf.nist.gov/10.52). The proof obtains outgoing
+convergence through the spherical exterior Dirichlet solution, not by
+an unproved interchange of an infinite angular sum and a pointwise
+large-radius asymptotic.
+
+No source asserts the new infinite coupled inverse, the polar
+reconstruction, or a nonlinear plane-wave continuation. Those claims
+have exactly the proofs and limits written in this packet.
+
+```
+
+
+# Complete accompanying file: SOURCE_ACCESS_SUPPLEMENT.md
+
+```text
+# Successful direct access to the Kirsch primary source
+
+Supplement recorded on 2026-09-08 UTC. The frozen manuscripts,
+SOURCE_AUDIT.md and their original checksums are preserved.
+
+The previously cited ETH URL redirects to:
+[Kirsch's complete primary paper](https://people.math.ethz.ch/~hiptmair/Seminars/SHAPECALC/Papers/KIR93.pdf).
+Opening that final URL directly also succeeds with the web tool.
+
+An actual urllib.request retrieval, using the existing bundled Python,
+returned HTTP 200 and a 596291-byte PDF with 17 pages. Its SHA256 is
+
+    626e3d69b0ce94f6a7f8d0584d29c048a16994e642444cfb721ea7303cd48e34
+
+The completed UTF-8 extraction at 2026-09-08T18:43:22.953073+00:00
+has process exit code zero. All printed pages 82–88 were then read
+from that extraction; page hashes and exact zero-based PDF indices
+are in SOURCE_ACCESS_UTF8_20260908.json. The PDF and extracted
+full text were kept in memory and were not saved to the public
+research directory. No local full-PDF copy is asserted.
+
+The original access attempt had already retrieved and hashed the
+same PDF successfully, but printing its later page text under
+Windows GBK raised UnicodeEncodeError and the process exited one.
+Its access metadata remains in SOURCE_ACCESS_20260908.json.
+The separate UTF-8 run preserves this distinction; it does not
+rewrite the earlier metadata as a successful complete printout.
+The final check_kirsch_access.py accepts a fresh output filename
+and must be run with Python -X utf8 on this host.
+
+Printed page 83, PDF index 3, was additionally rendered directly
+from the in-memory PDF with the already installed pypdfium2
+library and visually inspected. Formula (2.5) explicitly has the
+homogeneous exterior Helmholtz equation, boundary trace
+u′=−(A·ν)∂νu_0, and outgoing radiation condition. The statement
+assumes a C² boundary and a real C² deformation field. The proof
+explicitly treats dimension three. No screenshot file or full
+publisher page has been added to this public packet.
+
+A first attempt at this memory rendering found that fitz was
+not installed and exited one. No installation was attempted;
+the existing pypdfium2 renderer succeeded. This rendering
+failure has no bearing on the source formula or certificate.
+
+Printed pp. 84–87 give the fixed-sphere exterior DtN variational
+formulation, compact perturbation and invertibility, the
+identity deformation outside its support, H¹ convergence of
+the material difference quotient, and the Eulerian correction.
+Printed p. 87 establishes the complete Dirichlet trace and
+outgoing field. Printed p. 88 adds convergence on compact
+exterior sets. FAR_FIELD_TOPOLOGY_ADDENDUM.md supplies the
+explicit smooth far-field norm deduction needed here.
+
+The fixed-incident theorem is used through its actual linear
+variational proof for the smooth Herglotz base and the linear
+incident perturbation. It does not state or prove a nonlinear
+equal-data continuation. No extra assumptions from Kirsch's
+later inverse-map discussion or Lemma 2.2 are used.
+
+```
+
+
+# Complete accompanying file: HIGHER_ORDER_ASYMPTOTIC_NOTE.md
+
+```text
+# Separate higher-order research note: exact first-order tail and quadratic load
+
+Author derivation after the first-order packet was frozen.
+No second-order numerical calculation or obstruction theorem is claimed.
+This note does not change either first-order proof.
+
+Use precisely the notation of COMPLEX_L1_FIRST_ORDER_CONSTRUCTION.md,
+except write ξ=a/b for the radius ratio and β=b/ξ=b²/a.
+The infinite first-order coefficients already constructed there satisfy
+the asymptotic formula
+
+    Y_j = C (−i)^j β^j/(2j−3)!! [1+O(1/j)],
+    C = ξ/[2b²(1−ξ²)] > 0,                              (1)
+
+as j tends to infinity through either parity. In particular this is
+a nonzero asymptotic for the actual infinite solution, not a statement
+about a finite truncation.
+
+To verify it, for each fixed positive z the exact integral/power series
+and positive Hankel-square bounds in the frozen proof give
+
+    j_j(z)=z^j/(2j+1)!! [1+O(1/j)],
+    h_j(z)=−i(2j−1)!! z^(−j−1) [1+O(1/j)].
+
+The sign of y_j used here can be justified without a branch assumption:
+on 0<z≤b the bound for j_j is eventually smaller than the leading
+lower bound for |h_j|, so y_j cannot vanish there; its small-z sign
+is negative. The estimates are uniform on the fixed interval [a,b].
+Consequently
+
+    e_j = ξ^(j−1)(ξ²−1)[1+O(1/j)],
+    R_(j−2) = (−i)^(j−2)b^(j−2)/
+                  [2(2j−3)!!] [1+O(1/j)],
+    R_j/R_(j−2)=O(1/j²).
+
+The correction involving τ_j j_j(a) in R_j is smaller than its
+j_j(b) term by O(ξ^(2j+1)). Hence q_j has the quotient asymptotic
+R_(j−2)/e_j. The frozen tail-row estimate gives
+
+    |S_j−q_j| ≤ 30j H_(j−2)^* ||S||∞.
+
+Dividing this estimate by the above nonzero asymptotic for |q_j|
+leaves at most a fixed exponential times a polynomial divided by
+(2j−5)!!, which tends to zero faster than every geometric sequence.
+Thus S_j/q_j→1 with an error negligible compared with 1/j.
+Also S_(j+2)/S_j=O(1/j²). Substitution of Y_j=S_j−S_(j+2)
+now gives (1), with its displayed constant and phase.
+
+Equivalently, comparison with j_j(β) gives
+
+    Y_j = C(2j+1)(2j−1)(−i)^j j_j(β)[1+O(1/j)].          (2)
+
+This displays the effective first-order tail scale β=b²/a, which
+is larger than b. It does not by itself determine the indicator
+function of an entire angular sum, or prove that any quadratic
+combination of such sums has a nonzero leading coefficient.
+
+There is also an exact useful reduction of the actual quadratic load.
+For the additive first-order field W_p=plane+V, let t=θ_z,
+s²=1−t², and at either sphere R write
+
+    W_p(Rθ)=s² conjugate(K_R(t))+Ψ² K_R(t),
+    ∂r W_p(Rθ)=P_R(t)+Ψ² L_R(t),
+    f_R=−[Ψ K_R+conjugate(Ψ)conjugate(K_R)]/κ_R.
+
+Here, with T_l(R)=h_l(R)/h_l(a) and λ_l(R)=h_l'(R)/h_l(R),
+
+    K_R=Σ_(l≥2)T_l(R)Y_l P_l'',
+    L_R=Σ_(l≥2)λ_l(R)T_l(R)Y_l P_l'',
+
+and P_R is the exact derivative of the azimuth-zero part of W_p.
+If T_R^(0) denotes the outgoing sphere DtN restricted to azimuth zero,
+then
+
+    P_R=T_R^(0)(s² conjugate(K_R))+G_R,
+    G_R=∂r plane−T_R^(0)(plane|_R)
+       =Σ_(l≥0) [−i(2l+1)i^l/(R² h_l(R))]P_l(t).       (3)
+
+The last equality is exactly the spherical Wronskian
+j_l h_l'−j_l' h_l=i/R², with no asymptotic replacement.
+
+Multiplying the actual fields gives
+
+    Q_R=f_R∂rW_p
+      =−κ_R^−1 {
+          conjugate(Ψ)conjugate(K_R)P_R
+          +Ψ[K_R P_R+s²conjugate(K_R)L_R]
+          +Ψ³ K_R L_R }.                              (4)
+
+Thus the central m=1 phase forcing, after division by Ψ in that
+single smooth sector, is exactly
+
+    −κ_R^−1 Im[K_R P_R+s²conjugate(K_R)L_R].             (5)
+
+Formula (4) is globally expressed in Cartesian angular coordinates;
+the factors are entire functions of t. It does not discard a pole
+condition. In particular a prospective second-order solution must
+still satisfy the full smooth boundary equation, not only (5).
+For interpolation W=W_p−U_0, Q acquires the additional term
+−κ_R f_R Ψ, which is a real multiple of κ_R Ψ and is absorbed
+by the real second-order displacement. Formula (5) is unchanged.
+
+The root's m=1 resonant compatibility is a conserved annular flux
+identity; it must not be counted again as a new obstruction.
+For nonresonant high degrees the actual coefficient test has to use
+the full load (3)–(5), including cancellations between the two
+quadratic terms and the physical plane residual G_R.
+Neither the asymptotic (1) nor an upper bound for products rules
+out such cancellations. Establishing a nonzero asymptotic for the
+two-radius combination of (5), strong enough to contradict outgoing
+smoothness, remains an open step in this note.
+
+```
+
+
+# Complete accompanying file: ACTUAL_PRODUCT_REDUCTION.md
+
+```text
+# Actual second-order central load: exact cancellation and carrier asymptotics
+
+Bounded author-side research, continuation006. The first-order packet is
+unchanged. This note proves an exact reduction of the actual central load
+and growth of its two forward carrier functions. It does not prove
+noncancellation of the full two-radius defect, or a second-order obstruction.
+
+## 1. Exact load and real DtN commutator
+
+Use the exact infinite first-order solution from
+../shape_incidence_continuation/COMPLEX_L1_FIRST_ORDER_CONSTRUCTION.md.
+Write ξ=a/b, β=b²/a, Ψ=θ_x+iθ_y, t=θ_z and s²=1−t².
+At R=a,b put κ_R=j_1'(R), and write
+
+    K_R(t)=Σ_(l≥2)Y_l [h_l(R)/h_l(a)] P_l''(t),
+    L_R(t)=Σ_(l≥2)λ_l(R)Y_l[h_l(R)/h_l(a)]P_l''(t),
+    λ_l(R)=h_l'(R)/h_l(R)=C_l(R)+iJ_l(R).
+
+For an entire function F, F#(t)=conjugate(F(conjugate(t))).
+Let C_R^(0) be the real diagonal operator with eigenvalues C_l(R)
+in the P_l basis, and let C_R^(2) have the same eigenvalues in the
+P_l'' basis. The latter convention means the physical m=2 factor
+s²e^(2iφ) is factored out. Define J_R^(0),J_R^(2) similarly.
+All functions to which these operators are applied here have
+supergeometrically decaying angular coefficients, so every series
+and product below converges on each compact complex t set.
+
+The actual derivative of the azimuth-zero part is
+
+    P_R=(C_R^(0)+iJ_R^(0))(s² K_R#)+G_R,
+    G_R=Σ_(l≥0) [−i(2l+1)i^l/(R²h_l(R))]P_l(t).       (1)
+
+The Wronskian proves (1) exactly, including its phase.
+The central m=1 forcing in the positive basis
+sqrt(1−t²)P_l'(t) is the entire real-on-real function
+
+    q_R(t)=−[K_R P_R+s²K_R# L_R
+                  −K_R# P_R#−s²K_R L_R#]/(2iκ_R).    (2)
+
+Its Legendre-derivative coefficients are the q_R,l appearing in the
+independent range audit. The interpolation correction −U_0 changes
+the full quadratic load by a real multiple of κ_R Ψ and leaves (2)
+unchanged.
+
+Define the real-coefficient commutator
+
+    D_R F=C_R^(0)(s²F)−s²C_R^(2)F.                    (3)
+
+Splitting (2) by (1) gives exactly q_R=q_R^C+q_R^J+q_R^G, where
+
+    q_R^C=−[K_R D_R K_R#−K_R# D_R K_R]/(2iκ_R),
+
+    q_R^J=−[K_R J_R^(0)(s²K_R#)
+                +K_R# J_R^(0)(s²K_R)
+                +s²K_R# J_R^(2)K_R
+                +s²K_R J_R^(2)K_R#]/(2κ_R),
+
+    q_R^G=−[K_R G_R−K_R# G_R#]/(2iκ_R).             (4)
+
+These signs follow by conjugating the factor i in each radiation term.
+In particular the large symmetric real-DtN contribution cancels
+identically. It is incorrect to estimate that contribution from one
+of its two products alone.
+
+The triangular identity for Q_m=s²P_m'' gives the exact polynomial
+formula
+
+    D_R(P_m'') =
+      2 Σ_(0≤j<m, j≡m mod 2)
+         (2j+1)[C_j(R)−C_m(R)]P_j.                  (5)
+
+Its degree is at most m−2. The degree-m term in C_R^(0)Q_m has
+canceled exactly against C_m Q_m. Formula (4), not a heuristic
+principal-symbol product, is the real part that remains to analyze.
+
+## 2. Exact forward-carrier asymptotics
+
+The actual infinite coefficients obey the asymptotic proved in
+../shape_incidence_continuation/HIGHER_ORDER_ASYMPTOTIC_NOTE.md:
+
+    Y_l=C(−i)^l β^l/(2l−3)!! [1+O(1/l)],
+    C=ξ/[2b²(1−ξ²)]>0.                              (6)
+
+For R=a define z_R=β and A_R=C; for R=b define z_R=b and A_R=Cξ.
+Since h_l(b)/h_l(a)=ξ^(l+1)[1+O(1/l)], the coefficients of K_R
+are A_R(−i)^l z_R^l/(2l−3)!![1+O(1/l)].
+
+The following asymptotics hold for the actual entire functions:
+
+    K_R(iT)=−2A_R z_R³ T exp(z_R T)[1+O(1/T)],
+
+    D_R K_R(iT)=−4A_R z_R²/R exp(z_R T)[1+O(1/T)],
+
+    (D_R K_R)(iT)/K_R(iT)
+              =2/(R z_R T)[1+O(1/T)],   T→+∞.      (7)
+
+Here the errors may be complex; the nonzero leading terms are real.
+They assert growth of these individual functions, not of q_R or N.
+
+Here are direct details avoiding an unsupported transfer from
+coefficient size to directional growth. Let
+c_l=(2l)!/(2^l(l!)²), the leading coefficient of P_l.
+At iT every term of i^(2−l)P_l''(iT) is nonnegative.
+The ratios of successive lower powers are bounded by
+l/(2mT²), so for l≥2,
+
+    P_l''(iT)=i^(l−2)l(l−1)c_lT^(l−2) E_l(T),
+    1≤E_l(T)≤exp(l/(2T²)).                          (8)
+
+Thus all leading terms from (6) have the same negative phase.
+The identity
+
+    c_l/(2l−3)!!=(2l−1)/l!
+
+reduces their sum to
+
+    −A_R T^−2 Σ_(l≥2)(2l−1)l(l−1)(z_RT)^l/l!
+      =−A_R[2z_R³T+3z_R²]exp(z_RT).                (9)
+
+The E_l(T) factor changes this by a relative O(1/T): its upper
+bound merely replaces z_RT by z_RT exp(1/(2T²)).
+The coefficient error O(1/l) in (6) also changes the weighted
+exponential sum by a relative O(1/T). Finitely many coefficients
+contribute only a polynomial and hence do not affect (9).
+This proves the first line of (7).
+
+For the second line, the exact derivative recurrence and the
+large-order Hankel bounds give
+
+    C_l(R)=−(l+1)/R+O(1/l).
+
+In (5), the highest term is therefore
+2(2l−3)(2/R+O(1/l))P_(l−2). Lower terms have successive even
+degree drops; at iT their total relative size is O(1/T²) in the
+exponentially relevant window l comparable to z_RT.
+Indeed |C_j−C_l|≤M_R(l−j+1) for all j≤l and
+c_j/c_(l−2) is bounded by a constant times
+2^(j−l+2)sqrt(l/(j+1)); the geometric factor T^(j−l+2)
+makes the lower even-degree sum O(1/T²).
+The finitely many low modes and the tails of the weighted
+exponential sum can be bounded by the same positive sums used
+in (8)–(9).
+
+The exact leading-coefficient ratio is
+
+    c_(l−2)/c_l=l(l−1)/[(2l−1)(2l−3)].
+
+Thus the highest term of D_R(P_l'') is, relative to P_l''(iT),
+2[C_(l−2)−C_l]/(2l−1)
+=2/(Rl)[1+O(1/l)]. Weighted summation in (9) replaces 1/l
+by 1/(z_RT)[1+O(1/T)]. This proves the other lines of (7).
+
+## 3. The remaining cancellation is explicit
+
+At points iT where K_R is nonzero, (4) can be written exactly as
+
+    q_R^C(iT)=−K_R(iT)/(2iκ_R) ·
+       [D_R K_R#(iT)
+             −((D_R K_R)(iT)/K_R(iT))K_R#(iT)].    (10)
+
+Although (7) controls the quotient in (10), it does not supply a
+lower bound for its bracket. Neither (6) nor (7) rules out
+substantial cancellation in that bracket. The radiation and plane
+terms in (4) must also be included.
+
+Moreover the entire defect relevant to an outgoing second derivative is
+
+    N(t)=Σ_(l≥2)[Re(τ_l)q_a,l−q_b,l]P_l'(t).
+
+The Re(τ_l) multiplier acts on the product's output coefficients.
+It cannot be moved separately onto its two input factors. Its
+leading geometric factor ξ^(l+1) compresses the inner forward
+carrier scale β to ξβ=b, which is exactly the outer scale.
+Therefore unequal single-radius carrier exponents do not, by
+themselves, exclude cancellation in N.
+
+In the leading homogeneous model, replacing transfer multipliers by
+ξ^(l+1) and C_l by −(l+1)/R suggests a useful sign: the commutator
+product has output degree two below the uncanceled product, and
+its relative two-radius factor is ξ^5 κ_a/κ_b<0.
+The derivatives κ_a and κ_b have opposite signs at these successive
+j_1 zeros. This model suggests reinforcement. It is not a theorem
+about N: subleading transfer terms acting on the slowly growing
+conjugate factor and the possible cancellations in (10) have not
+been bounded here. The model must not replace those estimates.
+
+## 4. Exact scope of the bounded numerical test
+
+The accompanying new probe evaluates the actual finite first-order
+central functions on the imaginary t axis. It does not repeat the
+root's large-degree coefficient test. It retains all C,J,G terms
+in (4) and records their recombination residual.
+Both runs used existing Python/Arb and exited zero; no package was
+installed. Neither run encloses the error from the infinite
+first-order angular tail, so neither is an existence or growth
+certificate.
+
+The first run used cutoff 384 at T=1,2,4,8,16. At the inner sphere
+T=16 suffered severe cancellation error from this finite truncation:
+log|K_a#(16i)| was about 160.27 and log|q_a(16i)| about 373.02.
+The single follow-up at cutoff 768, restricted to T=8,16, changed
+those to 36.39 and 252.76. Both cutoffs agreed at T=8.
+The initial apparent large value is preserved and expressly not
+accepted as an approximation to the infinite function.
+
+At cutoff 768 the inner T=8 and 16 values give
+log|K_a| about 112.07 and 218.92, while log|K_a#| is about
+28.71 and 36.39. The corresponding outer q values have log
+magnitudes about 86.13 and 155.99. These observations suggest a
+forward exponential carrier times a slower conjugate contribution,
+but they prove no growth law. No additional numerical queue is
+proposed on the strength of these point values.
+
+The independent range theorem says a smooth outgoing second
+derivative would force N to have at most order-one-half growth.
+This note neither establishes that condition nor disproves it.
+The open step is a nonzero lower bound for the actual two-radius
+combination of (4), with its slowly growing factors and transfers.
+The unrestricted original inverse-obstacle Goal remains unresolved.
+
+```
+
+
+# Complete accompanying file: UNIFORM_SUMMATION_SUPPLEMENT.md
+
+```text
+# All-index proof of the two single-carrier asymptotics
+
+This independent supplement supplies the uniform summation details for section 2 of the frozen `ACTUAL_PRODUCT_REDUCTION.md`. It does not change that source. It proves the stated asymptotics for each fixed R in {a,b}; no assertion uniform in varying R or about the reflected factor or full product defect is made.
+
+## 1. Statement
+
+Fix R>0, A>0, z>0. Put c_l=(2l)!/[2^l(l!)^2], the leading coefficient of P_l. Suppose
+
+`alpha_l=A(-i)^l z^l/(2l-3)!! (1+eta_l)`, l>=2,
+
+where eta_l=O(1/l), possibly complex. Define
+
+`K(t)=sum_{l>=2} alpha_l P_l''(t)`.
+
+Let real C_l satisfy `C_l=-(l+1)/R+O(1/l)` at large l, with finite values for all l>=0. Define D on this series by
+
+`D(P_l'')=2 sum_{0<=j<l, j=l mod 2}(2j+1)(C_j-C_l)P_j`.
+
+Then, as T tends to positive infinity,
+
+`K(iT)=-2Az^3 T exp(zT)(1+O(1/T))`,
+
+`DK(iT)=-(4Az^2/R) exp(zT)(1+O(1/T))`.
+
+All constants may depend on the fixed data. The second quotient follows:
+
+`DK(iT)/K(iT)=2/(RzT)(1+O(1/T))`.
+
+The assumptions hold for the actual infinite coefficients and real outgoing DtN values in the frozen candidate, as checked in `AUDIT.md`. Factorial decay makes these series and their products locally uniformly convergent as entire functions.
+
+## 2. Positive polynomial bounds on the imaginary ray
+
+For T>=1, write
+
+`P_n(iT)=i^n c_n T^n E_n^0(T)`,
+
+`P_l''(iT)=i^{l-2}l(l-1)c_l T^{l-2} E_l^2(T)`.
+
+The alternating real coefficients of a Legendre polynomial are made positive by these phases. The exact coefficient formula gives the ratio of the p-th lower term to the preceding term in P_n as
+
+`(n-2p+2)(n-2p+1)/[2p(2n-2p+1)T^2]`.
+
+For P_l'' the numerator is instead `(l-2p)(l-2p-1)`, with the same denominator at n=l. Each ratio, when its term is present, is at most n/(2pT^2), respectively l/(2pT^2). Thus
+
+`1<=E_n^0(T)<=exp(n/(2T^2))`,
+
+`1<=E_l^2(T)<=exp(l/(2T^2))`.
+
+These estimates hold for every index, including indices much larger than T. In particular one need not discard a high-index region or interchange an uncontrolled saddle limit.
+
+The exact leading-coefficient relation also yields, for 0<=j<=m,
+
+`c_j/c_m <= B 2^{j-m} sqrt((m+1)/(j+1))`
+
+with a universal constant B. Indeed
+
+`c_j/c_m=2^{j-m} product_{n=j+1}^m [n/(n-1/2)]`,
+
+and its extra logarithm is at most `sum_{n=j+1}^m 1/(2n-1)`. Comparing this decreasing sum with an integral gives a bound `1+(1/2)log[2(m+1)/(j+1)]`. Hence B=e sqrt(2) suffices; j=m is immediate.
+
+## 3. Sum for K, with both errors controlled
+
+By enlarging the constant in the asymptotic, `|eta_l|<=M/l` may be assumed for all l>=2: finitely many initial coefficients cause no problem because their leading comparison coefficients are nonzero.
+
+Set x=zT and s=1/(2T^2). Using `c_l/(2l-3)!!=(2l-1)/l!`, the exact leading sum is
+
+`-A T^-2 sum_{l>=2}(2l-1)l(l-1)x^l/l!`
+
+`=-A T^-2(2x^3+3x^2)exp(x)`.
+
+This identity follows either by applying x d/dx to exp(x) three times or by the factorial moments of the exponential series; no saddle approximation is involved.
+
+Replacing E_l^2 by 1 introduces an absolute error bounded by A T^-2 times the difference between this positive polynomial-exponential sum at u=x exp(s) and at x. Since u-x=O(1/T), and u/x=1+O(1/T^2), the relative error is O(1/T).
+
+The coefficient error is bounded by
+
+`AM T^-2 sum_{l>=2}(2l-1)(l-1)u^l/l!`.
+
+This is O(T^-2 u^2 exp(u)), compared with a leading magnitude of order T^-2 x^3 exp(x), so its relative size is O(1/T). It also controls the product of the coefficient and polynomial errors. Hence the first claimed asymptotic follows. The finite starting-index adjustments, if separated instead, would only be polynomials and exponentially negligible.
+
+## 4. Uniform bound for the lower terms of D(P_l'')
+
+The C_l hypothesis implies the two bounds
+
+`C_{l-2}-C_l=(2/R)(1+epsilon_l)`, `|epsilon_l|<=M/l`, l>=2,
+
+and
+
+`|C_j-C_l|<=M_R(l-j+1)`, 0<=j<=l.
+
+The finitely many small indices are included by increasing the constants. No sign of an individual small-index difference is assumed.
+
+Put m=l-2 and
+
+`B_l(T)=(4/R)(2l-3)c_m T^m >0`.
+
+The highest j=m summand in D(P_l'')(iT) is exactly
+
+`i^m B_l(T)(1+epsilon_l)E_m^0(T)`.
+
+For each lower summand j=m-2n, n>=1, divide its magnitude by B_l(T). The coefficient-ratio bound above, `|C_j-C_l|<=M_R(2n+3)`, and
+
+`[(2j+1)/(2m+1)]sqrt((m+1)/(j+1))<=2`
+
+give an upper bound
+
+`M(2n+3)(4T^2)^(-n) exp(ms)`.
+
+For T>=1, the sum over every n>=1 is at most `M' T^-2 exp(ms)`, since the positive geometric series and its first moment converge uniformly when 1/(4T^2)<=1/4. Thus for all l>=2,
+
+`D(P_l'')(iT)=i^m B_l(T)[(1+epsilon_l)E_m^0(T)+r_l(T)]`,
+
+`|r_l(T)|<=M' T^-2 exp(ms)`.
+
+This is an all-index bound. In particular it covers the entire weighted tail that was only briefly mentioned in the author text.
+
+## 5. Exact exponential summation for DK
+
+The key identity is
+
+`(2l-3)c_{l-2}/(2l-3)!!=1/(l-2)!`.
+
+Consequently the ideal highest-monomial sum, after multiplication by the leading alpha_l and its phase, is exactly
+
+`-(4A/R) sum_{l>=2} z^l T^{l-2}/(l-2)!`
+
+`=-(4Az^2/R)exp(x)`.
+
+Using m=l-2, the full expression is
+
+`DK(iT)=-(4Az^2/R) sum_{m>=0} x^m/m!`
+
+`  * (1+eta_{m+2})[(1+epsilon_{m+2})E_m^0(T)+r_{m+2}(T)]`.
+
+Both coefficient corrections are O(1/(m+2)); their product satisfies the same bound. Their sum, including the E factor, is controlled by
+
+`M sum_{m>=0} u^m/[m!(m+2)] <= M exp(u)/u`,
+
+where the inequality follows by writing the sum as `integral_0^1 t exp(ut) dt`. Since u=x exp(s), this is O(exp(x)/T).
+
+The E_m^0-1 contribution is at most `exp(u)-exp(x)=O(exp(x)/T)`. The all-index lower-j remainder sums to at most `M T^-2 exp(u)=O(exp(x)/T^2)`. All sums here are positive absolute majorants over the complete index range. This proves the second asymptotic, including uniform control of its infinite tails.
+
+The K leading term is nonzero, so K(iT) is nonzero for all sufficiently large T, even with complex errors. Dividing the two asymptotics proves the quotient assertion.
+
+## 6. The precise omitted factor in the original abbreviated ratio
+
+For the highest j=l-2 term compared with the full P_l''(iT), the exact ratio is
+
+`[2(C_{l-2}-C_l)/(2l-1)] * [E_{l-2}^0(T)/E_l^2(T)]`.
+
+The first bracket alone is the exact ratio of highest monomial coefficients. In a window l comparable to T, the second bracket equals 1+O(1/T), so its omission does not change the claimed asymptotic. Sections 4–5 supply a proof that does not need to choose such a window at all.
+
+## 7. What this supplement does not infer
+
+Neither the O(1/l) coefficient asymptotic nor the one-ray estimates control K#(iT), D K#(iT), their bracket in the exact product formula, or the output-coefficient transfer between the two radii. Those expressions involve alternating sums and potential cancellation. No slowly-growing-conjugate premise is accepted here. No numerical probe is used in this proof. There is no conclusion about failure of the actual second-order outgoing range or about the original obstacle conjecture.
+
+```
+
+
+# Fresh complete verification boundary
+
+Independently verify the ENTIRE exact eight-point statement and ALL complete supplied proofs, including the full first-order construction and infinite certificate dependency, all-mode real phase kernel, second-order Taylor/Fredholm conditions, exact necessary-and-sufficient isolated central outgoing range, actual weighted current and entire-growth necessity, invariance under all homogeneous first derivatives, exact artificial nonrange forcing and auxiliary Herglotz family, actual infinite Y coefficient asymptotics, C/J/G product reduction and both single-carrier asymptotics. No previous PASS or reviewer opinion is a premise. Rerun the supplied finite Arb and exact angular checks with existing tools, retaining full outputs and source bindings. The complete uniform summation supplement corrects the omitted Legendre E ratio in the abbreviated original product text BEFORE this first native submission; examine it as part of the submitted proof, with all-index error bounds. Frozen original exposition is retained transparently. Finite large coefficients, numerical complex-ray probes, principal homogeneous model signs and conjectured slow reflected factors are explicitly NOT premises. Do not claim actual second-order failure, nonlinear equality, plane endpoint or original uniqueness. Check central-block sufficiency only in its stated divisible axisymmetric class; no promotion to full outgoing solvability. No install/upgrade/reset/paid fallback. Report any substantive gap or error without silently adding hypotheses or replacing an invalid argument. Original Goal remains UNRESOLVED.
+
+```
+
+
+# Fresh complete verification boundary
+
+Independently verify the entire exact six-point new theorem and the complete TRIPLE_FACTORIAL_DECOMPOSITION proof, including actual HS=q bootstrap, fixed-index and parity-tail factorial classes, real Neumann transfer and geometric denominator bounds, all exact Wronskian identities, explicit nonpolynomial R_rad and its all-tail logarithmic lower-growth constant, exact quadratic cross terms and parity, A5 OUTPUT-transfer error, and ordinary Borel representation/essential singularity. The appended full earlier proof packet supplies ALL carrying first-order, infinite inverse/certificate, actual product and asymptotic dependencies in complete text, including the all-index summation correction. Its historical fresh-boundary paragraph is context only, not a new instruction to expand this six-point claim; no earlier PASS or reviewer outcome is supplied or usable as a premise. Recheck the complete carrying dependencies and numerical certificate as needed using existing tools only. Do not equate coefficientwise products with angular function multiplication. Do not discard A3 factors in products with exponential carriers. Do not infer an actual N growth lower bound or nonrange from R_rad being nonzero; the two are different exact functions. No second-order obstruction, nonlinear equality, pure-plane endpoint, original uniqueness or original pair is asserted. Report every real mathematical gap explicitly without silently repairing assumptions. No install/upgrade/reset/purchase/paid fallback.
+
+```
+
+
+# Fresh complete verification boundary
+
+Independently verify all four complete new statements A-D and the full proof, including jointly entire kernel and exact Borel action on a completed product, derivative-Legendre normalization, uniform full radial hypergeometric tail with negative half-integer parameter, all-index angular estimates, complete Poisson tails and c1/c2, the mixed-carrier theorem with complex relative coefficient error and positive Taylor comparison, all alternating Gegenbauer projection terms and all-index ratio estimate, actual R_rad identification, and the permissible finite-cutoff reflected-ray countertest. Also check the complete supporting z=b product identity without division by low resonant j_1(a). The appended complete M35 proof packet includes the entire M34/first-order proof/code/certificates and corrected whole-index asymptotics; historical scope paragraphs in those dependencies do not redefine this request. No prior verdict is a mathematical premise. Replay exact code using existing runtime, inspect full carrying arguments as needed. Do not infer actual N noncancellation, a second-order obstruction, any nonlinear equal-data family, pure-plane endpoint, unrestricted original uniqueness or a distinct physical pair; none is claimed. Report all actual errors and gaps instead of silently strengthening assumptions. No installs, upgrades, reset/purchase, paid fallback, B or Goal actions.
+
+```
+
+
+# Complete accompanying file: ACTUAL_N_FULL_TAIL_COUNTERTEST_FROZEN.md
+
+```text
+# Actual central defect: an infinite-tail enclosure and a failed sign bridge
+
+Complete bounded author candidate, continuation_007. The computation
+concerns the exact full first-order field, not a replacement analytic
+forcing. It disproves two specified sign extrapolations and establishes
+large necessary second-order coefficients. It does not establish an
+asymptotic law, failure of rapid decrease, or an original same-data pair.
+
+## 1. Exact object and complete dependencies
+
+Take k=1, d=e_z, the first two j_1 zeros a,b in
+(4493/1000,4494/1000) and (7725/1000,7726/1000), and the exact
+infinite first-order solution S,Y of M33. Its complete author proof
+is ../../continuation_006/shape_incidence_continuation/
+COMPLEX_L1_FIRST_ORDER_CONSTRUCTION.md, SHA256
+7981c6d507e0aaf211ca8a2c865c645b4a330a121b1cffbcf8759c93f9504b11.
+This is a carrying proof dependency, including its finite Arb inverse
+certificate and analytic infinite inverse. No verifier verdict is a premise.
+
+Put h_l=j_l+i y_l, τ_l=h_l(b)/h_l(a), κ_R=j_1'(R),
+α_a,l=Y_l, α_b,l=τ_lY_l. With B the exact triangular operator
+
+    (Bu)_j=−j(j−1)u_j+2(2j+1)Σ_(l>j,l≡j mod 2)u_l,
+
+define the actual entire functions
+
+    K_R=Σ α_R,lP_l'',
+    λ_R,l=h_l'(R)/h_l(R),    L_R=Σ λ_R,lα_R,lP_l'',
+    g_R,l=−i(2l+1)i^l/[R²h_l(R)],
+    P_R=Σ [λ_R,l(B bar(α_R))_l+g_R,l]P_l.
+
+For F#(t)=bar(F(bar(t))), the full central load is
+
+    q_R(t)=−[K_RP_R+(1−t²)K_R#L_R
+                    −K_R#P_R#−(1−t²)K_RL_R#]/(2iκ_R).
+
+Use its derivative-Legendre coefficients q_R=Σ_(l≥1)q_R,lP_l',
+which are real. The exact completed-output defect is
+
+    n_l=Re(τ_l)q_a,l−q_b,l,
+    N=Σ_(l≥2)n_lP_l',
+    C_l=n_l/Im(τ_l), l≥2.                             (1)
+
+The complete M34 range proof shows Im τ_l>0 for l≥2 and that any
+smooth outgoing second-order central field must have inner boundary
+coefficients c_l=C_l−i q_a,l. Its positive angular convention is
+exp(iφ)sqrt(1−t²)P_l', with squared norm
+4πl(l+1)/(2l+1). The interpolation correction −U_0 leaves q_R
+unchanged. Every C,J,G contribution in the displayed q is retained.
+
+## 2. Precise conclusions
+
+The authoritative source/run is actual_N_interval_evaluation_v3.py
+and actual_N_interval_evaluation_v3.json. Its interval values imply:
+
+* At degree 75, q_a,75>0, q_b,75>0, and Re τ_75>0. Therefore the
+  two contributions Re τ_75 q_a,75 and −q_b,75 have opposite signs.
+  Their ratio is enclosed near −0.17435325. They partially cancel.
+* With m_l=(−1)^floor(l/2)n_l(2l−1)!!/b^l, m_77>0 but m_79<0.
+  More concretely, m_77 is near 7.54292995917·10^8 and m_79 is
+  near −1.97040727562·10^9, with disjoint signed interval enclosures.
+* |C_40|>10^41, |C_60|>10^70, and |C_80|>10^102.
+
+Thus the opposite signs of κ_a,κ_b do not force termwise
+reinforcement of the actual two-radius load at every high degree.
+The rule m_l>0 for all l≥40, suggested by its finite initial positive
+block, is also false for this actual field. These are countertests to
+specified proposed bridges, not retractions of a previously proved claim.
+The data do not exclude a different eventual sign rule with a later
+threshold; they motivate an oscillating endpoint model rather than
+using one fixed phase as a premise.
+
+For the canonical first derivative and either specified linear
+incidence path (additive plane or plane-minus-base interpolation),
+any purely outgoing second-order coefficient Z in the expansion
+U_ε=U_0+εW+ε²Z+o(ε²) would satisfy
+
+    ||Z(a·)||_(L²(S²))>10^103.                          (2)
+
+Indeed its l=80,m=1 component has absolute coefficient at least
+|C_80| and angular norm sqrt(4π·80·81/161)>10. Orthogonality
+prevents other degrees or azimuths from canceling this norm.
+There is no a priori upper bound contradicted by (2); a large finite
+coefficient does not contradict smoothness or rapid decrease.
+
+## 3. Explicit infinite inverse error
+
+Let F be the 128 indices 2,…,129 in their two parity blocks.
+Solve the exact finite principal system H_F S^F=q_F and extend S^F
+by zero. The Arb solve encloses this exact finite vector, and verifies
+||S^F||∞<M=10^6. Its roots are enclosed by 700 rational bisections
+inside the original M33 isolating intervals. The derivative r sin r
+has a fixed nonzero sign on each interval, so these are the same roots.
+
+The full M33 proof gives ||H^−1||∞<2000 and, for j≥128,
+
+    |e_j|>ξ^(j−1)/5,
+    row_j|H−I|≤30j H*_(j−2),
+    H*_l=8^(2l+1)/[(2l−1)!!(2l+1)!!],
+    30·130·H*_128<10^−200.                             (3)
+
+For clarity an explicit forcing bound, without an unspecified
+constant, is
+
+    |q_j|≤Q_j:=16^j/(2j−3)!!, j≥128.                  (4)
+
+To verify it, write r_j=(−i)^j[j_j(b)−bar(τ_j)j_j(a)]/2.
+For j≥126 the all-order M33 bounds give
+|τ_j|≤2ξ^(j+1) and |r_j|≤(3/2)8^j/(2j+1)!!.
+Use ξ>1/2 in (3), and note that the r_j bound is less than
+the r_(j−2) bound because 64/[(2j−1)(2j+1)]<1. Then
+|q_j|≤(15/128)16^j/(2j−3)!!<Q_j.
+
+The residual HS^F−q vanishes on F. Outside F, the only additional
+finite-vector entries occur in rows 130,131. Equations (3),(4)
+and monotonicity of Q_j give
+
+    ||S−S^F||∞≤ε_S:=2000[Q_130+10^−200 M].             (5)
+
+The program evaluates this exact positive bound; it is less than
+4.087·10^−96. In particular ||S||∞≤M_s=M+ε_S.
+
+## 4. All angular tails, including the physical G tail
+
+Set Y_l^F=S_l^F−S_(l+2)^F for 2≤l≤129 and zero elsewhere.
+For these finite indices |Y_l−Y_l^F|≤2ε_S. For l≥130,
+the exact row identity HS=q and (3),(4) give
+
+    |S_l|≤Q_l+30lH*_(l−2)M_s.
+
+Both terms decrease with l here. Consequently
+|Y_l|≤2[Q_l+30lH*_(l−2)M_s]. The ratios of the two weighted
+sequences (l+2)^5Q_l and (l+2)^5lH*_(l−2), respectively,
+are bounded above for all l≥130 by
+
+    (16/259)(133/132)^5 <1/8,
+    (131/130)(133/132)^5·64/(257·259) <1/8.
+
+Thus the full weighted difference is bounded by
+
+    E_Y:=Σ_(l≥2)(l+2)^5|Y_l−Y_l^F|
+       ≤2·128·131^5 ε_S
+          +(16/7)132^5[Q_130+3900H*_128 M_s].          (6)
+
+The positive Hankel-square formula implies |τ_l|≤1 for every l:
+each term in its squared modulus acquires at most the factor ξ²
+when the radius increases from a to b. The same formula shows
+|h_(l−1)(R)/h_l(R)|≤1; its coefficients increase with l.
+The radial derivative recurrence therefore gives |λ_R,l|≤l+2,
+including l=0 from h_0'/h_0=i−1/R.
+
+On the real interval [-1,1], |P_l|≤1 and
+|P_l''|≤(l+2)(l+1)l(l−1)/8. A column l of B, followed by
+multiplication by |λ_j|≤j+2 and absolute summation, is bounded
+by 5(l+2)^3: the top term is at most (l+2)^3 and the lower
+sum is at most 2(l+2)l². It follows that (6) controls all the
+K,L,P errors from replacing α_R by its finite counterpart.
+
+The genuine G tail must use the outer bound R<8 at both radii:
+
+    |g_R,l|≤(2l+1)8^l/(2l−1)!!,
+    Σ_(l≥130)|g_R,l|
+       ≤E_G:=(8/7)261·8^130/(259)!!.                  (7)
+
+The successive ratio is at most (8/261)(263/261)<1/8.
+Hence each of K,L,P is uniformly approximated on [-1,1] by
+the program's finite polynomial within
+
+    ε:=5E_Y+E_G<2.018·10^−82.                         (8)
+
+The finite P polynomial is constructed as λ B bar(α^F)+G^F
+at each radius, using the exact full boundary representation.
+It is not inferred by treating a truncated field as if it satisfied
+the second sphere's boundary equation exactly.
+
+## 5. Passing the full quadratic load and the completed output
+
+The program checks the real-interval triangle bounds
+||K^F||∞,||L^F||∞,||P^F||∞<B_0=10^5 at both radii.
+At a j_1 root, κ_R=cos R and |κ_R|=1/sqrt(1+R²)>1/9.
+Since |1−t²|≤1, ε<1, and q_R=−Im(K_RP_R+(1−t²)K_R#L_R)/κ_R
+on the real interval, direct subtraction of the two complete
+products gives
+
+    ||q_R−q_R^F||∞≤100 B_0 ε.                        (9)
+
+All mixed terms, and products of errors, are included in this bound.
+There is no transfer of an output multiplier onto an input factor.
+
+The coefficient projection has norm at most (2l+1)/3 for a
+uniform error, because |P_l'|≤l(l+1)/2,
+∫_(−1)^1(1−t²)dt=4/3, and the weighted squared norm of P_l'
+is 2l(l+1)/(2l+1). Thus
+
+    |q_R,l−q_R,l^F|≤(2l+1)100B_0ε/3.                (10)
+
+The code performs the finite polynomial products and the weighted
+projection integrals in Acb ball arithmetic, adds (10) to each real
+coefficient ball, and only then computes n_l and C_l by (1), using
+the actual spherical τ_l. The sign and lower-bound assertions in
+Section 2 are verified on those enlarged balls. This is the explicit
+bridge from a finite matrix and finite polynomial calculation to the
+actual infinite forcing.
+
+## 6. Execution and preserved preliminary versions
+
+The corrected v3 run used the already installed Python/FLINT runtime,
+2048-bit precision, and exited zero. Its full JSON records every
+root interval, error bound, finite function bound, and requested
+coefficient enclosure. No package was installed or native verifier
+process started by this worker.
+
+The initial v1 used a deliberately loose function bound 10^30;
+v2 tightened it to the directly checked 10^5 and tested the phase
+guess over degrees 40–84. During the proof audit an error in both
+preliminary G-tail formulas was found: they used 5^l at the outer
+radius, where 8^l is required. Their files and logs are preserved
+as preliminary calculations, not used as the accepted tail argument.
+Version v3 corrects that bound and its ratio test, reproduces all
+values, and binds the asserted conclusions to the corrected formula.
+The correction is author-side and preceded any native submission.
+
+The generic nonrange conclusion still requires an actual tail or
+growth theorem for N. The verified sign changes rule out the stated
+simple reinforcement and fixed-phase bridges. They do not rule out
+an oscillatory nonzero endpoint contribution or a different proof.
+
+```
+
+
+# Complete accompanying file: actual_N_interval_evaluation_v3.py
+
+```python
+"""Actual infinite central defect: finite interval values with an analytic tail.
+
+This is a direct mathematical calculation, not a native verifier process.
+Finite values do not imply failure of rapid decrease or an asymptotic law.
+"""
+from pathlib import Path
+from math import factorial
+import json, hashlib, datetime
+from flint import arb, acb, acb_mat, fmpq, ctx
+
+ctx.prec = 2048
+OUT = Path(__file__).resolve().parent
+N = 129
+TARGETS = (2, 12, 20) + tuple(range(40, 85))
+
+def df(n):
+    v = 1
+    for j in range(n, 0, -2): v *= j
+    return v
+
+def root(left, right):
+    lo, hi = fmpq(left), fmpq(right)
+    box = arb(arb((lo+hi)/2), arb((hi-lo)/2))
+    deriv = box*box.sin()
+    assert not deriv.contains(0)
+    def fun(x):
+        x = arb(x)
+        return x.sin()-x*x.cos()
+    flo, fhi = fun(lo), fun(hi)
+    assert flo*fhi < 0
+    for _ in range(700):
+        mid = (lo+hi)/2
+        fm = fun(mid)
+        assert not fm.contains(0)
+        if flo*fm < 0: hi = mid
+        else: lo, flo = mid, fm
+    return arb(arb((lo+hi)/2), arb((hi-lo)/2)), {'left':str(lo),'right':str(hi),'bisections':700}
+
+a,abox=root('4493/1000','4494/1000')
+b,bbox=root('7725/1000','7726/1000')
+
+def radial(r):
+    # Direct special-function evaluation avoids unstable small j_l subtraction.
+    jj=[(arb.pi()/(2*r)).sqrt()*r.bessel_j(arb(l)+arb(1)/2) for l in range(N+1)]
+    yy=[-r.cos()/r,-r.cos()/r**2-r.sin()/r]
+    for l in range(1,N): yy.append((2*l+1)*yy[-1]/r-yy[-2])
+    hh=[acb(jj[l],yy[l]) for l in range(N+1)]
+    lam=[-hh[1]/hh[0]]+[hh[l-1]/hh[l]-(l+1)/r for l in range(1,N+1)]
+    kap=jj[0]-2*jj[1]/r
+    assert abs(kap)>arb(1)/9
+    return jj,hh,lam,kap
+
+ja,ha,la,ka=radial(a)
+jb,hb,lb,kb=radial(b)
+tau=[hb[l]/ha[l] for l in range(N+1)]
+delta=[z-z.conjugate() for z in tau]
+dd=[arb(fmpq(l*(l-1),2*(2*l+1))) for l in range(N+1)]
+rr=[acb(0,-1)**l*(jb[l]-tau[l].conjugate()*ja[l])/2 for l in range(N+1)]
+S=[acb(0) for _ in range(N+3)]
+for start in (2,3):
+    ids=list(range(start,N+1,2)); size=len(ids)
+    mat=acb_mat(size,size); rhs=acb_mat(size,1)
+    for row,l in enumerate(ids):
+        e=tau[l]-tau[l-2].conjugate()
+        assert not e.contains(0)
+        mat[row,row]=(e+dd[l]*delta[l]+dd[l-2]*delta[l-2])/e
+        if row: mat[row,row-1]=-dd[l-2]*delta[l-2]/e
+        if row+1<size: mat[row,row+1]=-(1+dd[l])*delta[l]/e
+        rhs[row,0]=(rr[l-2]-rr[l])/e
+    ss=mat.solve(rhs)
+    for row,l in enumerate(ids): S[l]=ss[row,0]
+Y=[S[l]-S[l+2] if l>=2 else acb(0) for l in range(N+1)]
+
+# M33 proves ||H^-1||<2000 and every omitted row norm <10^-200.
+# The complete new manuscript derives Q_l=16^l/(2l-3)!!, l>=128.
+M = arb(10)**6
+assert all(abs(z)<M for z in S)
+Q130=arb(fmpq(16**130,df(257)))
+H128=arb(fmpq(8**257,df(255)*df(257)))
+assert 30*130*H128 < arb(10)**(-200)
+epsS=2000*(Q130+arb(10)**(-200)*M)
+Ms=M+epsS
+finite_weight=2*128*arb(131)**5*epsS
+tail_weight=arb(16)/7*arb(132)**5*(Q130+3900*H128*Ms)
+g_tail=arb(8)/7*261*arb(fmpq(8**130,df(259)))
+eps_linear=5*(finite_weight+tail_weight)+g_tail
+assert arb(16)/259*(arb(133)/132)**5 < arb(1)/8
+assert arb(131)/130*(arb(133)/132)**5*arb(64)/(257*259)<arb(1)/8
+assert arb(8)/261*arb(263)/261<arb(1)/8
+
+def plus(x,y):
+    z=[acb(0) for _ in range(max(len(x),len(y)))]
+    for i,v in enumerate(x): z[i]+=v
+    for i,v in enumerate(y): z[i]+=v
+    return z
+def scale(x,c): return [v*c for v in x]
+def mul(x,y):
+    z=[acb(0) for _ in range(len(x)+len(y)-1)]
+    for i,v in enumerate(x):
+        for j,w in enumerate(y): z[i+j]+=v*w
+    return z
+def deriv(x): return [x[i]*i for i in range(1,len(x))] or [acb(0)]
+def conj(x): return [v.conjugate() for v in x]
+def integral(x): return sum((x[i]*arb(2)/(i+1) for i in range(0,len(x),2)),acb(0))
+def combine(cs,ps):
+    out=[acb(0)]
+    for c,p in zip(cs,ps): out=plus(out,scale(p,c))
+    return out
+P=[[acb(1)],[acb(0),acb(1)]]
+for l in range(1,N):
+    P.append(scale(plus(scale([acb(0)]+P[-1],2*l+1),scale(P[-2],-l)),arb(1)/(l+1)))
+P1=[deriv(p) for p in P]; P2=[deriv(p) for p in P1]
+B = arb(10)**5
+assert eps_linear < 1
+error_q_sup=100*B*eps_linear
+outrows=[]; qboth=[]
+for radius,hh,lam,kap in ((a,ha,la,ka),(b,hb,lb,kb)):
+    alpha=[Y[l]*hh[l]/ha[l] for l in range(N+1)]
+    balpha=[-j*(j-1)*alpha[j].conjugate()+2*(2*j+1)*sum((alpha[l].conjugate() for l in range(j+2,N+1,2)),acb(0)) for j in range(N+1)]
+    gg=[-acb(0,1)*(2*l+1)*acb(0,1)**l/(radius**2*hh[l]) for l in range(N+1)]
+    pc=[lam[l]*balpha[l]+gg[l] for l in range(N+1)]
+    # Bounds on the real interval, not sums of monomial coefficients.
+    kbound=sum((abs(alpha[l])*arb((l+2)*(l+1)*l*(l-1))/8 for l in range(2,N+1)),arb(0))
+    lbound=sum((abs(lam[l]*alpha[l])*arb((l+2)*(l+1)*l*(l-1))/8 for l in range(2,N+1)),arb(0))
+    pbound=sum((abs(z) for z in pc),arb(0))
+    assert kbound<B and lbound<B and pbound<B
+    K=combine(alpha,P2); L=combine([lam[l]*alpha[l] for l in range(N+1)],P2); PP=combine(pc,P)
+    T=scale(plus(mul(K,PP),mul([acb(1),acb(0),acb(-1)],mul(conj(K),L))),-1/kap)
+    weighted=mul([acb(1),acb(0),acb(-1)],T)
+    vals={}
+    for l in TARGETS:
+        norm=arb(2*l*(l+1))/(2*l+1)
+        finite=integral(mul(weighted,P1[l])).imag/norm
+        error=arb(2*l+1)/3*error_q_sup
+        vals[l]=finite+arb(0,error)
+    qboth.append(vals)
+    outrows.append({'radius':str(radius),'K_bound':str(kbound),'L_bound':str(lbound),'P_bound':str(pbound)})
+rows=[]
+for l in TARGETS:
+    qa,qb=qboth[0][l],qboth[1][l]
+    nl=tau[l].real*qa-qb
+    sig=tau[l].imag
+    assert sig>0
+    forced=nl/sig
+    rows.append({'degree':l,'q_a_infinite':str(qa),'q_b_infinite':str(qb),'n_l_infinite':str(nl),'sigma_l':str(sig),'tau_real':str(tau[l].real),'forced_C_l_infinite':str(forced),'n_excludes_zero':not nl.contains(0),'phase_normalized_n':str((-1)**(l//2)*nl*df(2*l-1)/b**l)})
+    print(json.dumps(rows[-1]),flush=True)
+bydegree={row['degree']:row for row in rows}
+assert arb(bydegree[75]['q_a_infinite'])>0 and arb(bydegree[75]['q_b_infinite'])>0 and arb(bydegree[75]['tau_real'])>0
+assert arb(bydegree[77]['phase_normalized_n'])>0 and arb(bydegree[79]['phase_normalized_n'])<0
+assert abs(arb(bydegree[40]['forced_C_l_infinite']))>arb(10)**41
+assert abs(arb(bydegree[60]['forced_C_l_infinite']))>arb(10)**70
+assert abs(arb(bydegree[80]['forced_C_l_infinite']))>arb(10)**102
+result={'status':'ACTUAL_INFINITE_COEFFICIENT_ENCLOSURES_CONDITIONAL_ON_COMPLETE_M33_INVERSE_PROOF','precision_bits':ctx.prec,'finite_cutoff':N,'roots':{'a':abox,'b':bbox},'error_bounds':{'finite_S_bound':str(M),'Q130':str(Q130),'eps_S':str(epsS),'eps_linear':str(eps_linear),'error_q_sup':str(error_q_sup)},'finite_function_bounds':outrows,'rows':rows,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'scope':'Exact actual full q(K,L,P) and output transfer retained. Finite coefficient values do not establish nonrapid decrease, positive exponential type, second-order impossibility, or the original Goal.'}
+(OUT/'actual_N_interval_evaluation_v3.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+
+```
+
+
+# Complete accompanying file: actual_N_interval_evaluation_v3.json
+
+```text
+{
+  "status": "ACTUAL_INFINITE_COEFFICIENT_ENCLOSURES_CONDITIONAL_ON_COMPLETE_M33_INVERSE_PROOF",
+  "precision_bits": 2048,
+  "finite_cutoff": 129,
+  "roots": {
+    "a": {
+      "left": "11817972204952241782876685410858002878317521249020695146103076510835084860037062189344866201504995748852549495118435772412294215766265880912061591132722375936705156145390341088854361083985957664946777728444265838943/2630067950774186753620494941440064332775169901411586929749140451534366077148540411056833268138794225613491484428089108856509716125091901931563907385325940424977611835564222299095831878942161358635646625867890688000",
+      "right": "23635944409904483565753370821716005756635042498041390292206153021670169720074124378689732403009991497705098990236871544824588431532531761824123182265444751873410312290780682177708722167971915329893555456888531677887/5260135901548373507240989882880128665550339802823173859498280903068732154297080822113666536277588451226982968856178217713019432250183803863127814770651880849955223671128444598191663757884322717271293251735781376000",
+      "bisections": 700
+    },
+    "b": {
+      "left": "507948431699731934989360175194327168896991841789072797019575848733815718166438340586216317573115106539280070953262078148406367259352824880301605303992443989830816176203623905239677324692674590333997682674882700351/65751698769354668840512373536001608319379247535289673243728511288359151928713510276420831703469855640337287110702227721412742903127297548289097684633148510624440295889105557477395796973554033965891165646697267200",
+      "right": "40635874535978554799148814015546173511759347343125823761566067898705257453315067246897305405849208523142405676260966251872509380748225990424128424319395519186465294096289912419174185975413967226719814613990616028081/5260135901548373507240989882880128665550339802823173859498280903068732154297080822113666536277588451226982968856178217713019432250183803863127814770651880849955223671128444598191663757884322717271293251735781376000",
+      "bisections": 700
+    }
+  },
+  "error_bounds": {
+    "finite_S_bound": "1000000.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "Q130": "[2.043003540239695797228095524569000287016107056119562573907255815780959996001289864011766038094944989552622656638901073243531536944843618022140931841687337675435878071818649383776008162713398199455835688550197155833171703416192579944904079395444211505258622078357407583161943962731447034693046086104969470584084566253513298810114355581334271524706709454763360988951429886253929787752865683989303656619495655178619840185322940119643320796919597270433973063678805409458849066626411983758702021591395492347770884880971406985903092381346681832802672525707495561322050603653918081339227892664050020687903460248606701656741e-99 +/- 2.95e-715]",
+    "eps_S": "[4.086007080479391594456191049138000574032214112239125147814511631561919992002579728023532076189909979105245313277802146487063073889687236044281863683374675350871756143637298767552016325426796398911671377100394311666343406832385159889808158790888423010517244156714815166323887925462894069386092172209938941168169132507026597620228711162668543049413418909526721977902859772507859575505731367978607313238991310357239680370645880239286641593839194540867946127357610818917698133252823967517404043182790984695541769761942813971806184762693363665605345051414991122644101207307836162678455785328100041375806920497213403313482e-96 +/- 7.48e-712]",
+    "eps_linear": "[2.017751025676150008604312647205931875568993669536227714794065149563317989880225943782492052199627893717297594888629421022922688330415907472335623049233583586260280803496143076122159933418294349750774529675510799224591403168087767801582348598022847029102216312081253029935295814244849098038956797477166420941803216088523909357504511820040454556307559062109266267837859129372766287586824676917346309839558011045003185927901425007393651589922485668311737765092211519153538266126221195489205070825244901834298770477494640218903145856719532842245542771202207014752231760146797925647435020656170154206502115178441855819393e-82 +/- 7.85e-698]",
+    "error_q_sup": "[2.017751025676150008604312647205931875568993669536227714794065149563317989880225943782492052199627893717297594888629421022922688330415907472335623049233583586260280803496143076122159933418294349750774529675510799224591403168087767801582348598022847029102216312081253029935295814244849098038956797477166420941803216088523909357504511820040454556307559062109266267837859129372766287586824676917346309839558011045003185927901425007393651589922485668311737765092211519153538266126221195489205070825244901834298770477494640218903145856719532842245542771202207014752231760146797925647435020656170154206502115178441855819393e-75 +/- 8.43e-691]"
+  },
+  "finite_function_bounds": [
+    {
+      "radius": "[4.493409457909064175307880927280322082215583872290040802895823961926950314597104098729057809455879691521769219861014280085689509738371692267865232281587533364363425577692477721831528335612619062174324320955254458428 +/- 3.16e-214]",
+      "K_bound": "[30684.2468350613106376320369711930513559397217084884632356319880825435113478183726542372890472519682518817488111425725950616140843229515542544871537568955190880619874886989245582270501234725617851242799066206481 +/- 5.50e-206]",
+      "L_bound": "[90177.542959892999193824469608166916076350374391411123054172144895441318385925452901736920334918998166359396257201274833777039260388008922578930202188547945390110468708375482194195560855691420489463753380208337 +/- 1.31e-205]",
+      "P_bound": "[3983.1308591363834635454126155388379530453607739099407924016068588078017557096686301183747304394929164810607508149395292752625109084300830832560068552647359234337260510874844838543204836774400522664191672967522 +/- 6.02e-206]"
+    },
+    {
+      "radius": "[7.725251836937707164195068933062986626378159304610791186649328216729645001682688816184504845740695786972777713469883904422993011687088415610438018641385353417483985825518674472833961627469493205472780231482520378512 +/- 4.97e-214]",
+      "K_bound": "[122.90569123437184766140318882732349978947459092781976217972187055146870237118643282821899700895660369271706268974592012786668059991413067919782243675131787885290169571735029670365385921035065548547437388092686 +/- 4.99e-207]",
+      "L_bound": "[105.95644731762031949023076784063822212824086796262945063714836063575091775508834054042274519507711008275541708896665685821017507616221609697150562256969487472748824547427106990499778796004908370464559499225143 +/- 3.14e-207]",
+      "P_bound": "[12.52475987561872740249021591788599972771008122098840153900411606593189510130013647352969756253592683550066056216765459039411545399362946892484649517655548152573081294387298358022304240898493833793364969451749 +/- 4.08e-207]"
+    }
+  ],
+  "rows": [
+    {
+      "degree": 2,
+      "q_a_infinite": "[-303.74275010361715530867580454615376941383055150027576289900333531036877414422 +/- 8.32e-75]",
+      "q_b_infinite": "[-0.31012187732079452419723674594923122261835329270420525256308626679820045634 +/- 5.16e-75]",
+      "n_l_infinite": "[164.9442790636833979592620675932299714906110125356846486467156080683552163692 +/- 3.94e-74]",
+      "sigma_l": "[0.1023357228815251337794392908950055828912437712027642379503862866747394311751771416873816541696414317133518625650250742591948965480966928147009975921225602839479216557383473049513301000055211419253557440512436493 +/- 5.68e-212]",
+      "tau_real": "[-0.5420183926371911739951592944381200744426659291876131333103253497240279412858212924134764718470509617582036621237117931870248967006648252472776999513982076413465247233179831685048080759968861339741507761116675632 +/- 6.45e-212]",
+      "forced_C_l_infinite": "[1611.795709447820865163246886853465960002645943082491098063906720354296326819 +/- 3.97e-73]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[-8.291502190709238822745062003676653708872309215914906573113354822306839895149 +/- 2.98e-76]"
+    },
+    {
+      "degree": 12,
+      "q_a_infinite": "[-54.4695944993353349194620415860917422531388432962377059590263579146998222710 +/- 2.71e-74]",
+      "q_b_infinite": "[-0.2327981605823183472018624940831162868641733390605393698504685900396712835 +/- 6.00e-74]",
+      "n_l_infinite": "[0.1098867400685463540130488403630663748185660756476729323532510486475929207 +/- 5.56e-74]",
+      "sigma_l": "[1.11003244504386097127321145589437579466158449090289818231513699762199973850371872463915588979672194089416661260639395555154470299399772102978120668948219399329265573842847406390662794099579204359945796342847966561e-6 +/- 8.75e-219]",
+      "tau_real": "[0.0022565143295728375482474766913232865039328235397718516352377680338751624622724380469387439119061747139224329635132150284506995278070057155466860407448199254962976195507012279363302665417333176227141752507704895373 +/- 3.64e-215]",
+      "forced_C_l_infinite": "[98994.1695480841315285022123630339530435350157475465147980910357076165169 +/- 4.86e-68]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[0.769134506631515657528229713262490102133385071529783957839168645808072937 +/- 4.57e-73]"
+    },
+    {
+      "degree": 20,
+      "q_a_infinite": "[-5.5395709704451943408681354229354146216042974687030720729946582984623374961 +/- 7.35e-74]",
+      "q_b_infinite": "[0.0008343632960471197867596058269334059716830150301782676967792575093381009 +/- 4.21e-74]",
+      "n_l_infinite": "[-0.0009409697202859173379788644447418716535840779936953492972209374786025913 +/- 6.14e-74]",
+      "sigma_l": "[2.6319834427916518932645885736192285076444596823019440685093445993056854505258515648276787700628183668550161550466471270688359220114954554622400187461212672963689944116285783869510640318417616806599721363190854778e-18 +/- 2.76e-230]",
+      "tau_real": "[1.924452720392351911963842671739444020895179138698990691015186920528469243961978233888862953055919021795212827878041440544840468362895251311359778225402718152142120516070344952935899274514853926641790421640764764e-5 +/- 2.30e-216]",
+      "forced_C_l_infinite": "[-357513540924050.7928843621758180350778674288190198353055130186255210493 +/- 1.35e-56]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[-525.1015096486895829788988326673721804273674036730304662648248904653620 +/- 3.03e-68]"
+    },
+    {
+      "degree": 40,
+      "q_a_infinite": "[4.6081924189861702365951346123400150331461207548981131556141803767e-8 +/- 2.96e-73]",
+      "q_b_infinite": "[-1.47954672616846676433141631920694802212496457341417170816e-17 +/- 5.79e-74]",
+      "n_l_infinite": "[2.80998247610780171521535655912793278346410901957065808171e-17 +/- 9.25e-74]",
+      "sigma_l": "[2.2257530083325026970115911681099977573067477794497952490777585846543265271837092771455021483731203525896894891428269914645006725664037214626390015733203609687701272234379350337093663628910883578878911074990546164e-58 +/- 2.69e-270]",
+      "tau_real": "[2.887109801356859867338806903788416222256823652919997740823980715961131234388516221743373795572158372496258766277814545552892832874294967598935227732348990030735127840277789621489255333183695130995071149346247050e-10 +/- 3.25e-221]",
+      "forced_C_l_infinite": "[126248620830259780828960933201998829598562.196873257307583 +/- 7.06e-16]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[6824653.4048567971818162485443369949219596387046051883316 +/- 4.06e-50]"
+    },
+    {
+      "degree": 41,
+      "q_a_infinite": "[1.0547311938166487136782957694994868713102533239035747218100856760e-8 +/- 1.12e-73]",
+      "q_b_infinite": "[-2.8544082731318327612713776396331568291979359935911323810e-18 +/- 7.09e-74]",
+      "n_l_infinite": "[4.6144995185099063450134832764655899604170060201104497620e-18 +/- 8.47e-74]",
+      "sigma_l": "[1.1627848691728857867469658436136550838017741834465217956101304436765212562871796327217967096193118751139604785516616711704522162505834284166613963108915572605231987416980329069913443299495532935486384731747082624e-60 +/- 1.62e-272]",
+      "tau_real": "[1.668758121212865665776710671244360849934676135657686038505126117058871856452383765184028319690915767687950222965227763402697208697249089376502297457880094227239721565405040455688198719745516272273286986364340362e-10 +/- 3.17e-221]",
+      "forced_C_l_infinite": "[3968489478016944267107992488599875516766837.7186422664408 +/- 9.53e-14]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[11750976.741840593405182408563551939964946735589932628959 +/- 2.16e-49]"
+    },
+    {
+      "degree": 42,
+      "q_a_infinite": "[-2.608679304742261185475604949204535865938131697975852033232147596e-9 +/- 4.09e-73]",
+      "q_b_infinite": "[2.762904941208412297835252938003053405841239107810918281e-19 +/- 8.50e-74]",
+      "n_l_infinite": "[-5.279877257650290652530038981430677316551811452883680486e-19 +/- 5.89e-74]",
+      "sigma_l": "[5.7855964401718716826981512287770812930908024703005846395891534531982286187288295950488390832712163624946222461139723946934567925645569538491750192716166057204236756835012354172159761665505141023466519199517302737e-63 +/- 8.67e-275]",
+      "tau_real": "[9.64845434188222869005254683432090320201141312747381684830994182162226380156359800975397647778628717251923603584915558752469549220906200295397669582388304018845356202328892282835044769043938826399804125046637392e-11 +/- 1.92e-221]",
+      "forced_C_l_infinite": "[-91258996583132616133336127048932817740150628.1174574813 +/- 5.56e-11]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[14445701.43577616226231018168197393121774310627887252830 +/- 3.86e-48]"
+    },
+    {
+      "degree": 43,
+      "q_a_infinite": "[-4.81549652001432960059231405045618714474982543807941120734240344e-10 +/- 4.15e-73]",
+      "q_b_infinite": "[4.22965756554302263561715117865688033718335588169452471e-20 +/- 8.17e-74]",
+      "n_l_infinite": "[-6.91678163881727108857773428807436230109581441120410615e-20 +/- 6.75e-74]",
+      "sigma_l": "[2.7449383259512487220628698234308966027460299321639978813036267589486681164703867346124757785755903470350602283021321610384538457795311967184076398911177277364658016804675359429578493700654012104244899142072985064e-65 +/- 3.05e-277]",
+      "tau_real": "[5.580159931807514433951204475990326857949777575380005788595671831757070630602890567214460886062846159304726513790419988142186981627113338425118396602428534275298640583596105759104189910512579501575712518448905519e-11 +/- 5.89e-222]",
+      "forced_C_l_infinite": "[-2519831346819162044415714249741056672642865768.20078115 +/- 2.15e-9]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[20822129.9777763823285324319759306886591353474734951083 +/- 4.10e-47]"
+    },
+    {
+      "degree": 44,
+      "q_a_infinite": "[1.277522079311677996611638744379739777694116779503318470632189801e-10 +/- 8.16e-74]",
+      "q_b_infinite": "[-4.4575337923578200444780732238241351093101558761885242e-21 +/- 8.53e-74]",
+      "n_l_infinite": "[8.5815438219267485368663023095886672061914177351649008e-21 +/- 6.30e-74]",
+      "sigma_l": "[1.2431911014757145445731680649403931554957258780897400464277718685705938073418088924230662537432693616875467887916034232179130469558350760179123644012623263557623410695141766046916884145859393421286515563253530576e-67 +/- 3.86e-279]",
+      "tau_real": "[3.228132097561024420794125346572736434957343133575782560828416429775742288649043090751273430098163694060234550529922932075373725959646419442337635404144773046762677468361145373596387198227876859438600785311288357e-11 +/- 3.90e-222]",
+      "forced_C_l_infinite": "[69028356233728938444436511740832471303123612637.783154 +/- 9.07e-7]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[29093308.960465127479027763901484555693582336648794379 +/- 7.02e-46]"
+    },
+    {
+      "degree": 45,
+      "q_a_infinite": "[1.92933399928042680672442516930139024246911666674447373764187095e-11 +/- 9.01e-74]",
+      "q_b_infinite": "[-5.533725940238984117058922122525687470310947890725315e-22 +/- 8.20e-74]",
+      "n_l_infinite": "[9.137612710085092466760968947103335231925967014820670e-22 +/- 6.74e-74]",
+      "sigma_l": "[5.3805507425196753517467207314949510545303648401868596049804392593726955869398588154497306817343741903799694232198152866473276417681762350745966803479131284481557599053460903469707772037847965896412216251789220266e-70 +/- 8.54e-282]",
+      "tau_real": "[1.867943430836874470199286097661982504006577014067516239455275354046382196980294231234023249818083151200141950961868128755878098933249547781591884219215375691869057322986835057099182889880479075514529859525432191e-11 +/- 4.23e-222]",
+      "forced_C_l_infinite": "[1698267175119328123821812724425579704876824645955.167 +/- 5.87e-4]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[35689281.27470058516577292786294977788523613303598791 +/- 4.10e-45]"
+    },
+    {
+      "degree": 46,
+      "q_a_infinite": "[-5.4743222436548418086631521650931146902220614277494284145190374e-12 +/- 7.45e-74]",
+      "q_b_infinite": "[6.29444435810294040642549058826189010310026456935737e-23 +/- 6.77e-74]",
+      "n_l_infinite": "[-1.22128810973164950863001341638724212532000155579102e-22 +/- 2.94e-73]",
+      "sigma_l": "[2.2276187453036340495395143231247457381264808328896143006592170349459680822371688081774843469535169803526670363561436143087030263018898122201387850820325820520149944319099854466023486990945847031836598436360343748e-72 +/- 6.34e-284]",
+      "tau_real": "[1.081126845624310030389954137404144747771941579306968099807529705117571639730727917773176917991814780760845375391203256648091722977071853839987319390361109626588339283777519136673509903661691144568717248387121630e-11 +/- 1.33e-222]",
+      "forced_C_l_infinite": "[-54824826389453939889103694838613465937920393787831.1 +/- 0.0779]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[56189081.1714249732333831948397799485112183358608963 +/- 4.44e-44]"
+    },
+    {
+      "degree": 47,
+      "q_a_infinite": "[-6.82908016327991162769315956072912480763835787869346253927099e-13 +/- 1.16e-73]",
+      "q_b_infinite": "[6.435335508683461024903575325801839440422847522113e-24 +/- 2.34e-73]",
+      "n_l_infinite": "[-1.0709445407488699575345385036295834865834714107193e-23 +/- 2.00e-73]",
+      "sigma_l": "[8.830850157321761904009932850885289372185877766116966334696537020741783178932451216166629039076001985606575251886236807624087673642884182194909512178047671539817405993762988399489180723252713894498698233198116694e-75 +/- 4.28e-286]",
+      "tau_real": "[6.258690477507066461658024629272721115457035144272723892431777840301636750517029972943009988216132016974923648364062940622238477886077732724847269133171357669649387642360996056548427476470555723822120448174496129e-12 +/- 6.03e-223]",
+      "forced_C_l_infinite": "[-1.21273096210440987011833773479343266262629426037003e+51 +/- 7.85]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[59315894.678898414209882455970968640173981403182430 +/- 6.47e-43]"
+    },
+    {
+      "degree": 48,
+      "q_a_infinite": "[2.071653339658775891057139377967540509858421987762835377228465e-13 +/- 6.99e-74]",
+      "q_b_infinite": "[-7.85824564374688140242396339877496076786421060285e-25 +/- 2.13e-73]",
+      "n_l_infinite": "[1.5365743635027576291700621473551651638112245693325e-24 +/- 9.41e-74]",
+      "sigma_l": "[3.3551787240905698896170744605827004810054104250911255108245047746491465404269644075389287436394197479592781977907130462735195699167933349017593823095977597526072772564021453415609902002981523238709284804792983078e-77 +/- 5.79e-289]",
+      "tau_real": "[3.623916148305614899771737420184266039433852352926548475321918690842857230532966953121963473623164235000303675667492411039425413331489480391405446464902477232235900337465303974657505508917198250310271158382682389e-12 +/- 8.13e-223]",
+      "forced_C_l_infinite": "[4.579709427906110111091921031601536815025070024094e+52 +/- 3.43e+3]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[104657087.94240788524668443888950898572325155701039 +/- 8.07e-42]"
+    },
+    {
+      "degree": 49,
+      "q_a_infinite": "[2.1474886096947106197733567923607666136116494839652905369029e-14 +/- 5.33e-73]",
+      "q_b_infinite": "[-6.6904700751800373274521861069395086807025928071e-26 +/- 3.13e-73]",
+      "n_l_infinite": "[1.119745372212341354623507438350528950074474889903e-25 +/- 7.65e-74]",
+      "sigma_l": "[1.2228330843065592458733606618116153251305241813932712231926017193826895920765222392104730336408907335691827437105863115046509459619634051311147243277837191322501350654125818060111579495498066013155111810018613623e-79 +/- 1.88e-291]",
+      "tau_real": "[2.098722957875941446720996513630235244765080270111055511758363915895394711230660559519998887368869184563313692038891715147413972019862846701939068148068569227169699879118380991295992086906246949897432570938554344e-12 +/- 6.76e-223]",
+      "forced_C_l_infinite": "[9.15697642288868409415244090637556649147271018116e+53 +/- 8.09e+5]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[95762048.5346036402920438412548058263578545911975 +/- 6.42e-41]"
+    },
+    {
+      "degree": 50,
+      "q_a_infinite": "[-6.9772995942956364738300269566331960789326044491247455304463e-15 +/- 7.66e-74]",
+      "q_b_infinite": "[8.7446674432357794304503784534015909949130539693e-27 +/- 7.22e-74]",
+      "n_l_infinite": "[-1.7226636539753876907752791260649233072937002504e-26 +/- 1.33e-73]",
+      "sigma_l": "[4.2788587303882535568432560725249426489568193806696084471261976715291197588615033988821358333801956770314612998796724835683162503578862306245654633451731463267400988146998931636461847970164476049635372749549771158e-82 +/- 6.94e-294]",
+      "tau_real": "[1.215652127572767426289023667043123054208643176792584582099995350902762136463348487800183488725468148137310175038800724366597806737847265395889251474001453923908993026380951450531180913124509026415235195776851971e-12 +/- 4.11e-223]",
+      "forced_C_l_infinite": "[-4.0259886164063127430296304848136338577331492291e+55 +/- 2.78e+8]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[188797913.78403903347806670432468082234955856043 +/- 1.34e-39]"
+    },
+    {
+      "degree": 51,
+      "q_a_infinite": "[-6.02750161626095977368102961746804928815408848679526767713e-16 +/- 2.09e-73]",
+      "q_b_infinite": "[6.249152626614063746187661193452161639878779130e-28 +/- 8.86e-74]",
+      "n_l_infinite": "[-1.0494110765446742900261893956367455008251664291e-27 +/- 8.49e-74]",
+      "sigma_l": "[1.4386455177391480392358345131325214949668568889357148129306248331431160950219861461430824815343938422951330500453131403428992820826430492802213864256632095879380642357033558463383860895330962063333054785876619893e-84 +/- 3.19e-296]",
+      "tau_real": "[7.042649523943146017873969039209652635275140607304033037395202673891276250468437427102896887391691924666089446072080649954817700449476079553905554623210874873792654195352550549892756746846543892140841927020269462e-13 +/- 8.35e-224]",
+      "forced_C_l_infinite": "[-7.294438161485664460505679573450776699250667636e+56 +/- 5.42e+10]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[150366493.4074437335454469485748555990394105953 +/- 3.50e-38]"
+    },
+    {
+      "degree": 52,
+      "q_a_infinite": "[2.105367700700781766108723085547407517079127194787271514969e-16 +/- 8.77e-74]",
+      "q_b_infinite": "[-8.73335968494540257202838286741854114811448364e-29 +/- 7.98e-74]",
+      "n_l_infinite": "[1.732466310854258261990038153939276938998421502e-28 +/- 7.38e-74]",
+      "sigma_l": "[4.6514293365258604034510966468083789284303981602435264013105168603777203047602892458120861024569898753779554335725585884509106005462288644576215194059900005152098170078578166465897008903173576817546311309498266714e-87 +/- 4.27e-299]",
+      "tau_real": "[4.080666489154138433254143227674278532024067488739442062769794254972706220769769350701315137473774893513835110637209943167784188645106605216384756199675042733531353411695203197496433631085906300127183118007051088e-13 +/- 4.79e-224]",
+      "forced_C_l_infinite": "[3.72458912199283783369071093836017200810416730e+58 +/- 1.99e+13]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[330974705.952456950055855236324555656984951045 +/- 2.30e-37]"
+    },
+    {
+      "degree": 53,
+      "q_a_infinite": "[1.5158280307471179801484602962792650513506612813705484261e-17 +/- 3.97e-73]",
+      "q_b_infinite": "[-5.266551975936757017068816721307444242202615e-30 +/- 4.38e-73]",
+      "n_l_infinite": "[8.8511491718508266862572532576332269709458115e-30 +/- 8.13e-74]",
+      "sigma_l": "[1.4472855945006713604893944994445042921107773960351525989562346812519122994277536117760790358361976148884541207207460633447263861149309884029803153741245032787987922431635896597539508058417225896599386094436102742e-89 +/- 4.28e-301]",
+      "tau_real": "[2.364778275110337747738469407878687792385150962868306146044242051994582086864244386991910766190612017991507734926597022281096415424149327844026845216096064243521906538465161742321434740242588197527543050876402531e-13 +/- 6.11e-224]",
+      "forced_C_l_infinite": "[6.1156894019280040958269830406916533298577148e+59 +/- 5.13e+15]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[229829789.90849739740630207648212147285908526 +/- 5.70e-36]"
+    },
+    {
+      "degree": 54,
+      "q_a_infinite": "[-5.724909797891642249479072893926595132113920339636932003e-18 +/- 2.95e-73]",
+      "q_b_infinite": "[7.87396437001235499394541037641900424044986e-31 +/- 3.06e-73]",
+      "n_l_infinite": "[-1.5720519667788950120569559620841785345496715e-30 +/- 7.87e-74]",
+      "sigma_l": "[4.3368369682311800700996092362206049425073029161025483879701459321839500501634005548431548513794306873518971467361410950745154027126766876401680590484444797060545823327165102506788108803902601767017434220205847971e-92 +/- 4.63e-304]",
+      "tau_real": "[1.370598939509284150397323608314491348068453642620757269006770525253519245911393529574533508896399911748528659596425426238479129048364092197425949590806801826637069779303949695261970719321123726411898438147820460e-13 +/- 1.64e-224]",
+      "forced_C_l_infinite": "[-3.624881401571503525343378704118914636572006e+61 +/- 3.58e+18]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[565385530.7340258032330566543752695287110368 +/- 5.07e-35]"
+    },
+    {
+      "degree": 55,
+      "q_a_infinite": "[-3.42599446880818307387823120842226864051711438364890448e-19 +/- 5.21e-73]",
+      "q_b_infinite": "[4.0196354918400200434968129618726694852022e-32 +/- 5.48e-73]",
+      "n_l_infinite": "[-6.7415486516650814324881214792055646323210e-32 +/- 4.99e-73]",
+      "sigma_l": "[1.2524114689845955048234567713812258643859299275291363025462629557517857771707182805842893201013132987626948395802744224402977313032448645058100601999190714332315559580017417210153570866558978028245275258481075308e-94 +/- 1.27e-306]",
+      "tau_real": "[7.944884863669806841960081293359724748335965488264030917937738228100987467519056390852631782324142072039609884527049501477795717374842688997045190032144912455052929290007741247863433198119674100866236010330923610e-14 +/- 9.19e-225]",
+      "forced_C_l_infinite": "[-5.38285445208423078400544993416418099492396e+62 +/- 8.65e+20]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[342098615.552629208158787769418083452088901 +/- 3.84e-34]"
+    },
+    {
+      "degree": 56,
+      "q_a_infinite": "[1.41013005573827255897028891502384820922831977434026748e-19 +/- 2.18e-73]",
+      "q_b_infinite": "[-6.4419477482216364742759879386238698374469e-33 +/- 8.02e-74]",
+      "n_l_infinite": "[1.2936932064833811392827986646329669796721e-32 +/- 5.05e-73]",
+      "sigma_l": "[3.4879393577262252381020927635748479050513367930324937192971704635163086447102712375430353035564857789642734723633005862350121602594895151198522052357202057236017817619779192201663098803577595594197601861987201446e-97 +/- 4.93e-309]",
+      "tau_real": "[4.605947011895814554210122085828273387590335414131365116479391516179928230654796960043439865367335764248064203229504887264242184962398073529380412470011790208454479783263948436400660194167962532951550252596525669e-14 +/- 6.22e-225]",
+      "forced_C_l_infinite": "[3.7090473021490114263740899158185107129886e+64 +/- 5.39e+23]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[943264030.8740167307838065437504928918321 +/- 4.03e-32]"
+    },
+    {
+      "degree": 57,
+      "q_a_infinite": "[6.973953908737152100740330429024876263222890826093751e-21 +/- 3.20e-73]",
+      "q_b_infinite": "[-2.787342799336294558258494810644456326668e-34 +/- 7.74e-74]",
+      "n_l_infinite": "[4.649775293790100150870937965379597681235e-34 +/- 9.12e-74]",
+      "sigma_l": "[9.373916257873442494478955303714199103248204560483979296665825872531417173456900216622918350389821813622436698385310879769575724714035324696828124332351972936817923601465193173607899526911815010917316710191487920e-100 +/- 5.49e-311]",
+      "tau_real": "[2.670554636331194256268529176259316861772366165579116455628564038698771861256040525098055526806760974229292365164361279481961420624006444384114524882264107720852801970025531609090893457802381561618123158324779303e-14 +/- 6.40e-225]",
+      "forced_C_l_infinite": "[4.96033372378872055540652290442278776205e+65 +/- 4.94e+26]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[495906430.034637437363453266392081223126 +/- 2.47e-31]"
+    },
+    {
+      "degree": 58,
+      "q_a_infinite": "[-3.1609852002712314618655577717322630611594417576650439e-21 +/- 8.03e-74]",
+      "q_b_infinite": "[4.80443654571207608615204836621528705983e-35 +/- 9.69e-74]",
+      "n_l_infinite": "[-9.6994619958054302077249265187652243941e-35 +/- 5.39e-73]",
+      "sigma_l": "[2.4326284073054974345951736033289750737639280109650719588210886885870037067521937224094824773676836694757627216480354730759234168706659891910941544842425705793732106089109076861680503642628575042067000996688950382e-102 +/- 2.67e-314]",
+      "tau_real": "[1.548575883769823288260963987762095084475148873728432332418309713436599578555431658285058075637848105221267867315331403637695403604724893880258504569071559601573844741025166001946509976722253641545758728288579535e-14 +/- 3.48e-225]",
+      "forced_C_l_infinite": "[-3.98723535689902022716332787096588764334e+67 +/- 5.95e+28]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[1539928703.29816448816508925324786435333 +/- 3.92e-30]"
+    },
+    {
+      "degree": 59,
+      "q_a_infinite": "[-1.279917197682801126171376155418399206116490253594053e-22 +/- 8.77e-74]",
+      "q_b_infinite": "[1.760783971028575723797233245853442975e-36 +/- 3.31e-73]",
+      "n_l_infinite": "[-2.910237361776422416954450514338874692e-36 +/- 9.24e-74]",
+      "sigma_l": "[6.0995229841227381257711082984266177005521840521889526691532771910669383232682758622731313741070048749452707805462968382434662815929937329602397037777723331049575383780404697061016877942573805131678639610317633405e-105 +/- 9.26e-317]",
+      "tau_real": "[8.98068556957317349872015440589465648638680075086442144123755326439007403384082270829847717037291402949762764056991096398095818545949215574088595945616940640311978069673434665123014750298213902381842225632526269e-15 +/- 2.46e-225]",
+      "forced_C_l_infinite": "[-4.771254029785390409859434115351578998e+68 +/- 6.07e+31]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[699768833.7012266905382751974319666983 +/- 3.03e-29]"
+    },
+    {
+      "degree": 60,
+      "q_a_infinite": "[6.4757947699599517269985665300343656800610222144777e-23 +/- 4.43e-73]",
+      "q_b_infinite": "[-3.279890054852809687623490111789951888e-37 +/- 8.35e-74]",
+      "n_l_infinite": "[6.652943296817493741424358862021726850e-37 +/- 8.90e-74]",
+      "sigma_l": "[1.4785472641156846486434478921537231637157219718770350722963042660339967141194263221118202933130541262953754790570603753049179906226849340331861289620260081105803101327166380672423313142219541649173880584995139606e-107 +/- 3.63e-319]",
+      "tau_real": "[5.208709296365709308896867011876467048013047053309260728975274325419015574895589232965686295141780752356881098987761736173783234197645637617906113237074712456668311496451670987233187778084856464397444150976587602e-15 +/- 8.94e-226]",
+      "forced_C_l_infinite": "[4.499648714846192066558404775933854487e+70 +/- 6.24e+33]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[2464190741.163513606875749412843389827 +/- 3.89e-28]"
+    },
+    {
+      "degree": 61,
+      "q_a_infinite": "[2.116867041589200116743839785705310471385937010990e-24 +/- 4.16e-73]",
+      "q_b_infinite": "[-1.01548304258223832752885603940009547e-38 +/- 8.95e-74]",
+      "n_l_infinite": "[1.6550496332541630005013965569840793e-38 +/- 1.53e-73]",
+      "sigma_l": "[3.4668824131236153473549410282259451353017313945951076987363304856568232163156802174127828605144854290382090192756372694140439866070554422278166268136685919405664732144428572748490959246007262671585708174682296395e-110 +/- 5.64e-322]",
+      "tau_real": "[3.021288432889868604813277849217722129580877172820224311100339184699248794523873127534278993594327924179862906516780827686784785318343136293061667228989009431533098013865942239169640424072557022559946100755227482e-15 +/- 4.96e-226]",
+      "forced_C_l_infinite": "[4.7738845338079554329940622772915962e+71 +/- 5.03e+36]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[960161407.77709572351696841324869040 +/- 8.55e-27]"
+    },
+    {
+      "degree": 62,
+      "q_a_infinite": "[-1.217154723023393076970930346140712909869137748121e-24 +/- 2.53e-73]",
+      "q_b_infinite": "[2.057276398379296865949214080870933e-39 +/- 2.31e-73]",
+      "n_l_infinite": "[-4.190515031408533852488252346809227e-39 +/- 2.65e-73]",
+      "sigma_l": "[7.867645537013698007006702634543118915282624767519744759999599895031749815672524729639732544978759134469437038037439175947298749309832193058489244687601086235476008967598522772562873367024472643166140885169273785e-113 +/- 2.34e-324]",
+      "tau_real": "[1.752643762273958046421303347948749782341577827865309766448858004031961209377739264825055642246270134808184993265066831170888098208421953733836462402931714583150536493348048439111146599645602804107464124427177530e-15 +/- 3.15e-226]",
+      "forced_C_l_infinite": "[-5.326263126235243271262769807076041e+73 +/- 3.62e+39]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[3870731903.9689161160236308287590439 +/- 8.22e-26]"
+    },
+    {
+      "degree": 63,
+      "q_a_infinite": "[-3.1463475258335125047711756493813760484348303016e-26 +/- 4.13e-73]",
+      "q_b_infinite": "[5.35512707580087729097368413038748e-41 +/- 8.77e-74]",
+      "n_l_infinite": "[-8.5543115889299757508518803782977e-41 +/- 3.20e-73]",
+      "sigma_l": "[1.7289472298721910112270719900069619725622560407423751686077333715324657235415387669497537775018878150130883123756636752703736899803132340571762402119098158160403275391910228542552454257792880273080839393866043659e-115 +/- 3.68e-327]",
+      "tau_real": "[1.016793118643684689828852724953810800689490464736453207952102214391077312663156700505210613870236816208622856504132249900990464324892531626166542202799373954606961982903489979462934900513859672926384707605080771e-15 +/- 3.56e-226]",
+      "forced_C_l_infinite": "[-4.94769964122174870470084318395802e+74 +/- 6.38e+41]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[1278521753.06168618021216800320109 +/- 3.84e-24]"
+    },
+    {
+      "degree": 64,
+      "q_a_infinite": "[2.1062874888170595545036179257851338018448666696e-26 +/- 3.40e-73]",
+      "q_b_infinite": "[-1.1896750367420085917956655445194e-41 +/- 5.32e-73]",
+      "n_l_infinite": "[2.4322565465303363914158828450906e-41 +/- 1.02e-73]",
+      "sigma_l": "[3.6810535870355541630279932690301815541141780727916548767711138175045062649557474734737824145518485281862881115152941821733695922871374450670384050290368443293160136037404543624231986514166575260384245342513730282e-118 +/- 4.82e-330]",
+      "tau_real": "[5.89939178001855156848271117764678276467525189571668581577086394312472196254870498044994023954877475771862059145336546616431997551075982406321955431133128945487414532985899998168703763734965545565094780630489981e-16 +/- 1.31e-226]",
+      "forced_C_l_infinite": "[6.6075010564817511700051864821143e+76 +/- 6.47e+44]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[5976177832.9935007838931359369014 +/- 5.77e-23]"
+    },
+    {
+      "degree": 65,
+      "q_a_infinite": "[4.17430142401236356932772797166578218280320592e-28 +/- 5.39e-73]",
+      "q_b_infinite": "[-2.58439739101856774157076079853e-43 +/- 4.37e-73]",
+      "n_l_infinite": "[4.01329036649967981206167510319e-43 +/- 3.73e-73]",
+      "sigma_l": "[7.5968083608876399757914623451194443427927242627826204595750168155534730647827215525651717913496584469216233557995016774442499102868146043824399449085287213577719422839318400245104373677120020947411448167557610773e-121 +/- 9.80e-333]",
+      "tau_real": "[3.423070905377148281962875357043687132896460024927161044733208010890313816927473423150890312639987911701508840351441614276333907552322313456474023342476176936054135872082636095945030908693002755964930058240449087e-16 +/- 4.62e-227]",
+      "forced_C_l_infinite": "[5.28286377100442178994400651173e+77 +/- 1.90e+47]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[1646613903.867042758770899909420 +/- 3.77e-22]"
+    },
+    {
+      "degree": 66,
+      "q_a_infinite": "[-3.36686305778979458059357830350476486842058372e-28 +/- 3.01e-73]",
+      "q_b_infinite": "[6.3625750649688574048648113738e-44 +/- 4.23e-73]",
+      "n_l_infinite": "[-1.30503622781037194554684492886e-43 +/- 5.48e-73]",
+      "sigma_l": "[1.5204332197708462738172854763514439623254565528673197631993447332855929882708785578378008563440821888534947260073322102143277373007287407660895344402391353164482707672636072939056145997038794397786083277763273361e-123 +/- 4.39e-335]",
+      "tau_real": "[1.986355577385768672340904679229728859493230940309851879522053079661206252165151023002489457276129744033753742141778047479104927831787308785695164581670105684056260746270822939698185915719421625050751304379411564e-16 +/- 5.16e-227]",
+      "forced_C_l_infinite": "[-8.58331829928750098393828845612e+79 +/- 8.02e+49]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[9079719104.98384109854414295501 +/- 7.39e-21]"
+    },
+    {
+      "degree": 67,
+      "q_a_infinite": "[-4.871734213679602902301938507068797382010005e-30 +/- 4.74e-73]",
+      "q_b_infinite": "[1.141247992520851358207744988e-45 +/- 1.67e-73]",
+      "n_l_infinite": "[-1.702829300881927710871156917e-45 +/- 3.36e-73]",
+      "sigma_l": "[2.9524519499160568934761042737630332247344135775451270780020345209767795857264885286926361658969695455798897706180925347209071765479192446404955211421058329396828188998910728624983990401041937025896393751314585824e-126 +/- 3.55e-338]",
+      "tau_real": "[1.152733880235465595184414810796730961815304384227119530550422616731391726231259930039995379885354242932328384182600794556390691610874713444695071838354493722746142152137811316924850965580710873818314772591366606e-16 +/- 5.59e-227]",
+      "forced_C_l_infinite": "[-5.767508937547119005893934241e+80 +/- 7.61e+52]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[2039670218.973114280246766435 +/- 5.65e-19]"
+    },
+    {
+      "degree": 68,
+      "q_a_infinite": "[4.986317686384738401363128133064676296545323e-30 +/- 2.73e-73]",
+      "q_b_infinite": "[-3.15623392881920431662912036e-46 +/- 3.85e-73]",
+      "n_l_infinite": "[6.49211563404562189846175338e-46 +/- 1.80e-73]",
+      "sigma_l": "[5.5651096917396706961067841615434200167553098035447343534083911869778711689726027933723454672490762767326751710315928069409856179726259516004706485261472719294931694665996788518047661271565781016838650251070303169e-129 +/- 6.58e-341]",
+      "tau_real": "[6.69007053909766646466884043137745671335865355268603339353830954348437096491639452236840915755912444721323184539706048822973231141826658502612838995185983136352594754826939456422392537601664484858754628994081325e-17 +/- 4.96e-227]",
+      "forced_C_l_infinite": "[1.166574603854064598916190787e+83 +/- 1.80e+55]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[13589272562.72680703715523407 +/- 6.80e-18]"
+    },
+    {
+      "degree": 69,
+      "q_a_infinite": "[4.8387787420794478416825503443003783133419e-32 +/- 5.91e-73]",
+      "q_b_infinite": "[-4.604229847104869456553955e-48 +/- 2.97e-73]",
+      "n_l_infinite": "[6.483098274076814000363682e-48 +/- 2.24e-73]",
+      "sigma_l": "[1.0186624925700300462614583724661915452421167286788228626748230741223799903373483642567026185929854663755831345792658340060290150505467405983437610917096992510581576732184799360271434995782792716818945654630501243e-131 +/- 2.76e-343]",
+      "tau_real": "[3.882939326472504844534329906948191537573649451968758492372314614763071297515586210105428708223669518419439397544146754970333375669874071862753496436831666000508845325174923299784360395860098031804020895960737968e-17 +/- 8.20e-228]",
+      "forced_C_l_infinite": "[6.364324122428724926913987e+83 +/- 5.58e+58]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[2406581029.3177813946458722 +/- 7.34e-17]"
+    },
+    {
+      "degree": 70,
+      "q_a_infinite": "[-6.8611606465998716444907939257087392317191e-32 +/- 4.43e-73]",
+      "q_b_infinite": "[1.456159073043576771587165e-48 +/- 2.27e-73]",
+      "n_l_infinite": "[-3.002535203206521010548486e-48 +/- 2.53e-73]",
+      "sigma_l": "[1.8114958686718698838991003384233251523657946492980968962732711853644426325542784847472518354496630571972791768952582615065347692238363766671493114879255343370725891857587427137804752360090509891592186738933794720e-134 +/- 3.23e-346]",
+      "tau_real": "[2.253811286184166238948896793769665426689959795171729536899036866292357583680400011460719266822163718489831824945319649172212617467323747686381323736580621365454508582123791562108873855808042061061643629013780998e-17 +/- 3.72e-228]",
+      "forced_C_l_infinite": "[-1.657489401512067814879821e+86 +/- 4.99e+61]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[20054329499.26275481931815 +/- 1.08e-15]"
+    },
+    {
+      "degree": 71,
+      "q_a_infinite": "[-3.73249249398592517640861784645639039400e-34 +/- 1.27e-73]",
+      "q_b_infinite": "[1.6905980093450636518110e-50 +/- 2.04e-73]",
+      "n_l_infinite": "[-2.1789121650038234131303e-50 +/- 2.04e-73]",
+      "sigma_l": "[3.1309365818795074102551402507006899845648552359605272723109780487848712593414229784621341315382543360311062259258650379880043833640476653132039536879599089438128198009629493023937120791433110864357053158393452563e-137 +/- 6.50e-349]",
+      "tau_real": "[1.308279002424167074389414674561458348356993152775553660813385944205076524256951686626511630609524064684442903860186618127695877485397471140135953315429568451378891309368387457957877509636065455634023493091839390e-17 +/- 4.29e-228]",
+      "forced_C_l_infinite": "[-6.9592983058628997829326e+86 +/- 3.30e+63]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[2656233370.8784243356120 +/- 6.05e-14]"
+    },
+    {
+      "degree": 72,
+      "q_a_infinite": "[8.79448671181056259691060238616336611472e-34 +/- 1.61e-73]",
+      "q_b_infinite": "[-6.263868398351784163611e-51 +/- 2.97e-73]",
+      "n_l_infinite": "[1.2942976491495084023863e-50 +/- 1.45e-73]",
+      "sigma_l": "[5.2615711945835031652115447382258219801063216311967749536630385444804778652473759672308249785172321406466494832714910300349329156911984683247191024650463155254723709735671109012013275412071114904690091039307822920e-140 +/- 7.95e-352]",
+      "tau_real": "[7.59465368703506775784161328713367636438024536646972759006728334576362941271347651149900110218183958605875081852569867737948312389563797842621764218961097685500646302981056041462133801567449341332180916341313056e-18 +/- 4.16e-228]",
+      "forced_C_l_infinite": "[2.4599071290376462457011e+89 +/- 2.20e+66]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[29206805518.773165137073 +/- 3.91e-13]"
+    },
+    {
+      "degree": 73,
+      "q_a_infinite": "[1.415920236805005389041152505240322959e-36 +/- 3.09e-73]",
+      "q_b_infinite": "[-5.6061575424616587167e-53 +/- 3.56e-73]",
+      "n_l_infinite": "[6.2304356656775258654e-53 +/- 3.52e-73]",
+      "sigma_l": "[8.600632486331298765705741662592238753563120834099768996134937770154076060803205943716629806466294994718161615173898394049162764394007072314818116464638062524187242988807155837634394074494706371157717470602175512e-143 +/- 4.07e-354]",
+      "tau_real": "[4.40899216628570667091163634862492228352046201230940642404968477685454903289244167969850698174294572668286818727884969526511114881413160526652494943806363552037094845712362307378087146161517098796037193909705633e-18 +/- 4.01e-228]",
+      "forced_C_l_infinite": "[7.2441598633348786289e+89 +/- 2.72e+69]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[2638904469.21515708874 +/- 8.20e-12]"
+    },
+    {
+      "degree": 74,
+      "q_a_infinite": "[-1.0526280223550862111012471800452329749e-35 +/- 3.03e-73]",
+      "q_b_infinite": "[2.5181933604381201258e-53 +/- 2.80e-73]",
+      "n_l_infinite": "[-5.2126324974157457413e-53 +/- 2.11e-73]",
+      "sigma_l": "[1.3679931592396381749968026242673306209834935559742990048464475041394184792121341820418367648161160798139970492231557400077438424752109910911514259972065113578143372912635524629998668396283587653972627646709583360e-145 +/- 3.12e-357]",
+      "tau_real": "[2.559725828834815371725024622520760751640142738582525097633222744280046431886089632226727981143962992142926426734267394120698571730399837393207727370259866837393414784089775134336102405388585001224896838797293896e-18 +/- 3.21e-229]",
+      "forced_C_l_infinite": "[-3.8104229266124736119e+92 +/- 5.45e+72]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[42011389784.175544067 +/- 3.51e-10]"
+    },
+    {
+      "degree": 75,
+      "q_a_infinite": "[1.9391142771955034310786661487747835e-38 +/- 4.60e-73]",
+      "q_b_infinite": "[1.65288550891507026e-55 +/- 4.51e-73]",
+      "n_l_infinite": "[-1.36469954446392238e-55 +/- 5.76e-73]",
+      "sigma_l": "[2.1180510440567403367369220286092602510239614214225943897646670639466258325672583783343789373868807301984019589340503267551556782306031449246932730971803746953764438469734709572361045943606260447844509702224402137e-148 +/- 3.58e-360]",
+      "tau_real": "[1.486173186594988300617140490229695956015718241003031207797845598449375196737760270155932394259517544037876471753210524046616886936033388067491169589962548592055129734188365721836951797601629805004519644540826300e-18 +/- 4.07e-229]",
+      "forced_C_l_infinite": "[-6.44318534387202207e+92 +/- 7.83e+74]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[2121390455.23562713 +/- 1.63e-9]"
+    },
+    {
+      "degree": 76,
+      "q_a_infinite": "[1.17917594671513839457253659123970130e-37 +/- 1.25e-73]",
+      "q_b_infinite": "[-9.4820354231035024e-56 +/- 5.07e-73]",
+      "n_l_infinite": "[1.96572828087800940e-55 +/- 5.49e-73]",
+      "sigma_l": "[3.1933311068198881314525954258836409110560793336015136393086721397173168630836571765537880900522949135341543852548466682701179844006667494173679282591049622183130188594539182839269451590322589822237208245667258613e-151 +/- 5.65e-363]",
+      "tau_real": "[8.62911715085611033854745951323289910907320363646791226936489596707411375830767332893121509219128653897172136062182041829915005023877884735732534228868989982520230665841091734582859665237037582992816615275182201e-19 +/- 3.28e-229]",
+      "forced_C_l_infinite": "[6.15572959747227803e+95 +/- 3.62e+77]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[59727089366.2126346 +/- 6.58e-8]"
+    },
+    {
+      "degree": 77,
+      "q_a_infinite": "[-5.85318878245358441983192986997018e-40 +/- 4.88e-73]",
+      "q_b_infinite": "[-4.18622485670215e-58 +/- 1.82e-73]",
+      "n_l_infinite": "[1.25346850134324e-58 +/- 4.79e-73]",
+      "sigma_l": "[4.6898447167291217127362823453795802876838732772186175878655400638314724298994133839536042751806124163554010837019684832918829232068109340569096003025600581541040080111166269568005840521798697816588166517482089120e-154 +/- 6.85e-366]",
+      "tau_real": "[5.01052753355672606846743063087388222448675536069859531080858796976305456026034992505408083708108964908224965017638888525692805638743205466800520788332637423283549980212524233887951039677946752318587755883065862e-19 +/- 3.18e-229]",
+      "forced_C_l_infinite": "[2.67272922037696e+95 +/- 3.76e+80]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[754292995.917138 +/- 6.34e-7]"
+    },
+    {
+      "degree": 78,
+      "q_a_infinite": "[-1.238931102267281888515404150219631e-39 +/- 3.55e-73]",
+      "q_b_infinite": "[3.35100177709898e-58 +/- 1.35e-73]",
+      "n_l_infinite": "[-6.95568458743768e-58 +/- 4.47e-73]",
+      "sigma_l": "[6.7116290659962765288772772723592824795906487519238111447005788702380779670242652482407455578069122715744265440833737627228201509682300009750407367866054577892284760413373716500990877265259498958358542221020176480e-157 +/- 7.69e-369]",
+      "tau_real": "[2.909510305893537467936822519002088781545396617736851968216012427897388195542271682074512190915743598434220716004853801851744032985493917766924599486732318605000570820711601251004209387218106361621868583003695363e-19 +/- 7.53e-230]",
+      "forced_C_l_infinite": "[-1.036363082500772e+99 +/- 4.36e+83]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[83981878084.7607 +/- 3.62e-5]"
+    },
+    {
+      "degree": 79,
+      "q_a_infinite": "[9.657487877440769923695634921008e-42 +/- 5.08e-73]",
+      "q_b_infinite": "[8.28681235840e-61 +/- 5.08e-73]",
+      "n_l_infinite": "[8.03014326836e-61 +/- 3.18e-73]",
+      "sigma_l": "[9.362602431096593051517383221694883180078924366646281101294048561293632202373083308332120127504969142200126039252984882564967167867843877595064137533185687814567016865089109592779714916474708407952701413827267263e-160 +/- 4.43e-371]",
+      "tau_real": "[1.689565219633272703120621917460906033379886903082361993601105551164753619255989525539440817926058767662292474925564760982076493990884613095234347266254372497572439140031476741981343769909698603949999139301280453e-19 +/- 2.03e-230]",
+      "forced_C_l_infinite": "[8.57682821358e+98 +/- 2.96e+86]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[-1970407275.621 +/- 3.82e-4]"
+    },
+    {
+      "degree": 80,
+      "q_a_infinite": "[1.2233469733579755714344708426468e-41 +/- 4.31e-73]",
+      "q_b_infinite": "[-1.113651673739e-60 +/- 1.87e-73]",
+      "n_l_infinite": "[2.313973160951e-60 +/- 3.60e-73]",
+      "sigma_l": "[1.2735174232933661138585726343317206723226244766772127087817078172483182248321482290791283432971228338346406767503788271748944720848168570968827545230781798663716490194373636038372191411675122164325537981130023427e-162 +/- 5.33e-374]",
+      "tau_real": "[9.81178286579561081109857600261418831734387015418026491424676144638841083584884515145248618266562851819411157581945682134165136788579986553250865454072478616900683509950172829979545575709886639423044794107100908e-20 +/- 3.09e-230]",
+      "forced_C_l_infinite": "[1.816993720405e+102 +/- 3.57e+89]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[116862589246.05 +/- 7.84e-3]"
+    },
+    {
+      "degree": 81,
+      "q_a_infinite": "[-1.26862499879862519674781343232e-43 +/- 2.66e-73]",
+      "q_b_infinite": "[-7.93194618e-64 +/- 3.65e-73]",
+      "n_l_infinite": "[-6.435691732e-63 +/- 4.89e-73]",
+      "sigma_l": "[1.6896232201710091635543674933700259188411569196948339092334591634808413542785672280032205383036067767707138578918094734395249338834887725287557404755613286121547783881868857156415635573293429779279075170052228753e-165 +/- 1.84e-377]",
+      "tau_real": "[5.69820581887442502335836148656607974136043596063862359038209313661625161066064879433347614773169703591977823741267216678476104435508822117147531545256983183482648000352267527323545919524666138722398606149144905e-20 +/- 4.02e-230]",
+      "forced_C_l_infinite": "[-3.8089508096e+102 +/- 7.12e+91]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[-6.773695199e+9 +/- 0.293]"
+    },
+    {
+      "degree": 82,
+      "q_a_infinite": "[-1.13737489381017077811467345334e-43 +/- 4.82e-73]",
+      "q_b_infinite": "[3.486727229e-63 +/- 2.34e-73]",
+      "n_l_infinite": "[-7.250718168e-63 +/- 3.33e-73]",
+      "sigma_l": "[2.1871829970728520969725049872197819596108534477013275649840328998082876741198608501319593118594166204009246493558385719265931555280726473774359665551860996337631404035041186810973130869349410991465133061598734128e-168 +/- 2.66e-380]",
+      "tau_real": "[3.309366999028216522981207350097132355620238053655731584506767168941143335856072796596950294190396158052907491401832379734994791009594376826691603377177151978318309609544213616180094248227046774279808391685585460e-20 +/- 5.69e-231]",
+      "forced_C_l_infinite": "[-3.3150944287e+105 +/- 8.62e+94]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[1.6102243885e+11 +/- 4.76]"
+    },
+    {
+      "degree": 83,
+      "q_a_infinite": "[1.446579812621296599732656306e-45 +/- 5.47e-73]",
+      "q_b_infinite": "[-3.099404e-66 +/- 3.08e-73]",
+      "n_l_infinite": "[3.0903586e-65 +/- 3.91e-73]",
+      "sigma_l": "[2.7632551166225183457773527950285737065722486030303326645376666888889511911315916442966840464606158925480557668786140008969530596702030104012717297929798439482120073199106968748059075795753959322732191744332743284e-171 +/- 6.23e-383]",
+      "tau_real": "[1.922063454441306392277058588724001453977961299392621372286983338264286576667781063482103574292817147777521299562719640160662047507625453428535859095506050074142821905058880782942919161528848183667591370237766267e-20 +/- 3.19e-231]",
+      "forced_C_l_infinite": "[1.11837613e+106 +/- 7.22e+97]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[-1.46583655e+10 +/- 73.1]"
+    },
+    {
+      "degree": 84,
+      "q_a_infinite": "[9.97423263392437336740101496e-46 +/- 4.21e-73]",
+      "q_b_infinite": "[-1.0302154e-65 +/- 4.30e-73]",
+      "n_l_infinite": "[2.1437031e-65 +/- 2.11e-73]",
+      "sigma_l": "[3.4081966283509364846379210963323320307977625392908525636034899854769869074232478030293510335477852949355211391635401242360419324853233063754085625296715078146508737592671813978785644479248444165890950115801634470e-174 +/- 6.90e-386]",
+      "tau_real": "[1.116364254778546082377347409753270367715246462752114556541777730462617283402013302191988817585517019651510578159437621938905466430794854059441297170354481374708858628390296529501877409720883079381447898746846177e-20 +/- 5.23e-231]",
+      "forced_C_l_infinite": "[6.2898458e+108 +/- 7.79e+100]",
+      "n_excludes_zero": true,
+      "phase_normalized_n": "[2.1980883e+11 +/- 2.33e+3]"
+    }
+  ],
+  "timestamp_utc": "2026-09-08T19:51:33.431643+00:00",
+  "script_sha256": "39d849b6bc9dbf63d9b90aba8cd09101b30dd82c15fd8d6c3ccad1093ba6e74b",
+  "scope": "Exact actual full q(K,L,P) and output transfer retained. Finite coefficient values do not establish nonrapid decrease, positive exponential type, second-order impossibility, or the original Goal."
+}
+
+```
+
+
+# Fresh complete verification boundary
+
+Independently verify ALL three full new conclusions and all carrying mathematics: actual six-channel/even-four-channel reduction modulo an explicitly retained E3 function; sign-free conditional paired-endpoint contrast criterion; exact entire-load countermodel matching arbitrary finite real data, retaining both large carriers after Re_# and completed output transfer, and the optional full isolated central range. In particular verify E_s/A_s equivalence for derivative-Legendre expansions, ordinary E3 products versus coefficientwise multiplication, standing parity and E5 transfer difference, every conjugation sign in H=P-(1-t^2)L#, actual plane residual retained, V acting ONLY on completed products, exact Borel kernel, slit-plane maximum principle threshold <1/2, both directions and even contrast, and whole positive Gegenbauer/Taylor sum after Re_# (odd n share -i phase, even n are spectral errors). Do not infer the Re_# transport from a single nonreal evaluated real part. Check all-index tails and polynomial completion plus low l=1 compatibility. Appended full M37 proof packet supplies complete M35/M34/M33 mathematics and certificates, not prior correct verdicts. The actual N v3 proof/code/full JSON are appended solely for the claimed matching-to-finite-evidence context; no old erroneous Rayleigh sentence or Mellin conclusion is used. The load model deliberately violates the fixed physical load law; the actual endpoint representation and nonzero final contrast are NOT proved or assumed known. No actual N nonrange, full second-order impossibility, nonlinear pair, original uniqueness or fixed-plane counterexample is claimed. Report all errors/gaps in the whole packet. No installs/upgrades/reset/purchase/paid fallback/B or Goal actions.
+
+```
+
+
+# Complete accompanying file: exact_localized_kernel_checks.py
+
+```python
+"""Exact finite algebra checks; not a numerical test of actual N growth.
+
+Python standard library only. The complete all-index bounds are in the proof.
+All arithmetic below is Fraction/integer. No spherical mode truncation is
+used to infer nonrange or noncancellation.
+"""
+from fractions import Fraction as Q
+from math import factorial
+from pathlib import Path
+import hashlib
+import json
+
+
+def rising(x, n):
+    out = Q(1)
+    for j in range(n):
+        out *= x + j
+    return out
+
+
+def mul(a, b, degree):
+    out = [Q(0)] * (degree + 1)
+    for i, ai in enumerate(a):
+        for j, bj in enumerate(b):
+            if i + j <= degree:
+                out[i + j] += ai * bj
+    return out
+
+
+def inverse(a, degree):
+    assert a[0] == 1
+    out = [Q(1)] + [Q(0)] * degree
+    for n in range(1, degree + 1):
+        out[n] = -sum(a[j] * out[n - j] for j in range(1, n + 1))
+    return out
+
+
+def rho_series(A, degree):
+    exp_half = [Q(1, 2**n * factorial(n)) for n in range(degree + 1)]
+    exp_minus_one = [Q(0)] + [Q(1, factorial(n)) for n in range(1, degree + 1)]
+    power = [Q(1)] + [Q(0)] * degree
+    acc = [Q(0)] * (degree + 1)
+    for j in range(degree + 1):
+        factor = Q(A ** (j + 1), factorial(j) * factorial(j + 1))
+        acc = [v + factor * p for v, p in zip(acc, power)]
+        power = mul(power, exp_minus_one, degree)
+    return mul(exp_half, acc, degree)
+
+
+def u_inverse_degree_series(A, degree):
+    # Exact formal expansion of sum_m A^m/(m! product_{r<m}(l-r-1/2)).
+    out = [Q(1)] + [Q(0)] * degree
+    for m in range(1, degree + 1):
+        term = [Q(1)] + [Q(0)] * (degree - m)
+        for r in range(m):
+            geom = [Q(2 * r + 1, 2) ** j for j in range(degree - m + 1)]
+            term = mul(term, geom, degree - m)
+        for n, c in enumerate(term):
+            out[n + m] += Q(A**m, factorial(m)) * c
+    return out
+
+
+def resolvent(ra, rb, degree):
+    # Taylor coefficients of m+ra*m=rb-ra. Convolution of y^i and y^j
+    # is i!j!/(i+j+1)! times y^(i+j+1).
+    out = [Q(0)] * (degree + 1)
+    for n in range(degree + 1):
+        lower = sum(
+            ra[i] * out[n - 1 - i] * Q(factorial(i) * factorial(n - 1 - i), factorial(n))
+            for i in range(n)
+        )
+        out[n] = rb[n] - ra[n] - lower
+    return out
+
+
+def run():
+    beta_count = 0
+    for ell in range(1, 41):
+        for m in range(1, ell + 1):
+            hypergeom = Q((-1) ** m, factorial(m)) / rising(Q(1, 2) - ell, m)
+            integrated_density = Q(1, factorial(m)) / rising(Q(ell - m, 1) + Q(1, 2), m)
+            assert hypergeom == integrated_density
+            beta_count += 1
+
+    angular_count = 0
+    for r in range(41):
+        lhs = rising(Q(3), 2 * r) * rising(Q(1, 2), r)
+        lhs /= factorial(2 * r) * rising(Q(2), r)
+        rhs = rising(Q(3, 2), r) / factorial(r)
+        assert lhs == rhs
+        angular_count += 1
+
+    degree = 8
+    rhos = {A: rho_series(A, degree - 1) for A in range(degree + 1)}
+    us = {A: u_inverse_degree_series(A, degree) for A in range(degree + 1)}
+    rho_checks = 0
+    for A in range(degree + 1):
+        for n in range(degree):
+            assert factorial(n) * rhos[A][n] == us[A][n + 1]
+            rho_checks += 1
+
+    quotient_checks = 0
+    for A in range(degree + 1):
+        for B in range(degree + 1):
+            m = resolvent(rhos[A], rhos[B], degree - 1)
+            quotient = mul(us[B], inverse(us[A], degree), degree)
+            for n in range(degree):
+                assert factorial(n) * m[n] == quotient[n + 1]
+                quotient_checks += 1
+            delta = Q(B - A)
+            assert m[0] == delta
+            assert m[1] == delta / 2 + delta * delta / 2
+            # ell=n+1 shift: delta/ell +(delta/2+delta^2/2)/ell^2.
+            shifted_second = -m[0] + m[1]
+            assert shifted_second == delta * delta / 2 - delta / 2
+
+    script = Path(__file__)
+    result = {
+        "status": "ALL_EXACT_FINITE_ALGEBRA_CHECKS_PASSED",
+        "arithmetic": "Python standard-library integer and Fraction only",
+        "script_sha256": hashlib.sha256(script.read_bytes()).hexdigest(),
+        "beta_integral_coefficients": beta_count,
+        "gegenbauer_integral_coefficients": angular_count,
+        "rho_vs_normalized_y_formal_coefficients": rho_checks,
+        "volterra_vs_quotient_formal_coefficients": quotient_checks,
+        "maximum_inverse_degree_order": degree,
+        "formal_parameter_grid": "A=R_a^2/4, B=R_b^2/4 independently 0,...,8",
+        "grid_scope": "Each checked coefficient is polynomial of degree at most 8 separately in A and B; the 9x9 rational grid also certifies the corresponding finite polynomial identities.",
+        "density_endpoint": {
+            "rho_R(0)": "R^2/4",
+            "rho_R_prime(0)": "R^2/8+R^4/32",
+            "m(0)": "(b^2-a^2)/4",
+            "m_prime(0)": "(b^2-a^2)/8+(b^2-a^2)^2/32",
+            "shifted_l=n+1_second": "(b^2-a^2)^2/32-(b^2-a^2)/8"
+        },
+        "not_tested": "No actual-N asymptotic, noncancellation, interval quadrature, high-mode truncation or native verifier. Infinite-tail and growth claims require the written proof."
+    }
+    output = script.with_suffix('.json')
+    output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == '__main__':
+    run()
+
+```
+
+
+# Complete accompanying file: exact_localized_kernel_checks.json
+
+```text
+{
+  "status": "ALL_EXACT_FINITE_ALGEBRA_CHECKS_PASSED",
+  "arithmetic": "Python standard-library integer and Fraction only",
+  "script_sha256": "564ece1e42b6a57067b6be6d9a6b6fe8c6588c6f3ac2b1def83964d32132b077",
+  "beta_integral_coefficients": 820,
+  "gegenbauer_integral_coefficients": 41,
+  "rho_vs_normalized_y_formal_coefficients": 72,
+  "volterra_vs_quotient_formal_coefficients": 648,
+  "maximum_inverse_degree_order": 8,
+  "formal_parameter_grid": "A=R_a^2/4, B=R_b^2/4 independently 0,...,8",
+  "grid_scope": "Each checked coefficient is polynomial of degree at most 8 separately in A and B; the 9x9 rational grid also certifies the corresponding finite polynomial identities.",
+  "density_endpoint": {
+    "rho_R(0)": "R^2/4",
+    "rho_R_prime(0)": "R^2/8+R^4/32",
+    "m(0)": "(b^2-a^2)/4",
+    "m_prime(0)": "(b^2-a^2)/8+(b^2-a^2)^2/32",
+    "shifted_l=n+1_second": "(b^2-a^2)^2/32-(b^2-a^2)/8"
+  },
+  "not_tested": "No actual-N asymptotic, noncancellation, interval quadrature, high-mode truncation or native verifier. Infinite-tail and growth claims require the written proof."
+}
+
+```
+
+
+# Fresh complete verification boundary
+
+This is the complete localized-transfer and actual completed-output representation theorem, including every assertion in the statement and the strict-amplitude-class nonclosure countertest. The full prior M40 carrying proof packet is appended as mathematical text, including its complete dependencies; an old verdict is not a premise. The new exact Fraction checker and actual output are supplied, but finite arithmetic does not substitute for any infinite-tail argument. Check all modes, distribution/convergence interfaces, actual completed N substitutions, arbitrary-small-type remainder and scope. The actual final nonzero contrast and original physical uniqueness remain unproved; do not accept either implicitly. A possible nu_0 is only a freely chosen finite-mode extension, while the physical V uses nu_(n+1), n>=0.

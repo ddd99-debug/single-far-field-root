@@ -1,0 +1,10 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto');const b='results/c018_topology/T010';
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+for(const n of ['COMPUTATION_ACCOUNT.md','LITERATURE_ACCOUNT.md','ROLE_REGISTRY.md'])fs.copyFileSync(path.join(b,n),path.join(b,'execution_evidence',n.replace('.md','_PRE_REVIEW.md')),fs.constants.COPYFILE_EXCL);
+for(const [a,z] of [['STATEMENT.md','PRECISE_BRANCH_STATEMENT.md'],['PROOF.md','COMPLETE_PROOF.md']])fs.copyFileSync(path.join(b,'packet02',a),path.join(b,z),fs.constants.COPYFILE_EXCL);
+const s=fs.readFileSync(path.join(b,'packet02/STATEMENT.md'),'utf8'),p=fs.readFileSync(path.join(b,'packet02/PROOF.md'),'utf8')+'\n\n# Exact full internal dependency corpus for this submission\n\n'+fs.readFileSync(path.join(b,'packet02/DEPENDENCIES.md'),'utf8');
+const out=path.join(b,'submission01');fs.mkdirSync(out,{recursive:true});
+fs.writeFileSync(path.join(out,'STATEMENT.md'),s,{flag:'wx'});fs.writeFileSync(path.join(out,'PROOF_WITH_DEPENDENCIES.md'),p,{flag:'wx'});
+const args={statement:s,proof:p};const json=JSON.stringify(args,null,2)+'\n';fs.writeFileSync(path.join(out,'PREPARED_ARGUMENTS_NOT_SENT.json'),json,{flag:'wx'});
+const binding={prepared_utc:new Date().toISOString(),status:'PREPARED_NOT_SENT; requires both independent first reports and exact repair gates',source_packet:'packet02',statement_sha256:sha(Buffer.from(s)),proof_with_dependencies_sha256:sha(Buffer.from(p)),prepared_arguments_sha256:sha(Buffer.from(json)),statement_chars:s.length,proof_chars:p.length,tool_contract:{statement:'string',proof:'string'},timeout:'Existing unchanged transport3600; no timeout argument exists in actual tool contract'};
+fs.writeFileSync(path.join(out,'BINDING.json'),JSON.stringify(binding,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(binding,null,2));

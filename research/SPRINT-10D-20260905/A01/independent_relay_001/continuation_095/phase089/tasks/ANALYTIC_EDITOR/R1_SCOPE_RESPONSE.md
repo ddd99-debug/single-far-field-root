@@ -1,0 +1,15 @@
+# R1 scope clarification
+
+Terminal verdict: **CHECKPOINT**.
+
+The lead authorized two bounded E1 clarifications after independent R1 reading. Only the opening scope of Theorem `an:local-section` and the embedding/width specification of Lemma `an:leibniz` were changed. No proof calculation, estimate, exponent, datum, or minimal P1364 correction changed. No M1 issue was identified. Root's frozen v002 and the original frozen candidate were not touched.
+
+The theorem now chooses a sufficiently small compact interval `I` with `qbar` in its interior, fixed independently of `lambda`. The exact frozen proof at P1357 specifies a fixed small real interval about `qbar`; P1493 repeats that the small interval is independent of `u,chi`; P1501 starts at `Q=qbar`. The induction at P1422–P1430 uses uniform width margins and small cumulative modulus increments that remain in `I`. Thus the new words recover the supplied parameter neighborhood and its two-sided room. They do not impose a new mathematical restriction on the original construction.
+
+The rotated-estimate lemma now states that `X=X_1` is the outer revolved embedding defined from `an:meridian-factors` and that `tau=H=sigma+log(1/Q)`. It explicitly names `X_z(theta)=R_{-z}X_1(R_z theta)` on `|Im z|<=H`. Frozen P1072–P1090 states the rotation hypothesis and the same-width norm conversion. P1099–P1110 defines `X_r`, locates its map arguments, and identifies the outer rotated embedding at `tau=sigma+log(1/Q)`. P1357–P1359 supplies the finite derivative bounds uniformly on the controlled annulus at the terminal width; P1361–P1376 supplies the differentiated operator/product argument, the actual `r=0,4` uses, the outer `A_H` norm, and the endpoint limiting procedure. The clarification claims no arbitrary embedding and no width beyond the controlled annulus. It identifies the precise outer conormal application already used by the proof.
+
+The old current manuscript bytes and indexes are preserved in `r1_scope_before/`; each changed TeX file has an exact `_R1_SCOPE.diff`. `R1_SCOPE_RECEIPT.json` records before/after hashes and source ranges. The source map and classification contributions were regenerated directly against the unchanged 2034-line frozen proof; all 86 labels/blocks remain mapped, with 87 classification entries including the minimal correction. The syntax check finds balanced environments and no control-character or non-ASCII artifacts. This editor has not claimed a new compilation or reviewer acceptance of these revised bytes.
+
+Exactly one first open arrow: **the bound E1 scope revision → independent nonauthor recheck and package review**.
+
+`apply_r1_scope.py` is a one-time transformation and refuses to overwrite its preserved before versions. `build_source_map.py` and `editorial_qa.py` regenerate the current indexes/checks. `finalize_r1_scope.py` verifies the exact two source hunks, unchanged remaining owned outputs, and frozen source hash, then binds the current outputs and regenerates checksums. The initial `AUTHOR_FREEZE.json` is preserved in `r1_scope_before/`; the new author freeze explicitly succeeds it and makes no claim that root's frozen v002 changed.

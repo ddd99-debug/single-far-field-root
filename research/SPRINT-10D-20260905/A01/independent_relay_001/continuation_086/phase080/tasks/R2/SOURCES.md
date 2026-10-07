@@ -1,0 +1,12 @@
+# C086 R2 source and search record
+
+Native theorem search was actually used for the finite-plane nodal construction, spectral/nodal bounds and spherical cubature. Raw current responses are SEARCH_NATIVE_RAW.json and SEARCH_NATIVE_QUADRATURE_RAW.json. SEARCH_WEB_RAW.json preserves the web retrieval on Krahn-Szego; it is context only. Earlier theorem searches in the tool transcript also returned arXiv:1712.10310, 1003.3122 and 2301.04965; none is imported into a proof.
+
+Downloaded and fully read: Minjie Fan, "A Note on Spherical Needlets", arXiv:1508.05406v1, https://arxiv.org/abs/1508.05406, local PDF and full pdftotext output. Theorem 1 in section 2.1 states positive finite cubature exact on the span of harmonics of degree at most l, with the unnormalized sphere measure. Its polynomial/harmonic space and positive cubature weights match the broad background idea, but that paper does not give the needed proof of its theorem. Its later HEALPix implementation is explicitly approximate and cannot certify exact walls. We therefore do NOT import that theorem, its approximate implementation, or its numerical examples. The R2 proof instead derives the particular 21-by-41 exact product quadrature directly from polynomial orthogonality, interpolation and Fourier sums. The construction had already been saved before this paper was retrieved.
+
+Classical volume context: the lead identified the second-eigenvalue/Krahn-Szego mechanism as already present in Ikehata arXiv:1912.05139 and earlier project material. This source is mentioned only to avoid claiming novelty, not as a carrying premise. No lengthy repeat proof is used in the principal result.
+
+Exact inherited local source: staged_continuation/terminal_stage_20260926f/carrying_inputs/C085_PROOF.md, the module "Full author proof: actual common-background deformation obstruction", Lemmas 1 and 4. Their full relevant proofs were read. They supply the true rough defect H0^1 structure and actual two-phase reserve for the original pair, not a license for arbitrary eigenfunction continuation. The new countertest itself has smooth annular geometry and gives its own complete eigenspace proof.
+
+No retrieved external theorem is used as a black box in the principal diagnostic. Its finite quadrature and exact error estimates, nodal-wall construction, finite recurrence, physical identification and full simple eigenspace proof are contained in STATIC_SPECTRAL_COUNTERTEST.md. Standard forward uniqueness and elliptic foundations are stated with their exact roles.
+

@@ -1,0 +1,11 @@
+# Exact scoped author acceptance
+
+The ACTUAL native req1 S/P returned verdict `correct`, zero critical errors and zero gaps. Both returned representations are preserved in resp1.json and agree exactly; the returned statement equals the submitted string. The exact P and S bytes equal the request strings. The independently configured health object reports gpt-6-astra / ultra; unexposed backend identity remains UNVERIFIED. Native timeout was3600 seconds. There was one actual verifier call, no failed mathematical request, and no resubmission. Initial wording drafts were unsubmitted and remain preserved.
+
+I accept ONLY parts(A)-(C) of the exact submitted conditional theorem. The author check covers the actual retained V_K space and its dense increasing subspaces, the full outgoing Fredholm operator, uniform inverse and strong physical convergence, positive-capacity nonzero source, arbitrary-outer confinement, both whole-wall shell identities, actual nonvanishing shell amplitude, the binary-mask identity, strong gradient convergence, and both signed H^-1 source limits with a test away from K. These arguments and the complete carrying C are in P; neither a hash nor the returned verdict replaces them.
+
+The material limit mechanism is w_n=1_Omega_n u_n, not a normalized or freely prescribed shell load. The two identities w=rho u and |w|^2=rho|u|^2, with u nonzero almost everywhere, force rho to be binary. This and the actual gradient identity prevent hidden gradient energy loss. Unique continuation for a compact w then forces a nonzero outer source away from K. The complete entire-moment cancellation is retained and does not remove either source.
+
+The proof assumes an ACTUAL strictly nested same-plane pair at every n and a decreasing inner sequence to zero-volume positive-capacity K with connected complement. Those pairs are not constructed. The theorem does not certify smoothness of a limiting outer wall, remove the inner source, exclude the entire positive-capacity regime, or solve the complete original alternative.
+
+ATTACK is later author-only work outside req1 and has no independently accepted status. Its screen-face argument and failure of the uniform critical/edge collar are not promoted by this acceptance. No original theorem, original physical counterpair, Horizon formalization or final nonauthor original-goal audit is claimed.

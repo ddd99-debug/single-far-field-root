@@ -1,0 +1,7 @@
+# Scope cautions while req3 is pending
+
+- E's lower bound is for the material C^(2,alpha) graph norm after the stated pullback. It is NOT a lower bound for Hausdorff distance, C0 displacement, volume change, or every possible Eulerian velocity norm. Highly oscillatory controls cannot be ruled out by silently identifying those norms. The complete proof states the higher-norm condition needed to convert an accumulated graph-rate bound to an Eulerian normal-speed bound.
+- The positive physical scale is analytically prescribed from finite full direct-response norms. No numeric capacity gap, operator norm, scale, acoustic residual, or inverse radius has been enclosed. Individual constants can be conservatively chosen within the proof's stated bounds. No preceding numerical near-root is being reused.
+- A physical far-field similarity identity evaluates a reference problem at st only as an exact representation of the current geometry's response. Along the actual physical motion k,d and coefficient-one incidence stay fixed, epsilon stays fixed, and the field is re-solved exactly. There is no additional incident wave or freely scaled load.
+- The new target is the full two-response far-field difference. There is no whole opposite-wall trace on the crossing solids and no transfer of phase072's individual incoming singularity/tail to the difference.
+- Req3 changes only the auxiliary E.3 starting-path condition. Its statement is unchanged, and both earlier requests remain rejected. The report may not be inferred from the fact that a substantive flaw was repaired.

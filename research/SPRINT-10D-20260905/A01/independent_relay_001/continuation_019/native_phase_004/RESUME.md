@@ -1,0 +1,19 @@
+# Phase004 terminal resume
+
+Terminal verdict CHECKPOINT; original problem UNRESOLVED. Same native problem_id c018_original/C018_NATIVE_LEAD_001. RH_MODE=RETHLAS_ONLY. Astra/ultra configured, backend identity UNVERIFIED. Preserve phase004 once pinned and every older phase. No live verifier remains after this finalizer's successful run. Do not repeat initial judgment/B comparison or use old verdicts as proof premises.
+
+Read RESULT.md, A2.md and REPAIR.md before selecting new work. RESEARCH_MAP.md corrects the exact M47/M48 overlap, with proof boundaries. Its four earlier groups remain bounded by the phase003 source map. No new finite-order realization is counted.
+
+Three actual native calls occurred: req1 correct/0 errors/0 gaps; req2 wrong/1 error/1 gap; req4 correct/0 errors/0 gaps. All exact requests/proofs/responses are saved. req3 was prepared only and included as a scope in req4, never sent on its own. The rejected A.md is intact. A2 corrects the degree-one plane-derivative cancellation; C supplies the all-order formal compatibility dependency. Read actual resp2 and resp4, not just this summary.
+
+Strongest new result: A2 rules out every nonzero global holomorphic Helmholtz zero field for the ACTUAL finite-at-each-nonzero-parameter LOG walls. Highest azimuth N depends only on alpha_a,alpha_b and the full signed second coefficient beta. Its K_N is nonreal for all N, independent of arbitrary higher quadratic outer coefficients. Complete first-field l>=66 bounds include low-head outer-tail effects. alln.py checks N=1..2047 with minimum >6.593020034e-6 at N163 and proves the N>=2048 tail analytically. This is not a finite truncation. G proves actual residual paired-domain membership; that remains valid.
+
+The flat global geometry update in S3/proof3/REPAIR Section2 preserves all formal jets, exact poles, nonzero complex radii and real admissibility while creating infinite azimuthal support. It still fails: the new gap is -delta²/(2rho_a)+O(delta³) at old crossings, giving two distinct tangent noncharacteristic zero sheets, impossible for Helmholtz. This selected conditional theorem passed within req4; A2 supplies its actual LOG crossing hypothesis.
+
+Do not extrapolate either obstruction to every physical outgoing field. Global continuation to C* times Q is a restriction of the construction, absent from the original problem. The local orthogonalization update has H=B/[rho(A-B)] on the actual crossing divisor, but its global holomorphic restriction/division problem and small real realization remain open. Allowing both walls gives equation (R4) of REPAIR. Those equations are exploratory author analysis, not a proved inverse; solving the leading angle alone would still not solve all PDE conditions.
+
+Exactly one first open arrow: Construct an exact nonzero-parameter coupled continuation of the dipole pair, with globally entire incidence, admissible real walls and a nonzero common outgoing total field on the actual exterior.
+
+Reaching coefficient-one p remains downstream. The task is not complete. Resume with a genuinely coupled/global mechanism or a justified change of field domain; do not repeat the now-excluded field-only LOG inverse, accumulate further finite-order jets, or turn this into general uniqueness.
+
+All proofs, raw interval logs, rejected implementations and verifier records are retained. The byte-exact submitted proof strings are p1sent.md, p2sent.md and p4sent.md, extracted without newline translation from the actual unchanged request JSON. Original proofN.md renditions with Windows newline duplication remain preserved; exact.json records the repair. INTEGRITY.json confirms both supplied closures and these exact request/proof identities. oldcheck.json confirms 145 prior frozen artifacts unchanged. CHECKSUMS.sha256 is final. No Goal/control/Git/B/settings changes were made.

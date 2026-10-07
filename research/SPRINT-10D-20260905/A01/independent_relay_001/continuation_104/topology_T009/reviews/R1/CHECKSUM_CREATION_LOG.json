@@ -1,0 +1,10 @@
+{
+  "command": "$r1Folder = Join-Path (Get-Location).Path 'results/c018_topology/T009/reviews/R1'\n$r1FrozenHash = '0edf5756f48919fe99fc1b5d32446a5cc337dd33e0987eb75edeadc9b6b0f535'\nif ((Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $r1Folder 'FIRST_REPORT.md')).Hash.ToLowerInvariant() -ne $r1FrozenHash) { throw 'FIRST_REPORT binding mismatch' }\n$r1ChecksumLines = @(Get-ChildItem -LiteralPath $r1Folder -File | Where-Object Name -ne 'CHECKSUMS.sha256' | Sort-Object Name | ForEach-Object { '{0}  {1}' -f (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant(),$_.Name })\n$r1ChecksumPath = Join-Path $r1Folder 'CHECKSUMS.sha256'\n$r1ChecksumBytes = [System.Text.UTF8Encoding]::new($false).GetBytes(($r1ChecksumLines -join \"`n\")+\"`n\")\n$r1ChecksumStream = [System.IO.File]::Open($r1ChecksumPath,[System.IO.FileMode]::CreateNew,[System.IO.FileAccess]::Write)\ntry { $r1ChecksumStream.Write($r1ChecksumBytes,0,$r1ChecksumBytes.Length) } finally { $r1ChecksumStream.Dispose() }\n[pscustomobject]@{ first_report_sha256=$r1FrozenHash; evidence_files=$r1ChecksumLines.Count; checksums_path=$r1ChecksumPath; state='FIRST_REPORT_FROZEN_AWAITING_LEAD_CLOSE_AGENT'; pending_requests=0 } | ConvertTo-Json",
+  "response": {
+    "chunk_id": "b8801d",
+    "wall_time_seconds": 0.2474683,
+    "exit_code": 0,
+    "original_token_count": 108,
+    "output": "{\r\n  \"first_report_sha256\": \"0edf5756f48919fe99fc1b5d32446a5cc337dd33e0987eb75edeadc9b6b0f535\",\r\n  \"evidence_files\": 12,\r\n  \"checksums_path\": \"G:\\\\RH_A01_20260908_001\\\\publication\\\\research\\\\SPRINT-10D-20260905\\\\A01\\\\independent_relay_001\\\\continuation_097\\\\native\\\\generation\\\\results\\\\c018_topology\\\\T009\\\\reviews\\\\R1\\\\CHECKSUMS.sha256\",\r\n  \"state\": \"FIRST_REPORT_FROZEN_AWAITING_LEAD_CLOSE_AGENT\",\r\n  \"pending_requests\": 0\r\n}\r\n"
+  }
+}

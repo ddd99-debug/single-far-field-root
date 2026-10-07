@@ -1,0 +1,7 @@
+# Actual state region and what has not been attained
+
+Only the original small-positive-t selected zero-control set is known to exist, under its complete corrected C095 premises. No new t interval, t=1/2 state or original-plane t=1 pair was constructed. The selected meridian iteration sums, not continuity alone, give a common positive-width O(t) displacement/modulus estimate. Radial conversion through both poles and the true volume barycenter produce ||rho_A||_C3+||rho_B||_C3+|z|<=Kt on one fixed smaller domain. No differentiable chosen parameter root is assumed.
+
+The standalone submission02 theorem quantifies over EVERY actual complete affine zero satisfying that explicit fixed K budget and compact fixed-v source range. It assumes actual existence before estimating; it does not declare every parameter value a zero state. No reflection symmetry or finite-harmonic restriction is imposed on either actual wall. The old selected subclass is a separately conditional nonvacuous application, not a new state theorem included in verification.
+
+For small t, positive radial graphs are smooth images of closed balls, strict separation exceeds half the seed gap, both full exteriors are connected, and the two materials are different. This proves the selected SC and CB membership by an explicit diffeomorphism and radial escape; no homology inference or full-class reduction is used. All original CB/SC quantified targets remain UNRESOLVED.

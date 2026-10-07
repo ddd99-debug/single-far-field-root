@@ -1,0 +1,11 @@
+# Actual role and exposure record
+
+Three HISTORY_AWARE bounded authors A/B/C shared the authorized actual-state and full-pencil definitions and read scoped exact predecessors. Lead/root and cross-author calculations are AUTHOR material, not independent review. Their exact reads, search attempts and own write boundaries are in their immutable role records. No fourth author or nested helper was created.
+
+R1 and R2 were distinct fresh fork-false NONAUTHOR contexts. They received the same byte-frozen limited packet001 and its dependencies, with no peer report or service verdict before their first reports. Both first reports rejected that literal object. Their source labels and actual reading are disclosed in reviews/R1/READ_SCOPE.md, reviews/R2/READ_SCOPE.md and the corresponding first bindings.
+
+The same contexts received the entire packet002, checksum manifest and author change/replacement records. They knew their own first findings; the change record also characterized the initial errors and mentioned both first reports. Neither opened the peer's report or any service return. Both separately reconstructed the proof rather than treating those characterizations as premises. Full repair exposure is in both PACKET002_BINDING.json files. No new mathematical patch was authored by a reviewer and accepted by that same reviewer.
+
+Requested model/effort for all five child contexts: gpt-6-astra/ultra. Backend execution identity and hidden global queue: UNKNOWN. R1's original AUDIT_RH role label was clarified in its revised record; actual stage runtime is RETHLAS_ONLY, with no alternate service execution. No model identity test, downgrade, fallback, service restart, memory retry or verifier request occurred.
+
+Root supplied a recovered exact steering005 argument at prompt_lineage/ROOT_SUPPLIED_005_ACTUAL_ORIGINAL.txt and a root-provenance binding. The lead verified the local 1849-byte hash against that supplied binding, but did not read the external source receipt. The earlier local MISSING/semantic record is preserved, not rewritten as an original. Authentic available prompts, uncalled drafts, actual payloads, model requests, returned IDs and repair messages remain separated.

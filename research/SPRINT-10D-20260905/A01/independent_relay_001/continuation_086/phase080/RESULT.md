@@ -1,0 +1,28 @@
+# C086 / phase080 — CHECKPOINT
+
+The new static restriction is on the ORIGINAL unrecombined pair: if exact complete-pair symmetry propagates the supplied plane to N actual directions, every nonempty original fluid defect must contain at least 2N-r independent physical/conjugate fields, where r is the exact whole-wall-zero antipodal plane-polynomial nullity. For individual cyclic symmetry, EVERY character on the full actual defect has dimension at least 2M_j, including component permutation. This does not assume that one-active recombination preserves symmetry. It excludes the explicitly deficient symmetric classes at unchanged geometry, retaining all common material and hidden fields.
+
+A second complete actual-unit-plane countertest shows the normal density q/p of the sphere B_(3/k) cannot be placed in any constant-phase half-plane: three exact full-series values enclose the disk of radius k/120. A strictly positive smooth whole-wall multiplier has exactly zero complex integral against q/p, and the real demodulated field is negative at true exterior points despite zero boundary values and limiting value one. These disprove a universal individual-density positivity step, not a pair-specific static theorem.
+
+Selected complete S/P and full dependencies are frozen as SUBMITTED_STATEMENT_REQ1.md / SUBMITTED_PROOF_REQ1.md, input binding INPUT_BINDING_REQ1.json. Actual service request1 returned correct with0 critical errors and0 gaps; the complete exposed statement echo matches the frozen statement exactly. ACCEPT.md and RETURN_BINDING_REQ1.json state the precise scope. Two independent nonauthor roles also reconstructed the selected proofs and exact assembly. The response exposes no proof echo or private audit transcripts.
+
+## Executed terminal follow-through, outside selected fresh scope
+
+- Rotating or translating complete geometry together with incidence and pulling back to the old defect yields only the original U and its conjugate. Keeping the laboratory direction instead assumes the missing matching input.
+- The actual two-field quotient has complex weight U2^2. On a hidden U2-zero wall where U1 is nonzero its positive reweighted energy diverges, with precisely the compulsory compensating cut flux. Replacing the ratio by a smooth projective normalization still retains indefinite Helmholtz/current terms and nonzero material-wall flux; an exact local Helmholtz countertest verifies this failure.
+- An independently defined finite-wavelength nonspherical obstacle has no exact full response in the tested three-ring-plus-central-monopole span. A central source repairs the lower graph-compatibility equations but the exact quartic obstruction stays positive. The particular chosen geometry already fails the lower-jet candidate; no additional physical exclusion is credited merely for the quartic refinement. This is a supporting finite-ansatz failure, not a general response restriction or near-root.
+- Auxiliary physical examples do realize complete two-phase matching with whole smooth walls, retained nonempty C and nonzero outgoing scattering for a singular latitude-measure-plus-smooth incidence. Their exact complete germs cannot return to the original plane. These checked diagnostics defeat incidence-INDEPENDENT regularity/positivity bridges, not the original target.
+
+## Original terminal effect and first open arrow
+
+Original solved? NO. No admissible same-original-plane counterpair, controlled non-diagonal root, full residual correction or general uniqueness proof was obtained. A-C change exact STATIC restrictions for their stated symmetric classes; D removes a false universal premise. The unrestricted arbitrary asymmetric pair can still satisfy only the inherited two-phase count without contradiction.
+
+First open arrow: an incidence-specific JOINT restriction on the complete actual Cauchy/source data for an unchanged arbitrary asymmetric pair, strong enough to exclude the prescribed single-plane channel without replacing it by auxiliary incidence or assuming an individual-density sign.
+
+ONE next decision: derive or break an incidence-specific JOINT wall-density relation from the two complete unchanged Cauchy systems, using that the incoming datum is exactly the single Dirac mass at the original d. Keep arbitrary retained C and every hidden trace. Do not substitute general singular incidence, abstract scattering-operator symmetry, another spectral multiplicity count, or an assumed low-multiplicity reduction. The explicit auxiliary examples are hostile tests for any proposed illumination-independent step.
+
+The researched boundary is the failure of the actually tested symmetry-free covariance and positive-energy returns, plus finite-source and auxiliary-incidence realization limits. This is not a claim that all static methods or all original pairs are exhausted. No resource failure or quota-exhaustion target is claimed. Original status UNRESOLVED; formalization NOT_RUN/NOT_COVERED; hidden backend UNVERIFIED. No Goal/Git/service operation or next-stage dispatch.
+
+## Actual final execution evidence
+
+2026-09-26T15:54:12.165Z UTC recorded by the machine. Fresh1 dispatched /1 completed /0 pending; one scoped correct, no current-stage fresh rejection or verifier tool error. Six reused child contexts all actually observed completed;14 accepted followup calls, zero new spawns, peak7 native roles. Role counts are not backend request counts. No private verifier transcript was read; report-internal audit claims are not independently observed runtime counts. Full mathematical role configuration remains gpt-6-astra/ultra; effective hidden backend UNVERIFIED. The native lead is saving before normal return; no exit-code receipt is fabricated.

@@ -1,0 +1,24 @@
+# Phase046 final RESUME
+
+Same native session01a09429-b8f7-78d0-977a-047ebcf47f70, same original Goal and contract A_INDEPENDENT_RELAY_V1_20260908, DeviceA, RETHLAS_ONLY. Lead and actual fresh verifier explicitly gpt-6-astra/ultra; hidden backend UNVERIFIED. The complete actual verification return and repaired numerical terminal are now preserved.
+
+Original target unchanged: same fixed k>0,d in S2 and coefficient-one exp(ik x dot d), bounded open one-sided C-infinity sound-soft obstacles in R3 with connected exteriors and all permitted components, outgoing scattered field and total zero on whole boundaries, complete complex far field. Full-class uniqueness or one exact distinct admissible same-plane pair. OriginalGoal ACTIVE_UNRESOLVED; original formalization NOT_COVERED.
+
+Required045 checkpoint/report/ERRATA/ATTACK were read. No045 or predecessor proof is imported as a hidden premise. Local regularity/separable-field failure was not replayed. All predecessor statements, rejected requests and input-delivery chronology remain frozen. Adopted ADDENDUM, Sept12 supplement and phase017 correction remain in force without rereading the entire history. B/WEB/support remain paused.
+
+New actual research: a high-precision COMPLETE finite-field nonlinear continuation test of incidence(1-t)q0(u,chi)+t p. Both real trace equations, the finite inner outgoing solve, reference phase factors and full radial trace derivative are implemented. The reference B is not identified with the deformed physical normal; DERIVATION gives that normal separately and retains both boundary data at nonzero residual. Exactplane evaluation is retained. No finite point is identified with an accepted actual infinite-dimensional family. See NEXT_ACTION, DERIVATION, LIT, ACTUAL_CALLS and FAILURES.
+
+The base controls u,chi vary. No fixed-base prescribed-W preservation or continuous physical zero selection is claimed; the earlier fixed-W family is preserved separately. The exact original coefficient-one endpoint still needs a defined physical field, not merely an algebraic incidence formula.
+
+The first residual formulation and two unresolved-source runs failed; their full code/logs/JSON and intentional task-stop evidence are preserved. Increasing source resolution at fixed N64 to M160 with180digits and a residual-decreasing line search was executed to its recorded terminal. It found a finite step-tolerance point at t=1e-40; independent inner error about2.39e-76 and outer transverse error about9.64e-73 remain nonzero samples, not bounds. It reached finite step-tolerance points at1e-39 and1e-38; a subsequent stopping-test repair is recorded below. No original-plane endpoint or validated new whole-wall physical point has been produced.
+
+One actual fresh request req1=S/P was submitted and returned correct0critical0gaps. Its complete available return was read, exact statement/representations matched, and A-C alone were accepted in ACCEPT.md. The exact rational saved t=1e-40 geometry is real admissible but its SAME polar meridian continuation is noninjective on1/4<|lambda|<4. Full coefficient/proof/certificate closure is supplied. No alternative parametrization or corrected physical wall is excluded. The numerical PDE tests and later points remain AUTHOR_ONLY outside the verdict. There was no mathematical rejected request or resubmission. Exact submitted bytes remain unchanged.
+
+Exactly one first open physical arrow for the selected route: promote a continued finite projected solution to an exact solution of BOTH whole-wall equations, with the omitted outgoing response and actual geometry controlled sufficiently to advance toward the coefficient-one plane at t=1. Real sampled smallness, a finite root and the above geometric test do not provide that implication. A different original uniqueness/counterpair mechanism remains available; no global impossibility is claimed.
+
+Next useful action: work from the recorded source-resolution/line-search boundary and exact geometry test; the current run and fresh review are complete. An eventual further continuation attempt needs an actual source-controlled representation and a proved residual-to-correction bound at a validated point. Merely increasing cutoffs, replacing polar coordinates without proving their range, or obtaining another local verdict is not that step.
+
+No Git/PR/Issue/Goal/control, account/model/settings, installation, service restart, reset/purchase or external paid API action. PrimaryPDF was downloaded inside046; all computation used the installed Python and standard library. No Horizon/Lean build or final original-scope nonauthor audit is claimed.
+
+
+Final numerical outcome: the residual-aware restart at t=1e-38 met BOTH finite step and weighted-projection tolerances. See NUMERICAL_SUMMARY and RESULT for its nonzero independent traces. No fixed-plane endpoint, actual physical continuation or complete original proof follows.

@@ -1,0 +1,45 @@
+--- preserved failed build_candidate.py
++++ build_candidate_v2.py
+@@ -1,7 +1,7 @@
+ """Private M101 assembly only: whole math/code, reversible original bytes, no POST."""
+ from pathlib import Path
+ import base64,difflib,hashlib,json,re,sys,zlib
+-P=Path(__file__).resolve().parent;B=P.parent.parent;O=P/'candidate_v1'
++P=Path(__file__).resolve().parent;B=P.parent.parent;O=P/'candidate_v2'
+ assert P.name=='c016_m101_prepare_001' and not O.exists()
+ O.mkdir()
+ sha=lambda raw:hashlib.sha256(raw).hexdigest()
+@@ -12,11 +12,12 @@
+ def js(p,value,compact=False):
+     emit(p,json.dumps(value,ensure_ascii=False,**({'separators':(',',':')} if compact else {'indent':2}))+'\n')
+ def norm(raw):
+-    text=raw.decode('utf-8-sig');assert '\r' not in text.replace('\r\n','')
++    text=raw.decode('utf-8-sig')
++    force_raw='\r' in text.replace('\r\n','')
+     indices=[i for i,t in enumerate(text.split('\n')[:-1]) if t.endswith('\r')]
+-    text=text.replace('\r\n','\n');nl={'style':'LF' if not indices else 'CRLF' if len(indices)==text.count('\n') else 'MIXED'}
++    text=text.replace('\r\n','\n').replace('\r','\n');nl={'style':'LF' if not indices else 'CRLF' if len(indices)==text.count('\n') else 'MIXED'}
+     if nl['style']=='MIXED':nl['crlf_newline_indices']=indices
+-    return text,{'newline':nl,'bom':raw.startswith(b'\xef\xbb\xbf'),'normalized_utf8_sha256':sha(text.encode())}
++    return text,{'newline':nl,'bom':raw.startswith(b'\xef\xbb\xbf'),'normalized_utf8_sha256':sha(text.encode()),'force_raw':force_raw}
+ selection=json.loads((P/'SOURCE_SELECTION.json').read_bytes());rows=selection['files']
+ raws={r['id']:(P/r['snapshot_path']).read_bytes() for r in rows}
+ for row in rows:
+@@ -76,7 +77,7 @@
+     rec={k:row[k] for k in ('id','restore_path','role','bytes','sha256')}
+     if row['sha256'] in seen:rec.update(encoding='identical_bytes',base=seen[row['sha256']])
+     elif id in recipes:rec.update(encoding='complete_report_exact_json_bytes',report_id=id,newline=recipes[id])
+-    elif id in spans and not row['code']:rec.update(encoding='complete_proof_utf8_span',**spans[id])
++    elif id in spans and not row['code'] and not spans[id]['force_raw']:rec.update(encoding='complete_proof_utf8_span',**spans[id])
+     else:rec.update(encoding='zlib_base64',payload=base64.b64encode(zlib.compress(raw,9)).decode())
+     seen.setdefault(row['sha256'],id);records.append(rec)
+ js(O/'SOURCE_BYTES.json',{'format':'M101_COMPLETE_LOSSLESS_SOURCE_BYTES_V1',
+@@ -142,7 +143,7 @@
+ request={'statement':statement,'proof':tp}
+ wire=json.dumps(request,ensure_ascii=False).encode()
+ saved=(json.dumps(request,ensure_ascii=False,indent=2)+'\n').replace('\n','\r\n').encode()
+-dry=P/'dry_v1';assert not dry.exists();dry.mkdir()
++dry=P/'dry_v2';assert not dry.exists();dry.mkdir()
+ with (dry/'expected_windows_request.json').open('xb') as f:f.write(saved)
+ emit(dry/'complete_submitted_statement.md',statement)
+ emit(dry/'complete_submitted_proof.md',tp)

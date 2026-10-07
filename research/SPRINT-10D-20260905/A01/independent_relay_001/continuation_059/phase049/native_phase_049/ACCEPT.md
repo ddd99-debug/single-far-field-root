@@ -1,0 +1,9 @@
+# Scoped author acceptance
+
+I read the complete exact S/P(A-D), its full new certificate source/output, and the complete ACTUAL returned verification_report in resp1_text.txt / resp1_obj.json. One actual independently configured gpt-6-astra / ultra request returned correct with zero critical errors and zero gaps. No rejected mathematical request or resubmission occurred. Hidden backend identity remains UNVERIFIED.
+
+I accept only S(A-D): the actual original-plane ball partial-wave field, exact characteristic-complex order/type and translation limits, explicit all-mode bounds with full-tail rational enclosures, and the actual punctured-field/cutoff-source/other-concentric-trace test. The decisive lower bound comes from eventual sign coherence of the complete real modal tail; it is not inferred from computed values or a favorable verdict. The source identity retains the physical normal load, while the cutoff construction expressly introduces active sources and never calls them sound-soft obstacles.
+
+The fresh report states independent execution exited0 and matched every submitted certificate field and decimal string. Exact statement equality and equality of the two returned JSON representations are checked in RESPONSE_BINDING. The complete available report was read; no private service audit file or helper transcript was exposed or claimed inspected.
+
+No original full-class uniqueness, exact original counterpair, arbitrary nonconcentric zero-wall exclusion, global growth reconstruction theorem or final original-scope nonauthor audit is accepted. ATTACK remains later author-only interpretation outside req1. Classical partial-wave/source facts remain antecedents, and the abandoned angular-regularity proposal is a detected historical duplicate. Original formalization remains NOT_COVERED.

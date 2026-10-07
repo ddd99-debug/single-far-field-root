@@ -1,0 +1,3 @@
+# Closeout metadata scripting error and exact repair
+
+The first `closeout_records.ps1` call returned exit1 at line14: `The term 'false' is not recognized as a name of a cmdlet, function, script file, or executable program.` The failed field was `independent_new_theorem_import=false`. The exact source repair is `independent_new_theorem_import=$false`, using the PowerShell Boolean literal. This occurred before that pipeline wrote PUBLIC_SOURCE_BINDING.json, native-memory export, accounting or CHECKSUMS. It was a metadata-script error, not a mathematical computation or failed proof check. No external state or old-stage file was modified. The subsequent run, if successful, is separately recorded by its actual tool return.

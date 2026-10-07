@@ -1,0 +1,3 @@
+# Read-only metadata attempt
+
+The attempt to invoke `python results/c018_topology/T011/authors/C/inspect_inputs.py` produced an empty redirected log and no INPUT_IDENTITY_001.json. The compound PowerShell command's final Get-Content returned exit0, so that exit is not treated as successful Python execution. A follow-up `python --version` returned exit1 with no version text. No mathematical script or certificate replay was performed. The Python identity script is retained as prepared source, not as a successful run. A native PowerShell/.NET implementation is used instead, with no installation or configuration change.

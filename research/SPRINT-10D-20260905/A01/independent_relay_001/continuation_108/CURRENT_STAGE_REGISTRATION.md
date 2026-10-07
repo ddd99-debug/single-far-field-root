@@ -1,0 +1,1 @@
+C108 / topology T013, SAME Goal/native. Known-solution anchored discovery: C095 connected local/global original-plane realization competing with C105 actual-branch non-small operator control. No automatic C109.

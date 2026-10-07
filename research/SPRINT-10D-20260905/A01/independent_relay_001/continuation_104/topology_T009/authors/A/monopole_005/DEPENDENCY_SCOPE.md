@@ -1,0 +1,19 @@
+# Late-addendum dependency and exposure scope
+
+The new trigger is FULL inputs/c104_increment_001/ROOT_MONOPOLE_TEST_002.md, read before the resumed calculation. It is a proposed author argument, not a premise or accepted theorem. Root supplied the contradiction scheme; AUTHOR A reconstructs its old-state budget, radial charts, compactness, forward Taylor and true spectral restriction. The prior A 004 result supplies the particular legal-source remainder being tested.
+
+The subsequent ROOT_MONOPOLE_LIMIT_ADDENDUM_003.md was also read FULL. It prompted the preserved separate PROOF_EXACT_COMPARISON.md. This preferred route needs only explicit comparison-field boundary Taylor and complete forward continuity, and uses actual normalized eigenspaces and Green for the spectral tangent. It claims no normal-response bound. Both root files remain author inputs, with no inherited acceptance.
+
+Carrying state origin: the same fixed-v C095 local-input selected section, its complete infinite real inverse and analytic iteration, at actual zero-control fibers. The full central.tex, infinite_inverse.tex, analytic_foundations.tex, corrected ERRATUM_1364 and certificate/source payload were read during this same author's initial lane. In this late pass, central.tex and ERRATUM_1364 were reread fully; analytic_foundations an:cfie, meridian embedding, conformal/Taylor update, local-input bounds, iteration and control-loop proof were reread in bounded excerpts. Its analytic-step and infinite sums, not a review label, give O(t). The mathematical estimates remain conditional on those complete old carrying premises; no certificate was rerun.
+
+The uniform C2 graph forward Taylor is derived explicitly in PROOF.md from the physical CFIE kernel and separated observation formula. All its area, normal and moving-evaluation factors are shown. No shell resolvent is used for the forward map. No new external theorem is imported. C069 and C088 direct files were not read in this author context; root's own read/exposure is distinct. No unrelated torus route was reopened.
+
+The complete seed spectrum comes from the actual C103 PROOF Lemma1, already read in the initial lane and reread here with its exact recurrence/energy proof. It gives ONLY axial degrees0,3 at eigenvalue1 and full3D seed multiplicity8. The actual axial H=I2 and its true energy/mass derivative are reconstructed in this addendum, without importing any reflection hypothesis or freezing all eight modes.
+
+C102 B SOURCE_SPECIFIC_LOCAL_ESTIMATE and C103 BASELINE_DOMAIN were reread as old-scope comparison, not as a replacement for the original iteration. C103 B CORE_RANK_AND_CROSSING and ACTUAL_POSITIVE_PHASE_TEST were exposed in a broad combined read, partly truncated; both had already been fully read earlier in this same context. The current proof does not import their uncomputed source ranks or any selected C2 parameter path. Corrected full-wall translation sign was checked from C103_CENTER_SIGN_CHECK, read in full again.
+
+Current late-addendum B/C author output files, current lead additions other than the two named root proposals, nonauthor reports and verifier reports read: zero. Earlier current-lead author exposure remains accurately recorded in the preserved parent packet. User role/allocation messages were visible. No independent-review status is asserted.
+
+Increment002 remains unread and unused. Root's correction that it contains root RESULT originals but not their linked submitted proofs is retained; these are not carrying proofs or inherited verdict premises.
+
+READ_INDEX.json binds this late pass's actual source reads and preserves the distinction between current full reading, current excerpts and prior complete reading. Parent output hashes are checked against the existing parent CHECKSUMS.sha256 without rewriting it.

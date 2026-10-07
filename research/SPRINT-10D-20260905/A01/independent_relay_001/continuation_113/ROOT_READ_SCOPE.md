@@ -1,0 +1,10 @@
+# 根裁决阅读与字节范围
+
+FULL：当前用户附件、rh-workflow实技能及本轮所需AGENTS、C112任务必读准确原件与限定记录；当前U002、全部承重声明/定义、两次提交证明、原首报和两份修订addendum、修复scope/diff、根边界及实际Goal/进程收据。当前完整proof曾在合并显示中截断，之后按完整单件/缺段重新读取；不以被截断显示冒充完成。
+当前主控/作者重要推导由实际读范围 ROOT_CHECKPOINT、ROTATED_DTN_ATTEMPT、ROTATED_NORM_CHECK、REVIEW_INPUT_READ_SCOPE、PACKET002_SCOPE及topology_T018/READ_SCOPE和作者注册定位；最近额外完整读取六个交付综述、ROLE_REGISTRY、DEPENDENCY_SCOPE、两packet依赖scope、最终证据绑定与R2初始源注册/曝光。
+FULL C111准确声明/证明；C095用于全尾/中央源的实际数学原件与所需解析基础。C105按主文PartIII及所需旋转/变分/域/物理段落 PARTIAL，未声称新读其全部221k字节嵌入历史。C109按实际用到的证明段与作者B完整读范围定位，根不冒称全读；C095/C105旧数值证书未复跑。
+两非作者均完整读当前修订proof；C095中央/全尾/解析基础与C111声明/证明及center repair按其注册FULL，C105按各自注册PARTIAL。这些是复核人的实际阅读记录，不是根逐页重新阅读其全部依赖。未提供另一人的首报或当前作者verdict；历史源不可避免标签精确披露。
+
+4579旧原生文件、4配置源、309输入全字节核验，不等于4579或309份证明语义重审。INPUT_MANIFEST一次合并元数据显示截断，后续只为选定依赖读取所需条目；不宣称完整语义处理全部元数据或全库查重。原始私人转录、账号、配置内容不入归档；旧read corpus仅本地保留与哈希/窄scope。
+根当前工具事项：一次对边界脚本换行的非必要apply_patch匹配失败，没有改变脚本；脚本随后原样运行成功。一次rg未匹配后直接完整读取publisher；无数学拒绝/审批重试/模型测试。原生实际工具错误另按其原件保留。
+此页和 REVIEW_COVERAGE 为阅读声明；冻结哈希、进程完成、角色自称或 CI不能替代证明。

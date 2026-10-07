@@ -1,0 +1,11 @@
+# Role separation and source exposure
+
+The lead is the existing topology native, not a new spawned controller. Three genuinely new bounded native authors were requested with model gpt-6-astra, reasoning_effort ultra, fork_context=false. Peak concurrency was four including the lead. No author spawned descendants. Actual returned identities and final close_agent objects are in ROLE_REGISTRY.json and requests/FINAL_LIFECYCLE_RECEIPTS.json.
+
+P1 and P2 independently began local wall and external Cauchy derivations, then shared the SAME finite star model through current files/native memory and lead messages. Their prior comparison and source receipts disclose when cross-reading occurred. H independently attacked the actual C105 operator, then received the lead's collar, coefficient-error and bounded source-follow-through questions. These are complementary author contexts, not blind final auditors.
+
+All roles were HISTORY_AWARE. They read exact old source proofs as used, whose original headings may include old verdict labels. The lead also read the actual C105 packet03 verification binding and earlier uncalled preparation binding as provenance. Old labels were not mathematical premises. Root/user mathematical notes and checks were author input; they are not independent acceptance. The lead personally reconstructed the decisive calculations rather than tallying author agreement.
+
+No new mature carrying P1/H1/P2 object emerged. Current NONAUTHOR contexts created: 0. Current independent reports: 0. verify_proof_service calls: 0. No proof packet is misrepresented as independently accepted, and no prior acceptance attaches to changed current bytes. The wrong H seed majorant, P2 hypothesis clarification and operational errors remain explicit.
+
+There are no private/live-memory proof substitutions. The current mathematical derivations are standalone files with source pointers; native memory is append-only operational/mathematical persistence. Full public retrieval corpora and raw private model event streams are not intended archive payload. The local-only inventory identifies retained search/transport bundles conservatively. No current full public paper was downloaded or imported.

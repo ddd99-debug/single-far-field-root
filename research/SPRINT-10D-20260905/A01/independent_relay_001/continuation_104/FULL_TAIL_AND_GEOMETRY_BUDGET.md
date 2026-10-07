@@ -1,0 +1,11 @@
+# Full-tail and endpoint budget
+
+The complete old attained source family has fixed v=1/10, u in [2/25,9/100], arbitrary phase and a synchronized true center. The original iteration supplies one fixed positive analytic width and O(t) meridian/modulus change. The precise sums and radial/center conversion are in submission02/OLD_SECTION_APPLICATION.md. They do not prove a differentiable selected SECTION or a new parameter interval.
+
+The new estimate keeps every harmonic. In the trace contradiction, only an assumed vanishing normalized complete monopole response forces the LIMITING real geometry into degrees0,3. In the centered-response contradiction, exact residual/center columns force a limiting support<=4; the full plane degree8 then contradicts the actual base-state identity. Actual walls themselves may have infinitely many modes. The general-rate estimate also uses the factorial irregular radial growth along BOTH parity subsequences, so cannot be replaced by a finite Gram computation.
+
+Actual real speeds, source-center s, u/chi scaled rates, both core rows, all weighted constant/area terms and the full outgoing operator enter the inequality. No old inverse upper bound is used to establish it. This gives a positive local LOWER cost only. In particular a speed of order one may be integrable; no cumulative unreachability follows. It supplies neither a source-specific upper right inverse nor a bounded nonlinear correction.
+
+Still required for a continuation: an actual choice of real rates satisfying both full core equations; complete high-tail and real projection control under changed geometry; a lawful nonlinear step/selection; positive common analytic width or all high-order compactness; finite real source coordinates; preserved embedding, inner/outer gap, channels, support, topology and distinctness; complete vanishing of auxiliary illumination at t=1; actual outgoing field transmission at the endpoint. Finite length alone does not preserve a gap, and C2 compactness is not a C-infinity endpoint theorem.
+
+No original p or t=1/2 state beyond old SECTION, no numerical radius for a new region and no normal-response norm transfer were established. The exact normal transform is not promoted to a changed-geometry uniform analytic inverse.

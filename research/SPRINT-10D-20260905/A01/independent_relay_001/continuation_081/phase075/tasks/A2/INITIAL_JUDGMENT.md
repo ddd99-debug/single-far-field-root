@@ -1,0 +1,4 @@
+# INITIAL_JUDGMENT
+RH_MODE=RETHLAS_ONLY; HISTORY_AWARE; C081 A2; 2026-09-26T02:12Z.
+Read original input and COMMON_INPUT; no carrying prior proofs or other current drafts yet. Candidate independent mechanism: nonaxisymmetric real wall velocities in azimuthal sector m=2 on the actual second Bernstein endpoint. The baseline residual is axisymmetric; equivariance forces first response into sector m=2, hence its real L2 pairing with baseline residual is zero. The first possible reduction of residual occurs at second order through mode coupling m=2 plus m=-2 into m=0. A finite-step mechanism therefore needs an actual negative second variation overcoming the positive norm of the first response, plus controlled nonlinear remainder. Compute or exactly formulate the current-field wall forcing and the phase obstruction; do not infer success from symmetry breaking or a linear real-range surrogate.
+Original full problem remains unresolved.

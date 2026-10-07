@@ -1,0 +1,9 @@
+# Actual post-local-result decision
+
+The first correct was not treated as a stage stop. The author continued from the special-circle statement to a general orthogonal closed-contact transport, discovered exact curvature cancellation, computed the actual Cartesian third jets at the repaired balanced torus, and obtained its nonzero second period. The complete finite-family exclusion was then carried through BOTH physical response operators to a real joint neighborhood and an accumulated finite-deformation cost test.
+
+After the second complete review, this finite implementation has no remaining untested balanced parameter or asserted near-root: every stipulated parameter is excluded, and sufficiently small real departures of both obstacles retain a positive full-data gap. Repeating spectral shells, local descent, cubic parameter tuning or smaller steps in that same neighborhood cannot supply the original endpoint.
+
+The remaining original comparison cases require a different structural development, not an omitted algebraic check of this candidate: arbitrary rational contact angles, zeros of twisting, and pairs lacking the specified exposed curve are not covered. No hypothetical original pair is assumed to lie on the tested path. Nor does escape from the neighborhood construct a whole-wall correction.
+
+Decision: safely consolidate this researched mechanism boundary and the new actual same-data restriction. Do not dispatch another phase or another auxiliary review. The unique recommended next decision is the general constant-rational-angle resonant contact system with twist zeros retained, as stated in RESULT.md. This is a recommendation for a separately selected next research step, not an automatic continuation, an original completion, or a claim that no mathematics remains possible.

@@ -1,0 +1,1 @@
+MISSING: no unexecuted old C122 task original found in targeted Downloads/Desktop filename searches. The new attachment incorporates its mathematical target. No original bytes reconstructed; no prior execution claimed.

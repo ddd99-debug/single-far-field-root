@@ -1,0 +1,14 @@
+{
+  "tool": "exec_command",
+  "request": {
+    "cmd": "$ownedRoot = (Resolve-Path -LiteralPath 'results/c018_topology/T021/authors/C').Path\n$manifestPath = Join-Path $ownedRoot 'CHECKSUMS.sha256'\nif (Test-Path -LiteralPath $manifestPath) { throw 'Checksum manifest already exists; preserve it.' }\n$jsonFiles = @(Get-ChildItem -LiteralPath $ownedRoot -File -Filter '*.json')\nforeach ($file in $jsonFiles) { $null = Get-Content -LiteralPath $file.FullName -Raw | ConvertFrom-Json }\n$files = @(Get-ChildItem -LiteralPath $ownedRoot -File -Recurse | Where-Object { $_.Name -ne 'CHECKSUMS.sha256' -and $_.Name -ne 'FINAL_HASH_TOOL_REQUEST_RETURN.json' } | Sort-Object FullName)\n$lines = foreach ($file in $files) { $hash=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant(); $relative=$file.FullName.Substring($ownedRoot.Length+1).Replace('\\','/'); $hash + '  ' + $relative }\n$utf8=New-Object System.Text.UTF8Encoding($false)\n[IO.File]::WriteAllLines($manifestPath,$lines,$utf8)\nforeach ($line in $lines) { $expectedHash=$line.Substring(0,64); $relative=$line.Substring(66); $actualHash=(Get-FileHash -LiteralPath (Join-Path $ownedRoot $relative) -Algorithm SHA256).Hash.ToLowerInvariant(); if ($actualHash -ne $expectedHash) { throw ('Hash mismatch: '+$relative) } }\n[ordered]@{status='BYTE_BINDING_CHECKED'; files_bound=$files.Count; json_files_parsed=$jsonFiles.Count; mismatches=0; checksum_sha256=(Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInvariant(); exclusions=@('CHECKSUMS.sha256 self','subsequent FINAL_HASH_TOOL_REQUEST_RETURN.json raw receipt'); proof_verification='NOT_SUBMITTED'; owned_pending_requests=0} | ConvertTo-Json -Depth 4",
+    "max_output_tokens": 3000
+  },
+  "return": {
+    "chunk_id": "e8e2e4",
+    "wall_time_seconds": 0.267282,
+    "exit_code": 0,
+    "original_token_count": 99,
+    "output": "{\r\n  \"status\": \"BYTE_BINDING_CHECKED\",\r\n  \"files_bound\": 18,\r\n  \"json_files_parsed\": 6,\r\n  \"mismatches\": 0,\r\n  \"checksum_sha256\": \"0cc10aab2144f75b2275ce9a83f06b3efa1eb53e89f8c2f9e51b8922da7f93e4\",\r\n  \"exclusions\": [\r\n    \"CHECKSUMS.sha256 self\",\r\n    \"subsequent FINAL_HASH_TOOL_REQUEST_RETURN.json raw receipt\"\r\n  ],\r\n  \"proof_verification\": \"NOT_SUBMITTED\",\r\n  \"owned_pending_requests\": 0\r\n}\r\n"
+  }
+}

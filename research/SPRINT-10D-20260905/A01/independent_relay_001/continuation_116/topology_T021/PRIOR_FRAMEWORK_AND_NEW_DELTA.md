@@ -1,0 +1,29 @@
+# C116: exact predecessor comparison and current delta
+
+The compared object is the complete augmented incidence I=(1-t)q0+t p+c dot Q on the old C105/C111 two-wall section. The old input neighborhood is a proof domain, not the definition of the original CB/SC target. No prior verdict is a mathematical premise.
+
+| Current item | Exact nearest source | Adjudicated scope |
+|---|---|---|
+| Full augmented section, high solve and two real controls | C095 central, infinite_inverse and analytic_foundations, all read fully | OLD. Full tail, shifted rows, weighted constant, both means and modulus; local only. |
+| Continuous family plus finite control degree | C095 compact_return and physical_realization; C100 GLOBAL_RETURN | OLD framework. C095 actual plane return uses separated remote components and is not CB/SC completion. |
+| Initial positive anchor and disk degree -1 | C111 PROOF section5, with its C105 full analytic section and old seed certificate premises | OLD_LOCAL. t_b=tau_old/4 unchanged; no new numerical root/certificate. |
+| Complete source identity and Pi_S(p) drift | A001-002 and lead001, reconstructed from actual old response | Exact preparation; no new region or inverse. |
+| Signed fixed-lambda drift at the actual boundary | A003, independently B002, using C111 B_t,tau,r bounds | OLD_LOCAL_COROLLARY / author mechanism test. It rejects the specified damping law, not lawful variable-parameter feedback. |
+| Exact nonlinear damped family via d-inversion | lead002 | OLD_LOCAL_COROLLARY. All states remain in old coverage; zero labels give the old zero-control branch. |
+| Source-state quadratic cancellation | A004 | Exact conditional identity and old-domain bound. No new signed estimate or usable new-region constants established. |
+| Actual-normal guard instead of coarse source-distance guard | B002 sections5-7 | Reconstruction of the old ordered-product proof. Its inputs have not been bounded on a new family. Not a new inverse theorem. |
+| Full source-tail lower bound and division by 1-t | C100 A_GLOBAL_RETURN section7, full original read | OLD_IDENTICAL/OLD_COROLLARY. B001's recurrence check does not make this new. |
+| Explicit coefficient-freezing feedback F1 | A005 | Author source-level mechanism test: exact finite parameter exit and nonvanishing uncentered endpoint residue. No matched wall continuation was claimed. |
+| Endpoint source redundancy and transverse control cost | C001-002; C100 translation/center compared | Current conditional algebra/degree diagnosis, not a new attained state, upper drift estimate or global obstruction. |
+| Actual nearby-geometry elimination of arbitrary control amplitudes | C003, full PDE derivation; C095 complete forward continuity and C101 finite-source departure method | Author local physical countertest. New-family/novelty certification NOT claimed; no use as a new carrying bridge. |
+| Rank-two fixed-wall matched-source line | C104 author C PROOF, blob80e2fef5e381da2dcf779d69a439a0db9c0715e1, sections2-5 | OLD_COROLLARY for the including-c substitution. Actual complete axial rank two remains a separate hypothesis; no rank assertion at unchanged t_b is inferred. |
+
+C104 author C PROOF SHA256 is b599688b4a67ce52f68294c7c2a2c521e00245e78119cbba889d28e70d00f8ec, complete text read; its companion STATEMENT d194f26eef2c0c8ca96812ce057fb7f70edfda35 was read completely. The separate C104 **lead carrying** proof at inputs/c108/priors/C104/p002_PROOF.md has SHA25622c14ab78d639aa648f21dd9262e32cf568dafafce176cb3954fde6a3919e3f5; sections1 and5 discuss the seed spectrum and a sufficiently small actual state class. It is a DIFFERENT file. Neither source proves membership of the current unchanged t_b merely by citation. The root correction and original proposal are both preserved. No seed replay was performed for this old route.
+
+The C107 usage document and scoped C106 thirteen-item matrix were read for interpretation of the corpus cache. They do not adjudicate C116 firstness. The C107 reuse document was partially displayed (its scalar-normalization section read); its old priority discrepancies are superseded only as metadata by the effective three-OID erratum. No affected OID is used here to claim theorem priority. Targeted C104 path lookup used the existing index; no corpus census or semantic full-corpus audit was rerun. Uncompared novelty remains UNKNOWN.
+
+The actual increment of this finite stage is mechanism discrimination and an explicit map of the remaining estimates. No A1 protection/drift budget beyond old coverage, A2 enlarged augmented/zero-control state set, or A3 original-plane endpoint was established. These are separate from whether the displayed local calculations are correct.
+
+Final author-return addendum: B003 tests the distinct plane-response-cancelling rates u_s=(u^2+v^2)/(tu), chi_s=v/(tu), with t_s=1-t,c_s=-c. At the actual old root the full old derivative requires c_s=t_b epsilon_b d_t+D_lambda d V_b, V_b=((u_b^2+v^2)/u_b,v/u_b). The inherited inverse and parameter-ball bounds give the stated strict mismatch. Its proof uses the old section and exact algebra; it is retained as a scoped AUTHOR_RESEARCH diagnostic, not adopted as a new independently accepted D theorem. It neither contradicts lead002's different lawful feedback nor extends the normal budget. Uncompared novelty remains UNKNOWN. Its formal fixed-frame endpoint is also checked with the entire auxiliary source retained.
+
+Independent closeout addition: R1/R2 support the precise actual-state launch finding under old premises and the inherited analytic/radius convention, while giving no new attained range or corpus-firstness certification. R1's correction of B003 line114 is adopted: stipulated cylinder exit is not whole-old-domain exit. The new separate erratum limits all current route-table uses accordingly. B003 is distinguished from A005's source-only calculation but is not promoted to a new carrying theorem or global obstruction.

@@ -1,0 +1,19 @@
+Actual local binding-script run exited 1 before report snapshots were written.
+Interpreter: C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe -B -X utf8
+Command target: continuation_008/final_delivery_review/bind_final_reports.py
+
+Traceback (most recent call last):
+  File "G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\continuation_008\final_delivery_review\bind_final_reports.py", line 78, in <module>
+    assert any(isinstance(v,dict) and v==ver for v in walk(raw)), 'MCP raw/extracted mismatch'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: MCP raw/extracted mismatch
+
+Cause: the independent checker wrongly expected the entire MCP structured
+payload to equal the smaller extracted verdict. The actual payload has
+the three complete verdict fields plus statement and endpoint wrapper
+fields. The raw text payload and structured payload are identical.
+Repair: compare all three verdict fields exactly, also require equality
+of the raw text and structured payloads and isError=false. This does
+not discard any verdict text or error/gap data. Version 1 is preserved
+byte-exact as bind_final_reports_v1.py. No source proof, native record,
+or public report was changed. This was not a native/mathematical failure.

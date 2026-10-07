@@ -1,0 +1,53 @@
+{
+  "exact_source_and_certificate_bindings": [
+    {
+      "source_relative": ".runtime/generation/results/relay001/continuation_013_graph_trace/check_graph_mechanisms_v1.py",
+      "sha256": "4bd6a0fa285709b6bb1e1b3610356485e76eb22402c78442321e4216ef2ce09e",
+      "bytes": 6213
+    },
+    {
+      "source_relative": ".runtime/generation/results/relay001/continuation_013_graph_trace/check_graph_mechanisms.py",
+      "sha256": "9ac7801cbaa914ce1f9b196134d4b2086ba2d6b725c0db39518316bfb7fff96f",
+      "bytes": 6243
+    },
+    {
+      "source_relative": ".runtime/generation/results/relay001/continuation_013_graph_trace/GRAPH_CHECKS.json",
+      "sha256": "fb09ca789a7ef785d54df77dcf503cbfa068e42f8e71245b41fc0093e5ba23db",
+      "bytes": 7790
+    },
+    {
+      "source_relative": ".runtime/generation/results/relay001/continuation_013_graph_trace/check_paraboloid_integrals.py",
+      "sha256": "7e78db4b170e199fbed118000820be1d0f4f472fe167266b955464795ef18e06",
+      "bytes": 2147
+    },
+    {
+      "source_relative": ".runtime/generation/results/relay001/continuation_013_graph_trace/PARABOLOID_INTEGRALS.json",
+      "sha256": "8e2d6e03c34b3c29051788fb7941c0bc65a2e343e54a5a4aca2e3f3df771e0dc",
+      "bytes": 1879
+    },
+    {
+      "source_relative": ".runtime/generation/results/relay001/continuation_013_graph_trace/graph_helper/check_polynomial.py",
+      "sha256": "242fc6783ba92fb11577ba46ad38176f8327e384888abac729e5fa1acc104df9",
+      "bytes": 7153
+    },
+    {
+      "source_relative": ".runtime/generation/results/relay001/continuation_013_graph_trace/graph_helper/EXACT_POLYNOMIAL_CHECKS.json",
+      "sha256": "3c135d8061710315090df0bac092a3ecb5852812d6197adc73a6807d6da83927",
+      "bytes": 1398
+    }
+  ],
+  "graph_assertions": 155,
+  "helper_identities": 200,
+  "helper_complete_finite_rank_records": 4,
+  "whole_integral_records": 5,
+  "retained_staged_algebra_assertions": 16,
+  "full_JSON_stdout_equal": true,
+  "actual_v1_failure_preserved": {
+    "source_relative": ".runtime/generation/logs/relay001/continuation_013_graph_trace/graph_checks.stderr.txt",
+    "sha256": "314465bc9531f86e6e99ccfd8f65bc0668ab6b10d9e0ce95bfea0bdc7032fe32",
+    "bytes": 1392
+  },
+  "complete_v1_to_v2_source_diff": "--- check_graph_mechanisms_v1.py\n+++ check_graph_mechanisms.py\n@@ -80,8 +80,8 @@\n N=80\n b=[F(1)]; db=[F(0)]\n for n in range(1,N):\n-    b.append(6*b[n-1]/(4*n*n)+(b[n-2] if n>=2 else 0)/(16*n*n))\n-    db.append((b[n-1]+6*db[n-1])/(4*n*n)+(db[n-2] if n>=2 else 0)/(16*n*n))\n+    b.append(6*b[n-1]/(4*n*n)+(b[n-2] if n>=2 else F(0))/(16*n*n))\n+    db.append((b[n-1]+6*db[n-1])/(4*n*n)+(db[n-2] if n>=2 else F(0))/(16*n*n))\n A=F(6,4*N*N); B=F(1,16*N*N)\n tail=((A+B)*b[-1]+B*b[-2])/(1-A-B)\n dtail=((A+B)*db[-1]+B*db[-2]+F(1,4*N*N)*(b[-1]+tail))/(1-A-B)\n@@ -92,13 +92,13 @@\n def values(lam):\n     aa=[arb(1)]; dd=[arb(0)]\n     for n in range(1,N):\n-        aa.append(-lam*aa[n-1]/(4*n*n)-(aa[n-2] if n>=2 else 0)/(16*n*n))\n-        dd.append(-(aa[n-1]+lam*dd[n-1])/(4*n*n)-(dd[n-2] if n>=2 else 0)/(16*n*n))\n+        aa.append(-lam*aa[n-1]/(4*n*n)-(aa[n-2] if n>=2 else arb(0))/(16*n*n))\n+        dd.append(-(aa[n-1]+lam*dd[n-1])/(4*n*n)-(dd[n-2] if n>=2 else arb(0))/(16*n*n))\n     return pad(sum(aa,arb(0)),tail),pad(sum(dd,arb(0)),dtail),pad(sum((2*n*v for n,v in enumerate(aa)),arb(0)),rtail)\n left_value=values(arb(5))[0]; right_value=values(arb(6))[0]\n check('phi_5_at_one_positive',left_value>0)\n check('phi_6_at_one_negative',right_value<0)\n-whole_derivative=values(arb(F(11,2),F(1,2)))[1]\n+whole_derivative=values(arb(ballq(F(11,2)),ballq(F(1,2))))[1]\n check('lambda_derivative_negative_on_5_6',whole_derivative<0)\n lo,hi=F(5),F(6)\n for _ in range(210):\n",
+  "mathematical_arithmetic_replayed_by_preparer": false,
+  "scope": "Structural equality, full JSON parsing and byte binding only. Fresh verifier must reconstruct all exact/interval mathematics and tails."
+}

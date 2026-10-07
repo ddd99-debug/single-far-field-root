@@ -1,0 +1,198 @@
+from decimal import Decimal as D, Context, ROUND_FLOOR, ROUND_CEILING, getcontext
+from fractions import Fraction as F
+from pathlib import Path
+from math import factorial
+import json,time
+getcontext().prec=100
+DN=Context(prec=100,rounding=ROUND_FLOOR);UP=Context(prec=100,rounding=ROUND_CEILING)
+class I:
+    def __init__(self,a,b=None):
+        if isinstance(a,I):self.lo,self.hi=a.lo,a.hi;return
+        if isinstance(a,F):self.lo=DN.divide(D(a.numerator),D(a.denominator));self.hi=UP.divide(D(a.numerator),D(a.denominator));return
+        self.lo=D(a);self.hi=D(a if b is None else b)
+    def __add__(x,y):
+        y=I(y);return I(DN.add(x.lo,y.lo),UP.add(x.hi,y.hi))
+    __radd__=__add__
+    def __neg__(x):return I(-x.hi,-x.lo)
+    def __sub__(x,y):return x+-I(y)
+    def __rsub__(x,y):return I(y)+-x
+    def __mul__(x,y):
+        y=I(y);v=[(a,b) for a in [x.lo,x.hi] for b in [y.lo,y.hi]]
+        return I(min(DN.multiply(a,b) for a,b in v),max(UP.multiply(a,b) for a,b in v))
+    __rmul__=__mul__
+    def __truediv__(x,y):
+        y=I(y);assert not y.lo<=0<=y.hi
+        return x*I(DN.divide(D(1),y.hi),UP.divide(D(1),y.lo))
+    def __rtruediv__(x,y):return I(y)/x
+    def __pow__(x,n):
+        if n<0:return I(1)/(x**(-n))
+        r=I(1)
+        while n:
+            if n&1:r=r*x
+            n//=2
+            if n:x=x*x
+        return r
+    def sqrt(x):
+        assert x.lo>=0
+        return I(x.lo.sqrt().next_minus(),x.hi.sqrt().next_plus())
+    def mag(x):return max(abs(x.lo),abs(x.hi))
+    def mid(x):return (x.lo+x.hi)/2
+    def out(x):return [str(x.lo),str(x.hi)]
+def atan_bounds(q,N=200):
+    z=F(1,q);s=sum(((-1)**j*z**(2*j+1)/F(2*j+1) for j in range(N)),F(0));t=z**(2*N+1)/F(2*N+1)
+    return s,s+t
+l5,h5=atan_bounds(5);l239,h239=atan_bounds(239)
+PI=I(16*l5-4*h239,16*h5-4*l239) if False else I(16*l5-4*h239)+I(0, I(16*h5-4*l239).hi-I(16*l5-4*h239).lo)
+# Use exact rational endpoints, each converted outwards.
+PI=I(I(16*l5-4*h239).lo,I(16*h5-4*l239).hi)
+T=(-15+(160*PI*PI-375).sqrt())/4
+a=-PI+(PI*PI+T).sqrt();b=a+2*PI;q=a/b
+assert I('.100').lo<q.lo and q.hi<I('.101').hi
+def trig(x):
+    sn=st=x;co=ct=I(1)
+    for j in range(1,201):
+        st=st*(-x*x)/((2*j)*(2*j+1));ct=ct*(-x*x)/((2*j-1)*(2*j))
+        sn=sn+st;co=co+ct
+    e=I(F(8**402,factorial(402)))
+    return sn+I(-e.hi,e.hi),co+I(-e.hi,e.hi)
+def jy(x,N):
+    sx,cx=trig(x);ys=[-cx/x,-cx/(x*x)-sx/x]
+    for l in range(1,N):ys.append((2*l+1)*ys[-1]/x-ys[-2])
+    js=[];pref=I(1)
+    for l in range(N+1):
+        if l:pref=pref*x/(2*l+1)
+        term=sm=I(1)
+        for n in range(1,201):
+            term=term*(-x*x)/(2*n*(2*l+2*n+1));sm=sm+term
+        rat=I(64)/(402*(2*l+403));rem=I(term.mag())*rat/(1-rat)
+        js.append(pref*(sm+I(-rem.hi,rem.hi)))
+    return js,ys
+L=32;N=200;lim=N+18
+ja,ya=jy(a,lim);jb,yb=jy(b,lim)
+er=[];ei=[]
+for l in range(lim+1):
+    den=ja[l]*ja[l]+ya[l]*ya[l]
+    er.append((jb[l]*ja[l]+yb[l]*ya[l])/den);ei.append((yb[l]*ja[l]-jb[l]*ya[l])/den)
+er[0]=q;er[3]=q**4*(15-6*b*b)/(15-6*a*a);ei[0]=ei[3]=I(0)
+alpha=-1/(a*b);beta=-1/(b*b*er[3]);gamma=-1/(a*a);v=I('.1')
+assert -.21<float(alpha.lo)<-.20 and 8<beta.lo<beta.hi<9 and -2.1<gamma.lo<gamma.hi<-2
+def df(n):
+    r=1
+    for j in range(n,0,-2):r*=j
+    return r
+radial_checks=[]
+for x,j,y in [(a,ja,ya),(b,jb,yb)]:
+    rat=x*y[L]/((2*L-1)*y[L-1]);norm=(-y[L])*x**(L+1)/df(2*L-1)
+    assert I('.97').lo<rat.lo and rat.hi<1
+    assert 1<norm.lo<norm.hi<2
+    radial_checks.append({'ratio32':rat.out(),'normalized_y32':norm.out()})
+small=I(F(4*7**65,df(65)*df(63)))
+assert small.hi<D('1e-20')
+rho=I('1e-18');qp=I('.105');ar=I(F(21,800))
+Qre=I(F(16,5))*(3*ar*qp**3+qp**2+qp**4+qp**6)
+Qtail=(Qre*(1+rho)+I('10.24')*rho+I('.84')*rho*qp**3)/(1-I('1.001')*rho)
+assert Qtail.hi<D('.04')
+def mc(l):
+    r={l+3:F(5*(l+1)*(l+2)*(l+3),2*(2*l+1)*(2*l+3)*(2*l+5))}
+    if l>=1:r[l+1]=F(3*l*(l+1)*(l+2),2*(2*l-1)*(2*l+1)*(2*l+5))
+    if l>=2:r[l-1]=F(3*(l-1)*l*(l+1),2*(2*l-3)*(2*l+1)*(2*l+3))
+    if l>=3:r[l-3]=F(5*l*(l-1)*(l-2),2*(2*l-3)*(2*l-1)*(2*l+1))
+    assert sum(r.values())==1 and all(x>=0 for x in r.values())
+    return {j:I(x) for j,x in r.items()}
+M=[mc(l) for l in range(lim+1)]
+def mm(r,c):return M[c].get(r,I(0)) if 0<=c<=lim else I(0)
+fr=[];fi=[]
+for l in range(lim+1):
+    xx=(2*l+1)*(jb[l]-er[l]*ja[l]);yy=-(2*l+1)*ei[l]*ja[l]
+    if l in (0,3):xx=yy=I(0)
+    fr.append([xx,-yy,-xx,yy][l%4]);fi.append([yy,xx,-yy,-xx][l%4])
+def A(r,c,u):
+    if r==0:return I(0)
+    z=alpha*ei[r] if r==c else I(0)
+    z=z+v*(alpha*er[r]-beta*er[c])*mm(r,c)+u*(alpha*ei[r]+beta*ei[c])*mm(r,c)
+    z=z+(u*u+v*v)*beta*sum((mm(r,j)*ei[j]*mm(j,c) for j in M[c]),I(0))
+    return z
+def rhs(r,u,ph=0):
+    if r==0:return I(0)
+    rr,ii=(fr,fi) if ph==0 else (fi,[-x for x in fr])
+    return (alpha*ii[r]+u*beta*sum((mm(r,c)*ii[c] for c in range(max(0,r-3),r+4)),I(0))-v*beta*sum((mm(r,c)*rr[c] for c in range(max(0,r-3),r+4)),I(0)))/gamma
+D0=[A(n+3,n,I(0)) for n in range(L)]
+assert all(not d.lo<=0<=d.hi for d in D0)
+def row(n,u):
+    r=n+3;den=D0[n] if n<L else A(r,n,u)
+    return {c:A(r,c,u)/den for c in range(max(0,n-3),n+10)},[rhs(r,u,ph)/den for ph in [0,1]]
+def invert(mat):
+    m=len(mat);a=[r[:]+[D(i==j) for j in range(m)] for i,r in enumerate(mat)]
+    for j in range(m):
+        z=max(range(j,m),key=lambda i:abs(a[i][j]));assert a[z][j]!=0
+        a[z],a[j]=a[j],a[z];pv=a[j][j]
+        for c in range(2*m):a[j][c]/=pv
+        for i in range(m):
+            if i==j:continue
+            f=a[i][j]
+            if f:
+                for c in range(2*m):a[i][c]-=f*a[j][c]
+    return [r[m:] for r in a]
+def precondition(ul,uh):
+    ui=I(ul,uh);um=I((D(ul)+D(uh))/2)
+    hm=[row(n,um)[0] for n in range(L)]
+    R=invert([[hm[n].get(c,I(0)).mid() for c in range(L)] for n in range(L)])
+    hh=[row(n,ui)[0] for n in range(L)]
+    mx=D(0);pmax=D(1)
+    for i in range(L):
+        sm=D(0);pmax=max(pmax,sum(map(abs,R[i])))
+        for c in range(L+9):
+            val=sum((I(R[i][j])*hh[j].get(c,I(0)) for j in range(L)),I(0))
+            if c==i:val=val-1
+            sm=UP.add(sm,val.mag())
+        mx=max(mx,sm)
+    return max(mx,Qtail.hi),pmax
+cells=[]
+def cover(lo,hi,depth=0):
+    qq,pp=precondition(lo,hi)
+    if qq<D('.8'):
+        cells.append({'u':[str(lo),str(hi)],'q':str(qq),'Pnorm':str(pp)});return
+    assert depth<12
+    mid=(lo+hi)/2;cover(lo,mid,depth+1);cover(mid,hi,depth+1)
+cover(D('.08'),D('.09'))
+q0,p0=precondition(D(0),D(0));assert q0<1
+def solve_point(u):
+    rr=[row(n,I(u)) for n in range(N+1)]
+    mat=[[r.get(c,I(0)).mid() for c in range(N+1)]+[g[0].mid(),g[1].mid()] for r,g in rr]
+    for j in range(N+1):
+        z=max(range(j,N+1),key=lambda i:abs(mat[i][j]));assert mat[z][j]!=0
+        mat[j],mat[z]=mat[z],mat[j];pv=mat[j][j]
+        for i in range(j+1,N+1):
+            f=mat[i][j]/pv
+            if f:
+                for c in range(j,N+3):mat[i][c]-=f*mat[j][c]
+    hs=[]
+    for ph in [0,1]:
+        h=[D(0)]*(N+1)
+        for j in range(N,-1,-1):h[j]=(mat[j][N+1+ph]-sum(mat[j][c]*h[c] for c in range(j+1,N+1)))/mat[j][j]
+        hs.append(h)
+    qq,pp=precondition(D(u),D(u));assert qq<1
+    errors=[];compat=[]
+    tail=I(F(20000*70**(N+4),df(2*(N+4)-1)))
+    for ph,h in enumerate(hs):
+        residual=tail.hi
+        for n in range(N+4):
+            r,g=row(n,I(u));z=sum((val*I(h[c]) for c,val in r.items() if c<=N),I(0))-g[ph]
+            residual=max(residual,z.mag())
+        err=(I(pp)*I(residual)/(1-I(qq))).hi
+        errors.append(str(err));col=[]
+        for r in [1,2]:
+            z=sum((A(r,c,I(u))*I(h[c]) for c in range(r+7)),I(0))-rhs(r,I(u),ph)
+            rowsum=sum((I(A(r,c,I(u)).mag()) for c in range(r+7)),I(0))
+            ee=(rowsum*I(err)).hi;col.append(z+I(-ee,ee))
+        compat.append(col)
+    det=compat[0][0]*compat[1][1]-compat[1][0]*compat[0][1]
+    return {'u':str(u),'inverse_q':str(qq),'inverse_Pnorm':str(pp),'global_solution_errors':errors,'compatibility_matrix':[[compat[0][j].out(),compat[1][j].out()] for j in [0,1]],'determinant':det.out()}
+answers=[solve_point(x) for x in ['0','.08','.09']]
+assert D(answers[0]['determinant'][0])>0
+assert D(answers[1]['determinant'][0])>0 and D(answers[2]['determinant'][1])<0
+out={'scope':'Directed Decimal finite certificate WITH separately proved full infinite-tail bounds; not an original counterpair or nonlinear path','precision':100,'L':L,'N':N,'pi':PI.out(),'a':a.out(),'b':b.out(),'q':q.out(),'alpha':alpha.out(),'beta':beta.out(),'gamma':gamma.out(),'radial_tail_seeds':radial_checks,'j_over_y_uniform_seed_bound':small.out(),'analytic_tail_row_bound':Qtail.out(),'all_parameter_cells':cells,'endpoint_certificates':answers,'claims_checked':['original epsilon=.1 mixing has no compatible overall phase','some real mixing u in (.08,.09) has a nonzero real compatibility vector','full row>=3 inverse on bounded coefficient sequences throughout the repair interval'],'does_not_claim':['nonlinear path','pure-plane endpoint','original full uniqueness','exact original counterpair']}
+p=Path(__file__).resolve().parent
+if not str(p).startswith('\\\\?\\'):p=Path('\\\\?\\'+str(p))
+p.joinpath('CERT.json').write_bytes((json.dumps(out,indent=2)+'\n').encode('utf-8'))
+print(json.dumps(out),flush=True)

@@ -1,0 +1,14 @@
+'use strict';
+// Exact input preparation ONLY; this script makes no service request.
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const stage=path.resolve('results/c018_topology/T016'),packet=path.join(stage,'packet001'),out=path.join(stage,'verification_preparation001');
+if(fs.existsSync(out))throw Error('preparation already exists; preserve bytes');
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const selected=['PROOF.md','COLLAR_LEMMA.md','DEPENDENCIES.md','code/trial_core_002.js','code/recurrence_trial_002.js','code/determinant_derivative_001.js','code/C095_CERT.json','outputs/RECURRENCE_TRIAL_002.txt','outputs/DETERMINANT_DERIVATIVE_001.txt','dependencies/C095_central.tex','dependencies/C095_infinite_inverse.tex','dependencies/C095_certificate.tex','dependencies/C095_seed_interval.py','dependencies/C105_B_SEED.md','dependencies/C095_analytic_foundations.tex','dependencies/C105_PROOF.md','dependencies/CENTER_FRAME_MATH_REPAIR_007.md','SOURCE_BINDINGS.json','REPRODUCTION.md'];
+const statement=fs.readFileSync(path.join(packet,'STATEMENT.md'),'utf8');
+let proof='DECLARED VALIDATION OBJECT: exactly the accompanying stage-local statement. This is NOT the original-p CB/SC theorem. Full mathematical proof, executable enclosure lemmas/code, literal outputs and complete carrying mathematical originals follow inline. Historical labels in original sources are NOT premises. Current author audits, independent reports and old/current service verdicts are deliberately absent. Unused old branches in a complete original are not imported; exact used sections and exclusions are stated in DEPENDENCIES and the main proof. No unseen local path is required to read the declared proof.\n';
+const binding=[];
+for(const rel of selected){const b=fs.readFileSync(path.join(packet,rel));binding.push({path:rel,bytes:b.length,sha256:hash(b)});proof+='\n\n===== BEGIN EXACT MATHEMATICAL SOURCE '+rel+'; SHA256 '+hash(b)+' =====\n'+b.toString('utf8')+'\n===== END EXACT MATHEMATICAL SOURCE '+rel+' =====\n';}
+fs.mkdirSync(out);const args={statement,proof};fs.writeFileSync(path.join(out,'SERVICE_ARGUMENTS.json'),JSON.stringify(args),{flag:'wx'});
+fs.writeFileSync(path.join(out,'INPUT_BINDING.json'),JSON.stringify({status:'PREPARED_NOT_CALLED',prepared_at_utc:new Date().toISOString(),packet:'packet001',statement_sha256:hash(Buffer.from(statement)),full_proof_sha256:hash(Buffer.from(proof)),arguments_sha256:hash(fs.readFileSync(path.join(out,'SERVICE_ARGUMENTS.json'))),statement_bytes:Buffer.byteLength(statement),proof_bytes:Buffer.byteLength(proof),actual_tool_contract:{statement:'string',proof:'string'},timeout:'existing transport3600 unchanged; tool has no timeout argument',sources:binding},null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({status:'PREPARED_NOT_CALLED',bytes:fs.statSync(path.join(out,'SERVICE_ARGUMENTS.json')).size,proof_bytes:Buffer.byteLength(proof),sources:binding.length}));

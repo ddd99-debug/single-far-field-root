@@ -1,0 +1,9 @@
+# Phase027 exact scoped author acceptance
+
+Actual native req1 S/P returned correct with zero critical errors and gaps. I independently retain the algebraic modulus proof, generic slice and constant-paraboloid alternatives, the exact fixed-plane scaling, the arbitrary-obstacle far-field application, and the actual full ball series. These are accepted in their exact stated scope.
+
+Actual native req2 S2/P2 returned correct with zero critical errors and gaps. P2 contains byte-exact full P followed by full A2. I independently retain the two-source trace/conjugate quadratic, both collinear algebraic sheets, their nonzero differential determinant, the real strict triangle inequality, and the noncollinear coordinate/phase-ratio argument. The last extension explicitly supplies the two-monopole claim beyond the scope notice carried from parts(1)--(3); it is not a claim for arbitrary separated multipole clusters or three sources. Submitted bytes remain unchanged.
+
+Both model and effort were explicitly recorded for each actual fresh native verifier as gpt-6-astra / ultra, with the prescribed3600-second timeout. Hidden backend routing is UNVERIFIED. BIND checks the exact request statement/proof bytes and both returned representations. No historical verifier is used as a mathematical premise.
+
+The accepted results impose source restrictions on every nonempty original-plane obstacle, and rule out the stated finite-source counterpair attempts even at their first wall. They do not rule out an infinite outgoing tail; the accepted actual ball comparison proves why that attempted extension fails. They do not resolve the full distinct-pair question. ATTACK's three-source system and tests are author-only, outside both actual requests. No original-goal completion, Horizon/Lean formalization or final nonauthor audit is claimed.

@@ -1,0 +1,7 @@
+# Actual native closeout note
+
+The original execution001 returned exit0 at 2026-09-26T13:59:32.847459+00:00. The outer unified command also returned exit0, and a subsequent PID query found none of its actual wrapper29920/node18028/codex29824 processes. Six native child contexts were observed completed and fresh pending0 before exit. Goal pause was actually confirmed through update_goal; no nonexistent resume action is claimed.
+
+The private final native log records an after_agent `legacy_notify` hook warning at13:59:29.160142Z: Windows os error206 (filename or extension too long). The native runtime explicitly continued and exited normally. This is an operational notification-hook failure, not mathematical rejection, pending proof work or a reason to restart services. The private log remains local; its final hash is included in the execution receipt, not its transcript.
+
+The exact proof, returned statement and exposed service result have not been changed. Root publication preparation separately encountered a stale expected template line in apply_patch (no write occurred) and read-before-present administrative receipt filenames; corrected reads/templates did not touch mathematics or native state. The minimal archive-schema compatibility only reads actual task_id/children_running aliases, preserving terminal and pending guards; its isolated tests are not mathematical or terminal evidence.

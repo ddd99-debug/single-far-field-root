@@ -1,0 +1,45 @@
+# C108 result: known-solution anchors and mechanism discrimination
+
+**CB: UNRESOLVED. SC: UNRESOLVED.** Stage outcome: **CHECKPOINT / NO_NEW_TERMINAL_BRIDGE**. Contribution grade **M**, with old-method applications **N**. No new P1, H1 or P2 claim is established. These labels grade terminal contribution, independently of correctness or novelty.
+
+The same topology Goal and native mathematical lead were used. Three genuinely new fork=false author contexts performed the P1/P2/H competition. The stage did not stop at its first small lemma: P was followed through actual fixed-source response, remote-wall regularity and finite non-small correction tests; H was followed through the complete tail, actual source and finite zero-control core. The native stage reached a concrete researched boundary and closed normally. No C109 is started.
+
+## P: all connecting walls included in the actual plane-wave problem
+
+The finite design joins each central C095 ball-like node to finitely many remote solid tori by a positive-thickness embedded star, including rounded roots, exposed side walls and buried end caps. Its whole material, boundary and exterior are connected. Its boundary has genus N and its material fundamental group is F_N; hence it is CB, not SC when N>=1. The two materials retain a fixed exclusive interior-ball witness of differentness. C107's separate genus-two test remains lawful CB with residual UNDETERMINED; no verdict was changed.
+
+Two proposals were tested on this same object. Retaining the old SECTION and unchanged remote walls fails its actual domain/control assumptions and meets the old C033 shared-wall obstruction. Rebuilding the fluid ports includes all value and conormal data, hidden resonant modes and the entire inhomogeneous outer-sphere plane-wave load. Free port values do not become physical controls. The full outgoing auxiliary correction cancels when the whole material scatters; no additional incident loading is thereby created.
+
+For fixed finite roots/stars and small tube radius epsilon, actual unit-plane responses were compared using the old cutoff/compact-form method, adding the necessary old-wall root recovery. Their H1 error is bounded by C |log epsilon|^(-1/2), plus C eta under a C2-small real ambient deformation. A fixed remote reference wall patch must be EXACTLY unchanged before that ambient deformation. The pulled equation and local W2,4 estimate then yield actual C1 convergence on a smaller root-free collar. Equal far fields would force the two wall graphs to agree there by a phase integral; old C033 propagation then contradicts the exclusive-ball witness.
+
+This screens that specified uniformly small anchored family, including coincident stems. It is an old-method application, not general CB uniqueness, a uniform far-field gap, regularity at shrinking roots, or an exclusion of finite non-small connected realizations. The preserved P2 draft 004 MUST be read with REMOTE_NODE_ADDENDUM_005: arbitrary oscillatory edits merely confined to a thin old-wall collar are outside the corrected scope.
+
+For finite non-small geometry the full joint derivative was tested with each device's own actual normal data and all walls. Neither free outgoing loading, axisymmetric target preservation nor freely assigned ports yields a legal all-mode real correction. No favorable actual residual, near-root, real inverse, nonlinear budget or endpoint was obtained. Absence of this evidence is not an impossibility theorem.
+
+Complete author arguments: [P1 shared geometry](topology_T013/authors/P1/SHARED_MODEL_001.md), [whole response](topology_T013/authors/P1/ROOT_RESPONSE_002.md), [actual stem test](topology_T013/authors/P1/ACTUAL_STEM_TEST_003.md), [finite correction and geometry](topology_T013/authors/P1/GEOMETRY_AND_FINITE_CORRECTION_004.md), [P2 full port/response derivation](topology_T013/authors/P2/P_MECHANISM_DERIVATION.md), [remote-wall argument](topology_T013/authors/P2/REMOTE_NODE_FOLLOWTHROUGH_004.md) and [mandatory scope addendum](topology_T013/authors/P2/REMOTE_NODE_ADDENDUM_005.md). The earlier straight-cylinder record is unsubmitted author research, not a dependency of the selected result.
+
+## H: actual C105 branch, full infinite tail and physical source
+
+The state is the exact positive auxiliary-incident zero-control state S0=s*/4 on the C105 ramified arc. It is an attained SC/CB state in the old SECTION, not a newly extended region or the original-p endpoint. Its incident field remains (1-t)q_z+t p even though c_sec=0.
+
+The author constructs a true outer FLUID collar, within the old analytic forward margin, and keeps the full meridian gauge, true surface/normal factors and complete rows. At the same analytic width the normalized Green remainder gains ONE polynomial order. The conormal at the remote collar loses one order; its exponential return factor pays that loss. This gives an author-level compact-remainder transfer calculation. It does not follow from ordinary unnormalized smoothing or from a field evaluated inside material.
+
+The ordered multipliers Q^(-N) M_f Q^N remain in the principal symbol. The actual phase ratio is nonconstant at the positive state by the reused C102 source-specific argument. A real weakly-null high-mode test proves that replacing its conjugated multiplier by M_f modulo compactness is false. The full symbol calculation and usual Toeplitz index do not exclude a finite-dimensional obstruction. The auxiliary Q control matrix does not substitute for the allowed zero-control parameter core.
+
+An initial seed-symbol majorant omitted |alpha/beta|Q^3 terms. Its original draft is preserved, with a separate repair/diff and exact rational return: 432391892121/64000000000000 < 7/1000. A failed Python invocation is retained as a tool error, not a mathematical rejection. One earlier attempts record was reconstructed after an author overwrite; BYTE_ACCOUNT explicitly says its original hash/byte equivalence is NOT known. No old frozen evidence was rewritten.
+
+The actual bounded-source follow-through retains the center, weighted constant, all tails and real two-row core. A guaranteed-null-source shortcut fails; the source-tail estimate and old arc tangent supply only old local coverage. The calculation produces no H1 protected range, original-p return, new core lower bound or new attained non-small zero-control state.
+
+Complete author arguments: [actual state/operator](topology_T013/authors/H/ACTUAL_STATE_AND_OPERATOR_001.md), [full operator derivation](topology_T013/authors/H/H_OPERATOR_DERIVATION.md), [fluid-collar proof](topology_T013/authors/H/FLUID_COLLAR_GAIN_002.md), [multiplier countertest](topology_T013/authors/H/ACTUAL_MULTIPLIER_COUNTERTEST_003.md), [scope/gauge](topology_T013/authors/H/SCOPE_AND_GAUGE_ADDENDUM_004.md), [repair](topology_T013/authors/H/SEED_BOUND_REPAIR_005.md) and [actual source/core](topology_T013/authors/H/SOURCE_CORE_FOLLOWTHROUGH_006.md).
+
+## Evidence and remaining arrow
+
+Correctness level: **AUTHOR_RESEARCH plus native lead/root checks**. Current independent reviewers: **0, NOT_DISPATCHED_NO_NEW_MATURE_CLAIM**. Current fresh calls/returns: **0, NOT_SUBMITTED_NO_NEW_MATURE_CLAIM**. No current acceptance, inherited verdict or Lean proof is claimed; NOT_FORMALIZED. Novelty of the H structure and exact P family is **NOVELTY_UNRESOLVED**. Standard Toeplitz factorization and old C033/C068/C073 applications are labeled as such. This is not a world-firstness certificate or a reacceptance of C095.
+
+The first terminal gap is actual full-source response -> attainable real all-mode correction with a protected legal nonlinear region. For P it remains open outside the specified small anchored family. For H the first new step would be a critical-width actual outgoing fluid-collar bound with analytic slack on a genuinely attained zero-control region beyond old SECTION; the actual symbol/core and cumulative geometry/source budgets would still have to be controlled.
+
+**Unique next decision:** keep automatic C109 off. If a new finite stage is explicitly authorized, pursue the actual beyond-SECTION critical-width collar on H before repeating the unsupported finite-star correction inference. Discovery may begin without a prevalidated inverse or near-root; missing current control is not a proof of impossibility. No new stage is launched here.
+
+The same Goal was actually paused and read back at 2026-10-04T05:28:31.036246Z; the native turn completed without error and its process exited 0 at 2026-10-04T05:28:55.224615+00:00. All three authors returned and closed, with no owned pending requests. The old Goal stayed paused unchanged. Backend execution identity and hidden global queue remain UNKNOWN. T0=2026-10-04T04:12:53Z; the 12-hour upper bound is not a minimum duration. Archive/readback/CI are separate from mathematical acceptance.
+
+See [ROOT_READ_SCOPE](ROOT_READ_SCOPE.md), [PRIOR_COMPARISON](PRIOR_COMPARISON.md), [ROOT_ADJUDICATION](ROOT_ADJUDICATION.json), [FINAL_CONTROL_STATE](FINAL_CONTROL_STATE.json) and [RESUME](RESUME.md) for exact source and control limits.

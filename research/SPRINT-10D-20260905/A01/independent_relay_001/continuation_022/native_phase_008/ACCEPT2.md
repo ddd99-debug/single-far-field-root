@@ -1,0 +1,7 @@
+# Actual scoped acceptance after the second fresh check
+
+The exact req2b.json statement is S2b.md; its complete proof is P2b.md. The proof reproduces the entire S1 statement and P proof, then proves the actual restriction, compactness, overlap-volume and opening claims. resp2.json preserves the complete actual native tool result. Both response representations are bound to the submitted statement, and both report correct with zero critical errors and gaps. See INTEGRITY.json for exact hashes and byte bindings.
+
+The lead accepts S2b only in its full stated conditional scope: IF the original same-plane fiber is infinite, it has the specified infinite homogeneous physical subfamily with macroscopic bounded common-exterior cavities and shrinking disjoint openings on one fixed hull. This also proves the explicitly stated conditional finiteness consequence for a class whose pairwise bounded cavity volumes are all at most the threshold. It neither proves such an infinite physical family exists nor excludes it under the full original assumptions.
+
+The source-bearing compact limit is not asserted to solve a free Helmholtz equation in the hull or to be an entire outgoing field. No original counterpair or full uniqueness proof is accepted. The common field on E is a selected subfamily member's actual field, with no unproved extension of an unrelated initial anchor. EDGE.md and the repair attempts in ATTACK remain outside the verified claims.

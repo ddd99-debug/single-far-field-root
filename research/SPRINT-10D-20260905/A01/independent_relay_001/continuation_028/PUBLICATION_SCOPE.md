@@ -1,0 +1,5 @@
+# Exact publication and acceptance scope
+
+SOURCE_EXPORT_MANIFEST binds byte-identical frozen exports. Complete actual statements/proofs, full reused B dependency, exact requests/responses, computation source/output and author-only downstream tests are included. Full third-party PDF/text, native memory/search results, download and duplicate materializer scripts, and broader private checksums remain privately preserved. Frozen originals remain unchanged.
+
+Outer review concerns exact source/commit bytes and actual ultra author/verifier acceptance scope, not mathematical proof acceptance or final nonauthor original-goal certification. Both req1 and req2 have scoped correct verdicts. Neither covers the plus-distance equal-radius exception, general curved contacts, separated walls, original uniqueness or an original counterpair. TAN/LIMIT/EX and later A60 resonance are author-only. In imported binding text, 'equal-radius plus case excluded' means excluded from the theorem's scope, NOT a proved exclusion of that geometry. Phase015 evidence records launch only. No new Lean mathematics, B work, control change or merge.

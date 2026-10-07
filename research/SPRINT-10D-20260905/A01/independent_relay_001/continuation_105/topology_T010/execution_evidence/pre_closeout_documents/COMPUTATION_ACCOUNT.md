@@ -1,0 +1,9 @@
+# Actual computation account
+
+Pre-review draft preserved in execution_evidence/COMPUTATION_ACCOUNT_PRE_REVIEW.md. Successful mathematical executable products: two small exact V8 BigInt rational/factorial calculations by B. Sources: authors/B/exact_old_data_algebra.js and sharp_tail_algebra.js; actual exact outputs: EXACT_OLD_DATA_ALGEBRA.json and SHARP_TAIL_ALGEBRA.json. Input old CERT is hash-bound. No new matrix solve, root certificate or parameter sweep. The initial python -I -B attempt returned exit0 but no expected artifact; empty stdout/stderr and source remain as failed execution.
+
+Lead/A/C mathematical executable runs0. New floating scattering/MFS/collocation/optimization/scans/numerical continuation/large interval sweeps0. Old certificate replays0. No installs, model tests, config/account/DB/service changes. Packet scripts only assemble exact text and hashes. PDF rendering is operational source inspection, not a mathematical computation.
+
+Operational checks: all126 original manifest entries match, plus editorial supplement001. Protected old-file inventory has2768 entries for final unchanged readback. Three authors actually closed, two new nonauthors active. Actual tool errors are preserved separately: optional py lookup exit1, silent Python attempt, missing navigation-path read, and account-edit patch mismatch. No failure was recast as a mathematical rejection.
+
+Retrieval before nonauthor review: lead1 native+1 generic web; A1+1; B2+1; C1+1 (C's exact native event is the source). Total5 native theorem queries and4 generic web queries; no hit imported. Supplied BM1988 primary read is separate. Reviewer requests and any actual service call will be recorded after return. Prepared submission01 is NOT_SENT; service submissions0. Hidden service/global actions UNKNOWN.

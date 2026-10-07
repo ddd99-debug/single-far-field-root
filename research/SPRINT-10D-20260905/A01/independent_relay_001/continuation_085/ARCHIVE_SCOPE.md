@@ -1,0 +1,13 @@
+# Exact archive and acceptance scope
+
+Selected A–E only: actual common-wall kernel budget; full second-order common-ball backscatter separation; required-direction all-real-H5 bounded-cost obstruction; arbitrary-cost confined-background nonlinear probe capacity; complete near one-active-wall real-graph nonrepair. Original pair is HYPOTHETICAL. Complete original class UNRESOLVED.
+
+C084 one-active reduction is directly reused in full, retaining all material and hidden fluid. Classical rough H01 and spectral foundations, original-plane asymptotics, exterior uniqueness and shape calculus are reused antecedents. No world-first claim is made. The compact source-bearing difference is never asserted to be a homogeneous cavity eigenfield.
+
+Frozen req1, all actual return formats, actual nonauthor reviews, changed drafts, exact dependencies and relevant hostile tests are preserved. Pre-submission C wording correction and v1/v2 response-estimate elaborations are not service mathematical rejections. Author terminal follow-through, unselected finite-chart R3 results, R4 resonant-density diagnostics and auxiliary numerical/rational tests do not inherit the selected theorem's acceptance as independent additional theorems.
+
+SOURCE_MANIFEST identifies each exact untransformed source. Private transcripts, native memory/search dumps, third-party full texts, configurations/credentials, root-control messages and C064 are excluded. Necessary computation evidence whose private original name contains RAW is copied only as an explicitly hash-bound safe-name alias, never silently edited. Root audits and fresh input/return bindings are administrative evidence, not additional mathematics.
+
+Different hypothetical repaired stages may have different far fields. The nonlinear budget requires fixed A1/A2, the one safe envelope, pairwise disjoint whole nonresonant spheres and actual admissibility. Its finite-center corollary concerns arbitrarily small repairable radii, not arbitrary overlapping one-off balls. It does not give a uniform residual gap over arbitrary nonlinear common geometries. The one-wall result fixes A2 and old C and a good fixed center; it excludes all sufficiently C1-small complete smooth real graphs of A1, without a finite chart or O(a) displacement assumption. The two scopes cannot be combined into arbitrary simultaneous two-wall/background control.
+
+Original fixed k,d, unit plane incidence, all walls, real physical velocities and outgoing scattering are retained. No controlled non-diagonal near-root, exact counterpair, full-class uniqueness, blanket physical impossibility or automatic local-to-global correction is claimed.

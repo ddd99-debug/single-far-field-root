@@ -1,0 +1,5 @@
+# Exact C107 uploaded-corpus index reconstruction
+
+The complete local CLAIM_INDEX.jsonl is a machine extraction of unadjudicated units, not a corpus-wide correctness or novelty verdict. Read the scoped manual C106_NOVELTY_MATRIX and proof-read coverage separately.
+
+The unchanged author policy limits every file to 1,000,000 bytes and forbids binary payloads. Each shard is UTF-8 JSON-lines under a .txt alias and preserves source bytes. INDEX_RECONSTRUCTION.json records exact order, offsets, line intervals, length and SHA256. Concatenate each listed source’s shards as bytes, with no separator or newline conversion, and check the resulting bytes/SHA256. The original full indices remain locally available. No source proof or private transcript is silently compressed, changed or omitted from a claimed proof: this bundle contains only explicit corpus metadata and keyword anchors, while source bodies already reside at the bound uploaded commits/OIDs. Code/certificate assets and inaccessible objects remain declared coverage gaps.

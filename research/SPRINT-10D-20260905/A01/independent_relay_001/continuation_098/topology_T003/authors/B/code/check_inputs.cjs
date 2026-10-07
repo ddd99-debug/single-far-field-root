@@ -1,0 +1,4 @@
+'use strict';const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const cwd=process.cwd(),manifest=JSON.parse(fs.readFileSync('INPUT_MANIFEST_C098.json','utf8'));
+const result=manifest.map(e=>{let p=path.resolve(e.destination);if(!p.startsWith(cwd+path.sep))throw Error('outside workspace');let b=fs.readFileSync(p),sha=crypto.createHash('sha256').update(b).digest('hex');return {path:e.destination,actual_bytes:b.length,expected_bytes:e.bytes,actual_sha256:sha,expected_sha256:e.sha256,match:sha===e.sha256&&b.length===e.bytes};});
+fs.writeFileSync('results/c018_topology/T003/authors/B/evidence/INPUT_HASH_CHECK.json',JSON.stringify(result,null,2)+'\n');if(result.some(x=>!x.match))throw Error('input mismatch');console.log(JSON.stringify({all_pinned_inputs_match:true,count:result.length}));

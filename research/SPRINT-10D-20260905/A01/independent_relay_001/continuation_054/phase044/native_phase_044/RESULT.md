@@ -1,0 +1,15 @@
+# CHECKPOINT
+
+Same native session01a09429-b8f7-78d0-977a-047ebcf47f70, problem c018_original/C018_NATIVE_LEAD_001, contract A_INDEPENDENT_RELAY_V1_20260908, DeviceA, RH_MODE=RETHLAS_ONLY. Lead and fresh verifier explicitly gpt-6-astra/ultra; backend identity UNVERIFIED.
+
+This phase establishes a density theorem for actual globally unique references. For every original nonempty obstacle D, eta>0 and fixed angular derivative order m, there is an original-admissible E satisfying d_H(closure E,closure D)<eta and ||F_E-F_D||_(C^m)<eta, for the SAME fixed coefficient-one plane, such that E is determined among ALL original admissible competitors. Finitely many small components may be added. This is not full-class uniqueness or a same-data counterpair.
+
+The complete accepted statement is S.md; P.md supplies the full proof and fixed-domain dependency F. Part(A) combines a nowhere-analytic reference boundary with regular complex exterior zeros to exclude arbitrary competitors. Part(B) realizes regular zeros by actual small-ball radii in any prescribed nonzero exterior open set, controlling the old boundary quotient, every new-ball collar and the true outgoing interaction. Part(C) uses small real smooth boundary changes to make the reference nowhere analytic while preserving the field property. No prescribed source or auxiliary incidence replaces the physical problem.
+
+One fresh complete native req1 returned correct with zero critical errors and zero gaps. The entire available return was read and exact statement/proof/response bindings checked. Author acceptance is A-C only, recorded in ACCEPT.md. There was no phase044 mathematical rejected call or repair. No numerical cutoff, unchanged certificate replay or formalization carries the proof.
+
+The downstream transfer was actually tested in ATTACK.md, outside the request. At a hypothetical exposed competing zero wall, the limiting complex-field Jacobian has rank at most one. The actual reference perturbations converge back to this defect, so no uniform small-field transversality estimate is supplied. Moving the competing wall would require solving the complete complex residual with real geometry and all induced responses; that equation has not been solved. Nonanalyticity also need not survive the limit. Hence density of unique references does not decide the exceptional original-pair question.
+
+Exactly one first open original physical arrow on this uniqueness route: use BOTH complete same-plane scattering solutions of a hypothetical distinct pair to exclude their accessible rank-deficient exterior zero-wall patch, without assuming nesting or continuation through solids.
+
+No original pair was constructed, no general uniqueness was asserted, and no original-scope final nonauthor audit was run. Original Goal ACTIVE/UNRESOLVED; original formalization NOT_COVERED. All prior frozen phases and the initial judgment/B comparison, adopted supplements and phase017 delivery correction remain preserved. New outputs are confined to phase044 and native append-only memory; publication remains the outer role's work.

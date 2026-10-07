@@ -1,0 +1,16 @@
+--- test_uniform_m_v2.py
++++ test_uniform_m_v3.py
+@@ -38,11 +38,11 @@
+ finish=datetime.now(timezone.utc).isoformat()
+ report={'kind':'EXACT_FINITE_DIAGNOSTIC_FOR_ALL_M_HYPOTHESIS','started_utc':start,'finished_utc':finish,
+  'arithmetic_source_sha256':expected,'new_driver_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+- 'arithmetic_scale':str(Q),'m':4,'degrees':[m+2,129],
++ 'arithmetic_scale':str(Q),'m':m,'degrees':[m+2,129],
+  'root_intervals':[a.out(),b.out()],'root_endpoint_function_intervals':[sa,sb],
+  'complete_rows':rows,'maximum_row':maxrow,'strictly_less_than_one':int(maxrow['row_bound'][1])<Q,
+  'maximum_bound_as_exact_fraction':str(Fraction(int(maxrow['row_bound'][1]),Q)),
+  'source_unchanged':SOURCE.read_bytes()==raw,
+  'scope':'Finite selected-m full four-term l1 bounds only; monotonic domination of every larger m and analytic infinite tails remain separate proof obligations.'}
+-with (ROOT/f'M{m}_UNIFORM_DIAGNOSTIC_V2.json').open('x',encoding='utf8') as f:json.dump(report,f,indent=2);f.write('\n')
++with (ROOT/f'M{m}_UNIFORM_DIAGNOSTIC_V3.json').open('x',encoding='utf8') as f:json.dump(report,f,indent=2);f.write('\n')
+ print(json.dumps({k:v for k,v in report.items() if k not in ['complete_rows','root_intervals','root_endpoint_function_intervals']},indent=2))

@@ -1,0 +1,39 @@
+--- first_repair/.runtime/github_continuation011.py
++++ final_repair/.runtime/github_continuation011.py
+@@ -35,10 +35,14 @@
+  assert p['head']['sha']==head
+  assert not subprocess.check_output(['git','status','--porcelain'],cwd=repo).strip(), 'Publication requires clean reviewed worktree'
+  base=relay.relative_to(repo).as_posix()
+- published_pr_body=subprocess.check_output(['git','show',head+':'+base+'/PR_BODY.md'],cwd=repo).decode('utf-8')
+- published_issue_report=subprocess.check_output(['git','show',head+':'+base+'/continuation_011/ISSUE_REPORT.md'],cwd=repo).decode('utf-8')
+- assert published_pr_body==(relay/'PR_BODY.md').read_text(encoding='utf-8')
+- assert published_issue_report==(relay/'continuation_011/ISSUE_REPORT.md').read_text(encoding='utf-8')
++ published_pr_bytes=subprocess.check_output(['git','show',head+':'+base+'/PR_BODY.md'],cwd=repo)
++ published_issue_bytes=subprocess.check_output(['git','show',head+':'+base+'/continuation_011/ISSUE_REPORT.md'],cwd=repo)
++ assert published_pr_bytes==(relay/'PR_BODY.md').read_bytes()
++ assert published_issue_bytes==(relay/'continuation_011/ISSUE_REPORT.md').read_bytes()
++ # Exact committed bytes are bound first. GitHub text transport explicitly
++ # normalizes CRLF/CR to LF, matching read_text and the exact readback.
++ published_pr_body=published_pr_bytes.decode('utf-8').replace('\r\n','\n').replace('\r','\n')
++ published_issue_report=published_issue_bytes.decode('utf-8').replace('\r\n','\n').replace('\r','\n')
+  old=json.loads((private/'old_comment.json').read_text(encoding='utf-8'));current=api('issues/comments/5585525216')
+  assert current['body']==old['body'],'Consolidated comment changed; inspect before editing'
+  issue=api('issues/89');entry=json.loads((relay/'continuation_011/inputs/CURRENT_INPUT.json').read_text(encoding='utf-8'))
+@@ -49,15 +53,15 @@
+  tree=json.loads((private/'final_committed_tree.stdout.txt').read_text(encoding='utf-8'))
+  assert final['head']==tree['head_observed']==head and final['status']=='PASS_PUBLICATION_INTEGRITY_AND_REPOSITORY_POLICY'
+  assert final['final_pr_policy']['exit_code']==0 and tree['status']=='PASS_PUBLICATION_INTEGRITY'
+- changed=api('pulls/91',{'title':'A01 independent relay: hidden exterior separation and physical backflow','body':published_pr_body},'PATCH')
+  report=published_issue_report.replace('CURRENT_COMMIT_SHA',head)
+  report+='\n\n本机提交树与两级校验清单核验通过：实际'+str(tree['published_relay_files'])+'个relay文件，其中本轮'+str(tree['published_continuation_files'])+'个。未改动的仓库规则脚本完整通过；局部数学验证与发布完整性检查均不等于原始 Goal 完成。\n'
+  report+='\n\n<details>\n<summary>此前 c9c3c0a 集中报告（原样保留）</summary>\n\n'+old['body']+'\n\n</details>\n'
+  assert len(report)<65536
+  (private/'ISSUE_REPORT_RENDERED.md').write_text(report,encoding='utf-8')
++ changed=api('pulls/91',{'title':'A01 independent relay: hidden exterior separation and physical backflow','body':published_pr_body},'PATCH')
+  edited=api('issues/comments/5585525216',{'body':report},'PATCH')
+  assert edited['body']==report
+- receipt={'head':head,'pr_url':changed['html_url'],'pr_title':changed['title'],'draft':changed['draft'],'state':changed['state'],'merged':changed['merged'],'issue_comment_id':edited['id'],'issue_comment_url':edited['html_url'],'updated_at':edited['updated_at'],'old_comment_body_preserved_in_details':True}
++ receipt={'head':head,'pr_url':changed['html_url'],'pr_title':changed['title'],'draft':changed['draft'],'state':changed['state'],'merged':changed['merged'],'issue_comment_id':edited['id'],'issue_comment_url':edited['html_url'],'updated_at':edited['updated_at'],'old_comment_body_preserved_in_details':True,'report_templates_bound_to_committed_bytes':True,'text_transport_normalization':'CRLF/CR to LF after exact Git/local byte comparison'}
+  save(private/'RECEIPT.json',receipt);print(json.dumps(receipt,ensure_ascii=False))
+ elif sys.argv[1]=='checks':
+  assert p['head']['sha']==head

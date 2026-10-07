@@ -1,0 +1,13 @@
+# Targeted P-mechanism scope check (root source reading, not a new theorem)
+
+During original native execution003, root read the complete phase057 DERIVATION and RESULT/RESUME, phase058 FULL_EQUATION and exact S, and phase056 exact S2. This is targeted duplicate/scope control. The mathematical native author must use actual carrying proofs for any imported premise.
+
+phase056 S2(C) already supplies infinitely many explicit real annihilators for the nested sphere OLD-wall trace map -T(alpha h): q_v=(a/b)^2 T^{-1}(i v conjugate(alpha)), with real polynomial v. It explicitly does NOT classify the full coupled cokernel, and target motion contributes integral rho Re(q_v beta). Its optical tangent/chord statement is not a ban on two separately responding moving physical obstacles or an isolated equal-data pair.
+
+phase057 DERIVATION, section4, already writes the full real Hilbert adjoint of K(h_D,h_E)=-G_D(alpha_D h_D)+G_E(alpha_E h_E). This is AUTHOR_RESEARCH; phase057 contains NO fresh accepted theorem. Rewriting a real adjoint or reporting large finite controls is not new principal progress. Its exact two-response formulas keep the -rho Lambda_B F difference from a virtual target derivative.
+
+phase058 accepted S(A-C) is the complete-input-space bounded-linear-control barrier H>2 at two actual balls of radii1,2 (or2/k after fixed-plane normalization), with a finite rational observation and full tails. It is NOT unrestricted range nonmembership or a nonlinear global barrier. Its FULL_EQUATION remains AUTHOR_RESEARCH, explicitly warns that compactness and local analytic division do not supply a global inverse, and retains smooth real multipliers at critical normal-trace zeros.
+
+The current P input instead asks about a genuinely physical common component C separated OUTSIDE B, controlling the actual Neumann trace on fixed B, possibly projected away from a full cavity eigenspace trace. This has a connected unbounded exterior with both B and C, rather than the old concentric inner-to-enclosing-target transfer. That difference does not itself prove a new theorem or different range. The precise physical real kernel/attainment question must be derived and tested; no old annihilator or old verdict may be transported across this change without a proof. Root's displayed cross-wall adjoint formula in the continuation prompt is UNVERIFIED input, not an accepted answer.
+
+No additional numerical experiment or mathematical acceptance was performed by this root scope check. Native execution003 remains responsible for substantive derivation and independent review. Original UNRESOLVED; only three mechanisms across the bounded stage.

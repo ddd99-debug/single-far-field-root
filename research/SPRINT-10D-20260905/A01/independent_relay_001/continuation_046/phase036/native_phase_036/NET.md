@@ -1,0 +1,13 @@
+# Net mathematical increment and boundary
+
+The selected new physical mechanism keeps a common outside obstacle C instead of attempting to delete its source. For the ACTUAL original-plane field of A union C and complete target-wall residual f, the outgoing layer with density conjugate(f) must radiate whenever J=integral|f|^2>0: otherwise its full shell Green identity yields exactly J=0. This makes the remote phase argument available for the actual residual, not for a prescribed arbitrary load.
+
+An all-mode background Green trace inverse proves that a real finite-radius ball gives the leading correction -4pi epsilon U(c)G(.,c) with a controlled O(epsilon^2) remainder at each fixed center. The prescribed plane and outgoing asymptotic then give arbitrarily remote centers with either sign. Thus no positive J is a minimum in the class admitting further common remote balls. This is actual physical decrease, not a finite-jet or finite-mode equality.
+
+The concrete downstream application was tested before promoting descent to construction. For fixed concentric A and O, the all-mode shell energy bound forces finitely many angular modes if both whole walls vanish. Their exhibited continuation is O(1/r) globally in the actual connected exterior, contradicting the coefficient-one plane. Arbitrary outside C is retained. Therefore this fixed design has strict descent at every member but no attained zero or global minimizer. The spectral technique is established background; its use here tests the selected common-background realization, not a new general spectral theory.
+
+The exact normalization attempt does not resolve this. ATTACK retains the volume source of R=J/M and obtains RM=J under hypothetical nonradiation; COUPLED derives the actual target-wall derivative and exhibits expanding spherical targets for any fixed physical A with R->0, J->infinity and no zeros. These are author-only executed tests with explicit scopes. No actual normalized-source nonradiation, bad original pair or impossibility of nonround coupled control is asserted.
+
+Original-class terminal increment: NONE. Neither full injectivity nor an exact original same-data pair was obtained. The gain is a complete fixed-plane residual-control theorem and a checked physical limitation of its first endpoint design. It does not replace the preserved transverse/nested branches, previous physical local auxiliary families or their unresolved endpoint obligations.
+
+First open arrow: obtain an actual admissible nonround A,O,C with whole-wall residual J=0 for the fixed coefficient-one plane, rather than only strict residual descent.

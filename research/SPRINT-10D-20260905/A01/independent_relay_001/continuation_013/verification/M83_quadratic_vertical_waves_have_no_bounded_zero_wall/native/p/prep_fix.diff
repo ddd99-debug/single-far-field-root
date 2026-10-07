@@ -1,0 +1,29 @@
+--- preparer_attempt1/export_m83.py
++++ final/export_m83.py
+@@ -142,7 +142,7 @@
+  assert len(statements)==10 and len(refs)==1 and not parsed['failed_checks.jsonl']
+  assert all(not r['critical_errors'] and not r['gaps'] for r in statements+refs)
+  assert len(parsed['verification_reports.jsonl'])==2
+- assert any(r['record'].get('payload')==native for r in parsed['verification_reports.jsonl'])
++ assert any(r['record']==native for r in parsed['verification_reports.jsonl'])
+  assert refs[0]['external_paper_references']==[] and refs[0]['web_search_called'] is False
+  events=[x.get('record',{}) for x in parsed['events.jsonl']]
+  errors=[x for x in events if x.get('event')=='artifact_assembly_failure']
+@@ -230,7 +230,8 @@
+  'NATIVE_RUN_BINDING.json':'p/run.json','MANIFEST_OBSERVATION.json':'p/manifests.json','MEMORY_OBSERVATION.json':'p/memory.json',
+  'ASSEMBLY_SOURCE.diff':'p/assembly.diff','RESULT_SOURCE.diff':'p/result.diff','MANIFEST_SOURCE.diff':'p/manifests.diff',
+  'MEMORY_NORMALIZED.diff':'p/events.diff','CORE_SOURCE.diff':'p/core.diff','README.md':'p/readme.md','COUNTS.json':'p/counts.json',
+- 'prepare_m83.py':'p/pending.py','PENDING_INPUT_BINDING.json':'p/input.json','FRESH_SCOPE.txt':'p/scope.txt'}
++ 'prepare_m83.py':'p/pending.py','PENDING_INPUT_BINDING.json':'p/input.json','FRESH_SCOPE.txt':'p/scope.txt',
++ 'PREP_FAILURE.json':'p/prep_failure.json','PREP_FIX.diff':'p/prep_fix.diff'}
+ def payload_for(plan):
+  payload=materialize(RELAY,plan['files'],plan['excerpts']);rows=list(plan['files'])
+  for name,target in META.items():
+@@ -257,6 +258,7 @@
+   jout('EXPORT_PLAN.json',plan);jout('NATIVE_RUN_BINDING.json',plan['run_binding']);jout('MANIFEST_OBSERVATION.json',plan['manifest_observation']);jout('MEMORY_OBSERVATION.json',plan['memory_comparisons'])
+   for name,key in [('ASSEMBLY_SOURCE.diff','native_assembly_diff'),('RESULT_SOURCE.diff','native_result_diff'),('MANIFEST_SOURCE.diff','native_manifest_diff'),('MEMORY_NORMALIZED.diff','events_normalized_diff')]:put(name,plan[key].encode())
+   put('CORE_SOURCE.diff',b'');put('native_log.private.md',cap(RUN/'log.md'))
++  put('PREP_FIX.diff',udiff(cap(HERE/'export_m83_attempt1.py'),cap(HERE/'export_m83.py'),'preparer_attempt1/export_m83.py','final/export_m83.py').encode())
+   jout('COUNTS.json',{'native_run_files':21,'native_whole_files':20,'whole_source_files':len(plan['files']),'exact_excerpts':len(plan['excerpts']),
+    'current_native_manifest_rows':19,'historical_native_manifest_rows':17,'historical_original_rows_resolved':17,
+    'complete_safe_jsonl_files':len(plan['jsonl_records']),'native_statement_records':10,'individual_check_strings':plan['run_binding']['individual_check_strings'],

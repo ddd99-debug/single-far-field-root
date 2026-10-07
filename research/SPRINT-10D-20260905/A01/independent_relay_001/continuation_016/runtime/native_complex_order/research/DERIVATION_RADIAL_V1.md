@@ -1,0 +1,14 @@
+# Fresh radial derivation, version 1
+
+Set nu=z+1/2, x=Re nu, y=Im nu, and h_z^±(r)=sqrt(pi/(2r))(J_nu(r)±iY_nu(r)), y_z(r)=sqrt(pi/(2r))Y_nu(r). Positive real r uses real log(r/2) and positive square root. For noninteger nu define u=r²/4, A=Gamma(nu)(r/2)^(-nu)/pi, P=sum_{k>=0}(-u)^k/[k!(nu+1)_k], S=sum_{k>=0}u^k/[k! product_{s=1}^k(nu-s)], E=pi(r/2)^(2nu)P/[Gamma(nu)Gamma(nu+1)]. Exact J/Gamma reflection algebra gives J=A E, -Y/A=S-cot(pi nu)E, H1/(-iA)=S+(i-cot(pi nu))E, H2/(iA)=S+(-i-cot(pi nu))E. These are identities, not real-order asymptotic extrapolations.
+
+For x>0, Euler's Gamma limit gives |Gamma(x+iy)|/Gamma(x)=product_{k>=0}(1+y²/(x+k)²)^(-1/2). Since sum (x+k)^(-2)<=x^-2+x^-1 and Gamma(x)>=x^(x-1)exp(-x-1) for x>=1 (integrate over [x,x+1]), |y|<=2x gives |pi(r/2)^(2nu)/(Gamma(nu)Gamma(nu+1))|<=B(x)=pi*x^(1-2x)*exp((6+log16)*x+6), uniformly 0<r<=8. Also |P|<=exp(16/x).
+
+Off distance-1/4 disks about positive integers, |nu-s|>=1/4. If 128<=N<=x/2, the first N falling factors are >=x/2, so |term_N|<=(32/x)^N/N!. Every later term ratio is <=64/(k+1)<1/2 for k>=N. Therefore |S-S_N|<=2(32/x)^N/N!, where S_N retains k=0,...,N-1. Also |cot(pi nu)|<4 on this excluded-disk domain; elementary sin/sinh bounds prove it. The normalized Y,H remainders are bounded by 2(32/x)^N/N!+5 B(x)exp(16/x).
+
+Let t=x-1/2 and choose 128<=N<=t/2 for x>=1024. The same bound with x replaced by t extends into every deleted disk: normalized actual Y,H are entire in nu in Re nu>0; S_N has poles only at 1,...,N-1, outside the disk under consideration. Apply maximum modulus to their difference on the radius-1/4 circle. Boundary real parts lie above t, B is decreasing there, and the cone |Im nu|<=2 Re nu still holds on circles near the positive real axis. Thus |normalized Y/H-S_N|<=2(32/t)^N/N!+5B(t)exp(16/t) throughout x>=1024, |y|<=2x.
+
+Choose N=floor(t/2). Partial terms are bounded by (32/t)^k/k!, so all three normalized functions differ from 1 by <1/16 (explicit elementary inequalities to be written). Consequently they are zero-free. For Q(z)=y_z(b)/y_z(a) and q^±(z)=h_z^±(b)/h_z^±(a), each quotient equals alpha^(z+1) times a ratio of normalized factors, with modulus between (15/17)alpha^(x+1/2) and (17/15)alpha^(x+1/2). For all shifts z+2s, the domain persists and |q^±(z+2)/q^±(z)|, |Q(z+2)/Q(z)| <=alpha²(17/15)² <1/2 because alpha<3/5. Each shifted difference is therefore >= half the modulus of its unshifted quotient. q^-(z) is the holomorphic Schwarz continuation of conjugate(q_l), NOT pointwise conjugation at complex z.
+
+Scope: this proves an actual radial analytic input once fully written and checked; it has not built a holomorphic solution of the head-dependent forced M02 recurrence nor justified any signed-sum contour. The entire connection terms at integer nu must be kept until cancellation; dropping cot(pi nu)E before crossing disks is invalid even though E is tiny elsewhere.
+

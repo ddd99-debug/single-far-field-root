@@ -1,0 +1,11 @@
+# Closeout computation/accounting additions
+
+The original computation account is preserved. Both initial reviewers report zero mathematical program executions, public queries, model/descendant calls, seed-certificate replays, verifier calls or denied-MCP retries. Their file reading, hash comparisons and report construction are metadata/audit work. Final revision accounts must be read before closure; no pending report is represented as returned here.
+
+R1's exact read-only shell handle34478 remains execution UNKNOWN. The full requested text was returned; later calls reported a running handle while stdin was closed. A process-metadata query returned Access denied. R1 preserved this error and did not retry or bypass it; no process was stopped. This is not a mathematical rejection, pending proof-service request or evidence of a continuing model task. The lead does not repeat its process query or poll the anomalous handle.
+
+Two lead reads guessed REQUEST_RECORD.md instead of the actual REQUEST_RECORD.json, producing path-not-found errors. rg then located the JSON records, which were read. No missing mathematical source was inferred. A later combined read accidentally printed the long old input-hash inventory and was truncated; only its metadata/script context, not all displayed content, is counted as read. Final integrity operates programmatically on that inventory and reports counts, rather than treating a truncated display as inspection.
+
+The final integrity script is metadata only. It compares all583 staged source entries, both immutable review packets and the first-report snapshots, and inventories oversized files. It does not execute old certificates or validate mathematics. Final checksums exclude themselves and the later readiness marker explicitly to avoid a self-hash cycle. The exact script, actual returned output and resulting audit are retained.
+
+There are no new floating scattering/MFS/collocation/optimization/scan/continuation/large interval computations, no new public retrieval and no installations or configuration/service/account/Goal/Git mutations. The exact repaired BigInt algebra remains the only successful mathematical executable, with its limited twelve-identity scope; the earlier failed Python attempt remains a failure.

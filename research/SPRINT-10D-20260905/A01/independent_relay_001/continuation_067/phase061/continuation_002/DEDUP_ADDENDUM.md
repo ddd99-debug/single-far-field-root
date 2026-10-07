@@ -1,0 +1,11 @@
+# Novelty and lookup correction (new addendum; frozen req1 unchanged)
+
+2026-09-20, continuation002. I read ROOT_PAIR_DEDUP_INPUT, the complete contact portion of phase033/P, its topology section, and Borges–Lai's actual local primary text at phase060/Borges_Lai_2005.01541v1.txt, including Theorem3.1 and its proof.
+
+The phase061 req1(A) rounded opposite-aperture pair is already excluded by old exposed-component rigidity. Each solid is the band between its two radial roots where h(t)<1/4, with the roots meeting smoothly on the throat circle t=5/8. The two root sheets join there, and the solid and its whole boundary are connected. On the equatorial outer belt |x|=2L, both walls and obstacle sides coincide. The outward half-collar reaches infinity radially and belongs to the unbounded common exterior. Under hypothetical same-plane far-field equality, old contact propagation therefore makes their whole connected boundary components coincide, hence the obstacles coincide, contrary to the opposite apertures. No sphere continuation argument is needed for this exclusion.
+
+Borges–Lai, arXiv:2005.01541v1, Theorem3.1 states uniqueness for two scatterers with the same rotational axis under a nonaxial incident plane. Both selected rounded obstacles rotate about nu and d is perpendicular to nu. The displayed geometric scope covers them. Its proof uses Fourier angular modes and an eigenvalue-finiteness contradiction; the treatment of the common exterior/difference region is not imported here as a new carrying theorem. The old explicit contact argument independently suffices. This is a scope/novelty comparison, not a blanket endorsement of any broader statement in that source.
+
+Consequently req1(A) remains mathematically correct in its exact submitted scope but is NOT a newly excluded physical geometry. Its useful role here was a concrete bounded-pocket/seam test. Any prior wording suggesting a new physical family exclusion is corrected by this addendum without changing the frozen statement, proof, return or acceptance.
+
+The phase049 directory exists (actual Test-Path returned True). The reusable support reports that its original plain rg respected ignores, whereas --hidden --no-ignore finds the result tree. Its earlier failed filename lookup was not missing evidence. No phase049 argument was rerun for this correction.

@@ -1,0 +1,35 @@
+--- frozen M100 decoder
++++ M101 format-name-only decoder
+@@ -1,4 +1,4 @@
+-"""Restore and verify every M100 input byte. No execution, imports of input code,
++"""Restore and verify every M101 input byte. No execution, imports of input code,
+ network access, archive extraction, or source overwrites occur here.
+ 
+ Usage: python -B decode_sources.py SOURCE_BYTES.json PROOF.md REPORT_VALUES.json NEW_OUTPUT_DIR
+@@ -14,7 +14,7 @@
+ 
+ def restore(bundle_path,proof_path,report_path,output):
+     bundle=parse_json(Path(bundle_path).read_bytes())
+-    require(bundle['format']=='M100_COMPLETE_LOSSLESS_SOURCE_BYTES_V1','byte format')
++    require(bundle['format']=='M101_COMPLETE_LOSSLESS_SOURCE_BYTES_V1','byte format')
+     whole=Path(proof_path).read_text(encoding='utf-8-sig')
+     proof=whole[:bundle['proof_characters']]
+     require(len(proof)==bundle['proof_characters'],'short proof prefix')
+@@ -22,7 +22,7 @@
+     output=Path(output).resolve()
+     require(not output.exists(),'Output directory must be new; never overwrite source or old restoration')
+     raw_reports=parse_json(Path(report_path).read_bytes())
+-    require(raw_reports['format']=='M100_COMPLETE_JSON_VALUES_V1','early report format')
++    require(raw_reports['format']=='M101_COMPLETE_JSON_VALUES_V1','early report format')
+     direct_values={}
+     for row in raw_reports['records']:
+         if row['encoding']=='complete_json_value':
+@@ -81,7 +81,7 @@
+         restored[id]=raw;paths[key]=id
+         receipt.append({'id':id,'path':str(rel),'bytes':len(raw),'sha256':digest(raw)})
+     reports=parse_json(Path(report_path).read_bytes())
+-    require(reports['format']=='M100_COMPLETE_JSON_VALUES_V1','report format')
++    require(reports['format']=='M101_COMPLETE_JSON_VALUES_V1','report format')
+     values={};value_receipts=[]
+     def leaves(x):
+         if isinstance(x,dict):return sum(leaves(v) for v in x.values())

@@ -1,0 +1,9 @@
+# Continuation 008 preliminary research judgment
+
+This is an exposed continuation of the original A reassessment, not a second blind start. The original-first/pre-B judgment and all frozen history remain in place. At entry the skill, exact original target, current Issue89 and every effective supplement were revalidated. The previous turn is progress. The original Goal remains unrestricted coefficient-one fixed-plane uniqueness or an exact physical same-data pair.
+
+The new all-pair frequency derivative theorem leaves isolated coincidences possible. A useful next test is therefore whether analyticity, reciprocity, unitarity, finite matching events and nonzero frequency derivative together already preclude such an isolated plane-wave coincidence. That is an unproved hypothesis. Root will try to falsify it with exact analytic scattering operators, explicitly distinguishing an operator countermodel from actual obstacle realization. If it fails, the missing obstacle-specific incoming/outgoing trace constraint must do real work.
+
+In parallel, the actual auxiliary defect needs an unconditional full-function estimate. The preceding conditional two-endpoint theorem may have too restrictive an amplitude class: the actual output of a pure carrier contains inverse powers along an imaginary ray, which need not admit entire amplitudes of order below one half. The bounded worker will test this and move to a justified sectorial/contour description, not add another unverified endpoint assumption.
+
+The native lead is assigned the complementary actual-obstacle existence/exclusion question, with freedom to choose methods and full prior proofs available. These are chosen research tests, not inherited mandatory routes. No claim is accepted merely because a previous verifier passed a related statement.

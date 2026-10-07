@@ -1,0 +1,15 @@
+# Phase014 terminal research resume
+
+CHECKPOINT. Same problem_id c018_original/C018_NATIVE_LEAD_001, original Goal UNRESOLVED, DeviceA RH_MODE=RETHLAS_ONLY, contract A_INDEPENDENT_RELAY_V1_20260908. Mathematical/verifier roles configured Astra/ultra; unexposed backend UNVERIFIED. No live verifier or computation remains. Do not restart initial judgment/B review or completed historical comparison.
+
+Read RESULT/NET/ACCEPT, complete actual S/P/req1/resp1 and S2/P2/req2/resp2. Both actual fresh native requests returned correct with no errors/gaps. BIND checks the exact source/request strings, both response representations, complete B in both proofs, its frozen phase009 source and73 frozen phase013 entries. Neither a verdict nor hash is a proof premise. The necessary old closure is ONLY the complete boundary finite-order lemma in B; no phase013 claim, finite-fiber theorem, or old canonical coefficient is used here.
+
+Strongest new facts: perpendicular-plane shared smooth jets with V_XY nowhere zero are all flat; for pi/3 planes the corresponding nonzero coefficient is V_X-sqrt(3)V_Y. Kelvin inversion of actual exposed spherical contacts supplies those coefficients in the exact cases stated. The proofs treat every possible leading order and retain edge derivatives, whole boundary data and actual common exterior geometry. They do not assume global analytic boundary continuation or Taylor convergence.
+
+Read A60/TAN/LIMIT/EX as author research beyond the submitted objects. A60's pi/3 result was later fully submitted as S2/P2, but its next-resonance discussion is outside that verdict. The equal-radius negative-dot spherical case cancels the first test. The next exact coefficients for n3,6,9,12 contain a nonzero A'' term. jet2 retains K=k² symbolically and gives, at n3, K/210[A''-(88-4K/27)A]. These finite tests do not exclude or construct a full field. Do not promote the observed scalar pattern to all n. TAN removes a cone in the older tangent lemma but does not force pair tangency. LIMIT tests nonspherical curved contacts and shows why moving only one obstacle fails to preserve its far field.
+
+The global route remains open. Separated nested whole zero walls have no contact where this mechanism applies. No data-preserving deformation to an excluded contact was constructed. Canonical affine/exponential-gap families and their complete prescribed first field remain unexcluded. Returning to them requires obtaining their full frozen carrying proof; this phase supplies no new all-radius source estimate.
+
+First open ORIGINAL physical arrow: Exclude or exactly realize a distinct admissible same-plane pair whose whole-wall geometry avoids the proved exposed-contact obstructions, with both complete physical exteriors retained.
+
+Source downloads, raw native searches, exact requests/responses, code and real computation logs are retained. REPRO describes safe replay into a new output directory after freeze. All new files are phase014 plus append-only native memory. No B/support, model/settings/services, install, quota, Goal/control, Git/PR/Issue or publication action occurred. Root handles publication and final nonauthor audit.

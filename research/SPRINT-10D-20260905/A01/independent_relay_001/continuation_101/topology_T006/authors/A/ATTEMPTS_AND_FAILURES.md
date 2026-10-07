@@ -1,0 +1,13 @@
+# Attempts, countertests and failure boundary
+
+1. **Coordinate-only seed correction:** false. At the explicit seed, the complete actual plane forcing has a nonzero tail while centre/lambda/Q responses have only the indicated finite degrees. G1 requires nonzero physical normal cost. This does not settle existence with nonzero geometry.
+2. **Infer actual forcing cost from the worst translation inverse norm:** rejected as unsupported. The source phase column is exact quadrature; the leading centre column is also quadrature. No actual translation-associated left singular vector was supplied.
+3. **Drop curvature after centre-phase cancellation:** rejected as unsupported. A4 retains 2i A_+ M V_+/z^2 at the same scale as the supposed amplitude correction. No sign or real inverse image of that actual response is known beyond the old chart.
+4. **Use the explicit u/chi leading correction globally:** the specified A8 prescription exits the allowed u interval because its positive u speed has a divergent integral. It also leaves an unsolved O(|z|^-2) complete residual. This is a failure of that prescription, not all controls or all affine paths.
+5. **Carry the old nonzero A_- bound through Q augmentation:** false. REAL_CONTROLS_AND_DEPARTURE gives explicit solvable real equations setting that coefficient to zero. No claim that the corresponding source already has matching walls is made.
+6. **Use local response independence after chart departure:** unsupported. The physical operator changes with actual geometry. Lead's stronger finite-source chart-exit test remains local and is not reset around unverified new shapes.
+7. **Control the new curvature response by nonlocal real rotations:** completed as a failed carrying attempt. The exact second covariance identity N3 retains i, second shape terms and mixed source terms. Converting it to a real centered correction is unsupported. A separate actual auxiliary radial example proves that arbitrary complex-linearity of the real shape range is false; it is not a positive-t counterexample.
+
+Common failure: exact source identities, actual forward bounds and covariance identities do not provide the complete REAL geometric range or an integrable physical correction cost once the old chart is left. No evidence here shows that the actual nonlocal affine forcing is impossible; missing evidence and a false route shortcut are kept separate.
+
+The finite role closes at this concrete curvature-response boundary, as subsequently requested by lead. No further source-only lemma is proposed as a replacement objective. No pending mathematical sub-agent, review or service request exists.

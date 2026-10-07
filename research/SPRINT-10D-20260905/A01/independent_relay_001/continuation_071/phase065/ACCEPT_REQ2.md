@@ -1,0 +1,11 @@
+# Exact scoped author acceptance of request2
+
+The actual return was fully read and bound at2026-09-21T08:48:51Z. It is correct with zero critical errors and zero gaps; tool isError=false. The entire exposed report is saved in resp2_structured.json and the exact text/wrapper representations. No private verifier transcript or raw HTTP receipt was accessed or claimed.
+
+Accept ONLY the exact SUBMITTED_STATEMENT_REQ2 and complete SUBMITTED_PROOF_REQ2: for any fixed actual background satisfying their nested-shell/admissibility hypotheses and with nonzero complete T, three phase-selected remote positive common balls have a uniformly negative full real radius Hessian on the stated small-radius cube. A real direction orthogonal to the actual gradient and the total-radius row gives a finite step b/4 with the stated full nonlinear trace-norm contraction, all old interactions retained, and positive legal radii. No symmetry or E!=0 assumption is used. The complete response bound, residual floor, mass interval and cost limitations are part of this accepted scope.
+
+Author review checked the exact radiative sign and diagonal coefficient, full positive first-response-square term, both cross-ball terms, uniform differentiated whole-sphere inverse, positive-radius implementation, real nullspace choice including dependent rows, and integrated Hessian estimate. These complete arguments are the premises; independent agreement is evidence. The report also states that the appended old interval certificate was independently reproduced with all non-timestamp fields matching. No claim to have read unexposed reproduction internals is made.
+
+This is not full stationarity, an all-shape Hessian classification, an exact prescribed mass step, a whole-wall inverse or a convergent endpoint construction. It does not accept the later literal ITERATION_FOLLOWTHROUGH note wholesale, the two-ball draft, or the radius-only comparison. They retain AUTHOR_RESEARCH status.
+
+Both actual requests in C071 are completed,2/2, with0 pending,0 mathematical rejections and0 verifier tool errors. All historical rejections remain unchanged. Original full alternative UNRESOLVED; original formalization NOT_COVERED; no stage Lean build.

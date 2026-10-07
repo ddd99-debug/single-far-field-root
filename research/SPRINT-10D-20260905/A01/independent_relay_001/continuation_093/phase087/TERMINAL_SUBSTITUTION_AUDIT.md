@@ -1,0 +1,13 @@
+# C093 actual terminal substitution audit
+
+Recorded 2026-10-01T13:54:55.175Z. AUTHOR_FOLLOWTHROUGH of the exact frozen candidate; not an additional accepted scope. The underlying full proof is already embedded in candidate_001/PROOF.md and the submitted request.
+
+1. Fix the original k,d and unit coefficient. Scaling/rotation are used only for the proof coordinates; the endpoint field pulls back to exp(ik x dot d) exactly, with farfield factor k^(-1) and rotated observation angle.
+2. The auxiliary central section alone does not solve the problem: its local input g and two real coefficients c remain unphysical until the coupled equation is solved. The finite torus construction acts on the original plane p, never on independently selectable complex boundary loads.
+3. The compact-degree root is simultaneously v=T(v,lambda) and c=0. Only here does g=p+S_C[p+w] follow. It yields the single global expression U=p+w+S_C[p+w]. No continuation of a field through its own solid is used.
+4. w is an actual outgoing field outside A. S_C[p+w] is the actual outgoing correction for the complete finite torus collection, with every mutual interaction. Their sum is source-free on the exterior of A union C; because A is strictly inside B, its restriction is source-free on the exterior of B union C as well. The two complete central zero-wall equations and every torus Dirichlet condition are explicitly used.
+5. Therefore, if every bound in the frozen chain is valid, exterior uniqueness identifies both actual sound-soft solutions with this expression, giving equal full complex farfields. No independent B-response estimate is omitted: it is identified by exact PDE, every boundary condition, and radiation, not by a small residual comparison.
+6. The root is at one finite chosen remote radius after fixing positive tube radii, finite count, compact analytic neighborhoods, and degree margins. It is not an infinite-distance or zero-width endpoint. A and B retain a fixed positive nested separation. The meridian fluid-path argument preserves both connected exteriors, and the positive common analytic annulus gives real-analytic, hence C-infinity, central boundaries.
+7. This is a special existential pair, not a reduction of arbitrary original competitors. Remote C is common material in both obstacles, allowed by the original class. Its large support is not assumed to guarantee realizability; only the complete operator, feedback and degree chain would do so.
+
+Evidence boundary: two complete independent reconstructions found no carrying error; native fresh req1 is pending. The original remains UNRESOLVED. No numerical geometry, formalization, peer-reviewed acceptance, or root adjudication is claimed.

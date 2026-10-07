@@ -1,0 +1,3 @@
+# Noncarrying navigation note for frozen packet03
+
+R2 noted that Part IX's fixed-operator discussion retains a reference to equation C6 for a normalizer. The exact normalizer used there is already displayed in Part IV as T1; C6 in Part VII is the translation identity. All actual formulas are present and both reviewers treated this as a noncarrying label issue. A few inherited draft labels in Part VIII likewise point to premises supplied in Parts VI and IX. No accepted statement/proof byte is changed by this note, and it supplies no new mathematical premise or repair. The service reviewed the literal unchanged object with the complete displayed formulas.

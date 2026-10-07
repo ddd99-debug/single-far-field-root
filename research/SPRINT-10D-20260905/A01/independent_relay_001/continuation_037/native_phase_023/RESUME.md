@@ -1,0 +1,23 @@
+# Phase023 terminal research checkpoint
+
+Terminal verdict CHECKPOINT; ORIGINAL Goal UNRESOLVED. Same session/problem_id c018_original/C018_NATIVE_LEAD_001, Device A, RH_MODE=RETHLAS_ONLY, contract A_INDEPENDENT_RELAY_V1_20260908. All actual mathematical roles configured gpt-6-astra / ultra; backend identity UNVERIFIED. No Goal operation is authorized or performed.
+
+Read RESULT/ACCEPT/NET, then exact S3/P3 and needed carrying mathematics. P3 is self-contained A3+B2 plus its main statement/proof suffix. Actual req3 is correct0/0 with exact scoped acceptance. The body includes actual exterior inverse, all radial series, gauge/axis proof, compact increasing-weight Green operator, true DtN interpolation, full physical analytic symbol and base index, and exact nonlinear flux-coordinate equivalence. No prior PASS is a premise.
+
+Actual req1 is wrong1critical/0gaps, rejected by the author for missing explicit axisymmetry of COMPLETE W in the quadratic clause. Preserve resp1 and REPAIR. Req2 S2/P2 was never submitted. Preserve the original request and unsubmitted draft. The repair requires complete axisymmetric U,W,q,qdot and the stated +4delta,+3delta,+2delta width chain; it does not replace a nonzonal field by a projection.
+
+The principal new accepted formulas are K=Q^(-N) M1^(1/2) E Q^(-1/2) MQ^(-1/2), an actual isomorphism when T=sigma+log(1/Q)<H; and Delta_sigma=a_R(x_sigma)b_I(x_T)-a_I(x_sigma)b_R(x_T), nonzero on the unit circle iff the actual real-wall derivative is Fredholm in those spaces. All normals and E are physical. The auxiliary base has index-3, flux-projected index-2; two real finite parameters give index0 only. Compactness or index never supplies an actual continuation root.
+
+C and D are AFTER the actual proof scope. They execute the next nonlinear domain test. The current inverse returns velocities on sigma,T, while its proof needs a larger geometric H. An ordinary fixed-domain Banach IFT would therefore be unjustified. C's actual complex-collar argument remains conditional. D derives the finite-jet meridian metric including both axes; jet.py/jet.json checks the full mixed term and cancellation orders for Phi=w+epsilon w^2 using exact standard-library Fraction arithmetic. Its true uniform complex exterior H2/H3, parameter bounds and the coupled normal-to-tangential analytic estimate remain missing. No arbitrary-load example or failed estimate proves physical nonexistence.
+
+Concrete next local action: test the finite boundary-jet collar against the ACTUAL complex exterior variational inverse and parameter estimates, with a terminal-width bound depending on retained finite geometry derivatives; retain both axes and the properly rotated zonal subspace. Then test a quantitative bordered real-wall reduction, including tangential residual terms and all finite physical compatibility coordinates. These proposed steps are not assumed true and are not mandatory if another route is mathematically stronger. A successfully bordered linear operator still does not solve its nonlinear finite zero relation.
+
+Exactly one first open ORIGINAL physical arrow: Construct actual coefficient-free distinct whole-wall pairs approaching t=1 with uniform meridian holomorphic width, first/second derivative bounds and a positive physical difference-quotient lower bound sufficient for the phase021 endpoint criterion.
+
+The sequence does not exist by assertion, and the phase021 conditional endpoint criterion is not being re-proved or newly applied. Original full-class uniqueness and exact physical counterexample remain the only completion alternatives. No new actual singular pair or global path is assumed.
+
+The phase020 prescribed complete-W nonlinear family, phase021 local coefficient-free varying-base roots, phase022 exact scoped Sobolev theorem and its req1 author/service disagreement remain preserved. No continuous zero selection, fixed-base W for varying bases, or global geometry estimate is silently added. Phase017 actual input delivery remains corrected; no history/B restart.
+
+Primary sources and exact applicability are in LIT, native searches in SEARCH through SEARCH4, raw retrievals in DOWNLOAD files. One optional sympy import failed; no package was installed, and the diagnostic uses only the existing interpreter's standard library. The response-binding suffix error is separately preserved in BIND_ERR. No proof/request bytes were rewritten for that error.
+
+New writes were only phase023 and append-only native memory. No B/support launch, settings/services/install/Goal/control/Git/publication action, original final audit or Lean/Horizon formalization occurred. Check FROZEN_CHECK and CHECKSUMS for byte preservation. The prior live RESUME is retained as RESUME0.

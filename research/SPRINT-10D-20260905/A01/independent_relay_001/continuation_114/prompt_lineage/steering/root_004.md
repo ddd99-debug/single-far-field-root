@@ -1,0 +1,13 @@
+C114 root steering004 — one concrete same-unit-plane main-part attempt (not a new role/stage; T0 unchanged). Preserve actual prompt/any downstream dispatch. Before closing exploration, please test this against the actual completed system/paid widths; no formula-only success.
+
+For the REAL current axial target wall write rho(theta)=Im Phi(exp(i theta)), Z(theta)=Re Phi(exp(i theta)), L_B=|d_theta X_B|=sqrt(J1). With the actual outward orientation nu_z=rho_theta/L_B, Z_mu=-Z_theta/sin(theta), and x=h_B/L_B, the pure-incident part of the SAME actual normalized plane outer column is EXACTLY
+bP_inc h_B-fP_inc,mu D_B h_B = i k c p [rho_theta x+Z_theta H_per C_D x],
+c=exp(-ichi*)/zeta*. The remaining term is the ACTUAL scattered outer column c[s_n h_B-s_mu D_B h_B], not a free load and not presumed small. A remains fixed for this outer-column decomposition.
+
+Put C_D=I+R_Q on nonzero modes; H_per kills the mean. If Phi(w)=sum_(n in Z) phi_n w^n with real coefficients, the complete leading geometric operator on each REAL cosine is
+[rho_theta+Z_theta H_per] cos(mtheta)=sum_(n in Z) n phi_n cos((n+m)theta), m>=0.
+For the sphere Phi=bw this is EXACTLY b cos((m+1)theta): a real upward shift, not multiplication by the normal projection mu that vanishes at the equator. R_Q is the explicit coth remainder; both means/finite rows and negative Laurent/Hankel returns must remain. This suggests a genuine incoming-plane ordered main part WITHOUT dividing by Im bP and with the full actual meridian derivatives. Independently check orientation, gauge/Legendre-Chebyshev conversion, sourcecenter and polar limits.
+
+The point is not to substitute an unphysical incident-only solution for P*: compare the complete ACTUAL scattered remainder and anchor/inner/source columns in the SAME operator, or explicitly identify why this principal choice fails. Multiplication by (c p)^-1 is lawful only with PAID actual reflected analytic multiplier norms; its exp(k Z) growth may be huge at critical H. Ordinary real scattering smallness doesn't give critical-width smallness and no Neumann bound is assumed. A positive outer-column bound alone never gives full two-wall range or finite-core bound. C109 critical transfer hypotheses still must be checked, no generic Fredholm shortcut.
+
+If actual old meridian/domain bounds and exact full outgoing response give a favorable complete signed estimate, continue to actual residual/nonlinear/legal-step tests. If the entire available evidence only gives unevaluated constants or an exponential phase cost, record that concrete mechanism boundary, not a physical impossibility. Directional prior check; exact cosine/Laurent algebra itself is a standard tool, not M3. No floats/scan/additional reviewers merely for this preparation.

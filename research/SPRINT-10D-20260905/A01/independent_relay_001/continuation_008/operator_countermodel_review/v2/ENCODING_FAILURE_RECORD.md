@@ -1,0 +1,3 @@
+# Preserved tooling failure
+
+The first read-only unified-diff display command terminated with exit 1 on 2026-09-08 UTC: `UnicodeEncodeError: gbk codec cannot encode character U+00B2`. The traceback occurred at `print(diff)` after the initial proof-byte checks; no source or audit snapshot was mutated by that command. The comparison was repeated once with `sys.stdout.reconfigure(encoding="utf-8")`, without changing the environment or installing anything. The successful full comparison and exact final-source snapshots are retained separately. This was a console encoding failure, not a mathematical or verifier rejection.

@@ -1,0 +1,13 @@
+# Reproduction and evidence boundary
+
+All new mathematical claims are analytic. No numerical residual, finite cutoff, approximate eigenvalue, numerical geometry plot or generated consensus is used as proof. There is no new computational certificate to replay and no claimed formalization.
+
+1. Read the original input and exact S.md/P.md or the complete extended S2.md/P2.md. P2 contains all of P byte-for-byte, including the full F extraction and all-mode radial foundations, then the complete R proof and full extended statement.
+2. Reconstruct the radius selection using strict Dirichlet eigenvalue monotonicity; inspect the actual level-set gradient at both axes, connected-exterior paths and Hausdorff limit.
+3. Check the volume-space constant recovery and weak membership, the actual outgoing fixed-ball form and its compact tail, limiting block equations, energy upgrade to strong H1, full target traces and far fields, and distributional source signs. The closing cavity cannot be filled while retaining distinctness.
+4. For the extension inspect the complete cavity eigenspace, the fixed whole-Sigma trace, normalization of an ACTUAL solution in the contradiction proof, and the exact original plane load. No full inverse at resonance is assumed. Check the ground-state positivity and simplicity proof separately.
+5. Compare exact req1/req2 statement/proof strings against their S/P files. BIND.json and, when returned, BIND2.json record actual equality of source/request/returned statement and of the two returned representations. They are archival checks, not mathematical premises. The raw native responses are resp1.json/resp2.json; extracted bodies are separately retained.
+6. Public primary evidence is local downloads/L.pdf,L.txt for arXiv1909.05547, Lemma2.5 with complete proof, and downloads/R.pdf,R.txt for arXiv1504.05425. The latter is an author-only applicability test; no uninspected parent theorem is imported into P2. TOOLS and LIT2_TOOLS retain actual native/web responses and real retrieval failures.
+7. build.py, build2.py and the short archival scripts show deterministic write_bytes materialization. They are source provenance, not mathematical numerical certificates. Do not rerun unchanged verifier calls merely to check bytes. No runtime/package installation is needed or authorized.
+
+Use CHECKSUMS.sha256 to check the terminal packet. Source locations in DEP_SOURCE and LIT_SOURCE refer only to already accessible frozen in-workspace evidence. No predecessor or original control state was changed. Original full-scope nonauthor audit: NOT_RUN. Original formalization: NOT_COVERED.

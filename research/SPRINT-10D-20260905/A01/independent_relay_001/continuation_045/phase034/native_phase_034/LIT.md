@@ -1,0 +1,9 @@
+# Primary-source and native retrieval record
+
+Native theorem searches were actually executed for the critical-boundary question and the Helmholtz translation foundations; complete returned objects are search1.json and search2.json. The former gave unrelated Laplace/Navier--Stokes/Lipschitz results; the latter included modified-Helmholtz/Poisson--Boltzmann and harmonic addition results. No result for a different operator was imported. web1.json preserves the early public search. Missing hits do not prove novelty or falsity.
+
+Selected primary source: Bo Wang, Wenzhong Zhang, Wei Cai, arXiv:1902.05132, Fast Multipole Method For3-D Helmholtz Equation In Layered Media. An ordinary public PDF request returned HTTP406. This is a retrieval failure, not quota or a mathematical failure. The complete already-downloaded primary PDF and text INSIDE this workspace (phase013/add.pdf and add.txt) were copied into phase034/downloads; DL.json binds them. No outside workspace or credential/configuration was inspected.
+
+Read the full required definitions/addition statements, including the normalizations and Gaunt formula in Section2.1 (extraction lines122--240), and the full plane-wave and Legendre proof sections Lemmas4,5 and Proposition6 (lines446--582). Its addition theorem itself references classical results. Accordingly A.md independently derives the exact zonal coefficient identity, phases, factorial formula and convergence bounds rather than depending on an unavailable cited proof or a title. The paper's different complex branch continuation is not imported.
+
+Exact formula, context and source identifiers are repeated in the submitted proof. This is a bounded grounding search and no worldwide priority assertion is made. The current local physical theorem has not been inferred from a literature label.

@@ -1,0 +1,32 @@
+--- actual_N_interval_evaluation_v2.py
++++ actual_N_interval_evaluation_v3.py
+@@ -82,11 +82,11 @@
+ Ms=M+epsS
+ finite_weight=2*128*arb(131)**5*epsS
+ tail_weight=arb(16)/7*arb(132)**5*(Q130+3900*H128*Ms)
+-g_tail=arb(8)/7*261*arb(fmpq(5**130,df(259)))
++g_tail=arb(8)/7*261*arb(fmpq(8**130,df(259)))
+ eps_linear=5*(finite_weight+tail_weight)+g_tail
+ assert arb(16)/259*(arb(133)/132)**5 < arb(1)/8
+ assert arb(131)/130*(arb(133)/132)**5*arb(64)/(257*259)<arb(1)/8
+-assert arb(5)/261*arb(263)/261<arb(1)/8
++assert arb(8)/261*arb(263)/261<arb(1)/8
+ 
+ def plus(x,y):
+     z=[acb(0) for _ in range(max(len(x),len(y)))]
+@@ -142,7 +142,13 @@
+     sig=tau[l].imag
+     assert sig>0
+     forced=nl/sig
+-    rows.append({'degree':l,'q_a_infinite':str(qa),'q_b_infinite':str(qb),'n_l_infinite':str(nl),'sigma_l':str(sig),'forced_C_l_infinite':str(forced),'n_excludes_zero':not nl.contains(0),'phase_normalized_n':str((-1)**(l//2)*nl*df(2*l-1)/b**l)})
++    rows.append({'degree':l,'q_a_infinite':str(qa),'q_b_infinite':str(qb),'n_l_infinite':str(nl),'sigma_l':str(sig),'tau_real':str(tau[l].real),'forced_C_l_infinite':str(forced),'n_excludes_zero':not nl.contains(0),'phase_normalized_n':str((-1)**(l//2)*nl*df(2*l-1)/b**l)})
+     print(json.dumps(rows[-1]),flush=True)
++bydegree={row['degree']:row for row in rows}
++assert arb(bydegree[75]['q_a_infinite'])>0 and arb(bydegree[75]['q_b_infinite'])>0 and arb(bydegree[75]['tau_real'])>0
++assert arb(bydegree[77]['phase_normalized_n'])>0 and arb(bydegree[79]['phase_normalized_n'])<0
++assert abs(arb(bydegree[40]['forced_C_l_infinite']))>arb(10)**41
++assert abs(arb(bydegree[60]['forced_C_l_infinite']))>arb(10)**70
++assert abs(arb(bydegree[80]['forced_C_l_infinite']))>arb(10)**102
+ result={'status':'ACTUAL_INFINITE_COEFFICIENT_ENCLOSURES_CONDITIONAL_ON_COMPLETE_M33_INVERSE_PROOF','precision_bits':ctx.prec,'finite_cutoff':N,'roots':{'a':abox,'b':bbox},'error_bounds':{'finite_S_bound':str(M),'Q130':str(Q130),'eps_S':str(epsS),'eps_linear':str(eps_linear),'error_q_sup':str(error_q_sup)},'finite_function_bounds':outrows,'rows':rows,'timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'scope':'Exact actual full q(K,L,P) and output transfer retained. Finite coefficient values do not establish nonrapid decrease, positive exponential type, second-order impossibility, or the original Goal.'}
+-(OUT/'actual_N_interval_evaluation.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
++(OUT/'actual_N_interval_evaluation_v3.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')

@@ -1,0 +1,2 @@
+# Executed downstream test
+The tuned actual plane fields can have arbitrarily large cavity mass, so the previous fixed-design suppression is not exported to tuned geometries. Their limiting internal nodal sphere does not yield a nearby exact wall: B.md proves a fixed C1 neighborhood exclusion using the actual two whole traces and the full subshell spectral gap. This is a concrete repair failure, not a claim that arbitrary nonround targets or the original class are excluded. The complete extension is prepared for fresh verification, not yet accepted.

@@ -1,0 +1,1 @@
+C111 / topology T016, SAME Goal/native. Actual full signed feedback pairing, actual core rank/quadratic cokernel, then transverse zero-control residual and legal nonlinear geometry cost; corrected packet002 center frame only. No automatic C112.

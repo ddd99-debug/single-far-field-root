@@ -1,0 +1,161 @@
+--- preserved predecessor launch.diff
++++ new private explicit-source launch.diff
+@@ -3,91 +3,91 @@
+ $ErrorActionPreference = 'Stop'
+ if (-not $Start) { throw 'Preparation only. The root must explicitly invoke this new one-shot launcher with -Start; no process has been started.' }
+ 
+-$eResidualWorkspace = 'G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation'
+-$eResidualId = 'relay001/continuation_016_endpoint_residual'
+-$eResidualLogDir = Join-Path $eResidualWorkspace ('logs/' + $eResidualId)
+-$eResidualPrepDir = Join-Path $eResidualLogDir 'preparation'
+-$eResidualConfig = Get-Content -LiteralPath (Join-Path $eResidualPrepDir 'LAUNCH_CONFIG.json') -Raw | ConvertFrom-Json
+-if ($eResidualConfig.problem_id -ne $eResidualId -or $eResidualConfig.state -ne 'PREPARED_NOT_LAUNCHED') { throw 'Unexpected preparation configuration.' }
+-function Assert-EResidualHash([string]$LiteralPath, [string]$Expected) {
+-    $eResidualHash = (Get-FileHash -LiteralPath $LiteralPath -Algorithm SHA256).Hash.ToLowerInvariant()
+-    if ($eResidualHash -ne $Expected) { throw ('Prepared file changed: ' + $LiteralPath) }
++$explicitSourceWorkspace = 'G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation'
++$explicitSourceId = 'relay001/continuation_016_explicit_source'
++$explicitSourceLogDir = Join-Path $explicitSourceWorkspace ('logs/' + $explicitSourceId)
++$explicitSourcePrepDir = Join-Path $explicitSourceLogDir 'preparation'
++$explicitSourceConfig = Get-Content -LiteralPath (Join-Path $explicitSourcePrepDir 'LAUNCH_CONFIG.json') -Raw | ConvertFrom-Json
++if ($explicitSourceConfig.problem_id -ne $explicitSourceId -or $explicitSourceConfig.state -ne 'PREPARED_NOT_LAUNCHED') { throw 'Unexpected preparation configuration.' }
++function Assert-ExplicitSourceHash([string]$LiteralPath, [string]$Expected) {
++    $explicitSourceHash = (Get-FileHash -LiteralPath $LiteralPath -Algorithm SHA256).Hash.ToLowerInvariant()
++    if ($explicitSourceHash -ne $Expected) { throw ('Prepared file changed: ' + $LiteralPath) }
+ }
+-$eResidualInput = Join-Path $eResidualWorkspace $eResidualConfig.input_path
+-$eResidualRefRoot = Join-Path $eResidualWorkspace $eResidualConfig.reference_dir
+-Assert-EResidualHash $eResidualInput $eResidualConfig.input_sha256
+-Assert-EResidualHash (Join-Path $eResidualRefRoot 'REFS_BINDINGS.json') $eResidualConfig.refs_bindings_sha256
+-Assert-EResidualHash (Join-Path $eResidualRefRoot 'CHECKSUMS.sha256') $eResidualConfig.refs_checksums_sha256
+-Assert-EResidualHash (Join-Path $eResidualWorkspace 'AGENTS.md') $eResidualConfig.generation_AGENTS_sha256
+-Assert-EResidualHash $PSCommandPath $eResidualConfig.launcher_sha256
+-$eResidualBindings = Get-Content -LiteralPath (Join-Path $eResidualRefRoot 'REFS_BINDINGS.json') -Raw | ConvertFrom-Json
+-foreach ($eResidualFile in $eResidualBindings.selected_complete_original_references) {
+-    $eResidualStaged = [System.IO.Path]::GetFullPath((Join-Path $eResidualWorkspace $eResidualFile.staged_workspace_path))
+-    $eResidualAllowed = [System.IO.Path]::GetFullPath($eResidualRefRoot) + [System.IO.Path]::DirectorySeparatorChar
+-    if (-not $eResidualStaged.StartsWith($eResidualAllowed, [System.StringComparison]::OrdinalIgnoreCase)) { throw 'Staged path escapes this matching reference directory.' }
+-    Assert-EResidualHash $eResidualStaged $eResidualFile.sha256
+-    if ((Get-Item -LiteralPath $eResidualStaged).Length -ne $eResidualFile.bytes) { throw 'Staged source byte length changed.' }
++$explicitSourceInput = Join-Path $explicitSourceWorkspace $explicitSourceConfig.input_path
++$explicitSourceRefRoot = Join-Path $explicitSourceWorkspace $explicitSourceConfig.reference_dir
++Assert-ExplicitSourceHash $explicitSourceInput $explicitSourceConfig.input_sha256
++Assert-ExplicitSourceHash (Join-Path $explicitSourceRefRoot 'REFS_BINDINGS.json') $explicitSourceConfig.refs_bindings_sha256
++Assert-ExplicitSourceHash (Join-Path $explicitSourceRefRoot 'CHECKSUMS.sha256') $explicitSourceConfig.refs_checksums_sha256
++Assert-ExplicitSourceHash (Join-Path $explicitSourceWorkspace 'AGENTS.md') $explicitSourceConfig.generation_AGENTS_sha256
++Assert-ExplicitSourceHash $PSCommandPath $explicitSourceConfig.launcher_sha256
++$explicitSourceBindings = Get-Content -LiteralPath (Join-Path $explicitSourceRefRoot 'REFS_BINDINGS.json') -Raw | ConvertFrom-Json
++foreach ($explicitSourceFile in $explicitSourceBindings.selected_complete_original_references) {
++    $explicitSourceStaged = [System.IO.Path]::GetFullPath((Join-Path $explicitSourceWorkspace $explicitSourceFile.staged_workspace_path))
++    $explicitSourceAllowed = [System.IO.Path]::GetFullPath($explicitSourceRefRoot) + [System.IO.Path]::DirectorySeparatorChar
++    if (-not $explicitSourceStaged.StartsWith($explicitSourceAllowed, [System.StringComparison]::OrdinalIgnoreCase)) { throw 'Staged path escapes this matching reference directory.' }
++    Assert-ExplicitSourceHash $explicitSourceStaged $explicitSourceFile.sha256
++    if ((Get-Item -LiteralPath $explicitSourceStaged).Length -ne $explicitSourceFile.bytes) { throw 'Staged source byte length changed.' }
+ }
+-foreach ($eResidualFile in $eResidualBindings.new_task_files) {
+-    $eResidualStaged = [System.IO.Path]::GetFullPath((Join-Path $eResidualRefRoot $eResidualFile.path))
+-    $eResidualAllowed = [System.IO.Path]::GetFullPath($eResidualRefRoot) + [System.IO.Path]::DirectorySeparatorChar
+-    if (-not $eResidualStaged.StartsWith($eResidualAllowed,[System.StringComparison]::OrdinalIgnoreCase)) { throw 'Task path escapes matching refs.' }
+-    Assert-EResidualHash $eResidualStaged $eResidualFile.sha256
+-    if ((Get-Item -LiteralPath $eResidualStaged).Length -ne $eResidualFile.bytes) { throw 'Task file byte length changed.' }
++foreach ($explicitSourceFile in $explicitSourceBindings.new_task_files) {
++    $explicitSourceStaged = [System.IO.Path]::GetFullPath((Join-Path $explicitSourceRefRoot $explicitSourceFile.path))
++    $explicitSourceAllowed = [System.IO.Path]::GetFullPath($explicitSourceRefRoot) + [System.IO.Path]::DirectorySeparatorChar
++    if (-not $explicitSourceStaged.StartsWith($explicitSourceAllowed,[System.StringComparison]::OrdinalIgnoreCase)) { throw 'Task path escapes matching refs.' }
++    Assert-ExplicitSourceHash $explicitSourceStaged $explicitSourceFile.sha256
++    if ((Get-Item -LiteralPath $explicitSourceStaged).Length -ne $explicitSourceFile.bytes) { throw 'Task file byte length changed.' }
+ }
+-$eResidualExpected = @($eResidualBindings.selected_complete_original_references | ForEach-Object { $_.staged_relative_path }) + @($eResidualBindings.new_task_files | ForEach-Object { $_.path }) + @('REFS_BINDINGS.json','CHECKSUMS.sha256')
+-$eResidualActual = @(Get-ChildItem -LiteralPath $eResidualRefRoot -Recurse -File | ForEach-Object { [System.IO.Path]::GetRelativePath($eResidualRefRoot,$_.FullName).Replace('\','/') })
+-if (@(Compare-Object ($eResidualExpected | Sort-Object) ($eResidualActual | Sort-Object)).Count -ne 0) { throw 'Unexpected missing or extra matching reference file.' }
+-if ((Get-Item -LiteralPath $eResidualInput).Length -ne $eResidualBindings.input_bytes) { throw 'Input byte length changed.' }
+-if (@(Get-ChildItem -LiteralPath $eResidualLogDir -Force | Where-Object { $_.Name -ne 'preparation' }).Count -ne 0) { throw 'Existing non-preparation log state; refusing duplicate.' }
++$explicitSourceExpected = @($explicitSourceBindings.selected_complete_original_references | ForEach-Object { $_.staged_relative_path }) + @($explicitSourceBindings.new_task_files | ForEach-Object { $_.path }) + @('REFS_BINDINGS.json','CHECKSUMS.sha256')
++$explicitSourceActual = @(Get-ChildItem -LiteralPath $explicitSourceRefRoot -Recurse -File | ForEach-Object { [System.IO.Path]::GetRelativePath($explicitSourceRefRoot,$_.FullName).Replace('\','/') })
++if (@(Compare-Object ($explicitSourceExpected | Sort-Object) ($explicitSourceActual | Sort-Object)).Count -ne 0) { throw 'Unexpected missing or extra matching reference file.' }
++if ((Get-Item -LiteralPath $explicitSourceInput).Length -ne $explicitSourceBindings.input_bytes) { throw 'Input byte length changed.' }
++if (@(Get-ChildItem -LiteralPath $explicitSourceLogDir -Force | Where-Object { $_.Name -ne 'preparation' }).Count -ne 0) { throw 'Existing non-preparation log state; refusing duplicate.' }
+ 
+-foreach ($eResidualUnused in @((Join-Path $eResidualWorkspace ('results/' + $eResidualId)), (Join-Path $eResidualWorkspace ('memory/' + $eResidualId)))) {
+-    if (Test-Path -LiteralPath $eResidualUnused) { throw ('Preserve existing native state; refusing an uncertain or duplicate launch: ' + $eResidualUnused) }
++foreach ($explicitSourceUnused in @((Join-Path $explicitSourceWorkspace ('results/' + $explicitSourceId)), (Join-Path $explicitSourceWorkspace ('memory/' + $explicitSourceId)))) {
++    if (Test-Path -LiteralPath $explicitSourceUnused) { throw ('Preserve existing native state; refusing an uncertain or duplicate launch: ' + $explicitSourceUnused) }
+ }
+-$eResidualLog = Join-Path $eResidualLogDir 'native.log'
+-$eResidualFinal = Join-Path $eResidualLogDir 'final.md'
+-$eResidualStatus = Join-Path $eResidualLogDir 'run_status.json'
+-$eResidualLock = Join-Path $eResidualLogDir 'launch.lock'
+-foreach ($eResidualUnused in @($eResidualLog,$eResidualFinal,$eResidualStatus,$eResidualLock)) {
+-    if (Test-Path -LiteralPath $eResidualUnused) { throw ('Preserve existing one-shot evidence: ' + $eResidualUnused) }
++$explicitSourceLog = Join-Path $explicitSourceLogDir 'native.log'
++$explicitSourceFinal = Join-Path $explicitSourceLogDir 'final.md'
++$explicitSourceStatus = Join-Path $explicitSourceLogDir 'run_status.json'
++$explicitSourceLock = Join-Path $explicitSourceLogDir 'launch.lock'
++foreach ($explicitSourceUnused in @($explicitSourceLog,$explicitSourceFinal,$explicitSourceStatus,$explicitSourceLock)) {
++    if (Test-Path -LiteralPath $explicitSourceUnused) { throw ('Preserve existing one-shot evidence: ' + $explicitSourceUnused) }
+ }
+ # Atomic lock is created only by an actual authorized launch, never preparation.
+-$eResidualLockStream = [System.IO.File]::Open($eResidualLock,[System.IO.FileMode]::CreateNew,[System.IO.FileAccess]::Write,[System.IO.FileShare]::None)
+-$eResidualLockStream.Dispose()
+-$eResidualState = [ordered]@{
+-    state='running'; problem_id=$eResidualId; model='gpt-6-astra'; effort='ultra'; fresh_session=$true
++$explicitSourceLockStream = [System.IO.File]::Open($explicitSourceLock,[System.IO.FileMode]::CreateNew,[System.IO.FileAccess]::Write,[System.IO.FileShare]::None)
++$explicitSourceLockStream.Dispose()
++$explicitSourceState = [ordered]@{
++    state='running'; problem_id=$explicitSourceId; model='gpt-6-astra'; effort='ultra'; fresh_session=$true
+     effective_backend_identity='UNVERIFIED'; requested_helpers=0; internal_verifier_authorized=$false
+-    input_sha256=$eResidualConfig.input_sha256; refs_bindings_sha256=$eResidualConfig.refs_bindings_sha256
++    input_sha256=$explicitSourceConfig.input_sha256; refs_bindings_sha256=$explicitSourceConfig.refs_bindings_sha256
+     started_at_utc=(Get-Date).ToUniversalTime().ToString('o')
+     exit_code=$null; finished_at_utc=$null
+ }
+-function Save-EResidualState {
+-    [System.IO.File]::WriteAllText($eResidualStatus, ($eResidualState | ConvertTo-Json -Depth 10), [System.Text.UTF8Encoding]::new($false))
++function Save-ExplicitSourceState {
++    [System.IO.File]::WriteAllText($explicitSourceStatus, ($explicitSourceState | ConvertTo-Json -Depth 10), [System.Text.UTF8Encoding]::new($false))
+ }
+-Save-EResidualState
+-Write-Output ($eResidualState | ConvertTo-Json -Depth 10 -Compress)
+-$eResidualExit = 1
+-Push-Location -LiteralPath $eResidualWorkspace
++Save-ExplicitSourceState
++Write-Output ($explicitSourceState | ConvertTo-Json -Depth 10 -Compress)
++$explicitSourceExit = 1
++Push-Location -LiteralPath $explicitSourceWorkspace
+ try {
+     $ErrorActionPreference = 'Continue'
+-    & 'C:\Users\dell\AppData\Roaming\npm\codex.cmd' exec -C $eResidualWorkspace `
++    & 'C:\Users\dell\AppData\Roaming\npm\codex.cmd' exec -C $explicitSourceWorkspace `
+       -m gpt-6-astra -c 'model_reasoning_effort="ultra"' `
+-      --dangerously-bypass-approvals-and-sandbox -o $eResidualFinal `
+-      'Use the actual native AGENTS.md and the authoritative complete task data/relay001/continuation_016_endpoint_residual.md, problem_id=relay001/continuation_016_endpoint_residual, reference_dir=data/relay001/continuation_016_endpoint_residual.refs/. Perform the mandatory original-first native-memory and saved-assessment gate before opening any matching reference file. Then follow the complete new LANE_OBJECTIVE and selected proofs. This is one fresh gpt-6-astra/ultra lead: no helper/model delegation and no verifier call. After the saved original-first gate, independently audit the new complete forced-amplitude/exact-residual proof and the new complete spectral endpoint/interface theorem with their full load-bearing sources. Make a substantive attempt to control the COMPLETE actual residual and establish signed-source noncancellation, or obtain an exact contrary result and change method toward the original physical alternatives. Do not repeat the predecessor checkpoint. Complete relative estimates or full angular/Mellin closure are concrete options, not mandatory routes. The leading model alone is not the source. Mathematical method is autonomous; do not replace the forced value by a generic free-head response. No source or verifier status is a premise. Preserve every actual derivation, adverse test and source binding, and return a complete candidate or substantive checkpoint for the root. No minimum duration or token quota; no inherited acceptance or physical endpoint claim.' `
+-      2>&1 | Out-File -LiteralPath $eResidualLog -Encoding utf8
+-    $eResidualExit = $LASTEXITCODE
+-    if ($null -eq $eResidualExit) { $eResidualExit = 1 }
++      --dangerously-bypass-approvals-and-sandbox -o $explicitSourceFinal `
++      'Use the actual native AGENTS.md and the authoritative complete task data/relay001/continuation_016_explicit_source.md, problem_id=relay001/continuation_016_explicit_source, reference_dir=data/relay001/continuation_016_explicit_source.refs/. Perform the mandatory original-first native-memory and saved-assessment gate before opening or listing any matching reference. After both real saves, read the new LANE_OBJECTIVE, REFERENCE_SCOPE and FIRST_READ_INDEX. This is one fresh gpt-6-astra/ultra lead, no helpers or other model calls and no verifier. Read the complete new explicit-source proof/audit and necessary new arguments, then make a substantive independent attack on COMPLETE Psi1=M1+R1, defined by full N9--N18/N21, with no unsolved recurrence substituted. Prove a signed lower that survives the retained whole E7 error, determine exact cancellation or a structural contrary result, or establish a materially new precise first obstruction. Keep both radii, all angular and radial indices, shifts, parity, commutator, finite heads and actual fixed coefficients. Do not merely repeat W1 nonzero or that the seventh-factorial error is small; M1 alone is not Psi1. Mathematical method is autonomous: joint analytic Mellin closure, holonomic identities, complex Borel or direct full-coefficient analysis are options, not premises. You may explore and then test a new idea. The complete tangential and all-orders AUTHOR references are testable auxiliary results, not actual-source conclusions. Consult the old 174 complete sources ON DEMAND, with full load-bearing proofs checked before relying on them. No verifier status is a premise and no live other-lane output is allowed. Preserve every actual derivation, counterattack, source binding, code version, failed attempt and raw owned report. Return a complete CANDIDATE or substantive CHECKPOINT to root. No minimum duration/token quota, no inherited acceptance, and no physical endpoint claim from an auxiliary type result.' `
++      2>&1 | Out-File -LiteralPath $explicitSourceLog -Encoding utf8
++    $explicitSourceExit = $LASTEXITCODE
++    if ($null -eq $explicitSourceExit) { $explicitSourceExit = 1 }
+ }
+ catch {
+-    $_ | Out-File -LiteralPath $eResidualLog -Append -Encoding utf8
+-    $eResidualExit = 1
++    $_ | Out-File -LiteralPath $explicitSourceLog -Append -Encoding utf8
++    $explicitSourceExit = 1
+ }
+ finally {
+-    $eResidualState.state='terminal'
+-    $eResidualState.exit_code=$eResidualExit
+-    $eResidualState.finished_at_utc=(Get-Date).ToUniversalTime().ToString('o')
+-    Save-EResidualState
++    $explicitSourceState.state='terminal'
++    $explicitSourceState.exit_code=$explicitSourceExit
++    $explicitSourceState.finished_at_utc=(Get-Date).ToUniversalTime().ToString('o')
++    Save-ExplicitSourceState
+     Pop-Location
+ }
+-Write-Output ($eResidualState | ConvertTo-Json -Depth 10 -Compress)
+-exit $eResidualExit
++Write-Output ($explicitSourceState | ConvertTo-Json -Depth 10 -Compress)
++exit $explicitSourceExit

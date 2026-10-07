@@ -1,0 +1,15 @@
+# Route self-review
+
+The actual work continued beyond selecting an earlier old-arc point, the standard Laurent argument and the old arc's own quadratic cancellation. The later complete-seed tests retained the infinite inverse and actual plane load: the raw two-row source is uniformly nonsingular, but its actual high feedback is large; trace separation fails on the existing endpoint interval. A weaker signed rank-one test and the actual quadratic adjoint pairing were then derived and tested. Their needed signs remain unproved. A coarse unsigned certificate fails quantitatively; this is a failure of that estimate, not physical impossibility.
+
+The selected state is an explicitly defined earlier positive S_base on the SAME C105 arc. The original S0=s*/4 was not silently replaced or declared inadmissible. The application checks a longer analytic annulus, both meridian poles, outward real fluid levels, the two separate forward problems, normal/weighted-area denominators and topology. All this is an old-local application. No larger attained set is established.
+
+The Laurent test requires a holomorphic reciprocal chart on its entire stated annulus. A meromorphic quotient is insufficient. Avoiding finitely many bad radii does not remove high kernels/cokernels, index changes, the two low rows, the weighted constant or the true centered source. The complex forward inverse never becomes a real shape-control inverse by relabeling.
+
+The full wall equation uses the same actual incident source and outgoing scattered field. Both materials remain nested ball-like smooth objects at the old attained point; that selected subclass is not a reduction of general CB/SC. No field is evaluated inside a solid to infer a physical response. Diagnostic phase columns are not two freely chosen incident waves. The augmented Q controls vanish on each claimed physical state and are not promoted to legal physical controls.
+
+The fixed-lens high-mode countertest is an operator-domain test, not a source-compatible obstruction. The conditional shrinking-lens schedule pays the losses but supplies no residual solve. The known arc's integrable geometry/source rates do not give a new protected interval or remove its auxiliary illumination.
+
+Current correctness is subject to two independent boundary audits of the same immutable packet; service verification has not been requested. Their precise scope and any repairs belong in REVIEW_COVERAGE, rather than being inferred from author agreement. The three author contexts are closed; no new discovery context will be opened. Startup memory denial, failed code/read calls and all drafts remain preserved.
+
+Exactly one first open arrow remains: solve the actual full real nonlinear source/core residual with analytic and physical costs sufficient for a protected step beyond the old SECTION. A future explicitly authorized finite discovery task may investigate the signed full-inverse pairing and the real quadratic adjoint without first possessing a validated inverse or near-root. No automatic next stage is launched.

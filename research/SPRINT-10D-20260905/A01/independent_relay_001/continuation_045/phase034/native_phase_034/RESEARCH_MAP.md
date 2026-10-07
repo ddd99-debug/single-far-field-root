@@ -1,0 +1,11 @@
+# Phase034 incremental research map
+
+| Object | Exact relation and carrying evidence | Actual original-target use/status |
+|---|---|---|
+| Phase033 actual-pair dichotomy | Antecedent: no exposed transverse contact gives hybrids/nested pair; exposed rational-angle circles retained. No part of its proof is used to construct the present field. | Motivates testing critical boundary curves. Neither branch is closed here. |
+| Phase013 original-plane two-ball exterior vortex | Different geometric assertion: regular exterior codimension-two zero, not a boundary zero of the full gradient. The elementary multipole/addition arithmetic is reused as a technique and fully rederived, with a NEW radius, parameter-dependent operator, tail and root certificate. | No old certificate/PASS is a premise. No repeat of its current/backflow conclusion. |
+| Phase034 S/P req1 | New actual original-plane critical circle ON a complete obstacle boundary, with zero full gradient; all-mode inverse uniform on a parameter disk and actual normal root. Also complete convergent exclusion of a second real zero sheet in a neighborhood of that same circle. | Actual fresh req1 correct0/0 and author acceptance in ACCEPT, limited to S(A)-(C). Refutes the proposed universal critical-circle prohibition. One obstacle, not a counterpair. |
+| Phase014 spherical contact exclusions | Antecedent concerns two zero patches with specified spherical geometry/angles. Present second-wall test uses one actual sphere, its computed normal phase and ANY proposed real secondary sheet near the certified circle. | Distinct scope and direct actual-field test; no universal arbitrary-contact exclusion. |
+| Phase034 ATTACK | General Fermi-coordinate interpretation of the tested phase obstruction; AUTHOR_ONLY outside req1 except for its explicitly submitted spherical instance. | No universal sign, second whole wall, or original-pair transfer established. Do not count it as an independently accepted theorem. |
+
+No whole-history comparison was reopened. Optional WEB fixed-snapshot material was not used as a mathematical dependency. The phase017 input-delivery chronology correction remains unchanged. No worldwide novelty claim is made. Original-class uniqueness/counterpair increment: NONE.

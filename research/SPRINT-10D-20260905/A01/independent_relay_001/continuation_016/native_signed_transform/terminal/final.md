@@ -1,0 +1,5 @@
+**CHECKPOINT.** Derived an exact transform retaining both radii and every angular shell, with an infinite remainder of entire order at most \(1/3\). Exact arithmetic checks passed; finite diagnostics remain nonpremises.
+
+The first open arrow is proving positive exponential type for the exact central alternating sum. QTAIL and both original alternatives remain unresolved. No verifier was called, as required.
+
+Saved the proof draft, raw computations, memory, state delta and checksums: [RESULT.md](G:/RH_A01_20260908_001/publication/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/RESULT.md) · [blueprint.md](G:/RH_A01_20260908_001/publication/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/blueprint.md).

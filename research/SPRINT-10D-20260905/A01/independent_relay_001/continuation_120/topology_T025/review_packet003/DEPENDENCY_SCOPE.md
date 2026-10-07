@@ -1,0 +1,11 @@
+# Reconstruction boundary and nearest-prior comparison
+
+Both reviewers must read all nine mathematical .md files in this directory completely, including ENDPOINT_DETAIL_A.md. SOURCE_BINDINGS.json records source transformations, not a mathematical verdict. The exact frozen file inventory is BINDING.json. No other model's report or verification result is supplied.
+
+A's proposed increment and old confocal boundary are specified in DEPENDENCIES_AND_DELTA_A.md. The old exact C097 proof reconstructs separated prolate scattering and excludes common-center/common-focus pairs. A additionally reconstructs an all-order compact focal density, proves its full support, and identifies changed centers/foci from the complete farfield. The full needed proof is in PROOF_A; no historical acceptance is used.
+
+B reuses the exact round shell with complete 3D eigenspace dimension eight, axial dimension two, in EXACT_SEED_B. Its proposed current increment is an exact real analytic nonspherical shell/eigenfield family whose actual M is positive, using a full spectral projection, a checked implicit-function rank, exact first-order Cauchy response and a strict sign choice. This is not a physical original-p pair and not free assignment of q_B[p]. B's previously studied concentric sign failure is not needed. The old dynamic C104 inverse/cost theorem is not a premise.
+
+Standard analytic compact-resolvent perturbation and finite-dimensional real analytic implicit-function theory are used in PROOF_B on a fixed pulled-back uniformly elliptic Dirichlet form. Review must check the spectral contour, invariant axial restriction, orthonormalization, nonzero parameter derivatives, real field gauge, source-independent shell status, and full higher-order remainder. No fixed two-dimensional kernel is claimed after breaking axial symmetry; the construction preserves it and permits other full-space modes.
+
+Nearest-predecessor difference is not a full-corpus or world-first claim. The historical C097/C103/C104 material is used only at its exact stated mathematical scope. A/B authors, lead and root are not independent reviewers. Their original reports and any evidence labels are outside this packet. Reviewers must not read them before their first frozen reports.

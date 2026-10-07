@@ -1,0 +1,27 @@
+--- capture_after_terminal.py
++++ capture_after_terminal_v2.py
+@@ -25,14 +25,22 @@
+     thread_id=meta['id'];assert thread_id not in ids;ids.add(thread_id)
+     starts=[z['payload']['turn_id'] for z in records if z['payload'].get('type')=='task_started']
+     ends=[z['payload']['turn_id'] for z in records if z['payload'].get('type')=='task_complete']
+-    assert starts and all(t in ends for t in starts) and records[-1]['payload'].get('type')=='task_complete'
++    assert starts and records[-1]['payload'].get('type')=='task_complete'
++    start_payloads={z['payload']['turn_id']:z['payload'] for z in records if z['payload'].get('type')=='task_started'
+     if x.get('sha256'):assert H(raw)==x['sha256']
+     if x.get('thread_id'):assert thread_id==x['thread_id']
+     sessions.append({'path':p,'raw':raw,'role':x['role'],'thread_id':thread_id,'metadata_session_id':meta.get('session_id'),'parent_thread_id':meta.get('parent_thread_id'),
+-        'records':len(records),'task_started_ids':starts,'task_complete_ids':ends,'last_record':records[-1]})
++        'records':len(records),'task_started_ids':starts,'task_complete_ids':ends,'actual_start_payloads':start_payloads,'last_record':records[-1]})
+ lead=next(x for x in sessions if x['role']=='lead')
+ for x in sessions:
+     if x['role']=='helper':assert x['parent_thread_id']==lead['thread_id']
++    inherited=[]
++    for tid in x['task_started_ids']:
++        if tid in x['task_complete_ids']:continue
++        assert x['role']=='helper' and x['metadata_session_id']==lead['thread_id']
++        assert tid in lead['task_complete_ids'] and x['actual_start_payloads'][tid]==lead['actual_start_payloads'][tid]
++        inherited.append(tid)
++    x['inherited_exact_parent_task_started_ids']=inherited
+ T=B/'continuation_016/verification'/NAME
+ transportbytes=(T/'TRANSPORT.json').read_bytes();transport=json.loads(transportbytes)
+ assert transport['state'] in ('FINISHED','TRANSPORT_UNCERTAIN')

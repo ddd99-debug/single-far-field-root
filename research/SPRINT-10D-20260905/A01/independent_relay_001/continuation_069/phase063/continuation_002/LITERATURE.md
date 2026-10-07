@@ -1,0 +1,11 @@
+# Targeted actual sources and scope
+
+Native theorem search1 queried single-plane finite-group shell/common-obstacle continuation; search2 queried Dirichlet multiple-eigenvalue shape variation and irreducible symmetry. Exact returns are saved. They did not supply a direct inverse-scattering theorem for this design. The Neumann symmetric-domain result in arXiv1310.5178 is not a Dirichlet carrying premise; unrelated homogenization/equivariant asymptotic results were not imported.
+
+Public primary lookup found Suzuki and Tsuchiya, *Hadamard variation of eigenvalues with respect to general domain perturbations*, arXiv2309.00273v1. Its actual PDF was retrieved successfully and extracted with installed pdftotext; FETCH records actual bytes and hash. The paper's pulled-back energy/mass definitions, Theorem1, and its full first-derivative proof through Theorem10, Lemma11 and Theorem12 were read. In that bounded-domain mixed-boundary setting, differentiable forms and an isolated eigenvalue cluster give first one-sided derivatives equal to the finite matrix dot A-lambda dot B, in a mass-orthonormal eigenbasis. Our analytic all-Dirichlet deformation satisfies that context, but the new proof independently derives the needed matrix, equivariant projection and COMPLETE doublet. No scattering or physical control conclusion is imported from the paper.
+
+The staged Ruland–Salo quantitative Runge note is contextual only; its active boundary controls, nonresonance and connected-complement hypotheses are not a bound for physical positive-radius insertions. No Runge cost theorem was used as a carrying premise here. Quantitative propagation is proved directly by a harmonic lift and positive harmonic-power sums.
+
+Public search also surfaced historical broad single-plane uniqueness claims. They were not imported or reaudit targets; no published claim supersedes the exact physical argument or known retained failures. No worldwide novelty assertion is made.
+
+The complete relevant old phase022 sections0–4 and6–7 were actually read for the contribution correction. For the later parity/contact test the COMPLETE phase033 finite-order lemma and local rational-angle proof were read. Their exact carrying argument is included where used; old verdicts are not premises. The finite-order/contact restriction is credited as an antecedent.

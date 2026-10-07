@@ -1,0 +1,74 @@
+{
+  "role": "R2 same independent NONAUTHOR context",
+  "rh_mode": "RETHLAS_ONLY",
+  "requested_model": "gpt-6-astra",
+  "requested_reasoning_effort": "ultra",
+  "fork_context": false,
+  "backend": "UNKNOWN",
+  "requests": [
+    {
+      "sequence": 1,
+      "tool": "exec_command",
+      "command": "$d='results/c018_topology/T015/review_packet002'; foreach($n in @('REVIEW_PACKET.md','ERRATA.md','MATHEMATICAL_DIFF.json')){Write-Output ('FILE '+$n); $x=Get-Content -LiteralPath (Join-Path $d $n); for($i=0;$i -lt $x.Count;$i++){ '{0,4}: {1}' -f ($i+1),$x[$i] }}; Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $d 'BINDING.json'),(Join-Path $d 'CHECKSUMS.sha256'); Get-Content -Raw -LiteralPath (Join-Path $d 'BINDING.json')",
+      "exit_code": 0,
+      "chunk_id": "b33a1d",
+      "wall_time_seconds": 0.2257719,
+      "session_id": null,
+      "reported_output_tokens": 7888,
+      "output_truncated": false
+    },
+    {
+      "sequence": 2,
+      "tool": "exec_command",
+      "command": "$p='results/c018_topology/T015/review_packet002/math/CENTER_FRAME_MATH_REPAIR_007.md'; $x=Get-Content -LiteralPath $p; for($i=0;$i -lt $x.Count;$i++){ '{0,4}: {1}' -f ($i+1),$x[$i] }",
+      "exit_code": 0,
+      "chunk_id": "281661",
+      "wall_time_seconds": 0.1717377,
+      "session_id": null,
+      "reported_output_tokens": 2548,
+      "output_truncated": false
+    },
+    {
+      "sequence": 3,
+      "tool": "exec_command",
+      "command": "& 'results/c018_topology/T015/reviews/R2/check_packet002.ps1'",
+      "exit_code": 0,
+      "chunk_id": "a8cefb",
+      "wall_time_seconds": 0.4503483,
+      "session_id": null,
+      "reported_output_tokens": 913,
+      "output_truncated": false
+    },
+    {
+      "sequence": 4,
+      "tool": "exec_command",
+      "command": "$d='results/c018_topology/T015/review_packet002/math'; foreach($n in @('B001.md','C002.md')){Write-Output ('FILE '+$n); $x=Get-Content -LiteralPath (Join-Path $d $n); for($i=0;$i -lt $x.Count;$i++){ '{0,4}: {1}' -f ($i+1),$x[$i] }}",
+      "exit_code": 0,
+      "chunk_id": "0b5518",
+      "wall_time_seconds": 0.2435539,
+      "session_id": null,
+      "reported_output_tokens": 7747,
+      "output_truncated": false
+    },
+    {
+      "sequence": 5,
+      "tool": "exec_command",
+      "command": "$ErrorActionPreference='Stop'; $r='results/c018_topology/T015/reviews/R2'; $rows=@(foreach($line in (Get-Content -LiteralPath (Join-Path $r 'CHECKSUMS.sha256'))){if($line -match '^([0-9a-fA-F]{64})\\s+\\*?(.+)$'){ $h=(Get-FileHash -LiteralPath (Join-Path $r $Matches[2]) -Algorithm SHA256).Hash.ToLowerInvariant(); [PSCustomObject]@{path=$Matches[2];sha256=$h;unchanged=($h -eq $Matches[1].ToLowerInvariant())} } elseif($line.Trim()){throw 'Invalid prior own checksum line'}}); $rows | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8 -LiteralPath (Join-Path $r 'PACKET002_PRIOR_OUTPUT_PRESERVATION.json'); [PSCustomObject]@{prior_output_count=$rows.Count;changed=@($rows|Where-Object {-not $_.unchanged}).Count} | ConvertTo-Json; $d='results/c018_topology/T015/review_packet002/dependencies'; $x=Get-Content -LiteralPath (Join-Path $d 'C105_PROOF.md'); foreach($s in @(@(1067,1086),@(1228,1246),@(1256,1287))){for($i=$s[0]-1;$i -lt $s[1];$i++){ '{0,4}: {1}' -f ($i+1),$x[$i] }}",
+      "exit_code": 0,
+      "chunk_id": "49bb44",
+      "wall_time_seconds": 0.2607485,
+      "session_id": null,
+      "reported_output_tokens": 1265,
+      "output_truncated": false
+    }
+  ],
+  "patches": "New own check_packet002.ps1, addendum and additive records only; all returned without error.",
+  "mathematical_program_runs": 0,
+  "peer_report_exposure": false,
+  "verifier_calls": 0,
+  "memory_search_retries": 0,
+  "descendants": [],
+  "pending": [],
+  "read_scope_note": "Fresh FULL reads of the six changed/new packet files; prior scopes retained for unchanged bytes; C105 combined corpus remains PARTIAL. Additional C105 reread ranges are in the addendum.",
+  "closeout": "One final local binding/checksum-record creation follows; its actual command and return remain in the tool transcript."
+}

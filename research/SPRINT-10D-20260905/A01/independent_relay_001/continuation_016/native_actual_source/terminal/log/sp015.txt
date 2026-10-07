@@ -1,0 +1,1591 @@
+
+codex
+The parity calculation gives a useful simplification: odd output degrees contain exactly the two mixed products between the rotated real and imaginary components. The Legendre kernel is signed, so an absolute-value saddle estimate would still miss cancellation. I’m deriving the imaginary commutator tail at each wall and checking both mixed terms together.
+apply patch
+patch: completed
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_actual_source\matched_source.py
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_actual_source\quadratic_base.py
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..679bb938067f59a804eb6816a288159019c6d705
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+@@ -0,0 +1,134 @@
++"""Actual M02 source, stable phase split, exact angular checks; no tail certificate.
++Only existing standard library. No helper, verifier, or runtime changes.
++"""
++import sys
++sys.dont_write_bytecode = True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json, hashlib
++import quadratic_base as q
++D, C = q.D, q.C
++
++def moment(p):
++    return sum((2*v/F(i+1) for i,v in enumerate(p) if i%2==0), F(0))
++
++def product(p,t):
++    ans=[F(0)]*(len(p)+len(t)-1)
++    for i,v in enumerate(p):
++        for j,w in enumerate(t): ans[i+j]+=v*w
++    return ans
++
++def deriv(p): return [i*p[i] for i in range(1,len(p))]
++
++def kernel_integral(l,m,n,ps):
++    p=product(product(deriv(ps[l]),deriv(deriv(ps[m]))),ps[n])
++    return F(2*l+1,2*l*(l+1))*moment(product(p,[F(1),F(0),F(-1)]))
++
++def kernel_gaunt(l,m,n,ps):
++    # Gaunt defined by exact integral, so no external 3j library is used.
++    L=l*(l+1)
++    return F(2*l+1,2*L)*sum((F(2*j+1)*(L+j*(j+1)-n*(n+1))*moment(product(product(ps[l],ps[j]),ps[n]))/2 for j in range(m-1,0,-2)),F(0))
++
++def lc(l): return F(factorial(2*l),2**l*factorial(l)**2)
++
++def top(l,m,n):
++    assert l==m+n-1 and m>=2
++    return F(m*(m-1),l)*lc(m)*lc(n)/lc(l)
++
++def exact_checks():
++    ps=q.poly_basis(24); count=0; lower=[]
++    for m in range(2,10):
++        for n in range(0,10):
++            for l in range(1,m+n+2):
++                k=kernel_integral(l,m,n,ps)
++                assert k==kernel_gaunt(l,m,n,ps)
++                if (m+n-l)%2==0 or l>m+n-1: assert k==0
++                if l==m+n-1: assert k==top(l,m,n)
++                count+=1
++    for n in (2,5,9):
++        lower.append({'m':2,'n':n,'upper':str(kernel_integral(n+1,2,n,ps)),'lower':str(kernel_integral(n-1,2,n,ps))})
++    return {'exact_rational_identity_cases':count,'signed_lower_shell_examples':lower}
++
++def wall(r,e):
++    N=len(e)-1
++    j,y,h,dj,dh=q.bessel(r,N)
++    X=[e[n]*h[n] for n in range(N+1)]
++    Z=[q.phase(n)*X[n] for n in range(N+1)]
++    U=[z.r for z in Z]; V=[z.i for z in Z]
++    sigma=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(N+1)]
++    zeta=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(N+1)]
++    DD=[]; TT=[]
++    for n in range(N+1):
++        dd=2*n*(n-1)*sigma[n]*V[n]+(2*n+1)*y[n]*sigma[n]
++        tt=-2*n*(n-1)*sigma[n]*U[n]-(2*n+1)*j[n]*sigma[n]
++        for m in range(n+2,N+1,2):
++            sign=(-1)**((m-n)//2); dz=zeta[m]-zeta[n]; ss=sigma[m]+sigma[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd); TT.append(tt)
++    B=[q.phase(n).conj()*C(DD[n],TT[n]) for n in range(N+1)]
++    return {'r':r,'A':j[0],'j':j,'y':y,'h':h,'X':X,'U':U,'V':V,'D':DD,'T':TT,'B':B}
++
++def top_odd(w,l):
++    U,V,DD,TT=(w[k] for k in ('U','V','D','T'))
++    N=len(U)-1; p=0; z=0; mags=[]
++    for m in range(max(2,l+1-N),min(N,l+1)+1):
++        n=l+1-m
++        fac=q.fd(top(l,m,n))*(-1)**m
++        aa=fac*U[m]*TT[n]; bb=-fac*V[m]*DD[n]
++        p+=aa; z+=bb
++        mags.append((abs(aa)+abs(bb),m,n))
++    scale=D(2)*(-1)**((l+1)//2)/w['A']
++    return {'UT':scale*p,'VD':scale*z,'total':scale*(p+z),'absolute_sum':abs(scale)*sum(v[0] for v in mags),'max_m_n':list(max(mags)[1:])}
++
++def full_odd(w,ps):
++    E=q.angular(w['X'],ps,2); B=q.angular(w['B'],ps)
++    prod=q.mul([v.conj() for v in E],B)
++    return [v.r for v in q.R_projection([C(2*v.i/w['A']) for v in prod],ps)]
++
++def run(N,prec,full):
++    q.getcontext().prec=prec
++    a,b=q.root('4.5'),q.root('7.7'); alpha=a/b; c=alpha*alpha; beta=b*b/a
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e),wall(b,e)
++    sharp=[]
++    for n in (20,40,60,80,100,160,240,400):
++        if n+10>N: continue
++        ra=beta*beta*b**4/(8*a*D(n)**5)
++        rb=-(1-c)*b**7/(8*a*a*D(n)**4)
++        sharp.append({'degree':n,'T_a_over_new_lead':str(wa['T'][n]/(ra*wa['V'][n])),
++                      'T_b_over_new_lead':str(wb['T'][n]/(rb*wb['V'][n]))})
++    rows=[]
++    ps=q.poly_basis(2*N+2) if full else None
++    ga,gb=(full_odd(wa,ps),full_odd(wb,ps)) if full else (None,None)
++    selected=(21,41,61,81) if full else (101,201,401,801)
++    for l in selected:
++        if l+4>N: continue
++        ta,tb=top_odd(wa,l),top_odd(wb,l); Ql=wb['y'][l]/wa['y'][l]
++        denom=wb['j'][l]-Ql*wa['j'][l]
++        row={'degree':l,'top_inner':{k:str(v) for k,v in ta.items()},'top_outer':{k:str(v) for k,v in tb.items()},
++             'top_mismatch':str(tb['total']-Ql*ta['total']),
++             'top_required_s':str((tb['total']-Ql*ta['total'])/denom),
++             'model_saddle':str((b*b*D(l)/4)**(D(1)/3))}
++        if full:
++            dg=gb[l]-Ql*ga[l]
++            row.update({'full_mismatch':str(dg),'full_required_s':str(dg/denom),
++                        'lower_shell_over_full':str((dg-tb['total']+Ql*ta['total'])/dg)})
++        rows.append(row)
++    return {'kind':'ROUNDED_ACTUAL_FINITE_DIAGNOSTIC_NOT_INFINITE_CERTIFICATE','N':N,'precision':prec,
++            'elementary_series_relative_stop':'1e-225','root_iteration_stop':'1e-210',
++            'roots':[str(a),str(b)],'sharp_imaginary_commutator_ratios':sharp,'source_rows':rows,
++            'scope':'Full means the full polynomial product of the finite first field; top means only m+n=l+1. Neither decides actual infinite QTAIL.',
++            'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++            'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest()}
++
++if __name__=='__main__':
++    N=int(sys.argv[1]) if len(sys.argv)>1 else 100
++    prec=int(sys.argv[2]) if len(sys.argv)>2 else 400
++    full='full' in sys.argv
++    ans={'angular':exact_checks(),'actual':run(N,prec,full)}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_actual_source/matched_N{N}_P{prec}_{"full" if full else "top"}.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(ans,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(ans,indent=2),flush=True)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+index 347b7cd2334b7344da0acb12f626787398f76eab..65f693ab9f88e7b3d27aac8058173b7cebdf7cd1
+--- a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+@@ -212,7 +212,7 @@
+     for n in ns:
+         r=run(n); reports.append(r)
+         print(json.dumps({k:r[k] for k in ['status','N_first','N_coupled','linear_e2','first_wall_mismatch','coupled_eliminated_residual_normalized','M13_selected']},indent=2),flush=True)
+-    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_tail_attack/quadratic_diagnostics.json'
++    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_actual_source/quadratic_diagnostics.json'
+     out.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf-8')
+     print(str(out),flush=True)
+ 
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_actual_source/certify_blocks.py 02 *> logs/relay001/continuation_016_actual_source/certify_02.stdout.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 593ms:
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..679bb938067f59a804eb6816a288159019c6d705
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+@@ -0,0 +1,134 @@
++"""Actual M02 source, stable phase split, exact angular checks; no tail certificate.
++Only existing standard library. No helper, verifier, or runtime changes.
++"""
++import sys
++sys.dont_write_bytecode = True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json, hashlib
++import quadratic_base as q
++D, C = q.D, q.C
++
++def moment(p):
++    return sum((2*v/F(i+1) for i,v in enumerate(p) if i%2==0), F(0))
++
++def product(p,t):
++    ans=[F(0)]*(len(p)+len(t)-1)
++    for i,v in enumerate(p):
++        for j,w in enumerate(t): ans[i+j]+=v*w
++    return ans
++
++def deriv(p): return [i*p[i] for i in range(1,len(p))]
++
++def kernel_integral(l,m,n,ps):
++    p=product(product(deriv(ps[l]),deriv(deriv(ps[m]))),ps[n])
++    return F(2*l+1,2*l*(l+1))*moment(product(p,[F(1),F(0),F(-1)]))
++
++def kernel_gaunt(l,m,n,ps):
++    # Gaunt defined by exact integral, so no external 3j library is used.
++    L=l*(l+1)
++    return F(2*l+1,2*L)*sum((F(2*j+1)*(L+j*(j+1)-n*(n+1))*moment(product(product(ps[l],ps[j]),ps[n]))/2 for j in range(m-1,0,-2)),F(0))
++
++def lc(l): return F(factorial(2*l),2**l*factorial(l)**2)
++
++def top(l,m,n):
++    assert l==m+n-1 and m>=2
++    return F(m*(m-1),l)*lc(m)*lc(n)/lc(l)
++
++def exact_checks():
++    ps=q.poly_basis(24); count=0; lower=[]
++    for m in range(2,10):
++        for n in range(0,10):
++            for l in range(1,m+n+2):
++                k=kernel_integral(l,m,n,ps)
++                assert k==kernel_gaunt(l,m,n,ps)
++                if (m+n-l)%2==0 or l>m+n-1: assert k==0
++                if l==m+n-1: assert k==top(l,m,n)
++                count+=1
++    for n in (2,5,9):
++        lower.append({'m':2,'n':n,'upper':str(kernel_integral(n+1,2,n,ps)),'lower':str(kernel_integral(n-1,2,n,ps))})
++    return {'exact_rational_identity_cases':count,'signed_lower_shell_examples':lower}
++
++def wall(r,e):
++    N=len(e)-1
++    j,y,h,dj,dh=q.bessel(r,N)
++    X=[e[n]*h[n] for n in range(N+1)]
++    Z=[q.phase(n)*X[n] for n in range(N+1)]
++    U=[z.r for z in Z]; V=[z.i for z in Z]
++    sigma=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(N+1)]
++    zeta=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(N+1)]
++    DD=[]; TT=[]
++    for n in range(N+1):
++        dd=2*n*(n-1)*sigma[n]*V[n]+(2*n+1)*y[n]*sigma[n]
++        tt=-2*n*(n-1)*sigma[n]*U[n]-(2*n+1)*j[n]*sigma[n]
++        for m in range(n+2,N+1,2):
++            sign=(-1)**((m-n)//2); dz=zeta[m]-zeta[n]; ss=sigma[m]+sigma[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd); TT.append(tt)
++    B=[q.phase(n).conj()*C(DD[n],TT[n]) for n in range(N+1)]
++    return {'r':r,'A':j[0],'j':j,'y':y,'h':h,'X':X,'U':U,'V':V,'D':DD,'T':TT,'B':B}
++
++def top_odd(w,l):
++    U,V,DD,TT=(w[k] for k in ('U','V','D','T'))
++    N=len(U)-1; p=0; z=0; mags=[]
++    for m in range(max(2,l+1-N),min(N,l+1)+1):
++        n=l+1-m
++        fac=q.fd(top(l,m,n))*(-1)**m
++        aa=fac*U[m]*TT[n]; bb=-fac*V[m]*DD[n]
++        p+=aa; z+=bb
++        mags.append((abs(aa)+abs(bb),m,n))
++    scale=D(2)*(-1)**((l+1)//2)/w['A']
++    return {'UT':scale*p,'VD':scale*z,'total':scale*(p+z),'absolute_sum':abs(scale)*sum(v[0] for v in mags),'max_m_n':list(max(mags)[1:])}
++
++def full_odd(w,ps):
++    E=q.angular(w['X'],ps,2); B=q.angular(w['B'],ps)
++    prod=q.mul([v.conj() for v in E],B)
++    return [v.r for v in q.R_projection([C(2*v.i/w['A']) for v in prod],ps)]
++
++def run(N,prec,full):
++    q.getcontext().prec=prec
++    a,b=q.root('4.5'),q.root('7.7'); alpha=a/b; c=alpha*alpha; beta=b*b/a
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e),wall(b,e)
++    sharp=[]
++    for n in (20,40,60,80,100,160,240,400):
++        if n+10>N: continue
++        ra=beta*beta*b**4/(8*a*D(n)**5)
++        rb=-(1-c)*b**7/(8*a*a*D(n)**4)
++        sharp.append({'degree':n,'T_a_over_new_lead':str(wa['T'][n]/(ra*wa['V'][n])),
++                      'T_b_over_new_lead':str(wb['T'][n]/(rb*wb['V'][n]))})
++    rows=[]
++    ps=q.poly_basis(2*N+2) if full else None
++    ga,gb=(full_odd(wa,ps),full_odd(wb,ps)) if full else (None,None)
++    selected=(21,41,61,81) if full else (101,201,401,801)
++    for l in selected:
++        if l+4>N: continue
++        ta,tb=top_odd(wa,l),top_odd(wb,l); Ql=wb['y'][l]/wa['y'][l]
++        denom=wb['j'][l]-Ql*wa['j'][l]
++        row={'degree':l,'top_inner':{k:str(v) for k,v in ta.items()},'top_outer':{k:str(v) for k,v in tb.items()},
++             'top_mismatch':str(tb['total']-Ql*ta['total']),
++             'top_required_s':str((tb['total']-Ql*ta['total'])/denom),
++             'model_saddle':str((b*b*D(l)/4)**(D(1)/3))}
++        if full:
++            dg=gb[l]-Ql*ga[l]
++            row.update({'full_mismatch':str(dg),'full_required_s':str(dg/denom),
++                        'lower_shell_over_full':str((dg-tb['total']+Ql*ta['total'])/dg)})
++        rows.append(row)
++    return {'kind':'ROUNDED_ACTUAL_FINITE_DIAGNOSTIC_NOT_INFINITE_CERTIFICATE','N':N,'precision':prec,
++            'elementary_series_relative_stop':'1e-225','root_iteration_stop':'1e-210',
++            'roots':[str(a),str(b)],'sharp_imaginary_commutator_ratios':sharp,'source_rows':rows,
++            'scope':'Full means the full polynomial product of the finite first field; top means only m+n=l+1. Neither decides actual infinite QTAIL.',
++            'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++            'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest()}
++
++if __name__=='__main__':
++    N=int(sys.argv[1]) if len(sys.argv)>1 else 100
++    prec=int(sys.argv[2]) if len(sys.argv)>2 else 400
++    full='full' in sys.argv
++    ans={'angular':exact_checks(),'actual':run(N,prec,full)}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_actual_source/matched_N{N}_P{prec}_{"full" if full else "top"}.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(ans,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(ans,indent=2),flush=True)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+index 347b7cd2334b7344da0acb12f626787398f76eab..65f693ab9f88e7b3d27aac8058173b7cebdf7cd1
+--- a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+@@ -212,7 +212,7 @@
+     for n in ns:
+         r=run(n); reports.append(r)
+         print(json.dumps({k:r[k] for k in ['status','N_first','N_coupled','linear_e2','first_wall_mismatch','coupled_eliminated_residual_normalized','M13_selected']},indent=2),flush=True)
+-    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_tail_attack/quadratic_diagnostics.json'
++    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_actual_source/quadratic_diagnostics.json'
+     out.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf-8')
+     print(str(out),flush=True)
+ 
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_actual_source/matched_source.py 100 400 full *> logs/relay001/continuation_016_actual_source/matched_100.stdout.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_actual_source/matched_source.py 450 500 *> logs/relay001/continuation_016_actual_source/matched_450.stdout.txt" in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 1506ms:
+ succeeded in 5772ms:
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..679bb938067f59a804eb6816a288159019c6d705
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+@@ -0,0 +1,134 @@
++"""Actual M02 source, stable phase split, exact angular checks; no tail certificate.
++Only existing standard library. No helper, verifier, or runtime changes.
++"""
++import sys
++sys.dont_write_bytecode = True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json, hashlib
++import quadratic_base as q
++D, C = q.D, q.C
++
++def moment(p):
++    return sum((2*v/F(i+1) for i,v in enumerate(p) if i%2==0), F(0))
++
++def product(p,t):
++    ans=[F(0)]*(len(p)+len(t)-1)
++    for i,v in enumerate(p):
++        for j,w in enumerate(t): ans[i+j]+=v*w
++    return ans
++
++def deriv(p): return [i*p[i] for i in range(1,len(p))]
++
++def kernel_integral(l,m,n,ps):
++    p=product(product(deriv(ps[l]),deriv(deriv(ps[m]))),ps[n])
++    return F(2*l+1,2*l*(l+1))*moment(product(p,[F(1),F(0),F(-1)]))
++
++def kernel_gaunt(l,m,n,ps):
++    # Gaunt defined by exact integral, so no external 3j library is used.
++    L=l*(l+1)
++    return F(2*l+1,2*L)*sum((F(2*j+1)*(L+j*(j+1)-n*(n+1))*moment(product(product(ps[l],ps[j]),ps[n]))/2 for j in range(m-1,0,-2)),F(0))
++
++def lc(l): return F(factorial(2*l),2**l*factorial(l)**2)
++
++def top(l,m,n):
++    assert l==m+n-1 and m>=2
++    return F(m*(m-1),l)*lc(m)*lc(n)/lc(l)
++
++def exact_checks():
++    ps=q.poly_basis(24); count=0; lower=[]
++    for m in range(2,10):
++        for n in range(0,10):
++            for l in range(1,m+n+2):
++                k=kernel_integral(l,m,n,ps)
++                assert k==kernel_gaunt(l,m,n,ps)
++                if (m+n-l)%2==0 or l>m+n-1: assert k==0
++                if l==m+n-1: assert k==top(l,m,n)
++                count+=1
++    for n in (2,5,9):
++        lower.append({'m':2,'n':n,'upper':str(kernel_integral(n+1,2,n,ps)),'lower':str(kernel_integral(n-1,2,n,ps))})
++    return {'exact_rational_identity_cases':count,'signed_lower_shell_examples':lower}
++
++def wall(r,e):
++    N=len(e)-1
++    j,y,h,dj,dh=q.bessel(r,N)
++    X=[e[n]*h[n] for n in range(N+1)]
++    Z=[q.phase(n)*X[n] for n in range(N+1)]
++    U=[z.r for z in Z]; V=[z.i for z in Z]
++    sigma=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(N+1)]
++    zeta=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(N+1)]
++    DD=[]; TT=[]
++    for n in range(N+1):
++        dd=2*n*(n-1)*sigma[n]*V[n]+(2*n+1)*y[n]*sigma[n]
++        tt=-2*n*(n-1)*sigma[n]*U[n]-(2*n+1)*j[n]*sigma[n]
++        for m in range(n+2,N+1,2):
++            sign=(-1)**((m-n)//2); dz=zeta[m]-zeta[n]; ss=sigma[m]+sigma[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd); TT.append(tt)
++    B=[q.phase(n).conj()*C(DD[n],TT[n]) for n in range(N+1)]
++    return {'r':r,'A':j[0],'j':j,'y':y,'h':h,'X':X,'U':U,'V':V,'D':DD,'T':TT,'B':B}
++
++def top_odd(w,l):
++    U,V,DD,TT=(w[k] for k in ('U','V','D','T'))
++    N=len(U)-1; p=0; z=0; mags=[]
++    for m in range(max(2,l+1-N),min(N,l+1)+1):
++        n=l+1-m
++        fac=q.fd(top(l,m,n))*(-1)**m
++        aa=fac*U[m]*TT[n]; bb=-fac*V[m]*DD[n]
++        p+=aa; z+=bb
++        mags.append((abs(aa)+abs(bb),m,n))
++    scale=D(2)*(-1)**((l+1)//2)/w['A']
++    return {'UT':scale*p,'VD':scale*z,'total':scale*(p+z),'absolute_sum':abs(scale)*sum(v[0] for v in mags),'max_m_n':list(max(mags)[1:])}
++
++def full_odd(w,ps):
++    E=q.angular(w['X'],ps,2); B=q.angular(w['B'],ps)
++    prod=q.mul([v.conj() for v in E],B)
++    return [v.r for v in q.R_projection([C(2*v.i/w['A']) for v in prod],ps)]
++
++def run(N,prec,full):
++    q.getcontext().prec=prec
++    a,b=q.root('4.5'),q.root('7.7'); alpha=a/b; c=alpha*alpha; beta=b*b/a
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e),wall(b,e)
++    sharp=[]
++    for n in (20,40,60,80,100,160,240,400):
++        if n+10>N: continue
++        ra=beta*beta*b**4/(8*a*D(n)**5)
++        rb=-(1-c)*b**7/(8*a*a*D(n)**4)
++        sharp.append({'degree':n,'T_a_over_new_lead':str(wa['T'][n]/(ra*wa['V'][n])),
++                      'T_b_over_new_lead':str(wb['T'][n]/(rb*wb['V'][n]))})
++    rows=[]
++    ps=q.poly_basis(2*N+2) if full else None
++    ga,gb=(full_odd(wa,ps),full_odd(wb,ps)) if full else (None,None)
++    selected=(21,41,61,81) if full else (101,201,401,801)
++    for l in selected:
++        if l+4>N: continue
++        ta,tb=top_odd(wa,l),top_odd(wb,l); Ql=wb['y'][l]/wa['y'][l]
++        denom=wb['j'][l]-Ql*wa['j'][l]
++        row={'degree':l,'top_inner':{k:str(v) for k,v in ta.items()},'top_outer':{k:str(v) for k,v in tb.items()},
++             'top_mismatch':str(tb['total']-Ql*ta['total']),
++             'top_required_s':str((tb['total']-Ql*ta['total'])/denom),
++             'model_saddle':str((b*b*D(l)/4)**(D(1)/3))}
++        if full:
++            dg=gb[l]-Ql*ga[l]
++            row.update({'full_mismatch':str(dg),'full_required_s':str(dg/denom),
++                        'lower_shell_over_full':str((dg-tb['total']+Ql*ta['total'])/dg)})
++        rows.append(row)
++    return {'kind':'ROUNDED_ACTUAL_FINITE_DIAGNOSTIC_NOT_INFINITE_CERTIFICATE','N':N,'precision':prec,
++            'elementary_series_relative_stop':'1e-225','root_iteration_stop':'1e-210',
++            'roots':[str(a),str(b)],'sharp_imaginary_commutator_ratios':sharp,'source_rows':rows,
++            'scope':'Full means the full polynomial product of the finite first field; top means only m+n=l+1. Neither decides actual infinite QTAIL.',
++            'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++            'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest()}
++
++if __name__=='__main__':
++    N=int(sys.argv[1]) if len(sys.argv)>1 else 100
++    prec=int(sys.argv[2]) if len(sys.argv)>2 else 400
++    full='full' in sys.argv
++    ans={'angular':exact_checks(),'actual':run(N,prec,full)}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_actual_source/matched_N{N}_P{prec}_{"full" if full else "top"}.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(ans,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(ans,indent=2),flush=True)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+index 347b7cd2334b7344da0acb12f626787398f76eab..65f693ab9f88e7b3d27aac8058173b7cebdf7cd1
+--- a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+@@ -212,7 +212,7 @@
+     for n in ns:
+         r=run(n); reports.append(r)
+         print(json.dumps({k:r[k] for k in ['status','N_first','N_coupled','linear_e2','first_wall_mismatch','coupled_eliminated_residual_normalized','M13_selected']},indent=2),flush=True)
+-    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_tail_attack/quadratic_diagnostics.json'
++    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_actual_source/quadratic_diagnostics.json'
+     out.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf-8')
+     print(str(out),flush=True)
+ 
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command 'Get-Content -LiteralPath logs/relay001/continuation_016_actual_source/matched_100.stdout.txt -Tail 30; Get-Content -LiteralPath logs/relay001/continuation_016_actual_source/matched_450.stdout.txt -Tail 30; Get-Content -LiteralPath logs/relay001/continuation_016_actual_source/certify_02.stdout.txt -First 8' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 160ms:
+      },
+      {
+        "degree": 81,
+        "top_inner": {
+          "UT": "3.626257091500074953360879359561389006268220894599235357408417938797829254047982227743155227224543740051952785195112471997211076022654281724350636775309522493748854086538930032493385850318392199778308148819577127337396020676317885354162892805351407112863365565040496439515923766817373670759006629189659474650414439703132100916090315868367242150421108994316746972347704522973714613449387099618510345128E-43",
+          "VD": "-1.044318547657417328871855495012611883247497067879256940532620667058527912241525162142184430878131551869238448046012480811299405575125099442440938766055852361646368521706321779693858150213976816134981398503778673609225008556534787546742951381058369496044659446725711144025317664898581043424952300338530119573235857448563686061966655186599638737118197200428095425829171734167301364976545538728246098308E-43",
+          "total": "2.581938543842657624489023864548777123020723826719978416875797271739301341806457065600970796346412188182714337149099991185911670447529182281909698009253670132102485564832608252799527700104415383643326750315798453728171012119783097807419941424293037616818706118314785295490606101918792627334054328851129355077178582254568414854123660681767603413302911793888651546518532788806413248472841560890264246820E-43",
+          "absolute_sum": "4.467761384485838771436729048978560670221073685349492197679206205285744325346654945714625428209423553252123613974663957362197786503208451478078444053916106855401887173262923528145831530314374544411202682474112028611556644283622292844796577031054356943300178980338820474271725745868764436023527912552685323767503633256266519469390620023975237303212593699252546001303044429335524667732624126254876208843E-40",
+          "max_m_n": "[70, 12]"
+        },
+        "top_outer": {
+          "UT": "1.339976350193726165469224143664275255037829313609722199534313853305303498262294508855680286640379212027629786688184151103803748660082757212187388569725576532263091309836085406076547452280172282322870745318425993921326345937096763689323350080263817127077050005705959002993883281368341321368550179205733765808279124001453482274170629824090971377582254654472528358259232933110326332662373695314177069103E-61",
+          "VD": "-1.323642897194220040366538908315450259068253355986680647244789157802356242630987923573728142040329911460462497265410167678357059386574838580039769028155133921709268898754683879994336908226908110816507958689056489695141734215187098674736672725072440092387983215533364202468684220533720218991239620680899736230743461296372809217785363734359121668880191895475081600930823719643312894158038914963507540809E-61",
+          "total": "1.633345299950612510268523534882499596957595762304155228952469550294725563130658528195214460004930056716728942277398342544668927350791863214761954157044261055382241108140152608221054405326417150636278662936950422618461172190966501458667735519137703468906679017259480052519906083462110237731055852483402957753566270508067305638526608973184970870206275899744675732840921346701343850433478035066952829354E-63",
+          "absolute_sum": "2.506993003815722799311124863984451845470151356643539461160508805081441414208549741208311705308110957141514166824880912765467318347511527038752136172977374961420280128591083132555483622658338491401499187589469992467430209811182287688199614215330034344619709999988438389027317322026305859109679280992203860378019322514285286246616403087052336623939927950921654915670057717582775786111996709039886781463E-58",
+          "max_m_n": "[14, 68]"
+        },
+        "top_mismatch": "-1.307907193454977891368636126369884024583811665707352153330372745380092450603278595685762629242240263425374251111409142973834294209757246148314615549091951008825765233232523901478784451975872022804991505721766205337253425962731399667161627539315939406398064081365176436475685405285110864254484845952727105655793035938590470874153613799550668759244800492312879058854952950251383759033617053338963018324E-62",
+        "top_required_s": "-2689187654005.838939282592219245855451114480508811745130814217417931980742059084911900691603308868205428907679298607301034859309834766443137497473363402133999163691897902428130501092292420866215414826927820001339688325588324905002596442865449542383353799896252410873991953409631291799558949852570591192188410119656583594300245857299734044500197267757264905470323272782839446304995209848687841849904830",
+        "model_saddle": "10.65164719279859815537564116482675770122247857022530677630139859970600704141318201977593141003102379221435109523823527290557368258616237919566866763053654020483205034250639811506231076504154767475184553084274062405160555740607194305037461038855106403851115186616591265862883704566314990203220030661039520224298563251099803149592243863015468998766912539398943139396437720561594595719315874636789012038",
+        "full_mismatch": "-1.287138346475735813904541303296169755349560590152727775948047533146055791762694250981906449412619600632888134401615388276873973167413242653671803226670356022556120518233811825210524300004219083612074384697684450381710894830851090847938549078581231085744559117972296470634591670628945126575664420754978237279974500136442179550749697335411381357068222138800740887717052587532133870353827116800229503887E-62",
+        "full_required_s": "-2646484832915.776001204395022088193114439513536009599785612766125128772956344924051403704297211111741338768049638943448691287285150470198468165729137344448941666771647411753798306530998480319024616525797272573551539046935788326038636211631766318953446897662663864360877273992570338656432852847915518208898665139241165344412867423402437422128455087461176241804367416240564197048525024881277999912362369",
+        "lower_shell_over_full": "-0.01613567573066909362163094753349128943094520952667683783570570080853023753738661527558576761565346689317666574278493033562492025565466359818101289964558370112498739883411774716599209367939797486547709672075406246936324985979024806541839806264922666625560768898301066836412671256445614785185777194765637146235184948055292210044782682858223624278997542615633128654588255197094533447471088845393590898297"
+      }
+    ],
+    "scope": "Full means the full polynomial product of the finite first field; top means only m+n=l+1. Neither decides actual infinite QTAIL.",
+    "code_sha256": "fbb9d7f74efe87ba8ae1382c058306533cc87f37d5ed69dbc5712b78e4654cfa",
+    "base_sha256": "356bdb22c5fe642296754a433d07d9f3fd53338b4316cf41446a7fecad4eb853"
+  }
+}
+        "top_mismatch": "-3.0162593034066209472589933206596625383119940008052033880277709664836373135331784229710325697783513393265292952054514786614198725253902408956497066772191305428626059107032035091228077115246494697908084337312728034880001157299857627679736793041010926074997033635660933149238088685648334643959035252722714682851476663970246855588464258155658301807398343645381129726151390619757371418450605488295075205180426977532224786041498101448201024012097345437491791372727671377124251794155254756151401449760799507E-242",
+        "top_required_s": "-8974423944778907741.3041337004952081327353981336383320052149907886605729722636234653629210341307656586123703631126338023117511234156812210503901683444913123085310846589002302778007077373625793268900694359353859319575958388047138693499558886361073442696441904728495219334190752707326108080433617379069797823745316403551887230882807770039985274312213171668021408718880893607250701482361354079788941337157891865887445253851380111714996345397503533311188879387617951914419037743987997277574086180618735268",
+        "model_saddle": "14.420725807509567964964150921560812037555914014318637834794621699283287849130115526744164290935363076182029801214588306374737069741523810104431230438971880348106117083567568940134193327063191076829443804063144255595211078487191016097837099417584743039690245058896733122862469974611078901708218555249447280509130958853341878560221803124849491610458649062852174771614724804950274935645105260413496931585574081392796628773166516250067920884158796625881840265466416673938858109452024059601154061646813723"
+      },
+      {
+        "degree": 401,
+        "top_inner": {
+          "UT": "2.2113165815728721538719069271584465256496061103802693836348078085640774218706049468486816530915181490923451273611789364300638814783039530759333325983510842010195991691231347155424566046332565857938393747651932907023680318771592910955563711329003832891014882744857465511963559712735840292183526930770918963538184428363031579428286789329444952216353183037727678001271192102754242309589825944282282017933750730573440449550956488679017412963829039820770294641614841829154507834020010187270106386994498648E-520",
+          "VD": "-7.7412414127716838425166430020355049097914372859570834493981416331718260728724937911572735588439952626257458936733739041083992506144343031484406819156764285426492985973870223714551458097851406545152677773524008547134114793229078805655948845958858282360113119295506317945458733504633545233496840843470426819193329765488709442857726549617281053546760772641373891774490765833555323511756072432311977715147074915105851980440314983977786243906002788260364871447394740391567195187545099002916359550397596973E-522",
+          "total": "2.1339041674451553154467404971380914765516917375206985491408263922323591611418800089371089175030781964660876684244451973889798889721596100444489257791943199155931061831492644918279051465354051792486866969916692821552339170839302122899004222869415250067413751551902402332508972377689504839848558522336214695346251130708144484999709523833272141680885575311313939083526284444418689074472265219959162240782279981422381929746553338839239550524769011938166645927140894425238835882144559197240942791490522678E-520",
+          "absolute_sum": "4.8902897456767592993451007919413368981156980009802074275711356170345172440829460077966813428728069998575881003677243422035846372506752546719585551205993182149571502250632520110400895801197980001946001093936354727136199095749132393018753484505894413135212722056666544481653073929684697972247313814174598151425313145211888200157329496456008751073142224075896308136729921108786218313366043492836417970499553434738338065377164850812263794286127510887510933859265656487162338877003572559661448310217482131E-515",
+          "max_m_n": "[383, 19]"
+        },
+        "top_outer": {
+          "UT": "3.0781646292706558678221667781805694857692949013128290239409328485250317237445793288728809060843410121565111652932735754784396594738062336840441343368927704191867771216139819771935009581639899125823228335676966648431818140577644820490258995539640650880287181415331947536839532522489420521188722438542874424614473066175157821998790743023822664468751726738954103402853067353388148738260182690047880046232472012069282019116420534569738254395634320942297749015675092269193220313708302849901544211713007417E-614",
+          "VD": "-3.4688111383284786431182341681980115532864121342725493123292484417274429212363684880056026817985020886056100209158522080240766067332493114944607324479172239157463547342639072654837886166654995832030048155125941233900988688089491715788379174586268046295802029076163793362460449016617745354417644188524209365609191099056416053050986926668136645413251885655919037690284399839202908871107382626407564150299418293238281510555761530896166555884927780957248012328854518131192423866087993400541009674094517534E-614",
+          "total": "-3.9064650905782277529606739001744206751711723295972028838831559320241119749178915913272177571416107644909885562257863254563694725944307781041659811102445349655957761264992528829028765850150967062068198194489745854691705475118468952981201790466273954155148476608318458256209164941283248332289217499813349409947180328812582310521961836443139809445001589169649342874313324858147601328471999363596841040669462811689994914393409963264283014892934600149502633131794258619992035523796905506394654623815101164E-615",
+          "absolute_sum": "1.6576922845474294050272145537075832105353059004608827685534304802076127938465440866094925437518378417776041708381698079246171157387485368660681082026310179553151473604513150369730289267050303916698976957994799222812263208624253529347499349494757673560397129615465406524645777850697069918511330311076388942932228082182814783671218644108357334160936417410764725277136358334617347707656778808107393191886504154742601720962311765378059982833272410830823399036668148982975560274824664253059178497036250377E-608",
+          "max_m_n": "[21, 381]"
+        },
+        "top_mismatch": "-9.3333066784082143322448949301119158480078197748115108953622611190913337964042754505073088519634210173663339457031726172830342474144705962845174757234672421065605533723269288552298554146520413584271707424905990980236230958125864667556520945352672858411950772382904451025857948296684875753412701609299933358910003216412520379373298445237401484528812986533224819990997961070837470437922643037949080441959475013065051639588770562915735550770986593338772224064646849986276823638754451023548919903430368445E-615",
+        "top_required_s": "-257148226286776775847801.77767074349883944795351452112157148049476843833427151908224775103688904983795830938905372852690526511753766452603474719103002563265705329214777396057202628789491119232696524007074750332057245737116343978930425303495683085829705317228313951441203379248219078082272381656287637280540847208386693013820639684223327214344187233054889355643467864903346644374186908220419083459592566212957419488903993229901670580629162597834477568896392567934357425402215048035766865117760883165487",
+        "model_saddle": "18.153898004336480411605850073672720118523275819418027353422750919354873548420696325343134452469706447306388276134363653027476277987723908906683213112263176374901461998610492684696190729944235559077888504636551609192109465836383192501281575948787992716424212133568986871088144630797302718712320472215954549411703025936272051181053871022007683463536468281745459878152619428133170331794654578733244144586831211268205072887719586041766792542831081877365492194351893055846938004590352512269961140128221831"
+      }
+    ],
+    "scope": "Full means the full polynomial product of the finite first field; top means only m+n=l+1. Neither decides actual infinite QTAIL.",
+    "code_sha256": "fbb9d7f74efe87ba8ae1382c058306533cc87f37d5ed69dbc5712b78e4654cfa",
+    "base_sha256": "356bdb22c5fe642296754a433d07d9f3fd53338b4316cf41446a7fecad4eb853"
+  }
+}
+{
+  "certificate_kind": "EXACT_INTEGER_INTERVAL_FINITE_BLOCK_PLUS_RATIONAL_TAIL",
+  "source_sha256": "417fee98d818877f0c29f28317ec2c8a7371141d87c72cf4ff8c592fd870a5b1",
+  "block": "02",
+  "arithmetic_scale": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "endpoint_interpretation": "each stored endpoint integer is divided by arithmetic_scale",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "root_intervals": [
+
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..679bb938067f59a804eb6816a288159019c6d705
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+@@ -0,0 +1,134 @@
++"""Actual M02 source, stable phase split, exact angular checks; no tail certificate.
++Only existing standard library. No helper, verifier, or runtime changes.
++"""
++import sys
++sys.dont_write_bytecode = True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json, hashlib
++import quadratic_base as q
++D, C = q.D, q.C
++
++def moment(p):
++    return sum((2*v/F(i+1) for i,v in enumerate(p) if i%2==0), F(0))
++
++def product(p,t):
++    ans=[F(0)]*(len(p)+len(t)-1)
++    for i,v in enumerate(p):
++        for j,w in enumerate(t): ans[i+j]+=v*w
++    return ans
++
++def deriv(p): return [i*p[i] for i in range(1,len(p))]
++
++def kernel_integral(l,m,n,ps):
++    p=product(product(deriv(ps[l]),deriv(deriv(ps[m]))),ps[n])
++    return F(2*l+1,2*l*(l+1))*moment(product(p,[F(1),F(0),F(-1)]))
++
++def kernel_gaunt(l,m,n,ps):
++    # Gaunt defined by exact integral, so no external 3j library is used.
++    L=l*(l+1)
++    return F(2*l+1,2*L)*sum((F(2*j+1)*(L+j*(j+1)-n*(n+1))*moment(product(product(ps[l],ps[j]),ps[n]))/2 for j in range(m-1,0,-2)),F(0))
++
++def lc(l): return F(factorial(2*l),2**l*factorial(l)**2)
++
++def top(l,m,n):
++    assert l==m+n-1 and m>=2
++    return F(m*(m-1),l)*lc(m)*lc(n)/lc(l)
++
++def exact_checks():
++    ps=q.poly_basis(24); count=0; lower=[]
++    for m in range(2,10):
++        for n in range(0,10):
++            for l in range(1,m+n+2):
++                k=kernel_integral(l,m,n,ps)
++                assert k==kernel_gaunt(l,m,n,ps)
++                if (m+n-l)%2==0 or l>m+n-1: assert k==0
++                if l==m+n-1: assert k==top(l,m,n)
++                count+=1
++    for n in (2,5,9):
++        lower.append({'m':2,'n':n,'upper':str(kernel_integral(n+1,2,n,ps)),'lower':str(kernel_integral(n-1,2,n,ps))})
++    return {'exact_rational_identity_cases':count,'signed_lower_shell_examples':lower}
++
++def wall(r,e):
++    N=len(e)-1
++    j,y,h,dj,dh=q.bessel(r,N)
++    X=[e[n]*h[n] for n in range(N+1)]
++    Z=[q.phase(n)*X[n] for n in range(N+1)]
++    U=[z.r for z in Z]; V=[z.i for z in Z]
++    sigma=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(N+1)]
++    zeta=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(N+1)]
++    DD=[]; TT=[]
++    for n in range(N+1):
++        dd=2*n*(n-1)*sigma[n]*V[n]+(2*n+1)*y[n]*sigma[n]
++        tt=-2*n*(n-1)*sigma[n]*U[n]-(2*n+1)*j[n]*sigma[n]
++        for m in range(n+2,N+1,2):
++            sign=(-1)**((m-n)//2); dz=zeta[m]-zeta[n]; ss=sigma[m]+sigma[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd); TT.append(tt)
++    B=[q.phase(n).conj()*C(DD[n],TT[n]) for n in range(N+1)]
++    return {'r':r,'A':j[0],'j':j,'y':y,'h':h,'X':X,'U':U,'V':V,'D':DD,'T':TT,'B':B}
++
++def top_odd(w,l):
++    U,V,DD,TT=(w[k] for k in ('U','V','D','T'))
++    N=len(U)-1; p=0; z=0; mags=[]
++    for m in range(max(2,l+1-N),min(N,l+1)+1):
++        n=l+1-m
++        fac=q.fd(top(l,m,n))*(-1)**m
++        aa=fac*U[m]*TT[n]; bb=-fac*V[m]*DD[n]
++        p+=aa; z+=bb
++        mags.append((abs(aa)+abs(bb),m,n))
++    scale=D(2)*(-1)**((l+1)//2)/w['A']
++    return {'UT':scale*p,'VD':scale*z,'total':scale*(p+z),'absolute_sum':abs(scale)*sum(v[0] for v in mags),'max_m_n':list(max(mags)[1:])}
++
++def full_odd(w,ps):
++    E=q.angular(w['X'],ps,2); B=q.angular(w['B'],ps)
++    prod=q.mul([v.conj() for v in E],B)
++    return [v.r for v in q.R_projection([C(2*v.i/w['A']) for v in prod],ps)]
++
++def run(N,prec,full):
++    q.getcontext().prec=prec
++    a,b=q.root('4.5'),q.root('7.7'); alpha=a/b; c=alpha*alpha; beta=b*b/a
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e),wall(b,e)
++    sharp=[]
++    for n in (20,40,60,80,100,160,240,400):
++        if n+10>N: continue
++        ra=beta*beta*b**4/(8*a*D(n)**5)
++        rb=-(1-c)*b**7/(8*a*a*D(n)**4)
++        sharp.append({'degree':n,'T_a_over_new_lead':str(wa['T'][n]/(ra*wa['V'][n])),
++                      'T_b_over_new_lead':str(wb['T'][n]/(rb*wb['V'][n]))})
++    rows=[]
++    ps=q.poly_basis(2*N+2) if full else None
++    ga,gb=(full_odd(wa,ps),full_odd(wb,ps)) if full else (None,None)
++    selected=(21,41,61,81) if full else (101,201,401,801)
++    for l in selected:
++        if l+4>N: continue
++        ta,tb=top_odd(wa,l),top_odd(wb,l); Ql=wb['y'][l]/wa['y'][l]
++        denom=wb['j'][l]-Ql*wa['j'][l]
++        row={'degree':l,'top_inner':{k:str(v) for k,v in ta.items()},'top_outer':{k:str(v) for k,v in tb.items()},
++             'top_mismatch':str(tb['total']-Ql*ta['total']),
++             'top_required_s':str((tb['total']-Ql*ta['total'])/denom),
++             'model_saddle':str((b*b*D(l)/4)**(D(1)/3))}
++        if full:
++            dg=gb[l]-Ql*ga[l]
++            row.update({'full_mismatch':str(dg),'full_required_s':str(dg/denom),
++                        'lower_shell_over_full':str((dg-tb['total']+Ql*ta['total'])/dg)})
++        rows.append(row)
++    return {'kind':'ROUNDED_ACTUAL_FINITE_DIAGNOSTIC_NOT_INFINITE_CERTIFICATE','N':N,'precision':prec,
++            'elementary_series_relative_stop':'1e-225','root_iteration_stop':'1e-210',
++            'roots':[str(a),str(b)],'sharp_imaginary_commutator_ratios':sharp,'source_rows':rows,
++            'scope':'Full means the full polynomial product of the finite first field; top means only m+n=l+1. Neither decides actual infinite QTAIL.',
++            'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++            'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest()}
++
++if __name__=='__main__':
++    N=int(sys.argv[1]) if len(sys.argv)>1 else 100
++    prec=int(sys.argv[2]) if len(sys.argv)>2 else 400
++    full='full' in sys.argv
++    ans={'angular':exact_checks(),'actual':run(N,prec,full)}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_actual_source/matched_N{N}_P{prec}_{"full" if full else "top"}.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(ans,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(ans,indent=2),flush=True)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+index 347b7cd2334b7344da0acb12f626787398f76eab..65f693ab9f88e7b3d27aac8058173b7cebdf7cd1
+--- a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+@@ -212,7 +212,7 @@
+     for n in ns:
+         r=run(n); reports.append(r)
+         print(json.dumps({k:r[k] for k in ['status','N_first','N_coupled','linear_e2','first_wall_mismatch','coupled_eliminated_residual_normalized','M13_selected']},indent=2),flush=True)
+-    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_tail_attack/quadratic_diagnostics.json'
++    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_actual_source/quadratic_diagnostics.json'
+     out.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf-8')
+     print(str(out),flush=True)
+ 
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command '$diag = Get-Content -LiteralPath logs/relay001/continuation_016_actual_source/matched_N450_P500_top.json -Raw | ConvertFrom-Json; $diag.angular; $diag.actual.sharp_imaginary_commutator_ratios | ForEach-Object { '"'{0}: a={1}, b={2}' -f "'$_.degree, $_.T_a_over_new_lead.Substring(0,18), $_.T_b_over_new_lead.Substring(0,18) }; $small = Get-Content -LiteralPath logs/relay001/continuation_016_actual_source/matched_N100_P400_full.json -Raw | ConvertFrom-Json; $small.actual.source_rows | ForEach-Object { '"'{0}: full s={1}; lower/full={2}' -f "'$_.degree, $_.full_required_s.Substring(0,24), $_.lower_shell_over_full.Substring(0,20) }' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 221ms:
+
+exact_rational_identity_cases signed_lower_shell_examples
+----------------------------- ---------------------------
+                          880 {@{m=2; n=2; upper=3/5; lower=-3/5}, @{m=2; n=5; upper=3/11; lower=-3/11}, @{m=2; n=9; u…
+20: a=2.2109403658180090, b=2.0429610337956265
+40: a=1.3461654908446775, b=1.3207715489190857
+60: a=1.1956313875136678, b=1.1855392938950700
+80: a=1.1353172003081264, b=1.1298847211403491
+100: a=1.1031506227513974, b=1.0997459157376288
+160: a=1.0599709111109730, b=1.0586636813345035
+240: a=1.0384034547805166, b=1.0378175909504436
+400: a=1.0223099321778507, b=1.0220906065624105
+21: full s=76757.626766624987633710; lower/full=-0.28728915542767113
+41: full s=2775016033.9198598043970; lower/full=-0.02610009378043664
+61: full s=300019257681.18913249379; lower/full=-0.00843415421399797
+81: full s=-2646484832915.776001204; lower/full=-0.01613567573066909
+
+
+mcp: reasoning_agent/search_arxiv_theorems started
+mcp: reasoning_agent/search_arxiv_theorems (completed)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..679bb938067f59a804eb6816a288159019c6d705
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+@@ -0,0 +1,134 @@
++"""Actual M02 source, stable phase split, exact angular checks; no tail certificate.
++Only existing standard library. No helper, verifier, or runtime changes.
++"""
++import sys
++sys.dont_write_bytecode = True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json, hashlib
++import quadratic_base as q
++D, C = q.D, q.C
++
++def moment(p):
++    return sum((2*v/F(i+1) for i,v in enumerate(p) if i%2==0), F(0))
++
++def product(p,t):
++    ans=[F(0)]*(len(p)+len(t)-1)
++    for i,v in enumerate(p):
++        for j,w in enumerate(t): ans[i+j]+=v*w
++    return ans
++
++def deriv(p): return [i*p[i] for i in range(1,len(p))]
++
++def kernel_integral(l,m,n,ps):
++    p=product(product(deriv(ps[l]),deriv(deriv(ps[m]))),ps[n])
++    return F(2*l+1,2*l*(l+1))*moment(product(p,[F(1),F(0),F(-1)]))
++
++def kernel_gaunt(l,m,n,ps):
++    # Gaunt defined by exact integral, so no external 3j library is used.
++    L=l*(l+1)
++    return F(2*l+1,2*L)*sum((F(2*j+1)*(L+j*(j+1)-n*(n+1))*moment(product(product(ps[l],ps[j]),ps[n]))/2 for j in range(m-1,0,-2)),F(0))
++
++def lc(l): return F(factorial(2*l),2**l*factorial(l)**2)
++
++def top(l,m,n):
++    assert l==m+n-1 and m>=2
++    return F(m*(m-1),l)*lc(m)*lc(n)/lc(l)
++
++def exact_checks():
++    ps=q.poly_basis(24); count=0; lower=[]
++    for m in range(2,10):
++        for n in range(0,10):
++            for l in range(1,m+n+2):
++                k=kernel_integral(l,m,n,ps)
++                assert k==kernel_gaunt(l,m,n,ps)
++                if (m+n-l)%2==0 or l>m+n-1: assert k==0
++                if l==m+n-1: assert k==top(l,m,n)
++                count+=1
++    for n in (2,5,9):
++        lower.append({'m':2,'n':n,'upper':str(kernel_integral(n+1,2,n,ps)),'lower':str(kernel_integral(n-1,2,n,ps))})
++    return {'exact_rational_identity_cases':count,'signed_lower_shell_examples':lower}
++
++def wall(r,e):
++    N=len(e)-1
++    j,y,h,dj,dh=q.bessel(r,N)
++    X=[e[n]*h[n] for n in range(N+1)]
++    Z=[q.phase(n)*X[n] for n in range(N+1)]
++    U=[z.r for z in Z]; V=[z.i for z in Z]
++    sigma=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(N+1)]
++    zeta=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(N+1)]
++    DD=[]; TT=[]
++    for n in range(N+1):
++        dd=2*n*(n-1)*sigma[n]*V[n]+(2*n+1)*y[n]*sigma[n]
++        tt=-2*n*(n-1)*sigma[n]*U[n]-(2*n+1)*j[n]*sigma[n]
++        for m in range(n+2,N+1,2):
++            sign=(-1)**((m-n)//2); dz=zeta[m]-zeta[n]; ss=sigma[m]+sigma[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd); TT.append(tt)
++    B=[q.phase(n).conj()*C(DD[n],TT[n]) for n in range(N+1)]
++    return {'r':r,'A':j[0],'j':j,'y':y,'h':h,'X':X,'U':U,'V':V,'D':DD,'T':TT,'B':B}
++
++def top_odd(w,l):
++    U,V,DD,TT=(w[k] for k in ('U','V','D','T'))
++    N=len(U)-1; p=0; z=0; mags=[]
++    for m in range(max(2,l+1-N),min(N,l+1)+1):
++        n=l+1-m
++        fac=q.fd(top(l,m,n))*(-1)**m
++        aa=fac*U[m]*TT[n]; bb=-fac*V[m]*DD[n]
++        p+=aa; z+=bb
++        mags.append((abs(aa)+abs(bb),m,n))
++    scale=D(2)*(-1)**((l+1)//2)/w['A']
++    return {'UT':scale*p,'VD':scale*z,'total':scale*(p+z),'absolute_sum':abs(scale)*sum(v[0] for v in mags),'max_m_n':list(max(mags)[1:])}
++
++def full_odd(w,ps):
++    E=q.angular(w['X'],ps,2); B=q.angular(w['B'],ps)
++    prod=q.mul([v.conj() for v in E],B)
++    return [v.r for v in q.R_projection([C(2*v.i/w['A']) for v in prod],ps)]
++
++def run(N,prec,full):
++    q.getcontext().prec=prec
++    a,b=q.root('4.5'),q.root('7.7'); alpha=a/b; c=alpha*alpha; beta=b*b/a
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e),wall(b,e)
++    sharp=[]
++    for n in (20,40,60,80,100,160,240,400):
++        if n+10>N: continue
++        ra=beta*beta*b**4/(8*a*D(n)**5)
++        rb=-(1-c)*b**7/(8*a*a*D(n)**4)
++        sharp.append({'degree':n,'T_a_over_new_lead':str(wa['T'][n]/(ra*wa['V'][n])),
++                      'T_b_over_new_lead':str(wb['T'][n]/(rb*wb['V'][n]))})
++    rows=[]
++    ps=q.poly_basis(2*N+2) if full else None
++    ga,gb=(full_odd(wa,ps),full_odd(wb,ps)) if full else (None,None)
++    selected=(21,41,61,81) if full else (101,201,401,801)
++    for l in selected:
++        if l+4>N: continue
++        ta,tb=top_odd(wa,l),top_odd(wb,l); Ql=wb['y'][l]/wa['y'][l]
++        denom=wb['j'][l]-Ql*wa['j'][l]
++        row={'degree':l,'top_inner':{k:str(v) for k,v in ta.items()},'top_outer':{k:str(v) for k,v in tb.items()},
++             'top_mismatch':str(tb['total']-Ql*ta['total']),
++             'top_required_s':str((tb['total']-Ql*ta['total'])/denom),
++             'model_saddle':str((b*b*D(l)/4)**(D(1)/3))}
++        if full:
++            dg=gb[l]-Ql*ga[l]
++            row.update({'full_mismatch':str(dg),'full_required_s':str(dg/denom),
++                        'lower_shell_over_full':str((dg-tb['total']+Ql*ta['total'])/dg)})
++        rows.append(row)
++    return {'kind':'ROUNDED_ACTUAL_FINITE_DIAGNOSTIC_NOT_INFINITE_CERTIFICATE','N':N,'precision':prec,
++            'elementary_series_relative_stop':'1e-225','root_iteration_stop':'1e-210',
++            'roots':[str(a),str(b)],'sharp_imaginary_commutator_ratios':sharp,'source_rows':rows,
++            'scope':'Full means the full polynomial product of the finite first field; top means only m+n=l+1. Neither decides actual infinite QTAIL.',
++            'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++            'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest()}
++
++if __name__=='__main__':
++    N=int(sys.argv[1]) if len(sys.argv)>1 else 100
++    prec=int(sys.argv[2]) if len(sys.argv)>2 else 400
++    full='full' in sys.argv
++    ans={'angular':exact_checks(),'actual':run(N,prec,full)}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_actual_source/matched_N{N}_P{prec}_{"full" if full else "top"}.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(ans,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(ans,indent=2),flush=True)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+index 347b7cd2334b7344da0acb12f626787398f76eab..65f693ab9f88e7b3d27aac8058173b7cebdf7cd1
+--- a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+@@ -212,7 +212,7 @@
+     for n in ns:
+         r=run(n); reports.append(r)
+         print(json.dumps({k:r[k] for k in ['status','N_first','N_coupled','linear_e2','first_wall_mismatch','coupled_eliminated_residual_normalized','M13_selected']},indent=2),flush=True)
+-    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_tail_attack/quadratic_diagnostics.json'
++    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_actual_source/quadratic_diagnostics.json'
+     out.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf-8')
+     print(str(out),flush=True)
+ 
+
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+mcp: reasoning_agent/branch_update started
+mcp: reasoning_agent/branch_update (completed)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..679bb938067f59a804eb6816a288159019c6d705
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+@@ -0,0 +1,134 @@
++"""Actual M02 source, stable phase split, exact angular checks; no tail certificate.
++Only existing standard library. No helper, verifier, or runtime changes.
++"""
++import sys
++sys.dont_write_bytecode = True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json, hashlib
++import quadratic_base as q
++D, C = q.D, q.C
++
++def moment(p):
++    return sum((2*v/F(i+1) for i,v in enumerate(p) if i%2==0), F(0))
++
++def product(p,t):
++    ans=[F(0)]*(len(p)+len(t)-1)
++    for i,v in enumerate(p):
++        for j,w in enumerate(t): ans[i+j]+=v*w
++    return ans
++
++def deriv(p): return [i*p[i] for i in range(1,len(p))]
++
++def kernel_integral(l,m,n,ps):
++    p=product(product(deriv(ps[l]),deriv(deriv(ps[m]))),ps[n])
++    return F(2*l+1,2*l*(l+1))*moment(product(p,[F(1),F(0),F(-1)]))
++
++def kernel_gaunt(l,m,n,ps):
++    # Gaunt defined by exact integral, so no external 3j library is used.
++    L=l*(l+1)
++    return F(2*l+1,2*L)*sum((F(2*j+1)*(L+j*(j+1)-n*(n+1))*moment(product(product(ps[l],ps[j]),ps[n]))/2 for j in range(m-1,0,-2)),F(0))
++
++def lc(l): return F(factorial(2*l),2**l*factorial(l)**2)
++
++def top(l,m,n):
++    assert l==m+n-1 and m>=2
++    return F(m*(m-1),l)*lc(m)*lc(n)/lc(l)
++
++def exact_checks():
++    ps=q.poly_basis(24); count=0; lower=[]
++    for m in range(2,10):
++        for n in range(0,10):
++            for l in range(1,m+n+2):
++                k=kernel_integral(l,m,n,ps)
++                assert k==kernel_gaunt(l,m,n,ps)
++                if (m+n-l)%2==0 or l>m+n-1: assert k==0
++                if l==m+n-1: assert k==top(l,m,n)
++                count+=1
++    for n in (2,5,9):
++        lower.append({'m':2,'n':n,'upper':str(kernel_integral(n+1,2,n,ps)),'lower':str(kernel_integral(n-1,2,n,ps))})
++    return {'exact_rational_identity_cases':count,'signed_lower_shell_examples':lower}
++
++def wall(r,e):
++    N=len(e)-1
++    j,y,h,dj,dh=q.bessel(r,N)
++    X=[e[n]*h[n] for n in range(N+1)]
++    Z=[q.phase(n)*X[n] for n in range(N+1)]
++    U=[z.r for z in Z]; V=[z.i for z in Z]
++    sigma=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(N+1)]
++    zeta=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(N+1)]
++    DD=[]; TT=[]
++    for n in range(N+1):
++        dd=2*n*(n-1)*sigma[n]*V[n]+(2*n+1)*y[n]*sigma[n]
++        tt=-2*n*(n-1)*sigma[n]*U[n]-(2*n+1)*j[n]*sigma[n]
++        for m in range(n+2,N+1,2):
++            sign=(-1)**((m-n)//2); dz=zeta[m]-zeta[n]; ss=sigma[m]+sigma[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd); TT.append(tt)
++    B=[q.phase(n).conj()*C(DD[n],TT[n]) for n in range(N+1)]
++    return {'r':r,'A':j[0],'j':j,'y':y,'h':h,'X':X,'U':U,'V':V,'D':DD,'T':TT,'B':B}
++
++def top_odd(w,l):
++    U,V,DD,TT=(w[k] for k in ('U','V','D','T'))
++    N=len(U)-1; p=0; z=0; mags=[]
++    for m in range(max(2,l+1-N),min(N,l+1)+1):
++        n=l+1-m
++        fac=q.fd(top(l,m,n))*(-1)**m
++        aa=fac*U[m]*TT[n]; bb=-fac*V[m]*DD[n]
++        p+=aa; z+=bb
++        mags.append((abs(aa)+abs(bb),m,n))
++    scale=D(2)*(-1)**((l+1)//2)/w['A']
++    return {'UT':scale*p,'VD':scale*z,'total':scale*(p+z),'absolute_sum':abs(scale)*sum(v[0] for v in mags),'max_m_n':list(max(mags)[1:])}
++
++def full_odd(w,ps):
++    E=q.angular(w['X'],ps,2); B=q.angular(w['B'],ps)
++    prod=q.mul([v.conj() for v in E],B)
++    return [v.r for v in q.R_projection([C(2*v.i/w['A']) for v in prod],ps)]
++
++def run(N,prec,full):
++    q.getcontext().prec=prec
++    a,b=q.root('4.5'),q.root('7.7'); alpha=a/b; c=alpha*alpha; beta=b*b/a
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e),wall(b,e)
++    sharp=[]
++    for n in (20,40,60,80,100,160,240,400):
++        if n+10>N: continue
++        ra=beta*beta*b**4/(8*a*D(n)**5)
++        rb=-(1-c)*b**7/(8*a*a*D(n)**4)
++        sharp.append({'degree':n,'T_a_over_new_lead':str(wa['T'][n]/(ra*wa['V'][n])),
++                      'T_b_over_new_lead':str(wb['T'][n]/(rb*wb['V'][n]))})
++    rows=[]
++    ps=q.poly_basis(2*N+2) if full else None
++    ga,gb=(full_odd(wa,ps),full_odd(wb,ps)) if full else (None,None)
++    selected=(21,41,61,81) if full else (101,201,401,801)
++    for l in selected:
++        if l+4>N: continue
++        ta,tb=top_odd(wa,l),top_odd(wb,l); Ql=wb['y'][l]/wa['y'][l]
++        denom=wb['j'][l]-Ql*wa['j'][l]
++        row={'degree':l,'top_inner':{k:str(v) for k,v in ta.items()},'top_outer':{k:str(v) for k,v in tb.items()},
++             'top_mismatch':str(tb['total']-Ql*ta['total']),
++             'top_required_s':str((tb['total']-Ql*ta['total'])/denom),
++             'model_saddle':str((b*b*D(l)/4)**(D(1)/3))}
++        if full:
++            dg=gb[l]-Ql*ga[l]
++            row.update({'full_mismatch':str(dg),'full_required_s':str(dg/denom),
++                        'lower_shell_over_full':str((dg-tb['total']+Ql*ta['total'])/dg)})
++        rows.append(row)
++    return {'kind':'ROUNDED_ACTUAL_FINITE_DIAGNOSTIC_NOT_INFINITE_CERTIFICATE','N':N,'precision':prec,
++            'elementary_series_relative_stop':'1e-225','root_iteration_stop':'1e-210',
++            'roots':[str(a),str(b)],'sharp_imaginary_commutator_ratios':sharp,'source_rows':rows,
++            'scope':'Full means the full polynomial product of the finite first field; top means only m+n=l+1. Neither decides actual infinite QTAIL.',
++            'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++            'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest()}
++
++if __name__=='__main__':
++    N=int(sys.argv[1]) if len(sys.argv)>1 else 100
++    prec=int(sys.argv[2]) if len(sys.argv)>2 else 400
++    full='full' in sys.argv
++    ans={'angular':exact_checks(),'actual':run(N,prec,full)}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_actual_source/matched_N{N}_P{prec}_{"full" if full else "top"}.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(ans,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(ans,indent=2),flush=True)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+index 347b7cd2334b7344da0acb12f626787398f76eab..65f693ab9f88e7b3d27aac8058173b7cebdf7cd1
+--- a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+@@ -212,7 +212,7 @@
+     for n in ns:
+         r=run(n); reports.append(r)
+         print(json.dumps({k:r[k] for k in ['status','N_first','N_coupled','linear_e2','first_wall_mismatch','coupled_eliminated_residual_normalized','M13_selected']},indent=2),flush=True)
+-    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_tail_attack/quadratic_diagnostics.json'
++    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_actual_source/quadratic_diagnostics.json'
+     out.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf-8')
+     print(str(out),flush=True)
+ 
+
+codex
+Reindexing one conjugate term exposes more structure: the leading outer-wall terms cancel before summation. The next term survives the two-wall subtraction, with a positive coefficient that I can bound uniformly near the proposed saddle. This is a result about the actual highest-degree summands; the alternating sum and lower Legendre contributions still need control before it can imply anything about QTAIL.
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command 'Copy-Item -LiteralPath results/relay001/continuation_016_actual_source/matched_source.py -Destination results/relay001/continuation_016_actual_source/archive/matched_source_v1.py' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 153ms:
+apply patch
+patch: completed
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_actual_source\matched_source.py
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6277b5fc9f1967afe1333f0d021ed86cf4bd6420
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+@@ -0,0 +1,151 @@
++"""Actual M02 source, stable phase split, exact angular checks; no tail certificate.
++Only existing standard library. No helper, verifier, or runtime changes.
++"""
++import sys
++sys.dont_write_bytecode = True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json, hashlib
++import quadratic_base as q
++D, C = q.D, q.C
++
++def moment(p):
++    return sum((2*v/F(i+1) for i,v in enumerate(p) if i%2==0), F(0))
++
++def product(p,t):
++    ans=[F(0)]*(len(p)+len(t)-1)
++    for i,v in enumerate(p):
++        for j,w in enumerate(t): ans[i+j]+=v*w
++    return ans
++
++def deriv(p): return [i*p[i] for i in range(1,len(p))]
++
++def kernel_integral(l,m,n,ps):
++    p=product(product(deriv(ps[l]),deriv(deriv(ps[m]))),ps[n])
++    return F(2*l+1,2*l*(l+1))*moment(product(p,[F(1),F(0),F(-1)]))
++
++def kernel_gaunt(l,m,n,ps):
++    # Gaunt defined by exact integral, so no external 3j library is used.
++    L=l*(l+1)
++    return F(2*l+1,2*L)*sum((F(2*j+1)*(L+j*(j+1)-n*(n+1))*moment(product(product(ps[l],ps[j]),ps[n]))/2 for j in range(m-1,0,-2)),F(0))
++
++def lc(l): return F(factorial(2*l),2**l*factorial(l)**2)
++
++def top(l,m,n):
++    assert l==m+n-1 and m>=2
++    return F(m*(m-1),l)*lc(m)*lc(n)/lc(l)
++
++def exact_checks():
++    ps=q.poly_basis(24); count=0; lower=[]
++    for m in range(2,10):
++        for n in range(0,10):
++            for l in range(1,m+n+2):
++                k=kernel_integral(l,m,n,ps)
++                assert k==kernel_gaunt(l,m,n,ps)
++                if (m+n-l)%2==0 or l>m+n-1: assert k==0
++                if l==m+n-1: assert k==top(l,m,n)
++                count+=1
++    for n in (2,5,9):
++        lower.append({'m':2,'n':n,'upper':str(kernel_integral(n+1,2,n,ps)),'lower':str(kernel_integral(n-1,2,n,ps))})
++    return {'exact_rational_identity_cases':count,'signed_lower_shell_examples':lower}
++
++def wall(r,e):
++    N=len(e)-1
++    j,y,h,dj,dh=q.bessel(r,N)
++    X=[e[n]*h[n] for n in range(N+1)]
++    Z=[q.phase(n)*X[n] for n in range(N+1)]
++    U=[z.r for z in Z]; V=[z.i for z in Z]
++    sigma=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(N+1)]
++    zeta=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(N+1)]
++    DD=[]; TT=[]
++    for n in range(N+1):
++        dd=2*n*(n-1)*sigma[n]*V[n]+(2*n+1)*y[n]*sigma[n]
++        tt=-2*n*(n-1)*sigma[n]*U[n]-(2*n+1)*j[n]*sigma[n]
++        for m in range(n+2,N+1,2):
++            sign=(-1)**((m-n)//2); dz=zeta[m]-zeta[n]; ss=sigma[m]+sigma[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd); TT.append(tt)
++    B=[q.phase(n).conj()*C(DD[n],TT[n]) for n in range(N+1)]
++    return {'r':r,'A':j[0],'j':j,'y':y,'h':h,'X':X,'U':U,'V':V,'D':DD,'T':TT,'B':B}
++
++def top_odd(w,l):
++    U,V,DD,TT=(w[k] for k in ('U','V','D','T'))
++    N=len(U)-1; p=0; z=0; mags=[]
++    for m in range(max(2,l+1-N),min(N,l+1)+1):
++        n=l+1-m
++        fac=q.fd(top(l,m,n))*(-1)**m
++        aa=fac*U[m]*TT[n]; bb=-fac*V[m]*DD[n]
++        p+=aa; z+=bb
++        mags.append((abs(aa)+abs(bb),m,n))
++    scale=D(2)*(-1)**((l+1)//2)/w['A']
++    return {'UT':scale*p,'VD':scale*z,'total':scale*(p+z),'absolute_sum':abs(scale)*sum(v[0] for v in mags),'max_m_n':list(max(mags)[1:])}
++
++def full_odd(w,ps):
++    E=q.angular(w['X'],ps,2); B=q.angular(w['B'],ps)
++    prod=q.mul([v.conj() for v in E],B)
++    return [v.r for v in q.R_projection([C(2*v.i/w['A']) for v in prod],ps)]
++
++def paired_amplitude(w,l,m,n):
++    # Exact shift of the U*T term by two, before alternating summation.
++    return (q.fd(top(l,n+2,m-2))*w['U'][n+2]*w['T'][m-2]
++            -q.fd(top(l,m,n))*w['V'][m]*w['D'][n])
++
++def run(N,prec,full):
++    q.getcontext().prec=prec
++    a,b=q.root('4.5'),q.root('7.7'); alpha=a/b; c=alpha*alpha; beta=b*b/a
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e),wall(b,e)
++    sharp=[]
++    for n in (20,40,60,80,100,160,240,400):
++        if n+10>N: continue
++        ra=beta*beta*b**4/(8*a*D(n)**5)
++        rb=-(1-c)*b**7/(8*a*a*D(n)**4)
++        sharp.append({'degree':n,'T_a_over_new_lead':str(wa['T'][n]/(ra*wa['V'][n])),
++                      'T_b_over_new_lead':str(wb['T'][n]/(rb*wb['V'][n]))})
++    rows=[]; paired=[]
++    ps=q.poly_basis(2*N+2) if full else None
++    ga,gb=(full_odd(wa,ps),full_odd(wb,ps)) if full else (None,None)
++    selected=(21,41,61,81) if full else (101,201,401,801)
++    for l in selected:
++        if l+4>N: continue
++        ta,tb=top_odd(wa,l),top_odd(wb,l); Ql=wb['y'][l]/wa['y'][l]
++        denom=wb['j'][l]-Ql*wa['j'][l]
++        row={'degree':l,'top_inner':{k:str(v) for k,v in ta.items()},'top_outer':{k:str(v) for k,v in tb.items()},
++             'top_mismatch':str(tb['total']-Ql*ta['total']),
++             'top_required_s':str((tb['total']-Ql*ta['total'])/denom),
++             'model_saddle':str((b*b*D(l)/4)**(D(1)/3))}
++        if full:
++            dg=gb[l]-Ql*ga[l]
++            row.update({'full_mismatch':str(dg),'full_required_s':str(dg/denom),
++                        'lower_shell_over_full':str((dg-tb['total']+Ql*ta['total'])/dg)})
++        rows.append(row)
++        if not full:
++            Lambda=2*(b/wb['A']-b**4/(a**3*wa['A']))
++            for m in (12,18,24,36,48):
++                n=l+1-m
++                if n<2 or n+2>N: continue
++                aa=paired_amplitude(wa,l,m,n)
++                bb=paired_amplitude(wb,l,m,n)
++                W=q.fd(top(l,m,n))*wa['V'][m]*wa['U'][n]
++                lead=Ql*W*Lambda/m
++                paired.append({'degree':l,'radiation_index':m,'large_index':n,
++                               'actual_reindexed_amplitude_over_lead':str((bb/wb['A']-Ql*aa/wa['A'])/lead)})
++    return {'kind':'ROUNDED_ACTUAL_FINITE_DIAGNOSTIC_NOT_INFINITE_CERTIFICATE','N':N,'precision':prec,
++            'elementary_series_relative_stop':'1e-225','root_iteration_stop':'1e-210',
++            'roots':[str(a),str(b)],'sharp_imaginary_commutator_ratios':sharp,'source_rows':rows,
++            'reindexed_matched_amplitudes':paired,
++            'scope':'Full means the full polynomial product of the finite first field; top means only m+n=l+1. Neither decides actual infinite QTAIL.',
++            'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++            'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest()}
++
++if __name__=='__main__':
++    N=int(sys.argv[1]) if len(sys.argv)>1 else 100
++    prec=int(sys.argv[2]) if len(sys.argv)>2 else 400
++    full='full' in sys.argv
++    ans={'angular':exact_checks(),'actual':run(N,prec,full)}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_actual_source/matched_N{N}_P{prec}_{"full" if full else "top"}.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(ans,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(ans,indent=2),flush=True)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+index 347b7cd2334b7344da0acb12f626787398f76eab..65f693ab9f88e7b3d27aac8058173b7cebdf7cd1
+--- a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+@@ -212,7 +212,7 @@
+     for n in ns:
+         r=run(n); reports.append(r)
+         print(json.dumps({k:r[k] for k in ['status','N_first','N_coupled','linear_e2','first_wall_mismatch','coupled_eliminated_residual_normalized','M13_selected']},indent=2),flush=True)
+-    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_tail_attack/quadratic_diagnostics.json'
++    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_actual_source/quadratic_diagnostics.json'
+     out.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf-8')
+     print(str(out),flush=True)
+ 
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command "& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_actual_source/matched_source.py 452 500 *> logs/relay001/continuation_016_actual_source/matched_452.stdout.txt; exit "'$LASTEXITCODE' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 5784ms:
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6277b5fc9f1967afe1333f0d021ed86cf4bd6420
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+@@ -0,0 +1,151 @@
++"""Actual M02 source, stable phase split, exact angular checks; no tail certificate.
++Only existing standard library. No helper, verifier, or runtime changes.
++"""
++import sys
++sys.dont_write_bytecode = True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json, hashlib
++import quadratic_base as q
++D, C = q.D, q.C
++
++def moment(p):
++    return sum((2*v/F(i+1) for i,v in enumerate(p) if i%2==0), F(0))
++
++def product(p,t):
++    ans=[F(0)]*(len(p)+len(t)-1)
++    for i,v in enumerate(p):
++        for j,w in enumerate(t): ans[i+j]+=v*w
++    return ans
++
++def deriv(p): return [i*p[i] for i in range(1,len(p))]
++
++def kernel_integral(l,m,n,ps):
++    p=product(product(deriv(ps[l]),deriv(deriv(ps[m]))),ps[n])
++    return F(2*l+1,2*l*(l+1))*moment(product(p,[F(1),F(0),F(-1)]))
++
++def kernel_gaunt(l,m,n,ps):
++    # Gaunt defined by exact integral, so no external 3j library is used.
++    L=l*(l+1)
++    return F(2*l+1,2*L)*sum((F(2*j+1)*(L+j*(j+1)-n*(n+1))*moment(product(product(ps[l],ps[j]),ps[n]))/2 for j in range(m-1,0,-2)),F(0))
++
++def lc(l): return F(factorial(2*l),2**l*factorial(l)**2)
++
++def top(l,m,n):
++    assert l==m+n-1 and m>=2
++    return F(m*(m-1),l)*lc(m)*lc(n)/lc(l)
++
++def exact_checks():
++    ps=q.poly_basis(24); count=0; lower=[]
++    for m in range(2,10):
++        for n in range(0,10):
++            for l in range(1,m+n+2):
++                k=kernel_integral(l,m,n,ps)
++                assert k==kernel_gaunt(l,m,n,ps)
++                if (m+n-l)%2==0 or l>m+n-1: assert k==0
++                if l==m+n-1: assert k==top(l,m,n)
++                count+=1
++    for n in (2,5,9):
++        lower.append({'m':2,'n':n,'upper':str(kernel_integral(n+1,2,n,ps)),'lower':str(kernel_integral(n-1,2,n,ps))})
++    return {'exact_rational_identity_cases':count,'signed_lower_shell_examples':lower}
++
++def wall(r,e):
++    N=len(e)-1
++    j,y,h,dj,dh=q.bessel(r,N)
++    X=[e[n]*h[n] for n in range(N+1)]
++    Z=[q.phase(n)*X[n] for n in range(N+1)]
++    U=[z.r for z in Z]; V=[z.i for z in Z]
++    sigma=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(N+1)]
++    zeta=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(N+1)]
++    DD=[]; TT=[]
++    for n in range(N+1):
++        dd=2*n*(n-1)*sigma[n]*V[n]+(2*n+1)*y[n]*sigma[n]
++        tt=-2*n*(n-1)*sigma[n]*U[n]-(2*n+1)*j[n]*sigma[n]
++        for m in range(n+2,N+1,2):
++            sign=(-1)**((m-n)//2); dz=zeta[m]-zeta[n]; ss=sigma[m]+sigma[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd); TT.append(tt)
++    B=[q.phase(n).conj()*C(DD[n],TT[n]) for n in range(N+1)]
++    return {'r':r,'A':j[0],'j':j,'y':y,'h':h,'X':X,'U':U,'V':V,'D':DD,'T':TT,'B':B}
++
++def top_odd(w,l):
++    U,V,DD,TT=(w[k] for k in ('U','V','D','T'))
++    N=len(U)-1; p=0; z=0; mags=[]
++    for m in range(max(2,l+1-N),min(N,l+1)+1):
++        n=l+1-m
++        fac=q.fd(top(l,m,n))*(-1)**m
++        aa=fac*U[m]*TT[n]; bb=-fac*V[m]*DD[n]
++        p+=aa; z+=bb
++        mags.append((abs(aa)+abs(bb),m,n))
++    scale=D(2)*(-1)**((l+1)//2)/w['A']
++    return {'UT':scale*p,'VD':scale*z,'total':scale*(p+z),'absolute_sum':abs(scale)*sum(v[0] for v in mags),'max_m_n':list(max(mags)[1:])}
++
++def full_odd(w,ps):
++    E=q.angular(w['X'],ps,2); B=q.angular(w['B'],ps)
++    prod=q.mul([v.conj() for v in E],B)
++    return [v.r for v in q.R_projection([C(2*v.i/w['A']) for v in prod],ps)]
++
++def paired_amplitude(w,l,m,n):
++    # Exact shift of the U*T term by two, before alternating summation.
++    return (q.fd(top(l,n+2,m-2))*w['U'][n+2]*w['T'][m-2]
++            -q.fd(top(l,m,n))*w['V'][m]*w['D'][n])
++
++def run(N,prec,full):
++    q.getcontext().prec=prec
++    a,b=q.root('4.5'),q.root('7.7'); alpha=a/b; c=alpha*alpha; beta=b*b/a
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e),wall(b,e)
++    sharp=[]
++    for n in (20,40,60,80,100,160,240,400):
++        if n+10>N: continue
++        ra=beta*beta*b**4/(8*a*D(n)**5)
++        rb=-(1-c)*b**7/(8*a*a*D(n)**4)
++        sharp.append({'degree':n,'T_a_over_new_lead':str(wa['T'][n]/(ra*wa['V'][n])),
++                      'T_b_over_new_lead':str(wb['T'][n]/(rb*wb['V'][n]))})
++    rows=[]; paired=[]
++    ps=q.poly_basis(2*N+2) if full else None
++    ga,gb=(full_odd(wa,ps),full_odd(wb,ps)) if full else (None,None)
++    selected=(21,41,61,81) if full else (101,201,401,801)
++    for l in selected:
++        if l+4>N: continue
++        ta,tb=top_odd(wa,l),top_odd(wb,l); Ql=wb['y'][l]/wa['y'][l]
++        denom=wb['j'][l]-Ql*wa['j'][l]
++        row={'degree':l,'top_inner':{k:str(v) for k,v in ta.items()},'top_outer':{k:str(v) for k,v in tb.items()},
++             'top_mismatch':str(tb['total']-Ql*ta['total']),
++             'top_required_s':str((tb['total']-Ql*ta['total'])/denom),
++             'model_saddle':str((b*b*D(l)/4)**(D(1)/3))}
++        if full:
++            dg=gb[l]-Ql*ga[l]
++            row.update({'full_mismatch':str(dg),'full_required_s':str(dg/denom),
++                        'lower_shell_over_full':str((dg-tb['total']+Ql*ta['total'])/dg)})
++        rows.append(row)
++        if not full:
++            Lambda=2*(b/wb['A']-b**4/(a**3*wa['A']))
++            for m in (12,18,24,36,48):
++                n=l+1-m
++                if n<2 or n+2>N: continue
++                aa=paired_amplitude(wa,l,m,n)
++                bb=paired_amplitude(wb,l,m,n)
++                W=q.fd(top(l,m,n))*wa['V'][m]*wa['U'][n]
++                lead=Ql*W*Lambda/m
++                paired.append({'degree':l,'radiation_index':m,'large_index':n,
++                               'actual_reindexed_amplitude_over_lead':str((bb/wb['A']-Ql*aa/wa['A'])/lead)})
++    return {'kind':'ROUNDED_ACTUAL_FINITE_DIAGNOSTIC_NOT_INFINITE_CERTIFICATE','N':N,'precision':prec,
++            'elementary_series_relative_stop':'1e-225','root_iteration_stop':'1e-210',
++            'roots':[str(a),str(b)],'sharp_imaginary_commutator_ratios':sharp,'source_rows':rows,
++            'reindexed_matched_amplitudes':paired,
++            'scope':'Full means the full polynomial product of the finite first field; top means only m+n=l+1. Neither decides actual infinite QTAIL.',
++            'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++            'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest()}
++
++if __name__=='__main__':
++    N=int(sys.argv[1]) if len(sys.argv)>1 else 100
++    prec=int(sys.argv[2]) if len(sys.argv)>2 else 400
++    full='full' in sys.argv
++    ans={'angular':exact_checks(),'actual':run(N,prec,full)}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_actual_source/matched_N{N}_P{prec}_{"full" if full else "top"}.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(ans,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(ans,indent=2),flush=True)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+index 347b7cd2334b7344da0acb12f626787398f76eab..65f693ab9f88e7b3d27aac8058173b7cebdf7cd1
+--- a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+@@ -212,7 +212,7 @@
+     for n in ns:
+         r=run(n); reports.append(r)
+         print(json.dumps({k:r[k] for k in ['status','N_first','N_coupled','linear_e2','first_wall_mismatch','coupled_eliminated_residual_normalized','M13_selected']},indent=2),flush=True)
+-    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_tail_attack/quadratic_diagnostics.json'
++    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_actual_source/quadratic_diagnostics.json'
+     out.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf-8')
+     print(str(out),flush=True)
+ 
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command '$v = Get-Content -LiteralPath logs/relay001/continuation_016_actual_source/matched_N452_P500_top.json -Raw | ConvertFrom-Json; $v.actual.reindexed_matched_amplitudes | ForEach-Object { '"'{0}, m={1}, n={2}: {3}' -f "'$_.degree,$_.radiation_index,$_.large_index,$_.actual_reindexed_amplitude_over_lead.Substring(0,20) }' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 182ms:
+101, m=12, n=90: 1.674684721899216937
+101, m=18, n=84: 1.039741920757608213
+101, m=24, n=78: 0.823475434360052921
+101, m=36, n=66: 0.459072575132465840
+101, m=48, n=54: -0.01734147013601552
+201, m=12, n=190: 1.765002865251242830
+201, m=18, n=184: 1.186185660154814182
+201, m=24, n=178: 1.038022753619781603
+201, m=36, n=166: 0.872452709003170220
+201, m=48, n=154: 0.738843282429762427
+401, m=12, n=390: 1.803244541960551575
+401, m=18, n=384: 1.244426342931755197
+401, m=24, n=378: 1.117904675231647640
+401, m=36, n=366: 1.003529373977991279
+401, m=48, n=354: 0.933578714052231731
+
+mcp: reasoning_agent/memory_append started
+mcp: reasoning_agent/memory_append (completed)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6277b5fc9f1967afe1333f0d021ed86cf4bd6420
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/matched_source.py
+@@ -0,0 +1,151 @@
++"""Actual M02 source, stable phase split, exact angular checks; no tail certificate.
++Only existing standard library. No helper, verifier, or runtime changes.
++"""
++import sys
++sys.dont_write_bytecode = True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json, hashlib
++import quadratic_base as q
++D, C = q.D, q.C
++
++def moment(p):
++    return sum((2*v/F(i+1) for i,v in enumerate(p) if i%2==0), F(0))
++
++def product(p,t):
++    ans=[F(0)]*(len(p)+len(t)-1)
++    for i,v in enumerate(p):
++        for j,w in enumerate(t): ans[i+j]+=v*w
++    return ans
++
++def deriv(p): return [i*p[i] for i in range(1,len(p))]
++
++def kernel_integral(l,m,n,ps):
++    p=product(product(deriv(ps[l]),deriv(deriv(ps[m]))),ps[n])
++    return F(2*l+1,2*l*(l+1))*moment(product(p,[F(1),F(0),F(-1)]))
++
++def kernel_gaunt(l,m,n,ps):
++    # Gaunt defined by exact integral, so no external 3j library is used.
++    L=l*(l+1)
++    return F(2*l+1,2*L)*sum((F(2*j+1)*(L+j*(j+1)-n*(n+1))*moment(product(product(ps[l],ps[j]),ps[n]))/2 for j in range(m-1,0,-2)),F(0))
++
++def lc(l): return F(factorial(2*l),2**l*factorial(l)**2)
++
++def top(l,m,n):
++    assert l==m+n-1 and m>=2
++    return F(m*(m-1),l)*lc(m)*lc(n)/lc(l)
++
++def exact_checks():
++    ps=q.poly_basis(24); count=0; lower=[]
++    for m in range(2,10):
++        for n in range(0,10):
++            for l in range(1,m+n+2):
++                k=kernel_integral(l,m,n,ps)
++                assert k==kernel_gaunt(l,m,n,ps)
++                if (m+n-l)%2==0 or l>m+n-1: assert k==0
++                if l==m+n-1: assert k==top(l,m,n)
++                count+=1
++    for n in (2,5,9):
++        lower.append({'m':2,'n':n,'upper':str(kernel_integral(n+1,2,n,ps)),'lower':str(kernel_integral(n-1,2,n,ps))})
++    return {'exact_rational_identity_cases':count,'signed_lower_shell_examples':lower}
++
++def wall(r,e):
++    N=len(e)-1
++    j,y,h,dj,dh=q.bessel(r,N)
++    X=[e[n]*h[n] for n in range(N+1)]
++    Z=[q.phase(n)*X[n] for n in range(N+1)]
++    U=[z.r for z in Z]; V=[z.i for z in Z]
++    sigma=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(N+1)]
++    zeta=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(N+1)]
++    DD=[]; TT=[]
++    for n in range(N+1):
++        dd=2*n*(n-1)*sigma[n]*V[n]+(2*n+1)*y[n]*sigma[n]
++        tt=-2*n*(n-1)*sigma[n]*U[n]-(2*n+1)*j[n]*sigma[n]
++        for m in range(n+2,N+1,2):
++            sign=(-1)**((m-n)//2); dz=zeta[m]-zeta[n]; ss=sigma[m]+sigma[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd); TT.append(tt)
++    B=[q.phase(n).conj()*C(DD[n],TT[n]) for n in range(N+1)]
++    return {'r':r,'A':j[0],'j':j,'y':y,'h':h,'X':X,'U':U,'V':V,'D':DD,'T':TT,'B':B}
++
++def top_odd(w,l):
++    U,V,DD,TT=(w[k] for k in ('U','V','D','T'))
++    N=len(U)-1; p=0; z=0; mags=[]
++    for m in range(max(2,l+1-N),min(N,l+1)+1):
++        n=l+1-m
++        fac=q.fd(top(l,m,n))*(-1)**m
++        aa=fac*U[m]*TT[n]; bb=-fac*V[m]*DD[n]
++        p+=aa; z+=bb
++        mags.append((abs(aa)+abs(bb),m,n))
++    scale=D(2)*(-1)**((l+1)//2)/w['A']
++    return {'UT':scale*p,'VD':scale*z,'total':scale*(p+z),'absolute_sum':abs(scale)*sum(v[0] for v in mags),'max_m_n':list(max(mags)[1:])}
++
++def full_odd(w,ps):
++    E=q.angular(w['X'],ps,2); B=q.angular(w['B'],ps)
++    prod=q.mul([v.conj() for v in E],B)
++    return [v.r for v in q.R_projection([C(2*v.i/w['A']) for v in prod],ps)]
++
++def paired_amplitude(w,l,m,n):
++    # Exact shift of the U*T term by two, before alternating summation.
++    return (q.fd(top(l,n+2,m-2))*w['U'][n+2]*w['T'][m-2]
++            -q.fd(top(l,m,n))*w['V'][m]*w['D'][n])
++
++def run(N,prec,full):
++    q.getcontext().prec=prec
++    a,b=q.root('4.5'),q.root('7.7'); alpha=a/b; c=alpha*alpha; beta=b*b/a
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e),wall(b,e)
++    sharp=[]
++    for n in (20,40,60,80,100,160,240,400):
++        if n+10>N: continue
++        ra=beta*beta*b**4/(8*a*D(n)**5)
++        rb=-(1-c)*b**7/(8*a*a*D(n)**4)
++        sharp.append({'degree':n,'T_a_over_new_lead':str(wa['T'][n]/(ra*wa['V'][n])),
++                      'T_b_over_new_lead':str(wb['T'][n]/(rb*wb['V'][n]))})
++    rows=[]; paired=[]
++    ps=q.poly_basis(2*N+2) if full else None
++    ga,gb=(full_odd(wa,ps),full_odd(wb,ps)) if full else (None,None)
++    selected=(21,41,61,81) if full else (101,201,401,801)
++    for l in selected:
++        if l+4>N: continue
++        ta,tb=top_odd(wa,l),top_odd(wb,l); Ql=wb['y'][l]/wa['y'][l]
++        denom=wb['j'][l]-Ql*wa['j'][l]
++        row={'degree':l,'top_inner':{k:str(v) for k,v in ta.items()},'top_outer':{k:str(v) for k,v in tb.items()},
++             'top_mismatch':str(tb['total']-Ql*ta['total']),
++             'top_required_s':str((tb['total']-Ql*ta['total'])/denom),
++             'model_saddle':str((b*b*D(l)/4)**(D(1)/3))}
++        if full:
++            dg=gb[l]-Ql*ga[l]
++            row.update({'full_mismatch':str(dg),'full_required_s':str(dg/denom),
++                        'lower_shell_over_full':str((dg-tb['total']+Ql*ta['total'])/dg)})
++        rows.append(row)
++        if not full:
++            Lambda=2*(b/wb['A']-b**4/(a**3*wa['A']))
++            for m in (12,18,24,36,48):
++                n=l+1-m
++                if n<2 or n+2>N: continue
++                aa=paired_amplitude(wa,l,m,n)
++                bb=paired_amplitude(wb,l,m,n)
++                W=q.fd(top(l,m,n))*wa['V'][m]*wa['U'][n]
++                lead=Ql*W*Lambda/m
++                paired.append({'degree':l,'radiation_index':m,'large_index':n,
++                               'actual_reindexed_amplitude_over_lead':str((bb/wb['A']-Ql*aa/wa['A'])/lead)})
++    return {'kind':'ROUNDED_ACTUAL_FINITE_DIAGNOSTIC_NOT_INFINITE_CERTIFICATE','N':N,'precision':prec,
++            'elementary_series_relative_stop':'1e-225','root_iteration_stop':'1e-210',
++            'roots':[str(a),str(b)],'sharp_imaginary_commutator_ratios':sharp,'source_rows':rows,
++            'reindexed_matched_amplitudes':paired,
++            'scope':'Full means the full polynomial product of the finite first field; top means only m+n=l+1. Neither decides actual infinite QTAIL.',
++            'code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++            'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest()}
++
++if __name__=='__main__':
++    N=int(sys.argv[1]) if len(sys.argv)>1 else 100
++    prec=int(sys.argv[2]) if len(sys.argv)>2 else 400
++    full='full' in sys.argv
++    ans={'angular':exact_checks(),'actual':run(N,prec,full)}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_actual_source/matched_N{N}_P{prec}_{"full" if full else "top"}.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(ans,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(ans,indent=2),flush=True)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+index 347b7cd2334b7344da0acb12f626787398f76eab..65f693ab9f88e7b3d27aac8058173b7cebdf7cd1
+--- a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_actual_source/quadratic_base.py
+@@ -212,7 +212,7 @@
+     for n in ns:
+         r=run(n); reports.append(r)
+         print(json.dumps({k:r[k] for k in ['status','N_first','N_coupled','linear_e2','first_wall_mismatch','coupled_eliminated_residual_normalized','M13_selected']},indent=2),flush=True)
+-    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_tail_attack/quadratic_diagnostics.json'
++    out=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_actual_source/quadratic_diagnostics.json'
+     out.write_text(json.dumps(reports,indent=2)+'\n',encoding='utf-8')
+     print(str(out),flush=True)
+ 
+
+exec
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command 'Get-Content -LiteralPath .agents/skills/identify-key-failures/SKILL.md' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation
+ succeeded in 219ms:

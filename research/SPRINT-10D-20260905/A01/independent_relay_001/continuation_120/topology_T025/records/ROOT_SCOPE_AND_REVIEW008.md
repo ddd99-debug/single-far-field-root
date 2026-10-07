@@ -1,0 +1,7 @@
+# C120 root scope and new physical test dispatch 008
+
+Visible author input only. Lead007 was read FULL at 2026-10-06T12:59Z. It adds a selected actual-shell normal-line incompatibility, beyond the earlier positive-first-matrix countertest. Lead008 was read FULL; higher polynomial flux/Cauchy-jet interfaces are OLD C087/REUSE, not a new general identity.
+
+The current review_packet003 at 12:50:15Z is a scoped clarification of A/B and does NOT contain lead007. Both FIRST_REPORTs were actually frozen before that clarification. Do not inherit their A/B verdict into lead007. Freeze the complete higher-flux statement, proof, actual B family and exact seed dependencies in a new numbered packet; then give the SAME two independent nonauthors its full immutable bytes for separate audit, once their current addenda are saved. No third reviewer/new author, no denied service retry. They should attack incoming antipodal signs, actual finite-order Taylor transport, the negative finite polynomial selection, and Cauchy gluing. Preserve all earlier bytes and returns.
+
+This closes only the selected normal line if accepted, not the full eigenspace, every epsilon-dependent coefficient, or CB/SC. No source/incident retuning, no numerical PDE tests. A further direction or remaining geometry cannot be eliminated just because this selected line fails. Continue actual research/comparison within the unified C120 budget, not C121.

@@ -1,0 +1,2 @@
+# Dependency binding clarification
+DEPS.json was written by writep.py and its sha256 fields refer to the normalized embedded text obtained by read_text, not necessarily the raw frozen source bytes. DEPS_BIND.json explicitly records BOTH raw source and embedded-text hashes and the newline normalization. The complete new S/P and req1 are unchanged. This is a metadata clarification, not a proof alteration or verifier repair.

@@ -1,0 +1,3 @@
+# Active phase008 resume
+
+Original goal UNRESOLVED. New route selected: finite coding of all unbounded common-exterior regions relative to one actual same-plane obstacle, and finite complete upper fiber. S.md/P0.md contain the direct candidate. No verdict yet. Next: complete the primary proof grounding, materialize exact request, independently verify the full scoped candidate, and execute the downstream same-code/finite-anchor attack. No original blueprint_verified is claimed. Prior actual affine and exponential-gap families stay unexcluded, with their fixed-nonzero-parameter entire-incidence question unchanged.

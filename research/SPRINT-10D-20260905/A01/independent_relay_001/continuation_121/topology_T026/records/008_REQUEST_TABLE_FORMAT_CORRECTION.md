@@ -1,0 +1,1 @@
+REQUEST_RECORD.md was reformatted only to join its split footer into one line. Exact previous bytes are in REQUEST_RECORD_PRE_FORMAT001.md. The JSON counts and all literal native args/returns are unchanged: 21 issued, 21 returned, zero pending. No mathematical assertion, role status, or evidence binding was changed.

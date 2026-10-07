@@ -1,0 +1,27 @@
+"""Freeze the completed current-run verification artifacts without changing inputs."""
+from pathlib import Path
+import hashlib, json
+
+ROOT = Path(__file__).resolve().parent
+value = json.loads((ROOT / "verification.json").read_bytes())
+assert set(value) == {"verification_report", "verdict", "repair_hints"}
+report = value["verification_report"]
+assert value["verdict"] == "wrong"
+assert len(report["critical_errors"]) == 1 and report["gaps"] == []
+assert value["repair_hints"]
+assert report["critical_errors"][0]["location"] == "PROOF Section 2, equation (11)"
+files = []
+for path in ROOT.rglob("*"):
+    if path.is_file() and path.name not in {"CHECKSUMS.sha256", "log.md", "memory.json"}:
+        assert path.resolve().is_relative_to(ROOT.resolve())
+        files.append(path)
+lines = []
+for path in sorted(files, key=lambda x: x.relative_to(ROOT).as_posix()):
+    lines.append(hashlib.sha256(path.read_bytes()).hexdigest() + "  " + path.relative_to(ROOT).as_posix())
+manifest = ROOT / "CHECKSUMS.sha256"
+with manifest.open("x", encoding="utf8", newline="\n") as handle:
+    handle.write("\n".join(lines) + "\n")
+for line in manifest.read_text(encoding="utf8").splitlines():
+    expected, name = line.split("  ", 1)
+    assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected
+print(json.dumps({"verification_json": value, "checksummed_files": len(lines)}, ensure_ascii=False, indent=2))

@@ -1,0 +1,50 @@
+Terminal verdict: **PROVED**, limited to the complete scoped statements in this run.
+
+Native verification verdict: **correct**. Critical errors: 0. Gaps: 0.
+
+Run: 20260909T161610Z_e047879c9156.
+RH_MODE = AUDIT_RH.
+Visibility: the supplied complete statement, proof, source notes and current verification records. Historical PASS, author conclusions and provenance claims were not mathematical premises. Both bounded helpers were explicitly requested as gpt-6-astra with ultra reasoning effort; no independent backend-identity attestation is claimed.
+
+**Audited statements and hypotheses.** Part A Claim I asserts an injective linear map from the distributional common-data space into a finite-dimensional weak Dirichlet eigenspace on every indicated nonempty discrepancy component. Part A Claim II constructs the stated three-dimensional distribution-kernel exponential countermodel. Part B constructs the stronger Cayley countermodel with the exact physical ball column and a four-dimensional distributional difference kernel. The exact supplied statements and their scope govern this audit; the summaries here introduce no replacement target.
+
+The fixed k is strictly positive and d is arbitrary on S2. The physical obstacles are bounded open sets with smooth one-sided boundary and connected individual exteriors. Neither obstacle connectedness, boundary connectedness, common-exterior connectedness, smoothness of intersections, nesting, simplicity nor a size restriction is used. Part A's angular construction uses mu=dS/(4pi); Part B uses ordinary area dS. Delta always means coefficient-one evaluation. Part B holds for each t>0.
+
+**Part A proof reconstruction.** Finite distribution order permits differentiation and locally uniform entire power series in the incident-field pairing. Fixed harmonic radial separation proves that an entire outgoing Helmholtz field vanishes: regularity at the origin selects j_l, while radiation excludes its incoming Hankel component. Derivatives at zero, polynomial restrictions and smooth harmonic completeness then give g=0.
+
+Distinct regular-open obstacles have a nonempty open discrepancy on at least one side. This discrepancy lies in a bounded nonempty Gj minus closure(E). Components of that open set are open. Connected neighborhood arguments establish both boundary containments in the proof. Equal far fields give equality outside a containing ball, then throughout E by unique continuation. Every boundary point of C is either on the original j-boundary or accessible through E on the other original boundary; both cases give zero total-field values. No equality is assumed on bounded components of the common exterior.
+
+The field and its first derivatives are bounded on the relevant compact part of the original smooth exterior closure. For each real component, the epsilon-truncation has compact support in C and admits interior mollification. Its gradient converges by the chain rule and vanishing almost everywhere on the zero level set. This supplies the actual H1_0 approximation even for irregular C. Weak testing gives the stated eigen-equation. Unique continuation on connected Gj and the entire-outgoing argument prove restriction injectivity. Zero extension to a cube and the sine-series compactness argument prove finite-dimensionality without boundary regularity of C.
+
+For the abstract example, the displayed projection L has precisely the three constraints claimed. Its harmonic images are dense in the constrained smooth space. The positive superexponentially weighted sum has a jointly analytic kernel, and the same positive quadratic sum is valid on every distribution. Its kernel is exactly span{mu,delta_d,delta_-d}; its L2 kernel is only the constants. The trace scaling, parity, projection relations, distributional exponential identities and nonvanishing scalar factors establish all five counterpair properties. Every plane column has nonzero mean.
+
+The supplemental source paragraph also has the correct signs: with the normal pointing into the exterior, the zero extension satisfies (Delta+k^2)V=q delta_boundary and V=H-Sq. The constant source at radius pi/k has zero far field and zero boundary single-layer value, so it cannot satisfy the coefficient-one plane-wave boundary equation.
+
+**Part B proof reconstruction.** The alternating j_l series and the increasing recurrence for -y_l(1) prove positivity for every degree and the displayed factorial bound. The constant mode r0=tan(1) needs no small-norm assumption. Factorial decay proves joint analyticity, smoothing and strict positivity of the convergent quadratic form on every nonzero distribution.
+
+For one harmonic incident density at a time, the separated ball solution gives F_l=(4pi i/k)j_l(1)/h_l^(1)(1). Continuous direct scattering and harmonic completeness identify the whole physical kernel; the factorial bound gives a continuous analytic expansion. There is no unproved exchange of an infinite angular sum with the radial far-field limit. The scalar Cayley identity gives A1=(k/(2pi))F_ball with the correct sign. Thus delta_d yields exactly the coefficient-one physical incident column.
+
+Writing the real parts of C1 delta at the poles as delta minus analytic correction isolates the two singular coefficients. Constant and degree-one tests separate the other two coefficients. This proves complex independence of all four real distributions. The strictly positive T multipliers make B=W*W positive definite. The projection-norm form identity extends by H^-s approximation to all distributions. Injectivity of T proves the exact distributional kernel of K; its L2 intersection is precisely span{e3,e4}.
+
+The resolvent construction is valid for arbitrary bounded self-adjoint R with the stated analytic kernel. Its endpoint formula for R C_sigma R uses a bounded bilinear pairing of holomorphic L2-valued functions. Consequently Q_sigma is analytic smoothing. The explicitly defined C_sigma^D=I-sigma i Q_sigma satisfies both inverse identities by approximation in every H^-s. The full inverse retains the identity-delta kernel.
+
+Strict distribution-form positivity of R2 follows from that of R1 and nonnegativity of K. The actual distribution inverse then proves individual full-D' injectivity of A1 and A2. Functional calculus gives unitary S_j, normal A_j and A_j-A_j*=i A_j*A_j. Bilinear transpose and commutation only with each generator's own resolvent prove transpose symmetry; antipodal commutation supplies reciprocity.
+
+The ordered inverse identity gives A2-A1=-2t C2 K C1 without cross-commutation. It yields the exact kernel (I+iR1)E of dimension four, containing both prescribed deltas. Separate pole singularities show its L2 intersection is the asserted two-dimensional analytic span. Injectivity proves all individual columns are nonzero. The finite-dimensional L2 kernels exclude finite rank, and smooth compact-sphere kernels give compactness.
+
+**Dependencies and fresh reference checks.** The standard direct exterior Dirichlet theory, local smooth elliptic regularity, unique continuation, Sobolev chain rule and embedding, harmonic completeness, and bounded self-adjoint spectral theorem are used within their stated hypotheses. The proof supplies the specialized domain, positivity, approximation and inverse arguments rather than importing an inverse-obstacle conclusion.
+
+The theorem search was queried first and nonmatching results were not accepted. Primary fallback confirmed the containing-ball Rellich instance and its connected-C2-boundary context in [Colton–Kress, Lemma 2.1](https://publications.mfo.de/handle/mfo/1323). The fresh physical helper read the primary PDF; root PDF refetches timed out, and that transient retrieval issue was recorded. The proof also directly establishes the needed radial statement.
+
+[Dyatlov, Proposition 7.10](https://math.mit.edu/~dyatlov/18.155/155-notes.pdf) matches the quoted smooth-kernel characterization for compactly supported distribution inputs. It asserts smoothing of the output, not regularity of a nullvector. Its sphere use is also checked directly here.
+
+The special-function conventions and instantiated equations match [DLMF 10.53](https://dlmf.nist.gov/10.53), [10.51](https://dlmf.nist.gov/10.51), [10.49](https://dlmf.nist.gov/10.49), [10.52](https://dlmf.nist.gov/10.52), [10.60](https://dlmf.nist.gov/10.60), [14.7](https://dlmf.nist.gov/14.7), and [14.30](https://dlmf.nist.gov/14.30). In particular the recurrence index, fixed-order Hankel limit, area normalization, and local complex continuation of the polynomial generating function are consistent. Detailed comparisons and theorem-search returns are in audit_logs/reference_checks.jsonl.
+
+**Scope limitations and first open arrow.** No unsupported line was found inside either scoped theorem. The single remaining original-target arrow is:
+
+Complete physical boundary conditions for two distinct admissible obstacles -> delta_d is not in K(D1,D2).
+
+This audit neither proves that arrow nor constructs a physical violation. The second Cayley operator is not asserted to arise from an obstacle. Strict positivity does not mean coercivity; injective smoothing operators are not asserted surjective on D'; identity-plus-smoothing operators do not have analytic full identity kernels. No M86 or historical M8/M75 status is used.
+
+**Reproduction and artifacts.** Read the supplied packet and follow audit_logs/statement_checks.jsonl in sequence 1 through 18. Inspect the 10 reference records and their primary URLs, then compare the verdict to verification.json. Recompute each SHA256 entry in CHECKSUMS.sha256 relative to this directory. Audit records were persisted before verdict output and are copied from this run's memory channels. The pre-existing harness prompt.md and log.md were preserved. There is no numerical computation, numerical certificate, executable mathematical source or Lean formalization to reproduce. No runtime installation, B operation, Git change, canonical-state update, publishing or Goal operation occurred.
+

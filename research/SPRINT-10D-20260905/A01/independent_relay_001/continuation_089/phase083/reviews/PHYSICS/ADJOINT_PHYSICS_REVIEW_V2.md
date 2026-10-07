@@ -1,0 +1,17 @@
+# Frozen adjoint certificate follow-up
+
+This supplements, without overwriting, ADJOINT_PHYSICS_REVIEW_V1.md. Final text was read at A3 PROOF SHA256 `bc8d37565d78dea79e2d8f5e0fe1b974e2f6a35f450a92294e6b527c0b26bc93`; STATEMENT hash `a1db5b72ca58ef369812729a5c5880fa28c1c4e39e5e7f9baa6eaae1f0aa67ee`; FINAL_BOUNDS hash `b856d98124d9142f0bbbbefbd07506c753a8aadde234124bed9af9fe94df0d98`. The complete actual raw certificate was read. No numeric constant is prospective in this version.
+
+## Pole issue and author repair
+
+The initial claim of an analytic square-root chart through the poles was false. Root and ANALYSIS flagged it independently of the physical identity review. The author preserved the earlier versions and supplied a scalar repair. It has been independently checked here: the recurrence for the solid zonal polynomial Z_n(Y,T) contains no square root; A_n(T)=J_n(sqrt(T))/T^(n/2) is an entire power series; the global finite degree24 Herglotz wave is a finite sum of Z_n A_n. On the composed wall Y=c+r(z)z and T=c²+r(z)²+2cr(z)z are polynomial. Consequently both the composed wave and its radial derivative are analytic across both poles. The finite local regular sum is analytic directly, and the displayed factorial majorants provide locally uniform convergence of the full local series. Square-root values now serve only the pointwise modulus estimate, with no analyticity claim. This closes the identified pole gap without a reviewer-authored replacement.
+
+The ellipse bound used in that modulus estimate also checks: for ellipse semiaxes41/40 and9/40, a²-b²=1, so its minimum support excess over[-1,1] is a-1=1/40>1/64. The displayed local-circle bound therefore covers the polar cells as well.
+
+## Independent executed arithmetic and exact scope
+
+The separate reviewer script `adjoint_aggregate_checks.py` parses every witness decimal as an exact Fraction. It independently encloses the norm from all25 complex coefficients using its own80/81-term Machin bounds; this confirms the frozen witness is nonzero and its norm is below1001/1000. In particular the display1.0 does not assert exact unit norm. Both physical normal-error transfers are recomputed with a separate upper square root of512pi. The script verifies the complete three-term density error, reciprocal numerator error, corrected two-sided density enclosure, and every final convenient rational budget. All certificate hashes in FINAL_BOUNDS match. The source, output and raw log are preserved.
+
+These exact endpoint checks give A>190, B<150 and N<1001/1000. Together with the already independently reconstructed physical identity they give the stated strict lower bound, including at zero right-hand side: the actual positive numerator margin persists at H=190/150. Thus exact linear cancellation requires H>19/(15k), and H<=1/(2k) leaves norm>115000/(1001k). The interpretation of the raw one-sided density bound is now explicit and correct; its former lower display is not promoted to a lower bound on the actual density.
+
+No physical, sign, source, scaling or final-aggregation gap is identified in this frozen scope. The separate ANALYSIS lane owns the detailed continuous whole-wall jet/tail implementation audit and replay; this reviewer does not claim to have independently rerun its1630-second wall computation. The conclusion remains a first-order bound for every real smooth complete-wall control at this one actual pair. Neither the adjoint test nor its certificate supplies a nonlinear correction theorem or original-class uniqueness.

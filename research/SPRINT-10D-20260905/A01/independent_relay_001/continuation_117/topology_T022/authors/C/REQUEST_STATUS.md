@@ -1,0 +1,11 @@
+# AUTHOR C — bounded request and computation status
+
+Requested role/model: independent AUTHOR C, gpt-6-astra / ultra; backend UNKNOWN. Same lead reference 01a0fb2c-a632-7ac3-bb69-45d6ec7d9611. No descendants created. No pending owned tool call, external request, reviewer or service submission. This is the final bounded author report; native role-close/Goal-pause/archive receipts are not available and are not claimed.
+
+Current user/lead directions actually addressed: mandatory whole old-domain and C116 erratum comparison; complete used original inverse/source reading; off-zero split-field transport warning; actual q0,p,Q scalar test starting from the existing t_b; root/lead provenance without acceptance; source-resolved C2 perturbation with finite control budget; A005 actual-positive-anchor commutator/dual test. Latest instruction to stop new scalar variants and save final scope is honored. C010 remains supporting old degree-seven calibration only.
+
+Mathematical execution: analytic derivations and exact hand rational comparisons, no floating solve or executed numeric/symbolic certificate. Source/hash bookkeeping script007 executed with0 mismatches; script013 records final source bytes and output checksums. Neither operation verifies a mathematical theorem. No old code certificate was replayed.
+
+Operational errors and limitations are in C000, C011, C012 and READ_SCOPE. Initial truncation was repaired for complete USED reads. No denied-tool retry/bypass, native-memory initialization claim, public literature query, native fresh/Horizon/model call, verifier request, Lean run, scan, numerical continuation, Goal/Git/GitHub/config/service/account/DB/permission action occurred. No action on legacy handle34478. Global runtime surfaces remain UNKNOWN and unprobed.
+
+Finite timing remains the original T0 2026-10-06T03:25:26Z, checkpoint06:25:26Z, discovery stop12:25:26Z, hardend15:25:26Z. The current bounded return is at an actual researched mechanism boundary, not a claim that a deadline elapsed. No new main role or automatic continuation stage is started. Files are confined to the assigned absolute authors/C root. Other contexts, frozen inputs and historical results were not edited.

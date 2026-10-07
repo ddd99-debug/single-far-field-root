@@ -1,0 +1,17 @@
+# C113 root checkpoint 001
+
+Observed 2026-10-05T05:09:19Z. This is an active research checkpoint, not a theorem, a fresh verdict or a stage closeout.
+
+The same topology Goal/native 01a0fb2c-a632-7ac3-bb69-45d6ec7d9611 has been dispatched through the existing supported finite entry. Its current mathematical turn is 01a10a5d-3233-75c3-bdea-3d92b58a64df, observed inProgress. A separate supported controller read back Goal active; it did not create or resume a Goal. The old Goal remains paused and unchanged at the initial observation. Three actual native authors were dispatched with explicit gpt-6-astra/ultra and fork_context=false. No current reviewers have yet been observed. Backend identity and hidden global queue remain UNKNOWN.
+
+One shared actual candidate U002 is in use: C111's S(tau/4), all infinite meridian coefficients, the actual affine incident source, real controls, original t, and a directly specified geometry/source tube. The geometry norm is qualified to the paid interior H_g=H_infinity-eta. U002 is not a protected region or an attained new state.
+
+The actual off-zero dilation test identifies a first differential term in D(J_b F); it does not invalidate the legitimate frozen row operation on the raw physical equation F+DF. This distinction is now explicit in all follow-through. Fixed first-real-component elimination is another possible equivalent reduction, but its complex root chart and finite common-meridian realization remain unpaid.
+
+The exact meridian null-distance identity at w=Q rules out a positive separated-kernel margin on the whole required critical ellipse. It rules out that particular ordinary real-contour absolute-majorant shortcut, not analytic continuation of the complete field or physical invertibility. Full rotated propagation remains an available route and is now being tested for the same U002.
+
+Actual new upper estimates include all-degree ordinary CFIE/radial bounds, polar-potential multiplier differences, exact source coefficients, real Rellich/Green response bounds, and complete frozen joint phase-slice variation. These do not yet establish the critical-width moving-geometry conormal difference, a joint finite feedback lower bound, a new nonlinear protected range, M3, or the original-plane endpoint. The full t interval is independent of the small geometry radii. The forced original-t bottom-row defect has an exact legal row-preconditioning repair; the repair itself is standard algebra and supplies no physical lower bound.
+
+The root has read the complete current task, shared candidate definition including its correction, lead tests 001 and 002, A004/A005/A006, B001/B002/B003, C002/C004, and the other current reads recorded in the initial context. Combined-output truncation in one B002 read was repaired by a full standalone reread. C003 has one omitted tail paragraph in its combined output and is not yet claimed fully read; it must be reread before final adjudication. Original mandatory C112 scopes and C111 statement/proof were read as recorded in the carried root reading scope, rather than all history or prior verdicts. Copying/hash checking 309 inputs is not semantic reading.
+
+No denied memory/verify service retry, floating scattering, search/optimization, numerical continuation, configuration change, database change, reset, canonical promotion, merge or C114 has occurred. The fixed T0 remains 2026-10-05T04:33:00Z; the hard end is 16:33Z, with discovery stopping by 13:33Z and the final three hours reserved. No quota exhaustion or minimum-duration target is imposed.

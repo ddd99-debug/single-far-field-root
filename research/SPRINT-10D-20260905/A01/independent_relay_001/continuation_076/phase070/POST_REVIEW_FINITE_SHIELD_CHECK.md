@@ -1,0 +1,13 @@
+# Executed after the actual scoped correct return
+
+AUTHOR_RESEARCH application; this file is not an additional independently submitted theorem. Req1 A-B is accepted at its exact scope. Its existing proof already covers arbitrary global completions satisfying its hypotheses. The following completes the finite-shield geometry check rather than launching a new route or repeating the restriction theorem.
+
+Suppose inner D1,D2 lie strictly inside a sphere r=r0 about o, with their original connected individual exteriors. Suppose the specified local contact collar lies in the boundary of their unbounded common exterior E_old. Choose C0 as in FINITE_ESCAPE_FOLLOWTHROUGH, entirely outside a larger free sphere r=r1>r0, with L-w>r1.
+
+Take any point of the common fluid collar and a path in E_old to infinity. Stop at its first crossing of r=r1. The segment up to that crossing stays inside r<=r1, so avoids C0. From that point the entire sphere r=r1 is outside D1,D2 and C0. Move along it to an aperture direction n_x>3/4 and then radially to infinity. This full radial continuation avoids the old obstacles, which are inside r0, and avoids C0, whose fiber is empty in that direction. Thus the common collar remains connected to infinity in the NEW common exterior. The same argument at nearby collar points gives the required whole exposed sector. C0 cannot hide this contact merely by sealing its rotational sweep.
+
+The individual connected-exterior proof is the same path construction using each Gj, plus the inner/outer radial-fiber argument for points in the shell region. Boundaries remain smooth and disjoint; every old and new boundary is retained. The actual new solutions are U_(D1 union C0) and U_(D2 union C0), with the original unit plane. They are not identified with the old solutions, and no missing reaction is omitted.
+
+Consequently, if the unchanged inner geometric collar satisfies accepted S(B), the two completed actual fields cannot have equal full complex far fields. Its explicit finite aperture avoids the initial rotational-sweep-access assumption, but neither breaks the exact local sparse restriction nor removes exposure. This is a true finite geometric check using the whole-response theorem, not an asymptotic shielding limit or a residual estimate.
+
+A common obstacle placed elsewhere inside a comparison bottleneck could affect exposure; that distinct situation has not been reduced to this argument. Genuinely nonrotational higher wall profiles also invalidate its local modal premise, as already tested. These are remaining scope limits, not claimed physical realizations.

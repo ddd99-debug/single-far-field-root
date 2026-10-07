@@ -1,0 +1,1 @@
+Phase027 in progress. New finite-pole physical test proved in author draft P/S; req1 prepared, not submitted. Full infinite-tail ball repair and separated-source attack must be checked. Original Goal unresolved. All predecessor files preserved.

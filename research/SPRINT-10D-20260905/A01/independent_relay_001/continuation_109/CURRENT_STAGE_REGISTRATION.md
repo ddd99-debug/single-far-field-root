@@ -1,0 +1,1 @@
+C109 / topology T014, SAME Goal/native. Actual outgoing gauged DtN, critical analytic fluid collar from checkable geometry/forward data, then full zero-control source/core and legal nonlinear step. No automatic C110.

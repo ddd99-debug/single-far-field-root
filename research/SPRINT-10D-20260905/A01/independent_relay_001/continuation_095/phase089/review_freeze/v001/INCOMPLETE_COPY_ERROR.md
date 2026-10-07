@@ -1,0 +1,1 @@
+This snapshot is INCOMPLETE and was never dispatched for review. Actual copy stopped with FileNotFoundError on the long Windows destination for expert_packet/reproducibility/original_certificates/radial_original.py. Source and prior output bytes were unchanged. A documented extended-path-only harness repair produces v002.

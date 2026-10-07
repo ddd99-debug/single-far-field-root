@@ -1,0 +1,35 @@
+# R2 exposure and independence record
+
+Role: NEW NONAUTHOR independent mathematical reviewer R2, C105 / c018_topology/T010. RH_MODE=AUDIT_RH. Requested model gpt-6-astra; requested reasoning effort ultra; fork_context=false; backend UNKNOWN. No model or service test was made, and actual backend identity is not inferred from the request.
+
+## Permitted material actually accessed
+
+1. Initially only the six named packet02 files: STATEMENT.md, PROOF.md, DEPENDENCIES.md, SOURCE_BINDING.json, ASSEMBLY_RECORD.md and CHECKSUMS.sha256. The initial combined terminal output was truncated. Focused numbered reads of the complete proof and of the original carrying dependency files recovered the mathematical material; later byte/fence comparisons confirmed the dependency corpus against those sources.
+2. All paths explicitly listed by SOURCE_BINDING.json were read as bytes for hash/size verification. This includes the original author carrying-source files, the source PDFs and text, and the old certificate files. Original author carrying prose was consumed through the assembled packet; there was no separate author RESULT or consensus/check-report read.
+3. Full textual reads of the bound C095 central.tex, infinite_inverse.tex, analytic_foundations.tex, certificate.tex, editorial_scope.tex and ERRATUM_1364.md. Full textual reads of the bound seed_interval_fence_exact.py and radial_original.py, CERT.json, radial_replay.json, FENCE_EXTRACTION_BINDING.json and REPLAY_RECEIPT.json. These were inspected; none was executed.
+4. The primary BM1988 text at data/c018_topology/T010.refs/.public_local_only/ROOT_BM1988.txt: the introductory theorem setting and Theorem 0.2, the defining function-ring convention for semianalytic sets, Definitions 2.1 and 3.1, Definition 5.4, the full relevant primary proof of rectilinearization on printed pages 32-33, supporting uniformization and analyticization material in section 5, and the normal-crossings definition and Corollary 4.9 proof. The PDF was hash-checked, not rendered. No copy of the full public paper was written into R2 or a packet.
+5. After the explicit submission01 message, the named submission01 statement and combined proof were read as bytes to establish their hashes and exact literal concatenation. No service result or neighboring file was read.
+6. After the explicit packet03 message, CHANGE_AND_SCOPE.md and CHANGE_BINDING.json were read. The named packet03 statement, proof and dependency corpus were read for exact byte comparison, and the named verification01 combined proof was read for literal concatenation/hash verification. The mathematical change was independently established to be exactly one specified phrase replacement in each of the statement and its embedded copy. No other mathematical change was accepted by assertion.
+7. R2's own created files were read for hashes, metadata and output verification. No peer directory, current top-level result, unrelated history, user account/configuration, Git state or parent/home directory was read.
+
+## Unavoidable historical or author-side labels encountered
+
+- The permitted ERRATUM_1364.md includes old E1/E0-style editorial classification language, references to earlier C094 B/E reports and P1-P8, and the editor's assertion that downstream uses were adequate. I read that language as part of the authorized mathematical erratum. I did not open those historical reports. Its favorable assessment was not a premise; the conormal signatures and every downstream use were reconstructed from the mathematical proofs.
+- The permitted certificate appendix and replay receipt describe a successful historical replay and an earlier matrix implementation with disclosed exposure to author code. These are provenance/execution labels, not an analytic proof. The interval algorithms, actual archived outputs and full-tail bounds were inspected directly. No fresh replay or independent arithmetic execution is claimed.
+- The old source mentions a separate joint return and an original-plane endpoint outside the local section. The current proof also names C102/C104 conventions and earlier physical-budget drafts. No such result was imported beyond the explicitly supplied formulas; no C104 lower-cost theorem was used for temporal differentness, and no global joint-return claim was adopted.
+- Packet ASSEMBLY_RECORD describes earlier packets and the preservation of author originals. SOURCE_BINDING includes author file names and historical commit identifiers. These were provenance, not mathematical authority.
+- The packet03 clarification says that two reviewers had started on packet02. This exposed only the stated existence of another reviewer. No peer identity, mathematical observation, report, verdict or communication was supplied to R2.
+
+## Chronology and the first-report boundary
+
+Native memory first recorded R2's start at 2026-10-03T15:40:10.334265+00:00. An independent reconstruction checkpoint was recorded at 2026-10-03T15:45:09.952547+00:00. No existing memory was searched or reset.
+
+The submission01 preparation message and packet03 H1 clarification both arrived BEFORE a first report was written. Thus it would be inaccurate to claim that packet02 had already received a frozen first report or that the clarification was a post-verdict repair. On receiving the clarification, R2 preserved PACKET02_OBSERVATIONS_FROZEN.md before reading packet03. Its hash is 1c9f8d2266d821fe8b25cea267a8bd93af216628c26d717e15331ee4e3055aa8. It explicitly records that the H1 ambiguity had been noticed during reasoning but was not previously frozen or communicated.
+
+REPORT.md is the first report and covers both the original wording issue and the independently bound clarified current object. It was created at 2026-10-03T15:56:33.4438815Z, last written at 2026-10-03T15:56:33.4448904Z, and its SHA256 was observed at 2026-10-03T15:57:03.2332147Z as 9a32b1a711a44fed2c1dfd2ed4c5da595c7ea1646768fcd47d7f8a165dcacb31. No mathematical addendum or peer feedback was considered after this freeze. The report is not to be silently edited or transferred to later bytes.
+
+## Operations and limits
+
+Actual native memory_append was used with problem_id=c018_topology/T010 and role=R2. It appended review-only records to existing channels without memory_init or metadata replacement. Tool metadata discovery was used only to locate that available memory function. No native authors, reviewers or other descendants were spawned. No verify_proof_service call occurred. No model/service probes, certificate replay, numerical scattering, scan, optimization, installation, account/configuration/database/Git/Goal operation or external network retrieval occurred.
+
+All filesystem writes were under results/c018_topology/T010/reviews/R2. The only other writes were the explicitly authorized role-tagged native memory appends. The only executable artifact made by R2 is verify_bindings.ps1, which performs byte hashing and literal corpus/diff/concatenation checks; it does not run any mathematical certificate. The full paper remains at its original LOCAL_ONLY location.

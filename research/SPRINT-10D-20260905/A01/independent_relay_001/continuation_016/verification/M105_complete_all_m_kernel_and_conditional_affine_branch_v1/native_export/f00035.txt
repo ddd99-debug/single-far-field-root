@@ -1,0 +1,107 @@
+"""Fresh current-driver replay and exhaustive original-report comparison.
+
+Only started_utc and finished_utc in CERTIFICATE.json may differ.
+"""
+from pathlib import Path
+from fractions import Fraction
+from datetime import datetime, timezone
+import hashlib, json, subprocess, sys
+
+ROOT = Path(__file__).resolve().parent
+restored = ROOT / 'restored'
+fresh = ROOT / 'fresh_replay'
+fresh.mkdir(exist_ok=False)
+for name in ('exact_all_m_certificate.py', 'original_interval_source.py'):
+    data = (restored / name).read_bytes()
+    (fresh / name).write_bytes(data)
+    assert (fresh / name).read_bytes() == data
+command = [sys.executable, '-X', 'utf8', '-B', str(fresh / 'exact_all_m_certificate.py')]
+started = datetime.now(timezone.utc).isoformat()
+with (ROOT / 'replay.stdout.txt').open('xb') as out, (ROOT / 'replay.stderr.txt').open('xb') as err:
+    proc = subprocess.run(command, cwd=fresh, stdout=out, stderr=err)
+provenance = {'command': command, 'cwd': str(fresh), 'started_utc': started,
+              'finished_utc': datetime.now(timezone.utc).isoformat(),
+              'exit_code': proc.returncode, 'python': sys.version,
+              'original_main_invoked': False}
+(ROOT / 'replay_provenance.json').write_text(json.dumps(provenance, indent=2)+'\n', encoding='utf8')
+assert proc.returncode == 0, provenance
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def compare(a, b, path='$'):
+    assert type(a) is type(b), (path, type(a), type(b))
+    if isinstance(a, dict):
+        assert a.keys() == b.keys(), path
+        return sum(compare(a[k], b[k], path+'.'+k) for k in a)
+    if isinstance(a, list):
+        assert len(a) == len(b), path
+        return sum(compare(x, y, path+'['+str(i)+']') for i,(x,y) in enumerate(zip(a,b)))
+    assert a == b, (path, a, b)
+    return 1
+
+files = [f'HEAD_M{m}.json' for m in range(5)] + ['M5_ALL_FINITE_ROWS.json', 'CERTIFICATE.json']
+comparisons = []
+for name in files:
+    original = (restored / 'raw_reports' / name).read_bytes()
+    replayed = (fresh / name).read_bytes()
+    a, b = json.loads(original), json.loads(replayed)
+    allowed = {}
+    if name == 'CERTIFICATE.json':
+        for key in ('started_utc', 'finished_utc'):
+            allowed[key] = {'original': a.pop(key), 'replayed': b.pop(key)}
+    else:
+        assert original == replayed, name
+    count = compare(a, b)
+    comparisons.append({'file': name, 'equal_scalar_leaves': count,
+                        'byte_identical': original == replayed, 'allowed_differences': allowed,
+                        'original_sha256': sha(original), 'replayed_sha256': sha(replayed)})
+
+Q = 10**110
+total_rows = 0
+head_records = []
+for m in range(5):
+    data = json.loads((fresh / f'HEAD_M{m}.json').read_bytes())
+    assert data['m'] == m and int(data['arithmetic_scale']) == Q
+    bounds = []
+    for parity, block in enumerate(data['blocks']):
+        ns = list(range(m+2+parity, 130, 2))
+        assert block['degrees'] == ns
+        assert len(block['pivots']) == len(block['multipliers']) == len(block['inverse_row_upper_numerators']) == len(ns)
+        for pivot in block['pivots']:
+            components = [(int(lo), int(hi)) for lo,hi in pivot]
+            assert all(lo <= hi for lo,hi in components)
+            assert any(lo > 0 or hi < 0 for lo,hi in components)
+        current = [int(x) for x in block['inverse_row_upper_numerators']]
+        assert all(0 < x < 13*Q for x in current)
+        bounds.extend(current)
+    assert len(bounds) == 128-m
+    assert max(bounds) == int(data['computed_inverse_upper_numerator'])
+    total_rows += len(bounds)
+    head_records.append({'m':m, 'rows':len(bounds), 'maximum_upper_numerator':str(max(bounds)), 'strict_bound':'13'})
+data = json.loads((fresh / 'M5_ALL_FINITE_ROWS.json').read_bytes())
+assert data['m'] == 5 and int(data['arithmetic_scale']) == Q
+assert [r['n'] for r in data['rows']] == list(range(7,130))
+for row in data['rows']:
+    values = [int(x) for x in row['component_upper_numerators']]
+    assert len(values) == 4 and all(x >= 0 for x in values)
+    assert sum(values) == int(row['sum_upper_numerator'])
+    assert 250*sum(values) < 151*Q
+assert data['maximum_row'] == max(data['rows'], key=lambda r:int(r['sum_upper_numerator']))
+cert = json.loads((fresh / 'CERTIFICATE.json').read_bytes())
+a,b = [tuple(int(v) for v in x) for x in cert['root_intervals']]
+assert a[0] > 4*Q and 2*a[1] < 9*Q and 10*b[0] > 77*Q and b[1] < 8*Q
+assert 5*a[1] < 3*b[0]
+assert a[1]-a[0] == b[1]-b[0] == 10**40
+for signs in cert['root_endpoint_function_intervals']:
+    left,right = [tuple(map(int,x)) for x in signs]
+    assert left[1] < 0 < right[0] or right[1] < 0 < left[0]
+tail = Fraction(*map(int,cert['tail_exact_rational']))
+assert tail <= Fraction(1,2**512) and 10**5*tail < Fraction(1,10**100)
+result = {'status':'EXHAUSTIVE_REPLAY_COMPARISON_PASSED', 'files':comparisons,
+          'compared_scalar_leaves':sum(r['equal_scalar_leaves'] for r in comparisons),
+          'head_rows':total_rows, 'head_records':head_records, 'm5_rows':len(data['rows']),
+          'F0_F1_F2_integer_checks':True, 'allowed_differences_only':['CERTIFICATE.started_utc','CERTIFICATE.finished_utc'],
+          'scope':'Finite proof evidence only; analytic conclusions independently audited.'}
+(ROOT / 'EXHAUSTIVE_REPLAY_COMPARISON.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
+print(json.dumps(result,indent=2))

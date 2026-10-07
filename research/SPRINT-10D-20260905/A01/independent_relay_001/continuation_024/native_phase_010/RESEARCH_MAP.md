@@ -1,0 +1,15 @@
+# Compact phase010 increment
+
+The completed phase006 historical comparison and phase009 corrected map remain unchanged. No whole-history reassessment was performed. No global priority or new-closure count is claimed here.
+
+| Exact item | Assumptions and evidence | Relation and actual use |
+|---|---|---|
+| Phase009 S/P: full fixed-plane far-field fibers are finite | Full original obstacle class; carrying C/N proofs and actual req1/resp1 inspected in this continuation | Prior conclusion preserved. Does not decide two members or the regularity of incidences shared by one fixed pair. Not a premise of phase010 S/P. |
+| Phase010 S/P: the exact nested pair built from j0+t cos(z)+t cos(r)/r has complete entire-incidence ambiguity space span(q_t), with nonzero common outgoing monopole | Actual real-analytic whole walls, entire q_t, full exterior PDE; positivity proves the complete shell eigenspace; req1 is a fresh complete submission | New executed countertest of automatic angular L2 regularity. Uses elementary/classical mechanisms; not a claim of a new general uniqueness theorem or priority for real nodal constructions. |
+| Phase010 S/P: every nonzero incidence in that space has two opposite angular atoms and no L2 density; the single prescribed plane is excluded | Full incidence space classified, not just a chosen field; finite-measure Fourier uniqueness proved directly | Refutes the attempted global angular-smoothing bridge under actual PDE/global-incidence hypotheses. Exact downstream test prevents an auxiliary incidence from being relabeled as the plane. |
+| Earlier real auxiliary walls and analytic exterior-pole counterattacks | Their conclusions and scopes remain as previously mapped; not re-used as proof premises | Real nodal stability and simple-eigenvalue obstruction are classical overlapping mechanisms. The present test adds an exact globally entire, non-L2 incidence and classification of ALL common incidences; an exterior-pole example would not establish that assertion. It does not improve the canonical full first jet. |
+| Phase010 ATTACK: independent complex atom/radial-coefficient repair forces balanced atoms whenever a whole compact wall exists | Exact actual field ansatz; arbitrary compact smooth wall component; real ellipse identity; author-only after req1 | Nonlinear repair test for this concrete pair class. Not a universal balance law, not covered by req1, and no conclusion for nonradial outgoing fields. |
+
+The canonical affine/exponential-gap families remain unexcluded. Their two-frame/global-incidence problem is not solved by the scalar construction or its amplitude-balance test. ROUND005/C010 and other completed comparisons are not reopened.
+
+Final evidence: actual req1/resp1 returned correct with zero errors/gaps; acceptance is exactly S/P. REPAIR.md is an additional author-only test of nonradial connected nested-shell continuation from the scalar ground state, using spectral-index continuity. It is not in req1, not a claim about the original arbitrary-pair class, and not a new independently accepted theorem.

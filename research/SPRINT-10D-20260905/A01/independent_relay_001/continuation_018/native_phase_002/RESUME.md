@@ -1,0 +1,17 @@
+# Phase 002 live resume
+
+RH_MODE=RETHLAS_ONLY; original problem UNRESOLVED; effective backend UNVERIFIED. All phase-1 artifacts are frozen. New files only in this phase folder and append-only native memory.
+
+Completed: independently derived exact dipole parity-tail reduction; executed directed-interval finite-core and uniform infinite-tail inverse; reconstructed full smooth real velocities and common outgoing first field including poles; executed all-azimuth homogeneous-kernel certificate. The actual native first-order verifier returned correct with no critical errors or gaps, independently reproducing the certificate. Immutable request, raw/structured responses and blueprint_verified.md are in first_order_verification. This is scoped first-order verification only.
+
+SECOND_ORDER_REDUCTION.md retains the lead's further derivations: only radial first-order homogeneous freedom; self degree-one row cancels by flux; paired second-order sectors invert smoothly; complete source density jets rho=W_r and sigma=V_r+(1+Delta_Gamma)(v^2 q) recover whole interior reproduction and far-field equations. The remaining exact self sequence is x_l=[h_b,l-Re(t_l)h_a,l]/Im(t_l), l>=2. A complete second-order jet exists exactly if this sequence is rapidly decreasing, conditional on the stated certificate. This reduction has not been independently verified.
+
+Support is the ONE reused fixed_plane_support role, now complete. Its corrected-v2 nonlinear interval run certifies x_20>7e14 and dimensionless inner geometric acceleration >7e13, including the full plane and all omitted tails. The original finite diagnostic x_48 about -9.16e52 remains noncertifying. Complete proof/source/output/rejected versions are in support_second_order. Do not treat finite magnitude as a no-range proof.
+
+The full second-order range theorem and quantitative bound passed the actual native verifier: correct, no critical errors or gaps. The independent verifier reran both corrected interval programs and confirmed the full source/density/physical-jet reduction. Immutable request, raw/structured responses and blueprint_verified.md are in second_order_verification. This pass does not decide infinite rapid decay or produce a nonlinear path.
+
+Further executed repair: TILT_REPAIR.md gives q_t=(1-t)[q0+t j1 c dot omega]+tp, which still ends at exact p. The self sequence changes only by two explicit real Hankel sequences modulo rapid decay; transverse tilts add only paired sectors. TILT_REPAIR_PROBE.py was run against the existing N80 diagnostic, with its limitations explicit. A proof of infinite compatibility/noncompatibility is still absent. A formal two-endpoint Borel argument failed at the unproved analytic-continuation/noncancellation step; PUBLIC_SOURCE_AUDIT.md records why the downloaded primary source does not close it.
+
+The newly authorized physical_degenerate_base files have NOT been read. They remain an optional distinct physical repair direction, not a premise. No B, Git, Goal, installations or service changes have been performed.
+
+Current packet verdict: CHECKPOINT at the researched nonlinear range impasse. RESULT.md, STATE_DELTA.json, DEPENDENCY_GRAPH.mmd and the unverified original blueprint.md summarize the exact scope. Exactly one first open arrow: determine whether x belongs to span_R{E,O}+rapidly decreasing sequences, with E,O explicitly defined in TILT_REPAIR.md. The original problem remains UNRESOLVED. No verifier request is pending.

@@ -1,0 +1,25 @@
+# Nonlinear return test beyond the first derivative
+Status AUTHOR_RESEARCH; independent R4 construction and GEOMETRY review requested.
+
+Fix k,d. For radii a,b with k(b-a)=m*pi, m positive integer, the actual sound-soft responses to I0=A j0(k|x|), A>0, coincide outside B_b:
+U0=A exp(-ika) sin(k(r-a))/(kr).
+The two obstacles are real finite balls, auxiliary-incident actual responses, NOT an original unit-plane pair.
+
+Let both walls be C^N curves of real smooth radial graphs a+s1(t,omega), b+s2(t,omega), starting at zero. Positive a and b-a preserve nestedness and connected exteriors for small t. Illuminate BOTH actual obstacles by alpha(t)I0+epsilon(t)p_d, alpha(0)=1, epsilon(0)=0. Suppose epsilon has first nonzero derivative of finite order N and both complete far fields coincide for every small t. Do not assume a simple shell eigenvalue.
+
+Equality and nestedness give one actual U1(t) zero on both whole moving walls. With fixed phase exp(ika), its base radial derivative is real and nonzero on both spheres. The j-th Eulerian boundary chain rule is
+u_j(R,omega)+q0(R)s_{j}(omega)+R_j(omega)=0,
+where R_j is a finite polynomial of lower geometry jets, lower field jets and their radial derivatives. It contains no unknown s_j except the displayed real multiple q0 s_j. The formula is obtained by differentiating the pulled-back genuine boundary identity; it is not evaluation in material.
+
+Induct below N. At j=0 the field is radial. If all lower field/geometry jets have finite spherical-harmonic support, R_j has finite support. Taking imaginary parts removes q0 s_j. For every l above this support and l(l+1)>k^2 b^2, the imaginary field mode has zero Dirichlet traces on the reference shell and must vanish by the radial energy inequality. At j<N the incident field derivative is radial alpha_j I0, so the high mode is purely outgoing. If Im(c h_l^(1)(kr))=0 on an interval then c=0, since real j_l,y_l are independent. Consequently the entire field jet has finite angular support. The real boundary equation, divided only by nonzero radial q0, then makes s_j finite angular too.
+
+At order N the same high-mode vanishing holds, but the incoming field contains nonzero epsilon_N p_d. Its zonal plane coefficient in normalized harmonics is sqrt(4*pi*(2l+1))*i^l. For high l, Im(exp(ika)(epsilon_N a_l j_l+c_l h_l))=0 forces a nondecaying outgoing coefficient on at least one parity. For real nonzero epsilon_N, c_l=exp(-ika)(-i epsilon_N Im(exp(ika)i^l))*sqrt(4*pi*(2l+1)). For complex epsilon_N the same parity argument uses its nonzero complex phase. These c_l are not square summable, whereas the actual outgoing far-field coefficients are nonzero fixed-modulus multiples of c_l. Contradiction. Equivalently the phase-imaginary field has finite angular support everywhere and hence O(1/r), contradicting the nondecaying phase-imaginary plane along a suitable ray.
+
+Thus no finite-order activation path exists. This excludes C^N/Puiseux-type returns with finite-order activation, not arbitrary flat C-infinity activation, nonregular sequences, or isolated original pairs. It does not assume convergence of Taylor series: one finite nonzero activation order suffices.
+
+## Genuine static finite-dimensional consequence to test
+For a fixed finite-dimensional real-analytic radial-graph geometry family through this auxiliary seed, and incident alpha I0+epsilon p, the complete far-field difference is real analytic into L2(S2). Set J=||Delta||^2, an exact scalar real-analytic function, not finite moments. If actual equal-field parameter points with epsilon>0 accumulate at the seed, the real-analytic curve-selection lemma for {J=0,epsilon>0} gives an analytic parameter curve through the seed with epsilon positive for t>0. Its epsilon has finite nonzero order, contradicting the preceding argument. Therefore the seed has a neighborhood with no such positive-epsilon exact pairs in that finite parameter family. This removes a path assumption only inside the specified analytic finite-dimensional family; it does not reduce the full original class to that family.
+
+Analyticity foundation: use the full combined-field exterior representation D_k mu-i eta S_k mu, eta>0, on each moving boundary. The pulled-back operator 1/2+K_k-i eta S_k is Fredholm index0, and nullspace zero follows from exterior uniqueness plus interior impedance energy. Local inverse is real analytic by a norm-convergent inverse series around the actual invertible base. Smooth separated graph maps make the weakly singular kernels analytic as bounded operators in fixed Holder spaces, by factoring the Euclidean distance and uniformly positive metric factor. Incident traces and complete far kernels are analytic too. For C^N families, the same construction gives C^N dependence and the genuine Eulerian jets/traces used above. All modes and physical backgrounds remain in this full operator.
+
+Classical curve selection and smooth/analytic scattering dependence need exact source/context proof checking before carrying. No fresh acceptance yet.

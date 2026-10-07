@@ -1,0 +1,9 @@
+# Exact C093 archive
+
+Read RESULT and EXPERT_REVIEW_PACKET first; mathematical carrying files are phase087/SUBMITTED_STATEMENT_REQ1 and SUBMITTED_PROOF_REQ1. Complete historical dependency is embedded, not an old verdict citation. The exact fresh inputs, actual exposed return, two whole-proof reviews, limited computation receipts, failures/first drafts and author followthrough are copied byte-for-byte. ARCHIVE_CURATION distinguishes exact copies from local-only fulltexts/raw retrieval/private native transcripts. ROOT_SCOPE_CHECK and REVIEW_TO_SUBMISSION_BRIDGE check exact binding and accepted scope.
+
+Run VERIFY_ARCHIVE.py with an existing Python interpreter for archive SHA/length, request/return and review binding checks. It does not install tools, solve scattering, rerun models or establish the theorem. Optional directed-certificate replay instructions in phase087/REPRO use the existing Rethlas interpreter; receipts already record both independent reviewers' actual reruns. No extra replay is required for byte verification.
+
+CHECKSUMS covers immutable public files and excludes itself. The append-only Git commit is prepared with one parent bc5ec5afbf79fedc87d6ca4133f171bd894f7f01, never the unpublished local C064 ancestor. Original HEAD/index/fork and canonical remain unchanged. Runtime credentials/config/source fulltexts/complete native logs are not published. The supplied user attachment is executed scope; earlier source continuation instructions are not scheduler authority.
+
+Actual single commit/push/PR pointer/Issue report, all remote blobs, CI and final supported Goal pause are observed after payload freeze and saved in private runtime/publication or FINAL_CLOSEOUT_LOCAL. Those later receipts are not presupposed by the immutable archive. No automatic C094 and no merge.

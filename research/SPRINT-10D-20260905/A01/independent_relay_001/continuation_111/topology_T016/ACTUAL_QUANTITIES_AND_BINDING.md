@@ -1,0 +1,11 @@
+# Exact mathematical object and source binding
+
+The precise current object is packet001/STATEMENT.md, SHA2565cdbc4da99ae064ca236e372429a277cb913332c91caf55325d94c3cd88c3809, with packet001/PROOF.md, SHA256b47b8639ac7228fc024ba95d1bc911a44e71655e7817fa48b6ea12c39e9071b8. Packet checksum-list SHA25608992c99b9d3b2960ca8b2bcf965f97bda424a486b9c899149d0fd96316c4a17. Its source definitions are complete there; this is an index, not a substitute proof.
+
+Fixed v=.1,u in[.08,.09]; same seed radii a,b and full original p-phase columns. T is the actual fixed-Dstar shifted high operator on real ell-infinity; C=LT^-1V-R after the complete infinite solve. N=R22 C12-R12 C22 uses a low source-weighted dual row, not the barycenter row. The symbolic dual supports0..31 and its full residual supports0..40 by exact bandwidth. The primal forcing/solution retains all degrees. The derivative uses separate actual-u first jets, full V' and T^-1T' errors.
+
+N output SHA256c339002d14754b02b2c878c070ed2180c48c1f3d0668b7e752822f8996025f7e; derivative output SHA2561562013fedc701a8e212aa0338632767f0ef0b55cb03f2e92f50bce0acc9941d. The package contains byte-exact mathematical text aliases. SOURCE_BINDINGS identifies original code/output/dependency hashes and two path-only packaging edits; originals remain unchanged.
+
+The actual local section satisfies c_sec=t d and G=G_seed+t W_G. On its actual geometry the physical auxiliary incidence is g=(1-t)q_z+t p with no diagnostic Q loading. Gamma_j is the FULL trace on B of U_A[Q_j,z], and R_phys=-Gamma c_sec. Correcting real u,chi changes the actual auxiliary source and section geometry together; it does not prescribe two free physical fields. The true center z is recovered from geometry. At off-zero points the exact response maps retain transport and (D Gamma)d.
+
+The chosen trace norm is a fixed positive-width analytic pullback Y; finite vectors use Euclidean norm. Field norms are fixed pulled-back TRUNCATED exterior spaces plus complete Cauchy/far-field data. The source and field costs keep1/t, while geometry has the actual section factor t. This object is local to OLD SECTION and its generated residuals. No new original-p near-root or terminal CB/SC pair is asserted.

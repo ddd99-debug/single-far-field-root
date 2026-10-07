@@ -1,0 +1,9 @@
+# Exact scoped author acceptance
+
+Accept only the complete repaired and extended S2/P2 in actual req2.json. The fresh native independent verifier returned correct with zero critical errors and zero gaps. The two native response representations agree and their exact statement equals the unchanged submitted statement; BIND.json records byte bindings. Both full tool values are preserved. Configured verifier is Astra/ultra; unexposed backend identity remains UNVERIFIED. No inaccessible raw HTTP-byte or final nonauthor audit claim is made.
+
+The actual first req1 returned wrong with three gaps in unused appended material: a stale cutoff-order docstring, omitted equation(E) for an unused exponential-gap section, and unsupported references to a characteristic-barrier proof outside that packet. It did not refute the affine bridge, but it was a verification failure and was not accepted. REPAIR.md describes the exact closure pruning and notation correction. Original S/P/req1/resp1 and all old sources remain unchanged. P2d/req2d are a separately identified UNsubmitted draft; no verdict is assigned to it.
+
+Accepted scope: strong all-order limit of the ACTUAL affine selected field and its two signed sources at lambda=w/t; complete moment convergence on the stated radial domains; exact monomial azimuthal moments and full signed coefficient formula; an analytic entire-path necessary condition; and the complete conditional actual Helmholtz saddle-source cancellation test. The conditional field and contour assumptions remain explicit.
+
+This is not actual source singularity, non-entireness of the limiting source, exclusion of an analytic or smooth physical family, or original single-plane uniqueness/counterpair. The numerical joint saddle probes and large-w branch test in ATTACK/test are not promoted by this verdict. TRANS's identities are covered only through the exact T2 text included in P2. No original claim is promoted and no publication is performed.

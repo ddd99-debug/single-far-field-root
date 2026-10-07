@@ -1,0 +1,13 @@
+# C070 researched route boundary
+
+Saved 2026-09-21T06:24:22.817409+00:00. The two authorized mechanisms were actually pursued together with physical matching. The branch-level exact spectral control is reused classical/old input, not a terminal advance.
+
+1. Polynomially graded local symmetry breaking truly removes the old horizontal-even eigenspace restriction while preserving the complete doublet. Its complete expansion still extends to the proved radius; the original-plane full second wall cannot vanish in the stated common-support/fixed-template regimes. Loss of parity is insufficient in this exact construction. Arbitrary nonpolynomial branches and other supports are not classified.
+2. Three-room nonperturbative localization has exact multiplicity but its actual phase-Gram trace estimate forces positive T under the stated ambient compactness/cumulative-flow budget as necks pinch. It excludes this implementation at bounded cost, not all fixed positive necks or topology-changing approaches. Positive M is independently controlled; no small-J proxy is used.
+3. The local route's Green follow-through is not a third unrelated portfolio. Its exact real spectral tangent escapes one qualified holomorphic continuation premise, but the specified outgoing quadrature fails the real whole-wall equation. An unrestricted value repair was then computed and cancels the freely chosen W. The remaining complete normal/actual value correction is not solved. A genuine finite nonzero-residual seed was checked rather than inventing a matched base.
+
+This is a concrete mechanism boundary after substantive follow-through, not resource exhaustion, the first local correct, a proof of global impossibility or an assertion that all useful routes are exhausted. No controlled near-root or legal endpoint has been obtained. General comparison geometry/no-common/non-nested/contact competitors are unaffected.
+
+ONE recommended next decision: at a specified finite NONZERO-residual point of the Green-generated exact-doublet branch, test the complete actual direction -T with real common-wall controls and the current spectral constraints. Use the unitary trace derivative w_A|B + r partial_nuB u + (H_B r/2)T, including the full A/C outgoing response and cumulative admissible cost. Do not substitute a Newton equation at an assumed matched pair or an independent freely chosen Green field. This is a saved recommendation, not a dispatched next stage.
+
+Precise accepted scope: actual request1 A-D and actual request2 I-III only. Supporting author cost/repair/nonroot tests remain author research. No numerical campaign or Lean run. Same history/counters; original UNRESOLVED; no next task dispatched.

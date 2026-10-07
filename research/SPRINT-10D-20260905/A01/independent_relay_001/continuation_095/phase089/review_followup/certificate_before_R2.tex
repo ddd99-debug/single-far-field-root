@@ -1,0 +1,71 @@
+\section{Directed finite certificate and reproducibility}\label{app:certificate}
+This appendix specifies the finite computational input to the infinite inverse. The analytic tail and the Hilbert-space completion are proved in the preceding analytic appendices. The computation neither solves a nonlinear scattering problem nor certifies an approximate final counterpair.
+
+\begin{proposition}[Finite directed data]\label{cert:finite-data}
+For the exact seed and matrix defined in the central construction, the following outward enclosures hold:
+\[
+ .7<a<.71,\quad 6.9<b<7,\quad .100<\bar q<.101,
+\]
+\[
+ -.21<\alpha<-.20,\qquad 8<\beta<9,
+ \qquad \gamma=-a^{-2}.
+\]
+The normalized radial recurrence seeds at degree $32$ satisfy $0.97<R_{32}<1$ and $1<-y_{32}(x)x^{33}/63!!<2$ for $x=a,b$. The analytic complete tail bound is less than $0.035965$. A finite rational preconditioner, extended by the identity on the tail, has
+\[
+ \norm{I-P\mathcal B(u)}_{\ell^\infty\to\ell^\infty}<0.288140,
+ \qquad \norm P<5.623
+ \quad (0.08\leq u\leq0.09),
+\]
+where $\mathcal B$ is the normalized shifted full matrix. At $u=0$ the corresponding bounds are $0.035965$ and $1.591$. The two complete load solutions approximated through degree $200$ have supremum errors below $3\cdot10^{-63}$ at each of $u=0,0.08,0.09$. Their complete compatibility determinants obey
+\begin{center}
+\begin{tabular}{cc}\toprule
+$u$&Enclosure of $\det C(u)$\\\midrule
+$0$&$(111320,111322)$\\
+$0.08$&$(53365,53367)$\\
+$0.09$&$(-41184,-41181)$\\\bottomrule
+\end{tabular}
+\end{center}
+Finally $\phi_\ell(b)=j_\ell(b)y_\ell(a)-y_\ell(b)j_\ell(a)$ is nonzero for $\ell=1,2,4,5,6$, and $b^2<49$. These are finite inputs to the all-degree resonance proof, not a finite-mode replacement for it.
+\end{proposition}
+
+\begin{proof}[Certificate specification and its verification]
+All arithmetic producing enclosures uses decimal intervals with $100$ significant digits, rounding each lower endpoint downward and each upper endpoint upward. Finite decimal preconditioner entries and solution entries are exact rational candidates, whatever rounding was used to produce them. Only their subsequent directed residual inequalities constitute evidence.
+
+The constant $\pi$ is enclosed using
+\[
+ \pi=16\arctan(1/5)-4\arctan(1/239),
+\]
+with $200$ exact rational alternating terms in each arctangent and the signed next-term remainder. Positive square roots are enclosed by the adjacent outward decimal values. Set
+\[
+ T=\frac{-15+\sqrt{160\pi^2-375}}4,\qquad
+ a=-\pi+\sqrt{\pi^2+T},\qquad b=a+2\pi.
+\]
+Sine and cosine are evaluated with their Taylor sums through the stated degree and a bound $8^{402}/402!$ for the omitted remainder on the relevant interval. The regular spherical Bessel series is summed through $200$ terms. Its omitted terms have a geometric ratio bound
+\[
+ r_\ell=\frac{64}{402(2\ell+403)}<1,
+\]
+so the final retained term times $r_\ell/(1-r_\ell)$ bounds their absolute sum. Irregular spherical functions are obtained from their exact sine/cosine initial values and the three-term recurrence. This encloses every radial entry needed in the finite block and load check.
+
+Multiplication by $P_3$ is assembled with exact rational coefficients. The matrix and both real phase loads use the full trace composition and the exact resonant values at degrees $0$ and $3$. The first $32$ normalized shifted rows form the finite core. When bounding $I-P\mathcal B$, the columns through $40$ are retained, including the finite-to-tail block; the analytic tail bound supplies every remaining row. Thus the displayed contraction is a bound on the full operator. The Neumann argument then gives the two-sided infinite inverse with norm at most $\norm P/(1-q)$, where $q$ is the displayed contraction bound.
+
+For each endpoint, the two rational candidate vectors have support through degree $200$. The complete interval residual is evaluated through shifted row $203$; the complete monotone forcing tail supplies all remaining rows. Multiplying its supremum bound by $\norm P/(1-q)$ gives the stated full solution errors. The low compatibility rows are applied to the rational candidates and enlarged by their exact row-norm bounds times these errors. Directed multiplication and subtraction then enclose the determinant. The analytic proof, rather than the finite computation, establishes why the uncomputed tails and row denominators have the asserted bounds.
+
+The radial check evaluates the five displayed $\phi_\ell(b)$ with the same directed radial definitions. Their signs are respectively $+,+,-,-,-$. For $\ell\geq7$, the separate energy proof uses $\ell(\ell+1)>b^2$ and rules out a Dirichlet radial resonance. The exact algebra supplies the resonances $0$ and $3$. Thus there is no untested degree in the resonance assertion.
+
+The accompanying source implements precisely these operations. Its recorded successful replay reproduced every JSON field of the supplied seed certificate and radial certificate. The conservative decimal bounds in the proposition are strict widenings of those exact recorded intervals. They are not fitted constants or binary floating-point diagnostics.
+\end{proof}
+
+\subsection{Files and exact reproduction boundary}
+The portable packet contains \texttt{reproducibility/original\_certificates/} with the unmodified extracted seed source and the supplied isolated radial source. The executed copies are in \texttt{reproducibility/reproduction\_001/}. A transparent diff records the seed wrapper's portability change: an operating-system guard on the Windows extended-path prefix. No arithmetic, matrix coefficient, interval endpoint, iteration count or precision was changed. The radial source was copied byte for byte.
+
+Run \texttt{python reproducibility/run\_reproduction.py} from the packet root with a compatible Python~3 standard-library interpreter. The runner writes only into its reproduction directory and records timestamps, interpreter version, script and output hashes, exit codes, stdout and stderr. Preserve the delivered receipt before making a new run. The delivered runs used Python~3.12.14; both exited zero with empty stderr. The machine-specific interpreter location is confined to the private build record and is not required by the portable packet.
+
+The complete coefficient interval outputs are JSON files, not rounded manuscript tables. The main seed source hash is
+\begin{quote}\ttfamily\small
+cc32f77b473431b75868e8c4114987ca4dacb73036a9e234fd16981b3cf58d93.
+\end{quote}
+The unchanged radial source hash is
+\begin{quote}\ttfamily\small
+894579bf59e3528fd32f40cdc89b3d32526379c1a4b5c96c4305fca558d7254c.
+\end{quote}
+The manifest binds the portable copies, exact outputs and receipt. A separate earlier matrix implementation exists in the provenance record, with a disclosed prior exposure to author code; it is not represented here as code-unexposed or as a new replay. Other diagnostics were not rerun for this manuscript edition. None of the certificate records replaces the analytic local section, finite torus response or joint degree proof.

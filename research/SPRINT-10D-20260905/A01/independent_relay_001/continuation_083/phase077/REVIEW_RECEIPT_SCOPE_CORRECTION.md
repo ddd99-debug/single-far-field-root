@@ -1,0 +1,3 @@
+# Review receipt correction
+
+The 09:19 coverage table summarized R4 as having two independent reviews before the second complete written receipt was saved. GEOMETRY_ANALYSIS preproof reconstruction and full review are two records from ONE independent reviewer. PHYSICS had sent a substantive completion-of-checks message but its full bound receipt was still being written. Current table now says one completed full review and one in-progress receipt. The earlier table is preserved as DEPENDENCY_COVERAGE_TABLE_PRE_RECEIPT.md. This is status accounting, not mathematical rejection or service acceptance. Exact final receipts will be listed after they are actually read.

@@ -1,0 +1,11 @@
+# C118 post-archive actual resume — LOCAL observation
+
+Immutable private archive: 52d0461bb7dff49fc4d004d37ed95f0467fb75ca; sole parent dd1c01d1ab9afba4d86927998f8b404a08c9c816. Remote byte readback at 2026-10-06T09:13:23.934394+00:00 confirms every C118 allowlisted blob exactly; required research-policy CI success. PR91 remains draft/open/unmerged, Issue89 report https://github.com/ddd99-debug/single-far-field-root/issues/89#issuecomment-6013080657.
+
+Final supported read at 2026-10-06T09:15:22.855195+00:00: SAME topology Goal 01a0fb2c-a632-7ac3-bb69-45d6ec7d9611 paused; old Goal byte-equivalent paused. Objective, createdAt and Goal counters preserved. Control-plane paused counters are not a count of finite-session model execution or account usage. Current native turn completed and three current authors normal-close returned; owned model work finished. The readonly observer started no model turn and exited0. Thread loading state {'type': 'notLoaded'} is not global idle evidence. Backend/global queues/legacy34478 UNKNOWN and untouched.
+
+C118 remains AUTHOR_RESEARCH, with no useful new complete-vector bound, state or protected range and no original-p endpoint. CB/SC UNRESOLVED. First unpaid arrow and single recommended future research decision are in the frozen RESULT; no C119 or automatic scheduling. C117 and all old labels unchanged; fresh NOT_SUBMITTED, NOT_FORMALIZED.
+
+Only this local resume adds commit/readback and final observations; it is not self-referentially claimed inside its own commit. The frozen RESUME.md and actual native dispatch/lifecycle evidence remain unchanged. Read RESULT then topology_T023 full-vector, nonlinear-budget and lead006; do not replace their actual-class premises with an arbitrary trace inverse.
+
+C064, old evidence, canonical, original HEAD 006686eddaa0575e1fe113c3b28612000d0020ee and index df2c3183d3377a850d1c32ee3852552597572448d9ec554a0f759e177da0fc12 are preserved. The local/remote fork remains intentional. No force push, reset, merge, public release, expert contact, paid API/account/config/database change. Runtime recovery details are in FINAL_STAGE_READBACK.json; administrative tool failures are not math refusals. This finite batch is safely closed, not a new Goal completion.

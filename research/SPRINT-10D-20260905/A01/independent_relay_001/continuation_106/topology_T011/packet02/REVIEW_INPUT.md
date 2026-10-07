@@ -1,0 +1,3 @@
+# Exact revised review object
+
+Read STATEMENT and FULL_PROOF completely. Parts A/B and the internal torus source are byte-unchanged from packet01; verify this equivalence. Independently reconstruct new Part C including every reused energy interface, all traces, edges, cap modes, ODE and physical source limits. Bind the whole revised object, not just the added pages. Preserve your first report and write a separate revised-object report. No peer/service report is supplied or permitted. Do not author and self-accept a carrying repair. No prior verdict is a premise. Source-provenance notes are author material only.

@@ -1,0 +1,63 @@
+from pathlib import Path
+import copy, hashlib, json
+root=Path(__file__).resolve().parent
+bundle=json.loads((root/'transport_v2/SOURCE_BYTES.json').read_bytes())
+reports=json.loads((root/'transport_v2/REPORT_VALUES.json').read_bytes())
+def sha(raw): return hashlib.sha256(raw).hexdigest()
+files={f['id']:f for f in bundle['files']}
+hashes={}
+for f in files.values():
+    raw=(root/'restored'/f['restore_path']).read_bytes()
+    assert len(raw)==f['bytes'] and sha(raw)==f['sha256']
+    hashes.setdefault(sha(raw),[]).append(f['id'])
+differences=[]; leaves=0
+def compare(a,b,path):
+    global leaves
+    if type(a) is not type(b): differences.append([path,'type',type(a).__name__,type(b).__name__]); return
+    if isinstance(a,dict):
+        if set(a)!=set(b): differences.append([path,'keys',list(a),list(b)])
+        for k in a.keys() & b.keys(): compare(a[k],b[k],path+'.'+k)
+    elif isinstance(a,list):
+        if len(a)!=len(b): differences.append([path,'length',len(a),len(b)])
+        for i,(x,y) in enumerate(zip(a,b)): compare(x,y,path+'['+str(i)+']')
+    else:
+        leaves+=1
+        if a!=b: differences.append([path,'value',a,b])
+values={}; checks=[]; source_hash_checks=[]
+def source_hashes(value,path):
+    if isinstance(value,dict):
+        for key,v in value.items():
+            p=path+'.'+key
+            if key in ('source_sha256','code_sha256'):
+                source_hash_checks.append({'location':p,'sha256':v,'matching_payloads':hashes.get(v.lower(),[])})
+            source_hashes(v,p)
+    elif isinstance(value,list):
+        for i,v in enumerate(value):source_hashes(v,path+'['+str(i)+']')
+for row in reports['records']:
+    rid=row['id']
+    if row['encoding']=='complete_json_value': value=row['value']
+    else:
+        value=copy.deepcopy(values[row['base']])
+        for patch in row['replacements']:
+            obj=value
+            for k in patch['path'][:-1]:obj=obj[k]
+            before=len(differences)
+            compare(obj[patch['path'][-1]],patch['old'],rid+'.patch_old')
+            assert len(differences)==before
+            obj[patch['path'][-1]]=patch['new']
+    values[rid]=value
+    raw=(root/'restored'/files[rid]['restore_path']).read_bytes()
+    assert sha(raw)==row['raw_sha256']
+    before=leaves
+    compare(value,json.loads(raw),rid)
+    checks.append({'id':rid,'typed_leaves':leaves-before})
+    source_hashes(value,rid)
+special=[]
+for rid in ('S017','S045'):
+    raw=(root/'restored'/files[rid]['restore_path']).read_bytes()
+    special.append({'id':rid,'bytes':len(raw),'CRLF':raw.count(b'\r\n'),'bare_CR':raw.count(b'\r')-raw.count(b'\r\n'),'bare_LF':raw.count(b'\n')-raw.count(b'\r\n'),'trailing_bytes_hex':raw[-16:].hex()})
+report={'files':len(files),'distinct_payloads':len(hashes),'reports':len(checks),'typed_leaves':sum(c['typed_leaves'] for c in checks),'typed_differences':differences,'report_checks':checks,'embedded_source_hash_checks':source_hash_checks,'newline_checks':special}
+(root/'TYPED_TRANSPORT.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+print(json.dumps(report,indent=2))
+assert not differences
+assert all(c['matching_payloads'] for c in source_hash_checks)

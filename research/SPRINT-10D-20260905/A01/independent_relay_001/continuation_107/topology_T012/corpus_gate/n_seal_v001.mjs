@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const out='results/c018_topology/T012/corpus_gate';
+const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const names=fs.readdirSync(out,{withFileTypes:true}).filter(e=>e.isFile()&&!/^CHECKSUMS_v002\.sha256$|^N_SEAL_RECEIPT_v001\.json$/.test(e.name)).map(e=>e.name).sort();
+const lines=names.map(n=>sha(path.join(out,n))+'  '+n).join('\n')+'\n';
+fs.writeFileSync(out+'/CHECKSUMS_v002.sha256',lines,{flag:'wx'});
+const receipt={utc:new Date().toISOString(),script:'n_seal_v001.mjs',argv:process.argv.slice(1),file_count:names.length,manifest:'CHECKSUMS_v002.sha256',manifest_sha256:sha(out+'/CHECKSUMS_v002.sha256'),readback_exact:fs.readFileSync(out+'/CHECKSUMS_v002.sha256','utf8')===lines,version_policy:'Original required outputs and prior version manifests preserved without overwrite. Future revisions must use additional versioned files.'};
+fs.writeFileSync(out+'/N_SEAL_RECEIPT_v001.json',JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify(receipt));

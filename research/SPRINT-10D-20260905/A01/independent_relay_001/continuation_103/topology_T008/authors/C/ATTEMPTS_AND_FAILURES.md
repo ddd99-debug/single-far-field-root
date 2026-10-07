@@ -1,0 +1,11 @@
+# Bounded attempts and exact limitations
+
+1. The old slab's continuous coefficient map gives a genuine connected zero-set crossing after c/t extension, boundary winding -2 and explicit compact separation. This is OLD_LOCAL_COROLLARY. It supplies neither a new state nor a regular path, derivative budget or beyond-section boundary.
+2. The proposed compactness extension yields the actual source-specific outer enclosure under inner radius/area/forward budgets for t bounded below. A priori inner analytic/tail/core estimates on a continuing set are absent. This is missing evidence, not an impossibility assertion.
+3. The stronger all-t outer compactness claim is false on the old exact C101 concentric auxiliary states with b_n->infinity and bounded inner data. The family was deduplicated against the complete old proof; no new-state credit or connection to the selected local component is claimed.
+4. Closest-wall Taylor integration gives |partial_nu U|<=d M2/2. Neither a pointwise positive conormal nor a uniform M2 estimate beyond the chart was proved. A global L2 Gram estimate does not provide those quantities. No contact sequence was invented.
+5. The lead's definite mirror competitor was independently reconstructed. The actual deformed-shell parity spaces and full outgoing phases exclude its whole small geometry/source-center neighborhood for all positive t<=1. The physical estimates reduce all t to small t and then to incompatible seed phases. It is a restricted exclusion, not a main crossing.
+6. Dropping axial symmetry destroys the one-dimensional parity premise; dropping mirror symmetry destroys the shared-domain parity zero traces; dropping small z destroys the seed comparison estimate. At u=0 the limiting phase conditions are compatible, so this proof cannot simply cover that parameter. None is a fabricated counterpair.
+7. Generic literature retrieval did not supply a needed new mirror lemma. The needed spectral compactness was proved directly. The downloaded topology sources are background for the old-local corollary only; the failed anti-bot download is not a source.
+
+Known execution failures are recorded in COMMANDS_AND_RETURNS.md. The successful exact recurrence is a six-degree symbolic check with an analytic infinite-tail proof, not numerical scattering or an old-certificate rerun.

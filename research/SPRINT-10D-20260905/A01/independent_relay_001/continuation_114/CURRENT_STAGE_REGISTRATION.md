@@ -1,0 +1,1 @@
+C114 / topology T019, SAME Goal/native. Uneliminated complete real two-wall system with the full plane response, signed feedback, off-zero transport and prompt lineage. Entire U002 invertibility is a stress test, not a prerequisite for every continuation. No forbidden fresh or memory retry. No automatic C115.

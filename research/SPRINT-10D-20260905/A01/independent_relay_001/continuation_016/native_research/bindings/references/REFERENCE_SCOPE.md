@@ -1,0 +1,1 @@
+These are selected COMPLETE statements/proofs requested after your saved independent preliminary judgment. No old PASS is a premise. The current original target is unchanged. Read the full relevant proof, independently attack or reuse it, and choose your own next substantive mechanism. Source notes are provenance, not mathematical hypotheses.

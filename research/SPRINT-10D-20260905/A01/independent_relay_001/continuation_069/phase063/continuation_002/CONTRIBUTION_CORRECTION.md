@@ -1,0 +1,7 @@
+# Additive contribution correction: phase022 and phase063
+
+The exact phase022 S2 and complete P2 sections0–4 and6–7 were read in this continuation. Its section6 already constructs the localized functional i gamma_b eta_n perpendicular to the real outer normal multiplier, uses the actual separated-wall outgoing/Herglotz compact propagation, and proves nonclosed equal-Sobolev range and failure of finite-dimensional Fredholm repair. It expressly does not prove nonmembership of a required physical residual or exclude analytic-space methods. Its actual-whole-wall and auxiliary incidence-control hypotheses remain stated.
+
+Therefore the perpendicular-normal/compact-propagation mechanism in phase063 req2 is an antecedent, not a new mechanism. The independently accepted extensions are the specified arbitrary actual nonzero-residual background, all retained A/C walls plus real target motion, superalgebraic finite-loss rate, full physical Banach C2 remainder, and the exact complete N(E)-compatible test traces. These are actual scoped additions, not a solution of the required direction -T.
+
+All exact phase022 and phase063 submissions, returns, author acceptance and historical contribution prose remain untouched. This is a contribution-map correction, not a mathematical rejection. The current continuation now tests the ACTUAL needed T=0 on an explicit finite-symmetry shell and derives a required finite-amplitude geometric/interaction cost.

@@ -1,0 +1,7 @@
+# C119 researched route decision
+
+The stage tried actual joint source/wall differentiation BEFORE norms, an actual two-phase stress alternative, signed outgoing nonlinear flux, full two-width range lifting and a complete Laurent recovery alternative. These were actual derivations at the same S_b, not names/plans, fabricated candidates or arbitrary-direction disproofs.
+
+The first produced exact cancellation but retained two outgoing derivative terms. The second supplies necessary finite moment lower data but no evaluated obstruction or full upper response. The third exposes K's moving compatibility defect and keeps the radiative sign, without a useful cross estimate. Strong lifting uses OLD wider bounds; direct reconstruction sharpens a generic exponent but has not beaten the already paid actual-source baseline. The actual positive test step still has -(t_b s+s^2)F and full changing higher remainder. A formula or arbitrary small old step does not enlarge the whole old state/input/complex coverage.
+
+Unique decision: freeze this joint-transport/strong-recovery mechanism at the documented quantitative boundary and stop automatic expansion. No new Taylor order, generic preconditioner, two-row refinement, weaker norm, changed label/radius or renamed missing estimate is the default next task. No C120 is started. This is a strategic researched boundary, not a theorem of physical nonreachability or general uniqueness.

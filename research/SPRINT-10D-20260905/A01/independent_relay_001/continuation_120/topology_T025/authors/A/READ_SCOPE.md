@@ -1,0 +1,19 @@
+# A actual read scope
+
+FULL current controlling packet: data/c018_topology/T025/refs/USER_TASK.md, USER_AUTHORIZATION.md; root BOUNDARY_C120.json; results/c018_topology/T025/STATIC_OBJECT_AND_ORIGINAL_SOURCE.md. Current visible author dispatch and steering were retained in the live conversation. INPUT_MANIFEST_C120.json was parsed as metadata and targeted aliases selected; the initial whole display was truncated and is NOT claimed as a full semantic read.
+
+FULL mandatory recovery under inputs/c120/C119: RESULT.md, RESUME.md, RESUME_POST_ARCHIVE004.md, PAUSE_HANDOFF.md, FINAL_STAGE_READBACK.json, ROOT_MATHEMATICAL_ADJUDICATION.md, ROOT_READ_SCOPE.md, ROUTE_SELF_REVIEW.md, VERIFICATION_DISPOSITION.md. These are recovery/scope facts, not mathematical premises of A004/A005.
+
+FULL local skills: .agents/skills/obtain-immediate-conclusions/SKILL.md and .agents/skills/construct-counterexamples/SKILL.md. The current explicit denied-tool boundary overrides their generic MCP invocation prescriptions; no denial was retried or bypassed. No skill outside this workspace was read.
+
+FULL exact old statements: inputs/c108/priors/C104/p005_STATEMENT.md; inputs/c108/priors/C102/p005_STATEMENT.md; inputs/c107/corpus_text/91721dbfa835af3576e376c9d103295860e70e55.txt (C083 scoped static selection statement); inputs/c107/corpus_text/100ef7f05d20d71c9e32342dba13141531f5f0e6.txt (C097 A confocal/control statement). Only the last supports the targeted global proof navigation; the other old statements are scope screens and no premise is imported from them.
+
+PARTIAL exact used old proof: inputs/c107/corpus_text/d8f1be2585dbfb473eaaccebdb572f655985c3f3.txt, FULL sections1–5 (lines1–187), section7 and scope section8 (lines208–277). Section6 (finite controls) and the last restatement were not read as proof premises. The used sections include complete angular definitions, plane projections, outgoing flux/Wronskian, confocal high-order exclusion and the exact full-sphere exterior Fredholm argument. Blob SHA256 from the C107 index is 24c81a0c4610818614ab75db376b1ab4e22067e4b6ce41f6c639be3e8db50348; current bytes are bound in READ_BINDING.json. No historical verifier verdict is a premise.
+
+FULL index guidance: inputs/c108/C107/CORPUS_INDEX_USAGE.md. C107 CLAIM_INDEX/BLOB_INDEX were parsed/searched for exact relevant headings and alias metadata only. The broad first rg output was truncated and remains NAVIGATION_ONLY. No corpus rebuild, exhaustive semantic audit or global novelty search occurred. The actual prior bodies named above, not index labels, supplied used facts.
+
+FULL current collaborators: lead001 through lead005 (actual filenames in their directory); authors/B/003_AXIAL_SOURCE_MOMENT_OBSTRUCTION.md; authors/C/001_EARLY_PRIOR_AND_PHASE_CORRECTION.md, 002_CONTINUOUS_SOURCE_FINITE_JETS_AND_EXACT_RADIATION.md, 004_ALL_ORDER_GLOBAL_WALL_AND_SOURCE_COST.md, 005_NEAREST_PRIORS_AND_PHYSICS_COMPARISON.md. C003 was not separately read; its graph statement was read/reconstructed through lead003. No claim to have independently read all old proofs reported in C005. C081's stronger phase theorem is contextual/reuse and not needed in the A004/A005 support proof.
+
+Transient local read errors: refs/BOUNDARY_C120.json did not exist and root inventory resolved BOUNDARY_C120.json. Two guessed lead/B note filenames did not exist; the actual inventory filenames were then read. These were ordinary missing-path errors, not tool-approval denials, and no mathematical fact was inferred from them. The initial A output directory did not exist and was created by the first authorized file write.
+
+No external path, account/configuration file, Git/GitHub state, Goal API or private hidden transcript was read. No public retrieval/tool search denial was retried. Current source use is wholly local and analytically reconstructed; worldwide firstness is UNKNOWN.

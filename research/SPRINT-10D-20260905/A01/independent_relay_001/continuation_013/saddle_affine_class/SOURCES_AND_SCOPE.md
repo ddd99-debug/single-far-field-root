@@ -1,0 +1,13 @@
+# Sources and read scope
+
+This is a fresh local derivation prompted by root's explicit restricted quotient A(p,z) for the saddle y1^2-y2^2 and its uncertain sign. The surrounding task context includes the still separate M81 graph packet and the original fixed-plane obstacle problem. No M81 candidate or verifier verdict is a mathematical premise of this packet; no private history is misrepresented as unseen.
+
+No literature search, external network request, third-party PDF/HTML/full-text download, Rethlas request, helper request or further agent was used in this bounded task. No public primary theorem is being attributed without reading. There is therefore no third-party text to export or source download to hash.
+
+The elementary foundations used here are: the one-variable holomorphic identity theorem and its successive application to a real product box; convergent entire Taylor expansions and Cauchy coefficient bounds; differentiation of compact distributional Fourier pairings; the ordinary divergence theorem on a disk; elementary circle/disk moments by polar integration and integration by parts; uniqueness for a regular linear ODE away from S=0; and smooth spherical-harmonic completeness/Fourier injectivity for compact-sphere distributions. Their precise roles, signs, normalizations, order assumptions and relevant arguments are given in PROOF.md. No Paley-Wiener converse, moving-boundary Dirichlet theorem, Bessel asymptotic, support-convolution theorem or unproved global common-factor result is imported.
+
+The convergent series Phi_k could be related to a standard special function, but no such name, identity or zero asymptotic is needed as a premise. The disk integral and its normalization are derived directly by moments. The claim about positive real zeros is only simplicity and discreteness, proved by the displayed ODE; the packet makes no unsupported claim about their number or locations.
+
+The complete standard-library source and genuine stdout/stderr are included. The recorded Python executable is the already installed bundled runtime. Counts are exact rational polynomial/moment tests; no claim of independent native or formal proof verification is made. Root may submit the complete statement, full proof and these full supporting records to its separate fresh verifier after reading them.
+
+All new files are original work in .runtime/c013_saddle_exploration/. The freeze script uses this directory as its manifest base, covers every final file except CHECKSUMS.sha256 itself and writes no self-referential receipt. Earlier frozen author or verifier namespaces and public materials remain unchanged.

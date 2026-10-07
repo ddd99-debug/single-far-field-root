@@ -1,0 +1,5 @@
+# C112 route decision and terminal contribution
+
+The principal/tail route produced a quantitative one-sided remainder but no noninherited finite-feedback lower bound. The actual source route gave an exact phase t cancellation and full monopole formula, yet its useful costs still require old radial-deviation and high-solve control. The nonlinear/geometry route protected beta from paid finite displacement and retained the complete physical residual class; it did not bound the required displacement. Two controls alone cannot repair every legal predicted wall error, but the old full shape solver remains valid in its old domain. None proves physical impossibility or an enlarged protected set.
+
+Keep C111's simple root, both local graphs and its SECTION-generated M2. Stop treating re-centering, same-germ overlap, old tangent correction or tail cutoff existence from the old inverse as M3. Sole proposed next decision under a new finite authorization: a signed lower estimate for the actual finite Schur feedback with all tail return/source costs retained. No automatic next stage. CB/SC remain unresolved; original unit plane is not reached.

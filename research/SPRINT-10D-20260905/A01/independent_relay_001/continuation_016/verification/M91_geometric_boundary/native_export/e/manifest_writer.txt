@@ -1,0 +1,17 @@
+"C:\\Users\\dell\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe" -Command '$auditDir = (Resolve-Path -LiteralPath '"'results/20260910T101454Z_0a1dce9c3f6f').Path
+"'$auditFiles = @('"'prompt.md','RESULT.md','STATE_DELTA.json','DEPENDENCY_GRAPH.mmd','statement_checks.json','reference_checks.json','verification.json','ball_audit/BALL_AUDIT.md','ball_audit/exact_ball_check.py','ball_audit/exact_ball_check.log','ball_audit/CHECKSUMS.sha256')
+"'$auditHashLines = foreach ($auditRelative in $auditFiles) {
+  $auditPath = Join-Path $auditDir $auditRelative
+  $auditHash = (Get-FileHash -LiteralPath $auditPath -Algorithm SHA256).Hash.ToLowerInvariant()
+  "$auditHash  $auditRelative"
+}
+[System.IO.File]::WriteAllLines((Join-Path $auditDir '"'CHECKSUMS.sha256'), "'$auditHashLines, [System.Text.UTF8Encoding]::new($false))
+$auditOutput = Get-Content -LiteralPath (Join-Path $auditDir '"'verification.json') -Raw | ConvertFrom-Json
+if ("'$auditOutput.verdict -ne '"'correct' -or @("'$auditOutput.verification_report.critical_errors).Count -ne 0 -or @($auditOutput.verification_report.gaps).Count -ne 0 -or $auditOutput.repair_hints -ne '"'') { throw 'Final JSON contract mismatch' }
+foreach ("'$auditLine in (Get-Content -LiteralPath (Join-Path $auditDir '"'CHECKSUMS.sha256'))) {
+  "'$auditSplit = $auditLine -split '"'  ',2
+  if ((Get-FileHash -LiteralPath (Join-Path "'$auditDir $auditSplit[1]) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $auditSplit[0]) { throw '"'Checksum mismatch' }
+}
+[pscustomobject]@{ FinalJson='verified'; Verdict="'$auditOutput.verdict; CriticalErrors=@($auditOutput.verification_report.critical_errors).Count; Gaps=@($auditOutput.verification_report.gaps).Count; ChecksummedFiles=$auditFiles.Count; ResultDirectory=$auditDir } | ConvertTo-Json -Compress' in G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\verification
+ succeeded in 242ms:
+{"FinalJson":"verified","Verdict":"correct","CriticalErrors":0,"Gaps":0,"ChecksummedFiles":11,"ResultDirectory":"G:\\RH_A01_20260908_001\\publication\\research\\SPRINT-10D-20260905\\A01\\independent_relay_001\\.runtime\\verification\\results\\20260910T101454Z_0a1dce9c3f6f"}

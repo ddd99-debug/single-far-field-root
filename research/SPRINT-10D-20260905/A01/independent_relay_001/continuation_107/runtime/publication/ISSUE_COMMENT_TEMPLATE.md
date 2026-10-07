@@ -1,0 +1,12 @@
+<!-- A01-C107-T -->
+C107 is saved at **NO_NEW_TERMINAL_BRIDGE**; CB/SC remain **UNRESOLVED**.
+
+The readable uploaded Git scope was frozen outside the original worktree. All thirteen C106 items received scoped decisions: B operator reuse is old, B off-wall response and unequal far fields are old corollaries; the Mosco/compact-inverse method and amplitude normalization are standard. Eight A/C items remain NOVELTY_UNRESOLVED. Source enumeration/92,886 extracted units and 36 FULL/9 PARTIAL source reads are not whole-corpus semantic or world-first certification. Three alias-minimum errors have an additive, independently Git-checked metadata overlay; initial/frozen records are retained.
+
+One finite nonaxisymmetric genus-two whole-connected pair was tested with the original coefficient-one plane and all walls/modes. It is CB, not SC; R is not certified zero/nonzero/small. Source-specific full real phase elimination, its positive regularization, and the actual joint adjoint did not produce a smooth full correction with a legal nonlinear cost. Fixed positive regularization fails by an old-source corollary only; this does not exclude all joint controls or nonlinear roots. No P1/P2/new D, current correctness reviewer/fresh, or Lean promotion.
+
+First unproved arrow: actual complete forcing -> smooth real all-mode joint correction with compatibility at normal-data zeros and useful nonlinear positive-gap cost. Recommended sole decision: stop this mechanism's automatic extension pending separately authorized genuinely new source-specific full-range/cost evidence; no C108.
+
+Same topology Goal is actually paused; old Goal unchanged/paused, all three roles closed, main process exited normally. C064, the original index/fork, frozen evidence/configuration, canonical and PR91 merge state are preserved. Backend/global queues UNKNOWN.
+
+Exact archive: [RESULT](https://github.com/ddd99-debug/single-far-field-root/blob/{{HEAD}}/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_107/RESULT.md), [C106 comparison](https://github.com/ddd99-debug/single-far-field-root/blob/{{HEAD}}/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_107/C106_NOVELTY_MATRIX.md), [corpus index reconstruction](https://github.com/ddd99-debug/single-far-field-root/blob/{{HEAD}}/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_107/corpus_archive/INDEX_RECONSTRUCTION.json). Archiving or CI is not mathematical acceptance.

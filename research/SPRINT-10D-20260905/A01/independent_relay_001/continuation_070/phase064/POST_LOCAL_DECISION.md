@@ -1,0 +1,9 @@
+# Actual post-result decision
+
+Both complete fresh requests have now returned and their entire exposed reports have been read. A-D and I-III are accepted only at their separate exact scopes. The stage did not stop upon request1's local correct: it constructed and checked the Green-tangent extension, tested the direct outgoing repair, derived the full extra-response cancellation, identified an actual finite common geometry rather than a fictitious seed, and derived the appropriate nonzero-T correction equation for any next study.
+
+The stopping reason is a researched mechanism boundary. The two selected designs now have physical support/cumulative-cost exclusions in their stated regimes; the specified Green repair fails, and allowing an arbitrary extra value solve only returns the existing actual shape response. No matched base, controlled near-root, or solved full actual-direction equation remains in these calculations to continue as an executable exactification. Repeating closed-spectrum tuning, small finite-mode residuals or arbitrary extra W would not change that equation. This does not require the next idea to be prevalidated and does not establish all-route impossibility.
+
+ONE recommended next decision: choose the specified finite nonzero-residual Green-generated exact-doublet configuration as an actual base and test the full unitary -T equation in ACTUAL_NONZERO_DIRECTION, with real common-wall control and cumulative admissible cost. A hypothetical matching base or a free outgoing correction is not an acceptable substitute. This recommendation is not dispatched in a later phase.
+
+Original alternative UNRESOLVED. No legal endpoint or quantitative terminal-reachability guarantee has been obtained. Both requests are complete with no pending helper or verifier; the eight-hour boundary has not been exhausted. Root owns archival and actual Goal pause. No automatic continuation, background wakeup or publication is promised.

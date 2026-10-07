@@ -1,0 +1,7 @@
+# A3 initial judgment
+
+RH_MODE=RETHLAS_ONLY. HISTORY_AWARE assignment; first read COMMON_INPUT and original input, then local direct-proving skill. No current sibling drafts read. Backend identity UNVERIFIED.
+
+The full physical target remains unresolved. The bounded support task concerns only the exact second Bernstein endpoint. Initial mathematical route: preserve both complete obstacle direct problems; certify an outgoing derivative candidate from its whole-wall residual plus the error in the CURRENT field normal derivative. A first-order field trace certificate alone need not control that normal derivative; an explicit exterior Rellich estimate may supply an L2 normal derivative bound from an H1 boundary residual, and reciprocity may convert L2 derivative boundary error directly to far-field error. This could close the otherwise apparent loss of one Sobolev derivative. For finite steps, test the actual direction using the residual of the transported outgoing finite field on the displaced whole wall and an explicit second-order Taylor integral, rather than an abstract operator norm. No sphere-base replacement, no deletion of signed layers, and no finite-mode equality as terminal target.
+
+First independent executable test after reading carrying data: recover the actual current direction and calculate its radial amplitude, derivative bounds, and directional wall-residual Taylor majorants from exact decimal strings. These determine whether the available trace-to-far-field constants leave a genuine descent margin.

@@ -1,0 +1,13 @@
+# Final root scope read — C074
+
+At the actual safe boundary the original native execution001 returned exit_code0 with the same UUID01a09429-b8f7-78d0-977a-047ebcf47f70. No new author execution is requested. Both actual requests completed; there is no pending verifier. The final process probe and immutable checksum gate are performed separately before archiving.
+
+Root read the final native RESULT, additive RESUME, final errors/repairs, exact second statement, complete exposed second report and input/return binding. The second request separately covers A-C: the whole orthogonal closed-contact period condition with nowherezero twist, the full repaired finite torus family including the balanced parameter, and the actual joint two-response exclusion neighborhood. The original problem remains UNRESOLVED. No field through solids, all-class reduction, controlled near-root or numerical value of the response constants is inferred.
+
+Earlier complete core/dependency reads remain recorded in ROOT_READ_CHECKPOINT and ROOT_DEPENDENCY_READ. Req2 includes the exact complete req1 statement/proof and carrying C033/F040, and the archive verifier rechecks these byte inclusions. Both actual returned reports say correct with no critical errors or gaps. Root frozen snapshots were rechecked at 2026-09-21T15:50:43.862240+00:00 and bind unchanged51360-byte and78512-byte complete proofs to their actual dispatch/return records. The return does not echo the proof, and no private verifier transcript or raw HTTP wire provenance is claimed.
+
+The return-binding preparation error was an unsupported eval call, repaired by using the existing documented direct-code interface. No security setting, service, permission or native verification was changed. Failed patches, delayed read-only lookup and preflight arithmetic corrections are separately retained, not counted as mathematical rejections or repeated verifier calls.
+
+ATTACK, finite-composition cumulative cost and later recommendations remain AUTHOR_RESEARCH outside blanket fresh acceptance. The local helicoid countertest rules out promoting leading-jet phase locking to whole-field fixed phase. No next phase is dispatched. Publication/remote readback/final actual Goal pause confirmation are still subsequent root actions, not preclaimed here.
+
+The root readiness reader initially stopped because req1's native dispatch uses `inputs` while req2 uses `input`. The reader was repaired to recognize the exact observed singular field too; both original dispatch records and all input/return bytes remain unchanged. This is a root archive preparation error, not a mathematical rejection, changed request or additional verifier call.

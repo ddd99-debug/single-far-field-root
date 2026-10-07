@@ -1,0 +1,9 @@
+# Exact directed prior correction, after reading the original
+
+The outer root subsequently FULL read the C081 B4 original proof staged at inputs/c107/corpus_text/6732cfb7aca00c08ed38d11fc765c205435104c2.txt. Its displayed statement and sections 2–6 already cover bounded GLOBAL nonzero components of an actual original-plane field, arbitrary rough zero boundaries, unbounded single-valued phases via atan(phi), and nonzero phase periods. The accompanying foundations are a separate required dependency, not falsely claimed fully read in this correction.
+
+On any actually matched two-wall shell each nonzero component is separated from the rest of the original field's nonzero set by whole zero walls, so the C081 scope is the proper predecessor to the preliminary phase screen. ROOT_DISCOVERY_OBSERVATION001's proposed cutoff improvement and the native phase-lift calculations are NOT a new phase theorem. Their original bytes remain untouched. Author C independently found and read the same exact prior and its full foundations, with scope recorded in authors/C/003_PRIOR_ALERT_AND_FAILED_SHORTCUTS.md.
+
+No old verdict is used as a proof premise here. The direct original text establishes the closest prior relation; scope beyond its exact hypotheses is not inherited. A nonzero phase period is possible for an actual Helmholtz field and is not a contradiction to original-plane scattering. That observation changes the live route: stop further phase-lift polishing and test the genuinely complex-zero source generator and full Cauchy target instead.
+
+The new B004/B005 radiation-phase screens have been FULL read at author level. Their farfield subsequence arguments retain the original incident term, all full angular farfields and the fluid connected domain; they require an open fluid identity, not just zero wall traces. No new geometric exclusion, matching state, independent mathematical acceptance or firstness is asserted by this note.

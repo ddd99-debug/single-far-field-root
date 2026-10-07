@@ -1,0 +1,13 @@
+# Actual finite-stage operations
+
+- Read the CURRENT bounded USER_INSTRUCTION first (the first oversized display truncated; the complete bounded read followed before reasoning), then the staged handoff/self-review and PR95 RESULT/REUSE_MAP. Read the unchanged original input. Initialized existing native memory with same problem/session; no new Goal/master.
+- Narrow candidate-location and targeted historical proof checks only. No second whole-wall physical candidate identified in the selected058/PR95 records. No wholesale B/history replay or new WEB import as premise.
+- Saved NEXT_ACTION before substantive chamber derivation. Native theorem search and public primary web retrieval executed. Downloaded the mathematical primary PDF locally and used the existing Poppler extractor. No package or environment change.
+- Existing verifier health GET succeeded, explicitly model gpt-6-astra / reasoning_effort ultra. Hidden backend UNVERIFIED. No setting/service change.
+- Materialized exact S/P/req1 with the full read F. One ACTUAL native verify_proof_service call started2026-09-19T17:14:54Z. The tool schema exposes only statement/proof; the prescribed3600-second timeout is the existing native contract, not a newly set argument. No attempt to add unsupported tool arguments or modify transport. Actual return/final status is recorded separately when available.
+- A read-only search for the transport definition in likely workspace-local paths found no definition; src/,mcp_server.py,server.py were absent, giving rg exit1. This does not prove a transport failure or a different timeout. No outside installation/configuration source was inspected.
+- During review, completed the actual translated-ball whole-wall defect and full outgoing-response repair in ATTACK. No numerical solver, finite fit, interval arithmetic certificate or Lean build was needed or claimed.
+- One accidental placeholder write outside the allowed current workspace was immediately deleted. Exact error/scope is retained in FAIL. No predecessor or external research/configuration was read or modified. This error prevents an unqualified assertion that every write stayed within the phase.
+- No support agent/B/WEB/second master, Goal/control/Git/PR/Issue/policy operation, installation/upgrade/restart, account/model switch, purchase/reset or paid API occurred. One finite phase only; all redispatch remains paused.
+
+Dates are actual UTC tool observations. The local date is2026-09-20 Asia/Shanghai. Publication is outer-owned; C064 remains held under the supplied bounded-stage instruction. No publication observation was refreshed or acted on.

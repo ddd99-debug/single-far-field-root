@@ -1,0 +1,3 @@
+# C027 continuation
+
+Original Goal ACTIVE/UNRESOLVED. Read frozen native_phase_013 RESULT/RESUME/NET/ACCEPT and complete S/P/req1/resp1 plus SV/PV/reqv/respv. Both actual submissions are correct, zero errors/gaps, only for the scoped original-plane current and phase tests and necessary bounded smooth chamber condition. req2 is unsubmitted. ATTACK/SPLIT remain author-only. A two-ball union is one obstacle and its regular zero ring is not a whole wall. No new general distinct-pair gap was closed. Actual failures and repairs are preserved. Phase014 resumes the same independently configured Astra/ultra native session toward the complete original physical target. B remains paused; no Goal or control change.

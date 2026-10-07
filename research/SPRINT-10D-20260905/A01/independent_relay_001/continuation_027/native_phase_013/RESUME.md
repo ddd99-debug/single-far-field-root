@@ -1,0 +1,17 @@
+# Phase013 terminal research resume
+
+CHECKPOINT. Same problem_id c018_original/C018_NATIVE_LEAD_001 and original Goal UNRESOLVED. RH_MODE=RETHLAS_ONLY, DeviceA, contract A_INDEPENDENT_RELAY_V1_20260908. Configured Astra/ultra roles; unexposed backend identity UNVERIFIED. No live verifier or computation remains. Do not rerun initial judgment/B review or modify any earlier frozen phase.
+
+Read RESULT, NET, ACCEPT, actual S/P/req1/resp1 and SV/PV/reqv/respv. Both complete native submissions returned correct with0 errors/gaps. The second verifier independently executed N128 and reproduced the deterministic output. BIND checks the exact source/request/response strings and exact appended cert2/c2. No verdict or hash substitutes for obtaining the proof when applying either result.
+
+Strongest new physical facts: exact original-plane small deformed balls have negative J dot d but no exterior zeros; the actual mixed normal-phase coefficient is -6/5. Every nonzero component of an assumed bounded smooth whole-zero chamber for any original field must have a nonzero phase period, by the bounded atan test with boundary and arbitrary-zero cutoffs. The exact ONE obstacle consisting of the radius5/k balls at +/-8d/k has a genuine exterior period+1 around the certified circle in dimensionless meridian coordinates (rho,z)=(4.089043275649315,-2.330427025184324). Both full boundary systems and all omitted modes are certified. The circle is a regular codimension-two zero set, not a second wall or a same-data pair.
+
+Actual vortex request is reqv. S2/P2/req2 are UNsubmitted drafts. cert0 is the failed original evaluator, cert the first success, cert2/c2 the positive-tail version actually submitted. Preserve every version. audit.py's first checksum error was a wrong anchor for a workspace-relative old inventory; audit1 preserves the diagnostic and audit2 correctly checks601 frozen-result entries unchanged. No older file was changed.
+
+Read ATTACK and SPLIT as later author-only applications, outside both verdicts. The phase cut produces an actual current flux which cannot be deleted. A C1-small field near the regular ring cannot carry a smooth added zero-wall patch. Removing either ball also requires a regular continuation which the explicit all-degree nonresonance check blocks. These tests do not rule out distant walls, other geometries, rank-degenerate fields or arbitrary nonnested pairs.
+
+The current/phase route reached a researched impasse after these actual tests. Do not replay universal forward current, universal trivial phase periods, or treat a vortex as a whole wall. No new global repair has been obtained. The canonical affine/exponential-gap families, full prescribed first field and nonzero-parameter entire-incidence problem remain unexcluded; if returning there, obtain their full frozen carrying proof rather than importing a summary.
+
+First open ORIGINAL physical arrow: Realize a second distinct admissible whole zero boundary with the same fixed-plane far field and valid physical exterior continuation.
+
+Reproduction must copy scripts into a new permitted audit/output directory before execution, since they write beside themselves. REPRO.md records the installed interpreter and exact computational scope. No support agent, B, services/settings/model, installation, paid API, quota, Goal/control, Git or publication action occurred. Root handles publication and any final nonauthor audit.

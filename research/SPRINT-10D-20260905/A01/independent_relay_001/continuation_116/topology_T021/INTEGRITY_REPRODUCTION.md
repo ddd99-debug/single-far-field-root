@@ -1,0 +1,9 @@
+# Integrity reproduction and scope
+
+No certificate or scattering computation is needed to reproduce the byte checks. VERIFY_INTEGRITY.ps1 rehashes the exact928 initial source entries, checks each closed author/reviewer and frozen packet's own checksum list, and parses current JSON. It writes only the current INTEGRITY_REPORT. Run it only after reviewer records exist; it intentionally fails if a completed role's checksums are missing. Do not run role-owned artifact-building scripts against frozen role directories: some write their outputs.
+
+SEAL_STAGE.ps1 checks the recorded owned-process completion, generates the current root CHECKSUMS and immediately reads every selected hash back. Its root exclusions are CHECKSUMS.sha256, FINAL_READY.json and SEAL_ACTUAL_RETURN.json to avoid circular hashes. FINAL_READY separately binds the checksum list, seal receipt, selected mathematical documents and process record. Subdirectory checksum files and frozen packets ARE included in the root list.
+
+For read-only reproduction after closeout, parse CHECKSUMS.sha256 and compare SHA256 of each listed relative file. Do not rerun SEAL_STAGE or rewrite FINAL_READY. The old initial source report and individual author source manifests distinguish bytes from complete semantic reads. Hash equality does not verify a proof, and neither scripts attest Goal or remote archive state.
+
+The only mathematical executable in this stage is B's tiny exact_phi4_check.mjs, with literal stdout. A reproducibility run, if separately desired, should use a byte-identical copy in a new current reproduction directory and a new output file; do not overwrite author evidence. The original program's isolated exit code was not separately captured, which is retained as a metadata limitation. No need to rerun it for this closeout.

@@ -1,0 +1,17 @@
+# Terminal-oriented route review at the saved boundary
+
+Original problem UNRESOLVED. No exact pair or complete general uniqueness proof exists in this stage. The accepted proofs control or obstruct actual physical T, not a sampled wall, free cavity load, finite residual surrogate or fixed obsolete adjoint.
+
+The construction arm did gain something: full local trace F decrease at exact positive M, including the exceptional first-order-degenerate case through its complete second physical response. The old first-order cone, small-body/IFT and outgoing tools were reused at exact scopes; nonlinear output density and a legal endpoint were not inferred. The data-specific finite-parameter feedback remains author-level and has no integrated cost bound.
+
+The cost arm moved beyond a generic compactness slogan. Genuine compatible full-wall inputs show a quantitative nonlinear obstruction to a uniform Lipschitz inverse with fixed finite Sobolev loss. Phase022's old perpendicular compactness mechanism is credited, not renamed. This result is not an impossibility proof for the particular actual direction -T.
+
+A complete non-simple D4 shell was then constructed rather than pretending that an E=0 countertest was a viable design. Its actual doublet parity enabled a finite-ball nonattainment proof. An explicit finite off-plane asymmetric common obstacle was tested; planar blocking and three-dimensional admissibility alone did not solve its wall constraints. The subsequent all-order angular grading and full-series continuation excluded every common shape within a growing support, without merely tuning that aperture's angle. Finally the exact two-background response system showed that rigidly relocating any fixed template cannot repair the near-annular construction for sufficiently small template-dependent epsilon.
+
+This changes the implementation decision: finite retained balls and fixed-template relocation here are excluded, not merely missing a numerical root. It does not show that all larger changing common geometries fail. The maximum-support inequality is necessary, not sufficient; one remote ball is a countertest to sufficiency. The series radius is guaranteed, not proved maximal. Infinite packings still require an actual smooth open-obstacle limit, connected exterior and convergent full physical response.
+
+No moving-geometry uniform J→T control, accumulated descent theorem, admissible distinct endpoint or reduction of general comparison geometry was obtained. Full-class uniqueness and a true original-plane counterpair remain open. Exact-M is a proved local tool, not an unchangeable original-problem axiom.
+
+ONE next decision: change to a nonperturbative shell without the forced planar parity, first establishing its complete actual E,N(E),Q. This avoids continuing the concrete mechanisms just excluded while leaving other possibilities honestly open. It is a route recommendation, not a second controller, automatic next phase or invented candidate.
+
+Five actual fresh requests completed, four scoped correct and one wrong. Rejected and repaired bytes remain distinct. Author-only seam/feedback/contact notes, operational errors, actual acceptances and canonical status remain separate. Formalization NOT_RUN; original NOT_COVERED. Stop reason is the researched mechanism boundary after executed follow-through, with time and ordinary account usage remaining. No task was stopped merely at the first local verdict or to await a preverified new idea.

@@ -1,0 +1,12 @@
+# Source and dependency map
+
+- Original authoritative input: data/c018_original/C018_NATIVE_LEAD_001.md, read after the current staged instruction/boundary. Same problem/session/native memory retained. No new INITIAL_JUDGMENT by lead.
+- Stage authority: staged_continuation/terminal_stage_20260920/USER_INSTRUCTION.md and BOUNDARY.json, read completely first. No new dispatch after2026-09-20T14:59:11Z. Actual outer Goal paused.
+- Targeted history/navigation only: same-problem native memory queries saved in memory_flow.json/memory_candidates.json; phase033 statement, phase059 RESUME and staged PR95 RESULT where locally available. These locate scope/candidates, not carrying proof premises. No actual complete original-plane second-wall candidate was found in that narrow check; the present D/rD pair is developed here.
+- Phase049 classical ball continuation was disclosed in the current task/history and to support. Support's workspace filename search found no exact local phase049 file. P Section1 supplies the complete needed argument independently and labels it reconstructed antecedent content. No outside provenance path was opened and no historical PASS is a premise.
+- Fresh submitted proof: S.md/P.md = SUBMITTED_STATEMENT/PROOF exact LF UTF-8 bytes, bound in INPUT_BINDING.json. All carrying arguments are included in P. No numerical output or external theorem is required by it.
+- U_TRANSPORT, U_FIELD_SPECIFIC, U_FINITE_ACTION: lead AUTHOR_RESEARCH outside req1. Eastwood primary context is scoped in LITERATURE.md; massless conformal symmetries are not imported into positive-frequency Helmholtz.
+- transplantation/: one bounded independent configured Astra/ultra support, all actual exact algebra code/logs and primary retrieval records retained. Its completed report was read by lead. Only arguments actually reproduced in submitted P receive any eventual req1 scope; support consensus or all its notes do not inherit a verdict.
+- C_NONSpherical_TEST: lead downstream author derivation; exact selected claims are rewritten fully in submitted S(B-C)/P Sections4–5. It supplies auxiliary eigenfields, not an original field.
+- search_eigenfield.json: native targeted retrieval after direct construction. Local analytic boundary extension and harmonic ellipsoid hits do not imply global positive-frequency continuation. Their full proofs were not read or used; they are not premises.
+- No Git/GitHub/control/Goal/account/service/settings mutation, outside-workspace history read, B/WEB research dispatch, new master or formalization.

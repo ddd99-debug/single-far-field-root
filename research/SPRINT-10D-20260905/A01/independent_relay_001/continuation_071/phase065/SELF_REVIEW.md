@@ -1,0 +1,11 @@
+# Final scope review
+
+The original unit plane is fixed before every construction. Rotation and scale are recorded in the statements; no incoming coefficient is adjusted. Only scattered fields and shape responses are outgoing. All A/C walls are exact, and B is only the target of U_(A union C). Its moving trace retains both transport and area terms. Exact common-wall representations solve the full old/new layer system.
+
+No full-class reduction is claimed. Request1's neighborhood, half-turn condition for its physical corollary, and small positive-ball amplitude bound are genuine hypotheses. Request2 assumes a fixed nested construction background and a nonzero whole trace, not a matched seed or stationarity. Three real radii preserve total radius and one actual scalar first derivative; these constraints do not replace the full objective, which is controlled through the complete Hessian and full-response remainder. Zero radii occur only in the analytic coefficient calculation, never as an admissible endpoint.
+
+Constants have the dependence stated in the proofs. In request1 they are not uniform at the collapsing doublet/singlet gap. In request2 the directions and old background are fixed before large R/small b; no uniformity as directions coalesce or as old geometries change is asserted. Parameter cost is not automatically a global smooth geometric cost. Positive mass intervals do not imply exact mass preservation or a compact family.
+
+Post-local-result decision actually executed: tested symmetry breaking, exact finite moment realization, first-order-null nonlinear repair, loss of symmetry in iteration, and a conservative changed-background cost sequence. The first root arrow is still unproved, and the saved floor/cost estimates do not supply it. No new guaranteed near-root, exact second wall, original same-data pair or full-class uniqueness claim appears.
+
+Both exposed reports and exact bindings were read and checked. Prior submissions/dependencies and actual errors are retained byte-for-byte. There are no pending native verification requests or helpers at closeout. No Git/Goal/service/account operation or new installation. Terminal grade CHECKPOINT; original UNRESOLVED.

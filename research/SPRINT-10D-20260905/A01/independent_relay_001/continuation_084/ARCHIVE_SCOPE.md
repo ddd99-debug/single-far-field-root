@@ -1,0 +1,16 @@
+# Exact C084 archive scope
+
+The sole fresh service verdict accepts only immutable I(A-C), II(1-5), III and the exact complete submitted proof. It does not accept original uniqueness, a first same-data pair, a general reduction to rotational chambers, an approximate finite-mode claim, or a controlled endpoint. Candidate headers inside frozen submitted modules record their submission-time status and are not rewritten after the return.
+
+Two separate native nonauthor reviewer contexts supplied bound reviews. The verifier report's internal review count is not an observed backend census or additional native child count. The R2 complete auxiliary fixture and full actual repair are separately reviewed and outside the fresh statement. Later author follow-through is separately bound to its actual reviews; it does not inherit fresh acceptance.
+
+Preserved failures include R1's unsupported whole-component continuation, its missing-package test, the lead's actual R2 normal-orientation error, R3/R4 version refinements, ring proof precision refinements, the pre-dispatch preparation syntax failure, and the false raw-farfield inference for an offset axis. The latter was rejected by an actual nonauthor review and repaired using the exact centered phase. No fresh mathematical rejection occurred in this stage. Tool errors, author failures and informal review findings are not relabeled as service rejections. Earlier evidence remains frozen.
+
+Complete selected current-stage proofs, statements, attempt records, real reviews, actual returns, exact bindings and minimal historical dependencies are copied without transformation. Byte-identical duplicate author/reviewer/dependency aliases are recorded in root_checks/EQUIVALENT_SOURCE_MAP.json; distinct proof versions and actual failed drafts remain. Some submitted preparations are not separate dispatched requests. Exact computation outputs with excluded log/raw suffixes use byte-identical safe .txt aliases rather than weakening the privacy guard.
+
+No private transcript, model reasoning, credential/configuration, raw retrieval, downloaded full paper, or internal ROOT_CONTROL is copied. The user attachment is retained as authorized task input, not a mathematical premise. No worldwide priority claim is made. The old filled-domain topology, compact source moments and phase035/059 methods retain their antecedent status.
+
+The publication guard was narrowly adapted to accept the actual fresh.pending field while still requiring explicit integer zero and all exact native identity/terminal checks. Thirteen isolated synthetic schema checks met their expected outcomes; these are administrative tests only. Native files and counters were not rewritten to pass that guard. C064, the local/remote divergence, canonical evidence and PR merge state remain untouched.
+
+The native final inventory initially enumerated zero payload files; the invalid inventory and checksum file are preserved beside the explicit corrected manifest and repair explanation. The root document writer separately stopped rather than overwriting the already prepared PR title; the intended title and compact pointer were verified unchanged, and only the still-placeholder Issue text was completed. These administrative failures and exact repairs do not alter mathematical evidence or external state.
+

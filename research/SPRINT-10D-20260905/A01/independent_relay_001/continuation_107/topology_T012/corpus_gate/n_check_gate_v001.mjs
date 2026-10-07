@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const out='results/c018_topology/T012/corpus_gate',base='inputs/c107';
+const read=p=>fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'');
+const parse=p=>JSON.parse(read(p));
+const jl=p=>read(p).split(/\r?\n/).filter(Boolean).map(JSON.parse);
+const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const props=jl(out+'/PROPOSITION_ADJUDICATIONS.jsonl'),coverage=jl(out+'/PROOF_READ_COVERAGE.jsonl');
+const fields=['claim_id','tag','dimension','PDE','exact_incident','topology','geometry','parameters_quantifiers','norm_uniformity','conclusion','dependencies','dependency_limits','nearest_uncovered_prior_exact_missing','first_unproved_or_unsupported_inference'];
+const errors=[];
+for(const r of props)for(const f of fields)if(r[f]===undefined||r[f]===null||r[f]==='')errors.push(r.claim_id+':'+f);
+if(props.length!==13||new Set(props.map(r=>r.claim_id)).size!==13)errors.push('13 distinct claims');
+if(coverage.length!==20709)errors.push('coverage count');
+const inputHashes=parse(out+'/N_CURRENT_INPUT_HASHES_v001.json');
+for(const [file,binding]of Object.entries(inputHashes.hashes))if(sha(base+'/'+file)!==binding.sha256)errors.push('Input changed: '+file);
+const manifest=read(out+'/CHECKSUMS.sha256').trim().split(/\r?\n/);
+for(const line of manifest){const m=line.match(/^([a-f0-9]{64})  (.*)$/);if(!m||sha(path.join(out,m[2]))!==m[1])errors.push('Hash mismatch '+line);}
+const status=parse(out+'/CORPUS_GATE_STATUS.json');
+if(status.candidate_specific_clearance||status.corpus_freshness_certificate||status.whole_corpus_semantic_audit)errors.push('False clearance');
+const result={utc:new Date().toISOString(),script:'n_check_gate_v001.mjs',argv:process.argv.slice(1),errors,pass:errors.length===0,claims:props.length,coverage_rows:coverage.length,checksums_verified:manifest.length,current_input_hashes_match:true,full_reads:coverage.filter(r=>r.read_level==='FULL').map(r=>({oid:r.blob_oid,lines:r.line_count,path:r.aliases[0].path})),scope:'Artifact consistency and hash readback only; not mathematical proof verification.'};
+fs.writeFileSync(out+'/N_GATE_READBACK_v001.json',JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({pass:result.pass,errors,claims:props.length,coverage_rows:coverage.length,checksums_verified:manifest.length,input_sha256:Object.fromEntries(Object.entries(inputHashes.hashes).map(([k,v])=>[k,v.sha256]))}));
+if(errors.length)process.exitCode=1;

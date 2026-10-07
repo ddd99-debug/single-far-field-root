@@ -1,0 +1,13 @@
+# Phase018 terminal resume
+
+SAME problem/session/Goal, original UNRESOLVED. This phase is CHECKPOINT, not original completion. New files stayed under phase018; append-only native memory was used. All mathematical roles configured Astra/ultra; unexposed backend UNVERIFIED.
+
+Read RESULT, NET, ACCEPT and exact S/P/req1/resp1. Actual verifier correct, zero errors/gaps, complete carrying certificate replay reported. BIND records exact strings and both response representations. No active verifier or computation remains at this save. Original nonauthor final audit has not occurred.
+
+Strongest accepted increment: actual full h_n has signed leading term K kappa_n C^n/(2n-1)!!, C=b/q, K=-beta/[v gamma q(beta-alpha q^3)], with O(1/n) relative-scale error. At least one parity survives. Laurent A_n has scale C/2; outer B_n <=constant 30^n/n!. Therefore dot T(bw)=2qw[h_a(J(qw))-q h_b(J(w))] has an essential singularity at 0. Only the common finite-pole Schwarz-composition domain is excluded. Do NOT infer source singularity, failure of actual physical walls, or original uniqueness.
+
+Subsequent ATTACK and SECTOR are author-only. The annular conformal velocity (A) preserves both full normal velocities, with q'_0=(A0-qB0)/b. It is holomorphic on C minus0 and univalent on each fixed compact annulus for sufficiently small t. The true pulled-back PDE is div(Y grad u)+Y|Phi'|^2u=0. Ring-kernel endpoint collision divisors are unchanged by the common univalent Phi. Classical reflection applies only on strict off-axis sectors in the author test; the product-domain coefficient denominator vanishes at tau=is,sigma=-is. No uniform axis or actual density estimate is proved. Do not count this as a nonlinear path or another accepted theorem.
+
+Exactly one first open physical arrow: a nonzero-parameter real-wall/outgoing solution of (N), or justified coupled replacement preserving complete prescribed first field and globally entire incidence. The exact coefficient-one plane endpoint is still downstream. NEXT_TEST proposes an actual outgoing-field source-annulus estimate including the regular-singular axis, followed by the genuine coupled residual inverse; no arbitrary density or bounded-shell substitute suffices.
+
+Chronology: phase017/inputs packet was delivered during phase017; its later missing-note was acknowledgment error. CHRONOLOGY corrects this without changing frozen records. DEPS_BIND distinguishes raw source bytes from normalized embedded text. Do not rerun phase017 writer scripts or phase018 writep.py/finish.py over a future frozen packet. Preserve all requests, responses and author tests. The compact history comparison remains bounded; no whole-history restart, B work or new support agent is needed.

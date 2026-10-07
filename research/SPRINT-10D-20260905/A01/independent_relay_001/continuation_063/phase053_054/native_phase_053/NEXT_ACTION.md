@@ -1,0 +1,15 @@
+# Phase053 proposed physical test
+
+Same session01a09429-b8f7-78d0-977a-047ebcf47f70, DEVICE=A, RH_MODE=RETHLAS_ONLY, mathematical lead and existing verifier gpt-6-astra/ultra, backend UNVERIFIED. Original Goal ACTIVE_UNRESOLVED.
+
+Exploratory claim: a joint real deformation of the reached inner radial wall, enclosing target radial wall and separated common outside component can cancel the COMPLETE complex target trace of the SAME unit-plane old-obstacle response while preserving a positive shell-field mass. This is an unproved construction hypothesis, not an existence assertion. The immediate finite test is whether the full response Jacobian admits a useful simultaneous complex correction that survives an independent re-solve and does not merely attenuate the field.
+
+Physical implication if eventually made exact: if one actual outgoing field U=exp(iz)+s is zero on the WHOLE inner wall and common component, and also on the WHOLE enclosing target, then D_inner union C and D_target union C are an exact same-plane pair. Strict inner containment, separation from C, smooth one-sided walls and connected exteriors must all be retained. Exact scaling/rotation is required to return k=1,d=e3 to the fixed original k,d. No components or sources can be deleted.
+
+Unproved premises: useful actual seed; complete old-boundary response and trace/derivative norms; all-mode control of the nonlinear correction; geometry/topology bounds; an attained exact whole-wall zero. The phase052 single-component star-shaped estimate is not an estimate for this two-component exterior. No implicit actual-path or inverse assumption is made.
+
+Difference from phase052: all three geometries change together; the common component is not just enlarged at fixed target. The response is re-solved on both old blocks at every evaluation and every derivative perturbation. A shell-mass constraint and checks of real and imaginary trace changes distinguish phase cancellation from shadow attenuation. The old pressure-order claim, scalar moments and independent cavity coefficients are not used.
+
+Decisive hostile tests: compare the predicted complete complex correction with an independently re-solved response; inspect both old traces and the full sampled target separately; check geometry separation and mass; compare frozen-response derivatives against the full response derivative so no interaction block is omitted. If cancellation only appears by losing mass, violating geometry or growing the old-wall residual, reject that step. Finite samples, source/ring quadrature and floating optimization remain diagnostics, not a theorem or a physical pair.
+
+Before execution the original input, phase052 RESULT/ACCEPT/NET/RESUME/REJECTION/ATTACK/FAIL and BOTH complete exposed returns were read. Req1 remains rejected wrong1critical1gap; req2 accepted only S2(A-C). The author-reported timing of the earlier repair is not independently established by the outer observation. Initial independent judgment and B comparison are not restarted. A native search for a general angular/spectral shortcut returned no applicable full-class implication, and that shortcut is not adopted.

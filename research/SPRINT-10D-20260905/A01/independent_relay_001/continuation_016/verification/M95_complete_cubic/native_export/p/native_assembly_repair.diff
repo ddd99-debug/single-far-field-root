@@ -1,0 +1,12 @@
+--- native assembly_archive/finalize_audit_v1.py
++++ native finalize_audit.py
+@@ -21,7 +21,8 @@
+     path = MEMORY / (name + ".jsonl")
+     if not path.exists():
+         return []
+-    return [json.loads(line)["record"] for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
++    entries = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
++    return [entry.get("record", entry) for entry in entries]
+ 
+ statement_checks = read_channel("statement_checks")
+ reference_checks = read_channel("reference_checks")

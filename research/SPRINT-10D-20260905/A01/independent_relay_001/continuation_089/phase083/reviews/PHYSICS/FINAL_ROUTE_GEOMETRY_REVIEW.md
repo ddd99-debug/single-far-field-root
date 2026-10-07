@@ -1,0 +1,13 @@
+# Exact geometry audit of the selected larger and post-update route
+
+The carrying inputs and exact arithmetic are bound in `final_route_geometry_checks.json`; the reviewer source and raw log are preserved. This audits actual decimal-rational endpoints already produced, without accepting any pending P512 physical response certificate.
+
+The selected route has seven endpoints and six steps: the baseline, the four earlier steps, the width4 endpoint reached directly from case4, then one post-update correction. The width3.2 endpoint belongs to a separate branch and is not inserted into this route or its accumulated cost. All exact beta arrays agree between the lead files, complete side controls and A2 local certificate fixtures. The stored exact eta arrays are genuine rational endpoint differences; floating discovery eta displays are not used.
+
+Every endpoint lies in[-1/5,9/5]^18. Each connecting coefficient segment lies in the same convex box. Thus all previously independently reconstructed uniform geometry bounds still hold on every whole segment: complete smooth radial walls, positive own-center and origin support, global reach>3/(20k), fixed support, individual/common radial access, and exclusive-ball distinctness. The poles at upper/lower coefficient faces create no geometric singularity. The physical material velocity is the radial polynomial divided by k, with normal projection at most its modulus; Bernstein positivity bounds its maximum by the coefficient sup norm.
+
+The two added coefficient sup costs are exactly2 and817663844506709/2000000000000000, in normalized coordinates. The accumulated bound for the six-step selected path is exactly8454811863307847/2000000000000000, then divided by k physically. It is a bound for the time integral of the maximum material speed of the pair, not the sum of both wall norms.
+
+At both added endpoints the positive origin-axis directed width is exactly4/k. The opposite width lower bound is exactly20000000000000001/(5000000000000000 k), which is slightly larger than4/k. The floating display4.0 for both does not change this exact statement. These are lower bounds from actual origin rays; a global maximizer is not asserted. Both exceed pi/k, so neither of the checked origin-width upper-bound hypotheses applies there. No spectral converse, exhaustion of all classical criteria, or absence of every other uniqueness obstruction follows. In particular the separate width3.2 angular-energy certificate has different beta data and cannot be transferred to these new endpoints by assertion.
+
+Physical residual, derivative and nonlinear error constants remain the subject of their exact completed field certificates and final statement. Geometry alone supplies none of those constants.

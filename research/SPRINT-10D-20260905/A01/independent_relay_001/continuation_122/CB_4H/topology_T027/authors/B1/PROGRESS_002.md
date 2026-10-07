@@ -1,0 +1,15 @@
+# B1 substantive progress 002
+
+UTC observation 2026-10-07 02:42:41; save follows it. Lead read DERIVATION_001 and correctly identified its diagonal derivative as old standard screening. That result is not being expanded or claimed as a matching gain. The theta graph has no independently analyzable finite feedback beyond the generic whole scattering map; it is abandoned as the active device, not claimed physically impossible.
+
+The ONE active device change is to a finite thick shell, a central fluid chamber, and two finite fluid tunnels. The material is one solid torus. All walls and transitions enter the physical field. Both outer geometries differ. Work now separates: (i) exact full transverse transfer through finite straight portions, (ii) actual whole chamber and exterior responses including rounded transitions, and (iii) a source-specific test of purported finite-channel closure.
+
+New calculation: if BOTH Dirichlet and axial Neumann data on one circular straight-tunnel section have finite transverse Dirichlet spectral support, separation of variables produces a finite sum of entire cylindrical Helmholtz modes. Unique continuation on the actual connected exterior makes that sum equal the actual U everywhere on that exterior. Its axial asymptotics cannot be exp(ikz)+O(1/|z|), since every transverse eigenvalue is positive. Therefore the actual coefficient-one-plane solution has infinite Cauchy spectral support in every such straight tunnel. This statement retains evanescent modes and will be proved in detail before use.
+
+Additional exact test: a tube wall which is an open segment of an infinite analytic cylinder entirely lying in the opponent's accessible fluid forces the opponent's zero trace to propagate to infinity on that cylinder, contradicting p+O(1/r). This rules out the naive globally wider-bore shifted-shell variant, not all shell devices. The frozen device must therefore include narrowed lips so no such unbounded accessible cylinder is silently assumed.
+
+Sources read now: complete C033 exposed-component proof including finite-boundary-order lemma and rational-angle proof; C096 scoped statement and proof through all T/P/G/F mathematical components (the terminal repeated statement remains navigation); C095 physical_realization.tex partially read due a display omission, no carrying result imported; C108 PRIOR_COMPARISON targeted lines and full H006 bounded source followthrough. No current C122 peer output read.
+
+Public search 001 used one generic query about acoustic cylindrical waveguide/evanescent-mode DtN. Returned infinite-waveguide and screen papers are not the actual finite exterior object. No result imported and no paper yet used as a premise. Arguments/results will be saved in PUBLIC_RETRIEVAL_001.json. Denied MCP endpoints remain uncalled.
+
+First open arrow: source-specific simultaneous closure of the full chamber/tunnel/exterior response for a finite nondiagonal shell pair. The derived finite-mode obstruction does not establish that closure or refute the pair.

@@ -1,0 +1,9 @@
+# Prior correction to ROOT_RESEARCH_PROPOSAL_001
+
+Preserve the original proposal unchanged. At 2026-10-05T16:48Z root completely read existing C104 author C PROOF corpus blob 80e2fef5e381da2dcf779d69a439a0db9c0715e1 and STATEMENT d194f26eef2c0c8ca96812ce057fb7f70edfda35, via the native C107 corpus aliases. PROOF SHA256 b599688b4a67ce52f68294c7c2a2c521e00245e78119cbba889d28e70d00f8ec.
+
+Its sections 2-4 already contain the real/imaginary independence, smooth-Herglotz matched-kernel zero, and single complex matched incidence line; section 5 already gives source injectivity and a state-specific lower geometry cost. The current proposed including-control substitution is a direct old proof consequence when the complete axial shell eigenspace dimension-two premise holds, because added Q1/Q2 remain smooth Herglotz waves. It is not a new main C116 mechanism.
+
+Important carrying scope: this particular author C PROOF explicitly ASSUMES complete axial dimension2 at the actual state in section1. Sections1 and5, as read here, do not prove that the current unchanged t_b has that multiplicity. The text distinguishes full3D8 separately but provides no seed multiplicity certificate in this file. Do not use a task or source assertion to fill the actual-state spectral premise. If another exact C104 original proves the seed or a nearby domain, cite that separate source and verify the present state's membership; no new seed replay is needed merely for this already-old frozen-wall route.
+
+No old acceptance status is changed. These C104 author statements are AUTHOR_RESEARCH, NOT_SUBMITTED, as their original headers record. The root proposal's unverified premises are not promoted. It gives no new augmented state, zero-control state, protection or original-plane endpoint. Moving-wall source-specific drift and full cumulative costs remain the researched open arrow.

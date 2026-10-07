@@ -1,0 +1,52 @@
+"""Seal this run's immutable review artifacts; exclude the live native log."""
+from pathlib import Path
+import hashlib
+import json
+
+ROOT = Path(__file__).resolve().parent
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+receipt = json.loads((ROOT / 'OUTPUT_WRITE_RECEIPT.json').read_bytes())
+payload = json.loads((ROOT / 'verification.json').read_bytes())
+assert payload == receipt['payload']
+assert receipt['write_tool_result']['status'] == 'ok'
+assert set(payload) == {'verification_report', 'verdict', 'repair_hints'}
+assert payload['verdict'] == 'correct'
+assert payload['verification_report']['critical_errors'] == []
+assert payload['verification_report']['gaps'] == []
+assert payload['repair_hints'] == ''
+required = ['RESULT.md', 'STATE_DELTA.json', 'DEPENDENCY_GRAPH.mmd',
+            'verification.json', 'REPLAY_COMPARISON.json',
+            'SOURCE_CHECKS.md', 'AUDIT_MEMORY_SNAPSHOT.json',
+            'replay_logs/execution.json', 'replay_logs/stdout.txt',
+            'replay_logs/stderr.txt', 'restored/RESTORATION_RECEIPT.json']
+for name in required:
+    assert (ROOT / name).is_file(), name
+assert (ROOT / 'RESULT.md').read_text(encoding='utf-8').startswith(
+    '# Fresh M105R proof verification\n\nTerminal verdict: PROVED')
+replay = json.loads((ROOT / 'REPLAY_COMPARISON.json').read_bytes())
+assert replay['head_rows_checked'] == 630 and replay['m5_rows_checked'] == 123
+assert all(row['complete_json_equal_except_permitted_timestamps'] for row in replay['comparisons'])
+excluded = {'CHECKSUMS.sha256', 'log.md'}
+rows = []
+for path in sorted(ROOT.rglob('*')):
+    if not path.is_file():
+        continue
+    assert path.resolve().is_relative_to(ROOT)
+    name = path.relative_to(ROOT).as_posix()
+    if name in excluded:
+        continue
+    rows.append((digest(path.read_bytes()), name))
+manifest = ROOT / 'CHECKSUMS.sha256'
+with manifest.open('x', encoding='utf-8', newline='\n') as handle:
+    handle.write(''.join(value + '  ' + name + '\n' for value, name in rows))
+for line in manifest.read_text(encoding='utf-8').splitlines():
+    value, name = line.split('  ', 1)
+    assert digest((ROOT / name).read_bytes()) == value, name
+print(json.dumps({'status': 'OUTPUT_VERIFIED_AND_CHECKSUMS_SEALED',
+                  'files_hashed': len(rows),
+                  'verification_sha256': digest((ROOT / 'verification.json').read_bytes()),
+                  'checksum_manifest_sha256': digest(manifest.read_bytes()),
+                  'excluded': ['CHECKSUMS.sha256 (self)', 'log.md (live native transcript)']},
+                 indent=2))

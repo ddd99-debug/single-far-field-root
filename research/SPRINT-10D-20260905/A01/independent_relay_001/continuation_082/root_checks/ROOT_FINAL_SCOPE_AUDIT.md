@@ -1,0 +1,13 @@
+# Root post-return scope adjudication
+
+Object: exact C082 req1 statement987eb8827b91ee6d7f971a42b6f26b69e23ecd2fca7c861c0aa7a54f424145bd and complete proof7b31816287f930aca1b9d201b8df7e8fae9f2c8d2002694425a9fd7afd419c15, plus actual structured return4eb00c4857a9d07c8f4a5656326a5b7578addd2662c4d578cb150824c52bb952.
+
+The outer root read the complete carrying proof and exact returned statement/report, the separately bound analytic and physical reviews, and the physical limitations. The root did not author the submitted A-C proof. It did provide operational coordination and separate abstract/topological countertests; that exposure is disclosed. This is a final scope adjudication, not a new fresh-context verifier, a replacement for the actual service call, or a relabelling of pre-service reviews as post-service audits.
+
+The material commutator retains the actual outgoing Eulerian responses and all moving-wall traces. Equality of derivative data gives equality only on the unbounded common exterior, which suffices for the whole rough comparison trace. The distance cutoff uses vanishing boundary-layer measure without a quantitative collar rate. Separate real weak tests yield every Gram entry. Semidefinite strain gives a vanishing directional derivative of the compact H1 zero extension and hence zero by line slicing, contradicting the nonzero physical field. The quotient constants follow from ||u||_k=sqrt(2)k||u||_2. Matched-base frequency differentiation cancels the differentiated outgoing-kernel terms; individual frequency derivatives are not used as homogeneous outgoing fields. The fixed-unit-plane scaling identity gives the stated dilation slope.
+
+No additional gap was identified within the exact A-C scope. The returned statement is byte-identical to the submitted one. The actual service report says correct with empty critical_errors and gaps. The first still-unproved original implication is that these tangent/quotient constraints exclude an isolated fixed-frequency same-data pair; they do not.
+
+The root also read the complete final component-switch proof and its two scope repairs, the cup all-order proof and exact-degree justification with its independent replay/review, and the separate nonrigid/range/signed-mass audits. They remain AUDIT_FINDING_ONLY or AUTHOR_RESEARCH as marked; no service status is extended to them. The root will publish the exact failures and dependencies without promoting the original target or canonical state.
+
+Disposition: publish a CHECKPOINT with original UNRESOLVED; no complete original proof, physical counterpair, controlled near-root or Lean formalization. Original and separately accepted historical evidence is unchanged.

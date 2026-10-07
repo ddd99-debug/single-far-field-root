@@ -1,0 +1,9 @@
+# B role and exposure — append-only
+
+2026-10-02, first entry. B is one bounded AUTHOR in c018_topology/T004, not lead or nonauthor. RH_MODE=RETHLAS_ONLY. Requested gpt-6-astra / ultra; backend UNKNOWN. Same topology/native identifier as the task packet, not independently inspected through Goal APIs. No fork, nested agent, review, verifier, Goal, Git, GitHub, account, database, configuration, service, installation or model-test action. Device B remains paused by instruction. All B writes are confined to this directory and append-only native T004 memory. No other author's mathematics has been read as of this entry.
+
+History visibility: task packet plus explicitly requested C069 indexes and relevant inverse proof; local mathematical skills. C069 verdict descriptions were encountered in indexes, but no verdict is a premise. C069 complete req2 physical inverse proof was independently read, including full outgoing/rough-data and shape-response appendices. The continuation002 rejection explains the complete-background kernel correction. Its geometry-specific spectral/support results are not imported.
+
+Operational lookup corrections: BOUNDARY_C099.json is at workspace root, not T004.refs. C069 continuation002/CONTRIBUTION_CORRECTION.md is mentioned by an index but is not staged. These are missing-path observations, not mathematical failures. Root subsequently staged PRE-N2; it will be read before any use. No stale C097 instruction overrides current C099 bounded role.
+
+Search: native theorem search returned five unrelated/insufficient items; none is a theorem dependency. Public web queries used only general published terminology (shape derivative adjoint/range and quantitative Runge approximation); no private candidate was uploaded. Useful primary sources are to be downloaded/read locally before reliance.

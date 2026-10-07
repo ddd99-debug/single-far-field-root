@@ -1,0 +1,18 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const base='results/c018_topology/T010',src=path.join(base,'packet01'),out=path.join(base,'packet02');fs.mkdirSync(out,{recursive:true});
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+for(const n of ['STATEMENT.md','DEPENDENCIES.md','SOURCE_BINDING.json'])fs.copyFileSync(path.join(src,n),path.join(out,n),fs.constants.COPYFILE_EXCL);
+let p=fs.readFileSync(path.join(src,'PROOF.md'),'utf8');
+p=p.replace('This optional quantitative seed-domain proof agrees with A003\'s generic','This optional quantitative seed-domain proof agrees with Part III\'s generic');
+p=p.replace('Use all definitions from A\'s PARAMETER_REGULARITY_PROOF_001:','Use all definitions from Part I:');
+p=p.replaceAll('as in A\'s finite-C2 proof','using the fixed-width construction made explicit in Part IV');
+p=p.replaceAll('from A\'s Lemma 5','from Part V');
+p=p.replace('First open arrow remains the actual legal zero-control branch/analytic-arc premise. No G2, t=1 endpoint or original CB/SC conclusion follows.','The actual zero-control arc premise used in this part was proved in Part VI. No G2, t=1 endpoint or original CB/SC conclusion follows.');
+p=p.replaceAll('the lead\'s positive sign and source-centering formula are correct','the displayed positive sign and source-centering formula agree');
+p=p.replaceAll('in C001 remain required','in Part VII remain required');
+p=p.replaceAll('The lead\'s bound with the additional nonnegative I(t0,t1)','The bound with the additional nonnegative I(t0,t1)');
+fs.writeFileSync(path.join(out,'PROOF.md'),p,{flag:'wx'});
+fs.writeFileSync(path.join(out,'ASSEMBLY_RECORD.md'),'# First independent-review object\n\nPacket01 is retained as the initial unreviewed assembly. Packet02 changes only explicit internal cross-references and replaces the inherited conditional differentness paragraph with its actual Part VI arc dependency. No theorem hypothesis or conclusion changes. build_packet01.cjs and build_packet02.cjs reproduce every extraction/substitution. All author originals are preserved.\n\nNo peer or service verdict is supplied to first reviewers. Internal historical proof sources can contain historical certificate descriptions; disclose them, and use only their mathematical proofs/data. SOURCE_BINDING identifies every source byte. BM1988 full PDF/text are LOCAL_ONLY and are read locally by pointer; they are not copied into this packet or intended archive.\n\nThe complete proof includes all carrying new mathematics and full internal proof/data dependencies. The exact old certificate programs and outputs are supplied without a new replay or inherited acceptance.\n',{flag:'wx'});
+const files=fs.readdirSync(out).sort().map(n=>({name:n,sha256:sha(fs.readFileSync(path.join(out,n))),bytes:fs.statSync(path.join(out,n)).size}));
+fs.writeFileSync(path.join(out,'CHECKSUMS.sha256'),files.map(x=>x.sha256+'  '+x.name).join('\n')+'\n',{flag:'wx'});
+console.log(JSON.stringify({time:new Date().toISOString(),packet:out,files},null,2));

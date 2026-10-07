@@ -1,0 +1,7 @@
+# Author scoped acceptance, actual req1
+
+Actual native verify_proof_service returned correct with zero critical errors and zero gaps for exact S/P(A-D). Read its complete returned report and inspected the complete proof, carrying F and certificate. The two returned structured representations are equal and the returned full statement equals the submitted statement. HEALTH explicitly reported gpt-6-astra and ultra; hidden backend remains UNVERIFIED. Preserve exact req1 and every response representation unchanged.
+
+I accept ONLY (A)-(D): actual cubic six-passage/full triple-mode geometry; six real controls of the actual outgoing Schur real part; exact radiative Gram and plane evaluation; actual fixed-plane excitation with two independent normalized phases; full target/mass/source conclusions; and the SAME tuned closed target's splitting and failure. The two critical boundary points are zeros of the complex normal trace, not stationary points of its angular scalar components.
+
+The proof itself carries acceptance: the complement removes the entire eigenspace; physical lift volume sources remain; real/imaginary outgoing matrix parts are linked; the plane vector is evaluated, not prescribed; and the actual target spectrum is tested. The fresh independent agreement corroborates those steps but is not substituted for them. Original uniqueness/counterpair remains ACTIVE/UNRESOLVED. E and NONAFFINE are outside this verdict. No formalization or final original-scope nonauthor audit is claimed.

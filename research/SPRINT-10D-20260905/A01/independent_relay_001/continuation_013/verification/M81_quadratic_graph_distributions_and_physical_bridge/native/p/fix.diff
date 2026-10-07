@@ -1,0 +1,64 @@
+--- preparer_attempt1/export_m81.py
++++ final/export_m81.py
+@@ -183,11 +183,19 @@
+  assert cap(original_arithmetic)==cap(src('continuation_013/graph_trace/support/check_exact_algebra.py'))
+  arithmetic_originals={'first_original_private':info(original_arithmetic),'staged_public_same_bytes':True}
+  # Parsed output comparison is explicit; exact differing serialization is retained.
+- comparisons=[]
++ comparisons=[];result_diff=''
+  for supplied,fresh in [('GRAPH_CHECKS.json','computations/GRAPH_CHECKS.json'),('PARABOLOID_INTEGRALS.json','computations/PARABOLOID_INTEGRALS.json'),('EXACT_POLYNOMIAL_CHECKS.json','helper/EXACT_POLYNOMIAL_CHECKS.json'),('EXACT_ALGEBRA.json','helper/EXACT_ALGEBRA.json')]:
+   p=src(next(r['path'] for r in spec['append_complete_files'] if Path(r['path']).name==supplied));q=run/fresh
+-  assert jr(p)==jr(q)
+-  comparisons.append({'supplied':info(p),'native':info(q),'parsed_json_identical':True,'byte_identical':cap(p)==cap(q)})
++  a=jr(p);b=jr(q);different=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k)]
++  if supplied=='EXACT_ALGEBRA.json':
++   assert set(a)==set(b) and different==['script_sha256']
++   assert a['script_sha256']==digest(cap(src('continuation_013/graph_trace/support/check_exact_algebra.py')))
++   assert b['script_sha256']==digest(cap(run/'helper/check_exact_algebra.py'))
++   assert a['check_count']==b['check_count']==16 and a['all_equal'] and b['all_equal']
++  else:assert a==b
++  result_diff+=diff(cap(p),cap(q),'supplied/'+supplied,'native/'+fresh)
++  comparisons.append({'supplied':info(p),'native':info(q),'parsed_json_identical':a==b,
++    'all_differing_top_level_fields':different,'all_mathematical_result_fields_equal':True,'byte_identical':cap(p)==cap(q)})
+  replay=jr(run/'computations/REPLAY_RUNS.json');assert [x['returncode'] for x in replay]==[1,0,0]
+  assert b"AttributeError: 'float' object has no attribute 'numerator'" in cap(run/'computations/check_graph_mechanisms_v1.py.replay.stderr.txt')
+  assert not (run/'computations/V1_ATTEMPT.json').exists()
+@@ -270,7 +278,7 @@
+   'files':files,'excerpts':excerpts,'private_raw_sources':private,'source_inventory':inventory,
+   'jsonl_selection':jsonls,'memory_comparisons':memories,'review_record_counts':counts,
+   'run_binding':binding,'manifest_observation':manifest_observation,'source_pdf_manifest':source_manifest,
+-  'byte_observation':bytes_observation,'complete_code_diff':code_diff,'complete_memory_diff':memory_diff,
++  'byte_observation':bytes_observation,'complete_code_diff':code_diff,'complete_result_diff':result_diff,'complete_memory_diff':memory_diff,
+   'core_binding':core_binding,'external_session_bindings':external,'session_operation_records':session_records,
+   'native_statement_records':len(statements),'native_deduction_steps':sum(len(r.get('steps',r.get('deductions',[]))) for r in statements),
+   'native_reference_records':len(references),'helper_records':len(helper),
+@@ -281,7 +289,9 @@
+  'NATIVE_MANIFEST_CHECK.json':'p/manifests.json','BYTE_OBSERVATION.json':'p/bytes.json','CODE_SOURCE.diff':'p/code.diff',
+  'MEMORY_SOURCE.diff':'p/memory.diff','CORE_BINDING.json':'p/core.json','CORE_SOURCE.diff':'p/core.diff',
+  'SOURCE_SNAPSHOT_BINDING.json':'p/snapshot.json','COUNTS.json':'p/counts.json','README.md':'p/readme.md',
+- 'SCOPE_AUDIT.md':'p/scope.md','PREPARER_SOURCE.diff':'p/preparer.diff','build_final_spec.py':'p/buildspec.py'}
++ 'SCOPE_AUDIT.md':'p/scope.md','PREPARER_SOURCE.diff':'p/preparer.diff','build_final_spec.py':'p/buildspec.py',
++ 'RESULT_SOURCE.diff':'p/result.diff','PREP_ATTEMPT_1.json':'p/attempt1.json',
++ 'export_m81_attempt1.py':'p/attempt1.py','PREP_FIX.diff':'p/fix.diff'}
+ def payload_for(plan):
+  payload=materialize(RELAY,plan['files'],plan['excerpts']);rows=list(plan['files']);out=src(plan['destination_relative_to_relay'])
+  for n,target in META.items():
+@@ -308,6 +318,8 @@
+   jout('EXPORT_PLAN.json',plan)
+   for n,k in [('NATIVE_RUN_BINDING.json','run_binding'),('NATIVE_MANIFEST_CHECK.json','manifest_observation'),('BYTE_OBSERVATION.json','byte_observation'),('CORE_BINDING.json','core_binding')]:jout(n,plan[k])
+   put('CODE_SOURCE.diff',plan['complete_code_diff'].encode());put('MEMORY_SOURCE.diff',plan['complete_memory_diff'].encode());put('CORE_SOURCE.diff',b'')
++  put('RESULT_SOURCE.diff',plan['complete_result_diff'].encode())
++  put('PREP_FIX.diff',diff(cap(HERE/'export_m81_attempt1.py'),cap(HERE/'export_m81.py'),'preparer_attempt1/export_m81.py','final/export_m81.py').encode())
+   for r in plan['source_inventory']:
+    b=SOURCES[r['source_relative']];assert digest(b)==r['sha256'];put(r['snapshot_relative'],b)
+   jout('SOURCE_SNAPSHOT_BINDING.json',{'files':plan['source_inventory'],'external_sessions':plan['external_session_bindings'],
+@@ -329,7 +341,8 @@
+    'initial_52_input_snapshots_unchanged':True,'both_actual_manifest_writer_bases_verified':True,
+    'all_78_and_17_native_manifest_rows_match':True,'all_native_safe_jsonl_whole':True,
+    'snapshot_and_live_memory_separately_complete':True,'all_six_extracted_code_extra_LF_comparisons_bound':True,
+-   'original_private_public_code_compared':True,'all_saved_certificates_equal_as_parsed_json':True,
++   'original_private_public_code_compared':True,'three_saved_certificates_equal_as_parsed_json':True,
++   'staged_arithmetic_results_equal_and_only_actual_script_hash_differs':True,
+    'all_original_failures_preserved':True,'core_unchanged':True,'original_native_records_unchanged':True,
+    'scope_audit_is_not_independent_complete_math_acceptance':True,'preview_files':len(payload),
+    'maximum_public_windows_path':max(len(str(src(plan['destination_relative_to_relay'])/n)) for n in payload),

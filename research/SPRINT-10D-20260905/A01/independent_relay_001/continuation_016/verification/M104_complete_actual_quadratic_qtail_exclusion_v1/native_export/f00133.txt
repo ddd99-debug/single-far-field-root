@@ -1,0 +1,50 @@
+from pathlib import Path
+from datetime import datetime, timezone
+import hashlib, json, subprocess, sys
+
+root = Path(__file__).resolve().parent
+owned = root / 'mode02_fresh'
+owned.mkdir(exist_ok=False)
+source = root / 'restored/s/S045.py'
+old = root / 'restored/s/S046.json'
+code = owned / 'generation/results/relay001/continuation_016_endpoint_residual/certify_blocks.py'
+code.parent.mkdir(parents=True)
+code.write_bytes(source.read_bytes())
+target = code.resolve().parents[3] / 'logs/relay001/continuation_016_endpoint_residual/block_02_certificate.json'
+assert target.resolve().is_relative_to(owned.resolve())
+target.parent.mkdir(parents=True)
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(code) == '91fa5744c9d1d424e0ee4d472bf404b7c7b9ee7a4184765fec15617d393fcc82'
+assert sha(old) == 'd08743d155db557e4862ed35082767ef3061ae323a318a3fa9de70ee38dbb13f'
+argv = [sys.executable, '-X', 'utf8', '-B', str(code), '02']
+start = datetime.now(timezone.utc).isoformat()
+run = subprocess.run(argv, cwd=owned, capture_output=True)
+end = datetime.now(timezone.utc).isoformat()
+(owned / 'stdout.txt').write_bytes(run.stdout)
+(owned / 'stderr.txt').write_bytes(run.stderr)
+differences = []
+leaves = [0]
+def compare(a, b, path='$'):
+    if type(a) is not type(b):
+        differences.append({'path': path, 'expected_type': type(a).__name__, 'actual_type': type(b).__name__})
+    elif isinstance(a, dict):
+        if set(a) != set(b): differences.append({'path': path, 'expected_keys': list(a), 'actual_keys': list(b)})
+        for k in a.keys() & b.keys(): compare(a[k], b[k], path + '.' + k)
+    elif isinstance(a, list):
+        if len(a) != len(b): differences.append({'path':path, 'expected_length':len(a), 'actual_length':len(b)})
+        for i, (x,y) in enumerate(zip(a,b)): compare(x,y,path+'['+str(i)+']')
+    else:
+        leaves[0] += 1
+        if a != b: differences.append({'path':path, 'expected':a, 'actual':b})
+if target.exists():
+    compare(json.loads(old.read_bytes()), json.loads(target.read_bytes()))
+report = {'start_utc':start, 'end_utc':end, 'argv':argv, 'exit_code':run.returncode,
+          'source_sha256':sha(code), 'original_source_unchanged':sha(source)==sha(code),
+          'resolved_writer_target':str(target), 'writer_inside_owned_root':True,
+          'expected_report_sha256':sha(old), 'fresh_report_sha256':sha(target) if target.exists() else None,
+          'whole_report_bytes_equal':target.exists() and target.read_bytes()==old.read_bytes(),
+          'typed_scalar_leaves_compared':leaves[0], 'typed_differences':differences,
+          'scope':'Fresh unchanged-code finite mode02 interval inequalities only; infinite inverse checked separately.'}
+(owned / 'REPRODUCTION.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+print(json.dumps(report,indent=2))
+assert run.returncode == 0 and target.exists()

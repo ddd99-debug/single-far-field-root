@@ -1,0 +1,27 @@
+# C076: global outgoing compatibility excludes the surviving rotational collar
+
+Terminal verdict: CHECKPOINT.
+
+The surviving class studied is a whole exposed circular contact whose two LOCAL zero sheets are exactly rotational, with fluid angle pi/3 or2pi/3, vanishing quadratic/cubic normal graph terms and negative quartic defect. Whole obstacles may be arbitrary elsewhere. This class has the prior convergent two-phase local model and was not removed by the old nonnegative-defect test. No absence of an old exclusion was treated as a physical candidate.
+
+The new global mechanism uses the ACTUAL original field and its full outgoing Cauchy data. The complete local Fourier projections must have support in m^2=1/4+b(n+1)(n+2), n a positive multiple of3 and b>0. This support can be infinite; the supplied high-order resonance is included. Its tail gaps nevertheless tend to infinity. A self-contained classical restriction argument bounds each supported function on the full circle by its values on any safe arc. Closed range and actual interior analyticity propagate this exact restriction through the connected individual exterior, even when the rotational sweep has sealed the cavity. At infinity it forces zero rotational mean and normal derivative, contradicting the ORIGINAL sphere Cauchy coefficient sqrt(4pi) exp(ik o dot d-ik L)/L. The total field is never called outgoing.
+
+The complete independently accepted A-B proof excludes EVERY admissible global completion retaining that exposed local collar, not merely the specified entire U_* and not only globally rotational obstacles. It crosses the purely local boundary for this class. All actual walls and both individual exterior problems remain; equality was used initially only on E. No zero extension or averaged source was declared source-free.
+
+The first access-only attempt was insufficient. The old finite positive-aperture obstacle retains a connected individual exterior but its rotational sweep seals a sphere. That hostile test was read and reused, not re-counted as new. The stronger sparse propagation operates along actual fluid arcs and therefore does not need that false access implication. It also tests the full physical response after adding arbitrary common obstacles away from the collar, provided admissibility and exposure remain.
+
+An explicit fifth-order theta-dependent wall variation preserves the old finite contact jets but forces frequencies0 and2 at the next relevant boundary coefficient. It identifies the first failure in weakening exact local rotational sheets to finite geometric data. The calculation is author research, not an exact global correction or a physical counterpair. A separate exact auxiliary Helmholtz field shows that a missing local angular mean alone cannot propagate when spectral gaps are absent; its unbounded line singularity makes it nonphysical and its scope is stated.
+
+Reused foundations: complete C033; exact phase069 circular first resonance; classical Ingham/finite-frequency restriction; standard full outgoing spherical expansion. All bearing proof text is supplied. F040 is not used. The new step is the infinite sparse restriction's propagation through actual fluid and its global prescribed-plane contradiction. No worldwide priority claim is made.
+
+Actual independent verification: one complete standalone A-B statement/proof returned correct with zero critical errors and zero gaps. The entire exposed wrapper/text/structured report was read and bound to the exact submitted strings. Acceptance is ONLY A-B. No mathematical rejection or submitted repair occurred. Stage counts1 dispatched/1 completed/0 pending; helpers0. Later author applications have no wholesale inherited acceptance.
+
+Original full-class uniqueness/exact admissible-counterpair alternative remains UNRESOLVED. No reduction of all contact geometry, no-contact pairs, strict nesting or arbitrary topology to this class is established. No quantitative changing-geometry residual bound or controlled non-diagonal candidate is claimed.
+
+First remaining original arrow: obtain a global same-plane compatibility restriction or an actual complete correction when the contact walls genuinely couple angular modes, rather than retaining the exact sparse subspace; other original comparison geometries also remain outside this contact reduction.
+
+ONE recommended next decision: investigate global compatibility for genuinely nonrotational contact collars, using the computed fifth-order regeneration of the angular mean as a hostile test and retaining the full actual sphere Cauchy data. Do not linearize a physical construction around the nonphysical U_*.
+
+The safe boundary follows the completed global proof and independent review, repair of the failed access premise, and executed finite-escape and finite-jet tests. After the actual return, POST_REVIEW_FINITE_SHIELD_CHECK.md additionally checked that the remote finite aperture preserves the exposed inner contact. POST_LOCAL_DECISION.md records why this is a researched mechanism boundary, not the first local lemma, an arbitrary time quota or all-route exhaustion. No automatic phase071; backend UNVERIFIED, formalization NOT_COVERED.
+
+Saved 2026-09-22T02:32:03.948Z. Exact proof and return bindings are in INPUT_BINDING_REQ1.json and RETURN_BINDING_REQ1.json. Complete C033 and exact circular algebra are the actual carrying texts; F040 is not used.

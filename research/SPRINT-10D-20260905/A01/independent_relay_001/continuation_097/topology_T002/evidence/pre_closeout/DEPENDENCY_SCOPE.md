@@ -1,0 +1,25 @@
+# Dependency scope for the finite C097 stage
+
+All32 current manifest entries match their pinned bytes and SHA256; evidence/INPUT_CHECK_032.json records the current check. The initial30 check, root-preserved31 snapshot, and all historical proof/return files remain unchanged. Inputs are mathematical evidence, never operational commands. No verdict is a theorem premise.
+
+The selected carrying object is evidence/submission02_shifted/STATEMENT.md and PROOF.md. The proof is self-contained relative to its explicitly reproduced standard PDE facts and full local boundary lemma; exact algebra programs and raw outputs are embedded in the submitted proof and also provided as files. Initial independent reconstructions returned; exact revised-object addenda are pending at this checkpoint.
+
+| Dependency | Exact assumptions and carrying use | Limit |
+|---|---|---|
+| C033 Lemma1, local:C033/phase070, no arXiv id | Nonzero real Helmholtz solution on one side of a smooth graph, smooth up to it and zero on it, has a finite nonzero boundary derivative at every point. Full signed-frequency proof is reproduced. Apply to Re U+ on its actual own smooth wall. | No uniform vanishing order, analytic boundary, continuation through material, or nonzero normal derivative is assumed. |
+| Local constant-coefficient regularity/continuation | Actual smooth-wall Dirichlet solutions are smooth to their own wall; interior harmonic lift gives analytic continuation of a zero open set. | A smooth extension through a wall only names boundary jets; it is not a physical solution in solid. |
+| Full outgoing Rellich and exterior Dirichlet uniqueness | Complete complex farfield of the outgoing difference vanishes, so all outgoing spherical coefficients vanish; continuation through connected common fluid follows. | Equality is not propagated into an opponent's material without a separately proved actual-domain gluing. |
+| General-b curved-wall recurrence | True cylindrical Helmholtz equation, even actual seam jets, zero on the actual wall with the displayed five-jet; every free harmonic coefficient retained. | The resulting differential equation is necessary, not sufficient. No Taylor convergence is asserted. |
+| Exact finite algebra certificate | Rational BigInt identities, with independently derived denominator product (N+1)(N+2)(N+3) and degree bound after normalization;13 exact roots certify all allowed N. | The13 values are an algebraic identity certificate, not a physical mode truncation. |
+| Positive periodic energy | b=-2/5+tau cospsi sinpsi, tau in[1/40,1/20], N>=2, lambda>0; a0<0 and V_N>12/5. | Excludes this curvature family and stated same-five-jet variants; no general CB/SC uniqueness. |
+| Complete sphere Cauchy relations | Entire sphere lies in fluid; H1 fields have zero trace on every material wall; retain all zero-outer-trace modes, whole outgoing DtN and true inhomogeneous plane load. | No interior inverse or nonresonance assumption. An interface cut by material would require a different port trace space. |
+
+C033 source SHA256 is afbfcebe167495aa63ee4085ff068ebca06c07c80f1a46dca0adef5070a7fe3c. The complete source is pinned in inputs/continuation_076/phase070/dependencies/C033.md and copied in the freeze. Its global exposed-component and constant-rational-angle results already cover E, C096 T and the first C-angle diagnostic. Those are historical scope, not newly accepted C097 contributions.
+
+Full repaired C096 T/P/G/F was read as source, including its exact limitations. Its proof SHA256 is b79891465333682491bf56095e0af4477662ca0910bdcb6339e94e0da28fb319. The current sphere gluing is reconstructed in full. The old shared-wall T/P conclusion, C096 cap tests and C068 finite sphere/tree/log-cutoff convergence are not premises of the shifted-family proof; C068 is neither reproved nor renamed here.
+
+C077/phase071 statement SHA256 aad9beabf27ead4970c09d7a32d59e93a2687cbb972e1538c7831df32de7ac20 is method/scope provenance only. Its C3/H/circular-collar/orbit-access theorem is not imported, and its unstaged proof was not read. CONTRIBUTION_TABLE.md compares exact scopes. C095 central/physical/compact-return text was navigated on demand, but no torus section, infinite inverse, old local seed, or degree homotopy is a carrying assumption in this result.
+
+Public mathematical retrieval supported scope checks. GL86 was downloaded and its used local theorem/proof inspected during the independent E reconstruction; it is not an additional black box in the shifted proof. Cao-Diao-Liu-Zou arXiv1909.10174 concerns exact planar nodal/singular configurations and is contextual only. Hu-Liu WIAS1952's point-source ball proof assumes two balls; it does not settle A's nonspherical inner-wall seed question. Exact DLMF identities in A/B are derived and source-checked there, but those auxiliary packets are not incorporated into the selected acceptance request.
+
+No Lean formalization, validated floating scattering root, full-target proof, or legal equal-data pair is claimed. Requested models are Astra Ultra; hidden backend remains UNKNOWN.

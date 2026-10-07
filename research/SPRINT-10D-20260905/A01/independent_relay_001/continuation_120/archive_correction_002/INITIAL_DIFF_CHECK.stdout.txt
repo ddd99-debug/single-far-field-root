@@ -1,0 +1,701 @@
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/dependencies/selected_priors/C104_COMPLETE_SECTION1_EXACT_EXTRACT.md:44: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/check_preservation.py:80: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:1: trailing whitespace.
++"""Private C120 guard helpers. Importing this file performs no I/O."""
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:2: trailing whitespace.
++from pathlib import Path
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:3: trailing whitespace.
++from datetime import datetime
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:4: trailing whitespace.
++import json, re
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:5: trailing whitespace.
++
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:6: trailing whitespace.
++BASE = '841dce2218deab3d83c0e605de682776b49066a4'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:7: trailing whitespace.
++STAGE = 'continuation_120'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:8: trailing whitespace.
++
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:9: trailing whitespace.
++def approval_guard(p, home, expected=None):
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:10: trailing whitespace.
++    ready_raw = (home/'FINAL_SCOPE_READY.json').read_bytes()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:11: trailing whitespace.
++    approval_raw = (home/'ROOT_APPROVAL_PIN.json').read_bytes()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:12: trailing whitespace.
++    approval = json.loads(approval_raw)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:13: trailing whitespace.
++    p.need(approval.get('schema') == 'c120-root-approval-pin-v1'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:14: trailing whitespace.
++           and approval.get('status') == 'APPROVED_FOR_EXACT_ARCHIVE'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:15: trailing whitespace.
++           and approval.get('reviewed_by') == 'root_adjudicator',
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:16: trailing whitespace.
++           'Missing explicit root approval of exact final scope')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:17: trailing whitespace.
++    p.need(approval.get('baseline') == BASE and approval.get('stage') == STAGE
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:18: trailing whitespace.
++           and approval.get('final_scope_ready_sha256') == p.sha(ready_raw),
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:19: trailing whitespace.
++           'Root approval pin does not bind these exact final sources/documents')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:20: trailing whitespace.
++    p.need(approval.get('source_privacy_reviewed') is True
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:21: trailing whitespace.
++           and approval.get('complete_evidence_and_failure_history_reviewed') is True
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:22: trailing whitespace.
++           and approval.get('minimal_historical_dependencies_reviewed') is True,
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:23: trailing whitespace.
++           'Root final source/privacy/dependency review is incomplete')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:24: trailing whitespace.
++    digest = p.sha(approval_raw)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:25: trailing whitespace.
++    if expected is not None:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:26: trailing whitespace.
++        p.need(digest == expected, 'Root approval pin changed after curation')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:27: trailing whitespace.
++    return digest
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:28: trailing whitespace.
++
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:29: trailing whitespace.
++def privacy_guard(p, file, raw):
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:30: trailing whitespace.
++    low = file.name.lower()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:31: trailing whitespace.
++    p.need(file.suffix.lower() not in {'.jsonl', '.toml', '.ini', '.env', '.bin'}
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:32: trailing whitespace.
++           and not low.startswith(('root_control', 'config.', 'config_', 'settings.', 'http_'))
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:33: trailing whitespace.
++           and low not in {'config', 'auth.json', 'accounts.json', 'credentials.json',
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:34: trailing whitespace.
++                           'remote_snapshot.json', 'snapshot.json', 'local_status.z'},
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:35: trailing whitespace.
++           'Private configuration/transcript/root-control source is excluded: '+str(file))
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:36: trailing whitespace.
++    p.need(not re.search(rb'"(?:account_id|chatgpt_account_id|access_token|refresh_token|api_key|authorization|reasoning_content|chain_of_thought|model_reasoning)"\s*:', raw, re.I),
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:37: trailing whitespace.
++           'Private account, credential, or model reasoning field: '+str(file))
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:38: trailing whitespace.
++
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:39: trailing whitespace.
++def whitespace_guard(p, home, rec, allow):
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:40: trailing whitespace.
++    """Validate only root's exact current diagnostic adjudication; never issue one."""
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:41: trailing whitespace.
++    p.need(rec['policy_exit'] == 0, 'Unchanged cumulative policy did not pass')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:42: trailing whitespace.
++    if rec['diff_exit'] == 0:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:43: trailing whitespace.
++        return
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:44: trailing whitespace.
++    white = p.load(home/'WHITESPACE_RECEIPT.json')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:45: trailing whitespace.
++    p.need(white.get('schema') == 'c120-whitespace-adjudication-v1'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:46: trailing whitespace.
++           and white.get('reviewed_by') == 'root_adjudicator'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:47: trailing whitespace.
++           and white.get('head') == rec['head']
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:48: trailing whitespace.
++           and white.get('decision') == 'PRESERVE_EXACT_FROZEN_WHITESPACE'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:49: trailing whitespace.
++           and white.get('reason')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:50: trailing whitespace.
++           and white.get('other_diagnostic_count') == 0
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:51: trailing whitespace.
++           and white.get('actual_diff_exit') == rec['diff_exit']
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:52: trailing whitespace.
++           and white.get('actual_policy_exit') == 0,
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:53: trailing whitespace.
++           'Actual C120 diagnostics require a new exact root adjudication')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:54: trailing whitespace.
++    operation = Path(rec['operation_dir']).resolve()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:55: trailing whitespace.
++    p.need(operation.is_relative_to(home.resolve()), 'Diagnostic receipt outside current private home')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:56: trailing whitespace.
++    stdout = (operation/'DIFF_CHECK.stdout.txt').read_bytes()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:57: trailing whitespace.
++    stderr = (operation/'DIFF_CHECK.stderr.txt').read_bytes()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:58: trailing whitespace.
++    p.need(not stderr and p.sha(stdout) == white.get('diff_stdout_sha256')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:59: trailing whitespace.
++           and p.sha(stderr) == white.get('diff_stderr_sha256'),
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:60: trailing whitespace.
++           'Whitespace adjudication does not pin actual current diagnostics')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:61: trailing whitespace.
++    by_path = {row['path']: row for row in allow['files']}
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:62: trailing whitespace.
++    parsed = []
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:63: trailing whitespace.
++    previous_kind = None
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:64: trailing whitespace.
++    # Git diagnoses LF-delimited source lines. Frozen comparison evidence may
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:65: trailing whitespace.
++    # contain CRCRLF; str.splitlines() would invent blank diagnostics. Preserve
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:66: trailing whitespace.
++    # all context CR bytes and remove only one output terminator CR.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:67: trailing whitespace.
++    lines = stdout.decode('utf-8').split('\n')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:68: trailing whitespace.
++    p.need(lines[-1] == '', 'Current diff output missing its final LF')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:69: trailing whitespace.
++    for raw_line in lines[:-1]:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:70: trailing whitespace.
++        line = raw_line.removesuffix('\r')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:71: trailing whitespace.
++        match = re.fullmatch(r'(.+):(\d+): (new blank line at EOF|trailing whitespace)\.', line)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:72: trailing whitespace.
++        if match:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:73: trailing whitespace.
++            path, number, kind = match.groups()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:74: trailing whitespace.
++            p.need(path in by_path, 'Whitespace diagnostic outside current archive')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:75: trailing whitespace.
++            parsed.append({'path': path, 'line': int(number), 'kind': kind,
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:76: trailing whitespace.
++                           'archive_sha256': by_path[path]['sha256']})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:77: trailing whitespace.
++            previous_kind = kind
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:78: trailing whitespace.
++        else:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:79: trailing whitespace.
++            p.need(previous_kind == 'trailing whitespace' and line.startswith('+'),
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:80: trailing whitespace.
++                   'Unrecognized current diff diagnostic; root must inspect')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:81: trailing whitespace.
++            previous_kind = None
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:82: trailing whitespace.
++    p.need(parsed and white.get('rows') == parsed
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:83: trailing whitespace.
++           and white.get('diagnostic_count') == len(parsed),
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/c120_contract.py:84: trailing whitespace.
++           'Root adjudication does not enumerate every exact current diagnostic')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:1: trailing whitespace.
++"""Bounded terminal-stage publication; reuses existing credential/API/guard/policy flow.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:2: trailing whitespace.
++prepare creates a sibling Git object, not a local branch rewrite. publish is explicit.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:3: trailing whitespace.
++"""
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:4: trailing whitespace.
++from pathlib import Path
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:5: trailing whitespace.
++import importlib.util, json, subprocess, sys, re, time, urllib.error, http.client, ssl
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:6: trailing whitespace.
++from c120_contract import approval_guard, whitespace_guard
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:7: trailing whitespace.
++H=Path(__file__).resolve().parent
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:8: trailing whitespace.
++spec=importlib.util.spec_from_file_location('prior',H.parents[2]/'.runtime/c064_publication_001/publish_c064.py')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:9: trailing whitespace.
++p=importlib.util.module_from_spec(spec); spec.loader.exec_module(p)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:10: trailing whitespace.
++p.BASE='841dce2218deab3d83c0e605de682776b49066a4'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:11: trailing whitespace.
++mode=sys.argv[1]; p.need(mode in ('prepare','whitespace','publish','finish-publication','confirm-publication','readback','ci'),'Unknown operation')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:12: trailing whitespace.
++op=H/('operation_'+mode+'_'+p.now().replace(':','').replace('.',''))
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:13: trailing whitespace.
++op.mkdir(); p.OP=op
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:14: trailing whitespace.
++snap=p.load(H/'SNAPSHOT.json'); allow=p.load(H/'ALLOWLIST.json')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:15: trailing whitespace.
++PREFIX=allow['prefix']; MARKER='<!-- A01-C120-T -->'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:16: trailing whitespace.
++p.need(allow['baseline']==p.BASE and PREFIX==p.PREFIX+'/continuation_120/','Wrong archive scope/baseline')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:17: trailing whitespace.
++p.need(bool(allow['files']) and all(row['path'].startswith(PREFIX) for row in allow['files']),'Empty/out-of-scope allowlist')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:18: trailing whitespace.
++p.need(p.sha((H/'FINAL_SCOPE_READY.json').read_bytes())==allow['final_scope_ready_sha256'],'Final readiness changed after curation')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:19: trailing whitespace.
++approval_guard(p,H,allow['root_approval_pin_sha256'])
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:20: trailing whitespace.
++def gitin(args,raw=None,index=None):
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:21: trailing whitespace.
++    e=p.env_git()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:22: trailing whitespace.
++    if index: e['GIT_INDEX_FILE']=str(index)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:23: trailing whitespace.
++    r=subprocess.run(['git','-c','core.longpaths=true','-c','core.fsmonitor=false',*args],input=raw,cwd=p.REPO,env=e,capture_output=True)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:24: trailing whitespace.
++    p.need(r.returncode==0,'Git operation failed: '+str(args[:2])+' '+r.stderr.decode(errors='replace'))
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:25: trailing whitespace.
++    return r.stdout
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:26: trailing whitespace.
++def local_guard():
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:27: trailing whitespace.
++    p.need(p.git('rev-parse','HEAD').decode().strip()==snap['local_head'],'Local HEAD changed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:28: trailing whitespace.
++    p.need(p.git('branch','--show-current').decode().strip()==p.BRANCH,'Local branch changed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:29: trailing whitespace.
++    p.need(p.sha(Path(snap['index_path']).read_bytes())==snap['local_index_sha256'],'Original index changed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:30: trailing whitespace.
++    def relevant(b):
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:31: trailing whitespace.
++        ignore=(PREFIX,p.PREFIX+'/continuation_120/runtime/publication/')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:32: trailing whitespace.
++        return [r for r in b.split(b'\0') if r and not r[3:].decode().startswith(ignore)]
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:33: trailing whitespace.
++    p.need(relevant(p.git('status','--porcelain=v1','-z'))==relevant((H/'LOCAL_STATUS.z').read_bytes()),'Other working status changed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:34: trailing whitespace.
++    p.need(p.sha((p.REPO/p.POLICY).read_bytes())==p.POLICY_SHA,'Policy modified')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:35: trailing whitespace.
++def tree_guard(head):
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:36: trailing whitespace.
++    p.need(p.git('rev-list','--parents','-n','1',head).decode().split()==[head,p.BASE],'Wrong sole parent')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:37: trailing whitespace.
++    rows=p.git('diff','--no-renames','--name-status','-z',p.BASE,head).split(b'\0')[:-1]
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:38: trailing whitespace.
++    pairs=list(zip(rows[::2],rows[1::2])); expected=[r['path'] for r in allow['files']]
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:39: trailing whitespace.
++    p.need(all(s==b'A' for s,_ in pairs),'Non-additive change')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:40: trailing whitespace.
++    p.need(sorted(n.decode() for _,n in pairs)==sorted(expected) and len(expected)==len(set(expected)),'Diff differs from allowlist')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:41: trailing whitespace.
++    for row in allow['files']:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:42: trailing whitespace.
++        raw=p.git('show',head+':'+row['path'])
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:43: trailing whitespace.
++        p.need(len(raw)==row['bytes'] and p.sha(raw)==row['sha256'],'Tree hash mismatch '+row['path'])
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:44: trailing whitespace.
++        p.need((p.REPO/row['path']).read_bytes()==raw,'Local archive changed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:45: trailing whitespace.
++    exclusions=p.load(p.EXCLUSIONS)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:46: trailing whitespace.
++    p.need(p.sha(p.EXCLUSIONS.read_bytes())==p.EXCLUSIONS_SHA,'Old exclusion contract changed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:47: trailing whitespace.
++    committed={x.decode() for x in p.git('ls-tree','-r','--name-only','-z',head).split(b'\0') if x}
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:48: trailing whitespace.
++    indexed={x.decode() for x in p.git('ls-files','-z').split(b'\0') if x}
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:49: trailing whitespace.
++    for row in exclusions['files']:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:50: trailing whitespace.
++        raw=(p.RELAY/row['path']).read_bytes(); name=p.PREFIX+'/'+row['path']
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:51: trailing whitespace.
++        p.need(len(raw)==row['bytes'] and p.sha(raw)==row['sha256'],'Frozen private file changed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:52: trailing whitespace.
++        p.need(name not in committed and name not in indexed,'Excluded private original indexed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:53: trailing whitespace.
++    p.need(not any(x.startswith(p.PREFIX+'/continuation_064/') for x in committed),'Unpublished C064 included')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:54: trailing whitespace.
++    return {'files':len(expected),'all_exact':True,'additions_only':True,'C064_absent':True,'244_excluded_files_preserved_and_absent':len(exclusions['files'])==244}
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:55: trailing whitespace.
++def remote_guard(head,state=None):
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:56: trailing whitespace.
++    pr,_=p.api('pulls/91'); issue,_=p.api('issues/89'); cs=p.comments()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:57: trailing whitespace.
++    p.check_pr(pr,head); p.guards_match(snap,pr,issue,cs,state)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:58: trailing whitespace.
++    p.need(pr['head']['repo']['private'] is True,'Repo privacy changed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:59: trailing whitespace.
++    p.need(p.git('ls-remote','origin','refs/heads/'+p.BRANCH).decode().split()[0]==head,'Remote ref race')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:60: trailing whitespace.
++    return pr,issue,cs
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:61: trailing whitespace.
++def bodies(head):
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:62: trailing whitespace.
++    # Explicit complete root-reviewed closeout text; not a mathematical promotion.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:63: trailing whitespace.
++    pr_add=(H/'PR_ADDITION_TEMPLATE.md').read_text(encoding='utf-8').replace('{{HEAD}}',head).rstrip()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:64: trailing whitespace.
++    comment=(H/'ISSUE_COMMENT_TEMPLATE.md').read_text(encoding='utf-8').replace('{{HEAD}}',head).rstrip()+'\n'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:65: trailing whitespace.
++    p.need(pr_add.count(MARKER)==1 and comment.count(MARKER)==1,'Wrong phase marker')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:66: trailing whitespace.
++    p.need(pr_add==MARKER+'\nC120: #89; CB/SC UNRESOLVED.','PR change must remain the compact C120 pointer')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:67: trailing whitespace.
++    p.need('{{' not in pr_add+comment and '__ROOT_FILL_' not in pr_add+comment,'Unfilled publication payload')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:68: trailing whitespace.
++    old_tail='<!-- A01-C119-T -->\nC119: #89; CB/SC UNRESOLVED.'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:69: trailing whitespace.
++    original=snap['pr']['body']
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:70: trailing whitespace.
++    p.need(original.rstrip().endswith(old_tail) and original.count(old_tail)==1,'Unexpected compact PR tail')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:71: trailing whitespace.
++    # Replace only the final compact pointer; substantive history and old Issue report remain frozen.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:72: trailing whitespace.
++    pr=original[:original.rfind(old_tail)]+pr_add+'\n'
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:73: trailing whitespace.
++    p.save(op/'PR_POINTER_REPLACEMENT.json',{'old_tail':old_tail,'new_tail':pr_add,'old_body_sha256':p.sha(original.encode()),'new_body_sha256':p.sha(pr.encode()),'old_substantive_prefix_preserved':True})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:74: trailing whitespace.
++    p.need(len(pr)<=65536 and len(comment)<=65536,'GitHub text limit exceeded')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:75: trailing whitespace.
++    p.need(p.metadata(pr)==p.metadata(snap['pr']['body']),'PR metadata changed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:76: trailing whitespace.
++    title=(H/'PR_TITLE.txt').read_text(encoding='utf-8').strip()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:77: trailing whitespace.
++    p.need(0<len(title)<=256,'Invalid title')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:78: trailing whitespace.
++    p.need(title==snap['pr']['title'],'Only the final compact PR pointer is authorized by this preparation')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:79: trailing whitespace.
++    return {'title':title,'body':pr},comment
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:80: trailing whitespace.
++
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:81: trailing whitespace.
++local_guard()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:82: trailing whitespace.
++if mode=='prepare':
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:83: trailing whitespace.
++    p.need(not (H/'PREPARED.json').exists(),'Already prepared')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:84: trailing whitespace.
++    remote_guard(p.BASE)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:85: trailing whitespace.
++    idx=op/'stage120.index'; p.need(not idx.exists(),'Alternate index already exists')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:86: trailing whitespace.
++    gitin(['read-tree',p.BASE],index=idx)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:87: trailing whitespace.
++    lines=[]
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:88: trailing whitespace.
++    for row in allow['files']:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:89: trailing whitespace.
++        raw=(p.REPO/row['path']).read_bytes(); p.need(p.sha(raw)==row['sha256'],'Allowlist stale')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:90: trailing whitespace.
++        oid=gitin(['hash-object','-w','--stdin'],raw).decode().strip()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:91: trailing whitespace.
++        lines.append(('100644 '+oid+'\t'+row['path']+'\n').encode())
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:92: trailing whitespace.
++    gitin(['update-index','--index-info'],b''.join(lines),idx)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:93: trailing whitespace.
++    tree=gitin(['write-tree'],index=idx).decode().strip()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:94: trailing whitespace.
++    head=gitin(['commit-tree',tree,'-p',p.BASE],b'Archive C120 fixed-plane static matching and scoped prolate obstruction research\n\nSame topology Goal and native lead. Exact mathematical scope and actual review/submission disposition are recorded in RESULT. No general CB/SC or canonical promotion. Preserve C064, the local fork and frozen evidence.\n').decode().strip()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:95: trailing whitespace.
++    guard=tree_guard(head); payload,comment=bodies(head)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:96: trailing whitespace.
++    p.save(H/'PR_PAYLOAD.json',payload); (H/'PR_BODY.md').write_text(payload['body'],encoding='utf-8',newline='\n')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:97: trailing whitespace.
++    (H/'ISSUE_COMMENT.md').write_text(comment,encoding='utf-8',newline='\n')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:98: trailing whitespace.
++    args=[sys.executable,'-X','utf8','-B',str(p.REPO/p.POLICY),'--base',snap['pr']['base']['sha'],'--head',head,'--branch',p.BRANCH,'--pr-body-file',str(H/'PR_BODY.md'),'--pr-author','ddd99-debug','--repository-owner','ddd99-debug','--base-repository',p.REPOSITORY,'--head-repository',p.REPOSITORY]
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:99: trailing whitespace.
++    policy=p.run_command(args,'POLICY',check=False)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:100: trailing whitespace.
++    diff=p.run_command(['git','diff','--check',p.BASE,head],'DIFF_CHECK',check=False)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:101: trailing whitespace.
++    rec={'head':head,'tree':tree,'parent':p.BASE,'local_head_preserved':snap['local_head'],'tree_guard':guard,'policy_exit':policy.returncode,'diff_exit':diff.returncode,'observed_utc':p.now(),'operation_dir':str(op),'payload_sha256':p.sha(p.encode(payload)),'comment_sha256':p.sha(comment.encode()),'allowlist_sha256':p.sha((H/'ALLOWLIST.json').read_bytes())}
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:102: trailing whitespace.
++    p.save(H/'PREPARED.json',rec); local_guard(); print(json.dumps(rec,indent=2))
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:103: trailing whitespace.
++    p.need(policy.returncode==0 and diff.returncode==0,'Validation failed; do not publish')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:104: trailing whitespace.
++elif mode=='whitespace':
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:105: trailing whitespace.
++    p.need(False,'Inspect current C120 diagnostics; no prior-stage whitespace exception is inherited')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:106: trailing whitespace.
++elif mode in ('publish','finish-publication'):
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:107: trailing whitespace.
++    rec=p.load(H/'PREPARED.json'); head=rec['head']
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:108: trailing whitespace.
++    whitespace_guard(p,H,rec,allow)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:109: trailing whitespace.
++    p.need(p.sha((H/'ALLOWLIST.json').read_bytes())==rec['allowlist_sha256'],'Allowlist changed after validation')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:110: trailing whitespace.
++    tree_guard(head)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:111: trailing whitespace.
++    payload=p.load(H/'PR_PAYLOAD.json'); comment=(H/'ISSUE_COMMENT.md').read_text(encoding='utf-8')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:112: trailing whitespace.
++    p.need(p.sha(p.encode(payload))==rec['payload_sha256'] and p.sha(comment.encode())==rec['comment_sha256'],'Publication text changed after validation')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:113: trailing whitespace.
++    if mode=='publish':
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:114: trailing whitespace.
++        p.need(not (H/'PUSH_ATTEMPT.json').exists(),'Push already attempted; inspect/read back first')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:115: trailing whitespace.
++        remote_guard(p.BASE)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:116: trailing whitespace.
++        p.save(H/'PUSH_ATTEMPT.json',{'head':head,'parent':p.BASE,'started_utc':p.now(),'nonforce':True})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:117: trailing whitespace.
++        push=p.run_command(['git','push','origin',head+':refs/heads/'+p.BRANCH],'PUSH',check=False)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:118: trailing whitespace.
++        p.need(push.returncode==0,'Push failed; inspect receipt, no automatic retry')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:119: trailing whitespace.
++    else:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:120: trailing whitespace.
++        p.need(p.load(H/'PUSH_ATTEMPT.json')['head']==head,'No matching prior push attempt')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:121: trailing whitespace.
++        p.need(not any((H/name).exists() for name in ('PR_WRITE_ATTEMPT.json','PR_WRITE_RECEIPT.json','COMMENT_WRITE_ATTEMPT.json','COMMENT_WRITE_RECEIPT.json')),'Metadata already attempted; inspect instead; no write retry')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:122: trailing whitespace.
++        # Git push succeeded; the immediate PR API response still showed the old head.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:123: trailing whitespace.
++        # No push retry. Fresh guards must now confirm the new Git and PR heads.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:124: trailing whitespace.
++    remote_guard(head)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:125: trailing whitespace.
++    p.need(not any((H/name).exists() for name in ('PR_WRITE_ATTEMPT.json','PR_WRITE_RECEIPT.json','COMMENT_WRITE_ATTEMPT.json','COMMENT_WRITE_RECEIPT.json')),'Metadata already attempted; inspect instead; no write retry')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:126: trailing whitespace.
++    p.save(H/'PR_WRITE_ATTEMPT.json',{'head':head,'started_utc':p.now(),'payload_sha256':rec['payload_sha256'],'no_automatic_retry':True})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:127: trailing whitespace.
++    p.WRITE=True
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:128: trailing whitespace.
++    newpr,_=p.api('pulls/91',payload); p.need(newpr['title']==payload['title'] and newpr['body']==payload['body'],'PR returned payload mismatch')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:129: trailing whitespace.
++    p.save(H/'PR_WRITE_RECEIPT.json',newpr)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:130: trailing whitespace.
++    remote_guard(head,{'pr':newpr})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:131: trailing whitespace.
++    p.save(H/'COMMENT_WRITE_ATTEMPT.json',{'head':head,'started_utc':p.now(),'comment_sha256':rec['comment_sha256'],'no_automatic_retry':True})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:132: trailing whitespace.
++    newcomment,_=p.api('issues/89/comments',{'body':comment}); p.need(newcomment['body']==comment,'Comment returned payload mismatch')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:133: trailing whitespace.
++    p.save(H/'COMMENT_WRITE_RECEIPT.json',newcomment)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:134: trailing whitespace.
++    remote_guard(head,{'pr':newpr,'new_comment':newcomment}); local_guard()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:135: trailing whitespace.
++    p.save(H/'PUBLISHED.json',{'head':head,'comment_id':newcomment['id'],'comment_url':newcomment['html_url'],'observed_utc':p.now(),'PR_remains_draft_open_unmerged':True,'original_local_state_preserved':True})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:136: trailing whitespace.
++    print(json.dumps(p.load(H/'PUBLISHED.json'),indent=2))
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:137: trailing whitespace.
++elif mode=='confirm-publication':
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:138: trailing whitespace.
++    # Both writes already returned exact payloads. A subsequent GET of comments
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:139: trailing whitespace.
++    # was truncated in transit. Read-only confirmation must never repeat writes.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:140: trailing whitespace.
++    rec=p.load(H/'PREPARED.json'); head=rec['head']
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:141: trailing whitespace.
++    p.need(not (H/'PUBLISHED.json').exists(),'Publication already confirmed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:142: trailing whitespace.
++    p.need(p.load(H/'PUSH_ATTEMPT.json')['head']==head,'Wrong push receipt')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:143: trailing whitespace.
++    newpr=p.load(H/'PR_WRITE_RECEIPT.json'); newcomment=p.load(H/'COMMENT_WRITE_RECEIPT.json')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:144: trailing whitespace.
++    payload=p.load(H/'PR_PAYLOAD.json'); comment=(H/'ISSUE_COMMENT.md').read_text(encoding='utf-8')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:145: trailing whitespace.
++    p.need(newpr['title']==payload['title'] and newpr['body']==payload['body'],'PR receipt payload mismatch')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:146: trailing whitespace.
++    p.need(newcomment['body']==comment,'Comment receipt payload mismatch')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:147: trailing whitespace.
++    p.need(p.sha(p.encode(payload))==rec['payload_sha256'] and p.sha(comment.encode())==rec['comment_sha256'],'Payload hashes changed')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:148: trailing whitespace.
++    remote_guard(head,{'pr':newpr,'new_comment':newcomment}); local_guard()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:149: trailing whitespace.
++    p.save(H/'PUBLISHED.json',{'head':head,'comment_id':newcomment['id'],'comment_url':newcomment['html_url'],'observed_utc':p.now(),'PR_remains_draft_open_unmerged':True,'original_local_state_preserved':True,'read_only_confirmation_after_truncated_GET':True,'publication_writes_repeated':False})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:150: trailing whitespace.
++    print(json.dumps(p.load(H/'PUBLISHED.json'),indent=2))
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:151: trailing whitespace.
++elif mode=='ci':
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:152: trailing whitespace.
++    receipt=p.load(H/'REMOTE_READBACK.json'); head=receipt['head']
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:153: trailing whitespace.
++    p.need(receipt['remote_all_archive_files_byte_equal'] is True,'No full remote byte readback')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:154: trailing whitespace.
++    pr,issue,cs=remote_guard(head,{'pr':p.load(H/'PR_WRITE_RECEIPT.json'),'new_comment':p.load(H/'COMMENT_WRITE_RECEIPT.json')})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:155: trailing whitespace.
++    ci=p.checks(head); local_guard()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:156: trailing whitespace.
++    latest=ci['required_policy_latest']
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:157: trailing whitespace.
++    rec={'head':head,'observed_utc':p.now(),'required_policy_success':ci['required_policy_success'],'required_policy_latest':latest,'original_remote_readback_sha256':p.sha((H/'REMOTE_READBACK.json').read_bytes()),'remote_all_archive_files_byte_equal_at':receipt['observed_utc'],'PR_still_draft_open_unmerged':True,'Issue_and_old_comments_preserved':True,'local_state_preserved':True}
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:158: trailing whitespace.
++    p.save(op/'CI.json',rec); p.save(H/'LATEST_CI.json',rec)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:159: trailing whitespace.
++    print(json.dumps({'head':head,'observed_utc':rec['observed_utc'],'required_policy_success':ci['required_policy_success'],'checks':[{'id':c['id'],'name':c['name'],'status':c['status'],'conclusion':c['conclusion']} for c in ci['check-runs']]},indent=2))
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:160: trailing whitespace.
++else:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:161: trailing whitespace.
++    rec=p.load(H/'PREPARED.json'); head=rec['head']; pub=p.load(H/'PUBLISHED.json')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:162: trailing whitespace.
++    newpr=p.load(H/'PR_WRITE_RECEIPT.json'); newcomment=p.load(H/'COMMENT_WRITE_RECEIPT.json')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:163: trailing whitespace.
++    pr,issue,cs=remote_guard(head,{'pr':newpr,'new_comment':newcomment})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:164: trailing whitespace.
++    # Prepared commit objects already exist locally. Independent immutable HTTPS
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:165: trailing whitespace.
++    # reads verify the remote archive without fetch or remote-tracking ref changes.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:166: trailing whitespace.
++    guard=tree_guard(head)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:167: trailing whitespace.
++    # Independently read all newly archived raw blobs over authenticated HTTPS.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:168: trailing whitespace.
++    # Same guards/URLs/hashes; only independent immutable HTTPS reads overlap.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:169: trailing whitespace.
++    from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:170: trailing whitespace.
++    from threading import Lock, Event
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:171: trailing whitespace.
++    remote_files=[]
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:172: trailing whitespace.
++    read_lock=Lock(); stop_reads=Event()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:173: trailing whitespace.
++    def read_one(row):
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:174: trailing whitespace.
++        p.need(not stop_reads.is_set(),'Readback stopped after a prior failure')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:175: trailing whitespace.
++        url='https://api.github.com/repos/'+p.REPOSITORY+'/contents/'+row['path']+'?ref='+head
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:176: trailing whitespace.
++        req=p.urllib.request.Request(url,headers={'Authorization':'Bearer '+p.CREDENTIAL,'Accept':'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:177: trailing whitespace.
++        for attempt in range(1,4):
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:178: trailing whitespace.
++            p.need(not stop_reads.is_set(),'Readback stopped after a prior failure')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:179: trailing whitespace.
++            try:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:180: trailing whitespace.
++                with p.urllib.request.urlopen(req,timeout=60) as response:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:181: trailing whitespace.
++                    raw=response.read(); http_status=response.status
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:182: trailing whitespace.
++                    request_id=response.headers.get('X-GitHub-Request-Id')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:183: trailing whitespace.
++                break
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:184: trailing whitespace.
++            except (urllib.error.URLError,TimeoutError,ConnectionError,http.client.IncompleteRead,ssl.SSLError) as error:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:185: trailing whitespace.
++                failure={'observed_utc':p.now(),'path':row['path'],'attempt':attempt,'exception_type':type(error).__name__,'error':str(error),'read_only':True}
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:186: trailing whitespace.
++                with read_lock:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:187: trailing whitespace.
++                    with (op/'READBACK_TRANSPORT_ERRORS.jsonl').open('a',encoding='utf-8') as stream: stream.write(json.dumps(failure)+'\n')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:188: trailing whitespace.
++                # Stop on rate-limit response, rather than increasing/retrying traffic.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:189: trailing whitespace.
++                if (isinstance(error,urllib.error.HTTPError) and error.code not in (500,502,503,504)) or attempt==3:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:190: trailing whitespace.
++                    stop_reads.set(); raise
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:191: trailing whitespace.
++                time.sleep(2*attempt)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:192: trailing whitespace.
++        p.need(len(raw)==row['bytes'] and p.sha(raw)==row['sha256'],'REMOTE byte mismatch: '+row['path'])
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:193: trailing whitespace.
++        return {'path':row['path'],'bytes':len(raw),'sha256':p.sha(raw),'matches':True,'immutable_ref':head,'http_status':http_status,'request_id':request_id,'attempts':attempt}
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:194: trailing whitespace.
++    rows=iter(allow['files'])
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:195: trailing whitespace.
++    with ThreadPoolExecutor(max_workers=3) as pool:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:196: trailing whitespace.
++        active={pool.submit(read_one,row) for row in [next(rows,None) for _ in range(3)] if row is not None}
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:197: trailing whitespace.
++        try:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:198: trailing whitespace.
++            while active:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:199: trailing whitespace.
++                done,active=wait(active,return_when=FIRST_COMPLETED)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:200: trailing whitespace.
++                for future in done:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:201: trailing whitespace.
++                    result=future.result()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:202: trailing whitespace.
++                    remote_files.append(result)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:203: trailing whitespace.
++                    with (op/'READBACK_PROGRESS.jsonl').open('a',encoding='utf-8') as stream: stream.write(json.dumps(result)+'\n')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:204: trailing whitespace.
++                    row=next(rows,None)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:205: trailing whitespace.
++                    if row is not None: active.add(pool.submit(read_one,row))
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:206: trailing whitespace.
++        except BaseException:
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:207: trailing whitespace.
++            stop_reads.set()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:208: trailing whitespace.
++            for future in active: future.cancel()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:209: trailing whitespace.
++            raise
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:210: trailing whitespace.
++    remote_files.sort(key=lambda row:row['path'])
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:211: trailing whitespace.
++    p.need(len(remote_files)==len(allow['files']),'Incomplete remote readback')
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:212: trailing whitespace.
++    pr,issue,cs=remote_guard(head,{'pr':newpr,'new_comment':newcomment})
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:213: trailing whitespace.
++    guard=tree_guard(head)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:214: trailing whitespace.
++    ci=p.checks(head); local_guard()
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:215: trailing whitespace.
++    receipt={'observed_utc':p.now(),'head':head,'remote_branch':p.BRANCH,'private_repository':pr['head']['repo']['private'],
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:216: trailing whitespace.
++      'required_policy_success':ci['required_policy_success'],'required_policy_latest':ci['required_policy_latest'],
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:217: trailing whitespace.
++      'remote_all_archive_files_byte_equal':True,'remote_files':remote_files,'tree_guard':guard,
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:218: trailing whitespace.
++      'PR_payload_exact':True,'Issue_body_and_old_comments_preserved':True,'comment_url':pub['comment_url'],
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:219: trailing whitespace.
++      'local_head_index_and_other_working_status_preserved':True,'local_remote_divergence_intentional':True,
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:220: trailing whitespace.
++      'old_new_goal_state':'Supported old/new Goal observations and actual pause receipts are separately preserved; old unchanged, no terminal promotion','stage':'continuation_120','archive':'continuation_120','canonical_unchanged':True,'merged':False}
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:221: trailing whitespace.
++    p.save(H/'REMOTE_READBACK.json',receipt)
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/publication/publish_stage.py:222: trailing whitespace.
++    print(json.dumps({k:v for k,v in receipt.items() if k!='remote_files'},ensure_ascii=False,indent=2))
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/read_native_state.py:44: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/runtime/snapshot_remote.py:36: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/lead/007_DEPENDENCIES_C.md:10: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/lead/007_HIGHER_FLUX_SELECTED_FIELD.md:101: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/lead/007_STATEMENT_C.md:16: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/lead/009_COMPLETE_AXIAL_SIGN_OBSTRUCTION.md:81: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/lead/009_DEPENDENCIES_D.md:10: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/lead/009_STATEMENT_D.md:15: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/records/append_progress005.ps1:66: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/records/build_packet003.ps1:66: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/records/build_packet004.ps1:42: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/records/build_packet005.ps1:40: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/records/finalize_documents005.ps1:165: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/records/prepare_evidence_aliases_and_input_check.ps1:36: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet002/EXACT_SEED_B.md:42: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet002/PROOF_B.md:136: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet003/PROOF_B.md:141: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet004/DEPENDENCIES_C.md:10: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet004/PROOF_B.md:141: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet004/PROOF_C.md:101: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet004/STATEMENT_C.md:16: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet005/DEPENDENCIES_C.md:10: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet005/DEPENDENCIES_D.md:10: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet005/PROOF_B.md:141: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet005/PROOF_C.md:101: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet005/PROOF_D.md:81: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet005/STATEMENT_C.md:16: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet005/STATEMENT_D.md:15: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R1/ADDENDUM_PACKET003.md:165: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R1/FIRST_REPORT.md:278: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R1/REPORT_PACKET004.md:266: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R1/REPORT_PACKET005.md:264: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/ADDENDUM_PACKET003.md:131: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/FIRST_REPORT.md:214: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:9: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:12: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:18: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:21: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:27: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:30: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:38: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:40: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:43: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:45: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:58: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:66: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:74: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:76: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:79: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:81: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:84: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:86: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:89: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:92: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:98: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.actual.txt:101: trailing whitespace.
++ 
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_INPUT_AUDIT.py:57: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET003_READ_EXPOSURE.md:42: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET004_READ_EXPOSURE.md:39: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/PACKET005_READ_EXPOSURE.md:40: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/READ_EXPOSURE.md:40: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/REPORT_PACKET004.md:219: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/REPORT_PACKET005.md:202: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/exact_identity_checks.executed_body.js.txt:60: new blank line at EOF.
+research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/reviews/R2/exact_identity_checks.js:65: new blank line at EOF.

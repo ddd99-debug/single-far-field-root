@@ -1,0 +1,3 @@
+# Read-path errors after context restoration
+
+Two read-only Get-Content requests used incorrect aliases: data/c018_topology/T016.refs/USER_TASK.md and inputs/c108/C095/manuscript/central.tex. Both returned PathNotFound. The actual current task was immediately read fully at data/c018_topology/T016/refs/USER_TASK.md. The complete central source is staged at inputs/c111/C110/topology_T015/review_packet002/dependencies/C095_central.tex and the manuscript sections directory. These are path tool errors, not missing mathematical inputs or mathematical rejections. No file was modified by either failed command.

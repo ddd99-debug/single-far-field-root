@@ -1,0 +1,218 @@
+--- original_validate_continuation.py
++++ validate_continuation.py
+@@ -768,51 +768,163 @@
+ 
+ 
+ 
+-def check_c015_candidate(published):
+-    """Whole current scientific artifact identity only, never mathematical truth."""
+-    view = LogicalBytes(published)
+-    prefix = CONTINUATION + '/'
+-    assembly = view.json(prefix + 'symmetry_and_data_center/ASSEMBLY_BINDING.json')
++CANDIDATE_SPECS = CONTINUATION + '/runtime/CANDIDATE_SPECS.json'
++CANDIDATE_SPECS_FORMAT = 'c015-candidate-specs-v1'
++M87_CANDIDATE = 'M87_complete_killing_symmetry_and_finite_rigid_orbit_v1'
++
++
++def candidate_public_path(value):
++    name = safe_path(value)
++    require(name.startswith(CONTINUATION + '/')
++            and not any(x.casefold() == '.runtime' for x in name.split('/')),
++            'candidate source/spec must be public C015: ' + name)
++    return name
++
++
++def candidate_id(value):
++    require(isinstance(value, str) and bool(re.fullmatch(r'[A-Za-z0-9_.-]+', value))
++            and value not in ('.', '..'), 'invalid candidate id')
++    return value
++
++
++def submitter_read_text(raw, label):
++    # Path.read_text(encoding='utf-8-sig'), newline=None, in the actual
++    # submit_c015_complete.py. This is distinct from physical file bytes.
++    return text(raw, label).replace('\r\n', '\n').replace('\r', '\n')
++
++
++def check_m87_assembly(view, source_raw):
++    assembly = view.json(CONTINUATION + '/symmetry_and_data_center/ASSEMBLY_BINDING.json')
+     rows = assembly.get('source_files')
+-    require(isinstance(rows, list) and bool(rows), 'empty C015 assembly source list')
++    require(isinstance(rows, list) and bool(rows), 'empty M87 assembly source list')
+     seen = set()
+     for row in rows:
+-        target = safe_path(row['destination'])
++        require(isinstance(row, dict), 'invalid M87 assembly row')
++        target = candidate_public_path(row['destination'])
+         safe_path(row['source'])
+-        require(target.startswith(prefix) and target not in seen, 'bad/duplicate assembly target')
++        require(target not in seen, 'duplicate M87 assembly target')
+         seen.add(target)
+         require(row.get('whole_file_byte_exact') is True, 'assembly must bind whole files')
+         raw = view.match(target, sha256_value(row['sha256'], target))
+         require(len(raw) == byte_count(row['bytes'], target), 'assembly byte count mismatch')
+-    spec = view.json(prefix + 'runtime/M87_SPEC.json')
+-    ident = spec['candidate']
+-    require(ident == 'M87_complete_killing_symmetry_and_finite_rigid_orbit_v1', 'unexpected M87 candidate id')
+-    packet = prefix + 'verification/' + ident + '/'
+-    normalize = lambda s: s.replace('\r\n', '\n').replace('\r', '\n')
+-    request = view.json(packet + 'request.json')
+-    for role, source_key, hash_key in (
+-        ('statement', 'statement_source', 'statement_source_sha256'),
+-        ('proof', 'author_source', 'author_source_sha256'),
+-    ):
+-        source = safe_path(spec[source_key])
+-        require(source.startswith(prefix), 'candidate source outside C015')
+-        raw = view.match(source, sha256_value(spec[hash_key], source))
+-        require(sha256_value(assembly[role + '_sha256'], role) == digest(raw), 'assembly/spec hash mismatch')
+-        submitted = view.original(packet + role + '.md')
+-        if role == 'statement':
+-            require(raw == submitted, 'statement source/submitted bytes differ')
+-        else:
+-            require(submitted.startswith(raw), 'submitted proof lacks complete original leading proof')
+-        require(isinstance(request.get(role), str), 'request lacks complete ' + role)
+-        require(normalize(request[role]) == normalize(text(submitted, role)), 'request/submitted full text mismatch: ' + role)
+-    for row in spec.get('append_complete_files', []):
+-        path = safe_path(row['path'])
+-        require(path.startswith(prefix), 'appended source outside C015')
+-        appended = view.match(path, sha256_value(row['sha256'], path))
+-        require(normalize(text(appended, path)).strip() in normalize(request['proof']), 'declared whole accompanying file absent from request proof')
++    for role in ('statement', 'proof'):
++        require(sha256_value(assembly[role + '_sha256'], role) == digest(source_raw[role]),
++                'M87 assembly/spec source hash mismatch: ' + role)
+     require(assembly.get('original_goal_completed') is False, 'assembly must not claim original Goal completion')
+-    return {'current_scientific_whole_file_bindings': len(rows),
+-            'candidate_request_identity_checked': ident, 'mathematics_assessed': False}
++    return len(rows)
++
++
++def check_c015_candidate(published):
++    """Bind all declared scientific specs to their canonical registry triples.
++
++    Only scientific-input identity is checked here. check_complete_verifiers
++    separately requires all nine roles and actual terminal evidence. No
++    acceptance, verdict or future terminal state is manufactured by this check.
++    """
++    view = LogicalBytes(published)
++    mapping = view.json(CANDIDATE_SPECS)
++    require(isinstance(mapping, dict) and set(mapping) == {'format', 'records'}
++            and mapping['format'] == CANDIDATE_SPECS_FORMAT, 'invalid candidate-spec mapping')
++    require(isinstance(mapping['records'], list) and bool(mapping['records']), 'candidate specs missing')
++    candidates = {}
++    spec_paths = set()
++    for row in mapping['records']:
++        require(isinstance(row, dict) and set(row) == {'candidate', 'spec_relative_to_relay', 'spec_sha256'},
++                'invalid candidate-spec record')
++        ident = candidate_id(row['candidate'])
++        source = candidate_public_path(row['spec_relative_to_relay'])
++        require(source.endswith('.json') and source not in spec_paths, 'duplicate/non-JSON candidate spec')
++        require(ident not in candidates, 'duplicate candidate mapping id')
++        spec_paths.add(source)
++        raw = view.match(source, sha256_value(row['spec_sha256'], source))
++        spec = json_data(raw, source)
++        require(isinstance(spec, dict) and spec.get('candidate') == ident, 'mapped spec candidate mismatch')
++        candidates[ident] = (spec, source, raw)
++
++    registry = view.json(VERIFIER_REGISTRY)
++    require(isinstance(registry, dict) and set(registry) == {'format', 'records'}
++            and registry['format'] == VERIFIER_FORMAT, 'invalid complete-verifier registry')
++    require(isinstance(registry['records'], list) and bool(registry['records']), 'complete verifier records missing')
++    registered = {}
++    for row in registry['records']:
++        require(isinstance(row, dict), 'invalid verifier record')
++        ident = candidate_id(row['id'])
++        require(ident not in registered, 'duplicate verifier registry id')
++        require(isinstance(row.get('artifacts'), dict), 'verifier artifact roles missing')
++        registered[ident] = row
++    prefix = CONTINUATION + '/verification/'
++    actual = {n[len(prefix):].split('/')[0] for n in published if n.startswith(prefix)}
++    require(set(candidates) == set(registered) == actual,
++            'candidate specs, verifier records and actual packets must correspond 1:1')
++    require(M87_CANDIDATE in candidates, 'required original M87 candidate is missing')
++
++    reports = []
++    assembly_count = 0
++    for ident, (spec, spec_path, spec_raw) in sorted(candidates.items()):
++        packet = prefix + ident + '/'
++        role_paths = {'request': packet + 'request.json',
++                      'submitted_statement': packet + 'statement.md',
++                      'submitted_proof': packet + 'proof.md'}
++        bound = {}
++        for role, canonical in role_paths.items():
++            ref = registered[ident]['artifacts'].get(role)
++            require(isinstance(ref, dict) and set(ref) == {'path', 'sha256', 'bytes'},
++                    'candidate lacks exact registry role: ' + ident + '/' + role)
++            require(safe_path(ref['path']) == canonical, 'registry role is not canonical candidate file: ' + role)
++            raw = view.original(canonical)
++            require(sha256_value(ref['sha256'], canonical) == digest(raw)
++                    and byte_count(ref['bytes'], canonical) == len(raw),
++                    'registry/canonical candidate SHA or byte count mismatch: ' + role)
++            bound[role] = raw
++
++        source_raw = {}
++        for role, path_key, hash_key in (
++            ('statement', 'statement_source', 'statement_source_sha256'),
++            ('proof', 'author_source', 'author_source_sha256'),
++        ):
++            name = candidate_public_path(spec[path_key])
++            source_raw[role] = view.match(name, sha256_value(spec[hash_key], name))
++        if ident == M87_CANDIDATE:
++            assembly_count = check_m87_assembly(view, source_raw)
++
++        expected = {role: submitter_read_text(raw, ident + ' ' + role + ' source')
++                    for role, raw in source_raw.items()}
++        appendices = spec.get('append_complete_files', [])
++        require(isinstance(appendices, list), 'append_complete_files must be an ordered list')
++        for item in appendices:
++            require(isinstance(item, dict) and set(item) == {'path', 'sha256'}, 'invalid appendix binding')
++            name = candidate_public_path(item['path'])
++            raw = view.match(name, sha256_value(item['sha256'], name))
++            p = PurePosixPath(name)
++            expected['proof'] += ('\n\n# Complete accompanying file: ' + p.name + '\n\n```'
++                                  + ('python' if p.suffix == '.py' else 'text') + '\n'
++                                  + submitter_read_text(raw, name) + '\n```\n')
++        require(isinstance(spec.get('fresh_scope'), str) and bool(spec['fresh_scope'].strip()),
++                'fresh_scope must be a nonempty string')
++        # The JSON string value itself is appended verbatim by the submitter;
++        # it is not subjected to universal-newline source-file reading.
++        expected['proof'] += '\n\n# Fresh complete verification boundary\n\n' + spec['fresh_scope'] + '\n'
++        request = json_data(bound['request'], ident + ' request')
++        require(isinstance(request, dict) and set(request) == {'statement', 'proof'}, 'invalid candidate request fields')
++        physical_reports = {}
++        for role in ('statement', 'proof'):
++            require(isinstance(request[role], str) and request[role] == expected[role],
++                    'request differs from full deterministic submitter reconstruction: ' + ident + '/' + role)
++            # Actual audited Windows Path.write_text(..., encoding='utf-8'):
++            # every LF is written as CRLF; no trimming, BOM or added newline.
++            physical = expected[role].replace('\n', '\r\n').encode('utf-8')
++            submitted = bound['submitted_' + role]
++            require(submitted == physical, 'submitted physical bytes differ from Windows submitter serialization: ' + role)
++            physical_reports[role] = {'request_text_utf8_sha256': digest(expected[role].encode('utf-8')),
++                                      'submitted_physical_sha256': digest(submitted), 'submitted_bytes': len(submitted)}
++        reports.append({'candidate': ident, 'spec_path': spec_path, 'spec_sha256': digest(spec_raw),
++                        'canonical_request_sha256': digest(bound['request']), 'complete_appendices': len(appendices),
++                        'source_read_newlines': 'universal LF', 'submitted_write_newlines': 'Windows CRLF',
++                        'complete_fresh_scope_bound': True, 'registry_canonical_triple_bound': True,
++                        'text_and_physical_bytes': physical_reports})
++    return {'current_scientific_whole_file_bindings': assembly_count,
++            'candidate_specs_registry_coverage_complete': True,
++            'candidate_request_identities_checked': reports, 'mathematics_assessed': False}
+ 
+ 
+ def dry_run(args):
+@@ -820,6 +932,7 @@
+     relay = args.relay_root.resolve()
+     require(relay.as_posix().endswith('/' + RELAY_PATH), 'dry-run relay path mismatch')
+     required = ['runtime/PUBLISHED_BASELINE.json', 'runtime/ROLLING_CONTROLLER_FILES.json',
++                'runtime/CANDIDATE_SPECS.json',
+                 'runtime/COMPLETE_VERIFIER_BINDINGS.json', 'EXPORT_INVENTORY.json', 'CHECKSUMS.sha256']
+     return {'status': 'DRY_RUN_NOT_PUBLICATION_VERIFIED', 'base_commit': BASE_COMMIT,
+             'baseline_physical_files': BASE_COUNT, 'immutable_physical_files': BASE_COUNT - len(ROLLING),
+@@ -828,6 +941,7 @@
+             'selected_git_tree_not_checked_by_dry_run': True,
+             'public_pass_requires': ['actual Git selected blobs', '6983 immutable baseline entries',
+                                      'complete physical root/C015 manifests', 'exact source/export bindings',
++                                     'complete candidate/spec/request mapping',
+                                      'complete terminal verifier registry', 'executed validator equals selected Git blob'],
+             'mathematical_goal_verdict': 'NOT_ASSESSED', 'git_mutations_performed': False}
+ 

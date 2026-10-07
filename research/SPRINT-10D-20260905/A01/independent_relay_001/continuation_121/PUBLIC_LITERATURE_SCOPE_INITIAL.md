@@ -1,0 +1,5 @@
+# Actual external retrieval scope at discovery
+
+Two generic public primary-literature queries were issued with the existing web tool: sound-soft single-plane uniqueness/nested nodal domains and inverse obstacle complex nodal surfaces/phase topology. Search entries included arXiv:1912.05139 and arXiv:1610.03237. Search results and abstracts are not accepted proofs. Neither source's full proof has been read or imported in this stage as of this note. No unpublished private candidate/proof was transmitted by these queries.
+
+The older small-size/supersolution theorem is treated as a known exclusion to check if a candidate uses its exact conditions, not a new C121 result. A paper title claiming broad uniqueness is not evidence that the current CB/SC goal is resolved. World novelty remains UNKNOWN; precise closest uploaded predecessors are screened separately through the retained C107 index and actual source files. This note gives retrieval scope, not a literature theorem or a full-corpus audit.

@@ -1,0 +1,13 @@
+# Phase025 net increment
+
+Original fixed-plane uniqueness/counterpair Goal: UNRESOLVED.
+
+The new accepted A result supplies compact connected subsets of the EXACT local coefficient-free physical zero relation spanning every sufficiently small closed t interval. Their records include the actual analytic whole walls, globally entire common incidence and common nonzero outgoing field. No continuous root selection is asserted. This is a new application of standard compact-continuum topology to the full phase021 construction, not a new discovery of that physical local construction.
+
+The additionally accepted O3 result supplies an actual uniform all-u bound 202<C00(u)<242 and uses it immediately: each of two phase rectangles has degree -1, so each contains its own connected exact physical continuum. It does not assume a simple determinant zero. At positive t their normalized source images have opposite strict imaginary signs. At t=0 both images meet z=0; disjointness is only in original parameter records. Actual req2 was rejected for omitting this endpoint qualification; actual repaired req3 returned correct with zero critical errors and zero gaps and is author accepted within its exact local scope, as recorded in ACCEPT.
+
+The successful estimate uses a degree12 polynomial in the BASE mixing parameter u, fixed angular support N200, all polynomial residual coefficients, the complete shifted inverse, and the infinite forcing tail. It is neither a finite angular existence claim nor a higher-order physical wall jet. The first linear parameter approximation was tested and inconclusive. Both attempts and actual outputs are retained.
+
+The exact scalar normalization q_*(u)+z p is applied to whole physical fields. It does not remove q_* at finite z. Its use was to execute an actual source-secant test: sufficient recurrence of the SAME walls for independent incidences would isolate the exact plane. No recurrence was obtained. Chart transport, the actual radial-annihilator condition, and isolation of the two odd local blocks were also tested in ATTACK/PARITY. No global domain, compatible global degree, uniform geometry estimate or source recurrence resulted. These author tests are outside all fresh theorem verdicts.
+
+No new general original physical gap or original-plane pair is claimed. Local connectedness and odd starting counts do not construct a global continuation. Exactly one first open original physical arrow is construction of actual coefficient-free distinct whole-wall pairs approaching t=1 with uniform meridian holomorphic width, first/second derivative bounds and positive physical difference-quotient lower bound sufficient for phase021. Its endpoint theorem is not newly applied.

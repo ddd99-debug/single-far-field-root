@@ -1,0 +1,67 @@
+from pathlib import Path
+import hashlib
+import json
+
+root = Path(__file__).resolve().parent
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+payload = json.loads((root / 'verification.json').read_bytes())
+assert set(payload) == {'verification_report', 'verdict', 'repair_hints'}
+report = payload['verification_report']
+assert set(report) == {'summary', 'critical_errors', 'gaps'}
+assert isinstance(report['summary'], str) and report['summary']
+assert report['critical_errors'] == [] and report['gaps'] == []
+assert payload['verdict'] == 'correct' and payload['repair_hints'] == ''
+state = json.loads((root / 'STATE_DELTA.json').read_bytes())
+assert state['terminal_verdict'] == 'PROVED'
+assert all(state['done_when'].values())
+assert state['applied_control_changes'] == []
+checks = json.loads((root / 'CONSOLIDATED_CHECKS.json').read_bytes())
+assert len(checks['statement_checks']) == 236
+assert len(checks['reference_checks']) == 5
+for channel in ('statement_checks', 'reference_checks'):
+    for entry in checks[channel]:
+        record = entry['record']
+        assert record.get('critical_errors', []) == []
+        assert record.get('gaps', []) == []
+
+bundle = json.loads((root / 'transport_v2/SOURCE_BYTES.json').read_bytes())
+unique = set()
+for item in bundle['files']:
+    raw = (root / 'restored' / item['restore_path']).read_bytes()
+    assert len(raw) == item['bytes']
+    assert sha(raw) == item['sha256']
+    unique.add(sha(raw))
+assert len(bundle['files']) == 85 and len(unique) == 76
+fresh = root / 'mode02_fresh/generation/logs/relay001/continuation_016_endpoint_residual/block_02_certificate.json'
+assert sha(fresh.read_bytes()) == 'd08743d155db557e4862ed35082767ef3061ae323a318a3fa9de70ee38dbb13f'
+assert fresh.read_bytes() == (root / 'restored/s/S046.json').read_bytes()
+for filename in ('RESULT.md', 'STATE_DELTA.json', 'DEPENDENCY_GRAPH.mmd', 'verification.json'):
+    assert (root / filename).is_file()
+
+receipt = {
+    'run_id': root.name,
+    'native_output_readback': 'passed',
+    'output_path_relative': 'verification.json',
+    'verification_sha256': sha((root / 'verification.json').read_bytes()),
+    'verdict': payload['verdict'],
+    'critical_errors': 0,
+    'gaps': 0,
+    'statement_checks_read_back': 236,
+    'reference_checks_read_back': 5,
+    'selected_original_records_unchanged': 85,
+    'distinct_payloads_unchanged': 76,
+    'mode02_report_still_byte_equal': True,
+    'required_round_artifacts_present': True,
+    'scope': 'Final artifact integrity and schema checks only; mathematical evidence is in the complete deduction reports.'
+}
+(root / 'FINAL_READBACK.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+manifest = root / 'CHECKSUMS.sha256'
+files = sorted((p for p in root.rglob('*') if p.is_file() and p != manifest), key=lambda p: p.relative_to(root).as_posix())
+lines = [sha(p.read_bytes()) + '  ' + p.relative_to(root).as_posix() for p in files]
+manifest.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+for line in manifest.read_text(encoding='utf-8').splitlines():
+    expected, relative = line.split('  ', 1)
+    assert sha((root / relative).read_bytes()) == expected
+print(json.dumps({'final_readback': 'passed', 'checksummed_files': len(files), 'verification_sha256': receipt['verification_sha256'], 'manifest_sha256': sha(manifest.read_bytes())}, indent=2))

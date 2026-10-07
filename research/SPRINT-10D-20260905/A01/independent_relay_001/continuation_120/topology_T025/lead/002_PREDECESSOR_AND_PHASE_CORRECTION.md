@@ -1,0 +1,15 @@
+# Lead002 — exact predecessor correction and current source scope
+
+AUTHOR_RESEARCH metadata/mathematical scope correction; lead001 remains unchanged.
+
+Author C located full C081 B4 proof at inputs/c107/corpus_text/6732cfb7aca00c08ed38d11fc765c205435104c2.txt and complete foundations at410a80c53423ad8ed4c5d318f5c8fcfefba83ac3.txt. The lead read both in full (the foundations separately after a combined output truncated) and reconstructed the distance-cutoff argument. It applies to every bounded GLOBAL nonzero component of an ACTUAL original-plane field, with no smoothness of that artificial component boundary and no nonzero normal hypothesis.
+
+For U on such V, original-wall smoothness plus zero extension gives |U|<=C dist(x,partial V), |grad U|<=C. The distance cutoff chi_eps has |grad chi|<=1/eps on a strip of volume tending to0. If there were a global phase phi, testing div J=0 with chi_eps atan phi yields a nonnegative weighted phase energy whose boundary-strip term tends to0. Hence phi is constant, contrary to the actual plane at infinity. This proof preserves possible critical zeros and uses no flux integral over an irregular boundary.
+
+Therefore any static matched radial shell MUST contain an interior common complex zero, regardless of boundary normal zeros. More generally each bounded nonzero component carries nonzero phase period. Lead001's weaker screen is correct only as a limited preliminary calculation; boundary critical normals alone cannot avoid the stronger OLD obstruction to a zero-free shell. Use the old theorem, do not count this correction as a new D1.
+
+C082 A2 complete proof at0056ca470586723a45b06af3b1dc438a5540ef4b.txt was read in full via initial display and bounded reread of its beginning. Its sections2–3 already give the exact nested Cauchy selection, time reversal with correlated smooth far-field correction, and finite-dimensional physically extendible incoming space. Section5 already refutes the abstract finite-dimensional regularity shortcut; that model is explicitly not a physical obstacle. Lead001 time reversal is REUSE.
+
+Current root author note inputs/c120/CURRENT_DISPATCH/ROOT_STATIC_DISCOVERY001.md was read in full. Its weak incoming delta terms are consistent with this source distinction (its farfield convention uses an additional4pi, while lead001 and C082 use w=e^(ir)f/r). No normalization is silently mixed. Its Borges–Lai nonaxial-symmetry statement is navigation only here; no public theorem is imported without its complete proof. This stage's axial incidence is outside that stated nonaxial result.
+
+Current positive construction selected by A uses a continuous complex axial density h(t), not a finite source sum. Its cap/moment test and whole-tail bounds must be compared with the actual old finite-source/inner-wall results before any increment claim. Neither a full artificial sphere nor an axial segment is a necessary representation of all physical fields. Main unresolved step remains complete two-wall closure with actual original p; no old identity or regularity trap settles it.

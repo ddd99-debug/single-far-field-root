@@ -1,0 +1,12 @@
+# Exact scope of the AUTHOR A claims
+
+Status: AUTHOR_RESEARCH; no independent acceptance. The original CB/SC targets are unchanged and unresolved.
+
+1. For the exact C095 two-sphere resonance, with fixed real u, variable v, and real analytic spaces X=A_σ^{1/4}, Y=A_(σ+log(b/a))^{1/4}, the complete scalar phase map is A_v=A0+vB+v²C, where A0 is compact. If its augmentation by any finite bounded control columns, restricted to any fixed bounded finite centering, is a bounded isomorphism, its inverse norm is at least (Γ1|v|+Γ2v²)^(-1), with Γ1,Γ2 defined in GLOBAL_RETURN_OR_OBSTRUCTION.md §§2–4. At v=0 that augmented map is not onto.
+2. Every continuous resonant-only retuning of the specified q0 to the resonant projection p03 crosses a common-phase exact round-wall state (or the zero state), so a uniform old real inverse cannot be carried throughout that path. This does not prevent the exact first source leg itself.
+3. The explicitly stated mixed common-phase seed cannot launch a C1 complete two-wall path with nonzero plane derivative plus finitely many regular spherical-mode derivatives. This is a scoped application/extension of the old C088 obstruction. It does not apply to nonconstant-phase seeds or positive-plane exact states in general.
+4. Early nonresonant activation has the exact forward perturbation bound and LOWER inverse-cost tests in EARLY_PLANE_ACTIVATION_AND_ENDPOINT_RANGE.md. These are not upper bounds, an existence theorem or a proof of failure at fixed positive activation.
+5. C095's stated meridian and real-inverse domain admits axial translation. At an exact p pair, bounded centering on the known translation kernel leaves the actual range unchanged. Nonradiating shell adjoint compatibility is automatic for every legitimate entire incident variation. No radiating-adjoint or exact-range completeness theorem is claimed.
+6. The exact translated finite-mode source has the asymptotic and source-center column costs in SOURCE_CENTER_COST_CHECK.md. Unbounded real source-center drift alone does not prevent convergence of the input to p. The inverse lower bound there is a coordinate cost, not a centered-wall cost.
+
+All statements retain complete modes, actual outgoing fields, real controls and normal-zero conditions. Only the scoped author statements above have complete derivations in this packet. There is no theorem asserting a topology-preserving global return or general uniqueness.

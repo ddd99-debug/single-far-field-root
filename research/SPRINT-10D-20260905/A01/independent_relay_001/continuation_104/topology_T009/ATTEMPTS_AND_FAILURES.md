@@ -1,0 +1,13 @@
+# Attempts, corrections and remaining failure
+
+All initial author derivations and pre-monopole closeout drafts are preserved under authors/ and revisions/. No prior source, acceptance or failed attempt was edited.
+
+1. Complete rank-two spectral tuning was reconstructed with true mass/energy/area. Its three seed directions are preparation. Full high/real restoration cancels a geometry-only spectral repair at fixed source; no extra radiation control was obtained.
+2. Complete normal-residual and value-trace gluing were derived with the actual B-response and resonance relation. They did not provide a new source-specific nonlinear inverse or state.
+3. Fixed p and half-target loads, finite source tuning, physical adjoint and fixed-wall source rigidity were tested. The resulting scoped diagnostics did not attain a joint endpoint. Source rigidity does not obstruct general moving walls.
+4. The initial legal large-rate trial left the scaled actual monopole unestimated. Root's new explicit comparison proposal was investigated before closeout, using the SAME resumed author IDs. Its O(t) state budget and synchronized center were proved from the actual old summed iteration, not from a C1 SECTION.
+5. The generic inference that centered X,C=o(t) forces the recovered center s=o(t) is FALSE. The exact source-center gauge variation has X=C=0 and nonzero s/t. It is preserved as a diagnosed mathematical failure. The monopole-specific repair retains s and bounds the two residue columns plus center by their actual complete functions.
+6. submission01 froze the complete monopole/value and centered-wall estimate, but was never reviewed or submitted. submission02 preserved it and added the requested bounded general-real-rate test. The latter uses actual normalized state limits and all-order real monopole/plane coefficient separation; separate column lower norms alone would not prove it.
+7. The general-rate estimate proves local non-negligible wall/core cost, including unbounded scaled rates. It does NOT prove core infeasibility or cumulative unreachability. An order-one geometric speed can be integrable. A pointwise fixed-state source-rigidity/closed-affine-image fallback is also preserved in B's record and is weaker than the uniform estimate.
+
+Exactly one first open arrow: solve both actual real compatibility rows with complete tail and nonlinear control that realizes an advancing zero-control path beyond the old SECTION. No new attained region or original-plane pair has been obtained. Current exact review/service outcomes are recorded separately in EVIDENCE_STATUS; a tool error is never a mathematical rejection.

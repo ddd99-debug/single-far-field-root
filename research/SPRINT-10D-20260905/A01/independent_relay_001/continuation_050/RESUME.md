@@ -1,0 +1,11 @@
+# C050 continuation
+
+Original Goal ACTIVE/UNRESOLVED. Same fixed k,d and coefficient-one plane; full original smooth sound-soft obstacle class with connected exteriors. No full-class uniqueness or exact original same-data pair has been obtained.
+
+Read RESULT.md and phase040/native_phase_040/ACCEPT.md, RESUME.md, S2.md and P2.md for the exact accepted A-E scope. Complete actual returned reports and inputs are under phase040/verification_001 and verification_002. Both static service manifests were checked privately; full actual archive pins and structured reports are preserved here. The second input carries the entire first proof anew and adds E; it is not an unchanged repeated request.
+
+Actual three-mode geometry and fixed-plane coupling produce independent normalized real/imaginary phases and J/M tending to zero, but no unnormalized J limit. The SAME real tuning splits the target spectrum and makes J positive. E additionally excludes every target ellipsoid in a fixed neighborhood of this first degree-one ball, including retained double/triple multiplicity, with any disjoint admissible outside obstacle. This genuine target restriction prevents a full-class conclusion. NONAFFINE remains author-only outside both requests: closed multiplicity preservation does not prove independent outgoing control or entire normal trace matching. Finite trace moments cannot replace the complete wall condition.
+
+Same native UUID01a09429-b8f7-78d0-977a-047ebcf47f70 actually continued as phase041 with independently explicit Astra/ultra, autonomously choosing the next original physical investigation. Live041 is excluded. Inspect actual execution before follow-up; never restart on an observation timeout. Original construction arrow: exact second admissible whole zero boundary for an actual same-plane outgoing field. Full-class uniqueness remains the other terminal alternative. No nonaffine or WEB route is imposed.
+
+The adopted supplement remains ../addendum_20260917_web_results/ADDENDUM.md with its saved adoption/history scope. Same branch/PR91/Issue89; B and WEB paused, no new master. Original formalization NOT_COVERED; final original nonauthor audit NOT_RUN. Publication and CI receipts are separate from mathematical acceptance and original Goal completion.

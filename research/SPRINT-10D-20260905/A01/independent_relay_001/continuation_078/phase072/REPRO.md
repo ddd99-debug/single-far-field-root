@@ -1,0 +1,13 @@
+# Reproducibility and actual execution
+
+Read S.md / SUBMITTED_STATEMENT.md and complete P_CORE.md / SUBMITTED_PROOF.md for req1 A-D. req1.json contains the exact UTF-8 strings submitted through the existing native verify_proof_service. INPUT_BINDING_REQ1 and RETURN_BINDING_REQ1 record bytes, hashes and newline facts. The actual exposed wrapper, exact text and structured object are saved; they are not raw HTTP wire captures. The full exposed report was read; no private verifier transcript was inspected.
+
+Req2 is a distinct E1-E2 extension: SUBMITTED_STATEMENT_REQ2 / SUBMITTED_PROOF_REQ2 and req2.json. Its full exact dependencies include the frozen A-D content; no prior verdict replaces proof. Prepared E source and the failed preparation invocation note remain separate. Do not replay either request for activity. Consult REQUEST_STATUS.json for true pending state.
+
+No numerical mathematical solver, finite residual experiment or new package ran. All quantitative constants/limits were derived analytically in the complete proof, not inferred from floating output. Existing installed Python was used only for primary PDF downloads and a read-only existing-verifier health request. Existing pdftotext extracted the successfully downloaded arXiv1611.05942 source. No installation, service restart or account/model switch occurred.
+
+Sources: sources/ARXIV_SEARCH_1..4.json and targeted memory/web raw tool objects preserve actual searches. Kelvin_electrostatics_1611.05942.pdf/.txt are the successful primary download and extraction; its complete relevant section2 proof was read. The attempted arXiv1701.00055 download failed before file creation, then pdftotext/rg correctly failed on absent files; those failures are described in ERRATA_WORKING. No proof from that source is imported. The native tools and exact inline commands in the conversation are contemporaneous; narrative summaries are labelled as such.
+
+Historical native phase014 A60/LIMIT and the exact C033/circular texts were read narrowly for applicability and deduplication. They are not bearing lemmas of the new inversion proof. F040 is not used. No full history or outside workspace was inspected. All20 supplied phase071 baseline bindings matched in BASELINE_PRESERVATION_CHECK.json. Those checks are preservation evidence, not proof premises.
+
+The physical two-wall problem is not computationally solved. REAL_CONTROL_RETURN_TEST.md is author-only; do not import it into accepted scope. No Lean/Horizon compilation ran: NOT_RUN, original formalization NOT_COVERED. Hidden effective backend remains UNVERIFIED; the existing verifier health explicitly reported model gpt-6-astra, reasoning_effort ultra.

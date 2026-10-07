@@ -1,0 +1,14 @@
+# Beyond the trace diagnostic: finite-width exclusion candidate
+
+AUTHOR_RESEARCH, pending complete writeup and independent review. No verification requested by this author.
+
+For fixed b,H,h>0 and 0<c<1, retain EXACTLY the aligned Gaussian-web pair R1=b+H exp(-(mu-c)^2/delta^2), R2=R1+h. Proposed conclusion: there exist delta_*>0 and epsilon_*>0 such that the actual full far-field distance is at least epsilon_* for every 0<delta<delta_*. These are fixed-parameter existence constants, not numerical estimates or uniform controls over degenerating b,H,h,c.
+
+Mechanism beyond the moving-wall trace bound:
+
+1. The decreasing closed materials tend to K_j=closed ball B_beta_j plus the conical screen {mu=c, beta_j<=r<=beta_j+H}, beta_1=b,beta_2=b+h. Their full complements are connected by radial escape. The screen is NOT removed as a zero-volume object.
+2. On a fixed enclosing ball use V_j,delta={v in H1(B_L):v=0 a.e. in D_j,delta}, and V_j,*=closure(union_delta V_j,delta) in H1. The spaces increase as delta decreases. Use the actual TOTAL-field form with the complete outgoing sphere DtN T: a(u,v)=integral(grad u.grad bar v-u bar v)-<T Tr u,Tr v>, RHS=<partial_r p-T Tr p,Tr v>. No source replacement or hidden wall elimination occurs.
+3. The form is coercive plus compact, using the exterior Laplace sphere DtN as its coercive reference. On V_j,* its homogeneous kernel is zero by imaginary outgoing flux, zero Cauchy data on the outer sphere, and unique continuation through the connected complement of K_j. Since K_j outside its ball has measure zero, zero in that complement and zero in the ball imply zero in the ambient H1 space. The same compactness argument yields uniform inverse bounds and strong H1 convergence on the increasing V_j,delta. Full far fields consequently converge.
+4. If the two limiting far fields agreed, the limiting total fields would agree in the whole exterior of K2. The larger screen contains a nonempty radial annulus J=(max(b+H,b+h), b+h+H) beyond the ENTIRE smaller K1. Its zero trace therefore forces U1,*(r omega_c)=0 for r in J, where omega_c dot e3=c. U1,* is analytic along this ray for all r>b+H. It would vanish there up to infinity, contradicting U1,*(r omega_c)=exp(i r c)+O(1/r). Thus the limiting far-field distance is strictly positive, and convergence excludes equal finite-width far fields for all sufficiently small positive delta.
+
+The first new operator obligation is step 3, including strong convergence and limiting screen trace, not the automatic boundary trace estimate. It is being written directly in full; the abstract compact-form lemma has also been located for context (Chandler-Wilde et al. 2021, Lemma 2.5). The finite bodies remain legal SC and have no shared walls. No claim is made for widths outside the sufficiently thin range, or for simultaneous H->infinity/h->0 retuning. This candidate is a strict obstruction for the named design, not P1/P2 and not general CB/SC uniqueness.

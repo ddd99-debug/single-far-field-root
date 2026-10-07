@@ -1,0 +1,20 @@
+# Frozen C116 bounded mathematical and scope review object
+
+This packet asks for independent checks of author findings and their limits. It is not a proof-service submission or an assertion that the original CB/SC problem is solved. Neither reviewer is shown another current review or service verdict. Exact author mathematical source files necessarily contain their own scoped status language; disclose that exposure. Do not read author RESULT files, peer reviewer directories, old reviewer reports or service returns before freezing your first report.
+
+## Specific assertions to reconstruct
+
+1. B003 tests a precisely prescribed real feedback on the actual old positive augmented section: t_s=epsilon,c_s=-c,u_s=(u^2+v^2)/(t u),chi_s=v/(t u), v=1/10. At the old root lambda_b and unchanged t_b=tau_old/4, it claims the complete section derivative requires c_s=t_b epsilon_b d_t+G_b V_b with |c_s|>355/72, contrary to that prescription. Inspect complete old isomorphism uniqueness and its class/gauge, rather than merely agreeing with its two-dimensional arithmetic. Check all c-dependent columns, full high/low/weighted-constant reconstruction, outer recovery, source/center factors and real parameter conventions. Check the precise use of disjoint radius-2r phase balls to infer r<1. If a weaker bound or narrower class is all that follows, report it.
+2. The lead's separate exact damping family solves d(t,lambda)=epsilon c_b/(t epsilon_b) and stays in the complete OLD domain. Check its contraction, control boundary degree, parameter rate and full physical provenance. It cannot be refuted by a fixed-lambda test or B003's different rates.
+3. A005 has NO factor1/t in u_s,chi_s. B003 DOES. Reconstruct their different whole-source formulas and parameter exits. Scalar c decay does not itself eliminate the complete auxiliary illumination; bounded/unbounded center qualifications must remain distinct. A source path alone is not a matched wall family.
+4. The stage scope assertions to check are: no attained region beyond the whole old section, no new zero-control range, no original-p pair or near-root, no general uniqueness or all-feedback obstruction, no current service acceptance/formalization. The signed B003 test may be a meaningful scoped actual-state finding without being a new continuation estimate or terminal bridge. Assess exact old/new scope without a full corpus-firstness assertion.
+
+## Common domain
+
+The full physical definitions and actual old state origin are in SHARED_FAMILY.md. Fixed original k,d,p normalize as y=k O^T x and restore x=Oy/k. The source is I=(1-t)q0(u,chi)+t p+c dot Q with real c. Only U-I is outgoing. A and B are strict nested analytic axial ball-like materials, with all zero walls and complete exteriors. The actual full augmented isomorphism is only claimed in the old C105 domain. No nonaxisymmetric complete inverse is presumed.
+
+## Proof corpus and exact bindings
+
+B003.md, A005.md and LEAD002.md are byte-exact source copies. C111_PROOF/STATEMENT, C105_PROOF/STATEMENT and C095 central/infinite_inverse/analytic_foundations are exact existing mathematical originals. DEPENDENCY_SCOPE_OLD.md records the old finite-certificate source dependencies; the supplied INPUT_SOURCE_BINDINGS.json binds all copied and expressly referenced originals. Do not infer correctness from its hashes or labels, and do not rerun old certificates just for review credit. If an original prerequisite cannot be checked from available full material, identify the exact path/arrow; do not substitute an old verdict.
+
+Reviewers write only their own new results/c018_topology/T021/reviews/R1 or R2 directory. Reports must identify inspected FULL/PARTIAL/UNREAD scope, concrete derivations, gaps or qualifications, exact input hashes and exposure. Do not write a carrying repair and then accept it yourself. No descendants, service retry, new research model, floating computation, Goal/Git/config or external writes. Backend UNKNOWN. Return normally; the lead closes the role after completion.

@@ -1,0 +1,9 @@
+# Targeted source retrieval and scope
+
+Actual native theorem search: exact query/result in native_search.json. Its five returns concern periodic curves with infinitely many point incidences, medium far-field operators, Maxwell polyhedra, elastic forward solvability, and phaseless near-field superpositions. None supplies the selected scalar fixed-unit-plane implication; no result from those hits is a premise.
+
+Actual public search: web_search_initial.json and web_search_targeted.json preserve responses. Several unrelated hits and previously discussed broad uniqueness claims were not imported or re-audited. No absence-of-hit argument proves novelty or truth.
+
+Primary comparison: Carlos Borges and Jun Lai, arXiv:2005.01541v1, *Inverse scattering reconstruction of a three dimensional sound-soft axis-symmetric impenetrable object*. Downloaded actual PDF, extracted using existing Poppler; retrieval_log.json and extraction_log.json preserve exact operations. Read extracted setup lines1-103 and section3 lines286-390, including the COMPLETE Theorem3.1 and its proof. The theorem compares two axis-symmetric scatterers with the same axis and coincident scattered boundary measurements for one NONAXIAL incident plane. The proof uses infinitely many nonzero incident angular modes against finite Dirichlet eigenvalue multiplicity. The paper's forward shape setup rotates an open meridian curve meeting the axis. This does not apply to the full A union C geometry, which is not rotationally invariant, or to aligned incidence. It is CONTEXT ONLY; no external inverse theorem is a carrying dependency. The phase060 proof supplies its extension mechanism directly and appends the complete phase059 dependency.
+
+Primary URL: https://arxiv.org/pdf/2005.01541v1 . No worldwide priority claim is made. The proof uses no newly imported paper result, no new computation certificate and no formalization.

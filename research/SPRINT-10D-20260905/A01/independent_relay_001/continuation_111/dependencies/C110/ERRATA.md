@@ -1,0 +1,11 @@
+# Packet002 mathematical erratum and affected scope
+
+This is a MATH_REPAIR, not metadata and not acceptance. Packet001, both original first reports, original author files and every old mathematical source remain unchanged. The declared corrected object is packet002 plus its complete dependencies and this controlling erratum.
+
+On current centered A the correct functional is V^-1 integral x3 h dS. The expression V^-1 integral (y3-z) hhat dS belongs to uncentered Ahat. B001/C002 had mixed these frames. Their corrected copies here and full repair007 establish the synchronized field/source/normal convention, real center recovery, full high-kernel coordinate change, two Laurent means/modulus, exact second moments and graph conversion, and actual norm factors. The error would otherwise leave a nonzero centered first moment z V'(h)/V; it is not justified by ell(tau)=1.
+
+The byte-exact historical author dependency C109_HFULL002 still contains the same ambiguous/false centered recovery at its section5 lines131–141. That functional is EXCLUDED from carrying reuse and replaced only for this current object by repair007. Its other used ordered-operator/source formulas are checked separately. The accepted C109 forward S/P is unchanged and uses no such barycenter row. No old source is silently repaired.
+
+A's actual S_base uses the correctly centered C105 arc and remains an earlier old-local application. B002/C002/A003 already state the correct centered second-moment row; repair007 supplies its exact frame conversion. The fixed-lens test remains a non-source-compatible operator-domain countertest, now using ell_c for its bounded translation. Full high/core algebra retains its structure and all kernels, but every claimed center rate/reconstruction is now interpreted by repair007. No new physical correction is inferred.
+
+B004–006 raw source/full endpoint feedback/arithmetic, and C003–004 seed pairings, have z=0 and are unaffected. Their finite reproduction outputs and hashes are unchanged. Rank-one, the signed full-inverse pairing, the quadratic low-adjoint sign, a new nonlinear protected range, and original-p CB/SC remain unproved. No new service acceptance is asserted; independent rechecking must bind these exact new bytes.

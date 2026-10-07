@@ -1,0 +1,21 @@
+# Exploratory downstream test: bounded overlap agreement and smooth pocket boundaries
+
+AUTHOR_RESEARCH / UNVERIFIED input prepared by root after reading the support's complete transplantation RESULT and the full phase033 S/P. This is a proposed strengthening within mechanism C, NOT a third route, not a theorem acceptance, not an instruction delivered to an already-running native turn, and not an original solution. Native Astra/ultra lead must check exact scope, history and proof before use.
+
+The support's explicit shell pocket is spherical, but the failure may already follow from old finite-order contact rigidity without spherical eigenfunctions. Test the following precisely:
+
+For original-admissible D1,D2 and their actual nonzero same-k/unit-plane fields U1,U2, let O be a BOUNDED connected component of G1 intersect G2. If U1=c U2 on O for some nonzero constant complex c, can boundary(O) be a compact C1 boundary? Proposed answer: no. This is conditional on equality in O, which is NOT supplied merely by far-field equality in the unbounded common exterior.
+
+Proposed derivation, to attack:
+
+1. The local finite-order and no-tangent-secondary-sheet arguments in the complete phase033 carrying proof appear not to require that the selected common-fluid component be unbounded. At a point of boundary(O), its local common exterior quadrant/half-chart meets O and is connected, so it belongs to O. Apply the same arguments to U1 and c U2. Their real parts remain nonzero on every open part of their own connected exteriors by the actual plane asymptotic. Equal orientations force local identical walls/sides; opposite orientations are impossible; remaining contacts are transverse.
+
+2. A transverse contact visible from O makes boundary(O) have two distinct tangent half-planes, hence it is not C1 there. If boundary(O) is C1, there are therefore no transverse contacts. The clopen propagation proof then says that each original connected boundary surface meeting boundary(O) is wholly contained in it. This uses finite-order actual fields, not assumed analyticity across solids.
+
+3. Every such complete original boundary surface encloses the bounded solid component of its own obstacle (derived from connected original exterior, as in phase033). O is on the unbounded side of every such surface. Distinct selected surfaces are disjoint (coinciding ones counted once); nested enclosed solids may be discarded in favor of the maximal ones. The maximal solids have disjoint closures and their exterior is connected/unbounded. Since boundary(O) is made from the selected surfaces, O is relatively open and closed in that exterior, forcing O to be the unbounded component, a contradiction. Check this topology carefully rather than importing the old unbounded-component conclusion.
+
+If correct, this removes the support's proposed next 'smooth nonspherical pocket' escape without proving a general obstacle theorem. Apply it to D2=rD and U2=U_D composed with r, with a reflection plane parallel to d. A seam patch in a bounded C1 common-fluid pocket with zero value or zero normal derivative would give odd/even parity throughout that pocket by analytic Cauchy uniqueness, contradicting the claim. Therefore a constant two-copy transplant can match the original Cauchy data only with identity coefficients, for ANY such smooth pocket, not just a ball. No whole-domain symmetry, spectral multiplicity or spherical geometry is needed for this proposed version.
+
+Important remaining escape: bounded common-fluid pockets with exposed transverse contacts/corners. Actual proportionality there should impose closed transverse curves of constant rational angle by the same finite-jet argument, but this is only a conditional structure; it does not force equality in hidden pockets, exclude all contacts, or remove isolated same-data pairs. Check whether this generalization is already established in exact earlier statements before counting an increment. If it is old, reuse it and test the genuinely remaining transverse-pocket mechanism rather than reprove it as new.
+
+No fresh input has been dispatched by root for this note; native current work must reach a safe checkpoint before any follow-up is sent. The original stage deadline and at-most-three-mechanism bound remain unchanged.

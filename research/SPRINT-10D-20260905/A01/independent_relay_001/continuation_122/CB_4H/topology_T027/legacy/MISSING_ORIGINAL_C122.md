@@ -1,0 +1,1 @@
+INPUT_MANIFEST_C122.json records the unexecuted original C122 attachment as MISSING from targeted inventories. No original bytes are invented and no outside-workspace read is attempted. The current full four-hour USER_TASK is authoritative; absence of that superseded attachment does not block current mathematics.

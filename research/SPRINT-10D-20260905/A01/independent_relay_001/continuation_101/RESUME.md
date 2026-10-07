@@ -1,0 +1,9 @@
+# C101 saved resume — same Goal safely paused
+
+CB/SC UNRESOLVED; main grade NO_NEW_TERMINAL_BRIDGE. Begin with RESULT.md, the byte-exact STATEMENT/PROOF, REVIEW_COVERAGE.md and both actual reports. The accepted scope, if supported by the actual service return, is only the fixed finite-inner/unrestricted smooth outer local exclusion. Author cost/adjoint/large-center applications are not included in that verdict.
+
+Same topology Goal/native 01a0fb2c-a632-7ac3-bb69-45d6ec7d9611 is actually paused; same native turn completed, helper exit0 at 2026-10-02T21:02:49.603147+00:00. Old Goal unchanged/paused; five children closed. Exact service count/returns/pending state is in FINAL_CONTROL_STATE.json. Upstream hidden queues and runtime identity UNKNOWN. Supported status-only calls preserve objective, creation time and cumulative counters; stage scope is separately registered.
+
+Only recommended next decision with new human authorization: stop fixed finite-inner local return and require real infinite-inner control of the complete actual plane-wave phase tail, with a source-specific analytic/geometric cost estimate. No positive-t off-chart controlled state, cumulative repair or legal original-p endpoint was constructed. Do not infer general uniqueness from the limited theorem or cost failure from the chosen failed adjoint test. No automatic C102.
+
+Frozen submission01 statement SHA256=a9937bea9d6dec995ecf2d9203a8b1ddbe53533672681d1b5eb17e7817c6a518; proof SHA256=3cb5e977e341f56b6f0f4065f07dfd2ffc75738646d34520a35c2e4054d98c23. Independent reports, revisions, scope limits and actual fresh binding accompany them. NOT_FORMALIZED. Archive parent is 31e2f8d81b27c189c7e67a2755442c879aa2b6de; actual commit and immutable remote readback are later local receipts runtime/publication/PREPARED.json, PUBLISHED.json and REMOTE_READBACK.json. No old frozen source overwritten or background notification promised.

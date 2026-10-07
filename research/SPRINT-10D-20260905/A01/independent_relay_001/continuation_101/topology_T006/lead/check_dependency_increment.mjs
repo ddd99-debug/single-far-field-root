@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const source='inputs/c101/C095_v003/DEPENDENCY_BINDING.json';
+const raw=fs.readFileSync(source);
+const binding=JSON.parse(raw.toString('utf8').replace(/^\uFEFF/,''));
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const files=binding.files.map(x=>{const b=fs.readFileSync(x.staged_path); return {path:x.staged_path,bytes:b.length,sha256:sha(b),match:b.length===x.bytes&&sha(b)===x.sha256};});
+const result={observed_utc:new Date().toISOString(),source,source_sha256:sha(raw),files,all_match:files.every(x=>x.match),arithmetic_replay:false,scope:'Local byte binding only; two commit comparisons are root provenance, not independently queried Git.'};
+fs.writeFileSync('results/c018_topology/T006/evidence/C095_DEPENDENCY_CHECK.json',JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({files:files.length,all_match:result.all_match,arithmetic_replay:false}));

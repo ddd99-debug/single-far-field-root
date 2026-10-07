@@ -1,0 +1,149 @@
+# Complete direct proof of the actual three-mode construction
+
+## 1. Dependencies, norms and full radial foundations
+
+All operators and eigenfunctions in this proof are full three-dimensional ones. Matrices have Euclidean operator norm; H=H1(B_T) is the fixed ambient space. Complex forms a are linear in the first entry and conjugate-linear in the second. The bilinear form is B(u,v)=a(u,bar(v)). The complete local carrying text F, appended verbatim, proves the full sphere outgoing DtN, its factorial harmonic tail, compact perturbation/Fredholm alternative, connected-exterior uniqueness and interior unique continuation, smooth Dirichlet regularity, far-field map and Rellich implication. Its symbol R for the truncation radius is T here. Its proof, not an earlier verdict, is used. The only new proof below is A; no other earlier physical construction is assumed.
+
+For clarity the spectral compactness used below is also elementary. On H0^1 of a fixed bounded smooth domain, extension by zero into a cube gives Poincare's inequality by integration on coordinate lines. The gradient form therefore solves the positive Dirichlet inverse by the Hilbert space representation theorem. Its inclusion into L2 is compact: Fourier coefficients on an enclosing cube have a squared tail bounded by a constant times N^-2 times the gradient norm. The inverse on L2 is compact, positive and self-adjoint. Successively maximizing its quadratic form on orthogonal complements gives a complete orthonormal eigenbasis: if a nonzero orthogonal complement remained, positivity and the same maximization would give a further eigenvector. Compactness forces its nonzero eigenvalues to tend to zero and gives finite multiplicities. This proves discreteness and the min-max characterization for the full Dirichlet Laplacian. The same construction with uniformly positive pulled-back gradient and mass forms applies on the one fixed reference domain. No assumption about radial-only spectra is made.
+
+## 2. The full triple eigenvalue and exact normal Gram
+
+j_1(z)=(sin z-z cos z)/z^2. Its numerator has derivative z sin z, is positive on (0,pi], strictly decreasing on (pi,3pi/2), and is negative at3pi/2. Thus its first positive zero x_1 is unique in (pi,3pi/2). It is simple, either by the strict derivative there or by uniqueness of the radial ODE. At this zero j_0(x_1)=cos x_1 is nonzero, and the exact recurrence j_(l+1)=(2l+1)j_l/z-j_(l-1) gives
+ j_2=-j_0, j_3=-5j_0/x_1, j_4=(1-35/x_1^2)j_0.
+These are nonzero. Since pi<16/5, x_1<24/5 and x_1^2<576/25<30, every l>=5 is excluded by the radial energy identity
+ integral_0^R [r^2|u'|^2+l(l+1)|u|^2]=k^2 integral_0^R r^2|u|^2.
+Indeed l(l+1)>k^2R^2. For l<=4 regularity at the origin selects precisely j_l; its second solution y_l is not an H1 regular solution. Angular harmonic expansion is complete by restriction of homogeneous harmonic polynomials and density of polynomials on the sphere (or the usual spherical separation/compact spectral construction). Therefore only degree1 occurs, with its three coordinate harmonics. The functions phi_j=c j_1(kr)omega_j, with positive common c chosen to make their L2 norm1, give the FULL eigenspace. Zero extension lies in H. The normal derivatives on S_R are beta omega_j with beta=c k j_1'(kR) nonzero. Discreteness gives a positive gap from every other Dirichlet eigenvalue to k^2.
+
+The bound pi<16/5 used here can be proved, without decimal evidence, from pi=16 atan(1/5)-4 atan(1/239), the tangent addition formula and the alternating bounds x-x^3/3<atan x<x. No numerical spectral root is being certified by a cutoff.
+
+## 3. Actual six-passage geometry and its topology
+
+The level h=(r-R)(L-r)a(omega) is analytic on the shell. Its zero angular set consists exactly of the six coordinate-axis directions. Near each such direction, in transverse coordinates s in R^2, a=|s|^2+O(|s|^4), with gradient 2s+O(|s|^3). Thus there is no sufficiently small positive angular critical value. Away from these six neighborhoods a has a positive minimum. At a positive level, a radial critical point of h is possible only at r=(R+L)/2; the preceding angular fact excludes a simultaneous critical point for all sufficiently small epsilon. The level epsilon^2 is compactly inside the open shell. Consequently its entire boundary is a compact smooth one-sided hypersurface. It may have more than one component; no component assumption is required.
+
+We prove connectedness of the actual exterior, including the passages. For any angular direction select a coordinate with maximal square M. Write the other squares as alpha(1-M),(1-alpha)(1-M) with 0<=alpha<=1; their signs can be retained continuously. Put u=1-M and b=max(alpha,1-alpha), so u<=1/(1+b). Moving toward the selected signed coordinate axis decreases u to0 and gives
+ a=u(1-alpha u)(1-(1-alpha)u),
+ da/du=1-2u+3alpha(1-alpha)u^2.
+The last derivative is decreasing for 0<=u<=1/(1+b), since its derivative is at most -2+6(1/4)(2/3)=-1. At the upper endpoint its value is (1-b)(2b-1)/(1+b)^2>=0. Thus this angular path cannot increase a. Every fluid point at R<r<L can move along it while retaining the strict fluid inequality h<epsilon^2, and then along the zero-axis radial passage to r>L. Points in B_R connect to such a passage; points outside B_L connect in the free outer region. The same reasoning outside closure(B_R), with the positive fluid collar immediately above R, proves connectedness after filling K_0=B_R. Compactness of the positive level ensures that closure(C_epsilon) is separated from closure(B_R) and S_L for every positive epsilon. These are paths in open fluid; boundary points are not used as connecting paths.
+
+Choose chi=1 through r=R+delta and0 for r>=R+2delta, with 0<2delta<L-R. It is constant near0. The map T_B=I+chi(r)B is a global smooth diffeomorphism for all sufficiently small symmetric B: its derivative is uniformly within C||B|| of I, and its displacement is compactly supported, so injectivity follows from the Lipschitz bound less than1, and surjectivity by the contraction x=y-(T_B(x)-x). It is affine I+B on closure(B_R) and identity near S_L and S_T. It preserves the established topology, separation and smooth boundaries. Hence both actual obstacles in(A) are admissible, and their positive volume difference is |det(I+B)| |B_R|. Analyticity of the deformed shield is not asserted or needed.
+
+## 4. Actual ambient spaces and uniform complemented inverse
+
+Let V_epsilon={v in H:v=0 a.e. on C_epsilon}, and V_0={v in H:v=0 a.e. on R<r<L}. Global H1 and zero values on one side of each fixed smooth sphere force zero traces by one-dimensional normal slices. Conversely H0^1 functions extend by zero. Thus V_0 is the direct sum of H0^1(B_R) and the exterior H1 space in B_T minus closure(B_L) with zero trace on S_L, both zero-extended. V_0 is contained in every V_epsilon. If epsilon_n->0 and v_n in V_epsilon_n is H-bounded, its weak limit is zero on every compact subset of the shell away from the six axes, hence on the whole shell a.e. and belongs to V_0. This retains global H1 and boundary sources; it does not analytically continue a field through solid.
+
+Write J_B=det DT_B and A_B=J_B DT_B^-1 DT_B^-T. On V_epsilon use the exact pulled-back form
+ a_B(u,v)=integral_(B_T)(A_B grad u dot grad bar(v)-k^2 J_B u bar(v))
+                   -<T_k gamma u,gamma v>.
+T_k is the FULL outgoing sphere operator in F. A_B is real symmetric uniformly positive. These coefficients and each fixed number of B derivatives are uniformly bounded in L-infinity for small B, independently of epsilon. The reference form q_B is its gradient term minus the Laplace sphere operator T_0,l=-(l+1)/T. It is uniformly coercive on the WHOLE H: the gradient/outer-trace norm controls H1 by compactness and the fact that a zero-gradient limit is constant and its outer trace is zero. The remainder K_B=a_B-q_B is compact H->H*, uniformly norm-continuous in B, by the L2 compactness and the decaying sphere multiplier of F. Restrictions to any closed subspace are Fredholm index0. The bilinear form B_B(u,v)=a_B(u,bar(v)) is symmetric, because the volume tensor is symmetric and T_k is diagonal in a real spherical harmonic basis. This is an exact full outgoing reciprocity, not a self-adjointness assertion.
+
+Put ell_j(v)=integral_(B_R)phi_j v and W_epsilon=V_epsilon intersect all three kernels ell_j. At epsilon=0,B=0 the form on W_0 has zero kernel. For its cavity part, tests in the missing span of phi_j give zero automatically by their full Dirichlet eigenfunction identity, so a restricted null vector solves the whole cavity eigenproblem. Orthogonality to the full three-dimensional eigenspace makes it zero. The exterior part is zero by F's filled-ball outgoing uniqueness. Index0 then gives an inverse.
+
+For all sufficiently small positive epsilon, the W_epsilon inverses at B=0 are uniformly bounded. Otherwise take norm-one approximate null vectors u_n with restricted dual norms tending0. Their weak limit belongs to W_0, every W_0 test belongs to W_epsilon_n, and the limit is zero by the preceding uniqueness. Testing with u_n makes a_0(u_n,u_n)->0. Compactness of K_0 and coercivity of q_0 contradict the norm-one normalization. Index0 gives surjectivity. Uniform smallness of a_B-a_0 and the Neumann series give the same bound for all ||B||<=b_0, after fixing a sufficiently small b_0. Conjugation preserves W_epsilon, so this also proves the bilinear inverse. This is a precise actual-space inverse after removing the full eigenspace, not a uniform inverse of the resonant total problem.
+
+Define w_j=phi_j+v_j with v_j in W_epsilon by B_B(w_j,t)=0 for all t in W_epsilon. It exists uniquely, is uniformly H-bounded, and has uniformly bounded first and second B derivatives: differentiate this equation on its fixed space W_epsilon and use the just-proved inverse and coefficient bounds. ell_i(w_j)=delta_ij, ell_i of every derivative is zero. Let Z_ij=B_B(w_i,phi_j)=B_B(w_i,w_j). Then Z is symmetric and
+ B_B(w_i,t)=sum_j Z_ij ell_j(t) for EVERY t in V_epsilon.       (1)
+In physical coordinates each lift is outgoing and has the actual zero obstacle trace, but retains the cavity volume forcing sum_j Z_ij J_B^-1 phi_j composed T_B^-1 in -(Delta+k^2)w_i. No lift is falsely called a source-free physical total field.
+
+If epsilon_n->0 and B_n->0, w_j->phi_j strongly in H. Weak compactness and fixed W_0 tests identify the limit phi_j by the complemented inverse. For v_n=w_j-phi_j in W_epsilon_n, its equation gives a_(B_n)(v_n,v_n)=-a_(B_n)(phi_j,v_n)->0. Compact remainder and coercivity upgrade to strong convergence. The same proof when B_n=sigma_n I and sigma_n->sigma in a small fixed interval gives w_j->phi_j too, because throughout the cavity the exact scalar-scaling identity is
+ B_(sigma I)(phi_i,t)=k^2[(1+sigma)-(1+sigma)^3] ell_i(t), t in V_0.  (2)
+The W_0 inverse at sigma is retained by the same small-parameter bound. These sequential statements imply the corresponding uniform convergence on the compact scalar interval.
+
+## 5. Exact six-dimensional derivative and scalar cubic tuning
+
+Differentiating Z and using ell(w_i')=0 and the complement equations removes BOTH lift-derivative terms:
+ D_B Z[H]_ij=(D_B B_B[H])(w_i,w_j).                       (3)
+Therefore the strong convergence in section4 alone gives convergence of this derivative to the metric derivative at phi_i,phi_j. At B=0 it equals the negative boundary normal Gram. Here is a direct derivation to avoid an unproved shape formula. With V(x)=chi(r)Hx, the differentiated volume integrand is
+ (div V)(grad u dot grad v-k^2uv)-grad u dot(DV+DV^t)grad v.
+For Helmholtz u,v this is the divergence of
+ V(grad u dot grad v-k^2uv)-(V dot grad u)grad v-(V dot grad v)grad u.
+Expanding derivatives and using Delta u=-k^2u, Delta v=-k^2v verifies the equality. On S_R both u,v vanish and their gradients are purely normal; the flux is -(V dot nu)partial_nu u partial_nu v. There is no sphere-DtN contribution because V is zero near S_T. Substituting the normals beta omega_i gives
+ L(H)_ij=-R^3 beta^2 integral_(S^2) (omega^t H omega)omega_i omega_j
+        =-kappa(2H_ij+tr(H)delta_ij), kappa=4pi R^3 beta^2/15.
+The fourth moment identity follows by sign symmetry, rotation invariance and integral1=4pi: integral omega_1^4=4pi/5 by a polar integral, and integral omega_1^2 omega_2^2=4pi/15 by expanding (sum omega_i^2)^2. Evaluate H=I also in(2); its derivative is -2k^2 I. Thus kappa=2k^2/5. In particular L is invertible, with
+ L^-1(Y)=-(5/(4k^2))Y+(tr Y/(4k^2))I.                    (4)
+Equations(3) and the uniform second derivative bound give exactly the convergence claimed in(A), also along the scalar roots below. No high modes were discarded in obtaining it.
+
+At B=sigma I the shield, form and moment projection commute with all coordinate sign flips and permutations. The moment vector transforms as the usual real vector representation. Uniqueness of the lifts gives the same transformation for Z. Commuting with the sign flips forces Z diagonal, and commuting with permutations forces all diagonal entries equal: Z=z_epsilon(sigma) I. By(2) and strong convergence,
+ z_epsilon(sigma)->k^2[(1+sigma)-(1+sigma)^3]
+uniformly on a sufficiently small compact interval [-s_0,s_0]. Its limiting real part is positive at -s_0 and negative at s_0 and has only the root0 there. Continuity and the intermediate value theorem give at least one sigma_epsilon with Re z=0 for each small epsilon. Every choice tends0. Neither uniqueness nor continuous selection is needed.
+
+## 6. Full radiative loss and actual plane load
+
+Let f_i be the outgoing far field of w_i, using w_i(r omega)=exp(ikr) f_i(omega)/r+O(r^-2). The fixed-sphere map H->C^m(S^2) is bounded for every fixed m by F. Since ell_j(bar(w_i))=delta_ij, (1) gives a_B(w_i,w_j)=Z_ij. The real volume tensor and the outgoing flux identity give, by polarization,
+ (Z_ij-conjugate(Z_ji))/(2i)=-k integral f_i conjugate(f_j).       (5)
+For a single function the flux is k integral|f|^2 from its full outgoing expansion; polarization supplies every mixed term. As Z is symmetric, its entrywise imaginary part is real symmetric, so the Gram matrix on the right is real symmetric as well. At the scalar root write Z=-i g_epsilon I. Equation(5) gives g_epsilon>=0, and if it were0 then Z=0 and (1) would make each nonzero lift a homogeneous outgoing Dirichlet solution of the connected actual exterior. Uniqueness F contradicts ell_i(w_i)=1. Thus g_epsilon>0. Strong convergence w_i->phi_i, whose outer trace is zero, gives g_epsilon->0 and
+ integral f_i^0 conjugate(f_j^0)=(g_epsilon/k)delta_ij.            (6)
+
+For any actual incident direction e let v_e in W_epsilon solve the plane load there. Its H norm is uniformly bounded, including all e in S^2. The actual pulled-back total field has the exact decomposition
+ U=sum_i alpha_i w_i+v_e,       Z alpha=b(e).                     (7)
+Indeed moment decomposition gives the first equality from the complemented equation; test the actual equation with w_j, use symmetry and B_B(v_e,w_j)=0 for the second. The load is the unchanged exterior plane load, because T_B is identity near S_T:
+ b_j(e)=integral_(S_T)[w_j partial_r p_e-p_e partial_r w_j]=4pi f_j(-e). (8)
+For the last equality use the exterior representation
+ w(x)=integral_(S_T)[w(y)partial_(r_y)Phi_k(x,y)-Phi_k(x,y)partial_r w(y)]dS,
+ Phi_k=exp(ik|x-y|)/(4pi|x-y|), |x|>T.
+Green's second identity in the outer annulus gives this sign; the inner annular normal is -radial. Its far-field expansion uses exp(-ik hat(x) dot y). The representation only needs the homogeneous equation outside S_T, so no missing cavity-volume term is being suppressed. Symmetry of the full T_k permits the displayed load identity.
+
+At the scalar root (6) implies
+ integral_(S^2)|b^0(e)|^2=48pi^2 g_epsilon/k.
+Choose a maximum e_epsilon. Then |b^0(e_epsilon)|>=sqrt(12pi g_epsilon/k), so it is nonzero. This is a linked evaluation vector of the actual plane, not freely specified modal forcing.
+
+## 7. Real tuning producing two independent phases
+
+For a nonzero complex vector b choose a scalar phase theta so that the real and imaginary parts of b'=exp(-i theta)b are orthogonal, the first of length a at least the second length c. This is just diagonalizing their real 2-by-2 Gram by a planar rotation (choose the larger eigenvalue first). Write b'=a v+i c q with v,q orthonormal real vectors, a>=c>=0. If c=0 choose any q perpendicular to v. Choose a unit t perpendicular to both and set H_epsilon=v t^t+t v^t. It is real symmetric with eigenvalues -1,0,1. Direct inversion gives
+ (H_epsilon-iI)^-1 b'=(a/2)t-cq+i(a/2)v.                (9)
+Its real and imaginary parts are orthogonal, each norm at least |b|/(2sqrt2); its total norm lies between |b|/sqrt2 and |b|. Multiplication back by exp(i theta) rotates its two real columns without changing their singular values.
+
+Apply this choice to b=b^0(e_epsilon). Put G_epsilon(B)=Re Z_(epsilon,B). At B0=sigma_epsilon I, G_epsilon=0 and its derivative L_epsilon tends to the isomorphism L in(4). Its inverses are uniformly bounded, and the second derivative is uniformly bounded. The equation
+ G_epsilon(B0+Delta)=g_epsilon H_epsilon
+has a solution ||Delta||<=C g_epsilon by a concrete contraction: write G=L_epsilon Delta+R_epsilon(Delta), with |R|<=C|Delta|^2 and |DR|<=C|Delta|, and iterate Delta=L_epsilon^-1(gH-R(Delta)) on a closed ball of radius C_0 g. A large fixed C_0 and small g make it invariant and a contraction. Completeness of this six-dimensional REAL ball gives a real solution. No independently assigned imaginary matrix is used.
+
+The full lifts have uniformly bounded B derivatives, so their far fields change in C^0 and L2 by O(g). At B0 their L2 norms are sqrt(g/k). Therefore their actual Gram changes by O(g^(3/2))+O(g^2), and(5) yields
+ Z_(epsilon,B_epsilon)=g_epsilon[H_epsilon-iI+E_epsilon], ||E_epsilon||<=C sqrt(g_epsilon).
+The actual evaluation load at e_epsilon changes by O(g_epsilon). H_epsilon-iI is normal with inverse norm<=1. Neumann inversion in (7) therefore gives
+ alpha=g^-1(H_epsilon-iI)^-1 b^0+e_alpha,
+ |e_alpha|<=C(|b^0|/sqrt(g)+1)=o(|b^0|/g),              (10)
+where the last equality uses |b^0|>=sqrt(12pi g/k). From(9), ||alpha||>=c |b^0|/g>=c'/sqrt(g)->infinity. The least singular value of the real/imaginary columns of the leading term divided by its norm is at least1/(2sqrt2). Continuity of the two singular values, or the inequality |s_min(X)-s_min(Y)|<=||X-Y|| obtained directly from the defining minimum over unit vectors, and(10) give the conservative bound1/8 for the normalized actual coefficients. This proves(B) on actual real shapes and actual plane data.
+
+## 8. Fixed original direction, full normalized field and sources
+
+Let O_epsilon be a proper rotation with O_epsilon e_epsilon=d. The physical point y=O_epsilon x satisfies p_d(y)=p_(e_epsilon)(x), so rotating the entire actual obstacle and solution gives exactly the original fixed coefficient-one plane, not a varied input in the final assertion. Pulling back by O_epsilon T_B returns (7). The uniform lift convergence and bounded v_e give
+ U/A-sum_i(alpha_i/A)phi_i ->0 in H, A=||alpha||.
+The coefficient vectors lie in the unit sphere of C^3, so have subsequential limits. Their two real columns retain least singular value>=1/8. The corresponding dipole is c j_1(kr)(a dot omega); its boundary normal is c k j_1'(kR)(a dot omega). Its real and imaginary parts are independent linear forms; they vanish simultaneously on exactly the two antipodal directions perpendicular to their real span. The whole sphere is zero, and precisely these two points have zero complete boundary gradient. They are not removed or divided through in any inverse.
+
+J_B is exactly det(I+B) on B_R. Thus M/A^2=det(I+B) integral_(B_R)|U/A|^2->1. The H1 trace onto the INTERNAL fixed sphere S_R is bounded: use a fixed two-sided collar and the one-dimensional slice inequality. Each phi_i has zero trace there. Surface Jacobians of I+B tend uniformly to1. Hence J/A^2->0 and J/M->0, while M->infinity. These statements do not multiply an unspecified o(1) by A^2 to classify J.
+
+All sources remain. In physical coordinates the zero-extended actual total satisfies (Delta+k^2)U_tilde=partial_(nu_D)U delta_(partial D), where nu_D points from solid into fluid. In pullback coordinates its divergence-form operator uses A_B,J_B. Since B->0 and normalized fields converge strongly H1, their normalized distributions converge in H^-1 on interior compact sets to (Delta+k^2)sum a_i phi_i, zero-extended through r>R. This is the nonzero surface source -sum a_i partial_r phi_i delta_(S_R); the two critical points do not make that distribution zero. The limiting sphere is not being asserted to be an additional boundary of a positive-epsilon physical solution.
+
+## 9. Executed closed-target spectral test for the SAME tuned geometry
+
+Put s=1+sigma_epsilon, Delta=B_epsilon-sigma_epsilon I, g=g_epsilon. The actual target is K_B=(I+B)B_R, with Delta=O(g). On H0^1(B_R) use the exact real closed forms
+ c_B(u,v)=integral_(B_R) A_B grad u dot grad v,
+ m_B(u,v)=integral_(B_R) J_B u v.
+Throughout B_R, DT_B=I+B is constant. At B0=sigma I the triple eigenvalue is lambda_s=k^2/s^2, with eigenspace E=span phi_i. Its m_B0 Gram is s^3 I. The other eigenvalues remain uniformly separated from k^2 for s near1 by section2 and exact scaling.
+
+We supply the full finite reduction from these closed forms, without invoking differentiability of individual ordered eigenvalues. Split H0^1=E plus its fixed L2-orthogonal complement Eperp. The form c_B0-lambda_s m_B0 is invertible on Eperp, uniformly for s near1, by the discrete spectral gap and the coercive-plus-compact argument; its inverse H^-1->H0^1 is bounded. Small changes in B and lambda retain it by Neumann series. For lambda=lambda_s+t, solve the complement equation for each phi_i, obtaining real lifts phi_i+eta_i(Delta,t), eta_i in Eperp, ||eta_i||_H1<=C(|Delta|+|t|). The exact real symmetric Schur matrix is
+ Q(Delta,t)_ij=(c_B-(lambda_s+t)m_B)(phi_i+eta_i,phi_j+eta_j).
+Its kernel is in one-to-one correspondence with the FULL closed eigenspace near lambda_s, since the complement equation was solved exactly. Smooth finite-parameter differentiation gives, uniformly,
+ Q(Delta,t)=L_s^c(Delta)-s^3 t I+O((|Delta|+|t|)^2),       (11)
+ L_s^c(H)_ij=D_B(c_B-lambda_s m_B)|_(B0)[H](phi_i,phi_j).
+The terms from eta derivatives vanish at zero. The coefficient matrices converge to those in section5 as s->1, so L_s^c->L. Likewise L_epsilon=D_B Re Z|_(B0)->L, and the control equation gives L_epsilon Delta=gH_epsilon+O(g^2). It follows that
+ L_s^c(Delta)=gH_epsilon+o(g).                            (12)
+This comparison concerns the SAME actual Delta, not a freely chosen spectral perturbation.
+
+For completeness there are exactly three eigenvalues counting multiplicity in a fixed small interval about lambda_s: the min-max formula and uniform coefficient/mass bounds make each ordered Dirichlet eigenvalue continuous at B0, with relative error O(|Delta|); apply it to the finite cluster and its immediate neighboring values. High eigenvalues cannot enter that bounded interval by the same relative lower bound. This also puts their shifts t at O(g). Alternatively the exact complement reduction in(11) gives the same localization. For |t|<=Cg, the derivative of Q in t is
+ partial_t Q_ij=-m_B(phi_i+eta_i,phi_j+eta_j).
+Lift derivatives vanish by the complement equations. The mass Gram is s^3 I+O(g), so this derivative is negative definite, bounded above by -c I. Its three ordered real eigenvalues are continuous and strictly decreasing (use their min-max formula and the negative-definite difference). Equations(11),(12), with the separated eigenvalues -1,0,1 of H_epsilon, give one and only one zero in each interval t/g close respectively to -1,0,1. At a zero the other two eigenvalues are nonzero, because their gaps are asymptotic to g or2g. The kernel is one-dimensional and the corresponding full Dirichlet eigenvalue is simple. This proves all splitting and multiplicity assertions in(D), including no hidden high angular modes. The middle shift may be o(g); no sign or equality to zero is claimed for it.
+
+Suppose now the actual field vanished on WHOLE boundary(K_epsilon). K_epsilon lies entirely in the connected fluid of D_epsilon, so its restriction is a Dirichlet k^2 eigenfunction. It cannot be zero in the whole cavity, since unique continuation on the connected actual exterior would make the entire total field zero, contradicting its plane at infinity. Section9 shows the eigenspace has dimension at most one. Real coefficients give a real generator psi, hence U=c psi there for nonzero c. Set zeta=c/bar(c). The Helmholtz solution U-zeta bar(U) vanishes in the nonempty open cavity and therefore throughout the SAME connected actual exterior. This use of unique continuation does not require bar(U) to be outgoing. At infinity it implies
+ exp(ik x dot d)-zeta exp(-ik x dot d)=O(1/|x|).
+Along x=td, the sequences t=2pi n/k and t=(2pi n+pi/2)/k force respectively zeta=1 and zeta=-1. Contradiction. Thus J>0. If D_epsilon and D_epsilon union K_epsilon had the same complete far field, Rellich would identify their fields on the connected exterior of the union, whose whole target trace is zero. Smooth regularity of U across the target gives the forbidden trace. Their data are unequal.
+
+The simple-eigenspace physical contradiction is a classical antecedent, not a new general uniqueness theorem. Its new role here is the exact downstream application to the same six-control matrix tuning. The three eigenvalue gaps are of order g_epsilon->0, so this proof asserts no epsilon-independent neighborhood of arbitrary nonround targets. It does not exclude a different control preserving a target degeneracy, critical-pole wall corrections, distant walls, transverse original pairs, or nested ambiguity generally.
+
+## 10. Reproducibility, primary-source comparison and unproved line
+
+The standard-library exact cert.py appended in full checks the finite angular path polynomial, fourth-moment contraction/inverse, root-exclusion rational inequalities, and the complex matrix identity(9). Infinite-dimensional membership, radiation and spectral statements are proved above, not inferred from that arithmetic. F is supplied in full below. No old PASS is a dependency.
+
+Actual native theorem search was run for the multiple Dirichlet Hadamard matrix; its returned magnetic/weighted/unrelated basis results are not imported. Public primary A. El Soufi and S. Ilias, Domain deformations and eigenvalues of the Dirichlet Laplacian in a Riemannian manifold, Illinois J. Math.51(2007),645-666, DOI10.1215/ijm/1258138436, arXiv:0705.1263, was downloaded and extracted. We read the metric/pullback definitions and proofs of Proposition2.1, Corollary2.1 and Lemmas3.1--3.2. Lemma3.2 states that for a bounded regular domain of a real analytic Riemannian manifold and an analytic one-parameter diffeomorphic deformation, the derivatives of the analytic eigenvalue branches at a multiple Dirichlet eigenvalue are the eigenvalues of the quadratic form -integral_boundary v(partial_n phi)^2 on the FULL L2 eigenspace, where v is normal velocity; the branch eigenbasis diagonalizes that form. Its proof differentiates the pulled-back eigen-equations, uses zero traces to cancel eigenfunction derivatives, and polarizes the boundary formula. Its analytic branch construction invokes Rellich--Kato. This is classical spectral antecedent, not an outgoing matrix/plane theorem. We do NOT import its analytic-branch theorem or unprovided Kato parent: sections5 and9 supply the direct metric/divergence and complemented matrix proofs needed here. Our cutoff is smooth in space and finite-parameter smooth; no unjustified assertion of analytic eigenvectors is needed. The downloaded primary text is grounding and scope comparison, not a hidden carrying premise. Searches do not establish worldwide priority.
+
+The first original unproved implication remains exact attainment of a second admissible WHOLE zero boundary by an actual coefficient-one same-plane outgoing field, or a full-class argument excluding every such original ambiguity. Matrix tuning and phase diversity remove only the freely-chosen-modal-coefficient gap in this concrete exploratory construction. The target tested here fails for the proved spectral reason; there is no original counterpair or original uniqueness proof. Final original nonauthor audit and original formalization are NOT_COVERED.

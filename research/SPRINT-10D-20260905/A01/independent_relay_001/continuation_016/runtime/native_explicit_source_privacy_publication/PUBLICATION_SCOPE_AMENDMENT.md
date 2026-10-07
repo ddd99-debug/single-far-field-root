@@ -1,0 +1,5 @@
+# Explicit-source terminal metadata scope correction
+
+The old runtime/native_explicit_source/TERMINAL_AND_FAILURES.json is an immutable historical derived receipt. Its nested raw session metadata contained platform instruction text. It remains unchanged locally and is excluded from public staging; the old native manifest is consequently not closed in a public-only checkout. The new full physical publication checksum graph and this explicit scope take precedence for public completeness.
+
+TERMINAL_AND_FAILURES.publication.json retains every nonplatform JSON value exactly. Only metadata values are projected onto a fixed identity/version allowlist. ORIGINAL_FIELD_BINDINGS supplies the precise original byte ranges, lengths and hashes without quoting the excluded content. The replacement is explicitly a derived public projection, not the original whole byte file. All original mathematical proofs, source code, actual code versions, full numerical reports and failures remain unchanged. No mathematical verdict or original-problem conclusion is changed by this privacy repair.

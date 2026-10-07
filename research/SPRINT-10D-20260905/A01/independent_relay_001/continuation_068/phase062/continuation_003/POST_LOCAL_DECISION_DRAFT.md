@@ -1,0 +1,11 @@
+# Post-local decision prepared while req2 is pending
+
+This is NOT final acceptance or a claim that req2 returned. Req1's scoped correct was followed by an executed new endpoint construction and a second complete fresh submission. A local correct was not used as the stopping criterion.
+
+The accepted exact-M theorem establishes the local physical step, a real finite-radius continuation, and a physically defined stalling sequence with nonzero mass. The subsequent fixed-A/B resonator calculation attempts to settle whether exact mass, bounded support, one common component and bounded selected fields still permit J->0 without the actual second-wall trace approaching zero. Its entire proof is now in req2, whose actual result must be inspected before final scope is set.
+
+If req2 passes without a genuine issue, the selected mechanism has a researched boundary: the original second-wall condition is not recovered from normal residual and exact mass because the full A-side response can amplify the vanishing residual while the common geometry closes a cavity. Both source layers and the nonzero cavity field are retained. This is a concrete physical failure of the proposed terminal bridge, not merely a list of desired estimates. The local two-functional inverse remains valid but has no uniform continuation length or endpoint proof. A fixed finite-radius compact family in the tested E=0 design cannot attain J=0 at all; merely continuing that seed would be ineffective.
+
+ONE recommended next decision: require a finite-geometry continuation with a uniform bound on the COMPLETE A-side boundary response and preserved admissibility before further descent is used as an endpoint strategy. The new exact-M local control can be retained as a tool; shielding or repeated nucleation based only on mass preservation is insufficient. This is not a full-class reduction and is not assumed achievable.
+
+If req2 finds an error, preserve the exact rejection and repair within the unchanged stage; do not use this draft to close the stage. No other request/helper is pending, no automatic dispatch is scheduled, and no runtime/service obstruction has been observed. Original UNRESOLVED. The absolute deadline remains20:12:19Z, not reset.

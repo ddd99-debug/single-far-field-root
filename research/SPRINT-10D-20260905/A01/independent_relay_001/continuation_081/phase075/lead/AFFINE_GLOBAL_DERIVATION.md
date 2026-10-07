@@ -1,0 +1,13 @@
+# Lead's independent affine full-germ calculation
+
+AUTHOR_RESEARCH, outside native req1 A-C. Written 2026-09-26T03:21:00.761Z.
+
+Let U=p+s be an actual unit-plane field for a nonempty bounded obstacle with connected exterior G. Suppose P(L)U=0 on a nonempty open fluid set, L=(Ax+b)·grad real affine and P nonzero degree N. This is a full-germ hypothesis, not finite jets or geometry alone. Since U is real analytic in G, P(L)U analytically continues to zero throughout G even when L does NOT commute with Helmholtz.
+
+For x=r omega, a complete outgoing expansion and all finitely many differentiated remainders give s=e^(ikr)(F(omega)/r+O(r^-2)). The leading terms of L^N p and L^N s are respectively p(ik r d·Aomega)^N+O(r^(N-1)) and e^(ikr)r^(N-1)(ik omega·Aomega)^N F+O(r^(N-2)). The first immediately forces A^T d=0. Then P(L)p=P(ik d·b)p exactly. If N>=2, the outgoing leading term forces (omega·Aomega)^N F=0. If N=1, two distinct radial frequencies 1 and d·omega force the same result on any open set avoiding omega=d; this follows by the Cesaro mean of the squared two-frequency expression, not a pointwise limit of oscillations. If the symmetric part of A is nonzero, omega·Aomega is nonzero on an open set, forcing the analytic far field F to vanish and hence s=0 by Rellich. That contradicts the nonzero plane on the obstacle boundary. Therefore A is skew. N=0 is already impossible because U is nonzero.
+
+For skew A, L preserves radius up to a bounded translation term, so P(L)s=O(1/r). It follows that P(ik d·b)=0 and P(L)s=0. A nonzero translation or a rotation with nonzero screw pitch has a nonempty open collection of complete trajectories outside a cylinder/ball containing the obstacle, escaping to infinity in both time directions. Along each, s solves the constant-coefficient ODE P(d/dt)s=0 and tends to zero at both ends. No nonzero exponential polynomial does this. Thus s vanishes on an open set, again impossible. Remaining possibility: a pure nonzero rotation about an affine line, d aligned with its axis and P(0)=0. This does NOT force U axisymmetric, prove actual existence, or exclude arbitrary non-affine/non-finite-type germs.
+
+Hostile point: for Euler E=x·grad, (Delta+k²)(EU)=-2k²U. A false homogeneous-Helmholtz commutator argument would fail; real-analytic identity continuation repairs that arrow. All far-field conclusions retain the incoming plane and use differentiated full outgoing asymptotics, not finite angular truncation.
+
+B4 author and separate R_PHYSICS review are working on full precise statements/proofs independently; this note is not their verdict.

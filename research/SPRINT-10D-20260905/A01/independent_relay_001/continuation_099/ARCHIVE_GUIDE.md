@@ -1,0 +1,9 @@
+# Reading this private additive archive
+
+Start with RESULT.md, then PROOF.md and topology_T004/FINAL_CLARIFICATIONS.md. Author claims keep their original bytes; corrections govern their accepted scope. Original report exposure and input bindings are under topology_T004/reviews/R1 and R2. The separate clarification addenda preserve the original reports. No fresh-service verdict exists.
+
+The copied current source tree is topology_T004/. Native paths recorded as results/c018_topology/T004 map to that archive directory. Full mathematical proofs, bounded diagnostic code, exact arithmetic outputs and failure histories are retained. Mathematical logs under excluded extensions/folders have byte-exact text aliases and source hashes in ARCHIVE_EVIDENCE_INDEX.json and ARCHIVE_REVIEW_EVIDENCE_INDEX.json. Numeric outputs remain UNCERTIFIED physical evidence even when byte reproduction succeeds.
+
+The frozen review packet includes source hashes for LOCAL_ONLY public papers. Those full papers and extracted complete texts are intentionally not copied to GitHub; obtain the cited primary public source and check its retained hash when exact packet reconstruction is needed. Private model/native streams, configuration text, account data and credentials are excluded. READ_BINDINGS records source-read scope without full private transcripts.
+
+ARCHIVE_CURATION.json lists exact copies and omitted local-only sources. Runtime/publication/ALLOWLIST.json is the local immutable upload list; its SHA and the exact prepared commit are recorded in later publication receipts. The archive is solely new continuation_099 paths on the existing remote author history. It does not push the local divergent C064 ancestor, rewrite local HEAD/index, alter canonical or merge PR91. The remote commit and readback receipt are reported in the final chat/Issue89; upload/CI is not mathematical acceptance.

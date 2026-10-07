@@ -1,0 +1,13 @@
+# Concrete remaining annular estimate (UNPROVED proposal)
+
+The fixed-disc construction is not the only option. ATTACK gives an actual annular deformation Phi_t=bw+tV with both prescribed wall velocities and a varying modulus. One possible next bridge is the following quantitative statement, which is NOT assumed true.
+
+Fix 0<r_0<q<1<r_1 with r_1>q^2/r_0. Let Phi be close to bw in a holomorphic norm on a neighborhood of the closed meridian annulus r_0<=|w|<=r_1, univalent there, real under conjugation, and positive on the upper meridian in the sense Im Phi(s+iy)/y>0. Let the inner physical obstacle be the revolution of Phi(q e^(i theta)), and let U=q_inc+S be its ACTUAL outgoing Dirichlet total field, where q_inc is a globally entire Helmholtz solution from the allowed coupled incidence family.
+
+Test whether U necessarily continues, as a regular three-dimensional Helmholtz field, to the revolution of the annulus r_0<|w|<q, with a bound on a slightly smaller annulus controlled by its actual exterior Cauchy data and Phi. The continuation must be uniform at both axis points and have the correct outgoing component outside the physical obstacle. No assertion about all r_0 at one fixed t is needed: one fixed source region strictly inside the obstacle would suffice for this substep.
+
+Why plausible: the zero Dirichlet trace permits nonlocal reflection; the meridian Schwarz reflection in these coordinates sends radius r to q^2/r, staying in the given annulus. The exact ring-kernel endpoint divisors are preserved by Phi. Why not yet proved: the three-dimensional axisymmetric Riemann kernel has regular-singular axis coefficients, and local contour existence does not give a uniform global cycle/density estimate. A finite-cover collection of local boundary analyticity patches does not automatically reach the fixed r_0. The physical boundary normal source cannot be chosen freely.
+
+If this source continuation is proved with an operator estimate, the next application would still have to show that the coupled derivative on the actual nonlinear residual is invertible in compatible real analytic contour spaces, including the finite entire-incidence controls and nonlinear flux constraint. It is not enough to solve a bounded-shell equation. Those later conditions are not hidden hypotheses in the proposed source estimate.
+
+The original first open physical arrow is unchanged: a nonzero-parameter real-wall/outgoing solution of (N), or a justified coupled replacement preserving the full first field and globally entire incidence. The exact coefficient-one plane endpoint remains further downstream.

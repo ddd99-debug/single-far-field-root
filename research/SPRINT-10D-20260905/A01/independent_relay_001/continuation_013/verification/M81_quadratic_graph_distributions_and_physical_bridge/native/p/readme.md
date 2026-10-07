@@ -1,0 +1,39 @@
+# M81 final native export preparation
+
+This packet prepares a lossless export only. Root reported the actual native terminal: live handle 28969, tool output 2b623e, exit 0, observed 2026-09-09 11:39:17 UTC. The transport separately records completion at 11:37:18.516547 UTC. The native verdict is correct / 0 critical / 0 gaps for the explicit auxiliary scope. This preparer does not supply a new mathematical verdict or effective-backend attestation.
+
+## Complete source and manifest coverage
+
+The terminal run contains 80 files. Its actual seal_review_packet.py sets root to its own parent, so its 78-row CHECKSUMS.sha256 is relative to RUN and excludes exactly itself and the runner-owned log.md. The nested helper manifest has 17 rows. Its actual inline writer is retained as one complete CommandExecution JSONL record: the recorded cwd is the verifier workspace, the command explicitly sets root to results/20260909T112223Z_ee1d43e01b91/helper, uses p.relative_to(root), and exits 0 with “17 files checksummed”. Both full inventories and every checksum row match. The graph RUN -> RUN/helper is acyclic. The source PDF manifest's three actual PDF hashes and byte counts also match. The renamed public copies are governed by the new canonical binding, not by silently rewriting native manifests.
+
+All 67 safe native files are copied whole. The complete original statement, 71,950-byte proof, all 45 complete attachments, assembled request, saved statement/proof, native prompt, exact response and transport are retained. The actual submitter's universal-newline assembly is reconstructed, including every attachment and the entire fresh_scope. All 52 initial input snapshots are still byte-identical. The assembled LF proof is 266,543 bytes; the Windows saved proof is a distinct 270,710-byte representation. These are explicitly distinguished.
+
+Both live and frozen audit memory sets are retained whole. Four files match exactly. events.jsonl grows from 51 to 52 records and verification_reports.jsonl from one to two; each frozen file is an exact prefix. The additions record the final report write. MEMORY_SOURCE.diff preserves both exact changes. There are 39 statement records with 204 explicit deduction strings, seven reference records, two failed-check records and 24 complete helper records contained in the statement stream. These counts describe record structure, not 204 independently proved theorems. All safe JSONL lines are parsed in full, including the four author-memory appendices; no record is reduced to selected fields.
+
+## Exact byte differences and real failures
+
+Every one of the six native code extractions equals its submitted source after universal-newline normalization plus one terminal LF. Original private and public copies match. Five programs were replayed by the native verifier; capture_check.py was inspected only. The arithmetic source is 2,619 bytes / two trailing LF before extraction, and 2,620 bytes / three trailing LF after extraction. Unlike the old M80 narrative, the M81 native explanation correctly calls this an extra LF. CODE_SOURCE.diff retains every complete code difference.
+
+Graph, integral and polynomial certificate JSON are equal as parsed objects. The 16-check arithmetic JSON has exactly one changed top-level field: script_sha256. Each value correctly hashes its own actual source bytes; all mathematical result fields are equal. Both complete JSON originals and RESULT_SOURCE.diff remain unchanged. No whole-JSON equality is claimed for that arithmetic result.
+
+The original V1 float-zero AttributeError was actually reproduced with exit 1, and its complete source, process record and stderr remain. V2 exits 0. The historical missing-SymPy output is retained without a new probe. The original author postterminal seal check remains inner Python exit 1: all 80 original listed hashes matched, but runner final.md was added after sealing. The complete actual capture code, stdout/stderr, observation and 981-byte final.md are attached. Neither native static seal success nor export integrity relabels that failed author check as PASS.
+
+Three additional actual native rg failures are retained as complete CommandExecution records: two empty searches and the Windows wildcard-path error 123. Both after_agent hook warnings (Windows error 206) are retained as exact log excerpts, one with the complete terminal token line and final JSON. The initial banner is an exact excerpt. The three unescaped tracebacks found in the full lead log occur inside the supplied prompt history; they are not mislabeled new native failures. The reproduced V1 traceback remains in its whole native stderr file.
+
+The first private collect attempt used an overstrong whole-JSON equality assertion and stopped before producing EXPORT_PLAN.json. PREP_ATTEMPT_1.json and export_m81_attempt1.py preserve the observation and original script. The initial wrapper did not retain the shell exit-code field; the actual assertion traceback was observed. PREP_FIX.diff records the repair: verify all fields and explicitly validate the two source-hash values. The subsequent read-only collect returned exit 0 (tool aea536). This preparer error is separate from all native mathematical and operational results.
+
+## Private raw sources and public selection
+
+The full raw lead log, three primary PDFs, three extracted primary texts and six raw theorem-search JSON files remain private with exact byte counts and SHA256. Search files are explicitly classified by their actual paths, including response-shaped payloads not caught by the generic raw-key detector. Only original authored source-applicability records and PDF metadata are public. Hash binding is not a claim that this preparer read primary full texts.
+
+Two exact private snapshots of this run's actual lead/helper terminal session JSONL supply the helper writer and the three nonzero process records absent as standalone native files. Their original absolute paths, hashes, byte counts and snapshot paths are retained. Only four complete reviewed operational records are selected for public byte-exact excerpts; full transcripts include private instructions and third-party retrieval. No other session or history is copied. Together with banner, earlier hook and terminal footer, the public plan contains seven exact contiguous excerpts.
+
+## Root review and execution
+
+Only this private preparation directory was written. The prior pending packet is unchanged. The compatible lossless_export_core.py remains byte-identical to the root-read core, SHA256 c31159b9dbb319d10f6acf20f8d48d75f869fb6b81e91bc9056c498a9f6b8377; CORE_SOURCE.diff is empty. PREPARER_SOURCE.diff compares the full new controlling script to the frozen M80 script and does not suggest run layouts are interchangeable.
+
+The unchanged publication validator is imported solely for its pure check_exports function on the prepared in-memory map. No native, mathematical solver, shell subprocess, Git, network or installer is invoked by export_m81.py. The preview and canonical binding are private artifacts, not an actual export result.
+
+After complete review, root can run export_m81.py --check. The separately gated --export requires the exact reviewed EXPORT_PLAN.json SHA and a nonexistent public native directory; it cannot overwrite a partial export or any request/native source. The final preparation manifest binds all code, reports, differences, original pending observations, snapshots, checks and preview. Root owns final mathematical acceptance and actual publication integrity.
+
+General analytic LG, general strict-cap complete bounded walls and the original fixed coefficient-one plane-wave obstacle alternatives remain unresolved. PB only excludes direct identification of an entire auxiliary wave with a nonempty obstacle's physical total field on an exterior open set.

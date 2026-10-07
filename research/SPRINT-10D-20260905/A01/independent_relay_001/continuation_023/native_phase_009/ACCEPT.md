@@ -1,0 +1,7 @@
+# Lead acceptance after fresh independent checking
+
+The actual native verify_proof_service checked the complete exact S.md/P.md sent in req1.json and returned correct with no critical errors or gaps. resp1.json preserves its full tool result. INTEGRITY.json binds both supplied response representations to the exact statement and the immutable submitted proof/request. No earlier PASS substitutes for the carrying mathematics: S1/P is reproduced completely, and all new boundary-frequency and contact arguments are proved in full.
+
+The lead accepts the exact theorem: for the original fixed k,d and coefficient-one plane, the complete class of admissible smooth sound-soft obstacles with a prescribed full complex far field is finite. The stated three-member clopen-opening conclusion is also accepted. The proof does not add a connectivity condition on the obstacle or its boundary, or any geometric/spectral restriction. The direct frequency proof retains its boundary term and uses no uniform regularity bound across competitors.
+
+This is scoped author-side acceptance of a full-class physical finiteness theorem. It is not original uniqueness, an exact counterpair, or a final root nonauthor audit. The native author has made no Goal/control/publication change. ATTACK.md and PAIR.md were written after req1 and are not covered by its verdict. They do not claim to close the remaining original pair problem.

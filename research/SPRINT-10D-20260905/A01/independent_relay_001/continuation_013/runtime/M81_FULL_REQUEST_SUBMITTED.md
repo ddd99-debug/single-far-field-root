@@ -1,0 +1,11 @@
+# M81 complete author export and actual fresh submission
+
+Recorded after the actual submission on 2026-09-09 at 11:22 UTC.
+
+The fifth native author transport handle 61029 was consumed at exit 0. Final source proof (71950 bytes, SHA256 4b604b565ffbb58c068a37db9931d6b3300c890f8769a87f9971df16a329dffd) and statement (7973 bytes, SHA256 ee1d43e01b91ced7ab63be6bdfa7022de254f2615ed33338631e2ef27cbb3bf8) were completely read by root; this is preliminary review, not fresh acceptance.
+
+Root completely read the final preparation code (cd90d6), full spec and scope (45e134), request preview and actual submitter (7f4521), and final README, complete failure record, report and source diffs (64b21e). The source and preparation were checked by be1754, actual exit 0. The one-shot local export 5456d6 exited 0 and produced 111 files / 109 canonical whole-copy bindings / zero excerpts in graph_trace. Its export checksum SHA256 is 4e19d3917846fe6534b67a8f86c70f46a5e936c846d30425930109f934c74259. This does not relabel the author's known postterminal seal-check exit 1: its sole new runner final.md and all five root capture records are retained and separately bound.
+
+Fresh candidate M81_quadratic_graph_distributions_and_physical_bridge was actually submitted by 4a624b at 2026-09-09T11:22:23.923364+00:00 to the existing local native endpoint. Its live transport handle is 28969. request.json SHA256 158f4fc228292b3dc6e812c742403a9194f981689eee2236dbd79d0ea375f7cc matches the prior exact request preview. The complete proof field is 266543 bytes, with the complete assembly and 45 whole accompanying files. The fresh scope covers all seven statement groups and foundations, actual infinite tails and computation, source applicability, M80 support, and known failures; it does not accept prior verdicts as premises.
+
+At this record no M81 response, verdict, terminal status or mathematical acceptance exists. Do not duplicate the request. M74/M75/M76 v2/M77/M78/M79/M80 retain their earlier complete scoped acceptance; M76 v1 rejection remains preserved. All other native handles are consumed. Original Goal ACTIVE/UNRESOLVED; B paused; no C013 commit/push/publication yet. User manually reset; controller redemptions zero. No new Lean compile or axiom audit, effective backend UNVERIFIED.

@@ -1,0 +1,7 @@
+# Immutable dependency resolution and reproduction
+
+The audit's SOURCE_BINDINGS uses generation-workspace aliases. Every original dependency actually used or inspected by the two reviewers is carried byte-for-byte at dependencies/originals/<original_alias>. Current proof aliases results/c018_topology/T017/... resolve to topology_T017/.... DEPENDENCY_COPY_PLAN and DEPENDENCY_ARCHIVE bind original commits/repository paths/hashes to copies. Their original hierarchy, original path strings, code and data are preserved, not silently edited to make an execution work.
+
+Reproduction for C112 is mathematical: read all twelve complete current sources and the specified original scopes, and reconstruct the ordered multiplier, Green, Schur, source, derivative, moment, Gram and flux identities. The original arithmetic evidence was only inspected statically, not rerun. No automatic replay of old code, numerical scattering, model request or service retry is part of this package. Large old output arrays and appended C105 corpus were not all semantically reread; consult both exact READ_BINDINGS and root scope. Copying full originals permits scrutiny, not blanket inheritance of their global conclusions.
+
+C111's old denied fresh request is referenced in its immutable baseline archive; no current call was made. C095 global/torus return is not being reaccepted here. All original qualifications, old wrong-center exclusions and current A003/A004 repairs remain visible. This archive adds no certificate, formal proof or global novelty assertion.

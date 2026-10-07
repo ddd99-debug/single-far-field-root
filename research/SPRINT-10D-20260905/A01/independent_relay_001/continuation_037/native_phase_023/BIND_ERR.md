@@ -1,0 +1,2 @@
+# Binding-script failure preserved
+save3.py first saved the actual full resp3.json and checked its returned representations and exact statement/proof strings successfully. Its additional composition assertion failed because it compared P3 only with A3 plus B2, omitting the actual final main-theorem statement/proof suffix present in repair.py. save3b.py checks that COMPLETE composition. This is a binding-script mistake, not a changed submission or mathematical verifier failure. No request or proof was rewritten and no verifier was rerun.

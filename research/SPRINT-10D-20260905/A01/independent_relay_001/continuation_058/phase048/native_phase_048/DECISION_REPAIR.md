@@ -1,0 +1,9 @@
+# Executed route correction
+
+The retrieved abstract was not evidence for a spectral proof. The current primary arXiv record explicitly marks 1610.03237v8 withdrawn and says the main proof has a gap. Web access to the complete v1 text and the relevant v5 replacement argument succeeded; ordinary installed-Python PDF requests returned406, preserved separately. v7 retrieval failed. No theorem is imported and no assertion about an unread v7 proof is made.
+
+The v1 proof's (4.12)->(4.13) and nested (4.20) continuation crosses the single-layer support. The v5 repair (4.6) integrates two Green functions over the unbounded common exterior with y in that integration domain and x in its bounded complement, but writes a difference of two equal Green values. There is only ONE integrated pole in that configuration. Test that exact issue with the actual Dirichlet background Green function and the actual prescribed plane, retaining the entire artificial interface and old obstacle interaction.
+
+This differs from phase041's directional Rellich lift: the error under examination is the number of poles in a domain integral and a layer jump, not a decay estimate on one ray. Nevertheless source retention and finite shell eigenspaces are antecedents, not new discoveries. The downstream repair will classify the corrected bounded-side term and test whether its whole-wall zero trace or spectral compatibility forces it to vanish. If it merely returns the actual shell eigenfield, the repair will be recorded as an impasse, without claiming an original physical increment.
+
+No hypothetical pair is constructed by this calculation. An explicit actual ball/plane test will disprove the unqualified zero of the bounded-side representation; it will not be called a same-data pair. The final original implication remains the selected actual field's absence of a second complete admissible zero boundary.

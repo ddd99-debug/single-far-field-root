@@ -1,0 +1,1490 @@
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/DEPENDENCY_GRAPH.mmd b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/DEPENDENCY_GRAPH.mmd
+new file mode 100644
+index 0000000000000000000000000000000000000000..ceb53ba14190f2b0feffbaca9f794394043e2ce9
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/DEPENDENCY_GRAPH.mmd
+@@ -0,0 +1,32 @@
++flowchart TD
++  Target[Original fixed k,d coefficient-one obstacle alternatives]
++  Input[Staged actual forced M02 recurrence and radial derivations]
++  Exact[Fresh integer M02 inverse and radial-head certificates]
++  Bounds[Lemma 0: actual sequences and uniform bounds]
++  Angular[Lemma 1: exact internal-shell Taylor transform]
++  Product[Lemma 2: both conjugate products combined]
++  Radial[Lemma 3: exact divided-difference radial operator]
++  Full[Lemma 4: complete mismatch and Borel criterion]
++  Split[Theorem 5: exact central sum plus order-at-most-1/3 overflow]
++  Amp[Proposition 6: complete matched amplitude]
++  Open[OPEN: positive exponential type of exact central signed sum]
++  Route[Conditional only: selected QTAIL fails]
++  Scope[Route exclusion does not decide original alternatives]
++  Diag[Rounded finite full-source diagnostics: nonpremises]
++  Input --> Bounds
++  Exact --> Bounds
++  Bounds --> Angular
++  Angular --> Product
++  Bounds --> Radial
++  Product --> Full
++  Radial --> Full
++  Full --> Split
++  Bounds --> Amp
++  Angular --> Amp
++  Radial --> Amp
++  Split --> Open
++  Amp -. no signed-sum implication .-> Open
++  Diag -. no infinite lower-bound implication .-> Open
++  Open -. if proved .-> Route
++  Route --> Scope
++  Scope -. unresolved .-> Target
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/METHOD.md b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/METHOD.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..56f247c552f145fb31d3fc91d544f2b83fd13335
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/METHOD.md
+@@ -0,0 +1,127 @@
++# Method, substantive changes and failed tests
++
++CHECKPOINT. No new incident path, wall jet, target object, or physical
++normalization was introduced. The work concerns the actual first-field
++source supplied in the matching references.
++
++## Exact transform rather than a factorial surrogate
++
++The rotation S_l(w)=i^(-l)P_l(iw) makes all polynomial coefficients
++nonnegative. The exact coefficient conversion is
++
++    [w^n] sum_l Z_l S_l
++       =L_n sum_(s>=0)(n+1/2)_s Z_(n+2s)/s!.
++
++Applying this to U,V,D,T keeps all lower Legendre shells. Combining
++conjugate products before estimating gives PROOF.md (12). Low Taylor
++coefficients include contributions from arbitrarily high original
++degrees; they are not set to zero.
++
++The angular differential operator
++(1+w^2)d^2/dw^2+4w d/dw+2 has eigenvalues l(l+1) on S_l'. Its
++triangular monomial matrix gives the exact radial multiplier through
++divided differences. The uniform bound (18) justifies both infinite
++reorderings and supplies the type contraction. Even the multiplier
++alpha^(l+1) maps w^2 to alpha^4 w^2+(alpha^4-alpha^2)/5, disproving
++literal dilation as an exact model.
++
++The full mismatch is then (21), or the single signed sum (26) with
++exact infinite matched amplitudes (25). Theorem 5 controls all radial
++indices whose radiation index lies beyond n+2; their entire contribution
++has order at most 1/3. This is an infinite inequality and is only used
++to reduce the positive exponential-type test. The contribution remains
++in the full exact transform and in all positive-QTAIL requirements.
++
++Proposition 6 takes the supplied top-shell amplitude further: all
++internal Legendre shells and all radial multiplier corrections are now
++included in the matched amplitude, with a uniform j>=1 bound. Its
++sign convention is the negative of the prior H convention. The
++coefficient is still Lambda=2(b/A_b-b^4/(a^3 A_a))>0.
++
++## Direct screening
++
++The full-transform route proves exact identities, convergence, an
++infinite small-order remainder bound, and a complete matched-summand
++asymptotic. It does not prove the remaining signed-sum lower bound.
++
++The Borel route proves a precise necessary analytic property of QTAIL:
++the Borel transform of the mismatch must be holomorphic on the punctured
++plane. The exact transform is initially defined outside |zeta|>b, but
++analytic continuation or a surviving nonzero singularity has not been
++established. Matching exponential scales is not a singularity proof.
++
++These routes meet at the single first open arrow PROOF.md (35). A
++candidate next method would analytically continue the exact degree
++recurrence into a sector, prove zero-free bounds for its Hankel quotient
++denominators, and control the head-dependent homogeneous contribution.
++That is a suggested attack on (35), not an assumed lemma or a new
++independent endpoint. No such continuation is presently justified.
++
++## Counterexample to an invalid inference
++
++Ordinary coefficient expansions, even to all inverse powers, do not
++control signed transforms in general. For n>=1, the positive sequence
++(1+(-1)^n exp(-sqrt(n)))/n! has the same complete inverse-power
++asymptotics as 1/n!. At negative real arguments its extra positive
++sum grows at least exp(x-sqrt(x)-O(log x)), whereas exp(-x) decays.
++The proof is a single n=floor(x) term and an elementary factorial
++estimate. This auxiliary example tests an inference only. It never
++replaces any actual U,V,D,T coefficient.
++
++## Computations and their limits
++
++All code used the permitted installed Python and its standard library.
++The copied source files were preserved in archive/ and their only
++changes, the destination lane names, were asserted before execution in
++prepare_sources.py. No old output was overwritten.
++
++Exact computations:
++
++- certify_blocks.py 02: integer-interval M02 head inverse <13, nonzero
++  d_0 through d_131, and the exact rational tail perturbation inequality.
++- radial_head_check.py: integer-interval y_l(a)!=0 for 1<=l<=128;
++  the unsampled tail nonvanishing has a separate analytic proof.
++- transform_checks.py: 57 rational monomial multiplier checks, direct
++  complex-product versus rotated odd-product identity, and the failure
++  of exact dilation.
++- reduction_checks.py: nine exact even-degree checks of complete
++  central-plus-overflow reindexing, and 84 internal angular-coefficient
++  checks. Arbitrary rational vectors test identities, not solvability.
++
++Rounded actual-source computations:
++
++| first-field N | Decimal precision | commutator cutoff B |
++|---:|---:|---:|
++| 180 | 400 | 220 |
++| 300 | 500 | 340 |
++| 500 | 600 | 540 |
++
++The commutator includes additional plane-forcing degrees beyond the
++finite first field. Each finite polynomial product includes every lower
++shell; it is still not the infinite source. The elementary series stop
++at 1e-225 and the root iteration at 1e-210. Increasing Decimal precision
++does not improve these inherited input stops. No interval claim is
++attached to these tables.
++
++At w=20, N=180 gives approximately +1.30424e84, whereas N=300 and
++N=500 give approximately -6.00306e82. The relative change N=180 to
++N=300 is about 22.73; N=300 to N=500 changes about 2.65e-21.
++The smaller-cutoff sign failure is retained in its original JSON/stdout.
++
++For the normalized Borel coefficients |n!k_n|^(1/n), the N=500 diagnostic
++gives 10.05767, 9.72061, 9.20772 and 8.73773 at n=128,160,240,400.
++These finite values do not prove a positive limsup, let alone its value.
++No asymptotic fit is used as a premise.
++
++The new matched-transform check, with N=500 and radial j=0..20, gives
++amplitude/leading-expression about 1.03163 at n=400,m=24; the j>=1
++correction/leading-expression is about -0.05783. The analytic all-j
++bound is in PROOF.md (34). The finite j diagnostic does not certify it.
++
++## Scope of failure and status
++
++Missing lower-bound evidence is not a false mathematical claim. No
++counterexample to the actual QTAIL statement was constructed. Neither
++the original uniqueness alternative nor an exact physical pair was
++obtained. The task's explicit checkpoint provision is used; the native
++full-proof verification gate has not been passed or represented as passed.
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/PROOF.md b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/PROOF.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..3ac98af49921ab80e549e73a8ab0d02d0ec55bfa
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/PROOF.md
+@@ -0,0 +1,618 @@
++# Exact transforms of the complete signed source
++
++Author mathematics, for the root's separate audit. Terminal lane verdict:
++CHECKPOINT. RH_MODE=RETHLAS_ONLY; DEVICE=A. Required mathematical role:
++gpt-6-astra/ultra; effective backend identity UNVERIFIED. No helper or verifier
++calls. The original obstacle alternatives and actual QTAIL are not decided.
++
++The principal new result is an **exact transform of the complete source**,
++with a convergent formula for the complete two-radius operator. Theorem 5
++also bounds an infinite part of that operator by an entire function of order
++at most 1/3. Proposition 6 carries the matched amplitude through all internal
++Legendre shells and the full radial operator. It does not estimate the
++remaining alternating sum from below. The one first open arrow is (35).
++
++All series and coefficients below refer to the forced actual M02 solution,
++not a replacement factorial sequence. Constants are finite and depend only
++on the designated radii, except where a type bound T is specified. Low input
++degrees are retained. The odd output sector is sufficient for a possible
++negative QTAIL result; no assertion is made about the other sector.
++
++# Definitions and dependency boundary
++
++Use the fixed physical frame r=k|x|, t=x dot d/|x| and rho=sqrt(1-t^2).
++The prescribed incident field remains exp(irt), with coefficient one. Let
++a<b be the first two positive roots of j_1, A_r=j_1'(r), alpha=a/b,
++c=alpha^2, beta=b^2/a and gamma_r=b^2/r. In particular A_a<0<A_b.
++The spheres are auxiliary; they are not a physical counterexample pair.
++
++Radial functions and their normalization are
++
++    j_l(r)=r^l sum_(v>=0) (-r^2/2)^v/[v!(2l+2v+1)!!],
++    y_0=-cos(r)/r, y_1=-cos(r)/r^2-sin(r)/r,
++    y_(l+1)=(2l+1)y_l/r-y_(l-1), h_l=j_l+i y_l.
++
++Write B_l=(2l-1)!! and L_l=B_l/l!, the leading coefficient of P_l,
++where P_l(1)=1. The actual first field and commutator are
++
++    u=exp(irt)+sum c_l h_l P_l,
++    v=(1-t^2)E_r(t), E_r=sum_(l>=2) X_l(r)P_l''(t),
++    X_l=e_l h_l,  x_l=X_l(a), x_0=x_1=0,
++    B_r(t)=v_r-(u_r)^*,
++    G_r(t)=g_r(t)/rho=(E_r^*B_r-E_r B_r^*)/(i A_r).       (1)
++
++The star conjugates Taylor coefficients; radial differentiation is taken
++before wall restriction. Rotated real sequences are defined by
++
++    i^l X_l=U_l+i V_l,  i^l [P_l]B_r=D_l+i T_l.          (2)
++
++They are not the physical total scattering field. Uppercase D_l is not
++an obstacle; lowercase Taylor coefficients introduced below are also not
++scattering coefficients c_l.
++
++# Lemma 0: actual input, bounds and low radial denominators
++
++## statement
++
++The forced infinite M02 system has one bounded solution x, with factorial
++decay, and reconstructs (1) with v=u^* on both walls, in every degree.
++All y_l(a), l>=1, are nonzero. Put Q_l=y_l(b)/y_l(a). For a finite M,
++
++    |Q_l|<=M alpha^(l+1),
++    Q_l=alpha^(l+1)[1+(b^2-a^2)/(4l)+O(l^-2)].           (3)
++
++For r=a,b and sufficiently large l,
++
++    U_l(r)=C_r gamma_r^(l-2)/(2l-3)!!
++          [1-(2b^2-r^2)/(4l)+O(l^-2)],
++    C_r=b a^2/[2r^3(1-c)],                              (4)
++    V_(j+2)(r)=(a/r)^2 2 kappa_j theta_j U_j(r)/(1-c)
++                                                    [1+O(j^-2)],
++    kappa_j=j(j-1)/[2(2j+1)],
++    theta_j=j_j(a)/y_j(a)-j_j(b)/y_j(b),
++    V_(l+2)(r)/V_l(r)=gamma_r^2 b^4/(64l^6)[1+O(l^-1)]. (5)
++
++In particular U_l,V_l are eventually positive. Globally, after adjusting
++constants, U,D have factorial bounds and V,T have factorial-cubed bounds.
++The sharp comparisons used only in Proposition 6 are
++
++    D_n(a)/U_n(a)=O(n^-1),
++    D_n(b)/U_n(b)=-2b(1-c)/c+O(n^-1),
++    T_j(a)/V_(j+2)(a)=8j/a+O(1),
++    T_j(b)/V_(j+2)(b)=-2(1-c)(2j+1)^2/(c b)+8j/b+O(1), (6)
++    U_l(b)=Q_l U_l(a)[1+O(l^-8)],
++    V_l(b)=Q_l V_l(a)[1+O(l^-7)].                       (7)
++
++The functions in (1), and their needed derivatives, continue by their
++actual radial series to every compact annulus with r>0.
++
++## dependencies, reconstruction and checks
++
++The complete supplied derivations are ACTUAL_SOURCE_PROOF.md, Lemmas 0,2,3;
++TAIL_PROOF.md, Lemmas 1,2 and Propositions 3,4; and M02_COMPLETE_PROOF.md,
++Lemmas 1--4, in the matching reference directory. No verdict in those
++documents is a premise. The used computations were executed anew in this
++lane. Here is the dependency calculation, including the places where the
++sharp comparisons arise.
++
++Let q_j=h_j(b)/h_j(a), delta_j=q_j-conj(q_j),
++d_j=conj(q_(j+2))-conj(q_j), and
++
++    p_j=kappa_j delta_j/d_j,
++    t_j^op=-(kappa_(j+2)+1)delta_(j+2)/d_j,
++    G_j^op=(-i)^j[j_j(b)-conj(q_j)j_j(a)]/2,
++    f_j=(G_j^op-G_(j+2)^op)/d_j.
++
++The actual equation is
++
++    -p_(l-2)x_(l-2)+(1-t_(l-2)^op+p_l)x_l+t_l^op x_(l+2)
++                                            =f_(l-2)-f_l. (8)
++
++It follows by two parity differences from
++sum_(l>=j+2,parity)(q_l-conj(q_j))x_l=kappa_j delta_j x_j+G_j^op.
++This uses the exact identity
++(1-t^2)P_l''=-l(l-1)P_l+2 sum_(j<=l-2,parity)(2j+1)P_j.
++The plane-wave normalization follows from its coefficients
++(2j+1)i^j j_j(r); these follow by Rodrigues' formula and integration by
++parts. Thus (8) keeps the specified forcing.
++
++The finite Hankel formula obtained from the radial recurrence gives
++
++    B_l/r^(l+1)<=|h_l(r)|<=B_l/r^(l+1) exp(r^2/(l+1)),
++    |j_l(r)|<=r^l/(2l+1)!! exp(r^2/[2(2l+3)]).
++
++For j>=128, put eps_j=2*8^(2j+1)/[(2j-1)!!(2j+1)!!]. Then
++|q_(j+2)/q_j|<3/4, |d_j|>|q_j|/4,
++|p_j|<=4j eps_j, |t_j^op|<=4(j+6)eps_(j+2), and
++eps_(j+1)/eps_j=64/[(2j+1)(2j+3)]<1/1000.
++The elementary ratio bound uses alpha<3/5 and exp(2/3)<2.
++
++Fresh exact integer-interval arithmetic in block_02_certificate.json
++certifies the head 2..129 inverse norm <13, all needed finite denominators,
++and the rational inequality 10^5 eps_128<10^-100. Endpoints are integers
++divided by 10^110, with floor/ceiling at every product and quotient;
++181 Taylor terms with twice-next-term remainders enclose sin, cos and j.
++Root signs isolate exactly the first two positive tangent-branch roots.
++The tail operator differs from the identity by a norm bounded as above,
++including both joining couplings. The convergent geometric inverse series
++therefore inverts (8) on bounded sequences. Rearranging (8) proves factorial
++decay. Summing Y_j-Y_(j+2)=x_(j+2), with
++Y_j=p_jx_j+t_j^op x_(j+2)+f_j tending to zero, restores the genuine parity
++tails, including j=0,1. The original wall equations then reconstruct c_j.
++
++The separately rerun radial_head_check.json certifies y_l(a)!=0 for
++1<=l<=128, so no unproved low-degree extension of Q is being used. For
++l>=128 the preceding estimates give |j_l/h_l|<eps_l<1 on 0<r<=8;
++y_l is nonzero, negative there, and (3) follows from the same estimates.
++
++For clarity about the high-degree inputs, the j series and reversed finite
++Hankel formula give, uniformly for r in [a,b],
++
++    j_l=r^l/(2l+1)!![1-r^2/(4l)+O(l^-2)],
++    y_l=-B_l/r^(l+1)[1+r^2/(4l)+O(l^-2)].
++
++In that reversed finite sum the coefficient is
++prod_(v<s)(1-v/l)/(1-v/(2l)); its error from
++1-s(s-1)/(4l) is bounded by 10(1+s)^4/l^2. Exponential moments of s
++bound the summed remainder and its radial derivative. In (8), replacing
++conj(q_j) by Q_j gives f0_j and x0_l=f0_(l-2)-f0_l. It yields (4).
++The exact quotient identities, with eta=j_j(a)/y_j(a), are
++
++    q_j-Q_j=-Q_j theta_j/(eta+i),
++    delta_j=2i Q_j theta_j/(1+eta^2).
++
++Subtracting the real-radial comparison in (8) first bounds x-x0 by
++C K^l/(l!)^3. Its leading difference in degree j+2 is p_j x0_j:
++p_j=-2i kappa_j theta_j/(1-c)[1+O(j^-2)],
++|f0_j/x0_j|=O(j^-2), |x0_(j+2)/x0_j|=O(j^-2), and
++theta_(j+2)/theta_j=O(j^-4). These inequalities prove (5), not merely
++an unsigned comparison. Transporting X by h_l(r)/h_l(a) proves (7).
++
++Finally put sigma_n=1/(r^2|h_n|^2), zeta_n=Re(h_n'/h_n). The Wronskian
++j_n y_n'-j_n' y_n=1/r^2 gives the exact identities
++
++    D_n=2n(n-1)sigma_n V_n+(2n+1)y_n sigma_n
++        +2(2n+1)sum_(j>=n+2,parity)(-1)^((j-n)/2)
++           [(zeta_j-zeta_n)U_j-(sigma_j+sigma_n)V_j],
++    T_n=-2n(n-1)sigma_n U_n-(2n+1)j_n sigma_n
++        +2(2n+1)sum_(j>=n+2,parity)(-1)^((j-n)/2)
++           [(zeta_j-zeta_n)V_j+(sigma_j+sigma_n)U_j].     (9)
++
++They are the real and imaginary parts of the differentiated wall
++commutator, not differentiated wall restrictions. The differentiated
++radial expansion gives zeta_(j+2)-zeta_j=-2/r+O(j^-2). The first V tail
++in T is (8j/r+O(1))V_(j+2). At a the sigma terms are exponentially
++smaller. At b the diagonal is larger by one power of j and
++sigma_j(b)/theta_j=(2j+1)/b[1+O(j^-2)]. Substitution of (5) gives
++exactly (6), including its bounded, rather than order-j, error. The first
++U tail and the real incident term give the two D statements. Their
++remaining tails are bounded geometrically using (4),(5). This also proves
++the global factorial/factorial-cubed bounds just asserted.
++
++For radial continuation, |h_l(r)/h_l(a)|<=C(a/r0)^(l+1) on any compact
++annulus r0<=r<=r1; radial derivatives add polynomial factors by the ODE.
++Factorial decay therefore permits all operations used here throughout
++that annulus. Nothing substitutes an interior-radius numerical routine.
++
++# Lemma 1: an exact positive angular transform
++
++## statement
++
++Set S_l(w)=i^(-l)P_l(iw). It is a real polynomial with nonnegative
++coefficients. For any of the actual sequences Z=U,V,D,T set
++F_(r,Z)(w)=sum_l Z_l(r)S_l(w), and use the lowercase letters
++u_(r,n), v_(r,n), d_(r,n), t_(r,n) for their Taylor coefficients.
++Then, with the rising factorial (x)_s,
++
++    [w^n]F_(r,Z)=L_n sum_(s>=0) (n+1/2)_s Z_(n+2s)(r)/s!. (10)
++
++All sums are absolute. In particular these Taylor coefficients retain
++all lower Legendre monomials. Their degree-zero and degree-one values
++are generally nonzero even though U_0=U_1=V_0=V_1=0.
++
++For every T>gamma_r, |u_n|+|d_n|<=C_T T^n/n!, and
++|v_n|+|t_n|<=C K^n/(n!)^3. Uniformly at large n,
++
++    u_n=L_n U_n[1+gamma_r^2/(4n)+O(n^-2)],
++    v_n=L_n V_n[1+O(n^-5)],
++    t_n=L_n T_n[1+O(n^-5)].                            (11)
++
++For d_n the relative error from L_n D_n is O(1/n). Consequently
++d_n/u_n has the two comparisons in (6).
++
++## proof
++
++Expansion of Rodrigues' polynomial, or direct substitution in the
++Legendre recurrence, gives
++
++    S_l(w)=2^-l sum_(s=0)^floor(l/2)
++                  (2l-2s)!/[s!(l-s)!(l-2s)!] w^(l-2s).
++
++This proves positivity and (10), since
++[w^n]S_(n+2s)/L_n=(n+1/2)_s/s!. The factorial bounds justify every
++exchange of sums. For instance bounding S_l by
++(|w|+sqrt(1+|w|^2))^l and using (4) gives exponential type at most
++gamma_r for F_U and F_D. One can prove the displayed polynomial bound
++by expanding the elementary Legendre integral representation and checking
++its recurrence. The cubic-factorial estimates give
++|F_V|+|F_T|<=C exp(C|w|^(1/3)). Cauchy's coefficient estimate on a radius
++proportional to n^3 gives the claimed Taylor bounds. For an exponential
++type strictly less than T, the same estimate and elementary factorial
++bounds give C_T T^n/n!; a small slack in T absorbs polynomial factors.
++
++For the more precise U assertion, divide (10) by L_n U_n and use (4).
++The s=1 term is gamma_r^2/(4n)+O(n^-2). The sum s>=2 is O(n^-2):
++uniformly, its terms are bounded by a constant times
++
++    (gamma_r^2/4)^s (n+1/2)_s/[s!(n-1/2)_(2s)].
++
++For s>=1, the ratio of the two rising factorials equals
++1/[(n-1/2)(n+s+1/2)_(s-1)], which is at most (n-1/2)^-s.
++This proves a uniform exponential-series majorant, including unbounded s.
++The same argument for D gives an O(1/n) relative error using (6).
++For V and T their successive two-degree ratios are O(n^-6);
++multiplication by (n+1/2)_s/s! gives a tail bounded by
++sum_(s>=1)(C/n^5)^s/s!, proving (11).
++
++# Lemma 2: combine both conjugate products exactly
++
++## statement
++
++Let C_r(w) be the even part of G_r(iw). With derivatives now taken in w,
++
++    C_r(w)=[F_V''(-w)F_D(w)+F_V''(w)F_D(-w)
++             -F_U''(-w)F_T(w)-F_U''(w)F_T(-w)]/A_r.     (12)
++
++All F's in a term have the indicated radius r. Define, for m>=2,q>=0,
++
++    J_r(m,q)=m(m-1)v_(r,m)d_(r,q)
++                       -(q+2)(q+1)u_(r,q+2)t_(r,m-2). (13)
++
++If C_r=sum_n c_(r,n)w^n, then for even n>=0,
++
++    c_(r,n)=2/A_r sum_(m=2)^(n+2)(-1)^m J_r(m,n+2-m),  (14)
++
++and c_(r,n)=0 for odd n. This is an identity for the actual infinite
++source. The finite convolution in (14) is the coefficient of a product
++of entire functions; it is not a truncation of the original sequences.
++
++## proof
++
++Directly from (2), E_r(iw)=-(F_U''(w)+iF_V''(w)) and
++B_r(iw)=F_D(w)+iF_T(w). Coefficient conjugation gives
++E_r^*(iw)=-(F_U''(-w)-iF_V''(-w)) and
++B_r^*(iw)=F_D(-w)-iF_T(-w). Insert these in (1) and take the even
++part. Real-real and imaginary-imaginary products cancel in that part;
++the remaining four products are (12). Taylor multiplication and the
++change of index in the U''T term give (14), with no boundary term.
++In the original basis
++C_r=sum_(l odd) i^(l-1)g_(r,l)S_l', so this is precisely the odd sector
++of the supplied all-shell formula, rather than a different source.
++
++# Lemma 3: the exact radial operator in Taylor coordinates
++
++## statement
++
++Define the spectral operator Q by Q(S_l')=Q_l S_l', l>=1. Set
++lambda_l=l(l+1). For n,j>=0 put
++
++    delta_(n,j)=Q[lambda_(n+1),lambda_(n+3),...,lambda_(n+2j+1)], (15)
++
++where brackets denote the ordinary divided difference of the indicated
++values Q_l, and delta_(n,0)=Q_(n+1). No interpolation of Q between
++integer degrees is assumed. Then
++
++    Q(w^N)=sum_(j=0)^floor(N/2)
++         N!/(N-2j)! delta_(N-2j,j) w^(N-2j),            (16)
++    [w^n]Q f=sum_(j>=0) (n+2j)!/n! f_(n+2j)delta_(n,j). (17)
++
++For every entire f with |f_n|<=C T^n/n!, (17) converges absolutely,
++locally uniformly in w. It agrees with the spectral action, and
++
++    |delta_(n,j)|<=M alpha^(n+2)
++                     (1+alpha^2)^j/[(4n+10)^j j!],     (18)
++    |Q f(w)|<=CM alpha^2 exp(T^2/5)exp(alpha T|w|).      (19)
++
++Thus Q contracts exponential type by at most alpha. It is not the
++ordinary dilation f(w) -> alpha^2 f(alpha w).
++
++## proof
++
++The differentiated Legendre equation gives
++
++    L=(1+w^2)partial_w^2+4w partial_w+2,
++    L S_l'=lambda_l S_l',
++    L w^N=(N+1)(N+2)w^N+N(N-1)w^(N-2).
++
++On either finite parity polynomial space this is triangular with distinct
++diagonal entries. The matrix entry of a polynomial in L across j lower
++steps is the product N!/(N-2j)! times the divided difference at those
++j+1 diagonal entries. This can be proved first for 1/(z-L) by solving
++its triangular equations: the entry is the product of the lower entries
++divided by the j+1 factors z-lambda. Partial fractions give the divided
++difference formula. Equivalently apply polynomial interpolation at the
++distinct eigenvalues. Since every specified finite list Q_l has an
++interpolation polynomial, this proves (16) without any analytic extension
++of the Bessel order.
++
++For nodes lambda_(n+2h+1), h=0,...,j, their pairwise distance is
++2|h-k|(2n+2h+2k+3), at least (4n+10)|h-k| when h!=k.
++The barycentric formula for the divided difference and (3) therefore give
++
++    |delta_(n,j)|<=M alpha^(n+2)/(4n+10)^j
++                     sum_(h=0)^j alpha^(2h)/[h!(j-h)!],
++
++which is (18). Substituting the Taylor bound into (17) proves absolute
++convergence and bounds its nth Taylor coefficient by
++CM alpha^2 (alpha T)^n/n! times
++exp(T^2(1+alpha^2)/(4n+10)). This proves (19).
++
++To verify agreement with the infinite spectral action, take Taylor
++polynomials of f. Their ordinary Legendre-derivative coefficients, after
++the rotation w=-it, are obtained by integrating against
++(1-t^2)P_l'(t); the factor is (2l+1)/(2l(l+1)). They converge for each
++l. More uniformly, Taylor coefficients bounded by CT^n/n! give bounded
++exponential type on the complex t-plane. Integrating an antiderivative
++and using Rodrigues' formula bounds these spectral coefficients by a
++common factorial sequence (the powers T may be enlarged). This is also
++seen by differentiating that antiderivative l times under the integral:
++its derivative on [-1,1] is bounded by a constant times (T+1)^l.
++Multiplication by Q_l preserves the bound. The spectral series therefore
++converges locally uniformly and passes to the same polynomial limit as
++(17). This justifies the use of Q on the actual source.
++
++For an explicit counterexample to dilation, even the simpler multiplier
++q_l=alpha^(l+1) satisfies
++
++    q(w^2)=alpha^4 w^2+(alpha^4-alpha^2)/5.              (20)
++
++The second term is an exact lower-degree contribution. Rational checks
++of (12),(16),(20) are in transform_checks.json, separate from the proof.
++
++# Lemma 4: exact complete mismatch and the Borel test
++
++## statement
++
++Set
++
++    Psi(w)=C_b(w)-Q C_a(w)=sum_(n even) k_n w^n,
++    A_n=n! k_n.
++
++Then
++
++    A_n=n!c_(b,n)-sum_(j>=0)(n+2j)!c_(a,n+2j)delta_(n,j). (21)
++
++All expressions are exact and absolute before their signed summation.
++Psi has exponential type at most b. Up to its finite degree-126 polynomial
++it equals Phi_odd(iw), with the actual odd mismatch
++dgamma_l=g_(b,l)-Q_l g_(a,l), l>=129. If actual QTAIL holds, Psi has
++order at most 1/2 and
++
++    limsup_(R->infinity) log max_(|w|=R)|Psi(w)|/sqrt(R)
++                                                    <=sqrt(2ab). (22)
++
++Consequently the following would exclude QTAIL:
++
++    limsup_(n even -> infinity) |A_n|^(1/n)>0.          (23)
++
++Equivalently, it would suffice to prove that the Borel series
++sum_(n even) A_n/zeta^(n+1), initially defined for |zeta|>b, does not
++extend as a single-valued holomorphic function throughout zeta!=0.
++Neither condition is asserted here.
++
++## proof
++
++Equation (21) is (17). Lemma 1 makes C_r of type at most gamma_r,
++because the U,D factors have that type and the V,T factors have type
++zero on the order-one scale. Equation (19) and alpha gamma_a=b give
++the stated upper bound. The spectral identity in Lemma 2 proves the
++relation to the actual dgamma_l, including every lower shell and radius.
++
++For completeness QTAIL means rapidity of s_l h_l(a), where
++s_l=dgamma_l/[j_l(b)-Q_l j_l(a)]. The denominators for l>=2 are
++nonzero: the positive interior radial mode r j_1(r), up to sign, gives
++nonnegativity of int_a^b (|f'|^2+(2/r^2-1)|f|^2) for f in H_0^1;
++replace 2 by l(l+1)>2 to obtain strict positivity. A zero determinant
++would produce a nonzero radial Dirichlet solution contradicting that
++inequality. The j and h bounds give, for every N,
++
++    |dgamma_l|<=C_N l^-N a^(l+1)b^l/[(2l-1)!!(2l+1)!!]. (24)
++
++Combining the Legendre polynomial bound with
++sum_l T^l/(l!)^2<=exp(2sqrt(T)) proves (22); polynomial factors are
++absorbed by the arbitrary rapid weight. Finite polynomials do not affect
++that upper bound. This is a necessary condition, not a sufficient one.
++
++Cauchy's estimate applied on R proportional to n^2 in (22) gives
++|n!k_n|^(1/n)->0. More generally, if limsup |n!k_n|^(1/n)=tau,
++Taylor majorants show type(Psi)<=tau. Conversely type(Psi)<T and
++Cauchy on R=n/T, together with log(n!)=n log n-n+O(log n), show
++that limsup is at most T. Thus it equals the exponential type.
++These elementary estimates prove (23). The reciprocal variable 1/zeta
++then proves the Borel formulation: holomorphy on all of zeta!=0 gives
++arbitrarily small positive exterior radii for the Laurent series at
++infinity. No unsupported analytic continuation is imported.
++
++# Theorem 5: complete central sum and an infinite small-order remainder
++
++## statement
++
++For even n and m>=2 define the exact matched amplitudes
++
++    M_n(m)=1_(m<=n+2) J_b(m,n+2-m)/A_b
++       -1/A_a sum_(j>=max(0,ceil((m-n-2)/2)))
++          (n+2j)!/n! delta_(n,j)J_a(m,n+2j+2-m).        (25)
++
++Then
++
++    k_n=2 sum_(m>=2)(-1)^m M_n(m).                     (26)
++
++Let k_n^central be the part with 2<=m<=n+2, and let
++k_n^overflow be the part with m>n+2. Both define entire even functions,
++and for fixed constants C,K,
++
++    |k_n^overflow|<=C K^n/(n!)^3.                      (27)
++
++In particular the overflow function has order at most 1/3. Positive
++exponential type of Psi is equivalent to positive exponential type of
++the central function. No finite number of original Legendre degrees,
++angular shells, or radial degrees has been substituted for the source.
++
++## proof
++
++Substitute (14) in (21) and reorder. The bounds below prove absolute
++convergence, so this gives (25),(26) exactly. To see the infinite remainder
++bound, let k=n+2j and q=k+2-m>=0. Lemma 1, with fixed shifts and polynomial
++factors absorbed into a constant H, gives
++
++    k! |J_a(m,q)|<=C H^k binom(k+2,m)/(m!)^2.           (28)
++
++For the first product in (13), use cubic-factorial v_m and factorial d_q.
++For the second, use cubic-factorial t_(m-2) and factorial u_(q+2).
++The differences between m! and (m-2)!, and all displayed derivative
++factors, are polynomial in k+2; increasing H absorbs them. This proves
++(28) for every m,q, including q=0,1.
++
++For m>n+2, (m!)^-2<=((n+3)!)^-2. Summing the binomial coefficients
++over m is at most 2^(k+2). Thus the absolute overflow part of A_n is
++bounded, using (18), by
++
++    C M alpha^(n+2) (2H)^n/((n+3)!)^2
++       * sum_(j>=0) [(2H)^2(1+alpha^2)/(4n+10)]^j/j!.
++
++The last series is bounded by a constant independent of n. Dividing
++by n! proves (27). The same estimate without the restriction on m,
++using sum binom<=2^(k+2), proves absolute convergence for all of (26).
++Since Psi is entire of finite exponential type, subtracting the entire
++overflow function also proves that the central series is entire.
++
++Finally (27) implies |n!k_n^overflow|^(1/n)->0. The triangle inequality
++in both directions shows that adding or subtracting this sequence
++cannot change a strictly positive limsup in (23). Notice the precise
++limitation: this argument makes the overflow harmless for a **positive
++exponential-type test**. It does not prove the actual rapid weighted
++estimate, and it does not permit its omission in a proposed positive
++QTAIL proof.
++
++# Proposition 6: the matched amplitude survives the complete transforms
++
++## statement
++
++Let n be even, q=n+2-m, m,q->infinity, and m/q->0. In (25), which
++includes every radial j and every internal Legendre shell, set
++
++    W_n(m)=m(m-1)v_(a,m)u_(a,q),
++    Lambda=2[b/A_b-b^4/(a^3 A_a)]>0.
++
++Then, uniformly for sufficiently large m,q with m<=n/2,
++
++    M_n(m)=-Q_(n+1)W_n(m)
++                  [Lambda/m+O(m^-2+q^-1)].            (29)
++
++Consequently these exact amplitudes are negative on any window
++delta n^(1/3)<=m<=C n^(1/3), for all sufficiently large even n.
++This is not a sign or lower bound for their alternating sum (26).
++
++## proof
++
++Equations (4),(10),(11) give
++
++    (q+2)(q+1)u_(r,q+2)/u_(r,q)
++                   =gamma_r^2 (2q+3)/(2q-1)[1+O(q^-2)], (30)
++    t_(r,m-2)/v_(r,m)
++       =m(m-1)/[(2m-1)(2m-3)]
++                    * T_(m-2)(r)/V_m(r)[1+O(m^-5)].   (31)
++
++In (30), the adjacent difference of the 1/q term in (11) is O(q^-2);
++the bounded O(q^-2) remainders also suffice for the asserted error.
++Equations (6),(30),(31) and the d/u comparison yield
++
++    J_a(m,q)/[m(m-1)v_(a,m)u_(a,q)]
++                         =-2 beta^2/(a m)+O(m^-2+q^-1),
++    J_b(m,q)/[m(m-1)v_(b,m)u_(b,q)]
++                         =-2b/(c m)+O(m^-2+q^-1).      (32)
++
++For the second line, the constant terms cancel: the T ratio contains
++-2(1-c)(2m-3)^2/(c b)+8m/b+O(1), and multiplication by (30),(31)
++gives -2b(1-c)/c+2b/(c m)+O(m^-2+q^-1). Subtract this from
++d_q/u_q=-2b(1-c)/c+O(q^-1). This verifies both the sign and the
++coefficient in (32) after the exact angular transform.
++
++The radial transport of the Taylor coefficients satisfies
++
++    v_(b,m)/v_(a,m)=Q_m[1+O(m^-5)],
++    u_(b,q)/u_(a,q)=Q_q[1+O(q^-1)],
++    Q_m Q_q/Q_(n+1)=alpha^2[1+O(m^-1+q^-1)].           (33)
++
++The last power is alpha^2 because m+q=n+2. Using (32),(33) in the
++j=0 part of (25) gives exactly the leading expression in (29).
++
++It remains to check the entire j>=1 part, rather than discard it.
++Uniformly for q>=n/2 and large m, the inner-wall estimates give
++
++    |J_a(m,q+2j)|<=C m(m-1)v_(a,m)u_(a,q+2j)/m.
++
++This follows from |d_s/u_s|<=C/s, the bounded derivative ratio in
++(30), and t_(m-2)/[m(m-1)v_m]=O(1/m). Positivity and (4),(11) give
++
++    u_(a,q+2j)/u_(a,q)
++       <=C beta^(2j) (q+2j+1)/(q+1) * q!/(q+2j)!.
++
++Also (n+2j)!q!/[n!(q+2j)!]<= (n/q)^(2j)<=4^j.
++Using (18) and Q_(n+1) comparable to alpha^(n+2), the sum j>=1
++in (25), divided by Q_(n+1)W_n(m), is therefore at most
++
++    C/m sum_(j>=1) (C0/n)^j(1+2j/q)/j! = O(1/(mn)).   (34)
++
++This is an actual uniform bound over every j, with the low Taylor
++coefficients retained in the global definitions. It is smaller than
++the error in (29). Finally positivity of v_m,u_q,Q_(n+1) and Lambda
++proves the window assertion. The alternating factor (-1)^m in (26)
++has not disappeared.
++
++# The first open arrow and a failed implication
++
++The one active first open arrow is
++
++    limsup_(n even -> infinity)
++      |2 n! sum_(m=2)^(n+2)(-1)^m M_n(m)|^(1/n) > 0.   (35)
++
++Here every M_n(m) is the exact infinite expression (25), not its
++asymptotic (29). Theorem 5 would transfer (35) to the actual infinite
++mismatch, and Lemma 4 would then disprove QTAIL for this selected route.
++An equivalent sufficient formulation is a nonremovable nonzero Borel
++singularity of the exact central function. Its analytic continuation
++or singularity has not been established.
++
++The first unsupported line would be replacing the signed sum in (35)
++by the positive magnitude of one term of (29), or by its unsigned
++cubic maximal term. Neither line is used. There is also a stronger
++generic warning about coefficient asymptotics: for n>=1 let
++a_n=(1+(-1)^n exp(-sqrt(n)))/n!, and a_0=1. These coefficients are
++positive and satisfy a_n n!=1+o(n^-N) for every N. But
++sum a_n(-x)^n=e^-x+sum_(n>=1)exp(-sqrt(n))x^n/n!. The term n=floor(x)
++alone has logarithm at least x-sqrt(x)-O(log x), whereas the unperturbed
++transform is e^-x. This exactly refutes a general all-orders-to-signed-
++growth inference. It is an auxiliary inference test, not the actual source.
++
++No structural cancellation of the actual infinite mismatch has been
++proved; none has been excluded. The proof above gives no unbounded-sequence
++lower bound violating (24), and no positive rapid weighted estimate.
++It also constructs no nonzero-parameter physical zero-wall family.
++Even a future proof of (35) would exclude only the selected auxiliary
++route, not prove original alternative A or construct alternative B.
++
++## Reproducibility and verification boundary
++
++RESUME.md gives exact installed-interpreter commands. Exact computations:
++block_02_certificate.json, radial_head_check.json, transform_checks.json.
++Rounded full-source diagnostics and all raw finite coefficients:
++transform_N180_P400.json, transform_N300_P500.json, transform_N500_P600.json.
++The checksums cover the code, proof packet, staged mathematical inputs and
++raw logs. The source adaptations preserve the original bytes and assert
++exactly one lane-name change before execution. No numerical report is a
++premise of the infinite signed lower bound, which remains unproved.
++
++The input explicitly assigns fresh candidate verification to the root.
++No verification JSON or blueprint_verified.md is fabricated. This is a
++substantive author checkpoint, not a verified proof of the original target.
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/RESULT.md b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/RESULT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..5621613d357e987426d6ebdebc1581c0fecd69a6
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/RESULT.md
+@@ -0,0 +1,48 @@
++# Signed-transform continuation
++
++CHECKPOINT
++
++RH_MODE=RETHLAS_ONLY; Device A author lane. Required gpt-6-astra/ultra;
++effective backend UNVERIFIED. Original target assessed in native memory
++before reading the matching staged references. No helper or verifier calls.
++
++The complete actual source now has an exact Taylor/Borel transform that
++combines both conjugate products and the complete two-radius multiplier.
++The multiplier is expressed by divided differences at l(l+1), including
++every lower-degree contribution. Its series converges absolutely and
++contracts exponential type by a/b.
++
++The main new infinite estimate is PROOF.md Theorem 5: the part of the
++radial transfer beyond the central index range has Taylor coefficients
++bounded by C K^n/(n!)^3. Its entire order is at most 1/3, so it cannot
++cancel positive exponential type in the exact central sum. Proposition 6
++also carries the surviving Lambda/m amplitude through all internal
++Legendre shells and the complete radial transfer. These are scoped author
++derivations; they have not received independent verification.
++
++Exactly one first open arrow remains in this selected attack:
++
++> Prove limsup over even n of
++> |2 n! sum_(m=2)^(n+2) (-1)^m M_n(m)|^(1/n) > 0,
++> with the exact infinite M_n(m) defined in PROOF.md (25).
++
++No unbounded-sequence lower bound for the actual infinite mismatch has
++been proved. No positive QTAIL rapid-weight estimate has been proved.
++The calculations do not establish or exclude an exact structural
++cancellation of that mismatch. Original alternatives A and B remain
++unresolved. Even proving the displayed arrow would exclude only this
++auxiliary route.
++
++Fresh exact checks establish the required M02 head inverse and low radial
++denominators; rational tests check the angular transform and complete
++radial reindexing. Rounded computations at N=180,300,500 use the actual
++forced source and all polynomial product terms. At w=20 the N=180 result
++has the wrong sign relative to N=300 and N=500; that failed cutoff is
++preserved. N=300 versus N=500 changes the full result there by about
++2.65e-21 relatively. This agreement is a diagnostic, not an infinite
++certificate. Raw coefficients, stdout, exact certificates, code and
++checksums are included.
++
++The working blueprint preserves the complete original target as its last
++statement. No blueprint_verified.md or verification JSON is fabricated;
++the task assigns fresh verification of complete candidates to the root.
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/RESUME.md b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/RESUME.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..73d17d6a822ef346ed299e07186ddc4af2293cef
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/RESUME.md
+@@ -0,0 +1,69 @@
++# Resume the exact signed-transform lane
++
++CHECKPOINT. RH_MODE=RETHLAS_ONLY. Device A author lane; required model
++gpt-6-astra/ultra; effective backend UNVERIFIED. Original-target-first
++assessment is in memory/relay001/continuation_016_signed_transform/.
++
++Read PROOF.md, especially (10), (12), (15)--(19), (21), (25)--(29).
++The transform uses the actual forced M02 coefficients throughout.
++
++The one first open arrow is PROOF.md (35): prove strictly positive
++limsup |2 n! sum_(2<=m<=n+2)(-1)^m M_n(m)|^(1/n) over even n,
++for the exact infinite M_n(m) in (25). The overflow has order <=1/3
++by Theorem 5 and cannot cancel that positive exponential type. A proof
++of this arrow would exclude actual QTAIL only for the selected auxiliary
++route. It would not decide either original obstacle alternative.
++
++Do not replace Q by dilation, replace Taylor coefficients by their leading
++factorial terms, drop the t_0,t_1 or other low coefficients, or infer a
++signed lower bound from Proposition 6. The all-orders perturbation example
++in METHOD.md explains why coefficient asymptotics alone are insufficient.
++
++No complete original-target proof exists here. The input prohibits native
++helper/verifier calls and assigns fresh candidate verification to root.
++No blueprint_verified.md or verification JSON is present or implied.
++No rejected verifier version exists; archive/ preserves the staged source
++bytes before destination adaptation, not rejected mathematical proofs.
++
++## Reproduction
++
++Run from this generation workspace with only the installed interpreter:
++
++```powershell
++& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/packet_check.py
++```
++
++That command checks the immutable packet and exact statement preservation;
++it does not perform mathematical verification. To repeat computations,
++first preserve the existing output and use a newly versioned lane-local
++destination in a preserved script copy. Most scripts refuse overwrites;
++the inherited certify_blocks.py does not, so its existing certificate
++must be preserved before rerunning. Never redirect into an older lane.
++The commands originally executed were:
++
++```powershell
++& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/prepare_sources.py
++& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/certify_blocks.py 02
++& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/radial_head_check.py
++& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/transform_checks.py
++& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/reduction_checks.py
++& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/transform_diagnostics.py 180 400
++& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/transform_diagnostics.py 300 500
++& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/transform_diagnostics.py 500 600
++& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/analyze_diagnostics.py transform_N180_P400.json transform_N300_P500.json transform_N500_P600.json
++& 'C:/Users/dell/src/Rethlas/agents/generation/.venv-win/Scripts/python.exe' results/relay001/continuation_016_signed_transform/matched_transform_diagnostic.py
++```
++
++Exact raw reports, rounded finite vectors and stdout/stderr are in the
++matching logs directory. Decimal tables have 1e-225 elementary-series and
++1e-210 root stops even at 600-digit context precision. Only the separate
++integer-interval reports are exact computational premises.
++
++All new outputs stay within matching results, memory, logs and references.
++No runtime was installed or changed; no Git, Goal, B, publication, purchase,
++reset, merge, or canonical control operation was performed.
++
++The checksum manifest covers stable lane code, proof documents, task input,
++matching references, and raw logs. It excludes append-only live memory,
++itself and packet_check.json, to avoid self-referential hashes. Any future
++revision must preserve the current packet before regenerating a manifest.
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/SOURCE_SCOPE.md b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/SOURCE_SCOPE.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..988aaaaa35f9645e6b94b392a1d04c25a1bdca60
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/SOURCE_SCOPE.md
+@@ -0,0 +1,59 @@
++# Source scope and retrieval
++
++The original target in data/relay001/continuation_016_signed_transform.md
++was read and independently assessed in native memory before opening any
++matching reference contents. Only this workspace was inspected. All
++downloaded material is inside this problem's matching reference directory.
++
++The staged mathematical derivations actually used are
++ACTUAL_SOURCE_PROOF.md, M02_COMPLETE_PROOF.md and TAIL_PROOF.md.
++ACTUAL_SOURCE_METHOD.md and ACTUAL_SOURCE_RESUME.md were also read to
++understand formulas and numerical limitations; historical verdicts were
++not imported. The needed actual-input estimates are reconstructed in
++PROOF.md Lemma 0. The exact head computations were rerun, including a new
++low-y-denominator certificate. The copied numerical code is not used as
++an infinite-tail premise.
++
++Two theorem-search retrievals were made through search_arxiv_theorems.
++The first requested exact Legendre/Hankel Fourier-Borel cancellation
++criteria. Its five hits concerned Darboux boundary asymptotics,
++Nikishin transforms, double Gegenbauer expansions, isolated meromorphic
++poles and stable-algebra factorization. None supplies this actual
++recurrence's analytic continuation or a cancellation bound. No theorem
++from those papers was used or downloaded.
++
++The second requested the exact triangular multiplier at l(l+1), its
++type contraction and the Borel coefficient criterion. Its three hits
++concerned Laguerre semigroups, double Gegenbauer expansions and finite
++smoothness Legendre bounds. Their hypotheses and conclusions do not
++give the exact source transform. The raw response is preserved in
++logs/relay001/continuation_016_signed_transform/theorem_search_transform.json.
++The new operator result was proved directly.
++
++Web fallback inspected the primary formula sources
++[NIST DLMF 18.5](https://dlmf.nist.gov/18.5) and
++[NIST DLMF 10.49](https://dlmf.nist.gov/10.49).
++HTML, extracted text, exact TeX and a download manifest are in
++data/relay001/continuation_016_signed_transform.refs/retrieval/.
++
++For explicit provenance, the contextual formulas checked were:
++
++- paper_id=NIST-DLMF-Ch18, theorem_id=18.5.8, arXiv id=not applicable.
++  For nonnegative integer n, the Jacobi polynomial has the finite sum
++  P_n^(alpha,beta)(x)=2^-n sum_(l=0)^n binom(n+alpha,l)
++  binom(n+beta,n-l)(x-1)^(n-l)(x+1)^l. The specialization alpha=beta=0
++  gives the Legendre normalization P_n(1)=1 used here. The new rotated
++  coefficient identity is derived directly from the polynomial recurrence
++  or Rodrigues expansion in PROOF.md, not from an asymptotic theorem.
++- paper_id=NIST-DLMF-Ch10, theorem_id=10.49.6, arXiv id=not applicable.
++  For integer n>=0 and z!=0, h_n^(1)(z)=exp(iz) sum_(v=0)^n
++  i^(v-n-1)(n+v)!/[2^v v!(n-v)! z^(v+1)]. This is the outgoing
++  spherical h=j+i y, not a cylindrical function or incoming h^(2).
++  The same finite identity is derived from the radial recurrence in the
++  supplied dependency proof. No large-complex-degree uniformity is
++  inferred from it.
++
++These are normalization/background checks, not external black-box proof
++dependencies. No primary paper result was imported, no useful paper was
++left unread, and no unseen proof was cited as solving the signed sum.
++The absence of a useful retrieval result is not evidence of falsity.
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81125a2b34db421166c59fa147490503e892868e
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/analyze_diagnostics.py
+@@ -0,0 +1,36 @@
++"""Compare cutoffs and inspect actual finite full-transform Borel coefficients."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from decimal import Decimal as D, getcontext
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++HERE=Path(__file__).resolve().parent
++LOG=HERE.parents[2]/'logs/relay001/continuation_016_signed_transform'
++inputs=[LOG/name for name in sys.argv[1:]]
++reports=[json.loads(p.read_text(encoding='utf-8')) for p in inputs]
++getcontext().prec=max(r['precision'] for r in reports)
++rows=[];borels=[]
++for i,r in enumerate(reports):
++    if i:
++        for old,new in zip(reports[i-1]['rows'],r['rows']):
++            x,y=D(old['full_mismatch']),D(new['full_mismatch'])
++            rows.append({'N_old':reports[i-1]['N'],'N_new':r['N'],'w':new['w'],
++                         'relative_cutoff_change':str(abs(x-y)/max(abs(y),D('1e-9999')))})
++    g=[D(x) for x in r['raw']['rotated_mismatch']]
++    ps=q.poly_basis(len(g))
++    for n in (20,40,60,80,100,128,160,200,240,280,320,400):
++        if n+30>=r['N']:continue
++        coeff=sum((g[l]*q.fd(abs(ps[l][n+1]))*D(n+1) for l in range(n+1,len(g),2)),D(0))
++        val=coeff*D(factorial(n))
++        borels.append({'N':r['N'],'Taylor_degree':n,'normalized_Borel_coefficient':format(val,'.90E'),
++                       'abs_nth_root':str((abs(val).ln()/n).exp()) if val else None})
++out={'kind':'ROUNDED_CUTOFF_AND_BOREL_DIAGNOSTICS','input_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
++     'cutoff_comparisons':rows,'borel_rows':borels,
++     'scope':'All are finite rounded actual-source diagnostics, not infinite asymptotics or enclosures.',
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++dest=LOG/('analysis_'+'_'.join(str(r['N']) for r in reports)+'.json')
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(out,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/matched_transform_diagnostic.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/matched_transform_diagnostic.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..79b7e16068b8d4706626134e1abdc65fda2b6166
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/matched_transform_diagnostic.py
+@@ -0,0 +1,51 @@
++"""Rounded diagnostic of the new complete-transform matched amplitude.
++
++Uses actual finite field records. The radial j sum here stops at 20;
++the all-j statement and its uniform error bound are analytic, not inferred.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from decimal import Decimal as D
++from math import factorial
++import json,hashlib
++import transform_diagnostics as td
++q=td.q
++HERE=Path(__file__).resolve().parent;LOG=HERE.parents[2]/'logs/relay001/continuation_016_signed_transform'
++src=LOG/'transform_N500_P600.json';report=json.loads(src.read_text(encoding='utf-8'))
++q.getcontext().prec=600
++a,b=[D(x) for x in report['roots']]
++ps=q.poly_basis(550);ss=[[abs(q.fd(v)) for v in p] for p in ps]
++walls=[]
++for key in ('wall_a','wall_b'):
++    raw=report['raw'][key]
++    walls.append({k:td.angular([D(x) for x in raw[k]],ss) for k in ('U','V','D','T')})
++ja,ya,_,_,_=q.bessel(a,550);jb,yb,_,_,_=q.bessel(b,550)
++Q=[y/x for x,y in zip(ya,yb)];Aa,Ab=ja[0],jb[0]
++Lambda=2*(b/Ab-b**4/(a**3*Aa))
++def J(w,m,z):
++    return m*(m-1)*w['V'][m]*w['D'][z]-(z+2)*(z+1)*w['U'][z+2]*w['T'][m-2]
++def dd(n,j):
++    ns=list(range(n+1,n+2*j+2,2));xs=[D(l*(l+1)) for l in ns];vals=[Q[l] for l in ns]
++    for k in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+k]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++rows=[]
++for n in (100,200,400):
++    ds=[dd(n,j) for j in range(21)]
++    for m in (12,18,24,36,48):
++        z=n+2-m
++        w=m*(m-1)*walls[0]['V'][m]*walls[0]['U'][z]
++        lead=-Q[n+1]*w*Lambda/m
++        base=J(walls[1],m,z)/Ab-Q[n+1]*J(walls[0],m,z)/Aa
++        tail=sum((D(factorial(n+2*j))/D(factorial(n))*ds[j]*J(walls[0],m,z+2*j)/Aa for j in range(1,21)),D(0))
++        rows.append({'n':n,'m':m,'q':z,'full_j0_through20_over_lead':str((base-tail)/lead),
++                     'j_ge1_correction_over_lead':str(-tail/lead)})
++out={'kind':'ROUNDED_ACTUAL_MATCHED_TRANSFORM_DIAGNOSTIC','rows':rows,'radial_j_max':20,
++     'input_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++     'scope':'No finite run supplies an infinite tail premise or signed-sum bound.'}
++dest=LOG/'matched_transform_N500.json'
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(out,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ec63c9000bf6e8108c766501d213ec8260147519
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/prepare_sources.py
+@@ -0,0 +1,37 @@
++"""Preserve staged source bytes and assert lane-only changes before execution."""
++from pathlib import Path
++import hashlib, json, sys
++sys.dont_write_bytecode = True
++HERE = Path(__file__).resolve().parent
++ROOT = HERE.parents[2]
++REF = ROOT / 'data/relay001/continuation_016_signed_transform.refs'
++LOG = ROOT / 'logs/relay001/continuation_016_signed_transform'
++OLD = 'continuation_016_actual_source'
++NEW = 'continuation_016_signed_transform'
++records = []
++for name in ('quadratic_base.py', 'matched_source.py', 'certify_blocks.py', 'algebra_checks.py'):
++    original = (REF/name).read_bytes()
++    archive = HERE/'archive'/name
++    archive.parent.mkdir(exist_ok=True)
++    if archive.exists():
++        assert archive.read_bytes() == original
++    else:
++        archive.write_bytes(original)
++    text = original.decode('utf-8')
++    count = text.count(OLD)
++    assert count == 1, (name, count)
++    changed = text.replace(OLD, NEW).encode('utf-8')
++    assert changed.replace(NEW.encode(), OLD.encode()) == original
++    dest = HERE/name
++    if dest.exists():
++        assert dest.read_bytes() == changed
++    else:
++        dest.write_bytes(changed)
++    records.append({'name':name,'change':'Exactly one lane-name replacement; no mathematical or arithmetic changes.',
++                    'original_sha256':hashlib.sha256(original).hexdigest(),
++                    'adapted_sha256':hashlib.sha256(changed).hexdigest()})
++dest=LOG/'source_adaptations.json'
++payload=json.dumps(records,indent=2)+'\n'
++if dest.exists(): assert dest.read_text(encoding='utf-8')==payload
++else: dest.write_text(payload,encoding='utf-8')
++print(payload)
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f147416db4312ccbea5a92df9e8d10a4cb6f8a1c
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/radial_head_check.py
+@@ -0,0 +1,23 @@
++"""Certify all low-degree y denominators for the exact radial multiplier."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++import certify_blocks as c
++a,sa=c.root_interval('4.4934094579090641753078809272803220822155838722900408028958239619269503')
++b,sb=c.root_interval('7.7252518369377071641950689330629866263781593046107911866493282167296450')
++_,ya,_=c.bessel(a,128);_,yb,_=c.bessel(b,128)
++rows=[]
++for l in range(1,129):
++    assert ya[l].lo>0 or ya[l].hi<0
++    quotient=yb[l]/ya[l]
++    rows.append({'degree':l,'y_a':ya[l].out(),'y_b':yb[l].out(),'Q':quotient.out()})
++out={'kind':'EXACT_INTEGER_INTERVAL_RADIAL_HEAD','scale':str(c.Q),'degrees':[1,128],
++     'rows':rows,'root_signs':[sa,sb],
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++     'certificate_module_sha256':hashlib.sha256(Path(c.__file__).read_bytes()).hexdigest(),
++     'scope':'No low-degree y_a zero; tail nonvanishing has a separate analytic proof.'}
++dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/radial_head_check.json'
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps({k:v for k,v in out.items() if k!='rows'},indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/reduction_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/reduction_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..73da89b0c06516a186fd4ac071569b1667a5931c
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/reduction_checks.py
+@@ -0,0 +1,59 @@
++"""Exact rational check of complete Taylor central/overflow reindexing."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import transform_checks as t
++N=9;ps=t.q.poly_basis(2*N+4);ss=[[abs(v) for v in p] for p in ps]
++def vector_wall(offset):
++    U=[F(l+offset,l+1) for l in range(N+1)]
++    V=[F(l*l-offset,l+2) for l in range(N+1)]
++    DD=[F(2*l-offset,l+3) for l in range(N+1)]
++    TT=[F(l**3+offset,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    return [t.combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++def at(v,n):return v[n] if 0<=n<len(v) else F(0)
++def J(w,m,q):
++    u,v,d,z=w
++    return m*(m-1)*at(v,m)*at(d,q)-(q+2)*(q+1)*at(u,q+2)*at(z,m-2)
++def source(w,A):
++    u,v,d,z=w;u2=t.der(t.der(u));v2=t.der(t.der(v))
++    p=t.add(t.add(t.mul(t.minus(v2),d),t.mul(v2,t.minus(d))),
++            [-x for x in t.add(t.mul(t.minus(u2),z),t.mul(u2,t.minus(z)))])
++    return [x/A for x in p]
++a,b=vector_wall(3),vector_wall(7);Aa,Ab=F(-2,3),F(5,7)
++ca,cb=source(a,Aa),source(b,Ab)
++qs=[F((l+3)**2,2**l*(l+1)) for l in range(len(ps))]
++direct=t.add(cb,[-v for v in t.newton(ca,qs)])
++rows=[]
++for n in range(0,2*N,2):
++    central=overflow=F(0)
++    for m in range(2,2*N+2):
++        amp=J(b,m,n+2-m)/Ab if m<=n+2 else F(0)
++        jmin=max(0,(m-n-1)//2)
++        for j in range(jmin,(len(ca)-1-n)//2+1):
++            nodes=list(range(n+1,n+2*j+2,2))
++            amp-=F(factorial(n+2*j),factorial(n))*t.dd(nodes,qs)*J(a,m,n+2*j+2-m)/Aa
++        if m<=n+2:central+=2*(-1)**m*amp
++        else:overflow+=2*(-1)**m*amp
++    assert central+overflow==at(direct,n),(n,central,overflow,at(direct,n))
++    rows.append({'n':n,'central':str(central),'overflow':str(overflow),'direct':str(at(direct,n))})
++coefficient_checks=0
++for n in range(14):
++    rising=F(1)
++    for s in range(6):
++        if s:rising*=F(2*n+2*s-1,2)
++        l=n+2*s
++        if l>=len(ss):continue
++        assert ss[l][n]/ss[n][n]==rising/factorial(s)
++        coefficient_checks+=1
++out={'kind':'EXACT_RATIONAL_COMPLETE_REDUCTION_CHECK','rows':rows,
++     'angular_coefficient_cases':coefficient_checks,
++     'scope':'Algebraic identities for arbitrary finite vectors, not physical or QTAIL evidence.',
++     'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/reduction_checks.json'
++if dest.exists():raise FileExistsError(dest)
++dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(out,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/retrieve_primary.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/retrieve_primary.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6acfab69d099a4ed77aef69f7f9351b331d9d6e5
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/retrieve_primary.py
+@@ -0,0 +1,28 @@
++"""Retrieve only primary mathematical formula sources, inside this lane."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from urllib.request import urlopen, Request
++from html.parser import HTMLParser
++import json,hashlib
++ROOT=Path(__file__).resolve().parents[3]
++DEST=ROOT/'data/relay001/continuation_016_signed_transform.refs/retrieval'
++class Text(HTMLParser):
++    def __init__(self):super().__init__();self.parts=[]
++    def handle_data(self,data):
++        if data.strip():self.parts.append(data.strip())
++rows=[]
++for path in ('18.5','10.49','18.5.E8.tex','10.49.E6.tex'):
++    url='https://dlmf.nist.gov/'+path
++    name=path.replace('.E','_E')+('' if path.endswith('.tex') else '.html')
++    dest=DEST/name
++    if dest.exists():raise FileExistsError(dest)
++    with urlopen(Request(url,headers={'User-Agent':'Mathematical-source-audit/1.0'}),timeout=30) as response:
++        data=response.read()
++    dest.write_bytes(data)
++    if name.endswith('.html'):
++        parser=Text();parser.feed(data.decode('utf-8'))
++        dest.with_suffix('.txt').write_text('\n'.join(parser.parts)+'\n',encoding='utf-8')
++    rows.append({'url':url,'local':str(dest.relative_to(ROOT)),'sha256':hashlib.sha256(data).hexdigest()})
++(DEST/'manifest.json').write_text(json.dumps(rows,indent=2)+'\n',encoding='utf-8')
++print(json.dumps(rows,indent=2))
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..16d90b76b952ea39b14136ce431803d56a8c152f
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_checks.py
+@@ -0,0 +1,99 @@
++"""Exact checks of the full conjugate product and Newton radial transfer."""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++from fractions import Fraction as F
++from math import factorial
++import json,hashlib
++import quadratic_base as q
++
++def add(a,b):
++    z=list(a)+[F(0)]*max(0,len(b)-len(a))
++    for i,v in enumerate(b): z[i]+=v
++    return z
++def mul(a,b):
++    z=[F(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b): z[i+j]+=v*w
++    return z
++def der(a): return [i*a[i] for i in range(1,len(a))]
++def minus(a): return [(-1)**i*v for i,v in enumerate(a)]
++def combo(coef,basis):
++    z=[F(0)]*max(map(len,basis))
++    for v,p in zip(coef,basis):
++        for i,w in enumerate(p): z[i]+=v*w
++    return z
++def trim(p):
++    p=list(p)
++    while len(p)>1 and p[-1]==0:p.pop()
++    return p
++def project(p,basis):
++    rem=list(p); out=[F(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        v=rem[n]/basis[n+1][n];out[n+1]=v
++        for k,c in enumerate(basis[n+1]):rem[k]-=v*c
++    assert all(v==0 for v in rem)
++    return out
++def dd(ns,qs):
++    vals=[qs[n] for n in ns]
++    xs=[n*(n+1) for n in ns]
++    for j in range(1,len(ns)):
++        vals=[(vals[i+1]-vals[i])/(xs[i+j]-xs[i]) for i in range(len(vals)-1)]
++    return vals[0]
++def newton(p,qs):
++    z=[F(0)]*len(p)
++    for n,v in enumerate(p):
++        for j in range(n//2+1):
++            ns=list(range(n+1,n-2*j,-2))
++            z[n-2*j]+=v*F(factorial(n),factorial(n-2*j))*dd(ns,qs)
++    return z
++
++def main():
++    N=10; ps=q.poly_basis(2*N+4)
++    ss=[[abs(v) for v in p] for p in ps]
++    derivs=[der(p) for p in ss]
++    U=[F(2*l+1,l+1) for l in range(N+1)]
++    V=[F(l*l-3,l+2) for l in range(N+1)]
++    DD=[F(3*l-2,l+3) for l in range(N+1)]
++    TT=[F(l**3-5,l+4) for l in range(N+1)]
++    U[:2]=V[:2]=[F(0),F(0)]
++    Fu,Fv,Fd,Ft=[combo(v,ss[:N+1]) for v in (U,V,DD,TT)]
++    dU,dV=der(der(Fu)),der(der(Fv))
++    transformed=add(add(mul(minus(dV),Fd),mul(dV,minus(Fd))),
++                    [-v for v in add(mul(minus(dU),Ft),mul(dU,minus(Ft)))])
++    # Independently form E*(t)B(t), take 2 Im, then rotate t=iw and evenize.
++    phases=[(F(1),F(0)),(F(0),F(-1)),(F(-1),F(0)),(F(0),F(1))]
++    Er=[F(0)]*(N+1);Ei=Er.copy();Br=Er.copy();Bi=Er.copy()
++    for l in range(N+1):
++        pr,pi=phases[l%4]
++        xr,xi=pr*U[l]-pi*V[l],pr*V[l]+pi*U[l]
++        br,bi=pr*DD[l]-pi*TT[l],pr*TT[l]+pi*DD[l]
++        for k,v in enumerate(der(der(ps[l]))):Er[k]+=xr*v;Ei[k]+=xi*v
++        for k,v in enumerate(ps[l]):Br[k]+=br*v;Bi[k]+=bi*v
++    actual=add(mul(Er,Bi),[-v for v in mul(Ei,Br)])
++    rotated=[2*(-1)**(k//2)*v if k%2==0 else F(0) for k,v in enumerate(actual)]
++    assert trim(rotated)==trim(transformed)
++    tests=[]
++    for selector in range(3):
++        qs=[F((i+2)**selector,3**i*(i+1)) for i in range(len(ps))]
++        for n in range(19):
++            p=[F(0)]*n+[F(1)]
++            spectral=project(p,derivs)
++            back=combo([v*qs[l] for l,v in enumerate(spectral)],derivs[:len(spectral)])
++            result=newton(p,qs)
++            assert trim(back)==trim(result)
++            tests.append([selector,n])
++    # Explicit failure of treating the spectral power multiplier as dilation.
++    alpha=F(2,3);qs=[alpha**(l+1) for l in range(len(ps))]
++    example=newton([F(0),F(0),F(1)],qs)
++    assert example==[(alpha**4-alpha**2)/5,F(0),alpha**4]
++    out={'kind':'EXACT_RATIONAL_IDENTITIES','product_degree':N,
++         'odd_product_identity':True,'newton_cases':tests,
++         'power_multiplier_on_w_squared':[str(v) for v in example],
++         'scope':'Polynomial identity checks supporting all-degree proofs; not an actual QTAIL certificate.',
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
++    dest=Path(__file__).resolve().parents[3]/'logs/relay001/continuation_016_signed_transform/transform_checks.json'
++    if dest.exists(): raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(out,indent=2))
++if __name__=='__main__':main()
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf534d275f4df25ef6fe5c1cec4569cec8497644
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/results/relay001/continuation_016_signed_transform/transform_diagnostics.py
+@@ -0,0 +1,107 @@
++"""Actual finite M02 source; complete polynomial transform at both radii.
++
++Rounded diagnostics only. N is the first-field degree; B=N+40 retains more
++incident commutator terms. No infinite-tail or error-enclosure claim.
++"""
++import sys
++sys.dont_write_bytecode=True
++from pathlib import Path
++import hashlib,json
++from decimal import Decimal as D
++import quadratic_base as q
++
++def wall(r,e,nb):
++    j,y,h,dj,dh=q.bessel(r,nb)
++    Z=[q.phase(n)*(e[n]*h[n] if n<len(e) else q.C()) for n in range(nb+1)]
++    U=[z.r for z in Z];V=[z.i for z in Z]
++    sig=[1/(r*r*(j[n]*j[n]+y[n]*y[n])) for n in range(nb+1)]
++    zet=[(dh[n]*h[n].conj()).r/(j[n]*j[n]+y[n]*y[n]) for n in range(nb+1)]
++    DD=[];TT=[]
++    for n in range(nb+1):
++        dd=2*n*(n-1)*sig[n]*V[n]+(2*n+1)*y[n]*sig[n]
++        tt=-2*n*(n-1)*sig[n]*U[n]-(2*n+1)*j[n]*sig[n]
++        for m in range(n+2,len(e),2):
++            sign=(-1)**((m-n)//2);dz=zet[m]-zet[n];ss=sig[m]+sig[n]
++            dd+=2*(2*n+1)*sign*(dz*U[m]-ss*V[m])
++            tt+=2*(2*n+1)*sign*(dz*V[m]+ss*U[m])
++        DD.append(dd);TT.append(tt)
++    return {'A':j[0],'U':U[:len(e)],'V':V[:len(e)],'D':DD,'T':TT,'y':y,'j':j}
++def angular(v,ss,order=0):
++    ans=[D(0)]*max(1,len(v)-order)
++    for l,c in enumerate(v):
++        for k in range(order,l+1):
++            w=ss[l][k]
++            for z in range(order):w*=k-z
++            ans[k-order]+=c*w
++    return ans
++def conv(a,b):
++    z=[D(0)]*(len(a)+len(b)-1)
++    for i,v in enumerate(a):
++        for j,w in enumerate(b):z[i+j]+=v*w
++    return z
++def source(w,ss):
++    u2=angular(w['U'],ss,2);v2=angular(w['V'],ss,2)
++    dd=angular(w['D'],ss);tt=angular(w['T'],ss)
++    # Even part combines both reflected cross products exactly.
++    x=conv([(-1)**k*v for k,v in enumerate(v2)],dd)
++    y=conv([(-1)**k*v for k,v in enumerate(u2)],tt)
++    return [2*(a-b)/w['A'] if k%2==0 else D(0) for k,(a,b) in enumerate(zip(x,y))]
++def project(p,ss):
++    rem=list(p);out=[D(0)]*(len(p)+1)
++    for n in range(len(p)-1,-1,-1):
++        if n%2:continue
++        l=n+1;v=rem[n]/(l*ss[l][l]);out[l]=v
++        for k in range(1,l+1):rem[k-1]-=v*k*ss[l][k]
++    return out
++def evaluate(p,w):
++    z=D(0)
++    for v in reversed(p):z=z*w+v
++    return z
++def fmt(v):return format(v,'.90E')
++def main():
++    N=int(sys.argv[1]);prec=int(sys.argv[2]);q.getcontext().prec=prec
++    nb=N+40; nout=N+nb+2
++    a,b=q.root('4.5'),q.root('7.7');alpha=a/b
++    print('constructing actual forced first field',N,prec,flush=True)
++    e,cc,x=q.first(N,a,b)
++    wa,wb=wall(a,e,nb),wall(b,e,nb)
++    print('constructing full transformed polynomials',flush=True)
++    ps=q.poly_basis(nout)
++    ss=[[abs(q.fd(v)) for v in p] for p in ps]
++    ca,cb=source(wa,ss),source(wb,ss)
++    ga,gb=project(ca,ss),project(cb,ss)
++    ja,ya,_,_,_=q.bessel(a,len(ga));jb,yb,_,_,_=q.bessel(b,len(ga))
++    Q=[yb[l]/ya[l] for l in range(len(ga))]
++    mismatch=[gb[l]-Q[l]*ga[l] for l in range(len(ga))]
++    transported=angular([Q[l]*ga[l] for l in range(len(ga))],ss,1)
++    allphi=angular(mismatch,ss,1)
++    # Difference between output and high-degree output is recorded, not dropped.
++    hiphi=angular([v if l>=129 else D(0) for l,v in enumerate(mismatch)],ss,1)
++    rows=[]
++    for val in ('1','2','4','6','8','10','12','16','20'):
++        w=D(val);vv=evaluate(allphi,w);hi=evaluate(hiphi,w)
++        bval=evaluate(cb,w);aval=evaluate(transported,w)
++        naive=alpha*alpha*evaluate(ca,alpha*w)
++        rows.append({'w':val,'full_mismatch':fmt(vv),'high_odd_mismatch':fmt(hi),
++                     'outer':fmt(bval),'transported_inner':fmt(aval),
++                     'log_abs_full_over_w':fmt(abs(vv).ln()/w) if vv else None,
++                     'full_over_exp_bw':fmt(vv/((b*w).exp())),
++                     'naive_dilation_error_over_full':fmt((aval-naive)/vv) if vv else None,
++                     'identity_roundoff_abs':fmt(abs(vv-bval+aval)),
++                     'scope':'Finite diagnostic only; larger w can exceed the degree cutoff window.'})
++    out={'kind':'ROUNDED_ACTUAL_SOURCE_FULL_TRANSFORM','N':N,'B':nb,'precision':prec,
++         'elementary_stop':'1e-225','root_stop':'1e-210','roots':[str(a),str(b)],
++         'all_lower_shells_of_finite_input':True,'rows':rows,
++         'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++         'base_sha256':hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest(),
++         'raw':{'first_inner_trace':[[str(z.r),str(z.i)] for z in x],
++                'wall_a':{k:[str(v) for v in wa[k]] for k in ('U','V','D','T')},
++                'wall_b':{k:[str(v) for v in wb[k]] for k in ('U','V','D','T')},
++                'rotated_g_a':[str(v) for v in ga],'rotated_g_b':[str(v) for v in gb],
++                'rotated_mismatch':[str(v) for v in mismatch]},
++         'scope':'No tail enclosure. No actual infinite mismatch lower bound or original endpoint claim.'}
++    dest=Path(__file__).resolve().parents[3]/f'logs/relay001/continuation_016_signed_transform/transform_N{N}_P{prec}.json'
++    if dest.exists():raise FileExistsError(dest)
++    dest.write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({k:v for k,v in out.items() if k!='raw'},indent=2),flush=True)
++if __name__=='__main__':main()
+
+apply patch
+patch: completed
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_signed_transform\METHOD.md
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_signed_transform\SELF_REVIEW.md
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_signed_transform\build_packet.py
+G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\.runtime\generation\results\relay001\continuation_016_signed_transform\packet_check.py
+diff --git a/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/logs/relay001/continuation_016_signed_transform/theorem_search_transform.json b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/logs/relay001/continuation_016_signed_transform/theorem_search_transform.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..9ec8f8f11802e6a3febf1de22c187881feea2dde
+--- /dev/null
++++ b/research/SPRINT-10D-20260905/A01/independent_relay_001/.runtime/generation/logs/relay001/continuation_016_signed_transform/theorem_search_transform.json
+@@ -0,0 +1,34 @@

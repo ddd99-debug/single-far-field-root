@@ -1,0 +1,7 @@
+# C115 route decision
+
+The old quadratic zero-graph identity was a calibration, not an endpoint. Actual discovery proceeded through complete physical third jets, the full affine predictor and an independently countertested linked-source secant. The wrong source scalar was found by comparing nonzero incident coefficients rather than the vanishing anchor residual. The environment complex-domain objection was tested against C105/C111 originals and corrected, rather than treated as a convenient block. Full infinite responses and current flux/transport were retained.
+
+The paid affine forward tube and endpoint residual norm are useful within their actual old neighborhood. They do not provide favorable signed return, a new real inverse, nonlinear recovery or new matched coverage. The secant's lower-width estimate does not feed an endpoint-only compatibility map. A conditional non-p source endpoint for Udot!=0 does not eliminate Udot=0 or all nonlinear routes. This is a researched mechanism boundary, not a no-go theorem for CB/SC.
+
+The root adopts the exact narrowed object only, after reconstructing its scope and reading both reports. Two scoped PROVED labels do not alter the principal gap or justify another automatic stage. The proper single decision is to freeze these two predictor routes and stop their automatic expansion. Any future separately authorized discovery should test a different complete real-return mechanism, without requiring a previously verified inverse or near-root before exploring. No C116 is started.

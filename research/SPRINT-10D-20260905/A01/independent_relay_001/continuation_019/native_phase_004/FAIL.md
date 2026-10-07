@@ -1,0 +1,11 @@
+# Preserved execution failures
+
+5. First finalizer execution exited 1 before writing final artifacts because the saved proof2.md/proof4.md renditions differed from the exact request proof strings in newline bytes. pack2/pack4 had decoded CRLF source bytes, then Path.write_text translated their LF a second time on Windows, yielding CRCRLF in the markdown renditions. Actual request JSON and submitted proof strings were correct and unchanged. finish0.py preserves the rejected finalizer. exact.py writes p1sent.md/p2sent.md/p4sent.md with write_bytes from those actual requests, retaining every old rendition. exact.json records all hashes and newline counts. The repaired finalizer checks the exact submitted copies. No mathematical proof, request, response or previous phase was overwritten.
+
+4. A multi-file status patch failed atomically because its final proposed RESUME context was only a paragraph fragment. The earlier files were read to confirm no change, and the patch was reapplied with exact matching lines. This did not alter any submitted proof or verdict.
+
+3. First top.py diagnostic exit 1 repeated the long-path prefix issue while evaluating probe.py's definitions under an already-prefixed __file__. Failed source retained as top0.py. The repair passes the ordinary absolute __file__ to the existing prefix-adding definition. No mathematical assertion or old file changed.
+
+1. An apply_patch edit to G.md failed atomically because a proposed context line was only a fragment of the actual paragraph. No file was changed. The corrected patch used complete matching lines. This was an editing failure, not mathematical rejection.
+
+2. First angle.py execution: exit 1 after the directed finite-core calculation and before saving core.json. core.py prefixed an already-prefixed __file__ parent and attempted the invalid path beginning `\\?\\?\G:`. Exact failed materializer/core sources are retained as mat0.py/core0.py; angle.py itself did not change. The exception was `FileNotFoundError: [Errno 2] No such file or directory` at core.py line 181, `(BASE/'core.json').write_text(...)`, called by angle.py line 6. The repair tests for the existing long-path prefix before adding it. No mathematical assertion failed and no old artifact was written.
