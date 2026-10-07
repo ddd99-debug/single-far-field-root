@@ -1,0 +1,11 @@
+Current execution clarification, same C122-BRIDGE-01 and original native lead. No new math batch, Goal or platform.
+
+ROOT has now read R1 INITIAL_REPORT in full and R2 INITIAL_REPORT in full after explicitly rereading the truncated geometry range. Both independently reconstruct all T1–T3; their own bindings/exposure govern their scope. R3 was actually spawned at 05:39:48Z after P completed and was normally closed. Keep R3 isolated from peer or webpage verdicts until its own initial report is frozen. Do not infer a file's existence is completed native status.
+
+ROOT also read P001/P002/RESULT and M003 in full. The momentum/parity and weighted true-fluid stress attempt has no paid source-specific sign, complete feedback bound, new matched state or protected range. Preserve this as AUTHOR_RESEARCH; do not inherit the T1–T3 reviews for those new author calculations. The indefinite coefficient form is not proof that the actual source realizes a bad sign. The original thin endpoint remains excluded, enlarged endpoint remains only a legal unclassified test.
+
+After all three cold reports, adjudicate their actual carrying arguments and make the bounded single-mechanism decision under section7(B) if no concrete positive input appears. The M003 follow-through is an actual attempt, so lack of a useful sign must not be disguised as mathematical impossibility or a fresh near-root. Do not continue radius/preconditioner variants merely to use the window. This is not an instruction to terminate an unfinished review early.
+
+The latest visible user instruction says PR91 remains untouched. ROOT will conservatively archive in a separate private archive ref, preserving the original author branch head, PR91 title/body/state and all local HEAD/index/fork bytes. Do not perform any Git/PR/Issue writes from native roles. The root publisher owns the private append and remote readback.
+
+All previous explicit boundaries remain: hard end08:15:01Z; no new long mathematics after07:20:01Z; target freeze07:30:01Z leaving existing policy/readback time. Same control Goal remains paused while this supported finite math turn is running, no fake Goal resume. Finish by normal owned-role closures and supported same Goal pause/readback. No denied-memory/search/fresh retry, no C123. Continue only actual substantive work within these boundaries.

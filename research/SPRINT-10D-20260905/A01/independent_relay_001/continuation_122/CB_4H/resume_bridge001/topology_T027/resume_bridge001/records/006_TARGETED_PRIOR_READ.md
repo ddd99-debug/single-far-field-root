@@ -1,0 +1,7 @@
+# M targeted predecessor read — no new corpus audit
+
+M read frozen_user_stop001/priors/C075_req1_statement.md FULL (84 lines), and C075_req1_proof.md PARTIAL lines 1–110 (the complete actual-jet/operator and general-recursion modules plus the opening of the following degenerate module). Other proof suffixes are not counted FULL. Exact source hashes remain those in REVIEW_BINDING_INITIAL.json and the reviewer read tables.
+
+The actual method retains the metric, curvature, twist, full tangential derivatives, all wall jets, and each subsequent resonance; one new harmonic coefficient is free at a resonance but constrained later. It expressly gives formal compatibility rather than convergent or outgoing realization. Its proof also already selects the least nonidentically zero coefficient on a connected parameter interval. Therefore these devices are OLD method, not new contributions of C122 or this bridge. The evaluated 24Kxy compatibility and the specified inverse-parabolic cap/access application are the scoped old frozen candidate being reviewed. No world or whole-corpus firstness is asserted.
+
+The physical circular theorem in that old statement has sector pi/3 or 2pi/3 and specific zero quadratic/cubic jets and a quartic-sign condition. It is not literally the current pi/2 inverse-parabolic germ with nonzero equal quadratic jets. This is an exact assumption/conclusion comparison, not a claim of logical independence from the general algorithm. No uninspected old acceptance or unused physical theorem is imported.

@@ -1,0 +1,24 @@
+# R2 independent reconstruction log
+
+This is the new nonauthor R2 review for C122-BRIDGE-01. All new artifacts are confined to this directory. The assigned request is `gpt-6-astra`, `reasoning_effort=max`, `fork_context=false`; backend UNKNOWN. This leaf has no exposed model-selection or spawning interface and makes no additional model request, no descendants, no configuration change, and no claim to have established the backend. No old author handle is reused. No memory/search/fresh denial is retried. No Goal, Git, service, database or account action is performed.
+
+First actual clock observation: 2026-10-07 05:24:36 UTC. The authority/task/boundary were read in full. The entire nine-file frozen core was read, with C033 split into lines 1–78 and 79–150. Frozen binding labels, old source labels, and the task's anticipated formulas are exposure only, not premises. No peer directory, interruption review, lead's new mathematical conclusion, or external acceptance opinion has been read.
+
+## Initial reconstruction, before any peer exposure
+
+1. The four specified S/P/G/C033 hashes agree with the actual bytes. Hash agreement is preservation evidence only.
+2. C033's harmonic calculation gives `s H'=(n+2)H+I/2` and `s I'=(n+2)I+8J+B`, with `B=integral (X·nu)|grad v|² w²`. The graph flux of the Rellich vector is `-(X·nu)|grad v|²`, yielding the stated plus sign after rearrangement. The center `Ar² e_n` makes the boundary sign nonnegative for all radii up to `r-Ar²`. The three pointwise weight comparisons give `F_(j+1)<=L(Ar_j)F_j`; the summable `Ar_j` errors bound all logarithmic dyadic growth and imply a finite power lower bound. This contradicts a flat smooth jet. Harmonic lifting in one more dimension gives the Helmholtz assertion. No old C033 verdict is used.
+3. The three-dimensional Kelvin transform has potential `kappa² |Z|^-4`. Parabolic coordinates and the `sqrt(ab)` gauge remove the first transverse derivatives and give the full angular operator displayed in PROOF.md. Its second transverse coefficient includes `24Kxy`. The least nonzero transverse homogeneous coefficient is `A(phi) Im(x+iy)^n`, for even n>=2. The degree n+1 coefficient is zero; degree n+3 need not be zero but cannot enter the n+4 equation of this gauged operator.
+4. The cap parameter set is a bounded convex smooth domain with positive radial boundary derivative. Its spherical-coordinate image is ball-like. Each radial deformation is increasing since `1-cw L_lambda>1-c/100>0`. No bound on angular derivatives of the cutoff is required for invertibility along rays. The current review will spell out the small collar bound ensuring every square root is real.
+5. The upper exposed half-face is exactly `r=c(1+mu)` for positive mu, the lower half-face `r=c(1-mu)` for negative mu. The other wall has the nonzero flat correction and is strictly inward. The whole common outer quadrant has radial access to infinity. The central common fluid is bounded because the union contains the whole sphere `r=1`, but that component is not used for field equality.
+6. A diffeomorphism fixing the open access set A cannot import a solid point into A by injectivity. The exact half-faces, a distinctness witness with `mu=delta_mu/2, r=c`, and all outward radial access paths remain. Whole-material and own-exterior connectedness follow from the ambient homeomorphism, not from transporting a field.
+
+This log is preliminary; the complete independent INITIAL_REPORT will state the final per-claim disposition, proof, exact read scope, bindings, and any unsupported arrow. No terminal verdict or peer acceptance is asserted here.
+
+## Completed independent reconstruction, before initial freeze
+
+All T1–T3 chains have been reconstructed, including the full signed C033 frequency proof, arbitrary-even-degree compatibility, genuine own-wall access, every cap/cutoff bound, all L, hidden-fluid bookkeeping and finite diffeomorphism distinctness. No unsupported arrow was identified inside the exact frozen object. No carrying repair or new hypothesis was proposed. The initial report separates targeted novelty, evidence gain and the unresolved CB/SC terminal question.
+
+The shell Python exact-check attempt returned exit1 with empty tool output and did not create its intended output file. Its cause remains UNKNOWN. The fixed exact arithmetic was actually executed in functions.exec V8 using the saved exact_checks.js source; its output is preserved separately. No floating scattering, scan, optimization, verifier or Lean run occurred. No peer or new lead mathematical report was read before this initial report was frozen.
+
+READ_SCOPE records22 semantically read files and2 metadata-only files, with original hashes matching. All owned tool calls returned; no descendants or background requests remain pending. The lead, not R2, owns closure of this reviewer and the topology Goal.
