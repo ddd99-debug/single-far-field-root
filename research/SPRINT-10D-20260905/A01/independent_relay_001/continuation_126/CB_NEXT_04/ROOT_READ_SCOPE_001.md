@@ -1,0 +1,15 @@
+# Actual ROOT read and setup scope
+
+FULL current rh-workflow SKILL f5762b. FULL repository AGENTS543391; actual generation contracts read af84ba, with its aggregate truncated C097 tail repaired FULL a22fc6. The unavailable optional Rethlas-root AGENTS path is a tool read error, not a missing generation contract. Current human task overrides archived routing/stopping/model clauses.
+
+FULL exact TASK/MANIFEST545bf2, authenticated exact blobs221d17/a8cdbf. Setup01713b actually compared manifest length/SHA256/Git blob and22 selected fixed-baseline objects with local originals, without checkout/reset/fetch/merge/index changes. Snapshot71d9f2 is actual stable two-read private remote evidence, with no mathematical increment and current archive ref absent.
+
+FULL required baseline: exact candidate002 statement and whole proof38377b; CLAIM_VS_PRIORS, REVIEW_COVERAGE, ACTUAL_GLOBAL_CONSTRAINT9ccc19; RESULT and actual PAUSE_HANDOFF/ROUTE_SELF_REVIEW f06d94; root RESUME69ad0c. Prior native RESUME is staged and actually read by M as documented READ_SCOPE_001; ROOT does not infer its own semantic read from the copy hash. Full C033/C084/C088/C097 originals are not newly read/imported as carrying mathematics in this current ROOT setup. Historical review status is not a proof premise.
+
+FULL current shared object, M read disclosure, and three actual spawn argument/return pairs c13ef9. A=Nash01a1172c-eb42-70b3-9a25-799ecb1ee3e1, B=Faraday01a1172c-ecbd-7a10-adf3-fb78650b877c, C=Kant01a1172c-ee34-7b72-a669-ae6fda5f7d82. Each explicit gpt-6-astra/max, forkfalse, no descendants; provider identity UNKNOWN, no claimed backend request count. These are authors, not cold reviewers.
+
+Current exact main turn01a11728-e81f-79a1-9d93-366eba15c8b3 actually started562a4e in SAME native UUID after supported paused-Goal/objective/creation-time and idle-thread checks. Supported current thread/read returned active fc9aec. Control-plane Goal remains paused; finite native execution does not simulate Goal resume. Old Goal paused, not written. The copied informational native_problem=T030 metadata literal is corrected separately, with original receipt/executed bytes intact and actual steer acknowledgment490aa3; actual prompt/input/result are T031. No relaunch or counter reset.
+
+FULL existing prior publication source/contract/curator80cfe2,527a0d,0a1954; current adapter96dbcf changes stage/base/output aliases only, preserving authentication/privacy/policy/C064/approval/tree/index guards. It has not curated, approved, prepared or published any current mathematics. RH versions d9b2f2 show the same local drift; modifications preserved, no update/latest claim, doctor/formalization NOT_RUN.
+
+No private model/hidden reasoning bodies, account identifiers or credit balance are selected for the archive. Shared quota initial primary18 percent is saved separately; stage attribution UNKNOWN. TOOL errors, mathematical rejection and acceptance remain separate. The web TASK, operational main prompt and actual child prompts are distinct saved inputs, not reconstructed historical originals.

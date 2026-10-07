@@ -1,0 +1,5 @@
+Current binding metadata erratum only; no mathematical route change or new authorization.
+
+The actual current native problem/input/result is c018_topology/T031, as in current TASK, BOUNDARY and this turn/start prompt. The adapted launcher correctly uses T031 P and current input, but its informational GOAL_BINDING native_problem literal was copied as T030. Original receipt and executed source bytes are preserved; ROOT saved GOAL_BINDING_CORRECTION.json with current turn01a11728-e81f-79a1-9d93-366eba15c8b3. Do not misclassify this as a Goal/thread restart, duplicate research, model change or altered mathematical statement. Same native and objective/counters remain.
+
+Continue the current exact task: independent A/B discovery and C physical-return attack on the SAME complete source/geometry object. Archive actual dispatch arguments/returns before claiming roles started. Constant-source calibration/standard layers remain REUSE, not stage deliverables. No extra role, denied-service retry or full T030 re-review. This message is visible ROOT steering, not a theorem/verdict or reviewer instruction.

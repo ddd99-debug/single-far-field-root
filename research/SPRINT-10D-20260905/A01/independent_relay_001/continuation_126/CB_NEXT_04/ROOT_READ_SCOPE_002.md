@@ -1,0 +1,7 @@
+# Root actual read and evidence scope
+
+Mandatory task bytes/manifest were verified at the fixed GitHub commit and read FULL. Required T030 statement/proof/scope/results and pause/route sources were read as recorded in ROOT_READ_SCOPE_001; copying/hashing is not semantic reading. Current M001-M006, A001-A006, B001-B008, C001-C006, final C source/cost test, final results/resume/route/prior/read qualifications and exact role-close returns were read FULL through filesystem outputs. Full source proof reads after recovery include f0ce74/95a22e/98c180, d890a1/f6283e/cdacaf/726886/ec092a, 9b3bf0/2fa0fa/ea24a0. Final scope reads include 2881c7/1c42b2/546373/0a929a/bb1094, 252ac8 and b54809/056371/1f1a9e/de0502.
+
+Exact old M8 full read/hash verified (197de0/a717c7); old N16 full blueprint read (247051) only as directed navigation, not a force theorem or new dependency. Search no-hit/default-branch/file-first/fresh labels prove no novelty. Full C033/C084/C088/C097 original proofs were not re-audited by ROOT for this action and are not carried. Source-specific author exposure is limited by SOURCE_SCOPE_004. Current-thread raw application item stream is LOCAL_ONLY, never in this archive.
+
+Root manually inspected source scope, proof applicability, current/failure/prior qualifications, normal role-close returns and actual pause. This is not two independent cold reviews or fresh service acceptance. Exact byte/JSON/code inventory validation is administrative, not mathematical proof verification.

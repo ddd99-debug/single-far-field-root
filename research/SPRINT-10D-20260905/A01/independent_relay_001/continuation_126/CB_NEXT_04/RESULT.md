@@ -1,0 +1,17 @@
+# CB-NEXT-04 root result
+
+CB/SC remain UNRESOLVED. No new lawful matched pair, controlled near-root, protected physical range, complete second zero wall or original-plane endpoint was obtained.
+
+Actual discovery tested a joint nonmultiplicative free-boundary action with the fixed coefficient-one p, complete outgoing DtN and entire real walls. The unforced template omitted the actual inner-source work and was rejected in that form. Adding the SAME p-driven inner-obstacle response repairs this omission. In the strict separated nested construction subclass, FULL complex stationarity would identify the physical pair using one nonzero actual inner-normal patch and the whole shell PDE. This is an equivalent criterion, not existence and not an all-CB reduction.
+
+The substantive selection tests are in M004-M006, A005-A006, B006-B008 and C005-C006. The field-critical value is only (f1(-d)-f2(-d))/2, and is flat over the ENTIRE resonant shell fiber. At a hypothetical physical pair v -> c v preserves its zero value but changes both complete source residuals unless c=+1 or -1. Genuine full-space field variations have opposite second signs, so direct minimization of a real projection is unavailable; indefinite saddle methods are not excluded. The proposed spectral-multiplier repair still needs full boundary-product agreement with ONE complex field and the actual source squares. No factorization, critical geometry or useful inverse/cost estimate was obtained. The thin diagonal sequence is explicitly OLD calibration, not a near-root.
+
+Four axes: correctness evidence = scoped author proofs and lead reconstruction, with no independent acceptance; targeted novelty = old/standard interfaces plus mechanism diagnostics, worldwide/corpus-firstness UNKNOWN; physical state/range increment = NONE; CB/SC terminal contribution = NONE. The old T030 four clauses and exact acceptance scope are preserved without extension. The stronger old M8 phase proof was fully read by M and ROOT and used only to reclassify the duplicated phase screen as REUSE; it is not a carrying dependency of the current action.
+
+FIRST UNPAID ARROW: attain a NONZERO complete shell field and a lawful positively separated off-diagonal geometry satisfying the full actual original-p squared-normal/Cauchy equations. None of the action values, resonance coefficients or conservation identities establishes or disproves this.
+
+ONE DECISION: freeze automatic expansion of the tested scalar-action/resonance-selection route at this researched boundary. This does not impose a prevalidated inverse/near-root prerequisite on future discovery. No next batch is started.
+
+Evidence grade CHECKPOINT / AUTHOR_RESEARCH. New cold reviews NOT_DISPATCHED because no mature new carrying physical object emerged; fresh NOT_SUBMITTED, known denials NOT_RETRIED; Lean NOT_FORMALIZED. No claim of a mathematical verifier PASS, world-first result or solved Goal.
+
+ROOT's unsupported child read caused the first outer client to exit and the mathematical turns to be interrupted. Exact originals/error are retained. Supported same-thread application continuation restored the SAME M/A/B/C contexts; no Goal, history, T0 or model reset occurred. All three authors subsequently completed and were normally closed; the latest main turn completed. Supported same-Goal pause/get readback is actual, not a simulated resume. Hidden/global queues and legacy34478 remain UNKNOWN. No normal service restart, install, account purchase, permission/database change, C064 push, fork reset, canonical edit or PR91 merge.

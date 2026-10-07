@@ -1,0 +1,17 @@
+# M006 — final complete-kernel selection check
+
+AUTHOR_RESEARCH. This is adjudication of the already assigned central follow-through, not a new discovery branch or independent review. A006 was read FULL in actual command chunk 8946e3; B009 and its exact queued-steer disposition were read FULL in a46a05; C's final source/cost check was read FULL in 7f0a75. Original drafts remain unchanged.
+
+The corrected action contains BOTH actual original-plane exterior responses. Its stationary field equation retains the entire complexification of the real shell Dirichlet kernel. Replacing the field by a selected finite list of modes, differentiating a spectral value as if its eigenspace were a free physical load, or omitting the inner exterior action would change the problem.
+
+I checked A006's two selection tests directly. For a real interior bump w_eps(x)=w((x-x0)/eps) in dimension three, the bilinear shell energy is eps times its gradient integral minus k^2 eps^3 times its mass integral. It is positive for sufficiently small eps. Multiplication by exp(i alpha/2) and by i exp(i alpha/2) produces opposite second variations of Re(exp(-i alpha)J). These are legitimate field variations with fixed actual geometry and sources. This defeats local extremization of that real projection; it does not defeat an indefinite saddle argument.
+
+On the COMPLETE kernel, integration by parts makes the bilinear energy zero for every pair of kernel fields. Hence the action value cannot select their coefficients. At a hypothetical matched field, multiplication by c changes the full independent shape equations by (c^2-1)q1^2 and (1-c^2)q2^2. Since an actual plane-bearing normal is nonzero on some open patch, only c=+1 or -1 retains the full equations. No such hypothetical pair is constructed by this test.
+
+I also checked the oriented spectral form in A006: the shell outward normal is -nu1 at its inner wall and +nu2 at its outer wall. Real material speeds h1,h2 therefore give integral_Gamma1 h1 B1_a B1_b minus integral_Gamma2 h2 B2_a B2_b. This is an interface, not a paid constrained-critical-point theorem. A multiplier tensor must agree, after the COMPLETE boundary-product maps on both walls, with the square tensor of ONE complex shell field. The map can have a kernel, so literal matrix rank is not a legitimate substitute. The further identities (B1.c)^2=q1^2 and (B2.c)^2=q2^2 still contain the actual full source information.
+
+Thus A006 sharpens the location of the unclosed selection step without yielding a new physical bound, critical geometry, range, matched state or static uniqueness coverage. B's scalar/force tests and C's complete-source checks agree in scope, but their agreement is author evidence and does not become independent acceptance.
+
+The current physical object is not disproved. The one first open arrow is to attain a NONZERO complete shell field and a lawful positively separated off-diagonal geometry satisfying the complete actual original-p squared-normal/Cauchy conditions. The tested scalar-value, direct-extremum and unconstrained resonance-amplitude choices do not supply that arrow.
+
+Decision: preserve the corrected source-complete formulation and stop automatic expansion of these tested selection methods at this researched boundary. No separate carrying theorem or cosmetic cold-review packet is warranted. A future explicitly authorized discovery window need not begin with a prevalidated inverse or near-root; none is claimed here.
