@@ -1,0 +1,9 @@
+# Other fully read method predecessors, not carrying new hypotheses
+
+READ_SCOPE_002 also records full reads of T022 A010_ANCHOR_PAIRING_DOUBLE_COMMUTATOR_AND_DEFECT, B007_ACTUAL_ANCHOR_COMMUTATOR_AND_FEEDBACK_TEST and C011_ANCHOR_DOUBLE_COMMUTATOR_AND_SCALAR_GATE. They already distinguish a low/control pairing improvement from the complete geometry response, and retain finite dual defects and whole return terms. The present use of skew symmetrization or an order reduction is therefore not claimed as new. No old augmented-section inverse, finite dual approximation, scalar flux guard or auxiliary-source state is imported into candidate001.
+
+The same ledger records full T027 A2/014_FULL_NORMAL_AND_RADIATION_TRANSPORT and 017_SOURCE_CORRELATION_ADJUDICATION. They retain finite pullback transport and actual outward feedback, and explain why normal-density reduction is not full radiation correction. The present module pays one explicitly specified actual output sequence but does not claim the missing target-alignment implication from those records.
+
+Full C067 ATTACK (blob349c36e2c1a15649646d326db3c2c1943a520079) retains the distinction between a local phase model and a global actual original-source state. It is used to prevent promoting variable phase-lock compatibility into an actual physical counterexample. Full C068 P_CORE (blob59ca434f1ae294c88f8ca27e6e076ee25aece937) concerns a different complete small-ball/mass-control construction; no endpoint or whole-CB realization is inherited.
+
+These reads supplement, rather than replace, the precise older C067/C099 mathematical comparison in the frozen packet. They are not additional premises required to prove its local response statement. No full-corpus or worldwide novelty claim is made, and no prior verdict is treated as a proof.

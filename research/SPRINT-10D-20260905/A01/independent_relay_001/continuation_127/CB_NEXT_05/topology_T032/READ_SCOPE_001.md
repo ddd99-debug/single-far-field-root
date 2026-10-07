@@ -1,0 +1,2 @@
+# T032 initial complete reads
+FULL current problem (556b8f), TASK (245cc7), MANIFEST/BOUNDARY/DEPENDENCY_INPUTS (7a8625), before physical reasoning. FULL required baseline RESULT/object/prior/resume plus ROOT completion (c3fe59); M003-M006 (b8b6af); A005-A006 (6a732c). No necessary output was truncated. All are scoped author evidence, not a current accepted proof. Old operational clauses remain historical. No MCP memory/search/verifier initialization or retry is made; ordinary current numbered files preserve research.

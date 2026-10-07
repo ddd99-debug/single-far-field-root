@@ -1,0 +1,15 @@
+{
+  "schema": "cb-next05-curation-schema-adaptation-v1",
+  "at": "2026-10-07T20:01:53.719649+00:00",
+  "original_source": "curate_cb_next_05.py",
+  "original_sha256": "1e12608254da67f3b97d7a38994cfa96e83328a0fe53dac17d881afeeb58d5cc",
+  "new_source": "curate_cb_next_05_002.py",
+  "new_sha256": "525225c7465585e95fa8077188dceb80134ad2cf3f2bb840aedc57ba94d7775c",
+  "only_change": "Recognize the actual T032 root/entries/count LOCAL_ONLY schema. Preserve all declared byte exclusions and verify the entire author A directory plus five required raw-body/corpus exclusions.",
+  "native_originals_changed": false,
+  "privacy_guard_changed": false,
+  "publication_permissions_changed": false,
+  "Goal_operations_added": false,
+  "remote_writes": 0,
+  "full_inserted_block": "if isinstance(inventory, dict) and 'entries' in inventory:\n    # T032 actual final schema: root-relative paths and an explicit exclusion count.\n    # Keep the original declaration bytes and every listed exclusion; no zero-body assertion.\n    assert inventory['root'] == native_prefix.rstrip('/')\n    assert isinstance(inventory['entries'], list)\n    assert inventory['count'] == len(inventory['entries'])\n    actual_names = [row['path'] for row in inventory['entries']]\n    assert len(actual_names) == len(set(actual_names))\n    required = {'local_only/public_navigation001_args.json',\n                'local_only/public_navigation001_return.json',\n                'authors/C/LOCAL_ONLY/taylor_web_find_response.json',\n                'reviews/R1/READ_TOOL_LOG.json',\n                'reviews/R1/ADDENDUM_001_TOOL_LOG.json'}\n    required |= {f.relative_to(N).as_posix() for f in (N/'authors/A').rglob('*') if f.is_file()}\n    assert required <= set(actual_names), 'Incomplete explicit LOCAL_ONLY coverage'\n    declared_rows = []\n    for row in inventory['entries']:\n        rel = Path(row['path'])\n        assert not rel.is_absolute() and '..' not in rel.parts\n        declared_rows.append({'path': native_prefix + rel.as_posix(),\n                              'bytes': row['bytes'], 'sha256': row['sha256'],\n                              'reason': row['reason']})\nelif isinstance(inventory, dict):\n"
+}

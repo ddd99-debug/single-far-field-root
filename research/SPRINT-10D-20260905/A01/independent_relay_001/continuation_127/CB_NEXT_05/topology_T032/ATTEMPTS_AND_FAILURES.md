@@ -1,0 +1,17 @@
+# Researched attempts and exact failure boundaries
+
+1. The complete Robin interface was reconstructed with g^p=(-q_A,q_B), actual normals, both walls and every mode. Its unitarity supplies no target contraction. This is the task's standard preparation, not a new result.
+2. Incident-preserving volume transport retains metric, mass, both true source returns and the full outer condition. A bulk correction induced by a diffeomorphism is not an independently controllable physical load. No source-specific gain was obtained from that reformulation.
+3. M002's Hessian route initially looked useful. Full C067 proofs contain the principal symbol, real-frequency sign test and precise surviving phase condition. M003, C003 and the original drafts are all preserved; the route is classified REUSE rather than renamed as new.
+4. Compensated actual-wall corrugation was then developed as one shared mechanism, not a new arbitrary geometry. The complete outgoing imaginary part, curvature and source normal are retained. Its weak wall limit was not asserted to be a strong wall limit; uniform smooth observation kernels supply the complete far-field and separated fixed-B outputs.
+5. A fixed polynomial amplitude alone did not supply every smooth geometry seminorm. The explicit source-based m_N choice pays all fixed orders and the full mixed Taylor remainder. A006/C005 and the separate fixed-B X construction A009 are preserved with their exact scopes.
+6. C005's fixed-collar remainder discussion does not by itself make a far-field-selected first variation negligible near B. Candidate001 and M009 explicitly bind the complete Cauchy clause to m_N^B=||W_N||_X and its own amplitude. C005 is not overwritten.
+7. The exact-image distinction was tested against the actual target. Optical tangent versus finite secant prevents simply identifying the one-wall limiting ray with a nonzero multiple of the existing pair residual. This is an old optical constraint applied to the actual trial, not a new uniqueness theorem or a prohibition of descent/curved correction.
+8. The complete two-wall cone and both actual source returns were retained. They do not exclude the old variable monotone phase condition. A positive real averaging property for Q_AB is not supplied by the complex Helmholtz Green return; assuming it would be an unsupported step. No arbitrary bad-sign test field is promoted to a physical counterexample.
+9. Simultaneously moving B retains h_B(q_B+Lambda_B f) at first order. On an explicitly nonzero supported coefficient this changes the complete wall value at order t_N, not epsilon_N=t_N^2/N. Normal or area bookkeeping cannot remove this value-level issue. The fixed-B estimate does not pay that different norm.
+
+ONE FIRST OPEN ARROW: obtain a useful correction of the actual complete two-wall residual from the same source-constrained real motions, with full moving-wall and strong nonlinear costs. This is an unproved implication, not physical nonexistence.
+
+All source/q normal zeros outside supported nonzero patches, internal resonances, hidden-domain limitations, original p and complete outgoing data remain. No changed k, auxiliary illumination, freely assigned shell coefficient, weak-to-strong inverse, or opponent-solid evaluation is used as a repair.
+
+Tool failures are separately recorded in COMPUTATION_ACCOUNT and author tool dispositions: output truncation, failed public PDF acquisition, a metadata syntax error and temporary missing-path inventory are not mathematical rejections. No known-denied service was retried.

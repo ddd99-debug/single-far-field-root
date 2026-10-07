@@ -1,0 +1,9 @@
+# Bounded candidate selected for independent scrutiny
+
+The mathematical comparison is complete enough to freeze one local response object, while the complete matching target remains open. Candidate001 is not the Robin interface, phase nonvanishing lemma, isolated commutator, or old conditional stationary-descent calculation. It claims an actual sequence of real smooth obstacle graphs for the unchanged plane, a uniform complete-output limit after a specified normalization, an explicit nonlinear remainder payment in every fixed smooth geometry seminorm, and a separately normed fixed-B complete Cauchy version.
+
+The precise proposed increment relative to the full inspected C067/C099 mathematical proofs is the assembled curved actual-field response and its nonlinear/strong geometry realization at that scale. Whether this is a useful incremental module rather than only a corollary is a separate review question; no world or whole-corpus novelty is asserted. The claim is deliberately limited and the actual target tests in M010 are not smuggled into it as solved.
+
+Two fresh nonauthor contexts may reconstruct this exact packet after all author contexts have actually completed and been normally closed. They must assess its full analytic chain, physical identification, complete norms and targeted prior relation, including whether any claimed increment is merely automatic. Their reports cannot convert it into a matching inverse, target decrease, new matching region or original CB/SC theorem. They will not receive author/ROOT/peer acceptance opinions before the first bound reports. No denied verifier request will be made.
+
+This is a bounded review of the strongest complete nonstandard module reached after the actual source/geometry competition and downstream target tests. The stage verdict remains separate from the module's mathematical disposition.

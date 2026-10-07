@@ -1,0 +1,18 @@
+# Current task to actual results
+
+All paths below are relative to results/c018_topology/T032. REQUEST_RECORD.json hashes every visible prompt/steer and actual native args/return; ROLE_REGISTRY.json binds the five real UUIDs and completed-status close receipts. No hidden transcript or instruction export is included.
+
+| Task / role | Actual derivation and result | Final scope |
+|---|---|---|
+| M: complete actual source interface and comparison | ACTUAL_OBJECT_AND_SPACES; lead/M001_ACTUAL_SOURCE_ROBIN_AND_RADIATION; M002_ACTUAL_RESIDUAL_HESSIAN_DRAFT; M003_PRINCIPAL_SYMBOL_PRIOR_CORRECTION; MECHANISM_COMPARISON_001 | Robin/source and C067 Hessian/sign calculus REUSE. Early novelty correction preserved. |
+| A: actual correlated construction | authors/A/004_ACTUAL_QUADRATIC_CORRUGATION_DISCOVERY through009_COMPLETE_FIXED_B_CAUCHY_EXTENSION; exact author STATEMENT/PROOF/RESULT | AUTHOR originals LOCAL_ONLY as flagged. Independently assembled complete carrying mathematics is openly identified in candidate001/002; no opaque dependence on hidden author text. |
+| B: actual target/rigidity counterattack | authors/B/002_ACTUAL_TWO_WALL_CORRUGATION_CONE,003_RESIDUAL_SOURCE_CORRELATION_CHECK,004_ACTUAL_FIXED_B_RAY_TARGET_TEST,005_INNER_ADJOINT_COMPLETE_SOURCE_RETURN | AUTHOR_RESEARCH. Old monotone phase polar reappears; actual conjugate-source return lacks the useful paid sign. No impossibility theorem. |
+| C: complete tail/nonlinear and geometry costs | authors/C/002_M002_FULL_HESSIAN_AND_REAL_OSCILLATION_CHECK,003_PRIOR_CORRECTION_AND_ROUTE_DISPOSITION,004_FIXED_FORWARD_NONLINEAR_CORRUGATION_BUDGET,005_ANALYTIC_ANGLE_AMPLITUDE_AND_MOVING_WALL_LIMIT | Analytic author derivation; C005 alone is not an X-amplitude near-field payment. |
+| M: assembly and full actual-target follow-through | lead/M004–M010, SOURCE_ARGUMENT_TO_RESULT, ATTEMPTS_AND_FAILURES | Full response packet separated from unclosed actual matching/source-cone application; M009 preserves fixed-B amplitude distinction. |
+| R1: new independent complete review | reviews/R1/INITIAL_REPORT and ADDENDUM_001 with exact separate input/read/exposure/report bindings | Scoped correctness reconstruction; no peer verdict exposure, service or terminal promotion. |
+| R2: new independent complete review | reviews/R2/INITIAL_REPORT and ADDENDUM_001 with exact separate input/read/exposure/report bindings | Independent whole-chain reconstruction; no inherited changed-byte acceptance. |
+| M: final adjudication / handoff | INITIAL_REVIEW_ADJUDICATION_002,FINAL_SCOPE_ADJUDICATION_003,REVIEW_COVERAGE,RESULT,RESUME,PAUSE_HANDOFF,STATE_DELTA | CHECKPOINT; no new matched state/range or CB/SC endpoint. |
+
+Pre-dispatch message files and exact spawn arguments exist for all five roles. Author steers were recorded before each send; clarification sends were recorded before dispatch and separately bound to candidate002. There were5 spawn,16 send_input,14 wait and5 close calls, all returned; no owned pending request. Initial author/model effort pair and fresh independent reviewer settings were Astra/max/forkfalse. Send_input preserved those contexts without an unavailable override field. Backend UNKNOWN.
+
+Reproduction is analytic: read candidate002 complete proof and exact dependency boundary. No numerical certificate exists. Metadata reproduction source is scripts/FINAL_METADATA_AUDIT_001.ps1 and its actual return; it checks bytes/lifecycle only, not proof. Failed metadata transport attempts, public acquisition errors, source-read truncations and repairs are preserved separately. Final checksum and LOCAL_ONLY scope are independent of mathematical truth.

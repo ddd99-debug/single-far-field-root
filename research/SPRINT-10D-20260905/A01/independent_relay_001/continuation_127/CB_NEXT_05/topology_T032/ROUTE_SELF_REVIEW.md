@@ -1,0 +1,13 @@
+# Route self-review
+
+The stage did not continue the old scalar action or try to choose a shell amplitude from a flat resonance value. It reconstructed the complete actual source interface, checked independent construction and incompatibility attempts, then selected one shared source-dependent corrugation mechanism. The lead corrected a prospective novelty claim after reading the complete C067 proof rather than defending a new label.
+
+The proposed local result has one actual field throughout: U_D for the fixed original unit plane. Its q, full outgoing Lambda, physical curvature and both real profile orders are synchronized. The source-dependent amplitude is an exact analytic definition, not a numerical near-root. Every finite graph keeps all walls, topology, own exterior and original illumination. The fixed-B version uses a genuinely stronger complete observation norm, not a silent weak-to-strong transfer.
+
+The serious limitations were tested on the actual pair: residual-generated adjoints, both q returns, signed quadratic cone, optical tangent/secant, and full moving-wall value transport. None supplied a target decrease, a complete real inverse or a matching state. A nonzero response outside one exact derivative image cannot replace those tests. The normalized strong geometry cost diverges; all-order small geometry alone is not a controlled matching step.
+
+Current claims are separated into standard/reuse interfaces, a precisely frozen proposed nonlinear response module, and unclosed author-only physical-target follow-through. Independent native review, if supportive, is evidence for the exact module only. It is not fresh verification, a new geometric uniqueness range, a protected matched family or CB/SC completion. No user-facing result may conflate these axes.
+
+No meaningful remaining step in the tested source-return mechanism is executable without a new estimate of the actual paired polar/target relationship. That is a researched boundary, not a theorem that continuation is impossible. The evidence-based decision is to stop this automatic corrugation-to-matching expansion and retain its exact scoped response tool and failed target tests. Any separately authorized future discovery can explore new actual source structure without already possessing an inverse or near-root; this stage starts no next batch.
+
+Operationally, all three authors were actually completed and normally closed before the two fresh reviewer dispatches. The final role ledger must wait for real reviewer returns and closes. Goal control remains separately ROOT-owned; no native math role resumes, pauses or completes a Goal or publishes Git data. Known-denied services are not retried, and legacy/global queues remain UNKNOWN.
