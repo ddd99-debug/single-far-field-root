@@ -1,0 +1,13 @@
+# A002: input exposure and actual events
+
+The following were read in FULL before mathematics: data/c018_topology/T029.md; data/c018_topology/T029.refs/TASK.md; BOUNDARY.json; MANIFEST.json; DEPENDENCY_INPUTS.json; results/c018_topology/T029/OBJECT_AND_SCOPE.md; and all eleven aliases listed in DEPENDENCY_INPUTS.json, 01_RESULT.md through 11_PAUSE_HANDOFF.md. The local obtain-immediate-conclusions skill was read in full. The local construct-counterexamples skill was subsequently read in full. No global/home/parent skill was read.
+
+M's results/c018_topology/T029/lead/001_ACTUAL_NODAL_CELL_SCOPE_TEST.md was read in full. It is preparation only, not a premise of A001. No old T005 proof was read by A or imported by verdict.
+
+The first read command completed exit0. The second read command returned exit1 after printing all eleven mandatory sources; its final Get-ChildItem used ErrorAction SilentlyContinue on the then-absent author directory. No mathematical input was missing from its printed output. A later file-name-only search was accidentally overbroad: rg --files inputs matched c107/corpus_text names, generating truncated output. No contents of those corpus files were read. This is not a full corpus search or firstness check; it will not be repeated. The M001 text itself was fully visible.
+
+One built-in web query used only public generic terms, 'inverse obstacle scattering single incident plane wave axisymmetric obstacles uniqueness rotationally symmetric'. Its output contained a possible axisymmetric-scattering predecessor, not yet read in full; no retrieved claim is used in A001. It also returned claimed general-uniqueness papers, which are not accepted as premises. Known denied memory/search_arxiv/fresh services were NOT retried or bypassed. No service verifier or Lean call occurred. Only local author records substitute for append-only memory as explicitly authorized in the current task.
+
+The only compared alternative so far was a straight finite cavity/through-channel mechanism. A cavity with flat bottom meeting cylindrical wall has a corner and is not the required smooth material; smoothing changes the exact separated cap condition. A through-channel transverse zero disk also is not a closed wall. No such object is selected or counted as a candidate pair. This rejected preliminary idea is recorded to prevent accidentally promoting its separated toy field.
+
+No Goal, Git/GitHub, configuration, service, account, database, permission, model-test, installation, floating scattering, optimization, scan, continuation, Lean or descendant operation has been performed. No current request is pending at this checkpoint. Author lifecycle completion remains for M to observe; files alone do not attest closure.

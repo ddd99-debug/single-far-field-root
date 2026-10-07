@@ -1,0 +1,3 @@
+# Ledger v2 actual runtime failure
+
+BUILD_LEDGER_V2.ps1 actually executed and returned exit1 before any output file was saved. PowerShell's existing h alias resolved the short H hash-function call to Get-History; the pathname could not convert to its integer Id parameter. No history value was returned. The exact error and command are preserved in BUILD_LEDGER_V2_ACTUAL_RETURN.json/COMMAND.json. This was a local bookkeeping name collision, not a denied service or mathematical rejection. V2 remains immutable. MAKE_LEDGER_V3.ps1 creates a separate version with unique task-specific function names; it edits no source/proof/author file and changes no shared alias or configuration. Only the successful later actual return may establish integrity.

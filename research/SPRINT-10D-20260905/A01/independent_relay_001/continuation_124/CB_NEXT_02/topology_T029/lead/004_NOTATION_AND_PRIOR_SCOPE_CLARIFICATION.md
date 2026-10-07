@@ -1,0 +1,7 @@
+# M004 — append-only notation and primary-source scope clarification
+
+M002 is unchanged. Its symbol `g=pP` is an auxiliary outgoing Dirichlet argument, NOT the actual total trace. If g denotes the physical trace consistently with B002/TASK, the correct definition is g=U_A|Sigma=i pP. Equations(2.1),(2.2) already use that factor i correctly: partial_nu U_A=q_Sigma^p+i Lambda_Sigma(pP). G_Sigma is linear, so its norm on i pP equals its norm on pP. No mathematical bound or wall-existence claim changes. This clarification is append-only following actual ROOT update001.
+
+M has read FULL the independent printed old phase059 statement/proof and fixed-obstacle appendix. That proof explicitly covers rotational whole-zero chambers and solid tori. This is the carrying predecessor for A001's rotational filter. M has NOT newly read Borges–Lai's original full primary proof in this stage. ROOT's author-side source check notes its literal two-axisymmetric-scatterer/common-axis/nonaxial incidence scope and the meridian-arc parametrization ending on the axis. Do not silently attribute phase059's explicit torus/common-obstacle chamber scope to the paper's printed parametrization. Neither version excludes an arbitrary nonsymmetric second wall.
+
+No cold review is appropriate for these OLD/preparation filters. Current full phase/source problem remains open; the existing graph collar has been rejected by the old complete thin-shell screen, not by a missing inverse.

@@ -1,0 +1,3 @@
+# Closeout orchestration error, not mathematics
+
+The first ledger-builder functions.exec call failed while forming its JavaScript string: `ReferenceError: name is not defined`, at exec_main.mjs:32:51. JavaScript interpreted the intended PowerShell variable placeholder. No nested tool was called, no PowerShell script ran and no file was written by that failed call. It was not a permission denial, service request or mathematical rejection. The visible original call is the original request record; this note does not fabricate a successful or byte-exact local script capture. The separately saved v2 uses unambiguous PowerShell interpolation. Its actual execution/output is bound separately. No mathematical source or old file changes.
