@@ -1,0 +1,16 @@
+# Claim difference for the selected complete chains
+
+Correctness, inspected-prior increment, actual physical coverage and terminal contribution are different columns. No worldwide or whole-corpus firstness is asserted. Every new proof below is still AUTHOR_RESEARCH until actual cold reports bind it.
+
+| Item | Exact new inspected input | Nearest read relation | Actual-state / terminal limitation |
+|---|---|---|---|
+| Sphere signed moment, all R>0 | One fixed real quadratic speed has a strict complete signed moment; diagonal and every tail degree paid | Standard radial/Legendre identities are tools; the complete sign is reconstructed in S3, not inherited | A sphere theorem; no pair or general CB uniqueness |
+| Actual residual adjoint on a sphere | Compact OWN-wall sources give two-factorial all-m normals; entire elimination plus the moment excludes any nonzero actual residual kernel | C099 complete real range/optical constraint is different; C091 has explicit inefficient nonstationary sequences, not an all-pair source theorem | No arbitrary-L2 claim; zero residual is not excluded; no deformed inverse |
+| Finite descent | Nonzero actual real gradient gives a lawful small decrease | Ordinary shape/forward consequence; C091 already makes such a decrease in its sequence | No uniform step, matched state, cumulative geometry or non-diagonal protection |
+| Fresnel transverse full response | Proved full positive operator, solved actual source, all-angle paired multiplier and finite positive-ball realization | Old phase037 already gives shielding and zero-infimum mechanisms; axial array proof has different source behavior | Materials disconnected; growing support, shrinking reach; no controlled near-root |
+| Individual radiation/local-source costs | Same solved source gives local collapse and divergent individual radiation; actual added-wall normals can be identified by full jumps | Old flux and small-ball identification are tools; explicit cost is an application to this solved family | Does not prove arbitrary constructions impossible or every paired representation large |
+| Profile follow-through | Complete finite derivatives and actual source-specific common/differential estimates under investigation by S4 | Formal derivative alone is standard; common-cap and thin-annulus endpoint screens are OLD applications | Full actual transverse correction/connected root response remains unpaid |
+
+Read scope: M read FULL C091 statement and complete471-line proof including C090; FULL C099 B selected statements/proofs listed in the read registry; FULL old phase037 S2/P2 proofs; FULL C033/T030 candidate when applying the separate exposed-cap screen. The C098 proof was only targeted/PARTIAL and is not a carrying dependency. No prior verdict substitutes for those arguments.
+
+The same physical forward and original-source quantities are used across modules. A common screening multiplier does not erase the original incidence at infinity, and a testing Herglotz source is not new physical illumination. Pairwise L2 cancellation does not bound individual outgoing fields or raw wall-source mass. No proof that arbitrary CB can be reduced to a receiving sphere, disconnected array, analytic wall, or connected exposed-cap family is asserted.

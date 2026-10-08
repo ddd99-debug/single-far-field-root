@@ -1,0 +1,2 @@
+# ROOT tool error 008
+At 2026-10-08T01:41:56Z, the final PowerShell hashtable in a record-only command used the JavaScript token `true`, not PowerShell `$true`. The command emitted a nonterminating error. The preceding checkpoint copy/update and four read-ledger appends succeeded; they were not repeated. The cutoff observation was saved in a separate corrected command. No native dispatch, mathematics, Goal change, or publication was attempted by the failed expression.

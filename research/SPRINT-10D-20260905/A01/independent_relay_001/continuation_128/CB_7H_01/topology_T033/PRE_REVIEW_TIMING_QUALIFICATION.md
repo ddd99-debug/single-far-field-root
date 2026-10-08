@@ -1,0 +1,5 @@
+# Actual timing qualification
+
+Candidate001 was frozen at23:10:41Z and Q1/Q2/Q3 were actually spawned at about23:12Z after all authors closed. ROOT's new-input steer arrived after those spawn calls. They are isolated scoped full-chain reviews of the exact array candidate only, not final CB reviews or authority to end the seven-hour stage. This is earlier than the210-minute scoped-pre-review reference; preserve the timing discrepancy rather than rewrite dispatch history. No active review will be killed merely to recover a preferred timetable.
+
+M continues the newly identified source-domain test locally under the current M+3 observed capacity. The first released slot may support one bounded author on that same input; no extra slot is presumed. No whole-stage FINAL_READY, Goal action, service retry or early archive is authorized by candidate001. Any later source-domain result has no inherited array review. Four distinct whole-chain nonauthor roles remain the task requirement for a mature final declared object; the current three only bind candidate001.

@@ -1,0 +1,1 @@
+Metadata error: exec chunk8efb1d returned PowerShell ParserError 'An empty pipe element is not allowed' from piping a bare foreach statement. No mathematical calculation ran. Corrected by collecting the foreach output in an array; chunkb1f208 returned the full source and metadata. No approval denial, service request, install or mathematical rejection.

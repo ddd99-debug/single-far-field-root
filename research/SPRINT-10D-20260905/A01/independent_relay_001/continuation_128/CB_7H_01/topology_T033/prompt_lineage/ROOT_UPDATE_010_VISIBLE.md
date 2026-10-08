@@ -1,0 +1,15 @@
+# Visible ROOT coordination received during the same stage
+
+Source thread:01a080e3-282a-72b1-9b37-66bc1ef76205. This file preserves the mathematical/operational message body, not hidden instructions or a private transcript.
+
+CB-7H-01 same-stage ROOT quota/dependency observation, not a new turn or stop. Actual usage read at00:12Z: used55%, remaining45%, same epoch1791948531, ordinary allowed, no spend-control hit. Shared delta40 points sinceT0, not exclusively task usage. Conservative discovery59.5 now leaves19.5points; review19.55/close5.95 preserved. Nextsample00:32-00:42Z. Current Mturn stillinProgress/errornull observed00:11:53.
+
+ROOT has now read S1_008/009/010 in full, with previous006/007. The new explicit complex-order interpolation and alternating-convolution argument is a COMPLETE AUTHOR CANDIDATE, not covered by Q1-Q3 and not automatically accepted. Preserve these original bytes and require independent hostile reconstruction of the sector nonvanishing/full Legendre-to-Taylor tails, finite residue contour, moving-index gamma bound and absolute oscillatory error before promotion. No need to repeat foundational sphere identities without new concern. I have not found a specific fatal gap on this read; that is not a review verdict.
+
+At220min00:51:19Z we still need the promised terminal-link decision: source-specific sphere injectivity, even if correct, is not a whole-CB result, an actual distinct pair correction, or general CB source rigidity. Use the interval for the genuinely new bridge, retain construction versus exclusion competition, and do not default to more sphere subcases. S3's separate complete shape-moment attack may supply a useful independent check, but it is an author role, not one of the later four new nonauthor full-chain cold reviews. Fresnel finite connected gain plus shared exposed-cap exclusion is accurately limited; no extra cap/tube variants for their own sake.
+
+Do not archive or pause the whole stage on this local candidate. Continue original finite budget, unchanged T0/HARD_END, no new batch, no service-verifier retry or bypass.
+
+---
+
+Substantive ROOT author-side read update: I have now read S3 002 and PROOF.md in full (file12588bytes observed00:13:21Z), including the diagonal and off-diagonal moment, all-degree derivative remainder and every positive-z interval. This supplies a materially different, simpler candidate for the exact opposite-product arrow than S1_009/010. Please assess using the complete S3 proof as the main carrying route with S1_006/007, rather than making both complex-order contour and signed-moment proofs mandatory just to pay the same arrow. Preserve both candidates and all current bytes; whichever alternative is not independently covered remains explicitly AUTHOR_RESEARCH, not silently accepted by a narrower review. The actual physical signed-moment inequality is still only a sphere theorem and does not remove the source/geometry/compactness gap for arbitrary CB. ROOT reading is not independent review; the authorship separation remains unchanged. Continue the promised terminal-link work within the original clock.

@@ -1,0 +1,3 @@
+Generic public lookup of many-obstacle full response/coercivity, query003. Actual request/return saved under public_local_only and excluded from publication corpus. Only search excerpts/primary abstracts read; no paper proof imported.
+
+Primary locator https://arxiv.org/abs/1308.3228 (Challa–Sini) reports count/diameter/separation conditions in its abstract. It is a relevant predecessor to compare if the structured-array estimate matures, not an adopted theorem or proof of novelty. Other search results were metadata/navigation only. No private proof text was in either query. No service/memory theorem search retried.

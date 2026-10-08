@@ -1,0 +1,20 @@
+# Fresnel connected-family endpoint countercheck
+
+AUTHOR_RESEARCH follow-through; C033/T030 exposed-patch propagation is OLD/REUSE. This does not invalidate S2's finite full-response contraction. It tests the exact endpoint of one specified legal connected realization rather than an arbitrary imaginary source.
+
+Fix finite R,h in S2_002 and the common planar set of positive balls, centers x_i=-Rd+z_i, z_i perpendicular d, radius b=σh². For large R both original bounded materials lie in x.d>-R+1. Select the connection trees on the d-facing side of the array: each edge and rounded attachment stays in x.d>-R, except its terminal segment inside a ball; attach on each ball's d-facing hemisphere. Three-dimensional finite arcs can avoid the finite other balls, the actual old material and the protected witness. The fixed halfspace contains each old material and an exterior enclosing collar, so the needed own-fluid connections can be routed there. Different materials' trees may differ and overlap each other; no cross-solid field evaluation is made.
+
+Choose one common ball. Its open cap around x_i-bd remains exactly spherical and identical in both connected constructions. Each cap point sufficiently close to that pole has a short outward path into x.d<-R-b+epsilon followed by a path farther in the -d direction avoiding all balls. The trees lie on the opposite side. Thus this cap has the same material orientation and a common fluid half-neighborhood belonging to the UNBOUNDED common exterior E. The actual finite positive tube radii can be chosen small enough to preserve that cap, the witness, and all fixed-tree convergence estimates.
+
+Suppose the two resulting lawful CB materials had equal full complex far fields for the original coefficient-one p. Their actual fields agree on E by the complete outgoing spherical expansion. The exact C033 common exposed-patch theorem then propagates this cap to complete shared connected boundary components. Since both ENTIRE boundaries are connected, the whole boundaries agree with the same sides. Their connected materials share an inward collar and hence are the same bounded component of the complement. This contradicts the protected witness ball. Therefore every finite distinct pair in THIS preserved-cap realization has NONZERO full residual.
+
+Combining with the independently unpaid author-level S2 full contraction and old fixed-tree convergence gives, conditionally on that proof's correctness, actual finite connected pairs satisfying
+
+  0 < ||F_connected,1-F_connected,2|| <= theta ||F_original,1-F_original,2||.
+
+The strict lower inequality is qualitative, with no uniform positive lower bound. It is compatible with the upper norm tending to zero as support escapes, ball/neck reach collapses, and forward constants vary. Neither inequality supplies a legal exact limiting CB pair.
+
+This establishes an accurate design boundary: varying only the existing finite array parameters and tubes while preserving that shared exposed cap can never produce an exact distinct same-data endpoint. A prospective exact correction would have to remove the shared exposed patch (and recompute both whole responses), or obtain a genuinely legal limit outside this degenerating family. Merely noting that a field norm is small cannot accomplish either. This is an old exclusion applied to the actual new source-response construction, not new uniqueness coverage, a failure of S2's calculation, or a prohibition of all new physical discovery.
+
+Sources read: T030/candidate002/STATEMENT.md and PROOF.md in full, and candidate002/dependencies/C033_COMPLETE.md complete proof. A combined output truncated 79 tokens near its definition of E/C/T; the opening55 lines were re-read in full to repair that exact omission. Finite-boundary-order proof uses smooth one-sided zero trace, harmonic lift, signed moving-center doubling and true-fluid tangent sheets; no analyticity of walls or nonzero normal everywhere is imported. Old review verdicts were not premises.
+

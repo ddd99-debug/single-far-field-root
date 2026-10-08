@@ -1,0 +1,13 @@
+# Complete C091 comparison: qualitative sphere exclusion versus quantitative efficiency
+
+M read FULL the exact statement blob37a55a553e81b272d0429031840359089cb16b0e and the complete471-line proof blob321780ac1755f114913043e10a62106574baf263, including its reproduced C090 statement and whole proof. Locator: continuation_091/phase085 at commit5038df742a8a97e3f0c608029d3e0ce99cdde159 in the existing C107 index. Hash inventory is separate. Prior verdicts are not premises.
+
+The proof fixes a=1/k, chooses real sectoral h_n of azimuthal order +-n, proves A0 h_n!=0 by complete outgoing uniqueness, and bounds the COMPLETE sphere adjoint on that sector by C/(2n-1)!!. Exact positive amplitudes t_n are selected using the actual derivative norm alpha_n and the whole uniform forward Hessian. Thus the nonlinear residual R_n=t_n A0h_n+e_n has all leakage bounded relative to its actual norm. Both full wall gradients are nonzero, while ||b_n||/||R_n||<=C/(2n-1)!!. The complete adjoints are actual residual-generated Herglotz responses, with the exact backward self-consistency retained.
+
+The reproduced C090 proof includes a fixed enclosing-sphere FULL outgoing inverse, nonzero original-plane forcing, metric AND mass pullback, complete DtN, current-normal and tangential transports, surface Jacobian inside divergence, and the H1/2 quadratic Hessian. Its upper constants are fixed-neighborhood forward constants, not a real correction inverse. M reconstructed the sequence and its amplitude dominance; no numerical certificate or old acceptance was needed for this comparison.
+
+The sequence consists of actual sphere-versus-small-graph pairs with fixed protected support/reach/topology/forward bounds. Their mutual distinctness margin tends to zero. Consequently it directly blocks an upgrade of the new S1+S3 qualitative sphere theorem to a uniform relative full-gradient estimate on a punctured diagonal neighborhood. It does NOT block a bound on a separately protected non-diagonal compact region, finite smooth correction, or all continuation.
+
+The new candidate, if independently supported, excludes EVERY nonzero actual compact-wall residual annihilator at ANY sphere radius. C091 proves nonstationarity only for its explicitly constructed sequence and simultaneously proves its inefficiency. Neither result implies the other complete statement. The standard actual finite-descent consequence in M008 is compatible with and, on C091's sequence, already explicitly present in its section5. It is not a new quantitative bridge.
+
+This comparison is targeted, not a full-corpus or worldwide novelty certificate. C091 is not needed to prove the new signed moment or source-growth theorem; it is a complete old countercheck against their unjustified terminal promotion.

@@ -1,0 +1,17 @@
+# CB-NEXT-05 recovery checkpoint
+
+Mathematical status: **CB and SC UNRESOLVED**. Fixed task commit 05f23080886e71e0f29d2b3e16104ee43c7241a9; mathematical baseline ec49becfbe138541919e085ee870964d8641fa9c. Same topology Goal/native mathematical main 01a0fb2c-a632-7ac3-bb69-45d6ec7d9611, actual finite turn 01a11790-c24d-7b93-8ed2-0573f493ace4. No new Goal, second main or automatic next batch.
+
+The complete scoped response theorem and both whole-chain initial reviews are saved. Candidate002 separately clarifies the same declared connectivity scope, nonmonotonic decay and the correct Helmholtz operator notation; both additional equivalence checks and bindings are saved. Required full proof, prior mathematical bodies, actual prompt/dispatch/revision evidence and failures remain available. Use RESULT.md, STATEMENT_SCOPE.md and topology_T032/candidate002/PROOF.md with both exact independent reports/addenda. Do not transfer their scoped support to M010/B005 or other author applications.
+
+Five owned roles are actually completed and normally closed. At this recovery checkpoint the MAIN mathematical turn is still in progress only to seal its final documents. The Goal control plane was actually observed paused at entry; final supported pause/get has NOT yet been performed. Its eventual actual completion and pause receipts must be read separately before any terminal process claim.
+
+The first unpaid arrow is actual complete two-wall target correction with full moving-wall transport, nonlinear error and affordable cumulative lawful geometry. There is no matched state, residual contraction or protected matching range. Freeze automatic corrugation-to-matching expansion. If the human later authorizes a finite new stage, the single recommended question is whether the actual two-source conjugation-return defect yields a nonautomatic signed restriction of the surviving phase-locked system. No source positivity, inverse or near-root may be assumed before that exploration.
+
+Nothing in this file is permission to dispatch CB-NEXT-06 or revive indefinite continuation. Keep the original k,d, unit plane, all physical walls, Cauchy/source data, outgoing condition and whole CB topology; SC stays separate. Keep C064, the local/remote fork, old evidence, canonical and PR91 unchanged. Respect known service denials; fresh is NOT_SUBMITTED and unformalized is NOT_FORMALIZED. Global old queues and legacy process 34478 remain UNKNOWN_UNTOUCHED.
+
+The final pause/publication boundary will be appended only after actual observations. A private additive archive and byte readback are still pending at this checkpoint.
+
+## Actual final lifecycle update
+
+The prior checkpoint above is preserved as a chronological observation. The original native main turn subsequently completed normally at 2026-10-07 20:08:07 UTC, error null; all five owned roles were actually completed and normally closed. The supported same-Goal pause/set/readback returned paused at 2026-10-07T20:08:29.555215Z, preserving objective, creation identity and historical counters; old Goal remained unchanged paused. The finite Goal-only client exited0. ROOT_NATIVE_STAGE_COMPLETION.json and execution_evidence/same_goal_close_001 bind the real returns. All 596 watched old bytes, original HEAD/index/branch matched at 20:08:43Z. CB/SC remain UNRESOLVED. No next batch, simulated resume, database edit, service restart or automatic background notification is scheduled. Private publication/readback are separate subsequent receipts.

@@ -1,0 +1,5 @@
+# Scope-wording and literature-message provenance
+
+A3 changed its initial002 first-open-arrow paragraph before final binding. The author recorded the old/new SHA and words in RESEARCH_LOG. M's first reconstruction attempt used the flattened logged words and failed to find the line-wrapped text; that tool return is preserved. The second attempt explicitly reverses the three observed lines and writes a reconstructed version only if its bytes match the recorded old SHA. Its actual return governs success. Neither author current bytes nor old sources are modified. This is not a claim of contemporaneous pre-edit capture.
+
+The public literature screen was sent by M in A3_followup002, not newly supplied or authorized by the human user. A3's log phrase 'User report of M public primary screen' describes the incoming message channel imprecisely. Actual provenance is M author-side search context, not an independent reviewer, ROOT mathematical acceptance, or new human authorization. The paper is not a dependency of A3's mathematics.

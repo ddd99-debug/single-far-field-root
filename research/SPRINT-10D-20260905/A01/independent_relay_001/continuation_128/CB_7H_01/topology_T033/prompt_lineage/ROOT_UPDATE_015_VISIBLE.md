@@ -1,0 +1,5 @@
+# Actual visible ROOT quota observation
+
+> Actual supported quota update01:32:31Z: weekly used70%, remaining30%, ordinaryUsageAllowedtrue; secondaryUNKNOWN. T0used15, shared delta55points, not task/perrole attribution. No reset, only future reset timestamp1-second jitter. With conservative unchanged review19.55/close5.95 reserves, unallocated discovery margin is4.5points. The single bounded static complementary author requested015 must fit this finite remaining discovery slice; no extra discovery group or second author. Preserve capacity for checking any genuinely new result and final readback. Next supported sampling01:53–02:03 or a real boundary; same420minuteclock, no reset/config/nextbatch. R4 report is now present; ROOT is reading its complete761lines, not claiming actual completion from presence.
+
+Source: actual visible ROOT delegated message, not a new M account query. R4 completion is independently established by M's actual FINAL_R4_wait003_return and normal-close return, not by file presence.

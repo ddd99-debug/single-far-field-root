@@ -1,0 +1,4 @@
+# ROOT timestamp precision qualification
+
+Preserve all original records. The hand-entered time2026-10-08T00:12:10Z on USAGE_OBSERVATION_010 is an approximate label, not an atomic timestamp returned with the account data. That actual usage read occurred after the supported clock observation00:11:53Z and before the supported clock observation00:13:30Z. Its actual values are55%used,45%remaining, ordinary allowed, resetsAt1791948531. No stronger second precision is claimed. The interim RESUME label00:17Z and checkpoint label00:14Z are also hand-entered minute labels; precise later status observations supersede them, without changing the original bytes or mathematical state. Observations011 and012 are bounded by the clocks called immediately before their usage reads, with subsecond/tool-call delay understood. T0/HARD_END are the original recorded actual stage boundaries and have not changed.
+

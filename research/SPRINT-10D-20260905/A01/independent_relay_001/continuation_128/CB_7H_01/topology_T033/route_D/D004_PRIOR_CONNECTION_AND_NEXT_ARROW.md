@@ -1,0 +1,7 @@
+# D004 — targeted C068 substitution and why strict descent is not selected as main bridge
+FULL read inputs/c107/corpus_text/690974d442c2316cd8bfd7b91b2c8c91885a408b.txt (14166bytes), the P2b_CORE. Its referenced full foundations are NOT independently FULL read by M in this stage and are not imported as opaque premises. Current C006 independently spells out its own cutoff/compact-form argument.
+
+The old proof connects a finite group of added balls by positive smooth tubes, uses log-capacity cutoffs, strong recovery in fixed Dirichlet spaces, the complete outgoing form and fixed-prefix uniform invertibility. It pays complete physical source/field convergence O(1/sqrt(|log delta|)); old main materials remain disconnected from that added component. Its diagonal shield construction can drive observables small while reach collapses and a channel closes. Constants are not uniform across the expanding family.
+C006 adds an actual material root and targets the complete pair farfield objective; C009 corrects which exposed member is modified. These are scope differences, not evidence of a new full control mechanism. C007's lower energy cost applies only to its fixed illuminated neck; not a farfield lower bound or general obstruction.
+Consequently D002 sign + standard bulb + old-type thin connection does not supply a controlled near-root or legal terminal limit. The first next useful test must concern a complete target-aligned ensemble with its genuine nonlinear/strong costs, not another smaller tube or isolated strict decrease. No old acceptance inherited.
+
