@@ -1,0 +1,14 @@
+# ROOT boundary regularity check for the frozen finite-cell object
+
+AUTHOR clarification of a consequence of the existing hypotheses; not a new mechanism or a claimed extension of either cold verdict. The frozen packet is unchanged. This note was written after ROOT read the first R1 initial report, and does not pretend to be independent of that exposure.
+
+The frozen statement explicitly requires a genuine zero Dirichlet trace on the whole smooth target wall. R1 reads that clause in its ordinary trace sense and notes that H1_loc of the open exterior alone would not supply such a trace. Independently of that convention, the actual finite-cell hypotheses provide boundary-local Sobolev regularity as follows.
+
+Choose a compact ball enclosing the entire target wall and both donor walls. Each ACTUAL donor U_j is smooth up to its own whole smooth boundary, and its function and first derivatives are bounded on the compact portion of its closed own exterior. Values inside its material are never used. Let M_j be these actual finite bounds, not a uniform bound over arbitrary geometries. A finite set of constant coefficient rows has a finite maximum absolute row sum.
+
+On every representation cell in the target exterior the analytic V and its first derivatives equal the stated constant combination of the available donor fields and derivatives. Hence on the dense union of cells in the compact target-fluid portion they have a common finite bound depending on those actual M_j and rows. V and its gradient are continuous at every interior target-fluid point by the whole weak PDE. The same bound extends by density throughout that portion. It follows that V has bounded first weak derivatives on every smooth target exterior collar and belongs to H1 there; in local one-sided Lipschitz charts it has the ordinary boundary trace. No field is extended through a donor solid, and no new-domain inverse or uniform response estimate is assumed.
+
+The printed whole-wall zero trace then supplies homogeneous Dirichlet data, and usual local smooth Dirichlet regularity makes V smooth to the target wall. Thus the physical identification/Green identity can be read with explicit ordinary trace regularity paid by existing finite cells and actual donors. This is a proof-reading clarification of the present object, not a general assertion that an arbitrary H1_loc solution with a pointwise almost-everywhere zero limit is physical.
+
+No quantitative bound useful for full-wall correction follows: the actual M_j and maximum rows may be large, and are not estimated here. This adds no target, near-root, protected range or terminal CB/SC contribution. If used as a separate carrying argument beyond the frozen proof, its author status and exposure must remain visible rather than silently inheriting a cold verdict.
+

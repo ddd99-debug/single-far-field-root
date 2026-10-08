@@ -1,0 +1,13 @@
+# Author C attempts and exact failures
+
+1. Ordinary overlap coefficient changes: full value and normal cancellation implies componentwise linear dependence. This is standard reuse, not progress or a proof of global coefficient constancy. Hidden overlap components remain distinct.
+2. Local row normalization: the initial row-sum-one subclass was too restrictive for bounded cells. M002 and C002 remove it. Original incidence is global. The final scoped result permits arbitrary complex bounded-cell coefficients.
+3. Literal open-domain coverage: FIRST_NONAUTOMATIC.md initially demanded G_2 subset G_D union G_(S D). C002 corrects this append-only: seam points can be accessible only through one-sided traces. Complementary planar material halves with odd reflection give an exact local counterexample to that coverage assertion. Cell interiors still require availability. C004 excludes this loophole only for its own explicitly transverse geometry, using closure(D intersect S D)=closure(D) intersect closure(S D).
+4. Odd planar filling: actual value and normal sources cancel with coefficient -1, proving a local analytic continuation. A finite exit or entire new zero wall is missing. Retained exposed old wall patches are subject to complete C033 rigidity. No local reflected notch is claimed to be a different CB pair.
+5. Tilted reflection aperture: C003 computes a complete hidden common-fluid chamber and actual wall edges. The normal angle varies; actual proportional fields would force it to be rational and constant. This rejects the concrete handoff. C004 strengthens the same test to no target-fluid entry into old material. It is an OLD-METHOD APPLICATION/CALIBRATION of C077, not new main coverage, and no further angle variants are pursued.
+6. Whole reflected-material replacement: C005 shows full closure on G_(S D) forces the actual U_S and consequently its entire exterior equality with U. A proportional hidden germ does not pay this endpoint.
+7. Closed separator/component swapping: C084 R3 is conditional on an already actual equal-data pair and selects complete material components. It retains each old hidden pocket whole, does not split a connected CB material, and does not construct the first pair.
+
+No sphere radius/interior zero-wall extension of A's calibration was attempted. No numerical scattering, public private-candidate query, model helper, retry of denied tools or unrequested role was used.
+
+First main open arrow: an actual hidden-component proportionality with its real physical normal data that closes every edge into a lawful different complete CB material and fixed full output. The scoped no-entry test leaves ordinary second-zero-wall enlargement of its unchanged U outside its conclusion.

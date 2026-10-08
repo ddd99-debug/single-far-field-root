@@ -1,0 +1,9 @@
+# ROOT actual semantic reading scope
+
+ROOT read the complete immutable TASK bytes and matching MANIFEST, the actual current Goal/objective binding, current statement/proof and complete C033 dependency, M001–M009 actual analysis, the explicit cup and multiple-copy/source countertests, both initial reports in full and their full read/exposure/hash bindings, actual role dispatch and completion/normal-close receipts, and final lead scope/coverage/RESULT/RESUME. ROOT read both complete C084 R3 S/P for targeted comparison. C066's statement was read; its optional full proof was not semantically read by ROOT. Neither cold reviewer read optional C066. No independent coverage of that noncarrying comparison is claimed.
+
+R1's pre-binding inline formatting pass is separately recorded; no mathematical or packet byte changed. ROOT read its initial full semantic report, formatting log, final binding and complete current report; the bound current hash controls adoption. R2's first concurrent read-log omission was repaired by a sequential full proof reread and is disclosed. No missing transport event was fabricated.
+
+ROOT's reverse-existence and boundary-regularity notes are author scope clarifications with explicit exposure, not cold-reviewed added theorems. The genuine complete physical Dirichlet trace scope already required by packet002 and both reports is retained. No singular almost-everywhere boundary-value version is adopted.
+
+All selected current artifacts and exact bindings are machine-read and checked with the unchanged privacy guard; these checks are not semantic proof by themselves. Old T035's entire protected file set is checked unchanged, without rerunning its mathematics or two cold reviews. No worldwide or whole-corpus firstness is established. No private full turn stream, hidden reasoning, account/token data or configuration export is included.

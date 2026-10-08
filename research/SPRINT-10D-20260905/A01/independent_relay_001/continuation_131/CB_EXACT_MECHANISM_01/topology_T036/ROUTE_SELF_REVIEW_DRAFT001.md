@@ -1,0 +1,11 @@
+# Route self-review — pre-final, reports pending
+The task asked for actual fixed-plane complete field/geometry realization or a substantive same-mechanism static restriction, not a proof-count exercise. The lead and three authors tested exact two-copy handoffs, hidden smooth cups, actual three-copy traces, a tilted aperture, whole-fluid separators and actual complementary-source work. The old cup/tangent/angle restrictions were retained as reuse; they were not submitted as new physical coverage.
+
+The general packet002 implication is materially broader than the particular cup failures, but it has an essential limitation: for fixed distinct rigid-image donors, nontrivial target existence inside the filled envelope is equivalent to donor matching (M007 reverse calibration). It gives a conditional route constraint, not a solved realization problem or a cheaper constructive threshold. Its source-free weak target and complete zeros are assumptions. No inverse or near-root was demanded before these attempts.
+
+The hidden-source competitor was not abandoned after merely writing Green's identity: full actual parity, nonzero partial radiation, FF4 factor, complementary source and the mixed outgoing form were derived/attacked. The useful missing bound is on the SAME actual mixed real-kernel pairing. Positivity of full radiation cannot delete that term. An unspecified alternative survivor geometry supplies no positive data; enlarging a radius or cap would repeat an old mechanism.
+
+Correctness of the frozen implication is under two fresh nonauthor reviews, all authors having actually returned and been closed. The review cannot promote old application examples, M005/B008 source calculations, M007 calibration or arbitrary escape constructions. Fresh NOT_SUBMITTED; formalization NOT_FORMALIZED. Current state/range increment NONE; CB/SC UNRESOLVED.
+
+Exactly one recommendation after adjudication: safely close this researched finite mechanism boundary, retain the exact implication and failures, and start no automatic continuation. A separately authorized future exploration is not required to arrive with an inverse/near-root, but must supply actual new physical input before these same variants warrant further expansion.
+

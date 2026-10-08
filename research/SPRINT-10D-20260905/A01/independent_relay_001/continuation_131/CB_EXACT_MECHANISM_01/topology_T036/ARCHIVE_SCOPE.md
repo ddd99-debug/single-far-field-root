@@ -1,0 +1,7 @@
+# Private additive archive scope
+Only ROOT publishes. This lead performs no Git/GitHub/Goal/archive API operation. Current T036 mathematical originals, submitted packet002, actual independent reports when returned, exact visible role prompts/args/returns/closures, source bindings, scoped read records, failure scripts/returns and final integrity records are eligible for ROOT's private additive stage archive. This is not public release or a permission/config change.
+
+Exclude public full-text bodies, raw private app/session streams, hidden instructions, credentials, account/config records and unrelated historical live memory. None has been deliberately copied into current T036. The current packet's historical mathematical dependency originals are carrying/reuse evidence and remain intact locally; exact source paths/hashes bind them. Author LOCAL_ONLY flags, if any are added before seal, take precedence and must be inventoried exactly. The initial local-only inventory is empty based on current output content/flags; final sealing will refresh a separate exact inventory if needed.
+
+No old files, forks, index, canonical, C064, PR91 or prior frozen packet are modified. Failed draft_packet001 and partial review_packet001 remain evidence, explicitly unreviewed; the review target is ONLY packet002 unless a separately bound repair is made. Global/legacy request statuses are not inferred from local closure.
+

@@ -1,0 +1,9 @@
+# M009 — noncarrying trace-regularity author clarification
+ROOT supplied the argument in visible steer004; no external file was accessed. Independent lead reconstruction below is AUTHOR_RESEARCH, not part of the frozen packet002 cold coverage and not needed to widen the adopted genuine Dirichlet-trace scope. No statement/proof packet byte is edited, no reviewer is reopened and no extra theorem is submitted.
+
+For one fixed actual pair choose a ball containing all donor and target walls plus a margin. Each actual U_j is smooth on its own exterior up to its smooth zero wall. A finite cover of the compact own-fluid closure in that ball gives finite C1 bound M_j. This does not evaluate it in material. Let C=max_alpha(|c_alpha|+|d_alpha|), finite because there are finitely many constant-cell rows. On every available cell in the ball, the exact equality and differentiation within the open cell give |V|+|gradV| <= C max(M0,M1). Any zero coefficient needs no value of its unavailable field. V is interior smooth throughout G_T by the whole weak PDE, including seam complements. The union of cells is dense, so this bound extends by continuity to every point of G_T in a slightly smaller ball.
+
+Thus V and its classical/weak first derivatives lie in L2 of every bounded target-fluid boundary collar; finite volume and the bound give ordinary local H1 up to the smooth wall. Smooth collars have the usual Sobolev trace. The separately required whole zero trace is then interpreted in that ordinary sense; Dirichlet regularity applies. Constants are fixed-state finite constants, not a uniform response/inverse estimate, an actual target construction or a protected range.
+
+This verifies the proposed consistency check at author level. Final adoption remains the exact packet002 under the ordinary genuine zero-Dirichlet convention used independently by both reviewers. This note supplies no inherited review for stronger singular-trace or variable/infinite-row variants.
+

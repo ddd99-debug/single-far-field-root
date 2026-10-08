@@ -1,0 +1,2 @@
+# Directed search (noncarrying)
+Actual web search: generic isospectral/isoscattering Euclidean obstacle transplantation and Band–Sawicki–Smilansky scattering matrices. arXiv:1007.0222 and1110.2475 abstract/search excerpts read; no full theorem/proof imported. Graph conjugacy is only a lead and does not pay physical Euclidean complete output. No private candidate text queried. No public full paper downloaded. Search output is not proof. Author searches must be accounted separately.
