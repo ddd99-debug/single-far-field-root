@@ -1,0 +1,13 @@
+# Complete dependency and evidence boundary
+
+Read STATEMENT, PROOF and GEOMETRY fully. The carrying originals are corpus/lead/M001 and M002; full A angular proof/extension and both scripts; full B CARRYING_HIGH_MODE_PROOF; full T025 PROOF_A with endpoint supplement and normalization statement. T034 full originals are supplied for exact predecessor/normalization comparison, not acceptance. The proof reconstructs the required forward/separation, radial, tail, output and path chain. No existential old DtN constant is a numerical certificate input.
+
+The complete machine inputs are all18 actual angular MODE files. The integration scripts and actual RESULT/RADIAL_MODE returns supply exact rational numbers; audit/reproduction, not file labels, establishes their relation. ALL finite/output intervals, both interfaces19/20, high-n>=18 and ordinary-N20 tails are carrying. The optional B n>=12 and N24 variants are NOT imported. Output degree64 means64/65 by parity. Run001 failed; run002 is a precision-only repair with the same fixed object/order.
+
+The new proposed increment relative to supplied T034 is the actual full-error positive Theta enclosure and paid finite growth, not standard spheroidal series, band algebra, rigid transport, old confocal exclusion or a new matched state. Broad novelty UNKNOWN.
+
+Proof-only files contain original AUTHOR_RESEARCH labels and possibly generic references to a later verifier. Record this exposure; do not treat it as a verdict or instruction. Current known-denied verifier remains NOT_SUBMITTED and is not retried. No reviewer/peer/root acceptance report is included. No Lean claim.
+
+Reproduce safely by copying corpus to your OWN review directory, then execute the existing bundled Python on the copied scripts/integrate_certificate_002.py. This writes copied lead/certificate002 only. To reproduce A, run copied authors/A/angular_certificate.py then angular_extension_12_17.py; compare exact MODE bytes/values and integration rational result fields. Runtime timestamps in aggregate output may differ. Do not alter this frozen packet. The installed interpreter path is C:/Users/dell/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe; this is an existing-runtime path, not an installation or permission workaround.
+
+Standard functional dependencies: compact selfadjoint spectral theorem/minmax, smooth exterior outgoing uniqueness/Rellich and elliptic traces as reconstructed T025, elementary exact Bessel/Legendre recurrences, convergent series, Cauchy formula and Taylor theorem. DLMF radial-series prior was consulted for provenance; it supplies no numerical constants and is not a missing proof black box. No public/private remote theorem service is used.

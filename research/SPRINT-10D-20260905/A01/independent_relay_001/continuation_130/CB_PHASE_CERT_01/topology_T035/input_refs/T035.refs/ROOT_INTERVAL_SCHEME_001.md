@@ -1,0 +1,16 @@
+# ROOT exploratory interval scheme, not a proved dependency
+
+This is an OPTIONAL concrete certification proposal for the same fixed actual object, not a accepted premise or mandatory route. If one defensible scheme is already selected, keep it rather than switching for a sign. No floating scattering or geometry scans are suggested.
+
+Full relevant T025 source read here: authors/A/004_GLOBAL_PROLATE_LINE_SOURCE_REALIZATION.md and review_packet005/PROOF_A.md. They provide exact actual projections and source existence, but C_(a,f), D_M and the fixed-geometry DtN norm in their tail estimates were NOT numerically enclosed. Those existential constants cannot certify the current sign.
+
+Possible finite coefficient method:
+1. For c=2 expand real regular angular S in UNnormalized ordinary P_l. Multiplication by mu uses exact rational coefficients (l+1)/(2l+1), l/(2l+1); A=L+4mu^2 is a rational tridiagonal matrix within parity, selfadjoint with weights2/(2l+1). Infinite actual eigenvalues lie [n(n+1),n(n+1)+4]; same-parity intervals are separated. Finite exact Sturm/Ritz plus a rigorous residual/full tail and gap argument might certify actual lambda and the angular coefficients. Never use an unenclosed floating eigensystem or infer the whole tail from the finite matrix.
+2. If u(mu)=sum u_l P_l(mu), exact incident projection is I_u(xi)=2 sum u_l i^l j_l(2xi), with N_u=int u^2=sum 2u_l^2/(2l+1). End value s_u=sum u_l. A candidate outgoing series (NEEDS independent full proof of convergence, ODE, branch and normalization) is
+H(xi)=(2i/s_u) sum_l u_l i^l h_l^(1)(2xi), xi>1.
+For m=0 this agrees with the usual spheroidal radial spherical-Bessel expansion in principle; do not accept it from this note. Its apparent high-l convergence ratio is xi^-2 per2-degree step, so actual xi=5/4 is 16/25, xi=3 is1/9. These ratios are asymptotic diagnostics ONLY until an explicit all-tail majorant is proved.
+3. If this representation is valid, the same ACTUAL F_j is -8pi sum_n [I_{u_n}(a_j)/(N_{u_n} H_n(a_j))]u_n(mu), in the project s=e^(ir)F/(4pi r) convention. Therefore ordinary orthonormal coefficient is -8pi sqrt(2/(2l+1)) sum_n I_u(a_j) u_l/(N_u H_n(a_j)). Check every factor against T034; no independent densities/free radial phases.
+4. At fixed arguments2a_j=5/2,6, j_l and h_l can be computed from exact finite polynomials and rational sin/cos enclosures. Need explicit nonzero H denominators, all angular/radial tails and outer n tail. A high-n lower bound might be possible using the aligned leading spherical-Neumann terms and angular coefficient recurrences; this is UNPROVED, not a supplied tail bound.
+5. Do not let radial cancellation or forward angular recurrence produce fake narrow intervals. Stable continued fractions/residual enclosures and exact rational interval arithmetic may be necessary. One bounded finite order with provable global tail, not an open-ended order scan.
+
+The above only identifies where explicit numerical constants could replace the unpaid T025 existential ones. It supplies NO Theta sign, NO paid coefficients, NO response inverse and NO geometrical state increment. Either prove the required pieces within the real remaining window or list the first precise unpaid ones.

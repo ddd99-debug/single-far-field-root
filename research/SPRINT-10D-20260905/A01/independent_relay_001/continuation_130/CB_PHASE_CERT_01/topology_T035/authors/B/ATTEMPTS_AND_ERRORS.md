@@ -1,0 +1,15 @@
+# Attempts, actual errors and read qualification
+
+The first grouped mandatory-source read was truncated in the combined tool rendering. ACTUAL_RESPONSE_AND_FAILURE was visible in full; B008 and C005 were subsequently reread in a separate bounded call with their complete text visible. The broad filename inventory was truncated and was replaced with targeted inventories; unseen filenames were not treated as read mathematical content.
+
+B001 supplied an explicit n>=18 denominator and response-tail majorant. At lead request, B002/B003 strengthened the analytic Neumann argument and paid finite n12..17 omitted-mode bounds. The latter is a successful bounded author variant, but lead selected the existing integration002 finite head0..17. The n12 variant remains an UNUSED attempt, as does the optional N24 output estimate. No geometry was scanned and no floating scattering was run.
+
+The first fixed_neumann12 run completed but its PowerShell comma syntax packed two labels into one Assert invocation. Inspection of the returned JSON revealed that malformed check record. Its exact source is preserved as fixed_neumann12_v1.ps1 and its return as fixed_neumann12_RETURN.json. The check list was repaired to two separate Assert calls; fixed_neumann12_RETURN_v2.json explicitly records both y12<-L12 and y13<-L13 at both fixed arguments. It is an auxiliary exact check; the all-n carrying proof uses the analytic series argument and does not inherit a false acceptance from the first run.
+
+The exact_bounds script developed through three local versions; all three actual returns remain. The fully saved and reproducible final source is exact_bounds_v3.ps1, identical to exact_bounds.ps1 at freeze. Earlier mathematical assertions are a subset of this version. First-version byte hashes were not captured at the instant of their runs; no historical byte identity is invented. There were no shell process failures in these arithmetic runs.
+
+The supplied ROOT_EXACT_CHECKS_003 source, complete return and binding were read fully. Its positive conclusions are author computation, not an independent verdict. Its code implements exact rational Taylor bounds and outward dyadic recurrence; this lane does not rerun its broader through41 computation. This lane's own auxiliary recurrence stops at13 on the same two arguments. The carrying n18 proof does not depend on the root's n40 check.
+
+Both integration Python scripts were visible in full in the grouped read. The large integration002 RESULT.json rendering was truncated among the coefficient arrays. Only its displayed metadata, formulas, reported intervals and tails were inspected, and the complete file is byte-bound for the lead/auditors; this lane does NOT claim a full inspection of every coefficient array or A's eigenvalue arithmetic. The mathematical finite-head certification remains A/lead and independent-audit scope.
+
+No public retrieval, memory tool, model test, service change, account action, Git action, Goal action, new role or filesystem write outside the assigned B output directory occurred.
