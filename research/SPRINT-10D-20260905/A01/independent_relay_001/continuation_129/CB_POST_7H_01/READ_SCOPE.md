@@ -1,0 +1,11 @@
+# ROOT semantic and byte scope
+
+The fixed task and manifest were fully read and byte-verified without checking out the task branch. The rh-workflow actual skill and applicable repository instructions were read earlier in this same execution.
+
+Current scope: all carrying-looking numbered author/lead arguments and final failure chain were read as AUTHOR_RESEARCH. All returned author completion/close records, role/source/request bindings and final integrity were checked. Hash enumeration is not a semantic reading of every generated record, nor an independent proof verdict. Remaining M002/C003 and the exact request record were fully read at closeout, after recovering two incorrect guessed filenames. Original author and ROOT tool/path errors remain separately recorded.
+
+Historical scope: complete T025 packet005 statement, proof, endpoint detail and contribution map; complete T033 final_candidate002 statement, read order, source-chain proof and signed sphere moment were read for scoped reuse/comparison. The signed sphere moment is not transplanted to this object. T033 DEP_C090_C091 was read ONLY for the FULL C090 statement/proof, source lines223 through end. Preceding C091 proof lines1-222 were not read or made a premise. Its whole original containing file is copied exactly for provenance, with this partial semantic scope explicit. Full old baseline RESULT/timing/RESUME and native outcome/review/bridge/state records were read for startup outcome, not a new verdict.
+
+No full-corpus re-audit or world-first claim. Current author A/B/C are research authors, not independent verifiers. No two reviewers were dispatched, because no mature new useful-response carrying object was adopted. Historical fresh service boundary was not probed again; no current rejection/acceptance is fabricated.
+
+One native metadata original contains a field excluded by the existing privacy guard and stays LOCAL_ONLY. All mathematical documents and other selected native evidence are exact copies. The explicit safe projection states the omitted key and original hash, never claims to be the raw original. Original native checksums intentionally still name that local-only record; archive curation maps selected and excluded files separately.

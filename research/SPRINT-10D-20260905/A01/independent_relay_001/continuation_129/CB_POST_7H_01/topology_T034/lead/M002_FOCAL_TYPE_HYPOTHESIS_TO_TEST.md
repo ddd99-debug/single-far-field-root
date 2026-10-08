@@ -1,0 +1,13 @@
+# M002 — one concrete alternative to a bare modal-sign sum
+
+AUTHOR PROPOSAL ONLY. This records a question for the existing SAME-pair source analysis, not a new theorem, changed geometry, source freedom or extra role.
+
+M001(M3) shows why bare rapid spheroidal coefficient decay cannot copy the sphere order proof: one angular eigenfunction already has exponential type f. Nevertheless the exact same residual coefficients decay much faster than the physical normal coefficients. The finite Fourier transform eigenrelation suggests testing a SUPPORT/TYPE distinction, with all constants and hypotheses proved rather than inherited.
+
+Let Q_j=M_j q_j be the actual weighted normal, A_j=M_j a_j the actual adjoint weighted normal, star denote conjugate reflection in the real angular variable, and minus reflection mu->-mu. The stationary equation is the undivided entire candidate identity Q_j A_j+Q_j^* A_j^*=0 if the relevant entire continuations are actually established. The actual small outgoing-imaginary correction E_j=Q_j^*-Q_j,- and A_j have extra radial/source decay. Can their inverse finite-Fourier coefficients be proved to give analytic real focal-interval densities, while Q_j has a strictly larger exact Fourier support/type tied to the actual wall?
+
+This is not granted by coefficient decay. In particular a Paley-Wiener conclusion for Q_j requires both whole complex growth AND control on the real angular axis; an order-one bound alone is insufficient. The inverse densities may be distributions rather than L2, or support may not be a real interval. Any endpoint noncancellation must be paid for the SAME physical Q_j, not arbitrary functions.
+
+The potential test is exact elimination as in the sphere proof, followed by support convolution rather than order separation. For b=A_j, the bracket b b_- - b^* b_-^* and the source-correction products appear. If these are actual Fourier transforms of analytic compact interval densities, a nonzero bracket might have forced full support; an exact support theorem could then prohibit the stationary identity. Every italicized implication is currently UNPROVED. Standard Titchmarsh or Paley-Wiener may be used only with their exact needed hypotheses/read proofs, or derived directly for this particular analytic-density class. No bare appeal to generic exponential type is allowed.
+
+This is a bounded alternative to test on J034/v1 after the actual modal sign screen, not a reason to start another geometry or a review. It is useful only if it yields a new SAME-source whole-wall constraint or a paid real direction. If normal continuation/type or density support fails, preserve the first failed arrow and return to the most informative actual response rather than expanding conditional notation.
