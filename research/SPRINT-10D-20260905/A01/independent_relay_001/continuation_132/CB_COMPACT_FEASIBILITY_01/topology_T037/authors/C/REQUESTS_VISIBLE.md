@@ -1,0 +1,36 @@
+# Visible request and execution scope
+
+This records visible user requests only. No hidden transcript, private reasoning trace, credential, account state or unrelated data has been exported. TASK_EXACT.md and MANIFEST_EXACT.json are byte copies of the bound local task and manifest, not substitutes for an unavailable machine dispatch envelope.
+
+Initial visible role: fresh independent AUTHOR C for CURRENT T037 / CB-COMPACT-FEASIBILITY-01, requested gpt-6-astra with reasoning_effort ultra and fork_context=false, no descendants, same lead/Goal. Assigned output is this C directory. Actual backend/model identity remains UNKNOWN. Raw machine dispatch request/return IDs were not exposed in this context and are MISSING; none are fabricated.
+
+Earlier steering scope, recorded as a summary rather than invented verbatim history: check original signs and source, targeted C088/C091/C095/T033/T035 through C107, actual fixed-band inverse cost, antipodal fixed-protection and envelope calibration, then prioritize A003's source-correlated growing degrees. Do not generalize one-wall/fixed-band trials, the O(a^-2) collar, or protected odd-map failure. The current small finite task supersedes old timing/routing/memory-retry instructions. This historical prompt capture is PARTIAL; the complete local T037 task and twelve exact references were read FULL and are separately bound.
+
+## Latest essential requests, verbatim from visible messages
+
+> Root scope correction received: highband fourcontrols O1/a does NOT lie in B003 fixed exp(j/4)(1+j)^4 ball automatically. Define a NEW, transparently named finite-fourmode protected family for one fixed sufficientlylarge n, not same B003 Kn; increasingN costs unproved. Current quota rootread91%, reserveclose/review; prioritize single actual nonlinear proof/failure, not expanded calculations.
+> Lead analytic suggestion to test, NOT premise: for m<=O(sqrt a), exact outgoing T_m = i-1/a - i*m(m+1)/(2a²)+O(a^-2), uniformband (check sign). Second derivative z=2hT(hQ)+2h²Q/a cancels -1/a. Leading2i h²Q has B=(A1+3A0) gain1/a by same source lemma for polynomial h² degree2J. For ΔS correction, move Δ offQ under actual angular integral using selfadjointness; B-functional kernel 1+μ/H1. Leibniz yields B[hΔh] plus L0 of h²Δμ and 2h∇h·∇μ, with physical1/a² paying OJ². Possible scaled B'' boundO1, while crude absolute q coefficient estimate loses it. Need exact remainders, all source and higher derivatives. Whole PDE remainder still B's task. Do not infer success from this suggestion.
+
+> IMPORTANT concrete potential closure, lead/M003_WEIGHTED_SOURCE_TAYLOR_GAIN.md saved. Weighted norm ||q||*=sup|q_l|/(2l+1)<=1/a. Exact positive Gaunt+duality makes multiplying Pj norm<=1; reverse lowoutput paths bound ALL intermediate modes<=L+mJ. Thus low mth Taylor coefficients O(1) for unscaled A, scaledG O(a) adequate for m3,4. Hessian: z2=2i h²Q+2h(T-i+1/a)(hQ); T-i+1/a=O1/a onJ~sqrt a band, weightednorm pays remaining term scaledG O1; leadingh² term gets A003 firstsourcegain degree2J. So may need only Hessian gain, not full fourth-order symbolic cancellation. A please reconstruct/assemble low coefficients + actual Brouwer/contraction step (derivative of remainder if needed or degree). B full-mode H1 fifth-order wall error O(a |z|5) with actual explicit multipole annulus; G errora³|z|5 enough. C independent weightedGaunt, actualcomplex remainder, finitegeometry and old/new K attack. This is unproved lead input, not acceptance. Preserve mistakes/first unpaid arrow if any.
+
+> Please FULL read M004 and A006 now for explicit dangerousproof gaps (not nonauthoracceptance). Need complete originalsource/annulus/poles/H1remainder+degree root and NEW Kfour protection. Then targeted nearest C088/C091/T035 etc exactscope for finiteN1 nonstandard highband gain, no worldwidefirstness. All claimsfiniteNonly; no fullnearroot. A handles boundedH2followthrough, B fullfield. Authorfinal ought preserve diagnostics and specify whether anycarryingarrow unresolved. No need furtherexclusionvariants. Quota91rootread preserve reviewcapacity.
+
+> Actual rootquota94% read14:29:32Z, stricterresource boundary. NO new directions/followups beyond current essential proof. Please finish/save current complete module or exact firstgap, source/read scopes, actual toolfailures, taskresult/briefFINAL status, then NORMAL RETURN. B: complete fullwallremainder audit ofM004 essential; C: dangerousgap/finiteK/prior audit essential. Do not expand secondaryenvelope/spectral/oddmethods. Mark authorstatus, not review. I will wait actualcompletion beforeclose; do not selfclose/kill. Settle currentqueuedsteers in final scope.
+
+> B007 completefullwall module now saved. Please finish essential attack of A006+B007+C008 and actualKfour (notB003), save scope/prior/currentresult and NORMAL RETURN atsafecompletedboundary. Need preserve technicalEPERM exactfailure, no newretry. Only concretegap matters; no more variants. Lead independently reconstructed constants and methods; that is no acceptance. Two freshcoldcontexts onlyafterallauthorsclosed.
+
+The intervening visible lead full-tail proposal was also received and settled by C010/C011. Its full verbatim byte capture is not represented here; its mathematical proposal is explicitly present in the fully read M004, and is not treated as authority. No message to another chat was sent by C, and no new role was launched.
+
+## Operational failures and exactness limit
+
+FAILED_EXECUTIONS.json preserves the earlier saved requests and diagnostics, including the module import EPERM at realpath before the mathematical body executed. exact_two_wall_asymptotic.mjs remains the unexecuted source. Neither denial was retried or bypassed. No successful return or computed algebra output exists for that source.
+
+The earlier saved JSON is a diagnostic record, not a verbatim complete tool-stack export. A complete original stack/raw return is MISSING in this author archive and is not reconstructed from a paraphrase. No hidden transcript was sought to fill it. These operational failures do not establish a mathematical failure.
+
+Memory/search/verification services known denied were not retried. No native memory was initialized; local author files supply the permitted persistence. No verifier was submitted, no Lean run occurred, and no independent final review is attributed to this role.
+
+Final visible closure request, verbatim:
+
+> Frozen review_packet001 now exists (S/P/full carryingB007,C008,B004mathsections). Rootactualquota95%; stop expanded discovery. Your essential current proof already saved(A008nextoutput/C010fullwall). Please save concise finalRESULT/readscope/prior caveats/requeststatus and NORMAL RETURN now atnearestsafecompletedboundary; no additionalproofvariant or repeatedcompleteaudit. No need readfrozenpacket beforeauthorreturn. Your pendingqueuedsteers resolved by scopedfinal, not extra work. Need authorcompletedthenclose before2freshcoldreviews. B alreadycompletednormalclosed. Preserve exactfailedcommands. No selfclose.
+
+Disposition: complied; new frozen review packet and A008 not read. No further mathematical variant or audit performed. Source/input binding and output hashes saved; normal return, no self-close API.

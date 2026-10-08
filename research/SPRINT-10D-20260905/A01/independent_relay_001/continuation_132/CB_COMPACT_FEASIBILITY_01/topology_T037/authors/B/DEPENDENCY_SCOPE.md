@@ -1,0 +1,11 @@
+# Dependency and acceptance scope
+
+- **Author identity:** B, native request returned agent_id01a11bc8-3564-7e52-a869-bba92d86e0cf, nickname Herschel. Requested gpt-6-astra/ultra, fork_context=false. Same parent mathematical lead/Goal as instructed. Backend/Fast/global queues UNKNOWN. No descendants.
+- **Current inputs:** full T037, current USER_TASK/MANIFEST/BINDING, and every one of the twelve exact bound reference paths. All twelve reference hashes matched. Old times/routes and audit labels are historical. No C033 common-wall premise is used in the current B proofs.
+- **Mathematical imports:** basic smooth exterior Helmholtz Dirichlet existence/uniqueness and Green representation; elementary spherical Bessel/Legendre/harmonic identities. The nontrivial quantitative estimates used here are explicitly derived in B003–B006. There is no imported nonstandard theorem with unexamined hypotheses.
+- **T035 targeted reading:** M002 finite Hankel polynomial and complete-series provenance; packet002 PROOF and DEPENDENCIES read for normalization/scope. No actual spheroidal certificate, coefficients, eigenvalues, prolate lower bound or cold acceptance is a premise for the spherical/radial results here.
+- **Lead current records:** exact low Jacobian source and output read; actual Newton output/note read; M002 antipodal proposal read. These are current author context. B independently reconstructs the full transfer; no peer vote is an argument.
+- **External search:** generic public special-function and star-shaped-scattering queries only. DLMF search extract was a provenance hint. Exact paper fetches failed; no paper theorem is used. No private construction was sent publicly.
+- **Evidence:** small standard-library rational checks verify l0..6 polynomial identities and one exact split of the geometric series. The proofs for every l are analytic, not extrapolated from these checks.
+- **Acceptance:** AUTHOR_RESEARCH only. Independent nonauthor review NOT_REQUESTED by B; verifier NOT_SUBMITTED; memory service NOT_INITIALIZED and not retried; Lean/Horizon NOT_FORMALIZED. No CB/SC or canonical promotion.
+- **First open arrow:** actual uniform lower radial derivative plus gradient budget on the selected antipodal tube, for application of B005's conditional quantitative exclusion.

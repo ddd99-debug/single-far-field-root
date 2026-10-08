@@ -1,0 +1,9 @@
+# Route self review and one next decision
+
+The finite compact family question was tested against the SAME actual original-plane source. Source-specific high-band real columns and complete nonlinear payment produced an exact finite Pi_1 zero in a family lawful independently of the equation. This is more than compactness/projection algebra or an arbitrary matrix. The large but finite a is chosen analytically; no floating scatterer solve/parameter scan or free complex illumination is substituted.
+
+Static attacks were useful on this same object: restricted low-degree control cost grows and old tiny protection balls do not cover the new displacement. They do not establish all-control impossibility. The actual signed Newton source is inward-leading; positive-height exclusions do not block the adopted construction. Old envelope two-copy/cup/donor variants are not revived. A complete proof module was retained for both exterior Green traces and whole wall, because finite coefficients alone were insufficient.
+
+The gain is finite physical feasibility in one fixed compact lawful ball-like pair family. It is not a full near root. Later degree-two upper estimates neither prove feasibility nor separation; indefinite parameter/dimension expansion would change the compactness question. First meaningful decision is actual Pi_2 feasibility or source-specific finite separation on the current Pi_1-zero set WITHOUT changing a/degrees first.
+
+Stop this finite batch now. Both cold reports support only the finite theorem; no automatic next task follows from a scoped correct. Whole-CB/SC uniqueness, arbitrary comparison geometry and a complete physical counterpair remain open. Correctness, targeted novelty, actual state gain and terminal contribution are reported separately. Global/world firstness UNKNOWN; upload is not acceptance. Any next research requires explicit finite authorization.

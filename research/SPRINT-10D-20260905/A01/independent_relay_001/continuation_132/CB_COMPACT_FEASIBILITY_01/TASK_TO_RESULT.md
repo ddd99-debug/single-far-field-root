@@ -1,0 +1,11 @@
+# Task / dispatch / result correspondence
+
+Input TASK+MANIFEST: input/, immutable c278c986df24c757239f2679a9c84283c96a594b; mathematical baseline 4c91b836ce3a5308da2066da9ff28c4045c95fd3. Unified T0/hard end and no-consumption-target ordinary intensity are recorded in runtime/WINDOW_001.json. Same topology Goal and main are 01a0fb2c-a632-7ac3-bb69-45d6ec7d9611. No new Goal or top-level context.
+
+ROOT -> SAME native main: actual MAIN_DISPATCH_001 plus FOLLOWUP arguments/returns in prompt_lineage. These are real user-visible dispatches and revisions, not reconstructed historical prompts. Main -> three independent authors: topology_T037/prompt_lineage and ROLE_REGISTRY. A addressed actual finite source response; B all-mode error/collar/cost; C static separation/topology and opposite-direction tests. Peak authors plus main four native contexts, not a backend request count. After a mature packet existed, two new nonauthor contexts read the SAME packet separately; both completed and normally closed. No automatic next batch.
+
+Finite proposal -> main carrying problem: actual four-mode response and nonlinear payment. Complete output projection is finite, while fields, original illumination, all whole walls and outgoing PDE remain infinite/physical. Standard compactness, source representation, rank-only arguments, antipodal calibration and conditional guard frameworks are preparation/reuse. Restricted low-degree expensive controls, insufficient old tiny collars, withdrawn unsupported constant and degree-two incomplete followthrough are preserved separately.
+
+Mature object -> independent reviews: exact nine-file packet hash binding; two actual complete initial reports/exposures, no inherited author labels. Noncarrying mass wording clarification separate. Service verifier issued0, pending0, NOT_SUBMITTED; formalization NOT_FORMALIZED.
+
+Review -> adoption: exact Pi_1 theorem only. All current mathematical source files are separately classified byte-for-byte; no raw corpus/private runtime export. Lifecycle -> actual main completion 15:12:35Z and same-Goal supported pause 15:14:38.232697Z. Private archive is additive sibling-only, original branch/fork/C064/canonical/PR91 unchanged. Remote immutable readback is performed after publication and recorded separately.
