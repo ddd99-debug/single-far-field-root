@@ -1,0 +1,407 @@
+# Orthogonal exposed-loop transport: candidate v1
+
+Author: max2. Execution backend: PHAROS. Status: AUTHOR_PROOF_ATTEMPT,
+NOT_SUBMITTED, NOT_FORMALIZED. This is not a fact and cannot yet be cited as a
+predecessor. Current TASK assigns the only initial submission turn to max.
+
+## Exact scope and proposed result
+
+Fix (k>0) and (d\in\mathbb S^2), and put (p(x)=e^{ikd\cdot x}).
+For (j=1,2), let (D_j\subset\mathbb R^3) be nonempty bounded open obstacles
+with one-sided embedded (C^\infty) boundaries \(\Gamma_j\), and connected
+complete exteriors \(G_j=\mathbb R^3\setminus\overline{D_j}\). Let
+\(U_j=p+s_j\) be their sound-soft total fields, with \(s_j\) outgoing, and
+suppose their complete complex far fields agree. All original walls and all
+true-fluid components are retained. Write \(E\) for the unbounded component of
+\(G_1\cap G_2\), and let \(\nu_j\) point from material into its own fluid.
+
+Assume \(\Gamma_1\cap\Gamma_2\cap\partial E\) contains a smooth embedded
+closed curve \(C\) along which \(\nu_1\cdot\nu_2=0\). Parametrize it by
+arclength \(s\in\mathbb R/L\mathbb Z\), choosing
+\(t=\gamma'=\nu_1\times\nu_2\). Set
+\[
+ \kappa_j=t'\cdot\nu_j,\qquad \tau=\nu_1'\cdot\nu_2,
+ \qquad X(s,x,y)=\gamma(s)+x\nu_1(s)+y\nu_2(s).
+\]
+The compact tubular chart exists for sufficiently small \(x,y\). In this
+particular chart the two original walls have unique graph descriptions
+\[
+ x=f(s,y)=\tfrac12\alpha_1(s)y^2+\tfrac16\beta_1(s)y^3+O(y^4),
+ \qquad
+ y=g(s,x)=\tfrac12\alpha_2(s)x^2+\tfrac16\beta_2(s)x^3+O(x^4).
+\tag{1}
+\]
+Thus \(\beta_1=\partial_y^3 f(s,0)\) and
+\(\beta_2=\partial_x^3 g(s,0)\), not unspecified curvature conventions.
+
+**Proposed proposition.** If \(\tau\) is nowhere zero on \(C\), then
+\[
+ \boxed{\int_0^L\frac{\beta_1(s)-\beta_2(s)}{\tau(s)}\,ds=0.}
+\tag{2}
+\]
+More precisely, the common one-sided normal Taylor jet has a least nonzero
+degree \(m\), which is even and at least two. Its term of that degree is
+\[
+ P_m(s,x,y)=a(s)\operatorname{Im}(x+iy)^m,
+\]
+where \(a\) is nowhere zero and satisfies the exact real-coefficient transport
+equation
+\[
+ \boxed{2\tau a'+\tau'a=\frac{m+1}{3}(\beta_1-\beta_2)a.}
+\tag{3}
+\]
+In particular its complex phase is constant along the loop. There is a single
+constant phase rotation of \(U_j\) for which the real and imaginary parts
+have two different constant even transverse orders \(m<n\) along \(C\).
+Each leading coefficient satisfies (3), with its own order in place of \(m\).
+
+Consequently, original pairs possessing such a loop with the integral in (2)
+nonzero cannot have equal far fields. This is an exclusion only for the stated
+subclass. Orthogonality already passes the old rational-angle condition; (2)
+uses third wall jets and variation of the normal frame. There is no simple
+eigenvalue or nonresonance assumption. General X and the original CB/SC target
+remain OPEN.
+
+CB connected material and connected whole boundary are not used in this local
+exclusion. They are part of the original class, but the proposition, if accepted,
+also applies to the larger class printed above. No assertion of world novelty
+is made.
+
+## 1. Lawful jets, without a reflected physical field
+
+Smooth Dirichlet regularity makes each \(U_j\) smooth up to its own wall.
+Equal full far fields imply \(U_1=U_2\) on \(E\): outside a sphere the outgoing
+difference has a spherical-harmonic expansion, each coefficient of which is
+zero by its zero far field; analytic continuation propagates this equality
+through connected \(E\).
+
+At a transverse point, local defining functions for the two fluid sides give
+a connected positive quadrant. Since the point is exposed, this local common
+fluid quadrant meets \(E\), and therefore lies in \(E\). All interior
+derivatives of the two fields agree there. Their continuous limits to \(C\)
+give the same full jet. Its coefficients depend smoothly on \(s\).
+
+One can name these jets using smooth extensions through the individual walls.
+Such extensions are only devices for Taylor's formula and need not solve an
+equation on the material side. The one-sided PDE and its differentiated
+boundary limits give the formal equation for the common jet. The zero traces
+on the two actual walls give both formal substitutions in (1). In particular,
+the second wall is not being declared a zero sheet of a physical continuation
+through the first material.
+
+For each nonnegative integer \(r\), let \(P_r(s,x,y)\) be the homogeneous
+degree \(r\) Taylor polynomial in \((x,y)\) of this common jet. The finite
+boundary-order argument in Section 5 ensures that the sequence is not zero
+for every \(r\) on the entire loop. Let \(m\) be its smallest nonzero degree
+as a section over the loop. All \(P_r\), \(r<m\), are identically zero, so
+all their \(s\)-derivatives also vanish. No convergent Taylor series is used.
+
+## 2. Exact tube Laplacian and the leading two terms
+
+The orthonormal frame satisfies
+\[
+ t'=\kappa_1\nu_1+\kappa_2\nu_2,\quad
+ \nu_1'=-\kappa_1t+\tau\nu_2,\quad
+ \nu_2'=-\kappa_2t-\tau\nu_1.
+\]
+Put \(h=1-\kappa_1x-\kappa_2y\), \(r^2=x^2+y^2\), and
+\(A=x\partial_y-y\partial_x\). Then
+\(X_s=ht+\tau(x\nu_2-y\nu_1)\), \(X_x=\nu_1\),
+\(X_y=\nu_2\), and the volume density is \(h\). Directly using
+\(h^{-1}\partial_i(hg^{ij}\partial_j)\) gives
+\[
+ \Delta=\Delta_{x,y}-\frac{\kappa_1\partial_x+\kappa_2\partial_y}{h}
+       +\frac1h(\partial_s-\tau A)\frac1h(\partial_s-\tau A).
+\tag{4}
+\]
+For example, the inverse metric has
+\(g^{ss}=h^{-2}\), \(g^{sx}=\tau y h^{-2}\),
+\(g^{sy}=-\tau xh^{-2}\); its normal block is the identity plus the
+corresponding rank-one block. This verifies both the sign and placement of
+the two factors in (4).
+
+For \(j\geq0\), write
+\(H_j=\operatorname{Im}(x+iy)^j\) and
+\(C_j=\operatorname{Re}(x+iy)^j\).
+The lowest equation is \(\Delta_{x,y}P_m=0\). Its two boundary values on
+the coordinate axes vanish. A homogeneous harmonic polynomial is a linear
+combination of \(C_m,H_m\); the value at \(y=0\) kills \(C_m\), and the
+value at \(x=0\) requires \(m\) even. Degrees zero and one cannot survive.
+Thus \(m\geq2\) is even and \(P_m=aH_m\), with a smooth periodic complex
+coefficient \(a\) not identically zero. This conclusion holds even at zeros
+of \(a\).
+
+At normal degree \(m-1\), (4) gives
+\[
+ \Delta_{x,y}P_{m+1}
+ =am(\kappa_1H_{m-1}+\kappa_2C_{m-1}).
+\]
+Since \(\Delta(r^2H_{m-1})=4mH_{m-1}\), and likewise for \(C_{m-1}\),
+the two wall substitutions determine the harmonic correction uniquely:
+\[
+ \begin{split}
+ P_{m+1}=a\big[&\tfrac14r^2(\kappa_1H_{m-1}+\kappa_2C_{m-1})\\
+ &-(m\alpha_2/2+\kappa_2/4)C_{m+1}
+ +(m\alpha_1/2+\kappa_1/4)H_{m+1}\big].
+ \end{split}
+\tag{5}
+\]
+To check the values, set \(\epsilon=(-1)^{m/2}\). Substitution in the first
+wall requires \(P_{m+1}(0,1)=am\epsilon\alpha_1/2\); the second requires
+\(P_{m+1}(1,0)=-am\alpha_2/2\). Equation (5) has exactly those values.
+Because \(m+1\) is odd, these two values fix both harmonic coefficients.
+
+## 3. The first resonant compatibility equation
+
+The equation at degree \(m\) is
+\[
+ \begin{split}
+ \Delta_{x,y}P_{m+2}={}&
+ (\kappa_1\partial_x+\kappa_2\partial_y)P_{m+1}
+ +(\kappa_1x+\kappa_2y)(\kappa_1\partial_x+\kappa_2\partial_y)P_m\\
+ &-(\partial_s-\tau A)^2P_m-k^2P_m.
+ \end{split}
+\tag{6}
+\]
+Terms containing \(h-1\) in the longitudinal part have degree at least
+\(m+1\), hence do not enter (6). The longitudinal contribution is
+\[
+ -(a''-m^2\tau^2a+k^2a)H_m
+       +m(2\tau a'+\tau'a)C_m.
+\tag{7}
+\]
+The right side of (6) is a linear combination of
+\(H_m,C_m,r^2H_{m-2},r^2C_{m-2}\). Its \(C_m\) coefficient is
+\[
+ c_m=\frac{am(m+1)}2(\alpha_1\kappa_2-\alpha_2\kappa_1)
+       +m(2\tau a'+\tau'a).
+\tag{8}
+\]
+Here are the cancellations in (8). The \(r^2\) term in (5) contributes zero
+to \(C_m\), because
+\(\partial_y(r^2H_{m-1})=-C_m+mr^2C_{m-2}\) and
+\(\partial_x(r^2C_{m-1})=C_m+mr^2C_{m-2}\). The harmonic terms in (5)
+give the first term of (8). The two cross terms in
+\((\kappa_1x+\kappa_2y)(\kappa_1\partial_x+\kappa_2\partial_y)P_m\)
+cancel in \(C_m\), using
+\(xC_{m-1}=(C_m+r^2C_{m-2})/2\) and
+\(yH_{m-1}=(-C_m+r^2C_{m-2})/2\).
+
+Write \(b_x=P_{m+2}(1,0)\), \(b_y=P_{m+2}(0,1)\). The degree
+\(m+2\) wall substitutions give
+\[
+ \begin{split}
+ b_x&=-am\beta_2/6-am\alpha_2[\kappa_1+(m+1)\alpha_1]/4,\\
+ b_y&=am\epsilon\beta_1/6
+       +am\epsilon\alpha_1[\kappa_2+(m+1)\alpha_2]/4.
+ \end{split}
+\tag{9}
+\]
+For instance, differentiation of (5) gives
+\(\partial_yP_{m+1}(1,0)=am[\kappa_1+(m+1)\alpha_1]/2\) and
+\(\partial_xP_{m+1}(0,1)=-am\epsilon[\kappa_2+(m+1)\alpha_2]/2\).
+The second normal derivative of \(H_m\) on the relevant axis is zero,
+so no quadratic graph-substitution term has been omitted at this degree.
+Consequently
+\[
+ b_x+\epsilon b_y
+ =am\left[\frac{\beta_1-\beta_2}{6}
+             +\frac{\alpha_1\kappa_2-\alpha_2\kappa_1}{4}\right].
+\tag{10}
+\]
+
+Set \(n=m+2\), and restrict (6) to the unit normal circle. If \(P(\theta)\)
+is that restriction of \(P_{m+2}\), its angular equation is
+\(P''+n^2P=F(\theta)\). Multiplication by \(\sin(n\theta)\) and integration
+over \([0,\pi/2]\) yields
+\[
+ \int_0^{\pi/2}\sin(n\theta)F(\theta)\,d\theta
+       =n(b_x+\epsilon b_y).
+\]
+The integrals against \(\sin(m\theta)\), \(\sin((m-2)\theta)\), and
+\(\cos((m-2)\theta)\) vanish. The latter statement also holds for \(m=2\).
+The one remaining integral is
+\[
+ \int_0^{\pi/2}\sin((m+2)\theta)\cos(m\theta)\,d\theta
+       =\frac{m+2}{2(m+1)}.
+\]
+Thus \(b_x+\epsilon b_y=c_m/[2(m+1)]\). Comparing (8) and (10) cancels
+the curvature term and gives (3). This is a necessary condition for each
+actual smooth jet, not a sufficient criterion for realizing prescribed jets.
+
+## 4. Closed-loop and phase consequences
+
+When \(\tau\ne0\), equation (3) is an ordinary scalar equation with smooth
+real coefficients. Its complete solution is
+\[
+ a(s)=a(0)\sqrt{\frac{|\tau(0)|}{|\tau(s)|}}
+       \exp\left(\frac{m+1}{6}\int_0^s
+                     \frac{\beta_1-\beta_2}{\tau}\,dt\right).
+\tag{11}
+\]
+The choice of initial point can be made where \(a\ne0\). This formula
+then proves nonvanishing everywhere, hence constant transverse order, without
+assuming it in advance. Periodicity gives (2), since the exponent in (11) is
+real. The positive real multiplier gives constant complex phase.
+
+Choose a constant phase \(\vartheta\) so that
+\(e^{-i\vartheta}a(s)>0\) for every \(s\). The common jets of
+\(\operatorname{Im}(e^{-i\vartheta}U_j)\) vanish through degree \(m\).
+This real solution cannot vanish on an open subset of its connected own
+exterior: unique continuation would make it zero everywhere, whereas at
+\(x=rd\) it equals \(\sin(kr-\vartheta)+O(1/r)\). The same statement holds
+for every nontrivial real combination of the two components. Section 5
+therefore gives a finite normal order \(n>m\). Repeating Sections 2--3 for
+this real solution makes \(n\) even and its leading amplitude a real nonzero
+solution of (3), with \(n\) in place of \(m\). Equation (11) again makes
+that order constant on the loop. No extra physical illumination was used;
+these are components of the one given field.
+
+The original complete normal sources also record the condition. In the wall
+coordinates (1), their first nonzero coefficients are
+\[
+ q_1(s,y)=-m(-1)^{m/2}a(s)y^{m-1}+O(y^m),\qquad
+ q_2(s,x)=ma(s)x^{m-1}+O(x^m).
+\tag{12}
+\]
+The unit normal differs from the relevant frame normal by \(O(|x|+|y|)\),
+which only changes higher terms. Thus (3) is a restriction on the actual
+source coefficients, including their complex phase.
+
+## 5. Finite boundary order needed by the application
+
+This section reproduces the substance of R007/R033's finite-order argument,
+as an internal proof obligation rather than a citation to an unverified fact.
+It proves: a nonzero real Helmholtz solution, smooth to and zero on a smooth
+one-sided boundary, has some nonzero finite jet at every boundary point.
+
+First let \(v\) be harmonic in \(\Omega=\{z_n>f(z')\}\), smooth to and zero
+on the graph, near the origin, with \(f(0)=Df(0)=0\),
+\(\|D^2f\|\le M\). Suppose \(v\) is nonzero in every interior open set.
+For a fixed interior center \(y\), radius \(s\), \(Z=z-y\), and
+\(w=s^2-|Z|^2\), integrate over \(\Omega\cap B_s(y)\) and set
+\[
+ H_y=\int v^2w,\quad I_y=\int|\nabla v|^2w^2,\quad
+ J_y=\int(Z\cdot\nabla v)^2w.
+\]
+Integration of \(\operatorname{div}(v\nabla v\,w^2)\) gives
+\(I_y=4\int v(Z\cdot\nabla v)w\). Integration of
+\(\operatorname{div}(Zv^2w)\), followed by differentiating \(H_y\), gives
+\[
+ H_y'=(n+2)H_y/s+I_y/(2s).
+\]
+The Rellich identity
+\(\operatorname{div}(|\nabla v|^2Z-2(Z\cdot\nabla v)\nabla v)
+=(n-2)|\nabla v|^2\), integrated with \(w^2\), gives
+\[
+ sI_y'=(n+2)I_y+8J_y+B_y,\qquad
+ B_y=\int_{\partial\Omega\cap B_s(y)}
+             (Z\cdot\nu)|\nabla v|^2w^2.
+\]
+Here \(\nu\) is the outward fluid normal. Its sign is essential: the
+unweighted Rellich vector has normal value
+\(-(Z\cdot\nu)|\nabla v|^2\) at the zero boundary. Cauchy--Schwarz gives
+\(I_y^2\le16H_yJ_y\), so \(N_y=I_y/H_y\) obeys \(N_y'\ge0\) wherever
+\(Z\cdot\nu\ge0\). Thus \(\log H_y\) is convex as a function of
+\(\log s\) in that range. The weighted integrals justify the calculations
+first for regular radii and then in integrated form by absolute continuity.
+
+Choose \(A>M+1\), \(a=Ar^2\), \(y=ae_n\). For small \(r\), every graph
+point \(z\in B_r(0)\) satisfies
+\[
+ (z-y)\cdot\nu
+ =\frac{z'\cdot Df(z')-f(z')+a}{\sqrt{1+|Df(z')|^2}}\ge0,
+\]
+because \(|z'\cdot Df-f|\le M|z'|^2/2\). Hence the convexity applies for
+\(s\le r-a\). Let
+\(G(r)=\int_{\Omega\cap B_r(0)}v^2(r^2-|z|^2)\).
+The pointwise weight comparison
+\((s^2-|z-y|^2)_+\le((s+a)^2-|z|^2)_+\), and its reverse-center version,
+give, with \(s_1=r/4-a\), \(s_2=r/2+a\), \(s_3=r-a\),
+\[
+ H_y(s_1)\le G(r/4),\quad H_y(s_2)\ge G(r/2),\quad H_y(s_3)\le G(r).
+\]
+Log convexity yields
+\[
+ \log\frac{G(r/2)}{G(r/4)}
+ \le L(Ar)\log\frac{G(r)}{G(r/2)},\qquad
+ L(e)=\frac{\log[(1/2+e)/(1/4-e)]}{\log[(1-e)/(1/2+e)]}
+       \le1+Ce
+\]
+for sufficiently small \(e\ge0\). On dyadic radii \(r_j=2^{-j}r_0\),
+the successive log ratios are bounded by their initial value times
+\(\prod_j(1+CAr_j)<\infty\). Consequently \(G(r)\ge cr^\lambda\) for
+some finite \(\lambda\) and all small \(r\). An infinite jet zero would
+give \(G(r)\le C_Nr^{2N+n+2}\) for every \(N\), a contradiction.
+
+For a real Helmholtz solution \(u(x)\), the local function
+\(v(x,t)=e^{kt}u(x)\) is harmonic in four dimensions on the product of the
+same graph domain with a \(t\)-interval. The graph is independent of \(t\)
+and has the same Hessian bound. The argument just given applies and proves
+finite order for \(u\). Interior nonvanishing follows from analytic unique
+continuation. For each real projection of an actual \(U_j\), it follows
+also from the nonzero oscillatory plane at infinity, as in Section 4.
+
+Finally, if every normal Taylor section \(P_r(s,\cdot)\) were identically
+zero, all its tangential derivatives would be zero too. The tube coordinate
+map would then make the full jet zero at each point of \(C\), contrary to
+this lemma. This pays for the initial choice of \(m\).
+
+## 6. Transfer interpretation and limitations
+
+An arbitrary zero Dirichlet trace is not admissible Cauchy data. A precise
+local data space is the space of actual smooth one-sided Helmholtz germs
+with zero wall trace, or its injective image under the full Cauchy trace on
+an open wall patch. Injectivity follows by zero-Cauchy extension, elliptic
+regularity, and unique continuation. Continuation from one patch to another
+is only a partial map on germs which really extend through a specified
+connected true-fluid domain. Existence is not provided for arbitrary data.
+
+For a cover of the exposed loop, patch restrictions of a pre-existing
+physical field satisfy every overlap and closed-loop consistency condition
+by construction. That assertion alone adds no new restriction. There is no
+claimed continuation through material, no bounded operator on all Sobolev
+Cauchy data, and no finite-dimensional monodromy of all germs.
+
+Equation (3) has a different status: it is derived from the next resonant
+degree of the full admissible jets and supplies the independently testable
+condition (2). It is valid for every possible even leading degree, not a
+cutoff calculation. It is only a necessary projection of the complete
+Cauchy problem. It does not make (2) sufficient, reconstruct a field from
+\(a\), or determine subsequent Taylor coefficients.
+
+Every hidden fluid component remains part of each original forward field.
+No continuation into a hidden component, no finite hidden-cell geometry,
+no spectrum truncation, and no positivity of a Helmholtz energy is used.
+Other exposed loops and all other wall patches remain unchanged. The
+constant-phase conclusion concerns a leading coefficient, not the total
+field. Indeed the independent imaginary projection has a larger finite
+order and cannot be discarded.
+
+The plane wave is used only to supply the lawful same-data equality and
+nontriviality of every real phase projection. Its precise direction and
+unit amplitude do not create a new separation estimate in this proof. The
+first OPEN arrow after this candidate is a restriction excluding the actual
+complete field when (2) holds, or covering nonorthogonal loops and zeros of
+\(\tau\). Neither CB topology nor (3) presently supplies that arrow.
+
+## Dependencies and source audit
+
+- Verified fact predecessors: none currently available; none fabricated.
+- The finite-order proof in Section 5 is supplied in full from the mechanism
+  in R007/R033. Before submission, either keep it internal for review or
+  replace it by a real accepted fact_id with exactly the same scope.
+- Basic smooth boundary regularity, constant-coefficient interior analytic
+  continuation, and the all-mode Rellich argument are used in their printed
+  scopes. No exterior field is asserted analytic across a smooth wall.
+- Literature mechanism read: A. Fernandez-Bertolin, K. Grochenig, P. Jaming,
+  *From Heisenberg uniqueness pairs to properties of the Helmholtz and
+  Laplace equations*, arXiv:1711.05520v2 (2019), Theorem 4.1 and its proof.
+  Its statement excludes irrational-angle zeros for a solution on a full
+  ambient neighborhood. It is not invoked as a theorem here; the present
+  calculation treats the rational orthogonal case with actual one-sided
+  jets. Current v2 was checked on the arXiv record. Targeted theorem search
+  for this torsion equation returned no relevant hit; novelty is UNKNOWN.
+
+No computation, verifier invocation, independent review, external contact,
+or publication was performed for this draft.

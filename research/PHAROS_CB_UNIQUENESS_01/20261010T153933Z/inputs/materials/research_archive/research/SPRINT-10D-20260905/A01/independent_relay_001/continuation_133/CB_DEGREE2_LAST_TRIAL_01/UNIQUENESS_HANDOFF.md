@@ -1,0 +1,9 @@
+# UNIQUENESS_ONLY — written handoff, no automatic dispatch
+
+The final construction trial did not meet its sole success gate. T038 now excludes the original fixed K_four(a): every exact Pi1 root has Re H2 <= -50/a^3. This does not revoke the old Pi1 existence theorem, nor prove uniqueness for all CB obstacles. SC remains a separate unresolved target.
+
+Retain the complete original-plane source and outgoing conventions, source-correlated signed estimates, exact low-root equations, whole-wall Taylor/collar and true-exterior remainder control. Their role is limited: a nonempty finite-output matching set need not contain the next-output root. No global sign, arbitrary-wall inverse or reduction to this family follows.
+
+The sole recommended next decision is research of uniqueness for the entire lawful CB class under the same fixed k,d and coefficient-one plane wave. The first nonautomatic proof obligation is to obtain a source-specific contradiction from a hypothetical DISTINCT same-complete-farfield CB pair, using both actual full Cauchy data and every true-fluid component. Strict nesting, nonnesting/intersection, contact and inaccessible/hidden comparison fluid must all retain their quantifiers. All old walls, actual source densities, possible interior resonance and outgoing response remain. Connected-boundary/material topology cannot be silently lost by component regrouping.
+
+The fixed-family bound does not provide that global implication. No unproved universal sign or arbitrary test-density approximation may fill it; nonzero-residual stationary-point exclusion is not a zero-residual uniqueness proof. Do not return automatically to a new radius, extra modes, changed outer wall, donor, torus, auxiliary incident field or further construction repair. Await a separately authorized uniqueness task; no next batch is started here.
