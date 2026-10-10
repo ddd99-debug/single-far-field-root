@@ -1,0 +1,4 @@
+# Initial actual read and control scope
+At actual clock13:42:36Z M began current input read; ROOT's unified T0 remains13:27:03Z, not reset. FULL read T037.md, USER_TASK, USER_MANIFEST, INPUT_BINDING, and all twelve reference_path entries in INPUT_BINDING (including those four direct metadata/task files and eight baseline files). Baseline review statuses are scope evidence, not mathematical premises; no T036 re-audit or certificate replay. Hash verification is recorded separately.
+Current role request Astra/ultra/forkfalse; peak4. Goal ROOT-reported paused, no lead Goal API. Known denied memory/search/fresh not retried: NOT_INITIALIZED/NOT_SUBMITTED. Only current T037 result files writable. All T036 roles closed with saved receipts; no current T037 role exists before actual dispatch. Backend/globalqueue/legacy34478 UNKNOWN_UNTOUCHED.
+

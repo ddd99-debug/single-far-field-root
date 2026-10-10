@@ -1,0 +1,7 @@
+# Exact dependency and validation boundary
+
+Validate STATEMENT and PROOF using the COMPLETE mathematics of P2, P3, P4 and the elementary foundations explicitly stated in PROOF (full physical forward wellposedness/continuity, Legendre identities and finite-dimensional Brouwer). P2 and P3 are copied author derivations, with their provenance labels retained; labels are not premises. No prior independent review or service verdict is exposed. The main proof supplies their assembly, uniform inverse, fixed-family geometry and finite-data scope. The scope clauses and physical source are part of the validation object.
+
+P4 is an explicitly identified exact section extraction; no claim of reading the unused original sections follows from reading it. SOURCE_BINDING records both original and exact packet bytes. Source originals remain unchanged. M004/A006/A007/C009/C010 are author working evidence outside this minimal carrying packet and are not required premises. No C033/C095 accepted theorem or old inverse is imported. The optional huge constant ceiling in A006 is not used. No full farfield near-root, next-output zero, or arbitrary-N feasibility is asserted.
+
+Standards used with checked setting: fixed-k smooth sound-soft exterior Dirichlet solution on connected own exterior, full outgoing spherical expansion/Green identity; finite-dimensional Brouwer for a continuous self-map of a closed real convex compact ball. No private external service, numerical scattering or formal proof is a premise.

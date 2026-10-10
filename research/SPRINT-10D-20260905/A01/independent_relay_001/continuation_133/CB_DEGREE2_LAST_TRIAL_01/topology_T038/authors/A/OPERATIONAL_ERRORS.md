@@ -1,0 +1,6 @@
+# Actual operational errors
+
+1. Initial combined read output was outer-tool truncated although commands returned their files. USER_TASK was independently returned in full; mandatory proof modules were subsequently returned in separate bounded outputs. No omitted verdict is used as a premise.
+2. The command `python -c "import sympy; print(sympy.__version__)"` returned exit 1: WindowsApps python.exe could not start (system cannot access this file). No installation, interpreter discovery, external read, or retry followed. Exact bounded rational algebra instead used the already available JavaScript evaluation tool; its source and actual result are retained.
+3. The lead-reported path-depth failure BEFORE family freeze is provenance from the incoming request, not an error observed or retried by this author and not mathematical rejection.
+4. `bind_reads.ps1` successfully wrote the full READ_SCOPE.json, but its final console-only `Select-Object path,sha256` projection on ordered dictionaries printed nulls. This was a display error, not missing hashes. Reading the actual JSON back through ConvertFrom-Json returned all31 populated paths and SHA256 values; that real output was inspected. The original script and this error remain preserved; no input or proof was modified.

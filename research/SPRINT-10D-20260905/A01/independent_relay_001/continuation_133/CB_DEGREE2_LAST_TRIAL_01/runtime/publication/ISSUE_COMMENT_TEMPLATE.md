@@ -1,0 +1,10 @@
+<!-- A01-CB-DEGREE2-LAST-TRIAL-01 -->
+CB-DEGREE2-LAST-TRIAL-01 privately archived at `{{HEAD}}` (sole parent `9d314eaa2a617f41d75278fb2b4f30fbf5445e2f`).
+
+**Fixed-family INFEASIBLE; SWITCH_TO_UNIQUENESS.** In the original old K_four(a), Z1 remains nonempty and every exact first-output root satisfies Re H2 <= -50/a^3. Hence Z2 is empty. Complete original-plane/exterior/tail and geometry conditions are retained. This excludes only this fixed family; CB/SC remain UNRESOLVED.
+
+The initial omitted old-radius binding and different-family freeze are preserved, not concealed. The separately frozen packet002 proves and repays the bound at the already specified old radius. Both new nonauthor contexts completed full-chain review and separately audited this scope repair, returning PROVED with first gap NONE. This is native informal review, not verifier-service/Lean acceptance; no new matched physical state was constructed.
+
+[Result](https://github.com/ddd99-debug/single-far-field-root/blob/{{HEAD}}/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/RESULT.md) · [Corrected proof](https://github.com/ddd99-debug/single-far-field-root/blob/{{HEAD}}/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/topology_T038/review_packet002/PROOF.md) · [Decision](https://github.com/ddd99-debug/single-far-field-root/blob/{{HEAD}}/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/DECISION.json) · [Uniqueness handoff](https://github.com/ddd99-debug/single-far-field-root/blob/{{HEAD}}/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/UNIQUENESS_HANDOFF.md).
+
+Same native turn and owned roles completed normally; supported same topology Goal pause was read back, old Goal unchanged. No next batch. Original author branch/index/fork, C064, canonical and PR91 remain untouched/unmerged. Publication is not mathematical promotion. Remote byte readback is performed separately by ROOT after this post.

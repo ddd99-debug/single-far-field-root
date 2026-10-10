@@ -1,0 +1,16 @@
+# Actual operations and nonmathematical failures
+
+1. Initial combined source read exceeded the tool's output budget. It was PARTIAL as delivered. Full T038.md was re-read separately; INPUT_BINDING.json was re-read separately; USER_TASK/USER_MANIFEST and all mandatory exact mathematics were subsequently read in bounded batches. READ_SCOPE.json records the final FULL reads and actual hashes, not the initial truncated call as complete.
+2. The immutable FAMILY_FREEZE SHA256 was checked with Get-FileHash: 500D276383560727D92A3054051081084EDDEBE8529A1B254D09FEE9A47C4009. This is byte binding, not independent mathematical acceptance.
+3. A tool-catalog metadata filter searched for a way to share the completed author file with the lead; it made no model, memory, search, verifier, service or platform test request.
+4. One send_message_to_thread request targeted the explicit lead UUID01a0fb2c-a632-7ac3-bb69-45d6ec7d9611 and included the absolute C001 path and exact quantitative interface. Actual response: `MCP tool call requires approval, but approval policy is never`, isError=true. No retry or alternate messaging route was attempted. The file was already visible in the assigned shared directory; subsequent user steering explicitly stated that the lead had read it in full.
+5. The command `python results/c018_topology/T038/authors/C/check_cubic_identity.py` returned exit_code1, chunk92f2d6. Actual output: `ResourceUnavailable: Program 'python.exe' failed to run: An error occurred trying to start process 'C:\Users\dell\AppData\Local\Microsoft\WindowsApps\python.exe' with working directory 'G:\RH_A01_20260908_001\publication\research\SPRINT-10D-20260905\A01\independent_relay_001\continuation_097\native\generation'. 系统无法访问此文件。` No Python result is claimed. The source was retained. No interpreter search, installation or repeated launch followed.
+6. The same narrowly defined cubic identity was evaluated in the existing functions JavaScript runtime with exact integer coefficients, comparing SIX TIMES each side. check_cubic_identity.js is the exact evaluated source; CUBIC_IDENTITY_ACTUAL_RETURN.json is its actual return. Difference empty, identity_holds=true. This is an algebra check, not a verification-service result.
+
+No mathematical rejection was inferred from either operational error. No memory/search/fresh-verifier retry, descendants, Goal/Git/GitHub/account/config/database/service change or Lean command was performed. All writes by this author are inside the assigned C directory. Input sources and other author files were immutable.
+
+## Actual mathematical false start and repair
+
+Before fixed-output projection, the old global Green norm gave a^2 C_* Z^5=O(a^-3), too coarse for the candidate a^-3 separator. Treating that bound as negligible would be unsupported. C001 repairs this specific arrow by keeping the full Green formula and projecting only its observation variable, gaining exactly one factor a^-1. It does not assert a corresponding gain in the entire farfield norm.
+
+The first cubic flat outgoing heuristic also would not suffice: it misses fS(fQ), L(fQ), LQ and nested noncommuting S terms. C002 retains them all in identity(14), then pays their actual reverse-path costs. No heuristic truncation is a premise.
