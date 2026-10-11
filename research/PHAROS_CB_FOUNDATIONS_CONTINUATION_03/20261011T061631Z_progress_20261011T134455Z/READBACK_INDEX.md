@@ -1,0 +1,20 @@
+# Fixed mathematical payloads and real receipts
+
+- Latest mathematical increment: [c6654a160aae8ac6bc6a545bc186c1a930632f80](https://github.com/ddd99-debug/single-far-field-root/commit/c6654a160aae8ac6bc6a545bc186c1a930632f80).
+- [Latest PROGRESS](https://github.com/ddd99-debug/single-far-field-root/blob/c6654a160aae8ac6bc6a545bc186c1a930632f80/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T134324Z/PROGRESS.md), [BASELINE_USE](https://github.com/ddd99-debug/single-far-field-root/blob/c6654a160aae8ac6bc6a545bc186c1a930632f80/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T134324Z/BASELINE_USE.md), [SHA256SUMS](https://github.com/ddd99-debug/single-far-field-root/blob/c6654a160aae8ac6bc6a545bc186c1a930632f80/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T134324Z/SHA256SUMS).
+- [New X full constant-potential proof](https://github.com/ddd99-debug/single-far-field-root/blob/c6654a160aae8ac6bc6a545bc186c1a930632f80/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T134324Z/X/round16/POST_FREEZE_CONSTANT_POTENTIAL.md).
+- [Whole accepted N statement](https://github.com/ddd99-debug/single-far-field-root/blob/5fa422efb341c06d049e63253d09e8ac87e8a8d4/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T133751Z/accepted_e1a550/STATEMENT.md), [complete proof](https://github.com/ddd99-debug/single-far-field-root/blob/5fa422efb341c06d049e63253d09e8ac87e8a8d4/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T133751Z/accepted_e1a550/PROOF.md).
+- [Native acceptance response](https://github.com/ddd99-debug/single-far-field-root/blob/5fa422efb341c06d049e63253d09e8ac87e8a8d4/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T133751Z/accepted_e1a550/FACT_SUBMIT_RESPONSE_NATIVE.json), [exact native/graph/log binding](https://github.com/ddd99-debug/single-far-field-root/blob/5fa422efb341c06d049e63253d09e8ac87e8a8d4/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T133751Z/accepted_e1a550/ROOT_FULL_BINDING.json).
+- [Whole X16 submitted statement](https://github.com/ddd99-debug/single-far-field-root/blob/5fa422efb341c06d049e63253d09e8ac87e8a8d4/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T133751Z/X/round16/STATEMENT.md), [proof](https://github.com/ddd99-debug/single-far-field-root/blob/5fa422efb341c06d049e63253d09e8ac87e8a8d4/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T133751Z/X/round16/PROOF.md).
+- [N14 complete new author phase proof](https://github.com/ddd99-debug/single-far-field-root/blob/5fa422efb341c06d049e63253d09e8ac87e8a8d4/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T133751Z/N/round14/PHASE_ENERGY_FIRST_VARIATION.md).
+- [Root full mathematical synthesis](https://github.com/ddd99-debug/single-far-field-root/blob/5fa422efb341c06d049e63253d09e8ac87e8a8d4/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T133751Z/main/OPERATOR_HEARTBEAT_1322_NODAL_JUMP_AND_REDUCED_COLUMNS.md).
+- [Actual 49-path readback of 5fa422ef](https://github.com/ddd99-debug/single-far-field-root/blob/c6654a160aae8ac6bc6a545bc186c1a930632f80/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T134324Z/REMOTE_READBACK_5fa422efb341c06d049e63253d09e8ac87e8a8d4.json).
+- [Actual 24-path readback of c6654a16](REMOTE_READBACK_c6654a160aae8ac6bc6a545bc186c1a930632f80.json).
+
+Each record binds exact repository path and fixed commit to fresh authenticated
+GitHub Contents API original bytes, SHA256 and Git blob. All paths passed.
+These receipts are not native mathematical acceptance. Only e1a550's
+actual native response proves the new accepted status; the other new
+phase/parameter/preconditioning drafts remain author work as explicitly stated.
+The X16 complete candidate is pending in actual run20261011T133644Z_fd42d244b739
+at the last archived status. No acceptance or rejection is inferred.
