@@ -1,0 +1,9 @@
+# Actual remote-readback receipt
+
+The [d8232887f120456e0b8023d22c08371d3983a63e](https://github.com/ddd99-debug/single-far-field-root/commit/d8232887f120456e0b8023d22c08371d3983a63e) payload has 44 actual path-bound original-byte/SHA256/Gitblob comparisons, all passed.
+
+[PROGRESS](https://github.com/ddd99-debug/single-far-field-root/blob/d8232887f120456e0b8023d22c08371d3983a63e/research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T204906Z/PROGRESS.md) · [Dependencies](https://github.com/ddd99-debug/single-far-field-root/blob/d8232887f120456e0b8023d22c08371d3983a63e/research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T204906Z/BASELINE_USE.md) · [Checksums](https://github.com/ddd99-debug/single-far-field-root/blob/d8232887f120456e0b8023d22c08371d3983a63e/research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T204906Z/CHECKSUMS.sha256) · [Full stage index](https://github.com/ddd99-debug/single-far-field-root/blob/d8232887f120456e0b8023d22c08371d3983a63e/research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T204906Z/FULL_STAGE_INDEX.json) · [Coverage](https://github.com/ddd99-debug/single-far-field-root/blob/d8232887f120456e0b8023d22c08371d3983a63e/research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T204906Z/MATHEMATICS_COVERAGE.json).
+
+This receipt supplies readback evidence only; use the payload for mathematical and stop scope.
+
+Final current-source audit: 423 indexed source/evidence entries have exact current bytes matched to authenticated fixed paths; no scoped mathematical body omitted. See FINAL_COVERAGE_READBACK.json and payload UNUPLOADED_FILES.md for exclusions. Goal remains paused; zero owned processes, watchdog exited, same automation PAUSED. General N/X/CB/SC OPEN; final result CHECKPOINT; no next stage. The publication registry contains every prior stage04 commit including the final payload; this receipt commit is its own Git container.
