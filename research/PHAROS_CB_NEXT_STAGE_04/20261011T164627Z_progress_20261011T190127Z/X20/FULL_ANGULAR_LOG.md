@@ -1,0 +1,828 @@
+# Full angular branch/log system for the complete circular model
+
+Author max2, round20 continuation AFTER the terminal whole review.
+AUTHOR DERIVATION, UNVERIFIED, NOT IN THE ACCEPTED PAYLOAD.
+The only round20 native fact is d4f96bc7e23da36d. Its allocated turn
+has been released. There is no authorization for another submission.
+
+This is one self-contained continuation toward the COMPLETE signed
+canonical-column estimate, not a proof of that estimate. Accepted inputs:
+acf7acdfa8c9fb8b (full two-axis Goursat reconstruction),
+652aba28e912217b (first-wall S and full E, with fixed-loss estimates),
+c3b12ad171482057 (existing origins and full formal cone classification),
+11da2d95328e9c19 (joint analytic map, full forced conjugacy).
+The already accepted scalar organization in d4f96bc7e23da36d is a
+consistency check; the angular equations below are derived directly.
+
+## 1. Entire model and two different branch axes
+
+Fix precisely the original model parameters:
+k,kappa>0, alpha in{pi/3,2pi/3}, eta=cos(3alpha),
+zeta=sin(alpha), real a,a2,epsilon, integer r>=1,
+D=a2-eta a<0, b=-8D/(kappa^3 zeta)>0,
+g(theta)=epsilon cos(r theta), theta in R/(2pi Z).
+Let n in3N be an EXISTING origin with mu(n) a positive integer,
+mu(x)=sqrt(1/4+b(x+1)(x+2)), and assume
+mu'(x)>=r/3+delta for all x>=n, delta>0.
+For q in A_n={q>=n:q in3N,mu(q) a positive integer}, put
+m=mu(q), sigma in{+1,-1}, F(theta)=exp(i sigma m theta)/(2i).
+
+No new q or frequency is chosen. q labels an existing canonical column,
+whose later independent kernels are zero; in the full solution space
+those later kernels remain the other independent input columns.
+The arguments below apply to EVERY such q and BOTH sigma.
+
+Use the accepted exact first-wall coordinates
+
+    Phi_+(x)=x+i a x^4, Phi_-(y)=y-i a y^4,
+    JPhi=Phi_+'(x)Phi_-'(y),
+    A(x,y)=k^2 JPhi,
+    B(x,y)=JPhi[1-kappa(Phi_+(x)+Phi_-(y))/2]^(-2).
+
+The full first-wall field W obeys
+
+    4 W_xy+(A+B L)W=0, L=kappa^2(partial_theta^2+1/4),
+    W(theta,t,t)=0.                                      (1)
+
+This includes the entire metric/conjugated curvature potential; it is
+not the principal symbol. The physical field is recovered by the exact
+inverse Phi coordinates and multiplier (1-kappa X)^(-1/2), as in the
+accepted facts. No transverse coefficient of A or B is discarded.
+
+Its second wall is the ENTIRE graph
+
+    xi(theta,t)=Psi_+(exp(i alpha)(t+i a2 t^4+i g(theta)t^5)),
+    ups(theta,t)=Psi_-(exp(-i alpha)(t-i a2 t^4-i g(theta)t^5)), (2)
+
+where Psi_+,Psi_- are the inverse Phi germs.
+
+Let h_+(theta,x)=W(theta,x,0) and h_-(theta,y)=-W(theta,0,y).
+Both have leading F times their qth power. The sign in h_- is part
+of this definition. These two full pure axes are NOT assumed equal.
+For a!=0 the functions A and B are generally not symmetric under
+x<->y. For example,
+
+    A(x,y)-A(y,x)=8i a k^2(x^3-y^3),
+    B(x,y)-B(y,x)=8i a(x^3-y^3)+O(total degree4).           (3)
+
+Thus transposing a solution need not preserve (1). A single scalar
+branch and its transpose cannot simply be assumed in the general case.
+
+Let I0 C=(1/4) integral_0^x ds integral_0^y dt C(theta,s,t).
+Define the FULL Goursat operator
+
+    Gcal H=sum_(j>=0)[-I0(A+B L)]^j H,
+    Y_+=Gcal h_+(theta,x), Y_-=Gcal h_-(theta,y).           (4)
+
+Every angular derivative acts on all coefficients to its right before
+any wall evaluation. I0 raises each transverse exponent by at least1;
+the sums are finite in every coefficient. The same integration proof
+as in fact acf7acdfa8c9fb8b gives
+
+    W=Y_+-Y_-,                                         (5)
+
+because both sides have the same two axes and solve the full PDE (1).
+No separation in theta is asserted: g couples Fourier modes through
+the complete wall equations, and those modes occur in h_+,h_- and Y_±.
+
+I0 and multiplication by A,B never reduce a transverse exponent, and
+theta derivatives do not change either exponent. Hence
+Y_+ is divisible by x^q and Y_- by y^q. Their quotients by F x^q,
+F y^q have constant term1, respectively. Define the FORMAL scalar logs
+
+    chi_+=(1/q)Log(Y_+/(F x^q)),
+    chi_-=(1/q)Log(Y_-/(F y^q)).                          (6)
+
+The coefficients belong to the commutative algebra of periodic
+trigonometric polynomials; Log(1+C)=sum_(j>=1)(-1)^(j+1)C^j/j.
+Each coefficient is a finite sum. Since all integrated corrections
+have one additional x in the plus branch or y in the minus branch,
+
+    chi_+(theta,0,y)=0, chi_-(theta,x,0)=0.               (7)
+
+No zero-free analytic neighborhood is presumed in this formal argument.
+The complete field is now an IDENTITY, not a WKB ansatz:
+
+    W=F[x^q exp(q chi_+)-y^q exp(q chi_-)].              (8)
+
+## 2. Exact angular equations, including the finite-q terms
+
+Define, for any scalar formal chi,
+
+    Q_(q,sigma)(chi)=
+       chi_theta^2+2i sigma(m/q)chi_theta
+       +(1/q)chi_thetatheta-b(1+3/q+2/q^2).              (9)
+
+Then the two full PDEs equivalent to the Goursat branches are
+
+    4(1+x(chi_+)_x)(chi_+)_y
+       +(4x/q)(chi_+)_(xy)
+       +kappa^2 x B Q_(q,sigma)(chi_+)+x A/q^2=0,       (10+)
+
+    4(1+y(chi_-)_y)(chi_-)_x
+       +(4y/q)(chi_-)_(xy)
+       +kappa^2 y B Q_(q,sigma)(chi_-)+y A/q^2=0.       (10-)
+
+The functions A,B in BOTH equations have the SAME ordered arguments
+(x,y). They are not silently transposed.
+
+Here is a direct derivation fixing every coefficient and sign.
+For Y_+=F x^q exp(q chi), one has
+
+    Y_xy/Y=q^2(1/x+chi_x)chi_y+q chi_xy,
+    (partial_theta^2+1/4)Y/Y
+       =q^2 chi_theta^2+2i sigma m q chi_theta
+          +q chi_thetatheta-m^2+1/4.
+
+Use m^2-1/4=b(q+1)(q+2) and multiply the PDE by x/q^2.
+The possible 1/x has canceled in (10+). The minus equation follows by
+differentiating y^q explicitly; this interchanges only the displayed
+transverse derivative factors, not A or B. Every term at finite q
+remains, including A/q^2, -3b/q, -2b/q^2 and chi_thetatheta/q.
+
+An equivalent equation BEFORE taking logarithms, useful for auditing
+angular order, is obtained by U_+=Y_+/(F x^q):
+
+    4(q+x partial_x)partial_y U_+
+      +x[A+B kappa^2((partial_theta+i sigma m)^2+1/4)]U_+=0. (11)
+
+The products in (4) and (11) are differential composition, not evaluation
+of L at the initial frequency. Replacing L by its initial eigenvalue
+would lose the chi_theta terms in (9), even though the PDE coefficients
+themselves are independent of theta.
+
+As an initial coefficient check, use the accepted vanishing of the
+canonical pure coefficients at q+1 and q+2. Together with (7), this
+removes linear terms in chi_+; (10+) alone would NOT exclude an
+arbitrarily prescribed linear pure-axis datum. The mixed coefficient is
+
+    [xy]chi_+=[kappa^2 b(q+1)(q+2)-k^2]/[4q(q+1)].      (12)
+
+The same value holds for chi_-. This follows by inserting chi=c xy
+and A(0,0)=k^2,B(0,0)=1 into (10+); the terms linear in x have
+4c x+(4c/q)x+[k^2-kappa^2b(q+1)(q+2)]x/q^2=0.
+It reduces to the accepted dimensionless scalar coefficient after
+Z=kappa x,W=kappa y. Angular contributions first involve the actual
+higher coefficients; they are not put to zero by (12).
+
+## 3. Both complete wall equations
+
+At the straight first wall, (8) gives the exact log identity
+
+    chi_+(theta,t,t)=chi_-(theta,t,t).                  (13)
+
+For the second wall define its two units
+
+    a_+(theta,t)=xi(theta,t)/(exp(i alpha)t),
+    a_-(theta,t)=ups(theta,t)/(exp(-i alpha)t).
+
+They both have constant term1. Because q in3N and
+alpha in{pi/3,2pi/3}, exp(2i q alpha)=1. Dividing the second-wall
+equality in (8) by its nonzero leading formal factor and applying
+the formal logarithm gives EXACTLY
+
+    Log a_+-Log a_-
+       +chi_+(theta,xi,ups)-chi_-(theta,xi,ups)=0.       (14)
+
+All g(theta) terms and all inverse-Phi coefficients are in (2),(14).
+The two nonresonant degree characters are in the full axes inside
+(6); neither character has been projected away in taking this log.
+
+Conversely, suppose chi_± are formal positive-degree series satisfying
+(7),(10±),(13),(14) with the canonical leading term and origin cone.
+The two fields in (8) solve (1), and the exponential versions of
+(13),(14) impose both full zero wall traces. The origin-cone uniqueness
+of fact c3b12ad171482057 then identifies their difference with the
+given canonical field, with no later true kernel divided.
+Uniqueness of the individual Goursat problems identifies the branches
+once their axes are specified. This is an exact formal presentation
+of the canonical column; it asserts no analytic solution of this
+new nonlinear boundary system.
+
+For theta-dependent wall evaluation, the angular derivatives in (10±)
+MUST be applied before evaluation. If H(theta,x,y) is any branch
+coefficient function, the chain rule is
+
+    partial_theta H(theta,xi,ups)
+      =H_theta+xi_theta H_x+ups_theta H_y,
+    partial_theta^2 H(theta,xi,ups)
+      =H_thetatheta+2xi_theta H_thetax+2ups_theta H_thetay
+       +xi_theta^2 H_xx+2xi_theta ups_theta H_xy
+       +ups_theta^2 H_yy+xi_thetatheta H_x
+       +ups_thetatheta H_y,                            (15)
+
+where every H derivative on the right is evaluated at(theta,xi,ups).
+For Z2=exp(i alpha)(t+i a2t^4+i g t^5),
+
+    xi_theta=Psi_+'(Z2) i exp(i alpha)g' t^5,
+    xi_thetatheta=Psi_+''(Z2)[i exp(i alpha)g't^5]^2
+                   +Psi_+'(Z2)i exp(i alpha)g''t^5.    (16)
+
+For ups replace Psi_+,Z2,i exp(i alpha) by
+Psi_-,W2,-i exp(-i alpha), respectively. Thus retaining theta
+derivatives of the wall produces the full g',g'' and mixed derivatives,
+with no commuting of a wall substitution past L.
+
+## 4. A closed equation on ONE complete axis, without an extra bulk obligation
+
+The accepted S solves the entire first-wall problem for any plus
+axis h. Define the linear pure-axis map
+
+    M_a h(theta,y)=-[S h](theta,0,y).                   (17)
+
+It has identity leading diagonal and retains all theta derivatives
+from the full S. It is determined by the stated coefficients A,B;
+it is not a freely chosen minus input. Given a single formal axis
+log f(theta,x) with positive degree, put
+
+    h_+=F x^q exp(q f), h_-=M_a h_+,
+    Y_+=Gcal h_+, Y_-=Gcal h_-,
+    chi_± as in(6).                                   (18)
+
+The exact first-wall identities and Goursat uniqueness imply
+Y_+-Y_-=S h_+, so (13) holds identically. Equations(4),(17),(18)
+are a coefficientwise finite prescription in f; no unknown bulk
+function remains outside this prescription. Therefore
+
+    B_(q,sigma)(f)=Log a_+-Log a_-
+         +chi_+[f](theta,xi,ups)-chi_-[f](theta,xi,ups)=0 (19)
+
+is an exact CLOSED nonlinear equation for the ONE complete pure axis
+log f. The operator Gcal and M_a are full operators, not a finite
+Taylor approximation. The coefficientwise definition of B does not
+give a uniform bound for an analytic inverse.
+
+The target is: fixed rho,tau>0 and M<infinity independent of q,sigma
+such that the particular complete canonical f satisfies
+||f||_(rho,tau)<=M. This implies
+||h_+||_(rho,tau)<=rho^q exp(qM+tau m)/2.
+Then the accepted first-wall S, joint map/inverse and physical
+coordinate estimates control the whole field and both axes with
+fixed losses. No separate estimate on chi_± away from the pure axis,
+or on h_-, is needed after this complete plus-axis bound.
+
+The nonlinear system (19) is per canonical column. An arbitrary sum
+of different origin columns can have a vanishing leading angular
+coefficient and need not possess this logarithm. We do NOT take the
+logarithm of that sum. Once the uniform column bounds hold, the
+weighted l1 estimate for all finite input arrays follows by linearity
+and the triangle inequality. All later origins and both signs remain.
+
+## 5. Exact passage to the accepted primed axis and preservation of sources
+
+Let u,v be the fixed functions in accepted11da2d95328e9c19 and
+phi(theta,z)=(theta+v(theta)z^3,z+u(theta)z^4). For
+h_+=F z^q exp(q f(theta,z)), direct substitution yields the EXACT identity
+
+    f'(theta,z)=Log(1+u(theta)z^3)
+       +i sigma(m/q)v(theta)z^3
+       +f(theta+v(theta)z^3,z+u(theta)z^4),             (20)
+    Tphi h_+=F z^q exp(q f').
+
+There is no q-independent phase assumption. The identity follows
+by multiplying three formal units and using their scalar logarithms.
+At the first pure excess degree3, the accepted normalized coefficient
+gives [z^3]f'=O(1/q), uniformly in both signs and existing origins;
+no extension of this one coefficient to all degrees is assumed.
+
+The bounded ratio m/q<=sqrt(b)+(3sqrt(b)/2+1/2)/n and the accepted
+fixed-loss coordinate estimates imply: a uniform positive-radius,
+positive-strip bound on f yields such a bound on f', and conversely,
+after fixed losses. For the inverse map
+psi(theta,z)=(theta+Ainv(theta,z),z(1+Binv(theta,z))),
+the inverse formula is
+f=Log(1+Binv)+i sigma(m/q)Ainv+f' composed with psi.
+Take a radius where ||Binv||<1 to bound its logarithm by the convergent
+scalar sum. The analogous forward bound uses ||u z^3||<1.
+Thus MAIN06's sufficient bound on the complete unscaled log q f'
+by C0+C1q is the same sufficient route as a uniform normalized f
+bound, up to fixed losses, since q>=n.
+
+For nonzero forcing the already verified source transformations are
+unchanged: E'h'=f'wall, a'=Ph',
+h'=H'a'+U'f'wall,
+(Dcal-R')a'=(I-Z')^-1 N Pi_shift Gamma'f'wall,
+with EVERY bottom compatibility condition retained before N and the
+last unnormalized residual three degrees higher. Here f'wall is a
+forcing, distinct from the primed logarithm f' in (20).
+
+The homogeneous logarithmic wall equality (14) is used only for
+canonical zero-source columns. If an arbitrary compatible forcing
+still permits the same leading factorization, its exact wall equation
+is instead the exponential difference
+F[xi^q exp(q chi_+)-ups^q exp(q chi_-)]=fwall(theta,xi);
+it is not set to zero. If the leading coefficient is not a formal
+unit after extraction, no such scalar log is asserted. This preserves
+the complete forced E/J organization without inventing a logarithm
+for an arbitrary forcing.
+
+## 6. What the new equations establish and what still needs proof
+
+Equations(4),(6),(10±),(13),(14),(17)--(20) supply the requested
+full angular-dependent branch organization with exact operator order,
+every finite-q term, both characters and both signs. For a=0 the
+coefficients A,B are symmetric, M_a is the identity and
+chi_-(theta,x,y)=chi_+(theta,y,x). This follows from transposing
+the Goursat solution and first-wall uniqueness; epsilon need not be
+zero. For general a the two distinct branches are required by(3).
+The theta-independent scalar subcase of (10),(14) is precisely
+the accepted d4f96bc7e23da36d logarithmic system after rescaling.
+
+The analytic question has NOT disappeared. The first specific term
+missed by replacing the scalar eigenvalue in the new equation is
+
+    kappa^2 x B[
+       2i sigma(m/q)chi_theta+(1/q)chi_thetatheta+chi_theta^2]. (21)
+
+It is accompanied on the boundary by every term in (15), not just
+theta derivatives at fixed transverse coordinates. The accepted
+forward Goursat/S estimates bound a field for supplied analytic
+axis data; they do not bound the unknown f selected by (19).
+A proof of a fixed-radius analytic inverse/solution estimate for the
+complete (19), uniform over existing q and both signs, remains unpaid.
+
+This is a more precise boundary problem, not yet an analytic closure.
+Further testing below will retain all these terms instead of replacing
+them by a limiting q phase, a row majorant, or absolute paths.
+
+
+## 7. Exact linearization of the full boundary-log equation
+
+This gives a useful source/derivative audit, rather than assuming a
+Banach-space inverse. Let f be a canonical solution of (19), and let
+varphi be any formal axis variation of positive transverse degree.
+Then delta h_+=q h_+ varphi, and by linearity of M_a,Gcal,S,
+
+    delta W=q S(h_+ varphi).
+    D B_(q,sigma)[f](varphi)
+      =[S(h_+ varphi)](theta,xi,ups)/Y_-(theta,xi,ups).  (22)
+
+To prove (22), differentiate q^(-1)Log(Y_+/Y_-) at fixed geometry.
+On the zero-wall solution Y_+=Y_- at that wall; the difference of
+their variations is delta W. The factor q cancels. The quotient
+is formal: Y_- has leading F exp(-i q alpha)t^q times a unit, and
+the numerator has at least the same transverse order. No analytic
+lower bound on the denominator is inserted. Away from a solution,
+the derivative is the difference of two branchwise ratios; the
+replacement by a single denominator in (22) requires B(f)=0.
+
+Thus the linearized log boundary problem is the COMPLETE accepted
+wall operator, conjugated by multiplication by the COMPLETE axis and
+division by the COMPLETE common branch trace. Logarithms do not erase
+the old J or its angular derivatives. Conversely a finite-norm scalar
+log would control the inverse of its axis unit by exp(q||f||), at an
+origin-dependent exponential cost already allowed by the target norm.
+One cannot use this conditional bound to assume the unknown log is
+analytic in the first place.
+
+There is a precise coefficient-level diagonal. Let s>=1 be an excess
+degree and suppose all smaller coefficient equations are retained.
+A variation delta f_s(theta)z^s has leading
+delta h_+=F q delta f_s z^(q+s). The leading coefficient of delta B
+at degree s is
+
+    2i sin(s alpha) delta f_s.                         (23)
+
+This determines each nonresonant character directly, retaining BOTH
+of them. If s=3j>0, first solve the intervening nonresonant equations
+at degrees s+1,s+2. The first resonant diagonal is then at degree s+3.
+Put p=q+s. From the accepted Schur diagonal -gind_p T_p, and the
+leading output parameter xi=exp(i alpha)t, it is
+
+    -i exp(i s alpha) kappa zeta p/[4(p+1)(p+2)]
+       *kappa^2[
+          partial_theta^2+2i sigma m partial_theta
+                       +b s(2q+s+3)] delta f_s.        (24)
+
+Here no later clean-origin eigenvalue was substituted for the old
+state. To check the scalar multiplier, the wall residual is
+-gind_p exp(i(p+3)alpha) F q (F^-1 T_p F)delta f_s,
+whereas its log residual is multiplied back by
+F exp(-i q alpha)t^q q. Their phase ratio is
+exp(i(s+3)alpha)=eta exp(i s alpha), and
+gind_p=i eta kappa zeta p/[4(p+1)(p+2)].
+The q and F factors cancel, giving (24).
+Variations of the previously determined data at s+1,s+2 are included
+via their nonresonant equations; this is the Schur diagonal, not a
+claim about raw equations at a shifted parameter.
+
+For offset frequency l in |l|<=rj, the bracket in (24) has multiplier
+
+    mu(p)^2-(sigma m+l)^2
+       =b s(2q+s+3)-2sigma m l-l^2.                    (25)
+
+The accepted strict-cone estimate bounds the corresponding T_p
+multiplier below by 3kappa^2 delta sqrt(b) j(p+1).
+Multiplying by the absolute scalar in (24) gives at least
+
+    [3kappa^3 zeta delta sqrt(b)/4] j p/(p+2)
+        >=[9kappa^3 zeta delta sqrt(b)/20]j             (26)
+
+because p>=3. Hence the inverse of this leading logarithmic diagonal
+costs at most a fixed constant/j. This is a consequence of the
+ALREADY ACCEPTED resonance inverse, here connected to the exact
+nonlinear boundary equation. It is not itself a new analytic estimate:
+the entire lower-degree right side of (19) still requires a bound.
+In particular no independent later origin is divided by (25);
+it concerns only the offset frequencies of the fixed earlier origin.
+
+## 8. Two direct closure attempts and minimal falsification tests
+
+### 8a. Scalar angular separation fails at the actual first nontrivial axis term
+
+The claim tested is that the complete branch could stay theta independent
+after only the leading F factor is removed, for epsilon!=0. It fails on
+the actual existing-origin column, without choosing another mode.
+Use the exact first-origin formula from fact11da2d95328e9c19.
+For s in{r,-r} put
+
+    c_q=2q(q+4)/[kappa eta zeta(q+3)],
+    gamma_q=4c_q/(q+1),
+    Delta_(q,s)=kappa^2[6b(q+3)-2sigma m s-s^2]>0,
+    N_(q,s)=c_q kappa^2(-s^2-2sigma m s)
+                 -gamma_q(k^2-kappa^2b(q+1)(q+2)).
+
+The coefficient of exp(i s theta) in [z^3]f is exactly
+
+    epsilon N_(q,s)/(2q Delta_(q,s)).                  (27)
+
+There are no lower pure coefficients whose logarithmic products could
+alter this degree. Both shifted numerators cannot vanish, since
+
+    N_(q,r)-N_(q,-r)=-4c_q kappa^2 sigma m r !=0.        (28)
+
+Thus for EVERY existing q and either sign, epsilon!=0 makes f_3
+nonconstant. This uses the same original parameters, m>0,r>=1 and
+c_q!=0. No resonance search or physical construction occurs.
+It refutes the proposed scalar angular separation in this subfamily;
+it does not refute a genuinely angular log solution.
+After the accepted phi the first correction becomes O(1/q), but the
+coordinate change does not license deleting all theta derivatives.
+
+### 8b. The finite-q angular second derivative is not a bounded small perturbation
+of the fixed analytic coefficient norm
+
+The precise auxiliary claim tested is that multiplication by 1/q
+makes partial_theta^2 bounded by a uniform constant on the entire
+origin-cone axis algebra at a fixed positive radius/strip. Fix any
+EXISTING q and fixed rho>0,tau>=0. For integers j>=1 set
+
+    varphi_j(theta,z)=rho^(-3j)exp(-tau rj)
+                         z^(3j)exp(i rj theta).
+
+This is one allowed offset monomial, with
+||varphi_j||_(rho,tau)=1 and offset rj at excess degree3j.
+But
+
+    ||q^(-1)partial_theta^2 varphi_j||_(rho,tau)
+                          =r^2 j^2/q -> infinity.      (29)
+
+Thus a contraction argument that calls chi_thetatheta/q a bounded
+small error in THIS same norm is invalid, even at a fixed existing
+origin. This is a countertest to an operator estimate on cone data;
+these independently varied monomials are NOT asserted to be complete
+compatible canonical coefficients, and (29) is NOT a divergence claim.
+
+With a smaller strip tau-sigma0, 0<sigma0<tau, the elementary bound is
+
+    ||q^(-1)partial_theta^2 f||_(rho,tau-sigma0)
+       <=4/[e^2 q sigma0^2] ||f||_(rho,tau),             (30)
+
+because sup_(x>=0)x^2 exp(-sigma0 x)=4/(e^2 sigma0^2).
+For 0<rho'<rho and tau>=0, the exact offset cone gives instead
+||q^(-1)partial_theta^2 f||_(rho',tau)
+ <=4r^2/[9e^2 q log(rho/rho')^2] ||f||_(rho,tau).
+Indeed the excess-degree-s frequency is at most rs/3, and the radial
+factor is exp(-s log(rho/rho')). This also handles a zero input strip
+without using a negative strip width.
+Neither estimate can be iterated indefinitely while spending a fresh
+fixed margin at each coefficient. A successful analytic-scale argument
+would have to combine these derivatives with the FULL integral factors,
+the delayed boundary diagonal (24), and every signed lower-degree
+contribution. Equation(26) alone is insufficient for that purpose.
+
+### 8c. Cauchy solution for supplied data does not solve boundary determination
+
+Treating (10+) as a nonlinear Goursat/Cauchy equation would start with
+the arbitrary axis f=chi_+(theta,x,0); (17) then fixes the other axis.
+The full S estimates bound the field for supplied analytic f, but leave
+(19) as an additional boundary equation with diagonal zero on degrees3j
+until the delayed row. The good inverse (26) is only its indicial part.
+The next unpaid analytic term is the complete nonlinear lower-degree
+right side, including (21), angular wall derivatives (15), and every
+nonresonant coefficient needed to reach the delayed row. Dropping those
+terms does not produce an estimate for the actual f.
+
+These tests leave the angular boundary-log route worth continuing.
+They reject two shortcuts and localize the remaining all-order estimate;
+they do not establish that the estimate is false for complete columns.
+
+
+## 9. A positive uniform bulk-log estimate for SUPPLIED cone-axis data
+
+This is an auxiliary result within this author proof, not a new graph
+fact and not an extra obligation after the target axis bound. It tests
+whether the full mixed derivative in (10) can repair the isolated loss
+in (29). The answer at this supplied-data scope is affirmative.
+
+### 9a. Statement and sharper branch support
+
+Fix the same model, n and an angular strip tau>=0. Let R>0,M<infinity.
+For every existing(q,sigma), prescribe a formal plus-axis log
+
+    f(theta,x)=sum_(u>=1,l) f_(u,l)x^u exp(i l theta),
+    |l|<=c u whenever f_(u,l)!=0, c=r/3,
+    sum_(u,l)|f_(u,l)|R^u exp(tau|l|)<=M.              (31)
+
+This is the OFFSET frequency after removing F, not the physical
+frequency sigma m+l. Define the FULL Goursat plus branch using the
+axis F x^q exp(q f), the exact A,B of (1), and zero minus-axis datum.
+Let chi be its formal normalized log as in (6).
+
+There are rho>0,C<infinity depending only on the displayed fixed data
+and R,M, but NOT on q,sigma or the particular f in this ball, such that
+
+    sum_(u>=1,v>=0,l)|chi_(u,v,l)|rho^(u+v)exp(tau|l|)
+       <=C.                                         (32)
+
+In particular the normalized Goursat unit has a zero-free analytic
+representation exp(q chi) on one common positive polydisc after the
+usual smaller domains for differentiation. The identical assertion
+holds for the minus branch with y replacing x and its supplied
+minus-axis log. It does NOT assume that an unknown canonical axis
+already satisfies (31).
+
+The stronger support behind this estimate is
+
+    chi_(u,v,l)!=0 implies |l|<=c u.                  (33)
+
+To prove it, exp(q f) preserves the inequality |l|<=c u by addition
+of Fourier indices and x exponents. The conjugated angular operator
+(partial_theta+i sigma m)^2+1/4 changes coefficients but not their
+offset indices. Multiplication by A,B introduces no angular shift
+and adds nonnegative x,y exponents. Every Goursat integration adds
+one to each exponent. After division by x^q, its coefficient at
+x^u y^v still satisfies (33). Finally the scalar log is a sum of
+products of positive-degree terms satisfying the same additive
+inequality. This proves (33) for the FULL branch, at every order.
+For the minus branch the corresponding bound is |l|<=c v.
+The bound is stronger than the previously used total-degree cone.
+
+### 9b. Retaining the mixed derivative reduces the angular loss
+
+Let D_x=x partial_x, L_q=1+D_x/q.
+Its formal inverse divides the x^u coefficient by 1+u/q.
+Rewrite (10+) EXACTLY as
+
+    L_q chi_y
+      =-(D_x chi)chi_y
+       -(kappa^2/4)xB[
+          chi_theta^2+2i sigma(m/q)chi_theta
+             +chi_thetatheta/q-b_q]
+       -xA/(4q^2),
+    b_q=b(1+3/q+2/q^2).                               (34)
+
+This inversion retains the finite-q mixed derivative chi_xy; dropping
+it before estimating would lose the next bound.
+
+For a formal scalar series with periodic coefficients write C# for
+the nonnegative series obtained by taking its coefficient Fourier l1
+norm with weight exp(tau|l|), coefficient by coefficient in x,y.
+Let H majorize chi#. Use nonnegative analytic coefficient majorants
+
+    J#=(1+4|a|x^3)(1+4|a|y^3),
+    A#=k^2 J#,
+    B#=J# [1-(kappa/2)(x+y+|a|(x^4+y^4))]^(-2).       (35)
+
+They majorize every coefficient of the exact A and B. The binomial
+series and the triangle inequality verify this directly.
+
+By (33), |partial_theta chi|# is majorized by c D_x H.
+More decisively, retain the multiplier of L_q^-1 in the second
+angular derivative term. A coefficient of xB chi_thetatheta/q
+coming from chi_(u0,v0,l) has output x exponent u>=u0+1 and
+its multiplier after L_q^-1 is l^2/(q+u). Consequently
+
+    [L_q^-1(xB chi_thetatheta/q)]#
+                  is majorized by c^2 x B# D_x H,     (36)
+
+because l^2/(q+u)<=c^2 u0^2/(q+u)<=c^2 u0.
+This is an exact coefficient inequality on the stronger cone, not
+a same-norm bound for the isolated derivative in (29).
+
+Put beta=sqrt(b), c_b=3beta/2+1/2,
+M_m=beta+c_b/n and b_*=b(1+3/n+2/n^2).
+Then m/q<=M_m and b_q<=b_* for q>=n. The remaining ordered terms
+in (34) have the coefficient majorants
+
+    [L_q^-1((D_x chi)chi_y)]# <= (D_x H)H_y,
+    [L_q^-1(xB chi_theta^2)]# <=c^2 x B#(D_x H)^2,
+    [L_q^-1(2i sigma m xB chi_theta/q)]#
+                                  <=2c M_m xB# D_x H,
+    [L_q^-1(xB b_q)]# <=b_* xB#,
+    [L_q^-1(xA/q^2)]# <=xA#/n^2.                      (37)
+
+For the drift, its multiplier is 2m/(q+u)<=2M_m; for all other
+printed terms the multiplier q/(q+u) is at most1. Products use
+the Fourier norm algebra inequality. No angular derivative of B
+is suppressed: B is theta independent in the EXACT first-wall
+coordinates being used here. The full theta-dependent wall is
+imposed later, not inside this inversion.
+
+### 9c. An analytic scalar majorant proved by characteristics
+
+Choose the initial majorant
+
+    H(x,0)=h0(x)=M x/(R-x).
+
+Each axis coefficient in (31) is at most M R^(-u), so h0 majorizes it.
+For a scalar p define the analytic nonnegative function
+
+    Fmaj(x,y,p)
+      =x [A#/n^2+kappa^2 B#
+          (b_*+(2c M_m+c^2)p+c^2 p^2)]/[4(1-p)].
+
+Consider the scalar equation
+
+    H_y=Fmaj(x,y,xH_x), H(x,0)=h0(x).                  (38)
+
+This is one q-independent majorant. Its formal Taylor coefficients
+are nonnegative: expand (1-p)^-1, and solve successively in y.
+All derivatives of a nonnegative Taylor series and all products in
+this equation preserve nonnegative coefficients. Its formal solution
+is unique by that recursion. Equivalently,
+(1-D_xH)H_y equals exactly the sum of the right majorants in(36)--(37).
+
+Here is an explicit local analytic existence argument, so no external
+analytic Cauchy theorem is used. For initial parameter s, solve the
+three ordinary equations in the complex variable y,
+
+    X_y=-X (Fmaj)_p(X,y,P),
+    P_y= X (Fmaj)_x(X,y,P),
+    U_y= Fmaj(X,y,P)-P(Fmaj)_p(X,y,P),                 (39)
+    X(s,0)=s, P(s,0)=s h0'(s), U(s,0)=h0(s).
+
+Choose a sufficiently small positive a0<R/4 so that
+|s h0'(s)|<1/8 for |s|<=2a0. Choose a preliminary positive y disk
+on which the fixed majorants (35) are analytic for |X|<=3a0.
+On the closed smaller domain |X|<=3a0,|P|<=1/4, the right side
+of (39) and its first derivatives are bounded by finite constants.
+The U variable does not occur in that right side.
+
+On a sufficiently small y disk, Picard's integral map for (39)
+maps the ball with |X-s|<=a0/4, |P-s h0'(s)|<=1/16
+and a fixed positive U margin into itself. Shrink the y radius so
+its Lipschitz constant in the corresponding scaled sup norm is at
+most1/2. These inequalities follow by multiplying the bounded
+vector field, and respectively its bounded derivative, by the y
+radius; every needed margin is positive. Iteration starting from
+the analytic initial data converges geometrically and uniformly
+on the product of the closed s and y disks. Each iterate is
+holomorphic (the integral is along the segment from0 to y);
+the limit is holomorphic on their interiors and solves (39).
+All choices use only Fmaj,h0 and not q or sigma.
+
+After one further shrink in y, the displacement X(s,y)-s is as
+small as needed on |s|<=2a0. Its s derivative on |s|<=a0 is then
+less than1/4 by the coefficient/Cauchy derivative bound. For
+|x|<=a0/2 the iteration
+
+    s_(new)=x-[X(s_(old),y)-s_(old)]
+
+is a contraction on |s|<=a0, with image there after the same
+displacement bound. Its limit s=s(x,y) is jointly holomorphic
+and solves X(s(x,y),y)=x. This constructs the needed inverse
+rather than assuming it.
+
+Set H(x,y)=U(s(x,y),y). To check that this solves (38), note
+X is s times a nonzero analytic unit (its first equation in(39)
+has the factor X), and P is also divisible by s. Hence P/X is
+analytic near s=0. Differentiation of (39) gives
+
+    partial_y[U_s-(P/X)X_s]=0.
+
+Indeed (P/X)_y=(Fmaj)_x+(P/X)(Fmaj)_p; substituting X_sy and
+U_sy cancels all terms, including both p derivatives of Fmaj.
+At y=0 the bracket is h0'(s)-(s h0'(s)/s)=0.
+It follows that H_x=P/X. Holding x fixed and using X_y from(39)
+then gives H_y=Fmaj. Its analytic Taylor coefficients equal the
+unique nonnegative formal coefficients of (38).
+
+Choose a fixed rho>0 inside both obtained disks, small enough
+that the nonnegative Taylor series of H converges at(rho,rho).
+Then C=H(rho,rho) is finite. All constants depend only on the
+fixed data and R,M.
+
+### 9d. Comparison and exact scope
+
+Compare chi# with H by total transverse degree, retaining the
+given v=0 axis coefficients. For v>=1, the coefficient of
+chi_(u,v) in L_q chi_y is v(1+u/q), which is positive.
+Every nonlinear occurrence of chi on the other side of (34)
+has smaller total degree when that coefficient is solved:
+D_x chi has positive degree, and the other differentiated
+unknown is multiplied by it; every potential/angle term has
+the extra factor x and is then integrated once in y.
+Thus (36)--(38) give coefficientwise induction chi#<=H.
+The induction also covers all finite Taylor cutoffs consistently.
+Summing at(rho,rho) proves (32).
+
+This proves, internally, a q-independent normalized Goursat-log
+estimate from supplied analytic cone-axis logs. In particular it
+does not repeatedly spend a new strip or radius at every coefficient.
+The positive first-order majorant carries all orders at once.
+
+For a=0 the first-wall map M_a is the identity, so the SAME supplied
+axis f controls both branches. Consequently (31) makes the full
+nonlinear second-wall expression (19) analytic and uniformly bounded
+on a sufficiently small positive wall radius, for all q,sigma.
+Use |xi|,|ups| bounded by
+|t|+|a2||t|^4+|epsilon|exp(r tau)|t|^5 in that subcase and choose
+this smaller than rho. The geometric log units are analytic after
+their norms are made less than1. This gives an actual analytic
+boundary operator on a scale of radii for supplied data, not just
+a formal notation.
+
+For general a, (32) applies separately to each supplied axis log.
+It does not assert an independent uniform bound for the unknown
+minus-axis log obtained from M_a, nor introduce such a bound as a
+new requirement after the primary complete plus-axis target.
+The already accepted S still gives the entire FIELD once that
+primary target holds. The new lemma is a positive tool for studying
+the boundary equation, and in the flat-first-wall subfamily it
+controls both branch logs directly.
+
+The remaining step, even for a=0, is to show that the particular
+canonical f selected by (19) lies in a ball (31) with common R,M.
+Uniform boundedness of the boundary operator on supplied analytic
+data is NOT a right inverse estimate for its resonant equation.
+The nonlinear lower-degree boundary loads and their signed
+cancellations still need a uniform analytic estimate.
+
+
+### 9e. The full TWO-axis boundary-log map is analytic on supplied-data balls
+
+The preceding estimate applies to the general curved first wall without
+needing to estimate M_a. Keep TWO supplied axis logs f_+,f_- in the
+cone algebra (31), with the sum of their norms at most M. Construct
+their full branches by (4),(6). On fixed smaller positive wall radius,
+define the paired boundary operator
+
+    C1_(q,sigma)(f_+,f_-)
+       =chi_+(theta,t,t)-chi_-(theta,t,t),
+    C2_(q,sigma)(f_+,f_-)
+       =Log a_+-Log a_-
+          +chi_+(theta,xi,ups)-chi_-(theta,xi,ups).     (40)
+
+There is a fixed positive output radius and a finite bound for BOTH
+outputs, independent of q,sigma and the supplied pair in the ball.
+This retains arbitrary a, not just a=0.
+
+Indeed the majorants A#,B# in (35) are symmetric in x,y even though
+the exact A,B are not. The same rho,C in (32) controls the plus
+branch and the transposed estimate for the minus branch. The fixed
+analytic inverse Phi maps and complete g(theta) have finite coefficient
+norms on sufficiently small domains. Choose one wall radius so the
+norms of xi,ups are at most rho and the norms of a_+-1,a_--1 are
+at most1/2. Coefficient substitution and the Fourier norm algebra
+then bound each evaluated chi by C, and each unit logarithm by
+sum_(j>=1)(1/2)^j/j. The first wall has even simpler substitution.
+No angular derivative is moved through these substitutions.
+
+The dependence on the pair of supplied logs is analytic with a
+uniform Lipschitz bound after the SAME fixed losses. Here is an
+explicit argument for the bound, not an assumption about an inverse.
+Apply (32),(40) with the enlarged input bound M+2. For a center in
+the M ball and a cone direction v of norm1, each coefficient of
+chi[f+z v] is a polynomial in z: at a fixed degree both the
+exponential, the Goursat recurrence and the formal logarithm have
+only finitely many terms. All these coefficients converge to an
+output of norm at most the same fixed C for |z|<=1.
+Coefficientwise Cauchy integration on |z|=1 therefore gives a
+directional derivative of output norm at most C, on any still
+smaller fixed output domain if needed for absolute convergence
+of all coefficient sums. Uniform convergence justifies passing
+from the polynomial cutoffs to this integral. Apply this bound
+along the line segment between two inputs in the M ball to obtain
+a Lipschitz constant independent of q and sigma. Repeated Cauchy
+integration gives the corresponding convergent local power series
+in finite collections of input directions. The coefficientwise
+definition is consistent at every cutoff.
+
+This proves a positive analytic estimate for the actual COMPLETE
+boundary-log operator on supplied data, including the two distinct
+branches, the full original geometry and finite-q terms. The
+canonical log pair is the particular formal zero of (40) with the
+given origin convention. The proof does NOT show that this zero
+belongs to the supplied analytic ball, nor give a uniformly bounded
+right inverse of (40). On the solution its derivative retains the
+complete wall operator as in (22). A bound on an operator for
+supplied data is not a bound on its formal kernel parametrization.
+
+This last distinction is the precise remaining step: construct or
+bound the particular signed canonical zero of (40), rather than
+assume an analytic ball before proving the axis norm. One may
+equivalently use the closed one-axis form (19), with M_a kept exact.
+The paired formulation introduces no additional bulk-log obligation
+after that axis norm; it is an analytic formulation for determining
+the data before the already accepted field reconstruction.
