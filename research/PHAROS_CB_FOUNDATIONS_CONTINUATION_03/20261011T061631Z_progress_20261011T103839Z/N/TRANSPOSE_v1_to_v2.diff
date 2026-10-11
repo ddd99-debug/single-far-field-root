@@ -1,0 +1,99 @@
+--- ../../stages/20261011T061631Z/results/max/round9/FULL_TRANSPOSE_DERIVATION.md	2026-10-11 18:20:12.288990835 +0800
++++ ../../stages/20261011T061631Z/results/max/round9/FULL_TRANSPOSE_DERIVATION_v2.md	2026-10-11 18:26:32.003585318 +0800
+@@ -1,7 +1,10 @@
+ # Full transpose test at the original critical set
+ 
+-AUTHOR DERIVATION — UNVERIFIED, max controlled round9.
+-This is separate from the frozen round8 candidate and is NOT submitted.
++AUTHOR DERIVATION v2 — UNVERIFIED, max controlled round9.
++This is separate from the accepted round8 proposition and is NOT submitted.
++The exact round8 payload was accepted as fact 9777c4cd61c4e2fd; complete
++receipt/readback is in ../round9_verify/. This v2 adds the actual-source
++nonvanishing test in Section 5a. It changes no accepted payload.
+ It changes no physical source, wall, frequency, direction or measurement.
+ 
+ ## 1. Exact question and domain
+@@ -233,8 +236,9 @@
+ 
+ Consequently under BOTH equations the right side is exactly
+ Q_rad(lambda), not zero. Strictness for a nonzero proper-support lambda
+-is precisely the proper-support theorem in the round8 submitted packet;
+-pending native acceptance it is not used here as a graph premise.
++is supplied by accepted fact 9777c4cd61c4e2fd, part 5. Its exact full proof,
++source metadata and native readback have been checked. Thus this term is
++strictly positive for every nonzero lambda in the stated support class.
+ 
+ Why is R_lambda not an allowed outgoing control for free? Conjugations
+ give the exact identity
+@@ -271,12 +275,65 @@
+ That angular zero says nothing about the norm in (T8), or about (T12)'s
+ nonzero incoming amplitude. No additional incident data have been used.
+ 
++## 5a. The remaining mixed radiation is nonzero on actual source controls
++
++There is a sharper actual-source test. Fix ANY nonempty open patch Sigma
++of the original inner wall. For a nonzero lambda with proper outer
++support, the complex functional
++
++ h in C_c-infinity(Sigma;R) -> I_h=integral_S² F_lambda bar(F_vh)
++
++is NOT identically zero. This assertion is within this unverified author
++derivation; its carrying prior facts are ccec61f8b1a236b2 and
++9777c4cd61c4e2fd.
++
++Proof. The smooth-kernel factorization (T8), conjugated using the reality
++of H and differentiated at the inner wall, gives
++
++ c_k I_h=-integral_Gamma_- h bar(q) ∂nu_- bar(R_lambda).            (T14)
++
++One can also check (T14) directly by substituting
++F_vh(theta)=-integral h q ∂nu_- Psi(theta,.) into I_h and using
++bar(R_lambda)(y)=c_k integral F_lambda(theta) bar(Psi(theta,y)).
++All pairings are on positively separated compact source sets; smooth
++angular bounds permit the exchanges and the boundary derivative.
++The actual q remains inside the source integral.
++
++If I_h=0 for every real h supported in Sigma, its smooth complex kernel
++bar(q)∂nu_-bar(R_lambda) is zero there: test its real and imaginary
++parts separately with REAL smooth bumps. Fact ccec ensures that q is
++nonzero on some smaller open patch. On that patch R_lambda has both
++zero Dirichlet trace and zero normal derivative. Its global homogeneous
++Helmholtz equation in G_- follows because H is smooth with zero imaginary
++source. The zero-Cauchy extension and connected continuation supplied by
++ccec therefore imply R_lambda=0 on all of G_-.
++
++Equation (T9) would then give Q_rad(lambda)=0, contradicting strict
++proper-support radiation in fact 9777c4cd61c4e2fd. This proves (T14)'s
++nonvanishing assertion.
++
++In particular at least one of the two real functionals Re I_h and
++Im I_h is nonzero on every patch. That nonzero functional takes both
++signs because h and -h are both allowed real speeds. This conclusion
++does NOT say both components are nonzero, does NOT infer a positive
++lower bound on any specified h, and does NOT use a complex speed ih.
++
++Consequently a hypothetical nonzero full-transpose lambda does not
++merely leave an unspecified possibly-zero cross term in (T6): some
++ACTUAL inner speed, supported in any chosen open patch, has I_h!=0.
++Under that hypothetical full-transpose multiplier, the unbarred real
++transpose vanishes while the conjugated pairing detects a radiating direction. An argument claiming that the complete
++transpose cancels (T6) for ALL real physical h would need an additional
++input and would then force lambda=0 by this test. That additional
++cancellation is exactly what has not been proved.
++
+ ## 6. Honest endpoint
+ 
+ The proper-support self-radiation theorem does not, by itself, discharge
+ the full fixed-source transpose. The actual-source calculation leaves:
+ 
+- * the unsignable mixed radiation and phase-conjugation terms (T6)-(T7);
++ * the unsignable mixed radiation and phase-conjugation terms (T6)-(T7),
++   with nonzero response on actual controls in every inner patch by (T14);
+  * the positive self-radiation pairing (T9)-(T10), whose test field has the
+    explicitly nonzero incoming component (T12) and no earned membership
+    in the real outgoing control range.
+@@ -299,4 +356,3 @@
+ transpose injectivity were proved. It would be a control-range statement,
+ not exclusion of an isolated equal-data pair. The prescribed-source zero
+ mode of fact2abf707933a28273 is unchanged. General N/X/CB/SC remain OPEN.
+-
