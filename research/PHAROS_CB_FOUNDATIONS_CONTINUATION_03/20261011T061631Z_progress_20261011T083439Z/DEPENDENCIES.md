@@ -1,0 +1,21 @@
+# Dependencies and exact proof scopes
+
+| Item | Carrying source | Actual status / use |
+|---|---|---|
+| Original N/X/CB/SC target | [Fixed continuation TASK](https://github.com/ddd99-debug/single-far-field-root/blob/cb3d24a12ba770941f11dcb6dbf1c13a84d0815f/prompts/PHAROS_CB_FOUNDATIONS_CONTINUATION_20261011/TASK.md) | Same original phase; no convenient geometric, source or spectral premises added |
+| Midrun correction | [Fixed TASK](https://github.com/ddd99-debug/single-far-field-root/blob/7d5e738b2fe59ca655973968dc236578ed979fed/prompts/PHAROS_CB_MIDRUN_STEERING_20261011/TASK.md) | Full packet and relevant reviews read; delivery, N correction and X recurrence requirements inherited |
+| Circular recurrence | [Accepted proof/receipts](https://github.com/ddd99-debug/single-far-field-root/blob/e5d27592265eafc335f7ef8bd4f23740dc52fa4a/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T072822Z/post_snapshot_acceptance/9186596065d1c965/) and receipts/ACCEPTED_9186596065d1c965_GET.json | Native correct and graph written; only predecessor declared by round9 |
+| Outer wall analytic | [C055 S](https://github.com/ddd99-debug/single-far-field-root/blob/35219379611d7b9d278a77239e939e99072511fc/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_055/phase045/native_phase_045/S.md), [C055 P](https://github.com/ddd99-debug/single-far-field-root/blob/35219379611d7b9d278a77239e939e99072511fc/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_055/phase045/native_phase_045/P.md) | Historical full acceptance in loaded history; operator reopened full S and P§§1–6. Strict-N whole outer wall only; not the inner wall, not general X crossing |
+| All-points smooth division | [Malgrange original book](https://mathweb.tifr.res.in/Documents/Publications/Studies/SM_03-Ideals-of-Differentiable-Functions.pdf), ChVI1.1-prime | Explicit external theorem: formal analytic-ideal membership at EVERY point iff smooth division. Statement/reduction read; full proof not newly read. No native fact or independent validation claimed |
+| Closed smooth multiplier | math-main/MAIN_09_ANALYTIC_MULTIPLIER_RANGE.md | Exposed unverified main synthesis; Frechet open mapping theorem explicit additional standard input |
+| General jet/source moments | math-main/OPERATOR_N_ALL_JET_SOURCE_CRITERION.md | UNVERIFIED operator extension, finite real matrix cokernels and actual full Green source. Does not prove automatic lifting or original-pair exclusion |
+| Current N full controls | results/max/round7_verify/SUBMITTED_STATEMENT_v1.md and SUBMITTED_PROOF_v1.md | Actually in native verifier, NO verdict yet; source inputs CWGLS2012,Hunter2014,Kirsch1993 enumerated in EXTERNAL_REFS_v1.json and source audit |
+| Current X full formal space | results/max2/round9/STATEMENT.md and PROOF.md | Complete author candidate, unverified/unsubmitted; exact analytic fourth/fifth wall model and strict slope hypothesis. No convergence or general X claim |
+| X analytic barrier | results/max2/round9/CONVERGENCE_BARRIER.md | Method calculation, not an accepted fact; independent raw-row growth is not actual correlated-sequence divergence |
+| Detector / fixed shift / full first block | [Previous N note](https://github.com/ddd99-debug/single-far-field-root/blob/7c58963a56e91b44a0ff6744616713e42908a60a/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T081800Z/math-main/OPERATOR_MIDRUN_N_DETECTOR_AND_DIVISION.md), [previous X note](https://github.com/ddd99-debug/single-far-field-root/blob/7c58963a56e91b44a0ff6744616713e42908a60a/research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T081800Z/math-main/OPERATOR_MIDRUN_X_ROW_INVERSE_AND_BACKGROUND.md), current MAIN_10 | Unverified exposed operator/main derivations. Preserve exact coefficients, all kernels, finite exceptions, fixed-shift constant dependence |
+
+The six inherited native facts are recorded in FACT_GRAPH_STATUS and BASELINE_USE
+with exact scopes; none was re-submitted for paperwork. Current MAIN07--10 and
+operator notes have no new native verdict. No two fresh nonauthor reconstructions
+are claimed. No general key bridge is being submitted to ceremonial double review.
+All claim levels are narrower than general uniqueness.
