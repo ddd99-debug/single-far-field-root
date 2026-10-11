@@ -1,0 +1,1 @@
+The worker CLI rejected `pharos verify status`: unavailable in worker context. No bypass or service mutation was attempted. As in round22, native permitted usage, exact project monitor, last terminal review binding and current assignment provide the scoped status evidence.
