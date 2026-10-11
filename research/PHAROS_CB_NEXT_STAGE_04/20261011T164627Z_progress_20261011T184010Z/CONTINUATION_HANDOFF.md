@@ -1,0 +1,276 @@
+# Stage04 — USER AUTHORIZED, one four-hour window
+
+## AUTHORITATIVE LATEST18:21 HEARTBEAT — 2026-10-11T18:40:10.033157+00:00
+Same RUNNING stage04; original T0/20:50:15.982444Z stop and counters unchanged.
+New math payload 3d9f446cdba1932885dfb4c8381e0f1e4aff0f8d (40paths) fully remote
+byte/SHA256/blob/path verified after an initial EOF and full identical-commit retry.
+NEW ACCEPTED factd4f96bc7e23da36d, correct/errors[]/gaps[], native response,
+fresh root fact_get, original main independent graph/S/P binding and entire
+341951-byte log confirmed. Current accepted18=15entry+1840+11da+d4f96.
+This is the whole right-reduction/cubic absolute-path/scalar-log FORMAL method
+result with conditional analytic target, NOT general uniqueness or signed
+column convergence/divergence. Do not repeat X20 submission.
+The earlier18:31 payload's PENDING label is historical. This acceptance/
+receipt increment is now being uploaded; LATEST_DELIVERY and registry give
+the completed fixed receipt commit once remote readback passes.
+N21 complete original cap/rim result now has finite-order m and exact
+H^s threshold m+1/2, quantitative S=O(tau^-2), and explicit source-gap
+cutoff loss. V2 adds explicit definitions/regular-level existence proof.
+It remains AUTHOR-UNVERIFIED, zero calls in current assignment; any whole
+review must be allocated by main after actual natural report/free queue.
+X continuation now has exact scalar, angular a=0, and general-a TWO-branch
+equations (MAIN09), all noncommuting/finite-q/source terms retained. New
+angular/main equations are OUTSIDE accepted d4f96. First remaining step is
+uniform complete-axis analytic control from BOTH actual wall equations.
+MAIN08 conditional conormal-rank consumer still lacks actual global rank
+and degenerate crossing; m-1<=2rank_C C dimension condition recorded.
+Root current relay read/ACKed by original main; no duplicated author/task.
+At18:38 native:Goal active, main+N21+X20 three actors, three stage review runs
+terminal, none pending observed, watchdog alive. Recheck before future control.
+N/X/CB/SC remain OPEN. Keep final-window automation-pause/watchdog protocol.
+
+## AUTHORITATIVE LATEST HEARTBEAT — 2026-10-11T18:09:04.699055+00:00
+Same RUNNING stage04; T0/stop/Goal counters unchanged.
+New mathematical payload dd75b82e44a1fedc18a55b5a98d1e7887cb1b2ad,31 paths, authenticated
+original bytes/SHA256/Gitblob/path readbacks all passed at2026-10-11T18:07:45.942817+00:00.
+Directory research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T180707Z.
+Receipt increment cda6a4f2ad80e1ff2a75e1acf9404bae4720928e is now fixed and all7
+paths independently byte/SHA256/blob/path readback PASSED at2026-10-11T18:09:16.685251+00:00.
+Receipt directory research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T180904Z.
+Both packets total38 new paths verified. LATEST_DELIVERY.json and
+PUBLISHED_SNAPSHOTS.json record both IDs; no remote success is inferred from push alone.
+Previous full accepted proof/verification bodies remain b82d6c607b2f4dbad5941071fb66cbca9051c8e7
+and db87a9210496936cf6059d19e3f16df1eacb3c09. No new accepted fact this heartbeat:
+17 unrevoked=15entry+184062570f94c998+11da2d95328e9c19; fresh graph hashes match.
+N19 full source-resolved cap M_E=-Q(u) is AUTHOR-UNVERIFIED and supplies no
+opposite physical sign. N19 saved31540B but then stream-disconnected;
+NO natural report. Main owns SAME-task N20 audit/report recovery, zero calls.
+X19 new full RIGHT-reduced gap9 cubic term and complete-column log8/9
+cancellations are AUTHOR-UNVERIFIED, NOT part of accepted11da2 X18.
+Audit that exact scope before any native acceptance. Proposed quadratic
+right-row envelope/unsigned paths fail in the stated author subcase; this
+does NOT prove signed-column divergence. Next X work targets a complete
+signed-column/log organization including nonresonant4/5 products and all
+noncommuting/forced terms, rather than more isolated coefficients.
+Main ACKed OPS1751 at18:02 and read full new N/X manuscripts. No duplicate
+assignment or fact_submit from ops. Native sub15 source helper report completed
+and actor exited; its GM direction request is not a publication receipt.
+At18:04 observed model homes:main+max20+max2_19=3; recheck before dispatch.
+Original Goal active, two completed stage verifier records correct, no pending
+run observed, watchdog603 alive; service healthy. N/X/CB/SC remain OPEN.
+All new source proofs, exact finite computation evidence, main derivations,
+dependency/status tables and live native records are in the fixed payload.
+Keep the existing final-window automation pause and watchdog instructions.
+The17:42 handoff below is historical and superseded by this paragraph.
+
+## AUTHORITATIVE LATEST HEARTBEAT DELIVERY — 2026-10-11T17:42:16.140623+00:00
+This is a continuation of already-running stage04, not another start.
+Current accepted17=15entry+N184062570f94c998+X11da2d95328e9c19.
+Both new WHOLE candidates are native accepted and exact-source/graph/log bound.
+Do not repeat N16 or X18 reviews. General N/X/CB/SC remain OPEN.
+N19 actual support-plane/source-localization probe and X19 all-gap compatible
+reduction are running under original main; same four-actor/one-call limits.
+T0 and T_stop unchanged. Current mathematics and receipts:
+payload b82d6c607b2f4dbad5941071fb66cbca9051c8e7 (59paths),
+increment/receipt db87a9210496936cf6059d19e3f16df1eacb3c09 (23paths);
+ALL82 new paths authenticated byte/SHA256/Gitblob/path readback PASSED.
+Full paths in LATEST_DELIVERY.json/PUBLISHED_SNAPSHOTS.json. Historical entry
+and earlier pending labels below remain time-scoped and are superseded here.
+Root exposed two-gap note delivered17:36:48 to main; reading ACK not yet observed.
+This is a NEW explicitly authorized stage in the same project/main/Goal, not an old heartbeat reactivation.
+Read stage.json for actual T0/T_stop. Never derive a new deadline from the trigger time.
+Actual RUNNING since immutable T0 below. Historical entry descriptions below are time-scoped; latest heartbeat status takes precedence.
+
+## Fixed identity and authority
+Project cb-uniqueness-20261010t153933z; main01a1267c-131b-7d33-9e53-147512812cca;
+Goal3712c2c3-7ab1-4a24-b48a-c9389dbb0bdf. Task5f44b92d484bd55c9767bfe890c8a58299c46727,
+prompts/PHAROS_CB_NEXT_STAGE_04_20261011/TASK.md, all18 original package files byte/blob/SHA256 checked.
+Stage20261011T164627Z; OPS /home/ddd/src/Pharos/runtime/ops/20261011T164627Z.
+Project stage stages/20261011T164627Z. Branch root/pharos-cb-stage04-20261011T164627Z;
+worktree /home/ddd/math-research/pharos-cb-stage04-20261011t164627z.
+Base verified research d2856b5ea44bbe1d47db34970c9153eadb48f525.
+Desktop current account; existing gpt-6-astra mainultra/workermax/verifiermax.
+No reset of Goal counters/objective/tokenBudget; no second main/Goal/project.
+Max4 actual Pharos model actors (waiting author counts), max1 inflight fact_submit.
+No target physical counterexample search, new donor/root/parameter optimization.
+Protect C064 (no read/edit), canonical/control, PR91, main branch and other projects/forks.
+
+## Real entry state and math priorities
+Fresh native fact_get with complete proof retrieved all15 facts, graph hashes identical to stage03,
+no revoked graph file for any. See baseline/BASELINE_FACT_BINDINGS.json and native_facts.
+Do not resubmit existing facts or call nine new IDs nine wholly new theorems.
+Six historical scoped native facts plus9 stage03 additions. General N/X/CB/SC OPEN.
+At stage04 ENTRY the N16 whole frozen interior result was UNACCEPTED after an old timeout.
+UPDATE17:29UTC: its ONE authorized retry is ACCEPTED as184062570f94c998; do not repeat it. See latest heartbeat evidence below.
+Read actual old partial run20261011T141536Z_110af7f800d2 and final controls; it was not a rejection.
+Exactly one early WHOLE retry only after actual slot check by original main; enough time,
+no240second author kill around a long review, no added wall scope in frozen theorem.
+Physical wall addenda and X logarithmic recovery are separate UNVERIFIED text.
+
+Main MUST actually read full task/review/plan/history/index, deliver N_REVIEW to existingmax
+and X_REVIEW to existingmax2, and record actual reading/assignment acknowledgement.
+Use materials/prior_final, accepted_652aba and historical_map for exact fixed bytes.
+Full historical originals remain in stages/20261011T061631Z/materials/{task_packet,sources}.
+Do not claim acquisition equals full reading. Read original carrying proof/revisions as used.
+
+X PRIORITY: audit joint angle/transverse analytic pullback of X_REVIEW appendix, bothsigma,
+B_sigma/u/v, exact conjugation direction, fixed positive radius/strip losses. Then full signed
+allgap estimate retaining J,PDE,forcing,all old state, nonresonant characters/later kernels,
+first-wall S and inverse coordinate reconstruction. Raw original Schur quadratic allgap
+bound is refuted, not a target. Firstgap cancellation is not(21). Backup complete log or
+actual analytic bad-character kernel, only when mathematically justified.
+N first60–90min: fixed ORIGINAL PAIR =>P and precise oldfacts+newphysicalestimate=>notP.
+No automatic implication from H0 rigidity/derivative kernel or local lifting to fixedpair
+exclusion. Do not assume a nonrigid h or equaldata path. R may be empty. AllqP/bothwalls/
+fullshell/rigid modes remain. Old phase periods/Haar measure are reused, not new.
+Main itself derives and maintains general C044/C055/C096, C006/C081, C075/076/084,
+MATH003/004 consumer and actual-geometry table. Exact circular/1/3/jet/slope model is
+not generalX. If using old623 MAIN16/commonaxis consumer, open fixed original first.
+
+## Operations and independent cutoff
+Read actual Goal/main/worker/one-call queue before controls. Original main owns assignments,
+helpers and verifier turns; ops does not duplicate them. Current services/main start is
+same native thread resume, never pharos main start which would create a fresh thread.
+Use OPS/stage_control.py snapshot LABEL; native_goal_control.py get --receipt LABEL;
+notify is guarded for model-wait faster-model menus, so never blindly pressEnter.
+watch reads the immutable absolute deadline and starts pause/scopedstop at T_stop-180s,
+then hard fallback. Native pause changes status only. Process ownership checks include
+projectcwd/CODEX_HOME and PID birthtime; ambiguous other projects remain untouched.
+No new long rounds fromT0+225min. MAIN saves official checkpoint before stop; stop never
+waits for final theorem/review/upload. At stop run actual native pause and scoped shutdown,
+verify Goal paused, localowned processes0/servicesdown, watchdogexited. ProvidercancelUNKNOWN.
+
+## External heartbeat pharos and final window
+Update ONLY existing pharos heartbeat to stage04 ACTIVE after actual start. Same30mincadence.
+Every trigger reads this handoff/stage/latestpublicmath, actual receipts and queue.
+When <=35minutes remain, PAUSE external pharos with native automation_update immediately
+(preserve full fields), then keep THAT turn running in <=60second observation chunks through
+local watchdogstop and necessary final archive. Pausing future ticks does not stop original
+main's remaining authorized research. Do not end the final-window turn awaiting another tick.
+If already stopped, no research restart. Final archive only, ensureautomationPAUSED.
+No newstage without explicit newhuman instruction.
+
+## Mandatory publication before every substantive user report
+New independent branch above; append new timestamp directory under research/PHAROS_CB_NEXT_STAGE_04.
+Use OPS/publish_progress.py only on already frozen mathematics. Upload PROGRESS/RESULT,
+full newmath, BASELINE_USE,actualnativeoutcomes/bindings,manifest/SHA256. No mathdelta =>small
+stateplusfixedolderlinks. Never republish entirehistory or thirdpartyPDFs just because fetched.
+Authenticated exactcommit/path GET must compare originalbytes,SHA256,Gitblob,path for EVERY
+newpath. Receipt nextcommit avoids selfhashreference; read it back too. Publishregistry authoritative.
+Native fact acceptance requires actualcorrect+graphget binding; author/exposedreview is notfact.
+Reports linkfixedcommit,PROGRESS,keyproofs/deps,checksums,receipt first. Never G-drive-only.
+Atfinal CHECKPOINT ifgeneralopen; distinguish allmathdelivery from entirelocalfilesystemmirror,
+index every stage payload and list mathematical files notuploaded. No auth/private memory/transcripts.
+
+## ACTUAL START
+{
+  "t0_utc": "2026-10-11T16:50:15.982444+00:00",
+  "hard_deadline_utc": "2026-10-11T20:50:15.982444+00:00",
+  "t0_beijing": "2026-10-12T00:50:15.982444+08:00",
+  "t_stop_beijing": "2026-10-12T04:50:15.982444+08:00",
+  "status": "RUNNING",
+  "main_tmux_launch_utc": "2026-10-11T16:50:16.230149+00:00"
+}
+Native Goal active confirmed; same-thread CLI launch succeeded. Actual main acknowledgement still requires observed artifact/tool action.
+
+## Fixed startup delivery
+{
+  "payload_commit": "4c75d248c714dfd0178b4e24702d7c3071102586",
+  "payload_relative": "research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T165314Z",
+  "receipt_commit": "0e03cea9aae0a475831fe9e5acb38051fabcf1cf",
+  "receipt_relative": "research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T165433Z",
+  "t0_beijing": "2026-10-12T00:50:15.982444+08:00",
+  "t_stop_beijing": "2026-10-12T04:50:15.982444+08:00",
+  "payload_files": 27,
+  "receipt_files": 4,
+  "all_paths_readback": true
+}
+Both payload and receipt directories authenticated exactpath byte/SHA256/blob readback PASSED. Original main actually acknowledged at16:50:32UTC and proceeds with full source reading/guarded assignments. This does not mean authors were already running at first16:53:14freeze. Read live state before next action.
+
+## First native assignments observed and published
+{
+  "at_utc": "2026-10-11T16:57:45.679739+00:00",
+  "payload_commit": "8ed0715fea1c7230911392d67e81951381dbb1f4",
+  "payload_relative": "research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T165653Z",
+  "receipt_commit": "a767057da41265a67cec4aa03eee1e7db23ff7f1",
+  "receipt_relative": "research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T165740Z",
+  "payload_paths": 10,
+  "receipt_paths": 4,
+  "all_paths_readback": true,
+  "first_workers_running": {
+    "max": 17,
+    "max2": 18
+  }
+}
+Both existingauthors are actually running. Nmax17 owns the one native reviewturn, max2_X18 has no turn. Main assigned5400s bounded single rounds and continues synthesis. Do not repeat these assignments or confuse granted reviewturn with accepted outcome. Keep same immutableT0 andstop. Read laterpublicfiles/actualreceipt before nextreport.
+
+## Latest heartbeat observation — 2026-10-11T17:29–17:33UTC
+Immutable T0 16:50:15.982444Z; hard stop20:50:15.982444Z unchanged.
+Original Goal ACTIVE by HEARTBEAT_1721_GOAL.json; counters preserved.
+New fact184062570f94c998 is ACCEPTED, terminal correct/errors[]/gaps[],
+run20261011T165927Z_110af7f800d2; complete303422-byte log bound to original frozen
+N16 S/P (two/one terminal LF normalized). Both main and root performed fresh
+native-get and exact-source binding. Total current facts16 (15 entry+1);
+this is compact-interior nodal-flux classification, not physical-wall
+exhaustion, source annihilation or N uniqueness. N16 native turn released.
+No pending stage run observed17:29; service has no native queue endpoint, so
+use actual terminal run records/actor snapshot/call records rather than invent
+a queue API. Full binding in HEARTBEAT_1721_ACCEPTANCE_BINDING.json.
+
+N17 actual existing math FIXED_PAIR_CHAIN/SOURCE_SIGN_SCREEN:
+original pair+old period => T=(Re(Lminus/p)-1)+ nonzero on every actual C,
+I_C=-(2k)^(-1)||grad T||²<0. Opposite physical sign on one C is UNPROVED.
+Scalar maximum principle, coupled energy, common outgoing flux and universal
+first-order source constructions do not pay that missing estimate.
+At17:28 max17 had exited last_rc1 with no new public worker_report; main observed
+a remote compaction transport error and announced same-task report recovery,
+explicitly no N16 repeat. Do not classify old14:14 report as stage04 return.
+
+X18 naturally returned17:24:32 with zero calls. Its whole unverified candidate:
+true joint analytic inverse/fixed losses/both signs; full residual conjugacy;
+all-gap raw-row obstruction persists for all cubic-compatible analytic maps;
+first complete right-reduced row O(p+1). Full signed all-gap column/H'
+estimate is unpaid. Public report worker_report/max2/20261011T172432Z.md.
+Main was already reading this return and planning whole-candidate native review,
+followed by compatible all-order work; main retains dispatch ownership.
+
+Main actual derivations MAIN01–03 separately maintain geometry and actual-fluid
+consumers C044/C055/C096, C006/C081,C075/076/084,MATH003/004 with precise reading
+ledgers. Root exposed OPS_HEARTBEAT_1721_RELAY.md derives exact second-gap
+conjugacy and right-reduction identities only; unverified, no analytic bound.
+Its17:30 notification was DEFERRED by model-wait-menu guard; do not claim
+delivery/acknowledgement until actual later control result.
+General N/X/CB/SC all OPEN. Existing main continued while ops froze mathematics.
+Snapshot publication/readback will be appended after success; LATEST_DELIVERY
+and PUBLISHED_SNAPSHOTS are authoritative fixed-commit delivery records.
+
+## Post-publication control update — 2026-10-11T17:38:05.803399+00:00
+Payload b82d6c607b2f4dbad5941071fb66cbca9051c8e7, research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T173425Z:59 paths authenticated byte/SHA256/blob/path readback PASSED.
+N18 recovered and completed the missing public report at worker_report/max/20261011T173019Z.md;
+actual last_rc0. This was a zero-call recovery, not another N16 review.
+Original max2_19 is running ONE whole X18 native review; actual run
+20261011T173235Z_09fc267702e2 is pending at this observation (see exact post-state).
+Main owns next N assignment after reading that recovery, and X all-gap continuation.
+
+Root's two-gap exposed note was finally delivered at17:36:48UTC via original main
+tmux native input. Beforehand the exact visible selected menu item1
+'Dismiss and keep waiting' was activated, preserving gpt-6-astra/ultra; no faster
+model, interruption, new thread or Goal was selected. Native notification result
+and submit returncode0 are recorded; reading acknowledgement is not yet observed.
+Do not repeat earlier deferred reminders once actual acknowledgement occurs.
+Immutable clock/limits unchanged; keep main mathematics and the same heartbeat active.
+
+## New terminal X acceptance — 2026-10-11T17:40:41.261330+00:00
+The former pending X19 run20261011T173235Z_09fc267702e2 is now terminal correct
+with errors[]/gaps[], accepted=true and fact_id11da2d95328e9c19. Root fresh native
+fact_get bound exact S/P (one terminal LF removed from each), predecessors
+652aba28e912217b andc3b12ad171482057, graph and complete269939-byte log.
+Current accepted17=15entry+N1840+X11da. Do NOT resubmit either accepted candidate.
+X result is the whole exact-model normalization/raw-row invariant/linear first
+reduced row proposition. Full signed column estimate(21) and generalX remain OPEN.
+Exact carrying proof is already fixed at b82d6c607b2f4dbad5941071fb66cbca9051c8e7
+in X18/CANDIDATE_PROOF.md; new receipt increment binds its native acceptance.
+Original main read N18 recovery and started N19 at17:36:12UTC, a zero-call
+actual support-plane/upward-spectrum/localized cross-term probe. X19 continues
+its allocated all-gap compatible reduction after terminal review. No extra actor,
+reset or phase. See control/MAX_N19_TASK.md and DISPATCH_AND_RECOVERY_1736.json.
