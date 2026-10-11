@@ -1,0 +1,7 @@
+# Actual remote-readback receipt
+
+The [16fdc3e1bcc6144ed2441db36c6146826c0aae91](https://github.com/ddd99-debug/single-far-field-root/commit/16fdc3e1bcc6144ed2441db36c6146826c0aae91) payload has 94 actual path-bound original-byte/SHA256/Gitblob comparisons, all passed.
+
+[PROGRESS](https://github.com/ddd99-debug/single-far-field-root/blob/16fdc3e1bcc6144ed2441db36c6146826c0aae91/research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T203928Z/PROGRESS.md) · [Dependencies](https://github.com/ddd99-debug/single-far-field-root/blob/16fdc3e1bcc6144ed2441db36c6146826c0aae91/research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T203928Z/BASELINE_USE.md) · [Checksums](https://github.com/ddd99-debug/single-far-field-root/blob/16fdc3e1bcc6144ed2441db36c6146826c0aae91/research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T203928Z/CHECKSUMS.sha256) · [Full stage index](https://github.com/ddd99-debug/single-far-field-root/blob/16fdc3e1bcc6144ed2441db36c6146826c0aae91/research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T203928Z/FULL_STAGE_INDEX.json) · [Coverage](https://github.com/ddd99-debug/single-far-field-root/blob/16fdc3e1bcc6144ed2441db36c6146826c0aae91/research/PHAROS_CB_NEXT_STAGE_04/20261011T164627Z_progress_20261011T203928Z/MATHEMATICS_COVERAGE.json).
+
+This receipt supplies readback evidence only; use the payload for mathematical and stop scope.
