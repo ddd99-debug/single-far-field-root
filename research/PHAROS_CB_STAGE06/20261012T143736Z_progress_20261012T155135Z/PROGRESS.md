@@ -1,0 +1,7 @@
+# Stage06 exact payload readback receipt
+
+[Fixed mathematics and timed status](https://github.com/ddd99-debug/single-far-field-root/blob/0c20d4168c8ddb2ff449facd2d73ad7fc20448e8/research/PHAROS_CB_STAGE06/20261012T143736Z_progress_20261012T155024Z/PROGRESS.md), [dependency scopes](https://github.com/ddd99-debug/single-far-field-root/blob/0c20d4168c8ddb2ff449facd2d73ad7fc20448e8/research/PHAROS_CB_STAGE06/20261012T143736Z_progress_20261012T155024Z/BASELINE_USE.md), [file manifest](https://github.com/ddd99-debug/single-far-field-root/blob/0c20d4168c8ddb2ff449facd2d73ad7fc20448e8/research/PHAROS_CB_STAGE06/20261012T143736Z_progress_20261012T155024Z/MANIFEST.json), [incremental source links](https://github.com/ddd99-debug/single-far-field-root/blob/0c20d4168c8ddb2ff449facd2d73ad7fc20448e8/research/PHAROS_CB_STAGE06/20261012T143736Z_progress_20261012T155024Z/SOURCE_COVERAGE.json).
+
+The attached actual receipt binds 37 paths to payload commit 0c20d4168c8ddb2ff449facd2d73ad7fc20448e8. Every path passed authenticated GitHub GET, original byte equality, SHA256 and Git blob/path comparison at 2026-10-12T15:50:45.880800+00:00. This receipt package is subsequently read back by its own exact commit/path.
+
+This records publication evidence only. Mathematical status, native review status and remaining gaps are those in the linked timed payload; remote upload is not native acceptance. Original T0 2026-10-12T14:37:36.342476+00:00 and absolute stop 2026-10-12T18:37:36.342476+00:00 remain unchanged. No new assignment, model call or stage is performed by this script.
