@@ -1,0 +1,17 @@
+# Stage07 main reading ledger
+
+17:57:03UTC fullyread LIVE_STAGE,STAGE07_MAIN_INSTRUCTIONS,formalTASKall9sections andUSER_START_INSTRUCTION. Formalhash/actualACKsaved.17:57--17:59 sourceindexfullyread;latestmax072317 andmax2_155855 naturalreportsreadfully. Currentguidance/routecurrententry andownlatestwholecheckpoint1604 are inherited same-session unchanged; fullcontents written/readlaststage, notnewblanketreread. Full pinnedsourcebodiesMAIN01/04/05/07 andconsumer werepersonallywritten orfullyreadinprevioussame-sessionstage; everypinnedSHAandoldsourceidentitycheckednow. Native8648 freshproofreadbackboundtoalreadyreadproof andactualgraph; identitynotnewproofreading. Progress/allocation/workerallocation skills fullyread now.
+
+18:29–18:43UTC: main read current A29 Sections1–9 in successive saved body increments; source paper itself delegated to sub18, whose complete429-line source note and final report were read as ADVICE (not a main paper reading). B28 natural report183431, final source/status files, working Sections1–11 and final revised Section6 fully inspected as recorded in B28_MAIN_SCOPE_ASSESSMENT. Current-stage guidance and sole-stage instructions re-read at this allocation.
+
+18:58–19:00UTC: A29 final natural report185333, full final source/status ledger read; whole mathematical body Sections1–14 read across saved increments and final hash matched2e71c3e6.... Whole old incoming-channel failure GM8933e478db03390f retrieved/read, exposing earlier carrying proof path; no fresh reading of that underlying old audit claimed. A30 assignment explicitly guards against repeating its failed source-decay inference.
+
+2026-10-12T19:10:11.497650+00:00: FULL OPS_HEARTBEAT_1857 read. B29 entire frozen statement, proof Section0 and complete B28-to-B29 diff read before compaction; unchanged B28 proof body inherited by identity after full prior read. Full B29 external_refs and source_scope ledger read; original external papers not independently reread by main.
+
+2026-10-12T19:17:35.134235+00:00: B29 whole natural190900 report byte-identical to fully read ROUND_REPORT.md; complete terminal POST_REVIEW_ACTUAL_SOURCE_HANDOFF.md read. Fresh native edce proof readback bound to already-read entire candidate/proof changes, all main checks passed. No repeat source-paper-reading credit. Main Section9 follows targeted fact/GM overlap read, conditional and unverified.
+
+2026-10-12T19:23:33.724033+00:00: FULL A30 WORKING Sections1--9 read, 22335 bytes SHA256 78c1336c96810fe9d619949310ee9fa5f1def2a341a3dc6733a5757328ecdef3. Developing author manuscript; no natural report or acceptance inferred. Main Section10 conditionally scrutinizes its finite full-rank pressure/resonance mechanism.
+
+2026-10-12T19:24:46.332589+00:00: FULL stage05 MAIN_04_BOUNDARY_ENTRANCE_AUDIT read; same original CDN2010 PDF hash768265cc... freshly verified; reopened local theorem2.7.1(i) statement lines5435--5478. Prior entire theorem/proof and definition reading reused by original PDF identity, not a fresh monograph read. MAIN01 Section10a checks applicability to finite free joint fields on exact analytic own-wall patches.
+
+2026-10-12T19:28:44.493840+00:00: Hassell--Tao math/0202140v2 pp1--5 full introduction/Section2 proof read, plus COMPLETE2010 erratum. Source hashes in MAIN_RELlICH_SOURCE_ACQUISITION.json. Full note explicitly records failed global smooth-domain transfer to filled O_j and lack of an Fwd bound. No later main-paper reading claimed.
