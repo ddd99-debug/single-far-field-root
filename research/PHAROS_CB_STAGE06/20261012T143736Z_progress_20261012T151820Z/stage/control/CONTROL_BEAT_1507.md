@@ -1,0 +1,11 @@
+# Anchored first30minute mathematical control beat
+
+Boundary15:07:36.342476UTC, stage06 same T0/hardstop. Initial catch-up macro was published15:04; this beat records the current mathematical allocation, not another checkpoint of unchanged state.
+
+The full route portfolio is preserved in ROUTES and checkpoint2610121504. Accepted graph remains23 unchanged; no submission has been authorized. Main's current comparison: X25 excludes the exact unrestricted angular-hull short-arc consumer; a spatially correlated stress relation remains logically available. MAIN01 retains full wall/cap/source terms; MAIN02 identifies the old distributional-plane dual-cost issue; MAIN03 tests the concrete normal-dilation cap shortcut on a fixed actual leading jet. Its cap and useful bulk have the SAME leading coefficient, so shrinking alone does not supply the desired extra inequality. These are author/unverified mechanism checks, not new established theorems.
+
+N remains at its actual-source/critical-chain gap. The full old MAIN15 real-adjoint stress has been read and still provides no opposite sign. Existing accepted force/current/amplitude conditions are necessary, not uniqueness. No new N input warrants another worker. SC/geometry/source alternatives retain their exact parked conditions; no route is abandoned by this beat and no human-closed construction is reopened.
+
+Allocation decision: continue existing max2 round26 unchanged. Its assigned question remains the most direct executable test: can a specific multiplier adapted to the ACTUAL nonrotating two walls control the complete caps/mixed terms rather than merely write conservation? The worker has not yet produced a public partial at the prebeat check, so no mathematical conclusion is inferred from liveness. Natural report target15:42; zero calls and no helper. Main continues independent source/geometry synthesis. No cosmetic reassignment or slot filling.
+
+Current verifier service and monitor are up; native status shows max2 running26 and max naturallymax_rounds27. Sole queue remains unused by stage06. Actual baseline reports were read before dispatch. Further check at any natural return; next anchored beat15:37:36.342476, formula-level decision15:57:36.342476. No boundary reset.
