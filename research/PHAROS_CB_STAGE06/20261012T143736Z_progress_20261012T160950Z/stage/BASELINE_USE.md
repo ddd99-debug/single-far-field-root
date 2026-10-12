@@ -1,0 +1,22 @@
+# Stage06 baseline use — actual roles and scopes
+
+2026-10-12, initial control. Sole task a185812acbea1b6b78afeeb3f51c8155bf0c1eb6. The 23 existing graph files are byte-identical to the stage05 closing baseline: baseline/MAIN_ENTRY_IDENTITY.json. Fresh native proof readbacks of the three immediate carrying/overlap facts and exact graph comparison are in baseline/MAIN_CARRYING_NATIVE_GET.json and MAIN_NATIVE_GRAPH_BINDING.json. Identity is not a claim of newly reading every proof.
+
+* 24e75b775030b033 is load-bearing as a method exclusion: in its exact analytic cosine-wall/strict-slope/lower-jet setting, ANY one unchanged nonzero actual kernel field has no uniform short-arc L2 lower bound on ALL its finite complex meridian-trace sums, for 0<|I|<=1/(100er), with unrestricted count/coefficient cost. It supplies actual own-wall entrance under its stated fluid/exposure hypotheses. It does not supply existence/nonexistence of that field, failure on every proper arc, or a general-X geometry reduction. Its full accepted proof was read in this same thread; current identity and necessary clauses were checked. Its accepted predecessors c3b12ad171482057,652aba28e912217b,acf7acdfa8c9fb8b keep their exact formal/analytic scopes.
+* ccec61f8b1a236b2 is an overlap and scope guard: complete original nested-pair controls, adjoints and force/axial-rotation balances. It is not a positive general-X sign theorem. Fresh native statement/proof identity checked; its unchanged previously read scope is inherited.
+* 0432438feecbf0d8 is an overlap and scope guard for signed/absolute Rellich attempts, with predecessors9777c4cd61c4e2fd andccec61f8b1a236b2. Actual source/divisor restrictions cannot be replaced by free-field positivity. Its result is not a blanket impossibility theorem for all geometric multipliers.
+* The remaining20 accepted facts are retained at their established scopes in the inherited key-theorem checkpoint and graph identity list. They are not new premises merely because their files exist. No stage06 derivation currently consumes their entire proofs.
+
+Historical MAIN_15_REAL_ADJOINT_STRESS.md (stage03) was actually read in full now: its globally divergence-free REAL adjoint stress retains an indefinite volume product and source derivatives; it does not pay the desired new opposite bound. It is AUTHOR/UNVERIFIED, not a predecessor. N25/N26/max27/MAIN06 and operator notes retain their unverified portions. Current source inventory is acquisition, not an assumption or a reading ledger.
+
+The new stage06 MAIN_01 full spatial stress/source equations and MAIN_02 modal source audit are personal AUTHOR/UNVERIFIED derivations. Universal Green/Rellich identities, source nonzero Y00, and distributional plane-wave angular density are old mechanisms, not claimed new progress. The new author question is whether actual two-wall spatial geometry supplies a useful correlated estimate beyond them. There is no stage06 submission yet.
+
+N, X, CB and SC remain separately OPEN. No acceptance count implies novelty, complete coverage or uniqueness.
+
+Later source use: MAIN04 actually inspected ccec proof Section4 and reconstructs its source-matched Green/translation argument for the complete source consumer. The accepted statement stays nested; its general single-exterior reuse here is AUTHOR/UNVERIFIED, not an accepted scope extension. Newly acquired arXiv1801.08095v5 is technique context only, with exact theorem/proof read ranges and failed application hypotheses in literature/notes/1801.08095v5-stage06.md; no new proof relies on its theorem.
+
+## Final role-based update
+
+8648267cb5989c98 is the one new accepted stage06 whole local cap/pressure/rotation result. Its ONLY predecessor24e75 is used for actual analytic entrance and complete original source interface, not as a repeated short-arc theorem. External_refs=[] is intentional: direct new Poincare/geometry/stress/Green calculations are written in full, while the primary analytic boundary theorem remains carried by24e75 and its exact CDN2010 source audit. No new external theorem from1801.08095v5 is a premise. Main independent binding at15:56:52UTC confirms frozen S/P (one terminal LF removed from each), native identity, graph, predecessor and whole177940-byte log. All23 inherited graph bytes are unchanged.
+
+MAIN01--07 remain unverified synthesis/method audits; MAIN07 axial torque is a specialization of the reconstructed full-source Green identity, not another two-wall producer or new submission. No novelty or general CB coverage follows from acceptance.
