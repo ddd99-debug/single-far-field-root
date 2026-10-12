@@ -1,0 +1,30 @@
+# max2 controlled33 — complete geometric source-budget comparison
+
+SAME original worker/main/thread/Goal/project and Stage07. T0=2026-10-12T17:48:25.925401+00:00. Absolute ALLMODELSTOP2026-10-12T21:48:25.925401+00:00, reserve21:45:25.925401, no newlong after21:33:25.925401. This controlled33 target natural return21:18; hard round timeout2100seconds from launch. No automatic34, NO fact_submit this round, no helper. B=max33 owns the sole whole source-cost review. Preserve models/account/physical original fields; <=4 actors including waitingauthor/verifier.
+
+## Where the project stands
+Fixed PROBLEM.md general CB unit-plane uniqueness remains open. Formal Stage07 TASK207a is sole task. Main read FULL A32 final S/P and natural203714 report; accepted cebbd3205314890e is independently bound. It evaluates complete local resonant/complement cost and conormal response at exact collar scope, NOT A2. Accepted edce gives C+L=-Fwd, full source current, and Fwd>ED/k. Accepted8648 local C>=P_s+E_s/2. B32 whole draft, not yet accepted, explicitly computes global phase-source correction; you must reconstruct any used part rather than treat draft as fact. No new stage or timer reset.
+
+## The concrete question
+Continue A's primary FULL negative-budget/source inequality by the genuinely different GLOBAL GEOMETRIC implementation allowed in formalTASK4.4. Work on unchanged actual pair, not arbitrary Cauchy data. Try to prove independent N_j<=E_s/2+ED/k (at some legal s,j) or a weaker sufficient original-source contradiction. Do NOT repeat local pressure optimization, reduced inverse positivity, source Gram finiteness or fixed-point definitions.
+
+One concrete starting test is the full longitudinal/transverse current in the physical gauge U_j/p=a_j+i b_j (real a,b), with v_j=(partial_d-ik)U_j=p partial_d(a_j+i b_j). The exact gauge system is Delta a_j=2k partial_d b_j, Delta b_j=-2k partial_d a_j. Retain the COMPLETE own boundary a=b=0 and the common unbounded field on E only. On the bounded filled O_j, the zero-extended current Im(conjugate(u_j)grad u_j) is divergence free; its flux through each complete plane d.x=t is zero as a distribution in t. Prove/check this interface, then use it as an input to an actual weighted spatial stress/energy comparison, with all plane-slice/interface terms. Merely proving this elementary conservation identity is NOT the task completion.
+
+A directly checkable target arising from the B32 draft is
+ S_E(R)=int_(E intersect B_R)[2|grad b|²-|v|²],
+ lim S_E(R)/R=Fwd-ED/k>0.
+Each complete filled contribution is int_Oj[2|grad b_j|²-|v_j|²]=||grad_(d-perp)u_j||². They are finite offsets, not automatically an opposite sign. Derive and test at least one weighted longitudinal/transverse multiplier or source-current comparison that genuinely attempts to constrain the COMPLETE common-exterior rate or full N_j on the original compatible source. Keep finite-radius outer terms until evaluated. No unproved nontrapping/starshape/low-frequency/analytic-general-boundary assumption, no equality U1=U2 on hidden fluid. If the attempted opposite bound fails algebraically, exhibit its full paid same-state compensation and test a materially different weight/comparison within the bounded round. Unproved is not refuted; do not terminate only by renaming the common-exterior remainder. Deliver the whole derivation and accurate smallest unmet inference if no closure.
+
+## Materials, truthful statuses, and prior failures
+1. Own accepted A32 exact files results/max2/round32/ and natural report worker_report/max2/20261012T203714Z.md. Native fact_search/get first and exact scope. cebbd full filled/variational/local test identities may be reused where hypotheses match.
+2. B32 results/max/round32/GLOBAL_PLANE_LEAKAGE_AND_SOURCE_COST.md and PROOF_AUDIT.md, whole GM1a1afd42896cf35d. AUTHOR/UNVERIFIED source-sensitive compression/forcing/whole-exterior identities; reconstruct parts used. It is separate from your proof and B33review—do not change frozen files, contact new actors or submit it.
+3. Main math-main/MAIN_01_COMPACT_RELATIVE_SOURCE.md §§13--16: exposed advice (overlap A32 accounted once); §16 pays original-plane spectral distance but has no near-to-far upper bound. Do not reprove that estimate as a new bridge.
+4. edce6d1507222d53 complete source/current;8648267cb5989c98 exact local geometry; currentGUIDANCE and full formalTASK. Any standard source theorem needs original exact statement/location/hypothesis checks; acquired is not read.
+
+Earlier attempts paid full local nonlinear/gauge forcing and its complete conormal source. The negative local test is compensated by J_comp>3kP; remaining wall current remains fixed -k(Fwd-ED/k)+O(s2q). B32 pays universal compression with non-outgoing source energy2FwdR. Improving either numerical compression coefficient or a local P/Fwd ratio does not furnish the independent global bound. This round therefore works on the full current/geometry, not another local coefficient.
+
+## Why this assignment and assessment
+Previous controlled32 finished its whole review with native acceptance and released the call. Modest but real precise source-transfer understanding has advanced; the central global source inequality has not. A remains primary by explicit expert direction. This bounded continuation tests the full geometric implementation while B alone verifies its completed global source-cost object. Main independently derives and compares; no extra helper or review.
+
+## Deliverable and boundaries
+One continuous manuscript results/max2/round33/FULL_GEOMETRIC_SOURCE_COMPARISON.md with the actual new derivations, complete q_j/source/hidden-fluid/outer terms, any true estimate, comparison to N_j/A2 and limitation. Save partial whole body promptly, source/reading ledger and required timestamped natural worker_report. ZERO submissions/helpers/automaticnext. No physicalcounterpair/root/radius/donorsearch, newincident data or model change. Mathematical computation only pharos compute if specifically necessary; none requested. Ops publication independent of research and stop. Original cutoff overrides unfinished mathematics/review/publication.

@@ -1,0 +1,17 @@
+# Mature-object / mathematical control beat, anchored20:48:25UTC
+
+Actual review began 2026-10-12T20:46:55.074006+00:00 (early for the due boundary); next regular boundary21:18:25.925401UTC, final macro/checkpoint before21:45 reserve. This does not reset T0 or hardstop21:48:25.925401.
+
+Fixed problem and current guidance read;26 actual accepted facts, entry24 plus edce and cebbd. MAIN_A32_ACCEPTANCE_BINDING allPASS and FULL final S/P/natural203714 read; source refs precise. All earlier25 graph hashes unchanged. Targeted GM/fact and arXiv check did not furnish a carrying new full-source estimate: returned medium all-incidence, elastic direct uniqueness and ordinary common-unbounded-component Rellich result do not fill our gap; none imported.
+
+A: accepted cebbd now pays all full filled resonances and conormal transfer. Actual mixed local negative test has Jres=-kP+O(s4P), Jcomp=(gamma0-1)kP+O(sP)>3kP; remaining wall=-k(Fwd-ED/k)+O(s2q). No independent N_j<=E_s/2+ED/k. Verdict modest but real source-transfer progress, central A2 still hard. A32 natural finished and call released. Existing A33 now carries complete longitudinal/transverse weighted-current geometric implementation, zero calls, due21:18, no auto34. This is a distinct implementation of the same primary actual-source problem.
+
+B: B32 complete body/audit/report read. Numerical phase compression<=1/sqrt2 is paid by full forced non-outgoing correction, Sommerfeld defect4ED/k and growth2FwdR; hidden-fluid offsets retained. Modest but real evaluated-method progress, not uniqueness. Existing B33 ONE whole native review actually started20:44:26 after main20:37 serial release. No helper or othercall. Keep current accurate-scope review; no duplicate review or fragment.
+
+Main: MAIN17 exact weighted identity S_G[psi]=int psi|grad_perp U|²+1/2 int Delta psi(b²-a²)-2k int psi_d ab. Complete radial source calculation yields correction->ReF(d) and common-exterior growth c_chi(Fwd-ED/k)>0. UNVERIFIED; not included in eitherreview. It pays a global source/weight term rather than dropping it, but supplies no opposite growth bound. Continue full source comparison, not a new compression coefficient. Next test is whether a genuinely two-wall constraint can control this transverse growth or full negative budget; no free-density logical substitute.
+
+Whole portfolio: original expert A primary and B source support retained. GeneralN phase/quotient/actual-source annihilator remains OPEN with no new opposite constraint; generalX actual entrance/canonical analytic/source bridge remains OPEN. Short-arc ALLfinite-sum route remains dead only in exact24e75scope. Source/geometry alternatives retain inherited revisit conditions; physicalcounterpair/root/radius/donor routes human-closed. No route abandoned justbecauseunproved. No extra actor for ceremonial independent review: main+A+B+verifier can be4.
+
+Mature decision: freeze accepted A32 and whole B33 packet, keep source/hypothesis audit and exact public bodies; continue bounded A33 and main derivation. No earlyfreeze, no automatic nextstage. Prepare final object/version/status/unuploaded index and checkpoint before reserve. Pending at cutoff is interrupted/UNKNOWN, not wrong or accepted. Publication cannot extend research.
+
+Boundary completion readback 2026-10-12T20:48:39.203510+00:00:26facts, existingA33 source-weight attack andB33sole nativecall continue. Full weighted-source calculation and maturecheckpoint complete; next21:18:25.925401UTC. No allocation/change caused by the boundary itself.
