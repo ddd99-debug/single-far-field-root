@@ -1,0 +1,21 @@
+## Actual natural-return decision and method change
+
+Main fully read worker_report/stage11n/20261013T175734Z.md and the COMPLETE round01 DERIVATION. The exact normalized Hankel transfer and characteristic-source calculation show that the two proposed automatic consumers are unusable as written. This is useful method clarification, not a reduction of general N to a solved estimate. Do NOT spend another round differentiating the same wall moment equality or deriving an arbitrary smooth-source tail bound. N retains its protected seat. New question below targets an actual two-wall constraint already precisely formulated but still unpaid in accepted ccec; it is not a new physical input.
+
+## Primary concrete probe: full physical real-adjoint radiation
+
+Use the SAME actual hypothetical original strict nested pair, fixed unit p, full shell E, q,r and inner outgoing Dirichlet Green G from ccec61f8b1a236b2. Work from its complete exact adjoint definition; confirm conjugations rather than copying this sketch. For a complex outer multiplier lambda set
+
+    Z_lambda(z)=<conjugate(lambda(x)),G(z,x)>,
+    K_lambda=Re(q partial_nu- Z_lambda),
+    C_lambda=Re(r conjugate(lambda)).
+
+The actual joint real-adjoint condition is BOTH K_lambda=0 on the WHOLE inner wall and C_lambda=0 on the WHOLE outer wall. The forced nonradiating mode lambda=i r is present; the whole shell family must remain. Ask whether these two physical conditions force zero radiation, or derive a new explicit source-sensitive restriction on a possible radiating mode. A positive radiation formula alone does not answer this. The conditional density/control consequence would still not exclude an isolated original pair; keep that consumer limitation explicit.
+
+Start with the complete smooth phase-aligned family lambda=i r phi, phi real smooth on the WHOLE outer wall, including all zeros of r. In its actual source equation K=0, derive the COMPLETE radiation quadratic and compare it to the physical phase/current and both conormals. Do not divide r globally or remove resonances. Test whether a nonnegative commutator/symmetrization exists after the forced constant mode and full shell kernel are retained. A useful outcome must compute the carrying integral/defect and attack its sign or kernel, not merely restate K=0. If you use the quotient Z/conjugate(U), first derive its complete real/imaginary PDE and boundary limits: boundary phase alignment does NOT propagate as a real quotient through a fluid collar without proof. The accepted regular-divisor/translation limitation0432438feecbf0d8 is a precise overlap guard; read its full carrying portion if this implementation uses that issue.
+
+Then assess extension from this smooth phase-aligned family to the actual adjoint class in ccec. Zero-stratum distributions are not captured by lambda=i r phi; accepted9777 already proves radiation positivity for proper-support singular tests, not that their inner K vanishes. Retain that distinction. A whole conditional kernel theorem at accurate actual-source scope is useful; do not claim general N from tangent lifting. If the sign probe fails, save the full offending term and use remaining round time on a genuinely different way of enforcing K=0 with the original same-e source, not more support-only moments.
+
+Before proving search current facts/global memory for the exact adjoint question and previous quotient failures. Full ccec/9777 were read in your prior round; verify unchanged identity and use that completed reading, not a whole-history reread. N37/source14 and source15/16 are unverified and must never be silently used as predecessors. Main is handling the global original-source consumer in parallel. Save FIRST_FORMULA early, complete DERIVATION, dependencies/read ledger and exact first unpaid step in authors/N/round02; write a genuine native natural report.
+
+This is author research, ZERO fact_submit authorization and no helpers. One bounded round, PHAROS_MAX_ROUNDS=2. Immutable Stage11 T0 and05:01:03.796838UTC ALLSTOP, six-actor total inclrootops, one global submit queue; no extra incident data, material extension, physical counterpair, model/account/Goal change or publication. Mathematical computation only pharos compute default tier if genuinely needed.

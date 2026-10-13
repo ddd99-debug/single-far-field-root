@@ -1,0 +1,41 @@
+# Actual reads and backend evidence
+
+Continuation round began with actual clock 2026-10-13 18:01:20 UTC.
+The stage stop is unchanged: 2026-10-14 05:01:03.796838 UTC.
+Execution backend: PHAROS. No helpers or new computation launched.
+
+Read fully in this round: own TASK.md; fixed packet TASK.md,
+MATH_TARGETS.md, SOURCES.md, USER_START_INSTRUCTION.md; own local
+notes/events; round01 DERIVATION.md, SELF_AUDIT.md, DEPENDENCIES.md,
+READ_LOG.md and SOURCE_BINDINGS.json; AUTHOR_FOLLOWUP_A.md and
+SOURCE_PATH_HINTS.json. The named RESEARCH_REVIEW.md and SOURCE_MAP.json
+remain absent at the checked materials paths; no missing contents
+were inferred. SOURCE_INDEX.json was inspected as navigation, not
+claimed as a newly read proof or a complete reread after output truncation.
+
+Full carrying proofs freshly read: staged native S/P for
+5c672a0e2a039ba2 (all 874 lines) and 49bf9327e2f93d1d (all 997 lines).
+Both were compared with fresh native fact_get(with_proof=true).
+SOURCE_BINDINGS.json records identity and direct predecessors. The
+physical entrance is used through those accepted scopes; the prior
+round's ancestor reads are recorded as prior reads, not new reads here.
+
+Before proof work, fact_search and gm_search were called. Initial calls
+with an explicit project argument failed; omitting it uses the worker's
+installed project binding and succeeds. Queries included formal-kernel,
+interval-column and Schur-coupling terms and prior verification/obstacle
+traces. Shared stores were not scanned. No new competing accepted
+formal-kernel theorem was found.
+
+Skills read: query-memory, obtain-immediate-conclusions, direct-proving,
+verify-proof. The first is used for recall, direct-proving for the full
+construction, and verify-proof for preparing the self-contained whole
+object. The assignment's exact-release gate controls submission.
+
+The installed CLI does not expose a version through pharos --version;
+that command returned a usage error. Installed version remains
+UNREPORTED. Successful native worker-pinned calls are actual backend
+evidence. No backend/model/account/Goal change was attempted.
+
+B1/N37/Rethlas candidate proof bodies remain unread and unused in this
+round. No external theorem was imported into the frozen formal object.

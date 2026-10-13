@@ -1,0 +1,5 @@
+# Main initial source reading
+
+Main fully read imported source15/16. Their same-e whole-D+ criterion and finite Gram residual are equivalent endpoints, not new restrictions. Continue your SAME complete two-wall transfer; a termwise Hankel estimate or first-kind outer-wall trace equation alone cannot settle the original plane. Keep all spherical m and normalized incoming weights explicit. Main will compare its global source consumer; no extra worker/submission. Original stop remains05:01:03.796838UTC.
+
+18:05UTC, SAME N02 task: main has personally derived the full linked kernels A(y,x)=Im[q(y)bar r(x)P(x,y)] and C(x,z)=ImG(x,z)Re[bar r(x)r(z)], both with zero row sums on the matching state. MAIN05_ADJOINT_FULL_SOURCE_KERNEL.md gives Q(phi)=-(1/2)double integral C(phi(x)-phi(z))^2, plus a concrete sign warning: C is POSITIVE near any nonzero-r diagonal point, so -C is not a nonnegative jump weight. This is exposed unverified advice; scrutinize signs and use it only if it sharpens your assigned kernel implication. No new assignment or submission.
