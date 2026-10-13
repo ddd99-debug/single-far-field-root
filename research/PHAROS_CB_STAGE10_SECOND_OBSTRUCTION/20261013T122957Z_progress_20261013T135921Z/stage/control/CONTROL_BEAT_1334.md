@@ -1,0 +1,11 @@
+# Stage10 control beat at the13:29:57 boundary
+
+Completed at the next safe whole-proof review point around13:34UTC. Next regular boundary remains13:59:57UTC; the70-minute decision13:39:57UTC is separately imminent. Original15:29:57.8941994UTC ALLSTOP unchanged.
+
+Main has read the complete author statement and nine-section proof, independent full proof and final exact script/outputs, and the native helper read record. The independent24-hash freeze at13:25:25 is intact; its actual model exited. Real/complex finite prescriptions agree pointwise after E_n/n=G_n, including all Q0--Q4 terms, both complete wall substitutions, terminal odd correction, C shift and current y transport. The author's additional integrated n=-2 residue cancellation is NOT credited to the helper; main has paid an exposed audit and retains it as an explicit whole-native-review obligation.
+
+The complete candidate now includes a degree<=8 cleared period, two explicit finite coefficient H2 tests, actual two-origin contradiction and relative seventh-jet compatibility without unconditional geometric existence. No native fact is new;31 baseline objects remain. Progress is modest but real mathematical closure of a new finite row at author scope, pending the sole correctness gate; general N/X/CB/SC remain OPEN.
+
+Decision: keep max2 in its existing round39 on this SAME whole object. Request only two final notation/prose fixes before a new exact ready hash; preserve oldfreeze132828. No new derivation task, helper, portfolio or extra computation. Fresh sub38 remains naturally ended and is not restarted. Main's frozen whole comparison supports ONE whole native call after final source-byte binding and fresh actual actor/service/time gate. Native call authority remains0 until REVIEW_RELEASE.json. Reserved root+main+waiting author currently leaves the real fourth slot for that verifier; no queue API is invented.
+
+If native review rejects a concrete point, assess its actual full verdict and preserve it before the sole possible precise repair. No theorem is presumed from readiness. No physical counterpair or n+8 work is authorized. The finite assignment should close early only if all of its actual mathematical/review/delivery obligations are finished, never because an old-stage gate said no mature bridge.
