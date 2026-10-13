@@ -1,0 +1,6 @@
+# Same Stage08: latest explicit user overrides the wall-clock limit
+The user explicitly answered: 取消30分钟截止，持续到当前订阅额度耗尽.
+OriginalT0 remains2026-10-13T03:03:50.871359Z, Beijing11:03:50. No newactivation/main/Goal. The former03:33:50.871359Z deadline,40secondreserve and27minute no-newlong limit are cancelled. T_stop is now the actual current-subscription exhaustion/nativehardlimit/userstop event, not a predicted timestamp.
+OldhardtimerPID570 andoldreservequota processes were stopped with exactprocessidentitychecks. Newnonmodelquota-only lifecyclewatchPID41349 andquotaAPIpollerPID41350 are running. Thresholdremaining0%; no15percentreservation. Original outerautomationremainsPAUSED.
+The current visibleweeklyremaining73%, credits62500 unchanged at03:26:07Z. No verifieddisable-creditflag; hardblockUNKNOWN; no purchase/API/reset/fallbackinstruction has beenissued. Userwillmanuallyswitchaccountlater. Currentaccount exhaustiontriggersnativeGoalpause andownedprocessstop plusprepreparedmodel-freearchive.
+ExistingA-F andG/H helpers, main, andauthorizedmax35candidateintegration continue;24actorcapinclusiveops/verifier and1inflightnativefactsubmit unchanged. Read USER_QUOTA_CONTINUATION_OVERRIDE.md in this payload for the updated instructions. Mathematical bodies and status remain exactauthor/nativeevidence; no newacceptance inferred fromthisbudgetchange.

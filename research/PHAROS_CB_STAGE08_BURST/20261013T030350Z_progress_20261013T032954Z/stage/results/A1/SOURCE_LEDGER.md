@@ -1,0 +1,20 @@
+# A1 source/read ledger
+
+All output is helper advice/candidate mathematics. No fact_submit, children, computation, protected-file edit, publication, or physical construction was performed.
+
+* Exact A1 TASK: read in full at opening. Fixed PROBLEM: read in full. Sole formal Stage08 materials/task_packet/TASK.md: read in full in a separate untruncated tool return. OPERATOR.md was opened but its long historical body was truncated; current bounded stage TASK governs this assignment.
+* Native fact_search for shell/source/conormal and fact_get for ccec61f8b1a236b2, cebbd3205314890e, edce6d1507222d53 were attempted BEFORE new derivation. Every call returned `Error executing tool ...`; no native read success or new receipt is claimed. Authorized direct fact_graph files are the fallback.
+* ccec61f8b1a236b2, fact_graph/facts/ccec61f8b1a236b2.md: complete statement and scoped proof §§2,4,5,6 read. Load-bearing uses: original strictly nested shell and actual q/r conventions; outgoing Dirichlet Green kernel/sign; complete-wall Green pairing; backward FF4 coefficient U for the original fixed p. Shape-derivative range/cokernel claims are not imported as source exclusion.
+* cebbd3205314890e, fact_graph/facts/cebbd3205314890e.md identified; exact Stage07 results/max2/round32/STATEMENT.md read in full. PROOF.md read in overlapping scoped tool returns (complete §§4–10). Load-bearing method reused and proved directly on the present SMOOTH N shell: full Dirichlet spectral projector, reduced resolvent retaining both spectral sides, complete weak conormal, zero-extension sign. Its circle/cosine/strict-slope X hypotheses and estimates are not transferred to N.
+* edce6d1507222d53, fact_graph/facts/edce6d1507222d53.md: statement one-obstacle assertions §§1–4 and proof §2 read in full. Uses: ACTUAL S_j q_j=p in material and =−s_j in own exterior; FF4 normalization; no arbitrary layer density or physical material continuation.
+* Stage07 materials/SOURCE_INDEX.json read for source identity only; no mathematical premise taken from an index or checkpoint.
+* Paired-role exposure: A2/PROOF.md read lines 1–200 at 03:19:42 UTC, then 201–282 at 03:20:52 UTC, after the common 12-minute boundary. A2's modulated phase-defect formulas are unverified advice and are NOT premises of A1. The distinct A1 implementation uses Qp, its explicit two-source layer moments, and the exact cost of imposing the inner zero wall. Agreement of the two approaches is not verification.
+* ccec61f8b1a236b2 proof §0.2 additionally read for full smooth-shell regularity, conormal/zero-extension scope and unique continuation.
+* A1/FOLLOWUP.md read at 03:21 UTC: use the saved authenticated baseline/native facts if MCP errors, no repeated failing calls; the main highmass/off-shell cost is unverified advice and is not used or duplicated here.
+* No external literature search was needed: assigned accepted-source proof interfaces contain the analytic inputs and exact conventions used.
+
+Exact Stage07 round32 bytes read: STATEMENT.md SHA256 31badbf586d531a70aaaf647fd67992b5bde967b551f30971945a9ef6dca2803; PROOF.md SHA256 998017cd60bcd720f432675182b417cd1d8081c74faf62e3ecd029d537d66316.
+
+Timing: first partial PROOF saved by 03:12:36 UTC; one-page frontier first saved at 03:16:02 UTC (about 12 seconds later than requested checkpoint). Absolute 03:33:50.871359 UTC stop remains fixed.
+
+At 03:25 UTC the corrected path baseline/ENTRY_FACT_BINDINGS.json was read. It records successful authenticated native retrieval for the same 28 facts, including the three used here; it is identity evidence only. Its graph SHA256 values match the directly read graph files: ccec61f8b1a236b2 = 7ff83610e7c6e6e85a3cb51e9d59bac98b8f31a3a2f8129d3d01859753ecbd84; cebbd3205314890e = 5cadfd01f3f21b38a894fa0efaec6c403217a4f2c15e2b739d7e0a87dfd26527; edce6d1507222d53 = ecdabac80353ce2c1c3637b8604db63843e36fdb1ffc2788ed48864885becb4c. A mistaken initial attempt at baseline/native/ENTRY_FACT_BINDINGS.json returned no-such-file; it did not cause another MCP call or any role bypass.

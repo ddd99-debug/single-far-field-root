@@ -1,0 +1,42 @@
+# E2 source/exposure ledger
+
+All results in E2 remain helper advice/candidates. No native submission.
+
+- Exact E2 TASK read fully. Stage08 sole formal materials/task_packet/TASK.md
+  read fully as returned by the tool. Fixed project PROBLEM.md read fully;
+  root old packet TASK/RESEARCH_REVIEW and historical OPERATOR/guidance were
+  additionally consulted, but their old stop/allocation instructions were not
+  imported over Stage08. No new goal, child, computation or submission.
+- Before deriving: native pinned fact_search(query phase/current/shell) plus
+  fact_get for e1a550f65eb9c368, d293f2d5cf2747e2, a47c11bc04d476f2, with explicit
+  project name, all returned "Error executing tool ...". Exact local files
+  fact_graph/facts/<id>.md were then used. No fresh native acceptance claimed.
+- e1a550f65eb9c368: statement fully read; Part II component-period proof read
+  fully, plus explicit factorization and complete-source/local scope clauses.
+  Used: actual shell/U/q/r setup, independent nonzero component periods;
+  separately local factor U=n b(t-zeta), eta=gamma n^2+O(n^3), |gamma|>0.
+  The full lengthy local-energy proof was not newly reread; the accepted
+  factorization is used as a statement, not re-proved or extended in scope.
+- a47c11bc04d476f2: complete statement, dependency scope, and Section9
+  amplitude/phase-average proof read (Section9.1–9.6). Used: full positive
+  measure nu=L|U|, its exact regular-sheet/wall decomposition, absence of
+  nu-mass on critical sets, bounded-gradient proof mechanism, and full source
+  formulas U=p-L_q and r including its unit-plane term. Old Sections1–8 were
+  consulted only in returned excerpts; no claim of their complete reread.
+- d293f2d5cf2747e2: header and first240 lines of statement read. It concerns
+  a specific X formal logarithmic transport model. NOT an N topology theorem;
+  no mathematical conclusion from it is used here. This scope mismatch is
+  explicitly retained rather than silently substituting another fact.
+- ccec61f8b1a236b2: initial actual-field/source statement read. It is inherited
+  through e1a/a47 for smooth complete actual shell data, not used for a new
+  deformation or source-range inference.
+- No external theorem or literature added. No numerical computation.
+- Paired E1 exposure at about03:16:50: first draft PROOF.md and STATUS.json
+  read. It derives weighted bilinear relative/mixed interface identities.
+  This was AFTER the E2 regulator and critical trace formulas and the first
+  E2 frontier. No E1 formula is used as a premise in E2. Not a blind review.
+- E2/FOLLOWUP.md from main03:16:44 read: maintain distinct general-N phase line,
+  compute actual weighted defects and both q/r; same immutable hard stop.
+
+Read scopes above distinguish exact accepted statements from newly reread
+proofs. File acquisition/index availability alone is not credited as reading.
