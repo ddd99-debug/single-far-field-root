@@ -1,0 +1,24 @@
+# Stage09 B2 only
+
+Fixed T0 2026-10-13T06:54:20.2648752+00:00; stop 2026-10-13T08:54:20.2648752+00:00. Pharos native only. User rejected obsolete dongbin-ai4math skill; do not apply it or reset clock. Only current TASK controls. Four actors INCLUDING root ops. Root+main+author+blind reviewer =4; native verifier only after reviewer/author slot frees. Main owns mathematics, root only lifecycle. Old queues remain stopped. Outer automation PAUSED.
+
+## Latest exact payload and independently read-back receipt
+{
+  "at_utc": "2026-10-13T07:01:23.263911+00:00",
+  "payload": {
+    "at_utc": "2026-10-13T07:01:18.181611+00:00",
+    "payload_commit": "259fce39be9dfeb1067e619a3bd5e07bae82d20e",
+    "archive_relative_path": "research/PHAROS_CB_STAGE09_B2_CLOSURE/20261013T065420Z_progress_20261013T070109Z",
+    "method": "Fresh authenticated GitHub Contents API per exact commit/path; original bytes, Git blob/path binding and SHA256 compared.",
+    "all_paths_readback": true,
+    "files_count": 30
+  },
+  "receipt": {
+    "at_utc": "2026-10-13T07:01:23.263382+00:00",
+    "payload_commit": "8a31a9beab6e1a0180fcd90a38e25a9ac406fa0d",
+    "archive_relative_path": "research/PHAROS_CB_STAGE09_B2_CLOSURE/20261013T065420Z_progress_20261013T070118Z",
+    "method": "Fresh authenticated GitHub Contents API per exact commit/path; original bytes, Git blob/path binding and SHA256 compared.",
+    "all_paths_readback": true,
+    "files_count": 4
+  }
+}

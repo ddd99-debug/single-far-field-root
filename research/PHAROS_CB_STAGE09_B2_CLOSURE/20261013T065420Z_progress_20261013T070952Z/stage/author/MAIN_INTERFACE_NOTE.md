@@ -1,0 +1,1 @@
+Main actual interface consumer check is at math-main/MAIN01_INTERFACE_AND_CONSUMER.md. It confirms frame swap tau_old=-tau, betaOld difference=6(b+f), A=-(-1)^(n/2)a_old; full forced row normalization L_(n+2)z=-n(n+4)h_n F_n and periodic prefactor. Read as exposed main advice, not an accepted premise. Do not relay into independent/. 2026-10-13T07:08:08.281976+00:00
