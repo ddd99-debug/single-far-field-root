@@ -1,0 +1,9 @@
+
+## Main independent03:50 layer calculation
+Read math-main/MAIN_04_PHASE_CONNECTION_LAYER_COST.md. On every noncritical patch actual H_eps yields singular mixed strain c a_epsprime/k (nu tensor v+v tensor nu); full negative thin-layer cost tends to (2k)^-1 integral c|j_q|. Scalar/divergence has no1/eps term. Exhaustion gives GLOBAL lower bound, not equality at critical set. MAIN02 implies full c=1 fee>=Fgap/2; actual c=1-eta retains collar subtraction integral eta|j|/(2k). UNVERIFIED, please check inside existing C1/C2/R1 work; no new task/nativecall. Do not mistake this chosen-connection cost for universal method obstruction.
+
+## Main native inheritance03:56
+Whole max36 theorem ACCEPTED84c2acee94fbc236, source09b6fff49b9f7ecb. Main fresh native/source and canonicalID, fullS/P/preds/refs/graph/280423byte log binding allpass in control/MAIN_BINDING_84C2.json; prior28 unchanged, total29. Exact legal axial connection/complete source-budget scope only. No K_j upper bound/A2/N/X/CB/SC. No repeat submission. You may use accepted statement at its exact scope; main03/04 and your continuations remain unverified. Existing task unchanged.
+
+## Main04:02 conditional interior-vortex fee
+MAIN_05_INTERIOR_VORTEX_CONNECTION_COST.md independently derives a log(1/eps) lower cost for the CURRENT fixed-scalar phase connection if an actual rank-two zero curve segment lies in G minus excludedOmega and c>=c0>0. Polar transverse matrix is sigma/(kr²)[[-hsecond,-2hprime],[-2hprime,hsecond]] with hprime>0, hence unavoidable negative eigenvalue for this implementation. Fixed scalar, all hiddenfluid, region/cutoff conditions explicit. E2 conditionalgamma-zero vortex may supply entrance only if these actual region hypotheses hold. UNVERIFIED, use/check within existing task; not all-connection impossibility or a new assignment.

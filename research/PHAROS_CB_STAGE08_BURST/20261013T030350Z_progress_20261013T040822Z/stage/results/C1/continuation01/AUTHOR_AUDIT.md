@@ -1,0 +1,16 @@
+# Author audit of continuation01 — not independent or native verification
+
+Natural report boundary, 2026-10-13 04:02 UTC. The author checked the following carrying points after completing P42.
+
+1. P1 partition coefficients sum to one: b=1-kappa, c=kappa-eta, b+eta+c=1 because kappa=1 on supp eta. In the final current P22 the cutoff mismatch in the tube is exactly V_loc-H_j, never V_loc-d. This is the mechanism behind the one-power improvement.
+2. Real symmetric derivative: sym DJ=Im(bar U Hess U), div J=0. The first-gradient imaginary tensor is antisymmetric; it has not been removed from the unsymmetrized derivative. P23's two original-plane/source mixed terms were expanded directly from p+s.
+3. Whole walls: kappa=1 and J=0 on each complete wall. The first exact sheet has V_loc.nu_1=0; both second-sheet branches have V_loc.nu_2>0 with their actual material orientation. The negative wall cost is therefore zero, while the original translation cost W_d=(Fwd+A_d)/2 remains in K.
+4. P8 expands a frozen source-dependent coefficient. It is not a free-density quadratic program. Weak layer kernel integrability uses only first spatial derivatives; the physical Hessian is separately understood in own-fluid smooth limits.
+5. P16 has coefficient 1/(2k), from the normal projection of the negative part of a mixed normal/tangent matrix. The boundary tangent projection of Pnu has norm |delta|sqrt(1-delta^2)<=1/2; this gives the correct Fgap normalization in P20. That concentrating fee is limited to the normalized preliminary choice.
+6. P29 bounds every local derivative of the final current, including Delta a. P30 covers the full changed own-fluid tube; P31 covers the removed collar. Outside it the multipliers coincide. The background current in that tube costs O(s^(4m-2)), so its removal is of higher order than E_s.
+7. P38 integrates over the ENTIRE own tangent half-plane (angle pi), including its non-E pieces. This is why pi/2, not ell_0/2, appears in each leading own-source fee. The common sector enters only in E_s. The actual own leading polynomial is fixed by its restriction to the common open sector.
+8. P39 includes the axial eigenvalue, whose field derivative is two orders smaller. P40 includes the full scalar Laplacian; its negative part contributes the positive part of chi''+chi'/t with coefficient a/2. Spectral Lipschitz control pays eigenvalue crossings and the O(s) geometric errors.
+9. The two integrations by parts in P41 have no boundary term because chi is smooth and compactly supported, and t^(2m) vanishes at zero. They give (2m-a)I_chi and 4m^2 I_chi respectively. For m>=3 and a=1 or4 the first is positive. Thus Lambda_chi>1/2 at both actual side choices.
+10. P34 uses the accepted complete original-source flux -Fwd and the zero whole-wall trace of the background current. It retains P_j^0>=0 and all hidden fluids. P42 is an evaluated cost of this concrete construction, not a claimed upper bound below the accepted lower target.
+
+All results remain author candidates. No additional computation, native submission, sibling review, descendant, protected-file modification or physical search occurred. The old frozen PROOF hash remains 2b9b0ad2e2eb3e5ebb35bba0eb635846c3f59f45411465359572d4b3c8e51aae. Main may redirect this same author home from the explicit remaining comparison.
