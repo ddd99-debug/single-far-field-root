@@ -1,0 +1,5 @@
+# Reconstructed source scope
+
+M read FULL C044 corpus proof 831bee1f680f6df2bf2d386431c005463ff28244.txt, 280 lines, in consecutive bounded ranges 1–180 (tool2ca85b) and181–280(tool18ab56). It includes the complete C033 finite-boundary-order proof and exposed contact lemmas, then the T-empty full obstacle-component recombination theorem. The finite-order signed boundary term and moving-center inequalities were read; no historical verdict imported. Its hybrid theorem does NOT automatically cover T-nonempty contacts or preserve CB under arbitrary component localization. E2 separately audits E1's actual use. M has not independently read the separate C044 statement blob yet; only the complete main statement printed at the end of the full proof was read.
+
+C1 FIRST_DERIVATION_001 reread FULL (7fce11) repairs earlier truncated aggregate. C1 DERIVATION_002 FULL(a42704), B1 DERIVATION_003 FULL(707d1d), I DERIVATION_003 FULL(15bcc8), A1 DERIVATION_003 FULL(a5eac0), I foreign ledger FULL(8f796b), E1 component attack FULL(2359ce). Source hashes bind bytes, not proof truth. Foreign raw return increment remains unread/uninvoked by M.

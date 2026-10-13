@@ -1,0 +1,1 @@
+{"action":"steer","text":"固定 Pharos 全文增量已按映射、字节数及 SHA-256 取回16项，位于 data/c018_topology/RH_CB_UNIQUENESS_MAX_TO_1PCT/20261013T041641Z/input/foreign_full/，含4项最新承重S/P及原ACCEPTANCE_BINDING、BASELINE_USE、N/X_FRONTIER；完整绑定REMOTE_EXACT_MAP.json。无需等待工程整理即可定向使用，读取/使用与再验收分开。当前周余额53%，同epoch。请尽快实际分派互补数学作者并开始你自己的承重推导，不重复模型预检。实际能开的槽位以工具返回为准；20是职责池而非虚报并发。用户要求立即做数学。"}
