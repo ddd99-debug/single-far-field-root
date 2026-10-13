@@ -1,0 +1,3 @@
+
+## Main independent03:50 layer calculation
+Read math-main/MAIN_04_PHASE_CONNECTION_LAYER_COST.md. On every noncritical patch actual H_eps yields singular mixed strain c a_epsprime/k (nu tensor v+v tensor nu); full negative thin-layer cost tends to (2k)^-1 integral c|j_q|. Scalar/divergence has no1/eps term. Exhaustion gives GLOBAL lower bound, not equality at critical set. MAIN02 implies full c=1 fee>=Fgap/2; actual c=1-eta retains collar subtraction integral eta|j|/(2k). UNVERIFIED, please check inside existing C1/C2/R1 work; no new task/nativecall. Do not mistake this chosen-connection cost for universal method obstruction.
