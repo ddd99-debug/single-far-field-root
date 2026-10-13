@@ -1,0 +1,5 @@
+Main actual interface consumer check is at math-main/MAIN01_INTERFACE_AND_CONSUMER.md. It confirms frame swap tau_old=-tau, betaOld difference=6(b+f), A=-(-1)^(n/2)a_old; full forced row normalization L_(n+2)z=-n(n+4)h_n F_n and periodic prefactor. Read as exposed main advice, not an accepted premise. Do not relay into independent/. 2026-10-13T07:08:08.281976+00:00
+
+Additional exposed main handwriting: math-main/MAIN02_RESIDUAL_NORMALIZATION_CHECKS.md checks exact metric conjugation, the entire V0-tagged all-n cancellation (v-2ae)V0/[(n+1)(n+3)], fourth/fifth-wall coefficient blocks, and unit/period normalization. This is not the independent check or proof of all other coefficients; do not relay to independent before freeze.
+
+Main07:18 text-only review: current STATEMENT contains raw carriage-return characters inside J_{rm rot}, several math delimiters were rendered as plain parentheses, and boxed implication has literal quad without backslash. Preserve math; repair serialization in your final freeze. Main will recheck bytes after READY, no live draft was edited.
