@@ -1,0 +1,22 @@
+# Stage11 current result — research continues
+
+35 actual accepted graph facts:32 preserved entry and three Stage11 whole results. General N/X/CB/SC remain OPEN. Original ALLSTOP2026-10-14T05:01:03.796838UTC remains unchanged. This delivery is not a stop gate.
+
+**Accepted A02 aa913544e84338bb:** full third transport, propagated constants and all-degree finite formal classification J_form≅ker M for nonzero P. Nullity<=1 excludes actual matching conditionally; no generic rank, realization or P=0 coverage. Exact independent source/native/graph/full241487-byte-log binding is control/A02_MAIN_ACCEPTANCE_BINDING.json. The old checkpoint pending status is transparently corrected in A02_TERMINAL_STATUS_CORRECTION.md, without rewriting history.
+
+**Accepted B02 352e15c5acb74e86:** actual finite-order twist-zero order/parity/rational restrictions and full Q=1 successor residue pair, retaining all required divisibility. No automatic simultaneous-flat or other-Q exclusion. Whole native/source/graph/full267583-byte-log binding is preserved.
+
+**Accepted B03 2978768bbff6e4fe:** complete simple-zero Q3 delayed load C_n=S/(P kappa0²)[-6D5+18k²xi/((n+1)(n+7))], with both forced states and low-origin terms. Exact geometric derivative matching through P+13 preserves it for every allowed n=6r+2. S!=0 and (xi,D5)!=(0,0) exclude the two distinct origins supplied by the actual two real phases. This is an exact finite-jet subclass; no general perturbative neighborhood or arbitrary-Q3 coverage. Main fresh native/source66d218bbbd5f0e5e/graph/predecessors/full322233-byte verifier log all bind in control/B03_MAIN_ACCEPTANCE_BINDING.json. Native trims exactly one terminal LF from each frozen S/P; proof unchanged, correct/errors[]/gaps[]/no write_error. Three accepted results are separate from every later author note.
+
+**A03 unverified:** complete whole common-field/input isomorphism, finite-nullity source classification and corrected time reversal; at nullity2 the known linked pair saturates the space. Full Green/reciprocity identities do not create a third input. A smooth-kernel unitary reciprocal logical model establishes that limitation of the listed angular assumptions only. The separate P=0 all-origin third-period consumer is conditional on a nonzero full third family and adequate nullity. A04 now tests actual high-coefficient geometric rigidity, not another root-count definition.
+
+**B03 general work unverified:** full rational operator words and residue pairing retain both forced inverses. A signed Green reflection and full lambda-polynomial coefficient conditions give explicit conditional all-origin comparison. Zero-margin high coefficients remain unpaid. Main13's uniform first-variation slope is exact author advice; the complete nonlinear source remainder is the next concrete question.
+
+**N04 unverified:** one whole shell/adjoint-kernel and physical-source interface is frozen under native nonauthor reconstruction. Main11/12 independently overlap its converse and are counted once. The physical r lies in ker B*, z_d in ker B, r!=z_d, and Br remains an actual source. The complete unweighted, weighted, and positive-inverse tests retain exact compensation; no opposite source sign is proved. Mean momentum was already accepted4cd51a75ed22d09d. Full N04 formulas retain both walls, material, all spectral modes and resonances.
+
+Current method/control record: control/CONTROL_BEAT_2001.md. Latest immutable nine-section checkpoint remains delivery/checkpoints/20261013T190625Z.md plus explicit later acceptance/status deltas; next full formula audit21:01UTC will publish a fresh whole snapshot. Current A04/B03/N04 and one native checker continue, no native submission in flight. Next short control20:31:03UTC. Ops publishes independently.
+
+Updated 2026-10-13T20:02:59.925693+00:00
+
+##20:21 continuing mathematical delta
+A04 now proposes the full two-term period, which would exclude its entire D0/Pnonzero branch; main16 gives the exact two-root contradiction. This is NOT accepted, and a fresh native checker is reconstructing the complete algebra. B03 completed the full cubic eta+eta³ candidate with a positive all-eta zero-preserving normalization, not just a linear slope. B04 started20:16:19 for whole preparation and general-source structure. N05 started20:11:34 for MAIN15 actual phase-load/distorted-wave transfer after full N04 natural report. Sub41 has completed full source-interface advice; exact final-author diff remains separately recorded. No new native call; general targets open.
