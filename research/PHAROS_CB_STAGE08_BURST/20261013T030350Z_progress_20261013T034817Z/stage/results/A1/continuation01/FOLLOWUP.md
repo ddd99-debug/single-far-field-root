@@ -1,0 +1,3 @@
+
+## Main03:48 correlated nonlinear source comparison
+Main personally derived math-main/MAIN_03_CORRELATED_NONLINEAR_SOURCE_GRAM.md from exposed E2 full angular-load entrance: finite ALL-cross-moment Gram b H^-1 b*<C_p after projecting the ENTIRE shell eigenspace. Strictness applies L first, continues only a denominator-cleared analytic identity in actual U, then uses original plane at infinity; does NOT continue shell eigenfunctions. No uniform finite-family gap or infinite inverse follows. This is UNVERIFIED advice; scrutinize the actual amplitude/H^-1 entrance, conjugate conventions and strictness. Use inside your existing original-source bound/consumer if helpful; no extra assignment or submission. The missing opposite bound remains.

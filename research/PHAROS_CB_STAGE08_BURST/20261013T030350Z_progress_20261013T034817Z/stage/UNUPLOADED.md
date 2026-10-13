@@ -1,0 +1,1 @@
+Ops owns exact byte publication. This live snapshot does not certify upload of newly written files. Compare MANIFEST to the latest ops PUBLISHED_SNAPSHOTS/LATEST_DELIVERY exact commit/path receipts. All files absent from those receipts remain unuploaded or unconfirmed; no remote success is inferred from local save.
