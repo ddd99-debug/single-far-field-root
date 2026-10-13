@@ -1,0 +1,9 @@
+# Main exact overlap correction — 17:26UTC
+
+Main02 now gives a complete local source functional and smooth-germ solution proof: math-main/MAIN02_SINGULAR_TRANSPORT_SOURCE_FUNCTIONAL.md. This is exposed author advice, not independent verification. Use it only with your actual full forced row; the unresolved question is its action on correlated lower-state constants and two original phases.
+
+Main's fresh statement readback shows accepted e134fee5ad2d6fa8 ALREADY proves the simple-zero odd/odd rational indicial necessary condition, as well as zero-twist arc forcing delta=0. Its coordinates differ: tau_old=nu1' dot nu2=-tau_stage10 and delta_old=beta1-beta2; transform these carefully before comparing alpha_n=-1/2-(n+1)delta_new/tau_new'. Thus the leading ratio exclusion is baseline, not a new Stage11 lemma or submission.
+
+Keep the SAME B assignment/home/round. Pay any global matching extension you actually need, then prioritize its explicitly assigned resonant remainder: simple zeros satisfying the old arithmetic at two or more possible even origins, and the first COMPLETE inhomogeneous successor across those zeros. Obtain an actual new finite-part/residue/matching condition with the full forced wall/source terms, then compare allowed two actual real phases. Cases of flat zeros/zero arcs remain declared outside a simple-zero theorem; do not silently drop them from general coverage. No fact_submit authority yet.
+
+One possible exact target to scrutinize: for the un-divided scalar forced transport tau y'+[tau'/2+(j+1)delta]y=f at a simple zero, the allowed homogeneous exponent may be an integer ell. A Taylor recurrence has a resonant obstruction at coefficient ell after regular gauge reduction. Derive that FULL weighted source coefficient, include lower-state constants, and determine whether the original source enforces a new incompatibility rather than just fixes a constant. This is advice, not a proved new fact. No duplicate role or call.
