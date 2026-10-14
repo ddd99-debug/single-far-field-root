@@ -1,0 +1,165 @@
+# Current continuity — 2026-10-14T12:08UTC
+
+Same active ten-hour stage/Goal; no reset. Official checkpoint2610141206
+now replaces1022 as latest.39 accepted facts (37baseline+13151+d7d67),
+all identities checked. Main binding source/graph-copy packaging corrections
+are preserved explicitly. GeneralN/X/CB/SCOPEN.
+
+A05 stage11r2a round5, B06 stage11r2b round6, N05 stage11r2n round5
+are already RUNNING, allZEROcalls; never duplicate. Fresh sub49 N_trace_02
+occupies sixth slot inclrootops1; checker report now appeared but main
+has not yet read it or verified terminal. No fact_submit inflight or
+authorized. Read whole report/freeze/exposure and actualexit before any
+sole-slot decision at an author natural boundary.
+
+Nextbeat12:24:49,2h13:54:49,macro/mature15:54:49, immutable ALLSTOP
+17:54:49.309805UTC (reserve30sec earlier); quota5%guard also binds.
+Current actual assignment receipts/registry and task hashes are incontrol.
+Old summaries below are dated historical updates, not current queue.
+
+---
+# Same-main continuity — actual 2026-10-14T10:34:43.373017+00:00
+
+S=stages/20261014T075449Z, project NAME cb-uniqueness-20261010t153933z.
+Same native thread01a1267c-131b-7d33-9e53-147512812cca/current Goal
+ddcd5d7a-b27f-4124-8db4-a3fe1c405f47 ACTIVE; no reset/newmain/stage.
+ImmutableT007:54:49.309805UTC, reserve17:54:19.309805,ALLSTOP17:54:49.309805.
+Every launch time_policy.py check-model. Cap6 INCLUDINGreservedrootops1;
+normalmain+A+B+N=4 plusroot5, checker OR verifier sixth; onecall.
+Currentquota43%at10:21,5%reserve, credits62500unchanged, harddisableUNKNOWN.
+Ops ownsGit/watchdogs; no mainGit. NativePharos only, no builtinhelpers.
+
+38accepted:entry37unchanged plus13151e527ea18cb0. B03 solecall accepted
+10:05:25/sourcec5035046c0a724be; fullS10758/P37214,355060B6716line log,
+actualgraph48458B, correct/errors[]/gaps[]/no_write_error. Mainfreshget
+and MAIN_FACT_BINDING_13151E bindcompletepayload. OnefinalLF perfield.
+Initialsource_whole_exact=false testedbareS+P; preserved separate
+SOURCE_PACKAGING correction proves S+oneLF+P exact, no actualmismatch.
+Precisezero-arc/flat-point/whole-loop scope only; endpointNOTaccepted.
+B03 naturalworker_report/stage11r2b/20261014T100852Z.md fullyread; no pendingcall.
+
+ACTUAL current assignments:
+A03 PID81319, nativeassigned/start10:19:17, maxrounds3/hard5400; task
+TASK_A03.md: fullcross-wall versus own-exterior physical-column comparison,
+not another diagonalcoefficient. A02 natural101352 fullyread. Fullwhole
+A02hash748c38ba..., trace5621a714..., allUNVERIFIED.
+B04 PID81504, nativeassigned/start10:19:17, maxrounds4/hard5400; full
+actual-fluid continuation/current constraint on entire flat lower source
+state atregular-Czero-arcendpoint. No newcall. B02 wholeendpointunaccepted.
+N03 PID77897, nativeassigned/start10:16:27, maxrounds3/hard5400; SAMEoriginal
+f_a Green moment via fullq/r adjoint, criticalzeros retained. N02 natural
+100104 FULLYread; finalwholehash280d3287..., fullsourceconversion/response
+limits, no Nproducer. Nprotectedseat first6h.
+Freshnativehelper sub47 PID77909, launched10:16:27, hard4800, whole
+MAIN08--11 trace/resonancecheck. CurrentAUDIT566lines fullyread10:30, says
+no mathematicalgap, exactweakH1/fullEcostcorrectatnecessaryscope. It is
+adviceONLY, PARTIALPROOFEXPOSUREbeforefrozenreconstruction disclosed,
+NOTblind/strictfirewall. Freshgetfailures baseline/graphhashfallback.
+Fullauditsection7 independentlyreconstructsminimalcanonicalsource/H1
+entrance (no relyingonN01unaccepted). Source/reading/finalreportstill
+beingwritten at10:31; checkrealprocess/naturalreturn before release.
+No verifier/currentcall and no nextsubmissionallocated.
+
+Latestofficialimmutable checkpoint2610141022,51674Bsha
+01bedce5a378da3b614d553d3f2388a0f0aef5129788368b8f2746c9ca051fcd;
+exactstage delivery/CHECKPOINT.md. DoNOTeditofficial. FullROUTES and
+BASELINE_USE/COVERAGE_LIVE updated10:20, currentallocation top thenhistory.
+Prescribed2hcomparisoncompleted09:55. Actual30minbeat1024saved10:25.
+Nextbeat10:54:49;4hmacro11:54:49, neverresetfromeventcheckpoint.
+
+Mainownmath08--11 wholetracecost, originalf_a C1 overclaim corrected
+withversionspreserved. MAIN09 provesweakH1 trace; MAIN11 controls
+unboundedresonantminimizers and givesoutercost+nodaltraceGdaggerdistance.
+AllUNVERIFIED; sub47adviceonly.
+MAIN12 (GMe295d67352e2da76): auxiliaryflatproduct disproves inferring
+offphasecoercivityfromHaarcurrent/formorthogonality even retainingits
+fullE; explicitratio3/4. NOTphysicalpair/originalsource/newNproducer.
+Narrowprimarypaper0811.2135v2readtheorem2.3/Cor2.4proof,Cor2.9/application
+only; actualrhohassubsolutionwrong signandnodalinversefails. Exactsource
+PDFsha f86eda98... andmetadatafooterdiscrepancyinmath-main/literature.
+MAIN13 (GMdc400f8d1e76b8f5): sumT^tT=-L bilinear; sumT*T=-L+2ikT_d
+Hermitian. Actualtransverseweightedcrosssourcescontactzero, butHermitian
+sumretains2ik H(g,T_dh). Fullcutoffs; no positivezerosign. ExposedA03advice.
+MAIN14 (GM68d331441bbeeb29): ownUNVERIFIEDextension afteraudit: same
+optimizedtraceformula forallfixedH1v withBOTHwallterms, F(E)=0unnecessary
+sinceeps Q(v+z_eps)=O(sqrteps) fromcoeffO(eps^-1/2). Notcoveredbysub47
+originalaudit. No newsourceupperbound.
+
+Currentauthorfirstformulasfullyread10:30:
+A03 TS(hmu_i)=Z_i^0+S(eta_i delta),eta_i=hLambda_i f-Lambda_i(hf)
++q_i partial_z h-(partial_nu h)f. Fullzeroextensions notmaterialPDE.
+B04 lawfullygluesfieldon3quadrants own-fluidunion only; missingfourth
+materialsector remains. ZeroextensionL U0=q1dS_negativewall1+q2dS_negativewall2,
+noedge-line source. Fullfieldfrequencydoesnotobservefiniteflatlowerjets.
+N03 exactadjointlambda=|r|t yieldsidenticaltrace-normfactorization; spatial
+fullmeasuretest D keeps2rho|gradv|²-(k²rho+a)|v|²-2Re rho fbarv; no upperbound.
+
+Next: keepmaincarryingresearch. Onsub47realreturndecidewholeusefultrace
+candidate forauthor-native integration/review AFTERrealfreeworkerreport
+boundary; no interruptedauthorornewcapoverflow. Endpointwholecandidate
+alsoavailable, notnativeaccepted. No ceremony/fragmentcalls. No progress
+orlocalreturn is stageclosure. GeneralN/X/CB/SC independentlyOPEN.
+
+## Actual10:39–10:45update
+sub47 finished10:35:15 (naturalterminal +RESULT), actualabsent10:39;
+FULL AUDIT/SOURCES/GAPS andvalidation read. AUDITsha0a0a64a112b231ed1c408495406dcc6a6e07f58d144492669e28a7abca180243.
+Freshnative sub48 nowB_endpoint_01, launched10:39:17 PID94948,
+backstop4200, one wholeB02endpointstatement-firstcheck, no call/children.
+Actualmain+A03+B04+N03+sub48+reservedroot=6;SOLEslot updated.
+MAIN15 GM4ff9be58eddd524d derivespositivefullnu(B_s)<=Cs²,
+actualf_aMorreybound andpotential/actualresponse localhlogh modulus,
+includingouterwall; noC1,sourcechange,nonradiationoruppercost.
+PotentialwholeNsource/domainreview plan savedNOTALLOCATED; main14/15
+postdatesub47 andrequireauthorreconstruction/completecheck.
+Read N03 thin-collar whole178lines: mu<=Cn² evenatcriticalr; direct
+fHbarU=Odelta³ butc_delta tendswholehbar r surfacedensityH^-1,
+unchangingactualoutertrace/radiation. WeightedHextensionOdelta
+doesnotmakefullsource response small.
+Read A03 developingwholeSections1–6: exactfullB throughY,eta,local
+volume/source terms5.1, E-cancelingown-onlyfluidwork5.5; kernel/
+three-translationbilinearidentitydoesnotleavepositiveforwardterm.
+Read B04 CURRENT_AND_SOURCE_v1 ALLsections1–7: full3sectorcurrent
+projectionrecoversexistingdetODE; extra realnodalsheetflux retained;
+actualtwoentireHelmholtztestsource moments give sharp two-singular-value
+annularloadcostsR^(n-1/2),R^(n+1/2), notoppositelowerjettransferbound.
+No authornaturalreturn yet, no duplicate/reassignment.
+
+## Actual11:03 event allocation
+
+N03 natural105524 fully read with complete source/adjoint/control/fiber
+body, statement/audit/ledger. N04 native assign/TASK exactreadback/start
+11:02:40, cap4/backstop5400 ZEROcalls, prepares ONE whole original-source/
+H1 trace/full-resonance optimized regulator-cost theorem. The earlier
+sub47 partialproofexposure stays disclosed; main14/15 later additions
+require author reconstruction. It is not an N nonradiation claim.
+N03's own private-note recall exception is preserved; newtask publiconly.
+
+Sub48 naturally completed11:00:13, exact absence nowchecked, full audit
+and exposure ledger read. Endpoint statement-first firewall maintained;
+full F4 regenerated, no substantivegap found. One nonblocking auxiliary
+C=1 qualification is needed. Adviceonly, not nativeacceptance/generalX.
+Sixth slot reserved for that ONE whole native review at B04 natural
+boundary; no currentcall/authority. A03/B04 continue unchanged. Main16
+radialcovariance advice GM70ad87ac663b13e0 remainsunverified. All38facts
+unchanged. Nextbeat11:24:49, macro11:54:49, originalstopunchanged.
+
+## Actual11:10 A followup
+
+A03 natural110317 read, finalwhole7118cd22fad4188fdaffffea714d56735588ae1cef231251fd6d2951fe3ba435 fullyread
+including late phasecorrection. N/B remain distinct. A04 nativeassign,
+exactTASKreadback,targetstart11:10:01 cap4/backstop5400/ZEROcalls.
+New concrete mechanism: split actualLambda=H+iJ, reconstruct coupled
+C_R a=-K b,C_R b=K a for SAME q, retain fullpositive radiationGram and
+allcrosswall/phasecorrections, then seek actual logarithmic-scale bound.
+No unweightedphysicalrow repeat, no auxiliarymap equality, no general
+source sign inferred. A03failedmethods are dependent, not entire route
+refuted. Actualslot stillfree for Bwholeendpoint review afterB04report.
+
+## Control11:24, actual 2026-10-14T11:31:56.953397+00:00
+
+Full control/CONTROL_BEAT_1124.md records exact A paired-row cancellation,
+B full-field versus lower-source distinction, and N whole trace/source
+consumer. All38 graph hashes checked unchanged. A04/N04 ZERO calls; B05
+sole ONE whole endpoint review allocated after full natural reports and
+sub48 exit. Actualmain+A04+B05+N04+reservedroot=5; sixth verifier only.
+GeneralN/X/CB/SCOPEN. Next anchored macro11:54:49, original stop unchanged.
