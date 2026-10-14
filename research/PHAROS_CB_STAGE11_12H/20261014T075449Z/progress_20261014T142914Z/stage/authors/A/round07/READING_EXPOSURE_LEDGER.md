@@ -1,0 +1,17 @@
+# A07 reading, exposure and preservation ledger
+
+Author stage11r2a, continuation round07, activation 20261014T075449Z. This is an exposed author continuation and native-review preparation, not a blind reconstruction. No helper or child was spawned, no mathematical computation was run, no account/model/Goal/Git change was made.
+
+The current TASK.md and its exact control assignment, MAIN_INSTRUCTIONS.md, CURRENT_GUIDANCE.md, sole-slot records, dispatch receipt and B08 main binding were read. Private recall was confined to this worker's own local_memory files, as required by its worker contract. No sibling private memory or private helper log was read.
+
+All seven requested current independent records were fully read: RECONSTRUCTION_FROZEN.md, REPORT.md, GAPS.md, READING_EXPOSURE_LEDGER.md, SOURCE_AUDIT.md, RESULT.json and COMPUTATION_INDEX.json. Oversized combined tool displays were truncated; those outputs receive no additional reading credit. REPORT, GAPS, the exposure ledger and SOURCE_AUDIT were then read separately without truncation. The frozen reconstruction was visible completely in the first read; RESULT and COMPUTATION_INDEX were visible completely in the other initial read. Exact copies of all seven form independent_snapshot/.
+
+The independent reconstruction froze at 13:24:09.049405528 UTC before author proof exposure, but the task had already disclosed the proposed formula and K0 correction. Its advice is not strict-blind, not native verification and not a predecessor. The prior incomplete A07 audit remains unchanged and incomplete; the current GAPS.md maps its residuals to the fresh check.
+
+Complete current native statements of 49bf9327e2f93d1d, 5c672a0e2a039ba2, ca96da6a801f83a9, aa913544e84338bb, e134fee5ad2d6fa8 and 2c98210dc59fde04 were read. All complete native proof fields were acquired and saved. Acquisition is not claimed as a fresh line-by-line rereading of every predecessor proof. Their accepted statements are the cited mathematical interfaces; A06's earlier carrying-proof reading ranges remain disclosed in SOURCE_READINGS.md. Current native identities and the transitive 49bf->5c edge were checked.
+
+The complete A06 statement, PROOF_BODY.md lines 1–537 including T0, SOURCE_COMPARISON.md, SOURCE_READINGS.md and FAILED_TESTS.md were reread in this round. The full 323193-byte PROOF and 333530-byte WHOLE were acquired without truncation for submission, copied exactly and hash-compared. This author round does not claim a new literal reading or independent regeneration of every long expanded monomial in Appendices C/D. The fresh sub51 audit explicitly records that complete reading and independent generation; the whole native verifier receives every coefficient and residual in the actual proof argument. Nothing is shortened, replaced by its hash or omitted from that argument.
+
+The accepted/native reader status will be bound only after a terminal result. Any trailing-LF normalization or parser exception will be measured and disclosed in the native binding, rather than inferred from a successful getter.
+
+The source data, full raw K0 correction, Kminus1 descendants, exact finite cutoff, all poles/Green terms, all old constants, n=2 collisions, complete e3=A3Phi, periodic endpoints, full R_nm, split interval T2 domain and current/source alternatives remain inside the copied proof. No new direct external theorem is imported; original-PDF reading is attributed to the preserved audit.
