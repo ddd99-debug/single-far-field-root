@@ -1,0 +1,13 @@
+# Actual dependency and source boundary
+
+Only accepted graph facts are premises. All entry37 identities and the six additions are indexed with exactbytes; generalN/X/CB/SC remainOPEN. This record does not resubmit historical literature or make sourceinventory an assumption.
+
+A accepted source chain: e134fee5ad2d6fa8 lawful exposedjets,2c98210dc59fde04 actualtwophase/boundaryorder,5c672a0e2a039ba2 firstrow,49bf9327e2f93d1d secondrow,aa913544e84338bb formalclassification,ca96da6a801f83a9 nonzeroPexclusion andsourcecompanion,19b5305b7bbd1e8b fullthirdperiod. A08/A09 additionally use edce6d1507222d53 own-fluidzeroextension and4cd51a75ed22d09d compactrelativefield/hiddenfluid. a47 nestedmeasure is METHOD guidanceonly for nonnestedA. Complete19bdefinitions/sourceconsumer remain in ACCEPTED_SOURCE_INTERFACE andsubmittedproof; raw323KBalgebra notregenerated asnewresult.
+
+B accepted:13151e527ea18cb0 fullzeroarcrow,352e15c5acb74e86 completefiniteoperator/entrance,e134/2c982 originalphysicalphase scope. d7d67/c199 exactregularCresultsareoverlaptools, NOTsimpleCpremises. B10rejected; B11wholeclarification unverified. No fragments become facts by favorable reviewercomment.
+
+N accepted:ddd197d425ff2446 fullcanonicalsource/domain/entire-Ecost, a47c11bc04d476f2 completeamplitude/nodal/wallmeasure,ccec61f8b1a236b2 actualsource/response,and2abf707933a28273 fulloperator/sourcezero-mode interface.84ae5203b092dee7 acceptsconditionalrankTWOlocaltheorem. N10/N11rankONEandMAIN30--32 donotinherititslocalconclusionorbounded invisibleblock. Main29/33andallGMnotes remainadvice.
+
+Precise original externalstatement/page/hypothesis audits live with each candidate and its independent check: HunterPDE chapters2/4 andmeasuretheory, CWGLS2012outgoingrepresentation/radiation, Gravnerconditionalexpectation, TaoNotes12compactRiesz. Native external_refs emptiness in some inheritedfacts is disclosed; complete sourceappendicesstillrequired. No unreadancestorbook isclaimedread. CurrentAcheckSOURCE_AUDIT/READING_EXPOSURE andB10SOURCE_APPENDIX giveexactusedlocations andlimits. Nativefact_getfailures bycheckers usedauthorizedfullbaseline/native/mainbindingfallback; notfreshnativeproofclaim.
+
+C020smoothradialscope, C087FOURseparatepackets(REQ3radical),revisedC088/C095,C111approvaldenial,C121/WEBunacceptedstatus,withdrawnLiu1610.03237v8and4438unpaidphysicaltransfer remainprotectedcautions. GeneralCBrecombinationstillrequiresactualC044mechanismcoverage; SCrequiresactualC096pi1proof,notH1. Source acquisition!=reading!=acceptedfact.
