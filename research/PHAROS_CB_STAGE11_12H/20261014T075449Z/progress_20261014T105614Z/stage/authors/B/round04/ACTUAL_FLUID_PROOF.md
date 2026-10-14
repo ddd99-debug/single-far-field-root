@@ -1,0 +1,433 @@
+# Complete actual-fluid current and endpoint source comparison — proof v02
+
+Author stage11r2b, controlled round04. AUTHOR_UNVERIFIED.
+No fact_submit is authorized. This is new working mathematics, not a fact.
+The original round02 endpoint result is not used as an accepted predecessor.
+
+## 1. Original setting and scope
+
+Keep the original fixed k>0, unit d, coefficient-one p=exp(ik d.x), and
+the two bounded CB obstacles and actual sound-soft fields of accepted
+e134fee5ad2d6fa8 and 2c98210dc59fde04. All complete walls, connected own
+exteriors, outgoing fields and equal complete FF4 far fields are retained.
+Equality U1=U2 is used only on E. Near an exposed orthogonal curve use
+the original tube Phi(t,X,Y), e1=nu2,e2=nu1,T=nu1 cross nu2,
+
+    T'=x e1+y e2, e1'=-xT+tau e2, e2'=-yT-tau e1,
+    Gamma1: (X,Y)=(r,f1(t,r)), Gamma2: (-f2(t,r),r),
+    f1=a r^2+O(r^3), f2=e r^2+O(r^3),
+    delta=[r^3]f1+[r^3]f2, h=1-xX-yY, W=sqrt(h) U.
+
+### 1.1 The complete physical gluing map and paid Cauchy traces
+
+Put y1=Y-f1(t,X), y2=X+f2(t,Y). After shrinking the original tube,
+(t,y1,y2) is a smooth coordinate chart; write its inverse into physical
+space as Psi. The local own fluids are y1>0 and y2>0. Their intersection
+is the connected positive quadrant. Exposure makes it meet E, so it lies
+in E. Therefore the actual fields glue to a single field on
+
+    O=Psi({y1>0 or y2>0}),
+    U=U1 on y1>0, U=U2 on y2>0.                     (1.1)
+
+This uses no equality on any hidden component of the global intersection.
+It is only a local union. The sector y1<0,y2<0 is material for both
+obstacles. It is NOT assigned a physical field solving Helmholtz.
+
+The positive half of wall 1, y1=0,y2>0, is an interior zero sheet of U2.
+Its entire Cauchy trace equals U1's actual boundary limit, because the
+fields agree on its adjacent positive quadrant. The corresponding positive
+half of wall 2 is an interior zero sheet of U1 with its actual Cauchy trace.
+On the negative half of each wall only its own-fluid one-sided trace is
+supplied. These two half walls bound O. The full edge jets agree by
+accepted e134fee5ad2d6fa8. The field is smooth in O and to each face; it
+is analytic at each interior physical point, by the interior argument in
+accepted 2c98210dc59fde04. This does not say that a smooth wall or its
+edge trace is analytic.
+
+If V=U composed with Psi, J=abs(det D Psi) and
+M=J(D Psi)^(-1)(D Psi)^(-T), the COMPLETE flattened equation is
+
+    div(M grad V)+k^2 J V=0.                         (1.2)
+
+M is smooth real symmetric uniformly elliptic, and J is smooth positive.
+These coefficients and the reentrant three-quadrant domain are not
+replaced by analytic wall coordinates or a full ball.
+
+As a distribution only, extend U by zero across the common material,
+calling this U0. For tests compactly supported in the chart, Green's
+formula gives
+
+    (Delta+k^2)U0=q1 dS|Sigma1_minus+q2 dS|Sigma2_minus, (1.3)
+
+where Sigma1_minus is y1=0,y2<0, and Sigma2_minus is y2=0,y1<0.
+The signs are plus because the fluid outward normals are -nu_i. There
+is no source on the positive half walls: there the Cauchy traces match
+inside the other actual fluid. There is no edge line source: zero trace
+gives a locally H1 extension, and the flux of its bounded gradient through
+an excised edge tube tends to zero with the tube area. Thus an interior
+estimate on U0 owes BOTH displayed surface sources. All subsequent
+identities are in actual fluid or for explicitly sourced zero extensions.
+
+## 2. Exact full current in the actual tube
+
+Let j=Im(conj(U) grad U), D=partial_t-tau partial_theta in polar normal
+coordinates X=r cos(theta),Y=r sin(theta). The complete coordinate flux
+density, including the volume Jacobian h, is
+
+    Kt=h^-2 Im(conj(W) D W),
+    KX=Im(conj(W) W_X)+tau Y Kt,
+    KY=Im(conj(W) W_Y)-tau X Kt,
+    Kr=Im(conj(W) W_r),
+    Ktheta=r^-1 Im(conj(W) W_theta)-tau r Kt.         (2.1)
+
+Indeed grad U=e1 U_X+e2 U_Y+T h^-1 D U and
+T=h^-1(partial_t+tau Y partial_X-tau X partial_Y) in coordinate vectors.
+The positive real gauge deletes only real derivative products. Thus
+
+    partial_t Kt + partial_X KX + partial_Y KY=0.      (2.2)
+
+Every component is zero on each original wall, since W=0 there. For any
+one of the three actual fluid sectors S_t(R) cut by X^2+Y^2<R^2, define
+
+    F_S(t,R)=integral_(S_t(R)) Kt dX dY,
+    G_S(t,R)=R integral_(outer circular arc of S_t(R)) Kr dtheta.
+
+Moving-wall terms in differentiating F vanish because Kt=0 on the wall;
+the wall flux in (2.2) vanishes for the same reason. Therefore exactly
+
+    partial_t F_S(t,R)+G_S(t,R)=0.                    (2.3)
+
+This holds separately in every actual sector and in their union. For any
+smooth weight b(t,X,Y), the entire weighted form is
+
+ partial_t integral_S b Kt + integral_(circular arc) b Kperp.n
+    = integral_S [(partial_t b)Kt+grad_perp b.Kperp].   (2.4)
+
+The right side is present even when b is chosen to detect a particular
+angular minor. No real nodal sheet was made into an impermeable boundary.
+
+## 3. A general pair of actual origins and the n=6 determinant
+
+On a component J of {tau!=0}, suppose a constant real phase choice has
+first origins m<l, both positive even, with real nonzero leading sections
+u_m=A H_m, v_l=B H_l, H_j=Im(X+iY)^j. Here W=u+i v in that phase choice.
+The accepted leading transport gives T_m A=T_l B=0, where
+
+    T_j=tau partial_t+tau'/2+(j+1)delta.
+
+Set S=m+l, d0=l-m, Dml=A B and sigma=(-1)^(S/2). Then
+
+    (tau Dml)'=-(S+2)delta Dml.                       (3.1)
+
+The first transverse current, with all lower particular sections accounted
+for by their common real phase, is exactly
+
+ Kr=Dml r^(S-1) d0/2 [cos(d0 theta)-cos(S theta)]+O(r^S),
+ Ktheta=Dml r^(S-1)/2 [d0 sin(S theta)-S sin(d0 theta)]+O(r^S).
+                                                               (3.2)
+
+Its transverse divergence is zero. A stream function for the displayed
+term is
+
+    Psi=Dml r^S/2 [sin(d0 theta)-d0/S sin(S theta)].   (3.3)
+
+Thus its net radial flux across EVERY full original quadrant is zero.
+The entire longitudinal term of degree S is
+
+ Kt=r^S{(A B'-B A') sin(m theta)sin(l theta)
+        -tau Dml[l sin(m theta)cos(l theta)
+                              -m sin(l theta)cos(m theta)]}+O(r^(S+1)).
+                                                               (3.4)
+
+On the common quadrant approaching 0<theta<pi/2, orthogonality removes
+the first summand from the angular integral. Direct integration gives
+
+ c_ml=2ml(1-sigma)/[S d0(S+2)],
+ F_++(t,R)=c_ml tau Dml R^(S+2)+O(R^(S+3)),
+ G_++(t,R)=c_ml(S+2)delta Dml R^(S+2)+O(R^(S+3)).      (3.5)
+
+The last line follows from the EXACT full law (2.3), its differentiable
+remainder, and (3.1); it does not truncate the radial forcing. Actual
+wall-angle shifts do not alter the displayed coefficient because the
+integrand in (3.4) vanishes on the leading rays. The remainders and fixed
+t derivatives are uniform on compact subintervals of J. No uniformity
+as tau tends to zero is asserted. If sigma=1 the displayed coefficient
+is zero; later currents are not declared zero. On the quadrant starting
+at theta=q pi/2, the displayed coefficient is multiplied by sigma^q.
+
+In the n=6 lower-rank-two case, the first two origins on J are m=2,l=4.
+Writing Delta1=Im(conj(a_(1,1))a_(1,3)) for the actual first-wall source,
+the full triangular source conversion gives D24=Delta1/8 and Delta2=-Delta1.
+Equivalently this follows directly from q1=2z2 r+4z4 r^3 plus real lower
+terms after the leading phase has been fixed. Therefore
+
+    F_++=tau Delta1 R^8/24+O(R^9),
+    G_++=delta Delta1 R^8/3+O(R^9),
+    (tau Delta1)'=-8delta Delta1.                    (3.6)
+
+For the full three-sector union the two displayed flux coefficients have
+the opposite sign. This full-current projection reproduces exactly the
+already required determinant transport. It supplies no separate upper
+bound for Delta1 or its transfer to the higher endpoint state.
+
+The extra real nodal sheet is visible, not discarded. For m=2,l=4,
+Psi=(2/3)D24 H2^3. The real phase v has an interior nodal sheet
+theta=pi/4+O(r), while u is nonzero there for r>0 small. Its current flux
+in the increasing-theta direction is
+
+    j.n=-4D24 r^5+O(r^6).
+
+Integrated radially to R per unit edge length, the leading flux is
+-Delta1 R^6/12. Cutting into real nodal cells retains this term; summing
+the cells cancels the two oppositely oriented copies. In general at a
+regular real nodal sheet of u, j.n=-v partial_n u, which need not vanish.
+At critical points j remains a smooth vector field. The unsplit identity
+(2.2) includes them without division or a missing distributional source.
+
+This nodal mismatch holds for the entire family, not only m=2,l=4. For
+every integer j with 1<=j<l/2 and sin(m j pi/l)!=0, the implicit-function
+theorem applied after division by r^l for r>0 gives an actual interior
+v-nodal sheet
+
+    theta=j pi/l+O(r),
+    u=A sin(m j pi/l) r^m+O(r^(m+1)) != 0,
+    j_current.n=l Dml (-1)^j sin(m j pi/l) r^(S-1)+O(r^S). (3.7)
+
+The normal in (3.7) points toward increasing theta. Its physical t and
+radial components change only the error order. There are exactly
+(l-gcd(m,l))/2 such guaranteed unshared sheets in the common quadrant,
+since the shared leading angles number gcd(m,l)/2-1. Other sheets,
+including split shared angles and critical sets, remain in the full
+current; this is a lower count, not a classification of the entire zero
+set. The actual zero sets of these two real phases are therefore unequal.
+Consequently a same-zero-set ratio theorem cannot be invoked for this
+phase pair. No assumption of an extra nodal sheet is needed to reach
+that conclusion once the two distinct actual origins have been identified.
+
+For sigma=-1, the leading cap coefficients in the common quadrant and
+either neighboring quadrant have opposite signs. Thus in EACH complete
+local own-fluid half-disk their displayed R^(S+2) terms cancel. If sigma=1,
+the displayed coefficient is already zero. In all cases this particular
+full-own-fluid flux projection does not add a constraint on Dml at that
+order. This is a cancellation statement for the computed coefficient;
+it is not a claim that the entire current or later rows vanish.
+
+## 4. The complete original two-wall source and its localization
+
+Let U_i^0 be U_i extended by zero into its OWN material, and set
+w=U_1^0-U_2^0 on R^3. The zero Dirichlet trace makes these locally H1;
+Green's formula, with normals directed out of material, gives
+
+    (Delta+k^2)w=q1 dS|Gamma1-q2 dS|Gamma2.           (4.1)
+
+w is compactly supported because the original fields agree outside a
+ball. Its values in all hidden common fluid remain their actual difference;
+they are not set to zero. At a local crossing w is U1 in the first-only
+fluid sector, -U2 in the second-only sector, and zero in the exposed
+common sector and in common material. This is a zero extension, not a
+physical continuation.
+
+For a smooth compact cutoff chi_R and ANY entire Helmholtz test phi,
+
+ integral_Gamma1 chi_R q1 phi - integral_Gamma2 chi_R q2 phi
+   = -integral_R3 f_R phi,
+ f_R=2 grad chi_R.grad w+(Delta chi_R)w.              (4.2)
+
+There is no exterior radiation term since chi_R w is compactly supported.
+The two wall sources and the entire annular commutator f_R are explicit.
+
+## 5. First nonflat endpoint source moment: an actual polynomial cost
+
+Let t=0 be the endpoint of a zero-twist arc with least complex origin n,
+all lower normal sections flat at 0, and A0=z_n(0)!=0. Take physical
+Cartesian coordinates (xi1,xi2,z) at gamma(0) in the frame (e1,e2,T).
+Let chi be a fixed smooth nonnegative radial cutoff, equal one on [0,1]
+and zero on [2,infinity); set chi_R(x)=chi(|x-gamma(0)|/R). For l=n-1 put
+
+    phi0(x)=cos(kz) Re(xi1+i xi2)^l,
+    phi1(x)=sin(kz)/k Re(xi1+i xi2)^l.               (5.1)
+
+Both are exact entire Helmholtz tests. They are mathematical tests of the
+original sources, not additional incident measurements. Let Qb(R) denote
+the left side of (4.2) with phib, b=0,1. Put
+
+ I_n=integral_R2 chi(sqrt(t^2+r^2)) r^(2n-2) dt dr>0,
+ J_n=integral_R2 chi(sqrt(t^2+r^2)) t^2 r^(2n-2) dt dr>0.
+
+The endpoint expansion gives
+
+    Q0(R)=n I_n A0 R^(2n)+O(R^(2n+1)).              (5.2)
+
+Indeed q1=n A0 r^(n-1)+O((|t|+|r|)^n), and phi0 on the leading wall 1
+is r^(n-1). On the leading wall 2, phi0 is zero since l is odd. The
+rescaled surface Jacobians tend to one. Thus the coefficient is the
+strictly positive explicit integral I_n times n A0, with both wall terms
+retained before the expansion.
+
+On the annulus supporting derivatives of chi_R, the actual Taylor bounds
+give |w|<=C R^n, |grad w|<=C R^(n-1), almost everywhere, including the
+piecewise sectors. Therefore ||f_R||_L2<=C R^(n-1/2). Conversely (4.2),
+(5.2) and ||phi0||_L2(annulus)<=C_phi R^(n+1/2) give
+
+    c R^(n-1/2) <= ||f_R||_L2 <= C R^(n-1/2).        (5.3)
+
+For example one may take c=n|A0|I_n/(2 C_phi) after reducing R. The
+upper constant depends only on the fixed Taylor bounds, chi and the
+fixed local chart. The forcing is thus demonstrably nonflat at spatial
+scale R, despite flatness of every lower endpoint source column in t.
+It cannot be discarded as a lower-source error in a localized estimate.
+
+## 6. The second physical moment and the complete endpoint two-vector
+
+At a genuine zero-arc endpoint tau(0)=0. Write x0=x(0), y0=y(0),
+a0=a(0), e0=e(0), A1=A'(0), and sigma_n=(-1)^(n/2). The first odd
+section is W_(n+1)=-n A[a C_(n+1)+e H_(n+1)], with all lower sections
+flat at 0. The exact conormal conversion, including its positive real
+multiplier, therefore gives the full Taylor terms needed here:
+
+ q1(t,r)=n A0 r^l+n A1 t r^l
+                +n[x0/2-(n+1)e0]A0 r^(l+1)+O((|t|+|r|)^(l+2)),
+ q2(t,r)=-n sigma_n A0 r^l-n sigma_n A1 t r^l
+       -n sigma_n[y0/2+(n+1)a0]A0 r^(l+1)+O((|t|+|r|)^(l+2)). (6.1)
+
+These are Taylor expansions at the point, not an assumption that lower
+sections vanish on the nonzero-twist side. Their flatness there gives
+exactly the same finite Taylor polynomial at 0.
+
+For transparency, the two actual wall maps into the fixed Cartesian
+coordinates of (5.1), through total degree two, are
+
+ Gamma1: (xi1,xi2,z)=(r+x0 t^2/2,
+                      a0 r^2+y0 t^2/2, t-x0 tr)+O((|t|+|r|)^3),
+ Gamma2: (xi1,xi2,z)=(-e0 r^2+x0 t^2/2,
+                      r+y0 t^2/2, t-y0 tr)+O((|t|+|r|)^3). (6.2)
+
+They follow by differentiating the actual frame equations; the missing
+mixed normal rotation terms are zero specifically because tau(0)=0.
+The area factors are 1-x0 r+O((|t|+|r|)^2) and
+1-y0 r+O((|t|+|r|)^2). With rho0=sqrt(t^2+r^2), the first cutoff correction
+on wall 1 is -x0 r t^2 chi'(rho0/R)/(2 R rho0), and on wall 2 replace
+x0 by y0. These corrections are even in t. The expressions are harmless
+at rho0=0 since chi is constant there.
+
+On wall 1 the test phi1 has expansion
+
+ phi1=t r^l-x0 t r^(l+1)+(l x0/2)t^3 r^(l-1)
+                                      +O((|t|+|r|)^(l+3)).
+
+On wall 2 its first possible term is
+
+ phi1=-l sigma_n t r^(l-1)(-e0 r^2+x0 t^2/2)
+                                      +O((|t|+|r|)^(l+3)). (6.3)
+
+All displayed terms in (6.3) are odd in t. In Q1 the leading order
+R^(2n+1) integrates to zero. At order R^(2n+2), every A0 term is still
+odd in t, including both wall terms, the area factors and the first
+cutoff corrections. The sole even term is n A1 t^2 r^(2l) on wall 1.
+Consequently the COMPLETE second moment is
+
+    Q1(R)=n J_n A1 R^(2n+2)+O(R^(2n+3)).            (6.4)
+
+No unknown successor harmonic occurs at this order. A direct finite
+Taylor estimate on the rescaled compact parameter disk gives the stated
+remainder uniformly for both real phase columns.
+
+If w0=Im(conj(A0)A1)!=0, the two exact source moments retain rank two:
+
+ Im(conj(Q0(R)) Q1(R))
+       =n^2 I_n J_n w0 R^(4n+2)+O(R^(4n+3)).        (6.5)
+
+In particular the real matrix with rows Q0/R^(2n) and Q1/R^(2n+2),
+interpreted as real/imaginary columns, tends to
+diag(n I_n,n J_n) times the actual endpoint matrix E0. It is invertible
+for all sufficiently small R. This tests the ENTIRE endpoint two-vector
+using the original two-wall source, with its exact annular load (4.2).
+
+There is also a sharp operator statement. For v in R2 let f_R[v] be the
+commutator in (4.2) for the corresponding constant real phase combination.
+With Euclidean norm on R2 and L2 norm on the physical annulus, its two
+singular values obey
+
+    s_max(f_R) is between c R^(n-1/2) and C R^(n-1/2),
+    s_min(f_R) is between c R^(n+1/2) and C R^(n+1/2). (6.6)
+
+For the first lower bound use (5.2) in any phase with A0[v]!=0; its upper
+bound is the Taylor estimate in Section 5. For the second lower bound,
+the normalized two-moment matrix is bounded below, whereas Cauchy--Schwarz
+and the explicit tests give
+
+ |Q0[v]|<=C0 R^(n+1/2)||f_R[v]||,
+ |Q1[v]|<=C1 R^(n+3/2)||f_R[v]||.
+
+Combining these inequalities with (6.5) gives
+||f_R[v]||>=c R^(n+1/2)|v| for R<=1. For the matching upper bound choose
+a unit constant phase v0 with A0[v0]=0. Its entire field jet through
+degree n is zero, while A1[v0]!=0. Hence |w[v0]|<=C R^(n+1),
+|grad w[v0]|<=C R^n, and ||f_R[v0]||<=C R^(n+1/2). This also retains
+the actual second real phase rather than treating A0 alone as the state.
+
+## 7. Entire lower observations and the first unpaid comparison
+
+Define a_(i,j)(t)=partial_r^j q_i(t,0)/j!, for either original wall.
+Every coefficient with j<n-1 is zero on the zero arc and flat at 0.
+For every fixed pair of integers p,M>=0, Taylor's theorem therefore gives
+
+ max_(|t|<=2R, j<n-1, 0<=b<=p) |partial_t^b a_(i,j)(t)|<=C_(p,M) R^M.
+                                                               (7.1)
+
+This includes all lower conormal coefficients, not just the odd harmonic
+coordinates. Consequently replacing q_i in either moment by its ENTIRE
+Taylor polynomial in r of degree n-2 contributes a quantity flat in R.
+The nonzero terms (5.2) and (6.4) come from the retained higher source.
+The corresponding normalized full source matrix has a nonzero rank-two
+limit, even though every fixed-order lower-source observation on the
+whole shrinking t interval is flat. Equations (4.2) and (6.6) identify
+precisely where a localized physical estimate must carry that information.
+
+On the actual two-dimensional field space, the full forcing observation
+does give a polynomial inverse estimate
+
+    |E0 v| <= C R^(-n-1/2) ||f_R[v]||_L2.           (7.2)
+
+Indeed E0 is a fixed matrix, and the lower singular bound in (6.6) gives
+|v|<=C R^(-n-1/2)||f_R[v]||. This is an estimate for the ENTIRE explicit
+annular forcing. It is not an estimate from the lower source matrix Ji.
+The new comparison needed for that application must control f_R using
+the lower state, or produce a different incompatibility of the original
+complete sources. Neither follows by replacing the source in (7.2).
+
+## 8. Exact status of the attempted consumers
+
+The complete leading sector-current test gives (3.5) for EVERY pair of
+distinct even origins; (3.6) is its first remaining endpoint instance.
+It exposes the real nodal flux and, after summing all sectors, yields
+the same determinant ODE. It does not supply a new contradictory sign.
+The full weighted identity (2.4) retains the angular source term required
+to detect a determinant; that term cannot be deleted by unweighted current
+conservation.
+
+The independent complete-source localization gives (4.2), (5.2), (6.4)
+and the sharp two-phase forcing cost (6.6). Thus a cutoff continuation
+estimate has a nonflat ACTUAL forcing term carrying both endpoint data.
+The forcing cannot be classified as flat merely because the lower edge
+source columns are flat. Setting it to zero would change the source.
+
+The requested independent polynomial upper bound on the lower-source
+transfer, or another exclusion of the surviving n>=6 branch, has NOT been
+proved. No physical counterpair is asserted. The precise remaining arrow
+is a new relation between the original complete sources and the lower
+edge observation which controls this full annular response, or a different
+global incompatibility. Whole-field frequency, a finite nodal-size bound,
+the unweighted conserved current, and deletion of the cutoff commutator
+do not furnish that relation in the tests calculated here.
+
+The paper-reading test is documented separately in SOURCE_READINGS.md.
+No external quantitative estimate is used as a mathematical premise of
+Sections 1--7. The accepted graph premises used here are e134fee5ad2d6fa8
+(actual common jets), 2c98210dc59fde04 (actual smooth sources, phase
+space and interior continuation), 352e15c5acb74e86 (the normalized
+undivided leading transport and first odd section), and 13151e527ea18cb0
+(the optional regular-C entrance giving w0!=0 from independent zero-arc
+leading phases). The existing unaccepted endpoint rank argument is not
+promoted by this manuscript. Its conclusions are only the motivating
+branch; all new assertions have the explicit assumptions stated here.
