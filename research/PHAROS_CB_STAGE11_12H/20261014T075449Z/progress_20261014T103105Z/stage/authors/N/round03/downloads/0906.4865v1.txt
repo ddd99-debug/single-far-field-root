@@ -1,0 +1,1906 @@
+                                          Effective dynamics using conditional expectations
+                                                  Frédéric Legoll1,2 and Tony Lelièvre3,2
+arXiv:0906.4865v1 [math.AP] 26 Jun 2009
+
+
+
+
+                                                  1
+                                                    Université Paris-Est, Institut Navier, LAMI, École des Ponts, 6 et 8 avenue Blaise
+                                                  Pascal, 77455 Marne-La-Vallée Cedex 2, France
+                                                  2
+                                                    INRIA Rocquencourt, MICMAC Team-Project, Domaine de Voluceau, B.P. 105,
+                                                  78153 Le Chesnay Cedex, France
+                                                  3
+                                                    Université Paris-Est, CERMICS, École des Ponts, 6 et 8 avenue Blaise Pascal,
+                                                  77455 Marne-La-Vallée Cedex 2, France
+                                                  E-mail: legoll@lami.enpc.fr, lelievre@cermics.enpc.fr
+
+                                                  Abstract. The question of coarse-graining is ubiquitous in molecular dynamics. In
+                                                  this article, we are interested in deriving effective properties for the dynamics of a
+                                                  coarse-grained variable ξ(x), where x describes the configuration of the system in a
+                                                  high-dimensional space Rn , and ξ is a smooth function with value in R (typically a
+                                                  reaction coordinate). It is well known that, given a Boltzmann-Gibbs distribution on
+                                                  x ∈ Rn , the equilibrium properties on ξ(x) are completely determined by the free
+                                                  energy. On the other hand, the question of the effective dynamics on ξ(x) is much
+                                                  more difficult to address. Starting from an overdamped Langevin equation on x ∈ Rn ,
+                                                  we propose an effective dynamics for ξ(x) ∈ R using conditional expectations. Using
+                                                  entropy methods, we give sufficient conditions for the time marginals of the effective
+                                                  dynamics to be close to the original ones. We check numerically on some toy examples
+                                                  that these sufficient conditions yield an effective dynamics which accurately reproduces
+                                                  the residence times in the potential energy wells. We also discuss the accuracy of the
+                                                  effective dynamics in a pathwise sense, and the relevance of the free energy to build a
+                                                  coarse-grained dynamics.
+
+
+
+                                                  AMS classification scheme numbers: 35B40, 82C31, 60H10
+Effective dynamics using conditional expectations                                                   2
+
+1. Motivation
+
+In molecular dynamics, two types of quantities are typically of interest: averages with
+respect to the canonical ensemble (thermodynamic quantities, such as stress, or heat
+capacity), and averages of functionals over paths (dynamic quantities, like viscosity,
+diffusion coefficients or rate constants). In both cases, the question of coarse-graining
+is relevant, in the sense that the considered functionals typically depend only on a few
+variables of the system (collective variables, or reaction coordinates) so that it would be
+interesting to obtain coarse-grained models on these variables.
+
+1.1. Coarse-graining of thermodynamic quantities
+Computing canonical averages is a standard task in molecular dynamics. For a molecular
+system whose atom positions are described by a vector x ∈ Rn , these quantities read
+             Z
+                Φ(x) dµ                                                            (1)
+                  Rn
+             n
+where Φ : R → R is the observable of interest and µ is the Boltzmann-Gibbs measure,
+                 dµ = Z −1 exp(−βV (x)) dx,                                                       (2)
+where V is the potential energy
+                             Z of the system, β is proportional to the inverse of the
+system temperature, and Z =              exp(−βV (x)) dx is a normalizing constant. Typically,
+                                    Rn
+x represents the position of N three-dimensional particles, hence x ∈ Rn with n = 3N.
+All the results we prove are also satisfied if x ∈ Tn , where T = R/Z denotes the one-
+dimensional torus.
+     As mentioned above, observables of interest are often function of only part of the
+variable x. For example, x denotes the positions of all the atoms of a protein and of
+the solvent molecules around, and the quantity of interest is only a particular angle
+between some atoms in the protein, because this angle characterizes the conformation
+of the protein (and thus the potential energy well in which the system is is completely
+determined by the knowledge of this quantity of interest). We thus introduce the so-
+called reaction coordinate
+                                      ξ : Rn → R,
+which contains all the information we are interested in ‡. Throughout this article, we
+assume that
+                            ξ is a smooth scalar function such that,
+                [H1]
+                         for all x ∈ Rn , 0 < m ≤ |∇ξ(x)| ≤ M < ∞.
+We have supposed that ξ is a scalar function. It is not clear to us whether the results
+of this article can be generalized to the case of a multi-dimensional reaction coordinate.
+‡ In this article, we do not address the difficult question of how to find a good reaction coordinate.
+See for instance [24] for some discussion on that point.
+Effective dynamics using conditional expectations                                             3
+
+    To this function ξ is naturally associated an effective energy A, called the free
+energy, such that
+               d(ξ ⋆ µ) = exp(−βA(z)) dz,                                                   (3)
+where ξ ⋆ µ denotes the image of the measure µ by ξ. In other words, for any test
+function Φ : R → R,
+              Z                               Z
+                          −1
+                 Φ(ξ(x)) Z exp(−βV (x)) dx =     Φ(z) exp(−βA(z)) dz.         (4)
+                 Rn                                     R
+
+Expressions of A and its derivative are given below (see Section 2.1).
+     The interpretation of (4) is that, when X is distributed according to the Boltzmann
+measure (2), then ξ(X) is distributed according to the measure exp(−βA(z)) dz. Hence,
+the free energy A is a relevant quantity for computing thermodynamic quantities, namely
+canonical averages.
+     In conclusion, the question of coarse-graining thermodynamic quantities amounts
+to computing the free energy, and there are several efficient methods to perform such
+calculations (see for example [6]). There are also interesting questions related to
+computing approximations of the free energy, especially when the number of reaction
+coordinates is large, for example in polymer science, but this is not the subject of this
+article.
+
+1.2. Coarse-graining of dynamical quantities
+The objective of this work is to address some issues related to the dynamics of the
+system, and how to coarse-grain it. In short, we aim at designing a dynamics that
+approximates the path t 7→ ξ(Xt ), where ξ is the above reaction coordinate.
+     To make this question precise, we first have to choose the full dynamics, which will
+be the reference one. In the following, we consider the overdamped Langevin dynamics
+on state space Rn (we will discuss this choice below),
+                                     p
+              dXt = −∇V (Xt ) dt + 2β −1 dWt , Xt=0 = X0 ,                           (5)
+where Wt is a standard n-dimensional Brownian motion. Under suitable assumptions
+on V , this dynamics is ergodic with respect to the Boltzmann-Gibbs measure (2). Hence,
+for µ-almost all initial conditions X0 ,
+                        Z                Z
+                      1 T
+                lim         Φ(Xt ) dt =       Φ(x) dµ                                        (6)
+               T →∞ T 0                    Rn
+almost surely. In practice, this convergence is very slow, due to some metastabilities in
+the dynamics: Xt samples a given well of the potential energy for a long time, before
+hoping to some other well of V .
+     An important dynamical quantity we will consider below is the average residence
+time, that is the mean time that the system spends in a given well, before hoping to
+another one, when it follows the dynamics (5). Typically, the wells are fully described
+through ξ (x is in a given well if and only if ξ(x) is in a given interval), so that these times
+Effective dynamics using conditional expectations                                          4
+
+can be obtained from the knowledge of the time evolution ξ(Xt ), which is expensive to
+compute since it means simulating the full system.
+    In this article, our aim is twofold. First, we would like to propose a one-dimensional
+dynamics of the form
+                                 p
+              dyt = b(yt ) dt + 2β −1 σ(yt ) dBt ,                                     (7)
+where Bt is a standard one-dimensional Brownian motion and b and σ are scalar
+functions, such that (yt )0≤t≤T is a good approximation (in a sense to be made precise
+below) of (ξ(Xt ))0≤t≤T . Hence, the dynamics (7) can be thought of as a coarse-grained,
+or effective, dynamics for the quantity of interest. A natural requirement is that (7)
+preserves equilibrium quantities, i.e. it is ergodic with respect to exp(−βA(z)) dz, the
+equilibrium measure of ξ(X), but we typically ask for more than that. For example, we
+would like to be able to recover residence times in the wells from (7), hence bypassing
+the expensive simulation of ξ(Xt) (see Section 4 for some numerical results on that
+quantity).
+     Second, we would like to investigate the relation between (7) and the coarse-grained
+dynamics
+                                     p
+               dy t = −A′ (y t ) dt + 2β −1 dBt ,                                     (8)
+which is indeed a one-dimensional dynamics, driven by the free energy, and ergodic for
+exp(−βA(z)) dz. In other words, what is the dynamical content of the free energy?
+This second question stems from the fact that practitioners often look at the free energy
+profile (i.e. the function z 7→ A(z)) to get an idea of the dynamics of transition (typically
+the transition time) between one region indexed by the reaction coordinate (say for
+example {x ∈ Rn ; ξ(x) ≤ z0 }) and another one (for example {x ∈ Rn ; ξ(x) > z0 }). If
+ξ(Xt ) follows a dynamics which is close to (8), then the Transition State Theory says
+that residence times are a function of the free energy barriers [22, 14], and then it makes
+sense to look at the free energy to compute some dynamical properties. It is thus often
+assumed that there is some dynamical information in the free energy A.
+     The difficulty of the question we address stems from the fact that, in general,
+t → ξ(Xt ) is not a Markov process: this is a closure problem. A first possibility is
+to try and approximate ξ(Xt ) by a process which has some memory in time, typically
+a generalized Langevin equation (see for instance [8, 19], and also [15]). A standard
+framework is then the Mori-Zwanzig projection formalism, which is described in details
+in [11]. Note also that, since we are interested in reproducing only some output function
+of Xt (namely ξ(Xt )), tools from the control theory may be used. Such an idea has been
+followed in [17, 16].
+     If a time-scale separation is present in the system, then memory effects may
+be neglected. In the sequel, we make such time-scale separation assumptions (see
+assumptions [H2] and [H3] of Proposition 3.1), which allow us to approximate ξ(Xt )
+by a Markov process of the type (7). We use the framework of logarithmic Sobolev
+inequalities to write these assumptions. It has the advantage that we do not assume
+Effective dynamics using conditional expectations                                           5
+
+to a priori know how to split x between fast and slow modes, or to split the potential
+energy V between fast and slow terms (otherwise stated, the time scale separation is
+encoded in the constants entering the logarithmic Sobolev inequalities, and not inserted
+a priori in the model). In addition, within this framework, we can handle reaction
+coordinates that are nonlinear functions of x, the natural cartesian coordinates of the
+system (see the numerical simulations reported in Section 4).
+      Another possibility is to start from a dynamics which includes an explicit small
+parameter, representing a time scale separation. One may then apply an averaging
+principle (see [15] and the references therein for more details along this idea; see also [26]
+for a comprehensive review of the averaging principle, when applied to deterministic and
+stochastic differential equations). In Section 3.2, we consider such a case of potential
+energy being the sum of two terms of different stiffness, as an example of application of
+our general result (see the potential energy (47)). Note that, even if we explicitly insert
+a small parameter in V , our model differs from the one considered in [34], where a small
+parameter appears in the potential energy and in the diffusion coefficient.
+      Other strategies are to try and identify fast and slow modes in the dynamics (see
+e.g. [33, 20]), or to postulate a parametric form for the effective dynamics and to identify
+its coefficients by numerical simulation on the complete system [27, 36].
+      We finish this section by a discussion of the choice of the full dynamics. We chose
+the overdamped Langevin dynamics (5). Other choices can be made, in particular the
+Langevin dynamics, which is closer to a Hamiltonian dynamics and can also be seen as
+a method to sample the canonical measure (see [5] for a review of sampling methods
+of the canonical ensemble, along with a theoretical and numerical comparison of their
+performances for molecular dynamics). From the analysis standpoint, the dynamics we
+chose is much simpler, since the diffusion is non-degenerate (in contrast to the Langevin
+dynamics, which is an hypoelliptic equation). We do not know whether the theoretical
+results presented in this article (such as Proposition 3.1) can be generalized to the case
+of the Langevin dynamics. From a practical viewpoint, it may be possible to use the
+same strategy starting from the Langevin dynamics to write another low-dimensional
+dynamics. We have not pursued in this direction. As an alternative to continuous
+time processes, one can also model the dynamics of a molecular system by a discrete
+time Markov chain, for instance in a discrete state space, where each state represents a
+different metastable configuration of the system [31, 32]. In that setting, the question of
+estimating the accuracy of a coarse-grained dynamics has been addressed in [30], where
+similar bounds as those derived in this article are obtained.
+
+1.3. Statement of the main results and outline
+We propose a way to derive an effective dynamics of the form (7). This defines a process
+(yt )t≥0 , which we compare with (ξ(Xt ))t≥0 , where Xt satisfies (5). Three quantities can
+be typically considered to estimate the distance between yt and ξ(Xt ) (on the time
+interval [0, T ]):
+Effective dynamics using conditional expectations                                        6
+                                                           
+  • [D1] pathwise convergence: E supt∈(0,T ) |ξ(Xt) − yt |2 ,
+  • [D2] convergence of the laws of paths: kL(ξ(Xt)0≤t≤T ) − L((yt )0≤t≤T )kT V ,
+  • [D3] convergence of time marginals: supt∈(0,T ) kL(ξ(Xt)) − L(yt )kT V .
+In the above estimators, we have arbitrarily chosen to measure distances between
+probability measures by the total variation (TV) norm, but other choices could be
+made. Recall that the total variation of a signed measure ν is defined by kνkT V =
+                   R
+supf ∈L∞ ,kf kL∞ ≤1 f dν. If ν is a measure on Rn which has a density with respect to the
+Lebesgue measure, then its total variation is just the L1 norm of its density.
+     It is clear that a bound in the sense of [D1] implies a bound in the sense of [D2],
+which implies a bound in the sense of [D3]. Conversely, by the Skorohod theorem, a
+bound in the sense of [D2] implies a bound in the sense of [D1], for some well chosen
+realizations of Wt and Bt (the brownian motions in (5) and (7)), but this theorem is
+not constructive. The most relevant criterion in practice is [D2]. Indeed, the criterion
+[D3] does not account for the correlations in time of the process, which are important
+to understand its dynamical properties. On the other hand, the pathwise convergence
+criterion [D1] is too strong: practionners in molecular dynamics are rarely interested in
+the trajectory per se. Moreover, [D2] implies the convergence of the law of escape times
+(hence of residence times in the wells), at least if the escape time is (almost surely) a
+continuous function of paths, which holds under some regularity assumptions (see [3,
+Exercise 3.9.10]).
+     Our first objective is to propose, in a general case, some sufficient conditions on
+the reaction coordinate for a bound of type [D3] to be satisfied. We are actually able
+to derive an estimate of the difference between the time marginals which is uniform in
+time. Next, on a toy-model, we investigate, both theoretically and numerically, if these
+conditions are sufficient and necessary for [D1] and [D2] to hold.
+     The article is organized as follows. In Section 2, after introducing some notation
+and recalling some basic relations concerning the free energy, we propose a natural
+coarse-graining procedure, which enables us to obtain an effective dynamics of type (7),
+where the functions b and σ can easily be computed (see Equations (24), (25) and (26)).
+In Section 3, we prove that the solution yt of the effective dynamics (26) is indeed a good
+approximation of ξ(Xt), in the sense [D3]. Our argument relies on entropy techniques,
+and is very much inspired by [12, 9]. In Section 4, we present some numerical results
+obtained on a simple model, where we compare residence times in the potential energy
+wells as predicted by the reference dynamics (5) and by the one-dimensional reduced
+dynamics (26). Section 5 is dedicated to establishing error estimates in the sense [D1]
+of pathwise convergence, in a specific case. These estimates are illustrated by numerical
+simulations.
+Effective dynamics using conditional expectations                                        7
+
+2. A “natural” coarse-graining procedure
+
+2.1. Notation
+We gather here some useful notation and results. Let Σz be the submanifold of Rn of
+positions at a fixed value of the reaction coordinate:
+
+                                    Σz = {x ∈ Rn ; ξ(x) = z}.
+
+Let us introduce µΣz , which is the probability measure µ conditioned at a fixed value of
+the reaction coordinate:
+                         exp(−βV ) |∇ξ|−1 dσΣz
+              dµΣz = Z                           ,                                    (9)
+                                          −1
+                           exp(−βV ) |∇ξ| dσΣz
+                           Σz
+
+where the measure σΣz is the Lebesgue measure on Σz induced by the Lebesgue measure
+in the ambient Euclidean space Rn ⊃ Σz .
+     We recall the following expressions for the free energy A and its derivative A′ , also
+called the mean force (see [7]):
+                               Z                               
+                          −1          −1                 −1
+              A(z) = −β ln          Z exp(−βV ) |∇ξ| dσΣz                              (10)
+                                       Σz
+
+and
+                          Z
+                 ′
+                A (z) =         F dµΣz ,                                              (11)
+                           Σz
+
+where F is the so-called local mean force:
+                                               
+                   ∇V · ∇ξ      −1         ∇ξ
+             F =             − β div              .                                   (12)
+                     |∇ξ|2                |∇ξ|2
+In view of (10), note that (9) reads
+                          exp(−βV ) |∇ξ|−1 dσΣz
+                dµΣz =                          .                                     (13)
+                              Z exp(−βA)
+These expressions can be obtained by the co-area formula [10], which we now recall:
+Lemma 2.1 For any smooth function Φ : Rn → R,
+          Z                     Z Z
+              Φ(x) |∇ξ(x)| dx =       Φ dσΣz dz.                                      (14)
+                 Rn                         R    Σz
+
+Remark 2.1 (Co-area formula and conditioning) The co-area formula shows that
+if the random variable X has law ψ(x) dx in Rn , then ξ(X) has law ψ ξ (z) dz, with
+                                      Z
+                               ξ
+                              ψ (z) =    ψ |∇ξ|−1 dσΣz .
+                                                Σz
+
+It also shows that the law of X conditioned to a fixed value z of ξ(X) is µΣz , where
+µΣz is defined by (9). The measure |∇ξ|−1dσΣz is sometimes denoted by δξ(x)−z in the
+literature.
+Effective dynamics using conditional expectations                                             8
+
+    From the co-area formula, we get the following result:
+Lemma 2.2 For any smooth function χ : Rn → R, consider
+                                 Z
+                           ξ
+                         χ (z) =      χ |∇ξ|−1 dσΣz .
+                                                       Σz
+
+The derivative of χξ reads:
+                         Z                           
+               dχξ             ∇ξ · ∇χ            ∇ξ
+                   (z) =               + χ div            |∇ξ|−1 dσΣz .
+                dz          Σz  |∇ξ|2            |∇ξ|2
+
+Proof: For any smooth test function g : R → R, we obtain, using the co-area
+formula (14), that
+        Z                   Z Z                        Z
+            ξ      ′                  −1 ′
+           χ (z) g (z) dz =     χ |∇ξ| g (z) dσΣz dz =   χ(x) g ′ (ξ(x)) dx.
+          R                         R    Σz                                   Rn
+
+Hence,
+              Z                             Z
+                    ξ      ′
+                   χ (z) g (z) dz =                  χ(x) g ′(ξ(x)) dx
+               R                                 n
+                                            ZR
+                                        =            χ |∇ξ|−2 ∇ξ · ∇(g ◦ ξ)
+                                              Rn
+                                               Z
+                                                                       
+                                        = −      g ◦ ξ div χ |∇ξ|−2 ∇ξ
+                                               n
+                                           ZR        Z
+                                                                           dσΣz
+                                        = − g(z)         div χ |∇ξ|−2 ∇ξ         dz,
+                                             R        Σz                    |∇ξ|
+                                           Z         Z                            
+                                                          ∇ξ · ∇χ             ∇ξ       dσΣz
+                                        = − g(z)                 2
+                                                                   + χ div        2
+                                                                                            dz,
+                                             R        Σz    |∇ξ|             |∇ξ|      |∇ξ|
+which yields the result.                                                                      
+
+2.2. A non-closed equation
+Consider Xt that solves (5). By a simple Itô computation, we have
+                                                      p
+             dξ(Xt) = −∇V · ∇ξ + β −1 ∆ξ (Xt ) dt + 2β −1 |∇ξ|(Xt) dBt                     (15)
+where Bt is the one-dimensional Brownian motion
+                      ∇ξ
+              dBt =       (Xt ) · dWt .                                                    (16)
+                     |∇ξ|
+Of course, equation (15) is not closed. Following Gyöngy [13], a simple closing procedure
+is to consider yet solution to
+                                      p
+               deyt = eb(t, yet ) dt + 2β −1 σ
+                                             e(t, yet ) dBt ,                         (17)
+where
+                                                                       
+              eb(t, y) = E         −∇V · ∇ξ + β −1 ∆ξ (Xt ) | ξ(Xt ) = y                   (18)
+Effective dynamics using conditional expectations                                          9
+
+and
+                                                   
+               e2 (t, y) = E |∇ξ|2(Xt ) | ξ(Xt ) = y .
+               σ                                                                        (19)
+Note that eb and σe depend on t, since these are expected values conditioned on the fact
+that ξ(Xt ) = y, where the probability distribution function of Xt of course depends on
+t.
+      As shown in [13], this procedure is exact from the point of view of time marginals,
+i.e. [D3] in our above classification. This is stated in the following lemma:
+
+Lemma 2.3 The probability distribution function ψ ξ of ξ(Xt ), where Xt satisfies (5),
+satisfies the Fokker-Planck equation associated to (17):
+                                              
+                   ξ        e  ξ    −1
+               ∂t ψ = ∂z −b ψ + β ∂z (e    2 ξ
+                                         σ ψ ) .                                  (20)
+
+Proof: Let us denote ψ(t, x) the probability distribution function of Xt . It satisfies the
+Fokker-Planck equation
+                                          
+              ∂t ψ = div ∇V ψ + β −1 ∇ψ .                                              (21)
+In view of Remark 2.1, the probability distribution function ψ ξ (t, z) of ξ(Xt ) is given by
+                                      Z
+                            ξ
+                           ψ (t, z) =     ψ(t, ·) |∇ξ|−1 dσΣz .
+                                         Σz
+
+Using Lemma 2.2 with χ ≡ ψ(t, ·), we obtain
+                         Z                                       
+               ξ              ∇ξ · ∇ψ(t, ·)          ∇ξ
+           ∂z ψ (t, z) =               2
+                                            + div        2
+                                                             ψ(t, ·) |∇ξ|−1 dσΣz . (22)
+                          Σz      |∇ξ|              |∇ξ|
+By definition, we have the following expressions for eb and σe in terms of ψ:
+                                 Z
+                            1                              
+              eb(t, z) =              −∇V   · ∇ξ + β −1
+                                                        ∆ξ   |∇ξ|−1 ψ dσΣz ,
+                          ξ
+                         ψ (t, z) Σz
+                                 Z
+                 2          1
+               σ
+               e (t, z) = ξ          |∇ξ| ψ dσΣz .
+                         ψ (t, z) Σz
+Using again Lemma 2.2 with χ ≡ |∇ξ|2 ψ(t, ·), we obtain
+                            Z                Z
+                   2 ξ
+             ∂z (e
+                 σ ψ ) = ∂z   |∇ξ| ψ dσΣz =      (∇ξ · ∇ψ + ψ ∆ξ) |∇ξ|−1 dσΣz . (23)
+                                Σz                 Σz
+Effective dynamics using conditional expectations                                       10
+
+Let us now prove a variational formulation of (20). For any test function g, we have
+    Z                          Z
+ d      ξ                   d
+       ψ (t, z) g(z) dz =          ψ(t, x) g(ξ(x)) dx
+ dt R                      Zdt Rn
+                                                            
+                        =       div ψ∇V + β −1 ∇ψ g ◦ ξ dx
+                             RZ
+                              n
+                                                          
+                        = −         ψ∇V + β −1 ∇ψ · ∇ξ g ′ ◦ ξ dx
+                              ZRnZ
+                                                                          
+                        = −           |∇ξ|−1 ψ∇V · ∇ξ + β −1∇ψ · ∇ξ dσΣz g ′ (z) dz
+                                R ZΣz
+                               −1
+                        = −β              σ 2 ψ ξ ) g ′(z) dz
+                                      ∂z (e
+                              Z ZR
+                                                                  
+                           +          |∇ξ|−1 −∇V · ∇ξ + β −1 ∆ξ ψ dσΣz g ′ (z) dz
+                                R ZΣz                         Z
+                        = −β   −1
+                                          σ ψ ) g (z) dz + eb ψ ξ g ′ (z) dz.
+                                      ∂z (e 2 ξ        ′
+                                    R                      R
+                   ξ
+This shows that ψ satisfies (20).                                                        
+
+2.3. A closed effective dynamics
+The problem with equation (17) is that the functions eb and σ e are very complicated to
+compute, since they involve the full knowledge of ψ. Therefore, one cannot consider (17)
+as a reasonable closure. A natural simplification is to consider a time-independent
+approximation of the functions eb and σ e. Considering (18) and (19), we introduce (Eµ
+denoting a mean with respect to the measure µ)
+                                                              
+             b(z) = Eµ −∇V · ∇ξ + β −1 ∆ξ (X) | ξ(X) = z ,
+                     Z
+                                               
+                  =       −∇V · ∇ξ + β −1 ∆ξ dµΣz ,                                 (24)
+                       Σz
+
+and
+                                               
+              σ 2 (z) = Eµ |∇ξ|2 (X) | ξ(X) = z ,
+                        Z
+                      =    |∇ξ|2 dµΣz ,                                               (25)
+                         Σz
+
+where µΣz is defined by (9). This simplification especially makes sense if ξ(Xt ) is a slow
+variable, that is if the characteristic evolution time of ξ(Xt ) is much larger than the
+characteristic time needed by Xt to sample the manifold Σz . This is quantified in the
+sequel.
+     In the spirit of (17), we next introduce the coarse-grained dynamics
+                                 p
+                dyt = b(yt ) dt + 2β −1 σ(yt ) dBt , yt=0 = ξ(X0 ).                    (26)
+The Fokker-Planck equation associated to the above dynamics will be useful. It reads
+                                            
+            ∂t φ = ∂z −b φ + β −1 ∂z (σ 2 φ) .                                   (27)
+     Let us first prove that the dynamics (26) is ergodic for the equilibrium measure
+ξ ⋆ µ. The distance between yt and ξ(Xt ) is estimated in Section 3.
+Effective dynamics using conditional expectations                                         11
+
+     In view of assumption [H1] and of (25), we observe that the diffusion coefficient
+of (26) satisfies σ(y) ≥ m > 0 for any y. Hence, the process defined by (26) is irreducible,
+and admits a unique invariant probability measure. In the following lemma, we prove
+that exp(−βA(z)) dz is a stationary measure for (26). Hence, the process yt defined
+by (26) is ergodic with respect to this probability (see Has’minskii [18], Kliemann [21]
+and the references therein).
+Lemma 2.4 The measure ξ ⋆ µ on R, which has the density exp(−βA), is a stationary
+measure for (26).
+Proof: We infer from (25) and (13) that
+                                              Z
+                       2                 −1
+                      σ exp(−βA) = Z               |∇ξ| exp(−βV ) dσΣz .
+                                              Σz
+
+Using Lemma 2.2 with χ ≡ Z −1 |∇ξ|2 exp(−βV ), we obtain
+               β −1 ∂z (σ 2 exp(−βA))
+                               Z
+                       −1 −1
+                  =β Z             [∇ξ · ∇(exp(−βV )) + exp(−βV )∆ξ] |∇ξ|−1 dσΣz ,
+                                Σz
+                           Z
+                                                  
+                  = Z −1        −∇ξ · ∇V + β −1 ∆ξ exp(−βV ) |∇ξ|−1 dσΣz ,
+                           Σz
+                 = b exp(−βA).                                                          (28)
+As a consequence of the above equation, (27) can be recast as
+                                                                    
+               ∂t φ = ∂z −b φ + β −1 ∂z σ 2 exp(−βA) exp(βA) φ
+                                                        
+                    = β −1 ∂z σ 2 ∂z (φ exp(βA)) exp(−βA) .                             (29)
+It is now clear that φ = exp(−βA) is a stationary solution of the above equation.          
+     In view of (29), we observe that φ = exp(−βA) is not only a stationary measure
+for (26), but also satisfies a detailed balance condition ((yt ) is a reversible process with
+respect to exp(−βA(z)) dz).
+Remark 2.2 Let us set f (t, z) = φ(t, z) exp(βA(z)) and let g : R → R be a (time-
+independent) test function. Then a weak formulation of (29) is
+            Z                                       Z
+         d                                       −1
+               f (t, z) g(z) exp(−βA(z)) dz = −β       σ 2 ∂z f ∂z g exp(−βA),
+         dt R                                        R
+
+which
+    Z can be rewritten as                             Z
+  d                                                −1
+        f (t, ξ(x)) g(ξ(x)) exp(−βV (x)) dx = −β          ∇(f ◦ ξ) · ∇(g ◦ ξ) exp(−βV ).(30)
+  dt Rn                                                Rn
+The above weak formulation should be compared with the weak formulation of the Fokker-
+Planck equation (21) associated to (5):
+                   Z                          Z
+                d                          −1
+                       f g exp(−βV ) = −β          ∇f · ∇g exp(−βV ),                   (31)
+                dt Rn                           Rn
+where f = ψ exp(βV ), ψ is the probability distribution function of Xt satisfying (5),
+and g : Rn → R is a (time-independent) test function. We observe that (30) is (31) for
+functions which depend on x only through ξ(x).
+Effective dynamics using conditional expectations                                         12
+
+      We now discuss the relation between the dynamics (26) that we propose and the
+dynamics (8). If the function ξ is such that |∇ξ| = 1, then σ = 1, and in view of (11),
+(12) and (24), we have b = −A′ . Hence, in this case, the effective dynamics (26) is
+exactly (8). The fact that |∇ξ| = 1 is equivalent to say that ξ is the signed distance
+to the submanifold Σ0 = {x; ξ(x) = 0}. Examples of such reaction coordinates include
+ξ(x1 , . . . , xn ) = x1 , or ξ(x) = |x|.
+      More generally, assume that ξ is such that σ = 1. Then, in view of (28), we have
+b = −A′ , and again (26) is exactly (8). Note however that, in general, σ is not a constant
+function, and (26) differs from (8). We will confirm in Section 4 that (26) and (8) may
+lead to significantly different numerical results.
+Remark 2.3 Note that σ = 1 writes
+            Z                        Z
+               exp(−βV ) |∇ξ| dσΣz =                 exp(−βV ) |∇ξ|−1 dσΣz .
+                  Σz                            Σz
+
+Differentiating this equality with respect to z yields (using again Lemma 2.2)
+               Z
+                                         
+                    −∇V · ∇ξ + β −1 ∆ξ exp(−βV ) |∇ξ|−1 dσΣz
+                Σz
+                    Z                                
+                          ∇V · ∇ξ       −1       ∇ξ
+               =−                2
+                                    − β div          2
+                                                           exp(−βV ) |∇ξ|−1 dσΣz ,
+                     Σz     |∇ξ|                |∇ξ|
+which is exactly b = −A′ .
+     Actually, using the fact that ξ is a scalar function, it is possible to recover the case
+σ = 1 (for which the effective dynamics is driven by the free energy) by two different
+methods. It is not clear to us whether such a reformulation is also possible in the case
+of a multi-dimensional reaction coordinate.
+    A first method is to introduce the following reindexation of the foliation (Σz )z∈R .
+We set                                  Z x
+                                h(x) =      σ −1 (y) dy
+                                            0
+and we introduce the new reaction coordinate
+
+                                         ζ = h ◦ ξ.
+
+Note that the foliation associated with ζ is exactly the same as the one associated with ξ
+since h : R → R is a one-to-one function. It is then easy to check that the coarse-grained
+dynamics associated with the reaction coordinate ζ is
+                                  p
+              dyt = −A′ (yt ) dt + 2β −1 dBt ,                                        (32)
+where A is the free energy associated to ζ. We hence obtain a dynamics of the type (8),
+with an appropriate noise (that is, dBt in (32) and dWt in (5) are linked by (16)).
+     Another possibility is to keep ξ as the reaction coordinate, and to consider, instead
+of (5), the dynamics
+                                                          p
+        dXt = −∇(V − β −1 ln(|∇ξ|−2)) |∇ξ|−2(Xt ) dt + 2β −1 |∇ξ|−1 (Xt ) dWt .
+Effective dynamics using conditional expectations                                        13
+
+The measure µ is also invariant for this dynamics. Then, following the same coarse-
+graining procedure, based on the reaction coordinate ξ, one ends up with the coarse-
+grained dynamics                               p
+                           dyt = −A′ (yt ) dt + 2β −1 dBt ,
+where A is the free energy associated to ξ. This is exactly (8), again with an appropriate
+noise.
+
+3. Error estimation in terms of time marginals
+
+In this section, we establish conditions on ξ under which the effective dynamics (26) is
+close to the dynamics of ξ(Xt), from the time marginals viewpoint ([D3] in our above
+classification).
+
+3.1. Error estimation
+Let ψ ξ (t, z) be the probability distribution function of ξ(Xt ), where Xt follows (5), and
+φ(t, z) be the probability distribution function of the solution yt to (26). Our aim is
+to bound the distance, for any time t, between these two one-dimensional probability
+measures.
+     We already introduced the total variation norm to measure distances between
+measures. In the case of probability measures, there are two other useful quantities.
+The first one is the relative entropy, which is defined by
+                                             Z     
+                                                    dν
+                                  H (ν|η) = ln           dν,
+                                                    dη
+for any two probability measures ν and η such that ν is absolutely continuous with
+respect to η. The relative entropy provides an upper-bound on the total variation norm
+distance, by the Csiszár-Kullback inequality:
+                            p
+              kν − ηkT V ≤ 2H (ν|η).                                               (33)
+The second one is the Wasserstein distance with quadratic cost, which is defined, for
+any two probability measures ν and η with support on a Riemannian manifold Σ, by
+                                s       Z
+                     W (ν, η) =    inf       dΣ (x, y)2 dπ(x, y).
+                                    π∈Π(ν,η)   Σ×Σ
+
+In the above expression, dΣ (x, y) denotes the geodesic distance between x and y on Σ,
+                       s                                                      
+                        Z 1                                                   
+                                     2          1
+       dΣ (x, y) = inf        |α̇(t)| dt; α ∈ C ([0, 1], Σ), α(0) = x, α(1) = y ,
+                          0                                                   
+
+and Π(ν, η) denotes the set of coupling probability measures, that is probability measures
+π on Σ × Σ such that their marginals are ν and η: for any test function Φ,
+   Z                      Z                       Z                     Z
+         Φ(x) dπ(x, y) =      Φ(x) dν(x) and           Φ(y) dπ(x, y) =     Φ(y) dη(y).
+     Σ×Σ                    Σ                        Σ×Σ                  Σ
+Effective dynamics using conditional expectations                                      14
+
+    In the sequel, we will need two functional inequalities, that we now recall [1]:
+
+Definition 3.1 A probability measure η satisfies a logarithmic Sobolev inequality with
+a constant ρ > 0 if, for any probability measure ν,
+                                                1
+                                    H(ν|η) ≤      I(ν|η)
+                                               2ρ
+
+where the Fisher information I(ν|η) is defined by
+                                        Z                  2
+                                                       dν
+                             I(ν|η) =       ∇ ln                 dν.
+                                                       dη
+
+Definition 3.2 A probability measure η satisfies a Talagrand inequality with a constant
+ρ > 0 if, for any probability measure ν,
+                                            r
+                                              2
+                                 W (ν, η) ≤     H(ν|η).
+                                              ρ
+
+    We will also need the following important result (see [25, Theorem 1] and [4]):
+Lemma 3.1 If η satisfies a logarithmic Sobolev inequality with a constant ρ > 0, then
+η satisfies a Talagrand inequality with the same constant ρ > 0.
+     Logarithmic Sobolev inequalities are very useful to prove properties concerning the
+longtime behaviour of solutions to PDEs (e.g. long time convergence of the solution of a
+Fokker-Planck equation to the stationary measure of the corresponding SDE). We refer
+to [1, 2, 35] for more details on this subject.
+     We are now in position to present the main result of this section.
+
+Proposition 3.1 Assume that ξ satisfies [H1], and that the conditioned probability
+measures µΣz , defined by (9), satisfy a logarithmic Sobolev inequality with a constant ρ
+uniform in z: for any probability measure ν on Σz which is absolutely continuous with
+respect to the measure µΣz , we have
+                                                    1
+                            [H2]    H(ν|µΣz ) ≤       I(ν|µΣz ).
+                                                   2ρ
+Let us also assume that the coupling is bounded in the following sense:
+
+                             [H3]     κ = k∇Σz F kL∞ < ∞,
+
+where F is the local mean force defined by (12).
+     Finally, let us assume that |∇ξ| is close to a constant on the manifold Σz in the
+following sense:
+                                      |∇ξ|2 − σ 2 ◦ ξ
+                         [H4] λ =                        < ∞.
+                                           σ2 ◦ ξ     L∞
+Effective dynamics using conditional expectations                                           15
+
+Assume that, at time t = 0, the distribution of the initial conditions of (5) and (26) are
+consistent one with each other: ψ ξ (t = 0, ·) = φ(t = 0, ·). Then we have the following
+estimate: for any time t ≥ 0,
+                                           
+                      M2      2   m2 β 2 κ2
+              E(t) ≤        λ +               (H(ψ(0, ·)|µ) − H(ψ(t, ·)|µ)) ,         (34)
+                      4m2             ρ2
+where E(t) is the relative entropy of the probability distribution function ψ ξ of ξ(Xt ),
+where Xt follows (5), with respect to the probability distribution function φ of the solution
+yt to (26):                                   Z       ξ        
+                             ξ
+                                                      ψ (t, z)
+               E(t) = H ψ (t, ·)|φ(t, ·) =        ln              ψ ξ (t, z) dz.
+                                               R       φ(t, z)
+Let us comment on these three assumptions. Assumption [H2] means that µΣz , which
+is a measure on the manifold Σz , is easy to sample from. In view of (34), the interesting
+case is when ρ is large, and then assumption [H2] implies that there is no metastability
+in the manifold Σz . This amounts to assuming that the overdamped dynamics with
+respect to µΣz (which lives on Σz ) is well-mixing. Note finally that, in view of (13),
+the relative entropy H(ν|µΣz ) and the Fisher information I(ν|µΣz ) entering assumption
+[H2] read                     Z       . −1             
+                                         Z exp(−βV )
+                 H(ν|µΣz ) =       ln f                    f |∇ξ|−1dσΣz
+                                Σz        exp(−βA(z))
+and                            Z                            2
+                                                     f
+                 I(ν|µΣz ) =        ∇Σz ln                        f |∇ξ|−1dσΣz ,
+                               Σz                exp(−βV )
+                                                                                       dν
+where f is the density of ν with respect to the measure |∇ξ|−1σΣz , i.e. f =                  ,
+                                                                                   |∇ξ|−1dσΣz
+and ∇Σz denotes the surface gradient:
+                                                              ∇ξ ⊗ ∇ξ
+                    ∇Σz = P ∇,       where P (x) = Id −               (x)
+                                                               |∇ξ|2
+is the orthogonal projector on the tangent space to Σz at point x ∈ Σz .
+       We now turn to assumption [H3]. Consider first the case when x = (x1 , x2 ) ∈ R2 ,
+and ξ(x) = x1 . Then F = ∇x1 V and ∇Σz F = ∇x2 F = ∇x1 x2 V . Requesting
+that κ is small hence amounts to requesting that ∇x1 x2 V is small, where x1 is the
+reaction coordinate direction whereas x2 is the direction in Σz . We hence ask for the
+coupling of these two directions to be small. In particular, in the case when V (x) =
+1 T
+2
+  x Hx for some symmetric positive matrix H ∈ Rn×n and ξ(x) = ξ(x1 , . . . , xn ) =
+(x1 , . . . , xp ) for some p ≤ n, we have that ∇Σz F = 0 if and only if the covariance
+Covµ ((X1 , . . . , Xp ) , (Xp+1 , . . . , Xn )) = 0, where X ∈ Rn is distributed according
+to dµ = Z −1 exp(−βV (x)) dx. Hence [H3] means that the variables (X1 , . . . , Xp ),
+which represent the reaction coordinate directions, are decoupled from the variables
+(Xp+1 , . . . , Xn ), which represent the directions of Σz .
+       In Section 3.2, we will consider an explicit example, and compute an estimation of
+ρ and κ in that case, which will help understanding the assumptions [H2] and [H3].
+Effective dynamics using conditional expectations                                             16
+
+    The assumption [H4] is technical. Observe that, if |∇ξ| is a constant number in
+each manifold Σz , then λ = 0.
+     Before proving Proposition 3.1, let us comment on the estimate (34). Note first
+that this estimate is uniform in time. The initial conditions for (26) and (5) are such
+that φ(t = 0, ·) = ψ ξ (t = 0, ·), which explains that E(t = 0) = 0. In the longtime
+limit, the estimate (34) is not optimal since we know that both φ and ψ ξ converge to
+ξ ⋆ µ (see Lemma 2.4). This implies that limt→∞ E(t) = 0, a property that we prove in
+Corollary 3.1 below.
+
+     To prove Proposition 3.1, we will need the following lemma:
+
+Lemma 3.2 Let ψ : R × Rn → R be the probability distribution func-
+tion of XZt that solves (5). The probability distribution function of ξ(Xt ) is
+ψ ξ (t, z) =        ψ(t, ·)|∇ξ|−1dσΣz , and satisfies
+               Σz
+                                             Z
+                              ξ               ∇(ψ exp(βV )) · ∇ξ
+          exp(−βA) ∂z (ψ exp(βA)) =                               exp(−βV ) |∇ξ|−1 dσΣz
+                                                     |∇ξ|2
+                                                      R                 
+                                               ′         F ψ |∇ξ|−1 dσΣz
+                                          + β A (z) −                      ψξ ,      (35)
+                                                              ψξ
+where A is the free energy (10) and F is the local mean force (12).
+
+Proof: Using (22), we compute
+                    exp(−βA) ∂z (ψ ξ exp(βA))
+                      = ∂z ψ ξ + β A′ ψ ξ ,
+                        Z                                 
+                               ∇ξ · ∇ψ               ∇ξ
+                      =               2
+                                           + div         2
+                                                            ψ |∇ξ|−1 dσΣz + β A′ ψ ξ ,
+                                 |∇ξ|               |∇ξ|
+                        ZΣz
+                             ∇ξ · ∇(ψ exp(βV ))
+                      =                     2
+                                                     exp(−βV ) |∇ξ|−1 dσΣz
+                         Σz          |∇ξ|
+                          Z                                 
+                                           ∇ξ         ∇ξ · ∇V
+                        +        div          2
+                                                  −β         2
+                                                                 ψ |∇ξ|−1 dσΣz + β A′ ψ ξ ,
+                            Σz          |∇ξ|           |∇ξ|
+which yields (35).                                                                            
+     We are now in position to prove Proposition 3.1.
+Proof: We know that φ satisfies the Fokker-Planck equation (29), and that ψ ξ satisfies
+the equation (20). Thus, we have:
+                    Z           ξ Z
+              dE           ξ     ψ            ψξ
+                  =    ∂t ψ ln       − ∂t φ      ,
+               dt                 φ            φ
+                    Z                            ψξ 
+                  =          e  ξ    −1
+                       ∂z −b ψ + β ∂z (e    2 ξ
+                                           σ ψ ) ln
+                                                       φ
+                           Z
+                        −1
+                                 2                         ψξ
+                    −β        ∂z σ ∂z (φ exp(βA)) exp(−βA)      ,
+                                                              φ
+Effective dynamics using conditional expectations                                                    17
+                       Z                              ξ
+                             e   ξ    −1    2 ξ         ψ
+                  = −      −b ψ + β ∂z (e  σ ψ ) ∂z ln
+                                                        φ
+                           Z                                ξ
+                        −1     2                            ψ
+                    +β        σ ∂z (φ exp(βA)) exp(−βA) ∂z      .
+                                                            φ
+Using (23), we have:
+                                      Z
+                         2   ξ
+                ∂z (e
+                    σ ψ )=                    (∇ξ · ∇ψ + ψ∆ξ) |∇ξ|−1 dσΣz
+                                      ZΣz
+                                  =           (∇ξ · ∇(ψ exp(βV )) exp(−βV )) |∇ξ|−1 dσΣz
+                                       Σz
+                                          Z
+                                      +          (−β∇ξ · ∇V + ∆ξ) ψ |∇ξ|−1 dσΣz
+                                            Σz
+                                      Z
+                                  =           (∇ξ · ∇(ψ exp(βV )) exp(−βV )) |∇ξ|−1 dσΣz
+                                       Σz
+
+                                      + β eb(t, z) ψ ξ (t, z).
+Thus, it holds:
+                     Z Z                                                                       
+ dE             −1                                                        −1               ψξ
+        = −β          (∇ξ · ∇(ψ exp(βV )) exp(−βV )) |∇ξ| dσΣz ∂z ln
+ dt                  Z       Σz                   ξ                                      φ
+             −1     2                             ψ
+          +β      σ ∂z (φ exp(βA)) exp(−βA) ∂z         ,
+                Z Z                               φ                                  ξ
+             −1         ∇ξ · ∇(ψ exp(βV ))                   2   2
+                                                                         −1           ψ
+        = −β                       2
+                                            exp(−βV )    |∇ξ| − σ (z) |∇ξ| dσΣz ∂z ln
+                Z Σz Z  |∇ξ|                                                ξ      φ
+                             ∇ξ  · ∇(ψ exp(βV ))                              ψ
+          −β −1 σ 2 (z)                   2
+                                                 exp(−βV ) |∇ξ|−1 dσΣz ∂z ln
+                Z        Σz          |∇ξ|         ξ                         φ
+                                                  ψ
+          +β −1 σ 2 ∂z (φ exp(βA)) exp(−βA) ∂z         .
+                                                   φ
+We next use (35) to get:
+                Z Z                                                                                           ξ
+ dE          −1          ∇ξ · ∇(ψ exp(βV ))                            2      2
+                                                                                           −1                    ψ
+      = −β                                        exp(−βV    )    |∇ξ|   −  σ   (z)    |∇ξ|     dσΣ  z   ∂z ln
+ dt             Z Σz           |∇ξ|2                                    R                                     φ ξ 
+                                                                                        −1
+                                                                            F ψ|∇ξ| dσΣz                            ψ
+          −β −1 σ 2 (exp(−βA)) ∂z (ψ ξ exp(βA)) − β A′ (z) −                          ξ
+                                                                                                  ψ ξ ∂z ln
+                Z                                        ξ                        ψ                                φ
+                                                          ψ
+          +β −1 σ 2 ∂z (φ exp(βA)) exp(−βA) ∂z
+                Z Z                                       φ                                                    ξ
+             −1          ∇ξ · ∇(ψ exp(βV    ))                          2      2
+                                                                                            −1                    ψ
+      = −β                          2
+                                                  exp(−βV    )     |∇ξ|   −  σ   (z)    |∇ξ|     dσ Σ  z  ∂z ln
+            Z      Σz      R |∇ξ| −1                           ξ                                                φ
+                              F ψ|∇ξ|      dσ Σ                   ψ
+          + σ 2 A′ (z) −              ξ
+                                                z
+                                                     ψ ξ ∂z ln
+                Z                  ψ ξ                         φ                       
+             −1     2                   ψ                                 ξ                 φ
+          +β       σ exp(−βA) ∂z               ∂z (φ exp(βA)) − ∂z (ψ exp(βA))                     ,
+                Z Z                    φ                                                 ψξ                    ξ
+             −1          ∇ξ · ∇(ψ exp(βV ))                             2      2
+                                                                                            −1                    ψ
+      = −β                          2
+                                                  exp(−βV )        |∇ξ| − σ (z) |∇ξ| dσΣz ∂z ln
+            Z      Σz      R |∇ξ| −1                          ξ            Z                   ξ 2
+                                                                                                                    φ
+                              F ψ|∇ξ|     dσ Σz                  ψ                                    ψ
+          + σ 2 A′ (z) −             ξ
+                                                    ψ ξ ∂z ln        − β −1 σ 2 ψ ξ ∂z ln                       .
+                                   ψ                             φ                                      φ
+Effective dynamics using conditional expectations                                          18
+
+We now use two Young inequalities, with ε1 > 0 and ε2 > 0 to be fixed later on:
+              Z Z                                                              2
+ dE      β −1         ∇ξ · ∇(ψ exp(βV ))                     2     2
+                                                                             −1     1
+     ≤                             2
+                                             exp(−βV )   |∇ξ| − σ (z) |∇ξ| dσΣz
+ dt      2ε1                  |∇ξ|                                                 σ ψξ
+                                                                                    2
+               Z Σz           R          −1
+                                                 2
+            β                    F ψ|∇ξ| dσΣz
+         +       σ 2 A′ (z) −           ξ
+                                                    ψξ                                  (36)
+           2ε2                        ψ
+                           Z                 ξ 2
+            −1      ε1 + ε2        2 ξ          ψ
+         −β     1−               σ ψ ∂z ln           .
+                       2                        φ
+Let us first consider the second term of (36). We write, using [H3], that
+                          R                     !2   Z            Z           2
+                                       −1
+                   ′       Σz
+                              F ψ |∇ξ|    dσΣ z
+                 A (z) −                           =      F dµΣz −      F dψΣz
+                                   ψξ                  Σz            Σz
+
+                                                      ≤ k∇Σz F k2L∞ W (dψΣz , dµΣz )2 ,   (37)
+where ψΣz is the measure ψ(t, x) dx conditioned to ξ(x) = z:
+
+                                             ψ |∇ξ|−1 dσΣz
+                                    dψΣz =                 .
+                                                  ψξ
+Since µΣz satisfies a logarithmic Sobolev inequality (assumption [H2]), it also satisfies
+a Talagrand inequality (see Lemma 3.1), hence
+                                       2                  1
+                 W (dψΣz , dµΣz )2 ≤     H(dψΣz |dµΣz ) ≤ 2 I(dψΣz |dµΣz ).
+                                       ρ                 ρ
+Gathering the above inequality with (37), we obtain
+                              R                      !2
+                              Σz
+                                   F ψ |∇ξ|−1 dσΣz            κ2
+                   A′ (z) −                               ≤      I (dψΣz |dµΣz ) .
+                                       ψξ                     ρ2
+
+Using [H1], we thus bound the second term of (36):
+             Z                R                        !2
+                                             −1
+                                   F  ψ |∇ξ|    dσ Σ
+                 σ 2 A′ (z) − Σz
+                                                     z
+                                           ξ
+                                                          ψξ
+               R                         ψ
+                                   Z
+                            M 2 κ2
+                         ≤             I (dψΣz |dµΣz ) ψ ξ ,
+                             ρ2      R
+                              2 2 Z Z
+                                                                2
+                            M κ                              ψ
+                         =                   ∇Σz ln                  ψ |∇ξ|−1 dσΣz ,
+                             ρ2      R Σz              exp(−βV )
+                                   Z                          2
+                            M 2 κ2                      ψ
+                         =               ∇Σz ln                   ψ.                      (38)
+                             ρ2      Rn            exp(−βV )
+We now bound the first term of (36) using a Cauchy-Schwarz inequality, [H4] and [H1]:
+     Z Z                                                                           2
+             ∇ξ · ∇(ψ exp(βV ))                       2      2
+                                                                          −1            1
+                          2
+                                   exp(−βV )     |∇ξ| − σ (z) |∇ξ| dσΣz
+         Σz          |∇ξ|                                                              σ ψξ
+                                                                                        2
+              Z Z                                                                   2
+                       ∇ξ · ∇ ln(ψ exp(βV ))        2     2
+                                                                         −1            1
+            =                                  |∇ξ|   − σ   (z)   ψ  |∇ξ|     dσΣ z        ,
+                    Σz          |∇ξ|2                                                 σ2ψξ
+Effective dynamics using conditional expectations                                        19
+                Z Z
+                         ∇ξ · ∇ ln(ψ exp(βV ))        2     2
+                                                                  2               1
+              ≤                       2
+                                                |∇ξ|    − σ   (z)    ψ |∇ξ|−1 dσΣz 2 ,
+                    Σz           |∇ξ|                                             σ
+                   Z Z                            2
+                           ∇ξ · ∇ ln(ψ exp(βV ))
+              ≤ λ2                       2
+                                                     ψ |∇ξ|−1 dσΣz σ 2 ,
+                       Σz           |∇ξ|
+                       Z                           2
+                 2   2      ∇ξ · ∇ ln(ψ exp(βV ))
+              ≤λ M                                   ψ.                                (39)
+                        Rn           |∇ξ|2
+We infer from (36) and the bounds (38) and (39) that
+                              Z                             2
+              dE    β −1 2 2        ∇ξ · ∇ ln(ψ exp(βV ))
+                 ≤      λM                                    ψ
+              dt    2ε1         Rn           |∇ξ|2
+                                 Z
+                        β M 2 κ2
+                    +                  |∇Σz ln (ψ exp(βV ))|2 ψ
+                       2ε2 ρ2      R n
+                                        Z                 ξ 2
+                        −1       ε1 + ε2         2 ξ          ψ
+                    −β      1−                  σ ψ ∂z ln         .
+                                     2                        φ
+Note that
+                                                        2
+                           2  ∇ξ · ∇ ln(ψ exp(βV ))
+        |∇ ln (ψ exp(βV ))| =                               + |∇Σz ln (ψ exp(βV ))|2 .
+                                       |∇ξ|
+
+Using the lower bound on |∇ξ| given by [H1], we hence obtain
+                        Z                                        Z
+     dE     β −1 λ2 M 2                         2      β M 2 κ2
+         ≤          2
+                            |∇ ln(ψ exp(βV ))| ψ +          2
+                                                                     |∇ ln (ψ exp(βV ))|2 ψ
+      dt    2ε1 m        Rn                           2ε2 ρ       Rn
+                                    Z                 ξ 2
+                             ε1 + ε2                     ψ
+                −β −1 1 −                σ 2 ψ ξ ∂z ln          .
+                                2                        φ
+We now optimize on ε1 and ε2 by choosing them such that ε1 + ε2 = 2 and
+β −1 λ2 M 2    β M 2 κ2                              2λ2 ρ2
+            =           .  This yields ε 1  =                    , thus
+2ε1 m2        2ε2 ρ2                           λ2 ρ2 + m2 β 2 κ2
+                                                Z
+               dE    β −1 M 2          m2 β 2 κ2
+                  ≤               2
+                                λ +                     |∇ ln(ψ exp(βV ))|2 ψ,
+               dt      4m2                 ρ2         n
+                                                 R
+                     β −1 M 2          m 2 2 2
+                                           β  κ
+                  =             λ2 +               I(ψ|µ),
+                       4m2                 ρ2
+                                                
+                          M2      2   m2 β 2 κ2 d
+                  = −           λ +                    H(ψ|µ).
+                          4m2             ρ2        dt
+We next integrate this equation between 0 and t and use the fact that E(0) = 0 to
+obtain (34).                                                                   
+    We now prove a corollary of Proposition 3.1, which strengthens its long-time limit
+behaviour.
+
+Corollary 3.1 In addition to the assumptions of Proposition 3.1, assume that
+
+ [H5] The measure ξ ⋆ µ satisfies a logarithmic Sobolev inequality with a constant r.
+Effective dynamics using conditional expectations                                        20
+
+     Consider again the probability distribution function ψ ξ of ξ(Xt ), where Xt
+follows (5), and the probability distribution function φ of the solution yt to (26). They
+satisfy:
+                                                                                
+              ∀t ≥ 0, kψ ξ (t, ·) − φ(t, ·)kT V ≤ min C1 (t), 2C2 exp(−R β −1 t) ,    (40)
+for some positive constant R, where
+                       s                      
+                         M2         m 2 β 2 κ2
+              C1 (t) =         λ2 +              (H(ψ(0, ·)|µ) − H(ψ(t, ·)|µ)),         (41)
+                         2m2           ρ2
+                           p                    p               
+              C2 = max         2H (φ(0, ·)|µξ ), 2H (ψ(0, ·)|µ) ,                       (42)
+
+with dµξ = exp(−βA(z)) dz.
+
+As a consequence of this corollary, we see that limt→∞ kψ ξ (t, ·) − φ(t, ·)kT V = 0.
+Proof: We infer from the Csiszár-Kullback inequality and from the bound (34) that
+                            p
+             kψ ξ − φkT V ≤ 2H (ψ ξ |φ) ≤ C1 (t),                                (43)
+where C1 (t) is given by (41). We also have
+              kψ ξ − φkT V ≤ ψ ξ − µξ T V + φ − µξ T V ,                                (44)
+where dµξ = exp(−βA(z))
+                    Z dz   is the equilibrium
+                                                 measure ξ ⋆ µ. Let us first upper-bound
+                                  φ
+ECG (t) = H φ|µξ =     ln                   φ. Using (29), we compute
+                     R       exp(−βA)
+                     Z                        
+             dECG                         φ
+                   =     ∂t φ ln
+               dt      R             exp(−βA)
+                          Z                                                      
+                       −1
+                                   2                                      φ
+                   =β         ∂z σ ∂z (φ exp(βA)) exp(−βA) ln
+                            R                                          exp(−βA)
+                              Z                                                     
+                          −1
+                                   2                                          φ
+                   = −β            σ ∂z (φ exp(βA)) exp(−βA) ∂z ln
+                                R                                           exp(−βA)
+                                  Z                        2
+                                                     φ
+                   ≤ − m2 β −1 φ ∂z ln
+                                    R            exp(−βA)
+                           2 −1         ξ
+                   = − m β I(φ|µ ),
+where we have used that σ 2 ≥ m2 , which is a consequence of [H1] and (25). Since
+µξ satisfies a logarithmic Sobolev inequality with constant r, we infer from the above
+             dECG
+bound that          ≤ −2 r m2 β −1 ECG . Using a Gronwall lemma, we obtain
+               dt
+                                                                   
+H φ|µξ = ECG (t) ≤ ECG (t = 0) exp(−2 r m2 β −1 t) = H φ(0, ·)|µξ exp(−2 r m2 β −1 t),
+
+and the Csiszár-Kullback inequality then yields
+                             p               p
+                φ − µξ T V ≤ 2H (φ|µξ ) ≤ 2H (φ(0, ·)|µξ ) exp(−r m2 β −1 t).           (45)
+Effective dynamics using conditional expectations                                                 21
+
+We nowZ turn to the term               ψ ξ − µξ T V .   For any function χ : Rn → R, define
+χξ (z) =          χ |∇ξ|−1 dσΣz , and observe that
+             Σz
+        Z                      Z Z                      Z    Z                       Z
+                                        |χ|                          χ
+                 |χ(x)| dx =                dσΣz dz ≥                    dσΣz dz =       χξ dz
+            Rn                  R   Σz |∇ξ|              R       Σz |∇ξ|             R
+
+
+which also reads kχkT V ≥ χξ T V . We apply this inequality with χ = ψ − µ:
+                                                                  p
+                               ψ ξ − µξ T V ≤ kψ − µkT V ≤            2H (ψ|µ).
+
+Since µξ and the conditional measures µΣz satisfy a logarithmic Sobolev inequality
+(see [H5] and [H2]), and under assumption [H3], we obtain that the measure µ also
+satisfies a logarithmic Sobolev inequality with some constant R > 0 (see [23]). Hence,
+by a computation similar to the one on ECG , we obtain
+
+                               H (ψ|µ) ≤ H (ψ(0, ·)|µ) exp(−2 R β −1 t),
+
+hence
+                                       p
+                     ψ ξ − µξ T V ≤     2H (ψ(0, ·)|µ) exp(−R β −1 t).                           (46)
+Gathering (44), (45) and (46), we obtain
+
+                     kψ ξ − φkT V ≤ C2 exp(−r m2 β −1 t) + C2 exp(−R β −1 t),
+
+where C2 is defined by (42). The proof of [23, Theorem 1.2] shows that 0 < R ≤ rm2 .
+The above bound then yields kψ ξ − φkT V ≤ 2C2 exp(−R β −1 t), which, gathered
+with (43), yields (40).                                                          
+
+3.2. Estimation of the upper-bound constants of (34) in a particular case
+In this section, we give a very formal argument to estimate the constants ρ and κ
+entering the bound (34), in a specific case. Potential energies in molecular dynamics
+are often the sum of several terms, with different stiffness. For instance, the potential
+energy of an alkane chain, in the United Atom model [29], reads
+                    X                 X            X
+           V (X) =     V2 (di,i+1 ) +   V3 (θi ) +   V4 (φi ) + Vnon−bonded (X),
+                           i                  i              i
+
+where di,i+1 is the distance between atoms i and i + 1, θi is the bond angle made by
+atoms i − 1, i and i + 1, whereas φi is the dihedral angle defined by the atoms i + j,
+j = −1, . . . , 2. In general, V2 is a much stiffer potential than V3 , which is itself much
+stiffer than V4 .
+      A simple toy-model for such potential energies is
+                                    1
+                 Vε (X) = V0 (X) + q 2 (X),                                              (47)
+                                    ε
+Effective dynamics using conditional expectations                                      22
+
+where V0 and q are two scalar-valued functions that do not depend on the small
+parameter ε (see Equation (49) and Figure 1 below for a precise example of type (47)).
+For simplicity, we assume here that the reaction coordinate ξ does not depend on ε, and
+that it is constant on the manifolds Σz (in assumption [H4], λ = 0). Since the relative
+entropy is always non-negative, the estimate (34) reads
+                                      M 2 β 2 κ2ε
+                             E(t) ≤               H(ψ(0, ·)|µε).
+                                       4 ρ2ε
+We also assume that the initial condition of (5) is well adapted to the Boltzmann
+measure µε , in the sense that H(ψ(0, ·)|µε) is upper-bounded by a constant independent
+of ε. Thus the above bound reads
+                                               κ2ε
+                                       E(t) ≤ C 2
+                                               ρε
+for some constant C independent of ε. Our aim is to roughly estimate the coefficients
+ρε and κε in terms of ε.
+      Since ε is small, the Boltzmann measure (2) concentrates on the manifold where
+q = 0, and locally looks like a Gaussian measure of variance ε around that manifold.
+The same holds for µΣz , that is assumed to satisfy a logarithmic Sobolev inequality
+(assumption [H2]). Hence, we typically have ρε = O (1/ε).
+      We now compute the local mean force, defined by (12):
+                                                 
+                    ∇Vε · ∇ξ       −1        ∇ξ
+                F =            − β div
+                       |∇ξ|2                |∇ξ|2
+                                                                  
+                    2 ∇q · ∇ξ         ∇V0 · ∇ξ      −1        ∇ξ
+                  = q              +            − β div              .
+                    ε      |∇ξ|2        |∇ξ|2                |∇ξ|2
+Recall that ξ does not depend on ε. If ∇q · ∇ξ 6= 0, then F is of order O (1/ε), and so
+is κε . On the contrary, if ∇q · ∇ξ = 0, then F is of order O(1) with respect to ε, and so
+is κε .
+     Let us summarize our discussion. In the case when ∇q · ∇ξ = 0, it turns out that
+ρε is of order 1/ε, while κε is of order 1, and the estimate (34) reads
+
+                                        E(t) ≤ Cε2
+
+for some constant C that does not depend on ε. Hence, as ε decreases to 0, the effective
+dynamics (26) becomes more accurate, in the sense of [D3]. In the case when ∇q·∇ξ 6= 0,
+both ρε and κε are of order 1/ε, and the estimate (34) reads
+
+                                         E(t) ≤ C
+
+for some constant C that does not depend on ε. So the effective dynamics (26) is not
+particularly accurate. In the next section, we numerically confirm that the criterion
+              ∇ξ · ∇q = 0                                                            (48)
+has indeed a significant impact on the accuracy of the effective dynamics.
+Effective dynamics using conditional expectations                                        23
+
+4. Numerical results: residence time estimation
+
+Our aim here is twofold. First, we want to check the accuracy of (26) in a sense related
+to [D2], on a simple system, and also compare this effective dynamics with the coarse-
+grained dynamics (8) based on the free energy. Second, we wish to assess the relevance
+of the criterion (48). It seems to be an important condition for estimates in the sense of
+[D3] to be meaningful. Is it also a necessary and sufficient condition in order to obtain
+accurate dynamical properties ?
+     In the following numerical tests, we focus on the residence times. We have indeed
+already underlined that the characteristic behaviour of the dynamics (5) is to sample a
+given well of the potential energy, then suddenly hopes to another basin, and start over.
+Consequently, an important quantity is the residence time that the system spends in
+the well, before going to another one. In this section, we describe a numerical example
+where we have studied such quantities, which contain dynamical information, and are
+related to the estimator [D2].
+     Consider the two-dimensional potential energy
+                                       1
+                Vε (x, y) = (x2 − 1)2 + (x2 + y − 1)2                                   (49)
+                                       ε
+which is of the form (47), with V0 (x, y) = (x2 − 1)2 and q(x, y) = x2 + y − 1. For any
+ε > 0, the potential Vε has two local minima, at (x, y) = (±1, 0), and one saddle point,
+at (x, y) = (0, 1) (see Figure 1). There are thus two basins, namely {(x, y) ∈ R2 ; x < 0}
+and {(x, y) ∈ R2 ; x > 0}. Since Vε is an even function of x, the residence times in each
+well are equal to each other. Our aim is to compare the residence time computed when
+the full description of the system is used (that is, we simulate the dynamics (5)) with
+the residence time computed from a coarse-grained description, according to (26) or (8),
+for two different reaction coordinates.
+     In the case at hand, a natural reaction coordinate is ξ1 (x, y) = x, since the value of
+ξ1 already gives the information that the system is in the right or the left well. In that
+case, |∇ξ1| = 1, hence the effective dynamics (26) is the same as the dynamics (8), that
+is the dynamics driven by the free energy A1 associated to ξ1 . This free energy reads
+              A1 (z) = (z 2 − 1)2 + C(β)                                               (50)
+                                       Z
+for some constant C(β) ensuring that     exp(−βA1 (z)) dz = 1.
+                                         R
+     Note that ∇ξ1 · ∇q 6= 0. In view of the discussion of the previous section, we do
+not expect the effective dynamics based on ξ1 to be very accurate.
+     Consider now the function ξ2 (x, y) = x exp(−2y), which satisfies ∇ξ2 · ∇q = 0. We
+expect the effective dynamics (26), based on ξ2 , to be accurate, at least in the sense
+of the estimator [D3] (time marginals). Here, we want to check its accuracy in terms
+of residence times (and hence in a way related to estimator [D2]). Note that, for this
+reaction coordinate, |∇ξ2 | is not a constant function, hence the effective dynamics (26)
+differs from the dynamics (8) for A ≡ A2 , the free energy associated to ξ2 .
+Effective dynamics using conditional expectations                                               24
+
+
+
+
+           V (x, y)
+
+         3.5
+           3
+         2.5
+           2
+         1.5
+           1
+         0.5
+           0
+                                                                                       1.2
+                                                                                   1
+                                                                                0.8
+                                                                             0.6
+               -1                                                         0.4 y
+                      -0.5                                             0.2
+                                     0                             0
+                               x          0.5                  -0.2
+                                                   1        -0.4
+
+
+
+               Figure 1. Plot of the double-well potential (49). For clarity of the picture, we set
+               ε = 1.
+
+                              1.5
+                                1
+                              0.5
+                                0
+                      y
+
+
+
+
+                             -0.5
+                               -1
+                             -1.5
+                               -2
+                                    -2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+                                                    x
+
+               Figure 2. Crosses: plot of the trajectory Xt = (xt , yt ) solution to (5), for the
+               parameters ε = 0.01 and β = 3. Dashed lines: level sets of ξ2 .
+
+
+     We work with the parameters ε = 0.01 and β = 3. On Figure 2, we plot the
+trajectory solution to (5), as well as the level sets of ξ2 . We can see that the trajectory
+remains close to the line {(x, y); q(x, y) = x2 + y − 1 = 0} (since ε is small), and that
+the level sets of ξ2 are parallel to ∇q, which implies that ∇ξ2 is indeed perpendicular
+to ∇q.
+     With the choice we made for β and ε, the system is metastable. On Figure 3, we
+plot xt as a function of time, where Xt = (xt , yt ) satisfies (5). We clearly see that xt
+remains close to -1 (that is, the system is in the left well) for a long time before hoping
+to the right well.
+Effective dynamics using conditional expectations                                                        25
+
+
+                                       1
+                                       0
+                                      -1
+                                           0       500 1000 1500 2000 2500
+
+                  Figure 3. Time evolution t 7→ xt , for Xt = (xt , yt ) solution to (5), for the parameters
+                  ε = 0.01 and β = 3. We clearly see metastability.
+
+         3                                                        1.2
+         2                                                          1
+         1                                                        0.8
+
+                                                           σ(z)
+ b(z)
+
+
+
+
+         0                                                        0.6
+        -1                                                        0.4
+        -2                                                        0.2
+        -3                                                          0
+             -3   -2   -1    0         1       2     3                  -0.4   -0.2   0   0.2     0.4
+                             z                                                        z
+                                       0.6
+                                       0.4
+                                       0.2
+                                (z)
+
+
+
+
+                                         0
+                            dA2
+                             dz
+
+
+
+
+                                      -0.2
+                                      -0.4
+                                      -0.6
+                                             -2 -1.5 -1 -0.5 0 0.5 1 1.5 2
+                                                             z
+
+                  Figure 4. Plot of the functions b, σ and A′2 , for the reaction coordinate ξ2 . Note that
+                  b and A′2 are odd functions, whereas σ is an even function. Note the large variations
+                  of A′2 in the neighbourhood of z = 0.
+
+
+     The functions b and σ, as well as the derivative of the free energy A2 (respectively
+defined by (24), (25) and (11)) are plotted on Figure 4, in the case of the reaction
+coordinate ξ2 .
+
+Remark 4.1 For all the numerical tests reported in this article, the complete
+dynamics (5) has been integrated with the Euler-Maruyama scheme
+                                                 p
+                     Xj+1 = Xj − ∆t ∇V (Xj ) + 2 ∆t β −1 Gj ,
+
+where, for any j, Gj is a two-dimensional vector, whose coordinates are independent
+and identically distributed (i.i.d.) random variables, distributed according to a normal
+Gaussian law.
+Effective dynamics using conditional expectations                                        26
+
+     For the reaction coordinate ξ1 , the effective dynamics is (8), that we have
+numerically simulated with the same algorithm as above. We have used the analytical
+expression (50) of the free energy A1 .
+     For the reaction coordinate ξ2 , the free energy derivative A′2 and the functions b and
+σ have been computed using the algorithm proposed in [7]. We have chosen to work in the
+interval ξ2 ∈ [−200; 200], and computed A′2 , b and σ on a grid of size ∆z = 0.1 (except
+in the interval [−0.3; 0.3], where we used a finer grid of size ∆z = 5. 10−3, since the
+variations of A′2 , b and σ are larger in the neighbourhood of 0). Values of the functions
+for z in-between points of that grid have been obtained by linear interpolation (see
+Figure 4). We have again used the Euler-Maruyama scheme to numerically integrate
+the dynamics (26).
+     All dynamics have been integrated with the time step ∆t = 10−4 .
+
+     For the reaction coordinate ξi , i = 1, 2, the left and the right wells are defined as
+                                               
+the sets (x, y) ∈ R2 ; ξi (x, y) ≤ −ξith and (x, y) ∈ R2 ; ξi (x, y) ≥ ξith , respectively.
+We have chosen the threshold values ξ1th > 0 and ξ2th > 0 such that wells are more or less
+the same for both reaction coordinates. To compute the residence time, we proceeded
+as follow, for both reaction coordinates ξ1 and ξ2 :
+ (i) we first generated 15 000 configurations {(xi , yi ) ∈ R2 }1≤i≤15 000 , distributed
+     according to the measure µ, and such that ξ(xi , yi ) belongs to the right well, that
+     is ξ(xi , yi ) > ξ th .
+(ii) we next ran the dynamics (5) from the initial condition (xi , yi ), and monitor the
+     first time τi at which the system reaches a point (x(τi ), y(τi )) in the left well:
+              
+     τi = inf t; ξ(x(t), y(t)) < −ξ th .
+(iii) from these (τi )1≤i≤15 000 , we computed an average residence time and a confidence
+      interval. These figures are the reference figures.
+(iv) we next consider the initial conditions {ξ(xi , yi ) ∈ R}1≤i≤15 000 for the effective
+     dynamics. By construction, these configurations are distributed according to the
+     equilibrium measure of ξ ⋆ µ, that is exp(−βA(z)) dz, and are in the right well.
+(v) from these initial conditions, we run the dynamics (26) or (8), until the left well is
+    reached (y(t) ≤ −ξ th when working with (26), y(t) ≤ −ξ th when working with (8)),
+    and compute, as for the complete description, a residence time and its confidence
+    interval.
+     The results we found for the residence time are gathered in Table 1. We see that,
+when we work with ξ2 (which satisfies the condition ∇ξ2 · ∇q = 0) and with the effective
+dynamics (26), we can reproduce the reference residence time (32.5 ± 0.5) within an
+excellent accuracy. If we still use the reaction coordinate ξ2 , but consider as the coarse-
+grained dynamics the dynamics (8) driven by the free energy A2 , then we obtain results
+that are inconsistent with the reference results given by the complete description of the
+system.
+Effective dynamics using conditional expectations                                                 27
+
+ Reac. Coord. ξ th Ref. residence time             Reduced dyn. type        CG residence time
+   ξ2 (x, y)  0.13     32.5 ± 0.5                    Eff. dyn. (26)            32.7 ± 0.5
+   ξ2 (x, y)  0.13     32.5 ± 0.5                       Dyn. (8)                6.4 ± 0.3
+   ξ1 (x, y)   0.5     31.6 ± 0.5                   Dyn. (26) = (8)            24.4 ± 0.4
+              Table 1. Residence times obtained from the complete description (third column)
+              and from the reduced description (last column), for both reaction coordinates (and
+              both dynamics (26) and (8) when applicable). The threshold values (ξ1th = 0.5 and
+              ξ2th = 0.13) have been adjusted so that the reference residence times for both reaction
+              coordinates (31.6 and 32.5, respectively) are almost equal.
+
+
+     Note also that the results obtained with choosing ξ1 as reaction coordinate, which
+is such that ∇ξ1 · ∇q 6= 0, are inconsistent with the reference results (in that case, the
+effective dynamics (26) is the same as (8)). Actually, the coarse-grained dynamics does
+not depend on ε (since the free energy A1 does not depend on ε), whereas the complete
+description does depend on ε.
+
+5. Pathwise convergence
+
+In this section, we prove pathwise convergence results between ξ(Xt ), where Xt
+solves (5), and yt which solves (26), for some potential energies of the type (47). On
+these specific examples, we obtain stronger convergence results than in the previous
+sections (namely, convergence in the sense of [D1] rather than in the sense of [D3] or
+[D2], as in Sections 3 and 4).
+     Consider the dynamics (5), with the potential energy Vε defined by (47). It reads
+                                         1                 p
+               dXtε = −∇V0 (Xtε ) dt − ∇(q 2 )(Xtε ) dt + 2β −1 dWt , Xt=0  ε
+                                                                               = X0 . (51)
+                                         ε
+Note that the initial condition is supposed to not depend on ε. The limit of Xtε when
+ε → 0 has been identified in [7]: it is a process X t solution of a SDE that we write below
+(see equation (54)), and that is such that q(X t ) = 0 for any t.
+     Assume now that Xtε ∈ R2 : then X t belongs to the one-dimensional manifold
+                     
+               M = X ∈ R2 ; q(X) = 0 .                                                 (52)
+Assume also that the reaction coordinate ξ is such that its restriction ξ|M on M is a
+one-to-one map from M to some subset of R (that is, ξ parameterizes M). In that case,
+it is easy to build a reduced dynamics from (51), in the limit ε → 0: one first lets ε go
+to zero, writes the dynamics of X t , and then makes a one-to-one change of variable to
+                                      
+write the dynamics in term of ξ X t . Our aim is to write conditions under which the
+so-obtained dynamics corresponds to (26), which amounts to say that the diagram (53)
+Effective dynamics using conditional expectations                                             28
+
+is a commutative diagram.
+                                        2                 3
+                                        6     pathwise    7
+                                        4                 5
+                                            convergence
+   2D dynamics (51) on Xtε        →ε→0                        1D limit dynamics (54) on X t
+                 ↓                                                           ↓
+       Itô computation                                                      ↓
+                 ↓                                                           ↓
+ Nonclosed dynamics on ξ(Xtε )                                One-to-one change of variable: (53)
+                 ↓                                                      zt = ξ(X t )
+   Conditional expectations                                                  ↓
+                 ↓                                                           ↓
+ Dynamics (26) on ytε ≈ ξ(Xtε) :     →ε→0                          Dynamics (60) on zt
+    ε        ε             ε
+  dyt = bε (yt ) dt + σε (yt )dBt
+
+5.1. Limit of (51) in a pathwise sense
+We now proceed in details. For any X ∈ M, let
+                                                   ∇q ⊗ ∇q
+                                P (X) = Id −               (X)
+                                                    |∇q|2
+be the projector on TX M, the tangent space to M at X. Let us define
+                                       ∇q
+                               n=              and κ = div n.
+                                      |∇q|
+Let us now introduce the process X t solution to the equation
+                                                         p        
+ dX t = −P X t ∇ V0 + β −1 ln |∇q| X t dt − β −1 κ n dt + 2β −1 P X t dWt , (54)
+with the same initial condition X t=0 = X0 as (51). Let us assume that this initial
+condition satisfies q(X0 ) = 0, and let us fix a time interval [0, T ]. Then (see [7]), under
+some regularity assumptions on q and V0 , there exists a constant C that does not depend
+on ε such that
+                                  2
+                sup E Xtε − X t       ≤ Cε.                                                  (55)
+               t∈[0,T ]
+                    
+Note also that q X t = 0 for any time t.
+    Assume now that there exists a one-to-one map
+               χ : X ∈ R2 7→ (ξ(X), q(X)),                                                   (56)
+which implies that the manifold M defined by (52) can be parameterized by ξ. Then,
+equation (54) is equivalent to the dynamics
+                                                           
+                d ξ X t = ∇ξ X t · dX t + β −1 P X t : ∇2 ξ X t dt.
+
+After some tedious but not difficult computations, we see that the above dynamics can
+be written
+                                                 p               
+             d ξ X t = d1 X t dt + d2 X t dt + 2β −1 |∇ξ| X t dBt ,              (57)
+Effective dynamics using conditional expectations                                             29
+                     ∇ξ     
+with again dBt =         X t · dWt , and
+                    |∇ξ|
+               d1 = − ∇ξ · ∇V0 + β −1 ∆ξ,
+                      1 ∇q · ∇u      ∇q · ∇V0   1   u   1 ∇q T ∇2 q ∇q
+               d2 = −           +  u          −   κ   +  u             ,                    (58)
+                      β |∇q|2          |∇q|2    β |∇q| β     |∇q|4
+where we set
+               u = ∇ξ · ∇q.                                                                 (59)
+                                          
+Since X t satisfies the constraint q X t = 0, the dynamics (57) can be rewritten only in
+                
+terms of ξ X t =: zt , in the form
+                                                  p
+               dzt = de1 (zt ) dt + de2 (zt ) dt + 2β −1 γe(zt ) dBt                (60)
+where, for any z,
+                                                                                   
+      de1 (z) = d1 χ−1 (z, 0) ,   de2 (z) = d2 χ−1 (z, 0) ,   γe(z) = |∇ξ| χ−1 (z, 0) .     (61)
+
+5.2. Effective dynamics associated to (51) using conditional expectations
+We now follow the strategy that we have outlined in Section 2.3. Starting from (51),
+we first compute the time derivative of ξ(Xtε ) by an Itô computation, and next take
+the conditional expectations of the drift and the diffusion terms. We hence obtain the
+effective dynamics (26), where bε and σε (that depend on ε since the Gibbs measure µε
+depends on ε) are defined by (24) and (25) and read
+                                                                    
+                bε (α) = Eµε −∇Vε · ∇ξ + β −1 ∆ξ (X) | ξ(X) = α
+                                                                    
+                        = Eµε −∇V0 · ∇ξ + β −1∆ξ (X) | ξ(X) = α
+                                    2
+                                   − Eµε [(q ∇q · ∇ξ) (X) | ξ(X) = α]
+                                    ε
+                                     2
+                        = deε1 (α) − Eµε [(q ∇q · ∇ξ) (X) | ξ(X) = α]             (62)
+                                     ε                
+                σε2 (α) = Eµε |∇ξ|2(X) | ξ(X) = α ,
+                                                             
+where deε1 (α) = Eµε −∇V0 · ∇ξ + β −1 ∆ξ (X) | ξ(X) = α . It is easy to check that, for
+any α, we have
+               deε1 (α) = de1 (α) + O(ε) and σε (α) = γe(α) + O(ε),                         (63)
+where de1 and e
+              γ are defined by (61).
+
+5.3. Sufficient conditions for the pathwise convergence to the effective dynamics (26)
+Let us establish sufficient conditions under which the equation (60) is equivalent to the
+effective dynamics (26), in the limit ε → 0. We hence request that, in the limit ε → 0,
+the dynamics (26) and (60) have the same drift and diffusion coefficients.
+     We first see that this condition is satisfied for the diffusion coefficients, in view
+of (63): the diffusion coefficient σε of (26) converges to γe, the diffusion coefficient of (60).
+Effective dynamics using conditional expectations                                     30
+
+     We now turn to the drift terms, which is de1 + de2 in the case of (60), and bε given
+by (62) for the effective dynamics (26). In view of (63), these drift terms are equal, in
+the limit ε → 0, if and only if
+                               2
+               − de2 (α) = lim Eµε [(q ∇q · ∇ξ) (X) | ξ(X) = α] .                    (64)
+                           ε→0 ε
+
+In view of (58) and (61), we have
+                                                                          
+              de2 (α) = d2 χ−1 (α, 0) = d2a χ−1 (α, 0) + β −1d2b χ−1 (α, 0) ,        (65)
+where d2a and d2b do not depend on β:
+                     ∇q · ∇V0
+             d2a = u          ,                                                     (66)
+                       |∇q|2
+                      ∇q · ∇u        u       ∇q T ∇2 q ∇q
+             d2b = −            − κ      + u              .                         (67)
+                        |∇q|2       |∇q|        |∇q|4
+On the other hand, we compute, for any α,
+               Eµε [(q ∇q · ∇ξ) (X) | ξ(X) = α] = Eµε [q(X) u(X) | ξ(X) = α]
+                                                  Z
+                                                =      q u dµε,Σα .
+                                                       Σα
+A direct computation shows that
+                                                      ε
+               Eµε [(q ∇q · ∇ξ) (X) | ξ(X) = α] =       E(α) + O(ε3/2 ),            (68)
+                                                     2β
+where E(α) does not depend on β and reads
+
+                         ∂e
+                          u          u
+                                     e(α, 0) ∂j                  ∂ Ve0
+                E(α) =      (α, 0) +            (α, 0) + u
+                                                         e(α, 0)       (α, 0),
+                         ∂q          j(α, 0) ∂q                  ∂q
+where
+               e(ξ, q) = u(χ−1 (ξ, q)),
+               u                                                                    (69)
+Ve0 (ξ, q) = V0 (χ−1 (ξ, q)), and j = det jac χ−1 . Hence, (64) reads
+                                       1                  1
+                  − d2a (χ−1 (α, 0)) − d2b (χ−1 (α, 0)) = E(α).                  (70)
+                                       β                  β
+We want to enforce this relation for any β. Since d2a , d2b and E do not depend on β,
+this yields
+               d2a (χ−1 (α, 0)) = 0 and     − d2b (χ−1 (α, 0)) = E(α).              (71)
+In view of (66), a sufficient condition for the first relation to hold is
+               ∀α ∈ R,    u(χ−1 (α, 0)) = 0,                                        (72)
+where, we recall, u = ∇ξ · ∇q and χ is such that χ(X) = (ξ(X), q(X)). In what follows,
+we now assume that ξ is such that (72) holds. The second relation of (71) now reads
+                       ∇q · ∇u −1             ∂e
+                                               u
+               ∀α ∈ R,          (χ  (α, 0)) =    (α, 0).                            (73)
+                        |∇q|2                 ∂q
+    We have thus proved the following result:
+Effective dynamics using conditional expectations                                         31
+
+Proposition 5.1 Consider the two-dimensional dynamics (51), and its one-
+dimensional limit (54), when ε → 0. On the other hand, consider the one-dimensional
+effective dynamics (26), obtained using conditional expectations, and pass to the limit
+ε → 0 in the drift and diffusion coefficients.
+     Under the conditions (72) and (73) (where u, χ and u     e are defined by (59), (56)
+and (69) respectively), these two dynamics are the same. In addition, for any T > 0,
+there exists C > 0 and ε0 > 0 such that, for all ε ≤ ε0 , we have
+                sup E |ξ (Xtε ) − ytε |2 ≤ Cε,                                          (74)
+               t∈[0,T ]
+
+where Xtε solves (51) and ytε solves the effective dynamics (26).
+
+Proof: We only have to prove the bound (74). We infer from (55) and assumption [H1]
+that
+                                     2
+              sup E ξ (Xtε ) − ξ X t    ≤ Cε.                                   (75)
+               t∈[0,T ]
+
+The drift and diffusion coefficients of the effective dynamics on ytε are bε and σε . In view
+of (62), (63), (68), (70) and (65), the former satisfies
+                                    2
+                bε (α) = deε1 (α) − Eµε [(q ∇q · ∇ξ) (X) | ξ(X) = α]
+                                    ε
+                                                        √
+                          e
+                       = d1 (α) + O(ε) − β −1 E(α) + O( ε)
+                                               √
+                       = de1 (α) + de2 (α) + O( ε).
+In view of (63), the latter satisfies
+
+                                     σε (α) = e
+                                              γ (α) + O(ε).
+
+Hence, the difference between, on the one hand, the drift and diffusion coefficients of the
+effective dynamics (bε and σε ) and, on the other hand, the drift and diffusion coefficients
+                                                                            √
+of the equation (60) on zt = ξ X t (namely de1 + de2 and γe), is of order O ( ε). We infer
+from this estimate that, on any bounded time interval,
+                                                     2
+                                 sup E ytε − ξ X t        ≤ Cε.
+                                t∈[0,T ]
+
+
+Gathering that estimate with (75) yields (74).                                             
+     In Sections 3.2 and 4, we outlined the condition ∇ξ · ∇q = 0 as an important
+condition to get a good analytical estimate in the sense of [D3], and good numerical
+results in terms of residence times. If u = ∇ξ · ∇q = 0, then conditions (72) and (73)
+are satisfied, and we also get pathwise convergence (i.e. accuracy in the sense of [D1]),
+in the simple two-dimensional setting considered in this section.
+     Hence, the same condition ∇ξ · ∇q = 0 appears, independently of the estimator
+([D3], [D2] or [D1]) that we choose to measure the accuracy of the effective dynamics.
+Effective dynamics using conditional expectations                                         32
+
+5.4. A standard test-case
+Consider the two-dimensional potential energy
+                                        Ω2 (x) y 2
+                Vε (x, y) = V0 (x, y) +            , x ∈ R, y ∈ R,                       (76)
+                                            ε
+where Ω is bounded away from 0 and V0 does not depend on ε, and the associated
+overdamped Langevin equation, which defines the process Xtε = (xεt , ytε). The limit
+dynamics on xεt when ε → 0 is well-known in that case (see for instance [28]): it reads
+                                                            p
+                                           Ω′ (xt )
+                dxt = − ∂x V0 (xt , 0) +                dt + 2 β −1 dBt ,                (77)
+                                          βΩ(xt )
+which is the overdamped Langevin equation associated to the potential Veff (x) =
+V0 (x, 0) + β −1 ln Ω(x).
+     We now wish to recover that result within our approach. The potential energy (76)
+is of the form (47), with q(x, y) = Ω(x) y. We wish to choose the reaction coordinate
+ξ(x, y) = x. Observe then that u = ∇ξ · ∇q = Ω′ (x) y 6= 0. Hence the simple sufficient
+condition u = 0 (see end of Section 5.3) is not satisfied. However, it is easy to see that
+the less demanding conditions (72) and (73) are satisfied. Hence, in the limit ε → 0,
+the effective dynamics (26) is accurate in the sense of pathwise convergence.
+     For ε > 0, the effective dynamics reads
+                                   p
+                dξt = bε (ξt ) dt + 2 β −1 dBt ,                                         (78)
+                                             ′            2
+                                                             
+                                            Ω (α)Ω(α)y
+with bε (α) = −Eµε (α,·) ∂x V0 (α, y) + 2                     . A straightforward computation
+                                                    ε
+                                               Ω′ (α)
+shows that lim bε (α) = −∂x V0 (α, 0) −                . Inserting this relation in (78), we
+               ε→0                            βΩ(α)
+recover (77).
+     Hence, taking the limit ε → 0 in the effective dynamics that we propose, we recover
+a well-known result.
+
+5.5. Numerical results on the example (49)
+In the numerical case considered in Section 4, we showed that the reaction coordinate
+ξ2 (x, y) = x exp(−2y) satisfies the relation ∇ξ2 · ∇q = 0. In view of Proposition 5.1,
+we hence expect good results when working with ξ2 , in terms of pathwise convergence.
+We have checked this as follows. First, we have simulated a solution of (51) (with the
+potential Vε defined by (49)), for a given realization of the two-dimensional noise, with
+ε = 0.01. From this trajectory Xt (we omit here for clarity the dependence with respect
+to ε), we obtain the time evolution ξ2 (Xt ), and we can also construct the one-dimensional
+noise (16). This noise is next used in the effective dynamics (26). We compare both
+trajectories on Figure 5: we observe an excellent agreement over 106 time steps (the
+trajectories plotted on Figure 5 have been computed with a time step ∆t = 10−4 , hence
+T = 100 = 106 ∆t).
+      In Section 4, we also considered the reaction coordinate ξ1 (x, y) = x, which is
+such that u1 (x, y) = ∇ξ1 · ∇q = 2x 6= 0. With this choice of reaction coordinate,
+Effective dynamics using conditional expectations                                              33
+
+                     6
+                                       ξ2 (Xt )
+                     4                      yt
+
+                     2
+
+                     0
+                    -2
+
+                    -4
+                    -6
+                         0            20           40               60        80        100
+                                                            t
+
+               Figure 5. Comparison of ξ2 (Xt ), where Xt solves (5), and yt solution of (26) with
+               the reaction coordinate ξ2 .
+
+                     1.5
+                                           ξ1 (Xt )
+                         1                      yt
+                     0.5
+                         0
+                     -0.5
+                         -1
+                     -1.5
+                         -2
+                              0   2        4   6        8           10   12   14   16   18
+                                                                t
+
+               Figure 6. Comparison of ξ1 (Xt ), where Xt solves (5), and yt solution of (26) with
+               the reaction coordinate ξ1 .
+
+
+χ−1 (ξ, q) = (ξ, q + 1 − ξ 2 ), hence u1 (χ−1 (ξ, 0)) = 2ξ, so condition (72) is not satisfied.
+We have numerically performed the same comparison with ξ1 as the one reported above
+for ξ2 . Results are shown on Figure 6: we observe that the complete dynamics (projected
+on the reaction coordinate) and the effective dynamics disagree, as expected. Note also
+the difference in time ranges between Figures 5 and 6 (the former corresponding to a
+time interval 5 times larger than the latter).
+
+5.6. Numerical results on a three atom molecule
+We conclude this section by considering a system closer to those considered in molecular
+simulation, although we acknowledge that it is still a toy-example. The system is
+made of three two-dimensional particles at position ri ∈ R2 , 1 ≤ i ≤ 3 (hence
+Effective dynamics using conditional expectations                                                34
+
+                          1.4
+                         1.35                           θ(Xt )
+                                                           yt
+                          1.3
+                         1.25
+                          1.2
+                         1.15
+                          1.1
+                         1.05
+                            1
+                         0.95
+                                0        5         10        15        20
+                                                   t
+
+               Figure 7. Comparison of θ(Xt ), where Xt solves (5), and yt solution of (26) with the
+               reaction coordinate X 7→ θ(X).
+
+
+X = (r1 , r2 , r3 ) ∈ R6 ), and submitted to the potential
+                             1                       1                       1
+                  V (X) =      (kr1 − r2 k − ℓ0 )2 +    (kr2 − r3 k − ℓ0 )2 + kθ (θ(X) − θ0 )2
+                            2ε                       2ε                      2
+                             1                        1
+                         =      q1 (X)2 + q3 (X)2 + kθ (θ(X) − θ0 )2 ,
+                            2ε                         2
+where θ(X) is the angle between the bonds (r1 , r2 ) and (r2 , r3 ), q1 (X) = kr1 − r2 k − ℓ0
+and q3 (X) = kr2 − r3 k − ℓ0 . In the above potential, ℓ0 is an equilibrium length whereas
+θ0 is an equilibrium angle. This potential represents stiff bonds between particles 1
+and 2 on the one hand, and 2 and 3 on the other hand, with a softer term depending
+on the three-body angle θ. To remove rigid body motion invariance, we set r2 = 0 and
+r1 · ey = 0. Then it is easy to see that the angle θ(X) satisfies ∇θ · ∇q1 = ∇θ · ∇q3 = 0,
+and hence seems to be a good reaction coordinate, in view of the several discussions
+above.
+      Numerical experiments confirm this belief: choosing this reaction coordinate, we
+considered the effective dynamics (26), and compared its solution with the time evolution
+θ(Xt ), where Xt solves (5). Results are shown on Figure 7 (we worked with the numerical
+parameters ε = 10−3 , ℓ0 = 1, θ0 = 1.187 and kθ = 208): again, we see a good agreement
+between both trajectories.
+
+Acknowledgments
+
+This work is supported in part by the INRIA, through the grant ’Action de Recherche
+Collaborative’ HYBRID, and by the MEGAS non-thematic program (Agence Nationale
+de la Recherche, France). Part of this work was completed while the two authors
+were visiting the Hausdorff Research Institute for Mathematics (HIM, Bonn), whose
+hospitality is gratefully acknowledged. We also wish to acknowledge very enlightning
+discussions with F. Otto and G. Menz.
+Effective dynamics using conditional expectations                                                     35
+
+References
+
+ [1] C. Ané, S. Blachère, D. Chafaı̈, P. Fougères, I. Gentil, F. Malrieu, C. Roberto, and G. Scheffer.
+        Sur les inégalités de Sobolev logarithmiques. Société Mathématique de France, 2000.
+ [2] A. Arnold, P. Markowich, G. Toscani, and A. Unterreiter. On convex Sobolev inequalities and the
+        rate of convergence to equilibrium for Fokker-Planck type equations. Comm. Part. Diff. Eq.,
+        26:43–100, 2001.
+ [3] K. Bichteler. Stochastic integration with jumps. Cambridge University Press, 2002.
+ [4] S. Bobkov and F. Götze. Exponential integrability and transportation cost related to logarithmic
+        Sobolev inequalities. J. Funct. Anal., 163(1):1–28, 1999.
+ [5] E. Cancès, F. Legoll, and G. Stoltz. Theoretical and numerical comparison of some sampling
+        methods for molecular dynamics. Math. Mod. Num. Anal. (M2AN), 41(2):351–389, 2007.
+ [6] C. Chipot and A. Pohorille, editors. Free energy calculations, volume 86 of Springer Series in
+        Chemical Physics. Springer, 2007.
+ [7] G. Ciccotti, T. Lelièvre, and E. Vanden-Eijnden. Projection of diffusions on submanifolds:
+        application to mean force computation. Comm. Pure and Applied Math., 61(3):371–408, 2008.
+ [8] E. Darve, J. Solomon, and A. Kia. Computing generalized Langevin equations and generalized
+        Fokker-Planck equations. Proceedings of the National Academy of Sciences, 2009. in press.
+ [9] D. Dizdar. Towards an optimal rate of convergence in the hydrodynamic limit for Kawasaki
+        dynamics. PhD thesis, Bonn University, 2007.
+[10] L.C. Evans and R.F. Gariepy. Measure theory and fine properties of functions. Studies in Advanced
+        Mathematics. CRC Press, 1992.
+[11] D. Givon, R. Kupferman, and A.M. Stuart. Extracting macroscopic dynamics: model problems
+        and algorithms. Nonlinearity, 17(6):55–127, 2004.
+[12] N. Grunewald, F. Otto, C. Villani, and M.G. Westdickenberg. A two-scale approach to logarithmic
+        Sobolev inequalities and the hydrodynamic limit. Ann. Inst. H. Poincaré Probab. Statist.,
+        45(2):302–351, 2009.
+[13] I. Gyöngy. Mimicking the one-dimensional marginal distributions of processes having an Itô
+        differential. Probab. Th. Rel. Fields, 71:501–516, 1986.
+[14] P. Hänggi, P. Talkner, and M. Borkovec. Reaction-rate theory: fifty years after Kramers. Reviews
+        of Modern Physics, 62(2):251–342, 1990.
+[15] C. Hartmann. Model reduction in classical molecular dynamics. PhD thesis, Freie Universität
+        Berlin, 2007. http://www.diss.fu-berlin.de/2007/458.
+[16] C. Hartmann and C. Schütte. Balancing of partially-observed stochastic differential equations.
+        47th IEEE conference on decision and control, pages 4867–4872, 2008.
+[17] C. Hartmann, V.-M. Vulcanov, and C. Schütte. Balanced truncation of linear second-order
+        systems: a Hamiltonian approach. SIAM Mult. Mod. Sim., submitted.
+[18] R.Z. Has’minskii. Stochastic stability of differential equations. Sijthoff and Noordhoff, Alphen aan
+        den Rijn, 1980.
+[19] I. Horenko, C. Hartmann, C. Schütte, and F. Noe. Data-based parameter estimation of generalized
+        multidimensional Langevin processes. Phys. Rev. E, 76:016706, 2007.
+[20] J.A. Izaguirre and C.R. Sweet. Adaptive dimensionality reduction of stochastic differential
+        equations for protein dynamics. Proc. second international workshop on model reduction in
+        reacting flows, April 2009 (Notre Dame, IN).
+[21] W. Kliemann. Recurrence and invariant measures for degenerate diffusions. The annals of
+        probability, 15(2):690–707, 1987.
+[22] H.A. Kramers. Brownian motion in a field of force and the diffusion model of chemical reactions.
+        Physica, 7(4):284–304, 1940.
+[23] T. Lelièvre. A general two-scale criteria for logarithmic Sobolev inequalities. J. Funct. Anal.,
+        256(7):2211–2221, 2009.
+[24] A. Michalak and T. Ziegler. First-principle molecular dynamic simulations along the intrinsic
+Effective dynamics using conditional expectations                                                    36
+
+       reaction paths. J. Phys. Chem. A, 105:4333–4343, 2001.
+[25] F. Otto and C. Villani. Generalization of an inequality by Talagrand and links with the logarithmic
+       Sobolev inequality. J. Funct. Anal., 173(2):361–400, 2000.
+[26] G.A. Pavliotis and A.M. Stuart. Multiscale methods: averaging and homogenization. Springer,
+        2007.
+[27] Y. Pokern, A.M. Stuart, and P. Wiberg. Parameter estimation for partially observed hypoelliptic
+        diffusions. J. Royal Statistical Society, Series B, 71(1):49–73, 2009.
+[28] S. Reich. Smoothed Langevin dynamics of highly oscillatory systems. Physica D, 138:210–224,
+        2000.
+[29] J.P. Ryckaert and A. Bellemans. Molecular dynamics of liquid alkanes. Faraday Discuss., 66:95–
+        106, 1978.
+[30] C. Schütte. private communication.
+[31] C. Schütte, A. Fischer, W. Huisinga, and P. Deuflhard. A direct approach to conformational
+        dynamics based on Hybrid Monte-Carlo. J. Comp. Phys., 151:146–168, 1999.
+[32] C. Schütte and W. Huisinga. Biomolecular conformations can be identified as metastable sets of
+        molecular dynamics. In P.G. Ciarlet and C. Le Bris, editors, Handbook of Numerical Analysis
+        (Special volume on computational chemistry), volume X, pages 699–744. Elsevier, 2003.
+[33] C.R. Sweet, P. Petrone, V.S. Pande, and J.A. Izaguirre. Normal mode partitioning of Langevin
+        dynamics for biomolecules. J. Chem. Phys., 128(14):145101, 2008.
+[34] E. Vanden-Eijnden. Numerical techniques for multi-scale dynamical systems with stochastic
+        effects. Comm. Math. Sci., 1(2):385–391, 2003.
+[35] C. Villani. Topics in optimal transportation, volume 58 of Graduate Studies in Mathematics.
+        American Mathematical Society, Providence, RI, 2003.
+[36] S. Yang, J.N. Onuchic, and H. Levine. Effective stochastic dynamics on a protein folding energy
+        landcape. J. Chem. Phys., 125:054910, 2006.
+
