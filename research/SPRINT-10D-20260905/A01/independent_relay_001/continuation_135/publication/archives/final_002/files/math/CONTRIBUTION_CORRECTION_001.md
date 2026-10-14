@@ -1,0 +1,12 @@
+# Contribution correction after exact targeted history
+
+This is a separate contribution audit. It changes none of the three frozen packet001 files and does not widen the native result.
+
+The exact SOURCE_BINDINGS_004.json predecessors were read: PAIR_LEVEL_PROOF.md sections 3--4 and surrounding physical scope; PHASE013_NET.md in full; OLD_CURRENT_TEST.md, including section 5 and the original radiation/time-reversal context. They are bound to C134-final commit 951a1ddf61c636f3f07cbeea3ba279670844c6c9. Their historic verdicts are not inherited.
+
+1. The complete amplitude cutoff, unbounded phase lift argument and integer period conclusion in CHECKPOINT_006 are already present in PAIR_LEVEL_PROOF. The new arctangent presentation is not a new mathematical result. The predecessor already gives the necessary period in every nonzero component for the actual prescribed plane. Extending the asymptotic comparison to |a| != |b| is an elementary restatement in the current angular notation, not new N coverage.
+2. The nonzero smooth j_1 vortex current is already in OLD_CURRENT_TEST section 5. Adding another consecutive zero sphere does not make the current mechanism new. The j_2 variant in CHECKPOINT_006 makes the first-derivative rank degeneracy explicit, but it remains a standard higher-mode diagnostic; it is not claimed as a new physical exclusion or as a pure-delta counterexample.
+3. Packet001's scoped increment is the exact compatible realization of TWO independent FIRST-DERIVATIVE-OF-DELTA singular classes, with a common factor and two complete fixed walls. The nonzero current is a checked property of that construction, not an independent new discovery. Its correctness and its novelty attribution are different questions.
+4. Native independent review returned correct at 2026-10-14T18:43:12.159312+00:00, with no critical errors or gaps, on the exact three frozen files. ACTUAL_RESPONSE.json and FINAL_PACKET_BINDING.json in review_001 were read. All three hashes agree. This result applies ONLY to packet001; it does not accept CHECKPOINT_005/006, T_rank, T_N, or any novelty assertion.
+
+The next author work is confined to the unpaid fixed-frequency physical step: whether the original pure-delta interior reproduction can coexist with the correlated full two-wall sources. Global current positivity, absence of phase periods, and mere phase-cutoff reformulation are closed as routes under these predecessors. No exhaustion of other methods is asserted.
