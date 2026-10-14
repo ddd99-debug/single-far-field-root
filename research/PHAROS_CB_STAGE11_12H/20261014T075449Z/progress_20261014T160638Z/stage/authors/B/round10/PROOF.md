@@ -1,0 +1,1010 @@
+# Proof attempt — simple-C endpoint with its entire forced lower state
+
+Complete B10 proof, Sections 1--6. Sections 7--12 below are the entire
+B09 SOURCE_COMPARISON body and are part of this same proof. Symbols and
+original physical hypotheses are fixed in the submitted statement.
+
+## 1. Accepted entrance and what is not inherited
+
+Accepted e134fee5ad2d6fa8 supplies the common exposed own-fluid jet and
+delta=0 on the zero-twist interval. In a chart of the two fluid defining
+functions their common positive quadrant is connected and meets E; hence
+it lies in E. Only its one-sided limits are used to name both wall jets.
+Accepted 352e15c5acb74e86 supplies delta flatness when tau is flat and
+the complete undivided tube operator. Smoothness makes tau flat at this
+genuine zero-arc endpoint. Both tau and delta therefore have zero Taylor
+series at0, though both can be nonzero on the other side.
+
+Accepted 2c98210dc59fde04 supplies finite full boundary order for every
+nonzero actual real phase. The real space span{Re U_1,Im U_1} has dimension
+two: a nonzero constant real combination has a nonzero sinusoidal incident
+part along R d and an O(R^-1) scattered part, and cannot be identically
+zero in its connected own fluid. Finite boundary order rules out all its
+normal sections vanishing identically on any open interval. Thus a least
+nonzero section exists on the FIXED I. The lowest transverse PDE and the
+two tangent-wall values make this section A H_n, n positive even. All
+lower sections vanish on I and are flat at0. This is not a conclusion
+that they vanish as positive-side functions.
+
+Accepted 13151e527ea18cb0 applies on I, where C!=0, and gives exactly
+L_n A=0 and (Cw)'+(n+2)D w=0. Its zero-arc equation uses no division
+by C and hence its coefficients extend smoothly to0. Its separate
+double-zero point theorem does not cover the present C'(0)!=0 case.
+The accepted regular-endpoint conclusions d7d67e80115d22f9 and
+c199c6b3b0cd3c89 are NOT applied at this endpoint. Their universal finite
+algebra is reconstructed below from 352e15; the required singular-domain
+argument and physical rank consumer are proved here.
+
+## 2. Entire finite tower and the full forced scalar source
+
+Put rho=xX+yY, J=-Y partial_X+X partial_Y,
+mathcal D=partial_s-tau J, beta_geo=mathcal D rho, R2=X^2+Y^2.
+The exact gauged operator from 352e15 is
+
+ Delta_perp+mathcal D(h^-2 mathcal D)+k^2+K/(4h^2)
+             +(mathcal D beta_geo)/(2h^3)+5beta_geo^2/(4h^4).
+
+For a>=0 its part raising normal degree by a is
+
+ Q_a=(a+1)rho^a(mathcal D^2+K/4)
+   +a(a+1)rho^(a-1)beta_geo mathcal D
+   +a(a+1)rho^(a-1)(mathcal D beta_geo)/4
+   +5a(a-1)(a+1)rho^(a-2)beta_geo^2/24+k^2 1_(a=0).     (2.1)
+
+Zero-prefactor terms are omitted before powers are taken. This follows
+by the finite Taylor expansion of h^-2,h^-3,h^-4 at each requested
+degree. Every derivative acts on the entire expression to its right.
+
+Let v_1=(1,0),w_1=(0,1),v_2=(0,1),w_2=(-1,0). Start W_0=W_1=0.
+At degree l define the full source and full wall shifts
+
+ Gcal_l=-sum_(a=0)^(l-2)Q_a W_(l-2-a),
+ S_(i,l)=sum_(j<l)sum_(q=1)^j
+  [(partial_(w_i)^q W_j)(v_i)/q!]
+                      [t^(l-j+q)]f_i(s,t)^q.               (2.2)
+
+The bracket in the second line is coefficient extraction, not an
+asymptotic omission. Homogeneity and Taylor expansion in the displacement
+f_i w_i prove this formula directly. Let P_l be the harmonic-free
+inverse of Delta_perp: replace R2^q H_m or R2^q C_m in a source by
+R2^(q+1)H_m/[4(q+1)(m+q+1)] or its cosine counterpart. Applying
+Delta_perp gives the original source. Its denominators are positive
+integers; it has no top degree-l harmonic.
+
+Set c_l=-S_(1,l)-(P_l Gcal_l)(v_1). At odd l use
+
+ W_l=P_lGcal_l+c_l C_l
+       +[-S_(2,l)-(P_lGcal_l)(v_2)]H_l/sin(lpi/2).          (2.3)
+
+At positive even l use W_l=P_lGcal_l+c_l C_l+z_l H_l and impose
+
+ Rcal_l=Pi_l Gcal_l+l[S_(1,l)-sigma_l S_(2,l)]=0,
+ Pi_l F=int_0^(pi/2)sin(ltheta)F(cos theta,sin theta)dtheta,
+ sigma_l=(-1)^(l/2).                                      (2.4)
+
+Twice integrating the angular polynomial equation gives
+Pi_l Delta_perp W_l=l[W_l(v_1)-sigma_l W_l(v_2)], so (2.4) is
+necessary and sufficient for the remaining ray value. Equations
+(2.1)--(2.4) are a finite explicit recipe at every specified degree.
+They are used on the actual tower, not to assert realizability of an
+arbitrary set of free functions.
+
+A change z_j H_j at even j has complete next odd response
+-j z_j[a C_(j+1)+e H_(j+1)]. In Rcal_(j+2) its PDE contribution is
+K_j[tau z_j'+tau' z_j/2] and the two wall shifts contribute
+j(j+2)delta z_j, where K_j=j(j+2)/(j+1). This can be checked by
+Pi_(j+2) C_j=(j+2)/[2(j+1)]; the C_j part of -Q_0(z_jH_j) is
+j(2tau z_j'+tau' z_j), and the quadratic wall products cancel
+only after the odd response is restored. Consequently the actual row is
+
+ K_j T_j z_j+F_j[z_<j]=0,
+ T_j=tau partial_s+tau'/2+(j+1)delta.                       (2.5)
+
+F_j is precisely (2.2)--(2.4) at l=j+2 with z_j set to zero and ALL
+earlier coordinates and forced sections retained. It is a finite
+smooth linear differential expression in them. In particular it preserves
+their flatness at0, without estimating F_j/tau.
+
+To identify the delayed scalar source at every j, let Z=z_(j+2).
+With lower coordinates zero and A=z_j, use the averaged raw column
+
+ V_j=A H_j, V_(j+1)=-jA[a C_(j+1)+e H_(j+1)],
+ V_(j+2)=R2(PH_j+Q C_j)+B_j C_(j+2),
+ P=-[A''+(k^2+K/4-j^2tau^2)A]/[4(j+1)],
+ Q=j(2tau A'+tau'A)/[4(j+1)],
+ B_j=j[(f-b)/2+(j+1)ae]A.                                (2.6)
+
+Determine its entire V_(j+3) by (2.2)--(2.3), using both wall shifts.
+The residual (2.4) at j+4 defines a real operator mathcal R_j on A.
+It has order at most two: possible third/fourth derivatives occur only
+in Q_0 applied to the radial P,Q terms, with angular modes H_j,C_j;
+both have zero Pi_(j+4) projection. All remaining source and wall terms
+have at most two derivatives. This gives every coefficient of mathcal R_j.
+
+The first-wall convention differs at degree j+2 from (2.6) by
+
+    eta C_(j+2), eta=-j T_j A/[2(j+1)].                   (2.7)
+
+For l=j+2 this change has no next odd response: the first normal
+derivatives of C_l on both rays are zero and the next odd PDE sees only
+lower degrees. Its complete contribution to degree l+2 is
+
+ Dcal_l eta=-(l+2)/[2(l+1)]
+   {eta''+[k^2+K/4-l^2tau^2+l(l^2-1)(a^2+e^2)]eta}.       (2.8)
+
+Here the first part is the projection of -Q_0(eta C_l); the two second
+normal wall shifts contribute -l(l-1)(a^2+e^2)eta/2 before multiplication
+by l+2. No cubic first-normal shift or odd response is missing.
+
+Define G_j^raw to be the complete residual Rcal_(j+4) from (2.1)--(2.4)
+with z_j=z_(j+2)=0 and every earlier coordinate retained. Linearity,
+(2.7) and (2.8) yield the exact actual row operation
+
+ G_j=G_j^raw+Dcal_(j+2)F_j/[2(j+2)],
+ Rcal_(j+4)+Dcal_(j+2)Rcal_(j+2)/[2(j+2)]
+       =mathcal R_j z_j+K_(j+2)T_(j+2)z_(j+2)+G_j=0.       (2.9)
+
+The derivatives of F_j in this formula are part of the source, including
+all derivatives of its geometric multipliers. No lower source has been
+replaced by its leading coefficient.
+
+On I the accepted zero-arc computation gives mathcal R_j=kappa_j L_j,
+so (2.9) gives the exact forced equality L_j z_j=-G_j/kappa_j there.
+At0 their coefficient Taylor series also agree: every term distinguishing
+the full formula from tau=delta=0 contains tau,delta or their derivatives,
+all flat. Since the actual z_(j+2) is smooth, T_(j+2)z_(j+2) is flat.
+Taking ALL Taylor coefficients in (2.9) therefore gives (S3), with
+H_j=-G_j/kappa_j. This proves the full-source entrance to (S2).
+For j=n, all earlier coordinates are flat, so G_n and H_n are flat.
+For later j, G_j includes the earlier nonflat coordinates and must remain.
+
+## 3. Exact Taylor recurrence and no flat homogeneous solution
+
+For fixed even r, write C=s c(s), c(0)=c1!=0. On a short interval c
+never vanishes. Dividing L_r u=H by c, define smooth p,q,f by
+
+    (C'+(r+2)D)/c=1-M_r+s p(s),
+    q=E_r/c, f=H/c.
+
+The first quotient minus its constant value vanishes at0; its division
+by s is smooth by u(s)-u(0)=s int_0^1 u'(ts)dt. The equation becomes
+
+    s u''+(1-M_r+s p)u'+q u=f.                         (3.1)
+
+For Y=(u,su')^T, (3.1) is equivalent, off0, to
+
+ sY'=Acal(s)Y+s f e_2,
+ Acal(s)=[[0,1],[-s q,M_r-s p]],
+ Acal_0=[[0,1],[0,M_r]].                                 (3.2)
+
+Here e_2=(0,1)^T, a coordinate vector, not the geometric normal frame.
+If u is flat, Y is flat. If a nonzero homogeneous solution Y vanished
+at an interior point, its integral equation would force zero in a small
+interval: successive substitutions bound its supremum by
+K^m length^m/m! times that same supremum. Continuing adjacent intervals
+would give zero throughout the punctured interval. Thus a nonzero Y has
+nonzero norm there. On that interval
+
+    |d log|Y|/ds| <= ||Acal(s)||/|s| <= K_0/|s|.
+
+Integrating from s to a fixed s_* gives
+|Y(s_*)|<=constant*|s|^(-K_0)|Y(s)|. Flatness makes the right side tend
+to zero, a contradiction. This proves no nonzero flat homogeneous solution
+without an analytic regular-singular theorem. It also proves uniqueness
+for two smooth inhomogeneous solutions with the same full Taylor series.
+
+For the unnormalized equation, the coefficient of s^(j-1) in C u''
+and [C'+(r+2)D]u' involving u_j is
+[c1 j(j-1)+(c1+(r+2)D_0)j]u_j=c1 j(j-M_r)u_j.
+For u_l with l<j, the C and C' parts combine to
+[l(l-1)+(j+1-l)l]C_(j+1-l)u_l=j l C_(j+1-l)u_l.
+The remaining D,E_r,H terms are exactly (S2). This proves its complete
+coefficient formula, including all source jets, rather than only the
+coefficient of the highest wall derivative.
+
+## 4. Smooth sufficiency of the finite resonance; repeated roots retained
+
+Here is an elementary smooth-domain construction, included to avoid
+importing analytic Frobenius convergence or a formal-series realization.
+Choose an integer N>max(M_r,0). Recursively choose u_0,...,u_N satisfying
+(S2) for j<=N, including the resonance if it occurs. Let P(s) be the
+vector (P_u,sP_u') with P_u=sum_(j=0)^N u_j s^j. Its complete residual
+
+    Acal(s)P(s)+s f(s)e_2-sP'(s)=s^(N+1)R(s)             (4.1)
+
+has a smooth R. Indeed (S2) makes the first N coefficient equations
+vanish, and the first coordinate residual is identically zero. Finite
+Taylor division supplies the smooth factor; no infinite series is used.
+
+Seek Y=P+s^(N+1)Z. It must satisfy
+
+ sZ'=[Acal_0-(N+1)Id]Z+(Acal(s)-Acal_0)Z+R(s).           (4.2)
+
+For a bounded solution, the exact integral equation is
+
+ Z(s)=int_0^1 t^(N Id-Acal_0)
+                [(Acal(ts)-Acal_0)Z(ts)+R(ts)]dt.        (4.3)
+
+Here t^A means exp((log t)A) for a constant real matrix A. To verify
+the equation, differentiate t^((N+1)Id-Acal_0)Z(ts) and integrate
+from0 to1. Its limit at0 is zero. When M_r!=0, Acal_0 has the two
+distinct real eigenvalues0,M_r and is diagonalizable; the norm of the
+kernel is bounded by a constant times t^N+t^(N-M_r). When M_r=0,
+Acal_0^2=0 and the kernel is t^N[Id-Acal_0 log t]. Both are integrable.
+Thus the repeated root, including its logarithmic matrix kernel, is
+explicitly covered.
+
+On [-epsilon,0], the integral of the kernel norm times
+sup||Acal(s)-Acal_0|| tends to zero with epsilon. Choose it less than
+1/2. Starting Z_0=0 and iterating the right side of (4.3) gives a
+uniformly convergent series of differences, with ratio at most1/2.
+This proves existence and uniqueness of a continuous fixed point.
+
+The fixed point is smooth. One detailed justification is as follows.
+Each iterate is smooth. In the j-th derivative of its difference from
+the preceding iterate, the term containing the j-th derivative of the
+previous difference is multiplied by the SAME small coefficient
+Acal(ts)-Acal_0 and the kernel acquires an extra t^j. Its norm is still
+at most1/2. Every other product-rule term involves a lower derivative
+of that difference and a bounded derivative of Acal or R. If the lower
+derivative differences are summable in the uniform norm, the inequality
+d_(m+1,j)<=d_(m,j)/2+sum_(l<j)C_(j,l)d_(m,l) shows the j-th differences
+are summable after summing over m. Induction starting with j=0 proves
+uniform convergence of all derivatives. This also justifies every
+differentiation under the integrable kernel. It follows that Z is smooth
+and solves (4.2). For the latter implication put
+G=(Acal-Acal_0)Z+R. Differentiate (4.3) and integrate
+t^((N+1)Id-Acal_0) partial_t G(ts) by parts: the endpoint at0 is zero
+and the one at1 is G(s), giving
+sZ'=[Acal_0-(N+1)Id]Z+G(s). The first
+coordinate of (3.2) gives Y_2=sY_1', so Y_1=u solves (3.1).
+
+This smooth solution has the prescribed coefficients through N. All its
+later Taylor coefficients must satisfy (S2). Beyond N there is no zero
+diagonal, so these are determined. Two constructions with the same free
+data have identical full jets and differ by a flat homogeneous solution,
+which Section3 excludes. This proves the entire smooth-domain assertion.
+The interval [-epsilon,0] here is an auxiliary scalar parameter
+interval. When coefficients and forcing are supplied on both sides,
+the same construction works there too, but no extension theorem is
+needed for the stated one-sided domain. This construction does not
+extend a physical field across material or impose the zero-arc equation
+on the actual positive-side field.
+
+If M_r is not a positive integer, every j>=1 has nonzero diagonal and
+u_0 is the single free constant, including M_r=0. If M_r is a positive
+integer, all coefficients below M_r are affine functions of u_0 and H;
+F_(r,M_r)=0 is its exact finite affine restriction, u_(M_r) remains free,
+and all later coefficients are fixed. For H=0 this restriction is
+rho_r u_0=0. If rho_r!=0, u_0=0 and every coefficient below M_r is zero;
+a nonzero u_(M_r) gives order M_r. If rho_r=0, choosing (u_0,u_(M_r))
+as (1,0) and (0,1) gives the basis in the statement. If no resonance
+exists, the solution with u_0=1 has order0. No nonzero solution with
+both free data zero is possible by the no-flat argument.
+
+For flat H, all its source coefficients are zero. Set all free data
+to zero; every coefficient from (S2) is zero and the constructed
+solution is flat. It is unique among flat solutions. Adding every
+homogeneous solution gives all smooth solutions for this H. This is
+the precise flat-source domain statement; flat forcing does not remove
+the homogeneous endpoint constants.
+
+## 5. The actual rank-two branch and its endpoint power
+
+On I the leading real coefficient image has rank one or two. For two
+independent real solutions of the regular equation where C!=0 their
+Wronskian cannot vanish: its scalar law and interior ODE uniqueness
+otherwise make them constant multiples. The complex leading A in the
+rank-two case therefore has w=Im(conj(A)A') nowhere zero on I.
+
+Since C=s c(s), writing d0=D(0) gives D/C=d0/(c1 s)+mu(s) with smooth
+mu. Integrating w'/w=-C'/C-(n+2)D/C gives
+
+    w(s)=K |s|^(M_n-1)b(s), b(0)!=0, K!=0.              (5.1)
+
+The unit b is real and smooth; its sign can be put into K. A negative
+power is unbounded, and a nonnegative noninteger power has a divergent
+derivative at the first integer strictly above that power. Multiplication
+by a smooth nonvanishing unit does not remove that first singular term.
+Thus actual smoothness forces M_n-1 a nonnegative integer. The kernel
+classification now forces rho_n=0, since there are two independent
+smooth solutions. Every nonzero leading combination has order0 or M_n.
+
+In the basis of Section4 write A=a h_0+(r_0+i beta)h_M after one
+constant phase rotation, where a=A(0)>0 and beta!=0; otherwise the
+two real solutions would be dependent. This gives
+w=s^(M-1)[M a beta+O(s)]. Actual smoothness carries these Taylor
+coefficients to the positive side, so w has a fixed nonzero sign on
+each sufficiently small punctured side. Also Re A remains nonzero in
+the whole neighborhood. Consequently (Im A/Re A)'=w/(Re A)^2 has a
+strict fixed sign on the punctured positive interval, and every nonzero
+constant real phase combination of Re A,Im A has at most one zero there.
+
+If the leading image instead has rank one, a constant phase rotation
+makes its coefficient real on I. The other physical real phase is
+nonzero and has a finite later even normal origin m>n on this SAME I,
+by the finite-boundary-order entrance. Its leading equation is L_m A_m=0.
+Section4 applies separately to both coefficients. This justifies all
+distinct-origin alternatives without continuing independence through a
+different zero of C or asserting finite order of a selected coefficient
+merely from whole-field finite order.
+
+## 6. Complete positive-side transfer and the actual endpoint consumer
+
+On a component J of {tau!=0}, eliminate lower derivatives in (2.5)
+sequentially. For Z_<j=(z_2,...,z_(j-2))^T with already computed system
+Z_<j'=B_<j Z_<j, a derivative row is reduced by
+
+ E_(i,0)=the i-th coordinate row,
+ E_(i,a+1)=E_(i,a)'+E_(i,a)B_<j.                         (6.1)
+
+Substitute E_(i,a)Z_<j for each derivative z_i^(a) in the FULL F_j.
+The j-th row is then
+
+ z_j'=alpha_j z_j+sum_(i<j)b_(j,i)z_i,
+ alpha_j=-tau'/(2tau)-(j+1)delta/tau,
+ sum b_(j,i)z_i=-F_j/(K_j tau).                          (6.2)
+
+All coefficients are real smooth at interior points of J. This defines
+every off-diagonal term and retains every forced section. Ordinary
+first-order uniqueness follows from the successive-integral estimate
+used in Section3. On a compact subinterval the iterated-integral series
+for a fundamental matrix has its m-th term bounded by (K length)^m/m!
+and therefore converges. Constructing the solution of Psi'=-Psi B with
+identity initial value in the same way and differentiating Psi Phi gives
+the inverse. Thus the fundamental matrix and its inverse exist on compact
+subintervals, so the real rank of the two lower phase columns is constant
+on J. No endpoint norm is inferred from their interior invertibility.
+
+For an adjacent J=(0,beta), suppose the lower rank is zero. Both z_n
+then solve the same scalar homogeneous T_n equation, hence w=0 on J,
+contradicting (5.1) and its positive-side Taylor power. Suppose it is one.
+Choose a fixed nonzero real phase v annihilating ALL lower coordinates
+at one interior point. Uniqueness of the entire lower triangular system
+annihilates them throughout J, including every reconstructed lower
+section. Its g=z_n[v] solves T_n g=0. It cannot be identically zero,
+since the two phase values at degree n would otherwise have w=0 near0.
+It is nowhere zero on J. An independent phase has a least nonzero
+lower normal degree m<n on J; its f=z_m solves T_m f=0 and is nowhere
+zero. Both are smooth actual coefficients up to0, and f is flat there.
+
+Subtracting their logarithmic equations, then integrating, gives
+
+    g^(m+1)=c_J tau^((n-m)/2) f^(n+1), c_J!=0.           (6.3)
+
+All powers are integers, since m,n are even; the signs are included in
+c_J. In detail (m+1)g'/g-(n+1)f'/f=(n-m)tau'/(2tau).
+The right side of (6.3) is flat at0, so a smooth g could not have a
+finite nonzero first Taylor coefficient. It is flat. But the same
+actual combination has an independent homogeneous leading solution on
+I, where Section4 proves that no such nonzero solution is flat. This
+is the contradiction for an adjacent component.
+
+For a component J=(a,b) with 0<a<b sufficiently small, rank zero is
+again impossible. Rank one gives the same f,g,m and (6.3). Actual
+smoothness bounds f at a,b. Since tau(a)=tau(b)=0 and n>m, the equation
+forces g(a)=g(b)=0. Section5's strictly monotone phase ratio permits
+at most one zero of this fixed nonzero phase, a contradiction. No
+constant c_J is compared between different components.
+
+If there is no adjacent nonzero component but nonzero points approach0,
+there are complete components arbitrarily close to0: choose any zero
+point between0 and the right edge of the chosen neighborhood and then
+nonzero points still closer to0. Their components are bounded by zeros
+inside that neighborhood. Thus the actual zero-set geometry is fully
+covered. Rank two is required on every component of the stated types.
+
+For n=2 the lower matrix is empty, and for n=4 it has one row. Neither
+can have rank two. This proves the new same-origin n=2,4 restriction.
+For n=2 alone there is also a direct check: T_2 z_2=0 has no lower load,
+so w_2=0 on every nonzero-twist component. Such zeros approach0 and
+force the smooth w_2 flat at0, contradicting its finite order in (5.1).
+The n=4 proof above does not delete its nonzero order-two source.
+
+An exact adjacent-component smooth extension domain can be stated without
+an estimate: fix s_* in J and terminal even degree N. It consists of
+initial vectors c for which the complete fundamental solution
+Phi_N(s,s_*)c extends smoothly to0 and all coordinates below n are flat.
+The undivided reconstruction (2.1)--(2.4) then gives smooth sections.
+The actual two phase vectors lie in this domain. This is not a claim
+that arbitrary c are physical or that the singular transfer is bounded.
+In scalar notation its last coordinate is
+
+ z_n=h_n[c_n-int_(s_*)^s F_n/(K_n tau h_n)],
+ h_n=|tau|^(-1/2)exp(-(n+1)int_(s_*)^s delta/tau).         (6.4)
+
+Only the complete expression and its derivatives must have endpoint
+limits. The homogeneous and integral summands are never required to
+have separate limits.
+
+The two conormal maps, the complete first surviving load and the original
+source comparison are proved in SOURCE_COMPARISON.md, the continuation
+of this same whole proof.
+
+# Both original conormals and the complete surviving source comparison
+
+Complete B10 proof, Sections 7--12, continuing the preceding body.
+No new physical source is prescribed, and no regular-C endpoint theorem
+is applied at C(0)=0.
+
+## 7. Exact original-source conversion and finite-jet current powers
+
+Let q_i=partial_(nu_i)U_i on its own original wall. The zero trace on
+wall1 gives grad U_1=U_Y grad(Y-f_1) there. The inverse tube metric and
+U=h^-1/2 W give the exact conormal formula
+
+ q_1=mu_1 W_Y(s,r,f_1(s,r)),
+ mu_1=h^-1/2 sqrt(1+f_(1,r)^2
+             +h^-2[f_(1,s)+tau(r+f_1 f_(1,r))]^2).         (7.1)
+
+Wall2 uses the defining function X+f_2(s,Y), giving
+
+ q_2=mu_2 W_X(s,-f_2(s,r),r),
+ mu_2=h^-1/2 sqrt(1+f_(2,r)^2
+             +h^-2[f_(2,s)+tau(r+f_2 f_(2,r))]^2).         (7.2)
+
+Each h is evaluated on its wall. These multipliers are real positive
+and equal one at r=0; the signs are those of the actual normals into
+own fluid. Equations (7.1)--(7.2), together with the finite reconstruction
+in PROOF Section2, are a complete map from the normal tower to each
+original conormal source. Both walls, all tangential derivatives, all
+particular sections and the entire graph substitutions are retained.
+
+At a positive even degree j, the new z_j H_j contributes first
+j z_j r^(j-1) on wall1 and -j(-1)^(j/2)z_j r^(j-1) on wall2.
+Every other term of this coefficient involves earlier coordinates and
+their finite derivatives. On a nonzero-twist component reduce those
+derivatives by (6.1), with all their geometric coefficients retained.
+This gives exactly a_i=P_i Z for the odd conormal coefficient vectors,
+with P_i real lower triangular and diagonal j or -j(-1)^(j/2).
+Interior invertibility and equality of the two-phase ranks follow.
+There is no statement that P_i or P_i^-1 stays bounded at0. Independently
+of that divided representation, (7.1)--(7.2) show directly that all lower
+conormal coefficients are flat at0 whenever the corresponding lower
+sections are flat.
+
+On I the accepted zero-arc sections, with the arbitrary successor kept,
+are
+
+ W_n=A H_n, W_(n+1)=-nA[a C_(n+1)+e H_(n+1)],
+ W_(n+2)=R2 P H_n+n[-b+(n+1)ae]A C_(n+2)+Z H_(n+2),
+ P=-[A''+(k^2+K/4)A]/[4(n+1)].                          (7.3)
+
+These are the sections in accepted13151, not a leading-harmonic
+replacement for the complete field. Substituting them into (7.1)--(7.2)
+proves (S6): all other coefficients at these orders are real multiples
+of A. There is no extra A' term; the exact trace-normal identity has
+already included the longitudinal part of the wall normal.
+
+For q=sum_l a_l r^l, direct multiplication gives
+
+ Im(conj(q)q_r)=sum_(i<j)(j-i)Im(conj(a_i)a_j)r^(i+j-1),
+ Im(conj(q)q_s)=sum_(i,j)Im(conj(a_i)a_j')r^(i+j).         (7.4)
+
+The coefficients at n-1,n are collinear. At n-1,n+1, use
+Im(conj(A)P)=-w'/[4(n+1)]. The original conormal determinants are
+
+ D_1^(n)=Im(conj(a_(1,n-1))a_(1,n+1))
+       =n(n+2)Im(conj(A)Z)-n^2 w'/[4(n+1)],
+ D_2^(n)=Im(conj(a_(2,n-1))a_(2,n+1))
+       =-n(n+2)Im(conj(A)Z)-n^2 w'/[4(n+1)].             (7.5)
+
+Twice these give the transverse coefficient (S7). The longitudinal
+coefficient is n^2w on BOTH walls. For M>=2, writing
+w=s^(M-1)b_*(s), b_*(0)=omega, gives
+
+ [r^(2n-2)]Im(conj(q_i)q_(i,s))
+                         =n^2 omega s^(M-1)+O(s^M),
+ D_1^(n)+D_2^(n)=-n^2(M-1)omega s^(M-2)/[2(n+1)]
+                                                    +O(s^(M-1)). (7.6)
+
+For M=1 use the exact sum -n^2 b_*'/[2(n+1)]. Their difference is
+2n(n+2)Im(conj(A)Z), with no assumption on Z(0). At0 the whole
+coefficient equations remain true modulo flat functions from lower
+states on the positive side. Thus their printed leading Taylor
+coefficients are those of the actual sources on both sides.
+
+After the constant phase rotation in Section5, the derivatives of
+Im A of orders below M vanish and its M-th derivative is beta M!.
+The conormal multipliers at order n-1 are exactly n and -n sigma;
+lower contributions are flat. Their squares prove (S8). Equivalently,
+using actual, unnormalized wall derivatives, the determinant of
+partial_r^(n-1)q_i and partial_s^M partial_r^(n-1)q_i at (0,0) is
+
+        ((n-1)!)^2 n^2 (M-1)! omega !=0.                 (7.7)
+
+This is a finite-jet original-source consumer with its full new
+endpoint vanishing power. It is not a selected-coefficient application
+of whole-field finite order: its nonflatness was proved using the
+singular equation itself.
+
+There is an important ordering distinction. When M is large, the actual
+Z term in (7.5) may contribute to the total current at a lower total
+degree than s^(M-1)r^(2n-2). Neither (7.6) nor (7.7) declares the shown
+term to be the first TOTAL jet of the full source/current. It is the
+specified normal coefficient and tangential jet, which suffices for
+the asserted determinant restriction.
+
+For distinct origins, subtract A_m L_n A_n from A_n L_m A_m. Their
+potential difference is (m-n)[(n+m+4)B+D'/2], and their first-derivative
+terms split into (n+m+4)D W_nm/2+(m-n)D Q'/2. This gives the entire
+forced law (S9), with no term discarded. Multiplication by the actual
+real conormal factors c_(i,n)c_(i,m) preserves it. Formula (7.4) gives
+the two mixed current coefficients in the statement. Taking the first
+Taylor powers of A_n,A_m proves the claimed orders for Q and, when
+they differ, W_nm. If the powers agree, that Wronskian coefficient
+cancels and is not used as a rank test. The transverse Q term survives.
+
+## 8. Entire order-four load, without deleting its order-two state
+
+This explicit base case also explains why the n=4 endpoint argument
+cannot simply set its lower source to zero. On a selected nonzero
+component put u=z_2, v_geo=(f-b)/2, V0=k^2+K/4 and
+
+ xi1=x'-tau y, xi2=y'+tau x,
+ eta1=xi1'-tau xi2, eta2=xi2'+tau xi1,
+ S=x xi2+y xi1, E0=x xi1-y xi2, T0=x eta2+y eta1,
+ F_H=u''-4tau^2 u, F_C=-2(2tau u'+tau'u),
+ P=-[u''+(V0-4tau^2)u]/12,
+ Q=(2tau u'+tau'u)/6,
+ J2=2(v_geo+3ae)u.                                      (8.1)
+
+The complete lower sections are
+
+ W2=u H2, W3=-2u(a C3+e H3),
+ W4=R2(PH2+QC2)+J2 C4+z4 H4.                            (8.2)
+
+The actual homogeneous row T2u=0 implies Q=-delta u, so both ray
+values hold. To retain the entire fifth section set
+
+ Da=(au)'-3tau eu, De=(eu)'+3tau au,
+ Ua=(au)''-9tau^2 au-3[2tau(eu)'+tau'eu],
+ Ue=(eu)''-9tau^2 eu+3[2tau(au)'+tau'au],
+ SplusC=2(Ua+V0 au)+yF_H-xF_C+xi2 u'
+                                  +2tau xi1 u+(Ky+eta2)u/4,
+ SplusH=2(Ue+V0 eu)-xF_H-yF_C-xi1 u'
+                                  +2tau xi2 u-(Kx+eta1)u/4,
+ SminusC=-yF_H-xF_C-xi2 u'+2tau xi1 u-(Ky+eta2)u/4,
+ SminusH=-xF_H+yF_C-xi1 u'-2tau xi2 u-(Kx+eta1)u/4,
+ P5=R2(SplusC C3+SplusH H3)/16
+                         +R2^2(SminusC C1+SminusH H1)/24,
+ T1=2[(-c+3eb-3a^3)u-aP],
+ T2w=2[(-g-3af-3e^3)u-eP],
+ W5^0=P5+[T1-P5(v_1)]C5+[-P5(v_2)-T2w]H5,
+ W5=W5^0-4z4(a C5+e H5),
+ Z1=SplusH/2-SminusH/6-5T2w,
+ Z2=5T1-SplusC/2-SminusC/6.                              (8.3)
+
+The last response is part of the actual state, not a freely suppressed
+column. The complete degree-six lower-wall difference and source are
+
+ Sigma=2(d_1-d_2)u+12(a^2b-e^2f)u-6(ec+ag)u
+       +2ae(a^2+e^2)u+2P(b-f)-6J2(a^2+e^2)+aZ1-eZ2,
+ VJ=J2''+(V0-16tau^2)J2,
+ Zop=xUa-yUe+xi1 Da-xi2 De+[(Kx+eta1)a-(Ky+eta2)e]u/4,
+ G=xyF_H+S u'+7tau E0 u+Kxy u/4+T0 u/4+5xi1xi2 u/12
+                     +(7/2)(2tau u'+tau'u)(x^2-y^2),
+ F4=6[Sigma-VJ/10+Zop/5+G/15],
+                (24/5)T4 z4=-F4.                       (8.4)
+
+These are the complete n=2 raw formulas of accepted352e15, specialized
+with every summand retained; applying the polynomial identities of
+PROOF Section2 gives the same result. The zero cosine mode is included:
+its projection against sin(6theta) is 1/3. There is no singular n-2
+denominator. At0 the Taylor quotient is F4=(4/5)L2u, but (8.4), not
+that quotient, must be used before dividing by tau on the positive side.
+
+In the n=4 rank-two endpoint test u is flat at0 and can be nonzero on
+the right. The proof did not infer F4/tau small. It annihilated the
+complete one-dimensional lower phase state on a component, then used
+the other lower phase and the exact identity (6.3). Thus every term of
+(8.4) was present before the legitimate constant-phase cancellation.
+
+### 8.1. The separate actual distinct-origin (2,4) exclusion
+
+This argument is not an application of the same-origin rank test.
+Suppose the two actual real phases, after a single constant phase
+rotation, have first nonzero sections at2 and4 on I. Then
+z2=a(s) is real on I, and z4=c(s)+i b(s), with a,b nonzero real
+leading amplitudes of those two actual phases. The real c is its entire
+actual forced coefficient, not prescribed zero. The leading equations
+are L2 a=0 and L4 b=0. Section4 proves that a and b have finite orders
+u and v at0. Therefore
+
+    Delta=Im(conj(z2)z4)=ab
+         =a_u b_v s^(u+v)+O(s^(u+v+1)), a_u b_v!=0       (8.5)
+
+on I. Its actual smooth extension has the same nonzero finite Taylor
+coefficient, and so Delta is nonzero throughout a sufficiently small
+positive punctured interval. In particular z2 is nonzero there.
+
+On every nonzero-twist component, the COMPLETE rows (8.4) reduce to
+z2'=alpha2 z2, z4'=alpha4 z4+b42 z2 with a real b42. The latter
+coefficient contains every term of F4; the reduction is valid because
+all derivatives of z2 are real multiples of z2. Differentiation gives
+Delta'=(alpha2+alpha4)Delta, while (|z2|)'=alpha2 |z2|.
+Consequently
+
+    3Delta'/Delta-8(|z2|)'/|z2|=tau'/tau,
+    Delta^3=c_J tau |z2|^8, c_J!=0.                     (8.6)
+
+The equality is an integer-power identity; |z2|^8=(conj(z2)z2)^4 is
+smooth up to every endpoint. On an adjacent component the right side
+is flat at0 since tau is flat and z2 is bounded. Equation (8.5) makes
+Delta^3 nonflat, a contradiction. On a complete component with positive
+endpoints a,b sufficiently near0, (8.6) instead gives Delta(a)=Delta(b)=0,
+contradicting its nonvanishing on the positive punctured neighborhood.
+The same zero-set dichotomy as PROOF Section6 guarantees one of these
+cases. This proves the distinct-origin (2,4) exclusion.
+
+Combining it with the same-origin n=2,4 test exhausts all possible
+two-dimensional physical phase filtrations whose origins are both at
+most4. Hence at least one actual real phase must first appear at degree
+at least6. Origins (2,m), (4,m), or (n,m) with m>=6, and same-origin
+rank two at n>=6, remain separate alternatives. Their lower forcing
+does not cancel from every relevant determinant.
+
+### 8.2. The common first-block flat-current necessity
+
+In fact the same COMPLETE first two rows force all three quantities
+w2=Im(conj(z2)z2'), w4=Im(conj(z4)z4') and Delta=Im(conj(z2)z4)
+to be flat at0. This explains their common obstruction without treating
+the later distinct-origin test as an instance of the same-origin test.
+
+The first row is homogeneous, so w2 is zero wherever tau!=0. Such
+points approach0. A smooth function with a first nonzero Taylor term
+cannot have those zeros, proving w2 flat. If Delta were nonflat, it
+would be nonzero on the small positive punctured interval. The complete
+two-row calculation (8.6) would apply on every component there, regardless
+of its values on I. The adjacent/complete-component argument in
+Section8.1 would force flatness or an interior-neighborhood zero, a
+contradiction. Thus Delta is flat too.
+
+Suppose w4 were nonflat. Then z4 has a nonflat Taylor coefficient; choose
+a constant phase so its real part has a finite first nonzero coefficient
+and hence is nonzero on the positive punctured interval. The ratio of
+its imaginary and real parts has derivative w4/(Re z4)^2 and is strictly
+monotone there. On a component with z2 identically zero, the homogeneous
+T4 row would give w4=0, impossible. Otherwise z2 has one fixed phase
+on that component. In its phase basis write f=Re z2, g=Im z4. Its
+entire lower forcing is a real multiple of f, so T2f=T4g=0. The
+function g cannot vanish identically since w4!=0, and (6.3) gives
+g^3=c_J tau f^5. At an adjacent endpoint this forces g flat; then
+w4=Re(z4)g'-g(Re z4)' is flat, a contradiction. At two positive
+component endpoints it gives two zeros of g, contradicting the strictly
+monotone phase ratio. This proves w4 flat. The complete original F4
+was reduced, not removed, in taking its imaginary part in this basis.
+
+For the source assertion in (S5b), a smooth complex germ z with nonflat
+Taylor series and flat Im(conj(z)z') has one constant real phase in its
+entire Taylor series. Indeed rotate its first nonzero coefficient to
+be real, at order p. If its imaginary series had a first nonzero term
+at order q>p, the current would have nonzero leading coefficient
+(q-p) times the product of those two coefficients at degree p+q-1,
+contradicting flatness. Apply this separately to z2 and z4 when their
+series are nonzero. Flat Delta makes the two lines agree if both are
+nonflat; if one is flat the other determines the line. Every coefficient
+of W2,W3,W4,W5, and hence of a_(i,1),a_(i,2),a_(i,3),a_(i,4), is a real smooth
+linear differential expression in z2,z4. Real operations preserve that
+common line modulo flat germs. This proves the source-jet conclusion
+on both walls and retains every forced lower derivative. No statement
+is made that these source functions have constant phase off the endpoint
+or that the higher complete source has rank one.
+
+## 9. First full surviving source: n=6
+
+At n=6 there are two lower coordinates u=z2 and v=z4. Keep the full
+W2,...,W5 in (8.2)--(8.3), including v and its entire odd response.
+The degree-six and degree-seven particular sections with z6=0 are
+exactly
+
+ Gcal6=-Q0 W4-Q1 W3-Q2 W2,
+ W6^0=P6 Gcal6+[-S_(1,6)-(P6Gcal6)(v_1)]C6,
+ Gcal7=-Q0 W5-Q1 W4-Q2 W3-Q3 W2,
+ W7^0=P7 Gcal7+[-S_(1,7)-(P7Gcal7)(v_1)]C7
+                   +[-S_(2,7)-(P7Gcal7)(v_2)]H7/sin(7pi/2). (9.1)
+
+Each S in (9.1) is the full finite binomial sum (2.2), using W6^0
+where needed. The complete first surviving load is the following
+single finite expression:
+
+ F6=Pi8[-Q0 W6^0-Q1 W5-Q2 W4-Q3 W3-Q4 W2]
+                           +8[S_(1,8)^0-S_(2,8)^0].       (9.2)
+
+The superscript means use W2,...,W7^0, not a truncated wall sum.
+Formula (2.2) expands it with all graph coefficients up to degree7.
+Equations (2.1), (2.2), (8.1)--(8.3), and (9.1)--(9.2) are a
+checkable finite recurrence for EVERY coefficient of F6. It uses at
+most derivatives through order6 of u and order4 of v before projection,
+with the actual curvature, twist, k and wall coefficients. No remainder
+or unknown forcing is hidden in its definition. Adding A=z6 restores
+A H6 and -6A(a C7+e H7); their combined residual is K6 T6 A,
+K6=48/7. The degree-eight free harmonic z8 has no contribution here.
+
+For a completely explicit finite rule for the reduced b coefficients,
+write (8.4) as a sum of real coefficient functions times u^(a) and
+(9.2) as sum p_a u^(a)+sum q_a v^(a), with finite sums. Let
+
+ d_0=1, d_(a+1)=d_a'+alpha2 d_a,
+ b42=-[sum (coefficient of u^(a) in F4)d_a]/(K4 tau),
+ B4=[[alpha2,0],[b42,alpha4]],
+ e_(u,0)=(1,0), e_(v,0)=(0,1),
+ e_(h,a+1)=e_(h,a)'+e_(h,a)B4,
+ (b62,b64)=-[sum p_a e_(u,a)+sum q_a e_(v,a)]/(K6 tau).   (9.3)
+
+This is the full forcing map in (S10). Coefficients involving tau may
+be divided only at interior component points. Derivatives of these
+coefficients are included in the recurrence. It is not a uniform
+endpoint estimate or a replacement by principal coefficients.
+
+Set Delta=Im(conj(u)v), D26=Im(conj(u)A), D46=Im(conj(v)A).
+Differentiate them using the three COMPLETE rows (S10). The results are
+
+ Delta'=(alpha2+alpha4)Delta,
+ D26'=(alpha2+alpha6)D26+b64 Delta,
+ D46'=(alpha4+alpha6)D46+b42 D26-b62 Delta,
+ w_A=-b62 D26-b64 D46.                                  (9.4)
+
+All off-diagonal source terms are visible. The conormal matrices from
+Section7 have determinants8 and -8 on the u,v block. Thus the two
+ORIGINAL lower-source determinants are 8Delta and -8Delta, proving
+(S11). Rank transfer makes Delta nonzero on every component under
+consideration. The actual lower coefficients and their conormals are
+flat at0; hence these nonzero determinants are flat there. The law
+integrates exactly on each component to
+
+ Delta_i(s)=Delta_i(s_*)|tau(s_*)|/|tau(s)|
+                    exp(-8 int_(s_*)^s delta/tau).        (9.5)
+
+No component constant is required to agree with a different component.
+
+For completeness, the ORIGINAL transverse and longitudinal currents on
+each wall have the following lowest possible normal coefficients:
+
+ Im(conj(q_i)q_(i,r))=2Delta_i r^3+O(r^4),
+ Im(conj(q_i)q_(i,s))=-2(delta/tau)Delta_i r^4+O(r^5).     (9.5a)
+
+Indeed a_(i,1)=2u, a_(i,2) is a real multiple of u, and
+a_(i,3)=c_(i,4)v+p_i u with c_(1,4)=4,c_(2,4)=-4 and real p_i after the COMPLETE
+interior lower reduction. All lower current terms therefore vanish.
+The r^3 transverse term is 2Im(conj(a_(i,1))a_(i,3)). The r^4
+longitudinal term is
+Im(conj(a_(i,1))a_(i,3)'+conj(a_(i,3))a_(i,1)')
+=(alpha4-alpha2)Delta_i=-2(delta/tau)Delta_i.
+Derivatives of p_i and the complete b42 source multiply |u|^2 and are
+real, so their cancellation here has been accounted for. By the direct
+undivided conormal map, this coefficient extends as a smooth flat
+function at0. This assertion concerns the product in (9.5a), never a
+separate bound on delta/tau.
+
+The first-two-row identity Delta^3=c_J tau |u|^8 also follows here
+by exactly the calculation in (8.6). In the n=6 same-origin case both
+Delta and u are flat at0, so it supplies a necessary relation without
+the nonflat determinant contradiction used in Section8.1.
+
+Since u,v are independent real columns, A=x_0u+y_0v uniquely with
+x_0=-D46/Delta,y_0=D26/Delta. The complete coordinate equations are
+
+ x_0'=(alpha6-alpha2)x_0+b62-b42 y_0,
+ y_0'=(alpha6-alpha4)y_0+b64.                             (9.6)
+
+Direct multiplication gives
+
+ Im(conj(A)A')
+ =Delta[x_0y_0'-y_0x_0'+(alpha4-alpha2)x_0y_0-b42 y_0^2]
+ =Delta(x_0 b64-y_0 b62).                                (9.7)
+
+Thus (9.7) evaluates the proposed comparison, rather than merely
+pointing to division by a flat function. In the actual same-origin
+branch w_A=s^(M6-1)(omega+O(s)), omega!=0. A flat Delta cannot make
+the right side small because its COMPLETE coefficient is exactly
+w_A/Delta. For every integer N>=0,
+
+ |s|^N |x_0 b64-y_0 b62| -> infinity                     (9.8)
+
+along the relevant component points tending to0. To check this claim,
+use |w_A|>=c |s|^(M6-1) and flatness |Delta|<=C_L|s|^L with
+L>N+M6-1, increasing L once more if necessary. The constants are
+for the fixed actual smooth fields, not chosen uniformly over pairs.
+
+On the other hand, the undivided row gives the FULL source identity
+
+    Im(conj(A)F6)=-K6 tau w_A
+            =-(48/7)tau s^(M6-1)(omega+O(s)).             (9.9)
+
+Both sides are flat at0. In fact F6 itself is flat, since every earlier
+section is flat and its finite construction is smooth before division.
+Equations (9.8)--(9.9) are compatible. They exhibit the precise
+amplification and compensating source left by this method. They do NOT
+construct such a physical pair or prove that the necessary conditions
+are jointly realizable by a complete physical solution. They also do
+not supply an opposite bound on any actual source quantity.
+
+For n>6, the same complete finite construction yields the exterior-square
+minor equation D'=B_<n D+D B_<n^T for the actual lower phase matrix,
+and the last current row is always
+K_n tau w_n=-Im(conj(z_n)F_n). All source coefficients remain those of
+(2.1)--(2.5), (6.1). At least one lower conormal minor must be nonzero
+on each relevant component, but every such minor is flat at0. No claim
+that a particular two-row minor stays nonzero is made beyond the n=6
+case, where there are exactly two lower rows.
+
+## 10. The full original relative source and why it adds no opposite bound
+
+This paragraph records the global source accounting without importing
+the regular-C small-radius estimates or reusing them as another physical
+constraint. Let U_i^0 be zero in D_i and equal U_i in G_i. Zero wall
+trace gives U_i^0 locally H^1. Integration by parts against a compact
+smooth test function gives
+
+ (Delta+k^2)U_i^0=q_i delta_(Gamma_i).
+
+The sign is plus because the exterior-domain boundary normal is -nu_i.
+Set w_rel=U_1^0-U_2^0 and S=q_1 delta_(Gamma_1)-q_2 delta_(Gamma_2).
+Equal data give w_rel=0 outside a ball, so it is compactly supported
+and Lw_rel=S, L=Delta+k^2. In hidden common fluid its value is U_1-U_2;
+it is not declared zero. In a one-material/other-fluid region it retains
+the corresponding own field. This zero extension asserts no PDE in
+material for either original field.
+
+For any smooth cutoff chi_R near gamma(0), the EXACT equation is
+
+ L(chi_R w_rel)=S_R+f_R,
+ S_R=chi_R S,
+ f_R=2 grad chi_R dot grad w_rel+(Delta chi_R)w_rel.        (10.1)
+
+For every entire Helmholtz test phi, distributional integration by parts
+gives <S_R,phi>=-<f_R,phi>. Also <S,phi>=0, hence the complete
+complementary original source S_R^out=(1-chi_R)S obeys
+
+    <S_R^out,phi>=-<S_R,phi>.                            (10.2)
+
+Both annular commutator terms and all hidden-fluid values are present.
+With plane tests exp(-ik omega dot(x-gamma(0))), (10.2) says the exact
+radiation columns of the complementary source are the negatives of the
+local columns, for each of the two real phases. Their four-column Gram
+matrix is [[G_R,-G_R],[-G_R,G_R]], with the actual full local Gram G_R.
+This equality is independent of the order M and supplies compensation,
+not an independently smaller complementary source.
+
+The accepted regular-C moments involving A(0),A'(0) have a determinant
+proportional to w(0); this quantity is zero here whenever M>1. It would
+be invalid to obtain a new full-radiation exponent by replacing w(0)
+with omega and shifting its power of R. The arbitrary actual Z and
+later sections can contribute at earlier TOTAL orders, as (7.5) shows.
+The valid new powers computed here are the specified conormal coefficients
+and mixed tangential-normal determinants (7.6)--(7.7). A new radiation
+asymptotic would have to apply the ENTIRE maps (2.1)--(2.4), (7.1)--(7.2)
+through the required total degree before taking a limit; none is assumed.
+Even if such a local moment were nonzero, (10.1)--(10.2) already retain
+its exact original-source and commutator compensation.
+
+## 11. Optional exact straight-arc check and retained resonances
+
+If the original arc is straight, x=y=0, the actual definitions give
+D=-C' and V=k^2 C. Hence M_r=r+2 and
+
+ L_r u=C u''-(r+1)C'u'
+           +[(r+1)(r+3)B-(r+1)C''/2+k^2 C]u.             (11.1)
+
+The full recurrence (S2) still includes every derivative of B,C and
+the source. No value of these functions is freely prescribed. As an
+exact CONDITIONAL subcase only, if the actual functions also obey
+C=c1 s and B=0 on I, then (11.1)/c1 is
+s u''-(r+1)u'+k^2 s u. Its homogeneous recurrence is
+
+    j(j-M_r)u_j+k^2u_(j-2)=0, u_(-1)=u_(-2)=0.           (11.2)
+
+Here M_r=r+2 is positive even. Before j=M_r all odd coefficients
+vanish, and the even recurrence gives
+
+ rho_r=c1*k^(M_r)/[4^(M_r/2-1)((M_r/2-1)!)^2] !=0.       (11.3)
+
+Indeed u_(2h)=k^2 u_(2h-2)/[2h(M_r-2h)] for 1<=h<M_r/2;
+the resonance is c1 k^2 u_(M_r-2). This evaluates its ENTIRE coefficient
+in that exact subcase. The scalar smooth kernel has dimension one and
+order M_r. It forbids same-origin rank two at every r in that subcase,
+while still leaving different physical normal origins. It does not
+realize the subcase geometrically or conclude a general pair exclusion.
+
+## 12. Result of the complete comparison
+
+The paid implication is the singular smooth-domain/resonance restriction
+and the extension of the actual lower-source rank theorem to simple-C
+endpoints, including same-origin n=2 and n=4 and the separately proved
+distinct-origin (2,4) exclusion. The first remaining actual
+block n=6 is fully displayed in (8.1)--(9.3), its original conormal
+determinants in (9.4)--(9.5), and its evaluated comparison in (9.7)--(9.9).
+An exclusion of that block requires an independent restriction on this
+full forced source or on its complete geometry. Such a restriction has
+not been proved. Other different later origins remain independently possible
+under these necessary conditions. General N/X/CB/SC remain OPEN.
+
+## 13. Direct predecessors and inherited analytic source interfaces
+
+The direct mathematical predecessors of this whole proof are precisely
+13151e527ea18cb0, 352e15c5acb74e86, e134fee5ad2d6fa8 and
+2c98210dc59fde04. Their respective uses are the complete zero-arc
+operator/current/interval alternatives; the undivided operator and full
+finite tower including tau-flat implies delta-flat; the lawful common
+exposed own-fluid jet; and finite full boundary order for each nonzero
+actual real phase. The regular-C facts d7d67e80115d22f9 and
+c199c6b3b0cd3c89 identify overlapping algebra and excluded scope
+transfers, but are not additional premises of this proof. All algebra
+needed here is reconstructed in Sections 2 and 7--11. No independent
+review, source-memory claim, or MAIN26 advice is a proof premise.
+
+For traceability, the standard analytic interfaces inherited through
+these accepted facts are recorded here with their original locations.
+They establish no extra singular scalar theorem or physical source
+estimate. The following statements are paraphrases in explicit notation.
+
+### 13.1. Analyticity and continuation in an actual open fluid
+
+Source identifier HunterPDE2: John K. Hunter, Notes on Partial Differential
+Equations, Chapter 2, Theorem 2.10 and Corollary 2.11, printed pp.24--25,
+author-hosted https://www.math.ucdavis.edu/~hunter/pdes/ch2.pdf; no arXiv ID.
+A twice continuously differentiable harmonic function on an open subset
+of Euclidean space is real analytic there. On a connected open set, two
+harmonic functions with identical derivatives of every order at one
+interior point agree throughout the set. The proof bounds Taylor
+remainders by geometric decay on smaller balls and then uses the
+open-and-closed set of equality of all derivatives.
+
+For a real Helmholtz component u on an actual fluid, exp(kt)u(x) is
+harmonic on that fluid times the real t-axis. This yields interior
+analyticity and connected continuation there. Applied to U_1-U_2 it
+propagates the exterior-ball equality only through E. It does not
+identify a hidden fluid component or continue either field through
+material. Finite boundary order itself is the separate internal result
+2c98210dc59fde04, not a theorem attributed to Hunter.
+
+### 13.2. Smoothness of an existing own-fluid Dirichlet solution
+
+Source identifier HunterPDE4: Hunter, Notes on Partial Differential
+Equations, Chapter 4, (4.34)--(4.35), Theorems 4.28, 4.30 and 4.31,
+printed pp.114--116, https://www.math.ucdavis.edu/~hunter/pdes/ch4.pdf;
+no arXiv ID. Let a be real symmetric and uniformly positive definite,
+and let m be a nonnegative integer. If a has C^(m+1) coefficients,
+f belongs to H^m, and u in H^1 weakly solves -div(a grad u)=f, then
+u belongs to H^(m+2) on every compactly contained subdomain. On a bounded
+C^(m+2) domain, the same conclusion holds up to its boundary when
+u belongs to H_0^1. The estimates retain both the H^m norm of f and
+the L^2 norm of u. The m=0 boundary case is Theorem 4.30; Theorem 4.31
+gives the higher orders.
+
+Here a is the identity before smooth boundary flattening. Localize the
+existing zero-trace field inside a bounded smooth truncation of its own
+fluid, put its k^2 u term and cutoff commutators on the right, and
+bootstrap. The cutoff vanishes at the artificial outer boundary.
+No spectral nonresonance or inverse Dirichlet operator is required.
+Only the actual fluid side gains smooth boundary jets.
+
+### 13.3. Outgoing asymptotics and equality outside a containing ball
+
+Source identifier CWGLS2012: S. N. Chandler-Wilde, I. G. Graham,
+S. Langdon and E. A. Spence, Numerical-asymptotic boundary integral
+methods in high-frequency acoustic scattering, Acta Numerica 21 (2012),
+DOI 10.1017/S0962492912000037, (2.9), Lemmas 2.5 and 2.7,
+printed pp.104--106, https://purehost.bath.ac.uk/ws/files/9253575/acta_numerica_final.pdf.
+In three dimensions an exterior Helmholtz solution satisfying the
+uniform Sommerfeld condition partial_R u-iku=o(R^-1) has a smooth
+far field with u(R omega)=exp(ikR)[F(omega)+O(R^-1)]/R uniformly
+in omega. On a connected Lipschitz exterior, such a C^2 solution is
+zero if its squared L^2 norm on spheres tends to zero.
+
+Apply the latter result first outside a ball containing both obstacles.
+Equal FF4 far fields make the difference O(R^-2), hence its sphere
+L^2 mass tends to zero. The paper's F equals the present F/(4pi).
+Section 13.1 then gives equality on E. This avoids any assumption that
+the entire boundary of E is Lipschitz. The cited paper refers to
+Colton--Kress for these proofs; no fresh reading of that book is claimed.
+
+The original source locations and hypotheses above were checked during
+this round. The direct mathematical entrances remain the four accepted
+facts. Sections 3--4 prove the new smooth singular scalar existence,
+every resonance and no-flat uniqueness internally. Sections 6 and 10
+prove the required interior transport construction and relative-source
+integration identities. No analytic Frobenius theorem, Borel theorem,
+uniform divided-flat-source estimate or source-realizability theorem
+is used.
