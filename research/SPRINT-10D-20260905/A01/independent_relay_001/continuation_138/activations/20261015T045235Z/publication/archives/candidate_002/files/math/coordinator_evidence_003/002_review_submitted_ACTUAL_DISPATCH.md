@@ -1,0 +1,4 @@
+{
+  "action": "steer",
+  "text": "The exact full packet002 passed byte/provenance screening and was submitted once to existing native /verify at about 06:37Z. Exactly one native verifier is now in flight, so do not activate helper/Horizon/other models. Actual packet hashes: S 4df7710f1c3388b1d50f8fd613899ecca5793bb3161eb619b71c05f1417cba52; P 07160da7b0e4de73b6176d5bddda194389a9e5d4a0ef2e7cca6e8af35badeb9c; deps 986d19086794e31ae0119ebc195598a86661a140a4cf287e855a07169f07dfdf. No actual verdict yet. Preserve all002bytes. Continue a bounded hostile check of the submitted curve lemma, especially the closed-component construction and extended-value subharmonic comparison; save any defect separately. No need to manufacture a second novelty target. Once this check is saved, wait/return a checkpoint for the actual verdict rather than creating new roles or restarting any old Goal. T0 and hard end unchanged."
+}
