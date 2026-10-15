@@ -1,0 +1,13 @@
+# Conditional complete-wall ruling audit
+
+AUTHOR_RESEARCH, not independently accepted. Assumes the actual full-field holomorphy and H, which must be proved separately.
+
+On real coordinates X:(1,infinity)xS² -> R³\Sigma, suppose the actual wall supplies W=0 and dW=q_D nu transported through an invertible real Jacobian, with q_D!=0. A constant phase makes Re(e^-itheta W) have nonzero real differential. Its analytic real zero hypersurface contains the C-infinity wall and equals it locally by equal-dimensional graph uniqueness. Complexify its TWO real parameters. W and full Wsharp vanish there by successive one-variable identities, so the complex two-dimensional germ lies in both zero sets. Because dW!=0, this germ is the full smooth local hypersurface {W=0}; this last equality is necessary before taking arbitrary ruling sections.
+
+At real omega0 != +/-d the two isotropic directions ell_+,ell_- span T_omega Q, and d.ell_+/- !=0. If W_xi=0, some ell has d_omega W(ell)!=0. On Omega x L, W=0 is a regular curve with xi a local parameter; because this is inside the just-identified hypersurface, Wsharp also vanishes. C140's radius lemma would force xi constant, a contradiction. If W_xi!=0, both sections are regular graphs xi(mu); applying the radius lemma forces both tangential derivatives d_omega W(ell_+/-) to vanish. Applying this at every point of an open regular real wall patch yields dxi|Twall=0 throughout that patch, hence xi constant there. A single point would not suffice.
+
+For each ruling section, the joint zero set is proper: at the real base point omega0 and xi real tending to infinity, W=e^(iPhi)+O(1/xi) cannot vanish identically because Phi is real. Thus the carrying curve can be put in a closed connected pure-one-dimensional analytic component of the zero set in Omega x C, where C140 Lemma 5.2 applies if the new H supplies the bounds. No global proper projection or finite sheet count is inferred.
+
+The exceptional omega=+/-d loci in real physical space are at most two coordinate curves, including when d lies on the reference axis; together with the focal segment they contain no open smooth two-dimensional wall patch. Nonzero q_D is dense by the actual one-sided zero-Cauchy continuation. Hence their complement remains dense. Finally xi is the globally continuous focal-distance coordinate, equal to 1 on Sigma, so xi=xi0>1 on dense wall points excludes focal-wall exceptions by continuity.
+
+Full Wsharp must be defined on Omega x Q before the same line is inserted. Conjugation of a restricted line function generally exchanges ell_+ with ell_- and is not the function required here. No unknown-wall axial symmetry or separate m-wise zero boundary is used.
