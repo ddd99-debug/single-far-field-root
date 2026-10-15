@@ -1,0 +1,4 @@
+{
+  "action": "steer",
+  "text": "I read helper_stream/RESULT.md in full: its exact average and positive adjacent coefficients are useful, but it explicitly leaves the full wall arrow open. I saved COORDINATOR_AXIS_CURRENT_TEST_002.md: exact J_A=(1-Az)^2[|G_A|^2-z^2 Im(conj G_A G_A')] for your actual entire function, with no division at zeros. A negative undivided bracket for z>1/A would suffice via the positive axis, but this is an unproved stronger hypothesis, not an accepted input. If useful, after the helper's concrete return you may give that same sole helper a targeted continuation to attack this actual all-A inequality or an exact countertest, while you retain common-factor/full-wall work. Do not dispatch another role, and do not spend the stage merely rewriting this criterion. Preserve the helper's average result and failed termwise sign. No fresh review while helper active. Same clock, same scope."
+}
