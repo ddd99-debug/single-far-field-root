@@ -1,0 +1,1 @@
+{"at": "2026-10-15T06:24:12.828145+00:00", "thread_id": "01a13dee-08f2-7731-b329-f80dd21947a9", "turn": {"id": "01a13e3b-8e07-7bb3-93db-3eff21d79dc9", "status": "inProgress", "error": null}, "prompt_file": "ACTUAL_RECOVERY_PROMPT_002.txt", "prompt_sha256": "fc4ad360e68894a02fd9f05dd4521bc0a18de06bd0f0b1e6b2b0d5a6345721c0"}

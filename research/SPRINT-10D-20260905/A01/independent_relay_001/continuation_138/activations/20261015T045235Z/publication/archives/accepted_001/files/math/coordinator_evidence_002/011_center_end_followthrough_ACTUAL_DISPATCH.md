@@ -1,0 +1,4 @@
+{
+  "action": "steer",
+  "text": "Further concrete same-object follow-through is saved in COORDINATOR_CENTER_END_TEST_006.md. The two-phase bound controls |t| above over every bounded complex mu disk and bounds Im g linearly for g=(mu-1)t. If a common-zero component has no center end t->0 with bounded mu, its projection is proper finite. Then F=Tr(g^2) is entire with Re F bounded below quadratically, hence quadratic; this bounds every sheet g linearly, makes all symmetric coefficients polynomial, and returns the germ to packet 001's algebraic exclusion. Please critically check analytic-component/proper-projection details. If valid, the remaining arbitrary-wall obligation is sharply the actual center-end behavior of W=Wsharp, not a generic algebraicity premise. This is an unaccepted author derivation, not a new assumption, and must not be frozen as an unconditional target proof. Keep packet 001 unchanged; same single verifier in flight."
+}

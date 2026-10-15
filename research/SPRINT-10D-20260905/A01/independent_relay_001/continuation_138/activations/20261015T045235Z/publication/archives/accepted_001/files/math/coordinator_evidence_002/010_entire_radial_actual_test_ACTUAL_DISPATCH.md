@@ -1,0 +1,4 @@
+{
+  "action": "steer",
+  "text": "New actual consequence to test during the packet-001 review: COORDINATOR_ENTIRE_RADIAL_TEST_005.md. Using both correlated V and Vsharp and your explicit growth bound, a globally meromorphic radius germ f(mu) has no finite poles; for g=(mu-1)f the split |f|>=1 / |f|<1 gives |Im g|<=C_A(1+|mu|) everywhere. Entire harmonic linear growth then makes g affine, and f constant=A. This would exclude even nonalgebraic entire radius graphs, without changing the original field. Please check the complete argument and, if sound, use it to sharpen the actual unrestricted missing arrow (branching, natural ends, t->0), not to assume arbitrary walls are globally meromorphic or to end the run. Packet 001 stays frozen and the only verifier stays in flight. No helper reactivation."
+}
