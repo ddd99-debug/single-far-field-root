@@ -1,0 +1,5 @@
+# Complete final bundle correction
+
+This is a nonmodel packaging correction, not a proof change. The unpublished local snapshot final_001 excluded two public author hash-check records under its conservative filename allowlist: CLOSEOUT_EVIDENCE_CHECK.json and CLOSEOUT_FINAL_CHECK.json. Their contents have now been inspected; both contain public artifact hashes and scope checks, not private transcripts or credentials. The final_002 bundle includes them so the public directory and hash manifests can be checked together. The original snapshot and its report remain unchanged. No mathematical packet, actual review, old branch, Goal, configuration or permission has changed.
+
+The current complete bundle is final_002. The earlier reference to final_001 in COORDINATOR_CLOSEOUT_PUBLIC.md is a historical packaging intention, not a claim that that snapshot was published. All statement, proof, dependency and actual-return bytes retain their frozen hashes. The exact final commit and remote readback are determined by the archive receipts, not invented here.

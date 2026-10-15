@@ -1,0 +1,4 @@
+{
+  "text": "Yes: allocate exactly one native independent helper gpt-6-astra / ultra for the all-degree stream-function sign or an exact countertest. This is the third active role including coordinator and you. No verifier/Horizon while helper active, no helper descendants, no parallel reuse of your UUID. Preserve helper actual prompt, requested model/effort, thread/agent ID and returned public mathematical work. Use current installed native mechanism only, no deployment. You continue the complementary full-wall target attack. Close or finish helper before requesting full independent verification; unknown cancellation must remain UNKNOWN. This is authorized within the existing user role limit; do not send this scheduling question to the human. Same T0 and deadline; no automatic successor.",
+  "action": "steer"
+}
