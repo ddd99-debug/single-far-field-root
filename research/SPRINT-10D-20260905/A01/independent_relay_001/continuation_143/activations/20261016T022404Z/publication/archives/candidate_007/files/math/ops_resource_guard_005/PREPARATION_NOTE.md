@@ -1,0 +1,3 @@
+# Nonmodel guard preparation
+
+The first orchestration cell failed JavaScript parsing before any nested tool executed because a literal Markdown fence closed a template string. No file or process was created by that cell. The corrected cell created and started the activation-local guard at 2026-10-16T09:07:21Z. This was a tool-code syntax failure, not an approval refusal or mathematical rejection. Existing controller, deadline, quota threshold, account configuration and author UUID remain unchanged. The guard reads only already recorded quota metadata and triggers the existing owned-process stop gate at the unchanged reserve boundary; it starts no model.
