@@ -1,0 +1,11 @@
+# C144 resume
+
+Use only this activation and workspace. Do not resume C143, old Goal, Pharos, or create C145.
+Clock: T0 2026-10-16T11:15:33Z; freeze 19:15:33Z; closeout 20:45:33Z; hard stop 21:15:33Z.
+Author active on actual shell cut, common absolute correction, and paid successor compatibility. No children and no verification call permitted; outer coordinator owns fresh verification and GitHub publication.
+Official memory_init was rejected; receipt preserved. Continue research under explicit user authorization in results/c144 only, without bypass.
+Read status is in RESEARCH_LOG. Complete002/005/003 carrying proofs and006 Part A are read;007/008 exact statements/actual returns are read.004 proof/dependencies/actual response have now also been read for the compact physical-domain cycle boundary. Do not infer that other supplied proofs were read from their presence or hash.
+Current artifacts: DERIVATION_001 full shell/Green/overlap identity;002 plane integer charge;003 actual relative cut;004 characteristic footprint check;005 separate absolute all-height Cauchy formula;006 exact Cauchy-Riemann source defect;007 complete local cap splice and exact first unpaid new face;008 actual real-source two-phase Gram constraint. All are AUTHOR_RESEARCH; none is fresh-accepted or a completed T_QN proof.
+The local coordinator note was read only after its copy arrived inside data/c144.refs; it is nonaccepted. The later local COORDINATOR_PUBLIC_SCREEN_001 was read and supplies no carrying theorem. Packet007 FULL proof/dependencies/actual response have now been read:008 consumes it only after an entire bounded field v_t has actually been constructed under a null radiation combination. No stronger entire theorem is sought.
+The post005 splice leaves the full source germ on a newly incident exterior side unprovided:007 equations L9-L10 give exact algebra. It also keeps the nonzero outer-cap total-plane term. The next work is actual common-correction compatibility using006 and008, without assuming that correction belongs to a regular-period span or preserves D on return.
+First open arrow: from the accepted first-contact exit germ to a paid full holomorphic successor source transition controlling the common absolute C correction. Relative cancellation alone gives only H_D=H_K on a distant tail, not H_D=0.
