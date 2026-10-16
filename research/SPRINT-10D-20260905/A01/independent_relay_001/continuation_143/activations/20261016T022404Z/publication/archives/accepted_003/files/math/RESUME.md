@@ -1,0 +1,19 @@
+# C143 same-activation resume state
+
+CHECKPOINT. T_Q1 and general CB remain UNRESOLVED. The activation continues.
+
+Packet001 is independently correct only for T_return_Q1, as bound in ACCEPTANCE_PACKET_001.json. Packet002 is independently correct only for T_central_Q1 and its exact visible-source-contact scope, as bound in ACCEPTANCE_PACKET_002.json. Actual responses and exact bindings were read. Old frozen files and journal errors remain unchanged.
+
+Packet003 is newly frozen, AUTHOR_RESEARCH and ready for coordinator review. REVIEW_READY_003.json SHA256 is 28fb8513470817d78b81786b58a38f3f182675a0bc367e9252ddc5f3c8024640. Its scope is actual ambient full-Green local transport, paid norms and exact exit reset without analytic D or nonzero gamma, plus only the conditional finite-block wall consequence. No prior verdict transfers. No author review was submitted. All bindings in manifests001/002/003 checked unchanged at03:56:17 UTC.
+
+Read RESULT.md, STATE_DELTA.json, the complete PACKET_003 statement/proof/dependencies, and journals006-012. Journals007-008 retain the original local attempt and its entry-germ repair. Journal009 pays the two-variable exit primitive. Journal010 constructs the stronger ambient version with both moved traces. Journal011 checks the full volume Jacobian, principal part and source escape in the q-preserving gauge. Journal012 is a NEW UNREVIEWED two-kernel actual-period reduction, outside packet003.
+
+Current main line: the zero-wall/AS1 distinction, especially strict nesting. Coordinator OFFSET_SCOPE_008 shows that an outward offset of a nested D has paid actual ambient TWO-trace data, so local analyticity alone is not the missing sound-soft input. Coordinator KERNEL_PERIOD_SCOPE_009 requires both incidences q_y(v),q_a(v), source-root compatibility and full-plane period tests. The proposed period reduction is being tested for source points in the explicit physical domain Omega_D={x+i xi: x outside D, |xi|<dist(x,D)}. It must not be extrapolated to other source sheets or a universal two-dimensional branch space. A new promising step is regularity at q_y(a)=0 forcing the entire sine-kernel combination for an ACTUAL closed full-Green period; its source-domain and wall implications still need the complete hostile test. AS1=S_+gamma_D=p throughout D is the old actual identity, not a new theorem.
+
+Sole native author; RH_MODE=RETHLAS_ONLY; V2_FULL_HISTORY restricted to supplied workspace. No helpers, author verifier, Horizon, Goal, timers, Git, configuration/account/install changes. Coordinator owns independent review and publication. Requested Astra/ultra/priority; backend identity UNKNOWN.
+
+Immutable T0=2026-10-16T02:24:04.326263Z; HARD_END=2026-10-16T12:24:04.326263Z. Checkpoints04:24,06:24,08:24,10:24 UTC. Mature freeze priority10:24; closeout11:54. Existing nonmodel watchdog is coordinator-owned. Never reset the clock. A packet or local lemma does not finish the phase.
+
+Native memory_init and search_arxiv_theorems were each refused once; do not retry, bypass or claim initialization. Ordinary authorized research files remain writable. Python alias failed; no install. A small exact PowerShell check proves only its displayed identities. Analytic-boundary PDF download was refused; no retry or alternate downloader. No quotient-pole supplement is carrying.
+
+Packet001's tube is a chain of compatible sheet-labelled full germs, not a single-valued function on a self-overlapping projected union. Correct phase: F_norm(theta)=a^-1 exp(ik(O theta-d).c)F_phys(O theta). Journal002's initial phase error is preserved; journal003 corrects it. No all-Q actual-field continuation, constant-radius rigidity, automatic hidden-wall accessibility, or C144.
