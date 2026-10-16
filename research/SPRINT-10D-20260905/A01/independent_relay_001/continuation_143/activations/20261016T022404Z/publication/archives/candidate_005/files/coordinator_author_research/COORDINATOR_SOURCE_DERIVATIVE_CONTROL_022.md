@@ -1,0 +1,11 @@
+# Actual source-integrated finite-order derivative control
+AUTHOR_RESEARCH coordinator note022; continuation of note021, not an analyticity or uniqueness claim.
+
+In each actual smooth SOURCE chart selected in note021, q_s(y,v(s,t)) is a nonzero COMPLEX number bounded away from0 on the entire patch and small full target neighborhood. For Phi=f(q), the exact identity on each actual pre-contact root branch is
+  partial_(y_j) Phi = (q_(y_j)/q_s) partial_s Phi.
+With a fixed real smooth partition of unity covering incident sources, integration by parts in s transfers every target derivative to the ACTUAL density/Jacobian and the smooth coefficient q_(y_j)/q_s. There are no source-boundary terms for compact chart cutoffs; away from incidence, ordinary gap estimates suffice. The cutoff only organizes estimates and is never called a holomorphic density or a new source.
+
+Inductively write partial_y^alpha integral Phi(q) a(s,t) dsdt = integral Phi(q) L_alpha[y]a dsdt, where L_{alpha+e_j} includes differentiation of previous y-dependent coefficients and -partial_s[(q_(y_j)/q_s)(...)]. Every finite order has finite actual C^m source norms and lower bound on |q_s|. Note021's uniform integrability of Phi then bounds EACH finite target derivative uniformly on the SAME pre-contact source-free component. Pointwise a.e. convergence and uniform integrability give their finite limits at y*. This should be checked carefully also for the exponential Helmholtz factor; it is still a scalar f(q), so the transport identity is exact, not an asymptotic omission.
+
+This improves merely bounded amplitudes to actual all-finite-order incoming jets and finite normal traces. It does NOT provide factorial estimates in |alpha|: Gamma_D and gamma_D are only C-infinity, so the transferred source norms may grow arbitrarily fast. No convergence of their Taylor series, no analytic microlocal regularity, no extension of the SAME germ, and no full-neighborhood post-contact zero trace follows automatically. It is precisely a useful actual-data bound for the reflection problem while preserving the C-infinity-versus-analytic gap. It must not be marketed as a terminal result or an independent formal-jet completion.
+Saved at 2026-10-16T05:03:28.2009322Z

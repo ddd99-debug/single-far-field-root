@@ -1,0 +1,8 @@
+# Local analytic extension versus far-branch identification
+AUTHOR_RESEARCH scope clarification, saved from the active coordinator. This does not prohibit a constructive PDE extension.
+
+A carefully constructed timelike-boundary Klein-Gordon solution may be a legitimate method of producing continuation IF (i) it agrees with the same actual pre-contact full germ on an open set and (ii) its real analyticity in a full neighborhood of the target is actually proved. Once these hold, the holomorphic extension is a continuation of that original germ by uniqueness. The caution in note020 concerns imposing zero data and identifying the new solution by fiat, not a prohibition on proving this construction.
+
+Even such a valid first-contact extension is separate from the later claim that it equals the original real-source outgoing branch at large z. The real-source representation can need a deformed source cycle across a whole interval of incidence, with actual nonzero periods or changed target branches. Packet003 requires paid entry/exit identification; packet004 retains actual regular periods and countertests. Do not bootstrap one local extension into global far-branch equality without that accounting. The same issue occurs for the reference field itself, whose complex quartic wall is zero but whose principal real-source formulas need not stay on that zero branch globally.
+
+Thus assess causal-past/Dirichlet construction on its genuine merits: full actual agreement plus analyticity would pay a new local arrow. Then continue the same-source branch/cycle calculation needed for the terminal contradiction, rather than equating local continuation with T_Q1.
