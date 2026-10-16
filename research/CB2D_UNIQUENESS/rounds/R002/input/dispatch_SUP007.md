@@ -1,0 +1,9 @@
+R002 supervisor factual update; same native main, Goal, activation and original six-hour clock. This message is saved before the native memory handoff.
+
+The actual child turn_context receipts now confirm L at 2026-10-16T07:18:14.836Z (session 01a14393-3d5c-7253-ac48-30f45168cacf) and N2b at 2026-10-16T07:37:12.739Z (session 01a143a4-b2be-72d3-8390-dd95b44200b0), both gpt-6-astra / ultra. L task_complete is observed at 07:34:35.051Z. Updated actual CHILD_MODEL_RECEIPTS.json is already copied into your runtime; STATUS's pending L wording is stale metadata, not a model discrepancy.
+
+The supervisor also read the actual configured Horizon mathlib checkout HEAD, read-only, at 07:33:45.7330250Z: 85e3a25e006c35636f0e53b0e9296caca2685bc0. The real response is saved outside your workspace in R002/runtime/MATHLIB_REVISION_OBSERVATION.json. No Horizon task, dependency mutation, service change or formalization was launched.
+
+Dispatch audit now handles uppercase SHA-256 spelling and identifies L's recipient-side prompt capture as a post-dispatch copy, distinct from parent dispatch_012's pre-saved evidence. The visible transport typo in dispatch_013 remains explicitly recorded as a mismatch; dispatch_014's correction is separate. Do not rewrite either original record or claim transport plaintext independently attested where protected. R001 missing early text remains missing.
+
+At 07:42:05Z elapsed time was 116.2 minutes. Keep the upcoming roughly two-hour synthesis focused on actual new formulas, the first unpaid implication, and the next executable calculation. The N2b source-boundary attack and actual nonlinear switch work remain substantive new input; a child checkpoint or the reviewed ellipse restriction does not end the round. No instruction here changes the goal, clock, capacity, verification gates, scope, or budget. The supervisor continues single-writer isolation and publication preparation while you personally synthesize the mathematics.

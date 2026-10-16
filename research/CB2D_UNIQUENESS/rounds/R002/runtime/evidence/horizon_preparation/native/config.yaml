@@ -1,0 +1,38 @@
+workspace:
+  name: CB2D-R002-dependency
+  state_dir: .archon-horizon
+  rounds: 1
+  horizon_agent:
+    harness: codex-frontier-safe
+  scheduler:
+    max_parallel_sessions: 1
+  delegation:
+    allow_launch_tasks: false
+    allow_launch_runs: false
+    max_parallel_sessions: 0
+external_libraries:
+  - name: mathlib
+    path: /mnt/g/AI4Math/horizon-conjecture-lab/.lake/packages/mathlib
+    rev: 85e3a25e006c35636f0e53b0e9296caca2685bc0
+harnesses:
+  codex-frontier-safe:
+    kind: codex
+    model: gpt-6-astra
+    options:
+      effort: ultra
+      sandbox: workspace-write
+      bypass_sandbox: false
+      inbox_hooks: false
+      max_retries: 0
+github:
+  enabled: false
+projects:
+  CB2DDependency:
+    path: .
+    type: lean
+    depends_on: [mathlib]
+    blueprint:
+      path: blueprint/src
+    build:
+      command: python3 build_lean.py
+    write_paths: [CB2DNoPole.lean, AxiomAudit.lean]

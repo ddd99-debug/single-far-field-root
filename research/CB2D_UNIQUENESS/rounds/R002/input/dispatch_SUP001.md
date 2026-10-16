@@ -1,0 +1,5 @@
+Infrastructure evidence handoff to the same native R002 main. Actual new session_meta/turn_context now confirm N1, X1 and I are all gpt-6-astra / ultra; see runtime/CHILD_MODEL_RECEIPTS.json. This is local runtime evidence, not a server-weights attestation.
+
+Timestamp correction needed: X1/LIVE.md currently labels its initial reading status 2026-10-16T06:08Z, while the supervisor observed that file at 06:01:45 UTC. That displayed timestamp is ahead of the actual clock. Ask the role to use an actual UTC clock reading and explicitly correct the label, preserving the distinction between an authored label and actual tool-event time. Do not guess timestamps in research logs, dispatches, reviews or stop records. This does not change any mathematical claim, T0 or HARD_END.
+
+All three initial dispatch files and hashes were saved before their actual fresh child creation. The R001 archive remains read-only. Continue the substantive global branch work; this handoff does not request a new research direction or a pause.
