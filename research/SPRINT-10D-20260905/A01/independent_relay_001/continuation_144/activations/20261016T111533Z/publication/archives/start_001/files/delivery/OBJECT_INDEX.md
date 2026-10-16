@@ -1,0 +1,47 @@
+# C144 complete fixed-object index
+
+Every entry binds the saved bytes. Reused objects link to their already verified immutable commits. Newly added objects use paths relative to this index in this immutable snapshot. Publication does not upgrade mathematical status.
+
+- [archiver/ARCHIVER_IDENTITY.json](../../files/archiver/ARCHIVER_IDENTITY.json) — 306 bytes; SHA-256 `d18e1d0ab1cf3df2dff15d0c6d746d40fafe52228b222d718116542ce5499f96`; new exact bytes.
+- [archiver/archive_nonmodel_005.py](../../files/archiver/archive_nonmodel_005.py) — 34353 bytes; SHA-256 `c3a0f5530d220bd6ac9b890595151ae3e282b950cd0310f285fa0468a747ba0d`; new exact bytes.
+- [controller/ACTUAL_THREAD_START_PUBLIC.json](../../files/controller/ACTUAL_THREAD_START_PUBLIC.json) — 839 bytes; SHA-256 `9aeec09554fbbd1475c7676bd371cc8369993aa4d9e9033f89dae20d4fe26a47`; new exact bytes.
+- [controller/LATEST_QUOTA.json](../../files/controller/LATEST_QUOTA.json) — 175 bytes; SHA-256 `0b532b330a854303a59bdff8e6243a1b3134183b4fa3027fdd09e9519d58f477`; new exact bytes.
+- [controller/OLD_GOAL_BEFORE_METADATA.json](../../files/controller/OLD_GOAL_BEFORE_METADATA.json) — 303 bytes; SHA-256 `10f99ba19b80cc66e87caf6a2de1f41189eeff0c16a0e5a854ab7faf49b45ebb`; new exact bytes.
+- [controller/OLD_THREAD_METADATA.json](../../files/controller/OLD_THREAD_METADATA.json) — 292 bytes; SHA-256 `ca8a54d1ecb54fa95661d0040e9ed8b48ab93dd5b1a55aea17875b919faae804`; new exact bytes.
+- [controller/PROCESS_START.json](../../files/controller/PROCESS_START.json) — 436 bytes; SHA-256 `19a7bcf64d4879a4131f9307717f0d6629948bf5602acba0b121b6fc867fe993`; new exact bytes.
+- [controller/QUOTA_LEDGER.jsonl](../../files/controller/QUOTA_LEDGER.jsonl) — 157 bytes; SHA-256 `ed4ca46e565a94b25e317c7a65f0db0082042dbb8fbe0225f7f064790d7266f7`; new exact bytes.
+- [controller/RPC_REQUESTS_SAFE.jsonl](../../files/controller/RPC_REQUESTS_SAFE.jsonl) — 1291 bytes; SHA-256 `00baa674abe8715f496f0e05b7eea93ea22067396ab4e4e0719b8c26a757967a`; new exact bytes.
+- [controller/SERVER_REQUESTS.jsonl](../../files/controller/SERVER_REQUESTS.jsonl) — 134 bytes; SHA-256 `4a0c0bf404591c44fa9c4a205a5f3bfcfa5475e3343b62a62ee47db1246f9766`; new exact bytes.
+- [controller/START_RETURNS.jsonl](../../files/controller/START_RETURNS.jsonl) — 318 bytes; SHA-256 `725be056641492af201d9276169a3211c348c6df64457fa6678fafbf9aea2862`; new exact bytes.
+- [controller/TURN_EVENTS.jsonl](../../files/controller/TURN_EVENTS.jsonl) — 218 bytes; SHA-256 `b43e55106e82783b22a0a0448e7d9a4f60b7f7564be475c13af36f0fa77b043b`; new exact bytes.
+- [delivery/DECISION.json](../../files/delivery/DECISION.json) — 1283 bytes; SHA-256 `472e31d3250f058fc9bb2bcf1324778651dd6e94324c801581501b51eddf79f4`; new exact bytes.
+- [delivery/RESULT.md](../../files/delivery/RESULT.md) — 920 bytes; SHA-256 `d4aff28210ab6bab204c1fec35a8c9e56b1ff6a602b9a98e4e478485ae6971f9`; new exact bytes.
+- [hard_stop/HEARTBEAT.json](../../files/hard_stop/HEARTBEAT.json) — 153 bytes; SHA-256 `187d3244b9a09f5d36f31aa052d1a491925fe15ab6c5fdf872a6ad7abbc9f791`; new exact bytes.
+- [hard_stop/READY.json](../../files/hard_stop/READY.json) — 690 bytes; SHA-256 `be5459f0fbb0f53088e0ffb85339441d4ef3596e3e41fa0e8f966cd8dff1d3c4`; new exact bytes.
+- [input/CHECKSUMS.sha256](../../files/input/CHECKSUMS.sha256) — 230 bytes; SHA-256 `283d3645efdbcb6696edec0f456bdfcd81d787f1f61d00bc17ab6979a1ff651c`; new exact bytes.
+- [input/MATH_NOTE.md](../../files/input/MATH_NOTE.md) — 10226 bytes; SHA-256 `5b62f7a6fdf8a81107ce140e48b222c485169a50927deccd3dca44dc555aeb55`; new exact bytes.
+- [input/SOURCES.md](../../files/input/SOURCES.md) — 7057 bytes; SHA-256 `f46017de3719804217e5c6351516e77308035ce6b93edbec606e496b83992277`; new exact bytes.
+- [input/TASK.md](../../files/input/TASK.md) — 13255 bytes; SHA-256 `bb67f40109245b8bc4e176a1b1d10ec961c01a4f1f3dc1a70180e19982ac87bd`; new exact bytes.
+- [math/RESEARCH_LOG.md](../../files/math/RESEARCH_LOG.md) — 1096 bytes; SHA-256 `bea4bda3081789826c786df24a42633d0ea379ff4f420b54e6594ac1ee637d0c`; new exact bytes.
+- [math/RESUME.md](../../files/math/RESUME.md) — 897 bytes; SHA-256 `8edd0a5f862d8913734a1842dbecb71bebf1a0276f6a86721acd53664c2ba7ee`; new exact bytes.
+- [math/SCOPE_DELTA.md](../../files/math/SCOPE_DELTA.md) — 274 bytes; SHA-256 `49c1d911a7c57c9b3a7afe2bcb815060f1b47f17eea28b5498f67c3416df3fee`; new exact bytes.
+- [math/SOURCE_IDENTITY_AUDIT_001.json](../../files/math/SOURCE_IDENTITY_AUDIT_001.json) — 35867 bytes; SHA-256 `d705197276aa61f95c3dcf3b9c001f59c5682dc6720044c363e5e9467feb1fd0`; new exact bytes.
+- [math/TRANSPORT_LEDGER.md](../../files/math/TRANSPORT_LEDGER.md) — 542 bytes; SHA-256 `8da1fce2e3a206ad45a42ac20153d623736f183b5e62df02502e22b351f1b7fb`; new exact bytes.
+- [run/ACTUAL_MAIN_PROMPT.txt](../../files/run/ACTUAL_MAIN_PROMPT.txt) — 4691 bytes; SHA-256 `b4b2c32e5f7e5493ec57323ad1e966656ab242722eb1d1ed12ae51c8832dfd54`; new exact bytes.
+- [run/INPUT_BINDING.json](../../files/run/INPUT_BINDING.json) — 1682 bytes; SHA-256 `306d2d66b13e8d2b26fd882879d979b957066058c0292a3be64edeb31d5a2517`; new exact bytes.
+- [run/INPUT_IDENTITY_CHECK.json](../../files/run/INPUT_IDENTITY_CHECK.json) — 276 bytes; SHA-256 `37dd063ebcbc99d4a63cea78aa169460fcd2eac073f86160ef35e54eedb0fc74`; new exact bytes.
+- [run/RUN_CLOCK.json](../../files/run/RUN_CLOCK.json) — 365 bytes; SHA-256 `dfd4d65766ac926819e322d4459ba61adf65f9c7efc4febaf6245dbc59138adc`; new exact bytes.
+- [run/RUN_CONTRACT.json](../../files/run/RUN_CONTRACT.json) — 1759 bytes; SHA-256 `01a3498a61a40d32bc314f09bf122de849fac6f49212a33c8310ed3d8957ab9e`; new exact bytes.
+- [run/SOURCE_BINDINGS.json](../../files/run/SOURCE_BINDINGS.json) — 42799 bytes; SHA-256 `b4d2dc7f45051a7b05421842f437b09e7f4b408698356a43bbfa65ae1df6749a`; new exact bytes.
+- [run/START_AUTHORIZATION.md](../../files/run/START_AUTHORIZATION.md) — 3092 bytes; SHA-256 `8b339b10bc516714414fe20e200bdb1ce3894fdba9832a8ebf0a5c009dfb938a`; new exact bytes.
+- [runtime/COLLISION_RESOLUTION.json](../../files/runtime/COLLISION_RESOLUTION.json) — 145 bytes; SHA-256 `0fd7c3791926a07ef68e07659cefcfe3e42ef8ff06a75977a62bdb93b939efd9`; new exact bytes.
+- [runtime/HORIZON_DOCTOR.txt](../../files/runtime/HORIZON_DOCTOR.txt) — 0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`; new exact bytes.
+- [runtime/PREFLIGHT_NATIVE_STATE.json](../../files/runtime/PREFLIGHT_NATIVE_STATE.json) — 832 bytes; SHA-256 `a233c6a3877abf6cbd455c5da3291bf7b6c4203d74d07b9ba86d77fe35619b71`; new exact bytes.
+- [runtime/REMOTE_COLLISION_CHECK.json](../../files/runtime/REMOTE_COLLISION_CHECK.json) — 243 bytes; SHA-256 `31964d19672578ac1d61efa8f026fad82755597b0469844712540d0b344c3be6`; new exact bytes.
+- [runtime/ROLE_REGISTRY.json](../../files/runtime/ROLE_REGISTRY.json) — 623 bytes; SHA-256 `a9e1a280861f83631f8559fb7660421c00472b95d9db6f320161bfaf16771d0d`; new exact bytes.
+- [runtime/STACK_IDENTITY.json](../../files/runtime/STACK_IDENTITY.json) — 930 bytes; SHA-256 `5f0918cb821b91c33edfbdbdfa3efe013eca7984d99a958ee094edfb242a21cc`; new exact bytes.
+- [runtime/START_RECEIPT.json](../../files/runtime/START_RECEIPT.json) — 2901 bytes; SHA-256 `6739104dae1771d83b21f8547e68e5d6afe55adb8cbe68a0434e695dda258620`; new exact bytes.
+- [runtime/VERIFIER_HEALTH.json](../../files/runtime/VERIFIER_HEALTH.json) — 313 bytes; SHA-256 `7555fc2632465268fae3bf8c134cfaab2ce52f2248bb29f45e6a7fbc287f7b2c`; new exact bytes.
+- [runtime_code/hard_stop_watchdog.py](../../files/runtime_code/hard_stop_watchdog.py) — 4683 bytes; SHA-256 `57b2488818f9c3d9fe1065bda248e07e3591fa63e4b429317c07639c4ed3eefa`; new exact bytes.
+- [runtime_code/native_controller_001.py](../../files/runtime_code/native_controller_001.py) — 11936 bytes; SHA-256 `321b5b3969dc73af91c85eb0dac939e996e3ad649daf44e6b61a223eb00533fe`; new exact bytes.
+- [runtime_code/native_review_owned.py](../../files/runtime_code/native_review_owned.py) — 6269 bytes; SHA-256 `d5fe4fd555be32a4eee2a77bb1eb63eaf1eaa5ff68a5676323a57637736163c5`; new exact bytes.
