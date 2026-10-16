@@ -1,0 +1,3 @@
+# Exit-state check correction
+
+The first coordinator check incorrectly required a terminated Windows process creation-time lookup to disappear. It failed before writing a terminal-state record. Windows can retain an exited process object while another handle exists. The repaired read-only check binds PID plus creation time and queries GetExitCodeProcess; retained author/controller objects returned exit code 0. Missing verifier wrappers are recorded only when OpenProcess returns ERROR_INVALID_PARAMETER (87). No process was killed or misreported alive/closed on the failed check. This is operational evidence, not mathematics.
