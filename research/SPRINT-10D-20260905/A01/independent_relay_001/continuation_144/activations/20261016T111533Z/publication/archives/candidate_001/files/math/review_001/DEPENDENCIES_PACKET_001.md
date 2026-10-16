@@ -1,0 +1,36 @@
+# Exact dependency boundary for T_RN_transverse
+
+Verdict: CHECKPOINT. This is one scoped AUTHOR_RESEARCH candidate, not a T_QN proof or an author-issued acceptance. RH_MODE=RETHLAS_ONLY. The author is history-visible; independent reconstruction and final disposition belong to the outer coordinator. No author-side verification or publication was invoked.
+
+## Carrying mathematical texts, supplied complete
+
+1. STATEMENT_PACKET_001.md and PROOF_PACKET_001.md: the complete new statement and proof. They prove their own local graph estimate, full complex radius, Green norms, convergent Goursat series, formal Taylor uniqueness, initial and iterative open matching, finite norm/radius propagation and domain comparisons. Neither historical DERIVATION_017 nor coordinator009 is used as a black-box theorem.
+2. dependencies/C143_STATEMENT_PACKET_005.md, C143_PROOF_PACKET_005.md, C143_DEPENDENCIES_PACKET_005.md: complete predecessor theorem T_first_contact_continuation_Q1. Used assumptions: fixed actual outgoing sound-soft pair, same original plane and full complex far field, visible initial reference-wall patch. Strict nesting supplies visibility. Used conclusions: first open disk is D-fluid, same actual principal-root germ on the entire strict past cone, its open mixed-problem match, and the actual full two-phase holomorphic germ on a fixed ball through first contact. For the comparison only, its exact backward/forward source geometry is used. No later author followthrough is imported. Fixed source commit 6d0061368fbf8b698785da5cb2e3bcc1d3863991; exact original paths and hashes are in DEPENDENCY_BINDINGS.json.
+3. dependencies/C143_STATEMENT_PACKET_002.md, C143_PROOF_PACKET_002.md, C143_DEPENDENCIES_PACKET_002.md: complete predecessor proofs. Used scope: actual fixed-obstacle Green formulas including plane compensation, smooth trace bounds and full sharp; initial two-variable zero germ; finite first incidence under visible start. Its central-ball exclusion is not a new conclusion of this packet. Fixed source commit 897a86b5b7ec9c2ac0c363206b674806f9038ae1; exact paths/hashes are bound.
+4. dependencies/C048_P.md: COMPLETE original carrying file, imported only at Appendix F section2. paper_id=local-C048; theorem_id=Appendix F section2; arXiv_id=not applicable. Exact used statement: a fixed smooth bounded obstacle with connected exterior has a uniquely solvable outgoing exterior Dirichlet problem at each fixed real kappa>0, for H^(1/2) data, with bounded fixed-annular H1 solution and H^(-1/2) normal trace; smooth data give smooth traces; differentiated radiation asymptotics and the Rellich implication hold. Interior resonances are allowed. Its full outgoing DtN/flux/Fredholm/regularity proof was read; no moving-geometry uniform estimate is assumed. Fixed source commit 6a5d2a2dc566e78aaf92dfedae0cbd329ba58848, original path research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_048/phase038/native_phase_038/P.md, SHA256 869c071678c8ce33f99875e461de7b24f17574ce5de22fe1d0ce30b7237127dd. Other statements in that file are not imported.
+
+Complete files are included even when only the stated sections carry this theorem. Their original internal path names are mapped to these local copies by DEPENDENCY_BINDINGS.json. Availability is not being substituted for reading: these complete002/005 proofs and their used complete dependencies were read in this activation, with targeted rereads for the exact initial matching and domain comparison before this freeze.
+
+## Actual historical returns, not new acceptance
+
+The complete C143_ACCEPTANCE_PACKET_002.json, C143_review_002_ACTUAL_RESPONSE.json, C143_ACCEPTANCE_PACKET_005.json and C143_review_005_ACTUAL_RESPONSE.json are included under dependencies/ as provenance evidence and were read. They record only the predecessor scopes. The005 response SHA256 is 2aff65acfda62916f130c04935a4c8839fec35872aa9c3fc5654d7f90b537e43; the002 response SHA256 is d0ea0f2a679d5f46392b377894ef85b4db5c1474191c0a99ebf298ab50543af8. They cannot accept T_RN_transverse, T_QN, a later source chain, a finite endpoint estimate or world-first novelty.
+
+No theorem from C143 packets001,003,004,006,007 or008 is used as a proof premise here. Their task-scope limitations remain respected, but they do not fill a step in the new proof. No external characteristic-propagation, microlocal or analytic-boundary theorem is imported.
+
+## Elementary tools and their exact uses
+
+The real graph theorem is applied with nu_D(a).n>0. Smooth Taylor bounds are local on that graph; they do not complexify D. The full complex variables belong to the TARGET of the original integral and to the paid solution germs. Square-root lifting is on simply connected nonzero target polydiscs and is anchored to actual physical roots. Cauchy's formula gives factorial w derivatives. Normally convergent double-Volterra series give existence. Formal Taylor coefficient recursion gives uniqueness only between already holomorphic solutions. The real-analytic and holomorphic identity theorems identify full germs on connected open overlaps. Compactness is used for an explicitly nonincident complementary source set and for finite covers of already supplied positive corridors, never to assert arrival, a uniform inverse or an endpoint bound.
+
+## Provenance and immutable historical bytes
+
+The original DERIVATION_017_REVERSE_NULL_SOURCE_GERMS.md is frozen at SHA256 9904608e5915340c6b090d303b17d1b1f9e65f3d2d8d063a48b908867fd3e296. It is not edited by this packet. The proof here incorporates its calculation and explicitly strengthens matching/uniqueness/domain wording. DERIVATION_018_STRIP_NORMS_AND_MATCHING.md records the separate elementary integration check; its proof is reproduced here, so that file is not an external premise.
+
+Local coordinator008/009 supplied preliminary radius checks, not verdicts. Coordinator009 SHA256 is 5bdd8ff83d3e67a7c62076363a4d7b027ad37258484cf65ffec2f2cf11f2bc54. The proof independently expands q and checks the actual data/matching rather than accepting that note. The single-layer improvement is used only after its actual exterior match; full moved source forms still require both traces.
+
+Official memory_init and native theorem search had earlier been rejected; receipts remain in results/c144. No denied endpoint was retried or bypassed. New reasoning is persisted in the authorized author workspace. No new model role, verifier, Goal, service, shared configuration, git mutation or publication is part of this packet.
+
+## Scope and first open arrow
+
+The extra hypothesis is the chosen contact's nu_D(a).n>0; the zero case remains uncovered. The conclusion has no h=0 endpoint and no asserted zero trace away from P=0. Set enlargement relative to the actual005 ball requires the displayed radius comparison; enlargement relative to any larger previously paid collar requires its actual membership test. The positive-h compact-segment coverage is the precise theorem, not a claim of automatic new forward Q arrival.
+
+First open arrow: construct the complete actual relative Green transition using these source charts, with old exterior plane charge and all compensating faces, to a genuinely new forward target region. No full T_QN proof, finite-endpoint budget or accepted label is claimed. The same activation clock continues after the freeze.
