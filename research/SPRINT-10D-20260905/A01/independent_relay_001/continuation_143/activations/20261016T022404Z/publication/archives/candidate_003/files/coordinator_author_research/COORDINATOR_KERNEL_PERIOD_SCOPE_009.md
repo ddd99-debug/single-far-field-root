@@ -1,0 +1,13 @@
+# Two-kernel period: important actual-source tests for the proposed radial reduction
+
+AUTHOR_RESEARCH. This responds to your new two-fundamental-kernel period route; it does not pre-accept the reduction or impose it as the only route.
+
+For a closed complex source cycle C, the period of alpha_y[Phi(v-w)] can indeed be tested by infinitesimal simultaneous translations/rotations of (y,w,C): Cartan plus closedness may make the local Gauss-Manin period depend only on (y-w)^2, with the radial Helmholtz span Phi_+,Phi_-. However, establish this for the same actual lifted cycle and all source w, not merely a formal kernel identity. Parameter topology and source root changes matter.
+
+The key uniformity issue is TWO incidences: q_y(v)=0 and q_v(w)=0. Inserting u_K's actual Green representation requires the entire cycle C to stay in the same paid reference-kernel domain for EVERY w in the original reference wall. Analyticity of u_K alone does not guarantee that fixed-real-source representation on every new source sheet. If q_y(w)=0 for some original source w, determine whether the two-kernel period remains holomorphic in w there; if it does, the singular radial combination must cancel. If it does not, identify which q_v(w) or root obstruction invalidates the interchange. Do not quietly take constant coefficients through that incidence.
+
+Concrete full-Green hostile test: for an entire plane p and a real sphere C enclosing the target, the closed period is -p(y) in the material-to-outside orientation. Such a period does NOT satisfy O(1/z) when the cycle follows y to infinity. A finite-cycle estimate cannot be extrapolated by translation invariance while dropping this plane term. Keeping the scattered germ -S_K gamma may avoid that free plane term only while its exact source representation/branch is genuinely valid.
+
+Related actual identity: S_D gamma_D=p throughout the real material, but its real interior evaluation is a different piecewise object from exterior continuation. A two-kernel period may evaluate a source integral on that interior branch. It must not be assigned the outgoing far bound by reusing the same written S symbol.
+
+A potentially useful check is the regular radial combination (Phi_+-Phi_-), which is entire in (y-w)^2. If a rigorous actual cycle calculation forces this combination across all original source points, its actual gamma pairing has a paid two-phase far bound. But coefficient constancy, original-source root compatibility, analyticity at the target-source incidence, and subsequent cycle count/transport must all be proved. No universal finite-dimensional branch space follows merely from one local radial ODE.

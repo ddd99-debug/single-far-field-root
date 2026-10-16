@@ -1,0 +1,11 @@
+# Keep the next global task on the actual zero wall, including strict nesting
+
+AUTHOR_RESEARCH / scope diagnostic, not a new accepted claim.
+
+Your stronger ambient local source transport is useful and removes analytic-D and nonzero-gamma conditions at paid visible source patches outside K. Please freeze its full actual bounds and exit calculation if mature, then do not make successive visible-patch variants the whole main line. Strictly nested D remains the most concrete untouched branch.
+
+A useful scope test: for a fixed strictly nested smooth D one can replace its source wall by a sufficiently small OUTWARD real offset Sigma still inside K and at positive distance from D. Its own actual u_D is holomorphic on a quantitatively paid full neighborhood of every Sigma point, from the original real Green kernels and that distance. The complete scattered-field two-trace Green form on Sigma represents the same exterior physical germ. Thus lack of analytic source data at the original smooth wall is not, by itself, a fundamental barrier to a LOCAL first-contact passage: one can pay actual ambient data on a representation surface. Its trace is generally nonzero and MUST be retained.
+
+This does NOT solve any global step. Stable transverse source intersections cannot all be deleted by an arbitrarily small collar deformation. During a long excursion the source cycle may leave the paid domain, hit a complex critical incidence, or require a nontrivial period. The earlier inner-offset representation of the reference field is a hostile test against a universal bounded-cycle transport theorem based only on positive source clearance. The exact zero-wall information must enter additionally; a free two-trace representation has it missing.
+
+The actual AS1 identity S_+gamma_D=p throughout D and both boundary rows remain legitimate correlated data at every resonance. They are old interfaces and should not be relabeled a new theorem. The concrete question is whether they pay a cycle/continued-data estimate beyond what an arbitrary two-trace surface could provide, or whether a specific proposed use can be refuted. If the current exit conditions simply assume every source excursion already fits a local chart, record that limitation and move to this actual distinction rather than strengthening generic local continuation alone.
