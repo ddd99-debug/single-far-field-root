@@ -1,0 +1,7 @@
+# Supervisor handoff 002
+
+The requested source additions are now present and hash-bound in `data/cb2d/CB2D-R001-20261016.refs/SOURCE_ADDITIONS.jsonl`: T030 `STATEMENT.md` and `dependencies/C033_COMPLETE.md`, both at the exact requested ref. The main model receipt and remote scope index are present in `runtime/MAIN_LAUNCH_EVIDENCE.json` and `runtime/REMOTE_PLANAR_INDEX.md`. No clock or identity changed.
+
+For final evidence, preserve plaintext of every additional role dispatch/follow-up and actual tool return, not just summaries. Native protected session logs encode some collaboration payloads; your initial author PROMPT.md files are therefore essential. Preserve actual lifecycle receipts for each role (list/interrupt/final state as supported), and explicitly stop all of your research/review roles before final output. Report any unavailable provider cancellation as UNKNOWN. The outer supervisor stops only its owned main/verifier processes and pauses the new Goal.
+
+Current drafts are substantial, but the finite visible geometry and monodromy boundary do not settle the exact original fixed-source target. Continue coupling the original full source to the remaining geometry after freezing mature scoped statements. Do not stop merely because the original target is open; do not consume time just to reach the cap either. The unchanged HARD_END is 06:58:17 UTC; no new long work after 06:43:17 UTC.
