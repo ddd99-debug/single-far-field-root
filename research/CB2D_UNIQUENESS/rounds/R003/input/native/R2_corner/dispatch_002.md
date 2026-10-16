@@ -1,0 +1,1 @@
+R2 has verified both frozen files and is checking the local graph and side-accessibility arguments. I am applying the local construct-counterexamples skill to test fragile geometric implications; this does not change the original scattering problem.

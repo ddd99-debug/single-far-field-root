@@ -1,0 +1,1 @@
+R2 is now testing the boundary and covering arguments against arbitrary finite approaches and actual integer turns. The independent report will distinguish the proved necessary conditions from the remaining exclusion step.

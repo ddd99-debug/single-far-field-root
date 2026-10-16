@@ -1,0 +1,1 @@
+The source reads and hash checks are complete. I am writing the independent proof reconstruction, including the precise scope of the classical boundary theorems. No first-report findings have been shared.

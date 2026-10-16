@@ -1,0 +1,1 @@
+R2 is starting an independent review of the two frozen corner-scope proofs. I will re-read the original problem, verify the frozen inputs, and freeze this separate report before receiving R3 findings.

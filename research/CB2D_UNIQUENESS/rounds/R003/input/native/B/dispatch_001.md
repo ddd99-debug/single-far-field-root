@@ -1,0 +1,1 @@
+R003/B is using the local obtain-immediate-conclusions and search-math-results skills to reconstruct the complete actual-source jump before testing conserved pairings. I will keep both phases, regular terms, moving endpoints, and the arrival-determined turns on the same normalized component S.

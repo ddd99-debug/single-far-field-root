@@ -1,0 +1,1 @@
+R003/R3_final is independently auditing the exact frozen M005_v2, unchanged M006, and M007 files. All three manifest hashes and byte counts match. I have reread the original target and am reconstructing the actual-path sphere exit, the fixed local integer, and the differentiated two-source bound; no R2 findings have been read. The earlier R3 reports remain frozen and unchanged.

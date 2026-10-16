@@ -1,0 +1,1 @@
+I am using the local immediate-conclusions, counterexample, and mathematical-search skills to audit the source-boundary argument independently. I will also screen one conserved-stress route for the non-nested case, retaining the actual fields in every fluid component.

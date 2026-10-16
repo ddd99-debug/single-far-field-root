@@ -1,0 +1,1 @@
+R2 has frozen its independent final-source report. I found no blocking gap in the three scoped propositions: the C2 corner revision, harmonic defect and integer-tail bounds, and full-sphere isolation barrier check under their stated hypotheses. The original-source exclusion remains open.

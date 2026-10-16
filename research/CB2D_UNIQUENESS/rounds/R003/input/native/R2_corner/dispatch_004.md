@@ -1,0 +1,1 @@
+R2 has completed the independent reconstruction and is freezing the new report, including an exact local stress test and a separately labelled reviewer-authored regularity supplement. The earlier joined-scope report remains unchanged.

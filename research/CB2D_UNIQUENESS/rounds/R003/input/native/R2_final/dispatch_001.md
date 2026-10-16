@@ -1,0 +1,1 @@
+R2 is starting the independent final-source-scope audit. I will re-read the original problem and all three frozen proofs, check their manifest, and freeze the new report before receiving R3 findings.

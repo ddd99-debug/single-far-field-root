@@ -1,0 +1,1 @@
+R2 is checking the regularity claims separately from the orientation and accessibility argument. The report will distinguish what follows from one fixed finite-order extension from any stronger smooth-extension claim, while keeping the original component and sheet fixed.

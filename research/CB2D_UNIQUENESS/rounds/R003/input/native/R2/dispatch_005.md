@@ -1,0 +1,1 @@
+R2 is completing the immutable first-report package and its checksums. No R003/R1 findings have been read, and the report will be frozen before its conclusions are sent to the coordinator.

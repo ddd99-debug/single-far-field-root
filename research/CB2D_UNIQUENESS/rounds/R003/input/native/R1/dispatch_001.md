@@ -1,0 +1,1 @@
+R1 is auditing the two frozen candidates independently, with the original target and source dependencies fixed. I will freeze the first report before sharing findings and will keep the conclusion scoped to a necessary condition.

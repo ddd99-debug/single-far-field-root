@@ -1,0 +1,3 @@
+CHECKPOINT. R3's independent report is frozen at `results/cb2d/CB2D-R001-20261016/reviews/collar_growth/R3/FIRST_REPORT.md`, SHA-256 `8fbfd862f08bcfb699ad9c05857722554e33c3893c5bf6e04cab96c82a4ed7af`.
+
+AUDIT_FINDING_ONLY: no gap found in either frozen scoped proof. N2 and CB2D remain UNRESOLVED. Global source uniform integrability, corner collars and whole-target verification are NOT_COVERED. Required artifacts and the full native-memory record are complete.

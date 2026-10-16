@@ -1,0 +1,14 @@
+# R003 交付完整性与留证限制
+
+CHECKPOINT。此文件只说明字节和操作证据，不提升数学状态。
+
+36份固定基线来源及原完整目标均在最终重新核验中保持原字节；24个 PROOF 部件逐项按偏移、长度和 SHA256 核对，原完整目标也原字节包含。最终汇编 SHA256 为 ee8a0064c3a20f7a07f706bb49df5fc6c8e567a9fdb7552214b4d431d7322b89。标题排版修正只改汇编器插入的标题，未改任何部件；原/新汇编 hash 保存在 runtime/M_ASSEMBLY_HEADER_CORRECTION.json。
+
+父任务20次 substantive dispatch 的完整已保存文本及预派发 hash 均核验匹配，实际返回文件均存在。这项检查只证明文件一致性，不伪称看见 provider 私有载荷。M004号消息末尾LF差异、A002号同类差异、A首次检索返回延后保存、M缺陷memory查询未预存请求的时序缺口均保留。原R001/R002缺失记录不补造。早期B释放文件把换行/反斜线多序列化一层，原件未改；最终再次调用真实接口的准确返回另存 B_RELEASE_FINAL_RETURN.json，不冒充早期回执。
+
+212项角色 checksum 条目按各自正确路径基准核验。只有 A 初始 CHECKSUMS 引用的三个后来继续追加的 live ledger 不再等于当时全文件hash。进一步逐字节前缀搜索确认三个历史hash分别精确等于当前文件的前2795、6208、1396字节，证明这些旧内容仍是当前文件的准确前缀。它们是已验证的后续追加，不是冻结证明或首报被改写。详见 A_HISTORICAL_LEDGER_PREFIX_CHECK.json。所有其余条目匹配；最终根 CHECKSUMS 对本次结果文件另行生成。
+
+首次通用checksum检查把目录内相对路径误按workspace根解释，产生44个假不匹配；原检查留在 runtime/FINAL_VALIDATION_INITIAL_PATH_RESOLUTION.json，最终检查已按各manifest路径约定修正。Python WindowsApps入口失败与一次JavaScript模板解析失败没有产生声称成功的产物；实际成功的 PowerShell 汇编脚本及返回留证。先前工作区根临时placeholder的创建/同调用删除事件在 M_TRANSIENT_WRITE_NOTE.json 保留，不声称完美路径遵循。所有持久结果位于本轮允许目录，冻结来源未动。
+
+实际最后角色观察显示无活动R003子角色；interrupt_agent 返回已完成状态。该接口不是provider取消证明，取消回执仍UNKNOWN。主控没有暂停Goal、提交、推送或声称远端发布完成。supervisor负责这些实际操作。无自动下一轮。
+

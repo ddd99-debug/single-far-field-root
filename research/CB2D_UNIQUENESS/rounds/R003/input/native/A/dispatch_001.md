@@ -1,0 +1,1 @@
+R003/A has read the complete local problem statement and task packet. I am applying the local obtain-immediate-conclusions and search-math-results skills, then checking the actual normalized component's global source-boundary arrivals without adding properness or endpoint regularity assumptions.

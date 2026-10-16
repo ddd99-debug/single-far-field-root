@@ -1,0 +1,1 @@
+R2 has read and hash-checked all three frozen proofs. I am checking the resolvent limits and tail constants, then the connected-path barrier on a full sphere and the differential estimate, while retaining the actual logarithmic integer.

@@ -1,0 +1,1 @@
+R003/R3_final has completed the independent reconstruction of the fixed C2 corner graph, the actual angular marginal, and the source/logarithm dependencies. The report now records those proofs and exact reading evidence. I am completing the quantitative defect and isolated-zero sections before freezing and sharing any findings.

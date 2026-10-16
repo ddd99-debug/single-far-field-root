@@ -1,0 +1,9 @@
+CHECKPOINT. The bounded corner attack is complete in `lanes/A/CORNER_NEGATIVE_CORRESPONDENCE_005.md` and `CORNER_ARC_EXTENT_ADDENDUM_006.md`, assuming M's corner proposition only in its stated author scope.
+
+The complete unwrapped derivatives retain both endpoints and all kernel terms. For B's action, the kernel equation gives A_vu=-(k^2/4)tau(v)conj(tau(u))A; both action derivatives reduce to endpoint Wronskians and vanish at A=B=0. Negative orientation therefore yields no positive action variation.
+
+Two global restrictions follow. A closed negative corner circuit carrying a finite continuous actual sheet is excluded by positive product winding; for a closed base circuit, nonzero H or H# at return forces the same contradiction through the actual source equations. This remains conditional on constructing the circuit. For any genuinely continued negative corner arc, total source variation is bounded by L/(2pi)[osc(Im R)+2 osc(b)]. If H,H# stay uniformly away from simultaneous zero, its length and finite endpoints are controlled. Infinite source variation forces Im R to positive infinity and BOTH H,H# to zero at every base cluster point.
+
+First unpaid step: close the actual correspondence across mixed exits, finite degeneracies, and simultaneous-source-zero exceptional clusters. Zero arrival mass does not remove those endpoints; no arc was invented through a closed contact set.
+
+CORNER_RESULT, STATE_DELTA, DEPENDENCY_GRAPH, NEW_RELATION, and CHECKSUMS artifacts accompany the derivations. Full proofs and failed paths are in native memory R003/A. All claims await fresh review; N2, X2, and the whole target remain unresolved.
