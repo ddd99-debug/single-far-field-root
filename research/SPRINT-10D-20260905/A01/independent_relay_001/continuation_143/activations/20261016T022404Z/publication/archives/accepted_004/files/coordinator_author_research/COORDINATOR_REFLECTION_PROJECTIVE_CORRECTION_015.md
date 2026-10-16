@@ -1,0 +1,7 @@
+# Correction to the interpretation of coordinator014 — retain original bytes
+
+The exact unscaled formula in note014 is true: v+2[(Y-v).n]/chi*n is nonreal at nonglancing real incidence. It is NOT an exclusion of a second real source carrying the reflected CHARACTERISTIC LINE. Reflection of a singular covector is projective; a nonzero scalar is allowed. Root identified this immediately on comparing the author's current statement. The earlier steer022 phrase must not be used as a projective physical conclusion.
+
+Put alpha=(Y-v).n real, eta=2+4r^2. The reflected vector w'=w-2alpha*n/chi has imaginary part b I, b=1-2alpha*eta/chi. When b!=0, the REAL rescaling w2=w'/b has imaginary part exactly I and is null, so v2=Y-w2 is REAL and lies on the same incidence circle. Its tangential covector is proportional to the original one. When b=0 the finite-real-source parametrization degenerates; that case needs its own treatment, not division. Thus the real source involution must use v2, not the unscaled v'.
+
+The author's claimed first-contact fact placing the opposite actual null-line source outside K may be a substantially stronger and correct geometric result; it is not contradicted by this correction. Root has not yet read that proof. The original first-root derivative and glancing formulas in014 remain direct algebra, but any singularity/noncancellation application must use PROJECTIVE covectors and complete amplitude/sheet information. No frozen accepted packet is affected;014 was only a nonaccepted coordinator note.

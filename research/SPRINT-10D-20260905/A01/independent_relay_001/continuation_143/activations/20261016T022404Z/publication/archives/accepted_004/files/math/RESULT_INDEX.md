@@ -1,0 +1,42 @@
+# C143 artifact index
+
+CHECKPOINT. T_Q1 and general CB UNRESOLVED. The activation continues.
+
+| Artifact | Current role |
+|---|---|
+| RESULT.md, STATE_DELTA.json | Current claim state and one first open arrow |
+| CONFLUENCE_042404Z.md | Two-hour estimates, original-field consequence, next crossing and actor/time state |
+| RESUME.md | Same-activation continuation and operational limits |
+| SOURCE_READ_LOG.md | Exact actual reading extents, including refusals |
+| STATEMENT.md, PROOF.md, DEPENDENCIES.md | Readable current packet004 text, review pending |
+| STATEMENT_PACKET_001.md, PROOF_PACKET_001.md, DEPENDENCIES_PACKET_001.md | Immutable actual-return theorem |
+| REVIEW_READY.json, PACKET_001_CHECKSUMS.sha256, ACCEPTANCE_PACKET_001.json | Exact001 freeze and scoped actual acceptance |
+| STATEMENT_PACKET_002.md, PROOF_PACKET_002.md, DEPENDENCIES_PACKET_002.md | Immutable central exclusion and visible-source-contact theorem |
+| REVIEW_READY_002.json, PACKET_002_CHECKSUMS.sha256, ACCEPTANCE_PACKET_002.json | Exact002 freeze and scoped actual acceptance |
+| STATEMENT_PACKET_003.md, PROOF_PACKET_003.md, DEPENDENCIES_PACKET_003.md | Immutable local ambient full-Green passage/exit and finite-block consequence |
+| REVIEW_READY_003.json, PACKET_003_CHECKSUMS.sha256, ACCEPTANCE_PACKET_003.json | Exact003 freeze and scoped actual acceptance |
+| STATEMENT_PACKET_004.md, PROOF_PACKET_004.md, DEPENDENCIES_PACKET_004.md | Immutable regular actual-period theorem and exact conditional wall tests |
+| REVIEW_READY_004.json, PACKET_004_CHECKSUMS.sha256 | Exact004 freeze; one coordinator review in flight, no verdict yet |
+| review_001, review_002, review_003 | Original native response and exact request/prompt bindings; review scopes do not transfer |
+| CENTRAL_*_WORKING.md, AMBIENT_*_WORKING.md, PERIOD_*_WORKING.md | Working texts for the respective immutable packets |
+| journal/001_coordinate_derivation.md | Full coordinate PDE and transverse recurrence, preparation only |
+| journal002, journal003 | Initial actual return, preserved translation error, explicit correction and hostile checks |
+| journal004 | Relative sources, hidden-fluid cells and spectral obstruction limits |
+| journal005 | Central source estimate and sphere-incidence diagnostic |
+| journal006 | Actual AS1, resonance selection and all-mode sphere hostile test |
+| journals007-008 | Earlier local source transport and full entry-germ repair |
+| journal009 | Paid ramified source primitive and exit calculation |
+| journals010-011 | Ambient full Green construction, complete Jacobian and source-gauge checks |
+| journal012 | Local two-kernel reduction and actual source-domain test |
+| journal013 | Actual-density AS1 full-plane period countertest |
+| journal014 | Null-incidence regularity, actual insertion, whole-source propagation and conditional wall obstruction |
+| journal015 | Explicit nonzero source lift, exact observable pairing, source-period vs target-return distinction |
+| journal016 | CURRENT first forced quartic source incidence and untruncated actual source form |
+| computation/freeze_packet_00n.ps1 | Guarded archival binding only |
+| computation/check_exact_identities.ps1 and its logs | Small exact algebra checks only; no continuation certificate |
+| logs/TOOL_REFUSALS.json, logs/DOWNLOAD_REFUSAL_001.json | Actual refusals, not retried or bypassed |
+| DEPENDENCY_GRAPH.mmd, CHECKSUMS.sha256 | Current dependency map and result-tree checksum snapshot |
+
+Every old frozen packet retains its original pre-review wording. Current
+acceptance files record only actual scoped responses. No accepted label
+applies to packet004 or later work. No blueprint_verified.md claim is made.
