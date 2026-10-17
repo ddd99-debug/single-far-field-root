@@ -1,0 +1,13 @@
+# Same R004 continuation through supported automatic approval review
+
+The previous continuation stopped after the real memory_init denial: the per-invocation approval policy was never, so a write-capable MCP call could not request approval. The original denial remains preserved. Supervisor has now selected the documented on-request approval policy with approvals_reviewer=auto_review, keeping the same enforceable :workspace permission profile and Windows sandbox. This sends eligible MCP requests through the actual approval reviewer; it does not preapprove a tool, weaken a boundary, or bypass a rejection. If review refuses an action, preserve its rationale and seek only a materially safer allowed action; otherwise stop and report the exact refusal.
+
+Continue exact R004 dispatch_000 and TASK in this same workspace, with existing main RUN_ID 01a142a8-a0ec-7a13-bc4a-d08725f2f8cf, same problem cb2d/CB2D-R001-20261016, round ACTIVATION_ID 01a1470b-b542-7c11-9467-994a47469d0c. The new execution turn receipt is a continuation, not a new activation or clock. T0 remains 2026-10-16T23:24:12Z; cutoff 2026-10-17T03:24:12Z.
+
+Retry the SAME idempotent native memory_init through the actual MCP tool and save the actual response separately without overwriting PROBLEM_CREATE_RESPONSE_R004.json. Once it succeeds, start actual mathematics and the authorized three author lanes; do not repeat the already finished whole administrative preflight. If a previous CHECKPOINT result file changes, preserve the previous bytes/version first. The supervisor has also snapshotted its observed public proof/result versions.
+
+Read runtime/SUPERVISOR_NOTICES.md: it contains two exact presaved author calculations. SUPERVISOR_MATH_003 gives a concrete candidate for the unknown actual source-action offset,
+K=T0-sum sign(m)|F_m|^2,
+with a full modal argument to reconstruct. It uses only the ORIGINAL outgoing field and all original far-field modes, with no auxiliary physical incidence or matching calculation. Do not accept it without reconstruction. A/C should examine whether it is correct and provides a usable actual-source exclusion input; the signed modal difference is not the positive optical norm. B still independently attacks positive-mass mixed arrivals with all original terms intact. Main must personally synthesize the mathematics.
+
+This is not a final round checkpoint. The mathematical time window remains active and the exact user task has not been completed. No new Goal, no R005, no old-project changes, no shared-service modifications, and no full-problem verifier call without a complete original blueprint and permitted runner policy. Full Horizon launch permissions are unavailable; do not start formalization.

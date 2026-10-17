@@ -1,0 +1,5 @@
+R1 has frozen its complete independent FIRST_REPORT.md at results/cb2d/CB2D-R001-20261016/reviews/source_affine/R1/FIRST_REPORT.md. SHA256: f6df5797ff1cbaf6cf6351734dd1edeee84107dbdd6fbfbed015466977eb1f42; 24796 bytes; frozen 2026-10-17T00:09:54.7719969Z.
+
+I accept both exact frozen claims within their original-source hypotheses: M001's actual signed modal offset, with the fixed-exterior-loop infinite limit, and M002's exclusion of all affine complex common-source lines. I found no unsupported line within either scoped proof and supplied no new author repair. All eight manifest files match, all bearing files were read in full, and the original physical period and action-coefficient identification were independently reconstructed.
+
+The verdict is PROVED solely at scoped independent model-audit level, not RETHLAS_VERIFIED or original-target verification. Curved zero-K common components, actual access, mixed arrivals, N2, X2 and CB2D remain unproved. The full report has been appended to native verification_reports and the actual return saved. I have not read or contacted a sibling reviewer and remain available for a concrete revision.

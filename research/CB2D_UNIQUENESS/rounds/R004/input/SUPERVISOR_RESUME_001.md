@@ -1,0 +1,9 @@
+# Continue the same R004 activation after a safe permission-profile correction
+
+Continue exact original R004 task from `input/dispatch_000.md` and refs/R004/TASK.md in this workspace. The first resumed native turn returned the correct existing RUN_ID but read-only permissions, so its supervisor stopped the owned process before mathematical dispatch. That failed attempt and every actual return remain saved. This continuation uses the supported built-in `:workspace` permission profile with the installed unelevated Windows sandbox, not any bypass. A native restricted-token local write probe succeeded. Never weaken permissions if a later action is denied.
+
+The R004 round ACTIVATION_ID remains the first real activation 01a1470b-b542-7c11-9467-994a47469d0c; this continuation gets its own real execution turn ID recorded separately, without a new project, main, problem, Goal or timer. T0 remains 2026-10-16T23:24:12Z; hard end remains 2026-10-17T03:24:12Z. Read runtime/RESUME_CONTINUATION.json when it appears. All mathematical roles, source scope, dispatch-before-transmit rules, same-source restrictions and deadlines in dispatch_000 remain in force.
+
+Horizon PowerShell doctor was refused by the local execution policy; no bypass was attempted and no formalization is certified. The native Rethlas health endpoint was healthy. Shared installations differ from upstream and are deliberately unchanged. If there is a complete original blueprint, notify supervisor before verifier submission so its actual launch policy can be checked; otherwise proceed with native mathematical research and scoped nonauthor review only.
+
+Start now: same-problem native memory initialization, targeted bearing reads, exact presaved prompts for A/B/C, then real mathematical derivation by main. No need to repeat already archived administrative preflight. Do not reuse a previously dispatched author or assume any author is live until actual native interface evidence says so.
