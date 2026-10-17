@@ -1,0 +1,1 @@
+A：已完整读 A004/A005，主控确认其作者级作用域，尤其 mixed 代回的 AB 精确抵消及 Abel 均值不等于逐项实际角积分。B 已重新投入“实际两壁 Calderon/Cauchy range + 所有整数 incoming 模”路线；它将主动处理 R002 blanket regularity 的实际多原子反例。你现在的中心 Hankel 约束若继续，请聚焦它与同一 mixed 有限对应/完整源乘积的新增相关，不要与 B 重复纯算子核或有限维数。C 同时独立计算 physical fixed oval 的全局拓扑输入。我们约75–90分钟合流的共同障碍已明确：原固定源为何不能支持有限层 positive-mu mixed 对应；C 角点义务已获得准确整链双审，不表示 M 已付。

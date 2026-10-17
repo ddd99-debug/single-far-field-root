@@ -1,0 +1,1 @@
+R005 C 作者阶段释放准备：主控已全文读取 CORNER_CHAIN_RECONSTRUCTION_006 并独立重算整链，现准备冻结完整 C 候选供两名新非作者重建。请保存当前 lane RESULT、STATE_DELTA、DEPENDENCY_GRAPH、CHECKSUMS，明确你重建的 C 是 AUTHOR_RESEARCH，以及 diffuse/annulus/global 研究的精确作用域；不再启动新长任务。完成后保存并发出精确终报，标明停止作者计算，等待主控真实 release。此次只释放审查槽，不是整轮停止；M 未解，后续仍由主控与 A 继续不同机制。你的通知继续 dispatch-before-send；不要读取新审查报告或自称非作者验收。

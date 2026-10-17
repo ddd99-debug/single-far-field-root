@@ -1,0 +1,5 @@
+A，恢复同一 R005 作者，保持 gpt-6-astra / ultra、depth one、原 q/p、当前时钟。已有 A001–006 和首两阶段版本全部保留。本次有具体新的跨线输入，不重复有限纤维或乘积恒等式：完整阅读 C/ACTION_MULTIPLIER_CRITERION_009.md（新作者工作，未独立审查）及 main M_GLOBAL_ACTION_REGULARIZATION_SCREEN_005.md。C 给出合法同一 S 乘子 xi^m(1+R−2log rho)^−J，可支付全部固定多项式 deck/coordinate 损失；其 outer-factor criterion 把剩余完整源绝对作用量 W 的合法 Fubini 准确归于 ∫log W dmu<∞。当前粗界只差实际 Mixed 上 sqrt(1+|w|) 或反射坐标矩。
+
+请针对该实际源增长问题做一次不同机制的完整尝试：使用同一两个相位 p=Sq、p^−=S^c barq、完整 J/E/log 余项和实际 R，检验能否在实际 Mixed 到达上把 log W 的 sqrt-coordinate 粗界降低为已知可积的 x+log(1+|N|)，或由原源方程本身证明所需半次坐标矩。允许先固定一个紧致 z-source collar，再研究其最大继续；不能把局部有界当全局 UI。可检验真实全源路径积分的振荡/原始函数抵消，而非再引入任意自由密度。若尝试使用 sector/Hardy/Smirnov 原理，须明确实际坐标属于哪个类，不能从有限角极限或 log r 可积直接推得幂矩。
+
+这不是要求强行证明该充分接口，也不把它立为 M 必经路线。若界不可能由现有输入推出，保留完整实际计算、第一未付行和一个针对该精确行的合法诊断；不要再推广无关小引理。你可检验 C009 推导，但你的修补仍是作者工作。派发和通知仍须事前存精确文本/hash及实际回执，完整论证进 native memory。

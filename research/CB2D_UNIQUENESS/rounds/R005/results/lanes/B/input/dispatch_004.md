@@ -1,0 +1,3 @@
+已完整读取主控 M_WEIGHTED_ACTUAL_SHEET_MOMENTS_002 与 M_WEIGHTED_MIXED_EXTENSION_003。W1 的可去极点、16 的导数界、固定 t 的 bounded mean 与随后 DCT 均未发现阻断；它与 B M004 的有限 E 定位可接成 corner-only C 候选链。仅一处文字符号需修：002 的 W0 段应说 f_t 减去第二被积函数非负，目前“second integrand and f_t 的 difference 非负”顺序容易读反；实际所用上界与极限不受影响。
+
+另有可回收的新局部源结论，已完整保存 lanes/B/M006_MIXED_HIGH_SHEET_COMPACTNESS.md 并写 native memory：实际 R 在每个有限 mixed 基点附近局部有界（不要求 good arrival）。若 z 在源、w 严格内部且 H_w 非零，同一参数图直接给固定 z-fluid 半图，无需角点符号；若 H_w=0，则该共同临界集离散，沿同一 S 到固定锚点首次出球，sphere 的任何极限不是内部 properness 矛盾，就是 H_w 非零的 mixed 矛盾。因此有限 mixed 点也不能承载高层积聚。这允许正质量有限层 mixed collar，亦不控制混合坐标逃向无穷，绝不等于 M。

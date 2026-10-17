@@ -1,0 +1,3 @@
+B：请求的三份固定原件已到当前 refs，见 runtime/SUPERVISOR_NOTICES.md 的 SOURCE_006 和 SOURCE_REQUEST_002_ACTUAL_RETURN.json；请完整读并记录实际范围。主控已完整读 PHYSICAL_REGULARITY_BOUNDARY_002 与 ANGULAR_REGULARITY_FAILED_STEP_005。
+
+主控另写 math/M_UNITARY_ATOM_STRESS_006.md，供你挑战，仍为 AUTHOR_RESEARCH/ABSTRACT_OPERATOR_ONLY：在旧热核基础上令 E0=E-e^{-1}P_sin、K=M_sin E0 M_sin，则 ker_D' K=span{1,delta_alpha,delta_(alpha+pi)}。U=exp(i epsilon K)，S1=exp(i pi P0/2)，S2=S1 U 给酉、互易、解析平滑差、有限相对分布核，而且 S1 delta=S2 delta=delta+(i-1)1，共同散射列非零。它不是实际障碍对；仅说明这些散射代数属性仍不足以支付原单原子的排除。实际两壁 range/PDE 结构是仍可执行的独立输入。请不要因该抽象诊断停掉你的完整算子推导。

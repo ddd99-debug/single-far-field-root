@@ -1,0 +1,7 @@
+# R005 live progress
+
+02:28Z. Complete C author candidate v2 frozen with original target and exact source dependency hashes. Two fresh nonauthor full-chain reviewers launched independently; their first reports are not shared. Prior author B/C roles interrupted with real returns; provider cancellation UNKNOWN. A is active on a genuinely different global mixed continuation mechanism. Main has independently derived weighted moments and reconstructed the C geometry, and continues mixed-source synthesis. M, N2, X2 and original CB2D remain UNPROVED. No whole-problem verifier or Horizon launch.
+
+2026-10-17T02:58Z: first confluence completed; exact C frozen v2 has two independent full-chain FIRST_REPORTs and scoped root adjudication. M remains active. Main derived the actual plane-annihilated current and exact weighted-flux obstruction. A resumed to attack full-action source growth; B reconstructed all-kernel Cauchy range and time reversal; C works on the original nonzero compact-cycle source period. No whole-problem verification or publication action.
+
+2026-10-17T03:24:01.0210992Z CHECKPOINT frozen after complete C and two substantive M cycles. C015 independently reconstructed original-mu comparison and executed cutoff/basepoint tests; no executable distinct current-input exclusion step remains. C PROVED exact scope / AUDIT_FINDING_ONLY; M,N2,X2,CB2D UNPROVED. All owned children completed/interrupted locally; provider cancellation UNKNOWN. Final packet ready for supervisor-owned Goal pause/publication after local checksum pass.

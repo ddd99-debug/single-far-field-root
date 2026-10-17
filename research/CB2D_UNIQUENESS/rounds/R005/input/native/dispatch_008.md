@@ -1,0 +1,1 @@
+主控已亲自完成实际源新限制稿 math/M_ATOMIC_COORDINATE_BALANCE_001.md（results/cb2d/CB2D-R001-20261016/ 下），完整证明已入 native memory。不是靠几何独自排除：两相完整源与原单位 p 推出同一 disk cover 的两个坐标正调和对数在每个边界点的原子质量相等。请在你当前 global mechanism 后完整检查该新箭头；特别查全域 source-log L1 界、实际 R=O(1/t) 及 Stolz 家族相位跨越。匹配原子和连续奇异质量仍未排除，M/C 皆未闭合。若你的带闭合 physical oval 的 inner 模型具有不匹配原子，它会被这条实际源约束排除；若没有原子则仍是有用的剩余诊断。作者挑战不是独立终审。
