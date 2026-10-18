@@ -15,4 +15,4 @@ for out in sorted((R/'dispatches').iterdir()):
  old=out/'LAST_PROGRESS.json';prior=json.loads(old.read_text(encoding='utf-8')) if old.exists() else {}
  state={'calls':calls,'messages':len(messages),'lifecycle':len(life),'completed':(out/'COMPLETION.json').exists()}
  if state!=prior:
-  print(json.dumps({'at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'stage':out.name,**state,'last_lifecycle':life[-1:],'last_message':messages[-1:]},ensure_ascii=False));old.write_text(json.dumps(state),encoding='utf-8')
+  print(json.dumps({'at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'stage':out.name,**state,'last_lifecycle':life[-1:],'last_message':messages[-1:]},ensure_ascii=True));old.write_text(json.dumps(state),encoding='utf-8')
