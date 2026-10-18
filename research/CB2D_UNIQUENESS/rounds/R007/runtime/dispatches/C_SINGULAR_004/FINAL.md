@@ -1,0 +1,5 @@
+CHECKPOINT. [FIRST_REPORT_004.md](G:/CB2D-R001-20261016/research/CB2D_UNIQUENESS/rounds/R007/native/C/results/R007_C/FIRST_REPORT_004.md) is frozen and hashed. A004’s qualified local claims receive **AUDIT_FINDING_ONLY**, including both open-arc continuation sectors. No mixed-mass exclusion follows.
+
+The separate route challenge recommends a bounded freeze of the examined mechanisms: the connector and period calculations reproduce existing identities, while the original-measure comparison remains unpaid. This is not a whole-round stop decision.
+
+All requested artifacts and memory updates are saved; prior artifacts remain unchanged. [RESULT_004.md](G:/CB2D-R001-20261016/research/CB2D_UNIQUENESS/rounds/R007/native/C/results/R007_C/RESULT_004.md) records the scopes. Corners remain; M/N2/X2/CB2D remain open.
