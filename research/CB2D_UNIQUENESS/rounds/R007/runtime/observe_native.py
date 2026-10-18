@@ -7,6 +7,7 @@ def put(p,o):p.write_text(json.dumps(o,ensure_ascii=False,indent=2)+'\n',encodin
 for out in sorted((R/'dispatches').iterdir()):
  if not (out/'events.jsonl').exists():continue
  dispatch=json.loads((out/'DISPATCH.json').read_text(encoding='utf-8'));start=dispatch['at_utc'];raw=(out/'events.jsonl').read_bytes()
+ end=json.loads((out/'COMPLETION.json').read_text(encoding='utf-8'))['at_utc'] if (out/'COMPLETION.json').exists() else None
  kept=[];ids=[];life=[];messages=[];commands=[];omitted=collections.Counter();partial=0
  for line in raw.splitlines():
   try:e=json.loads(line)
@@ -24,7 +25,8 @@ for out in sorted((R/'dispatches').iterdir()):
    for number,line in enumerate(f.open('rb'),1):
     try:e=json.loads(line)
     except ValueError:continue
-    if e.get('timestamp','')<start[:19]:continue
+    stamp=e.get('timestamp','')
+    if stamp<start[:19] or (end and stamp>end):continue
     q=e.get('payload',{})
     if e.get('type')=='turn_context' and q.get('cwd')==str(ROOT/'native'/('generation' if dispatch['role']=='main' else dispatch['role'])):
      contexts.append({'timestamp':e.get('timestamp'),**{k:q.get(k) for k in ['turn_id','cwd','model','effort','approval_policy','sandbox_policy','permission_profile']}})
