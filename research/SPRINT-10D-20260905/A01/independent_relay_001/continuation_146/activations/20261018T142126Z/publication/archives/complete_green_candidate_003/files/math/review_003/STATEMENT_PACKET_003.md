@@ -1,0 +1,19 @@
+# C146 packet003: complete real-shell reset and its actual noncancellation
+
+This is a limited method-exclusion candidate, not the main same-Q transport theorem, not T_QN, and not general CB uniqueness. Do not inherit any previous verdict for the new proof.
+
+Use the exact original C146 hypothetical same-data pair D compactly contained in K={sum(y_j^4+y_j^2)<1}, with the specified smooth CB assumptions, fixed kappa>0, original unit plane p_+=exp(i kappa delta.y), complete sharp p_- and fields U_sigma, and real material-to-fluid normal densities q_D^sigma. Let Y_*=A+B(n+i t) be the actual support endpoint, B>0, with the supplied full matching ambient ball G and same-Q zero labels. All supporting geometries and actual traces are those of this pair; q_D is not a free load.
+
+A. In the actual neighboring real contact family A', with outward normal n', tangent t' and source graph v=A'-f(eta,xi)n'+eta t'+xi l', the targets Y_s=A'+(B-s)n'+iBt' have the unique actual constrained source minimum m_s=-2Bs+s^2 for small s>=0; the complementary-source cut gap persists. Set d_{A',0}=1+B f_xixi(0)>0. For the principal real-D layer, evaluated at s>0, the full-target antiholomorphic derivative satisfies
+
+lim_(s down to0) sum_j n'_j partial_barY_j S_D,pr^sigma q_D^sigma(Y_s) = q_D^sigma(A')/(4 sqrt(d_{A',0})),
+
+with a controlled local O(sqrt(s)) error for this actual compact family. The proof must include all Jacobians, the exact coarea/Morse change, and all actual source points. No delta pullback is evaluated directly at the fold.
+
+B. In every ambient neighborhood of Y_* contained in G, the principal-reset full expression Uhat_sigma=p_sigma-S_D,pr^sigma q_D^sigma has a nonzero distributional antiholomorphic derivative represented by a continuous function on a smaller open set, in one fixed real direction there, for both original phases. This holds even if q_D vanishes to infinite order at A. Therefore this reset cannot be a holomorphic continuation on an endpoint neighborhood. The already known true U_sigma remains holomorphic; its local correction cancels this defect. This does not assert nonvanishing at all targets, at a new Q point, or at a far arriving branch.
+
+C. For the real artificial source Gamma_epsilon and the actual fluid shell between it and D, the complete slit/rim/outer-edge/D-cap transfer described in FULL_GREEN_PERIODS section6 gives exactly Uhat_sigma (G16). The finite-excision identity (G14) retains both Green terms and all fluid boundary pieces. The weak limit is only the full-target distributional limit specified in the proof; no standalone divergent rim term is discarded or assigned a finite value. Material penetration does not require a field in solid. This PARTICULAR transfer consequently fails as a new holomorphic entrance by A-B. This is not an exclusion of every compensated source construction.
+
+D. For a real outer sphere Sigma_R enclosing K and O_R={X+iI:|X|+|I|<R}, the complete actual two-trace sphere Green period is p_sigma on O_R, with the original radiating/sharp labels. Hence using p_sigma minus that period alone gives the identically zero ambient function and fails the actual initial normal Cauchy germ. The missing inner full Cauchy face is retained by (G21); its traces at an unpaid target are not known. Expanding spheres containing balanced far targets cannot be treated as fixed compact sources with a uniform O(1/L) estimate. Their two exact periods have product one. This rules out only the specified outer-enclosure shortcut.
+
+The source-current formula and Green identities have antecedents; the added noncancellation test is their actual-density Abel limit and the completed route diagnosis. Correctness, novelty and terminal contribution must remain separate. No new middle-useful Q-zero crossing, far correction estimate, original-pair exclusion, T_QN, general CB result or Lean proof is claimed. Sections of the supplied appendices not needed for A-D are not silently accepted.

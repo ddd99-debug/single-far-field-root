@@ -1,0 +1,16 @@
+# C146 input009: test actual nonvanishing, rather than leave G17 as an unspecified defect
+
+AUTHOR_RESEARCH candidate to check, not an accepted new constraint or main-goal completion. Do not rebrand the old C_E nonzero result or the formula G17 as new. The proposed point is to decide the cancellation question for the COMPLETE principal-reset construction on the actual endpoint neighborhood, with the real physical density, including the possibility q_D(A)=0 or is flat at A.
+
+Near the original endpoint use the already paid fold source variables. At an actual constrained-minimum contact, eliminating Im q leaves F=m+d0(xi-xi_c)^2+O((xi-xi_c)^3), with d0>0 and partial_eta Im q=-a0 at the endpoint. On the m<0 side, the coarea integral of the leading W=1/(4 pi sqrt(-F)) over the two real roots has a finite Abel limit:
+
+  integral_{F<0} [q_D^sigma(v) overline(partial_Y_j q_v)/(4 pi |partial_eta Im q_v| sqrt(-F))] dxi
+      -> q_D^sigma(A) overline(Y_*-A)_j/(2 a0 sqrt(d0)).
+
+Check all constants, actual surface Jacobians and orientations; surface density is 1 at a real orthonormal source chart center. The formula is for partial_bar_Y_j S_pr, so its negative is the G17 defect of U_hat. The contribution away from the active patch has zero cut current by the actual source gap. If q_D(A) is nonzero this is a genuine nonzero full-target defect, not merely a formal right side.
+
+To handle zeros at A without assuming finite order, consider nearby REAL source points A' on the same smooth wall, their actual normals n(A'), and a smoothly chosen real unit tangent t(A') near the old t. For fixed B_*, set Y_c(A')=A'+B_*(n(A')+i t(A')). The positive constrained Hessian, source cut gap and exterior real center should persist near A. These targets need not lie on Q: the question here is holomorphy of a FULL ambient germ, and they can be kept inside the already paid endpoint ball. Establish that the actual minimum is still exactly zero there and all hypotheses hold before using this family.
+
+The physical q_D cannot vanish identically on any open wall patch: together with the actual zero Dirichlet trace, zero normal trace would allow local zero extension across the smooth wall and constant-coefficient unique continuation, contradicting the original plane and radiation. Thus any neighborhood of A has a point A' with q_D(A') nonzero. If the fold limit is valid uniformly on such a small source family, every ambient endpoint neighborhood contains a nonzero G17 defect. That would rigorously rule out treating the completed real-shell expression G16 as a holomorphic continuation on an endpoint neighborhood, even when q_D(A)=0. It would NOT forbid the actual known analytic field, whose correction cancels this defect, and would NOT by itself advance the middle bridge.
+
+This is a possible precise closing test for the branch-reset route, not a request for another count of correct local lemmas. If it is already an exact consequence in the read corpus, mark it reuse. If it yields only this local exclusion, retain CHECKPOINT for the main task and continue only with a genuinely new executable input for the actual C-type continuation. A statement that the defect is nonzero at every target, or a new far-bound for R, is not proposed.
