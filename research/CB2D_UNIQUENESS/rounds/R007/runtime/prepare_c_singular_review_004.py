@@ -1,0 +1,39 @@
+from pathlib import Path
+import json, hashlib, shutil, datetime
+R=Path(__file__).resolve().parents[1];G=R/'native/C'
+assert (R/'runtime/dispatches/A_DEGENERATE_004/COMPLETION.json').is_file()
+assert (R/'runtime/dispatches/C_REFERENCE_003/COMPLETION.json').is_file()
+assert (R/'results/frozen/A_DEGENERATE_004/FROZEN_MANIFEST.json').is_file()
+rows=[]
+for stage in ['A_DEGENERATE_004','B_002','R1_B_CONTINUATION_003','MAIN_003']:
+ src=R/'results/frozen'/stage;dst=G/'input/inbox'/stage
+ assert not dst.exists(),dst
+ shutil.copytree(src,dst)
+ rows.append({'stage':stage,'manifest_sha256':hashlib.sha256((src/'FROZEN_MANIFEST.json').read_bytes()).hexdigest()})
+src=R/'math/COORDINATOR_JET_PROBE_001.md';dst=G/'input/coordinator_probe/JET_PROBE_001.md'
+assert not dst.exists();dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(src.read_bytes())
+prompt='''# CB2D-R007 C: independent singular-history reconstruction and a separate nonleading route challenge
+
+Resume the same native C session and original problem cb2d/CB2D-R001-20261016. Read AGENTS.md and the unchanged input/RUN_CLOCK.json, initialize/read native memory, preserve C001-C003 and all first reports, and write only new numbered outputs. Do not read outside this workspace, spawn another model, change Goals/services/Git, or invoke whole-target verification. No auxiliary physical incidence, free-density matching or physical counterexample. Authorized gpt-6-astra/ultra. HARD_END stays 2026-10-18T21:21:40.818543Z; soft handoff 2026-10-18T18:15:00Z is neither a minimum nor a reset.
+
+There are mature new local author objects, not a complete M/N2 candidate. Check all supplied frozen manifests before reading. The core new object is input/inbox/A_DEGENERATE_004/A004_SINGULAR_HISTORY_ATTACK.md. It develops the explicitly unreviewed coordinator probe input/coordinator_probe/JET_PROBE_001.md. Both A and the coordinator contributed to that object; you did not. Read both in full. B's completed full-history theorem is in input/inbox/B_002 (8aced93273301cb983a9c1fe43b99ee5e7529a8e4740601ff63ef74068e229cb). R1's separate exact local review is in input/inbox/R1_B_CONTINUATION_003 (first report 5212ac0afebc8c29d07b9691478529676409fb36e4458d7863d34e5ded11bc4b). That prior review covers B only, not this new A object. Read B's bearing proof body; the report cannot replace it. Your prior full reading of final A002 and the exact source/collar dependencies may be reused only after hash checks and scope matching. No new A response or review of A004 is supplied before your first report.
+
+Independently reconstruct, and identify the exact first unsupported line if any:
+1. The second and cubic frozen-ideal jets. Retain Delta_t and Delta_tt, the tangent and every moving source term. Distinguish a fixed scalar h0 from the varying actual h(z), and the frozen kernel vector (A,-P) from the actual graph tangent. Recheck every sign in the complete J evolution and the hypotheses q,A,B,phi',h'!=0. A's source gap r and main's phase mismatch r are different symbols; do not combine them accidentally.
+2. The original-mu assertion. Pay the actual original-disk/no-atom marginal statement, countable actual collars, and the smooth zero-set differentiation exactly. A zero at one point is not flat, a positive-measure zero set is not an arc, and this is not a theorem that all original mixed ends are good. Do not strengthen the old C chain or discard corners/nonregular ends. Read any newly bearing old proof in full, rather than its result tag.
+3. The local finite analytic correspondence. Check the bounded field neighborhoods, implicit root, contour separation, power sums/Newton coefficients and root count under Banach-state perturbations. Distinguish a finite FROZEN root from holomorphic dependence of the ACTUAL moving histories. No global finite degree, proper projection, filling, or single-valued selector follows for S.
+4. The full vertical-jet/quotient evolution and the claimed failed closure. Check that complete histories, phase forcing and source endpoints remain. Decide whether the new calculation gives an independent constraint or an identity. The polynomial differential-algebraic diagnostic must be checked at exactly its stated abstract scope; it is neither an actual source example nor a refutation of original-source continuation.
+5. The new OPEN-ARC continuation theorem in both sectors: P!=0, and P identically zero on the smaller interval. Reconstruct the modified reflected-state equations, all nonzero denominators, and both original phases. Confirm that the actual traces solve them on the WHOLE assumed interval before boundary Picard uniqueness is used. Does the construction really match the actual reflected physical coordinate without assuming analytic geometry? Verify preservation/recovery of both zero equations and the full Helmholtz histories. Keep noninterior P-zero and merely measurable Delta-zero sets outside any conclusion not actually proved.
+6. The legitimate physical/full-field consequence, its specified sheet and full source jump. Local continuation is not zero original-mu mass. Keep q_-/q_+, original unit p, full E/J/log, every fixed endpoint and actual integer, all resonance kernels and hidden fluid.
+
+Freeze results/R007_C/FIRST_REPORT_004.md, its SHA256 and FIRST_REPORT_FREEZE_004.json BEFORE any later author response. Give a scoped AUDIT_FINDING_ONLY only for claims whose complete proof you rebuilt. Any genuinely new repair or strengthening you supply is reviewer-authored and needs another checker; do not self-accept it. This is not one of the two fresh full-chain reviews required if a later complete M/N2 candidate appears.
+
+AFTER freezing that report, write a separate NONLEADING_ROUTE_CHALLENGE_004.md. Read the original main's completed PERSONAL_DERIVATION_003.md and CONFLUENCE_002.md from input/inbox/MAIN_003, with their honest time/version limits; B's review has since completed, and A004 is the genuinely new follow-on attack. Reconstruct enough of main's actual connector/period/plane/singular calculations to challenge any proposed global implication. Your own earlier anchored-K note remains your author work, not independent acceptance by your source report.
+
+The route question is open, not a request to endorse stopping: after the actual new source theorems and failed global attacks, is there a concrete executable original-source calculation that could still change M or N2 in the remaining unchanged window? If yes, state the exact formula/domain/first test and why it is not a renamed already-paid identity or a dropped assumption. If no, state the precise remaining mathematical obstruction and a justified bounded-freeze recommendation. Do not use 'authors returned', 'review done', lack of a web formula, time consumption or file counts as reasons. Do not call ordinary local continuation a measure comparison or invent a new proof in the route report and label it independently accepted.
+
+Save REVIEW_SCOPE_004.md, RESULT_004.md, READ_LEDGER_004.json, STATE_DELTA_004.json, DEPENDENCY_GRAPH_004.mmd and CHECKSUMS_004.sha256. Separately state corner scope, regular mixed-source results, original mixed mass, M, N2, X2 and CB2D. Return an accurate checkpoint; the coordinator and original main must synthesize the actual report before the whole-round decision. No automatic next round.
+'''
+p=R/'input/prompts/C_SINGULAR_004.md';assert not p.exists();p.write_text(prompt,encoding='utf-8')
+(R/'runtime/C_SINGULAR_004_INPUT_BINDING.json').write_text(json.dumps({'at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'reviewer':'existing C, nonauthor of A004 and coordinator probe','objects':rows,'probe_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'new_A_response_supplied':False,'whole_branch_review':False},indent=2)+'\n',encoding='utf-8')
+print('C_SINGULAR_004 exact prompt and mature packets saved before dispatch.')
