@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parents[1];R=ROOT/'runtime'
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def put(p,o):p.write_text(json.dumps(o,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 for out in sorted((R/'dispatches').iterdir()):
+ if len(sys.argv)>1 and out.name not in sys.argv[1:]:continue
  if not (out/'events.jsonl').exists():continue
  dispatch=json.loads((out/'DISPATCH.json').read_text(encoding='utf-8'));start=dispatch['at_utc'];raw=(out/'events.jsonl').read_bytes()
  end=json.loads((out/'COMPLETION.json').read_text(encoding='utf-8'))['at_utc'] if (out/'COMPLETION.json').exists() else None

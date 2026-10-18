@@ -1,7 +1,7 @@
 from publication import *
 
 # This indexes completed proof objects; it does not infer verdicts from file names.
-for stage in ['C_SINGULAR_004','MAIN_004','B_SOURCE_CLASS_003']:
+for stage in ['C_SINGULAR_004','MAIN_004','B_SOURCE_CLASS_003','C_SOURCE_CLASS_005']:
  assert (R/'dispatches'/stage/'COMPLETION.json').is_file(),stage
  assert (ROOT/'results/frozen'/stage/'FROZEN_MANIFEST.json').is_file(),stage
 known={}
@@ -21,14 +21,14 @@ objects=[
  ('A004','A_DEGENERATE_004','A004_SINGULAR_HISTORY_ATTACK.md','Good-sector quadratic/cubic frozen roots with original-mu coverage; finite local correspondence; full-history invariance; specified open-arc continuation','AUDIT_FINDING_ONLY: C_SINGULAR_004; no measurable-set-to-arc or mass exclusion',('C_SINGULAR_004','FIRST_REPORT_004.md')),
  ('B001','B_001','B001_ACTUAL_MIXED_SYSTEM.md','Full moving-source complex residual and conjugacy rank cases; no positive-set-to-arc inference','AUTHOR_RESEARCH with specified C002 challenge cross-check; no exclusion',None),
  ('B002','B_002','B002_SOURCE_REGULARITY_ATTACK.md','Full-source Delta!=0 local wall/graph/density/phase continuation on actual collars','AUDIT_FINDING_ONLY: R1_B_CONTINUATION_003, also locally reconstructed by C004',('R1_B_CONTINUATION_003','FIRST_REPORT_003.md')),
- ('B003','B_SOURCE_CLASS_003','B003_ACTUAL_SOURCE_CLASS_TEST.md','Actual global source normalization/reflection versus singular history division; read exact theorem/failure scope','AUTHOR_RESEARCH unless a separately bound later review is supplied',None),
+ ('B003','B_SOURCE_CLASS_003','B003_ACTUAL_SOURCE_CLASS_TEST.md','Actual global source normalization/reflection and one-sided numerator factorization; no holomorphic state lift','AUDIT_FINDING_ONLY: C_SOURCE_CLASS_005 on exact trace statements, domains and cancellations; no mass exclusion',('C_SOURCE_CLASS_005','FIRST_REPORT_005.md')),
  ('C001','C_001','C001_DIRECT_ALTERNATIVE.md','Actual return/range route and explicitly nonphysical smoothing-range countertest; no physical counterexample','AUTHOR_RESEARCH; failed sufficient route, not an exclusion',None),
  ('C002','C_002','C002_ACTUAL_SOURCE_ATTACK.md','Compact actual two-wall source difference, threshold moments and retained off-shell physical field; X2 hidden fluid retained','AUTHOR_RESEARCH; no N2/X2 closure',None),
  ('C anchor','C_REFERENCE_003','SOURCE_ROUTE_ASSESSMENT_003.md','Actual outer-cut Goursat reanchoring; written after C source first report','REVIEWER_AUTHORED work, not accepted by its own report',None),
  ('MAIN001','MAIN_001','PERSONAL_DERIVATION_001.md','Initial actual contact synthesis and explicitly nonphysical geometry diagnostic','AUTHOR_RESEARCH; no fixed-source realization claimed',None),
  ('MAIN002','MAIN_002','PERSONAL_DERIVATION_002.md','Two distinct actual-source tests: off-shell annular quotient and full resonant spectral/trace cross term','AUTHOR_RESEARCH; exact surviving terms, no exclusion',None),
  ('MAIN003','MAIN_003','PERSONAL_DERIVATION_003.md','Actual connector/period/angular transition, unit-plane endpoint and scattered remainder; actual-tangent singular test','AUTHOR_RESEARCH; C004 separate route challenge cross-checks specified formulas',None),
- ('MAIN004','MAIN_004','PERSONAL_DERIVATION_004.md','Complete-source fold/cubic discriminant tangency, regular-lift division debt and local mass redistribution diagnostic','AUTHOR_RESEARCH; not covered by A004 or B002 reviews',None),
+ ('MAIN004','MAIN_004','PERSONAL_DERIVATION_004.md','Complete-source fold/cubic discriminant tangency, regular-lift division debt and elementary local cap diagnostic','AUDIT_FINDING_ONLY: new C_SOURCE_CLASS_005 report on these exact local statements, not a global source estimate',('C_SOURCE_CLASS_005','FIRST_REPORT_005.md')),
 ]
 rows=[]
 for label,stage,name,scope,status,review in objects:
@@ -40,7 +40,7 @@ for stage in sorted((ROOT/'results/frozen').glob('MAIN_*')):
  for p in sorted(stage.glob('PERSONAL_DERIVATION_*.md')):
   data=object_path(stage.name,p.name)
   if not any(x['sha256']==data['sha256'] for x in rows):rows.append({'label':p.stem,**data,'scope':'Later original-main synthesis: read its exact input/review scope','status':'AUTHOR_RESEARCH, not a fresh independent review'})
-reports=[object_path(s,n) for s,n in [('C_001','ERRATUM_FIRST_REPORT.md'),('C_002','CHALLENGE_FIRST_REPORT_002.md'),('MAIN_002','CONFLUENCE_001.md'),('MAIN_003','CONFLUENCE_002.md'),('C_SINGULAR_004','NONLEADING_ROUTE_CHALLENGE_004.md')]]
+reports=[object_path(s,n) for s,n in [('C_001','ERRATUM_FIRST_REPORT.md'),('C_002','CHALLENGE_FIRST_REPORT_002.md'),('MAIN_002','CONFLUENCE_001.md'),('MAIN_003','CONFLUENCE_002.md'),('C_SINGULAR_004','NONLEADING_ROUTE_CHALLENGE_004.md'),('C_SOURCE_CLASS_005','NONLEADING_ROUTE_CHALLENGE_005.md')]]
 for st in ['MAIN_004','MAIN_005']:
  base=ROOT/'results/frozen'/st
  if base.is_dir():
