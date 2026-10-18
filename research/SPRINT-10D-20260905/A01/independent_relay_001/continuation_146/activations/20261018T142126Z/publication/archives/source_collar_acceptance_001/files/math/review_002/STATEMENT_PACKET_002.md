@@ -1,0 +1,17 @@
+# T_C146_actual_level_source_collar — precise route obstruction
+
+This is a NEW limited candidate, not T_QN, a new middle arrival or global novelty claim. No previous verdict is inherited.
+
+Fix the exact C146 hypothetical equal-data pair: P(v)=sum_j(v_j^4+v_j^2)-1, K={P<0}, any permitted smooth connected-boundary D compactly contained in K, fixed kappa>0, original coefficient-one plane exp(i kappa delta.v), and its full sharp. Retain the complete physical fields and their original D-wall normal sources. Use the ACTUAL C145 endpoint A=(r,alpha,beta) in boundary D, r>=alpha>=beta>=0, r>0, D contained in {v1<=r}, and t=(0,t2,t3) real unit with Y_*=A+B_*(e1+i t) in Q={P=0}, B_*>0. The supplied complete antecedent proves this endpoint and its original field germs; these are not arbitrary parameters.
+
+Let delta_D=-max_closure(D) P>0. There exist epsilon in (0,delta_D) and a sufficiently small, explicitly controlled positive rho with the following properties.
+
+A. The real level Gamma_epsilon={P=-epsilon} lies in the actual shell and encloses D. The original physical fields and BOTH their Green traces are holomorphic in a complex neighborhood of the closure of C_rho={v in M_epsilon:dist(v,Gamma_epsilon)<rho}, M_epsilon={P=-epsilon} in C^3. The branch of the complex normal is fixed from the real normal; chi=grad P dot grad P is nonzero on the closed collar. The proof gives a real-D-distance radius and actual source-norm bound, retaining the original plane and complete sharp. The surface is a source surface, not a new obstacle; its field value is not set to zero.
+
+B. For every Y in Q, q(Y,v)=(Y-v)^2 has no source critical zero in that collar: q=0 and d_v q restricted to T_v M_epsilon=0 cannot occur there. This is a finite-source statement only, not properness or a global continuation assertion.
+
+C. At the SPECIFIED Y_*, the source divisor Z={v in C_rho:q(Y_*,v)=0} meets the real source cycle Gamma_epsilon in a finite nonempty collection of transverse points. Its pieces can be separated inside this chosen thin collar so that each relatively closed piece has intersection index +1 or -1 with Gamma_epsilon. Consequently no compact closed oriented 2-cycle, homologous to Gamma_epsilon inside C_rho, can be disjoint from Z. The conclusion extends to finite integer cycles and compact homology chains as explained in the proof.
+
+D. An original closed source cycle transported from a real physical target to Y_* cannot simultaneously remain in this collar, preserve that projected homology class and avoid all kernel zeros. It must leave the collar, meet a divisor, or introduce the full boundary/contact/side contributions of a more general construction. This does NOT prove a nonzero physical period, an actual field singularity, failure of a larger paid collar, failure of every compensated chain or an original-pair exclusion. Indeed the full field germ at Y_* is already known from the old proof. All source data in the test are actual data from the same original field.
+
+Acceptance is only A-D and the finite-collar failure of the asserted implication from noncriticality to closed-cycle transport. The local complete-Green residue calculations in later coordinator inputs005/006 and any later author files are NOT submitted here. No new normal-data transport beyond all old zero domains, common-correction budget, T_QN, general CB uniqueness or Lean proof is claimed.
