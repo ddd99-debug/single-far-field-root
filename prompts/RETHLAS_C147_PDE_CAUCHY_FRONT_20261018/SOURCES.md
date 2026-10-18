@@ -1,0 +1,73 @@
+# C147 固定来源与证据边界
+
+本文与 SOURCE_BINDINGS.json 共同锁定实际输入；它们不新增数学验收。本任务以 C146 的 CHECKPOINT 为新基线，沿用 C145 的完整原问题、原场及限定接受范围。历史文件中的启动、恢复与派发语句只作来源读取。
+
+## 1. 新基线与终场状态
+
+- 数学终场：[ac13d00f2559554ab1c012863f8e5ba27f6c2c19](https://github.com/ddd99-debug/single-far-field-root/commit/ac13d00f2559554ab1c012863f8e5ba27f6c2c19)。
+- 终场回执与本次新提示词父提交：[6bc2622a4ff22117c24721185545692316501bc7](https://github.com/ddd99-debug/single-far-field-root/commit/6bc2622a4ff22117c24721185545692316501bc7)。
+- [准确接受范围](https://github.com/ddd99-debug/single-far-field-root/blob/ac13d00f2559554ab1c012863f8e5ba27f6c2c19/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/final_003/files/math/ACCEPTED_SCOPE_MAP.md)；[终场数学结论](https://github.com/ddd99-debug/single-far-field-root/blob/ac13d00f2559554ab1c012863f8e5ba27f6c2c19/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/final_003/files/math/FINAL_RESULT.md)；[终场决定](https://github.com/ddd99-debug/single-far-field-root/blob/ac13d00f2559554ab1c012863f8e5ba27f6c2c19/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/final_003/files/math/COORDINATOR_CLOSEOUT_DECISION_001.json)。
+- [全部原对象索引](https://github.com/ddd99-debug/single-far-field-root/blob/6bc2622a4ff22117c24721185545692316501bc7/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/terminal_receipt_001/files/delivery/OBJECT_INDEX.md)；[本地所做数学包逐路径远端回读记录](https://github.com/ddd99-debug/single-far-field-root/blob/6bc2622a4ff22117c24721185545692316501bc7/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/terminal_receipt_001/files/math/PUBLICATION_FINAL_MATHEMATICAL_READBACK.json)；[最后进程与旧 Goal 只读记录](https://github.com/ddd99-debug/single-far-field-root/blob/ac13d00f2559554ab1c012863f8e5ba27f6c2c19/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/final_003/files/math/FINAL_PROCESS_STATE.json)。
+- [完整终场 PROOF.md](https://github.com/ddd99-debug/single-far-field-root/blob/ac13d00f2559554ab1c012863f8e5ba27f6c2c19/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/final_003/files/math/PROOF.md) 包含冻结论证与未审作者后续，不可整份赋予 review004 的 correct。
+
+## 2. 四份冻结限定陈述及实际返回
+
+| 对象 | 不可变输入与返回 |
+|---|---|
+| review001 | [冻结陈述](https://github.com/ddd99-debug/single-far-field-root/blob/ee375781196b97c1062d66291acc4035a24fe621/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/local_source_candidate_001/files/math/review_001/STATEMENT_PACKET_001.md) · [完整证明](https://github.com/ddd99-debug/single-far-field-root/blob/ee375781196b97c1062d66291acc4035a24fe621/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/local_source_candidate_001/files/math/review_001/PROOF_PACKET_001.md) · [实际返回](https://github.com/ddd99-debug/single-far-field-root/blob/d3df22dac2fbb2025db815d736d982b6df3f2e55/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/review001_acceptance_001/files/math/review_001/ACTUAL_RESPONSE.json) |
+| review002 | [冻结陈述](https://github.com/ddd99-debug/single-far-field-root/blob/a1db46c6372125ffbe2e75fe6de452b5821a7893/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/source_collar_acceptance_001/files/math/review_002/STATEMENT_PACKET_002.md) · [完整证明](https://github.com/ddd99-debug/single-far-field-root/blob/a1db46c6372125ffbe2e75fe6de452b5821a7893/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/source_collar_acceptance_001/files/math/review_002/PROOF_PACKET_002.md) · [实际返回](https://github.com/ddd99-debug/single-far-field-root/blob/a1db46c6372125ffbe2e75fe6de452b5821a7893/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/source_collar_acceptance_001/files/math/review_002/ACTUAL_RESPONSE.json) |
+| review003 | [冻结陈述](https://github.com/ddd99-debug/single-far-field-root/blob/1de4381d3730c3fb4845e51156490b6483173f8f/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/complete_green_candidate_003/files/math/review_003/STATEMENT_PACKET_003.md) · [完整证明](https://github.com/ddd99-debug/single-far-field-root/blob/1de4381d3730c3fb4845e51156490b6483173f8f/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/complete_green_candidate_003/files/math/review_003/PROOF_PACKET_003.md) · [实际返回](https://github.com/ddd99-debug/single-far-field-root/blob/193c86427bfd800dce9c06205a1e9ffe743cb79b/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/complete_green_acceptance_003/files/math/review_003/ACTUAL_RESPONSE.json) |
+| review004 | [冻结 A–D](https://github.com/ddd99-debug/single-far-field-root/blob/7917aea4e61a1293534154797827c28ab47b6d97/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/support_tube_candidate004/files/math/review_004/STATEMENT_PACKET_004.md) · [完整证明](https://github.com/ddd99-debug/single-far-field-root/blob/7917aea4e61a1293534154797827c28ab47b6d97/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/support_tube_candidate004/files/math/review_004/PROOF_PACKET_004.md) · [原前件](https://github.com/ddd99-debug/single-far-field-root/blob/7917aea4e61a1293534154797827c28ab47b6d97/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/support_tube_candidate004/files/math/review_004/DEPENDENCIES_PACKET_004.md) · [原生返回](https://github.com/ddd99-debug/single-far-field-root/blob/ac13d00f2559554ab1c012863f8e5ba27f6c2c19/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/final_003/files/math/review_004/NATIVE_VERIFICATION.json) · [准确接受](https://github.com/ddd99-debug/single-far-field-root/blob/ac13d00f2559554ab1c012863f8e5ba27f6c2c19/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/final_003/files/math/review_004/ACCEPTANCE.json) |
+
+review001 的实际 A0 边界、二阶系数与条件角填充不支付新的完整中部入口；review002 的实际源 collar 和薄域周期限制不支付任意新源域；review003 的完整 Abel/slit/rim/material-cap 周期和外球校准不分类所有源历史。最强 review004 A–D 支付其整个指定带根相对管内盖类的完整胚不相容。四者均未排除新的原障碍物对，也未解决 T_QN、一般 CB 或远端到达修正预算。
+
+review004 的实际运行 ID 为 `20261018T160331Z_2aae4b2586c6`。[请求冻结绑定](https://github.com/ddd99-debug/single-far-field-root/blob/7917aea4e61a1293534154797827c28ab47b6d97/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/support_tube_candidate004/files/math/review_004/REQUEST_BINDING.json)、[实际返回绑定](https://github.com/ddd99-debug/single-far-field-root/blob/ac13d00f2559554ab1c012863f8e5ba27f6c2c19/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/final_003/files/math/review_004/NATIVE_RETURN_BINDING.json)、[归档 ACTUAL_RESPONSE](https://github.com/ddd99-debug/single-far-field-root/blob/ac13d00f2559554ab1c012863f8e5ba27f6c2c19/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/final_003/files/math/review_004/ACTUAL_RESPONSE.json) 与原生返回相互核对。请求准备文件里的 dispatch_performed=false 是较早时点的准备状态，不能覆盖后续实际返回。ACTUAL_RESPONSE 与 NATIVE_VERIFICATION 的 JSON 内容相同，前者多一个末尾 CRLF；两文件分别按各自真实字节绑定，不把两个不同 SHA-256 当作冲突。
+
+后续研究的具体入口与失败前件见 [SOURCE_FRONTIER](https://github.com/ddd99-debug/single-far-field-root/blob/d3df22dac2fbb2025db815d736d982b6df3f2e55/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/review001_acceptance_001/files/math/SOURCE_FRONTIER.md)、[ACTUAL_Q_TRANSPORT](https://github.com/ddd99-debug/single-far-field-root/blob/7917aea4e61a1293534154797827c28ab47b6d97/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/support_tube_candidate004/files/math/ACTUAL_Q_TRANSPORT.md)、[COMMON_CORRECTION](https://github.com/ddd99-debug/single-far-field-root/blob/7917aea4e61a1293534154797827c28ab47b6d97/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/support_tube_candidate004/files/math/COMMON_CORRECTION.md)、[CONVERGENCE](https://github.com/ddd99-debug/single-far-field-root/blob/7917aea4e61a1293534154797827c28ab47b6d97/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_146/activations/20261018T142126Z/publication/archives/support_tube_candidate004/files/math/CONVERGENCE.md)。这些文件只有被原冻结陈述明确覆盖的部分可继承限定接受。
+
+## 3. 沿用 C145 原场、完整旧域与017–021
+
+C145 数学终场为 `4981861485fd0c37ae8b494fe1de1dc42813ddcf`，回执为 `7bd9a50d44b4acd2f0d9b5b28650340d17800c38`。原三份限定 correct 不覆盖017–021。
+
+- [C145_COMPLETE_PROOF.md](https://github.com/ddd99-debug/single-far-field-root/blob/4981861485fd0c37ae8b494fe1de1dc42813ddcf/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_145/activations/20261017T013338Z/publication/archives/final_001/files/math/PROOF.md)。
+- [C145_ACCEPTED_SCOPE.md](https://github.com/ddd99-debug/single-far-field-root/blob/7bd9a50d44b4acd2f0d9b5b28650340d17800c38/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_145/activations/20261017T013338Z/publication/archives/final_001/files/math/COORDINATOR_ACCEPTED_SCOPE_003.md)。
+- [C145_017.md](https://github.com/ddd99-debug/single-far-field-root/blob/7bd9a50d44b4acd2f0d9b5b28650340d17800c38/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_145/activations/20261017T013338Z/publication/archives/compensation_candidate_003/files/math/DERIVATION_017_DEFINITE_NONLOCAL_Q_PATH_TEST.md)。
+- [C145_018.md](https://github.com/ddd99-debug/single-far-field-root/blob/7bd9a50d44b4acd2f0d9b5b28650340d17800c38/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_145/activations/20261017T013338Z/publication/archives/accepted_compensation_003/files/math/DERIVATION_018_MIXED_ROOT_FAR_CONSUMER.md)。
+- [C145_020.md](https://github.com/ddd99-debug/single-far-field-root/blob/7bd9a50d44b4acd2f0d9b5b28650340d17800c38/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_145/activations/20261017T013338Z/publication/archives/final_001/files/math/DERIVATION_020_JOINT_MIDDLE_CURRENT_AND_REAL_SOURCE_DEFECT.md)。
+- [C145_021.md](https://github.com/ddd99-debug/single-far-field-root/blob/7bd9a50d44b4acd2f0d9b5b28650340d17800c38/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_145/activations/20261017T013338Z/publication/archives/final_001/files/math/DERIVATION_021_ACTUAL_SUPPORT_ROOT_FAMILY_TEST.md)。
+
+完整旧 A1 的 F 与见证半径、原 G、原端点和叶片标签按这些原对象恢复；网页设计没有授权缩减旧域。原009坐标排序和017四次曲线须从原完整证明及017推导逐项核对。新加入的径向 null 有限候选计算是本轮网页复算，不是旧 native verdict 的扩大。
+
+27 项既有不可变来源的完整路径、Git blob、SHA-256 和阅读边界沿用 [前次 SOURCE_BINDINGS.json](https://github.com/ddd99-debug/single-far-field-root/blob/856410ab1f17a7c0dc6fb8c830eaca8cc58e32f8/prompts/RETHLAS_C146_Q_CAUCHY_TRANSPORT_20261018/SOURCE_BINDINGS.json)。本文件绑定其 25411 字节及 SHA-256 `9105acbd2a6032b670d98e12ac7f7562c2b8c202d29bf66ffee7becd330389dd`；本次没有把这27项重报为新读取对象。[C146 历史 TASK](https://github.com/ddd99-debug/single-far-field-root/blob/856410ab1f17a7c0dc6fb8c830eaca8cc58e32f8/prompts/RETHLAS_C146_Q_CAUCHY_TRANSPORT_20261018/TASK.md) 与 [C146 历史数学说明](https://github.com/ddd99-debug/single-far-field-root/blob/856410ab1f17a7c0dc6fb8c830eaca8cc58e32f8/prompts/RETHLAS_C146_Q_CAUCHY_TRANSPORT_20261018/MATH_NOTE.md) 供恢复既有契约和下游有限目标预算，本轮执行以 C147 TASK 为准。
+
+## 4. 已读取的外部原始文献
+
+### Persson：本轮定量主入口
+
+Jan Persson, *On the analytic continuation of holomorphic solutions of partial differential equations*, Arkiv för Matematik **19** (1981), 177–191。[原始论文扫描](https://archive.ymsc.tsinghua.edu.cn/pacm_download/116/7350-11512_2006_Article_BF02384476.pdf)。
+
+本轮实际核对 §2 的 Theorems 2.1–2.2、其 Cauchy 系数与存在锥以及匹配证明，位于论文 pp.181–185。MATH_NOTE 第2节对变换后的常系数 Helmholtz 主部和完整旧球切片给出本题的直接代入。文中其他仅适用于复二维的必要充分结论不作为三维桥。新球半径是本轮保守定量复算，不是论文直接宣告本项目已有新中部到达。
+
+### Tsuno：只有实际完整半侧时的可选入口
+
+Yukio Tsuno, *On the prolongation of local holomorphic solutions of partial differential equations, II — Prolongation across the pluri-harmonic hypersurface*, Journal of the Mathematical Society of Japan **28**(2) (1976), 304–306。[原始论文](https://www.jstage.jst.go.jp/article/jmath1948/28/2/28_2_304/_pdf)。
+
+本轮读取完整三页。所需输入是在候选中心真实存在的完整多调和半侧场域，及局部复面胚上的非恒等特征条件。该文不能将 Q 上的零值转换成未知半侧的完整 Cauchy 数据。其引用的 Zerner 原短文不被本任务冒称为已经直接读完的来源。
+
+没有将第三方论文全文复制进本任务包。核心新几何须在实际原场与实际域中重建，文献不替代条件验证。
+
+## 5. 本次来源核对究竟覆盖什么
+
+SOURCE_BINDINGS.json 新列29个已获取对象；15个逐一比较返回的 Git blob SHA-1，28个逐一与 C146 索引的固定链接或相同真实字节/长度匹配，索引自身由远端 Git blob 绑定。29个对象均重新按真实 UTF-8 字节计算 SHA-256。剩余14项来自本轮分工读取，其内容哈希与固定 C146 索引一致，不冒称有缓存中不存在的远端 blob 元数据。
+
+这项选择性复核没有重跑 C146 原生核验，也没有重做其全部归档路径回读。旧本机进程与 Goal 状态来自已上传记录；网页总控没有连接或控制本机运行时。
+
+## 6. 本次新设计的状态
+
+TASK.md、MATH_NOTE.md、CAUCHY_CYCLE_CANDIDATE.md 都是 PREPARED 研究指令/候选推导。DESIGN_REVIEW.md 记录网页分工反检及修订范围；不是 Rethlas 原生 correct，也不是 Horizon/Lean 证明。Git 提交、内容哈希和远端回读只证明发布字节一致。
+
+## 7. 通用仓库契约与旧快照
+
+另只读核对了本父提交的 [AGENTS.md](https://github.com/ddd99-debug/single-far-field-root/blob/6bc2622a4ff22117c24721185545692316501bc7/AGENTS.md)、[PROJECT_CHARTER.md](https://github.com/ddd99-debug/single-far-field-root/blob/6bc2622a4ff22117c24721185545692316501bc7/control/PROJECT_CHARTER.md)、[CHATBOX_HANDOFF.md](https://github.com/ddd99-debug/single-far-field-root/blob/6bc2622a4ff22117c24721185545692316501bc7/collaboration/CHATBOX_HANDOFF.md) 与 [workflow.json](https://github.com/ddd99-debug/single-far-field-root/blob/6bc2622a4ff22117c24721185545692316501bc7/control/workflow.json)，四者分别列入 repository_contract_reads，未计入上述29个 C146 数学/运行对象。
+
+通用契约中的固定量词、证据分层、非作者审计、root/control 权限、准确 verdict 和形式化公理检查继续有效。旧 handoff 标记2026-09-04并指向 PR82/Issue84，旧 workflow 仍为 INITIALIZING；这些历史任务快照不代表用户本次已完成 C146 的当前本地运行状态。此次没有执行其中旧启动/恢复指令。实时 main 与受保护 PR91 在独立交付回读中记录。本任务发布为尚未激活的 PREPARED 提示词，不修改共享 active 状态或数学 canonical；后续实际执行按本轮固定 TASK 与用户当前授权，并先检查本地冲突。
