@@ -1,0 +1,682 @@
+# C147 author research: actual fronts and the preserved endpoint ball
+
+Evidence level: AUTHOR_RESEARCH. Native memory status: NOT_INITIALIZED.
+The recorded memory/search refusals are unchanged. The current original
+C147 user task authorizes ordinary research-result files; the coordinator
+clarified that scope. These files do not initialize or emulate the rejected
+native memory service, and no tool was reauthorized or retried.
+No independent verification, Horizon result, or target closure is claimed.
+
+## 1. Frozen inputs and notation
+
+Use the original support endpoint and terminal direction of C145009,
+read in data/c147.refs/C146_review004_full_dependencies/DERIVATION_009_ACTUAL_SUPPORT_Q_APPROACH.md:
+A=(r,alpha,beta), r>=alpha>=beta>=0, r>0,
+t2^2+t3^2=1, b=B_*>0, x_*=r+b.
+Keep the original Cartesian Hermitian ball G=B(Y_*,R_g), 0<R_g<b.
+In this document b denotes the fixed positive B_*; the null coordinate
+is written b_null to avoid collision. No old witness is decreased.
+
+The actual 017 root satisfies
+x(B)^4+x(B)^2=S(B),
+S(B)=1-[(alpha+iBt2)^4+(alpha+iBt2)^2]
+       -[(beta+iBt3)^4+(beta+iBt3)^2],
+x(b)=x_*>0.
+Let L=alpha(1+2alpha^2)t2+beta(1+2beta^2)t3,
+C=alpha t2^3+beta t3^3, m2=alpha^2 t2^2+beta^2 t3^2,
+c4=t2^4+t3^4 in [1/2,1].
+The endpoint equation gives L=2b^2 C.
+For real tau=B-b, d=Y(B)-Y_* has
+|d|^2=|x(B)-x_*|^2+tau^2 and d.d=(x(B)-x_*)^2-tau^2.
+
+Dependencies in this section are definitions and the actual 009/017
+algebraic objects, not an assertion that the middle field is already paid.
+
+## 2. Exact nonsymmetric real-ray exit calculation
+
+Statement. If C!=0, the selected 017 branch is holomorphic along every
+real B>b, has Im x(B)!=0 there, and its radial ball symbol d.d is nonzero
+at every such point. In particular the first exit from the ORIGINAL G
+is noncharacteristic. This is a local-front statement, not old-atlas
+novelty or a finite middle transport theorem.
+
+Proof. The exact imaginary part is
+Im S(B)=-2B[L-2B^2 C]=4BC(B^2-b^2).
+It has one strict nonzero sign for B>b. Set
+x(B)=sqrt_pr((sqrt_pr(1+4S(B))-1)/2).
+Both displayed arguments avoid the nonpositive real cut: the inner
+argument has nonzero imaginary part, and the second argument has the
+same nonzero imaginary sign as S. At b they are positive.
+The formula therefore is the unique continuation of the original
+positive root, without any root reselection or projection detour.
+It has Re x>0 and Im x of the sign of C. In particular x never equals
+0 or +/-i/sqrt(2), so no critical x is crossed on this real ray.
+
+A radial null displacement would require x(B)-x_*=+tau or -tau, both
+real. The displayed nonzero imaginary part excludes both. Define
+B_e as the first B>b with |x(B)-x_*|^2+(B-b)^2=R_g^2.
+This point exists: the distance is zero at b and strictly greater than
+R_g at b+R_g. Thus b<B_e<b+R_g. The interval preceding this first
+contact lies in the actual G, so its complete field and original
+Q-zero label are paid. At the actual exit,
+mu_e=|(x(B_e)-x_*)^2-(B_e-b)^2|/R_g^2>0.
+This exact quantity, with the unchanged witness R_g, is the valid
+input to the ball-front theorem in section 5. No limiting small-radius
+ratio has replaced it.
+
+Scope. This proves the front is usable for C!=0. It does not prove
+that a new Q patch is outside A0, the original A1, 015, or an old
+zero-labeled leaf neighborhood. It also does not provide a uniform
+sequence of positive continuation radii to a middle target.
+
+## 3. The symmetric cases and the exact remaining exit test
+
+For C=0 the endpoint gives L=0. The original 009 construction uses
+t=(0,1) when beta=0 and t=(1,-1)/sqrt(2) when alpha=beta>0.
+More generally, when alpha,beta>0, C=L=0 implies alpha=beta and
+t3=-t2: eliminate t3/t2 and use strict increase of
+s^(2/3)(1+2s^2) on s>0. When beta=0<alpha it implies t2=0.
+When alpha=beta=0, every unit t makes C=L=0; the actual chosen t
+must nevertheless remain the one from 009.
+
+Now S(B)=S0+(6m2+1)B^2-c4 B^4 is real on the ray.
+Until its first positive zero after b, the selected x is positive real.
+The first G exit occurs before that zero, if the zero occurs:
+at x=0 its distance from Y_* is at least x_*>b>R_g.
+Thus the selected root is real positive up to the first preserved-ball
+exit; no branch ambiguity is used in the test below.
+
+The plus null candidate x=x_*+tau=r+B is impossible for B>b.
+Indeed H(B)=Re P(r+B,alpha+iBt2,beta+iBt3) has H(b)=0 and
+H'(B)>0 for B>0, by its exact positive-coefficient expansion in 009.
+
+The negative candidate x=x_*-tau has
+P(x_*-tau,alpha+i(b+tau)t2,beta+i(b+tau)t3)=tau J(tau),
+where
+J(tau)=-(P_x+N)
+       +6(x_*^2-m2+c4 b^2)tau
+       +4(c4 b-x_*)tau^2+(1+c4)tau^3,
+P_x=4x_*^3+2x_*,
+N=(12m2+2)b-4c4 b^3.
+Here P_x+N>0 by the 009 positive expansion, so J(0)<0.
+
+There is at most ONE remaining negative-null candidate in 0<tau<b.
+Indeed, writing x_*=r+b,
+J'(tau)=6(r^2-m2+2rb+(1+c4)b^2)
+         -8(r+(1-c4)b)tau+3(1+c4)tau^2.
+For 0<=tau<=b this is bounded below by
+6(r^2-m2)+4rb+(-2+14c4)b^2>0.
+The inequality uses m2<=r^2 and c4>=1/2, not a curvature condition on D.
+Consequently any negative-null first exit satisfies the EXACT test
+J(R_g/sqrt(2))=0.
+Conversely, for the symmetric selected positive branch, a zero
+tau_n=R_g/sqrt(2)<b gives a radial null point; its status as the
+first exit still has to be checked for that specific branch.
+A count of possible roots is not a front-crossing certificate.
+
+### 3.1 A finite algebraic hostile geometry, without the r=0 limit
+
+Take alpha=beta=0, the original special-case t=(0,1), and b=4/5.
+Define x_* to be the positive root of x_*^4+x_*^2=769/625 and
+r=x_*-4/5. Since 4/5<x_*<7/8, 0<r<3/40.
+A real material ball of radius r has these support coordinates and
+is strictly inside K. No equal-far-field pair is asserted.
+
+For this geometry m2=0, c4=1, N=-56/125. The polynomial J is
+strictly increasing on [0,b] and negative at zero.
+At tau=1/2,
+J(1/2)=-4x_*^3+3x_*^2-3x_*+1709/500.
+The polynomial on the right is strictly decreasing in x_*, and
+its value at 7/8 is 6563/16000>0. Hence J has a unique root
+0<tau_n<1/2, with sqrt(2)tau_n<1/sqrt(2)<4/5=b.
+At this root x_*−tau_n>0, so it lies on the selected positive Q root.
+S'(B)=2B-4B^3<0 for B>=4/5 while S>0; hence x'<0 and
+d/dB[|x-x_*|^2+(B-b)^2]>0 before that point.
+It is thus the first exit for the GEOMETRIC radius sqrt(2)tau_n.
+
+This is a counterexample to the inference from the sole geometric
+restriction R_g<b that all possible 017 ball exits must be non-null.
+It neither selects nor changes the actual paid R_g, nor proves that
+this geometric radius is a full-field radius for a same-data pair.
+The coordinator's independent null-ray test 002 reaches the compatible
+conclusion by an r=0 limit; the finite example above uses no limiting
+competitor and no floating computation.
+
+## 4. A genuine repair of a null selected direction: another actual G front
+
+Statement. Let M be the connected component of Q intersect G containing
+Y_*. Then some Y_0 in its relative boundary on the ORIGINAL sphere
+has (Y_0-Y_*).(Y_0-Y_*)!=0. Hence the complete G input always supplies
+at least one noncharacteristic same-Q exit, even if the particular
+fixed-t first exit is null.
+
+Proof. Q is smooth everywhere: a vanishing gradient would put each
+coordinate in {0,+i/sqrt(2),-i/sqrt(2)}, making P=-1-j/4 for some
+integer 0<=j<=3, which cannot vanish.
+On M let h(Y)=(Y-Y_*).(Y-Y_*). This holomorphic function is not
+identically zero. Otherwise its quadratic leading term on the
+two-dimensional complex tangent space T_(Y_*)Q would vanish
+identically; polarization would make that tangent space a totally
+isotropic subspace of the nondegenerate three-dimensional bilinear
+form, impossible since W subset W^perp would imply 2 dim W<=3.
+
+The closure of M in Q is compact. Its relative boundary is contained
+in the sphere: an interior boundary point would be in an open,
+locally path-connected component of Q intersect G.
+If h vanished on the whole boundary, its maximum modulus on the
+compact closure would be attained at a nonzero interior point,
+contradicting the maximum principle and nonconstancy.
+Therefore a boundary point Y_0 has h(Y_0)!=0.
+One can specify it as a maximizer of |h| on that compact closure;
+this is an analytic existence argument, not a numerical optimization.
+The positive value |h(Y_0)|/R_g^2 is an actual noncharacteristic witness.
+
+The ball theorem applies using the complete old G, not a smaller
+replacement. A small connected smooth Q chart about Y_0 meets M
+in a relatively open subset, so full-field matching transports its
+zero identity. It also has points outside G: squared Hermitian
+distance is strictly plurisubharmonic on Q and cannot have a local
+maximum there.
+
+Limitations. This is a new entrance repair to the null-direction
+failure, but is still a local G carrying result. Its extremal boundary
+selection does not specify a middle target outside the COMPLETE old
+zero atlas. It proves neither that the original 017 ray is crossed
+at its null point nor that a finite middle segment has been traversed.
+It cannot be counted as the first main-arrow success.
+
+## 5. Persson coefficient and complete-slice verification
+
+Source: Jan Persson, On the analytic continuation of holomorphic
+solutions of partial differential equations, Arkiv för Matematik 19
+(1981), 177–191; Theorems 2.1–2.2. Complete extracted proof read;
+equations (2.1), the page182 recurrence and Theorem2.2 checked against
+supplied original-page images181,182,183. DEPENDENCIES.md records the
+complete statements and the coefficient-order caveat in the printed
+variable-coefficient recursion. The constant-coefficient specialization
+used here commutes with normal integration and is directly verified.
+
+For Y=Y_0+A z, A Hermitian unitary, first column w/R, the transformed
+principal matrix is H=conj(A)^T conj(A). It is symmetric unitary.
+H11=conj(w.w)/R^2. Divide by H11 and retain kappa^2/H11.
+With multi-index alpha=(alpha1,alpha2,alpha3), the exact principal
+coefficients are
+a110=2H12/H11, a101=2H13/H11,
+a020=H22/H11, a011=2H23/H11, a002=H33/H11.
+Persson's m=2 slope is
+L_P=2e max(A110+A101, sqrt(2A020+A011+2A002)).
+Thus
+L_P <=2e max(2sqrt(2)/mu, sqrt(6/mu))
+    <=4sqrt(2)e/mu=Lambda,
+where 0<mu<=1. The factorial weight on a011 is ONE; the factor two
+there comes from the operator coefficient. This avoids double counting.
+
+Put r0=R/(8Lambda), h0=R/(16Lambda^2),
+rho=R/[32Lambda(Lambda+1)].
+The entire closed real slice Re z1=-h0,
+|Im z1|<=r0, |z2|,|z3|<=r0 lies strictly in the old ball:
+R^2-[(R-h0)^2+3r0^2]=R^2(20Lambda^2-1)/(256Lambda^4)>0.
+It pays all initial normal derivatives on an open neighborhood of
+the whole slice, including its edges. For |z|<rho,
+max(|z2|,|z3|)+Lambda|Re z1+h0|<3r0/4,
+|Im z1|<r0.
+The closed source-free constant-coefficient PDE is valid on all C3,
+so the theorem's coefficient domain has no additional boundary.
+Its cone with slope L_P contains the displayed conservative cone.
+The old ball and the cone are convex, so their nonempty intersection
+is connected; Cauchy uniqueness and identity give the original full
+field throughout it, separately for both phases.
+
+The displayed low-order coefficient changes the majorant constants,
+not the existence slope (2.1). None of these standard-theorem
+calculations is a new middle arrival.
+
+## 6. A specified finite target and failure of the one-new-ball relay
+
+For the C!=0 branch freeze, before attempting the relay,
+B_dagger=b+2R_g and Y_dagger=Y(B_dagger), on the original real 017 root
+of section 2. This is a definite same-Q target beyond G, not a
+reselected algebraic root. It is a candidate middle test only: its
+membership in the full old zero atlas is not yet established.
+
+Consider precisely the scheme which retains only the inscribed ball
+supplied at each preceding sphere front:
+center Y_(j+1) lies on the sphere of B(Y_j,R_j), and
+R_(j+1)=R_j/[32 Lambda_j(Lambda_j+1)].
+Since mu_j<=1, put Lambda_min=4sqrt(2)e and
+a=1/[32 Lambda_min(Lambda_min+1)]<1/2.
+Then R_j<=a^j R_g. Every point of every produced ball is at distance
+at most sum_(j>=0) R_j<=R_g/(1-a)<2R_g from Y_*.
+But |Y_dagger-Y_*|>=B_dagger-b=2R_g. This specified relay cannot
+reach the target, even with nonzero symbols at every step.
+The first failed premise is finite reach from the shrinking
+inscribed-ball radii, not lack of a noncharacteristic point.
+
+This calculation does not bound a scheme which uses the whole
+accumulated cones, larger previously paid domains, other old charts,
+or additional PDE/Q data. Those schemes require their own entrance
+and finite-progress proof. Merely calling this same shrinking relay
+a growing domain would not supply that proof.
+
+## 7. Repair using a compact family of the original G Cauchy class
+
+This section reconstructs the supplied candidate and adds an explicit
+finite mesh bound. It consumes the actual full field on the entire
+unchanged G, not a new target trace or a pure-T cap.
+It is AUTHOR_RESEARCH, with no inherited or independent acceptance.
+
+### 7.1 Exact finite-family statement
+
+Let gamma:[s0,s1]->C3 be a specified piecewise C1 target path,
+gamma(s0) in G. Write d(s)=gamma(s)-Y_* and
+ell(d)^2=|d|^2+sqrt(|d|^4-|d.d|^2).
+Assume the following CHECKABLE strict bounds on this whole compact path:
+q_min=min_s |d(s).d(s)|>0,
+E=max_s ell(d(s))<sqrt(2)R_g,
+D_max=max_s |d(s)|, V=max(1,sup_s |gamma'(s)|)<infinity.
+Choose a single finite L>=1 with
+E^2 F_L<R_g^2, F_L=(1+L^2)/(1+2L^2).
+Then the original two full fields have matched continuation along gamma.
+If gamma is in the same smooth Q component as its original zero germ,
+the continuation has the same Q-zero tag throughout its actual chart
+chain. Complete ambient germs, not just path values, are matched.
+
+An explicit common source clearance and root clearance are
+epsilon_src=R_g-E sqrt(F_L)>0,
+w_min=sqrt(q_min)/(2L^2+1)>0.
+Set M=R_g+D_max and
+delta=min(1,w_min^2/[8(M+1)]).
+A partition into
+N=ceil(4V(s1-s0)/delta)+1
+subintervals suffices for the full-germ matching below. Thus this is a
+finite certificate for a path which satisfies the stated strict tests;
+no assertion of finite progress is based merely on local openness.
+
+### 7.2 Complete source sphere, roots, and all faces
+
+For a real target c e1, c>0, take the path pi_L in the zeta-plane
+from -1 to -L, along the upper radius-L semicircle to L, then to 1.
+With a continuous interior square root define
+z=(zeta,sqrt(1-zeta^2)cos theta,sqrt(1-zeta^2)sin theta).
+Each end circle collapses separately. Orient this sphere by its
+homotopy to the positive real sphere: shrink L to 1, then flatten
+the upper semicircle through upper half-ellipses to [-1,1].
+The square root can be chosen continuously on the homotopy rectangle
+because 1-zeta^2 has no interior zero. Endpoint square-root
+coordinates can be reparametrized quadratically, so the result is a
+finite piecewise C1 chain, with corners smoothable inside strict gaps.
+
+Put D_z=|z|^2=|zeta|^2+|1-zeta^2|,
+w0=-c conj(zeta)/D_z, v0=c e1+w0 z.
+Then (v0-c e1)^2=w0^2 and w0 never vanishes.
+The two poles have the SAME projected source v0=0 but DIFFERENT
+root points w0=+c and -c; they are not glued together.
+The cylinder has no remaining boundary after the two separate
+end collapses. No unpaired root edge or cap is omitted.
+
+Direct Hermitian projection gives
+|v0|^2=c^2 |1-zeta^2|/(|zeta|^2+|1-zeta^2|)
+       <=c^2 F_L,
+|w0|>=c/(2L^2+1).
+The radial pieces have the ratio below 1/2; the semicircle uses
+|zeta|=L and |1-zeta^2|<=1+L^2.
+
+For general non-null d choose continuously along the path a half
+argument phi of d.d, and write e^(-i phi)d=p+iq, p.q=0,
+alpha=|p|>beta=|q|, c=sqrt(alpha^2-beta^2).
+Choose a continuous piecewise C1 oriented real frame O with first
+column e1=p/alpha. Such a frame along an interval can be obtained
+by transporting a unit perpendicular vector with
+e2'=-(e1'.e2)e1 and putting e3=e1 cross e2.
+
+In physical real coordinates the complex orthogonal boost is
+M_d=I+[beta^2 e1 e1^T+q q^T]/[c(alpha+c)]
+        +(i/c)(q e1^T-e1 q^T).
+This formula is continuous also at beta=0, where M_d=I, so no
+frame singularity or generic-position deletion is concealed.
+It satisfies M_d^T M_d=I, det M_d=1,
+M_d(c e1)=p+iq, and ||M_d||=(alpha+beta)/c.
+
+Apply this boost to the preceding source sphere in the chosen frame:
+v=Y_*+e^(i phi)M_d(c e1+w0 O z), w=e^(i phi)w0.
+Then w^2=(v-gamma(s))^2,
+|v-Y_*|<=ell(d)sqrt(F_L), |w|>=sqrt(|d.d|)/(2L^2+1).
+Thus every source face throughout the path is in the original G,
+with the uniform strict clearances from 7.1. Both actual source
+values and all source derivatives are already known there.
+
+### 7.3 Initial homotopy is inside the actual G source domain
+
+On the unramified full-space cover use x=v-Y, z=x/w.
+The cover is {z.z=1} times C*. For z=u+iv,
+u.v=0 and |u|^2-|v|^2=1; shrinking v and replacing the length of u
+by sqrt(1+t^2|v|^2) retracts the quadric onto the real S2.
+The product retracts to S2 times S1; its elementary product cellular
+chain complex has H2=Z, generated by the positive-root real sphere.
+The constructed sphere is that +1 class.
+
+This global class is used for initial matching ONLY when Y in G.
+There G-Y is convex and contains zero. Let
+d_Y=dist(Y,G^c)>0 and c0(x)=min(1,d_Y/(2|x|)).
+Positive homothety (x,w)->(c0(x)x,c0(x)w) maps the full-space
+cover into the cover over B(Y,d_Y/2), and its linear-in-the-positive-
+factor homotopy never crosses w=0. Restricted to G it remains in
+G by convexity. Hence the inclusion of the G cover is a homotopy
+equivalence at this initial target.
+
+More concretely, the sphere's nonzero w has a continuous logarithm
+on S2. Homotope w to a positive constant by exponentiating its
+logarithm, not by a linear sign interpolation. Combine this with
+the explicit normalized-quadric sphere homotopy. The full-space
+homotopy is compact; shrink it by one common positive factor into
+B(Y,d_Y/2), and connect its ends to the original cycles by the
+convex radial homotopies in G. Every side and root is retained.
+
+The complete Green form
+eta_sigma=Phi_sigma(w) i_(grad e_sigma)vol
+          -e_sigma i_(grad_v Phi_sigma(w))vol,
+Phi_sigma(w)=exp(sigma i kappa w)/(4pi w)
+is closed on this source cover: its exterior derivative is
+(Phi_sigma Delta e_sigma-e_sigma Delta Phi_sigma)vol=0.
+Stokes on the actual compact homotopy, together with the ordinary
+positive-root small-sphere Green identity, gives integral eta=U_sigma.
+The positive source and root margins also give this identity in a
+whole nearby target ball, so the matching is a complete initial germ.
+
+### 7.4 Uniform full-target gluing and finite progression
+
+For |Y-gamma(s)|<delta,
+|q(Y,v_s)-w_s^2|<=2M|Y-gamma(s)|+|Y-gamma(s)|^2<w_min^2/4.
+Consequently
+w_hat_s^Y=w_s sqrt_near_1(q(Y,v_s)/w_s^2)
+is a well-defined root, jointly continuous in s and holomorphic in Y.
+The chosen partition has target motion at most delta/4 per interval.
+For Y in B(gamma(s_j),delta/2), the SAME formula works throughout that
+whole parameter interval.
+
+For each fixed Y in this full target ball, (v_s,w_hat_s^Y) is an actual
+compact homotopy of closed chains in ONE source fiber, entirely in G.
+Stokes gives equality of the frozen-source integrals on the full ball.
+This does not apply Stokes in a moving-target total space.
+Each integral is holomorphic there, and solves the same target
+Helmholtz equation by differentiation under a compact gap-safe
+integral. Adjacent balls overlap and the roots agree by the near-one
+choice; the finite number N pays the full chain.
+
+If gamma lies in Q, small smooth Q charts along the path have connected
+components with nonempty relative-open overlaps. The already matched
+full fields vanish on their first such component, and the holomorphic
+identity theorem on Q propagates that zero tag along the finite chain.
+No zero is assigned to any disconnected Q root.
+
+### 7.5 An actual finite application at a nonsymmetric G exit
+
+For C!=0 choose the FIRST OUTWARD crossing B_e of the preserved
+sphere on the real 017 ray, allowing earlier tangential touches.
+It lies below b+R_g. For b<B<=B_e, |d(B)|<=R_g, and at every
+noncentral point d(B)^2!=0 by section 2. Therefore
+ell(d(B))<sqrt(2)R_g throughout this compact segment, including
+every earlier sphere touch. Start at any fixed b<B_i<B_e inside G.
+
+Let E0=max_[B_i,B_e] ell(d)<sqrt(2)R_g.
+The explicit nested-root formula gives a finite speed bound V on
+[B_i,b+2R_g]. Choose an actual epsilon>0 smaller than
+(sqrt(2)R_g-E0)/(4sqrt(2)V), smaller than the remaining interval,
+and within the first actual exterior interval after B_e.
+Such an exterior interval exists by real analyticity and the definition
+of the first outward crossing. This interval choice is a positivity
+test of the actual squared-distance function, not a replacement for
+a characteristic-front calculation.
+
+Then gamma(B)=Y(B), B_i<=B<=B_e+epsilon, satisfies all of 7.1:
+ell is Lipschitz with constant sqrt(2) in the Hermitian norm (from
+its norm expression, or the supremum over unit null covectors),
+so E remains strictly below sqrt(2)R_g, and d^2 has a positive minimum
+on this compact noncentral segment. The finite source family above
+reaches Y(B_e+epsilon), strictly outside the ORIGINAL G, with the
+same complete two phases and same Q tag.
+
+This is an actual unchanged-G carrying result, not yet a useful
+middle arrival: A0, the old A1, 015 and every applicable old zero
+leaf chart still have to be compared. The epsilon just chosen is
+a new target-step parameter; it does not reduce R_g or d1.
+
+### 7.6 Exact limit of this G-only repair
+
+For any compact closed lifted 2-cycle Z over G at a fixed target Y,
+let nu be its full-space class. Pair its COMPLETE Green form with an
+entire auxiliary Helmholtz solution e; full-space homology and the
+positive small sphere give integral_Z eta[e]=nu e(Y).
+This is a mathematical test function, not a second physical illumination.
+
+There is a Hermitian unit null covector lambda with
+Re(lambda.d)=ell(d)/sqrt(2). For non-null d use its phase/frame above
+and lambda=e^(-i phi)(e1-i e2)/sqrt(2) with e2=q/beta
+(and any perpendicular e2 if beta=0). For null d=p+iq, use the
+orthogonal equal-length p,q formula directly. Put
+zeta_t=t lambda-kappa^2 conj(lambda)/(2t), e_t(v)=exp(zeta_t.v).
+Then zeta_t^2=-kappa^2, so these are entire solutions of the SAME PDE.
+
+Compact source support gives r_Z<R_g. The fixed cycle's kernel/root
+gap and finite piecewise-C1 mass imply, after division by e_t(Y_*),
+|integral_Z eta[e_t]|<=C_Z(1+t+t^(-1))exp(t r_Z+O(t^(-1))).
+If nu!=0, its exact paired value has modulus
+|nu|exp(t ell(d)/sqrt(2)+O(t^(-1))).
+Thus ell(d)>=sqrt(2)R_g forces nu=0, INCLUDING equality.
+An actual family of the original small Cauchy class has nu=+1,
+so no compact G-only family can reach that wall or its exterior.
+This is not a claim of a singularity of the actual field, a maximal
+domain for all allowed methods, or a classification of larger W cycles.
+
+For completeness the converse image statement is exact. If d^2!=0
+and ell(d)<sqrt(2)R_g, choose finite L as in7.1; the constructed
+G-supported sphere has full-space class+1, independently of a field
+matching claim at that external target. If d^2=0, then
+ell(d)=sqrt(2)|d|, and the strict inequality puts Y inside G; its
+ordinary positive-root small sphere has class+1. Together with the
+preceding argument the image in full-space H2=Z is Z in the strict
+interior and0 on and beyond the wall. Equality is not silently added
+to the existence side. This is an image computation, not a calculation
+of the full homology or actual-field periods of the source union.
+
+For the frozen candidate Y_dagger from section 6,
+ell(dagger)>=|d(dagger)|>=2R_g>sqrt(2)R_g.
+Hence the stronger finite-family G-only repair ALSO cannot reach that
+particular target. Unlike the shrinking-ball failure, this obstruction
+uses the actual initial Cauchy class and all possible compact G-supported
+cycles. To go farther one needs a genuinely supplied additional source
+or field entrance from the full old atlas, retaining its complete class.
+
+## 8. Reconstructed mixed-front obstruction and revised entrance
+
+This calculation directly reconstructs the helper003 formulas; that
+report remains AUTHOR_RESEARCH, not an accepted premise. Use original
+support null coordinates a=z_n-i z_t, b_null=z_n+i z_t, s=z_l,
+relative to A, with a0=2B_*, R=R_g. In this section write b_null=bN,
+x=Re a, u=Re bN, y=Im s. The original domains are
+
+    g=|a-a0|^2/2+|bN|^2/2+|s|^2-R^2, G={g<0},
+    rT=y^2-xu, T={x>0,u>0,rT<0}.
+
+### 8.1 Whole mixed ellipsoids meet a regular characteristic cap
+
+For 0<=lambda<1 set f_lambda=g-lambda rT and
+Omega_lambda=T union {x>0,f_lambda<0}. Outside T and in x>0,
+rT>=0, so these are nested and start from T union G. The quadratic
+part is positive definite for lambda<1: the real x,u block has
+eigenvalues(1+lambda)/2,(1-lambda)/2, and the y-square coefficient
+is1-lambda. Direct differentiation of every term gives
+
+    Theta=4 f_a f_bN+f_s^2
+      =(conj(a)-a0+lambda u)(conj(bN)+lambda x)
+         +(conj(s)+i lambda y)^2.
+
+Put D_lambda=lambda^2 a0^2+2(1-lambda^2)R^2 and
+
+    u_lambda=(-lambda a0-sqrt(D_lambda))/(1-lambda^2),
+    x_lambda=a0-lambda u_lambda, Y_lambda=(x_lambda,u_lambda,0).
+
+The identity (1-lambda^2)u_lambda^2+2lambda a0 u_lambda=2R^2
+gives f_lambda(Y_lambda)=0. At this point2 f_a=0, f_s=0 and
+2 f_bN=u_lambda+lambda x_lambda=-sqrt(D_lambda)!=0. The face is
+regular and characteristic. For lambda>0, u_lambda<0<x_lambda,
+rT=-x_lambda u_lambda>0 and g=lambda rT>0. This is a concrete
+failure of the whole-ellipsoid noncharacteristic sweep.
+
+It is outside the actual A0, not just T: the original wall source A
+has q_A=x_lambda u_lambda<0. Moreover
+x_lambda+u_lambda=(a0-sqrt(D_lambda))/(1+lambda)>0 since R<a0/2.
+The real center is outside the supporting plane, but its full incidence
+disk contains A. Under a small target perturbation the original wall
+tangent t has d_(v_t) Im q_v|_A=-(x_lambda-u_lambda)!=0. The real
+implicit-function theorem therefore preserves a nearby wall source
+with Im q=0 and Re q<0. A whole target neighborhood is outside A0.
+
+As lambda tends to1, |u_lambda| and |x_lambda| diverge. The unchanged
+A1 is bounded by max_F|Y|+d1, so these caps eventually lie outside it.
+They are also outside G and015, since015 lies in A0 union G.
+No exclusion from the complete old leaf/zero atlas is inferred, and
+these cap points have not been proved to lie on Q.
+
+An independent PDE-only test makes the missing-input issue explicit.
+Set c=sqrt(2)R and
+
+    V_sigma=e^(sigma i kappa s)[1/(a+c)+1/(bN+c)].
+
+Then (4 partial_a partial_bN+partial_s^2+kappa^2)V_sigma=0,
+and the Cartesian full sharp exchanges a,bN and sigma. Both poles
+avoid T and G: Re a,Re bN>0 on T; on G, |bN|<sqrt(2)R and
+Re a>a0-sqrt(2)R>0. Nevertheless for every lambda>0,
+(a,bN,s)=(a0+lambda c,-c,0) is a genuine pole inside the new ellipsoid,
+as f_lambda=-lambda^2 R^2-lambda a0 c<0.
+Thus T/G holomorphy and this PDE alone cannot pay the whole ellipsoid.
+This test has neither the original quartic Q-zero identity nor the
+original physical pair data. It is not a physical obstruction theorem.
+
+### 8.2 Revised face, with the unpaid caps explicitly retained
+
+Fix x_L>0, retaining the original R. For epsilon>0 take
+
+    h_epsilon=rT-epsilon(x-x_L), x>x_L.
+
+Its main face u=y^2/x-epsilon(1-x_L/x) has
+
+    4 h_a h_bN+h_s^2=x(u+epsilon)-y^2
+       =-rT+epsilon x=epsilon x_L>0.
+
+On epsilon in[epsilon0,epsilon1],epsilon0>0, this is a genuine uniform
+unnormalized symbol lower bound. It does not pay the whole requested
+side. For fixed x>x_L and -epsilon(1-x_L/x)<u<0, the points
+
+    a=x+iM, bN=u-i(u/x)M, s=0
+
+lie in h_epsilon<0 for every real M, with q_A=u(x+M^2/x)<0.
+They are outside T,A0 and eventually outside the bounded G,A1.
+No actual old leaf width has been supplied for their growing bN.
+On a finite box the end face Re a=x_R and lateral face Im a=M0
+have conormal only in a, hence zero principal symbol; their negative-bN
+portions need independent complete coverage. No omitted side is treated
+as covered by the favorable symbol of the principal h face.
+
+On the actual017 ray a(B)=x(B)-r+B, bN(B)=x(B)-r-B, s=0.
+Where X=Re a>x_L and U=Re bN<0, its geometrically required parameter
+is epsilon_req(B)=-XU/(X-x_L)>0. This is a location formula,
+not an arrived full field or an inherited Q-zero identity.
+
+## 9. A mixed T/G class barrier, including bounded paid additions
+
+This reconstructs coordinator proposal004, without importing acceptance.
+Use bN=z_n+i z_t and s=z_l relative to A. The entire unbounded T has
+Re bN>0, and the whole original G has Re bN>-sqrt(2)R_g. The latter
+follows from the real linear functional's norm sqrt(2) in Cartesian
+Hermitian coordinates. Thus their whole union has that strict bound.
+
+Fix a target Y and a genuinely closed finite piecewise C1 lifted
+2-cycle Z with projected sources in T union G and nonzero root gap.
+Let nu be its full-space class, with positive-root Cauchy sphere+1.
+The full-space normalization, deformation retraction and complete Green
+Stokes pairing in7.3 and7.6 give, for every entire Helmholtz test E,
+
+    integral_Z eta_sigma[E]=nu E(Y).
+
+No source restriction is removed in this identity: entire E is used
+only to test the fixed cycle class. Take the same-frequency function
+E_t(a,bN,s)=exp(-t bN+i kappa s), t>0. It solves the operator exactly,
+since its mixed a,bN derivative is zero and partial_s^2 E_t=-kappa^2 E_t.
+Compactness gives m_Z=max_Z(-Re bN(v))<sqrt(2)R_g. Both kernel terms,
+source mass and root gap are bounded for this fixed cycle, and its
+s-coordinate has compact range. Grad E_t contributes only a factor
+C(1+t). Thus
+
+    |integral_Z eta_sigma[E_t]|<=C_Z(1+t)exp(t m_Z).
+
+The exact right side of the pairing has modulus
+|nu|exp(-t Re bN(Y)-kappa Im s(Y)). If Re bN(Y)<=-sqrt(2)R_g,
+comparison as t tends to infinity forces nu=0, including equality.
+A compact family from the original small Cauchy sphere retains nu=+1
+under its full-space moving-target identification, so it cannot reach
+that half-space while all source faces stay in T union G. This is a
+larger allowed source class than G-only, but not the full old atlas.
+
+For the actual C!=0 branch, Im S(B) has sign C and
+S(B)/B^4 tends to -c4 from that half-plane. Its original nested-root
+formula therefore gives
+
+    x(B)/B -> c4^(1/4) exp(sign(C) i pi/4),
+    Re bN(Y(B))/B -> c4^(1/4)/sqrt(2)-1<0.
+
+There is consequently a finite first crossing of Re bN=-sqrt(2)R_g
+on this same selected algebraic ray. This is a finite source-mechanism
+barrier, not proof that the actual field has a singularity there.
+No symmetric branch is silently continued through a critical root.
+
+### 9.1 Exact support value of the original A1
+
+Let nu,t be the original real orthonormal support frame. Retain the
+different original A1 data R_c,B_c,e_c,T_c,d1 and h=B_c-T_c.
+Put q=sqrt(1-(nu.e_c)^2), d=t.e_c. For its original F,
+
+    m_F=min_F Re bN
+       =nu.(R_c-A)+min(-q h, -q h-d T_c, -d B_c).
+
+Indeed at each T the minimum over the perpendicular disk is
+nu.(R_c-A)-q c(T)-dT, affine on each of[0,T_c],[T_c,B_c].
+Its minimum is attained at one of0,T_c,B_c. Adding the open d1-ball
+in real C3 gives the strict lower bound Re bN>m_F-sqrt(2)d1 on A1;
+the factor sqrt(2) is the exact norm of this linear functional.
+
+The original015 pieces lie in T union G by their actual(C1)–(C2),
+stronger than the A0 union G inclusion needed elsewhere. Thus for
+sources in T union G union A1 union015 the same proof applies with
+
+    M=max(sqrt(2)R_g, sqrt(2)d1-m_F),
+    Re bN(Y)<=-M => nu=0.
+
+This keeps every old A1 witness. For any SPECIFIED finite family of
+actual old leaf charts |(bN-epsilon_j,s)|<rho_j, replace M by
+max(M,max_j(rho_j-epsilon_j)). Their full traces and overlaps must
+still be the actual ones. This finite-family statement does not give
+a uniform bound for the union of every possible or unnamed leaf chart.
+
+### 9.2 Exact boundary of this diagnosis
+
+The complete A0 has no such linear lower bound: remote real points
+A-L nu are in the physical exterior for large L and have bN=-L.
+Small full neighborhoods there have the actual A0 fields and traces.
+Consequently the argument does not exclude all old-atlas source families.
+It identifies the required new information as complete A0 faces beyond
+this support bound (or other genuinely paid charts), with an actual
+source/root homotopy retaining the initial full germ. Global class+1
+alone cannot establish that identity. None of this defines an arrival R.
+
+## 10. First unproved mathematical arrow
+
+
+Construct an actual same-Q finite front family from the complete
+preserved old atlas to one specified useful middle patch outside its
+old zero labels, with whole-slice containment, positive scales and
+full environmental matching. Sections 2–5 give actual G-front
+information but do not prove the required old-atlas separation or
+finite middle progress. No arrival correction R is defined here.
+The complete target remains the unchanged statement in STATEMENT.md.
+
