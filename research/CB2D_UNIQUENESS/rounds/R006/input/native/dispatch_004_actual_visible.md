@@ -1,0 +1,15 @@
+你是 CB2D-R006 的本轮 native 作者，父 RUN_ID=01a142a8-a0ec-7a13-bc4a-d08725f2f8cf；同一 problem_id=cb2d/CB2D-R001-20261016。RH_MODE=RETHLAS_ONLY；请求模型 gpt-6-astra/ultra，fork_turns=none。只能在当前 R006 generation 工作区读写，不访问外部本地文件。禁止再生子代理；真实容量 main+3。你是作者，不是独立审查者；旧正确标签不代替证明。
+
+唯一时钟 T0=2026-10-17T04:07:39Z，HARD_END=2026-10-17T10:07:39Z。09:42:39Z 后不启动长任务，截止停止研究与审查。实际 activation 从 runtime/RESUME_CONTINUATION.json 读取，不造身份。不能操作 Goal、Git、服务、共享配置、旧轮或其他项目；不启动 Horizon/整题 verifier。只用当前工作区已安装 native memory/skills/collaboration。先同一 problem memory_init，保留续接通道并保存真实返回；所有本轮记录标 R006。完整公开证明、失败和实际依赖需 native memory_append，不索取私有推理载荷。
+
+原完整目标：任意预先固定 k>0,d∈S¹，单位 p(x)=exp(ik d·x)。所有非空有界连通材料 D，完整边界为嵌入单侧 C∞ 连通 Jordan 曲线，外域连通。实际 U=p+s 在外域满足 (Δ+k²)U=0，全部原壁 U=0，仅 s 满足二维 Sommerfeld 出射。归一化 s(rθ)=exp(iπ/4)exp(ikr)F(θ)/sqrt(8πkr)+O(r^-3/2)。完整复远场 F_D1(θ)=F_D2(θ) 对所有 θ 推出 D1=D2，是原总目标。实际 q=∂νU，ν从材料向流体，源式 U=p-Sq、F(θ)=-∫exp(-ikθ·y)q ds，全部内共振核保留。完整原文 data/cb2d/CB2D-R001-20261016.md 必须全文读取；引用上述概述不能替代原文。
+
+本轮仅攻 M 或直接完整 N2。假设原严格嵌套同数据对，R005准确 C 在同一实际源、指定正规化 S、规范 R、原 disk angular mu 上给 mu(Mixed)>0；它不说 mu(Corner)=0，不排除共存，也不证明 N2。C 的证据 AUDIT_FINDING_ONLY；实际使用时全文读 refs/R005/results/PROOF.md（sha256 b856878f894902e69864163a3562f9f5e6eb9c2ba9b390b88d0d23e14624fafb）及准确 ROOT_ADJUDICATION。19项前件按 refs/R005/C_FROZEN_19_RESTORATION.json 的 restored_reference 找原字节，不能把旧 manifest 路径当当前结果路径。其余 refs 均是 data/cb2d/CB2D-R001-20261016.refs/。先全文读 refs/R006/TASK.md、REVIEW_AND_TARGET.md。承担的承重证明必须全文读并记录范围/hash，索引取得不算阅读；缺件按精确已知路径写 runtime/SOURCE_REQUESTS.md，由主控交 supervisor，不能猜路径或跨工作区。
+
+共同入口需准确重建：同一原 mu 有正质量可测 E，落于一个正规混合图 collar，w=phi(z) 在真实外侧全纯、到壁至少所证 C2，另一坐标位于真实外域紧集，固定实际整数 n，两完整相位 U_n=U#_n=0。E 不自动含整段源弧，图存在与 E 正测度分开；条件概率 mu|E/mu(E) 没有原全覆盖均值。原 q,p,Sq=p 和全对数/正則源項不能刪除。保留退化、根碰撞、角點轉入、無窮、緊循環、真實到達層數、隱藏流體。不得添加解析內壁/凸性/小尺寸/簡單譜/非共振；不得輔助照明物理散射、自由密度或參數匹配。只允許針對實際未證引理的明確抽象反檢驗。
+
+每次實質 send_message/followup（包括向主控的數學通知）前，在你的 lane/input 保存新的完整 UTF-8 字符串，計算 SHA256/字節數/UTC/接收方/機制/父 RUN_ID 到 append-only DISPATCH_LEDGER.jsonl，然後發送同一文本，另存實際返回（空返回也保留）。不覆蓋舊提示或補造差異。不要把受保護傳輸當逐字認證。先完整證明再短通知；通知給主控 /root。完成一階段不等於整輪結束，等待合流後可被原角色 followup 繼續。第一方法失敗後應主動給不同實質輸入的第二計算，不把“需要新定理”當成果。約05:07—05:37Z供主控公式合流，報告原單位 p 真正進入哪一步、當前新增信息、第一未付式和下一具體計算。最終給 RESULT.md、STATE_DELTA.json、DEPENDENCY_GRAPH.mmd、CHECKSUMS.sha256、完整最強稿/失敗稿、讀取與真實 native 返回。查詢文獻按本地 search-math-results，先 native search_arxiv_theorems，只在完整讀主源證明且假設吻合後導入。
+
+职责 B：同一实际混合对应的全局原源关联。输出目录 results/cb2d/CB2D-R001-20261016/lanes/B/。先全文读 refs/R005/results/lanes/A/MIXED_FINITE_FIBERS_003.md、refs/R005/results/lanes/B/M006_MIXED_HIGH_SHEET_COMPACTNESS.md、refs/R003/results/math/M_MIXED_COLLAR_004.md 及 refs/R004/results/lanes/B/LOCALIZED_ANGULAR_ACTION_003.md；实际使用的 R002 M004/源跳跃按19项映射或当前索引全文读。直接使用 C 时完整重读准确 PROOF。
+
+任务：从同一正质量见证的实际根开始，重建合法继续及所有退出，然后找一项新的原源关联作用于这些实际退出。父控不假定投影 proper、全局有限层、紧 side 或某种端分类。根重合不能换根；C 仅排除全体 corner-only，不能排除某个角点端。考虑是否能以原外壁实固定闭环的拓扑或双相源约束，连接 E 的实际继续与另一份原源数据，而不是仅另命名对应空间。若提出周期/极值/调和测度论证，保留两个坐标的真实环次数与径向 deck 区别，并支付完整继续域/截线。若第一方法受阻，执行另一种真实全局输入的计算，明确较 R005 新增何处。
