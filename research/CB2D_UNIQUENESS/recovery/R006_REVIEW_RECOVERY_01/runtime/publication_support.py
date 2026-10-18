@@ -33,7 +33,18 @@ def publish(tag,paths):
  add=subprocess.run(['git','add','-f','--pathspec-from-file='+str(pathfile)],cwd=REPO,capture_output=True)
  put(R/f'{tag}_ADD_RETURN.json',{'at_utc':now(),'code':add.returncode,'stdout':add.stdout.decode(errors='replace'),'stderr':add.stderr.decode(errors='replace')});add.check_returncode()
  staged=git('diff','--cached','--name-only').decode().splitlines();assert staged and all(p.startswith(PREFIX) for p in staged)
- commit=subprocess.run(['git','commit','-m',req['message']],cwd=REPO,capture_output=True)
+ # Bind the sealed content manifest to exact staged bytes, including files updated
+ # by the isolation check. Preserve the earlier preparation snapshot separately.
+ mp=D/f'{tag}_CONTENT_MANIFEST.json'
+ if mp.exists() and mp.relative_to(REPO).as_posix() in staged:
+  (D/f'{tag}_PRESTAGE_CONTENT_MANIFEST.json').write_bytes(mp.read_bytes())
+  manifest=json.loads(mp.read_text(encoding='utf-8'))
+  manifest['at_utc']=now();manifest['byte_scope']='Exact staged Git index bytes, excluding this self-referential manifest.'
+  manifest['files']=[{'path':p,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()} for p in staged if p!=mp.relative_to(REPO).as_posix() for b in [git('show',':'+p)]]
+  put(mp,manifest)
+  subprocess.run(['git','add','-f','--',mp.relative_to(REPO).as_posix()],cwd=REPO,check=True)
+ # Same per-command author identity as the fixed R006 publication flow; no config mutation.
+ commit=subprocess.run(['git','-c','user.name=ddd99-debug','-c','user.email=291098338+ddd99-debug@users.noreply.github.com','commit','-m',req['message']],cwd=REPO,capture_output=True)
  put(R/f'{tag}_COMMIT_RETURN.json',{'at_utc':now(),'code':commit.returncode,'stdout':commit.stdout.decode(errors='replace'),'stderr':commit.stderr.decode(errors='replace')});commit.check_returncode()
  ref=git('rev-parse','HEAD').decode().strip()
  args=['wsl','-e','git','-C','/mnt/g/CB2D-R001-20261016','-c','credential.helper=','-c','credential.helper=!gh auth git-credential','push','origin',BRANCH]
@@ -48,7 +59,7 @@ def readback(tag,ref,paths):
   args=['wsl','-e','gh','api','-H','Accept: application/vnd.github.raw+json','repos/ddd99-debug/single-far-field-root/contents/'+path+'?ref='+ref]
   result=subprocess.run(args,capture_output=True,timeout=55)
   return {'path':path,'code':result.returncode,'expected_bytes':len(expected),'received_bytes':len(result.stdout),'expected_sha256':hashlib.sha256(expected).hexdigest(),'remote_sha256':hashlib.sha256(result.stdout).hexdigest(),'byte_equal':result.returncode==0 and result.stdout==expected,'stderr':result.stderr.decode(errors='replace')}
- with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:items=list(pool.map(one,paths))
+ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:items=list(pool.map(one,paths))
  report={'at_utc':now(),'commit':ref,'branch':BRANCH,'mode':'GitHub contents API raw at exact fixed commit','files':items,'all_equal':all(x['byte_equal'] for x in items)}
  put(D/f'{tag}_REMOTE_READBACK.json',report)
  assert report['all_equal'],[x['path'] for x in items if not x['byte_equal']]
