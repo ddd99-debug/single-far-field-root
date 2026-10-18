@@ -1,0 +1,13 @@
+# Coordinator003 — original-kernel-free continuation as a possible concrete frontier
+AUTHOR_RESEARCH input; no new theorem, point of arrival or accepted claim.
+
+This supplements input002, not a replacement for its missing actual application. A0 cuts can be representation cuts without a kernel zero. Before claiming an obstruction of the actual field at an A0 frontier, distinguish those from the original incidence set.
+
+Let Omega_I={Y: q_v(Y) != 0 for every v in Gamma_D}. Along an explicitly given path in Omega_I starting from the physical tube, every original source root can be lifted continuously from its initial positive-root label. Compact source/path subsets give a uniform kernel gap and hence complete actual source integrals with all derivatives. Work on this actual root lift, not an unproved single-valued base domain. Equality of a Q-zero germ propagates only along a path actually lying in Q. No path through the open incidence cloud has been supplied by this observation.
+
+At any nonreal target Y_* and real source v with q_v(Y_*)=0, the complex tangential derivative d_v q_v on the real smooth wall cannot vanish in ALL tangent directions. Otherwise Y_*-v would be a complex multiple of the real unit wall normal; nullity would force that multiple to be zero, giving Y_*=v real. Thus at each nonreal contact some real source derivative of q is nonzero. A finite source partition supplies suitable derivative directions near a compact set of contacts. This elementary nonstationarity can support the exact integration-by-parts formula from C145011, but does NOT by itself prove a well-defined smooth limit of every possible lifted branch. Root labels, an actual one-sided approach, uniform integrability and all source patches still need proof.
+
+At a unique nondegenerate frontier contact, elimination/minimization after a fixed phase normalization of q has target differential Re(c d_Y q) with c != 0. Its complex conormal is null. Input002's inward analytic real-form construction is therefore a plausible specific extension test at such a frontier. At cut-only points where ALL q_v remain nonzero, direct original-kernel continuation suffices if a complete root lift is shown. Multiple, degenerate or tangential frontier configurations are NOT removed by calling them nongeneric.
+
+An actual use must still locate a same-Q lifted path from the old zero component to a specified regular contact outside all old paid domains, then cross it with complete field matching. A new local criterion without such an application is only preparation. In particular this does not make the middle source-incidence cloud discrete, does not equate all field branches, and does not bound a remote common correction.
+
