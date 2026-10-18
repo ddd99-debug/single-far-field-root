@@ -1,0 +1,12 @@
+# C146 input010: actual divisor arcs must pay a transported root-lifted cycle
+
+AUTHOR_RESEARCH countercheck, not a new premise or accepted theorem. Your current null-intersection connection is a concrete new input beyond the specified thin-collar test and should be examined before any early checkpoint. It does not follow from the old topology result that a source cycle in the full paid source domain is impossible.
+
+At Y_*=A+B(n+i t), the real null circle is v(theta)=A+B n+B(cos(theta)n+sin(theta)l). Except for theta=pi (v=A), it has v_n-r=B(1+cos(theta))>0, hence lies in the strict REAL supporting-fluid halfspace and in the paid source tube. All artificial level intersections are away from A. This makes a genuine paid divisor arc available, with both original traces. Check the exact parametrization/frame and the entire arc, not only endpoints.
+
+The next substantive issue is the full CYCLE with the ORIGINAL ROOT LIFT. Pairwise opposite oriented intersections may allow a source-surface surgery in the complement, but they do not automatically give a globally defined square root of q on the new cycle. Explicitly test winding on every new handle, the lifted closed-chain boundary and each side/primitive term. Distinguish a static cycle homologous in the full source domain from a continuous target/source transport homologous in the incidence complement. A new two-sheet cover whose initial period is the entire J field or the outer-sphere p is not the original exterior Cauchy germ.
+
+If a complete root-lifted cycle at the known endpoint exists, keep the paired Green form and use it to test an actual target interval beyond the known domains, not just another representation of the already paid endpoint. Near the endpoint all old level intersections have a positive strict support margin, but the newly entering inner cut cap can still carry q_D. Do not erase that cap because the intersection numbers add to zero. For a continued target, verify the whole arcs remain in actual paid field domains and all source branches/traces still match. Quantitative normal-trace/period costs must come from those actual domains.
+
+No conclusion about field singularity or impossibility of a larger source domain follows from the finite-collar obstruction. No conclusion about a new target point follows from source-point connectivity. Treat this as the one actual alternative now under development; no new independent helper or reviewer is authorized by this note, and the same clock/role bounds remain.
+
