@@ -1,0 +1,3 @@
+# Actual bounded helper dispatch
+
+One bounded ~25min AUTHOR_RESEARCH followup in same helper context, no children/review: investigate genuine Q-zero constraint on actual quartic characteristic front. Compute a sharply delimited local meromorphic/transport or exact analytic test using P=sum(zj^4+zj^2)-1 and null directions. Do not assume actual singularities are poles, finite jets converge, or local test implies physical global continuation. Preserve original complete field/phase/geometry scope. Save COORDINATOR_HELPER_Q_ZERO_FRONT_006.md. Root + native author + helper =3; shared original T0/stop unchanged.

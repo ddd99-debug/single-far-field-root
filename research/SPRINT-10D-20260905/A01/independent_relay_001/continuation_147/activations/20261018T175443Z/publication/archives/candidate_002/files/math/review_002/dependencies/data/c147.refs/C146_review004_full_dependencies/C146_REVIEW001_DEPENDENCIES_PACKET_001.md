@@ -1,0 +1,7 @@
+# Dependency boundary — C146 packet001
+The new complete source is FROZEN_ACTUAL_Q_TRANSPORT.md, frozen at preparation. It reconstructs the actual physical domains, all source variables and the whole local second-jet/Levi calculation. Its last scope section is part of the submitted limitation.
+Use C145009 for the actual support choice, unique endpoint source incidence, physical Q approach, P_x and P_a conditions. Its full proof is supplied, not just a prior verdict.
+Use the original C048 Appendix F section2 and C143 packet002 full physical/source/plane/sharp derivation for the actual fields and original source integral. Use C145003 for the precise A0 domain and C145011-013/015 only for comparison with already-paid domains, never to assert a new Q branch.
+All complete C145 carrying dependencies are supplied below for full traceability. Read those actually used; do not re-audit unrelated historical results or import their old continuation instructions.
+Cauchy/source differentiation on compact strict cut-gap sets, smooth real implicit/minimization theorems, the explicit finite Taylor expansion, holomorphic identity, elementary convex/subharmonic composition and one-variable Cauchy filling are the elementary tools used with their hypotheses.
+No external searched paper is a theorem dependency. No rejected service result is evidence. In particular the source-specific boundary calculation does not prove a full side ring beyond the old domain, and the conditional corner theorem does not assert actual placement.
