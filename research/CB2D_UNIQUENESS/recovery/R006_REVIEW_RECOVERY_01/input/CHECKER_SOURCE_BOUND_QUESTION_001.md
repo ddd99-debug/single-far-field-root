@@ -1,0 +1,5 @@
+Additional concrete scope question from the coordinator's current full reading, not a predetermined verdict:
+
+The new author integration section 6.2, equation (6.5), writes an upper source bound T(t). The fixed N2b source defines gamma:[0,T]->Gamma with a fixed source cut and A_t=integral_t^T, and equations (21)-(22) differentiate that fixed-cut formula while retaining the moving LOWER endpoint. Original R006 B002 (9) likewise writes integral_t^T.
+
+Please decide whether the new T(t) notation is harmless after an explicitly specified compatible branch/cut convention, or an unsupported change of source endpoint. If T(t) is genuinely variable, identify the corresponding upper-endpoint derivative term and any needed adjustment to the mixed reference field and actual full-wall integer. Do not assume a missing term is zero. Check both phases, and distinguish a correction to this NEW recovery integration from any criticism of the archived original B002. No historical original may be rewritten.
