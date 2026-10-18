@@ -1,5 +1,5 @@
 {
-  "observed_at_utc": "2026-10-18T14:08:24.491575+00:00",
+  "observed_at_utc": "2026-10-18T14:17:00.688485+00:00",
   "role": "adjudication",
   "thread_ids": [
     "01a142a8-a0ec-7a13-bc4a-d08725f2f8cf"
@@ -11,6 +11,16 @@
     },
     {
       "type": "turn.started"
+    },
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 2145755,
+        "cached_input_tokens": 2009600,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 19924,
+        "reasoning_output_tokens": 4976
+      }
     }
   ],
   "actual_model_contexts": [
@@ -263,10 +273,69 @@
       "id": "item_1",
       "command": "\"C:\\\\Users\\\\dell\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'Get-Location\nGet-Content -Raw input/frozen_checker/CHECKER_PACKET_MANIFEST.json\nGet-ChildItem -LiteralPath input/frozen_checker | Select-Object Name,Length\nGet-Content -Raw input/RUN_CLOCK.json\nif (Test-Path runtime/SUPERVISOR_NOTICES.md) { Get-Content -Raw runtime/SUPERVISOR_NOTICES.md }'",
       "exit_code": 0
+    },
+    {
+      "id": "item_2",
+      "command": "\"C:\\\\Users\\\\dell\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command '$m=Get-Content -Raw input/frozen_checker/CHECKER_PACKET_MANIFEST.json | ConvertFrom-Json\nforeach($f in $m.files){$p=Join-Path '\"'input/frozen_checker' \"'$f.file;$h=(Get-FileHash -LiteralPath $p).Hash.ToLower();$n=(Get-Item -LiteralPath $p).Length;if($h -ne $f.sha256 -or $n -ne $f.bytes){throw \"Mismatch $p\"};[ordered]@{file=$f.file;bytes=$n;sha256=$h;match=$true}|ConvertTo-Json -Compress}\nGet-Content -Raw input/frozen_checker/FIRST_REPORT.md'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_3",
+      "command": "\"C:\\\\Users\\\\dell\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'Get-Content -Raw input/frozen_checker/REVIEW_SCOPE.md\nGet-Content -Raw input/frozen_checker/NEXT_DECISION.md\nGet-Content -Raw input/frozen_checker/READ_LEDGER.json'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_4",
+      "command": "\"C:\\\\Users\\\\dell\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'Get-Content -Raw input/frozen_checker/FIRST_REPORT.md'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_5",
+      "command": "\"C:\\\\Users\\\\dell\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'Get-Content -Raw input/frozen_checker/REVIEW_SCOPE.md\nGet-Content -Raw input/frozen_checker/NEXT_DECISION.md\nGet-Content -Raw input/frozen_checker/READ_LEDGER.json'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_6",
+      "command": "\"C:\\\\Users\\\\dell\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command 'Get-Content -Raw data/cb2d/CB2D-R001-20261016.refs/R002/results/lanes/N2b/CHARACTERISTIC_BOUNDARY_JUMPS_001.md\nGet-Content -Raw data/cb2d/CB2D-R001-20261016.refs/R006/results/lanes/B/B002_SOURCE_PERIOD_PRIMITIVES_AND_COLLISIONS.md\n$p='\"'results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01/POSTHOC_INTEGRATION.md'\n(Get-FileHash -LiteralPath \"'$p).Hash\n$ls=Get-Content -LiteralPath $p\nfor($i=416;$i -lt 464;$i++){ '\"'{0}: {1}' -f (\"'$i+1),$ls[$i] }'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_8",
+      "command": "\"C:\\\\Users\\\\dell\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command '$p='\"'data/cb2d/CB2D-R001-20261016.refs/R005/results/lanes/A/FULL_SOURCE_PRODUCT_AND_CYCLE_004.md'\n\"'$ls=Get-Content -LiteralPath $p\nfor($i=51;$i -lt 106;$i++){'\"'{0}: {1}' -f (\"'$i+1),$ls[$i]}\nGet-ChildItem runtime | Select-Object Name\nGet-ChildItem results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01 | Select-Object Name'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_11",
+      "command": "\"C:\\\\Users\\\\dell\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command '$m=Get-Content -Raw input/frozen_checker/CHECKER_PACKET_MANIFEST.json | ConvertFrom-Json\n$rows=foreach($f in $m.files){$p=Join-Path '\"'input/frozen_checker' \"'$f.file;[ordered]@{path=$p;bytes=(Get-Item $p).Length;sha256=(Get-FileHash $p).Hash.ToLower();lines=@(Get-Content $p).Count}}\n$rows | ConvertTo-Json -Depth 4\nGet-FileHash results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01/POSTHOC_INTEGRATION.md\nGet-ChildItem results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01 | Select-Object Name,Length'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_13",
+      "command": "\"C:\\\\Users\\\\dell\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command '$root=(Get-Location).Path\n$dest=Join-Path $root '\"'results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01'\n\"'$now=[DateTime]::UtcNow.ToString('\"'o')\n\"'$full=@(\n@('\"'input/frozen_checker/CHECKER_PACKET_MANIFEST.json','四项固定字节/hash绑定；不读取 actual_source 指向的工作区外路径'),\n@('input/frozen_checker/FIRST_REPORT.md','完整首报与逐项范围；截断的合并响应后重新完整读取'),\n@('input/frozen_checker/REVIEW_SCOPE.md','本次独立核对范围，不包含完整旧 C 链'),\n@('input/frozen_checker/NEXT_DECISION.md','冻结修正要求，非研究续轮授权'),\n@('input/frozen_checker/READ_LEDGER.json','检查者自己的完整读取证据；不转录成作者的新历史全文阅读'),\n@('input/RUN_CLOCK.json','原恢复截止；无新计时'),\n@('data/cb2d/CB2D-R001-20261016.refs/R002/results/lanes/N2b/CHARACTERISTIC_BOUNDARY_JUMPS_001.md','全文重读；固定切点两相完整源、跳跃(13)-(14)、deck(17)、微分(21)-(22)'),\n@('data/cb2d/CB2D-R001-20261016.refs/R006/results/lanes/B/B002_SOURCE_PERIOD_PRIMITIVES_AND_COLLISIONS.md','全文重读；固定上限(9)、连续原函数与旧A004新颖性边界')\n)\n\"'$entries=@()\nforeach($item in $full){$p=$item[0];$entries += [ordered]@{path=$p;sha256=(Get-FileHash -LiteralPath $p).Hash.ToLower();bytes=(Get-Item -LiteralPath $p).Length;reading='\"'FULL';first_line=1;last_line=@(Get-Content -LiteralPath \"'$p).Count;use=$item[1]}}\n$partials=@(\n@('\"'results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01/POSTHOC_INTEGRATION.md',417,464,'待勘误(6.5)及完整C0覆盖比较；本响应没有重读全716行'),\n@('data/cb2d/CB2D-R001-20261016.refs/R005/results/lanes/A/FULL_SOURCE_PRODUCT_AND_CYCLE_004.md',52,106,'旧§4点态源核配对与§5残余符号；前次全文阅读不计入本次')\n)\nforeach(\"'$item in $partials){$p=$item[0];$entries += [ordered]@{path=$p;sha256=(Get-FileHash -LiteralPath $p).Hash.ToLower();bytes=(Get-Item -LiteralPath $p).Length;reading='\"'PARTIAL';first_line=\"'$item[1];last_line=$item[2];use=$item[3]}}\n$manifest=Get-Content -Raw input/frozen_checker/CHECKER_PACKET_MANIFEST.json | ConvertFrom-Json\n$checks=@()\nforeach($f in $manifest.files){$p=Join-Path '\"'input/frozen_checker' \"'$f.file;$h=(Get-FileHash -LiteralPath $p).Hash.ToLower();$b=(Get-Item $p).Length;if($h -ne $f.sha256 -or $b -ne $f.bytes){throw \"Checker hash mismatch $p\"};$checks += [ordered]@{file=$f.file;expected_sha256=$f.sha256;actual_sha256=$h;expected_bytes=$f.bytes;actual_bytes=$b;match=$true}}\n$originals=@{\n'\"'POSTHOC_INTEGRATION.md'='f92b62c97f3a8217646e70dd252850b5409c1878fb19472adac62e6fe63479ca';\n'CLAIM_TABLE.md'='6a4968538a11960606ff9ef137d27f725c397e3f1c78f8981d8eb6b9774f2d39';\n'READ_LEDGER.json'='04f240e1a237d5b670d3f6a9c51700ee5475eaa79d291b673bdcc393136b0a76';\n'NEXT_DECISION.md'='e592ec3a5f111d1fd1f1136b45b89505cadba9cf9b1bbc1dffe7b8c532442f36';\n'DEPENDENCY_GRAPH.mmd'='c4ce0a3e3b91024847adb6b3723aa0b8e09b4359b4f147a09629c01d1fafdc92'}\n\"'$preserved=foreach($n in $originals.Keys){$h=(Get-FileHash -LiteralPath (Join-Path $dest $n)).Hash.ToLower();if($h -ne $originals[$n]){throw \"Original author changed $n\"};[ordered]@{file=$n;sha256=$h;unchanged=$true}}\n$ledger=[ordered]@{task='\"'CB2D-R006-REVIEW-RECOVERY-01';version='author_response_v001';date='2026-10-18';recorded_at_utc=\"'$now;response_start_first_clock_observation_utc='\"'2026-10-18T14:08:17Z';status='AUTHOR_RESPONSE_NOT_RECHECKED';note='记录时间不是逐文件阅读起止；仅列本次实际输入阅读范围。四检查文件补读覆盖截断；无借用检查者读账冒充本人历史阅读。';reads=\"'$entries;checker_manifest_checks=$checks;frozen_author_unchanged=$preserved;not_newly_read_in_this_response=@('\"'其余六份R006稿不登记为本响应新全文读；此前读证仍在旧READ_LEDGER','旧A002与旧C全链不登记为本响应新全文读','外部原定理证明没有本次新读取或认证')}\n\"'$ledger | ConvertTo-Json -Depth 9 | Set-Content -LiteralPath (Join-Path $dest '\"'ADJUDICATION_READ_LEDGER.json') -Encoding utf8\n[ordered]@{at_utc=\"'$now;checker_files=$checks;original_author_files=$preserved;read_entries=$entries.Count} | ConvertTo-Json -Depth 6'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_16",
+      "command": "\"C:\\\\Users\\\\dell\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command '$dest='\"'results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01'\n\"'$names=@('\"'SOURCE_ENDPOINT_ERRATUM.md','ADJUDICATION.md','FINAL_CLAIM_TABLE.md','NEXT_DECISION_FINAL.md','ADJUDICATION_READ_LEDGER.json')\n\"'$hashes=foreach($n in $names){[ordered]@{path=($dest+'\"'/'+\"'$n);sha256=(Get-FileHash -LiteralPath (Join-Path $dest $n)).Hash.ToLower()}}\n[ordered]@{at_utc=[DateTime]::UtcNow.ToString('\"'o');files=\"'$hashes}|ConvertTo-Json -Depth 4'",
+      "exit_code": 0
+    },
+    {
+      "id": "item_18",
+      "server": "reasoning_agent",
+      "tool": "memory_append",
+      "status": "completed"
+    },
+    {
+      "id": "item_20",
+      "command": "\"C:\\\\Users\\\\dell\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command '$root=(Get-Location).Path\n$dest=Join-Path $root '\"'results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01'\n\"'$now=[DateTime]::UtcNow.ToString('\"'o')\nforeach(\"'$ln in Get-Content -LiteralPath (Join-Path $dest '\"'CHECKSUMS.sha256')){if(\"'$ln -match '\"'\"'^([a-f0-9]{64})  (.+)$'\"'){\"'$expected=$Matches[1];$name=$Matches[2];if((Get-FileHash -LiteralPath (Join-Path $dest $name)).Hash.ToLower() -ne $expected){throw \"Original packet checksum mismatch: $name\"}}}\n$cm=Get-Content -Raw input/frozen_checker/CHECKER_PACKET_MANIFEST.json|ConvertFrom-Json\nforeach($f in $cm.files){$p=Join-Path '\"'input/frozen_checker' \"'$f.file;if((Get-FileHash -LiteralPath $p).Hash.ToLower() -ne $f.sha256){throw \"Frozen checker changed: $p\"}}\n$memoryReq=Get-Content -Raw runtime/ADJUDICATION_MEMORY_REQUEST.json|ConvertFrom-Json\nforeach($f in $memoryReq.record.files){if((Get-FileHash -LiteralPath $f.path).Hash.ToLower() -ne $f.sha256){throw \"Memory-bound file changed: $($f.path)\"}}\n$mr=Get-Content -Raw runtime/ADJUDICATION_MEMORY_RETURN.json|ConvertFrom-Json\n$receipt=($mr.content|Where-Object type -eq '\"'text'|Select-Object -First 1).text|ConvertFrom-Json\nif(\"'$receipt.status -ne '\"'ok'){throw 'Native memory append not successful'}\n\"'$names=@('\"'SOURCE_ENDPOINT_ERRATUM.md','ADJUDICATION.md','FINAL_CLAIM_TABLE.md','NEXT_DECISION_FINAL.md','ADJUDICATION_READ_LEDGER.json')\n\"'$files=foreach($name in $names){$p=Join-Path $dest $name;$text=[IO.File]::ReadAllText($p);if($text -match '\"'[\\\\x00-\\\\x08\\\\x0B\\\\x0C\\\\x0E-\\\\x1F]'){throw \\\"Control character in \"'$name\"};[ordered]@{path=$name;bytes=(Get-Item $p).Length;sha256=(Get-FileHash -LiteralPath $p).Hash.ToLower()}}\n$manifest=[ordered]@{task='\"'CB2D-R006-REVIEW-RECOVERY-01';version='final_author_response_v001';date='2026-10-18';finalized_at_utc=\"'$now;status='\"'AUTHOR_RESPONSE_NOT_RECHECKED';verdict='CHECKPOINT';frozen_author_integration_sha256='f92b62c97f3a8217646e70dd252850b5409c1878fb19472adac62e6fe63479ca';frozen_checker_first_report_sha256='901071163b02253b5666de031ef20f98004bf225ee715ad9ea7d93dbc4b237e9';files=\"'$files;all_original_packet_checksums_unchanged=$true;four_checker_files_unchanged=$true;native_memory_receipt='\"'runtime/ADJUDICATION_MEMORY_RETURN.json';memory_status=\"'$receipt.status;no_new_independent_recheck=$true;no_model_helpers_or_roles_spawned=$true;no_goal_or_git_actions=$true;no_verifier_or_horizon=$true}\n$manifest|ConvertTo-Json -Depth 7|Set-Content -LiteralPath (Join-Path $dest '\"'ADJUDICATION_MANIFEST.json') -Encoding utf8\n\"'$sum=foreach($name in ($names+@('\"'ADJUDICATION_MANIFEST.json'))){(Get-FileHash -LiteralPath (Join-Path \"'$dest $name)).Hash.ToLower()+'\"'  '+\"'$name}\n[IO.File]::WriteAllLines((Join-Path $dest '\"'CHECKSUMS_ADJUDICATION.sha256'),\"'$sum,[Text.UTF8Encoding]::new($false))\n$status=[ordered]@{at_utc=$now;task='\"'CB2D-R006-REVIEW-RECOVERY-01';phase='FINAL_INTEGRATION_RESPONSE_COMPLETE';status='AUTHOR_RESPONSE_NOT_RECHECKED';verdict='CHECKPOINT';M='UNPROVED';N2='UNPROVED';X2='NOT_COVERED';CB2D='UNPROVED';source_endpoint_correction='Fixed T0; both complete phases and same actual integer, with explicit overlapping chart transitions';hard_end_utc='2026-10-18T14:52:59.159091Z';goal_control_by_main='NONE';spawned_roles=@();next_decision='Archive incremental correction plus frozen scoped review and end finite recovery; no R007';first_open_arrow='Complete original source excludes same-q/S/original-mu positive mixed witness with all forcing, source, endpoint/sheet and zero-set/circulation terms retained.'}\n\"'$status|ConvertTo-Json -Depth 5|Set-Content runtime/ADJUDICATION_STATUS.json -Encoding utf8\n[ordered]@{at_utc=$now;old_packet_unchanged=$true;checker_packet_unchanged=$true;memory_bound_files_match=$true;memory_status=$receipt.status;new_files=$files}|ConvertTo-Json -Depth 5'",
+      "exit_code": 0
     }
   ],
   "public_messages": [
-    "我会先核验冻结检查包的四个哈希并全文阅读首报，再从 N2b 原式推导固定切点勘误。原整合稿保持不变；本次只新增裁决文件，并明确区分已检查的原稿结论与尚未复查的修订。\n"
+    "我会先核验冻结检查包的四个哈希并全文阅读首报，再从 N2b 原式推导固定切点勘误。原整合稿保持不变；本次只新增裁决文件，并明确区分已检查的原稿结论与尚未复查的修订。\n",
+    "四个冻结文件的哈希全部匹配，首报已全文读完。我接受端点错误：原整合稿的 \\(T(t)\\) 没有定义相应参考场变换，不能声称已保留移动上端点。勘误将恢复 N2b 的固定切点，并显式写出两相共用的实际整数层及重叠图变换；原稿和首报均保持冻结。\n",
+    "固定切点勘误已写好：两相均使用固定 \\(T_0\\)，未吸收进参考场的实际层数项为 \\(n\\tau\\,\\partial_zB_f\\)。重叠图中的弧积分变化与参考场变化逐项相消，保持同一 arriving lift。裁决表也已区分：首报只核对冻结原稿，本次勘误仍为 AUTHOR_RESPONSE_NOT_RECHECKED。\n",
+    "**CHECKPOINT**：已接受首报的端点错误，新增固定 \\(T_0\\) 勘误，保留两相完整参考场、同一实际整数层及重叠图变换。原作者包和冻结检查包均未改动。\n\n新增文件：\n\n- [SOURCE_ENDPOINT_ERRATUM.md](G:/CB2D-R001-20261016/research/CB2D_UNIQUENESS/recovery/R006_REVIEW_RECOVERY_01/native/generation/results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01/SOURCE_ENDPOINT_ERRATUM.md)\n- [ADJUDICATION.md](G:/CB2D-R001-20261016/research/CB2D_UNIQUENESS/recovery/R006_REVIEW_RECOVERY_01/native/generation/results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01/ADJUDICATION.md)\n- [FINAL_CLAIM_TABLE.md](G:/CB2D-R001-20261016/research/CB2D_UNIQUENESS/recovery/R006_REVIEW_RECOVERY_01/native/generation/results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01/FINAL_CLAIM_TABLE.md)\n- [NEXT_DECISION_FINAL.md](G:/CB2D-R001-20261016/research/CB2D_UNIQUENESS/recovery/R006_REVIEW_RECOVERY_01/native/generation/results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01/NEXT_DECISION_FINAL.md)\n- [ADJUDICATION_READ_LEDGER.json](G:/CB2D-R001-20261016/research/CB2D_UNIQUENESS/recovery/R006_REVIEW_RECOVERY_01/native/generation/results/cb2d/CB2D-R001-20261016/recovery/R006_REVIEW_RECOVERY_01/ADJUDICATION_READ_LEDGER.json)\n\n新勘误与回应均为 **AUTHOR_RESPONSE_NOT_RECHECKED**；首报只支持其明确列出的冻结原稿计算范围。原生记忆追加成功，实际回执与校验文件已保存。\n\n唯一开放箭头仍是：**完整原固定源排除同一 \\(q,S,\\mu\\) 上的正质量混合见证**。M、N2、原题仍未证；X2 未覆盖。本次有限恢复结束，不启动新研究。"
   ],
   "provider_weights_attested": false
 }
