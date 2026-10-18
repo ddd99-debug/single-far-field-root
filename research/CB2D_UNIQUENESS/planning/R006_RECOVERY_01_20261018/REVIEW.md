@@ -47,7 +47,7 @@ research/CB2D_UNIQUENESS/rounds/R006/results/。
    只剩∫h'pU=0，尚无符号。
 
 4. lanes/B/B001_ACTUAL_CONTINUATION_AND_OVAL_SCREEN.md
-   复核有限混合根对应和物理外壁实椭圆圈（oval，不意味着椭圆形）。
+   复核有限混合根对应和物理外壁实闭圈（oval，不意味着椭圆形）。
    其z绕数1使它不能在S中界定一个相对紧致侧；
    不排除分离成非紧两侧，不证明全局有限覆盖。
    复反射有不分离实圈的抽象例子只反驳弱拓扑推断，不是物理反例。
@@ -74,7 +74,8 @@ research/CB2D_UNIQUENESS/rounds/R006/results/。
 
 ## 网页新增的简短合流校准
 
-在同一混合图，记r=phi'、a=U_w、b=U#_w、h=b/a。
+按C001连同原入射一起固定旋转到d=(1,0)，在同一混合图记
+r=phi'、a=U_w、b=U#_w、h=b/a。
 A001所需强迫是-h'a。
 B002的conormal形式为
 omega=-i(U_z dz-U_w dw)|S=2ir a dz，
