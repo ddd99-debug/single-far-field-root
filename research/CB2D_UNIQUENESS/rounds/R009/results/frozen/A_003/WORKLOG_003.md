@@ -1,0 +1,13 @@
+# R009 A003 working checkpoint
+
+Same activation CB2D-R009-20261019T044601Z-54288054, T0 2026-10-19T04:46:01.745453+00:00, HARD_END 2026-10-19T10:46:01.745453+00:00. No reset, new round, memory recovery, model/subagent/verifier call, Goal/Git/service/permission action. Only new 003 artifacts under results/R009_A.
+
+Actually read the complete round3 candidate, B002 proof, actual-oval covariance proof, four bound R004 historical bodies, C's exact A001 first report and its separate scope correction. The main/B frozen manifests were read; the selected proof hashes match. A002 and B001 are same-context full-proof reuse with matching hashes, not newly read claims. Historical source indices remain indices and the covariance calculation remains D author research. C9 was not adopted or independently reviewed.
+
+Concrete calculation underway:
+
+- Let alpha_u be each prefix of an actual S path starting at the physical outer oval. The matched endpoint path delta_u=(sigma alpha_u)^(-1)*alpha_u connects sigma(s_u) to s_u. Define the endpoint-dependent Riemann integral by attaching only small local w- and z-endpoint sections. Compact middle paths give entire evaluation-coordinate terms; the local endpoint terms give analytic germs. Neighboring prefixes glue by cancellation of the actual added tails. At u=0 this is exactly the original outer Cauchy germ, hence the family equals the original physical U along z(alpha), which stays in G_-.
+- The paid collar permits a finite transverse endpoint limit. The resulting integral at the physical inner diagonal is zero. Its two physical first derivatives contain the actual a=F_z+i f/(2 tau), and the reflected endpoint supplies the opposite half term. The computed kernel-derivative integrals equal -F_z and -conjugate(F_other,z), so the tangential derivative cancels with all half terms retained.
+- For the original plane, the ordinary Cauchy one-form is entire and closed. The reflected-plane difference form P J(eta dw-lambda dz) is not ambient closed. Its actual delta integral gives a branchwise physical inner trace, but path periods remain. Full-source substitution of P-L shows the zero-data identity reduces exactly to the original physical source identity, not a new zero-source-moment relation.
+
+This pays a concrete branchwise interface left open in A002, while no source incompatibility or actual class exclusion has been proved. No claim of global H2 continuation, projection properness, ordinary-mu nullity, or I/S/T promotion is made at this checkpoint. The old curvature calculation and old quadratic current/action constant are not counted as new work.
