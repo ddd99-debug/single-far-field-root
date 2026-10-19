@@ -8,6 +8,7 @@
 | FIRST_CHECKPOINT | [7d87d13efe8bf638c7f45a496f2ed961fb401733](https://github.com/ddd99-debug/single-far-field-root/commit/7d87d13efe8bf638c7f45a496f2ed961fb401733) | 164 | PASS |
 | SECOND_CHECKPOINT | [579d620187a6bb069f051af36a27a0635de43b0e](https://github.com/ddd99-debug/single-far-field-root/commit/579d620187a6bb069f051af36a27a0635de43b0e) | 137 | PASS |
 | MATH_FINAL | [c58691fdc77d899f06bf4c2dc19214b37fb47d9a](https://github.com/ddd99-debug/single-far-field-root/commit/c58691fdc77d899f06bf4c2dc19214b37fb47d9a) | 74 | PASS |
+| STOP_ARCHIVE | [7410401552d59166bb849aaae0704bd589a1296c](https://github.com/ddd99-debug/single-far-field-root/commit/7410401552d59166bb849aaae0704bd589a1296c) | 33 | PASS |
 
 每次提交先检查仅R010路径、空的既有暂存区、index与原文件字节相等；并对本轮入口的22,345个R001–R009/recovery文件核对无增删改。入口已有recovery/checker/results/review_read.py缺失未被恢复或提交。精确isolation/index/push回执分别保留。其他项目/工作区/服务没有被当作发布或停止目标。
 
