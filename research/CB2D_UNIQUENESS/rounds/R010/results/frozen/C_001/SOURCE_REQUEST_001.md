@@ -1,0 +1,9 @@
+# Exact-source requests — no retrieval or control action
+
+RH_MODE=RETHLAS_ONLY. Same R010 activation and problem. These are requests for the outer coordinator to supply immutable local copies if needed; this author has not invoked a blocked search/memory action or read outside the workspace.
+
+1. R009 `PROOF_INVENTORY.md` (and JSON if its map is needed), at mathematical ref `921098754f8c262631d4b9f9b69273fa2c3ca8cd`. TASK and REVIEW_AND_SOURCES require scope screening, but this file is absent from the supplied refs and EXACT_INPUTS. Needed to identify exact historical phase-current and plane-annihilator files and their review scope. No novelty claim over them is made pending this source.
+2. The R006 phase-current/zero-set and R005 plane-annihilator originals identified in the first paragraph of R009 C001, together with the exact scope addenda applicable to them. The supplied R009 DEPENDENCIES does not give these filenames or hashes. Please supply their fixed paths/ref/bytes rather than a summary or accepted label. Purpose: check overlap with the explicit source-conjugation and derivative-flux calculations here; they are not imported as unproved premises.
+3. R001 `reviews/pde_review/SECOND_REPORT.md`, SHA256 `a22f0e5c40ee30b534bf56bd1aef3c841506535e79dc1e7a23a6ba67ba54a80e`, and `reviews/physics_review/SECOND_REPORT.md`, SHA256 `efa00ec7164eccf1d10fe194818b105bbf9907c812cc73f8bd055900431b8332`, at ref `ce7d35d53c1c7ead4963a728ad03423a3107dbb8`. These are the actual S8/S9 review objects named by ROOT_ADJUDICATION. FIRST_REPORT files cover different objects. Needed only if the coordinator wants to attach an inherited review status to S8; the present author reads the entire S8 proof and explicitly recomputes used constants, without claiming to have read these missing reports.
+
+These requests do not block the direct analytic computations. No missing source is filled by a model summary. No new historical verdict is inferred.
