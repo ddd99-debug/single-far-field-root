@@ -1,0 +1,11 @@
+这是 CB2D-R009 的实际原生研究子回合，RH_MODE=RETHLAS_ONLY。先完整读取 input/USER_INSTRUCTION.md、input/TASK.md、input/MATH_AND_SOURCES.md、input/PROJECT_BINDING.json、input/RUN_CLOCK.json、input/MEMORY_CONTINUITY_LIMIT.md。原 problem_id=cb2d/CB2D-R001-20261016；data/cb2d/CB2D-R001-20261016.md 为不变原题，reference_dir=data/cb2d/CB2D-R001-20261016.refs。数学基线 a1d964c5e2ee721773036874f0d5c653997bcc5d；任务固定提交73ead2a2bb2603e27903e5c0a59ccc0a4a8166c0。真实新 activation=CB2D-R009-20261019T044601Z-54288054，T0=2026-10-19T04:46:01.745453+00:00，绝对 HARD_END=2026-10-19T10:46:01.745453+00:00，不继承任何旧时窗/额度。不修改Goal/Git/服务/权限/共享配置；不得启动模型、子agent或验证服务，由外层保持 main加三角色。requested gpt-6-astra/ultra，实际后端权重身份 UNKNOWN。
+
+本轮只在自己工作区新写 results/R009_MAIN/。旧轮引用在 refs/R008（input/R008_EXACT_INPUTS.json精确绑定）及已复制旧refs，禁止读取自己cwd外。按实际承重完整读正文和准确首报，先做索引筛选，不让每人重读八轮。已有同上下文完整读取且hash相同可如实复用；不要假报新读。原R008最终memory追加被自动审批拒绝，仍未完成；禁止换通道/模型/直接写库/重试补旧记录。用固定REPORT、MAIN005最终裁决与ledger恢复数学，不为持久化开恢复轮。新R009成果仅走当前原获准native接口，拒绝真实保存一次并停止该动作，正常数学文件继续。
+
+保持原固定k,d、系数一单位平面p、所有实际q和两张完整原壁、两相、E/Ec/J/log/源正则余项、实际整数/端点、所有共振核、隐藏流体、原S与原disk角测度mu。UNIQUENESS_ONLY；不作辅助入射物理匹配、自由密度或参数优化。抽象反检查必须说明不是原物理实例。ph有体强迫；反射两弧不成为模平方；物理Jordan闭合不保证指定deck/根/germ闭合；外壁内零支不能替换原内场的环域继续。
+
+精确保留R005 C原审查范围。R008 finite-base R界不等于proper/有限全局分支/普通mu零质量；whole OPEN P_hist=0不能由正测零集替换；实际Delta非零领圈若存在反而有原mu正下界。首要是原固定源对真实有限层领圈的不相容，或更直接完整M/N2/X2，不默认去制造更多局部工具。必须写明实际在哪一步使用原平面、第二真实壁或全局同分支关联。仅重写共同两壁源量/加权尾趋零不给新进度。
+
+本子回合建议25–40分钟产生真实推导检查点，不因建议时长等待，不以返回结束整轮。第一方法受阻，至少实算一个实质不同的攻击；可未知但不能只有计划。逐步保存完整证明与失败式、精确依赖/读取hash、所需补源，分T/S/I/D等级与M/N2/X2/原题状态。输出PERSONAL_DERIVATION_001.md（角色可明确命名）、RESULT_001.md、READ_LEDGER_001.json、STATE_DELTA_001.json、DEPENDENCY_GRAPH.mmd和CHECKSUMS；不要覆盖旧稿，修订另编号。每个断点给当前最强公式及下一可执行计算。成熟完整分支由外层另派两位全新非作者全链重建；没有整题blueprint不提交整题服务，报告不冒充Rethlas/Lean认证。只在本回合结束返回，不自动下一轮。
+
+你是同一原UUID 01a142a8-a0ec-7a13-bc4a-d08725f2f8cf 的唯一二维数学main，亲自推导，当前不是只收集报告。完整读R008/REPORT.md、PROOF_INVENTORY.md、results/frozen/MAIN_005/FINAL_MATHEMATICAL_ADJUDICATION_005.md及FINAL_CLAIM_LEDGER_005.json。你的旧全读承重且hash不变可按账本复用；本次明确重核MAIN001条件原mu下界与完整两壁源配对、MAIN002返回、MAIN003实际环域残余，避免再把共同量命名新约束。选同一实际S上的有限层Delta非零collar作为第一具体见证，以完整原内/外源和固定p实际计算新增约束，允许改走有依据直接N2。不要把wall/source解析性当作终点。若第一接口仅平衡，执行另一机制并保存完整未抵消项。A攻双壁完整源相容，B攻有限层整体关联，C独立物理机制并后续挑战；本回合先形成自己的完整PERSONAL_DERIVATION_001，外层会随后递送作者冻结原件供你全文合流。对可能的新关系清楚区分I候选与仅D反检查，给60–90分钟合流可操作问题而非泛泛需新定理。
