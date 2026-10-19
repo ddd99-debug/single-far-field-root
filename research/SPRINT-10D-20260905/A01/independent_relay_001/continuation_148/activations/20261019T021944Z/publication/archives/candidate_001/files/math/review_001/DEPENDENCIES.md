@@ -1,0 +1,7 @@
+# Dependency boundary for the exact native request
+
+The proposition is self-contained in PROOF.md. Its mathematical premises are exactly the quartic, original coordinate-direction subcase, original weight and specified W,Z stated there. No C147 theorem is imported. C147 A–E and N1–N5 are background only; neither their acceptance nor their transport conclusions are asserted here.
+
+The elementary results used are: local holomorphic existence and uniqueness for a polynomial ODE with its usual continuation criterion on compact subsets; the Gronwall bound for differences on a region with a uniform derivative bound; the Cauchy coefficient bound M/R^degree on a polydisk; Rouche's theorem (a strictly smaller boundary perturbation preserves the number of zeros counted with multiplicity); and the holomorphic implicit function theorem at a nonzero scalar derivative. Every required domain and nonzero derivative is proved in the submitted text. No specialized literature result, operator theory, numerical enclosure, or historical proof is assumed.
+
+Exact symbolic scripts below check polynomial jets only. Quadrature outputs are explicitly UNVALIDATED_FLOAT_DIAGNOSTIC_ONLY and are not premises. The helper axis note and coordinator same-leaf note are author comparisons, not accepted theorems. The full helper's general-t claims are excluded from this request. Its full frozen files remain provided in deps for provenance; they are not required to establish or verify the submitted axis proposition.

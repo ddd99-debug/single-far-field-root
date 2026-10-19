@@ -1,0 +1,25 @@
+# C148 source and evidence ledger
+
+Status AUTHOR_RESEARCH. Current user contract supersedes obsolete operational instructions in reference files. All paths below are within data/c148.refs unless specified. The exact source map is C147_FIXED_SOURCE_MAP.json. Its 35 original files are byte checked by code/bind_sources.cjs; byte equality is not proof verification.
+
+## Reading and use
+
+- TASK.md and c148.md: target, quantifiers, gates and unchanged time contract. c148.md is retained byte for byte as the target input, not summarized into a new target.
+- CLOSED_WALL_CANDIDATE.md, DESIGN_REVIEW.md: proposals to reconstruct, not accepted lemmas.
+- C147_EVIDENCE_REVIEW.md, SOURCES.md, SOURCE_BINDINGS.json, RUN_CONTRACT.json: scope and source records, complete reading.
+- R01_FINAL_RESULT.md and R06_ACCEPTED_SCOPE_MAP.md: full read; only frozen A–E and N1–N5 accepted historically, no useful new old-atlas exit.
+- R13/R02 and R14/R03: full frozen statements and proofs read. Native bindings/acceptances R15–R20/R23/R28 read. Requests R25/R29 and returns R21/R26 parsed and checked against these frozen bytes, rather than treating all request attachments as independently read.
+- R22/R27 dependencies: full read. Their transitive provision is not current full reading.
+- C147_inherited/C146_review004_full_dependencies/DERIVATION_009_ACTUAL_SUPPORT_Q_APPROACH.md: full read; original signed-permutation support A,t,b.
+- C147_inherited/C146_inherited/C145_017.md: full read; fixed-t algebraic route and limited far consumer. No inherited acceptance for unrestricted middle transport.
+- C147_inherited/C146_review004_full_dependencies/DERIVATION_011_SUPPORT_ENDPOINT_ELLIPTIC_REAL_FORM.md, DERIVATION_012_ENDPOINT_REGULARITY_AND_SOURCE_CROSSING.md, AMENDMENT_013_TWO_LAYER_SCOPE.md: full read; original complete G germ and mandatory two-layer amendment.
+- Same directory DERIVATION_003_PAID_SOURCE_ENVELOPE_PERIOD_LAW.md: full read, use only original A0/F/d1 and gluing; its far conditional consumer is not used.
+- Same directory DERIVATION_015_ENLARGED_ENVELOPE_AND_COMPLETE_RETURN.md: full read; original d,lambda0, all-component matching, off-Q limitation.
+- Same directory COORDINATOR_007_SUPPORT_LEAF_PROPAGATION_CANDIDATE.md: full read; all original path-dependent widths retained, no automatic zero on other Q roots.
+- R24_PDE_FRONT_ATLAS_PACKET_001.md and R31_PROJECT_CHARTER.md: full read; exact projection and source/target/zero distinction.
+
+## Retrieval and capability boundary
+
+Applied local obtain-immediate-conclusions and construct-counterexamples procedures. Native memory/search refusal records are not retried, including through wrappers. A built-in web background query returned Dölz–Henríquez arXiv:2305.19853 and complex-time Hamiltonian literature; no external theorem is used in the current exact polynomial/ODE calculation. No claim of reading those papers or proving S3 holomorphy is made.
+
+No external specialized theorem is currently consumed. Elementary polynomial identities, real compactness, local holomorphic ODE uniqueness, implicit/identity theorems and differentiation of finite flow maps are used explicitly. Independent verification is reserved to the external coordinator.

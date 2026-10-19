@@ -1,0 +1,11 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const base=process.cwd(),out='results/c148';
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const read=p=>fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'');
+const binding=JSON.parse(read('data/c148.refs/C147_FIXED_SOURCE_MAP.json'));
+const checked=binding.sources.map(s=>{const b=fs.readFileSync(s.local_path);return {id:s.id,path:s.local_path,bytes:b.length,sha256:sha(b),match:b.length===s.utf8_bytes&&sha(b)===s.sha256};});
+const pairs=[['001','R13_STATEMENT_PACKET_001.md','R02_PROOF_PACKET_001.md','R25_REQUEST.json','R21_ACTUAL_RESPONSE.json','R15_NATIVE_VERIFICATION.json'],['002','R14_STATEMENT_PACKET_002.md','R03_PROOF_PACKET_002.md','R29_REQUEST.json','R26_ACTUAL_RESPONSE.json','R16_NATIVE_VERIFICATION.json']];
+const native=pairs.map(([id,s,p,q,a,n])=>{const pref='data/c148.refs/'; const req=JSON.parse(read(pref+q)); const actual=JSON.parse(read(pref+a)); const native=JSON.parse(read(pref+n));return {review:id,statement_exact:req.statement===read(pref+s),proof_prefix:req.proof.startsWith(read(pref+p)),response_equal:JSON.stringify(actual)===JSON.stringify(native),request_keys:Object.keys(req),actual_keys:Object.keys(actual),native_keys:Object.keys(native)};});
+const log={at:new Date().toISOString(),kind:'local_byte_check_not_mathematical_audit',checked,native};
+fs.mkdirSync(out+'/logs',{recursive:true});fs.writeFileSync(out+'/logs/source_binding_check.json',JSON.stringify(log,null,2)+'\n');
+console.log(JSON.stringify({all35:checked.every(s=>s.match),native},null,2));
