@@ -1,0 +1,16 @@
+# R009 A / second substantive subround / working checkpoint
+
+Same activation CB2D-R009-20261019T044601Z-54288054. No clock reset. T0 2026-10-19T04:46:01.745453+00:00; hard end 2026-10-19T10:46:01.745453+00:00. Role A, RETHLAS_ONLY; requested gpt-6-astra/ultra, backend weight identity UNKNOWN. No model, subagent, verifier, Git, Goal or service launched or changed.
+
+Read round2 frozen manifests and source-screen index first. Fully read the designated R009 MAIN_001 v2 and B_001 derivations; their hashes match the frozen manifests. The source screen remains an index, not a mathematical conclusion. No C growth route used. The 34 earlier read-ledger paths were rehashed with zero mismatches; their earlier full/partial reading scopes remain distinct. Mandatory initial inputs were also actually reread in this subround.
+
+Two concrete computations selected and carried through:
+
+1. On the actual S, choose a finite path from the physical outer oval to an interior point of the paid collar, avoiding discrete coordinate critical points. Integrate the exact normal Cauchy one-form against the Riemann kernel J. This produces an entire homogeneous Helmholtz field, with the full p/E/Ec/log source derivative as its integrand. Its actual outer-oval return is i/2 times the complete outer J-source; the original two-wall source relation puts its physical traces in the already known homogeneous annihilator. It is not an isolating test. No compact side of S is assumed.
+2. Use the actual outer Schwarz reflection r, defined in a thin physical tubular neighborhood, to reflect the actual scattered field: V0=-s(r(x)). Its trace is the original unit plane p. A cutoff gives a genuine H2 annular function V with traces (0,p). Its exact forcing is chi*k^2*(1-|sigma'|^2)*V0 + 2 grad chi dot grad V0 + (Delta chi)*V0. Both original complete wall densities represent V0, because the reflected observation point is in their common exterior. The curvature term is 4 k^2*c*r*p+O(r^2) and cannot vanish identically on a closed analytic oval. The full forcing has nonzero actual resonant projection conjugate(F(d)); shrinking the collar does not remove it. A nonlocal Cauchy correction along the actual S is computed separately; it preserves the trace p on the mixed zero graph and does not give zero trace on the physical inner wall.
+
+The initially considered two-phase conserved current was checked to be closed, but its pullback vanishes on every common zero graph. A primitive is only path-labelled without a period proof. No global primitive or new positivity was assumed. This observation is diagnostic only and is not counted as a third attack.
+
+No 001 artifact is edited, including helper scripts already bearing a 002 suffix from the first subround. New helpers will use round2_ prefixes. No native memory_init/search/append retry; new files do not imply native persistence. The earlier automatic-approval rejection remains exactly as saved in NATIVE_INTERFACE_LIMIT_001.json.
+
+Current mathematical status: D-level author calculations only. No actual collar class excluded, no T/S/I promotion. Full proofs, boundary signs, complete-source formulae, domain limitations and exact remaining obligations are being assembled in PERSONAL_DERIVATION_002.md.
