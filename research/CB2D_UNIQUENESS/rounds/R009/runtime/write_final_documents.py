@@ -36,9 +36,9 @@ h_\epsilon=P_\epsilon+u_\epsilon^{\mathrm{phys}}+W_\epsilon
 =P_\epsilon-u_\epsilon^{\mathrm{phys}}+D_\epsilon.
 \]
 
-这里 W、D 是对原实际密度积分之后的源量，不是对任意自由密度成立的逐核等式。只有在物理零壁上 W=D；不能把这条边界相等无条件推广到邻域。单独物理外壁圈仍有导数式减加权式为 `i B_+`，只在匹配的反射差中相消。
+这里 W、D 是对原实际密度积分之后的源量，不是对任意自由密度成立的逐核等式。在物理零壁上 W=D；不能把这条边界相等无条件推广到邻域。单独物理外壁圈仍有导数式减加权式为 `i B_+`，只在匹配的反射差中相消。
 
-因此原内壁上虽有 H=0，校正后的真实迹仍是
+因此在所选原内壁子弧上虽有 H=0，校正后的真实迹仍是
 
 \[
 g_\epsilon=P_\epsilon+W_\epsilon
@@ -73,7 +73,7 @@ N^2\iint g_N(x)\overline{g_N(y)}K_\epsilon(x,y)\,ds_x\,ds_y
 +\sum_r\int_{\Omega_r}u_b(\Delta+k^2)h_r.
 \]
 
-该式以实际合法分片及壁覆盖为前提；自交路径管不能自动当作单值域。MAIN004 明确了 MAIN003 原来未指定的跳向，旧稿保留。对同根圈，完整源配对回到已有齐次迹 annihilator；对不同根，壁迹变化由界面、移动端点和人工边界补回。即使额外赠予全环域单值继续，所得也只是原源与校正迹的配对为零，仍不是校正迹点态为零。这是实际再攻击后的失败式，不是单纯宣布“需要新定理”。
+该式以实际合法分片及壁覆盖为前提；自交路径管不能自动当作单值域。MAIN004 明确了 MAIN003 原来未指定的跳向，旧稿保留。对同根圈，完整源配对回到已有齐次迹 annihilator；对不同根，壁迹变化由界面、移动端点和人工边界补回。即使额外赠予全环域单值继续，也只得到原源与校正量 I 的配对为零；完整迹 g 的配对仍等于原光学量 C，不是零。这仍不推出 g 点态为零。这是实际再攻击后的失败式，不是单纯宣布“需要新定理”。
 
 主控亲自完成上述跨稿计算，随后全文读取真实后到首报，裁决见 [MAIN005](results/frozen/MAIN_005/FINAL_MATHEMATICAL_ADJUDICATION_005.md)。唯一去留决定是将这条反射运输排除路线冻结为 D 级 CHECKPOINT；没有用作者返回、审查结束、文件数、memory 失败或时长作为独立数学停止理由，也没有证明其他方法不可能。
 
@@ -102,6 +102,8 @@ N^2\iint g_N(x)\overline{g_N(y)}K_\epsilon(x,y)\,ds_x\,ds_y
 原 main、problem、Goal 没有替换。请求及观察到的模型上下文是既有 Astra/ultra；后端权重 UNKNOWN。原生环境版本差异、verifier 连接失败及 memory 边界见 [EXECUTION_ENVIRONMENT.md](EXECUTION_ENVIRONMENT.md)。R008 最终 native memory 追加仍缺失；本轮 MAIN/A/B 初次持久化和 MAIN 原生检索的自动审批拒绝均保留，没有换模型或通道绕过。文件交付不代表这些持久化成功。
 
 本轮收束后不自动 R010，不补时研究。控制的真实暂停/读回与自有进程状态以独立收尾凭据和最终控制文件为准。
+
+本报告配对措辞的增量更正见 [REPORT_SCOPE_NOTE_001.md](REPORT_SCOPE_NOTE_001.md)；冻结主控正文和首报均未改。
 ''',
 'RESUME.md': r'''# R009 准确断点与唯一决定
 
