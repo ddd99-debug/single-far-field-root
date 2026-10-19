@@ -1,0 +1,15 @@
+# A001 author self-check, not an independent review
+
+The following checks were performed on the authored manuscript. They do not satisfy the nonauthor challenge or reconstruction gate.
+
+* **Reciprocity sign and direction:** an outgoing fundamental solution with pole y has F(theta)=exp(-ik theta.y). Its outer bilinear Green pairing z partial_r p-p partial_r z is p(y), so the observation argument in (3.3) is -d and its sign is positive. The exterior inner normal is -nu_*.
+* **Optical sign and coefficient:** Im integral_boundary overline(s) partial_nu s=||F||^2/(8 pi). Substituting s=-p and partial_nu s=q-partial_nu p yields the negative imaginary part in (4.1); the complete closed-boundary plane term integrates to zero. The original coefficient is one.
+* **Endpoint spaces:** the raw restricted plane trace has a nonzero jump. The integral of (s+t)^(-2) across the two adjacent edges diverges. Scalar integration against the actual L^2 conormal and existence of an H^1 adjoint are different questions. The cutoffs solve only the first trace issue; the full-kernel moment obstruction is separately retained.
+* **Kernel bookkeeping:** with rows indexed by the complete real kernel, M c=r and q=sum t_b h_b imply v^T c=t^T M c=t^T r. No inversion of a two-phase-only matrix or uniform condition-number assumption is made. The entire resonant projector remains in (5.4).
+* **Cutoff Green sign:** because phi=0 on the boundary and Lphi=0, integral_C phi L G=-integral_boundary G partial_n phi. This is the minus sign in (5.3)/(5.5). Substitution of s=-S q gives the plus sign of the full source term in (5.6).
+* **Cap orientation:** on A_h, v=0 and the outward cap conormal is q_*. Moving the full cut-boundary term from Green's formula gives v partial_n H-H partial_n v in (5.7). Every cut interval stays. The cap estimate is conditional on the stated cap geometry and proves no general lower bound.
+* **Disk coefficients:** J H'-J'H=2i/(pi z), so q_n=-2i i^n exp(-in theta_d)/(pi a H_n). The boundary Fourier transform gives F_n=4i J_n/H_n. To avoid a hidden interchange of an infinite sum with a fixed-order far-radius asymptotic, the final manuscript explicitly obtains F from the uniformly convergent boundary q series.
+* **Disk growth bound:** all finite principal terms of the integer-order Y_n series have one sign; the remaining terms have size O_z((1+log(n+1))(z/2)^n/n!). The first principal term eventually dominates. Summing both positive and negative modes at complex angle gives exp(O(e^(t/2))), whereas the geometric support scale is k sinh(t). This invalidates the support-point-only lemma, without saying anything false about a putative full X0 pair.
+* **Scope:** positive total adjoint radiation permits a zero value at -d; the corrected optical test lacks independent nonvanishing; the disk is a method diagnostic only. No mathematical claim was promoted by file hashes or by this self-check.
+
+The first-stage artifacts can be challenged by a fresh coordinator-appointed reader. That has not occurred in this sandbox. No full-branch acceptance, round closure, or Goal action is inferred from completion of this author packet.
