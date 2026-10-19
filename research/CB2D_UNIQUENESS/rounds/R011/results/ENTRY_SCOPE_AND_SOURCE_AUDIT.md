@@ -1,0 +1,15 @@
+# R011 entry source audit, 2026-10-19
+
+This is current entry verification, not a new theorem, historical R010 confluence, or independent review.
+
+The operative human text and exact attached proposal are separate, hashed inputs. First fixed publication 79dec955f01279bcd64cba53484ee8696015ff23 on root/cb2d-r011-20261019 was compared byte-for-byte with GitHub raw contents at that commit (14 files, all equal). It did not preexist as a web task upload.
+
+The outer coordinator read R010 REPORT, PROOF_INVENTORY and REVIEW_SCOPE fully; then B002 and C002 full proofs and MAIN003 full synthesis. A001 section 9 through the end and R1 FIRST_REPORT were explicitly reread without truncation. R1 RECONSTRUCTION was read in two complementary portions (sections 1–3 and 4–15); the first large combined output was truncated and was not relied on alone as a complete read. The original PROBLEM, R001 ACTIVE_FILLED_CELLS, EXPOSED_GEOMETRY, ROOT_TWO_PHASE_CONTACT, ROOT_ERRATA, ROOT_FULL_SOURCE_RADIATION and ROOT_ADJUDICATION were read in full. R001 historical source paragraphs are history, not newly fetched 3D/Pharos evidence. Native main and authors maintain separate current read ledgers; their reading is not inherited by the outer coordinator.
+
+The exact source bytes are bound separately in runtime/INPUT_VERIFICATION.json. Byte verification is not mathematical acceptance. R010 A001 section 9 has one scoped nonauthor reconstruction, not a complete X2 proof or two full-branch audits. Its necessary conditions use Cartesian graph parameters, arbitrary two distinct actual even orders, and cancellation of retained resonant coefficients. They neither force a right angle nor a violation in every X2 graph. B002/C002/MAIN003 are author-level calculations with the stated unproved arrows.
+
+X0 pays only the overlap condition needed to glue the original fields on O=G1 union G2. In R010 B002's full-source bookkeeping Z=W1+W2-W*, Sigma=mu1+mu2-mu*, LZ=Sigma and Z=p-S Sigma; under X0 Z equals that glued field on O and vanishes on the material intersection. The complete residual still has far field F and Im<Sigma,bar p>=-||F||^2/(8pi)<0. This is a preserved starting identity, not a new X0 exclusion. Granting finitely many analytic corner fillings leaves all cutoff annulus body sources. MAIN003's displayed identification with V is only where its cutoff equals one, as qualified in R010 MAIN_CONFLUENCE; globally the correct identity is for the cut-off zero extension.
+
+R010 C002's full annular kernel yields compatible projected forcing Hc=b, preserving N=ker H=ker B and the common material resonance completion. Simultaneous full pointwise residuals r-minus=r-plus=0 remain unexcluded. No finite projection or incoming channel identity is a new N2 exclusion.
+
+For R011, complete X0 is the preferred intermediate target. M, general N2, general X2 and the original theorem remain UNPROVED at entry. R005 C and R007/R008 retain their original sources/scopes; none is rereviewed or promoted by this entry audit. R009 reflected-correction remains default frozen. No whole-theorem blueprint, Rethlas verification or Lean verification is claimed.
