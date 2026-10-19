@@ -1,0 +1,27 @@
+// Freeze only. No submission, service call, model call or process management.
+const fs=require('fs'),crypto=require('crypto');
+const dir='results/c150/review_002';
+if(fs.existsSync(dir))throw Error('Refuse to overwrite frozen review_002');
+const read=p=>fs.readFileSync(p),str=p=>read(p).toString('utf8');
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+const old='results/c150/review_001/PROOF.md',oldBytes=read(old);
+if(sha(oldBytes)!=='d7c3eca5448dd19fa92655e48c72b2594ba8f0c34d95a33f9a5c7d0f75f8141f')throw Error('Frozen review_001 mismatch');
+const accPath='results/c150/review_001/ACCEPTANCE.json';
+const acc=JSON.parse(str(accPath));
+if(acc.native_run_id!=='20261019T105038Z_28bdc16d1b91'||acc.native_return!=='correct')throw Error('Acceptance scope mismatch');
+const source='results/c150/PA_ZERO_SCALED_GOURSAT_HARTOGS.md';
+const statement=str('results/c150/review002_statement_draft.md');
+const dependencies=[{id:'C150_REVIEW001_COMPLETE_FROZEN_PROOF',path:old,sha256:sha(oldBytes),bytes:oldBytes.length,scope:'Use only R physical tube and physical Q-open zero labels, G exact coefficient recurrence and majorant, L and full original007 compact-leaf proof. All underlying used physical foundation and original009 text is included. Earlier candidate-status prose is historical; acceptance applies only to original R/G/L. No acceptance is inherited by H or L_H.',text:oldBytes.toString('utf8')}];
+let proof='# Complete dependency text and new finite-contact source proof\n\nReview only new H and L_H. The complete old antecedent is included for independent reconstruction, not as a request to reverify C149 or widen review_001. No external paper is used.\n\n# Antecedent: exact review_001 proof\n\n'+dependencies[0].text+'\n\n# New proof H and immediate consequence L_H\n\n'+str(source);
+const bindings={problem_id:'c150',review:'review_002',created_utc:new Date().toISOString(),statement:{bytes:Buffer.byteLength(statement),sha256:sha(statement)},proof:{bytes:Buffer.byteLength(proof),sha256:sha(proof)},dependencies:dependencies.map(({text,...d})=>d),acceptance_evidence:{path:accPath,sha256:sha(read(accPath)),native_run_id:acc.native_run_id,scope:acc.accepted_scope},author_sources:[source,'results/c150/review002_statement_draft.md'].map(path=>({path,bytes:read(path).length,sha256:sha(read(path))}))};
+const claimed_scope=['H: actual full-field seed at every physically labelled Pa=0,chi!=0 endpoint, all finite a-contact orders 2,3,4 and no Pb condition','L_H: compact same-leaf propagation and finite K_E cover for compact E subset M_seed'];
+const excluded_scope=['Pa=chi=0','M_seed=M','whole K_M','new Xi connection or carrying history','new middle','T_QN','general CB'];
+const req={problem_id:'c150',review_id:'review_002',status:'FROZEN_NOT_SUBMITTED',submission_owner:'coordinator only',requested_model:'existing authenticated Astra/ultra/priority',backend_attestation:'UNKNOWN',statement,proof,dependencies,statement_sha256:bindings.statement.sha256,proof_sha256:bindings.proof.sha256,claimed_scope,excluded_scope,review_focus:['Uniform root-graph bidisc at all circle angles under the actual affine frame changes','Separate scaled bounds for C,D,E; majorant reaches epsilon and covers the displaced reference point','Actual Q-open zero labels on the full auxiliary graph portions','Ball overlaps through the same physical tube and uniform finite compact bounds','Full complex annulus, nonempty full-disc core and compatible ambient PDE/zero extension','Original whole M and t retained, aligned degeneracy and carrying exclusions explicit'],author_permission_to_submit:false,prior_review:{run_id:acc.native_run_id,scope:'R/G/L only; no inherited verdict for this packet'}};
+fs.mkdirSync(dir);
+const contents={'STATEMENT.md':statement,'PROOF.md':proof,'DEPENDENCIES.json':JSON.stringify({problem_id:'c150',review:'review_002',new_claims:['H','L_H'],dependencies,external_papers_used:[]},null,2)+'\n','DEPENDENCY_BINDINGS.json':JSON.stringify(bindings,null,2)+'\n','REQUEST.json':JSON.stringify(req,null,2)+'\n'};
+for(const [name,text] of Object.entries(contents))fs.writeFileSync(dir+'/'+name,text,{flag:'wx'});
+const hashes=Object.keys(contents).map(n=>sha(read(dir+'/'+n))+'  '+n).join('\n')+'\n';
+fs.writeFileSync(dir+'/CHECKSUMS.sha256',hashes,{flag:'wx'});
+fs.writeFileSync(dir+'/REVIEW_READY','REVIEW_READY\nFrozen UTC: '+bindings.created_utc+'\nCoordinator owns any submission. Author did not submit.\n'+hashes,{flag:'wx'});
+fs.appendFileSync('memory/c150/events.jsonl',JSON.stringify({id:'REVIEW002-FROZEN',utc:bindings.created_utc,status:'FROZEN_NOT_SUBMITTED',path:dir,statement_sha256:req.statement_sha256,proof_sha256:req.proof_sha256,claimed_scope,excluded_scope})+'\n');
+console.log(JSON.stringify({status:'REVIEW_READY',path:dir,statement_sha256:req.statement_sha256,proof_sha256:req.proof_sha256,proof_bytes:Buffer.byteLength(proof),submitted:false}));
