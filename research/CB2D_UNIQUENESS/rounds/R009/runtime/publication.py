@@ -29,6 +29,8 @@ def publish(tag,paths):
  request={'at_utc':now(),'tag':tag,'branch':BRANCH,'parent':git('rev-parse','HEAD').decode().strip(),'files':paths,'message':f'CB2D R009: {tag}'};put(R/f'{tag}_REQUEST.json',request)
  add=subprocess.run(['git','add','-f','--pathspec-from-file='+str(pathfile)],cwd=REPO,capture_output=True);put(R/f'{tag}_ADD_RETURN.json',{'at_utc':now(),'code':add.returncode,'stdout':add.stdout.decode(errors='replace'),'stderr':add.stderr.decode(errors='replace')});add.check_returncode()
  staged=git('diff','--cached','--name-only').decode().splitlines();assert staged and all(p.startswith(PREFIX) for p in staged)
+ index_checks=[{'path':p,'local_bytes_equal_index':(REPO/p).read_bytes()==git('show',':'+p)} for p in staged]
+ put(R/f'{tag}_INDEX_BYTE_AUDIT.json',{'at_utc':now(),'files':index_checks,'all_equal':all(x['local_bytes_equal_index'] for x in index_checks)});assert all(x['local_bytes_equal_index'] for x in index_checks),'Do not publish normalized bytes as original bytes'
  manifest={'at_utc':now(),'scope':'Exact staged index; manifest excludes itself','files':[{'path':p,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()} for p in staged for b in [git('show',':'+p)]]}
  mp=D/f'{tag}_CONTENT_MANIFEST.json';put(mp,manifest);subprocess.run(['git','add','-f','--',mp.relative_to(REPO).as_posix()],cwd=REPO,check=True)
  commit=subprocess.run(['git','-c','user.name=ddd99-debug','-c','user.email=291098338+ddd99-debug@users.noreply.github.com','commit','-m',request['message']],cwd=REPO,capture_output=True);put(R/f'{tag}_COMMIT_RETURN.json',{'at_utc':now(),'code':commit.returncode,'stdout':commit.stdout.decode(errors='replace'),'stderr':commit.stderr.decode(errors='replace')});commit.check_returncode()
