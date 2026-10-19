@@ -1,0 +1,3 @@
+# Complete dependency boundary
+
+The two proof parts below are self-contained for the requested geometry. The original axis t and original ell0 are retained. Polynomial ODE local holomorphic existence/uniqueness, continuation on bounded compact trajectories, Gronwall, Cauchy coefficient estimates, Rouche and the scalar holomorphic implicit function theorem are used with their concrete hypotheses verified in the proof. No C147 or review_001 accepted mathematical claim is imported. The full original target input is provided for scope only; no physical theorem is submitted. Exact polynomial output verifies the indicated derivative identity only; quadrature is not a premise. The remaining theta/atlas discussion is conditional scope control and does not claim arrival.

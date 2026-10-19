@@ -1,0 +1,13 @@
+# Finite prescribed-Z whole-wall diagnostic
+
+AUTHOR_RESEARCH; numerical entries are UNVALIDATED_FLOAT_DIAGNOSTIC_ONLY. These computations neither certify legality nor prove exact failure for a sampled nonzero complex value.
+
+The actual script code/whole_wall_axis_scan.cjs evolves positions AND the complete 3x3 variational matrix for the original axis W and prescribed Z. It samples 96 distributed sphere directions, the 64-angle central real leaf and both ell extrema (162 distinct sources), using the exact radial parametrization of Gamma. It tests ALL pairs of these samples, 96 real tangent directions at every sample, and cofactor area squares. It retains the derivative of psi and the full factor 1+x in Z. It does not substitute the marked 017 trajectory for the source wall.
+
+The normalized W imaginary times are 0, .10, .125, sd, .14, .18, .22. The fixed finite Z probes are 0, .05, .2, .5, .2i, and .2*exp(i*pi/4). They describe a concrete candidate path: first real Z reparameterization from 0 to the chosen real value at W time 0, then increase imaginary W time with that Z held fixed. Complex-Z probes additionally require an unpaid path from real parameters. For any such path a marked target would change to FZ_zeta(Y(B)); no original target or old radius is altered by these probes.
+
+At zeta=0 the diagonal event is numerically reproduced at sd=0.1321751104497369; sampled tangent and area squares are about 4.03e-11. The exact proof is AXIS_DIAGONAL_EVENT_001, not the residual. For zeta=.05 the old diagonal point is moved away from zero at the same time; thus this finite map has a real geometric effect on that specified point. That is not an all-source repair. At zeta=.2 and W time .10 the sampled minimum tangent modulus is about .0133; by W time .125 some pair real parts are negative. Negative real part is NOT an exact complex zero. The complex probes produce large distortions and near-zero sampled quantities; they do not pay positive continuous margins.
+
+The .5 probe at W time .18 has P-invariant error about 9.75; the diagonal complex probe at .22 has error about .029. Those rows are explicitly unreliable even as accurate ODE approximations and cannot be used for any geometric claim. Other rows retain their reported errors, with no rigorous global error enclosure. No sample was declared an exact finite-parameter obstruction solely from a small residual or sign of Re q.
+
+The raw output, exact source coordinates, timestep and all minima/witness labels are preserved in logs/whole_wall_axis_scan_001.json and .raw.jsonl. The result is: no finite useful path has been paid. It leaves the same precise first open arrow, rather than a purported global no-bypass theorem.
