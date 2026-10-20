@@ -1,0 +1,147 @@
+from pathlib import Path
+from datetime import datetime,timezone
+import subprocess,threading,queue,json,time,hashlib,os,ctypes
+from ctypes import wintypes
+from hard_stop_watchdog import process_time
+R=Path(__file__).resolve().parents[1];K=json.loads((R/'RUN_CONTRACT.json').read_bytes());G=Path(K['native_workspace']);C=R/'runtime/controller';C.mkdir(exist_ok=True);O=G/'results/c151'
+now=lambda:datetime.now(timezone.utc).isoformat()
+def atomic(p,v):
+ t=p.with_suffix(p.suffix+'.tmp');t.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf8');os.replace(t,p)
+def save(n,v):atomic(C/n,v)
+def log(n,v):
+ with (C/n).open('a',encoding='utf-8') as f:f.write(json.dumps(v,ensure_ascii=False)+'\n')
+cmd=['C:/Users/dell/AppData/Local/OpenAI/Codex/bin/896a0166b774037a/codex.exe','app-server','--stdio']
+class Basic(ctypes.Structure):
+ _fields_=[('PerProcessUserTimeLimit',ctypes.c_int64),('PerJobUserTimeLimit',ctypes.c_int64),('LimitFlags',wintypes.DWORD),('MinimumWorkingSetSize',ctypes.c_size_t),('MaximumWorkingSetSize',ctypes.c_size_t),('ActiveProcessLimit',wintypes.DWORD),('Affinity',ctypes.c_size_t),('PriorityClass',wintypes.DWORD),('SchedulingClass',wintypes.DWORD)]
+class IO(ctypes.Structure):
+ _fields_=[(n,ctypes.c_uint64) for n in ['ReadOperationCount','WriteOperationCount','OtherOperationCount','ReadTransferCount','WriteTransferCount','OtherTransferCount']]
+class Extended(ctypes.Structure):
+ _fields_=[('BasicLimitInformation',Basic),('IoInfo',IO),('ProcessMemoryLimit',ctypes.c_size_t),('JobMemoryLimit',ctypes.c_size_t),('PeakProcessMemoryUsed',ctypes.c_size_t),('PeakJobMemoryUsed',ctypes.c_size_t)]
+kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+kernel.CreateJobObjectW.argtypes=[ctypes.c_void_p,wintypes.LPCWSTR];kernel.CreateJobObjectW.restype=wintypes.HANDLE
+kernel.SetInformationJobObject.argtypes=[wintypes.HANDLE,ctypes.c_int,ctypes.c_void_p,wintypes.DWORD]
+kernel.AssignProcessToJobObject.argtypes=[wintypes.HANDLE,wintypes.HANDLE]
+kernel.GetCurrentProcess.restype=wintypes.HANDLE;kernel.CloseHandle.argtypes=[wintypes.HANDLE]
+job=kernel.CreateJobObjectW(None,None);assert job,'Cannot create bounded native job; no author started'
+limits=Extended();limits.BasicLimitInformation.LimitFlags=0x2000
+assert kernel.SetInformationJobObject(job,9,ctypes.byref(limits),ctypes.sizeof(limits)),'Cannot set job containment; no author started'
+assert kernel.AssignProcessToJobObject(job,kernel.GetCurrentProcess()),'Cannot bind own author job; no author started'
+
+p=subprocess.Popen(cmd,cwd=G,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8');q=queue.Queue();seq=0;tid=None;turn=None;done=False;stop=False;lastquota=0;laststate=0
+save('PROCESS_START.json',{'at':now(),'pid':p.pid,'controller_pid':os.getpid(),'argv':cmd,'cwd':str(G),'old_goal_mutated':False})
+def rd():
+ for line in p.stdout:q.put(line)
+ q.put(None)
+threading.Thread(target=rd,daemon=True).start()
+def err():
+ for line in p.stderr:
+  log('STDERR_METADATA.jsonl',{'at':now(),'bytes':len(line.encode()),'sha256':hashlib.sha256(line.encode()).hexdigest()})
+threading.Thread(target=err,daemon=True).start()
+def send(v):p.stdin.write(json.dumps(v,ensure_ascii=False)+'\n');p.stdin.flush()
+def notice(v):
+ global turn,done
+ method=v.get('method','');x=v.get('params',{})
+ if 'id' in v and method:
+  log('SERVER_REQUESTS.jsonl',{'at':now(),'method':method,'id':v['id'],'action':'NO_PERMISSION_ESCALATION'})
+  if 'requestApproval' in method:send({'id':v['id'],'result':{'decision':'decline'}})
+  else:send({'id':v['id'],'error':{'code':-32601,'message':'Unsupported client action; preserve refusal'}})
+  return
+ if method in ('turn/started','turn/completed') and x.get('threadId')==tid:
+  t=x.get('turn',{});turn=t.get('id') if method=='turn/started' else None;done=method=='turn/completed'
+  log('TURN_EVENTS.jsonl',{'at':now(),'method':method,'thread_id':tid,'turn':{k:t.get(k) for k in ('id','status','error')}})
+  if done:save('MAIN_LAST_RETURN.json',{'at':now(),'thread_id':tid,'turn':{k:t.get(k) for k in ('id','status','error')}});print(json.dumps({'state':'MAIN_RETURNED','status':t.get('status')}),flush=True)
+ if method=='item/completed':
+  it=x.get('item',{})
+  if it.get('type')=='agentMessage' and it.get('phase') in ('commentary','final_answer'):
+   log('PUBLIC_MESSAGES.jsonl',{'at':now(),'thread_id':x.get('threadId'),'phase':it.get('phase'),'text':it.get('text','')})
+ if method=='error':log('ERRORS.jsonl',{'at':now(),'data':x})
+def rpc(method,params,timeout=60):
+ global seq
+ seq+=1;key=seq
+ safe=params if method not in ('turn/start','turn/steer') else {k:params.get(k) for k in ('threadId','model','effort','serviceTier','expectedTurnId')}
+ log('RPC_REQUESTS_SAFE.jsonl',{'at':now(),'id':key,'method':method,'params':safe});send({'id':key,'method':method,'params':params});end=time.monotonic()+timeout
+ while time.monotonic()<end:
+  try:line=q.get(timeout=.2)
+  except queue.Empty:continue
+  if line is None:raise RuntimeError('app-server EOF')
+  v=json.loads(line)
+  if v.get('id')==key and ('result' in v or 'error' in v):
+   if 'error'in v:save('RPC_ERROR_'+str(key)+'.json',v['error']);raise RuntimeError('RPC error '+method+' '+str(v['error']))
+   return v['result']
+  notice(v)
+ raise RuntimeError('RPC timeout '+method)
+def quota():
+ global lastquota
+ r=rpc('account/rateLimits/read',{});lim=(r.get('rateLimitsByLimitId') or {}).get('codex') or r['rateLimits'];w=lim.get('primary')
+ if not w or w.get('windowDurationMins')!=10080:raise RuntimeError('QUOTA_UNKNOWN')
+ v={'at':now(),'remaining_percent':max(0,100-w['usedPercent']),'resets_at':w.get('resetsAt'),'ordinary_usage_allowed':r.get('ordinaryUsageAllowed'),'no_consumption_target':True}
+ save('LATEST_QUOTA.json',v);log('QUOTA_LEDGER.jsonl',v);lastquota=time.monotonic();return v
+def stop_owned(reason):
+ global stop,turn
+ stop=True
+ if turn:
+  rr=rpc('turn/interrupt',{'threadId':tid,'turnId':turn});save('INTERRUPT_RETURN.json',{'at':now(),'response':rr,'provider_cancellation':'UNKNOWN'})
+ save('STOP_EVIDENCE.json',{'at':now(),'reason':reason,'thread_id':tid,'known_turn_id':turn,'old_goal_mutated':False,'new_goal_created':False,'provider_cancellation':'UNKNOWN','no_next_round':True})
+def start(promptfile):
+ global turn,done
+ assert not (R/'runtime/STOP_NOW.json').exists() and not (R/'runtime/STOP_LONG_DISPATCH.json').exists()
+ assert datetime.now(timezone.utc)<datetime.fromisoformat(K['hard_end_utc'])
+ ready=json.loads((R/'runtime/watchdog/READY.json').read_bytes());hb=json.loads((R/'runtime/watchdog/HEARTBEAT.json').read_bytes())
+ assert ready['activation_id']==K['run_id'] and ready['hard_end_utc']==K['hard_end_utc']
+ assert process_time(ready['pid'])==ready['creation_time_100ns']
+ assert (datetime.now(timezone.utc)-datetime.fromisoformat(hb['at'])).total_seconds()<15
+ assert turn is None
+ prompt=(R/promptfile).read_text(encoding='utf-8');r=rpc('turn/start',{'threadId':tid,'model':'gpt-6-astra','effort':'ultra','serviceTier':'priority','input':[{'type':'text','text':prompt}]});turn=r['turn']['id'];done=False
+ log('START_RETURNS.jsonl',{'at':now(),'thread_id':tid,'turn':{k:r['turn'].get(k) for k in ('id','status','error')},'prompt_file':promptfile,'prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest()})
+try:
+ rpc('initialize',{'clientInfo':{'name':'rethlas_c151_finite_controller','version':'1.0'},'capabilities':{'experimentalApi':True}});send({'method':'initialized','params':{}})
+ old=rpc('thread/goal/get',{'threadId':K['old_topology_goal']});g=old.get('goal',{})
+ save('OLD_GOAL_BEFORE_METADATA.json',{'at':now(),'thread_id':K['old_topology_goal'],**{k:g.get(k) for k in ('status','createdAt','updatedAt','tokensUsed')},'objective_sha256':hashlib.sha256(g.get('objective','').encode()).hexdigest()})
+ tr=rpc('thread/read',{'threadId':K['old_topology_goal'],'includeTurns':False});t=tr.get('thread',{});save('OLD_THREAD_METADATA.json',{'at':now(),**{k:t.get(k) for k in ('id','status','cwd')}})
+ qr=quota();assert qr['remaining_percent']>K['quota_stop_remaining_percent'] and qr['ordinary_usage_allowed'] is not False
+ K['weekly_remaining_before']=qr['remaining_percent'];K['week_resets_at']=qr['resets_at'];atomic(R/'RUN_CONTRACT.json',K)
+ out=rpc('thread/start',{'model':'gpt-6-astra','serviceTier':'priority','cwd':str(G),'allowProviderModelFallback':False,'config':{'model_reasoning_effort':'ultra'},'experimentalRawEvents':False})
+ assert out.get('model')=='gpt-6-astra' and out.get('reasoningEffort')=='ultra'
+ t=out['thread'];tid=t['id'];registry={'activation_id':K['run_id'],'hard_end_utc':K['hard_end_utc'],'native_verifications_inflight':0,'roles':[{'role':'author','thread_id':tid,'state':'active','owned_processes':[{'pid':os.getpid(),'creation_time_100ns':process_time(os.getpid()),'kind':'owned_controller_kill_on_close_job'},{'pid':p.pid,'creation_time_100ns':process_time(p.pid),'kind':'owned_author_app_server'}]}]};atomic(R/'runtime/ROLE_REGISTRY.json',registry);safe={k:out.get(k) for k in ('model','modelProvider','serviceTier','cwd','approvalPolicy','sandbox','reasoningEffort')};safe['thread']={k:t.get(k) for k in ('id','status','cwd','modelProvider')};save('ACTUAL_THREAD_START_PUBLIC.json',safe)
+ start('ACTUAL_MAIN_PROMPT.txt');print(json.dumps({'state':'C151_RESEARCH_STARTED','new_native_thread':tid,'old_goal_status':g.get('status'),'turn_id':turn,'requested_model':'gpt-6-astra','requested_effort':'ultra','requested_tier':'priority'}),flush=True)
+ seen=set()
+ while not stop:
+  try:
+   line=q.get(timeout=.25)
+   if line is None:raise RuntimeError('app-server EOF')
+   notice(json.loads(line))
+  except queue.Empty:pass
+  if (R/'runtime/STOP_NOW.json').exists():stop_owned('NONMODEL_STOP_GATE');break
+  if datetime.now(timezone.utc)>=datetime.fromisoformat(K['hard_end_utc']):stop_owned('HARD_END');break
+  if time.monotonic()-lastquota>300:
+   qr=quota()
+   if abs(qr['resets_at']-K['week_resets_at'])>300:
+    first=qr; qr=quota();log('EPOCH_CONFIRMATION.jsonl',{'at':now(),'first':first,'confirmation':qr})
+   if qr['remaining_percent']<=K['quota_stop_remaining_percent'] or qr['ordinary_usage_allowed'] is False or abs(qr['resets_at']-K['week_resets_at'])>300:stop_owned('CONFIRMED_RESOURCE_RESERVE_OR_EPOCH_BOUNDARY');break
+  if time.monotonic()-laststate>30:
+   save('LIVE_STATUS.json',{'at':now(),'thread_id':tid,'turn_id':turn,'main_returned':done,'old_goal_unchanged':True});laststate=time.monotonic()
+  for f in sorted((R/'runtime/commands').glob('*.json')) if (R/'runtime/commands').exists() else []:
+   if f.name in seen:continue
+   seen.add(f.name);x=json.loads(f.read_bytes())
+   if x['action']=='stop':stop_owned(x['reason']);break
+   if x['action']=='steer':
+    if not turn:
+     save('UNDELIVERED_'+f.stem+'.json',{'at':now(),'reason':'turn already returned; do not auto restart','command':f.name});continue
+    v=rpc('turn/steer',{'threadId':tid,'expectedTurnId':turn,'input':[{'type':'text','text':x['text']}]});save('STEER_'+f.stem+'.json',{'at':now(),'return':v})
+   if x['action']=='continue':
+    assert datetime.now(timezone.utc)<datetime.fromisoformat(K['research_cutoff_utc']);start(x['prompt_file'])
+except Exception as e:
+ save('CONTROLLER_ERROR.json',{'at':now(),'error':str(e),'thread_id':tid,'turn_id':turn});print(json.dumps({'state':'ERROR','error':str(e)}),flush=True)
+ if turn:
+  try:stop_owned('CONTROLLER_ERROR')
+  except Exception:pass
+finally:
+ regpath=R/'runtime/ROLE_REGISTRY.json'
+ if regpath.exists():
+  reg=json.loads(regpath.read_bytes())
+  for role in reg['roles']:
+   if role.get('thread_id')==tid:role['state']='stopped' if stop else ('completed' if done else 'UNKNOWN')
+  atomic(regpath,reg)
+ p.stdin.close()
+ try:p.wait(timeout=20);save('PROCESS_EXIT.json',{'at':now(),'pid':p.pid,'exit_code':p.returncode})
+ except subprocess.TimeoutExpired:save('PROCESS_REMAINS.json',{'at':now(),'pid':p.pid,'not_killed':True,'status':'UNKNOWN'})
