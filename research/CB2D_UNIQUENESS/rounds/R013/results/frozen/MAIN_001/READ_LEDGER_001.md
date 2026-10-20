@@ -1,0 +1,41 @@
+# R013 MAIN001 actual reading ledger
+
+Ledger generated at 2026-10-20T08:13:55.6978122Z. This is a metadata-generation timestamp, not a fabricated per-file reading time. All readings recorded below occurred in the current MAIN001 turn. FULL means the complete body was returned and read; PARTIAL gives actual ranges; BYTES_ONLY does not mean read. No protected reasoning or rollout was read.
+
+All 19 fixed references matched both SHA256 and length. Both task MANIFEST entries matched SHA256 and length. The original problem hash is checked below. No historical full-read claims are manufactured; prior unchanged objects not needed here remain BYTES_ONLY. The source proof used is the full R001 source/radiation body; the full R012 C002 body was freshly read to test duplication. A001 section 1 is an explicit standard-foundation statement, not a new whole-proof acceptance.
+
+| Path (relative to cwd) | Actual scope | SHA256 | Bytes | Use / reading limit |
+|---|---|---|---:|---|
+| AGENTS.md | FULL | 5e099f47c972b9f36e36ea5e65d5dda96092730f8f5c861931ce42771520e043 | 17811 | Current local contract, including R013 overrides |
+| data/cb2d/CB2D-R001-20261016.md | FULL | 6b867320266349f2107825a4e83cdd26d1d25988263598c7ec4fb47976f3f876 | 3827 | Unchanged entire original target |
+| input/USER_REQUEST.md | FULL | 594e4206c27b87136e641e4b83730662f66e8bf242dbd16cb77945090e432e41 | 2307 | Current human authority |
+| input/TASK.md | FULL | de8c40edd750a33eb7361961737185aef1eeb8ace8263de4d14dac018e90e668 | 10755 | Current goals, restrictions and stage contract; re-read this stage |
+| input/ASSESSMENT_AND_SOURCES.md | FULL | ecc92f2f75f8dad7a328decd0ef8d3950d997397e96a2c20144abad7740a0c7c | 7908 | Method screening and inherited boundaries |
+| input/MANIFEST.json | FULL | fab7c50bd7bc2be1a6b08c4b1db6989a27d452499ac5de54ae0be5978e24be8e | 784 | Two task-body byte bindings only |
+| input/PROJECT_BINDING.json | FULL | 8deb27d9c83ce59461dad4ddb4def8238bb1d1f46cc273116af09976eb548a24 | 749 | Supplied same-main/problem binding, not new live Goal evidence |
+| input/RUN_CLOCK.json | FULL | 09cb8aa46a99c60c9a39b5c456e47f4629b10f729569acd6b1d59ccefd3920b2 | 458 | Unique T0 and hard end, unchanged |
+| input/FAILURE_AND_PERSISTENCE_LIMITS.md | FULL | e8ebe3d9a978e44ac28ffbf8abfbf324c140c3f3a1b9b1bd71de4e60ddb58368 | 1351 | No retry or direct persistence; fixed-file restoration |
+| input/EXACT_INPUTS.json | FULL_INDEX | e82afd236f15077f39b3771fba0f2df21df58aa5d2cb890c3b7e600742f2a5d9 | 7839 | 19 exact references; index reading is not body reading |
+| .agents/skills/direct-proving/SKILL.md | FULL | 6b56e732d482db864fec1b2320036dbaf9a0914dd3fd40e1aaac274b39a4bd9b | 3546 | Direct proof screening; MCP persistence overridden by current human restriction |
+| .agents/skills/construct-counterexamples/SKILL.md | FULL | d2ee4da4d4b9fcc66133e661f58eee8ab37da4df93d61eafa38abd80b13141d2 | 3020 | Scoped nonphysical test of a specific inference; MCP persistence overridden |
+| data/cb2d/CB2D-R001-20261016.refs/R012/REPORT.md | FULL | 9ec3a564fd24777e568925ea82179e4b038a21a4cb2d3bb9564ba8a10ba2ebc3 | 5290 | Restore final R012 outcomes and limits |
+| data/cb2d/CB2D-R001-20261016.refs/R012/PROOF_INVENTORY.md | FULL | 9ee1294e2f0e52508ac2cfebd39af50a8be44abb9eee535f1c518c2ee9ad4268 | 4995 | Locate actual proof objects; not acceptance by inventory |
+| data/cb2d/CB2D-R001-20261016.refs/R012/REVIEW_SCOPE.md | FULL | 6bffd8f88e315ceee98250e965614e1c0f153f1f7a02fc9ccb00d3e4df8c1c81 | 3078 | C003/C004 boundaries; no full-branch two-review claim |
+| data/cb2d/CB2D-R001-20261016.refs/R012/CONTROL_AND_DELIVERY.md | FULL | 282a24aedd8067c25ddbe46008cc76f46ae7080e5f764a96977a1b2b2b3132ab | 3577 | Restore recorded historical delivery; no new control claim |
+| data/cb2d/CB2D-R001-20261016.refs/R012/results/frozen/MAIN_003/PERSONAL_CONFLUENCE_003.md | BYTES_ONLY_NOT_USED | d3e54acf1af87dce1916da1bfc2b9620f01760f06a186e8f8cd30b32b39d7c92 | 22851 | Catalog/hash/length check only this stage; no new full-read or accepted-proof claim; no bearing use. |
+| data/cb2d/CB2D-R001-20261016.refs/R012/results/frozen/MAIN_001/PERSONAL_DERIVATION_001.md | BYTES_ONLY_NOT_USED | 146788e1286ffc57fe726da54a1550c43962f84b11f56dd99d00ec6c3097e97d | 20405 | Catalog/hash/length check only this stage; no new full-read or accepted-proof claim; no bearing use. |
+| data/cb2d/CB2D-R001-20261016.refs/R012/results/frozen/A_001/PERSONAL_DERIVATION_001.md | PARTIAL | 565be27de18383e5fc31ddb83a738c071fe0d5f5f63c40c2a4e3f45aac03e15b | 30089 | Current read: title and entire section 1, lines 1-28. Prior rg snippets at lines 24-33, 51-95, 103-109, 131-137, 189-195 were also visible. Only section 1 exterior Dirichlet foundation is used; no claim of full current proof reading. |
+| data/cb2d/CB2D-R001-20261016.refs/R012/results/frozen/B_002/PERSONAL_DERIVATION_002.md | BYTES_ONLY_NOT_USED | 729e6a765871f77936389b7114ab51b210073915317575ce60ba69f1de43ef84 | 28525 | Catalog/hash/length check only this stage; no new full-read or accepted-proof claim; no bearing use. |
+| data/cb2d/CB2D-R001-20261016.refs/R012/results/frozen/C_002/PERSONAL_DERIVATION_002.md | FULL | 9b63cdb58cbd5fcc411becd009fb60781648f2e327ca0a5b336873bfda972820 | 20535 | FULL current read; exact section 3.1 (3.8)-(3.10) deduplication of stored-energy budget |
+| data/cb2d/CB2D-R001-20261016.refs/R012/results/frozen/C_004/FIRST_REPORT_004.md | BYTES_ONLY_NOT_USED | e543fa3a1dcc106a43fd558fcff386414ae665dfe0ef5b7f4286ab7eced5e902 | 7275 | Catalog/hash/length check only this stage; no new full-read or accepted-proof claim; no bearing use. |
+| data/cb2d/CB2D-R001-20261016.refs/R012/results/COORDINATOR_LOCAL_TWO_PHASE_DIAGNOSTIC_001.md | BYTES_ONLY_NOT_USED | 3022f573d357562417485c2a1329347264a0f21b323a1cebc27be701a76ff8d0 | 4711 | Catalog/hash/length check only this stage; no new full-read or accepted-proof claim; no bearing use. |
+| data/cb2d/CB2D-R001-20261016.refs/R001/DEPENDENCIES.md | BYTES_ONLY_NOT_USED | dcde28aa5d0452434b697029c3a90a1e9c84450305fd15f825b3890ed3f0168b | 3264 | Catalog/hash/length check only this stage; no new full-read or accepted-proof claim; no bearing use. |
+| data/cb2d/CB2D-R001-20261016.refs/R001/math/C/ACTIVE_FILLED_CELLS.md | BYTES_ONLY_NOT_USED | a4fa7516f7641f013c7a6740c4af76efa4bd06ca3d348d31e3c5e717c5aed990 | 9601 | Catalog/hash/length check only this stage; no new full-read or accepted-proof claim; no bearing use. |
+| data/cb2d/CB2D-R001-20261016.refs/R001/math/C/EXPOSED_GEOMETRY_DRAFT.md | BYTES_ONLY_NOT_USED | 408e35a9fcea89f2db7d6999c027a0713424c014e6eedd6d007720970b0c77d3 | 8850 | Catalog/hash/length check only this stage; no new full-read or accepted-proof claim; no bearing use. |
+| data/cb2d/CB2D-R001-20261016.refs/R001/math/C/BOUNDARY_ORDER_AND_TRANSFER.md | BYTES_ONLY_NOT_USED | d64cb362dcdfa74ddf74120229916edd58dd3ffbe8c8a6746b6e1f5ee218926e | 6134 | Catalog/hash/length check only this stage; no new full-read or accepted-proof claim; no bearing use. |
+| data/cb2d/CB2D-R001-20261016.refs/R001/math/ROOT_TWO_PHASE_CONTACT_001.md | BYTES_ONLY_NOT_USED | 6f54443c03600591c54ce05f1ec1fb2bdf3e2662127ea2383c3f5a2e9eb27d7b | 4249 | Catalog/hash/length check only this stage; no new full-read or accepted-proof claim; no bearing use. |
+| data/cb2d/CB2D-R001-20261016.refs/R001/math/ROOT_ERRATA_001.md | FULL | f6c99f92f12b675e4265ce6eaf3b80b22389a675ad343fcec34bc5ca1440bfb5 | 1138 | FULL current read; correct old two-phase and dependency scope |
+| data/cb2d/CB2D-R001-20261016.refs/R001/math/ROOT_FULL_SOURCE_RADIATION_001.md | FULL | 42581d79de390d9c30aa0583abb25eb2d320397f8790754397389ec161d8295a | 6511 | FULL current read; complete 2D source identity and radiation normalization only |
+| data/cb2d/CB2D-R001-20261016.refs/R001/reviews/ROOT_ADJUDICATION.md | BYTES_ONLY_NOT_USED | 0c16c152f7bf1f3a5492959e11997d47315393655de75e82a550a172c6702098 | 3922 | Catalog/hash/length check only this stage; no new full-read or accepted-proof claim; no bearing use. |
+
+No new external paper result, native memory/search call, direct memory edit, role launch, physical auxiliary illumination, verification, Git or Goal action. The current human fixed-file restriction overrides the memory actions named in the two local skills. Their mathematical procedures were applied locally. No global skills outside cwd were read.
