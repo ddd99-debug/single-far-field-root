@@ -1,0 +1,43 @@
+// Local append-only numbered author packet. No network/model/branch operations.
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const root=fs.realpathSync(process.cwd());
+const safe=p=>{const x=path.resolve(root,p);if(!x.startsWith(root+path.sep))throw Error('Outside workspace');return x};
+const read=p=>fs.readFileSync(safe(p));
+const put=(p,b)=>{fs.mkdirSync(path.dirname(safe(p)),{recursive:true});fs.writeFileSync(safe(p),b,{flag:'wx'})};
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const packet='results/c155/packet_001';
+if(fs.existsSync(safe(packet)))throw Error('Immutable packet already exists; use a new number');
+const bindings=[];
+function cp(src,dst){const b=read(src);put(packet+'/'+dst,b);bindings.push({source:src,copy:dst,bytes:b.length,sha256:sha(b),raw_byte_equal:read(packet+'/'+dst).equals(b)});}
+for(const name of ['STATEMENT','DEPENDENCIES','SCOPE','FIRST_UNPROVED'])cp(`results/c155/${name}_DRAFT.md`,`${name}.md`);
+for(const name of ['RESULT.md','STATE_DELTA.json','DEPENDENCY_GRAPH.mmd','AUTHOR_AUDIT.md','READING_RECORD.md','INPUT_BYTE_AUDIT.json','ROTATION_RATIONAL_CERTIFICATE.json'])cp('results/c155/'+name,name);
+for(const name of ['ROTATION_DRAFT.md','PHYSICAL_BRIDGE.md','DUAL_CONSTRUCTION.md','JOINT_FOLLOW_THROUGH.md','RESEARCH_001.md','RESONANCE_DEFECT_NOTES.md','TOOL_LOG.md'])cp('results/c155/'+name,'research/'+name);
+cp('results/c155/scripts/rotation_rationals.cjs','scripts/rotation_rationals.cjs');
+cp('results/c155/scripts/input_audit.cjs','scripts/input_audit.cjs');
+cp('results/c155/scripts/freeze_001.cjs','scripts/freeze_001.cjs');
+for(const name of ['rotation_rationals.stdout.txt','input_audit.stdout.txt'])cp('results/c155/logs/'+name,'logs/'+name);
+cp('data/c155.md','ORIGINAL_TARGET.md');
+cp('data/c155.refs/FIXED_SOURCE_MAP.json','FIXED_SOURCE_MAP.json');
+for(const name of ['c154_proof.md','c154_statement.md','c154_dependencies.md','c154_acceptance.json','c154_native.json','c154_response.json','c154_multipole.md','c154_post_contact.md','c154_diagnostics.md'])cp('data/c155.refs/'+name,'carrying/'+name);
+for(const paper of ['1903.10801','2202.12923'])for(const ext of ['pdf','txt'])cp(`downloads/c155/${paper}.${ext}`,`carrying/${paper}.${ext}`);
+for(const name of ['TASK.md','ASSESSMENT_AND_DECISION.md','MATHEMATICAL_PROGRAM.md','HOSTILE_REVIEW.md','EXECUTION_CONTRACT.md','READ_SCOPE.md','SOURCES.md','EXTERNAL_DEPENDENCIES.md'])cp('data/c155.refs/fixed_input/'+name,'fixed_input/'+name);
+for(const name of fs.readdirSync(safe('memory/c155')).filter(x=>x.endsWith('.jsonl')||x==='meta.json'))cp('memory/c155/'+name,'native_memory/'+name);
+const parts=[['A: new actual-density rotation proof','ROTATION_DRAFT.md'],['B: full actual physical bridge','PHYSICAL_BRIDGE.md'],['C: explicit full joint dual and infinite tail','DUAL_CONSTRUCTION.md'],['D: paid joint correlation and precise boundary','JOINT_FOLLOW_THROUGH.md']];
+let proof='# C155 complete scoped author proof\n\nAUTHOR_RESEARCH. Independent acceptance NONE; formalization NONE.\nThe exact scope is STATEMENT.md. W/DC are not assumed.\n\n';
+for(const [label,file] of parts){proof+=`\n# BEGIN PART ${label}\n\n`;if(file==='DUAL_CONSTRUCTION.md')proof+='This records the exact dual construction before ROT was available. Its OPEN-D is paid by Part D only in the newly proved interval.\n\n';proof+=read('results/c155/'+file).toString('utf8')+`\n# END PART ${label}\n`;}
+proof+='\n# BEGIN COMPLETE UNCHANGED C154 CARRYING BODY\n\nThis embedded old body supplies only the exact dependencies declared above.\nIts old statements/verdicts do not certify the new proof.\n\n'+read('data/c155.refs/c154_proof.md').toString('utf8')+'\n# END COMPLETE UNCHANGED C154 CARRYING BODY\n';
+proof+='\n# Main scoped theorem\n\n## statement\n\n'+read('results/c155/STATEMENT_DRAFT.md').toString('utf8')+'\n## proof\n\nPart A proves claim 1 on the explicit strip. Part B sections 1-5 completes claim 2\nfor the ratio interval, including the strict endpoint. Part D section 4 and the\ncomplete carried C154 energy proof give its frequency corollary. Parts C and D\nsection 1 prove claim 3 with the full tail. Part B section 6 proves claim 4 for\nthe entire eigenspace in both exclusion ranges. This proves only the stated\nscoped author theorem; FIRST_UNPROVED.md records the remaining full target.\n';
+put(packet+'/PROOF.md',proof);
+put(packet+'/SOURCE_BINDINGS.json',JSON.stringify(bindings,null,2)+'\n');
+put(packet+'/FREEZE.json',JSON.stringify({packet:1,status:'AUTHOR_RESEARCH_FROZEN',frozen_at:new Date().toISOString(),T0:'2026-10-20T20:11:09.066850+00:00',hard_end:'2026-10-21T06:11:09.066850+00:00',verdict:'CHECKPOINT',independent_acceptance:'NONE',formalization:'NONE',source_copy_count:bindings.length},null,2)+'\n');
+const files=[];function walk(dir){for(const e of fs.readdirSync(safe(dir),{withFileTypes:true})){const p=dir+'/'+e.name;if(e.isDirectory())walk(p);else files.push(p)}}walk(packet);files.sort();
+put(packet+'/CHECKSUMS.sha256',files.map(f=>sha(read(f))+'  '+f.slice(packet.length+1)).join('\n')+'\n');
+const checks=files.map(f=>({path:f.slice(packet.length+1),bytes:read(f).length,sha256:sha(read(f))}));
+const lines=read(packet+'/CHECKSUMS.sha256').toString('utf8').trim().split('\n');
+const all=lines.every(line=>{const [h,p]=line.split('  ');return sha(read(packet+'/'+p))===h});
+if(!all||bindings.some(x=>!x.raw_byte_equal))throw Error('Readback mismatch');
+put('results/c155/PACKET_001_READBACK.json',JSON.stringify({packet,checked_at:new Date().toISOString(),manifest_sha256:sha(read(packet+'/CHECKSUMS.sha256')),raw_readback_all_match:all,copied_sources_all_raw_byte_equal:bindings.every(x=>x.raw_byte_equal),files:checks},null,2)+'\n');
+const original=read('data/c155.md');
+const blueprint=proof+'\n# Original full C155 target (not proved)\n\n## statement\n\n'+original.toString('utf8')+'\n## proof\n\nThe full target remains unproved. The precise first unsupported inequality is\nOPEN-C155 in packet_001/FIRST_UNPROVED.md. The complete scoped author proof\nabove is a new proper exclusion, not a proof of the entire homothetic target.\nNo independent verifier or formal proof has been run.\n';
+put('results/c155/blueprint.md',blueprint);
+process.stdout.write(JSON.stringify({packet,files:files.length,source_copies:bindings.length,all_raw_readbacks_match:all,manifest_sha256:sha(read(packet+'/CHECKSUMS.sha256')),proof_bytes:read(packet+'/PROOF.md').length,blueprint_bytes:read('results/c155/blueprint.md').length},null,2)+'\n');

@@ -1,0 +1,16 @@
+from pathlib import Path
+A=Path('G:/RH_A01_20260908_001/publication/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_155/activations/20261020T201109Z')
+R=A/'runtime'
+s=Path('G:/c155_launch_review_001.py').read_text(encoding='utf8')
+s=s.replace("results/c155/review_001'","results/c155/review_002'")
+s=s.replace('NATIVE_REVIEW_LAUNCH_001.json','NATIVE_REVIEW_LAUNCH_002.json').replace('native_review_stdout_001.txt','native_review_stdout_002.txt').replace('native_review_stderr_001.txt','native_review_stderr_002.txt').replace('AUTHOR_FINAL_READBACK.json','PREVIOUS_MODEL_PROCESS_READBACK_002.json')
+p=Path('G:/c155_launch_review_002.py');assert not p.exists();p.write_text(s,encoding='utf8',newline='\n')
+s=(R/'bind_c155_native_001.py').read_text(encoding='utf8').replace('P=O/"review_001"','P=O/"review_002"')
+p=R/'bind_c155_native_002.py';assert not p.exists();p.write_text(s,encoding='utf8',newline='\n')
+archive=A/'publication/archive_nonmodel_002.py';s=archive.read_text(encoding='utf8')
+s=s.replace("if s.startswith('review_001/native_report/')", "if re.match(r'review_[0-9]{3}/native_report/',s)")
+s=s.replace("'COORDINATOR_RECONSTRUCTION.json'):","'COORDINATOR_RECONSTRUCTION.json','PROOF_DIFF.patch'):")
+s=s.replace("'CLOSEOUT_PREPARATION_BINDING.json'):","'CLOSEOUT_PREPARATION_BINDING.json','PREVIOUS_MODEL_PROCESS_READBACK_002.json'):")
+s=s.replace("'bind_c155_native_001.py'):","'bind_c155_native_001.py','bind_c155_native_002.py'):")
+archive.write_text(s,encoding='utf8',newline='\n')
+print('Second fresh launch/binding prepared; no model request sent by this preparation.')

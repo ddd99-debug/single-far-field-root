@@ -1,0 +1,13 @@
+# Coordinator reconstruction of ROTATION_DRAFT
+
+AUTHOR_RESEARCH; this is an author-side check, not independent verification.
+
+Read all of ROTATION_DRAFT.md (15157 bytes at initial read). The fixed-space chart distinction, transpose signs, full-m representation average, and the elementary Schatten construction are coherent on reconstruction. The transpose uses bilinear integration: B^tr=1/2+J K' J^-1-i eta J S J^-1, so multiplication of GAMMA by J matches exactly. Real rotations conjugate both B and B^tr by the same unitary composition. The field and its illumination are reparametrized, not replaced by new measurements.
+
+The all-m average is crucial: on degree l, the averaged exp(-2 sigma H_l(n)) equals its trace divided by 2l+1, and this lower bound supplies exp(2 sigma l)/(2l+1). R_z^l must remain inside f_(l,z); the draft does retain it. The exact rational certificate verifies b0<125/147, not a numerical scattering residual.
+
+Points for full freezing: (1) explicitly justify ordinary real weak-layer smoothing/jump regularity on L2 in the combined-field uniqueness argument, either by the already read physical foundation with its exact mapping scope or a precise classical lemma; (2) keep the strict-margin extension beyond the closed strip so the inverse supremum is actually finite on a compact subset of its analytic domain, uniformly over axes; (3) write the outgoing-series derivative bounds and both Green sphere terms in the submitted proof; (4) include the source geometry/root identity and signed-permutation choice for the ORIGINAL d from the full C154 proof body, not its verdict; (5) distinguish this new proper parameter exclusion from all of W/DC and the whole homothetic target.
+
+The endpoint rho_new=(147/125)rc is covered because the proved b0 inequality is strict, so rho_new b0<rc. This does not authorize replacing the cutoff by 1. Directly combining the new proportional range with C154's exact energy inequality would also give a new all-ratio low-frequency cutoff with rho_new in place of rho_*, if stated as a corollary with correct endpoints; avoid spending research on numerical optimization of it.
+
+Before ending author research, inspect whether the new input interacts with the actual two-wall relation beyond this unconditional single-obstacle bound. A fresh complex-rotation strip cannot simply be iterated around imaginary centers: only real centers have the established unitary conjugacy and global chord certificate. One equality M_K(k)=rho^(l+1)M_K(rho k) cannot be iterated to other frequencies. If no additional joint estimate follows, record the exact remaining inequality instead of weakening it to a new norm name.
