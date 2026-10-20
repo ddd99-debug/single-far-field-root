@@ -1,0 +1,53 @@
+{
+  "stage": "P_001",
+  "terminal_verdict": "CHECKPOINT",
+  "rh_mode": "RETHLAS_ONLY",
+  "author_only": true,
+  "nodes": [
+    {"id":"ORIGINAL","kind":"fixed_problem","path":"data/cb2d/CB2D-R001-20261016.md"},
+    {"id":"AUTH","kind":"current_direction_override","paths":["AGENTS.md","input/USER_REQUEST.md","input/TASK.md","input/MATH_AND_ASSESSMENT.md"]},
+    {"id":"BO","kind":"read_local_proof","path":"data/cb2d/CB2D-R001-20261016.refs/R001_BOUNDARY_ORDER.md","scope":"sections 2-4; complete body read"},
+    {"id":"GEOM","kind":"read_local_proof","path":"data/cb2d/CB2D-R001-20261016.refs/R001_GEOMETRY.md","scope":"sections 3-8 with BO and errata"},
+    {"id":"ERRATA","kind":"read_scope_correction","path":"data/cb2d/CB2D-R001-20261016.refs/R001_ERRATA.md"},
+    {"id":"CELLS","kind":"read_local_proof","path":"data/cb2d/CB2D-R001-20261016.refs/R001_ACTIVE_CELLS.md","scope":"complete actual Q_j, hull, normal orientations, hidden fluid"},
+    {"id":"SOURCE","kind":"read_local_proof","path":"data/cb2d/CB2D-R001-20261016.refs/R001_FULL_SOURCE.md","scope":"full-source constants, optical and Hermitian force; complete body read"},
+    {"id":"HISTORY","kind":"scope_only","paths":["data/cb2d/CB2D-R001-20261016.refs/R014_REPORT.md","data/cb2d/CB2D-R001-20261016.refs/R014_REVIEW_SCOPE.md","data/cb2d/CB2D-R001-20261016.refs/R014_PROOF_INVENTORY.md","data/cb2d/CB2D-R001-20261016.refs/R014_P001.md","data/cb2d/CB2D-R001-20261016.refs/R014_P002.md","data/cb2d/CB2D-R001-20261016.refs/R014_R002.md"]},
+    {"id":"PHASE_INDEPENDENCE","kind":"author_derived","location":"PERSONAL_DERIVATION_001.md section 2"},
+    {"id":"GAUGE","kind":"author_derived_no_source_exclusion","location":"section 3"},
+    {"id":"FORCE_MATRIX","kind":"author_derived","location":"section 4"},
+    {"id":"MASS_MATRIX","kind":"author_derived_necessary_condition","location":"sections 1 and 5"},
+    {"id":"OFFROOT_MATRIX","kind":"author_derived_exact_identity","location":"section 6"},
+    {"id":"INCOMING","kind":"author_derived_complete_coefficients","location":"section 7"},
+    {"id":"SPECTRAL_COUNTERCONFIG","kind":"author_derived_failed_route_test","location":"section 8","not_original_counterpair":true},
+    {"id":"CGO_BODY_SOURCE","kind":"author_derived_failed_route_test","location":"section 9"},
+    {"id":"WEB_PARTIAL","kind":"noncarrying_scope_warning","url":"https://arxiv.org/html/2610.12206v1","complete_paper_read":false,"local_download":"FAILED_AUTHENTICATION","theorem_imported":false},
+    {"id":"OPEN_ARROW","kind":"unproved","statement":"Original incoming condition on both real phases and both complete walls yields incompatibility with the positive comparison mass matrices."}
+  ],
+  "edges": [
+    {"from":"ORIGINAL","to":"PHASE_INDEPENDENCE"},
+    {"from":"BO","to":"GEOM"},
+    {"from":"ERRATA","to":"GEOM"},
+    {"from":"GEOM","to":"CELLS"},
+    {"from":"CELLS","to":"GAUGE"},
+    {"from":"ORIGINAL","to":"GAUGE"},
+    {"from":"SOURCE","to":"FORCE_MATRIX"},
+    {"from":"CELLS","to":"MASS_MATRIX"},
+    {"from":"PHASE_INDEPENDENCE","to":"MASS_MATRIX"},
+    {"from":"FORCE_MATRIX","to":"MASS_MATRIX","scope":"origin independence only"},
+    {"from":"ORIGINAL","to":"OFFROOT_MATRIX"},
+    {"from":"MASS_MATRIX","to":"OFFROOT_MATRIX","scope":"same Rellich divergence calculation, not root hypothesis"},
+    {"from":"ORIGINAL","to":"INCOMING"},
+    {"from":"INCOMING","to":"SPECTRAL_COUNTERCONFIG","scope":"tests proposed smoothing inference"},
+    {"from":"SOURCE","to":"SPECTRAL_COUNTERCONFIG","scope":"optical rejection of the exact one-pole representation as physical wall field"},
+    {"from":"ORIGINAL","to":"CGO_BODY_SOURCE"},
+    {"from":"MASS_MATRIX","to":"OPEN_ARROW","status":"insufficient"},
+    {"from":"INCOMING","to":"OPEN_ARROW","status":"insufficient"}
+  ],
+  "excluded_edges": [
+    "No web-paper theorem supports any derived claim.",
+    "No R014 seed certificate supports a nonlinear or general exclusion.",
+    "No incoming regularity or finite dimension implies injectivity.",
+    "No equality of hidden-fluid fields is used.",
+    "No whole-target verification or Lean acceptance edge exists."
+  ]
+}
