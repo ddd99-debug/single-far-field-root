@@ -1,0 +1,15 @@
+# Coordinator 008 — reconstruction and contribution boundary
+
+Same C151 activation. Read scope: complete author proof_steps/0006 and 0007; SRC_004 full source-shell and smoothing proof lines2743--2978; the earlier specified physical foundations, source/M closure and N/B/O ranges. This is a coordinator mathematical assessment, not native verification or a claim to have independently reread every byte of every old inline proof.
+
+For the ACTUAL full graph, write g=grad theta, a=t.g, J=I+i t g^T and n real. The rank-one formula gives n_e=n-i g(n.t)/(1+i a). Set A=J^T J. Since Re_H A=I-g g^T, Re(n_e.n_e)=(A^{-1}n)^*(I-g g^T)(A^{-1}n). For |g|<=L<1 and ||J||<=1+L, this yields Re(n_e.n_e)>=(1-L)/(1+L)|n_e|^2. This is valid at the real-parameter graph; it is not an estimate at arbitrary future complex source points.
+
+Independently expand with N=|n|, v=n.t, c=n.g, G=|g|^2 and B=aN^2-vc. Then (1+ia)^2(n_e.n_e)=C+2(i-a)B, C=N^2-Gv^2+a^2N^2. Minimizing the modulus over real B gives |n_e.n_e|>=C/(1+a^2)^(3/2). At G<=1, C>=N^2-v^2. The original right-cap n_h lower bound therefore gives the proposed full-cap modulus margin. It does NOT restore the withdrawn one-variable real-part bound in coordinator007. All such claims remain unaccepted pending native review.
+
+The proposed complete initial period representation is reconstructible by applying the complete Green form to the auxiliary thickened soft shell and retaining the small evaluation-sphere flux. It uses actual U on the WHOLE old source shell, not newly assigned Cauchy data. Affine spheres in existing N/planar charts complete the cover, but translating them later would require new actual source-domain payment.
+
+Contribution classification: the representation is an explicit application of old physical Cauchy compatibility and standard Green theory to the fixed complete disk, not a new physical state or new analytic domain. The full-map conormal calculation repairs a genuine source-level error and improves the initial-cycle motion estimate; it still supplies no finite integrated history. Generic tangential regularization, simple-front characteristicity, local spheres and positive local radii are mechanism diagnostics or preparatory tools. None should be counted as new original-pair exclusion.
+
+The missing full future family cannot be treated as a compact set already lying in old charts. Subdivision pays an interval only after establishing that its complete lifted cycles, transition chains and actual field germs remain in the paid union. Positive clearance at each currently known point, or a positive initial conormal bound, does not prove finite reach over the prescribed original I. No universal noncontinuation assertion follows from this gap.
+
+The accepted complete original Xi interval and T_QN/CB status remain unchanged. This note supplies no additional mathematical instruction, hypothesis, or accepted fact to the author.
