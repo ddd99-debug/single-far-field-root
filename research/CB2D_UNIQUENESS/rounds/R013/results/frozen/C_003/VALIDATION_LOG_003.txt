@@ -1,0 +1,24 @@
+2026-10-20, C_003 artifact audit; not a mathematical computation.
+
+First invocation was read-only:
+  & 'results/R013_C/VERIFY_ARTIFACTS_003.ps1'
+
+It exited 0 and wrote no receipts. Its stdout summary was:
+{
+  "stage": null,
+  "checked_at_utc": null,
+  "status": null,
+  "purpose": null,
+  "saved_new_stage_receipts": null,
+  "earlier_C_payloads_checked": null,
+  "earlier_C_manifests_checked": null,
+  "pinned_hash_count": null,
+  "check_count": null,
+  "failed_checks": null
+}
+
+Cause: Select-Object projected an ordered dictionary rather than its keys as
+properties. The final stdout projection now casts that dictionary to
+[pscustomobject]. The actual checks and the JSON receipt serialization were
+not changed. The corrected invocation and saved receipt are the evidence for
+the reported outcome. No earlier C file or input file was written.
