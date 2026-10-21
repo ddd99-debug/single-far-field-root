@@ -1,0 +1,11 @@
+'use strict';
+// Only launches the unchanged local Node certificate scripts in the isolated copy.
+const fs=require('fs'),path=require('path'),cp=require('child_process'),crypto=require('crypto');
+const d=__dirname,rd=path.join(d,'replay'),deadline=Date.parse('2026-10-21T07:27:25Z'),mode=process.argv[2];
+let scripts=mode==='residual'?[['source_certificate_attempt_003.js','residual','1280','24']]:mode==='ranges'?[['arithmetic_range_audit_003.js'],['arithmetic_angle_audit_003.js']]:mode==='small'?[['exact_constants_003.js'],['finite_enclosures_003.js'],['round_majorants_003.js'],['full_round_budget_003.js'],['analytic_budget_003.js']]:mode==='final'?[['final_enclosure_003.js']]:null;
+if(!scripts)throw Error('mode');
+const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+async function run(args){if(Date.now()>=deadline)throw Error('hard end before launch');let name=args[0].replace('.js','')+(mode==='residual'?'_N1280_T24':''),log=fs.createWriteStream(path.join(d,name+'_REPLAY.log'),{flags:'wx'}),start=new Date().toISOString();let child=cp.spawn(process.execPath,args,{cwd:rd,windowsHide:true,stdio:['ignore','pipe','pipe']});let timed=false,timer=setTimeout(()=>{timed=true;child.kill();},Math.max(1,deadline-Date.now()));
+ child.stdout.on('data',b=>{log.write(b);if(mode==='residual'||mode==='ranges')process.stdout.write(b);});child.stderr.on('data',b=>{log.write(b);process.stderr.write(b);});
+ return await new Promise((resolve,reject)=>{child.on('error',e=>{clearTimeout(timer);log.end();let r={start,end:new Date().toISOString(),args,error:String(e),no_alternate_retry:true};fs.writeFileSync(path.join(d,name+'_RETURN.json'),JSON.stringify(r,null,2)+'\n',{flag:'wx'});reject(e);});child.on('close',(code,signal)=>{clearTimeout(timer);log.end();let r={start,end:new Date().toISOString(),args,exit_code:code,signal,hard_end_termination:timed,script_sha256:sha(path.join(rd,args[0])),unchanged_copy:true};fs.writeFileSync(path.join(d,name+'_RETURN.json'),JSON.stringify(r,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(r));if(code===0)resolve(r);else reject(Error('nonzero exit '+code));});});}
+(async()=>{for(let s of scripts)await run(s);})().catch(e=>{console.error(e.stack);process.exitCode=1;});

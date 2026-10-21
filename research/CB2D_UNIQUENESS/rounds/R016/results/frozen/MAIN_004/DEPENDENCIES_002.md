@@ -1,0 +1,14 @@
+# R016 MAIN002 dependency boundary
+
+The three full frozen proof hashes and the reused MAIN001 hash are in PERSONAL_DERIVATION_002 section 1 and READ_LEDGER_002.json. FROZEN_INPUT_CHECK_002.json verifies 65/65 manifest entries; acquisition and hashing are not proof reading.
+
+1. Original problem and current R016 contract: exact hashes reused from READ_LEDGER_001.json; binding and clock read again. TERMINAL_DUAL_TRACK changes direction only. The original single plane and all physical quantifiers remain.
+2. MAIN001 sections 2–6: full-spectrum source zero criterion, body/surface signs, complete complement, real shape locking and source derivative. Reused own author proof, not a fresh independent review. All previously read R015 source dependencies remain at their recorded author/review scopes; no new whole historical-chain audit.
+3. P001 complete proof: reconstructed half-plane test and limitation, abstract operator diagnostic. Its disk conclusion is deduplicated against the fully read newly delivered R002_PLANE_GAUGE_COUNTEREXAMPLE. P's arithmetic source was not replayed by main.
+4. C001 complete proof: conditional degree obstruction, all-source slope/physical slope distinction, numerical and nonlinear endpoint limitations. Its whole-circle q nonvanishing is conditional input pending R002 review, not independently certified here. No C interval program was replayed.
+5. R001 complete proof and immutable first report/scope: original first-stage reconstruction of standard interfaces, plus separately R-authored source-angle and symmetry extensions. No self-review promotion.
+6. Coordinator full-source variation and symmetry note: full reads; author evidence only. No external-input scattering experiment. The stronger odd-rotation real-rank count is not needed for the new theorem and not silently inserted into MAIN001.
+7. Coordinator physical gradient script and JSON: full reads, no replay/overwrite. Its finite coefficients are floating discovery. MAIN002 analytic tail and BigInt checks address only the omitted tail; the finite-mode enclosure is still absent.
+8. NEW MAIN002 Sections 4–7: variational nodal bound, topological diagnostic, conditional local cap/complete-complement crossing, real Schur correction, Fermi expansion, outgoing source cost. All main-author work. Rank-two and the generic event are explicit hypotheses; no theorem is claimed for general kernels or unreached events. Basic local elliptic estimates are instantiated on fixed smooth collars/caps and the complete compatible complement, with no global positive-resolvent assumption.
+
+No imported external paper theorem, no external-web result, and no new theorem-search/MCP memory/verifier call is a dependency of this stage. No statement is advertised as globally novel. R002 is pending at this delivery boundary and cannot cover this new argument before reading it.
