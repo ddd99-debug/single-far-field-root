@@ -1,0 +1,11 @@
+# Evidence-based complete-box certificate after augmented dictionary diagnostic
+Run004 reduced the off-node full-boundary sampled residual from about1.3 to about.0053, with coefficient power budgets [1552.3,201.7,28.1,11.8], instead of the failed large Taylor budgets. This is new diagnostic evidence of a usable representation; it is not a continuous certificate.
+
+One bounded J=5 approximation test with the SAME augmented source dictionary and the SAME fixed rcond=1e-9 is justified by this improvement. Use six fixed Chebyshev fit frequencies on the original interval, no parameter/threshold scan. Target before any expensive proof run: total coefficient budget <2500 and sampled value residual <1e-4, derivative <2e-3. If it fails, no further degree escalation in this attempt. All thresholds are diagnostic feasibility gates, not proof premises.
+
+For the complete certificate, expand kernel frequency exponentials through fixed Q, retain the explicit exponential tail, and convert the finite residual polynomial from power basis to CHEBYSHEV basis BEFORE taking absolute values. The large alternating power coefficients of a small T4/T6 residual must not be separately magnified. The exact expansion of x^n into T_(n-2j) has nonnegative dyadic coefficients summing to1, so this change does not enlarge a sum-of-majorants analytic bound; it preserves the crucial computed cancellations. These finite exact dyadic conversion coefficients can be included in the forward arithmetic audit.
+
+A useful norm alternative, if needed without changing the physical object: for the degree<n tensor interpolant on each surface patch, exact Gauss-Chebyshev orthogonality gives
+ integral_(patch) |P|^2 du dv <= h^2*(pi/n)^2*sum_nodes |P(node)|^2.
+Here the physical area Jacobian <=smax^2 since |y_u|,|y_v|<=smax<.787. Apply Minkowski to the computed weighted node norm, its rigorously bounded arithmetic perturbation, and the already paid uniform analytic interpolation remainder. For tangent derivatives apply the same bound to g_u,g_v and then the metric singular value3/R. This avoids a factor9 on the amplitude; it is an optional sharper use of exactly the same full-surface evaluation, not a new physical hypothesis. Cross-patch sums must cover every face and all error terms.
+

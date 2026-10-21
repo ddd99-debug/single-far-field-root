@@ -1,0 +1,7 @@
+# Complete-box observation certificate plan (author research only)
+For a polynomial-in-frequency finite source field, avoid the gross bound 7500*0.005 at the observation. The physical observation x0=r_* e2 is fixed and z=x0/rho. The exact finite field can be evaluated on a two-parameter (rho,kappa) Chebyshev grid, whose node count is tiny compared with the full surface grid. Preserve the original parameter domain; cover kappa in [12.16,12.5125], rho in [.76,.77], even though the physical subset also satisfies kappa=rho*k.
+
+Prove a complex slice bound and separation for each parameter patch first. Then compute the interpolant's tensor Chebyshev coefficients (using rigorously enclosed finite sums). Its range is enclosed by the constant coefficient +/- the sum of absolute nonconstant coefficients, plus paid interpolation and arithmetic errors. This retains near-constant local cancellation; the crude Lebesgue factor times the entire field amplitude would be too pessimistic. A whole positive real interval on every patch certifies the observation. Exact source data and polynomial coefficients are dyadic; node calculations can reuse the elementary sine/cosine and forward arithmetic audit.
+
+This is not a new physical statement until instantiated. It merely avoids requiring a huge global derivative bound to pay the full rho interval. Do not let this preparatory mechanism replace the actual main surface certificate.
+
