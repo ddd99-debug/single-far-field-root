@@ -18,6 +18,14 @@ for folder in ['results/frozen','results','input/prompts']:
  for p in it:include(p)
 for name in ['REPORT.md','PROOF_INVENTORY.md','REVIEW_SCOPE.md','DEPENDENCIES.md','RESUME.md','CONTROL_AND_DELIVERY.md']:
  include(R/name)
+include(R/'INPUT_BINDING.json')
+for p in (R/'input/references').glob('*.md'):include(p)
+for p in (R/'runtime').glob('*.py'):include(p)
+for name in ['ACTIVATION_BINDING.json','NATIVE_CONTEXT_MANIFEST.json','NATIVE_PREPARATION.json','GOAL_TOOL_ACTIVE_READBACK.json']:
+ include(R/'runtime'/name)
+for role in ['generation','P','C','R','R1','R2']:
+ for name in ['AGENTS.md','input/PROJECT_BINDING.json','input/EXACT_INPUTS.json']:
+  include(R/'native'/role/name)
 for stage in sorted((R/'runtime/dispatches').iterdir()):
  if not stage.is_dir():continue
  for name in ['DISPATCH.json','PROMPT_MANIFEST.json','ACTUAL_VISIBLE_PROMPT.md','VISIBLE_DISPATCH_AUDIT.json','PUBLIC_OBSERVATION.json','PUBLIC_EXPORT_SCOPE.json','COMPLETION.json','FINAL.md']:
@@ -27,6 +35,9 @@ for pattern in ['DELIVERY_*.json','MAIN_INPUT_DELIVERY_*.json']:
 for name in ['DEADLINE_GATE_READBACK.json','DEADLINE_OWNED_STOP.json','DEADLINE_GOAL_PAUSE_READBACK.json','WATCHDOG_FINISHED.json','EARLY_CLOSE_REQUEST.json','request_early_close.py','GOAL_TOOL_FINAL_READBACK.json','MODEL_LIFECYCLE_CLOSURE.json','record_model_closure.py','PAUSE_PENDING.json','PAUSE_PENDING_RESOLVED.json']:
  include(R/'runtime'/name)
 for name in ['PROCESS.json','RPC.jsonl','STOP.json']:
+ # An open Windows log can report stale stat size while its bytes are readable.
+ # Preserve it in place, and publish it only once its owned writer is closed.
+ if name=='RPC.jsonl' and not (R/'runtime/production_goal_rpc/STOP.json').exists():continue
  include(R/'runtime/production_goal_rpc'/name)
 for p in (R/'delivery').glob('*.json'):include(p)
 scope=R/'delivery'/f'{tag}_PUBLICATION_SCOPE.json'
