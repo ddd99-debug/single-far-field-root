@@ -1,0 +1,2 @@
+{"value_error": 1.5766121583251495e-07, "derivative_error": 3.627073749425529e-05, "coordinate_error": 2.2053793046362334e-13, "chart_derivative_error": 8.689382994231435e-12, "distance_error": 5.275728305560495e-12, "kernel_error": 3.772348651903553e-11, "weighted_derivative_sum_error": 1.8135190675091898e-05}
+{"status": "EXACT_RATIONAL_FORWARD_ERROR_AUDIT", "value_l1_error_diagnostic": 1.5766121583251495e-07, "derivative_l1_error_diagnostic": 3.627073749425529e-05, "allowed_error": [1, 10000]}

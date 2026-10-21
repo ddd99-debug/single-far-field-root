@@ -1,0 +1,1 @@
+{"status": "EXACT_ERROR_MESH_LEBESGUE_BOUND", "mesh_max": 2.985810458470932, "arithmetic_error": 6.033130244287246e-07, "upper": 3.1178684662834324}
