@@ -1,0 +1,18 @@
+# 总控审读和精确检查
+
+这些报告属于网页总控的数学审读、证据绑定和有限精确复算，不是新的Rethlas native接受。C158归约和统一传递引理仍AUTHOR_RESEARCH；尚未得到任何新单元的实际场非零证书。
+
+两份自包含的常数脚本可在独立副本运行：
+
+    python check_c158_reduction.py
+    python check_c158_transfer.py
+
+分别输出11项和22项精确比较。它们依赖报告中列明的解析前提，不自行证明PDE或旧定理。
+
+verify_c157_evidence.py和recheck_assembly.py是本轮实际运行脚本的原样归档，保留原恢复目录约定；没有把2.9MB旧输入和完整工具响应重复上传。本包的SOURCE_BINDINGS.json为所有选读输入提供固定commit/path/bytes/hash，verify_bound_sources.py可验证按restore_path恢复的文件。
+
+重现数值有限复算时，在隔离目录建立C157/fetched/math和C157/fetched/coordinator/accepted_math_001/native_actual/results，按SOURCE_BINDINGS恢复对应对象；另建C157/numeric_recheck，放入recheck_assembly.py、已绑定原始check_frequency_analytic_001.py及精确输入。先在numeric_recheck运行解析脚本，产生其FREQUENCY_ANALYTIC_001.json，再运行recheck_assembly.py。附带LIMITED_REPLAY_RESULT.json保存实际执行结果与输入哈希。它不重算3538944曲面节点或8192点节点。
+
+重现原始证据绑定脚本还需要C157_EVIDENCE_BINDINGS.json列出的原捕获外层响应；本包没有这些外层响应。可从新读取的固定对象建立新的字节核对，但不能伪装为原工具捕获。报告和输出完整保留本轮已执行的范围。
+
+独立设计审读只评价任务是否合法、可验收和数学路线是否有明显缺口；不声称未执行的A158正确。正式接受仍由本地完整冻结后的真实非作者核验完成。
