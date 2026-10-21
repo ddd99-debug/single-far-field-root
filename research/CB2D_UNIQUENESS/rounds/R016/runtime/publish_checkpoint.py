@@ -16,12 +16,16 @@ def include(p):
 for folder in ['results/frozen','results','input/prompts']:
  it=(R/folder).rglob('*') if folder=='results/frozen' else (R/folder).iterdir()
  for p in it:include(p)
+for name in ['REPORT.md','PROOF_INVENTORY.md','REVIEW_SCOPE.md','DEPENDENCIES.md','RESUME.md','CONTROL_AND_DELIVERY.md']:
+ include(R/name)
 for stage in sorted((R/'runtime/dispatches').iterdir()):
  if not stage.is_dir():continue
  for name in ['DISPATCH.json','PROMPT_MANIFEST.json','ACTUAL_VISIBLE_PROMPT.md','VISIBLE_DISPATCH_AUDIT.json','PUBLIC_OBSERVATION.json','PUBLIC_EXPORT_SCOPE.json','COMPLETION.json','FINAL.md']:
   include(stage/name)
 for pattern in ['DELIVERY_*.json','MAIN_INPUT_DELIVERY_*.json']:
  for p in (R/'runtime').glob(pattern):include(p)
+for name in ['DEADLINE_GATE_READBACK.json','DEADLINE_OWNED_STOP.json','DEADLINE_GOAL_PAUSE_READBACK.json','WATCHDOG_FINISHED.json','EARLY_CLOSE_REQUEST.json','GOAL_TOOL_FINAL_READBACK.json','MODEL_LIFECYCLE_CLOSURE.json','PAUSE_PENDING.json','PAUSE_PENDING_RESOLVED.json']:
+ include(R/'runtime'/name)
 for p in (R/'delivery').glob('*.json'):include(p)
 scope=R/'delivery'/f'{tag}_PUBLICATION_SCOPE.json'
 assert not scope.exists()
