@@ -21,7 +21,7 @@ for name in ['REPORT.md','PROOF_INVENTORY.md','REVIEW_SCOPE.md','DEPENDENCIES.md
 include(R/'INPUT_BINDING.json')
 for p in (R/'input/references').glob('*.md'):include(p)
 for p in (R/'runtime').glob('*.py'):include(p)
-for name in ['ACTIVATION_BINDING.json','NATIVE_CONTEXT_MANIFEST.json','NATIVE_PREPARATION.json','GOAL_TOOL_ACTIVE_READBACK.json']:
+for name in ['ACTIVATION_BINDING.json','NATIVE_CONTEXT_MANIFEST.json','NATIVE_PREPARATION.json','GOAL_TOOL_ACTIVE_READBACK.json','GOAL_TOOL_REVIEW_STAGE_READBACK.json']:
  include(R/'runtime'/name)
 for role in ['generation','P','C','R','R1','R2']:
  for name in ['AGENTS.md','input/PROJECT_BINDING.json','input/EXACT_INPUTS.json']:
