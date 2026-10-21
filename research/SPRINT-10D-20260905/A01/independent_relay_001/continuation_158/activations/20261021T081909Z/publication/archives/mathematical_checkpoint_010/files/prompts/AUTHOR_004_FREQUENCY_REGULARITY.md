@@ -1,0 +1,9 @@
+# C158 same-author mathematical steering 004
+
+Continue the existing activation and Goal; this is not another author or a scope reduction. Startup evidence is privately committed as 4bb944e6c84691bd5bb8e98bfa779c4f51386636 and all 79 new paths have now been raw-byte read back. No mathematical acceptance is inferred.
+
+Coordinator checked the rational ledger independently as author-side integration: all 1122 Cartesian closed leaves occur once, endpoints and products are exact, the 581 carried labels lie in their stated scopes, and 541 remain unpaid. The uncovered kappa envelope is [54549/5000,247/15], tighter than the task's general envelope. This does not discard any leaf and is not native review.
+
+Concrete candidate diagnosis: family_003 interpolates coefficients from separate truncated SVD solves. A changing retained subspace/rank can create coefficient jumps even while every individual fitted physical boundary residual is tiny. Its observed large between-node residuals need not reflect nonsmoothness of the actual scattering solution. One explicit repair worth testing, if your current derivation agrees, is to freeze a well-resolved right singular subspace at the center (or a fixed augmented orthonormal source-column basis), solve the physical boundary equations in that same space at all frequency nodes, and then interpolate those coefficients. Alternatively solve a joint polynomial boundary least-squares problem directly. All such output remains an exact-PDE candidate only; no inverse/conditioning claim is accepted without proof, and continuous H1 and actual observation certificates still have to be paid. Preserve failed inputs and compare coefficient/tail budgets, not just collocation maxima.
+
+Use judgment and continue the most effective concrete repair. Do not expand geometry or original input, and do not start another model. C158 A158 remains the sole Goal.

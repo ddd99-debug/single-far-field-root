@@ -1,0 +1,8 @@
+# Preserved candidate and execution failures
+
+1. Prior controller: repeated missing code-mode host OS error2 before input reads. No mathematical work or file output resulted. Coordinator repaired the runtime and the same author continued.
+2. initialize_001: Python's ordinary Windows path form could not open an existing 267-character source path. A direct check showed ordinary path exists=False and extended path exists=True with 19175 bytes. Revision002 uses the extended form inside the same workspace; all 58 original bindings then matched. No approval or permission was bypassed.
+3. fit_symmetric_001: nonuniform tensor source rings and rcond1e-11 produced coefficient budgets about7.4e6--1.32e7 and sampled tangent residuals .049--.192. The field was not certified. Equal-area rings with a fixed rcond1e-8 in revision002 reduced the tested anchor budgets to2674--7936 and tangent diagnostics to .000371--.001304.
+4. fit_family_003: interpolating ten independent truncated SVD fits across width1/2 gave large power coefficient budgets (113683 at center16.5), with sampled off-node residual about.003 and tangent about.021 despite small individual fit residuals. A changing retained source-column subspace is a candidate-specific cause. Revision004 freezes the central right-singular subspace before the frequency solves; coordinator steering004 independently recommended this repair. It remains a floating candidate experiment, and no mathematical inverse or physical exclusion follows from its rank or singular values.
+
+All original candidate inputs, scripts and logs are retained. None of these failures is a counterexample to A158.
