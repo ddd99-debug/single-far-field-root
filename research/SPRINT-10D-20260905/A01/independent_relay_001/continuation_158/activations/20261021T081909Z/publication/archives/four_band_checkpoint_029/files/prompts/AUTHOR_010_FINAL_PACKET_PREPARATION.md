@@ -1,0 +1,9 @@
+C158 same activation and same Goal. This is delivery preparation, not a new author or stop request.
+Continue the two already-owned surface lanes and exact assemblies. Root is archiving the first two paid bands and has prepared, but NOT dispatched, the independent native route.
+When all six complete surfaces and positive exact physical margins are actually present, produce a new immutable full A158 theorem/proof packet suitable for a new reader. Do not overwrite any old revision or claim independent acceptance. In particular:
+1. Write an actual theorem STATEMENT revision, not the task text currently copied as STATEMENT.md.
+2. Give a complete logically ordered main proof, referencing and supplying the full continuous proof bodies006/017, geometry026, node021, observation031, frequency034, rounding035, transfer, physical closure019 and exact coverage; remove pending clauses only in the new final narrative, preserve old bytes.
+3. Bind all six INPUT, ANALYTIC, IEEE, point, surface, PHYSICAL certificates, exact source/evaluator/audit hashes, the final complete closed ledger, and carried C155/C157 full proof scopes. All original endpoint and six-axis quantifiers must remain.
+4. Separate theorem validity under the stated arithmetic premises from sampled candidate fitting and from unproved hardware/compiler attestation. No Lean claim.
+5. Record exact actual positive margins and full coverage, and all numerical commands' final records. Once all owned computations are genuinely complete and this packet is saved, return an author handoff indicating readiness for independent verification. Do not mutate the Goal or launch reviewers.
+If a full-band margin fails, preserve it and repair the actual remaining issue; do not promote coverage or stop merely because this message describes the final packet.
