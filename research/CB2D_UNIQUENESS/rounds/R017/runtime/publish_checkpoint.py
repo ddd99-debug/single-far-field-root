@@ -34,7 +34,7 @@ for pattern in ['DELIVERY_*.json','MAIN_INPUT_DELIVERY_*.json']:
  for p in (R/'runtime').glob(pattern):include(p)
 for name in ['FIRST_DRAFTS_002_REQUEST.json','FIRST_DRAFTS_002_ADD_RETURN.json','FIRST_DRAFTS_002_INDEX_BYTE_AUDIT.json','FIRST_DRAFTS_002_LIVE_RPC_SNAPSHOT.jsonl']:
  include(R/'runtime'/name)
-for name in ['DEADLINE_GATE_READBACK.json','DEADLINE_OWNED_STOP.json','DEADLINE_GOAL_PAUSE_READBACK.json','WATCHDOG_FINISHED.json','EARLY_CLOSE_REQUEST.json','request_early_close.py','GOAL_TOOL_FINAL_READBACK.json','MODEL_LIFECYCLE_CLOSURE.json','record_model_closure.py','PAUSE_PENDING.json','PAUSE_PENDING_RESOLVED.json']:
+for name in ['DISPATCH_GATE.json','DEADLINE_GATE_READBACK.json','DEADLINE_OWNED_STOP.json','DEADLINE_GOAL_PAUSE_READBACK.json','WATCHDOG_FINISHED.json','EARLY_CLOSE_REQUEST.json','request_early_close.py','GOAL_TOOL_FINAL_READBACK.json','MODEL_LIFECYCLE_CLOSURE.json','record_model_closure.py','PAUSE_PENDING.json','PAUSE_PENDING_RESOLVED.json']:
  include(R/'runtime'/name)
 for name in ['PROCESS.json','RPC.jsonl','STOP.json']:
  # An open Windows log can report stale stat size while its bytes are readable.
