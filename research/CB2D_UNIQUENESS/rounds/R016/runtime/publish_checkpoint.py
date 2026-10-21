@@ -24,8 +24,10 @@ for stage in sorted((R/'runtime/dispatches').iterdir()):
   include(stage/name)
 for pattern in ['DELIVERY_*.json','MAIN_INPUT_DELIVERY_*.json']:
  for p in (R/'runtime').glob(pattern):include(p)
-for name in ['DEADLINE_GATE_READBACK.json','DEADLINE_OWNED_STOP.json','DEADLINE_GOAL_PAUSE_READBACK.json','WATCHDOG_FINISHED.json','EARLY_CLOSE_REQUEST.json','GOAL_TOOL_FINAL_READBACK.json','MODEL_LIFECYCLE_CLOSURE.json','record_model_closure.py','PAUSE_PENDING.json','PAUSE_PENDING_RESOLVED.json']:
+for name in ['DEADLINE_GATE_READBACK.json','DEADLINE_OWNED_STOP.json','DEADLINE_GOAL_PAUSE_READBACK.json','WATCHDOG_FINISHED.json','EARLY_CLOSE_REQUEST.json','request_early_close.py','GOAL_TOOL_FINAL_READBACK.json','MODEL_LIFECYCLE_CLOSURE.json','record_model_closure.py','PAUSE_PENDING.json','PAUSE_PENDING_RESOLVED.json']:
  include(R/'runtime'/name)
+for name in ['PROCESS.json','RPC.jsonl','STOP.json']:
+ include(R/'runtime/production_goal_rpc'/name)
 for p in (R/'delivery').glob('*.json'):include(p)
 scope=R/'delivery'/f'{tag}_PUBLICATION_SCOPE.json'
 assert not scope.exists()

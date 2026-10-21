@@ -32,13 +32,28 @@ Read-only health checks recorded Rethlas local `887cc46427636bbdd235160a112f9a30
 | Second confluence | `7b76655aedcdad68a5093ed0cf50d5b4cef45f4c` | 233 | equal |
 | Third confluence | `ac7c98a5b58ef4006d4fab2835410cbc13fbe9ea` | 149 | equal |
 | Source author certificate | `981420156a0fdc4dbf731c431bb5f9f368b89160` | 255 | equal |
+| Final mathematics, R005 and MAIN005 adjudication | `1f1c86b1d8ad2518ea33d6a612407c195149e6ea` | 273 | equal |
 
 Exact manifests, push returns, retry records and byte readbacks are in `delivery/` and `runtime/`. Only R016 paths are selected into this branch's new commits. Each publication compares the protected 34,396-file entry baseline; preexisting dirt remains as observed. Old R001--R015, recovery, three-dimensional/Pharos work, C064, forks, canonical/control, PR91 and unrelated services were not research or control targets.
 
-Full third-party PDF/text/tool extractions remain local and are not republished. Their hashes and exact cited source scopes are retained. Own visible prompts, proof text, code, failures, exact outputs, frozen manifests and compact public receipts are selected. Later fixed math and stop/readback commits will be added by actual receipts; this table does not anticipate their success.
+Full third-party PDF/text/tool extractions remain local and are not republished. Their hashes and exact cited source scopes are retained. Own visible prompts, proof text, code, failures, exact outputs, frozen manifests and compact public receipts are selected. The final control seal is identified by `delivery/CONTROL_SEAL_007_PUBLICATION.json` and its actual fixed-commit raw readback. The seal's own last acknowledgement remains a local tail receipt, rather than claiming that a commit contains its own future hash/readback; previous publication acknowledgements are included incrementally.
 
-## Closure is still pending in this draft
+## Actual early CHECKPOINT closure
 
-The independently armed watchdog does not depend on the mathematical main's final reply. At a paid early checkpoint or the original deadline it closes the dispatch gate, reads it back, attempts to stop only registered R016 PID trees after creation-time/path checks, pauses the SAME Goal through the public supported interface and reads back its unchanged identity. Offline failure preserves PAUSE_PENDING and never resets the clock. The separate final Goal-tool return and lifecycle/PID evidence will be archived after the actual actions.
+The last native stage completed normally at `2026-10-21T04:49:26.056616Z`. Root froze the mathematical disposition at `04:51:23.396939Z`, after reading the full final adjudication and review, and issued no later research/review model request. All 15 frozen-stage and visible-prompt audits passed. The four original task files remain byte-identical to their fixed input hashes.
 
-This draft is not evidence that closure has already occurred. No automatic R017 is authorized.
+After the exact final mathematics readback, the exclusive early-close request was written at `04:54:56.110897Z`. The already armed independent watchdog used its early-delivery path, without waiting for the original six-hour limit:
+
+| Actual event | UTC evidence |
+|---|---|
+| Dispatch gate CLOSED and read back | `04:54:56.150592Z`, `runtime/DEADLINE_GATE_READBACK.json` |
+| Registered own runners checked | `runtime/DEADLINE_OWNED_STOP.json`: all 15 already absent; no unrelated process targeted |
+| Same Goal status-only pause and readback, first attempt | `04:55:04.628594Z`, `runtime/DEADLINE_GOAL_PAUSE_READBACK.json` |
+| Independent controller finished | `04:55:04.629593Z`, `runtime/WATCHDOG_FINISHED.json` |
+| Owned stdio control client exited 0 | `04:55:04.648686Z`, `runtime/production_goal_rpc/STOP.json` |
+| Separate supported Goal-tool readback | `runtime/GOAL_TOOL_FINAL_READBACK.json`: same thread and creation time, `paused`, `updatedAt=1792558504` |
+| Lifecycle and actual PID audit | `04:55:59.466106Z`, `runtime/MODEL_LIFECYCLE_CLOSURE.json`: all 15 native turns completed, all exact runner/model/controller PIDs absent |
+
+The final path-scoped process observation contained only its own read-only query shell. All three own stdio clients have exit-zero stop receipts. The generic watchdog field about provider cancellation remains UNKNOWN; no forced remote-cancellation acknowledgement is invented. Native `turn.completed`, zero exits and absent local PID observations are the evidence for natural completion.
+
+The Goal was paused at Hong Kong/Beijing `12:55:04`, about 3h27m39s after the unique T0; the original hard end remained `15:27:25`. Its original identity, creation time and objective string were unchanged. This was the TASK-authorized early checkpoint after actual confluence, different attacks and nonleading challenge, not a six-hour deadline firing test. No PAUSE_PENDING or extra research time was needed. Subsequent actions are non-research incremental control archiving and remote readback only. No automatic R017 is authorized.

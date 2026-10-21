@@ -38,6 +38,17 @@ for folder in sorted((R / 'dispatches').iterdir()):
                      and comp is not None and comp['exit_code'] == 0 and comp['final_exists'],
                  'prompt_sha256': d['prompt_sha256']})
 escaped_root = str(ROOT).replace("'", "''")
+clients=[]
+for name in ['control_probe_read','activation_goal_rpc','production_goal_rpc']:
+    record=R/name/'PROCESS.json'
+    if record.is_file():
+        metadata=json.loads(record.read_text())
+        stop=R/name/'STOP.json'
+        clients.append({'client':name,'process':metadata,'stop':json.loads(stop.read_text()) if stop.exists() else None})
+controller_pids=[json.loads((R/'WATCHDOG_LAUNCH.json').read_text())['pid'],json.loads((R/'WATCHDOG_ARMED.json').read_text())['pid']]+[x['process']['pid'] for x in clients]
+ps="$targets=@("+','.join(str(x) for x in controller_pids)+"); @(Get-CimInstance Win32_Process | Where-Object { $targets -contains $_.ProcessId } | Select-Object ProcessId,ParentProcessId,CommandLine) | ConvertTo-Json -Compress"
+check=subprocess.run(['powershell','-NoProfile','-Command',ps],capture_output=True,check=True)
+controller_observation=json.loads(check.stdout.decode('utf-8-sig')) if check.stdout.strip() else []
 ps = "$scope='" + escaped_root + "'; @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine.IndexOf($scope,[StringComparison]::OrdinalIgnoreCase) -ge 0 } | Select-Object ProcessId,ParentProcessId,CommandLine) | ConvertTo-Json -Compress"
 check = subprocess.run(['powershell', '-NoProfile', '-Command', ps], capture_output=True, check=True)
 scoped = json.loads(check.stdout.decode('utf-8-sig')) if check.stdout.strip() else []
@@ -46,6 +57,8 @@ payload = {'at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
            'stages': rows, 'all_native_stages_naturally_completed': all(x['natural_turn_completed'] for x in rows),
            'all_exact_model_and_runner_pids_absent': all(x['all_target_pids_absent'] for x in rows),
            'remaining_R016_path_processes': scoped,
+           'owned_control_clients':clients,'controller_pid_observation':controller_observation,
+           'all_exact_controller_pids_absent':not controller_observation,
            'read_only': True, 'other_project_targets': [],
            'scope_note': 'Path observations may include this archival script or its query shell. No absent/PID-reused process is claimed forcibly cancelled. Native turn.completed is the evidence for naturally completed model work.'}
 dest = R / 'MODEL_LIFECYCLE_CLOSURE.json'
