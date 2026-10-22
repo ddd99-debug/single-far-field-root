@@ -1,0 +1,158 @@
+"""Full accepted second row: exact Laurent coefficients at n=infinity.
+Computational audit only. All jets are formal differential symbols; this
+does not assign independent physical geometries or construct obstacles.
+Run only with pharos compute, default tier.
+"""
+import sys, json, time
+from pathlib import Path
+from functools import lru_cache
+import sympy as s
+
+DEFECT=int(sys.argv[1]) if len(sys.argv)>1 else 3
+OUT=Path(__file__).with_name('stage11a_round04_highcoeff_d'+str(DEFECT))
+n=s.Symbol('n')
+names='a e v c g d1 d2 r1 r2 t1 t2 x y tau u l I J V'.split()
+sym={name:s.Symbol(name) for name in names}
+globals().update(sym)
+jets={}
+for name,z in sym.items():
+    for j in range(6): jets[s.Symbol(name+str(j)) if j else z]=(name,j)
+
+def derivz(z):
+    if z==tau: return -2*l*tau
+    name,j=jets[z]
+    zz=s.Symbol(name+str(j+1))
+    jets[zz]=(name,j+1)
+    return zz
+
+@lru_cache(maxsize=20000)
+def dx(f):
+    return s.expand(sum(s.diff(f,z)*derivz(z) for z in f.free_symbols))
+
+MIN=-DEFECT-2
+MAX=9
+def tidy(A,lo=MIN,hi=MAX):
+    return {p:s.expand(z) for p,z in A.items() if lo<=p<=hi and z!=0}
+def add(*args):
+    O={}
+    for A in args:
+        for p,z in A.items(): O[p]=O.get(p,0)+z
+    return {p:z for p,z in tidy(O).items() if z!=0}
+def scale(A,z): return tidy({p:c*z for p,c in A.items()})
+def mul(A,B):
+    O={}
+    for p,z in A.items():
+        for q,vv in B.items():
+            if MIN<=p+q<=MAX: O[p+q]=O.get(p+q,0)+z*vv
+    return {p:z for p,z in tidy(O).items() if z!=0}
+def der(A): return {p:dx(z) for p,z in A.items() if dx(z)!=0}
+def poly(z):
+    return {int(k[0]):v for k,v in s.Poly(s.expand(z),n).terms()}
+def invlin(c): return {-1-j:s.Rational(1,2)*(-s.Rational(c,2))**j for j in range(DEFECT+8)}
+
+def arradd(*As):
+    O={}
+    for A in As:
+        for q,(cc,ss) in A.items():
+            oc,os=O.get(q,({},{})); O[q]=(add(oc,cc),add(os,ss))
+    return O
+def arrscale(A,z): return {q:(scale(cc,z),scale(ss,z)) for q,(cc,ss) in A.items()}
+def TT(A):
+    O={}
+    for q,(cc,ss) in A.items():
+        ell={1:-u,0:l-u}; freq={1:tau,0:q*tau}
+        O[q]=(add(der(cc),mul(ell,cc),scale(mul(freq,ss),-1)),
+              add(der(ss),mul(ell,ss),mul(freq,cc)))
+    return O
+def MM(A,uu,vv):
+    O={}
+    for q,(cc,ss) in A.items():
+        O=arradd(O,{q+1:(scale(add(scale(cc,uu),scale(ss,-vv)),s.Rational(1,2)),
+                             scale(add(scale(cc,vv),scale(ss,uu)),s.Rational(1,2))),
+                    q-1:(scale(add(scale(cc,uu),scale(ss,vv)),s.Rational(1,2)),
+                             scale(add(scale(cc,-vv),scale(ss,uu)),s.Rational(1,2)))})
+    return O
+def Mr(A,j):
+    for _ in range(j): A=MM(A,x,y)
+    return A
+xi1=dx(x)-tau*y; xi2=dx(y)+tau*x
+eta1=dx(xi1)-tau*xi2; eta2=dx(xi2)+tau*xi1
+K=x*x+y*y
+k2=s.Symbol('k2'); jets[k2]=('k2',0)
+def QQ(A,j):
+    O=arrscale(Mr(TT(TT(A)),j),j+1)
+    O=arradd(O,arrscale(Mr(A,j),s.Rational(j+1,4)*K))
+    if j:
+        O=arradd(O,arrscale(Mr(MM(TT(A),xi1,xi2),j-1),j*(j+1)),
+                   arrscale(Mr(MM(A,eta1,eta2),j-1),s.Rational(j*(j+1),4)))
+    if j>=2: O=arradd(O,arrscale(Mr(MM(MM(A,xi1,xi2),xi1,xi2),j-2),s.Rational(5*j*(j-1)*(j+1),24)))
+    if j==0: O=arradd(O,arrscale(A,k2))
+    return O
+
+wall={1:{1:a,2:tau*u/2-v,3:c,4:d1,5:r1,6:t1},
+      2:{1:e,2:tau*u/2+v,3:g,4:d2,5:r2,6:t2}}
+@lru_cache(None)
+def comp(i,m,h):
+    if h==0: return s.Integer(m==0)
+    return s.expand(sum(wall[i].get(j,0)*comp(i,m-j,h-1) for j in range(1,m+1)))
+def bn(z,h):
+    O=s.Integer(1)
+    for j in range(h): O*=z-j
+    return s.expand(O/s.factorial(h))
+@lru_cache(None)
+def DD(j,q,h):
+    return poly(sum((-1)**(h-vv)*bn(n+s.Rational(j+q,2),vv)*bn(s.Rational(j-q,2),h-vv) for vv in range(h+1)))
+cos=[1,0,-1,0];sin=[0,1,0,-1]
+def wallU(i,k,Vs):
+    O={}
+    for j in range(k):
+        for q,(cc,ss) in Vs[j].items():
+            for h in range(1,k-j+1):
+                phase=h+(q if i==2 else 0)
+                val=add(scale(cc,cos[phase%4]),scale(ss,sin[phase%4]))
+                O=add(O,scale(mul(DD(j,q,h),val),comp(i,k-j,h)))
+    return O
+
+# Full marked-origin constant freedom is used to replace DeltaLambda,
+# DeltaV by Lambda,V. I=I0/w, J=IR/w, V=Vaux. This is a legal n-dependent
+# choice of C because the integrated second period is independent of C.
+A=(a*a-e*e)/2
+zz=-n*(n+3)/(n+2)*I-n*n*(n+3)/(n+2)*A-2*n/((n+1)*(n+2))*J-n/(n+2)*V
+q=s.Symbol('q')
+zs=s.series(zz.subs(n,1/q),q,0,DEFECT+2).removeO().expand()
+Z={-int(pp):cc for (pp,),cc in s.Poly(s.expand(zs*q*q),q).terms()}
+Z={p+2:cc for p,cc in Z.items()}
+Vs=[{0:({}, {0:s.Integer(1)})}]
+start=time.time()
+for j in range(1,6):
+    Gj=arrscale(arradd(*(QQ(Vs[j-2-aa],aa) for aa in range(j-1))),-1)
+    Vj={}
+    for qq in range(2-j,j,2):
+        cc,ss=Gj.get(qq,({},{})); inv=scale(invlin(j+qq),s.Rational(1,j-qq))
+        Vj[qq]=(tidy(mul(cc,inv),j-DEFECT),tidy(mul(ss,inv),j-DEFECT))
+    U1=wallU(1,j,Vs);U2=wallU(2,j,Vs)
+    hc=scale(add(U1,*(cc for cc,ss in Vj.values())),-1)
+    if j%2: hs=scale(add(U2,*(scale(ss,sin[qq%4]) for qq,(cc,ss) in Vj.items())),-sin[j%4])
+    elif j==2: hs=Z
+    else: hs={}
+    Vj[j]=(tidy(hc,j-DEFECT),tidy(hs,j-DEFECT))
+    Vs.append(Vj)
+    print('row',j,'seconds',round(time.time()-start,2),'terms',sum(len(s.Add.make_args(z)) for pair in Vj.values() for co in pair for z in co.values()),flush=True)
+
+GG=arrscale(arradd(*(QQ(Vs[4-aa],aa) for aa in range(5))),-1)
+EN=add(wallU(1,6,Vs),wallU(2,6,Vs))
+for qq,den in [(-4,10),(0,6),(4,2)]:
+    cc=GG.get(qq,({},{}))[0]
+    # denominator den*(n+(6+q)/2)
+    EN=add(EN,scale(mul(cc,invlin(6+qq)),s.Rational(2,den)))
+EN=tidy(EN,6-DEFECT,6)
+lines=['# Full E_n Laurent coefficients; AUTHOR_UNVERIFIED computational audit',
+       '# tau prime = -2*l*tau; delta=tau*u; I=I0/w,J=IR/w,V=Vaux',
+       '# All actual curvature/wall variables retained symbolically.']
+for p in range(6,5-DEFECT,-1):
+    z=s.factor(EN.get(p,0))
+    lines.append('E'+str(p)+' = '+str(z))
+    print('E',p,'terms',len(s.Add.make_args(s.expand(z))),'chars',len(str(z)),flush=True)
+OUT.with_suffix('.txt').write_text('\n\n'.join(lines)+'\n')
+OUT.with_suffix('.json').write_text(json.dumps({'defect':DEFECT,'seconds':time.time()-start,'coefficients':{str(p):str(EN.get(p,0)) for p in range(6,5-DEFECT,-1)}},indent=2))
+print('OUTPUT',str(OUT),flush=True)
