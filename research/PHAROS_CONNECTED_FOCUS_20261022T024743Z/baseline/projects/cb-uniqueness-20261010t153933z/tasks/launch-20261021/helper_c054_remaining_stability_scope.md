@@ -1,0 +1,9 @@
+# Existing sub55 — targeted remaining C054 stability source reading
+
+Your 18:31 staged 151 ledger is received; no more ledger rewriting in this task. N priority, high-confidence history reuse, ADVICE ONLY.
+
+One specific source question: do C054's still-unread proof Sections 8–11 / Appendix F and the omitted original-review lines136–145 contain a usable independent stability or collar condition for the reference W/nonseparation property in an ambient neighborhood of one fixed legal CB reference, separate from the already-read disconnected added-ball construction? Read those original sections and their exact original-review scope, preserving all material/whole-boundary topology and fixed incident-column assumptions. We are not asking to construct a new reference or to repeat P1–116 rank2 analysis.
+
+Use exact sources/blobs from control/launch-20261021/C054_FIXED_INCIDENT_SHAPE_RANK_SCOPE.md; prior C054 fields in C001_C151_READ_COVERAGE.json; previous completed C054 cards. Do not infer any theorem from an unreviewed ATTACK. Main has read the completed card, not the new original sections. Any earlier C054 diffuse/Hausdorff stability already covered must be credited. Compare only against native788781 W, completed n19 response/C1 consumer (STATEMENT and RESULT, not active a20), and native9777's outer analyticity. C137 pays known-side forward stability, not an unknown inner-body bound.
+
+Deliver control/launch-20261021/C054_REMAINING_STABILITY_SCOPE.md with original exact hypotheses, positive mechanism, actual review coverage, which input current N can consume and which still cannot, reader/ranges/hashes, and at most one new follow-up question. A useful negative scope finding is acceptable, but do not label unread/ungated original results invalid. No new proofs/gate/actors/Goal/computation/physical donor or connecting-material construction/private memory/root ledger edit. Native bounded completion.

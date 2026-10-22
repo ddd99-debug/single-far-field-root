@@ -1,0 +1,14 @@
+# 扩容首探针之后的独立证明架构挑战：寻找非重复的新输入
+原生sub55接续；ADVICE_ONLY，遵守固定PROBLEM/GUIDANCE/UNIQUENESS_ONLY。你的X_global_geometry_input已被main全文读：完整曲面/闭带账目没有实际两相约束，twist不能由linking零强迫有零点；完整ambient零集包含未付。上一shape读、portfolio读同样已纳入；不重复这些结论充作新交付。不actor/fact_submit/数学计算/私有记忆/共享记录修改，只写指定报告。
+
+请在已有历史/近期返回基础上独立提出下一种实质不同的证明架构或一个准确的全局输入问题。不是整理状态，而是挑战main目前三种方向是否仍只换写同一源困难，并找更好的分解。基线读最新版ROUTES、N_affine_remainder_architecture、Artificial_test_domain_transfer、N_actual_shape_source_evolution及你自己的前次PORTFOLIO_NEXT_INPUT。当前事实e069原N/X二择、97a全q首行、bac853严格正路径反检验全部按准确范围保留。
+
+新正面历史：C137有参考谱不变量生成的固定ell0、完整两项源误差与原p响应A*的独立小量证书。它解释R019辅助族可以存在而纯p仍局部被排除；有具体旧源，不是同义分离。其一般几何小量/拓扑前件未付。R019全部三个正面机制及早期entire CB族继续高可信；当前无条件C135消费者gate因旧有限证书纯文字见证三个gap未接受，条件代数没有错误，不据此把旧族当不存在。sub57只核这三处原证据，不要重复。C135强rank路线不可因为gate状态而恢复为默认可信目标。
+
+当前workers边界：r2b将收束条件消费者；stage11n实际q/Λ/h共同演化，尚无非返回界；stage11a完整两own-domain DtN/隐藏传输Schur，尚无独立P=0源限制；sub56正调查C137之外任意参考壁局部single-wave非线性唯一性的原文。你不重推这些技术对象或另查同一局部唯一性文献。
+
+请按route-plans/assessing进展准则比较它们是否有新的实际信息，特别识别“矩阵/微分形式更多”却仍等价的风险。然后从尚未消费的历史正面机制、已有停放路线的明确返回条件，或相邻理论提出至多两种不同且可证伪的候选分解。每种写：原物理入口、第一承重命题的完整量词、它比原目标更易的理由、准确旧输入/已知失败、历史反例反检验、成功如何推进N/X、失败如何改变路线。允许判断没有成熟新架构，但届时必须给一项具体原文/技术问题的有界探针及选择理由，不笼统说需要新源估计。
+
+不能以high-order recurrence、下一个特殊q、光学/正性、既有current/coarea/entire测试重排、来源重登记作为新机制。允许数学测试由p微分产生，但不能偷额外测量；不预设目标真假。不得拟新physical反例、任意新形状/根/供体搜索或重开human-closed。任何假设性诊断注明ADVICE而非fact。
+
+输出control/launch-20261021/PORTFOLIO_AFTER_EXPANSION.md，正文最多2500字+必要精确来源；不要长原件搬运。自然返回main，main按内容决定后续worker问题。

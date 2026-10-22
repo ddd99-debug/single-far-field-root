@@ -1,0 +1,21 @@
+# C1 — one whole gate of the repaired actual finite-multiplet source theorem
+
+## State and question
+Same existing C1 share. Main fully read your latest natural report20261022T021926Z, RESULT, NORM_INTERFACE_AUDIT and SOURCE_LEDGER. Your whole independent reconstructionb219a03c618ee327 (115756chars) found no remaining defect in the repaired n32 entire object; it is still unverified. Preserve the complete corrected N27 carrier and main source theorem, not only the repaired norm lemma or analytic restriction fragment.
+
+Prepare and submit ONCE the WHOLE repaired finite-l original-source theorem with full independent proof and every carrying claim internally. Preserve fixed k,d/unitp, every positive-width CB condition, complete spectra/complement, actual volume source and linked load, all Gram terms, same-root nonlinear real tuning and relative aperture transfer, exact passive classification, full complex radial/angular tube and holomorphic wall restriction, and the exact conditional original-pair consumer. Original full statementS556 stays at its precise scope; any precision clarification is transparent, not a reduction.
+
+## Sole gate authorization and source
+C2/n33 actually accepted710f3a7e2925744b at02:17:45UTC, run20261022T020411Z_ab44dfab2505; complete022044Z natural report now main-read, native terminal binding proves verifier exited and single slot released. You now have the sole one-call authorization. Confirm no other actual in-flight verifier before calling. All other tasks have no gate. No automatic retry or post-verdict successor.
+
+- Your full packet workers/stage11a/results/launch-20261022/C1_N32_INDEPENDENT_RECONSTRUCTION/: Sb8de9286264cec4337024b99aa0e3e309dc81956e7cfba2cbc30edbb977b51a4; independentP80eaf6068b4b4a08270902897a0f620f9d4b925c5820d240cc4cbb0cf86e6d06; carrierS711f62207e0a252b7654af4b630afcc92b1e15ef897506ec32431539564aa4ba. Main has read your complete report/scope audit, not independently allP.
+- Original repaired packet workers/stage11n/results/launch-20261022/C_FULL_MULTIPLET_REPAIR_AUTHOR/, source8ff0b1033bc06564,171527chars, originalPad2456bb04968c414bbe88bc70739d20729e8180aed3332dcc2f2f88f5b77a9c. Preserve it unchanged; author/independentGM are NOT predecessors.
+- Actual old rejectiond19223a115891ee3 wrong/1critical/2gaps remains on old bytes. Operator/Frobenius inverse distinctions, all dimensions/column costs, W/E/R definitions and square/rectangular physical ranges, complete analytic target/branches/margins/maps must all be checked across the complete proof. No uncriticized old module was accepted.
+- Exact actual classical external inputs and proofs read are in SOURCE_LEDGER/READ_LEDGER/EXTERNAL_REFS. Retain precise Bessel theorem and primaryDLMF scope; no invented Watson proof reading or borrowed DGM/AFT aperture theorem. Empty predecessor list is legitimate only because every new physical proof is internal. Do not manufacture accepted predecessors.
+
+## Endpoint, history and delivery
+Physical main geometry implements exactly n Fekete ports. Separate m>n formula is algebraic; do not silently certify arbitrary routing, independently chosen inner/outer mouths or a general housing. Entirezero-wall conditional still demands an actualpositiveh fullfield zero on a whole separated legal outerwall; modelzero/convergence does not satisfy it. No jointl/h approximation, arbitraryincidentpressure, fullrealphaseinverse or originalpair is claimed.
+
+C093–C095/R019 local double-real-wall inverse, sameplane illumination and jointdegree; C127/C128 nonlinearresponse/finiteconsumer keep original credit. C2's accepted scalarzero theorem is distinct, not a proxy for this fullsource review. C3 actualtwo-resonant-end probe and N/X tasks continue separately. Sixshares3C3U remain.
+
+Freeze full S/P/request and exact sources, sourcehashes, true run/session/start/terminal, fullverdict/nativebinding and acceptedgraph/getter scope if accepted, then mandatory timestamped report. Onecall0automaticretry; ifrejected report exact effect and end. No private memory including own, extraactor, root/fact/GM backing edit, otherprojects/C158, Goal/model/account change, externalcommunication/publication. Computation only ifessential through pharoscompute/default/computation/. End naturally.

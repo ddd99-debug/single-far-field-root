@@ -1,0 +1,11 @@
+# C142的可达壁机制：固定实际场的最大延拓边界
+
+原生sub55接续，ADVICE_ONLY。已读你的PORTFOLIO_AFTER_EXPANSION，所提Q已交stage11n第10轮实际启动，你不重复inside–outside。固定PROBLEM/GUIDANCE、原k,d、单位p、FF4、完整CB/UNIQUENESS_ONLY；6研究上限，禁止另启actor/送fact/数学计算/私有记忆/改控制或外部发布。
+
+下一独立问题：完整已审C142及直接后继究竟怎样从一个参考体排除任意嵌套竞争体？在一般N的固定实际U=p+s上，是否有一个尚未消费的“最大可达零壁”延拓原则，能独立支付其TRANSFERABLE_CRITERION中至少一个前件？先读准确最后接受件和原审查范围，不把extension_candidate旧标题当终态。已有入口是镜像repository.git固定f4788f132341cad3e94de5e98ab789add29b72bb，continuation_142/activations/20261015T170717Z/publication/archives/extension_candidate_001/files/math/extension/{TRANSFERABLE_CRITERION,STATEMENT}.md；N_HISTORY_AUDIT列后出接受范围。按本项目来源索引定位，禁止跨项目查找。
+
+历史已解决：C137的固定参考ell0、完整源误差乘独立原p响应严格预算是真正正面局部输入；C142对其明确特殊几何的完整延拓/两相位增长/整层排除有准确结果。R019早期K10同样是analytic entire辅助pair，不能宣称一般解析双壁不可能。80586ba8c9e84cbe为已接受条件仿射消费者，无存在结论；h不可删。不能把C137局部证书简单串成路径，不能假设同数据路径存在、源界沿路一致、或一般CB与参考体同拓扑。
+
+请在真读证明后画清“实际U已定义的G_-”与“证明新增延拓域”的区别；最大延拓停止可能来自实际奇点、边界临界集、分支/monodromy还是独立源增长。一个可复用的下一问题必须给出原物理入口和较原N更小的承重输入；若只是把整个N写成延拓假设，请明确否决，不再派例行开闭证明。已接受e069支付原N/X入口，不能合成新障碍。
+
+输出control/launch-20261021/C142_MAXIMAL_CONTINUATION_INTERFACE.md，约2000字+精确来源/真读范围/一个可证伪问题或准确无新输入结论。不重审整库、不重做C137数值或R019证书。兄弟sub57查复化零点的源机制，sub59查quadrature支持；你只C142实际延拓论证及可转移部分。

@@ -1,0 +1,283 @@
+{
+  "at_utc": "2026-10-14T03:35:16.496470+00:00",
+  "purpose": "Read-only visibility and Windows notification; no new model, Goal or assignment",
+  "activation": "20261013T170103Z",
+  "windows_monitor_pid": 11968,
+  "listen": "http://127.0.0.1:8766/",
+  "sources": {
+    "snapshot.py": {
+      "sha256": "8942a86dbecd641d83e20c73ba41e204c2bcb91932557dfaa2ebea411d55ead9",
+      "text": "\"\"\"Read-only Stage11 visibility snapshot. No model call, dispatch or mutation of research.\"\"\"\nfrom pathlib import Path\nimport os,json,time,datetime,sqlite3\nO=Path('/home/ddd/src/Pharos/runtime/ops/20261013T170103Z')\nP=Path('/home/ddd/src/Pharos/runtime/projects/cb-uniqueness-20261010t153933z')\nS=P/'stages/20261013T170103Z'\ndef read(p,default=None):\n try:return json.loads(p.read_text())\n except (OSError,ValueError):return default\ndef ts(p):\n try:return p.stat().st_mtime\n except OSError:return None\ndef newest(paths):\n ps=[p for p in paths if p.is_file() and 'C064' not in str(p)]\n if not ps:return None\n p=max(ps,key=lambda p:p.stat().st_mtime)\n return {'path':str(p.relative_to(S)) if p.is_relative_to(S) else p.name,'at':ts(p)}\ncfg=read(O/'stage.json',{})\nprocesses=[]\nfor p in Path('/proc').iterdir():\n if not p.name.isdigit():continue\n try:\n  args=[x.decode(errors='replace') for x in (p/'cmdline').read_bytes().split(b'\\0') if x]\n  if not args:continue\n  cwd=os.readlink(p/'cwd');stat=(p/'stat').read_text().rsplit(')',1)[1].split()\n  if stat[0]=='Z':continue\n  if cwd==str(P) or cwd.startswith(str(P)+'/') or any(str(O) in x for x in args):\n   processes.append({'pid':int(p.name),'exe':args[0],'args':args,'cwd':cwd,'birth':stat[19]})\n except (OSError,ValueError,IndexError):pass\nmodels=[x for x in processes if x['exe'].endswith('/bin/codex') and 'app-server' not in x['args']]\ngoal={'status':'UNKNOWN','source':'native storage read-only'}\ntry:\n db=sqlite3.connect('file:'+str(P/'.codex-home/goals_1.sqlite')+'?mode=ro',uri=True,timeout=1)\n row=db.execute('SELECT goal_id,status,updated_at_ms FROM thread_goals WHERE thread_id=?',(cfg['logical_main_id'],)).fetchone();db.close()\n if row:goal.update({'id':row[0],'status':row[1],'updatedAt':row[2]/1000,'expectedIdentity':row[0]==cfg['native_goal_id']})\nexcept Exception as e:goal['error']=type(e).__name__\nroles=[]\nfor key,name,cwd,md in [('main','main · 全局综合',P,S/'math-main'),('A','A · 正交跨阶兼容',P/'workers/stage11a',S/'authors/A'),('B','B · 剩余相交几何',P/'workers/stage11b',S/'authors/B'),('N','N · 完整实际源',P/'workers/stage11n',S/'authors/N'),('verifier','原生 verifier',P/'verifier',S/'control')]:\n ps=[p for p in models if p['cwd']==str(cwd)]\n status=read(cwd/'.status.json',{}) if key not in ['main','verifier'] else {}\n if key=='main':\n  logs=list((P/'.codex-home/sessions').rglob('*'+cfg['logical_main_id']+'*.jsonl'))\n elif key=='verifier':\n  logs=list((P/'verifier/runs').glob('*/log.md'))\n else:logs=[cwd/'logs'/('round_'+str(status.get('round',0))+'.log')]\n lm=newest(md.rglob('*.md')) if key!='verifier' else None\n lastlog=max([ts(p) or 0 for p in logs],default=0) or None\n roles.append({'key':key,'name':name,'pids':[p['pid'] for p in ps],'running':bool(ps),'workerState':status.get('state'),'round':status.get('round'),'lastLogAt':lastlog,'lastMath':lm,'lastExitCode':status.get('last_rc')})\nknown={pid for r in roles for pid in r['pids']}\nfor cwd in sorted({p['cwd'] for p in models if p['pid'] not in known}):\n ps=[p for p in models if p['cwd']==cwd and p['pid'] not in known]\n d=Path(cwd)\n logs=list(d.glob('*.log'))+list(d.glob('logs/*.log'))+list(d.glob('*.jsonl'))\n logs+=list((d/'.codex-home/sessions').rglob('*.jsonl'))\n lm=newest(d.glob('*.md'))\n roles.append({'key':d.name,'name':'独立核查 / helper · '+d.name,'pids':[p['pid'] for p in ps],'running':True,'workerState':None,'round':None,'lastLogAt':max([ts(p) or 0 for p in logs],default=0) or None,'lastMath':lm,'lastExitCode':None})\nservices={}\nfor label,script in [('hardStop','stage_control.py'),('quota','quota_watch.py'),('publisher','continuous_archive.py')]:\n services[label]=[p['pid'] for p in processes if str(O/script) in p['args']]\nquota=read(O/'QUOTA_LATEST.json',{})\ndelivery=read(O/'LATEST_DELIVERY.json',{})\nfacts=sorted(p.stem for p in (P/'fact_graph/facts').glob('*.md'))\nterminal=read(O/'STOPPED.json')\nsnapshot={'collectedAt':time.time(),'stageId':cfg.get('stage_id'),'stageState':cfg.get('status'),'t0':cfg.get('t0_utc'),'deadline':cfg.get('hard_deadline_utc'),'goal':goal,'roles':roles,'modelCountNative':len(models),'modelCapIncludingOps':6,'services':services,'quota':{'at':quota.get('at'),'windows':quota.get('windows',[])},'reviewSlot':read(S/'control/SOLE_REVIEW_SLOT.json',{}),'factCount':len(facts),'factIds':facts,'delivery':delivery,'terminal':terminal,'bootId':Path('/proc/sys/kernel/random/boot_id').read_text().strip(),'noModelCalls':True,'noResearchMutation':True}\nprint(json.dumps(snapshot,ensure_ascii=False))\n\n"
+    },
+    "server.js": {
+      "sha256": "03ade78c22be0cb1a78386135eba99cc199c555a2c1cbf5aab841e36ab0d2194",
+      "text": "'use strict';\nconst fs=require('fs'),path=require('path'),http=require('http'),cp=require('child_process');\nconst DIR=__dirname,PORT=8766,HOST='127.0.0.1';\nconst DEADLINE=Date.parse('2026-10-14T05:01:03.796838Z');\nconst SCRIPT='/home/ddd/src/Pharos/runtime/ops/20261013T170103Z/visibility_snapshot.py';\nconst GOAL='ddcd5d7a-b27f-4124-8db4-a3fe1c405f47';\nfunction assess(s,now=Date.now()){\n const issues=[];\n if(!s)return [{key:'connection',level:'error',text:'无法取得真实运行状态；不显示为正常。'}];\n if(now/1000-s.collectedAt>45)issues.push({key:'stale',level:'error',text:'状态采集超过45秒未更新。'});\n const before=now<DEADLINE,active=s.stageState==='ACTIVE'&&!s.terminal;\n if(s.goal.id&&s.goal.id!==GOAL)issues.push({key:'goalIdentity',level:'error',text:'Goal身份与本轮绑定不符。'});\n if(active&&before){\n  if(!s.goal.id||s.goal.status==='UNKNOWN')issues.push({key:'goalUnknown',level:'error',text:'无法读取原生Goal真实状态，不能判定研究正常。'});\n  if(s.goal.status==='blocked'||s.goal.status==='paused')issues.push({key:'goalBlocked',level:'error',text:'原生Goal已'+s.goal.status+'，研究不能按持续运行计算。'});\n  if(!s.roles?.find(r=>r.key==='main')?.running)issues.push({key:'mainMissing',level:'error',text:'原main模型进程不存在，需要核查。'});\n  for(const [k,t] of [['hardStop','硬截止保护'],['quota','额度监控'],['publisher','增量上传']])\n   if(!s.services?.[k]?.length)issues.push({key:'service-'+k,level:'error',text:t+'进程不存在。'});\n  for(const r of s.roles||[]){\n   if(!r.running&&r.workerState==='running')issues.push({key:'workerMissing-'+r.key,level:'error',text:r.key+'任务记录为running，但对应模型进程不存在，需要核查。'});\n   if(r.running&&r.lastLogAt&&now/1000-r.lastLogAt>900)issues.push({key:'quiet-'+r.key,level:'warning',text:r.key+'超过15分钟未观察到新通信日志；尚不能判定故障。'});\n   if(!r.running&&r.workerState==='max_rounds'&&r.lastExitCode)issues.push({key:'failed-'+r.key,level:'error',text:r.key+'最近任务异常退出，尚未恢复。'});\n  }\n }\n if(!before&&s.modelCountNative>0)issues.push({key:'pastDeadline',level:'error',text:'已超过原截止，仍检测到模型进程！'});\n return issues;\n}\nif(process.argv.includes('--self-test')){\n const healthy={collectedAt:DEADLINE/1000-100,stageState:'ACTIVE',goal:{id:GOAL,status:'active'},roles:[{key:'main',running:true,lastLogAt:DEADLINE/1000-110}],services:{hardStop:[1],quota:[2],publisher:[3]},modelCountNative:1};\n const assert=require('assert');\n assert.deepEqual(assess(healthy,DEADLINE-100000),[]);\n assert(assess({...healthy,goal:{id:GOAL,status:'blocked'}},DEADLINE-100000).some(x=>x.key==='goalBlocked'));\n assert(assess({...healthy,roles:[]},DEADLINE-100000).some(x=>x.key==='mainMissing'));\n assert(assess(healthy,DEADLINE+1000).some(x=>x.key==='pastDeadline'));\n assert(assess({...healthy,roles:[{key:'main',running:true,lastLogAt:DEADLINE/1000-1200}]},DEADLINE-100000).some(x=>x.key==='quiet-main'));\n assert(assess({...healthy,goal:{status:'UNKNOWN'}},DEADLINE-100000).some(x=>x.key==='goalUnknown'));\n assert(assess({...healthy,roles:[...healthy.roles,{key:'A',running:false,workerState:'running'}]},DEADLINE-100000).some(x=>x.key==='workerMissing-A'));\n console.log(JSON.stringify({checks:7,passed:true,modelsStarted:0,notificationsSent:0}));process.exit(0);\n}\nlet snapshot=null,error=null,busy=false,lastIssues=new Set(),lastFacts=null,seq=0,stoppedNotified=false;\nlet events=[],toastStatus=null,server;\nfunction persist(){fs.writeFileSync(path.join(DIR,'latest-status.json'),JSON.stringify(state(),null,2));}\nfunction state(){return {observedAt:Date.now()/1000,snapshot,error,issues:error?[{key:'connection',level:'error',text:error},...assess(snapshot)]:assess(snapshot),events:events.slice(-30).reverse(),toastStatus,refreshSeconds:15,deadline:DEADLINE/1000,readOnly:true};}\nfunction logEvent(type,title,body){\n const e={at:Date.now()/1000,type,title,body};events.push(e);if(events.length>100)events.shift();\n fs.appendFileSync(path.join(DIR,'events.jsonl'),JSON.stringify(e)+'\\n');return e;\n}\nfunction toast(title,body){\n const p=path.join(DIR,'toast-'+(++seq)+'.json');fs.writeFileSync(p,JSON.stringify({title,body}));\n cp.execFile('powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',path.join(DIR,'toast.ps1'),'-MessagePath',p],{windowsHide:true,timeout:10000},(err,out)=>{\n  try{toastStatus=JSON.parse(out.trim());}catch{toastStatus={ok:false,error:err?.message||out.slice(0,300)};}\n  fs.appendFileSync(path.join(DIR,'notification-receipts.jsonl'),JSON.stringify({at:Date.now()/1000,title,result:toastStatus})+'\\n');persist();\n });\n}\nfunction run(file,args,opts={}){return new Promise((resolve,reject)=>cp.execFile(file,args,{windowsHide:true,timeout:8000,maxBuffer:1048576,...opts},(err,out)=>err?reject(err):resolve(out)));}\nasync function poll(){\n if(busy)return;busy=true;\n try{\n  const b=await run('wsl.exe',['--list','--running','--quiet'],{encoding:'buffer'});\n  const list=b.includes(0)?b.toString('utf16le'):b.toString('utf8');\n  if(!list.includes('Ubuntu-24.04'))throw new Error('WSL Ubuntu-24.04未运行。监控不会为此重启研究。');\n  const raw=await run('wsl.exe',['-d','Ubuntu-24.04','--','python3',SCRIPT]);\n  const next=JSON.parse(raw.replace(/^\\uFEFF/,''));\n  if(next.stageId!=='20261013T170103Z')throw new Error('收到不同阶段的状态，拒绝替换。');\n  snapshot=next;error=null;\n  if(lastFacts!==null&&next.factCount!==lastFacts){\n   logEvent('change','接受图有变化',lastFacts+' → '+next.factCount+'；请查看固定回执，数量不代表一般定理完成。');\n   toast('Pharos：接受图有变化','请查看右侧状态页的最新固定交付和真实验收记录。');\n  }\n  lastFacts=next.factCount;\n  if(next.terminal&&!stoppedNotified){stoppedNotified=true;logEvent('complete','本轮已停止','原生Goal状态：'+next.goal.status);toast('Pharos：本轮已停止','原生Goal='+next.goal.status+'。请查看停机证据和最终归档。');}\n }catch(e){error='状态采集失败：'+e.message.replace(/\\s+/g,' ').slice(0,230);}\n const all=state().issues,nowKeys=new Set(all.map(x=>x.key)),fresh=all.filter(x=>!lastIssues.has(x.key));\n if(fresh.length){const text=fresh.map(x=>x.text).join(' ');logEvent('alert','运行异常或需核查',text);toast('Pharos：运行状态需要注意',text);}\n if(lastIssues.size&&!all.length)logEvent('recovered','可观测异常已解除','这只表示进程和状态恢复，不代表数学问题已解决。');\n lastIssues=nowKeys;persist();busy=false;\n if(Date.now()>=DEADLINE+45000){\n  logEvent('monitor-end','状态监控结束','已越过固定截止；未重启研究。最后采集状态保存在本地。');persist();\n  clearInterval(timer);server.close(()=>process.exit(0));setTimeout(()=>process.exit(0),3000).unref();\n }\n}\nserver=http.createServer((req,res)=>{\n if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);return res.end();}\n res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');\n const host=req.headers.host||'';if(!/^127\\.0\\.0\\.1:8766$/.test(host)){res.writeHead(403);return res.end();}\n if(req.url==='/status'){res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(state()));}\n else if(req.url==='/'||req.url==='/index.html'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync(path.join(DIR,'index.html')));}\n else {res.writeHead(404);res.end();}\n});\nserver.listen(PORT,HOST,()=>{logEvent('start','本轮只读监控已启用','每15秒核对；不派工、不改Goal、不延长截止、不启动模型。');toast('Pharos 状态监控已启用','每15秒核对实际状态；异常时通知。原截止仍为今天13:01。');poll();});\nconst timer=setInterval(poll,15000);\nfs.writeFileSync(path.join(DIR,'server.pid'),String(process.pid));\nprocess.on('uncaughtException',e=>{fs.appendFileSync(path.join(DIR,'fatal.log'),String(e.stack)+'\\n');process.exit(1);});\n\n"
+    },
+    "toast.ps1": {
+      "sha256": "79c6c2ffae3fa61d478d48712db2f2282372494bc0a50be8f372a7092523c664",
+      "text": "param([string]$MessagePath)\n$ErrorActionPreference='Stop'\ntry {\n  [Windows.UI.Notifications.ToastNotificationManager,Windows.UI.Notifications,ContentType=WindowsRuntime] > $null\n  [Windows.UI.Notifications.ToastNotification,Windows.UI.Notifications,ContentType=WindowsRuntime] > $null\n  [Windows.Data.Xml.Dom.XmlDocument,Windows.Data.Xml.Dom.XmlDocument,ContentType=WindowsRuntime] > $null\n  $m=Get-Content -Raw -LiteralPath $MessagePath -Encoding UTF8 | ConvertFrom-Json\n  $title=[System.Security.SecurityElement]::Escape([string]$m.title)\n  $body=[System.Security.SecurityElement]::Escape([string]$m.body)\n  $xml=New-Object Windows.Data.Xml.Dom.XmlDocument\n  $xml.LoadXml(\"<toast duration='long'><visual><binding template='ToastGeneric'><text>$title</text><text>$body</text></binding></visual><audio silent='true'/></toast>\")\n  $notifier=[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('Microsoft.Windows.PowerShell')\n  $toast=[Windows.UI.Notifications.ToastNotification]::new($xml)\n  $toast.ExpirationTime=[DateTimeOffset]::Now.AddMinutes(10)\n  $notifier.Show($toast)\n  @{ok=$true;setting=[string]$notifier.Setting;meaning='API accepted; actual visual display not confirmed and may be suppressed by Windows'} | ConvertTo-Json -Compress\n} catch {\n  @{ok=$false;error=$_.Exception.Message} | ConvertTo-Json -Compress\n  exit 1\n}\n\n"
+    },
+    "index.html": {
+      "sha256": "85c1d92e362dec6ee25f5c42c77b4274ad1b0f76f23b9b9eea4ed234d6c819f3",
+      "text": "<!doctype html><html lang=\"zh\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Pharos · 第十一阶段实时状态</title>\n<style>\n:root{color-scheme:dark;font:14px/1.65 system-ui,\"Microsoft YaHei\",sans-serif;background:#101319;color:#e8ebf2}body{margin:0;padding:22px;max-width:960px;margin:auto}h1{font-size:22px;line-height:1.35;margin:0 0 8px}h2{font-size:16px;margin-top:24px}.muted{color:#99a4b7}.badge{display:inline-block;padding:2px 9px;border:1px solid #415069;border-radius:20px;font-size:12px}.ok{color:#83dbb7}.warn{color:#f4ce7a}.bad{color:#ff999c}.box{background:#191f29;border:1px solid #2b3445;border-radius:12px;padding:15px;margin:12px 0}.metrics,.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}.metric{background:#191f29;padding:14px;border-radius:10px}.big{font-size:24px;font-weight:650;display:block}.role{border:1px solid #2b3445;padding:13px;border-radius:10px}.role b{display:block}.filename{font-size:12px;overflow-wrap:anywhere;color:#b8c8e4}.alert{border-left:4px solid #ee858d;padding:10px;background:#341f29;margin:7px 0}.warning{border-left-color:#e5b857;background:#332e20}a{color:#95baff;word-break:break-word}small{font-size:12px}button{padding:8px 12px;border-radius:8px;background:#25334a;color:#fff;border:1px solid #536c91;cursor:pointer}.event{padding:10px 0;border-bottom:1px solid #303644}#offline{display:none;background:#541f2c;padding:14px;border-radius:9px}footer{margin:25px 0;color:#99a4b7;font-size:12px}#remaining{font-variant-numeric:tabular-nums}.statusline{display:flex;gap:8px;flex-wrap:wrap}.muted a{color:#b4c8e8}\n</style>\n<h1>Pharos · 第十一阶段</h1><div class=\"statusline\"><span class=\"badge\">只读运行监控 · 每15秒核对</span><span id=\"health\" class=\"badge\">正在连接</span></div>\n<p class=\"muted\">这里显示可核对的进程、通信、稿件及验收状态。进程存活与文件更新均不等于证明成立。</p>\n<div id=\"offline\"></div><div id=\"alerts\"></div>\n<div class=\"metrics\"><div class=\"metric\">距原硬截止<span class=\"big\" id=\"remaining\">—</span><small>北京时间 今天13:01:03</small></div><div class=\"metric\">原生 Goal<span class=\"big\" id=\"goal\">—</span><small id=\"checked\">—</small></div><div class=\"metric\">实际模型进程<span class=\"big\" id=\"actors\">—</span><small>总上限6，另计本对话ops；不含普通服务</small></div></div>\n<h2>角色状态</h2><div id=\"roles\" class=\"roles\"></div>\n<div class=\"box\"><b>保护与验收</b><div id=\"controls\">—</div><div id=\"review\" class=\"filename\"></div><div id=\"quota\" class=\"muted\"></div><div id=\"graph\" class=\"muted\"></div></div>\n<div class=\"box\"><b>固定交付</b><p id=\"delivery\">读取中</p><small class=\"muted\">点击进入原始正文和回读记录；保持准确范围，作者稿不自动升级为已接受。</small></div>\n<h2>异常与状态变化</h2><div id=\"events\"></div>\n<div class=\"box\"><b>通知边界</b><p class=\"muted\">已尝试启用Windows系统通知。系统勿扰或通知设置可能隐藏弹窗；下面的回执只证明API是否接收，不证明你已看到。电脑关机/重启期间无法告警，也不会在登录后自动恢复研究。</p><div id=\"toast\" class=\"filename\">—</div><button id=\"browserNotify\">允许本页浏览器通知（可选）</button></div>\n<footer>原T0：北京时间10月14日01:01:03；截止13:01:03。此监控不调用模型、不改Goal、不派工、不重建旧定时任务。截止后保留最后状态，并停止监控服务。监控失联时本页会明确变红。</footer>\n<script>\nlet last=null,lastEvent=null;const el=id=>document.getElementById(id);\nconst esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\nconst bj=s=>s?new Date(s*1000).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'未知';\nconst age=s=>!s?'未知':Math.max(0,Math.floor(Date.now()/1000-s))<60?'不足1分钟':Math.floor((Date.now()/1000-s)/60)+'分钟前';\nfunction link(c,p,label){return '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://github.com/ddd99-debug/single-far-field-root/blob/'+encodeURIComponent(c)+'/'+p.split('/').map(encodeURIComponent).join('/')+'\">'+label+'</a>';}\nfunction draw(d){\n last=d;const s=d.snapshot;el('offline').style.display=d.error?'block':'none';el('offline').textContent=d.error||'';\n el('health').textContent=d.issues.length?'需注意':'采集正常';el('health').className='badge '+(d.issues.length?'warn':'ok');\n el('alerts').innerHTML=d.issues.map(x=>'<div class=\"alert '+(x.level==='warning'?'warning':'')+'\">'+esc(x.text)+'</div>').join('');\n if(!s)return;\n el('goal').textContent=s.goal.status;el('goal').className='big '+(s.goal.status==='active'?'ok':'warn');\n el('checked').textContent='最近采集 '+bj(s.collectedAt);\n el('actors').textContent=s.modelCountNative+' 原生';\n el('roles').innerHTML=s.roles.map(r=>'<div class=\"role\"><b>'+esc(r.name)+'</b><span class=\"'+(r.running?'ok':'warn')+'\">'+(r.running?'进程运行中':r.key==='verifier'?'当前无验证进程':'当前无模型进程')+'</span><br><small class=\"muted\">PID '+esc(r.pids.join(', ')||'—')+' · 轮次 '+esc(r.round??'—')+'<br>最近通信：'+age(r.lastLogAt)+'</small><div class=\"filename\">最近保存文件：'+(r.lastMath?esc(r.lastMath.path)+'<br>'+bj(r.lastMath.at):'—')+'</div></div>').join('');\n el('controls').innerHTML=[['hardStop','硬截止'],['quota','额度监控'],['publisher','增量上传']].map(([k,t])=>'<span class=\"'+(s.services[k]?.length?'ok':'bad')+'\">'+t+' '+(s.services[k]?.length?'运行':'未运行')+'</span>').join(' · ');\n el('review').textContent='提交槽：'+(s.reviewSlot.state||'未知')+' · '+(s.reviewSlot.owner||'')+'（槽文件可能早于当前进程采集）';\n el('quota').textContent='额度：'+s.quota.windows.map(x=>x.remainingPercent+'% 剩余').join('；')+' · 读取于 '+(s.quota.at?new Date(s.quota.at).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'未知');\n el('graph').textContent='接受图 '+s.factCount+' 项；这是记录数量，不是一般唯一性的完成度。';\n const p=s.delivery?.payload,q=s.delivery?.receipt;\n el('delivery').innerHTML=p?link(p.payload_commit,p.archive_relative_path+'/PROGRESS.md','最新固定进展/正文入口')+(q?' · '+link(q.payload_commit,q.archive_relative_path+'/REMOTE_READBACK.json','逐路径远端回读'):''):'尚未观测到固定交付';\n el('events').innerHTML=d.events.length?d.events.map(e=>'<div class=\"event\"><b>'+esc(e.title)+'</b><small class=\"muted\"> · '+bj(e.at)+'</small><div>'+esc(e.body)+'</div></div>').join(''):'尚无异常或变化事件';\n el('toast').textContent=d.toastStatus?JSON.stringify(d.toastStatus):'正在测试通知通道';\n if(d.events[0]&&lastEvent!==null&&lastEvent!==d.events[0].at&&('Notification' in window)&&Notification.permission==='granted'&&d.events[0].type==='alert')new Notification(d.events[0].title,{body:d.events[0].body});\n if(d.events[0])lastEvent=d.events[0].at;\n tick();\n}\nfunction tick(){const dl=last?.deadline||Date.parse('2026-10-14T05:01:03.796838Z')/1000;let n=Math.floor(dl-Date.now()/1000);el('remaining').textContent=n<=0?'已到截止':Math.floor(n/3600)+'小时 '+Math.floor(n%3600/60)+'分 '+n%60+'秒';if(last?.snapshot&&Date.now()/1000-last.snapshot.collectedAt>45){el('health').textContent='采集已过期';el('health').className='badge bad';el('offline').style.display='block';el('offline').textContent='状态已经超过45秒未更新，不能据此认为仍在运行。';}}\nasync function refresh(){try{const r=await fetch('/status',{cache:'no-store'});if(!r.ok)throw Error(r.status);draw(await r.json());}catch(e){el('offline').style.display='block';el('offline').textContent='监控连接已断开；页面中的数值为最后一次观测，当前运行状态未知。';el('health').textContent='监控失联';el('health').className='badge bad';}}\nel('browserNotify').onclick=async()=>{if(!('Notification'in window)){el('browserNotify').textContent='当前浏览器不支持通知';return;}const p=await Notification.requestPermission();el('browserNotify').textContent=p==='granted'?'浏览器通知已允许':'未获得浏览器通知权限';};\nsetInterval(refresh,5000);setInterval(tick,1000);refresh();\n</script></html>\n\n"
+    }
+  },
+  "test_result": {
+    "checks": 7,
+    "passed": true,
+    "modelsStarted": 0,
+    "notificationsSent": 0
+  },
+  "last_actual_status": {
+    "observedAt": 1791948906.051,
+    "snapshot": {
+      "collectedAt": 1791948906.2772284,
+      "stageId": "20261013T170103Z",
+      "stageState": "ACTIVE",
+      "t0": "2026-10-13T17:01:03.796838+00:00",
+      "deadline": "2026-10-14T05:01:03.796838+00:00",
+      "goal": {
+        "status": "active",
+        "source": "native storage read-only",
+        "id": "ddcd5d7a-b27f-4124-8db4-a3fe1c405f47",
+        "updatedAt": 1791948743.109,
+        "expectedIdentity": true
+      },
+      "roles": [
+        {
+          "key": "main",
+          "name": "main · 全局综合",
+          "pids": [
+            818
+          ],
+          "running": true,
+          "workerState": null,
+          "round": null,
+          "lastLogAt": 1791948743.1929555,
+          "lastMath": {
+            "path": "math-main/MAIN20_PHASE_COVARIANCE_EQUATION.md",
+            "at": 1791948078.17778
+          },
+          "lastExitCode": null
+        },
+        {
+          "key": "A",
+          "name": "A · 正交跨阶兼容",
+          "pids": [
+            3156
+          ],
+          "running": true,
+          "workerState": "running",
+          "round": 6,
+          "lastLogAt": 1791948868.5964127,
+          "lastMath": {
+            "path": "authors/A/round05/PZERO_ACTUAL_COLUMN_COMPARISON.md",
+            "at": 1791948596.5671947
+          },
+          "lastExitCode": 1
+        },
+        {
+          "key": "B",
+          "name": "B · 剩余相交几何",
+          "pids": [
+            7334
+          ],
+          "running": true,
+          "workerState": "running",
+          "round": 5,
+          "lastLogAt": 1791948904.8156738,
+          "lastMath": {
+            "path": "authors/B/round04/RECOVERY_SOURCE_JET_RESPONSE.md",
+            "at": 1791948783.814016
+          },
+          "lastExitCode": 1
+        },
+        {
+          "key": "N",
+          "name": "N · 完整实际源",
+          "pids": [
+            7416
+          ],
+          "running": true,
+          "workerState": "running",
+          "round": 6,
+          "lastLogAt": 1791948750.3224025,
+          "lastMath": {
+            "path": "authors/N/round05/DERIVATION.md",
+            "at": 1791948750.0956857
+          },
+          "lastExitCode": 1
+        },
+        {
+          "key": "verifier",
+          "name": "原生 verifier",
+          "pids": [],
+          "running": false,
+          "workerState": null,
+          "round": null,
+          "lastLogAt": 1791948506.0066297,
+          "lastMath": null,
+          "lastExitCode": null
+        },
+        {
+          "key": "sub43",
+          "name": "独立核查 / helper · sub43",
+          "pids": [
+            18020
+          ],
+          "running": true,
+          "workerState": null,
+          "round": null,
+          "lastLogAt": 1791948899.189243,
+          "lastMath": null,
+          "lastExitCode": null
+        }
+      ],
+      "modelCountNative": 5,
+      "modelCapIncludingOps": 6,
+      "services": {
+        "hardStop": [
+          374
+        ],
+        "quota": [
+          375
+        ],
+        "publisher": [
+          10230
+        ]
+      },
+      "quota": {
+        "at": "2026-10-14T03:34:21.365295+00:00",
+        "windows": [
+          {
+            "limitId": "codex",
+            "window": "primary",
+            "windowDurationMins": 10080,
+            "remainingPercent": 64
+          }
+        ]
+      },
+      "reviewSlot": {
+        "as_of_utc": "2026-10-14T03:30:39.502944+00:00",
+        "state": "B_CUBIC_NONAUTHOR_OCCUPIES_SPARE_SLOT",
+        "owner": null,
+        "max_calls": 1,
+        "inflight_fact_submit": 0,
+        "payload_sha256": "6d96a5c5c7a48b007972efe09b8fecb4a9e0ea1cb670a4a40d3edf62a1b3c421",
+        "allstop_utc": "2026-10-14T05:01:03.796838Z",
+        "no_other_call_authority": true,
+        "actual_call_started_utc": "2026-10-14T03:17:25Z",
+        "last_terminal_fact": "ca96da6a801f83a9",
+        "all_calls_spent": true,
+        "helper_launcher_pid": 18008
+      },
+      "factCount": 36,
+      "factIds": [
+        "0432438feecbf0d8",
+        "11da2d95328e9c19",
+        "184062570f94c998",
+        "24e75b775030b033",
+        "2978768bbff6e4fe",
+        "2abf707933a28273",
+        "2c98210dc59fde04",
+        "352e15c5acb74e86",
+        "3a277d1db76a1842",
+        "4438cebb4584682f",
+        "49bf9327e2f93d1d",
+        "4cd51a75ed22d09d",
+        "5c672a0e2a039ba2",
+        "652aba28e912217b",
+        "84c2acee94fbc236",
+        "8648267cb5989c98",
+        "9186596065d1c965",
+        "9777c4cd61c4e2fd",
+        "9f9202935386ed39",
+        "a47c11bc04d476f2",
+        "aa913544e84338bb",
+        "acf7acdfa8c9fb8b",
+        "b94bf5a4f5a56f58",
+        "c3b12ad171482057",
+        "ca96da6a801f83a9",
+        "ccec61f8b1a236b2",
+        "cebbd3205314890e",
+        "d293f2d5cf2747e2",
+        "d3f5f9ce49d040a2",
+        "d4f96bc7e23da36d",
+        "e134fee5ad2d6fa8",
+        "e1a550f65eb9c368",
+        "edce6d1507222d53",
+        "f240adcc527d81d1",
+        "f86e3c9327b099ee",
+        "f8b1ea68664329c2"
+      ],
+      "delivery": {
+        "at_utc": "2026-10-14T03:32:14.559367+00:00",
+        "payload": {
+          "at_utc": "2026-10-14T03:32:09.482421+00:00",
+          "payload_commit": "a4731bddfce5e3d8cd6662b8e53b45d1e6980333",
+          "archive_relative_path": "research/PHAROS_CB_STAGE11_12H/20261013T170103Z/progress_20261014T033156Z",
+          "method": "Fresh authenticated GitHub Contents API per exact commit/path; content above 1 MB fetched by its bound immutable Git blob; original bytes, size, Git blob/path binding and SHA256 compared.",
+          "all_paths_readback": true,
+          "files_count": 33
+        },
+        "receipt": {
+          "at_utc": "2026-10-14T03:32:14.550004+00:00",
+          "payload_commit": "dc1ef929127eeb2b990a404cc56d882310a43a8d",
+          "archive_relative_path": "research/PHAROS_CB_STAGE11_12H/20261013T170103Z/progress_20261014T033209Z",
+          "method": "Fresh authenticated GitHub Contents API per exact commit/path; content above 1 MB fetched by its bound immutable Git blob; original bytes, size, Git blob/path binding and SHA256 compared.",
+          "all_paths_readback": true,
+          "files_count": 4
+        }
+      },
+      "terminal": null,
+      "bootId": "c8db4f71-d255-428e-9edb-99d0509ee8f3",
+      "noModelCalls": true,
+      "noResearchMutation": true
+    },
+    "error": null,
+    "issues": [],
+    "events": [
+      {
+        "at": 1791948815.847,
+        "type": "start",
+        "title": "本轮只读监控已启用",
+        "body": "每15秒核对；不派工、不改Goal、不延长截止、不启动模型。"
+      }
+    ],
+    "toastStatus": {
+      "setting": "Enabled",
+      "ok": true,
+      "meaning": "API accepted; actual visual display not confirmed and may be suppressed by Windows"
+    },
+    "refreshSeconds": 15,
+    "deadline": 1791954063.796,
+    "readOnly": true
+  },
+  "notification_api_receipts": [
+    {
+      "at": 1791948753.085,
+      "title": "Pharos 状态监控已启用",
+      "result": {
+        "setting": "Enabled",
+        "ok": true,
+        "meaning": "API accepted; actual visual display not confirmed and may be suppressed by Windows"
+      }
+    },
+    {
+      "at": 1791948816.682,
+      "title": "Pharos 状态监控已启用",
+      "result": {
+        "setting": "Enabled",
+        "ok": true,
+        "meaning": "API accepted; actual visual display not confirmed and may be suppressed by Windows"
+      }
+    }
+  ],
+  "browser_render_verified": "CUA existing in-app browser DOM verified live active Goal, five native models, named roles, protection PIDs, fresh data and fixed links. Tab marked deliverable.",
+  "limitations": [
+    "API accepted notification and Enabled setting do not prove human receipt; Windows DND may suppress.",
+    "Host shutdown/reboot disables local monitor. No autostart or automatic research recovery installed.",
+    "Process/log/file updates are observations, not proof validity.",
+    "Monitor is a non-model Windows service; deadline+45 seconds allows read-only stop observation then exits. It cannot extend research."
+  ]
+}

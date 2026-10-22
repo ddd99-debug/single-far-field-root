@@ -1,0 +1,164 @@
+# MAIN08 — complete amplitude-measure cost of the actual quotient response
+
+2026-10-14. Main AUTHOR_UNVERIFIED derivation, not a fact or novelty
+claim. This is a full-source domain comparison for the existing N02
+question, not another assignment or submission. Native fact_search found
+accepted a47c11bc04d476f2 and the narrower e1a550f65eb9c368; the latter's
+analytic-wall/simple-divisor assumptions are NOT used here.
+
+## 1. Exact physical inputs and the complete measure
+
+Keep the original strictly nested pair, unit plane, same total U, whole
+shell Omega, both q and r, and all shell resonances. Accepted a47 gives,
+with rho=|U| extended by zero and a=|J|²/rho³ assigned0 at U=0,
+
+ (Delta+k²)rho=a dx+sigma,
+ sigma=2|a_R| H²|R+|q|dS|Gamma_-+|r|dS|Gamma_+.       (1)
+
+Here R is the union of actual regular interior nodal SHEETS at the
+precise accepted scope, possibly empty; a_R is their normal derivative.
+There is no additional measure on the remaining nodal set or wall-critical
+sets. In particular sigma is finite, nonnegative, supported on rho=0,
+and a is integrable. It differs from a47's nu by its volume part:
+nu=a dx+sigma. No assertion that all zeros are regular is made.
+
+Put mu=rho*a and r_e=sqrt(rho²+e²), e>0. This r_e is NOT zero-extended;
+on either actual wall it equals e and has normal derivative0. On Omega,
+U is smooth and r_e is smooth, including all U zeros. Define
+
+ V_e=(Delta r_e+k² r_e)/r_e
+     =mu/(rho²+e²)+e²|grad rho|²/(rho²+e²)²
+                          +k² e²/(rho²+e²).         (2)
+
+This equality holds almost everywhere; grad rho is its Lipschitz weak
+gradient. It follows directly by differentiating |U|², using LU=0 and
+|grad U|²=|grad rho|²+mu almost everywhere. All terms in V_e are
+nonnegative. They are ordinary finite functions for each fixed e.
+
+## 2. A full measure limit, including both complete walls
+
+The useful scalar primitive is explicit:
+
+ G_e(t)=(t/2) arctan(t/e),
+ G_e'(t)=(arctan(t/e)+(t/e)/(1+(t/e)²))/2,
+ G_e''(t)=e³/(t²+e²)².                              (3)
+
+Thus G_e'(0)=0, 0<=G_e'<=pi/4, and G_e(t) tends uniformly on bounded
+sets to (pi/4)t. Applied to the globally zero-extended Lipschitz rho,
+the weak chain identity and(1) give
+
+ Delta G_e(rho)=G_e'(rho)(a-k²rho)dx
+                         +G_e''(rho)|grad rho|²dx.  (4)
+
+The singular term is zero because G_e'(0)=0. This identity can be
+proved directly by testing the measure equation for rho with
+eta G_e'(rho): the admissible Lipschitz test is approximated in the
+energy integral, is continuous on the measure support, and the product
+rule gives the two displayed gradient terms. Equivalently use smooth
+Lipschitz approximants and the same bounded derivative. No global
+phase, nodal parametrization or unproved regular-sheet exhaustion is
+needed beyond the accepted full measure(1).
+
+For each smooth compact test eta, bounded convergence in the first
+term and distributional convergence of G_e(rho) now show
+
+ e³ |grad rho|²/(rho²+e²)² dx  -->  (pi/4)sigma.      (5)
+
+These measures are nonnegative. A compact cutoff equal1 on the closed
+shell bounds their entire masses and proves convergence for continuous
+test functions there too. All measures on the left live inside Omega;
+their weak limit includes the actual boundary mass. No boundary layer
+has been thrown away.
+
+The other terms in e V_e vanish in L¹: indeed
+e mu/(rho²+e²)=a e rho/(rho²+e²)<=a/2 tends to0 almost everywhere,
+and k² e³/(rho²+e²)<=k²e. Consequently
+
+                 e V_e dx --> (pi/4)sigma.          (6)
+
+This is the FULL leading measure. At an interior regular sheet it has
+coefficient pi|a_R|/2; at either physical wall it has coefficient
+pi|q|/4 or pi|r|/4. These are the two-sided versus one-sided constants.
+Regular complex vortices, discussed separately in MAIN07, have no sigma
+mass here but can still cause slower logarithmic divergence.
+
+## 3. The two large positive terms cancel in the exact full form
+
+Let v be C¹ on the closed shell, for example the actual outgoing response
+to a bounded full-shell source with zero inner trace. Put
+
+ E_e(v)=int_Omega r_e² |grad(v/r_e)|²,
+ P_e(v)=int_Omega V_e |v|²,
+ Q(v)=int_Omega(|grad v|²-k²|v|²).
+
+Integration by parts gives the EXACT identity for each e>0,
+
+                  E_e(v)-P_e(v)=Q(v).               (7)
+
+The boundary term in the ground-state identity is
+int_boundary |v|² partial_n r_e/r_e, which is ZERO at BOTH original
+walls because partial_n r_e=0 there. No Dirichlet condition on v at the
+outer wall was used. The cancellation does not delete either wall:
+both reappear in the positive measure limit(6).
+
+It follows, for the entire limit and the actual fixed v, that
+
+ lim_(e->0) e E_e(v)=lim_(e->0) e P_e(v)
+      =(pi/4)[2 int_R |a_R||v|²
+               +int_Gamma- |q||v|²+int_Gamma+ |r||v|²].       (8)
+
+Weak convergence against |v|² is legitimate by its continuous extension
+to a neighborhood of the closed smooth shell and the positive uniformly
+bounded measures in(5). No unproved uniformity over varying v is claimed.
+In particular all shell modes e_j must retain their individual interior
+nodal terms; their zero WALL trace does not make their quotient admissible.
+
+## 4. Actual outgoing source consumer and the unpaid implication
+
+Let f be the original canonical source f_a, or the explicitly DIFFERENT
+f_mu in MAIN06 with its full correction retained. Let v=G_-f be the
+actual outgoing response in the inner exterior, Lv=-f in the shell,
+v|Gamma_-=0, t=v|Gamma_+, and r_v=Lambda_+t. The canonical sources are
+bounded at their stated reconstructed scope; their Newton potential is
+locally C¹, with the smooth inner Dirichlet correction, so v satisfies
+the regularity used above. If using a merely weak source one must first
+pay the corresponding trace/approximation regularity; it is not implied
+by the name G_-.
+
+The exact real Green identity is
+
+ Q(v)=Re int_Omega f conjugate(v)
+                    +Re int_Gamma+ conjugate(t)Lambda_+t.    (9)
+
+Hence(7)--(9) compute the entire regularized source-return form, not a
+convenient zero-wall inverse. The leading cost in(8) becomes
+
+ M(v)=(pi/4)[2 int_R |a_R||v|²+int_Gamma+ |r||t|²].  (10)
+
+Uniform boundedness of E_e(v), or even E_e(v)=o(1/e), would force
+M(v)=0. In particular t=0 wherever r!=0. Accepted2c98210dc59fde04
+implies r has no open zero patch (indeed its zero set has area0), so
+continuity forces t=0 on the ENTIRE outer wall. Actual exterior
+Dirichlet uniqueness then implies v=0 outside D_+, i.e. nonradiation.
+The interior-sheet trace must vanish as well. Thus any proposed bounded
+weighted-response argument already owes these actual full-source data.
+
+Conversely M(v)=0 says only e E_e(v)->0; it does NOT establish a finite
+weighted quotient form. MAIN07's regular-vortex log cost and other
+remaining domain issues cannot be omitted. Nonradiation alone also does
+not eliminate the interior-sheet contribution or prove the N reverse
+estimate. We do not claim the canonical v radiates or has nonzero nodal
+trace: that actual-source question remains open.
+
+Equations(7) and(9) also explain why positivity of E_e and P_e cannot
+be used as an opposite bound. They have the SAME leading positive cost
+M(v)/e and their finite difference is the original full real return,
+including the outer Hermitian boundary work. Removing one large term or
+assuming their separate uniform boundedness would import nonradiation,
+not derive it. F(E)=0 or the phase pushforward alone supplies no such
+bound. All resonances, q/r, nodal measures and physical sources remain.
+
+This pays a complete domain-cost/consumer interface for N02 and replaces
+a regular-vortex-only diagnosis by an all-shell leading measure. It does
+not lower the central reverse-source inequality to a solved sign test.
+General N/X/CB/SC remain OPEN; no native submission is requested here.

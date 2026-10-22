@@ -1,0 +1,2487 @@
+     Coercivity of Combined Boundary Integral Equations in
+                    High-Frequency Scattering
+                     E. A. Spence∗, I. V. Kamotski†, V. P. Smyshlyaev‡
+                                           February 5, 2014
+
+
+              Dedicated to Cathleen S. Morawetz on the occasion of her 90th birthday
+
+
+                                                 Abstract
+           We prove that the standard second-kind integral equation formulation of the exterior
+       Dirichlet problem for the Helmholtz equation is coercive (i.e. sign-definite) for all smooth
+       convex domains when the wavenumber k is sufficient large. (This integral equation involves
+       the so-called “combined potential” or “combined field” operator.) This coercivity result yields
+       k-explicit error estimates when the integral equation is solved using the Galerkin method,
+       regardless of the particular approximation space used (and thus these error estimates apply
+       to several hybrid numerical-asymptotic methods developed recently). Coercivity also gives k-
+       explicit bounds on the number of GMRES iterations needed to achieve a prescribed accuracy
+       when the integral equation is solved using the Galerkin method with standard piecewise-
+       polynomial subspaces. The coercivity result is obtained by using identities for the Helmholtz
+       equation originally introduced by Morawetz in her work on the local energy decay of solutions
+       to the wave equation.
+
+
+1      Introduction
+The Helmholtz equation,
+                                              ∆u + k 2 u = 0,
+with wavenumber k > 0, posed in the domain exterior to a bounded obstacle is arguably the
+simplest possible model of wave scattering, and thus has been the subject of vast amounts of
+research.
+    On the one hand, much effort has gone into constructing the asymptotics as k → ∞ of solutions
+of the Helmholtz equation in exterior domains using Geometrical Optics and Keller’s Geometrical
+Theory of Diffraction, and then proving error bounds that justify these asymptotics (often via
+proving bounds on the inverse of the Helmholtz operator).
+    On the other hand, much research effort has gone into solving the Helmholtz equation numer-
+ically. For example, one popular method is the finite element method, which is based on the weak
+form of the PDE. Alternatively, if the wavenumber k is constant, then an explicit expression for
+the fundamental solution of the Helmholtz equation is available, and this allows the problem of
+finding u in the exterior domain to be reduced to solving an integral equation on the boundary of
+the obstacle (the so-called boundary integral method). The resulting integral equation can then
+be solved numerically in a variety of ways (e.g. using Galerkin, collocation, or Nyström methods).
+    Over the last two decades, there has been a lot of interest in
+ (a) determining how the conventional numerical methods for solving the Helmholtz equation
+     behave as k increases, and
+    ∗ Department of Mathematical Sciences, University of Bath, Bath, BA2 7AY, UK, E.A.Spence@bath.ac.uk
+   † Department of Mathematics, University College London, Gower Street, London, WC1E 6BT, UK,
+
+I.Kamotski@ucl.ac.uk
+   ‡ Department of Mathematics, University College London, Gower Street, London, WC1E 6BT, UK,
+
+V.Smyshlyaev@ucl.ac.uk
+
+
+                                                     1
+ (b) designing new methods that perform better as k increases than the conventional ones.
+
+    Regarding (a): the standard numerical analysis approach to numerical methods for the Helmholtz
+equation is to prove results about the convergence and conditioning of the methods as the num-
+ber of degrees of freedom, N , increases with k fixed. In particular, the constants in the classical
+error estimates as N → ∞ are not explicit in k. More recent work has sought to determine the
+dependence of these constants on k, and, more generally, determine how these methods perform
+as k increases with N either fixed or a prescribed function of k (see, e.g., the recent review articles
+[22], [10, §5, §6]).
+    Regarding (b): the engineering rule of thumb is that conventional numerical methods for the
+Helmholtz equation need a fixed number of degrees of freedom per wavelength to maintain accuracy
+as k increases (see, e.g., [38]); therefore, if the problem is d-dimensional, N must grow like k d as
+k → ∞ for volume discretisations and like k d−1 as k → ∞ for discretisations on the boundary of
+the domain. (The investigations addressing (a) discussed above actually show that in some cases
+N must increase faster than k d to maintain accuracy due to the so-called pollution effect; see,
+e.g., [1], [22].) This growth of N with k puts many high-frequency problems out of the range of
+standard numerical methods, and thus there has been much recent interest in designing methods
+that reduce this growth (see, e.g, [10, §1] and the references therein).
+    The classical results about the asymptotics of solutions to the Helmholtz equation and the
+associated bounds on the inverse of the Helmholtz operator have played an essential role in many
+of the attempts at tackling one or other of the tasks (a) and (b) above. Indeed, very roughly
+speaking, the knowledge of the large k asymptotics of the Helmholtz equation can be used for task
+(b) (leading to so-called hybrid numerical-asymptotic methods), and knowledge of the bounds on
+the inverse of the Helmholtz operator can be used for task (a) (for more details see [10, §3] and
+[10, §5, §6] respectively).
+    This paper considers a standard integral operator associated with the Helmholtz equation posed
+in the exterior of a bounded obstacle with Dirichlet boundary conditions (physically this corre-
+sponds to sound-soft acoustic scattering), and seeks to address a question that is relevant to both
+tasks (a) and (b) above. This oscillatory integral operator is often called the “combined potential
+operator” or “combined field operator”, and we denote it by A0k,η , where k is the wavenumber and
+η is a parameter that is usually chosen to be proportional to k (we define A0k,η and derive the
+associated integral equation in §1.1 below). We seek to prove that A0k,η is coercive as an operator
+on L2 (Γ), where Γ is the boundary of the obstacle, i.e. that there exists an αk,η > 0 such that
+                                                         2
+                         (A0k,η φ, φ)L2 (Γ) ≥ αk,η kφkL2 (Γ)    for all φ ∈ L2 (Γ),                   (1.1)
+
+at least for k sufficiently large. The k- and η-subscripts on the coercivity constant, αk,η , indicate
+that, if this constant exists, it might depend on k and η; we see below that in some cases it can
+be independent of both. (Note that if A0k,η is coercive then the Lax-Milgram theorem implies that
+A0k,η is invertible with k(A0k,η )−1 k ≤ 1/αk,η , but the converse is not true; i.e. A0k,η can be invertible
+but not coercive.) Establishing coercivity has two important consequences:
+
+  (i) It allows one to prove k-explicit error estimates when the integral equation involving A0k,η is
+      solved numerically using the Galerkin method both for conventional methods (which use ap-
+      proximation spaces consisting of piecewise polynomials) and for hybrid numerical-asymptotic
+      methods (where the approximation space is designed using knowledge of the large k asymp-
+      totics). Note that establishing coercivity is currently the only known way to prove these
+      error estimates for the hybrid methods.
+ (ii) It proves that the numerical range (also known as the field of values) of the operator is
+      bounded away from zero. This fact, along with a k-explicit bound on kA0k,η k, then gives a k-
+      explicit bound on the number of GMRES iterations needed to achieve a prescribed accuracy
+      when the integral equation is solved using the Galerkin method with piecewise-polynomial
+      approximation spaces (and where GMRES is the generalised minimal residual method ). Note
+      that no such bounds are currently available in the literature.
+(Both of these consequences of coercivity are discussed in more detail in §1.3 below.)
+
+
+                                                     2
+    Although it is well-known that A0k,η is invertible for every k > 0, it is not a priori clear that
+A0k,η will be coercive.  Indeed, the usual numerical analysis of Helmholtz problems (posed either
+in the domain or on the boundary) seeks to prove that the relevant operator is coercive up to a
+compact perturbation (i.e. satisfies a Gårding inequality). However, in [19] A0k,η was proved to be
+coercive, with αk,η independent of k, when Γ is the circle (in 2-d) or the sphere (in 3-d), η = k,
+and k is sufficiently large. Furthermore, numerical experiments conducted in [5] suggest that A0k,η
+is coercive for a wide variety of 2-d domains, with αk,η independent of k, when η = k and k is
+sufficiently large (in particular, domains that are nontrapping).
+    When considering the question of whether or not A0k,η is coercive, it is instructive to also
+consider two other questions about A0k,η , namely, how do kA0k,η k and k(A0k,η )−1 k depend on k
+(where k · k denotes the operator norm on L2 (Γ))? Bounds on kA0k,η k that are sharp in their
+k-dependence for a wide variety of domains can be obtained just by using general techniques for
+bounding the norms of oscillatory integral operators; see [9], [10, §5.5], [56, §1.2]. In contrast,
+to obtain k-explicit bounds on k(A0k,η )−1 k it is necessary to use the fact that A0k,η arises from
+solving boundary value problems (BVPs) for the Helmholtz equation, and convert the problem
+of finding a bound on k(A0k,η )−1 k into bounding the exterior Dirichlet-to-Neumann map and the
+interior impedance-to-Dirichlet map for the Helmholtz equation. (Although it might seem strange
+that k(A0k,η )−1 k depends on the solution operator to the interior impedance problem, it turns out
+that this interior problem can also be formulated as an integral equation involving A0k,η , thus this
+dependence is natural.) Appropriate bounds on these interior and exterior Helmholtz problems
+can then be used to bound k(A0k,η )−1 k; see [10, Theorem 2.33 and §5.6.1], [11], [57, §1.3].
+    In constrast to the task of bounding k(A0k,η )−1 k, the task of proving that A0k,η is coercive
+apparently cannot be reformulated in terms of bounding the solutions of Helmholtz BVPs. In
+this paper, however, we show that this task can be tackled using identities for solutions of the
+Helmholtz equation originally introduced by Morawetz. (This builds on the earlier work of two of
+the authors and their collaborators in [58].) Recall that Morawetz showed in [46] that bounding the
+solution of the exterior Dirichlet problem could be converted (via her identities) into constructing an
+appropriate vector field in the exterior of the obstacle, and then such a vector field was constructed
+by Morawetz, Ralston, and Strauss for 2-d nontrapping domains in [48, §4]. (This bound on the
+solution is equivalent to bounding the exterior Dirichlet-to-Neumann map, and can also be used
+to show local energy decay of solutions of the wave equation.)
+    Here we convert the problem of proving that A0k,η is coercive into that of constructing a suitable
+vector field in both the exterior and the interior of the obstacle. In addition to needing a vector field
+in the interior as well as the exterior, the conditions that the vector field must satisfy for coercivity
+are stronger than those in [46] and [48]. Indeed, we prove that the conditions for coercivity cannot
+be satisfied if the obstacle is nonconvex, and then we construct a vector field satisfying these
+conditions for smooth, convex obstacles with strictly positive curvature in both 2- and 3-d.
+
+1.1    Formulation of the problem
+Let Ω− ⊂ Rd , d = 2 or 3, be a bounded Lipschitz open set such that the open complement
+Ω+ := Rd \ Ω− is connected. In what follows we use domain to mean a connected open set, and
+                                                                       1
+thus Ω+ is a Lipschitz domain. Let Γ := ∂Ω− (so Γ = ∂Ω+ too). Let Hloc    (Ω+ ) denote the set
+                                                                   1
+of functions, v, such that v is locally integrable on Ω+ and ψv ∈ H (Ω+ ) for every compactly
+supported ψ ∈ C ∞ (Ω+ ) := {ψ|Ω+ : ψ ∈ C ∞ (Rd )}.
+
+Definition 1.1 (Sound-soft scattering problem) Given k > 0 and an incident plane wave
+uI (x) = exp(ikx · a            b ∈ Rd with |b
+                    b) for some a            a| = 1, find uS ∈ C 2 (Ω+ ) ∩ Hloc
+                                                                            1
+                                                                                (Ω+ ) such that the
+                  I    S
+total field u := u + u satisfies
+
+                                    Lu := ∆u + k 2 u = 0     in Ω+ ,
+                                                    u=0      on Γ,
+
+and uS satisfies the Sommerfeld radiation condition,
+                                  ∂uS
+                                                                
+                                                S           1
+                                      (x) − ik u (x) = o (d−1)/2                                   (1.2)
+                                   ∂r                     r
+
+                                                   3
+as r := |x| → ∞, uniformly in x
+                              b := x/r.
+
+It is well-known that the solution to this problem exists and is unique; see, e.g., [10, Theorem 2.12].
+     Note that, although we are restricting our attention to the case where the incident field is a
+plane wave, the results of this paper also apply to scattering by other incident fields, for example
+those satisfying [10, Definition 2.11], and also to the general exterior Dirichlet problem, i.e. given
+a function gD on Γ (with suitable regularity), find uS satisfying both the Helmholtz equation in
+Ω+ and the Sommerfeld radiation condition, and also such that uS = gD on Γ.
+     The BVP in Definition 1.1 can be reformulated as an integral equation on Γ in two different
+ways. The first, the so-called direct method, uses Green’s integral representation for the solution
+u, i.e.                                   Z
+                                  I                   ∂u
+                        u(x) = u (x) − Φk (x, y) (y) ds(y), x ∈ Ω+ ,                              (1.3)
+                                           Γ          ∂n
+where ∂/∂n is the derivative in the normal direction, with the unit normal n directed into Ω+ ,
+and Φk (x, y) is the fundamental solution of the Helmholtz equation given by
+
+                            i (1)                                       eik|x−y|
+              Φk (x, y) =     H0 k|x − y| , d = 2,        Φk (x, y) =             , d=3
+                            4                                           4π|x − y|
+
+(note that to obtain (1.3) from the usual form of Green’s integral representation one must use the
+fact that uI is a solution of the Helmholtz equation in Ω− ; see, e.g., [10, Theorem 2.43]).
+    Taking the Dirichlet and Neumann traces of (1.3) on Γ one obtains two integral equations for
+the unknown Neumann boundary value ∂u/∂n:
+
+                                                     ∂u
+                                                 Sk     = uI ,                                    (1.4)
+                                                     ∂n
+                                                          ∂uI
+                                                  
+                                         1           ∂u
+                                           I + Dk0      =      ,                                  (1.5)
+                                         2           ∂n    ∂n
+
+where the integral operators Sk and Dk0 , the single-layer operator and its normal derivative respec-
+tively, are defined for ψ ∈ L2 (Γ) by
+                                       Z
+                             Sk ψ(x) =    Φk (x, y)ψ(y) ds(y),                                  (1.6)
+                                       ZΓ
+                                          ∂Φk (x, y)
+                            Dk0 ψ(x) =               ψ(y) ds(y), x ∈ Γ.                         (1.7)
+                                        Γ   ∂n(x)
+
+Both integral equations (1.4) and (1.5) fail to be uniquely solvable for certain values of k (for (1.4)
+these are the k such that k 2 is a Dirichlet eigenvalue of the Laplacian in Ω− , and for (1.5) these
+are the k such that k 2 is a Neumann eigenvalue). The standard way to resolve this difficulty is to
+take a linear combination of the two equations, which yields the integral equation
+                                                    ∂u
+                                            A0k,η      = f,                                       (1.8)
+                                                    ∂n
+where
+                                                1
+                                      A0k,η :=    I + Dk0 − iηSk                                 (1.9)
+                                                2
+is the combined potential or combined field operator, with η ∈ R \ {0} the so-called coupling
+parameter, and
+                                          ∂uI
+                                 f (x) =      (x) − iηuI (x), x ∈ Γ.
+                                          ∂n
+When Ω− is Lipschitz, standard trace results imply that the unknown Neumann boundary value
+∂u/∂n is in H −1/2 (Γ). When Ω− is C 2 , elliptic regularity implies that ∂u/∂n ∈ L2 (Γ) (see, e.g.,
+[23, §6.3.2, Theorem 4]), but this is true even when Ω− is Lipschitz via a regularity result of Nečas
+[49, §5.1.2], [40, Theorem 4.24 (ii)]. Therefore, even for Lipschitz Ω− we can consider the integral
+equation (1.8) as an operator equation in L2 (Γ), which is a natural space for the practical solution
+
+
+                                                    4
+of second-kind integral equations since it is self-dual. It is well-known that, when η 6= 0, A0k,η is a
+bounded and invertible operator on L2 (Γ) (see [10, Theorem 2.27]).
+    Instead of using Green’s integral representation to formulate the BVP as an integral equation,
+one can pose the ansatz
+                             Z                              Z
+                                ∂Φk (x, y)
+                    uS (x) =               φ(y) ds(y) − iη Φk (x, y)φ(y) ds(y),
+                              Γ   ∂n(y)                       Γ
+
+with the sought density φ ∈ L2 (Γ) and η ∈ R \ {0}; this is the so-called indirect method. Imposing
+the boundary condition uS = −uI on Γ leads to the integral equation
+
+                                            Ak,η φ = −uI ,                                       (1.10)
+where
+                                                 1
+                                       Ak,η :=     I + Dk − iηSk
+                                                 2
+and Dk is the double-layer operator, which is defined for ψ ∈ L2 (Γ) by
+                                     Z
+                                        ∂Φk (x, y)
+                          Dk ψ(x) =                ψ(y) ds(y), x ∈ Γ.
+                                      Γ   ∂n(y)
+
+The operators Ak,η and A0k,η are adjoint with respect to the real-valued L2 (Γ) inner product, and
+then it is straightforward to show that, firstly, kAk,η k = kA0k,η k and k(Ak,η )−1 k = k(A0k,η )−1 k,
+where k · k denotes the operator norm from (complex-valued) L2 (Γ) to itself, and, secondly, if
+one of Ak,η or A0k,η is coercive then so is the other (with the same coercivity constant); see [10,
+Equations 2.37–2.40 and Remark 2.24] for more details.
+    The main difference between the direct and indirect integral equations, (1.8) and (1.10) respec-
+tively, is that the physical meaning of the unknown is clear in the direct equation (it is the normal
+derivative of the total field) but not in the indirect equation (it turns out that φ is the difference
+of traces of certain exterior and interior Helmholtz BVPs; see [10, p.132]).
+    Both the operators A0k,η and Ak,η involve the arbitrary coupling parameter η. By proving
+bounds on kA0k,η k and k(A0k,η )−1 k, one can show that, when k is large, the choice |η| ∼ k is
+optimal, in that it minimises the condition number of A0k,η (and hence also of Ak,η ); see [10,
+Remark 5.1].
+    There are several different ways of solving integral equations such as (1.8) and (1.10), but in this
+paper we focus on the Galerkin method. Concentrating on the direct equation (1.8) and denoting
+∂u/∂n by v, we have that solving (1.8) is equivalent to the variational problem
+
+               find v ∈ L2 (Γ) such that A0k,η v, φ L2 (Γ) = f, φ L2 (Γ) for all φ ∈ L2 (Γ)
+                                                                
+
+
+(where (ψ, φ)L2 (Γ) = Γ ψ φ ds). Given a finite-dimensional approximation space VN ⊂ L2 (Γ) (with
+                     R
+
+N being the dimension), the Galerkin method is
+
+        find vN ∈ VN such that A0k,η vN , φN L2 (Γ) = f, φN L2 (Γ) for all φN ∈ VN .
+                                                            
+                                                                                           (1.11)
+
+If one can prove that A0k,η is coercive (i.e. (1.1) holds), then the Lax-Milgram theorem and Céa’s
+lemma give the following error estimate,
+                                             0
+                                              kAk,η k
+                                                      
+                        kv − vN kL2 (Γ) ≤                 inf kv − φN kL2 (Γ) ,             (1.12)
+                                               αk,η     φN ∈VN
+
+
+and the Galerkin method is then said to be quasi-optimal. (If the left-hand side of (1.12) were
+equal to the best approximation error, inf φN ∈VN kv − φN kL2 (Γ) , then the method would be optimal;
+instead we have optimality up to a constant.)
+
+
+
+
+                                                   5
+1.2    What is known about the coercivity of A0k,η ?
+The only domains so far for which coercivity is completely understood are balls (i.e. Γ is a circle or
+sphere); this is because the operator A0k,η acts diagonally in the bases of trigonometric polynomials
+(in 2-d) and spherical harmonics (in 3-d). For the circle, Domı́nguez, Graham, and the third
+author showed in [19] that if η = k then there exists a k0 such that, for all k ≥ k0 , (1.1) holds with
+αk,η = 1/2; for the sphere they proved that if η = k then (1.1) holds for sufficiently large k with
+                                                             
+                                               1          1
+                                       αk,η ≥ − O               .
+                                               2        k 2/3
+These proofs relied on bounding below the eigenvalues of A0k,η , which are combinations of Bessel
+and Hankel functions. (Note that A0k,η is not invertible, and hence is not coercive, when both η
+and k equal zero. Therefore, if we take η = k we cannot hope for A0k,η to be coercive for all k ≥ 0,
+only for k sufficiently large.)
+   Although nothing has been proved until now about the coercivity of A0k,η on domains other than
+the circle or sphere, weaker results about the norm of (A0k,η )−1 can be used to deduce information
+about possible values of the coercivity constant, αk,η , using the fact that if A0k,η is coercive then
+                                                              −1
+                                         αk,η ≤ (A0k,η )−1
+(this follows from (1.1) using the Cauchy-Schwarz inequality). Furthermore, if a part of Γ is C 1
+then
+                                          (A0k,η )−1 ≥ 2
+in both 2- and 3-d [9, Lemma 4.1] (this follows from the fact that Sk and Dk0 are compact operators
+when Γ is C 1 ) and hence, if αk,η exists,
+                                                        1
+                                               αk,η ≤     ;                                       (1.13)
+                                                        2
+therefore the bound obtained on αk,η for the circle in [19] is sharp. Examples of 2-d trapping
+domains where k(A0k,η )−1 k grows either polynomially or exponentially in k through some increasing
+sequence of wavenumbers can be found in [9, Theorem 5.1] and [3, Theorem 2.8] (for a summary of
+these results, and an outline of the general argument, see [10, §5.6.2]). Therefore, if A0k,η is coercive
+for these domains, then αk,η must decay either polynomially or exponentially as k increases.
+    Betcke and the first author undertook a numerical investigation of coercivity by computing the
+numerical range (also known as the field of values) of A0k,η , W (A0k,η ), for various 2-d domains in
+[5]. Recall that
+                                  n                                                o
+                    W (A0k,η ) := A0k,η φ, φ L2 (Γ) : φ ∈ L2 (Γ) with kφkL2 (Γ) = 1 ,
+                                            
+
+
+and thus if A0k,η is coercive, then αk,η = dist W (A0k,η ), 0 . These experiments (all conducted
+                                                                 
+
+with η = k) indicated that if Ω+ is trapping then A0k,k is not coercive at values of k close to the
+“wavenumber” of the cavity that traps waves, and if Ω+ is nontrapping then A0k,k is coercive with
+αk,k independent of k, as long as k is sufficiently large.
+    It is interesting to note that, although changing η from k to −k does not affect the bounds
+on k(A0k,η )−1 k (since they depend on |η|; see [10, §5.6.1], [57, §1.3]), it completely changes the
+coercivity properties of A0k,η . Indeed, whereas A0k,k appears to be coercive when Ω+ is nontrapping
+and k is sufficiently large, A0k,−k is not coercive when Γ is the unit circle and k ≥ 1. (This can be
+seen by plotting the eigenvalues of A0k,−k , which are given explicitly in terms of Bessel and Hankel
+functions by, e.g., [10, Equation 5.20c], and noting that they encircle the origin; thus the fact that
+W (A0k,−k ) is convex [5, Proposition 3.2] implies that A0k,−k is not coercive.)
+    Finally, to give some indication of why proving that A0k,η is coercive is difficult, we note that
+it appears that A0k,η is a normal operator if and only if Ω− is a ball (i.e. Γ is a circle or sphere).
+Indeed, it is straightforward to prove that if Γ is the circle or sphere then A0k,η is normal (via the
+diagonalisation in trigonometric polynomials or spherical harmonics). The numerical experiments
+in [5] suggest that the converse is true, and the analogue of this result for the operator Sk was
+proved in [4, Theorem 3.1]. It is well-known that, although the spectrum determines the behaviour
+of normal operators, this is not the case for nonnormal operators; see, e.g., [62].
+
+
+                                                   6
+1.3    The main result of the paper and its consequences
+In this paper we prove that A0k,η is coercive for smooth, convex domains in 2- or 3-d when η & k
+and k is sufficiently large. More precisely:
+
+Theorem 1.2 Let Ω− be a convex domain in either 2- or 3-d whose boundary, Γ, has strictly
+positive curvature and is both C 3 and piecewise analytic. Then there exists a constant η0 > 0 such
+that, given δ > 0, there exists k0 > 0 (depending on δ) such that, for k ≥ k0 and η ≥ η0 k,
+                                                            
+                                                        1
+                                < A0k,η φ, φ L2 (Γ) ≥     − δ kφk2L2 (Γ)
+                                            
+                                                                                             (1.14)
+                                                        2
+
+for all φ ∈ L2 (Γ). (By the remarks in §1.1, the bound also holds with A0k,η replaced by Ak,η .)
+
+   Note that the inequality (1.14) implies that αk,η ≥ (1/2 − δ), and then this bound on the
+coercivity constant is effectively sharp by (1.13) above. In fact, the proof of Theorem 1.2 shows
+that, as k → ∞,
+                                                  
+                                     1         1
+                             αk,η ≥ − O                 when d = 2, and                    (1.15a)
+                                     2       k 1/2
+                                             (log k)1/2
+                                                       
+                                     1
+                             αk,η ≥ − O                     when d = 3.                    (1.15b)
+                                     2          k 1/13
+
+    In the rest of this paper, we call a convex domain with strictly positive curvature a uniformly
+convex domain (motivated by the fact that if a convex function has D2 f ≥ θ, in the sense of
+quadratic forms, for some θ > 0 then it is sometimes described as being uniformly convex; see, e.g.,
+[23, p.621]). In 3-d, by strictly positive curvature we mean that both of the principal curvatures
+are strictly positive.
+    We now outline the two main consequences of Theorem 1.2. Both of these need an upper bound
+on the norm of A0k,η as an operator on L2 (Γ). The currently best available bound when Ω− is a
+uniformly convex domain satisfying the conditions of Theorem 1.2 is
+                                                                  
+                                      0            (d−1)/2     |η|
+                                   kAk,η k . 1 + k          1+                                (1.16)
+                                                                k
+
+for all k > 0 and η ∈ R; see [9, Theorem 3.6]. Note that we are using the notation A . B if
+A ≤ cB with c independent of k and η. In fact, the bound (1.16) is valid when Ω− is a general
+Lipschitz domain and appears not to be sharp when Ω− is uniformly convex. Indeed, when Γ is
+the circle or sphere, kA0k,η k . k 1/3 when η ∼ k; see [10, §5.4–5.5] for more details.
+
+k-explicit quasi-optimality of the Galerkin method for any finite-dimensional subspace.
+The main application of Theorem 1.2 is that it implies that the Galerkin method (1.11) is quasi-
+optimal for any finite-dimensional subspace. Indeed, combining the result (1.14) with the estimates
+(1.16) and (1.12), we see that if Ω− satisfies the conditions of Theorem 1.2 and the direct integral
+equation (1.8) is solved via (1.11) with η chosen so that η0 k ≤ η . k, then, for all k ≥ k0 ,
+
+                          kv − vN kL2 (Γ) . k (d−1)/2    inf     kv − φN kL2 (Γ) ,            (1.17)
+                                                        φN ∈VN
+
+where k0 and η0 are as in Theorem 1.2 and v := ∂u/∂n. An analogous result also holds for the
+indirect equation (1.10).
+    The key point is that the quasi-optimality (1.17) is established for any subspace VN ⊂ L2 (Γ)
+without any constraint on the dimension N . In constrast, the usual approach to the numerical
+analysis of Helmholtz problems is to prove coercivity up to a compact perturbation (i.e. a Gårding
+inequality). Even when these arguments can be made explicit in k, they yield quasi-optimality only
+when N is larger than some k-dependent threshold. For example, if the integral equation (1.8) is
+solved using the Galerkin method with VN consisting of piecewise polynomials of degree ≤ p, for
+some fixed p ≥ 0, on shape regular meshs of diameter at most h (so N ∼ h−(d−1) ), then a k-explicit
+
+
+                                                  7
+version of the classical compact perturbation argument shows that, if Ω− is a C 2 , star-shaped, 2-
+or 3-d domain, then
+
+             kv − vN kL2 (Γ) .    inf     kv − φN kL2 (Γ)   provided that    hk (d+1)/2 . 1;    (1.18)
+                                 φN ∈VN
+
+see [28, Theorem 1.6]. The fact that the mesh threshold in (1.18) is more stringent that the hk . 1
+rule of thumb can be understood as a consequence of the pollution effect (see, e.g. [22, §1]).
+    To compare the error estimates (1.17) and (1.18) we need to understand how the best approx-
+imation error, inf φN ∈VN kv − φN kL2 (Γ) , depends on h and k. It is generally believed that this is
+. kvkL2 (Γ) if hk . 1, and this has been proved if Ω− is a C ∞ , uniformly convex, 2-d domain.
+Indeed, the results about the asymptotics of v := ∂u/∂n for this type of domain in, e.g., [42],
+adapted for a numerical analysis context in [19, Theorem 5.4, Corollary 5.5], imply that
+
+                                   inf     kv − φN kL2 (Γ) . hkkvkL2 (Γ) ;
+                                  φN ∈VN
+
+see [28, Theorem 1.2]. Using this bound in both (1.17) and (1.18), we see that both the estimate
+from coercivity and the estimate from the k-explicit compact perturbation argument show that,
+in the 2-d case, the relative error kv − vN kL2 (Γ) /kvkL2 (Γ) is bounded independently of k when
+hk 3/2 . 1.
+    In summary, since any quasi-optimality estimate for piecewise-polynomial subspaces will ul-
+timately be considered under some k-dependent threshold for N (coming from controlling the
+best approximation error), the advantage of the “no-threshold” quasi-optimality given by coer-
+civity over the “threshold” quasi-optimality (usually called “asymptotic” quasi-optimality) of the
+compact perturbation arguments is not felt for these subspaces.
+    The advantage of coercivity is crucial, however, when seeking to establish quasi-optimality of
+hybrid numerical-asymptotic methods. Indeed, as discussed above, there has been much recent
+research in designing k-dependent approximation spaces that incorporate the oscillation of the
+solution, with the result that the best approximation error for these spaces either is bounded
+or grows mildly as k increases with N fixed. If one applies the standard compact-perturbation
+arguments to try to establish quasi-optimality of Galerkin methods using these subspaces, it is not
+at all clear how the threshold for quasi-optimality depends on k and whether N will ever be large
+enough to exceed this threshold (since the whole point of these methods is to keep N relatively
+small). Establishing coercivity, however, bypasses these difficulties.
+    For example, a k-dependent approximation space, VN,k , for sound-soft scattering by smooth,
+uniformly convex obstacles in 2-d was designed in [19] by using knowledge of the k → ∞ asymp-
+totics. The space VN,k divides Γ into the illuminated zone, the shadow zone, and two shadow
+boundary zones. The solution to the integral equation v := ∂u/∂n is then approximated by an
+oscillatory factor multiplied by a polynomial of degree N in the illuminated zone and the two
+shadow boundary zones, and by zero in the shadow zone. Combining Theorem 1.2 with results
+about the best approximation error in VN,k proved in [19, Theorem 6.7] (using results from [42]
+about the asymptotics of v), we obtain the following error estimate for the Galerkin method using
+VN,k .
+Theorem 1.3 Let Ω− be a uniformly convex, 2-d domain whose boundary is C ∞ and piecewise
+analytic. Suppose that the sound-soft scattering problem of Definition 1.1 is solved with the Galerkin
+method using the combined potential integral equation (1.8) and the hybrid approximation space
+introduced in [19] (and denoted by VN,k above). Let N be the degree of the polynomials used in each
+of the three zones (so N is proportional to the total number of degrees of freedom of the method).
+Then there exist η0 , k0 , δ, and c0 , all greater than zero, such that, if the coupling parameter η is
+chosen so that η0 k ≤ η . k, then
+
+                                                      1/9 N +1
+                                                (                                 )
+                                                    k
+                     kv − vN kL2 (Γ) . k 19/18                 + k 4/9 exp(−c0 k δ )
+                                                     N
+
+for all k ≥ k0 . Therefore, provided that N grows like k 1/9+ε for some ε > 0, the error is bounded
+as k → ∞.
+
+
+                                                      8
+   Using similar ideas, a k-dependent approximation space for scattering by smooth, uniformly
+convex obstacles in 3-d was designed in [26]. Theorem 1.2, along with a bound on the best approx-
+imation error for this subspace, can then also give rigorous error estimates for this method.
+
+Bounding the numerical range of A0k,η and the associated k-explicit bounds on GMRES
+iterations. Whereas the first consequence of coercivity (k-explict quasi-optimality for any ap-
+proximation space) is more relevant for the Galerkin method with hybrid, k-dependent subspaces,
+the second consequence is more applicable to the Galerkin method with conventional piecewise
+polynomial subspaces. In this case, the Galerkin matrices with be of size N × N and, with N
+having to grow at least like k d−1 to maintain accuracy, the associated linear systems will usually
+be solved using iterative methods such as GMRES. (Note that the hybrid subspaces are specifi-
+cally designed so that N grows mildly with k, and thus, for geometries where these subspaces are
+available, the linear systems can be solved using direct, as opposed to iterative, methods.)
+    Although nothing has yet been proven about how GMRES behaves when applied to linear
+systems resulting from Galerkin discretisations of A0k,η , it is usually believed that the number of
+iterations needed to achieve a prescribed accuracy must grow mildly with k, e.g. like k a for some
+0 < a < 1. (We could not find any relevant numerical results for Galerkin discretisations of A0k,η
+in the literature, however results for Nyström discretisations of both the analogous operator for
+the Neumann problem, and modifications of this operator that make it a compact perturbation of
+the identity on smooth domains, can be found in [6] and [7]. These results show the number of
+GMRES iterations growing like k a for a range of different 0 < a < 1, depending on the geometry.)
+    It is well-known that a sufficient (but not necessary) condition for iterative methods to be well
+behaved is that the numerical range of the matrix is bounded away from zero. Furthermore, the
+following bound was proved in [21] (see also [20, Theorem 3.3]) and appears in this particular form
+in, e.g., [2, Equation 1.2].
+
+Theorem 1.4 If the matrix equation Av = f is solved using GMRES then, for m ∈ N, the m-th
+GMRES residual, rm := Avm − f , satisfies
+                                                                      
+                        krm k2       m                  dist 0, W (A)
+                                ≤ sin β, where cos β =                  ,              (1.19)
+                         kr0 k2                              kAk2
+                      
+and where W (A) := (Av, v) : v ∈ CN , kvk2 = 1 is the numerical range of A and k · k2 denotes
+the l2 (i.e. Euclidean) vector norm.
+
+    Coercivity of the operator A0k,η implies that the numerical range of the associated Galerkin
+matrix, A, is bounded away from zero, and thus allows us to obtain k-explicit bounds on the
+number of GMRES iterations needed to solve Av = f . Indeed, consider the h-version of the
+Galerkin method, i.e. VN ⊂ L2 (Γ) is the space of piecewise polynomials of degree ≤ p for some
+fixed p ≥ 0 on quasi-uniform meshes of diameter h, with h decreasing to zero (thus N ∼ h−(d−1) ).
+                                                                   PN
+Let VN = span{φi : i = 1, . . . , N }, let vN ∈ VN be equal to j=1 Vj φj , and define v ∈ CN by
+                                          0
+v := (Vj )N j=1 . Then, with Aij := (Ak,η φj , φi )L2 (Γ) and fi := (f, φi )L2 (Γ) , the Galerkin method
+(1.11) is equivalent to solving the linear system Av = f .
+    If A0k,η is coercive with coercivity constant αk,η , then, combining this property with the bound-
+edness of A0k,η , we have that
+                                                                                           2
+             (Au, v)2 . kA0k,η k hd−1 kuk2 kvk2          and       (Av, v)2 & αk,η hd−1 kvk2     (1.20)
+                                                               2               2
+for all u, v ∈ CN , where we have used the bound kvN kL2 (Γ) ∼ hd−1 kvk2 (see, e.g., [55, Corollary
+5.3.28]). The two bounds in (1.20) imply that the ratio cos β in (1.19) satisfies
+                                                      αk,η
+                                           cos β &            ,
+                                                     kA0k,η k
+
+and then Theorem 1.4 implies that, given ε > 0, there exists a C, independent of k, η, and ε, such
+that                             0       2
+                                  kAk,η k
+                                                  
+                                                  1              krm k
+                    if m ≥ C                 log         then           ≤ ε.                (1.21)
+                                    αk,η          ε               kr0 k
+
+                                                     9
+    If Ω− satisfies the conditions of Theorem 1.2 and we take η as prescribed in that theorem, then
+αk,η & 1 (and we know that this bound is sharp in its k-dependence from (1.13)). Whether or not
+the bound (1.21) tells us anything practical about m then rests on the k-explicit bounds for kA0k,η k
+and their sharpness. (In the rest of this discussion we assume that η is taken so that η0 k ≤ η . k.)
+    Using the upper bound on kA0k,η k (1.16) in (1.21), we find that choosing m so that m & k d−1
+is sufficient for krm k/kr0 k to be bounded independently of k as k increases. However, N will be
+either k d−1 (if a fixed number of degrees of freedom per wavelength are chosen, i.e. hk . 1) or
+k (d+1)(d−1)/2 (if we take hk (d+1)/2 . 1 to be sure of eliminating the pollution effect by (1.18)).
+Therefore, since GMRES always converges in at most N steps (in exact arithmetic), the bound
+m & k d−1 either doesn’t tell us anything about the k-dependence of the number of iterations, or
+is very pessimistic.
+    Nevertheless, since the bound (1.16) on kA0k,η k appears not to be sharp when Ω− is smooth
+and uniformly convex, there is hope that more practical bounds on m can be obtained. Indeed, if
+Γ is a sphere then kA0k,η k . k 1/3 , and therefore (1.21) gives m & k 2/3 . Since N will be at least
+proportional to k 2 in this case, this bound on m is now non-trivial, and comes much closer to
+proving the mild growth observed in practice.
+
+1.4    The classical method of “transferring” coercivity properties of the
+       PDE to boundary integral operators
+The method used to prove the main result (Theorem 1.2) is closely linked to a well-established idea
+in the theory of boundary integral equations, namely that coercivity properties of the weak form
+of the PDE can be “transferred” to the associated boundary integral operators. This idea was
+introduced for first-kind integral equations independently by Nédélec and Planchard [51], Le Roux
+[34], and Hsiao and Wendland [31], and for second-kind equations by Steinbach and Wendland [60].
+We briefly recap this idea here, and then explain in §1.5 how it can be modified to prove Theorem
+1.2.
+    For the Helmholtz equation posed in a bounded domain D (with outward-pointing unit normal
+vector ν), the weak form of the PDE is based on Green’s identity integrated over D:
+                          Z            Z                          Z
+                                                                          ∂u
+                                            ∇u · ∇v − k 2 uv dx −
+                                                            
+                        −    vLu dx =                                   v    ds               (1.22)
+                           D             D                          ∂D ∂ν
+
+(recall that Lu := ∆u + k 2 u). The fact that the volume terms on the right-hand side of (1.22) are
+single-signed when k = 0 and v = u means that the standard variational formulations of Laplace’s
+equation are coercive. The fact that the volume terms are not single-signed when k > 0 and v = u
+means that the standard variational formulations of the Helmholtz equation are not coercive when
+k is large, only coercive up to a compact perturbation (see, e.g., [44, §1.1]).
+    Let Ω− be as in §1.1 (i.e. Ω− is bounded and Ω+ := Rd \ Ω− is connected); the following
+argument is valid when Ω− is Lipschitz, but we ignore the technicalities needed in this case. Given
+φ ∈ L2 (Γ), let u be the single-layer potential Sk with density φ ∈ L2 (Γ), that is,
+                                          Z
+                       u(x) = Sk φ(x) :=     Φk (x, y)φ(y) ds(y), x ∈ Rd \ Γ.
+                                          Γ
+
+Then Lu = 0 in Ω− ∪ Ω+ , and the following jump relations hold on Γ:
+                                                              
+                                       ∂u±           1       0
+             u± (x) = Sk φ(x) and           (x) = ∓ I + Dk φ(x)             for x ∈ Γ         (1.23)
+                                        ∂n           2
+
+(where Sk and Dk0 are defined by (1.6) and (1.7) respectively). Let BR := {|x| < R} and apply
+Green’s identity (1.22) with v = u, first with D = Ω− , then with D = Ω+ ∩ BR (with R > 0
+chosen large enough so that Ω− ⊂ BR ), and then add the resulting two equations. Using the jump
+relations (1.23), we find that
+                                   Z                                   Z
+                                                                              ∂u
+                                                 |∇u|2 − k 2 |u|2 dx −
+                                                                
+                  Sk φ, φ L2 (Γ) =                                         ū    ds.      (1.24)
+                                    (Ω+ ∩BR )∪Ω−                        ∂BR ∂r
+
+
+
+                                                 10
+This last equation holds when φ ∈ H −1/2 (Γ) if the left-hand side is replaced by hSk φ, φiΓ , where
+h·, ·iΓ denotes the duality pairing between H 1/2 (Γ) and H −1/2 (Γ).
+     We now seek to relate the terms on the right-hand side of (1.24) to kφk2H −1/2 (Γ) , ideally proving
+that they are & kφk2H −1/2 (Γ) , which would show that Sk is coercive as a mapping from H −1/2 (Γ)
+to H 1/2 (Γ).
+    First consider the case when k = 0, i.e. the PDE is Laplace’s equation, and d = 3 (the case
+d = 2 for Laplace’s equation is more complicated because the fundamental solution does not decay
+at infinity). In this case u(x) = O(1/r) and ∇u(x) = O(1/r2 ) as r := |x| → ∞, and thus
+                                   Z
+                                            ∂u
+                                         ū    ds → 0 as R → ∞.                            (1.25)
+                                     ∂BR ∂r
+
+The definition of ∂u/∂n in H −1/2 (Γ) (which is essentially Green’s identity; see, e.g., [40, Lemma
+4.3]) implies that
+                                Z                        2
+                                                   ∂u±
+                                     |∇u|2 dx &                   ;                            (1.26)
+                                  Ω±                ∂n H −1/2 (Γ)
+see, e.g., [59, Corollary 4.5]. The second jump relation in (1.23) implies that
+                                                   2                      2
+                              2              ∂u+                    ∂u−
+                          kφkH −1/2 (Γ) .                       +                      ,          (1.27)
+                                              ∂n   H −1/2 (Γ)        ∂n   H −1/2 (Γ)
+
+and so, using (1.25), (1.26), and (1.27) in (1.24), we obtain that
+                                             2
+                           S0 φ, φ Γ & kφkH −1/2 (Γ)        for all φ ∈ H −1/2 (Γ).
+
+In summary, we have just used Green’s identity to prove that the Laplace single-layer operator in
+3-d is coercive as a mapping from H −1/2 (Γ) to H 1/2 (Γ) (i.e. we “transferred” the coercivity of the
+weak form of the PDE to the integral operator). A slightly more complicated argument yields the
+analogous result in 2-d [59, Theorem 6.23], [40, Theorem 8.16], and repeating the same argument
+with u equal to the double-layer potential yields an analogous result for the hypersingular operator
+as a mapping from H 1/2 (Γ) to H −1/2 (Γ) (after its nonzero kernel is quotiented out) [59, Theorem
+6.24], [55, Theorem 3.5.3], [40, Theorem 8.21]. Furthermore, using these results Steinbach and
+Wendland showed that 12 I − D00 is coercive on H −1/2 (Γ), in the sense that
+                                     
+                      1                          2
+                        I − D00 φ, S0 φ     & kφkH −1/2 (Γ)   for all φ ∈ H −1/2 (Γ),
+                      2                   Γ
+
+and that 12 I − D0 is coercive on H 1/2 (Γ); analogous results also hold for 21 I + D00 and 12 I + D0
+after their nonzero kernels are quotiented out [60, Theorems 3.1 and 3.2], [32, Theorem 5.6.11].
+See [17] (in particular [17, Theorems 1 and 2]) for an insightful overview of all these results.
+    When we try to repeat this argument for k > 0, we run into two difficulties:
+  (i) the integral over ∂BR does not tend to zero as R → ∞, and
+ (ii) the volume terms in Green’s identity (1.22) are not single-signed when v = u.
+Indeed, if u = Sk φ then u satisfies the radiation condition (1.2) and one can then show that, as
+R → ∞,            Z                              Z                 Z
+                          ∂u                             ∂u
+                <      ū    ds → 0 and =             ū    ds → k            x)|2 ds,
+                                                                         |f1 (b            (1.28)
+                   ∂BR ∂r                         ∂BR ∂r            Sd−1
+
+          x) is the far-field pattern of u and Sd−1 is the d-dimensional unit sphere. Letting R → ∞
+where f1 (b
+in (1.24) and using these limits we find that
+                                    Z
+                                              |∇u|2 − k 2 |u|2 dx and
+                                                              
+                    < Sk φ, φ Γ =                                                              (1.29)
+                                     Ω+ ∪Ω−
+                                      Z
+                    = Sk φ, φ Γ = k              x)|2 ds
+                                            |f1 (b              for all φ ∈ H −1/2 (Γ).        (1.30)
+                                      Sd−1
+
+
+                                                       11
+Therefore, considering only <hSk φ, φiΓ bypasses (for now) the difficulty (i) above. The jump
+relations (1.23) again imply the bound (1.27), so all we need to do is bound the volume terms in
+(1.29) below by k∂u± /∂nk2H −1/2 (Γ) . However, the analogue for k > 0 of the bound (1.26) in Ω−
+now contains k 2 Ω− |u|2 dx on the left-hand side, so the sign-indefiniteness of the volume terms in
+                 R
+
+(1.29) means that they cannot be bounded below by k∂u− /∂nk2H −1/2 (Γ) . The analogue for k > 0
+of the bound (1.26) in Ω+ is more complicated; it shares the problem of the bound in Ω− just
+described, and, additionally, the fact that the integral over ∂BR in Green’s identity does not tend
+to zero as R → ∞ means that the left-hand side of the bound must contain a contribution from
+dealing with this term.
+    Ultimately, all one can prove in the Helmholtz case is that there exists a compact operator
+Tk : H −1/2 (Γ) → H 1/2 (Γ) such that
+                                               2
+                    < (Sk + Tk )φ, φ Γ & kφkH −1/2 (Γ)     for all φ ∈ H −1/2 (Γ),
+
+that is, Sk is coercive up to a compact perturbation (i.e. satisfies a Gårding inequality); see, e.g,
+[16, Theorem 2], [32, Theorem 5.6.8], or [40, Theorem 7.6] for the details.
+    In summary, using the ideas sketched above, the coercivity properties of the weak form of the
+PDE, i.e. coercivity for Laplace’s equation and coercivity up to a compact perturbation for the
+Helmholtz equation, can be “transferred” to the first- and second-kind boundary integral operators
+for these PDEs.
+
+1.5    Modifying the classical method using Morawetz’s identities
+The previous subsection showed that there are two reasons why the classical “transfer of coercivity”
+method only proves coercivity up to a compact perturbation for the Helmholtz boundary integral
+operators, as opposed to proving coercivity for the Laplace ones:
+
+  1. the volume terms of Green’s identity (1.22) are not single-signed when v = u,
+  2. when Green’s identity is applied in Ω+ ∩ BR with v = u and u satisfying the radiation
+     condition (1.2), the integral over ∂BR does not tend to zero as R → ∞.
+This paper uses the idea, first introduced in [58], to replace Green’s identity in the argument of
+the previous section with another identity for solutions of the Helmholtz equation for which the
+problems outlined in 1. and 2. above do not apply.
+   Recall that Green’s identity arises from multiplying Lu by v. The multiplier rMu, where
+                                           x              d−1
+                                  Mu :=      · ∇u − iku +     u,
+                                           r               2r
+and r := |x|, was introduced by Morawetz and Ludwig in [47]. In that paper, the resulting identity,
+                      h                             i                    
+                                                                         2               2
+ 2< rMuLu = ∇ · 2< rMu∇u + k 2 |u|2 − |∇u|2 x − |∇u|2 − |ur | − |ur − iku| , (1.31)
+                                 
+
+
+was used to bound the Dirichlet-to-Neumann map for the Helmholtz equation in the exterior of
+a star-shaped domain (and it can also be used to bound the energy norm of the solution of the
+exterior Dirichlet problem in this class of domains). This is possible because
+  1. the non-divergence terms on the right-hand side of (1.31) are single-signed, and
+
+  2. when the identity (1.31) is integrated over Ω+ ∩ BR , the integral over ∂BR tends to zero as
+     R → ∞ if u satisfies the radiation condition (1.2).
+(To understand where the star-shapedness requirement comes from, note that when we integrate
+(1.31) over Ω+ ∩ BR we get a surface integral on Γ involving x · n(x), where n(x) is the unit normal
+vector on Γ pointing into Ω+ . It turns out that we need x · n(x) > 0 for all x ∈ Γ for the bounds
+to hold, and this means that Ω− must be star-shaped.)
+
+
+
+                                                   12
+   Repeating the “transfer of coercivity” argument reviewed in §1.4 with Green’s identity (1.22)
+replaced by the integrated form of the Morawetz-Ludwig identity (1.31), we obtain that
+                                                             
+                         < (x · n) Dk0 + x · ∇Γ Sk − iηSk φ, φ 2 ≥ 0
+                                                         
+                                                                                          (1.32)
+                                                                    L (Γ)
+
+for all k > 0 and φ ∈ L2 (Γ) if η = kr + i(d − 1)/2 (where ∇Γ in (1.32) is the surface gradient on
+Γ) [58]. This inequality shows that the integral operator
+                                                   
+                                           1
+                           Ak := (x · n)     I + Dk0 + x · ∇Γ Sk − iηSk                     (1.33)
+                                           2
+
+is coercive as an operator on L2 (Γ) if Ω− is a star-shaped Lipschitz domain and η is chosen as
+above. Using Green’s integral representation, one can show that
+                                            ∂u
+                                       Ak      = x · ∇uI − iηuI ,                                (1.34)
+                                            ∂n
+and so the operator Ak can be used to solve the exterior Dirichlet problem. Note that if Γ is the
+unit circle or sphere then, on Γ, x = n(x), and so Ak = A0k,η (with the particular choice of η
+above). Therefore, the coercivity of the so-called “star-combined” operator Ak gives an alternative
+proof of the coercivity of A0k,η on the circle and sphere (see [58, Corollary 4.8]).
+   The main idea of this paper is to use the more general multiplier
+
+                                     Zu = Z · ∇u − ikβu + αu,                                    (1.35)
+
+essentially introduced by Morawetz in [46], where Z(x) is a vector field, and β(x), α(x) are scalar
+fields. Replacing the identity (1.31), coming from the multiplier rMu, by the more general identity
+coming from the multiplier Zu, and repeating the argument that led to (1.32), we find in §3 that,
+if Z is continuous across Γ, <(∂i Zj (x)ξ i ξ j ) ≥ 0 for all ξ ∈ Cd and x ∈ Ω− ∪ (Ω+ ∩ BR ), and η & k,
+then
+                                                   
+                                                                        2
+          < (Z · n) Dk0 + Z · ∇Γ Sk − iηSk φ, φ 2 ≥ −o(1) kφkL2 (Γ)
+                                              
+                                                                               as k → ∞.          (1.36)
+                                                   L (Γ)
+
+Since ∇Γ Sk is a vector-valued operator that is tangent to Γ, if Z is a constant multiple of n on
+Γ (and the condition on the derivative of Z in the domain is satisfied) then the inequality (1.36)
+proves that A0k,η is coercive.
+
+1.6    Vector-field conditions for coercivity
+The method outlined in §1.5 above shows that A0k,η is coercive, for η & k and k sufficiently large,
+if there exists a vector field, Z, defined in Ω− and Ω+ ∩ BR for some R > 0 such that
+  1. Z and ∇ · Z are continuous across Γ,
+
+  2. Z = CΓ n on Γ for some constant CΓ > 0,
+  3. Z(x) = x in a neighbourhood of ∂BR , and
+                       
+  4. < ∂i Zj (x)ξ i ξ j ≥ 0 for all ξ ∈ Cd and x ∈ Ω− ∪ (Ω+ ∩ BR )
+(for simplicity, we have ignored the smoothness requirements on Z at this stage; see §3.1 for the
+details). These vector-field conditions are similar to those obtained by Morawetz to prove a bound
+on the energy norm of the solution to the Dirichlet problem for the Helmholtz equation in Ω+
+(i.e., a local resolvent estimate) [46, Equation 1.3], [48, Equation 4.2]. However, Morawetz needed
+a vector field only in Ω+ ∩ BR , satisfying the conditions 3 and 4 above, and satisfying the weaker
+condition than 2 that Z · n > 0 on Γ. Morawetz, Ralston, and Strauss then showed in [48, §4] that
+such a vector field exists when Ω+ is a 2-d nontrapping domain.
+    From one perspective it is clear why we need a vector field in both Ω+ ∩ BR and Ω− to prove
+that A0k,η is coercive: following the method outlined in §1.5 we applied the identity coming from
+
+
+                                                   13
+the Zu multiplier (1.35) in both Ω+ ∩BR and Ω− . From another perspective, however, it is natural
+to ask the question: since the scattering problem that we are trying to solve is posed only in Ω+ ,
+why should Ω− be involved? The fact that we need a vector field in Ω− as well as in Ω+ ∩ BR
+becomes clear when we recall that the integral operators A0k,η and Ak,η , in addition to being able
+to solve the exterior Dirichlet problem, can also be used to solve the interior impedance problem
+(i.e. the Helmholtz equation posed in Ω− with boundary condition ∂u/∂n − iηu = g on Γ for some
+g ∈ L2 (Γ) and η ∈ R \ {0}). Indeed, the operator Ak,η arises from the direct formulation of the
+interior impedance problem (see [10, Theorem 2.30]), and the operator A0k,η arises from an indirect
+formulation of the interior impedance problem (assuming that u = Sk φ for some φ ∈ L2 (Γ)).
+    Returning to the conditions for coercivity, 1–4 above, we show in §5 below that if Ω− is non-
+convex then there does not exist a Z satisfying these conditions; indeed for these geometries one
+can reach a contradiction between the nonnegativity condition on ∂i Zj in Ω+ and the condition
+that Z = CΓ n on Γ.
+    If Z = ∇φ for some φ then the nonnegativity condition, 4, becomes the requirement that φ
+is convex. In §4 we construct a Z satisfying conditions 1–4 above (by constructing a suitable φ)
+when Ω− is a uniformly convex, 2- or 3-d domain with Γ both C 3 and piecewise analytic; thus
+proving Theorem 1.2. The main idea of the construction is that ± dist(x, Γ) is convex in Ω± if Ω−
+is convex (see, e.g., [54, p.28, 34]) and its gradient is the normal vector, n, on Γ. There are then
+three issues:
+ (a) the derivative of dist(x, Γ) is not defined on the set of points in Ω− that do not have a unique
+     closest point to Γ (this set is called the medial axis or ridge of Ω− ),
+ (b) we need φ to be equal to 12 r2 in a neighbourhood of ∂BR (so that Z = x), and
+
+ (c) it turns out that if we have uniform convexity of φ, i.e. D2 φ ≥ θ for some θ > 0, then we
+     need less smoothness of Γ (C 3 instead of C 4 ).
+The idea is to then use
+                                                        1
+                              φ(x) = ±CΓ dist(x, Γ) +     dist(x, Γ)2 ,
+                                                        2
+smooth it in Ω− (to deal with (a) above), smoothly change it to 21 r2 in Ω+ ∩ BR (to deal with (b)),
+and choose CΓ and R large enough to maintain the uniform convexity in (c). The condition that
+Γ must be piecewise analytic is needed to control the geometry of the medial axis, since without
+analyticity this set can behave very strangely (see the paragraph below Theorem 4.2 for more
+details).
+
+1.7    Outline of the paper
+In Section 2 we recall the identities introduced for solutions of the Helmholtz equation by Morawetz
+in [46]. In Section 3 we translate the problem of proving that A0k,η is coercive into that of con-
+structing an appropriate vector field Z in the multiplier Zu. In Section 4 we construct such a
+vector field for uniformly convex, 2- and 3-d domains that are C 3 and piecewise analytic. (The
+main result, Theorem 1.2, is then proved by combining Parts 1 and 2 of Theorem 3.2, Part 1 of
+Theorem 3.4, and Lemma 4.1.) In Section 5 we show that the vector-field conditions for coercivity
+obtained in Section 3 cannot be satisfied if Ω− is nonconvex. In Section 6 we conclude by placing
+this paper’s use of Morawetz’s identities into a wider context.
+
+
+2     Morawetz’s identities for the Helmholtz equation
+In this section, we state and prove two identities for solutions of the Helmholtz equation that arise
+from the multiplier Zu (1.35). (In the rest of the paper we refer to these as “Morawetz 1” and
+“Morawetz 2” respectively.)
+
+Lemma 2.1 (First Morawetz identity for Helmholtz (“Morawetz 1”)) Let v be a complex-
+valued C 2 function on some set D ⊂ Rd . Let Lv := ∆v + k 2 v with k ∈ R. Let Z ∈ (C 1 (D))d and
+
+
+
+                                                 14
+β, α ∈ C 1 (D) (i.e. Z is a vector and β and α are scalars) and let all three be real-valued. Then,
+with the summation convention,
+                          h                             i
+       2< Zv Lv = ∇ · 2< Zv ∇v + k 2 |v|2 − |∇v|2 Z + 2α − ∇ · Z k 2 |v|2 − |∇v|2
+                                                                                        
+                                                                 
+                      − 2< ∂i Zj ∂i v∂j v − 2< v (ik∇β + ∇α) · ∇v ,                            (2.1)
+where
+                                     Zv := Z · ∇v − ikβv + αv.                                   (2.2)
+Lemma 2.2 (Second Morawetz identity for Helmholtz (“Morawetz 2”)) If the assump-
+tions of Lemma (2.1) hold and, additionally, α ∈ C 2 (D) then
+                   h                                          i
+   2< Zv Lv = ∇ · 2< Zv ∇v + k 2 |v|2 − |∇v|2 Z − ∇α|v|2 + 2α − ∇ · Z k 2 |v|2 − |∇v|2
+                                                                                   
+
+               − 2< ∂i Zj ∂i v∂j v − 2< ik v ∇β · ∇v + ∆α|v|2
+                                                     
+                                                                                     (2.3)
+where Zv is given by (2.2).
+Note that Lemma 2.2 follows from Lemma 2.1 by using
+                           2< v ∇α · ∇v = ∇ · ∇α|v|2 − ∆α|v|2 .
+                                                  
+
+
+Proof of Lemma 2.1. Splitting Zv up into its component parts we see that the identity (2.1) is
+the sum of the following three identities:
+                    h                           i
+2< Z·∇v Lv = ∇· 2< Z·∇v ∇v + k 2 |v|2 −|∇v|2 Z +(∇ · Z) |∇v|2 −k 2 |v|2 −2< ∂i Zj ∂i v∂j v ,
+                                                                                         
+
+                                                                                            (2.4)
+                      2< ikβv Lv = ∇ · 2< ikβv ∇v − 2< ik v ∇β · ∇v ,                            (2.5)
+and
+              2< αv Lv = ∇ · 2<(αv ∇v) + 2α k 2 |v|2 − |∇v|2 − 2< v ∇α · ∇v .
+                                                                       
+                                                                                                 (2.6)
+To prove (2.5) and (2.6), expand the divergences on the right-hand sides (remembering that α and
+β are real). The basic ingredient of (2.4) is the identity
+                                               
+                  Z · ∇v ∆v = ∇ · Z · ∇v ∇v − ∂i Zj ∂i v∂j v − ∇v · (Z · ∇)∇v;              (2.7)
+to prove this, expand the divergence on the right-hand side and use the fact that the second
+derivatives of v commute. We would like each term on the right-hand side of (2.7) to either be
+single-signed or be the divergence of something. We cannot do anything at this stage about the
+∂i Zj ∂i v∂j v term (and making this single-signed will be one of the key requirements later). To deal
+with the final term we use the identity
+                          2< ∇v · (Z · ∇) ∇v = ∇ · |∇v|2 Z − (∇ · Z)|∇v|2
+                                                           
+                                                                                                 (2.8)
+(which can be proved by expanding the divergence on the right-hand side). Indeed, taking twice
+the real part of (2.7) and using (2.8) yields
+                           h                     i
+     2< Z · ∇v ∆v = ∇ · 2< Z · ∇v ∇v − |∇v|2 Z + (∇ · Z) |∇v|2 − 2< ∂i Zj ∂i v∂j v .
+                                                                                 
+                                                                                          (2.9)
+
+Now add k 2 times
+                              2< v Z · ∇v = ∇ · |v|2 Z − (∇ · Z)|v|2
+                                                   
+
+(which is the analogue of (2.8) with the vector ∇v replaced by the scalar v) to (2.9) to obtain
+(2.4).
+    A particular special case of the identity (2.1) is obtained by taking Z = x, β = r, and α a
+constant. Then Zv = rMα v, where
+                                                           α
+                                      Mα v := vr − ikv +     v,                                (2.10)
+                                                           r
+and (2.1) becomes the following identity.
+
+
+                                                 15
+Lemma 2.3 (Morawetz-Ludwig identity, [47, Equation 1.2]) Let v and Lv be as in Lemma
+2.1. Define the operator Mα by (2.10) where α ∈ R and vr = x · ∇v/r. Then
+                        h                              i
+    2<(rMα vLv) = ∇ · 2< rMα v∇v + k 2 |v|2 − |∇v|2 x
+                                     
+
+                                                                                  α 2
+                         + 2α − (d − 1) k 2 |v|2 − |∇v|2 − |∇v|2 − |vr |2 − Mα v − v .
+                                                                       
+                                                                                                     (2.11)
+                                                                                  r
+Proof. To see that the non-divergence terms of (2.1) and (2.11) are equivalent when Z = x, β = r
+and α is a constant, note that in this case Z = β∇β, and thus one can express 2<(ik v ∇β · ∇v) in
+terms of |Zv − αv|2 /β 2 .
+
+As discussed in §1.5, the Morawetz-Ludwig identity (2.11) has two important features:
+  1. If α = (d − 1)/2 then all the non-divergence terms on the right-hand side are ≤ 0.
+  2. If v is a solution of the Helmholtz equation outside a ball of radius R0 satisfying the Som-
+     merfeld radiation condition (1.2), then when (2.11) is integrated over {R0 ≤ |x| ≤ R} the
+     surface integral on |x| = R tends to zero as R → ∞ (independently of the value of α in Mα )
+     [47, Proof of Lemma 5], [58, Lemma 2.4].
+When we apply the identities Morawetz 1 (2.1) and Morawetz 2 (2.3) in Ω+ ∩ BR we also want
+the non-divergence terms to be ≤ 0 and for there to be no contribution from the surface integral
+at infinity. One way to ensure the latter condition is to make Z = x, β = r, and 2α = (d − 1)
+when r ≥ R0 for some R0 > 0. In fact, the next lemma implies that there is no contribution from
+infinity when Z = x, β = C1 r, and 2α = C2 for C1 , C2 ≥ 1, which gives us a bit more flexibility.
+Lemma 2.4 (Inequality on ∂BR used to deal with the contribution from infinity) Let u
+be a solution of the homogeneous Helmholtz equation in Rd \ BR0 , for some R0 > 0, satisfying the
+Sommerfeld radiation condition. If C1 and C2 are both constants ≥ 1, then, for R > R0 ,
+                                     !
+  Z              2                                 Z                    Z
+             ∂u       2   2        2                       ∂u                   ∂u
+        R          + k |u| − |∇S u| ds − 2C1 kR =       ū    ds + C2 <      ū    ds ≤ 0, (2.12)
+   ∂BR       ∂r                                     ∂BR    ∂r            ∂BR ∂r
+
+where ∇S is the surface gradient on r = R (recall that this is such that ∇v = ∇S v + x
+                                                                                     bvr on r = R).
+Sketch proof including references. The inequality (2.12) follows from the combining the following
+three inequalities:            Z                    Z
+                                       ∂u                    ∂u
+                             <      ū    ds ≤ 0, =       ū    ds ≥ 0,                     (2.13)
+                                ∂BR    ∂r            ∂BR ∂r
+and
+                                            !
+      Z              2                                     Z                 Z
+                ∂u          2   2       2                        ∂u                     ∂u
+            R            + k |u| − |∇S u|       ds − 2kR =    ū    ds + <         ū      ds ≤ 0.   (2.14)
+      ∂BR       ∂r                                         ∂BR ∂r            ∂BR        ∂r
+
+The two inequalities (2.13) are well known but (2.14) not so. All three can be proved using
+the explicit expression for the solution of the Helmholtz equation in the exterior of a ball (i.e.
+an expansion in either trigonometric polynomials, for d = 2, or spherical harmonics, for d = 3,
+with coefficients given in terms of Bessel and Hankel functions) and then proving bounds on the
+particular combinations of Bessel and Hankel functions. For proofs of (2.13) via this method see
+[50, Theorems 2.6.1 and 2.6.4] or [11, Lemma 2.1], with the latter reference also proving (2.14).
+(Note that the second inequality in (2.13) can also be obtained from applying Green’s identity in
+Rd \ BR and using the second equation in (1.28).)
+    The Morawetz-Ludwig identity (2.11) can be used to prove the inequality (2.14) for d = 2,
+and a slightly weaker inequality for d = 3. Indeed, integrating (2.11) with v = u and 2α = d − 1
+over BR1 \ BR , using the divergence theorem, and then letting R1 → ∞ (using the fact mentioned
+above that the surface integral on |x| = R1 tends to zero as R1 → ∞ [58, Lemma 2.4]), yields
+                                       !
+    Z              2                               Z                         Z
+               ∂u       2   2        2                      ∂u                      ∂u
+         R           + k |u| − |∇S u| ds − 2kR =         ū    ds + (d − 1)<     ū    ds
+     ∂BR       ∂r                                    ∂BR ∂r                   ∂BR ∂r
+
+
+
+                                                      16
+                                                                                              !
+                                                                                          2
+                                                                                  d−1
+                              Z
+                                                 2         2
+                                                               
+                         =−                  |∇v| − |vr |          + M(d−1)/2 v −     v           dx ≤ 0.   (2.15)
+                                Rd \BR                                             2r
+
+By looking at the coefficient of the final term on the left-hand side, we see that the inequality (2.15)
+is weaker than (2.14) when d = 3. (See [10, §5.3.1] for more discussion on both the inequality (2.14)
+and its proof in [11, Lemma 2.1].)
+    In what follows we need the identities Morawetz 1 and Morawetz 2 integrated over domains.
+We make these into lemmas here in order to keep track of how smooth Z, β, α, and u need to be
+(later we make α a function of Z, so outlining these conditions now will be helpful).
+
+Lemma 2.5 (Integrated version of Morawetz 1) Let D be a bounded Lipschitz domain with
+outward-pointing unit normal vector ν, and let u ∈ C 2 (D) ∩ C 1 (D) be a solution of the Helmholtz
+equation in D. If Z ∈ (C 1 (D))d ∩ (C(D))d , ∂i Zj ∈ L1 (D), for i, j = 1, . . . , d, β ∈ C 1 (D) ∩ C(D),
+∇β ∈ (L1 (D))d , α ∈ C 1 (D) ∩ C(D), and ∇α ∈ (L1 (D))d , then
+  Z                                           
+                ∂u
+                       + k 2 |u|2 − |∇u|2 (Z · ν) ds
+                                         
+       2< Zu
+   ∂D           ∂ν
+    Z                                                                                        
+          2< ∂i Zj ∂i u∂j u + 2< u (ik∇β + ∇α) · ∇u − 2α − ∇ · Z k 2 |u|2 − |∇u|2 dx. (2.16)
+                                                                                         
+  =
+      D
+
+Proof. The divergence theorem
+                                         Z                 Z
+                                             ∇ · F dx =             F · ν ds                                (2.17)
+                                         D                     ∂D
+
+is valid if D is Lipschitz and F ∈ (C 1 (D))d [40, Theorem 3.34]. Limiting arguments involving
+approximating either F or D show that (2.17) is in fact valid when
+                                    d     d
+                         F ∈ C 1 (D) ∩ C(D)                    and      ∇ · F ∈ L1 (D).                     (2.18)
+
+When we apply the divergence theorem to the integrated Morawetz identity we take
+
+                   F = 2< (Z · ∇u + ikβu + αu)∇u + k 2 |u|2 − |∇u|2 Z.
+                                                                    
+                                                                                                            (2.19)
+
+Therefore, if the conditions on Z, β, and α in the assertion hold, then (2.19) satisfies (2.18), and
+(2.16) follows from integrating (2.1) over D and applying (2.17).
+
+Lemma 2.6 (Integrated version of Morawetz 2) The integrated version of Morawetz 2 (2.3)
+holds if the conditions of Lemma 2.5 are satisfied and, in addition, α ∈ C 2 (D) ∩ C 1 (D) and
+∆α ∈ L1 (D).
+
+Proof. Almost identical to that of Lemma 2.5.
+
+Remark 2.7 (Bibliographic remarks) The multiplier Z · ∇v is associated with the name Rel-
+lich, due to Rellich’s introduction of the multiplier x·∇v for the Helmholtz equation in [52]. Rellich
+identities have been well-used in the study of the Laplace, Helmholtz, and other elliptic equations,
+see, e.g., the references in [10, §5.3], [44, §1.4].
+    The idea of using a multiplier that is a linear combination of derivatives of v and v itself, such
+as Zv, is attributed by Morawetz in [45] to Friedrichs. The multiplier rMα v for the Helmholtz
+equation was introduced by Morawetz and Ludwig in [47] and the multiplier Zv (2.2) is implicit in
+Morawetz’s paper [46]. Indeed, using the multiplier Zv is discussed informally at the beginning of
+[46, §I.2], but the resulting identity (essentially equation (2.3)) is only written down with Z = φ∇χ,
+β = φψ, and α = φ∆χ/2, for arbitrary χ and particular φ and ψ [46, Lemma 3]. Finally, we note
+that the multiplier Z · ∇v + αv was independently introduced by Maz’ya for Laplace’s equation in
+the context of linear water waves in [39] (see also [33, Equation 2.28]).
+
+
+
+
+                                                      17
+3     Formulation of coercivity in terms of conditions on the
+      vector field Z
+The main goal of this section is to prove Theorem 3.2 below, which gives sufficient conditions for
+A0k,η to be coercive in terms of the existence of an appropriate vector field Z. We begin by defining
+exactly what we mean by “coercivity” in this section.
+
+Condition 3.1 (Coercivity) There exists an η0 > 0 such that, given δ, there exists a k0 (δ) > 0
+such that, for any k ≥ k0 and η ≥ η0 k,
+                                                          
+                                                      1
+                              < A0k,η φ, φ L2 (Γ) ≥     − δ kφk2L2 (Γ)
+                                          
+                                                                                          (3.1)
+                                                      2
+
+for all φ ∈ L2 (Γ).
+
+3.1    Statement of the two different formulations of coercivity
+In this subsection we give two sufficient conditions for coercivity: Condition A and Condition B
+below. These conditions concern the existence of certain vector fields Z defined in both Ω− and
+Ω+ ∩BR for some sufficiently large R (recall that BR := {|x| < R}). The two conditions are similar
+except that Condition B demands higher smoothness of Z (and thus ultimately of Γ) in exchange
+for a slightly less restrictive condition on ∂i Zj in the domain. We show in Section 4 below that
+Condition A is satisfied when Ω− is a uniformly convex, 2- or 3-d domain that is C 3 and piecewise
+analytic. The advantage of Condition B is that it is closer to the vector-field condition obtained by
+Morawetz in [46, Equation 1.3] (see also [48, Equation 4.2] and [61, Equations 2–4]) for bounding
+the energy norm of the solution of the Helmholtz exterior Dirichlet problem (which can then be
+used to prove local energy decay of the wave equation).
+
+Condition A (Concerning the vector field associated with Morawetz 1 (2.1))
+Γ is C 2 , there exists a constant R with Ω− ⊂ BR , a vector field Z : BR → Rd , and a constant
+CΓ > 0 such that the following hold:
+                                                               d               d
+ A1. Z is piecewise C 2 up to the boundary, i.e., Z ∈ C 2 (Ω− ) ∩ C 2 (Ω+ ∩ BR ) .
+ A2. Z+ = Z− = CΓ n and (∇ · Z)+ = (∇ · Z)− on Γ.
+ A3. Z = x in a neighbourhood of ∂BR .
+                                                      
+ A4. There exists a θ > 0 such that < ∂i Zj (x)ξ i ξ j ≥ θ|ξ|2 for all ξ ∈ Cd and x ∈ Ω− ∪(Ω+ ∩BR ).
+
+   (Note that both here and in the rest of the paper, we use + and − subscripts to denote the
+limit of a function, here Z(x), as x → Γ from Ω+ and Ω− respectively.)
+   By using the identity Morawetz 2, (2.3), instead of the identity Morawetz 1, (2.1), we can
+make Condition A4 less restrictive (i.e. ∂i Zj only needs to be nonnegative rather than uniformly
+positive) if Condition A1 is made more restrictive (i.e. increased smoothness of Z).
+
+Condition B (Concerning the vector field associated with Morawetz 2 (2.3))
+Γ is C 2 , there exists a constant R with Ω− ⊂ BR , a vector field Z : BR → Rd , and a constant
+CΓ > 0 such that the following hold:
+                                                               d               d
+ B1. Z is piecewise C 3 up to the boundary, i.e., Z ∈ C 3 (Ω− ) ∩ C 3 (Ω+ ∩ BR ) .
+ B2. Z+ = Z− = CΓ n and (∇ · Z)+ = (∇ · Z)− on Γ.
+
+ B3. Z = x in a neighbourhood of ∂BR ,
+                       
+ B4. < ∂i Zj (x)ξ i ξ j ≥ 0 for all ξ ∈ Cd and x ∈ Ω− ∪ (Ω+ ∩ BR ).
+
+
+
+
+                                                 18
+    The extra smoothness of Z in Condition B comes from the fact that, in formulating these
+conditions, the function α in the multiplier Zv is defined in terms of Z (it turns out to involve
+∇·Z). Therefore, if we use the identity Morawetz 2 (2.3) instead of Morawetz 1 (2.1), the additional
+smoothness of α needed for (2.3) to hold entails additional smoothness of Z.
+    The next theorem shows how Conditions A and B (along with some constraints on the norm
+of the single-layer potential when d = 3) are sufficient for coercivity.
+Theorem 3.2 (Sufficient conditions for coercivity) Coercivity (i.e. Condition 3.1) holds if
+one of the following four criteria is met.
+   1. d = 2, Condition A holds.
+   2. d = 3, Condition A holds and kSk kL2 (Γ)→L2 (Γ) = o(1) as k → ∞.
+   3. d = 2, Condition B holds.
+   4. d = 3, Condition B holds and kSk kL2 (Γ)→L2 (Γ) = o(1) as k → ∞.
+We prove this theorem in §3.2 below, but first we make some remarks.
+Remark 3.3 (Asymptotics of the coercivity constant) Theorem 3.2 gives sufficient condi-
+tions for coercivity (in the sense of Condition 3.1) to hold, however it is also interesting to then
+ask how the coercivity constant depends on k.
+    The proof of Theorem 3.2 below shows that if Condition A holds then there exist η0 > 0 and
+k1 > 0 such that, if k ≥ k1 and η ≥ η0 then A0k,η is coercive (i.e. (1.1) holds) with
+                                        1                        
+                                  αk,η ≥ − O kSk kL2 (Γ)→L2 (Γ) .                               (3.2)
+                                        2
+Similarly, the proof of Theorem
+                               3.2 shows that if Condition
+                                                          B holds then the asymptotics (3.2) hold
+with −O kχSk k2L2 (Γ)→L2 (Rd ) and −O kSk k2L2 (Γ)→L2 (Γ) added to the right-hand side.
+
+   The previous remark shows us that, in order to prove coercivity via this method, we need to
+have kSk kL2 (Γ)→L2 (Γ) tending to zero as k → ∞ (and if we use Condition B then we also need
+kχSk kL2 (Γ)→L2 (Rd ) tending to zero). The follow theorem recaps bounds on these two quantities,
+which we then use in the proofs of Theorems 3.2 and 1.2.
+Theorem 3.4 (Bounds on kSk kL2 (Γ)→L2 (Γ) and kχSk kL2 (Γ)→L2 (Rd ) )
+                                                             ∞
+1. If Ω− is a bounded Lipschitz domain in 2- or 3-d and χ ∈ Ccomp (Rd ) then, given k0 > 0,
+
+                   kSk kL2 (Γ)→L2 (Γ) . k (d−3)/2   and      kχSk kL2 (Γ)→L2 (Rd ) . k −1/2     (3.3)
+for all k ≥ k0 .
+2. If Ω− is a C 2 , uniformly convex, 3-d domain then, given k0 > 0,
+                                                             (log k)1/2
+                                      kSk kL2 (Γ)→L2 (Γ) .                                      (3.4)
+                                                                k 1/13
+for all k ≥ k0 .
+Proof. The first bound in (3.3) was proved in [9, Theorem 3.3] and the second bound was proved
+in [57, Lemma 4.3]. The bound (3.4) was proved in [56, Theorem 1.5].
+
+Remark 3.5 (Smoothness of Γ and Z) To keep things simple, we have assumed in Conditions
+A and B that Γ is C 2 . The Conditions A2 and B2 then imply that Γ must additionally be C 3 .
+Indeed, if Z = CΓ n on Γ and Z is piecewise C 2 up to the boundary, then n must be C 2 , which
+implies that Γ must be C 3 .
+    An important feature of Rellich and Morawetz identities is that they can be applied when Γ
+is Lipschitz, but this requires extra technicalities such as the notion of non-tangential limits and,
+when v = Sk φ for φ ∈ L2 (Γ), harmonic analysis results about the single-layer potential (see [58,
+Remark 4.7] and [10, Theorem 2.16] and the references therein). The paper [12] goes through the
+argument of Theorem 3.2 when Γ is Lipschitz and shows that requiring Z = CΓ n on Γ means that
+Γ must be at least C 2,1 (so we have not lost much here by avoiding these technicalities).
+
+
+                                                    19
+Remark 3.6 (A third set of conditions for coercivity) As discussed above, in the proof of
+Theorem 3.2 below, the scalar function α in the multiplier Zv involves ∇ · Z. The difference in
+smoothness of Z in the two conditions A and B is then due to the fact that Condition A uses the
+identity Morawetz 1 (2.1), which needs α ∈ C 1 , whereas Condition B uses Morawetz 2 (2.3), which
+needs α ∈ C 2 .
+    There is an additional set of conditions for coercivity that arise from letting α be a constant. In
+this case Z need only be C 1 (and thus, from Remark 3.5, Γ need only be C 2 ), but these conditions
+are much more restrictive than Condition A, with ∇ · Z needing to be bounded in terms of d and
+the constant θ in the positivity condition. The vector field x satisfies these conditions when Γ is a
+circle or sphere, but it is not at all clear whether they can be satisfied for more general domains.
+
+Remark 3.7 (A modified integral operator) The proof of Theorem 3.2 below shows that if the
+condition Z+ = Z− = CΓ n in B2 is replaced by Z+ = Z− and Z · n > 0 on Γ, this modified version
+of Condition B holds, and also kSk kL2 (Γ)→L2 (Γ) = o(1) as k → ∞, then the integral operator
+                                                     
+                          0                 1       0
+                        Ak,η,Z := (Z · n)     I + Dk + Z · ∇Γ Sk − iηSk
+                                            2
+
+is coercive for k sufficiently large. More precisely, we have that given δ > 0 there exists a k0 > 0
+such that if η = kR + i(∇ · Z)|Γ /2 then A0k,η,Z is coercive for all k ≥ k0 , with coercivity constant
+inf x∈Γ (Z · n) − δ. (Note that, firstly, the operator A0k,η,Z can be used to solve the exterior Dirichlet
+problem for the Helmholtz equation, see [10, Theorem 2.36], and, secondly, if Z = x, then A0k,η,Z
+becomes the star-combined operator, (1.33), of [58].) The vector field constructed by Morawetz,
+Ralston, and Strauss in [48, §4] satisfies this modified version of Condition B in Ω+ if Ω+ is
+nontrapping, but it is not clear how to construct a continuation of this vector field into Ω− satisfying
+the nonnegativity condition B4.
+
+3.2    Proof of Theorem 3.2
+Proof of Theorem 3.2. We first prove Parts 1 and 2 (relating to Condition A) using Morawetz 1
+(2.1), and then discuss the changes needed to prove Parts 3 and 4 (relating to Condition B) using
+Morawetz 2 (2.3).
+    Our strategy is to mimic the classical method of “transferring” the coercivity properties of the
+PDE formulation to the associated boundary integral operators (as discussed in §1.4), but with
+Green’s identity (1.22) replaced by the identity Morawetz 1 (2.1). That is, we apply the integrated
+version of (2.1), namely (2.16), with v replaced by u = Sk φ (with φ ∈ L2 (Γ)), and D first equal to
+Ω− , and then equal to Ω+ ∩ BR . The multiplier in the identity (2.16) is given by (2.2) with Z the
+vector field in Condition A, β = R, and 2α = (∇ · Z) − θ, where θ is the constant in Condition A4.
+As the proof develops, we see why we make these choices of β and α. We go through the majority
+of the proof without worrying about how smooth Z needs to be, and then return to this question
+at the end.
+    With the identity (2.1) written as ∇ · Q = P , integrating it over Ω− and Ω+ ∩ BR yields
+                                      Z              Z
+                                         Q− · n ds =      P dx                                 (3.5)
+                                              Γ                     Ω−
+
+and                             Z                     Z                    Z
+                            −           Q+ · n ds +         QR ds =                 P dx,                     (3.6)
+                                    Γ                 ∂BR                  Ω+ ∩BR
+
+where (remembering that Lu = 0)
+
+     P = 2< ∂i Zj ∂i u∂j u − 2α − ∇ · Z k 2 |u|2 − |∇u|2 + 2< u(ik∇β + ∇α) · ∇u ,
+                                                                            
+                                                                                                              (3.7)
+                                                                !
+                                2                                                                                
+                         ∂u±             2    2             2
+                                                                                                           ∂u±
+  Q± · n = (Z± · n)                 + k |u± | − |∇Γ u± |            + 2<       Z± · ∇Γ u± + ikβu± + αu±
+                          ∂n                                                                                 ∂n
+
+
+
+
+                                                          20
+for x ∈ Γ (where we have used that ∇u = ∇Γ u + n∂u/∂n on Γ), and
+                                                    !
+                                2                                           
+                             ∂u      2   2        2           ∂u            ∂u
+           QR = Q · x
+                    b=R           + k |u| − |∇S u| − 2kβ= ū       + 2α< ū
+                             ∂r                               ∂r            ∂r
+
+for x ∈ ∂BR (where we have used that Z = x on ∂BR , i.e. A3). Adding (3.5) and (3.6) yields
+               Z                      Z            Z            Z
+                  (Q− − Q+ ) · n ds +     QR ds =        P dx +        P dx.
+                   Γ                                ∂BR              Ω−               Ω+ ∩BR
+
+
+Dealing
+R        with the integral on ∂BR . Using the inequality (2.12) from Lemma 2.4 we see that
+  ∂BR
+      QR ds ≤ 0 if
+                           β ≥ R and 2α ≥ 1 on ∂BR .                                 (3.8)
+Since β = R, the first inequality is satisfied. Recall that we chose 2α = (∇ · Z) − θ. Since Z = x
+in a neighbourhood of ∂BR (Condition A3), ∇ · Z = d in this neighbourhood, and thus the second
+inequality in (3.8) is satisfied if θ ≤ d − 1. This is not restrictive, since if we have constructed a Z
+that satisfies the positivity condition A4 with a value of θ > d − 1 we can just choose θ = d − 1 for
+the remainder of this argument (we see later that all we need is θ > 0). Therefore,
+                           Z                        Z            Z
+                              (Q− − Q+ ) · n ds ≥        P dx +            P dx.                    (3.9)
+                              Γ                               Ω−             Ω+ ∩BR
+
+
+Dealing with the integral on Γ. We now show that
+               Z                                                 
+                  (Q− − Q+ ) · n ds = 2< CΓ Dk0 − ikβSk + αSk φ, φ 2
+                                                             
+                                                                                                   .       (3.10)
+                       Γ                                                                   L (Γ)
+
+Indeed, we first note that, by Condition A2, Z± = CΓ n and (∇ · Z)+ = (∇ · Z)− on Γ. Therefore,
+Z · n = CΓ and Z · ∇Γ u = 0 on Γ, and α is continuous across Γ. We next simplify (Q− − Q+ ) · n
+using these facts along with the single-layer potential jump relations
+                                                                        
+                                                    ∂u±            1   0
+      u± (x) = Sk φ(x), ∇Γ u+ (x) = ∇Γ u− (x),           (x) = ∓ I + Dk φ(x), for x ∈ Γ,
+                                                     ∂n            2
+
+which are given for Γ ∈ C 2 by, e.g., [15, Theorems 2.12 and 2.17]. A key identity to help us do
+this is
+                                  2                 2
+                    ∂u−                   ∂u+
+                                                              2< Dk0 φ(x) φ(x) ,
+                                                                              
+                        (x)           −       (x)       =                              for x ∈ Γ,
+                     ∂n                    ∂n
+
+which can be established using |a|2 − |b|2 = <[(a + b)(a − b)] and the jump relation for ∂u± /∂n.
+   Putting together the inequality (3.9) and the equality (3.10) yields
+                                                      Z           Z            !
+             0       R       α                       1
+      <     Dk − ik    Sk +     Sk φ, φ           ≥            P dx +          P dx .        (3.11)
+                    CΓ       CΓ            L2 (Γ)   2CΓ    Ω−           Ω+ ∩BR
+
+
+The definition of A0k,η , equation (1.9), implies that if we can show that
+                                            
+                           Dk0 − iη0 kSk φ, φ 2             + o(1)kφk2L2 (Γ) ≥ 0
+                                        
+                   <                                                                  as k → ∞,            (3.12)
+                                                    L (Γ)
+
+then this establishes the inequality (3.1) in Condition 3.1 for η = η0 k. Note that Condition 3.1
+requires the inequality (3.1) to hold for η ≥ η0 k, and not just for η = η0 k. However, the former
+case follows from the latter by first noting that
+                                                                                 
+     < Dk0 − iηSk φ, φ 2 = < Dk0 − iη0 kSk φ, φ 2 + < − i η − η0 k Sk φ, φ 2 ,
+                                                                              
+                             L (Γ)                                   L (Γ)                             L (Γ)
+
+
+
+                                                             21
+and then using the fact that <(−iSk φ, φ)L2 (Γ) ≥ 0 from (1.30).
+   Choosing η0 = R/CΓ we see that (3.11) gives us (3.12) if kSk kL2 (Γ)→L2 (Γ) = o(1) and
+                     Z          Z
+                         P dx +          P dx ≥ −o(1)kφk2L2 (Γ) as k → ∞.                         (3.13)
+                          Ω−        Ω+ ∩BR
+
+The decay kSk kL2 (Γ)→L2 (Γ) = o(1) as k → ∞ is given by the first bound in (3.3) when d = 2, and
+is a hypothesis in the theorem when d = 3.
+    Therefore, all that remains to prove coercivity (Condition 3.1) is to establish that the inequality
+(3.13) holds.
+
+Dealing with the volume terms. We need to establish the inequality (3.13) with P given by
+(3.7). Using A4 (the positivity of ∂i Zj ), the fact that 2α = ∇ · Z − θ, and also the fact that β is a
+constant, we have that
+                             P ≥ θ k 2 |u|2 + |∇u|2 + 2< u ∇α · ∇u .
+                                                                      
+
+The inequality
+                                                           b2
+                                             2ab ≤ εa2 +      ,
+                                                           ε
+for all a, b, and ε > 0, implies that
+
+                                           k∇αkL∞ (Ω+ ∩BR )
+                 Z                                                Z
+                                                                           |∇u|2 + k 2 |u|2 dx,
+                                                                                           
+             2            u ∇α · ∇u dx ≤                                                          (3.14)
+                 Ω+ ∩BR                         k                 Ω+ ∩BR
+
+(and similiarly for the integral over Ω− ). The bound (3.14) implies that choosing k large enough
+ensures that the left-hand side of (3.13) is ≥ 0; thus we have proved that A0k,η is coercive (Condition
+3.1).
+
+Smoothness of Z We now go back through the above argument and see what smoothness we
+need from Z (and this will give us the condition A1).
+     We first check the conditions on u, Z, β, and α required by Lemma 2.5. A proof that u = Sk φ
+is in C 2 (Ω± ) ∩ C 1 (Ω± ) when Γ is C 2 and φ ∈ L2 (Γ) is given in [15, Theorems 2.12 and 2.17]
+(this proof is for Hölder continuous φ, but since Hölder continous functions are dense in L2 (Γ)
+this gives the result for φ ∈ L2 (Γ)). Turning to the conditions on Z, β, and α, those on β are
+satisfied since β is a constant. We need Z ∈ (C 1 (Ω− ))d ∩ (C(Ω− ))d , ∂i Zj ∈ L1 (Ω− ) (and similarly
+in Ω+ ∩ BR ). Furthermore, the fact that 2α = (∇ · Z) − θ means that we also need ∇ · Z ∈
+C 1 (Ω− ) ∩ C(Ω− ), ∇(∇ · Z) ∈ (L1 (Ω− ))d (and again in Ω+ ∩ BR ). If Z is piecewise C 2 up to the
+boundary (i.e. Z satisfies Condition A1) then all these conditions are satisfied.
+     After using Lemma 2.5 the proof needed (i) Z and α to be continuous across Γ, and (ii) ∇α to
+be in both L∞ (Ω− ) and L∞ (Ω+ ∩ BR ). Regarding (i): this leads to A2. It turns out that we could
+drop the restriction that α is continuous if we added the extra condition that kSk kkDk0 k = o(1) as
+k → ∞ (to deal with the term on Γ resulting from the non-zero jump of α). However, at least in
+our construction of Z in §4, ensuring that ∇ · Z is continuous across Γ is not the limiting factor,
+and so we retain the condition that α is continuous. Regarding (ii): this implies that we need
+∇(∇ · Z) ∈ L∞ , which is ensured by Z being piecewise C 2 up to the boundary.
+
+Changes to the above argument necessary to prove Parts 3 and 4. We now repeat the
+above argument using Morawetz 2 (2.3) instead of Morawetz 1 (2.1); the changes are as follows.
+    We choose 2α = ∇ · Z. To apply Lemma 2.6 (the analogue of Lemma 2.5 with Morawetz 1
+replaced by Morawetz 2) we need α ∈ C 2 (D) ∩ C 1 (D) and ∆α ∈ (L1 (D))d ; these conditions are
+satisfied if Z is piecewise C 3 up to the boundary (i.e. Z satisfies Condition B1). Similar to before,
+the fact that Z and α must be continuous across Γ leads to Condition B2.
+    QR now contains the extra term −(∇α · x    b)|u|2 . This is zero, however, since 2α = ∇ · Z = d
+(i.e. a constant) in a neighbourhood of ∂BR . The condition that 2α ≥ 1 (necessary for controlling
+the integral on ∂BR ) is now satisfied automatically.
+    Q± · n now contains the extra term −(∂α± /∂n)|u± |2 . If we assume that ∇α is continuous
+across Γ then this extra term does not contribute to (3.10) since there is no jump in u across Γ.
+
+
+                                                   22
+However, this would impose the extra condition that ∇(∇ · Z) is continuous across Γ. If we don’t
+assume that ∇α is continuous, then, if kSk kL2 (Γ)→L2 (Γ) = o(1) as k → ∞, we obtain (3.10) with
+o(1)kφk2L2 (Γ) added to the right-hand side. Since we assume this decay in kSk kL2 (Γ)→L2 (Γ) to go
+from (3.11) to (3.12) we choose this second option (i.e. ∇α discontinous and no extra restriction
+on Z).
+   Since we are using Morawetz 2 (2.3), P is now given by
+
+       P = 2< ∂i Zj ∂i u∂j u − 2α − ∇ · Z k 2 |u|2 − |∇u|2 + 2< ik u ∇β · ∇u − ∆α|u|2 .
+                                                                           
+
+
+Using A4, and the fact that 2α = ∇ · Z, we find that
+
+                                            P + ∆α|u|2 ≥ 0.
+
+Taking the L∞ norm of ∆α out of the integrals (noting that Z being piecewise C 3 up to the
+boundary means that this is allowed) we see that, since u = Sk φ, the inequality needed for
+coercivity (3.13) will hold if kχSk kL2 (Γ)→L2 (Rd ) = o(1) as k → ∞, and this decay is ensured by the
+second bound in (3.3).
+
+
+4     Construction of a vector field Z satisfying Condition A
+      for uniformly convex, 2- and 3-d domains that are C 3 and
+      piecewise analytic
+This section proves the following result:
+
+Lemma 4.1 If Ω− is a uniformly convex, 2- or 3-d domain with Γ both C 3 and piecewise analytic,
+then there exists a Z satisfying Condition A.
+
+The main result of this paper, Theorem 1.2, then follows by combining Lemma 4.1 with Parts 1
+and 2 of Theorem 3.2 and Part 2 of Theorem 3.4. The asymptotics of αk,η given in (1.15) then
+follow from using the first bound in (3.3) (for d = 2) and the bound (3.4) (for d = 3) in equation
+(3.2).
+    We first prove the result of Lemma 4.1 for the 2-d case (in §4.2-4.3), and then outline the small
+modifications needed to establish the result for the 3-d case (in §4.4).
+
+4.1    Orthogonal curvilinear coordinates defined by Γ in 2-d
+We are going to use the orthogonal curvilinear coordinate system defined by Γ and so it is convenient
+to recap some facts about this in an initial subsection. At this stage we only need that Ω− is convex
+and Γ is C 2 (the conditions that Ω− is uniformly convex and Γ is both C 3 and piecewise analytic
+will come later in connection with Z).
+
+Coordinate system in the exterior Let r0 (s) be the position vector of a point on Γ, parametrised
+by the arc length s. The fact that Γ is C 2 means that r0 (s) is C 2 as a function of s. Recall that
+(dr0 /ds)(s) is the unit tangent vector to Γ and denote the outward-pointing unit normal vector
+by n(s) (recall that this is proportional to (d2 r0 /ds2 )(s)). Define the (signed) curvature κ(s) by
+
+                                          d2 r0
+                                                (s) = −κ(s)n(s),                                 (4.1)
+                                          ds2
+and define κ∗ and κ∗ by
+                              κ∗ := min κ(s)      and    κ∗ := max κ(s)                          (4.2)
+                                      s                            s
+
+respectively. The fact that Ω− is convex then implies that κ∗ ≥ 0. The fact that n is perpendicular
+to both dn/ds and dr0 /ds can then be used to show that
+
+                                          dn            dr0
+                                             (s) = κ(s)     (s).                                 (4.3)
+                                          ds            ds
+
+                                                   23
+    Given a point P in Ω+ , let r0 (s) be the position vector of the closest point on Γ to P (this
+closest point is unique since Ω− is convex). The position vector of P , r, can then be written as
+                                           r(s, n) = r0 (s) + n n(s)
+where n := dist(r, Γ).
+   The basis vectors in the (n, s)-coordinate system, e+
+                                                       n and es (where we use the + superscript
+on en to emphasise that we are in Ω+ ) are then defined by
+                                                        ∂r
+                                         e+
+                                          n (n, s) :=      (n, s) = n(s),
+                                                        ∂n
+and
+                                   ∂r          dr0        dn
+                          es (n, s) :=(n, s) =     (s) + n (s),
+                                   ∂s          ds         ds
+                                                           dr0
+                                             = 1 + n κ(s)       (s)            by (4.3).
+                                                            ds
+The scale factors, hn and hs , are then
+                 hn (n, s) := |e+
+                                n (n, s)| = 1    and      hs (n, s) := |es (n, s)| = 1 + n κ(s),
+and thus
+                           1                                                     1                 dr0
+        e+
+         n (n, s) :=            e+ (n, s) = n(s)        and   es (n, s) :=             es (n, s) =     (s).
+                       hn (n, s) n
+        b                                                     b
+                                                                             hs (n, s)             ds
+The (n, s)-coordinate system with basis vectors e+n and es is orthogonal and, given a vector v, we
+write
+                                        v = v n e+    s
+                                                 n + v es .
+If ψ : Ω+ → R is differentiable then
+                                 1 ∂ψ +  1 ∂ψ       ∂ψ +      1      ∂ψ
+                        ∇ψ =         e +       es =   e +               es .                                  (4.4)
+                                hn ∂n n             ∂n n
+                                     b         b      b                 b
+                                         hs ∂s            1 + n κ(s) ∂s
+If v is a differentiable vector field in general curvilinear coordinates, ui , with basis ei := ∂r/∂ui ,
+then                                           i
+                                                    ∂v i
+                                        
+                                           ∂v
+                                             j
+                                                  =      + Γikj v k ,                             (4.5)
+                                          ∂u        ∂uj
+where Γikj are the Christoffel symbols; see, e.g., [53, Equation 21.85]. It is straightforward to check
+that the derivative of the vector v as a linear map from Rd with basis {ei } to itself is given by
+(Dv)ij = (∂v/∂uj )i . In what follows we consider vector fields, v : Ω+ → Rd , with v s = 0 and v n
+a function of n only. For such vectors, after calculating the Christoffel symbols in (4.5) (using the
+fact that hn is constant), we find that
+                                 ∂v   ∂v n +                  ∂v   v n ∂hs
+                                    =     e ,           and      =         es .
+                                 ∂n   ∂n n                    ∂s   hs ∂n
+The derivative of the vector v, as a linear map from R2 with basis {e+ n , es } to itself, is then
+                                                          n
+                                 ∂vn                                  !
+                                                      ∂v
+                                    ∂n       0         ∂n         0
+                         Dv =             v n ∂hs   =         v n κ(s)     .                       (4.6)
+                                    0     hs ∂n         0    1+n κ(s)
+
+The vector field Z that we construct below to satisfy Condition A will be of the above form (i.e.
+Z s = 0 and Z n is only a function of n). To verify the positivity condition that <(∂i Zj (x)ξ i ξ j ) ≥
+θ|ξ|2 for all ξ ∈ Cd and x ∈ Ω+ ∩ BR , we claim that it is sufficient to prove that the matrix DZ
+(defined by the analogue of (4.6)) is ≥ θ (in the sense of quadratic forms) for all n and s. Indeed, DZ
+defined by the analogue of (4.6) is the derivative of Z as a linear map both from Cd to Cd with basis
+{e+                     d      d
+   n , es } and from C to C with basis {b   e+n,bes } (this is a consequence of the matrix being diagonal
+                       +         +
+and the facts that en = hn b                   es ). Now, given an x ∈ Ω+ ∩ BR , there exist n1 , s1 such
+                                en and es = hs b
+that x = (n1 , s1 ) in the (n, s)-coordinate system defined by Γ. Since {b  e+n (n1 , s1 ), b
+                                                                                            es (n1 , s1 )} form an
+                                                                            T
+orthonormal basis, there exists an orthogonal matrix B such that (B (DZ)(n1 , s1 )B)ij = ∂i Zj (x).
+It then follows that if DZ(n1 , s1 ) ≥ θ then <(∂i Zj (x)ξ i ξ j ) ≥ θ|ξ|2 for all ξ ∈ Cd .
+
+
+                                                         24
+Coordinate system in the interior Given a point P in Ω− that has a unique closest point on
+Γ, let r0 (s) be the position vector of the closest point. (The set of points in Ω− that do not have
+a unique closest point on Γ is called the medial axis, and we discuss this set below.) The position
+vector of P , r, can then be written as
+
+                                       r(s, n) = r0 (s) − n n(s)
+
+where again n = dist(r, Γ). Proceeding in a similar manner to the exterior case, we have that
+                                                                         dr0
+                     e−
+                      n (n, s) = −n(s)     and    es (n, s) = 1 − n κ(s)      (s).
+                                                                          ds
+Therefore,
+                                hn (n, s) = 1,   hs (n, s) = 1 − n κ(s),                          (4.7)
+e−
+bn (n, s) = −n(s) and b es (n, s) = (dr0 /ds)(s). Equations analogous to (4.4) and (4.6) hold for the
+derivatives of scalar and vector fields.
+    For a given s, this coordinate system breaks down when n = 1/κ(s), and thus the bounds on
+κ (4.2) imply that the earliest breakdown is at n = 1/κ∗ . This corresponds to reaching an interior
+point that does not have a unique nearest point on Γ.
+    Following the notation in [13, §2.1], given x ∈ Ω− , let
+                                          
+                                 B(x) := y ∈ Γ : |x − y| = dist(x, Γ) ,
+
+and let the medial axis, MΩ− , be defined by
+                                        
+                               MΩ− := x ∈ Ω− : card B(x) ≥ 2
+
+(note that, with this definition, the medial axis is not closed, and the closure of the medial axis is
+called the cut locus). Since dist(x, Γ) is differentiable at x ∈ Ω− if and only if card B(x) = 1 [24,
+Theorem 3.3], MΩ− is the set of points at which dist(x, Γ) is not differentiable.
+    There are several, slightly different, notions in the literature that go by the names of the medial
+axis or ridge. For example, the definition of the ridge in [24, Definition 3.6] allows it to contain
+points with card B(x) = 1, and the definition of the ridge used by [35] is MΩ− in our notation.
+    The following theorem collects some geometric properties of MΩ− that we need later.
+
+Theorem 4.2 (Properties of the medial axis in 2-d)
+    (i) If Ω− is a bounded, 2-d domain such that Γ is piecewise analytic (i.e. the finite union of
+analytic curves), then MΩ− is a connected geometric graph with finitely many vertices and edges,
+and each edge is an analytic curve.
+    (ii) If Ω− is as in (i) and is also simply connected, then MΩ− is a tree.
+    (ii) If Ω− is as in (i) and is also C 2 , then there exists a constant 0 < n0 ≤ 1/κ∗ such that
+dist(MΩ− , Γ) ≥ n0 .
+
+Proof. (i) This is proved in [14, Theorem 8.2], [37, Theorem 5.6], and [13, Theorem 2.1 and
+Corollary 2.1]. (ii) This is a consequence of the main result in [36].
+    (iii) If U is a bounded open set, then ∂U ∈ C k implies that dist(·, ∂U ) is C k in a neighbourhood
+of ∂U for k ≥ 2 [27, Lemma 14.16, Page 355], [25]. Therefore, dist(x, Γ) is differentiable in a neigh-
+bourhood of Γ, and then, since MΩ− has finitely many vertices and edges (by (i)), dist(MΩ− , Γ)
+is bounded below by a positive constant, which we denote by n0 . The inequality n0 ≤ 1/κ∗ follows
+from the facts that the osculating circle to a point on the boundary has radius 1/κ(s), and centres
+of osculating circles are in MΩ− [8, Lemma 2.2].
+
+Counterexamples to point (i) in the theorem above when Γ is only C ∞ and not analytic can be
+found in [14, §2], and an example of a C 1,1 , convex domain such that MΩ− has positive Lebesgue
+2-measure can be found in [37, §3]. These examples demonstrate how the “nice” behaviour of
+MΩ− under piecewise analyticity can disappear for domains that are only C ∞ .
+
+
+
+
+                                                  25
+4.2    Definition of a Z satisfying Condition A
+For a fixed R > 0, we construct a φ : Ω− ∪ (Ω+ ∩ BR ) → R and then let Z = ∇φ. (Note that we
+always assume that the origin from which BR is defined is inside Ω− .)
+   Under the assumption that Z = ∇φ, the requirements of Condition A become
+ A1. φ is piecewise C 3 up to the boundary, i.e. φ ∈ C 3 (Ω− ) ∩ C 3 (Ω+ ∩ BR ).
+ A2. (∇φ)+ = (∇φ)− = CΓ n and (∆φ)+ = (∆φ)− on Γ.
+
+ A3. φ = 12 r2 in a neighbourhood of ∂BR .
+ A4. There exists a θ > 0 such that D2 φ(x) ≥ θ (in the sense of quadratic forms) for all x ∈
+     Ω− ∪ (Ω+ ∩ BR ), where (D2 φ)ij = ∂i ∂j φ. (Note that we have lost the < that was in front of
+     the original condition in terms of Z since φ is real and D2 φ is symmetric.)
+
+    Let φ be defined piecewise by φ := φ+ in Ω+ and φ := φ− in Ω− . The overview of how φ± are
+defined is as follows:
+                                     
+                                        φML , which satisfies the requirement A3 on ∂BR , and
+  φ+ is a smooth transition between
+                                        φ+
+                                         Γ , which satisfies the requirement A2 on Γ.
+                                      −
+                                        φΓ , which satisfies the requirement A2 on Γ, and
+  φ− is a smooth transition between
+                                        φε , which is φ−
+                                                       Γ smoothed near MΩ− .
+
+                          −
+The functions φML , φ+
+                     Γ , φΓ , and φε are all uniformly convex, and from this we are able to ensure
+that the positivity condition A4 on D2 φ is satisfied. Indeed, φ defined below depends on two
+parameters, R and ε (R is not quite R, the radius of BR , but is closely related). We show in §4.3
+below that A4 is satisfied if R is large enough and ε is small enough, and that taking R large
+enough is equivalent to taking R large enough.
+
+Definition of φ+ . Let n(x) = dist(x, Γ) and let χ(n) ∈ C ∞ [0, ∞) be monotically decreasing,
+equal to 1 in a neighbourhood of n = 0, equal to 0 in a neighbourhood of n = 1, and then identically
+zero for n ≥ 1. For a fixed R > 0, define χR (n) = χ(n/R).
+   Define φ+ in terms of two other functions, φ+  Γ and φML , by
+                                                             
+                  φ+ (x) := χR n(x) φ+
+                                    
+                                       Γ (x) +   1 − χ R n(x)    φML (x), x ∈ Ω+ .             (4.8)
+
+The function φ+
+              Γ is defined by
+                                                     1
+                                 φ+                      2
+                                  Γ (x) := CΓ n(x) + n(x) ,                              (4.9)
+                                                     2
+where CΓ = 1/κ∗ (recall that Ω− being uniformly convex implies that κ∗ > 0). The function φML
+is defined by
+                                                   1
+                                        φML (x) := r2                                   (4.10)
+                                                   2
+where r := |x|. (The subscript ML stands for “Morawetz-Ludwig”, since the gradient of 21 r2 is the
+vector field x that appears in the Morawetz-Ludwig identity (2.11).)
+
+Definition of φ− . Let n0 be as in Theorem 4.2 (i.e. n(x) = dist(x, Γ) is differentiable when
+0 < n < n0 ). Let χ− (n) ∈ C ∞ [0, ∞) be monotonically decreasing, equal to one for n ∈ [0, n0 /3],
+equal to zero for n ∈ [2n0 /3, ∞), and such that all its derivatives are zero at n = n0 /3 and
+n = 2n0 /3.
+   Define φ− in terms of φ−Γ and φε by
+                                                           
+                  φ− (x) := χ− n(x) φ−
+                                    
+                                       Γ (x) + 1 − χ− n(x)    φε (x), x ∈ Ω−                (4.11)
+
+(note that the definition of χ− implies that φ− = φ−                         −
+                                                   Γ for 0 ≤ n ≤ n0 /3, and φ = φε for n ≥ 2n0 /3).
+
+
+
+
+                                                 26
+   The function φ−
+                 Γ is defined for all x ∈ Ω− by
+
+                                                           1
+                                        φ−                      2
+                                         Γ (x) = −CΓ n(x) + n(x) ,                              (4.12)
+                                                           2
+where (as above) CΓ = 1/κ∗ . To define φε , first define the set D by
+                                    
+                              D := x ∈ Ω− : dist(x, Γ) ≥ n0 /3                                  (4.13)
+
+and note that from the definitions of φ− and χ− we only need to define φε on D. For x ∈ D and
+ε < n0 /3, φε (x) is defined by
+                             Z                          Z
+                   φε (x) :=     φ−
+                                  Γ (x − y)η ε (y) dy =    φ−
+                                                            Γ (y)ηε (x − y) dy,         (4.14)
+                               Bε (0)                                    Bε (x)
+
+where (following, e.g., [23, §C.4])
+                                           (                        
+                                                              1
+                                               C exp       |x|2 −1         if |x| < 1,
+                                 η(x) :=
+                                               0                           if |x| ≥ 1,
+
+                             η(x)dx = 1, and ηε (x) := η(x/ε)/εd .
+                        R
+C is selected so that   Rd
+
+
+4.3    Proof of Lemma 4.1 in 2-d (i.e.                               that Z defined in §4.2 satisfies
+       Condition A)
+We first check Condition A1 (the smoothness) for both φ+ and φ− , then Conditions A2–A4 for
+φ+ , and finally Conditions A2–A4 for φ− .
+
+Checking A1 for both φ+ and φ− . We need φ to be piecewise C 3 up to the boundary. Recall
+                                                                −
+that φ is a smooth transition between φ+                                                    ∞
+                                         Γ and φML in Ω+ and φΓ and φε in Ω− . Now φML ∈ C (R )
+                                                                                                 d
+                                                                           ∞
+and, by properties of mollifiers (see, e.g., [23, §C.4, Theorem 6]), φε ∈ C (D) (where D is the set
+on which φε needs to be defined). Therefore, if φ±                3
+                                                     Γ are both C up to the boundary then so is φ.
+                    ±
+    The functions φΓ are both defined in terms of the distance function. Since Γ is assumed to be
+C 3 in the statement of Lemma 4.1, the result about the differentiability of the distance function
+used in the proof of Theorem 4.2 above implies that φ±                 3
+                                                          Γ are both C up to the boundary.
+
+
+Checking A2–A4 for φ+ . Using the expression for the gradient in (n, s)-coordinates, equation
+(4.4), and the definition of φ+
+                              Γ , equation (4.9), we find that
+
+                                        ∇φ+                  e+
+                                          Γ (n, s) = (CΓ + n)bn (s).                            (4.15)
+
+Therefore, on Γ (i.e. n = 0), ∇φΓ = CΓ b  e+n = CΓ n, which is part of the first requirement of A2.
+                      +
+Next, noting that ∇φΓ satisfies the conditions for its derivative to be given by (4.6), we have that
+                                                                  !
+                                                 1         0
+                               D 2 φ+
+                                    Γ (n, s) =                      .                         (4.16)
+                                                 0 (C1+nΓ +n)κ(s)
+                                                            κ(s)
+
+
+(We postpone checking the other requirements in A2, i.e. that ∇φ and ∆φ are continuous across
+Γ, to after we have found ∇φ−          2 −
+                              Γ and D φΓ .)
+    Turning to A3, we see that the definitions of φML , (4.10), and φ+ , (4.8), imply that if n ≥ R
+then φ+ = 12 r2 . Thus, for A3 to hold, we need to relate R to the radius of BR . Let dΩ− :=
+maxx,y∈Γ |x − y| (i.e. dΩ− is the diameter of Ω− ). Since we are assuming that the origin is inside
+Ω− ,
+                                     n(x) < |x| < n(x) + dΩ− ,                                 (4.17)
+and thus                                        
+                                        BR+dΩ− ⊃ x : n(x) ≤ R .                                 (4.18)
+
+
+                                                           27
+Therefore, if R ≥ R + dΩ− , then φ+ = 21 r2 in a neighbourhood of |x| = R.
+   Moving to A4, we first prove that D2 φ+           2
+                                            Γ and D φML are both ≥ 1 in Ω+ . Indeed, looking at
+the (2,2)-element of D2 φ+
+                         Γ , given by (4.16), as a function of n ∈ [0, ∞), and writing (CΓ + n)κ(s)
+as CΓ κ(s) − 1 + (1 + nκ(s)), we see that if CΓ κ(s) ≥ 1 for all s then the (2,2)-element is smallest
+when n = ∞ and its value is one. If CΓ κ(s) < 1 for some s then the (2,2)-element is smallest when
+n = 0 and its value is CΓ κ(s). Therefore,
+                                             D 2 φ+
+                                                  Γ ≥ min(1, CΓ κ∗ ),
+
+and so the choice CΓ = 1/κ∗ gives D2 φ+Γ (x) ≥ 1 for all x ∈ Ω+ . The definition of φML , (4.10),
+implies that ∇φML (x) = x and hence D2 φML = I.
+    Using the uniform convexity of φ+                              +
+                                    Γ and φML , we now show that φ is uniformly convex if R is
+large enough,
+Lemma 4.3 (φ+ is uniformly convex if R is large enough) Given δ > 0 there exists an R0
+such that, for all R ≥ R0 , D2 φ+ (x) ≥ (1 − δ) for all x ∈ Ω+ ∩ BR
+Proof. From (4.18) above, we only need to show that, given δ > 0 there exists an R0 such that,
+for all R ≥ R0 , D2 φ+ ≥ (1 − δ) for all x ∈ Ω+ ∩ {n ≤ R}, and then we set R0 = R0 + dΩ− .
+    Differentiating twice the definition of φ+ , equation (4.8), yields that
+  D2 φ+ = χR D2 φ+             2       2     +                      +
+                 Γ + (1 − χR )D φML + D χR (φΓ − φML ) + 2∇χR ⊗s (∇φΓ − ∇φML ),                  (4.19)
+where
+                                                  ai bj + aj bi
+                                         (a ⊗s b)ij :=          .
+                                                        2
+From the fact that D2 φ+           2
+                        Γ (x) and D φML (x) are both ≥ 1 for all x ∈ Ω+ , we see that the first two
+terms of (4.19) are ≥ 1. We now need to show that the third and fourth terms are o(1) as R → ∞,
+which gives the assertion. Equation (4.17) implies that
+                                         r = n + O(1)        as n → ∞
+and simple geometry gives us that
+                                                      
+                                                      1
+                                      e+
+                                 er = b
+                                 b     n +O                    as n → ∞.
+                                                      n
+Using these asymptotics in the definitions of φ+                                   +
+                                               Γ and φML and the expressions for ∇φΓ (4.15) and
+∇φML , we find that
+                             φ+Γ (x) − φML (x) = O(n)   as n → ∞,                         (4.20)
+                            ∇φ+
+                              Γ (x) − ∇φML (x) = O(1)               as n → ∞.                    (4.21)
+Using (4.20) and the fact that
+                                        
+                  1         n(x)        1
+ D2 χR (n(x)) = 2 D2 χ             =O                       as R → ∞, uniformly for x ∈ Ω+ ∩ {n ≤ R},
+                 R           R          R2
+we obtain the following bound on the third term in (4.19),
+                                      
+   2            +                      1
+ D χR (n(x))(φΓ (x) − φML (x)) = O          as R → ∞, uniformly for x ∈ Ω+ ∩ {n ≤ R}. (4.22)
+                                       R
+Using (4.21) and the fact that
+                                        
+                                     1
+              |∇χR (n(x))| = O                as R → ∞, uniformly for x ∈ Ω+ ∩ {n ≤ R},
+                                     R
+we obtain the following bound on the fourth term in (4.19),
+                                              
+                                               1
+ ∇χR (n(x)) ⊗s (∇φ+  Γ (x) − ∇φ ML (x)) =  O        as R → ∞, uniformly for x ∈ Ω+ ∩ {n ≤ R}.
+                                               R
+                                                                                           (4.23)
+Using (4.22) and (4.23) in (4.19) then proves that D2 φ+ (x) ≥ (1 − o(1)) as R → ∞, uniformly for
+x ∈ Ω+ ∩ {n ≤ R}.
+
+
+                                                       28
+Checking A2–A4 for φ− . By the discussion about the (n, s)-coordinate system in §4.1 and
+Parts (ii) and (iii) of Theorem 4.2, given any x ∈ Ω− \ MΩ− there exist (n, s) such that x = (n, s)
+in the orthogonal coordinate system defined by Γ, and n ∈ (0, 1/κ(s)). The definition of φ−
+                                                                                          Γ , (4.12),
+and the analogues of (4.4) and (4.6) for Ω− then imply that
+                                   ∇φ−                   e−
+                                     Γ (n, s) = (−CΓ + n)bn (s),                                (4.24)
+and                                                                   !
+                                                   1        0
+                                 D 2 φ−
+                                      Γ (n, s) =        (CΓ −n)κ(s)       .                     (4.25)
+                                                   0     1−n κ(s)
+
+Therefore, on Γ (i.e. n = 0) ∇φΓ = −CΓ b    e−
+                                             n = CΓ n, which fulfils part of A2. To check the final
+requirement of A2, namely that ∇ · Z = ∆φ is continuous across Γ, note that equations (4.16) and
+(4.25) imply that                                   
+                                               1 0
+                            D 2 φ−
+                                 Γ (0, s) =             = D 2 φ+
+                                                               Γ (0, s),
+                                               0 CΓ
+and so ∆φ is continuous (being a particular linear combination of elements of the matrix).
+   For the uniform convexity condition, A4, we need to show that there exists a θ > 0 such that
+D2 φ− (x) ≥ θ for all x ∈ Ω− . Our first step is to show that D2 φ− Γ (x) ≥ 1 for all x ∈ Ω− \ MΩ− .
+Writing (CΓ − n)κ(s) as CΓ κ(s) − 1 + (1 − nκ(s)), we see that if CΓ κ(s) ≥ 1 then the smallest
+value of the (2,2)-element of D2 φ−
+                                  Γ as a function of n ∈ [0, 1/κ(s)) is one, occurring when n = 0. If
+CΓ κ(s) < 1 then the smallest value is zero, occuring when n = CΓ ; this corresponds to the quadratic
+term in φ−                                                            −
+          Γ “kicking in too soon” and making the derivative of φΓ in the b      e−
+                                                                                 n direction positive.
+                                                  2 −
+The choice CΓ = 1/κ∗ therefore ensures that D φΓ (n, s) ≥ 1 for all s and for all n ∈ (0, 1/κ(s)).
+   The next step is to prove that φε is uniformly convex.
+Lemma 4.4 (φε is uniformly convex) With φε defined by (4.14), D2 φε (x) ≥ 1 for all x ∈ D
+(where D is the set defined by (4.13)).
+   We assume this result for the moment and use it to prove uniform convexity of φ− .
+Lemma 4.5 (φ− is uniformly convex if ε is small enough) Given δ > 0 there exists an ε0 >
+0 such that, for all ε ≤ ε0 , D2 φ− (x) ≥ (1 − δ) for all x ∈ Ω− .
+Proof of Lemma 4.5. Differentiating twice the definition of φ− , equation (4.11), yields that
+     D 2 φ− = χ − D 2 φ−                          −                         −
+                                  2       2
+                                                                                     
+                       Γ + 1 − χ− D φε + D χ− φΓ − φε + 2∇χ− ⊗s ∇φΓ − ∇φε .                  (4.26)
+
+Now D2 φ− Γ (x) ≥ 1 for all x ∈ Ω− \ MΩ− , and so certainly for all x ∈ supp χ− = {n : 0 ≤ n ≤
+2n0 /3}. Furthermore, Lemma 4.4 implies that D2 φε (x) ≥ 1 for all x ∈ D = supp(1 − χ− ). These
+two facts imply that the first two terms in (4.26) are ≥ 1 for all x ∈ Ω− .
+   We now prove that the third and fourth terms of (4.26) are o(1) as ε → 0. Since D2 χ− and
+∇χ− have support only in {n : n0 /3 ≤ n ≤ 2n0 /3}, it is sufficient to prove that φε → φ−        Γ and
+∇φε → ∇φ−    Γ  as  ε →   0 on  this set.  These limits follow from the   facts that φ −
+                                                                                       Γ ∈  C(Ω − ) and
+∇φ−Γ  ∈ (C(Ω  − \  {n : n ≥ n 0 }))d
+                                     using a standard property  of mollifiers, namely that if U is open
+and f ∈ C(U ) then fε → f uniformly on compact subsets of U (e.g. [23, §C.4 Theorem 6]).
+
+All that remains is to prove Lemma 4.4, i.e. that φε is uniformly convex.
+
+Proof of Lemma 4.4.        We split the proof up into two cases: (i) Bε (x) ∩ MΩ− = ∅, and (ii)
+Bε (x) ∩ MΩ− 6= ∅.
+    In Case (i), we differentiate under the integral sign in the expression for φε in (4.14) in which
+the x-dependence under the integral sign is in φ−                                        −     2
+                                                                                         R ∈ C (Ω− \
+                                                 Γ ; this is allowed since, from above, φΓ
+                                                  2 −
+MΩ− ). Using the facts that (with CΓ = 1/κ∗ ) D φΓ (x) ≥ 1 for all x ∈ Ω− \MΩ− and Bε (x) ηε (x−
+y) dy = 1 in the resulting expression shows that D2 φε ≥ 1.
+    In Case (ii), we begin by recalling from Theorem 4.2 that MΩ− is a tree with finitely many
+vertices and edges. Following [14], we introduce the terminology that a vertex with degree ≥ 3 is
+a bifurcation point, and a vertex with degree equal to one is a terminal point.
+    If Bε (x) ∩ MΩ− 6= ∅ then there are now three different cases:
+
+
+                                                   29
+    1. there are no bifurcation points or terminal points of MΩ− in Bε (x),
+
+    2. there are no bifurcation points of MΩ− in Bε (x), but at least one terminal point,
+    3. there is at least one bifurcation point of MΩ− in Bε (x) (and possibly also terminal points).
+We first consider Case 1 and then show afterwards how Cases 2 and 3 can be reduced to the first
+case. We let Σ := MΩ− ∩ Bε (x) and differentiate under the integral sign in the expression for
+φε in (4.14) in which the x-dependence under the integral sign is in ηε . Since ∂xi ηε (x − y) =
+−∂yi ηε (x − y), we find that
+                                            Z
+                             ∂i ∂j φε (x) =   φ−
+                                               Γ (y)∂i ∂j ηε (x − y) dy,                   (4.27)
+                                                   Bε (x)
+
+where, to avoid an excess of notation, we have omitted the x- or y-dependence from the derivatives,
+but highlight that on the left-hand side they are in x, and under the integral on the right-hand
+side they are in y.
+    Our plan is to integrate the right-hand side of (4.27) by parts to move the differentiation from
+ηε to φ−                                2 −
+        Γ , and then use the fact that D φΓ (x) ≥ 1 for all x ∈ Ω− \ Σ. Let Σ divide Bε (x) into B
+                                                                                                       +
+       −                                                         +
+and B , and let ν be the unit normal to Σ pointing into B . In order to apply the divergence
+theorem in B + and B − we need some information about the smoothness of Σ. Theorem 4.2 and
+the fact that we are in Case 1 above imply that Σ is analytic; thus ∂B ± are Lipschitz and applying
+the divergence theorem in B ± is allowed by, e.g., [40, Theorem 3.34]. Integrating by parts (and
+recalling that ν points into B + ), we have that
+ Z                                  Z                               Z
+        −                                   −
+      φΓ (y)∂i ∂j ηε (x − y) dy = −     ∂i φΓ (y)∂j ηε (x − y) dy −   ν i (y)φ−
+                                                                              Γ (y) ∂j ηε (x − y) ds(y)
+    B+                                    B+                                   Σ
+
+(the integral over ∂B + ∩ ∂Bε (x) equals zero as ηε is zero here). A similar result holds for the
+integral over B − (with the sign of the integral over Σ reversed), and thus, since φ− Γ is continuous
+across Σ,        Z                                       Z
+                        φ−
+                         Γ (y)∂ i ∂ j η ε (x − y) dy = −   ∂i φ−
+                                                               Γ (y)∂j ηε (x − y) dy,           (4.28)
+                    Bε (x)                                       Bε (x)
+
+where ∂i φ−
+          Γ (y) in the integral on the right-hand side is understood piecewise.
+    Integrating by parts again we have that
+Z                                     Z                            Z
+                                                                      − +
+        ∂i φ−
+            Γ (y)∂ j η ε (x−y) dy = −   ∂j ∂i φ −
+                                                Γ (y)η ε (x−y) dy−    ∂i φΓ (y) − ν j (y)ηε (x−y) ds(y),
+ Bε (x)                                   Bε (x)                                   Σ
+                                                                                                         (4.29)
+and then putting (4.27), (4.28), and (4.29) together we obtain that
+                    Z                               Z
+                               −
+                                                       − +
+     ∂i ∂j φε (x) =     ∂j ∂i φΓ (y)ηε (x − y) dy +    ∂i φΓ (y) − ν j (y)ηε (x − y) ds(y),              (4.30)
+                      Bε (x)                                     Σ
+
+
+where ∂j ∂i φ−
+             Γ (y) in the first integral on the right-hand side is understood piecewise.
+   If we can show that
+                        − +
+                        ∂i φΓ (y) − ν j (y) ξ i ξ j ≥ 0 for all ξ ∈ Rd and y ∈ Σ,                        (4.31)
+
+                                                       2
+Rthen, using this in (4.30) along with the facts that Dy φ(y) ≥ 1 for all x ∈ Ω− \ Σ, ηε ≥ 0, and
+        η (x − y) dy = 1, we find that
+  Bε (x) ε
+                               Z                                          Z
+                Dx2 φε (x) ≥            Dy2 φ(y)ηε (x − y) dy(y) ≥                 ηε (x − y) dy = 1,
+                               Bε (x)                                     Bε (x)
+
+which is the result.
+   We now prove that the inequality (4.31) holds. Since y is in Σ and is not a bifurcation point
+then there exist (n1 , s1 ), (n2 , s2 ) such that, in (n, s)-coordinates, y = (nj , sj ), j = 1, 2, with n1 = n2
+
+
+                                                            30
+but s1 6= s2 . Let (0, s1 ) be the closest point on Γ to y on the + side of Σ, and (0, s2 ) be the closest
+point on Γ to y on the − side of Σ. The expression for ∇φ−      Γ , (4.24), implies that
+                      − +
+                                                        e−         e−
+                                                                           
+                      ∂i φΓ (y) − ν j (y) = −(CΓ − n1 ) bn (s1 ) − bn (s2 ) i ν j (y).
+
+Since n1 ≤ CΓ (as n1 ≤ 1/κ(s1 ) and CΓ = 1/κ∗ ) it is sufficient to prove that
+
+                         e−         e−
+                                            
+                         bn (s1 ) − bn (s2 ) ⊗ ν(y) ≤ 0     for all y ∈ Σ,                          (4.32)
+
+in the sense of quadratic forms. Recall that ν(y) is the unit normal vector to Σ at y that points
+into B + , and let τ (y) be a unit tangent vector to Σ at y (there are two possible choices for τ ,
+but which one we choose will not matter in what follows). Recall that if a ⊗ b ≤ 0 and B is an
+orthogonal matrix then Ba ⊗ Bb ≤ 0. Therefore, since ν(y) and τ (y) are orthonormal for every
+y ∈ Σ, we can verify that (4.32) holds for a given y ∈ Σ by working in the {ν(y), τ (y)} basis. We
+find that the inequality (4.32) will hold if
+                          e−          e−
+                                              
+  (a) the component of b    n (s1 ) − bn (s2 ) in the ν(y) direction is ≤ 0, and
+
+                          e−          e−
+                                              
+  (b) the component of b    n (s1 ) − bn (s2 ) in the τ (y) direction equals zero.
+
+Since ν points into B + , (a) holds. Furthermore, since (0, s1 ) and (0, s2 ) lie on the circle with centre
+y, the definition of MΩ− and elementary geometry imply that the tangent line to Γ at (0, s1 ) is
+the reflection of the tangent line to Γ at (0, s2 ) in the tangent line of Σ at y; this implies that (b)
+holds.
+    We have now proved the result for the first of the three cases outlined above. Case 2 can be
+reduced to Case 1 by extending Σ continuously so that the extended curve divides Bε (x) into two
+parts. Since φ−            −
+                Γ and ∇φΓ are continuous across the extension, the argument proceeds as before.
+For Case 3, first extend Σ at all terminal points as in Case 2. This extended curve now divides
+Bε (x) into a finite number of pieces (≥ 3), and the argument in Case 1 for two pieces generalises
+in an obvious way.
+
+4.4    Modifications needed to the above arguments in 3-d
+The definition of φ in 3-d is exactly the same as the definition in 2-d given in §4.2 (i.e. equations
+(4.8)–(4.14)). Indeed, φ±Γ are defined only in terms of the distance function, φML only in terms of r,
+and φε only in terms of φ− Γ and ηε , and thus all these quantities are well-defined when d = 3. The
+only difference is that we now define κ∗ and κ∗ to be the maximum and minimum of the principal
+curvatures respectively. (Recall that, given x ∈ Γ, the two principal curvatures at x are such that
+the curvature of any 1-d curve on Γ passing though x lies between the principal curvatures.) As
+in the 2-d case we choose CΓ = 1/κ∗ .
+    In the proof of Lemma 4.1 for d = 2 in §4.3 we used the (n, s)-coordinate system defined by Γ
+to verify that
+              −                    −
+  (i) ∇φ+                    +
+        Γ = ∇φΓ = CΓ n and ∆φΓ = ∆φΓ on Γ (this gave Condition A2), and
+                                        2 −
+ (ii) D2 φ+
+          Γ (x) ≥ 1 for all x ∈ Ω+ and D φΓ (x) ≥ 1 for all x ∈ Ω− \ Σ (this was needed for
+      Condition A4).
+The rest of the argument in §4.3 that φ satisfies Condition A is valid both in 2-d and in 3-d.
+Indeed, the only other part of the argument that depended on the dimension was the proof of
+Lemma 4.4 (the uniform convexity of φε ). This proof relied on the results about the geometry of
+the medial axis in 2-d given in Theorem 4.2. An appropriate analogue of Theorem 4.2 holds in
+the 3-d case. Indeed, the analogue of Part (i) of Theorem 4.2 in 3-d is that, roughly speaking, if
+Γ is piecewise analytic (i.e. is the finite union of analytic surfaces) then MΩ− is also piecewise
+analytic; see [13, Theorem 2.1 and Corollary 2.1] for a more precise statement of this result and its
+proof. The analogue of Part (ii) is that MΩ− has the same homotopy type as Ω− , and thus if Ω−
+is simply connected then so is MΩ− (i.e. every closed curve on MΩ− can be continuously shrunk
+down to a point); see [36]. Finally, Part (iii) of Theorem 4.2 holds in 3-d as well as in 2-d. Using
+
+
+                                                    31
+this information about the geometry of MΩ− , we can generalise the proof of Lemma 4.4 from 2-d
+to 3-d in a straightforward manner.
+    Therefore, to prove that φ defined in §4.2 satisfies Condition A when d = 3, we only need to
+shows that (i) and (ii) above hold. As in the 2-d case, we do this in coordinate systems defined by
+Γ, but now these will only be local to each x, instead of well-defined in all of Ω+ or Ω− \ MΩ− .
+Indeed, whereas in 2-d it is straightforward to construct orthogonal coordinate systems for all
+of Ω+ and Ω− \ MΩ− , in 3-d it is not. However, for (i), given an x ∈ Γ we can construct an
+orthogonal coordinate system defined by Γ in a neighbourhood of that x and calculate ∇φ±             Γ (x)
+and D2 φ± Γ (x) in this coordinate  system;  for (ii), given an x  ∈ Ω + or Ω − \ M Ω−   we can construct
+an orthogonal coordinate system defined by Γ in a neighbourhood of that x and calculate D2 φ± (x)
+in this coordinate system.
+    We now give the details of the coordinate systems that we use in Ω+ . Given a point P in Ω+ ,
+let r0 be the position vector of the closest point on Γ to P (this is unique since Ω− is convex).
+Introduce a coordinate system on Γ in a neighbourhood of r0 with coordinates (s, t) such that
+∂r0 /∂s and ∂r0 /∂t are unit vectors in the principal directions at r0 (and are hence orthonormal).
+(If r0 is an umbilical point, i.e. Γ is locally spherical at r0 , then just chose (s, t) such that ∂r0 /∂s
+and ∂r0 /∂t are orthonormal tangent vectors.) Let n(s, t) be the outward-pointing unit normal
+vector, and defined κ1 (s) and κ2 (t) by
+
+                   ∂ 2 r0                                       ∂ 2 r0
+                          (s, t) = −κ1 (s) n(s, t)    and              (s, t) = −κ2 (t) n(s, t)
+                   ∂s2                                           ∂t2
+respectively. By the definition of the principal directions, κ1 (s) and κ2 (t) are the principal cur-
+vatures. Our definitions of κ∗ and κ∗ imply that κ∗ ≤ κ1 (s), κ2 (t) ≤ κ∗ , and the fact that Ω− is
+convex implies that κ∗ ≥ 0. We then have that
+                    ∂n                 ∂r0                      ∂n                 ∂r0
+                       (s, t) = κ1 (s)     (s, t)     and          (s, t) = κ2 (t)     (s, t)            (4.33)
+                    ∂s                 ∂s                       ∂t                 ∂t
+(compare to (4.3)).
+   The position vector, r, of P can then be expressed as
+
+                                       r(n, s, t) = r0 (s, t) + n n(s, t),
+
+where, as before, n = dist(r, Γ). The definition of the basis vectors and the relations in (4.33)
+imply that
+                                           ∂r
+                          e+
+                           n (n, s, t) :=     (n, s, t) = n(s, t),
+                                           ∂n
+                                          ∂r                           ∂r0
+                          es (n, s, t) :=    (n, s, t) = 1 + n κ1 (s)       (s, t),
+                                          ∂s                            ∂s
+                                          ∂r                          ∂r0
+                          et (n, s, t) :=    (n, s, t) = 1 + n κ2 (t)      (s, t),
+                                          ∂t                            ∂t
+and thus
+                   ∂r                   ∂r                                          ∂r
+           hn :=      = 1,     hs :=       = 1 + n κ1 (s),         and      ht :=      = 1 + n κ2 (t).
+                   ∂n                   ∂s                                          ∂s
+
+Since the coordinate system is orthogonal, everything goes through as in the 2-d case, with
+                                          1 ∂ψ +  1 ∂ψ       1 ∂ψ
+                                 ∇ψ =         e +       es +       et
+                                         hn ∂n n
+                                              b         b          b
+                                                  hs ∂s      ht ∂t
+for scalar functions ψ : Ω+ → R, and
+                                             ∂vn                           
+                                                ∂n          0        0
+                                                        n
+                                                       v ∂hs
+                                   Dv =         0     hs ∂n         0      
+                                                                  v n ∂ht
+                                                 0          0     ht ∂n
+
+
+
+                                                       32
+for vector fields v : Ω+ → Rd such that v s = v t = 0 and v n is a function of n only. The coordinate
+system in Ω− is analogous, except that now hs = 1 − n κ1 (s) and ht = 1 − n κ2 (t). Therefore,
+for a given (n, s, t), the coordinate system breaks down when n = 1/ max(κ1 (s), κ2 (t)), and so the
+earliest breakdown is at n = 1/κ∗ .
+    Performing the 3-d analogues of the 2-d calculations in §4.3, we see that (as in the 2-d case) (i)
+            −                          −                                                     2 ±
+∇φ+                            +
+    Γ = ∇φΓ = CΓ n and ∆φΓ = ∆φΓ on Γ, and (ii) the choice CΓ = 1/κ∗ ensures that D φΓ ≥ 1
+in Ω+ and Ω− \ MΩ− .
+
+
+5     Nonexistence of a Z satisfying either Condition A or Con-
+      dition B for nonconvex Ω−
+In this section, we show that if Ω− is nonconvex, then the condition that Z = CΓ n on Γ (Condition
+A2 or B2) and the nonnegativity condition on ∂i Zj (Condition A4 or B4) cannot be satisfied
+simultaneously. We restrict our attention to C 2 domains since both Conditions A and B assume
+this smoothness of Γ.
+Lemma 5.1 If Ω− is a bounded C 2 domain that is nonconvex then there does not exist a real-
+valued Z ∈ (C 1 (Ω+ ∩ BR ))d , for any R such that Ω− ⊂ BR , satisfying both
+    • Z = CΓ n on Γ for some constant CΓ > 0, and
+    • ∂i Zj (x)ξ i ξ j ≥ 0 for all ξ ∈ Rd and x ∈ Ω+ ∩ BR .
+Proof. Since Ω− is nonconvex and C 2 , there exists a one-dimensional curve Γ∗ ⊂ Γ that has
+negative curvature. That is, if Γ∗ := {r0 (s) : a ≤ s ≤ b} and κ(s) is defined by (4.1) then there
+exists a constant κ0 < 0 such that κ(s) ≤ κ0 for all s ∈ (a, b).
+    The idea of the proof is to lift Γ∗ off Γ in the normal direction, calculate the derivative of the
+length of the lifted curve with respect to the distance from Γ in two different ways (one using the
+curvature, the other using the fact that Z = CΓ n on Γ) and reach a contradiction.
+    Let r(s; ε) := r0 (s) + εn(s), and thus {r(s; ε) : a ≤ s ≤ b} is the curve Γ∗ lifted outwards in the
+normal direction by ε. This definition and the expression (4.3) for dn/ds imply that
+                            dr          dr0        dn                dr0
+                               (s; ε) =     (s) + ε (s) = 1 + εκ(s)       (s),
+                            ds          ds         ds                 ds
+and so
+                                                        2
+                                            dr                         2
+                                               (s; ε)       = 1 + εκ(s) .                            (5.1)
+                                            ds
+Let I(ε) denote the length of {r(s; ε) : a ≤ s ≤ b}, i.e.
+                                               Z b
+                                                   dr
+                                      I(ε) :=          (s; ε) ds.
+                                                a ds
+
+The equation (5.1) implies that, for sufficiently small ε,
+                                             Z b
+                                                           
+                                     I(ε) =       1 + εκ(s) ds,
+                                                        a
+
+and thus                                Z b
+                              dI
+                                 (0) =      κ(s) ds ≤ κ0 (b − a) < 0.                                (5.2)
+                              dε         a
+    On the other hand, since Z = CΓ n on Γ,
+                                                                 
+                                 r(s; ε) = r0 (s) + ε CΓ Z r0 (s) .                                  (5.3)
+To condense notation, let xj denote the j-th component of r0 . Differentiating (5.3) to obtain
+dr/ds, we find that
+                            2
+                dr                                           dxi     dxj
+                   (s; ε)       = 1 + 2 ε CΓ ∂i Zj r0 (s)         (s)     (s) + O(ε2 )   as ε → 0.
+                ds                                            ds      ds
+
+                                                            33
+Using this in the definition of I(ε) yields
+                    Z b                    Z b               Z b
+                          dr                                                       dxi     dxj
+           I(ε) =            (s; ε) ds =         ds + ε CΓ         ∂i Zj r0 (s)         (s)     (s) ds + O(ε2 ),
+                     a    ds                a                 a                     ds      ds
+
+and thus                                         Z b
+                                dI                                     dxi     dxj
+                                   (0) = CΓ            ∂i Zj r0 (s)         (s)     (s) ds.
+                                dε                a                     ds      ds
+The facts that (i) ∂i Zj (x)ξ i ξ j ≥ 0 for all ξ ∈ Rd and x ∈ Ω+ ∩ BR and (ii) CΓ > 0 then imply
+that (dI/dε)(0) ≥ 0, contradicting (5.2).
+
+Remark 5.2 (Can one of Conditions A and B be satisfied when Ω− is only convex
+(as opposed to uniformly convex)?) In Lemma 4.1 we constructed a Z (equal to the gradient
+of a scalar function φ) satisfying Condition A when Ω− is a uniformly convex domain, and we
+just showed in Lemma 5.1 above that there does not exist a Z satisfying either Condition A or
+Condition B when Ω− is nonconvex.
+    The task remains to construct a Z (either the gradient of some function φ or otherwise) satis-
+fying either Condition A or Condition B when Ω− is a smooth convex domain (i.e. with Γ allowed
+to contain straight line segments). In 2-d such a Z was essentially constructed in Ω+ by [48, §4];
+indeed, (in the notation of that paper) the extension of the vector field l to B c satisfies the parts of
+Condition B that concern Ω+ . Given this fact, one might ask why we did not use the construction
+of [48, §4] in §4. The reason is that the construction of Z for uniformly convex domains in §4
+is such that the 2-d version generalises almost immediately to 3-d, but this is not the case for the
+construction in [48, §4].
+
+
+6    Conclusion: identities for the Helmholtz equation
+In this conclusion we attempt to place this paper’s use of Morawetz’s identities into a wider context.
+We do this with the following two diagrams, Figures 1 and 2, which contrast the properties and
+uses of Green’s identity with those of Morawetz’s identities.
+    We make the following two remarks regarding Figure 2.
+    (i) The k-explicit bounds in A2 are for the interior impedance problem, i.e. the problem of
+finding u such that ∆u + k 2 u = −f in Ω− and ∂u/∂n − iηu = g on Γ for given f , g, and η
+(with η ∈ R \ {0}). For this problem, one can use the multiplier Z · ∇u + αu (i.e. β = 0 in
+Zu) and, furthermore, in all the references in the figure ([41], [18], and [29]) Z is chosen to be
+x. The resulting identity is then equivalent to adding the Rellich identity with multiplier x · ∇u
+(introduced by Rellich in [52]) to Green’s identity multiplied by α, and this is how this method of
+obtaining bounds was understood in [41], [18], and [29]. Note that the analogue of these bounds
+for the time-harmonic Maxwell equations was obtained in [30, Theorem 4.6], [43, Theorem 5.4.5]
+using the Maxwell analogue of the x · ∇u + αu multiplier; see [43, §5.3]. (The review in [10, §5.3.2]
+contains more discussion of these results and these multipliers.)
+    (ii) To obtain the results in A1, A2, and B, one needs a vector field Z in the domain where
+the PDE is posed (since the identity is applied in this domain). In contrast, to obtain the integral
+equation results, C1 and C2, one needs a vector field in both the interior and exterior domains (i.e.
+Ω− and Ω+ ). This is because (as we discussed in §1.5–1.6 and saw in §3) the identity is applied in
+both Ω− and Ω+ .
+
+
+Acknowledgements
+The authors thank Alex Barnett (Dartmouth College), Frederic Chazal (INRIA Saclay), L. Edward
+Fraenkel (University of Bath), Zydrunas Gimbutas (New York University), Ivan Graham (Bath),
+Acyr Locatelli (Bath), Carlo Mantegazza (Scuola Normale Superiore di Pisa), and Catalin Turc
+(New Jersey Institute of Technology) for useful discussions.
+   E.A.S and V.P.S were supported by the UK Engineering and Physical Sciences Research Council
+(EPSRC) grant EP/F06795X/1, and E.A.S also by grant EP/1025995/1.
+
+
+                                                             34
+                                            
+       Green’s identity: v ∆u + k 2u = ∇ · v∇u − ∇u · ∇v + k 2uv
+          When v = u, non-divergence terms on the right-hand side are not single-signed.
+
+
+ A. Difficult to prove k-explicit                    B. Variational (i.e. weak) formulations
+    bounds for Helmholtz problems.                      of Helmholtz problems are not
+                                                        coercive for large k.
+
+
+                                              C. Only prove boundary integral equations are
+                                                 coercive up to a compact perturbation (see §1.4).
+
+Figure 1: The consequences of Green’s identity for the analysis and numerical analysis of the
+Helmholtz equation.
+
+
+
+
+                                         
+      Morawetz’s identities: Zv ∆u + k 2u = ∇ · [ . . . ] + . . . ,
+                  where Zv = Z · ∇v − ikβv + αv
+                        (when v = u these are equations (2.1), (2.3)).
+
+         When v = u, non-divergence terms on the right-hand side are single-signed.
+                      (under non-negativity condition on ∂i Zj ).
+
+
+
+
+A1. Can prove k-explicit                             B. New coercive variational formulations of
+    bounds for exterior                                 exterior Dirichlet and interior impedance
+    Helmholtz problems:                                 problems: [44].
+    [47], [46].
+
+A2. Can prove k-explicit                         C1. New coercive boundary integral equation for
+    bounds for interior                              exterior Dirichlet problem (equation (1.34)): [58].
+    impedance problem:
+    [41], [18], [29].
+                                        C2. Coercivity of standard boundary integral equation for
+                                            exterior Dirichlet problem: this paper.
+
+Figure 2: The consequences of Morawetz’s identities for the analysis and numerical analysis of the
+Helmholtz equation.
+
+
+References
+ [1] I. M. Babuška and S. A. Sauter. Is the pollution effect of the FEM avoidable for the Helmholtz
+     equation considering high wave numbers? SIAM Review, pages 451–484, 2000.
+ [2] B. Beckermann, S. A. Goreinov, and E. E. Tyrtyshnikov. Some remarks on the Elman estimate
+     for GMRES. SIAM Journal on Matrix Analysis and Applications, 27(3):772–778, 2006.
+ [3] T. Betcke, S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and M. Lindner. Condition num-
+     ber estimates for combined potential boundary integral operators in acoustics and their bound-
+
+
+                                                35
+    ary element discretisation. Numerical Methods for Partial Differential Equations, 27(1):31–69,
+    2011.
+
+ [4] T. Betcke, J. Phillips, and E. A. Spence. Spectral decompositions and non-normality of
+     boundary integral operators in acoustic scattering. IMA J. Num. Anal. to appear, 2014.
+ [5] T. Betcke and E. A. Spence. Numerical estimation of coercivity constants for boundary integral
+     operators in acoustic scattering. SIAM Journal on Numerical Analysis, 49(4):1572–1601, 2011.
+
+ [6] Y. Boubendir and C. Turc. Wave-number estimates for regularized combined field boundary
+     integral operators in acoustic scattering problems with Neumann boundary conditions. IMA
+     Journal of Numerical Analysis, 33(4):1176–1225, 2013.
+ [7] O. Bruno, T. Elling, and C. Turc. Regularized integral equations and fast high-order solvers
+     for sound-hard acoustic scattering problems. International Journal for Numerical Methods in
+     Engineering, 91(10):1045–1072, 2012.
+ [8] L. A. Caffarelli and A. Friedman. The free boundary for elastic-plastic torsion problems.
+     Transactions of the American Mathematical Society, 252:65–97, 1979.
+ [9] S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and M. Lindner. Condition number esti-
+     mates for combined potential boundary integral operators in acoustic scattering. Journal of
+     Integral Equations and Applications, 21(2):229–279, 2009.
+[10] S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and E. A. Spence. Numerical-asymptotic
+     boundary integral methods in high-frequency acoustic scattering. Acta Numerica, 21(1):89–
+     305, 2012.
+
+[11] S. N. Chandler-Wilde and P. Monk. Wave-number-explicit bounds in time-harmonic scatter-
+     ing. SIAM Journal on Mathematical Analysis, 39(5):1428–1455, 2008.
+[12] S. N. Chandler-Wilde and E. A. Spence. Coercive modifications of the double-layer potential
+     operator on Lipschitz domains. In preparation, 2014.
+[13] F. Chazal and R. Soufflet. Stability and finiteness properties of medial axis and skeleton.
+     Journal of Dynamical and Control Systems, 10(2):149–170, 2004.
+[14] H. I. Choi, S. W. Choi, and H. P. Moon. Mathematical theory of medial axis transform. pacific
+     journal of mathematics, 181(1):57–88, 1997.
+[15] D. Colton and R. Kress. Integral Equation Methods in Scattering Theory. John Wiley & Sons
+     Inc., New York, 1983.
+[16] M. Costabel. Boundary integral operators on Lipschitz domains: elementary results. SIAM
+     J. Math. Anal., 19:613–626, 1988.
+[17] M. Costabel. Some historical remarks on the positivity of boundary integral operators. In
+     O. Steinbach M. Schanz, editor, Boundary element analysis: mathematical aspects and appli-
+     cations, Lecture notes in Applied and Computational Mechanics, pages 1–27. Springer, 2007.
+[18] P. Cummings and X. Feng. Sharp regularity coefficient estimates for complex-valued acoustic
+     and elastic Helmholtz equations. Mathematical Models and Methods in Applied Sciences,
+     16(1):139–160, 2006.
+
+[19] V. Domı́nguez, I. G. Graham, and V. P. Smyshlyaev. A hybrid numerical-asymptotic boundary
+     integral method for high-frequency acoustic scattering. Numerische Mathematik, 106(3):471–
+     510, 2007.
+[20] S. C. Eisenstat, H. C. Elman, and M. H. Schultz. Variational iterative methods for nonsym-
+     metric systems of linear equations. SIAM Journal on Numerical Analysis, pages 345–357,
+     1983.
+
+
+
+                                                36
+[21] H. C. Elman. Iterative Methods for Sparse Nonsymmetric Systems of Linear Equations. PhD
+     thesis, Yale University, 1982.
+[22] S. Esterhazy and J. M. Melenk. On stability of discretizations of the Helmholtz equation.
+     In I. G. Graham, T. Y. Hou, O. Lakkis, and R. Scheichl, editors, Numerical Analysis of
+     Multiscale Problems, volume 83 of Lecture Notes in Computational Science and Engineering,
+     pages 285–324. Springer, 2012.
+[23] L. C. Evans. Partial differential equations. American Mathematical Society Providence, RI,
+     1998.
+[24] W. D. Evans and D. J. Harris. Sobolev embeddings for generalized ridged domains. Proceedings
+     of the London Mathematical Society, 3(1):141–175, 1987.
+[25] R. L. Foote. Regularity of the distance function. American Mathematical Society, 92(1), 1984.
+[26] M. Ganesh and S. Hawkins. A fully discrete Galerkin method for high frequency exterior
+     acoustic scattering in three dimensions. Journal of Computational Physics, 230:104–125, 2011.
+[27] D. Gilbarg and N. S. Trudinger. Elliptic partial differential equations of second order. Springer
+     Verlag, 2001. Reprint of the 1998 edition.
+[28] I. G. Graham, M. Löhndorf, J. M. Melenk, and E. A. Spence. When is the error in the h-BEM
+     for solving the Helmholtz equation bounded independently of k? preprint, 2013.
+[29] U. Hetmaniuk. Stability estimates for a class of Helmholtz problems. Commun. Math. Sci,
+     5(3):665–678, 2007.
+[30] R. Hiptmair, A. Moiola, and I. Perugia. Stability results for the time-harmonic Maxwell
+     equations with impedance boundary conditions. Mathematical Models and Methods in Applied
+     Sciences, 21(11):2263–2287, 2011.
+[31] G. C. Hsiao and W. L. Wendland. A finite element method for some integral equations of the
+     first kind. Journal of Mathematical Analysis and Applications, 58(3):449–481, 1977.
+[32] G. C. Hsiao and W. L. Wendland. Boundary integral equations, volume 164 of Applied Math-
+     ematical Sciences. Springer, 2008.
+[33] N. Kuznetsov, V. G. Maz’ya, and B. R. Vainberg. Linear water waves: a mathematical
+     approach. Cambridge University Press, 2002.
+[34] M. N. Le Roux. Equations intégrales pour le probleme du potentiel électrique dans le plan.
+     C. R. Acad. Sci. Paris Sér. A, 278:541–544, 1974.
+[35] Y. Y. Li and L. Nirenberg. The distance function to the boundary, Finsler geometry, and
+     the singular set of viscosity solutions of some Hamilton-Jacobi equations. Communications
+     on Pure and Applied Mathematics, 58(1):85–146, 2005.
+[36] A. Lieutier. Any open bounded subset of Rn has the same homotopy type as its medial axis.
+     Computer-Aided Design, 36(11):1029–1046, 2004.
+[37] C. Mantegazza and A. C. Mennucci. Hamilton-Jacobi equations and distance functions on
+     Riemannian manifolds. Applied Mathematics and Optimization, 47(1):1–26, 2003.
+[38] S. Marburg. Six boundary elements per wavelength: is that enough? Journal of Computational
+     Acoustics, 10(01):25–51, 2002.
+[39] V. G. Maz’ya. On the steady problem of small oscillations of a fluid in the presence of
+     a submerged body. Proceedings of the Sobolev’s Seminar No. 2, Novosibirsk: Institute of
+     Mathematics, Sibirian Branch, Acad. Sci. USSR. (In Russian), pages 57–79, 1977.
+[40] W. McLean. Strongly elliptic systems and boundary integral equations. Cambridge University
+     Press, 2000.
+
+
+                                                 37
+[41] J. M. Melenk. On generalized finite element methods. PhD thesis, The University of Maryland,
+     1995.
+[42] R. B. Melrose and M. E. Taylor. Near peak scattering and the corrected Kirchhoff approxi-
+     mation for a convex obstacle. Advances in Mathematics, 55(3):242 – 315, 1985.
+[43] A. Moiola. Trefftz-discontinuous Galerkin methods for time-harmonic wave problems. PhD
+     thesis, Seminar for applied mathematics, ETH Zürich, 2011.
+[44] A. Moiola and E. A. Spence. Is the Helmholtz equation really sign-indefinite? SIAM Review,
+     page to appear, 2014.
+[45] C. S. Morawetz. The decay of solutions of the exterior initial-boundary value problem for the
+     wave equation. Communications on Pure and Applied Mathematics, 14(3):561–568, 1961.
+[46] C. S. Morawetz. Decay for solutions of the exterior problem for the wave equation. Commu-
+     nications on Pure and Applied Mathematics, 28(2):229–264, 1975.
+[47] C. S. Morawetz and D. Ludwig. An inequality for the reduced wave operator and the justifi-
+     cation of geometrical optics. Communications on Pure and Applied Mathematics, 21:187–203,
+     1968.
+[48] C. S. Morawetz, J. V. Ralston, and W. A. Strauss. Decay of solutions of the wave equation
+     outside nontrapping obstacles. Communications on Pure and Applied Mathematics, 30(4):447–
+     508, 1977.
+[49] J. Nečas. Les méthodes directes en théorie des équations elliptiques. Masson, 1967.
+[50] J. C. Nédélec. Acoustic and electromagnetic equations: integral representations for harmonic
+     problems. Springer Verlag, 2001.
+[51] J. C. Nédélec and J. Planchard. Une méthode variationnelle d’éléments finis pour la résolution
+     numérique d’un probleme extérieur dans R3 . Revue française d’automatique, informatique,
+     recherche opérationnelle, 7(R3):105–129, 1973.
+[52] F. Rellich. Darstellung der Eigenwerte von ∆u + λu = 0 durch ein Randintegral. Mathema-
+     tische Zeitschrift, 46(1):635–636, 1940.
+[53] K. F. Riley, M. P. Hobson, and S. J. Bence. Mathematical methods for physics and engineering:
+     a comprehensive guide. Cambridge University Press, 2nd edition, 2002.
+[54] R. T. Rockafellar. Convex analysis. Princeton Univ Press, 1970.
+[55] S. A. Sauter and C. Schwab. Boundary Element Methods. Springer-Verlag, Berlin, 2011.
+[56] E. A. Spence. Bounds on acoustic layer potentials via oscillatory integral techniques. preprint,
+     2013.
+[57] E. A. Spence. Wavenumber-explicit bounds in time-harmonic acoustic scattering. preprint,
+     2013.
+[58] E. A. Spence, S. N. Chandler-Wilde, I. G. Graham, and V. P. Smyshlyaev. A new frequency-
+     uniform coercive boundary integral equation for acoustic scattering. Communications on Pure
+     and Applied Mathematics, 64(10):1384–1415, 2011.
+[59] O. Steinbach. Numerical Approximation Methods for Elliptic Boundary Value Problems: Fi-
+     nite and Boundary Elements. Springer, New York, 2008.
+[60] O. Steinbach and W. L. Wendland. On C. Neumann’s method for second-order elliptic systems
+     in domains with non-smooth boundaries. J. Math. Anal. Appl., 262:733–748, 2001.
+[61] W. A. Strauss. Dispersal of waves vanishing on the boundary of an exterior domain. Com-
+     munications on Pure and Applied Mathematics, 28(2):265–278, 1975.
+[62] L. N. Trefethen and M. Embree. Spectra and pseudospectra. Princeton University Press,
+     Princeton, NJ, 2005.
+
+
+                                                   38
+

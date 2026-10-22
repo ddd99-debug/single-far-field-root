@@ -1,0 +1,30 @@
+# Fresh whole A08 nonauthor reconstruction and source check
+
+Native bounded pharos sub ONLY. Same activation20261014T075449Z, originalT007:54:49.309805UTC,reserve17:54:19.309805UTC,ALLSTOP17:54:49.309805UTC. Targetnaturalreturn16:40UTC; launcherbackstop4200sec boundedbyremainingclock/quota. SixactualactorsINCLUDINGrootops/verifier/waitingauthors. ZERO fact_submit,helpers,children,workerdispatch,Goal/model/accountchange,Git,privateworkermemory,C064,otherprojects,physicalcounterpair/newdata.5percentquotareservebinds. Mathematicswrittenreasoning; anyessentialcomputationonlypharos compute DEFAULT NEW computation files, no bare script. No newstage/automaticfollowup. OutputONLY stages/20261014T075449Z/independent/A_relative_source_01/.
+
+Read current MAIN_INSTRUCTIONS, fixed PROBLEM/GUIDANCE and current taskpacket relevantfullscope first. This is one complete intermediate source/method theorem review; not a final generalCB review, not independentdiscovery. Main owns all allocations. ExistingN10 actualrank-onearcprobe andB10 solewholeendpointnative review are distinct; do notduplicate them.
+
+## Firewall and actual object
+
+FIRST read authors/A/round08/STATEMENT.md in full and necessary accepted input statements/carrying proof interfaces. Reconstruct the asserted mechanism yourself and freeze a full exact pre-proof reconstruction+hash with actual timestamp BEFORE opening A08 PROOF/SOURCE_COMPARISON/WHOLE/RESULT/naturalreport, old A05 comparison,MAIN28/29, oranyotherA review. Task andstatementexposureisexplicit; neverclaimblinddiscovery. Listwhatcannotyetbereconstructed. Only afterfreeze compare the ENTIRE author mathematicalobject, notjustitsRESULT orselectedlemmas. Preserveallversionsandrealexposure.
+
+A08 finalstatement9809B,PROOF21416B,SOURCE_COMPARISON21964B; definitionsinACCEPTED_SOURCE_INTERFACE10482B. WHOLE80179B SHAe9fa6bd3c8ff6caa07a589007c885ea62bc1fcfe74aea7895cc635b7072f6780 additionally containsfullsourceledger,failedtests,result. CheckactualhashesagainstCONTENTS.sha256. ReviewfullS/P/sourcecomparisonandcarrieddefinitionsasONE mathematicalobject. No nativeacceptancecurrently. NativeN43fact is unrelatedscope; generalN/X/CB/SCOPEN.
+
+## Independent obligations
+
+1. Reconstruct originalzeroextension LW=q1delta1-q2delta2 forcompactW, preservingownfluids/hiddencomponents. CheckfullL|W|=B+Lambda, uniformmeasurebounds,allcriticalinteriorzeros,positive-areatracezeros/common-tangentcontacts,combinedslopeformulas,transverseedgesandactualnormals. No unstatedfiniteperimeter/coarea/Kato hypothesis.
+2. Reconstruct thecompletephasepositivepartfamily,constantsinfirstandsecondFourierharmonics,zero-tracekink andnonzero-tracesignedsource,H2=W²/|W| includingfullnodalK2. Checkdemodulation'sfulldrift,wholeactualp,q expressions,andnonlinearGreendefect. Whole-source realcosinepotentialuse mustpaycontinuity/diagonalpairings.
+3. UnderEXACTacceptedorthogonalnowhere-zero-twistD0/Pzero geometry, checkactualsignedcollars,twoactualrealoriginsn<m,allforcedtailsandfreeconstants; scalaramplitudelossofmixedsign; fullsecondharmonicrescaling forEVERYpositiveevenn<m. Inparticular internalnodalraydelta/delta-prime termsare onlydistributionalscalinglimits,notunscaledmeasures. Checkfiniteangularsum,wallparities,origin2,4and2,6evaluationsandtheentirefixed-plane/cutoffpayment.
+4. Reconstruct thewholemixedsourcekernelasymptotic, notonlyprincipalnotation. TheimaginarySUM whenlambda=-1 muststay; samewallcancellation andBOTHcrossblocks; completehigherconormalTaylorremainders; near/middle/farregions andparity-basedbounds. Does eacherrorreallyremainO(epsilon^(n+m+2)) uniformlywhilethelogcoefficientisretained? Verifyactualsignedbulkidentityandallunitplane/hiddenfluidterms. A global entire-testidentitydoesnotapplyto nonlinear/cutofftests.
+5. Compareexactlywithaccepted19b530 R_nm+p_nm=0 andD9C0-8C9=0. Sourceperiodsallfreeconstants remain. Theauthorclaimiscompleteconditionalnecessaryidentity/methodevaluation, notoppositesignorPzeroexclusion. CheckthatnothingassertsnoveltyforoldA05log oroldnestedcosineremainder.
+
+## Accepted interfaces and reading scope
+
+Use fact_search/get. edce6d1507222d53 own-fluidregularity/layers/zeroextension (fullstatement,carryingproof0-2);4cd51a75ed22d09d compactrelativesource/hiddenfluidpart6,proof7;e134fee5ad2d6fa8 lawfulcommonjetsandactualphaseentrance;ca96da6a801f83a9 actualtwophasesource/conormalcomponent, NOTarawcoefficientrerun;19b5305b7bbd1e8b wholefiniteperiodandactualsourceconsumer; a47c11bc04d476f2 nestedamplitude/positivepartMETHOD ONLY, itsnestinghypothesesnotimportedforW. Newcheckerreadsowncarryinginterfaces; acquiredraw323KBdoesnotmeanread. Full acceptedstatement andactualsourceconsumer sufficewhenlargealgebratheoremusedonlyasinterface; exposewhichread. Ifnativegetterfailsuseauthorizedcompletebaseline/nativeandknownmainbindings, stateexactaccesslimit, don'trepeatfailedcallsorpatchschema.
+
+Everyexternalstandardtheoremusedneedsprecisestatement,originaltheorem/page/versionandactualhypothesischeck. InspectTao2009Notes12Theorem24compactRieszcaseandcarryingproof ifimported. Verifyload-bearing inheritedPDEsourcesbyrelevantrole, no blanketancestralrewriting. Primarysourcesonly; acquirednotread; don'tcreditauthor'sreadingasyours. RetainwithdrawnLiu warning.
+
+## Return
+
+SaveRECONSTRUCTION_FROZEN,REPORT,GAPS,SOURCE_AUDIT,READING_EXPOSURE_LEDGER,RESULT,INDEX andexacthashes. Reportactualmathgaps withlocations/minimalcorrection; complete scopedpassifjustified. Gradegenuineprogress using skill againstoldcompensating-sourceobstacle; acceptancecountsnotprogress. Mainwilldecideanylaternativecall. No submissionorautomaticfollowup. Returnnaturallyandrecordactualtiming. Ifclock/quotainterrupts,savewholepartialworkandexplicitunread/unresolvedparts, neverceremonialpass.
+

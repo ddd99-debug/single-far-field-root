@@ -1,0 +1,9 @@
+# Existing sub57 — independent one-chain assumption audit
+
+Your architecture report is adopted as the basis of stage11n's new X_KNOWN_REFERENCE_GEOMETRIC_CONSUMER task. Native8608529be8cf69c6 is now accepted (read full S and b11 184059Z report). Do not repeat the complete b10 independent review or inspect an active n20 proof.
+
+One narrower independent audit: is ANY global geometric control of unknown B actually needed by the accepted proof's first-field global consumer once complete local two-wall/exposure assumptions and a known-D bound are fixed? Trace each occurrence of the second chain, the common enclosing ball and B outside the local tube through the full original P/Q propagation/Green/DtN/unit-plane comparison. Distinguish statement assumptions from actual proof use. The candidate refinement would enclose the complete material D only, with no B confinement step. Identify exact lines where this succeeds or fails; if it fails, give the indispensable B use rather than a blanket conservative requirement.
+
+Use your already-read complete local/global modules and original author proof; native current complete proof has only source appendix added, verify identity before reusing prior reading. Native860/ab6/e069, your architecture and C070 scope card are sources. No new mathematical theorem/fact; this is assumption and dependency audit. Check Phi/Psi distinction, fixed W and actual path clearance, every mode, beta, original load, hidden fluid, and no global second-field equality. C093–95 full common sources remain a benchmark. Worker n20 owns the new complete proof and final constants; you may flag a concrete obstruction but do not duplicate its derivation.
+
+Output control/launch-20261021/X_ONE_CHAIN_ASSUMPTION_AUDIT.md with a source-line dependency table and exact recommendation, ADVICE ONLY. No new actors/Goal/gate/math computation/private memory/root edits/physical constructions. Finish this bounded native assignment.

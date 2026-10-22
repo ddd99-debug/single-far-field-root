@@ -1,0 +1,12 @@
+# C090 errors and repairs
+
+1. Draft V1 used a0 for the coercive reference form and then intended it as the zero-graph physical form in one perturbation inequality. Both independent reviewers identified the literal notation collision. Draft V2 and frozen req1 rename the reference a_ref and compare a_g to physical A0. No submitted bytes had been dispatched; no service mathematical rejection occurred.
+2. Draft V1 called preservation of positive Hausdorff distance positive separation of the compact sets. Final req1 explicitly says Hausdorff distance; crossing obstacles are allowed. Both nonauthors requested this clarification.
+3. Initial task table carried a rough creation minute range although the spawn result exposes only canonical task_name. The current table uses creation_utc=null and the actual post-spawn clock as an observation bound. Initial table/events remain preserved and the correction is append-only. No child ID or count was invented.
+4. One targeted rg call passed wildcard filenames directly on Windows and returned an OS123 syntax error. The repaired call used rg -g filters over exact directories and located the historical proofs/errata. This is an operational search error, not missing mathematics.
+5. One broad memory-search display contained embedded historical proofs and was truncated. It was not accepted as a proof read; exact relevant files were subsequently read via targeted paths. No hidden/private transcript access occurred.
+6. Source/tool limitations: existing pypdf import unavailable; existing Poppler used without installation. Kress–Paivarinta full body retrieval returned an internal error; BMLL final publisher body unavailable. Preprint proof and full CLL text were read; no unavailable theorem imported.
+
+7. Final prepared proof §8.1 reused W for the Weingarten map although §6 W is a scalar coefficient. PHYSICS identified and ANALYSIS confirmed this notation collision. Before any fresh dispatch the exact previous S/P/request/binding were preserved in prepared_versions/v1; current proof explicitly writes (D_Γν)τ. No mathematical service rejection or extra request occurred.
+
+8. ANALYSIS final binding script first used a missing-underscore expected substring and then hit GBK stdout encoding when printing Greek symbols. Both failures are preserved in that reviewer folder. The corrected exact comparison and existing-interpreter UTF8 stdout rerun completed; no mathematical input changed and no mathematical rejection occurred.

@@ -1,0 +1,33 @@
+# stage11a — whole strong-analytic oblate full-fiber integration
+
+execution_backend: PHAROS. Same U1 share released by naturally completed r2b27. Main has read your full222040Z report and r2b27's full223614Z timestamped report (identical complete packet report), complete final consumer statement, and sub55's full new actual-forward review. No gate authorized in this task; finish one complete author object and natural round report. Do not automatically continue or submit modules separately.
+
+## Fixed problem and current picture
+
+Read fixed PROBLEM and current GUIDANCE: each previously fixed k>0,d, one coefficient-one exp(ikd.x), all original smooth CB obstacles and complete complex FF4. Current overall allocation3C+3U, uniqueness N2/X1. Accepted c9b870abbc056ca4 establishes a specified strong-analytic neighborhood of each fixed sphere against EVERY legal competitor;536348d713ad1b11 does so for each fixed axial prolate reference. These are not generalCB or all-C1-small-analytic results. The new oblate mechanism is substantive because the focal disk has positive capacity: C043 small-capacity exit is replaced by an independent whole-body H1 budget plus actual nonzero physical face jump and fixed-height filling energy. Preserve old exact ellipsoid uniqueness and all C029/C043/C137/C139/C140/C142 credits.
+
+## One complete deliverable
+
+Integrate your entire actual-forward result with r2b27's entire conditional consumer to prove an unconditional strong-analytic oblate full-fiber theorem. For EVERY fixed k,d,c,a,s with a,s>0 and axial reference aligned with d, select a finite angular complex width S and epsilon>0 before g and before B. For every real g holomorphic on a neighborhood of closure(Q_S), ||g||_S<epsilon, the whole D_g is legalCB and its fullFF4 fiber among ALL original legalCB B is {D_g}. No B analyticity, closeness, capacity, response bound, topology, location or size premise. No arbitrary fixed-width claim, no all-C1-small-analytic class, no nonaxial or generalCB conclusion.
+
+Inputs are COMPLETE UNVERIFIED AUTHOR PROOFS, not accepted predecessors:
+- F: workers/stage11a/results/launch-20261021/N_OBLATE_ACTUAL_FORWARD/; GMc8afab7059f0d46d; S40753679059552014477dccbf6281bc60a7a96f21bd77cc8c7a3ed757b464600; P8664636928513447f96397b8af5567adaf71c6ca322958a5a9737c15dc7b49fe. FullP1043 includes allm inverse/load, entire global physical domain, two face charts and internally reconstructed actual jump.
+- C: workers/stage11r2b/results/launch-20261021/N_OBLATE_POSITIVE_CAPACITY_CONSUMER/; GM260f8d5dae37b449; Scfc921ae76324b8d9d6f3d2cae7f1e5c4a2b55636a66bff8a85696dbf0482e4f; P06f998d104c1c95e845b38fba2af23fa89db3408d73c6f0c221e0df9e0115499. FullS551/P1935 internally reproduce complete Z budget and O jump modules, plus all-B geometric consumer. Only f0504a2b98a31670 parts2/4 native premise; exact C142 C0–C4 and ambientC1map paid internally. Its only independent assumptions are F1–F5 in S_CONSUMER.md, now supplied by F.
+
+Read all carrying content and independently check the interfaces. Preserve whole proofs internally in a self-contained candidate; no external predecessor IDs for unverified GMs, no summary substitutes for Z/O or localization. Retain exact original-source/review bindings. Complete module blocks may be included unchanged with precise line/byte reuse map; any duplicate normalization must preserve the full argument and be documented. Do not split into smaller submissions or treat helper advice as a fact.
+
+## Crucial parameter/domain interface
+
+Main and sub55 agree on the fixed-height order; see N_OBLATE_FORWARD_WHOLE_INDEPENDENT_REVIEW.md and N_POSITIVE_CAPACITY_FIXED_HEIGHT_ARCHITECTURE.md. First fixed reference/source budget, then reference annulus and jump, then delta>0 forcing slice energy>C_B², then thinner confocal core. Use F's one global physical domain containing ALL R3 minus the disk. The consumer's entire compact Acal, including ell=s+2+1/a, may exceed F's finite separated rectangle. P8 global outgoing Green gluing, not P7 alone, covers it. Only after Acal is frozen choose sufficiently small tau inside that domain, also <=tau_geom. H_g restriction supplies F1–F5 and m(e)=C e with same physical H0. WidthS may already be fixed by reference; epsilon can shrink last. Never demand arbitrary prescribed tube width or identify the two physical disk faces.
+
+The all-B localization, known-wall division, complete axis fibers, finite proper projections, joint margins, actual accessible patch and fixed connected fluid paths must remain in C's complete proof. Z must concern every individually smooth B confined to core, with no capacity-small/Mosco/convergence hypothesis. No deletions of hidden fluid, no assumed B confinement. Physical H1 zero extension then fills whole observation cylinder despite B and yields contradiction.
+
+## Reports and independent read
+
+sub55 fully read F and its sources and found no carrying gap, ADVICE_ONLY. It has not yet read C's entire new integration. Its existing whole Z/O reading is reusable only with exact identity. Main is continuing that same U2 helper on complete consumer/integrated interfaces; you may read its public return once it lands, address any concrete issues transparently and preserve pre-fix bytes/diff. Do not wait indefinitely for a helper before doing independent integration. Stop at a complete published author result/report; main decides single gate only after whole independent reading and source identities are settled.
+
+## Materials and failed shortcuts
+
+F/C SOURCE_SCOPE, SELF_AUDIT, CHANGE_REUSE_MAP, exact historical actual reviews; sub55 forward and Z/O whole-review cards. Nativef0504 parts2/4 strong reference criterion/full-hidden reduction; native536 strong prolate theorem retains own scope. C043phase032 mass/mask/two-source mechanism and C137 full original load/inverse are credited foundations. Mere zero volume is not zero capacity; split physical faces are not one ambient field; strong forward budget cannot assume desired B exclusion. Do not add a second gate, computation or new route.
+
+Write results/launch-20261021/N_OBLATE_FULL_FIBER/ with final complete S/P, RESULT, SOURCE_SCOPE, SELF_AUDIT, whole reuse/integration and exact bindings, full native proof_attempt publication and exact readback, natural timestamped report. New mathematics AUTHOR_UNVERIFIED until native verifier. No fact_submit in this assignment, new actor, model/account/Goal/root/truth changes, private sibling memory, other-project/C158 reading or outward publishing. Mathematical computation is not needed; if one becomes necessary, explain the framed need and use only pharos compute/default with artifacts in computation/, never bare scripts.

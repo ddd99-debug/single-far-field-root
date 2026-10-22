@@ -1,0 +1,13 @@
+# U1 — precise geometry separating the convex candidate from general N
+
+Native sub55, same U1 share. Main fully read N_SPATIAL_CONTINUATION_PRIMARY_INTERFACE.md. Preserve Colton's conditional harmonic-to-Helmholtz transfer and planar missing-Cauchy theorem; no ready general-analytic proof task follows. b19 naturally completed an AUTHOR_UNVERIFIED convex-domain/C0 near-sphere consumer, a49597edbc8a3010. U2/r2n independently reconstructs the WHOLE proof. Do not duplicate that audit.
+
+Bounded architecture/source question: identify exactly what geometric compactness convexity supplies and whether a materially broader independently checkable class could supply it without assuming the desired source bound/no-second-wall conclusion. Read b19 S/RESULT/SOURCE_SCOPE and only needed proof passages for this structural question, not an endorsement or substitute theorem.
+
+Test the tempting replacement 'inner material star-shaped, no uniform inner ball/curvature.' Distinguish radial nontrapping, response bound, actual capacitary Mosco closure and a fixed limit wall. Thin radial filaments/angular oscillations/positive measures/hard barriers are distinct. Do not invent physical matched pairs from relaxed domains. Read at most TWO primary carrying passages if needed; existing uniform-cone/Lipschitz results retain their constants and are subcases, not general CB progress.
+
+Compare bounded and amplified N branches already retained in accepted5548, a29 reaction architecture and current actual two-resonant-cavity C probe. Does convexity supply an independent source/domain input? What precisely remains when material/boundary/own-fluid connectedness hold only at finite index? Do not discard hidden limiting cavities or deduce connected limit exterior from CB. Where a broader class fails, identify the missing interface; do not perform a worker's theorem/counterexample derivation.
+
+Deliver control/launch-20261021/N_CONVEX_TO_GENERAL_GEOMETRY_INTERFACE.md: compact table of geometric hypotheses, exact primary support, both-branch consumer, existing countertest, and at most ONE ready worker question only if new evidence warrants it. A documented no-ready-probe result is useful; generic 'need new idea', more reference-body instances or same passive matrix are not. Historical reviewed credit remains; unknown is not false.
+
+Current3C3U/N2X1 and sibling boundaries remain. No gate, computation, extra actor, private memory, root/GM/truth/Goal/model/account edit, other project/C158 or external messaging/publication. Advice/source card only, exact personal reading credit, natural completion.

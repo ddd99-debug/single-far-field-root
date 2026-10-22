@@ -1,0 +1,13 @@
+# 恢复原缺失C084-R3：完整原对重组的正面机制与CB接口
+
+原生sub58接续，ADVICE_ONLY。main已全文读X_periodic_spectral_structure报告，停止无入口的Hill/有限隙转移，不重派下一有限阶。现在处理用户特别担心的“历史有效结果被遗漏”的具体旧缺文件条目：X_HISTORY_AUDIT末尾仍记录当时C084_R3_STATEMENT不存在；ops已非覆盖修复，本次真正读回而不是继续沿缺文件摘要。
+
+准确来源materials/task_packet/SOURCE_MAP.json R034/R035，固定commit5afeef3da02a27edf671e3b35f90083fd504ec03；同一本项目materials/research_archive/research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_125/CB_NEXT_03/topology_T030/candidate002/priors/C084_R3_{PROOF,STATEMENT}.md。已补齐by-id及history-preservation副本。R034 proof SHA b6f872f68bcd01a0e5a6ce881bc9a15778786ec68cedd71d7d81b979dfc12667；R035 statement SHA15c035e5eed6c9981aef0d977ac2ccfc61448c3fea51b99e0bfcfcdb63c4202d。两件全文读，约24KB+5KB，不只看首段。
+
+问题是恢复正面机制而非默认重审：原同数据对按filled union的完整连通分量重组，所有真实背景材料/完整hidden域/原plane照射保留，能产生多少实际同数据对象、其严格假设和字段是什么？原完整source w_alpha/monodromy/gluing怎样付账？准确查其原审查链或作为T030前件的实际接受范围；正文的作者pending标题不一定是最终状态，但没有实际review证据也不能冒称已原审。只在本项目固定镜像/已给路径查，不看其他项目或运行，别整库重证。
+
+再对照当前e069的原CB材料重叠与完整边界，说明该机制此时是退化为单filled分量、仍有可用背景分离，还是能对新X图给严格增量。主代理已读statement前24行，看到它明确保留共同物理背景、不能删去并改作free plane；不要只以“不直接证明CB”结束，须解释正面构造/源分解怎样影响当前完整源、hidden差场和候选普适断言。
+
+你不构造任何新physical pair；只读取、恢复及比较已存在的合法数学机制。C093—C095也保留真实共同远源，和本重组机制应精确比较，不假设两者同一对象。若没有新CB桥，明确说明已解决机制及真正未付接口，不因无新fact而判旧结论错。
+
+固定PROBLEM/GUIDANCE/UNIQUENESS_ONLY；无actor/fact_submit/数学计算/私有记忆/共享控制或外部发布。只写control/launch-20261021/RESTORED_C084_RECOMBINATION_INTERFACE.md，约2000字+原来源/审查/真读范围。它将由main写入history ACK、ROUTES与共享记忆。一般X架构另由sub57承担，不重复其任务。

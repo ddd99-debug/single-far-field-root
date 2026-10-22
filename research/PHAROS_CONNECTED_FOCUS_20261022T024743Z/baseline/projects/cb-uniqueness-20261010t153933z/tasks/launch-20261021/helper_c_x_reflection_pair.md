@@ -1,0 +1,27 @@
+# C3 — original-plane counterexample via a reflected CB pair
+
+ADVICE ONLY, same native sub57 C3 share after natural completion of the C049/C050 card. No additional actor, verifier, Goal, model or account. The human now explicitly authorizes half the research for original counterexamples; old physical-construction bans are superseded. Read current PROBLEM and GUIDANCE. Fixed k,d precede geometry; incidence is exactly p=exp(ik d.x), coefficient one, full complex FF4. Seek two distinct complete legal CB obstacles, not an auxiliary field or disconnected example.
+
+## State and preserved successes
+
+Main read your COMPLETE C_X_ACTUAL_MULTIMODE_SEED_REUSE.md including the source ledger. C050 genuinely pays actual-plane loading, full Schur/Gram response and two independent real phases. Preserve these successes and both C049/C050 endpoint exclusions. Your specific fixed interior crossing candidate fails its full actual circle trace; do not repeat this candidate, retune one radius, or substitute another unmotivated mode. Existing single-common-core/CK card remains advice; it did not pay a physical seed or general hidden-fluid identity.
+
+New accepted 9c6765dbbdd8695f: in every smooth CB isotopy class at each fixed k,d, actual conormal transversality is open dense (also relative smooth C^m, m>=6), and these shapes have no X competitor. Both strict-N directions and exceptional X remain. This is not a universal exclusion and perturbation changes measured data. Accepted e069ec44db95bf21 supplies exhaustive original-pair N/X and prohibits a common exposed open wall patch for distinct matching CBs. Fetch their complete statements when used. Neither result implies that an intentionally exceptional symmetric-response construction is impossible.
+
+## One new construction architecture
+
+Choose a reflection J in a plane through a chosen origin parallel to d, so p(Jx)=p(x). Seek one nonsymmetric finite smooth CB D such that B=JD is distinct and its actual scattered far field is J-even. Exact covariance then makes F_B(theta)=F_D(Jtheta); hence a J-even full F_D would give an original counterexample. D and JD have the same volume, so a distinct matching pair cannot be strictly nested; the correct entrance would be X. Treat these assertions as elementary architecture to be checked, not new accepted facts.
+
+Determine whether this reduction gives a genuinely constructive entrance. Select a concrete connected nonplanar geometry family with no shared exposed open patches. Preserve the original full exterior problems: symmetry of a common unbounded branch does not identify the two fields on hidden fluid. The zero condition is the COMPLETE odd far-field component, not one scalar optical identity, one angular moment, or freely prescribed even outgoing density. At a symmetric trivial root D=JD, analyze whether a nonsymmetric branch can bifurcate at an actual scattering/shape degeneracy; retain the complete derivative, kernel, real-wall compatibility and nonlinear parity constraints. If first variation is injective, determine what it does and does not say about finite branches. Do not call absence of a bounded inverse surjectivity, or local isolation global impossibility.
+
+Work at architecture depth: identify the actual kernel mechanism needed for a branch, the exact remaining equation after the trivial symmetric branch is removed, and one concrete geometric family or global continuation domain. Decide whether any reviewed physical multiphase control supplies that mechanism while preserving parity constraints, or whether an independent full-function source restriction is still missing. Do not finish with a formal residual alone. If a known exact obstruction defeats this family, report its precise hypotheses and use it to reject this architecture rather than assert general C-X failure.
+
+## History and deduplication
+
+Start from your own C049/C050 card and existing C087_REQ3_REQ4_SCOPE_INTERFACE.md (especially REQ4-B). C087 already treats a reflected separated-ball pair and proves zero real scalar at the original plane despite NONmatching full data; it is a countertest to scalar parity criteria, not this construction. Its arbitrary-pair full source identity retains hidden branches. Read precise original passages only where this new parity mechanism actually depends on them. Check current GM and historical source index for earlier reflection-pair attempts before proposing a repeat. Preserve original reviewed scope, no blanket reproof. C093–C095 degree is useful only after a genuine section/full inverse/source margins exist. No C158 takeover or source reading outside this project.
+
+## Siblings and output
+
+C1 n24 owns finite-curvature nested toroidal seeds; C2 sub56 owns R019 auxiliary-entire to original-plane global continuation. Neither owns reflected X. U owns conormal genericity and uniqueness; do not turn this C share into a new genericity proof. Your output must assess a concrete original counterexample mechanism, including failure if demonstrated.
+
+Write control/launch-20261021/C_X_REFLECTION_PAIR_CONSTRUCTION_SCREEN.md, concise main mechanism and exact first unpaid independent input; put precise source reading in an appendix. Provide worker-ready whole construction probe only if there is an actual mechanism, not ceremonial reformulation. No fact_submit, GM/root edits, private worker memory, computation, new actors or outward publishing. Natural bounded completion; do not run an arbitrary maximum-time budget.

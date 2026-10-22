@@ -1,0 +1,15 @@
+# 一般X的下一分解：不再以有限阶周期或隐域同值替代全问题
+
+原生sub57接续，ADVICE_ONLY。main已全文读SPECTRAL_DOWNSTREAM_CONSUMER_AUDIT，采纳P/Q暂列有限技术边路、需pure-p独立比较的判断。sub56另做N新分解；你转一般X的独立架构思考，不重复其任务。
+
+固定PROBLEM/GUIDANCE/UNIQUENESS_ONLY。e069ec44db95bf21已付原CB的完整N/X入口；97a3c2ad3e87809a已付任意有理共同流体角的完整首共振行、全部强迫及两相过滤；全一般X仍缺实际源/核排除。现有X任务sub58只探正交nowhere-zero twist P=0的Hill/有限隙接口，不能让它代表全部角、twist零弧、平坦端点和多圈。
+
+先读X_HISTORY_AUDIT、X_THREE_SECTOR_EXTENSION_INTERFACE、X_OVERLAP_MONODROMY_INTERFACE、X_ACTUAL_FIELD_COVARIANCE、X_ALL_ANGLE_GREEN_INTERFACE、X_partial_jet_quantitative_transfer_20261021.md的完整结论/范围，以及当前ROUTES。事实使用准确native陈述，不默认重读所有旧证明。你要深思最多两条 materially different 的一般X分解：有原实际入口、有比X本身小的首探针、有具体可证伪的独立输入；不能只再交一份所有熟悉方法不适用的列表。允许没有成熟候选，但必须指出一个新的有限信息问题及其作用。
+
+共同失败须认真保留：完整三扇区局部flat诊断2c982早已存在，不是只缺一个扇区；两个单值场不给全路径/有限分支；hidden Delta不等于零；实全源Schur只是同数据重写；P=0周期积分不给点态对称或开片Cauchy；普通Green有限部0，奇异对偶留全部forcing；部分jet/低态flat不能借全场doubling获得upper control。不要重复下一q样本、下一有限origin、Goursat符号校正或臆测共用geometry。
+
+历史正面输入必须实际参与：C093—C095证明全局源照射/反馈可以自洽，凡普适source不可能断言须检查其准确模型；它没有本X暴露圈，不能假说反驳X本身。C136/C142先支付实际算子不变/全谱域再取得排除，是可借的架构而非一般假设。已有正确polyhedral反射、nowhere-analytic子类、全q递推都是可用范围，不需要重新证明。
+
+每个建议给完整量词、已解部分、真正新缺口、最先可核的机制与失败条件、会排除哪些X分支、其余怎样保持。不要靠未给的额外测量、incident derivatives或完整Green核；数学测试可用但必须保留其实际源代价。必要文献先原生检索/已有SURVEY去重，再只读一项有明确接点的原证明。
+
+只写control/launch-20261021/GENERAL_X_NEW_ARCHITECTURE.md，约2200字+真实来源。你是自由机制/架构助手，持续证明交worker；无actor/fact_submit/数学计算/私有记忆/共享控制/Goal修改或外部发布，不接管C158或物理构造。
