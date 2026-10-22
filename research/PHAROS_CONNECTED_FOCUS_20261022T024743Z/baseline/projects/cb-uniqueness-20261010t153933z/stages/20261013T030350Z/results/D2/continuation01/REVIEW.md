@@ -1,0 +1,15 @@
+# D2 continuation01 author audit
+
+Self-check only; not independent or native verification.
+
+1. **Spherical signs and FF4 normalization.** Recomputed j_l h_l'−j_l' h_l=i/(kR)², b_lm=−4πi^(l+1)bar(Y_lm(d))/(kR²h_l), and outgoing trace k i^(l+1)h_l Z_lm/(4π). The physical sphere area R² gives c=k/(16π²). Separately checked b_p and 2iB_Rp sum to bar(Z(d)); at j_l=0 only the former contributes.
+2. **Third-order derivative.** T=d·∇−ik annihilates the actual p and both T,K commute with L. For a⊥d, 𝒦t=η and 𝒦η=−t, so Z=−ik(w𝒦²F−2η𝒦F+tF), including Z(d)=−ikF(d). No angular derivative of the incident column is used.
+3. **Wall coefficient derivatives.** In ∂ν(Kh), the term (∂νX)·∇h and the mixed Hessian curvature combine into −∇Γκ·∇Γf. Thus the lower-left operator is −divΓ(κ∇Γ)−k²κ, not merely −κΔΓ. Composing the full Cauchy matrix twice retains every coefficient derivative. A flat-wall check gives ∇Γκ=−B_aν and the same sign.
+4. **Complex conjugations.** The wall scalar is ∫q bar(f₂). The sphere expression is 2ic∫F bar(Z)+bar(Z(d)). Integration by parts gives ∫F bar(Z)=−kP+ik(−M+(1/2)∫t|F|²), leading to Re L=2ckM−ck∫t|F|²+k Im F(d). The optical theorem Im F(d)=c||F||² produces the stated positive expression. The imaginary term is retained.
+5. **Optical theorem cross-check.** Substituting z=s in the same finite-sphere formula yields F(d)=2ic||F||²+bar(F(d)), consistent with the original source convention F(d)=−∫Γbar(p)q. This independently checks the sign of the incident term.
+6. **Nested normal orientation.** The shell normal is ν₊ on the outer wall and −ν₋ on the inner wall. Thus equal material-normal works give zero total shell flux; their common positivity does not imply a contradiction.
+7. **Localized source sign and correction.** From bar(χz)Lu−uLbar(χz)=−u bar(Cχ), the complete shell boundary is LΓ+, yielding ∫u bar(Cχ)=−LΓ+. The explicit outgoing zero-inner-trace correction is −χz. Uniqueness on the full original exterior proves it is the only such correction, without a shell inverse.
+8. **Hidden fluid.** Distributional divergence of 1_G J is (J·ν)δΓ; hence the relative current has the displayed two surface sources. Its weighted integration gives both material-difference integrals and the full hidden-fluid difference with the signs in C1.24. There is no asserted equality of fields in hidden fluid.
+9. **Scope/duplication.** Read G2 FRONTIER: its positive two-translation matrix is the common one already described by the task. This body uses a different polynomial-weighted third-order test and a surviving forward source. Read f8b statement part6 and proof§9 to check the known compensation limitation; no general novelty is claimed for Green conservation or cutoff invariance, and no accepted statement is resubmitted.
+
+No substantive gap was found in this self-check of the displayed implementation. This is not an assertion of accepted correctness. A two-wall separating sign remains absent; the derived obstruction has only the precise localization/correction scope stated in PROOF§6.

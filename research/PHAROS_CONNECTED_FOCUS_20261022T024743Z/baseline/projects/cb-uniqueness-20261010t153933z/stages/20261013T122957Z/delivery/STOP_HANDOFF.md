@@ -1,0 +1,17 @@
+# Prepared Stage10 closure handoff
+
+The single authorized Stage10 mathematical object is complete and accepted as49bf9327e2f93d1d. No second submission or further research is needed. This handoff does not mark general CB or the persistent Goal complete. General N/X/CB/SC remain OPEN.
+
+Use the existing nonmodel stage controller only. Exact native thread:01a1267c-131b-7d33-9e53-147512812cca. Actual successor Goal:ddcd5d7a-b27f-4124-8db4-a3fe1c405f47. Main read active Goal state without modifying objective, UUID, counters or budget. Original T0=2026-10-13T12:29:57.8941994Z; hard deadline15:29:57.8941994Z. A completion-triggered early stop is allowed by the current fixed task; it is not a clock reset or no-mature-input exit.
+
+The sole native review is terminal/correct, with no call inflight. Sub38 naturally exited before it. The integration author is completing its actual natural report. Main writes control/CLOSE_READY.json only after the final local report/index check. At that marker all new model reasoning must cease. Controller watches that exact marker and performs native Goal pause, scoped stop and actual process readback, then prepared nonmodel archive. Do not restart any author, helper, verifier or external automation.
+
+Current controller readiness: ops WATCHDOG_READY.json identifies nonmodel PID372 and original absolute deadline. Service8191 is project-owned and may stop after its terminal review. Old max37 is dead and must not be revived. Do not stop unrelated external conversations/processes. Rootops is the reserved control actor. Actual pause/shutdown completion is not claimed here before receipts; provider-side cancellation remains UNKNOWN unless observed.
+
+Local mathematics: exact accepted STATEMENT/PROOF, payload, actual graph, native get/receipt/verdict/full log and main binding are in delivery/. The final mathematical checkpoint is delivery/checkpoints/20261013T135323Z.md; CHECKPOINT.md is its current byte copy. BASELINE_USE, DEPENDENCIES, REVIEW, ROUTES, STATE_DELTA and N/X frontiers preserve scope. FULL_STAGE_OBJECT_INDEX and UNUPLOADED record actual hashes/publication evidence, with a final index refresh before CLOSE_READY. All16 new computation objects outside the stage have exact stage copies, checked in OUTSIDE_STAGE_NEW_MATH.json.
+
+Publication: ops owns Git writes. The 13:31 incremental commit/readback error is preserved in control/OPS_DELIVERY_NOTICE.md. Latest confirmed main-observed pointer was13:22UTC; final accepted bodies were not then read back. The prepared final archive script inventories all remaining current-stage bytes after actual stop and performs authenticated fixed-commit readback. Keep ARCHIVE_COMPLETE=PENDING until that actual receipt. Failure to upload does not authorize restarting model research. Preserve old Stage09 repaired archive and all earlier immutable versions.
+
+The Stage10 controller's prepared final archive template writes its own mechanical stop checkpoint; retain the full nine-section mathematical checkpoint unchanged alongside it. Native acceptance is not a novelty claim, a genericity result, a proof of nonempty D0 geometry, or general CB coverage. No next stage is authorized.
+
+Final main readback at 2026-10-13T13:58:28.533663+00:00: the complete natural report worker_report/max2/20261013T135551Z.md has now been read and copied exactly to NATURAL_AUTHOR_REPORT.md. It releases the terminal accepted call. Actual process presence and watchdog evidence are in control/MAIN_PRE_CLOSE_AUDIT.json; no process exit is inferred from the report.

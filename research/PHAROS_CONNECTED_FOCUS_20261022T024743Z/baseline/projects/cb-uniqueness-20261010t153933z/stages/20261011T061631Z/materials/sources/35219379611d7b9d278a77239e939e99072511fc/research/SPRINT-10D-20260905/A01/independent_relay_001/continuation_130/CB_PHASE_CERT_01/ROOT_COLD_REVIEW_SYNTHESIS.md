@@ -1,0 +1,7 @@
+# Exact evidence and noncarrying clarification
+
+Both immutable packet002 cold INITIAL_REPORTs return CERTIFIED_NUMERIC and report no unsupported carrying arrow. Each reviewer independently reproduced18 angular MODE records,18 radial MODE records and every aggregate result field apart from timestamps. R1 independently assembled the full angular residual including escaped degrees; R2 independently applied the differential polynomial operator, checked Hankel identities and every ordinary band entry. Both audited the complete analytic, physical and geometry chain. Their actual report/command/check bindings are retained.
+
+ROOT supports the scoped computer-assisted interval result after semantic proof/code review and those independent records. This is not fresh-service acceptance, Lean proof, canonical promotion, or original Goal completion.
+
+Packet002 clarifies the isqrt provenance without changing formula/code/data. Original packet001 remains. The separately recorded scaling clarification is that g_n*u is invariant under real rescaling of u; scalar g_n scales inversely. Reach denotes boundary/normal-collar reach. These were already checked in the cold reviews and add no carrying proof repair. The convenience geometry arithmetic script absent from packet002 is supplied elsewhere in the archived C material; its absence was not used as a theorem premise. Frozen packet bytes remain unchanged.

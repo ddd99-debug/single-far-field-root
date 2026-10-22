@@ -1,0 +1,23 @@
+// Operational byte binding only. No mathematical computation.
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const here=__dirname,project=path.resolve(here,'../../../../../');
+const get=n=>JSON.parse(fs.readFileSync(path.join(here,n),'utf8'));
+const unwrap=x=>x.structuredContent?.result??JSON.parse(x.content.find(y=>y.type==='text').text);
+const p=get('FACT_SUBMIT_REQUEST_NATIVE.json'),receipt=unwrap(get('FACT_SUBMIT_RESPONSE_NATIVE.json'));
+const f=unwrap(get('ACCEPTED_FACT_GET_NATIVE.json'));
+const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
+const copy=(s,t)=>{const b=fs.readFileSync(s);fs.writeFileSync(path.join(here,t),b);if(!b.equals(fs.readFileSync(path.join(here,t))))throw Error('copy mismatch');return b;};
+if(!receipt.accepted||!receipt.fact_id||Object.hasOwn(receipt,'write_error'))throw Error('not written acceptance');
+const log=copy(receipt.verify_log,'VERIFIER_LOG_COMPLETE.md'),logtext=log.toString('utf8');
+const report=JSON.parse(copy(path.join(path.dirname(receipt.verify_log),'verification.json'),'VERIFICATION_REPORT.json'));
+const graphPath=path.join(project,'fact_graph/facts',receipt.fact_id+'.md');
+const graph=copy(graphPath,'ACTUAL_GRAPH_FACT.md'),md=graph.toString('utf8');
+const lfcount=x=>(x.match(/\n*$/)||[''])[0].length;
+const exactWithoutLF=(a,b)=>a===b.slice(0,b.length-lfcount(b));
+const depBindings=p.predecessors.map(id=>{const d=unwrap(get('DEPENDENCY_'+id+'_NATIVE.json'));return {fact_id:id,statement_sha256:hash(d.statement),statement_present_in_actual_log:logtext.includes(d.statement)};});
+const a={time_utc:new Date().toISOString(),accepted:receipt.accepted,fact_id:receipt.fact_id,write_error_present:false,verdict:report.verdict,critical_errors:report.verification_report.critical_errors,gaps:report.verification_report.gaps,native_calls:1,retry_calls:0,payload_sha256:hash(fs.readFileSync(path.join(here,'FACT_SUBMIT_REQUEST_NATIVE.json'))),verify_log:receipt.verify_log,verify_run_id:path.basename(path.dirname(receipt.verify_log)),actual_session_id:logtext.match(/^session id: (.+)$/m)?.[1],verify_log_bytes:log.length,verify_log_lines:logtext.split('\n').length-1,verify_log_sha256:hash(log),complete_log_copy_byte_identical:true,report_copy_byte_identical:true,native_fact_get_id_exact:f.fact_id===receipt.fact_id,graph_id_exact:md.startsWith('---\nfact_id: '+receipt.fact_id+'\n'),statement_exact_after_terminal_LF_only:exactWithoutLF(f.statement,p.statement),proof_exact_after_terminal_LF_only:exactWithoutLF(f.proof,p.proof),statement_terminal_LFs_removed:lfcount(p.statement),proof_terminal_LFs_removed:lfcount(p.proof),statement_payload_bytes:Buffer.byteLength(p.statement),statement_fact_bytes:Buffer.byteLength(f.statement),proof_payload_bytes:Buffer.byteLength(p.proof),proof_fact_bytes:Buffer.byteLength(f.proof),predecessors:f.predecessors,predecessors_exact:JSON.stringify(f.predecessors)===JSON.stringify(p.predecessors),glossary_exact:JSON.stringify(f.glossary_introduces)===JSON.stringify(p.glossary_introduces),external_refs_requested:p.external_refs,external_refs_graph_empty:/^external_refs: \[\]$/m.test(md),graph_statement_exact:md.includes('## statement\n'+f.statement+'\n\n## proof\n'),graph_proof_exact:md.includes('## proof\n'+f.proof+'\n\n## intuition\n'),graph_intuition_exact:md.endsWith('## intuition\n'+p.intuition+'\n'),actual_graph_file:graphPath,actual_graph_sha256:hash(graph),actual_graph_copy_byte_identical:true,submitted_statement_present_in_actual_log:logtext.includes(f.statement),submitted_proof_present_in_actual_log:logtext.includes(f.proof),predecessor_log_bindings:depBindings};
+a.all_acceptance_bindings_passed=report.verdict==='correct'&&a.critical_errors.length===0&&a.gaps.length===0&&a.actual_session_id&&['native_fact_get_id_exact','graph_id_exact','statement_exact_after_terminal_LF_only','proof_exact_after_terminal_LF_only','predecessors_exact','glossary_exact','external_refs_graph_empty','graph_statement_exact','graph_proof_exact','graph_intuition_exact','submitted_statement_present_in_actual_log','submitted_proof_present_in_actual_log'].every(k=>a[k])&&depBindings.every(x=>x.statement_present_in_actual_log);
+a.all_acceptance_bindings_passed=Boolean(a.all_acceptance_bindings_passed);
+fs.writeFileSync(path.join(here,'TERMINAL_BINDING.json'),JSON.stringify(a,null,2)+'\n');
+console.log(JSON.stringify(a,null,2));
+if(!a.all_acceptance_bindings_passed)process.exitCode=1;

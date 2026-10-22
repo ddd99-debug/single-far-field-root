@@ -1,0 +1,49 @@
+{
+  "stage": "Stage09",
+  "actor": "sub37",
+  "tier": "default",
+  "execution_cwd": "/home/ddd/src/Pharos/runtime/projects/cb-uniqueness-20261010t153933z/subagents/sub37",
+  "original_directory": "computation/stage09_B2/independent",
+  "frozen_copy_directory": "computation",
+  "mathematical_execution_policy": "Every mathematical script was run only through pharos compute, with no --heavy flag.",
+  "computations": [
+    {
+      "script": "finite_rows.py",
+      "actual_command": "pharos compute ../../computation/stage09_B2/independent/finite_rows.py",
+      "scope": "Symbolic general-n complex-Cartesian finite PDE rows, inverse Laplacian, and both direct original-wall substitutions through degree n+4; target used only after constructing the derived forcing.",
+      "inputs": "New in-session formulas and permitted candidate target; no prior computation file.",
+      "outputs": ["finite_rows.run.log", "rows_general_n.json", "residual2_ell.txt", "residual4_ell.txt", "residual4_reduced.txt", "density_derived.txt", "density_candidate.txt", "density_difference.txt", "symbolic_state.pydata"],
+      "outcome": "Leading transport recovered; complete lower rows and free amplitudes retained; next forced equation derived."
+    },
+    {
+      "script": "weighted_identity.py",
+      "actual_command": "pharos compute ../../computation/stage09_B2/independent/weighted_identity.py",
+      "scope": "Find and check an explicit rational weighted derivative primitive for the exact all-n density difference.",
+      "inputs": ["density_difference.txt"],
+      "outputs": ["weighted_identity.run.log", "weighted_primitive.txt", "weighted_remainder.txt", "weighted_steps.json"],
+      "outcome": "Explicit Q_n found; exact remainder zero."
+    },
+    {
+      "script": "compact_certificate.py",
+      "actual_command": "pharos compute ../../computation/stage09_B2/independent/compact_certificate.py",
+      "scope": "Second all-n derivation from hand-written compact row and wall formulas; four polynomial coefficient identities after clearing (n+1)(n+3).",
+      "inputs": ["density_derived.txt", "density_candidate.txt"],
+      "outputs": ["compact_certificate.run.log", "compact_F.txt", "compact_W3_W4.json", "all_n_coefficient_certificate.json"],
+      "outcome": "Compact and array derivations identical; four symbolic coefficient remainders zero."
+    },
+    {
+      "script": "cartesian_n2.py",
+      "actual_command": "pharos compute ../../computation/stage09_B2/independent/cartesian_n2.py",
+      "scope": "Literal Cartesian n=2 expansion with coincident monomials combined; all five PDE rows and both original-wall substitutions through degree six; every row denominator evaluated at n=2.",
+      "inputs": ["rows_general_n.json", "density_derived.txt"],
+      "outputs": ["cartesian_n2.run.log", "cartesian_n2_checks.json", "cartesian_n2_rows.txt"],
+      "runs": 2,
+      "rerun_reason": "Replaced a declarative denominator flag with direct evaluation of every row denominator; mathematical formulas unchanged.",
+      "outcome": "All Cartesian PDE/wall/forcing/denominator checks pass."
+    }
+  ],
+  "no_finite_sample_inference": true,
+  "no_physical_counterpair_or_root_search": true,
+  "proof_role": "The finite polynomial formulas and coefficient identities are written in PROOF.md; exact scripts and outputs make the algebra reproducible. These artifacts are not native fact submissions.",
+  "operational_only_actions": ["JSON extraction and exact accepted-content comparison", "file copying", "file timestamp inspection", "SHA256 hashing and manifest verification"]
+}

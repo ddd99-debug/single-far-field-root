@@ -1,0 +1,3 @@
+# Main ACK
+
+Actual receipt 2026-10-12T15:47:53.484951+00:00. The sole max2 round27 review remains allocated, with no second call/dispatch. Record formula-level decision at15:57:36.342476UTC even if native review remains pending. Local same-field C>=P+E/2 and |T_K|<=MsP are distinct from the unproved complete W_K,rest/source and finite-deformation/full-wall comparison. No unused executable global estimate is presently identified; the bounded existing assessment may refine that statement but does not authorize another long round. Ops reading is exposed source/control audit, not a cold reconstruction or native acceptance. Same18:37:36.342476 all-modelstop.

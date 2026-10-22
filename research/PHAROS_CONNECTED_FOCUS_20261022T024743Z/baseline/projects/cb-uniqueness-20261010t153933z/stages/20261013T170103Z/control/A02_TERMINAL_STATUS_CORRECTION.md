@@ -1,0 +1,7 @@
+# Actual A02 terminal and stale pending observation
+
+The immutable19:06:25 checkpoint and19:01 comparison described A02 as pending. Main's prepublication check looked for NATIVE_TERMINAL.json; this author instead wrote NATIVE_RESULT.json and TERMINAL_BINDING.json. The graph node was written18:59:25UTC and the author binding at19:02:27UTC. Thus the checkpoint's pending native-status label was stale, not an unresolved verdict or a second submission. Preserve that snapshot unchanged.
+
+Main discovered the new graph node immediately after publication, freshly called fact_get(with_proof=true) and gm_get, then independently bound released S/P/source/graph/full-log bytes in A02_MAIN_ACCEPTANCE_BINDING.json at19:07:48UTC. All checks pass: accepted=true, fact aa913544e84338bb, correct, actual nested verification_report.critical_errors=[] and gaps=[], no write_error, exact predecessors49bf/5c. Native removes exactly one terminal LF from each S/P. Full241487-byte log SHA5ef87bdf7e73a7f766b2cc8b7829683ecc046337adc99efb08089edb34fcc1a0. No source/payload changed and no repeated call.
+
+The accepted scope is the whole formal third-row/finite-kernel theorem and conditional nullity<=1 exclusion. It does not include source saturation, generic rank, P!=0, general N/X/CB/SC, or novelty. Natural report190839 was fully read before checked A03 assignment/start19:12:10UTC. The call is terminal; native helper sub40 now occupies the spare slot for the distinct complete B03 audit. No author has another submission authorization.

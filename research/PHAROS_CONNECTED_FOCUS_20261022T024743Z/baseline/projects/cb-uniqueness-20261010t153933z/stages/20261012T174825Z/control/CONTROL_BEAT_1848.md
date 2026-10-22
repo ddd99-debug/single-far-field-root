@@ -1,0 +1,22 @@
+# Stage07 mathematical control beat — anchored18:48:25.925401UTC
+
+Actual control readback18:48:56--18:50UTC; written 2026-10-12T18:51:53.677009+00:00. Same original Goal and absolute21:48:25.925401UTC stop. Next anchored control19:18:25.925401UTC; intervening80min METHOD decision19:08:25.925401UTC. No stage freeze.
+
+## Evidence and full portfolio
+Fixed PROBLEM re-read, current guidance/route entries read, current GM source/progress findings inspected. Actual graph identity MAIN1849_FACT_IDENTITIES.json: all24 inherited bytes unchanged, no additional fact file. Carrying8648 remains only the precise local cap/pressure/rotation estimate, with24e75 actual entrance. General N/X/CB/SC remain OPEN. Prior formal signed-column/analytic-axis, finite-annihilator/character, N real-control/phase/amplitude and topology routes retain their exact inherited scope and revisit conditions; no old S restart or physical counterpair route.
+
+## A primary — actual calculation and decision
+Main read A29 Sections1–14 as saved. Its first elimination gives the exact radiation rank-one matrix and relative radical, retaining the real hidden-fluid cross block. The real-DtN implementation retains all resonant amplitudes and gives the whole original source equation on the actual joint space. It tests unrestricted source absorption explicitly: the finite radiation-dual plane cost is(4pi eta/k)(N+1)^2, hence diverges. It then performs the restricted test: distinctness embeds the joint space into the full Dirichlet eigenspace of G_j minus closure(E), including hidden fluid, so that joint space is finite dimensional. Its finite source/negative matrices yield a bound but no small constant; the exact source-distance Delta_p is nonnegative and must equalzero under the physical hypothesis. Strict positivity remains unpaid.
+
+Assessment: modest but real progress in the actual source comparison and in eliminating a specific incorrect unrestricted bound. The central inequality is not simplified to a routine calculation, and no new accepted fact supports these fresh derivations yet. Finite-dimensional definitions alone are not the progress claim. Decision: let current SAME A29 finish its natural report, then sharpen the next controlled round toward a concrete geometric/source estimate on these finite forms. No duplicate actor or A submission while B holds the sole turn.
+
+## B parallel — natural report and actual allocation
+B28 naturally returned183431; main fully read its report, whole working object/source ledger and final revised equality proof. The source-rigidity classification and all-zeta actual-wall mismatch are concrete new intermediate candidates. Complete Kp/K^2p, zero sets, centered source and joint matching kernel are retained. Grade modest but real progress on the physical source restriction, not a complete remaining-wall bound. Existing max B29 now owns ONE integrated native review of that whole object. PRE_B29_REVIEW_GATE verifies helper exit, actual empty stage07 verifier state and source identity. No fragment/repeat call.
+
+## Main synthesis and literature
+MAIN01 now contains the complete compact-relative/hidden-fluid energy, a strict full source-imposed phase-current tensor, and the EXECUTED spatial test equations(15)–(20). Variable-coefficient source-matched derivatives pay their full commutator. Scalar localization returns the exact weighted current balance and provides no independent gain. This repeats a known kind of localization obstruction at the precise current interface; it is not a universal no-go theorem. Next compare non-scalar geometry tests and actual source coefficients, retaining all finite strain/load terms.
+
+Native sub18 completed its bounded one-paper audit and actually exited before B review allocation. Main read the complete source note/report and ingested ADVICE GM20681b3880694a2e. The paper's datum is chosen after the pair; lawful adjoint transfer retains the full Neumann jump or the cross-wall pairing integral q2 Z1=integral r1 w2. It supplies no fixed-plane reverse bound. No main proof-reading credit for the helper's paper read, and no fresh final-review credit for exposed advice.
+
+## Active control decision
+Maintain A primary and B's one whole targeted check; main continues independent full-load/source estimates. No helper while B review could start. Native snapshot MAIN1849_ACTORS.json and status show existing A29/B29 only alongside main, with verifier slot reserved. 19:08 is method adjustment, not no-mature-input stop. No other route is killed or silently erased.

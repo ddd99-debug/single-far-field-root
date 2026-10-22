@@ -1,0 +1,27 @@
+# Root reading copy
+
+Detailed native-relative links in this document resolve from `topology_T005/`. The original bytes and all referenced dependencies are preserved there.
+
+# Statements at the C100 researched boundary
+
+These scoped statements do not replace the original target. For the fixed original k>0,d∈S² and coefficient-one p=exp(ik d·x), CB and SC remain unresolved. Every final target material must be nonempty, bounded, one-sided C∞ with its own full exterior connected. CB additionally requires connected material and whole boundary; SC requires path connectedness and trivial pi1. No complete-class uniqueness or distinct exact original-plane pair is asserted here.
+
+The following are mathematical research claims for independent boundary audit, not a proposed terminal verifier object. Complete definitions, proofs, source restrictions and first unproved implications are in GLOBAL_RETURN_OR_OBSTRUCTION.md and the exact supporting files listed by PROOF.md.
+
+1. At any actual exact strictly nested axisymmetric double-wall state with entire incidence (1-t)q0+tp+c·Q, the full physical translation identity (2.1) and its c correction hold. Where the old analytic projection is defined and invertible in its actual A_sigma^(1/4)→A_(sigma+log(1/Q))^(1/4) spaces, the source-specific inverse lower bound (2.3) holds. Positive lower width and upper source/trace constants force 1/(1-t) growth on zero-control states. The endpoint kernel itself is old C099; this is not an impossibility of a continuous section or endpoint.
+
+2. The actual barycenter derivative gives an exact translation quotient. At an original-plane root the centered and uncentered complete real ranges are equal without any Fredholm hypothesis. Before the endpoint, one actual incident-response column M R, R=(partial_3-i)q0, recovers the old full range. R is an explicit finite regular field with nonzero degree four, outside the old lambda/Q tangent span. Where the old inverse exists, the centered bordered formula (3.2) is exact. It supplies no bound for the remaining inverse outside that neighborhood and does not cancel a final extra incident coefficient.
+
+3. The exact affine source-center family (1-t)exp(-iz)q0(x+z e3)+tp tends to p in each fixed X_L uniformly over all real z as t→1. The finite regular auxiliary part is uniformly bounded for real translation and O(1/|z|) on fixed complex compacts at large |z|. This controls the incident source, not the geometry, inverse or existence of a wall family.
+
+4. At any actual exact nested state, every complete shell Dirichlet eigenfunction satisfies the complex source identity (4.1) for every genuine entire incident variation. Nonradiating source compatibilities are therefore automatic, but radiating adjoints and exact-range costs remain. The exact Green/far-field pairings (4.3) and the endpoint moment example B=c(P0-P6) demonstrate that the stated finite angular/control restrictions alone do not force the actual affine-slope compatibility. That moment function is NOT an actual constructed boundary adjoint. No physical obstruction is inferred from it.
+
+5. On the explicit exact round resonant family, the retuning from q0 to p03 forces a common-phase state with a compact infinite-dimensional imaginary phase transfer. Finite centering and finite incident augmentation cannot preserve an onto phase map there. The v→0 inverse lower cost and the whole-plane high-mode launch obstruction have the exact hypotheses in A/GLOBAL_RETURN_OR_OBSTRUCTION.md. The latter is a mixed-seed application of C088's known constant-phase/factorial mechanism. The first exact retuning leg itself crosses the singularity, so inverse failure does not refute every path. Early positive plane activation excludes exact constant phase and has only the stated forward and lower-cost estimates, not an upper inverse.
+
+6. For the explicit nonconstant-phase seed, the all-angle separator estimate eta=10/[sqrt(181)a(b+pi/2)] holds. Any smooth connected material which crosses that sphere and retains a fluid point has at least eta true-fluid trace error from U0 there. The complete cylinder-escape hypotheses exclude the named straight blind-indentation pair. The bent model has no proved endpoint: its resonant coefficients remain fixed by the complete actual plane load, with all hidden modes retained. Neck/Schur machinery has C072/C073 provenance. None is a general connected-return exclusion.
+
+7. The complete auxiliary seed has exactly three interior vortex circles in its shell, with the specified transverse signs. It violates the zero-free hypothesis of the restricted phase-lift exclusion. Simple connectivity cannot supply that missing hypothesis. Positive plane amplitude gives independent real and imaginary fields, not a general nodal exclusion.
+
+8. Exact partial Herglotz sums approach p in X_L while their density norms diverge, so local input bounds do not bound incoming density. The final Poisson-filtered complete alternative has the exact fixed-coordinate endpoint, but under the explicit source-center drift z=tau^-3 its recentered input tends to zero. This refutes only gauge-uniform input preservation for that alternative, not existence of an exact wall family or the affine path.
+
+Single first open arrow: obtain an exact source-specific centered analytic range/cost estimate for the actual full forcing, sufficient to retain legal distinct geometry, positive analytic width and vanishing incident controls through t=1. No such estimate or a full physical obstruction has been established.

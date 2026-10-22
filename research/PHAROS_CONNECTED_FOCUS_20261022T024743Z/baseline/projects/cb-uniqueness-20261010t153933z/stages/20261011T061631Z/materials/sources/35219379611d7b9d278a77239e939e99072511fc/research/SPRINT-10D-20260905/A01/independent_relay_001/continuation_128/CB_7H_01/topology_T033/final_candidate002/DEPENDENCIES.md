@@ -1,0 +1,18 @@
+# Complete dependency boundary
+
+The declared object is STATEMENT.md, clausesS1–S3 andF1–F2. Original CB/SC remain unresolved. Read the WHOLE main chain below; no author, ROOT, peer or earlier reviewer assessment is a premise.
+
+1. PROOF_S_MOMENT.md is the complete signed all-radius moment proof. It reconstructs radial and Legendre data, all tails and every real-z interval.
+2. PROOF_S_SOURCE_CHAIN.md proves the actual wall-source factorial bound, all-m reduction, exact entire-order argument with common zeros retained, and actual finite-descent consequence. It also spells out translation and original-source phases. S1's alternate complex-order interpolation/contour files009–010 are NOT carrying dependencies and receive no acceptance from this packet.
+3. PROOF_F_SETUP.md fixes the exact plus sphere parametrization, full densities, source and outgoing convention.
+4. PROOF_F_MAIN.md supplies the full positive planar operator, actual solved source, whole angular pair output, finite positive-sphere realization and separate errors. Its old axial statements are not substituted for the transverse operator.
+5. PROOF_F_COST_AND_LOCAL_FIELD.md proves individual radiation cost and actual local field/normal consequences from the same solved source, with the corrected coefficient. STATEMENT_SUPPLEMENT_001.md is part of the declared object; PROOF_F_RAW_NORMAL_SOURCE.md proves its actual new-wall source cost with the whole jump, full density error and diagonal realization retained.
+6. DEP_FULL_SPHERE_SPACES_AND_FORWARD.md is a full copied original. Its sections1–2 provide the complete sphere trace scales and kernel interpolation, section6 provides the fixed actual forward kernel/remote bounds, and the physical-identification argument in section7 explains all-wall uniqueness. Its separate axial Toeplitz theorem is NOT a premise of the transverse proof.
+7. DEP_COMPLETE_FLUX_RECIPROCITY.md is a full copied original. Section4 reconstructs the complete layer jump/flux including all old walls, and section6 reconstructs mixed reciprocity and the actual direction family. The axial Hilbert-matrix bounds and scalar return conclusions are NOT imported as transverse estimates.
+8. DEP_C090_C091.md contains the complete old C091 proof and its FULL reproduced C090 statement/proof. C090's fixed outgoing inverse, smooth pullbacks, physical derivatives and own-side regularity justify ordinary finite-domain variation and the local forward uses. No old real correction inverse is claimed. C091's near-diagonal inefficiency sequence is nearest-prior/terminal-scope evidence, not a premise of the new sphere moment or source exclusion.
+
+All standard forward inputs have bounded smooth one-sided materials, connected own exterior, real fixed k>0, complete outgoing scattered fields and the nonhomogeneous original-plane outer condition. Interior eigenvalues do not invalidate the full exterior Dirichlet inverse. Shape derivatives are taken only on lawful smooth real finite-parameter diffeomorphisms, with metric, mass, graph-normal and area factors retained.
+
+No C033 connected-wall propagation, thin-tree limit, phase037 shielding, C095 terminal construction, current peer verdict, public paper theorem, numerical scattering or formal axiom is needed to establish S1–S3/F1–F2. Those items may appear in separate scope/prior discussion and must not silently enlarge this packet's topology or coverage.
+
+The exact copied source hashes are in SOURCE_COPY_BINDING.json; the final freeze records all packet hashes. Hashes establish bytes, not semantic reading or truth. Every cold reviewer must record full/partial read scope and any missing argument independently.

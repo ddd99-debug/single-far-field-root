@@ -1,0 +1,84 @@
+# Current public-mathematics inventory
+
+As of 2026-10-11T20:46:41.527065+00:00. This is a content-coverage index, not a complete filesystem mirror.
+
+{"indexed_files": 416, "exact_content_matches": 340, "not_yet_confirmed_current_bytes": 76}
+
+The exact fixed commit/path links and byte/hash matches are in MATHEMATICS_INVENTORY.json. Every unconfirmed current path follows; this does not assert it was never published in another version. Later worker files require an updated inventory before final archival.
+
+- `ACTUAL_FACT_INDEX.json`
+- `BASELINE_USE.md`
+- `CHECKPOINT_FINAL_MACRO.md`
+- `DEPENDENCY_GRAPH.mmd`
+- `PROGRESS.md`
+- `RESULT.md`
+- `ROUTES.md`
+- `SOURCE_ACCOUNTING.md`
+- `STATE_DELTA.json`
+- `X_FRONTIER.md`
+- `control/FACT_BINDING_d293f2d5cf2747e2_MAIN.json`
+- `control/FINAL_MACRO_ASSESSMENT.md`
+- `control/FINAL_MAIN_DOCUMENT_CHECKS.json`
+- `control/MAIN_READING_FINAL_NATURAL_RETURNS.json`
+- `control/MAIN_SHUTDOWN_HANDOFF.md`
+- `control/X23_MAIN_CHECKER_FORMAT_NOTE.md`
+- `delivery/BRIDGE_SCOPE_LEDGER.md`
+- `delivery/RESULT.md`
+- `results/max/round22/AUTO_VERIFICATION_NATIVE_GET.json`
+- `results/max/round22/NATIVE_FACT_GET.json`
+- `results/max/round22/PREDECESSOR_NATIVE_GET.json`
+- `results/max/round22/PREDECESSOR_NATIVE_GET_AFTER_SEARCH.json`
+- `results/max/round22/SOURCE_FINDING_NATIVE_GET.json`
+- `results/max/round22/TARGETED_FACT_SEARCH.json`
+- `results/max/round22/X20_RELEASE_NATIVE_GET.json`
+- `results/max/round23/FACT_2abf707933a28273_NATIVE_GET.json`
+- `results/max/round23/FACT_4438cebb4584682f_NATIVE_GET.json`
+- `results/max/round23/FACT_ccec61f8b1a236b2_NATIVE_GET.json`
+- `results/max/round23/FACT_e1a550f65eb9c368_NATIVE_GET.json`
+- `results/max/round23/POSITIVE_PART_LITERATURE_SEARCH.json`
+- `results/max/round24/FACT_2abf707933a28273_NATIVE_GET.json`
+- `results/max/round24/FACT_4438cebb4584682f_NATIVE_GET.json`
+- `results/max/round24/FACT_ccec61f8b1a236b2_NATIVE_GET.json`
+- `results/max/round24/FACT_e1a550f65eb9c368_NATIVE_GET.json`
+- `results/max/round24/HUNTER_BROWSER_SOURCE.txt`
+- `results/max/round24/LAPLACE_LITERATURE_SEARCH.json`
+- `results/max/round24/NATIVE_FACT_GET.json`
+- `results/max/round24/POSTREVIEW_FINDING_NATIVE_GET.json`
+- `results/max/round24/RIESZ_LITERATURE_SEARCH.json`
+- `results/max/round24/TAO_BROWSER_SOURCE.txt`
+- `results/max/round24/TARGETED_FACT_SEARCH.json`
+- `results/max/round24/TARGETED_FACT_SEARCH_BEFORE_FREEZE.json`
+- `results/max/round24/TARGETED_MEMORY_SEARCH.json`
+- `results/max/round24/WHOLE_FINDING_NATIVE_GET.json`
+- `results/max2/round19/FACT_GET_NATIVE.json`
+- `results/max2/round19/PREDECESSOR_652_NATIVE.json`
+- `results/max2/round19/PREDECESSOR_C3B_NATIVE.json`
+- `results/max2/round20/FACT_GET_NATIVE.json`
+- `results/max2/round20/GOURSAT_PREDECESSOR_NATIVE.json`
+- `results/max2/round20/PREDECESSOR_11DA_NATIVE.json`
+- `results/max2/round20/PREDECESSOR_652_NATIVE.json`
+- `results/max2/round20/PREDECESSOR_C3B_NATIVE.json`
+- `results/max2/round21/ACCEPTED_FACT_GET_NATIVE.json`
+- `results/max2/round21/DEPENDENCY_11da2d95328e9c19_NATIVE.json`
+- `results/max2/round21/DEPENDENCY_652aba28e912217b_NATIVE.json`
+- `results/max2/round21/DEPENDENCY_acf7acdfa8c9fb8b_NATIVE.json`
+- `results/max2/round21/DEPENDENCY_c3b12ad171482057_NATIVE.json`
+- `results/max2/round21/DEPENDENCY_d4f96bc7e23da36d_NATIVE.json`
+- `results/max2/round22/GM_WHOLE_READBACK.json`
+- `results/max2/round23/FACT_11da2d95328e9c19.json`
+- `results/max2/round23/FACT_3a277d1db76a1842.json`
+- `results/max2/round23/FACT_652aba28e912217b.json`
+- `results/max2/round23/FACT_GET_STRUCTURED.json`
+- `results/max2/round23/FACT_c3b12ad171482057.json`
+- `results/max2/round23/FACT_d4f96bc7e23da36d.json`
+- `results/max2/round23/FINAL_INTEGRITY.json`
+- `results/max2/round23/GM_SOURCE_BINDING.json`
+- `results/max2/round23/GM_WHOLE_READBACK_NATIVE.json`
+- `results/max2/round23/NATIVE_FACT_GET_WITH_PROOF.json`
+- `results/max2/round23/PREFREEZE_SEARCH_0.json`
+- `results/max2/round23/PREFREEZE_SEARCH_1.json`
+- `results/max2/round23/READING_AND_OPERATION_LEDGER.md`
+- `results/max2/round23/REMAINING_LOAD_GM_NATIVE.json`
+- `results/max2/round23/REMAINING_SIGNED_LOAD.md`
+- `results/max2/round23/ROUND_REPORT.md`
+- `../../worker_report/max2/20261011T204035Z.md`

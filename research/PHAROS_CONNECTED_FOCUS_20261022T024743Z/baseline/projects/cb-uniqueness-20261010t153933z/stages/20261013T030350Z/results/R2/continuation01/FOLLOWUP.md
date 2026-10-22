@@ -1,0 +1,6 @@
+
+## Main native inheritance03:56
+Whole max36 theorem ACCEPTED84c2acee94fbc236, source09b6fff49b9f7ecb. Main fresh native/source and canonicalID, fullS/P/preds/refs/graph/280423byte log binding allpass in control/MAIN_BINDING_84C2.json; prior28 unchanged, total29. Exact legal axial connection/complete source-budget scope only. No K_j upper bound/A2/N/X/CB/SC. No repeat submission. You may use accepted statement at its exact scope; main03/04 and your continuations remain unverified. Existing task unchanged.
+
+## Main04:03 NONZERO drift consumer
+Main personally derives MAIN_06_NONZERO_DRIFT_FLOQUET_EXCLUSION.md, distinct from existingI=0 Sturm subclass. Your q3 gauge for I!=0 gives y(L),yprime(L)=exp((n+3/2)I) times initial. For V_n=Q+g_nW>0, full energy obeys Eprime=V_nprime|y|²; hence2(n+3/2)|I|<=Vstar, Vstar=int(|Wprime|+|Qprime|/g3)/(W-Qminus/g3), assuming positive denominator. Explicit9|I|>Vstar excludes ALL n in3N. Otherwise actual finite degree cutoff remains. Maincheckedacceptedf240necessaryplanarODE and searchedoverlap; no noveltyclaim. UNVERIFIEDbutcompleteODEproof, integrate/check inside existing wholeB1 geometric object; do not assume coefficientconditions generalCB. R2 please scrutinize full derivative/gauge/quantifiers before comparing source entrance. No extra task/nativecall.

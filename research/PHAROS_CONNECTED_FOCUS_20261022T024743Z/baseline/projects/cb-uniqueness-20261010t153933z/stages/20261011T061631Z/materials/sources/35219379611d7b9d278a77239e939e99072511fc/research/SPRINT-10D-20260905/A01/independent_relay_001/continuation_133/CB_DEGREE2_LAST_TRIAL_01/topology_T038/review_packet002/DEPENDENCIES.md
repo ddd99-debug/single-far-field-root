@@ -1,0 +1,7 @@
+# Complete dependency boundary for packet002
+
+Read this STATEMENT and PROOF fully, plus INPUT_SCOPE_CORRECTION and the complete three old author-instance files and their SOURCE_BINDING. Every underlying physical/algebraic dependency is included byte-exactly under packet001: complete P2/P3/P4, old PROOF/STATEMENT, one-determinant clarification, all four new modules A003/B002/C001/C002, MODULE_DICTIONARY and generic threshold calculation.
+
+The earlier packet001 statement/instantiation is a DIFFERENT supplied family; its assertions of no previous instance and its stronger pi-dependent constants are not carried over. Only the explicit mathematical formulas and their proved uniform threshold conditions are applied, exactly as the present PROOF reconstructs. Old authors/A/PROOF supplies the recorded integer definition, not a prior acceptance premise; its source-derived constants are independently identified with packet001/old/P2 and P3 by matching hashes. No review verdict or ROOT opinion is contained or used as a premise.
+
+The present exact_checks verify only finite rational comparisons, not the PDE. Actual full own-exterior correction, all tails, real source, surface normal/area/poles and geometry follow the included complete analytic chain, which must be reconstructed by each reviewer. The new scope, old-radius threshold payment, all-root linear bound and changed four nonlinear costs require independent review. Neither initial report on packet001 is inherited as acceptance of packet002.

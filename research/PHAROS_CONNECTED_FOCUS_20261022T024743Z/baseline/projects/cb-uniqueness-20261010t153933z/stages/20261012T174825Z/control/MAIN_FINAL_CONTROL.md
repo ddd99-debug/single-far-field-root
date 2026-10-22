@@ -1,0 +1,5 @@
+# Final main control record
+
+2026-10-12T21:43:31.826606+00:00 UTC. Mathematical work was frozen in the immutable official checkpoint2610122130 and the exact stage copy.28 accepted; all27prior bytes unchanged; N/X/CB/SC OPEN. Four stage submissions terminal; both workers naturally ended; no new call or round. Original same Goal has now been natively PAUSED, with before/set/after readback and identity/objective/budget preserved. Verify and monitor services are actually down; automation pharos is actually PAUSED by ops.
+
+Only original main remains for this final control response. The existing independent watchdog enters scoped main/process shutdown at21:45:25.925401UTC and enforces21:48:25.925401UTC ALLSTOP. This record does not claim observation of its own process exit. Ops owns the actual STOPPED/Goal/process/service/automation and final remote-byte receipts; preprepared nonmodel archive proceeds after stop. Provider-side cancellation UNKNOWN. No nextstage, no acceptance/upload/readiness dependency for stop.
