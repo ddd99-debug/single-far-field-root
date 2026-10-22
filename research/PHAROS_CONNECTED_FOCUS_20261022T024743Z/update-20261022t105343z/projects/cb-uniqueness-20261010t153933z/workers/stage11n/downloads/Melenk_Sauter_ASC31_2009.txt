@@ -1,0 +1,2209 @@
+ASC Report No. 31/2009
+
+Wave-Number Explicit Convergence Analysis
+for Galerkin Discretizations of the Helmholtz
+Equation (extended version)
+Jens Markus Melenk, Stefan Sauter
+
+
+
+
+                      Institute for Analysis and Scientific Computing
+                      Vienna University of Technology — TU Wien
+                      www.asc.tuwien.ac.at ISBN 978-3-902627-02-5
+Most recent ASC Reports
+30/2009    Matthias Langer, Harald Woracek
+           A Function Space Model for Canonical Systems with an Inner Singularity
+29/2009    Winfried Auzinger, Felix Kramer
+           On the Stability and Error Structure of BDF Schemes Applied to Linear Para-
+           bolic Evolution Equations
+28/2009    Ansgar Jüngel
+           New Velocity Formulation of Euler Equations with Third-order Derivatives: Ap-
+           plication to Viscous Korteweg-type and Quantum Navier-Stokes Models
+27/2009    Markus Aurada, Samuel Ferraz-Leite, Dirk Praetorius
+           Estimator Reduction and Convergence of Adaptive FEM and BEM
+26/2009    Anton Arnold, Laurent Desvillettes, Céline Prévost
+           Existence of Nontrivial Steady States for Populations Structured with Respect
+           to Space and a Continuous Trait
+25/2009    Bertram Düring, Daniel Matthes, Josipa Pina Milišić
+           A Gradient Flow Scheme for Nonlinear Fourth Order Equations
+24/2009    Winfried Auzinger
+           Normal Forms for Companion Matrices and Contractivity in Inner Product
+           Norms
+23/2009    Harald Woracek
+           Existence of Zerofree Functions N-associated to a de Branges Pontryagin Space
+22/2009    Michael Kaltenbäck, Harald Woracek
+           Pontryagin Spaces of Entire Functions VI
+21/2009    Michael Kaltenbäck, Harald Woracek
+           Pontryagin Spaces of Entire Functions V
+
+
+
+
+Institute for Analysis and Scientific Computing
+Vienna University of Technology
+Wiedner Hauptstraße 8–10
+1040 Wien, Austria
+
+E-Mail: admin@asc.tuwien.ac.at
+WWW: http://www.asc.tuwien.ac.at
+FAX:    +43-1-58801-10196
+
+ISBN 978-3-902627-02-5                                                        ASC
+                                                                              TU WIEN
+c Alle Rechte vorbehalten. Nachdruck nur mit Genehmigung des Autors.
+°
+         Wave-Number Explicit Convergence Analysis for
+        Galerkin Discretizations of the Helmholtz Equation
+                        (extended version)
+                                 J.M. Melenk∗                 S. Sauter†
+
+
+                                                Abstract
+            In this paper, we develop a new stability and convergence theory for highly indefinite
+        elliptic partial differential equations by considering the Helmholtz equation at high wave
+        number as our model problem. The key element in this theory is a novel k-explicit
+        regularity theory for Helmholtz boundary value problems that is based on decomposing
+        the solution into in two parts: the first part has the H 2 -Sobolev regularity expected
+        of elliptic PDEs but features k-independent regularity constants; the second part is
+        an analytic function for which k-explicit bounds for all derivatives are given. This
+        decomposition is worked out in detail for several types of boundary value problems
+        including the case Robin boundary conditions in domains with analytic boundary and
+        in convex polygons.
+            As the most important practical application we apply our full error analysis to the
+        classical hp-version of the finite element method (hp-FEM) where the dependence on
+        the mesh width h, the approximation order p, and the wave number k is given explicitly.
+        In particular, under the assumption that the solution operator for Helmholtz problems
+        grows only polynomially in k, it is shown that quasi-optimality is obtained under the
+        conditions that kh/p is sufficiently small and the polynomial degree p is at least O(log
+        k).
+
+AMS Subject Classification: 35J05, 65N12, 65N30
+Key Words: Helmholtz equation at high wavenumber, stability, convergence, hp−finite ele-
+ments
+
+
+1       Introduction
+In this paper we analyze the numerical solution of highly indefinite boundary value problems,
+which arise, for example, when electromagnetic or acoustic scattering problems are modelled
+in the frequency domain and discretized by Galerkin methods. As our model problem we
+consider the Helmholtz equation at high wave numbers k.
+    ∗
+    (melenk@tuwien.ac.at), Institut für Analysis und Scientific Computing, Technische Universität Wien,
+Wiedner Hauptstrasse 8-10, A-1040 Wien, Austria.
+  †
+    (stas@math.uzh.ch), Institut für Mathematik, Universität Zürich, Winterthurerstr 190, CH-8057 Zürich,
+Switzerland
+
+
+
+                                                     1
+    For low order h-version finite element methods, it is well-known that unique solvability
+of the discrete problem is only guaranteed under very restrictive stability conditions. More
+precisely, the minimal dimension N, e.g., of a P1 finite element space has to satisfy N & k 2d ,
+where d ∈ {1, 2, 3} denotes the spatial dimension. In the present paper, we demonstrate
+that it is possible to ensure stability and quasi-optimality under the substantially relaxed
+condition N & k d . A different way of stating this result is that quasi-optimality of a piecewise
+polynomial based FEM can be achieved in a setting where (on average) the number of degrees
+of freedom per wavelength is independent of k. At first glance, this seems to contradict the
+results of [4] where it is proved that, for any (even generalized) finite element method, N & k d
+is not a sufficient condition to guarantee quasi-optimality in general. However, in [4] only
+polynomial approximations of fixed order have been considered and a key result of this paper
+is that the polynomial order must be chosen in a wave-number dependent way in order to
+derive optimal stability conditions.
+    This quasi-optimality result hinges on two observations. Firstly, as was already exploited
+in [6,29,30,35], the proof of quasi-optimality of Galerkin methods for Helmholtz problems can
+be reduced to the question of how well certain adjoint problems can be approximated from the
+ansatz space. Secondly, approximability questions are closely related to regularity issues. The
+key ingredient of the present paper, therefore, are new k-explicit regularity results for solutions
+of the Helmholtz equation. These regularity assertions take the form of a decomposition
+of the solution into a highly oscillatory, but analytic part uA and an “elliptic” part with
+k-independent regularity properties. Although the constant in the regularity estimate for
+uA depends critically on the wavenumber, it is the smoothness of the part uA that can be
+exploited in numerical schemes. As the most important application, we illustrate this point
+for higher order finite element methods by showing that, for domains with analytic boundary,
+the condition
+                              kh
+                                 small together with p ≥ C log k                              (1.1)
+                               p
+suffices to ensure stability and convergence if one makes the reasonable assumption that
+the solution operator for the Helmholtz problem grows at most polynomially in the wave
+number k. For polygonal Ω, the condition (1.1) is modified in the sense that appropriate
+geometric mesh refinement is required in small neighborhoods of the vertices. While an at most
+polynomial growth (in k) of the norm of the Helmholtz solution operator is stipulated as an
+extra assumption in our regularity theory (see Assumptions 4.7, 4.17 for the precise statement)
+we believe it to be reasonable in view of known results for special cases such as Helmholtz
+problems associated with star-shaped domains, [26, 31], and numerical evidence, [28].
+    Helmholtz problems have been studied to a considerable extent in the past decades with the
+ambitious goal of understanding the influence of critical parameters such as the wave number
+and, in the case of numerical schemes, the choice of the discretization and its parameters.
+Results in this direction include sharp estimates for the inf-sup constant of the continuous
+equations, lower estimates for the convergence rates, one-dimensional analysis by using the
+discrete Green’s function as well as a dispersion analysis for standard and non-standard finite
+element discretizations (see, e.g., [2,3,5,6,8–10,12–15,17–23,29,33–35,39,40] and the references
+therein). In spite of a large body of literature, it seems that an understanding of the behavior
+of numerical schemes that is fully explicit in the wave number and discretization parameters
+such as the mesh size h and the approximation order p is only available in very structured
+situations such as one-dimensional cases or fully regular tensor-product situations. The present
+paper considers a significantly more general situation and discusses the following three cases:
+
+                                                2
+  1. Bounded domains in Rd (d ∈ {2, 3}) with analytic boundary and Robin boundary con-
+     ditions.
+
+  2. Exterior domains in Rd , (d ∈ {2, 3}) with analytic boundaries and Dirichlet boundary
+     conditions.
+
+  3. Convex two-dimensional polygons with Robin boundary conditions.
+
+    For these three cases, we show (under the above mentioned assumption of polynomial
+growth of the appropriate Helmholtz solution operator) quasi-optimality if the scale resolution
+condition (1.1) is met. The same condition has already been identified in the companion
+paper [30], where a simpler full space problem was analyzed.
+    The paper is structured as follows. In Section 2, we formulate the model Helmholtz prob-
+lems and corresponding abstract Galerkin discretization. In Section 3, we briefly recapitulate
+the general convergence theory where the stability and convergence follows from approxima-
+bility of certain adjoint problems. In Section 4, which is at the heart of the paper, we present
+a decomposition of the Helmholtz solution into a high-frequency and a low-frequency part.
+The high-frequency part is in the Sobolev space H 2 but features k-independent bounds in
+the H 2 -norm. The low-frequency part belongs to some high-order weighted Sobolev spaces
+– irrespective of the fact that we only assume that the right-hand side f ∈ L2 (Ω) has finite
+regularity. The ability to decompose the solution of Helmholtz problems into such two parts
+appears to be a general feature. Similar decompositions are developed in [28] for the solutions
+of boundary integral formulations of scattering problems. Finally, in Section 5 we consider the
+hp-finite element method as an example and show that, by a suitable choice of the polynomial
+degree p, the condition N & k d ensures discrete stability and optimal convergence rates.
+
+1.1    Function Spaces and Notation
+We employ standard notation concerning Sobolev spaces, [1]. For a bounded Lipschitz domain
+Ω ⊂ Rd , d ∈ {2, 3}, and k > 0 we introduce the following k-dependent norms:
+
+                            kuk2H,Ω :=    k 2 kuk2L2 (Ω) + |u|2H 1 (Ω) ,                 (1.2a)
+                        kuk21/2,H,∂Ω :=   |u|2H 1/2 (∂Ω) + kkuk2L2 (∂Ω) ,                (1.2b)
+                        kuk23/2,H,∂Ω :=   k −2 |u|2H 3/2 (∂Ω) + kuk21/2,H,∂Ω ;            (1.2c)
+
+here, the norm (1.2c) will only be employed for smooth ∂Ω so that it is indeed well-defined.
+   A large part of the analysis will be concerned with domains with analytic boundary or
+convex polygons. For ease of future reference we therefore introduce
+
+Assumption 1.1 Ω ⊂ Rd , d ∈ {2, 3} is a bounded Lipschitz domain. Either it has an
+analytic boundary or it is a convex polygon in R2 with vertices Aj , j = 1, . . . , J.
+
+   For domains Ω that have a smooth boundary or are polygonal (not necessarily convex),
+we introduce the following short-hand:
+                     
+        1/2             g ∈ L2 (∂Ω) : g is edgewise in H 1/2 if ∂Ω is a polygon,
+       Hpw (∂Ω) :=                                                                (1.3)
+                      H 1/2 (∂Ω)                             if ∂Ω is smooth.
+
+
+                                                3
+Furthermore, for domains satisfying Assumption 1.1, we require spaces of analytic functions,
+specifically, the countably normed spaces introduced in [25]. These function spaces are defined
+with the aid of weight functions Φp,→  −
+                                       β ,k
+                                            that we now define. For β ∈ [0, 1), p ∈ N0 , and k > 0
+we set                                                         p+β
+                                                      |x|      
+                            Φp,β,k (x) = min 1,       n       o       .
+                                               min 1, |p|+1 
+                                                                 k+1
+                                                               →
+                                                               −
+For a polygon Ω with vertices Aj , j = 1, . . . , J, and given β ∈ [0, 1)J , we define
+                                                 J
+                                                 Y
+                               Φp,−
+                                  → (x) =
+                                  β ,k
+                                                       Φp,βj ,k (x − Aj ).                    (1.4)
+                                                 j=1
+
+
+If Ω ⊂ Rd is not a polygon, then we set,
+
+                                          Φp,−
+                                             → (x) :≡ 1
+                                             β ,k
+                                                                                              (1.5)
+                   →
+                   −
+for all p and any β . We use the symbol ∇n to denote derivatives of order n, more precisely,
+for a function u : Ω → R, Ω ⊂ Rd , we write
+                                                 X           n! α
+                               |∇n u(x)|2 =                     |D u(x)|2 .                   (1.6)
+                                                             α!
+                                              α∈Nd0 :|α|=n
+
+
+Definition 1.2 Given Cu , γ, k > 0, we set
+
+         → (Cu , γ) := {u ∈ H 1 (Ω) | kukH,Ω ≤ Cu k
+        B−                                                        ∧                           (1.7)
+         β ,k
+                                     − ∇p+2 ukL2 (Ω) ≤ Cu (γ max{p, k})p+2
+                                 kΦp,→                                          ∀p ∈ N0 },    (1.8)
+                                     β ,k
+
+where the weight functions Φp,−
+                              → are given by (1.4) if Ω is a polygon and by (1.5) otherwise.
+                              β ,k
+
+   Of additional interest to us will be the unit ball in H 2 (Ω) and the subset of B−
+                                                                                    → (Cu , γ)
+                                                                                    β ,k
+obtained by the scaling condition Cu = 1:
+                                          2
+                        Hosc (γ, k) : = B−
+                                         → (1, γ),
+                                          β ,k
+                                                                                              (1.9)
+                                        n                           o
+                               Hell : = v ∈ H 2 (Ω) : kvkH 2 (Ω) ≤ 1 .                       (1.10)
+
+    We close this section with some general comment on constants: C > 0 denotes a generic
+constant that may have different values in different occurrences. However, it will not depend
+on critical parameters. We will use the symbol “. ” to compare two quantities A . B if there
+exists a constant C > 0 such that A ≤ CB, where C is independent of the parameters k, p, q
+(which will be introduced in the sequel) and – if A and B contain norms of functions – also
+is independent of these functions. We write A ∼ B if A . B together with B . A.
+
+
+2     Model Helmholtz Problems and their Discretization
+We start by introducing the three model problems that will be analyzed in the paper.
+
+                                                   4
+2.1     Robin Boundary Conditions for a Bounded Domain
+2.1.1   The Continuous Problem
+Let Ω ⊂ Rd , d ∈ {2, 3}, be a bounded Lipschitz domain. The Helmholtz equation with
+wavenumber
+                                     k ≥ k0 > 0                                (2.1)
+is given by
+                                   −∆u − k 2 u = f         in Ω.                                   (2.2a)
+As boundary conditions we consider Robin boundary conditions
+                                    ∂u
+                                       − i ku = g         on ∂Ω.                                   (2.2b)
+                                    ∂n
+   The weak form is given by
+                       Z                Z                    Z             Z
+           1                    2
+ Find u ∈ H (Ω) :        ∇u·∇v−k uv − i              kuv =           fv+        gv    ∀v ∈ H 1 (Ω) . (2.3)
+                            Ω                   ∂Ω               Ω         ∂Ω
+
+Proposition 2.1 ( [29, Prop. 8.1.3]) Let Ω be a bounded Lipschitz domain. Then, there is
+                                                       ′
+a constant C (Ω, k) > 0 such that for all f ∈ (H 1 (Ω)) , g ∈ H −1/2 (Γ), a unique solution u of
+problem (2.2) exists and depends continuously on the data.
+
+2.1.2   Abstract Galerkin Discretization
+The conforming Galerkin discretization of (2.3) is based on the definition of a finite dimensional
+subspace S ⊂ H 1 (Ω) and given by
+                     Z                          Z            Z        Z
+                                      2
+   Find uS ∈ S :       ∇uS · ∇v − k uS v − i        kuS v =     fv +      gv       ∀v ∈ S. (2.4)
+                        Ω                            ∂Ω               Ω          ∂Ω
+
+
+2.2     Dirichlet Boundary Conditions for an Exterior Domain
+Let Ω ⊂ Rd , d ∈ {2, 3}, be a bounded domain and let Ωc := Rd \Ω denote its exterior. For
+f ∈ L2 (Rd ) with supp f ⊂ BR for some ball BR of radius R, we consider the problem of
+finding u such that
+                           −∆u − k 2 u = f in Ωc ,   u|∂Ω = g,                     (2.5a)
+and the Sommerfeld radiation condition
+                            ∂u              1−d
+                                                 
+                               − i ku = o kxk 2              as kxk → ∞                            (2.5b)
+                            ∂r
+is satisfied. We define the spaces
+                                                        
+            VR := u|Ωc ∩BR : u ∈ H 1 (Ωc )    and VR,0 := u|Ωc ∩BR : u ∈ H01 (Ωc ) .                 (2.6)
+
+Next, we will introduce the Dirichlet-to-Neumann operator. Let BRc := Rd \BR and ΓR :=
+∂BR . It can be shown that, for given h ∈ H 1/2 (ΓR ), the problem:
+                                          
+                                          
+                                           (−∆ − k 2 ) w = 0           in BRc ,
+                                          
+                     1                      w=h                         on ΓR ,
+           find w ∈ Hloc (BRc ) such that                            
+                                          
+                                            ∂w                   1−d
+                                                − i kw = o kxk 2       kxk → ∞
+                                             ∂r
+
+                                                5
+has a unique weak solution. The mapping h 7→ w is called the Steklov-Poincaré operator
+and denoted by SP : H 1/2 (ΓR ) → Hloc1
+                                         (BRc ). The Dirichlet-to-Neumann map is given by
+TR := γ1 SP : H 1/2 (ΓR ) → H −1/2 (ΓR ), where γ1 := ∂/∂n is the normal derivative trace
+operator on ΓR . The operator TR allows us to restrict (2.5a) to a finite domain: Find u ∈ VR
+such that
+                           −∆u − k 2 u = f in Ωc ∩ BR =: ΩcR ,
+                                u=g            on Γ,                                     (2.7)
+                             ∂u/∂n = TR u on ΓR .
+   The weak formulation to this problem is given by
+                                Z                     Z                            Z
+                                                 2
+                                                    
+ Find u ∈ VR with u|∂Ω = g :        ∇u · ∇v − k uv −                  (TR u) v =             fv   ∀v ∈ VR,0 .
+                                   ΩcR                          ΓR                     ΩcR
+                                                                                                         (2.8)
+
+Proposition 2.2 ( [31]) Let Ω be a bounded Lipschitz domain which is star-shaped with re-
+spect to the origin. Then, (2.8) admits a unique solution u ∈ VR for all g ∈ H 1/2 (Γ) and
+f ∈ VR′ which depends continuously on the data.
+
+2.2.1    Abstract Galerkin Discretization
+Again the conforming Galerkin discretization is based on the definition of a finite-dimensional
+subspace S ⊂ VR and given by
+                                 Z                      Z                Z
+                                                 2
+Find uS ∈ S with uS |∂Ω = gS :      ∇uS ·∇v −k uS v −       (TR uS ) v =    f v ∀v ∈ S ∩VR,0 .
+                                      Ω                       ΓR                   Ω
+                                                                                                         (2.9)
+Here, gS ∈ S denotes some approximation to g in (2.7).
+
+
+3       Abstract Stability and Convergence Analysis
+In this section, we identify in an abstract setting conditions on the approximation properties
+of ansatz spaces that ensure quasi-optimality of a Galerkin discretization.
+
+3.1     Variational Formulations and Adjoint Problems
+Many Helmholtz boundary value problems can be cast in the following abstract form:
+
+                    find u ∈ V s.t.       a(u, v) − b(u, v) = l(v)        ∀v ∈ V.                        (3.1)
+
+                                                                 e that reflects the possi-
+Here, the space V is a suitable subspace of a Sobolev space H 1 (Ω)
+                                                                                        e ×
+ble presence of essential Dirichlet boundary conditions. The sesquilinear form a : H 1 (Ω)
+     e → C has the form
+H 1 (Ω)                                   Z
+                                a (u, v) :=       ∇u · ∇v − k 2 uv,                                      (3.2)
+                                              e
+                                              Ω
+and the continuous sesquilinear form b encodes the boundary conditions. Finally, l is a
+bounded antilinear functional on V . For example, the model problems of Section 2.1 and
+Section 2.2 (with additionally g = 0) have this form: In the setting of Section 2.1, we may
+
+                                                  6
+                                           R
+       e = Ω, V = H 1 (Ω) and b(u, v) = i
+choose Ω                                       uv; in the setting of Section 2.2 with g = 0 we
+                                       R    ∂Ω
+     e      c
+have Ω = ΩR , V = VR,0 , and b(u, v) = ∂BR TR uv.
+   Of interest to us will adjoint problems associated with (3.1). That is, given an antilinear
+functional l on V , we consider
+
+                         find u ∈ V s.t. a(v, u) − b(v, u) = l(v)       ∀v ∈ V.             (3.3)
+
+An important observation is that the adjoint problems for the Helmholtz problems of Sec-
+tions 2.1, 2.2 are themselves Helmholtz problems:
+
+Lemma 3.1      i Denote by Sk : (f, g) 7→ u the solution operator for the problem of Sec-
+   tion 2.1. The adjoint solution operator Sk⋆ for the problem:
+                          Z                        Z         Z       Z
+                                          2
+                                              
+              1
+   Find z ∈ H (Ω) s.t.        ∇v · ∇z − k vz − i       vz =     vf +   vg     ∀v ∈ H 1 (Ω)
+                                   Ω                      ∂Ω        Ω         ∂Ω
+                                                                                            (3.4)
+      is given by Sk⋆ (f, g) = Sk (f , g).
+
+   ii Denote by Skc : (f, g) 7→ u the solution operator for the problem of Section 2.2. For
+      the special case g = 0, denote by Skc,⋆ : f 7→ z to the solution operator for the adjoint
+      problem
+                            Z                        Z           Z
+                                              2
+                                                 
+         Find z ∈ VR,0 s.t.     ∇v · ∇z − k vz −         TR vz =      vf     ∀v ∈ VR,0 . (3.5)
+                                 ΩcR                     ΓR             ΩcR
+
+
+      Then, Skc,⋆ (f ) = Skc (f , 0).
+
+     Proof. We will only show (ii) since (i) is shown with similar ideas. By [30, Lemma 3.10]
+we have for the adjoint TR⋆ (with respect to the (·, ·)L2 (ΓR ) inner product) the representation
+TR⋆ z = TR z. Hence, (3.5) is equivalent to finding z ∈ VR,0 such that
+                   Z                       Z            Z
+                                     2
+                        ∇v · ∇z − k vz −        vTR z =      fv      ∀v ∈ VR,0 .            (3.6)
+                       ΩcR                    ΓR          ΩcR
+
+
+By replacing v with v, we recognize that z = Skc (f , 0), which concludes the proof.
+
+3.2    Abstract Stability and Convergence Analysis
+It is well-known that in the context of variational problems that admit a Gårding inequality,
+Galerkin methods are asymptotically quasi-optimal, i.e., quasi-optimality is ensured if the
+ansatz space is sufficiently rich, (see [36], [7]). The following theorem restricts this general
+setting to one that is applicable to Helmholtz problems and formulates an abstract condition
+on the approximation properties of the ansatz space that guarantees quasi-optimality. In
+particular, the model problems of Sections 2.1 and 2.2 (with g = 0) are covered by the
+following theorem.
+
+Theorem 3.2 Let Ω ⊂ Rd , d ≥ {2, 3} be a bounded Lipschitz domain. Let V ⊂ H 1 (Ω) be a
+closed subspace of H 1 (Ω), and let the sesquilinear form a be given by (3.2). Let the following
+additional hypotheses be true:
+
+                                                   7
+   i b : V × V → C is a continuous sesquilinear form with
+
+                                |b(u, v)| ≤ Cb kukH,Ω kvkH,Ω             ∀u, v ∈ V.              (3.7)
+
+   ii There exist θ ≥ 0 and γ > 0 such that the following Gårding inequality holds:
+
+                      Re (a(u, u) − b(u, u)) + θk 2 kuk2H,Ω ≥ γkuk2H,Ω                ∀u ∈ V.    (3.8)
+
+  iii The adjoint problem
+
+                      find z ∈ V s.t.       a(v, z) − b(v, z) = (v, f )L2 (Ω)          ∀v ∈ V    (3.9)
+
+     is uniquely solvable for every f ∈ L2 (Ω). Let Sek⋆ : f 7→ z denote this solution operator
+     with (possibly k-dependent norm)
+
+                                                                kSek⋆ f kH,Ω
+                                        Cadj :=       sup                    .                  (3.10)
+                                                  f ∈L2 (Ω)\{0} kf kL2 (Ω)
+
+
+   Let S ⊂ V be a closed subspace and define the adjoint approximability
+
+                                                           kSek⋆ f − vkH,Ω
+                               η(S) :=      sup        inf                 .                    (3.11)
+                                         f ∈L2 (Ω)\{0} v∈S    kf kL2 (Ω)
+
+Then, the condition
+                                                           γ
+                                         θkη(S) ≤                                               (3.12)
+                                                       2(1 + Cb )
+implies the following statements:
+
+  1. The discrete inf-sup condition is satisfied:
+                             |a(u, v) − b(u, v)|               γ
+               inf      sup                      ≥                            > 0.              (3.13)
+             u∈S\{0} v∈S\{0}   kukH,Ω kvkH,Ω       2 + γ/(1 + Cb ) + 2θkCstab
+
+  2. The Galerkin method based on S is quasi-optimal, i.e., for every u ∈ H there exists a
+     unique uS ∈ S with a(u − uS , v) − b(u − uS , v) = 0 for all v ∈ S, and there holds
+                                                    2
+                               ku − uS kH,Ω ≤         (1 + Cb ) inf ku − vkH,Ω ,                (3.14)
+                                                    γ           v∈S
+
+                              ku − uS kL2 (Ω)     ≤ (1 + Cb )η(S)ku − uS kH,Ω .                 (3.15)
+
+   Proof. The proof follows very closely the proofs of [30, Thms. 4.2, 4.3]. Details can be
+found in Appendix B.
+   Theorem 3.2 is applicable to the model problems of Sections 2.1, 2.2 with θ = 2 and γ = 1
+as we now show:
+
+Corollary 3.3 Let k ≥ k0 .
+
+   i For the model problem of Section 2.1 the assumptions of Theorem 3.2 are satisfied for
+     the choices V = H 1 (Ω), θ = 2, γ = 1, and a constant Cb > 0 that depends solely on Ω.
+
+                                                      8
+   ii For the model problem of Section 2.2 with g = 0 the assumptions of Theorem 3.2 are
+      satisfied for the choices V = VR,0 (see (2.8)), θ = 2, γ = 1, and a constant Cb > 0 that
+      depends solely on k0 and R.
+
+   In both cases, the constant Cadj is finite (but possibly k-dependent) for any k ≥ k0 .
+
+    Proof. To see (i) we note that b(u, v) = i(u, v)L2(∂Ω) . By [30, Cor. 3.2] Cb is bounded
+uniformly in k. By Lemma 3.1 and Proposition 2.1 the solvability of the adjoint problem is
+ensured. ¿From Re b(u, u) = 0, it follows that the Gårding inequality is satisfied with θ = 2
+and γ = 1.                              R
+    To see (ii) we observe b(u, v) = ∂BR TR uv. [30, Lemma 3.3] give a bound for Cb that is
+uniform in k; additionally, [30, Lemma 3.3] provides Re b(u, u) ≤ −CR−1 kuk2L2 (∂BR ) ≤ 0 so
+that again θ = 2 and γ = 1 are valid choices. The unique solvability of the adjoint problem
+follows again by Lemma 3.1 and Proposition 2.2.
+    The usefulness of Theorem 3.2 rests on the ability to quantify the adjoint approximability
+η(S) in terms of the wavenumber k and properties of the approximation space S. Since
+η(S) depends on the solution operator Sk⋆ of some adjoint Helmholtz problems, we need a
+regularity for these operators in which the influence of k is made explicit. This is the purpose
+of the following Section 4. There, we construct for the model problems of Section 2 for every
+f ∈ L2 (Ω) a stable splitting Sek⋆ f = Ck,A (f )uA,f + CH 2 (f )uH 2 (f ), where uA,f ∈ Hosc (γ, k) and
+uH 2 ,f ∈ Hell and Ck,A (f ) and CH 2 (f ) are constants; we recall that the spaces Hosc (γ, k) and
+Hell are introduced in (1.9), (1.10). Furthermore, we show that
+            CH 2 :=         sup       |CH 2 (f )| < ∞,       Ck,A :=       sup         |Ck,A (f )| < ∞.
+                      f ∈L2 (Ω)\{0}                                    f ∈L2 (Ω)\{0}
+
+Accepting this decomposition result for the moment, we can formulate
+
+Lemma 3.4 The adjoint approximability (3.11) is bounded by
+                                      η (S) ≤ Ck,AηA (S) + CH 2 ηH 2 (S) ,                                (3.16)
+where
+    ηA (S) :=         sup         inf kv − wkH      and ηH 2 (S) :=           sup        inf kv − wkH .   (3.17)
+                v∈Hosc (γ,k)\{0} w∈S                                       v∈H 2 (Ω) w∈S
+                                                                          kvkH 2 (Ω) =1
+
+
+    Proof. Follows by the triangle inequality. We refer to [30, Lemma 5.10], where a similar
+calculation is worked out.
+    The important conclusion of Lemma 3.4 is that the stability and convergence estimates for
+Helmholtz problems follow from two types of approximation properties: ηA (S) measures the
+approximability of the Galerkin space S for analytic, highly oscillating functions and ηH 2 (S)
+measures the standard approximation property of S for H 2 -functions. We mention at this
+point that our analysis in Section 4 will show that the constant CH 2 in (3.16) can be bounded
+uniformly in k and that Ck,A in (3.16) will have—due to our assumptions—a polynomial
+growth in k. We emphasize that estimates for ηA (S), ηH 2 (S) involve neither any stability nor
+any regularity issues for Helmholtz problems. Finally, we point out that Lemma 3.1 shows
+that the regularity properties of the adjoint problems for our model problems of Sections 2.1,
+2.2 can be inferred from those of the “original” model problems. The focus of the present
+paper is therefore the regularity of these “original” problems.
+
+                                                         9
+4       Stable Decompositions of the Helmholtz Solutions
+4.1      Preliminaries
+In this section, we will develop the theoretical tools which will be used for the regularity
+estimates of the Helmholtz problems.
+
+4.1.1     Frequency Splitting
+The key role for proving the refined regularity results are played by a frequency splitting
+of the right-hand side and some estimates of the solution operators applied to the high and
+low frequency part of the right-hand side. We start with introducing the frequency splitting.
+For functions on Rd the splitting is defined via the Fourier transform and, for functions on
+closed surfaces of finite domains, it is defined via the composition of a lifting operator of the
+boundary data with the frequency splitting for functions in Rd . Recall the definition of the
+Fourier transform for functions with compact support
+                                                 Z
+                                            −d/2
+                  û (ξ) = F (u) (ξ) = (2π)         e− ihξ,xi u (x) dx ∀ξ ∈ Rd
+                                                         Rd
+
+and the inversion formula
+                                                             Z
+                               −1                     −d/2
+                   u (x) = F        (û) (x) = (2π)                   eihx,ξi û (ξ) dξ   ∀x ∈ Rd .
+                                                                 Rd
+                             
+    • For functions f ∈ L2 Rd the high frequency filter HRd and the low frequency filter LRd
+      are defined by
+
+                          F (LRd f ) = χηk F (f ),               F (HRd f ) = (1 − χηk )F (f ),              (4.1a)
+
+        where χηk is the characteristic function of the ball Bηk (0).
+
+    • Let Ω ⊂ Rd be a bounded Lipschitz domain and let EΩ : L2 (Ω) → L2 (Rd ) be the
+      extension operator of Stein, [38, Chap. VI]. Then for f ∈ L2 (Ω) we set
+
+                         LΩ f := (LRd (EΩ f ))|Ω             and HΩ f := (HRd (EΩ f ))|Ω .                   (4.1b)
+
+                                                                                                            1/2
+    • Let ∂Ω be smooth or (in 2D) polygonal. We remind the reader of the space Hpw (∂Ω)
+                                                  N
+      introduced in (1.3) and define operators H∂Ω  and LN
+                                                         ∂Ω as follows. For smooth boundaries,
+      there exists a lifting operator GN with the mapping property GN : H s (∂Ω) → H 3/2+s (Ω)
+      for every s > 0 and ∂n GN g = g. For polygonal domains, we have the existence of
+                                              1/2
+      a simplified lifting operator GN : Hpw (∂Ω) → H 2 (Ω) with ∂n GN g = g (see, e.g.,
+      Lemma A.1 for details).
+                        N
+        We then define H∂Ω and LN
+                                ∂Ω as follows:
+
+                          N
+                         H∂Ω (g) := ∂n HΩ (GN (g)),                     LN                 N
+                                                                         ∂Ω (g) := ∂n LΩ (G (g)).            (4.1c)
+                                                                      N                               1/2
+        In particular, for both smooth domains and polygons, we have H∂Ω : Hpw (∂Ω) →
+          1/2            N    1/2        1/2
+        Hpw (∂Ω) and L∂Ω : Hpw (∂Ω) → Hpw (∂Ω).
+
+                                                        10
+Remark 4.1 One has significant freedom in the choice of the lifting operator GN . Here,
+we selected GN independent of k. For the Dirichlet problem in Sec. 4.3 we will select the
+corresponding lifting operator GD in a k-dependent manner. This could likewise be done
+here and would alter the k-dependence for the “analytic” part in the decomposition result
+Theorem 4.9.
+
+Lemma 4.2 Let η > 1 be the parameter appearing in the definition of HRd in (4.1a). Then,
+the frequency splitting via (4.1a) satisfies for all 0 ≤ s′ ≤ s the estimates
+                                                           ′
+                 kHRd f kH s′ (Rd ) ≤ C̃s′ ,s (ηk)s −s kf kH s (Rd )               ∀f ∈ H s (Rd ),                 (4.2)
+                                                           ′
+                 kHΩ f kH s′ (Ωd ) ≤ C̃s′ ,s (ηk)s −s kf kH s (Ω)                  ∀f ∈ H s (Ω).                   (4.3)
+                                    N
+If ∂Ω is smooth, then the operator H∂Ω satisfies for 0 ≤ s′ ≤ s
+                                                                          ′
+                                N
+                              kH∂Ω gkH s′ (∂Ω) ≤ Cs′ ,s (ηk)s −s kgkH s(∂Ω) .                                      (4.4)
+
+For smooth or polygonal ∂Ω, we have for s′ ∈ {0, 1/2} and s = 1/2
+                                N                     s −s            ′
+                              kH∂Ω gkHpw
+                                      s′ (∂Ω) ≤ C(ηk)      kgkHpw
+                                                               1/2
+                                                                   (∂Ω)
+                                                                        .                                          (4.5)
+
+   In particular, in (4.2)–(4.5) one can select, for any s′ < s and any q ∈ (0, 1) a parameter
+                     ′
+η such that Cη −(s−s ) ≤ q < 1.
+                                       
+   Proof. For s ≥ s′ and f ∈ H s Rd it holds
+                         Z                   
+        2                                   ′
+kHRd f kH s′ (Rd ) ≤ Cs′           1 + kξk2s |F (f )|2
+                           Rd \Bηk (0)
+                                         ′   Z
+                           1 + r 2s                                                                ′
+                 ≤ Cs′ sup       2s
+                                                               1 + kξk2s |F (f )|2 ≤ C̃s′ ,s (ηk)2(s −s) kf k2H s (Rd ) .
+                      r≥ηk 1 + r             Rd \Bηk (0)
+
+The corresponding estimate for HΩ follows from the properties of HRd and the continuity
+properties of the Stein extension operator EΩ . We mention in passing that this argument also
+works for Lipschitz domains Ω.
+    The estimate (4.4) for the case of smooth ∂Ω and 0 < s′ ≤ s follow from the continuity
+properties of the trace operator. The limiting case s′ = 0 is shown by a multiplicative trace
+                                                                1−1/(2ζ)   1/(2ζ)
+inequality by observing that for ζ > 1/2 we have kukL2(∂Ω) . kukL2 (Ω) kukH ζ (Ω) (see, e.g., [27,
+                                                                                                N
+Thm. A.2] for a short proof). Using this with ζ := s + 1/2 and recalling the definition of H∂Ω
+as in (4.1c)) we get
+        N                                        1−1/(2s+1)                   1/(2s+1)
+      kH∂Ω gkL2 (∂Ω) . k∇HΩ GN gkL2(Ω)                         k∇HΩ GN gkH s+1/2(Ω)
+                       . (ηk)−(s+1/2)(1−1/(2s+1)) kGN gkH s+3/2 (Ω) . (ηk)−s kGN gkH s+3/2 (Ω)
+                       . (ηk)−s kgkH s(Ω) .
+
+Finally, we consider the case of polygonal domains Ω ⊂ R2 . The result follows by the same
+                                                                                 1/2
+arguments as above if one observes that the mapping v 7→ ∂n v maps H 2 (Ω) into Hpw (∂Ω).
+   The low frequency part represents an analytic function as can be seen from the following
+lemma.
+
+                                                           11
+Lemma 4.3 The low frequency parts of the splittings (4.1a), (4.1b) satisfy
+
+               k∇p LRd f kL2 (Rd ) ≤ (ηk)p kf kL2 (Rd )        ∀p ∈ N0         ∀f ∈ L2 (Rd ),             (4.6)
+                 k∇p LΩ f kL2 (Ω) ≤ C (ηk)p kf kL2 (Ω)          ∀p ∈ N0          ∀f ∈ L2 (Ω) .            (4.7)
+
+The constant C in (4.7) is independent of p, η, and k. If f ∈ H s (Ω) for some s ≥ 0, then the
+following stronger estimates are valid:
+
+          k∇p LΩ f kL2 (Ω) ≤ C (ηk)p−s kf kH s (Ω)        ∀f ∈ H s (Ω)           ∀p ∈ N0 ,      p ≥ s.    (4.8)
+
+Again, the constant C > 0 is independent of p, η, and k.
+    For s > 0 the operator LN∂Ω is obtained as the normal trace to ∂Ω of an entire function,
+viz., L∂Ω g = n · ∇LΩ (G g)|∂Ω , where the entire function LΩ GN g satisfies:
+       N                N
+
+
+   • if ∂Ω is smooth and g ∈ H s (∂Ω) for some s > 0, then
+
+             kLΩ GN gkH 3/2+s (Ω) . kgkH s (∂Ω) ,
+              k∇p LΩ GN gkL2 (Ω) . (ηk)p−3/2−s kgkH s(∂Ω)                     ∀p ∈ N0 ,   p ≥ s + 3/2,
+
+   • if Ω is a polygon, then
+
+                              kLΩ GN gkH 2 (Ω) . kgkHpw
+                                                     1/2
+                                                         (∂Ω)
+                                                              ,
+                       k∇p+2LΩ GN gkL2 (Ω) . (ηk)p kgkHpw
+                                                       1/2
+                                                           (∂Ω)
+                                                                                    ∀p ∈ N0 .             (4.9)
+
+    In particular for analytic boundaries ∂Ω we have that LN
+                                                           ∂Ω g is an analytic function and for
+                             N
+polygonal Ω, the function L∂Ω g is piecewise analytic on ∂Ω.
+                                                 P         Qd 2αi       P         n
+                                                        n!                 d     2
+    Proof. We recall the multinomial formula |α|=n α!           ξ
+                                                            i=1 i    =         ξ
+                                                                           i=1 i      . Then, by
+Parseval’s relation we have, for all p ∈ N0 ,
+                                                    sZ
+         k∇p LΩ f kL2 (Ω) ≤ k∇p LRd EΩ f kL2 (Rd ) =                     kξk2p |F (EΩ f )|2
+                                                               Bηk (0)
+                               sZ
+                                                                          2
+                          ≤                  kξk2(p−s) |kξks F (EΩ f )| ≤ C (ηk)p−s kf kH s (Ω) .        (4.10)
+                                   Bηk (0)
+
+
+The estimates for LΩ GN g follow by definition.
+   Note that the statements of Lemma 4.2 and 4.3 imply that the splittings f = LΩ f + HΩ f
+and g = LN        N
+         ∂Ω g + H∂Ω are stable in appropriate scales of Sobolev norms.
+
+
+4.1.2   Properties of the Solution Operators Nk and Sk∆
+We consider the regularity for two types of problems.
+    1.) The Helmholtz problem in the full space Rd with Sommerfeld radiation condition is
+                     1
+given by: Find U ∈ Hloc (Rd ) such that
+                                          
+                                  −∆ − k 2 U = f      in Rd                        (4.11)
+
+                                                     12
+and the Sommerfeld radiation condition (2.5b) are satisfied in a weak sense (cf. [32]). Here,
+∂/∂r denotes the derivative in radial direction x/ kxk. We assume that f is local so that
+supp f ⊂ BR for R > 0, where BR denotes the ball with radius R about the origin. It
+can be shown that, for given g ∈ H 1/2 (Γ), the problem (4.11), (2.5b) has a unique solution
+      1
+U ∈ Hloc  Rd in a weak sense (cf. [24]). The solution can be represented as a acoustic volume
+potential                                Z
+                 U (x) := (Nk f ) (x) :=     Gk (x − y) f (y) dy   ∀x ∈ Rd ,            (4.12)
+                                             Rd
+where                                    
+                                               ei k|z|
+                                         
+                                          − 2ik       d = 1,
+                                           i      (1)
+                               Gk (z) :=     H (k kzk) d = 2,
+                                           4 0
+                                         
+                                          ei kkzk
+                                           4πkzk
+                                                       d = 3.
+In [30], it is explained that (Nk f )|Ω is the solution operator on finite domains Ω if Dirichlet-
+to-Neumann boundary conditions are imposed at ∂Ω.
+
+    2.) For a bounded domain Ω ⊂ Rd with smooth boundary let Sk∆ be the solution operator
+for the Laplace problem with Robin boundary conditions, i.e., u = Sk∆ (g) solves
+
+                      −∆u + k 2 u = 0,     in Ω,         ∂n u − iku = g        on ∂Ω.         (4.13)
+
+     In the following we will analyze the regularity properties of the solution operators Nk and
+Sk∆ . The following lemma is a direct consequence of [30, Lemma 3.4].
+
+Lemma 4.4 (properties of Nk ) For f ∈ L2 (Rd ) with supp f ⊂ BR , the function u :=
+Nk (f ) satisfies −∆u − k 2 u = f on BR . Additionally, for every q ∈ (0, 1) one can select η > 1
+(appearing in the definition of the operator HRd as in (4.1a)) such that
+
+                              kNk (HRd f )kH,BR ≤ k −1 qkf kL2 (Rd ) ,                       (4.14a)
+                            kNk (HRd f )kH 2 (BR ) . kf kL2 (Rd ) .                          (4.14b)
+
+Lemma 4.5 (properties of Sk∆ ) Let Ω be a bounded Lipschitz domain. For g ∈ H −1/2 (∂Ω),
+let u = Sk∆ g denote the solution of (4.13). Then:
+
+                                    kukH,Ω . kgkH −1/2 (∂Ω) ,                                 (4.15)
+                                    kukH,Ω . k −1/2 kgkL2 (∂Ω) ,                              (4.16)
+                                  kukL2 (∂Ω) . k −1 kgkL2(∂Ω) .                               (4.17)
+
+If ∂Ω is sufficiently smooth or if Ω is a convex polygon (in 2D), then the following shift theorem
+                                                        1/2
+is true: If g ∈ H 1/2 (∂Ω) if ∂Ω is smooth or if g ∈ Hpw (∂Ω) if Ω a convex polygon, then
+
+                             kukH 2 (Ω) . kgkHpw
+                                              1/2
+                                                  (∂Ω)
+                                                       + k 1/2 kgkL2 (∂Ω) .                   (4.18)
+
+   Proof. The function u satisfies
+              Z                 Z          Z                   Z
+                              2
+                 ∇u · ∇v + k       uv − ik              uv =            gv   ∀v ∈ H 1 (Ω).
+                  Ω                  Ω             ∂Ω              ∂Ω
+
+
+
+                                                   13
+Taking v = u and considering the real and imaginary parts separately yields immediately the
+bounds (4.15), (4.17), (4.16).
+   Since u satisfies
+                              −∆u + k 2 u = 0,  ∂n u = g + iku
+the standard shift theorem (which is applicable for smooth ∂Ω and convex polygons with
+piecewise H 1/2 -Neumann data, [16, Cor. 4.4.3.8]) gives
+                     kukH 2 (Ω) . k 2 kukL2(Ω) + kgkHpw
+                                                     1/2
+                                                         (∂Ω)
+                                                              + kkukH 1/2 (∂Ω) .
+
+Using (4.16) we get (4.18).
+Lemma 4.6 (properties of Sk∆ ◦ H∂Ω     N
+                                          ) Let Ω have a smooth boundary or let Ω be a convex
+                                  ∆
+polygon. Let q ∈ (0, 1), and let Sk be the solution operator for (4.13). Then there exists η > 1
+                                    N                              1/2
+defining the high frequency filter H∂Ω  such that for every g ∈ Hpw (∂Ω) there holds
+                              kSk∆ (H∂Ω
+                                     N
+                                        g)kH,Ω ≤ qk −1 kgkHpw
+                                                           1/2
+                                                               (∂Ω)
+                                                                    ,
+                           kSk∆ (H∂Ω
+                                  N
+                                     g)kH 2 (Ω) . kgkHpw
+                                                      1/2
+                                                          (∂Ω)
+                                                               .
+
+    Proof. The combination of (4.16) and Lemma 4.2 gives the first estimate. The second
+estimate follows from (4.18) and, again, Lemma 4.2.
+
+4.2    The Case of a Bounded Domain with Robin Boundary Condi-
+       tions
+We consider the following problem:
+                  −∆u − k 2 u = f     in Ω ⊂ Rd ,       ∂n u − iku = g      on ∂Ω.       (4.19)
+Assumption 4.7 The solution operator (f, g) 7→ u := Sk (f, g) for (4.19) grows only polyno-
+mially in k:                                                  
+                         kukH,Ω . k α kf kL2 (Ω) + kgkL2 (∂Ω)                        (4.20)
+for some α ≥ 0.
+Remark 4.8 Let Assumption 1.1 be valid. Then it is proved in [29] that (4.20) holds with
+α = 0 if Ω is star-shaped with respect to a ball.
+   The goal of this section is the proof of the following result:
+Theorem 4.9 (decomposition for bounded domain) Let Assumptions 1.1 and 4.7 be
+                                                 →
+                                                 −
+valid. Then there exist constants C, γ > 0, β ∈ [0, 1)J independent of k such that for
+                               1/2
+every f ∈ L2 (Ω) and g ∈ Hpw (∂Ω) the solution u = Sk (f, g) can be written as u = uA + uH 2 ,
+where, for all p ∈ N0 , it holds
+                                                                      
+                          kuA kH,Ω ≤ Ck α kf kL2(Ω) + kgkHpw 1/2
+                                                                 (∂Ω)
+                                                                         ,               (4.21a)
+                                                                                    
+           kΦp,−→ ∇p+2 uA kL2 (Ω) ≤ Cγ p k α−1 max{p, k}p+2 kf kL2 (Ω) + kgk 1/2       , (4.21b)
+                 β ,k                                                       Hpw (∂Ω)
+                                                                  
+       kuH 2 kH 2 (Ω) + kkuH 2 kH,Ω ≤ C kf kL2 (Ω) + kgkHpw
+                                                         1/2
+                                                             (∂Ω)
+                                                                     .                   (4.21c)
+
+Concerning the weight functions Φp,→
+                                   − , we remind the reader of our convention introduced in
+                                   β ,k
+Section 1.1, namely, Φp,−
+                        → ≡ 1 if Ω has an analytic boundary.
+                        β ,k
+
+
+                                                 14
+     Proof. The proof is based on Lemmata 4.14, 4.15 below. By linearity of the operator Sk
+it suffices to consider the decomposition of u = Sk (f, 0) and u = Sk (0, g) separately. Writing
+f (0) := f we get for Sk (f (0) , 0) from Lemma 4.14 that
+                           (0)    (0)
+                     u = uA + uH 2 + Sk (f (1) , 0) for some f (1) ∈ L2 (Ω) ,
+        (0)   (0)
+where uA , uH 2 satisfy the desired bounds and kf (1) kL2 (Ω) ≤ qkf (0) kL2 (Ω) for some q ∈ (0, 1).
+Hence, we may iterate and can write u as a sum of series (one of analytic functions and one
+of H 2 -functions) that can be bounded (in appropriate norms) by geometric series. For the
+decomposition of Sk (0, g) we proceed completely analogously.
+
+Remark 4.10 For the case of polygonal Ω the Theorem 4.9 merely asserts the existence of
+−
+→
+β ∈ [0, 1)J with the stated properties. The proof of Lemmata 4.14, 4.15 relies on [25]. A
+                                                                     →
+                                                                     −
+closer inspection of the proofs there reveals that for convex Ω, any β ∈ (0, 1)J may be chosen.
+
+   In view of Lemma 3.1, the following corollary is evident:
+
+Corollary 4.11 Under the hypotheses of Theorem 4.9, the statement of Theorem 4.9 holds
+                                                      ⋆
+verbatim for the adjoint solution operator (f, g) 7→ SR,k (f, g) (see (3.4)).
+
+Lemma 4.12 (analyticity of Sk (LΩ f, LN    ∂Ω g)) Let Assumption 1.1 be valid. Then there exist
+                        →
+                        −        J                                                   1/2
+constants C, K > 0, β ∈ [0, 1) independent of k such that, for every g ∈ Hpw (∂Ω) and
+f ∈ L2 (Ω) , the function uA = Sk (LΩ f, LN
+                                          ∂Ω g) is analytic on Ω and satisfies for all p ∈ N0 the
+estimates
+                                                                  
+                    kuA kH,Ω ≤ Ck α kf kL2 (Ω) + kgkHpw   1/2
+                                                              (∂Ω)
+                                                                     ,                       (4.22)
+                                                                                        
+      kΦp,−→ ∇p+2 uA kL2 (Ω) ≤ CK p max{k, p + 2}p+2 k α−1 kf kL2 (Ω) + kgk 1/2            . (4.23)
+           β ,k                                                                 Hpw (∂Ω)
+
+
+     Proof. We first restrict our attention here to the case of polygonal Ω with edges Γj ,
+j = 1, . . . , NΓ , and remark on the case of analytic ∂Ω at the end of the proof.
+     Let u := Sk (LΩ f, LN             e             g := LN             N
+                            ∂Ω g). Set f := LΩ f and e     ∂Ω g = ∂n LΩ G g. From Lemma 4.3 we
+have that fe is an entire function. Note that for any Γj there exists an open neighborhood Tj
+of Γj such that the normal nj : Γj → S1 can be extended to an analytic function n⋆j : Tj → R2
+(in the present case of a polygon, this is trivial since nj is a constant vector). We set Gj :=
+ n⋆j , ∇LΩ GN g and assume that the open neighborhood Tj of Γj is such that Gj is analytic
+on Tj (in view of Lemma 4.3, which asserts that Gj is an entire function, this is again trivial).
+We note Gj |Γj = e    g . Furthermore, from Lemma 4.3, we have the following estimates:
+
+              k∇p f˜kL2 (Ω) . (ηk)p kf kL2 (Ω)  ∀p ∈ N0 ,                                    (4.24)
+               kGj kL2 (Tj ) ≤ k∇LΩ G gkL2 (Ω) ≤ kLΩ GN gkH 2 (Ω) . kgkHpw
+                                       N
+                                                                        1/2
+                                                                            (∂Ω)
+                                                                                 ,           (4.25)
+                                                      (4.9)
+          k∇p+1 Gj kL2 (Tj ) . k∇p+2LΩ GN gkL2 (Ω) . (ηk)p kgkHpw
+                                                               1/2
+                                                                   (∂Ω)
+                                                                                ∀p ∈ N0 .    (4.26)
+
+The bounds (4.25), (4.26) for p = 0 together with the multiplicative trace inequality give
+kg̃kL2 (∂Ω) . kgkHpw
+                  1/2
+                      (∂Ω)
+                           . This bound together with (4.24) and Assumption 4.7 implies (4.22).
+
+
+                                                15
+   The regularity estimate (4.23) will be derived by applying [25, Prop. 5.4.5, Rem. 5.4.6]
+and estimating the constants therein. To that end, we set ε := 1/k and note that u solves
+
+                                    −ε2 ∆u − u = ε2 f˜ on Ω,
+                                    ε2 ∂n u = ε(εg̃ + i u) on ∂Ω
+
+Then [25, Prop. 5.4.5] is applicable with
+
+           Cf = ε2 kf kL2 (Ω) , CG1 = εkgkH 1/2(∂Ω) , CG2 = ε,    Cb = 0, Cc = 1,
+           γf = O(1),           γG1 = O(1),           γG2 = O(1), γb = 0, γc = 0,
+                                                     →
+                                                     −
+resulting in the existence of constants C, K > 0 and β ∈ [0, 1)J with
+                                                                                                
+    → ∇p+2 Sk ukL2 (Ω) . K p+2 max{p + 2, k}p+2 k −2 kf kL2 (Ω) + k −1 kukH,Ω + k −1 kgk 1/2
+kΦp,−β ,k                                                                               Hpw (∂Ω)
+
+
+for all p ∈ N0 . Inserting (4.22) and using α ≥ 0, we arrive at (4.23).
+    For the case of analytic ∂Ω, we proceed analogously. The main difference is that is suffices
+to consider a single tubular neighborhood T of ∂Ω and that the analytic extension n⋆ of the
+normal vector is no longer constant on T . Therefore, the estimate (4.26) (we write G instead
+of Gj ) is replaced with
+
+                     k∇p+1 GkL2 (T ) . γ p max{p, ηk}pkgkHpw
+                                                          1/2
+                                                              (∂Ω)
+                                                                     ∀p ∈ N0
+
+for a constant γ that reflects the size of the domain of analyticity of n⋆ . The remainder of the
+proof follows the above arguments but appeals to [25, Remark 5.4.6].
+
+Remark 4.13 The k-dependence in the estimates of Lemma 4.12 is likely to be suboptimal
+for several reasons. We treated the contributions stemming from the boundary data g in a
+rather generous way to treat the case of domains with analytic boundary and polygons in a
+unified way. However, sharper estimates are available for the lifting GN for the case of smooth
+domains than for the polygonal case, and therefore sharper estimates are possible for the case
+of analytic boundaries.
+    One important motivation for our choice of the formulation of Assumption 4.7 was the
+fact that it holds for a class of practically relevant situations.
+    It will turn out that the function uA can be approximated exponentially well, e.g., by hp
+finite elements so that the algebraic growth of the regularity constant can be absorbed by the
+exponential convergence factor and the exponential convergence of this part of the solution is
+preserved.
+
+Lemma 4.14 (properties of Sk (f, 0)) Let Assumptions 1.1 and 4.7 be valid. Let q ∈ (0, 1).
+                                           →
+                                           −
+Then there exist constants C, K > 0, β ∈ [0, 1)J independent of k such that for every
+f ∈ L2 (Ω) the function u = Sk (f, 0) can be written as u = uA + uH 2 + u
+                                                                        e, where
+
+                    kuA kH,Ω ≤ Ck α kf kL2 (Ω) ,
+             → ∇p+2 uA kL2 (Ω) ≤ Ck α−1 K p max{p + 2, k}p+2 kf kL2 (Ω)
+         kΦp,−                                                                 ∀p ∈ N0 ,
+             β ,k
+                    kuH 2 kH,Ω ≤ qk −1 kf kL2 (Ω) ,
+                   kuH 2 kH 2 (Ω) ≤ Ckf kL2 (Ω) ,
+
+                                               16
+                  e = Sk (fe, 0) satisfies
+and the remainder u
+                                    u − k2 u
+                                  −∆e          e
+                                           e = f,             ∂n u
+                                                                 e − ike
+                                                                       u = 0,
+where
+                                            e L2 (Ω) ≤ qkf kL2(Ω) .
+                                           kfk
+   Proof. Define
+                                uIA := Sk (LΩ f, 0),          uIH 2 := Nk (HΩ f ).
+Here, the parameter η defining the filter operators LΩ and HΩ is still at our disposal and will
+be selected at the end of the proof. Then, uIA satisfies the desired bounds by Lemma 4.12.
+Lemma 4.4 gives
+                                      kuIH 2 kH,Ω ≤ q ′ k −1 kf kL2 (Ω) ,
+                                     kuIH 2 kH 2 (Ω) . kf kL2 (Ω) .
+Here, the parameter q ′ ∈ (0, 1) depends on η and is still at our disposal.
+   The function uI := u − (uIA + uIH 2 ) solves
+                        −∆uI − k 2 uI = 0,          ∂n uI − ikuI = ikuIH 2 − ∂n uIH 2 .                   (4.27)
+We note with the multiplicative trace inequality
+                                           1/2          1/2
+          kikuIH 2 kL2 (∂Ω) . kkuIH 2 kL2 (Ω) kuIH 2 kH 1 (Ω) . k 1/2 kuIH 2 kH,Ω . q ′ k −1/2 kf kL2 (Ω) ,(4.28a)
+        kikuIH 2 kH 1/2 (∂Ω) . kkuIH 2 kH 1 (Ω) . q ′ kf kL2 (Ω) ,                                       (4.28b)
+                                                                     r
+                                            1/2             1/2          q′
+           ∂n uIH 2 L2 (∂Ω) .      ∇uIH 2 L2 (Ω) uIH 2 H 2 (Ω) .            kf kL2 (Ω) ,                 (4.28c)
+                                                                         k
+        ∂n uIH 2 Hpw
+                  1/2
+                      (∂Ω)
+                           .       uIH 2 H 2 (Ω) . kf kL2 (Ω) .                                          (4.28d)
+This implies in particular
+                                 k i kuIH 2 − ∂n uIH 2 kHpw
+                                                         1/2
+                                                             (∂Ω)
+                                                                  . kf kL2(Ω) .                           (4.29)
+
+Next, we define the functions uII     II
+                               A and uH 2 by
+
+                                 uII             N       I         I
+                                   A : = Sk (0, L∂Ω (ikuH 2 − ∂n uH 2 )),
+                                uII       ∆     N      I         I
+                                 H 2 : = Sk (H∂Ω (ikuH 2 − ∂n uH 2 )).
+
+Then, the analytic part uII
+                         A satisfies again the desired analyticity bounds by Lemma 4.12. For
+              II
+the function uH 2 we obtain from Lemma 4.6 the estimates
+                   kuII          ′ −1   I         I
+                     H 2 kH,Ω ≤ q k kikuH 2 − ∂n uH 2 kHpw
+                                                        1/2
+                                                            (∂Ω)
+                                                                 . q ′ k −1 kf kL2 (Ω) ,
+                 kuII                 I         I
+                   H 2 kH 2 (Ω) . kikuH 2 − ∂n uH 2 kHpw
+                                                      1/2
+                                                          (∂Ω)
+                                                               . kf kL2 (Ω) .
+
+We now set uA := uIA + uII                    I      II
+                               A and uH 2 := uH 2 + uH 2 and conclude for the function u
+                                                                                       e :=
+u − (uA + uH 2 ) that it satisfies
+                                   e = fe := 2k 2 uII
+                             u − k2u
+                           −∆e                     H2 ,              ∂n u
+                                                                        e − ike
+                                                                              u = 0.
+For fe we compute
+                                 kfekL2 (Ω) ≤ 2kkuII          ′
+                                                  H 2 kH,Ω . q kf kL2 (Ω) .
+Hence, by selecting q ′ sufficiently small, we arrive at the desired bound.
+
+                                                       17
+Lemma 4.15 Let Assumptions 1.1, 4.7 be valid. Let q ∈ (0, 1). Then there exist constants
+             →
+             −                                                     1/2
+C, γ > 0, β ∈ [0, 1)J independent of k such that for every g ∈ Hpw (∂Ω) the function
+u = Sk (0, g) can be written as u = uA + uH 2 + u
+                                                e, where
+
+                            kuA kH,Ω ≤ Ck α kgkHpw
+                                                1/2
+                                                    (∂Ω)
+                                                         ,
+                    → ∇p+2 uA kL2 (Ω) ≤ Ck α−1 γ p max{p + 2, k}p+2 kgk 1/2
+                kΦp,−                                                           ,
+                    β ,k                                               Hpw (∂Ω)
+
+                           kuH 2 kH,Ω ≤ qk −1 kgkHpw
+                                                  1/2
+                                                      (∂Ω)
+                                                           ,
+                         kuH 2 kH 2 (Ω) ≤ CkgkHpw
+                                               1/2
+                                                   (∂Ω)
+                                                        ,
+
+and the remainder u
+                  e = Sk (0, e
+                             g ) satisfies
+
+                                 u − k2u
+                               −∆e     e=0               ∂n u
+                                                            e − ike
+                                                                  u = ge,
+
+where
+                                    ke
+                                     g kHpw
+                                         1/2
+                                             (∂Ω)
+                                                  ≤ qkgkHpw
+                                                         1/2
+                                                             (∂Ω)
+                                                                  .
+
+   Proof. The proof is very similar to that of Lemma 4.14. Define
+
+                                       uIA : = Sk (0, LN
+                                                       ∂Ω g),
+                                       I        ∆     N
+                                      uH 2 : = Sk (H∂Ω g),
+
+where Sk∆ is the solution operator for (4.13). Then uIA is analytic and satisfies the desired
+analyticity estimates by Lemma 4.12. For uIH 2 we have by Lemma 4.6
+
+                                  kuIH 2 kH,Ω ≤ q ′ k −1 kgkHpw
+                                                             1/2
+                                                                 (∂Ω)
+                                                                      ,                (4.30)
+                                kuIH 2 kH 2 (Ω) . kgkHpw
+                                                      1/2
+                                                          (∂Ω)
+                                                               ,                       (4.31)
+
+where the parameter q ′ < 1 is at our disposal and depends on η defining H∂Ω
+                                                                          N
+                                                                             and LN
+                                                                                  ∂Ω . Hence,
+              I    I     I
+the function u := uA + uH 2 satisfies
+
+                         −∆uI − k 2 uI = −2k 2 uIH 2 ,        ∂n uI − ikuI = g
+
+together with
+                          k2k 2 uIH 2 kL2 (Ω) . kkuIH 2 kH,Ω . q ′ kgkHpw
+                                                                       1/2
+                                                                           (∂Ω)
+                                                                                .      (4.32)
+
+Next, we define uII     II
+                 A and uH 2 by
+
+                                   uII               2 I
+                                     A : = Sk (LΩ (2k uH 2 ), 0),
+                                  uII                 2 I
+                                   H 2 : = Nk (HΩ (2k uH 2 )).
+                                                                 
+Here, in order to apply the operator Nk , we extend HΩ 2k 2 uIH 2 by zero outside of Ω. By
+Lemma 4.12 and (4.32), we see that uIIA satisfies the desired analyticity estimates. For the
+          II
+function uH 2 , we obtain from Lemma 4.4
+                                                                             2
+             kuII          ′ −1  2 I              ′  I           ′ −1
+               H 2 kH,Ω ≤ q k k2k uH 2 kL2 (Ω) . q kuH 2 kH,Ω . q k kgkHpw
+                                                                        1/2
+                                                                            (∂Ω)
+                                                                                 ,
+           kuII                2 I                I           ′
+             H 2 kH 2 (Ω) . k2k uH 2 kL2 (Ω) . kkuH 2 kH,Ω . q kgkHpw
+                                                                   1/2
+                                                                       (∂Ω)
+                                                                            .
+
+                                                    18
+We set uA := uIA + uII              I     II
+                    A and uH 2 := uH 2 + uH 2 . Then uA and uH 2 satisfy the desired estimates
+and u
+    e := u − (uA + uH 2 ) satisfies
+
+                       u − k2 u
+                     −∆e      e = 0,          ∂n u
+                                                 e − ike g := ikuII
+                                                       u=e                 II
+                                                                 H 2 − ∂n uH 2
+
+with
+
+                   ke
+                    g kHpw
+                        1/2
+                            (∂Ω)
+                                 ≤ kkuII                    II
+                                      H 2 kH 1/2 (∂Ω) + ∂n uH 2 H 1/2 (Ω)  pw
+
+                                 .   kkuII
+                                        H 2 kH,Ω +       uII             ′
+                                                          H 2 H 2 (Ω) . q kgkHpw
+                                                                              1/2
+                                                                                  (∂Ω)
+                                                                                       .
+
+The result follows by selecting q ′ sufficiently small.
+
+4.3    The Exterior Dirichlet Problem
+In the present section, we study the problem (2.7) of Section 2.2. Throughout this section,
+we will make the following assumption:
+
+Assumption 4.16          1. ∂Ω analytic
+
+  2. supp f ⊂ BR for fixed R.
+
+     We recall that the solution operator Skc for problem (2.7) and the adjoint solution operator
+Skc,⋆ have been introduced in Lemma 3.1. Concerning the mapping properties of Skc , we will
+make a polynomial growth assumption:
+
+Assumption 4.17 The solution operator Skc for the Helmholtz problem (2.7) grows only poly-
+nomially in k:                                                  
+                      kukH,R . k α kf kL2 (ΩcR ) + kkgk1/2,H,∂Ω                     (4.33)
+for some α ≥ 0 where
+                               kvk2H,R := k 2 kvk2L2 (ΩcR ) + |v|2H 1 (ΩcR ) .
+
+Remark 4.18 Assumption 4.17 is true with α = 0 for star-shaped Ω. This is shown for the
+case g = 0 in [31, Lemma 3.5]. The case g 6= 0 can be reduced to the case g = 0 via a lifting
+argument in the standard way: Given g ∈ H 1/2 (∂Ω), Lemma 4.21 below gives a function ug
+with ug |∂Ω = g and −∆ug − k 2 ug = −2k 2 ug on Ωc ∩ B2R . Using a suitable cut-off function χ,
+the function ũ := χug satisfies ũ|∂Ω = g, ũ ≡ 0 outside a ball of radius R, kũkH,R . kgk1/2,H,∂Ω
+and k − ∆ũ − k 2 ũkL2 (ΩcR ) . kkug kH,R . kgk1/2,H,∂Ω .
+    The precise k-dependence of Skc is hard in general. Sharper bounds than the ones stipu-
+lated in Assumption 4.17 are available for special geometries, e.g., circles and sphere in [32,
+Thm. 2.6.2].
+
+   The main result of this section is a decomposition result for the solution of (2.7). We
+show in Theorem 4.19 that the solution can be decomposed in a low frequency part with good
+regularity constants and an analytic part which contains the high oscillations of the solution.
+
+
+
+
+                                                    19
+Theorem 4.19 (decomposition for exterior Dirichlet problem) Let Assumptions 4.16
+and 4.17 be true. For f ∈ L2 (ΩcR ) and g ∈ H 3/2 (∂Ω) the solution u = Skc (f, g) of (2.5a) admits
+a decomposition u = uA + uH 2 , where for all p ≥ 2
+                                                          
+              kuA kH,ΩcR . k α kf kL2 (ΩcR ) + kgk1/2,H,∂Ω ,
+                                                                                      
+         k∇p uA kL2 (ΩcR ) . γ p max{p, k}p k α−1 kf kL2 (Ωc ) + (k + k α )kgk1/2,H,∂Ω ,
+                                                                 R
+                                −1
+              kuH 2 kH,R . k kf kL2 (Ωc ) + kgk1/2,H,∂Ω ,
+                                             R
+
+           kuH 2 kH 2 (ΩcR ) . kf kL2 (Ωc ) + kkgk3/2,H,∂Ω .
+                                         R
+
+
+   Proof. The proof is a consequence of the lemmata of Section 4.5 by reasoning as in the
+proof of Theorem 4.9.
+
+Corollary 4.20 Theorem 4.19 holds verbatim (with g = 0) for the adjoint solution operator
+Skc,⋆ in view of Lemma 3.1.
+
+   The following two subsections are devoted to the details of the proof of Theorem 4.19.
+
+4.4    k-dependent Lifting operators for Dirichlet Problems
+Lemma 4.21 (Lifting operator GD from ∂Ω to Ωc ∩ B2R .) Let Ω ⊂ Rd be a bounded Lip-
+schitz domain with smooth ∂Ω. Then the exists a trace lifting operator
+
+                                GD : H 1/2 (∂Ω) → H 1 (Ωc ∩ B2R )
+
+such that, for any g ∈ H 1/2 (∂Ω), the function ug = GD g solves
+
+                −∆ug + k 2 ug = 0,       Ωc ∩ B2R ,       ug |∂Ω = g,    ug |∂B2R = 0
+
+and satisfies for a constant C independent of k:
+
+                                      kug kH,2R ≤ Ckgk1/2,H,∂Ω .                            (4.34)
+
+If g ∈ H 3/2 (∂Ω) then additionally
+
+                                     kug kH 2 (ΩcR ) ≤ Ckkgk3/2,H,∂Ω .                      (4.35)
+
+   Proof. 1. step: We start with an estimate on a tubular neighborhood    R x ′ of ∂Ω. For a
+                         1
+univariate function v ∈ H (0, 1), we get for δ ∈ (0, 1) from v(x) = u(0) + 0 v (t) dt the bound
+                                          √                         
+                                                            ′
+                          kvkL2 (0,δ) ≤ C     δ|v(0)| + δkv kL2 (0,1) ,                   (4.36)
+
+where the constant C > 0 is independent of δ. If we introduce the set Sδ := {x ∈ Ωc | dist(x, ∂Ω) <
+δ}, then the univariate result (4.36) implies
+                       √                                  
+        kvkL2(Sδ ) ≤ C    δkvkL2 (∂Ω) + δkvkH 1 (Ωc ∩B2R )   ∀v ∈ H 1 (Ωc ∩ B2R ),        (4.37)
+
+
+
+                                                    20
+where, for sufficiently small δ, the constant C > 0 is independent of δ. Next, we select δ = 1/k
+and a cut-off function χ ∈ C0∞ (Rd ) with χ ≡ 1 on ∂Ω, k∇j χkL∞ (Rd ) ≤ Ck j , j ∈ {0, 1},
+supp χ ∩ Ωc ⊂ S1/k . Then, we arrive at
+                          √                                  
+             kχvkH,R .        kkvkL2 (∂Ω) + kvkH 1 (Ωc ∩B2R )   ∀v ∈ H 1(Ωc ∩ B2R ).       (4.38)
+
+2. step: We recall that ug is the minimizer in the k · kH,2R-norm over all functions that satisfy
+the boundary conditions. Let u  eg solve
+
+                   −∆ueg = 0          on Ωc ∩ B2R ,             u
+                                                                eg |∂Ω = g,           ueg |∂B2R = 0.
+
+Then
+                                     ke
+                                      ug kH 1 (Ωc ∩B2R ) . kgkH 1/2(∂Ω) .
+In view of (4.38) the function χe
+                                ug satisfies
+                                √
+                     ug kH,2R . kkgkL2 (∂Ω) + ke
+                   kχe                         ug kH 1 (Ωc ∩B2R ) . kgk1/2,H,∂Ω .
+
+This shows the bound for kug kH,2R .
+3. step: To get the H 2 estimate, we use elliptic regularity to conclude
+
+ kug kH 2 (Ωc ∩B2R ) . k 2 kug kL2 (Ωc ∩B2R ) + kgkH 3/2(∂Ω) . kkug kH,2R + kgkH 3/2 (∂Ω) . kkgk3/2,H,∂Ω ,
+
+which finishes the proof.
+    We define the frequency splitting of the Dirichlet traces by means of operators LD  ΩcR and
+HΩDcR as follows: For g ∈ H 1/2 (∂Ω), we let GD be the trace lifting operator of Lemma 4.21 and
+then set                                                                 
+                   LD                   D           D                  D
+                    ΩcR g := LΩc ∩B2R G g Ωc , HΩcR g := HΩc ∩B2R G g Ωc ,
+                                            R                            R
+                                                                                          (4.39)
+                   LD
+                    ∂Ω g  :=  L D
+                                 c
+                                ΩR g    ,        H  D
+                                                   ∂Ω g :=   H  D
+                                                               ΩRc g    .
+                                         ∂Ω                                               ∂Ω
+In view of the stability properties of the operators LΩc ∩B2R , HΩc ∩B2R , given by Lemmata 4.2,
+4.3 we get (with η > 1 defining these operators)
+                                             (4.8)                 (4.34)
+                        kLD
+                          ΩcR gk
+                                             D
+                                     H,R . kG gkH,R . kgk1/2,H,∂Ω ,                                    (4.40a)
+                                     (4.8),(4.34)
+          k∇p+1 LD
+                 ΩcR gkL2 (ΩcR )         .           (ηk)p kgk1/2,H,∂Ω ,            ∀p ∈ N0 ,          (4.40b)
+                                     (4.3)                    (4.34)
+                   kHΩDcR gkH,R       . kGD gkH,R . kgk1/2,H,∂Ω ,                                      (4.40c)
+                                     (4.3)                                       (4.34)
+                kHΩDcR gkL2 (ΩcR )    . (ηk)−1 kGD gkH 1 (Ωc ∩B2R ) . (ηk)−1 kgk1/2,H,∂Ω ,             (4.40d)
+                                     (4.3)                                       (4.35)
+                   kHΩDcR gkH,R       . (ηk)−1 kGD gkH 2 (Ωc ∩B2R ) . η −1 kgk3/2,H,∂Ω ,               (4.40e)
+                                     (4.3)                              (4.35)
+               kHΩDcR gkH 2 (ΩcR )    . kG gk    D
+                                                       H 2 (Ωc ∩B2R )    . kkgk3/2,H,∂Ω .              (4.40f)
+
+Remark 4.22 The trace theorem in the multiplicative form yields
+
+                      kuk1/2,H,∂Ω . kukH,R                     ∀u ∈ H 1 (ΩcR ) ,
+                      kuk3/2,H,∂Ω . k −1 kukH 2 (Ωc ) + kukH,R ∀u ∈ H 2 (ΩcR ) .
+                                                          R
+
+
+
+                                                          21
+Hence, from (4.40) it follows
+                                                  (4.41)
+           D
+          H∂Ω g 1/2,H,∂Ω .        HΩDcR g           . kgk1/2,H,∂Ω ,                                           (4.41a)
+                                            H,R
+                                                  (4.41)
+           D
+          H∂Ω g 1/2,H,∂Ω .        HΩDcR g           . η −1 kgk3/2,H,∂Ω ,                                      (4.41b)
+                                            H,R
+                                                                                 (4.41),(4.41)
+           D
+          H∂Ω g 3/2,H,∂Ω . k −1 HΩDcR g                        + HΩDcR g              .          kgk3/2,H,∂Ω . (4.41c)
+                                                  H 2 (ΩcR )               H,R
+
+
+4.5    Proof of Theorem 4.19
+Lemma 4.23 (analysis of S c (LΩc f, 0)) Let Assumptions 4.16 and 4.17 be satisfied. The
+function u = Skc (LΩc f, 0) is analytic on an open neighborhood of ΩcR and satisfies
+
+                     k∇p Skc (LΩc f, 0)kL2 (ΩcR ) . k α−1 γ p max{p, k}p kf kL2 (Ωc ) .
+
+   Proof. Note that by replacing R in (2.7) by 2R and denoting the corresponding solution
+by u2R it holds u = u2R |Ωc . As a consequence it suffices to apply from [25, Section 5.5]
+                           R
+a) the interior estimates and b) the local estimates at the boundary Γ = ∂Ω. In other
+words, [25, Theorem 5.3.10] directly applies to this situation. Rewriting the equation satisfied
+by u as
+                            −ε2 ∆u − u = ε2 LΩc f,        ε := 1/k,
+and noting that ε2 LΩc f satisfies
+
+                       k∇p (LΩc f )kL2 (B2R ) . (ηk)p kf kL2 (ΩcR )              ∀p ∈ N0 ,
+
+we may apply [25, Thm. 5.3.10] with E = ε = 1/k, Cc = 1, γf = O(1), Cf = O(ε2kf kL2 (ΩcR ) ),
+and kkukL2 (Ωc ∩B2R ) + k∇ukL2 (Ωc ∩B2R ) . k α kf kL2 (ΩcR ) to get
+                                                                                                        
+            k∇p+2ukL2 (ΩcR ) . K p max{p + 2, k}p+2 k −2 kf kL2 (ΩcR ) + k −1 kukH,R
+                               . K p max{p + 2, k}p+2k α−1 kf kL2 (ΩcR )                    ∀p ∈ N0 ,
+
+where we exploited the assumption α ≥ 0.
+
+Lemma 4.24 (analysis of S c (0, LD                           c      D
+                                    ∂Ω g)) The function u = Sk (0, L∂Ω g) is analytic on an
+open neighborhood of ΩcR and satisfies
+
+               kSkc (0, LD                α
+                          ∂Ω g)kH,R . k kgk1/2,H,∂Ω ,
+          k∇p Skc (0, L∂Ω g)kL2 (ΩcR ) . (k + k α )γ p max{p, k}p kgk1/2,H,∂Ω                      ∀p ≥ 2.
+
+   Proof. Assumption 4.17 gives us
+
+                                     kukH,R . k α+1 kgk1/2,H,∂Ω .
+
+Next, interior regularity as derived in [25, Prop. 5.5.1] gives
+
+                k∇p+2 ukL2(ΩcR \S) . K p+2 max{p, k}p+2k −1 kukH,R                        ∀p ∈ N0 ,
+
+
+                                                       22
+where S is a tubular neighborhood of ∂Ω of width O (1). These are the desired bounds away
+from ∂Ω. For the behavior of u near ∂Ω, we write u = ũ+LD             ˜       D      2 D
+                                                         ΩcR g and set f := −∆LΩcR g+k LΩcR g.
+Then, (4.40) gives us
+                        k∇p LD
+                             ΩcR gkL2 (ΩcR ) . (ηk)
+                                                    p−1
+                                                        kgk1/2,H,∂Ω              ∀p ∈ N0 ,
+                           k∇p f˜kL2 (ΩcR ) . (ηk)p+1kgk1/2,H,∂Ω                 ∀p ∈ N0 .
+Near ∂Ω, the function ũ satisfies −∆ũ − k 2 ũ = −f˜ together with ũ|∂Ω = 0. Hence, [25,
+Thm. 5.3.10] gives us
+                                                                       
+        k∇p+2 ũkL2 (S) . max{p + 2, k}p+2 kkgk1/2,H,∂Ω + k −1 kũkH,R     ∀p ∈ N0 .
+This concludes the argument.
+Lemma 4.25 (decomposition of S c (f, 0)) Let q ∈ (0, 1). The solution u = Skc (f, 0) can be
+                              e, where uA is analytic on ΩcR , uH 2 ∈ H 2 (ΩcR ), and
+decomposed as u = uA + uH 2 + u
+                  k∇p uA kL2 (ΩcR ) . k α−1 γ p max{p, k}p kf kL2 (Ωc ) ,              ∀p ∈ N0 ,
+                                                                             R
+
+                        kuH 2 kH,R . qk −1 kf kL2 (Ωc ) ,
+                                                           R
+
+                    kuH 2 kH 2 (ΩcR ) . kf kL2 (Ωc ) .
+                                                      R
+
+                       e 0) for a function fe ∈ L2 (Ωc ) with
+              e = Skc (f,
+Additionally, u                                      R
+
+                                            e L2 (Ωc ) ≤ qkf kL2(Ωc ) .
+                                           kfk
+    Proof. Extend f by zero to Rd (and denote again by f the extended function). Define
+                               uIA := Skc (LRd f, 0),          uIH 2 := Nk (HRd f ).
+Then we know by Lemma 4.23 that uIA is analytic and satisfies the desired bounds. Lemma 4.4
+implies that uIH 2 satisfies (by choosing η suitably)
+                                        kuIH 2 kH,R ≤ qk −1 kf kL2 (Ωc ) ,                                (4.42a)
+                                     kuIH 2 kH 2 (BR ) . kf kL2 (Ωc ) .                                   (4.42b)
+The function uI := u − (uIA + uIH 2 ) satisfies
+                                −∆uI − k 2 uI = 0,             uI |∂Ω = −uIH 2 |∂Ω .
+The trace inequality gives us kuIH 2 kH 1/2 (∂Ω) . qk −1 kf kL2 (Ωc ) and the multiplicative trace
+inequality (cf. (4.29))
+                        √
+                         kkuIH 2 kL2 (∂Ω) ≤ kuIH 2 kH,R . qk −1 kf kL2 (Ωc ) .
+That is, we have kuIH 2 k1/2,H,∂Ω . qk −1 kf kL2(Ωc ) . Furthermore, we have from the trace estimate
+kuIH 2 kH 3/2 (∂Ω) . kuIH 2 kH 2 (BR ) that kuIH 2 k3/2,H,∂Ω . k −1 kf kL2 (Ωc ) . Let uII be the lifting of uI |∂Ω
+given by Lemma 4.21. Then:
+                                           uII |∂Ω = uI |∂Ω ,
+                                                          (4.34)
+                                       kuII kH,R           . qk −1 kf kL2 (Ωc ) ,
+                                                          (4.35)
+                                   kuII kH 2 (ΩcR )      . kf kL2 (Ωc ) ,
+                                  ∆uII + k 2 uII      = 2k 2 uII =: fe,
+
+                                                          23
+and
+                        e L2 (Ωc ) ≤ 2k 2 kuII kL2 (Ωc ) . kkuII kH,R . qkf kL2(Ωc ) .
+                       kfk
+We now set uA := uIA , uH 2 := uIH 2 + uII and note that the function u
+                                                                      e := u − uA − uH 2 =
+     I    I      II
+u − uA − uH 2 − u has the desired properties. Readjusting the constant q concludes the
+argument.
+
+Lemma 4.26 (decomposition of Skc (0, g)) Let q ∈ (0, 1). The solution u = Skc (0, g) can be
+decomposed as u = uA + uH 2 + u
+                              e with
+
+                    kuA kH,R         .    k α kgk1/2,H,∂Ω ,
+                 p
+               k∇ uA kL2 (ΩcR )      .    (k + k α )γ p max{p, k}p kgk1/2,H,∂Ω      ∀p ≥ 2,
+                   kuH 2 kH,R        .    kgk1/2,H,∂Ω ,
+                   kuH 2 kH,R        .    qkgk3/2,H,∂Ω ,
+                kuH 2 kH 2 (ΩcR )    .    kkgk3/2,H,∂Ω ,
+
+    e = Skc (0, e
+and u           g ), where e
+                           g satisfies
+
+                                         ke
+                                          g k3/2,H,∂Ω ≤ qkgk3/2,H,∂Ω ,
+                                         ke
+                                          g k1/2,H,∂Ω ≤ qkgk1/2,H,∂Ω .
+
+   Proof. We split g = LD       D
+                        ∂Ω g + H∂Ω g and define
+
+                             uIA := Skc (0, LD
+                                             ∂Ω g),          uIH 2 := GD (H∂Ω
+                                                                           D
+                                                                              g),
+
+where GD is the trace lifting operator of Lemma 4.21. The function uIA satisfies the desired
+analytic regularity estimates (cf. Lemma 4.24). From (4.41), we get
+                                       D
+                                     kH∂Ω gk1/2,H,∂Ω . kgk1/2,H,∂Ω ,
+                                       D
+                                     kH∂Ω gk1/2,H,∂Ω . qkgk3/2,H,∂Ω ,
+                                       D
+                                     kH∂Ω gk3/2,H,∂Ω . kgk3/2,H,∂Ω ,
+
+where the parameter q ∈ (0, 1) is still at our disposal. Lemma 4.21 gives
+                                                          
+                        I                   D               kgk1/2,H,∂Ω ,
+                      kuH 2 kH,R . kH∂Ω gk1,2,H,∂Ω .                                          (4.43a)
+                                                            qkgk3/2,H,∂Ω ,
+                                               D
+                       kuIH 2 kH 2 (ΩcR ) . kkH∂Ω gk3/2,H,∂Ω . kkgk3/2,H,∂Ω .                 (4.43b)
+
+Hence, the function uII := u − (uIA + uIH 2 ) satisfies
+
+                               −∆uII − k 2 uII = 2k 2 uIH 2 ,        uII |∂Ω = 0,
+
+and from (4.43a)                                             (
+                                                              kkgk1/2,H,∂Ω ,
+                                    k2k 2 uIH 2 kL2 (ΩcR ) .                                   (4.44)
+                                                              qkkgk3/2,H,∂Ω .
+Next, we define
+
+                                        uII      c         2 I
+                                          A : = Sk (LΩc (2k uH 2 ), 0),
+                                       uII                  2 I
+                                        H 2 : = Nk (HΩc (2k uH 2 )),
+
+
+                                                        24
+                              II
+and get from Lemma 4.23 that uA  is analytic, more precisely,
+
+            k∇p uII
+                 A kL2 (ΩcR ) . k
+                                  α−1 p
+                                     γ max{p, k}p LΩc 2k 2 uIH 2 L2 (Ωc )                  ∀p ∈ N0 .
+                                                                                 R
+
+
+By using
+                                                                     (4.44)
+                      LΩc (k 2 uIH 2 ) L2 (Ωc ) . k 2 uIH 2 L2 (Ωc ) . kkgk1/2,H,∂Ω
+                                        R                        R
+
+we finally obtain
+
+                    k∇p uII              α p         p
+                         A kL2 (ΩcR ) . k γ max{p, k} kgk1/2,H,∂Ω                    ∀p ∈ N0 .         (4.45)
+
+The function uII
+              H 2 satisfies by Lemma 4.4
+
+                 kuII           −1 2 I
+                   H 2 kH,R . qk kk uH 2 kL2 (Ωc ) . qkgk1/2,H,∂Ω ,
+                                                         R
+
+                                                                        (4.43a)
+              kuII                  2 I                  I
+                H 2 kH 2 (ΩcR ) . kk uH 2 kL2 (Ωc ) . kkuH 2 kH,R             . qkkgk3/2,H,∂Ω .
+                                                R
+
+
+Set uA := uIA + uII             I      II
+                 A and uH 2 := uH 2 + uH 2 . The function u
+                                                          e := u − (uA + uH 2 ) satisfies
+
+                                  u − k2 u
+                                −∆e      e = 0,              e|∂Ω = −uII
+                                                             u        H2 ,
+
+and, for s ∈ {1/2, 3/2},
+
+                               uks,H,∂Ω = kuII
+                              ke            H 2 ks,H,∂Ω . qkgks,H,∂Ω .
+
+Choosing q appropriately concludes the argument.
+
+
+5       Application to hp-Finite Elements
+The present section shows how the regularity theory developed in Section 4 is applicable in the
+context of high order finite element spaces. We proceed in two steps: Section 5.1 quantifies
+ηA (S) and ηH 2 (S) (see Lemma 3.4). Section 5.2 applies these results to the specific examples
+of Section 2.1, 2.2.
+
+5.1     hp-FEM Approximation results for ηA and ηH 2 (S)
+This section is devoted to the estimates of the split adjoint approximation properties ηA (S)
+and ηH 2 (S) in the case where S is chosen as an hp−finite element space.
+   We have performed the regularity theory in Section 4 for domains with analytic boundaries
+and polygons. These two cases require different types of meshes that we now introduce.
+
+5.1.1    Domains with Analytic Boundary
+We adopt the setting of [11]. The triangulation Th consists of elements which are the image of
+the reference triangle (in 2D) or the reference tetrahedron (in 3D). We do not allow hanging
+nodes and assume – as is standard – that the element maps of elements sharing an edge or
+a face induce the same parametrization on that edge or face. The maximal mesh width is
+denoted by h := maxK∈Th diam K. Additionally, we make the following assumption on the
+element maps FK : K  b → K.
+
+                                                    25
+Assumption 5.1 (quasi-uniform regular triangulation) Each element map FK can be
+written as FK = RK ◦ AK , where AK is an affine map (corresponding to the scaling hK =
+diam K of the triangle K) and RK is an h-independent analytic map which corresponds to the
+metric distortion at the possibly curved boundary. The maps RK and AK satisfy for constants
+Caffine , Cmetric , γ > 0 independent of h:
+          kA′K kL∞ (K)
+                    b ≤ Caffine h,     k(A′K )−1 kL∞ (K)
+                                                      b ≤ Caffine h
+                                                                   −1
+
+             ′ −1
+          k(RK ) kL∞ (K)
+                      e ≤ Cmetric ,       k∇n RK kL∞ (K)           n
+                                                      e ≤ Cmetric γ n!          ∀n ∈ N0 .
+
+      e = AK (K).
+Here, K       b
+
+Remark 5.2 Triangulations satisfying Assumption 5.1 can be obtained by patchwise construc-
+tion of the mesh: Let T macro be a fixed triangulation (with curved elements) with analytic
+element maps that resolves the geometry. If the triangulation Th is obtained by quasi-uniform
+refinements of the reference element Kb and the final mesh is obtained by mapping the subdivi-
+sions of the reference element with the macro element maps, then the resulting element maps
+satisfy the assumptions of Assumption 5.1.
+
+    For meshes Th satisfying Assumption 5.1 with element maps FK we denote the usual space
+of piecewise (mapped) polynomials by
+                     S p,1 (Th ) := {u ∈ H 1 (Ω) | ∀K ∈ Th : u|K ◦ FK ∈ Pp },               (5.1)
+where Pp denotes the space of polynomials of degree p.
+
+Proposition 5.3 Let Assumption 5.1 be satisfied. Then for ηA , ηH 2 introduced in Lemma 3.4
+there holds
+                                                   p        p             
+                    h      kh                      h              kh            kh
+       ηH 2 (S) ≤ C     1+       ηA (S) ≤ C                +k               1+       ,
+                    p       p                     h+σ             σp             p
+where C, σ > 0 are independent of k, h, p:
+
+  Proof. The proof of both estimates are simple consequences of the procedure in [30,
+Thm. 5.5].
+
+5.1.2   Polygonal Domains
+For simplicity, we restrict our attention here to a special situation, namely, affine, shape
+regular triangulations of the polygon Ω that consist of (a) quasi-uniform triangulations (with
+mesh size h) away from the vertices and (b) geometric meshes in an O(h)-neighborhood of
+the vertices. We mention already now that h = O(p/k) will be a choice of particular interest.
+We denote by Aj , j = 1, . . . , J, the vertices of the polygon Ω. The ball with radius ch about
+Aj is denoted by Bch (Aj ).
+
+Assumption 5.4 For h > 0, L ∈ N, σ ∈ (0, 1) the mesh Th (L) is an affine, shape regular
+triangulation of Ω such that:
+
+  1. The restriction of Th (L) to Ω \ (∪Jj=1 Bch (Aj )) is a quasi-uniform triangulation of that
+     set with mesh size h. Like the shape regularity constants, the constant c is independent
+     of h, L.
+
+                                               26
+  2. For each vertex Aj , the set restriction of Th (L) to Bh (Aj ) ∩ Ω is a geometric mesh with
+     grading factor σ ∈ (0, 1) and L layers (see, e.g., [37] for the precise definition).
+   We mention that the smallest elements in the triangulation are those abutting the vertices
+and they are of size hmin = O(hσ L ). Furthermore, the number of elements in Th (L) is given
+by |Th (L)| = O(h−2 + L).
+Remark 5.5 The meshes of Assumption 5.4 are based on a geometric refinement in an O(h)-
+neighborhood of the vertices. The corresponding hp-finite element spaces with suitable choices
+of p, L, and h (see Theorem 5.8) can be regarded as spaces of (quasi-) minimal dimension
+which lead to unique solvability of the arising Galerkin discretizations and to quasi-optimal
+error estimates.
+    Further enrichments of these finite element spaces merely need to focus on the approx-
+imability of the solution u. Good choices of the mesh T and the polynomial degree p of the
+enriched space depend on regularity properties of the solution and can be selected either in an
+a priori or an a posteriori way.
+    On the geometric meshes of Assumption 5.4, we consider the S p,1 (Th (L)) as defined in
+(5.1). We have the following approximation results:
+Proposition 5.6 Let Th (L) be a triangulation of the polygon Ω that satisfies Assumption 5.4.
+Assume
+                                       kh       e
+                                            < C,                                       (5.2a)
+                                        p
+                                         p ≤ C ′ L,                                    (5.2b)
+         e C ′ > 0. Then for some c, b, σ0 > 0 independent of h, k, p there holds
+for some C,
+                                                                        p 
+                         h                         1−βmin ckh−bp     kh
+            ηH 2 (S) ≤ C ,      ηA (S) ≤ Ck (hk)         e       +             ,
+                         p                                           σ0 p
+where βmin = minj=1,...,J βj . (Recall that according to Remark 4.10 any (small) positive choice
+of βj is admissible for convex domains.)
+    Proof. Since the meshes Th (L) are finer than quasi-uniform meshes with mesh size h, the
+bound for ηH 2 (S) follows by standard arguments.
+    To see the bound for ηA (S), we apply the approximation theory of [25, Chap. 3]. Let
+u ∈ Hosc (γ, k) and define the approximation v ∈ S p,1 (Th (L)) elementwise with the aid of
+the operator Π∞                                              ∞
+                 p of [25, Thm. 3.2.20]: v|K ◦ FK := Πp (u ◦ FK ), where FK is the element
+map for K. We note that the elements of Th (L) can be divided into two categories, namely,
+those belonging to a geometric mesh near the vertices, Tjgeo , j = 1, . . . , J, and those in a
+quasi-uniform mesh Thunif of mesh size h.
+    Let us first consider the error u − v near the vertices. Let S be a fixed sector with apex
+Aj , where Aj is a vertex of the polygon Ω. In the notation of [25, Chap. 3], the assumption
+                              2
+u ∈ Hosc (γ, k) means u ∈ Bβ,1/k  (S, Cu , γ), where Cu = O(1). Then, [25, Lemma 3.4.7] gives
+(inspection of the proof of [25, Lemma 3.4.7] shows that it is applicable with H = O(h))
+         X                                    X
+                                       k 2 h2
+                       2
+                ku − vkH,K ≤      1+ 4                 p4 ku − vk2L∞ (K) + k∇(u − v)k2L2 (K)
+                                        p
+        K∈Tjgeo                                K∈Tjgeo
+                                              n
+                                       k 2 h2                                   2−2βj o
+                             .    1+ 4         k 2 (hk)2−2βj echk−bp +p7 hkσ L            ,  (5.3)
+                                        p
+
+                                               27
+where we applied Hölder’s inequality for the first estimate. The constant b > 0 is independent
+of h, k, and p. The factor (1 + k 2 h2 /p4 ) can be bounded in view of the assumption (5.3) and
+p ≥ 1. Next, in view of the assumption on L in (5.3) we arrive at
+                            X
+                                  ku − vk2H,K . k 2 (kh)2(1−βj ) eckh−bp ,                 (5.4)
+                           K∈Tjgeo
+
+
+where we suitably adjusted the constant b > 0. This is the desired estimate for the elements in
+Tjgeo . For the remaining elements in Thunif , we proceed by standard approximation arguments
+as follows. For each K ∈ Thunif set
+                            X          1
+                                                  2(n+2)
+                       2                                      → ∇n+2 uk2 2
+                     CK :=                                kΦn,−
+                                                              β ,k     L (K) .
+                            n≥0
+                                 2γ max   {k,  n}
+
+Then,                                     X
+                                                    2
+                                                   CK ≤ 2.
+                                        K∈Th (L)
+
+Consider now an element K with d := dist(K, Aj ) ≥ ch for all vertices Aj . Abbreviate
+β := βmin. Then we have, for all n ∈ N0 , (cf. [25, Lemma 4.2.2])
+                                                                        !n+β
+                                                                n+1
+                                                        min{1,  k+1
+                                                                    }
+    k∇n+2 ukL2(K) ≤ CK (2γ)n+2 max{n, k}n+2 max{1,                    }      =: RHS. (5.5)
+                                                              d
+
+By distinguishing the three cases a) n ≥ k, b) n ≤ k together with n + 1 ≤ (k + 1)d, and c)
+n ≤ k together with n + 1 > (k + 1)d, we arrive at
+
+                RHS . CK min{1, kd}2−β (2γ)n+2 max{k, n/d}n+2         ∀n ∈ N0 .
+
+Combining now [30, Lemma C.2] with [25, Thm. 3.2.20] gives the existence of some C, σ0 > 0
+such that for q ∈ {0, 1}
+                                                           p+1         p+1 !
+                                                      h/d            kh
+           hq ku − vkH q (K) ≤ CCK min{1, kd}2−β                +                .    (5.6)
+                                                   σ0 + h/d          σ0 p
+
+We next distinguish the cases d ≥ 1/k and d < 1/k. For d ≥ 1/k we have in view of d ≥ ch
+                                              p+1                        p+1                 p
+               −1
+                              2−β      h/d                 −1
+                                                                     h/d                   h/d
+         k+h        min{1, kd}                      = k+h                         .k
+                                     σ0 + h/d                      σ0 + h/d              σ0 + h/d
+                           1−β            p−1+β                                p
+                      h/d              h/d                                     1
+          . k                                        . k min{1, h/d}1−β
+                   σ0 + h/d         σ0 + h/d                                cσ0 + 1
+                                         p
+                                     1
+          . k min{1, hk}1−β                  ,                                              (5.7)
+                                  cσ0 + 1
+
+where we additionally exploited the monotonicity properties of x 7→ (x/(σ0 + x))p−1+β and
+p ≥ 1 together with β ≥ 0. For the case h . d < 1/k, we have
+                                                     2−β                      2−β
+         −1            2−β    −1    2−β         1−β  d                     1−β  d
+   (k + h ) min{1, kd}     . h (kd)     = k(kh)             . k min{1, kh}            .
+                                                     h                          h
+
+                                               28
+Exploiting again the monotonicity properties of x 7→ (x/(1 + x))p−1+β together with p ≥ 1,
+β ≥ 0, and d ≥ ch we conclude also for the case d < 1/k
+                                              p+1                             p
+                −1
+                               2−β      h/d                       1−β      1
+           k+h       min{1, kd}                     . k min{1, kh}                  . (5.8)
+                                      σ0 + h/d                           cσ0 + 1
+Inserting the estimates (5.7), (5.8) into (5.6), we get
+                                                                                 p                 p 
+                                                          1−β               1                   kh
+        kku − vkL2 (K) + |u − v|H 1 (K) . CK k min{1, kh}                               +                     .
+                                                                         cσ0 + 1                σ0 p
+By summing over all elements K that are in the quasi-uniform mesh Thunif
+          s X                                                p       p 
+                            2                    1−β      1         kh
+                     ku − vkH,K . k min{1, kh}                   +            .                                   (5.9)
+                unif
+                                                       cσ0 + 1      σ0 p
+                 K∈Th
+
+Combining (5.4) with (5.9) and appropriately adjusting constants proves the claim of the
+proposition.
+
+5.2     Stability and Convergence Analysis of hp-FEM for the Model
+        Problems of Section 2
+In view of the oscillatory nature of solutions of Helmholtz problems, it is reasonable to expect
+that a minimal condition for stability is that the dimension N of the ansatz space has to satisfy
+N = O(k d ). The next theorem shows that, indeed, the polynomial degree p and the mesh size
+h can be selected such that the resulting approximation spaces has dimension N = O(k d ) and
+at the same time ensures quasi-optimality of the Galerkin FEM.
+    Since we will refer to the same hypotheses several times in the section, we formulate them
+as an assumption:
+Assumption 5.7       i If the model problem of Section 2.1 (cf. (2.3)) is considered, then
+                                                                                    1/2
+    Assumptions 1.1 and 4.7 are valid. The given data satisfy f ∈ L2 (Ω) and g ∈ Hpw (∂Ω).
+    The discrete formulation (2.4) is used with an hp-FEM S. If Ω has an analytic boundary,
+    then the hp-FEM space S described in Section 5.1.1 is used; If Ω is a polygon, then the
+    hp-FEM space S described in Section 5.1.2 is is used with the additional assumption
+    L = O(p).
+   ii If the exterior Dirichlet problem (2.8) is considered, Assumptions 4.16 and 4.17 are
+      valid. The given data satisfy f ∈ L2 (ΩcR ) and g = 0 on ∂Ω1 . The Galerkin method (2.9)
+      with gS = 0 is based on the VR,0 -conforming subspace of the hp-FEM spaces described in
+      Section 5.1.1. The DtN-operator TR is assumed to be realized exactly.
+Theorem 5.8 (discrete stability of hp-FEM) Consider the setup of Assumption 5.7. As-
+                                               e > 0 that are independent of h, p, and k
+sume k > k0 > 1. Then there exist constants δ, C
+such that the conditions
+                            kh
+                                ≤ δ and p ≥ 1 + C̃ log k                           (5.10)
+                             p
+   1
+    The assumption g = 0 is made here to avoid further consistency estimates. Note that, for the analysis, we
+assumed g ∈ H 3/2 (∂Ω) which can be transformed in the standard way to the case of homogeneous boundary
+conditions by a trace lifting of g to some function ug ∈ H 2 (ΩcR ) and then modifying the right-hand side f .
+
+                                                     29
+imply the following: The discrete problem (2.4) or (2.9) has a unique solution which satisfies
+
+                             ku − uS kH ≤ 2(1 + Cb ) inf ku − vkH ,
+                                                         v∈S
+                                               h
+                          ku − uS kL2 (Ω)   ≤ C inf ku − vkH ;
+                                               p v∈S
+here, Cb and C are constants that are independent of h, p, k, and f , g.
+
+    Proof. In the interest of brevity, we will not consider the case of geometric meshes and
+restrict our attention to cases where quasi-uniform meshes that satisfy Assumption 5.1 are
+appropriate.
+    ¿From Lemma 3.4 and Proposition 5.3 we conclude that
+                                      p           p                  
+                                     h             kh              h       kh
+              η (S) ≤ C Ck,A                +k              + CH 2     1+       .      (5.11)
+                                  h + σ0          σ0 p             p        p
+Assumption 5.7 implies via Theorems 4.9 resp. 4.19 that the constants Ck,A, CH 2 may be
+assumed to have the form
+                            Ck,A = Ck α−1 and CH 2 = C,                           (5.12)
+where C is independent of k, h, p. By Lemma 3.4, the stability condition (3.12) is therefore
+satisfied, if                          p              p
+                             α     h          α+1   kh        hk
+                           k               +k               +    ≤ ρ,                   (5.13)
+                                 h + σ0             σ0 p       p
+for some ρ > 0 that is independent of k, h, p. Without loss of generality, we may require that
+ρ < 1. By selecting δ sufficiently small, we can ensure
+                             kh                   kh
+                                ≤ δ ≤ ρ/3,             ≤ δ/σ0 ≤ 1/2.
+                              p                   σ0 p
+Finally, since the computational domain is bounded, we have h/(σ0 + h) ≤ θ < 1. Therefore,
+the left-hand side of (5.13) can be bounded by
+
+                                     k α θp + k α+1 2−p + ρ/3.
+                                e log k for sufficiently large C.
+This can be bounded by ρ if p ≥ C                              e
+
+Remark 5.9 Let k > k0 > 1. Selecting
+                                         l        m              δp
+                                 p := 1 + C̃ log k ,     h :=
+                                                                 k
+for the constants δ, C e > 0 of Theorem 5.8, we see that stability of the Galerkin method can
+be ensured with hp-FEM spaces of dimension N := dim S ∼ (p/h)d ∼ k d . In other words:
+stability is given with a fixed number of degrees of freedom per wavelength.
+    Let us compare this with the lowest order FEM, i.e., the choice p = 1. In this case, the
+requirement (5.13) reads
+                                   k α h + k α+1 (kh) + hk ≤ ρ.
+Even if we assume that α = 0, this condition leads to the condition k 2 h . 1 so that the
+minimal number of unknowns of the P1 -finite element space is dim S 1,1 ≈ k 2d . This illustrates
+the substantial savings for the choice p ≈ log k over the lowest order case p = 1.
+
+                                                30
+   In order to get explicit convergence rates we employ Theorem 4.9 resp. Theorem 4.19. Let
+
+                                    Cf,g := kf kL2 (Ω) + kgkHpw
+                                                             1/2
+                                                                 (∂Ω)
+
+
+Proposition 5.10 Let Assumption 5.7 be satisfied and let kh/p . 1. For the Robin problem
+on bounded domains (2.3) we get
+
+   • for analytic domains
+                                                                   p                  p 
+                                            h                 C2 h                  kh
+                inf ku − vkH . Cf,g           + k α−1                      +k                          (5.14a)
+                v∈S                         p                h + σ0                 σ0 p
+
+   • for convex polygonal domains we assume (5.2) and obtain
+
+        –
+                                                                                               
+                                                                      h    α−1      1−βmin −c̃p
+             for p ≥ 1 + C̃ log k       inf ku − vkH . Cf,g             +k     (hk)       e       , (5.14b)
+                                        v∈S                           p
+
+            where βmin ∈ (0, 1) is as in (5.6) and, according to Remark 4.10, can be chosen
+            arbitrary small.
+        –                                                                      
+                      for p = O (1)       inf ku − vkH . Cf,g h + (hk)1−βmin k α .                     (5.14c)
+                                         v∈S
+
+
+   For problem (2.8), we obtain
+                                                                   p                  p 
+                                            h                 C2 h                  kh
+                inf ku − vkH . Cf,0           + k α−1                      +k                      .   (5.14d)
+                v∈S                         p                h + σ0                 σ0 p
+
+   Proof. We consider first the Robin problem on bounded, analytic domains and define
+Ck,A := CCf,g k α−1 and CH 2 := CCf,g , where C is as in (4.21). Theorem 4.9 defines a splitting
+u = uA + uH 2 with the property that the scaled functions uf      A, u gH 2 given by the conditions
+Ck,AufA = uA and CH 2 u gH 2 = uH 2 satisfy u
+                                            f A ∈ Hosc (γ, k) and u
+                                                                  g H 2 ∈ Hell .
+   Hence, by arguing as for (5.11) and using Proposition 5.3 we obtain
+                                                                          p 
+                                         h     α−1       1−β −c̃p        kh
+                 inf ku − vkH . Cf,g       +k       (hk)      e +k                 .
+                v∈S                      p                              σ0 p
+
+For sufficiently large C̃ = O (1) (in (5.14b)) the last term can be absorbed in the second term
+and we obtain the assertion.
+   The proof of (5.14b) and (5.14c) is analogously and based on Proposition 5.6.
+   The proof for the problem (2.8) is analogous by using Theorem 4.19.
+
+
+
+
+                                                   31
+A      Lifting
+Lemma A.1 Let Ω ⊂ R2 be a polygon, where all internal angles are different from 0, π,
+                                                 1/2
+and 2π. Then there exists a linear operator G : Hpw (∂Ω) → H 2 (Ω) with ∂n G = g and
+kGkH 2 (Ω) ≤ CkgkHpw
+                  1/2
+                      (∂Ω)
+                           .
+
+    Proof. In the interest of brevity, we base the proof on the solvability theory in convex
+polygons.
+step 1: Let T be a (convex) triangle. Then one can infer from [16, Cor. 4.4.3.8] the existence
+                                        1/2          R
+of CT > 0 such that for every g ∈ Hpw (∂T ) with ∂T g = 0 there holds for the solution
+u ∈ H 2 (T ) of                                                 Z
+                      −∆u = 0        in T ,       ∂n u = g   on ∂T ,           u=0
+                                                                           T
+
+the a priori bound kukH 2 (T ) ≤ CT kgkHpw   1/2
+                                                 (∂T )
+                                                       .
+step 2: Let S = {(r cos ϕ | r sin ϕ) | 0 < r < 2δ, 0 < ϕ < ω} with edges Γ1 , Γ2 meeting at the
+origin. Set Γ1,δ := {(r, 0) | 0 < r < δ}, Γ2,δ := {(r cos ω, r sin ω) | 0 < r < δ}.
+     For the case of a convex sector, i.e., 0 <Qω < π/2, it is easy to construct with the aid of
+the first step a bounded linear operator L : 2i=1 {u ∈ P      H 1/2 (Γi ) | supp u ⊂ Γi,δ } → H 2 (S) with
+(∂n L(f1 , f2 ))|Γi = fi (i ∈ {1, 2}) kL(f1 , f2 )kH 2 (S) ≤ C 2i=1 kfi kH 1/2 (Γi ) .
+     For the case of a non-convex sector, i.e., π/2 < ω < 2π, let S ′ := B2δ \ S and let
+E : H 2 (S ′ ) → H 2 (R2 be the extension operator of Stein, [38, Chap. VI]. Then S ′ is a convex
+sector of the form considered above. Then it is easy to check that (E(L(−f1 , −f2 )))|S ′ ∈
+H 2 (S ′ ) has the desired lifting property for S.
+step 3: Localizing with the aid of partitions of unity, we can reduce the construction of the
+lifting to the question of liftings from an infinite line to a half space and from two edges
+that meet at a common vertex V to the enclosed sector. The first case is well-known (see,
+e.g., [16, Thm. 1.5.1.2]). The second case is covered by step 2.
+
+
+B      Proof of Theorem 3.2
+We present the proof of Theorem 3.2.
+   Given u ∈ S, define z ∈ V by θk 2 Sek⋆ u and let zS ∈ S be the best approximation to z in
+the k · kH -norm. Then:
+
+        Re (a(u, u + z) − b(u, u + z)) =
+                                                                                               
+             Re (a(u, u) − b(u, u)) + θk kuk2L2 (Ω) + Re
+                                              2                                      2   2
+                                                               a(u, z) − b(u, z) − θk kukL2 (Ω)
+             |                  {z                   }       |                {z                }
+                             ≥γkuk2H                                           =0
+
+With the preparatory consideration, we compute
+
+              Re (a(u, u + zS ) − b(u, u + zS )) =
+                    Re (a(u, u + z) − b(u, u + z)) + Re (a(u, zS − z) − b(u, zS − z))
+               ≥ γkuk2H − (1 + Cb )kukH kz − zS kH
+               ≥ γkuk2H − (1 + Cb )kukH η(S)θk 2 kukL2 (Ω)
+               ≥ (γ − (1 + Cb )θkη(S)) kuk2H.
+
+                                                     32
+Furthermore, we have
+                   ku − zS kH ≤ kukH + kz − zS kH + kzkH
+                              ≤ kukH + θk 2 kukL2(Ω) η(S) + θk 2 Cadj kukL2 (Ω)
+                              ≤ (1 + θkη(S) + θkCadj ) kuk2H
+so that
+                               Re a(u, v) − b(u, v)   γ − (1 + Cb )θkη(S)
+                  inf   sup                         ≥
+                 06=u∈S 06=v∈S     kukHkvkH           1 + θkη(S) + θkCadj
+                                                                 γ
+                                                    ≥
+                                                      2 + γ/(1 + Cb ) + 2θkCadj
+This shows (3.13).
+   We next show the L2 -bound (3.14). To that end, denote e := u − uS and define ψ := Sk⋆ e
+and let ψS ∈ S be the best approximation to ψ. Then in view of the Galerkin orthogonality
+              kek2L2 (Ω) = a(e, ψ) − b(e, ψ) = a(e, ψ − ψS ) − b(e, ψ − ψS )
+                         ≤ (1 + Cb )kekH kψ − ψS kH ≤ (1 + Cb )η(S)kekHkekL2 (Ω) .
+Hence,
+                                 kekL2 (Ω) ≤ (1 + Cb )η(S)kekH,
+which is (3.14). To infer from this a bound for kekH , we notice that Galerkin orthogonality
+gives for arbitrary v ∈ S
+                                                                                              
+γkek2H ≤ Re a(e, e) − b(e, e) + θk 2 kek2L2 (Ω) = Re a(e, u − v) − b(e, u − v) + θk 2 kek2L2 (Ω)
+          ≤   (1 + Cb )kekH ku − vkH + θk 2 kek2L2 (Ω)
+          ≤   (1 + Cb )kekH ku − vkH + θkkekL2 (Ω) kkekL2 (Ω)
+          ≤   (1 + Cb )kekH ku − vkH + θ(1 + Cb )kη(S)kekHkekH
+          ≤   (1 + Cb )kekH ku − vkH + γ/2kek2H .
+We conclude the desired estimate (3.14) for kekH
+
+
+References
+ [1] R. A. Adams. Sobolev Spaces. Academic Press, 1975.
+ [2] M. Ainsworth. Discrete Dispersion Relation for hp-Finite Element Approximation at
+     High Wave Number. SIAM J. Numer. Anal., 42(2):553–575, 2004.
+ [3] I. Babuška and S. Sauter. Is the pollution effect of the FEM avoidable for the Helmholtz
+     equation considering high wave numbers. SIAM, J. Numer. Anal., 34(6):2392–2423, 1997.
+ [4] I. Babuška and S. Sauter. Is the pollution effect of the FEM avoidable for the Helmholtz
+     equation considering high wave numbers. SIAM Reviews, 42(3):451–484, 2000.
+ [5] I. M. Babuška, F. Ihlenburg, E. T. Paik, and S. A. Sauter. A Generalized Finite Element
+     Method for Solving the Helmholtz Equation in Two Dimensions with Minimal Pollution.
+     Comp. Meth. Appl. Mech. Eng., 128:325–359, 1995.
+
+                                               33
+ [6] L. Banjai and S. Sauter. A Refined Galerkin Error and Stability Analysis for Highly
+     Indefinite Variational Problems. SIAM J. Numer. Anal., 45(1):37–53, 2007.
+
+ [7] S. Brenner and L. Scott. The mathematical theory of finite element methods. Springer
+     Verlag, 1994.
+
+ [8] A. Buffa and P. Monk. Error estimates for the ultra weak variational formulation of
+     the Helmholtz equation. M2AN (Mathematical Modelling and Numerical Analysis),
+     42(6):925–940, 2008.
+
+ [9] O. Cessenat and B. Després. Application of an ultra weak variational formulation of ellip-
+     tic PDEs to the two-dimensional Helmholtz equation. SIAM J. Numer. Anal., 35:255–299,
+     1998.
+
+[10] O. Cessenat and B. Després. Using plane waves as base functions for solving time har-
+     monic equations with the ultra weak variational formulation. J. Computational Acoustics,
+     11:227–238, 2003.
+
+[11] P. Ciarlet. The finite element method for elliptic problems. North-Holland, 1987.
+
+[12] A. Deraemaeker, I. Babuška, and P. Bouillard. Dispersion and pollution of the FEM
+     solution for the Helmholtz equation in one, two and three dimesnions. Int. J. Numer.
+     Meth. Eng., 46(4), 1999.
+
+[13] C. Farhat, I. Harari, and U. Hetmaniuk. A discontinuous Galerkin method with Lagrange
+     multipliers for the solution of Helmholtz problems in the mid-frequency regime. Comp.
+     Meth. Appl. Mech. Eng., 192:1389–1419, 2003.
+
+[14] C. Farhat, R. Tezaur, and P. Weidemann-Goiran. Higher-order extensions of discontinu-
+     ous Galerkin method for mid-frequency Helmholtz problems. Int. J. Numer. Meth. Eng.,
+     61, 2004.
+
+[15] C. Gittelson, R. Hiptmair, and I. Perugia. Plane wave discontinuous Galerkin methods.
+     Technical Report NI07088-HOP, Isaac Newton Institute Cambridge, Cambridge, UK,
+     2007.
+
+[16] P. Grisvard. Elliptic Problems in Nonsmooth Domains. Pitman, Boston, 1985.
+
+[17] I. Harari. Reducing spurious dispersion, anisotropy and reflection in finite element anal-
+     ysis of time-harmonic acoustics. Comput. Methods Appl. Mech. Engrg., 140(1–2):39–58,
+     1997.
+
+[18] I. Harari. Finite element dispersion of cylindrical and spherical acoustic waves. Comput.
+     Methods Appl. Mech. Engrg., 190(20–21):2533–2542, 2001.
+
+[19] I. Harari and D. Avraham. High-order finite element methods for acoustic problems. J.
+     Comput. Acoust., 5(1):33–51, 1997.
+
+[20] I. Harari and T. Hughes. Finite Element Methods for the Helmholtz Equation in an
+     Exterior Domain: Model Problems. Computer Methods in Applied Mechanics and Engi-
+     neering, 87:59–96, North Holland, 1991.
+
+
+                                              34
+[21] T. Huttunen and P. Monk. The use of plane waves to approximate wave propagation in
+     anisotropic media. J. Computational Mathematics, 25:350–367, 2007.
+
+[22] F. Ihlenburg. Finite Element Analysis of Acousting Scattering. Springer, New York,
+     1998.
+
+[23] F. Ihlenburg and I. Babuška. Finite Element Solution to the Helmholtz Equation with
+     High Wave Number. Part II: The h-p version of the FEM. Siam J. Num. Anal., 34(1):315–
+     358, 1997.
+
+[24] R. Leis. Initial Boundary Value Problems in Mathematical Physics. Teubner, Wiley,
+     1986.
+
+[25] J. Melenk. hp finite element methods for singular perturbations, volume 1796 of Lecture
+     Notes in Mathematics. Springer Verlag, 2002.
+
+[26] J. Melenk. hp-interpolation of nonsmooth functions and an application to hp a posteriori
+     error estimation. SIAM J. Numer. Anal., 43:127–155, 2005.
+
+[27] J. Melenk. On approximation in meshless methods. In J. Blowey and A. Craig, editors,
+     Frontier in Numerical Analysis, Durham 2004. Springer Verlag, 2005.
+
+[28] J. Melenk and M. Löhndorf. Mapping properties of Helmholtz boundary integral opera-
+     tors and their application to hp-BEM. Technical Report ??/2009, Institute for Analysis
+     and Scientific Computing, TU Wien, 2009.
+
+[29] J. M. Melenk. On Generalized Finite Element Methods. PhD thesis, University of Mary-
+     land at College Park, 1995.
+
+[30] M. Melenk and S. Sauter. Convergence Analysis for Finite Element Discretizations of
+     the Helmholtz Equation. Part I: The Full Space Problem. Technical Report 09-2008,
+     Universität Zürich, 2008. submitted.
+
+[31] P. Monk and S. Chandler-Wilde. Wave-number-explicit bounds in time-harmonic scat-
+     tering. SIAM J. Math. Anal, 39:1428–1455, 2008.
+
+[32] J. C. Nédélec. Acoustic and Electromagnetic Equations. Springer, New York, 2001.
+
+[33] A. Oberai and P. Pinsky. A numerical comparison of finite element methods for the
+     Helmholtz equation. J. Comput. Acoust., 8(1):211–221, 2000.
+
+[34] E. Perrey-Debain, O. Laghrouche, and P. Bettess. Plane-wave basis finite elements and
+     boundary elements for three-dimensional wave scattering. Phil. Trans. R. Soc. London
+     A, 362:561–577, 2004.
+
+[35] S. Sauter. A Refined Finite Element Convergence Theory for Highly Indefinite Helmholtz
+     Problems. Computing, 78(2):101–115, 2006.
+
+[36] A. H. Schatz. An observation concerning indefinite bilinear forms. Math. Comp., 28:959,
+     1974.
+
+[37] C. Schwab. p- and hp-Finite Element Methods. Oxford University Press, 1998.
+
+                                             35
+[38] E. M. Stein. Singular Integrals and Differentiability Properties of Functions. Princeton,
+     University Press, Princeton, N.J., 1970.
+
+[39] M. Stojek. Least-squares Trefftz-type elements for the Helmholtz equation. Int. J. Numer.
+     Meth. Engr., 41:831–849, 1998.
+
+[40] R. Tezaur and C. Farhat. Three-dimensional discontinuous Galerkin elements with plane
+     waves and Lagrange multipliers for the solution of mid-frequency Helmholtz problems.
+     Int. J. Numer. Meth. Engr., 66:796–815, 2006.
+
+
+
+
+                                             36
+

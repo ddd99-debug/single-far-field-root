@@ -1,0 +1,12 @@
+# sub62 — complete independent read of R2A16 actual local Gevrey theorem
+
+Main fully read your entire WALL_SPECIFIC_SAFETY_AND_INVERSE_COST.md. Its precise correction is retained: outerB movement does not need inner h², globalreach is only a sufficient shared chart restriction, localized geometry does not remove actualresonant inverse/Taylor costs. Do not repeat that audit or prove the suggested localgeometry lemma.
+
+R2A16 now completed with AUTHOR58d4591043c22a62 and full report worker_report/stage11r2a/20261022T072538Z.md. Independently read the ENTIRE coherent S/P/RESULT/SOURCE_READINGS/SELF_AUDIT in workers/stage11r2a/public/local_gevrey_input/, with exact freshGM/file binding. Return one whole-object substantive-gap/no-gap opinion; no sections accepted separately and no repaired author proof. Status ADVICE_ONLY.
+
+Focus particularly actual independent graphball/flattened coefficients/normal derivatives, uniform finite Dirichlet entrance, Murthy tangential recurrence P(33)–(43) including low indices/startnorm and all commutators, full normal recursion/Sobolev shifts and summedGevrey widths; full nonhomogeneous outgoing DtN P(50)–(53) and globalH1/2trace dependence; complete Green/FF4 complexobserverkernels (no missingincident/nearresonantinverse); realGevrey qchart inverse scalarmajorant P(67)–(69), factorialpartition inequalities, physicalarea/mean preservingtransport/annulardivision and all finite width losses. Does any desired uniform estimate enter as an assumption? Does the model fixedbody suffice for the stated movingball? Check every conclusion and limitation as ONE object.
+
+You have already read Murthy sourcecard and prior scalar primary; now examine exactly the actual primary passages used here as needed, record your personal ranges not inherited claims. Native710/9c/edce only at stated scope. This new candidate is NOT accepted, nor is its downstream signed response. r2a17 is a separate prescribed-amplitude two-Gevrey-order physical step; do not duplicate it or lend it truth before acceptance. n43 soleN41gate protected; no extra gate from this review. a42/r2b34/sub63 distinct.
+
+Read PROBLEM/currentGUIDANCE. Output control/focus-review-1200-20261022/R2A16_WHOLE_GEVREY_INDEPENDENT_READ.md, complete opinion and sourceledger. No actor/gate/computation/newtheorem/repair/message/upload/privateworker memory/rootstrategy/model/account/Goal/2D change or automatic successor.
+

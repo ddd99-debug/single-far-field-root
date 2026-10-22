@@ -1,0 +1,40 @@
+# A38 whole-object consistency read
+
+Reader: stage11a, round38. Execution backend: PHAROS.
+Decision before the sole native call: no substantive problem found in the whole frozen N37 statement and proof. This is a reading judgment, not native acceptance.
+
+## Scope actually read
+
+All of N37 STATEMENT.md (141 lines), PROOF.md (580 lines, in three complete blocks), RESULT.md (112), SOURCE_READING.md (134), SELF_AUDIT.md (157), author report 20261022T043213Z.md (181), and sub62's complete independent report (257) were read. Truncated combined outputs were not counted; missing sections were reread in bounded outputs. PROBLEM and current GUIDANCE, including Do not cite/superseded, were read. Own recent notes/events and indexed GM/fact queries supplied continuity. No other worker's private memory was read.
+
+The successful native fact_get statements of 710f3a7e2925744b and c9b870abbc056ca4 were read completely. Native710's proof sections 4 and 5 were also read for actual finite-width conormal convergence and persistence of its transverse zeros. Its earlier construction is accepted input, not a new reconstruction here. N37 q is native710's g=partial_n U_D; native710 q is instead an adjoint conormal and is not imported. Only native710 B/E existence and c9's exact endpoint countertest are required.
+
+C127 candidate002 S45/P167 and DEPENDENCIES31 were read fully. Original REVIEW_COVERAGE41 and RESULT46 metadata and the complete sub61 source card were read. The exact S/P/dependency bytes were extracted from immutable archive commit 821773b2f62ab669a6ceef19759acc3b1618e1f9. The S/P copies accompanying N37 match the archive. Original review bodies were not reread here; sub61/sub62 reading credit is not transferred. The historical two candidate002 addenda support that old single-carrier theorem only. No candidate/advice is declared as a native predecessor.
+
+## Checks of the complete argument
+
+1. In the actual q=u+iv coordinate, the positive density mu and identity J-flat=R^2 dtheta retain the real metric and either original Jacobian orientation. The vector b=mu^(-1)partial_theta obeys b dot J=R^2/mu>0. The two nonnegative terms in the quadratic form of S0 vanish simultaneously only for zero vector. S0 J=b, and the true area divergence of chi^2 b is zero. The full annulus, rather than a single-valued phase patch, is essential and retained.
+
+2. The explicit divergence lift has numerator derivatives f-eta0 A_r and eta0 A_r. The angular primitive is periodic precisely because the true-area integral of r vanishes. The radial primitive vanishes beyond each support edge; the globally smooth supported r has flat edge jets. Thus zero extension is smooth and no cut or extra moment is introduced. The symmetric lift sends J exactly to V_r. Fixed C^m bounds involve no derivative gain. L_r is supported where chi=1, so both signs have a uniform positive margin for small C0 r; finite scaling covers each larger fixed r.
+
+3. Three rank-one tensors in the 120-degree construction are independent in the three-dimensional symmetric-tensor space. Congruence by S0^(1/2) preserves independence and positive coefficients. The phase normalization Q=(v tensor v)/|v|^3 and its rescaling are correct. Local matrix inversion, finite covering, squared partition, and the shared chi factor give smooth amplitudes even at the support edge. Successive fixed gradient magnitudes separate every sum and difference on overlaps. The list is fixed before r and N, and the functional freedom is carried by the amplitudes.
+
+4. The exact fixed-domain problem keeps the mass, metric, full outgoing outer DtN, and the coefficient-one plane-wave load. The bilinear pairing is explicitly conjugated on the test variable. Laplace comparison and full exterior uniqueness supply a fixed forward inverse; complex C1 Neumann inversion yields the stated cubic observation remainder. Neither an interior nonresonance assumption nor an inverse for shape control enters. The real collar and complex-source distance conditions provide the complete outgoing observation representation on a common holomorphic neighborhood, with direct Cauchy control of the whole observer.
+
+5. The second moved-wall trace includes all terms and gives the printed compensated datum. The compensator is formed from the total h, hence retains both directions of every h_i Lambda(q h_j) term and all curvature cross terms. Every quotient is multiplied by supported h on a fixed nonzero-q annulus. The actual zero is never divided out.
+
+6. With D=-i partial, the skew-transpose operator C has principal symbol i xi-hat dot J and [b,C] has principal symbol -|xi|^(-1) grad b dot (I-xi-hat tensor xi-hat)J. The exact transposition factor and cosine average each contribute one half. All off-diagonal products have noncritical sum/difference phases after applying the order-minus-one expansion, giving O(N^-2); smoothing contributions have arbitrary decay. Lower symbols enter only at the printed lower order. Full smooth kernel families then give strong X convergence and the coefficient +/- i/4 after the physical Taylor factor. This is not inferred from weak far-field convergence.
+
+7. The multiphase L2 average is positive for each sign, including r=0, because the covariance remains positive on a nonempty annulus. q h_N is nonzero and outgoing injectivity makes each linear-response X norm positive. The common maximum m_N therefore yields the same positive scale for both actual increments. Superalgebraic upper decay is sufficient; no monotonicity, lower rate, or arbitrary prescribed-epsilon result is asserted.
+
+8. The surface Sobolev embedding used for g_N is valid in dimension two. Leibniz gives N^(m+3), hence the Hessian mixed and pure-g costs are t^3 N^5 and t^4 N^8. Together with the cubic C1 remainder, t N^3<=1 implies the stated O(t^3 N^5) bound. Dividing by epsilon=t^2/N gives C t N^6. The same physical sequence converges in every fixed C^m norm and preserves all three connectedness requirements by an ambient diffeomorphism, with a fixed observer and positive separation.
+
+9. The wall is fixed near the base zero. Local homogeneous boundary estimates turn actual H1 convergence into conormal C1 convergence there; the degree and invertible Jacobian preserve a nearby transverse zero without pinning its location. A nonzero r gives a nonzero outgoing field and whole observer trace by exterior uniqueness and connected continuation. No pointwise nonvanishing of the entire observer trace is asserted.
+
+10. The actual cost lower bound follows from the positive L2 profile average and t_N N^3 tending to zero, by the triangle inequality for the actual graph. It is not inferred from an upper bound. Every constant keeps its dependence on the fixed body, r derivatives, annuli, full forward inverse, phase data, clearance, and complex widths. The result neither realizes an arbitrary actual mismatch nor supplies a bounded inverse or a second zero wall. The enclosing-sphere countertest agrees with native c9's singleton-fiber theorem.
+
+## Submission boundary
+
+The entire frozen S and P are to be submitted together once, with accepted predecessors 710f3a7e2925744b and c9b870abbc056ca4. The old author headers remain unchanged. Only an exact historical-source access appendix is added after all of the original proof; it includes immutable C127 locations, blobs, hashes, and exact S/P/dependency text. No mathematical sentence of the original S/P is edited, removed, or narrowed. C127 has a structured historical external_refs entry; no arXiv identifier is invented. Its general analytic tools are expanded in the original and N37 proofs rather than imported as a new unexamined theorem.
+
+The preflight script performs administrative byte/hash/source comparisons only. No mathematical computation, helper, new actor, external message, publication, model/account/Goal change, or 2D action is part of this round. Native rejection/error would end this assigned gate after evidence preservation and reporting, without retry or repair submission. Any acceptance must still be bound to the complete returned graph statement and proof.

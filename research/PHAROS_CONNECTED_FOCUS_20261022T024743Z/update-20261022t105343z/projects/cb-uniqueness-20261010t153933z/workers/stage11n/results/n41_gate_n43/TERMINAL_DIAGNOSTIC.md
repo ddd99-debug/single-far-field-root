@@ -1,0 +1,24 @@
+# Entire terminal diagnostic
+
+{
+  "verification_report": {
+    "summary": "Reviewed the proof sequentially. The nonzero-Dirichlet Schur identity, density transport, leading balanced range, finite-column tail argument, and deduction of the necessary cost inequality are consistent under the requisite geometric and seed hypotheses. The explicitly conditional estimates (I1)-(I3) are not themselves treated as proved conclusions. However, additional essential construction and tuning properties are imported from the unsigned seed without being fully specified as hypotheses or established by this proof. The cited facts 710f3a7e2925744b, edce6d1507222d53 and 3079f11ab880c409 support their stated fixed-domain and compatibility scopes, but do not supply this toroidal construction at those scopes. The full submitted statement therefore does not pass the required self-containedness and dependency checks.",
+    "critical_errors": [],
+    "gaps": [
+      {
+        "location": "Statement, section 1: finite design, actual material D_h, retuning map and seed interface",
+        "issue": "Hard Prohibition P6: statement is not self-contained; the reader cannot determine the hypotheses from the statement alone. The actual family is specified as the seed's smoothed drilled toroidal housing with the same real root and six retuning controls, without defining that smoothing construction, the control family T_u, or the selected root branch. The smooth embedded routes with straight normal end collars and controlled curvature used in proof section 4 are also supplied only by reference to the seed. Likewise the complex width is inherited without stating the kernel-extension condition needed for the Y estimates. GM a57548fcb044f7fd is expressly unsigned, and the cited predecessors do not define this family. No project glossary is present to resolve these construction-specific references. Giving (I1)-(I3) explicitly does not specify these additional geometric hypotheses."
+      },
+      {
+        "location": "Proof, section 2: perturbation to the actual root; section 4: uniform closed-cavity comparison and transmission estimate",
+        "issue": "The proof invokes u_h=O(h^3) and a uniformly small form perturbation at that same root to obtain the uniform complementary inverse and closed-cavity estimates. It does not prove the existence and size of this branch, or give a signed citation establishing the required coefficient bounds for the actual control family. These are not consequences of (I1)-(I3), which concern fields, moments and cap conormals. In particular, a real root of the displayed Schur equation alone does not imply that its deformation is close to the identity. The fixed-domain scope of 710f3a7e2925744b does not supply this missing uniform geometric input. The weighted transmission calculation is coherent once that input is granted, but its application to the asserted actual family, and hence the uniform bound (4.1)/(R1), remains conditional on an additional unstated or unproved input."
+      },
+      {
+        "location": "Statement, section 5, and proof, section 9: whole-wall geometric ledger",
+        "issue": "The complete normal tubular-radius bound c_m h^2/k and its preservation under retuning are attributed to seed P section 9 instead of being proved here or linked to a signed fact. The proof mentions curvature and nonlocal separation, but does not establish the quantitative local graph bounds and separation for a specified smoothing and control family. A rounding-width label and qualitative route disjointness alone do not establish the asserted global normal injectivity radius. These geometric conclusions are outside the explicitly listed conditional interfaces (I1)-(I3), so the full ledger remains unsupported in this submission."
+      }
+    ]
+  },
+  "verdict": "wrong",
+  "repair_hints": "Make the construction and dependency boundary explicit. Either state a fully conditional theorem listing the route geometry, smoothing, control-map regularity, small-root bounds, admissible complex width and geometric ledger as hypotheses, or prove/cite those inputs. In particular, supply a signed same-family result giving u_h=O(h^3), the corresponding uniform form and local coefficient bounds, and the global tubular-radius estimate. The fact graph contains the closely matching toroidal construction be009316fe50f7a8: its statement items 2 and 4 and proof sections 3-4 and 9 address these inputs. If this is the intended seed, explicitly identify the design, controls and root with that fact and cite the applicable portions; do not silently substitute a different family. Retain the conditional status of (I1)-(I3) unless their exact versions are separately established. The Schur, moment-range and far-field quotient calculations can then be retained."
+}

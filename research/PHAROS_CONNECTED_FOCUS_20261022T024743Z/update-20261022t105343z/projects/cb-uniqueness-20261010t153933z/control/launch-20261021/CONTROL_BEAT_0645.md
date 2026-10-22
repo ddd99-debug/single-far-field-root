@@ -1,0 +1,5 @@
+# 06:45:31UTC控制
+
+完整global判断及新结果写入checkpoint0653，含全部33项keytheorems、全routeboard及nine sections；main读guidance/原题、当前nativefact/status、n41完整自然报告与三完整helper卡后判断。N37fixedbody接受、seedwholegate在途、N41actualtail费用/新N42channel、Murthyprimary input及exposedsource入口均有具体任务。旧propagation/selfmap/cap-only停止条件保留，不把新模块当原pair闭合。
+
+实际6role接续见STATE/HIGH_INTENSITY_ACK：四workers+两helpers；报告门禁逐个通过，原TASK cmp成功，newround开始后只graceful限自然边界。原主目标/原plane/fullCB/model/account/onegate/2Dstopped保持，下一control0715:31macro1015:31UTC，不新设预算。

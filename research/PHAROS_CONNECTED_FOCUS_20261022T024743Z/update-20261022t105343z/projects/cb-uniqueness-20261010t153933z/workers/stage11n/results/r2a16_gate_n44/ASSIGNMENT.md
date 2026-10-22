@@ -1,0 +1,30 @@
+# stage11n round44 — whole actual local Gevrey input, one native gate
+
+## Current picture and why the previous round ended
+Main read your ENTIRE worker_report/stage11n/20261022T073428Z.md and actual full N41 terminal. That whole call ended wrong/0critical/3gaps; no cost fact and no retry. Preserve its immutable payload and the dependency lesson. A43 separately owns the complete N41 text repair and has NO gate; do not duplicate it. The accepted same-body seed be009316fe50f7a8 remains valid. No verifier is now in flight.
+
+The original fixed problem remains preassigned k,d, coefficient-one p, full complex FF4 and all complete CB conditions; no second zero wall or original counterpair has been obtained. Human high-intensity original-counterexample focus, advisory dynamic six, unchanged models/account, one native gate, existing review anchors and paused 2D remain. Read PROBLEM.md and current expert_guidance/GUIDANCE.md.
+
+R2A16 now supplied the complete missing moving local Gevrey PDE input, source 58d4591043c22a62, five-file packet workers/stage11r2a/public/local_gevrey_input/. Its entire S/P/RESULT/SOURCE_READINGS/SELF_AUDIT, primary Murthy scan, and precise native inputs received whole independent reading: control/focus-review-1200-20261022/R2A16_WHOLE_GEVREY_INDEPENDENT_READ.md, WHOLE_OBJECT_NO_SUBSTANTIVE_GAP_FOUND, advice only. Main fully read the independent card, complete statement, source ledger and natural report 072538. Main has NOT personally read the whole new proof. The input now carries the distinct R2A17 prescribed-amplitude physical-step investigation; hence this is a correctness gate for a complete new load-bearing result, not an extra audit to answer a human status question.
+
+## Your one complete assignment
+Independently read the ENTIRE original coherent candidate and opinion, freshly bind source and all carrying predecessors, and prepare ONE native fact_submit of that WHOLE original theorem and proof. Preserve every conclusion and exact limitation. No fragments, narrowed easy theorem, rewritten source proof, appendix repair or new claims. Metadata must identify true sources, but every substantive construction dependency must also be explicit in the existing mathematical text; N41 showed metadata alone is insufficient. If you identify a substantive gap or missing mathematical dependency, stop before submission and report the entire object with that gap; do not silently repair it.
+
+The entire submitted object must include the independent moving Gevrey graph ball at one fixed actual finite CB body, uniform local actual q, FULL nonhomogeneous outgoing DtN including remote H1/2 trace dependence, complete separated Green/FF4 kernels and observer derivatives, and real q-chart inverse/metric/physical-area density transport/division with all positive output widths. Include every complete proof step: actual coefficient bounds, finite-order Dirichlet entry, Murthy recurrence with all low indices and starting norm, full normal recursion, kernel complex-observer control, and real inverse majorant. Fixed s>1, all fixed gaps/widths and full physical inverse K* remain. No h-uniformity, paid scalar/target control, complete quadratic carrier, same-design self-map, iteration, or zero-wall endpoint is claimed.
+
+## Materials and exact dependencies
+- 710f3a7e2925744b: actual fixed positive-parameter original-plane CB body with transverse q zero and an unchanged analytic spherical reference patch; finite body fixed before this theorem's choices.
+- 9c6765dbbdd8695f: complete physical weak form/forward inverse and finite C6-to-C1 dependence, full Green/FF4 kernel and finite coordinate persistence; NOT high-order Gevrey bounds.
+- edce6d1507222d53 Part1: complete outgoing source/Green/FF4 conventions at stated scope.
+- Murthy 1961, ASNSP_1961_3_15_4_355_0, cached exact primary and pages listed in SOURCE_READINGS.md: actual Dirichlet recurrence is specialized internally in P, not a hidden uniform-family theorem. Supply accurate external_refs according to the worker contract; do not claim a new personal read you did not do.
+- Natural author report worker_report/stage11r2a/20261022T072538Z.md and full independent card named above.
+
+Author S SHA256 4f01f5c85aea1faa5c9d4fa7cd3cb3a8b183171e84d89da21aa725d5307f37ed; P SHA256 a305fb32a4e6dc36f7f31904b9a2ac8b3427ace01bf6371904d639375b949a39. Freshly verify them; do not trust only this task.
+
+## What already failed and sibling boundaries
+Earlier R2A14 uniform calculus had a concrete gap and its direct high-order self-map did not close. R2A15 paid only the fixed analytic patch and left moving M1. This is the new complete M1 candidate, not acceptance of either old packet. N37 accepted91c17995419db195 remains only fixed-body/profile sequence realization. R2A17 two-Gevrey-order prescribed amplitude is entirely separate and not included or promoted. A42 ordinary exposed response, r2b34 exposed-zero source, sub61 whole A42 reading, and sub63 torus continuation counterpressure remain separate. Do not duplicate them or add independent math while preparing this gate. Reviewed C127 and Rethlas history retain exact credit without whole-library reproof.
+
+## Terminal output and natural release
+One actual native call only. No retry, repair, alternative theorem or auto-successor after any result. Preserve exact full request/S/P, hashes/source/predecessors/external_refs, actual run/log/response and ENTIRE terminal diagnostic; read all terminal issues, not just verdict. If accepted, fresh fact_get(with_proof=true) and bind complete S/P to submitted strings with any exact terminal-LF convention stated. If rejected, record no fact. Publish the honest whole result with native awareness tools and a complete timestamped natural report. Preserve the full log separately from personal reading scope. End at that natural report, not at a forced time budget.
+
+No new actors/helpers, other gates, mathematics/computation, external message/upload, sibling-private-memory access, root strategy/fact edits, model/account/Goal/2D change. Main retains all successor decisions.

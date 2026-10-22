@@ -1,0 +1,18 @@
+# sub63 — actual torus continuation barrier versus the proposed same-body cavity
+
+Main fully read your completed JOINT_DESIGN_QUADRATURE_COST_SOURCE.md. Its new Trefethen–Weideman primary input pays only separated continuous-data quadrature; row-direction coincidences, loss of isolated-cell scaling and actual same-root rates prevent a useful joint-design proof probe. Do not continue increasing m, changing nodes or repeating that budget. Preserve the positive fixed Gram/load bounds and do not turn insufficient upper certificates into impossibility.
+
+## New, distinct counterpressure/source question
+The accepted seed be009 approximates fixed U_B only on G_C and never asserts continuation through the deep housing/cavity. A hypothetical exact matched strict-inner D would require the actual U_B to extend into the WHOLE G_D and vanish on its entire boundary. Is there already a source-supported real continuation singularity/barrier for this precise toroidal target that the current drilled cavity/channel geometry necessarily exposes? Or is the location entirely unknown? This could invalidate a PARTICULAR endpoint design even though its arbitrary-accuracy seed is valid; conversely a qualitative absence of known exclusion is not an existence mechanism.
+
+Keep exact B major radius32/k, minor8/k, axis along original d, original unit plane, C its thin inner offset, cavity center x0=32e1/k and radius z1/k (degree1 first j1 zero), actual finite routed geometry. Do not move target, add incident data, or infer an axisymmetric physical field for the nonaxisymmetric D. B and its original field ARE axisymmetric; use that exact limited structure.
+
+Begin from existing C139/C140/C142 source cards and accepted native c9/536/c20 statements/proofs only at relevant continuation/cut portions. Recover the POSITIVE mechanism: exact spheres/prolate/ellipsoids use full physical modal continuation and the actual singular/cut set, not genus counting. Their exact scopes retain credit; they are not theorems about a torus. Use coverage ledger to locate original sources rather than re-read the library. Then narrowly seek a primary theorem about real analytic continuation/singular loci of sound-soft torus scattering with axial plane incidence, or a precise toroidal-wave representation sufficient to locate the first barrier. A formal harmonic-coordinate representation or Laplace result is not Helmholtz k>0 source evidence.
+
+Return one source-grounded architectural conclusion:
+(a) a genuine already-supported barrier and its exact geometry/quantifiers, plus the narrow worker proposition needed to test intersection with the CURRENT complete G_D; or
+(b) no such barrier located, naming the exact original-field continuation input missing and why the named genus-zero facts do not provide it.
+Do NOT prove a new obstruction as a helper, declare general torus uniqueness, infer singularity location from topology, assume a focal ring by analogy, or assert impossibility just because continuation is not supplied. Different cavity placement or another target is not authorized by this reading assignment. It is counterpressure on the current endpoint, not a strategy change or reopened 2D project.
+
+Read fixedPROBLEM/currentGUIDANCE. a42 actual exposed ordinary response, r2b34 samebody exposed-zero proof, r2a16 movingGevrey, n43 soleN41gate, sub62 wall-specificsafety are distinct; no need to repeat their work. Output control/focus-review-1200-20261022/TORUS_ACTUAL_CONTINUATION_BARRIER_SOURCE.md, ADVICE_ONLY, exact personal source/version/page coverage and known/unknown clearly separated. No new actor/gate/mathcompute/parameter scan/message/upload/privateworker memory/rootstrategy/model/account/Goal/2D change. Return naturally, no automatic successor.
+

@@ -1,0 +1,1355 @@
+J. Eur. Math. Soc. 23, 3323–3349 (2021)                                    DOI 10.4171/JEMS/1086
+© 2021 European Mathematical Society
+Published by EMS Press. This work is licensed under a CC BY 4.0 licence.
+
+
+
+
+Ivar Ekeland  Éric Séré
+
+A surjection theorem for maps with singular perturbation
+and loss of derivatives
+Received November 15, 2018
+
+Abstract. In this paper we introduce a new algorithm for solving perturbed nonlinear functional
+equations which admit a right-invertible linearization, but with an inverse that loses derivatives and
+may blow up when the perturbation parameter " goes to zero. These equations are of the form
+F" .u/ D v with F" .0/ D 0, v small and given, u small and unknown. The main difference from
+the by now classical Nash–Moser algorithm is that, instead of using a regularized Newton scheme,
+we solve a sequence of Galerkin problems thanks to a topological argument. As a consequence,
+in our estimates there are no quadratic terms. For problems without perturbation parameter, our
+results require weaker regularity assumptions on F and v than earlier ones, such as those of Hör-
+mander [17]. For singularly perturbed functionals F" , we allow v to be larger than in previous
+works. To illustrate this, we apply our method to a nonlinear Schrödinger Cauchy problem with
+concentrated initial data studied by Texier–Zumbrun [26], and we show that our result improves
+significantly on theirs.
+
+Keywords. Inverse function theorem, loss of derivatives, singular perturbations, Nash–Moser
+theorem, Cauchy problem, nonlinear Schrödinger system, Ekeland’s variational principle
+
+
+
+
+1. Introduction
+
+The basic idea of the inverse function theorem (henceforth IFT) is that, if a map F is
+differentiable at a point u0 and the derivative DF .u0 / is invertible, then the map itself is
+invertible in some neighbourhood of u0 . It has a long and distinguished history (see [20]
+for instance), going back to the inversion of power series in the seventeenth century, and
+has been extended since to maps between infinite-dimensional spaces. If the underlying
+space is Banach, and if one is only interested in the local surjectivity of F , that is, the
+existence, near u0 , of a solution u to the equation F .u/ D v for v close to F .u0 /, one just
+needs to assume that F is of class C 1 and that DF .u0 / has a right-inverse L.u0 /. The
+
+
+Ivar Ekeland: Université Paris-Dauphine, PSL University, CNRS, CEREMADE, Place de Lattre de
+Tassigny, 75016 Paris, France; ekeland@ceremade.dauphine.fr
+Éric Séré: Université Paris-Dauphine, PSL University, CNRS, CEREMADE, Place de Lattre de
+Tassigny, 75016 Paris, France; sere@ceremade.dauphine.fr
+Mathematics Subject Classification (2020): Primary 47J07; Secondary 35B25, 35G25, 35Q55,
+47J25, 58C15
+I. Ekeland, É. Séré                                                                            3324
+
+standard proof is based on the Picard scheme
+
+                             un D un 1       L.u0 /.F .un 1 /     v/
+
+which converges geometrically to a solution of F .u/ D v provided kF .u0 /            vk is small
+enough. In the C 2 case, the Newton algorithm
+
+                            un D un 1       L.un 1 /.F .un 1 /      v/
+
+uses the right-invertibility of DF .u/ for u close to u0 , and provides local quadratic con-
+vergence.
+    In functional analysis, u will typically be a function. In many situations the IFT
+on Banach spaces will be enough, but in the study of Hamiltonian systems and PDEs,
+one encounters cases when the right-inverse L.u/ of DF .u/ loses derivatives, i.e. when
+L.u/F .w/ has fewer derivatives than u and w. In such a case, the Picard and Newton
+schemes lose derivatives at each step. The first solutions to this problem are due, on the
+one hand, to Kolmogorov [19] and Arnol’d [3], [2], [4] who investigated perturbations of
+completely integrable Hamiltonian systems in the analytic class, and showed that invariant
+tori persist under small perturbations, and, on the other hand, to Nash [23], who showed
+that any smooth compact Riemannian manifold can be isometrically imbedded into a Euc-
+lidean space of sufficiently high dimension.1
+    In both cases, the fast convergence of Newton’s scheme was used to overcome the
+loss of regularity. Since Nash was considering functions with finitely many derivat-
+ives, he had to introduce a sequence of smoothing operators n , in order to regularize
+L.un 1 /.F .un 1 / v/, and the new scheme was
+
+                          un D un 1       n L.un 1 /.F .un 1 /      v/:
+
+    An early presentation of Nash’s method can be found in Schwartz’ notes [24]. It was
+further improved by Moser [22], who used it to extend the Kolmogorov–Arnol’d results
+to C k Hamiltonians. The Nash–Moser method has been the source of a considerable
+amount of work in many different situations, giving rise in each case to a so-called “hard”
+IFT. We will not attempt to review this line of work in the present paper. A survey up to
+1982 is found in [15]. In [17], Hörmander introduced a refined version of the Nash–Moser
+scheme which provides the best estimates to date on the regularity loss. We refer to [1] for
+a pedagogical account of this work, and to [5] for recent improvements. We also gained
+much insight into the Nash–Moser scheme from the papers [7], [8], [9], [10], [26].
+    The question we want to address here is the following. The IFT implies that the range
+of F contains a neighbourhood V of v0 D F .u0 /. What is the size of V?
+    In general, when one tries to apply the abstract Nash–Moser theorem directly, the
+estimates which can be derived from its proof are unreasonably small, many orders of
+
+
+
+   1 Nash’s theorem on isometric embeddings was later re-proved by Gunther [14], who found a
+different formulation of the problem and was able to use the classical IFT in Banach spaces.
+A surjection theorem                                                                         3325
+
+magnitude away from what can be observed in numerical simulations or physical experi-
+ments. Moreover, precise estimates for the Nash–Moser method are difficult to compute,
+and most theoretical papers simply do not address the question.
+     So we shall address instead a “hard” singular perturbation problem with loss of deriv-
+atives. The same issue appears in such problems, as we shall explain in a moment, but
+it takes a simpler form: one tries to find a good estimate on the size of V as a power of
+the perturbation parameter ". Such an asymptotic analysis has been carefully done in the
+paper of Texier and Zumbrun [26] which has been an important source of inspiration to
+us, and we will be able to compare our results with theirs. As noted by those authors, the
+use of Newton’s scheme implies an intrinsic limit to the size of V.
+     Let us explain this in the “soft” case, without loss of derivatives. Suppose that for
+every 0 < "  1 we have a C 2 map F" between two Banach spaces X and Y , such that
+F" .0/ D 0, and, for all kuk  R,
+
+                       jjjDu F" .u/ 1 jjj  " 1 M;       2
+                                                     jjjDuu F" .u/jjj  K:
+
+Then the Newton–Kantorovich theorem (see [11, Section 7.7] for a comprehensive dis-
+cussion) tells us that the solution u" of F" .u/ D v exists for kvk < "2 =.2KM 2 /, and this
+is essentially the best result one can hope for when using Newton’s algorithm, as men-
+tioned by Texier and Zumbrun in [26, Remark 2.22]. Note that the use of a Picard iteration
+would give a similar condition.
+    However, in this simple situation where no derivatives are lost, it is possible, using
+topological arguments instead of Newton’s method, to find a solution u provided kvk 
+"R=M : one order of magnitude in " has been gained. The first result of this kind, when F
+is C 1 and dim X D dim Y < 1, is due to Ważewski [27] who used a continuation method.
+See also [18] and [25] and the references in these papers, for more general results in this
+direction. In [12, Theorem 2], using Ekeland’s variational principle, Ważewski’s result is
+proved in Banach spaces, assuming only that F is continuous and Gâteaux differentiable,
+the differential having a uniformly bounded right-inverse (in §2 below, we recall this result
+as Theorem 5).
+    Our goal is to extend such a topological approach to “hard” problems with loss of
+derivatives, which up to now have been tackled by the Nash–Moser algorithm. A first
+attempt in this direction was made in [12, Theorem 1], in the case when the estimates on
+the right-inverse do not depend on the base point, but it is very hard to find examples of
+such situations. The present paper fulfills the program in the general case, where estimates
+on the inverse depend on the base point.
+    In [10], Berti, Bolle and Procesi prove a new version of the Nash–Moser theorem by
+solving a sequence of Galerkin problems …0n F .un / D …0n v, un 2 En , where …n and …0n
+are projectors and En is the range of …n . They find the solution of each projected equation
+thanks to a Picard iteration:
+
+    un D lim w k        with w 0 D un 1 and w kC1 D w k          Ln .un 1 /.F .w k /   v/;
+          k!1
+I. Ekeland, É. Séré                                                                        3326
+
+where Ln .un 1 / is a right-inverse of D.…0n F jEn /.un 1 /. So, in [10] the regularized
+Newton step is not really absent: it is essentially the first step in each Picard iteration.
+As a consequence, the proof in [10] involves quadratic estimates similar to the ones of
+more standard Nash–Moser schemes. Moreover, Berti, Bolle and Procesi assume the
+right-invertibility of D.…0n F jEn /.un 1 /. This assumption is perfectly suitable for the
+applications they consider (periodic solutions of a nonlinear wave equation), but in gen-
+eral it is not a consequence of the right-invertibility of DF .un 1 /, and this restricts the
+generality of their method as compared with the standard Nash–Moser scheme.
+    As in [10], we work with projectors and solve a sequence of Galerkin problems. But
+in contrast with [10], the Newton steps are completely absent in our new algorithm, they
+are replaced by the topological argument from [12, Theorem 2], ensuring the solvability
+of each projected equation. Incidentally, this allows us to work with functionals F that
+are only continuous and Gâteaux-differentiable, while the standard Nash–Moser scheme
+requires twice-differentiable functionals. Our regularity assumption on v also seems to be
+optimal, and even weaker than in [17]. Moreover, our method works assuming either the
+right-invertibility of D.…0n F jEn /.u/ as in [10], or the right-invertibility of DF .u/ (in the
+second case, our proof is more complicated). But in our opinion, the main advantage of
+our approach is the following: there are no more quadratic terms in our estimates, as a
+consequence we can deal with larger v’s, and this advantage is particularly obvious in the
+case of singular perturbations.
+    To illustrate this, we will give an abstract existence theorem with a precise estimate of
+the range of F for a singular perturbation problem: this is Theorem 3 below. Comparing
+our result with the abstract theorem of [26], one can see that we have weaker assumptions
+and a stronger conclusion. Then we will apply Theorem 3 to an example given in [26],
+namely a Cauchy problem for a quasilinear Schrödinger system first studied by Métivier
+and Rauch [21]. Texier and Zumbrun use their abstract Nash–Moser theorem to prove the
+existence of solutions of this system on a fixed time interval, for concentrated initial data.
+Our abstract theorem allows us to increase the order of magnitude of the oscillation in
+the initial data. After reading our paper, Baldi and Haus [6] have been able to increase
+this order of magnitude even more, using their own version [5] of the Newton scheme for
+Nash–Moser, combined with a clever modification of the norms considered in [26] and
+an improved estimate on the second derivative of the functional. In contrast, our proof
+follows directly from our abstract theorem, taking exactly the same norms and estimates
+as in [26], and without even considering the second derivative of the functional.
+    The paper is constructed as follows. In Section 2, we present the general framework:
+we are trying to solve the equation F" .u/ D v near F" .0/ D 0, when F" maps a scale of
+Banach spaces of functions into another and admits a right-invertible Gâteaux differential
+with “tame estimates" involving losses of derivatives and negative powers of ". After
+giving our precise assumptions, we state our main theorem. Section 3 is devoted to its
+proof. In Section 4, we apply it to the example taken from Texier and Zumbrun [26], and
+we compare our results with theirs.
+A surjection theorem                                                                        3327
+
+2. Main assumptions and results
+
+2.1. Two tame scales of Banach spaces
+Let .Vs ; k  ks /0sS be a scale of Banach spaces, that is,
+
+                 0  s1  s2  S H) ŒVs2  Vs1 and k  ks1  k  ks2 :
+
+   We shall assume that to each ƒ 2 Œ1; 1/ is associated a continuous linear projection
+….ƒ/ on V0 , with range E.ƒ/  VS . We shall also assume that the spaces E.ƒ/ form
+a nondecreasing family of sets indexed by Œ1; 1/, while the spaces Ker ….ƒ/ form a
+nonincreasing family. In other words,
+
+                1  ƒ  ƒ0 H) ….ƒ/….ƒ0 / D ….ƒ0 /….ƒ/ D ….ƒ/:
+
+Finally, we assume that the projections ….ƒ/ are “smoothing operators” satisfying the
+following estimates:
+Polynomial growth and approximation. There are constants A1 ; A2  1 such that, for
+all 0  s  S , all ƒ 2 Œ1; 1/ and all u 2 Vs , we have
+                                                                  C
+                   8t 2 Œ0; S ;   k….ƒ/uk t  A1 ƒ.t s/ kuks ;                             (2.1)
+                                                                          .s t /
+                    8t 2 Œ0; s;   k.1    ….ƒ//uk t  A2 ƒ                         kuks :   (2.2)
+
+    When the above properties are met, we shall say that .Vs ; k  ks /0sS endowed with
+the family of projectors ¹ ….ƒ/ W ƒ 2 Œ1; 1/ º; is a tame Banach scale.
+    It is well-known (see e.g. [10]) that (2.1,2.2) imply:
+Interpolation inequality. For 0  t1  s  t2  S ,
+                                                t2 s          s t1
+                                               t   t1        t   t1
+                               kuks  A3 kuk t12        kuk t22       :                     (2.3)
+
+   Let .Ws ; k  k0s /0sS be another tame scale of Banach spaces. We shall denote
+by …0 .ƒ/ the corresponding projections defined on W0 with ranges E 0 .ƒ/  WS , and
+by A0i .i D 1; 2; 3/ the corresponding constants in (2.1), (2.2) and (2.3).
+Remark. In many practical situations, the projectors form a discrete family, for instance,
+¹….N / W N 2 N  º, or ¹….2j / W j 2 Nº. The first case occurs when ….N / acts on periodic
+functions by truncating their Fourier series, keeping only frequencies of size less than
+or equal to N , as in [10]. The second case occurs when truncating orthogonal wavelet
+expansions as in an earlier version of the present work [13]. Our choice of notation and
+assumptions covers these cases, taking ….ƒ/ D ….bƒc/ or ….ƒ/ D ….2blog2 .ƒ/c /, where
+bc denotes the integer part.
+I. Ekeland, É. Séré                                                                     3328
+
+2.2. Main theorem
+We state our result in the framework of singular perturbations, in the spirit of Texier and
+Zumbrun [26]. The norms k  ks ; k  k0s on the tame scales .Vs /, .Ws / may depend on the
+perturbation parameter " 2 .0; 1, as well as the projectors ….ƒ/; …0 .ƒ/ and their ranges
+E.ƒ/, E 0 .ƒ/: But we require that S and the constants Ai ; A0i appearing in estimates
+(2.1)–(2.3) be independent of ". In order to avoid burdensome notations, the dependence
+of the norms, projectors and subspaces on " will not be explicit in what follows.
+    Denote by Bs the unit ball in Vs :
+
+                                     Bs D ¹u W kuks  1º
+
+    We fix nonnegative constants s0 ; m; `; `0 and g, independent of ". We will assume that
+S is large enough.
+    We first recall the definition of Gâteaux-differentiability, in a form adapted to our
+framework:
+Definition 1. We shall say that a function F W Bs0 Cm ! Ws0 is Gâteaux-differentiable
+(henceforth G-differentiable) if for every u 2 Bs0 Cm , there exists a linear map DF .u/ W
+Vs0 Cm ! Ws0 such that for every s 2 Œs0 ; S m, if u 2 Bs0 Cm \ VsCm , then DF .u/
+maps continuously VsCm into Ws , and
+                                                                         0
+                                     1
+              8h 2 VsCm ;     lim      ŒF .u C t h/   F .u/   DF .u/h       D 0:
+                              t !0   t                                   s
+
+    Note that, even in finite dimension, a G-differentiable map need not be C 1 , or
+even continuous. However, if DF W VsCm ! L.VsCm ; Ws / is locally bounded, then
+F W VsCm ! Ws is locally Lipschitz, hence continuous. In the present paper, we will
+always be in such a situation.
+    We now consider a family .F" /0<"1 of maps with F" W Bs0 Cm ! Ws0 . We are ready
+to state our assumptions on this family:
+Definition 2.
+
+  We shall say that the maps F" W Bs0 Cm ! Ws0 .0 < "  1/ form an S -tame differ-
+   entiable family if they are G-differentiable with respect to u, and, for some positive
+   constant a, for all " 2 .0; 1 and all s 2 Œs0 ; S m, if u 2 Bs0 Cm \ VsCm and h 2 VsCm ,
+   then DF" .u/h 2 Ws with the tame direct estimate
+
+                      kDF" .u/hk0s  a.khksCm C kuksCm khks0 Cm /:                     (2.4)
+
+  Further, we shall say that .DF" /0<"1 is tame right-invertible if there are b > 0 and
+   g; `; `0  0 such that for all 0 < "  1 and u 2 Bs0 Cmax ¹m;`º , there is a linear map
+   L" .u/ W Ws0 C`0 ! Vs0 satisfying
+
+                            8k 2 Ws0 C`0 ; DF" .u/L" .u/k D k;                         (2.5)
+A surjection theorem                                                                     3329
+
+   and for all s0  s  S max ¹`; `0 º, if u 2 Bs0 Cmax¹m;`º \ VsC` and k 2 WsC`0 , then
+   L" .u/k 2 Vs , with the tame inverse estimate
+
+                       kL" .u/kks  b" g .kkk0sC`0 C kkk0s0 C`0 kuksC` /:               (2.6)
+
+  Alternatively, we shall say that .DF" /0<"1 is tame Galerkin right-invertible if there
+   are ƒ  1, b > 0 and g; `; `0  0 such that for all ƒ  ƒ, 0 < "  1 and any
+   u 2 Bs0 Cmax¹m;`º \ E.ƒ/, there is a linear map Lƒ;" .u/ W E 0 .ƒ/ ! E.ƒ/ satisfying
+
+                         8k 2 E 0 .ƒ/;    …0 .ƒ/DF" .u/Lƒ;" .u/k D k;                   (2.7)
+
+   and for all s0  s  S      max ¹`; `0 º, we have the tame inverse estimate
+
+         8k 2 E 0 .ƒ/;      kLƒ;" .u/kks  b" g .kkk0sC`0 C kkk0s0 C`0 kuksC` /:        (2.8)
+
+    In this definition, the integers m; `; `0 denote the loss of derivatives for DF" and its
+right-inverse, and g > 0 denotes the strength of the singularity at " D 0. The unperturbed
+case of a fixed map can be recovered by setting " D 1.
+    We want to solve the equation F" .u/ D v. There are three things of importance.
+How regular is v? How regular is u, or, equivalently, how small is the loss of derivat-
+ives between v and u? How does the existence domain depend on "? The following result
+answers them in a near-optimal way.
+Theorem 3. Assume that the maps F" .0 < "  1/ form an S -tame differentiable family
+between the tame scales .Vs /0sS and .Ws /0sS , with F" .0/ D 0 for all 0 < "  1.
+Assume, in addition, that .DF" /0<"1 is either tame right-invertible or tame Galerkin
+right-invertible. Let s0 ; m; g; `; `0 be the associated parameters. Let s1  s0 Cmax ¹m; `º,
+ı > s1 C `0 and g 0 > g. Then, for S large enough, there is r > 0 such that, whenever
+                              0
+0 < "  1 and kvk0ı  r"g , there exists some u" 2 Bs1 satisfying
+                                                             0
+                          F" .u" / D v;   ku" ks1  r 1 " g kvk0ı :
+
+     As we will see, the proof of Theorem 3 is much shorter under the assumptions that
+DF" is Galerkin right-invertible. But in many applications, it is easier to check that DF"
+is tame right-invertible than tame Galerkin right-invertible. See [10], however, where an
+assumption similar to (2.7), (2.8) is used.
+     All other “hard” surjection theorems that we know of require some additional condi-
+tions on the second derivative of F" . Here we do not need such assumptions, in fact we
+only assume that F" is G-differentiable, not C 2 .
+     As for the three questions we raised, let us explain in which sense the answers are
+almost optimal in Theorem 3. For the tame estimates (2.4), (2.6) to hold, one needs
+u 2 Bs1 with s1  s0 C max ¹m; `º. When solving the linearized equation DF" .u/h D k
+in Vs1 by h D L" .u/k, one needs k 2 Ws1 C`0 , so it seems necessary to assume ı  s1 C `0 ;
+and we find that the strict inequality is sufficient. Replacing s1 with its minimal value, our
+condition on ı becomes
+                                 ı > s0 C max ¹m; `º C `0 :
+I. Ekeland, É. Séré                                                                        3330
+
+We have not found this condition in the literature: in [17], for instance, a stronger assump-
+tion is made, namely ı > s0 C max ¹2m C `0 ; `º C `0 .
+       For the dependence of kvk0ı on ", the constraint g 0 > g also seems to be nearly optimal.
+Indeed, the solution u" has to be in Bs1 , but the right-inverse L" of DF" has a norm
+of order " g , so the condition kvk0ı . "g seems necessary. We find that the condition
+               0
+kvk0ı . "g is sufficient.
+       Our condition on S is of the form S  S0 where S0 depends only on the parameters
+s0 ; m; g; `; `0 and g 0 ; s1 ; ı. Then r depends only on these parameters and the constants
+Ai , A0i associated with the tame scales. In principle, all these constants could be made
+explicit, but we will not do it here. Let us just mention that one can take S0 D O g 01 g as
+                                                                                             
+
+g 0 ! g, all other parameters remaining fixed. This follows from the inequality  < g=
+in Lemma 1.
+       In the case of a tame right-invertible differential, we can restate our theorem in a form
+that allows direct comparison with [26, Theorem 2.19 and Remarks 2.9, 2.14]. For this
+purpose, we consider two tame Banach scales .Vs ; k  ks / and .Ws ; k  k0s / with associated
+projectors …ƒ ; …0ƒ , we take > 0 and we introduce the norms j  js WD " k  ks and
+j  j0s WD " k  k0s . We then denote Bs ./ D ¹u W jujs  º and we consider functions F"
+of the form F" .u/ D ˆ" .a" C u/ ˆ" .a" /, where ˆ" is defined on Bs0 Cm .2" / and
+a" 2 BS ." / is chosen such that v" WD ˆ" .a" / is very small. A point u in Bs0 Cm satisfies
+F" .u/ D v" if and only if it solves the equation ˆ" .a" C u/ D 0 in Bs0 Cm ." /: We make
+the following assumptions on ˆ" :
+    For some > 0 and any 0 < "  1, the map ˆ" W Bs0 Cm .2" / ! Ws0 is G-differen-
+tiable with respect to u, and there are constants a, b and g > 0 such that:
+
+  for all 0 < "  1 and s0  s  S m, if u 2 Bs0 Cm .2" / \ VsCm and h 2 VsCm ;
+   then Dˆ" .u/h 2 Ws , with the tame direct estimate
+
+                       jDˆ" .u/hj0s  a.jhjsCm C "        jujsCm jhjs0 Cm /I              (2.9)
+
+  for all 0 < "  1 and u 2 Bs0 Cmax ¹m;`º .2" /, there is L" .u/ W Ws0 C`0 ! Vs0 linear,
+   satisfying
+                         8k 2 Ws0 C`0 ; Dˆ" .u/L" .u/k D k;                        (2.10)
+    and for all s0  s  S max ¹`; `0 º, if u 2 Bs0 Cmax ¹m;`º .2" / \ VsC` and k 2 WsC`0 ,
+    then L" .u/k 2 Vs , with the tame inverse estimate
+
+                       jL" .u/kjs  b" g .jkj0sC`0 C "     jkj0s0 C`0 jujsC` /:          (2.11)
+
+    Under these assumptions, the maps F" W Bs0 Cm ! Ws0 form an S -tame differenti-
+able family for the “old” norms k  ks , k  k0s . So the following result holds, as a direct
+consequence of our main theorem:
+Corollary 4. Consider two tame Banach scales .Vs ; j  js /0sS and .Ws ; j  j0s /0sS ,
+nonnegative constants s0 ; m; `; `0 ; g; , and positive constants a; b. Take any g 0 > g,
+s1  s0 C max ¹m; `º and ı > s1 C `0 . For S large enough and r > 0 small, if a family
+A surjection theorem                                                                    3331
+
+of G-differentiable maps ˆ" W Bs0 Cm .2" / ! Ws0 .0 < "  1/ satisfies (2.9)–(2.11) and,
+                                                        0
+in addition, for some a" 2 BS ." /; jˆ" .a" /j0ı  r" Cg , then there exists some u" 2
+Bs1 ;" ." / such that
+                                                                0
+                       ˆ" .a" C u" / D 0;    ju" js1  r 1 " g jˆ" .a" /j0ı :
+
+    In [26, Theorem 2.19 and Remarks 2.9, 2.14], the assumptions are stronger, since
+they involve the second derivative of ˆ" . More importantly, we only need the norm of
+                                  0
+ˆ" .a" / to be controlled by " Cg with g 0 > g, provided S  S0 with S0 D O g 01 g ,
+                                                                                      
+
+while in [26, Assumption 2.15 and Remark 2.23],   due to quadratic estimates, one needs
+g 0 > 2g with the faster growth S0 D O .g 0 12g/2 .
+
+
+3. Proof of Theorem 3
+
+The proof consists in constructing a sequence .un /n1 which converges to a solution u of
+F .u/ D v. At each step, in order to find un , we solve a nonlinear equation in a Banach
+space, using [12, Theorem 2], which we restate below for the reader’s convenience (the
+notation jjjLjjj stands for the operator norm of any continuous linear map L between two
+Banach spaces):
+Theorem 5. Let X and Y be Banach spaces. Let f W BX .0; R/ ! Y be continuous and
+Gâteaux-differentiable, with f .0/ D 0. Assume that the derivative Df .u/ has a right-
+inverse L.u/, uniformly bounded on the ball BX .0; R/:
+
+                       8.u; k/ 2 BX .0; R/  Y;       Df .u/L.u/k D k;
+                        sup ¹jjjL.u/jjj W kukX < Rº < M:
+
+Then, for every v 2 Y with kvkY < RM 1 there is some u 2 X satisfying
+
+                          f .u/ D v    and    kukX  M kvkY < R:
+
+    Note first that this is a local surjection theorem, not an inverse function theorem: com-
+pared to the IFT, we lose uniqueness. On the other hand, the regularity requirement on f
+and the smallness condition on v are much weaker. As mentioned in the Introduction, for
+a C 1 functional in finite dimensions, this theorem has been proved a long time ago by
+Ważewski [27] by a continuation argument (we thank Sotomayor for drawing our atten-
+tion to this result). For a comparison of the existence and uniqueness domains in the C 2
+case with dim X D dim Y , see [16, Chapter II, Exercise 2.3].
+    It turns out that the proof of Theorem 3 is much easier if one assumes that the family
+.DF" / is tame Galerkin right-invertible. But most applications require that .DF" / be tame
+right-invertible. Let us explain why the proof is longer in this case. In our algorithm, we
+will use two sequences of projectors …n WD ….ƒn / and …0n WD …0 .Mn / with associated
+                                                                                            n
+ranges En D E.ƒn / and En0 D E 0 .Mn /, where ƒ0  "  for some small  > 0, ƒn D ƒ˛0
+for some ˛ > 1 close to 1, and Mn D ƒ#n for some #  1 such that # ˛ > 1. The algorithm
+I. Ekeland, É. Séré                                                                     3332
+
+consists in finding, by induction on n and using Theorem 5 at each step, a solution un 2 En
+of the problem …0n F" .un / D …0n 1 v. For this, we need …0n DF" .u/jEn to be invertible
+for u in a certain ball Bn , with estimates on the right-inverse for a certain norm k  kNn .
+    When the family .DF" / is tame Galerkin right-invertible, we can take # D 1 so that
+Mn D ƒn , instead of assuming # < 1. Then the right-invertibility of …0n DF" .u/jEn fol-
+lows immediately from the definition.
+    But when .DF" / is only tame right-invertible, it is crucial to take # < 1. The intuitive
+idea is the following. One can think of DF" .u/ as a very large right-invertible matrix.
+The topological argument we use requires …0n DF" .u/jEn to have a right-inverse for u in
+a suitable ball. If we take Mn D ƒn , this is like asking that a square submatrix of a right-
+invertible matrix be invertible. In general this is not true. But a rectangular submatrix,
+with more columns than lines, will be right-invertible if the full matrix is and if there are
+enough columns in the submatrix. This is why we impose Mn < ƒn when we do not
+assume the tame Galerkin right-invertibility.
+    In what follows, we assume that the family .DF" / is tame right-invertible, so we take
+# < 1, and we point out the specific places where the arguments would be easier assuming,
+instead, that .DF" / is tame Galerkin right-invertible.
+    The sequence un depends on a number of parameters ; ˛; ˇ; # and  satisfying vari-
+ous conditions; in the first subsection we prove that these conditions are compatible. In
+the next one, we construct an initial point u1 depending on ; ˛ and #. In the third one we
+construct, by induction, the remaining points un which also depend on ˇ and  . Finally,
+we prove that the sequence .un / converges to a solution u of the problem, satisfying the
+desired estimates.
+
+
+3.1. Choosing the values of the parameters
+We are given s1  s0 C max ¹m; `º, ı > s1 C `0 and g 0 > g. These are fixed throughout
+the proof.
+    We introduce positive parameters ; ˛; ˇ; # and  satisfying the following conditions:
+                            g0 g
+                      <                ;                                              (3.1)
+                          max ¹#`0 ; `º
+                      1=˛ < # < 1;                                                     (3.2)
+                      .1    #/.    ı/ > # m C max ¹`; #`0 º C g=;                    (3.3)
+                       > ˛ˇ C s1 ;                                                    (3.4)
+                                                                           0
+                      .1 C ˛     # ˛/.    s0 / > ˛ˇ C ˛.m C `/ C ` C g=;             (3.5)
+                                                       g
+                      .1    #/.    s0 / > m C #`0 C      ;                            (3.6)
+                                                       ˛
+                                ˛
+                      ı > s0 C    .      s0     ˛ˇ C `00 /;                           (3.7)
+                                #
+                      .˛    1/ˇ > .1      #/.         s0 / C # m C `00 C g=;         (3.8)
+                       00
+                      ` D max ¹.˛         1/` C ` ; ˛#`0 º:
+                                                   0
+                                                                                       (3.9)
+A surjection theorem                                                                     3333
+
+   Note that condition (3.3) implies that ı <  . Note also that condition (3.7) may be
+rewritten as
+                                                             `00
+                                                
+                            1                 # ı s0
+                      ˇ > . ı/ C 1                      C ;
+                            ˛                  ˛    ˛        ˛
+which implies the simpler inequality
+                                            1
+                                       ˇ>     .    ı/:                                (3.10)
+                                            ˛
+Inequality (3.10) will also be used in the proof.
+    If we assume tame Galerkin right-invertibility instead of tame right-invertibility, we
+can replace condition (3.3) by the weaker condition ı <  , we do not need conditions
+(3.5), (3.6) any more, and we can take # D 1 instead of # < 1.
+Lemma 1. The set of parameters .; ˛; ˇ; #;  / satisfying the above conditions is
+non-empty. More precisely, there are some ˛ > 1 and  > 0 depending only on
+.s0 ; m; `; `0 ; s1 ; ı/ such that, for # D ˛ 1=2 and for every 0 <  < 1, there exist .ˇ;  /
+with  < g= such that the constraints (3.3) to (3.9) are satisfied.
+Proof. Since ı > s1 C `0 , and `00 ! `0 when both ˛ and # tend to 1, it is possible to
+choose # and ˛ D # 2 close enough to 1 so that ı > s0 C #˛ .s1 s0 C `00 /. Take some 
+with 0 <  < #˛ .ı s0 / s1 C s0 `00 , and set
+                                               s1 C 
+                                     ˇD                :                               (3.11)
+                                           ˛       ˛
+Then conditions (3.2), (3.4) and (3.7) are satisfied.
+   The remaining inequalities are constraints on ˇ and  . They can be rewritten as fol-
+lows:
+                                                           
+                          1                         0     g
+              >ıC             # m C max ¹`; #` º C           ;                  (3.12)
+                       1 #                                
+                                                 `0
+                                                                
+                    1                                     1           g
+             ˇ<        C1 #  m `                            C 1 # s0    ;       (3.13)
+                    ˛                            ˛        ˛           ˛
+                                                 
+                           1                  g
+              > s0 C            m C #`0 C           ;                           (3.14)
+                        1 #                  ˛
+                                                                  
+                  1 #            1                     g
+             ˇ>          C            # m C `00 C          .1 #/s0 :            (3.15)
+                  ˛ 1          ˛ 1                     
+    These inequalities define half-planes in the .; ˇ/-plane. Since ˛# > 1, the slopes in
+(3.11), (3.13) and (3.15) are ordered as follows:
+                                 1   #  1 1
+                           0<          < < C1              # < 1:
+                                 ˛   1  ˛ ˛
+    As a consequence, for the chosen values of ˛; # and , the domain defined by these
+three conditions in the .; ˇ/-plane is an infinite half-line stretching to the North-East.
+I. Ekeland, É. Séré                                                                           3334
+
+The remaining two, (3.12) and (3.14), just tell us that  should be large enough. So the
+                                    N ˇ D ˛ s1˛C and N is clearly a piecewise affine
+set of solutions is of the form  > ,
+function of g=. We may thus choose  < g= for some constant .
+
+Remark. As already mentioned, if we assume that .DF" / is tame Galerkin right-invert-
+ible, (3.3) can be replaced by the condition ı < , and (3.5) and (3.6) are not needed. The
+remaining conditions can be satisfied by taking # D 1 and for a larger set of the other para-
+meters. The corresponding variant of Lemma 1 has a simpler proof. We can choose ˛ > 1
+such that ı > s0 C ˛.s1 s0 C `00 / and  such that 0 <  < ˛1 .ı s0 / s1 C s0 `00 , and
+we may impose condition (3.11). Then conditions (3.12)–(3.14) are no longer required,
+and the last conditions ı <  and (3.15) are easily satisfied by taking  large enough.
+    The values .; ˛; ˇ; #;  / are now fixed. For the remainder of the proof we introduce
+an important notation. By writing
+                                           x.y
+we mean that there is some constant C such that x  Cy. This constant depends on
+Ai ; A0i ; a; b; s0 ; m; `; `0 ; g; g 0 ; s1 ; ı and our additional parameters .; ˛; ˇ; #;  /, but
+NOT on ", nor on the regularity index s 2 Œ0; S  or the rank n in any of the sequences
+which will be introduced below. For instance, the tame inequalities become
+
+                      kDF" .u/hks . kuksCm khks0 Cm C khksCm ;
+                       kL" .u/kks . " g .kuksCl kkks0 Cl 0 C kkksCl 0 /:
+
+    In the iteration process, we will need the following result:
+Lemma 2. If the maps F" form an S -tame differentiable family and F" .0/ D 0, then, for
+u 2 Bs0 Cm \ VsCm and s0  s  S m, we have
+
+                                     kF" .u/ks . kuksCm :
+
+Proof. Consider the function '.t / D kF" .t u/ks . Since F" is G-differentiable, we have
+                                       
+         0                     F" .t u/
+        ' .t / D DF" .t u/u;                 a.t kuks0 Cm kuksCm C kuksCm /;
+                             kF" .t u/ks s
+and since '.0/ D 0, we get the result.
+
+
+3.2. Initialization
+3.2.1. Defining appropriate norms. This subsection uses condition (3.2) and the inequal-
+ities s1 C `0 < ı <  , which, as already noted, follow from (3.3).
+   We are given .; ˛; #; ı;  /. We fix a large constant K > 1, to be chosen later inde-
+pendently of 0 < "  1.
+  We set ƒ0 D .K"  /1=˛ , ƒ1 WD .ƒ0 /˛ D K"  , M0 WD .ƒ0 /# D .K"  /#=˛ and
+M1 WD .ƒ1 /# D .K"  /# . We then have the inequalities M0 < ƒ0 < M1 < ƒ1 :
+A surjection theorem                                                                                    3335
+
+   Let E1 WD E.ƒ1 /, …1 WD ….ƒ1 /, E10 D E.M1 / and …0i WD …0 .Mi / for i D 0; 1:
+   We choose the following norms on E1 , E10 :
+                                  #                                               #
+                                      . ı/                                           . ı/
+        khkN1 W D khkı C ƒ1 ˛                 khk ;   kkk0N1 WD kkk0ı C ƒ1 ˛                 kkk :
+
+Endowed with these norms, E1 and E10 are Banach spaces. We shall use the notation
+jjjLjjjN1 for the operator norm of any continuous linear map L from the Banach space E10
+to either E1 or E10 .
+     The map F" induces a map f1 W Bs0 Cm \ E1 ! E10 defined by
+
+                                        f1 .u/ WD …01 F" .u/
+
+for u 2 Bs0 Cm \ E1 . Note that f1 .0/ D 0. We will use the local surjection theorem to
+show that the range of f1 covers a neighbourhood of 0 in E10 . We begin by showing that
+Df1 has a right-inverse.
+    Note that if we assume that DF is tame Galerkin right-invertible, we can take M1 D
+ƒ1  ƒ, and Df1 is automatically right-invertible, with the tame estimate (2.8). So the
+next subsection is only necessary if we assume that DF is tame right-invertible.
+
+3.2.2. Df1 .u/ has a right-inverse for kukN1  1. This subsection uses condition (3.3).
+We recall it here for the reader’s convenience:
+
+                       .1     #/.      ı/ > # m C max ¹`; #`0 º C g=:
+
+Lemma 3. For K large enough and for all u 2 E1 with kukN1  1,
+
+                            jjj…01 DF" .u/.1       …1 /L" .u/jjjN1  1=2:
+
+Proof. From kukN1  1, it follows that kukı  1, and since ı > s0 C max ¹`; mº C `0 ,
+the tame estimates hold at u.
+    Take any k 2 E10 and set h D .1 …1 /L" .u/k.
+    We have khkı . ƒ1ı  kL" .u/kk , and
+
+               k…01 DF" .u/hk0ı m . khks0 Cm kukı C khkı . khkı ;
+                  k…01 DF" .u/hk0ı . M1m k…01 DF" .u/hkı m . M1m khkı :
+
+Hence
+                        k…01 DF" .u/hk0ı . M1m ƒı1  kL" .u/kk :
+Writing k…01 DF" .u/hk0 . M1 ı k…01 DF" .u/hkı we finally get
+                                                         #
+                                                             . ı/
+         k…01 DF" .u/hk0N1 . M1m ƒı1  .1 C ƒ1 ˛                     M1 ı /kL" .u/kk :               (3.16)
+I. Ekeland, É. Séré                                                                                   3336
+
+    We now have to estimate kL" .u/kk . By the tame estimates, we have
+                                                                                       0
+  kL" .u/kk . " g .kkk0 C`0 C kukC` kkk0s0 C`0 / . " g .M1` kkk0 C ƒ`1 kuk kkk0ı /:
+                                            #
+                                                . ı/
+Since kukN1  1, we have kuk  ƒ1˛                     . Substituting, we get
+                                                                           #
+                                                    0                          . ı/C`
+                      kL" .u/kk . " g .M1` kkk0 C ƒ1˛                                    kkk0ı /
+                                                #
+                                                    . ı/          0
+                                      . " g ƒ1˛             .M1` C ƒ`1 /kkk0N1 :                     (3.17)
+
+    Putting (3.16) and (3.17) together, we get
+                                                        #
+                                                            . ı/                               0
+       k…01 DF" .u/hk0N1 . " g M1m ƒı1  .ƒ1˛                          C M1 ı /.M1` C ƒ`1 /kkk0N1
+                          #
+                              . ı/
+Since ˛ > 1, we have ƒ1˛               ƒ1#. ı/ D M1 ı , so that
+                                                                                   0
+               k…01 DF" .u/hk0N1 . " g M1m ƒı1  M1 ı .M1` C ƒ`1 /kkk0N1
+                                                                                            0
+                                      . " g ƒ1# m .1 #/. ı/Cmax ¹`;#` º kkk0N1 :
+
+Since ƒ1 D K"  , the inequality becomes
+
+                         k…01 DF" .u/hk0N1 . K C0 " gC C0 kkk0N1
+
+with C0 WD .1 #/. ı/ # m max ¹`; #`0 º.
+   By condition (3.3), the exponent C0 is larger than g=, and the conclusion follows by
+choosing K large enough independently of 0 < "  1.
+    Introduce the map L1 .u/ D …1 L" .u/jE 0 . Since DF" .u/L" .u/ D 1, it follows from
+                                                        1
+Lemma 3 that, for k 2 E10 , u 2 E1 and kukN1  1, we have
+
+                              kk  Df1 .u/L1 .u/kk0N1  21 kkk0N1
+
+This implies that the Neumann series i 0 .IE10 Df1 .u/L1 .u//i converges in operator
+                                        P
+
+norm. Its sum is S1 .u/ D .Df1 .u/L1 .u// 1 and it has operator norm at most 2.
+    Then T1 .u/ WD L1 .u/S1 .u/ is a right-inverse of Df1 .u/ and jjjT1 .u/jjjN1 
+2jjjL1 .u/jjjN1 . By the tame estimates, if u 2 E1 , kukN1  1 and k 2 E10 , we have
+
+              kL1 .u/kkı . kL" .u/kkı . " g .kkk0ıC`0 C kukıC` kkk0s0 C`0 /
+                                                               0
+                                                . " g .M1` C ƒ`1 /kkkı :
+
+Combining this with (3.17), we find
+                                                                       0
+                         sup       jjjT1 .u/jjjN1 . " g .M1` C ƒ`1 / D m1 :
+                       kukN 1
+                           1
+A surjection theorem                                                                                      3337
+
+3.2.3. Local inversion of f1 . Applying Theorem 5, we find that if k…00 vk0N1 < 1=m1 ,
+then the equation f1 .u/ D …00 v has a solution u1 2 E1 with ku1 kN1  1 and ku1 kN1 
+m1 k…00 vk0N1 .
+                                                          #
+                                                              . ı/
+   Note that k…00 vk0 . M0 ı k…00 vk0ı . ƒ1˛                        k…00 vk0ı . It follows that
+                                                      #
+                                                          . ı/
+                 k…00 vk0N1 D k…00 vk0ı C ƒ1 ˛                    k…00 vk0 . k…00 vkı :
+
+   Assume from now on that
+                                                          0
+                                kvk0ı . "g .M1` C ƒ`1 / 1 :                                          (3.18)
+
+Then k…00 vk0N1 . m1 1 , and Theorem 5 applies. The estimate on u1 implies
+                                                  0
+                            ku1 kı . " g .M1` C ƒ`1 /kvk0ı  1:                                      (3.19)
+
+It also implies an estimate in higher norm:
+                                   #                                              #
+                                       . ı/          0                               . ı/
+                  ku1 k . " g ƒ1˛             .M1` C ƒ`1 /kvk0ı . ƒ1˛                        :      (3.20)
+
+3.3. Induction
+3.3.1. Finding uniform bounds. In addition to .˛; #; ı; "; / we are given ˇ satisfying
+relations (3.4) and (3.10) . We recall them here for the reader’s convenience. With s1 
+s0 C max ¹m; `º and ı > s1 C `0 ,
+                                                                 1
+                              > ˛ˇ C s1 ;                ˇ>       .       ı/:
+                                                                 ˛
+We also inherit ƒ1 D K"  and u1 from the preceding section. Combining (3.10) and
+(3.20), we immediately obtain the estimate
+                                                   0
+                         ku1 k . " g ƒˇ1 .M1` C ƒ`1 /kvk0ı . ƒˇ1 :                                  (3.21)
+                                                                                                    n 1
+    Consider the sequences of integers Mn and ƒn , n  1, defined by ƒn WD ƒ˛1      and
+Mn WD ƒ#n . Let …n WD ….ƒn /, …0n WD …0 .Mn /, En WD E.ƒn /, En0 WD E 0 .Mn /.
+    We will construct a sequence un 2 En ; n  1, starting from the initial point u1 we
+found in the preceding section. For all n  2 the remaining points should satisfy the
+following conditions:
+
+                   …0n F" .un / D …0n 1 v;                                                           (3.22)
+                                                        0
+                   kun     un 1 ks0  " ƒ˛ˇg
+                                           n 1
+                                               Cs0
+                                                    .M1` C ƒ`1 /kvk0ı ;                              (3.23)
+                                                 `0
+                   kun     un 1 k  " g ƒ˛ˇ             `   0
+                                          n 1 .M1 C ƒ1 /kvkı :                                       (3.24)
+
+    We proceed by induction. Suppose we have found u2 ; : : : ; un 1 satisfying these con-
+ditions. We want to construct un :
+I. Ekeland, É. Séré                                                                                             3338
+
+Lemma 4. Suppose K  2. For all t with s0  t <  ˛ˇ, and all i with 2  i  n                                     1,
+we have
+                 n 1
+                                               0
+                 X
+                     kui ui 1 k t  " g .M1` C ƒ`1 /†.t /kvk0ı
+                        i D2
+
+where †.t / is finite and independent of n; ".
+Proof. By the interpolation formula,
+                                                                              0
+                        kui        ui 1 k t  " g ƒi˛ˇ1 Ct .M1` C ƒ`1 /kvk0ı
+
+for all 2  i  n. Since ƒ1 D K"   2, we have
+                 n 1                                                       1
+                                                      0
+                                                                                  ƒi˛ˇ1  Ct kvk0ı
+                 X                                                         X
+                                              g
+                       kui     ui 1 k t  "       .M1` C ƒ`1 /
+                 iD2                                                       i D2
+                                                                           1
+                                                            0                          j.˛ˇ  Ct /
+                                                                           X
+                                          " g .M1` C ƒ`1 /                       2˛                 kvk0ı :
+                                                                           j D0
+
+      By (3.4) we can take t D s1 , and we find a uniform bound for un 1 in the s1 -norm:
+                                                        n 1
+                                                        X
+                        kun 1 ks1  ku1 kı C                        kui     ui 1 ks1
+                                                        iD2
+                                                    0
+                                       . " g .M1` C ƒ`1 /.1 C †.s1 //kvk0ı
+                                                    0
+                                       . " g .M1` C ƒ`1 /kvk0ı :
+                                                                                    0
+In particular, we will have kun 1 ks1  1 if kvk0ı . "g .M1` C ƒ`1 / 1 , so the tame estim-
+ates hold at un 1 :
+                                 0
+    Similarly, if kvk0ı . "g .M1` C ƒ`1 / 1 we find a uniform bound in the -norm. We
+have
+                                               n 1
+                                               X
+                          kun 1 k  ku1 k C       kui ui 1 k
+                                                                    i D2
+
+and
+                       n 1                                                        n 1
+                                                                0
+                                                                                         ƒˇi kvk0ı
+                       X                                                          X
+                                                        g
+                             kui     ui 1 k . "            .M1` C ƒ`1 /
+                       iD2                                                        iD1
+                                                                      0
+                                              . " g .M1` C ƒ`1 /ƒˇn 1 kvk0ı ;
+
+so combining this with (3.21), we get
+                                                                0
+                       kun 1 k . " g ƒˇn 1 .M1` C ƒ`1 /kvk0ı . ƒˇn 1 :                                        (3.25)
+A surjection theorem                                                                    3339
+
+                                                                                   0
+3.3.2. Setting up the induction step. Suppose, as above, that kvk0ı . "g .M1` C ƒ`1 / 1 and
+that u2 ; : : : ; un 1 have been found. We have seen that kun 1 ks1  1, so that the tame
+estimates hold at un 1 , and we also have kun 1 k . ƒˇn 1 . We want to find un satisfying
+(3.22)–(3.24). Since …0n 1 F" .un / D …0n 2 v, we can write
+
+    …0n .F" .un /    F" .un 1 // C .…0n    …0n 1 /F" .un 1 / D .…0n 1      …0n 2 /v:   (3.26)
+
+Define a map fn W En ! En0 with fn .0/ D 0 by
+
+                         fn .z/ D …0n .F" .un 1 C z/        F" .un 1 //:
+
+Equation (3.26) can be rewritten as follows:
+
+                            fn .z/ D n v C en ;                                       (3.27)
+                             n v D …0n 1 .1    …0n 2 /v;                              (3.28)
+                              en D …0n .1       …0n 1 /F" .un 1 /:                     (3.29)
+
+   We choose the following norms on En and En0 :
+
+         kxkNn D kxks0 C ƒn Cs
+                             1
+                                0
+                                  kxk ;         kyk0Nn D kyk0s0 C ƒn Cs
+                                                                       1
+                                                                          0
+                                                                            kyk0 :
+
+Endowed with these norms, En and En0 are Banach spaces. We shall use jjjLjjjNn for the
+operator norm of any continuous linear map L from En0 to either En or En0 .
+Lemma 5. If 0  t          s0 , then
+
+                    kxks0 Ct . ƒtn 1 kxkNn ;     kyk0s0 Ct . ƒtn 1 kyk0Nn :
+
+Proof. Use the interpolation inequality.
+    We will solve the system (3.27)–(3.29) by applying the local surjection theorem to fn
+on the ball BNn .0; rn /  En where
+                                                      0
+                           rn D " g ƒn˛ˇ 1  Cs0 .M1` C ƒ`1 /kvk0ı :                   (3.30)
+
+   Note that if the solution z belongs to BNn .0; rn /, then
+                               0                                               0
+ kzks0  " g ƒn˛ˇ 1  Cs0 .M1` C ƒ`1 /kvk0ı     and       kzk  " g ƒ˛ˇ    `    `     0
+                                                                      n 1 .M1 C ƒ1 /kvkı :
+
+In other words, un D un 1 C z satisfies (3.23) and (3.24), so that the induction step is
+proved.
+    We begin by showing that Dfn .z/ has a right-inverse.
+    Note that if we assume that DF" is tame Galerkin right-invertible, we can take
+Mn D ƒn , and the result of the next subsection is obvious. This subsection is only useful
+if we assume that DF is tame right-invertible but not tame Galerkin right-invertible.
+I. Ekeland, É. Séré                                                                   3340
+
+3.3.3. Dfn .z/ has a right-inverse for kzkNn  rn . In this subsection, we use conditions
+(3.5) and (3.6). We recall them for the reader’s convenience:
+
+                      .1 C ˛    # ˛/.     s0 / > ˛ˇ C ˛.m C `/ C `0 C g=;
+                                                            g
+                           .1     #/.     s0 / > m C #`0 C    :
+                                                            ˛
+Take now any z 2 BNn .0; rn /. Arguing as above, we find that
+
+                                         kun 1 C zks1  1;                           (3.31)
+                                         kun 1 C zk . ƒˇn :                         (3.32)
+
+By (3.31) the tame estimates hold on z 2 BNn .0; rn /.
+Lemma 6. Take ƒ1 D K"  with K > 1 chosen large enough, independently of n and
+" 2 .0; 1. Then, for all z 2 BNn .0; rn /,
+
+                 jjj…0n DF" .un 1 C z/.1        …n /L" .un 1 C z/jjjNn  1=2:
+
+Proof. We proceed as in the proof of Lemma 3. For k 2 En0 , we set
+
+                                  h D .1     …n /L" .un 1 C z/k:
+
+We have
+                          khks0 Cm . ƒn  Cs0 Cm kL" .un 1 C z/kk :
+By (3.32) and the tame estimates for L" , we get
+
+             kL" .un 1 C z/kk . " g .kun 1 C zkC` kkk0s0 C`0 C kkk0 C`0 /
+                                                     0         0
+                                     . " g .ƒˇn C` ƒ`n 1 C Mnl ƒn 1s0 /kkk0Nn ;     (3.33)
+
+where we have used Lemma 5. Substituting this in the preceding formula, we get
+                                                 0        0
+         khks0 Cm . " g .ƒnˇ C`  Cs0 Cm ƒln 1 C Mn` ƒn .˛1 1/. s0 /C˛m /kkk0Nn :
+
+    By the tame estimate (2.4), we have
+
+                               k…0n DF" .un 1 C z/hk0s0 . khks0 Cm :
+
+From this it follows that
+
+                          k…0n DF" .un 1 C z/hk0 . Mn s0 khks0 Cm :
+
+Hence
+               k…0n DF" .un 1 C z/hk0Nn . .1 C ƒn Cs
+                                                   1
+                                                      0
+                                                        Mn s0 /khks0 Cm :
+A surjection theorem                                                                                                 3341
+
+
+We have ƒn Cs 1
+                  0
+                    Mn s0 . ƒ.˛#
+                               n 1
+                                   1/. s0 /
+                                             . Since ˛# > 1, the dominant term in the par-
+enthesis is the second one, and
+
+   k…0n DF" .un 1 C z/hkNn . ƒn Cs
+                                 1
+                                    0
+                                      Mn s0 khks0 Cm
+                                                            0                      0
+             . " g Mn s0 .ƒn˛.ˇ1C`  Cs0 Cm/C`                 Cs0
+                                                                        C Mn` ƒn ˛.
+                                                                                  1
+                                                                                     s0 /C˛m
+                                                                                             /kkk0Nn :
+
+From (3.5) and (3.6), it follows that the right-hand side is a decreasing function of n.
+To check that it is less than 1=2 for all n  2, it is enough to check it for n D 2: Since
+ƒ1 D K"  ; substituting this in the right-hand side we get
+                                         min¹C1 ;C2 º ˛ n        2                         2 n g=         n 2
+  k…0n DF" .un 1 C z/hkNn . .K                          /            ."min¹C1 ;C2 º ˛                /˛         kkk0Nn
+
+with
+                  C1 D      ˛.ˇ C ` C m/             `0 C .1 C ˛           ˛#/.            s0 /;
+                  C2 D ˛..1       #/.        s0 /     #`0           m/:
+
+By (3.5) and (3.6), both exponents C1 and C2 are larger than g=. As a consequence,
+k…0n DF" .un 1 C z/hkNn  12 kkk0Nn for K chosen large enough, independently of n and
+0 < "  1.
+    Define Ln .z/ D …n L" .un 1 C z/jE 0 : Arguing as in Subsection 3.2.2, we find that
+                                          n
+the Neumann series i0 .IEn0 Dfn .u/Ln .u//i converges in operator norm. Its sum
+                      P
+
+is Sn .u/ D .Dfn .u/Ln .u// 1 and it has operator norm at most 2. Then Tn .u/ WD
+Ln .u/Sn .u/ is a right-inverse of Dfn .u/, with jjjTn .u/jjjNn  2jjjLn .u/jjjNn .
+    We have already derived estimate (3.33), which immediately implies
+                                                                           0           0
+               kLn .z/kk . " g ƒn 1s0 .ƒˇn C` ƒn 1Cs0 C` C Mn` /kkk0Nn :
+
+From the tame estimates and Lemma 5, we also have
+                                                                               0
+                       kLn .z/kks0 . " g kkk0s0 C`0 . " g ƒ`n 1 kkk0Nn :
+                              0          0
+Since ˛# > 1, we have ƒ`n 1 . Mn` . So the preceding two estimates can be combined,
+and we get the final estimate for the right-inverse in operator norm:
+                                                                           0           0
+                        jjjTn .z/jjjNn . " g .ƒˇn C` ƒn Cs
+                                                         1
+                                                           0 C`
+                                                                C Mn` /:                                           (3.34)
+
+3.3.4. Finding un . In this subsection, we use relations (3.4), (3.7), (3.8) and (3.9). We
+recall them for the reader’s convenience:
+
+                        > ˛ˇ C s1 ;
+                               ˛
+                       ı > s0 C .       s0      ˛ˇ C `00 /;
+                               #
+                       .˛ 1/ˇ > .1       #/.          s0 / C # m C `00 C g=;
+                       `00 D max ¹.˛     1/` C `0 ; ˛#`0 º:
+I. Ekeland, É. Séré                                                                                     3342
+
+  Let us go back to (3.27). By Theorem 5, to solve …0n fn .z/ D n v C en with z in
+BNn .0; rn / it is enough that
+                              jjjTn .z/jjjNn .kn vkNn C ken kNn /  rn :                              (3.35)
+Here rn is given by (3.30). We can estimate jjjTn .z/jjjNn using (3.34). We need to estimate
+kn vkNn and ken kNn .
+   From (3.28) we have
+
+                            kvk0s0 . Mns0 2ı kvk0ı ;
+                             kvk0 . Mn 1ı kvk0ı ;
+                        kvk0Nn . max ¹Mns0 2ı ; ƒn Cs
+                                                     1
+                                                        0
+                                                          Mn 1ı º kvk0ı :
+An easy calculation yields
+                                                                                     
+                                   #                                                #
+             s0      #.      ı/ C .s0      ı/ D .1    #/.       ı/ C 1               .ı     s0 /:
+                                   ˛                                                ˛
+Since s0 < ı <  and # < 1 < ˛, the two terms on the right-hand side are positive, so
+ƒn Cs
+    1
+       0
+         Mn 1ı . Mns0 2ı . It follows that
+
+                                       kvk0Nn . Mns0 2ı kvk0ı :                                       (3.36)
+From (3.29), we derive
+                                   ken k0s0 . Mn CmCs
+                                                  1
+                                                       0
+                                                         ken k0 m :
+By Lemma 2, kF" .un 1 /k m . kun 1 k . So, remembering (3.29) and (3.25), we get
+                                                                                0
+        ken k0s0 . Mn CmCs
+                       1
+                            0
+                              kun 1 k . " g Mn CmCs
+                                                 1
+                                                      0
+                                                        ƒˇn 1 .M1` C ƒ`1 /kvk0ı :
+Similarly,
+                                                  g ˇ Cm                    0
+         ken k0 . kun 1 kCm . ƒm
+                                 n 1 kun 1 k . "  ƒn 1 .M1` C ƒ`1 /kvk0ı :
+Finally, since Mn 1 < ƒn 1 and  > m C s0 , we get
+                                                               0
+                       ken k0Nn . " g ƒˇn 1 Mn 1CmCs0 .M1` C ƒ`1 /kvk0ı :                             (3.37)
+   Substituting (3.34), (3.30), (3.36), (3.37) in (3.35), we get the following sufficient
+condition:
+                         0         0
+    .ƒˇn C` ƒn 1Cs0 C` C Mn` /.Mns0 2ı C " g ƒˇn 1 Mn CmCs
+                                                        1
+                                                             0
+                                                               / . ƒn˛ˇ 1  Cs0 :                      (3.38)
+                                                                                             1 i#
+   We estimate both sides separately. Remembering that Mn i D .ƒn 1 /˛                              and ƒn 1
+          n 2
+D .K"  /˛ , we find
+                         0         0
+    .ƒˇn C` ƒn Cs
+                1
+                   0 C`
+                        C Mn` /.Mns0 2ı C " g ƒˇn 1 Mn 1CmCs0 /
+                                                          n 2 max ¹C3 ;C4 ºCmax ¹C5 ;C6 º
+                                                  . " ˛
+A surjection theorem                                                                    3343
+
+and                                                         C7
+                                                      n 2
+                                ƒ˛ˇ
+                                 n 1
+                                     Cs0
+                                          & " ˛
+with
+
+                           C3 WD ˛.ˇ C `/        C s0 C `0 ;
+                                      0
+                           C4 WD ˛#` ;
+                           C5 WD # ˛ 1 .s0      ı/;
+                           C6 WD g= C ˇ C #.  C m C s0 /;
+                           C7 WD ˛ˇ        C s0 :
+
+By (3.4), we have     ˛ˇ > s1 > s0 C max ¹m; `º. It follows that
+
+                                   C3 < .˛       1/` C `0 :
+
+So, defining `00 D max ¹.˛    1/` C `0 ; ˛#`0 º as in (3.9), we see that
+
+               max ¹C3 ; C4 º C max ¹C5 ; C6 º  max ¹`00 C C5 ; `00 C C6 º:
+
+So condition (3.38) is implied by the inequalities `00 C C5 < C7 and `00 C C6 < C7 , which
+are the same as conditions (3.7) and (3.8). So inequality (3.35) holds, and the induction
+holds by Theorem 5.
+
+
+3.4. End of proof
+First of all, for the above construction to work, the only constraint on S is S > , and
+Lemma 1 gives us the estimate  < g=. The constant  is only constrained by condition
+                                               g0 g
+(3.1), and we can choose, for instance,  D 2 max ¹#`0 ;`º
+                                                           . So we only need a condition on S
+of the form S  S0 with S0 D O g 01 g as g 0 ! g, all the other parameters being fixed.
+                                         
+                                                       0
+    Let us now check that the estimate kvk0ı . "g is sufficient for the above construc-
+                                                                 0
+tion. In (3.18) we made the assumption kvk0ı . "g .ƒ`1 C M1` / 1 on v; and we have
+                                             0               0
+M1 . " # ; ƒ1 . "  , hence ƒ`1 C M1` . "  max ¹#` ;`º : So the condition kvk0ı .
+             0
+"gC max ¹#` ;`º guarantees the existence of the sequence .un /. But (3.1) may be rewrit-
+ten in the form
+                                 g C  max ¹#`0 ; `º < g 0 ;
+                                                                  0
+so the preceding condition is implied by the estimate kvk0ı . "g , which is thus sufficient,
+as desired.
+    Now we can translate the symbol . into more explicit estimates. Choosing r > 0
+                                                                             0
+small enough, our construction gives, for every v 2 Wı with kvk0ı  r"g , a sequence
+                                                  0
+un ; n  1, such that un 2 En , kun ks1  r 1 " g kvk0ı  1; and
+
+                                   …0n F" .un / D …0n 1 v:
+I. Ekeland, É. Séré                                                                       3344
+
+It follows from Lemma 4 that for any t <  ˛ˇ, .un / is a Cauchy sequence for k  k t .
+We recall that, by condition (3.4), s1 <  ˛ˇ. So we can choose t1 2 .s1 ;  ˛ˇ/: Then
+                                                           0
+.un / converges to some u" in V t1 with ku" ks1  r 1 " g kvk0ı  1.
+     Since t1  s0 C m, the map F" is continuous from the t1 -norm to the .t1 m/-
+norm, so F" .un / converges to F" .u" / in W t1 m : Then F" .un / is a bounded sequence
+in W t1 m , and t1 m > s0 . So, using the approximation estimate (2.2), we find that
+k.1 …0n /F" .un /ks0 ! 0, and finally k…0n F" .un / F" .u" /ks0 ! 0 as n ! 1:
+     On the right-hand side, using (2.2) again, we find that …0n 1 v converges to v in Ws0 ,
+since ı > s0 .
+     We conclude that F" .u" / D v, as desired, and this ends the proof of Theorem 3.
+
+
+4. An application of the singular perturbation theorem
+
+4.1. The result
+In this section, we consider a Cauchy problem for nonlinear Schrödinger systems arising
+in nonlinear optics, a question recently studied by Métivier–Rauch [21] and Texier–
+Zumbrun [26]. Métivier–Rauch proved the existence of local-in-time solutions, with an
+existence time T converging to 0 when the H s norm of the initial datum goes to infinity.
+Texier–Zumbrun, thanks to their version of the Nash–Moser theorem adapted to singu-
+lar perturbation problems, were able to find a uniform lower bound on T for certain
+highly concentrated initial data. The H s norm of these initial data could go to infinity.
+By applying our “semiglobal” version of the Nash–Moser theorem, we are able to extend
+Texier–Zumbrun’s result to even larger initial data. Below we follow closely their expos-
+ition, but some parameters are named differently to avoid confusion with other notations.
+    The problem takes the following form:
+                             ²
+                               @ t u C iA.@x /u D B.u; @x /u;
+                                                                                     (4.1)
+                               u.0; x/ D " .a" .x/; aN " .x//
+
+with u.t; x/ D . .t; x/; N .t; x// 2 C 2n , .t; x/ 2 Œ0; T   Rd ,
+
+                       A.@x / D diag.1 ; : : : ; n ; 1 ; : : : ; n /x
+
+and                                                   
+                                          B         C
+                                       BD N              :
+                                          C         BN
+The coefficients bjj 0 ; cjj 0 of the n  n matrices B; C are first-order operators with smooth
+coefficients: bjj 0 D dkD1 bkjj 0 .u/@xk , cjj 0 D dkD1 ckjj 0 .u/@xk , with bkjj 0 and ckjj 0
+                        P                             P
+smooth complex-valued functions of u satisfying, for some integer p  2, some C > 0,
+all 0  j˛j  p and all u D . ; N / 2 C 2n ,
+
+                         j@˛ bkjj 0 .u/j C j@˛ ckjj 0 .u/j  C jujp j˛j :
+A surjection theorem                                                                       3345
+
+Moreover, we assume that the following “transparency” conditions hold: the functions
+bkjj are real-valued, the coefficients j are real and pairwise distinct, and cjj 0 D cj 0 j for
+any j; j 0 such that j C j 0 D 0.
+    We consider initial data of the form " .a" .x/; aN " .x// with a" .x/ D a1 .x="/ where
+0 < "  1, a1 2 H S .Rd / for some S large enough and ka1 kH S small enough.
+    Our goal is to prove that the Cauchy problem has a solution on Œ0; T   Rd for all 0 <
+"  1, with T > 0 independent of ". Texier–Zumbrun obtain existence and uniqueness of
+the solution, under some conditions on , which should be large enough. This corresponds
+to a smallness condition on the initial datum when " approaches zero. Our local surjection
+theorem only provides existence, but our condition on  is less restrictive, so our initial
+datum is allowed to be larger. Note that once existence is proved, uniqueness is easily
+obtained for this Cauchy problem; indeed, local-in-time uniqueness implies global-in-
+time uniqueness. Our result is the following:
+Theorem 6. Under the above assumptions and notations, suppose additionally that
+                                                d
+                                       >           :                                     (4.2)
+                                             2.p 1/
+
+Let s1 > d=2 C 4. If 0 < "  1, a1 2 H S .Rd / for S large enough, and ka1 kH S is
+small enough, then the Cauchy problem (4.1) has a unique solution in the function space
+C 1 .Œ0; T ; H s1 2 .Rd // \ C 0 .Œ0; T ; H s1 .Rd //.
+    Métivier–Rauch already provide existence for a fixed positive T when   1 . So we
+obtain something new in comparison with them when d2 p 1 1 < 1; that is, when
+
+                                        p > 1 C d=2:
+
+Let us now compare our results with those of Texier–Zumbrun [26]. In order to do so, we
+consider the same particular values as in their Remark 4.7 and Examples 4.8, 4.9 pages
+517–518. Let us illustrate this in two and three space dimensions.
+    In two space dimensions, d D 2 [26, Example 4.8], our condition becomes p 1 1 < ,
+                                                           9
+while Texier and Zumbrun need the stronger condition 2.pC1/    < .
+    In three space dimensions, d D 3 [26, Example 4.9], our condition becomes 2.p3 1/
+                                               4
+< , while they need the stronger condition pC1    < .
+    In both cases, we improve over Métivier–Rauch when p  3, while Texier–Zumbrun
+need p  4.
+Remark. After reading our paper, Baldi and Haus [6] have been able to relax the con-
+dition on  even further, based on their version [5] of the classical Newton scheme in
+the spirit of Hörmander. A key point in their proof is a clever modification of the norms
+considered by Texier–Zumbrun, allowing better C 2 estimates on the functional. They also
+explain that their approach can be extended to other C 2 functionals consisting of a linear
+term perturbed by a nonlinear term of homogeneity at least p C 1. Our abstract theorem,
+however, seems more general since we do not need such a structure.
+I. Ekeland, É. Séré                                                                                   3346
+
+4.2. Proof of Theorem 6
+We have to show that our Corollary 4 applies. Our functional setting is the same as in [26],
+with slightly different notations.
+   We introduce the norm kf kH"s .Rd / D k. "2  C 1/s=2 f kL2 .Rd / , and we take
+
+                      Vs D C 1 .Œ0; T ; H s 2 .Rd // \ C 0 .Œ0; T ; H s .Rd //;
+                 jujs D sup ¹k"2 @ t u.t; /kH"s 2 .Rd / C ku.t; /kH"s .Rd / º;
+                            0t T
+
+and
+
+                            Ws D C 0 .Œ0; T ; H s .Rd //  H sC2 .Rd /;
+                  j.v1 ; v2 /j0s D sup ¹kv1 .t; /kH"s .Rd / º C kv2 kH sC2 .Rd / :
+                                                                            "
+                                     0t T
+
+Our projectors are
+
+                      …ƒ u D Fx 1 .1j"jƒ Fx u.t; //;
+             …0ƒ .v1 ; v2 / D Fx 1 .1j"jƒ Fx v1 .t; //; F      1
+                                                                                        
+                                                                      .1j"jƒ F v2 .// :
+
+We take
+
+            ˆ" .u/ D "2 @ t u C iA."@x /u                                       " .a" ; aN " /
+                                                                                                  
+                                                   "B.u; "@x /u; u.0; /
+
+and
+                       a" .t; x/ D " exp. i tA.@x //a" ; exp.i tA.@x //aN " :
+                                                                            
+
+We have ˆ" .a" / D . "B.a" ; "@x /a" ; 0/. A solution of the functional equation ˆ" .u/ D 0
+is a solution on Œ0; T   Rd of the Cauchy problem (4.1).
+     Our Corollary 4 requires a direct estimate (2.9) on Dˆ" and an estimate (2.11) on the
+right-inverse L" .
+     Take s0 > d=2 C 2, m D 2, D 2.pdp 1/ and S large. Since  > 2.pd 1/ , we have an
+estimate of the form ja" jS . " ka1 kH S , so, taking ka1 kH S small, we can ensure that
+a" 2 BS ." /. Moreover the inequality  > 2.pd 1/ implies the condition
+
+                                         1    dp=2 C p  0:
+
+So we see that the assumptions of [26, Lemma 4.4] are satisfied by the parameters 0 D
+  1 D   (note that our exponent p is denoted ` in [26]). The direct estimate (2.9) thus
+follows from [26, Lemma 4.4]. Note that [26, Lemma 4.4] also gives an estimate on the
+second derivative of ˆ" ./, but we do not need such an estimate.
+    Choosing, in addition, ` D 2, `0 D 0, g D 2, our inverse estimate (2.11) follows from
+from [26, Lemma 4.5].
+    To summarize, the assumptions (2.9)–(2.11) of our Corollary 4 are satisfied for
+s0 > d=2, m D 2, D pp 1 d2 , g D 2, ` D 2, `0 D 0.
+A surjection theorem                                                                      3347
+
+    Moreover, in [26, proof of Theorem 4.6] one finds an estimate which can be written
+in the form
+                            jˆ" .a" /j0s1 1  r"1C.pC1/Cd=2
+where r is small when ka1 kH s1 is small.
+    So, using our Corollary 4, taking S large enough we can solve the equation ˆ" .u/ D 0
+in Xs1 under the additional condition 1 C .p C 1/ C d=2 > C g, which can be rewrit-
+ten as follows:
+                                    1              d
+                             >          C                  :
+                                  pC1       2.p C 1/.p 1/
+Since d  2, this inequality is a consequence of our assumption   2.pd 1/ :
+    So our Corollary 4 implies the existence of a solution to the Cauchy problem (4.1).
+The uniqueness of this solution comes from the local-in-time uniqueness of solutions to
+the Cauchy problem. This proves Theorem 6 as a consequence of Corollary 4.
+Remark. In [26, Examples 4.8 and 4.9], Texier and Zumbrun also study the case of
+oscillating initial data, i.e. a" D a.x/e ix0 =" , and in the first submitted version of this
+paper we considered it as well. However, a referee pointed out to us that the corresponding
+statements were not fully justified in [26]. Indeed, in the proof of their Theorem 4.6, Texier
+and Zumbrun have to invert the linearized functional Dˆ" .u/ for u in a neighbourhood
+of the function a" , denoted af in their paper. For this purpose, it seems that they need
+the norm of their function af to be controlled by " . This condition appears in their
+Remark 2.14 and their Lemma 4.5, but not in the statement of their Theorem 4.6. This
+additional constraint does not affect their results for concentrating initial data in Examples
+4.8, 4.9. But in the oscillating case, their statements seem overly optimistic. We did not
+want to investigate that issue, and that is why we only deal with the concentrating case.
+Note, however, that this difficulty with the oscillating case is overcome in the recent work
+[6], thanks to improved norms and estimates.
+
+
+5. Conclusion
+
+The purpose of this paper has been to introduce a new algorithm into the “hard” inverse
+function theorem, where both DF .u/ and its right-inverse L.u/ lose derivatives, in order
+to improve its range of validity. To highlight this improvement, we have considered sin-
+gular perturbation problems with loss of derivatives. We have shown that, on the specific
+example of a Schrödinger-type system of PDEs arising from nonlinear optics, our method
+leads to substantial improvements of known results. We believe that our approach has the
+potential of improving the known estimates in many other “hard” inversion problems.
+    In the statement and proof of our abstract theorem, our main focus has been the exist-
+ence of u solving F .u/ D v in the case when S is large and the regularity of v is as small
+as possible. We have not tried to give an explicit bound on S , but with some additional
+work, it can be done. In an earlier version [13] of this paper, the reader will find a study
+of the intermediate case of a tame Galerkin right-invertible differential DF , with precise
+I. Ekeland, É. Séré                                                                             3348
+
+estimates on the parameter S depending on the loss of regularity of the right-inverse, in
+the special case s0 D m D 0 and ` D `0 .
+
+Acknowledgements. We are grateful to Massimiliano Berti, Philippe Bolle, Jacques Fejoz and Louis
+Nirenberg for their interest in our work and their encouragements. It is a pleasure to thank Pietro
+Baldi for stimulating discussions in Naples and Paris, for a careful reading of the present paper and
+for a number of suggestions. We also thank the referees, whose remarks have helped us to improve
+this manuscript.
+
+
+References
+
+ [1] Alinhac, S., Gérard, P.: Opérateurs pseudo-différentiels et théorème de Nash–Moser. InterEd-
+     itions, Paris; Éditions du CNRS, Meudon (1991) Zbl 0791.47044 MR 1172111
+ [2] Arnol’d, V. I.: Small denominators. I. Mapping the circle onto itself. Izv. Akad. Nauk SSSR
+     25, 21–86 (1961) (in Russian) Zbl 0152.41905 MR 0140699
+ [3] Arnol’d, V. I.: Some remarks on flows of line elements and frames. Dokl. Akad. Nauk SSSR
+     138, 255–257 (1961) (in Russian) Zbl 0124.14601 MR 0158330
+ [4] Arnol’d, V. I.: Small denominators and problems of stability of motion in classical and celestial
+     mechanics. Uspekhi Mat. Nauk 18, no. 6, 91–192 (1963) (in Russian) Zbl 0135.42701
+     MR 0170705
+ [5] Baldi, P., Haus, E.: A Nash–Moser–Hörmander implicit function theorem with applications to
+     control and Cauchy problems for PDEs. J. Funct. Anal. 273, 3875–3900 (2017)
+     Zbl 06792303 MR 3711883
+ [6] Baldi, P., Haus, E.: Size of data in implicit function problems and singular perturbations for
+     nonlinear Schrödinger systems, arXiv:1906.12290 (2019)
+ [7] Berti, M., Bolle, P.: Cantor families of periodic solutions for completely resonant nonlinear
+     wave equations. Duke Math. J. 134, 359–419 (2006) Zbl 1103.35077 MR 2248834
+ [8] Berti, M., Bolle, P.: Cantor families of periodic solutions of wave equations with C k nonlin-
+     earities. Nonlinear Differential Equations Appl. 15, 247–276 (2008) Zbl 1155.35004
+     MR 2408354
+ [9] Berti, M., Bolle, P.: Sobolev periodic solutions of nonlinear wave equations in higher spatial
+     dimensions. Arch. Ration. Mech. Anal. 195, 609–642 (2010) Zbl 1186.35113
+     MR 2592290
+[10] Berti, M., Bolle, P., Procesi, M.: An abstract Nash–Moser theorem with parameters and applic-
+     ations to PDEs. Ann. Inst. H. Poincaré Anal. Non Linéaire 27, 377–399 (2010)
+     Zbl 1203.47038 MR 2580515
+[11] Ciarlet, P. G.: Linear and Nonlinear Functional Analysis with Applications. SIAM, Phil-
+     adelphia, PA (2013) Zbl 1293.46001 MR 3136903
+[12] Ekeland, I.: An inverse function theorem in Fréchet spaces. Ann. Inst. H. Poincaré Anal. Non
+     Linéaire 28, 91–105 (2011) Zbl 1256.47037 MR 2765512
+[13] Ekeland, I., Séré, E.: An implicit function theorem for non-smooth maps between Fréchet
+     spaces. arXiv:1502.01561 (2015)
+[14] Günther, M.: Isometric embeddings of Riemannian manifolds. In: Proc. International Con-
+     gress of Mathematicians (Kyoto, 1990), Vol. II, Math. Soc. Japan, Tokyo, 1137–1143 (1991)
+     Zbl 0745.53031 MR 1159298
+A surjection theorem                                                                            3349
+
+[15] Hamilton, R. S.: The inverse function theorem of Nash and Moser. Bull. Amer. Math. Soc.
+     (N.S.) 7, 65–222 (1982) Zbl 0499.58003 MR 656198
+[16] Hartman, P.: Ordinary Differential Equations. Wiley, New York (1964) Zbl 0125.32102
+     MR 0171038
+[17] Hörmander, L.: The boundary problems of physical geodesy. Arch. Ration. Mech. Anal. 62,
+     1–52 (1976) Zbl 0331.35020 MR 602181
+[18] John, F.: On quasi-isometric mappings. I. Comm. Pure Appl. Math. 21, 77–110 (1968)
+     Zbl 0157.45803 MR 222666
+[19] Kolmogorov, A. N.: On conservation of conditionally periodic motions for a small change in
+     Hamilton’s function. Dokl. Akad. Nauk SSSR (N.S.) 98, 527–530 (1954) (in Russian)
+     Zbl 0056.31502 MR 0068687
+[20] Krantz, S. G., Parks, H. R.: The Implicit Function Theorem: History, Theory, and Applica-
+     tions. Birkhäuser Boston, Boston, MA (2002) Zbl 1269.58003 MR 2977424
+[21] Métivier, G., Rauch, J.: Dispersive stabilization. Bull. London Math. Soc. 42, 250–262 (2010)
+     Zbl 1192.35165 MR 2601551
+[22] Moser, J.: A new technique for the construction of solutions of nonlinear differential equations.
+     Proc. Nat. Acad. Sci. U.S.A. 47, 1824–1831 (1961) Zbl 0104.30503 MR 132859
+[23] Nash, J.: The imbedding problem for Riemannian manifolds. Ann. of Math. (2) 63, 20–63
+     (1956) Zbl 0217.47504 MR 75639
+[24] Schwartz, J.: Nonlinear functional analysis. Courant Institute lecture notes
+[25] Sotomayor, J.: Inversion of smooth mappings. Z. Angew. Math. Phys. 41, 306–310 (1990)
+     Zbl 0706.58005 MR 1045818
+[26] Texier, B., Zumbrun, K.: Nash–Moser iteration and singular perturbations. Ann. Inst. H. Poin-
+     caré Anal. Non Linéaire 28, 499–527 (2011) Zbl 1237.47066 MR 2823882
+[27] Ważewski, T.: Sur l’évaluation du domaine d’existence des fonctions implicites réelles ou
+     complexes. Ann. Soc. Polon. Math. 20, 81–120 (1947) Zbl 0032.05601 MR 0026100
+
