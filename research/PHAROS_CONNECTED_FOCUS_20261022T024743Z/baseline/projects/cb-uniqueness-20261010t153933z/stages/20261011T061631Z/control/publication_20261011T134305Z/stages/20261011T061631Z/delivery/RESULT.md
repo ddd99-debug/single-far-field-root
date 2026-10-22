@@ -1,0 +1,28 @@
+# Foundations continuation — current delivery, research active
+
+As of13:37UTC, SAME stage20261011T061631Z, project cb-uniqueness-20261010t153933z, existing Goal3712c2c3-7ab1-4a24-b48a-c9389dbb0bdf and original native thread. T0=06:21:05.888300UTC; shutdown reserve14:18:05.888300UTC; absolute stop14:21:05.888300UTC (22:21 Beijing). No early stop or next stage.
+
+**N OPEN; X OPEN; CB OPEN; SC OPEN.** Fourteen accepted facts comprise six unchanged baseline facts and eight stage-new intermediate results:
+
+| New fact | Accepted scope; limit |
+|---|---|
+|9186596065d1c965|Actual finite fifth-wall coupling and conditional fixed-space obstruction; not general X|
+|ccec61f8b1a236b2|Complete actual real controls, adjoints and full-shell nonradiating classification; not source annihilation|
+|c3b12ad171482057|Exact-model strict-cone formal product, all kernels and Gevrey1; not analytic convergence|
+|f86e3c9327b099ee|Failure of one specified arbitrary-input complement inverse; not canonical seed divergence|
+|9777c4cd61c4e2fd|Actual analytic source lifting on its exact domain, primitive-factor remainders and proper-support radiation; not automatic lifting|
+|0432438feecbf0d8|Regular-divisor source-layer/Rellich theorem and actual translation limitations; not real-moment vanishing|
+|acf7acdfa8c9fb8b|Whole Goursat analytic synthesis and positive-measure convergence dichotomy; not canonical input convergence or L2 restriction|
+|e1a550f65eb9c368|Whole critical imaginary layer/current theorem, componentwise phase-period necessity and fixed-loop limitation; not general N|
+
+Every acceptance has an actual native nonempty fact ID, accepted=true/no write_error, full graph proof readback, exact predecessor/reference checks and complete verifier-log binding under control/FACT_BINDING_<id>_MAIN.json. The newest e1a5 binding retains the322066-byte log SHA256 fd7bf80b3452095bee49c4626b97532d50a1b1fb4f931104f099ca3b8adb5291; graph storage removes exactly ONE terminal LF from each frozen statement/proof and no other character. Acceptance establishes neither novelty nor CB coverage.
+
+N's remaining local source condition is annihilation of every real primitive-divisor remainder by the actual Hcal_0 source kernel, with singular strata, BOTH transpose equations, complete shell and radiating modes retained. Hcal_0 is not identified with L2kerA. The newest energy's positive leading coefficient is balanced by signed current; it does not vanish. A separate original-pair consumer remains necessary. The UNVERIFIED max14 phase-energy variation and MAIN28--30 further identify interior nodal fluxes and their exact local scope; they are outside e1a5.
+
+X's frozen whole round16 candidate contains the actual two-row correlation C+beta R, full lower-state residual and forcing transformations, signed coordinate cancellation, analytic first-wall synthesis, three-character Schur reduction and an all-order raw-row limitation. Its exact canonical-column norm is still unproved; raw-row growth is not solution divergence. The main released ONE exclusive native call to this exact whole candidate after N14's terminal receipt. Candidate SHA256 d4ab6fcd22d83d3c2cc68be621249cb5e036c5c333ba6a3e469f40d1cd16ff7b. No acceptance is claimed yet. Actual restriction, safe-fluid propagation and prescribed-source return remain additional unpaid arrows.
+
+Existing max14 and max2_16 continue within their controlled absolute round caps; no helper, duplicate main or repeated historical submission. The main's substantive13:21 beat is complete, next13:51:05.888300UTC; four-hour audit completed10:21--10:24. Latest official immutable checkpoint is2610111254, predating e1a5; a final current snapshot will preserve the later delta. Current desktop account/model policy is unchanged.
+
+Latest ops-confirmed published mathematics is commit32c96eaf8ca61d515d6464316e2d95735f5f7b00, path research/PHAROS_CB_FOUNDATIONS_CONTINUATION_03/20261011T061631Z_progress_20261011T130716Z, all34paths checked by ops. Receipt commit950e5bb5fbe5a0cd3aafe046b90adb63e9df76f8 covers14paths. That snapshot predates e1a5 acceptance and MAIN28--30; their later local export is not retroactively credited to it. Main does not push or claim a final remote readback.
+
+The inherited4438 standard-source packet preserves precise theorem statements, original locations and hypothesis checks despite the graph's historical external_refs=[]; no graph rewrite is claimed. Both old built-in helper exceptions are retained as advice only with zero fresh-review credit. Source acquisition is not reading; exact main/operator/author reading ledgers remain separate. No mature KEY bridge, fresh dual reconstruction, formalization or expert-final is claimed. Delivery filenames are archival and cannot trigger early stop. Ops owns final native stop audit and outward archive; native research continues to the fixed reserve and cutoff.

@@ -1,0 +1,1722 @@
+                                              Wave polynomials, transmutations and Cauchy’s problem for the
+                                                                  Klein-Gordon equation
+arXiv:1208.5984v1 [math.AP] 29 Aug 2012
+
+
+
+
+                                                        Kira V. Khmelnytskaya1 , Vladislav V. Kravchenko2 , Sergii M. Torba2
+                                                                            and Sébastien Tremblay3∗
+                                                                       1
+                                                                           Faculty of Engineering, Autonomous University of Queretaro,
+                                                          Cerro de las Campanas s/n, col. Las Campanas Querétaro, Qro. C.P. 76010 México
+                                                                2
+                                                                    Department of Mathematics, CINVESTAV del IPN, Unidad Querétaro
+                                                     Libramiento Norponiente # 2000 Fracc. Real de Juriquilla Querétaro, Qro., CP 76230, México
+                                                                                      vkravchenko@math.cinvestav.edu.mx
+                                                               3
+                                                                   Département de mathématiques et d’informatique, Université du Québec,
+                                                                                   Trois-Rivières, Québec, G9A 5H7, Canada
+
+                                                                                            November 21, 2018
+
+
+
+                                                                                                  Abstract
+                                                      We prove a completeness result for a class of polynomial solutions of the wave equation called
+                                                  wave polynomials and construct generalized wave polynomials, solutions of the Klein-Gordon
+                                                  equation with a variable coefficient. Using the transmutation (transformation) operators and
+                                                  their recently discovered mapping properties we prove the completeness of the generalized wave
+                                                  polynomials and use them for an explicit construction of the solution of the Cauchy problem
+                                                  for the Klein-Gordon equation. Based on this result we develop a numerical method for solving
+                                                  the Cauchy problem and test its performance.
+
+
+
+
+                                          1       Introduction
+                                          Let Ω ⊂ C be a simply connected domain. Due to the Runge approximation theorem any harmonic
+                                          in Ω function can be approximated uniformly on any compact subset inside Ω by harmonic poly-
+                                          nomials. The harmonic polynomials are linear combinations of the polynomials Re(z − z0 )n and
+                                          Im(z − z0 )n , n = 0, 1, . . . , where z0 is an arbitrary point in Ω and z is a complex variable. This fact
+                                          reflects the completeness of the system of harmonic polynomials {Re(z − z0 )n , Im(z − z0 )n }∞     n=0 in
+                                          the space of all harmonic functions in Ω in the sense of the normal convergence.
+                                              Instead of the Laplace equation let us consider the wave equation
+
+                                                                                                wxx − wtt = 0                                          (1)
+                                              ∗
+                                              Research was supported by CONACYT via the project 166141, Mexico. Research of Sergii Torba was partially
+                                          supported by DFFD, Ukraine (GP/F32/030) and by SNSF, Switzerland (JRP IZ73Z0 of SCOPES 2009–2012). The
+                                          research of Sébastien Tremblay is partly supported by grant from NSERC of Canada.
+
+
+
+                                                                                                       1
+and instead of the complex imaginary unit let us introduce the hyperbolic imaginary unit: j 2 = 1.
+Let z denote the hyperbolic variable z = x + jt [22], [28]. Analogously to the elliptic case the
+system of polynomials
+                                                                ∞
+                               Re(x + jt)n and Im(x + jt)n n=0
+                             
+                                                                                               (2)
+is an infinite system of solutions of the wave equation. Up to now, to our best knowledge, no
+corresponding completeness result has been obtained. We call the polynomials (2) and their finite
+linear combinations wave polynomials, and one of the first results of the present work is a Runge-
+type theorem establishing that any regular solution of (1) in a closed square R with the vertices
+(±2b, 0) and (0, ±2b), b > 0 can be uniformly approximated on R by the wave polynomials. This
+theorem is auxiliary for obtaining a similar result for solutions of the Klein-Gordon equation with
+a variable coefficient
+                                       uxx − utt − q(x)u = 0                                    (3)
+which we consider next. The construction of an infinite system of solutions similar to the wave
+polynomials was done in [19] with the aid of L. Bers’ results on pseudoanalytic formal powers
+[2] extended onto the hyperbolic situation. Similarly to the wave polynomials these generalized
+wave polynomials are components of formal powers, solutions of a corresponding hyperbolic
+Vekua equation which locally behave as powers of z = x + jt but in general are not of course
+powers. Using recent results from [3] on mapping properties of transmutation operators we show
+that the generalized wave polynomials are images of the wave polynomials under the action of a
+transmutation operator. Due to the uniform boundedness of the transmutation operator and of
+its inverse several useful properties of the wave polynomials are preserved also in the case of their
+generalizations. In particular, the expansion theorem and the Runge-type theorem result to be
+valid.
+     All these observations lead to a new representation for the solution of the Cauchy problem for
+(3). It is based on the expansion of the Cauchy data into series in terms of a certain system of
+functions {ϕk }∞k=0 which are introduced as recursive integrals and arise in the spectral parameter
+power series (SPPS) representation for solutions of Sturm-Liouville equations [14], [18]. In [16]
+a completeness of {ϕk }∞  k=0 in L2 was proved. In [17] this result was obtained for the space of
+continuous and piecewise continuously differentiable functions. Here we show that the completeness
+of {ϕk }∞k=0 in the space of continuous functions directly follows from the mapping properties of
+the transmutation operator and the Weierstrass approximation theorem. In [17] it was shown that
+several classical results from the theory of power series can be generalized onto the series in terms
+of the functions ϕk , including the Taylor formula. Here we present several new results on the
+approximation of continuous functions by linear combinations of functions ϕk . In particular, we
+show that the system of functions {ϕk }∞   k=0 in a real-valued case is a Tchebyshev system, prove a
+direct and an inverse approximation theorems and study algorithms for such approximation.
+     Using the results on the approximation by functions ϕk we propose a numerical method for
+solving the Cauchy problem for (3) and illustrate its performance with several test examples. Once
+the Cauchy data are approximated by functions ϕk , the approximate solution of the Cauchy problem
+is written in a closed form. As for t > 0 the approximate solution is an exact solution of equation
+(3) the only task consists in a good approximation of the Cauchy data. We show that in fact with
+relatively few functions ϕk involved, a remarkable accuracy is achieved.
+
+
+
+
+                                                 2
+2    Wave polynomials
+Let us consider the wave equation
+                                                        ∂2    ∂2
+                                    w = 0,                 − :=                                                (4)
+                                                       ∂x2 ∂t2
+and the following infinite family of its polynomial solutions
+                                                                 ∞
+                                 Re(x + jt)n and Im(x + jt)n n=0
+                              
+                                                                                                                 (5)
+where j is a hyperbolic imaginary unit, j 2 = 1.
+   It is easy to see that
+                       1                                                               1
+        Re(x + jt)n = (x + t)n + (x − t)n                           Im(x + jt)n =        (x + t)n − (x − t)n .
+                                                                                                           
+                                                and                                                              (6)
+                       2                                                               2
+Let us reorder these polynomials as follows
+                p0 (x, t) = 1, p1 (x, t) = Re(x + jt) = x,               p2 (x, t) = Im(x + jt) = t,
+                                      2         2        2
+                p3 (x, t) = Re(x + jt) = x + t ,                 p4 (x, t) = Im(x + jt)2 = 2xt,. . . .
+The obtained family of solutions of (4) will be called wave polynomials. It is convenient to write
+them also in the following form
+                                              m+1
+                                                  2    m+1 
+                                                 X              m+1
+                                                              x 2 −k tk , m odd,
+                                             
+                                             
+                                                         2
+                                                          k
+                                             
+                                             
+                p0 (x, t) = 1,   pm (x, t) = evenmk=0                                        (7)
+                                             
+                                                X2     m    m
+                                             
+                                             
+                                                        2 x 2 −k tk ,    m even.
+                                                       k
+                                                     odd k=1
+
+    Consider equation (4) together with the following Goursat conditions
+                w = ϕ(x) for x − t = 0 and w = ψ(x) for x + t = 0                       (−b ≤ x ≤ b),
+assuming additionally that ϕ(0) = ψ(0). It is well known (see, e.g., [30, 4.1.1-9.]) that for ϕ and ψ
+belonging to C 2 [−b, b] the solution of the Goursat problem exists, is unique and has the form
+                                            x + t    x − t
+                                w(x, t) = ϕ         +ψ         − ϕ(0).                             (8)
+                                               2          2
+Its domain of definition is a closed square R with the vertices (±2b, 0) and (0, ±2b).
+Proposition 1 Let the boundary data ϕ and ψ be real-analytic functions with the corresponding
+power series expansions
+                                      ∞
+                                      X                                      ∞
+                                                                             X
+                             ϕ(x) =         αn xn        and        ψ(x) =         βn xn ,                       (9)
+                                      n=0                                    n=0
+
+uniformly convergent on [−b, b] and satisfying necessary condition ϕ(0) = ψ(0), i.e., α0 = β0 . Then
+the unique solution of the Goursat problem has the form
+                                          ∞                                    ∞
+                                          X αn + βn                            X αn − βn
+               w(x, t) = α0 p0 (x, t) +                       p2n−1 (x, t) +                  p2n (x, t)
+                                                    2n                                   2n
+                                          n=1                                  n=1
+
+where the series converge uniformly in R.
+
+                                                             3
+Proof. From (6) we have
+                             1                                                     1
+                               (x + t)n + (x − t)n                                   (x + t)n − (x − t)n
+                                                                                                        
+            p2n−1 (x, t) =                                     and p2n (x, t) =
+                             2                                                     2
+and hence
+ (x + t)n = p2n−1 (x, t) + p2n (x, t)        and    (x − t)n = p2n−1 (x, t) − p2n (x, t),          n = 1, 2, . . . . (10)
+From (8) we obtain that the solution of the Goursat problem has the form
+                                                   ∞                    ∞
+                                                   X          (x + t)n X (x − t)n
+                              w(x, t) = α0 +             αn           + βn        .
+                                                                 2n         2n
+                                                   n=1                  n=1
+
+Substitution of the relations (10) gives us the equalities
+                                ∞                                        ∞
+                                X          p2n−1 (x, t) + p2n (x, t) X p2n−1 (x, t) − p2n (x, t)
+             w(x, t) = α0 +           αn                            + βn
+                                                      2n                          2n
+                                n=1                                     n=1
+                                           ∞                              ∞
+                                           X αn + βn                     X       αn − βn
+                     = α0 p0 (x, t) +                     p2n−1 (x, t) +                 p2n (x, t).
+                                                   2n                              2n
+                                           n=1                             n=1
+
+
+
+Remark 2 From this proposition we obtain that the wave polynomials represent a basis in the
+linear space of solutions of the wave equation which admit a uniformly convergent in R power
+series expansion with the center in the origin. Indeed, consider any such solution of (4) in R. Its
+values on the lines x − t = 0 and x + t = 0 admit uniformly convergent power series expansion of
+the form (9). According to the proposition the considered solution can be represented as a uniformly
+convergent series of the wave polynomials.
+    Let us prove the completeness of the wave polynomials in the linear space of regular solutions
+of the wave equation with respect to the maximum norm.
+Theorem 3 Let w ∈ C 2 (R) be a solution  of the wave equation (4) in R. Then there exists a
+sequence of wave polynomials PN = N
+                                 P
+                                  n=0 a n pn uniformly convergent to w in R.
+Proof. We need to prove that for any ε > 0 there exist such a number N and coefficients
+an , n = 0, 1, . . . N that |w(x, t) − PN (x, t)| < ε for any point (x, t) ∈ R. Let w = ϕ(x) for
+x − t = 0 and w = ψ(x) for x + t = 0 (−b ≤ x ≤ b). We choose ε > 0 and such ε1,2 > 0
+that ε = 2ε1 + 2ε2 . According to the Weierstrass theorem there exists such number N and such
+polynomials p1 and p2 of order not greater than N that |ϕ(x) − p1 (x)| < ε1 and |ψ(x) − p2 (x)| < ε2
+(−b ≤ x ≤ b). We consider polynomials q1 (x) = p1 (x)−p1 (0)+ϕ(0) and q2 (x) = p2 (x)−p2 (0)+ψ(0)
+satisfying the condition q1 (0) = q2 (0) = ϕ(0). Due to Proposition 1 the unique solution w e of the
+Goursat problem    with the boundary data q1 and q2 has the form w e = PN (x, t) where PN (x, t) =
+q1 x+t
+     2   + q   x−t
+             2 2      − q 1 (0). Consider
+          |w(x, t) − w(x,
+                     e t)| = |w(x, t) − PN (x, t)|
+                               x + t        x + t     x − t       x − t
+                           ≤ ϕ           − q1         + ψ          − q2
+                                   2              2          2             2
+                               x + t        x + t
+                           ≤ ϕ           − p1         + ϕ(0) − p1 (0)
+                                   2               2
+                               x − t        x − t
+                           + ψ          − p2          + ψ(0) − p2 (0) ≤ 2ε1 + 2ε2 = ε.
+                                   2              2
+
+                                                               4
+3     Transmutation operators and their action on powers of the in-
+      dependent variable
+3.1   Systems of recursive integrals
+Let f ∈ C 2 (a, b) ∩ C 1 [a, b] be a complex valued function and f (x) 6= 0 for any x ∈ [a, b]. The
+interval (a, b) is supposed to be finite. Let us consider the following auxiliary functions
+                            e (0) (x) ≡ X (0) (x) ≡ 1,
+                            X                                                                        (11)
+                                         Z x
+                                                                         n−1
+                              (n)               e (n−1) (s) f 2 (s) (−1)
+                                                                   
+                            X (x) = n
+                            e                  X                             ds,                     (12)
+                                           x0
+                                         Z x
+                              (n)
+                                                                   (−1)n
+                            X (x) = n          X (n−1) (s) f 2 (s)         ds,                       (13)
+                                            x0
+
+where x0 is an arbitrary fixed point in [a, b]. We introduce the infinite system of functions {ϕk }∞
+                                                                                                   k=0
+defined as follows                          (
+                                              f (x)X (k) (x), k odd,
+                                 ϕk (x) =                                                         (14)
+                                                   e (k) (x), k even,
+                                              f (x)X
+
+where the definition of X (k) and X
+                                  e (k) is given by (11)–(13) with x0 being an arbitrary point of the
+interval [a, b].
+
+Example 4 Let f ≡ 1, a = 0, b = 1. Then it is easy to see that choosing x0 = 0 we have
+ϕk (x) = xk , k ∈ N0 where by N0 we denote the set of non-negative integers.
+
+    In [16] it was shown that the system {ϕk }∞k=0 is complete in L2 (a, b) and in [17] its completeness
+in the space of continuous and piecewise continuously differentiable functions with respect to the
+maximum norm was obtained and the corresponding series expansions in terms of the functions ϕk
+were studied. The completeness in the space C[a, b] is shown in the Proposition 27.
+    The system (14) is closely related to the notion of the L-basis introduced and studied in [8]. Here
+the letter L corresponds to a linear ordinary differential operator. This becomes more transparent
+from the following result obtained in [14] (for additional details and simpler proof see [15] and [18])
+establishing the relation of the system of functions {ϕk }∞ k=0 to Sturm-Liouville equations.
+
+Theorem 5 ([14]) Let q be a continuous complex valued function of an independent real variable
+x ∈ [a, b], λ be an arbitrary complex number. Suppose there exists a solution f of the equation
+
+                                                 f 00 − qf = 0                                       (15)
+
+on (a, b) such that f ∈ C 2 [a, b] and f 6= 0 on [a, b]. Then the general solution of the equation
+
+                                              u00 − qu = λu                                          (16)
+
+on (a, b) has the form
+                                            u = c1 u1 + c2 u2
+
+                                                      5
+where c1 and c2 are arbitrary complex constants,
+                                  ∞                                           ∞
+                                  X λk                                        X        λk
+                           u1 =                 ϕ2k         and        u2 =                   ϕ2k+1          (17)
+                                        (2k)!                                       (2k + 1)!
+                                  k=0                                         k=0
+
+and both series converge uniformly on [a, b].
+   The solutions u1 and u2 satisfy the initial conditions
+
+                           u1 (x0 ) = f (x0 ),                                 u01 (x0 ) = f 0 (x0 ),
+                           u2 (x0 ) = 0,                                       u02 (x0 ) = 1/f (x0 ).
+
+    Together with the family of functions {ϕk }∞k=0 we consider a dual system of recursive integrals
+defined by the following relations involving the “second half” of the formal powers (11)–(13),
+                                              (k)
+                                               X
+                                               e (x)
+                                                         , k odd,
+                                             
+                                             
+                                             
+                                    ψk (x) =    f (x)                                           (18)
+                                              X (k) (x)
+                                             
+                                                        , k even.
+                                                f (x)
+
+3.2    Generalized derivatives and generalized Taylor series
+In [17] a notion of the generalized derivative was introduced which alows one to extend the theory
+of power series onto the series in terms of the functions ϕk (the formal power series). Here we
+slightly modify the definition introduced in [17]. This modification simplifies formulas involving
+the generalized derivatives and reflects a better understanding of the nature of the functions ϕk
+and ψk in the light of application of transmutation operators. We assume that the complex-valued
+function f is continuous on [a, b], f (x) 6= 0 for any x ∈ [a, b] and f (x0 ) = 1.
+
+Definition 6 The generalized derivatives or the f -derivatives of a function g are defined by the
+following relations whenever they make sense. The generalized derivative of a zero order coincides
+with the function g, df0 [g](x)
+                             = g(x). The
+                                         generalized derivatives of higher orders are defined as
+                       k−1               k
+follows dfk [g] = f (−1)      d
+                             dx   f (−1) dfk−1 [g] , k = 1, 2, . . ..
+    That is,                                                 
+                                                f d 1 df [g] ,                 k odd,
+                                                    dx  f k−1
+                                      dfk [g] =                
+                                                 d f df [g] ,
+                                                  1
+                                                                                k even.
+                                                  f dx     k−1
+
+
+Remark 7 Let f be a solution of (15) satisfying the conditions of Theorem 5. Then the correspond-
+                                                                                                  
+                                                                      d2           1 d      2 d 1 · .
+ing differential operator can be factorized in the following way L = dx 2 − q(x) = f dx   f  dx f
+                                                                                                 f
+This factorization sometimes is called the
+                                          Polya
+                                              factorization (see [11]).We see from it that L = d2 .
+    The generalized derivative df1 = f dx
+                                        d             1
+                                                      f ·    coincides with the Darboux transformation (see, e.g.,
+[26]).
+
+Remark 8 It is easy to see that
+
+                                             df1 ϕk = kψk−1 ,         k = 1, 2, . . . ,
+
+                                                                  6
+                                df2 ϕk = k(k − 1)ϕk−2 ,            k = 2, 3, . . . .
+and
+                                        df1 ϕ0 = df2 ϕ0 = df2 ϕ1 = 0.
+
+Remark 9 Consideration of the 1/f -derivatives defined according to Definition 6 leads to the dual
+relations
+                               1/f
+                              d1 ψk = kϕk−1 , k = 1, 2, . . .
+and
+                                                                  d2
+                                                            
+                                1/f   d             1 d
+                               d2 = f                     f ·  =     − qD (x)
+                                         dx        f 2 dx        dx2
+                                                                                              0 2
+                                                                                               f
+where the potential qD is a superpartner of q defined by the equality qD = −q + 2              f      (see
+Subsection 3.3).
+
+Definition 10 Functions of the form
+                                                        n
+                                                        X
+                                             Pn (x) =         αk ϕk (x)                               (19)
+                                                        k=0
+
+where αk , k = 0, 1, . . . , n are complex numbers are called f -polynomials of the order n.
+
+    In a complete similarity to the fact that the coefficients of a polynomial nk=0 ak (x − x0 )k can
+                                                                                  P
+be expressed through its value and the values of its derivatives at the point x0 , the coefficients of an
+f -polynomial are determined by the values of Pn and of its f -derivatives at x0 (at the initial point
+of integration in (12), (13)). Indeed, a simple calculation using Remark 8 gives us the following
+result
+                                                  df [Pn ](x0 )
+                                             αk = k             .
+                                                       k!
+Let us consider a function g possessing at the point x0 the f -derivatives of all orders up to the
+order n. More precisely this means that the function g is defined and possesses the f -derivatives
+of all orders up to the order n − 1 in some segment [a, b] containing the point x0 and additionally
+there exists the n-th f -derivative of g at the point x0 . In relation with the function g, we introduce
+an f -polynomial of the form (19) with the coefficients
+
+                                                        dfk [g](x0 )
+                                               αk =                  .
+                                                             k!
+According to the previous observation, this f -polynomial together with its f -derivatives at x0 up
+to the order n take the same values as the function g and its respective f -derivatives, dfk [Pn ](x0 ) =
+dfk [g](x0 ), k = 0, 1, . . . , n. We are interested in estimating the difference between Pn (x) and g(x)
+for x 6= x0 .
+
+Theorem 11 (Generalized Taylor theorem with the Peano form of the remainder term)
+Let the function g possesses at the point x0 the f -derivatives of all orders up to the order n and f
+be a continuously differentiable function in a neighborhood of x0 . Then
+                                       n
+                                       X df [g](x0 )
+                                              k
+                                                         ϕk (x) + o (x − x0 )n .
+                                                                              
+                              g(x) =
+                                                  k!
+                                       k=0
+
+
+                                                         7
+Proof. Consider the difference r(x) = g(x) − Pn (x). We have
+
+                                r(x0 ) = df1 [r](x0 ) = · · · = dfn [r](x0 ) = 0.                      (20)
+
+Let us prove by induction that if a function r satisfies the conditions (20) or the conditions
+                                          1/f
+                               r(x0 ) = d1 [r](x0 ) = · · · = d1/f
+                                                               n [r](x0 ) = 0,                          (21)
+
+then necessarily r(x) = o (x − x0 )n .
+                                        
+
+    For n = 1 this assertion has the form: if the function r(x) possessing at x0 the first f -derivative
+fulfills the conditions r(x0 ) = df1 [r](x0 ) = 0 or possessing at x0 the first 1/f -derivative fulfills the
+                       1/f
+conditions r(x0 ) = d1 [r](x0 ) = 0 then r(x) = o(x − x0 ). Its validity can be verified directly. In
+the first case we have
+                                                                    r(x)    r(x0 )
+                       r(x)                r(x)/f (x)               f (x) − f (x0 )
+                  lim        = f (x0 ) lim            = f (x0 ) lim                 =0
+                 x→x0 x − x0          x→x0 x − x0              x→x0     x − x0
+
+due to the condition df1 [r](x0 ) = 0, and in the second case the proof is completely similar.
+    Assume that the assertion is true for some n ≥ 1. Due to the symmetry of (20) and (21)
+it is enough to prove that if for a function r(x) possessing at x0 the f -derivatives up to the
+order n + 1 the following conditions are fulfilled r(x0 ) = df1 [r](x0 ) = · · · = dfn+1 [r](x0 ) = 0 then
+r(x) = o (x − x0 )n+1 . For this we observe that r(x) fulfills the conditions (20) meanwhile df1 [r]
+                        
+
+                        (21) and hence by the assumption we have r(x) = o (x − x0 )n and df1 [r](x) =
+                                                                                              
+fulfills the conditions
+o (x − x0 )n . Notice that by the mean value theorem
+              
+
+            r(x) =r(x) − r(x0 ) = Re r0 (c1 ) + i Im r0 (c2 ) (x − x0 )
+                                                             
+
+                                     f 0 (c1 )                             f 0 (c2 )
+                                                                                       
+                          f                                    f
+                 = Re d1 [r](c1 ) +            r(c1 ) + i Im d1 [r](c2 ) +           r(c2 ) (x − x0 ),
+                                     f (c1 )                               f (c2 )
+                                                                                    f
+where  c1 and c2 are located between x0 and x. As |c1,2
+                                                        − x0 | < |x − xn0|, then d1 [r](c1,2 ) = o (c1,2 −
+    n                  n                             n
+                         
+x0 ) = o (x− x0 ) and r(c1,2 ) = o (c1,2 − x0 ) = o (x − x0 ) . Thus, we obtain r(x) =
+o (x − x0 )n+1 .
+    Under an additional condition that f is real valued we obtain the following result by applying
+the reasoning from [17].
+
+Theorem 12 (Generalized Taylor theorem with the Lagrange form of the remainder)
+Let the real-valued function g possesses on the segment [x0 , b] continuous f -derivatives of all orders
+up to the order n and there exists a bounded (n + 1)-th f -derivative of g on (x0 , b). Let f be a
+real-valued, continuously differentiable function in [x0 , b]. Then for any x ∈ [x0 , b] there exists a
+number c between x0 and x such that
+                                    n
+                                    X df (g)(x0 )
+                                          k                    dfn+1 (g)(c)
+                           g(x) =                   ϕk (x) +                ϕn+1 (x).
+                                              k!                 (n + 1)!
+                                    k=0
+
+Proof. The proof is a simple adaptation of the proof from [17] according to the modified definition
+of generalized derivatives. All the steps and reasonings do not essentially change.
+    Obviously, the classical Taylor theorem with the Lagrange form of the remainder term is a
+special case of theorem 12 when f ≡ 1.
+
+                                                       8
+3.3   Transmutation operators
+We give a definition of a transmutation operator from [21] which is a modification of the definition
+given by Levitan [23] adapted to the purposes of the present work. Let E be a linear topological
+space and E1 its linear subspace (not necessarily closed). Let A and B be linear operators: E1 → E.
+
+Definition 13 A linear invertible operator T defined on the whole E such that E1 is invariant
+under the action of T is called a transmutation operator for the pair of operators A and B if it
+fulfills the following two conditions.
+
+  1. Both the operator T and its inverse T −1 are continuous in E;
+
+  2. The following operator equality is valid
+
+                                                  AT = T B                                          (22)
+
+      or which is the same
+                                                A = T BT −1 .
+
+    Very often in literature the transmutation operators are called the transformation operators.
+Here we keep the original term introduced by Delsarte and Lions [5]. Our main interest concerns
+                              d2                   d2
+the situation when A = − dx     2 + q(x), B = − dx2 , and q is a continuous complex-valued function.
+Hence for our purposes it will be sufficient to consider the functional space E = C[a, b] with the
+topology of uniform convergence and its subspace E1 consisting of functions from C 2 [a, b]. One
+of the possibilities to introduce a transmutation operator on E was considered by Lions [24] and
+later on in other references (see, e.g., [25]), and consists in constructing a Volterra integral operator
+corresponding to a midpoint of the segment of interest. As we begin with this transmutation
+operator it is convenient to consider a symmetric segment [−b, b] and hence the functional space
+E = C[−b, b]. It is worth mentioning that other well known ways to construct the transmutation
+operators (see, e.g., [23], [38]) imply imposing initial conditions on the functions and consequently
+lead to transmutation operators satisfying (22) only on subclasses of E1 .
+    Thus, we consider the space E = C[−b, b] and an operator of transmutation for the defined
+above A and B can be realized in the form (see, e.g., [23] and [25]) of a Volterra integral operator
+                                                      Z x
+                                    T u(x) = u(x) +       K(x, t)u(t)dt                              (23)
+                                                       −x
+
+where K(x, t) is a unique solution of the Goursat problem
+                                2
+                                                          ∂2
+                                            
+                                  ∂
+                                      − q(x)   K(x,  t) =     K(x, t),                              (24)
+                                 ∂x2                      ∂t2
+                                       1 x
+                                         Z
+                            K(x, x) =        q(s)ds,      K(x, −x) = 0.                             (25)
+                                       2 0
+   In [3] the following mapping properties of the operator T were proved.
+
+Theorem 14 ([3]) Let q be a continuous complex valued function of an independent real variable
+x ∈ [−b, b] for which there exists a particular solution f of (15) such that f ∈ C 2 [−b, b], f 6= 0
+on [−b, b] and normalized as f (0) = 1. Denote h := f 0 (0) ∈ C. Suppose T is the operator defined
+
+                                                   9
+by (23) where the kernel K is a solution of the problem (24), (25) and ϕk , k ∈ N0 are functions
+defined by (14). Then the following equalities hold
+
+                                         ϕk = T [xk ],          k odd                              (26)
+
+and
+                                        h
+                                ϕk −       ϕk+1 = T [xk ],              k even.                    (27)
+                                       k+1
+Remark 15 Let f be the solution of (15) satisfying the initial conditions
+
+                                       f (0) = 1   and        f 0 (0) = 0.                         (28)
+
+If it does not vanish on [−b, b] then from Theorem 14 we obtain that ϕk = T [xk ] for any k ∈ N0 .
+In general, of course there is no guaranty that the solution with such initial values would have no
+zero on [−b, b], and hence the operator T transmutes the powers of x into ϕk whose construction is
+based on the solution f satisfying (28) only in some neighborhood of the origin.
+
+    In [3] it was shown that given a system of functions {ϕk }∞   k=0 defined by (14) where f is any
+particular solution of (15) such that f ∈ C 2 [−b, b], f 6= 0 on [−b, b] and f (0) = 1, f 0 (0) = h ∈ C,
+the operator T can be modified in such a way that the new transmutation operator will map xk to
+ϕk for any k ∈ N0 .
+
+Theorem 16 ([3], [20]) Under the conditions of Theorem 14 the operator
+                                           Z x
+                           Tu(x) = u(x) +       K(x, t; h)u(t)dt                                   (29)
+                                                     −x
+
+with the kernel defined by
+                                                         Z x
+                                  h            h
+                      K(x, t; h) = + K(x, t) +                 (K(x, s) − K(x, −s)) ds             (30)
+                                  2            2          t
+
+transforms xk into ϕk (x) for any k ∈ N0 and
+
+                                   d2                  d2
+                                                          
+                                 − 2 + q(x) T[u] = T − 2 (u)                                       (31)
+                                  dx                  dx
+
+for any u ∈ C 2 [−b, b].
+    Moreover, if the potential q ∈ C 1 [−b, b], then the kernel K(x, t; h) is a unique solution of the
+Goursat problem                 2
+                                                            ∂2
+                                            
+                                  ∂
+                                     − q(x)   K(x,  t; h) =     K(x, t; h),                       (32)
+                                 ∂x2                        ∂t2
+                                     h 1 x
+                                            Z
+                                                                             h
+                         K(x, x; h) = +          q(s) ds,     K(x, −x; h) = .                     (33)
+                                     2 2 0                                   2
+
+   This theorem was proved in [3] under an additional assumption that the potential q must be
+continuously differentiable, and in [20] it was shown that this assumption was superfluous due to
+new observed relations (38), (39) given below between the transmutations for Darboux transformed
+Schrödinger operators. The last statement of this theorem was proved in [20], also the interested
+
+                                                    10
+reader may find in [20] necessary changes regarding the case when q ∈ C[−b, b]. For brevity, we
+omit these details in the present article.
+    In the following sections we use both the transmutation operator T and its inverse T−1 , and
+the norms of these operators appear in many estimates. Hence it is natural to obtain convenient
+estimates for the norms. Remind that in [20] it was mentioned that to define the transmutation
+operator T, we need to know its integral kernel in the domain 0 ≤ |t| ≤ |x| ≤ b. But the Goursat
+problem (32)–(33) is also well-posed and allows to determine the kernel K(x, t; h) in the domain
+0 ≤ |x| ≤ |t| ≤ b. Thus we may assume that the integral kernel K(x, t; h) is known in the square
+|x| ≤ b, |t| ≤ b. In such case, there is a simple representation of the inverse operator T−1 .
+
+Theorem 17 ([20]) The inverse operator T−1 can be represented as the Volterra integral operator
+                                           Z x
+                           −1
+                         T u(x) = u(x) −       K(t, x; h)u(t) dt.                          (34)
+                                                    −x
+
+    Both T and T−1 are obviously bounded as operators from C[−b, b] to itself. The estimates
+for their norms depend on the estimates for the integral kernels, e.g., for kTk we have kTk ≤
+1 + 2b max |K(x, t; h)|. Some estimates for the integral kernel K(x, t) can be found in [25]. From
+them corresponding estimates for the kernel K(x, t; h) can be obtained using (30). However, the
+growth with the increase of the interval of mentioned estimates is immensely fast even for the
+simplest potentials. We adapt the general method of successive approximations for solving Goursat
+problems (see, e.g. [39]) to obtain better estimates for the kernel K(x, t; h).
+
+Proposition 18 Let q be a continuous complex valued function of an independent real variable
+x ∈ [−b, b]. Then the kernel K(x, t; h) in the square |x| ≤ b, |t| ≤ b satisfies the following estimate
+                                                        p               p             
+                                |h| p 2            1 c|x2 − t2 |I1        c|x2 − t2 |
+                 |K(x, t; h)| ≤    I0           2
+                                        c|x − t | +                                     ,           (35)
+                                 2                    2            |x − t|
+where c = max[−b,b] |q(x)| and I0 and I1 are modified Bessel functions of the first kind.
+
+Remark 19 Note that for the case of operator ∂ 2 − c with constant potential c > 0 and h > 0 the
+exact kernel of transmutation operator in the domain 0 ≤ t ≤ x ≤ b coincides with the right-hand
+side of (35), see [3].
+
+Proof. The proof follows the proof from [39]. First, we introduce the function H(u, v) := K(u +
+v, u − v; h). It satisfies the Goursat problem (see [20])
+                                    ∂ 2 H(u, v)
+                                                = q(u + v)H(u, v),                                 (36)
+                                       ∂u ∂v
+                                        h 1 u
+                                              Z
+                                                                       h
+                            H(u, 0) = +           q(s) ds,   H(0, v) =                             (37)
+                                        2 2 0                          2
+in the domain |u| + |v| ≤ b. It is worth mentioning that despite the kernel K(x, t; h) is not the
+classical solution of the problem (32)–(33) in the case when q ∈ C[−b, b], nevertheless the function
+H(u, v) is a classical solution of the problem (36)–(37), see [20]. Define G := ∂H
+                                                                                 ∂u . Then the Goursat
+problem (36)–(37) is equivalent to the system of integral equations
+                             (                Ru
+                              H(u, v) = h2 + 0 G(u0 , v) du0
+                                                 Rv
+                              G(u, v) = 21 q(u) + 0 q(u + v 0 )H(u, v 0 ) dv 0 .
+
+                                                  11
+Applying the successive approximations method for this system, we obtain
+                                          ∞                    ∞
+                                     |h| X ck |uv|k   1 X ck+1 |u|k+1 |v|k
+                         |H(u, v)| ≤                +                      ,
+                                      2      k!k!     2     (k + 1)!k!
+                                         k=0                  k=0
+
+which coincides with (35).
+   Since the function I1 (x)/x is monotone increasing for x > 0, we obtain
+       p                p                            p                       √
+          c|x2 − t2 |I1    c|x2 − t2 |             I1   c|x2 − t2 |       I1 (b c)    √      √
+                                         = c|x + t| p                ≤ 2bc √       = 2 cI1 (b c)
+                   |x − t|                             c|x2 − t2 |          b c
+for |x| ≤ b and |t| ≤ b, and the following estimate for the norms of transmutation operator and of
+its inverse immediately follows from Proposition 18.
+
+Corollary 20 The following estimate holds
+                                                   √      √      √ 
+                   max kTk, kT−1 k ≤ 1 + b |h|I0 (b c) + 2 cI1 (b c) ,
+                       
+
+where c = max[−b,b] |q(x)| and I0 and I1 are modified Bessel functions of the first kind.
+                               d  2                                                       d  2
+   Together with the operator dx 2 −q(x) let us consider a Darboux associated operator dx2 −qD (x)
+                                                            0 2
+with the potential defined by the equality qD = −q + 2 ff         where f ∈ C 2 [−b, b] is a solution
+of (15), f 6= 0 on [−b, b], f (0) = 1 and h = f 0 (0) ∈ C. In [20] explicit formulas were obtained
+for the kernel KD (x, t; −h) in terms of K(x, t; h), where KD (x, t; −h) is the integral kernel of the
+transmutation operator TD which satisfies the equality
+                                   d2                           d2
+                                                                    
+                                − 2 + qD (x) TD [u] = TD − 2 (u)
+                                  dx                           dx
+for any u ∈ C 2 [−b, b] and transforms xk into
+                                              the2 functions ψk (x), k ∈ N0 defined by the relations
+                                                 d
+(18). Note that ψ0 is obviously a solution of − dx 2 + qD (x) ψ0 = 0 with the initial values ψ0 (0) = 1
+
+and ψ00 (0) = −h.
+   The operator TD has the form [20]
+                                                  Z x
+                             TD [u](x) = u(x) +           KD (x, t; −h)u(t) dt,
+                                                     −x
+
+with the kernel
+                                              Z x                               
+                                        1                                 h
+                    KD (x, t; −h) = −              ∂t K(s, t; h)f (s) ds + f (−t) ,
+                                      f (x)     −t                        2
+and the following operator equalities hold on C 1 [−b, b]:
+                                          d             d
+                                            f TD = f T                                             (38)
+                                         dx            dx
+                                           d 1     1       d
+                                               T = TD .                                            (39)
+                                          dx f     f      dx
+These commutation equalities involving the operators of transmutation and derivatives together
+with the property of the transmutation operators that if u ∈ C 1 [−b, b] then T−1 u ∈ C 1 [−b, b], see
+Theorem 17, lead to the following useful statement.
+
+                                                     12
+Proposition 21 ([21]) Let u ∈ C n [−b, b] and g = Tu. Then there exist the first n f -derivatives
+of g on [−b, b], and the following equalities hold for 0 ≤ k ≤ n
+
+                                     dfk (g) = TD u(k) ,    k odd,
+
+and
+                                     dfk (g) = Tu(k) ,     k even.
+The inverse statement, i.e., if there exist the first n f -derivatives of g on [−b, b], then u = T−1 g ∈
+C n [−b, b] is also true.
+
+
+4     Generalized wave polynomials
+Let us consider the following Klein-Gordon equation with a position dependent mass
+                                 2
+                                                         ∂2
+                                             
+                                   ∂
+                                      − q(x)   u(x, t) =     u(x, t)                               (40)
+                                  ∂x2                    ∂t2
+
+where we assume that q : [−b, b] → C and q ∈ C[−b, b]. Suppose there exists a particular solution
+f of equation (15) such that f ∈ C 2 [−b, b] and f 6= 0 on [−b, b]. We normalize it as f (0) = 1 and
+set h := f 0 (0).
+    Consider the system of functions {ϕk }∞ k=0 defined by (14) with x0 = 0. Then due to Theorem
+                  k
+16, ϕk (x) = Tx for any k ∈ N0 and due to (7) we obtain that the functions
+                                            m+1
+                                              X2     m+1 
+                                                             ϕ m+1 −k (x)tk , m odd,
+                                           
+                                           
+                                                       2
+                                                        k
+                                           
+                                                                2
+                  u0 = f (x), um (x, t) = evenmk=0                                             (41)
+                                           
+                                              X2     m
+                                                       2 ϕm          k
+                                                              −k (x)t ,       m even,
+                                           
+                                           
+                                           
+                                                     k     2
+                                              odd k=1
+
+are solutions of (40) for any −b < x < b and −∞ < t < ∞. Indeed, we have that
+
+                                   um = Tpm       for every m ∈ N0 .                               (42)
+
+Moreover, the functions um arise also as scalar (real, when f is real valued) parts of hyperbolic
+pseudoanalytic formal powers corresponding to the generating pair (f, j/f ) where j is a hyperbolic
+imaginary unit, j 2 = 1 (see [19], [15]).
+   Equalities (42) together with the completeness of the wave polynomials (Theorem 3) and the
+boundedness of T and T−1 imply the completeness of the generalized wave polynomials um in
+the linear space of regular solutions of (40).
+
+Theorem 22 Let u ∈ C 2 (R) be a solution of (40) in R where R is a square with the    PNvertices
+(±b, 0) and (0, ±b). Then there exists a sequence of generalized wave polynomials UN = n=0 an un
+uniformly convergent to u in R.
+
+Proof. We have that u = Tw where w is a C 2 -solution of (4) and due to Theorem 3 for any ε1 > 0
+there exists a wave polynomial PN such that maxR |w − PN | < ε1 . Thus, maxR |u − TPN | =
+maxR |Tw − TPN | ≤ ε1 C = ε. Here the constant C depends only on the kernel K(x, t; h).
+
+                                                   13
+Remark 23 When t = 0 the following relations are valid
+                                         (
+                                          ϕ m+1 (x), m odd
+                             um (x, 0) =     2
+                                          0,          m even
+
+and                                                (
+                                 ∂um (x, 0)         0,                   m odd
+                                            =       m m
+                                    ∂t              2 ϕ 2 −1 (x),        m even.
+These relations follow directly from the definition (41). One can write them also as follows
+
+                               u2n−1 (x, 0) = ϕn (x),              u2n (x, 0) = 0,
+
+and
+                 ∂u2n−1 (x, 0)               ∂u2n (x, 0)
+                               = 0,                      = nϕn−1 (x),               for n = 1, 2, . . . .
+                     ∂t                         ∂t
+For u0 we have
+                                                                          ∂u0 (x, 0)
+                         u0 (x, 0) = f (x) = ϕ0 (x)             and                  = 0.
+                                                                             ∂t
+
+5     Solution of the Cauchy problem
+Consider the following initial value problem
+
+                              u − q(x)u = 0,             −b ≤ x ≤ b,          t≥0                                      (43)
+
+                                      u(x, 0) = g(x),         ut (x, 0) = h(x)                                          (44)
+which for q ∈ C[−b, b], g ∈ C 2 [−b, b], h ∈ C 1 [−b, b] possesses a unique
+solution (see, e.g., [39, Sect. 15.4]) in the triangle with the vertices                                    t6
+(±b, 0) and (0, b) (see illustration). For the convenience, later in this                                    qb
+article we denote this triangle by the symbol N. We assume that q                                            @
+                                                                                                            @
+satisfies the conditions of Theorem 14 and begin with the additional                                         @
+                                                                                                           @
+assumption that the functions g and h admit uniformly convergent                                 q            @q -
+series expansions in terms of the functions ϕk ,                                             −b                         b x
+                                 ∞
+                                 X                                            ∞
+                                                                              X
+                        g(x) =         αk ϕk (x)      and           h(x) =          βk ϕk (x).                          (45)
+                                 k=0                                          k=0
+
+We look for a solution of the problem (43), (44) in the form
+                                                      ∞
+                                                      X
+                                          u(x, t) =           an un (x, t).                                             (46)
+                                                      n=0
+
+Then we have (see Remark 23)
+                                       ∞
+                                       X                                              ∞
+                                                                                      X
+               u(x, 0) = a0 ϕ0 (x) +         a2n−1 u2n−1 (x, 0) = a0 ϕ0 (x) +               a2n−1 ϕn (x)
+                                       n=1                                            n=1
+
+
+                                                         14
+and
+                          ∞                             ∞                       ∞
+                          X           ∂u2n (x, 0) X                 X
+            ut (x, 0) =         a2n              =  a2n nϕn−1 (x) =   a2(k+1) (k + 1)ϕk (x).
+                                         ∂t
+                          n=1                           n=1                 k=0
+
+Thus, if a solution of the problem (43), (44) in the form (46) exists, the expansion coefficients are
+obtained directly from the coefficients in the expansions (45) as follows
+
+                                                                                 βn
+      a0 = α0 , a2n−1 = αn ,          n = 1, 2, . . .         and   a2(n+1) =       ,   n = 0, 1, 2, . . . .   (47)
+                                                                                n+1
+    The following natural questions arise. Under which conditions given functions g and h are
+representable in the form (45) and whether such series expansion is unique? Can one guarantee
+the uniform convergence of the series (46) and that of its first and second derivatives in a domain
+of interest? In what follows we address these questions and show that the described scheme also
+leads to a powerful numerical technique for solving the initial value problems for equation (43).
+
+Proposition 24 A continuous   P∞ complex-valued function g defined on [−b, b] admits a series ex-
+pansion of the form g(x) =      k=0 αk ϕk (x) uniformly convergent on [−b, b] if Pand onlyk if there
+                                                                      g , ge(x) = ∞
+exists a complex-valued function ge defined on [−b, b] such that g = Te           k=0 αk x and the
+power series converges uniformly on [−b, b]. The expansion coefficients are uniquely defined by the
+equalities
+                                            df (g)(0)   ge(k) (0)
+                                     αk = k           =           .                             (48)
+                                                k!         k!
+Proof. The proof of the representability of g in the form of a uniformly convergent series
+P  ∞
+   k=0 αk ϕk (x) follows from the uniform boundedness of the Volterra integral     operators T and
+T−1 . The linearity of these integral operators together with the fact that T xk = ϕk (Theorem
+16) gives us the equality between the coefficients of the corresponding series expansions of g and
+ge. The equality dfk (g)(0) = ge(k) (0), k = 0, 1, . . . is a consequence of Proposition 21 and of the
+observation that at the origin T [u] (0) = TD [u] (0) = u(0) for any continuous function u.
+
+Proposition 25 Suppose that g ∈ C[−b, b] and for any k ∈ N and x ∈ (−b, b) there exists the
+generalized derivative dfk (g)(x) such that for any [−a, a] ⊂ (−b, b) the inequality holds
+
+                                                                    k!
+                                                   dfk (g) ≤ C(a; k) k
+                                                                    b
+where the constants
+            p        C(a; k) do not depend on x and the sequence C(a; k) is of a subexponential
+growth (lim k C(a; k) ≤ 1). Then on (−b, b) the function g admits a normally convergent general-
+ized Taylor series expansion
+                                              ∞
+                                              X
+                                       g(x) =     αk ϕk (x)                                (49)
+                                                              k=0
+
+and αk = dfk (g)(0)/k!.
+
+Proof. Under the conditions of the proposition consider ge = T−1 g. From Proposition 21 we have
+that ge ∈ C ∞ (−b, b) and
+                                                        k!
+                                      ge(k) ≤ M C(a; k) k
+                                                       b
+
+                                                               15
+                        T−1 , T−1             Indeed, considering, e.g., an even k we obtain ge(k) =
+                    
+where M = max                  D          .
+ T−1 dfk (g) ≤ T−1 max dfk (g) ≤ T−1 C(a; k) bk!k and analogously for an odd k.
+    From this wePobtain that ge admits on (−b, b) a normally convergent Taylor series expansion of
+the form ge(x) = ∞         k
+                   k=0 αk x and due to Proposition 24, g admits a normally convergent generalized
+Taylor series expansion (49).
+
+Proposition 26 Let the initial data g and h admit uniformly convergent series expansions of the
+form (45) on [−b, b]. Then the unique (classical) solution of the Cauchy problem (43), (44) in N
+has the form (46) which is uniformly convergent in N. The expansion coefficients are defined by
+(47).
+
+Proof. As was previously shown if the series (46) together with the series corresponding to the
+first and second partial derivatives are normally convergent it satisfies equation (43) as well as the
+conditions (44). Thus, it remains to prove the uniform convergence of the involved series.
+     Using (42) we have |un | ≤ kTk · max |pn |, and from (6) we obtain
+
+                                               |un | ≤ bn kTk
+
+in the triangle N. Now, taking into account the uniform convergence of the series (45) on [−b, b] we
+obtain the uniform convergence of the series (46) in N. The series corresponding to the first and
+second partial derivatives can be majorized in a similar way with the aid of Remarks 7 and 8.
+    As was mentioned above in [17] it was proved that any continuous and piecewise continuously
+differentiable function on [−b, b] can be approximated arbitrarily closely by a finite linear combi-
+nation of the functions ϕk . The existence of a transmutation operator allows to show that the
+condition of piecewise continuous differentiability is superfluous and provides a simple proof of the
+following proposition.
+
+Proposition 27 Under the conditions of Theorem 14 the system {ϕk }∞   k=0 is complete in C[−b, b],
+i.e., any continuous function on [−b, b] can be approximated arbitrarily closely by a finite linear
+combination of the functions ϕk .
+
+Proof. The proof immediately follows from the existence of the transmutation operator, Theorem
+16 and the Weierstrass approximation theorem.
+    Thus, even when it is not possible to guarantee the representability of the initial data g and
+h in the form of uniformly convergent series (45), they can be approximated by corresponding f -
+polynomials. The following statement gives us an estimate of the accuracy of the solution u of the
+problem (43), (44) approximated by a solution uN corresponding to the approximated initial data.
+                                    Pn                                    Pn−1
+Proposition 28 Let Pn (x) =           k=0 αk ϕk (x) and Qn−1 (x) =          k=0 βk ϕk (x) be f -polynomials,
+approximating the functions g and h respectively       on [−b,    b] in such a way that max |g − Pn | < ε1
+and max |h − Qn−1 | < ε2 . Let uN (x, t) = N
+                                               P
+                                                     a
+                                                 k=0 k ku (x,    t), N  = 2n where a0 = α0 , a2m−1 = αm ,
+                                       βm
+for m = 1, 2, . . . , n and a2(m+1) = m+1 , for m = 0, 1, . . . , n − 1. Then
+
+                                 max |u − uN | < kTk T−1 (ε1 + ε2 b) .                                 (50)
+                                (x,t)∈N
+
+
+
+
+                                                     16
+Proof. Notice that uN is a solution of the Cauchy problem for equation (43) with the initial
+conditions uN (x, 0) = Pn (x), uN,t (x, 0) = Qn−1 (x), x ∈ [−b, b]. Consider the functions u      e =
+T−1 [u] and u eN = T−1 [uN ]. They solve the wave equation (4) and satisfy the initial conditions
+u
+e(x, 0) = ge(x), uet (x, 0) = e
+                              h(x) and u
+                                       eN (x, 0) = Pen (x), u             e n−1 (x), x ∈ [−b, b] where
+                                                            eN,t (x, 0) = Q
+the tilde indicates the image of a corresponding function under the action of T−1 . We have
+max ge − Pen < T−1 ε1 and max e        h−Q e n−1 < T−1 ε2 . From the d’Alembert formula by
+analogy with the standard proof of the stability of the Cauchy problem for the wave equation (see,
+e.g., [29, Sect. 4.3]) we obtain max(x,t)∈N |e
+                                             u−u eN | < T−1 (ε1 + ε2 b). Finally, (50) is obtained
+from the following max(x,t)∈N |u − uN | = max(x,t)∈N |T (eu−u eN )| ≤ kTk max(x,t)∈N |eu−u eN |.
+
+
+6     Approximation by the functions {ϕk }∞
+                                          k=0
+
+It follows from Proposition 28 that approximations of continuous functions by f - polynomials
+play a significant role in constructing approximate solutions of the Cauchy problem (43)–(44).
+The transmutation operator and the relation between the functions ϕk and the powers xk made
+it possible to prove Proposition 27 showing that any continuous function may be approximated
+arbitrarily closely by finite linear combinations of the functions ϕk . In this section we use the
+transmutation operators to extend some well-known results of approximation theory (see, e.g. [6],
+[7], [37]) onto approximations by the functions ϕk and discuss different ways to construct such
+approximations for a given function.
+    Denote by Φn , n = 0, 1, . . . the linear vector space spanned by the functions ϕ0 , . . . , ϕn . It
+follows from Theorem 16 that the functions ϕ0 , . . . , ϕn are linearly independent, therefore the
+space Φn is (n + 1)-dimensional and the embedding Φn ⊂ Φn+1 holds for any n.
+    Define by
+                                       Enf (g) = min kg − hn k
+                                                     hn ∈Φn
+
+the best approximation
+               Pn        of a continuous function g by f -polynomials of degree n, i.e., by finite linear
+combinations k=0 αk ϕk (Definition 10). Here k · k denotes the usual uniform norm on [−b, b]. Due
+to the embedding Φn ⊂ Φn+1 the quantity Enf (g) is monotone decreasing as n → ∞. Proposition
+27 states that Enf (g) → 0, n → ∞ for any function g ∈ C[−b, b]. It is known in the approximation
+theory that for some functions g the convergence rate of Enf (g) to zero may result to be arbitrarily
+slow. Nevertheless additional smoothness properties of the function g allow one to obtain more
+precise results on this convergence rate.
+
+Theorem 29 (Direct approximation theorem) Suppose the function g possesses on the seg-
+ment [−b, b] continuous f -derivatives of all orders up to the order k. Then for the best approximation
+by f -polynomials the following estimates hold for any n ≥ k
+                                        πb k
+                                             kTk max{kT−1 k, kT−1     D k}
+                           Enf (g) ≤     2                                 kdfk gk
+                                          (n + 1)n · . . . · (n − k + 2)
+
+and
+                                                   o(1)
+                                       Enf (g) =        ,     as n → ∞.
+                                                    nk
+
+
+
+                                                       17
+Proof. Consider the function ge = T−1 g. As follows from Proposition 21, ge ∈ C k [−b, b]. A variant
+of Jackson’s theorem [4, Chap.4, Sec.6] states that
+
+                                                     1               πb k
+                               g) ≤
+                           En (e                                             g (k) k
+                                                                            ke
+                                      (n + 1)n · . . . · (n − k + 2) 2
+
+where En denotes the best approximation by algebraic polynomials of degree ≤ n. Due to Propo-
+                                                         f
+sition 21 we have ke  g (k) k ≤ max{kT−1 k, kT−1D k} · kdk gk. Now the first statement of the theorem
+follows from Theorem 16.
+    The second statement easily follows from another variant of Jackson’s theorem [7, VI.2], [37,
+5.2.1]: if the function h ∈ C k [−b, b], then for any n ≥ k
+                                                       k       
+                                      En (h) ≤ A ρn (x) ω ρn (x) ,
+                  √
+                    (b−x)(x+b)
+where ρn (x) =         n       + n12 , ω(t) := ω(h(k) ; t) is the modulus of continuity of the derivative
+h(k) , satisfying ω(t) → 0, t → 0, and the constant A does not depend on h and n.
+
+Remark 30 A similar result holds under a weaker condition on the smoothness of the function g,
+namely, suppose that g possesses on the segment [−b, b] continuous f -derivatives of all orders up
+to the order k − 1 and the f -derivative of the order k − 1 is Lipschitz continuous on [−b, b], i.e.,
+|dfk−1 g(x) − dfk−1 g(y)| ≤ M |x − y| for some constant M and for every x, y ∈ [−b, b]. Then there
+exists a constant C > 0 such that
+                                                  C
+                                      Enf (g) ≤         for any n ≥ k.
+                                                  nk
+The proof may be done similarly to the proof of Theorem 29 with the use of Jackson’s theorem [4,
+Chap.4, Sec.6] or [37, 5.2.4] and the fact that if a function g is Lipschitz continuous, then the
+function ge = T−1 g is Lipschitz continuous as well.
+
+    The classical reasoning in the proof of an inverse theorem for the function ge = T−1 g with the
+application of Markov’s inequality and of an inequality for the derivative of the polynomial (see,
+e.g. [37, 4.8.7 and 6.2], [7, VII.2]) allows us to prove a partial reverse statement of Theorem 29.
+We show that the obtained convergence rate of the best approximations is close to optimal.
+
+Theorem 31 (Inverse approximation theorem) Suppose that the best approximations by f -
+polynomials of some function g satisfy for some integer number r and positive constants M and ε
+the inequality
+                                                M
+                                     Enf (g) ≤ r+ε      ∀n ∈ N.                                    (51)
+                                               n
+Then the function g possesses f -derivatives of order r in (−b, b) and f -derivatives of order at least
+[r/2] at the endpoints, where [·] denotes the integer part of a number.
+
+Proof. Consider the function ge = T−1 g. As it follows from (51) and Theorem 16, there exists a
+sequence of polynomials Pn such that
+
+                                                        M
+                                                        f
+                                      ke
+                                       g − Pn k ≤              ∀n ∈ N,                              (52)
+                                                       nr+ε
+
+                                                        18
+      f = M kT−1 k. Consider the series
+where M
+                                               ∞
+                                               X                        
+                                    P1 (x) +         P2k+1 (x) − P2k (x) .                                         (53)
+                                               k=0
+
+It is uniformly convergent due to the estimate
+
+                                                                      M
+                                                                      f                M
+                                                                                       f              2M
+                                                                                                       f
+           P2k+1 (x) − P2k (x) ≤ ge − P2k + P2k+1 − ge ≤                       +                 ≤             ,   (54)
+                                                                   2k(r+ε)         2(k+1)(r+ε)       2k(r+ε)
+and as it is easy to see, the sum of the series is equal to ge. To finish the proof, we use two well-known
+inequalities for the derivative of the polynomial of order n defined on [−b, b]. First,
+                                                         n
+                                       |Pn0 (x)| ≤ √           kPn (x)k
+                                                       b2 − x2
+and Markov’s inequality
+                                                n2
+                                          |Pn0 (x)| ≤
+                                                   kPn (x)k.
+                                                 b
+From the first inequality and estimate (54) we obtain for any segment [−d, d] ⊂ (−b, b)
+
+                            (r)          (r)
+                                                       fCd · 2(k+1)r
+                                                      2M               2r+1 M
+                                                                            fCd
+                          P2k+1 (x) − P2k (x) ≤                      =          ,
+                                                         2k(r+ε)          2kε
+where the constant Cd depends only on r and the segment [−d, d]. The obtained estimate leads
+to the uniform convergence of the series of r-th derivatives of (53) and hence to the conclusion
+that ge ∈ C r (−b, b). Similarly, the second inequality leads to the conclusion that ge ∈ C [r/2] [−b, b].
+Application of Proposition 21 finishes the proof.
+     Contrary to the L2 -norm, the problem of explicit finding of a polynomial of the best uniform
+approximation can be solved in some special cases only. But from a practical point of view the
+exact solution is not that necessary, it is enough to know a polynomial which is sufficiently close to
+the best one. Techniques such as least squares approximation or the Lagrange interpolation (with
+specially chosen nodes) work well though in general far from the best, see [33]. Below we briefly
+describe the iterative algorithm of E. Remez for constructing polynomials arbitrarily close to the
+best one. Even the zero step of the algorithm, the so-called Tchebyshev interpolation, usually gives
+better results then the Lagrange interpolation. For a detailed description of the algorithm with
+implementation details and all the required proofs we refer to [31], [27], [4].
+     First we remind some definitions and statements related to Tchebyshev uniform approximations.
+See [6], [37] for details.
+     A linear subspace V of C[−b, b] of (finite) dimension n + 1 is said to fulfill the Haar condition
+if it possesses the property that every function in V which is not identically zero vanishes at no
+more than n points of [−b, b]. An equivalent condition is that the interpolation problem is uniquely
+solvable, i.e., for every set of n + 1 points xk (k = 0, 1, . . . , n) in [−b, b] and every prescribed vector
+(y0 , y1 , . . . , yn ) there exists a unique function h ∈ V such that
+
+                                      h(xk ) = yk ,     k = 0, 1, . . . , n.
+
+
+
+
+                                                        19
+If V is spanned by the functions h0 , h1 , . . . , hn , another equivalent condition is that every determi-
+nant
+                                 h0 (x0 ) h1 (x0 ) . . . hn (x0 )
+                                 h0 (x1 ) h1 (x1 ) . . . hn (x1 )
+                                     ..             ..    ..      ..   6= 0
+                                      .              .       .     .
+                                     h0 (xn ) h1 (xn ) . . . hn (xn )
+for any distinct points x0 , x1 , . . . , xn from [−b, b]. The Haar condition is necessary and sufficient
+for the unique solvability of the approximation problem.
+    A system of linearly independent functions h0 , h1 , . . . , hn is called a Tchebyshev system if
+the linear subspace spanned by these functions satisfies the Haar condition.
+
+Proposition 32 Let f be a real-valued non-vanishing continuous function on [−b, b]. Then the
+system of functions {ϕk }∞
+                         k=0 constructed by (14) is a Markov system, i.e., for any n ∈ N0 the first
+n + 1 functions form a Tchebyshev system and the subspace Φn spanned by these functions satisfies
+the Haar condition.
+
+Proof. The proof by induction is straightforward using the fact that for the f -derivative the Rolle
+theorem holds. Also the result may be deduced from [6, §3.11] if we observe that for the real-valued
+non-vanishing function f the system {ϕk }nk=0 is a scaled Pólya system.
+
+Remark 33 As the following example shows, for f being a complex-valued function the Haar
+condition may fail for the subspaces Φn . Consider f (x) = eix . Then the first two functions ϕk are
+ϕ0 = eix , ϕ1 = sin x, and for large segments the function ϕ1 may have arbitrarily many zeroes.
+
+    Assume that the function f and hence all functions ϕk are real-valued (we briefly discuss the
+complex-valued case at the end of this section).
+    The Remez algorithm is based on the Tchebyshev theorem with a generalization by de la Vallée
+Poussin which gives a characterization of the polynomial of the best approximation [37, 2.7.3].
+                                                                  Pn
+Theorem 34 (Tchebyshev’s alternance theorem) If Pn =                 k=0 ck ϕk is a polynomial with
+respect to some Tchebyshev system {ϕk }nk=0 , g is a continuous function and Q is an arbitrary
+closed subset of the segment [a, b], then Pn is the best approximation to g on Q if and only if the
+difference g(x) − Pn (x) attains a maximum of its modulus on Q, with alternative signs, at least at
+n + 2 distinct points of the given set.
+
+      Such set of n+2 points is often called an alternant of the function g. An important consequence
+of this theorem is that for any continuous function g there exist exactly n + 2 distinct points
+ξ0 , . . . , ξn+1 from [−b, b] such that the best approximation of g on the whole segment [−b, b] coincides
+with the best approximation on this so-called characteristic set of n + 2 points. The idea of the
+Remez algorithm is to construct iteratively subsets of [−b, b] each of them consisting of n + 2 points
+in such a way that on every step the value of the best approximation on the n + 2 points subset be
+increasing.
+      In the case when the set Q consists of exactly n + 2 distinct points x0 < x1 < . . . < xn+1 , the
+problem of determination of the best approximation polynomial Pn of g on Q is exactly solvable
+and reduces to the solution of the system of n + 2 linear equations
+                      n
+                      X
+                            ck ϕk (xj ) + (−1)j E(g) = g(xj ),     j = 0, 1, . . . , n + 1            (55)
+                      k=0
+
+
+                                                      20
+for the coefficients ck , k = 0, . . . , n and the value of the best approximation E(g) = En (g) on the
+set Q. The solution of the problem (55) for given points x0 < x1 < . . . < xn+1 and values of the
+function g(xj ) in these points is also called Tchebyshev interpolation. Note that unlike the
+Lagrange interpolation, the resulted polynomial does not pass exactly through the given values of
+the function but the deviations of the polynomial from the given values are equal by absolute value
+at all points and differ only in sign.
+    Let us describe the iterative algorithm of E. Remez. We are looking for an f -polynomial close
+to the one giving the best approximation Enf (g) of a given function g by polynomials from Φn .
+                                                                            (0)    (0)         (0)
+    We begin with a set M0 consisting of n + 2 distinct points −b ≤ x0 < x1 < . . . < xn+1 ≤ b.
+Corresponding
+      Pn         to these points, using (55) we construct an f -polynomial of Tchebyshev interpolation
+g0 = k=0 ck ϕk ∈ Φn . The function g0 (x) is the best approximation of g(x) on the set M0 . Denote
+the value E(g) obtained from (55) by E0 (g), and let D0 := kg − g0 k. It follows from Theorem 34
+and from the observation that the best approximation on n + 2 points subset is not worse than the
+best approximation on the whole segment [−b, b] that
+
+                                      |E0 (g)| ≤ Enf (g) ≤ D0 = kg − g0 k.
+
+Now either kg0 − gk = |E0 (g)| and we are done, or kg − g0 k > |E0 (g)|. The idea of E. Remez is
+to construct a new set M1 which again consists of n + 2 points, but for which the corresponding
+linear functional E1 (g) has a larger magnitude than |E0 (g)|.
+    There are two possibilities to define the set M1 . The first is the so-called single exchange method.
+Exactly one of the points of M0 is replaced by a new point ξ satisfying |g(ξ) − g0 (ξ)| = kg − g0 k.
+The point to be removed is chosen in such a way that the difference g − g0 alternates in sign at the
+points of the new sequence, it is not hard to derive an exact table of rules. Renumeration of the
+points according to their magnitudes produces the set M1 .
+    The second possibility is the general method of E. Remez. It involves simultaneous exchanges.
+                                                              (0)
+The function h0 := g − g0 possesses at least n + 1 zeroes zk , k = 1, . . . , n + 1 in the interval (−b, b)
+and
+                                 (0)    (0)      (0)
+                                xk < zk+1 < xk+1 ,        k = 0, 1, . . . , n.
+      (0)        (0)                                      (0) (0) 
+Set z0 = −b, zn+2 = b. Now in each interval Jk = zk , zk+1 , k = 0, . . . , n + 1 we determine a
+       (1)
+point xk such that
+                             (1)                                             (0) 
+                       h0 xk         ≥ h0 (x)    for all x ∈ Jk if sgn h0 xk          = 1,
+
+and
+                            (1)                                             (0) 
+                       h0 xk        ≤ h0 (x)    for all x ∈ Jk if sgn h0 xk          = −1,
+that is, we are looking for a maximum if the difference between g and the previous approximation
+is positive, and for a minimum, if the difference is negative. Note that corresponding maxima and
+                                                                                        (1)
+minima always exist. Here we assumed that E0 (g) 6= 0. If E0 (g) = 0 the points xk+1 are to be
+chosen as a sequence of points at which h0 (x) has alternatively a maximum and a minimum.
+                                                    Dk − Ek (g)
+    The iteration is repeated until the quantity                , characterizing the closeness of the
+                                                        Dk
+found f -polynomial to the best one, is not sufficiently small.
+    Under the condition that in each of the sets Mm+1 there is a point ξ such that |hm (ξ)| = khm k
+both the single and the general exchange algorithms converge to the best approximation. The
+
+                                                      21
+convergence speed is at least linear, i.e., there exists a constant q < 1 such that
+
+                             Enf (g) − |Em+1 (g)| ≤ q Enf (g) − |Em (g)|
+                                                                        
+
+(see [27] for details). Under some additional assumptions on the smoothness of the function g and
+the functions {ϕk }nk=0 and the number and type of extremal points of the difference h = g − ge in
+[−b, b], where ge is the f -polynomial of the best approximation, the convergence rate is quadratic
+[27, Thm. 84]. I.e., for practical purposes only few iterations are required.
+    As with any iterative algorithm, an important question is to choose properly a good initial set
+M0 . One of the possibilities is to consider the function gb of the best least-square approximation
+to g with respect to the functions ϕ0 , . . . , ϕn . It is known [27, p. 129] that if the difference g − gb
+does not vanish identically on [−b, b] then it possesses at least n + 1 zeroes on [−b, b], hence it has
+at least n + 2 alternating points of maxima and minima. The coordinates of these extremal points
+may be considered as the starting set M0 .
+    Another possibility (see [27, 4.1 and 7.2]) is recommended if it is necessary to construct ap-
+proximations of several functions with respect to the same functions ϕ0 , . . . , ϕn . We consider the
+problem of finding the best approximation ϕ     e of the function ϕn+1 by the functions ϕ0 , . . . , ϕn . The
+function s := ϕn+1 − ϕ  e is not identically zero and possesses exactly n + 2 extremal points. These
+extremal points form a good initial set for the Remez algorithm. In the case when the functions ϕk
+coincide with the powers xk , the function s coincides (up to a constant factor) with the Tchebyshev
+                                                                                kπ
+polynomial Tn+1 (x/b) and the extremal points are given by xk = −b cos n+1         , k = 0, . . . , n + 1.
+    It is worth mentioning that the approximation problem may be discretized and interpreted as a
+linear programming problem and solved by available software. We take a finite subset X ⊂ [−b, b]
+consisting of points x1 , . . . , xN , where N ≥ n + 2. The condition
+                                                       n
+                                                       X
+                                      max g(x) −             ck ϕk (x) = E
+                                      x∈X
+                                                       k=0
+
+can be written as
+                                            n
+                                            X
+                          −E ≤ g(xj ) −           ck ϕk (xj ) ≤ E,         j = 1, . . . , N.
+                                            k=0
+Our problem is to minimize the linear function 1 · E + 0 · c0 + . . . + 0 · cn subject to 2N linear
+constraints
+                                  n
+                                  X
+                             E+         ck ϕ(xj ) ≥ g(xj ),          j = 1, . . . , N
+                                  k=0
+                                  n
+                                  X
+                             E−         ck ϕ(xj ) ≥ −g(xj ),           j = 1, . . . , N.
+                                  k=0
+
+The obtained problem can be solved by a variety of methods available for solving linear program-
+ming problems, see [32], [33] for details.
+    At the end of this section we return to the case of the complex-valued function f . As was
+mentioned in Remark 33 the Haar condition may fail for the subspace Φn . Even if the Haar
+condition holds, there is no immediate generalization of the Remez algorithm for the complex-
+valued case. The reason is that the Remez algorithm is based on the existence of a characteristic
+set of a function consisting of exactly n + 2 points. We remind that a subset X ⊂ [−b, b] is called
+
+                                                        22
+characteristic for the function g if the best approximation of g on the whole segment [−b, b] coincides
+with the best approximation on the subset X, but does not coincide on any proper subset of X.
+Contrary to the real-valued case in the complex-valued case a characteristic set may contain any
+number of points between n + 2 and 2n + 3, see [35]. There is no simple way to determine the
+number of characteristic points for a given function. What is more, the given function may have
+several characteristic sets containing different numbers of points.
+    In the existing algorithms the discretized problem is considered and solved directly as a nonlinear
+optimization problem, e.g., a convex programming problem [1], [40], or the problem is transformed
+into a semi-infinite programming problem with the use of the fact that |h| = maxφ∈[0,2π) Re eiφ ·h .
+                                                                                                     
+
+The dual problem is considered and discretized for the second time with respect to the angle φ
+and solved by the simplex method [1], [10] or by a Remez-like algorithm [12], [13], [36], [9]. If the
+obtained approximation is not sufficiently close to the best one, the optimality criterium of the
+best approximation [33], [35] is reformulated as a system of nonlinear equations and the Newton
+iterations are used to improve the accuracy, see [10], [36], [40], [9] for details.
+
+
+7    Numerical examples
+In this section we present several numerical examples illustrating the application of the described
+results on generalized wave polynomials and approximation by functions {ϕk }∞    k=0 to numerical so-
+lution of the Cauchy problem (43), (44). On the first step the initial data g and h are approximated
+by f -polynomials and then the approximate solution of the problem (43), (44), the function uN
+from Proposition 28, is calculated on a mesh of points in the triangle from the figure in Section 5
+and compared to a corresponding exact solution. All calculations were performed using Matlab in
+the machine precision. For the construction of the system of the functions ϕk the following strategy
+was implemented using two Matlab routines from the Spline Toolbox: on each step the integrand
+is approximated by a spline using the command spapi and then it is integrated using fnint. This
+leads to a good accuracy, and the computation of the first 180–200 or even more functions ϕk
+proved to be a completely feasible task. In all the reported examples the number of subintervals in
+which the considered segment is divided when the integrand is approximated by a spline was 3000
+and the splines were of the forth order. In the presented numerical results we specify the parameter
+n which is the number of the calculated functions ϕk .
+
+Example 35 Consider the Cauchy problem
+
+                             u − c2 u = 0,    −b ≤ x ≤ b, t ≥ 0,                                 (56)
+                                   q
+              u(x, 0) = g(x) = cosh c2 − λ21 x, ut (x, 0) = h(x) = 1,              c, λ1 ∈ C.     (57)
+The exact solution of this problem has the form
+                                         1
+                                                                    q
+                             u(x, t) =     sin ct + cos λ1 t cosh    c2 − λ21 x.
+                                         c
+The corresponding second-order ordinary differential equation (15), f 00 − c2 f = 0 admits a nonva-
+nishing solution f (x) = ecx , f (0) = 1. Based on this solution we construct n functions ϕk defined
+by (14) and (11)–(13) with x0 = 0. The initial data for this example were chosen such that both g
+and h admit uniformly convergent on [−b, b] generalized Taylor series (see Subsection 3.2) whose
+
+                                                    23
+           −8                                                              −3
+        x 10                                                            x 10
+                                                                1.2
+
+  1.5                                                               1
+
+                                                                0.8
+    1
+                                                                0.6
+
+                                                                0.4
+  0.5
+                                                                0.2
+
+    0                                                               0
+    −2          −1          0                1             2        −2                −1             0           1   2
+
+Figure 1: Graphs of |g − P20 | (on the left) and |h − Q19 | (on the right) from Example 35 with the
+coefficients αk and βk obtained by (48) which in this case reduces to (58) and (59).
+
+
+
+expansion coefficients are known explicitly. Indeed, observe that g and h are solutions of the equa-
+tion v 00 − c2 v = λv with different values of the parameter λ. In the case of g: λ = −λ21 and in
+the case of h: λ = −c2 . Since g(0) = 1 and g 0 (0) = 0 due to Theorem 5 the function g can be
+represented as follows
+                                                 ∞                             ∞
+                                                 X (−λ2 )k1
+                                                                               X (−λ2 )k   1
+                         g = u1 − cu2 =                         ϕ2k − c                          ϕ2k+1
+                                                       (2k)!                         (2k + 1)!
+                                                 k=0                           k=0
+
+where u1 and u2 are defined by (17) and the series are uniformly convergent on [−b, b] for any
+finite b. Thus, the coefficients αk from (45) have the form
+
+                                    λ2k                                           λ2k
+                     α2k = (−1)k     1
+                                         ,       α2k+1 = (−1)k+1 c                 1
+                                                                                         ,      k = 0, 1, ....       (58)
+                                   (2k)!                                       (2k + 1)!
+
+Analogously we obtain
+                                                 ∞                   ∞
+                                                 X (−c2 )k           X  (−c2 )k
+                         h = u1 − cu2 =                      ϕ2k − c             ϕ2k+1 ,
+                                                       (2k)!           (2k + 1)!
+                                                 k=0                           k=0
+
+and the coefficients βk from (45) have the form
+
+                                    c2k                                      c2k+1
+                     β2k = (−1)k         ,       β2k+1 = (−1)k+1                     ,         k = 0, 1, 2....       (59)
+                                   (2k)!                                   (2k + 1)!
+
+   As an example let us take b = 2, c = 3 and λ1 = 1. Consider the f -polynomials Pn and Qn−1
+from Proposition 28 with n = 20 obtained by truncating the generalized Taylor series (45). Figure
+1 depicts the distribution of the absolute error of such approximation of the functions g and h. One
+can observe that the apparently simplier function h ≡ 1 is approximated much worse (10−3 against
+10−8 ) by the truncated generalized Taylor polynomial.
+
+
+                                                               24
+         −9                                                      −8
+      x 10                                                    x 10
+
+  8                                                       4
+                                                      3.5
+  6                                                       3
+                                                      2.5
+  4                                                       2
+                                                      1.5
+  2                                                       1
+                                                      0.5
+  0                                                       0
+  −2          −1          0           1          2        −2          −1      0          1          2
+
+Figure 2: Graphs of |g − P11 | (on the left) and |h − Q18 | (on the right) from Example 35 with the
+coefficients αk and βk obtained by means of the Remez algorithm.
+
+
+
+    The distribution of the absolute error of approximation of the solution of the Cauchy problem
+(56), (57) is presented on Figure 3. Typically for an approximation based on a Taylor expansion
+(generalized or not) the absolute error increases with the distance from the center.
+    Obviously, neither always the expansion coefficients of the generalized Taylor series of the initial
+data are available in a closed form nor always a continuous function is representable in the form of
+such a series. In Section 6 several other possibilities for approximating functions by f -polynomials
+were discussed. In the present example alternatively to the generalized Taylor expansion we also
+apply the Remez algorithm (with the single exchange method). The developed computer program in
+Matlab establishes the corresponding value of n for approximating a function by an f -polynomial
+after which (for n + 1, n + 2, etc.) the approximation cannot be significantly improved limited
+by the machine precision. Thus, for the considered example the function g was approximated by
+P11 meanwhile h was approximated by Q18 . Figure 2 depicts the distribution of the corresponding
+absolute error of approximation. The maximum value of the absolute error for g was of order 10−9
+and for h – 10−8 .
+    The distribution of the absolute error of approximation of the solution of the Cauchy problem
+(56), (57) is presented on Figure 3. The maximum absolute error of the approximate solution is
+of the order 10−8 and to the difference from the solution computed previously with the use of the
+generalized Taylor coefficients here the distribution of the error over the domain is more uniform.
+
+Example 36 In this example we consider the same problem (56), (57), again with b = 2 and
+λ1 = 1 but now with another value of c, c = 5i. Again we have the generalized Taylor coefficients
+in a closed form (58) and (59) but application of the Remez algorithm encounters an obstacle. As
+the function f (x) = ecx is complex valued (see Remark 33) the same is true for the functions ϕk
+meanwhile as was explained in Section 6 the Remez algorithm is directly applicable only to real
+valued functions.
+    Here in order to find the coefficients of the f -polynomials from Proposition 28 by a distinct from
+the generalized Taylor formula method we solve the corresponding linear programming problem as
+explained at the end of Section 6.
+    How well the approximation based on the generalized Taylor formula works is shown in Figures
+
+                                                     25
+Figure 3: The distribution of the absolute error of the approximate solutions of the Cauchy problem
+from Example 35 computed according to Proposition 28 with the f -polynomials of order n = 20
+and generalized Taylor coefficients (on the left) and with the f -polynomials of order 11 (for g) and
+18 (for h) with the coefficients obtained by the Remez algorithm (on the right).
+
+
+4 and 6 where the distribution of the absolute error of approximation is depicted for g, h and the
+solution u respectively in the case n = 50.
+    The corresponding results obtained by solving the linear programming problem (again, due to
+the limitation of the machine precision we used n = 14 for the approximation of g and n = 25 for
+the approximation of h) are presented in Figures 5 and 6.
+
+Example 37 In our final example a variable coefficient equation is considered. Namely, we solve
+the following Cauchy problem
+
+                            u − x2 u = 0,   −b ≤ x ≤ b, t ≥ 0,                                 (60)
+                                                            Z x      
+                                                  x2 /2           −s2
+                               u(x, 0) = g(x) = e         1+     e ds ,                         (61)
+                                                                0
+                                                        2
+                              ut (x, 0) = h(x) = xex /2 .                                       (62)
+
+Its exact solution is given by the expression
+                                                                 √
+                                u(x, t) = g(x) cosh t + h(x) sinh 3t
+
+The corresponding ordinary second-order equation has the form
+
+                                             f 00 − x2 f = 0.                                   (63)
+
+The functions g and h are solutions of the equation
+
+                                           v 00 − x2 v = λv
+
+
+                                                   26
+             −14                                              −13
+          x 10                                          x 10
+                                                    5
+
+  2.5
+                                                    4
+
+      2
+                                                    3
+  1.5
+                                                    2
+      1
+
+                                                    1
+  0.5
+
+      0                                             0
+      −2            −1    0         1          2    −2              −1    0         1          2
+
+Figure 4: Graphs of |g − P50 | (on the left) and |h − Q49 | (on the right) from Example 36 with the
+coefficients αk and βk obtained by (48) which in this case reduces to (58) and (59).
+
+
+
+
+            −12                                                −8
+      x 10                                                  x 10
+  7                                                     2
+
+  6
+                                                    1.5
+  5
+
+  4
+                                                        1
+  3
+
+  2
+                                                    0.5
+  1
+
+  0                                                     0
+  −2               −1    0          1          2        −2           −1   0         1          2
+
+Figure 5: Graphs of |g − P14 | (on the left) and |h − Q25 | (on the right) from Example 36 with the
+coefficients αk and βk obtained by solving a linear programming problem.
+
+
+
+
+                                                   27
+Figure 6: The distribution of the absolute error of the approximate solutions of the Cauchy problem
+from Example 36 computed according to Proposition 28 with the f -polynomials of order n = 50
+and generalized Taylor coefficients (on the left) and with the f -polynomials of order 14 (for g) and
+25 (for h) with the coefficients obtained by solving a linear programming problem (on the right).
+
+
+with λ = 1 and λ = 3, respectively and hence again we have in our disposal the possibility to write
+down the coefficients αk and βk from (45) explicitly. We compute a particular solution f of (63)
+numerically using the SPPS method as described in [18], then compute the functions ϕk and the
+corresponding coefficients αk and βk analogously to Example 35. The result for n = 20 is presented
+by Figures 7 and 8 where the error of approximation of g, h and u is depicted.
+    Application of the Remez algorithm delivers the following results. The functions g and h were
+approximated by f -polynomials of order 16 and 19 respectively and the distribution of the absolute
+error of the approximate solution of (60)–(62) is depicted on Figure 8. As can be observed with
+this relatively small number of functions ϕk involved in the approximation a remarkable accuracy
+in the final solution is achieved of the order 10−14 .
+
+
+References
+ [1] I. Barrodale, L. M. Delves and J. C. Mason Linear Chebyshev Approximation of Complex-Valued
+     Functions. Math. Comput., 32 (1978), 853–863.
+ [2] L. Bers Theory of pseudo-analytic functions (New York University, 1952).
+ [3] H. Campos, V. V. Kravchenko, S. M. Torba Transmutations, L-bases and complete families of solutions
+     of the stationary Schrödinger equation in the plane. J. Math. Anal. Appl. 389 (2012), no. 2, 1222–1238.
+ [4] E. W. Cheney, Introduction to Approximation Theory, 2nd ed., Chelsea, New York, 1986.
+ [5] J. Delsarte and J. L. Lions, Transmutations d’opérateurs différentiels dans le domaine complexe. Com-
+     ment. Math. Helv. 32 (1956), 113–128.
+ [6] R. A. DeVore and G. G. Lorentz Constructive Approximation. Berlin: Springer-Verlag, 1993, x + 449
+     p.
+ [7] V. K. Dzyadyk Introduction to the theory of uniform approximation of functions by polynomials.
+     Moscow: Nauka, 1977 (in Russian).
+
+
+                                                    28
+           −9                                                   −5
+        x 10                                                 x 10
+    3                                                3.5
+
+  2.5                                                    3
+
+                                                     2.5
+    2
+                                                         2
+  1.5
+                                                     1.5
+    1
+                                                         1
+
+  0.5                                                0.5
+
+    0                                                    0
+    −2          −1        0          1          2        −2          −1    0          1          2
+
+Figure 7: Graphs of |g − P20 | (on the left) and |h − Q19 | (on the right) from Example 37 with the
+exact generalized Taylor coefficients (48).
+
+
+
+
+Figure 8: The distribution of the absolute error of the approximate solutions of the Cauchy problem
+from Example 37 computed according to Proposition 28 with the f -polynomials of order n = 20
+and generalized Taylor coefficients (on the left) and with the f -polynomials of order 16 (for g) and
+19 (for h) with the coefficients obtained by the Remez algorithm (on the right).
+
+
+
+
+                                                    29
+ [8] M. K. Fage and N. I. Nagnibida The problem of equivalence of ordinary linear differential operators.
+     Novosibirsk: Nauka, 1987 (in Russian).
+ [9] B. Fischer and J. Modersitzki An algorithm for complex linear approximation based on semi-infinite
+     programming. Numerical Algorithms 5 (1993) 287–297.
+[10] K. Glashoff and K. Roleff A new method for Chebyshev approximation of complex-valued functions,
+     Math. Comput., 36 (1981), 233–239.
+[11] W. G. Kelley, A. C. Peterson The Theory of Differential Equations: Classical and Qualitative. Springer,
+     2010.
+[12] V. V. Kovtunets Algorithm for computing the best approximation polynomial of the complex-valued
+     function. Issledovaniya po teorii approximacii funkcij (Researchs on Function Approximation Theory),
+     Kiev, Inst. of Mathematics Publ., 1987, 35–42 (in Russian).
+[13] V. V. Kovtunets Algorithm for computing the best approximation polynomial of the complex-valued
+     function on the compact set, Nekotorye voprosy teorii priblizheniya funkcij i ih prilozheniya (Some
+     problems of approximation theory and its applications), Kiev, Inst. of Mathematics Publ., 1988, 71–78
+     (in Russian).
+[14] V. V. Kravchenko A representation for solutions of the Sturm-Liouville equation. Complex Variables
+     and Elliptic Equations, 2008, v. 53, 775-789.
+[15] V. V. Kravchenko Applied pseudoanalytic function theory. Basel: Birkhäuser, Series: Frontiers in
+     Mathematics, 2009.
+[16] V. V. Kravchenko On the completeness of systems of recursive integrals. Communications in Mathe-
+     matical Analysis, Conf. 03, 2011, 172–176.
+[17] V. V. Kravchenko, S. Morelos and S. Tremblay Complete systems of recursive integrals and Taylor
+     series for solutions of Sturm-Liouville equations. Mathematical Methods in the Applied Sciences, v. 35,
+     2012, issue 6, 704–715.
+[18] V. V. Kravchenko and R. M. Porter Spectral parameter power series for Sturm-Liouville problems.
+     Mathematical Methods in the Applied Sciences 2010, v. 33, 459-468.
+[19] V. V. Kravchenko, D. Rochon, S. Tremblay On the Klein-Gordon equation and hyperbolic pseudoana-
+     lytic function theory. J. of Phys. A, 2008, v. 41 issue 6, 065205.
+[20] V. V. Kravchenko and S. M. Torba Transmutations for Darboux transformed operators with applica-
+     tions. J Phys A, v. 45, 2012, issue 7, # 075201 (21 pp.)
+[21] V. V. Kravchenko and S. M. Torba Transmutations and spectral parameter power series in eigenvalue
+     problems. To appear in Operator Theory: Advances and Applications.
+[22] M. A. Lavrentiev and B. V. Shabat Problems of hydrodynamics and their mathematical models.
+     Moscow: Nauka, 1973 (in Russian).
+[23] B. M. Levitan Inverse Sturm-Liouville problems. VSP, Zeist, 1987.
+[24] J. L. Lions Solutions élémentaires de certains opérateurs différentiels à coefficients variables. Journ. de
+     Math. 36 (1957), Fasc 1, 57–64.
+[25] V. A. Marchenko Sturm-Liouville operators and applications. Basel: Birkhäuser, 1986.
+[26] V. Matveev and M. Salle Darboux transformations and solitons. N.Y. Springer, 1991.
+[27] G. Meinardus Approximation of Functions: Theory and Numerical Methods, New York: Springer,
+     1967. Expanded English translation of the German version: Approximation von Funktionen und ihre
+     Numerische Behandlung. Springer Tracts in Natural Philosophy, Volume 4, 1964.
+[28] A. E. Motter and M. A. Rosa Hyperbolic calculus. Advances in Applied Clifford Algebras, 1998, v. 8,
+     No. 1, 109-128.
+
+
+                                                        30
+[29] Y. Pinchover and J. Rubinstein An introduction to partial differential equations. Cambridge University
+     Press, 2005.
+[30] A. D. Polyanin Handbook of linear partial differential equations for engineers and scientists. Boca
+     Raton: Chapman & Hall/CRC, 2002.
+[31] E. Ja. Remez Fundamentals of numerical methods of Tchebyshev approximation. Kiev: Naukova dumka,
+     1969 (in Russian).
+[32] J. R. Rice The Approximation of Functions, Vol. 1. Linear theory. Reading, Massachusetts: Addison-
+     Wesley, 1964.
+[33] T. J. Rivlin An introduction to the approximation of functions. Blaisdell: Waltham, Mass., 1969.
+[34] T. J. Rivlin and H. S. Shapiro A unified approach to certain problems of approximation and minimiza-
+     tion, J. Soc. Indust. Appl. Math., 9 (1961), 670–699.
+[35] V. I. Smirnov and N. A. Lebedev Functions of Complex Variables: Constructive Theory, Moskow:
+     Nauka, 1964 (in Russian). English translation in V. I. Smirnov and N. A. Lebedev. Functions of Complex
+     Variables: Constructive Theory, MIT Press, Cambridge, MA, 1968.
+[36] P. T. P. Tang A fast algorithm for linear complex Chebyshev approximation. Math. Comput., 52 (1988),
+     721–739.
+[37] A. F. Timan Theory of Approximation of Functions of a Real Variable, Moskow, 1960 (in Russian).
+     English translation in A. F. Timan, Theory of Approximation of Functions of a Real Variable, New
+     York: Macmillan, 1963.
+[38] K. Trimeche Transmutation operators and mean-periodic functions associated with differential opera-
+     tors. London: Harwood Academic Publishers, 1988.
+[39] V. S. Vladimirov Equations of mathematical physics. Moskva: Nauka, 1981 (in Russian), English
+     translation in V.S. Vladimirov. Equations of mathematical physics (2nd English ed.), Moscow: Mir
+     Publishers, 1983.
+[40] G. A. Watson Numerical methods for Chebyshev approximation of complex-valued functions, in Al-
+     gorithms for Approximation II, J. C. Mason and M. G. Cox, eds., Chapman and Hall, London, 1989,
+     246–264.
+
+
+
+
+                                                    31
+

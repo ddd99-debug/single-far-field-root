@@ -1,0 +1,1859 @@
+                                                                                          Heriot-Watt University
+                                                                                              Research Gateway
+
+
+
+
+Stable numerical coupling of exterior and interior problems for
+the wave equation
+
+Citation for published version:
+Banjai, L, Lubich, C & Sayas, FJ 2015, 'Stable numerical coupling of exterior and interior problems for the
+wave equation', Numerische Mathematik, vol. 129, no. 4, pp. 611-646. https://doi.org/10.1007/s00211-014-
+0650-0
+
+
+
+Digital Object Identifier (DOI):
+10.1007/s00211-014-0650-0
+
+
+Link:
+Link to publication record in Heriot-Watt Research Portal
+
+
+Document Version:
+Peer reviewed version
+
+
+
+Published In:
+Numerische Mathematik
+
+
+Publisher Rights Statement:
+The final publication is available at Springer via http://dx.doi.org/10.1007/s00211-014-0650-0
+
+
+
+
+General rights
+Copyright for the publications made accessible via Heriot-Watt Research Portal is retained by the author(s) and /
+or other copyright owners and it is a condition of accessing these publications that users recognise and abide by
+the legal requirements associated with these rights.
+
+
+Take down policy
+Heriot-Watt University has made every reasonable effort to ensure that the content in Heriot-Watt Research
+Portal complies with UK legislation. If you believe that the public display of this file breaches copyright please
+contact open.access@hw.ac.uk providing details, and we will remove access to the work immediately and
+investigate your claim.
+
+
+
+
+Download date: 21. 10月. 2026
+Stable numerical coupling of exterior and interior problems for the wave
+                               equation
+                Lehel Banjai             Christian Lubich              Francisco-Javier Sayas
+
+      Published in Numerische Mathematik, April 2015, Volume 129, Issue 4, pp 611–646
+
+
+                                                    Abstract
+    The acoustic wave equation on the whole three-dimensional space is considered with initial data and inho-
+mogeneity having support in a bounded domain, which need not be convex. We propose and study a numerical
+method that approximates the solution using computations only in the interior domain and on its boundary.
+The transmission conditions between the interior and exterior domain are imposed by a time-dependent bound-
+ary integral equation coupled to the wave equation in the interior domain. We give a full discretization by
+finite elements and leapfrog time-stepping in the interior, and by boundary elements and convolution quadrature
+on the boundary. The direct coupling becomes stable on adding a stabilization term on the boundary. The
+derivation of stability estimates is based on a strong positivity property of the Calderón boundary operators
+for the Helmholtz and wave equations and uses energy estimates both in time and frequency domain. The
+stability estimates together with bounds of the consistency error yield optimal-order error bounds of the full
+discretization.
+
+
+1    Introduction
+Boundary conditions that yield the restriction of the solution to the whole-space equation on a bounded domain
+are known as transparent boundary conditions. For the three-dimensional wave equation they are nonlocal
+in space and time. In the last decades, a vast literature on approximating transparent boundary conditions
+has developed. There are fast algorithms for implementing the exact, nonlocal boundary conditions in special
+domains such as balls (e.g., Grote & Keller [12], Hagstrom [17], Alpert, Greengard & Hagstrom [2], Lubich &
+Schädle [25]), there are local absorbing boundary conditions (e.g., Engquist & Majda [10], Hagstrom, Mar-Or
+& Givoli [18]), there are methods based on the pole condition (Ruprecht, Schädle, Schmidt & Zschiedrich [28],
+Gander & Schädle [11]), and – perhaps most widely used – there are perfectly matched layers (Berenger [8]
+and countless papers thereafter) that implement approximate transparent boundary conditions. None of the
+local methods works, however, on non-convex domains where waves may leave and re-enter the domain. While
+the computational domain can in principle be enlarged to become convex or even a ball, this may require the
+discretization of a substantially larger domain than the domain of physical interest (for example, in the case of
+a scaffolding-like structure).
+    It is the objective of the present work to present a provably stable and convergent fully discrete algorithm
+that couples a standard discretization in the interior domain (by finite elements with explicit leapfrog time-
+stepping) with a direct discretization of the boundary integral terms (by boundary elements and convolution
+quadrature), without any requirement of convexity of the domain. The solution in the exterior domain can then
+be evaluated at specific points of interest by evaluating boundary integrals, which are again discretized by (the
+same) boundary elements and convolution quadrature.
+    This paper is thus related to work on boundary integral equations for the wave equation, which have attracted
+considerable interest in recent years. Basic analytical theory is provided by Bamberger & Ha Duong [4], Lubich
+[24], and Laliena & Sayas [23]. The standard discretization in space is by boundary elements (in their Galerkin
+or collocation variants). Two classes of discretizations in time are known to yield guaranteed stability: the
+space-time Galerkin approach (Ha Duong [14], Ha Duong, Ludwig & Terrasse [15]) and convolution quadrature
+(Lubich [24] and more recently Hackbusch, Kress & Sauter [16], Banjai & Sauter [7], Banjai [5], Banjai, Lubich
+& Melenk [6], Chappell [9], Chen, Monk, Wang & Weile [27], Monegato, Scuderi & Stanić [26]). Here we use
+convolution quadrature for time discretization of the boundary integrals.
+    To our knowledge, the only work, containing some analysis, that numerically couples boundary integral
+operators with the wave equation in the interior domain to implement transparent boundary conditions, is the
+recent paper by Abboud, Joly, Rodrı́guez & Terrasse [1]. They use a first-order weak formulation of the wave
+equation in the interior (that we shall also adopt), which is discretized by discontinuous finite elements in space
+
+
+                                                        1
+and the explicit midpoint rule in time. Their discretization of the boundary integral operators follows the space-
+time Galerkin framework. On the theoretical side, they show partial stability (excluding the effect of boundary
+perturbations), which is, however, not sufficient to obtain convergent error bounds. The partial stability result
+is based on a non-negativity property of the Calderón operator for the wave equation, which is also established
+in [1]. We refer here also to an early, purely numerical, work by Jiao, Li, Michielssen & Min [22].
+    While our approach in this paper is clearly influenced by [1], we choose different numerical methods and
+use different analytical tools to study them, and we obtain strong stability results that enable us to prove
+convergence and error bounds for the full discretization. As a key analytical result, we show a strong positivity
+(or coercitivity) property of the Calderón operator, which we prove first for the Helmholtz equation (that is, the
+Laplace transformed wave equation) and then transfer it to the wave equation via an operator-valued version
+of the classical Herglotz theorem. The required extensions of this theorem are formulated in the preparatory
+Section 2, both in a time-discrete and time-continuous setting. We also show that convolution quadrature time
+discretization inherits the positivity property from the time-continuous to the time-discrete setting. In Section 3
+we study the Calderón operator of the Helmholtz equation, showing the positivitiy property that we transfer to
+the wave equation in Section 4. There we also describe the weak first-order formulation of the coupled problem
+that we adopt from [1].
+    In Section 5 we describe the discretization that we propose and study. Space discretization is done by standard
+finite elements in the interior domain and by boundary elements. Time discretization is by standard leapfrog
+time stepping in the interior, and by convolution quadrature on the boundary. The coupling is stabilized by
+adding an extra term to the naive coupling of the methods. The fully discrete method remains explicit in the
+interior and is implicit only in the boundary variables, for which a linear system with the same positive definite
+matrix is solved in each time step.
+    In Section 6 we study the stability of the spatial semi-discretization. The strong positivity property of the
+Calderón operator, which is inherited by the Galerkin boundary element space discretization, is a key aspect. We
+use energy estimates both in the time-dependent equations and in the Laplace-transformed (frequency-domain)
+equations. Combining our stability estimates with bounds of the consistency error then allows us to obtain
+optimal-order error bounds of the semi-discretization in Section 7.
+    In Sections 8 and 9 we carry out an analogous, but technically more demanding programme for the full
+discretization. We make essential use of the fact that the strong positivity property is preserved under convolution
+quadrature time discretization. Our final result, Theorem 9.1, yields an asymptotically optimal O(h + ∆t2 ) error
+bound in the natural norms for linear finite elements and naturally mixed piecewise linear / piecewise constant
+boundary elements, for the leapfrog method and for the convolution quadrature based on the second-order
+backward difference formula. This holds under a CFL condition that can come arbitrarily close to the the usual
+CFL condition of the leapfrog method for the problem without boundary coupling. The spatial order can be
+increased with finite elements and boundary elements of higher degree.
+    To our knowledge, this paper gives the first convergence proofs both for a semidiscretization and a full
+discretization of the interior-exterior coupling problem for the wave equation. We believe that the techniques
+developed here are useful also for studying other numerical methods than the particular ones chosen here: higher-
+order continuous or discontinuous finite elements and boundary elements as well as different time discretization
+methods in the interior, such as the implicit midpoint rule for which one would expect unconditional convergence
+without a CFL condition, and different time discretizations on the boundary, such as higher-order Runge-Kutta
+convolution quadrature. The analysis of such alternative schemes, interesting as they may be, is, however,
+beyond the scope of the present paper in which we have chosen to present a complete stability and error analysis
+for one particular numerical scheme.
+    In this paper we concentrate on the analysis of the considered numerical methods. We hope to report
+numerical experiments elsewhere.
+
+
+2     Preparation: Variants of the Herglotz theorem
+A key ingredient of the analysis of both the continuous and discretized wave equation is the positivity of a
+boundary integral operator and its discretization. This positivity resides on an operator-valued variant of the
+classical Herglotz theorem [21], which states that an analytic function has positive real part on the unit disc if
+and only if convolution with its coefficient sequence is a positive semidefinite operation.
+
+2.1    A time-discrete operator-valued Herglotz theorem
+Let V be a complex Hilbert space with dual V 0 , with the anti-duality denoted by h·, ·i. Let B(ζ) : V → V 0 and
+R(ζ) : V → V be analytic families of bounded linear operators for |ζ| ≤ ρ. We assume the uniform bounds
+
+                               kB(ζ)kV 0 ←V ≤ M,     kR(ζ)kV ←V ≤ M,         |ζ| ≤ ρ,                          (2.1)
+
+
+                                                         2
+and expand B(ζ) and R(ζ) as
+                                                      ∞
+                                                      X                                    ∞
+                                                                                           X
+                                        B(ζ) =              Bn ζ n ,            R(ζ) =           Rn ζ n .
+                                                      n=0                                  n=0
+
+Lemma 2.1. In the above situation the following statements are equivalent:
+  1. Re hw, B(ζ)wi ≥ γkR(ζ)wk2 ,  ∀w ∈ V, |ζ| ≤ ρ.
+                                                      2
+     ∞                             ∞
+               *     n
+                              +              n
+     X              X              X        X
+          2n                            2n
+  2.     ρ Re wn ,     Bn−j wj ≥ γ    ρ        Rn−j wj holds for any finite sequence wn ∈ V .
+      n=0              j=0                   n=0              j=0
+
+                                                                                                                    P∞
+Proof. Let B(θ)
+            b    = B(ρeiθ ), R(θ)
+                             b    = R(ρeiθ ) and for any finite sequence (wn ) let w(θ)
+                                                                                   b    =                            n=0 e
+                                                                                                                             inθ n
+                                                                                                                               ρ wn . Then
+by Parseval’s formula we have
+                              ∞
+                              X             n
+                                            X                                       Z π
+                                    n                 n−j           j
+                                  hρ wn ,         ρ         Bn−j ρ wj i =                 hw(θ),
+                                                                                           b     B(θ)
+                                                                                                 b w(θ)idθ
+                                                                                                      b
+                              n=0           j=0                                      −π
+
+
+and
+                                                                                                            2
+                                    Z π                                 ∞
+                                                                        X                n
+                                                                                         X
+                                                             2                      2n
+                                          kR(θ)
+                                           b w(θ)k
+                                                b  dθ =                         ρ              Rn−j wj          ,
+                                     −π                                 n=0              j=0
+
+which yields the implication 1. =⇒ 2. For the reverse direction one additionally uses a sequence of non-negative
+approximate δ-functions pn (θ) (e.g., the Fejér sequence) and chooses w(θ)
+                                                                        b    = pn (θ − θ∗ )1/2 w∗ to localize the
+above integrals near an arbitrary θ∗ .
+
+2.2    A time-continuous operator-valued Herglotz theorem
+Let B(s) : V → V 0 and R(s) : V → V be analytic families of bounded linear operators for Re s ≥ σ. We assume
+the uniform bounds
+                        kB(s)kV 0 ←V ≤ M |s|µ , kR(s)kV ←V ≤ M |s|µ ,      Re s ≥ σ.                    (2.2)
+For integer m > µ + 1, we define the integral kernel
+                                                                    Z
+                                                              1
+                                            Km (t) =                            est s−m B(s)ds.                                      (2.3)
+                                                             2πi       σ+iR
+
+For a function w ∈ C m ([0, T ], V ) with w(0) = w0 (0) = · · · = w(m−1) (0) = 0, we let
+                                                     m Z t
+                                                     d
+                                      B(∂t )w (t) =               Km (t − τ )w(τ )dτ.
+                                                      dt        0
+
+We note that B(∂t )w is the distributional convolution of the inverse Laplace transform of B(s) with w.
+Lemma 2.2. In the above situation the following statements are equivalent:
+  1. Re hw, B(s)wi ≥ γkR(s)wk2 ,       ∀w ∈ V, Re s ≥ σ.
+     Z ∞                                   Z ∞
+  2.     e−2σt Re hw(t), B(∂t )w(t)idt ≥ γ     e−2σt kR(∂t )w(t)k2 dt, for all w ∈ C m ([0, ∞), V ) with finite sup-
+       0                                              0
+      port, w(0) = w0 (0) = · · · = wm−1 (0) = 0, and for all t ≥ 0.
+
+Proof. Similarly as above the result is obtained using Plancherel’s formula, which here gives
+                       Z ∞                                  Z
+                           he−σt w(t), e−σt B(∂t )w(t)idt =     hL w(s), B(s)L w(s)ids,
+                          0                                                      σ+iR
+
+where L w denotes the Laplace transform of w, and
+                           Z                         Z ∞
+                                  kR(s)L w(s)k2 ds =     e−2σt kR(∂t )w(t)k2 dt.
+                                 σ+iR                                       0
+
+
+
+
+                                                                        3
+2.3    Convolution quadrature and preserving the positivity
+Convolution quadrature based on an A-stable multistep method discretizes B(∂t )w(t) by a discrete convolution
+                                                          n
+                                                          X
+                                        B(∂t∆t )w (n∆t) =
+                                                 
+                                                            Bn−j w(j∆t).
+                                                                      j=0
+
+Here the weights Bn are defined as the coefficients of the power series
+                                                                    ∞
+                                                       δ(ζ)           X
+                                               B                  =         Bn ζ n ,
+                                                        ∆t            n=0
+
+where in this paper we choose δ(ζ) to be the generating function of the second order backward difference formula
+(BDF2):
+                                           δ(ζ) = (1 − ζ) + 21 (1 − ζ)2 .
+The method is of order 2, which can be formulated as
+
+                                                   δ(e−z ) = z + O(z 3 )
+
+and it is strongly A-stable, which means that
+
+                                       Re δ(ζ) ≥ α + O(α2 ),                   |ζ| ≤ e−α ,
+
+for small α. It is known that
+
+                       B(∂t∆t )w(t) − B(∂t )w(t) = O(∆t2 ),                 uniformly for t = n∆t ≤ T,        (2.4)
+
+for sufficiently smooth functions w with sufficiently many vanishing derivatives at t = 0, see [24] for details.
+Moreover the scheme preserves the positivity property of the continuous convolution.
+Lemma 2.3. In the situation of Lemma 2.2 the condition 1. of that lemma implies, for σ∆t > 0 small enough
+and with a ρ = e−σ∆t + O(∆t2 ),
+                       ∞
+                       X                                                      ∞
+                                                                              X
+                             ρ2n Re hw(n∆t), B(∂t∆t )w(n∆t)i ≥ γ                    ρ2n kR(∂t∆t )w(n∆t)k2 ,
+                       n=0                                                    n=0
+
+for any function w : [0, ∞) → V with finite support.
+
+Proof. Under the above conditions we have
+                             ∞
+                      *                ! +                            2
+                            X
+                                     n                δ(ζ)           δ(ζ)
+                   Re w,        Bn ζ    w = Re w, B         w ≥γ R         w ,
+                            n=0
+                                                       ∆t             ∆t
+
+for all w ∈ V and |ζ| ≤ ρ. The result then follows from Lemma 2.1.
+
+
+3     Calderón operator for the Helmholtz equation
+With the Helmholtz equation
+                                          s2 u − ∆u = 0,                  x ∈ R3 \ Γ,                         (3.1)
+                                                                                    3
+and the boundary surface Γ of a bounded Lipschitz domain Ω ⊂ R , with exterior normal n(x) for almost every
+x ∈ Γ, we associate the usual boundary integral potentials [23]: the single layer potential
+
+                                                  e−s|x−y|
+                                               Z
+                                 S(s)ϕ(x) =                 ϕ(y)dΓy ,                   x ∈ R3 \ Γ,
+                                                Γ 4π|x − y|
+
+the double layer potential
+
+                                                      e−s|x−y|
+                                          Z                          
+                             D(s)ϕ(x) =         ∂ny                       ϕ(y)dΓy ,        x ∈ R3 \ Γ,
+                                           Γ          4π|x − y|
+
+
+
+
+                                                                  4
+where ∂ny denotes the exterior normal derivative with respect to the variable y. The corresponding boundary
+integral operators are defined as
+
+                                     e−s|x−y|
+                                  Z
+                     V (s)ϕ(x) =               ϕ(y)dΓy ,                            x ∈ Γ,             (3.2)
+                                   Γ 4π|x − y|
+                                           e−s|x−y|
+                                  Z                 
+                     K(s)ϕ(x) =        ∂ny             ϕ(y)dΓy ,                    x ∈ Γ,             (3.3)
+                                   Γ       4π|x − y|
+                                          e−s|x−y|
+                                      Z
+                   K T (s)ϕ(x) = ∂nx               ϕ(y)dΓy ,                        x ∈ Γ,             (3.4)
+                                       Γ 4π|x − y|
+                                                 e−s|x−y|
+                                        Z                 
+                     W (s)ϕ(x) = −∂nx        ∂ny             ϕ(y)dΓy ,              x ∈ Γ.             (3.5)
+                                         Γ       4π|x − y|
+
+The above boundary integral operators are bounded linear operators on the following spaces
+
+                   V (s) : H −1/2 (Γ) → H 1/2 (Γ),                       K(s) : H 1/2 (Γ) → H 1/2 (Γ),
+                 K T (s) : H −1/2 (Γ) → H −1/2 (Γ),                     W (s) : H 1/2 (Γ) → H −1/2 (Γ).
+
+with the following bounds holding for all Re s ≥ σ > 0
+
+                                           kV (s)kH 1/2 (Γ)←H −1/2 (Γ) ≤ C(σ)|s|,
+                                            kK(s)kH 1/2 (Γ)←H 1/2 (Γ) ≤ C(σ)|s|3/2 ,
+                                     kK T (s)kH −1/2 (Γ)←H −1/2 (Γ) ≤ C(σ)|s|3/2 ,
+                                       kW (s)kH −1/2 (Γ)←H 1/2 (Γ) ≤ C(σ)|s|2 .
+
+For a proof of these facts see [4, 3] and for a table with all these properties listed see [23]. We note that C(σ)
+depends polynomially on σ −1 .
+    Let γ − and γ + denote the interior and exterior traces on the boundary Γ, whereas ∂n− and ∂n+ the interior
+and exterior normal traces on Γ. Further we will also denote by Ω+ = R3 \ Ω the domain exterior to Ω. The
+relationship between the boundary integral potentials and operators is given by
+
+                            V (s)ϕ = γ − S(s)ϕ = γ + S(s)ϕ,          K(s)ϕ = {{γD(s)ϕ}}
+
+and
+                        K T (s)ϕ = {{∂n S(s)ϕ}},          W (s)ϕ = −∂n− D(s)ϕ = −∂n+ D(s)ϕ,
+where {{γu}} = 21 (γ − u + γ + u) denotes the average of the inner and outer traces across the boundary.
+   In terms of these boundary operators the solution of the Helmholtz equations is expressed as
+
+                                                  u = sS(s)ϕ + D(s)ψ,                                           (3.6)
+
+where
+                                                    1
+                                              ϕ=      [∂n u],    ψ = −[γu],                                    (3.7)
+                                                    s
+and [γu] = γ − u − γ + u, [∂n u] = ∂n− u − ∂n+ u denote the jumps in the boundary traces. Next we define a Calderón
+operator, whose positivity will be crucial for the analysis:
+                                                                         
+                                                          sV (s)    K(s)
+                                              B(s) =                        .                                  (3.8)
+                                                         −K T (s) 1s W (s)
+
+In the following we denote the anti-duality between H −1/2 (Γ) × H 1/2 (Γ) and H 1/2 (Γ) × H −1/2 (Γ) by h·, ·iΓ .
+Lemma 3.1. There exists β > 0 so that the Calderón operator (3.8) satisfies
+                               
+                      ϕ           ϕ                       Re s                             
+              Re          , B(s)         ≥ β min(1, |s|2 ) 2 kϕk2H −1/2 (Γ) + kψk2H 1/2 (Γ)
+                      ψ           ψ    Γ                  |s|
+
+for Re s > 0 and for all ϕ ∈ H −1/2 (Γ) and ψ ∈ H 1/2 (Γ).
+
+Proof. Since (3.6) yields the identities
+
+                      {{γu}} = sV (s)ϕ + K(s)ψ,             {{∂n u}} = sK T (s)ϕ − W (s)ψ,
+
+
+                                                             5
+it follows that                                                         
+                                                        ϕ       {{γu}}
+                                               B(s)       =                  .                                (3.9)
+                                                        ψ    − 1s {{∂n u}}
+Hence, using Green’s theorem and (3.1),
+                                
+                        ϕ          ϕ
+                 Re        , B(s)         = Re h[ 1s ∂n u], {{γu}}iΓ + Re h{{ 1s ∂n u}}, [γu]iΓ
+                        ψ          ψ    Γ
+                                                  = Re h 1s ∂n− u, γ − uiΓ + Re h− 1s ∂n+ u, γ + uiΓ
+                                                                                               
+                                                  = Re s k 1s ∇uk2L2 (R3 \Γ) + kuk2L2 (R3 \Γ)
+                                                                       Re s                         
+                                                  ≥ β min(1, |s|2 ) 2 kϕk2H −1/2 (Γ) + kψk2H 1/2 (Γ) .
+                                                                       |s|
+The final inequality above is obtained using the trace inequalities as follows:
+                                                                                                         
+                                                2
+                    kϕk2H −1/2 (Γ) = [ 1s ∂n u] H −1/2 (Γ) ≤ C k 1s ∇uk2L2 (R3 \Γ)3 + k 1s ∆uk2L2 (R3 \Γ)
+                                                                             
+                                   = C k 1s ∇uk2L2 (R3 \Γ)3 + ksuk2L2 (R3 \Γ)
+                                                                                               
+                                   ≤ C|s|2 max(1, |s|−2 ) k 1s ∇uk2L2 (R3 \Γ)3 + kuk2L2 (R3 \Γ)
+
+and similarly for ψ = −[γu].
+
+
+4     Boundary integral formulation of the wave equation
+4.1     Calderón operator for the wave equation
+Consider the wave equation in R3
+
+                                                        ∂t2 u − ∆u = f˙      in R3 × [0, T ],
+                                                                                                              (4.1)
+                                      u(x, 0) = u0 ,     ∂t u(x, 0) = v0 , in R3 .
+
+Let again Ω ⊂ R3 be a bounded Lipschitz domain with boundary Γ and assume that the supports of u0 , v0 , and
+f˙ are contained in Ω.
+    We can rewrite (4.1) as a problem set on the interior domain
+
+                                                       ∂t2 u− − ∆u− = f˙       in Ω × [0, T ],
+                                      −                      −
+                                                                                                              (4.2)
+                                     u (x, 0) = u0 ,     ∂t u (x, 0) = v0 , in Ω,
+a problem set in the exterior
+                                                      ∂t2 u+ − ∆u+ = 0       in Ω+ × [0, T ],
+                                                                                                              (4.3)
+                                     u+ (x, 0) = 0,     ∂t u+ (x, 0) = 0, in Ω+ ,
+
+where Ω+ = R3 \ Ω, and transmission conditions coupling the two sets of equations
+
+                                            γ − u− = γ + u+ ,        ∂n− u− = ∂n+ u+ .                        (4.4)
+
+The solution of (4.1) is then given by u = u− in Ω and by u = u+ in Ω+ .
+    With time convolution operators based on the boundary integral operators for the Helmholtz equation, the
+solution of the exterior equations can then be written as
+
+                                                 u+ = S(∂t )∂t ϕ + D(∂t )ψ.                                   (4.5)
+
+The boundary densities are given by
+
+                                              ϕ = −∂t−1 ∂n+ u+ ,          ψ = γ + u+                          (4.6)
+
+and satisfy the equation
+                                                               γ − u−
+                                                                     
+                                                      ϕ    1
+                                              B(∂t )     =     −1         ,                                   (4.7)
+                                                      ψ    2 −∂t ∂n− u−
+where B(s) is defined in (3.8), the notation B(∂t ) is explained in Section 2.2, and we have used (3.9) and the
+fact that γ − u+ = ∂n− u+ = 0.
+
+
+                                                                 6
+4.2    Positivity of the time-dependent Calderón operator
+Applying Lemma 2.2 we have the positivity of the time-dependent Calderón operator B(∂t ):
+Lemma 4.1. With the constant β > 0 from Lemma 3.1 we have that
+                   Z T                                   
+                                 ϕ(·, t)             ϕ
+                       e−2t/T              , B(∂t )     (·, t) dt
+                    0            ψ(·, t)             ψ          Γ
+                          Z T                                                           
+                   ≥ β cT     e−2t/T k∂t−1 ϕ(·, t)k2H −1/2 (Γ) + k∂t−1 ψ(·, t)k2H 1/2 (Γ) dt,
+                                  0
+
+for any T > 0 and for all ϕ ∈ C 4 ([0, T ], H −1/2 (Γ)) and all ψ ∈ C 3 ([0, T ], H 1/2 (Γ)) with ϕ(·, 0) = ∂t ϕ(·, 0) =
+· · · = ∂t3 ϕ(·, 0) = 0, ψ(·, 0) = ∂t ψ(·, 0) = ∂t2 ψ(·, 0) = 0. Here, cT = min(T −1 , T −3 ).
+
+Proof. The proof follows directly from Lemma 2.2 and Lemma 3.1, where we use Re s ≥ σ = 1/T and the lower
+bound min(1, |s|2 )Re s ≥ min(T −1 , T −3 ). The smoothness requirements on ϕ and ψ result from the bounds on
+the boundary integral operators. The reason that the integrals extend only up to T , lies in the causality property
+that B(∂t )w(T ) depends only on w(t) for t ≤ T .
+
+    Similarly, Lemma 2.3 implies the positivity of the convolution quadrature approximation B(∂t∆t ). This result
+will be needed later in the paper.
+Lemma 4.2. Let E : [0, ∞) → [0, ∞), S : R → R, ϕ ∈ C 4 ([0, T ], H −1/2 (Γ)), ψ ∈ C 3 ([0, T ], H 1/2 (Γ)), with
+ϕ(·, 0) = ∂t ϕ(·, 0) = · · · = ∂t3 ϕ(·, 0) = 0, ψ(·, 0) = ∂t ψ(·, 0) = ∂t2 ψ(·, 0) = 0. If
+                                                             
+                                                 ϕ              ϕ
+                                         Ė +         , B(∂t )         =S          in [0, T ],             (4.8)
+                                                 ψ              ψ    Γ
+
+then
+                                         Z T                                                       
+                           E(T ) + βcT          k∂t−1 ϕ(·, t)k2H 1/2 (Γ) + k∂t−1 ψ(·, t)k2H −1/2 (Γ) dt
+                                           0
+                                                                                Z T
+                                                                      2
+                                                                  ≤ e E(0) +          e2(1−t/T ) S(t)dt,
+                                                                                  0
+
+where cT = min{T −1 , T −3 } and e = exp(1) is Euler’s number.
+
+Proof. The result follows from multiplying (4.8) by e−2t/T , using that E is non-negative and applying Lemma
+4.1.
+
+4.3    First-order formulation and energy estimate
+We rewrite the wave equation as a first-order system (and omit the superscript − in the interior)
+
+                                               u̇ = ∇ · v + f
+                                                                          in Ω,                                   (4.9)
+                                               v̇ = ∇u
+
+with the coupling condition ψ = γu, ϕ = −γv · n for ϕ and ψ of (4.6) expressed as
+                                                          
+                                            ϕ           γu
+                                    B(∂t )     = 21                on Γ.
+                                            ψ        −γv · n
+
+As in [1], we determine the weak formulation using
+
+                               (∇ · v, w) = − 12 (v, ∇w) + 21 (∇ · v, w) + 12 hn · γv, wiΓ
+
+and similarly for (∇u, z). Here (·, ·) denotes the inner product in L2 (Ω) or L2 (Ω)3 as appropriate. With this
+weak formulation the coupled system reads
+
+                              (u̇, w) = − 12 (v, ∇w) + 12 (∇ · v, w) − 12 hϕ, γwiΓ + (f, w)                      (4.10)
+                              (v̇, z) = − 21 (u, ∇ · z) + 21 (∇u, z) + 12 hψ, γz · niΓ                           (4.11)
+                                           
+                                 ξ            ϕ
+                                    , B(∂t )        = 12 hξ, γuiΓ − 21 hγv · n, ηiΓ                              (4.12)
+                                 η            ψ   Γ
+
+
+
+                                                             7
+for all (w, z) ∈ H 1 (Ω) × H 1 (Ω)3 and (ξ, η) ∈ H −1/2 (Γ) × H 1/2 (Γ). While this weak formulation is not standard
+for use with finite element discretizations, it will turn out to have favourable properties in the present coupling
+context.
+    Testing with w = u, z = v, ξ = ϕ, η = ψ and adding the three equations up we get
+                           d 1                             ϕ               
+                                                                                ϕ
+                                     2        1     2
+                                 kuk L2 (Ω) +   kvk L2 (Ω)  +        , B(∂ t )       = (f, u).
+                           dt 2               2                ψ                ψ  Γ
+
+From the positivity property of the Calderón operator in Lemma 4.1 it follows that the field energy (so called
+because its Maxwell analogue is the electro-magnetic energy in the field)
+                                                  E = 21 kuk2L2 (Ω) + 12 kvk2L2 (Ω)
+satisfies for t > 0 (if f = 0; see Lemma 4.2)
+                                  Z t                                                       
+                       E(t) + βct      k∂t−1 ϕ(·, τ )k2H −1/2 (Γ) + k∂t−1 ψ(·, τ )k2H 1/2 (Γ) dτ ≤ e2 E(0).
+                                      0
+
+
+5     Discretization
+5.1     FEM–BEM spatial semidiscretization
+Let Uh , Vh , Ψh , Φh be finite dimensional subspaces of the following Sobolev spaces
+                       Uh ⊂ H 1 (Ω),      Vh = Uh3 ⊂ H 1 (Ω)3 ,         Ψh ⊂ H 1/2 (Γ),      Φh ⊂ H −1/2 (Γ).
+In particular we can choose Uh as the finite element space of piecewise linear functions, Ψh the boundary element
+space of piecewise linear functions, and Φh the boundary element space of piecewise constant functions. The
+chosen bases of these spaces are denoted by (bU        V      Ψ          Φ
+                                                i ), (bj ), (bk ), and (b` ), respectively. We assume that Ψh and Φh
+contain the traces of Uh : γUh ⊆ Ψh , ∂n Uh ⊆ Φh .
+    The semi-discretized system then reads: find uh (·, t) ∈ Uh , vh (·, t) ∈ Vh , ϕh (·, t) ∈ Φh , ψh (·, t) ∈ Ψh such
+that
+                           (u̇h , wh ) = − 12 (vh , ∇wh ) + 21 (∇ · vh , wh ) − 12 hϕh , γwh iΓ + (f, wh )              (5.1)
+                           (v̇h , zh ) = − 21 (uh , ∇ · zh ) + 21 (∇uh , zh ) + 12 hψh , γzh · niΓ                      (5.2)
+                                               
+                                ξh          ϕh
+                                   , B(∂t )                 = 12 hξh , γuh iΓ − 12 hγvh · n, ηh iΓ                      (5.3)
+                                ηh          ψh          Γ
+
+for all wh ∈ Uh , zh ∈ Vh , ξh ∈ Φh , and ηh ∈ Ψh .
+    For the vectors of nodal values this leads to a coupled system of ordinary differential and integral equations
+                                                     M0 u̇ = −DT v − C0 ϕ + M0 f                                        (5.4)
+                                                    M1 v̇ = Du − C1 ψ                                                   (5.5)
+                                                       T 
+                                                     ϕ      C0 u
+                                             B(∂t )       =       .                                                     (5.6)
+                                                     ψ      CT1 v
+The matrices M0 and M1 denote the symmetric positive definite mass matrices whose entries are the inner
+products of the basis functions of Uh and Vh , respectively. The matrices D, C0 , C1 have the entries
+                                            D|ji = − 21 (bVj , ∇bU     1       V    U
+                                                                 i ) + 2 (∇ · bj , bi ),
+
+and
+                                   C0 |ki = − 21 hbΦ     U
+                                                   k , γbi iΓ ,         C1 |`j = 12 hbΨ     V
+                                                                                      ` , γbj · niΓ .
+The matrix B(s) is given as                                                       
+                                                                 sV(s)       K(s)
+                                                  B(s) =                    1        ,
+                                                                −KT (s)     s W(s)
+where the blocks are given by
+                V(s)|kk0 = hbΦ         Φ
+                             k , V (s)bk0 iΓ ,     K(s)|k` = hbΦ        Ψ
+                                                               k , K(s)b` iΓ ,         W(s)|``0 = hbΨ         Ψ
+                                                                                                    ` , W (s)b`0 iΓ .
+
+    We note that differentiating the first and last equations and eliminating v yields the second-order formulation
+                                       M0 ü      = −DT M−11 (Du − C1 ψ) − C0 ϕ̇ + M0 ḟ
+                                                             CT0 u̇
+                                                                      
+                                        ϕ̇
+                                B(∂t )            =                        .
+                                        ψ̇            CT1 M−1
+                                                           1 (Du − C1 ψ)
+
+
+                                                                    8
+Remark 5.1. Compared with [1], our spatial discretization differs only in that we used standard finite elements
+instead of the discontinuous Galerkin approach considered in [1]. Our choice was mainly made for ease of
+presentation, and we claim no originality or superiority of our choice. We note, moreover, that the discontinuous
+Galerkin method of [1] coupled with boundary elements gives rise to a spatially discrete system of the same form
+5.4. Our stability analysis of the semidiscretization therefore also applies to the space discretization of [1] and
+improves on the partial stability results shown there.
+
+5.2    Leapfrog–convolution quadrature time discretization
+We couple the leapfrog or Störmer–Verlet scheme (see, e.g., [20])
+
+                     M1 vn+1/2    = M1 vn + 12 ∆t Dun − 21 ∆t C1 ψ n
+                       M0 un+1    = M0 un − ∆t DT vn+1/2 − ∆t C0 ϕn+1/2 + ∆tM0 f n+1/2
+                       M1 vn+1    = M1 vn+1/2 + 21 ∆t Dun+1 − 12 ∆t C1 ψ n+1
+
+to convolution quadrature
+                                  n+1/2                                                           !
+                                                                          CT0 ūn+1/2
+                       
+                                  ϕ
+                        B(∂t∆t )                 =                                       n+1/2           ,
+                                  ψ̄                      CT1 (vn+1/2 − α∆t2 M−1
+                                                                              1 C1 ψ̇            )
+
+                                         n+1/2
+where ūn+1/2 = 12 (un+1 + un ) and ψ̄           = 21 (ψ n+1 + ψ n ), and where α > 0 is a stabilization parameter
+      n+1/2
+and ψ̇      = (ψ n+1 − ψ n )/∆t. The role of the stabilization term will become clear in the stability analysis.
+When the system is transformed such that M0 and M1 are identity matrices, we can take α = 1 to obtain a
+stable scheme under the CFL condition ∆tkDk ≤ 1, and for larger values of α we can get arbitrarily close to the
+optimal CFL condition ∆tkDk < 2, which is required for the leapfrog discretization in the interior domain.
+Remark 5.2. While our space discretization is only marginally different from that of [1], our time discretization
+is substantially different both in the interior domain and on the boundary. In the interior we use the standard
+leapfrog–Störmer–Verlet integrator, whereas [1] use the two-step explicit midpoint rule, which is notorious for its
+weak instability property (oscillatory behaviour). On the boundary we use the Laplace transform based convolution
+quadrature, whereas [1] use the space-time Galerkin method. Moreover, we have added the stabilization term,
+which allows us to prove stability and optimal-order error bounds. The stability and error analysis of the time
+discretization methods considered here and in [1] is substantially different. We emphasize that in neither paper
+the originality of the respective method is in the well-known building blocks in the interior and on the boundary,
+in space and in time, but in coupling the various discretization methods in a stable way.
+
+5.3    Computing the discrete solution
+Let us assume that at time-step n, vn , un , ϕj−1/2 , and ψ j , j = 0, . . . , n, are known. Using the first equation
+                                                                                        n+1/2
+above we can compute vn+1/2 . In the final equation we rewrite ūn+1/2 and ψ̇                   as
+
+                   ūn+1/2 = 12 (un − ∆tM−1 T n+1/2
+                                         0 D v      − ∆tM−1
+                                                         0 C0 ϕ
+                                                               n+1/2
+                                                                     + ∆tf n+1/2 + un )
+
+and
+                                                  n+1/2           n+1/2
+                                           ∆tψ̇           = 2ψ̄           − 2ψ n .
+                                                                                                             n+1/2
+Grouping the known and unknown quantities together we obtain an equation for ϕn+1/2 and ψ̄                           :
+                                                            !
+                                                   ϕn+1/2
+                                   (B0 + ∆tH)         n+1/2   = χn ,
+                                                   ψ̄
+
+where B0 = B(δ(0)/∆t), χn contains known quantities and
+                                       1 T −1                    
+                                         C M C0
+                                 H= 2 0 0                           .
+                                                      2αCT1 M−1
+                                                             1 C1
+
+Both B0 and H are positive definite, hence a unique solution exists. The remaining unknowns at time-step n + 1
+can then be directly obtained from the second and third equations.
+
+
+
+
+                                                             9
+6     Stability of the spatial semidiscretization
+6.1    Setting of the stability analysis
+In the following analysis we assume that the bases of Uh , Vh , Ψh , and Φh are orthonormal in L2 (Ω), L2 (Ω)3 ,
+H 1/2 (Γ), H −1/2 (Γ), respectively, so that the corresponding inner products are just the Euclidean inner products
+of the coefficient vectors, which are denoted by (·, ·) for the interior variables, and by h·, ·iΓ for the boundary
+variables. The Euclidean norms will be denoted by | · |. The time discretization scheme then takes the above
+form with the simplification that the mass matrices M0 and M1 are identity matrices.
+    In this section we are interested in the propagation of spatial discretization errors. For the errors we have
+similar equations but with additional inhomogeneities on the right-hand side, which are the residuals on inserting
+a projection of the exact solution onto the finite element space into the scheme. We then end up with the task
+of bounding the Euclidean norms of the solutions to the equations
+                                                        u̇ = −DT v − C0 ϕ + f ,
+                                                   v̇ = Du − C1 ψ + g,
+                                                   T                                                    (6.1)
+                                                 ϕ      C0 u     ρ
+                                         B(∂t )       =       +
+                                                 ψ      CT1 v    σ
+in terms of the Euclidean norms of the perturbations f , g, ρ, σ.
+    We have the positivity relation, with β > 0 independent of the gridsize,
+                           Z T                           
+                                 −2t/T    ϕ(t)             ϕ
+                               e                 , B(∂t )     (t) dt
+                            0             ψ(t)             ψ       Γ
+                                              Z T
+                                                   e−2t/T |∂t−1 ϕ(t)|2 + |∂t−1 ψ(t)|2 dt,
+                                                                                     
+                                       ≥ β cT
+                                                   0
+
+which is inherited from the corresponding property of the Calderón operator B(∂t ).
+
+6.2    Field energy
+Lemma 6.1. The semi-discrete field energy
+                                                E(t) = 21 |u(t)|2 + 12 |v(t)|2
+is bounded along the solutions of (6.1) by
+                                               Z t
+                                                    |f (τ )|2 + |g(τ )|2 dτ
+                                                                         
+                           E(t) ≤ C(β) E(0) + t
+                                                 0
+                                                            Z t
+                                                    2 6
+                                                                                       
+                                            + max(t , t )        |ρ̈(τ )|2 + |σ̈(τ )|2 dτ ,
+                                                                   0
+
+for t > 0. This estimate holds provided ρ(0) = ρ̇(0) = 0 and σ(0) = σ̇(0) = 0.
+
+Proof. (a) Taking the inner product of the first equation in (6.1) with u, the second with v, and the third with
+(ϕ, ψ)T and summing the equations we get
+                                                                      
+                               ϕ             ϕ                             ϕ      ρ
+                       Ė +       , B(∂t )          = (u, f ) + (v, g) +       ,        .
+                               ψ             ψ    Γ
+                                                                           ψ      σ   Γ
+
+Integrating and using the positivity property of B(∂t ) (Lemma 4.2) gives that the semi-discrete field energy
+satisfies, for t > 0,
+                                                  Z t                                
+                           E(t)+β min(t−1 , t−3 )      |∂t−1 ϕ(τ )|2 + |∂t−1 ψ(τ )|2 dτ
+                                                   0
+                                            Z t
+                                ≤e2 E(0) +       |(u(τ ), f (τ )) + (v(τ ), g(τ ))|dτ                    (6.2)
+                                                    0
+                                        Z t                                         
+                                    +         |hϕ(τ ), ρ(τ )iΓ + hψ(τ ), σ(τ )iΓ |dτ .
+                                         0
+
+This estimate is however not sufficient in order to estimate E(t) in terms of E(0) and the perturbations f , g, ρ
+and σ. While f and g pose no problems, the dependence on the boundary perturbations ρ and σ needs to be
+treated in a different way.
+
+
+                                                             10
+   (b) If we first assume that ρ and σ are zero, then using the Cauchy-Schwarz inequality
+
+                             e2 |(f (τ ), u(τ )) + (v(τ ), g(τ ))| ≤ e4 2t (|f (τ )|2 + |g(τ )|2 ) + 1t E(t)
+
+and the Gronwall inequality we obtain the estimate
+
+                                                   t t
+                                                   Z                         
+                             E(t) ≤ e e2 E(0) + e4     |f (τ )|2 + |g(τ )|2 dτ .
+                                                                           
+                                                   2 0
+
+   (c) By linearity it remains to study the case E(0) = 0, f = 0, and g = 0. We consider the Laplace transformed
+equations:
+
+                                                          u = −DT v
+                                                         sb        b − C0 ϕ
+                                                                          b
+                                                         sb    u − C1 ψ
+                                                          v = Db       b
+                                                          T   
+                                                        ϕ
+                                                        b      C0 u       ρ
+                                                   B(s) b =           +     .
+                                                                   b      b
+                                                        ψ      CT1 v
+                                                                   b      σ
+                                                                          b
+
+We take the inner product of the first equation with ub , the second with v
+                                                                          b , and the third with (b
+                                                                                                  ϕ, ψ)
+                                                                                                     b and sum
+up the real parts to obtain
+                                                         
+                                                ϕ           ϕ
+                         u|2 + Re s |b
+                   Re s |b           v|2 + Re                       = Re hb  biΓ + Re hψ, b iΓ .
+                                                b            b
+                                                   , B(s)                 ϕ, ρ         b σ
+                                                ψ
+                                                b           ψb
+                                                                  Γ
+
+Using Lemma 3.1 we obtain
+                                                   Re s  2          
+                                 β min(1, |s|2 )         |b
+                                                          ϕ | + | b 2 ≤ |hb
+                                                                 ψ|          biΓ | + |hψ,
+                                                                          ϕ, ρ         b σb iΓ |.
+                                                   |s|2
+
+Using the Cauchy-Schwarz inequality
+                                                                                          −1
+                         |hb  biΓ | ≤ β2 min(1, |s|2 )Re s|s−1 ϕ
+                           ϕ, ρ                                b |2 + 2β
+                                                                       1
+                                                                         min(1, |s|2 )Re s      ρ|2
+                                                                                              |sb
+
+we obtain for Re s > 1/t
+                                              b 2 ≤ β −2 max(t2 , t6 ) |s2 ρ
+                                       ϕ|2 + |ψ|                           b|2 + |s2 σ
+                                                                                     b |2 .
+                                                                                         
+                                      |b
+With the Plancherel formula and causality we conclude
+                  Z t                                           Z t
+                              2         2          2     2 6
+                                                                    |ρ̈(τ )|2 + |σ̈(τ )|2 dτ.
+                                                                                        
+                       |ϕ(τ )| + |ψ(τ )| dτ ≤ (e/β) max(t , t )                                                      (6.3)
+                     0                                                             0
+
+Note now that
+                     Z t                     Z t Z τ                      2       Z t         Z τ
+                                                                                         τ3
+                             |ρ(τ )|2 dτ =             (τ − α)ρ̈(α) dα dτ ≤                         |ρ̈(α)|2 dα dτ
+                         0                    0      0                                 0 3     0
+                                             Z t                                                                     (6.4)
+                                                    3 Z t                        Z t
+                                             τ                  2        t4                    2
+                                         ≤               |ρ̈(α)| dα dτ =               |ρ̈(τ )| dτ.
+                                           0 3         0                 12        0
+
+Applying the Cauchy-Schwarz inequality in the last term of (6.2), and using (6.3) and (6.4), proves the result if
+E(0) = 0, f = 0, and g = 0.
+    (d) Denoting the solution of (b) by uΩ and that of part (c) by uΓ , the solution of the general problem is
+given as u = uΩ + uΓ and bounded by |u|2 ≤ 2(|uΩ |2 + |uΓ |2 ). With the estimates of (b) and (c) this gives the
+result.
+
+6.3    Mechanical energy
+Differentiating the first and last equations in (6.1) and eliminating v yields the second-order formulation
+
+                                                −DT Du + DT C1
+                                           ü =                  ψ −C0 ϕ̇ + ḟ −DT g
+                                                         T
+                                        
+                                        ϕ̇              C0 u̇               ρ̇                                       (6.5)
+                                B(∂t )        =                     +               .
+                                        ψ̇        CT1 (Du − C1 ψ)      σ̇ + CT1 g
+
+
+
+
+                                                                    11
+Lemma 6.2. The semi-discrete mechanical energy
+
+                                       H(t) = 21 |u̇(t)|2 + 12 |Du(t) − C1 ψ(t)|2
+
+is bounded along the solutions of (6.1) by
+                                         Z t
+                     H(t) ≤ C(β) H(0) + t     |ḟ (τ ) − DT g(τ )|2 dτ
+                                           0
+                                                        Z t
+                                                                                               
+                                      + max(t2 , t6 )       |ρ̈(τ )|2 + |σ̈(τ ) + CT1 ġ(τ )|2 dτ ,
+                                                                0
+
+for all t > 0. This estimate holds provided ρ(0) = ρ̇(0) = 0, σ(0) = σ̇(0) = 0, and g(0) = 0.
+
+Proof. The proof is similar to that of Lemma 6.1.
+   (a) We take the inner product of the first equation in (6.5) with u̇ and the second with (ϕ̇, ψ̇)T and sum up:
+                                                                               
+                             ϕ̇            ϕ̇                 T         ϕ̇        ρ̇
+                    Ḣ +         , B(∂t )        = (u̇, ḟ − D g) +        ,                  .
+                             ψ̇            ψ̇  Γ
+                                                                        ψ̇    σ̇ + CT1 g    Γ
+
+Integrating and using the positivity property of B(∂t ) (Lemma 4.2) gives that the semi-discrete mechanical
+energy satisfies, for t > 0,
+                                                      Z t                      
+                             H(t) + β min(t−1 , t−3 )        |ϕ(τ )|2 + |ψ(τ )|2 dτ
+                                                       0
+                                           Z t
+                               ≤e2 H(0) +        |(u̇(τ ), ḟ (τ ) − DT g(τ ))|dτ                     (6.6)
+                                                   0
+                                      Z t                                                         
+                                  +         |hϕ̇(τ ), ρ̇(τ )iΓ + hψ̇(τ ), σ̇(τ ) + CT1 g(τ )iΓ |dτ .
+                                       0
+
+While ḟ − DT g poses no problems, the dependence on the boundary perturbations ρ̇ and σ̇ + CT1 g needs to be
+treated in a different way.
+    (b) If we first assume that ρ̇ and σ̇ + CT1 g are zero, then using the Cauchy-Schwarz inequality and the
+Gronwall inequality we obtain the estimate
+
+                                                      t t
+                                                       Z                          
+                              H(t) ≤ e e2 H(0) + e4        |ḟ (τ ) − DT g(τ )|2 dτ .
+                                                      2 0
+
+   (c) By linearity it remains to study the case u(0) = u̇(0) = 0 and ḟ − DT g = 0. We consider the Laplace
+transformed equations:
+
+                                     s2 u
+                                        b = −DT Db u + DT C1 ψ
+                                                             b − sC0 ϕ
+                                                                     b
+                                                     Tb
+                                                                        
+                                    sb
+                                     ϕ            sC0 u               sb
+                                                                       ρ
+                               B(s) b =                   b + sb               .
+                                    sψ       CT1 (Db
+                                                   u − C1 ψ)       σ + CT1 g
+                                                                           b
+
+We take the inner product of the first equation with sb
+                                                      u and the second with (sb   b T and sum up to obtain
+                                                                              ϕ, sψ)
+                                                                               
+                                              sb
+                                               ϕ          sb
+                                                           ϕ           sb
+                                                                        ϕ         sb
+                                                                                   ρ
+                  u|2 + s̄|Db
+               s|sb                 b 2+
+                            u − C1 ψ|             , B(s)         =         ,                 .
+                                             sψb          sψ
+                                                           b
+                                                               Γ
+                                                                       sψ
+                                                                        b      σ + CT1 g
+                                                                              sb       b   Γ
+
+Taking the real part, using the positivity of B(s) on the left-hand side and the triangle inequality on the right-
+hand side we obtain
+                                                    
+                     β min(1, |s|−2 )Re s |b
+                                           ϕ|2 + |ψ|
+                                                  b 2 ≤ |hb ϕ, s2 ρ         b s2 σ
+                                                                  biΓ | + |hψ,   b + sCT1 g
+                                                                                          biΓ |.
+
+Using the Cauchy-Schwarz inequality we obtain for Re s > 1/t
+
+                                     b 2 ≤ β −2 max(t2 , t6 ) |s2 ρ
+                              ϕ|2 + |ψ|                           b|2 + |s2 σ
+                                                                            b + sCT1 g
+                                                                                     b |2 .
+                                                                                         
+                             |b
+
+With the Plancherel formula and causality we conclude
+             Z t                                          Z t
+                        2         2            2      2 6
+                                                              |ρ̈(τ )|2 + |σ̈(τ ) + CT1 ġ(τ )|2 dτ.
+                                                                                               
+                 |ϕ(τ )| + |ψ(τ )| dτ ≤ (e/β) max(t , t )
+                0                                                        0
+
+
+                                                               12
+Using the Cauchy-Schwarz inequality in the last term of (6.6) and
+                                              Z t                          Z t
+                                                                      t4
+                                                    |ρ(τ )|2 dτ ≤                |ρ̈(τ )|2 dτ
+                                                0                     12    0
+
+gives the result if H(0) = 0 and ḟ − DT g = 0.
+     (d) As in the previous proof we conclude to the stated result using linearity and the estimates in (b) and
+(c).
+
+6.4    Boundary functions
+Lemma 6.3. The boundary functions of (6.1) are bounded as
+                   Z t
+                         (|ϕ(τ )|2 + |ψ(τ )|2 )dτ
+                    0
+                                                            Z t                                                 
+                                                    2   6
+                                     ≤ C(β) max(t , t )            |ḟ (τ )|2 + |ġ(τ )|2 + |ρ̈(τ )|2 + |σ̈(τ )|2 dτ,
+                                                             0
+
+for all t > 0. This estimate holds provided that f (0) = 0, g(0) = 0, ρ(0) = ρ̇(0) = 0, and σ(0) = σ̇(0) = 0.
+
+Proof. We separate the three cases (i) u(0) = 0, v(0) = 0, f = 0 and g = 0, (ii) ρ̇ = 0, σ̇ = 0 and g = 0, and
+(iii) all inhomogeneities and initial values vanish except for an arbitrary g.
+     In the case (i) an estimate of the temporal L2 norms of ϕ and ψ is given in (6.3). In the case (ii) such an
+estimate follows from (6.6). It remains to study the case (iii), which is done by an extension of part (c) of the
+proof of Lemma 6.1.
+     We consider the Laplace transformed equations:
+
+                                                       u = −DT v
+                                                      sb        b − C0 ϕ
+                                                                       b
+                                                      sb    u − C1 ψ
+                                                       v = Db       b +gb
+                                                       T 
+                                                     ϕ
+                                                     b      C0 u
+                                                B(s) b =
+                                                                b
+                                                     ψ      CT1 v
+                                                                b
+
+We take the inner product of the first equation with ub , the second with v
+                                                                          b , and the third with (b  b T and sum
+                                                                                                  ϕ, ψ)
+up to obtain                                                  
+                                                   ϕ             ϕ
+                                  u|2 + s|b
+                                          v|2 +
+                                                    b             b
+                                s|b                      , B(s)         = (b
+                                                                           v, gb).
+                                                   ψb            ψb
+                                                                      Γ
+Taking the real part and using Lemma 3.1 we obtain
+                                                        Re s  2                          1
+                               v|2 + β min(1, |s|2 )
+                          Re s|b                              |b
+                                                               ϕ | + | b 2 ≤ Re s|b
+                                                                      ψ|          v |2 +        g|2 .
+                                                                                               |b
+                                                        |s|2                             4Re s
+
+Hence we obtain for Re s > 1/t
+                                             |b      b 2 ≤ β −1 max(t2 , t6 )|sb
+                                              ϕ|2 + |ψ|                        g |2 .
+With the Plancherel formula and causality we conclude
+                          Z t                                             Z t
+                              |ϕ(τ )|2 + |ψ(τ )|2 dτ ≤ β −1 max(t2 , t6 )     |ġ(τ )|2 dτ.
+                                                 
+                                 0                                                              0
+
+Combining the cases (i)–(iii) gives the result.
+
+
+7     Error bound for the spatial semidiscretization
+7.1    Consistency errors
+We denote by PhU and PhV the L2 (Ω)-orthogonal projections onto the finite element spaces Uh and Vh , respectively,
+and by PhΦ and PhΨ the L2 (Γ)-orthogonal projections onto the boundary element spaces Φh and Ψh , respectively.
+We omit the superscripts U, V, Φ, Ψ when they are clear from the context.
+
+
+
+
+                                                                    13
+   We consider the defects obtained when we insert the projected exact solution (Ph u, Ph v, Ph ϕ, Ph ψ) into the
+variational formulation. We obtain, for all for all w ∈ Uh , z ∈ Vh , ξ ∈ Φh , and η ∈ Ψh ,
+                       (Ph u̇, w) = − 12 (Ph v, ∇w) + 21 (∇ · Ph v, w) − 12 hPh ϕ, γwiΓ + (f, w)
+                                     + 21 (∇ · (v − Ph v), w) − 21 (v − Ph v, ∇w)
+                       (Ph v̇, z) = − 12 (Ph u, ∇ · z) + 21 (∇Ph u, z) + 12 hPh ψ, γz · niΓ
+                                 + 21 (∇(u − Ph u), z) − 21 (u − Ph u, ∇ · z)                                  (7.1)
+                                                                
+                         ξ             Ph ϕ             ξ        γPh u
+                            , B(∂t )            = 12         ,
+                         η            Ph ψ              η      −γPh v · n Γ
+                                        Γ                                     
+                              ξ             ϕ − Ph ϕ              ξ         γ(u − Ph u)
+                        −        , B(∂t )                 + 12        ,                    ,
+                              η             ψ − Ph ψ    Γ
+                                                                  η     −γ(v − Ph v) · n Γ
+where the expressions in the second line of each of the three equations represent the consistency errors multiplied
+with the test functions. They are estimated using the following lemmas and the trace inequalities kγwkH 1/2 (Γ) ≤
+CkwkH 1 (Ω) and kγz · nkH −1/2 (Γ) ≤ CkzkH 1 (Ω) .
+Lemma 7.1. In the case of a quasi-uniform triangulation of Ω, there exists a positive constant C such that
+                                kw − Ph wkH 1 (Ω) ≤ Ch|w|H 2 (Ω)        for all w ∈ H 2 (Ω).
+Proof. We denote by Ih the finite element interpolation operator and write
+                                           w − Ph w = (w − Ih w) + (Ih w − Ph w).
+       1
+The H (Ω) norm of the first term is of O(h) by standard finite element theory. The L2 (Ω) norm of the second
+term is O(h2 ) and hence the result follows using an inverse inequality.
+
+Lemma 7.2. There exists a constant C(t) growing at most polynomially with t such that
+                     Z t                              2
+                                    (I − Ph )ϕ(·, τ )
+                           B(∂t )                                              dτ
+                       0           (I − Ph )ψ(·, τ ) H 1/2 (Γ)×H −1/2 (Γ)
+                                     Z t                                                    
+                         ≤ C(t)h2         k∂t2 ϕ(·, τ )k2H 1/2 (Γ) + k∂t2 ψ(·, τ )k2H 3/2 (Γ) dτ,
+                                              0
+
+for any t > 0 and for all ϕ ∈ C ([0, t], H 1/2 (Γ)), ψ ∈ C 2 ([0, t], H 3/2 (Γ)) with ϕ(·, 0) = ∂t ϕ(·, 0) = 0 and
+                                       2
+
+ψ(·, 0) = ∂t ψ(·, 0) = 0.
+
+Proof. We first investigate the action of the blocks of B(s) on the projection errors. By the bounds given in
+Section 3 and by the standard approximation estimates for boundary element spaces we obtain for Re s ≥ σ > 0
+                               ksV (s)(I − Ph )ϕkH 1/2 (Γ) ≤ C(σ)|s|2 kϕ − Ph ϕkH −1/2 (Γ)
+                                                             ≤ C|s|2 hkϕkH 1/2 (Γ) .
+Similar bounds hold for the other blocks, so that
+                                   
+                         (I − Ph )ϕ
+                                                         ≤ C(σ)|s|2 h kϕkH 1/2 (Γ) + kψkH 3/2 (Γ) .
+                                                                                                 
+                 B(s)
+                         (I − Ph )ψ H 1/2 (Γ)×H −1/2 (Γ)
+The result now follows by Plancherel’s formula and causality.
+
+   With the above two lemmas, the consistency errors have been estimated.
+
+7.2    Error bound
+Combining the previous lemmas we obtain the following result.
+Theorem 7.3. Assume that the initial values u(·, 0) and v(·, 0) have their support in Ω. Let the initial values for
+the semi-discretization be chosen as uh (0) = Ph u(0) and vh (0) = Ph v(0), where Ph denotes the L2 (Ω)-orthogonal
+projection onto the finite element spaces. If we assume that the solution of the wave equation (4.9) is sufficiently
+smooth, then the error of the FEM-BEM semi-discretization (5.1) is bounded by
+                    kuh (t) − u(t)kL2 (Ω) + kvh (t) − v(t)kL2 (Ω)3
+                      Z t                                                               1/2
+                                              2                             2
+                    +        kϕh (τ ) − ϕ(τ )kH −1/2 (Γ) + kψh (τ ) − ψ(τ )kH 1/2 (Γ) dτ      ≤ C(t)h,
+                           0
+
+where the constant C(t) grows at most polynomially with t.
+
+
+                                                              14
+Proof. We apply the stability lemmas to the differences uh − Ph u, vh − Ph v, ϕh − Ph ϕ, and ψh − Ph ψ and denote
+the defects in (7.1) by
+                             (fh , w) = − 12 (v − Ph v, ∇w) + 12 (∇ · (v − Ph v), w)
+                                              = (∇ · (v − Ph v), w) − 21 hγ(v − Ph v) · n, γwiΓ ,
+                                                                                                                   (7.2)
+                                      (gh , z) = − 12 (u − Ph u, ∇ · z) + 12 (∇(u − Ph u), z)
+                                              = (∇(u − Ph u), z) − 21 hγ(u − Ph u), γziΓ ,
+for all w ∈ H 1 (Ω), z ∈ (H 1 (Ω))3 , and
+                                                                               
+                                 ρh                ϕ − Ph ϕ          γ(u − Ph u)
+                                       = −B(∂t )              + 21                    .
+                                 σh                ψ − Ph ψ         −γ(v − Ph v) · n
+Translating Lemma 6.1 into the functional analytic setting gives the estimate
+
+                         kuh (t) − Ph u(t)k2L2 (Ω) + kvh (t) − Ph v(t)k2L2 (Ω)3
+                                         Z t                                               
+                                 ≤ C(β) t         kfh (·, τ )k2L2 (Ω) + kgh (·, τ )k2L2 (Ω)3 dτ
+                                             0
+                                                Z t                                                    
+                                         2 6
+                                 + max(t , t )       kρ̈h (·, τ )k2H 1/2 (Γ) + kσ̈h (·, τ )k2H −1/2 (Γ) dτ .
+                                                       0
+
+Similarly Lemma 6.3 translates into
+                   Z t                                                                             
+                        kϕh (·, τ ) − Ph ϕ(·, τ )k2H −1/2 (Γ) + kψh (·, τ ) − Ph ψ(·, τ )k2H 1/2 (Γ) dτ
+                         0
+                                                      Z t                                                   
+                         ≤C(β) max(t2 , t6 )                 k∂t fh (·, τ )k2L2 (Ω) + k∂t gh (·, τ )k2L2 (Ω)3 dτ
+                                                        0
+                                 Z t                                                                    !
+                                                                                                   
+                             +          k∂t2 ρh (·, τ )k2H 1/2 (Γ) + k∂t2 σh (·, τ )k2H −1/2 (Γ)       dτ .
+                                  0
+
+The conditions on the vanishing initial values required in Lemma 6.1 and Lemma 6.3 are satisfied because we
+assumed that the initial data of the wave equation have their support in Ω and because we chose the initial
+values of the space discretization as the appropriate projections of the initial data.
+   Using the estimates of Lemma 7.1 and Lemma 7.2 yields the result.
+
+   We remark that higher-degree finite elements and boundary elements yield correspondingly higher order,
+provided that the solution is sufficiently smooth.
+
+
+8     Stability of the full discretization
+8.1     Setting of the stability analysis
+In this section we study the stability of the fully discrete scheme under the CFL condition
+
+                                                                ∆tkDk ≤ 1                                          (8.1)
+
+and the lower bound on the stabilization parameter
+
+                                                                    α ≥ 1.                                         (8.2)
+
+We remark that the same kind of results can be obtained, for sufficiently large α, under the weaker CFL bound
+∆tkDk ≤ ρ < 2, which becomes arbitrarily close to the optimal CFL condition ∆tkDk < 2 for the problem
+without boundary coupling. The lower bound on α tends, however, to infinity as ρ → 2. When non-orthonormal
+                                                   −1/2     −1/2
+bases are accounted for kDk is substituted by kM1 DM0 k. In the case of shape regular triangulations
+these quantities are asymptotically equivalent. The lower bound on α is on the other hand basis independent.
+    We consider the setting of Section 6.1 and bound the Euclidean norms of the solutions of the perturbed
+discrete scheme
+
+                             vn+1/2       =     vn + 21 ∆t Dun − 12 ∆t C1 ψ n + 12 ∆t gn
+                              un+1        =     un − ∆t DT vn+1/2 − ∆t C0 ϕn+1/2 + ∆t f n+1/2
+                              v   n+1
+                                          =     vn+1/2 + 12 ∆t Dun+1 − 12 ∆t C1 ψ n+1 + 12 ∆t gn+1
+
+
+                                                                      15
+and
+                              n+1/2                                                               !
+                                                                         CT0 ūn+1/2
+                                                                                                             n+1/2 
+                              ϕ                                                                               ρ
+                    B(∂t∆t )                 =                                          n+1/2            +             ,
+                              ψ̄                      CT1 (vn+1/2 − α∆t2 C1 ψ̇                   )            σ n+1/2
+
+                                                  n+1/2                                     n+1/2
+where again ūn+1/2 = 21 (un+1 + un ) and ψ̄        = 21 (ψ n+1 + ψ n ), and ψ̇ = (ψ n+1 − ψ n )/∆t.
+    We will proceed in parallel to Section 6 and transfer the arguments from the semidiscrete to the discrete
+situation, concentrating on the extra difficulties.
+
+8.2    Discrete field energy
+Lemma 8.1. Under conditions (8.1) and (8.2), the discrete field energy
+
+                                       E n = 12 |un |2 + 14 |vn+1/2 |2 + |vn−1/2 |2
+                                                                                             
+
+
+is bounded, at t = n∆t, by
+                                       n 
+                                 t   X                         
+                     E n ≤ C E 0 + ∆t      |f j+1/2 |2 + |gj |2
+                                  2   j=0
+                                                           n 
+                                                           X                                            
+                                   + max(t2 , t6 )∆t          |(∂t∆t )2 ρj+1/2 |2 + |(∂t∆t )2 σ j+1/2 |2 ,
+                                                           j=0
+
+where C is independent of h, ∆t, and n.
+   Since vn = 12 (vn+1/2 + vn−1/2 ), this result also yields a bound of |vn |2 of the same type.
+
+Proof. (a) The recursion for v is conveniently expressed in the midpoint values vn+1/2 only:
+
+                                 vn+1/2 = vn−1/2 + ∆t Dun − ∆t C1 ψ n + ∆t gn .
+
+We take the inner product with 12 v̄n = 14 (vn+1/2 + vn−1/2 ) = 12 vn in this equation, with ūn+1/2 in the equation
+                                                                                                     n+1/2
+for un+1 , with half times v̄n+1 in the equation for vn+1 , and with (ϕn+1/2 , ψ̄                             ) in the boundary equation.
+We sum up the resulting four equations to obtain
+                        1 n+3/2 2
+                        4 |v      | − 14 |vn−1/2 |2 + 12 |un+1 |2 − 21 |un |2
+                        − 12 ∆t(v̄n , Dun − C1 ψ n ) − 12 ∆t(v̄n+1 , Dun+1 − C1 ψ n+1 )
+                                                               n+1/2                 n+1/2         n+1/2
+                           + ∆t(vn+1/2 , Dūn+1/2 − C1 ψ̄            ) + α∆t3 (C1 ψ̇       , C1 ψ̄       )
+                              *            !                           +
+                                     n+1/2                    n+1/2
+                                   ϕ                ∆t      ϕ
+                        + ∆t          n+1/2 , B(∂t )
+                                  ψ̄                        ψ̄
+                        = 21 ∆t(v̄n , gn ) + 12 ∆t(v̄n+1 , gn+1 ) + ∆t(ūn+1/2 , f n+1/2 )
+                                 n+1/2     n+1/2            n+1/2    n+1/2
+                        + ∆thϕ         ,ρ          i + ∆thσ               , ψ̄     i.
+
+Here we note that on setting v̇n = (vn+1/2 − vn−1/2 )/∆t we have
+                                                    n
+                             1      n      n            1
+                             2 ∆t(v̄ , Du − C1 ψ ) + 2 ∆t(v̄
+                                                               n+1
+                                                                   , Dun+1 − C1 ψ n+1 )
+                                                                  n+1/2
+                                  − ∆t(vn+1/2 , Dūn+1/2 − C1 ψ̄         )
+                             = 14 ∆t2 (v̇n+1 , Dun+1 − C1 ψ n+1 ) − 41 ∆t2 (v̇n , Dun − C1 ψ n )
+
+and
+                                         n+1/2             n+1/2
+                              ∆t(C1 ψ̇           , C1 ψ̄           ) = 12 |C1 ψ n+1 |2 − 12 |C1 ψ n |2 .
+
+Hence the first three lines in the above equation can be written as E     e n+1 − E
+                                                                                  e n with the modified discrete field
+energy
+                                e n = 1 |un |2 + 1 |vn+1/2 |2 + |vn−1/2 |2
+                                                                           
+                                E     2          4
+                                       − 14 ∆t2 (v̇n , Dun − C1 ψ n ) + α∆t2 21 |C1 ψ n |2 .
+
+
+
+                                                                    16
+We estimate
+                       (v̇n , Dun − C1 ψ n ) = |Dun − C1 ψ n |2 + (gn , Dun − C1 ψ n )
+                                                               1 n2
+                          ≤ (1 + 12 1 )|Dun − C1 ψ n |2 +        |g |
+                                                              21
+                                                                                1                 1 n2
+                          ≤ (1 + 12 1 )(1 + 12 2 )|Dun |2 + (1 + 12 1 )(1 +     )|C1 ψ n |2 +     |g |
+                                                                               22               21
+with arbitrary 1 , 2 > 0. Under the CFL condition (8.1) we obtain on choosing 1 = 1/4 and 2 = 2/3 that the
+modified discrete energy is bounded from below by
+                   e n ≥ 1 |un |2 + 1 |vn+1/2 |2 + |vn−1/2 |2 + 1 (α − 1)∆t2 |C1 ψ n |2 − 1 ∆t2 |gn |2 .
+                                                             
+                  E       8         4                           2                         2              (8.3)
+Note that the term with ψ n is non-negative for α ≥ 1.
+   We sum from n = 0 to m and note that by the positivity of B(s) from Lemma 3.1 and by the proof of
+Lemma 2.3 we have                     *          !         n+1/2 +
+                                   m
+                                  X      ϕn+1/2        ∆t   ϕ
+                               ∆t           n+1/2 , B(∂t )             ≥ 0.
+                                         ψ̄                 ψ̄
+                                  n=0
+We then have
+                                           m
+                                           X                              m−1
+                                                                          X
+                         em − E
+                              e 0 ≤ ∆t         00
+                         E                          |v̄n | · |gn | + ∆t          |ūn+1/2 | · |f n+1/2 |
+                                           n=0                             n=0
+                                                                                                                      (8.4)
+                                           m−1
+                                                                                       n+1/2
+                                           X
+                                                       n+1/2         n+1/2                              n+1/2
+                                                                                                                
+                                    + ∆t            |ϕ         | · |ρ        | + |ψ̄           | · |σ           | ,
+                                            n=0
+
+where the double prime on the first sum indicates that the first and last term are taken with the factor 21 .
+   (b) If we first assume that all ρn and σ n are zero, then using the Cauchy-Schwarz inequality and Young’s
+inequality, and finally the discrete Gronwall inequality, we obtain the estimate at t = n∆t,
+                                                                                 
+                                                        n 
+                                   e n ≤ e E     t
+                                             e 0 + ∆t
+                                                       X                        
+                                   E                        |f j+1/2 |2 + |gj |2  .
+                                                  2    j=0
+
+   (c) By linearity it remains to study the case E 0 = 0 and all f n+1/2 = 0 and gn = 0. As is usual in the stability
+analysis of difference and multistep methods (see, e.g., [13] and [19, Chap. V]), we consider the equations for the
+generating power series
+                                             ∞
+                                             X                    X∞
+                                     u
+                                     b (ζ) =    un ζ n , v
+                                                         b (ζ) =      vn+1/2 ζ n ,
+                                              n=0                           n=0
+where n is an exponent only on ζ and a time superscript else. We have, omitting the argument ζ in u
+                                                                                                  b, v
+                                                                                                     b , etc.,
+and letting s = δ(ζ)/∆t for brevity,
+                            ζ −1 − 1
+                                     u
+                                     b =          −DT v
+                                                      b − C0 ϕ
+                                                             b
+                               ∆t
+                               1−ζ
+                                     v
+                                     b =           u − C1 ψ
+                                                  Db      b
+                                ∆t !                                                        !
+                                                              CT0 u
+                                                                                                     
+                                  ϕb                              b̄                                 ρ
+                            B(s) b̄    =                                                        +       .
+                                                                                                     b
+                                                                       −1
+                                  ψ                  C1 v − α∆t C1 C1 ζ ∆t−1 ψ
+                                                      Tb       2 T           b                       σ
+                                                                                                     b
+
+where
+                                     b̄ = 12 (ζ −1 + 1)b
+                                     u                 u,               b̄ = 1 (ζ −1 + 1)ψ.
+                                                                        ψ    2
+                                                                                         b
+We now use the energy method on the system for the generating power series.! We take the inner product with
+                                                                               ϕ
+b̄ in the first equation, with 12 (1 + ζ)b
+                                                                               b
+u                                         v in the second equation, and with b̄ in the third equation. We sum
+                                                                               ψ
+up and take the real part to obtain
+                                                                  *     !           !+
+                              |ζ −1 |2 − 1 2 1 − |ζ|2 2               ϕ
+                                                                      b          ϕ
+                                                                                 b
+                                           |b
+                                            u| +         |b
+                                                          v| + Re     b̄ , B(s) ψ
+                                   2∆t             2∆t                ψ          b̄
+                                                                                      Γ
+                                                              
+                                 1       −1       ∗                 1      −1 2         b2
+                             + 2 Re (ζ − ζ) v    b (Dbu − C1 ψ) + 2 α∆t(|ζ | − 1)|C1 ψ|
+                                                             b
+
+                            = Re hb  biΓ + Re hψ,
+                                  ϕ, ρ            b iΓ .
+                                               b̄ σ
+
+
+                                                                17
+Using the equation for v
+                       b , the first term in the second line can be rewritten as
+
+                                         |ζ −1 |2 − 1     ζ
+                                                      Re     ∆t2 |Db      b 2.
+                                                                   u − C1 ψ|
+                                             2∆t         1−ζ
+Here we note that
+                                                        ζ    1
+                                                  Re       ≥− ,               |ζ| < 1,
+                                                       1−ζ   2
+and under condition (8.1),
+                                            2
+                                        1
+                                        2 ∆t |Db
+                                               u − C1 ψ|     u|2 + ∆t2 |C1 ψ|
+                                                      b 2 ≤ |b             b 2.
+
+With condition (8.2) we thus obtain, for |ζ| < 1,
+                               *      !              !+
+                                   ϕb            ϕb
+                            Re      b̄ , B(s) ψ         ≤ Re hb  biΓ + Re hψ,
+                                                              ϕ, ρ            b iΓ ,
+                                                                           b̄ σ
+                                   ψ              b̄
+                                                                   Γ
+
+and Lemma 3.1 gives us
+                                                  Re s  2           
+                              β min(1, |s|2 )           |b
+                                                         ϕ | + | b̄ 2 ≤ |hb
+                                                                 ψ|          biΓ | + |hψ,
+                                                                          ϕ, ρ            b iΓ |.
+                                                                                       b̄ σ
+                                                  |s|2
+Using the Cauchy-Schwarz inequality
+                                                                                        −1
+                       |hb  biΓ | ≤ β2 min(1, |s|2 )Re s|s−1 ϕ
+                         ϕ, ρ                                b |2 + 2β
+                                                                     1
+                                                                       min(1, |s|2 )Re s      ρ|2
+                                                                                            |sb
+
+we obtain for Re s ≥ 1/t
+                                    |b      b̄ 2 ≤ β −2 max(t2 , t6 ) |s2 ρ
+                                     ϕ|2 + |ψ|                            b|2 + |s2 σ
+                                                                                    b |2 .
+                                                                                        
+
+For s = δ(ζ)/∆t we have Re s ≥ 1/t if |ζ| = ρ with ρ = e−µ∆t for a µ = 1/t + O(∆t). With the Parseval formula
+on the circle |ζ| = ρ and causality we conclude, at t = n∆t,
+                             n                                    
+                                                         j+1/2 2
+                             X
+                                   |ϕj+1/2 |2 + |ψ̄            |                                                   (8.5)
+                             j=0
+                                                           n 
+                                                           X                                                 
+                             ≤ 2(e/β)2 max(t2 , t6 )               |(∂t∆t )2 ρj+1/2 |2 + |(∂t∆t )2 σ j+1/2 |2 .
+                                                           j=0
+
+We now return to the bound (8.4), where we use a Cauchy-Schwarz inequality on the right-hand side and insert
+the above bound to obtain
+                                                         n 
+                                                         X                                             
+                           e n ≤ C max(t2 , t6 )∆t
+                           E                                |(∂t∆t )2 ρj+1/2 |2 + |(∂t∆t )2 σ j+1/2 |2
+                                                         j=0
+
+(d) By linearity, combining the estimates of (b) and (c) and recalling (8.3) gives the stated result.
+
+8.3    Discrete mechanical energy
+In the following we denote u̇n+1/2 = (un+1 − un )/∆t, ḟ n = (f n+1/2 − f n−1/2 )/∆t, etc., and as previously,
+                              n+1/2
+ūn+1/2 = 21 (un+1 + un ), ψ̄       = 12 (ψ n+1 + ψ n ).
+Lemma 8.2. The discrete mechanical energy
+                                                                                            n+1/2 2
+                                   H n+1/2 = 21 |u̇n+1/2 |2 + 12 |Dūn+1/2 − C1 ψ̄                 |
+
+is bounded at t = (n + 1/2)∆t by
+                                                  n
+                                                tX j
+                            H n+1/2 ≤ C H 1/2 +       |ḟ − DT gj |2
+                                                2 j=0
+                                                   n
+                                                   X                                                          
+                                          2   6
+                                                          |(∂t∆t )2 ρ̇j |2 + |(∂t∆t )2 (σ̇ + CT1 g)j |2
+                                                                                                          
+                               + max(t , t )                                                                   ,
+                                                   j=0
+
+where C is independent of h, ∆t, and n.
+
+
+                                                                       18
+Proof. (a) We use a reformulation of the method. Like in the passage from the first-order formulation to the
+second-order formulation in the temporally continuous case, we eliminate the variables v in the equation. This
+gives us
+               un+1 − 2un + un−1 = −∆t2 DT (Dun − C1 ψ n ) − ∆t2 C0 ϕ̇n − ∆t2 DT gn + ∆t2 ḟ n .
+                                                 ˙ n = (ψ̄ n+1/2 − ψ̄ n−1/2 )/∆t = (ψ n+1 − ψ n−1 )/(2∆t) and
+Differencing the boundary equation yields, with ψ̄
+   n    n+1     n−1
+ū˙ = (u    −u      )/(2∆t),
+                          n
+                                                      CT0 ū˙ n                        ρ̇n
+                                                                                            
+                          ϕ̇
+                 B(∂t∆t ) ˙      =                                         n  +
+                          ψ̄          CT1 (Dun − C1 ψ n ) − α∆t2 CT1 C1 ψ̈        CT1 gn + σ̇ n
+          n
+with ψ̈ = (ψ n+1 − 2ψ n + ψ n−1 )/∆t2 , and ρ̇n = (ρn+1/2 − ρn−1/2 )/∆t and σ̇ n = (σ n+1/2 − σ n−1/2 )/∆t. We
+note that
+                         n+1/2
+                    1
+                    2 (u̇      + u̇n−1/2 ) = (ūn+1/2 − ūn−1/2 )/∆t = (un+1 − un−1 )/(2∆t)
+          ¯ n = ū˙ n . We take the inner product with u̇
+and hence u̇                                                                                              ˙ n ) in the
+                                                       ¯ n in the interior equation, and with 1 ∆t(ϕ̇n , ψ̄
+                                                                                              2
+boundary equation. We note
+                                                      1
+                              (ū˙ n , ün )   =         (u̇n+1/2 + u̇n−1/2 , u̇n+1/2 − u̇n−1/2 )
+                                                     2∆t
+                                                      1
+                                                          |u̇n+1/2 |2 − |u̇n−1/2 |2 ,
+                                                                                   
+                                               =
+                                                     2∆t
+
+                                                        ˙ n , Dun − C ψ n )
+                                          (Dū˙ n − C1 ψ̄             1
+                                              1                   n+1
+                                          =      (Du n+1
+                                                           − C1 ψ     , Dun − C1 ψ n )
+                                            ∆t
+                                                   1
+                                                − (Dun − C1 ψ n , Dun−1 − C1 ψ n−1 ),
+                                                  ∆t
+and
+                                  ˙ n , CT C ψ̈ i =  n        1         n+1/2 2         n−1/2 2
+                                hψ̄      1  1                    |C1 ψ̇      | − |C1 ψ̇      | ).
+                                                              ∆t
+Summing all up and setting
+
+                 e n+1/2 = 1 |u̇n+1/2 |2 + (Dun+1 − C1 ψ n+1 , Dun − C1 ψ n ) + α∆t2 |C1 ψ̇ n+1/2 |2
+                 H         2
+
+we obtain
+                                                                             n 
+                                                          ϕ̇n
+                                                                 
+                                                                
+                            e n+1/2 − H
+                                      e n−1/2 + ∆t                       ∆t    ϕ̇
+                            H                             ˙ψ̄ n , B(∂t ) ψ̄    ˙
+                                                                             ˙ n , CT gn+1 + σ̇ n i.
+                                 ¯ n , ḟ n − DT gn ) + ∆thϕ̇n , ρ̇n i + ∆thψ̄
+                            = ∆t(u̇                                                             1
+
+Under the CFL condition (8.1) we estimate, according to the formula ab = 14 (a + b)2 − 41 (a − b)2 ,
+
+                              (Dun+1 − C1 ψ n+1 , Dun − C1 ψ n )
+                                                             n+1/2 2       ∆t2                   n+1/2 2
+                              = |Dūn+1/2 − C1 ψ̄                   | −        |Du̇n+1/2 − C1 ψ̇      |
+                                                                            4
+                                                             n+1/2 2                                  n+1/2 2
+                              ≥ |Dūn+1/2 − C1 ψ̄                   | − 13 |u̇n+1/2 |2 − ∆t2 |C1 ψ̇         | ,
+
+so that
+                   e n+1/2 ≥ 1 |u̇n+1/2 |2 + |Dūn+1/2 − C1 ψ̄ n+1/2 |2 + (α − 1)∆t2 |C1 ψ̇ n+1/2 |2 .
+                   H                                                                                                       (8.6)
+                             6
+
+Note that the term with ψ̇ is non-negative for α ≥ 1.
+    We sum from n = 0 to m and note that by the positivity property of B(s) from Lemma 3.1 and by Lemma
+2.3
+                                       m  n                 n 
+                                      X       ϕ̇          ∆t    ϕ̇
+                                   ∆t          ˙n  ,  B(∂ t  )   ˙     ≥ 0.
+                                      n=0
+                                              ψ̄                ψ̄
+Hence,
+                                               m                                                                     
+                                                                                                  ˙ n , CT gn + σ̇ n i .
+                                               X
+                  e m+1/2 − H
+                  H         e 1/2 ≤ ∆t                    ¯ n , ḟ n − DT gn ) + hϕ̇n , ρ̇n i + hψ̄
+                                                         (u̇                                             1                 (8.7)
+                                               n=0
+
+
+                                                                      19
+   (b) If we first assume that all terms ρ̇n and CT1 gn + σ̇ n are zero, then using the Cauchy-Schwarz inequality
+and Young’s inequality, and finally the discrete Gronwall inequality, we obtain the estimate at t = n∆t,
+                                                                                  
+                                                               n
+                                  e n+1/2 ≤ e H        t
+                                                e 1/2 + ∆t
+                                                              X
+                                 H                                |ḟ j − DT gj |2  .
+                                                        2     j=0
+
+
+    (c) By linearity it remains to study the case where u0 = 0, u1 = 0, and all ḟ n − DT gn = 0. As in part (c)
+of the previous proof, we use the energy technique on the transformed equation. The generating power series
+satisfy the equations
+                      ζ −1 − 2 + ζ
+                                   b = −DT (Db
+                                   u          u − C1 ψ)
+                                                     b − C0 ϕḃ
+                           ∆t2
+                                !                                             !                                          !
+                             ϕ
+                             ḃ                       CT0 ū
+                                                          ḃ                                                      ρ
+                                                                                                                  ḃ
+                      B(s) ḃ =                                                 +                                      ḃ ,
+                             ψ̄      CT1 (Db      b − α∆t2 CT C1 ζ −1 −2+ζ
+                                           u − C1 ψ)                       ψ)
+                                                                           b                                  ḃ + CT1 g
+                                                                                                              σ
+                                                              1     ∆t2
+
+where s = δ(ζ)/h and
+                                                     −1
+                                            ḃ = ζ      −ζ    ζ −1 − ζ b
+                                            ū             u
+                                                           b,
+                                                         ψ̄ =          ψ.
+                                                          ḃ
+                                                      2∆t       2∆t
+                                                                           !
+                                                                        ϕ
+                                                                        ḃ
+We take the inner product with ū in the interior equation and with ḃ in the boundary equation, sum up
+                                  ḃ
+                                                                        ψ̄
+and take the real part. This gives
+                                                    *      !           !+
+                         2     ζ −1 − 2 + ζ ḃ 2        ϕ
+                                                        ḃ          ϕ
+                                                                    ḃ
+                            Re              ū + Re     ḃ , B(s) ḃ
+                        ∆t        ζ −1 − ζ              ψ̄          ψ̄
+                                                                         −1
+                         +
+                             1
+                                 Re (ζ −1 − ζ) |Db      b 2 + α∆t2 2 Re ζ − 2 + ζ |C1 ψ|
+                                                 u − C1 ψ|                            b2
+                           2∆t                                    ∆t      ζ −1 − ζ
+                         = hϕ, ḃ + hψ̄,
+                            ḃ ρi        σ + CT1 gi.
+                                      ḃ ḃ      ḃ
+
+For |ζ| < 1 we have
+                                            ζ −1 − 2 + ζ
+                                       Re                > 0,                 Re (ζ −1 − ζ) > 0,
+                                               ζ −1 − ζ
+and hence we conclude, by the same arguments as at the end of part (c) of the proof of Lemma 8.1, that
+                                n                         
+                                                  ˙ j |2
+                                X
+                          ∆t          |ϕ̇j |2 + |ψ̄
+                                j=0
+                                                                n
+                                                                X
+                          ≤ 2(e/β)2 max(t2 , t6 )∆t                    |(∂t∆t )2 ρ̇j |2 + |(∂t∆t )2 (σ̇ + CT1 ġ)j |2 .
+                                                                                                                     
+                                                                j=0
+
+We return to the bound (8.7), where we use a Cauchy-Schwarz inequality on the right-hand side and insert the
+above bound to obtain
+                                                               n
+                                                               X
+                       e n+1/2 ≤ C max(t2 , t6 )∆t                    |(∂t∆t )2 ρ̇j |2 + |(∂t∆t )2 (σ̇ + CT1 ġ)j |2 .
+                                                                                                                    
+                       H
+                                                               j=0
+
+(d) By linearity, combining the estimates of (b) and (c) and recalling (8.6) gives the stated result.
+
+8.4    Boundary functions
+Lemma 8.3. The boundary functions are bounded at t = n∆t by
+                          n
+                                                    j+1/2 2
+                          X
+                                (|ϕj+1/2 |2 + |ψ̄              | )
+                          j=0
+                                               n−1
+                                               X                                                         
+                          ≤ C max(t2 , t6 )            |ḟ j |2 + |ġj+1/2 |2 + |ρ̈j+1/2 |2 + |σ̈ j+1/2 |2 ,
+                                                j=0
+
+where C is independent of h, ∆t, and n.
+
+
+                                                                       20
+Proof. We separate the three cases (i) u0 = 0, v0 = 0, f j+1/2 = 0 and gj = 0, (ii) ρj+1/2 = 0, σ j+1/2 = 0 and
+gj = 0, and (iii) all inhomogeneities and initial values vanish except for arbitrary gj . In the case (i) an estimate
+                                            j+1/2
+of the temporal `2 norms of ϕj+1/2 and ψ̄          is given in (8.5). In the case (ii) such an estimate follows from
+(8.7). The case (iii) is proved by an extension of part (c) of the proof of Lemma 8.1, similar to the proof of
+Lemma 6.3.
+
+
+9    Error bound for the full discretization
+We proceed in the same way as for the semidiscretization in Section 7. We first rewrite the fully discrete
+                                                                   n+1/2         n+1/2                        n+1/2
+equations in their variational formulation: find unh ∈ Uh , vhn , vh     ∈ Vh , ϕh     ∈ Φh , ψhn ∈ Ψh (and ψ̄h     =
+1    n+1     n          n+1/2   1     n+1     n
+2 (ψ h   + ψ h ) and ψ̇ h     = ∆t (ψ h   − ψh  )) such that
+                       n+1/2
+                  2
+                  ∆t (vh     − vhn , zh ) = − 21 (unh , ∇ · zh ) + 12 (∇unh , zh ) + 12 hψhn , γzh · niΓ
+                       n+1                       n+1/2                    n+1/2               n+1/2
+                  1
+                  ∆t (uh   − unh , wh ) = − 12 (vh     , ∇wh ) + 21 (∇ · vh     , wh ) − 12 hϕh     , γwh iΓ
+                                                                + (f (tn+1/2 ), wh )
+                  2    n+1    n+1/2
+                           − vh     , zh ) = − 12 (un+1 , ∇ · zh ) + 12 (∇un+1 , zh ) + 12 hψhn+1 , γzh · niΓ   (9.1)
+                  ∆t (vh                            h                      h
+                         h        i      
+                       ξh       ∆t   ϕh n+1/2                  n+1/2            n+1/2
+                           , B(∂t )               = 21 hξh , γuh     iΓ − 12 hγvh     · n, ηh iΓ
+                       ηh            ψ̄h        Γ
+                                                                             n+1/2
+                                                                − α∆t2 hψ̇h          , ηh iΓ
+for all wh ∈ Uh , zh ∈ Vh , ξh ∈ Φh , and ηh ∈ Ψh .
+    We consider the defects obtained when we insert the projected exact solution (Ph u, Ph v, Ph ϕ, Ph ψ) into the
+variational formulation of the fully discrete scheme. Instead of Ph v(tn+1/2 ) we insert Ph ven+1/2 with ven+1/2 =
+v(tn+1/2 ) − 18 ∆t2 v̈(tn+1/2 ), chosen such that ven+1/2 = v(tn ) + 21 ∆t v̇(tn ) + O(∆t3 ) and v(tn+1 ) = ven+1/2 +
+1                      3
+2 ∆t v̇(tn+1 ) + O(∆t ) if the solution is temporally sufficiently smooth, as a simple Taylor expansion shows. This
+gives, for all zh ∈ Vh ,
+                       2
+                          (Ph ṽ n+1/2 − Ph v(tn ), zh ) = − 12 (Ph u(tn ), ∇ · zh ) + 12 (∇Ph u(tn ), zh )
+                       ∆t
+                                                           + 21 hPh ψ(tn ), γzh · niΓ + (dnh , zhn )
+with the defect
+                                                   2                                   
+                                   dnh = gh (tn ) +  Ph ṽ n+1/2 − v(tn ) − 21 ∆tv̇(tn ) ,
+                                                  ∆t
+in which the first term was defined in the consistency error of the semidiscretization, see (7.2) and (7.1), and the
+second term is O(∆t2 ) in the L2 (Ω)-norm provided that the solution is temporally sufficiently smooth.
+    The arising defects in the further formulas of (9.1) then also consist of terms that are already present in the
+defects of the semidiscretization, see (7.1), and additional terms that are O(∆t2 ) in the case of a temporally
+smooth solution. For the interior equations this is obtained from Taylor expansion, and for the boundary
+equations it follows from the known error bound (2.4) of convolution quadrature [24]. We thus have O(h + ∆t2 )
+consistency errors in the appropriate norms. With the discrete stability lemmas from Section 8 applied to the
+                                        n+1/2
+errors unh −Ph u(tn ), vhn −Ph v(tn ), ϕh     −Ph ϕ(tn+1/2 , and ψhn −Ph ψ(tn ) we then obtain, by the same arguments
+as for the semidiscrete case in the proof of Theorem 7.3, the following error bound for the full discretization.
+Theorem 9.1. Assume that the initial values and the inhomogeneity of the wave equation (4.9) have their
+support in Ω. Let the initial values for the semi-discretization be chosen as uh (0) = Ph u(0) and vh (0) = Ph v(0),
+where Ph denotes the L2 (Ω)-orthogonal projection onto the finite element spaces. If the solution of the wave
+equation is sufficiently smooth, then the error of the FEM & BEM & leapfrog & convolution quadrature full
+discretization (9.1), under the CFL condition (8.1) and with the stability parameter satisfying (8.2), is bounded
+at t = n∆t by
+                  kunh − u(t)kL2 (Ω) + kvhn − v(t)kL2 (Ω)3
+                                                                                                   1/2
+                          n−1
+                          X j+1/2                                     j+1/2
+                  + ∆t       kϕh       − ϕ(tj+1/2 )k2H −1/2 (Γ) + kψ̄h     − ψ(tj+1/2 )k2H 1/2 (Γ) 
+                            j=0
+
+                   ≤ C(t)(h + ∆t2 ),
+where the constant C(t) grows at most polynomially with t.
+
+
+                                                                 21
+References
+ [1] Abboud, T., Joly, P., Rodrı́guez, J., Terrasse, I.: Coupling discontinuous Galerkin methods and retarded
+     potentials for transient wave propagation on unbounded domains. J. Comput. Phys. 230(15), 5877–5907
+     (2011).
+ [2] Alpert, B., Greengard, L., Hagstrom, T.: Nonreflecting boundary conditions for the time-dependent wave
+     equation. J. Comput. Phys. 180(1), 270–296 (2002).
+ [3] Bamberger, A., Duong, T.H.: Formulation variationnelle pour le calcul de la diffraction d’une onde acous-
+     tique par une surface rigide. Math. Methods Appl. Sci. 8(4), 598–608 (1986)
+ [4] Bamberger, A., Ha-Duong, T.: Formulation variationelle espace-temps pour le calcul par potentiel retardé
+     d’une onde acoustique. Math. Meth. Appl. Sci. 8, 405–435 (1986)
+ [5] Banjai, L.: Multistep and multistage convolution quadrature for the wave equation: Algorithms and exper-
+     iments. SIAM J. Sci. Comput. 32(5), 2964–2994 (2010)
+ [6] Banjai, L., Lubich, C., Melenk, J.M.: Runge-Kutta convolution quadrature for operators arising in wave
+     propagation. Numer. Math. 119(1), 1–20 (2011).
+ [7] Banjai, L., Sauter, S.: Rapid solution of the wave equation in unbounded domains. SIAM J. Numer. Anal.
+     47(1), 227–249 (2008/09).
+ [8] Berenger, J.P.: A perfectly matched layer for the absorption of electromagnetic waves. J. Comput. Phys.
+     114(2), 185–200 (1994).
+ [9] Chappell, D.J.: A convolution quadrature Galerkin boundary element method for the exterior Neumann
+     problem of the wave equation. Math. Methods Appl. Sci. 32(12), 1585–1608 (2009).
+[10] Engquist, B., Majda, A.: Absorbing boundary conditions for the numerical simulation of waves. Math.
+     Comp. 31(139), 629–651 (1977)
+[11] Gander, M.J., Schädle, A.: The pole condition: a Padé approximation of the Dirichlet to Neumann operator.
+     In: Domain decomposition methods in science and engineering XIX, Lect. Notes Comput. Sci. Eng., vol. 78,
+     pp. 125–132. Springer, Heidelberg (2011)
+[12] Grote, M.J., Keller, J.B.: Nonreflecting boundary conditions for time-dependent scattering. J. Comput.
+     Phys. 127(1), 52–65 (1996).
+[13] Gustafsson, B., Kreiss, H.-O., Oliger, J.: Time dependent problems and difference methods. John Wiley &
+     Sons, New York, 1995.
+[14] Ha-Duong, T.: On retarded potential boundary integral equations and their discretization.       In:
+     M. Ainsworth, P. Davies, D. Duncan, P. Martin, B. Rynne (eds.) Computational Methods in Wave Propa-
+     gation, vol. 31, pp. 301–336. Springer, Heidelberg (2003)
+[15] Ha-Duong, T., Ludwig, B., Terrasse, I.: A Galerkin BEM for transient acoustic scattering by an absorbing
+     obstacle. Int. J. Numer. Meth. Engng 57, 1845–1882 (2003)
+[16] Hackbusch, W., Kress, W., Sauter, S.A.: Sparse convolution quadrature for time domain boundary integral
+     formulations of the wave equation. IMA J. Numer. Anal. 29(1), 158–179 (2009)
+[17] Hagstrom, T.: Radiation boundary conditions for the numerical simulation of waves. In: Acta numerica,
+     1999, Acta Numer., vol. 8, pp. 47–106. Cambridge Univ. Press, Cambridge (1999).
+[18] Hagstrom, T., Mar-Or, A., Givoli, D.: High-order local absorbing conditions for the wave equation: exten-
+     sions and improvements. J. Comput. Phys. 227(6), 3322–3357 (2008).
+[19] Hairer, E., Wanner, G., Solving Ordinary Differential Equations II. Stiff and Differential-Algebraic Problems.
+     Springer, 1996.
+[20] Hairer, E., Lubich, C., Wanner, G.: Geometric numerical integration illustrated by the Störmer–Verlet
+     method. Acta Numerica 2003, 399–450.
+[21] Herglotz, G.: Über Potenzreihen mit positivem, reellen Teil im Einheitskreis. In G. Herglotz, Gesammelte
+     Schriften. Vandenhoeck & Ruprecht, Göttingen (1979) (1911)
+[22] Jiao, D., Lu, M., Michielssen, E., Jin, J.M.: A fast time-domain finite elementboundary integral method
+     for electromagnetic analysis. IEEE Trans. Antennas and Propagation 49, 1453–1461 (2001)
+[23] Laliena, A.R., Sayas, F.J.: Theoretical aspects of the application of convolution quadrature to scattering of
+     acoustic waves. Numer. Math. 112(4), 637–678 (2009)
+[24] Lubich, C.: On the multistep time discretization of linear initial-boundary value problems and their bound-
+     ary integral equations. Numer. Math. 67, 365–389 (1994)
+
+
+                                                        22
+[25] Lubich, C., Schädle, A.: Fast convolution for nonreflecting boundary conditions. SIAM J. Sci. Comput.
+     24(1), 161–182 (2002).
+[26] Monegato, G., Scuderi, L., Stanić, M.: Lubich convolution quadratures and their application to problems
+     described by space-time BIEs. Numerical Algorithms 56, 405–436 (2011).
+[27] Q. Chen P. Monk, X.W., Weile, D.: Analysis of convolution quadrature applied to the time-domain electric
+     field integral equation. Commun. Comput. Phys. 11, 383–399 (2012)
+[28] Ruprecht, D., Schädle, A., Schmidt, F., Zschiedrich, L.: Transparent boundary conditions for time-
+     dependent problems. SIAM J. Sci. Comput. 30(5), 2358–2385 (2008).
+
+
+
+
+                                                     23
+

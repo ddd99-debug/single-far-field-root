@@ -1,0 +1,13 @@
+# Required final-packet carry-forward
+
+Updated 2026-10-10T18:41Z. These are evidence requirements, not mathematical conclusions.
+
+The final delivery/INPUT_SNAPSHOT and DEPENDENCY_GRAPH must bind the frozen standard-source supplement review_packets/standard_sources_20261010T1701Z/. Its CHECKSUMS.sha256 has SHA-256 aaecda0bff3a660195dc4a90553b65f20c42bb6e8be22e1c45d1d61354648b6f. All 28 covered files passed readback hashing at freeze. Copy the directory unchanged, or explicitly link and include it in the archive manifest; do not silently omit it because the accepted fact external_refs is empty.
+
+For fact 4438cebb4584682f the audit and STANDARD_SOURCE_AUDIT_REVIEW.md jointly supply the spectral theorem, Radon–Nikodym, density and limit statements, consulted locations and applicability checks. Preserve the original accepted bytes, actual submit responses, full verify logs, traces and predecessor readbacks. Preserve the Hunter full-PDF archival limitation. The second accepted fact has its own external audit.
+
+Preserve BOTH native-helper exceptions, including the original source-helper cancellation response and the fresh real targeted raw status responses for both trees. Their results are advice/source work only; neither is one of the two required fresh final reviewers. The Pharos replacement source audit is also not a full final review. Ops supplies the sanitized historical start/control events.
+
+The six-result whole-stage mathematics packet is frozen at review_packets/final_math_20261010T1801Z/, manifest SHA-256 2cc3599d78ba339f6c44c70513be6734935f7df530b45553fa38047878b3430d (47 files). Required fresh independent full reviews by NEW Pharos sub8/sub9 are COMPLETE, with the explicit detector reading note and administrative-state-exposure qualification. No carrying mathematical byte changed. Formalization NOT_FORMALIZED; expert review NOT_DONE; general CB/SC UNRESOLVED; novelty not assessed. See FINAL_REVIEW_ACTORS.json and reviews/RESOLUTION.md.
+
+Final delivery assembly contains the unchanged standard-source supplement, exact six-result mathematics packet, complete statement/proof concatenations, acceptance/full-trace evidence, both native exceptions, actual independent reports and resolution, full supplied inputs, final mathematical checkpoint, fresh human report/PDF, fidelity advice and runtime reading note. All author/helper/reporter tasks are complete. Main is performing the final manifest/readback before atomically publishing delivery/ and FINAL_READY.json. The latter will record actual paths/hash and the remaining ops-owned archive/push/remote readback and real Goal pause/project shutdown. No such external operation is claimed complete by local preparation.

@@ -1,0 +1,1 @@
+The final gm_add attempt returned isError=true, Error executing tool gm_add. No successful global-memory ID is claimed. Complete MAIN32 is preserved locally and in the exact final exports. No mathematical status changes.

@@ -1,0 +1,1123 @@
+Manuscript submitted to                                                                Website: http://AIMsciences.org
+AIMS’ Journals
+Volume X, Number 0X, XX 200X                                                                                 pp. X–XX
+
+
+
+
+    A HYBRID METHOD FOR INVERSE SCATTERING FOR SOUND-SOFT
+                       OBSTACLES IN R3
+
+
+                                            P EDRO S ERRANHO
+                               Institut für Angewandt und Numerische Mathematik
+                                                University of Göttingen
+                                                   Lotzestr. 16-18
+                                              37083, Göttingen, Germany
+                                                          and
+                                  CEMAT, Instituto Superior Técninco, Portugal
+
+
+
+          A BSTRACT. We present a hybrid method to numerically solve the inverse acoustic sound-
+          soft obstacle scattering problem in R3 , given the far-field pattern for one incident direction.
+          This method combines ideas of both iterative and decomposition methods, inheriting ad-
+          vantages of each of them, such as getting good reconstructions and not needing a forward
+          solver at each step. A related Newton method is presented to show convergence of the
+          method and numerical results show its feasibility.
+
+1. Introduction. Non-destructive obstacle detection through low-frequency wave propa-
+gation motivates several mathematical and numerical problems with applications such as
+radar, sonar or medical imaging. In particular, confining ourselves to time-harmonic acous-
+tic scattering, we are interested in numerical methods to reconstruct unaccessible impene-
+trable scattering obstacles within a homogeneous background from the knowledge of the
+incident field and the corresponding scattered field at large distances (far-field pattern).
+    Given an open bounded obstacle D ⊂ R3 with an unbounded and connected comple-
+ment and given an incident field ui , the direct scattering problem consists of finding the
+total field u = ui + us as the sum of the known incident field ui and the scattered field us
+such that both the Helmholtz equation
+                                        ∆u + k 2 u = 0 in R3 \D                                                (1.1)
+with wave number k > 0 and the Dirichlet boundary condition
+                                            u = 0 on Γ := ∂D                                                   (1.2)
+are satisfied. An obstacle satisfying the above boundary condition is called sound-soft.
+   To ensure well-posedness, at infinity one needs to impose the Sommerfeld radiation
+condition                            s             
+                                      ∂u          s
+                             lim r         − iku = 0, r = |x|                              (1.3)
+                            r→∞        ∂r
+with the limit satisfied uniformly in all directions. Then it is known (e.g. [7, Ch.2]) that the
+solution us has an asymptotic behaviour of the form
+                               eik|x|
+                                                     
+                                                       1
+                     us (x) =           u∞ (x̂) + O           , |x| → ∞,
+                                |x|                   |x|
+
+   2000 Mathematics Subject Classification. 35R30, 78A46.
+   Key words and phrases. Inverse Scattering Problem, Sound-soft Obstacle, Numerical Method.
+
+
+                                                         1
+2                                        AIM SCIENCES
+
+
+where x̂ = x/|x|. The function u∞ is called the far-field pattern and is defined on the unit
+sphere Ω. By Rellich’s lemma the scattered field us is uniquely determined by its far-field
+pattern.
+   The inverse problem that we are interested in is the following: Given an incident field ui
+and the corresponding far-field pattern u∞ , determine the position and shape of the obsta-
+cle D. This problem is non-linear in the sense that the scattered field depends non-linearly
+on the obstacle and its is also ill-posed in the sense that the determination of D does not
+depend continuously on the far-field pattern. In this way, every numerical method to solve
+the inverse problem must take these two difficulties into account.
+
+   Several methods have been use to numerically solve this inverse scattering problem and
+they can be classified roughly in three classes: iterative methods, decomposition methods
+and sampling methods. We will focus on regularized iterative methods and decomposition
+methods, since they are the ”parents” of the hybrid method we will consider throughout
+this paper. For details on sampling methods we refer to [3, 5, 25]
+   Newton iterative methods appeared in the beginning of the 80’s. These methods pose
+the inverse problem as an ill-posed operator equation and then solve it by regularized New-
+ton iterations. For instance, for a single fixed incident field ui , the solution to the direct
+scattering problem defines the operator
+                                         F : γ 7→ u∞                                      (1.4)
+that maps the boundary γ of some obstacle onto the far-field corresponding to scattering by
+that obstacle. In this sense, given the far-field pattern u∞ , the inverse problem is equivalent
+to finding the solution to the nonlinear and ill-posed operator equation
+                                         F (Γ) = u∞                                       (1.5)
+for the unknown boundary Γ. Regularized Newton iterations applied to (1.5) have been
+broadly studied. Their idea is to linearize (1.5) based on the Fréchet differentiability of the
+operator F (see [12, 24]), solve the linearized ill-posed equation through a regularization
+method and iterate this procedure. Due to the ill-posedness of F 0 regularization is required
+in each iteration step. As the Fréchet derivative F 0 is characterized in terms of the solution
+to a direct problem, the main drawback of this method is that it requires a forward solver
+to be used at each iteration step, which is costly in terms of computations. A reasonable
+initial guess is also needed to start the iterations. As for the theoretical background, the
+convergence proofs for these methods are not yet completely satisfactory, though there has
+been some progress in that matter (see [13, 14]).
+    As an alternative approach appearing on the second half of the 80’s, decomposition
+methods take care of the ill-posedness and the nonlinearity of the inverse scattering prob-
+lem separately (see Kirsch and Kress [17] or Potthast’s point source method [23]). Their
+idea is the following: In a first ill-posed step the total field u is reconstructed from the
+given far-field pattern u∞ . Then, in a second step, one tries to find the boundary Γ as the
+location where the boundary condition (1.2) is satisfied in a least squares sense or just by
+plotting |u|. This second step is clearly non-linear. Though these methods do not need the
+solution to the forward problem, the reconstructions obtained are not as accurate as those
+obtained by Newton’s iterations. As for the theoretical background, these methods are usu-
+ally compared with a minimization problem (see [7, sec.5.4]) but there is a gap between
+the theory and the implementation of the methods.
+    Recently methods that could recover both the obstacle and the impedance at its boundary
+where also developed, with representatives in each of the three classes mentioned (see [2,
+20, 28, 29]).
+                       A HYBRID METHOD FOR INVERSE SCATTERING IN R3                          3
+
+
+    In the meantime several other methods were suggested to solve the inverse scattering
+problem (see [3, 7, 8, 19, 27] for details on the state of the art), always trying to get good
+reconstructions with small computational cost and needing only few input data. In the next
+sections, the hybrid method will be suggested as a good compromise between these three
+aspects. This method is based in [18], where it was suggested to combine ideas of both iter-
+ative and decomposition methods in order to create an iterative method using as background
+idea analytic continuation of the total field. In this sense this new method is called hybrid.
+The same idea was applied to an inverse boundary value problem in potential theory [4] and
+to inverse scattering for sound-soft cracks [21] and for sound-hard obstacles [22]. Later this
+method was also extended to scattering for shape and impedance [29], recovering both the
+obstacle and the unknown impedance on its boundary. This new method does not need
+a forward solver and the accuracy of the reconstructions is as satisfactory as for Newton
+iterations, provided the initial guess is close enough to the exact boundary. In this paper we
+present a new approach for a convergence proof and we also describe the implementation
+of this method in R3 .
+
+   This paper is organized as follows. In the next section we will briefly show the procedure
+to solve the direct scattering problem through an integral representation of the solution, in
+order to introduce some concepts that will be important later when solving the inverse
+problem. In section 3 we will present the hybrid method to numerically solve the inverse
+problem for the Dirichlet boundary condition in R3 . In section 4 we will prove convergence
+of the hybrid method under some assumptions by relating it to a Newton method. Finally
+we will present the numerical implementation and some numerical results in section 5.
+
+
+2. The Direct Problem. In this section we will show a procedure to solve the direct scat-
+tering problem via integral representation of the solution, following [7]. In this way we will
+introduce some concepts and ideas that are important later for the inverse problem. We are
+looking for a solution us to
+                           ∆us + k 2 us = 0,       x ∈ R3 \D,                            (2.1)
+                                                 u = 0, x ∈ Γ,                           (2.2)
+                                              ∂ us
+                                                         
+                                    m−1
+                                                        s
+                            lim r    2             − iku = 0,                            (2.3)
+                           r→∞                ∂r
+where the total field u is the sum of the scattered field us and the given incident field ui .
+The boundary Γ of the open domain D is considered to be C 2 –smooth and connected.
+In this way, we represent the solution us by a combined single-and double-layer potential
+over Γ
+                       Z                          
+                             ∂ Φ(x, y)
+              us (x) =                 − iηΦ(x, y) ϕ(y)ds(y), x ∈ R3 \Γ
+                         Γ     ∂ν(y)
+with density ϕ ∈ C(Γ). By the properties of the layer potentials, a combined single-and
+double-layer representation for the solution of the exterior Dirichlet problem is always
+possible (see [7]). Note that by the properties of the fundamental solution
+                                                   eik |x−y|
+                                    Φ(x, y) :=
+                                                  4π|x − y|
+the layer potentials satisfy the Helmholtz equation (2.1) in R3 \D and the Sommerfeld
+radiation condition (2.3).
+4                                         AIM SCIENCES
+
+
+   By the jump relations and the boundary condition, the density ϕ is given by the unique
+solution to the well-posed integral equation (see [7])
+                            ϕ
+                              + (KΓ − iηSΓ ) ϕ = −ui on Γ,
+                            2
+where the single-layer operator over some closed C 2 –smooth surface γ is given by
+                                     Z
+                       (Sγ ϕ)(x) =      Φ(x, y)ϕ(y)ds(y), x ∈ γ,                     (2.4)
+                                      γ
+and the double-layer operator is given by
+                                    Z
+                                       ∂ Φ(x, y)
+                     (Kγ ϕ)(x) =                 ϕ(y)ds(y),     x ∈ γ.                   (2.5)
+                                     γ ∂ν(y)
+Then, by the asymptotics of the layer potentials we would get that the far-field pattern of us
+would be given by
+                                  u∞ = F∞,Γ ϕ on Ω,
+where F∞,γ := (K∞,γ − iηS∞,γ ) and the single and double far-field layer operators are
+given respectively by
+                                         Z
+                                      1
+                 (S∞,γ ϕ)(x̂) :=            e−ikx̂·y ϕ(y)ds(y), x̂ ∈ Ω                   (2.6)
+                                     4π γ
+                                            ∂ e−ikx̂·y
+                                         Z
+                                      1
+                (K∞,γ ϕ)(x̂) :=                        ϕ(y)ds(y), x̂ ∈ Ω.                (2.7)
+                                     4π γ ∂ν(y)
+To numerically solve the problem we used a Galerkin method [11], whose numerical im-
+plementation is described in detail in [9].
+
+3. The Hybrid Method. In this section we will consider the hybrid method for the numer-
+ical solution of the inverse obstacle scattering problem with Dirichlet boundary condition.
+This means that the solution us to the direct problem satisfies (2.1)–(2.3). Again the total
+field u is the sum of the given incident field ui and the scattered field us . The goal is to
+recover the domain D from the knowledge of the far-field pattern u∞ for one incident plane
+wave ui (x) = eikx·d , |d| = 1.
+    At the n–iteration of the hybrid method, let γn , parameterized by zn , be the current
+approximation to the boundary Γ. Having the first step in mind, one wants to reconstruct
+the scattered field us . Therefore, assuming that k 2 is not an interior Dirichlet eigenvalue
+of the negative Laplacian, we can represent the scattered field us as a single layer potential
+over γn (see [6, thm. 3.30]), that is,
+                                Z
+                       us (x) =     Φ(x, y) ϕ(y)ds(y), x ∈ Rm \γn ,                      (3.1)
+                                γn
+
+with density ϕ ∈ C(γn ).
+Remark 1. We choose a single-layer representation because it leads to a simpler numerical
+implementation. Indeed, for a combined single-and double-layer representation, a proper
+numerical treatment to compute the trace of the normal derivative is still open. The main
+drawback of this single layer representation is that the condition on the wave number k is
+needed and can not be guaranteed a priori for the successive approximations γn .
+   Actually one also needs that the scattered field us can be analytically extended up to γn .
+Due to analyticity of the single layer potential in Rm \γn , it is clear that if the previous
+assumption does not hold, then the previous representation would not make sense for the
+cases where γn ∩ D 6= ∅. Therefore we will assume the following continuation principle.
+                       A HYBRID METHOD FOR INVERSE SCATTERING IN R3                           5
+
+
+Assumption 3.1 (Analytic Continuation Principle). The solution us to the direct problem
+of scattering by D can be analytically extended as a solution to the Helmholtz equation in
+a neighbourhood of the boundary Γ of D.
+Remark 2. If the boundary Γ is analytic, then assumption 3.1 holds (see [10]).
+   In this way, assuming that γn is sufficiently close to Γ, the representation (3.1) is valid.
+By the asymptotics of the single layer potential, the density ϕ must satisfy the far-field
+equation
+                                   Sγn ,∞ ϕ = u∞ in Ω                                     (3.2)
+with the far-field operator Sγ,∞ : C(γ) → C(Ω) given by
+                                     Z
+                                   1
+                       Sγ,∞ ϕ =        e−ikx̂·y ϕ(y)ds(y),        x̂ ∈ Ω.
+                                  4π γ
+The previous operator is compact since it has a continuous kernel, so for numerical pur-
+poses (3.2) must be replaced by a regularized equation. Moreover, if the far-field pattern
+contains noise, then equation (3.2) might not even have a solution, since the right hand
+side may lie outside the range of the operator. In this way it only makes sense to speak
+about a regularized solution. In order to show that a regularization scheme is applica-
+ble one needs to show that the operator Sγn ,∞ is injective. We will consider the opera-
+tor Sγ,∞ : L2 (γ) → L2 (Ω) since we need an Hilbert space setting and refer to [7] for the
+proof.
+Theorem 3.2. Assume that k 2 is not an interior Dirichlet eigenvalue of the negative Lapla-
+cian with respect to the open bounded domain Dγ with boundary γ. Then the single far-
+field layer operator Sγ,∞ : L2 (γ) → L2 (Ω) is injective and has dense range.
+   Using the well-established Tikhonov regularization, we replace (3.2) by
+                          αn I + Sγ∗n ,∞ Sγn ,∞ ϕ(n) = Sγ∗n ,∞ u∞
+                                               
+                                                                                         (3.3)
+solving it with respect to ϕ(n) for some regularization parameter αn > 0 that decreases
+exponentially with n. The scattered field us can now be approximated by
+                                Z
+                     usn (x) :=    Φ(x, y) ϕ(n) ds(y), x ∈ Rm \γn .               (3.4)
+                                    γn
+
+and using the jump relations (e.g. [7]) we also get the approximations for us and its exterior
+normal derivative ∂us /∂ν on γn given by
+                      usn (x)   =    (Sγn ϕ(n) )(x),   x ∈ γn ,                          (3.5)
+
+                    ∂ usn               1
+                          (x) = − ϕ(n) + (Kγ∗n ϕ(n) )(x), x ∈ γn ,                        (3.6)
+                     ∂ν                 2
+respectively. This settles the first step of the method.
+   For the second step, we define the operator G that, for a fixed analytic field u, maps the
+parameterization z of the contour γ to the exterior trace of the field u over γ, that is,
+                                         G : z 7→ u ◦ z.
+If the field u is the total field, then in order to find the position of the boundary of the
+obstacle D as the location where the boundary condition is satisfied, we want to find the
+solution to
+                                           G(z) = 0.
+6                                        AIM SCIENCES
+
+
+In the spirit of a Newton method we now linearize the previous equation around the current
+approximation zn and solve the linearized equation
+                               G(zn ) + G0 (zn )h = 0     in X                           (3.7)
+with respect to the shift h. In the next theorem we characterize the Fréchet derivative of G.
+We will consider closed surfaces γ given by
+                                    γ = {z(t) : t ∈ X}
+where the parameterization domain is X := [0, π] × [0, 2π] and the parameterization z :
+X → R3 is considered to be such that γ is C 2 –smooth.
+Theorem 3.3. The operator G : C 2 (X) → C(X) is Fréchet differentiable and the Fréchet
+derivative is given by
+                             G0 (z)h = (grad u ◦ z) · h.
+Proof. By Taylor’s formula, the Fréchet differentiability of G is a direct consequence of
+the analyticity of u and the C 2 –smoothness of z. Moreover, from the Taylor formula for u
+one gets for each t ∈ X that
+              u z(t) + h(t) = u z(t) + grad u z(t) · h(t) + O |h(t)|2 ,
+                                                                         
+
+as ||h||∞ → 0. Therefore by definition of G we have
+                  ||G(z + h) − G(z) − (grad u ◦ z) · h||∞ = O(||h||2∞ )
+as ||h||∞ → 0 and by definition of the Fréchet derivative one has the result.
+
+    With this characterization, equation (3.7) can be rewritten in the following way
+                             (grad u ◦ zn ) · h = −u ◦ z in X.
+In this way, at each iteration n we approximate us by usn obtained in the first step of the
+iteration and solve
+                  (grad usn + grad ui ) ◦ zn · h = − usn + ui ◦ z in X
+                                                            
+                                                                                      (3.8)
+with respect to h in a least squares sense, obtaining the new approximation γn+1 parame-
+terized by zn+1 = zn + h. Note that we use the jump relations (3.5) and (3.6) to compute
+the terms involved, namely using the decomposition
+                                               ∂u
+                               grad u|γn = ν         + ∇t u,                             (3.9)
+                                               ∂ν γn
+where ∇t u represents the surface gradient of u. In the spirit of a iterative method, we now
+repeat the two steps until some stopping criterion is fulfilled. The details on the numerical
+implementation will be given in section 5.
+Remark 3. In the initial Kirsch and Kress method [17], no iteration on the surface γ was
+made, since γ was not seen has an approximation to Γ. In fact, the surface γ had a role of an
+auxiliary surface to recover the total field u. Then one would obtain a linearized equation
+similar to (3.8) that was solved iteratively using always the fixed field obtained in the first
+step. In this way it was of crucial importance that the approximation (3.4) was defined
+over Γ and so one needed the assumption that γ is inside D. The way the hybrid method
+was constructed eliminates this need because both u and its derivatives are evaluated at
+each step only over the current approximation γn .
+                         A HYBRID METHOD FOR INVERSE SCATTERING IN R3                         7
+
+
+   The hybrid method is closer to a decomposition method than to a Newton method. It
+does not need a forward solver and also separates the ill-posedness from the non-linearity
+of the problem into two steps in each iteration. The previous remark clarifies the changes
+made to a particular decomposition method - the Kirsch and Kress method [17] - in order
+to allow it to be iterated, reviving it with a more competitive version. Moreover, the hybrid
+method is more effective than the Kirsch and Kress method in the sense that it gets better
+reconstructions (as we will see in section 5), being able to compete with approximations
+obtained by the usual regularized Newton method. In this way, this method provides a good
+compromise between data required, computational costs and numerical accuracy.
+
+4. A Related Newton Method. In this section we will establish a local convergence result
+for the hybrid method as an alternative approach to the usual comparison to a minimization
+problem as presented in [21, 29]. We will follow the same procedure for a convergence
+proof as in [26] with differences in the considered operators. In [26] the convergence anal-
+ysis is done for the boundary data to far-field pattern operator (1.4), or in other words, for
+the usual Newton method applied to the operator that maps the boundary to the far-field
+pattern of the corresponding scattered wave. In this work we are interested in a different
+operator that is related to the hybrid method. We will define the hybrid method as a point-
+wise iterative scheme and derive its convergence under some assumptions. We assume the
+domain to be star-shaped, that is, the boundary is of the form
+            Γ = {z∗ (θ, φ) = r∗ (x̂(θ, φ)) x̂(θ, φ) | r : Ω → R3 , (θ, φ) ∈ X}.          (4.1)
+for a radial parameterization r∗ ∈ C 2 (Ω) where
+                           x̂(θ, φ) = (sin θ cos φ, sin θ sin φ, cos θ),                 (4.2)
+for (θ, φ) ∈ X = [0, π] × [0, 2π], but a proof can be carried out for a general-shaped and
+sufficiently smooth domain.
+
+4.1. Noise free data. For a first analysis, we assume that the given far-field data u∞ is
+noise free.
+   Considering star-shaped domains as in (4.1), let rn be the radial parameterization to
+the current approximation γn and let r∗ be the radial parameterization to the solution Γ
+to the inverse problem. The first step of the hybrid method consists of reconstructing the
+scattered field. To do so, we assume that the solution u∗ to the forward problem can be an-
+alytically extended (possibly through the interior of D) up to γn , as referred in the analytic
+continuation principle 3.1. Then it is possible to represent us as a combined layer potential
+over γn
+                     Z                            
+             s              ∂ Φ(x, y)                  (n)
+            u (x) =                   − iηΦ(x, y) ϕ∗ (y)ds(y), x ∈ Rm \γn
+                      γn      ∂ν(y)
+               (n)
+with density ϕ∗      being the unique solution to the far-field equation
+                                                (n)
+                                       Fγn ,∞ ϕ∗      = u∞                               (4.3)
+where again Fγ,∞ = (Kγ,∞ − iηSγ,∞ ).
+Remark 4. We just used a combined single-and double-layer representation to get rid
+of the assumption that k 2 is not an interior eigenvalue of the negative Laplacian of the
+successive approximations γn . With this last assumption, a single-layer representation
+could be carried out in exactly the same way.
+8                                         AIM SCIENCES
+
+
+   Therefore, at each step n the reconstructed total field represented as a combined layer
+potential over γn coincides with the true solution u∗ to the forward problem, as well as its
+trace and normal trace on the boundary, respectively, given by
+                                                   (n)
+                                 u∗ = ui + Lγn ϕ∗         on γn                             (4.4)
+and
+                            ∂ u∗    ∂ ui          (n)
+                                 =       + N γn ϕ ∗         on γn ,                         (4.5)
+                            ∂ν       ∂ν
+where the operators involved are defined as
+                               Lγ    =    (I/2 + Kγ − iηSγ ),
+
+                              Nγ     =    (iηI/2 + Tγ − iηKγ∗ ).
+   Using the hybrid method for the Dirichlet case, we end up at each step with the linearized
+equation
+                               (u∗ + grad u∗ · h)|γn = 0,
+that for star-shaped domains with some abuse of notation h(x̂) = h x̂ reduces to
+                                              
+                                        ∂ u∗
+                                   u∗ +      h      = 0.
+                                        ∂ x̂     γn
+
+We now assume that the radial derivatives do not vanish in a small closed neighbourhood U
+of Γ, that is,
+                                        ∂ u∗
+                                                >0                                   (4.6)
+                                        ∂ x̂ γ
+for γ ∈ U . For continuous radial derivatives the condition (4.6) implies there exists
+an  > 0 such that
+                                       ∂ u∗
+                                               ≥ 4                                  (4.7)
+                                        ∂ x̂ γ
+for γ ∈ U .
+Remark 5. One needs to justify that the previous assumption is not artificial and makes
+sense in practise. In [1, pp.360], it is shown that for scattering by a sound-soft sphere
+with radius a in R3 considering plane wave incidence with direction d = (0, 0, −1), the
+normal derivative of the corresponding total field u measured over the same sphere is given
+explicitly by
+                                                          ∞
+       1 ∂u                  1 ∂u                    i X                   Pn (cos θ)
+              (a x̂(θ, φ)) =      (a x̂(θ, φ)) = −           (−i)n (2n + 1) (1)
+       k ∂ x̂                k ∂ν                  (ka)2 n=0               hn (ka)
+                                             (1)
+for x̂(θ, φ) given as in (4.2) and where hn holds for a spherical Bessel function of the
+first kind and order n (e.g. [7, sec.2.4]). Plots of |1/k ∂u/∂ x̂| (see [1, fig.10.2] or figure 1)
+for several values of ka show numerically that the radial derivative on the surface does
+not vanish. Therefore, by continuous dependence of the total field u on the scatterer, we
+conclude that for domains close to a sphere it makes sense to make the assumption (4.6).
+However, the value of |1/k ∂u/∂ x̂| gets smaller in the shadow region as ka increases and
+assumption (4.7) might not hold for large obstacles or high frequency.
+    Then, the linearized equation can be written pointwise as
+                                          .          
+                                                ∂ u∗
+                                  h = − u∗                 .                                (4.8)
+                                                 ∂ x̂   γn
+                       A HYBRID METHOD FOR INVERSE SCATTERING IN R3                          9
+
+
+
+
+                      F IGURE 1. Plot of |1/k ∂u/∂ x̂| in terms of θ.
+
+
+Note that the quantity on the left-hand side of the previous equation is real-valued, while
+the quantity on the right hand side might be complex-value. Therefore, the shift might be
+computed for numerical purposes by
+                                           .          
+                                                 ∂ u∗
+                                h = −Re u∗                                            (4.9)
+                                                  ∂ x̂   γn
+
+In this case we have that (4.7) must be replaced by
+                                                
+                                          ∂ u∗
+                                    Re              > 4,                              (4.10)
+                                          ∂ x̂ γ
+which is still covered by a similar argument to remark 5 for low frequency.
+Remark 6. Another possibility is to consider
+                          .                    .      
+                      1               ∂ u∗           ∂ u∗
+               h=−         Re u∗             + Im u∗            .                      (4.11)
+                      2               ∂ x̂           ∂ x̂    γn
+
+This is a more natural way since one fits both the real and imaginary parts when trying to
+find the zeros. In this case we would have that (4.7) must be replaced by
+                                                           
+                              ∂ u∗                     ∂ u∗
+                         Re            > 4, Im                 > 4.               (4.12)
+                              ∂ x̂ γ                   ∂ x̂ γ
+In order to keep the notation shorter we will continue the analysis for (4.9). One should
+have in mind that all the estimates obtained also hold for this last case (4.11) just by using
+the property that the C–norm of a complex function is greater than or equal to the C–norm
+of its real or imaginary part.
+   Therefore the update is obtained by the iterative scheme
+                                               .          
+                                                     ∂ u∗
+                            rn+1 = rn − Re u∗                   ,                      (4.13)
+                                                      ∂ x̂   γn
+10                                          AIM SCIENCES
+
+
+where we recall that u∗ is the true solution to the forward problem with scatterer D. Note
+that given an analytic initial guess r0 , at each step the updated approximation rn+1 is still
+analytic, due to the analyticity of u∗ .
+   By Taylor’s Formula we have pointwisely that
+                                         ∂ u∗
+                u ∗ ◦ rn − u ∗ ◦ r∗ −         ◦ rn (rn − r∗ ) = O(|rn − r∗ |2 )
+                                         ∂ x̂
+and by the boundary condition, as u∗ |Γ = 0, we get
+                                 ∂ u∗
+                      u∗ |γn −        |γ (rn − r∗ )   = O(||rn − r∗ ||2 ).
+                                 ∂ x̂ n             ∞
+
+In this way we obtain
+                                            .∂u 
+                                                    ∗
+          rn+1 − r∗     = rn − Re u∗             − r∗
+                                       ∂ x̂   γn
+                                                       .          
+                                        ∂ u∗                  ∂ u∗
+                        = Re (rn − r∗ )         − u∗ |γn                 .
+                                        ∂ x̂ γn               ∂ x̂ γn
+which implies that
+                                              C
+                                 ||rn+1 − r∗ || ≤||rn − r∗ ||2
+                                              4
+showing that (4.13) converges (superlinearly) to the solution in a small neighbourhood U
+of Γ.
+
+4.2. Noisy data. If the far-field data uδ∞ ∈ L2 (Ω) has noise with magnitude δ, that is,
+
+                                     ||uδ∞ − u∞ ||L2 (Ω) < δ                           (4.14)
+
+then (4.3) in general has no solution. Therefore we look for a regularized solution to (4.3),
+that is,
+                                         (n)
+                                        ϕα   := Rn,α uδ∞                               (4.15)
+where Rn,α is a regularization scheme for Fγ−1
+                                            n ,∞
+                                                 . As before we apply Tikhonov regular-
+ization, that is,
+                                                    −1 ∗
+                        Rn,α = αI + Fγ∗n ,∞ Fγn ,∞       Fγn ,∞ .                (4.16)
+Therefore the iterative scheme (4.13) must be replaced by
+                                                 .∂u 
+                                                       n,α
+                           rn+1 = rn − Re un,α                                         (4.17)
+                                                     ∂ x̂  γn
+
+where
+
+                             un,α |γn = ui |γn + Lγn Rn,α uδ∞ ,                        (4.18)
+
+                        ∂ un,α      ∂ ui
+                                  =         + Dγn Rn,α uδ∞ .                           (4.19)
+                          ∂ x̂ γn   ∂ x̂ γn
+and
+                            Dγ : ϕ 7→ x̂ · (ν Nγ ϕ + ∇τ Lγ ϕ)
+                                                                  γ
+                             A HYBRID METHOD FOR INVERSE SCATTERING IN R3                         11
+
+                     ∂ usn,α
+                              
+        (n)
+maps ϕα into          ∂ x̂               . In R3 , we consider the operators
+                                    γn
+
+                                          Fγ,∞ : H 3 (γ) → L2 (Ω),                           (4.20)
+                                                    3          3
+                                            Lγ : H (γ) → H (γ),                              (4.21)
+                                                    3          2
+                                            Nγ : H (γ) → H (γ),                              (4.22)
+                                                    3             2
+                                            Dγ : H (γ) → H (γ),                              (4.23)
+that by Sobolev’s imbedding theorems and the mapping properties of the layer potentials
+(see [16]) are bounded for a C 4,α –smooth surface γ and in particular for analytic bound-
+aries.
+   As the operator F∞,γn is injective and has dense range (see [7, 15]), in R3 it makes
+sense to consider the regularization operator
+                                              Rn,α : L2 (γ) → H 3 (γ)
+as defined in (4.16). In this way, it is clear that the exterior trace un,α |γn ∈ H 3 (γn ) and also
+that the exterior normal trace (∂un,α /∂ x̂) |γn ∈ H 2 (γn ). Therefore we can consider (4.24)
+in a pointwise sense, since for a contour γ ∈ R3 by the Sobolev imbedding theorems
+the H 2 (γ)–norm is stronger than the C(γ)–norm. However, unlike in the no noise case,
+by (4.17) even if rn is analytic the update rn+1 is just in H 2 (Ω). In this way, one needs
+extra regularization so that the operators (4.20)– (4.23) remain bounded in the considered
+spaces for the next Newton step. Having this in mind, we redefine the iterative method as
+                                                        .∂u 
+                                                              n,α
+                             r̃n+1 = rn − Re un,α                                             (4.24)
+                                                            ∂ x̂      γn
+
+and rn+1 = Q(r̃n+1 ), where Q : C(Ω) → C 4,α (Ω) maps r̃n+1 to a quasi-solution rn+1
+with constraint C0 , that is,
+                                   ||r̃n+1 − rn+1 ||C(Ω) ≤ ||r̃n+1 − r||C(Ω)
+for all r ∈ C 4,α (Ω) with ||r||C 4,α (Ω) ≤ C0 . We will assume as a priori knowledge
+that ||r∗ ||C 4,α (Ω) ≤ C0 .
+Remark 7. In practise, one does not follow the procedure of finding a quasi-solution at
+each step. Instead, one finds the best approximation to r̃n+1 in some sufficiently smooth
+finite dimensional approximation space.
+   We are now in a position to head for the convergence result. We start by establishing the
+estimate
+                                                             (n)
+    ||un,α − u∗ ||C(γn )           = ||Lγn ϕ(n)
+                                            α − Lγn ϕ∗ ||C(γn )
+                                                            (n)
+                                   ≤      ||Lγn || ||ϕ(n)
+                                                      α − ϕ∗ ||C(γn )
+                                                                               (n)   (n)
+                                   ≤ ||Lγn || ||Rn,α (uδ∞ − u∞ ) + Rn,α L∞γn ϕ∗ − ϕ∗ ||C(γn )
+                                                                                      
+                                                                   (n)     (n)
+                                   ≤ C ||Rn,α ||δ + ||Rn,α L∞    ϕ
+                                                              γn ∗     − ϕ ∗   ||C(γn ) .
+
+For Tikhonov regularization, picking α(δ) → 0 such that
+                                                δ2
+                                                    → 0, for δ → 0
+                                               α(δ)
+we have that (see thm.4.13 in [7])
+                                            ||un,α − u∗ ||C(γn ) ≤ ξ1 (δ)                    (4.25)
+12                                       AIM SCIENCES
+
+
+where ξ1 (δ) is monotonously decreasing and ξ1 (δ) → 0 as δ → 0. By a similar argument
+we can conclude that
+        ∂ un,α    ∂ u∗                    (n)         (n)
+                −              ≤ ||Dγn ϕα     − Dγn ϕ∗ ||C(γn )
+          ∂ x̂    ∂ x̂ C(γn )
+                                                                                     
+                                                                (n)     (n)
+                               ≤ C̃ ||Rn,α ||δ + ||Rn,α L∞ γn ϕ ∗   − ϕ ∗   ||C(γ n )
+
+and again similarly we conclude that
+                                 ∂ un,α   ∂ u∗
+                                        −                 ≤ ξ2 (δ)                     (4.26)
+                                   ∂ x̂   ∂ x̂   C(γn )
+
+such that ξ2 (δ) is monotonously decreasing and ξ2 (δ) → 0 as δ → 0. Note that if (4.7)
+holds, than for a sufficiently small closed neighbourhood U of Γ and a sufficiently small δ
+we have
+                                        ∂ un,α
+                                                  ≥ 2                               (4.27)
+                                          ∂ x̂ γ
+for γ ∈ U.
+    As the method involves regularization, a stopping rule is of major importance to estab-
+lish convergence of the method.
+Definition 4.1 (Stopping Rule). Given noisy data uδ∞ fulfilling (4.14) we stop the iterative
+scheme (4.24) if two successive approximations satisfy
+                                 ||rn+1 − rn ||C(Ω) ≤ C1 (δ)                           (4.28)
+                4ξ1 (δ)
+where C1 (δ) = −2ξ 2 (δ)
+                          .
+  Note that the stopping rule gets more strict as δ decreases, since C1 (δ) → 0 as δ → 0.
+When the stopping criterion is fulfilled, we establish by definition rδ := rn+1 .
+Theorem 4.2 (Convergence). Let Γ be analytic and assume that (4.27) holds. Then the
+iterative scheme (4.24) with a regularization scheme satisfying (4.25) and (4.26) with a
+stopping rule (4.28) is locally convergent, in the sense that
+                              ||rδ − r∗ ||C(Ω) → 0,       δ → 0.
+Proof. As compared to the noise free data, the proof must be changed in the following way.
+We start by noting that by definition of a quasi-solution, since the solution r∗ is assumed to
+be analytic (and therefore r∗ ∈ C 4,α (Ω)) we have
+            ||rn+1 − r∗ ||C(Ω)    ≤    ||rn+1 − r̃n+1 ||C(Ω) + ||r̃n+1 − r∗ ||C(Ω)
+                                  ≤ 2 ||r̃n+1 − r∗ ||C(Ω) .
+We also have that
+                                  .∂u 
+                                      n,α
+      r̃n+1 − r∗    = rn − Re un,α           − r∗
+                                     ∂ x̂ γn
+
+                                                           .            
+                                                   ∂ un,α         ∂ un,α
+                    =    Re −un,α |γn + (rn − r∗ )
+                                                     ∂ x̂ γn        ∂ x̂ γn
+                           
+                                                   ∂ u∗
+                    =    Re −u∗ |γn − (r∗ − rn )           + (u∗ − un,α )|γn
+                                                   ∂ x̂ γn
+                                                     .                 
+                                       ∂ un,α   ∂ u∗             ∂ un,α
+                         +(rn − r∗ )          −
+                                         ∂ x̂   ∂ x̂    γn         ∂ x̂ γn
+                       A HYBRID METHOD FOR INVERSE SCATTERING IN R3                          13
+
+
+and therefore by Taylor’s formula and by (4.25) and (4.26) we get
+     ||rn+1 − r∗ ||C(Ω)    ≤ 2 ||r̃n+1 − r∗ ||C(Ω)
+
+                                 1                                                     
+                           ≤        C||rn − r∗ ||2C(Ω) + ξ2 (δ)||rn − r∗ ||C(Ω) + ξ1 (δ)
+                                 
+where C is a constant depending on the solution u∗ .
+   In order to estimate the error on the (n + 1)–approximation in terms of the error on
+the n–approximation, we want to explore under which conditions we have
+         1                                                       ||r − r ||
+                                                                         n    ∗ C(Ω)
+            C||rn − r∗ ||2C(Ω) + ξ2 (δ)||rn − r∗ ||C(Ω) + ξ1 (δ) <                    .
+                                                                            2
+Defining β := /2−ξ2 (δ), that is positive for a sufficiently small δ, by the solution formula
+for quadratic equations we have
+                 p                                               p
+            β − β 2 − 4Cξ1 (δ)                              β + β 2 − 4Cξ1 (δ)
+                                     < ||rn − r∗ ||C(Ω) <                         .
+                      2C                                              2C
+Therefore, by Taylor’s expansion of the square root function around β, for a sufficiently
+small fixed δ one concludes that if
+                                4ξ1 (δ)                           − 2ξ2 (δ)
+                   C1 (δ) =               < ||rn − r∗ ||C(Ω) <                           (4.29)
+                               − 2ξ2 (δ)                             4C
+we get
+                                                   ||rn − r∗ ||C(Ω)
+                            ||rn+1 − r∗ ||C(Ω) ≤                    .                    (4.30)
+                                                          2
+This shows that for a sufficiently small δ, we have that (4.30) holds for a starting value in
+some neighbourhood of Γ, as long as rn satisfies (4.29). In order to justify the choice for
+the stopping criterion, we note that under (4.29) we have that
+               ||rn+1 − rn ||C(Ω)     = ||rn+1 − r∗ − (rn − r∗ )||C(Ω)
+                                      ≥  ||rn − r∗ ||C(Ω) − ||rn+1 − r∗ ||C(Ω)
+                                          1
+                                     ≥      ||rn − r∗ ||C(Ω)
+                                          2
+and therefore if the stopping criterion (4.28) is satisfied then rn would be the last iteration
+to satisfy (4.29) since
+                               ||rn − r∗ ||C(Ω)
+           ||rn+1 − r∗ ||C(Ω) ≤                 ≤ ||rn+1 − rn ||C(Ω) ≤ C1 (δ)
+                                       2
+and further convergence could not be guaranteed. Therefore, by definition of rδ one gets
+                               ||rδ − r∗ ||C(Ω) ≤ C1 (δ) → 0
+as δ → 0 and the proof is finished.
+   This result proves convergence of the hybrid method for the Dirichlet case under cer-
+tain assumptions, taking into account the iterative procedure and the linearization of the
+second step unlike the minimization problem approach in [21, 29]. However, some of the
+assumptions need further work. Assumption (4.6) still requires a rigorous theoretical proof,
+though its validity can be supported in some cases in low frequency, as for domains close
+to spheres (see remark 5). This approach also requires more smoothness on the boundary,
+needing to be analytic (or at least C 4,α -smooth, which is a very artificial space). Another
+drawback of this approach is that its extension to the Neumann (and consequently to the
+Robin) case is not trivial, since the characterization of the Fréchet derivative of G would
+depend on h and its tangential derivatives (see [22, 29]). In this way we are not able to
+14                                       AIM SCIENCES
+
+
+write the shift h explicitly (as in (4.8) for the Dirichlet case) for a general h and therefore
+we do not get an iterative method of the form (4.13) equivalent to the hybrid method.
+
+5. Numerical Results. Since there is no straightforward simple quadrature rule available
+that deals with the singularity of the fundamental solution in R3 , the Nyström method
+loses some of its charm. We will base our approach on quadrature rules that are exact for
+spherical harmonics of order l given by
+                                            s
+               j                  (j+|j|)/2   2j + 1 (l − |j|)! |j|
+             Yl (x̂(θ, φ)) = (−1)                              P (cos θ) eijφ ,
+                                                4π (l + |j|)! l
+                                           |j|
+for l = 1, 2, . . . and j ≤ |l|, where Pl are the associated Legendre polynomials and
+for x̂ ∈ Ω we consider the parametric form (4.2). For domains homeomorphic to the unit
+sphere, spherical harmonics can be seen as a global approximation analog to the trigono-
+metric polynomials for the two dimensional case, since linear combinations of these func-
+tions defined over the unit sphere are dense in L2 (e.g. [7]). We also note that the spherical
+harmonics of order less than or equal to N are the basis of the space PN , that stands for the
+restriction to Ω of polynomials in R3 of order less or equal to N .
+   To generate the far-field pattern synthetic data we followed [11], where a fully discrete
+spectral method for the direct scattering problem is presented for smooth domains home-
+omorphic to a sphere. This method has superalgebraic convergence for analytic surfaces
+and right-hand sides. Its numerical implementation is presented in detail in [9]. With this
+Galerkin method we generated 800 far-field pattern data points. We will use the quadrature
+rules in [9] to numerically approximate the integral operators that appear while solving the
+inverse problem. We restrict our analysis to star-shaped domains with C 2 boundary of the
+form
+                                γ = {z(x̂) := r(x̂)x̂ : x̂ ∈ Ω}
+for a radial function r at least C 2 -smooth over the unit sphere Ω.
+   Let us consider that γn is our current approximation to the correct boundary Γ. Follow-
+ing the procedure in section 3, we start by considering a single-layer representation for the
+scattered field us                       Z
+                                 s
+                                u (x) =       Φ(x, y)ϕ(y)ds(y)
+                                          γn
+which can be done under certain assumptions as already mentioned in that section. From
+the representation of the scattered field one arrives at a first kind far-field integral equation
+given by
+                                   Sγn ,∞ ϕ = u∞ on Ω,
+where the single layer far-field operator
+                                         Z
+                                       1
+                    (Sγ,∞ ϕ)(x̂) =          e−ikx̂·y ϕ(y)ds(y), x̂ ∈ Ω,
+                                      4π γ
+with some abuse of notation can also be given by
+                                  Z
+                               1
+             (Sγ,∞ ψ)(x̂) =          e−ikx̂·z(x̂) ψ(ŷ)Jz (ŷ)ds(y),     x̂ ∈ Ω,
+                              4π Ω
+for ψ(ŷ) = ϕ(z(ŷ)). As mentioned in section 3, as the operator Sγn ,∞ is compact and the
+right-hand side u∞ might be noisy, one uses Tikhonov regularization to solve the previous
+equation. In this way we solve
+                                          
+                      αn I + Sγ∗n ,∞ Sγn ,∞ ϕ(n) = Sγ∗n ,∞ u∞ on Ω.                  (5.1)
+                         A HYBRID METHOD FOR INVERSE SCATTERING IN R3                         15
+
+
+where again ψ (n) (ŷ) = ϕ(n) (z(ŷ)) and the adjoint operator Sγ∗n ,∞ is given by
+                                          Z
+                        ∗               1
+                     (Sγ,∞ ϕ)(y) =           eikx̂·y ϕ(x̂)ds(x̂), y ∈ γ.
+                                       4π Ω
+                                          (n)
+One now looks for an approximation ψN ∈ PN −1 given by
+                                             N −1 X
+                                                  l
+                                   (n)
+                                             X
+                                ψN (x̂) =                 ajl Ylj (x̂),                   (5.2)
+                                             l=0 j=−l
+
+to the density ψ (n) . By combining the one-dimensional Gauss and trapezoidal quadrature
+rules, one gets the m := 2N 2 -point Gauss-trapezoidal rule (e.g. [7, 9]) over the unit sphere
+given by
+                                                N 2N −1
+                                           π X X
+                              Qm (Ψ) =           αj Ψ(x̂jk )                              (5.3)
+                                           N j=1
+                                                    k=0
+
+for x̂jk = x̂(θj , φk ). In the direction φ one uses the trapezoidal rule for periodic functions
+with equidistant points φk = kπ/N, k = 0, . . . , 2N − 1. For direction θ one chooses the
+Gauss rule with integration points θj = arccos tj , j = 1, . . . , N and weights
+
+                                     2(1 − t2j )
+                            αj =                    ,   j = 1, . . . , N
+                                   [N PN −1 (tj )]2
+where −1 < t1 < t2 < · · · < tN < 1 denote the N zeros of the Legendre polynomial PN
+of order N in the interval (−1, 1). The quadrature rule Qm is exact for spherical polyno-
+mials of degree 2(N − 1). As the integral kernel of Sγn ,∞ is continuous, one uses this
+quadrature rule to discretize this operator, getting from (5.1) a 2N 2 × 2N 2 linear system
+                                                    (n)
+on the coefficients ajl , l = 0, N − 1, j ≤ |l| of ψN . Numerically this was done consider-
+ing N = 8. In this way we reconstruct an approximation for the density ψ (n) . Preparing
+the second step, by the jump relations one obtains approximations for the total field u over
+the contour γn given by
+                                   Z
+                                                   (n)
+              un (x) = ui (x) +      Φ(x, z(ŷ)) ψN (ŷ)Jz (ŷ)ds(y), x ∈ γn           (5.4)
+                                    Ω
+
+and for its normal derivative over the contour γn given by
+                                                 (n)
+          ∂ un                ∂ ui          ψ (x̂)
+               (z(x̂))    =        (z(x̂)) − N
+           ∂ν                 ∂ν               2
+                                                                                          (5.5)
+                                Z
+                                  ∂ Φ(z(x̂), z(ŷ)) (n)
+                              +                    ψN (ŷ)Jz (ŷ)ds(y),       x̂ ∈ Ω.
+                                Ω    ∂ν(z(x̂))
+The first goal is to split the singular part of the kernels from the analytic one. We will be
+interested in an integral operator M of the form
+                                Z                                 
+                             1          1
+               Mϕ(x) =                       M1 (x, y) + M2 (x, y) ϕ(y)ds(y)
+                            4π Γ |x − y|
+where the kernels M1 and M2 are smooth. Note that both the single operator S and the
+corresponding normal derivative operator K ∗ are of the previous form. For instance, for
+16                                             AIM SCIENCES
+
+
+the single layer operator
+                              Z
+                Sϕ(x)   =        Φ(x, y)ϕ(y)ds(y)
+                                γ
+                                 Z                                 
+                               1         1
+                        =                    M1S (x, y) + M2S (x, y) ϕ(y)ds(y)
+                              4π γ |x − y|
+we would have
+                                      M1S (x, y)   =    cos(k|x − y|)
+
+                                      M2S (x, y)   = iS s (x, y)
+while for
+                            Z
+                               ∂ Φ(x, y)
+            K ∗ ϕ(x)    =                ϕ(y)ds(y)
+                             γ ∂ν(x)
+                               Z                               
+                             1         1      K∗        K∗
+                        =                   M (x, y) + M2 (x, y) ϕ(y)ds(y)
+                            4π γ |x − y| 1
+we would have
+            ∗               (y − x) · ν(x)                                  
+        M1K (x, y)      =                  cos(k|x − y|) + k   (y − x) · ν(x)  S s (x, y)
+                               |x − y|2
+
+            ∗                 (y − x) · ν(x)  s                         
+        M2K (x, y)      = i                   S  (x, y) − k cos(k|x − y|)  ,
+                                 |x − y|2
+where                                         (
+                                                   sin(k|x−y|)
+                                  s                   |x−y|    ,   x 6= y
+                              S (x, y) =
+                                                   k,              x = y.
+For Γ homeomorphic to the unit sphere Ω we can parameterize the operator M and obtain
+a parametric integral operator H that can be decomposed as
+                               Z                                    
+                            1           1
+             Hψ(ŷ) =                       H1 (x̂, ŷ) + H2 (x̂, ŷ) ψ(ŷ)ds(ŷ)
+                           4π Ω |x̂ − ŷ|
+                                                                                  (5.6)
+                            1
+                       =       (H1 ψ(ŷ) + H2 ψ(ŷ)) ,
+                           4π
+where ψ(x̂) = ϕ(z(x̂)). Note that in our particular case we assume that Γ is star-shaped,
+that is,
+                                      Γ = {z(x̂) := r(x̂)x̂ : x̂ ∈ Ω}
+with some r ∈ C 2 (Ω). We then define the integral operator H1 with singular kernel and
+the integral operator H2 with smooth kernel as
+                                    Z
+                                           1
+                      H1 ψ(ŷ) =                 H1 (x̂, ŷ) ψ(ŷ) ds(ŷ)
+                                     Ω |x̂ − ŷ|
+                                    Z
+                      H2 ψ(ŷ) =       H2 (x̂, ŷ) ψ(ŷ) ds(ŷ)
+                                              Ω
+                           A HYBRID METHOD FOR INVERSE SCATTERING IN R3                                    17
+
+
+with the parameterized kernels
+                                                          
+                         H1 (x̂, ŷ)     = M1 z(x̂), z(ŷ) R(x̂, ŷ) Jz (ŷ)
+                                                                                                        (5.7)
+                                                          
+                         H2 (x̂, ŷ)     = M2 z(x̂), z(ŷ) Jz (ŷ)
+for
+                                                             |x̂ − ŷ|
+                                        R(x̂, ŷ) =
+                                                          |z(x̂) − z(ŷ)|
+and where the Jacobian of the transformation is given by
+                                         p
+                                   Jz = r r2 + |∇r|2
+where ∇r is the gradient of r over the unit sphere Ω. We are of course interested in
+                                                                                   ∗
+approximations to H1 and H2 in the cases where M is replaced by M S or M K .
+   Following the ideas of [9], to deal with the singular operator H1 we introduce a change
+of coordinate system in Ω, in order to take the singularity to the north pole. In this way we
+consider the orthogonal continuous transformation Tx̂ that maps x̂ to the north pole n̂ :=
+(0, 0, 1) and we also define the transformation Tx̂ such that
+                            Tx̂ Ψ(ŷ) = Ψ(Tx̂−1 ŷ),              Ψ ∈ C(Ω), ŷ ∈ Ω
+and its bivariate analogue
+             Tx̂ Ψ(ŷ1 , ŷ2 ) = Ψ(Tx̂−1 ŷ1 , Tx̂−1 ŷ2 ),        Ψ ∈ C(Ω × Ω), ŷ1 , ŷ2 ∈ Ω.
+From the orthogonality of Tx̂ we have that
+                                  Z
+                                         1
+                 H1 ψ(x̂) =                    Tx̂ H1 (n̂, ŷ)Tx̂ ψ(ŷ)ds(ŷ).                          (5.8)
+                                   Ω |n̂ − ŷ|
+With the transformation Tx̂ and using polar coordinates for computing H1 , the singularity
+of the denominator quantity |n̂ − ŷ| = 2 sin(θ/2) is cancelled out by the surface ele-
+ment ds(ŷ) = sin θdθdφ, that corresponds to the polar coordinate transformation. More-
+over, it turns out that the mapping (θ, φ) 7→ Tx̂ H1 (n̂, ŷ) is smooth (e.g. [11, lem. 4.6]).
+These two aspects indicate the crucial importance of the use of the rotated coordinate sys-
+tem in (5.8).
+   As this latter mapping (θ, φ) 7→ Tx̂ H1 (n̂, ŷ) is continuous it makes sense to take an
+interpolation of the integrand term Tx̂ H1 (n̂, ŷ)Tx̂ ψ(ŷ) in PN 0 , for some positive integer N 0 .
+Accordingly, using the m0 = 2N 02 -point quadrature rule Qm0 defined in (5.3) with N
+replaced by N 0 , which is exact for spherical polynomials of degree 2(N 0 − 1), we could
+integrate this interpolator exactly and by the properties of the spherical harmonics and the
+addition theorem we would get an approximation H1,N 0 to H1 (see [9]) given by
+                                          0       0
+                                       N 2N
+                                       X  X −1
+                     H1,N 0 (x̂) =                      βj 0 Tx̂ H1 (n̂, x̂0j 0 k0 )Tx̂ ψ(x̂0j 0 k0 )   (5.9)
+                                       j 0 =0   k0 =0
+
+where
+                                                              0
+                                                       −1
+                                               παj0 0 NX
+                                        βj 0 =            Pn (t0j 0 )
+                                                N 0 n=0
+and the quadrature points x̂0j 0 k0 and the weights αj0 0 correspond to the quadrature rule Qm0 ,
+that is, the same procedure as for (5.3) with N replaced by N 0 .
+18                                        AIM SCIENCES
+
+
+    As for the smooth part H2 of (5.6), we get an approximation by the quadrature rule Qm0
+in the rotated system
+                                      N   2N −1
+                                 π X X 0
+              H2,N 0 (x̂)   =           αj 0 Tx̂ H2 (n̂, x̂0j 0 k0 )Tx̂ ψ(x̂0j 0 k0 ).
+                                 N0 0 0
+                                     j =1 k =0
+
+which corresponds to interpolating the integrand function by spherical polynomials of or-
+der less than or equal to 2(N 0 − 1) and integrating exactly. This procedure establishes
+approximations for the total field u and its normal derivative over γn by (5.4) and (5.5)
+respectively. We used N 0 = 9 in the numerical examples.
+    To compute the tangential component of the gradient over γn one uses the analog to
+trigonometric differentiation in R3 , that is, one interpolates u(z(.)) defined in the unit
+sphere by spherical harmonics and uses the tangential gradient of the interpolation as ap-
+proximation to ∇τ u. In this way, using the decomposition
+                                                  ∂u
+                                grad u|γn = ν           + ∇τ u
+                                                  ∂ν γn
+accordingly with (3.8), one solves
+                                                     
+                   grad un z(x̂) · h(x̂) x̂ = −un z(x̂) ,               x̂ ∈ Ω
+in a least squares sense, in order to find a shift h ∈ VM where VM is the space of linear
+combinations of real parts of spherical harmonics with order less or equal to M given by
+                                                                            
+                                           M X
+                                            X     l                        
+              VM = h ∈ PM : f (x̂) =                ajl Re Ylj (x̂) , ajl ∈ R ,
+                                                                            
+                                             l=0 j=0
+
+which is an approximation space of dimension (M + 1) × (M + 2)/2. We used 128 points
+over Ω for the least squares minimization and considered M = 8.
+   The two steps are then iterated while ||un ||L2 (γn ) is decreasing.
+
+   We have applied the method to several examples and the numerical reconstructions were
+quite satisfying. We considered the wave number k = 1 and a plane incident wave with
+direction d = (0, 1, 0). The incident direction is indicated in the pictures by an arrow. All
+the reconstructions were made with 2% noise in the maximum norm on the far-field data
+and using as initial guess a circle of radius 4Y00 .
+   As a first example in figure 2 we present an acorn shaped obstacle with parameterization
+                                               √
+                             r(θ, φ) = 0.6 + 4.25 + 2 cos 3θ,
+for θ ∈ [0, π], φ ∈ [0, 2π].
+   In figure 3 we present a pinched ball obstacle parameterized by
+                                   p
+                          r(θ, φ) = 1.44 + .5 cos 2φ(cos 2θ − 1)
+for θ ∈ [0, π], φ ∈ [0, 2π]. The reconstruction is worst in the non-convex part as usually
+occurs in the methods with few incident waves.
+   To better illustrate this handicap we present in figure 4 a pinched-acorn obstacle with
+parameterization
+                            p
+          r(θ, φ) = 0.6 ∗ (1.44 + 0.5(cos 2θ − 1)(cos 4φ)) (4.25 + 2 cos 3φ),
+for θ ∈ [0, π], φ ∈ [0, 2π]. The reconstructions are nonetheless quite good.
+   In figure 5 we present an cushion shaped obstacle parameterized by
+                                 p
+                      r(θ, φ) = 0.8 + 0.5 (cos 2φ − 1)(cos 4θ − 1)
+                     A HYBRID METHOD FOR INVERSE SCATTERING IN R3                   19
+
+
+
+
+        F IGURE 2. Acorn shaped obstacle on the left, reconstruction with 2%
+        noise in the middle and error on the maximum norm on the parameteri-
+        zation space on the right.
+
+
+
+
+        F IGURE 3. Pinched-ball shaped obstacle on the left, reconstruction with
+        2% noise in the middle and error on the maximum norm on the parame-
+        terization space on the right.
+
+
+
+
+        F IGURE 4. Pinched-acorn shaped obstacle on the left, reconstruction
+        with 2% noise in the middle and error on the maximum norm on the
+        parameterization space on the right.
+
+
+for θ ∈ [0, π], φ ∈ [0, 2π].
+   The numerical reconstructions show the feasibility of the method and its robust be-
+haviour with noisy data.
+20                                                AIM SCIENCES
+
+
+
+
+           F IGURE 5. Cushion shaped obstacle on the left, reconstruction with 2%
+           noise in the middle and error on the maximum norm on the parameteri-
+           zation space on the right.
+
+
+Acknowledgements. The author would like to thank Prof. Dr. Rainer Kress for the help-
+ful discussions and suggestions on the topic of this work. The support of the author’s
+work by Fundacão para a Ciência e a Tecnologia (Portuguese Foundation for Science and
+Technology) through the scholarship SFRH/BD/14248/2003 is gratefully acknowledged.
+
+
+                                                 REFERENCES
+
+ [1] J. Bowman, T. Senior, and P. Uslenghi, editors. Electromagnetic and acoustic scattering by simple shapes.
+     North-Holland Publishing Company, Amsterdam, 1969.
+ [2] F. Cakoni and D. Colton. The determination of the surface impedance of a partially coated obstacle from
+     far-field data. SIAM J. Appl. Math., 64:709–723, 2004.
+ [3] F. Cakoni and D. Colton. Qualitative methods in inverse scattering theory. Springer, Berlin, 2006.
+ [4] R. Chapko and R. Kress. A hybrid method for inverse boundary values problems in potential theory. J.
+     Inverse Ill-Posed Problems, 13:1–14, 2005.
+ [5] D. Colton and A. Kirsch. A simple method for solving inverse scattering problems in the resonance region.
+     Inverse problems, 12:383–393, 1996.
+ [6] D. Colton and R. Kress. Integral Equation Methods in Scattering Theory. Wiley , Chichester, 1983.
+ [7] D. Colton and R. Kress. Inverse Acoustic and Electromagnetic Scattering Theory. Springer, Berlin, 2nd
+     edition, 1998.
+ [8] D. Colton and R. Kress. Using fundamental solutions in inverse scattering theory. Inverse Problems, 22:285–
+     299, 2006.
+ [9] M. Ganesh and I. Graham. A high order algorithm for obstacle scattering in three dimensions. J. Comp.
+     Phys., 198:211–242, 2004.
+[10] D. Gilbarg and N. Trudinger. Elliptic partial differential equations of second order. Springer, Berlin, 2nd
+     edition, 1998.
+[11] I. Graham and I. Sloan. Fully discrete spectral boundary integral methods for helmholtz problems on smooth
+     closed surfaces in R3 . Numer. Math., 92:289–323, 2002.
+[12] F. Hettlich. Fréchet derivatives in inverse obstacle scattering. Inverse problems, 11:371–382, 1995, (erratum,
+     Inverse Problems 14, 204-210, 1998).
+[13] T. Hohage. Logarithmic convergence rates of the iteratively regularized Gauss-Newton method for an inverse
+     potential and an inverse scattering problem. Inverse Problems, 13:1279–1299, 1997.
+[14] T. Hohage. Convergence rates of a regularized newton method in sound-hard inverse scattering. SIAM J.
+     Numer. Anal., 36:125–142, 1998.
+[15] A. Kirsch. Properties of far-field operators in acoustic scattering. Math. Meth. Appl. Scie., 11 (no. 6):773–
+     787, 1989.
+[16] A. Kirsch. Surface gradients and continuity properties for some integral operators in classical scattering
+     theory. Math. Methods Appl. Sci., 11 (no. 6):789–804, 1989.
+[17] A. Kirsch and R. Kress. An optimization method in inverse acoustic scattering. Boundary Elements IX, Vol.3
+     Fluid Flow and Potential Applications (Brebbia et al., eds), Springer Verlag, Berlin Heidelberg New York,
+     pages 3–18, 1987.
+                             A HYBRID METHOD FOR INVERSE SCATTERING IN R3                                        21
+
+
+[18] R. Kress. Newton’s method for inverse obstacle scattering meets the method of least squares. Inverse Prob-
+     lems, 19:91–104, 2003.
+[19] R. Kress. Uniqueness and numerical methods in inverse obstacle scattering. (to appear).
+[20] R. Kress and W. Rundell. Inverse scattering for shape and impedance. Inverse problems, 17:1075–1085,
+     2001.
+[21] R. Kress and P. Serranho. A hybrid method for two-dimensional crack reconstruction. Inverse Problems,
+     21:773–784, 2005.
+[22] R. Kress and P. Serranho. A hybrid method for sound-hard obstacle reconstruction. Proc. 7th Int. Conf. on
+     Mathematical and numerical Aspects of Waves (WAVES’05), J. Comput. Appl. Math., (in press), 2006.
+[23] R. Potthast. A fast new method to solve inverse scattering problems. Inverse Problems, 12:731–742, 1996.
+[24] R. Potthast. Fréchet differentiability of the solution to the acoustic neumann scattering problem with respect
+     to the domain. J. Inverse Ill-posed Prob., 4:67–84, 1996.
+[25] R. Potthast. A point source method for inverse acoustic and electromagnetic obstacle scattering problems.
+     IMA J. Appl. Math., 61, no.2:119–140, 1998.
+[26] R. Potthast. On the convergence of a new newton-type method in inverse scattering. Inverse Problems,
+     17:1419–1434, 2001.
+[27] R. Potthast. Sampling and probe methods - an algorithmical review. Computing, 75:215–235, 2005.
+[28] R. Potthast and J. Schulz. A multiwave range test for obstacle reconstructions with unknown physical prop-
+     erties. (to appear).
+[29] P. Serranho. A hybrid method for inverse scattering for shape and impedance. Inverse Problems, 22:663–680,
+     2006.
+
+   Received ; revised.
+   E-mail address: serranho@math.uni-goettingen.de
+

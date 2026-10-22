@@ -1,0 +1,13 @@
+# Actual finite-jet terminal-width outgoing bridge
+
+Fix the original k>0,d and the exact coefficient-one plane. In the explicitly certified analytic AXISYMMETRIC meridian class of the complete proof, set H=sigma+log(1/Q), sigma>0. Require the finite C^32 meridian/gauge bounds, actual real embedded shell and connected exteriors, and the specified finite radial-jet complex collar coefficient certificate: nonsingular maps, uniform complex strong ellipticity, finite C^12 bounds and a norm-small perturbation of the ACTUAL real outgoing exterior inverse. These conditions are not inferred from univalence alone or along an unknown global path.
+
+Then the TRUE gauged outer outgoing DtN satisfies B_Phi-B0:A_H^p -> A_H^(p+1/2) for -1/4<=p<=31/4, including both axes and all outgoing low modes. Its constants and its first two parameter derivatives are controlled by the stated finite coefficient/geometry and actual inverse bounds. No angular H+epsilon is used; the certificate itself is defined through finite boundary jets on the retained angular domain.
+
+At the TERMINAL equality H=sigma+log(1/Q), the normalized ACTUAL outgoing propagation K=Q^(-N)M1^(1/2)E Q^(-1/2)MQ^(-1/2) is an isomorphism A_sigma^(1/4)->A_sigma^(1/4). The complete interior Green-potential term and true outgoing boundary correction are compact, without a small interior potential or shell nonresonance assumption. This theorem does not claim that the required certificate holds for arbitrary original obstacles.
+
+The full original-plane residual q_b-E q_a lies in the terminal target and has its exact outgoing outer-trace correction, which GENERALLY CHANGES THE INNER TRACE. At a supplied ACTUAL axisymmetric whole-wall U and COMPLETE axisymmetric W with entire axisymmetric incidences and real velocities in the stated17/4 spaces, the full two-source quadratic load also belongs to that target without a spare angular width and has zero physical flux. This does not assert its real-wall range membership.
+
+The exact meridian normal-to-tangential conversion, with variable modulus and both axes, is bounded at the same positive widths sigma,H. The proof supplies the complete Legendre/Fourier equivalence and both Laurent tails; no finite mode or formal first-field replacement is used.
+
+This is a standalone physical operator/domain bridge with explicit, checkable coefficient certificates and the stated source application. It does not give a nonlinear real-wall inverse, a coefficient-free approaching sequence, global geometry bounds, original full-class uniqueness or an exact original-plane counterpair. Original Goal remains UNRESOLVED.

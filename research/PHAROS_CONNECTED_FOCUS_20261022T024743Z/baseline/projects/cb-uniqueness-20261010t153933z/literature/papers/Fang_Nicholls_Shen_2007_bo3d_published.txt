@@ -1,0 +1,1256 @@
+                                    Journal of Computational Physics 224 (2007) 1145–1169
+                                                                                                            www.elsevier.com/locate/jcp
+
+
+
+
+               A stable, high-order method for three-dimensional,
+                      bounded-obstacle, acoustic scattering
+                           Qirong Fang a,1, David P. Nicholls b,*,2, Jie Shen a,1
+                            a
+                             Department of Mathematics, Purdue University, West Lafayette, IN 47907, USA
+       b
+           Department of Mathematics, Statistics, and Computer Science, University of Illinois at Chicago, Chicago, IL 60607, USA
+
+                      Received 18 May 2006; received in revised form 6 November 2006; accepted 9 November 2006
+                                                   Available online 10 January 2007
+
+
+
+
+Abstract
+
+   An eﬃcient and high-order algorithm for three-dimensional bounded obstacle scattering is developed. The method is a
+non-trivial extension of recent work of the authors for two-dimensional bounded obstacle scattering, and is based on a
+boundary perturbation technique coupled to a well-conditioned high-order spectral-Galerkin solver. This boundary per-
+turbation approach is justiﬁed by rigorous theoretical results on analyticity of the scattered ﬁeld with respect to boundary
+variations which show that, in fact, the domain of analyticity can be extended to a neighborhood of the entire real axis. The
+numerical method is augmented by Padé approximation techniques to access this region of extended analyticity so that
+conﬁgurations which are large deformations of the base (spherical) geometry can be simulated. Several numerical results
+are presented to exemplify the accuracy, stability, and versatility of the proposed method.
+ 2006 Elsevier Inc. All rights reserved.
+
+Keywords: Acoustic scattering; High-order methods; Boundary perturbation methods; Spectral-Galerkin methods
+
+
+
+
+1. Introduction
+
+   The fast and accurate numerical approximation of scattering returns from irregular obstacles is of vital
+importance in many problems of physical interest, e.g. non-destructive testing, spectroscopy, remote sensing,
+and radar imaging. There are many algorithms available for such simulations including ﬁnite diﬀerences, ﬁnite
+elements, and boundary integral/boundary element methods; see, e.g., the book of Colton and Kress [1], and
+the survey papers of Warnick and Chew [2] and Reitich and Tamma [3]. A class of methods which are both
+eﬃcient and robust for a wide variety of conﬁgurations are those based upon boundary perturbations. In a
+recent paper [4], two of the authors presented a spectral-Galerkin/boundary perturbation method for comput-
+ing scattering returns from two-dimensional irregular bounded obstacles. This method was shown to be
+
+ *
+   Corresponding author. Tel.: +1 312 413 1641; fax: +1 312 996 1491.
+   E-mail addresses: qfang@math.purdue.edu (Q. Fang), nicholls@math.uic.edu (D.P. Nicholls), shen@math.purdue.edu (J. Shen).
+ 1
+   Q.F. and J.S. gratefully acknowledge support from the NSF, through Grant Nos. DMS-0311915 and DMS-0610646.
+ 2
+   D.P.N. gratefully acknowledges support from the NSF, through Grant No. DMS-0527511.
+
+0021-9991/$ - see front matter  2006 Elsevier Inc. All rights reserved.
+doi:10.1016/j.jcp.2006.11.018
+1146                              Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+eﬃcient (with ‘‘optimal’’ storage and operation counts for a method which recovers the entire near-ﬁeld),
+numerically stable (with respect to all numerical parameters including both spatial and perturbation reﬁne-
+ment), and highly eﬀective for problems of low to moderate frequency (while being applicable to high fre-
+quency conﬁgurations, though not specially designed for such purposes, cf. [5]). In this paper, we discuss
+the implementation and performance issues surrounding the generalization of this method to the case of
+three-dimensional acoustic scattering where the scalar Helmholtz equation still governs the ﬁeld; electromag-
+netic waves in three dimensions are governed by the full Maxwell equations and merit a separate investigation.
+   This generalization to three dimensions is non-trivial for several reasons. First, the physics of this problem
+are not the same as that of the two-dimensional problem as reﬂected, for example, in the diﬀerent nature of the
+fundamental solution [1]. Additionally, the natural angular basis functions are now the spherical harmonics,
+rather than the familiar complex exponentials which appear in two dimensions, adding considerable complex-
+ity to the implementation of these algorithms. Finally, a new solver has to be developed for the resulting two-
+point boundary value problem which arises in the radial direction (see Section 4). However, despite these
+diﬀerences we have found that an implementation in three-dimensional cases can be realized and that it shares
+many of the advantages of the two-dimensional scheme devised in [4], including numerical stability, accuracy,
+and eﬃciency.
+   The outline of the paper is as follows: In Section 2 we brieﬂy recall the governing equations for the
+scattering of time-harmonic acoustic radiation from a three-dimensional obstacle. In Section 3 we discuss
+two boundary perturbation methods for acoustic scattering: ‘‘ﬁeld expansions’’ (FE) and ‘‘transformed ﬁeld
+expansions’’ (TFE). In Section 3.1 we recall the classical FE recursions [6] and present a numerical simulation
+which exhibits the algorithm’s rather unstable nature. In Sections 3.2 and 3.3 we introduce the TFE method
+for addressing the scalar Helmholtz equation in three-dimensions, and in Section 4 we discuss the numerical
+implementation of the resulting TFE recursions. We conclude with numerical results presented in Section 5
+which include comparisons with not only a family of exact solutions, but also highly resolved simulations
+of plane-wave conﬁgurations.
+
+2. Governing equations
+
+  If time-harmonic plane-wave acoustic radiation of the form
+       vi ¼ eikax ;   jaj ¼ 1;                                                                              ð1Þ
+is incident upon an obstacle R
+       R :¼ fðr; h; /Þj0 6 r < a þ gðh; /Þ; 0 6 h < 2p; 0 6 / < pg;
+then the (reduced) scattered ﬁeld v = v(r, h, /) is known to satisfy the scalar Helmholtz equation [1]
+       Dv þ k 2 v ¼ 0     ðr; h; /Þ 2 X;                                                                     ð2Þ
+where
+       X :¼ fðr; h; /Þjr > a þ gðh; /Þ; 0 6 h < 2p; 0 6 / < pg:
+Of course, to realize a unique solution one must specify, in addition to the periodicity in h and /, boundary
+conditions at the scatterer and at inﬁnity. For the former, we choose a pressure release (sound-soft) condition
+which gives the following Dirichlet condition
+       vða þ gðh; /Þ; h; /Þ ¼ vi ða þ gðh; /Þ; h; /Þ ¼: nðh; /Þ;                                            ð3Þ
+and deﬁnes the generic Dirichlet data n. We emphasize that a Neumann (sound-hard) boundary condition can
+be treated in a similar fashion. Regarding the behavior of solutions at inﬁnity we have the Sommerfeld radi-
+ation condition:
+       lim rðor v  ikvÞ ¼ 0:                                                                                ð4Þ
+       r!1
+
+Gathering (2)–(4) we have the well-known equations governing the scattering of time-harmonic, acoustic
+plane-waves from an irregular obstacle
+                                Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169          1147
+
+
+     Dv þ k 2 v ¼ 0 ðr; h; /Þ 2 X;                                                                             ð5aÞ
+     vða þ gðh; /Þ; h; /Þ ¼ nðh; /Þ;                                                                           ð5bÞ
+        lim rðor v  ikvÞ ¼ 0:                                                                                 ð5cÞ
+        r!1
+
+
+
+2.1. A transparent boundary condition
+
+   One of the severe diﬃculties associated with the numerical simulation of the system (5) is the
+unbounded nature of the computational domain, X. In volumetric discretizations, such as the one we advo-
+cate here, this problem is usually addressed with the introduction of an ‘‘artiﬁcial boundary,’’ and the
+imposition there of some boundary conditions motivated by the Sommerfeld radiation condition (4). We
+now describe a ‘‘transparent’’ or ‘‘exact’’ boundary condition which can be enforced on such an artiﬁcial
+boundary. For this, consider any b > a þ jgjL1 , giving rise to an artiﬁcial boundary at r = b, and the aug-
+mented scattering problem
+     Dv þ k 2 v ¼ 0     ðr; h; /Þ 2 Xaþg;b ;                                                                   ð6aÞ
+     vða þ gðh; /Þ; h; /Þ ¼ nðh; /Þ;                                                                           ð6bÞ
+     or vðb; h; /Þ ¼ or wðb; h; /Þ;                                                                            ð6cÞ
+     vðb; h; /Þ ¼ wðb; h; /Þ;                                                                                  ð6dÞ
+                2
+     Dw þ k w ¼ 0;        r > b;                                                                               ð6eÞ
+        lim rðor w  ikwÞ ¼ 0;                                                                                 ð6fÞ
+        r!1
+
+where
+     Xr1 ;r2 :¼ fðr; h; /Þjr1 < r < r2 ; 0 6 h < 2p; 0 6 / < pg:
+The solutions of (5) and (6) are identical in that the v match on Xa+g,b, and v = w on r > b. To specify the exact
+boundary condition on v at r = b consider (6d)–(6f):
+     Dw þ k 2 w ¼ 0; r > b;                                                                                    ð7aÞ
+     wðb; h; /Þ ¼ wðh; /Þ;                                                                                     ð7bÞ
+        lim rðor w  ikwÞ ¼ 0;                                                                                 ð7cÞ
+        r!1
+
+where w is meant to denote generic Dirichlet data at r = b. The exact solution of this system can be expressed
+as:
+                                        ð1Þ
+                                                   !
+                  X1 X  l       r1=2 H lþ1=2 ðkrÞ
+     wðr; h; /Þ ¼          ^
+                           wl;m 1=2 ð1Þ             Y l;m ðh; /Þ;
+                  l¼0 m¼l      b     H lþ1=2 ðkbÞ
+          ð1Þ
+where H lþ1=2 is the (l + 1/2)th Hankel function of the ﬁrst kind, Yl,m is the spherical harmonic with index (l, m),
+and
+                    1 X
+                    X l
+     wðh; /Þ ¼                 ^ l;m Y l;m ðh; /Þ:
+                               w
+                    l¼0 m¼l
+                        ð1Þ                           ð1Þ
+We note here that H lþ1=2 is also known as hl , the lth spherical Hankel function of the ﬁrst kind. To satisfy
+(6c), given w = wjr=b, we need to produce orwjr=b, i.e. the Dirichlet–Neumann operator (DNO). More pre-
+cisely, we deﬁne this DNO, T, by:
+                                                    ð1Þ
+                                                                   !
+                               X1 X  l        d z H lþ1=2 ðkbÞ 1
+      T ½w :¼ or wðb; h; /Þ ¼          ^
+                                        wl;m k ð1Þ                 Y l;m ðh; /Þ;                          ð8Þ
+                               l¼0 m¼l        H lþ1=2 ðkbÞ     2b
+
+where
+1148                               Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+                                          
+                             dH lþ1=2 ðzÞ
+                                ð1Þ
+             ð1Þ
+       d z H lþ1=2 ðkbÞ :¼                          :
+                                 dz       
+                                              z¼kb
+
+Therefore, based upon the augmented system (6), we can equivalently restate (5) on the bounded domain Xa+g,b
+       Dv þ k 2 v ¼ 0 ðr; h; /Þ 2 Xaþg;b ;                                                                    ð9aÞ
+       vða þ gðh; /Þ; h; /Þ ¼ nðh; /Þ;                                                                        ð9bÞ
+       or vðb; hÞ  T ½vðb; hÞ ¼ 0;                                                                          ð9cÞ
+with the transparent boundary condition at r = b speciﬁed via the non-local DNO, T.
+
+3. Boundary perturbation methods
+
+   Among the wide array of algorithms available for the numerical solution of bounded-obstacle scattering
+problems (see, e.g. [1–3]), a compelling choice for many conﬁgurations is based upon geometric perturbations
+of the boundary. First explored in their low-order incarnations by Rayleigh [7] and Rice [8], the high-order
+generalization (termed the ‘‘method of variation of boundaries’’) was fully explored in a series of papers by
+Bruno and Reitich [9–12,6,13]. In Section 3.1 we recall this algorithm (which has subsequently been renamed
+the method of ‘‘ﬁeld expansions’’ (FE) [14–16]) and point out the inherent instability present in this method
+due to subtle cancellations in its recursions. It has been shown, however, that a slight modiﬁcation of this pro-
+cedure delivers an accurate and stable numerical approach which can be applied to quite general geometries
+[14,17,18,15,16,4]. This method of ‘‘transformed ﬁeld expansions’’ (TFE) is now fully described for acoustic
+scattering in three-dimensional geometries in Section 3.3, and followed by numerical experiments which sub-
+stantiate our claims of stability and high-order accuracy.
+
+3.1. Field expansions and cancellations
+
+   If the shape of the scattering obstacle R can be viewed as a small perturbation of a separable geometry (e.g.
+a circle or ellipse) then a numerical perturbation method is not only natural but should also be highly accurate.
+This is the point of view taken in the derivation of the method of ‘‘ﬁeld expansions’’ (FE) for the solution of
+the scattering problem (9) [7–12,6,13]. In particular, if we suppose that g(h, /) = ef(h, /) then it seems reason-
+able (and can be rigorously justiﬁed [19]) that
+                       X
+                       1
+       vðr; h; /; eÞ ¼    vn ðr; h; /Þen ;
+                         n¼0
+
+where, from (9), the vn must satisfy
+       Dvn þ k 2 vn ¼ 0        ðr; h; /Þ 2 Xa;b ;                                                            ð10aÞ
+                                             X
+                                             n1
+                                                   f     nj
+       vn ða; h; /Þ ¼ dn;0 nðh; /Þ                       ornj vj ða; h; /Þ;                                ð10bÞ
+                                             j¼0
+                                                 ðn  jÞ!
+       or vn ðb; hÞ  T ½vn ðb; hÞ ¼ 0;                                                                     ð10cÞ
+cf. [6,19], and dn,m is the Kronecker delta. As we saw in Section 2.1, the exact solution of (10a) and (10c) can be
+written as
+                        1 X
+                        X l
+       vn ðr; h; /Þ ¼                       ~ l ðrÞY l;m ðh; /Þ;
+                                    d n;l;m H
+                        l¼0 m¼l
+
+where
+                             ð1Þ
+                    r1=2 H lþ1=2 ðkrÞ
+       ~ l ðrÞ :¼
+       H                                 :
+                             ð1Þ
+                    a1=2 H lþ1=2 ðkaÞ
+                                  Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169                           1149
+
+To ﬁnd the dn,l,m we appeal to (10b) which mandates that
+                                                                                                                               !
+     1 X
+     X l                                          X
+                                                  1 X
+                                                    l                                X
+                                                                                     n1 X
+                                                                                         1 X
+                                                                                           l
+                   d n;l;m Y l;m ðh; /Þ ¼ dn;0                ^
+                                                              nl;m Y l;m ðh; /Þ                      F nj;l;m Y l;m ðh; /Þ
+        l¼0 m¼l                                  l¼0 m¼l                           j¼0   l¼0 m¼l
+                                                                                                      !
+                                                  X
+                                                  1 X
+                                                    l
+                                                             k nj d nj ~
+                                                                      z H l ðkaÞY l;m ðh; /Þd j;l;m       ;                        ð11Þ
+                                                   l¼0 m¼l
+
+where
+                       f j ðh; /Þ               1 X
+                                                X l
+     F j ðh; /Þ :¼                ;      Fj ¼                F j;l;m Y l;m ðh; /Þ:
+                            j!                   l¼0 m¼l
+
+This recursion, (11), can be written more simply as
+                              X
+                              n1
+     d n;l;m ¼ dn;0 ^
+                    nl;m             ðF nj  An;j Þl;m ;                                                                         ð12Þ
+                               j¼0
+
+where
+                        1 X
+                        X l
+     An;j ðh; /Þ :¼                   k nj d nj ~
+                                              z H l ðkaÞY l;m ðh; /Þd j;l;m
+                         l¼0 m¼l
+
+and * denotes convolution. We point out that if all perturbation orders n and spherical harmonic coeﬃcients
+(l, m) are retained then (12) gives an exact formula for the scattered ﬁeld so, at this point, there is no approx-
+imation. Of course this is not possible in a numerical simulation, so both the perturbation order and spherical
+harmonic expansion are truncated after a ﬁnite number of terms, say N and (Nh, N/), respectively. Note that,
+from the form of the spherical harmonic expansion, N/ is not a free parameter as it depends linearly upon Nh.
+Now, the only consideration left for an implementation is the resolution of the convolution; this can be
+achieved by the ‘‘spherical harmonic transform’’ (SHT) which, like the discrete Fourier transform (DFT),
+can be accelerated, e.g. [20].
+    Within their domain of applicability these FE recursions, (12), can provide highly (spectrally) accurate
+simulations of the scattered ﬁeld in a very rapid fashion [6]. In fact, the total computational eﬀort can
+be given by
+     OðNF ðN h ÞÞ;
+where F is the complexity of the SHT that Suda and Takami [20] show can be OðN 2h logðN h ÞÞ. However, it was
+discovered by Nicholls and Reitich [14,17,18] that these recursions feature subtle but signiﬁcant cancellations
+characterized by diﬀerences of very large numbers which are required to produce small numbers. This, of
+course, is a recipe for disaster in a ﬁnite precision numerical simulation.
+   To make this point clear we recall a calculation performed in our previous paper [4] which was conducted
+for a scatterer shaped by
+     Ra;e :¼ fðr; h; zÞjr < a þ e cosðhÞg;
+(where a = 1 and e = 0.7), i.e. a large but smooth deformation of a cylinder of inﬁnite extent. In this test a
+numerical simulation of the normal derivative of the ﬁeld at the surface of the scatterer (the current) using
+the FE method was compared with an exact solution. Also, a simulation of the current using our new method
+(‘‘transformed ﬁeld expansions’’ – TFE, see Section 3.3) was compared to the exact solution. The results of
+this experiment are summarized in Fig. 1 with measurements of L1 error versus perturbation order N. The
+numerical parameters are Nh = 48, Nr = 48, and N = 23, and the frequency is k = 1. We point out the striking
+divergence of the FE approximation from the exact solution beyond N = 7 in comparison with the TFE sim-
+ulation which gives more accurate answers throughout all orders N. In particular, we note that the best answer
+that the FE method can ever deliver has L1 accuracy of 101 (when N = 7), while the TFE method gives an-
+swers reliable to 104 (at N = 23). As demonstrated in [17,15], while the qualitative features of Fig. 1 are quite
+1150                              Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+
+
+
+Fig. 1. L1-norm of diﬀerence between exact current and numerical approximations, versus perturbation order N. Both the FE (stars) and
+TFE (circles), see Section 3.3, approximations are plotted for the smooth perturbation f(h) = cos(h), a = 1, e = 0.7, with parameters
+Nh = 48, Nr = 48, N = 23, k = 1. Notice the striking divergence of the FE approximation beyond N = 7 and the predictable, progressive
+convergence of the TFE approach throughout all orders.
+
+
+
+
+generic, the quantitative details of the plot (e.g. divergence order of FE) can be manipulated by an astute
+choice of e and f. We direct the interested reader to [14,17,18,15,16,21,4] (particularly [15]) for a complete dis-
+cussion of these issues.
+
+3.2. Change of variables
+
+  The TFE method, as applied to bounded-obstacle acoustic scattering in three dimensions, begins with the
+change of variables:
+              ðb  aÞr  bgðh; /Þ dr  bg
+       r0 ¼                      ¼        ;               h0 ¼ h;           /0 ¼ /;                                            ð13Þ
+               ðb  aÞ  gðh; /Þ   d g
+where d :¼ (b  a). This change of variables maps the complicated, perturbed geometry Xa+g,b to the simpler
+(separable) spherical shell Xa,b. We now seek to restate (9) in these transformed coordinates for the trans-
+formed ﬁeld
+       uðr0 ; h0 ; /0 Þ ¼ vððr0 þ Aðr0 ; h0 ; /0 ÞÞ=d; h0 ; /0 Þ;
+where A is deﬁned in (14f). We start by listing some useful formulas for future reference:
+
+       ðd  gðh; /ÞÞoh ¼ ðd  gðh; /ÞÞoh0  Bðr0 ; h0 ; /0 Þor0 ;                                                             ð14aÞ
+                                                              0     0   0
+       ðd  gðh; /ÞÞo/ ¼ ðd  gðh; /ÞÞo/0  Cðr ; h ; / Þor0 ;                                                                ð14bÞ
+       ðd  gðh; /ÞÞor ¼ d or0 ;                                                                                              ð14cÞ
+       ðd  gðh; /ÞÞDh ¼ ðd  gÞDh0  F ðr0 ; h0 ; /0 Þor0 ;                                                                  ð14dÞ
+       dr ¼ d r0 þ Aðr0 ; h0 ; /0 Þ:                                                                                          ð14eÞ
+where Dh :¼ sin(h)oh,
+                                    Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169                        1151
+
+        Aðr0 ; h0 ; /0 Þ ¼ gðh0 ; /0 Þðb  r0 Þ;                                                                                 ð14fÞ
+        Bðr0 ; h0 ; /0 Þ ¼ oh0 A ¼ ðoh0 gðh0 ; /0 ÞÞðb  r0 Þ;                                                                   ð14gÞ
+        Cðr0 ; h0 ; /0 Þ ¼ o/0 A ¼ ðo/0 gðh0 ; /0 ÞÞðb  r0 Þ;                                                                   ð14hÞ
+        F ðr0 ; h0 ; /0 Þ ¼ B sinðh0 Þ ¼ sinðh0 Þðoh0 gðh0 ; /0 ÞÞðb  r0 Þ:                                                      ð14iÞ
+
+To begin the transformation of (9) we start with the Helmholtz equation (9a) in spherical coordinates:
+
+                                  1                       1
+        0 ¼ or ðr2 or vÞ þ            oh ðsinðhÞoh vÞ þ 2 o2/ v þ r2 k 2 v:
+                               sinðhÞ                  sin ðhÞ
+
+Multiplying both sides by (d  g)2 we obtain:
+
+                       2                              2      1                             2    1                    2
+        0 ¼ ðd  gÞ or ðr2 or vÞ þ ðd  gÞ                       oh ðsinðhÞoh vÞ þ ðd  gÞ            o2/ v þ ðd  gÞ r2 k 2 v
+                                                          sinðhÞ                             sin2 ðhÞ
+          ¼: V 1 þ V 2 þ V 3 þ V 4 :
+
+We now address each of these terms separately:
+
+                           2                                           d g              2                       2
+        V 1 ¼ ðd  gÞ or ðr2 or vÞ ¼ ðd  gÞor ðr2 dor0 uÞ ¼                or ½ðdr0 þ AÞ or0 u ¼ or0 ½ðdr0 þ AÞ or0 u
+                                                                         d
+            ¼ d 2 or0 ðr02 or0 uÞ þ 2d or0 ðr0 Aor0 uÞ þ or0 ½A2 or0 u;
+
+and
+                                           2                                    
+                           2 2 2       0  A     2 2    2         2    0 2  2r0 A A2 2
+        V 2 ¼ ðd  gÞ r k v ¼ ðd  gÞ r þ      k u ¼ ðd  2dg þ g Þ ðr Þ þ      þ 2 k u
+                                          d                                 d    d
+                      2
+                                   X
+                                   4
+            ¼ d 2 ðr0 Þ k 2 u þ          H j ðgÞk 2 u;
+                                   j¼1
+
+
+where
+
+        H 1 ðgÞ :¼ 2dgðr0 Þ2 þ 2dAr0 ;
+        H 2 ðgÞ :¼ g2 ðr0 Þ2  4gAr0 þ A2 ;
+        H 3 ðgÞ :¼ ð2=dÞAg2 r0  ð2=dÞgA2 ;
+        H 4 ðgÞ :¼ ð1=d 2 Þg2 A2 :
+
+Next,
+                 1                                 1
+        V3 ¼         ðd  gÞ2 oh ðsinðhÞoh vÞ ¼        ðd  gÞ2 oh ðDh vÞ
+              sinðhÞ                            sinðhÞ
+                 1
+            ¼        ½ðd  gÞoh ððd  gÞDh Þv þ ðoh gÞðd  gÞDh v
+              sinðhÞ
+                 1
+            ¼        ½ððd  gÞoh0  Bor0 Þððd  gÞDh0  F or0 Þu þ ðoh gÞððd  gÞDh0  F or0 Þu
+              sinðhÞ
+                 1           2
+            ¼        ½ðd  gÞ oh0 Dh0 u  ðd  gÞðoh0 gÞDh0 u  ðd  gÞoh0 ðF or0 uÞ  ðd  gÞBor0 Dh0 u þ Bor0 ðF or0 uÞ
+              sinðhÞ
+               þ ðd  gÞðoh0 gÞDh0 u  ðoh0 gÞF or0 u;
+and
+1152                             Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+              1                        1
+       V4 ¼         ðd  gÞ2 o2/ v ¼ 2 ½ððd  gÞo/ Þððd  gÞo/ Þv þ ðo/ gÞðd  gÞo/ v
+           sin2 ðhÞ                 sin ðhÞ
+              1
+          ¼ 2 ½ððd  gÞo/0  Cor0 Þððd  gÞo/0  Cor0 Þu þ ðo/0 gÞððd  gÞo/0  Cor0 Þu
+           sin ðhÞ
+              1             2
+          ¼ 2 ½ðd  gÞ o2/0 u  ðd  gÞðo/0 gÞo/0 u  ðd  gÞo/0 ðCor0 uÞ  ðd  gÞCor0 o/0 u
+           sin ðhÞ
+              þ Cor0 ðCor0 uÞ þ ðd  gÞðo/0 gÞo/0 u  ðo/0 gÞCo/0 u:
+Despite their imposing forms, each of these terms can be signiﬁcantly simpliﬁed using appropriate notation
+and several crucial identities. In this regard we deﬁne the operator:
+                       1                       1
+       J½w :¼             oh ðsinðhÞoh wÞ þ 2 o2/ w;
+                    sinðhÞ                  sin ðhÞ
+which is in fact the Laplace–Beltrami operator on the sphere and whose eigenfunctions are the spherical
+harmonics:
+                        1                            1
+       J½Y l;m  ¼          oh ðsinðhÞoh Y l;m Þ þ 2 o2/ Y l;m ¼ lðl þ 1ÞY l;m :                                    ð15Þ
+                     sinðhÞ                       sin ðhÞ
+Furthermore, for any h = h(r, h, /):
+                             2
+       o/ ðho/ hÞ ¼ ðo/ hÞ þ ho2/ h;
+       oh ðsinðhÞhoh hÞ ¼ sinðhÞðoh hÞ2 þ hoh ðsinðhÞoh hÞ;
+so that
+                2
+       ðo/ hÞ ¼ o/ ðho/ hÞ  ho2/ h;
+              2        1                         1
+       ðoh hÞ ¼            oh ðsinðhÞhoh hÞ         hoh ðsinðhÞoh hÞ:
+                    sinðhÞ                    sinðhÞ
+From this we obtain
+
+                 1          2         2
+       T 1 :¼         ðo/ hÞ þ ðoh hÞ
+             sin2 ðhÞ
+                1                    1               1                         1
+          ¼ 2 o/ ðho/ hÞ  2 ho2/ h þ                    oh ðsinðhÞhoh hÞ          hoh ðsinðhÞoh hÞ
+            sin ðhÞ               sin ðhÞ         sinðhÞ                    sinðhÞ
+            (                                             ) (                                             )
+                  1                         1                        1                          1      2
+          ¼           oh ðsinðhÞhoh hÞ þ 2 o/ ðho/ hÞ                   hoh ðsinðhÞoh hÞ þ 2 ho/ h
+               sinðhÞ                    sin ðhÞ                  sinðhÞ                     sin ðhÞ
+            (                                                  )      (                                  )
+                  1                  1 2          1             1 2                1                      1    2
+          ¼           oh sinðhÞoh h         þ 2 o/ o/ h                   h           oh ðsin hoh hÞ þ 2 o/ h
+               sinðhÞ                2         sin ðhÞ          2               sinðhÞ                 sin ðhÞ
+                    
+                 1
+          ¼ J h2  hJ½h:
+                 2
+Additionally, for any w and h, the following is true:
+                      2                                           2          2
+       ðo/ ðw  hÞÞ ¼ ðo/ w  o/ hÞðo/ w  o/ hÞ ¼ ðo/ wÞ þ ðo/ hÞ  2ðo/ wÞðo/ hÞ;
+
+so that
+                     1       2        2              2
+       ðo/ wÞðo/ hÞ ¼ ððo/ wÞ þ ðo/ hÞ  ðo/ ðw  hÞÞ Þ:
+                     2
+                              Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169                        1153
+
+Similarly,
+                   1
+     ðoh wÞðoh hÞ ¼ ððoh wÞ2 þ ðoh hÞ2  ðoh ðw  hÞÞ2 Þ:
+                   2
+Consequently, using the linearity of J,
+
+               1
+     T2 :¼           ðo/ wÞðo/ hÞ þ ðoh wÞðoh hÞ
+            sin2 ðhÞ
+              (                                                                                             )
+            1      1           2      1          2       1                2      2         2              2
+          ¼              ðo/ wÞ þ 2 ðo/ hÞ  2 ðo/ ðw  hÞÞ þ ðoh wÞ þ ðoh hÞ  ðoh ðw  hÞÞ
+            2 sin2 ðhÞ             sin ðhÞ           sin ðhÞ
+              (                              !                                !                                        !)
+            1         1          2         2           1           2        2      1                 2               2
+          ¼                ðo/ wÞ þ ðoh wÞ þ                ðo/ hÞ þ ðoh hÞ             ðo/ ðw  hÞÞ þ ðoh ðw  hÞÞ
+            2     sin2 ðhÞ                         sin2 ðhÞ                     sin2 ðhÞ
+                                                                                        
+            1       1 2                    1 2                    1        2
+          ¼    J w  wJ½w þ J h  hJ½h  J ðw  hÞ þ ðw  hÞJ½w  h
+            2       2                      2                      2
+           1
+          ¼ fJ½wh  hJ½w  wJ½hg:
+           2
+
+We can also show that
+
+     o/0 ðCor0 uÞ ¼ Cor0 o/0 u þ ðor0 uÞðo/0 CÞ ¼ Cor0 o/0 u þ ðor0 uÞðo2/0 gÞðb  r0 Þ;                                    ð16Þ
+and, similarly,
+
+     oh0 ðF or0 uÞ ¼ oh0 ððDh0 gÞðb  r0 Þor0 uÞ ¼ ðoh0 Dh0 gÞðb  r0 Þor0 u þ ðDh0 gÞððb  r0 Þoh0 or0 uÞ:                 ð17Þ
+
+We are now in a position to simplify the following radial contribution to the Laplacian:
+
+                1          2                    1      2
+     I :¼           ðd  gÞ oh ðsinðhÞoh vÞ þ 2 ðd  gÞ o2/ v:
+             sinðhÞ                          sin ðhÞ
+
+Applying the change variables (13), we ﬁnd:
+
+             1            2
+     I¼          fðd  gÞ oh0 Dh0 u  ðd  gÞðoh0 gÞDh0 u  ðd  gÞoh0 ðF or0 uÞ  ðd  gÞBor0 Dh0 u þ Bor0 ðF or0 uÞ
+          sinðhÞ
+                                                      1            2
+          þ ðd  gÞðoh0 gÞDh0 u  ðoh0 gÞF or0 ug þ 2 fðd  gÞ o2/0 u  ðd  gÞðo/0 gÞo/0 u  ðd  gÞo/0 ðCor0 uÞ
+                                                   sin ðhÞ
+           ðd  gÞCor0 o/0 u þ Cor0 ðCor0 uÞ þ ðd  gÞðo/0 gÞo/0 u  ðo/0 gÞCo/0 ug:
+
+Using (16) and (17):
+                                                        !
+                   2      1      2          1                2                     1
+     I ¼ ðd  gÞ                o/ 0 u þ       o 0 D 0 u þ 2 Cðg  dÞor0 o/0 u þ 2 ðg  dÞðb  r0 Þor0 uðo2/0 gÞ
+                       sin2 ðhÞ          sinðhÞ h h       sin ðhÞ               sin ðhÞ
+             2                     1                                         1
+            2
+                 Co/0 gor0 u þ         ðg  dÞðb  r0 Þor0 uðoh0 Dh0 gÞ þ        ðg  dÞðDh0 gÞðb  r0 Þoh0 or0 u
+         sin ðhÞ                sinðhÞ                                    sinðhÞ
+               1                        1                            1                              1
+        2        ðDh0 gÞðor0 uÞB þ         ðg  dÞBor0 Dh0 u þ 2 Cðb  r0 Þðo/0 gÞo2r0 u þ              BðDh0 gÞðb  r0 Þo2r0 u;
+           sinðhÞ                    sinðhÞ                      sin ðhÞ                         sinðhÞ
+1154                               Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+and, after rearranging terms, we obtain
+          (                                                 !)
+                    2      1       2           1
+     I ¼ ðd  gÞ                  o/ 0 u þ         o 0D 0u
+                        sin2 ðhÞ           sinðhÞ h h
+            (                                                                                                        )
+                 2                                 1                                          1
+          þ            Cðg  dÞor0 o/0 u þ              ðg  dÞðDh0 gÞðb  r0 Þoh0 or0 u þ         ðg  dÞBor0 Dh0 u
+              sin2 ðhÞ                          sinðhÞ                                     sinðhÞ
+            (                                                                                      )
+                 1                                            1
+          þ      2
+                       ðg  dÞðb  r0 Þor0 uðo2/0 gÞ þ            ðg  dÞðb  r0 Þor0 uðoh0 Dh0 gÞ
+              sin ðhÞ                                      sinðhÞ
+             (                                                      )
+                   1                           1
+          2             Cðo/0 gÞor0 u þ            ðD 0 gÞðor0 uÞB
+               sin2 ðhÞ                    sinðhÞ h
+            (                                                                    )
+                 1               0           2         1                  0 2
+          þ            Cðb  r Þðo/0 gÞor0 u þ              BðDh0 gÞðb  r Þor0 u :
+              sin2 ðhÞ                              sinðhÞ
+Simplifying further
+          (                                                       !)
+                          2      1                1
+       I¼      ðd  gÞ           2
+                                      o2/0 u þ        oh0 Dh0 u
+                              sin ðhÞ          sinðhÞ
+                (                                                                       !)
+                                     0     1
+            þ 2 ðg  dÞðb  r Þ                 ðo/0 gÞo/0 ðor0 uÞ þ ðoh0 gÞoh0 ðor0 uÞ
+                                       sin2 ðhÞ
+                                     (                                                   )
+                              0            1       2           1
+            þ ðg  dÞðb  r Þor0 u               ðo/0 gÞ þ          o 0 ðsinðhÞðoh0 gÞÞ
+                                        sin2 ðhÞ            sinðhÞ h
+                             (                                )                   (                               )
+                     0             1             2          2               0 2 2        1            2         2
+             2ðb  r Þor0 u             ðo/0 gÞ þ ðoh0 gÞ þ ðb  r Þ or0 u                    ðo/0 gÞ þ ðoh0 gÞ ;
+                                sin2 ðhÞ                                              sin2 ðhÞ
+and using (15) we ﬁnd:
+                      2
+        I ¼ ðd  gÞ J½u þ ðg  dÞðb  r0 ÞfJ½gor0 u  gJ½or0 u  ðJ½gÞor0 ug
+                                                                      
+                                                             1
+             þ ðg  dÞðb  r0 Þor0 uJ½g  2ðb  r0 Þor0 u J g2  gJ½g
+                                                             2
+                                             
+                                    1
+             þ ðb  r0 Þ2 o2r0 u J g2  gJ½g ;
+                                    2
+         ¼ d 2 J½u  2dgJ½u þ g2 J½u  dðJ½gÞðb  r0 Þor0 u þ ðb  r0 ÞgðJ½gÞor0 u
+                                                                
+                     1                                1                          2
+            2 J g2  gJ½g ðb  r0 Þor0 u þ J g2  gJ½g ðb  r0 Þ o2r0 u
+                     2                                2
+              dðb  r0 ÞJ½gor0 u þ gðb  r0 ÞJ½gor0 u þ dðb  r0 ÞgJ½or0 u
+              g2 ðb  r0 ÞJ½or0 u þ dðb  r0 ÞðJ½gÞor0 u  gðb  r0 ÞðJ½gÞor0 u:
+Finally, the original Helmholtz equation (9a) becomes
+                                      2
+       or0 ðr0 or0 uÞ þ J½u þ ðr0 Þ k 2 u ¼ F ðr0 ; h0 ; /0 ; uÞ
+where
+       d 2 F ¼ 2dor0 ðr0 Aor0 uÞ þ or0 ðA2 or0 uÞ  2dgJ½u þ g2 J½u  dJ½gðb  r0 Þor0 u þ ðb  r0 ÞgJ½gor0 u
+                                                                        
+                          1                                      1                       2
+                2 J g2  gJ½g ðb  r0 Þor0 u þ J g2  gJ½g ðb  r0 Þ o2r0 u  dðb  r0 ÞJ½gor0 u þ gðb  r0 ÞJ½gor0 u
+                          2                                      2
+                                                                                                          X4
+               þ dðb  r0 ÞgJ½or0 u  g2 ðb  r0 ÞJ½or0 u þ dðb  r0 ÞJ½gor0 u  gðb  r0 ÞJ½gor0 u þ    H j ðgÞk 2 u:
+                                                                                                       j¼1
+                                  Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169                          1155
+
+The Dirichlet condition, (9b), simply transforms to
+      uða; h0 ; /0 Þ ¼ nðh0 ; /0 Þ
+while (9c), upon multiplication by (d  g), can be written as
+      0 ¼ ðd  gÞor vðb; h; /Þ  ðd  gÞT ½vðb; h; /Þ ¼ dor0 uðb; h0 ; /0 Þ  dT 0 ½uðb; h0 ; /0 Þ þ g T 0 ½uðb; h0 ; /0 Þ:
+Since T 0 = T, (9c) transforms to
+      or0 uðb; h0 ; /0 Þ  T ½uðb; h0 ; /0 Þ ¼ J ðh0 ; /0 Þ;
+where
+      dJ ðh0 ; /0 Þ ¼ gT ½uðb; h0 ; /0 Þ:
+Collecting all of these transformed equations, we ﬁnd that u, upon dropping primes, satisﬁes
+
+      or ðr2 or uÞ þ J½u þ r2 k 2 u ¼ F ðr; h; /; u; gÞ        ðr; h; /Þ 2 Xa;b ;                                               ð18aÞ
+      uða; h; /Þ ¼ nðh; /Þ;                                                                                                      ð18bÞ
+      or uðb; h; /Þ  T ½uðb; h; /Þ ¼ J ðh; /; u; gÞ:                                                                           ð18cÞ
+
+
+3.3. Transformed ﬁeld expansions
+
+   Consider the transformed ﬁeld u; setting g = ef it is possible, following the method of Nicholls and Reitich
+[14,18] and Nicholls and Nigam [19], to prove the following analyticity theorem.
+Theorem 1. Given an integer s P 0, if f 2 Cs+2 and n 2 Hs+3/2, there exists a unique solution
+                     X
+                     1
+     uðr; h; /; eÞ ¼   un ðr; h; /Þen                                                                                             ð19Þ
+                         n¼0
+
+of (18) satisfying, for some positive constants C and K,
+      kun ksþ2 6 Kknksþ3=2 Bn
+for any B > Cjf jCsþ2 .
+   Following [4], we insert the strongly convergent series (19) into (18) and derive recursions for the {un}:
+      or ðr2 or un Þ þ J½un  þ r2 k 2 un ¼ F n ðr; h; /Þ ðr; h; /Þ 2 Xa;b ;                                                     ð20aÞ
+      un ða; h; /Þ ¼ dn;0 nðh; /Þ;                                                                                               ð20bÞ
+      or un ðb; h; /Þ  T ½un ðb; h; /Þ ¼ J n ðh; /Þ;                                                                           ð20cÞ
+where dn,p is the Kronecker delta,
+      d 2 F n ¼ 2dor ðrAor un1 Þ þ or ðA2 or un2 Þ  2df J½un1  þ f 2 J½un2   dJ½f ðb  rÞor un1
+                                                                   
+                                                       1
+                 þ ðb  rÞf J½f or un2  2 J f 2  f J½f  ðb  rÞor un2
+                                                       2
+                                       
+                         1 2
+                 þ J f  f J½f  ðb  rÞ2 o2r un2  dðb  rÞJ½f or un1  þ f ðb  rÞJ½f or un2 
+                         2
+                  þ dðb  rÞf J½or un1   f 2 ðb  rÞJ½or un2  þ dðb  rÞJ½f or un1  f ðb  rÞJ½f or un2
+                      X
+                      4
+                  þ         H j ðf Þk 2 unj ;                                                                                   ð20dÞ
+                      j¼1
+
+and
+      dJ n ¼ fT ½un1 ðb; h; /Þ:                                                                                               ð20eÞ
+1156                          Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+We emphasize that Fn only involves unj (j = 1, 2, 3, 4) and Jn only depends on un1. Hence, for each n, un can
+be determined from (20) which is simply an inhomogeneous Helmholtz equation on a spherical shell with
+inhomogeneous data. In the next section we present an eﬃcient spectral-Galerkin method for the numerical
+simulation of (20).
+Remark 2. At this point we remark that our new TFE method can still be used, with minor modiﬁcation, to
+treat the inhomogeneous problem of scattering in the presence of a (compactly supported) source near the
+obstacle. This can be accurately modeled with the addition of a ‘‘source’’ function S(r, h, /) to the right-hand
+side of (2). It is not difﬁcult to see that this S will propagate to the right-hand side of (18a) intact after the
+change of variables. However, in a completely ‘‘honest’’ implementation of the method one must consider that
+in the transformed coordinates this function S will depend upon g (and consequently e) so that for each S
+considered, a Taylor expansion must be found and the nth order term, Sn, will appear on the right-hand side of
+(20a).
+   However, we can avoid this complication by careful consideration of the beneﬁt of our method, i.e. that
+it produces linear (though recursive) problems for the unknowns, un. Fortunately, S is known for us so that
+upon transformation to the new coordinates we can ‘‘ignore’’ the implicit dependence upon g and simply
+view it as a new function S~ depending solely on the transformed variables (r 0 ,h 0 ,/ 0 ). Now, when we expand
+in powers of e, S~ will only appear at order zero in (20a) and no Taylor series expansion is necessary. (Notice
+that if we attempt to ignore the implicit dependence of u upon e then we must solve a nonlinear problem for
+u which is what we aim to avoid.) In this way we can easily incorporate general source functions S in our
+solution technique.
+
+4. Spectral-Galerkin algorithm
+
+    Clearly, for the TFE method outlined above, (20), to be a competitive and reliable algorithm for the sim-
+ulation of scattering conﬁgurations, we must devise a highly accurate and robust scheme for solving the Helm-
+holtz equation (20a) coupled to the nonstandard boundary conditions (20b) and (20c). For this we advocate a
+spectral-Galerkin method based upon Legendre polynomials very much in the spirit of the method detailed in
+[4]. While the design philosophy of the two-dimensional method [4] is very similar to the one we outline below,
+we now provide, for the reader’s convenience, a complete account of the algorithm.
+    As stated above, for each n, we need to ﬁnd un by solving the following Helmholtz equation in a spherical
+shell:
+
+       or ðr2 or U Þ þ J½U  þ r2 k 2 U ¼ F      ðr; h; /Þ 2 Xa;b ;                                         ð21aÞ
+       U ða; h; /Þ ¼ nðh; /Þ;                                                                               ð21bÞ
+       or U ðb; h; /Þ  T ½U ðb; h; /Þ ¼ gðh; /Þ;                                                          ð21cÞ
+
+where F(r, h, /), n(h, /) and g(h, /) are given functions. It is well known that the main diﬃculty in using the
+exact DNO, T, in the boundary condition at the artiﬁcial boundary is that it is a global operator. This leads
+to a dense sub-block in the linear system generated by a Galerkin method to solve (21) associated with (arti-
+ﬁcial) boundary unknowns. An important observation is that while this operator T is global in physical space,
+it is ‘‘local’’ in frequency space, see (8). To take advantage of this fact, we expand the solutions, U(r, h, /),
+F(r, h, /), n(h, /), and g(h, /), in spherical harmonic series
+                                      1 X
+                                      X l
+       ðU ðr; h; /Þ; F ðr; h; /ÞÞ ¼               ul;m ðrÞ; f^ l;m ðrÞÞY l;m ðh; /Þ;
+                                                 ð^
+                                      l¼0 m¼l
+                              1 X
+                              X l
+       ðnðh; /Þ; gðh; /ÞÞ ¼              ð^      gl;m ÞY l;m ðh; /Þ:
+                                          nl;m ; ^
+                              l¼0 m¼l
+
+Recalling the deﬁnition of the DNO, (8), it is easy to see that we can decompose (21) into the following se-
+quence of one-dimensional, two-point boundary value problems:
+                                    Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169                                                 1157
+
+
+                ul;m Þ þ ðr2 k 2  lðl þ 1ÞÞ^
+      or ðr2 or ^                            ul;m ¼ f^ l;m ; r 2 ða; bÞ;                                                                               ð22aÞ
+      ul;m ðaÞ ¼ ^
+      ^             nl;m ;                                                                                                                             ð22bÞ
+                                 ð1Þ
+                                                !
+                           d z H lþ1=2 ðkbÞ 1
+         ul;m ðbÞ  k ð1Þ
+      or ^                                       ul;m ðbÞ ¼ ^
+                                                  ^          gl;m :                                                                                    ð22cÞ
+                            H        ðkbÞ    2b
+                                 lþ1=2
+
+It is known from [22,23] that
+          (        ð1Þ
+                            )                    (          ð1Þ
+                                                                          )                    ð1Þ
+            d z H lþ1=2 ðkbÞ                           d z H lþ1=2 ðkbÞ                   d z H lþ1=2 ðkbÞ       l þ 1=2 þ 1
+       Im        ð1Þ
+                              > 0;           Re           ð1Þ
+                                                                              < 0;          ð1Þ
+                                                                                                                                  as l ! 1;            ð23Þ
+             H lþ1=2 ðkbÞ                               H lþ1=2 ðkbÞ                       H lþ1=2 ðkbÞ               b
+
+which implies the well-posedness of the problem (22).
+  To describe the spectral-Galerkin method for (22), let us ﬁrst make a change of variables
+            2ðr  aÞ
+      x¼              1;                                                                                                                               ð24Þ
+             ba
+which maps r 2 (a,b) to x 2 I := (1,1). If we denote
+       ul;m ðxÞ :¼ ^
+       ~           ul;m ðrÞ;        f~ l;m ðxÞ :¼ f^ l;m ðrÞ;     gl;m :¼ ^gl;m ;
+                                                                  ~                   ~nl;m :¼ ^nl;m ;
+                                                                                              ð1Þ
+                bþa                kðb  aÞ                     2                        d z H lþ1=2 ðkbÞ         1
+       c :¼         ;     x :¼              ;          ta :¼       ;          tb :¼ k      ð1Þ
+                                                                                                             þ      ;
+                ba                    2                       ba                        H lþ1=2 ðkbÞ           2b
+
+then, (22) becomes:
+      ox ððx þ cÞ2 ox ~
+                      ul;m Þ þ ððx þ cÞ2 x2  lðl þ 1ÞÞ~
+                                                       ul;m ¼ f~ l;m ;                    x 2 I;                                                       ð25aÞ
+      ul;m ð1Þ ¼ n
+      ~             ~l;m ;                                                                                                                             ð25bÞ
+             ul;m ð1Þ þ tb ~
+      t a ox ~             ul;m ð1Þ ¼ ~
+                                      gl;m :                                                                                                           ð25cÞ
+It is straightforward to show that the functions
+                                  !
+                   gl;m  tb ~
+                   ~         nl;m     gl;m þ tb ~
+                                      ~         nl;m þ ta ~
+                                                          nl;m
+       hl;m ðxÞ :¼                 xþ
+                      ta þ 2tb              ta þ 2tb
+
+satisfy the two boundary conditions in (25). Hence, setting
+              gl;m  tb ~
+              ~         nl;m
+      d :¼                   ;      f l;m :¼ f~ l;m  ððx þ cÞ2 x2  lðl þ 1ÞÞhl;m  2dðx þ cÞ;                         ~ul;m ðxÞ ¼ ul;m ðxÞ þ hl;m ðxÞ;
+                 ta þ 2tb
+we can rewrite (25) as the following problem with homogeneous boundary conditions:
+      ox ððx þ cÞ2 ox ul;m Þ þ ððx þ cÞ2 x2  lðl þ 1ÞÞul;m ¼ fl;m ;                      x 2 I;                                                       ð26aÞ
+      ul;m ð1Þ ¼ 0;                                                                                                                                   ð26bÞ
+      ta ox ul;m ð1Þ þ tb ul;m ð1Þ ¼ 0:                                                                                                                ð26cÞ
+To continue our speciﬁcation, let us denote by PN the space of complex-valued polynomials of degree less than
+or equal to N, and
+        ðl;mÞ
+      XN        :¼ fu 2 P N juð1Þ ¼ 0; ta ox uð1Þ þ tb uð1Þ ¼ 0g:
+                                                                              ðl;mÞ   ðl;mÞ
+The spectral-Galerkin method for (26) is to ﬁnd uN 2 X N such that
+     Z                             Z                                  Z
+                   2    ðl;mÞ               2 2            ðl;mÞ                                                                           ðl;mÞ
+        ox ððx þ cÞ ox uN ÞvN dx þ ððx þ cÞ x  lðl þ 1ÞÞuN vN dx ¼   fl;mvN dx;                                             8vN 2 X N          ;    ð27Þ
+        I                                          I                                                         I
+
+where vN is the complex conjugate of vN. We recall that if ta and tb are real numbers and PN consists of real
+                                                     ðl;mÞ  ðl;mÞ
+polynomials, then there exist unique real numbers ðak ; bk Þ such that
+1158                                               Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+            ðl;mÞ                      ðl;mÞ             ðl;mÞ                  ðl;mÞ
+       XN           ¼ spanfc0                  ðxÞ; c1           ðxÞ; . . . ; cN 2 ðxÞg;
+where
+        ðl;mÞ                                   ðl;mÞ                         ðl;mÞ
+       ck       ðxÞ ¼ Lk ðxÞ þ ak                       Lkþ1 ðxÞ þ bk                 Lkþ2 ðxÞ;
+and Lk(x) is the kth Legendre polynomial [24,25]. It is easy to see that this is still true if we allow all of the
+  ðl;mÞ ðl;mÞ                 ðl;mÞ
+ðak ; bk Þ, ta, tb, PN, and X N to be complex valued. In fact, one easily veriﬁes that
+         ðl;mÞ               ð2k þ 3Þta                           ðl;mÞ         ðl;mÞ
+       ak           ¼                   2
+                                                         ;       bk       ¼ ak            1:
+                        ta ðk þ 2Þ þ 2tb
+                                                                                               ðl;mÞ      ðl;mÞ
+We note that from (23), Re{tb} > 0, so that ðak                                                        ; bk       Þ are always well deﬁned. Therefore, setting
+
+         ðl;mÞ
+                                 X
+                                 N 2
+                                       ðl;mÞ                                           ðl;mÞ      ðl;mÞ               ðl;mÞ T
+        uN       ðxÞ :¼               uj cj ðxÞ;                  uðl;mÞ :¼ ðu0                ; u1       ; . . . ; uN 2 Þ ;
+                                 j¼0
+                         Z
+         ðl;mÞ                                      2                 ðl;mÞ                                       ðl;mÞ
+        aj;n :¼                  ox ððx þ cÞ ox cðl;mÞ
+                                                 n     Þcj                   dx;         Aðl;mÞ :¼ ðaj;n Þ;
+                         ZI
+         ðl;mÞ                                 2                                        ðl;mÞ                                   ðl;mÞ
+        bj;n :¼                  ððx þ cÞ x2  lðl þ 1ÞÞcðl;mÞ
+                                                         n     cj                               dx;          Bðl;mÞ :¼ ðbj;n Þ;
+                         ZI
+          ðl;mÞ                         ðl;mÞ                                    ðl;mÞ         ðl;mÞ               ðl;mÞ
+        fj      :¼               fl;mcj           dx;        f ðl;mÞ :¼ ðf0             ; f1          ; . . . ; fN 2 ÞT ;
+                             I
+
+
+the system (27) becomes the following complex-valued system of equations:
+
+       ðAðl;mÞ þ Bðl;mÞ Þuðl;mÞ ¼ f ðl;mÞ :                                                                                                                      ð28Þ
+                                                         ðl;mÞ
+Due to the special form of cj                                    , we additionally have that
+         ðl;mÞ                                                   ðl;mÞ
+       bj;n ¼ 0;                  jj  nj > 4;                aj;n ¼ 0;                n < j  2:
+Hence, for each l and m, the linear system (28) can be solved in OðN 2 Þ operations by using a direct Gaussian
+elimination process. Renaming N as Nr, the spherical harmonic-Legendre approximation for (21) is given
+(with x deﬁned by (24)) by:
+                                           X
+                                           N h 1    X
+                                                     l X
+                                                       N r 2
+                                                                          ðl;mÞ ðl;mÞ
+       U N r ;N h ðr; h; /Þ ¼                                         ðuj      cj ðxÞ þ hl;m ðxÞÞY l;m ðh; /Þ                                                    ð29Þ
+                                            l¼0 m¼l j¼0
+
+which is the solution of the following approximate variational problem:
+                                                                       
+           2                                                     1
+       ðr or U N r ;N h ; or vÞ  sinðhÞoh U N r ;N h ; oh            v
+                                                              sinðhÞ
+                                 "          #!
+                                     1
+          o/ U N r ;N h ; o/        2
+                                          v    þ k 2 ðr2 U N r ;N h ; vÞ ¼ ðF ; vÞ 8v 2 V N r ;N h ;
+                                  sin ðhÞ
+        U N r ;N h ða; h; /Þ ¼ nN h ðh; /Þ;
+        or U N r ;N h ðb; h; /Þ  T ½U N r ;N h ðb; h; /Þ ¼ gN h ðh; /Þ;
+where (Æ,Æ) is the L2 inner product,
+                                        ðl;mÞ
+       V N r ;N h ¼ spanfcj                     ðxðrÞÞY lm ðh; /Þj0 6 jmj 6 l 6 N h  1; 0 6 j 6 N r  2g;
+and,
+                                                         X
+                                                         N h 1    X
+                                                                   l
+       ðnN h ðh; /Þ; gN h ðh; /ÞÞ ¼                                       ð^      gl;m ÞY l;m ðh; /Þ:
+                                                                           nl;m ; ^
+                                                             l¼0 m¼l
+                                 Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169                        1159
+
+Having now completely speciﬁed our numerical algorithm we can comment on its computational complexity.
+As we have seen, in a simulation that retains N perturbation orders we must solve the equation (20) (N + 1)-
+many times. Each of these problems is equivalent to the generic Helmholtz problem (21) which, in turn,
+amounts to a one-dimensional problem (22) for each pair (l, m). To convert (21) to (22) requires a spherical
+harmonic transform (SHT) at cost OðF ðN h ÞÞ. We have just seen that (22) can be solved in quadratic time
+in the discretization parameter Nr, thus the computational cost is:
+      OðNF ðN h ÞN 2r Þ:
+As we stated earlier, Suda and Takami [20] have shown that the SHT can be accomplished in time propor-
+tional to OðN 2h logðN h ÞÞ so that the cost of our algorithm is:
+      OðNN 2h logðN h ÞN 2r Þ:
+Finally, we point out that the numerical analysis of this spectral-Galerkin approximation to (21) is performed
+in [26] which shows that the L2-error decays exponentially fast as soon as Nr and Nh are suﬃciently large to
+resolve the wave in the spherical shell. We refer to [26] for a precise description of the error estimates. We also
+note that the error analysis for a related problem (where T in (21) is replaced by ik) was done in [27].
+   We now present numerical results demonstrating the spectral accuracy of the above scheme for the Helm-
+holtz problem (21). For this we note that we have a family of exact solutions to the homogeneous Helmholtz
+equation, (21a), of the form:
+                                   ð1Þ
+      U l;m ðr; h; /Þ :¼ r1=2 H lþ1=2 ðkrÞY l;m ðh; /Þ:                                                                      ð30Þ
+Upon choosing (l, m) we can use this as an exact solution for the full problem, (21), provided that we set
+                                                ð1Þ
+      F ðr; h; /Þ ¼ 0;     nðh; /Þ ¼ a1=2 H lþ1=2 ðkaÞY l;m ðh; /Þ;      gðh; /Þ ¼ 0:                                        ð31Þ
+To specify a particular numerical experiment, we now choose a = 2, b = 4, l = 2, and m = 1 and report, in
+Fig. 2, the results of using our spherical harmonic-Legendre algorithm. We observe that for any ﬁxed k,
+the error converges exponentially as soon as enough modes are used to resolve the wave.
+
+
+
+
+Fig. 2. Error, measured in L2, between an exact solution, (30), of the Helmholtz equation, (22), and our spherical harmonic-Legendre
+approximation for diﬀerent frequencies k. In the ﬁgure, the number triples denote the number of colatitudes (Nh), longitudes
+(N/ = 2(Nh  1)), and modes in the radial direction (Nr), respectively.
+1160                           Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+5. Numerical results
+
+   In this section we present two sets of numerical experiments which illuminate the behavior of our new
+numerical scheme. The ﬁrst is based upon an exact solution, cf. (30), which we have found useful in
+measuring the performance of Boundary Perturbation methods. The second set approximates our
+original plane-wave scattering problem; here highly resolved numerical simulations are used as reference
+solutions.
+
+5.1. Computations of surface currents
+
+   To evaluate the performance of a numerical algorithm for scattering there are many tests, in both the near
+and far ﬁelds, available for consideration. As in [4] we choose to measure the normal derivative of the ﬁeld at
+the scattering surface, cf. Section 3.1 and Fig. 1, which, for electromagnetics applications, has the physical
+interpretation of a current. We deﬁne this normal derivative as
+       mðhÞ :¼ rvjr¼aþef  N g ;
+where
+                                    
+                 1          1
+       rv ¼ or v; oh v;          o/ v ;
+                 r      r sinðhÞ
+
+and
+                                                     
+                                           1
+       N g :¼ ða þ gÞ; ðoh gÞ;               o/ g
+                                        sinðhÞ
+is chosen unnormalized as in [4]. With this choice of normal it is easy to see that
+                                   ðoh gÞ                   ðo/ gÞ          
+      mðhÞ ¼ ða þ gÞor vjr¼aþef          oh vjr¼aþef             2
+                                                                        o/ vr¼aþef :                                        ð32Þ
+                                  ða þ gÞ               ða þ gÞ sin ðhÞ
+To use the TFE algorithm in a simulation of the current m, (32), we must perform a few manipulations:
+
+                                                                                           1                       
+                                                                                                  ðo/ gÞðd  gÞo/ vr¼aþg
+                                    2
+       ða þ gÞðd  gÞm ¼ ða þ gÞ ðd  gÞor vjr¼aþg  ðoh gÞðd  gÞoh vjr¼aþg              2
+                                                                                        sin ðhÞ
+                                                                                                         1                 
+                          ¼ ða þ gÞ dor0 ujr0 ¼a  ðoh0 gÞðd  gÞoh0 ujr0 ¼a þ ðoh0 gÞ dor0 ujr0 ¼a  2 ðo/0 gÞðd  gÞo/0 ur0 ¼a
+                                   2                                                  2
+
+                                                                                                      sin ðhÞ
+                                1             2
+                           þ 2 ðo/0 gÞ dor0 ujr0 ¼a ;
+                             sin ðhÞ
+
+where we have used (14) to change coordinates. Dropping primes and further simplifying we ﬁnd
+                                            (                    )        (                        )
+                              2                    2    1      2                          1
+     ða þ gÞðd  gÞm ¼ ða þ gÞ dor u þ dor u ðoh gÞ þ 2 ðo/ gÞ  ðd  gÞ ðoh gÞoh u þ 2 ðo/ gÞo/ u
+                                                     sin ðhÞ                           sin ðhÞ
+                                                          
+                                2                  1              1
+                       ¼ ða þ gÞ dor u þ dor u J g2  gJ½g  ðd  gÞfJ½gu  gJ½u  uJ½gg; ð33Þ
+                                                   2              2
+
+where u is to be evaluated at r = a. Setting g = ef, the current, m, in the new coordinates is also analytic in e
+[19], provided that f is suﬃciently smooth, so that
+                   X
+                   1
+      mðh; /; eÞ ¼    mn ðh; /Þen ;
+                    n¼0
+                                    Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169     1161
+
+and (33) can be used to show that
+                                                                                                
+                                           2          2                         21 2
+     a d mn ¼ ða  dÞf mn1 þ f mn2 þ a dor un þ 2adf or un1 þ f dor un2 þ dJ f or un2  df J½f or un2
+                                                                                 2
+                1              1              1               1              1 2       1
+               dJ½fun1  þ df J½un1  þ dJ½f un1 þ f J½fun2   f J½un2   f J½f un2 ;
+                2              2              2               2              2         2
+where terms with negative index are set to zero. From this we can approximate m with
+                           X
+                           N
+     mN ðh0 ; /0 ; eÞ :¼          mn ðh0 ; /0 Þen :                                                            ð34Þ
+                            n¼0
+
+Before discussing our numerical results in detail, we point out that the Taylor series (34) evaluated at a par-
+ticular point ðh00 ; /00 Þ may be summed directly (‘‘Taylor summation’’), or rationally approximated using the
+method of Padé [28]. To summarize this method, suppose that the truncated Taylor series
+                 X
+                 N
+     tN ðeÞ :¼         t n en
+                 n¼0
+
+of an analytic function t(e) is approximated by the rational function
+                 PL
+                       al e l
+     pL;M ðeÞ :¼ PMl¼0        ;
+                            m
+                  m¼0 bm e
+
+where L + M = N and the {al, bm} are determined from the {tn} via Padé’s algorithm [28]. Then pL,M(e) has
+rather remarkable properties of approximation of t(e), in particular, the ability to deliver, with high accuracy,
+the value of t(e0) when e0 is a point of analyticity outside the disk of convergence of the Taylor series of t(e)
+[28]. As we shall later see, this enables us to compute scattering returns from obstacles which are very large
+perturbations of a circle.
+
+5.2. Exact solutions
+
+   As we saw at the end of Section 4, a useful family of exact solutions of (9a) and (9c) is given by the Ul,m of
+(30) for each (l, m). Given a proﬁle g(h, /) = ef(h, /) we will have a solution to (9) provided that we set
+     nðh; /Þ ¼ nl;m ðh; /Þ :¼ U l;m ða þ ef ðh; /Þ; h; /Þ:                                                     ð35Þ
+So, provided with the triple (e, f, nl,m), the TFE algorithm delivers approximations to the ﬁeld and the current
+which can be compared with the exact ﬁeld, Ul,m, and its current. For the experiments of this section we will
+choose the nondimensional radius a = 1, together with b = 2, l = 2, and m = 1. Regarding the proﬁles, f,
+which specify the perturbation of the scatterer from a sphere, we choose the shapes considered by Bruno
+and Reitich [6]:
+                 3           1
+     f1 ðh; /Þ ¼ cos2 ðhÞ  ;                                                                              ð36aÞ
+                 2           2
+                 1
+     f2 ðh; /Þ ¼ ð35 cos4 ðhÞ  30 cos2 ðhÞ þ 3Þ;                                                          ð36bÞ
+                 8
+                 3
+     f3 ðh; /Þ ¼ cosð/Þ sinðhÞð4  5 sin2 ðhÞÞ:                                                            ð36cÞ
+                 8
+For each proﬁle we conduct the following tests:
+
+  (1) Fixing the frequency k = 1 we vary e to demonstrate the robustness with respect to the perturbation size.
+  (2) Fixing the perturbation size e = 0.1 we vary the frequency k to demonstrate the robustness with respect
+      to the frequency.
+
+   For the ﬁrst proﬁle f1 given in (36a) and pictured in Fig. 3, we show, in Fig. 4, the results as e is varied
+through values of 0.125, 0.25, 0.5, and 1.0 for k = 1. Here the errors are dominated by the expansion error.
+1162                            Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+
+
+
+                                          Fig. 3. Domain shaped by f1, cf. (36a), with e = 0.5.
+
+
+
+
+Fig. 4. Error in current, measured in L1, between an exact solution, (30), and our new TFE algorithm. The scattering obstacle is shaped
+by r = 1 + ef1. The frequency is ﬁxed at k = 1, the perturbation amplitudes are e = 0.125, 0.25, 0.5, 1.0, and the numerical parameters are
+Nh = 40, N/ = 78, and Nr = 60.
+
+
+
+We observe that the errors decay monotonically as N, the number of terms in the perturbation expansion,
+increases. It is remarkable that the algorithm even converges at the very large value of e = 1 thanks to the
+use of Padé summation.
+                                Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169                                 1163
+
+
+
+
+Fig. 5. Error in current, measured in L1, between an exact solution, (30), and our new TFE algorithm. The scattering obstacle is shaped
+by r = 1 + ef1. The perturbation amplitude is ﬁxed at e = 0.1, the frequencies are k = 20, 40, 60, and the numerical parameters are Nh = 50,
+N/ = 98, and Nr = 60.
+
+
+
+
+   In Fig. 5, we ﬁx e = 0.1 and show the convergence results for frequencies k = 20, 40, 60. We observe that the
+error decays monotonically as N increases until it reaches machine precision or the accuracy limited by the
+spatial resolution. We note that even at a relatively high frequency k = 60, the modest number of modes used
+in this test still provide very accurate results.
+Remark 3. Before we move to the other two proﬁles, let us point out another advantage of our approach.
+Since we use a spectral approximation of the exact Dirichlet Neumann Operator, T, we can choose the outer
+boundary to be quite close to the obstacle, thus, reducing the effective wave number in the radial direction from
+ða þ jgjL1 Þk to essentially ðjgjL1 Þk, and consequently, reducing the required number of points in the radial
+direction signiﬁcantly.
+    In order to validate the above claim, we ﬁx e = 0.1, Nh = 50 and N/ = 98 and we compare the errors in
+choosing b = 2 as compared to b = 1.2 with three frequencies and two values of Nr. The results are reported
+in Table 1. We observe, for example, that for b = 2 and k = 40, Nr = 50 is required for the error to be of order
+1013 while only Nr = 24 is needed if we choose b = 1.2. Clearly, one should choose b to be very close to
+ða þ jgjL1 Þ to minimize the number of modes needed in the radial direction.
+    Now we consider the second proﬁle f2 given in (36b) and shown in Fig. 6. We present in Fig. 7 the results as
+e is varied through values of 0.125, 0.25 and 0.5 for k = 1. The error behavior is similar to that for the ﬁrst
+proﬁle except that slightly more terms in the Taylor series are needed as this proﬁle is a more irregular defor-
+mation of the sphere. In Fig. 8, we present the convergence results for frequencies k = 20, 40, 60 with e = 0.1.
+The results are, again, similar to the ﬁrst case save that a few more modes were necessary to achieve compa-
+rable accuracy.
+    We now turn to the third proﬁle f3 given in (36c) and pictured in Fig. 9. In Fig. 10, the results with ﬁxed
+parameters k = 1, Nh = 40, N/ = 78, and Nr = 60 are shown for varying e. In Fig. 11, we report the conver-
+gence results for frequencies k = 20, 40, 60 with e = 0.1 and Nh = 50, N/ = 98, Nr = 60. These results are also
+very similar to the ﬁrst two proﬁles, except that in Fig. 11, the plateau reached at N = 21 for k = 60 is due to
+insuﬃcient spatial resolution.
+1164                          Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+Table 1
+Comparison of errors with b = 2 and b = 1.2
+Nr                        k = 20                                      k = 40                           k = 60
+Case I. a = 1, b = 2
+20                        0.29763838 · 106                           N/A                              N/A
+30                        0.33960572 · 1013                          0.67513035 · 105                N/A
+40                        0.15703991 · 1014                          0.46352098 · 1010               0.88338883 · 103
+50                        0.17613860 · 1014                          0.34953493 · 1013               0.36524574 · 107
+60                        0.12354349 · 1014                          0.35001966 · 1013               0.14695808 · 108
+Case II. a = 1, b = 1.2
+10                        0.17356540 · 107                           0.26397995 · 104                N/A
+16                        0.50100256 · 1014                          0.49344552 · 109                0.71672433 · 103
+24                        0.22039046 · 1014                          0.58447350 · 1013               0.24197446 · 108
+32                        0.22163657 · 1014                          0.58473324 · 1013               0.25240995 · 108
+
+
+
+
+                                       Fig. 6. Domain shaped by f2, cf. (36b), with e = 0.5.
+
+
+
+5.3. Plane-wave scattering
+
+   In the experiments described in this section we return to the original plane-wave scattering problem (5) with
+the Dirichlet data n set equal to the opposite of the incident radiation, (1), evaluated at the surface of the scat-
+terer. We will choose the problem parameters a = 1, b = 2, and the proﬁles f1, f2, and f3 from Section 5.2. Of
+course, we no longer have an exact solution for comparison and instead use a ‘‘high resolution’’ approxima-
+tion (Nh = 81, N/ = 140, Nr = 80) as a reference solution.
+   Beginning with the proﬁle f1, (36a) (see Fig. 3) with perturbation size e = 0.1 we display in Fig. 12 results of
+numerical simulations with frequencies k = 1, 5, 10, 20. In this example the numerical parameters are set to
+Nh = 41, N/ = 70, Nr = 60. We point out that by order N = 13 we can achieve ‘‘best’’ accuracies (allowed
+by the ﬁxed spatial resolution) of 1014, 1012, 109 and 106 for k = 1, 5, 10 and 20, respectively. To achieve
+better results naturally requires a further reﬁnement of the numerical parameters Nh, N/, and Nr.
+                                Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169                                 1165
+
+
+
+
+Fig. 7. Error in current, measured in L1, between an exact solution, (30), and our new TFE algorithm. The scattering obstacle is shaped
+by r = 1 + ef2. The frequency is ﬁxed at k = 1, the perturbation amplitudes are e = 0.125, 0.25, 0.5, and the numerical parameters are
+Nh = 40, N/ = 78, and Nr = 60.
+
+
+
+
+Fig. 8. Error in current, measured in L1, between an exact solution, (30), and our new TFE algorithm. The scattering obstacle is shaped
+by r = 1 + ef2. The perturbation amplitude is ﬁxed at e = 0.1, the frequencies are k = 20, 40, 60, and the numerical parameters are Nh = 70,
+N/ = 138, and Nr = 60.
+1166                            Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+
+
+
+                                          Fig. 9. Domain shaped by f3, cf. (36c), with e = 0.5.
+
+
+
+
+Fig. 10. Error in current, measured in L1, between an exact solution, (30), and our new TFE algorithm. The scattering obstacle is shaped
+by r = 1 + ef3. The frequency is ﬁxed at k = 1, the perturbation amplitudes are e = 0.125, 0.25, 0.5, 1.0, and the numerical parameters are
+Nh = 40, N/ = 78, and Nr = 60.
+
+
+
+   In Figs. 13 and 14 we display similar results for the proﬁles f2, (36b), and f3, (36c). Again, the perturbation
+size is ﬁxed at e = 0.1 while the frequencies are varied through k = 1, 5, 10, 20. The numerical parameters are
+ﬁxed at Nh = 41, N/ = 70, Nr = 60. We note that the ‘‘best’’ accuracies, allowed by the ﬁxed spatial resolution,
+                                Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169                                 1167
+
+
+
+
+Fig. 11. Error in current, measured in L1, between an exact solution, (30), and our new TFE algorithm. The scattering obstacle is shaped
+by r = 1 + ef3. The perturbation amplitude is ﬁxed at e = 0.1, the frequencies are k = 20, 40, 60, and the numerical parameters are Nh = 50,
+N/ = 98, and Nr = 60.
+
+
+can be achieved for all frequencies considered by N = 16 (for f2) and N = 13 (for f3). The precise values of
+these accuracies is determined by the numerical parameters and can be further reduced with reﬁnement in
+the discretization parameters Nh, N/, and Nr.
+
+
+
+
+Fig. 12. Error in current, measured in L1, between a highly resolved plane-wave solution, and our new TFE algorithm. The scattering
+obstacle is shaped by r = 1 + ef1. The perturbation amplitude is ﬁxed at e = 0.1, the frequencies are k = 1, 5, 10, 20, and the numerical
+parameters are Nh = 41, N/ = 70, and Nr = 60.
+1168                           Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169
+
+
+
+
+Fig. 13. Error in current, measured in L1, between a highly resolved plane-wave solution, and our new TFE algorithm. The scattering
+obstacle is shaped by r = 1 + ef2. The perturbation amplitude is ﬁxed at e = 0.1, the frequencies are k = 1, 5, 10, 20, and the numerical
+parameters are Nh = 41, N/ = 70, and Nr = 60.
+
+
+
+
+Fig. 14. Error in current, measured in L1, between a highly resolved plane-wave solution, and our new TFE algorithm. The scattering
+obstacle is shaped by r = 1 + ef3. The perturbation amplitude is ﬁxed at e = 0.1, the frequencies are k = 1, 5, 10, 20, and the numerical
+parameters are Nh = 41, N/ = 70, and Nr = 60.
+                                Q. Fang et al. / Journal of Computational Physics 224 (2007) 1145–1169                               1169
+
+6. Concluding remarks
+
+   In this paper, we have presented an eﬃcient and high-order algorithm for three-dimensional bounded
+obstacle acoustic scattering. The method extends our recent work [4] for two-dimensional bounded obstacle
+scattering, and is based upon a boundary perturbation method paired with a high-order spectral-Galerkin sol-
+ver. This boundary perturbation approach is justiﬁed by rigorous theoretical results on analyticity of the scat-
+tered ﬁeld with respect to boundary variations. Several numerical results have been presented to exemplify the
+accuracy, stability, and versatility of the proposed method.
+
+References
+
+ [1] D. Colton, R. Kress, Inverse Acoustic and Electromagnetic Scattering Theory, second ed., Springer, Berlin, 1998.
+ [2] K.F. Warnick, W.C. Chew, Numerical simulation methods for rough surface scattering, Waves Random Media 11 (1) (2001) R1–
+     R30.
+ [3] F. Reitich, K. Tamma, State-of-the-art, trends, and directions in computational electromagnetics, CMES Comput. Model. Eng. Sci. 5
+     (4) (2004) 287–294.
+ [4] D.P. Nicholls, J. Shen, A stable, high-order method for two-dimensional bounded-obstacle scattering, SIAM J. Sci. Comput. 28 (4)
+     (2006) 1398–1419.
+ [5] O.P. Bruno, C.A. Geuzaine, J.A. Munro, F. Reitich, Prescribed error tolerances within ﬁxed computational times for scattering
+     problems of arbitrarily high frequency: The convex case, Philos. Trans. R. Soc. Lond. A 362 (2004) 629–645.
+ [6] O.P. Bruno, F. Reitich, Boundary-variation solutions for bounded-obstacle scattering problems in three dimensions, J. Acoust. Soc.
+     Am. 104 (5) (1998) 2579–2583.
+ [7] L. Rayleigh, On the dynamical theory of gratings, Proc. R. Soc. London A 79 (1907) 399–416.
+ [8] S.O. Rice, Reﬂection of electromagnetic waves from slightly rough surfaces, Commun. Pure Appl. Math. 4 (1951) 351–378.
+ [9] O.P. Bruno, F. Reitich, Numerical solution of diﬀraction problems: a method of variation of boundaries, J. Opt. Soc. Am. A 10 (6)
+     (1993) 1168–1175.
+[10] O.P. Bruno, F. Reitich, Numerical solution of diﬀraction problems: a method of variation of boundaries. II. Finitely conducting
+     gratings, Padé approximants, and singularities, J. Opt. Soc. Am. A 10 (11) (1993) 2307–2316.
+[11] O.P. Bruno, F. Reitich, Numerical solution of diﬀraction problems: a method of variation of boundaries. III. Doubly periodic
+     gratings, J. Opt. Soc. Am. A 10 (12) (1993) 2551–2562.
+[12] O.P. Bruno, F. Reitich, Calculation of electromagnetic scattering via boundary variations and analytic continuation, Appl. Comput.
+     Electromagn. Soc. J. 11 (1) (1996) 17–31.
+[13] O.P. Bruno, F. Reitich, High-order boundary perturbation methods, Mathematical Modeling in Optical Science, Frontiers in Applied
+     Mathematics Series, vol. 22, SIAM, Philadelphia, PA, 2001, pp. 71–109.
+[14] D.P. Nicholls, F. Reitich, A new approach to analyticity of Dirichlet-Neumann operators, Proc. R. Soc. Edinburgh A 131 (6) (2001)
+     1411–1433.
+[15] D.P. Nicholls, F. Reitich, Shape deformations in rough surface scattering: cancellations, conditioning, and convergence, J. Opt. Soc.
+     Am. A 21 (4) (2004) 590–605.
+[16] D.P. Nicholls, F. Reitich, Shape deformations in rough surface scattering: improved algorithms, J. Opt. Soc. Am. A 21 (4) (2004) 606–
+     621.
+[17] D.P. Nicholls, F. Reitich, Stability of high-order perturbative methods for the computation of Dirichlet–Neumann operators, J.
+     Comput. Phys. 170 (1) (2001) 276–298.
+[18] D.P. Nicholls, F. Reitich, Analytic continuation of Dirichlet–Neumann operators, Numer. Math. 94 (1) (2003) 107–146.
+[19] D.P. Nicholls, N. Nigam, Exact non-reﬂecting boundary conditions on general domains, J. Comput. Phys. 194 (1) (2004) 278–303.
+[20] R. Suda, M. Takami, A fast spherical harmonics transform algorithm, Math. Comp. 71 (238) (2002) 703–715 (electronic).
+[21] D.P. Nicholls, F. Reitich, On analyticity of traveling water waves, Proc. R. Soc. London A 461 (2057) (2005) 1283–1309.
+[22] I. Harari, T.J.R. Hughes, Analysis of continuous formulations underlying the computation of time-harmonic acoustics in exterior
+     domains, Comput. Methods Appl. Mech. Eng. 97 (1) (1992) 103–124.
+[23] L. Demkowicz, F. Ihlenburg, Analysis of a coupled ﬁnite-inﬁnite element method for exterior Helmholtz problems, Numer. Math. 88
+     (1) (2001) 43–73.
+[24] J. Shen, Eﬃcient spectral-Galerkin method. I. Direct solvers of second- and fourth-order equations using Legendre polynomials,
+     SIAM J. Sci. Comput. 15 (6) (1994) 1489–1505.
+[25] J. Shen, Eﬃcient spectral-Galerkin method. II. Direct solvers of second- and fourth-order equations using Chebyshev polynomials,
+     SIAM J. Sci. Comput. 16 (1) (1995) 74–87.
+[26] J. Shen, L.-L. Wang, Analysis of spectral approximation to the Helmholtz equation in exterior domains (submitted).
+[27] J. Shen, L.-L. Wang, Spectral approximation of the Helmholtz equation with high wave numbers, SIAM J. Numer. Anal. 43 (2)
+     (2005) 623–644.
+[28] G.A. Baker Jr., P. Graves-Morris, Padé approximants, second ed., Cambridge University Press, Cambridge, 1996.
+

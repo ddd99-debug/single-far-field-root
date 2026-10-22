@@ -1,0 +1,3027 @@
+Numerische Mathematik (2021) 148:525–573                                             Numerische
+https://doi.org/10.1007/s00211-021-01192-w                                           Mathematik
+
+
+On the derivation of guaranteed and p-robust a posteriori
+error estimates for the Helmholtz equation
+
+T. Chaumont-Frelet1,2 · A. Ern3,4 · M. Vohralík3,4
+
+Received: 31 July 2019 / Revised: 20 February 2021 / Accepted: 10 March 2021 / Published online: 26 April 2021
+© The Author(s), under exclusive licence to Springer-Verlag GmbH Germany, part of Springer Nature 2021
+
+
+
+Abstract
+We propose a novel a posteriori error estimator for conforming finite element dis-
+cretizations of two- and three-dimensional Helmholtz problems. The estimator is based
+on an equilibrated flux that is computed by solving patchwise mixed finite element
+problems. We show that the estimator is reliable up to a prefactor that tends to one
+with mesh refinement or with polynomial degree increase. We also derive a fully com-
+putable upper bound on the prefactor for several common settings of domains and
+boundary conditions. This leads to a guaranteed estimate without any assumption on
+the mesh size or the polynomial degree, though the obtained guaranteed bound may
+lead to large error overestimation. We next demonstrate that the estimator is locally
+efficient, robust in all regimes with respect to the polynomial degree, and asymptoti-
+cally robust with respect to the wavenumber. Finally we present numerical experiments
+that illustrate our analysis and indicate that our theoretical results are sharp.
+
+Mathematics Subject Classification 65N15 . 65N30 . 35J05
+
+
+
+
+This project has received funding from the European Research Council (ERC) under the European
+Union’s Horizon 2020 research and innovation program (Grant Agreement No. 647134 GATIPOR).
+
+B T. Chaumont-Frelet
+    theophile.chaumont@inria.fr
+    A. Ern
+    alexandre.ern@enpc.fr
+    M. Vohralík
+    martin.vohralik@inria.fr
+
+1   Inria, 2004 Route des Lucioles, 06902 Valbonne, France
+2   Laboratoire J.A. Dieudonné, Parc Valrose, 28 Avenue Valrose, 06108 Nice Cedex 02, France
+3   Inria Paris, 2 rue Simone Iff, 75589 Paris, France
+4   CERMICS, Ecole des Ponts, 6 et 8 av. Blaise Pascal, 77455 Marne la Vallée Cedex 2, France
+
+
+                                                                                                 123
+526                                                                       T. Chaumont-Frelet et al.
+
+
+1 Introduction
+
+In this work, we are concerned with the following Helmholtz equation: find u : Ω → C
+such that
+                              ⎧ 2
+                              ⎨ −k u − Δu = f               in Ω,
+                                         u=0                on ΓD ,                         (1.1)
+                              ⎩
+                                ∇u·n − iku = g              on ΓA .
+
+Here Ω ⊂ Rd , d = 2 or 3, is a Lipschitz domain with polygonal or polyhedral
+boundary ∂Ω that is partitioned into two disjoint relatively open sets ΓD and ΓA ,
+n denotes the unit vector normal to ∂Ω pointing outward Ω, f : Ω → C and
+g : ΓA → C are prescribed data, and the real number k ∈ (0, +∞) is the wavenumber.
+   Problem (1.1) can accurately model the propagation of time-harmonic acoustic
+or polarized electromagnetic waves. It is also insightful for more elaborate wave
+propagation models employed, for instance, in elasticity and electromagnetics, with
+industrial applications in acoustics, radar, and medical or subsurface imaging, see,
+e.g. [16,19,23,41,54] and the references therein.
+   The above setting can represent the scattering problem by a sound-soft obstacle D,
+see Fig. 1a, b. Then ΓD = ∂ D represents the boundary of the obstacle, ΓA = ∂Ω0 ,
+where Ω0 is some “computational box” that includes and surrounds D, and Ω =
+Ω0 \ D. An important scenario is the case of a non-trapping obstacle D in which both
+D and Ω0 are star-shaped with respect to a common center, see Fig. 1a; for a trapping
+obstacle, see Fig. 1b, such a condition is not satisfied. In cavity problems, see Fig. 1c,
+ΓD represents the basis of a cavity and ΓA is typically planar. The obstacle-free case
+with ΓD = ∅ represents the propagation of a wave in free space. Finally, the so-called
+interior problem where ΓA = ∅ is well-posed provided that k 2 is not an eigenvalue of
+the Laplace operator in Ω.
+   Numerical discretizations, often based on the finite element method, are nowadays
+vastly used to find approximate solutions to (1.1). Here, a finite-dimensional space
+Vh is constructed which typically consists of piecewise polynomials of degree p ≥ 1
+defined over a computational mesh Th of Ω with a maximal cell size h. In this case,
+
+
+              ΓA                              ΓA                               ΓA
+
+
+
+
+                                                        D
+              D
+                   ΓD                     D        ΓD                 Ω
+                                                                                            ΓD
+  Ω                               Ω
+
+(a) non-trapping obstacle          (b) trapping obstacle                   (c) cavity
+Fig. 1 Examples of domains Ω and boundaries ΓD and ΓA
+
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                         527
+
+   kh −1
+( 2π p)  is a measure of the number of degrees of freedom per wavelength. Another
+important quantity, following [28,44], is the approximation factor1
+
+                                                               |u φ − vh |1,Ω
+                          σba := k         sup         inf                      ,
+                                      φ∈L 2 (Ω)\{0} vh ∈Vh        φ0,Ω
+
+where u φ solves an adjoint problem to (1.1) with data f = φ and g = 0 (see Sect. 2.3
+for more details). The real number σba describes the ability of the discrete space Vh
+to approximate (adjoint) solutions to (1.1). This quantity combines a measure of the
+approximation capacity of Vh in the H 1 -seminorm with the stability of the associated
+adjoint problem. Incidentally we notice that σba is bounded uniformly with respect
+to h and p, as can be seen by taking vh = 0 in the above definition. For the case of
+scattering by a smooth non-trapping obstacle, the following upper bound is available:
+                                                                            p
+                                                       kh                kh
+                                ΓD )C(κ)
+                       σba ≤ C(Ω,                         + kh Ω                    ,              (1.2)
+                                                        p                 p
+
+where the constants C(Ω, ΓD ) and C(κ), respectively, only depend on the shape of the
+computational domain Ω (but not on its diameter h Ω ) and on the mesh shape-regularity
+parameter κ, see [44, Proposition 5.3]. We speak of unresolved regime when 2π kh
+                                                                                p > 1,
+
+                                     p ≤ 1. We also speak of asymptotic regime when
+                                  kh
+and of resolved regime when 2π
+σba ≤ 1 and preasymptotic regime otherwise. We point out that the condition σba ≤ 1
+typically translates into stronger requirements on h and p than the resolved regime.
+   The sesquilinear form b(·, ·) associated with the boundary value problem (1.1) is
+typically not coercive, as it contains a negative L 2 (Ω) contribution, and thus does not
+lead to an energy norm. The finite element solution (when it exists), is almost mean-
+ingless in the unresolved regime, where even the best approximation of the solution u
+of (1.1) in the discrete space Vh is inaccurate. In the resolved regime, this best approxi-
+mation already starts to accurately represent u, but the finite element solution u h ∈ Vh
+is not necessarily quasi-optimal and is typically still inaccurate. This phenomenon is
+known in the literature as the “pollution effect”. It is only in the asymptotic regime
+that the quasi-optimality of the finite element solution is ensured, cf. [44] and the
+references therein. The typical dependence (1.2) encourages the use of finite elements
+with high polynomial degree p to solve problems with high wavenumber k, and this
+is a usual practice, cf. [2,6,14,20,44,54] and the references therein.
+   The design of suitable a posteriori estimators is of paramount importance both for
+control of the error between u and u h and for the efficiency of algorithms adaptively
+refining h and/or p [24,56]. Pioneering works on a posteriori error estimation for the
+Helmholtz equation are reported in [4,5]. The authors focus on first-order discretiza-
+tions ( p = 1) of one-dimensional problems and prove that in the asymptotic regime,
+the residual [56] and the Zienkiewicz–Zhu [57] estimators are reliable (yielding an
+error upper bound) and efficient (yielding an error lower bound). Numerous refine-
+
+1 Our definition is slightly different from [44] as we include the wavenumber k in σ
+                                                                                        ba . This way, the
+quantity σba is adimensional, and invariant under rescaling.
+
+
+                                                                                             123
+528                                                                         T. Chaumont-Frelet et al.
+
+
+ments of these results, including goal-oriented estimation and hp adaptivity, can be
+found in [22,36,46,49,52,53], see also the references therein.
+   More recently, residual estimators for high-order finite element as well as discon-
+tinuous Galerkin discretizations of two- and three-dimensional problems have been
+studied in [28,50], where an upper bound is obtained even in the preasymptotic regime,
+taking the form (when the data f and g are piecewise polynomial)
+
+                                             1
+       (k 2 u − u h 20,Ω + |u − u h |21,Ω ) 2 ≤ Cup η, Cup = C(κ) + θ0 (σba ),             (1.3a)
+
+where η is the a posteriori error estimator which is fully computable from u h and the
+data. The constant C(κ) is not computable, but only depends on the shape-regularity
+parameter κ of the mesh Th , and limt→0 θ0 (t) = 0. One sees that in the asymptotic
+regime where σba ≤ 1, the prefactor Cup in (1.3a) simplifies into an (unknown)
+constant that only depends on the mesh shape-regularity parameter. Moreover, the
+authors in [28,50] prove that as long as there are sufficiently many degrees of freedom
+                                                                 p ≤ 1),
+                                                               kh
+per wavelength (essentially in the resolved regime where 2π
+
+                                                                             1
+                   η K ≤ Clow,ω K (k 2 u − u h 20,ω K + |u − u h |21,ω K ) 2 ,
+                                                                                           (1.3b)
+                                            kh ω K
+              Clow,ω K = C(κT K , p) 1 +                ,
+                                                p
+
+                          kh ω                                                         1
+where the factor (1 + p K ) naturally appears for ΓA = ∅, η = ( K ∈Th η2K ) 2 ,
+T K is the patch of elements around the mesh element K with shape-regularity κT K
+and the corresponding subdomain ω K , and the constant C(κT K , p) deteriorates as the
+polynomial degree p increases. We also refer the reader to [35], where the convergence
+of an adaptive discontinuous Galerkin method based on a residual estimator and Dörfler
+marking is studied.
+   Another approach to a posteriori error estimation is based on a construction of an
+equilibrated flux, cf. [25,38,47]. In this case, an unknown-constant-free upper bound
+is obtained for elliptic problems. Moreover, it has been recently shown [7,29,30] that
+such a strategy provides a p-robust estimator which means that the lower bound does
+not depend on the polynomial degree p. The recent work [20] proposes to use this type
+of estimators for discontinuous Galerkin discretizations of the Helmhotz problem. The
+authors consider a simpler configuration of (1.1) with ΓD = ∅ and d = 2 and evaluate
+the error in the H 1 (Ω)-seminorm |u − u h |1,Ω only. While the proposed estimator is
+p-robust, both reliability and efficiency only hold up to the uncomputable scaled error
+                            1
+terms ku − u h 0,Ω and k 2 u − u h 0,ΓA . These terms asymptotically vanish, but their
+actual size is unknown.
+   In the present work, we follow some of the main arguments developed in [28] but
+we employ equilibrated flux estimators instead of residual estimators. We establish
+our results in the energy norm
+
+        |||u − u h |||21,k,Ω := k 2 u − u h 20,Ω + ku − u h 20,ΓA + |u − u h |21,Ω        (1.4)
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                        529
+
+
+and prove the global upper bound
+
+                                                            √
+                    |||u − u h |||1,k,Ω ≤ Cup η,    Cup =    2 + θ1 (σba ),                       (1.5a)
+
+                                                                            √
+where η is √ a fully computable equilibrated flux estimator and θ1 (t) := 2t + 2t 2 .
+The factor 2 can be further decreased to the optimal value of 1 modulo additional
+technical developments that we detail in Theorem 2.3 below. Thus, asymptotically,
+(1.5a) is unknown-constant-free, in improvement of (1.3a), and additionally the entire
+energy norm (including the scaled L 2 (Ω) and L 2 (ΓA ) terms) is controlled in contrast
+to [20]. Though the asymptotic nature of the approximability factor σba is known,
+cf. (1.2), σba cannot be computed or estimated from (1.2), so that the bound (1.5a)
+is not guaranteed in general. We succeed in removing this remaining deficiency and
+find a fully computable upper bound on σba in several configurations of interest, see
+Theorem 2.7 below. Remarkably, the bound (1.5a) then becomes guaranteed, and this
+in any regime (unresolved, resolved, asymptotic), though the upper bound may largely
+overestimate the error.
+   The second main property of our estimators is the local efficiency
+
+                                                                               1
+                                                                       kh ω K    2       kh ω K
+η K ≤ Clow,ω K |||u − u h |||1,k,ω K , Clow,ω K = C(κT K ) 1 +                       +              ,
+                                                                         p                 p
+                                                                                              (1.5b)
+
+                                                   kh ω K 1
+for every mesh element K , where the term (          p ) appears for ΓA = ∅. Importantly,
+                                                          2
+
+in contrast to (1.3b), the constant C(κT K ) in (1.5b) is independent of the polynomial
+degree p (it only depends on the local shape-regularity parameter κT K ), and, in contrast
+to [20], the scaled L 2 (Ω) and L 2 (ΓA ) terms are included. Since Cup is also independent
+of p, we conclude that our a posteriori error estimator is p-robust in all regimes.
+Moreover the estimator is robust with respect to the wavenumber k in the asymptotic
+regime where σba ≤ 1 (and 2π    kh
+                                  p ≤ 1).
+    Our manuscript is organized as follows. In Sect. 2, we make precise the functional
+and discrete settings and state our main results. We perform a general analysis of the
+relationships between the energy error (1.4) and dual norms of the residual in Sect. 3,
+and we employ these results in the context of flux equilibration in Sect. 4. In Sect. 5,
+we prove our fully computable upper bounds on the factor σba . We present numerical
+experiments that illustrate our findings in Sect. 6 and draw our conclusions in Sect. 7.
+Finally, in Appendix A, we establish an intermediate result related to boundary and
+volume data.
+
+
+2 Setting and main results
+
+This section details the setting and presents our main results.
+
+                                                                                          123
+530                                                                      T. Chaumont-Frelet et al.
+
+
+2.1 Variational formulation
+
+We recast problem (1.1) into a weak form that consists in finding u ∈ HΓ1D (Ω) such
+that
+
+                   b(u, v) = ( f , v) + (g, v)ΓA        ∀v ∈ HΓ1D (Ω),                     (2.1)
+
+where
+
+                   b(u, v) := −k 2 (u, v) − ik(u, v)ΓA + (∇u, ∇v)                          (2.2)
+
+and
+
+                        HΓ1D (Ω) := v ∈ H 1 (Ω)| v = 0 on ΓD .
+
+   Above and hereafter, for m ∈ N and an open set O, H m (O) denotes the Sobolev
+space of order m. We also employ the notation ·m,O and |·|m,O for the norm and
+semi-norm on H m (O). Also, (·, ·)O denotes the L 2 (O) inner-product, and we drop the
+subscript when O = Ω. We refer to [1,18,31] for the definition and essential properties
+of the Sobolev spaces. In the following, we assume that the operator B : HΓ1D (Ω) →
+(HΓ1D (Ω)) associated with the sesquilinear form b is a bounded isomorphism. This
+assumption holds for all k > 0 if |ΓA | > 0, and it allows for |ΓA | = 0 provided that k 2
+is not an eigenvalue of the Laplace operator in Ω. We equip HΓ1D (Ω) with the energy
+norm
+
+          |||v|||21,k,Ω := k 2 v20,Ω + kv20,ΓA + |v|21,Ω   ∀v ∈ HΓ1D (Ω).              (2.3)
+
+Remark that this choice leads to the sharp continuity estimate
+
+                |b(φ, v)| ≤ |||φ|||1,k,Ω |||v|||1,k,Ω   ∀φ, v ∈ H 1 (Ω),                   (2.4)
+
+which is of particular interest in the context of goal-oriented error estimation [22,46,
+49].
+
+2.2 Discrete solution
+
+Consider a mesh Th of Ω that consists of triangular or tetrahedral elements K such
+that K ∈Th K = Ω and such that for two distinct elements K ± ∈ Th , the intersection
+K + ∩ K − is either empty, a single vertex, a full edge, or a full face of K + and K − . We
+further require Th to be compatible with the partition ΓD ∪ ΓA of ∂Ω, i.e., that each
+boundary mesh face F ⊂ ∂Ω is either included in ΓD or in ΓA . For every element
+K ∈ Th , we also define its diameter h K and its inscribed ball radius ρ K by
+
+        h K := sup |x − y|, ρ K := sup {r > 0| ∃x ∈ K ; B(x, r ) ⊂ K } .
+               x, y∈K
+
+
+123
+Guaranteed and probust Helhmoltz estimates...                                          531
+
+
+We assume that the mesh is shape-regular in the sense that every K ∈ Th satisfies
+                                                ρK
+                                       κ K :=      ≥κ>0
+                                                hK
+
+for a fixed constant κ. These hypotheses are standard [18] and not restrictive in par-
+ticular in the sense that they do not preclude strong grading of the mesh. We will also
+sometimes use the notation h := max K ∈Th h K . If T ⊂ Th is a subset of cells K , we
+write κT := min K ∈T κ K .
+   For an integer p ≥ 1, consider the space P p (K ) of polynomials on K of degree at
+most p, the broken space
+
+                  P p (Th ) := v ∈ L 2 (Ω)| v| K ∈ P p (K ); ∀K ∈ Th ,
+
+and define the approximation space
+
+                                   Vh := P p (Th ) ∩ HΓ1D (Ω).                       (2.5)
+
+The discrete version of (2.1) seeks for u h ∈ Vh such that
+
+                      b(u h , vh ) = ( f , vh ) + (g, vh )ΓA       ∀vh ∈ Vh .        (2.6)
+
+In what follows we assume that there is at least one solution to (2.6). Uniqueness is
+not required for the present analysis to hold, i.e., u h ∈ Vh can be any solution to (2.6).
+
+2.3 Approximation properties of adjoint solutions
+
+The approximation properties of the space Vh from (2.5) play a central role in the
+forthcoming analysis. Specifically, following [28,44], we consider the real number
+σba defined in the introduction, i.e.
+
+                                                            |u φ − vh |1,Ω
+                          σba := k        sup       inf                      ,       (2.7)
+                                     φ∈L 2 (Ω)\{0} vh ∈Vh      φ0,Ω
+
+where u φ denotes the unique (adjoint) solution in HΓ1D (Ω) such that
+
+                              b(w, u φ ) = (w, φ) ∀w ∈ HΓ1D (Ω).                     (2.8)
+
+In strong form, we have −k 2 u φ −Δu φ = φ in Ω, u φ = 0 on ΓD , and ∇u φ ·n+iku φ = 0
+on ΓA . The real number σba is independent of the data f and g but implicitly depends
+on Ω, ΓD , k, and Vh . It combines the ability of the discrete space Vh to approximate
+the solution u φ with the stability of the adjoint problem (2.8). Indeed, we have
+
+                   k inf |u φ − vh |1,Ω ≤ σba φ0,Ω              ∀φ ∈ L 2 (Ω).      (2.9)
+                     vh ∈Vh
+
+
+                                                                                  123
+532                                                                                 T. Chaumont-Frelet et al.
+
+
+   The dependence of σba on Ω, ΓD , k, and Vh (or less precisely but more concretely
+on the discretization parameters h and p) is not known in general. As previously stated,
+σba is bounded uniformly with respect to h and p (take vh = 0 in (2.7)). However,
+sharper bounds on σba are expected to hold by taking other approximating functions
+vh ∈ Vh , leading to upper bounds on σba that depend on h and p. For instance, for
+the case of scattering by a smooth non-trapping obstacle [44], the upper bound (1.2)
+is available, see also [13,14]. More generally, as long as the domain Ω features an
+elliptic regularity shift for the Laplace operator (see e.g. [32]), one can state, cf. Sect. 5
+below, that
+                                                                     ε
+                                                                 kh
+                                      ΓD , k, κ)
+                             σba ≤ C(Ω,                                                             (2.10)
+                                                                  p
+
+for some ε = ε(Ω,  ΓD ) > 0. Here and above, Ω
+                                                := (1/h Ω )Ω and ΓD := (1/h Ω )ΓD
+denote scaled versions of Ω and ΓD which are independent of the size of the compu-
+tational domain Ω. We provide a computable upper bound on σba in some settings of
+interest in Theorem 2.7 below.
+    In addition to (2.7), we also introduce
+
+                                1                            |
+                                                              u ψ − vh |1,Ω
+                     σba := k 2
+                                          sup       inf                        ,                    (2.11)
+                                     ψ∈L 2 (Γ )\{0} vh ∈Vh
+                                             A
+                                                                 ψ0,ΓA
+
+
+      u ψ is the (adjoint) solution in HΓ1D (Ω) such that
+where 
+
+                        b(w, 
+                             u ψ ) = (w, ψ)ΓA ∀w ∈ HΓ1D (Ω).                                        (2.12)
+
+In strong form, we have −k 2 u ψ −Δu ψ = 0 in Ω, u ψ = 0 on ΓD , and ∇
+                                                                         u ψ ·n+ik
+                                                                                  uψ =
+ψ on ΓA . The quantity  σba is similar to σba since it measures the best-approximation
+error and the stability of the adjoint problem (2.12) which features a boundary right-
+hand side instead of a volume right-hand side as in (2.8). As in the case of volume
+      σba is bounded uniformly with respect to h and p (take vh = 0 in (2.11)) and if
+data, 
+the domain Ω features an elliptic regularity shift, we have
+
+                                                                     ε
+                                                                 kh
+                                    ΓD , k, κ)
+                            σba ≤ C(Ω,                                      ,                        (2.13)
+                                                                  p
+
+where  ε =    ΓD ) > 0. In addition, under a reasonable assumption that is satisfied
+             ε(Ω,
+in all the configurations depicted in Fig. 1, we prove in Appendix A the estimate
+
+                                    1                                        
+                                kh     2     kh                 1        1
+σba ≤ C(Ω,
+        ΓD )Cqi (κ)                     +             
+                                                   + C(Ω, ΓD )       1+        + 2 σba ,
+                                 p            p                kh Ω     kh Ω
+                                                                                                        (2.14)
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                           533
+
+
+where Cqi (κ) is a quasi-interpolation constant that only depends on the shape-
+regularity parameter κ [34,43]. In particular, in the high-wavenumber regime where
+kh Ω → ∞, we have
+
+                                                                      1
+                                                                  kh    2
+                                      
+                                      σba ≤ 2σba + O                        .
+                                                                   p
+
+2.4 Equilibrated flux reconstruction
+
+For each vertex a in the set of vertices Vh of the mesh Th , set
+
+                                           p
+                           da := ψa πh ( f ) + ψa k 2 u h − ∇ψa ·∇u h ,                             (2.15a)
+
+and
+                                              p
+                                      −ψa 
+                                          πh (g) − ψa iku h on ∂ωa ∩ ΓA ,
+                         ba :=                                                                      (2.15b)
+                                      0                     on ∂ωa \ ΓA .
+
+Here u h is a finite element solution to (2.6) and ψa is the “hat function” associated
+with the vertex a: the unique function in P1 (Th ) ∩ H 1 (Ω) such that ψa (a) = 1 and
+ψa (a ) = 0 for all a ∈ Vh \ {a}. Moreover, the elementwise/facewise L 2 projectors
+ q        q
+πh and πh are respectively defined for any integer q ≥ 0, any v ∈ L 2 (Ω), and any
+w ∈ L 2 (ΓA ) by
+
+    q                         q
+  πh (v)| K ∈ Pq (K ),     (πh (v)| K , φ) K = (v| K , φ) K       ∀φ ∈ Pq (K ), ∀K ∈ Th ,           (2.16a)
+   q                          q
+  πh (w)| F ∈ Pq (F),
+                          (
+                            πh (w)| F , φ) F = (v| F , φ) F       ∀φ ∈ Pq (F), ∀F ∈ Fh , F ⊂ ΓA ,   (2.16b)
+
+ where Fh is the set of mesh faces.
+   For an integer q ≥ 0, let P q (K ) be the set of vector-valued functions that have all
+components in Pq (K ). We introduce the space RT q (K ) := xPq (K ) + P q (K ) from
+[45,48] and define
+
+                     Pq (T ) := v ∈ L 2 (ω)| v| K ∈ Pq (K ); ∀K ∈ T ,
+
+                   RT q (T ) := v ∈ L 2 (ω)| v| K ∈ RT q (K ); ∀K ∈ T
+
+
+for any subset of mesh elements T ⊂ Th with the corresponding open subdomain
+ω. In particular, for each vertex a ∈ Vh , we denote by Ta the patch of all elements
+K ∈ Th having a as a vertex and by ωa the corresponding open subdomain.
+   Following [7,25,29], we consider the following inexpensive and fully parallel post-
+processing procedure:
+
+
+
+                                                                                                123
+534                                                                              T. Chaumont-Frelet et al.
+
+
+Definition 2.1 (Equilibrated flux reconstruction) For every vertex a ∈ Vh , let
+
+                       σ ha :=            argmin             τ ha + ψa ∇u h 0,ωa ,              (2.17)
+                                 τ ha ∈RT p+1 (Ta )∩H(div,ωa )
+                                        ∇·τ ha =da in ωa
+                                        τ ha ·n=ba on Γa
+
+
+where Γa is the boundary ∂ωa without those faces of ΓD sharing the vertex a and
+∂ωa otherwise. The equilibrated flux reconstruction is computed by summing up the
+patchwise contributions (after zero extension) as
+                                   
+                        σ h :=           σ ha ∈ RT p+1 (Th ) ∩ H(div, Ω).                         (2.18)
+                                  a∈Vh
+
+  Since da ∈ P p+1 (Ta ) and ba ∈ P p+1 (F) for each face F ⊂ ∂ωa , we see that the
+minimization set in (2.17) is non-empty when
+
+                              (da , 1)ωa = (ba , 1)∂ωa           ∀a ∈
+                                                                    / ΓD .                        (2.19)
+
+Since ψa ∈ Vh when a ∈
+                     / ΓD , we have from (2.6) in combination with (2.16)
+                          p
+                   (ψa πh ( f ), 1)ωa = ( f , ψa ) = b(u h , ψa ) − (g, ψa )ΓA
+                                                                    p
+                                          = b(u h , ψa ) − (ψa 
+                                                               πh (g), 1)ΓA .
+
+As a result, the compatibility condition (2.19) follows from the definition (2.2) of
+b(·, ·) and
+              p
+       (ψa πh ( f ), 1)ωa = − k 2 (u h , ψa )ωa − ik(u h , ψa )∂ωa ∩ΓA + (∇u h , ∇ψa )ωa
+                                           p
+                                 − (ψa 
+                                       πh (g), 1)ΓA
+                           = (∇ψa ·∇u h − k 2 ψa u h , 1)ωa + (ba , 1)∂ωa .
+
+Then the uniqueness of the minimizer in (2.17) follows from standard convexity argu-
+ments.
+
+Remark 2.2 (Equilibrated flux) In practice, the local fluxes σ ha are obtained by invoking
+the Euler–Lagrange conditions of the constrained minimization problem (2.17). This
+leads to the problem of finding the unique pair (σ ha , rha ) ∈ RT p+1 (Ta )∩ H(div, ωa )×
+P 0p+1 (Ta ) such that σ ha ·n = ba on Γa and
+
+    (σ ha , v h )ωa − (rha , ∇·v h )ωa = −(ψa ∇u h , v h )ωa ∀v h ∈ RT p+1 (Ta ) ∩ H ΓA (div, ωa ),
+                      (∇·σ ha , vh )ωa = (da , vh )ωa        ∀vh ∈ P 0p+1 (Ta ),
+
+where H ΓA (div, ωa ) imposes zero normal flux through Γa and where P 0p+1 (Ta ) is
+composed of the functions vh ∈ P p+1 (Ta ) such that (vh , 1)ωa = 0 if a ∈
+                                                                         / ΓD whereas
+P 0p+1 (Ta ) := P p+1 (Ta ) otherwise.
+
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                            535
+
+
+2.5 Data oscillation
+
+For each element K ∈ Th , we define
+                                                                      1
+                        hK        p                               hK         2
+                                                                                         p
+    osc K ( f , g) :=       f − πh ( f )0,K + Ctr,K                            g − 
+                                                                                      πh (g)0,∂ K ∩ΓA
+                        π                                         π
+                                                                                                     (2.20)
+
+with
+                                                              
+                                                 3       1    hK d
+                           2
+                          Ctr,K := N K ,ΓA            1+           ,
+                                                4π       π    ρK
+
+where N K ,ΓA is the number of faces of K that belong to ΓA , and the remaining part
+of Ctr,K comes from the standard trace inequality for one face of K , cf. [17, Section
+4.2]. Owing to this definition of osc K ( f , g) and to the Poincaré inequality (recall that
+K is convex)
+
+                                                     hK
+                                       v0,K ≤         |v|1,K
+                                                     π
+
+as well as to the trace inequality
+
+                                                                1
+                                                            hK    2
+                            v0,∂ K ∩∂ΓA ≤ Ctr,K                     |v|1,K ,
+                                                            π
+
+we have
+          p                                 p
+ f − πh ( f )0,K v0,K + g − 
+                                 πh (g)0,∂ K ∩ΓA v0,∂ K ∩ΓA ≤ osc K ( f , g)|v|1,K ,
+                                                                                  (2.21)
+
+for any function v ∈ H 1 (K ) with zero mean value on K . If T = {K } is a collection
+of several elements K , we set
+                                                                                 1
+                                                                                2
+                           oscT ( f , g) :=             osc K ( f , g)   2
+                                                                                     ,
+                                                 K ∈T
+
+and we omit the subscript when T = Th .
+
+2.6 Main results
+
+Let u be the weak solution to (2.1) and let u h be any conforming finite element
+approximation solving (2.6). Let the equilibrated flux reconstruction σ h be prescribed
+by Definition 2.1 and define the local and global error estimators as
+
+                                                                                                 123
+536                                                                                  T. Chaumont-Frelet et al.
+
+                                                         ⎛              ⎞1
+                                                                             2
+                                                             
+                   η K := σ h + ∇u h 0,K , η := ⎝                  η2K ⎠       .                   (2.22)
+                                                             K ∈Th
+
+Recall finally the approximability factors σba and 
+                                                   σba defined respectively by (2.7)
+and (2.11). Our main result on the error upper bound is the following.
+
+Theorem 2.3 (Upper bounds) The following global upper bound holds true:
+
+                       |||u − u h |||1,k,Ω ≤ Cup (η + osc( f , g)) ,                                  (2.23)
+
+where
+                                 √                                          
+                   Cup := min         2 + θ̃1 (σba ), 1 + θ̃2 (σba , 
+                                                                     σba )                           (2.24)
+
+and
+                        
+                                                           
+                         1                                                  2
+                                                                                             √
+         0 ≤ θ̃1 (t) := 
+                                    1                 1          1
+                                +     + t2 +            +          + t2          + t2 −       2
+                              2     4                 2          4
+                                  
+                      ≤ θ1 (t) := 2t + 2t 2 ,                                                         (2.25)
+
+together with
+                                     
+                                                
+                                      1                  2
+                  0 ≤ θ̃2 (t, t˜) :=         +
+                                                   1
+                                                     +t 2   + t 2 + t˜2 − 1
+                                           2       4
+                                                  
+                                   ≤ θ2 (t, t˜) := t + 2t 2 + t˜2 .                                   (2.26)
+
+   Note that the bounds 0 ≤ θ̃1 (t) ≤ θ1 (t) and 0 ≤ θ̃2 (t, t˜) ≤ θ2 (t, t˜) in (2.25) and
+(2.26), respectively, are straightforward, so that the only estimate to prove is (2.23).
+This result is established in Propositions 3.4, 3.6, and 4.1.
+
+Remark 2.4 (Upper bounds in the asymptotic regime) When σba → 0 and            σba → 0,
+the presence of θ̃2 in (2.24) implies that Cup → 1. This indeed happens in most
+configurations of practical interest when hp → 0 at fixed k, see (2.10) and (2.13)
+or (2.14). Thus, the a posteriori error estimate (2.23) is asymptotically constant-free.
+Unfortunately, the approximation factors σba and    σba cannot be computed explicitly.
+To circumvent this issue, we establish a computable estimate on σba in Theorem 2.7
+below, to be used in conjunction with θ̃1 in (2.24). This will make the bound (2.23)
+guaranteed but, unfortunately, the computable bound on σba is in general too rough
+and leads to a large error overestimation. This is in particular reflected by the fact that
+this computable bound does not tend to zero as hp → 0 at fixed k in some cases.
+
+   Our main result on the error lower bound is as follows.
+
+123
+Guaranteed and probust Helhmoltz estimates...                                             537
+
+
+Theorem 2.5 (Lower bounds) The following local lower bounds also hold true:
+
+           η K ≤ Clow,ω K |||u − u h |||1,k,ω K + C(κT K ) oscT K ( f , g) ∀K ∈ Th     (2.27)
+
+with
+                                                              1
+                                                     kh ω K     2        kh ω K
+                     Clow,ω K := C(κT K ) 1 +                       +             ,
+                                                       p                   p
+
+where C(κT K ) only depends on the shape-regularity parameter κT K of the mesh in the
+patch T K of elements sharing a vertex with K and where h ω K is the diameter of the
+corresponding subdomain ω K .
+   In addition, the following global lower bound holds true:
+
+                        η ≤ Clow |||u − u h |||1,k,Ω + C(κ) osc( f , g),               (2.28)
+
+where
+                                                         1
+                                                     kh    2        kh
+                            Clow := C(κ) 1 +                   +           ,
+                                                      p              p
+
+and C(κ) only depends on the shape regularity-parameter κ of the mesh.
+
+Remark 2.6 ( p-robustness, k-robustness) Since the approximation factor σba defined
+in (2.7) is bounded independently of the mesh size h and polynomial degree p (taking
+vh = 0 in (2.7)), the same holds for Cup . Moreover, trivially, kh
+                                                                 p ≤ kh Ω . Then, (2.23)
+and either (2.27) or (2.28) establish the equivalence of the error and the estimator
+independently of the mesh size h and polynomial degree p, leading in particular to
+polynomial-degree robustness in all regimes. More precisely, for any wavenumber
+k, there exists a constant C, independent of h and p, such that the effectivity index
+Cup η/|||u − u h |||1,k,Ω is bounded by C for any h and p; here C can depend on k
+and h Ω . Moreover, robustness with respect to the wavenumber k is achieved in the
+asymptotic regime where σba ≤ 1 (and kh     p ≤ 1), so that C up and C low,ω K or C low
+are bounded independently of k, h, and p. Indeed, when σba ≤ 1 (and kh        p ≤ 1),
+there exists a constant C, independent of k, h, and p, such that the effectivity index
+Cup η/|||u − u h |||1,k,Ω is bounded by C for any k, h, and p; here C is of order 1 for
+shape-regular meshes.
+
+   The local lower bound (2.27) is established in Proposition 4.5. Though (2.28) is
+easily obtained from (2.27) by summation over the mesh cells, we provide an estimate
+with a sharper constant in Proposition 4.6.
+   Crucially, for several configurations of interest, the upper bound of Theorem 2.3 can
+be turned into a guaranteed estimate in any regime starting from the unresolved one
+(on any mesh Th and for any polynomial degree p) through the following computable
+upper bounds on the approximability factor σba .
+
+                                                                                      123
+538                                                                               T. Chaumont-Frelet et al.
+
+
+Theorem 2.7 (Computable bounds on σba )
+   Case 1a) (Scattering by a non-trapping obstacle). Assume that Ω = Ω0 \ D,
+ΓA = ∂Ω0 , and ΓD = ∂ D, where Ω0 , D ⊂ Rd are two open, bounded, connected
+sets such that D is a proper subset of Ω0 and assume that the subset
+
+  OΓD ,ΓA := {x 0 ∈ Rd | (x − x 0 ) · n ≤ 0 ∀x ∈ ΓD , (x − x 0 ) · n > 0 ∀x ∈ ΓA }
+                                                                                                   (2.29)
+
+is nonempty (recall that n points outward Ω). Let
+
+                               ΓD ) :=
+                       Cstab (Ω,               inf                ΓD , x 0 ),
+                                                          Cstab (Ω,                               (2.30)
+                                           x 0 ∈OΓD ,ΓA
+
+
+with
+
+                                                                                                
+                         1                                                    |(x − x 0 ) × n|2
+        ΓD , x 0 ) :=
+Cstab (Ω,                        sup |x − x 0 | + sup         2(x − x 0 )·n +                          .
+                        hΩ       x∈Ω             x∈ΓA                            (x − x 0 )·n
+
+Then, we have
+
+                                                                        1
+      σba ≤                       ΓD )kh Ω + (d − 1) + Cstab (Ω,
+                (d − 1) + Cstab (Ω,                              ΓD )kh Ω 2 2 .
+                                                                                                   (2.31)
+
+   Case 1b) (Wave propagation in free space). Assume that Ω is convex and ΓD = ∅,
+                                 ΓD ) be defined as above. Then, we have
+so that OΓD ,ΓA = Ω. Let Cstab (Ω,
+
+                                                             kh
+                                                  ΓD )kh Ω
+                         σba ≤ Ci (κ) d + Cstab (Ω,               ,                               (2.32)
+                                                               pβ
+
+where Ci (κ) is any approximation constant satisfying
+
+                                           h
+               inf |v − vh |1,Ω ≤ Ci (κ)      |v|2,Ω          ∀v ∈ HΓ1D (Ω) ∩ H 2 (Ω),             (2.33)
+              vh ∈Vh                       pβ
+
+and such that it only depends on the mesh regularity parameter κ; typically β = 0 or
+β = 1 in (2.32) and (2.33).
+  Case 2a) (Interior problem). Assume that ΓA = ∅. Then
+                                                   
+                                                     λj
+                                    σba ≤ k max              ,                                    (2.34)
+                                            j∈N |λ j − k 2 |
+
+
+where λ j is the j-th eigenvalue of the Laplace operator in Ω with Dirichlet boundary
+conditions.
+
+123
+Guaranteed and probust Helhmoltz estimates...                                             539
+
+
+  Case 2b) (Convex interior problem). Assume that ΓA = ∅ and that Ω is convex.
+Then
+                                                     
+                                           k2           kh
+                 σba ≤ Ci (κ) 1 +                          ,            (2.35)
+                                    min j∈N |λ j − k | p β
+                                                    2
+
+
+where Ci (κ) is any approximation constant satisfying (2.33).
+
+Remark 2.8 (Bounds of Theorem 2.7) In contrast to the a priori bound (2.10) which
+gives σba → 0 when hp → 0 with fixed k, our computable upper bounds on σba of
+Theorem 2.7 do not share this property in cases 1a) and 2a). Further work is needed
+to close this gap, and we leave it here as an open question.
+
+   The proof of Theorem 2.7 is carried out in Sect. 5. The estimates (2.34) and (2.35)
+follow from standard properties of spectral decomposition and we only sketch the
+proof at the beginning of Sect. 5. The more involved upper bounds (2.31) and (2.32)
+are respectively established in Sects. 5.2 and 5.3.
+                                 ΓD ) can be easily bounded when ΓA has a simple
+   Finally, the constant Cstab (Ω,
+geometry (which is usually the case in scattering applications):
+
+Remark 2.9 (Constant Cstab (Ω,   ΓD )) In the Case 1a) (resp. 1b) above, if Ω0 (resp. Ω)
+                                                      ΓD ) ≤ 3 . If Ω0 (resp. Ω) is a square
+is a circle or a ball centered at x 0 , then Cstab (Ω,
+                                             √                  2
+                                
+centered at x 0 , then Cstab (Ω, ΓD ) ≤    3+√ 2
+                                                 . Finally, if Ω0 (resp. Ω) is a cube centered
+                                     √          2 2
+                      ΓD ) ≤ 3+√ 3 .
+at x 0 , then Cstab (Ω,
+                                   2 3
+
+   Similarly, several expressions for the constant Ci (κ) can be found in the literature
+[3,10,37,40], leading to (2.33) with β = 0:
+
+Remark 2.10 (Constant Ci (κ)) A more precise definition than (2.33) is
+
+                                pβ                            |v − vh |1,Ω
+                   Ci (κ) :=              sup            inf               .
+                                h v∈H 1 (Ω)∩H 2 (Ω)\{0} vh ∈Vh |v|2,Ω
+                                         ΓD
+
+
+The value of Ci (κ) can then be estimated by considering any interpolation operator.
+For any v ∈ HΓ1D (Ω) ∩ H 2 (Ω), we can define its P1 nodal interpolant Ih (v) ∈ Vh by
+
+                               (Ih (v))(a) = v(a)         ∀a ∈ Vh .
+
+Then we have (with β = 0)
+
+                                                          |v − Ih (v)|1,Ω
+                       Ci (κ) ≤               sup                         ,
+                                  v∈HΓ1 (Ω)∩H 2 (Ω)\{0}       h|v|2,Ω
+                                       D
+
+
+where Ci (κ) only depends on κ. In particular, following Theorem 1.1 of [3], we have
+Ci (κ) ≤ 3/κ if d ≤ 2 and Ci (κ) ≤ 8/κ if d ≤ 3. Furthermore, sharper estimates
+
+                                                                                  123
+540                                                                        T. Chaumont-Frelet et al.
+
+
+are available for the specific case of triangles when d = 2, and we refer the reader
+to [10,37,40]. In particular, for a mesh formed
+                                           √ by isosceles right-angled triangles, we
+will employ the estimate Ci (κ) ≤ 0.493/ 2 from [40].
+Remark 2.11 (Eigenvalues) Apart from very simple domain geometries, analytic
+expressions of the eigenvalues λ j appearing in (2.34) and (2.35) are not available.
+However, guaranteed a posteriori error estimators can be employed to reliably esti-
+mate their value, and thus σba , see [8,9,39] and the references therein. We also refer the
+reader to [11], where related arguments are employed in the context of least-squares
+discretizations.
+Remark 2.12 (Data oscillation) Actually, a slightly sharper upper bound than (2.23),
+with data oscillation integrated to the local error estimators, follows from (4.1) below.
+Also, upon modifying the treatment of the data f and g as in [27,29], one could replace
+                                             p         p     p+1         p+1
+in osc K ( f , g) in (2.20) the projections πh and  πh by πh      and 
+                                                                       πh    and gain an
+additional order for data oscillation in the upper bound (2.23). This is, however, not
+possible in the lower bounds (2.27) and (2.28). We do not present these extensions
+here for the clarity of exposition.
+
+
+3 Relation between the error and the dual norm of the residual
+
+The aim of this section is to obtain lower and upper bounds on the
+                                                                 error between
+                                                                               u and
+u h by dual residual norms. We define the residual R(u h ) ∈           HΓ1D (Ω)       stemming
+from the weak formulation (2.1) by
+
+ R(u h ), v := b(u − u h , v) = ( f , v) + (g, v)ΓA − b(u h , v) ∀v ∈ HΓ1D (Ω). (3.1)
+
+We further introduce the residual norm
+                                                        |R(u h ), v|
+                    R(u h )−1,Ω :=        sup                        .                     (3.2)
+                                        v∈HΓ1 (Ω)\{0}      |v|1,Ω
+                                             D
+
+
+Note that in virtue of (2.6), we have
+
+                            R(u h ), vh  = 0    ∀vh ∈ Vh .                                 (3.3)
+
+3.1 Global upper bounds
+
+We start by an upper bound on the L 2 (Ω)-norm using the approximation factor σba
+defined in (2.7). The proof follows the lines of Lemma 4.7 of [28] and employs the
+usual Aubin–Nitsche duality argument.
+Lemma 3.1 (L 2 (Ω)-norm upper bound by the dual norm of the residual) We have
+
+                         ku − u h 0,Ω ≤ σba R(u h )−1,Ω .                                (3.4)
+
+123
+Guaranteed and probust Helhmoltz estimates...                                           541
+
+
+Proof We introduce ξ as the unique element of HΓ1D (Ω) such that b(w, ξ ) = (w, u −
+u h ) for all w ∈ HΓ1D (Ω). Selecting the test function w = u − u h and using (3.1)
+and (3.3), we see that
+
+ ku − u h 20,Ω = kR(u h ), ξ  = kR(u h ), ξ − ξh  ≤ kR(u h )−1,Ω |ξ − ξh |1,Ω
+
+for all ξh ∈ Vh . Hence, using (2.7) and its consequence (2.9) and recalling the definition
+of ξ , we have
+                                                         
+ku − u h 20,Ω ≤ R(u h )−1,Ω         k inf |ξ − ξh |1,Ω ≤ σba R(u h )−1,Ω u − u h 0,Ω ,
+                                           ξh ∈Vh
+
+
+and (3.4) follows.                                                                       
+                                                                                         
+
+   We now record a useful quadratic inequality.
+Lemma 3.2 (Quadratic inequality) Assume that x ≥ 0 satisfies
+
+                                          ax 2 ≤ c + bx
+
+for some constants a, b, c > 0. Then we have
+
+                                                b      b2
+                                     ax ≤         +       + ac.
+                                                2      4
+
+  With the help of Lemmas 3.1 and 3.2, we obtain an upper bound on the H 1 (Ω)
+semi-norm.
+
+Lemma 3.3 (H 1 (Ω) semi-norm upper bound by the dual norm of the residual) We
+have
+                                                
+                                        1           1  2
+                   |u − u h |1,Ω ≤        +           + σba R(u h )−1,Ω .          (3.5)
+                                        2           4
+
+Proof Using the definition (2.2) of b, (3.1), and Lemma 3.1, we have
+
+            |u − u h |21,Ω = Re b(u − u h , u − u h ) + k 2 u − u h 20,Ω
+                                                              2
+                           ≤ R(u h )−1,Ω |u − u h |1,Ω + σba R(u h )2−1,Ω ,
+
+and (3.5) follows from Lemma 3.2 with a = 1, b = R(u h )−1,Ω , and c =
+ 2
+ σba R(u h )2−1,Ω .                                                  
+                                                                       
+
+   We are now ready to establish global upper bounds in the energy norm. Our first
+estimate is explicit in terms of σba .
+
+                                                                                123
+542                                                                           T. Chaumont-Frelet et al.
+
+
+Proposition 3.4 (First upper bound by the dual norm of the residual) We have
+                                         √
+                  |||u − u h |||1,k,Ω ≤ ( 2 + θ̃1 (σba ))R(u h )−1,Ω ,
+
+with θ̃1 defined in (2.25).
+
+Proof Employing the definitions (2.2) and (3.1), we have
+
+      ku − u h 20,ΓA = − Im b(u − u h , u − u h ) ≤ R(u h )−1,Ω |u − u h |1,Ω ,
+
+and using Lemma 3.3, it follows that
+                                             
+                                       1         1
+               ku − u h 20,ΓA ≤        +         + (σba )2 R(u h )2−1,Ω .
+                                       2         4
+
+Hence, from (2.3) and (3.4)–(3.5), we infer that
+                                                        
+                                                  1         1
+            |||u − u h |||21,k,Ω ≤   (σba ) +
+                                         2
+                                                    +         + (σba )2
+                                                  2         4
+                                                                ⎞
+                                                                2
+                                       1         1                  ⎠ R(u h )2−1,Ω ,
+                                     +   +         + (σba )2
+                                       2         4
+
+
+and the claim follows from the definition of θ̃1 .                                                  
+                                                                                                    
+
+   Proposition 3.4 is not completely
+                              √      satisfactory, since the asymptotic value for van-
+ishing σba of the prefactor is 2. We now provide a sharper analysis that shows that
+the asymptotic constant can be brought to the optimal value of 1. Recall the defini-
+tion (2.11) of 
+               σba .
+
+Lemma 3.5 (L 2 (ΓA )-norm upper bound by the dual norm of the residual) We have
+                           1
+                         k 2 u − u h 0,ΓA ≤ 
+                                              σba R(u h )−1,Ω .                               (3.6)
+
+Proof We use again a duality argument. We define χ as the unique element of HΓ1D (Ω)
+such that b(w, χ ) = (w, u − u h )ΓA for all w ∈ HΓ1D (Ω). Selecting the test function
+w = u − u h , employing the definition of the residual (3.1), and taking advantage of
+Galerkin’s orthogonality (3.3), we have
+
+ku − u h 20,ΓA = kb(u − u h , χ ) = kR(u h ), χ − χh  ≤ kR(u h )−1,Ω |χ − χh |1,Ω
+
+for all χh ∈ Vh . Then, recalling the above definition of χ and the definition (2.11) of
+
+σba , we obtain (3.6) by taking the infinimum over all χh ∈ Vh .                      
+                                                                                      
+
+   Our second estimate is explicit in terms of the two constants σba and 
+                                                                         σba :
+
+123
+Guaranteed and probust Helhmoltz estimates...                                             543
+
+
+Proposition 3.6 (Second upper bound by the dual norm of the residual) We have
+
+                   |||u − u h |||1,k,Ω ≤ (1 + θ̃2 (σba , 
+                                                         σba ))R(u h )−1,Ω ,
+
+where θ̃2 is defined in (2.26).
+
+Proof The proof combines (3.4), (3.5), and (3.6).                                          
+                                                                                           
+
+3.2 Local lower bounds
+
+Define the local Sobolev space H 1 (ωa ) as
+                                 !
+                  {v ∈ H 1 (ωa ) | ωa v = 0}                           when a ∈
+                                                                              / ΓD ,
+H (ωa ) :=
+  1               "                                                  #
+                   v ∈ H (ωa ) | v = 0 on the part of ΓD where ψa = 0 when a ∈ ΓD .
+                         1
+
+
+We will now employ a localized dual norm of the residual from (3.1) that is defined
+for each a ∈ Vh by
+
+                                                            |R(u h ), ψa v|
+                      R(u h )−1,a :=          sup                           ,         (3.7)
+                                            v∈H 1 (ωa )\{0}     |v|1,ωa
+
+recalling that ψa is the hat function associated with the vertex a ∈ Vh .
+   We record that there exists a (Poincaré or Poincaré–Friedrichs) constant CPF,a that
+depends only on the local shape-regularity parameter κTa := min K ∈Ta κ K such that
+
+                        v0,ωa ≤ CPF,a h a |v|1,ωa         ∀v ∈ H 1 (ωa ),             (3.8)
+
+where h a := sup x, y∈ωa |x − y| is the diameter of the patch subdomain ωa . When ωa
+is convex and a ∈ / ΓD , we have CPF,a = 1/π , and we refer the reader to [55] and
+the references therein for a discussion on the value of the constant CPF,a in the case
+of non-convex patches or patches around a Dirichlet boundary vertex. As observed in
+[7,29], Leibniz’s rule in conjunction with (3.8) shows that
+
+                      |ψa v|1,ωa ≤ Ccont,PF,a |v|1,ωa         ∀v ∈ H 1 (ωa ),           (3.9)
+
+where the constant Ccont,PF,a := 1 + CPF,a |ψa |1,∞,ωa h a only depends on κTa . We
+will also employ the trace inequality
+                                                1
+                     v0,∂ωa ∩ΓA ≤ Ctr,a h a2 |v|1,ωa        ∀v ∈ H 1 (ωa ),          (3.10)
+
+where the constant Ctr,a again only depends on κTa . Finally, we introduce for each
+vertex a ∈ Vh the local norm
+
+          |||v|||21,k,ωa := k 2 v20,ωa + kv20,∂ωa ∩ΓA + |v|21,ωa ∀v ∈ H 1 (ωa ).
+
+                                                                                   123
+544                                                                                   T. Chaumont-Frelet et al.
+
+
+   For all vertices a ∈ Vh , if v ∈ HΓ1D (Ω) with supp v ⊂ ωa , there exists a discrete
+            a (v) ∈ V with supp(Q a (v)) ⊂ ω such that
+function Q hp         h              hp         a
+
+
+
+          $$$            $$$                                            2       1
+                                                                                  2
+          $$$            $$$                       kh a           kh a
+          $$$v − Q hp
+                   a
+                      (v)$$$         ≤ Cqi,a    1+      +                             |v|1,ωa ,           (3.11)
+                            1,k,ωa                  p              p
+
+
+where the constant Cqi,a only depends on κTa . We can use a quasi-interpolation opera-
+      a to achieve (3.11). The construction of such an operator is presented in Theorem
+tor Q hp
+3.3 of [43] in two space dimensions. For three space dimensions, the corresponding
+operator is constructed in [34].
+
+
+Lemma 3.7 (Local lower bounds of the error by the dual norm of the residual) For all
+vertices a ∈ Vh , we have
+
+
+                        R(u h )−1,a ≤ Clb,a |||u − u h |||1,k,ωa ,
+
+
+where Clb,a := min(Clb,hat,a , Clb,qi,a ) and
+
+                                                                                                  1
+                                                2                    2
+                                                                    CPF,a                         2
+                                               Ctr,a
+         Clb,hat,a := Ccont,PF,a 1 +       2
+                                                       kh a +    2
+                                                                                  (kh a )2            ,
+                                          Ccont,PF,a            Ccont,PF,a
+                                                                   2   1
+                                                                         2
+                                              kh a           kh a
+          Clb,qi,a := Ccont,PF,a Cqi,a     1+      +                          .
+                                               p              p
+
+
+Proof Let v ∈ H 1 (ωa ). From (2.4) and (3.1), we observe that
+
+
+       |R(u h ), ψa v| = |b(u − u h , ψa v)| ≤ |||u − u h |||1,k,ωa |||ψa v|||1,k,ωa .                  (3.12)
+
+
+Then, using (3.8), (3.9), and (3.10), we have
+
+
+            |||ψa v|||21,k,ωa = k 2 ψa v20,ωa + kψa v20,∂ωa ∩ΓA + |ψa v|21,ωa
+                           ≤ k 2 v20,ωa + kv20,∂ωa ∩ΓA + |ψa v|21,ωa
+                                                                        
+                           ≤ CPF,a2
+                                      k 2 h 2a + Ctr,a
+                                                  2
+                                                       kh a + Ccont,PF,a
+                                                               2
+                                                                           |v|21,ωa
+                           = Clb,hat,a
+                              2
+                                       |v|21,ωa .
+
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                                    545
+
+
+  On the other hand, since Q hp a (ψ v) ∈ V with supp(Q a (ψ v)) ⊂ ω , using
+                                      a        h               hp  a    a
+Galerkin’s orthogonality (3.3) in (3.12) and (3.11) with (3.9), we have
+
+                                          $$$                  $$$
+                                          $$$                  $$$
+ |R(u h ), ψa v| ≤ |||u − u h |||1,k,ωa $$$ψa v − Q hp
+                                                      a
+                                                         (ψa v)$$$
+                                                                               1,k,ωa
+                                                             2   1
+                                                                   2
+                                         kh a          kh a
+                     ≤ Cqi,a 1 +              +                        |||u − u h |||1,k,ωa |ψa v|1,ωa
+                                          p             p
+                                                                             2   1
+                                                                                   2
+                                                   kh a                kh a
+                     ≤ Ccont,PF,a Cqi,a         1+      +                              |||u − u h |||1,k,ωa |v|1,ωa
+                                                    p                   p
+                     = Clb,qi,a |||u − u h |||1,k,ωa |v|1,ωa .
+
+
+The expected result follows by combining the two bounds together with the defini-
+tion (3.7) of the localized dual norm.                                         
+                                                                               
+
+
+4 Bounds on the dual norm of the residual by equilibrated fluxes
+
+In the previous section, we derived upper and lower bounds for the finite element error
+based on dual norms of the residual. These dual norms are not directly computable, as
+they are defined using a supremum over infinite-dimensional spaces. In this section, we
+use the technique of equilibrated flux reconstruction to achieve guaranteed computable
+upper and lower bounds of these dual norms.
+
+4.1 Global upper bound
+
+Recall the definitions (2.20) of the data oscillation, (2.22) of the error estimator η,
+(3.1) and (3.2) of the residual and its dual norm, and finally Definition 2.1 of the
+equilibrated flux σ h .
+
+Proposition 4.1 (Upper bound on the dual norm of the residual) The following holds
+true:
+
+                                           ⎛                                           ⎞1
+                                                                                            2
+                                                
+                    R(u h )−1,Ω ≤ ⎝                  (η K + osc K ( f , g))          2⎠
+                                                                                                .             (4.1)
+                                               K ∈Th
+
+
+Proof We first observe that since the hat functions form a partition of unity, we have
+
+                                  
+                                         ψa (x) = 1            ∀x ∈ Ω.
+                                  a∈Vh
+
+
+                                                                                                        123
+546                                                                            T. Chaumont-Frelet et al.
+
+
+The summation over all vertices a ∈ Vh in (2.18) together with the divergence and
+normal trace constraints in (2.17) lead to
+                  p                                  p            
+                                                     πh (g) + iku h on ΓA .
+         ∇·σ h = πh ( f ) + k 2 u h in Ω, σ h ·n = − 
+
+Then, if v ∈ HΓ1D (Ω), we have
+
+ b(u h , v) = −k 2 (u h , v) − ik(u h , v)ΓA + (∇u h , ∇v)
+                     p                          p           p
+              = (πh ( f ), v) + (
+                                 πh (g), v)ΓA − (πh ( f ) + k 2 u h , v)
+                         p
+                   πh (g) + iku h , v)ΓA + (∇u h , ∇v)
+                − (
+                     p                          p
+              = (πh ( f ), v) + (
+                                 πh (g), v)ΓA − (∇·σ h , v) + (σ h ·n, v)ΓA + (∇u h , ∇v)
+                     p                          p
+              = (πh ( f ), v) + (
+                                 πh (g), v)ΓA + (σ h + ∇u h , ∇v).
+
+It follows that
+                                            p               p              p
+        R(u h ), v = ( f − πh ( f ), v) + (g − 
+                                                 πh (g), v)ΓA + (πh ( f ), v)
+                                    p
+                                πh (g), v)ΓA − b(u h , v)
+                             + (
+                                            p               p
+                         = ( f − πh ( f ), v) + (g − 
+                                                     πh (g), v)ΓA − (σ h + ∇u h , ∇v).
+                                        p
+Since the restriction of πh (v) to each mesh face F ⊂ ΓA belongs to P p (F), and
+      p
+v − πh (v) has zero mean-value on each mesh cell K , we have
+          p                                 p
+|( f − πh ( f ), v) K + (g − 
+                             πh (g), v)∂ K ∩∂ΓA |
+                 p                  p                   p           p
+  = |( f − πh ( f ), v − πh (v)) K + (g − 
+                                          πh (g), v − πh (v))∂ K ∩ΓA |
+                p                               p               p                     p
+  ≤  f − πh ( f )0,K v − πh (v)0,K + g − 
+                                              πh (g)0,∂ K ∩ΓA v − πh (v)0,∂ K ∩ΓA
+  ≤ osc K ( f , g)|v|1,K ,
+
+where we used (2.21). The Cauchy–Schwarz inequality now implies (4.1).                               
+                                                                                                     
+
+   At this point, the upper bound (2.23)of Theorem 2.3 follows from Propositions
+                                                                                       3.4,
+                                         √
+3.6, and 4.1 by setting Cup := min          2 + θ̃1 (σba ), 1 + θ̃2 (σba , 
+                                                                           σba ) and bound-
+ing (4.1) further by the triangle inequality.
+
+4.2 Local lower bound
+
+We first introduce a residual with projected source terms
+                                p                   p
+      Rh (u h ), v := (πh ( f ), v) + (
+                                         πh (g), v)ΓA − b(u h , v)         ∀v ∈ HΓ1D (Ω), (4.2)
+
+where the original right-hand sides f and g have been respectively replaced by their
+elementwise and facewise L 2 projections. We employ the same notation for the dual
+norms of Rh (u h ) as for those of R(u h ).
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                       547
+
+
+Lemma 4.2 (Data oscillations) We have
+
+          Rh (u h )−1,a ≤ R(u h )−1,a + C(κTa ) oscTa ( f , g)             ∀a ∈ Vh ,
+
+where the constant C(κTa ) only depends on the shape-regularity paremeter of the
+elements in the patch Ta .
+Proof Fix a vertex a ∈ Vh . For all v ∈ H 1 (ωa ), we have
+                                                      p                           p
+  Rh (u h ), ψa v = R(u h ), ψa v − ( f − πh ( f ), ψa v) − (g − 
+                                                                     πh (g), ψa v)ΓA .
+
+Consequently, we infer that
+
+                    |Rh (u h ), ψa v|
+                                                            p
+                       ≤ |R(u h ), ψa v| +  f − πh ( f )0,ωa ψa v0,ωa
+                                      p
+                         + g − 
+                                πh (g)0,∂ωa ∩ΓA ψa v0,∂ωa ∩ΓA
+                                                            p
+                       ≤ |R(u h ), ψa v| +  f − πh ( f )0,ωa v0,ωa
+                                      p
+                         + g − 
+                                πh (g)0,∂ωa ∩ΓA v0,∂ωa ∩ΓA ,
+
+and we conclude using a similar estimate as in (2.21) patchwise.                                     
+                                                                                                     
+     In the next lemma, we observe following [7, Theorem 7], [29, Remark 3.15], or
+[30, Corollary 3.6] that the dual norms of the residual can be characterized using
+“continuous versions” of the minimization problems defining the equilibrated fluxes
+σ ha . Recall that Γa is the boundary ∂ωa without those faces of ΓD sharing the vertex
+a and Γa = ∂ωa otherwise.
+Lemma 4.3 (Dual characterization) We have
+
+                    Rh (u h )−1,a =           min         τ a + ψa ∇u h 0,ωa ,             (4.3)
+                                          τ a ∈H(div,ωa )
+                                          ∇·τ a =da in ωa
+                                          τ a ·n=ba on Γa
+
+where ba and da are defined in (2.15).
+Proof We introduce r a as the unique element of H 1 (ωa ) such that
+
+                    (∇r a , ∇v)ωa = Rh (u h ), ψa v           ∀v ∈ H 1 (ωa ).
+
+Let v ∈ H 1 (ωa ). The definitions (2.15) and (4.2) together with the identity ∇(ψa v) =
+ψa ∇v + v∇ψa show that
+
+            Rh (u h ), ψa v = (da , v)ωa − (ba , v)∂ωa ∩ΓA − (ψa ∇u h , ∇v)ωa ,
+
+and therefore
+
+ (∇r a , ∇v)ωa = (da , v)ωa − (ba , v)∂ωa ∩ΓA − (ψa ∇u h , ∇v)ωa                  ∀v ∈ H 1 (ωa ).
+
+                                                                                         123
+548                                                                            T. Chaumont-Frelet et al.
+
+
+Thus, σ a := − (∇r a + ψa ∇u h ) ∈ H(div, ωa ) satisfies ∇·σ a = da and σ a ·n = ba
+on Γa as well as
+           
+               (σ a , v)ωa − (r a , ∇·v)ωa = −(ψa ∇u h , v)ωa ∀v ∈ H Γa (div, ωa ),
+                            (∇·σ a , v)ωa = (da , v)ωa        ∀v ∈ H 1 (ωa ),
+
+so that σ a is the unique minimizer in the right-hand side of (4.3). Then, the conclusion
+follows since we have Rh (u h )−1,a = |r a |1,ωa = σ a + ψa ∇u h 0,ωa .             
+                                                                                        
+
+  The following key estimate directly follows from [7, Theorem 7] in two space
+dimensions and [30, Corollaries 3.3 and 3.8] in three space dimensions.
+
+Lemma 4.4 (Stability of discrete minimization) For every vertex a ∈ Vh , we have
+
+                σ ha + ψa ∇u h 0,ωa ≤ Cst,a        min          τ a + ψa ∇u h 0,ωa ,
+                                                τ a ∈H(div,ωa )
+                                                ∇·τ a =da in ωa
+                                                τ a ·n=ba on Γa
+
+where Cst,a only depends on κTa .
+
+   The following proposition gathers intermediate results established throughout
+Sects. 3 and 4 and proves the local lower bound (2.27) of Theorem 2.5. We denote by
+V K the set of vertices of the mesh cell K ∈ Th .
+
+Proposition 4.5 (Local lower bound) We have
+
+           η K ≤ Clow,ω K |||u − u h |||1,k,ω K + C(κT K ) oscT K ( f , g)     ∀K ∈ Th ,
+
+where
+
+                             Clow,ω K := (d + 1) max Cst,a Clb,a .
+                                                     a∈V K
+
+Proof Combining Lemmas 3.7, 4.2, 4.3, and 4.4, we infer that
+
+      σ ha + ψa ∇u h 0,ωa ≤ Cst,a Clb,a |||u − u h |||1,k,ωa + Cst,a C(κTa ) oscTa ( f , g).(4.4)
+
+Since
+                                       
+                               ηK ≤           σ ha + ψa ∇u h 0,ωa ,
+                                      a∈V K
+
+and as each K ∈ Th has (d + 1) vertices and the neighboring elements have a similar
+diameter, the assertion follows.                                                 
+                                                                                 
+
+  Finally, the following estimate is obtained by summation of the local lower
+bounds (4.4) established in the proof of Proposition 4.5 and proves the global lower
+bound (2.28) of Theorem 2.5:
+
+123
+Guaranteed and probust Helhmoltz estimates...                                         549
+
+
+Proposition 4.6 (Global lower bound) We have
+
+                        η ≤ Clow |||u − u h |||1,k,Ω + C(κ) osc( f , g),
+
+where
+
+                               Clow := (d + 1) max Cst,a Clb,a .
+                                                a∈Vh
+
+Remark 4.7 (Computable lower bound) Lemma 3.7 shows that Clb,a ≤ Clb,hat,a , where
+the constant Clb,hat,a is fully computable. Since we can compute an upper bound for
+Cst,a , see [29, Lemma 3.23], we are able to provide a fully computable lower bound
+for the error.
+
+
+5 Preasymptotic error estimates
+
+In this section, we establish the results stated in Theorem 2.7. We only detail the proof
+for Cases 1a) and 1b), as the other cases (related to the interior problem) easily follow
+from standard properties of spectral decomposition and the regularity shift
+
+                                       |φ|2,Ω ≤ Δφ0,Ω ,
+
+for all φ ∈ H01 (Ω) with Δφ ∈ L 2 (Ω), which is valid when Ω a convex polytope, see
+[32] for instance. The aim of this section is thus to prove the bounds (2.31) and (2.32)
+of Theorem 2.7.
+
+5.1 A stability estimate in L2 (Ä)
+
+Under the assumptions of Case 1a) or 1b), the cornerstone of the analysis is a stability
+estimate that we establish hereafter. Similar upper bounds are available in [33,42] for
+the setting considered here, and we refer the reader to [12,13,51] for more complex
+geometries. However, these estimates are not as sharp as possible and/or the constant
+        ΓD , x 0 ) is not computable, since they have been derived having a priori
+Cstab (Ω,
+error estimation (or simply, stability analysis) in mind. We provide here sharper, fully-
+computable estimates.
+
+Lemma 5.1 (L 2 (Ω) stability estimate) Let Ω = Ω0 \ D, ΓA = ∂Ω0 , and ΓD = ∂ D,
+where Ω0 , D ⊂ Rd are two open, bounded, and connected sets such that D is a proper
+subset of Ω0 . Assume that the subset OΓD ,ΓA defined in (2.29) is nonempty. For all φ ∈
+L 2 (Ω), let the (adjoint) solution u φ ∈ HΓ1D (Ω) solve (2.8), i.e., b(w, u φ ) = (w, φ)
+for all w ∈ HΓ1D (Ω). Then, we have
+                                                             
+                                                    ΓD )kh Ω φ0,Ω ,
+                  k 2 u φ 0,Ω ≤ (d − 1) + Cstab (Ω,                              (5.1)
+
+              ΓD ) is defined in (2.30).
+where Cstab (Ω,
+
+                                                                              123
+550                                                                                   T. Chaumont-Frelet et al.
+
+
+Proof Let x 0 ∈ OΓD ,ΓA , i.e., we have
+
+
+                   (x − x 0 )·n ≤ 0 ∀x ∈ ΓD , (x − x 0 )·n > 0 ∀x ∈ ΓA .
+
+
+Let us set y(x) := x − x 0 , yτ := y − ( y·n)n, ∇ τ u φ := ∇u φ − (∇u φ ·n)n. In strong
+form, the (adjoint) solution u φ is such that
+
+
+                               ⎧ 2
+                               ⎨ −k u φ − Δu φ = φ              in Ω,
+                                             uφ = 0             on ΓD ,
+                               ⎩
+                                 ∇u φ ·n + iku φ = 0            on ΓA .
+
+
+The key idea of the proof is to multiply the first equation by the test function
+w := y·∇u φ (here · denotes the complex conjugate) and employ integration by parts
+techniques. Let us point out that since Ω is a polytopal domain and ΓD and ΓA are
+                                   3
+well separated, we have u φ ∈ H 2 +ε (Ω) for some ε > 0, and therefore u φ and w
+are sufficiently smooth to allow the operations performed hereafter (see in particular
+Section 3.3 of [33]).
+   First, applying Green’s formula, we have
+
+         %           &        %                                                           %
+2 Re −k 2
+            u φ y·∇u φ    = −k 2
+                                                y·∇|u φ |   2
+                                                                = dk u φ 20,Ω − k 2
+                                                                      2
+                                                                                                      |u φ |2 y·n,
+               Ω                            Ω                                                    ∂Ω
+
+
+
+where we used the fact that ∇· y = d. Recalling Rellich’s identity
+
+               %                       &                       %
+        2 Re            ∇( y·∇u φ )·∇u φ = −(d − 2)|u φ |21,Ω +                     |∇u φ |2 y·n,
+                    Ω                                                          ∂Ω
+
+
+
+which can be obtained by integration by parts (see [33, proof of Proposition 3.3] for
+instance), we have
+
+            %                 &
+       2 Re −      Δu φ y·∇u φ
+                 Ω
+                 %                            %
+                                                        
+          = 2 Re    ∇u φ ·∇( y·∇u φ ) − 2 Re      ∇u φ ·n y·∇u φ
+                  Ω                            Ω
+                                %                        %
+                                                                   
+          = −(d − 2)|u φ |1,Ω +
+                          2
+                                     |∇u φ | y·n − 2 Re
+                                            2
+                                                             ∇u φ ·n y·∇u φ .
+                                       ∂Ω                                 ∂Ω
+
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                  551
+
+
+It follows that
+                         %                         %
+                                                                              
+                  2 Re           φ y·∇u φ = 2 Re               − k 2 u φ − Δu φ y·∇u φ
+                             Ω                         Ω
+                                         = dk 2 u φ 20,Ω − (d − 2)|u φ |21,Ω
+                                                  %                   %
+                                           −k   2
+                                                         |u φ | y·n +
+                                                               2
+                                                                           |∇u φ |2 y·n
+                                                    ∂Ω                  ∂Ω
+                                                     %
+                                                                   
+                                           − 2 Re            ∇u φ ·n y·∇u φ .
+                                                           ∂Ω
+
+We now simplify the boundary term as
+              %                         %
+      B :=       |∇u φ |2 y·n − 2 Re           (∇u φ ·n) y·∇u φ
+              ∂Ω                          ∂Ω
+             %                      %                             %
+           =     |∇ τ u φ |2 y·n −        |∇u φ ·n|2 y·n − 2 Re        (∇u φ ·n) yτ ·∇ τ u φ
+             %∂Ω                    % ∂Ω                    %       ∂Ω
+
+           =     |∇ τ u φ |2 y·n −       |∇u φ ·n|2 y·n −       |iku φ |2 y·n
+              ΓA                     ΓD                      ΓA
+                     %                        &
+             + 2 Re          iku φ yτ ·∇ τ u φ
+                         ΓA
+             %                         %                        %                     &
+           ≥     |∇ τ u φ | y·n − k
+                           2         2
+                                             |u φ | y·n + 2 Re
+                                                   2
+                                                                      iku φ yτ ·∇ τ u φ ,
+               ΓA                            ΓA                              ΓA
+
+where we used that ∇ τ u φ = 0 on ΓD , ∇u φ ·n = −iku φ on ΓA , and y·n ≤ 0 on ΓD .
+We now have
+           %                                  %
+      2 Re     φ y·∇u φ ≥ dk 2 u φ 0,Ω +         |∇ τ u φ |2 y·n − (d − 2)|u φ |21,Ω
+             Ω                                  ΓA
+                                   %                          %
+                            − 2k 2      |u φ |2 y·n + 2 Re         iku φ yτ ·∇ τ u φ ,
+                                              ΓA                            ΓA
+
+which we can rewrite as
+                                 %
+              dk 2 u φ 20,Ω +       |∇ τ u φ |2 y·n
+                                  ΓA
+                           %                                       %
+                 ≤ 2 Re        φ y·∇u φ + (d − 2)|u φ |21,Ω + 2k 2      |u φ |2 y·n
+                             Ω                                       ΓA
+                                %                     &
+                    + 2 Re ik          u φ yτ ·∇ τ u φ
+                                   ΓA
+                                                                  %
+                 ≤ 2 Re(φ, y·∇u φ ) + (d − 2)|u φ |21,Ω + 2k 2         |u φ |2 y·n
+                                                                    ΓA
+                           %
+                    + 2k       |u φ ||∇ τ u φ || yτ |.
+                                  ΓA
+
+
+                                                                                          123
+552                                                                             T. Chaumont-Frelet et al.
+
+
+At this point, since y·n > 0 on ΓA , we use the inequality
+
+                  2k|u φ ||∇ τ u φ || yτ | = 2k|u φ ||∇ τ u φ || y × n|
+                                                                  
+                                                  | y × n|                    √ 
+                                           =2 k √            |u φ | |∇ τ u φ | y·n
+                                                      y·n
+                                              | y × n|2
+                                       ≤ k2             |u φ |2 + |∇ τ u φ |2 y·n,
+                                                  y·n
+
+and infer that
+                                                                   %                        
+                                                                                   | y × n|2
+dk 2 u φ 20,Ω ≤ 2 Re(φ, y·∇u φ ) + (d − 2)|u φ |21,Ω + k 2               2 y·n +             |u φ |2
+                                                                       ΓA              y·n
+              ≤ 2λ(x 0 )φ0,Ω |u φ |1,Ω + (d − 2)|u φ |21,Ω + k 2 μ(x 0 )u φ 20,ΓA
+              ≤ λ(x 0 )2 φ20,Ω + (d − 1)|u φ |21,Ω + k 2 μ(x 0 )u φ 20,ΓA ,
+
+where, recalling that y = x − x 0 , we have set
+                                                                                     
+                                                                    |(x − x 0 ) × n|2
+  λ(x 0 ) := sup |x − x 0 |, μ(x 0 ) := sup         2(x − x 0 )·n +                     .
+             x∈Ω                              x∈ΓA                     (x − x 0 )·n
+
+Moreover, we have
+
+      |u φ |21,Ω = Re b(u φ , u φ ) + k 2 u φ 20,Ω ≤ φ0,Ω u φ 0,Ω + k 2 u φ 20,Ω
+
+and
+
+                      ku φ 20,ΓA = − Im b(u φ , u φ ) ≤ φ0,Ω u φ 0,Ω .
+
+It follows that
+
+       k 2 u φ 20,Ω ≤ λ(x 0 )2 φ20,Ω + ((d − 1) + kμ(x 0 ))φ0,Ω u φ 0,Ω .
+
+Lemma 3.2 with a = k 2 , b = (d − 1) + kμ(x 0 )φ0,Ω , and c = λ(x 0 )2 φ20,Ω shows
+that
+                  ⎛                                                                          ⎞
+                                                                         2
+                  (d − 1) + kμ(x 0 )                (d − 1) + kμ(x 0 )
+k 2 u φ 0,Ω ≤ ⎝                    +                                         + k 2 λ(x 0 )2 ⎠ φ0,Ω
+                          2                                 2
+            ≤ ((d − 1) + k (λ(x 0 ) + μ(x 0 ))) φ0,Ω .
+
+                                  ΓD ) = inf x 0 ∈OΓ ,Γ (1/h Ω )(λ(x 0 ) + μ(x 0 )).
+Then, (5.1) follows since Cstab (Ω,                                                                   
+                                                                                                      
+                                                      D A
+
+
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                      553
+
+
+5.2 A bound on ba for scattering by a non-trapping obstacle (Case 1a))
+
+We prove the bound (2.31) from Theorem 2.7. Observe first that
+
+                                              |u φ − vh |1,Ω                    |u φ |1,Ω
+           σba = k         sup          inf                    ≤k       sup                 .    (5.2)
+                      φ∈L 2 (Ω)\{0} vh ∈Vh       φ0,Ω             φ∈L 2 (Ω)\{0} φ0,Ω
+
+
+Then, we consider an arbitrary φ ∈ L 2 (Ω) and the associated solution u φ ∈ HΓ1D (Ω).
+Selecting the test function v = u φ in (2.8) and considering the real part of the equality,
+we see that
+
+                                |u φ |21,Ω = Re(φ, u φ ) + k 2 u φ 20,Ω .
+
+Hence, employing (5.1), we have
+
+                           k2           ε
+             k 2 |u φ |21,Ω ≤ φ20,Ω + 2 k 4 u φ 20,Ω + k 4 u φ 20,Ω
+                           2ε
+                                      2k
+                                                                     
+                          ≤ F(ε) + (d − 1) + Cstab (Ω,  ΓD )kh Ω 2 φ20,Ω
+
+
+for all ε > 0 with
+
+                                k2   ε                            
+                   F(ε) =                                ΓD )kh Ω 2 .
+                                   + 2 (d − 1) + Cstab (Ω,
+                                2ε 2k
+
+Then, considering the equation F (ε) = 0, we see that the minimum of F is achieved
+for
+
+                                                      k2
+                                ε =                                      ,
+                                                         ΓD )kh Ω
+                                       (d − 1) + Cstab (Ω,
+
+and
+                                                             
+                                                    ΓD )kh Ω .
+                          F(ε ) = (d − 1) + Cstab (Ω,
+
+We thus obtain
+                                   "                             
+                k 2 |u φ |21,Ω ≤                       ΓD )kh Ω
+                                     (d − 1) + Cstab (Ω,
+                                                                   
+                                                        ΓD )kh Ω 2 φ20,Ω ,
+                                   + (d − 1) + Cstab (Ω,
+
+
+for all φ ∈ L 2 (Ω), and (2.31) follows from (5.2).
+
+                                                                                                123
+554                                                                                 T. Chaumont-Frelet et al.
+
+
+5.3 A bound on ba for wave propagation in free space (Case 1b))
+
+We prove here the estimate (2.32) of Theorem 2.7. We thus consider the case where
+ΓD = ∅ and Ω is convex. In this case (see [15]), u φ ∈ H 2 (Ω). Using (2.33), we
+observe that
+
+                                         |u φ − vh |1,Ω               h                 |u φ |2,Ω
+      σba = k       sup        inf                        ≤ kCi (κ)           sup                 .   (5.3)
+                φ∈L 2 (Ω)\{0} vh ∈Vh        φ0,Ω                    p β φ∈L 2 (Ω)\{0} φ0,Ω
+
+We can view u φ as the unique solution to
+
+                   (∇v, ∇u φ ) − ik(v, u φ )ΓA = (v, 
+                                                     f ) ∀v ∈ HΓ1D (Ω),
+
+with 
+     f = φ + k 2 u φ . Then, Theorem 3.2 of [15] states that u φ ∈ H 2 (Ω) with
+
+                                           |u φ |2,Ω ≤  
+                                                         f 0,Ω .
+
+Then, (5.1) shows that
+                                                           
+                                                  ΓD )kh Ω φ0,Ω ,
+                          |u φ |2,Ω ≤ d + Cstab (Ω,
+
+and (2.32) follows from (5.3).
+
+
+6 Numerical experiments
+
+We present here two numerical experiments illustrating Theorems 2.3, 2.5, and 2.7.
+
+6.1 Plane wave in free space
+
+We consider problem (1.1) in the square Ω = (−1, 1)2 with ΓD = ∅ and ΓA = ∂Ω.
+We fix the angle ν := π/3, set d := (cos ν, sin ν), and define the plane wave ξν (x) :=
+eikd·x , x ∈ Ω. We remark that ξν is a homogeneous solution. The problem is thus to
+find u such that
+                                     
+                                         −k 2 u − Δu = 0 in Ω,
+                                                                                                      (6.1)
+                                         ∇u·n − iku = g on ∂Ω,
+
+where g = ∇ξν ·n − ikξν on ∂Ω. The unique solution is the plane wave u = ξν .
+   We consider different values of the wavenumber k. In each case, we discretize
+problem (6.1) with meshes based on Cartesian grids (see Fig. 2) with different sizes
+                                                        p ≤ 1 always holds true. For all
+                                                      kh
+h. The mesh sizes are selected so that the condition 2π
+meshes and wavenumbers, we compute the relative estimators (the factor 100 allows
+one to read the relative errors as percentages)
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                               555
+
+
+
+
+              √                                      √                                     √
+         h=       2 × 2/3                       h=       2 × 1/2                      h=       2 × 2/5
+
+Fig. 2 Cartesian-based meshes for the plane wave problem of Sect. 6.1
+
+
+                                                   η           est := cup E est ,
+                            E est := 100 ·                ,    E
+                                             |||u|||1,k,Ω
+
+where, following (2.25) of Theorem 2.3 and (2.32) of Theorem 2.7 (here d = 2,
+β = 0)
+              
+                                                             
+               1                                                                2
+                                                                                       2
+       cup :=    +
+                      1
+                        + (cba )2 +
+                                                         1
+                                                           +
+                                                                   1
+                                                                     + (cba )2       + cba ,             (6.2a)
+                2     4                                  2         4
+       cba := ci (2 + cstab kh Ω ) kh                                                                    (6.2b)
+
+with
+                                               √
+                               √            3+ 2       0.493
+                        h Ω = 2 2, cstab :=   √ , ci := √ ,
+                                             2 2          2
+
+see Remarks 2.9 and 2.10. E  est is the relative percentage form of the guaranteed version
+                                                                             √
+of the upper bound (2.23), where Cup is bounded from above by cup = 2 + θ̃1 (cba );
+E est is the relative percentage form of the constant-free equilibrated error estimator
+η given by (2.22), without the prefactor Cup or cup . According to our theoretical
+results, 1) E est and Eest are p-robust; 2) E  est gives a guaranteed upper bound; and
+3) cba as defined in (6.2b) tends to 0, but unfortunately only as h → 0 and not as
+p → ∞. Furthermore, as the analytical solution is known, we also introduce the
+relative percentage errors
+
+                             |||u − u h |||1,k,Ω                        |||u − Ph (u)|||1,k,Ω
+         E fem := 100 ·                          ,   E ba := 100 ·                            ,
+                                 |||u|||1,k,Ω                                 |||u|||1,k,Ω
+
+where the best approximation Ph (u) ∈ Vh to u is numerically computed by solving
+
+                      k 2 (Ph (u), vh ) + k(Ph (u), vh )ΓA + (∇(Ph (u)), ∇vh )
+                         = k 2 (u, vh ) + k(u, vh )ΓA + (∇u, ∇vh )
+
+                                                                                                   123
+556                                                                                                                    T. Chaumont-Frelet et al.
+
+                      103                                                                       103
+
+                              Efem          est
+                                            E                                                                   Efem
+                      102                                                                       102                              est
+                                                                                                                                 E
+Relative error (%)
+
+
+
+
+                                                                          Relative error (%)
+                                                         Eba
+
+                      101     Eest                                                              101 Eest
+
+
+                      100                                                                       100          Eba
+
+
+                     10−1                                                                      10−1
+                            100          10−1        10−2          10−3                                      10−1         10−2          10−3
+                                                h (k = π)                                                           h (k = 4π)
+                      103                                                                       103
+                                         Eba
+                                                            est
+                                                            E
+                                                 Efem                                                               Eba                 est
+                                                                                                                                        E
+                                                                                                                            Efem
+Relative error (%)
+
+
+
+
+                      102                                                 Relative error (%)    102
+
+
+
+                      101         Eest                                                          101      Eest
+
+
+
+                      100                                                                       100
+
+                                  10−1            10−2             10−3                               10−1           10−2               10−3
+                                            h (k = 10π)                                                             h (k = 20π)
+
+Fig. 3 Behaviors of the estimated and analytical errors for the plane wave test case of Sect. 6.1 with P1
+elements
+
+
+
+                                                             est for polynomial degrees
+for all vh ∈ Vh . The behavior of E fem , E ba , E est , and E
+p = 1, 2, and 4 is respectively presented in Figs. 3, 4, and 5. In addition, Tables 1,
+2, and 3 present the effectivity indices E est /E fem and Eest /E fem of the prefactor-free
+                                                
+and guaranteed relative estimators E est and E est , respectively.
+   At fixed wavenumber k, the prefactor-free estimator E est is reliable and efficient
+for the error E fem up to a constant independent of the mesh size h and polynomial
+degree p, so that the values of E est follow those of E fem up to effectivity indices
+independent of h and p. For instance, for the wavenumber k = 20π , where the results
+cover the unresolved and resolved regimes, see above, the effectivity indices of E est
+range between 0.11 and 1.00. Also, for fixed wavenumber k and mesh size h, the
+effectivity index actually improves and approaches the√optimal value of one for higher
+values of p: for instance, for k = 10π and h = 2 2/128, the effectivity indices
+respectively read 0.20, 0.93, and 1.00 for p = 1, 2, and 4. Unfortunately, E est can
+severely underestimate E fem . The underestimation becomes more pronounced as the
+wavenumber k gets higher, which can be seen in Figs. 3, 4, and 5 and Tables 1–3,
+see in particular Table 2, where the effectivity√ index for p = 2 and k = 60π drops
+to 0.07 on a rather refined mesh with h = 2 2/256, falling into the resolved regime
+         p ≈ 0.17. This can happen in the preasymptotic regime σba > 1, since the
+       kh
+with 2π
+above reliability and efficiency of E est , though robust with respect to h and p, is not
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                                                              557
+
+
+                      103                                                                      103
+                             Efem
+                                                                                                                    Efem
+                      102                                est
+                                                         E                                     102                                  est
+                                                                                                                                    E
+Relative error (%)
+
+
+
+
+                                                                         Relative error (%)
+                                              Eba                                                                          Eba
+                      101                                                                      101
+                             Eest                                                                     Eest
+
+                      100                                                                      100
+
+                     10−1                                                                     10−1
+
+                     10−2                                                                     10−2
+                            10−1              10−2                10−3                               10−1            10−2            10−3
+                                           h (k = 10π)                                                         h (k = 20π)
+
+                      103                                                                      103                          est
+                                           Efem                 est                                                        E
+                                                                E
+
+                                                                         Relative error (%)
+Relative error (%)
+
+
+
+
+                                                                                                                                   Eba
+                      102                                                                      102
+                                                                                                                                    Efem
+                                                          Eba
+                      101                                                                      101
+                                    Eest                                                                     Eest
+
+                      100                                                                      100
+
+
+                                      10−2                        10−3                                       10−2                    10−3
+                                           h (k = 40π)                                                         h (k = 60π)
+
+Fig. 4 Behaviors of the estimated and analytical errors for the plane wave test case of Sect. 6.1 with P2
+elements
+
+
+
+
+robust with respect to k. In accordance with the theory, though, the effectivity index
+E est /E fem indeed approaches the optimal value of one in the asymptotic regime.
+   The relative estimator E    est indeed gives a guaranteed upper bound on the finite
+element error E fem in all situations. Its effectivity index can unfortunately reach very
+high values. Although it decreases rather swiftly with mesh refinement for P1 elements,
+see Table 1, we were not able to design the upper bound (2.32) on σba to be sharp for
+p > 1: we only employ it with β = 0 which means that cba does not decrease with
+increasing polynomial degree p (cf. the asymptotic behavior of σba with respect to
+both h and p in (2.10) where ε = 1 can be taken here). Consequently, the effectivity
+indices of E est are relatively poor for higher-order elements in Tables 2 and 3, and,
+moreover, only improve with decreasing the mesh size h but not with increasing the
+polynomial degree p. We also see from Table 1 when k = π that         √ asymptotically, the
+effectivity index of the guaranteed estimator E       est is close to 2 ≃ 1.41, which is
+in agreement with (2.25). Recall that theoretically, this is remedied by the use of the
+constant 1 + θ̃2 (σba , 
+                        σba ) in (2.26). In practice, however, we do not have a computable
+estimate on  σba .
+
+                                                                                                                                   123
+558                                                                                                                                T. Chaumont-Frelet et al.
+
+
+                                                                                                                    Efem
+                      101                                                                           101
+                              Efem                                                                                                               est
+                                                                                                                                                 E
+
+
+
+
+                                                                              Relative error (%)
+Relative error (%)
+
+
+                                                                                                                                       Eba
+                     10−1                    Eba           est
+                                                           E                                       10−1           Eest
+                              Eest
+
+                     10−3                                                                          10−3
+
+
+                     10−5                                                                          10−5
+
+                            10−1.5            10−2           10−2.5                                       10−1.5                10−2             10−2.5
+                                              h (k = 10π)                                                                       h (k = 20π)
+
+                                                                                                                                                   est
+                                                                                                                                                   E
+                                                                                                                                  Efem
+                      102                     Efem                                                  102
+Relative error (%)
+
+
+
+
+                                                                              Relative error (%)
+                                                                  est
+                                                                  E
+                                                     Eba                                                                                     Eba
+
+
+                      100 Eest                                                                      100                  Eest
+
+
+
+                     10−2                                                                          10−2
+
+
+                            10−1.5            10−2           10−2.5                                       10−1.5                10−2             10−2.5
+                                              h (k = 40π)                                                                       h (k = 60π)
+
+Fig. 5 Behaviors of the estimated and analytical errors for the plane wave test case of Sect. 6.1 with P4
+elements
+
+Table 1 Effectivity indices of the asymptotical and guaranteed error estimators in the plane wave test case
+of Sect. 6.1 with P1 elements
+h                                    k=π                          k = 4π                              k = 10π                            k = 20π
+                                     E est         est
+                                                   E              E est    est
+                                                                           E                              E est          est
+                                                                                                                         E               E est            est
+                                                                                                                                                          E
+ √
+2 2/8                                0.78          7.38           0.36     45.55                      0.28               219.62          0.16             502.52
+ √
+2 2/16                               0.94          4.80           0.27     17.18                      0.36               137.48          0.21             314.17
+ √
+2 2/32                               1.01          3.01           0.31     10.07                      0.30               57.24           0.35             265.17
+ √
+2 2/64                               1.02          2.05           0.52     8.48                       0.19               18.42           0.29             112.57
+ √
+2 2/128                              1.03          1.64           0.77     6.65                       0.20               9.84            0.19             36.61
+ √
+2 2/256                              1.03          1.51           0.94     4.43                       0.36               8.89            0.12             11.60
+ √
+2 2/512                              1.03          1.47           1.01     2.81                       0.61               7.79            0.19             9.27
+ √
+2 2/1024                             1.03          1.46           1.02     1.96                       0.85               5.76            0.36             8.81
+ √
+2 2/2048                             1.03          1.46           1.03     1.61                       0.97               3.70            0.61             7.76
+
+
+
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                            559
+
+
+Table 2 Effectivity indices of the asymptotical and guaranteed error estimators in the plane wave test case
+of Sect. 6.1 with P2 elements
+h                k = 10π               k = 20π                 k = 40π                  k = 60π
+                 E est     est
+                           E           E est      est
+                                                  E            E est      est
+                                                                          E             E est     est
+                                                                                                  E
+ √
+2 2/32           0.19      46.58       0.22       213.82       0.46       1753.21       0.12      1014.61
+ √
+2 2/64           0.55      66.32       0.11       54.52        0.22       424.74        0.15      658.57
+ √
+2 2/128          0.93      56.13       0.32       75.82        0.10       91.05         0.17      359.92
+ √
+2 2/256          1.00      30.36       0.79       94.49        0.17       79.18         0.07      70.88
+ √
+2 2/512          1.00      15.57       0.98       58.91        0.55       129.81        0.19      102.77
+ √
+2 2/1024         1.00      8.12        1.00       30.30        0.93       111.08        0.61      162.98
+
+
+Table 3 Effectivity indices of the asymptotical and guaranteed error estimators in the plane wave test case
+of Sect. 6.1 with P4 elements
+h              k = 10π                  k = 20π                 k = 40π                 k = 60π
+                E est      est
+                           E            E est     est
+                                                  E             E est     est
+                                                                          E             E est     est
+                                                                                                  E
+ √
+2 2/32         0.95        227.91       0.24      224.79        0.10      376.03        0.30      2548.49
+ √
+2 2/64         0.99        119.14       0.92      438.82        0.12      234.70        0.11      451.99
+ √
+2 2/128        1.00        60.35        0.99      236.00        0.83      787.63        0.23      486.20
+ √
+2 2/256        1.00        30.54        1.00      119.27        0.99      469.50        0.94      1000.73
+ √
+2 2/512        1.00        15.58        1.00      60.06         1.00      237.14        1.00      530.32
+
+
+
+6.2 Scattering by a non-trapping obstacle
+
+We now consider the scattering of a plane wave by an obstacle. This problem consists
+in finding u such that
+                                    ⎧
+                                    ⎨ −k 2 u − Δu = 0        in Ω,
+                                                u=0          on ΓD ,                                (6.3)
+                                    ⎩
+                                      ∇u·n − iku = g         on ΓA ,
+
+where again g = ∇ξν ·n−ikξν with ξν given in Sect. 6.1. The computational domain is
+constructed such that Ω = Ω0 \ D, ΓD = ∂ D, and ΓA = ∂Ω0 , where Ω0 = (−1, 1)2
+and
+                                $                          &
+                                 $         1
+                    D = x ∈ Ω $$ 2|x 1 | − < x 2 < |x 1 | ,
+                                           2
+
+see the left panel of Fig. 6. We see that we have x · n ≤ 0 on ΓD and x · n > 0 on ΓA ,
+so that this setting enters Case 1a) of Theorem 2.7 with x 0 = (0, 0).
+   We select the wavenumbers k = 2π and 10π and employ polynomials of degree
+p = 1, 2, and 3. As the analytical solution of the problem is not available, we employ an
+accurate numerical solution as a reference. Specifically, for each mesh Th , we employ
+
+                                                                                                123
+560                                                                                  T. Chaumont-Frelet et al.
+
+
+
+
+                                 ΓD
+
+
+
+
+  Ω                                           ΓA
+
+Fig. 6 Scattering problem of Sect. 6.2: domain settings (left) and the initial mesh (right)
+
+
+
+the approximation u ≃   u h for the comparison, where  u h is computed using the mesh
+Th with P6 finite elements.
+   In order to generate unstructured adaptive meshes, we consider a simple procedure
+based on the software platform mmg [26]. We start with the initial mesh depicted in
+the right panel of Fig. 6. The software mmg allows one to impose a map of maximal
+allowed mesh sizes (or metric). This map is specified by defining values on the vertices
+of a previously introduced mesh. Thus, at each iteration, after solving the problem on
+the mesh Th and computing the corresponding estimators η K , we produce a metric to
+generate the mesh of the next iteration. We start by defining a new maximal mesh size
+h K for each element. This is done by sorting the elements in decreasing values of η K ,
+setting h K := h K /2 for the first |Th |/10 first elements, and defining h K := 1.1h K
+for the last |Th |/10 elements (we set h K := h K for the remaining elements). Then,
+the maximal mesh size value at the vertex a ∈ Vh is specified as h a := min K ∈Ta h K .
+Examples of meshes produced by this algorithm can be seen in Fig. 9.
+   Figures 7 and 8 represent the relative percentage analytical and estimated errors
+
+                                     u h − u h |||1,k,Ω
+                                  |||                                                η
+               E fem := 100 ·                           ,   E est := 100 ·
+                                      |||
+                                         u h |||1,k,Ω                         |||
+                                                                                 u h |||1,k,Ω
+
+in the different stages of the adaptive procedure for both k = 2π and k = 10π and
+for all P1 , P2 , and P3 elements. All the observations made in the example of Sect. 6.1
+still hold true here, even though the meshes are now unstructured and feature elements
+of significantly different sizes. The relative estimators E est are in particular a much
+better match to the approximate relative errors E fem for P3 elements than for P1 and
+P2 elements in the k = 10π case.
+    Following (2.25) in Theorem 2.3, Case 1a) of Theorem 2.7, and Remark 2.9, we
+can also define
+
+                                            est := cup E est
+                                            E
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                                                   561
+
+
+                                   Efem                                                     100
+Relative error (%)
+
+
+
+
+                                                                      Relative error (%)
+                            Eest
+                      100                                                                  10−1                 Eest
+
+
+
+
+                                                                                                               Efem
+                                                                                           10−2
+                     10−1
+                               2          4       6          8   10                               2       4            6    8
+                                       Iterations (P1 )                                               Iterations (P2 )
+Relative error (%)
+
+
+
+
+                     10−1
+
+                                                      Eest
+
+
+
+
+                     10−2
+                                                  Efem
+
+
+                                   2          4          6       8
+                                       Iterations (P3 )
+
+Fig. 7 Behaviors of the estimated and analytical errors in the adaptive procedure for the scattering problem
+of Sect. 6.2 with k = 2π
+
+
+with cup given by (6.2a) and
+
+                                                  1               √
+                                                  2 2            3+ 2         √
+     cba := (1 + cstab kh Ω ) + (1 + cstab kh Ω )     , cstab :=   √ , h Ω = 2 2,
+                                                                  2 2
+
+where we have employed the point x 0 = 0 in Remark 2.9. We remark that here cup only
+depends on k and improves neither with the mesh size h nor with the polynomial degree
+p. We compute cup = 42.05 for k = 2π , and cup = 198.94 for k = 10π . We observe
+that with this definition, E est indeed constitutes a guaranteed upper bound for all
+meshes, wavenumbers, and polynomial degrees considered in this example. However,
+as the overestimation factor for E est is about 1 asymptotically, the overestimation
+factor for Eest will be about 40 and 200 for k = 2π and k = 10π , respectively, which
+might unfortunately be too large for being useful in applications.
+    Finally, Fig. 9 depicts the local estimators η K of (2.22) compared to the actual
+approximate errors e K := ||| u h − u h |||1,k,K , evaluated using the reference numerical
+solution u h on a sequence of adapted meshes for k = 10π and P3 elements. We see
+that the estimators η K provide a very good representation of the error distribution, even
+if the wavenumber is relatively high and the mesh is unstructured, with a significant
+ratio between the largest and the smallest element sizes. This result illustrates the local
+
+                                                                                                                           123
+562                                                                                                                 T. Chaumont-Frelet et al.
+
+
+
+                      102                                                                       102
+                                                                                                             Efem
+Relative error (%)
+
+
+
+
+                                                                          Relative error (%)
+                                                                                                101
+                                                              Efem                                    Eest
+                                Eest
+                      101
+                                                                                                100
+
+
+                                                                                               10−1
+
+                            0      2     4        6       8     10   12                                  2    4        6        8      10
+                                          Iterations (P1 )                                                   Iterations (P2 )
+
+
+                      102
+                                       Efem
+Relative error (%)
+
+
+
+
+                      101
+
+                                Eest
+                      100
+
+
+                     10−1
+
+
+                     10−2
+                                   2          4       6         8    10
+                                          Iterations (P3 )
+
+Fig. 8 Behaviors of the estimated and analytical errors in the adaptive procedure for the scattering problem
+of Sect. 6.2 with k = 10π
+
+
+efficiency of the proposed estimator as stated in (2.27). The solution corresponding to
+the finest mesh is depicted in Fig. 10.
+   Let us finally investigate the ability of the local estimators η K of (2.22) to drive
+a mesh adaptive algorithm starting with a very coarse mesh. To this end, we still
+consider the scattering of an incident wave by a non-trapping obstacle (6.3), but we
+change the incident angle to ν = −π/12 and work with higher wavenumbers k. We
+keep the same refinement algorithm as above but we start with the (much) coarser mesh
+depicted in Fig. 11. Figures 12, 13, and 14 present the results respectively obtained
+with P1 elements and k = 20π , P2 elements and k = 60π , and P4 elements and
+k = 120π . The reference solutions, computed on a fine mesh with P6 elements, are
+represented in Fig. 11. The left panels of Figs. 12, 13 and 14 show that, in all cases,
+the algorithm converges towards the correct solution, even though the initial mesh
+is very coarse and features less than one degree of freedom per wavelength. In the
+right panels of Figs. 12, 13 and 14, we indicate the minimal and maximal element
+sizes in the mesh at each iteration (recall that the meshing package divides the mesh
+size by 2 in the zone selected for refinement). In each figure, we indicate by a dashed
+vertical line the first iteration for which the resolved regime is entered in that there
+          p ≤ 1. In the resolved regime where 2π p ≤ 1, we can see that the minimal
+        kh                                         kh
+holds 2π
+element sizes are divided by two at each iteration, which means that the smallest
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                              563
+
+                                                                                                         0.46
+
+
+
+
+                                                                                                         0.23
+
+
+
+
+                                                                                                         0.00
+                                                                                                         0.08
+
+
+
+
+                                                                                                         0.04
+
+
+
+
+                                                                                                         0.00
+                                                                                                         0.02
+
+
+
+
+                                                                                                         0.01
+
+
+
+
+                                                                                                         0.00
+
+Fig. 9 Estimators η K (left) and elementwise errors |||
+                                                       u h − u h |||1,k,K (right) for the scattering problem of
+Sect. 6.2 for k = 10π with P3 elements
+
+elements in the mesh are always selected for refinement. This is typical of refinements
+close to re-entrant corners, and is expected to correctly capture the corner singularities.
+In the unresolved regime, however, the minimal element sizes decrease more slowly
+and are closer to the maximal element sizes, indicating a more uniform refinement
+of the mesh. This is expected since a global refinement of the mesh is required in
+the unresolved regime, before the local behavior of the solution can be efficiently
+
+                                                                                                 123
+564                                                                                 T. Chaumont-Frelet et al.
+
+
+                                                                                                      2.15
+
+
+
+
+                                                                                                      0.0
+
+
+
+
+                                                                                                      -2.15
+
+
+
+Fig. 10 Scattering problem with ν = π/3: real (left) and imaginary (right) parts of the solution for k = 10π
+
+
+
+
+                                                                                                        2.5
+
+
+
+
+                                                                                                        0.0
+
+
+
+
+                                                                                                        -2.5
+
+
+
+Fig. 11 Initial mesh for the adaptivity experiment and real part of reference solution for different wavenum-
+bers. Top right panel: k = 20π . Bottom left panel k = 60π . Bottom right panel k = 120π
+
+
+
+captured. Congruently, in the first iterations of the algorithm (approximately 10), the
+error E fem stagnates or even slightly increases, while in the remaining iterations, the
+error steeply decreases at each step. An interesting observation is that this seems to
+                                                                        p ≤ 1, whereas
+                                                                      kh
+appear here soon after the beginning of the resolved regime where 2π
+a similar steep decrease only appeared later for uniformly refined meshes, see Figs. 3
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                                           565
+
+
+                                                                              100
+                                                                                                           hmax
+                                                        Efem
+                      102                                                    10−1
+Relative error (%)
+
+
+
+
+                                                                Mesh sizes
+                                                                             10−2
+                                                                                        hmin
+
+                      101                                                    10−3
+                                Eest
+                                                                             10−4
+                                                                                                            2−j
+                      100                                                    10−5
+                            0          5        10         15                       0      5          10           15
+
+                                           Iterations                                          Iterations (j)
+
+Fig. 12 Behaviors of the estimated and approximate analytical errors and mesh sizes in the adaptive pro-
+cedure for the scattering problem of Sect. 6.2, P1 elements and k = 20π
+
+                      103                                                     100
+                                                                                                                hmax
+                                                                             10−1
+Relative error (%)
+
+
+
+
+                      102                                Efem
+                                                                Mesh sizes
+
+
+
+
+                                                                             10−2
+                                                                                        hmin
+                                 Eest
+                      101                                                    10−3
+
+                                                                             10−4
+                                                                                                                2−j
+                      100
+                                                                             10−5
+                                                                                    0      5          10           15
+                            0          5        10         15
+                                           Iterations                                          Iterations (j)
+
+Fig. 13 Behaviors of the estimated and approximate analytical errors and mesh sizes in the adaptive pro-
+cedure for the scattering problem of Sect. 6.2, P2 elements and k = 60π
+
+
+                      103                                                     100
+                                                                                                           hmax
+                      102                                                    10−1
+Relative error (%)
+
+
+
+
+                                                        Efem
+                                   Eest
+                                                                Mesh sizes
+
+
+
+
+                      101                                                    10−2
+                                                                                        hmin
+                      100                                                    10−3
+
+                     10−1                                                    10−4
+                                                                                                                2−j
+                     10−2                                                    10−5
+                            0          5        10         15                       0      5          10           15
+
+                                           Iterations                                          Iterations (j)
+
+Fig. 14 Behaviors of the estimated and approximate analytical errors and mesh sizes in the adaptive pro-
+cedure for the scattering problem of Sect. 6.2, P4 elements and k = 120π
+
+
+
+
+                                                                                                                 123
+566                                                                     T. Chaumont-Frelet et al.
+
+
+and 4. This earlier decrease of the finite element error may be explained by the fact
+that the resolved regime is defined only by the size of the largest element in the mesh,
+so that a large part of the mesh can be refined before entering the resolved regime.
+
+
+7 Conclusions
+
+We have proposed a novel a posteriori error estimator for the Helmholtz problem with
+mixed boundary conditions in two and three space dimensions. The estimator is based
+on an equilibrated flux reconstruction that relies on the solution of patchwise mixed
+finite element problems. It is reliable, where the reliability constant depends on the
+approximation factors σba and (possibly)     σba and tends to one when σba , σba → 0,
+so that the estimator becomes asymptotically unknown-constant-free. We have also
+proven, via arguments based on elliptic regularity shift, that the conditions σba , 
+                                                                                    σba →
+0 are met, for most situations of practical interest, when hp → 0 with fixed k. Finally,
+we have proven that the derived estimator is locally efficient and polynomial-degree-
+robust in all regimes and wavenumber-robust in the asymptotic regime σba ≤ 1.
+    The approximation factor(s) σba (and    σba ) are unfortunately in general not com-
+putable. We have managed to provide computable upper bounds on σba in particular
+settings of interest, including scattering by non-trapping obstacles and wave propaga-
+tion in free space. For such configurations, our upper bound thus becomes guaranteed
+and fully computable with no unknown constant and no assumptions on the mesh size,
+the polynomial degree, or the wavenumber. Unfortunately, our computable bounds on
+σba are in general too rough, not converging to zero in some cases, or only con-
+verging to 0 with mesh refinement h → 0 but not with polynomial degree increase
+p → ∞, in contrast to the property σba → 0 when hp → 0 at fixed k. Consequently,
+an important overestimation can appear for these guaranteed bounds, though they are
+still locally efficient and polynomial-degree-robust. We believe that these issues could
+be addressed in future work following [13], in particular by carefully estimating the
+multiplicative coefficient of corner singularities.
+    The presented numerical experiments illustrate our findings. They suggest that the
+proposed estimators additionally have the potential to be asymptotically exact and
+indicate that they can drive adaptive mesh refinement starting from coarse meshes and
+small polynomial degrees even when starting the adaptive process in the unresolved
+                    p > 1.
+                  kh
+regime where 2π
+
+
+A Estimate on the best-approximation constant for boundary data
+
+In this appendix, we analyze the behavior of the quantity     σba defined in (2.11) in terms
+                                                                                       ΓD )
+of σba defined in (2.7). For the sake of simplicity, in this section, the notation C(Ω,
+denotes a generic constant that only depends on the geometry of Ω and ΓD but may
+vary from one occurrence to the other. In addition Cqi (κ) is a “quasi-interpolation”
+constant that only depends on the mesh shape-regularity parameter κ [34,43].
+   The results derived in this appendix rely on the following regularity assumption.
+
+
+123
+Guaranteed and probust Helhmoltz estimates...                                           567
+
+
+Assumption A.1 (Additional regularity) Let φ ∈ L 2 (Ω). We assume that if u ∈
+H 1 (Ω) satisfies
+                                     ⎧
+                                     ⎨ −Δu = φ      in Ω,
+                                          u=0       on ΓD ,
+                                     ⎩
+                                       ∇u·n = 0     on ΓA ,
+
+               with
+then u ∈ H 2 (Ω)
+
+                                               ΓD )φ0,Ω ,
+                                  |u|2,Ω ≤ C(Ω,
+
+where Ω  ⊂ Ω is a neighborhood of ΓA (i.e., Ω  is an open subset of Ω and ΓA is a
+subset of the closure of Ω) and the constant C(Ω, ΓD ) depends on the shape of Ω and
+                                              
+the splitting of its boundary into ΓD and ΓA but not on its diameter h Ω . Furthermore,
+we assume that if ψ ∈ L 2 (ΓA ) and u ∈ H 1 (Ω) solves
+                                     ⎧
+                                     ⎨ −Δu = 0      in Ω,
+                                           u=0      on ΓD ,
+                                     ⎩
+                                       ∇u·n = ψ     on ΓA ,
+
+               with
+              3
+then u ∈ H 2 (Ω)
+
+                                                ΓD )ψ0,ΓA .
+                                 |u| 3 ,Ω ≤ C(Ω,
+                                     2
+
+
+   Assumption A.1 is not an important restriction. Indeed, it is typically satisfied
+in applications, as the boundary ΓA is artificially designed to enclose the region of
+interest. For instance, ΓA is usually selected as the boundary of a convex polytope for
+scattering problems, so that Assumption A.1 holds (see [15] and [21, Lemma 1]). In
+the case of cavity problems, ΓA is typically planar, and Assumption A.1 holds if the
+solid angle between ΓA and ΓD is less than or equal to π/2 (we can perform an odd
+reflection across the Dirichlet boundary, and recover a situation similar to the scattering
+problem, see [15]). As a result, Assumption A.1 is satisfied in all the configurations
+depicted in Fig. 1.
+   Our next step is to employ a lifting operator L introduced in [44] that transforms
+the boundary right-hand side on ΓA , say ψ, appearing in the definition (2.11) of     σba ,
+into a volume right-hand side Lψ . We remark that there exists a function χ ∈ C ∞ (Ω)
+such that 0 ≤ χ ≤ 1 in Ω, χ = 0 outside Ω,    and χ = 1 in a neighborhood on ΓA . In
+addition, a simple scaling argument shows that we can choose χ such that
+
+                                                   ΓD )h − j
+                                   |χ | j,∞,Ω ≤ C(Ω,       Ω
+
+for all j ∈ N. The main novelty of the following result resides when both subsets ΓD
+and ΓA have positive measure and touch each other, so that only a regularity shift to
+   3
+H 2 is available owing to Assumption A.1.
+
+                                                                                 123
+568                                                                         T. Chaumont-Frelet et al.
+
+
+Lemma A.2 (Boundary lifting operator) Let Assumption A.1 hold. For all ψ ∈ L 2 (ΓA ),
+we define Lψ as the unique element of HΓ1D (Ω) such that
+
+                                   a(w, Lψ ) = (w, ψ)ΓA                                      (A.1)
+
+for all w ∈ HΓ1D (Ω), where
+
+               a(w, Lψ ) := k 2 (w, Lψ ) − ik(w, Lψ )ΓA + (∇w, ∇Lψ ).
+
+Then we have
+
+                                          kLψ 0,ΓA ≤ ψ0,ΓA ,                             (A.2)
+                                                        1
+                             k 2 Lψ 20,Ω + |Lψ |21,Ω ≤ ψ20,ΓA .                          (A.3)
+                                                        k
+
+In addition, we have
+                                                                 1
+                                                             kh    2       kh
+                                   ΓD )Cqi (κ)
+       1
+      k 2 inf |χ Lψ − vh |1,Ω ≤ C(Ω,                                   +        ψ0,ΓA , (A.4)
+           vh ∈Vh                                             p             p
+
+
+                           p is present only if ΓD has positive surface measure.
+where the additional term kh
+
+Proof We first pick w = Lψ as a test function in (A.1). Taking the imaginary part
+yields
+
+                    kLψ 20,ΓA = − Im(Lψ , ψ)ΓA ≤ ψ0,ΓA Lψ 0,ΓA ,
+
+and (A.2) follows. Now, we take the real part and use the above bound to obtain
+
+                                                                   1
+                    k 2 Lψ 20,Ω + |Lψ |21,Ω = Re(Lψ , ψ)ΓA ≤       ψ20,ΓA .
+                                                                   k
+
+This yields (A.3). Finally, we observe that we can see Lψ as the unique element of
+HΓ1D (Ω) such that
+
+                      (∇w, ∇Lψ ) = −k 2 (w, Lψ ) + (w, ψ − ikLψ )ΓA
+
+for all w ∈ HΓ1D (Ω).
+   At this point, we distinguish the case where ΓD is of zero measure or not. If |ΓD | = 0,
+then Assumption A.1 together with classical arguments (see [32]) away from ΓA show
+that
+                                                                      
+   Lψ  3 ,Ω ≤ C(Ω,   ΓD ) k 2 Lψ  1 + ψ0,ΓA + kLψ 0,ΓA
+                                           ,Ω
+                              '
+           2                             2
+                                                                                     
+               ≤ C(Ω,  ΓD ) k Lψ 0,Ω Lψ 1,Ω + ψ0,ΓA + kLψ 0,ΓA ,
+                                2
+
+
+
+123
+Guaranteed and probust Helhmoltz estimates...                                          569
+
+
+and we conclude with (A.2) and (A.3) that
+
+                                 ΓD )Lψ  3 ≤ C(Ω,
+               χ Lψ  3 ,Ω ≤ C(Ω,                  ΓD )ψ0,ΓA .
+                         2                    ,Ω    2
+
+
+Then, (A.4) follows from standard approximation theory [34,43].
+   On the other hand, when |ΓD | = 0, we split Lψ = φ2 +φ 3 where φ2 , φ 3 ∈ HΓ1D (Ω)
+                                                          2              2
+are uniquely defined by
+
+             (∇w, ∇φ2 ) = −k 2 (w, Lψ ), (∇w, ∇φ 3 ) = (w, ψ − ikLψ )ΓA
+                                                         2
+
+
+for all w ∈ HΓ1D (Ω). Picking the test function w = φ2 , it follows that
+
+                                                ΓD )k 2 h Ω ψ0,ΓA |φ2 |1,Ω ,
+                                                             1
+         |φ2 |21,Ω ≤ k 2 Lψ 0,Ω φ2 0,Ω ≤ C(Ω,
+
+where we used the Poincaré inequality to handle φ2 0,Ω and (A.3) to estimate
+kLψ 0,Ω . Similarly, employing a multiplicative trace inequality which combined
+                                                                         1
+                                                    ΓD )h 2 |φ 3 |1,Ω , we infer using
+with the Poincaré inequality yields φ 3 0,ΓA ≤ C(Ω,
+                                       2                   Ω 2
+(A.2) that
+                                                                     1
+                                                   ΓD )h 2 ψ0,ΓA |φ 3 |1,Ω .
+      |φ 3 |21,Ω ≤ ψ − ikLψ 0,ΓA φ 3 0,ΓA ≤ C(Ω,
+         2                                      2         Ω                     2
+
+
+Then, invoking Assumption A.1, we have
+
+                              ΓD )k 2 Lψ 0,Ω ≤ C(Ω,
+                                                      ΓD )k 2 ψ0,ΓA ,
+                                                                         1
+               |φ2 |2,Ω ≤ C(Ω,
+
+and
+
+                                ΓD )ψ − ikLψ 0,ΓA ≤ C(Ω,
+              |φ 3 | 3 ,Ω ≤ C(Ω,                          ΓD )ψ0,ΓA .
+                2 2
+
+
+                      and invoking once again the Poincaré inequality, we infer
+Thus, since supp χ ⊂ Ω
+that
+
+              |χ φ2 |2,Ω ≤ χ 0,Ω |φ2 |2,Ω + |χ |1,Ω |φ2 |1,Ω + |χ |2,Ω φ2 0,Ω
+                                                                
+                               ΓD ) |φ2 |2,Ω + h −1 |φ2 |1,Ω
+                         ≤ C(Ω,                       Ω
+
+                              ΓD )k 2 ψ0,ΓA ,
+                                           1
+                         ≤ C(Ω,
+
+and similar arguments show that
+
+                                                   ΓD )ψ0,ΓA .
+                               |χ φ 3 | 3 ,Ω ≤ C(Ω,
+                                    2 2
+
+
+At this point, (A.4) follows from standard approximation theory [34,43].                
+                                                                                        
+
+                                                                                     123
+570                                                                                  T. Chaumont-Frelet et al.
+
+
+   We are now ready to establish the main result of this appendix which proves the
+claim (A.6) below.
+
+Proposition A.3 (Bound on 
+                          σba ) Let Assumption A.1 hold. Then
+
+                                            1                                         
+                                        kh       2     kh                1        1
+σba ≤ C(Ω,
+        ΓD )Cqi (κ)                               +            
+                                                            + C(Ω, ΓD )       1+        + 2 σba .
+                                         p              p               kh Ω     kh Ω
+
+Proof We consider an arbitrary element ψ ∈ L 2 (ΓA ) and define u ψ as the unique
+element of HΓ1D (Ω) such that b(w, u ψ ) = (w, ψ)ΓA for all w ∈ HΓ1D (Ω). Then,
+defining Lψ ∈ HΓ1D (Ω) following Lemma A.2, we have
+
+b(w, χ Lψ )
+      = −k 2 (w, χ Lψ ) − ik(w, χ Lψ )ΓA + (∇w, ∇(χ Lψ ))
+      = k 2 (χw, Lψ ) − ik(χw, Lψ )ΓA + (∇(χw), ∇ Lψ )
+       + (∇w, ∇(χ Lψ )) − (∇(χw), ∇ Lψ ) − 2k 2 (χw, Lψ )
+      = a(χw, Lψ ) + (∇w, Lψ ∇χ) − (w∇χ, ∇ Lψ ) − 2k 2 (χw, Lψ )
+      = (χw, ψ)ΓA + (∇w, Lψ ∇χ) − (w∇χ, ∇ Lψ ) − 2k 2 (χw, Lψ )
+      = (w, ψ)ΓA + (w, Lψ ∇χ·n)∂Ω − (w, ∇·(Lψ ∇χ)) − (w, ∇χ ·∇ Lψ ) − 2k 2 (w, χ Lψ )
+      = (w, ψ)ΓA − (w, ∇·(Lψ ∇χ) + ∇χ·∇ Lψ + 2k 2 χ Lψ ),
+
+where we used that ∇χ ·n = 0 on ΓA , as χ = 1 in a neighborhood of ΓA , and that
+w = 0 on ΓD so that (w, Lψ ∇χ · n)∂Ω = 0. It follows that
+
+                                     b(w, u ψ − χ Lψ ) = (w, 
+                                                             f ),
+
+     f = ∇·(Lψ ∇χ ) + ∇χ ·∇Lψ + 2k 2 χ Lψ . In particular, we have 
+with                                                              f ∈ L 2 (Ω),
+and using (A.3), we infer that
+                                                       
+                                    1      1
+                                                 − 21 1
+                f 0,Ω ≤ C(Ω, ΓD )     1+        k + 2k ψ0,ΓA .
+                                                        2                                             (A.5)
+                                    hΩ     kh Ω
+
+Then, we have
+                                                                                                       
+  1                                      1
+ k2        inf |u ψ − vh |1,Ω       ≤ k2          inf |(u ψ − χ Lψ ) − yh |1,Ω + inf |χ Lψ − wh |1,Ω
+          vh ∈Vh                                 yh ∈Vh                         wh ∈Vh
+                                         − 21
+                                                σba  
+                                                               1
+                                    ≤k                f 0,Ω + k 2 inf |χ Lψ − wh |1,Ω ,
+                                                                   wh ∈Vh
+
+
+where the first bound stems by taking the function vh = yh + wh where yh ∈ Vh and
+wh ∈ Vh realize the two infimums in the right-hand side. Using (A.5) and Lemma A.2,
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                            571
+
+
+we see that
+                                                      
+                                       1          1
+                               ΓD )
+     1
+   k 2 inf |u ψ − vh |1,Ω ≤ C(Ω,             1+         + 2 σba ψ0,ΓA
+         vh ∈Vh                       kh Ω       kh Ω
+                                                       1
+                                               kh      kh 2
+                                ΓD )Cqi (κ)
+                           + C(Ω,                 +          ψ0,ΓA ,
+                                                p       p
+
+and we conclude by taking the supremum over ψ ∈ L 2 (ΓA ).                                                
+                                                                                                          
+
+Corollary A.4 (Asymptotic regime) Under Assumption A.1, we have
+                                                                  
+                                                                kh
+                            1 + θ̃2 (σba ,            
+                                           σba ) ≤ 1 + θ3 σba ,      ,                                (A.6)
+                                                                 p
+
+      θ3 is a decreasing function of its two arguments such that limt,t →0 
+where                                                                     θ3 (t, t ) = 0.
+
+
+References
+ 1. Adams, R., Fournier, J.: Sobolev spaces. Academic Press, London (2003)
+ 2. Ainsworth, M.: Discrete dispersion relation for hp-version finite element approximation at high wave
+    number. SIAM J. Numer. Anal. 42(2), 553–575 (2004)
+ 3. Arcangeli, R., Gout, J.L.: Sur l’évaluation de l’erreur d’interpolation de Lagrange dans un ouvert de
+    Rn . R.A.I.R.O. Analyse numérique 10(3), 5–27 (1976)
+ 4. Babuška, I., Ihlenburg, F., Strouboulis, T., Gangaraj, S.K.: A posteriori error estimation for finite
+    element solutions of Helmholtz equation. Part I: the quality of local indicators and estimators. Int. J.
+    Numer. Meth. Engrg. 40, 3443–3462 (1997)
+ 5. Babuška, I., Ihlenburg, F., Strouboulis, T., Gangaraj, S.K.: A posteriori error estimation for finite
+    element solutions of Helmholtz equation. Part II: estimation of the pollution error. Int. J. Numer. Meth.
+    Engrg. 40, 3883–3900 (1997)
+ 6. Bériot, H., Prinn, A., Gabard, G.: Efficient implementation of high-order finite elements for Helmholtz
+    problems. Int. J. Numer. Meth. Engng. 106, 213–240 (2016)
+ 7. Braess, D., Pillwein, V., Schöberl, J.: Equilibrated residual error estimates are p-robust. Comput. Meth.
+    Appl. Mech. Engrg. 198, 1189–1197 (2009)
+ 8. Cancès, E., Dusson, G., Maday, Y., Stamm, B., Vohralík, M.: Guaranteed and robust a posteriori bounds
+    for Laplace eigenvalues and eigenvectors: conforming approximations. SIAM J. Numer. Anal. 55(5),
+    2228–2254 (2017)
+ 9. Carstensen, C., Gedicke, J.: Guaranteed lower bounds for eigenvalues. Math. Comp. 83(290), 2605–
+    2629 (2014)
+10. Carstensen, C., Gedicke, J., Rim, D.: Explicit error estimates for Courant, Crouzeix-Raviart and
+    Raviart-Thomas finite element methods. J. Comp. Math. 30(4), 337–353 (2012)
+11. Carstensen, C., Storn, J.: Asymptotic exactness of the least-squares finite element residual. SIAM J.
+    Numer. Anal. 56(4), 2008–2028 (2018)
+12. Chandler-Wilde, S. N., Spence, E. A., Gibbs, A., Smyshlyaev, V. P.: High-frequency bounds for the
+    Helmholtz equation under parabolic trapping and applications in numerical analysis. SIAM J. Math.
+    Anal. 52(1), 845–893 (2020). https://doi.org/10.1137/18M1234916
+13. Chaumont-Frelet, T., Nicaise, S.: High-frequency behaviour of corner singularities in Helmholtz prob-
+    lems. ESAIM Math. Model. Numer. Anal. 52(5), 1803–1845 (2018)
+14. Chaumont-Frelet, T., Nicaise, S.: Wavenumber explicit convergence analysis for finite element dis-
+    cretizations of general wave propagation problems. IMA J. Numer. Anal. 40, 1503–1543 (2020)
+15. Chaumont-Frelet, T., Nicaise, S., Tomezyk, J.: Uniform a priori estimates for elliptic problems with
+    impedance boundary conditions. Commun. Pure Appl. Anal. 19(5), 2445–2471 (2020)
+
+
+                                                                                                123
+572                                                                                 T. Chaumont-Frelet et al.
+
+
+16. Chavent, G., Papanicolaou, G., Sacks, P., Symes, W.W.: Inverse Problems in Wave Propagation.
+    Springer, Berlin (2012)
+17. Cheddadi, I., Fučík, R., Prieto, M.I., Vohralík, M.: Guaranteed and robust a posteriori error estimates
+    for singularly perturbed reaction-diffusion problems. ESAIM Math. Model. Numer. Anal. 43, 867–888
+    (2009)
+18. Ciarlet, P.G.: The Finite Element Method for Elliptic Problems. SIAM, Philadelpia (2002)
+19. Colton, D., Kress, R.: Inverse Acoustic and Electromagnetic Scattering Theory. Springer, London
+    (2012)
+20. Congreve, S., Gedicke, J., Perugia, I.: Robust adaptive hp discontinuous Galerkin finite element meth-
+    ods for the Helmholtz equation. SIAM J. Sci. Comput. 41(2), A1121–A1147 (2019)
+21. Costabel, M.: A remark on the regularity of solutions to Maxwell’s equations in Lipschitz domains.
+    Math. Methods Appl. Sci. 12, 365–368 (1990)
+22. Darrigrand, V., Pardo, D., Muga, I.: Goal-oriented adaptivity using unconventional error representations
+    for the 1D Helmholtz equation. Comput. Math. Appl. 69, 964–979 (2015)
+23. Davidson, R.B.: Computational Electromagnetics for RF and Microwave Engineering. Cambridge
+    University Press, Cambridge (2010)
+24. Demkowicz, L.: Computing with hp-Adaptive Finite Elements, vol. 1. Wiley, London (2006)
+25. Destuynder, Ph, Métivet, B.: Explicit error bounds in a conforming finite element method. Math. Comp.
+    68(228), 1379–1396 (1999)
+26. Dobrzynski, C.: MMG3D: User guide, Tech. Report 422, Inria (2012)
+27. Dolejší, V., Ern, A., Vohralík, M.: hp-adaptation driven by polynomial-degree-robust a posteriori error
+    estimates for elliptic problems. SIAM J. Sci. Comput. 38(5), A3220–A3246 (2016)
+28. Dörfler, W., Sauter, S.: A posteriori error estimation for highly indefinite Helmholtz problems. Comput.
+    Methods Appl. Math. 13, 333–347 (2013)
+29. Ern, A., Vohralík, M.: Polynomial-degree-robust a posteriori estimates in a unified setting for con-
+    forming, nonconforming, discontinuous Galerkin, and mixed discretizations. SIAM J. Numer. Anal.
+    53(2), 1058–1081 (2015)
+30. Ern, A., Vohralík, M.: Stable broken H 1 and H (div) polynomial extensions for polynomial-degree-
+    robust potential and flux reconstruction in three space dimensions. Math. Comp. 89(322), 551–594
+    (2020)
+31. Girault, V., Raviart, P.A.: Finite Element Methods for Navier–Stokes Equations: Theory and Algo-
+    rithms. Springer, London (1986)
+32. Grisvard, P.: Singularities in Boundary Value Problems. Springer, Berlin (1992)
+33. Hetmaniuk, U.: Stability estimates for a class of Helmholtz problems. Commun. Math. Sci. 5(3),
+    665–678 (2007)
+34. Hiptmair, R., Pechstein, C.: Discrete regular decompositions of tetrahedral discrete 1-forms. In: Langer,
+    U., Pauly, D., Repin, S. (eds.) Maxwell’s Equations, Chap. 7, pp. 199–258, De Gruyter (2019). https://
+    doi.org/10.1515/9783110543612-007
+35. Hope, R.H.W., Sharma, N.: Convergence analysis of an adaptive interior penalty discontinuous Galerkin
+    method for the Helmholtz equation. IMA J. Numer. Anal. 33, 898–921 (2013)
+36. Irimie, S., Bouillard, Ph: A residual a posteriori error estimator for the finite element solution of the
+    Helmholtz equation. Comput. Methods Appl. Mech. Eng. 190, 4027–4042 (2001)
+37. Kobayashi, K., Tsuchiya, T.: A Babuška–Aziz proof of the circumradius condition. Japan J. Ind. Appl.
+    Math. 31, 193–210 (2014)
+38. Ladevèze, P.: Comparaison de modèles de milieux continus, Ph.D. thesis, Université Pierre et Marie
+    Curie (Paris 6) (1975)
+39. Liu, X.: A framework of verified eigenvalue bounds for self-adjoint differential operators. Appl. Math.
+    Comput. 267, 341–355 (2015)
+40. Liu, X., Kikuchi, F.: Analysis and estimation of error constants for P0 and P1 interpolations over
+    triangular finite elements. J. Math. Sci. Univ. Tokyo 17(1), 27–78 (2010)
+41. Marburg, S.: Developments in structural-acoustic optimization for passive noise control. Arch. Comput.
+    Methods Eng. 9(4), 291–370 (2002)
+42. Melenk, J.M.: On generalized finite element methods. Ph.D. thesis, University of Maryland (1995)
+43. Melenk, J.M.: hp-interpolation of nonsmooth functions and an application to hp-a posteriori error
+    estimation. SIAM J. Numer. Anal. 43(1), 127–155 (2005)
+44. Melenk, J.M., Sauter, S.: Wavenumber explicit convergence analysis for Galerkin discretizations of
+    the Helmholtz equation. SIAM J. Numer. Anal. 49(3), 1210–1243 (2011)
+
+
+
+123
+Guaranteed and probust Helhmoltz estimates...                                                               573
+
+
+45. Nédélec, J.C.: Mixed finite elements in R3 . Numer. Math. 35, 315–341 (1980)
+46. Peraire, J., Patera, A.T.: Asymptotic a posteriori finite element bounds for the outputs of noncoercive
+    problems: the Helmholtz and Burgers equations. Comput. Methods Appl. Mech. Eng. 171, 77–86
+    (1999)
+47. Prager, W., Synge, J.L.: Approximations in elasticity based on the concept of function space. Quart.
+    Appl. Math. 5(3), 241–269 (1947)
+48. Raviart, P.A., Thomas, J.M.: A mixed finite element method for 2nd order elliptic problems. Mathe-
+    matical Aspect of Finite Element Methods. Springer (1977)
+49. Sarrate, J., Peraire, J., Patera, A.: A posteriori finite element error bounds for non-linear outputs of the
+    Helmholtz equation. Int. J. Numer. Methods Fluids 31, 17–36 (1999)
+50. Sauter, S., Zech, J.: A posteriori error estimation of hp-dG finite element methods for highly indefinite
+    Helmholtz problems. SIAM J. Numer. Anal. 53(5), 2414–2440 (2015)
+51. Spence, E.A.: Wavenumber-explicit bounds in time-harmonic acoustic scattering. SIAM J. Math. Anal.
+    46(4), 2987–3024 (2014)
+52. Stewart, J.R., Hughes, T.J.R.: Explicit residual-based a posteriori error estimation for finite element
+    discretizations of the Helmholtz equation: computation of the constant and new measures of error
+    estimator quality. Comput. Methods Appl. Mech. Eng. 131, 335–363 (1996)
+53. Stewart, J.R., Hughes, T.J.R.: An a posteriori error estimator and hp-adaptive strategy for finite element
+    discretization of the Helmholtz equation in exterior domains. Finite Elem. Anal. Des. 25, 1–26 (1997)
+54. Taus, M., Zepeda-Nunez, L., Hewett, R., Demanet, L.: Pollution-free and fast hybridizable discon-
+    tinuous Galerkin solvers for the high-frequency Helmholtz equation. In: Proceedings of SEG annual
+    meeting (Houston) (2017)
+55. Veeser, A., Verfürth, R.: Poincaré constants for finite element stars. IMA J. Numer. Anal. 32(1), 30–47
+    (2012)
+56. Verfürth, R.: A posteriori error estimation techniques for finite element methods, Numerical Mathe-
+    matics and Scientific Computation, Oxford University Press, Oxford (2013)
+57. Zienkiewicz, O.C., Zhu, J.Z.: A simple error estimator and adaptive procedure for practical engineering
+    analysis. Int. J. Numer. Methods Eng. 24(2), 337–357 (1987)
+
+
+Publisher’s Note Springer Nature remains neutral with regard to jurisdictional claims in published maps
+and institutional affiliations.
+
+
+
+
+                                                                                                  123
+

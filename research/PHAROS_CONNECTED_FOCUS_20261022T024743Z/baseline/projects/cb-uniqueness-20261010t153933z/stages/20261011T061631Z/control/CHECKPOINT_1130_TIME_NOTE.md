@@ -1,0 +1,1 @@
+Official atomic publication occurred2026-10-11T11:30UTC, as fixed by the native helper. Draft prose used anticipated11:32 bookkeeping labels before the clock read returned11:30:51; those are not later observations or a changed deadline. Preserve the immutable checkpoint. Actual11:21 control was complete by the11:30 publication; next11:51 remains anchored.

@@ -1,0 +1,52 @@
+# Fixed input index
+
+All entries are sources, not accepted facts. Historical author/reviewer verdicts are not current acceptance.
+
+- R001: [AGENTS.md](materials/by-id/R001.md) — operator_baseline
+- R002: [collaboration/CHATBOX_HANDOFF.md](materials/by-id/R002.md) — operator_baseline
+- R003: [control/PROJECT_CHARTER.md](materials/by-id/R003.md) — operator_baseline
+- R004: [control/workflow.json](materials/by-id/R004.json) — operator_baseline
+- R007: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_044/phase033/native_phase_033/C.md](materials/by-id/R007.md) — core_proof_input
+- R008: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_044/phase033/native_phase_033/N.md](materials/by-id/R008.md) — core_proof_input
+- R009: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_044/phase033/native_phase_033/S.md](materials/by-id/R009.md) — core_proof_input
+- R021: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_096/PROOF.md](materials/by-id/R021.md) — core_proof_input
+- R022: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_096/STATEMENT.md](materials/by-id/R022.md) — core_proof_input
+- R023: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_097/RESULT.md](materials/by-id/R023.md) — context_on_demand
+- R024: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet005/DEFINITIONS_AND_INTERFACES_B.md](materials/by-id/R024.md) — polynomial_flux_precedent
+- R025: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet005/PROOF_C.md](materials/by-id/R025.md) — polynomial_flux_precedent
+- R026: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet005/PROOF_D.md](materials/by-id/R026.md) — polynomial_flux_precedent
+- R027: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_120/topology_T025/review_packet005/STATEMENT.md](materials/by-id/R027.md) — polynomial_flux_precedent
+- R028: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_125/CB_NEXT_03/topology_T030/authors/B/001_LAWFUL_EXPOSURE_HIDDEN_CONFIGURATION.md](materials/by-id/R028.md) — scope_failure_reference
+- R029: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_125/CB_NEXT_03/topology_T030/authors/B/007_COMPLETE_HIDDEN_ENERGY_PAIRING_TEST.md](materials/by-id/R029.md) — scope_failure_reference
+- R030: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_125/CB_NEXT_03/topology_T030/authors/C/006_B001_ACTUAL_KINK_AND_REGULARITY.md](materials/by-id/R030.md) — scope_failure_reference
+- R031: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_125/CB_NEXT_03/topology_T030/candidate002/PROOF.md](materials/by-id/R031.md) — core_proof_input
+- R032: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_125/CB_NEXT_03/topology_T030/candidate002/STATEMENT.md](materials/by-id/R032.md) — core_proof_input
+- R033: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_125/CB_NEXT_03/topology_T030/candidate002/dependencies/C033_COMPLETE.md](materials/by-id/R033.md) — core_proof_input
+- R036: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_125/CB_NEXT_03/topology_T030/candidate002/priors/C088_HIDDEN_DEFECT.md](materials/by-id/R036.md) — core_source_and_hidden_fluid_input
+- R037: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_125/CB_NEXT_03/topology_T030/candidate002/priors/C088_R2_PROOF.md](materials/by-id/R037.md) — core_source_and_hidden_fluid_input
+- R040: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/CURRENT_GOAL_OBJECTIVE.md](materials/by-id/R040.md) — required_initial
+- R041: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/DECISION.json](materials/by-id/R041.json) — required_initial
+- R042: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/UNIQUENESS_HANDOFF.md](materials/by-id/R042.md) — required_initial
+- R044: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/topology_T038/review_packet002/INPUT_SCOPE_CORRECTION.md](materials/by-id/R044.md) — required_initial
+- R045: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/topology_T038/review_packet002/OLD_FAMILY_IDENTIFICATION.json](materials/by-id/R045.json) — required_initial
+- R046: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/topology_T038/review_packet002/PROOF.md](materials/by-id/R046.md) — required_initial
+- R047: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/topology_T038/review_packet002/STATEMENT.md](materials/by-id/R047.md) — required_initial
+- R048: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/topology_T038/reviewers/R1/scope_repair001/REPORT.md](materials/by-id/R048.md) — required_initial
+- R049: [research/SPRINT-10D-20260905/A01/independent_relay_001/continuation_133/CB_DEGREE2_LAST_TRIAL_01/topology_T038/reviewers/R2/scope_repair001/REPORT.md](materials/by-id/R049.md) — required_initial
+- P001: [.agents/skills/operate/SKILL.md](materials/by-id/P001.md) — operations_reference
+- P002: [AGENTS.md](materials/by-id/P002.md) — operations_reference
+- P003: [agents/contracts/main_agent.md](materials/by-id/P003.md) — operations_reference
+- P004: [agents/contracts/verifier.md](materials/by-id/P004.md) — operations_reference
+- P005: [agents/contracts/worker.md](materials/by-id/P005.md) — operations_reference
+- P006: [agents/skills/main/math/route-plans/SKILL.md](materials/by-id/P006.md) — operations_reference
+- P007: [agents/skills/main/operation/allocate-workers/SKILL.md](materials/by-id/P007.md) — operations_reference
+- P008: [agents/skills/main/operation/checkpoint/SKILL.md](materials/by-id/P008.md) — operations_reference
+- P009: [agents/skills/main/operation/human-interaction/SKILL.md](materials/by-id/P009.md) — operations_reference
+- P010: [pharos/core/factgraph.py](materials/by-id/P010.py) — operations_reference
+- P011: [pharos/core/schema.py](materials/by-id/P011.py) — operations_reference
+- P012: [pharos/gateway/roles.py](materials/by-id/P012.py) — operations_reference
+- P013: [pharos/gateway/server.py](materials/by-id/P013.py) — operations_reference
+- P014: [pharos/orchestration/cli.py](materials/by-id/P014.py) — operations_reference
+- P015: [pharos/orchestration/scope.py](materials/by-id/P015.py) — operations_reference
+- P016: [pharos/orchestration/subagent.py](materials/by-id/P016.py) — operations_reference
+- P017: [scripts/keep-mains.sh](materials/by-id/P017.sh) — operations_reference

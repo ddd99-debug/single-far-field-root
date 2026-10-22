@@ -1,0 +1,2360 @@
+                                              ON THE DERIVATION OF GUARANTEED AND p-ROBUST A
+                                          POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION?
+
+                                                                     T. CHAUMONT-FRELET1,2 , A. ERN3,4 , AND M. VOHRALÍK4,3
+
+
+
+
+                                                       Abstract. We propose a novel a posteriori error estimator for conforming finite element
+                                                       discretizations of two- and three-dimensional Helmholtz problems. The estimator is based on
+arXiv:2105.01376v1 [math.NA] 4 May 2021
+
+
+
+
+                                                       an equilibrated flux that is computed by solving patchwise mixed finite element problems. We
+                                                       show that the estimator is reliable up to a prefactor that tends to one with mesh refinement
+                                                       or with polynomial degree increase. We also derive a fully computable upper bound on the
+                                                       prefactor for several common settings of domains and boundary conditions. This leads to
+                                                       a guaranteed estimate without any assumption on the mesh size or the polynomial degree,
+                                                       though the obtained guaranteed bound may lead to large error overestimation. We next
+                                                       demonstrate that the estimator is locally efficient, robust in all regimes with respect to the
+                                                       polynomial degree, and asymptotically robust with respect to the wavenumber. Finally we
+                                                       present numerical experiments that illustrate our analysis and indicate that our theoretical
+                                                       results are sharp.
+
+                                                       Key words. A posteriori error estimates; Finite element methods; Helmholtz problems;
+                                                       High order methods.
+
+
+                                                                                              1. Introduction
+                                             In this work, we are concerned with the following Helmholtz equation: find u : Ω → C such
+                                          that
+                                                                         
+                                                                          −k 2 u − ∆u = f in Ω,
+                                          (1.1)                                        u = 0 on ΓD ,
+                                                                           ∇u·n − iku = g on ΓA .
+                                                                         
+
+                                          Here Ω ⊂ Rd , d = 2 or 3, is a Lipschitz domain with polygonal or polyhedral boundary ∂Ω
+                                          that is partitioned into two disjoint relatively open sets ΓD and ΓA , n denotes the unit vector
+                                          normal to ∂Ω pointing outward Ω, f : Ω → C and g : ΓA → C are prescribed data, and the
+                                          real number k ∈ (0, +∞) is the wavenumber.
+                                             Problem (1.1) can accurately model the propagation of time-harmonic acoustic or polarized
+                                          electromagnetic waves. It is also insightful for more elaborate wave propagation models
+                                          employed, for instance, in elasticity and electromagnetics, with industrial applications in
+                                          acoustics, radar, and medical or subsurface imaging, see, e.g. [16, 19, 23, 41, 54] and the
+                                          references therein.
+                                          ?
+                                              This project has received funding from the European Research Council (ERC) under the European Union’s Horizon 2020
+                                              research and innovation program (grant agreement No 647134).
+                                          1
+                                              Inria, 2004 Route des Lucioles, 06902 Valbonne, France
+                                          2
+                                              Laboratoire J.A. Dieudonné, Parc Valrose, 28 Avenue Valrose, 06108 Nice Cedex 02, 06000 Nice, France
+                                          3
+                                              CERMICS, Ecole des Ponts, 77455 Marne-la-Vallée, France
+                                          4
+                                              Inria, 2 rue Simone Iff, 75589 Paris, France
+                                                                                                         1
+2                A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+                   ΓA                                 ΓA                               ΓA
+
+
+
+
+                                                           D
+                   D
+                        ΓD                        D     ΓD                    Ω
+                                                                                                  ΓD
+        Ω                                 Ω
+      (a) non-trapping obstacle           (b) trapping obstacle                    (c) cavity
+
+                 Figure 1. Examples of domains Ω and boundaries ΓD and ΓA
+
+
+   The above setting can represent the scattering problem by a sound-soft obstacle D, see
+Figure 1, (a) and (b). Then ΓD = ∂D represents the boundary of the obstacle, ΓA = ∂Ω0
+where Ω0 is some “computational box” that includes and surrounds D, and Ω = Ω0 \ D.
+An important scenario is the case of a non-trapping obstacle D in which both D and Ω0
+are star-shaped with respect to a common center, see Figure 1, (a); for a trapping obstacle,
+see Figure 1, (b), such a condition is not satisfied. In cavity problems, see Figure 1, (c),
+ΓD represents the basis of a cavity and ΓA is typically planar. The obstacle-free case with
+ΓD = ∅ represents the propagation of a wave in free space. Finally, the so-called interior
+problem where ΓA = ∅ is well-posed provided that k 2 is not an eigenvalue of the Laplace
+operator in Ω.
+   Numerical discretizations, often based on the finite element method, are nowadays vastly
+used to find approximate solutions to (1.1). Here, a finite-dimensional space Vh is constructed
+which typically consists of piecewise polynomials of degree p ≥ 1 defined over a computational
+                                                                kh −1
+mesh Th of Ω with a maximal cell size h. In this case, ( 2πp       ) is a measure of the number
+of degrees of freedom per wavelength. Another important quantity, following [28, 44], is the
+approximation factor1
+                                                          |u?φ − vh |1,Ω
+                             σba := k    sup        inf                  ,
+                                      φ∈L2 (Ω)\{0} vh ∈Vh     kφk0,Ω
+where u?φ solves an adjoint problem to (1.1) with data f = φ and g = 0 (see Section 2.3 for more
+details). The real number σba describes the ability of the discrete space Vh to approximate
+(adjoint) solutions to (1.1). This quantity combines a measure of the approximation capacity
+of Vh in the H 1 -seminorm with the stability of the associated adjoint problem. Incidentally
+we notice that σba is bounded uniformly with respect to h and p, as can be seen by taking
+vh = 0 in the above definition. For the case of scattering by a smooth non-trapping obstacle,
+the following upper bound is available:
+                                                            p 
+                                                  kh          kh
+(1.2)                     σba ≤ C(Ω, ΓD )C(κ)
+                                    b b              + khΩ           ,
+                                                   p           p
+
+   1Our definition is slightly different from [44] as we include the wavenumber k in σ . This way, the quantity
+                                                                                      ba
+σba is adimensional, and invariant under rescaling.
+               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                          3
+
+
+where the constants C(Ω, b Γb D ) and C(κ), respectively, only depend on the shape of the compu-
+tational domain Ω (but not on its diameter hΩ ) and on the mesh shape-regularity parameter
+                                                                         kh
+κ, see [44, Proposition 5.3]. We speak of unresolved regime when 2πp         > 1, and of resolved
+                 kh
+regime when 2πp ≤ 1. We also speak of asymptotic regime when σba ≤ 1 and preasymptotic
+regime otherwise. We point out that the condition σba ≤ 1 typically translates into stronger
+requirements on h and p than the resolved regime.
+   The sesquilinear form b(·, ·) associated with the boundary value problem (1.1) is typically
+not coercive, as it contains a negative L2 (Ω) contribution, and thus does not lead to an energy
+norm. The finite element solution (when it exists), is almost meaningless in the unresolved
+regime, where even the best approximation of the solution u of (1.1) in the discrete space
+Vh is inaccurate. In the resolved regime, this best approximation already starts to accurately
+represent u, but the finite element solution uh ∈ Vh is not necessarily quasi-optimal and is
+typically still inaccurate. This phenomena is known in the literature as the “pollution effect”.
+It is only in the asymptotic regime that the quasi-optimality of the finite element solution is
+ensured, cf. [44] and the references therein. The typical dependence (1.2) encourages the use
+of finite elements with high polynomial degree p to solve problems with high wavenumber k,
+and this is a usual practice, cf. [2, 6, 14, 20, 44, 54] and the references therein.
+   The design of suitable a posteriori estimators is of paramount importance both for control
+of the error between u and uh and for the efficiency of algorithms adaptively refining h and/or
+p [24, 56]. Pioneering works on a posteriori error estimation for the Helmholtz equation are
+reported in [4, 5]. The authors focus on first-order discretizations (p = 1) of one-dimensional
+problems and prove that in the asymptotic regime, the residual [56] and the Zienkiewicz–
+Zhu [57] estimators are reliable (yielding an error upper bound) and efficient (yielding an
+error lower bound). Numerous refinements of these results, including goal-oriented estimation
+and hp adaptivity, can be found in [22, 36, 46, 49, 52, 53], see also the references therein.
+   More recently, residual estimators for high-order finite element as well as discontinuous
+Galerkin discretizations of two- and three-dimensional problems have been studied in [28, 50],
+where an upper bound is obtained even in the preasymptotic regime, taking the form (when
+the data f and g are piecewise polynomial)
+                                                 1
+(1.3a)        (k 2 ku − uh k20,Ω + |u − uh |21,Ω ) 2 ≤ Cup η,   Cup = C(κ) + θ0 (σba ),
+where η is the a posteriori error estimator which is fully computable from uh and the data.
+The constant C(κ) is not computable, but only depends on the shape-regularity parameter κ
+of the mesh Th , and limt→0 θ0 (t) = 0. One sees that in the asymptotic regime where σba ≤ 1,
+the prefactor Cup in (1.3a) simplifies into an (unknown) constant that only depends on the
+mesh shape-regularity parameter. Moreover, the authors in [28, 50] prove that as long as there
+are sufficiently many degrees of freedom per wavelength (essentially in the resolved regime
+        kh
+where 2πp   ≤ 1),
+                                                                                            
+                        2          2             2     1                                khωK
+(1.3b) ηK ≤ Clow,ωK (k ku − uh k0,ωK + |u − uh |1,ωK ) 2 , Clow,ωK = C(κTK , p) 1 +            ,
+                                                                                          p
+                       kh                                                 2 ) 12 , T is the patch
+where the factor (1 + pωK ) naturally appears for ΓA = ∅, η = ( K∈Th ηK
+                                                                 P
+                                                                                    K
+of elements around the mesh element K with shape-regularity κTK and the corresponding
+subdomain ωK , and the constant C(κTK , p) deteriorates as the polynomial degree p increases.
+We also refer the reader to [35], where the convergence of an adaptive discontinuous Galerkin
+method based on a residual estimator and Dörfler marking is studied.
+4              A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+   Another approach to a posteriori error estimation is based on a construction of an equili-
+brated flux, cf. [25, 38, 47]. In this case, an unknown-constant-free upper bound is obtained
+for elliptic problems. Moreover, it has been recently shown [7, 29, 30] that such a strategy
+provides a p-robust estimator which means that the lower bound does not depend on the
+polynomial degree p. The recent work [20] proposes to use this type of estimators for discon-
+tinuous Galerkin discretizations of the Helmhotz problem. The authors consider a simpler
+configuration of (1.1) with ΓD = ∅ and d = 2 and evaluate the error in the H 1 (Ω)-seminorm
+|u − uh |1,Ω only. While the proposed estimator is p-robust, both reliability and efficiency only
+                                                                         1
+hold up to the uncomputable scaled error terms kku − uh k0,Ω and k 2 ku − uh k0,ΓA . These
+terms asymptotically vanish, but their actual size is unknown.
+   In the present work, we follow some of the main arguments developed in [28] but we employ
+equilibrated flux estimators instead of residual estimators. We establish our results in the
+energy norm
+(1.4)           |||u − uh |||21,k,Ω := k 2 ku − uh k20,Ω + kku − uh k20,ΓA + |u − uh |21,Ω ,
+and prove the global upper bound
+                                                                   √
+(1.5a)                  |||u − uh |||1,k,Ω ≤ Cup η,        Cup =       2 + θ1 (σba ),
+                                                                        √
+where η is a fully computable equilibrated flux estimator and θ1 (t) := 2t + 2t2 . The factor
+√
+  2 can be further decreased to the optimal value of 1 modulo additional technical devel-
+opments that we detail in Theorem 2.3 below. Thus, asymptotically, (1.5a) is unknown-
+constant-free, in improvement of (1.3a), and additionally the entire energy norm (including
+the scaled L2 (Ω) and L2 (ΓA ) terms) is controlled in contrast to [20]. Though the asymp-
+totic nature of the approximability factor σba is known, cf. (1.2), σba cannot be computed
+or estimated from (1.2), so that the bound (1.5a) is not guaranteed in general. We succeed
+in removing this remaining deficiency and find a fully computable upper bound on σba in
+several configurations of interest, see Theorem 2.7 below. Remarkably, the bound (1.5a) then
+becomes guaranteed, and this in any regime (unresolved, resolved, asymptotic), though the
+upper bound may largely overestimate the error.
+   The second main property of our estimators is the local efficiency
+                                                                         1         !
+                                                                      khωK 2 khωK
+(1.5b)     ηK ≤ Clow,ωK |||u − uh |||1,k,ωK , Clow,ωK = C(κTK ) 1 +          +          ,
+                                                                        p          p
+                                                      kh     1
+for every mesh element K, where the term ( pωK ) 2 appears for ΓA 6= ∅. Importantly, in
+contrast to (1.3b), the constant C(κTK ) in (1.5b) is independent of the polynomial degree
+p (only depends on the local shape-regularity parameter κTK ), and, in contrast to [20], the
+scaled L2 (Ω) and L2 (ΓA ) terms are included. Since Cup is also independent of p, we conclude
+that our a posteriori error estimator is p-robust in all regimes. Moreover the estimator is
+robust with respect to the wavenumber k in the asymptotic regime where σba ≤ 1 (and
+ kh
+2πp ≤ 1).
+   Our manuscript is organized as follows. In Section 2, we make precise the functional and
+discrete settings and state our main results. We perform a general analysis of the relationships
+between the energy error (1.4) and dual norms of the residual in Section 3, and we employ
+these results in the context of flux equilibration in Section 4. In Section 5, we prove our fully
+computable upper bounds on the factor σba . We present numerical experiments that illustrate
+               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                           5
+
+
+our findings in Section 6 and draw our conclusions in Section 7. Finally, in Appendix A, we
+establish an intermediate result related to boundary and volume data.
+
+                                  2. Setting and main results
+  This section details the setting and presents our main results.
+2.1. Variational formulation. We recast problem (1.1) into a weak form that consists in
+finding u ∈ HΓ1D (Ω) such that
+(2.1)                      b(u, v) = (f, v) + (g, v)ΓA           ∀v ∈ HΓ1D (Ω),
+where
+(2.2)                     b(u, v) := −k 2 (u, v) − ik(u, v)ΓA + (∇u, ∇v)
+and
+                             HΓ1D (Ω) := v ∈ H 1 (Ω)| v = 0 on ΓD .
+                                        
+
+   Above and hereafter, for m ∈ N and an open set O, H m (O) denotes the Sobolev space
+of order m. We also employ the notations k·km,O and |·|m,O for the norm and semi-norm
+on H m (O). Also, (·, ·)O denotes the L2 (O) inner-product, and we drop the subscript when
+O = Ω. We refer to [1, 18, 31] for the definition and essential properties of the Sobolev spaces.
+In the following, we assume that the operator B : HΓ1D (Ω) → (HΓ1D (Ω))0 associated with the
+sesquilinear form b is a bounded isomorphism. This assumption holds for all k > 0 if |ΓA | > 0,
+and it allows for |ΓA | = 0 provided that k 2 is not an eigenvalue of the Laplace operator in Ω.
+We equip HΓ1D (Ω) with the energy norm
+(2.3)             |||v|||21,k,Ω := k 2 kvk20,Ω + kkvk20,ΓA + |v|21,Ω    ∀v ∈ HΓ1D (Ω).
+Remark that this choice leads to the sharp continuity estimate
+(2.4)                    |b(φ, v)| ≤ |||φ|||1,k,Ω |||v|||1,k,Ω   ∀φ, v ∈ H 1 (Ω),
+which is of particular interest in the context of goal-oriented error estimation [22, 46, 49].
+2.2. Discrete solution. S Consider a mesh Th of Ω that consists of triangular or tetrahedral
+elements K such that K∈Th K = Ω and such that for two distinct elements K± ∈ Th , the
+intersection K+ ∩ K− is either empty, a single vertex, a full edge, or a full face of K+ and
+K− . We further require Th to be compatible with the partition ΓD ∪ ΓA of ∂Ω, i.e., that each
+boundary mesh face F ⊂ ∂Ω is either included in ΓD or in ΓA . For every element K ∈ Th , we
+also define its diameter hK and its inscribed ball radius ρK by
+              hK := sup |x − y|,           ρK := sup {r > 0| ∃x ∈ K; B(x, r) ⊂ K} .
+                      x,y∈K
+
+We assume that the mesh is shape-regular in the sense that every K ∈ Th satisfies
+                                             ρK
+                                      κK :=       ≥κ>0
+                                             hK
+for a fixed constant κ. These hypotheses are standard [18] and not restrictive in particular in
+the sense that they do not preclude strong grading of the mesh. We will also sometimes use
+the notation h := maxK∈Th hK . If T ⊂ Th is a subset of cells K, we write κT := minK∈T κK .
+   For an integer p ≥ 1, consider the space Pp (K) of polynomials on K of degree at most p,
+the broken space
+                       Pp (Th ) := v ∈ L2 (Ω)| v|K ∈ Pp (K); ∀K ∈ Th ,
+                                  
+6              A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+and define the approximation space
+(2.5)                                 Vh := Pp (Th ) ∩ HΓ1D (Ω).
+The discrete version of (2.1) seeks for uh ∈ Vh such that
+(2.6)                    b(uh , vh ) = (f, vh ) + (g, vh )ΓA            ∀vh ∈ Vh .
+In what follows we assume that there is at least one solution to (2.6). Uniqueness is not
+required for the present analysis to hold, i.e., uh ∈ Vh can be any solution to (2.6).
+
+2.3. Approximation properties of adjoint solutions. The approximation properties of
+the space Vh from (2.5) play a central role in the forthcoming analysis. Specifically, follow-
+ing [28, 44], we consider the real number σba defined in the introduction, i.e.
+                                                                 |u?φ − vh |1,Ω
+(2.7)                        σba := k          sup       inf                      ,
+                                           φ∈L2 (Ω)\{0} vh ∈Vh      kφk0,Ω
+
+where u?φ denotes the unique (adjoint) solution in HΓ1D (Ω) such that
+(2.8)                             b(w, u?φ ) = (w, φ) ∀w ∈ HΓ1D (Ω).
+In strong form, we have −k 2 u?φ − ∆u?φ = φ in Ω, u?φ = 0 on ΓD , and ∇u?φ ·n + iku?φ = 0 on ΓA .
+The real number σba is independent of the data f and g but implicitly depends on Ω, ΓD , k,
+and Vh . It combines the ability of the discrete space Vh to approximate the solution u?φ with
+the stability of the adjoint problem (2.8). Indeed, we have
+(2.9)                  k inf |u?φ − vh |1,Ω ≤ σba kφk0,Ω                ∀φ ∈ L2 (Ω).
+                         vh ∈Vh
+
+   The dependence of σba on Ω, ΓD , k, and Vh (or less precisely but more concretely on the
+discretization parameters h and p) is not known in general. As previously stated, σba is
+bounded uniformly with respect to h and p (take vh = 0 in (2.7)). However, sharper bounds
+on σba are expected to hold by taking other approximating functions vh ∈ Vh , leading to
+upper bounds on σba that depend on h and p. For instance, for the case of scattering by a
+smooth non-trapping obstacle [44], see also [13, 14], the upper bound (1.2) is available. More
+generally, as long as the domain Ω features an elliptic regularity shift for the Laplace operator
+(see e.g. [32]), one can state, cf. Section 5 below, that
+                                                           ε
+                                                           kh
+(2.10)                              σba ≤ C(Ω, ΓD , k, κ)
+                                             b b
+                                                            p
+for some ε = ε(Ω,b Γb D ) > 0. Here and above, Ω
+                                               b := (1/hΩ )Ω and Γ b D := (1/hΩ )ΓD denote
+scaled versions of Ω and ΓD which are independent of the size of the computational domain
+Ω. We provide a computable upper bound on σba in some settings of interest in Theorem 2.7
+below.
+   In addition to (2.7), we also introduce
+                                       1                            u?ψ − vh |1,Ω
+                                                                   |e
+(2.11)                     eba := k
+                           σ           2        sup        inf                        ,
+                                           ψ∈L2 (ΓA )\{0} vh ∈Vh     kψk0,ΓA
+
+      e?ψ is the (adjoint) solution in HΓ1D (Ω) such that
+where u
+(2.12)                             e?ψ ) = (w, ψ)ΓA
+                              b(w, u                        ∀w ∈ HΓ1D (Ω).
+               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                              7
+
+
+In strong form, we have −k 2 u   e?ψ − ∆eu?ψ = 0 in Ω, u e?ψ = 0 on ΓD , and ∇e
+                                                                              u?ψ ·n + ike u?ψ = ψ
+on ΓA . The quantity σ    eba is similar to σba since it measures the best-approximation error
+and the stability of the adjoint problem (2.12) which features a boundary right-hand side
+instead of a volume right-hand side as in (2.8). As in the case of volume data, σ  eba is bounded
+uniformly with respect to h and p (take vh = 0 in (2.11)) and if the domain Ω features an
+elliptic regularity shift, we have
+                                                           εe
+                                                            kh
+(2.13)                              eba ≤ C(Ω, ΓD , k, κ)
+                                    σ        b b                 ,
+                                                             p
+where εe = εe(Ω,
+              b Γb D ) > 0. In addition, under a reasonable assumption that is satisfied in all
+the configurations depicted in Figure 1, we prove in Appendix A the estimate
+                                    1          !                               
+                                     kh   2   kh                 1        1
+(2.14)    eba ≤ C(Ω, ΓD )Cqi (κ)
+          σ         b  b                    +      + C(Ω, ΓD )
+                                                         b  b        1+         + 2 σba ,
+                                      p        p                khΩ      khΩ
+where Cqi (κ) is a quasi-interpolation constant that only depends on the shape-regularity
+parameter κ [34, 43]. In particular, in the high-wavenumber regime when khΩ → ∞, we have
+                                                    1 !
+                                                     kh 2
+                                 eba ≤ 2σba + O
+                                 σ                         .
+                                                      p
+
+2.4. Equilibrated flux reconstruction. For each vertex a in the set of vertices Vh of the
+mesh Th , set
+(2.15a)                      da := ψa πhp (f ) + ψa k 2 uh − ∇ψa ·∇uh ,
+and
+                                         ehp (g) − ψa ikuh
+                                 
+                                     −ψa π                   on ∂ωa ∩ ΓA ,
+(2.15b)                  ba :=
+                                     0                       on ∂ωa \ ΓA .
+Here uh is a finite element solution to (2.6) and ψa is the “hat function” associated with the
+vertex a: the unique function in P1 (Th ) ∩ H 1 (Ω) such that ψa (a) = 1 and ψa (a0 ) = 0 for all
+a0 ∈ Vh \ {a}. Moreover, the elementwise/facewise L2 projectors πhq and π   ehq are respectively
+defined for any integer q ≥ 0, any v ∈ L2 (Ω), and any w ∈ L2 (ΓA ) by
+(2.16a)   πhq (v)|K ∈ Pq (K), (πhq (v)|K , φ)K = (v|K , φ)K      ∀φ ∈ Pq (K), ∀K ∈ Th ,
+(2.16b)   ehq (w)|F ∈ Pq (F ),
+          π                       πhq (w)|F , φ)F = (v|F , φ)F
+                                 (e                              ∀φ ∈ Pq (F ), ∀F ∈ Fh , F ⊂ ΓA ,
+where Fh is the set of mesh faces.
+  For an integer q ≥ 0, let P q (K) be the set of vector-valued functions that have all com-
+ponents in Pq (K). We introduce the space RT q (K) := xPq (K) + P q (K) from [45, 48] and
+define
+                      Pq (T ) := v ∈ L2 (ω)| v|K ∈ Pq (K); ∀K ∈ T ,
+                                   
+
+                   RT q (T ) := v ∈ L2 (ω)| v|K ∈ RT q (K); ∀K ∈ T
+                                   
+
+for any subset of mesh elements T ⊂ Th with the corresponding open subdomain ω. In
+particular, for each vertex a ∈ Vh , we denote by Ta the patch of all elements K ∈ Th having
+a as a vertex and by ωa the corresponding open subdomain.
+   Following [7, 25, 29], we consider the following inexpensive and fully parallel post-processing
+procedure:
+8                A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+Definition 2.1 (Equilibrated flux reconstruction). For every vertex a ∈ Vh , let
+(2.17)                    σ ah :=            argmin            kτ ah + ψa ∇uh k0,ωa ,
+                                    τa
+                                     h ∈RT p+1 (Ta )∩H(div,ωa )
+                                         ∇·τ a
+                                             h =da in ωa
+                                         τa
+                                          h ·n=ba on Γa
+
+where Γa is the boundary ∂ωa without those faces of ΓD sharing the vertex a. The equili-
+brated flux reconstruction is computed by summing up the patchwise contributions (after zero
+extension) as
+                                 X
+(2.18)                    σ h :=     σ ah ∈ RT p+1 (Th ) ∩ H(div, Ω).
+                                        a∈Vh
+
+   Since da ∈ Pp+1 (Ta ) and ba ∈ Pp+1 (F ) for each face F ⊂ ∂ωa , we see that the minimization
+set in (2.17) is non-empty when
+(2.19)                              (da , 1)ωa = (ba , 1)∂ωa       ∀a ∈
+                                                                      / ΓD .
+Since ψa ∈ Vh when a ∈
+                     / ΓD , we have from (2.6) in combination with (2.16)
+                                                                                      ehp (g), 1)ΓA .
+         (ψa πhp (f ), 1)ωa = (f, ψa ) = b(uh , ψa ) − (g, ψa )ΓA = b(uh , ψa ) − (ψa π
+As a result, the compatibility condition (2.19) follows from the definition (2.2) of b(·, ·) and
+                                                                                         ehp (g), 1)ΓA
+    (ψa πhp (f ), 1)ωa = − k 2 (uh , ψa )ωa − ik(uh , ψa )∂ωa ∩ΓA + (∇uh , ∇ψa )ωa − (ψa π
+                     = (∇ψa ·∇uh − k 2 ψa uh , 1)ωa + (ba , 1)∂ωa .
+Then the uniqueness of the minimizer in (2.17) follows from standard convexity arguments.
+Remark 2.2 (Equilibrated flux). In practice, the local fluxes σ ah are obtained by invoking the
+Euler–Lagrange conditions of the constrained minimization problem (2.17). This leads to the
+                                                                                  0 (T ) such that
+problem of finding the unique pair (σ ah , rha ) ∈ RT p+1 (Ta ) ∩ H(div, ωa ) × Pp+1    a
+  a
+σ h ·n = ba on Γa and
+     (σ ah , v h )ωa − (rha , ∇·v h )ωa = −(ψa ∇uh , v h )ωa ∀v h ∈ RT p+1 (Ta ) ∩ H ΓA (div, ωa ),
+ 
+                      (∇·σ ah , vh )ωa = (da , vh )ωa                0 (T ),
+                                                             ∀vh ∈ Pp+1   a
+
+where H ΓA (div, ωa ) imposes zero normal flux through Γa and where Pp+1 0 (T ) is composed of
+                                                                               a
+                                                                           0 (T ) := P
+the functions vh ∈ Pp+1 (Ta ) such that (vh , 1)ωa = 0 if a 6∈ ΓD whereas Pp+1   a    p+1 (Ta )
+otherwise.
+2.5. Data oscillation. For each element K ∈ Th , we define
+                                                          1
+                          hK       p                    hK 2
+(2.20)     oscK (f, g) :=    kf − πh (f )k0,K + Ctr,K              ehp (g)k0,∂K∩ΓA
+                                                              kg − π
+                           π                             π
+with
+                                                              hK d
+                                                              
+                                  2            3        1
+                                 Ctr,K := NK,ΓA    1+               ,
+                                              4π        π     ρK
+where NK,ΓA is the number of faces of K that belong to ΓA , and the remaining part of Ctr,K
+comes from the standard trace inequality for one face of K, cf. [17, Section 4.2]. Owing to
+this definition of oscK (f, g) and to the Poincaré inequality (recall that K is convex)
+                                                          hK
+                                               kvk0,K ≤      |v|1,K
+                                                           π
+                A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                               9
+
+
+as well as to the trace inequality
+                                                               1
+                                                           hK    2
+                               kvk0,∂K∩∂ΓA ≤ Ctr,K                   |v|1,K ,
+                                                            π
+we have
+(2.21)                                      ehp (g)k0,∂K∩ΓA kvk0,∂K∩ΓA ≤ oscK (f, g)|v|1,K ,
+            kf − πhp (f )k0,K kvk0,K + kg − π
+for any function v ∈ H 1 (K) with zero mean value on K. If T = {K} is a collection of several
+elements K, we set
+                                                             !1
+                                            X                 2
+
+                             oscT (f, g) :=     oscK (f, g)2    ,
+                                                 K∈T
+and we omit the subscript when T = Th .
+
+2.6. Main results. Let u be the weak solution to (2.1) and let uh be any conforming finite
+element approximation solving (2.6). Let the equilibrated flux reconstruction σ h be prescribed
+by Definition 2.1 and define the local and global error estimators as
+                                                                 1
+                                                                    2
+                                                          X
+                                                                2
+(2.22)                  ηK := kσ h + ∇uh k0,K , η :=          ηK  .
+                                                                 K∈Th
+
+Recall finally the approximability factors σba and σ
+                                                   eba defined respectively by (2.7) and (2.11).
+Our main result on the error upper bound is the following.
+Theorem 2.3 (Upper bounds). The following global upper bound holds true:
+(2.23)                        |||u − uh |||1,k,Ω ≤ Cup (η + osc(f, g)) ,
+where
+                                      √
+(2.24)                     Cup := min( 2 + θ̃1 (σba ), 1 + θ̃2 (σba , σ
+                                                                      eba ))
+and
+                               v                 !                              !2
+                               u
+                                                                                              √
+                                         r                       r
+                               u 1         1               1         1
+(2.25)          0 ≤ θ̃1 (t) := t       +     + t2 +          +         + t2          + t2 −       2
+                                     2     4               2         4
+                                         p
+                             ≤ θ1 (t) := 2t + 2t2 ,
+together with
+                                           v                   !2
+                                           u           r
+                                           u 1           1
+(2.26)                  0 ≤ θ̃2 (t, t̃) := t         +     +t2    + t2 + t̃2 − 1
+                                                 2       4
+                                                        p
+                                         ≤ θ2 (t, t̃) := t + 2t2 + t̃2 .
+
+   Note that the bounds 0 ≤ θ̃1 (t) ≤ θ1 (t) and 0 ≤ θ̃2 (t, t̃) ≤ θ2 (t, t̃) in (2.25) and (2.26),
+respectively, are straightforward, so that the only estimate to prove is (2.23). This result is
+established in Propositions 3.4, 3.6, and 4.1.
+10              A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+Remark 2.4 (Upper bounds in the asymptotic regime). When σba → 0 and σ              eba → 0, the
+presence of θ̃2 in (2.24) implies that Cup → 1. This indeed happens in most configurations of
+practical interest when hp → 0 at fixed k, see (2.10) and (2.13) or (2.14). Thus, the a poste-
+riori error estimate (2.23) is asymptotically constant-free. Unfortunately, the approximation
+factors σba and σ eba cannot be computed explicitly. To circumvent this issue, we establish a
+computable estimate on σba in Theorem 2.7 below, to be used in conjunction with θ̃1 in (2.24).
+This will make the bound (2.23) guaranteed but, unfortunately, the computable bound on σba
+is in general too rough and leads to a large error overestimation. This is in particular reflected
+by the fact that this computable bound does not tend to zero as hp → 0 at fixed k in some cases.
+     Our main result on the error lower bound is as follows.
+Theorem 2.5 (Lower bounds). The following local lower bounds also hold true:
+(2.27)            ηK ≤ Clow,ωK |||u − uh |||1,k,ωK + C(κTK ) oscTK (f, g)         ∀K ∈ Th
+with
+                                                                  1             !
+                                                         khωK       2     khωK
+                         Clow,ωK := C(κTK ) 1 +                         +             ,
+                                                           p                p
+where C(κTK ) only depends on the shape-regularity parameter κTK of the mesh in the patch
+TK of elements sharing a vertex with K and where hωK is the diameter of the corresponding
+subdomain ωK .
+  In addition, the following global lower bound holds true:
+(2.28)                       η ≤ Clow |||u − uh |||1,k,Ω + C(κ) osc(f, g),
+where
+                                                             1          !
+                                                         kh    2     kh
+                               Clow := C(κ) 1 +                    +          ,
+                                                          p           p
+and C(κ) only depends on the shape regularity-parameter κ of the mesh.
+Remark 2.6 (p-robustness, k-robustness). Since the approximation factor σba defined in (2.7)
+is bounded independently of the mesh size h and polynomial degree p (taking vh = 0 in (2.7)),
+the same holds for Cup . Moreover, trivially, kh   p ≤ khΩ . Then, (2.23) and either (2.27)
+or (2.28) establish the equivalence of the error and the estimator independently of the mesh
+size h and polynomial degree p, leading in particular to polynomial-degree robustness in all
+regimes. More precisely, for any wavenumber k, there exists a constant C, independent of h
+and p, such that the effectivity index Cup η/|||u − uh |||1,k,Ω is bounded by C for any h and p;
+here C can depend on k and hΩ . Moreover, robustness with respect to the wavenumber k is
+achieved in the asymptotic regime where σba ≤ 1 (and kh       p ≤ 1), so that Cup and Clow,ωK or
+Clow are bounded independently of k, h, and p. Indeed, σba ≤ 1 (and kh      p ≤ 1), there exists a
+constant C, independent of k, h, and p, such that the effectivity index Cup η/|||u − uh |||1,k,Ω is
+bounded by C for any k, h, and p; here C is of order 1 for shape-regular meshes.
+  The local lower bound (2.27) is established in Proposition 4.5. Though (2.28) is easily
+obtained from (2.27) by summation over the mesh cells, we provide an estimate with a sharper
+constant in Proposition 4.6.
+  Crucially, for several configurations of interest, the upper bound of Theorem 2.3 can be
+turned into a guaranteed estimate in any regime starting from the unresolved one (on any
+                 A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                          11
+
+
+mesh Th and for any polynomial degree p) through the following computable upper bounds
+on the approximability factor σba .
+Theorem 2.7 (Computable bounds on σba ).
+  Case 1a) (Scattering by a non-trapping obstacle). Assume that Ω = Ω0 \ D, ΓA = ∂Ω0 ,
+and ΓD = ∂D, where Ω0 , D ⊂ Rd are two open, bounded, connected sets such that D is a
+proper subset of Ω0 and assume that the subset
+(2.29)        OΓD ,ΓA := {x0 ∈ Rd | (x − x0 ) · n ≤ 0 ∀x ∈ ΓD , (x − x0 ) · n > 0 ∀x ∈ ΓA }
+is nonempty (recall that n points outward Ω). Let
+(2.30)                         Cstab (Ω,
+                                      b Γb D ) :=      inf        Cstab (Ω,
+                                                                         b Γb D , x0 ),
+                                                    x0 ∈OΓD ,ΓA
+
+with
+                                    (                                                    )
+                                                                        |(x − x0 ) × n|2
+                                                         
+       Cstab (Ω,
+              b Γb D , x0 ) := 1     sup |x − x0 | + sup 2(x − x0 )·n +                     .
+                               hΩ    x∈Ω            x∈ΓA                  (x − x0 )·n
+Then, we have
+                                                                                  2  12
+(2.31)         σba ≤        (d − 1) + Cstab (Ω, ΓD )khΩ + (d − 1) + Cstab (Ω, ΓD )khΩ
+                                             b  b                          b  b               .
+
+   Case 1b) (Wave propagation in free space). Assume that Ω is convex and ΓD = ∅, so that
+OΓD ,ΓA = Ω. Let Cstab (Ω,
+                        b Γb D ) be defined as above. Then, we have
+
+                                                       b D )khΩ kh ,
+                                                              
+(2.32)                     σba ≤ Ci (κ) d + Cstab (Ω,b Γ
+                                                                 pβ
+where Ci (κ) is any approximation constant satisfying
+                                               h
+(2.33)               inf |v − vh |1,Ω ≤ Ci (κ) β |v|2,Ω              ∀v ∈ HΓ1D (Ω) ∩ H 2 (Ω),
+                    vh ∈Vh                    p
+and such that it only depends on the mesh regularity parameter κ; typically β = 0 or β = 1
+in (2.32) and (2.33).
+   Case 2a) (Interior problem). Assume that ΓA = ∅. Then
+                                                p
+                                                   λj
+(2.34)                            σba ≤ k max             ,
+                                          j∈N |λj − k 2 |
+
+where λj is the j-th eigenvalue of the Laplace operator in Ω with Dirichlet boundary conditions.
+   Case 2b) (Convex interior problem). Assume that ΓA = ∅ and that Ω is convex. Then
+                                                      k2
+                                                                
+                                                                   kh
+(2.35)                      σba ≤ Ci (κ) 1 +                          ,
+                                               minj∈N |λj − k 2 | pβ
+where Ci (κ) is any approximation constant satisfying (2.33).
+Remark 2.8 (Bounds of Theorem 2.7). In contrast to the a priori bound (2.10) which gives
+σba → 0 when hp → 0 with fixed k, our computable upper bounds on σba of Theorem 2.7 do
+not share this property in cases 1a) and 2a). Further work is needed to close this gap, and we
+leave it here as an open question.
+12               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+   The proof of Theorem 2.7 is carried out in Section 5. The estimates (2.34) and (2.35)
+follow from standard properties of spectral decomposition and we only sketch the proof at
+the beginning of Section 5. The more involved upper bounds (2.31) and (2.32) are respectively
+established in Sections 5.2 and 5.3.
+   Finally, the constant Cstab (Ω,
+                                b Γb D ) can be easily bounded when ΓA has a simple geometry
+(which is usually the case in scattering applications):
+
+Remark 2.9 (Constant Cstab (Ω,    b Γb D )). In the Case 1a) (resp. 1b) above, if Ω0 (resp. Ω) is
+a circle or a ball centered at x0 , then Cstab (Ω,
+                                                 b Γb D ) ≤ 3 . If Ω0 (resp. Ω) is a square centered
+                                 √                          2
+at x0 , then Cstab (Ω,
+                    b Γb D ) ≤ 3+√ 2 . Finally, if Ω0 (resp. Ω) is a cube centered at x0 , then
+                     √             2 2
+Cstab (Ω,
+       b Γb D ) ≤ 3+√ 3 .
+                   2 3
+
+  Similarly, several expressions for the constant Ci (κ) can be found in the literature [3, 10,
+37, 40], leading to (2.33) with β = 0:
+
+Remark 2.10 (Constant Ci (κ)). A more precise definition than (2.33) is
+
+                                        pβ                            |v − vh |1,Ω
+                            Ci (κ) :=             sup            inf               .
+                                        h v∈H 1 (Ω)∩H 2 (Ω)\{0} vh ∈Vh |v|2,Ω
+                                               ΓD
+
+
+The value of Ci (κ) can then be estimated by considering any interpolation operator. For any
+v ∈ HΓ1D (Ω) ∩ H 2 (Ω), we can define its P1 nodal interpolant Ih (v) ∈ Vh by
+
+                                    (Ih (v))(a) = v(a)          ∀a ∈ Vh .
+
+Then we have (with β = 0)
+                                                                |v − Ih (v)|1,Ω
+                               Ci (κ) ≤             sup                         ,
+                                          v∈H 1 (Ω)∩H 2 (Ω)\{0}     h|v|2,Ω
+                                              ΓD
+
+
+where Ci (κ) only depends on κ. In particular, following Theorem 1.1 of [3], we have Ci (κ) ≤
+3/κ if d = 2 and Ci (κ) ≤ 8/κ if d = 3. Furthermore, sharper estimates are available for the
+specific case of triangles when d = 2, and we refer the reader to [10, 37, 40]. In particular, for
+                                                                                                 √a
+mesh formed by isosceles right-angled triangles, we will employ the estimate Ci (κ) ≤ 0.493/ 2
+from [40].
+
+Remark 2.11 (Eigenvalues). Apart from very simple domain geometries, analytic expressions
+of the eigenvalues λj appearing in (2.34) and (2.35) are not available. However, guaranteed
+a posteriori error estimators can be employed to reliably estimate their value, and thus σba ,
+see [8, 9, 39] and the references therein. We also refer the reader to [11], where related
+arguments are employed in the context of least-squares discretizations.
+
+Remark 2.12 (Data oscillation). Actually, a slightly sharper upper bound than (2.23), with
+data oscillation integrated to the local error estimators, follows from (4.1) below. Also, upon
+modifying the treatment of the data f and g as in [27, 29], one could replace in oscK (f, g)
+in (2.20) the projections πhp and πehp by πhp+1 and π
+                                                    ehp+1 and gain an additional order for data
+oscillation in the upper bound (2.23). This is, however, not possible in the lower bounds (2.27)
+and (2.28). We do not present these extensions here for the clarity of exposition.
+               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                               13
+
+
+        3. Relation between the error and the dual norm of the residual
+  The aim of this section is to obtain lower and upper bounds
+                                                            on the error between u and
+                                                                                  0
+uh by dual residual norms. We define the residual R(uh ) ∈ HΓ1D (Ω)                   stemming from the
+weak formulation (2.1) by
+(3.1)     hR(uh ), vi := b(u − uh , v) = (f, v) + (g, v)ΓA − b(uh , v)         ∀v ∈ HΓ1D (Ω).
+We further introduce the residual norm
+                                                             |hR(uh ), vi|
+(3.2)                      kR(uh )k−1,Ω :=        sup                      .
+                                             v∈HΓ1 (Ω)\{0}      |v|1,Ω
+                                                  D
+
+Note that in virtue of (2.6), we have
+(3.3)                             hR(uh ), vh i = 0     ∀vh ∈ Vh .
+
+3.1. Global upper bounds. We start by an upper bound on the L2 (Ω)-norm using the
+approximation factor σba defined in (2.7). The proof follows the lines of Lemma 4.7 of [28]
+and employs the usual Aubin–Nitsche duality argument.
+Lemma 3.1 (L2 (Ω)-norm upper bound by the dual norm of the residual). We have
+(3.4)                           kku − uh k0,Ω ≤ σba kR(uh )k−1,Ω .
+Proof. We introduce ξ as the unique element of HΓ1D (Ω) such that b(w, ξ) = (w, u − uh ) for
+all w ∈ HΓ1D (Ω). Selecting the test function w = u − uh and using (3.1) and (3.3), we see that
+
+        kku − uh k20,Ω = khR(uh ), ξi = khR(uh ), ξ − ξh i ≤ kkR(uh )k−1,Ω |ξ − ξh |1,Ω
+for all ξh ∈ Vh . Hence, using (2.7) and its consequence (2.9) and recalling the definition of ξ,
+we have
+                                                      
+                  2
+       kku − uh k0,Ω ≤ kR(uh )k−1,Ω k inf |ξ − ξh |1,Ω ≤ σba kR(uh )k−1,Ω ku − uh k0,Ω ,
+                                         ξh ∈Vh
+
+and (3.4) follows.                                                                                  
+
+  We now record a useful quadratic inequality.
+Lemma 3.2 (Quadratic inequality). Assume that x ≥ 0 satisfies
+                                          ax2 ≤ c + bx,
+for some constants a, b, c > 0. Then we have
+                                                  r
+                                          b           b2
+                                      ax ≤ +             + ac.
+                                          2           4
+  With the help of Lemmas 3.1 and 3.2, we obtain an upper bound on the H 1 (Ω) semi-norm.
+Lemma 3.3 (H 1 (Ω) semi-norm upper bound by the dual norm of the residual). We have
+                                      r            !
+                                  1     1       2
+(3.5)              |u − uh |1,Ω ≤   +     + σba      kR(uh )k−1,Ω .
+                                  2     4
+14               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+Proof. Using the definition (2.2) of b, (3.1), and Lemma 3.1, we have
+                   |u − uh |21,Ω = Re b(u − uh , u − uh ) + k 2 ku − uh k20,Ω
+                                                                     2
+                                 ≤ kR(uh )k−1,Ω |u − uh |1,Ω + σba kR(uh )k2−1,Ω ,
+                                                                           2
+and (3.5) follows from Lemma 3.2 with a = 1, b = kR(uh )k−1,Ω , and c = σba kR(uh )k2−1,Ω .
+                                                                                       
+
+   We are now ready to establish global upper bounds in the energy norm. Our first estimate
+is explicit in terms of σba .
+Proposition 3.4 (First upper bound by the dual norm of the residual). We have
+                                            √
+                      |||u − uh |||1,k,Ω ≤ ( 2 + θ̃1 (σba ))kR(uh )k−1,Ω ,
+
+with θ̃1 defined in (2.25).
+Proof. Employing the definitions (2.2) and (3.1), we have
+               kku − uh k20,ΓA = − Im b(u − uh , u − uh ) ≤ kR(uh )k−1,Ω |u − uh |1,Ω ,
+and using Lemma 3.3, it follows that
+                                                 r                 !
+                                           1         1
+                       kku − uh k20,ΓA ≤     +         + (σba )2       kR(uh )k2−1,Ω .
+                                           2         4
+
+Hence, from (2.3) and (3.4)–(3.5), we infer that
+                                     r            !                   r                 !2 
+                                  1     1                     1            1
+ |||u − uh |||21,k,Ω ≤ (σba )2 +   +     + (σba )2 +           +            + (σba )2      kR(uh )k2−1,Ω ,
+                                  2     4                     2            4
+
+and the claim follows from the definition of θ̃1 .                                                            
+
+   Proposition 3.4 is√not completely satisfactory, since the asymptotic value for vanishing σba
+of the prefactor is 2. We now provide a sharper analysis that shows that the asymptotic
+constant can be brought to the optimal value of 1. Recall the definition (2.11) of σeba .
+Lemma 3.5 (L2 (ΓA )-norm upper bound by the dual norm of the residual). We have
+                                 1
+(3.6)                          k 2 ku − uh k0,ΓA ≤ σ
+                                                   eba kR(uh )k−1,Ω .
+Proof. We use again a duality argument. We define χ as the unique element of HΓ1D (Ω)
+such that b(w, χ) = (w, u − uh )ΓA for all w ∈ HΓ1D (Ω). Selecting the test function w =
+u − uh , employing the definition of the residual (3.1), and taking advantage of Galerkin’s
+orthogonality (3.3), we have
+         kku − uh k20,ΓA = kb(u − uh , χ) = khR(uh ), χ − χh i ≤ kkR(uh )k−1,Ω |χ − χh |1,Ω
+for all χh ∈ Vh . Then, recalling the above definition of χ and the definition (2.11) of σ
+                                                                                         eba , we
+obtain (3.6) by taking the infinimum over all χh ∈ Vh .                                        
+
+     Our second estimate is explicit in terms of the two constants σba and σ
+                                                                           eba :
+               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                                         15
+
+
+Proposition 3.6 (Second upper bound by the dual norm of the residual). We have
+                        |||u − uh |||1,k,Ω ≤ (1 + θ̃2 (σba , σ
+                                                             eba ))kR(uh )k−1,Ω ,
+
+where θ̃2 is defined in (2.26).
+Proof. The proof combines (3.4), (3.5), and (3.6).                                                            
+
+3.2. Local lower bounds. Define the local Sobolev space H?1 (ωa ) as
+                {v ∈ H 1 (ωa ) | ωa v = 0}
+                                R
+     1                                                                                        when a 6∈ ΓD ,
+   H? (ωa ) := 
+                 v ∈ H 1 (ωa ) | v = 0 on the part of ΓD where ψa 6= 0                        when a ∈ ΓD .
+We will now employ a localized dual norm of the residual from (3.1) that is defined for each
+a ∈ Vh by
+                                                                |hR(uh ), ψa vi|
+(3.7)                     kR(uh )k−1,a :=            sup                         ,
+                                              v∈H?1 (ωa )\{0}       |v|1,ωa
+recalling that ψa is the hat function associated with the vertex a ∈ Vh .
+   We record that there exists a (Poincaré or Poincaré–Friedrichs) constant CPF,a that depends
+only on the local shape-regularity parameter κTa := minK∈Ta κK such that
+(3.8)                      kvk0,ωa ≤ CPF,a ha |v|1,ωa            ∀v ∈ H?1 (ωa ),
+where ha := supx,y∈ωa |x − y| is the diameter of the patch subdomain ωa . When ωa is
+convex and a ∈ / ΓD , we have CPF,a = 1/π, and we refer the reader to [55] and the references
+therein for a discussion on the value of the constant CPF,a in the case of non-convex patches
+or patches around a Dirichlet boundary vertex. As observed in [7, 29], Leibniz’s rule in
+conjunction with (3.8) shows that
+(3.9)                    |ψa v|1,ωa ≤ Ccont,PF,a |v|1,ωa           ∀v ∈ H?1 (ωa ),
+where the constant Ccont,PF,a := 1 + CPF,a |ψa |1,∞,ωa ha only depends on κTa . We will also
+employ the trace inequality
+                                                     1
+(3.10)                   kvk0,∂ωa ∩ΓA ≤ Ctr,a ha2 |v|1,ωa          ∀v ∈ H?1 (ωa ),
+where the constant Ctr,a again only depends on κTa . Finally, we introduce for each vertex
+a ∈ Vh the local norm
+               |||v|||21,k,ωa := k 2 kvk20,ωa + kkvk20,∂ωa ∩ΓA + |v|21,ωa      ∀v ∈ H 1 (ωa ).
+  For all vertices a ∈ Vh , if v ∈ HΓ1D (Ω) with supp v ⊂ ωa , there exists a discrete function
+Qhp (v) ∈ Vh with supp(Qahp (v)) ⊂ ωa such that
+ a
+
+
+                                                                             2 ! 21
+                                                            kha         kha
+(3.11)             v − Qahp (v)   1,k,ωa
+                                           ≤ Cqi,a       1+     +                       |v|1,ωa ,
+                                                             p           p
+where the constant Cqi,a only depends on κTa . We can use a quasi-interpolation operator Qahp
+to achieve (3.11). The construction of such an operator is presented in Theorem 3.3 of [43] in
+two space dimensions. For three space dimensions, the corresponding operator is constructed
+in [34].
+16               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+Lemma 3.7 (Local lower bounds of the error by the dual norm of the residual). For all
+vertices a ∈ Vh , we have
+
+                                   kR(uh )k−1,a ≤ Clb,a |||u − uh |||1,k,ωa ,
+
+where Clb,a := min(Clb,hat,a , Clb,qi,a ) and
+                                                                                                      !1
+                                                        2                        2
+                                                                                CPF,a                  2
+                                                       Ctr,a
+                Clb,hat,a := Ccont,PF,a       1+     2           kha +       2              (kha )2        ,
+                                                    Ccont,PF,a              Ccont,PF,a
+                                                                             !1
+                                                                                2   2
+                                                          kha             kha
+                  Clb,qi,a := Ccont,PF,a Cqi,a      1+        +                         .
+                                                           p               p
+
+Proof. Let v ∈ H?1 (ωa ). From (2.4) and (3.1), we observe that
+
+(3.12)            |hR(uh ), ψa vi| = |b(u − uh , ψa v)| ≤ |||u − uh |||1,k,ωa |||ψa v|||1,k,ωa .
+
+Then, using (3.8), (3.9), and (3.10), we have
+
+                     |||ψa v|||21,k,ωa = k 2 kψa vk20,ωa + kkψa vk20,∂ωa ∩ΓA + |ψa v|21,ωa
+                                     ≤ k 2 kvk20,ωa + kkvk20,∂ωa ∩ΓA + |ψa v|21,ωa
+                                            2
+                                                k 2 h2a + Ctr,a
+                                                           2           2
+                                                                                  2
+                                     ≤ CPF,a                    kha + Ccont,PF,a   |v|1,ωa
+                                        2
+                                     = Clb,hat,a |v|21,ωa .
+
+   On the other hand, since Qahp (ψa v) ∈ Vh with supp(Qahp (ψa v)) ⊂ ωa , using Galerkin’s
+orthogonality (3.3) in (3.12) and (3.11) with (3.9), we have
+
+         |hR(uh ), ψa vi| ≤ |||u − uh |||1,k,ωa ψa v − Qahp (ψa v) 1,k,ω
+                                                                          a
+
+                                                       2 ! 12
+                                           kha      kha
+                          ≤ Cqi,a 1 +           +               |||u − uh |||1,k,ωa |ψa v|1,ωa
+                                             p       p
+                                                                      !1
+                                                               kha 2 2
+                                                             
+                                                     kha
+                          ≤ Ccont,PF,a Cqi,a 1 +         +                   |||u − uh |||1,k,ωa |v|1,ωa
+                                                      p          p
+                           = Clb,qi,a |||u − uh |||1,k,ωa |v|1,ωa .
+
+The expected result follows by combining the two bounds together with the definition (3.7)
+of the localized dual norm.                                                            
+
+
+         4. Bounds on the dual norm of the residual by equilibrated fluxes
+   In the previous section, we derived upper and lower bounds for the finite element error
+based on dual norms of the residual. These dual norms are not directly computable, as they
+are defined using a supremum over infinite-dimensional spaces. In this section, we use the
+technique of equilibrated flux construction to achieve guaranteed computable upper and lower
+bounds of these dual norms.
+                   A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                                  17
+
+
+4.1. Global upper bound. Recall the definitions (2.20) of the data oscillation, (2.22) of the
+error estimator η, (3.1) and (3.2) of the residual and its dual norm, and finally Definition 2.1
+of the equilibrated flux σ h .
+Proposition 4.1 (Upper bound on the dual norm of the residual). The following holds true:
+                                                            1
+                                                               2
+                                     X                      2
+(4.1)               kR(uh )k−1,Ω ≤       (ηK + oscK (f, g))     .
+                                                  K∈Th
+
+Proof. We first observe that since the hat functions form a partition of unity, we have
+                                 X
+                                      ψa (x) = 1     ∀x ∈ Ω.
+                                        a∈Vh
+
+The summation over all vertices a ∈ Vh in (2.18) together with the divergence and normal
+trace constraints in (2.17) lead to
+               ∇·σ h = πhp (f ) + k 2 uh in Ω, σ h ·n = − π
+                                                          ehp (g) + ikuh on ΓA .
+                                                                        
+
+Then, if v ∈ HΓ1D (Ω), we have
+ b(uh , v) = −k 2 (uh , v) − ik(uh , v)ΓA + (∇uh , ∇v)
+             = (πhp (f ), v) + (e                                          πhp (g) + ikuh , v)ΓA + (∇uh , ∇v)
+                                πhp (g), v)ΓA − (πhp (f ) + k 2 uh , v) − (e
+             = (πhp (f ), v) + (e
+                                πhp (g), v)ΓA − (∇·σ h , v) + (σ h ·n, v)ΓA + (∇uh , ∇v)
+                                πhp (g), v)ΓA + (σ h + ∇uh , ∇v).
+             = (πhp (f ), v) + (e
+It follows that
+        hR(uh ), vi = (f − πhp (f ), v) + (g − π                                πhp (g), v)ΓA − b(uh , v)
+                                               ehp (g), v)ΓA + (πhp (f ), v) + (e
+                    = (f − πhp (f ), v) + (g − π
+                                               ehp (g), v)ΓA − (σ h + ∇uh , ∇v).
+Since the restriction of πhp (v) to each mesh face F ⊂ ΓA belongs to Pp (F ), and v − πhp (v) has
+zero mean-value on each mesh cell K, we have
+            |(f − πhp (f ), v)K + (g − π
+                                       ehp (g), v)∂K∩∂ΓA |
+                                                    ehp (g), v − πhp (v))∂K∩ΓA |
+             = |(f − πhp (f ), v − πhp (v))K + (g − π
+                                                         ehp (g)k0,∂K∩ΓA kv − πhp (v)k0,∂K∩ΓA
+             ≤ kf − πhp (f )k0,K kv − πhp (v)k0,K + kg − π
+             ≤ oscK (f, g)|v|1,K ,
+where we used (2.21). The Cauchy–Schwarz inequality now implies (4.1).                                     
+  At this point, the upper bound
+                              √ (2.23) of Theorem 2.3 follows        from Propositions 3.4, 3.6,
+and 4.1 by setting Cup := min   2 + θ̃1 (σba ), 1 + θ̃2 (σba , σ
+                                                               eba ) and bounding (4.1) further by
+the triangle inequality.
+4.2. Local lower bound. We first introduce a residual with projected source terms
+(4.2)           hRh (uh ), vi := (πhp (f ), v) + (e
+                                                  πhp (g), v)ΓA − b(uh , v)     ∀v ∈ HΓ1D (Ω),
+where the original right-hand sides f and g have been respectively replaced by their element-
+wise and facewise L2 projections. We employ the same notation for the dual norms of Rh (uh )
+as for those of R(uh ).
+18                 A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+Lemma 4.2 (Data oscillations). We have
+                   kRh (uh )k−1,a ≤ kR(uh )k−1,a + C(κTa ) oscTa (f, g)              ∀a ∈ Vh ,
+where the constant C(κTa ) only depends on the shape-regularity paremeter of the elements in
+the patch Ta .
+Proof. Fix a vertex a ∈ Vh . For all v ∈ H?1 (ωa ), we have
+              hRh (uh ), ψa vi = hR(uh ), ψa vi − (f − πhp (f ), ψa v) − (g − π
+                                                                              ehp (g), ψa v)ΓA .
+Consequently, we infer that
+        |hRh (uh ), ψa vi|
+                                                                  ehp (g)k0,∂ωa ∩ΓA kψa vk0,∂ωa ∩ΓA
+        ≤ |hR(uh ), ψa vi| + kf − πhp (f )k0,ωa kψa vk0,ωa + kg − π
+                                                               ehp (g)k0,∂ωa ∩ΓA kvk0,∂ωa ∩ΓA ,
+        ≤ |hR(uh ), ψa vi| + kf − πhp (f )k0,ωa kvk0,ωa + kg − π
+and we conclude using a similar estimate as in (2.21) patchwise.                                           
+
+   In the next lemma, we observe following [7, Theorem 7], [29, Remark 3.15], or [30, Corol-
+lary 3.6] that the dual norms of the residual can be characterized using “continuous versions”
+of the minimization problems defining the equilibrated fluxes σ ah . Recall that Γa is the
+boundary ∂ωa without those faces of ΓD sharing the vertex a.
+Lemma 4.3 (Dual characterization). We have
+(4.3)                        kRh (uh )k−1,a =        min          kτ a + ψa ∇uh k0,ωa ,
+                                                τ a ∈H(div,ωa )
+                                                ∇·τ a =da in ωa
+                                                τ a ·n=ba on Γa
+
+where ba and da are defined in (2.15).
+Proof. We introduce ra as the unique element of H?1 (ωa ) such that
+                             (∇ra , ∇v)ωa = hRh (uh ), ψa vi           ∀v ∈ H?1 (ωa ).
+Let v ∈ H?1 (ωa ). The definitions (2.15) and (4.2) together with the identity ∇(ψa v) =
+ψa ∇v + v∇ψa show that
+                   hRh (uh ), ψa vi = (da , v)ωa − (ba , v)∂ωa ∩ΓA − (ψa ∇uh , ∇v)ωa ,
+and therefore
+           (∇ra , ∇v)ωa = (da , v)ωa − (ba , v)∂ωa ∩ΓA − (ψa ∇uh , ∇v)ωa                  ∀v ∈ H?1 (ωa ).
+Thus, σ a := − (∇ra + ψa ∇uh ) ∈ H(div, ωa ) satisfies ∇·σ a = da and σ a ·n = ba on Γa as
+well as
+             (σ a , v)ωa − (ra , ∇·v)ωa = −(ψa ∇uh , v)ωa ∀v ∈ H ΓA (div, ωa ),
+           
+                          (∇·σ a , v)ωa = (da , v)ωa        ∀v ∈ H?1 (ωa ),
+so that σ a is the unique minimizer in the right-hand side of (4.3). Then, the conclusion
+follows since we have kRh (uh )k−1,a = |ra |1,ωa = kσ a + ψa ∇uh k0,ωa .               
+
+  The following key estimate directly follows from [7, Theorem 7] in two space dimensions
+and [30, Corollaries 3.3 and 3.8] in three space dimensions.
+               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                           19
+
+
+Lemma 4.4 (Stability of discrete minimization). For every vertex a ∈ Vh , we have
+                 kσ ah + ψa ∇uh k0,ωa ≤ Cst,a         min          kτ a + ψa ∇uh k0,ωa ,
+                                                 τ a ∈H(div,ωa )
+                                                 ∇·τ a =da in ωa
+                                                 τ a ·n=ba on Γa
+
+where Cst,a only depends on κTa .
+  The following proposition gathers intermediate results established throughout Sections 3
+and 4 and proves the local lower bound (2.27) of Theorem 2.5. We denote by VK the set of
+vertices of the mesh cell K ∈ Th .
+Proposition 4.5 (Local lower bound). We have
+               ηK ≤ Clow,ωK |||u − uh |||1,k,ωK + C(κTK ) oscTK (f, g)          ∀K ∈ Th ,
+where
+                                Clow,ωK := (d + 1) max Cst,a Clb,a .
+                                                     a∈VK
+
+Proof. Combining Lemmas 3.7, 4.2, 4.3, and 4.4, we infer that
+(4.4)     kσ ah + ψa ∇uh k0,ωa ≤ Cst,a Clb,a |||u − uh |||1,k,ωa + Cst,a C(κTa ) oscTa (f, g).
+Since                                     X
+                                  ηK ≤          kσ ah + ψa ∇uh k0,ωa
+                                         a∈VK
+and as each K ∈ Th has (d + 1) vertices and the neighboring elements have a similar diameter,
+the assertion follows.                                                                    
+   Finally, the following estimate is obtained by summation of the local lower bounds (4.4)
+established in the proof of Proposition 4.5 and proves the global lower bound (2.28) of The-
+orem 2.5:
+Proposition 4.6 (Global lower bound). We have
+                             η ≤ Clow |||u − uh |||1,k,Ω + C(κ) osc(f, g),
+where
+                                  Clow := (d + 1) max Cst,a Clb,a .
+                                                    a∈Vh
+
+Remark 4.7 (Computable lower bound). Lemma 3.7 shows that Clb,a ≤ Clb,hat,a , where the
+constant Clb,hat,a is fully computable. Since we can compute an upper bound for Cst,a , see
+[29, Lemma 3.23], we are able to provide a fully computable lower bound for the error.
+
+                            5. Preasymptotic error estimates
+   In this section, we establish the results stated in Theorem 2.7. We only detail the proof
+for Cases 1a) and 1b), as the other cases (related to the interior problem) easily follow from
+standard properties of spectral decomposition and the regularity shift
+                                         |φ|2,Ω ≤ k∆φk0,Ω ,
+for all φ ∈ H01 (Ω) with ∆φ ∈ L2 (Ω), which is valid when Ω a convex polytope, see [32] for
+instance. The aim of this section is thus to prove the bounds (2.31) and (2.32) of Theorem 2.7.
+20              A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+5.1. A stability estimate in L2 (Ω). Under the assumptions of Case 1a) or 1b), the cor-
+nerstone of the analysis is a stability estimate that we establish hereafter. Similar upper
+bounds are available in [33, 42] for the setting considered here, and we refer the reader to
+[12, 13, 51] for more complex geometries. However, these estimates are not as sharp as possible
+and/or the constant Cstab (Ω,
+                            b Γb D , x0 ) is not computable, since they have been derived having
+a priori error estimation (or simply, stability analysis) in mind. We provide here sharper,
+fully-computable estimates.
+Lemma 5.1 (L2 (Ω) stability estimate). Let Ω = Ω0 \ D, ΓA = ∂Ω0 , and ΓD = ∂D, where
+Ω0 , D ⊂ Rd are two open, bounded, and connected sets such that D is a proper subset of Ω0 .
+Assume that the subset OΓD ,ΓA defined in (2.29) is nonempty. For all φ ∈ L2 (Ω), let the
+(adjoint) solution u?φ ∈ HΓ1D (Ω) solve (2.8), i.e., b(w, u?φ ) = (w, φ) for all w ∈ HΓ1D (Ω). Then,
+we have
+                                                                   
+(5.1)                  k 2 ku? k0,Ω ≤ (d − 1) + Cstab (Ω,
+                             φ
+                                                        b Γ b D )khΩ kφk0,Ω ,
+
+with Cstab (Ω,
+            b Γb D ) is defined in (2.30).
+
+Proof. Let x0 ∈ OΓD ,ΓA , i.e., we have
+                        (x − x0 )·n ≤ 0 ∀x ∈ ΓD   (x − x0 )·n > 0 ∀x ∈ ΓA .
+Let us set y(x) := x − x0 , y τ := y − (y·n)n, ∇τ u?φ := ∇u?φ − (∇u?φ ·n)n. In strong form,
+the (adjoint) solution u?φ is such that
+                                    2 ?        ?
+                                −k uφ − ∆uφ = φ in Ω,
+                                              u?φ = 0 on ΓD ,
+                                  ∇u?φ ·n + iku?φ = 0 on ΓA .
+                               
+
+The key idea of the proof is to multiply the first equation by the test function w := y·∇u?φ
+(here · denotes the complex conjugate) and employ integration by parts techniques. Let us
+point out that since Ω is a polytopal domain and ΓD and ΓA are well separated, we have
+         3
+u?φ ∈ H 2 +ε (Ω) for some ε > 0, and therefore u?φ and w are sufficiently smooth to allow the
+operations performed hereafter (see in particular Section 3.3 of [33]).
+   First, applying Green’s formula, we have
+                  Z                   Z                                Z
+                 2     ?                2           ? 2     2  ? 2       2
+       2 Re −k        uφ y·∇uφ?    = −k      y·∇|uφ | = dk kuφ k0,Ω − k       |u?φ |2 y·n,
+                    Ω                         Ω                                 ∂Ω
+where we used the fact that ∇·y = d. Recalling Rellich’s identity
+                  Z                                         Z
+                                     ?                ? 2
+             2 Re              ?
+                       ∇(y·∇uφ )·∇uφ = −(d − 2)|uφ |1,Ω +         |∇u?φ |2 y·n,
+                         Ω                                           ∂Ω
+which can be obtained by integration by parts (see [33, proof of Proposition 3.3] for instance),
+we have
+                    Z                
+                             ?      ?
+              2 Re − ∆uφ y·∇uφ
+                     ZΩ                           Z
+                            ?           ?            ∇u?φ ·n y·∇u?φ
+                                                             
+               = 2 Re ∇uφ ·∇(y·∇uφ ) − 2 Re
+                      Ω                            Ω
+                                    Z                      Z
+                           ? 2              ? 2
+                                                                ∇u?φ ·n y·∇u?φ .
+                                                                       
+               = −(d − 2)|uφ |1,Ω +      |∇uφ | y·n − 2 Re
+                                        ∂Ω                     ∂Ω
+                    A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                                                                21
+
+
+It follows that
+            Z              Z
+                  ?                                  −k 2 u?φ − ∆u?φ y·∇u?φ
+                                                                    
+        2 Re φy·∇uφ = 2 Re
+                Ω                      Ω
+                                = dk ku?φ k20,Ω − (d − 2)|u?φ |21,Ω
+                                          2
+                                          Z                        Z                                 Z
+                                      2
+                                                   |u?φ |2 y·n +           |∇u?φ |2 y·n − 2 Re              ∇u?φ ·n y·∇u?φ .
+                                                                                                                   
+                                 −k
+                                              ∂Ω                    ∂Ω                               ∂Ω
+We now simplify the boundary term as
+       Z                        Z
+ B :=      |∇u?φ |2 y·n − 2 Re     (∇u?φ ·n)y·∇u?φ
+       Z∂Ω                 Z ∂Ω                         Z
+                 ? 2
+     =     |∇τ uφ | y·n −        |∇u?φ ·n|2 y·n − 2 Re      (∇u?φ ·n)y τ ·∇τ u?φ
+       Z∂Ω                 Z∂Ω                    Z      ∂Ω
+                                                                           Z                    
+                 ? 2                 ?    2                ? 2                      ?          ?
+     =     |∇τ uφ | y·n −        |∇uφ ·n| y·n −        |ikuφ | y·n + 2 Re        ikuφ y τ ·∇τ uφ
+        ΓA                   ΓD                     ΓA                        ΓA
+       Z                       Z                     Z                     
+                 ? 2         2       ? 2                        ?         ?
+     ≥     |∇τ uφ | y·n − k        |uφ | y·n + 2 Re         ikuφ y τ ·∇τ uφ ,
+           ΓA               ΓA                   ΓA
+where we used that ∇τ uφ = 0 on ΓD , ∇uφ ·n = −iku?φ on ΓA , and y·n ≤ 0 on ΓD . We now
+                       ?               ?
+
+have
+                           Z                                           Z
+                    2 Re       φy·∇u?φ ≥ dk 2 ku?φ k0,Ω +                    |∇τ u?φ |2 y·n − (d − 2)|u?φ |21,Ω
+                           Ω                                               ΓA
+                                                             Z                          Z
+                                                    − 2k 2         |u?φ |2 y·n + 2 Re       iku?φ y τ ·∇τ u?φ ,
+                                                             ΓA                             ΓA
+that we can rewrite as
+                   Z
+       2  ? 2
+     dk kuφ k0,Ω +     |∇τ u?φ |2 y·n
+                           ΓA
+                Z                                                      Z                                  Z                           
+       ≤ 2 Re        φy·∇u?φ + (d − 2)|u?φ |21,Ω + 2k 2                         |u?φ |2 y·n + 2 Re ik              u?φ y τ ·∇τ u?φ
+                Ω                                                          ΓA                                 ΓA
+                                                                       Z                         Z
+       ≤ 2 Re(φ, y·∇u?φ ) + (d − 2)|u?φ |21,Ω + 2k 2                          |u?φ |2 y·n + 2k           |u?φ ||∇τ u?φ ||y τ |.
+                                                                         ΓA                       ΓA
+At this point, since y·n > 0 on ΓA , we use the inequality
+                           2k|u?φ ||∇τ u?φ ||y τ | = 2k|u?φ ||∇τ u?φ ||y × n|
+                                                                        
+                                                          |y × n| ?                √
+                                                                    |uφ | |∇τ u?φ | y·n
+                                                                                       
+                                                   =2 k √
+                                                              y·n
+                                                                 |y × n|2 ? 2
+                                                         ≤ k2            |uφ | + |∇τ u?φ |2 y·n,
+                                                                   y·n
+and infer that
+                                                                                                             |y × n|2
+                                                                                        Z                               
+        dk 2 ku?φ k20,Ω ≤ 2 Re(φ, y·∇u?φ ) + (d − 2)|u?φ |21,Ω + k 2                             2y·n +                      |u?φ |2
+                                                                       ΓA                                      y·n
+                        ≤ 2λ(x0 )kφk0,Ω |uφ |1,Ω + (d − 2)|uφ |1,Ω + k 2 µ(x0 )ku?φ k20,ΓA
+                                           ?                   ? 2
+
+                        ≤ λ(x0 )2 kφk20,Ω + (d − 1)|u?φ |21,Ω + k 2 µ(x0 )ku?φ k20,ΓA ,
+22                A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+where, recalling that y = x − x0 , we have set
+                                                                                 |(x − x0 ) × n|2
+                                                                                                       
+          λ(x0 ) := sup |x − x0 |,         µ(x0 ) := sup          2(x − x0 )·n +                            .
+                       x∈Ω                             x∈ΓA                        (x − x0 )·n
+Moreover, we have
+                  |u?φ |21,Ω = Re b(u?φ , u?φ ) + k 2 ku?φ k20,Ω ≤ kφk0,Ω ku?φ k0,Ω + k 2 ku?φ k20,Ω
+and
+                              kku?φ k20,ΓA = − Im b(u?φ , u?φ ) ≤ kφk0,Ω ku?φ k0,Ω .
+It follows that
+                   k 2 ku?φ k20,Ω ≤ λ(x0 )2 kφk20,Ω + ((d − 1) + kµ(x0 ))kφk0,Ω ku?φ k0,Ω .
+Lemma 3.2 with a = k 2 , b = (d − 1) + kµ(x0 )kφk0,Ω , and c = λ(x0 )2 kφk20,Ω shows that
+                                          s                                      
+                                                                 2
+                      (d − 1) + kµ(x0 )        (d − 1) + kµ(x0 )
+   k 2 ku?φ k0,Ω ≤                      +                           + k 2 λ(x0 )2  kφk0,Ω
+                               2                        2
+
+                     ≤ ((d − 1) + k (λ(x0 ) + µ(x0 ))) kφk0,Ω .
+Then (5.1) follows since Cstab (Ω,
+                                b Γb D ) = inf x ∈O
+                                                0   ΓD ,ΓA
+                                                           (1/hΩ )(λ(x0 ) + µ(x0 )).                           
+
+5.2. A bound on σba for scattering by a non-trapping obstacle (Case 1a)). We prove
+the bound (2.31) from Theorem 2.7. Observe first that
+                                                    |u?φ − vh |1,Ω                      |u?φ |1,Ω
+(5.2)               σba = k          sup      inf                    ≤k        sup                  .
+                              φ∈L2 (Ω)\{0} vh ∈Vh      kφk0,Ω             φ∈L2 (Ω)\{0} kφk0,Ω
+
+Then, we consider an arbitrary φ ∈ L2 (Ω) and the associated solution u?φ ∈ HΓ1D (Ω). Selecting
+the test function v = u?φ in (2.8) and considering the real part of the equality, we see that
+
+                                      |u?φ |21,Ω = Re(φ, u?φ ) + k 2 ku?φ k20,Ω .
+Hence, employing (5.1), we have
+                                  k2           ε
+                  k 2 |u?φ |21,Ω ≤   kφk20,Ω + 2 k 4 ku?φ k20,Ω + k 4 ku?φ k20,Ω
+                                  2ε
+                                             2k
+                                                                             2 
+                                ≤  F (ε) + (d − 1) + Cstab (Ω, ΓD )khΩ
+                                                                b b                kφk20,Ω
+
+for all ε > 0 with
+                             k2       ε                            2
+                           F (ε) =
+                                + 2 (d − 1) + Cstab (Ω,   b Γ
+                                                            b D )khΩ .
+                             2ε 2k
+Then, considering the equation F 0 (ε) = 0, we see that the minimum of F is achieved for
+                                                            k2
+                                      ε? =                                      ,
+                                             (d − 1) + Cstab (Ω,
+                                                              b Γb D )khΩ
+and
+                                                                    
+                               F (ε? ) = (d − 1) + Cstab (Ω,
+                                                          b Γb D )khΩ .
+               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                             23
+
+
+
+
+              √                                   √                                  √
+         h=       2 × 2/3                    h=       2 × 1/2                   h=       2 × 2/5
+
+           Figure 2. Cartesian meshes for the plane wave problem of Section 6.1
+
+We thus obtain that
+                                                                            2 
+   2 ? 2
+ k |uφ |1,Ω ≤    (d − 1) + Cstab (Ω, ΓD )khΩ + (d − 1) + Cstab (Ω, ΓD , x0 )khΩ
+                                  b  b                          b  b                 kφk20,Ω ,
+
+for all φ ∈ L2 (Ω), and (2.31) follows from (5.2).
+5.3. A bound on σba for wave propagation in free space (Case 1b)). We prove here
+the estimate (2.32) of Theorem 2.7. We thus consider the case where ΓD = ∅ and Ω is convex.
+In this case (see [15]), u?φ ∈ H 2 (Ω). Using (2.33), we observe that
+                                             |u?φ − vh |1,Ω             h
+                                                                                           ?
+                                                                                      |uφ |2,Ω
+(5.3)        σba = k        sup      inf                      ≤ kCi (κ) β   sup                .
+                       φ∈L2 (Ω)\{0} vh ∈Vh      kφk0,Ω                 p φ∈L2 (Ω)\{0} kφk0,Ω
+We can view u?φ as the unique solution to
+                        (∇v, ∇u?φ ) − ik(v, u?φ )ΓA = (v, fe)         ∀v ∈ HΓ1D (Ω),
+with fe = φ + k 2 u?φ . Then, Theorem 3.2 of [15] states that u?φ ∈ H 2 (Ω) with
+                                              |u?φ |2,Ω ≤ kfek0,Ω .
+Then, (5.1) shows that
+                                                               
+                              |u?φ |2,Ω ≤ d + Cstab (Ω,
+                                                     b Γb D )khΩ kφk0,Ω ,
+
+and (2.32) follows from (5.3).
+
+                                   6. Numerical experiments
+  We present here two numerical experiments illustrating Theorems 2.3, 2.5, and 2.7.
+6.1. Plane wave in free space. We consider problem (1.1) in the square Ω = (−1, 1)2 with
+ΓD = ∅ and ΓA = ∂Ω. We fix the angle ν := π/3, set d := (cos ν, sin ν), and define the plane
+wave ξν (x) := eikd·x , x ∈ Ω. We remark that ξν is a homogeneous solution. The problem is
+thus to find u such that
+                                  −k 2 u − ∆u = 0 in Ω,
+                               
+(6.1)
+                                 ∇u·n − iku = g on ∂Ω,
+where g = ∇ξν ·n − ikξν on ∂Ω. The unique solution is the plane wave u = ξν .
+24                A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+   We consider different values of the wavenumber k. In each case, we discretize problem (6.1)
+with meshes based on Cartesian grids (see Figure 2) with different sizes h. The mesh sizes are
+                                 kh
+selected so that the condition 2πp   ≤ 1 always holds true. For all meshes and wavenumbers,
+we compute the relative estimators (the factor 100 allows one to read the relative errors as
+percentages)
+                                               η
+                           Eest := 100 ·                eest := cup Eest ,
+                                                      , E
+                                         |||u|||1,k,Ω
+where, following (2.25) of Theorem 2.3 and (2.32) of Theorem 2.7 (here d = 2, β = 0)
+                      v                     !                      !2
+                      u       r                      r
+                      u 1       1               1      1                   2
+(6.2a)         cup := t     +             2
+                                  + (cba ) +      +      + (cba )2    + cba ,
+                          2     4               2      4
+(6.2b)            cba := ci (2 + cstab khΩ ) kh
+with                                                   √
+                                   √                3+ 2             0.493
+                             hΩ = 2 2,      cstab := √ , ci := √ ,
+                                                     2 2                  2
+see Remarks 2.9 and 2.10. E  eest is the relative percentage form of the guaranteed version of
+                                                                                √
+the upper bound (2.23), where Cup is bounded from above by cup = 2 + θ̃1 (cba ); Eest is the
+relative percentage form of the constant-free equilibrated error estimator η given by (2.22),
+without the prefactor Cup or cup . According to our theoretical results, 1) Eest and E  eest are
+p-robust; 2) Eest gives a guaranteed upper bound; and 3) cba as defined in (6.2b) tends to 0,
+             e
+but unfortunately only as h → 0 and not as p → ∞. Furthermore, as the analytical solution
+is known, we also introduce the relative percentage errors
+                             |||u − uh |||1,k,Ω                 |||u − Ph (u)|||1,k,Ω
+               Efem := 100 ·                     , Eba := 100 ·                       ,
+                                 |||u|||1,k,Ω                         |||u|||1,k,Ω
+where the best approximation Ph (u) ∈ Vh to u is numerically computed by solving
+     k 2 (Ph (u), vh ) + k(Ph (u), vh )ΓA + (∇(Ph (u)), ∇vh ) = k 2 (u, vh ) + k(u, vh )ΓA + (∇u, ∇vh )
+for all vh ∈ Vh . The behavior of Efem , Eba , Eest , and Eeest for polynomial degrees p = 1, 2,
+and 4 is respectively presented in Figures 3, 4, and 5. In addition, Tables 1, 2, and 3 present
+the effectivity indices Eest /Efem and Eeest /Efem of the prefactor-free and guaranteed relative
+estimators Eest and Eest , respectively.
+                       e
+   At fixed wavenumber k, the prefactor-free estimator Eest is reliable and efficient for the
+error Efem up to a constant independent of the mesh size h and polynomial degree p, so that
+the values of Eest follow those of Efem up to effectivity indices independent of h and p. For
+instance for the wavenumber k = 20π, where the results cover the unresolved and resolved
+regimes, see above, the effectivity indices of Eest range between 0.11 and 1.00. Also, for fixed
+wavenumber k and mesh size h, the effectivity index actually improves and approaches √         the
+optimal value of one for higher values of p: for instance for k = 10π and h = 2 2/128, the
+effectivity indices respectively read 0.20, 0.93, and 1.00 for p = 1, 2, and 4. Unfortunately,
+Eest can severely underestimate Efem . The underestimation becomes more pronounced as the
+wavenumber k gets higher, which can be seen in Figures 3–5 and Tables 1–3, see in particular
+Table 2, where the√ effectivity index for p = 2 and k = 60π drops      to 0.07 on a rather refined
+                                                                    kh
+mesh with h = 2 2/256, falling into the resolved regime with 2πp        ≈ 0.17. This can happen
+in the preasymptotic regime σba > 1, since the above reliability and efficiency of Eest , though
+                                  A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                                                25
+
+
+                           103                                                                103
+                                   Efem             E                                                         Efem
+     Relative error (%)
+                                                    eest
+
+
+
+
+                                                                        Relative error (%)
+                           102                                                                102                          E
+                                                                                                                           eest
+                                                           Eba
+                           101                                                                101
+                                   Eest                                                             Eest
+
+                           100                                                                100          Eba
+
+                          10−1                                                               10−1
+                                 100          10−1    10−2       10−3                                      10−1        10−2       10−3
+                                                 h (k = π)                                                        h (k = 4π)
+                           103                                                                103
+                                              Eba
+                                                    Efem      E
+                                                              eest
+                                                                                                                  Eba             E
+     Relative error (%)
+
+
+
+
+                                                                        Relative error (%)
+                                                                                                                        Efem      eest
+                           102                                                                102
+
+
+                           101         Eest                                                   101      Eest
+
+
+                           100                                                                100
+                                       10−1         10−2         10−3                               10−1           10−2           10−3
+                                                h (k = 10π)                                                      h (k = 20π)
+
+                          Figure 3. Behaviors of the estimated and analytical errors for the plane wave
+                          test case of Section 6.1 with P1 elements
+
+
+robust with respect to h and p, is not robust with respect to k. In accordance with the
+theory, though, the effectivity index Eest /Efem indeed approaches the optimal value of one in
+the asymptotic regime.
+   The relative estimator E   eest indeed gives a guaranteed upper bound on the finite element
+error Efem in all situations. Its effectivity index can unfortunately reach very high values.
+Although it decreases rather swiftly with mesh refinement for P1 elements, see Table 1, we
+were not able to design the upper bound (2.32) on σba to be sharp for p > 1: we only employ
+it with β = 0 which means that cba does not decrease with increasing polynomial degree p
+(cf. the asymptotic behavior of σba with respect to both h and p in (2.10) where ε = 1 can be
+taken here). Consequently, the effectivity indices of E   eest are relatively poor for higher-order
+elements in Tables 2 and 3, and, moreover, only improve with decreasing the mesh size h
+but not with increasing the polynomial degree p. We also see from Table 1 when √        k = π that
+asymptotically, the effectivity index of the guaranteed estimator E     eest is close to 2 ≃ 1.41,
+which is in agreement with (2.25). Recall that theoretically, this is remedied by the use of
+the constant 1 + θ̃2 (σba , σ
+                            eba ) in (2.26). In practice, however, we do not have a computable
+estimate on σeba .
+26                               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+                                            k=π               k = 4π                           k = 10π         k = 20π
+                                  h
+                                  √       Eest E
+                                               eest         Eest E eest                      Eest    E
+                                                                                                     eest    Eest    E
+                                                                                                                     eest
+                                 2√2/8    0.78 7.38         0.36 45.55                       0.28 219.62     0.16 502.52
+                                 2√2/16   0.94 4.80         0.27 17.18                       0.36 137.48     0.21 314.17
+                                 2√2/32   1.01 3.01         0.31 10.07                       0.30 57.24      0.35 265.17
+                                 2√2/64   1.02 2.05         0.52 8.48                        0.19 18.42      0.29 112.57
+                                 2√2/128 1.03 1.64          0.77 6.65                        0.20    9.84    0.19 36.61
+                                 2√2/256 1.03 1.51          0.94 4.43                        0.36    8.89    0.12 11.60
+                                 2√2/512 1.03 1.47          1.01 2.81                        0.61    7.79    0.19    9.27
+                                 2√2/1024 1.03 1.46         1.02 1.96                        0.85    5.76    0.36    8.81
+                                 2 2/2048 1.03 1.46         1.03 1.61                        0.97    3.70    0.61    7.76
+                          Table 1. Effectivity indices of the asymptotical and guaranteed error estima-
+                          tors in the plane wave test case of Section 6.1 with P1 elements
+
+
+                           103     Efem                                                       103
+                                                                                                               Efem
+                           102                                                                102
+     Relative error (%)
+
+
+
+
+                                                                        Relative error (%)
+
+                                                   Eba    E
+                                                          eest
+                                                                                                                       Eba     E
+                                                                                                                               eest
+
+                           101                                                                101
+                                   Eest                                                              Eest
+                           100                                                                100
+
+                          10−1                                                               10−1
+
+                          10−2                                                               10−2
+                                  10−1          10−2             10−3                               10−1         10−2          10−3
+                                            h (k = 10π)                                                      h (k = 20π)
+
+                           103                   Efem                                         103                     E
+                                                                                                                      eest
+                                                             E
+                                                                        Relative error (%)
+     Relative error (%)
+
+
+
+
+                                                             eest
+                                                                                                                             Eba
+                           102                                                                102
+                                                                                                                               Efem
+                                                          Eba
+                           101                                                                101
+                                          Eest                                                              Eest
+                           100                                                                100
+
+                                           10−2                  10−3                                       10−2               10−3
+                                            h (k = 40π)                                                      h (k = 60π)
+
+                          Figure 4. Behaviors of the estimated and analytical errors for the plane wave
+                          test case of Section 6.1 with P2 elements
+                                 A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                                                27
+
+                                       k = 10π             k = 20π                           k = 40π              k = 60π
+                             h
+                             √       Eest E  eest        Eest    E
+                                                                 eest                     Eest     Eeest       Eest     Eeest
+                            2√2/32   0.19 46.58          0.22 213.82                      0.46 1753.21         0.12 1014.61
+                            2√2/64   0.55 66.32          0.11 54.52                       0.22 424.74          0.15 658.57
+                            2√2/128 0.93 56.13           0.32 75.82                       0.10    91.05        0.17 359.92
+                            2√2/256 1.00 30.36           0.79 94.49                       0.17    79.18        0.07    70.88
+                            2√2/512 1.00 15.57           0.98 58.91                       0.55 129.81          0.19 102.77
+                            2 2/1024 1.00 8.12           1.00 30.30                       0.93 111.08          0.61 162.98
+                         Table 2. Effectivity indices of the asymptotical and guaranteed error estima-
+                         tors in the plane wave test case of Section 6.1 with P2 elements
+
+
+                                                                                                          Efem
+                          101                                                              101
+
+
+                                                                     Relative error (%)
+    Relative error (%)
+
+
+
+
+                                  Efem                                                                                          E
+                                                                                                                    Eba
+                                                                                                                                eest
+
+                         10−1            Eba           E
+                                                       eest                               10−1       Eest
+                                  Eest
+                         10−3                                                             10−3
+
+                         10−5                                                             10−5
+
+                                10−1.5    10−2      10−2.5                                       10−1.5        10−2      10−2.5
+                                         h (k = 10π)                                                          h (k = 20π)
+
+                                                                                                                                 E
+                                                                                                                                 eest
+                                                                                                                   Efem
+    Relative error (%)
+
+
+
+
+                                                                     Relative error (%)
+
+
+
+
+                          102             Efem                                             102
+                                                              E
+                                                              eest
+                                                                                                                          Eba
+                                                 Eba
+
+                          100 E                                                            100              Eest
+                               est
+
+
+
+                         10−2                                                             10−2
+
+                                10−1.5    10−2      10−2.5                                       10−1.5        10−2      10−2.5
+                                         h (k = 40π)                                                          h (k = 60π)
+
+                         Figure 5. Behaviors of the estimated and analytical errors for the plane wave
+                         test case of Section 6.1 with P4 elements
+
+6.2. Scattering by a non-trapping obstacle. We now consider the scattering of a plane
+wave by an obstacle. This problem consists in finding u such that
+                             
+                              −k 2 u − ∆u = 0 in Ω,
+(6.3)                                     u = 0 on ΓD ,
+                                ∇u·n − iku = g on ΓA ,
+                             
+28            A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+                      k = 10π              k = 20π             k = 40π             k = 60π
+             √h     Eest    E            Eest    E           Eest    E          Eest     E
+                            eest                 eest                eest                 eest
+            2√2/32 0.95 227.91           0.24 224.79         0.10 376.03        0.30 2548.49
+            2√2/64 0.99 119.14           0.92 438.82         0.12 234.70        0.11 451.99
+            2√2/128 1.00 60.35           0.99 236.00         0.83 787.63        0.23 486.20
+            2√2/256 1.00 30.54           1.00 119.27         0.99 469.50        0.94 1000.73
+            2 2/512 1.00 15.58           1.00 60.06          1.00 237.14        1.00 530.32
+       Table 3. Effectivity indices of the asymptotical and guaranteed error estima-
+       tors in the plane wave test case of Section 6.1 with P4 elements
+
+
+where again g = ∇ξν ·n − ikξν with ξν given in Section 6.1. The computational domain is
+constructed such that Ω = Ω0 \ D, ΓD = ∂D, and ΓA = ∂Ω0 , where Ω0 = (−1, 1)2 and
+                                                            
+                                               1
+                         D = x ∈ Ω 2|x1 | − < x2 < |x1 | ,
+                                               2
+see the left panel of Figure 6. We see that we have x · n ≤ 0 on ΓD and x · n > 0 on ΓA , so
+that this setting enters Case 1a) of Theorem 2.7 with x0 = (0, 0).
+   We select the wavenumbers k = 2π and 10π and employ polynomials of degree p = 1, 2, and
+3. As the analytical solution of the problem is not available, we employ an accurate numerical
+solution as a reference. Specifically, for each mesh Th , we employ the approximation u ≃ u  eh
+for the comparison, where u eh is computed using the mesh Th with P6 finite elements.
+   In order to generate unstructured adaptive meshes, we consider a simple procedure based
+on the software platform mmg [26]. We start with the initial mesh depicted in the right panel
+of Figure 6. The software mmg allows one to impose a map of maximal allowed mesh sizes (or
+metric). This map is specified by defining values on the vertices of a previously introduced
+mesh. Thus, at each iteration, after solving the problem on the mesh Th and computing
+the corresponding estimators ηK , we produce a metric to generate the mesh of the next
+iteration. We start by defining a new maximal mesh size h?K for each element. This is done
+by sorting the elements in decreasing values of ηK , setting h?K := hK /2 for the |Th |/10 first
+elements, and defining h?K := 1.1hK for the last |Th |/10 elements (we set h?K = hK for the
+remaining elements). Then, the maximal mesh size value at the vertex a ∈ Vh is specified as
+h?a := minK∈Ta h?K . Examples of meshes produced by this algorithm can be seen in Figure 9.
+   Figures 7 and 8 represent the relative percentage analytical and estimated errors
+                                   |||e
+                                      uh − uh |||1,k,Ω                              η
+                   Efem := 100 ·                         ,   Eest := 100 ·
+                                      |||e
+                                         uh |||1,k,Ω                         |||e
+                                                                                uh |||1,k,Ω
+in the different stages of the adaptive procedure for both k = 2π and k = 10π and for all
+P1 , P2 , and P3 elements. All the observations made in the example of Section 6.1 still hold
+true here, even though the meshes are now unstructured and feature elements of significantly
+different sizes. The relative estimators Eest are in particular a much better match to the
+approximate relative errors Efem for P3 elements than for P1 and P2 elements in the k = 10π
+case.
+   Following (2.25) in Theorem 2.3, Case 1a) of Theorem 2.7, and Remark 2.9, we can also
+define
+                                       Eeest := cup Eest
+               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                           29
+
+
+
+
+                             ΓD
+
+
+
+
+     Ω                                 ΓA
+
+         Figure 6. Scattering problem of Section 6.2: domain settings (left) and the
+         initial mesh (right)
+
+with cup given by (6.2a) and
+                                                                              √
+                
+                                                      2
+                                                          1
+                                                           2               3+ 2         √
+         cba := (1 + cstab khΩ ) + (1 + cstab khΩ )            ,   cstab := √ ,   hΩ = 2 2,
+                                                                            2 2
+where we have employed the point x0 = 0 in Remark 2.9. We remark that here cup only
+depends on k and improves neither with the mesh size h nor with the polynomial degree p.
+We compute cup = 42.05 for k = 2π, and cup = 198.94 for k = 10π. We observe that with this
+definition, E
+            eest indeed constitutes a guaranteed upper bound for all meshes, wavenumbers,
+and polynomial degrees considered in this example. However, as the overestimation factor for
+Eest is about 1 asymptotically, the overestimation factor for E   eest will be about 40 and 200 for
+k = 2π and k = 10π, respectively, which might unfortunately be too large for being useful in
+applications.
+   Finally, Figure 9 depicts the local estimators ηK of (2.22) compared to the actual approx-
+imate errors eK = |||euh − uh |||1,k,K , evaluated using the reference numerical solution ueh on a
+sequence of adapted meshes for k = 10π and P3 elements. We see that the estimators ηK
+provide a very good representation of the error distribution, even if the wavenumber is rela-
+tively high and the mesh is unstructured, with a significant ratio between the largest and the
+smallest element sizes. This result illustrates the local efficiency of the proposed estimator as
+stated in (2.27). The solution corresponding to the finest mesh is depicted in Figure 10.
+   Let us finally investigate the ability of the local estimators ηK of (2.22) to drive a mesh
+adaptive algorithm starting with a very coarse mesh. To this end, we still consider the scat-
+tering of an incident wave by a non-trapping obstacle (6.3), but we change the incident angle
+to ν = −π/12 and work with higher wavenumbers k. We keep the same refinement algorithm
+as above but we start with the (much) coarser mesh depicted in Figure 11. Figures 12, 13,
+and 14 present the results respectively obtained with P1 elements and k = 20π, P2 elements
+and k = 60π, and P4 elements and k = 120π. The reference solutions, computed on a
+fine mesh with P6 elements, are represented in Figure 11. The left panels of Figures 12–14
+show that, in all cases, the algorithm converges towards the correct solution, even though
+the initial mesh is very coarse and features less than one degree of freedom per wavelength.
+30                               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+                                        Efem                                                              100
+     Relative error (%)
+
+
+
+
+                                                                                    Relative error (%)
+                                 Eest                                                                                          Eest
+                           100                                                                           10−1
+
+
+
+                                                                                                                              Efem
+                                                                                                         10−2
+                          10−1
+                                    2       4     6     8                      10                                 2        4       6     8
+                                         Iterations (P1 )                                                             Iterations (P2 )
+                                               Relative error (%)
+
+
+
+
+                                                                    10−1
+                                                                                                           Eest
+
+
+
+                                                                    10−2
+                                                                                                          Efem
+
+                                                                           2         4       6                        8
+                                                                                Iterations (P3 )
+
+                          Figure 7. Behaviors of the estimated and analytical errors in the adaptive
+                          procedure for the scattering problem of Section 6.2 with k = 2π
+
+
+In the right panels of Figures 12–14, we indicate the minimal and maximal element sizes in
+the mesh at each iteration (recall that the meshing package divides the mesh size by 2 in
+the zone selected for refinement. In each figure, we indicate by a dashed vertical line the
+                                                                                 kh
+first iteration for which the resolved regime is entered in that there holds 2πp    ≤ 1. In the
+                         kh
+resolved regime where 2πp ≤ 1, we can see that the minimal element sizes are divided by two
+at each iteration, which means that the smallest elements in the mesh are always selected
+for refinement. This is typical of refinements close to re-entrant corners, and is expected to
+correctly capture the corner singularities. In the unresolved regime, however, the minimal
+element sizes decrease more slowly and are closer to the maximal element sizes, indicating a
+more uniform refinement of the mesh. This is expected since a global refinement of the mesh
+is required in the unresolved regime, before the local behavior of the solution can be efficiently
+captured. Congruently, in the first iterations of the algorithm (approximately 10), the error
+Efem stagnates or even slightly increases, while in the remaining iterations, the error steeply
+decreases at each step. An interesting observation is that this seems to appear here soon after
+                                               kh
+the beginning of the resolved regime where 2πp     ≤ 1, whereas a similar steep decrease only
+appeared later for uniformly refined meshes, see Figures 3 and 4. This earlier decrease of the
+finite element error may be explained by the fact that the resolved regime is defined only by
+                                     A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                                                             31
+
+
+
+     Relative error (%)    102                                                                                     102
+
+
+
+
+                                                                                             Relative error (%)
+                                                                                                                                     Efem
+
+                                                                                                                   101
+                                                                           Efem
+                                                                                                                         Eest
+                           101       Eest
+                                                                                                                   100
+
+
+                                                                                                                  10−1
+                                 0      2    4    6    8 10                           12                                    2       4     6     8   10
+                                            Iterations (P1 )                                                                     Iterations (P2 )
+
+                                                                     102
+                                                                                      Efem
+                                               Relative error (%)
+
+
+
+
+                                                                     101
+
+                                                                     100    Eest
+
+                                                                    10−1
+
+                                                                    10−2
+                                                                                  2       4     6     8                         10
+                                                                                       Iterations (P3 )
+
+                          Figure 8. Behaviors of the estimated and analytical errors in the adaptive
+                          procedure for the scattering problem of Section 6.2 with k = 10π
+
+the size of the largest element in the mesh, so that a large part of the mesh can be refined
+before entering the resolved regime.
+
+                                                                              7. Conclusions
+   We have proposed a novel a posteriori error estimator for the Helmholtz problem with
+mixed boundary conditions in two and three space dimensions. The estimator is based on
+equilibrated flux reconstruction that relies on the solution of patchwise mixed finite element
+problems. It is reliable, where the reliability constant depends on the approximation factors
+σba and (possibly) σ eba and tends to one when σba , σ eba → 0, so that the estimator becomes
+asymptotically unknown-constant-free. We have also proven, via arguments based on elliptic
+regularity shift, that the conditions σba , σ
+                                            eba → 0 are met, for most situations of practical
+interest, when hp → 0 with fixed k. Finally, we have proven that the derived estimator is
+locally efficient and polynomial-degree-robust in all regimes and wavenumber-robust in the
+asymptotic regime σba ≤ 1.
+   The approximation factor(s) σba (and σ   eba ) are unfortunately in general not computable.
+We have managed to provide computable upper bounds on σba in particular settings of inter-
+est, including scattering by non-trapping obstacles and wave propagation in free space. For
+such configurations, our upper bound thus becomes guaranteed and fully computable with
+32            A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+                                                                               0.46
+
+
+
+
+                                                                               0.23
+
+
+
+
+                                                                               0.00
+                                                                               0.08
+
+
+
+
+                                                                               0.04
+
+
+
+
+                                                                               0.00
+                                                                               0.02
+
+
+
+
+                                                                               0.01
+
+
+
+
+                                                                               0.00
+
+       Figure 9. Estimators ηK (left) and elementwise errors |||e
+                                                                uh − uh |||1,k,K (right)
+       for the scattering problem of Section 6.2 for k = 10π with P3 elements
+
+
+no unknown constant and no assumptions on the mesh size, the polynomial degree, or the
+wavenumber. Unfortunately, our computable bounds on σba are in general too rough, not
+converging to zero in some cases, or only converging to 0 with mesh refinement h → 0 but not
+with polynomial degree increase p → ∞, in contrast to the property σba → 0 when hp → 0 at
+fixed k. Consequently, an important overestimation can appear for these guaranteed bounds,
+though they are still locally efficient and polynomial-degree-robust. We believe that these
+      A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                   33
+
+
+
+                                                                        2.15
+
+
+
+
+                                                                        0.0
+
+
+
+
+                                                                        -2.15
+
+
+
+Figure 10. Scattering problem with ν = π/3: real (left) and imaginary
+(right) parts of the solution for k = 10π
+
+
+
+
+                                                                        2.5
+
+
+
+
+                                                                        0.0
+
+
+
+
+                                                                        -2.5
+
+
+
+Figure 11. Initial mesh for the adaptivity experiment and real part of refer-
+ence solution for different wavenumbers. Top right panel: k = 20π. Bottom
+left panel k = 60π. Bottom right panel k = 120π
+34                               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+                                                                                   100                    hmax
+                                                             Efem
+     Relative error (%)
+                           102                                                    10−1
+
+
+
+
+                                                                     Mesh sizes
+                                                                                  10−2
+                                                                                             hmin
+                           101                                                    10−3
+                                     Eest
+                                                                                  10−4
+                                                                                                            2−j
+                           100                                                    10−5
+                                 0          5         10       15                        0      5        10       15
+                                                Iterations                                       Iterations (j)
+
+                          Figure 12. Behaviors of the estimated and approximate analytical errors and
+                          mesh sizes in the adaptive procedure for the scattering problem of Section 6.2,
+                          P1 elements and k = 20π
+
+                           103                                                     100
+                                                                                                             hmax
+     Relative error (%)
+
+
+
+
+                                                                                  10−1
+                                                                     Mesh sizes
+
+
+
+                           102                                Efem
+                                                                                  10−2
+                                                                                             hmin
+                                      Eest                                        10−3
+                           101
+                                                                                  10−4
+                           100                                                                                2−j
+                                                                                  10−5
+                                 0          5         10       15                        0      5        10       15
+                                                Iterations                                       Iterations (j)
+
+                          Figure 13. Behaviors of the estimated and approximate analytical errors and
+                          mesh sizes in the adaptive procedure for the scattering problem of Section 6.2,
+                          P2 elements and k = 60π
+
+issues could be addressed in future work following [13], in particular by carefully estimating
+the multiplicative coefficient of corner singularities.
+   The presented numerical experiments illustrate our findings, and suggest that the proposed
+estimators additionally have the potential to be asymptotically exact, and indicate that they
+can drive adaptive mesh refinement starting from coarse meshes and small polynomial degrees
+                                                                           kh
+even when starting the adaptive process in the unresolved regime where 2πp    > 1.
+
+Appendix A. Estimate on the best-approximation constant for boundary data
+   In this appendix, we analyze the behavior of the quantity σeba defined in (2.11) in terms
+of σba defined in (2.7). For the sake of simplicity, in this section, the notation C(Ω,
+                                                                                      b ΓbD )
+denotes a generic constant that only depends on the geometry of Ω and ΓD but may vary
+                                  A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                               35
+
+
+                           103                                                      100
+     Relative error (%)                                                                                    hmax
+                           102                                                     10−1
+                                                           Efem
+
+
+
+
+                                                                      Mesh sizes
+                                       Eest
+                           101                                                     10−2
+                                                                                              hmin
+                           100                                                     10−3
+
+                          10−1                                                     10−4
+                                                                                                               2−j
+                          10−2                                                     10−5
+                                  0      5          10         15                         0      5        10       15
+                                              Iterations                                          Iterations (j)
+
+                          Figure 14. Behaviors of the estimated and approximate analytical errors and
+                          mesh sizes in the adaptive procedure for the scattering problem of Section 6.2,
+                          P4 elements and k = 120π
+
+from one occurrence to the other. In addition Cqi (κ) is a “quasi-interpolation” constant that
+only depends on the mesh shape-regularity parameter κ [34, 43].
+   The results derived in this appendix rely on the following regularity assumption.
+Assumption A.1 (Additional regularity). Let φ ∈ L2 (Ω). We assume that if u ∈ H 1 (Ω)
+satisfies                  
+                            −∆u = φ in Ω,
+                                   u = 0 on ΓD ,
+                              ∇u·n = 0 on ΓA ,
+                           
+
+then u ∈ H 2 (Ω)
+              e with
+                                                       |u|2,Ωe ≤ C(Ω,
+                                                                   b Γb D )kφk0,Ω ,
+
+where Ωe ⊂ Ω is a neighborhood of ΓA (i.e., Ω
+                                            e is an open subset of Ω and ΓA is a subset of
+the closure of Ω) and the constant C(Ω, ΓD ) depends on the shape of Ω and the splitting of
+               e                      b  b
+its boundary into ΓD and ΓA but not on its diameter hΩ . Furthermore, we assume that if
+ψ ∈ L2 (ΓA ) and u ∈ H 1 (Ω) solves
+                                  
+                                   −∆u = 0 in Ω,
+                                        u = 0 on ΓD ,
+                                    ∇u·n = ψ on ΓA ,
+                                  
+                              3
+then u ∈ H 2 (Ω)
+              e with
+                                                      |u| 3 ,Ωe ≤ C(Ω,
+                                                                    b Γb D )kψk0,Γ .
+                                                                                  A
+                                                           2
+
+   Assumption A.1 is not an important restriction. Indeed, it is typically satisfied in ap-
+plications, as the boundary ΓA is artificially designed to enclose the region of interest. For
+instance, ΓA is usually selected as the boundary of a convex polytope for scattering problems,
+so that Assumption A.1 holds (see [15] and [21, Lemma 1]). In the case of cavity problems,
+ΓA is typically planar, and Assumption A.1 holds if the solid angle between ΓA and ΓD is less
+than or equal to π/2 (we can perform an odd reflection across the Dirichlet boundary, and
+36               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+recover a situation similar to the scattering problem, see [15]). As a result, Assumption A.1
+is satisfied in all the configurations depicted in Figure 1.
+   Our next step is to employ a lifting operator L introduced in [44] that transforms the
+boundary right-hand side on ΓA , say ψ, appearing in the definition (2.11) of σ    eba into a
+volume right-hand side Lψ . We remark that there exists a function χ ∈ C (Ω) such that
+                                                                               ∞
+
+0 ≤ χ ≤ 1 in Ω, χ = 0 outside Ω,  e and χ = 1 in a neighborhood on ΓA . In addition, a simple
+scaling argument shows that we can choose χ such that
+                                      |χ|j,∞,Ω ≤ C(Ω,
+                                                   b Γb D )h−j
+                                                                  Ω
+for all j ∈ N. The main novelty of the following result resides when both subsets ΓD and ΓA
+                                                                                 3
+have positive measure and touch each other, so that only a regularity shift to H 2 is available
+owing to Assumption A.1.
+Lemma A.2 (Boundary lifting operator). Let Assumption A.1 hold. For all ψ ∈ L2 (ΓA ), we
+define Lψ as the unique element of HΓ1D (Ω) such that
+(A.1)                                       a(w, Lψ ) = (w, ψ)ΓA
+for all w ∈ HΓ1D (Ω), where
+                         a(w, Lψ ) := k 2 (w, Lψ ) − ik(w, Lψ )ΓA + (∇w, ∇Lψ ).
+Then we have
+(A.2)                                             kkLψ k0,ΓA ≤ kψk0,ΓA ,
+                                                                1
+(A.3)                                k 2 kLψ k20,Ω + |Lψ |21,Ω ≤ kψk20,ΓA .
+                                                                k
+In addition, we have
+                                                                          1          !
+                 1                                                    kh    2     kh
+(A.4)        k   2    inf |χLψ − vh |1,Ω ≤ C(Ω,
+                                             b Γb D )Cqi (κ)                    +          kψk0,ΓA ,
+                     vh ∈Vh                                            p           p
+where the last term is present only if ΓD has positive surface measure.
+Proof. We first pick w = Lψ as a test function in (A.1). Taking the imaginary part yields
+                              kkLψ k20,ΓA = − Im(Lψ , ψ)ΓA ≤ kψk0,ΓA kLψ k0,ΓA ,
+and (A.2) follows. Now, we take the real part and use the above bound to obtain
+                                                                 1
+                       k 2 kLψ k20,Ω + |Lψ |21,Ω = Re(Lψ , ψ)ΓA ≤ kψk20,ΓA .
+                                                                 k
+This yields (A.3). Finally, we observe that we can see Lψ as the unique element of HΓ1D (Ω)
+such that
+                         (∇w, ∇Lψ ) = −k 2 (w, Lψ ) + (w, ψ − ikLψ )ΓA
+for all w ∈ HΓ1D (Ω).
+   At this point, we distinguish the case where ΓD is of zero measure or not. If |ΓD | = 0, then
+Assumption A.1 together with classical arguments (see [32]) away from ΓA show that
+                                                                         
+          kLψ k 3 ,Ω ≤ C(Ω,  b Γ b D ) k 2 kLψ k 1 + kψk0,Γ + kkLψ k0,Γ
+                2
+                                                  ,Ω        A           A
+                                       q 2                                        
+                                         2
+                      ≤ C(Ω, ΓD ) k kLψ k0,Ω kLψ k1,Ω + kψk0,ΓA + kkLψ k0,ΓA ,
+                             b   b
+               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                              37
+
+
+and we conclude with (A.2) and (A.3) that
+
+                          kχLψ k 3 ,Ω ≤ C(Ω,
+                                          b Γb D )kLψ k 3 ≤ C(Ω,
+                                                         ,Ω
+                                                              b Γb D )kψk0,Γ .
+                                                                            A
+                                   2                         2
+
+Then, (A.4) follows from standard approximation theory [34, 43].
+  On the other hand, when |ΓD | =6 0, we split Lψ = φ2 + φ 3 where φ2 , φ 3 ∈ HΓ1D (Ω) are
+                                                             2            2
+uniquely defined by
+                (∇w, ∇φ2 ) = −k 2 (w, Lψ ),               (∇w, ∇φ 3 ) = (w, ψ − ikLψ )ΓA
+                                                                   2
+
+
+for all w ∈ HΓ1D (Ω). Picking the test function w = φ2 , it follows that
+
+                 |φ2 |21,Ω ≤ k 2 kLψ k0,Ω kφ2 k0,Ω ≤ C(Ω,
+                                                       b Γb D )k 21 hΩ kψk0,Γ |φ2 |1,Ω ,
+                                                                             A
+
+
+where we used the Poincaré inequality to handle kφ2 k0,Ω and (A.2) to estimate kkLψ k0,Ω .
+Similarly, employing a multiplicative trace inequality which combined with the Poincaré in-
+                                        1
+equality yields kφ 3 k0,Γ ≤ C(Ω,
+                             A
+                              b Γb D )h 2 |φ 3 |1,Ω , we infer that
+                                              Ω
+                     2                            2
+
+                                                                            1
+              |φ 3 |21,Ω ≤ kψ − ikLψ k0,ΓA kφ 3 k0,ΓA ≤ C(Ω,
+                                                          b Γb D )h 2 kψk0,Γ |φ 3 |1,Ω .
+                                                                   Ω        A
+                 2                                    2                                     2
+
+Then, invoking Assumption A.1, we have
+
+                          |φ2 |2,Ωe ≤ C(Ω,
+                                        b Γb D )k 2 kLψ k0,Ω ≤ C(Ω,
+                                                                 b Γb D )k 21 kψk0,Γ ,
+                                                                                    A
+
+
+and
+                     |φ 3 | 3 ,Ωe ≤ C(Ω,
+                                      b Γb D )kψ − ikLψ k0,Γ ≤ C(Ω,
+                                                            A
+                                                                 b Γb D )kψk0,Γ .
+                                                                               A
+                          2 2
+
+
+Thus, since supp χ ⊂ Ω
+                     e and invoking once again the Poincaré inequality, we infer that
+
+                         |χφ2 |2,Ω ≤ kχk0,Ω |φ2 |2,Ωe + |χ|1,Ω |φ2 |1,Ω + |χ|2,Ω kφ2 k0,Ω
+                                                                         
+                                                               −1
+                                   ≤ C(Ω, ΓD ) |φ2 |2,Ωe + hΩ |φ2 |1,Ω
+                                       b  b
+                                                  1
+                                   ≤ C(Ω,
+                                       b Γb D )k 2 kψk0,Γ ,
+                                                         A
+
+
+and similar arguments show that
+
+                                       |χφ 3 | 3 ,Ωe ≤ C(Ω,
+                                                         b Γb D )kψk0,Γ .
+                                                                       A
+                                            2 2
+
+
+At this point, (A.4) follows from standard approximation theory [34, 43].                          
+
+  We are now ready to establish the main result of this appendix which proves the claim (A.6).
+Proposition A.3 (Bound on σ  eba ). Let Assumption A.1 hold. Then
+                              1          !                            
+                              kh        kh           bD ) 1        1
+                                    2
+     eba ≤ C(Ω,
+     σ       b Γb D )Cqi (κ)          +      + C(Ω,b Γ         1+       + 2 σba .
+                               p         p               khΩ      khΩ
+
+Proof. We consider an arbitrary element ψ ∈ L2 (ΓA ) and define u?ψ as the unique element of
+HΓ1D (Ω) such that b(w, u?ψ ) = (w, ψ)ΓA for all w ∈ HΓ1D (Ω). Then, defining Lψ ∈ HΓ1D (Ω)
+38             A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+following Lemma A.2, we have
+
+     b(w, χLψ )
+      = −k 2 (w, χLψ ) − ik(w, χLψ )ΓA + (∇w, ∇(χLψ ))
+      = k 2 (χw, Lψ ) − ik(χw, Lψ )ΓA + (∇(χw), ∇Lψ )
+        + (∇w, ∇(χLψ )) − (∇(χw), ∇Lψ ) − 2k 2 (χw, Lψ )
+      = a(χw, Lψ ) + (∇w, Lψ ∇χ) − (w∇χ, ∇Lψ ) − 2k 2 (χw, Lψ )
+      = (χw, ψ)ΓA + (∇w, Lψ ∇χ) − (w∇χ, ∇Lψ ) − 2k 2 (χw, Lψ )
+      = (w, ψ)ΓA + (w, Lψ ∇χ·n)∂Ω − (w, ∇·(Lψ ∇χ)) − (w, ∇χ·∇Lψ ) − 2k 2 (w, χLψ )
+      = (w, ψ)ΓA − (w, ∇·(Lψ ∇χ) + ∇χ·∇Lψ + 2k 2 χLψ ),
+
+where we used the fact that ∇χ·n = 0 on ΓA , as χ = 1 in a neighborhood of ΓA , and that
+w = 0 on ΓD so that (w, Lψ ∇χ · n)∂Ω = 0. It follows that
+
+                                      b(w, u?ψ − χLψ ) = (w, fe),
+
+with fe = ∇·(Lψ ∇χ) + ∇χ·∇Lψ + 2k 2 χLψ . In particular, we have fe ∈ L2 (Ω), and us-
+ing (A.3), we infer that
+                                                           
+(A.5)             kfek0,Ω ≤ C(Ω,
+                              b ΓbD ) 1 1 + 1        1      1
+                                                 k − 2 + 2k 2 kψk0,ΓA .
+                                     hΩ    khΩ
+
+Then, we have
+                                                                                 
+      1                         1
+                ?                          ?
+    k2    inf |uψ − vh |1,Ω ≤ k 2   inf |(uψ − χLψ ) − yh |1,Ω + inf |χLψ − wh |1,Ω
+          vh ∈Vh                            yh ∈Vh                              wh ∈Vh
+                                     − 12                     1
+                                ≤k          σba kfek0,Ω + k   2    inf |χLψ − wh |1,Ω ,
+                                                                  wh ∈Vh
+
+where the first bound stems by taking the function vh = yh + wh where yh ∈ Vh and wh ∈ Vh
+realize the two infimums in the right-hand side. Using (A.5) and Lemma A.2, we see that
+                                                                  
+             1
+                       ?                            1          1
+           k 2   inf |uψ − vh |1,Ω ≤ C(Ω, ΓD )
+                                          b  b            1+        + 2 σba kψk0,ΓA
+                vh ∈Vh                            khΩ        khΩ
+                                                                   1 !
+                                                            kh      kh 2
+                                      + C(Ω,
+                                           b Γb D )Cqi (κ)      +         kψk0,ΓA ,
+                                                             p       p
+
+and we conclude by taking the supremum over ψ ∈ L2 (ΓA ).                                       
+
+Corollary A.4 (Asymptotic regime). Under Assumption A.1, we have
+                                                              
+                                                            kh
+(A.6)                   1 + θ̃2 (σba , σ
+                                       eba ) ≤ 1 + θ3 σba ,
+                                                   e             ,
+                                                             p
+
+where θe3 is a decreasing function of its two arguments such that limt,t0 →0 θe3 (t, t0 ) = 0.
+                 A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                                        39
+
+
+                                                 References
+ 1. R. Adams and J. Fournier, Sobolev spaces, Academic Press, 2003.
+ 2. M. Ainsworth, Discrete dispersion relation for hp-version finite element approximation at high wave num-
+    ber, SIAM J. Numer. Anal. 42 (2004), no. 2, 553–575.
+ 3. R. Arcangeli and J.L. Gout, Sur l’évaluation de l’erreur d’interpolation de Lagrange dans un ouvert de
+    Rn , R.A.I.R.O. Analyse numérique 10 (1976), no. 3, 5–27.
+ 4. I. Babuška, F. Ihlenburg, T. Strouboulis, and S.K. Gangaraj, A posteriori error estimation for finite
+    element solutions of Helmholtz equation. Part I: the quality of local indicators and estimators, Int. J.
+    Numer. Meth. Engrg. 40 (1997), 3443–3462.
+ 5.         , A posteriori error estimation for finite element solutions of Helmholtz equation. Part II: estimation
+    of the pollution error, Int. J. Numer. Meth. Engrg. 40 (1997), 3883–3900.
+ 6. H. Bériot, A. Prinn, and G. Gabard, Efficient implementation of high-order finite elements for Helmholtz
+    problems, Int. J. Numer. Meth. Engng. 106 (2016), 213–240.
+ 7. D. Braess, V. Pillwein, and J. Schöberl, Equilibrated residual error estimates are p-robust, Comput. Meth.
+    Appl. Mech. Engrg. 198 (2009), 1189–1197.
+ 8. E. Cancès, G. Dusson, Y. Maday, B. Stamm, and M. Vohralı́k, Guaranteed and robust a posteriori bounds
+    for Laplace eigenvalues and eigenvectors: conforming approximations, SIAM J. Numer. Anal. 55 (2017),
+    no. 5, 2228–2254.
+ 9. C. Carstensen and J. Gedicke, Guaranteed lower bounds for eigenvalues, Math. Comp. 83 (2014), no. 290,
+    2605–2629.
+10. C. Carstensen, J. Gedicke, and D. Rim, Explicit error estimates for Courant, Crouzeix-Raviart and Raviart-
+    Thomas finite element methods, J. Comp. Math. 30 (2012), no. 4, 337–353.
+11. C. Carstensen and J. Storn, Asymptotic exactness of the least-squares finite element residual, SIAM J.
+    Numer. Anal. 56 (2018), no. 4, 2008–2028.
+12. S. N. Chandler-Wilde, E. A. Spence, A. Gibbs, and V. P. Smyshlyaev, High-frequency bounds for the
+    Helmholtz equation under parabolic trapping and applications in numerical analysis, SIAM J. Math. Anal.
+    52 (2020), no. 1, 845–893. MR 4068326
+13. T. Chaumont-Frelet and S. Nicaise, High-frequency behaviour of corner singularities in Helmholtz problems,
+    ESAIM Math. Model. Numer. Anal. 52 (2018), no. 5, 1803–1845.
+14.         , Wavenumber explicit convergence analysis for finite element discretizations of general wave prop-
+    agation problems, IMA J. Numer. Anal. 40 (2020), 1503–1543.
+15. T. Chaumont-Frelet, S. Nicaise, and J. Tomezyk, Uniform a priori estimates for elliptic problems with
+    impedance boundary conditions, Comm. Pure Appl. Anal. 19 (2020), no. 5, 2445–2471.
+16. G. Chavent, G. Papanicolaou, P. Sacks, and W.W. Symes, Inverse problems in wave propagation, Springer,
+    2012.
+17. I. Cheddadi, R. Fučı́k, M.I. Prieto, and M. Vohralı́k, Guaranteed and robust a posteriori error estimates for
+    singularly perturbed reaction-diffusion problems, ESAIM Math. Model. Numer. Anal. 43 (2009), 867–888.
+18. P.G. Ciarlet, The finite element method for elliptic problems, SIAM, 2002.
+19. D. Colton and R. Kress, Inverse acoustic and electromagnetic scattering theory, Springer, 2012.
+20. S. Congreve, J. Gedicke, and I. Perugia, Robust adaptive hp discontinuous Galerkin finite element methods
+    for the Helmholtz equation, SIAM J. Sci. Comput. 41 (2019), no. 2, A1121–A1147.
+21. M. Costabel, A remark on the regularity of solutions to Maxwell’s equations in Lipschitz domains, Math.
+    Meth. Appl. Sci. 12 (1990), 365–368.
+22. V. Darrigrand, D. Pardo, and I. Muga, Goal–oriented adaptivity using unconventional error representations
+    for the 1D Helmholtz equation, Comput. Math. Appl. 69 (2015), 964–979.
+23. R.B. Davidson, Computational electromagnetics for RF and microwave engineering, Cambridge University
+    Press, 2010.
+24. L. Demkowicz, Computing with hp-adaptive finite elements, vol. 1, Wiley, 2006.
+25. Ph. Destuynder and B. Métivet, Explicit error bounds in a conforming finite element method, Math. Comp.
+    68 (1999), no. 228, 1379–1396.
+26. C. Dobrzynski, MMG3D: User guide, Tech. Report 422, Inria, 2012.
+27. V. Dolejšı́, A. Ern, and M. Vohralı́k, hp-adaptation driven by polynomial-degree-robust a posteriori error
+    estimates for elliptic problems, SIAM J. Sci. Comput. 38 (2016), no. 5, A3220–A3246.
+40               A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION
+
+
+28. W. Dörfler and S. Sauter, A posteriori error estimation for highly indefinite Helmholtz problems, Comput.
+    Meth. Appl. Math. 13 (2013), 333–347.
+29. A. Ern and M. Vohralı́k, Polynomial-degree-robust a posteriori estimates in a unified setting for conforming,
+    nonconforming, discontinuous Galerkin, and mixed discretizations, SIAM J. Numer. Anal. 53 (2015), no. 2,
+    1058–1081.
+30. A. Ern and M. Vohralı́k, Stable broken H 1 and H(div) polynomial extensions for polynomial-degree-robust
+    potential and flux reconstruction in three space dimensions, Math. Comp. 89 (2020), no. 322, 551–594.
+31. V. Girault and P.A. Raviart, Finite element methods for Navier-Stokes equations: theory and algorithms,
+    Springer-Verlag, 1986.
+32. P. Grisvard, Singularities in boundary value problems, Springer-Verlag, 1992.
+33. U. Hetmaniuk, Stability estimates for a class of Helmholtz problems, Commun. Math. Sci. 5 (2007), no. 3,
+    665–678.
+34. R. Hiptmair and C. Pechstein, Discrete regular decomposition of tetrahedral discrete 1-forms, Tech. Report
+    2017-47, ETH Zürich, 2017.
+35. R.H.W. Hope and N. Sharma, Convergence analysis of an adaptive interior penalty discontinuous Galerkin
+    method for the Helmholtz equation, IMA J. Numer. Anal. 33 (2013), 898–921.
+36. S. Irimie and Ph. Bouillard, A residual a posteriori error estimator for the finite element solution of the
+    Helmholtz equation, Comput. Meth. Appl. Mech. Engrg. 190 (2001), 4027–4042.
+37. K. Kobayashi and T. Tsuchiya, A Babuška-Aziz proof of the circumradius condition, Japan J. Indust. Appl.
+    Math. 31 (2014), 193–210.
+38. P. Ladevèze, Comparaison de modèles de milieux continus, Ph.D. thesis, Université Pierre et Marie Curie
+    (Paris 6), 1975.
+39. X. Liu, A framework of verified eigenvalue bounds for self-adjoint differential operators, Appl. Math.
+    Comput. 267 (2015), 341–355.
+40. X. Liu and F. Kikuchi, Analysis and estimation of error constants for P0 and P1 interpolations over
+    triangular finite elements, J. Math. Sci. Univ. Tokyo 17 (2010), no. 1, 27–78.
+41. S. Marburg, Developments in structural-acoustic optimization for passive noise control, Arch. Comput.
+    Meth. Engng. 9 (2002), no. 4, 291–370.
+42. J.M. Melenk, On generalized finite element methods, Ph.D. thesis, University of Maryland, 1995.
+43.         , hp-interpolation of nonsmooth functions and an aplication to hp-a posteriori error estimation,
+    SIAM J. Numer. Anal. 43 (2005), no. 1, 127–155.
+44. J.M. Melenk and S. Sauter, Wavenumber explicit convergence analysis for Galerkin discretizations of the
+    Helmholtz equation, SIAM J. Numer. Anal. 49 (2011), no. 3, 1210–1243.
+45. J.C. Nédélec, Mixed finite elements in R3 , Numer. Math. 35 (1980), 315–341.
+46. J. Peraire and A.T. Patera, Asymptotic a posteriori finite element bounds for the outputs of noncoercive
+    problems: the Helmholtz and Burgers equations, Comput. Meth. Appl. Mech. Engrg. 171 (1999), 77–86.
+47. W. Prager and J.L. Synge, Approximations in elasticity based on the concept of function space, Quart.
+    Appl. Math. 5 (1947), no. 3, 241–269.
+48. P.A. Raviart and J.M. Thomas, A mixed finite element method for 2nd order elliptic problems, Mathemat-
+    ical Aspect of Finite Element Methods, Springer-Verlag, 1977.
+49. J. Sarrate, J. Peraire, and A. Patera, A posteriori finite element error bounds for non-linear outputs of the
+    Helmholtz equation, Int. J. Numer. Meth. Fluids 31 (1999), 17–36.
+50. S. Sauter and J. Zech, A posteriori error estimation of hp-dG finite element methods for highly indefinite
+    Helmholtz problems, SIAM J. Numer. Anal. 53 (2015), no. 5, 2414–2440.
+51. E.A. Spence, Wavenumber-explicit bounds in time-harmonic acoustic scattering, SIAM J. Math. Anal. 46
+    (2014), no. 4, 2987–3024.
+52. J.R. Stewart and T.J.R. Hughes, Explicit residual-based a posteriori error estimation for finite element
+    discretizations of the Helmholtz equation: computation of the constant and new measures of error estimator
+    quality, Comput. Meth. Appl. Mech. Engrg. 131 (1996), 335–363.
+53.         , An a posteriori error estimator and hp-adaptive strategy for finite element discretization of the
+    Helmholtz equation in exterior domains, Finite Elem. Anal. and Des. 25 (1997), 1–26.
+54. M. Taus, L. Zepeda-Nunez, R. Hewett, and L. Demanet, Pollution-free and fast hybridizable discontinuous
+    Galerkin solvers for the high-frequency Helmholtz equation, Proc. SEG annual meeting (Houston), 2017.
+55. A. Veeser and R. Verfürth, Poincaré constants for finite element stars, IMA J. Numer. Anal. 32 (2012),
+    no. 1, 30–47.
+                 A POSTERIORI ERROR ESTIMATES FOR THE HELMHOLTZ EQUATION                                   41
+
+
+56. R. Verfürth, A posteriori error estimation techniques for finite element methods, Numerical Mathematics
+    and Scientific Computation, Oxford University Press, Oxford, 2013.
+57. O. C. Zienkiewicz and J. Z. Zhu, A simple error estimator and adaptive procedure for practical engineering
+    analysis, Internat. J. Numer. Methods Engrg. 24 (1987), no. 2, 337–357.
+

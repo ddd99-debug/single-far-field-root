@@ -1,0 +1,38 @@
+**ADVICE_ONLY / NOT_A_FACT / NOT_EITHER_FINAL_REVIEW.** The unmatched-jet proposal would constitute **modest but real scoped progress if verified**. It removes a consequential equality restriction while retaining an all-order mechanism. It does not yet simplify the universal source-incompatibility problem. I recommend completing the present candidate's verification, then proceeding to the required final reconstructions; I identify no sufficiently motivated next author question. Main owns that decision.
+
+**Provenance.** Execution backend: PHAROS; actor/home: `subagents/sub7/`; actual log: `subagents/sub7/logs/20261011T013648.log`; session: `01a126e3-8f7d-71a3-8e39-f7fa286e34f0`. The launcher records Codex 0.155.0, configured `gpt-6-astra`, effort `max`; deployment HEAD is `aa0b72e4a7211311a3156ef7d993cd3be9f57445`. Exact input hashes and reading boundaries are in `subagents/sub7/inputs/READ_MANIFEST.sha256` and `READ_SCOPE.md`. The live statement was copied solely as an inspection snapshot, SHA-256 `de78a36ddc1149329755363561b401549aa81c533473193efe10d783f75f4b67`; this is no author freeze or correctness verdict. No actors, submissions, mathematical computations, external messages, or author-artifact edits were initiated.
+
+Project-pinned MCP readbacks supplied all five briefed facts, author plan `a735586cc5e164db`, and phase-rank warning `e1345ee51fefdd6f`. I read the accepted planar proof's common-jet, gauge, and periodic phase mechanism, not a fresh reconstruction of its entire proof. The current unmatched proposal remains UNVERIFIED in this assessment.
+
+Fact `9f9202935386ed39` already excludes its specified aligned planar third-angle subclass: matched second jets, positive curvature, its curvature-potential bound, and nonpositive fourth-jet combination. Its essential achievement is controlling every admissible leading order, not merely obtaining one real leading amplitude at one order. Fact `e134fee5ad2d6fa8` separately supplies orthogonal-loop transport tests; compatible orthogonal loops remain outside its exclusions.
+
+The proposed enlargement retains an exposed planar closed curve, \(K>0\), the exact first wall ray \(e=-\gamma''/K\), and second ray making angle \(\pi/3\) or \(2\pi/3\) with it. With normalized mismatch \(\delta\), it assumes \(P=K-\delta>0\), \(I=\int_0^L\delta'/P=0\), \(Q_*<(2\pi/L)^2\), \(\int_0^LQ_*>0\), and \(\Lambda_*\leq0\). These are substantive additional hypotheses. The unrestricted residual (S2) is proposed as necessary even when \(P\) degenerates; the exclusion theorem is not claimed there.
+
+The real extension is the degree-dependent positive transformation organizing every residual into
+\[
+A_m''+[Q_*+g_m\Lambda_*/P]A_m=0,
+\qquad g_m=(m+1)(m+2)/(3\sin\alpha).
+\]
+If established, this removes the need for an identical multiplier on the original amplitudes. Positivity preserves their real phase at each order; periodicity and ordered potentials supply the cross-order exclusion. The proposal contains the entire matched class and claims actual unmatched original geometries, including arbitrary small variable mismatch around strict-sign circular seeds, uniformly over all orders. This is stronger than adding isolated angle examples. Those neighborhoods keep the loop and tangent alignment fixed; they are not open neighborhoods in unrestricted CB geometry. They realize comparison geometries, not same-data counterpairs or physical realizations of arbitrary formal amplitudes.
+
+**The first universal unpaid arrow** is: from an arbitrary actual same-data CB pair in X, obtain a full-source restriction excluding its two independent real phase components across all possible leading orders, without importing the aligned planar geometry and scalar comparison hypotheses. Even granting the supplied historical N/X reduction, rational intersection angles do not supply this arrow. Planarity alone does not make the first wall tangent to the loop's plane. Rotating a normal frame to align that wall changes curvature components and introduces frame-rotation terms; it is not a harmless use of the displayed Frenet formula. CB connectivity supplies neither this alignment nor the signs, positive principal coefficient, or global gauge period. Hidden-fluid compatibility is retained as context, but no new restriction from it closes these gaps.
+
+For the suggested \(I\ne0\) interface, the same formal gauge gives
+\[
+A_m(s+L)=\rho_m A_m(s),\qquad
+\rho_m=e^{(m+3/2)I}>0,
+\]
+with the same multiplier for the derivative. Positive multipliers retain the nodal-parity argument under the potential bound, so controlling one real direction at each order is still plausible. The decisive cross-order cancellation, however, changes exactly. For \(W=A_m'A_n-A_mA_n'\),
+\[
+(\rho_m\rho_n-1)W(0)
+=(g_n-g_m)\int_0^L(\Lambda_*/P)A_mA_n\,ds.
+\]
+The signed integral now determines a boundary value instead of contradicting zero. The actual amplitudes are periodic before conjugation; imposing periodicity again afterwards would silently reintroduce \(I=0\). Two physical real projections may first appear at different orders, so a one-dimensional Floquet space at each order does not suffice.
+
+Nor does periodic geometry itself cancel the drift: \(I=\int_0^L K'/P\,ds\), since the omitted term is the integral of \((\log P)'\). Constant curvature explains the circular case already covered, but gives no identity for variable curvature. None of the read source, topological, or ODE inputs controls the displayed boundary term uniformly in \(m,n\). A new Floquet comparison theorem might exist; I have not disproved one. On present evidence, asking merely for such a theorem would name the desired missing conclusion without identifying its enabling estimate. No precise primary-source transfer question emerged to justify a literature search.
+
+General N remains separate. Fact `2abf707933a28273` puts the nonzero adjoint source \(q_d\) in the corrected middle kernel under hypothetical matching. Removing strict-coercivity exceptions loses approximation of the fixed plane; removing only negative angular modes retains the zero mode. The first source-specific exclusion is still unpaid. The X scalar family has no identified transfer to that kernel. Facts `4438cebb4584682f` and `b94bf5a4f5a56f58` supply, respectively, a detector limitation and extra-symmetry restrictions, not universal N uniqueness.
+
+Applying the genuine-progress criteria: X has **modest but real progress** in the accepted all-order mechanism, with a further conditional gain under criteria 1 and 3 if the unmatched draft survives verification. It addresses the concrete matching cancellation and earlier across-order phase warning, satisfying criterion 4 within this subclass. Criterion 2 shows no demonstrated reduction of the universal frontier. N has **modest but real progress in obstruction understanding**, without universal source separation. Larger parameter families and additional facts should not upgrade either judgment to substantial progress on general CB.
+
+**Next author question: none recommended now.** Preserve the proposed mechanism at its exact scope, complete verification and any necessary repair, freeze the resulting evidence, and conduct the two required fresh non-author reconstructions. Reconsider exploration only when an independently motivated source or geometric estimate addresses the missing alignment/global comparison, or N's retained kernel. This recommendation neither marks N/X dead nor authorizes ending the project; it applies the abandonment criteria without confusing a finite-stage closeout with mathematical impossibility. General N/X/CB/SC remain UNRESOLVED, and every human-closed construction route stays closed.

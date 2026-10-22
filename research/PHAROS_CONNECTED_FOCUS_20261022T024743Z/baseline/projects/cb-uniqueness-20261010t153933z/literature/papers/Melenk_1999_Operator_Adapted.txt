@@ -1,0 +1,1757 @@
+Numer. Math. (1999) 84: 35–69
+Digital Object Identifier (DOI) 10.1007/s002119900116         Numerische
+                                                              Mathematik
+                                                               c Springer-Verlag 1999
+
+
+
+
+Operator adapted spectral element methods
+I: harmonic and generalized harmonic polynomials
+J.M. Melenk
+Seminar für Angewandte Mathematik, ETH Zürich, CH-8092 Zürich, Switzerland;
+e-mail: melenk@sam.math.ethz.ch
+
+Received May 26, 1997 / Revised version received September 21, 1998 /
+Published online September 7, 1999
+
+
+
+Summary. The paper presents results on the approximation of functions
+which solve an elliptic differential equation by operator adapted systems
+of functions. Compared with standard polynomials, these operator adapted
+systems have superior local approximation properties. First, the case of
+Laplace’s equation and harmonic polynomials as operator adapted func-
+tions is analyzed and rates of convergence in a Sobolev space setting are
+given for the approximation with harmonic polynomials. Special attention
+is paid to the approximation of singular functions that arise typically in cor-
+ners. These results for harmonic polynomials are extended to general elliptic
+equations with analytic coefficients by means of the theory of Bergman and
+Vekua; the approximation results for Laplace’s equation hold true verbatim,
+if harmonic polynomials are replaced with generalized harmonic polyno-
+mials. The Partition of Unity Method is used in a numerical example to
+construct an operator adapted spectral method for Laplace’s equation that
+is based on approximating with harmonic polynomials locally.
+Mathematics Subject Classification (1991): 65N30, 30E10
+
+
+1. Introduction
+
+The Finite Element Method (FEM) is a widely used tool for the numeri-
+cal approximation of solutions to partial differential equations. One of the
+reasons for its success is that, for second order strongly elliptic equations,
+the FEM is quasi-optimal, i.e., the FEM essentially minimizes the error (in
+the “energy norm”) over the conforming finite element space. In such a set-
+36                                                                 J.M. Melenk
+
+
+ting, therefore, the performance of the FEM is completely determined by
+the choice of the conforming finite element space.
+    In the standard h, p, and hp versions of the FEM, the approximation
+properties of the finite element spaces are determined by the (local) approx-
+imation properties of polynomials. Thus, the classical FEM can be expected
+to perform well only when the exact solution can be approximated well lo-
+cally by polynomials. In essence, this is a condition on the smoothness of
+the exact solution, i.e., on bounds on higher derivatives. However, for some
+parameter dependent problems such as the Helmholtz equation at high wave
+numbers or equations with rough coefficients arising, for example, in the
+modelling of problems with microstructure, the approximation properties
+of polynomials are poor. The poor performance of the standard FEM mani-
+fests itself typically as a “non-robustness” issue: The onset of the asymptotic
+behavior of the FEM depends on the smallest length scale of the solution
+and may not even be reachable by practicable values of the discretization
+parameter h or p. Due to this non-robustness, finite element calculations
+become more and more expensive when the wave number is increased or
+the scale of the microstructure is decreased. Similar situations are given by
+problems with boundary layers or singular solution.
+    For many of these problems the local regularity of the solution is avail-
+able. The theory of homogenization for problems with (periodic) microstruc-
+ture, asymptotic expansions for boundary layers, and Kondrat’ev’s corner
+expansions are a few examples of mathematical techniques yielding knowl-
+edge about the local properties of the solution. This knowledge may be
+used to construct local approximation spaces which can capture the behav-
+ior of the solution much more accurately than the standard polynomials for
+a given number of degrees of freedom. Exploiting such information may
+therefore be much more efficient than the standard methods; in particular,
+for the above mentioned parameter dependent problems, incorporating this
+additional information into the method can greatly improve the robustness,
+[20, 24].
+    In [16, 25], the Partition of Unity Method (PUM) was proposed which
+provides a unified platform for constructing conforming ansatz spaces from
+user-provided local approximation spaces in such a way that the space con-
+structed by the PUM inherits the approximation properties of the local,
+user-provided spaces. Therefore, the PUM can be used as a tool to create
+conforming ansatz spaces from operator adapted local approximation spaces
+capturing the local behavior of the solution. Let us briefly recall the main
+ingredients of the PUM, formulated in an H 1 setting, typical for second
+order strongly elliptic problems—other situations such as H 2 settings for
+fourth order problems, however, are completely analogous.
+Harmonic and generalized harmonic polynomials                                               37
+
+
+Definition 1.1 Let an open cover (Ωi )N                  d
+                                         i=1 of Ω ⊂ R , d ∈ N, be given
+which satisfies an overlap condition, i.e., there is M ∈ N such that
+
+                     card{i | x ∈ Ωi } ≤ M                ∀x ∈ Ω.
+
+Let a Lipschitz continuous partition of unity (ϕi )N  i=1 subordinate to that
+cover (i.e., supp ϕi ⊂ Ωi ) be given which satisfies the following conditions:
+There are CG , C∞ > 0 such that
+           X
+               ϕi ≡ 1 on Ω, kϕi kL∞ (Rd ) ≤ C∞ ,
+             i
+                                                  CG
+(1)                  k∇ϕi kL∞ (Rd ) ≤                    ,         i = 1, . . . , N.
+                                               diam(Ωi )
+
+The sets Ωi are called patches. Let Vi ⊂ H 1 (Ωi ∩ Ω), i = 1, . . . , N , be
+local approximation spaces. We define the PUM space by
+                     X             X
+(2)       VPUM :=       ϕi V i = {   ϕi vi | vi ∈ Vi } ⊂ H 1 (Ω).
+                        i                  i
+
+Theorem 1.2 Let a partition of unity and a collection of local approx-
+imation spaces be given as in Definition 1.1. Assume that the function
+u ∈ H 1 (Ω) can be approximated locally on the patches, i.e., for each
+Ωi there is vi ∈ Vi with
+
+       ku − vi kL2 (Ωi ∩Ω) ≤ ε1 (i),           k∇(u − vi )kL2 (Ωi ∩Ω) ≤ ε2 (i).
+                                           P
+Then the global approximant v :=               i ϕi vi ∈ VPUM satisfies
+                                                       !1/2
+                        √              X
+                                                   2
+      ku − vkL2 (Ω) ≤       M C∞           ε1 (i)             ,
+                                       i
+                                                                                         !1/2
+                        √        X           CG
+                                                          2
+k∇(u − v)kL2 (Ω) ≤          2M                                    ε1 (i)2 + C∞
+                                                                             2
+                                                                               ε2 (i)2          .
+                                           diam(Ωi )
+                                   i
+
+Proof. See [20, 16].    t
+                        u
+Theorem 1.2 states that the global approximation properties of the space
+VPUM are as good as the approximation properties of the local spaces Vi
+permit. It is therefore sufficient to identify good local approximation spaces
+and analyze their approximation properties. In the present paper, we focus
+on the properties of a specific type of local approximation spaces, namely,
+generalized harmonic polynomials, which are well-suited for the approxi-
+mation of solutions to scalar elliptic equations with analytic coefficients and
+homogeneous (or simple) right hand side. We analyze the approximation
+38                                                                   J.M. Melenk
+
+
+properties of generalized harmonic polynomials and give rates of conver-
+gence as the dimension of these local spaces (the “degree” of the generalized
+harmonic polynomials) is increased—in this sense, the methods presented
+here may be called “operator adapted spectral element methods”. The re-
+sults obtained here will be used in the second and third part of this series
+of papers in the analysis of operator adapted spectral element methods for
+the systems of the two dimensional elasticity equations, [18], and a more
+detailed analysis of Helmholtz’s equation, [19]. An application to problems
+from homogenization will be given elsewhere.
+    The prototype of the equations under consideration here is Laplace’s
+equation in two dimensions. It is well-known that harmonic functions, i.e.,
+the solutions of Laplace’s equation, can be represented as the real parts of
+holomorphic functions. A direct consequence is that harmonic functions
+can be approximated locally by harmonic polynomials of degree p, that is,
+span {Re z n , Im z n , 0 ≤ n ≤ p} with z = x + iy.
+    The aim of Sect. 2 is to analyze the approximation properties of har-
+monic polynomials for the approximation of harmonic functions in terms
+of Sobolev-regularity of the function to be approximated and in terms of
+the geometry of the local patches. It is shown that the space of dimension
+2p + 1 of harmonic polynomials of degree p has essentially the same ap-
+proximation properties as the space of full polynomials of degree p, which
+has dimension O(p2 ). Special attention is placed on the approximation of
+singular functions arising typically in corners.
+    Section 3 extends the results for Laplace’s equation to general elliptic
+equations with analytic coefficients. It is shown that the so-called Bergman-
+Vekua operator, which provides a bijection between solutions of Laplace’s
+equation and the solutions of such equations, is bicontinuous in Sobolev
+norms. Thus, the approximation results for Laplace’s equation can be trans-
+ferred to the general case if harmonic polynomials are replaced with gen-
+eralized harmonic polynomials, the images of harmonic polynomials un-
+der the Bergman-Vekua operator. It should be added that in general the
+Bergman-Vekua operator is not known explicitly. However, although the
+Bergman-Vekua operator was originally introduced as a global operator, it
+is possible to replace it with local variants thereby making it amenable to
+efficient numerical realizations by, e.g., series representations, [3,23].
+    Section 4 concludes the paper with an example of an operator adapted
+spectral element method for Laplace’s equation. In the framework of the
+PUM local spaces consisting of harmonic polynomials are used, and it is
+shown that this approach is superior to the classical p version in terms of error
+versus degrees of freedom. This is due to the fact that, locally, the space of
+dimension 2p + 1 of harmonic polynomials has very similar approximation
+Harmonic and generalized harmonic polynomials                               39
+
+
+properties for the approximation of harmonic functions as the full space of
+polynomials of dimension O(p2 ).
+    We close our introduction with a brief discussion of two related operator
+adapted techniques. In the “singular function method” [8] (also known as
+“augmented Galerkin”, “enriched spaces method”), a standard finite element
+space is augmented by a few singular functions so as to resolve a corner
+singularity. Since the standard finite element “hat functions” form a partition
+of unity, this singular function method can be understood as a special case of
+the PUM with polynomial local approximation spaces away from the corners
+and local approximation spaces consisting of polynomials augmented by the
+appropriate singular functions in the vicinity of the corners. Another class
+of methods closely related to the PUM are “Trefftz methods” (also known
+as “boundary methods”; see [30] for an overview). In its original form, the
+Trefftz method seeks to approximate the solution on the entire domain by
+operator adapted systems of functions and minimizes the residual on the
+boundary in some sense (e.g., in the L2 norm or in specially chosen points;
+see [3, 23]). In order to accommodate more realistic geometries, variants of
+the Trefftz method have been proposed which use operator-adapted functions
+on “elements” and enforce “inter-element” continuity in a weak sense, [11,
+13]. It should be noted, however, that even if the original weak formulation is
+symmetric positive definite, these variants of the Trefftz method then either
+sacrifice symmetry or quasi-optimality. The PUM, on the other hand, leads
+naturally to a conforming method that perserves both.
+
+
+2. Approximation by harmonic polynomials
+
+In this section we analyze the approximation properties of polynomials in
+the complex domain for the approximation of holomorphic functions which
+is closely related to the approximation of harmonic functions by harmonic
+polynomials. This question has been addressed in an L∞ setting a long
+time ago. We mention the classical result by Runge,[15], on the density
+of polynomials in the set of holomorphic functions on a bounded domain
+and refer to [29, 21, 27] for a detailed analysis in a Hölder space setting.
+In contrast to those classical results, we present approximation theory in a
+Sobolev space setting suitable in the context of the FEM. We will be partic-
+ularly interested in H 1 estimates although the results generalize naturally
+to other Sobolev space settings. The main results are Theorems 2.9 and
+2.12. Theorem 2.9 answers the question of approximability of holomorphic
+functions f in terms of the regularity of f (i.e., in which Sobolev space
+H k (Ω) the function f lies) and in terms of the geometry of Ω (the angle
+of exterior cones). Theorem 2.12 addresses the question of approximating
+singular functions (e.g., of the form z α ) by polynomials. It is shown that
+40                                                                 J.M. Melenk
+
+
+for the approximation of such singlar functions on domains with a convex
+corner at the singularity, polynomials have even better approximation prop-
+erties than those guaranteed by Theorem 2.9. The numerical examples of
+Sect. 2.4 indicate that the approximation results of Theorems 2.9, 2.12 are
+essentially sharp. It should be mentioned that polynomials are not the only
+choice for the approximation of holomorphic functions. On bounded do-
+mains, the set of rational functions, the set of functions {enz | n ∈ N0 },
+or {eaz | a in some dense subset of the unit circle} are dense (in Sobolev
+norms) in the set of holomorphic functions as well. An approximation-
+theoretical justification for considering polynomials is that they are optimal
+in the sense of n–width ([22]) for the approximation of rotationally invariant
+classes of holomorphic functions on discs, [25].
+
+
+2.1. Properties of conformal maps and miscellaneous lemmas
+In this section, we consider bounded, simply connected Lipschitz domains
+Ω ⊂ C. We introduce the following semi norms on the space of holomorphic
+functions. For k ∈ N0 , s ∈ (0, 1), and f holomorphic on Ω we define
+Sobolev norms of fractional order as follows:
+                      Z                 1/2
+                             (k)  2
+            |f |k,Ω =     |f (z)| dxdy        ,
+                         Ω
+                        k Z
+                                                      !1/2
+                        X
+          kf kk,Ω =               |f (n) (z)|2 dxdy          ,
+                        n=0 Ω
+                      Z      Z                                  1/2
+                                |f (z) − f (ζ)|2
+           |f |s,Ω =                        2+2s
+                                                  dξdη dxdy             ,
+                       z∈Ω ζ∈Ω |z − ζ|
+                                          1/2
+       kf kk+s,Ω = kf k2k,Ω + |f (k) |2s,Ω      ,
+
+and we define the Sobolev spaces Ht (Ω), t ≥ 0, of holomorphic functions
+             Ht (Ω) := {f holomorphic on Ω | kf kt,Ω < ∞}.
+Remark 2.1 It is easy to see that the spaces Hk (Ω) are Hilbert spaces (be-
+ing subspaces of the usual Sobolev spaces, only closedness needs to be
+checked—this follows from Montel’s Theorem) and that Ht+ε (Ω) is com-
+pactly embedded in Ht (Ω) for all t ≥ 0, ε > 0.
+Definition 2.2 Let Ω be a bounded, simply connected Lipschitz domain.
+Denote by ϕΩ the conformal map ϕΩ from the exterior of the unit ball
+B1 (0) onto the exterior of Ω which satisfies ϕΩ (∞) = ∞ and ϕ0Ω (∞) > 0.
+We introduce for h > 0 the level–lines Lh by
+                      Lh := {ϕΩ (z) ∈ C | |z| = 1 + h}.
+Harmonic and generalized harmonic polynomials                                  41
+
+
+Since the level–lines are closed, non–selfintersecting, analytic curves, the set
+C \ Lh has two components of connectedness. Int(Lh ) denotes the bounded
+component of connectedness and Ext(Lh ) the unbounded component.
+   We say that Ω satisfies an exterior cone condition with angle 0 < λπ <
+2π if for any z ∈ C\Ω there is a cone C with vertex in z such that C ⊂ C\Ω
+and C is congruent to a fixed reference cone C0 (λπ, ρ) of the form
+
+              C0 (λπ, ρ) := {z ∈ C | 0 < arg z < λπ, |z| < ρ}.
+
+Similarly, we define an interior cone condition. We call Ω star-shaped with
+respect to z0 , if for all z ∈ Ω the line segment [z0 , z] is completely contained
+in Ω. We call Ω star-shaped with respect to the ball Br (z0 ), if Ω is star-
+shaped with respect to every z ∈ Br (z0 ).
+    Since Ω is Lipschitz, the map ϕΩ has a continuous extension to ∂Ω. Note
+that Ω ⊂ Int(Lh ) for all h > 0. One essential tool for our approximation
+results are bounds on the distance of level–lines Lh to the boundary ∂Ω.
+Lemma 2.3 Let Ω be a bounded Lipschitz domain satisfying an exterior
+cone condition with angle λπ and an interior cone condition with angle Λπ
+and let ϕΩ be the corresponding conformal map as in Definition 2.2. Then
+there are constants C1 , C2 , C3 > 0 depending only on Ω such that
+
+         dist(Lh , Lh0 ) ≥ C1 h|h − h0 |,  0 < h < h0 < 1,
+              C2 h2−Λ ≤ dist(Lh , ∂Ω) ≤ C3 hλ ,      0 < h < 1,
+                                     |z|
+              |ϕ0Ω (z)| ≤ ϕ0Ω (∞)            ∀ |z| > 1.
+                                   |z| − 1
+Proof. These are classical estimates. The first may be proved using Koebe’s
+distortion Theorem ([15]). The second estimates follow from a comparison
+of the level–lines of Ω with the level–lines of appropriately chosen polygons,
+for which the conformal maps are explicitly known owing to the Schwarz–
+Christoffel formulae. Finally, the last one follows from the area formula
+([15]). u t
+Lemma 2.4 (interior estimates) Let Ω be a domain. For  > 0 define
+Ω := {z ∈ Ω | B (z) ⊂ Ω}. Then, for f ∈ Hk (Ω), 0 ≤ k ≤ 1,
+
+(3)           kf kL∞ (Ω ) ≤ π −1/2 −1 kf k0,Ω ,
+(4)             kf 0 k0,Ω ≤ −(1−k) |f |k,Ω ,
+(5)          kf (m) k0,Ω ≤ mm−k −(m−k) |f |k,Ω ,         m ∈ N.
+
+Proof. The first estimate can be found in [15]. For the second one, we
+distinguish the cases k = 0 and 0 < k < 1, the case k = 1 being obvious.
+42                                                                      J.M. Melenk
+
+
+For k = 0, we have by Cauchy’s integral formula for every 0 < r < :
+             Z                         Z 2π
+           1            f (t)        1      f (z + reiϕ )
+f 0 (z) =                      dt =                       dϕ   ∀z ∈ Ω .
+          2πi ∂Br (z) (z − t)2      2π 0        reiϕ
+
+Taking squares on both sides and integrating in the z variable over Ω , gives
+with the change of variables ζ = z + reiϕ
+                                            1
+                            kf 0 k20,Ω ≤      kf k20,Ω .
+                                            r2
+Letting r tend to  finishes the argument for the case k = 0. Let us now
+consider the case 0 < k < 1. Cauchy’s integral formula gives for 0 < r < 
+              Z                         Z
+ 0        1             f (t)         1         f (t) − f (z)
+f (z) =                       2
+                                dt =                          dt ∀z ∈ Ω .
+         2πi ∂Br (z) (z − t)         2πi ∂Br (z) (z − t)2
+
+The Cauchy-Schwarz inequality gives
+                 Z                             Z
+     0    2   1          |f (t) − f (z)|2                    1
+   |f (z)| ≤ 2                    2+2k
+                                          |dt|                 2−2k
+                                                                    |dt|
+             4π ∂Br (z) |z − t|                 ∂Br (z) |z − t|
+                          Z
+             2π −(1−2k)            |f (t) − f (z)|2
+            ≤ 2r                            2+2k
+                                                    |dt|.
+             4π            ∂Br (z) |z − t|
+
+Multiplying both sides of this inequality with r1−2k , integrating over r from
+0 to  and then integrating in z over Ω finishes the proof of the second
+estimate. The third inequality follows by applying the second one repeatedly:
+For δ = /m define domains Ω = Ωmδ ⊂ Ω(m−1)δ ⊂ · · · ⊂ Ωδ ⊂ Ω and
+use the second estimate to obtain
+
+       |f (m) |0,Ω ≤ δ −1 |f (m−1) |0,Ω(m−1)δ ≤ · · · ≤ δ −(m−1) |f 0 |0,Ωδ
+                   ≤ δ −(m−1) δ −(1−k) |f |k,Ω
+
+which finishes the proof of the third inequality.           t
+                                                            u
+We finally need the following Bramble–Hilbert type lemma.
+Lemma 2.5 Let Ω be a bounded simply connected domain, f ∈ Hk+s (Ω),
+k ∈ N0 , s ∈ [0, 1), and z0 ∈ Ω. Denote Tn the Taylor polynomial of degree
+n of f about the point z0 and set T−1 ≡ 0. Then
+
+                kf − Tk kk+s,Ω ≤ C|f (k) |s,Ω               if s > 0,
+                                            (k)
+                kf − Tk−1 kk,Ω ≤ C|f              |0,Ω      if s = 0,
+
+where C > 0 depends only on Ω, z0 , and k, s.
+Harmonic and generalized harmonic polynomials                                43
+
+                                            P
+Proof. It suffices to show that the map f 7→ 0≤n<k+s |f (n) (z0 )|+|f (k) |s,Ω
+defines a norm on Hk+s (Ω) equivalent to k · kk+s,Ω as then the desired fol-
+lows by applying this norm equivalence to the function f − Tk for s > 0
+and f − Tk−1 for s = 0. One estimate for this norm equivalence follows
+from Lemma 2.4 and the other one follows from the same arguments (here,
+Remark 2.1 is necessary) as those used for the “standard” Bramble-Hilbert
+Lemma (cf., e.g, [4]). u  t
+    Polynomials can approximate functions holomorphic on a domain prop-
+erly containing the domain of interest at an exponential rate. The following
+theorem, in its present form due to Mergelyan ([21,27] or [17]), makes this
+more precise:
+Theorem 2.6 Let Ω be a bounded, simply connected Lipschitz domain sat-
+isfying an interior and exterior cone condition. Let f ∈ L∞ (Int(L2h )) (with
+h ≤ 1) be holomorphic on Int(L2h ). Then there are C, α ≥ 0 depending
+only on Ω and a sequence (Pp )∞   p=0 of polynomials of degree p such that
+
+        kf − Pp kL∞ (Int(Lh/2 )) ≤ Ch−α (1 + h)−p kf kL∞ (Int(L2h )) .
+The classical formulation of Theorem 2.6 is concerned with L∞ estimates.
+However, by Cauchy’s integral theorem, estimates on higher derivatives are
+straightforward. We record this observation for further reference in
+Corollary 2.7 With the hypotheses of Theorem 2.6 and f ∈ H0 (Int(L4h ))
+there is a sequence (Pp )∞
+                         p=0 of polynomials of degree p such that
+
+   |(f − Pp )(j) |L∞ (Ω) ≤ Cj h−βj (1 + h)−p kf k0,Int(L4h ) ,    j ∈ N0 ,
+where Cj , βj ≥ 0 depend only on Ω and j.
+Proof. By Cauchy’s formula for (f − Pp )(j) , j ∈ N0 , and with the estimate
+Ch−(2−Λ) ≤ dist(Lh/2 , ∂Ω) (Lemma 2.3), Theorem 2.6 implies that the
+polynomials Pp of Theorem 2.6 actually satisfy
+
+(6) k(f − Pp )(j) kL∞ (Ω) ≤ Cj h−j(2−Λ) h−α (1 + h)−p kf kL∞ (Int(L2h ))
+where the constants Cj depend only on j and Ω. Finally, the estimate on the
+distance of level-lines (Lemma 2.3) and the interior estimate (3) allow us
+to bound kf kL∞ (Int(L2h )) by kf k0,Int(L4h ) at the expense of some negative
+powers of h. u t
+
+
+2.2. Approximation in Sobolev spaces
+
+Let us first prove the density of polynomials in Sobolev spaces of holomor-
+phic functions.
+44                                                                          J.M. Melenk
+
+
+Proposition 2.8 Let Ω be a bounded simply connected Lipschitz domain.
+Then polynomials are dense in H0 (Ω) and H1 (Ω).
+Proof. The density in H0 (Ω) is proved in [15]. For the density in H1 (Ω),
+let f ∈ H1 (Ω), z0 ∈ Ω, and  > 0 be given. By the density of polynomials
+in H0 (Ω) there is a polynomial QRsuch that kf 0 −Qk0,Ω ≤ . By Lemma 2.5
+                                   z
+the polynomial P (z) = f (z0 ) + z0 Q(t)dt satisfies
+                   kf − P k0,Ω ≤ Ckf 0 − Qk0,Ω ≤ C.
+This finishes the proof.   t
+                           u
+The main theorem of this section is
+Theorem 2.9 Let Ω be a bounded Lipschitz domain, star-shaped with re-
+spect to a ball. Assume that Ω satisfies an exterior cone condition with angle
+λπ. Let f ∈ Hk+s (Ω), k ∈ N0 , s ∈ [0, 1). Then there is a sequence (Pp ) of
+polynomials of degree p ≥ k + s − 1 such that
+                                                      
+                                      k+s−j   ln(p + 2) λ(k+s−j) (k)
+   |f − Pp |j,Ω ≤ C (diam(Ω))                                    |f |s,Ω ,
+                                                p+2
+                    j = 0, . . . , k,
+where the constant C > 0 depends only on k, s, and the shape of Ω.
+Remark 2.10 It is at present not clear whether the factor (ln(p + 2))k+s−j
+is sharp. The exponent λ(k + s − j), however, appears to be sharp from the
+numerical experiments in Sect. 2.4 ahead.
+The proof of Theorem 2.9 proceeds in two steps. In the first step, an approx-
+imation Tk is constructed which is holomorphic on a domain Ω  properly
+containing Ω. In the second step, Tk is approximated by polynomials using
+Corollary 2.7. The following lemma formulates the procedure of the first
+step.
+Lemma 2.11 Assume the hypotheses of Theorem 2.9 and assume that Ω is
+star-shaped with respect to the ball Bρ (0), ρ > 0. For 0 <  < 12 define
+(7)                    Ω  = (1 − )−1 Ω,
+                               k
+                               X 1
+(8)                 Tk (z) =            f (n) ((1 − )z)(z)n .
+                                   n!
+                            n=0
+Then Tk   is holomorphic on Ω  and
+(9)                C1  ≤ dist(∂Ω  , Ω) ≤ C2 ,
+(10)       |f − Tk |j,Ω ≤ C3 k+s−j |f (k) |s,Ω ,       j = 0, . . . , k,
+(11)          |Tk |0,Ω  ≤ C4 kf kk,Ω ,
+where C1 , C2 , C3 , and C4 depend only on Ω, k, and s.
+Harmonic and generalized harmonic polynomials                                            45
+
+
+Proof. By a simple geometrical consideration, we have
+                        ρ                                
+(12)                        ≤ dist(∂Ω  , Ω) ≤ diam(Ω)
+                       1−                              1−
+and therefore (9) follows. Estimate (11) follows by the change of variables
+ζ = (1 − )z.
+    Since Tk is the k-th order Taylor polynomial of f , the integral form of
+the remainder gives
+                            Z
+                          1 z
+       f (z) − Tk (z) =             f (k+1) (t)(z − t)k dt
+                         k! (1−)z
+                                Z 1
+                          1
+(13)                   = k+1          f (k+1) ((1 − τ )z) z k+1 τ k dτ.
+                         k!       τ =0
+
+Let us first consider the case j = 0. If 0 = j = k + s, then estimate (10)
+follows directly from the change of variables ζ = (1 − )z. Let therefore
+0 = j < k + s. Choose 0 < δ < 1/2 such that 2(k + s + δ − 1) > −1.
+(13) yields
+
+       |f − Tk |20,Ω
+                          Z      Z 1                                          2
+           1 2(k+1)
+       ≤                                 f (k+1) ((1 − τ )z) z k+1 τ k dτ       dxdy
+         (k!)2         z∈Ω        τ =0
+           (diam(Ω))2(k+1)
+       ≤                     2(k+1)
+           (k!)2 (1 − 2δ)
+           Z      Z 1
+                                            2
+         ×              f (k+1) ((1 − τ )z) τ 2(k+δ) dτ dxdy
+             z∈Ω τ =0
+                   Z 1            Z
+                                                         2
+            2(k+1)         2(k+δ)
+       ≤ C             τ                     f (k+1) (z) dτ dxdy.
+                        τ =0             z∈(1−τ )Ω
+
+Reasoning analogously to (12), we see that dist((1 − τ )Ω, ∂Ω) ≥ ρτ .
+Hence, we can apply estimate (4) of Lemma 2.4 to obtain
+                               Z 1
+               2        2(k+1)
+      |f − Tk |0,Ω ≤ C             τ 2(k+δ) (τ )−2(1−s) |f (k) |2s,Ω dτ
+                                          τ =0
+                               2(k+s)
+                         ≤ C           |f (k) |2s,Ω
+
+where we used the fact that 2(k + s + δ − 1) > −1. This concludes the proof
+of the case j = 0. Let us now consider the case 0 < j ≤ k. For s = 0 the
+claim follows directly from the Definition (8) by taking the jth derivative
+and then applying estimate (5) of Lemma 2.4 to each of the terms. For the
+remaining case s > 0, we see that by differentiating under the integral sign
+in the remainder formula (13) we have to estimate terms which are very
+46                                                                     J.M. Melenk
+
+
+similar to the ones in the case j = 0 above except that instead of f (k+1)
+                           0
+higher derivatives f (k+1+j ) , 0 ≤ j 0 ≤ j, are involved. Mutatis mutandis, the
+arguments of our analysis of the case j = 0 apply if we use (5) instead of (4)
+of Lemma 2.4 and choose δ ∈ (0, 1/2) such that 2(k +s+δ −1−j 0 ) > −1.
+                                                                               t
+                                                                               u
+We are now in position to prove Theorem 2.9.
+Proof of Theorem 2.9. Without loss of generality, we may assume that Ω is
+star shaped with respect to a ball Bρ (0), ρ > 0. The factor (diam(Ω))k+s−j
+is obtained by the usual scaling argument. We may therefore restrict our-
+selves to the case diam(Ω) = 1.
+    For  > 0 to be chosen appropriately below, let Tk be defined as in
+Lemma 2.11. We have
+
+(14)                  |f − Tk |j,Ω ≤ Ck+s−j |f (k) |s,Ω .
+
+Let us now approximate Tk by polynomials Pp of degree p ≥ k + s − 1. To
+that end, we note that by (9) of Lemma 2.11 and Lemma 2.3 there is C > 0
+such that the inclusion Int(L4h ) ⊂ Ω  holds for
+
+                                   h := C1/λ .
+
+An application of Corollary 2.7 to the function Tk ∈ H0 (Int(L4h )) gives
+the existence of polynomials Pp of degree p such that
+
+       |Tk − Pp |j,Ω ≤ Cj h−βj (1 + h)−p kTk k0,Int(L4h ) ,      j ∈ N0 .
+
+Estimate (11) and the restriction j ≤ k imply
+
+            |Tk − Pp |j,Ω ≤ Ch−β (1 + h)−p kf kk,Ω ,          j ≤ k,
+
+for some C, β ≥ 0. Thus, the total error is (recalling h = C1/λ )
+
+       |f − Pp |j,Ω ≤ |f − Tk |j,Ω + |Tk − Pp |j,Ω
+                         h                           i
+                    ≤ C k+s−j + −β/λ (1 + C1/λ )−p kf kk+s,Ω ,
+                       j = 0, . . . , k.
+
+Choosing
+                                                    λ
+                                         ln(p + 2)
+(15)                         =        K
+                                           p+2
+for sufficiently large K leads to the bound
+                                   
+                          ln(p + 2) λ(k+s−j)
+(16) |f − Pp |j,Ω ≤ C                        kf kk+s,Ω , j = 0, . . . , k.
+                            p+2
+Harmonic and generalized harmonic polynomials                              47
+
+
+Replacing the full k · kk+s,Ω by the appropriate semi norm on the right hand
+side follows now by a standard argument with the aid of Lemma 2.5: Let p0
+be the smallest integer such that p0 ≥ k + s − 1. Applying estimate (16)
+to the function f − T̃p0 where T̃p0 is the Taylor polynomial of order p0 of
+f about the origin 0 ∈ Ω, we get the existence of polynomials P̃p , p ≥ p0
+such that
+                                 
+                        ln(p + 2) λ(k+s−j)
+    |f − P̃p |j,Ω ≤ C                        kf − T̃p0 kk+s,Ω
+                          p+2
+                                 
+                        ln(p + 2) λ(k+s−j) (k)
+                  ≤C                         |f |s,Ω ,      j = 0, . . . , k.
+                          p+2
+                                                                            t
+                                                                            u
+
+
+2.3. Approximation of singular functions z α , z α ln z
+
+In the preceding section, we analyzed the approximation properties of poly-
+nomials for the approximation of functions f ∈ Hk+s (Ω). No assumptions
+on a possible continuation of f across (parts of) ∂Ω were made. Singu-
+lar functions of the form z α , z α ln z, which are of practical importance as
+they arise typically as the solutions of Laplace’s equation in domains with
+corners, permit analytic continuation across parts of ∂Ω. This observation
+motivates the analysis of the approximation of functions f ∈ Hk+s (Ω)
+which can be extended across ∂Ω except at a singularity z0 ∈ ∂Ω. The
+following theorem shows that for the approximation of such functions, the
+results of Theorem 2.9 can be improved provided that the singularity z0 is
+located at a convex corner of the domain Ω.
+Theorem 2.12 Let Ω ⊂ Ω0 be bounded Lipschitz domains with piecewise
+C 1 boundaries. Assume that Ω satisfies an exterior cone condition with
+angle λπ > π at z0 ∈ ∂Ω, and assume that there is γ > 0 such that
+(17)              dist(z, ∂Ω0 ) ≥ γ|z − z0 |      ∀z ∈ ∂Ω.
+Let f ∈ Hk+s (Ω0 ), k ∈ N0 , s ∈ [0, 1). Then there is C > 0 depending only
+γ and the shapes of Ω, Ω0 , and a sequence (Pp ) of polynomials of degree
+p ≥ k + s − 1 such that
+                                                    
+                                          ln(p + 2) λ(k+s−j) (k)
+  |f − Pp |j,Ω ≤ C (diam(Ω0 ))k+s−j                            |f |s,Ω0 ,
+                                            p+2
+                 j = 0, . . . , k.
+The geometric interpretation of condition (17) is that ∂Ω and ∂Ω0 can only
+meet in the point z0 and they can only meet in a “non–tangential” way (cf.
+Fig. 1). Before proving Theorem 2.12, let us note
+48                                                                    J.M. Melenk
+
+
+
+
+                        Fig. 1. Setting of Theorem 2.12
+
+
+Corollary 2.13 Let f be of the form z α or z α lnβ z with α, β ≥ 0. Let Ω be
+a bounded Lipschitz domain with exterior angle λπ at 0 ∈ ∂Ω. Then there
+is a sequence (Pp )∞
+                   p=0 of polynomials of degree p such that for all  > 0
+
+           |f − Pp |j,Ω ≤ C (p + 1)−λ(α+1−j)+ ,         j = 0, 1,
+where C depends only on , Ω, and f .
+Proof. The corollary follows immediately from Theorem 2.12 for the case
+λπ > π and from Theorem 2.9 for the case λπ ≤ π if we observe that
+f ∈ Hα+1− (Ω) for all  > 0. ut
+
+Remark 2.14 This corollary shows more clearly the difference between The-
+orem 2.12 and Theorem 2.9. Whereas, in order to apply Theorem 2.9 one
+has to assume λ ≤ 1, Theorem 2.12 allows us to infer improved rates of
+convergence if the singularity of the function is located in a convex cor-
+ner of the domain. For the approximation of functions z α in the H 1 norm,
+Corollary 2.13 yields – for the approximation in the H 1 norm – the rate
+(p + 1)−λα+ where λ > 1 for a convex corner; Theorem 2.9 only yields
+(p + 1)−α+ for the approximation in the H 1 norm. This result for the ap-
+proximation of singular functions is similar to the “doubling of the rate of
+convergence” in the standard p version: In [26] the approximation of func-
+tions of the form g(r, θ) = rα Φ(θ), (Φ smooth) by spaces of full polynomials
+Harmonic and generalized harmonic polynomials                              49
+
+
+on triangles T is considered. It is assumed that one vertex of T is located in
+the origin and that the angle at that vertex is less than π/2. Then there are
+polynomials Qp of degree p and C > 0 such that
+
+                 kg − Qp kH 1 (T ) ≤ C(p + 1)−2α ∼ CN −α
+
+where N stands for the number of degrees of freedom. On the other hand,
+approximating a harmonic function of the form u = Im z α on such a tri-
+angle T gives by Theorem 2.12 with λ = 3/2 the existence of harmonic
+polynomials up such that ku − up kH 1 (T ) ≤ C(p + 1)−λα+ ∼ CN −3/2α+ .
+Proof of Theorem 2.12. The proof of Theorem 2.12 is very similar to the proof
+of Theorem 2.9. Again, we will restrict ourselves to the case diam(Ω0 ) =
+1 and obtain the general case by a scaling argument. As in the proof of
+Theorem 2.9, we construct a function Tk with f − Tk small and Tk being
+holomorphic on a domain properly containing Ω. Approximating Tk by
+polynomials then concludes the argument.
+   Without loss of generality let us assume that z0 = 0 and that the exterior
+cone condition satisfied by Ω at the point z0 is such that (for some ρ > 0)
+
+(18)            {z ∈ Bρ (0) | |arg z| > (2 − λ)π/2} ⊂ C \ Ω
+
+The approximation Tk is then defined by
+                                 k
+                                 X 1
+(19)                  Tk (z) =              f (n) (z + )(−)n ,
+                                       n!
+                                 n=0
+
+which is holomorphic on Ω −. In order to imitate the proofs of Lemma 2.11
+and Theorem 2.9 we need the following two properties:
+1. There is C > 0 such that
+
+   (20)                       Chλ + Int(Lh ) ⊂ Ω0 .
+
+2. There are κ > 0, 0 > 0 such that
+
+   (21)             ∪z∈Ω Bκ (z + ) ⊂ Ω0              ∀ 0 <  < 0 .
+
+Let us postpone the proof of these two properties. Since Tk is the Taylor
+polynomial of f about the point z +  evaluated at z = (z + ) −  we have
+again the integral remainder formula:
+                              Z
+                           1 z (k+1)
+          f (z) − Tk (z) =         f       (t)(z − t)k dt
+                           k! z+
+                                      Z 1
+                           1      k+1
+                         = (−)              f (k+1) (z + τ )τ k dτ.
+                           k!           τ =0
+50                                                                      J.M. Melenk
+
+
+Similar arguments as in the proof of Lemma 2.11 (here we need (21)) pro-
+duce
+           |f − Tk |j,Ω ≤ Ck+s−j |f (k) |s,Ω0 , j = 0, . . . , k.
+Let us now turn to the approximation of Tk by polynomials. (20) gives the
+existence of C > 0 such that for
+                                   h := C1/λ
+the inclusion  + Int(L4h ) ⊂ Ω0 holds. Applying Corollary 2.7 to the
+approximation Tk gives the existence of polynomials Pp of degree p such
+that
+         |Tk − Pp |j,Ω ≤ Cj h−βj (1 + h)−p |Tk |0,Int(L4h ) ,      j ∈ N0 .
+Observing that  + Int(L4h ) ⊂ Ω0 , the change of variables ζ = z +  on
+the right hand side gives
+         |Tk − Pp |j,Ω ≤ Ch−β (1 + h)−p kf kk,Ω0 ,          j = 0, . . . , k.
+
+Just as in the proof of Theorem 2.9 setting  = K {ln(p + 2)/(p + 2)}λ for
+sufficiently large K produces the estimate
+                                
+                        ln(p + 2) λ(k+s−j)
+   |f − Pp |j,Ω ≤ C                          kf kk+s,Ω ,   j = 0, . . . , k.
+                          p+2
+Again, an application of Lemma 2.5 allows us to replace the full k · kk+s,Ω
+norm on the right hand side by the desired semi norm.
+   Let us now check the validity of assertions (20), (21). (21) follows from
+simple geometrical considerations: ∂Ω0 approaches Ω only in z0 = 0 and
+z0 = 0 is a convex corner of Ω.
+   Because the boundaries of Ω and Ω0 are piecewise smooth, there are ρ0 ,
+δ > 0 such that (cf. Fig. 1)
+(22)            {z ∈ Bρ0 (0) | |arg z| < (2 − λ)π/2 + δ} ⊂ Ω0 .
+Define
+                K := {z ∈ Bρ0 (0) | |arg z| > (2 − λ)π/2 + δ}.
+Then it follows from the properties of conformal maps and the fact that Ω
+satisfies an exterior cone condition with angle λπ that there is C > 0 such
+that
+(23)                dist(z, 0) ≤ Chλ       ∀ z ∈ Lh ∩ K.
+(20) follows now because for z ∈ Lh ∩ K (23) and (22) give z + Chλ ∈ Ω0
+for C sufficiently large, and for z ∈ Lh \ K either |z| > ρ0 , in which case
+(20) follows for h sufficiently small by (17), or |z| < ρ0 , in which case
+z ∈ Ω0 and thus z + Chλ ∈ Ω0 .                                            t
+                                                                          u
+Harmonic and generalized harmonic polynomials                                      51
+
+
+      Table 1. Theoretical and numerical rates for various angles ω and values α
+  ω                        π/8    π/4    π/2    2π/3     π    3/2π 5/3π
+  λ = (2π − ω)/π           15/8   7/4    3/2     4/3     1     1/2   1/3
+  λα for α = 1/2          0.9375 0.875 0.75 0.667       0.5   0.25 0.1667
+  numerical rate; α = 1/2 0.9313 0.8692 0.7450 0.6622 0.4967 0.2454 0.1565
+  λα; α = 3/2             2.8125 2.625 2.25       2     1.5   0.75    0.5
+  numerical rate; α = 3/2 2.7942 2.6080 2.2355 1.9872 1.4905 0.7428 0.4893
+
+
+Remark 2.15 Theorem 2.12 can be extended to the case of curvilinear poly-
+gons, star shaped with respect to a ball Bρ (z0 ). Letting z1 , . . . , zN be the
+corners of Ω and assuming that Ω satisfies a cone condition with angle λπ
+at each corner and that
+                                        N
+                                        Y
+                dist(z, ∂Ω0 ) ≤ γ             |z − zj |,   z ∈ ∂Ω,
+                                        j=1
+
+
+the assertion of Theorem 2.12 still holds true. To see this, it is enough to set
+
+                        k
+                        X 1
+             Tk (z) =              f (n) ((1 − )(z − z0 ))((z − z0 ))n
+                              n!
+                        n=0
+
+and reasoning as in the proof of Theorem 2.12 yields the desired result.
+Remark 2.16 An interesting feature of the approximation of holomorphic
+functions is that it is possible to construct approximants which preserve the
+global rate of converge (as in Theorems 2.9, 2.12) but have at the same time
+better rates of convergence on compact subsets. We refer the reader to [17]
+where this is carried out for some simple geometries in a Sobolev space
+setting and to [14] where this is done in an L∞ setting for general domains.
+
+
+
+2.4. Numerical example
+
+The aim of the following numerical experiments is to illustrate the results
+of Theorems 2.9, 2.12 and to show numerically that the rates obtained there
+are essentially sharp. To that end, we consider the approximation of the
+harmonic functions uα = Im z α (α = 1/2 and α = 3/2) by harmonic
+polynomials of degree p on the sectors S(ω) of aperture ω at the origin
+given by
+
+      S(ω) := {z ∈ C | |z| < 1 and | arg z| < ω/2},              0 < ω < 2π.
+52                                                                                                         J.M. Melenk
+
+                                        approx. of Im z**(1/2) by harmonic polyn. on sector with angle w
+                               0
+                              10
+
+
+
+
+                               −1
+                              10
+       rel. error in energy
+
+
+
+
+                               −2
+                              10
+
+
+
+
+                               −3
+                              10
+
+
+
+
+                               −4
+                              10
+
+
+
+
+                               −5
+                              10    0                                    1                                     2
+                                   10                                 10                                     10
+                                                             polynomial degree p
+
+Fig. 2. Approximation of Im z 1/2 on S(ω) for ω = π/8, π/4, π/2, 2π/3, π, 3/2π, 5/3π
+(in ascending order)
+
+
+
+In our numerical examples we focus on the effect of ω on the following best
+approximation problem in the H 1 semi norm (the “energy norm”):
+
+
+                         E(ω, α, p) := min{|∇(uα − vp )|L2 (S(ω))
+(24)                                        | vp harmonic polynomial of degree p}.
+
+
+For every ω, the functions uα are in H α+1− (S(ω)) ( > 0 arbitrary). The-
+orems 2.9, 2.12 therefore yield bounds of the form E(ω, α, p) ≤ Cp−λα+
+with λ = (2π − ω)/π. The computational results are depicted in Figs. 2 and
+3 where we plot E 2 (ω, α, p) (the “energy”) versus the polynomial degree p.
+As predicted by Theorem 2.9, the rate of the approximation deteriorates for
+ω → 2π, and it improves as the aperture ω → 0, the latter being in agreement
+with the results of Theorem 2.12. A quantitative analysis of these observa-
+tions can be found in Table 1: For our choices of apertures ω we compare
+the bounds Cp−λα of Theorems 2.9, 2.12 with the rates of convergence ob-
+served numerically in Figs. 2, 3. We see that the numerically observed rates
+of convergence are very close to the rates predicted by Theorems 2.9, 2.12,
+which shows that the rates of convergence presented in these two theorems
+are essentially the best possible ones.
+Harmonic and generalized harmonic polynomials                                                                   53
+
+                                        approx. of Im z**(3/2) by harmonic polyn. on sector with angle w
+                              0
+                             10
+
+
+
+                              −2
+                             10
+
+
+
+                              −4
+                             10
+      rel. error in energy
+
+
+
+
+                              −6
+                             10
+
+
+
+                              −8
+                             10
+
+
+
+                              −10
+                             10
+
+
+
+                              −12
+                             10     0                                    1                                  2
+                                  10                                  10                                   10
+                                                             polynomial degree p
+
+Fig. 3. Approximation of Im z 3/2 on S(ω) for ω = π/8, π/4, π/2, 2π/3, π, 3/2π, 5/3π
+(in ascending order)
+
+
+3. Generalized harmonic polynomials
+
+3.1. Preliminaries
+
+We consider now the general elliptic equation
+
+(25) Lu := −∆u + a(x, y)ux + b(x, y)uy + c(x, y)u = 0 on Ω ⊂ R2
+
+where the functions a, b, and c are real analytic on Ω. We assume that
+Ω ⊂ R2 is a bounded Lipschitz domain.
+    S. Bergman and I.N. Vekua derived independently an operator ReV,
+the so-called Bergman-Vekua operator, that maps holomorphic functions
+(normalized to be real in an arbitrary point) onto solutions of (25), [1,28].
+In fact, this operator is injective and onto. We show here that this operator
+is additionally bicontinuous (i.e., it is continuous and its inverse is also
+continuous) with respect to Sobolev norms k · kH k .
+    In Sect. 2, we analyzed the approximation of holomorphic functions
+f ∈ H k by complex polynomials. The bicontinuity result of the Bergman-
+Vekua operator ReV implies that for each polynomial approximation result
+of Sect. 2, an analogous result for solutions u ∈ H k of (25) can be formulated
+for generalized harmonic polynomials, i.e., the functions ReV(1), ReV(z),
+ReV(iz), ReV(z 2 ) . . ..
+54                                                                 J.M. Melenk
+
+
+    Before we embark on the proof the bicontinuity result, let us comment on
+the difference between the theories of Bergman and Vekua. Bergman con-
+structed a series representation of the operator ReV directly from the data
+a, b, c. His approach therefore leads immediately to concrete realizations of
+the operator ReV, [2, 3, 23] (see also the discussion on localized versions
+of ReV in Sect. 3.3). In contrast to Bergman’s definition of the operator
+ReV, Vekua introduced ReV in terms of the Riemann function G, which is
+the solution of an appropriate auxiliary problem. This abstract definition of
+the Bergman-Vekua operator is more suitable for our analysis, and we will
+use it in the following exposition. Nevertheless, the existence proof for G
+given by Vekua is constructive as it identifies G as the solution of an appro-
+priate Volterra integral equation which can be solved by Picard iterations.
+This procedure may be imitated for constructing good approximations of
+ReV(z k ), ReV(iz k ) (see also Sect. 3.3).
+Remark 3.1 The theory of Bergman and Vekua is restricted to elliptic equa-
+tions in two dimensions. However, representation formulas for solutions of
+elliptic equations in three variables are available in terms of two holomorphic
+functions, [5, 6, 9].
+Remark 3.2 We concentrate in the present section on the approximation
+properties of generalized harmonic polynomials, the images of (complex)
+polynomials under the Bergman-Vekua operator. However, it is worth noting
+that the Bergman-Vekua operator maps any system of functions which are
+dense in the set of holomorphic functions (in some Sobolev norm) onto a
+dense set of solutions of (25). It should be mentioned in this context that
+approaches for the construction of complete systems which are not based
+on the Bergman-Vekua operator have been been proposed in the literature.
+Typically, these approaches rely on the knowledge of a Green’s function,
+[10].
+
+We identify R2 with the complex plane    C via z = x + iy and
+                                                              introduce
+                               ∂      1   ∂     ∂    ∂     1  ∂      ∂
+the two differential operators ∂z = 2 ∂x − i ∂y , ∂z = 2 ∂x      + i ∂y   .
+Concerning the coefficients a, b, c, we make the assumption that they can
+be extended analytically:
+                 ∃Ω 0 ⊂ C s.t. Ω ∪ ∂Ω ⊂ Ω 0 and A, B, C
+(26)             are analytic on Ω 0 × Ω 0 where
+                                        z + ζ z − ζ 
+                   1     z +ζ z −ζ
+         A(z, ζ) =    a      ,      + ib        ,         ,
+                   4       2    2i           2     2i
+                                                      
+                   1     z +ζ z −ζ      z + ζ z − ζ 
+         B(z, ζ) =    a      ,      − ib        ,         ,
+                   4       2    2i           2     2i
+Harmonic and generalized harmonic polynomials                                      55
+
+                  1 z + ζ z − ζ 
+         C(z, ζ) = c      ,        .
+                  4    2     2i
+By [28], we have
+Theorem 3.3 (Vekua) The solution u of (25) can be continued analytically
+to a solution
+                         z + ζ z − ζ 
+            U (z, ζ) = u       ,        ,   (z, ζ) ∈ Ω × Ω,
+                            2     2i
+of the equation
+                ∂2              ∂U           ∂U
+      LU ≡          U + A(z, ζ)    + B(z, ζ)    + C(z, ζ)U = 0.
+               ∂z∂ζ             ∂z           ∂ζ
+In order to define the operator ReV which is used for the characterization
+of the solutions of (25), we introduce the notion of the Riemann function G
+associated with the operator L.
+Definition 3.4 The Riemann function
+                   G : Ω0 × Ω0 × Ω0 × Ω0 → C
+                               (z, ζ, t, τ ) 7→ G(z, ζ, t, τ )
+solves the problem
+           ∂2G    ∂AG ∂BG
+  L∗ G ≡        −     −      + CG = 0,
+           ∂z∂ζ    ∂z   ∂ζ
+                        G(t, τ, t, τ ) = 1,             (t, τ ) ∈ Ω 0 × Ω 0 ,
+   ∂
+      G(z, τ, t, τ ) − B(z, τ )G(z, τ, t, τ ) = 0,      z ∈ Ω0,     t, τ ∈ Ω 0 ,
+   ∂z
+    ∂
+       G(t, ζ, t, τ ) − A(t, ζ)G(t, ζ, t, τ ) = 0,      t ∈ Ω0,     ζ, τ ∈ Ω 0 .
+    ∂ζ
+The Riemann function G can be written as the solution of a Volterra integral
+equation which may be solved by Picard iterations. It follows that G is
+continuous on Ω 0 × Ω 0 × Ω 0 × Ω 0 and that it is holomorphic in each of the
+four variables ([28] for the details).
+Example 3.5 For Laplace’s equation, i.e., a = b = c = 0, the Riemann
+function is G ≡ 1.
+   For Helmholtz’s equation, i.e., a = b = 0, c =k 2 , k > 0, the Riemann
+                                  p
+function is G(z, ζ, t, τ ) = J0 k (z − t)(ζ − τ ) where J0 is the Bessel
+function of the first kind of order 0. Similarly,in the case a = b = 0,
+                                p
+c = −k 2 , G(z, ζ, t, τ ) = I0 k (z − t)(ζ − τ ) , where I0 is the modified
+Bessel functions of order 0.
+56                                                                         J.M. Melenk
+
+
+Definition 3.6 For z0 ∈ Ω 0 introduce the integral operator I[ϕ, z0 ] acting
+on holomorphic functions ϕ by
+                                             Z z
+                   1
+ I[ϕ, z0 ](z, ζ) =    G(z, z 0 , z, ζ)ϕ(z) +     ϕ(t)H(t, z 0 , z, ζ) dt
+                   2                          z0
+                                              Z ζ                           
+                     +G(z0 , ζ, z, ζ)ϕ(z) +       ϕ(τ )H ∗ (z0 , τ, z, ζ) dτ .
+                                                     z0
+
+Here, the integrals are path-independent and the kernels H, H ∗ are given
+by
+                                                      ∂G
+            H(t, τ, z, ζ) = B(t, τ )G(t, τ, z, ζ) −      (t, τ, z, ζ),
+                                                      ∂t
+                                                      ∂G
+           H ∗ (t, τ, z, ζ) = A(t, τ )G(t, τ, z, ζ) −    (t, τ, z, ζ).
+                                                      ∂τ
+Restricting ζ = z in the function I[ϕ, z0 ](z, ζ), we obtain (using the as-
+sumption that the coefficients a, b, c are real)
+ ReV[ϕ, z0 ](z) := I[ϕ, z0 ](z, z)
+                                           Z z                        
+(27)            = Re G(z, z 0 , z, z)ϕ(z) +     ϕ(t)H(t, z 0 , z, z) dt .
+                                                          z0
+
+Theorem 3.7 (Vekua) Let Ω ⊂ C be a simply connected, bounded Lip-
+schitz domain. Fix z0 ∈ Ω and let u be a solution of (25). Then there is a
+unique holomorphic ϕ with ϕ(z0 ) real such that
+               u(x, y) = ReV[ϕ, z0 ](z),            z = x + iy,
+               U (z, ζ) = I[ϕ, z0 ](z, ζ),         (z, ζ) ∈ Ω × Ω.
+Moreover, the function ϕ can be expressed in terms of U by
+               ϕ(z) = 2U (z, z 0 ) − U (z0 , z 0 )G(z0 , z 0 , z, z 0 ).
+Theorem 3.7 states essentially that the map I is a bijection between the
+holomorphic functions (which are real at the point z0 ) and the (real) solu-
+tions of (25). The next section shows that this operator (and its inverse) are
+continuous in Sobolev norms.
+
+
+3.2. Regularity of u vs. regularity of ϕ
+
+In [7], it was shown that if a solution u of (25) is in a Hölder space, then the
+holomorphic function ϕ corresponding to u by Theorem 3.7 is in the same
+Hölder space and vice versa. Theorems 3.8, 3.11 show that an analogous
+result holds true in a Sobolev space setting.
+Harmonic and generalized harmonic polynomials                                  57
+
+
+Theorem 3.8 Let Ω ⊂ Ω 0 be a simply connected, bounded Lipschitz do-
+main and assume that (26) holds. Fix z0 ∈ Ω, k ≥ 1. Then there is
+C(L, z0 , Ω, k) > 0 depending only on z0 , the differential operator L, the
+domain Ω, and k such that the following holds. Let u ∈ H k (Ω) satisfy (25)
+and let ϕ be the holomorphic function corresponding to u by Theorem 3.7.
+Then
+                  kϕkH k (Ω) ≤ C(L, z0 , Ω, k)kukH k (Ω) .
+In order to prove Theorem 3.8, we need a few technical lemmas.
+Lemma 3.9 (Interior estimates) Let Ω1 be star shaped with respect to z1
+and denote d = diam (Ω1 ). Assume that there is α ∈ (0, 1/2) such that
+B2αd (z1 ) ⊂ Ω1 ⊂ Bd (z1 ). Then there is C(α, L) depending only on α and
+the coefficients of L such that every u ∈ H 1 (Ω1 ) with Lu = 0 on Ω1 there
+holds
+       kukL∞ (Bαd (z1 )) + k∇ukL∞ (Bαd (z1 )) ≤ C(α, L)
+(28)                                            ×(1 + d−1 )kukH 1 (Ω1 ) ,
+                        k∇2 ukL∞ (Bαd (z1 )) ≤ C(α, L)
+(29)                                         ×(1 + d−2 )kukH 1 (Ω1 ) ,
+    Z 1                                            
+          ku s(z − z1 ) + z1 k2L2 (Ω1 ) ds ≤ C(α, L) d2 kuk2L∞ (Bαd (z1 ))
+      s=0
+                                                          
+(30)                                         +kuk2L2 (Ω1 ) ,
+  Z 1                      
+        k∇u s(z − z1 ) + z1 k2L2 (Ω1 ) ds ≤ C(α, L)
+   s=0
+(31)                                            ×(1 + d)2 kuk2H 1 (Ω1 ) .
+Proof. The first two estimates are standard. Without loss of generality, we
+may assume that z1 = 0. For (30), we split the integral into two parts by
+integrating from 0 to α and from α to 1. We have
+            Z α
+                 ku(sz)k2L2 (Ω1 ) ds ≤ area (Ω1 )kuk2L∞ (Bαd (z1 )) .
+               s=0
+For the second part, the change of variables z 0 = sz implies
+  Z 1                         Z 1
+                                                   ds   1−α
+        ku(sz)k2L2 (Ω1 ) ds =      ku(z)k2L2 (sΩ1 ) 2 ≤     2
+                                                              kuk2L2 (Ω1 ) ,
+   s=α                         s=α                 s      α
+and (30) follows. For the last estimate, we apply (30) to the components of
+∇u to arrive at
+  Z 1                                                                  
+        k∇u(sz)k2L2 (Ω1 ) ds ≤ C d2 k∇uk2L∞ (Bαd (z1 )) + k∇uk2L2 (Ω1 )
+       s=0
+and (31) follows by (28).     t
+                              u
+58                                                                            J.M. Melenk
+
+
+Lemma 3.10 Let Ω1 be star shaped with respect to z1 , d = diam (Ω1 ) ≤ R
+for some R > 0 and α ∈ (0, 1/2) such that Bαd (z1 ) ⊂ Ω1 ⊂ Bd (z1 ). Let
+M : Ω1 ×Ω1 ×Ω1 → C be Lipschitz continuous with Lipschitz constant M 0 ,
+i.e., |M (z, t1 , τ1 ) − M (ζ, t2 , τ2 )| ≤ M 0 (|z − ζ| + |t1 − t2 | + |τ1 − τ2 |).
+Let u ∈ H 1 (Ω1 ) satisfy Lu = 0 and let U be the extension of u as in
+Theorem 3.7. Upon setting kM kW 1,∞ := kM kL∞ + dM 0 there is C1 =
+C1 (α, L, R) such that
+            Z z
+                  U (t, t)M (z, t, t) dt
+                 z1                          L2 (Ω1 )
+          Z z
+      +          ∂1 U (t, t)M (z, t, t) dt               ≤ C1 kM kL∞ dkukH 1 (Ω1 ) .
+            z1                               L2 (Ω1 )
+
+If furthermore u ∈ H 1+k (Ω1 ), k ∈ (0, 1), there is C2 = C2 (α, L, k, R)
+such that
+           Z z
+               U (t, t)M (z, t, t) dt
+                  z1                         H k (Ω1 )
+                                                            
+             ≤ C2 kM kW 1,∞ d|u|H k (Ω1 ) + d1−k kukH 1 (Ω1 ) ,
+             Z z
+                 ∂1 U (t, t)M (z, t, t) dt
+                  z1                            H k (Ω1 )
+                                                             
+             ≤ C2 kM kW 1,∞ d|∇u|H k (Ω1 ) + d1−k kukH 1 (Ω1 ) .
+In all cases the path of integration is the straight line connecting z1 with z.
+Proof. The proof is very similar to our procedure in Lemma 2.4. We will
+therefore merely sketch the proof of the last estimate. Without loss of gen-
+erality, we may assume that z1 = 0. We have to estimate
+         Z                         Z 1
+                     |z − ζ|−2−2k         ∂1 U (sz, sz)zM (z, sz, sz)
+           (z,ζ)∈Ω1 ×Ω1                       s=0
+                                               2
+          − ∂1 U (sζ, sζ)ζM (ζ, sζ, sζ) .
+
+Hence, after using Schwarz’s inequality we have to bound
+         Z 1 Z
+  I1 :=                    |z − ζ|−2−2k |∂1 U (sz, sz) − ∂1 U (sζ, sζ)|2
+            s=0        (z,ζ)∈Ω1 ×Ω1
+                                  2
+           ×|zM (z, sz, sz)| ds,
+           Z 1 Z
+     I2 :=                   |∂1 U (sζ, sζ)|2 |z − ζ|−2−2k
+            s=0        (z,ζ)∈Ω1 ×Ω1
+           ×|zM (z, sz, sz) − ζM (ζ, sζ, sζ)|2 ds.
+Harmonic and generalized harmonic polynomials                                  59
+
+
+Because ∂1 U (z, z) = (ux (Re z, Im z) − iuy (Re z, Im z))/2, we obtain for
+I1 :
+                        Z 1 Z
+                                           |∇u(sz) − ∇u(sζ)|2
+     I1 ≤ Cd2 kM k2L∞                                             ds.
+                         s=0 (z,ζ)∈Ω1 ×Ω1        |z − ζ|2+2k
+
+We split the integration over s into an integral from 0 to α and from α
+to 1. We observe for s ∈ (0, α) that sΩ1 ⊂ Bαd (z1 ) ⊂ Ω1 and thus
+|∇u(sz) − ∇u(sζ)| ≤ s|z − ζ|k∇2 ukL∞ (Bαd (z1 )) . For s ∈ (α, 1) we use
+the change of variables z 0 = sz, ζ 0 = sζ and the definition of the H k semi
+norm to get
+                             h                                            i
+    I1 ≤ C(α, k)d2 kM k2L∞ d2−2k d2 k∇2 k2L∞ (Bαd (z1 )) + |∇u|2H k (Ω1 )
+
+and thus I1 can be bounded in the desired fashion by appealing to Lemma 3.9.
+For I2 , we use the Lipschitz continuity of M to get
+
+           |zM (z, sz, sz) − ζM (ζ, sζ, sζ)| ≤ CkM kW 1,∞ |z − ζ|.
+
+Splitting again the s integration into an integral from 0 to α and from α to
+1 allows us to conclude
+                                h                                     i
+       I2 ≤ Cd2−2k kM k2W 1,∞ d2 k∇uk2L∞ (Bαd (z1 )) + k∇uk2L2 (Ω1 )
+
+and hence I2 can also be bounded in the desired fashion using Lemma 3.9.
+u
+t
+Proof of Theorem 3.8. By [12], the extended function U (z, ζ) satisfies
+
+       U (z, ζ) = U (ζ, ζ)G(ζ, ζ, z, ζ)
+                    Z z
+                                                                        
+                  +      U (t, t) ∂2 G(t, t, z, ζ) − A(t, t)G(t, t, z, ζ) dt
+                      ζ
+                                                  
+                  + B(t, t)U (t, t) + ∂1 U (t, t) G(t, t, z, ζ) dt
+
+where the integral is in fact path independent. Together with the formula for
+ϕ (cf. Theorem 3.7)
+
+                ϕ(z) = 2U (z, z 0 ) − U (z0 , z 0 )G(z0 , z 0 , z, z 0 )
+
+we arrive at the representation
+
+(32)      ϕ(z) = U (z0 , z 0 )G(z0 , z 0 , z, z 0 )
+              Z z
+                                                                       
+           +2     U (t, t) ∂2 G(t, t, z, z 0 ) − A(t, t)G(t, t, z, z 0 ) dt
+               z
+               0                                   
+             + B(t, t)U (t, t) + ∂1 U (t, t) G(t, t, z, z 0 ) dt.
+60                                                                                  J.M. Melenk
+
+
+Let us first bound kϕkL2 (Ω) . As Ω is assumed to be a bounded Lipschitz
+domain, there are finitely many points (zi )N        i=1 ⊂ Ω and corresponding
+domains (Ωi )N i=1  ⊂ Ω  star  shaped   with    respect   to the points zi such that
+∪N   Ω
+ i=1 i   =  Ω.  For each i, we  choose    a  path   p i ⊂  Ω connecting z0 with zi .
+Using the path independence of (32), we write for ϕ on Ωi :
+                                                         Z zi       Z z
+           ϕ(z) = U (z0 , z 0 )G(z0 , z 0 , z, z 0 ) + 2         +2      .
+                                                                  z0           zi
+
+Let us first consider the second integral. It is of the form considered in
+Lemma 3.10 and by the assumption Ω ∪ ∂Ω ⊂ Ω 0 , the assumptions of
+Lemma 3.10 are satisfied. Hence, there is C > 0 with kϕkL2 (Ωi ) ≤ C
+· kukH 1 (Ωi ) where we exploited that U (t, t) = u(Re t, Im t), ∂1 U (t, t) =
+(ux (Re t, Im t) − iuy (Re t, Im t))/2. For the remaining terms, the interior
+estimates of Lemma 3.9 yield the existence of Ci > 0 such that kukL∞ (pi ) ,
+k∇ukL∞ (pi ) ≤ Ci kukH 1 (Ω) . A compactness argument concludes the proof
+of the L2 bound of ϕ. Let us now outline how the proof for higher derivatives
+of ϕ proceeds. Let k = [k] + s, [k] ∈ N, s ∈ [0, 1). Differentiating (32) [k]
+times, reveals that ϕ([k]) (z) is of the form
+
+     d[k]
+            ϕ(z)
+     dz [k]
+                                                   [k]
+                       [k]
+                                                   X
+     = U (z0 , z 0 )∂3 G(z0 , z 0 , z, z 0 ) +           ∂1n U (z, z)Cn (z, z, z0 , z 0 )
+                                                   n=0
+             Z z              h                                                         i
+                                   [k]                             [k]
+        +2         U (t, t)       ∂3 ∂2 G(t, t, z, z 0 ) − A(t, t)∂3 G(t, t, z, z 0 )       dt
+              z0
+                                       [k]
+        + B(t, t)U (t, t) + ∂1 U (t, t) ∂3 G(t, t, z, z 0 ) dt
+
+for some analytic functions Cn which depend only on the analytic functions
+G, A, B, C and their derivatives up to order [k]. Hence, similar reasoning
+as above allows us to bound kϕkH k (Ω) by kukH k (Ω) . u
+                                                       t
+Theorem 3.11 Let Ω ⊂ C be a bounded, simply connected Lipschitz do-
+main and assume that (26) holds. Fix z0 ∈ Ω, k ≥ 0. Then there is
+C(z0 , L, Ω, k) such that for all ϕ ∈ H k (Ω) holomorphic on Ω,
+
+                k ReV[ϕ, z0 ]kH k (Ω) ≤ C(z0 , L, Ω, k)kϕkH k (Ω) .
+
+Proof. The proof is very similar to the procedure of the proof of Theo-
+rem 3.8. The functions H, G appearing in the definition of ReV satisfy all
+the assumptions of Lemma 3.10 and the necessary interior estimates are
+provided by Lemma 2.4. u  t
+Harmonic and generalized harmonic polynomials                                        61
+
+
+3.3. Localization of the Bergman–Vekua operator
+
+In the preceding section, we fixed z0 and were able to show that the Bergman-
+Vekua operator ReV is a bijection between the set of holomorphic functions
+(normalized to be real at z0 ) and the solutions u of Lu = 0. Moreover, this
+operator is bicontinuous in Sobolev norms H k , k ≥ 1.
+    For fixed z0 , the operator ReV is a non-local operator; it is only a local
+operator in a neighborhood of z0 . For practical purposes, it is important
+to have local versions of the operator ReV as it not known explicitly in
+general. As mentioned in the introduction to this section, there are two
+approaches to approximating ReV. In Bergman’s approach, ReV admits
+series expansions about the point z0 which can be expected to converge
+rapidly in the neighborhood of z0 (cf. [2, 3,23] for global implementations
+ReV). Vekua showed the existence of G be means of Picard iterations of a
+Volterra integral equation which again can be expected to converge fast in
+the neighborhood of z0 .
+    The ensuing corollary shows that local versions of Theorems 3.8, 3.11
+hold which eliminate the explicit dependence of the constants of Theo-
+rems 3.8, 3.11 on the point z0 .
+Corollary 3.12 Let Ω be a bounded domain satisfying (26), α ∈ (0, 1/2),
+and k ≥ 0. Then there is C(α, L, k) > 0 depending only on α, L, and k such
+that the following holds. Let Ω0 ⊂ Ω be any domain star shaped with respect
+to some z0 ∈ Ω0 and satisfying Bαd (z0 ) ⊂ Ω0 where d = diam (Ω0 ). Let
+u ∈ H 1+k (Ω0 ), solve Lu = 0 on Ω0 and let ϕ be such that u = ReV[ϕ, z0 ].
+Then
+                  kϕkH 1+k (Ω0 ) ≤ C(α, L, k)kukH 1+k (Ω0 ) .
+Furthermore, for all functions ϕ holomorphic on Ω0 there holds
+
+               k ReV[ϕ, z0 ]kH k (Ω0 ) ≤ C(α, L, k)kϕkH k (Ω0 ) .
+
+Proof. Follows immediately by tracking the dependence of the constants on
+the point z0 in the proof of Theorem 3.8. u
+                                          t
+
+
+3.4. Generalized harmonic polynomials
+
+Definition 3.13 (Generalized Harmonic Polynomials) The set of gener-
+alized harmonic polynomials of degree p is given by
+
+(33)   G(p, z0 ) := span {ReV[1, z0 ], ReV[z, z0 ], ReV[iz, z0 ],
+        ReV[z 2 , z0 ], ReV[iz 2 , z0 ], . . . , ReV[z p , z0 ], ReV[iz p , z0 ]},
+
+and dim G(p, z0 ) = 2p + 1.
+62                                                                           J.M. Melenk
+
+
+Example 3.14 For the case of Laplace’s equation, G ≡ 1 by Example 3.5
+and therefore the operator ReV reduces to taking the real part. G(p, z0 ) is
+therefore precisely the set of harmonic polynomials of degree p.
+   For the case of Helmholtz’s equation, a = b = 0, c = k 2 , a calculation
+shows that
+
+             ReV[z n , 0](x, y) = n!(2/k)n cos(nθ)Jn (kr),
+             ReV[iz n , 0](x, y) = −n!(2/k)n sin(nθ)Jn (kr),
+
+where we used polar coordinates x = r cos θ, y = r sin θ. The functions Jn
+are Bessel’s functions of the first kind of order n.
+    Similarly, if a = b = 0, c = −k 2 above expressions for the generalized
+harmonic polynomials for Helmholtz’s equation hold true with the Bessel
+functions Jn replaced with the modified Bessel functions In .
+
+
+Remark 3.15 We mentioned at the outset of Sect. 2 that there are many
+systems of functions that are dense in the set of all holomorphic functions.
+Any such system generates, by the continuity of the Bergman-Vekua op-
+erator ReV, a dense system for the solutions of (25). For example, in the
+case of Helmholtz’s equation, systems of plane waves are closely related
+to the holomorphic functions {eakz } where k is the wave number and the
+parameter a ∈ C is constrained to satisfy |a| = 1.
+Theorem 3.16 Let Ω satisfying (26) be star shaped with respect to a ball
+Bρ (z0 ) and assume that it satisfies an exterior cone condition with angle λπ.
+Assume that u ∈ H k (Ω), k > 1, satisfies (25). Then there are generalized
+harmonic polynomials Gp ∈ G(p, z0 ) (as defined by (33)) of degree p ≥
+k − 1 such that
+                                                   λ(k−j)
+                                   k−j       ln p
+ku − Gp kH j (Ω) ≤ C(diam(Ω))                                 kukH k (Ω) ,    j = 0, 1,
+                                              p
+
+where C > 0 depends only on the shape of Ω, the relative position of z0
+within Ω, and the coefficients of the differential operator of (25).
+
+
+Proof. For the fixed point z0 ∈ Ω, let ϕ be the holomorphic function corre-
+sponding to u by Theorem 3.7. By Corollary 3.12, kϕkH k (Ω) ≤ CkukH k (Ω) .
+By Theorem 2.9 there are polynomials Pp of degree p such that
+                                                   λ(k−j)
+                                  k−j        ln p
+kϕ − Pp kH j (Ω) ≤ C(diam(Ω))                                 kukH k (Ω) ,    j = 0, 1.
+                                              p
+Harmonic and generalized harmonic polynomials                                   63
+
+
+By the continuity of the operator ReV[·, z0 ] in Sobolev norms (Corol-
+lary 3.12) and the linearity of ReV[·, z0 ], we get with u = ReV[ϕ, z0 ],
+Gp := ReV[Pp , z0 ]
+                                            
+                                 k−j   ln p λ(k−j)
+ ku − Gp kH j (Ω) ≤ C(diam(Ω))                      kukH k (Ω) , j = 0, 1.
+                                        p
+                                                                                t
+                                                                                u
+Remark 3.17 The bicontinuity of ReV allows us to obtain for each result of
+Sect. 2 an analogous result for the approximation with generalized harmonic
+polynomials. In particular, the analog of Theorem 2.12 holds.
+
+
+4. Numerical example
+
+In this section, we present an application of our approximation results for
+“operator-adapted” shape functions to Laplace’s equation. An application
+to Helmholtz’s equation will be presented in [19] (see also [17,25]). We
+consider here the problem
+       −∆u = 0                                     on Ω := (0, 1) × (0, 1),
+(34)                            1         1
+       −∂n u = g := Re       a2 +z 2
+                                     + a2 −z 2       on ∂Ω    where a > 1.
+
+The solution of problem (34) is unique up to a constant. The weak formula-
+tion is given by: find u ∈ H 1 (Ω) such that
+                  Z                          I
+(35) B(u, v) :=       ∇u · ∇u dx = F (v) :=       gv ds ∀v ∈ H 1 (Ω).
+                    Ω                                 ∂Ω
+
+Again, the solution u is unique up to a constant which may be fixed imposing
+zero mean on u. Associated with this problem is the notion of an energy
+given by B(u, u) = k∇uk2L2 (Ω) and an “energy norm” being the square
+root of the energy, i.e., the H 1 semi norm. In the finite element method, a
+(finite dimensional) space VFE ⊂ H 1 (Ω) is chosen, and the FEM reads:
+(36)    find uFE ∈ VFE such that B(uFE , v) = F (v)              ∀v ∈ VFE .
+Céa’s Lemma gives that
+              k∇(u − uFE )kL2 (Ω) = B(u − uFE , u − uFE )1/2
+(37)                              = inf k∇(u − v)kL2 (Ω) .
+                                          v∈VFE
+
+The quality of the finite element approximation uFE is therefore completely
+determined by the approximability of the exact solution u in the space VFE ⊂
+H 1 (Ω).
+64                                                                    J.M. Melenk
+
+
+    The approximation theory of Sect. 2 guarantees that, locally, harmonic
+polynomials have very good approximation properties for the approximation
+of the solution u of (34). The PUM, as presented in the Introduction allows
+us to construct a global, conforming ansatz space VPUM from local spaces
+of harmonic polynomials with the aid of a partition of unity.
+    One important class of examples of partition of unity that satisfy the con-
+ditions of Definition 1.1 is given by the classical finite element hat functions
+on shape-regular meshes (the shape-regularity implies that the conditions
+(1) on the partition of unity functions are satisfied). Our numerical examples
+are based on partitions of unity of that type.
+Example 4.1 The classical bilinear finite element hat functions. Let Ω =
+(0, 1)2 , n ∈ N be given. Set h = 1/n and subdivide Ω into n2 squares.
+Denote (xi , yj ), i, j = 0, . . . , n the nodes obtained in this way where xi =
+ih, yj = jh and associate with each node the usual continuous, piecewise
+bilinear pyramid function ϕi,j , which takes the value 1 at node (xi , yj ) and
+vanishes in all other nodes, i.e., is given by ϕi,j (x, y) = ϕ((x − xi )/h, (y −
+yj )/h) with
+                  
+                     (1 − x)(1 − y)          for (x, y) ∈ [0, 1] × [0, 1]
+                  
+                  
+                   (1 + x)(1 − y)            for (x, y) ∈ [−1, 0] × [0, 1]
+(38) ϕ(x, y) = (1 + x)(1 + y)                 for (x, y) ∈ [−1, 0] × [−1, 0]
+                  
+                  
+                  
+                     (1 − x)(1    +  y)      for (x, y) ∈ [0, 1] × [−1, 0]
+                      0      elsewhere.
+The patches, i.e., the supports of the functions ϕij , are the closure of the sets
+Ωi,j = {(x, y) | |x − xi | < h, |y − yj | < h}, i, j = 0, . . . , n.
+The second example of a partition of unity is variation of the previous ex-
+ample where the partition of unity functions in the interior are kept and only
+the ones at the boundary are modified. For notational convenience, we will
+construct the partition of unity functions by a tensor product argument.
+Example 4.2 First, construct a partition of unity in one dimension for (0, 1)
+as follows. Let n ∈ N, h = 1/n, and denote ϕ  ei (x) the usual piecewise linear
+hat functions associated with the nodes xi = ih, i = 0, . . . , n. Introduce now
+the partition of unity (ϕi )n−1
+                            i=1 by ϕi = ϕei if 2 ≤ i ≤ n − 2, ϕ1 = ϕ    e0 + ϕe1 ,
+ϕn−1 = ϕ  en−1 + ϕ                    2
+                   en . For Ω = (0, 1) define the two dimensional partition
+of unity (ϕij )n−1
+               i,j=1 by ϕij (x, y) = ϕi (x)ϕj (y). Note that there are only
+        2
+(n − 1) partition of unity functions as opposed to the preceding example
+where there are (n + 1)2 .
+The ansatz space VFE in (36) is taken as VPUM of Definition 1.1 where the
+partition of unity is of the type described in Examples 4.1, 4.2, and the local
+approximation spaces Vj are chosen as spaces of harmonic polynomials of
+degree p, i.e., Vj := span {Re (x + iy)n , Im (x + iy)n , | n = 0, . . . , p}.
+Harmonic and generalized harmonic polynomials                               65
+
+
+In the numerical examples, the parameter a of (34) is either a = 1.05 or
+a = 1.5. Hence, the approximation results of Sect. 2 apply. If the partition
+of unity is fixed and the size of the local spaces (i.e., the degree p of the
+harmonic polynomials) is increased, we may speak of the “p version” of the
+PUM and Theorem 2.6 together with Theorem 1.2 implies that
+(39)           inf     k∇(u − v)kL2 (Ω) ≤ Ce−σp ,     p = 0, 1, . . .
+            v∈VPUM
+
+where C, σ > 0 and independent of p. On the other hand, if the size of
+the local approximation spaces is fixed (i.e., the polynomial degree p is
+fixed) and the support of the partition of unity functions is varied, we may
+speak of an “h version” of the PUM. In this case, Theorem 2.9 together with
+Theorem 1.2 implies bounds of the form
+                                                             1
+(40)                 inf   k∇(u − v)kL2 (Ω) ≤ Chp ,    h=      ,
+                v∈VPUM                                       n
+with C > 0 independent of h.
+    Let us first consider the partition of unity of Example 4.1 and a = 1.05.
+In Fig. 4 the “p version” of the PUM is compared with two variants of the
+classical p version of the FEM, the spaces of tensor product polynomials
+Qp and the trunk spaces (also called serendipity elements) Q0p . The partition
+of unity is fixed (n = 8) and the polynomial degree p of the harmonic
+polynomials in the local spaces Vj is increased from p = 0 to p = 8. The
+two classical p versions (1 ≤ p ≤ 8) are based on the same 8 × 8 mesh.
+We see that the PUM, based on the operator adapted local approximation
+spaces, achieves the same accuracy as the two classical p versions with
+less degrees of freedom. The discrepancy between the methods increases
+as the accuracy requirement is increased. This is in agreement with the
+approximation properties of polynomials and harmonic polynomials for this
+problem: In both cases we get exponential rates of convergence in terms
+of p; however, the number of degrees of freedom is N = O(p2 ) for the
+classical p version and only N = O(p) for the PUM based on harmonic
+polynomials. We refer to [16] for a detailed performance study concerning
+the three parameters p, n, and a.
+    In Figs. 5–7 the PUM is based on the partition of unity of Example 4.2. For
+a = 1.05 and each fixed partition of unity (n = 2, 4, 8, 16) the numerical
+results of the “p version” of the PUM are presented as error vs. degrees
+of freedom in Fig. 5 and as error vs. polynomial degree p in Fig 6. Fig. 6
+confirms the exponential rate of convergence (in p) predicted by Theorem 2.6
+(cf. (39)).
+    For the case a = 1.5, the results of the “h version” of the PUM are shown
+in Fig. 7. The local spaces are fixed as spaces of harmonic polynomials of
+degree p (p ranges from 0 to 4) and the support of the partition of unity
+66                                                                                                                                               J.M. Melenk
+
+                                                  10 0
+
+                                                                      +
+                                                                      xo
+                                                                                      ox
+                                                                                           +   o
+         REL. ERROR ENERGY NORM
+
+
+
+                                                                                                   x
+                                                                                                       o+
+                                                                                                       x
+                                                                                                                o
+                                                  10 -1
+                                                                                                            x
+                                                                                                                        o
+                                                                                                                    +
+                                                                                                                x
+                                                                                                                                o
+
+                                                                                                                    x
+                                                                                                                                        o
+                                                                                                                                +
+                                                                                                                        x
+
+                                                  10 -2                                                                                     +o
+                                                                                                                            x
+
+
+                                                            ... Approx. in Q
+                                                           - - Approx. in Q’
+                                                           - Approx. by harm. polynomials
+
+                                                  10 -3
+                                                    10 1               10 2                                     10 3                               10 4
+
+                                                                                           DOF
+      Fig. 4. p version of PUM with part. of unity of Example 4.1 for n = 8, a = 1.05
+
+
+                                                                               a=1.05; n=2, 4, 8, 16
+                                                  0
+                                                 10
+
+
+
+
+                                                  −1
+                                                 10
+                     rel. error in Energy norm
+
+
+
+
+                                                  −2
+                                                 10
+
+
+
+
+                                                           n=2
+                                                           n=4
+                                                           n=8
+                                                           n=16
+                                                  −3
+                                                 10
+                                                       0          1                        2                                        3               4
+                                                      10       10                      10                                   10                     10
+                                                                                       DOF
+
+     Fig. 5. p version of PUM with part. of unity of Ex. 4.2 for n = 2, 4, 8, 16; a = 1.05
+
+
+
+
+functions is varied by increasing n from 2 to 32. In terms of degrees of
+freedom N ∼ pn2 , the error bounds (40) are of the form O(N −p/2 ) which
+are indeed obtained in Fig. 7.
+Harmonic and generalized harmonic polynomials                                                                   67
+
+                                                                 a=1.05; n=2, 4, 8, 16
+                                              0
+                                         10
+
+                                                                                                    n=2
+                                                                                                    n=4
+                                                                                                    n=8
+                                                                                                    n=16
+
+
+
+                                              −1
+                                         10
+             rel. error in Energy norm
+
+
+
+
+                                              −2
+                                         10
+
+
+
+
+                                              −3
+                                         10
+                                                   0   5         10                15          20          25
+                                                                  polynomial dgree p
+
+  Fig. 6. p version of PUM with part. of unity of Ex. 4.2 for n = 2, 4, 8, 16; a = 1.05
+
+                                                                 a=1.5; p=0, 1, 2, 3, 4
+                                          0
+                                         10
+
+
+
+
+                                          −1
+                                         10
+
+
+
+
+                                          −2
+                                         10
+       rel. error in Energy norm
+
+
+
+
+                                          −3
+                                         10
+
+
+
+
+                                          −4
+                                         10
+
+
+                                                       p=0
+                                                       p=1
+                                          −5
+                                         10            p=2
+                                                       p=3
+                                                       p=4
+
+                                          −6
+                                         10
+                                                   0         1              2              3                4
+                                              10           10            10               10               10
+                                                                         DOF
+
+  Fig. 7. h version of PUM with part. of unity of Ex. 4.2 for p = 0, 1, 2, 3, 4; a = 1.5
+68                                                                              J.M. Melenk
+
+
+Acknowledgements. I am deeply indebted to I. Babuška for suggesting this field of research
+and for his continual guidance and encouragement.
+
+
+References
+ 1. Bergman, S. (1961): Integral operators in the theory of linear partial differential equa-
+    tions. Springer, Berlin Heidelberg New York
+ 2. Bergman, S., Herriot, J. (1961): Application of the method of the kernel function for
+    solving boundary value problems. Numer. Math. 3, 209–225
+ 3. Bergman, S., Herriot, J. (1965): Numerical solution of boundary-value problems by
+    the method of integral operators. Numer. Math. 7, 42–65
+ 4. Ciarlet, P.G. (1976): The Finite Element Method for Elliptic Problems. North-Holland
+    Publishing Company
+ 5. Colton, D. (1971): Bergman operators for elliptic equations in three independent
+    variables. Bull. Amer. Math. Soc. 77(5), 752–756
+ 6. Colton, D., Gilbert, R. (1971): An integral operator approach to Cauchy’s problem for
+    ∆p+2 u(x) + F (x)u(x) = 0. SIAM J. Numer. Anal. 2(1), 113–132
+ 7. Eisenstat, S.C. (1974): On the rate of convergence of the Bergman-Vekua method for
+    the numerical solution of elliptic boundary value problems. SIAM J. Numer. Anal. 11,
+    654–680
+ 8. Fix, G., Gulati, S., Wakoff, G.I. (1973): On the use of singular functions with the finite
+    element method. J. Comput. Phys. 13, 209–228
+ 9. Gilbert, R., Lo, C.Y. (1971): On the approximation of solutions of elliptic partial
+    differential equations in two and three dimensions. SIAM J. Numer. Anal. 2(1), 17–30
+10. Herrera, I. (1984): Boundary Methods: An Algebraic Theory. Pitman, Boston
+11. Jirousek, J., Venkatesh, A. (1992): Hybrid-Trefftz plane elasticity elements with p-
+    method capabilities. Internat. J. Numer. Meths. Engrg. 35, 1443–1472
+12. Lewy, H. (1959): On the reflection laws of second order differential equations in two
+    independent variables. Bull. Amer. Math. Soc. 65, 37–58
+13. Li, Z.C. (1993): Numerical methods for elliptic problems with singularities: Boundary
+    methods and nonconforming combinations. World Scientific
+14. Maimeskul, V.V. (1995): Approximation of analytic functions by “near-best” polyno-
+    mial approximants. Constr. Approx. 11, 1–21
+15. Markushevich, A.I. (1965): Theory of functions of a complex variable. Chelsea Pub-
+    lishing Company, N.Y.
+16. Melenk, J.M. (1992): Finite element methods with harmonic shape functions for solving
+    Laplace’s equation. Master’s thesis, University of Maryland
+17. Melenk, J.M. (1995): On Generalized Finite Element Methods. PhD thesis, University
+    of Maryland
+18. Melenk, J.M.: Operator adapted spectral element methods. II: Elasticity. Research re-
+    port, Seminar für Angewandte Mathematik, ETH Zürich, CH–8092 Zürich, (in prepa-
+    ration).
+19. Melenk, J.M.: Operator adapted spectral element methods. III: Helmholtz equation.
+    Research report, Seminar für Angewandte Mathematik, ETH Zürich, CH–8092 Zürich,
+    (in preparation).
+20. Melenk, J.M., Babuška, I. (1996): The partition of unity finite element method: Basic
+    theory and applications. Comput. Meth. Appl. Mech. Engrg. 139, 289–314
+21. Mergelyan, S.N. (1954): Uniform approximation to functions of a complex variable.
+    In Series and Approximation, volume 3 of Translations Series 1, pages 294–391. AMS,
+    1962
+Harmonic and generalized harmonic polynomials                                              69
+
+
+22. Pinkus, A. (1984): n-widths in approximation theory. Springer, Berlin Heidelberg
+    New York
+23. Schryer, N.L. (1972): Constructive approximation of solutions to linear elliptic bound-
+    ary value problems. SIAM J. Numer. Anal. 9, 546–572
+24. Babuška, I., Caloz, G., Osborn, J. (1994): Special finite element methods for a class
+    of second order elliptic problems with rough coefficients. SIAM J. Numer. Anal. 31,
+    945–981
+25. Babuška, I., Melenk, J.M. (1997): The partition of unity method. Internat. J. Numer.
+    Meths. Engrg. 40, 727–758
+26. Babuška, I., Suri, M. (1987): The optimal convergence rate of the p-version of the finite
+    element method. SIAM J. Numer. Anal. 24, 750–776
+27. Smirnov, V.I., Lebedev, N.A. (1964): Constructive Theory of Funcions of Complex
+    Variables. Moscow: Nauka (in Russian)
+28. Vekua, I.N. (1967): New Methods for Solving Elliptic Equations. North Holland
+29. Walsh, J.L. (1960): Interpolation and approximation by rational functions in the com-
+    plex domain, volume 20 of colloquium publications. American Mathematical Society
+30. Jirousek, J., Zielinski, A.P. (1997): Survey of Trefftz-type element formulations. Com-
+    puters and Structures 63(2), 225–242
+

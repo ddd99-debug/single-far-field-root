@@ -1,0 +1,690 @@
+                                                  TIKHONOV REGULARIZATION WITH
+                                              OVERSMOOTHING PENALTY FOR NON-LINEAR
+                                               ILL-POSED PROBLEMS IN HILBERT SCALES
+
+                                                            BERND HOFMANN AND PETER MATHÉ
+arXiv:1705.03289v2 [math.NA] 16 Nov 2017
+
+
+
+
+                                                  Abstract. We study Tikhonov regularization for ill-posed non-
+                                                  linear operator equations in Hilbert scales. Our focus is on the in-
+                                                  terplay between the smoothness-promoting properties of the penal-
+                                                  ty and the smoothness inherent in the solution. The objective is
+                                                  to study the situation when the unknown solution fails to have
+                                                  a finite penalty value, hence when the penalty is oversmoothing.
+                                                  By now this case was only studied for linear operator equations in
+                                                  Hilbert scales. We extend those results to certain classes of non-
+                                                  linear problems. The main result asserts that, under appropriate
+                                                  assumptions, order optimal reconstruction is still possible. In an
+                                                  appendix we highlight that the non-linearity assumption underly-
+                                                  ing the present analysis is met for specific applications.
+
+
+
+
+                                                                        1. Introduction
+                                              Tikhonov regularization is a versatile means of stabilizing linear and
+                                           non-linear ill-posed operator equations in Hilbert and Banach spaces.
+                                           In either case a stable approximate solution is obtained by minimiz-
+                                           ing the Tikhonov functional, which consists of two summands: a term
+                                           representing the data misfit and a stabilizing penalty. There is vast
+                                           literature on the quality of the obtained approximate solutions, and
+                                           we mention the monographs [8, 25, 26, 28]. The analysis always uses
+                                           the minimizing property, i.e., that the Tikhonov functional at the min-
+                                           imizer takes smaller values than at the true solution.
+                                              The choice of the penalty is context-dependent. This has conse-
+                                           quences for the obtained approximations, because the corresponding
+                                           mimimizers will have a finite penalty value. Some of the relevant
+                                           choices are total-variation penalties, often used in image reconstruc-
+                                           tion (cf., e.g., [5]), since such penalties promote edges, and ℓ1 -penalties
+                                           (cf., e.g., [7]) and [4, 10, 18]) or L1 -penalties (cf., e.g., [3, 6] and [25,
+                                           p. 87-89]), since they have sparsity promoting properties.
+                                              Actually, a smoothing penalty may be used in order to detect whether
+                                           a solution has certain smoothness properties. This was studied in the
+                                           context of numerical differentiation in [30] (see also [29] for extensions).
+                                           These authors show that, for a prescribed choice of the regularization
+                                           parameter, the penalty must blow up whenever the solution fails to
+                                           have a finite penalty value, and this can be used to detect singularities.
+                                                                                   1
+2                 BERND HOFMANN AND PETER MATHÉ
+
+   Within the present study the objective is to handle penalties which
+impose smooth reconstructions. One reason to do so is the well-known
+fact that the classical version of Tikhonov regularization has limited
+qualification, which means that it cannot take into account higher so-
+lution smoothness. Hence its error norm convergence rate as a function
+of the noise level δ cannot exceed δ 2/3 or δ 1/2 , depending on whether a
+priori or a posteriori parameter choice is used.
+   In all the above cases we face the problem that the unknown solution
+may not have the expected feature implied by the penalty. Images may
+not have only a few sharp edges, solutions may not have a sparse rep-
+resentation or may not be smooth. Then the question arises whether
+the use of such mis-specified penalties still allows for good reconstruc-
+tions yielding errors of optimal order with respect to the noise level.
+Here we focus on smoothness-promoting penalties, and we shall call the
+penalty oversmoothing if the unknown solution element fails to have
+the expected smoothness, and hence the penalty will not have a finite
+value at the solution.
+   For linear ill-posed problems in Hilbert scales F. Natterer has shown
+in the seminal paper [21] that oversmoothing makes no trouble and
+corresponding results on convergence rates have been established. The
+analysis of linear ill-posed problems in Hilbert scales is special, because
+the minimizer of the Tikhonov functional is given explicitly and the
+analysis is based on the explicit representation.
+   Here we extend those results to some classes of non-linear operator
+equations, which have only solutions with infinite penalty value, and
+hence we cannot apply the arguments, typically used in the proofs.
+Our ‘proof architecture’ is also different from that of [21], even in the
+special case of a linear forward operator, because it uses the discrepancy
+principle for the choice of the regularization parameter. The present
+approach may be regarded as a further step towards regularization
+theory for linear or non-linear operator equations with oversmoothing
+penalty.
+   Specifically, we consider the approximate solution of an (at least
+locally) ill-posed operator equation
+
+(1)                             F (x) = y
+
+with an (in general) non-linear forward operator F : D(F ) ⊆ X → Y
+between the infinite dimensional Hilbert spaces X and Y , with domain
+of definition D(F ). By x† we denote a solution to (1) for given y.
+   In order to consider a Hilbert scale, and to treat an oversmooth-
+ing penalty, we introduce an unbounded linear self-adjoint operator
+B : D(B) ⊂ X → X, which is strictly positive such that we have
+for some m > 0
+
+(2)             kBxkX ≥ mkxkX ,       for all x ∈ D(B).
+             OVERSMOOTHING FOR NON-LINEAR PROBLEMS                      3
+
+  Based on noisy data y δ ∈ Y , obeying the deterministic noise model
+(3)                          ky − y δ kY ≤ δ
+with noise level δ > 0, we use regularized solutions xδα ∈ D for
+                          D := D(F ) ∩ D(B),
+being minimizers of the extremal problem
+(4) Tαδ (x) := kF (x)−y δ k2Y +αkB(x−x̄)k2X → min, subject to x ∈ D,
+for the Tikhonov functional Tαδ , where x̄ ∈ D is a given smooth refer-
+ence element.
+   We shall focus on the oversmoothing case, i.e., when x† 6∈ D(B) such
+that Tαδ (x† ) = ∞.
+   As already mentioned, in the linear case, i.e. for a bounded linear
+operator F , such approach was studied by Natterer in [21]. In a slightly
+different setup oversmoothing was studied in [20]. Again, optimality
+was shown for a priori parameter choice and for several a posteriori
+choices of the regularization parameter α.
+   The outline is as follows. We formulate our assumptions and the
+main result in Section 2. The proof of this result is then given in
+Section 3. Relevant outcomes of this study are discussed in Section 4.
+The Appendix provides us with several assertions and examples in order
+to validate the required non-linearity assumption in specific situations.
+
+                2. Assumptions and main result
+  We shall use the following standing assumption in order to guarantee
+the required properties of F, D(F ) and x† .
+Assumption 1 (Forward operator). The operator F is weakly sequen-
+tially continuous, and its domain D(F ) is convex and closed. Moreover,
+the solution x† ∈ D(F ) is supposed to be an interior point of the domain
+D(F ).
+   From (2) we have that the convex penalty functional kB(x − x̄)k2X
+is stabilizing. Then, taking into account Assumption 1 we have that
+the Assumptions 3.11 and 3.22 in [26] are all fulfilled, and the usual
+assertions on existence and stability of regularized solutions (cf. [26,
+Section 4.1.1]) apply.
+   The unbounded self-adjoint operator B satisfying (2) generates a
+Hilbert scale {Xτ }τ ∈R with X0 = X, Xτ = D(B τ ), and with corre-
+sponding norms kxkτ := kB τ xkX .
+   We make the following additional assumption on the structure of
+non-linearity for the forward operator F with respect to the Hilbert
+scale generated by the operator B. Sufficient conditions and examples
+for this non-linearity assumption will be given in the appendix.
+4                 BERND HOFMANN AND PETER MATHÉ
+
+Assumption 2 (Non-linearity structure). There is a number a > 0,
+and there are constants 0 < ca < Ca < ∞ such that
+(5) ca kx − x† k−a ≤ kF (x) − F (x† )kY ≤ Ca kx − x† k−a for all x ∈ D.
+   At this point we recall the concept of local well-posedness and ill-
+posedness from [13, Definition 2]. A similar concept is also mentioned
+in [17].
+Definition (local well-posedness and ill-posedness). The operator equa-
+tion (1) with forward operator F : D(F ) ⊂ X → Y is called locally
+well-posed at the point x† ∈ D(F ) if there is a ball Br (x† ) with cen-
+ter x† and radius r > 0 such that, for every sequence {xn }n∈N ⊂
+Br (x† ) ∩ D(F ), the implication
+       lim kF (xn ) − F (x† )kY = 0     =⇒      lim kxn − x† kX = 0
+       n→∞                                     n→∞
+
+is valid, otherwise (1) is called locally ill-posed at the point x† .
+   If F = A ∈ L(X, Y ) is a bounded linear operator, then we note
+that (1) is locally well-posed everywhere if F is injective and the range
+R(A) is a closed subset of Y , otherwise the equation is locally ill-
+posed everywhere. For linear F = A the left inequality of (5) yields
+injectivity. For non-linear F this left inequality of (5), which was also
+exploited in the paper [27], yields local injectivity at x† and if the lower
+index a were zero, then we would have local well-posedness of (1) from
+(5). But for a > 0, i.e., when the norm in Xa is weaker than the norm in
+X, local ill-posedness can occur and motivates the use of regularization
+for the stable approximate solution of (1).
+   We turn to the notion of solution smoothness, and we shall measure
+this with respect to the operator B.
+Assumption 3 (Solution smoothness). There are 0 < p < 1 and
+E < ∞ such that x† ∈ D(B p ) and
+(6)       x† − x̄ ∈ Mp,E := {x ∈ Xp ,     kxkp := kB p xkX ≤ E}
+for the smooth reference element x̄ ∈ D from the Tikhonov functional
+Tαδ . However, we assume that x† ∈
+                                 / D(B).
+   The focus in this study is to discuss oversmoothing with x† −x̄ ∈ Mp,E
+for some 0 < p < 1, but x† ∈   / D(B), albeit the Tikhonov penalty uses
+the operator B, such that all minimizers of (4) are smoother than the
+solution element x† .
+   Throughout this paper, we choose the regularization parameter a
+posteriori as αDP = αDP (δ, y δ ) according to a specific version of the
+discrepancy principle, which is introduced as follows:
+Discrepancy principle. For a prescribed constant C > 1 chose the
+regularization α = αDP according to
+(7)                       kF (xδα ) − y δ kY = Cδ.
+             OVERSMOOTHING FOR NON-LINEAR PROBLEMS                          5
+
+   In the sequel we assume that αDP exists for the given data y δ ∈ Y ,
+at least in the case of sufficiently small δ > 0. In our context (cf. (4)),
+the condition
+                             kF (x̄) − y δ kY > Cδ
+is sufficient for this existence in the special case of linear forward oper-
+ators F . Due to possibly occurring gaps the existence of αDP can fail
+for non-linear F , and additional conditions (cf. [2, Condition 3.9]) are
+required for ensuring the existence of αDP .
+   In the subsequent analysis we suppose that the chosen parameter α =
+α(δ, y δ ) taken from the discrepancy principle as α = αDP tends to
+zero as δ → 0. As the following lemma shows, this is no additional
+requirement, but it is ensured under the above assumptions.
+Lemma 1. Under the assumptions stated above the regularization pa-
+rameters αDP = αDP (δ, y δ ), depending on δ and y δ , chosen according
+to the discrepancy principle, tend to zero when δ → 0 and y δ obeys the
+noise model (3).
+Proof. Consider a sequence δn → 0, and an associated sequence of noisy
+data y δn ∈ Y with kF (x† ) − y δn kY ≤ δn . Let αn be the obtained se-
+quence of regularization parameters according to the discrepancy prin-
+ciple, hence with kF (xδαnn ) − y δn kY = Cδn .
+   Suppose to the contrary that there is α > 0 such that αn ≥ α for
+all n ∈ N. Because x̄ ∈ D(F ) ∩ D(B), all regularized solutions with
+regularization parameter α > 0 and data y δn satisfy the inequality
+        kF (xδαn ) − y δn k2Y + α kB(xδαn − x̄)k2X ≤ kF (x̄) − y δn k2Y ,
+which implies that there is some K > 0 such that mkxδαn − x̄kX ≤
+kB(xδαn − x̄)kX ≤ K. Hence, there is a weakly convergent sub-sequence
+ δn
+xα k ⇀ z in the Hilbert space X1 = D(B). The limit element z is also
+the weak limit in X and belongs to D(F ) ∩ D(B), because the norm
+is lower semi-continuous and D(F ) is weakly closed. Then the non-
+decreasing property of the discrepancy norm in Tikhonov regularization
+with respect to α, the weak sequential continuity of F and the local
+injectivity of F at x† expressed by the left inequality of (5) together
+with the properties z ∈ D(B) and x† ∈     / D(B) allow us to bound as
+follows:
+                                              δn
+              0 = lim inf Cδnk = lim inf kF (xαnkk ) − y δnk kY
+                    k→∞            k→∞
+                        δnk
+         ≥ lim inf kF (xα ) − y δnk kY = kF (z) − F (x† )kY       > 0.
+             k→∞
+This is a contradiction, and completes the proof of the lemma.              
+Remark 1. It can be seen from the reasoning in the above proof, that
+under the present assumptions the penalty kB(xδα − x̄)k2X must tend to
+infinity for the corresponding α = αDP , provided that δ → 0.
+6                  BERND HOFMANN AND PETER MATHÉ
+
+    The main result is the following.
+Theorem. Consider the operator equation F (x) = y in Hilbert spaces,
+with forward operator F : D(F ) ⊂ X → Y which obeys Assumptions 1
+and 2. Let xδα be the minimizer of the Tikhonov minimization problem
+(4), where the regularization parameter α = αDP is chosen according to
+the discrepancy principle. If x† ∈ D(F ) has smoothness as in Assump-
+tion 3 for some 0 < p < 1 (oversmoothing penalty), then xδα yields the
+convergence rate
+                  kxδα − x† k = O(δ p/(a+p) ) as     δ → 0.
+  We postpone a discussion of this result to Section 4, and we first
+prove the theorem in the next section.
+                    3. Proof of the main result
+  In various places we shall use interpolation inequalities in the Hilbert
+scale, which are generated by the operator B, see e.g. [8, Prop. 8.19].
+These inequalities ensure, for given numbers −a < r ≤ s, that we
+obtain
+                             r+a    s−r
+(8)             kxkr ≤ kxkss+a kxk−a
+                                  s+a
+                                      ,    x ∈ Xs = D(B s ).
+
+
+  In a first step we bound the error in the weak norm exploiting the
+lower bound of the inequality chain (5).
+Lemma 2. Suppose that the Assumptions 1 and 2 hold. If the regu-
+larization parameter α = αDP is chosen according to the discrepancy
+principle then
+                                         
+                        δ    †       C +1
+(9)                  kxα − x k−a ≤          δ.
+                                       ca
+   We mention the following consequence.
+Proposition 1. Let α = αDP be chosen according to the discrepancy
+principle. Suppose that kB p (xδα − x̄)kX ≤ Ẽ holds true for some con-
+stant Ẽ > 0. Then we have under Assumptions 1–3 that
+                                                   p/(a+p)
+              δ    †               a/(a+p)   C +1
+            kxα − x kX ≤ (E + Ẽ)                 δ          .
+                                              ca
+Proof. From the bound on kB p (xδα − x̄)kX and Assumption 3 we find
+that kxδα − x† kp ≤ E + Ẽ. Now we use the interpolation inequality (8)
+with r = 0, s = p, yielding
+                                                          p/(a+p)
+             kxδα − x† kX ≤ kxδα − x† kpa/(a+p) kxδα − x† k−a       .
+With lemma 2 this completes the proof.                                  
+  We thus make the important observation that it is enough to show
+that kB p (xδα − x̄)kX ≤ Ẽ holds true as δ → 0 and hence α = αDP → 0.
+               OVERSMOOTHING FOR NON-LINEAR PROBLEMS                     7
+
+3.1. Auxiliary linear problem and auxiliary element. For the
+subsequent analysis the following linear Tikhonov regularization will
+be important. Consider the Tikhonov functional
+(10)        T−a,α (x) := kx − x† k2−a + αkB(x − x̄)k2X ,        x ∈ X.
+Proposition 2. Suppose that x† ∈ Mp,E for some 0 < p < 1. Given
+α > 0 let xα be the minimizer of T−a,α . Then
+(11)                      kxα − x† kX ≤ Eαp/(2(a+1)) ,
+(12)                kB −a (xα − x† )kX ≤ Eα(a+p)/(2(a+1)) ,
+(13)                   kB(xα − x̄)kX ≤ Eα(p−1)/(2(a+1)) ,
+and
+(14)                        T−a,α (xα ) ≤ 2E 2 α(a+p)/(a+1) .
+Moreover, we have that
+(15)               kxα − x̄kp ≤ E, and kxα − x† kp ≤ E.
+Proof. The minimizer xα has the explicit form
+                                     −1 −2a †
+              xα = x̄ + B −2a + αB 2     B (x − x̄).
+Introducing the bounded self-adjoint operator H := B −2(a+1) we can
+rewrite this as xα = x̄ + (αI + H)−1 H(x† − x̄). Hence, with
+                         rα (t) = α/(t + α), t > 0 ,
+we find
+                 kxα − x† kX = krα (H)(x† − x̄)kX .
+Now we use that x† ∈ Mp,E . First, this yields
+          kxα − x† kX ≤ Ekrα (H)H p/(2(a+1)) kX→X ≤ Eαp/(2(a+1)) ,
+since rα (t)tq ≤ αq whenever 0 < q ≤ 1, t > 0, due to the qualification of
+linear Tikhonov regularization. Similarly, because of 0 < p < 1 < a+2,
+we obtain the estimate
+kB −a (xα − x† )kX ≤ EkB −(a+p) rα (H)kX→X = Ekrα (H)H (a+p)/(2(a+1)) kX→X
+                    ≤ Eα(a+p)/(2(a+1)) ,
+by using the qualification of Tikhonov regularization, again.
+  In the same manner we bound kB(xα − x̄)kX as
+                     kB(xα − x̄)kX ≤ Eα(p−1)/(2(a+1)) ,
+and the simple calculation
+           αkB(xα − x̄)k2X ≤ E 2 α(1+(p−1)/(a+1)) = E 2 α(a+p)/(a+1)
+completes the bound for the Tikhonov functional T−a,α . For the final
+assertion we start with bounding kxα − x̄kp as
+kxα − x̄kp = kB p (αI + H)−1 H(x† − x̄)kX ≤ kB p (x† − x̄)kX→X ≤ E,
+8                 BERND HOFMANN AND PETER MATHÉ
+
+and similarly
+       kxα − x† kp = kB p rα (H)(x† − x̄)kX ≤ kB p (x† − x̄)kX ≤ E.
+The proof is complete.                                                 
+Remark 2. From the first bound kxα − x† kX ≤ Eαp/(2(a+1)) we see
+that, for α > 0 small enough, the element xα from the auxiliary linear
+problem will belong to the domain D(F ), because x† is an inner point
+of D(F ).
+  Since the approximations xδα are smoother than the solution ele-
+ment x† , with respect to the operator B generating the Hilbert scale,
+we shall employ some intermediate element of higher smoothness. The
+principal idea of using such auxiliary elements was already mentioned
+in [24] (see also [8, Theorem 10.7] and [15, 19] with more connection
+to our approach). To this end we shall employ in this context an el-
+ement xα = xaux from the family xα (α > 0) of regularized solutions
+minimizing the functional (10), with properties listed in Proposition 2,
+but for the parameter α = αaux (δ) depending on the noise level δ ac-
+cording to a specific discrepancy principle given below in formula (16).
+Definition (Auxiliary element). Consider the family xα (α > 0) of
+regularized solutions minimizing the functional (10) and let δ > 0 be
+sufficiently small such that there is some α = αaux (δ) satisfying the
+equation
+(16)                 kF (xα ) − F (x† )kY = (C − 1)δ,
+with constant C > 1 as used in (7). Then we call the corresponding
+element xaux := xαaux (δ) auxiliary element.
+  The auxiliary element xaux ∈ D(F ) exists for sufficiently small δ > 0,
+because x† is an inner point of D(F ) and we have for α → 0 that
+kxα − x† kX → 0 and thus, as a consequence of the right inequality in
+(5), kF (xα ) − F (x† )kY → 0. Moreover, the element xaux is uniquely
+determined and has the following optimality properties.
+Proposition 3. The auxiliary element obeys
+                                                 p/(a+p)
+                           †       a/(a+p)   C
+(17)         kxaux (δ) − x kX ≤ E               δ          ,
+                                             ca
+                                                p−1
+                                                a+p
+                                       Ca E
+(18)       kB(xaux (δ) − x̄)kX ≤ E           δ       ,
+                                      C−1
+
+and
+                                       C−1
+(19)            kxaux (δ) − x† k−a ≤       δ.
+                                        ca
+             OVERSMOOTHING FOR NON-LINEAR PROBLEMS                        9
+
+Proof. The first assertion is an easy application of interpolation, similar
+to Proposition 1, using the bound from Lemma 2 with C instead of
+C − 1, and the bound (15) from Proposition 2.
+   For the second assertion we exploit the fact that, at the parame-
+ter αaux (δ) and by favour of the estimate (12), we have
+                                                                   a+p
+
+  (C − 1)δ = kF (xaux ) − F (x† )kY ≤ Ca kxaux − x† k−a ≤ Ca Eαaux
+                                                               2(a+1)
+                                                                      .
+This provides us with the lower bound
+                                         2(a+1)
+                                  C −1      a+p
+(20)                 αaux (δ) ≥        δ          .
+                                  Ca E
+Plugging this bound into the estimate (13) we find that
+                                                 p−1
+                                         C − 1 a+p
+               kB(xaux (δ) − x̄)kX ≤ E         δ       ,
+                                         Ca E
+where we used that 0 < p < 1. For the last assertion we use Definition
+of xaux and the (non-linearity) Assumption 2 to derive
+          ca kxaux − x† k−a ≤ kF (xaux ) − F (x† )kY = (C − 1)δ,
+from which the proof can easily be completed.                             
+Remark 3. It will be seen from Lemma 3, below, that a similar upper
+bound can be shown for the growth of the penalty kB(xδα − x̄)kX .
+3.2. Bounding the term kB p (xδα − x̄)kX . Our goal is to apply Propo-
+sition 1, and we thus aim at proving that kB p (xδα − x̄)kX ≤ Ẽ. Since we
+already know that the auxiliary element xaux obeys kxaux − x̄kp ≤ E,
+it is sufficient to obtain kxaux − xδα kp ≤ Ê such that Ẽ = E + Ê.
+Lemma 3. Let C > 1 be the constant used in (7) as well as in (16)
+and let parameters α = αDP be chosen according to the discrepancy
+principle. Then there is a constant Ê depending on a, p, C, ca , Ca and
+E, but not on the noise level δ for which
+                        kB p (xaux − xδα )kX ≤ Ê.
+Proof. The proof will be done in two steps.
+  Inserting xaux into the Tikhonov functional (4) we find, by using that
+both α were chosen according to the discrepancy principle and xaux was
+chosen as in (16), that
+   (Cδ)2 + αkB(xδα − x̄)k2X ≤ kF (xδα ) − y δ k2Y + αkB(xδα − x̄)k2X
+                             ≤ kF (xaux ) − y δ k2Y + αkB(xaux − x̄)k2X
+                             ≤ ((C − 1)δ + δ)2 + αkB(xaux − x̄)k2X
+                             = (Cδ)2 + αkB(xaux − x̄)k2X ,
+10                  BERND HOFMANN AND PETER MATHÉ
+
+such that kB(xδα −x̄)kX ≤ kB(xaux −x̄)kX . Using the triangle inequality
+we find
+(21)
+kB(xaux −xδα )kX ≤ kB(xaux − x̄)kX +kB(xδα − x̄)kX ≤ 2kB(xaux − x̄)kX .
+Now we use the interpolation inequality (8). Since −a < p < 1 we have
+the estimate
+                                                 a+p                1−p
+(22)           kxaux − xδα kp ≤ kxaux − xδα k1a+1 kxaux − xδα k−a
+                                                               a+1
+                                                                   .
+For the first factor in (22) we apply inequality (21) and the corre-
+sponding bound (18) from Proposition 3. From the bound (19) in
+Proposition 3 and Lemma 2 we find that
+                                                       
+                δ               †        δ     †       2C
+      kxaux − xα k−a ≤ kxaux − x k−a + kxα − x k−a ≤        δ,
+                                                        ca
+which allows bounding the second factor in (22). Overall this yields
+                                                    a+p
+                                             p−1 ! a+1 
+                                             a+p                   1−p
+                                   Ca E                      2C       a+1
+       kxaux − xδα kp ≤   2E            δ                          δ      =: Ê,
+                                   C−1                       ca
+
+where the constant Ê depends on a, p, C, ca , Ca and E, but not on the
+noise level δ. Since we have from the estimate (15) in Proposition 3
+(which holds for all α > 0, and hence also for αaux ) that kxaux −x̄kp ≤ E,
+we conclude that kB p (xδα − x̄)k ≤ Ê + E.                              
+
+ This allows us to apply Proposition 1, and it yields the order opti-
+mality of the reconstruction xδα as stated in the theorem.
+
+                                   4. Discussion
+   First, we mention that in the limiting case p = 1 the order optimal
+convergence rate as established in the theorem is well-known also for
+the discrepancy principle (cf. Theorem 3.1 in [27]). In this situation,
+where the penalty is not oversmoothing, for the proof of the rate result
+only the left inequality of (5) is required, and no auxiliary elements are
+needed. For other regularization methods, which do not use a penalty,
+the rates as established in the theorem are known. This is the case
+for Landweber iteration, see e.g. [23], and for Newton-type methods,
+see [14].
+   The theorem also applies for linear operators, and in this case it
+extends the original result from [21] to the a posteriori parameter choice
+by the discrepancy principle.
+   We add the following observation. The lower bound from (20) was
+derived for the parameter choice according to the discrepancy principle.
+We notice that this bound coincides up to different constants with the a
+             OVERSMOOTHING FOR NON-LINEAR PROBLEMS                          11
+
+priori parameter choice α(δ) = αapriori (δ) established in [21] and obeys
+the limit condition
+                        δ2
+(23)                         → ∞ as δ → 0.
+                       α(δ)
+   In the conventional case, i.e., when x† ∈ D(B), we always have (also
+for the discrepancy principe, cf. [1, Proposition 8]) that
+                           δ2
+                               → 0 as δ → 0.
+                          α(δ)
+Together with the fact that α(δ) → 0 this provides the basis of the
+convergence theory for regularized solutions when x† ∈ D(B) (cf. [26,
+Section 4.1.2]). Within regularization with oversmoothing penalty, i.e.,
+when x† ∈  / D(B), this cannot be expected and even the limit condition
+(23) seems to be possible in general.
+   We also highlight that the optimal rate as described here shows a
+delay of the saturation phenomenon, known for Tikhonov regulariza-
+tion. To exhibit this let us stick to the linear case, and let us take B :=
+(A∗ A)−1 , hence we have that x† ∈ D(B) exactly if x† ∈ R(A∗ A). The
+link condition from Assumption 2 then holds for a = 1/2, and the
+maximal rate (for p = 1, i.e., no oversmoothing), as established in the
+present study is δ 1/(1+1/2) = δ 2/3 , even under the discrepancy princi-
+ple. Without the smoothness promoting penalty, i.e., when the penalty
+is kx − x̄k2X , then, under the discrepancy principle, the best possible
+rate is δ 1/2 , which is attained for maximal smoothness p = 1/2, i.e.,
+when x† ∈ R(A∗ ).
+
+                           Acknowledgment
+ The research was financially supported by Deutsche Forschungsge-
+meinschaft (DFG-grant HO 1454/10-1).
+
+                                Appendix
+   We collect assertions and examples which highlight that the non-
+linearity condition (5) of Assumption 2 is valid in specific cases. For
+a more detailed discussion of the interplay between the occurring norms
+kF (x) − F (x† ) − F ′ (x† )(x − x† )kY , kF (x) − F (x† )kY and also
+kF ′ (x† )(x − x† )kY in the case of ill-posed problems we refer to [13].
+   We start from the following result, which is easily verified, and we
+omit the proof.
+Proposition 4. Suppose that the operator F is continuously Fréchet
+differentiable in a ball Br (x† ) ⊂ D(F ) with radius r > 0 and let denote
+the Fréchet derivatives by F ′ (x), x ∈ Br (x† ). If there are constants 0 <
+ga ≤ Ga < ∞ and 0 < ka < Ka < ∞ such that
+(24)       ga kB −a hkX ≤ kF ′ (x† )hkY ≤ Ga kB −a hkX     for all h ∈ X,
+12                 BERND HOFMANN AND PETER MATHÉ
+
+and
+(25)
+  ka kF ′ (x† )(x − x† )kY ≤ kF (x) − F (x† )kY ≤ Ka kF ′ (x† )(x − x† )kY ,
+for all x ∈ Br (x† ), then Assumption 2 holds with constants ca = ga ka
+and Ca = Ga Ka .
+Remark 4. The inequality chain (24) restricts the class of possible op-
+erators B for generating the Hilbert scale under consideration. The
+positive constant a can be interpreted as degree of ill-posedness for
+the linearized problem F ′ (x† ) x = y. We mention that the condition
+(24) has already been used in [22, Assumption 2.1 (iv)]). Since B is
+assumed to be unbounded with lower bound m > 0 of the spectrum
+σ(B), the operator B −a is bounded and injective with kB −a kX→X ≤ m1a
+and 0 ∈ σ(B −a ). Consequently, F ′ (x† ) in (24) must be injective with
+non-closed range and 0 ∈ σ((F ′ (x† )∗ F ′ (x† ))1/2 ).
+  We close this section with two corollaries of Proposition 4 and cor-
+responding examples, where the non-linearity condition from (25) can
+be proven in specific situations.
+Corollary 1. Suppose that the operator F is continuously Fréchet dif-
+ferentiable in a ball Br (x† ) ⊂ D(F ) with radius r > 0. If, for a constant
+0 ≤ η < 1, the non-linearity condition of tangential cone type (cf. [8,
+Section 11.1])
+(26)      kF (x) − F (x† ) − F ′ (x† )(x − x† )kY ≤ ηkF (x) − F (x† )kY
+is satisfied for all x ∈ Br (x† ) then (25) holds with ka = 1/(1 + η) and
+Ka = 1/(1 − η). Hence (24) and (26) imply that Assumption 2 is valid.
+Example 1 (Exponential growth model). The following example for an
+exponential growth model was originally introduced by Groetsch in [11,
+Section 3.1]. Here we aim at identifying the time dependent growth rate
+x(t) (0 ≤ t ≤ T ) from observations of the size y(t) (0 ≤ t ≤ T ) of a
+population with y(0) = y0 > 0 such that the initial value problem
+              y ′ (t) = x(t) y(t) (0 ≤ t ≤ T ),         y(0) = y0 ,
+is satisfied. For X = Y = L2 (0, T ) the forward operator attains the
+form                       Z            t
+             [F (x)](t) = y0 exp             x(τ )dτ   (0 ≤ t ≤ T ).
+                                     0
+We note that the corresponding operator equation F (x) = y is locally
+ill-posed everywhere in X. The operator F is Fréchet differentiable on
+the whole Hilbert space L2 (0, 1) and possesses the Fréchet derivative
+                               Z t
+      ′ †               †
+    [F (x )h](t) = [F (x )](t)     h(τ )dτ (0 ≤ t ≤ T ), h ∈ L2 (0, T ),
+                                0
+                OVERSMOOTHING FOR NON-LINEAR PROBLEMS                      13
+
+continuously mapping in L2 (0, T ). One easily verifies that
+(27) kF (x)−F (x† )−F ′ (x† )(x−x† )kY ≤ K kF (x)−F (x† )kY kx−x† kX
+holds with some constant K > 0 for all x ∈ X. Hence, for D(F ) =
+Br (x† ) (closed ball around x† with sufficiently small radius r > 0) the
+condition (26) is satisfied with 0 < η < 1.
+   Looking Rat (27) it is reasonable to consider the integration operator
+              t
+[Jh](t) := 0 h(τ )dτ (0 ≤ t ≤ T ) mapping in L2 (0, T ), and the related
+Hilbert scale {Xτ }τ ∈R generated by the operator B = (J ∗ J)−1/2 . With
+respect to this scale, and since 0 < c ≤ [F (x† )](t) ≤ c ≤ ∞ (0 ≤ t ≤ T )
+for the multiplier function in F ′ (x† ), we find that (5) holds with a = 1.
+   The range R((J ∗ J)−p/2 ) is well-known as the fractional Sobolev space
+H (0, T ) for 0 < p < 1/2. It is a subspace of H p (0, T ) for 1/2 ≤ p ≤ 1
+  p
+
+(cf. [9, Thm. 2.1]). The source condition x† ∈ D(B p ) for 0 < p < 1 in
+combination with x† ∈   / D(B) implies that the function x† belongs to
+the Sobolev space H p (0, T ), but not to H 1 (0, T ).
+Corollary 2. Suppose that the operator F is continuously Fréchet
+differentiable in a ball Br (x† ) ⊂ D(F ) with radius r > 0. If there
+is a family M(x) : X → X of bounded linear operators which obey
+kM(x) − IkX→X ≤ c < 1 such that
+(28)             F ′ (x) = M(x) F ′ (x† )     for all x ∈ Br (x† ),
+then the estimates from (25) hold with constants ka = 1 − c and Ka =
+1 + c. Thus (24) and (28) imply the validity of Assumption 2.
+Proof. By mean value theorem in integral form we have for x ∈ Br (x† )
+                                  Z 1
+           †    ′ †      †
+kF (x)−F (x )−F (x )(x−x )kY = k      [F ′ (x† +t(x−x† ))−F ′ (x† )](x−x† )dtkY
+                                              0
+     Z 1
+≤k         [M(x† + t(x−x† )) −I] F ′(x† )(x−x† ) dtkY ≤ c kF ′ (x† )(x−x† )kY
+       0
+and hence by triangle inequality
+(1−c) kF ′(x† )(x−x† )kY ≤ kF (x)−F (x† )kY ≤ (1+c) kF ′(x† )(x−x† )kY .
+                                                                           
+  The condition (28) and variants of requirements on M(x) have been
+discussed in [12] (see also in [16]), and we recall Example 4.1 from [12]:
+Example 2 (Non-linear Hammerstein integral operator). We consider
+the spaces X := H 1 [0, 1] and Y := L2 (0, 1) and in this context the
+non-linear integral operator F : X → Y , which is defined as
+                                   Zt
+                    [F (x)](t) =        φ(x(s))ds ,   0 ≤ t ≤ 1.
+                                   0
+14                   BERND HOFMANN AND PETER MATHÉ
+
+Then, for a sufficiently smooth real function φ and for a sufficiently
+small radius r > 0, the condition (28) is satisfied with
+kM(x) − IkX→X ≤ c < 1 for arbitrary x† ∈ X whenever the derivative
+φ′ of the kernel function φ is uniformly bounded below by a positive
+constants for all arguments under consideration.
+
+                                  References
+ [1] S. W. Anzengruber, B. Hofmann, and P. Mathé. Regularization properties
+     of the sequential discrepancy principle for Tikhonov regularization in Banach
+     spaces. Appl. Anal., 93(7):1382–1400, 2014.
+ [2] S. W. Anzengruber and R. Ramlau. Morozov’s discrepancy principle
+     for Tikhonov-type functionals with nonlinear operators. Inverse Problems,
+     26(2):025001, 17, 2010.
+ [3] K. Bredies and H. K. Pikkarainen. Inverse problems in spaces of measures.
+     ESAIM Control Optim. Calc. Var., 19(1):190–218, 2013.
+ [4] M. Burger, J. Flemming, and B. Hofmann. Convergence rates in ℓ1 -
+     regularization if the sparsity assumption fails. Inverse Problems, 29:025013,
+     16, 2013.
+ [5] M. Burger and S. Osher. A guide to the TV zoo. In Level Set and PDE Based
+     Reconstruction Methods in Imaging, volume 2090 of Lecture Notes in Math.,
+     pages 1–70. Springer, Cham, 2013.
+ [6] C. Clason and K. Kunisch. A measure space approach to optimal source place-
+     ment. Comput. Optim. Appl., 53(1):155–171, 2012.
+ [7] I. Daubechies, M. Defrise, and C. De Mol. An iterative thresholding algorithm
+     for linear inverse problems with a sparsity constraint. Communications in Pure
+     and Applied Mathematics, 57(11):1413–1457, 2004.
+ [8] H. W. Engl, M. Hanke, and A. Neubauer. Regularization of Inverse Problems,
+     volume 375 of Mathematics and its Applications. Kluwer Academic Publishers
+     Group, Dordrecht, 1996.
+ [9] R. Gorenflo, Y. Luchko, and M. Yamamoto. Time-fractional diffusion equation
+     in the fractional Sobolev spaces. Fract. Calc. Appl. Anal., 18(3):799–820, 2015.
+[10] M. Grasmair, M. Haltmeier, and O. Scherzer. Sparse regularization with lq
+     penalty term. Inverse Problems, 24(5):055020, 13, 2008.
+[11] C. W. Groetsch. Inverse Problems in the Mathematical Sciences. Vieweg Math-
+     ematics for Scientists and Engineers. Vieweg, Braunschweig, 1993.
+[12] M. Hanke, A. Neubauer, and O. Scherzer. A convergence analysis of the
+     Landweber iteration for nonlinear ill-posed problems. Numer. Math., 72(1):21–
+     37, 1995.
+[13] B. Hofmann and O. Scherzer. Factors influencing the ill-posedness of nonlinear
+     problems. Inverse Problems, 10(6):1277–1297, 1994.
+[14] Q. Jin. Error estimates of some Newton-type methods for solving nonlinear
+     inverse problems in Hilbert scales. Inverse Problems, 16(1):187–197, 2000.
+[15] Q. Jin and H. Zong-yi. On an a posteriori parameter choice strategy for
+     tikhonov regularization of nonlinear ill-posed problems. Numerische Mathe-
+     matik, 83(07):139–159, 1999.
+[16] B. Kaltenbacher. A note on logarithmic convergence rates for nonlinear
+     Tikhonov regularization. J. Inverse Ill-Posed Probl., 16(1):79–88, 2008.
+[17] D. Lorenz and H. Worliczek. Necessary conditions for variational regularization
+     schemes. Inverse Problems, 29(7):075016, 19, 2013.
+[18] D. A. Lorenz. Convergence rates and source conditions for Tikhonov regular-
+     ization with sparsity constraints. J. Inverse Ill-Posed Probl., 16:463–478, 2008.
+               OVERSMOOTHING FOR NON-LINEAR PROBLEMS                               15
+
+[19] S. Lu, S. V. Pereverzev, and R. Ramlau. An analysis of Tikhonov regulariza-
+     tion for nonlinear ill-posed problems under a general smoothness assumption.
+     Inverse Problems, 23(1):217–230, 2007.
+[20] P. Mathé and U. Tautenhahn. Enhancing linear regularization to treat large
+     noise. J. Inverse Ill-Posed Probl., 19(6):859–879, 2011.
+[21] F. Natterer. Error bounds for Tikhonov regularization in Hilbert scales. Ap-
+     plicable Anal., 18(1-2):29–37, 1984.
+[22] A. Neubauer. Tikhonov regularization of nonlinear ill-posed problems in
+     Hilbert scales. Appl. Anal., 46(1-2):59–72, 1992.
+[23] A. Neubauer. On Landweber iteration for nonlinear ill-posed problems in
+     Hilbert scales. Numer. Math., 85(2):309–328, 2000.
+[24] R. Plato. Optimal algorithms for linear ill-posed problems yield regularization
+     methods. Numer. Funct. Anal. Optim., 11(1-2):111–118, 1990.
+[25] O. Scherzer, M. Grasmair, H. Grossauer, M. Haltmeier, and F. Lenzen. Vari-
+     ational Methods in Imaging, volume 167 of Applied Mathematical Sciences.
+     Springer, New York, 2009.
+[26] T. Schuster, B. Kaltenbacher, B. Hofmann, and K. S. Kazimierski. Regulariza-
+     tion Methods in Banach Spaces, volume 10 of Radon Series on Computational
+     and Applied Mathematics. Walter de Gruyter, Berlin/Boston, 2012.
+[27] U. Tautenhahn. Error estimates for regularized solutions of nonlinear ill-posed
+     problems. Inverse Problems, 10(2):485–500, 1994.
+[28] A. N. Tikhonov, A. S. Leonov, and A. G. Yagola. Nonlinear Ill-Posed Problems.
+     Vol. 1, 2, volume 14 of Applied Mathematics and Mathematical Computation.
+     Chapman & Hall, London, 1998.
+[29] X. Q. Wan, Y. B. Wang, and M. Yamamoto. Detection of irregular points by
+     regularization in numerical differentiation and application to edge detection.
+     Inverse Problems, 22(3):1089–1103, 2006.
+[30] Y. B. Wang, X. Z. Jia, and J. Cheng. A numerical differentiation method and
+     its application to reconstruction of discontinuity. Inverse Problems, 18(6):1461–
+     1476, 2002.
+
+  Department of Mathematics, Chemnitz University of Technology,
+09107 Chemnitz, Germany
+  E-mail address: bernd.hofmann@mathematik.tu-chemnitz.de
+
+  Weierstraß Institute for Applied Analysis and Stochastics, Mohren-
+straße 39, 10117 Berlin, Germany
+  E-mail address: peter.mathe@wias-berlin.de
+

@@ -1,0 +1,13 @@
+# Architectural synthesis, 2026-10-10T17:03Z
+
+Main assessment; advice/planning only. No new mathematical assertion is admitted to the fact graph here.
+
+N: the current author plan 01df9637913a6a7b separates three distinct objects: a strict-coercivity exceptional space from the boundary middle factor, the negative angular spectral space, and the complete zero space. The one given column may give lawful identities for a scattering-corrected difference, but it does not identify these spaces. The concrete next result should decide source-preserving approximation against the actual space, including zero modes. If coercivity fails precisely on the physical source, discarding that component would restate the original nonmembership goal. Such a diagnosis would clarify a mechanism, not settle N.
+
+The earlier angular phase-current candidate retains more information than intensity moments but presently gives Green identities at both walls. A future assignment should ask for a specific two-wall estimate or independently justified separating functional; merely proving completeness of the angular data would not lower the source-nonmembership difficulty. Positive scalar weights already meet the known spectral obstruction. Additional symmetry examples do not address arbitrary geometry. No decision to abandon N follows from these limitations.
+
+X: the newly completed q=3 candidate has a real architectural distinction from a leading-kernel count: it compares all possible leading orders with a common signed Sturm weight. Verification should test the entire simultaneous-order argument, including identically zero effective wall term, rather than checking only a coefficient formula. Its planarity, positive curvature, curvature bound and matched/signed wall jets are extra assumptions, not consequences of CB. Even a correct subclass result leaves the first general-X arrow unchanged. A next extension is worthwhile only if it explains how to remove a structural hypothesis or yields a common full-data mechanism; an angle catalogue would not do so.
+
+Both current author tasks are useful and distinct. max2 owns the only submission turn and is checking the two completed X candidates; max has no turn and is probing the actual finite-codimension interface. Four-task cap reserves one verifier. The scheduled 17:09:33Z control should assess actual returned evidence and latest reports, not replace either task on elapsed time alone.
+
+The external-source evidence request is now implemented as a byte-frozen supplement (see control_notes/FINAL_PACKET_REQUIREMENTS.md). It changes evidence completeness, not mathematical progress. The two real native helper status readbacks and exception register likewise change operational accountability only.

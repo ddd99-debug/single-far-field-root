@@ -1,0 +1,11 @@
+# A curvature obstruction at an exposed orthogonal spherical contact
+
+Fix the original k>0 and d in S^2. For j=1,2 let D_j be any bounded open one-sided C-infinity obstacle in R^3 with connected exterior G_j, without any requirement that D_j or its boundary be connected. Let U_j=exp(ik x dot d)+s_j be its physical sound-soft field, with coefficient-one incident plane, whole-boundary zero total trace, and outgoing scattered field. Let E be the unbounded connected component of G_1 intersect G_2.
+
+Suppose there are two spheres Sigma_j of positive radii R_j and centers c_j, with |c_1-c_2|^2=R_1^2+R_2^2, and a point q in Sigma_1 intersect Sigma_2 intersect closure(E), such that in a neighborhood of q the whole local boundary of D_j is precisely the patch of Sigma_j. Then the two full complex scattered far-field functions cannot be equal. The rest of either obstacle is arbitrary in the original admissible class. Only the stated exposed spherical contact is excluded; this is not a uniqueness theorem for all original obstacles.
+
+The complete local carrying assertion is also part of the statement. Let V be smooth near {X=Y=0,Z in I}, where I is an open interval, and suppose V_XY(0,0,Z) never vanishes on I. Suppose two smooth solutions of Delta v+Vv=0 on respective sides of X=0 and Y=0 have identical full one-sided jets on the edge, those jets vary smoothly with Z, and their respective zero Dirichlet traces give c_0j(Z)=c_i0(Z)=0 for all i,j. Then every shared edge jet is zero. Equivalently, no such shared jet family can have a least nonzero transverse homogeneous term. This assertion allows complex fields and makes no convergence assertion about their Taylor series.
+
+The proof treats every possible leading transverse order, not a bounded order or a numerical cutoff. For orthogonal spheres, Kelvin inversion yields V_XY=24 k^2 a b/(a^2+b^2+Z^2)^4 with a=1/(2R_1), b=1/(2R_2), which is nonzero. Finite boundary vanishing order for the actual nonzero physical field supplies the final contradiction.
+
+Original full-class alternative A and exact-counterpair alternative B remain unresolved by this scoped theorem. No globally entire auxiliary incidence, extra real wall, or original counterpair is asserted.

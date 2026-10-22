@@ -1,0 +1,1809 @@
+                                          Monotonicity in inverse obstacle scattering
+                                          on unbounded domains
+
+
+
+                                          Annalena Albicker, Roland Griesmaier
+
+
+                                          CRC Preprint 2020/6, March 2020
+
+
+
+
+                                          KARLSRUHE INSTITUTE OF TECHNOLOGY
+
+
+
+
+KIT – The Research University in the Helmholtz Association                       www.kit.edu
+Participating universities
+
+
+
+
+       Funded by
+
+
+
+
+      ISSN 2365-662X
+                     Monotonicity in inverse obstacle scattering
+                             on unbounded domains
+                               Annalena Albicker and Roland Griesmaier∗
+
+                                                March 11, 2020
+
+
+                                                    Abstract
+            We consider an inverse obstacle scattering problem for the Helmholtz equation with obstacles
+        that carry mixed Dirichlet and Neumann boundary conditions. We discuss far field operators
+        that map superpositions of plane wave incident fields to far field patterns of scattered waves, and
+        we derive monotonicity relations for the eigenvalues of suitable modifications of these operators.
+        These monotonicity relations are then used to establish a novel characterization of the support of
+        mixed obstacles in terms of the corresponding far field operators. We apply this characterization
+        in reconstruction schemes for shape detection and object classification, and we present numerical
+        results to illustrate our theoretical findings.
+
+Mathematics subject classifications (MSC2010): 35R30, (65N21)
+Keywords: Inverse scattering, Helmholtz equation, monotonicity, far field operator, obstacles
+Short title: Monotonicity in inverse obstacle scattering
+
+
+1       Introduction
+We discuss an inverse obstacle scattering problem for time-harmonic scalar waves governed by the
+Helmholtz equation. The goal is to recover the position and the shape of a collection of compactly
+supported scattering objects from far field observations of scattered waves. We consider impene-
+trable obstacles with mixed Dirichlet and Neumann boundary conditions, i.e., we assume that the
+scatterers D = D1 ∪ D2 consist of two components such that D1 ∩ D2 = ∅, where ∂D1 carries
+a Dirichlet boundary condition while ∂D2 carries a Neumann boundary condition. The Dirichlet
+part D1 and the Neumann part D2 of the scattering objects might consist of several connected
+components, and we do neither assume that the number of connected components nor whether they
+carry Dirichlet or Neumann boundary conditions are known a priori. Accordingly, qualitative recon-
+struction schemes (see, e.g., [3, 6, 9, 8, 30, 31, 35]), which do not make use of topological or physical
+properties of the scattering objects, are a natural choice. In addition to shape reconstruction, we
+will also show that the type of boundary condition on each connected component of the obstacle
+can be classified from scattering data, i.e., we show that the Dirichlet part D1 and the Neumann
+part D2 can be recovered separately.
+    Among qualitative methods for shape reconstruction, the linear sampling method has been suc-
+cessfully applied to inverse mixed obstacle scattering problems (see, e.g., [3, 4, 5]). The factorization
+   Institut für Angewandte und Numerische Mathematik, Karlsruher Institut für Technologie, Englerstr. 2, 76131
+    ∗
+
+Karlsruhe, Germany (annalena.albicker@kit.edu, roland.griesmaier@kit.edu).
+
+
+                                                        1
+method has been justified under the additional assumption that the Dirichlet part D1 and the Neu-
+mann part D2 of the scattering object can be separated a priori (see [18, 19, 31]). We build on and
+extend ideas from these works to develop a monotonicity based qualitative shape reconstruction
+technique. This monotonicity method is formulated in terms of far field operators that map su-
+perpositions of incident plane waves, which are being scattered at the unknown scattering objects,
+to the far field patterns of the corresponding scattered waves. It exploits monotonicity properties
+of the eigenvalues of suitable modifications of these operators. The main result of this work is a
+rigorous characterization of the support of mixed scattering obstacles in terms of the corresponding
+far field operators without any additional a priori information. This is a significant extension of the
+results in [18, 19, 31].
+    The monotonicity based approach to shape reconstruction has originally been developed for
+the inverse conductivity problem in [14, 26], extending an earlier monotonicity based reconstruction
+scheme developed in [37]. The method is related to monotonicity principles for the Laplace equation
+established in [28, 29]. It has been further developed in [22, 23, 27], its numerical implementation
+has been studied in [11, 12, 13], and recently an extension to impenetrable conductivity inclusions
+has been established in [7].
+    The analysis in [26] has been extended to inverse coefficient problems for the Helmholtz equation
+on bounded domains in [24, 25], and in [16] the approach has been generalized to the inverse medium
+scattering problem on unbounded domains with plane wave incident fields and far field observations
+of scattered waves. An application of the monotonicity method to an inverse crack detection problem
+for the Helmholtz equation has recently been considered in [10]. For further recent contributions
+on monotonicity based reconstruction methods for various inverse problems for partial differential
+equations we refer to [1, 2, 20, 21, 32, 36, 38].
+    The main idea of the monotonicity method for inverse mixed obstacle scattering that we discuss
+in this work, is to compare the real part of the given (or observed) far field operator corresponding to
+the unknown scattering obstacles to various virtual (or simulated) probing operators corresponding
+to certain probing domains. We show that suitable linear combinations of these operators are
+positive definite up to a finite dimensional subspace if and only if the probing domains are contained
+inside the support of the scattering objects or if and only if the probing domains contain the unknown
+scattering object. This can be translated into criteria and algorithms for shape reconstruction.
+    This article is organized as follows. In Section 2 we briefly recall the mathematical formulation
+of the mixed obstacle scattering problem, and in Section 3 we discuss a factorization of the corre-
+sponding far field operator from [18, 19, 31]. In Section 4 we establish the existence of localized wave
+functions for the mixed obstacle scattering problem, and in Section 5 we use these localized wave
+functions to prove a rigorous characterization of the support of scattering obstacles in terms of the
+far field operator. We discuss numerical algorithms based on these theoretical results in Section 6,
+and we close with some concluding remarks.
+
+
+2    Scattering by impenetrable obstacles
+We consider the scattering of time-harmonic scalar waves in an unbounded homogeneous background
+medium by a collection of impenetrable obstacles carrying Dirichlet and Neumann boundary con-
+ditions. Suppose that D = D1 ∪ D2 ⊆ Rd , d = 2, 3, is open and Lipschitz bounded with connected
+complement Rd \ D such that D1 ∩ D2 = ∅. The subsets D1 and D2 may consist of finitely many
+connected components. Below we will impose Dirichlet boundary conditions on D1 and Neumann
+
+
+                                                   2
+boundary conditions on D2 , and thus we refer to D1 and D2 as the Dirichlet and Neumann obstacles,
+respectively.
+    We assume that the wave motion is caused by an incident field ui ∈ Hloc   1 (Rd ) satisfying the
+
+Helmholtz equation
+                                    ∆ui + k2 ui = 0      in Rd                                 (2.1)
+                                                                                            1 (Rd )
+with wave number k > 0 that is being scattered at the obstacle D. The scattered field us ∈ Hloc
+satisfies
+                                 ∆us + k2 us = 0       in Rd \ D                             (2.2a)
+and the boundary conditions
+
+                                                                  ∂us     ∂ui
+                      us = −ui       on ∂D1           and             = −         on ∂D2          (2.2b)
+                                                                  ∂ν      ∂ν
+together with the Sommerfeld radiation condition
+                                 d−1
+                                        ∂us                   
+                           lim r 2               (x) − ikus (x) = 0 ,        r = |x| ,            (2.2c)
+                          r→∞              ∂r
+                                         b := x/|x| ∈ S d−1 . Throughout, the Helmholtz equation
+uniformly with respect to all directions x
+is to be understood in weak sense, but standard interior regularity results yield smoothness of us
+in Rd \ D. In particular the Sommerfeld radiation condition (2.2c) is well defined. As usual, we call
+a (weak) solution to a Helmholtz equation on an unbounded domain that satisfies the Sommerfeld
+radiation condition uniformly with respect to all directions a radiating solution.
+                           1                            1
+Lemma 2.1. Let f ∈ H 2 (∂D1 ) and g ∈ H − 2 (∂D2 ). Then the exterior mixed boundary value
+problem
+
+                          ∆w + k2 w = 0                           in Rd \ (D1 ∪ D2 ) ,            (2.3a)
+                                  w = f                           on ∂D1 ,                        (2.3b)
+                                 ∂w
+                                    = g                           on ∂D2 ,                        (2.3c)
+                                 ∂ν
+                                     1 (Rd ).
+has a unique radiating solution w ∈ Hloc
+   Furthermore, the solution has the asymptotic behavior
+
+                                     eik|x|                        d+1
+                       w(x) = Cd           d−1   w∞ (b
+                                                     x) + O(|x|− 2 ) ,        |x| → ∞ ,
+                                     |x|    2
+
+
+
+                            b ∈ S d−1 , where
+uniformly in all directions x
+                              √
+                 Cd = eiπ/4 / 8πk if d = 2                  and      Cd = 1/(4π)     if d = 3 ,    (2.4)
+
+and w∞ ∈ L2 (S d−1 ) is called the far field pattern of w.
+
+Proof. The unique solvability follows, e.g., immediately from [31, Thm. 3.1] (see also [33, p. 288]),
+and the far field asymptotics are, e.g., shown in [9, Thm. 2.6].
+
+
+
+                                                            3
+     Choosing f = −ui |∂D1 and g = −∂ui /∂ν|∂D2 in Lemma 2.1 proves the existence and unique-
+ness of solutions to the scattering problem (2.2). For the special case of a plane wave incident
+field ui (x; θ) := eikx·θ , x ∈ Rd , we explicitly indicate the dependence on the incident direc-
+tion θ ∈ S d−1 by a second argument, and accordingly we write us ( · ; θ), and u∞ ( · ; θ) for the
+corresponding scattered field and its far field pattern, respectively.
+     We define the far field operator
+                                                                  Z
+              FDmix : L2 (S d−1 ) → L2 (S d−1 ) , (FDmix g)(b
+                                                            x) :=      u∞ (b
+                                                                           x; θ)g(θ) ds(θ) , (2.5)
+                                                                        S d−1
+
+and we note that FDmix is compact and normal (see, e.g., [31, Thm. 3.3]). Moreover, the scattering
+operator is defined by
+                   mix
+                  SD   : L2 (S d−1 ) → L2 (S d−1 ) ,        mix
+                                                           SD   g := (I + 2ik|Cd |2 FDmix )g ,
+
+where Cd is again the constant from (2.4). The operator SD   mix is unitary, and consequently the
+
+eigenvalues of FD lie on the circle of radius 1/(2k|Cd | ) centered in i/(2k|Cd |2 ) in the complex
+                   mix                                  2
+
+plane (cf., e.g., [31, Thm. 3.3]).
+Remark 2.2. In the special case when D2 = ∅, i.e., when only Dirichlet obstacles are present, (2.3)
+reduces to the exterior Dirichlet boundary value problem, and we denote the corresponding far field
+operator by FDdir1 . Similarly, if D1 = ∅, i.e., when only Neumann obstacles are present, then (2.3)
+reduces to the exterior Neumann boundary value problem, and we denote the corresponding far field
+operator by FDneu
+                2
+                    .                                                                             ♦
+
+
+3     Factorizations of the far field operator
+Next we briefly recall three factorizations of the far field operators FDmix , FDdir1 , and FDneu
+                                                                                               2
+                                                                                                  , which
+have been used in the traditional factorization method, and that will be applied to develop the
+monotonicity based shape characterization in Section 5 below. As usual, the single layer operator
+is defined by
+                                                               Z
+                     − 21           1
+              SD1 : H (∂D1 ) → H (∂D1 ) , (SD1 ϕ)(x) :=
+                                    2                               Φk (x, y)ϕ(y) ds(y) ,            (3.1)
+                                                                        ∂D1
+
+and the normal derivative of the double layer potential is given by
+                                                             Z
+              1
+                           − 21                           ∂        ∂Φk
+      ND2 : H (∂D2 ) → H (∂D2 ) , (ND2 ψ)(x) :=
+              2                                                        (x, y)ψ(y) ds(y) .            (3.2)
+                                                         ∂ν ∂D2 ∂ν(y)
+
+Here, Φk denotes the fundamental solution to the Helmholtz equation in Rd .
+                                                                                                 1
+Remark 3.1. Throughout we denote by h·, ·i the sesquilinear dual pairing between H − 2 (∂Dj ) and
+  1
+H 2 (∂Dj ), j = 1, 2, which extends the inner product on L2 (∂Dj ).                             ♦
+
+3.1    Dirichlet or Neumann obstacles
+The first result describes the factorization of the far field operator for Dirichlet obstacles.
+
+
+
+                                                       4
+Theorem 3.2. (a) The far field operator FDdir1 : L2 (S d−1 ) → L2 (S d−1 ) can be decomposed as
+                                                                                 ∗
+                                                 FDdir1 = −Gdir ∗   dir
+                                                            D1 SD1 GD1 ,                                     (3.3)
+                       1                                              1
+       where Gdir
+               D1 : H (∂D1 ) → L (S
+                       2             2   d−1 ) maps f ∈ H 2 (∂D ) to the far field pattern w ∞ of the
+                                                                 1
+       unique radiating solution to the exterior Dirichlet boundary value problem (2.3a) and (2.3b).
+
+(b) Gdir                                               2
+     D1 is compact and one-to-one with dense range in L (S
+                                                           d−1 ).
+
+
+(c) If k2 is not a Dirichlet eigenvalue of −∆ in D1 , then SD1 is an isomorphism.
+
+(d) Let SD1 ,i be the single layer operator (3.1) corresponding to the wave number k = i. Then SD1 ,i
+    is self-adjoint and coercive, i.e., there exists c1 > 0 such that
+                                                                                             1
+                               hϕ, SD1 ,i ϕi ≥ c1 kϕk2 − 1                for all ϕ ∈ H − 2 (∂D1 ) .
+                                                     H    2 (∂D1 )
+
+
+
+(e) The difference SD1 − SD1 ,i is compact.
+
+Proof. This is shown in [31, Lmms. 1.13–1.14 and Thm. 1.15].
+
+Remark 3.3. An immediate consequence of Theorem 3.2 is that the real part1
+                                                         1 dir                   ∗
+                                       − Re(FDdir1 ) =                 ∗
+                                                           GD1 (SD1 + SD   )Gdir
+                                                                             D1
+                                                         2               1
+
+
+
+is a compact perturbation of a self-adjoint and coercive operator. This implies that Re(FDdir1 ) has
+only finitely many positive eigenvalues. In Theorem 5.3 below we will significantly refine and extend
+this observation.                                                                                   ♦
+       Next we consider the factorization of the far field operator for Neumann obstacles.
+
+Theorem 3.4. (a) The far field operator FDneu
+                                           2
+                                              : L2 (S d−1 ) → L2 (S d−1 ) can be decomposed as
+                                                                  neu ∗
+                                                FDneu
+                                                   2
+                                                      = −Gneu ∗
+                                                          D2 ND2 GD2 ,
+
+                           1                                              1
+                       −2
+       where Gneu
+               D2 : H     (∂D2 ) → L2 (S d−1 ) maps g ∈ H − 2 (∂D2 ) to the far field pattern w∞ of the
+       unique radiating solution to the exterior Neumann boundary value problem (2.3a) and (2.3c).
+
+(b) Gneu                                               2
+     D2 is compact and one-to-one with dense range in L (S
+                                                           d−1 ).
+
+
+(c) If k2 is not a Neumann eigenvalue of −∆ in D2 , then ND2 is an isomorphism.
+
+(d) Let ND2 ,i be the normal derivative of the double layer potential (3.2) corresponding to the wave
+    number k = i. Then −ND2 ,i is self-adjoint and coercive, i.e., there exists c2 > 0 such that
+                                                                                             1
+                               −hND2 ,i ψ, ψi ≥ c2 kψk2 1                     for all ψ ∈ H 2 (∂D2 ) .
+                                                         H 2 (∂D2 )
+
+
+(e) The difference ND2 − ND2 ,i is compact.
+   1
+   As usual the real part of a linear operator A : X → X on a Hilbert space X is the self-adjoint operator given by
+Re(A) := 12 (A + A∗ ).
+
+
+                                                             5
+Proof. This is shown in [31, Thm. 1.26].
+
+Remark 3.5. An immediate consequence of Theorem 3.4 is that the real part
+                                                  1                       ∗
+                                    Re(FDneu ) = − Gneu         ∗
+                                                        (ND2 + ND   )Gneu
+                                          2
+                                                  2 D2            2   D2
+
+is a compact perturbation of a self-adjoint and coercive operator. This implies that Re(FDneu  2
+                                                                                                 ) has
+only finitely many negative eigenvalues. In Theorem 5.4 below we will significantly refine and extend
+this observation.                                                                                   ♦
+
+3.2     Mixed obstacles
+In the mixed case the obstacle D = D1 ∪ D2 consists of two bounded components and carries
+Dirichlet boundary conditions on ∂D1 and Neumann boundary conditions on ∂D2 .
+Theorem 3.6. (a) The far field operator FDmix : L2 (S d−1 ) → L2 (S d−1 ) can be decomposed as
+                                                                           ∗         ∗
+                                                    FDmix = −Gmix
+                                                              D TD
+                                                                  mix
+                                                                      Gmix
+                                                                       D   ,
+                         1                      1                                                    1                   1
+      where Gmix
+               D    : H 2 (∂D1 ) × H − 2 (∂D2 ) → L2 (S d−1 ) maps (f, g) ∈ H 2 (∂D1 ) × H − 2 (∂D2 ) to
+      the far field pattern w∞ of the unique radiating solution to the exterior mixed boundary value
+                                                        1           1             1              1
+      problem (2.3a)–(2.3c). The operator TDmix : H − 2 (∂D1 ) × H 2 (∂D2 ) → H 2 (∂D1 ) × H − 2 (∂D2 )
+      is of the form                                               
+                                                   S D1   0
+                                      TDmix =                     mix
+                                                               + KD     ,
+                                                    0   ND 2
+                     1                1                     1                  1
+           mix : H − 2 (∂D ) × H 2 (∂D ) → H 2 (∂D ) × H − 2 (∂D ) is compact.
+      and KD              1           2           1             2
+
+(b) Gmix                                              2
+     D is compact and one-to-one with dense range in L (S
+                                                          d−1 ).
+
+
+Proof. This is shown in [31, Thms. 3.2 and 3.4].
+
+    Finally, let B ⊆ Rd be open and Lipschitz bounded. We define the Herglotz operators
+                                                          Z
+                                    1
+                        2  d−1
+                 HB : L (S ) → H 2 (∂B) , (HB φ)(x) :=          eikx·θ φ(θ) ds(θ) ,                                              (3.4)
+                                                                                   S d−1
+
+and                                                                                        Z
+                     2       d−1         − 12                              ∂
+            ∂HB : L (S             )→H          (∂B) ,     (∂HB φ)(x) :=                           eikx·θ φ(θ) ds(θ) .
+                                                                         ∂ν(x)             S d−1
+                                                                                                                             1
+From the asymptotic behavior of the fundamental solution Φk we obtain that HB   ∗ φ, φ ∈ H − 2 (∂B),
+
+is just the far field pattern of the single layer potential
+                                       Z
+                       (SLB φ)(x) :=        Φk (x, y)φ(y) ds(y) , x ∈ Rd \ ∂B .
+                                                    ∂B
+
+We will use the relation
+                              ∗                                                                       ∗
+                             HB = Gdir
+                                   B SB                  or equivalently                  ∗ dir
+                                                                                   H B = SB GB                                   (3.5)
+
+(see [31, p. 18]).
+
+                                                                6
+4     Localized wave functions
+In this section we establish the existence of localized wave functions. These are pairs of certain wave
+functions such that one component has arbitrarily large norm on some prescribed boundary while
+the other component has arbitrarily small norm on some different boundary. These localized wave
+functions will be essential in the proof of the monotonicity based shape characterization in Section 5
+below.
+
+4.1   Dirichlet or Neumann obstacles
+To start with, we consider the case when either only Dirichlet or Neumann obstacles are present.
+    Let B ⊆ Rd be open and Lipschitz bounded, and let Γ ⊆ ∂B be relatively open. We define the
+restriction operator
+                                    1           1
+                             RΓ : H 2 (∂B) → H 2 (Γ) , RΓ f := f |Γ ,
+and we note that the adjoint operator satisfies
+                                                                             (
+                               e   − 21             − 12                      f          on Γ ,
+                         RΓ∗ : H          (Γ) → H          (∂B) ,    RΓ∗ f =
+                                                                              0          on ∂B \ Γ .
+          1                                                1
+      e − 2 (Γ) denotes the dual space of H 2 (Γ) (see, e.g., [33, p. 99]). Accordingly, we introduce
+Here, H
+
+                   HΓ := RΓ HB               and note that               HΓ∗ = HB
+                                                                                ∗ ∗
+                                                                                  RΓ = Gdir    ∗
+                                                                                        B S B RΓ .              (4.1)
+
+Since (4.1) remains true if we modify ∂B away from Γ, we can w.l.o.g. assume that k2 is not a
+Dirichlet eigenvalue of −∆ in B. Then SB and Gdir    B are injective (cf. Theorem 3.2 (b)–(c)), and
+since R(RΓ∗ ) has infinite dimensional range, this shows that R(HΓ∗ ) is infinite dimensional as well.
+
+Theorem 4.1 (Localized wave functions for Dirichlet obstacles). Let D2 = ∅, and let B, D1 ⊆ Rd
+be open and Lipschitz bounded such that Rd \ D1 is connected. Suppose that B 6⊆ D1 . Then, for any
+finite dimensional subspace V ⊆ L2 (S d−1 ) there exists a sequence (ψm )m∈N ⊆ V ⊥ such that
+                                                                     ∗
+              kHB ψm k   1      →∞            and              kGdir
+                                                                 D1 ψm k − 12            →0        as m → ∞ .
+                     H 2 (∂B)                                              H    (∂D1 )
+
+    The proof of Theorem 4.1 relies on the following lemmas.
+
+Lemma 4.2. Let D2 = ∅, and let B, D1 ⊆ Rd be open and Lipschitz bounded. Suppose that B 6⊆ D1 ,
+and let Γ ⊆ ∂B \ D1 be relatively open such that Rd \ (Γ ∪ D1 ) is connected. Then
+
+                                              R(HΓ∗ ) ∩ R(Gdir
+                                                           D1 ) = {0} .
+
+
+Proof. Let h ∈ R(HΓ∗ ) ∩ R(Gdir                         e − 12 (Γ) and f1 ∈ H 12 (∂D1 ) such that
+                            D1 ). Then there exist fΓ ∈ H
+
+                                               h = HΓ∗ fΓ = Gdir
+                                                             D1 f 1 .
+
+Accordingly,
+                                                    h = vΓ∞ = w1∞ ,
+
+
+
+                                                                 7
+                         1 (Rd \ Γ) and w ∈ H 1 (Rd \ D ) are radiating solutions to
+where vΓ = SLB RΓ∗ fΓ ∈ Hloc             1   loc       1
+
+           ∆vΓ + k2 vΓ = 0 in Rd \ Γ                and                  ∆w1 + k2 w1 = 0 in Rd \ D1 ,
+
+respectively. Rellich’s lemma (cf., e.g., [9, Thm. 2.14]) and unique continuation guarantee that
+vΓ = w1 in Rd \ (Γ ∪ D1 ). We define w ∈ Hloc1 (Rd ) by
+
+                                       
+                                       
+                                       vΓ = w1              in Rd \ (Γ ∪ D1 ) ,
+                                   w := w1                   on Γ ,
+                                       
+                                       
+                                         vΓ                  in D1 .
+
+Then w is an entire radiating solution to the Helmholtz equation, and thus w = 0 in Rd . This
+shows that h = w1∞ = 0.
+
+   In the next lemma we quote a special case of Lemma 2.5 in [14].
+
+Lemma 4.3. Let X, Y and Z be Hilbert spaces, and let A : X → Y and B : X → Z be bounded
+linear operators. Then,
+
+            ∃C > 0 : kAxk ≤ CkBxk           ∀x ∈ X               if and only if            R(A∗ ) ⊆ R(B ∗ ) .
+
+   Now we give the proof of Theorem 4.1.
+
+Proof of Theorem 4.1. Let D2 = ∅, and let B, D1 ⊆ Rd be open and Lipschitz bounded such that
+Rd \D1 is connected, and suppose that B 6⊆ D1 . Let V ⊆ L2 (S d−1 ) be a finite dimensional subspace.
+We denote by PV : L2 (S d−1 ) → L2 (S d−1 ) the orthogonal projection onto V .
+    Since B 6⊆ D1 , there exists Γ ⊆ ∂B \ D1 relatively open such that Rd \ (Γ ∪ D1 ) is connected.
+Applying Lemma 4.2 we find that
+
+                                      R(HΓ∗ ) ∩ R(Gdir
+                                                   D1 ) = {0} ,
+
+and we have seen before that R(HΓ∗ ) is infinite dimensional. Using a simple dimensionality argument
+(see [25, Lmm. 4.7]) it follows that
+                                                             dir      
+                             R(HΓ∗ ) 6⊆ R(GdirD1 ) + V = R( GD1 PV ) .
+
+Accordingly, Lemma 4.3 implies that there is no constant C > 0 such that
+                                                       ∗       2
+                                                 Gdir
+                     kHΓ ψk2 1     ≤ C2           D1         ψ
+                           H 2 (Γ)                PV                 1
+                                                                 H − 2 (∂D1 )×L2 (S d−1 )
+                                                    ∗                                           
+                                    = C 2 kGdir  2
+                                            D1 ψk − 1                       + kPV ψk2L2 (S d−1 ) .
+                                                             H   2 (∂D1 )
+
+
+
+Thus, there exists a sequence (ψem )m∈N ⊆ L2 (S d−1 ) satisfying
+                                                        ∗e
+           kHΓ ψem k2 1       →∞      and         kGdir    2
+                                                    D1 ψm k − 1                      + kPV ψem k2L2 (S d−1 ) → 0
+                    H 2 (Γ)                                          H    2 (∂D1 )
+
+
+
+
+                                                         8
+as m → ∞. We define ψm := ψem − PV ψem ⊆ V ⊥ for any m ∈ N to obtain
+
+                  kHΓ ψm k            1       ≥ kHΓ ψem k            1       − kHΓ kkPV ψem kL2 (S d−1 ) → ∞ ,
+                                 H 2 (Γ)                        H 2 (Γ)
+                  ∗                                   ∗                                         ∗
+            kGdir                             ≤ kGdir   e                               + kGdir     e
+              D1 ψm k − 21
+                         H       (∂D1 )           D1 ψm k − 21       H       (∂D1 )         D1 kkPV ψm kL2 (S d−1 ) → 0
+
+
+as m → ∞. Recalling (4.1) we find that
+
+                                          kRΓ kkHB ψm k          1            ≥ kHΓ ψm k              1       ,
+                                                            H 2 (∂B)                                H 2 (Γ)
+
+which ends the proof.
+
+   Using similar arguments the following result for Neumann obstacles can be shown.
+
+Theorem 4.4 (Localized wave functions for Neumann obstacles). Let D1 = ∅, and let B, D2 ⊆ Rd
+be open and Lipschitz bounded such that Rd \ D2 is connected. Suppose that B 6⊆ D2 . Then, for any
+finite dimensional subspace V ⊆ L2 (S d−1 ) there exists a sequence (ψm )m∈N ⊆ V ⊥ such that
+                                                                           ∗
+            kHB ψm k     1         →∞             and                kGneu
+                                                                       D2 ψm k             1              →0      as m → ∞ .
+                       H 2 (∂B)                                                          H 2 (∂D2 )
+
+
+4.2   Mixed obstacles
+For the general mixed case, i.e., when both Dirichlet and Neumann obstacles are present, we require
+a refined version of the Theorems 4.1 and 4.4, which we call simultaneously localized wave functions
+(see also [21], where a similar construction has been used).
+    To begin with, we define additional restriction operators. Let
+                                  1                 1                            1
+                  RD1 : H − 2 (∂D1 ) × H 2 (∂D2 ) → H − 2 (∂D1 ) ,                                    RD1 (f, g) := f ,        (4.2a)
+                                  − 12                  1                        1
+                      RD 2 : H            (∂D1 ) × H (∂D2 ) → H (∂D2 ) ,
+                                                        2                        2                    RD2 (f, g) := g .        (4.2b)
+
+Then the adjoint operators satisfy
+                                  1                     1                        1
+                       ∗
+                      RD 1
+                           : H 2 (∂D1 ) → H 2 (∂D1 ) × H − 2 (∂D2 ) ,                                  ∗
+                                                                                                      RD 1
+                                                                                                           f = (f, 0) ,
+                                  1                     1                           1
+                    ∗
+                   RD 2
+                        : H − 2 (∂D2 ) → H 2 (∂D1 ) × H − 2 (∂D2 ) ,                                    ∗
+                                                                                                       RD 2
+                                                                                                            g = (0, g) .
+
+Furthermore, given an open and Lipschitz bounded D1 ⊆ Rd and Γ ⊆ ∂D1 relatively open we define
+
+                                  fΓ : H − 12 (∂D1 ) → H − 21 (Γ) ,
+                                  R                                                       fΓ f := f |Γ .
+                                                                                          R
+
+We note that the adjoint operator satisfies
+                                                                                            (
+                             ∗
+                        fΓ : H            1
+                             e (Γ) → H (∂D1 ) ,     1                           ∗
+                                                                             fΓ f =             f      on Γ ,
+                        R                 2         2                        R
+                                                                                                0      on ∂D1 \ Γ .
+        1                                                   1
+      e 2 (Γ) denotes the dual space of H − 2 (Γ) (see, e.g., [33, p. 99]).
+Here, H
+
+
+
+
+                                                                         9
+Theorem 4.5. Let B, D1 , D2 ⊆ Rd be open and Lipschitz bounded such that Rd \ (B ∪ D1 ∪ D2 )
+is connected. Suppose that ∂D1 is piecewise C 1 smooth and that D1 6⊆ B. Then, for any finite
+dimensional subspace V ⊆ L2 (S d−1 ) there exists a sequence (ψm )m∈N ⊆ V ⊥ such that
+                     ∗                                               ∗
+       k(RD1 Gmix
+              D   )ψm k − 21              →∞    and      k(RD2 Gmix
+                                                                D   )ψm k        1            + kHB ψm k   1      →0
+                            H    (∂D1 )                                        H 2 (∂D2 )              H 2 (∂B)
+
+as m → ∞.
+
+      The proof of Theorem 4.5 relies on the following lemma.
+
+Lemma 4.6. Let B, D1 , D2 ⊆ Rd be open and Lipschitz bounded. Suppose that D1 6⊆ B and
+Rd \ (B ∪ D1 ∪ D2 ) is connected. Let Γ ⊆ ∂D1 \ B be relatively open and C 1 smooth. Then
+                                           ∗ f∗
+                                                        mix ∗                        
+                                    R(Gmix
+                                       D RD1 RΓ ) 6⊆ R GD RD2
+                                                                                  ∗
+                                                                                 HB
+
+                                                             ∗ f                          ∗
+and there exists an infinite dimensional subspace Z ⊆ R(Gmix
+                                                         D RD1 RΓ ) such that
+                                                                    
+                                          Z ∩ R Gmix ∗
+                                                  D RD 2
+                                                                 ∗
+                                                                HB        = {0} .
+
+Proof. Let h ∈ R(Gmix ∗ f∗       mix ∗                                               e 21 (Γ), f2 ∈ H − 12 (∂D2 )
+                                                            ∗ ]). Then there are f ∈ H
+                  D RD1 RΓ )∩R([GD RD2                     HB                     Γ
+                 1
+and fB ∈ H − 2 (∂B) such that
+                                          ∗ f        ∗
+                                h = (Gmix              mix ∗        ∗
+                                      D RD1 RΓ )fΓ = (GD RD2 )f2 + HB fB .
+
+Accordingly,
+                                               h = w1∞ = w2∞ + vB
+                                                                ∞
+                                                                  ,
+                 1 (Rd \ (D ∪ D )) and v = SL f ∈ H 1 (Rd \ ∂B) are radiating solutions to
+where w1 , w2 ∈ Hloc       1   2        B    B B   loc
+
+                                                               fΓ ∗ fΓ                         ∂w1
+        ∆w1 + k2 w1 = 0 in Rd \ (D1 ∪ D2 ) ,              w1 = R              on ∂D1 ,             = 0 on ∂D2 ,
+                                                                                                ∂ν
+                                                                                      ∂w2
+        ∆w2 + k2 w2 = 0 in Rd \ (D1 ∪ D2 ) ,              w2 = 0 on ∂D1 ,                 = f2        on ∂D2 ,
+                                                                                       ∂ν
+        ∆vB + k2 vB = 0 in Rd \ ∂B .
+
+Rellich’s lemma and unique continuation guarantee that w1 = w2 + vB in Rd \ (B ∪ D1 ∪ D2 ).
+Therefore,
+                             fΓ = w1 |Γ = vB |Γ = (SLB fB )|Γ .
+   Since Γ is C 1 smooth,2 this and the smoothness of SLB fB away from ∂B imply that fΓ ∈ C 1 (Γ).
+Without loss of generality we assume that
+
+                         Γ = {x ∈ Rd | xd = ζ(x′ ) for all x′ = (x1 , . . . , xd−1 ) ∈ Br′ (0)}
+
+for some C 1 function ζ : Rd−1 → R, where Br′ (0) ⊆ Rd−1 denotes the d − 1 dimensional ball of
+                                        1
+radius r > 0 around zero. We call u ∈ H 2 (Γ) piecewise linear on Γ, if the function uζ given by
+
+                                     uζ (x′ ) := u(x′ , ζ(x′ )) ,        x′ ∈ Br′ (0) ,
+  2
+      This is the only argument where we utilize the additional smoothness of Γ ⊆ ∂D1 .
+
+
+                                                           10
+                                                                                                   1
+is piecewise linear on Br′ (0) ⊆ Rd−1 . Denoting by X ⊆ H 2 (Γ) the subspace of piecewise linear
+continuous functions on Γ that vanish on ∂Γ,3 we obtain that Z := Gmix  ∗ f∗
+                                                                   D RD1 RΓ (X) satisfies
+                                                      
+                                  Z ∩ R Gmix    ∗
+                                           D RD2 HB
+                                                     ∗
+                                                          = {0} .
+                                            ∗ f                                  ∗
+   Since X is infinite dimensional and Gmix
+                                        D RD1 RΓ is one-to-one (see Theorem 3.6 (b)), we find
+that Z is infinite dimensional as well.
+
+      Now we give the proof of Theorem 4.5.
+
+Proof of Theorem 4.5. Let B, D1 , D2 ⊆ Rd be open and Lipschitz bounded such that the comple-
+ment Rd \ (B ∪ D1 ∪ D2 ) is connected. Suppose that ∂D1 is piecewise C 1 smooth and that D1 6⊆ B.
+Let V ⊆ L2 (S d−1 ) be a finite dimensional subspace. We denote by PV : L2 (S d−1 ) → L2 (S d−1 ) the
+orthogonal projection onto V .
+    Since D1 6⊆ B and ∂D1 is piecewise C 1 smooth, there exists Γ ⊆ ∂D1 \ B relatively open
+such that Γ is C 1 smooth. Combining Lemma 4.6 with a simple dimensionality argument (see [25,
+Lmm. 4.7]) we find that
+                           Z 6⊆ R([Gmix ∗
+                                    D RD 2
+                                                            ∗
+                                                           HB ]) + V = R([Gmix ∗
+                                                                           D RD 2
+                                                                                                            ∗
+                                                                                                           HB     PV ]) .
+                 ∗ f                     ∗
+where Z ⊆ R(Gmix
+             D RD1 RΓ ) denotes the subspace in Lemma 4.6, and thus
+
+                      ∗ f                ∗
+               R(Gmix               mix ∗
+                  D RD1 RΓ ) 6⊆ R([GD RD2
+                                                                      ∗
+                                                                     HB ]) + V = R([Gmix ∗
+                                                                                     D RD2
+                                                                                                                     ∗
+                                                                                                                    HB      PV ]) .
+Accordingly, Lemma 4.3 implies that there is no constant C > 0 such that
+                                              ∗
+                                      RD2 Gmix
+                                            D       2
+    fΓ RD Gmix ∗ )ψk2 1
+  k(R                         ≤ C 2 
+                                        H  B
+                                                 ψ
+          1  D
+                    H − 2 (Γ)                         1          1
+                                                    H 2 (∂D2 )×H 2 (∂B)×L2 (S d−1 )
+                                        PV
+                                                                     ∗                                                                      
+                                              = C 2 k(RD2 Gmix
+                                                           D   )ψk2 1                             + kHB ψk2 1           + kPV ψk2L2 (S d−1 ) .
+                                                                              H 2 (∂D2 )                     H 2 (∂B)
+
+Therefore, there exists a sequence (ψem )m∈N ⊆ L2 (S d−1 ) satisfying
+                                                    fΓ RD Gmix ∗ e
+                                                  k(R    1 D    )ψm k2 − 1                        →∞
+                                                                                     H    2 (Γ)
+
+
+and
+                                         ∗
+                      k(RD2 Gmix
+                             D   )ψem k2 1                     + kHB ψem k2 1                     + kPV ψem k2L2 (S d−1 ) → 0
+                                                  H 2 (∂D2 )                     H 2 (∂B)
+
+as m → ∞. We define ψm := ψem − PV ψem ⊆ V ⊥ for any m ∈ N to obtain
+              ∗                                  fΓ RD Gmix ∗
+k(RD1 Gmix
+       D   )ψm k − 21                        ≥ k(R    1 D     )ψm k − 12
+                       H        (∂D1 )                                       H           (Γ)
+                                                 fΓ RD Gmix ∗ )ψem k − 1
+                                             ≥ k(R                                                fΓ RD Gmix ∗ kkPV ψem k 2 d−1 → ∞ ,
+                                                                                               − kR
+                                                      1 D              2     H           (Γ)           1 D               L (S  )
+                  ∗                                       ∗ e                                         ∗
+ k(RD2 Gmix
+        D   )ψm k           1                ≤ k(RD2 Gmix
+                                                      D    )ψm k         1                + kRD2 Gmix
+                                                                                                  D     kkPV ψem kL2 (S d−1 ) → 0 ,
+                        H 2 (∂D2 )                                   H 2 (∂D2 )
+
+              kHB ψm k          1            ≤ kHB ψem k       1     + kHB kkPV ψem kL2 (S d−1 ) → 0
+                           H 2 (∂B)                       H 2 (∂B)
+
+as m → ∞. This ends the proof.
+  3
+      The latter condition ensures that X does not contain any smooth functions except for zero.
+
+
+                                                                         11
+     The following result can be shown proceeding similarly to the proof of Theorem 4.5.
+
+Theorem 4.7. Let B, D1 , D2 ⊆ Rd be open and Lipschitz bounded such that Rd \ (B ∪ D1 ∪ D2 )
+is connected. Suppose that ∂D2 is piecewise C 1 smooth and that D2 6⊆ B. Then, for any finite
+dimensional subspace V ⊆ L2 (S d−1 ) there exists a sequence (ψm )m∈N ⊆ V ⊥ such that
+                 ∗                                                                         ∗
+       k(RD1 Gmix
+              D   )ψm k − 21            + kHB ψm k    1         →0    and    k(RD2 Gmix
+                                                                                    D   )ψm k    1          →∞
+                        H      (∂D1 )               H 2 (∂B)                                   H 2 (∂D2 )
+
+as m → ∞.
+
+
+5      Monotonicity based shape reconstruction
+Using the localized wave functions developed in the previous section will establish monotonicity
+relations for far field operators in terms of the following extension of the Loewner order to compact
+self-adjoint operators, which has been introduced in [25]. Let A1 , A2 : X → X be compact self-
+adjoint operators on a Hilbert space X, and let r ∈ N. We write
+
+                                                      A1 ≤r A2
+
+if A2 − A1 has at most r negative eigenvalues. Furthermore, we write A1 ≤fin A2 if A1 ≤r A2 holds
+for some r ∈ N.
+Remark 5.1. Therewith, Remarks 3.3 and 3.5 can be reformulated as
+
+                               Re(FDdir1 ) ≤fin 0         and        Re(FDneu
+                                                                           2
+                                                                              ) ≥fin 0 ,
+
+respectively.                                                                                                    ♦
+     The following result was shown in [25, Cor. 3.3].
+
+Lemma 5.2. Let A1 , A2 : X → X be two compact self-adjoint linear operators on a Hilbert space X
+with scalar product h·, ·i, and let r ∈ N. Then the following statements are equivalent:
+
+ (a) A1 ≤r A2
+
+    (b) There exists a finite-dimensional subspace V ⊆ X with dim(V ) ≤ r such that
+
+                                        h(A2 − A1 )v, vi ≥ 0           for all v ∈ V ⊥ .
+
+5.1     Dirichlet or Neumann obstacles
+In the following we consider the case when either only Dirichlet or Neumann obstacles are present.
+We discuss criteria to characterize the support of an unknown scattering obstacle D in terms of the
+corresponding far field operator. To begin with, we discuss the case when only Dirichlet obstacles
+are present.
+
+Theorem 5.3 (Shape characterization for Dirichlet obstacles). Let D2 = ∅, and let B, D1 ⊆ Rd be
+open and Lipschitz bounded such that Rd \ D1 is connected.
+
+(a) If B ⊆ D1 , then Re(FDdir1 ) ≤fin −HB
+                                        ∗H .
+                                          B
+
+
+
+                                                           12
+(b) If B 6⊆ D1 , then Re(FDdir1 ) 6≤fin −HB
+                                          ∗H .
+                                            B
+                                                 1                    1
+Proof. (a) Let B ⊆ D1 . We define PB→Ddir                                dir
+                                             : H 2 (∂B) → H 2 (∂D1 ) by PB→D    f := w|∂D1 , where w ∈
+                                           1                                  1
+      1    d
+    Hloc (R \ B) is the unique radiating solution to the exterior Dirichlet boundary value problem
+    (2.3a)–(2.3b) with D1 replaced by B (and D2 = ∅). Then P dir is a compact linear operator
+    by standard interior regularity results, and the uniqueness of solutions to the exterior Dirichlet
+    boundary value problem (see Lemma 2.1) implies that Gdir          dir dir
+                                                                B = GD1 PB→D1 . Recalling (3.5), this
+    shows that
+                                                  ∗   dir           ∗
+                                        H B = SB    (PB→D 1
+                                                            )∗ Gdir
+                                                                D1 .
+
+    Substituting the factorization (3.3) gives
+                                          1                                                   ∗
+            Re(FDdir1 ) + HB
+                           ∗
+                             HB = −GdirD1     (S D 1 + S ∗
+                                                         D1 ) − P dir
+                                                                 B→D1 S B S B
+                                                                              ∗
+                                                                                (P dir
+                                                                                  B→D1 )∗
+                                                                                           Gdir
+                                                                                            D1 .
+                                            2
+    Using Theorem 3.2 (d)–(e) we find that 12 (SD1 + SD   ∗ ) is a compact perturbation of the self-
+                                                           1
+    adjoint and coercive operator SD1 ,i , i.e.,
+                                                                      dir ∗
+                            Re(FDdir1 ) + HB  ∗
+                                                HB = −Gdir
+                                                       D1 SD1 ,i + K GD1
+
+    with some compact self-adjoint operator K. Accordingly,
+                                                              ∗                          ∗          ∗
+              h(Re(FDdir1 ) + HB
+                               ∗
+                                 HB )ψ, ψi ≤ −c1 kGdir  2                dir     dir
+                                                   D1 ψkH −1/2 (∂D1 ) + GD1 ψ, KGD1 ψ
+
+    for all ψ ∈ L2 (S d−1 ), where c1 denotes the coercivity constant of SD1 ,i (see Theorem 3.2 (d)).
+    We define the subspace
+               n                     ∗
+      V := span ψ ∈ L2 (S d−1 ) Gdir
+                                 D1 ψ is an eigenvector of K
+                                                                                                    o
+                                                          associated to an eigenvalue larger than c1 .
+
+    The spectral theorem for compact self-adjoint operators shows that V is finite dimensional.
+    Accordingly,
+                        h(Re(FDdir1 ) + HB
+                                         ∗
+                                           HB )ψ, ψi ≤ 0   for all ψ ∈ V ⊥ .
+
+(b) Let B 6⊆ D1 . We suppose that there exists a finite dimensional subspace V ⊆ L2 (S d−1 ) such
+    that
+                       hRe(FDdir1 )ψ, ψi ≤ −hHB
+                                              ∗
+                                                HB ψ, ψi     for all ψ ∈ V ⊥ .               (5.1)
+
+    Again, using the factorization (3.3) we find that, for all ψ ⊆ V ⊥ ,
+                                                          ∗                              ∗
+              |hRe(FDdir1 )ψ, ψi| ≤ kSD1 + SD
+                                            ∗
+                                              1
+                                                kkGdir  2
+                                                   D1 ψk − 1                     ≤ CkGdir  2
+                                                                                      D1 ψk − 1
+                                                                  H   2 (∂D1 )               H   2 (∂D1 )
+
+
+    for some C > 0, and on the other hand
+                                       ∗
+                                     hHB HB ψ, ψi = kHB ψk2 1                        .
+                                                                          H 2 (∂B)
+
+    Substituting this into (5.1) and applying Theorem 4.1 gives a contradiction.
+
+
+                                                     13
+   The following result for Neumann obstacles can be shown using similar arguments as in the
+proof of Theorem 5.3.
+Theorem 5.4 (Shape characterization for Neumann obstacles). Let D1 = ∅, and let B, D2 ⊆ Rd
+be open and Lipschitz bounded such that Rd \ D2 is connected.
+                      ∗H ≤
+(a) If B ⊆ D2 , then HB            neu
+                        B  fin Re(FD2 ).
+                       ∗ H 6≤
+(b) If B 6⊆ D2 , then HB              neu
+                          B   fin Re(FD2 ).
+
+
+5.2     Mixed obstacles
+Next we consider the general mixed case, i.e., when both Dirichlet and Neumann obstacles are
+present. While the criteria developed in Theorems 5.3 and 5.4 determine whether a certain probing
+domain B is contained in the support D of the scattering obstacles or not, the criterion for the
+mixed case established in Theorem 5.5 below characterizes whether a certain probing domain B
+contains the support D of the scattering obstacles or not.
+Theorem 5.5 (Shape characterization for mixed obstacles). Let B, D1 , D2 ⊆ Rd be open and
+Lipschitz bounded. Assume that k2 is neither a Dirichlet eigenvalue of −∆ in D1 and B nor a
+Neumann eigenvalue of −∆ in D2 .
+                      ∗H ≤
+(a) If D1 ⊆ B, then −HB            mix
+                        B  fin Re(FD ).
+
+(b) Suppose that Rd \ (B ∪ D1 ∪ D2 ) is connected and that ∂D1 is piecewise C 1 smooth. If D1 6⊆ B,
+    then −HB∗ H 6≤          mix
+                B   fin Re(FD ).
+
+(c) If D2 ⊆ B, then Re(FDmix ) ≤fin HB
+                                     ∗H .
+                                       B
+
+(d) Suppose that Rd \ (B ∪ D1 ∪ D2 ) is connected and that ∂D2 is piecewise C 1 smooth. If D2 6⊆ B,
+    then Re(FDmix ) 6≤fin HB
+                           ∗H .
+                             B
+
+Remark 5.6. The results in Theorem 5.5 remain true in the special case, when D2 = ∅ and
+FDmix = FDdir1 , and also in the special case, when D1 = ∅ and FDmix = FDneu
+                                                                          2
+                                                                             . The corresponding
+shape characterizations complement the results established in Theorems 5.3 and 5.4.            ♦
+
+Proof. (a) Let D1 ⊆ B. It has been shown in [31, Lmm. 3.5] that
+                                              ∗                            
+                     mix      ∗           HB         ID 1   0                HB
+                Re(FD ) + HB HB =                            −1      +K
+                                        (∂H)D2        0 −ND   2 ,i
+                                                                           (∂H)D2
+
+      with some compact self-adjoint operator K, i.e., Re(FDmix ) + HB
+                                                                     ∗ H is a compact perturbation
+                                                                        B
+      of a self-adjoint and coercive operator. This implies (a).
+(b) Let Rd \ (B ∪ D1 ∪ D2 ) be connected and let ∂D1 be piecewise C 1 smooth. We suppose that
+    there exists a finite dimensional subspace V1 ⊆ L2 (S d−1 ) such that
+                            ∗
+                         −hHB HB ψ, ψi ≤ hRe(FDmix )ψ, ψi      for all ψ ∈ V1⊥ .
+
+      Combining Theorem 3.6 (a) with Theorems 3.2–3.4 (d)–(e), we find that
+                                                                            
+                     mix     1 mix      mix ∗       mix    SD1 ,i   0                ∗
+                 Re(FD ) = (FD + FD ) = −GD                                 + K Gmix
+                                                                                 D
+                             2                              0     N D2 ,i
+
+
+                                                 14
+      with some compact self-adjoint operator K. Accordingly, we define the subspace
+                  n                       ∗
+        V2 := span ψ ∈ L2 (S d−1 ) | Gmix
+                                      D     ψ is an eigenvector of K
+                                                                                                    c1 o
+                                   associated to an eigenvalue with absolute value larger than           ,
+                                                                                                    2
+      where c1 denotes the coercivity constant of SD1 ,i (see Theorem 3.2 (d)). The spectral theorem
+      for compact self-adjoint operators shows that V2 ⊆ L2 (S d−1 ) is finite dimensional, and thus
+      V1⊥ ∩ V2⊥ = (V1 + V2 )⊥ 6= {0} because V1 + V2 is finite dimensional as well. Using the restriction
+      operators RD1 and RD2 from (4.2), we find that, for all ψ ∈ (V1 + V2 )⊥ ,
+
+      0 ≤ hRe(FDmix )ψ, ψi + hHB
+                               ∗
+                                 HB ψ, ψi
+        = −h(Gmix ∗           mix ∗ ∗            mix ∗           mix ∗ ∗
+              D RD1 )SD1 ,i (GD RD1 ) ψ, ψi − h(GD RD2 )ND2 ,i (GD RD2 ) ψ, ψi
+                          ∗
+          − hGmix mix
+              D KGD
+                                ∗
+                      ψ, ψi + hHB HB ψ, ψi
+                          ∗                                       ∗
+        ≤ −c1 k(RD1 Gmix
+                     D   )ψk2 − 1             + kND2 ,i kk(RD2 Gmix
+                                                                D   )ψk2 1
+                               H   2 (∂D1 )                            H 2 (∂D2 )
+           c1    ∗
+         + kGmix
+              D    ψk2 − 1         1       + kHB ψk2 1
+           2         H 2 (∂D1 )×H 2 (∂D2 )              H 2 (∂B)
+           c1          ∗
+                                                         c1             ∗
+        = − k(RD1 Gmix
+                    D    )ψk2
+                               1        +    kN D2 ,i k +      k(RD2 Gmix
+                                                                      D     )ψk2 1        + kHB ψk2 1      .
+            2               H −2
+                                 (∂D1 )                   2                    H 2 (∂D2 )         H 2 (∂B)
+
+      Applying Theorem 4.5 with V = V1 + V2 gives a contradiction.
+
+(c) This follows again from [31, Lmm. 3.5].
+
+(d) This can be shown proceeding similarly to the proof of part (b), and using Theorem 4.7 to
+    obtain a contradiction.
+
+
+
+6     Numerical examples
+We now work towards numerical implementations of the shape characterizations developed in Sec-
+tion 5. The main issue here is that numerical approximations of the operators FDdir1 , FDneu
+                                                                                          2
+                                                                                             , FDmix , and
+HB are necessarily finite dimensional. Accordingly, the question, whether suitable combinations of
+these operators as considered in Theorems 5.3–5.5 are positive definite up to some finite dimensional
+subspace, needs to be carefully relaxed to obtain reliable numerical algorithms. We present some
+preliminary ideas in this direction, restricting the discussion to the two-dimensional case.
+
+6.1     An explicit radially symmetric example
+We illustrate the shape characterization results from Theorems 5.3 and 5.5 for the special case
+of a single radially symmetric Dirichlet obstacle by an explicit example. Let D2 = ∅, and let
+D1 = Br (0) ⊆ R2 be the disk of radius r > 0 centered at the origin.
+    We first derive series expansions for the incident and scattered fields and use them to compute
+the eigenvalue value decomposition of the far field operator FDdir1 . The Jacobi-Anger expansion (see,
+
+
+
+                                                        15
+e.g., [9, (3.89)]) shows that for each incident direction θ = (cos t, sin t)⊤ ∈ S 1 the incident field
+satisfies
+                                X
+           ui (x; θ) = eikx·θ =    in e−inφx Jn (k|x|)eint , x = |x|(cos φx , sin φx )⊤ ∈ R2 .
+                                          n∈Z
+
+A short calculation yields that the scattered field is given by
+                        X          Jn (kr)
+        us (x; θ) = −         in    (1)
+                                                e−inφx Hn(1) (k|x|)eint ,     x = |x|(cos φx , sin φx )⊤ ∈ R2 \ D1 .
+                        n∈Z        Hn (kr)
+
+Substituting the asymptotic behavior of the Hankel functions (see, e.g., [9, (3.82)]) into this expan-
+sion we find that the far field pattern of us is
+                                     X          Jn (kr)
+                 u∞ (b
+                     x; θ) =               4i    (1)
+                                                           e−inφx eint ,    b = (cos φx , sin φx )⊤ ∈ S 1 .
+                                                                            x
+                                     n∈Z        Hn (kr)
+                                                           P
+    Let g ∈ L2 (S 1 ) with Fourier expansion g(θ) = m∈Z gm eimt , θ = (cos t, sin t)⊤ ∈ S 1 . Then the
+far field operator FDdir1 : L2 (S 1 ) → L2 (S 1 ) from (2.5) satisfies
+                                       XX                    Z 2π                
+                         dir                        Jn (kr)             i(n+m)t
+                     (FD1 g)(b x) =             4i (1)              gm e        dt e−inφx
+                                      n∈Z m∈Z Hn (kr)           0
+                                       X        Jn (kr)
+                                   =      8πi (1)        gn einφx ,
+                                      n∈Z     Hn (kr)
+
+b = (cos φx , sin φx )⊤ ∈ S 1 . Accordingly, the eigenvalues and eigenvectors of FDdir1 are given by
+x
+  (r)
+(λn , vn )n∈Z with
+                              Jn (kr)                            1
+            λ(r)
+             n := 8πi      (1)
+                                           ,              x) := √ einφx ,
+                                                      vn (b                      b = (cos φx , sin φx )⊤ ∈ S 1 .
+                                                                                 x                                     (6.1)
+                          Hn (kr)                                2π
+
+   Now let B = BR (0) be the disk of radius R > 0 centered at the origin. Then the operator
+ ∗H :
+HB      L2 (S 1 ) → L2 (S 1 ), where HB is the Herglotz operator from (3.4), satisfies
+   B
+                                        Z Z                      
+                           ∗                       iky·(φ−θ)
+                       (HB HB g)(θ) =             e          ds(y) g(φ) ds(φ)
+                                          S1   ∂B
+                                        Z                                              (6.2)
+                                      =      2πRJ0 (kR|θ − φ|)g(φ) ds(φ) .
+                                                          S1
+
+Here we used the integral representation of J0 (see, e.g., [34, 10.9.2]). Writing φ = (cos τ, sin τ ) and
+substituting the Fourier expansion of g we find that
+                              X Z                                            X
+            ∗
+         (HB HB g)(θ) = 2πR       gn    J0 (kR|θ − φ|)einτ ds(φ) = 4π 2 R        gn Jn2 (kR)eint
+                                          n∈Z        S1                                       n∈Z
+                                                                                         ∗ H are
+(see, e.g., [9, (3.88)]). Accordingly, the eigenvalues and eigenvectors of the operator HB  B
+             (R)
+given by (µn , vn )n∈Z with
+                                                                 1
+            µ(R)
+             n   := 4π 2 RJn2 (kR) ,                       x) = √ einφx ,
+                                                       vn (b                     b = (cos φx , sin φx )⊤ ∈ S 1 .
+                                                                                 x                                     (6.3)
+                                                                 2π
+
+                                                                  16
+ 250                                                                                  120
+                 #{Re( (r)
+                       n
+                          )+ (R)
+                             n
+                               }>                                                                                          #{Re( (r)
+                                                                                                                                 n
+                                                                                                                                    )+ (R)
+                                                                                                                                       n
+                                                                                                                                         }<-
+
+                 #{Re( (r)
+                        n
+                          )}>                                                         100                                  #{Re( (r)
+                                                                                                                                 n
+                                                                                                                                    )}<-
+ 200
+                 #{ (R)
+                    n
+                      }>                                                                                                   #{ (R)
+                                                                                                                              n
+                                                                                                                                }<-
+
+                                                                                       80
+ 150
+
+                                                                                       60
+
+ 100
+                                                                                       40
+
+  50
+                                                                                       20
+
+
+   0                                                                                    0
+       0         5          10      15   20     25         30    35         40              0   5    10    15   20   25     30        35       40
+                                         R                                                                      R
+
+Figure 6.1: Number of positive eigenvalues (left) and number of negative eigenvalues (right) Re(λ(r)
+                                                                                                 n )
+                     (R)                             (r)        (R)
+(dotted), µn               (dashed), and Re(λn ) + µn                 (solid) within range n = 0, . . . , 1000 as function of R.
+
+
+    From (6.1) and (6.3) we conclude that in the special case, when D1 = Br (0) and B = BR (0),
+                                                   ∗ H are given by (Re(λ(r) ) + µ(R) , v )
+the eigenvalues and eigenvectors of Re(FDdir1 ) + HB  B                  n        n      n n∈Z with
+
+                                                                Jn (kr)Yn (kr)
+                                 Re(λ(r)    (R)
+                                     n ) + µn   = 8π                  (1)
+                                                                                      + 4π 2 RJn2 (kR) ,
+                                                                 |Hn (kr)|2                                                                (6.4)
+                                                        1
+                                                  x) = √ einφx ,
+                                              vn (b                                                             ⊤    1
+                                                                                            b = (cos φx , sin φx ) ∈ S .
+                                                                                            x
+                                                        2π
+Using the criteria established in Theorem 5.3 and Theorem 5.5 (a)–(b) we obtain that
+
+(a) if R < r, then Re(FDdir1 ) + HB
+                                  ∗ H has only finitely many positive but infinitely many negative
+                                     B
+    eigenvalues, and
+
+(b) if R > r, then Re(FDdir1 ) + HB
+                                  ∗ H has only finitely many negative but infinitely many positive
+                                     B
+    eigenvalues.
+
+We illustrate how this can be utilized to reconstruct the radius of the scatterer D1 = Br (0) from
+                                                                                    (r)   (R)
+observations of FDdir1 by a numerical example. We evaluate the eigenvalues Re(λn ), µn , and
+           (r)             (R)
+Re(λn ) + µn with wave number k = 1, radius of the obstacle r = 4, and n = 0, . . . , 1000 in
+Matlab using the explicit formulas given in (6.1), (6.3), and (6.4). In Figure 6.1 we show plots of
+the number of positive eigenvalues (left plot) and of the number of negative eigenvalues (right plot)
+       (r)             (R)                  (r)       (R)
+Re(λn ) (dotted), µn (dashed), and Re(λn ) + µn (solid) within the range n = 0, . . . , 1000 as a
+function of R.
+     As suggested by Theorems 5.3 and 5.5 there is a sharp transition in the behavior of the eigen-
+values of Re(FDdir1 ) + HB ∗ H at R = r = 4, which can be used to estimate the value of r. In these
+                              B
+plots the contribution of the operator Re(FDdir1 ) dominates in the superposition Re(FDdir1 ) + HB
+                                                                                                 ∗ H as
+                                                                                                    B
+long as R < r (i.e., B ⊆ D1 ), while the contribution of the operator HB  ∗ H dominates when R > r
+                                                                             B
+(i.e., D1 ⊆ B).
+
+
+                                                                                 17
+  50                                                                 6
+            #{Re( (r)
+                  n
+                     )+ (R)
+                        n
+                          }>                                                                           #{Re( (r)
+                                                                                                             n
+                                                                                                                )+ (R)
+                                                                                                                   n
+                                                                                                                     }<-
+
+            #{Re( (r)
+                   n
+                     )}>                                             5                                 #{Re( (r)
+                                                                                                             n
+                                                                                                                )}<-
+  40
+            #{ (R)
+               n
+                 }>                                                                                    #{ (R)
+                                                                                                          n
+                                                                                                            }<-
+
+                                                                     4
+  30
+
+                                                                     3
+
+  20
+                                                                     2
+
+  10
+                                                                     1
+
+
+   0                                                                 0
+       0     5       10        15   20   25   30     35   40             0   5   10   15     20   25    30        35       40
+                                    R                                                        R
+
+
+                           Figure 6.2: Same as Figure 6.1, but with δ = 0.01 instead of δ = 0.
+
+
+   Using asymptotic expansions for Bessel functions for large order (see [34, 11.19.1–2]) we find
+that                        er 2n                       R  eR 2n
+           Re(λ(r)
+               n   ) = −4π            and      µ (R)
+                                                 n   = 2π                as n → ∞ .
+                             2n                            n 2n
+                                               (r)                  (R)
+Accordingly, both sequences (Re(λn ))n∈Z and (µn )n∈Z decay rapidly once the value of |n| is
+sufficiently large. Since eigenvalues below some threshold are rounded to zero in Matlab, and since
+                   (R)
+the eigenvalues µn are on average increasing with respect to R, this explains the increasing but
+somewhat low numbers of positive eigenvalues of HB     ∗ H in the left plot in Figure 6.1. A similar
+                                                          B
+reasoning explains the seemingly low numbers of negative eigenvalues of Re(FDdir1 ) in the right plot
+in Figure 6.1.
+    In practice the far field data will usually be corrupted by measurement errors, and it will not
+be possible to compute the eigenvalues of Re(FDdir1 ) + HB  ∗H
+                                                                 B with very high precision, as done
+in this example so far. To see how this influences the numerical results, we repeat the previous
+computations but consider only those eigenvalues that are larger than a threshold δ = 0.01. For
+                                                                                      (r)
+comparison, we note that the largest eigenvalue of Re(FDdir1 ) in this example is Re(λ2 ) ≈ 11.03. In
+                                                                                       (r)                 (R)
+Figure 6.2 we show plots of the number of positive eigenvalues Re(λn ) (dotted), µn (dashed),
+          (r)     (R)
+and Re(λn ) + µn (solid) within the range n = 0, . . . , 1000 that are larger than δ (left plot) and
+of the number of negative eigenvalues that are smaller than −δ (right plot) as a function of R. The
+transition in the behavior of the eigenvalues of Re(FDdir1 ) + HB
+                                                                ∗ H at R = r = 4 is not nearly as
+                                                                    B
+pronounced as before. However, a rough estimate of r would still be possible by visual inspection
+of these plots, in particular from the plot on the right hand side of Figure 6.2.
+
+6.2        A sampling strategy for Dirichlet or Neumann obstacles
+In the special case, when only Dirichlet obstacles are present, the number of positive eigenvalues of
+Re(FDdir1 ) + HB
+               ∗ H can be utilized to decide whether a probing domain B ⊆ R2 is contained in the
+                  B
+support of the scatterer D1 or not. We discuss this approach in the following and comment on the
+special case, when only Neumann obstacles are present at the end of this section.
+
+
+                                                               18
+   Let D2 = ∅, and let D1 ⊆ R2 be open and Lipschitz bounded. We assume that far field
+observations u∞ (b
+                 xl ; θm ) are available for N equidistant observation and incident directions
+
+                bl , θm ∈ {(cos φn , sin φn ) ∈ S 1 | φn = (n − 1)2π/N , n = 0, . . . , N − 1} ,
+                x                                                                                                (6.5)
+
+1 ≤ l, m ≤ N . Accordingly, applying the trapezoid rule to (2.5), we find that the matrix
+                                              2π ∞
+                                  FDdir1 :=         xl ; θm )]1≤l,m≤N ∈ CN ×N
+                                                [u (b                                                            (6.6)
+                                              N
+approximates the far field operator FDdir1 . Assuming that the support of the scatterer D1 is contained
+in the disk BR (0) for some R > 0, we require
+
+                                                    N & 2kR ,                                                    (6.7)
+
+where as before k denotes the wave number, to fully resolve the relevant information contained in
+the far field patterns (see, e.g., [17]).
+    We consider an equidistant grid of points
+
+                             ∆ = {zij = (ih, jh) | − J ≤ i, j ≤ J} ⊆ [−R, R]2                                    (6.8)
+
+with step size h = R/J in the region of interest [−R, R]2 . For each zij ∈ ∆ we consider a probing
+operator HB∗ H
+             ij Bij with Bij = Bh/2 (zij ). Applying the trapezoid rule to (6.2) we find that for each
+zij ∈ ∆ this operator is approximated by the matrix
+
+                               2π h                        kh           i
+                      TBij =        πheikzj ·(θm −θl ) J0      |θm − θl |           ∈ CN ×N .                    (6.9)
+                               N                             2              1≤l,m≤N
+
+                                                 (ij)          (ij)
+Therewith, we compute the eigenvalues λ1 , . . . , λN ∈ R of the self-adjoint matrix
+
+                                Adir       dir
+                                 Bij = Re(FD1 ) + TBij ,              −J ≤ i, j ≤ J .                          (6.10)
+
+    For numerical stabilization, we discard eigenvalues with absolute values smaller than some
+threshold. This threshold depends on the quality of the given far field data. If there are good
+reasons to believe that Adir  Bij is known up to a perturbation of size δ > 0 with respect to the spectral
+norm, then we can only trust in those eigenvalues with magnitude larger than δ (see, e.g., [15,
+Thm. 7.2.2]). To obtain a reasonable estimate for δ, we use the magnitude of the non-normal part
+of FDdir1 , i.e., we take δ = k(FDdir1 )∗ FDdir1 − FDdir1 (FDdir1 )∗ k2 , since this quantity should be zero for exact
+data and be of the order of the data error, otherwise.
+    The characterization of the support of Dirichlet obstacles in Theorem 5.3 suggests that we count
+for each sampling point zij ∈ ∆ the number of positive eigenvalues of Adir                Bij . We define the indicator
+function Idir : ∆ → N,
+
+                    Idir (zij ) = #{λn(ij) | λn(ij) > δ , 1 ≤ n ≤ N } ,         −J ≤ i, j ≤ J .                (6.11)
+
+Theorem 5.3 suggests that Idir admits smaller values at test points zij inside the obstacle than for
+test points outside of D1 .
+
+
+
+                                                          19
+ 10                                  10                                8    10                                17
+                                                                                                              16
+                                                                       7
+                                                                                                              15
+  5                                   5                                      5
+                                                                       6                                      14
+                                                                                                              13
+                                                                       5                                      12
+  0                                   0                                      0
+                                                                       4                                      11
+                                                                                                              10
+                                                                       3                                      9
+ -5                                  -5                                     -5
+                                                                                                              8
+                                                                       2
+                                                                                                              7
+-10                                 -10                                1   -10                                6
+  -10     -5     0      5     10      -10    -5      0        5   10         -10    -5     0      5      10
+
+
+Figure 6.3: Exact shape of Dirichlet obstacle (left). Visualization of indicator function Idir for two different
+wave numbers k = 1 with N = 32 (middle) and k = 5 with N = 128 (right).
+
+  10                                  10                               2    10                                7
+
+
+
+  5                                   5                                      5
+
+
+
+  0                                   0                                      0
+
+
+
+  -5                                  -5                                     -5
+
+
+
+ -10                                 -10                               1    -10                               6
+   -10    -5     0      5      10      -10    -5     0        5   10          -10    -5     0      5     10
+
+
+Figure 6.4: Same as in Figure 6.3, but with 0.1% complex-valued uniformly distributed error on far field
+data.
+
+
+Example 6.1. We consider a single Dirichlet obstacle that has the shape of a kite as sketched in
+Figure 6.3 (left), and simulate the corresponding far field matrix FDdir1 ∈ CN ×N for N observation
+and incident directions as in (6.5) using a Nyström method for a boundary integral formulation of
+the scattering problem (2.2) for two different wave numbers k = 1 (with N = 32), and for k = 5
+(with N = 128) in accordance with the sampling condition (6.7).
+    In Figure 6.3 we show color coded plots of the indicator function Idir from (6.11) with threshold
+parameter δ = 10−14 (i.e., the number of positive eigenvalues of the matrix Adir      Bij from (6.10) that are
+larger than δ = 10  −14 evaluated at each grid point zij ∈ ∆) in the region of interest [−10, 10]2 ⊆ R2 .
+The sampling grid ∆ from (6.8) consists of 2J + 1 = 201 grid points in each direction.
+    The number of positive eigenvalues of the matrix Adir    Bij increases with increasing wave number,
+and it is larger at test points zij sufficiently far away from the support of the scatterers than at test
+points zij inside, as suggested by Theorem 5.3. The lower value always coincides with the number of
+positive eigenvalues of the real part Re(FDdir1 ) of the far field matrix from (6.6) that are larger than
+the threshold δ. The total number of eigenvalues of Adir    Bij , j = 1, . . . , J, whose absolute values are
+larger than δ is approximately (on average over all grid points) 24 (for k = 1) and 50 (for k = 5).
+    Depending on the wave number, the lowest level set of the indicator function Idir nicely approx-
+imates the support of the scatterer.
+    The reconstruction algorithm is rather sensitive to noise in the far field data. To see this, we
+
+
+                                                         20
+ 10                                    10                                  9   10                                 20
+                                                                                                                  19
+                                                                           8
+                                                                                                                  18
+  5                                     5                                       5
+                                                                           7                                      17
+                                                                                                                  16
+                                                                           6                                      15
+  0                                     0                                       0
+                                                                           5                                      14
+                                                                                                                  13
+                                                                           4                                      12
+ -5                                    -5                                       -5
+                                                                                                                  11
+                                                                           3
+                                                                                                                  10
+-10                                   -10                                  2   -10                                9
+  -10    -5      0        5     10      -10    -5     0        5    10           -10   -5     0          5   10
+
+
+Figure 6.5: Exact shape of Neumann obstacle (left). Visualization of indicator function Ineu for two different
+wave numbers k = 1 with N = 32 (middle), and k = 5 with N = 128 (right).
+
+
+repeat the previous computation but add 0.1% complex-valued uniformly distributed error to the far
+field matrix FDdir1 that we simulate using the Nyström method. We estimate the non-normality error
+of the corresponding scattering operator and accordingly we choose δ = 0.1 for the threshold in the
+reconstruction algorithm. In Figure 6.4, we show color coded plots of the indicator function Idir from
+(6.11) for wave numbers k = 1 (with N = 32), and for k = 5 (with N = 128). The total number
+of eigenvalues of AdirBij , j = 1, . . . , J, whose absolute values are larger than δ is approximately (on
+average over all grid points) 8 (for k = 1) and 22 (for k = 5).
+     The reconstruction for k = 5 is better than the reconstruction for k = 1 because more eigen-
+vectors are stably propagated into the far field for larger wave numbers (the number of eigenvalues
+with absolute values above the threshold δ increases with k). However, despite the low noise level,
+the shape of the obstacle is not reconstructed very well.                                                ♦
+
+   If only Neumann obstacles are present, i.e., D1 = ∅ and D2 ⊆ R2 is open and Lipschitz bounded,
+then we use the corresponding far field matrix FDneu
+                                                  2
+                                                     ∈ CN ×N as in (6.6) and the matrix TBij ∈ CN ×N
+                                                                                       (ij)       (ij)
+from (6.9) to compute for each sampling point zij ∈ ∆ the eigenvalues λ1 , . . . , λN                    ∈ R of the
+self-adjoint matrix                               
+                       Aneu            neu
+                         Bij = − Re(FD2 ) − TBij ,      −J ≤ i, j ≤ J .
+The characterization of the support of Neumann obstacles in Theorem 5.4 suggests that we count
+for each sampling point zij ∈ ∆ the number of positive eigenvalues of Aneu
+                                                                       Bij . We define the indicator
+function Ineu : ∆ → N,
+
+                     Ineu (zij ) = #{λn(ij) | λn(ij) > δ , 1 ≤ n ≤ N } ,       −J ≤ i, j ≤ J .               (6.12)
+
+Theorem 5.4 suggests that Ineu admits smaller values at test points zij inside the obstacle than for
+test points outside of D2 .
+
+Example 6.2. In the second example, we consider a Neumann obstacle that has the shape of a
+peanut as sketched in Figure 6.5. We simulate the corresponding far field matrix FDneu
+                                                                                    2
+                                                                                       ∈ CN ×N for
+N observation and incident directions using a Nyström method for a boundary integral formulation
+of the scattering problem (2.2) for two different wave numbers k = 1 (with N = 32), and for k = 5
+(with N = 128).
+
+
+
+                                                          21
+    In Figure 6.5 we show color coded plots of the indicator function Ineu from (6.12) with threshold
+parameter δ = 10−14 in the region of interest [−10, 10]2 ⊆ R2 . The equidistant rectangular sampling
+grid on the region of interest from (6.8) consists of 201 grid points in each direction.
+    Again, the number of positive eigenvalues of the matrix ABij increases with increasing wave
+number, and it is larger at test points zij sufficiently far away from the support of the scatterers
+than at test points zij inside, in compliance with Theorem 5.4. The lower value always coincides
+with the number of negative eigenvalues of the matrix Re(FDneu    2
+                                                                     ) that are smaller than the threshold
+−δ = −10−14 . The number of eigenvalues of Aneu   Bij , j = 1, . . . , J, whose absolute values are larger
+than δ = 10 −14  is approximately (on average over all grid points) 25 (for k = 1) and 55 (for k = 5).
+    Depending on the wave number the support of the indicator function Ineu approximates the
+support of the scatterer rather well.                                                                    ♦
+
+6.3   Separating mixed obstacles
+We return to the general mixed case, i.e., when both Dirichlet and Neumann obstacles are present.
+While the algorithm developed for Dirichlet or Neumann obstacles in the previous subsection de-
+termines whether a sufficiently small probing domain B is contained inside the support of the
+unknown scattering obstacle D or not, the shape characterization for mixed obstacles established
+in Theorem 5.5 describes whether a sufficiently large probing domain B contains the support D
+of the scattering objects or not. A corresponding numerical algorithm that implements a similar
+criterion for the inverse conductivity problem has recently been proposed in [13]. However, since in
+contrast to the inverse conductivity problem, the monotonicity relations in Theorem 5.5 only hold
+up to certain finite dimensional subspaces of unknown dimension, an extension of the reconstruction
+algorithm from [13] to the mixed inverse obstacle problem is not straightforward.
+    In the following we consider a reduced problem, and utilize Theorem 5.5 to develop an algorithm
+to recover the convex hulls of the Dirichlet obstacle D1 and of the Neumann obstacle D2 separately.
+We treat the Dirichlet part first, and comment on the Neumann part below. The idea is to consider
+a sufficiently large number of probing disks B = BR (z) ⊆ R2 , where for each center z ∈ R2 the
+radius R > 0 is chosen as small as possible but such that B still completely covers D1 . Intersecting
+those disks then gives an approximation of the convex hull of D1 . To determine the optimal radius R
+for each of these disks, we use Theorem 5.5, which (under some additional assumptions) says that
+
+(a) if D1 ⊆ B, then Re(FDmix ) + HB
+                                  ∗ H has only finitely many negative eigenvalues, and
+                                     B
+
+(b) if D1 6⊆ B, then Re(FDmix ) + HB
+                                   ∗ H has infinitely many negative eigenvalues.
+                                      B
+
+Example 6.3. We consider a kite-shaped Dirichlet obstacle and a peanut-shaped Neumann obstacle
+as shown in Figure 6.6 (left). We simulate the corresponding far field matrix FDmix ∈ CN ×N
+analogous to (6.6) for wave number k = 1 and N = 64 observation and incident directions using a
+Nyström method for a boundary integral formulation of the mixed scattering problem (2.2).
+    To begin with, we fix the center z = (15, 0) of a single probing disk B = BR (z) and evaluate
+the matrix
+                                  Amix,+           mix
+                                    BR (z) = Re(FD ) + TBR (z)
+
+on a whole interval of radii 0 < R < 40. Here the matrix TBR (z) ∈ CN ×N is defined analogous to
+(6.9). As in our previous examples we choose a threshold parameter δ = 10−14 , and in Figure 6.6
+
+
+
+                                                   22
+                20                                    15
+
+
+
+                10
+                                                      10
+
+                 0
+
+                                                       5
+               -10
+
+
+
+               -20                                     0
+                 -20   -10     0     10     20             0    10         20     30       40
+                                                                           R
+
+Figure 6.6: Left: Exact shape of mixed obstacles (solid), smallest disk around z = (15, 0) containing the
+                                                                         mix,+
+Dirichlet obstacle (dashed). Right: Number of negative eigenvalues of AB  R (z)
+                                                                                smaller than −δ = −10−14 as
+function of radius R (solid), smoothing spline (dotted), estimated radius of smallest disk around z = (15, 0)
+containing Dirichlet obstacle (dashed).
+
+
+(right) we show the number of negative eigenvalues of Amix,+
+                                                          BR (z) that are smaller than −δ as a function
+of the radius R (solid).
+    We observe a similar behavior as for the concentric disks studied in Section 6.1 (cf. the plots
+on the right hand side of Figures 6.1 and 6.2). The number of negative eigenvalues of Amix,+      BR (z)
+decreases with increasing R until it becomes stationary up to small oscillations around R ≈ 18. Our
+theoretical results suggest that radius R, where this transition from decreasing to almost stationary
+appears, corresponds to the radius of the smallest disk that still completely covers the Dirichlet
+obstacle D1 .
+    To evaluate this transition numerically, we fit a smoothing spline curve through the number of
+negative eigenvalues of Amix,+
+                          BR (z) as shown on the right hand side of Figure 6.6 (dotted). We determine
+the point of maximum signed curvature of this smoothing spline and use the corresponding value
+of R as approximation of the radius of the smallest disk around z that still completely covers the
+Dirichlet obstacle D1 . On the right hand side of Figure 6.6 the result of this strategy is shown as a
+dashed vertical line, and the corresponding disk BR (z) is shown on the left hand side of Figure 6.6
+(dashed).                                                                                             ♦
+
+   Similarly, for the Neumann obstacle Theorem 5.5 says that
+
+(c) if D2 ⊆ B, then −(Re(FDmix ) − HB
+                                    ∗ H ) has only finitely many negative eigenvalues, and
+                                       B
+
+(d) if D2 6⊆ B, then −(Re(FDmix ) − HB
+                                     ∗ H ) has infinitely many negative eigenvalues.
+                                        B
+
+Introducing                                                            
+                                   Amix,−          mix
+                                    BR (z) = − Re(FD ) − TBR (z)
+
+we can proceed as in Example 6.3 for the Dirichlet obstacle to determine minimal radii of probing
+disks BR (z) containing the Neumann obstacle.
+
+Example 6.4. We continue with Example 6.3 and pick 16 evenly spaced points z1 , . . . , z16 on a
+circle of radius 15 around the origin, which are shown as solid pluses in the two plots on the right
+hand side of Figure 6.7. The points zℓ , ℓ = 1, . . . , 16, are the centers of 16 probing disks that are used
+to approximate the convex hulls of the Dirichlet obstacle and of the Neumann obstacle separately.
+
+                                                     23
+  20                                             20                                             20
+
+
+
+  10                                             10                                             10
+
+
+
+   0                                              0                                              0
+
+
+
+ -10                                            -10                                            -10
+
+
+
+ -20                                            -20                                            -20
+   -20    -10     0     10         20             -20       -10     0   10        20             -20       -10   0   10   20
+
+
+Figure 6.7: Exact shape of mixed obstacles (left). Visualization of reconstructions of convex hulls of Dirichlet
+obstacle (middle) and of Neumann obstacle (right) for k = 1 (with N = 64).
+  20                                             20                                             20
+
+
+
+  10                                             10                                             10
+
+
+
+   0                                              0                                              0
+
+
+
+ -10                                            -10                                            -10
+
+
+
+ -20                                            -20                                            -20
+   -20    -10     0     10         20             -20       -10     0   10        20             -20       -10   0   10   20
+
+
+                         Figure 6.8: Same as Figure 6.7 but with three obstacles.
+
+
+For each center zℓ we estimate the radii Rℓdir and Rℓneu of the smallest disks BRdir (zℓ ) and BRneu
+                                                                                                 ℓ
+                                                                                                     (zℓ )
+                                                                                 ℓ
+centered at zℓ that completely cover the Dirichlet obstacle and the Neumann obstacle, respectively.
+These estimates are obtained as described in Example 6.3. Therewith we compute approximations
+                                        16
+                                        \                                              16
+                                                                                       \
+                             dir                                            neu
+                        C          =          BRdir (zℓ )         and   C         =          BRneu
+                                                                                               ℓ
+                                                                                                   (zℓ )
+                                                 ℓ
+                                        ℓ=1                                            ℓ=1
+
+of the convex hulls of D1 and of D2 , respectively. The results are shown in Figure 6.7 (middle and
+right).                                                                                           ♦
+
+Example 6.5. We consider another example with two Dirichlet obstacles (kite-shaped and peanut-
+shaped) and one Neumann obstacle (an ellipse) as shown in Figure 6.8 (left). We simulate the
+corresponding far field matrix FDmix ∈ CN ×N for wave number k = 1 and N = 64 observation and
+incident directions using a Nyström method, and we apply the reconstruction scheme to approximate
+the convex hulls of the Dirichlet obstacles D1 and of the Neumann obstacles D2 with the same
+parameters as in the previous example. The reconstructions C dir and C neu are shown in Figure 6.8
+(middle and right).                                                                             ♦
+
+   Further numerical experiments show that this algorithm is also very sensitive to noise in the
+data.
+
+
+                                                                   24
+Conclusions
+Locating and estimating the shape of scatterers based on far field observations is a basic problem in
+remote sensing. In this work we have established a monotonicity based shape characterization for
+a mixed inverse obstacle scattering problem. Using this technique we have shown that the shape of
+Dirichlet and Neumann obstacles are uniquely determined independently by the corresponding far
+field operator without additional a priori information. Numerical examples have been presented to
+illustrate the potential and limitations of applications of these theoretical results in reconstruction
+algorithms. However, the question of how to apply the novel monotonicity principles in an efficient
+and robust shape reconstruction algorithm for mixed inverse obstacle problems requires further
+research efforts.
+
+
+Acknowledgments
+Funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) – Project-ID
+258734477 – SFB 1173.
+
+
+References
+ [1] A. Barth, B. Harrach, N. Hyvönen, and L. Mustonen. Detecting stochastic inclusions in electrical
+     impedance tomography. Inverse Problems, 33(11):115012, 18, 2017.
+ [2] T. Brander, B. Harrach, M. Kar, and M. Salo. Monotonicity and enclosure methods for the p-Laplace
+     equation. SIAM J. Appl. Math., 78(2):742–758, 2018.
+ [3] F. Cakoni and D. Colton. A qualitative approach to inverse scattering theory, volume 188 of Applied
+     Mathematical Sciences. Springer, New York, 2014.
+ [4] F. Cakoni, D. Colton, and P. Monk. The direct and inverse scattering problems for partially coated
+     obstacles. Inverse Problems, 17(6):1997–2015, 2001.
+ [5] F. Cakoni, D. Colton, and P. Monk. The electromagnetic inverse-scattering problem for partly coated
+     Lipschitz domains. Proc. Roy. Soc. Edinburgh Sect. A, 134(4):661–682, 2004.
+ [6] F. Cakoni, D. Colton, and P. Monk. The linear sampling method in inverse electromagnetic scattering,
+     volume 80 of CBMS-NSF Regional Conference Series in Applied Mathematics. Society for Industrial
+     and Applied Mathematics (SIAM), Philadelphia, PA, 2011.
+ [7] V. Candiani, J. Dardé, H. Garde, and N. Hyvönen. Monotonicity-based reconstruction of extreme
+     inclusions in electrical impedance tomography. arXiv preprint arXiv:1909.12110, 2019.
+ [8] D. Colton and A. Kirsch. A simple method for solving inverse scattering problems in the resonance
+     region. Inverse Problems, 12(4):383–393, 1996.
+ [9] D. Colton and R. Kress. Inverse acoustic and electromagnetic scattering theory, volume 93 of Applied
+     Mathematical Sciences. Springer, New York, third edition, 2013.
+[10] T. Daimon, T. Furuya, and R. Saiin. The monotonicity based method for the inverse crack scattering
+     problem. arXiv preprint arXiv:1904.03655, 2019.
+[11] H. Garde. Comparison of linear and non-linear monotonicity-based shape reconstruction using exact
+     matrix characterizations. Inverse Probl. Sci. Eng., 26(1):33–50, 2018.
+[12] H. Garde and S. Staboulis. Convergence and regularization for monotonicity-based shape reconstruction
+     in electrical impedance tomography. Numer. Math., 135(4):1221–1251, 2017.
+
+                                                   25
+[13] H. Garde and S. Staboulis. The regularized monotonicity method: detecting irregular indefinite inclu-
+     sions. Inverse Probl. Imaging, 13(1):93–116, 2019.
+[14] B. Gebauer. Localized potentials in electrical impedance tomography. Inverse Probl. Imaging, 2(2):251–
+     269, 2008.
+[15] G. H. Golub and C. F. Van Loan. Matrix computations. Johns Hopkins Studies in the Mathematical
+     Sciences. Johns Hopkins University Press, Baltimore, MD, fourth edition, 2013.
+[16] R. Griesmaier and B. Harrach. Monotonicity in inverse medium scattering on unbounded domains.
+     SIAM J. Appl. Math., 78(5):2533–2557, 2018.
+[17] R. Griesmaier and J. Sylvester. Uncertainty principles for inverse source problems, far field splitting,
+     and data completion. SIAM J. Appl. Math., 77(1):154–180, 2017.
+[18] N. I. Grinberg. Obstacle visualization via the factorization method for the mixed boundary value
+     problem. Inverse Problems, 18(6):1687–1704, 2002.
+[19] N. I. Grinberg and A. Kirsch. The factorization method for obstacles with a priori separated sound-soft
+     and sound-hard parts. Math. Comput. Simulation, 66(4-5):267–279, 2004.
+[20] B. Harrach and Y.-H. Lin. Monotonicity-based inversion of the fractional Schrödinger equation I.
+     Positive potentials. SIAM J. Math. Anal., 51(4):3092–3111, 2019.
+[21] B. Harrach and Y.-H. Lin. Monotonicity-Based Inversion of the Fractional Schödinger Equation II.
+     General Potentials and Stability. SIAM J. Math. Anal., 52(1):402–436, 2020.
+[22] B. Harrach and M. N. Minh. Enhancing residual-based techniques with shape reconstruction features
+     in electrical impedance tomography. Inverse Problems, 32(12):125002, 21, 2016.
+[23] B. Harrach and M. N. Minh. Monotonicity-based regularization for phantom experiment data in electri-
+     cal impedance tomography. In New trends in parameter identification for mathematical models, Trends
+     Math., pages 107–120. Birkhäuser/Springer, Cham, 2018.
+[24] B. Harrach, V. Pohjola, and M. Salo. Dimension Bounds in Monotonicity Methods for the Helmholtz
+     Equation. SIAM J. Math. Anal., 51(4):2995–3019, 2019.
+[25] B. Harrach, V. Pohjola, and M. Salo. Monotonicity and local uniqueness for the Helmholtz equation.
+     Anal. PDE, 12(7):1741–1771, 2019.
+[26] B. Harrach and M. Ullrich. Monotonicity-based shape reconstruction in electrical impedance tomogra-
+     phy. SIAM J. Math. Anal., 45(6):3382–3403, 2013.
+[27] B. Harrach and M. Ullrich. Resolution guarantees in electrical impedance tomography. IEEE transac-
+     tions on medical imaging, 34(7):1513–1521, 2015.
+[28] M. Ikehata. Size estimation of inclusion. J. Inverse Ill-Posed Probl., 6(2):127–140, 1998.
+[29] H. Kang, J. K. Seo, and D. Sheen. The inverse conductivity problem with one measurement: stability
+     and estimation of size. SIAM J. Math. Anal., 28(6):1389–1405, 1997.
+[30] A. Kirsch. Characterization of the shape of a scattering obstacle using the spectral data of the far field
+     operator. Inverse Problems, 14(6):1489–1512, 1998.
+[31] A. Kirsch and N. Grinberg. The factorization method for inverse problems, volume 36 of Oxford Lecture
+     Series in Mathematics and its Applications. Oxford University Press, Oxford, 2008.
+[32] A. Maffucci, A. Vento, S. Ventre, and A. Tamburrino. A novel technique for evaluating the effective
+     permittivity of inhomogeneous interconnects based on the monotonicity property. IEEE Transactions
+     on Components, Packaging and Manufacturing Technology, 6(9):1417–1427, 2016.
+
+
+
+                                                      26
+[33] W. McLean. Strongly elliptic systems and boundary integral equations. Cambridge University Press,
+     Cambridge, 2000.
+[34] F. W. J. Olver, D. W. Lozier, R. F. Boisvert, and C. W. Clark, editors. NIST handbook of mathematical
+     functions. U.S. Department of Commerce, National Institute of Standards and Technology, Washington,
+     DC; Cambridge University Press, Cambridge, 2010. With 1 CD-ROM (Windows, Macintosh and UNIX).
+[35] R. Potthast. A survey on sampling and probe methods for inverse problems. Inverse Problems, 22(2):R1–
+     R47, 2006.
+[36] Z. Su, L. Udpa, G. Giovinco, S. Ventre, and A. Tamburrino. Monotonicity principle in pulsed eddy
+     current testing and its application to defect sizing. In Applied Computational Electromagnetics Society
+     Symposium-Italy (ACES), 2017 International, pages 1–2. IEEE, 2017.
+[37] A. Tamburrino and G. Rubinacci. A new non-iterative inversion method for electrical resistance to-
+     mography. Inverse Problems, 18(6):1809–1829, 2002. Special section on electromagnetic and ultrasonic
+     nondestructive evaluation.
+[38] A. Tamburrino, Z. Sua, S. Ventre, L. Udpa, and S. S. Udpa. Monotonicity based imaging method in
+     time domain eddy current testing. Electromagnetic Nondestructive Evaluation (XIX), 41:1, 2016.
+
+
+
+
+                                                    27
+

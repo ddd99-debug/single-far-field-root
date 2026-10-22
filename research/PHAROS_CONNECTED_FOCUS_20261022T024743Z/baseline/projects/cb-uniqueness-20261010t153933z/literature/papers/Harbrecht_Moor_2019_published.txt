@@ -1,0 +1,1033 @@
+Chapter 8
+Wavelet Boundary Element Methods:
+Adaptivity and Goal-Oriented Error
+Estimation
+
+Helmut Harbrecht and Manuela Moor
+
+
+Abstract This article is dedicated to the adaptive wavelet boundary element
+method. It computes an approximation to the unknown solution of the boundary
+                                                        −s
+integral equation under consideration with a rate Ndof     , whenever the solution can be
+approximated with this rate in the setting determined by the underlying wavelet
+basis. The computational cost scale linearly in the number Ndof of degrees of
+freedom. Goal-oriented error estimation for evaluating linear output functionals
+of the solution is also considered. An algorithm is proposed that approximately
+                                                            −(s+t )
+evaluates a linear output functional with a rate Ndof               , whenever the primal
+                                                     −s
+solution can be approximated with a rate Ndof and the dual solution can be
+                              −t
+approximated with a rate Ndof    , while the cost still scale linearly in Ndof . Numerical
+results for an acoustic scattering problem and for the point evaluation of the potential
+in case of the Laplace equation are reported to validate and quantify the approach.
+
+
+8.1 Introduction
+
+Many mathematical models concerning for example field calculations, flow sim-
+ulation, elasticity or visualization are based on operator equations with nonlocal
+operators, especially boundary integral operators. The discretization of such prob-
+lems will then amount to a large system of linear equations with a dense system
+matrix. Thus, the numerical solution of such problems requires large amounts of
+time and computation capacities.
+
+
+
+
+H. Harbrecht ()
+Departement Mathematik und Informatik, Universität Basel, Basel, Switzerland
+e-mail: helmut.harbrecht@unibas.ch
+M. Moor
+Universitätsspital Basel, Basel, Switzerland
+e-mail: manuela.moor@usb.ch
+
+© Springer Nature Switzerland AG 2019                                                 143
+T. Apel et al. (eds.), Advanced Finite Element Methods with Applications,
+Lecture Notes in Computational Science and Engineering 128,
+https://doi.org/10.1007/978-3-030-14244-5_8
+144                                                           H. Harbrecht and M. Moor
+
+
+    To overcome this obstruction, several ideas for the efficient approximation of the
+discrete system have been developed in the last decades. Most prominent examples
+are the fast multipole method [27, 37], the panel clustering [29], the adaptive cross
+approximation [3, 4], or hierarchical matrices [28, 38], all of which are known to
+reduce the computational cost to be nearly linear or even linear. A further approach
+is the wavelet boundary element method [7, 14, 31] which employs that the wavelets’
+vanishing moments lead, in combination with the fact that the kernels of integral
+operators become smoother when getting farther away from the diagonal, to a quasi-
+sparse system matrix. Since the number of relevant entries in the system matrix for
+maintaining the convergence rate of the underlying Galerkin method scales only
+linearly, wavelet matrix compression leads to a numerical algorithm that has linear
+cost.
+    Another issue to be addressed for the efficient discretization of boundary integral
+equations is the one of adaptivity. For non-smooth geometries or right-hand sides,
+it is necessary to be able to resolve specific parts of the geometry, while other
+parts could stay coarse. The adaptive wavelet boundary element method has been
+developed in [16, 25, 33], based on the ideas of related adaptive wavelet methods
+for local operators from [9, 10, 26]. Assume that the solution of the boundary
+integral equation to be solved is known and can be approximated with a rate
+   −s
+Ndof  in the setting determined by the underlying wavelet basis. Then, the adaptive
+wavelet boundary element method computes an approximation that converges with
+          −s
+a rate Ndof  at a cost expense that scales linearly with Ndof . The method is hence
+computationally optimal. Although reliable error estimators for boundary integral
+operators exist, see e.g., [19], and optimal convergence of traditional boundary
+element discretizations have been proven, see, e.g., [20, 24], we are not aware of
+any other boundary element method which is optimal in this sense.
+    For many applications one is not interested in the unknown solution, but only
+in a continuous, linear output functional of it. Approximating this new quantity
+of interest instead is referred to as goal-oriented method. By considering only an
+output functional, one is able to perform the computation with much less degrees of
+freedom. This goal-oriented adaptivity has intensively been studied in the field of
+adaptive finite element methods, see e.g. [2, 5, 6, 15, 18, 22, 36] and the references
+therein. Optimal convergence rates have been analyzed in [22, 36]. For goal-oriented
+adaptive boundary element methods, only few results can be found [1, 21, 22]. The
+combination of goal-oriented adaptivity and fast boundary element methods has,
+however, not been considered yet.
+    We will present a goal-oriented strategy for the adaptive wavelet boundary
+element method. The strategy is in accordance with [36] and separately minimizes
+the error of the primal problem and the error of the dual problem, respectively.
+One computes two index sets which indicate the possible refinement, one for the
+primal problem and one for the dual problem. By choosing the smaller index for
+                                                                 −(s+t )
+refinement, the functional evaluation converges at a rate Ndof           , whenever the
+                                                     −s
+primal solution can be approximated at a rate Ndof and the dual solution can be
+                           −t
+approximated at a rate Ndof   . The advantage of using the adaptive wavelet boundary
+8 Wavelet BEM: Adaptivity and Goal-Oriented Error Estimation                                    145
+
+
+element method instead of a traditional boundary element method as in [20–22]
+is that the computational cost of the algorithm scales linearly with respect to the
+number Ndof of degrees of freedom.
+    We would like to mention at this point that the goal-oriented approach is not
+restricted to linear output functionals, but can also be extended to non-linear output
+functionals, see e.g. [2] and the references therein. However, for the sake of a
+thorough convergence analysis, we are considering only a linear output functional
+here.
+    The outline is as follows. In Sect. 8.2, we recall the adaptive wavelet boundary
+element method. Then, in Sect. 8.3, we propose the goal-oriented refinement strat-
+egy. Numerical results for an acoustic scattering problem and for point evaluations
+of the single layer potential in case of the Laplace equation are presented in Sect. 8.4.
+Finally, concluding remarks are stated in Sect. 8.5.
+    Throughout this article, in order to avoid the repeated use of generic but
+unspecified constants, we mean by C  D that C can be bounded by a multiple of
+D, independently of parameters which C and D may depend on. Obviously, C  D
+is defined as D  C, and C ∼ D as C  D and C  D.
+
+
+
+8.2 Adaptive Wavelet Methods for Boundary Integral
+    Equations
+
+8.2.1 Problem Formulation
+
+Let Ω ⊂ Rn+1 be a bounded domain with Lipschitz-smooth boundary Γ = ∂Ω.
+Adaptive wavelet methods rely on an iterative solution method for the continuous
+boundary integral equation
+                           
+               (A u)(x) =     k(x, y)u(y)dσy = f (x), x ∈ Γ,                (8.1)
+                                   Γ
+
+under consideration, expanded with respect to a wavelet basis. Here, A : H q (Γ ) →
+H −q (Γ ) denotes an elliptic, symmetric, and continuous boundary integral operator1
+of order 2q with standard kernel k, satisfying
+                                     
+                       α β           
+                      ∂
+                        x ∂
+                           y   x
+                             k(  y
+                                 , )  ≤ cα,β   y −(|α|+|β|+n+2q)
+                                                x −
+
+for all   y ∈ Γ with 
+        x ,           x = y provided that |α| + |β| + n + 2q ≥ 0, where the
+derivation has to be understood with respect to the surface coordinates. We should
+
+
+
+1 In accordance with [23], one might also consider a compact perturbation of an elliptic, symmetric,
+
+and continuous boundary integral operator.
+146                                                            H. Harbrecht and M. Moor
+
+
+remark that the kernel of a boundary integral operator A of order 2q is in general a
+standard kernel of order 2q, see, e.g., [34]. This holds especially true for the kernel
+function associated with the Laplace and the Helmholtz equation, the system of
+Navier-Lamé equations and the Stokes system.
+   Having at hand a wavelet basis Ψ for the underlying energy space H q (Γ ), the
+Riesz property
+
+                        Ψ uH q (Γ ) ∼ u   for all u ∈ 2
+
+constitutes an isomorphism between u ∈ H q (Γ ) and u ∈ 2 . Especially, (8.1) is
+equivalent to the well-posed problem of finding u = Ψ u such that the bi-infinite
+dimensional system of linear equations
+
+         Au = f ,     where A := A Ψ, Ψ          and f := f, Ψ ,                 (8.2)
+
+holds. Suitable wavelet bases on surfaces have, for example, been constructed in
+[12, 13, 30, 32].
+
+
+
+8.2.2 Building Blocks
+
+For the approximate solution of the infinite dimensional system (8.2) of linear
+equations, one has to perform matrix-vector multiplications by means of adaptive
+applications of the operator A under consideration. The building blocks COARSE ,
+APPLY, RHS , and SOLVE, which are needed to design an adaptive algorithm of
+optimal complexity, have been identified in [9, 10].
+   In order to specify the properties of the building blocks, we shall introduce the
+approximation spaces
+                                                                  
+                                                −1/τ
+               w
+                τ =  u ∈  2
+                             : |u|  w := sup N
+                                     τ
+                                                     |γ N (u)| < ∞  ,
+                                          N∈N
+
+where γN (u) denotes the N-th largest coefficient in modulus of the vector u. It
+                                                                       q+ns
+holds u ∈ w τ whenever u = Ψ u is contained in the Besov space Bτ          (Γ ) with
+τ = (s + 1/2)−1 , see, e.g., [17]. We require that the following statements hold true
+for s := (d−q)/n, where d denotes the order of polynomials which can be represented
+exactly by the wavelet discretization:
+• Matrix-vector multiplication: wΛ = APPLY [ε, v Λ ]. Let ε > 0 and let v Λ consist
+  of |Λ| < ∞ non-zero coefficients. Then, the output wΛ satisfies
+
+                                   Av Λ − wΛ  ≤ ε
+8 Wavelet BEM: Adaptivity and Goal-Oriented Error Estimation                         147
+
+
+   where, for any s ≤ s, only
+
+                                   |Λ |  ε−1/s |v Λ |w
+                                                        1/s
+                                                            τ
+
+
+   coefficients are non-zero. The number of arithmetic operations and storage
+   locations used by this call is bounded by some absolute multiple of
+
+                                ε−1/s |v Λ |w + |Λ| + 1.
+                                           1/s
+                                            τ
+
+
+• Approximation of the right-hand side: f Λ = RHS [ε]. Given ε > 0, the output
+  f Λ satisfies
+
+                                     f − f Λ  ≤ ε,
+
+   and, for any s ≤ s, if u ∈ w
+                               τ , then
+
+
+                                   |Λ|  ε−1/s |u|w .
+                                                       1/s
+                                                        τ
+
+
+   The number of arithmetic operations and storage locations used by the call is
+   bounded by some absolute multiple of
+
+                                     ε−1/s |u|w + 1.
+                                                 1/s
+                                                  τ
+
+
+• Galerkin solver: wΛ = SOLVE [ε, Λ]. This routine computes the solution wΛ of
+  the system of linear equations
+
+       AΛ uΛ = f Λ ,     where AΛ := A ΨΛ , ΨΛ                  and f Λ := fΛ , ΨΛ ,
+                                                                                   (8.3)
+
+   with accuracy
+
+                                    uΛ − wΛ  ≤ ε.
+
+   The number of arithmetic operations and storage locations used by the call is
+   bounded by some absolute multiple of
+
+                                 ε−1/s |uΛ |w + |Λ| + 1
+                                            1/s
+                                             τ
+
+
+  provided that uΛ ∈ w
+                      τ for some s ≤ s.
+• Coarsening routine: wΛ = COARSE [θ, wΛ ]. This routine produces for given
+  0 ≤ θ ≤ 1 an index set Λ ⊂ Λ such that the restriction wΛ of the input vector
+  wΛ satisfies
+
+                                    wΛ  ≤ θ w Λ ,
+148                                                             H. Harbrecht and M. Moor
+
+
+
+
+Fig. 8.1 Original matrix (left) and compressed matrix (right)
+
+
+   where |Λ |, up to some absolute constant factor, is minimal. The computational
+   complexity is bounded by some absolute multiple of |Λ|.
+    Our particular implementation of these building blocks, satisfying all desired
+properties, is based on piecewise constant wavelets (i.e., d = 1). In partic-
+ular, we restrict the set of active wavelet functions to tree constraints which
+ensures the method’s efficient implementation. Note that the coarsening routine
+for trees originates from [8], while the realization of RHS requires some a-priori
+knowledge on the right-hand side f . The matrix-vector multiplication APPLY
+has been constructed in [16, 33], see also [25] for related results. We mention
+that the main ingredient is wavelet matrix compression to sparsify the system
+matrix of the boundary integral operator under consideration, see Fig. 8.1 for an
+illustration. Straightforward modifications of RHS and APPLY yield finally the
+routine SOLVE, cf. [26]. We skip all the details here and refer the reader to the
+cited references.
+
+
+
+8.2.3 An Adaptive Boundary Element Method
+
+The specific adaptive algorithm we use has been proposed in [26] and is similar to
+classical methods which consist of the following steps:
+
+       SOLVE        −→        ESTIMATE         −→        MARK   −→      REFINE
+
+For a given (finite) index set Λ ⊂ 2 , we solve the Galerkin system (8.3) via uΛ =
+SOLVE[ε, Λ] with appropriate accuracy ε > 0. To estimate the (infinite) residual
+r := f − AuΛ , we compute an approximation r Λ relative to a finite index set
+8 Wavelet BEM: Adaptivity and Goal-Oriented Error Estimation                     149
+
+
+ Algorithm 1: Approximation r Λ = ESTIMATE[δ, uΛ ] of the residual
+   Data: initial precision δ and approximate solution uΛ
+   do
+        update δ ← δ/2;
+        calculate r Λ = RHS[δ] − APPLY[δ, uΛ ];
+   while 2δ > ω r Λ ;
+
+
+
+Λ ⊂ Λ ⊂ 2 such that
+
+                         (1 − ω) r Λ  ≤ r ≤ (1 + ω) r Λ                   (8.4)
+
+for some fixed constant 0 < ω < 1. This can be realized by calling
+
+                                 r Λ = ESTIMATE[δ, uΛ ]
+
+for an appropriately chosen initial precision δ > 0. The routine is defined in
+Algorithm 1, where the until-clause 2δ ≤ ω r Λ  ensures that the iteration
+terminates when (8.4) holds since
+
+             r ≥ r Λ  − r − r Λ  ≥ r Λ  − 2δ ≥ (1 − ω) r Λ 
+
+on the one hand and
+
+             r ≤ r Λ  + r − r Λ  ≤ r Λ  + 2δ ≤ (1 + ω) r Λ 
+
+on the other hand.
+   The supporting index set Λ of the approximate residual r Λ enlarges the
+original index set Λ such that the Galerkin solution with respect to Λ would
+reduce the current error by a constant factor. Nonetheless, we need to coarsen the
+index set Λ for controlling the complexity. This is done by calling the COARSE -
+routine
+
+                                 r Λ = COARSE [θ, r Λ ].
+
+for fixed 0 < θ < 1 sufficiently small. It combines the steps mark and refine
+since the new index set Λ ⊂ Λ still enlarges the original index set Λ, which
+corresponds to mesh refinement. Especially, it holds r Λ  ∼ r. Hence, the
+algorithm’s convergence is guaranteed when repeating the procedure again with
+Λ := Λ . For all the details of the particular implementation, we refer the reader to
+[39].
+150                                                                     H. Harbrecht and M. Moor
+
+
+ Algorithm 2: The adaptive wavelet boundary element method
+   Data: initial index set Λ0 , initial precision δ, and parameters 0 < γ, θ < 1
+    set Λ := Λ0 ;
+   do
+        compute the Galerkin solution uΛ = SOLVE[γ δ, Λ];
+        compute the residual r Λ = ESTIMATE[δ, uΛ ] and set δ = r Λ ;
+        coarse r Λ = COARSE[θ, r Λ ] and update Λ ← Λ ;
+
+
+
+
+   In accordance with [16, 26], having at hand the building blocks COARSE, APPLY,
+RHS, and SOLVE with the properties specified in Sect. 8.2.2, the following statement
+provides the optimality of Algorithm 2. Note that the hidden constant depends on
+the boundary integral operator under consideration, the wavelet basis and the choice
+of the parameters.
+Theorem 8.1 Let 0 < γ , θ < 1 be sufficiently small parameters and let u ∈ w
+                                                                            τ
+with τ = (s + 1/2)−1 for some s ≤ s. Then, Algorithm 2 computes iterates uΛ ,
+which satisfy the error estimate
+
+                                     u − uΛ   |Λ|−s ,
+
+at a computational expense that stays proportional to the number |Λ| of degrees of
+freedom.
+Proof The assertion follows from the abstract theory presented in [26] for elliptic,
+symmetric, and continuous operators (cf. [26, Theorem 2.7]). The extension to
+compact perturbations of such operators is found in [24].
+
+
+
+8.3 Goal-Oriented Adaptivity
+
+We shall motivate the key idea of goal-oriented error estimation. To that end, let
+a : V × V → R be an elliptic and continuous bilinear form and f ∈ V . Consider
+the variational formulation
+
+                  seek u ∈ V such that a(u, v) = f, v for all v ∈ V
+
+and the associated Galerkin scheme
+
+           seek uΛ ∈ VΛ such that a(uΛ , vΛ ) = f, vΛ for all vΛ ∈ VΛ ,
+
+where VΛ ⊂ V denotes the trial space. At first glance, we obtain the error estimate
+
+                | g, u − g, uΛ | = | g, u − uΛ | ≤ gV u − uΛ V
+8 Wavelet BEM: Adaptivity and Goal-Oriented Error Estimation                       151
+
+
+for the evaluation of an output functional g ∈ V . Nonetheless, by introducing the
+dual or adjoint solution
+
+                 seek z ∈ V such that a(v, z) = g, v for all v ∈ V
+
+and observing Galerkin orthogonality, we conclude that
+
+ | g, u − g, uΛ | = min |a(u − uΛ , z − zΛ )|  min u − uΛ V z − zΛ V .
+                       zΛ ∈VΛ                          zΛ ∈VΛ
+
+This fact greatly improves the error estimate and is exploited in the sequel.
+   Based on the adaptive wavelet boundary element method, proposed in the
+previous section, we can formulate a goal-oriented adaptive strategy to efficiently
+evaluate linear output functionals of the solution to the boundary integral equa-
+tion (8.1) under consideration. As motivated above, we have now to synchronously
+approximate the solutions u, z ∈ 2 of the two systems of linear equations,
+
+                             Au = f      and A z = g,                           (8.5)
+
+where A and f are defined as in (8.2) and g = g, Ψ denotes the discretized
+output functional, where g, u = g  u. We therefore modify the adaptive wavelet
+boundary element method from Algorithm 2 as follows.
+   For a given finite index set Λ, the primal and dual systems of linear equations are
+solved with sufficient accuracy. This yields the approximations uΛ and zΛ to the
+primal and dual solution of (8.5), respectively. We then call
+
+    r p,Λp = ESTIMATEprimal [δp , uΛ ]     and r d,Λd = ESTIMATEdual [δd , zΛ ],
+
+which refer to the primal and dual versions of the routine ESTIMATE as outlined
+in Algorithm 1. The input parameters δp and δd are initialized at the beginning by
+a δinit of our choice, and they are modified during the course of the algorithm as
+outlined in Algorithm 2.
+   Next, we call
+
+          r p,Λp = COARSE [θ, r p,Λp ]    and r d,Λd = COARSE [θ, r d,Λd ]
+
+to compute appropriate refinements Λp , Λd ⊃ Λ of the original index set Λ.
+Finally, we choose the smaller of the two index sets Λp and Λd to update the index
+set Λ and restart the loop.
+   The aforementioned goal-oriented adaptive refinement strategy is summarized
+in Algorithm 3. In accordance with [21, 22, 36], we derive the following result
+on the goal-oriented wavelet boundary element method, provided that the building
+blocks COARSE, APPLY, RHS, and SOLVE satisfy the properties specified in
+Sect. 8.2.2.
+152                                                                    H. Harbrecht and M. Moor
+
+
+ Algorithm 3: Goal-oriented refinement strategy
+  Data: initial index set Λ0 , initial precision δ, and parameters 0 < γ, θ < 1
+   set Λ := Λ0 and δp = δd = δ;
+  do
+       compute the Galerkin solutions
+
+                                     uΛ = SOLVEprimal [γ δp , Λ]
+                                     zΛ = SOLVEdual [γ δd , Λ]
+
+       compute the residuals
+
+                                  r p,Λp = ESTIMATEprimal [δp , uΛ ]
+
+                                  r d,Λd = ESTIMATEdual [δd , zΛ ]
+
+       set δp = r p,Λp  and δd = r d,Λd ;
+       coarse r p,Λp = COARSE[θ, r p,Λp ] and r d,Λd = COARSE[θ, r d,Λd ];
+       if |Λd | ≤ |Λp |, then set Λ = Λd , otherwise set Λ = Λp ;
+
+
+
+
+Proposition 8.1 Let 0 < γ , θ, ω < 1 be sufficiently small parameters and let u ∈
+                      1 −1 and z ∈ w with τd = (t + 1/2)−1 for some s, t ≤ s.
+ τp with τp = (s + /2)
+w                                   τd
+Then, the approximation uΛ of the primal solution u and the approximation zΛ of
+the dual solution z, computed by Algorithm 3, satisfy the error estimate
+
+                            u − uΛ z − zΛ   |Λ|−(s+t ).                             (8.6)
+
+The computational expense to compute these approximations scales proportional to
+the number |Λ| of degrees of freedom.
+Proof By construction, the norms of the approximate primal residual r p,Λp and
+the approximate dual residual r d,Λd are always equivalent to the respective exact
+residual:
+
+                     (1 − ω) r p,Λp  ≤ r p  ≤ (1 + ω) r p,Λp ,
+                     (1 − ω) r d,Λd  ≤ r d  ≤ (1 + ω) r d,Λd .
+
+Therefore, we have
+
+                   u − uΛ z − zΛ  ∼ r p,Λp r d,Λd  ∼ δp δd .
+
+Thus, |Λ|  (δp δd )−1/(s+t ) in accordance with [36, Theorem 5.5], which
+implies (8.6). The complexity bound is finally an immediate consequence of the
+optimality of the adaptive wavelet method.
+8 Wavelet BEM: Adaptivity and Goal-Oriented Error Estimation                                 153
+
+
+8.4 Numerical Results
+
+8.4.1 Scattering Problems
+
+We shall present numerical results for an acoustic scattering problem with different
+wavenumbers κ ≥ 1. The choice of larger wavenumbers has a direct effect on
+the sparsity of the system matrix, as the compression parameters have to be
+proportionally increased with the wavenumber, see [35]. Therefore, the method
+cannot be expected to be robust with respect to the wavenumber.
+   Given a sound-soft scatterer Ω ⊂ R3 , we consider the solution u of the exterior
+Helmholtz equation
+
+                  Δu + κu = 0 in R3 \ Ω,              u = 0 on Γ := ∂Ω.                  (8.7)
+
+The function u consists of an incident and a scattered wave, i.e. u = us + ui , where
+in addition to (8.7) the scattered wave satisfy the Sommerfeld radiation condition
+                                              
+                                  ∂us
+                     lim r            − iκus       = 0 as r = x → ∞.
+                     r→∞          ∂r
+
+The incident wave ui is known and is of the form exp(iκdx), where d denotes the
+direction (it holds d = 1), and the goal is to compute the scattered wave us . When
+us is given, the solution u to the Helmholtz equation (8.7) can be computed as well.
+   In order to find u, we use the direct ansatz
+                                
+                             1             ∂u
+         u(x) = u (x) −
+                    i
+                                   k(x, y) (y)dσy , x ∈ R3 \ Ω.                   (8.8)
+                           4π Γ           ∂n
+
+Here, k(·, ·) denotes the fundamental solution to the Helmholtz equation, given by
+
+                                                1 eiκx−y
+                                   k(x, y) =               .
+                                               4π x − y
+
+                                                    ∂u
+In accordance with [11], the unknown Neumann data ∂n   are obtained by solving the
+Fredholm boundary integral equation of the second kind (i.e., q = 0)
+                                        
+                         1                   ∂u   ∂ui
+                           + D  − iηS          =     − iηui           on Γ,             (8.9)
+                         2                   ∂n   ∂n
+
+where S and D are the acoustic single and double layer operators, respectively,
+                                                              
+                                                                      ∂
+    (S v)(x) =           k(x, y)v(y)dσy ,          (Dv)(x) =              k(x, y)v(y)dσy ,
+                     Γ                                             Γ ∂n y
+154                                                                        H. Harbrecht and M. Moor
+
+
+and η > 0 is a parameter which is usually chosen proportional to κ, see [11] for
+example.
+    For our numerical computations, we will solve the scattering problem by using
+the boundary integral equation (8.9) for the wavenumbers κ = 1, 2, 4, and 8. For
+the adaptive algorithm, ω = 0.5, θ = 0.9, and γ = 10−2 were chosen. The arising
+system of linear equations is solved by means of the GMRES method with diagonal
+scaling, where the approximate solution from the previous step is used as initial
+guess and the system is solved up to a relative precision 10−5 (we refer the reader
+to [39] for parameter studies and details of the current implementation).
+    Having the approximate solution at hand, we have given the Neumann data which
+can be used to evaluate u(x) according to the ansatz (8.8). As scatterer Ω, we
+consider a drilled cube as seen in Figs. 4, 5, 6, 7. The incident wave is chosen to
+travel into the direction of (1, 1, 0).
+    Figure 2 shows the convergence history of the estimated norm of the residual
+for each different value of κ. We observe a rate of convergence of approximately
+   −0.5
+Ndof    , independently of the chosen κ, while the norm of the residual increases as the
+wavenumber increases. A comparison of the rate of convergence in case of adaptive
+and uniform refinement is found in Fig. 3 for the wavenumber κ = 8. We observe
+                                            −0.25
+approximately the rate of convergence Ndof        in case of uniform refinement, which
+is only half the rate as in case of adaptive refinement.
+    For the visualization of the solution, we compute the total field u(x) and the
+scattered field us (x) in the area E = {(x1, x2 , x3 ) : x3 = 0 and x1 , x2 ∈
+[−2.5, 2.5]}. This plane intersects the drilled cube, such that we can illustrate the
+
+
+
+                                                                                  =1
+                                                                                  =2
+          energy norm of the residual
+
+
+
+
+                                                                                  =4
+                                         100                                      =8
+                                                                                 −0.5
+                                                                                Ndof
+
+
+
+
+                                        10−1
+
+
+
+
+                                               102   103          104          105
+                                                      degrees of freedom
+
+Fig. 2 Energy norm of the residual for the adaptive wavelet method in dependance of the
+wavenumbers
+8 Wavelet BEM: Adaptivity and Goal-Oriented Error Estimation                                         155
+
+
+
+                                                                                    Uniform
+                                                                                    Adaptive
+                                                                                      −0.5
+            energy norm of the residual                                              Ndof
+                                                                                      −0.25
+                                                                                     Ndof
+                                           100
+
+
+
+
+                                          10−1 2
+                                             10    103          104           105              106
+                                                         degrees of freedom
+
+Fig. 3 Norm of the residual for adaptive refinement and for uniform refinement
+
+
+
+
+Fig. 4 Scattered field (left) and total field (right) for κ = 1
+
+
+pattern which is produced by the scattered wave. In addition to the plane, where
+us (x) and u(x) are evaluated, we also draw the scatterer in the pictures. In particular,
+we draw the refinement of the scatterer’s surface, where a cluster of wavelets
+appears in a darker colour first. By looking more closely at the corners and edges
+of the geometry, we see a lighter colouring, which again indicates even a stronger
+refinement.
+    In Fig. 4, we see the scene for κ = 1. The top corner of the square is the
+point (−2.5, −2.5), which means that the harmonic wave is travelling upwards.
+In the left plot of Fig. 4, the scattered field us (x) is seen and, in the right plot of
+Fig. 4, the total field u(x) is seen. For κ = 1, we do not observe yet an interesting
+scattering pattern, as the wavenumber is too small. On the other hand, we already
+observe that the adaptive wavelet boundary element method refines towards the
+edges and the vertices of the geometry. This behaviour is expected, since we solve
+156                                                               H. Harbrecht and M. Moor
+
+
+the scattering problem for the direct formulation involving the Neumann data, which
+admit a singularity at the non-smooth parts of the geometry. In particular, we observe
+a refinement on the edges which are illuminated, i.e. the edges which face the
+incoming wave. On the edges which are at the back of the geometry refinement,
+the refinement is not that strong.
+   In Fig. 5, we visualize the scattered field and the total field for κ = 2. We observe
+that the wavenumber κ = 2 is still too small to have a noticeable scattering pattern.
+Also, we observe again the refinement along the illuminated edges in reference to
+the incoming wave.
+   Figure 6 contains the scattered field (left) and total field (right) for the wavenum-
+ber κ = 4. Here, we observe that the wavenumber is chosen just large enough, such
+that for the first time the wave can enter the inner part of the drilled cube. We observe
+again the refinement towards the edges and vertices facing the incoming wave, with
+less refinement in those parts of the geometry which lie on the back of the cube.
+   In Fig. 7, we draw the scattered field (left) and the total field (right) for the
+wavenumber κ = 8. This wavenumber is large enough in order to produce a
+beautiful scattering pattern. Especially, we see that the wave can travel through
+the inner part of the drilled cube. We observe again the refinement towards the
+edges and vertices with more refinement of those parts of the drilled cube which
+are illuminated by the incoming wave.
+   We conclude that the adaptive wavelet algorithm produces excellent results for all
+chosen wavenumbers κ. Adaptivity pays off especially for the direct ansatz, where
+
+
+
+
+Fig. 5 Scattered field (left) and total field (right) for κ = 2
+
+
+
+
+Fig. 6 Scattered field (left) and total field (right) for κ = 4
+8 Wavelet BEM: Adaptivity and Goal-Oriented Error Estimation                      157
+
+
+
+
+Fig. 7 Scattered field (left) and total field (right) for κ = 8
+
+
+the refinement towards the edges and vertices can clearly be observed. To achieve a
+similar accuracy with uniform mesh refinement, one would need much more degrees
+of freedom. This would not only take more time to compute, but may not be feasible
+any more as far as memory consumption is concerned.
+
+
+
+8.4.2 Laplace Equation Solved by the Single Layer Operator
+
+Let us present numerical results in order to verify and quantify the goal-oriented
+adaptive wavelet boundary element method. To this end, consider the Laplace
+equation
+
+                                ΔU = 0 in Ω,          U = f on Γ,              (8.10)
+
+solved inside a bounded domain Ω with boundary Γ = ∂Ω. We convert this
+problem to a boundary integral equation by making the ansatz
+                                         
+                                                u(y)
+                                   U=                  dσy in Ω                (8.11)
+                                             Γ  · −y
+
+for the unknown density u ∈ H −1/2 (Γ ). Observing that this single layer potential is
+continuous across the boundary Γ , we arrive at the Fredholm integral equation of
+the first kind
+                              
+                                      u(y)
+                        Au=                 dσy = f on Γ
+                                Γ    · −y
+
+for the single layer operator A : H −1/2 (Γ ) → H 1/2 (Γ ). Given an evaluation point
+x ∈ Ω, the potential U (x) is computed in accordance with (8.11) by
+                                              
+                                                     u(y)
+                                   g(u) =                     dσy .            (8.12)
+                                                  Γ x − y
+158                                                                                          H. Harbrecht and M. Moor
+
+
+This potential evaluation corresponds to the application of a continuous linear
+functional to the density u. Notice that the integrand becomes weakly singular as
+x ∈ Ω approaches the boundary Γ .
+   For the following computations, we consider the Fichera vertex (0, 1)3 \ (0, 0.5]3
+as domain of interest. The restriction f = p|Γ of the harmonic polynomial p(x) =
+4x12 − 3x22 − x32 is chosen as Dirichlet data for the primal problem, which implies
+that the solution U of the Laplace equation (8.10) coincides with the polynomial p.
+For given, fixed x ∈ Ω, we shall apply the goal-oriented adaptive wavelet boundary
+element method to evaluate the output functional g(u), given by Eq. (8.12). After
+each iteration of the adaptive algorithm, we compute an approximation g(uΛ ) via
+                                                                         
+the scalar product g Λ uΛ . We then evaluate the potential error p(x) − g Λ uΛ with
+p(x) being the analytic solution of the problem under consideration.
+
+
+8.4.2.1 First Example
+
+We choose the evaluation point for the functional (8.12) as x = (0.25, 0.25, 0.9).
+This point is located inside Fichera’s vertex but close to the top boundary. Moreover,
+we have chosen the coarsening constant θ = 0.5.
+  Figure 8 shows the convergence histories of the primal residual, the dual residual
+and the potential error of the goal-oriented adaptive wavelet boundary element
+                                                                                −0.63
+method. We observe that the primal residual has a rate of convergence of Ndof         .
+Whereas, we notice that the dual residual seems to have a rate of convergence of
+
+
+
+                                                                                        Primal Residual
+                                            101                                          Dual Residual
+                                                                      1                 Potential Error
+             energy norm of the residual
+
+
+
+
+                                                                            −0.63
+                                           10−1     −0.77
+                                                                  1
+
+                                           10−3     −1.43
+                                                                  1
+                                           10−5
+
+
+                                           10−7
+
+                                              101           102           103          104        105
+                                                                      degrees of freedom
+
+Fig. 8 Norm of the primal residual, norm of the dual residual and potential error versus the number
+of degrees of freedom in case of the evaluation point x = (0.25, 0.25, 0.9)
+8 Wavelet BEM: Adaptivity and Goal-Oriented Error Estimation                                                159
+
+                  −0.75
+approximately Ndof      , which is significantly better than the rate of convergence for
+the primal residual. The potential error has a rate of convergence of approximately
+  −1.43
+Ndof    , which indeed coincides with the sum of the rates of convergence for the
+primal and the dual residual.
+    In Fig. 9, we plot the ratios of the primal residual, the dual residual, and the
+potential error versus the computation time. It turns out that the computational
+complexity of the current implementation does not scale linearly but much better
+than quadratically. Therefore, it does clearly pay off to employ a fast boundary
+element method. Especially, to compute the solution to a boundary integral equation
+with more than 200,000 degrees of freedom would have not been possible without
+matrix compression.
+    We should also visualize the refinement which is produced by the adaptive
+algorithm. In Fig. 10, we have visualized the refinement. Since we would not be able
+to see the refinement by drawing the grid, this picture was produced in the following
+way: After the code terminated, we assigned to each active wavelet a point in the
+center of its support which is weighted with 2 to the power of the wavelet’s level,
+achieving that a small wavelet gets assigned a large value. The picture below is
+thus to be interpreted as: The lighter the colour, the finer are the elements in this
+area. We observe in Fig. 10 that the mesh refinement takes place on the top of the
+Fichera vertex, near from where the point x = (0.25, 0.25, 0.9) is located. Also, the
+algorithm refines towards the edges and vertices of Fichera’s vertex.
+
+
+
+                                                                                        Primal Residual
+                                           101                                           Dual Residual
+                                                                   1                    Potential Error
+            energy norm of the residual
+
+
+
+
+                                                                           −0.42
+                                          10−1   −0.52
+                                                               1
+
+
+                                          10−3   −0.99
+                                                               1
+
+                                          10−5
+
+
+                                          10−7
+
+                                                 10−1    100           101    102      103    104     105
+                                                                       computation time
+
+Fig. 9 Norm of the primal residual, norm of the dual residual, and potential error versus
+computation time in case of the evaluation point x = (0.25, 0.25, 0.9)
+160                                                                   H. Harbrecht and M. Moor
+
+
+
+
+Fig. 10 Adaptive mesh refinement in case of the evaluation point (0.25, 0.25, 0.9)
+
+
+8.4.2.2 Second Example
+
+For the second example, we move the evaluation point more closely to the boundary,
+namely we set x = (0.25, 0.25, 0.95), and perform our computations again.
+    In Fig. 11, we visualize the convergence histories for the primal residual, the
+dual residual, and the potential error versus the number of degrees of freedom
+in a log-log scale. We observe that the primal residual and the dual residual
+                                    −0.63       −0.76
+show a rate of convergence of Ndof        and Ndof    . For the potential error, we
+                                      −1.34
+observe a rate of convergence of Ndof . This is slightly less than the rate of
+convergence of the potential error for the evaluation point x = (0.25, 0.25, 0.9).
+The computing time of the adaptive algorithm does not scale linearly in the
+number N of degrees of freedom, compare Fig. 12, where the accuracy versus
+computing times is plotted and the rates are slightly worse than those found
+in Fig. 11. Nonetheless, we like to repeat that the scaling is much better than
+a quadratic scaling, which is required by the traditional boundary element
+method.
+    To conclude our tests, we finally visualize the mesh refinement produced
+by the adaptive algorithm in Fig. 13. It is again refined towards the edges and
+vertices of the geometry and towards the point x = (0.25, 0.25, 0.95). If we
+compare the refinement on the top of the domain with the refinement from the
+previous example, we notice that the refinement is slightly more localized here,
+cf. Fig. 10.
+8 Wavelet BEM: Adaptivity and Goal-Oriented Error Estimation                              161
+
+
+
+                                                               Primal Residual
+              101                                               Dual Residual
+                                                               Potential Error
+                                              1
+                                                     −0.63
+            10−1      −0.76
+                                     1
+                                         1
+                                                   −1.34
+            10−3
+
+
+
+            10−5
+
+
+
+            10−7
+               101             102                 103       104          105
+
+Fig. 11 Norm of the primal residual, norm of the dual residual, and potential error versus the
+number of degrees of freedom in case of the evaluation point x = (0.25, 0.25, 0.95)
+
+
+
+              102
+                                                               Primal Residual
+                                                                Dual Residual
+                                         1                     Potential Error
+              100                                  −0.43
+                     −0.56
+                                    1
+            10−2
+                       −0.9
+
+                                    1
+            10−4
+
+
+
+            10−6
+
+
+                    10−1      100            101     102     103    104         105
+
+Fig. 12 Norm of the primal residual, norm of the dual residual, and potential error versus
+computation time in case of the evaluation point x = (0.25, 0.25, 0.95)
+162                                                                     H. Harbrecht and M. Moor
+
+
+
+
+Fig. 13 Adaptive mesh refinement in case of the evaluation point (0.25, 0.25, 0.95)
+
+
+
+8.5 Conclusion
+
+In the present article, we presented the adaptive wavelet boundary element method
+for the rapid solution of boundary integral equations. A goal-oriented strategy for
+the evaluation of linear output functionals has been proposed as well. The algorithms
+have been validated and quantified by numerical examples for an acoustic scattering
+problem and for the point evaluation of the potential in case of the single layer
+operator for the Laplace equation on Fichera’s vertex.
+
+Acknowledgements This research has been supported by the Swiss National Science Foundation
+(SNSF) through the DACH-project “BIOTOP: Adaptive Wavelet and Frame Techniques for
+Acoustic BEM”.
+
+
+
+
+References
+
+ 1. Bakry, H.: A goal-oriented a posteriori error estimate for the oscillating single layer integral
+    equation. Appl. Math. Lett. 69, 133–137 (2017)
+ 2. Bangerth, W., Rannacher, R.: Adaptive finite element method for differential equations.
+    Lectures Math. ETH Zürich, Birkhäuser (2003)
+ 3. Bebendorf, M.: Approximation of boundary element matrices. Numer. Math. 86, 565–589
+    (2000)
+ 4. Bebendorf, M., Rjasanow, S.: Adaptive low-rank approximation of collocation matrices.
+    Computing 70, 1–24 (2003)
+8 Wavelet BEM: Adaptivity and Goal-Oriented Error Estimation                                     163
+
+
+ 5. Becker, R., Rannacher, R.: An optimal control approach to a posteriori error estimation in finite
+    element methods. Acta Numer. 10, 1–102 (2001)
+ 6. Becker, R., Estecahandy, E., Trujillo, D.: Weighted marking for goal-oriented adaptive finite
+    element methods. SIAM J. Numer. Anal. 49(6), 2451–2469 (2011)
+ 7. Beylkin, G., Coifman, R., Rokhlin, V.: The fast wavelet transform and numerical algorithms.
+    Commun. Pure Appl. Math. 44, 141–183 (1991)
+ 8. Binev, P., DeVore, R.: Fast computation in adaptive tree approximation. Numer. Math. 97,
+    193–217 (2004)
+ 9. Cohen, A., Dahmen, W., DeVore, R.: Adaptive wavelet methods for elliptic operator equations.
+    Convergence rates. Math. Comput. 70, 27–75 (2001)
+10. Cohen, A., Dahmen, W., DeVore, R.: Adaptive wavelet methods II. Beyond the elliptic case.
+    Found. Comput. Math. 2, 203–245 (2002)
+11. Colton, D., Kress, R.: Integral equation methods in scattering theory. Wiley, New York (1983)
+12. Dahmen, W., Schneider, R.: Composite wavelet bases for operator equations. Math. Comput.
+    68, 1533–1567 (1999)
+13. Dahmen, W., Schneider, R.: Wavelets on manifolds I. Construction and domain decomposition.
+    Math. Anal. 31, 184–230 (1999)
+14. Dahmen, W., Harbrecht, H., Schneider, R.: Compression techniques for boundary integral
+    equations. Asymptotically optimal complexity estimates. SIAM J. Numer. Anal. 43(6), 2251–
+    2271 (2006)
+15. Dahmen, W., Kunoth, A., Vorloeper, J.: Convergence of adaptive wavelet methods for goal-
+    oriented error estimation. In: Bermudez de Castro, A., Gomez, D., Quintely, P., Salgado, P.
+    (eds.) Numerical Mathematics and Advanced Applications, pp. 39–61. Springer, Berlin (2006)
+16. Dahmen, W., Harbrecht, H., Schneider, R.: Adaptive methods for boundary integral equations.
+    Complexity and convergence estimates. Math. Comput. 76, 1243–1274 (2007)
+17. DeVore, R.A.: Nonlinear approximation. Acta Numer. 7, 51–150 (1998)
+18. Eriksson, K., Estep, D., Hansbo, P., Johnson, C.: Introduction to adaptive methods for
+    differential equations. Acta Numer. 4, 105–158 (1995)
+19. Faermann, B.: Localization of the Aronszajn-Slobodeckij norm and application to adaptive
+    boundary element methods. Part II: the three-dimensional case. Numer. Math. 92(3), 467–499
+    (2002)
+20. Feischl, M., Karkulik, M., Melenk, J.M., Praetorius, D.: Quasi-optimal convergence rate for an
+    adaptive boundary element method. SIAM J. Numer. Anal. 51(2), 1327–1348 (2013)
+21. Feischl, M., Gantner, G., Haberl, A., Praetorius, D., Führer, T.: Adaptive boundary element
+    methods for optimal convergence of point errors. Numer. Math. 132(3), 541–567 (2016)
+22. Feischl, M., Praetorius, D., van der Zee, K.G.: An abstract analysis of optimal goal-oriented
+    adaptivity. SIAM J. Numer. Anal. 54(3), 1423–1448 (2016)
+23. Gantumur, T.: An optimal adaptive wavelet method for nonsymmetric and indefinite elliptic
+    problems. J. Comput. Appl. Math. 211(1), 90–102 (2008)
+24. Gantumur, T.: Adaptive boundary element methods with convergence rates. Numer. Math. 124,
+    471–516 (2013)
+25. Gantumur, T., Stevenson, R.: Computation of singular integral operators in wavelet coordi-
+    nates. Computing 76, 77–107 (2006)
+26. Gantumur, T., Harbrecht, H., Stevenson, R.: An optimal adaptive wavelet method for elliptic
+    equations without coarsening. Math. Comput. 76, 615–629 (2007)
+27. Greengard, L., Rokhlin, V.: A fast algorithm for particle simulation. J. Comput. Phys. 73, 325–
+    348 (1987)
+28. Hackbusch, W.: A sparse matrix arithmetic based on H -matrices. Part I: Introduction to H -
+    matrices. Computing 64, 89–108 (1999)
+29. Hackbusch, W., Nowak, Z.P.: On the fast matrix multiplication in the boundary element method
+    by panel clustering. Numer. Math. 54, 463–491 (1989)
+30. Harbrecht, H., Schneider, R.: Biorthogonal wavelet bases for the boundary element method.
+    Math. Nachr. 269–270, 167–188 (2004)
+164                                                                      H. Harbrecht and M. Moor
+
+
+31. Harbrecht, H., Schneider, R.: Wavelet Galerkin schemes for boundary integral equations.
+    Implementation and quadrature. SIAM J. Sci. Comput. 27(4), 1347–1370 (2006)
+32. Harbrecht, H., Stevenson, R.: Wavelets with patchwise cancellation properties. Math. Comput.
+    75(256), 1871–1889 (2006)
+33. Harbrecht, H., Utzinger, M.: On adaptive wavelet boundary element methods. J. Comput. Math.
+    36(1), 90–109 (2018)
+34. Hsiao, G.C., Wendland, W.L.: Boundary Integral Equations. Applied Mathematical Sciences,
+    vol. 164. Springer, Berlin (2008)
+35. Huybrechs, D., Simoens, J., Vandevalle, S.: A note on wave number dependence of wavelet
+    matrix compression for integral equations with oscillatory kernel. J. Comput. Appl. Math. 172,
+    233–246 (2004)
+36. Mommer, M.S., Stevenson, R.P.: A goal-oriented adaptive finite element method with conver-
+    gence rates. SIAM J. Numer. Anal. 47(2), 861–886 (2009)
+37. Rokhlin, V.: Rapid solution of integral equations of classical potential theory. J. Comput. Phys.
+    60, 187–207 (1985)
+38. Tyrtyshnikov, E.E.: Mosaic skeleton approximation. Calcolo 33, 47–57 (1996)
+39. Utzinger, M.: An Adaptive Wavelet Method for the Solution of Boundary Integral Equations
+    in Three Dimensions. PhD thesis, Universität Basel, Switzerland (2016)
+
