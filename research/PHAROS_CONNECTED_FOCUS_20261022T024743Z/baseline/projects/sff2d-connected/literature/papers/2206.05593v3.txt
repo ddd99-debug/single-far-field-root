@@ -1,0 +1,1748 @@
+                                                     Inverse problem for a planar conductivity inclusion∗
+                                                  Doosung Choi †§           Johan Helsing‡          Sangwoo Kang§            Mikyoung Lim§
+
+                                                                                      January 23, 2023
+arXiv:2206.05593v3 [math.AP] 19 Jan 2023
+
+
+
+
+                                                                                           Abstract
+                                                     This paper concerns the inverse problem of determining a planar conductivity inclu-
+                                                 sion. Our aim is to analytically recover from the generalized polarization tensors (GPTs),
+                                                 which can be obtained from exterior measurements, a homogeneous inclusion with arbitrary
+                                                 constant conductivity. The primary outcome of recovering a homogeneous inclusion is an
+                                                 inversion formula in terms of the GPTs for conformal mapping coefficients associated with
+                                                 the inclusion. To prove the formula, we establish matrix factorizations for the GPTs.
+
+                                           AMS subject classifications. 30C35,35J05,45P05
+                                           Keywords. Inverse conductivity problem; Lipschitz domain; Conformal mapping; Generalized polarization ten-
+                                           sor
+
+
+                                           1    Introduction
+                                           The problem of determining electrical conductivity throughout a domain from boundary field
+                                           measurements is of great interest which goes back many years [19, 20, 60, 61]. It has been
+                                           extensively studied given its importance in real-life applications such as medical imaging and
+                                           nondestructive testing. For instance, we refer to [18, 22, 30, 31, 52, 59] for the uniqueness results
+                                           and to [3, 38, 43, 48, 49, 50, 53, 54, 55] for reconstruction methods. We also refer to [1, 17, 62] and
+                                           the references therein for more results. Despite the theoretical and numerical results achieved,
+                                           developing analytic inversion formulas is challenging because of the consequential nature of the
+                                           nonlinearity and complexity of the inverse problem.
+                                             As building blocks for the detection problem of a conductivity inclusion, one can use the so-
+                                           called generalized polarization tensors (GPTs), which are complex-valued matrices that generalize
+                                           the polarization tensor (PT) [6, 56]. More precisely, the GPTs are the coefficients of the multipole
+                                           expansion for the potential function that is perturbed due to the existence of the inclusion. They
+                                           can be obtained from multistatic measurements [9], where a high signal-to-noise ratio is required
+                                           for high-order terms [4]. Efficient algorithms have been developed to determine the location and
+                                              ∗
+                                                This study was supported by National Research Foundation of Korea (NRF) grant funded by the Korean
+                                           government (MSIT) (NRF-2021R1A2C1011804) and by the Swedish Research Council under contract 2021-03720.
+                                              †
+                                                Department of Mathematics, Louisiana State University, Baton Rouge, LA 70808, USA.
+                                              ‡
+                                                Centre for Mathematical Sciences, Lund University, Box 118, 221 00 Lund, Sweden (jo-
+                                           han.helsing@math.lth.se).
+                                              §
+                                                Department of Mathematical Sciences, Korea Advanced Institute of Science and Technology, Daejeon 34141,
+                                           Republic of Korea (7john@kaist.ac.kr, sangwoo.kang@kaist.ac.kr, mklim@kaist.ac.kr).
+
+
+
+                                                                                                1
+shape of inhomogeneities from the GPTs [14, 5, 6, 7, 15, 16, 24, 26] (see also [8] for the uniqueness
+result and [5, 25, 36] for other applications).
+   For the case of a planar simply connected inclusion, which is the focus of this paper, analytic
+shape recovery algorithms have been developed based on the complex analytical formulation
+for the conductivity transmission problem. The conformal mapping coefficients were explicitly
+expressed by the GPTs under the assumption that the inclusion is perfectly conducting or insu-
+lating [24, 26, 46]. However, only optimization approaches have been developed for an inclusion
+with general conductivity [12, 26]. The instances with arbitrary finite conductivity pose a specific
+complication because, unlike the inclusion with extreme conductivity, neither the Dirichlet nor
+the Neumann boundary condition is explicitly given in advance. It remains an interesting and
+open problem to generalize the inversion formula for the conformal mapping coefficients of an
+inclusion with extreme conductivity to the case of the inclusion with arbitrary finite conductivity.
+The objective of this paper is to provide a solution to this problem.
+   As the main tool, we use the concept of the Faber polynomial polarization tensors (FPTs),
+that is, the linear combinations of the GPTs with expansion coefficients defined by the Faber
+polynomials [25]. Indeed, for any simply connected domain in the complex plane, the Riemann
+mapping theorem assures the existence and uniqueness of the conformal mapping that transforms
+the exterior of a disk to the exterior of the domain. Then, this exterior conformal mapping
+generates the Faber polynomials, which form a basis for complex analytic functions in the domain.
+Recently, the FPTs were successfully applied to the asymptotic shape recovery of a conductivity
+inclusion [26] and the properties of the PT [23]. It is worth remarking that the layer potential
+operators associated with the domain admit matrix expressions with entries given by the Grunsky
+coefficients, which are expansion coefficients of the composition of the Faber polynomials and
+the exterior conformal mapping [44, 45].
+   As our main contribution, we propose a new factorization method for recovering a planar
+conductivity inclusion with arbitrary constant conductivity from the GPTs. For two semi-infinite
+matrices whose entries are scalar-valued complex contracted GPTs, we derive matrix factorization
+formulas in terms of the material parameter and conformal mapping coefficients associated with
+the inclusion. We rigorously prove that the formulas hold for either a smooth domain or a
+star-shaped domain with a Lipschitz boundary. Then, through the cancellation of the common
+factors in the two matrix factorizations, we derive an explicit inversion formula for the conformal
+mapping coefficients in terms of the GPTs and the conductivity value of the inclusion. We also
+obtain a fixed-point equation from which one can numerically compute the conductivity value.
+In conclusion, one can analytically recover the shape of an inclusion that possibly has a Lipschitz
+boundary after determining the conductivity value by a fixed-point computation. Our approach
+generalizes the shape recovery formulas for an inclusion with extreme conductivity obtained in
+[24, 26, 46] to an inclusion with arbitrary finite conductivity. Also, it significantly improves the
+asymptotic results of [7, 12, 13, 26] in that the resulting inversion formula of the shape recovery
+holds exactly rather than approximately.
+   We validate the proposed reconstruction approach with numerical experiments for inclusions
+of various shapes. To compute the GPTs, we solve a boundary integral equation involving the
+Neumann–Poincaré operator by using the Nyström discretization. For domains with corners in
+the numerical examples, we employ recursively compressed inverse preconditioning (RCIP) to
+compute the GPTs to a high degree of precision [42].
+   This paper is organized as follows. Section 2 describes the inverse problem of reconstructing
+a conductivity inclusion from exterior measurements and the concepts of the GPTs and FPTs.
+
+
+                                                 2
+Section 3 is devoted to reviewing shape recovery methods in the previous literature. In Section
+4, we establish matrix factorizations for the GPTs and derive an inversion formula. In Section
+5, we extend the proposed approach to a Lipschitz domain. We then validate our method with
+numerical examples in Section 6. We conclude with Section 7.
+
+
+2     Preliminary
+2.1   Problem formulation
+Let Ω be a simply connected, bounded domain with a Lipschitz boundary in R2 . We assume that
+∂Ω is a Jordan curve. We further assume that R2 \Ω and Ω have constant isotropic conductivities,
+                                                                          σc +σm
+respectively denoted by σm and σc , satisfying 0 < σc 6= σm < ∞. Set λ = 2(σc −σm )
+                                                                                    if not specified
+                                1
+otherwise. Note that that |λ| > 2 . Consider the conductivity transmission problem:
+                            
+                            
+                            
+                             ∆u = 0                      in R2 \ ∂Ω,
+                            
+                            
+                            u + = u −                    on ∂Ω,
+                                  ∂u   +      ∂u  −                                              (1)
+                            
+                             σm         = σc             on ∂Ω,
+                            
+                                 ∂ν          ∂ν
+                            
+                            (u − H)(x) = O(|x|−1 ) as |x| → ∞,
+
+where H is a given background potential that is entire harmonic. If there were no inclusion, the
+solution u would be H. The perturbation u − H due to the inclusion depends on the geometry
+and material property of the inclusion and can be expressed in terms of layer potentials.
+  The Neumann–Poincaré (NP) operator for ϕ ∈ L2 (∂Ω) is defined as
+                                        Z
+                    ∗                 1     hx − y, νx i
+                   K∂Ω [ϕ](x) = p.v.                     ϕ(y) dσ(y), x ∈ ∂Ω,
+                                     2π ∂Ω |x − y|2
+
+where p.v. stands for the Cauchy principal value and νx is the outward unit normal vector to
+∂Ω at x. The operator λI − K∂Ω ∗ is invertible on L2 (∂Ω) (or H −1/2 (∂Ω)) for |λ| ≥ 1/2 (see
+                                                     0            0
+[34, 47, 63]).
+  The solution u admits the multipole expansion [9]: for |x| > sup {|y| : y ∈ Ω},
+                                      X         (−1)|β| α
+                     (u − H)(x) =                      ∂ H(0)Mαβ (Ω, λ)∂ β Γ(x)                 (2)
+                                                 α!β!
+                                    |α|,|β|≥1
+
+with two-dimensional multi-indices α, β and the so-called generalized polarization tensors (GPTs)
+                                   Z
+                     Mαβ (Ω, λ) =       y β (λI − KΩ∗ )−1 [ν · ∇xα ] (y) dσ(y).
+                                      ∂Ω
+
+                                                                            1
+Here, Γ(x) is the fundamental solution to the Laplacian, i.e., Γ(x) = 2π      ln |x|. We refer the
+reader to [8] for the uniqueness of the inverse problem of determining the shape and conductivity
+value of an inclusion from the GPTs.
+  We identify x = (x1 , x2 ) ∈ R2 with z = x1 + ix2 ∈ C. We denote by ℜ{·} and ℑ{·} the real
+and imaginary parts of a complex number, respectively.
+
+
+
+                                                    3
+Definition 1 ([6]). Set Pk (z) = z k for each natural number k. For each m, n = 1, 2, . . . , we
+define the complex contracted generalized polarization tensors, which we also call the GPTs, as
+                                 Z                              
+                      (1)                              ∗ −1 ∂Pm
+                    Nmn (Ω, λ) =      Pn (z) (λI − K∂Ω )           (z) dσ(z),
+                                   ∂Ω                        ∂ν
+                                 Z                                                          (3)
+                      (2)                              ∗ −1 ∂Pm
+                    Nmn (Ω, λ) =      Pn (z) (λI − K∂Ω )           (z) dσ(z).
+                                   ∂Ω                        ∂ν
+                                                 (1) ∞                  (2) ∞
+We denote the semi-infinite matrices N(1) = Nmn m,n=1 and N(2) = Nmn m,n=1 .
+                (1)        (2)
+   The GPTs, Nmn and Nmn , are linear combinations of Mαβ , whose expansion coefficients are
+from the expansion of the complex polynomials into real polynomials. The values of the GPTs
+can be obtained from multistatic measurements [9].
+   In this paper, we consider the inverse problem of recovering the inclusion Ω and its conductivity
+                        σc +σm            (1)      (2)
+σc (equivalently, λ = 2(σ c −σm )
+                                  ) from Nmn and Nmn .
+
+2.2   Faber polynomial polarization tensors (FPTs)
+We remind the reader that Ω is a planar simply connected bounded domain. We now consider Ω
+as a domain in the complex plane C. From the Riemann mapping theorem, there uniquely exist
+γ > 0 and a conformal mapping Ψ from {w ∈ C : |w| > γ} onto C \ Ω such that
+                                                  a1    a2
+                               Ψ(w) = w + a0 +       + 2 + ··· .                            (4)
+                                                  w     w
+One can numerically compute γ and an for a given domain Ω by solving a boundary integral
+equation [45, 64].
+  As a univalent function, Ψ defines the so-called Faber polynomials {Fm }∞
+                                                                          m=1 [35], which form
+a basis for complex analytic functions in Ω, by the relation
+                                            ∞
+                                       X Fm (z)
+                            wΨ′ (w)
+                                     =          ,              z ∈ Ω, |w| > γ.                  (5)
+                            Ψ(w) − z      wm
+                                           m=0
+
+The Faber polynomials Fm are monic polynomials of degree m that are uniquely determined
+by the conformal mapping coefficients {an }0≤n≤m−1 via the recursive relation (see, for instance,
+[32])
+                                                Xm
+                   Fm+1 (z) = zFm (z) − mam −       an Fm−n (z), m ≥ 0.                       (6)
+                                                         n=0
+In particular, we have
+                  F0 (z) = 1,    F1 (z) = z − a0 ,   F2 (z) = z 2 − 2a0 z + a20 − 2a1 ,
+                  F3 (z) = z 3 − 3a0 z 2 + 3(a20 − a1 )z − a30 + 3a0 a1 − 3a2 .
+Definition 2 ([25]). For each m, n = 1, 2, . . . , we define the Faber polynomial polarization
+tensors (FPTs) as
+                                Z                              
+                    (1)                             ∗ −1 ∂Fm
+                   Fmn (Ω, λ) =      Fn (z) (λI − K∂Ω )           (z) dσ(z),
+                                  ∂Ω                        ∂ν
+                                Z                              
+                    (2)                             ∗ −1 ∂Fm
+                   Fmn (Ω, λ) =      Fn (z) (λI − K∂Ω )           (z) dσ(z).
+                                  ∂Ω                        ∂ν
+
+
+                                                     4
+                                             (1) ∞               (2) ∞
+We denote the semi-infinite matrices F(1) = Fmn m,n=1 and F(2) = Fmn m,n=1 .
+
+  We can express the Faber polynomial Fm (z) as
+                                                   m
+                                                   X
+                                        Fm (z) =         pmn z n ,                                   (7)
+                                                   n=0
+
+where for a fixed m, the coefficient pmn depends only on {ak }0≤k≤m−1 . One can easily obtain
+recursive formulas for pmn from (6). From (7) and the definition of the FPTs, it holds for each
+m, n that
+                                         Xm X n
+                                    (1)                  (1)
+                                   Fmn =        pmk pnl Nkl ,
+                                            k=1 l=1
+                                            m X
+                                              n                                                      (8)
+                                            X                    (2)
+                                    F(2)
+                                     mn =               pmk pnl Nkl .
+                                            k=1 l=1
+
+
+2.3   Grunsky coefficients
+An essential property of Fm (z) is that Fm (Ψ(w)) has only one positive order term wm . In other
+words,
+                                              X∞
+                          Fm (Ψ(w)) = w + m
+                                                  cmn w−n , |w| > γ,
+                                                   n=1
+where cmn are the so-called Grunsky coefficients. It holds that (see [32])
+
+                                 ncmn = mcnm         for all m, n ∈ N                                (9)
+
+and
+              c1m = am ,   cm1 = mam ,
+                                            m−1                  n−1
+                                            X                    X                                  (10)
+              cm(n+1) = c(m+1)n − am+n +           am−s csn −              an−s cms ,   m, n ≥ 1.
+                                             s=1                     s=1
+We can symmetrize the Grunsky coefficients as
+                                           r
+                                              n cmn
+                                    gmn =             .                                             (11)
+                                              m γ m+n
+From (9), it holds that
+                                   gmn = gnm       for all m, n ∈ N.                                (12)
+We refer the reader to [32] for more details on the Faber polynomials and to [27, 28, 29, 33, 37, 51]
+for their applications in diverse areas.
+  We denote by C (resp., G) the semi-infinite matrix given by the Grunsky coefficients (resp.,
+the symmetrized Grunsky coefficients), that is,
+                                                                             
+                          c11 c12 c13 · · ·                 g11 g12 g13 · · ·
+                                                                             
+                        c21 c22 c23 · · ·                g21 g22 g23 · · ·
+                                                                             
+                  C=                          ,    G=                        .              (13)
+                        c31 c32 c33 · · ·                g31 g32 g33 · · ·
+                                                                             
+                           ..    ..   .. . .                  .. ..    .. . .
+                            .     .    .     .                 .  .     .     .
+
+                                                    5
+From (11), it holds that
+                                                         1                    1
+                                            G = N − 2 γ −N Cγ −N N 2 ,                                   (14)
+where we set
+                                                                                                  
+                         γ ±1    0      0      ···                                1   0   0    ···
+                                                                               √ ±1            
+                      0        γ ±2    0      · · ·                        0    2    0   · · ·
+               ±N                                                  ± 12                        
+           γ        =                               ,          N          =         √ ±1       .     (15)
+                      0         0     γ ±3    · · ·                        0    0    3   · · · 
+                                                                                               
+                       ..        ..      ..    ..                              ..   ..   .. ..
+                        .         .       .        .                            .    .    .     .
+
+Similarly to equation (15), the matrix γ ±2N (resp., N and N −1 ) denotes the diagonal matrix
+whose (n, n)-entries are γ ±2n (resp., n and n−1 ).
+
+
+3     Previous studies
+We review previous studies on the shape recovery of a planar conductivity inclusion by using the
+concept of the GPTs. The first direction is to derive explicit expressions for the conformal map-
+ping coefficients of the inclusion in terms of the GPTs, assuming that the inclusion has extreme
+conductivity, that is, the inclusion is either insulating or perfectly conducting (see Subsection
+3.1). The second direction is to adopt an optimization approach for an inclusion with arbitrary
+constant conductivity (see Subsection 3.2).
+
+3.1   Conformal mapping recovery for the extreme conductivity case
+The exterior conformal mapping Ψ associated with Ω extends to the boundary of Ω as a homeo-
+morphism by the Caratheodory extension theorem [21]. In particular, Ψ gives a natural param-
+eterization for ∂Ω and, in particular, determines the shape of Ω.
+  For an inclusion with extreme conductivity, the multipole expansion of u admits an extension
+up to ∂Ω on which the Dirichlet or Neumann boundary condition is prescribed. For the case
+σc = ∞, u determines a holomorphic function U (z) satisfying u(x) = ℜ{U (z)} and, thus,
+
+                                        ℜ{U (z)} = constant on ∂Ω.
+
+For the case σc = 0, it holds that
+
+                                        ℑ{U (z)} = constant on ∂Ω.                                       (16)
+
+Using this relation, the coefficients of Ψ were explicitly expressed by the GPTs for an inclusion
+with σc = 0 [24, 46]. Similar results could be derived for the perfectly conducting case by
+considering a harmonic conjugate of u.
+  The layer potential operators associated with Ω admit infinite series expansions with respect
+to basis functions defined with Ψ [45]. For an inclusion with a C 1,α boundary, one can then solve
+the conductivity inclusion problem by using these series expansions. As an application, we can
+express the FPTs with the Grunsky coefficients as follows.
+
+
+
+
+                                                             6
+Lemma 3.1 ([25]). Let Ω have a C 1,α boundary. For each m, n, it holds that
+                                                          −2N      −2N
+                                                                           −1 
+    F(1)
+     mn  (Ω, λ) = 4πncmn +   4πn 1 − 4λ 2
+                                            C   4λ2
+                                                    I  −  γ       Cγ     C         ,
+                                                                                mn
+                                                                                  −1 
+                                                                      −2N    −2N
+    F(2)
+     mn  (Ω, λ) = 8πnλγ 2m
+                           δmn + 8πnλγ  2m
+                                             1 − 4λ 2
+                                                           4λ 2
+                                                                I − γ     Cγ     C               .
+                                                                                            mn
+
+Here, δmn is the Kronecker delta function.
+  For the case λ = ± 21 , Lemma 3.1 implies that
+                                  (1)
+                                Fm1 (Ω, λ) = 4πcm1       for m ≥ 1,                                  (17)
+                                  (2)                      (2)
+                                F11 (Ω, λ) = 8πλγ 2 ,     F21 (Ω, λ) = 0.                            (18)
+Using these relations and (10) for n = 1, one can completely recover the conformal mapping
+coefficients, where the expression formulas are much simpler than those derived in [24, 46] as
+follows.
+Theorem 3.2 ([26]). Let Ω be a simply connected, bounded C 1,α domain with σc = 0 or ∞
+(equivalently, λ = − 12 or 12 ). The exterior conformal mapping Ψ associated with Ω (see (4))
+satisfies
+                                                                   (2)
+                                         λ (2)                   N12 (Ω, λ)
+                               γ2 =       N (Ω, λ),      a0 =                   ,
+                                        2π 11                       (2)
+                                                                 2 N11 (Ω, λ)
+                                                m
+                                        λ2 X        (1)
+                               am =            pmn Nn1 (Ω, λ),      m ≥ 1,
+                                        πm n=1
+
+where pm1 , pm2 , · · · , pmm denote the coefficients of Fm (z) of Ω as defined in (7). In particular,
+                                         (2)        (1)
+each am is uniquely determined by N12 and {Nn1 }1≤n≤m .
+
+3.2   Optimization approach for the arbitrary conductivity case
+Let D be an inclusion having the conductivity σc with a C 2 boundary given by a small pertur-
+bation of D0 , that is,
+                              ∂D = {x + εf (x)ν0 (x) : x ∈ ∂D0 }                         (19)
+with a real-valued function f ∈ C 1 (∂D0 ) and a small parameter ε > 0, where ν0 is the outward
+unit normal vector to ∂D0 . It then holds that (see [12])
+              X                      X
+                  aα bβ Mαβ (D, λ) −    aα bβ Mαβ (D0 , λ)
+               α,β                        α,β
+                 σ       Z                                                                       (20)
+                      c                  ∂v − ∂u − σm ∂v − ∂u −
+            =ε          −1        f (x)           +               (x) dσ(x) + O(ε2 ),
+                     σm        ∂Ω        ∂ν   ∂ν    σ c ∂T ∂T
+where u and v are the solutions to
+                       
+                       
+                         ∆u = 0                           in D0 ∪ (R2 \ D0 ),
+                       
+                        +         −
+                       
+                       u = u                              on ∂D0 ,
+                             ∂u +       ∂u −                                                         (21)
+                       
+                         σm       = σc                    on ∂D0 ,
+                       
+                        ∂ν             ∂ν
+                       
+                       
+                          u(x) − H1 (x) = O(|x|−1 )        as |x| → ∞
+
+                                                     7
+and                      
+                         
+                          ∆v = 0                    in D0 ∪ (R2 \ D0 ),
+                         
+                              +          −
+                         
+                         σc v = σm v                on ∂D0 ,
+                            ∂v +    ∂v  −                                               (22)
+                         
+                                =                   on ∂D0 ,
+                         
+                           ∂ν      ∂ν
+                         
+                         
+                           v(x) − H2 (x) = O(|x|−1 ) as |x| → ∞
+                                           P                   P
+with entire harmonic functions H1 (x) = α aα xα and H2 (x) = β bβ xβ .
+  Iterative methods have been developed for approximating the shape of an inclusion Ω by
+adopting an optimization approach, where the cost function for a test domain D has the form
+(with a fixed positive integer K) [7, 12]
+                                                                                         2
+                        1     X         X                          X
+                 J[D] =                       aα bβ Mαβ (D, λ) −         aα bβ Mαβ (Ω, λ) .
+                        2
+                            |α|+|β|≤K   α,β                        α,β
+
+Equation (20) provides the shape derivative for the cost function.
+   If D0 is a disk, one can simply solve (21) and (22) and, by rewriting (20), derive asymptotic
+formulas for the Fourier coefficients of the shape perturbation function f as elementary functions
+of the GPTs (see [11]). By using the asymptotic formulas for f , one can non-iteratively approx-
+imate an inclusion Ω by considering it as a small perturbation of an equivalent disk, where we
+set D0 as the equivalent ellipse and f as the perturbation from ∂D0 to ∂Ω.
+   If D0 is an ellipse, the integral formula in (20) is too complicated in Cartesian coordinates
+to find an explicit analytic form. In [26], the curvilinear orthogonal coordinates and the Faber
+polynomials associated with the ellipse were successfully employed to derive explicit asymptotic
+formulas for the integral in (20). These asymptotic formulas (by taking D0 as an equivalent
+ellipse) allow us to non-iteratively approximate an inclusion with arbitrary conductivity of general
+shape, including a straight or asymmetric shape (see [26] for the details).
+
+
+4     Reconstruction of a smooth inclusion
+For an inclusion with arbitrary constant conductivity, the boundary value of u in (1) is no longer
+explicit. Thus, it is a challenge to generalize Theorem 3.2 to the arbitrary constant conductivity
+case. In this section, we derive factorization formulas for two semi-infinite matrices whose entries
+are scalar-valued complex contracted GPTs and use the formulas to provide an answer to this
+problem as the primary conclusion of this paper.
+
+4.1   Matrix factorizations for the GPTs
+We denote by I the semi-infinite identity matrix. From (14), it holds that
+                                                    1                     1
+                  4λ2 I − γ −2N Cγ −2N C = γ −N N 2 4λ2 I − GG γ N N − 2 .
+Lemma 3.1 and (14) lead to matrix factorizations for the FPTs.
+Lemma 4.1. Let Ω have a C 1,α boundary. The FPTs of Ω admit the matrix factorizations
+                               1
+                                    h                        −1 i 1 N
+               F(1) = 4π γ N N 2 G I + (1 − 4λ2 ) 4λ2 I − GG      N2γ ,
+                                 1
+                                   h                        −1 i   1
+                                                                                      (23)
+               F(2) = 8πλ γ N N 2 I + (1 − 4λ2 ) 4λ2 I − GG       N 2 γN .
+
+                                                     8
+   From the relations of the GPTs and FPTs, we can then obtain matrix factorizations for the
+GPTs. Set P = (pmn )∞ m,n=1 with pmn given by (7). We can rewrite relations (8) in matrix form
+as
+                                      F(1) = P N(1) P T ,
+                                                                                           (24)
+                                      F(2) = P N(2) P T ,
+where P and P T denote the conjugate and transpose matrices of P , respectively. From (6), one
+can easily find that, for each m ≥ 1,
+
+              pmm = 1,     p(m+1)m = −(m + 1)a0 ,          pmn = 0 for all n ≥ m + 1.        (25)
+
+Indeed,                                                                
+                                          1            0      0   ···
+                                                                      
+                                  −2a0      1   0                · · ·
+                                                                      
+                              P = 2                                   .                    (26)
+                                 3a0 − 3a1 −3a0 1                · · ·
+                                                                      
+                                      ..     ..  ..               ..
+                                       .      .   .                  .
+Hence, P is lower triangular and invertible. Similarly, P and P T are invertible. From Lemma
+4.1 and (24), we have the following theorem.
+Theorem 4.2. Let Ω have a C 1,α boundary. The GPTs of Ω admit the matrix factorizations
+                              1
+                                  h                        −1 i 1 N T −1
+         N(1) = 4π P −1 γ N N 2 G I + (1 − 4λ2 ) 4λ2 I − GG      N 2 γ (P ) ,        (27)
+                                  h                        −1 i
+                      −1        1                                  1
+         N(2) = 8πλ P γ N N 2 I + (1 − 4λ2 ) 4λ2 I − GG          N 2 γ N (P T )−1 .  (28)
+
+  We note that the GPTs are expressed in terms of the exterior conformal mapping and the
+conductivity value of the inclusion. The matrix factorizations (27) and (28) have one common
+factor depending on λ, which satisfies
+                                           −1                         −1
+                  I + (1 − 4λ2 ) 4λ2 I − GG    = I − GG 4λ2 I − GG          .            (29)
+
+  In the instance that λ = ± 21 (that is, the insulating or perfectly conducting case), the common
+factor (29) is the identity matrix. It then follows the explicit expressions of the conformal
+mapping coefficients of Ω in Theorem 3.2. If λ 6= ± 21 , it becomes more complicated to derive
+explicit formulas for the shape of the inclusion from (27) and (28).
+
+4.2    Inversion formula
+Our main idea to eliminate the common factor (29) between N(1) and N(2) is to consider
+                                                      −1
+                                  N(1/2) := N(1) N(2)     .
+
+We modify N(1) and N(2) as
+                             e (1) = N(1/2) M N(2) ,
+                             N                             e (2) := M N(2)
+                                                           N                                 (30)
+
+with                                                            −1
+                       M = I − N(1/2) N(1/2) I − 4λ2 N(1/2) N(1/2)     .
+
+                                                 9
+    e (1)
+Let N         e (2)
+      mn and Nmn denote the (m, n)-component of N
+                                                       e (1) and N
+                                                                 e (2) , respectively. If λ = ± 1 , then
+                                                                                                2
+M = I and N e (j) = N(j) , j = 1, 2. For N
+                                         e (2) , the same expression of N(2) in (28) with extreme
+conductivity holds except the constant multiplication as follows.
+Lemma 4.3. For arbitrary constant σc satisfying 0 < σc 6= σm < ∞, it holds that
+
+                                   e (2) = 2π P −1 γ 2N N (P T )−1 .
+                                   N
+                                            λ
+Proof. By combining (27) and (28), we obtain
+                                                1        1
+                N(1/2) = (2λ)−1 P −1 γ N N 2 G N − 2 γ −N P = (2λ)−1 P −1 C γ −2N P                (31)
+
+and, thus,
+                                               1                   −1         1
+                               G = 2λ N − 2 γ −N P N(1/2) P             γN N 2 .                   (32)
+It then follows that
+                                           1                              −1 N     1
+                          GG = 4λ2 N − 2 γ −N P N(1/2) N(1/2) P             γ N 2.                 (33)
+Substituting (33) into (28) (also using (29)), we derive
+                      −1      1                       −1 1 N T −1
+         N(2) =8πλ P γ N N 2 I − GG 4λ2 I − GG            N 2 γ (P )
+                2π                                       −1
+                                                                 −1       1
+              =     I − 4λ2 N(1/2) N(1/2) I − N(1/2) N(1/2)     P γ 2N (N 2 )2 (P T )−1 .
+                 λ
+This completes the proof.                                                                            ✷
+
+  We now generalize the formula for the extreme conductivity case in Theorem 3.2 to the ar-
+                                      e (2) . If the GPTs of the inclusion are fully given, we can
+bitrary conductivity case in terms of N
+recover the exterior conformal mapping of the inclusion.
+Theorem 4.4. Let Ω be a simply connected, planar C 1,α domain with arbitrary constant con-
+                                                            σc +σm
+ductivity σc satisfying 0 < σc 6= σm < ∞ (that is, λ = 2(σ    c −σm )
+                                                                      is an arbitrary real number
+                 1
+satisfying |λ| > ). Let Ne =N
+                          (j)  e (Ω, λ), j = 1, 2, be given by (30). Then,
+                                 (j)
+                 2
+
+   (a) λ satisfies the implicit equation
+
+                                          e (2) N
+                                          N     e (2) − Ne (2) N
+                                                               e (2)
+                                            11    22       12    21
+                                      λ=π                          , and                         (34)
+                                                    e (2) 3
+                                                    N11
+
+   (b) the exterior conformal mapping coefficients associated with Ω satisfy the explicit formulas
+
+                                         λ e (2)                      e (2) (Ω, λ)
+                                                                      N
+                                     2
+                                    γ =    N (Ω, λ),             a0 = 12           ,
+                                        2π 11                         e (2) (Ω, λ)
+                                                                     2N     11
+                                                    m
+                                                                                                   (35)
+                                               λ2   X
+                                   am =                     e (1) (Ω, λ),
+                                                        pmn N                m ≥ 1,
+                                                              n1
+                                           πm n=1
+
+        where pm1 , pm2 , · · · , pmm denote the coefficients of Fm (z) of Ω as defined in (7). In
+        particular, each am is uniquely determined by λ, N   e (2) and {N
+                                                                        e (1) }1≤n≤m .
+                                                               12         n1
+
+
+                                                        10
+Proof. From Lemma 4.3, we have
+                                                 λ e (2) T −1
+                                     γ 2N =        PN P N .                                  (36)
+                                                2π
+From (25) and (36), we compute the (1, 1)- and (1, 2)-elements of γ 2N :
+                                   λ e (2)
+                    γ 2 = γ 2N 11 =    N ,                                                   (37)
+                                    2π 11
+                                   λ  e (2) T   λ e (2)  λ
+                     0 = γ 2N 12 =      P N P 12 =    N12 −       e (2) ,
+                                                               a0 N 11
+                                    4π             4π       2π
+and this implies that
+                                                   Ne (2)
+                                               a0 = 12    .                                  (38)
+                                                    e (2)
+                                                   2N    11
+Let us continue to find am . We now substitute (36) into (31) and get
+
+                                           λ2          e (2) P T N −1 .
+                                   C=         P N(1/2) N
+                                           π
+From (10), we obtain
+                                   m
+                         cm1   λ2 X      
+                                                 e (2)
+                                                       
+                    am =     =        pmn N(1/2) N       n1
+                                                                     for each m ≥ 1.
+                          m    πm n=1
+
+  For the constraint equation of λ, we compute the (2, 2)-element of (36) by using (25), (37),
+and (38):
+
+                    λ2 e (2) 2  2N 
+                       N       = γ
+                   4π 2 11             22
+                                  λ  e (2) T 
+                               =     P N P 22
+                                 4π
+                                  λ         e (2) − 2a0 N           e (2) + N
+                                                         e (2) − 2a0 N       e (2)
+                                                                                   
+                               =      4a0 a0 N 11          21          12      22
+                                 4π                      !
+                                  λ e (2) N    e (2) (2)
+                                                 12 e
+                               =      N22 − (2) N21 .
+                                 4π            e
+                                               N 11
+
+Since λ is nonzero, we finally get (34).                                                       ✷
+
+   We note that the modified GPTs are defined by using λ as well as the GPTs. The right-hand
+side of (34) also depends on λ. We can numerically find the value of λ by an iterative algorithm
+as will be shown in Section 6. Then, the conformal radius γ and the coefficients am follow from
+e (1) , N
+N       e (2) and the computed value of λ.
+
+Remark 1. According to Theorem 4.4, when the inclusion has finite conductivity, we need to
+know all the values of the GPTs to find am for a fixed m. However, if the conductivity is extreme,
+i.e., σc = 0 or ∞, we only need the GPTs of finitely many indices as in Theorem 3.2.
+
+
+                                                    11
+5     Extension to a Lipschitz inclusion
+We now generalize Theorems 4.2 and 4.4 to Lipschitz domains that satisfy the following shrinkable
+property with s = a0 .
+
+Definition 3 (Star-shaped domain). A set D ⊂ R2 is called a star-shaped domain with respect
+to a point s0 ∈ D if µ(D − s0 ) + s0 ⋐ D for all µ ∈ [0, 1).
+
+  For a closed Jordan curve Γ in C, we say that Γ is smooth if it admits a parameterization
+z(t) : [0, 2π) → C such that z ′ (t) is continuous and 6= 0, following the definition in [58, Chapter
+3.2]. A piecewise smooth Jordan curve without cusps is quasiconformal (refer to [2] and [58,
+Chapter 5.4] for the characterization of a quasiconformal curve). According to [57, Theorem
+9.14], it holds that kGkl2 →l2 ≤ κ for some κ ∈ [0, 1) if and only if ∂Ω is quasiconformal. In
+particular, the matrix 4λ2 I − GG is invertible for all |λ| ≥ 12 .
+  The following theorems are the main results in this section. We provide the proof of Theorem
+5.1 at the end of Subsection 5.2.
+
+Theorem 5.1 (Factorizations of the GPTs for a Lipschitz inclusion). Let Ω ⊂ R2 be a simply
+connected, bounded, and Lipschitz domain with arbitrary constant conductivity σc satisfying 0 <
+σc 6= σm < ∞, where ∂Ω is a piecewise smooth Jordan curve without cusps. Assume that Ω
+is a star-shaped domain with respect to a0 , where a0 is the constant coefficient of the conformal
+mapping Ψ corresponding to Ω. Then the GPTs of Ω admit the matrix factorizations (27) and
+(28).
+
+  In view of the derivation of (34) and (35), Theorem 5.1 directly leads to the following result
+for a Lipschitz inclusion.
+
+Theorem 5.2. Under the same assumptions for Ω as in Theorem 5.1, the shape recovery for-
+mulas (34) and (35) in Theorem 4.4 hold.
+
+5.1    Shape monotonicity of the GPTs
+Harmonic combinations of the GPTs admit shape monotonicity:
+
+Lemma 5.3 ([10]). Let Ω′ (P  Ω and J be a finite multi-index set. Let aα be real-valued constant
+coefficients such that h(x) = α∈J aα xα is a harmonic polynomial. Then, we have
+                    X                           X                                  1
+                           aα aβ Mαβ (Ω, λ) >           aα aβ Mαβ (Ω′ , λ)   if λ > ,           (39)
+                                                                                   2
+                   α,β∈J                        α,β∈J
+                    X                           X                                    1
+                           aα aβ Mαβ (Ω, λ) <           aα aβ Mαβ (Ω′ , λ)   if λ < − .         (40)
+                                                                                     2
+                   α,β∈J                        α,β∈J
+
+  The following monotonicity property of the FPTs will be essentially used to prove Theorem
+5.1 in Subsection 5.2.
+
+
+
+
+                                                    12
+Lemma 5.4. The linear combinations of the FPTs
+                        n                                  o        n                o
+            A(±1)
+             mn   := Re  F (1)
+                           mm   + F (1)
+                                    nn  +  F (2)
+                                             mm    + F (2)
+                                                       nn     ± 2Re   F (1)
+                                                                        mn   + F (2)
+                                                                                 mn ,
+                        n                                     o       n                 o
+            A(±2)
+             mn   := Re  −F  (1)
+                             mm   −  F (1)
+                                       nn  +  F (2)
+                                                mm  +   F (2)
+                                                          nn    ∓ 2Re    F (1)
+                                                                           mn  −  F (2)
+                                                                                    mn ,
+                        n                                  o        n                o             (41)
+            A(±3)
+             mn   := Re  F (1)
+                           mm   − F (1)
+                                    nn  +  F (2)
+                                             mm    + F (2)
+                                                       nn     ∓ 2Im   F (1)
+                                                                        mn   + F (2)
+                                                                                 mn ,
+                        n                                     o       n                 o
+            A(±4)
+             mn   := Re  −F  (1)
+                             mm   +  F (1)
+                                       nn  +  F (2)
+                                                mm  +   F (2)
+                                                          nn    ± 2Im    F (1)
+                                                                           mn  −  F (2)
+                                                                                    mn
+
+have increasing and decreasing monotonicity with respect to the domain if λ > 21 and λ < − 12 ,
+respectively.
+Proof. From the definition of the FPTs and the symmetry of the GPTs, we obtain
+                    n                               o       n               o
+                Re F(1)mm  +  F (1)
+                                nn  + F (2)
+                                        mm  + F (2)
+                                                nn    ± 2Re   F (1)
+                                                                mn  + F (2)
+                                                                        mn
+                     Z                                                       
+                                                     ∗ −1    ∂
+                 =2       Re {Fm ± Fn } (λI − K∂Ω )             Re {Fm ± Fn } dσ.
+                       ∂Ω                                   ∂ν
+                                                                                     (1)    (1)   (2)
+From Lemma 5.3 with h = Re{Fm ± Fn }, we have the monotonicity for Re{Fmm + Fnn + Fmm +
+ (2)         (1)     (2)
+Fnn } ± 2Re{Fmn + Fmn }. Similarly, by applying Lemma 5.3 with h = Im{Fm ± Fn }, Re{Fm ±
+iFn }, Im{Fm ± iFn }, we complete the proof.                                          ✷
+
+
+5.2    Proof of matrix factorizations for a Lipschitz inclusion
+For ǫ > 0, we define
+
+                          ∂Ωǫ : = {Ψ(w) : |w| = γǫ }         with γǫ = γ(1 + ǫ),
+
+where Ψ is given by (4). Since Ψ is conformal in {w : |w| > γ}, Ωǫ is an analytic domain and
+Ω ⊂ Ωǫ . We now consider the scaled domain
+
+                           Ωδ := (1 − δ)(Ω − a0 ) + a0 ⋐ Ω for δ ∈ (0, 1),                         (42)
+
+where the subset relation holds due to the star-shaped condition for Ω. The exterior conformal
+mapping of Ωδ is
+                                             aδ    aδ
+                        Ψδ (w) = w + a0 + 1 + 22 + · · · for |w| ≥ γ δ                     (43)
+                                              w    w
+with γ δ = (1 − δ)γ and aδn = (1 − δ)n+1 an . For any ǫ > 0, we then set
+                                
+                       ∂Ωδǫ : = Ψδ (w) : |w| = γǫδ    with γǫδ = γ δ (1 + ǫ).              (44)
+
+Note that Ωǫ and Ωδǫ are simply connected analytic domains and that
+
+                                          Ωδǫ = (Ωδ )ǫ = (Ωǫ )δ .
+
+  For a fixed δ ∈ (0, 1), it follows from (42) that (see Figure 1)
+
+                            Ωδǫ ( Ω ( Ωǫ     for a sufficiently small ǫ > 0,                       (45)
+                                 Ωǫ ↓ Ω and       Ωδǫ ↓ Ωδ             +
+                                                               as ǫ → 0 .                          (46)
+
+
+                                                    13
+Figure 1: The blue, black, and red curves indicate ∂Ωδǫ , ∂Ω, and ∂Ωǫ for a cap-shaped domain
+Ω, respectively, where Ω is a star-shaped domain with respect to a0 .
+
+
+  Since Ωǫ is an analytic domain, (23) holds for Ωǫ , that is,
+                                       1
+                                             h                          −1 i 1 N
+               (1)                N                     2     2
+              F (Ωǫ , λ) = 4π γǫ N Gǫ I + (1 − 4λ ) 4λ I − Gǫ Gǫ
+                                       2                                      N 2 γǫ ,
+                                         1
+                                           h                           −1 i   1
+                                                                                                (47)
+              F(2) (Ωǫ , λ) = 8πλ γǫN N 2 I + (1 − 4λ2 ) 4λ2 I − Gǫ Gǫ       N 2 γǫN .
+
+Here, Gǫ is defined by (11) and (13) with γ replaced by γǫ . In other words,
+
+                                       Gǫ = (1 + ǫ)−N G (1 + ǫ)−N .                             (48)
+
+  One can easily find that rescaling and shifting of a domain do not change G. Namely,
+
+                                                  G(Ωδ ) = G(Ω).                                (49)
+
+Since G(Ωδǫ ) is generated by the conformal mapping of Ωδ with γǫδ = γ δ (1 + ǫ) instead of γ δ , one
+can easily find that
+                                      G(Ωδǫ ) = G(Ωǫ ) = Gǫ .
+Therefore, from (23), we have
+                                                                −1  1
+                                           1
+           F(1)
+                  (Ωδǫ , λ) = 4π (γǫδ )N N 2 Gǫ          2   2
+                                       I + (1 − 4λ ) 4λ I − Gǫ Gǫ      N 2 (γǫδ )N ,
+                                                              −1  1                         (50)
+                                   1
+                              δ N
+             (2) δ                               2     2
+           F (Ωǫ , λ) = 8πλ (γǫ ) N I + (1 − 4λ ) 4λ I − Gǫ Gǫ
+                                   2                                 N 2 (γǫδ )N ,
+
+where the only difference from (47) and (50) is that (γǫδ )N is used instead of γǫN .
+  From (47), (50) and the fact that γǫδ = (1 − δ)γǫ , the components of the FPTs of Ωδǫ converge
+to those of Ωǫ as δ → 0+ when ǫ > 0 is fixed. In other words, we have the following lemma.
+
+Lemma 5.5. For each fixed ǫ, we have
+
+                               lim F(j)  δ         (j)
+                                    mn (Ωǫ , λ) = Fmn (Ωǫ , λ)           for j = 1, 2.          (51)
+                               δ→0+
+
+                                                                   (1)                   (2)
+  In the following, we investigate the convergence of Fmn (Ωǫ , λ) and Fmn (Ωǫ , λ) as ǫ goes to 0
+(see Proposition 5.8). This is much more difficult to prove than Lemma 5.5. We start with a
+general property of a semi-infinite matrix.
+
+
+                                                       14
+                                                                                         P
+  Let l2 (C) denote the vector space consisting of all complex sequences (xm ) satisfying ∞         2
+                                                                                           m=1 |xm | <
+∞. We can interpret a semi-infinite matrix, namely T = (tmn ), as a linear operator from l2 (C)
+to l2 (C) given by
+                                                          ∞
+                                                          X                              N
+                                                                                         X
+                   (xm ) 7−→ (ym ) with ym =                    tmn xn = lim                   tmn xn ,        (52)
+                                                                                N →∞
+                                                          n=1                            n=1
+
+assuming that the sequence of partial sums converges for each m and that (ym ) ∈ l2 (C). We
+denote by kT k the operator norm of T on l2 (C), that is,
+
+                                    kT k = kT kl2 →l2 = sup kT xk .
+                                                              kxk=1
+
+Assume that kT k < ∞. We put xn = δnk to obtain
+
+                                                ∞ X
+                                                  ∞                   2        ∞
+                              2
+                                                X                              X
+                          kT k =      sup                  tmn xn          ≥         |tmk |2 .
+                                    k(xn )k=1 m=1 n=1                          m=1
+
+Let T ∗ denote the adjoint operator of T . Then, T ∗ = (smn )∞
+                                                             m,n=1 with smn = tnm and kT k =
+kT ∗ k. By applying the above inequality to T ∗ , we have
+                   ∞
+                   X                                  ∞
+                                                      X
+                             2         2
+                         |tmk | ≤ kT k       and           |tkm |2 ≤ kT k2               for each k.           (53)
+                   m=1                              m=1
+
+  The Grunsky coefficients satisfy that (see, for instance, [32, Chapter 4.5])
+
+                                  ∞ X
+                                    ∞       r                    2         ∞
+                                  X             n cmn                      X
+                                                        xm           ≤          |xm |2                         (54)
+                                  n=1 m=1
+                                                m γ m+n                   m=1
+
+for all complex sequences (xm ). From (11) and the symmetry of G, we then have
+
+                                   ∞ X
+                                     ∞                2                    ∞ X
+                                                                             ∞                      2
+                                   X                                       X
+               kGk2 =      sup               gmn xn       =      sup                      gnm xn        ≤ 1.
+                         k(xn )k=1 m=1 n=1                    k(xn )k=1 m=1 n=1
+
+
+Assuming that ∂Ω is a piecewise smooth Jordan curve without cusps, we have (see [57, Theorem
+9.14])
+                                  kGk ≤ κ for some κ < 1.                                (55)
+  We now consider the operator Gǫ (see (48)) as follows.
+
+Lemma 5.6. For all ǫ > 0 and |λ| ≥ 21 , we have
+
+                                                kGǫ k ≤ kGk
+
+and                                                                                  −1
+                               −1                                   −1
+                     4λ2 I − GG    ,            4λ2 I − Gǫ Gǫ              ≤ 1 − kGk2     .
+
+
+
+                                                      15
+Proof. From (48), it is straightforward to find that
+                                                                                        2
+                    kGǫ k = (1 + ǫ)−N G (1 + ǫ)−N ≤ (1 + ǫ)−N                               kGk ≤ kGk .              (56)
+From the assumption |λ| ≥ 21 and (56), we derive
+                                              ∞            n    ∞
+                                −1        1 X 1               X                      −1
+               4λ2 I − Gǫ Gǫ          ≤     2      2
+                                                     Gǫ Gǫ   ≤     kGǫ k2n ≤ 1 − kGk2     .
+                                          4λ n=0 4λ            n=0
+                                             −1
+Similarly, we have boundedness for 4λ2 I − GG    .                                                                    ✷
+
+                                                                                            (1)                (2)
+   The following lemma is essential in proving the convergence of Fmn (Ωǫ , λ) and Fmn (Ωǫ , λ) as
+ǫ tends to zero.
+Lemma 5.7. Let X = (xmn )∞                      ∞
+                           m,n=1 and Y = (ymn )m,n=1 be semi-infinite matrices depending on
+ǫ. Assume that X, Y are uniformly bounded with respect to ǫ, i.e., kXk , kY k ≤ M < ∞ for
+some constant M independent of ǫ. Then, the (m, n)-component of X(Gǫ − G)Y satisfies that
+                                         
+                        lim X(Gǫ − G)Y mn = 0 for each m, n.
+                                ǫ→0+
+Proof. Fix m, n ∈ N. We have
+                    
+          X(Gǫ − G)Y mn
+         ∞ X
+         X ∞              h               i
+     =             xmk gkl (1 + ǫ)−k−l − 1 yln
+         k=1 l=1
+         ∞ X
+         X ∞                 h                                     i
+     =             xmk gkl     (1 + ǫ)−k − 1 (1 + ǫ)−l + (1 + ǫ)−l − 1 yln
+         k=1 l=1
+       ∞ 
+       X                   ∞
+                            X                     ∞
+                                                  X     ∞
+                                                        X                 
+     ≤    (1 + ǫ)−k − 1 xmk   gkl (1 + ǫ)−l yln +   xmk   gkl (1 + ǫ)−l − 1 yln
+         k=1                              l=1                              k=1        l=1
+     = : S1 + S2 .
+It is sufficient to show that S1 , S2 → 0 as ǫ → 0+ .
+   From the Cauchy-Schwarz inequality and (54), we have
+
+                        ∞ 
+                                                   !1  ∞ ∞                   1
+                                                                             2 2
+                        X                        2 2  X X
+                 S1 ≤         (1 + ǫ)−k − 1 xmk            gkl (1 + ǫ)−l yln 
+                          k=1                                              k=1 l=1
+
+                          ∞
+                                                                      !1   ∞
+                                                                                                      !1
+                          X                                           2   X                      2    2
+                                                  −k 2            2                    −l
+                    ≤           1 − (1 + ǫ)              |xmk |                  (1 + ǫ) yln               .         (57)
+                          k=1                                              l=1
+
+It then follows from (53) that
+                 X∞                2          ∞
+                                                X
+                                             2
+                      1 − (1 + ǫ)−k
+                                       |xmk | ≤   |xmk |2 ≤ kXk2 ≤ M 2 ,
+                   k=1                                        k=1
+                   ∞
+                   X                              ∞
+                                                  X
+                                          2
+                         (1 + ǫ)−l yln        ≤         |yln |2 ≤ kY k2 ≤ M 2        independent of ǫ.
+                   l=1                            l=1
+
+
+                                                              16
+Applying the dominated convergence theorem, we obtain
+                  ∞ 
+                  X                       2               ∞
+                                                           X                            2
+            lim         1 − (1 + ǫ)−k          |xmk |2 =            lim     1 − (1 + ǫ)−k |xmk |2 = 0.              (58)
+           ǫ→0+                                                     ǫ→0+
+                  k=1                                      k=1
+
+From (57) and (58), S1 converges to 0 as ǫ → 0+ .
+  Similarly, we derive
+                            ∞
+                            X           ∞
+                                        X                     
+                    S2 =          xmk         gkl (1 + ǫ)−l − 1 yln
+                            k=1         l=1
+                                           !1  ∞ ∞                       1
+                                                                         2 2
+                             ∞
+                             X              2   X X                 
+                        ≤          |xmk |2         gkl (1 + ǫ)−l − 1 yln 
+                             k=1                  k=1 l=1
+
+                              ∞ 
+                                                                           !1
+                              X               2                             2
+
+                        ≤ kXk    1 − (1 + ǫ)−l |yln |2                           → 0 as ǫ → 0+ .                    (59)
+                                    l=1
+
+This completes the proof.                                                                                            ✷
+
+Proposition 5.8. As ǫ tends to zero, the right-hand sides of (47) converge to the formulas with
+γ in the place of γǫ , that is, for each m, n,
+                                 h          1
+                                                 h                      −1 i 1 N i
+                                        N
+           lim F(1)
+                 mn  (Ω ǫ , λ) =   4π γ   N                 2    2
+                                            2 G I + (1 − 4λ ) 4λ I − GG      N2γ        ,
+          ǫ→0+                                                                      mn
+                                 h            1
+                                                h                      −1 i 1 N i         (60)
+                                         N
+           lim F(2)
+                 mn (Ωǫ , λ) = 8πλ γ N
+                                                           2    2
+                                              2 I + (1 − 4λ ) 4λ I − GG      N2γ      .
+          ǫ→0+                                                                                     mn
+
+                    1       1                        1          1                                             (1)
+Proof. Since γǫN N 2 Gǫ N 2 γǫN = C = γ N N 2 GN 2 γ N , we cancel out the first term of Fmn and
+get
+                                     h                                    
+                              N   1                           −1 i 1 N
+      F(1)
+       mn  (Ω ǫ , λ) −   4π γ   N                2       2
+                                  2 G I + (1 − 4λ ) 4λ I − GG       N  2 γ
+
+                                                                             mn
+                                   h                      i        h                     
+         √                2     m+n        2
+                                                       −1      m+n        2
+                                                                                    −1 i
+    = 4π mn (1 − 4λ ) γǫ              Gǫ 4λ I − Gǫ Gǫ        −γ       G 4λ I − GG           .
+                                                                      mn                                 mn
+
+We then have
+                         h                −1 i           h              −1 i
+                   γǫm+n Gǫ 4λ2 I − Gǫ Gǫ          − γ m+n G 4λ2 I − GG
+                                                mn                             mn
+                         h                       −1 i
+                     m+n               2
+                 = γǫ     (Gǫ − G) 4λ I − Gǫ Gǫ
+                                                       mn
+                         h                −1                        −1 i
+                     m+n        2
+                 + γǫ      G 4λ I − Gǫ Gǫ     (Gǫ − G) Gǫ 4λ2 I − GG
+                                                                           mn
+                         h                −1                       −1 i
+                     m+n        2                            2
+                 + γǫ      G 4λ I − Gǫ Gǫ     G (Gǫ − G) 4λ I − GG
+                                                                          mn
+                                   h              −1 i
+                      m+n     m+n         2
+                 + γǫ      −γ         G 4λ I − GG          .
+                                                                       mn
+
+From Lemma 5.6 and Lemma 5.7, this term converges to 0 as ǫ → 0+ .
+
+                                                           17
+  Similarly, it holds that
+                                 h                                 
+          (2)                 N 1
+                                            2    2
+                                                          −1 i 1 N
+        Fmn (Ωǫ , λ) − 8πλ γ N 2 I + (1 − 4λ ) 4λ I − GG       N2γ
+                                                                      mn
+              √                 
+     = 8πλ mn γǫm+n − γ m+n
+                                 h                                                            
+              √                                −1 i           h         −1 i
+      + 8πλ mn (1 − 4λ ) γǫm+n 4λ2 I − Gǫ Gǫ
+                           2
+                                                      − γ m+n 4λ2 I − GG                           .
+                                                          mn                              mn
+
+The first term converges to 0 as ǫ → 0+ . The second terms satisfies
+                          h               −1 i             h         −1 i
+                    γǫm+n 4λ2 I − Gǫ Gǫ            − γ m+n 4λ2 I − GG
+                                                mn                          mn
+                       m+n     m+n
+                                    h    2
+                                                    −1 i
+                  = γǫ      −γ         4λ I − GG
+                                                          mn
+                          h               −1                         −1 i
+                      m+n      2
+                  + γǫ       4λ I − Gǫ Gǫ      Gǫ (Gǫ − G) 4λ2 I − GG
+                                                                            mn
+                          h               −1                        −1 i
+                      m+n      2                              2
+                  + γǫ       4λ I − Gǫ Gǫ      (Gǫ − G) G 4λ I − GG          .
+                                                                               mn
+
+From Lemma 5.6 and Lemma 5.7, this term converges to 0 as ǫ → 0+ . Hence, we prove the
+proposition.                                                                        ✷
+
+  Let δ ∈ (0, 1) be fixed. By applying Proposition 5.8 to Ωδǫ and using (49), we have
+                            h             1
+                                               h                        −1 i 1 δ N i
+        lim F(1)
+              mn (Ωδǫ , λ) = 4π (γ δ )N N 2 G I + (1 − 4λ2 ) 4λ2 I − GG      N 2 (γ )          ,
+       ǫ→0+                                                                                mn
+                            h               1
+                                              h                        −1 i   1
+                                                                                         i
+                                     δ N
+        lim F(2)    δ
+              mn (Ωǫ , λ) = 8πλ (γ ) N
+                                                         2    2
+                                            2 I + (1 − 4λ ) 4λ I − GG        N 2 (γ δ )N     .
+       ǫ→0+                                                                               mn
+
+                                                               (j)
+Because of γ δ = (1−δ)γ, one can easily find that limǫ→0+ Fmn (Ωδǫ , λ) converges to the right-hand
+sides of the equations in (60) as δ → 0+ . In view of Lemma 5.5 and Proposition 5.8, we conclude
+that
+
+         lim lim F(j)  δ             (j)                    (j)  δ
+                  mn (Ωǫ , λ) = lim Fmn (Ωǫ , λ) = lim lim Fmn (Ωǫ , λ)          for j = 1, 2.         (61)
+         ǫ→0+ δ→0+                  ǫ→0+                δ→0+ ǫ→0+
+
+
+Proof of Theorem 5.1. From (24) and the fact that P is invertible, it is sufficient to prove
+that the FPTs of Ω satisfy (23) under the same assumptions as in Theorem 5.1.
+  Fix indices m, n. Assume that λ > 21 . As in Lemma 5.4, we set
+                            n                              o       n               o
+                A(+1)
+                  mn  =  Re  F (1)
+                               mm  + F (1)
+                                       nn  + F (2)
+                                               mm  + F (2)
+                                                       nn    + 2Re   F (1)
+                                                                       mn  + F (2)
+                                                                               mn .
+
+
+From (61), it holds that
+
+                              lim A(1)                    (1)  δ
+                                   mn (Ωǫ , λ) = lim lim Amn (Ωǫ , λ).                                 (62)
+                             ǫ→0+                 δ→0+ ǫ→0+
+
+From Lemma 5.4 and the fact that Ω ( Ωǫ for ǫ > 0, we have
+
+                                    lim A(1)           (1)
+                                         mn (Ωǫ , λ) ≥Amn (Ω, λ)                                       (63)
+                                    ǫ→0+
+
+
+                                                  18
+                                                            (1)
+On the other hand, (45) and the monotonicity of Amn imply that
+
+                       lim A(1)  δ         (1)
+                            mn (Ωǫ , λ) ≤ Amn (Ω, λ) for each fixed δ ∈ (0, 1).
+                     ǫ→0+
+
+Therefore, we derive
+                                 lim lim A(1)  δ         (1)
+                                          mn (Ωǫ , λ) ≤ Amn (Ω, λ).
+                                δ→0+ ǫ→0+
+
+By applying this relation to (62) and (63), we conclude that
+
+                                    A(1)              (1)
+                                     mn (Ω, λ) = lim Amn (Ωǫ , λ).
+                                                   ǫ→0+
+
+One can also prove this relation for λ < − 21 .
+                                                 (−1)             (±j)                      (1)    (2)
+  Furthermore, similar relations hold for Amn and Amn , j = 2, 3, 4. Note that Fnm and Fnm
+                            (±j)
+are linear combinations of Amn , j = 1, 2, 3, 4. It then directly follows that, for each m, n,
+
+                              F(k)              (k)
+                               mn (Ω, λ) = lim Fmn (Ωǫ , λ), k = 1, 2.
+                                              ǫ→0+
+
+Combining this convergence and Proposition 5.8, we conclude that the factorization (23) also
+holds for Ω that satisfies the assumptions in Theorem 5.1.                               ✷
+
+
+6     Numerical results
+In this section, we propose a semi-analytic imaging scheme for a planar conductivity inclusion
+with arbitrary constant conductivity based on Theorems 4.4 and 5.2. To demonstrate the valid-
+ity of the proposed reconstruction approach, we present numerical simulations with objects of
+different shapes.
+
+6.1   Reconstruction scheme
+                                                                         σc +σm
+Let Ω be an unknown inclusion having constant conductivity σc . Set λ = 2(σc −σm )
+                                                                                   . For an
+inclusion with a C 1,α boundary, we apply Theorem 4.4 with measurements of N(1) and N(2) . By
+Theorem 5.2, the same reconstruction procedure is valid for inclusions with corners.
+  We first find λ by using the constraint equation (34) in Theorem 4.4 (a), that is,
+
+                                             e (2) N
+                                             N     e (2) − N e (2) N
+                                                                   e (2)
+                                               11    22        12    21
+                                      λ=π                   3          .                        (64)
+                                                       e (2)
+                                                       N  11
+
+
+We note that the modified GPTs N e (1) (Ω, λ) and N
+                                                  e (2) (Ω, λ) are defined by (30) in terms of λ and
+                              (1)               (2)
+the original contracted GPTs N (Ω, λ) and N (Ω, λ). We can rewrite (64) as
+
+                                                e (2) (t) N
+                                                N         e (2) (t) − N
+                                                                      e (2) (t) N
+                                                                                e (2) (t)
+                                                  11        22          12        21
+                       λ = f (λ),    f (t) := π                       3
+                                                                e (2)
+                                                                N11 (t)
+
+
+
+
+                                                     19
+with a variable t ∈ (−1/2, 1/2) and
+                       e (1) (t) := N(1/2) M(t) N(2) , N
+                       N                               e (2) (t) := M(t) N(2) ,
+                                                                       −1
+                      M(t) = I − N(1/2) N(1/2) I − 4t2 N(1/2) N(1/2)            ,
+                                                                    −1
+where N(1) = N(1) (Ω, λ), N(2) = N(2) (Ω, λ) and N(1/2) = N(1) N(2)     are given by measurements
+and are not modified by t. Since it is not possible to explicitly solve (64) for λ, we instead
+apply the fixed-point iteration method to find the numerical solution. Afterward, we retrieve the
+conformal mapping coefficients γ, a0 , and am by the explicit formula (35) in Theorem 4.4 (b).
+  To develop the recovery method to be more realistic, we replace the semi-infinite matrices
+of the contacted GPTs by their finite section matrices. In other words, for some Ord ≥ 2, we
+approximate N(1) , N(2) by the truncated matrices as
+                                            
+                               N(j) ≈ N(j)mn             , j = 1, 2,                         (65)
+                                               1≤m,n≤Ord
+                                   −1
+and compute N(1/2) = N(1) N(2)          with the truncated matrices. With these finite approxima-
+tions of N(1) , N(2) and N(1/2) , we recover the conductivity constant σc (or, λ) and the shape of
+Ω by the following two-step procedure.
+
+     • Step 1. Set the initial guess as
+                                       (2)      (2)           (2)        (2)
+                                    N11 (Ω, λ)N22 (Ω, λ) − N12 (Ω, λ)N21 (Ω, λ)
+                           λ0 = π                            3                ,
+                                                      (2)
+                                                    N11 (Ω, λ)
+
+       where the right-hand side is given by the measurements. For k ≥ 0, we recursively define
+
+                                                λk+1 = f (λk )
+
+       until the tolerance criterion
+                                             λk+1 − λk
+                                                       < 10−10
+                                                λk
+       is met.
+
+     • Step 2. We compute γ, a0 and am for m ≤ Ord by the explicit formula (35) in Theorem
+       4.4 (b). With these conformal mapping coefficients, we recover the target anomaly Ω by
+       taking the image of
+                                                a1  a2          aOrd
+                         ΨOrd (w) = w + a0 +       + 2 + · · · + Ord ,         |w| = γ.
+                                                w   w           w
+       Then, real and imaginary parts of ΨOrd (w) represent the coordinates of the boundary of
+       the inclusion.
+
+
+
+
+                                                  20
+6.2        Examples
+We show numerical results of four different shapes of the domains. Figure 2 illustrates the shapes.
+All four domains satisfy the domain assumption in Theorem 4.4 or in Theorem 5.2. Examples
+in Figure 2 (a, b) have C 1,α boundaries, and examples in Figure 2 (c, d) have boundaries that are
+piecewise smooth Jordan curves without cusps and satisfy the star-shaped condition in Theorem
+5.2. We set σm = 1.
+
+
+                                   2                                  2                         3
+      2
+                                                                                                2
+                                   1                                  1
+      1
+                                                                                                1
+
+      0                            0                                  0                         0
+
+                                                                                                -1
+      -1
+                                   -1                                 -1
+                                                                                                -2
+      -2
+                                   -2                                 -2                        -3
+           -2   -1   0     1   2     -2    -1   0        1   2          -2   -1   0     1   2     -3   -2   -1   0   1   2   3
+
+
+                (a) Kite                  (b) Starfish                        (c) Cap           (d) Perturbed ellipse
+
+Figure 2: Target geometries of simply connected planar inclusions. The kite- and starfish-shaped
+domains have C 1,α boundaries, and the cap-shaped domain and perturbed ellipse are Lipschitz
+domains satisfying the star-shaped condition in Theorem 5.2.
+
+   To obtain numerical values of the GPTs, we compute the integral definition (3) for the GPTs,
+where the definition involves a Fredholm second-kind integral equation containing the NP oper-
+ator, by applying Nyström discretization to this integral equation. See [6, Sections 17.1, 17.3]
+for numerical codes to compute the GPTs of smooth domains. In our examples with corners, the
+Nyström discretization is accelerated and stabilized using recursively compressed inverse precon-
+ditioning (RCIP) [39]. We refer the reader to [24, 40, 41] for computational examples of this
+procedure.
+
+Example 1 (Kite-shaped domain). First, we consider the kite-shaped inclusion whose shape is
+portrayed in Figure 2 (a). The boundary curve is parametrized by
+                                                             
+                     x(t) = cos(t) + 0.65 cos(2t), 1.5 sin(t) , t ∈ [0, 2π).
+                                                                                           σc +σm
+Figure 3 presents reconstruction results for the material parameter σc (equivalently, λ = 2(σc −σm )
+                                                                                                     )
+                                                             (j)
+and shape of the inclusion from the GPTs Nmn , m, n ≤ Ord, with various Ord. For this and
+the following examples, the black solid curve indicates the boundary of the target domain, the
+red dotted curve indicates the recovered boundary, and λrec denotes the reconstructed value of
+λ. The imaging accuracy improves as Ord increases. Even with low orders of the GPTs, the
+location and shape of the target are approximately identified (see Figure 3 (a,b)). The shape
+recovery scheme precisely produces the shape of the target using higher-order GPTs, as exhibited
+in Figure 3 (d).
+
+
+
+
+                                                                 21
+   (a) Ord= 2,            (b) Ord= 3,               (c) Ord= 5,          (d) Ord= 10,
+       λrec ≈ 1.0751          λrec ≈ 1.0246             λrec ≈ 1.0036        λrec ≈ 1.0000
+
+                                                                                             (1)
+Figure 3: Recovery of the kite-shaped domain with σc = 3 (i.e., λ = 1). The GPTs Nmn and
+  (2)
+Nmn are used for m, n ≤ Ord = 2, 3, 5, 10. The black solid curve indicates the boundary of
+the target domain, the red dotted curve indicates the recovered boundary, and λrec denotes the
+reconstructed value of λ.
+
+Example 2 (Starfish-shaped domain). In this example, the starfish-shaped domain displayed in
+Figure 2 (b) is investigated, where the parameterization is given by
+                                                                           
+          x(t) = cos(t) + 0.25 cos(5t) cos(t), sin(t) + 0.25 cos(5t) sin(t) , t ∈ [0, 2π).
+
+For the GPTs up to various orders, Figure 4 illustrates reconstruction results for the starfish-
+shaped domain. The coefficient am of this domain decays more slowly than that of the kite-shaped
+domain in Example 1. To approximate the boundary of the starfish-shaped domain to a high
+level of accuracy, one needs the GPTs of higher orders than in Example 1. Interestingly, it turns
+out that, in comparison to the convex parts, recovering the concave part of the boundary is more
+difficult.
+
+  We treat two objects containing corners on their boundary in Example 3 and Example 4.
+
+
+
+
+   (a) Ord= 2,            (b) Ord= 5,               (c) Ord= 10,         (d) Ord= 25,
+       λrec ≈ −5.0240         λrec ≈ −4.7352            λrec ≈ −4.6327       λrec ≈ −4.5458
+
+Figure 4: Recovery of the starfish-shape domain with σ = 0.8 (i.e., λ = −4.5) from the GPTs
+of orders up to Ord = 2, 5, 10, 25. The coefficient am of this domain decays in m more slowly
+than that of the kite-shaped domain in Example 1. To accurately retrieve the boundary of the
+domain, one needs the GPTs of higher orders than for the kite-shaped example.
+
+
+
+                                               22
+Example 3 (Cap-shaped domain). We consider the cap-shaped domain in Figure 2 (c), which
+is generated by the boundary parameterization
+                                      √                             
+                       1                 2π     1     1
+                   
+                     − 2 sin (4πct) −    4  , − 2 +   2 cos   (4πct)   ,      t ∈ [0, t1 ),
+                   
+                                                                         
+                   
+                                    √             √               
+                                                    2                   1
+                    2πc(t − t2 ) − 2 arcsin 2 cos(2πa) , − 2 ,
+                                                                              t ∈ [t1 , t2 ),
+            x(t) =                  √                                 
+                          √
+                   
+                      −    2 arcsin    2
+                                          cos  (2πc(t  −  t 2 ) + 2πa)     ,
+                   
+                                      2
+                   
+                                                                            
+                   
+                   
+                   
+                                   − arcsinh (sin (2πc(t − t2 ) + 2πa)) , t ∈ [t2 , 1),
+
+where
+                                           √      √               √           !
+      1    1              1            1       2    2                2               9
+ a= −         arcsin sinh      , b=a−      −      +    arcsin           cos(2πa) , c = − b,
+      2 2π                2            4π     8     2π               2                8
+                                   
+       1                        a−b
+ t1 =     ≈ 0.1122, t2 = t1 +         ≈ 0.4731.
+       8c                        c
+
+Figure 5 indicates that we can retrieve the conductivity σc (or, λ) and shape of an inclusion even
+when the inclusion has corners on its boundary. As in Example 2, it is more difficult to perfectly
+recover the concave part of the boundary than the convex part via the proposed method.
+
+
+
+
+                                               23
+    (a) Ord= 2,             (b) Ord= 5,                        (c) Ord= 10,              (d) Ord= 20,
+        λrec ≈ −1.5107          λrec ≈ −1.5095                     λrec ≈ −1.5062            λrec ≈ −1.5039
+
+Figure 5: Recovery of the cap-shaped domain with σ = 0.5 (i.e., λ = −1.5) from the GPTs of
+orders up to Ord = 2, 5, 10, 20. The proposed reconstruction scheme works well for this inclusion
+with corners.
+
+
+Example 4 (Perturbed ellipse). We consider the perturbed ellipse in Figure 2 (d), which has a
+tiny corner on its boundary and is generated by the following parameterization
+                                                   
+              a cos(t0 ) − c0          b sin(t0 )
+           
+                              t + c0 ,            t   ,                            t ∈ [0, t0 ),
+           
+                    t0                     t0
+                                
+    x(t) =    a cos(t), b sin(t) ,                                                  t ∈ [t0 , 2π − t0 ),
+           
+                                                                               
+           
+              a cos(2π − t0 ) − c0                      b sin(2π − t0 )
+           
+                                    (2π − t) + c0 ,                     (2π − t) , t ∈ [2π − t0 , 2π),
+                         t0                                     t0
+
+where
+                                                                           r
+                   7                −1         1                                       1    1
+        a = 1,   b= ,    t0 = sin              √        ≈ 0.0758,     c0 =       1−       + √ ≈ 1.1739.
+                   3                         4b 2                                     32b2 4 2
+
+Figure 6 displays the reconstruction results with magnified images near the tiny corner. As shown
+in Figure 6 (d), the small corner can be recovered by the proposed method with high-order GPTs.
+We note that the corner is smoothened when Ord is not large enough; see Figure 6 (a–c).
+
+
+7    Conclusion
+We developed an analytical method of recovering a planar conductivity inclusion from exte-
+rior measurements, where the inclusion is assumed to be a simply connected domain and to be
+isotropic and homogeneous with arbitrary constant conductivity. Based on the concept of the
+FPTs, we established matrix factorizations for the GPTs that hold for an inclusion with arbitrary
+constant conductivity, where the inclusion is either a smooth domain or a star-shaped Lipschitz
+domain. The matrix factorizations lead us to an inversion formula for a conductivity inclusion.
+It would be of interest if the proposed inversion scheme–Theorems 4.4 and 5.2–could be ex-
+tended to a general Lipschitz inclusion not assuming the star-shaped condition. We expect this
+generalization to be possible considering the shape monotonicity of the GPTs and the smooth
+approximation for a Lipschitz domain.
+
+                                                          24
+   (a) Ord= 2,            (b) Ord= 10,             (c) Ord= 15,         (d) Ord= 25,
+       λrec ≈ 1.0028          λrec ≈ 1.0019            λrec ≈ 1.0012        λrec ≈ 1.0003
+
+Figure 6: Recovery of the perturbed ellipse with σ = 3 (i.e., λ = 1) from the GPTs of orders up
+to Ord = 2, 10, 15, 25. The image in a rectangle near the tiny corner is magnified. The proposed
+reconstruction scheme recovers the corner with Ord = 25, while the corner is smoothened when
+Ord is not large enough.
+
+
+References
+ [1] Andy Adler and David Holder. Electrical Impedance Tomography: Methods, History and
+     Applications, Medical Physics and Biomedical Engineering. CRC Press, 2 edition, 2021.
+
+ [2] Lars V. Ahlfors. Quasiconformal reflections. Acta Math., 109:291–301, 1963.
+
+ [3] G. Alessandrini. Singular solutions of elliptic equations and the determination of conduc-
+     tivity by boundary measurements. J. Differ. Equ., 84(2):252–272, 1990.
+
+ [4] H. Ammari, T. Boulier, J. Garnier, W. Jing, H. Kang, and H. Wang. Target identifica-
+     tion using dictionary matching of generalized polarization tensors. Found. Comput. Math.,
+     14(1):27–62, 2014.
+
+ [5] H. Ammari, D. Choi, and S. Yu. A mathematical and numerical framework for near-field
+     optics. Proc. Roy. Soc. A., 474(2217), 2018.
+
+ [6] H. Ammari, J. Garnier, W. Jing, H. Kang, M. Lim, K. Sølna, and H. Wang. Mathematical
+     and statistical methods for multistatic imaging, volume 2098 of Lecture Notes in Mathemat-
+     ics. Springer, Cham, 2013.
+
+ [7] H. Ammari, J. Garnier, H. Kang, M. Lim, and S. Yu. Generalized polarization tensors for
+     shape description. Numer. Math., 126(2):199–224, 2014.
+
+ [8] H. Ammari and H. Kang. Properties of the Generalized Polarization Tensors. Multiscale
+     Model. Simul., 1(2):335–348, 2003.
+
+ [9] H. Ammari and H. Kang. Polarization and moment tensors, volume 162 of Applied Math-
+     ematical Sciences. Springer, New York, 2007. With applications to inverse problems and
+     effective medium theory.
+
+[10] H. Ammari, H. Kang, and M. Lim. Polarization tensors and their applications. J. Phys.
+     Conf. Ser., 12(1):13–22, 2005.
+
+                                              25
+[11] H. Ammari, H. Kang, M. Lim, and H. Zribi. Conductivity interface problems. Part I: Small
+     perturbations of an interface. Trans. Am. Math. Soc., 362(5):2435–2449, 2010.
+
+[12] H. Ammari, H. Kang, M. Lim, and H. Zribi. The generalized polarization tensors for
+     resolved imaging. Part I: Shape reconstruction of a conductivity inclusion. Math. Comput.,
+     81(277):367–386, 2012.
+
+[13] H. Ammari, M. Putinar, A. Steenkamp, and F. Triki. Identification of an algebraic domain
+     in two dimensions from a finite number of its generalized polarization tensors. Math. Ann.,
+     375(3-4):1337–1354, 2019.
+
+[14] Habib Ammari, Thomas Boulier, Josselin Garnier, Hyeonbae Kang, and Han Wang. Track-
+     ing of a mobile target using generalized polarization tensors. SIAM Journal on Imaging
+     Sciences, 6(3):1477–1498, 2013.
+
+[15] Habib Ammari, Mihai Putinar, Andries Steenkamp, and Faouzi Triki. Reconstruction of
+     domains with algebraic boundaries from generalized polarization tensors. SIAM Journal on
+     Imaging Sciences, 12(4):2097–2118, 2019.
+
+[16] Lorenzo Baldassari and Andrea Scapin. Multi-scale classification for electrosensing. SIAM
+     Journal on Imaging Sciences, 14(1):26–57, 2021.
+
+[17] Liliana Borcea. Electrical impedance tomography. Inverse Problems, 18(6):R99–R136, 2002.
+
+[18] R. Brown and G. Uhlmann. Uniqueness in the inverse conductivity problem for nonsmooth
+     conductivities in two dimensions. Commun. Partial Differ. Equ., 22(5-6):1009–1027, 1997.
+
+[19] A. Calderón. On an inverse boundary value problem. In Seminar on Numerical Analysis
+     and its Applications to Continuum Physics (Rio de Janeiro, 1980), pages 65–73. Soc. Brasil.
+     Mat., Rio de Janeiro, 1980.
+
+[20] J. R. Cannon. Determination of the unknown coefficient k(u) in the equation ∇·k(u)∇u = 0
+     from overspecified boundary data. J. Math. Anal. Appl., 18:112–114, 1967.
+
+[21] C. Carathéodory. Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung
+     des Inneren einer Jordanschen Kurve auf einen Kreis. Math. Ann., 73(2):305–320, 1913.
+
+[22] P. Caro and K. Rogers. Global uniqueness for the Calderón problem with Lipschitz conduc-
+     tivities. Forum Math. Pi, 4:e2, 28, 2016.
+
+[23] E. Cherkaev, M. Kim, and M. Lim. Geometric series expansion of the Neumann–Poincaré
+     operator: Application to composite materials. Eur. J. Appl. Math., pages 1–26, 2021.
+
+[24] D. Choi, J. Helsing, and M. Lim. Corner effects on the perturbation of an electric potential.
+     SIAM J. Appl. Math., 78(3):1577–1601, 2018.
+
+[25] D. Choi, J. Kim, and M. Lim. Geometric multipole expansion and its application to neutral
+     inclusions of general shape. arXiv:1808.02446, 2018.
+
+[26] D. Choi, J. Kim, and M. Lim. Analytical shape recovery of a conductivity inclusion based
+     on Faber polynomials. Math. Ann., 381(3-4):1837–1867, 2021.
+
+
+                                               26
+[27] C. K. Chui, J. Stöckler, and J. D. Ward. A Faber series approach to cardinal interpolation.
+     Math. Comput., 58(197):255–273, 1992.
+
+[28] J. H. Curtiss. Harmonic interpolation in Fejér points with the Faber polynomials as a basis.
+     Math. Z., 86:75–92, 1964.
+
+[29] J. H. Curtiss. Solutions of the Dirichlet problem in the plane by approximation with Faber
+     polynomials. SIAM J. Numer. Anal., 3:204–228, 1966.
+
+[30] V Druskin. The unique solution of the inverse problem of electrical surveying and electrical
+     well-logging for piecewise-continuous conductivity. Izvestiya, Earth Physics (in Russian),
+     18(1):51–53, 1982.
+
+[31] Vladimir Druskin. On the uniqueness of inverse problems from incomplete boundary data.
+     SIAM J. Appl. Math., 58(5):1591–1603, 1998.
+
+[32] P. L. Duren. Univalent functions, volume 259 of Grundlehren der Mathematischen Wis-
+     senschaften. Springer-Verlag, New York, 1983.
+
+[33] S. W. Ellacott. Computation of Faber series with application to numerical polynomial
+     approximation in the complex plane. Math. Comput., 40(162):575–587, 1983.
+
+[34] L. Escauriaza, E. B. Fabes, and G. Verchota. On a regularity theorem for weak solu-
+     tions to transmission problems with internal Lipschitz boundaries. Proc. Am. Math. Soc.,
+     115(4):1069–1076, 1992.
+
+[35] G. Faber. Über polynomische Entwickelungen. Math. Ann., 57(3):389–408, 1903.
+
+[36] T. Feng, H. Kang, and H. Lee. Construction of GPT-vanishing structures using shape
+     derivative. J. Comput. Math., 35(5):569–585, 2017.
+
+[37] C.F. Gao and N. Noda. Faber series method for two-dimensional problems of an arbitrarily
+     shaped inclusion in piezoelectric materials. Acta Mech., 171(1):1–13, 2004.
+
+[38] A. Greenleaf, M. Lassas, and G. Uhlmann. The Calderón problem for conormal potentials.
+     I. Global uniqueness and reconstruction. Commun. Pure Appl. Math., 56(3):328–352, 2003.
+
+[39] J. Helsing. Solving integral equations on piecewise smooth boundaries using the RCIP
+     method: a tutorial. Abstr. Appl. Anal., pages Art. ID 938167, 20 pages, 2013.
+
+[40] J. Helsing and S. Jiang. Solving fredholm second-kind integral equations with singular
+     right-hand sides on non-smooth boundaries. J. Comput. Phys., 448:110714, 2022.
+
+[41] J. Helsing, H. Kang, and M. Lim. Classification of spectra of the Neumann-Poincaré operator
+     on planar domains with corners by resonance. Ann. Inst. Henri Poincaré (C) Anal. Non
+     Linéaire, 34(4):991–1011, 2017.
+
+[42] J. Helsing and R. Ojala. Corner singularities for elliptic problems: integral equations,
+     graded meshes, quadrature, and compressed inverse preconditioning. J. Comput. Phys.,
+     227(20):8820–8840, 2008.
+
+
+
+                                               27
+[43] D. Isaacson, J.L. Mueller, J.C. Newell, and S. Siltanen. Reconstructions of chest phantoms
+     by the D-bar method for electrical impedance tomography. IEEE Trans. Med. Imaging,
+     23(7):821–828, 2004.
+
+[44] Y. Jung and M. Lim. A decay estimate for the eigenvalues of the Neumann-Poincaré operator
+     using the grunsky coefficients. Proc. Am. Math. Soc., 148(2):591–600, 2020.
+
+[45] Y. Jung and M. Lim. Series Expansions of the Layer Potential Operators Using the Faber
+     Polynomials and Their Applications to the Transmission Problem. SIAM J. Math. Anal.,
+     53(2):1630–1669, 2021.
+
+[46] H. Kang, H. Lee, and M. Lim. Construction of conformal mappings by generalized polar-
+     ization tensors. Math. Methods Appl. Sci., 38(9):1847–1854, 2015.
+
+[47] O. D. Kellogg. Foundations of Potential Theory, volume 31 of Die Grundlehren der Mathe-
+     matischen Wissenschaften. Springer-Verlag Berlin Heidelberg, 1929.
+
+[48] K. Knudsen and A. Tamasan. Reconstruction of less regular conductivities in the plane.
+     Commun. Partial Differ. Equ., 29(3-4):361–381, 2004.
+
+[49] R. Kohn and M. Vogelius. Determining conductivity by boundary measurements. Commun.
+     Pure Appl. Math., 37(3):289–298, 1984.
+
+[50] R. Kohn and M. Vogelius. Determining conductivity by boundary measurements. II. Interior
+     results. Commun. Pure Appl. Math., 38(5):643–667, 1985.
+
+[51] J. C Luo and C. F. Gao. Faber series method for plane problems of an arbitrarily shaped
+     inclusion. Acta Mech., 208(3):133, 2009.
+
+[52] A. I. Nachman. Global Uniqueness for a Two-Dimensional Inverse Boundary Value Problem.
+     Ann. Math., 143(1):71–96, 1996.
+
+[53] R. G. Novikov. Multidimensional inverse spectral problem for the equation −∆ψ + (v(x) −
+     Eu(x))ψ = 0. Funct. Anal. Appl., 22(4):263–272, 1988.
+
+[54] R. G. Novikov. An effectivization of the global reconstruction in the Gel’fand-Calderón
+     inverse problem in three dimensions. In Imaging microstructures, volume 494 of Contemp.
+     Math., pages 161–184. Amer. Math. Soc., Providence, RI, 2009.
+
+[55] L. Päivärinta, A. Panchenko, and G. Uhlmann. Complex geometrical optics solutions for
+     Lipschitz conductivities. Rev. Mat. Iberoam., 19(1):57–72, 2003.
+
+[56] G. Pólya and G. Szegö. Isoperimetric Inequalities in Mathematical Physics. Annals of
+     Mathematics Studies, no. 27. Princeton University Press, Princeton, N. J., 1951.
+
+[57] C. Pommerenke. Univalent functions. Vandenhoeck & Ruprecht, Göttingen, 1975.
+
+[58] C. Pommerenke. Boundary behaviour of conformal maps, volume 299 of Grundlehren der
+     Mathematischen Wissenschaften. Springer-Verlag, Berlin, 1992.
+
+[59] J. Sylvester and G. Uhlmann. A global uniqueness theorem for an inverse boundary value
+     problem. Ann. of Math. (2), 125(1):153–169, 1987.
+
+                                              28
+[60] A. N. Tikhonov. On the uniqueness of the solution of the problem of electric prospecting.
+     Dokl. Akad. Nauk SSSR (in Russian), 69(6):797–800, 1949.
+
+[61] A. N. Tikhonov. On determining electrical characteristics of the deep layers of the Earth’s
+     crust. Dokl. Akad. Nauk SSSR, 73(2):295–297, 1950.
+
+[62] G. Uhlmann. Electrical impedance tomography and Calderón’s problem. Inverse Problems,
+     25(12):123011, 39, 2009.
+
+[63] G. Verchota. Layer potentials and regularity for the Dirichlet problem for Laplace’s equation
+     in Lipschitz domains. J. Funct. Anal., 59(3):572–611, 1984.
+
+[64] M. Wala and A. Klöckner. Conformal mapping via a density correspondence for the double-
+     layer potential. SIAM J. Sci. Comput., 40(6):A3715–A3732, 2018.
+
+
+
+
+                                               29
+

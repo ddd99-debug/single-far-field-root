@@ -1,0 +1,2465 @@
+arXiv:2301.12287v1 [math.CV] 28 Jan 2023
+
+
+
+
+                                           On the Cauchy Integral and Jump Decomposition
+
+                                                           James A. C. Young
+
+                                                             Summer 2021
+ii
+Introduction
+
+Preface
+The purpose of these notes is to introduce the reader to the Cauchy type integral
+and the Sokhotski formulae (also know as the Jump decomposition, or simply the
+Jump problem). The article is split into two main chapters. The first is based on
+the contents of the first few sections of the book “Boundary Value Problems” by
+F.D. Gakhov [4]. The style of presentation is geared towards readers who have a
+background at the level of a first course in complex variables, and are comfortable
+with basic arguments in analysis. One of the goals of the text is to be expository, and
+for that reason nearly all proofs will contain thoroughly worked out arguments and
+explanations. After establishing the basic ideas in the first chapter, we will skip past
+much rigorous training to (informally) discuss some open questions and advancements
+in the field lying on the fringe of our understanding in the second chapter. We will
+see how many disciplines work together to tell a richer story, some of which include
+geometric function theory, singular integral operators, and boundary value problems.
+   A very special thank you to Eric Schippers for the guidance and tremendous
+amount of assistance over the summer months of 2021 that made this presentation
+possible.
+                                            James A. C. Young, September 7th 2021.
+
+
+Notation
+Throughout the main article, the general notation for contours will be C. Unless
+otherwise stated, C may be open or closed. The contours we will be working with
+are well-behaved, which will be given an adequate definition shortly. This is done to
+keep attention directed at the main formulation of the article: The Jump formula.
+As a preview to the research problem, exploring similar ideas for much more exotic
+and “poorly-behaved” curves is part of the current work of analysts in the field.
+   We say that a contour C is smooth if it satisfies the following properties:
+  1. The contour is either a simple contour, meaning it does not self intersect, or a
+     simple closed contour, meaning it only intersects at its end points.
+
+                                          iii
+iv
+
+     2. It is of class C 1 , meaning there is a parameterization of the contour that is
+        continuously differentiable. Furthermore, we will assume the default parame-
+        terization of contours to be taken in the counterclockwise sense.
+
+     3. Tangent vectors to the curve never vanish, meaning the curve has no cusps. This
+        can also be stated as the derivative of the parameterization is never zero. An
+        example of a curve with a cusp is the curve described by the equation y 3 = x2
+        in the xy-plane (The origin being the location of the cusp).
+
+    A contour C is piecewise smooth if it consists of finitely-many smooth contours
+joined end-to-end. For example, a right triangle in the plane with vertices (0, 0),
+(1, 0), and (0, 1) is a piecewise smooth contour. For simplicity, smooth contours will
+always fall under the assumption of possibly being piecewise smooth. Endpoints of a
+contour include both the traditional endpoints of an open contour which we will call
+true endpoints (which will always be listed with respect to direction of traversal), as
+well as any endpoint of a particular contour included in the definition of a piecewise
+smooth contour where the two smooth contours that meet at this point couldn’t
+together be considered smooth. In the case of our right triangle example, we would
+be counting the vertices as endpoints since they form “corners.”
+    Finally, our contours will be rectifiable, meaning they have finite length (and con-
+sequently are bounded). This is actually implied by our assumption of a continuously
+differentiable parameterization (see chapter 6 in [2]), but it is worth explicitly men-
+tioning this property for the sake of clarity. The length of a contour C is denoted by
+ℓ(C). All of these properties taken together encapsulate the notion of well-behaved,
+smooth curves we will adhere to.
+    Let C be a simple closed contour in the complex plane. Recall that the Jordan
+curve theorem states that such a curve divides the plane into two connected com-
+ponents; one bounded and one unbounded. See Newman’s book [11] for a proof of
+Jordan’s Theorem. The bounded component of the complement of C is called the
+interior of C and will be denoted by D + , while the unbounded component of the
+complement is called the exterior of C and will be denoted by D − . By our choice
+of parameterization direction, D + will be the region to the left of direction of travel,
+and D − will be the region to the right of direction of travel.
+    As a rule, we generally represent complex variables with z, w, or τ , and real
+variables with x or t. As a means of distinction, we use the symbol log for the
+complex logarithm, and ln for the real logarithm. Derivatives of functions will either
+be denoted by attaching an apostrophe to the function (if the variable in which
+differentiation is with respect to is clear from context), or by the function symbol
+with a subscript that labels the particular variable. For example, the derivative of
+f (z) may be written as f ′ (z), while the derivative of g(z, τ ) with respect to z will be
+written as gz (z, τ ).
+Contents
+
+Introduction                                                                         iii
+
+1 Cauchy Integrals and The Jump Problem                                               1
+  1.1 The Cauchy Type Integral . . . . . . . . . . . . . . . . . . . . . . . .        1
+  1.2 The Hölder Condition . . . . . . . . . . . . . . . . . . . . . . . . . .      10
+  1.3 Principal Value of a Singular Integral . . . . . . . . . . . . . . . . . .     17
+  1.4 The Jump Formula . . . . . . . . . . . . . . . . . . . . . . . . . . . .       22
+
+2 The Research Problem                                                               29
+  2.1 Boundary Value Problems . . . . . . . . . . . . . . . . . . . . . . . .        29
+      2.1.1 The Dirichlet Problem . . . . . . . . . . . . . . . . . . . . . .        30
+      2.1.2 The Holomorphic Boundary Value Problem . . . . . . . . . .               30
+  2.2 Quasicircles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   32
+  2.3 Dirichlet Space . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    35
+  2.4 Faber Polynomials and Series . . . . . . . . . . . . . . . . . . . . . .       36
+  2.5 Cauchy Integrals in Dirichlet Space . . . . . . . . . . . . . . . . . . .      37
+  2.6 The Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      39
+
+Appendix A The Jump Formula For Analytic Functions                                   41
+
+Appendix B Jordan Curves and Open Sets in S1                                         43
+
+Appendix C Existence of Faber Series                                                 47
+
+References                                                                           53
+
+
+
+
+                                           v
+vi   CONTENTS
+Chapter 1
+
+Cauchy Integrals and The Jump
+Problem
+
+1.1     The Cauchy Type Integral
+First, we will revisit the astonishing Cauchy integral formula. This formula is fun-
+damental to the theory of functions of a complex variable. We wish to extend the
+formula to both a wider class of functions and a larger domain—that being the un-
+bounded complement of the contour. To precisely define what is meant by the latter,
+we need to become acquainted with the point at infinity. We start with the following
+definition.
+
+Definition 1.1.1 (Holomorphic Extension To The Point at Infinity). Let C be a
+bounded simple closed contour, and let f (z) be a function that is analytic on D − . If
+f (1/z) has a removable singularity at z = 0, then we define the holomorphic extension
+of f to the point at infinity as
+                                                
+                                                1
+                                f (∞) := lim f     .
+                                         z→0    z
+
+   The point at infinity is crucial in the development of complex analysis. The plane
+together with the point at infinity is called the Riemann sphere, and is the canonical
+example of a Riemann surface—the general objects on which complex analysis is
+performed.
+    The wider class of functions for the extension includes functions who maintain
+continuity, but not necessarily analyticity on the contour. The need for such a gener-
+alization—beyond testing the bounds of the theory—will be uncovered only after the
+investigation of the main problem and its consequences.
+   Next, we gather some preliminary results.
+
+
+                                          1
+2              CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+Proposition 1.1.2. Let (fn )∞n=1 be a sequence of continuous functions that converge
+uniformly to a function f on a smooth contour C. Then
+                                Z              Z
+                           lim     fn (z) dz =   f (z) dz.
+                                 n→∞       C                    C
+
+    That is, we can pass the limit through the integral sign.
+Proof. First, it is clear that the limit function is continuous, and hence integrable
+over C. Let ε > 0. Since fn converges to f uniformly on C, there is N ∈ N with the
+property that |fn − f | < ε on C whenever n ≥ N. An application of the estimation
+lemma yields
+             Z               Z             Z
+                 fn (z) dz −   f (z) dz =     [fn (z) − f (z)] dz < ε · ℓ(C)
+                C                C                   C
+
+whenever n ≥ N, which completes the proof.
+   Interchanging limits and integrals is a common and important analytic technique.
+We will encounter the situation where we wish to pass a limit through an integral to a
+function that has a continuous parameter that acts as a sequence indexed continuously
+with an interval of the real line. The following lemma will accomplish this.
+Lemma 1.1.3. Suppose that the real-valued function f (x, t) is uniformly continuous
+on a set S × [a, b] ⊂ R2 . Then for any x0 ∈ S:
+                                     Z b                   Z b
+                               lim         f (x, t) dt =            f (x0 , t) dt.
+                              x→x0    a                     a
+
+    That is, the integral acts as a continuous function in x.
+Proof. By uniform continuity of f on S × [a, b], it follows that for any ε > 0, there
+is δ > 0 with the property that |f (x, t) − f (x0 , t)| < ε/(b − a) whenever |x − x0 | < δ
+and for every t ∈ [a, b]. Assuming x ∈ S satisfies this requirement and estimating the
+difference of the integrals:
+ Z b               Z b                 Z b                              Z b
+     f (x, t) dt −     f (x0 , t) dt =     [f (x, t) − f (x0 , t)] dt ≤     |f (x, t) − f (x0 , t)| dt
+   a                a                   a                                a
+                                                                        Z b
+                                                                               ε
+                                                                      <             dt
+                                                                         a b−a
+                                                                      =ε
+
+as required.
+   The following is the same type of result, but pertaining to contour integrals in
+particular. It too will be extremely important, but through a different application.
+3                                             1.1. THE CAUCHY TYPE INTEGRAL
+
+Corollary 1.1.4. Suppose that the complex-valued function f (τ, z) is uniformly con-
+tinuous on a set C × D ⊂ C2 , where C is a smooth contour in the τ -plane and D is
+a domain in the z-plane. Then for any z0 ∈ D:
+                             Z               Z
+                         lim   f (τ, z) dτ =   f (τ, z0 ) dτ.
+                               z→z0      C      C
+
+That is, the integral acts as a continuous function in z.
+Proof. A nearly identical argument as the one used for Lemma 1.1.3 does the trick.
+
+   The next concept is a form of equivalence for curves embedded in a set called a
+homotopy.
+Definition 1.1.5 (Homotopic Contours). Let C1 and C2 be two simple closed con-
+tours parameterized by functions α1 and α2 (respectively) that both share the common
+domain [a, b]. Let D ⊂ C be a subset of the complex plane that contains both C1
+and C2 . Then C1 and C2 are said to be homotopic in D if there exists a continuous
+function h : [0, 1] × [a, b] → D such that
+
+    i . h(0, t) = α1 (t) if t ∈ [a, b]
+
+ ii . h(1, t) = α2 (t) if t ∈ [a, b]
+
+iii . h(s, a) = h(s, b) for all s ∈ [0, 1].
+
+     The function h is called a homotopy.
+     The interpretation of two contours being homotopic is that one can be continu-
+ously deformed into the other, without leaving the set D. For each fixed s0 ∈ (0, 1),
+we can think of h(s0 , t) as tracing out an intermediate curve Cs0 as t varies over
+[a, b]. The conditions on the function h asserts that the intermediate contours are
+closed, and that the beginning and end states of the homotopy h correspond to the
+homotopic contours C1 and C2 , respectively.
+     Homotopic paths can also tell us something about the structure of the underlying
+set in which the curves are embedded. For instance, consider an annulus in the plane.
+Intuitively, it can be thought of as a disk with a concentric hole. Having a hole in
+the space distinguished the set from a regular disk in the homotopic sense. Notice
+that a contour surrounding the hole cannot be continuously deformed into a contour
+that doesn’t surround the hole, since any deformation would either require the curve
+to pass through the hole, leaving the set, or be cut. If a set has no “holes” in it—or
+more formally, the set has the property that any closed curve in the set is homotopic
+to a point—then we say that set is simply connected.
+    Next we will prove a lemma needed for our strengthened version of the Cauchy
+integral formula. A justification for its necessity is in order. The idea behind the
+4              CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+proof of the upcoming “new” Cauchy integral formula is simple. We start with the
+smooth closed contour we wish to integrate over, and shrink it to a new smooth closed
+contour that lies strictly inside the original contour. In this interior region, we can
+apply the regular Cauchy integral formula to closed smooth contours as the integrand
+is analytic by assumption. We then use a limit argument to push the inner contour
+via homotopy out to the boundary, allowing us to forgo the analyticity requirement
+of the function on the boundary while maintaining the original result. Unfortunately,
+the subtleties that arise when dealing with homotopic arguments are insurmountable
+by the assumed prerequisites for this article. It will be for this reason that we elect
+to apply a few famous high-powered theorems to prove the lemma.
+    In short, the following lemma guarantees us that the homotopy needed for the
+argument exists.
+Lemma 1.1.6. Let C be a smooth closed contour. Then there exists another smooth
+closed contour lying in D + that is homotopic to C. Moreover, the homotopy h(s, t)
+of the contours has the following properties:
+
+    i . For fixed s0 , h(s0 , t) describes a closed smooth contour as t varies.
+ ii . h(s, t) has non-trivial intersection with C if and only if s = 1.
+
+Proof. The first result we need is the Riemann mapping theorem. It states that
+there exists a bijective holomorphic mapping from any strict open subset of the plane
+onto the open unit disk. It is also the case that the inverse function is holomorphic, a
+consequence of the inverse function theorem (see Appendix C for a precise statement).
+    Let f : D + → D be such a map from the interior of C to the open unit disk.
+To make use of this special mapping in defining a homotopy, we need to extend the
+inverse mapping out to the boundary of D, and then prove that the extension is of
+class C 1 . One of the results needed is known as Carathéodory’s theorem. It states
+that f can be extended to a homeomorphism between D + and D (see the book [12]
+by Pommerenke). This homeomorphism is what we will be referring to from here on
+when we write f . By definition, it then follows that f −1 (∂D) = C.
+    Now that we have our extension, we need to show that it is continuously dif-
+ferentiable. Here we will use the result in Theorem 3.6 from [12] that says if we
+have a conformal mapping from the open unit disk to the interior of a C 1 curve,
+then the first derivative of that mapping has a continuous extension to the bound-
+ary. In our case, this means that the derivative of f −1 can be continuously extended
+to the boundary, which implies the extension of f −1 is of class C 1 . If we define
+h : [0, 1] × [0, 2π] → D + ∪ C by
+                                                         
+                                            −1   1 + s it
+                                h(s, t) = f           e
+                                                   2
+then h is a C 1 homotopy from some smooth contour in D + to the contour C.
+5                                            1.1. THE CAUCHY TYPE INTEGRAL
+
+   Since f −1 is in particular injective, its derivative is nonzero at all points in D,
+and consequently in D by Theorem 6.4 in Lang’s book [7]. Thus, we have shown
+that for each fixed s0 , the contour described by h(s0 , t) is smooth. Finally, f −1 being
+an injective map implies that the curve defined by h(s, t) has non-trivial intersection
+with the contour C only when s = 1.
+    We now have the adequate tools to tackle the first part of the generalized Cauchy
+integral formula.
+Theorem 1.1.7 (Cauchy Integral Formula I). Let C be a smooth closed contour in
+the τ -plane. Suppose that f (z) is analytic in D + , and continuous on C. Then
+                                             (
+                         1       f (τ )        f (z) if z ∈ D +
+                            Z
+                                        dτ =
+                        2πi C τ − z            0      if z ∈ D − .
+
+Proof. For the first case, let z be a point in D + . With Lemma 1.1.6 in mind, let
+h(s, t) denote the homotopy between a smooth contour C0 in D + that contains the
+point z in its interior, and C itself. Let Cs denote the contour traced out by h for
+fixed s. We can assume that z lies in the interior of each Cs . Now, we can write the
+Cauchy integral as follows:
+                                          Z 2π
+                   1       f (τ )       1      f (h(s, t))
+                       Z
+                                  dτ =                     · ht (s, t) dt.
+                  2πi Cs τ − z         2πi 0 h(s, t) − z
+     Notice that the integrand on the left hand side is analytic on and inside the contour
+Cs . This allows us to apply the usual Cauchy integral formula to the expression. In
+addition, the integrand on the right hand side is uniformly continuous on the rectangle
+[s, 1] × [0, 2π]. Taking the limit as s → 1− and applying Lemma 1.1.3,
+                                              Z 2π                                 
+                  1            f (τ )        1                f (h(s, t))
+                          Z
+        f (z) =       lim             dτ =            lim                  · ht (s, t) dt
+                 2πi s→1− Cs τ − z          2πi 0 s→1− h(s, t) − z
+                                                Z 2π
+                                             1        f (h(1, t))
+                                          =                        · ht (1, t) dt
+                                            2πi 0 h(1, t) − z
+                                             1      f (τ )
+                                                Z
+                                          =                dτ
+                                            2πi C τ − z
+which proves the result for points in the region D + .
+    Now, if z is in the region D − , we can perform the same limit argument, although
+this time using the Cauchy-Goursat theorem on the intermediate contours. In this
+case, the integral evaluates to 0, and the same is true in the limit. This completes
+the proof.
+
+   This next result is a version of the previous Cauchy integral formula for functions
+analytic on the exterior of a closed contour.
+6            CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+Theorem 1.1.8 (Cauchy Integral Formula II). Let C be a smooth closed contour in
+the τ -plane. Suppose that the function f (z) is analytic in D − , has a holomorphic
+extension to the point at infinity, and is continuous on C. Then
+                                              (
+                        1       f (τ )         f (∞)          if z ∈ D +
+                             Z
+                                       dτ =
+                       2πi    C τ −z           −f (z) + f (∞) if z ∈ D − .
+
+Proof. For any fixed z in the plane and every point τ on C, there is R > 0 with the
+property that both |z| < R and |τ | < R. Let CR denote the circle of radius R centred
+at the origin. Now, both the contour C and the point z lie entirely within the circle
+CR . Write:
+
+              1      f (τ )       1                f (τ )       1                    f (τ )
+                   Z                       Z                                  Z
+                            dτ =                          dτ +                              dτ.
+             2πi   C τ −z        2πi          C−CR τ − z       2πi                CR τ − z
+
+    First, we evaluate the integral on the right-hand side that is taken over C − CR .
+We connect the contour C and the circle −CR with a line that does not pass through
+the point z. This line is treated as an added path of integration that contributes
+nothing to the integral so long as we integrate along it in both possible directions
+of traversal. What this expression now represents is an integration along the circle
+in a clockwise direction, down the newly created line to the contour C, around C in
+a counterclockwise direction, back up the line, and continuing along the circle until
+reaching the starting point.
+    If z ∈ D + , then z is not enclosed by the path of integration. Applying the Cauchy
+integral formula as stated in Theorem 1.1.7, the integral evaluates to 0. If z ∈ D − ,
+then by design our path construction encloses the point. Reversing the direction
+of integration and applying Theorem 1.1.7 gives us a value of −f (z). Now for the
+integral over the circle CR . Let ζ = 1/τ . Then dζ = −ζ 2 dτ , and we can write
+                                                                          
+                                                                          1
+                         1
+                                 Z
+                                    f (τ )         1
+                                                        Z            f    ζ
+                                           dτ = −                                    dζ.
+                        2πi      CR τ − z         2πi       C1       1
+                                                                       −z         ζ2
+                                                             R       ζ
+
+
+    Define g(ζ) := f (1/ζ). As f is analytic on the unbounded complement of the
+circle CR , g is analytic on the bounded complement of the circle C1/R , including the
+point 0 by our assumption that f can be holomorphically extended to the point at
+infinity. In fact, g is analytic on the contour C1/R as well.
+    When 0 and ∞ are in different connected components with respect to a contour
+in the plane, a transformation of the form τ 7→ 1/τ reverses the direction the param-
+eterization of said contour. In our case, this means that the circle C1/R is traversed
+clockwise, and hence −C1/R is traversed counterclockwise. The integral can now be
+written as:
+7                                                    1.1. THE CAUCHY TYPE INTEGRAL
+
+                          1         f (τ )       1              g(ζ)
+                               Z                       Z
+                                           dτ =                         dζ.           (1)
+                         2πi     CR τ − z       2πi     −C 1 (1 − ζz) ζ
+                                                           R
+
+    The term 1 − ζz in the denominator of the integrand is nonzero in the interior
+of −C1/R , due to the fact that 1/ |z| > 1/R. Thus, the function g(ζ)/(1 − ζz) is
+analytic on the interior of the contour of integration. However, the interior of the
+circle contains the origin, so ζ = 0 is a singularity of the integrand in the interior of
+−C1/R . Applying Theorem 1.1.7 to (1):
+
+                                1           f (τ )       g(0)
+                                     Z
+                                                   dτ =        = f (∞).
+                               2πi       CR τ − z       1 − 0z
+
+   Notice that for this second integral, the calculation is independent of the compo-
+nent in which z resides. Combining the results completes the proof.
+    The Cauchy integral formula links the boundary behaviour of a function to the
+two domains lying on either side of the contour C. What we want to do next is
+shift our perspective of the Cauchy integral formula to not merely being a convenient
+method solving integrals, but as function itself with a unique reproducing property.
+We sum this up with the following definition of a special singular integral operator
+called the Cauchy type integral.
+Definition 1.1.9 (Cauchy Type Integral). Let C be a smooth contour in the τ -plane.
+Suppose that ϕ : C → C is a continuous function on C. Then the function
+
+                                      1     ϕ(τ )
+                                         Z
+                             Φ(z) =               dτ
+                                     2πi C τ − z
+is called the Cauchy type integral. ϕ(τ ) is referred to as its density, and 1/(τ − z) the
+(Cauchy) kernel.
+   Looking ahead, the Cauchy type integral will be the main object we analyze.
+More specifically, we are going to apply analytic techniques in an attempt to under-
+stand its behaviour near the contour of integration. To do so, we must gain a firm
+understanding of it in a more tractable region on the plane.
+   This next result shows that the function Φ(z) is analytic everywhere in the plane
+except for points along the contour C. We refer to this line as the singular line of
+the Cauchy type integral.
+Theorem 1.1.10. Let C be a smooth contour in the τ -plane and let D ⊂ C be a
+domain in the z-plane. Let f : C × D → C be a complex-valued function of two
+complex variables. Assume that the following conditions hold:
+    i . f (τ, z) is continuous
+
+ ii . f (τ, z) analytic with respect to z
+8             CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+iii . fz (τ, z) is continuous in τ when the z-variable is fixed.
+    Then the integral-defined function
+                                               Z
+                                     F (z) =         f (τ, z) dτ
+                                                 C
+
+is analytic in D, and the expression for F ′ is obtained by differentiating under the
+integral sign.
+Proof. Fix z0 ∈ D, and let K ⊂ D be a closed, bounded disk centred at z0 . Define a
+new function g : C × K → C by
+                                   (
+                                     f (τ,z)−f (τ,z0 )
+                                           z−z0
+                                                       if z 6= z0
+                         g(τ, z) =
+                                     fz (τ, z0 )       if z = z0 .
+First, it is obvious that g is continuous at points of the form (τ, z) when z 6= z0 . We
+need to be slightly more careful with checking continuity at points of the form (τ, z0 ).
+   Let (τ ′ , z0 ) ∈ C × K, and let ε > 0 be given. By the above observation and
+analyticity of f in z, we can arrange for δ1 > 0 such that
+ f (τ, z) − f (τ, z0 ) f (τ ′ , z) − f (τ ′ , z0 )   ε             f (τ ′ , z) − f (τ ′ , z0 )                    ε
+                      −                            <   and                                     − fz (τ ′ , z0 ) <
+        z − z0                   z − z0              2                       z − z0                               2
+whenever 0 < |z − z0 | < δ1 and |τ − τ ′ | < δ1 . It follows that
+                              f (τ, z) − f (τ, z0 )
+                                                    − fz (τ ′ , z0 ) < ε
+                                     z − z0
+when z and τ satisfies these conditions. Now by continuity of fz in τ , there is δ2 > 0
+such that
+                              |fz (τ, z0 ) − fz (τ ′ , z0 )| < ε
+whenever |τ − τ ′ | < δ2 . Taking δ = min{δ1 , δ2 }, it is clear that the bound
+
+                                    |g(τ, z) − g(τ ′ , z0 )| < ε
+holds so long as k(τ, z) −(τ ′ , z0 )k < δ. Hence g is continuous, and moreover uniformly
+continuous since C × K is compact. Thus Corollary 1.1.4 can be applied to obtain
+                                                 "Z                                        #
+       F (z) − F (z0 )                                    f (τ, z) − f (τ, z0 )
+                         Z
+ lim                   −    fz (τ, z0 ) dτ = lim                                − fz (τ, z0 ) dτ
+z→z0       z − z0         C                   z→z0    C          z − z0
+                                                   "Z                             #
+                                            = lim       [ g(τ, z) − g(τ, z0 )] dτ
+                                                z→z0      C
+
+                                            =0
+proving analyticity of F in D.
+9                                             1.1. THE CAUCHY TYPE INTEGRAL
+
+Corollary 1.1.11. The Cauchy type integral function is analytic everywhere except
+for points that coincide with the contour of integration.
+
+Proof. The details are left to the reader.
+
+    For the case that the contour C is closed, the function Φ representing the Cauchy
+type integral can more accurately be thought of as splitting into two different func-
+tions. If z ∈ D + we use the notation Φ+ , and if z ∈ D − we use Φ− . The reason for
+this distinction is that in general we cannot analytically continue one into the other
+across C.
+    At the moment, the behaviour of the Cauchy type integral is mysterious at points
+along the contour. This problem is analogous to the determining the convergence and
+divergence of improper integrals encountered in elementary calculus. Our main goal
+in the upcoming sections will be to clarify this behaviour.
+    Before moving on, let us note the following important property:
+
+Proposition 1.1.12. The Cauchy type integral function Φ can be holomorphically
+extended to the point at infinity, where it takes on a value of 0.
+
+Proof. We are going to build a series representation of the Cauchy type integral in
+the neighbourhood of infinity to derive the result. Fix z ∈ D − far enough from the
+origin so that it satisfies |z| > |τ | for every point τ on the contour C. Expanding the
+kernel into a geometric series:
+                                  1     1    1
+                                     =− ·
+                                τ −z    z 1 − τz
+                                           ∞
+                                        1 X  τ n
+                                     =−
+                                        z n=0 z
+                                             ∞
+                                             X τ n−1
+                                       =−
+                                             n=1
+                                                   zn
+
+This series will converge for |τ | < |z|. Now we multiply through by the density over
+a factor of 2πi, and then integrate over C with respect to τ to obtain the expression
+                                              Z "       ∞
+                                                                 #
+                    1      ϕ(τ )         1                 τ n−1
+                         Z                             X
+                                 dτ = −          ϕ(τ )        n
+                                                                   dτ.
+                   2πi   C τ −z         2πi    C       n=1
+                                                            z
+
+    On the left hand side, we have the Cauchy type integral Φ(z). For the right hand
+side, note that we can pull the sum out of the integrand whenever integrating the
+product of a convergent power series with a continuous function (see Section 65 of
+[3]). This technique allows one to integrate a power series term by term. In view of
+our choice of z and continuity of the density along the contour C, we arrive at
+10           CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+                                                    ∞
+                                                    X an
+                                    Φ(z) =
+                                                    n=1
+                                                          zn
+
+where
+                                       1
+                                            Z
+                               an = −               τ n−1 ϕ(τ ) dτ.
+                                      2πi       C
+                 P∞        n
+Since Φ (1/z) = n=1 an z has a removable singularity at z = 0, Φ can be holomor-
+phically extended to the point at infinity, and Φ(∞) has the announced value.
+
+
+1.2     The Hölder Condition
+To get a handle on the Cauchy type integral along the singular line, we need a
+particularly nice density function. What is meant by “nice” in this context will be
+the focus of this section. Just as uniform continuity is a strong form of continuity in
+the sense that it requires that a δ can be found that works over the entire domain,
+uniform continuity can be strengthened by restricting how quickly function values can
+approach each other.
+Definition 1.2.1 (The Hölder Condition). Let D be a subset of the complex plane,
+and let ϕ : D → C be a complex-valued function defined on D. We say that ϕ satisfies
+the Hölder condition on D if there exists constants A > 0 and 0 < λ ≤ 1 having the
+property that
+                             |ϕ(z) − ϕ(w)| ≤ A |z − w|λ
+whenever z, w ∈ D. Alternatively, we say that ϕ is λ-Hölder, or simply Hölder
+continuous. We refer to A as the Hölder constant, and λ as the Hölder index.
+Remark. Values of λ exceeding 1 are not under consideration due to redundancy.
+For if ϕ satisfies the above condition for some λ > 1, then rearranging the inequality
+we find that
+                               ϕ(z) − ϕ(w)
+                          0≤                 ≤ A |z − w|λ−1 .
+                                   z−w
+   As z → w, the difference quotient goes to 0 by the squeeze theorem. This implies
+that ϕ is differentiable on D, where ϕ′ ≡ 0, forcing ϕ to be constant on each connected
+component of D.
+    As the naming convention may suggest, the Hölder index is the essential charac-
+teristic of the condition, and not so much the constant. Its size is what classifies the
+Hölder functions, and ultimately controls the behaviour of the function.
+    Note that the larger the value of λ, the more severe the restriction. Thus the case
+λ = 1 encapsulates the smallest class of these functions, which are often referred to
+as being Lipschitz continuous, or satisfying the Lipschitz condition.
+    Next, we establish some basic properties of Hölder continuous functions.
+11                                                  1.2. THE HÖLDER CONDITION
+
+Proposition 1.2.2. A Hölder continuous function ϕ is in particular uniformly con-
+tinuous.
+
+Proof. Let λ and A denote the Hölder index and constant of ϕ in a set D, respectively,
+and let ε > 0 be given. Choose δ = (ε/A)1/λ . If z, w ∈ D satisfy |z − w| < δ, by
+Hölder continuity of ϕ in D we have
+
+                           |ϕ(z) − ϕ(w)| ≤ A |z − w|λ < ε.
+
+
+
+Example 1.2.1. The prototypical example of a uniformly continuous
+                                                                  function that
+does not satisfy the Hölder condition is the following. Let f : 0, 12 → R be defined
+as                                   (
+                                        1
+                                             if 0 < x ≤ 21
+                             f (x) = ln(x)
+                                      0      if x = 0.
+    It is readily observed that f constitutes a uniformly continuous function. However,
+for any combination of constant A > 0 and index 0 < λ ≤ 1, we can always violate
+the bound in Definition 1.2.1. Recall from elementary calculus that for every λ > 0,
+
+                                   lim xλ ln(x) = 0.
+                                  x→0+
+
+In words, the positive power functions completely dominate the logarithm near zero.
+So for any constant A > 0, we can certainly find x sufficiently close to 0 so that
+
+                                                  1
+                                     xλ ln(x) <
+                                                  A
+whence
+                                                1
+                          |f (x) − f (0)| =         > A |x|λ .
+                                              ln(x)
+Proposition 1.2.3. Suppose that α and β satisfy the Hölder condition on a smooth
+contour C, with Hölder indices λ and µ, respectively. Then both their sum and product
+satisfy the Hölder condition on C. If additionally, β does not vanish on C, then their
+quotient satisfies the Hölder condition as well. In each case, the new Hölder index
+will be the smaller of the two original indices.
+
+Proof. We shall prove each result in succession to make use of previously established
+bounds without repeated justification.
+   Let A and B denote the Hölder constants of α and β, respectively. As we are
+assuming the length of C to be a finite quantity, by definition the distance between
+any two points lying on C is no greater than the length of the contour C, denoted by
+12            CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+ℓ(C). Without loss of generality, assume λ ≤ µ. Set ε := µ − λ, M := max{A, B},
+and let z, w ∈ C.
+   First, we get an estimate for their sum:
+
+          |(α(z) + β(z)) − (α(w) + β(w))| ≤ |α(z) − α(w)| + |β(z) − β(w)|
+                                          ≤ A |z − w|λ + B |z − w|µ
+                                          ≤ M |z − w|λ (1 + |z − w|ε )
+                                          ≤ M (1 + ℓ(C)ε ) |z − w|λ
+
+which is what we wanted to show. Now, C is compact, so we can find R > 0 with the
+property that
+                          |α(z)| ≤ R and |β(z)| ≤ R
+for every z ∈ C. We can now obtain an estimate for the product:
+
+        |α(z)β(z) − α(w)β(w)| ≤ |β(z)| |α(z) − α(w)| + |α(w)| |β(z) − β(w)|
+                              ≤ R (|α(z) − α(w)| + |β(z) − β(w)|)
+                               ≤ RM(1 + ℓ(C)ε ) |z − w|λ .
+
+   Finally, we examine the case for quotients. Assume that β(z) 6= 0 for every point
+z on the contour C. By continuity, we can bound |β(z)| away from 0 by a positive
+constant on a neighbourhood of every point on the contour. An application of the
+Heine-Borel theorem allows us find a uniform lower bound on β. That is, there is
+K > 0 with the property that K ≤ |β| on C. Then we obtain
+
+              α(z) α(w)   |β(w)| |α(z) − α(w)| + |α(w)| |β(z) − β(w)|
+                  −     ≤
+              β(z) β(w)                   |β(z)β(w)|
+                                        ε
+                          RM(1 + ℓ(C) )
+                        ≤          2
+                                          |z − w|λ
+                                K
+as desired.
+Proposition 1.2.4. Suppose that ϕ is λ-Hölder on a smooth contour C. Then for
+any 0 < α < λ, ϕ is α-Hölder on C.
+Proof. As C is rectifiable, it has finite length ℓ(C). Let A > 0 denote the Hölder
+constant of ϕ on C. For any pair of points z, w ∈ C, we have
+
+                       |ϕ(z) − ϕ(w)| ≤ A |z − w|λ
+                                     = A |z − w|λ−α |z − w|α
+                                     ≤ Aℓ(C)λ−α |z − w|α .
+13                                                                        1.2. THE HÖLDER CONDITION
+
+Remark. The previous two propositions above can be shown to remain true in general
+for arbitrary subsets of the complex plane, so longs as the sets have finite diameter.
+
+Example 1.2.2. As was shown by Proposition 1.2.4, the classes of Hölder continuous
+functions form a sort of containment with each other in the sense that functions which
+satisfy the condition for larger indices also satisfy it for smaller indices. It
+                                                                               √turns out
+that this containment is strict. For example, take the function f (x) = x defined
+on the interval [0, 1]. It is straightforward to show that f is Hölder continuous with
+index 21 . Let a, b ∈ [0, 1]. Then
+
+                    √        √       2       √               √       √        √
+                        a−       b       ≤       a+              b       a−       b = |a − b| .
+
+Taking the square root of both sides lends the desired result. This happens to be the
+maximum Hölder index we can achieve on this interval. For suppose that 0 < ε ≤ 12
+and A > 0. Then
+
+                                                                  A
+                                                         1>
+                                                                 A+1
+                                                         1                            1
+                                                         2                            2
+                                                                                        +ε
+                                         1                                1
+                            ⇒                    1           >A                   1
+                                 (A + 1)         ε               (A + 1) ε
+                                                                                     1
+                                                                  12 +ε            2
+                                                                                       +ε
+                                             1                    3           1
+                            ⇒                        1       >A                    1
+                                     (A + 1) 2ε                   4        (A + 1) ε
+                                                                                                        1
+                                                                                                        2
+                                                                                                          +ε
+                    1                    1                                1                    1
+           ⇒            1   −                        1       >A                   1   −             1          .
+               (A + 1) 2ε       2 (A + 1) 2ε                         (A + 1) ε            4 (A + 1) ε
+                                  h           i−1
+If we let a = (A + 1)−1/ε and b = 4 (A + 1)1/ε , then a, b ∈ [0, 1], and by the final
+inequality above:
+                               √    √              1
+                                 a − b > A |a − b| 2 +ε
+
+so the Hölder condition is not satisfied, thus proving our claim. We avoided choosing
+one of the points to be zero to emphasize that the problem point is not zero itself.
+The limiting factor on the Hölder index is in the rate of change of the function near
+0.
+
+Proposition 1.2.5. Let f be α-Hölder on D, and suppose that g is λ-Hölder on the
+image of f . Then the composition g ◦ f is λα-Hölder on D.
+14           CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+Proof. Let A, B > 0 denote the Hölder constants associated with g and f , respec-
+tively. Let z1 , z2 be points in the set D. We have
+                    |(g ◦ f )(z1 ) − (g ◦ f )(z2 )| ≤ A |f (z1 ) − f (z2 )|λ
+                                                     ≤ AB λ |z1 − z2 |λα .
+
+
+   Often, both the Lipschitz and general Hölder condition are thought of as local
+properties. Given some well-behaved function, different subsets of its domain may
+require different indices or constants, let alone continue to satisfy the condition. This
+notion is made precise with the following definition.
+Definition 1.2.6 (Local Lipschitz Condition). We say that a function f : D → C
+is locally Lipschitz at a point z ∈ D if there is a neighbourhood B of z such that f
+satisfies the Lipschitz condition in D ∩ B. That is, there is r > 0 and a constant
+M > 0 (possibly depending on z) such that
+
+                              |f (z1 ) − f (z2 )| ≤ M |z1 − z2 |
+for all z1 , z2 ∈ B(z, r) ∩ D. If f is locally Lipschitz at every point in D, then we say
+f is locally Lipschitz on D.
+
+Remark. The above definition generalizes to a local Hölder condition in the obvious
+way. We will not explicitly need it however.
+    In certain contexts, the distinction between locally Lipschitz and simply Lipschitz
+is be made by referring to the latter as globally Lipschitz, calling attention to the fact
+that we can find a Lipschitz constant that works for any pair of points in the set.
+    The rest of this section will be dedicated to identifying familiar function and
+domain conditions that imply Lipschitz continuity.
+Proposition 1.2.7. If f is analytic on a subset D of the complex plane, then f is
+locally Lipschitz on D.
+Proof. There must be an open set Ω containing D in which f is analytic, so fix z0 ∈ D
+and take r > 0 such that B(z0 , r) ⊂ Ω. Using analyticity of f and a consequence
+of the maximum modulus principle, we can find w0 > 0 on the boundary of B(z0 , r)
+with the property that |f ′ (w)| ≤ |f ′ (w0 )| for every w ∈ B(z0 , r). Choose a point z
+that lies in both D and the open ball B(z0 , r). Since open balls are convex, we can
+connect z0 and z with a straight line L that is entirely contained within B(z0 , r).
+Combining the fundamental theorem of contour integrals and the estimation lemma,
+we find                              Z
+                   |f (z) − f (z0 )| =       f ′ (z) dz ≤ |f ′ (w0 )| |z − z0 | .
+                                         L
+15                                                  1.2. THE HÖLDER CONDITION
+
+   We should expect that when formulating a local version of a property, the global
+condition should imply the local condition immediately. What is often of interest is
+what is needed to make the converse direction true. That is, if we are given that the
+local condition is satisfied everywhere, what extra conditions are needed to guarantee
+we have the global condition? This theorem answers that question for the Lipschitz
+condition.
+Theorem 1.2.8. If a function f is locally Lipschitz on a compact subset K of the
+complex plane, then it is globally Lipschitz on K.
+Proof. For the sake of contradiction, suppose that f is not globally Lipschitz. Then
+the quotient
+                                    f (z) − f (w)
+                                                                                 (1)
+                                        z−w
+is unbounded on the set K × K − diag(K), where diag(K) = {(τ, τ ) : τ ∈ K}. This
+means that for each n ∈ N, we can find (zn , wn ) ∈ K × K − diag(K) such that
+
+                                  f (zn ) − f (wn )
+                                                    ≥ n.                           (2)
+                                      zn − wn
+   Since f is locally Lipschitz in K, f is in particular continuous on K, and hence
+bounded on K. It follows that the numerator in (1) is bounded on K. Thus for the
+inequality in (2) to be true on K × K − diag(K), it must be the case that
+
+                            |zn − wn | → 0 as n → ∞.
+
+   By the Bolzano-Weierstrass theorem, we can find a subsequence (znk )∞           ∞
+                                                                       k=1 of (zn )n=1
+that converges to a complex number z0 . Moreover, as K is closed, this limit point
+must be in the set K. We claim that the subsequence (wnk )∞k=1 also converges to z0 .
+Consider the inequality
+
+                        |wnk − z0 | ≤ |wnk − znk | + |znk − z0 | .
+
+    For N sufficiently large and nk ≥ N, both terms on the right hand side can be
+made arbitrarily small.
+    What we have established contradicts the assumption that f is locally Lipschitz
+at z0 . To illustrate why, recall that by assumption there is an r > 0 such that f is
+Lipschitz in B(z0 , r) ∩ K with constant Mz0 > 0. We just showed that there is N ∈ N
+such that znk , wnk ∈ B(z0 , r) ∩ K for k ≥ N. By the Archimedean property and
+the convergence of the subsequences, we can find an index nk0 > Mz0 so large as to
+satisfy k0 ≥ N. By (2), this gives us the inequality
+
+                               f (znk0 ) − f (wnk0 )
+                                                     ≥ nk0
+                                   znk0 − wnk0
+16            CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+and in particular
+                         f (znk0 ) − f (wnk0 ) > Mz0 znk0 − wnk0 .
+     Therefore, f must be globally Lipschitz.
+
+Remark. Compactness is essential to this theorem. To illustrate why, consider the
+two analytic functions z 7→ 1/z and z 7→ z 2 . Both are first examples of functions that
+are not uniformly continuous on domains which contain a deleted neighbourhood of 0
+and ∞, respectively. By Proposition 1.2.2, neither function is Hölder continuous on
+these domains, but they are locally Lipschitz at each point by Theorem 1.2.7. Indeed,
+neither domain is compact.
+
+Corollary 1.2.9. Analytic functions satisfy the Lipschitz condition on smooth con-
+tours.
+
+Corollary 1.2.10. Let f be analytic on a compact set K ⊂ C. If g is λ-Hölder on
+the image of f , then the composition g ◦ f is λ-Hölder on K.
+Proof. The result follows at once from Theorem 1.2.7, and Proposition 1.2.5 and
+1.2.8.
+    As parameterizations of contours are defined on compact intervals of the real line,
+but are complex-valued functions, it will be useful to have some results targeted to
+this particular class of functions.
+Lemma 1.2.11. Let f : [a, b] → R be a differentiable function with bounded derivative
+on (a, b). Then f is Lipschitz continuous.
+Proof. By assumption, we can uniformly bound f ′ by some constant M > 0 on (a, b).
+For any pair of points x1 , x2 ∈ [a, b] with x2 > x1 , we apply the Mean Value Theorem
+to obtain
+                                  f (x2 ) − f (x1 )
+                                                    = f ′ (c)
+                                      x2 − x1
+for some c ∈ (x1 , x2 ). Therefore
+
+                    |f (x2 ) − f (x1 )| = |f ′ (c)| |x2 − x1 | ≤ M |x2 − x1 |
+and the claim follows.
+Example 1.2.3. The converse to Lemma 1.2.11 is not true in general. That is,
+satisfying the Lipschitz condition on a subset of R is not strong enough to imply
+differentiability everywhere on that set. A simple example is the real absolute value
+function, which is obviously Lipschitz continuous everywhere, but not differentiable at
+the origin. However, real Lipschitz continuous functions can be shown to be absolutely
+continuous, which is enough to guarantee differentiability almost everywhere.
+17                         1.3. PRINCIPAL VALUE OF A SINGULAR INTEGRAL
+
+Theorem 1.2.12. Let α : [a, b] → C be a complex-valued function of one real variable.
+Suppose that α is differentiable and has bounded derivative on (a, b). Then α is
+Lipschitz continuous.
+
+Proof. Let x(t) and y(t) denote the real and imaginary parts of the function α, so that
+α(t) = x(t)+iy(t). Then the derivative of the function is given by α′ (t) = x′ (t)+iy ′ (t).
+By assumption, there is a uniformly bounding constant M > 0 for the function α′ .
+Note that the bound
+                                 |x′ | , |y ′ | ≤ |α′ | ≤ M                             (1)
+holds on (a, b). Since both of x(t) and y(t) are real differentiable functions, by Lemma
+1.2.11 they are Lipschitz continuous, and M can be used as the Lipschitz constant
+by (1). Letting t1 , t2 ∈ [a, b], we find
+
+                  |α(t1 ) − α(t2 )|2 = (x(t1 ) − x(t2 ))2 + (y(t1 ) − y(t2 ))2
+                                    = |x(t1 ) − x(t2 )|2 + |y(t1) − y(t2 )|2
+                                    ≤ 2M 2 |t1 − t2 |2 .
+
+thus the conclusion follows.
+
+
+1.3      Principal Value of a Singular Integral
+In this section, we look at a concept known as a principal value: a way of assigning
+a meaningful value to improper integrals where the integrand contains a singularity.
+This is with the view of determining when it is possible to extract a usable value for
+the Cauchy type integral along the singular line. We begin with a definition.
+
+Definition 1.3.1 (Principal Value Integral). Let C be a smooth contour in the τ -
+plane, and let τ0 be a point on C. Let Cr := C − B(τ0 , r) denote the contour C with
+a neighbourhood of radius r > 0 around the point τ0 removed. Let ϕ be an integrable
+function on Cr . For the singular integral with Cauchy kernel and ϕ density
+
+                                             ϕ(τ )
+                                        Z
+                                                   dτ
+                                          C τ − τ0
+
+we define its principal value as
+
+                                 ϕ(τ )                         ϕ(τ )
+                              Z                        Z
+                         P.V.          dτ := lim+                    dτ.
+                              C τ − τ0       r→0           Cr τ − τ0
+
+Remark. It can be shown that for any point τ0 on a smooth contour, there exists an
+open ball centered at τ0 that contains a single arc of the contour C. This a subtle,
+but important fact because we want to maintain as much of the curve as possible.
+18           CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+When examining the limit, it would be awfully inconvenient to have to consider the
+possibility of portions of the curve being deleted that are close to the the singularity in
+space, but far enough away in terms of distance along the curve as to not affect what
+the limit is attempting to capture. The proof requires a topological argument, which
+is given in Appendix B.
+
+    Typically, we only talk about the principal value of an integral when a singularity
+is present in the integrand. However, if we were to use the principal value definition
+on a function without a singularity, it would produce the same value as the regular
+contour integral definition. To see why, let f be continuous on a smooth contour C,
+τ0 a point on C, and r > 0 small enough so that Br = B(τ0 , r) ∩ C contains one
+connected component. By the estimation lemma:
+                            Z
+                                     f (τ ) dτ ≤ sup |f (τ )| · ℓ(Br ).
+                                Br                τ ∈C
+
+
+   The length of Br approaches 0 as r goes to 0, hence so does the above integral. It
+then follows that the contour integral and principal value integral of f over C will be
+the same.
+    For an intuition-building example, consider the real-valued function f (x) = 1/x
+on [−1, 0) ∪ (0, 1]. Interpreting the improper integral of f on this interval as the
+area under the curve, we could convince ourselves that—in some sense—the “areas”
+bounded by f above and below the x-axis cancel each other out, so the integral should
+be 0. However, as one learns in a course of integral calculus, this is a divergent integral
+under the standard notion of improper integrals. If instead we use a principal value
+integral, not only does the integral exists, but the result is indeed zero. It is left to
+the inquisitive reader to investigate how the values of this integral with respect to a
+principal value changes if the definition is modified to allow differing approaches on
+either side of the singularity.
+
+Remark. While symmetry is an essential property in the deletion process of the prin-
+cipal value integral to ensure that one direction of approach is not favoured over the
+other, it is not strictly necessary to delete a neighbourhood of τ0 in the limiting pro-
+cess. As we will see in the following results, the important characteristic is that the
+ratio between the distance from τ0 to each of the new end points created through dele-
+tion approaches 1. That is, the symmetry must exist in the limit, but not necessarily
+anywhere else. Using basic open balls, this ratio is always 1. In more advanced or
+delicate treatments, the redefinition is necessary.
+
+    The following lemma gives us a formula for the principle value of the simplest
+singular integral.
+19                          1.3. PRINCIPAL VALUE OF A SINGULAR INTEGRAL
+
+Lemma 1.3.2. Let C be a smooth contour and τ0 be a point on C that does not
+coincide with its endpoints. Then the principal value singular integral with Cauchy
+kernel and unit density
+                                          dτ
+                                    Z
+
+                                      C τ − τ0
+
+exists. If C is open with true endpoints a and b, the formula for its principal value is
+given by
+                              dτ
+                         Z
+                    P.V.           = log(b − τ0 ) − log(a − τ0 ) + πi.
+                          C τ − τ0
+
+     If C is closed, the value is simply iπ.
+
+
+Proof. We first note that the primitive of the integrand in question involves the
+complex logarithm, given by log(τ − τ0 ). To be able to perform the computation, we
+must outline how a branch of the logarithm should be chosen. The general form will
+be to cut along a curve that connects τ0 and ∞, on the right side with respect to the
+direction of travel of the contour C. Moreover, let the curve wander in such a way
+that it never passes through the contour again. This is clearly possible if the contour
+is open, and in the case that it is closed, our choice of cutting on the right hand side
+ensures the existence of such a cut.
+    Let Cr denotes the contour without the problematic region as in the definition,
+and let z1 and z2 denote the newly created endpoints of the contour Cr that result
+from the removal of the neighbourhood around τ0 . We compute:
+
+
+                 dτ
+           Z                          z1                  b
+                      = log (τ − τ0 ) + log (τ − τ0 )
+            Cr τ − τ0                 a                   z2
+
+                      = log(b − τ0 ) − log(a − τ0 ) + log(z1 − τ0 ) − log(z2 − τ0 )
+                                                                       
+                                                             |z1 − τ0 |
+                      = log(b − τ0 ) − log(a − τ0 ) + ln                  +
+                                                             |z2 − τ0 |
+                        i [arg(z1 − τ0 ) − arg(z2 − τ0 )] .
+
+    Notice that the values of |z1 − τ0 | and |z2 − τ0 | are equal, which in turn means
+the corresponding ln term vanishes. Also, if C is a closed contour, then a = b, so the
+first two log terms cancel each other out.
+    Our concerns now lie with what happens to the difference of the arguments in the
+limit. This proof outline relies on some geometric intuition, and can be replaced with
+the following line of reasoning: As the contour is smooth, it has a well-defined linear
+approximation at τ0 . Therefore as we decrease the radius of the open ball around τ0 ,
+the points z1 and z2 are tending towards that linear approximation. Therefore, the
+angle between the two tends to π in the limit. This is certainly the more direct and
+20           CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+elegant line of reasoning, but we shall give a more in-depth outline in the following
+paragraph for the cautious reader.
+    For simplicity, let us assume that τ0 = 0, and that on a neighbourhood of τ0 ,
+the contour C lies entirely in the 1st and 3rd quadrants of the coordinate plane,
+and the tangent to C at each point in this neighbourhood is bounded. By way of
+a geometric argument, the limit we wish to take is invariant under translation and
+rotation, thus this same argument may be applied for general contours. Note that
+the quadrant condition makes use of the fact that C is continuously differentiable on
+a neighbourhood of τ0 . Let γ(t) = x(t) + iy(t) parameterize the contour C such that
+γ(0) = τ0 = 0, and for t > 0, γ(t) is in the 1st quadrant. Let θ′ be the angle that the
+tangent vector to C at the origin makes with the positive real axis. Using continuity
+of the arctan function and L’Hopital’s rule:
+                                                              
+                                                          y(t)
+                           lim arg γ(t) = lim+ arctan
+                          t→0+             t→0            x(t)
+                                                              
+                                                          y(t)
+                                        = arctan lim+
+                                                   t→0 x(t)
+                                                   ′ 
+                                                    y (0)
+                                        = arctan
+                                                    x′ (0)
+                                        = θ′ .
+
+   Now, as r → 0, both z1 → τ0 and z2 → τ0 . Since z1 lies in the 3rd quadrant,
+arg(z1 ) = π + arg(−z1 ). By above, this implies that as r → 0, arg(z1 ) approaches
+π + θ′ if we substitute in −γ. As z2 lies in quadrant 1, it follows directly from the
+limit calculation that arg(z2 ) approaches θ′ as r → 0. This shows that
+
+                          lim [arg(z1 − τ0 ) − arg(z2 − τ0 )] = π
+                          r→0
+
+whence
+                                   dτ
+                          Z
+                   lim+                 = log(b − τ0 ) − log(a − τ0 ) + πi.
+                  r→0         Cr τ − τ0
+
+
+
+
+    We are now in a position to give sufficient conditions for the existence of the
+principal value of the singular integral with Cauchy kernel.
+
+Theorem 1.3.3. Let C be a smooth contour in the τ -plane. Suppose that the function
+ϕ : C → C is Hölder continuous on C. Then for any fixed point τ0 on the contour
+not coinciding with the endpoints of C, the principle value of the singular integral
+
+                                              ϕ(τ )
+                                          Z
+                                                    dτ
+                                           C τ − τ0
+21                           1.3. PRINCIPAL VALUE OF A SINGULAR INTEGRAL
+
+exists. If C is an open contour with true endpoints a and b, we can represent the
+principal value as
+
+        ϕ(τ )                   ϕ(τ ) − ϕ(τ0 )
+      Z                      Z
+P.V.          dτ = P.V.                        dτ + ϕ(τ0 ) [log(b − τ0 ) − log(a − τ0 ) + πi] .
+     C τ − τ0                 C    τ − τ0
+
+     On the other hand, if C is a closed contour, we can represent the principal value
+as
+                            ϕ(τ )                     ϕ(τ ) − ϕ(τ0 )
+                        Z                         Z
+                    P.V.          dτ = P.V.                          dτ + iπϕ(τ0 ).
+                         C τ − τ0                   C    τ − τ0
+Proof. Let λ denote the Hölder index of ϕ on C. It is clear that we may write the
+singular integral in the statement of the theorem as
+
+                  ϕ(τ )                   ϕ(τ ) − ϕ(τ0 )                             dτ
+                Z                      Z                                         Z
+          P.V.          dτ = P.V.                        dτ + ϕ(τ0 ) · P.V.               .
+               C τ − τ0                 C    τ − τ0                              C τ − τ0
+
+    By Lemma 1.3.2, the second singular integral on the right hand side exists and
+has the anticipated values for both cases. All that is left to show is to show that the
+remaining singular integral on the right hand side involving the difference quotient
+exists in the sense of the principal value. Let α : [0, 1] → C be a parameterization
+of the contour C, and let t0 ∈ (0, 1) denote α−1 (τ0 ). Expanding this principal value
+integral into an improper integral of a real variable, we have
+
+                                       Z 1
+              ϕ(τ ) − ϕ(z)             ϕ(α(t)) − ϕ(α(t0 )) ′
+            Z
+       P.V.                dτ =                            · α (t) dt
+            C    τ − τ0             0     α(t) − α(t0 )
+                                   Z 1
+                                       ϕ(α(t)) − ϕ(α(t0 ))       t − t0
+                                 =                         ·                 · α′ (t) dt.
+                                    0        t − t0          α(t)  −  α(t0 )
+
+   It is clear that this integral converges away from the point t0 , so we only need to
+check convergence of the integral over some a neighbourhood of t0 . Choose 0 < x1 < t0
+and t0 < x2 < 1, and let I = [x1 , x2 ]. We have reduced the problem to showing that
+the improper integral
+                    Z x2
+                          ϕ(α(t)) − ϕ(α(t0 ))      t − t0
+                                              ·               · α′ (t) dt           (1)
+                      x1         t − t0         α(t) − α(t0 )
+exists. Define a function f : I → C by
+                                 (
+                                              t−t0
+                                           α(t)−α(t0 )
+                                                       α′ (t)   if t 6= t0
+                             f (t) =                                         .
+                                           1                    if t = t0
+   This function is continuous on I, so it follows that there is M > 0 with the property
+that |f | ≤ M on I. By only considering the behaviour of α on I, it is immediate that
+22           CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+α′ is continuous on I since we are on a strictly smaller neighbourhood of t0 , and hence
+it is uniformly bounded on I. By Theorem 1.2.12, α is Lipschitz continuous on I,
+and by Theorem 1.2.5 the composition ϕ ◦ α is λ-Hölder on I. Letting A > 0 denote
+the Hölder index of this composition, we have the following bound for the integrand
+of (1):
+                ϕ(α(t)) − ϕ(α(t0 ))       t − t0                  AM
+                                    ·               · α′ (t) ≤              .
+                        t − t0        α(t) − α(t0 )            |t − t0 |1−λ
+    When integrated over I, the right hand side of the inequality forms a convergent
+p-integral, so by the comparison test for integrals on the real line, the integral in (1)
+exists, which completes the proof.
+
+Remark. Notice that use of the Hölder condition on the density ϕ was only used
+locally (and often is). That is, for existence of the principle value integral at any
+given point, the density need only be locally Hölder at that particular point (and of
+course being integrable everywhere else on the contour). This will continue to be the
+case for upcoming results.
+
+   We can now extend the domain of definition of the Cauchy type integral, provided
+the density function behaves accordingly.
+
+Definition 1.3.4 (Value of the Cauchy Type Integral on the Singular Line). Suppose
+that the density ϕ of the Cauchy type integral Φ is locally Hölder at a point τ0 on the
+contour of integration. Then we define the value of Φ at τ0 as:
+
+                                            1           ϕ(τ )
+                                                 Z
+                            Φ(τ0 ) := P.V.                    dτ.
+                                           2πi       C τ − τ0
+
+
+
+1.4      The Jump Formula
+With a working definition of the Cauchy type integral on the contour of integration,
+we can begin an analysis of the behaviour of the function near the singular line. More
+specifically, we are interested in how the original integral definition off the contour
+and the principal value definition on the contour interact with each other when taking
+limits to the singular line. This section will accomplish this in two main steps.
+   The following is merely a convenient technicality.
+
+Proposition 1.4.1. For any fixed point τ0 on a contour C that is not one of its
+endpoints, and any x0 > 0, we can parameterize C with a function γ : [−x0 , x0 ] → C
+so that γ(0) = τ0 .
+
+Proof. Suppose that α : [0, 1] → C parameterizes a contour C. Note that the interval
+[0, 1] can always be used as the domain of any parameterization since the map t 7→
+23                                                           1.4. THE JUMP FORMULA
+
+(b − a)t + a provides a bijection between [0, 1] and an arbitrary closed interval [a, b].
+Write t0 ∈ (0, 1) to represent α−1 (τ0 ). For x0 > 0, we can define γ by:
+                              h        i
+                            α t0 xt + 1         if − x0 ≤ t ≤ 0
+                                    0
+                     γ(t) =                   
+                            α t [1 − t ] + t    if 0 < t ≤ x0 .
+                                x0     0     0
+
+
+
+
+   As is often the case, we use a Lemma for the heavy lifting. Known as “The Basic
+Lemma,” the result shows that the same density condition as in Theorem 1.3.3 is
+enough for a closely related integral-defined function to be continuous.
+Lemma 1.4.2. Let C be a smooth contour in the τ -plane. Let τ0 be a point on C
+that does not coincide with an endpoint of C. Suppose that the function ϕ : C → C
+satisfies the Hölder condition. Define ψ : C → C by
+
+                                         ϕ(τ ) − ϕ(τ0 )
+                                      Z
+                               ψ(z) =                   dτ.
+                                       C     τ −z
+     Then ψ is a well-defined function, and is continuous at the point z = τ0 . That is,
+                                                  ϕ(τ ) − ϕ(τ0 )
+                                               Z
+                      lim ψ(z) = ψ(τ0 ) = P.V.                   dτ.
+                     z→τ0                       C    τ − τ0
+Proof. Note that ψ being well-defined is a consequence of Theorem 1.3.3. All we need
+to show now is that it is indeed continuous at τ0 . Write
+
+                                              z − τ0 ϕ(τ ) − ϕ(τ0 )
+                                           Z
+                  |ψ(z) − ψ(τ0 )| = P.V.            ·               dτ .              (1)
+                                            C τ −z      τ − τ0
+
+    Let δ > 0 denote the radius of the disk centered at τ0 that contains exactly one
+arc of the contour C. We denote this arc by Cδ . In general, we will have to consider
+smaller neighbourhoods around τ0 . To avoid confusion in notation, let us agree that
+the value of δ may be reset to smaller values as needed. As the singularity is contained
+on the arc Cδ , it will be useful to split the integral in (1) into two pieces: one over
+this arc, the other over the rest of the contour C − Cδ . Let A > 0 and 0 < λ ≤ 1
+denote the Hölder constant and index of ϕ on the contour C, respectively.
+    To bound the first term of the integrand in (1) over Cδ , we need to consider two
+cases. First, we will examine the non-tangential limit. Consider the triangle with
+vertices z, τ and τ0 . Label the angles at vertices τ and τ0 by θτ and θτ0 , respectively.
+By the law of sines, we have the relationship:
+
+                                   sin(θτ0 )   sin(θτ )
+                                             =           .
+                                   |τ − z|     |z − τ0 |
+24           CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+   As the path z approaches τ0 is not tangent to the contour C, there is a δ-
+neighbourhood of τ0 in which the angle θτ0 is bounded away from both 0 and π.
+Therefore, there is ω0 > 0 with the property that sin(ω0 ) ≤ sin(θτ0 ) in this neigh-
+bourhood of τ0 . We can then derive the bound
+
+                                        z − τ0      1
+                                               ≤          .                                           (2)
+                                        τ −z     sin(ω0 )
+
+    Using Proposition 1.4.1, let α : [−1, 1] → Cδ be a parameterization of the arc
+where α(0) = τ0 and the endpoints of the domain map to the endpoints of the arc.
+If we restrict the image of α by shrinking δ from its current value, we also shrink
+the domain of the parameterization. So for 0 < δ ′ ≤ δ, the restriction is given by
+αδ′ : [l(δ ′ ), u(δ ′)] → Cδ′ , where the functions l and u satisfy −1 ≤ l(δ ′ ) < 0 and
+0 < u(δ ′ ) ≤ 1, both functions map to the endpoints of the arc Cδ′ and both tend to
+zero as δ ′ tends to zero.
+    Let I1 denote the integral in (1) taken over the arc Cδ . Applying (2) and the usual
+comparison theorem for contour integrals:
+
+                                                                      Z u(δ)
+                 z − τ0 ϕ(τ ) − ϕ(τ0 )         1                               ϕ(αδ (t)) − ϕ(αδ (0))
+             Z
+ |I1 | = P.V.          ·               dτ ≤                                                          dt.
+              Cδ τ − z     τ − τ0           sin(ω0 )                   l(δ)       αδ (t) − αδ (0)
+
+
+   The integral on the right-hand side of the inequality can be bounded above by a
+convergent p-integral as was demonstrated in the proof of Theorem 1.3.3. Using the
+same notation for constants, we have
+                       Z u(δ)                                                   Z u(δ)
+               1                ϕ(αδ (t)) − ϕ(αδ (0))        AM                           dt
+                                                      dt ≤                                        .
+            sin(ω0 )    l(δ)       αδ (t) − αδ (0)         sin(ω0 )              l(δ)    |t|1−λ
+
+   Finally note that since we may need to shrink δ, the values of l and u may no
+longer be symmetric about 0, so we shall take r(δ) to be the larger of the two in terms
+of magnitude. Thus
+                                                    Z r(δ)
+                                           AM                    dt
+                                 |I1 | ≤                         1−λ
+                                         sin(ω0 )    −r(δ) |t|
+                                                         Z r(δ)
+                                        2AM                            dt
+                                     =           lim
+                                       sin(ω0 ) x→0+         x        t1−λ
+                                       2AMr(δ)λ
+                                     =              .                                                 (3)
+                                        λ sin(ω0 )
+
+     Let ε > 0 be given. By all previous discourse, we can choose δ > 0 such that
+|I1 | < ε/2 . Let I2 denote the integral in (2) taken over the contour(s) C − Cδ . Notice
+25                                                         1.4. THE JUMP FORMULA
+
+that the integrand of I2 does not possess any singularities, so it is indeed continu-
+ous at the point z. That is, there is δ—no larger than the previously established
+value—satisfying |I2 | < ε/2, for z δ-close to τ . Alas, we obtain
+
+                            |ψ(z) − ψ(τ0 )| ≤ |I1 | + |I2 | < ε
+
+for |z − τ0 | < δ. This takes care of the non-tangential case.
+     Next, we show that ψ behaves as a continuous function at τ0 when the path of
+approach is along contour itself. Notice that in our analysis thus far, our estimates
+have been independent of the point τ0 on the contour. That is, for z approaching τ0
+on either side of the contour, ψ behaves as a uniformly continuous function.
+     Let ε > 0 be given. Then for z not on the contour, there exists a δ > 0 such that
+if |z − τ0 | < δ, then |ψ(z) − ψ(τ0 )| < ε/2. Here, we are assuming z is taking a non-
+tangential approach. Choose a point τ1 on the contour C such that |τ0 − τ1 | < δ/2
+and a point z on a fixed side of C so that |z − τ0 | < δ/2. Then |z − τ1 | < δ, and in
+view of the uniformity of non-tangential approaches mentioned previously, we have
+|ψ(z) − ψ(τ1 )| < ε/2. Thus
+
+                |ψ(τ0 ) − ψ(τ1 )| ≤ |ψ(τ0 ) − ψ(z)| + |ψ(z) − ψ(τ1 )| < ε
+
+proving continuity for limiting values along the contour.
+    Finally, we look at the tangential limit case. Both of the previously proven cases
+can be used. On page 34 in “Singular Integral Equations” by Muskhelishvili [10], it
+is shown that we can always find a point τ ′ on the contour C such that the quantities
+|z − τ ′ | and |z − τ0 | are both arbitrarily small, where τ ′ approaches τ0 along a non-
+tangential path. The proof is quite technical, and best left to the curious reader to
+examine its details. This result combined with the first two cases guarantees that
+
+                |ψ(z) − ψ(τ0 )| ≤ |ψ(z) − ψ(τ ′ )| + |ψ(τ ′ ) − ψ(τ0 )| < ε
+
+whenever z is sufficiently close to τ0 . This concludes the proof of the lemma.
+
+    With all the difficult work behind us, the main result follows relatively easily,
+although what it reveals is rather unintuitive.
+
+Theorem 1.4.3 (The Jump Formula on Smooth Contours). Let C be a smooth con-
+tour in the τ -plane. If the density ϕ of the Cauchy type integral
+
+                                          1     ϕ(τ )
+                                             Z
+                                Φ(z) =                dτ
+                                        2πi C τ − z
+satisfies the Hölder condition on C, then both Φ+ and Φ− have limiting values on
+approach to a fixed point τ0 on the contour (not coinciding with its endpoints), which
+are given by the following formulae:
+26           CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+
+                                            1
+                                Φ± (τ0 ) = ± ϕ(τ0 ) + Φ(τ0 ).
+                                            2
+   This equation is referred to simply as the Jump formula, or sometimes as the
+Sokhotski formulae.
+Proof. We may begin by assuming that the contour C is closed. If the given contour
+happens to be open, we attach an open smooth contour C ′ to the end points of C so
+that a smooth closed contour is formed, and then define ϕ to be zero on C ′ . Fix a
+point τ0 on the contour C as described in the statement of the theorem. By Theorem
+1.3.3, Φ exists in the sense of the Cauchy principal value. We will use the notation
+Φ+ (τ0 ) and Φ− (τ0 ) as shorthand for a limit of Φ taken from inside D + and D − on
+approach to τ0 , respectively.
+    First, recall the possible values of the following singular integral:
+                                           
+                                                            +
+                              Z
+                                    dτ     2πi if z ∈ D
+                                           
+                                         = 0       if z ∈ D −
+                                C τ −  z   
+                                             πi if z ∈ C.
+                                           
+
+Note that the value of the integral for z located on the contour of integration is
+principal and was computed in Lemma 1.3.2. The fact that this integral defines a
+step function in z is key. Consider the following integral-defined function on C:
+                                                                               
+              1      ϕ(τ ) − ϕ(τ0 )       1     ϕ(z)                 1      dτ
+                 Z                           Z                         Z
+     ψ(z) :=                        dτ =              dτ − ϕ(τ0 )                 .
+             2πi C       τ −z            2πi C τ − z                2πi C τ − z
+    From the Basic Lemma 1.4.2, we know that this function ψ is continuous at τ0 ,
+whence ψ(τ0 ) = ψ + (τ0 ) = ψ − (τ0 ). If we look at the limits as z tends to τ0 from each
+of these three distinct regions, we get the following three equations:
+
+                                  "                                                   #
+                                       1          ϕ(τ )              1            dτ
+                                            Z                             Z
+         ⇒ z→τ
+            lim ψ(z) = z→τ
+                       lim                              dτ − ϕ(τ0 )
+                0             0       2πi       C τ −z              2πi       C τ −z
+            z∈D +         z∈D +
+                       = Φ+ (τ0 ) − ϕ(τ0 )                                                  (1)
+                                  "                                              #
+                             1                    ϕ(τ )                1      dτ
+                                            Z                            Z
+         ⇒ z→τ
+           lim ψ(z) = z→τ
+                       lim                              dτ − ϕ(τ0 )
+              0
+              −
+                          0
+                          −
+                            2πi                 C τ −z                2πi C τ − z
+            z∈D           z∈D
+                            −
+                       = Φ (τ0 )                                                            (2)
+                                                                                  
+                               1               ϕ(τ )                   1      dτ
+                                        Z                                Z
+              ⇒ ψ(τ0 ) = P.V.                        dτ − ϕ(τ0 ) P.V.
+                              2πi           C τ − τ0                  2πi C τ − τ0
+                                 1
+                       = Φ(τ0 ) − ϕ(τ0 ).                                                   (3)
+                                 2
+27                                                               1.4. THE JUMP FORMULA
+
+By the proceeding remarks, the expressions (1), (2), and (3) are equal:
+
+                                                                 1
+                          Φ+ (τ0 ) − ϕ(τ0 ) = Φ− (τ0 ) = Φ(τ0 ) − ϕ(τ0 ).
+                                                                 2
+Solving for both of Φ± yields the announced formula.
+
+
+Remark. The Jump formula can be rearranged to obtain the following identity over
+C minus the endpoints:
+                                     ϕ(τ ) = Φ(τ )+ − Φ(τ )− .
+So we see that a Hölder continuous function defined on a smooth contour C can
+be written as the difference of the boundary values of two functions which are each
+analytic on one side of C.
+
+     Let us return to the version of the Cauchy integral formula we proved near the
+beginning of the chapter. We can begin to justify the lengths went to that merely
+weakened the function conditions on the boundary. The reader may have been un-
+convinced that this result was all that necessary. After all, it is non-trivial to find
+a function that is analytic in some domain, yet only continuous on the boundary
+of that domain (as a side note, the Cauchy type integral with Hölder density is in
+general one of these functions). Here, we concern ourselves with the the statement of
+the theorem, and what it says about the Jump formula. Portions of the next chapter
+will promote the importance of the technique used in its proof.
+     Let f ± denote analytic functions in D ± , respectively, and let us assume that
+f − (∞) = 0. Suppose that both functions have a continuous extension to the contour
+C. Defining a function ϕ on C as the difference of the extensions, we can write:
+
+                 1      ϕ(τ )       1           f + (τ )       1          f − (τ )
+                      Z                      Z                      Z
+                              dτ =                       dτ −                      dτ.   (1)
+                2πi   C τ −z       2πi        C τ −z          2πi       C τ −z
+
+    Notice that the functions f + and f − fit the requirements of Theorems’ 1.1.7 and
+1.1.8, respectively. Thus we obtain the two valuations:
+                                                   (
+                            1      f + (τ )         f + (z) if z ∈ D +
+                                 Z
+                                            dτ =                                         (2)
+                           2πi   C τ −z             0       if z ∈ D −
+                                             (
+                            1        −
+                                 f (τ )       0        if z ∈ D +
+                                 Z
+                                        dτ =                                             (3)
+                           2πi C τ − z        −f − (z) if z ∈ D − .
+
+     Using (2) and (3), we can write (1) as
+28           CHAPTER 1. CAUCHY INTEGRALS AND THE JUMP PROBLEM
+                                                (
+                        1          ϕ(τ )            f + (z) if z ∈ D +
+                             Z
+                                         dτ =
+                       2πi       C τ −z             f − (z) if z ∈ D − .
+
+    This is a version of the Cauchy integral formula that extends to an even more
+general class of functions on C. An interpretation of the Jump formula is that most
+“nice” functions—which in our case meant Hölder continuous functions—arise in this
+way, as the difference of analytic functions.
+    The Cauchy integral formula, in its original formulation, reproduces an analytic
+function if you start with an analytic function on and inside a closed contour. It also
+solves the boundary value problem for analytic functions, but only if the boundary
+values are that of an analytic function. The rigidity of analytic functions means that
+even most smooth functions are not the boundary values of any analytic function.
+This means that this boundary value problem is not well-posed. The Jump formula
+actually fixes the issue by replacing it with a new problem. Given a density function,
+find two analytic functions whose difference is the density function. As we have
+shown, if the density function is Hölder continuous, then the Cauchy type integral
+gives us the analytic functions that reproduce in the same way the Cauchy integral
+formula does, but now on both sides of the contour, and it solves the boundary value
+problem. The Jump formula says that every Hölder continuous function is a jump of
+two analytic functions. Boundary value problems and well-posedness will be discussed
+in the first section of the next chapter.
+Chapter 2
+
+The Research Problem
+
+In the previous chapter, we studied the Cauchy type integral and found sufficient
+conditions for its existence, and then using the Jump decomposition we extended the
+Cauchy integral formula. A solid understanding of the definitions, techniques, and
+results used throughout chapter 1 are essential for this chapter. This is because the
+presentation is centred around how they come together to tell a more complete story
+of this corner of mathematics, and where it is incomplete.
+   In stark contrast to chapter 1, our discussion will be carried out in a very mathe-
+matically informal matter. What this means is that ideas will be greatly simplified,
+and details will be sparse, perhaps non-existent at times. Of course, these topics and
+their genealogy take years of training to thoroughly understand. The goal of this
+chapter is just to give the reader some appreciation for why we care in the first place.
+
+
+2.1      Boundary Value Problems
+The term “Boundary value problem” is used to describe problems whose solutions are
+functions satisfying a particular differential equation, and have the added constraint
+that they must agree with predefined values on the boundary of the domain. The
+book “Boundary Value Problems” [4]—in which chapter 1 takes its main inspiration
+from—is concerned with solutions to this class of problems. All of the material covered
+in chapter 1 is used to begin forming a basis of knowledge for understanding boundary
+value problems—and their solutions—in general.
+    We need to establish some jargon before further discussion. A particular boundary
+value problem is said to be well-posed if a solution exists, that solution is unique, and
+the solution depends continuously on the initial values. If a question is not well-posed,
+then either modifications to the conditions, or a new question entirely is needed to
+arrive at a problem that is. Well-posed problems are of particular importance to both
+mathematicians and scientists. First, having a unique solution is a must as it indicates
+that there is enough data present for the problem to be accurately captured by the
+
+                                           29
+30                                      CHAPTER 2. THE RESEARCH PROBLEM
+
+model. Second, the solution depending continuously on the data ensures stability. In
+reality, measurements always have some margin of error, and we would expect that
+a small change in the measurement should not drastically change what the solution
+tells us.
+    Note that this is only the minimum requirements defined for well-posedness of
+general boundary value problems. Different disciplines and even particular problems
+may require further, stronger conditions.
+
+2.1.1    The Dirichlet Problem
+Let us focus on a specific example of a boundary value problem that also happens to
+be one of the most important. It is known as the Dirichlet problem.
+    Let D be a domain in the finite plane whose boundary is a Jordan curve (called
+a Jordan domain), and let u : ∂D → F be a continuous function on the boundary of
+D, where the symbol F is used to denote either the field of real or complex numbers.
+    The Dirichlet problem states: Is there a uniquely-determined function f : D → F
+satisfying the following properties:
+
+ i . f is continuous.
+
+ ii . ∆f = 0 on D. That is, f is a harmonic function on D.
+
+iii . f = u on the boundary of D.
+
+    The problem is in fact well-posed. There are specific, interesting examples for
+certain functions u and certain domains, but the general formula for f is given by
+
+                                    1                ∂g
+                                        Z
+                         f (z) = −           u(w)       (w, z) dsw
+                                   2π   ∂D          ∂nw
+
+where nw is the unit outer normal with respect to w, meaning it is the directional
+derivative of g in the direction of the normal vector to the curve, dsw means we are
+integrating the variable w with respect to arc length, and g is the Green’s function
+of the Laplacian operator. The details of this general solution is not needed in future
+discussions, and is merely stated for reference.
+
+2.1.2    The Holomorphic Boundary Value Problem
+Next, we look a specific example of a boundary value problem whose solution is
+connected to the Jump problem.
+   Again, let D be a Jordan domain. The holomorphic boundary value problem
+poses: Given a function u : ∂D → C that is continuous (or possibly, with even “nicer”
+requirements), does there exist a holomorphic function that satisfies the following:
+31                                               2.1. BOUNDARY VALUE PROBLEMS
+
+ i . f extends to the boundary of D
+
+ ii . f is holomorphic on D
+
+iii . f = u on the boundary of D.
+
+    This problem is not well-posed! It only works for some u, indicating that we
+haven’t stated the right problem yet. For example, the function u(z) = 1/z is in par-
+ticular continuous on the boundary of the unit disk centered at the origin. However,
+since holomorphic functions are uniquely determined, it follows that the function f
+must equal u, but then f is not holomorphic on D.
+    Let us impose a stricter condition on u and see what can be said. Assume that
+u is not only continuous on the boundary, but analytic. As analyticity is a property
+that is defined in open sets, u has an analytic extension to a neighbourhood of the
+boundary. To keep things simple, assume that the boundary of D is analytic, that is,
+it can be parameterized by an analytic function on the unit circle (See Appendix C). If
+there were a solution to this holomorphic boundary value problem, it would first need
+to be an analytic continuation of u to the domain D. Since analytic continuations
+are unique, the function f must be given by the Cauchy type integral:
+
+                                        1           u(τ )
+                                             Z
+                               f (z) =                    dτ.                         (1)
+                                       2πi       ∂D τ − z
+
+     Why? The Cauchy integral formula tells us that for points sufficiently close to
+the boundary, f = u, where u is now referring to the analytic extension of u to
+the neighbourhood. Let us denote f ± as we did in the previous chapter, where the
+plus-minus denotes the interior and exterior domains, respectively. The function f
+we defined above is therefore equal to f + . By the Jump decomposition, we know that
+u = f + − f − , and finally to satisfy the third requirement of the problem, we must
+have f + = f = u, whence f − ≡ 0.
+     To summarize, for the holomorphic boundary value problem to be well-posed with
+data function u, the solution must have the property that f − ≡ 0. Not only is this a
+necessary condition, it is also sufficient. That is, there exists a solution f if and only
+if f − ≡ 0.
+     We have already developed the tools to demonstrate this! Suppose that f − ≡ 0.
+By Corollary 1.2.9 and the Jump formula, we know that
+
+                                      u = f+ − f−
+
+on the boundary of D. Note that both functions on the right-hand side are analytic
+by Theorem 1.1.10, and can be analytically continued to the boundary. We can justify
+this by moving the contour slightly outward—staying in the region of holomorphicity
+of u—using the principal of deformations of paths. The assumption that f − ≡ 0 forces
+32                                    CHAPTER 2. THE RESEARCH PROBLEM
+
+the relation u = f + on the boundary. This shows that f + solves the holomorphic
+boundary value problem (See Appendix A for details regarding the Jump problem for
+holomorphic density functions).
+   Returning to our example, observe that when u(z) = 1/z, a quick computation
+reveals that f (2) is nonzero, so f − 6≡ 0.
+   Notice that all the work we have done to understand the Cauchy integral and
+jump formula gives us a clear understanding of when the holomorphic boundary
+value problem is well-posed. This is stated as follows:
+
+    Given an analytic function u on the boundary of D, does there exist a pair of
+  functions f ± holomorphic on D ± such that u = f + − f − on the boundary of D?
+
+    We now know that the answer is yes. The analytic conditions imposed on u
+and the boundary of D are flexible as well. For example, we could assume that the
+boundary of D is smooth, and u is Hölder continuous, as we did in the previous
+chapter. By doing this, we ended up solving a stronger version on the problem. The
+weaker version we talked about just now was if the boundary of D is analytic, and
+u is analytic on a neighbourhood of the boundary. We have now seen that both are
+well-posed problems.
+    The Jump problem is also connected to the Dirichlet problem. It was Fredholm
+who used the solution to a related jump problem that concerns itself with real function
+to solve the Dirichlet problem.
+
+
+2.2     Quasicircles
+In the previous chapter, we only concerned ourselves with smooth contours. That is,
+contours that have a continuously differentiable parameterization, and non-vanishing
+tangent vectors. These were our examples of “nice” curves in the plane. Naturally,
+we may ask ourselves: “What is the worst curve we can develop a Jump formula for?”
+By worst, we mean the most poorly-behaved curves, or least regular curves, in some
+well-defined sense. This is where the quasicircle comes in. The technical details for
+the theory of quasicircles is far too advanced for this article, but an attempt will be
+made to give an intuitive picture to the reader. Let us begin the motivation by first
+thinking about a goal of mathematics in general.
+    Very broadly, every field in mathematics has a basic object that attempts to
+capture an interesting property, or physical phenomena. Mathematicians then collec-
+tively work out the details to converge on a set of axioms that form the foundation
+for the objects and the field itself. For example, group theory is about understand-
+ing the minimum structure needed to talk about symmetry. The object is the group
+itself, and it is the group axioms combined with a binary operation that captures
+33                                                              2.2. QUASICIRCLES
+
+symmetry is an abstract way. Similarly, topology is about understanding the mini-
+mum structure needed to talk about continuity. The objects are a family of “open”
+sets that form a space, and we say that a function between spaces is continuous when
+its preimage of open sets are themselves open sets. Complex analysis is no different
+at its core. It is about understanding the minimum structure needed to talk about
+complex differentiable maps, which we often refer to interchangeably as analytic or
+holomorphic functions (although typically one is chosen to emphasise the particular
+equivalent property we are thinking of the functions having). The basic objects in
+complex analysis are called Riemann surfaces. So far, we have only worked with two
+very basic examples of these objects: The plane C, and the plane plus the point at
+infinity, which is called the Riemann sphere. One way of viewing Riemann surfaces is
+as sets equipped with a notion of angle. Note that one-to-one holomorphic functions,
+called conformal maps, are functions that are locally angle-preserving. In a sense,
+holomorphic maps are to Riemann surfaces as homeomorphisms are to topological
+spaces, or group homomorphisms are to groups, or linear transformations are to vec-
+tor spaces. All of these are examples of structure preserving maps, and are central to
+talking about and comparing instances of the basic objects in each respective field.
+There is a disparity with complex analysis when compared to other subjects, espe-
+cially the two given as examples here. It is expected that the reader is not familiar
+with general Riemann surfaces—even with enough background to read the previous
+chapter—whereas the study of many other fields almost begins with the definition of
+their basic objects.
+    We are ready to return to the main topic of the section: quasicircles. Conformal
+maps, as defined above, have a very satisfying geometric interpretation. Recall that
+the Jacobian of a differentiable function is a matrix that gives the best linear approx-
+imation of the function at a point, and its entries are the partial derivatives of the
+function. The Jacobian of a surjective conformal map sends circles to circles. The
+implication here is that a conformal map is locally a rotation and a rescaling. One
+can show this using the fact that the partial derivative of analytic functions satisfy
+the Cauchy-Riemann equations. This characterization of the Jacobian ends up be-
+ing equivalent to the map itself begin angle-preserving. If a map is not conformal,
+but is continuously real differentiable, bijective, and orientation preserving, then the
+map sends circles to ellipses. By orientation preserving, we mean that the direction
+of traversal of the parameterization of any curve in the domain remains the same
+under the map. An example of a map that does not preserve orientation is the map
+z 7→ 1/z. Under this map, the unit circle has its direction of traversal reversed. This
+is easily seen when we plug in the standard parameterization of the unit circle into
+the map: eiθ 7→ e−iθ .
+    The fact that this not-quite conformal map sends circles to ellipses means that it
+is not angle-preserving in general. A quasiconformal map is roughly a function whose
+Jacobian sends circles to ellipses, where the ratio between the major and minor axis of
+the ellipses in the image is globally bounded. These maps effectively deform Riemann
+34                                     CHAPTER 2. THE RESEARCH PROBLEM
+
+surfaces by distorting their angle structure, creating a new Riemann surface.
+    A quasicircle can be defined as the image of the unit circle under a quasiconformal
+map from the plane onto itself. The technical definition underlying quasiconformal
+maps permit quasicircles to be incredibly rough and jagged, like a fractal. Two well
+known examples of rough curves that are in fact quasicircles are the Koch snowflake,
+and quadratic Julia sets where the constant term lies in the main component of the
+Mandelbrot set.
+    Quasicircles need not be rectifiable, meaning they can locally have infinite length.
+An intriguing implication of this is that they may bound a finite area with an infinitely
+long perimeter. It is perhaps far too ambitious to thoroughly cover why quasicircles
+are of so much interest to complex analysis, or even the intersection of subfields we
+are concerned with. Instead, we will point in the direction of a few reasons here, and
+expand on the third later.
+    First, there is a way that quasicircles can be placed in a one-to-one correspondence
+with the moduli space of Riemann surface [8]. The technicalities here are not impor-
+tant, only that a correspondence with a space containing the fundamental objects of
+complex analysis exists. Second, they show up as the ideal limit in physical processes,
+including random Brownian motion, percolation, and conformal field theories. Finally
+(and most importantly to us), many results involving the Cauchy type integral hold
+if and only if the curve is a quasicircle. Note that “if and only if” statements are rare
+in analysis when compared to other fields. Often the converse of a theorem has a
+pathological counterexample, especially in Real Analysis (see [5]). Discovering such a
+correspondence can indicate something significant is happening. Some of the famous
+results the reader might be familiar with include the Heine-Borel theorem, which char-
+acterizes compact sets in n-dimensional Euclidean space, the characterization of open
+sets in R, and the equivalence of convergence and the Cauchy criterion of sequences
+in R. Notice how each of these fundamental results relate back to completeness and
+compactness. These properties are incredibly important in analysis, and are closely
+linked to existence and uniqueness.
+    Unfortunately, many of the basic formulations of theorems in introductory com-
+plex analysis are unable to say anything about quasicircles. So far, the contours we
+have been integrating over have always consisted of finitely many piecewise smooth
+arcs, joined end to end. Theorems that we have relied on, like the Cauchy integral
+formula, no longer make sense with such weak constraints on the curve. A goal of
+modern research in the field is to solve this problem. We will postpone this portion
+of the discussion to the end of the chapter. We will briefly mention a work-around
+currently being used to deal with quasicircles. The general technique we used to prove
+Theorem 1.1.7 is employed to get a handle on domains whose boundaries are quasi-
+circles. In the proof, we essentially approximated the curve via homotopy and use a
+limit to get the result. This was to make up for loss of analyticity on the boundary.
+For quasicircles, the same general principal is employed, but with a different end goal:
+Approximate the boundary with more regular curves, and take a limit.
+35                                                             2.3. DIRICHLET SPACE
+
+2.3      Dirichlet Space
+Differential equations permeate mathematics. They tend to show up in unexpected
+places, far removed from physics where we tend to think of them originating from. A
+generic problem in mathematics is to solve an equation of the form Lu = f , where L
+is a differential operator (such as the Laplace operator ∆), u is the function we wish
+to find, and f is a function roughly representing some condition. The general proce-
+dure of constructing solutions to the equation is to show existence and uniqueness of
+solutions, which in turn is done by constructing the solution with an approximation
+(say a limit of a sequence of functions). Both existence and uniqueness rely on the
+ideas of completeness and compactness, so we ask ourselves: what does completeness
+and compactness look like in a space of functions? Attempting to answer this ques-
+tion leads us to the study of functional analysis. Very broadly, functional analysis
+looks to transforms existence, uniqueness, and approximations into completeness and
+compactness of function spaces. It does this by studying function spaces using the
+tools of linear algebra. Different differential equation have different natural function
+spaces which are well suited for their study. This connection between the two is a
+current area of research in analysis.
+    A general class of function spaces very important to mathematics and physics
+are Hilbert spaces. A Hilbert space is a complete inner product space. A space being
+complete has the same meaning as what we mean when we say the the real or complex
+numbers are complete: every Cauchy sequence in the space converges in said space.
+An inner product space is a vector space endowed with an inner product; a way of
+generalizing the idea of “length” and “orthogonality” to abstract vector spaces. The
+particular function space we will talk about is an example of a Hilbert space, known
+as Dirichlet space.
+    Function spaces need a notion of measuring functions so that we can define not
+only their size in the space, but also their distance to other functions in the space. We
+will use a measurement called the Dirichlet energy. More precisely if D is a domain
+on the Riemann sphere, and f is analytic on D, we call the quantity
+                                      1
+                                         ZZ
+                                              |f ′ |2 dA
+                                      π
+                                       D−{∞}
+
+the Dirichlet energy of f , where dA is the Lebesgue area measure. Intuitively, the
+Dirichlet energy of an injective function on a set measures the area of the image of the
+function, as in this case det Df = |f ′|2 . This intuition falls apart if f is not injective,
+and cannot fully be recovered in general. One could say that in this case the energy
+measures the area of a multisheeted Riemann surface, but it is possible that there are
+infinitely many sheets, bad behaving singularities, and so on, which limit how far the
+intuition will take us.
+    The Dirichlet space D(Ω) of an open set Ω in the complex plane is a function
+space whose elements are holomorphic functions on Ω with finite Dirichlet energy.
+36                                    CHAPTER 2. THE RESEARCH PROBLEM
+
+While the informal description of Dirichlet energy is sufficient for our discussion,
+one technicality needs to be taken care of. Since the Dirichlet energy of a constant
+function is always 0 (why?), it only defines a semi-norm on the space. We can turn
+the energy into a norm by imposing a normalizing restriction on the space so that
+only functions that vanish somewhere are included. In a sense, we don’t “lose” any
+functions, as we can always add a constant to a function to make it vanish somewhere.
+The implications of adding such a restriction have not yet been fully explored, but so
+far it seems to work. The notation to refer to the subspace of functions who vanish
+at a point p is Dp (Ω).
+    Another similar function space often employed is the harmonic Dirichlet space
+Dharm (Ω), consisting of the harmonic functions on Ω with finite Dirichlet energy.
+    In the harmonic Dirichlet space of a Jordan domain on the Riemann sphere, every
+element has an extension to the boundary, except on a negligible subset, which is
+a technical condition of a set having “zero capacity”. For reference, this is an even
+smaller set than a measure-zero set. The extension is more complicated that simply
+an “approach”. We consider wedge-shaped approaches that avoid problematic angles
+(think back to the different approach cases in the proof of Lemma 1.4.2). Now, if
+two functions in the space have the same boundary values in the sense defined above,
+then it turns out these functions must be the same.
+
+
+2.4     Faber Polynomials and Series
+As previously stated, the main goal of complex analysis is to understand complex-
+differentiable maps. A remarkable fact of these maps is that they may be written as
+a convergent power series centered at each point of holomorphicity, a condition often
+referred to as analyticity. The converse is also true. The sum of a complex power
+series is holomorphic at each point interior to its circle of convergence. In a sense,
+holomorphic functions behave as “infinite polynomials”, because their series represen-
+tation can be manipulated as such whenever they converge. This may give another
+insight as to why we care so much about complex-differentiable maps. Polynomials
+are the most well-behaved and easy to work with functions.
+    One of the drawbacks of power series is that they are convergent only on disks.
+We are forced to derive a new series representation and stitch them together to cover
+a domain, should that domain be a shape which is not exactly a disk. Even one
+singularity restricts the convergent power series to the disk with a radius that is
+the distance from the center to the singularity, even if the function is holomorphic
+everywhere else. This is the motivation behind Faber polynomials and series. Recall
+that function spaces are vector spaces whose elements are functions, and the space
+is endowed with a norm; a way of measuring distance between functions. With
+some more technicalities, we can “complete” the space so that we may do analysis
+as we know it within the space. Note that these spaces are infinite-dimensional, and
+37                              2.5. CAUCHY INTEGRALS IN DIRICHLET SPACE
+
+have differing behaviour to their finite-dimensional counterparts. We can think of
+a power series of a function as a representation of said function with respect to a
+basis of polynomials of the form (z − a)n , where a is a point in Ω. While useful, a
+regular power series representation of a function does not capture the true domain of
+analyticity in general. The idea behind Faber polynomials is that they provide a basis
+for the Dirichlet space D∞ (Ω) that is formed to fit the “shape” of Ω. More specifically,
+they give us to way to write a function in the space as a series of polynomials that
+converges on Ω. Furthermore, this representation can be shown to be unique, and in
+fact existence and uniqueness occur if and only if the boundary of Ω is a quasicircle.
+Deriving the Faber polynomials can be done in many different ways, but the way it
+is done in [16] actually comes from a version of the Jump formula (see Appendix C
+for the details of this application).
+
+
+2.5      Cauchy Integrals in Dirichlet Space
+The importance of the Cauchy integral in complex analysis is clear. An idea that has
+been looming in the background—allowing us to prove many theorems—is the regu-
+larity of the contours of integration. For simplicity, we have assumed our contours
+to be smooth, that is, continuously differentiable, simple, and having non-vanishing
+tangent vectors. Moreover, many of the standard complex analysis results found in
+an introductory text also assume such a level of regularity. As previously discussed,
+quasicircles are so irregular that we don’t even have a working definition for inte-
+gration on them. In this section, we will present a highlight reel of results involving
+Cauchy integrals that have been attained without a proper definition.
+    Let H(Γ, Ω) denote the set of boundary values for elements in the harmonic Dirich-
+let space of a Jordan domain Ω. Recall that in the homotopic argument used in the
+first chapter to prove the Cauchy integral formula, we invoked the Riemann mapping
+theorem to map concentric circles in the unit disk to smooth closed curves in the
+interior of a contour. We want to make used of this procedure for Jordan domains.
+For a given harmonic function h in H(Γ, Ω), we define the Cauchy integral to be:
+
+                      1      h(τ )           1                  H(τ )
+                           Z                        Z
+                                   dτ = lim−                          dτ
+                     2πi   Γ τ −z       r→1 2πi      f (|τ |=r) τ − z
+
+where H is the unique element in Dharm (Ω) with boundary values h, z is a point not
+on the curve Γ, and f : D → Ω is a biholomorphic map from the disk to the domain,
+that exists by the Riemann mapping theorem. Let Ω+ and Ω− denote the bounded
+and unbounded components of a Jordan curve Γ, respectively. Define the integral
+operator JΓ : Dharm (Ω+ ) → D∞ (Ω+ ∪ Ω− ) by
+
+                                         1              h(τ )
+                                             Z
+                               h 7→ lim−                      dτ
+                                   r→1 2πi   f (|τ |=r) τ − z
+38                                     CHAPTER 2. THE RESEARCH PROBLEM
+
+which sends a harmonic function h into the Cauchy integral. Since the Riemann map
+is analytic, the curves approximating the boundary will be analytic curves, and thus
+the integral is well-defined. For any Jordan domain, the limit will exist and the map
+itself is bounded, meaning there is a c > 0 with the property that
+
+                          kJΓ hkD∞ (Ω+ ∪ Ω− ) ≤ c khkDharm (Ω+ )
+
+for every function h ∈ Dharm (Ω). In the theory of functional analysis, boundedness
+in maps is one of the most important and desirable properties.
+    A quick side-note: The codomain of JΓ can be written as the direct sum D(Ω+ ) ⊕
+D∞ (Ω− ). This is done for convenience, as the output of the map depends on which
+complement of the curve z lies in.
+    It can be shown that JΓ is an isomorphism—meaning it is bounded and bijec-
+tive—if and only if Γ is quasicircle. In turn, this is in fact equivalent to existence of
+a unique, convergent Faber series representation for every function h ∈ D∞ (Ω− ).
+    Let us give a brief overview of a special type of function. An antiholomorphic
+function f¯ is simply the complex conjugate of a holomorphic function f . These func-
+tions are similar to their holomorphic counterparts in that they are angle-preserving,
+but contrary to holomorphic functions, they are orientation reversing. It also turns
+out that every complex harmonic function can be locally written as the sum of a
+holomorphic and antiholomorphic function. For our purposes, they are important be-
+cause the harmonic Dirichlet space can be written as the direct sum of the Dirichlet
+space and the conjugate space normalized at 0:
+
+                           Dharm (Ω+ ) = D(Ω+ ) ⊕ D0 (Ω+ ).
+
+Suppose now that 0 ∈ Ω+ and ∞ ∈ Ω− . Define the integral operator J+− : D0 (Ω+ ) →
+D∞ (Ω− ) by
+                                    1            h(τ )
+                                      Z
+                         h̄ 7→ lim−                    dτ
+                              r→1 2πi f (|τ |=r) τ − z
+
+which takes the harmonic conjugate of h and applies the Cauchy integral to it. In
+this case, z ∈ Ω− . There is a theorem that shows the map J+− is an isomorphism if
+and only if Γ is a quasicircle. That is, given ϕ as the boundary values of a harmonic
+function in Dharm (Ω+ ), the surjectivity of the map means that ϕ is the difference of
+analytic functions in D∞ (Ω+ ) and D∞ (Ω− ), respectively, and injectivity of the map
+guarantees that the decomposition is unique. The similarity to the Jump problem is
+no coincidence.
+    To recap, all of these maps involving the Cauchy integral have what analyists
+consider “desirable” properties only if the curve is a quasicircle.
+    Now, let f be a Riemann map from Ω+ onto the unit disk D. The map Cf −1 :
+D0 (D) → Dp (Ω+ ) defined by
+39                                                               2.6. THE PROBLEM
+
+                                      h 7→ h(f −1 )
+is an isometry, meaning that is norm-preserving and an isomorphism. As a corollary,
+it can be shown that the composition If := J+− ◦ Cf −1 : D0 (D) → D∞ (Ω− ) is an
+isomorphism. This particular map is important because it can be used to obtain the
+Faber polynomials of the domain. First, the monomial basis under the map becomes
+the Faber polynomials of the set Ω+ , that is,
+
+                                      If (z̄ n ) = Fn
+                                                                         P∞
+where Fn is the nth Faber polynomial of Ω− . For a function h(z) =         n=1 an z̄
+                                                                                     n
+
+converging in the space D0 (D), we can use the map If to obtain a Faber series of an
+element in D∞ (Ω− ):
+                                           ∞
+                                           X
+                                 If (h̄) =   an Fn .
+                                             n=1
+
+    The existence of the series follows from surjectivity of If , and uniqueness from
+injectivity. The convergence of this Faber series follows from boundedness of If plus
+convergence of h̄. It is also the case that every function in D∞ (Ω− ) has a unique
+Faber series converging in the space if and only if Γ is a quasicircle. Combining these
+observations and the fact that If is easily invertible, we can use it to derive the Faber
+series of any element in D∞ (Ω− ). A similar procedure can be used for the Dirichlet
+space of the interior domain.
+    The point is not to give the reader a deep understanding of the result presented
+here. Rather, it is to show than quasicircles, the Jump problem, Dirichlet spaces,
+and Faber series are all connected, and in particular to show that quasicircles are the
+natural class of curves for these objects.
+
+
+2.6      The Problem
+In this chapter, we talked about generalizing the Cauchy integral and Jump problem,
+and some of the strides made to clarify these objects in a greater context. Remarkably,
+all the work done by mathematicians in the field has done so without using a principal
+value definition for the Cauchy integral. The question we ask is:
+
+            How do we define a principal value integral on a quasicircle?
+
+   As of the writing of this article, it is unknown if it is even possible to do so.
+Quasicircles are so poorly-behaved, that even between any two distinct points located
+on one, the path along the curve connecting the two points may have infinite length.
+To gain an initial understanding of why this is an issue, consider the definition of
+the Riemann integral —the first integral encountered by a student of analysis. When
+looking at the terms in a Riemann sum, we are multiplying the function value at a
+40                                     CHAPTER 2. THE RESEARCH PROBLEM
+
+tag-choice by the length of an interval. More general definitions of integration are not
+a remedy, either. Thus, integrating over a quasicircle in general doesn’t even make
+sense. This is an odd state of affairs, seeing as quasicircles are a fundamental object
+in complex analysis, and integration is one of the fundamental ways we do analysis.
+    Solving this particular problem is also important for the new connections it may
+grant between existing objects—let alone new, fruitful mathematics is could possibly
+create in the process. First, the Jump problem for quasicircles is (in a sense) incom-
+plete without a proper definition, so we only have part of the picture. Historically, the
+Jump problem on well-behaved curves was used to solve the Dirichlet problem. Build-
+ing the understanding to form this relation impacted many other important analytic
+objects—especially integral operators. These days, it is the Dirichlet problem (along
+with other techniques) that is used to understand the Jump formula on quasicircles.
+Going in the reverse direction would surely lead to a much better understanding of
+the tools involved, although the full extent of its impact is hard to predict.
+    As is often the case with complex analytic objects, if we can solve the complex
+version of a problem, it can help clarify our picture of the real version of the problem.
+The same is true here. There are two steps for using the real version of Jump problem
+to solve the Dirichlet (and Neumann) boundary value problems. First, you solve
+an integral equation on the boundary of the domain that involves principal value
+integral. The solution to the equation is a function. With this function you can use
+other integrals to obtain the solution. It is impossible to do the first step without
+first having a principal value integral, so there is no way to proceed in the case that
+the boundary is a quasicircle.
+Appendix A
+
+The Jump Formula For Analytic
+Functions
+
+The use of smooth contours and Hölder continuous functions to develop the Jump
+formula in Section 1.4 was not by accident. These particular regularity conditions
+were crucial for that specific argument to work. It is quite natural to ask about how
+we may weaken these conditions to obtain Jump formulas for more general objects.
+Analysts do this sort of thing all the time; figuring out what essential properties are
+needed for a theorem to be true, and looking for counterexamples after removing
+too many conditions. Over time, we are able to collectively converge on what is the
+“best” and “correct” theorem.
+   Achieving a more substantial result than the one we landed on would require far
+more advanced techniques, so we are not going to do exactly that here. Instead, we are
+going to look at how the argument changes if we simply alter the assumptions. More
+specifically, we will require that the density function is analytic on the entire contour.
+Analyticity is so strong that we can essentially drop all but the most reasonable
+conditions for the contour. While not nearly as interesting of a result developed
+throughout chapter 1, the proof is simple, and the result of the Jump formula with
+these stronger conditions helps to motivate our investigation of the stronger theorems
+from chapter 1.
+Theorem A.0.1 (Jump Formula for Closed Rectifiable Curves). Let C be a rectifiable
+simple closed contour in the τ -plane, and let ϕ : C → C be a function that is analytic
+on C. If Φ± : D ± → C is the Cauchy type integral over C with density ϕ, then both
+Φ+ and Φ− can be analytically continued to C, and the identity
+
+                                ϕ(τ ) = Φ+ (τ ) − Φ− (τ )
+
+holds for every τ on C.
+Proof. As ϕ is analytic on C, in particular it is analytic on some open set containing
+C, which in general forms a doubly-connected region. Within this region, we define
+
+                                           41
+42        APPENDIX A. THE JUMP FORMULA FOR ANALYTIC FUNCTIONS
+
+two new rectifiable simple closed contour C + and C − that lie within D + and D − ,
+respectively. Let τ0 be a point on C. For z ∈ D + , by the principle of deformation of
+paths we have
+                                        1      ϕ(τ )
+                                           Z
+                                +
+                              Φ (z) =                 dτ
+                                       2πi C − τ − z
+    The right hand side is analytic on the interior of C − , and equals Φ+ when restricted
+to D + . Therefore, Φ+ is analytic on D + ∪ C. Since τ0 lies in this region, it follows
+that Φ+ is continuous at τ0 on approach within D + . Similarly, we can show Φ− is
+analytic on D − ∪ C using C + , so it too is continuous at τ0 , this time on approach
+from within D − .
+    Next, connect C + and C − with a straight line segment L that does not pass
+through τ0 . We are going to integrate starting at L, clockwise around C + , up L to
+C − , counterclockwise around C − and then back down L. Integrating over L both ways
+contributes nothing to the integral, and creates an integration path that completely
+surrounds τ0 . Letting γ := −C + + L + C − − L and applying the Cauchy integral
+formula, we compute:
+
+                      lim Φ+ (z) − z→τ
+                     z→τ0
+                                    lim Φ− (z) = Φ+ (τ0 ) − Φ− (τ0 )
+                                        0
+                     z∈D +          z∈D −
+                                                    1        ϕ(τ )
+                                                         Z
+                                                 =                 dτ
+                                                   2πi    γ τ − τ0
+                                                 = ϕ(τ0 ).
+
+
+
+Remark. The reader may wish to consult Apostol’s book [2] to verify that the basic
+contour integral properties used in this proof still hold true when dealing with rectifiable
+curves (rather than smooth contours).
+Appendix B
+
+Jordan Curves and Open Sets in S1
+
+Here we present a proof that for every point on a smooth contour, we can find a
+neighbourhood so small as to only contain a single connected component, or “arc”,
+of that contour. We mentioned this property in the remark following the definition
+of the singular value integral in Section 1.3, and it is a highly desirable property to
+accompany the integral. In fact, this property holds for a far more general class of
+curves in the plane, known as Jordan curves. This is an instances where a general-
+ization makes the argument far cleaner and easier to understand. We just need the
+right definition.
+    This appendix requires some basic elements of point-set topology, which are not
+assumed prerequisites of the main article. For valuable references, see [6], [9], and [11].
+Taking this detour is not strictly necessary to understand the principal value integral
+and Jump problem, and can be skipped at the discretion of the reader. However, it
+has been included here in this appendix for completeness, and relies on some concepts
+that are important for readers who continue to study this field.
+    We start by recalling the famous representation theorem for open subsets of the
+real line.
+
+Theorem B.0.1 (Representation of Open Sets in R). Every non-empty open set in R
+can be written uniquely as the union of countably many disjoint connected components.
+
+A proof can be found in Apostol’s Mathematical Analysis [2]. It turns out the same
+type of representation is true for open sets in the unit circle S 1 . From here on, assume
+that subsets of R and C are automatically equipped with the subspace topology. It
+is easy to see that the basic open sets of S 1 are of the form {eit : a < t < b}, where a
+and b are real numbers. We call sets of this form open intervals of S 1 , the same way
+we do for basic open sets in R.
+
+Theorem B.0.2 (Representation of Open Sets in S 1 ). Every open set in S 1 can be
+written uniquely as the union of countably-many pairwise disjoint connected compo-
+nents in S 1 .
+
+                                            43
+44                      APPENDIX B. JORDAN CURVES AND OPEN SETS IN S1
+
+Proof. Let U be an open subset of S 1 . If U is the entire space, there is nothing to
+prove, so let us assume henceforth that U 6= S 1 . Define a function f : R → S 1 by
+
+                                           f (t) = eit
+
+and choose a point t0 such that f (t0 ) = eit0 is not in U. It is clear that the restriction
+f |(t0 ,t0 +2π) is a bijection. By continuity of f , the set f −1 (U) ∩ (t0 , t0 + 2π) is open in
+R, so by Theorem B.0.1, we can uniquely write
+                                                             [
+                               f −1 (U) ∩ (t0 , t0 + 2π) =         In
+                                                             n∈N
+
+
+where the In ’s are pairwise disjoint connected components in R. Furthermore, each
+In is the preimage of an open interval in S 1 under f , and each open interval in U will
+have a distinct preimage in (t0 , t0 + 2π) under f −1 . What we have done is create a
+one-to-one correspondence between the connected components in R and S 1 , and the
+result follows.
+
+    As a point of comparison, let us recall the usual definition of simple closed contour
+(as found in [3], for example).
+
+Definition B.0.3 (Simple Closed Contour). A simple closed contour C is the image
+of a continuous function α : [a, b] → C that is injective on (a, b), and α(a) = α(b).
+
+    Next, we give the topological definition of a simple closed contour in C (similar
+to the one found in [11]).
+
+Definition B.0.4 (Jordan Curve). A Jordan curve is the image of a continuous map
+α : S 1 → C that is a homeomorphism onto its image.
+
+    Where smooth contours are nice and relatively easy to work with, Jordan curves
+are the absolute worst class of plane curves, even more so than the quasicircle (see
+Section 2.2). For example, in Pommerenke’s book on Conformal maps [12], some
+properties that characterize quasicircles are explored, and one of these properties is
+that they cannot have cusps. Jordan curves certainly can, which introduces far more
+complexity to their analysis.
+    With that being said, the result we are after is truly topological in nature, so it
+should be expected that the argument will be more natural using the Jordan curve.
+Technically, we do need to show that this topological definition of a Jordan curve
+lines up with the typical analytic definition of simple closed curve. We summarize
+this with the following proposition.
+
+Proposition B.0.5. The definitions of Jordan curve and simple closed curve are
+equivalent.
+45
+
+Proof. Let f : [0, 1] → S 1 denote the following parameterization of the unit circle:
+
+                                       f (t) = ei2πt .
+
+    First, suppose J is a Jordan curve and α : S 1 → J a homeomorphism. Then
+α ◦ f : [0, 1] → J is a continuous parameterization of J that is injective except at its
+endpoints, so J is a simple closed contour.
+    Now suppose that C be a simple closed contour, and β : [0, 1] → C is a param-
+eterization of C. For any closed subset of [0, 1], its image under β will be compact,
+and hence closed since C is a Hausdorff space (Page 161 in [6]), so β is a closed map.
+Define an equivalence relation ∼β on [0, 1] by a ∼β b if and only if β(a) = β(b). It
+follows that [0, 1]/ ∼β is homeomorphic to C (Page 77 in [6]). We can use the same
+argument with the map f to show that [0, 1]/ ∼f is homeomorphic to S 1 . Therefore,
+C is a a Jordan curve.
+
+Corollary B.0.6. Every closed smooth contour is a Jordan curve.
+
+    In the case that a smooth contour is open, we can simply attach another simple
+contour to its endpoints in a way that doesn’t intersect the original curve anywhere
+else to create a Jordan curve. We are now equipped to prove the main result of this
+section.
+
+Theorem B.0.7. Let Γ be a Jordan curve in the complex plane. For every τ0 on Γ,
+there is an open neighbourhood of τ that contains exactly one connected component
+of Γ.
+
+Proof. Let f : S 1 → Γ be a homeomorphism. Choose r > 0 small enough so that the
+open ball B(τ0 , r) excludes at least one point of Γ. Consider the open set f −1 (B(τ0 , r)∩
+Γ) in S 1 . By Theorem B.0.2, we can write
+                                                         [
+                                f −1 (B(τ, r) ∩ Γ) =           In
+                                                         n∈N
+
+
+where the In ’s are pairwise disjoint connected components of S 1 . Let t0 = f −1 (τ0 ).
+If necessary, relabel the intervals so that I1 is the unique component containing t0 .
+Since f is a homeomorphism, it follows that f (In ) is an open connected component
+of Γ for every n ∈ N, and the f (In )’s are pairwise-disjoint. In particular, we have
+that there is an open set V ⊂ C such that f (I1 ) = Γ ∩ V , and since f (Ii ) ∩ f (Ij ) = ∅
+whenever i 6= j, it follows that f (In ) ∩ V = ∅ for every n > 1. Choosing 0 < δ < r
+small enough so that B(τ0 , δ) ⊂ V , we have that Γ ∩ B(τ0 , δ) contains exactly one
+connected component, which completes the proof.
+46   APPENDIX B. JORDAN CURVES AND OPEN SETS IN S1
+Appendix C
+
+Existence of Faber Series
+
+In Section 2.4, we introduced the idea of a type of power series that is fit for a specific
+domain, in the sense that we can find a set of polynomials that capture the “shape”
+of a domain, and form a sort of “basis” for series representation of analytic functions
+that will converge everywhere on that domain (rather than simply on open disks).
+Following a paper by H. Tietz [16], we are going to apply the Jump formula in an
+effort prove the existence of such polynomials for a special class of domain, and in
+turn a series representation (called a Faber series) for analytic functions within said
+domain.
+    The theorem presented here is both important to the area of research discussed in
+chapter 2, and a very nice and relatively simple application of far more complicated
+ideas that are none-the-less essential for the reader pursuing further study in the field.
+Unlike the main text, this appendix will not develop this theory. Rather, we point
+the reader towards references that fill in the gaps. At the very least, the reader will
+benefit from familiarizing themselves with the contents of Lang’s book [7], specifically
+the second chapter on formal power series.
+    To begin, let us introduce some essential terminology.
+
+Definition C.0.1 (Conformal Map). Let D be a domain in the complex plane. We
+say that a function f : D → C is a conformal map if it is both analytic and injective.
+
+Definition C.0.2 (Pole at Infinity). For an analytic function f , we say f has a pole
+of order n at infinity if f ( 1z ) has a pole of order n at 0.
+
+   The following characterizes entire functions with a pole at infinity. The proof is
+short and is left to the reader to verify.
+
+Proposition C.0.3. An entire function p(z) has pole of order n at infinity if and
+only if p(z) is a polynomial of degree n.
+
+   We are only going to look at domains whose boundaries are especially regular.
+This new class of contour will do just that.
+
+                                            47
+48                               APPENDIX C. EXISTENCE OF FABER SERIES
+
+Definition C.0.4 (Analytic Jordan Curve). A simple closed contour γ is said to be
+analytic if there exists r > 1 and a conformal map α on the annulus {z : 1r < |z| < r}
+such that α||z|=1 = γ.
+
+    For a domain D bounded by an analytic Jordan curve, we say that D is an analytic
+Jordan domain.
+    The main tool used in the proof is the Riemann Mapping Theorem. This theorem
+is a cornerstone of geometric function theory. We simply state it for reference, as the
+proof is not easy and can be found in many places (see [7] for example).
+
+Theorem C.0.5 (Riemann Mapping Theorem). If U is a simply connected subset
+of the complex plane that is not the entire plane, then there exists a conformal map
+f : U → D.
+
+    It can also be shown that the function f in the Riemann mapping theorem has a
+conformal inverse. We can now state and prove the desired theorem regarding Faber
+series.
+
+Theorem C.0.6 (Existence of Faber Series on Analytic Jordan Domains). Let C be
+an analytic Jordan curve. For any function f that is analytic on D + ∪ C, it can be
+represented in D + by a convergent series of the form
+                                           ∞
+                                           X
+                                 f (z) =         an Ψn (z)
+                                           n=0
+
+where Ψn is a degree-n polynomial known as the n-th Faber polynomial of D + .
+
+Proof. By the Riemann mapping theorem, there exists a conformal map w = g(z)
+from D − onto the exterior of the unit circle S 1 , which we will denote by D−1 . This
+is because z 7→ 1/z is itself a conformal map from D onto D−1 , using the convention
+that 0 7→ ∞. Now, we make use of a result generalizing the Schwarz reflection
+principle that allows us to analytically continue conformal maps to a neighbourhood
+of their boundary when the boundary of both the domain and image are analytic
+Jordan curves. For reference, see Proposition 1.3 in the book [15]. Thus, g can be
+analytically continued to a neighbourhood of C. It follows that f −1 is analytic on a
+                    −1
+neighbourhood of D , and hence f ◦ g −1 is analytic on some neighbourhood of D−1 .
+We then know that f ◦ g −1 can be represented with a Laurent expansion on S 1 :
+                                                 ∞
+                                                 X
+                                   −1
+                              f ◦ g (w) =               an w n .
+                                                 n=−∞
+
+
+Note that the Laurent coefficients ai are uniquely determined by f ◦ g −1. Replacing
+w with g, we obtain the following expression for f on C:
+49
+
+                                                      ∞
+                                                      X
+                                           f (z) =          an [g(z)]n .
+                                                     n=−∞
+
+From the Cauchy integral formula, we have f (z) = Φ+ (z) for z ∈ D + . Integrating
+term-by-term, we can rewrite the above series for f as
+                                                           ∞
+                                                           X
+                                   f (z) = Φ+ (z) =               an L+ (g(z)n )        (1)
+                                                       n=−∞
+
+now converging on D + , and using the notation
+
+                                         1     ϕ(τ )
+                                            Z
+                             ±
+                           L (ϕ(z)) :=               dτ
+                                        2πi C τ − z
+to denote the Cauchy type integral on D ± (respectively) for a particular density
+function ϕ. Next, we calculate the Laurent series of g in D − . As g is injective near
+∞, we must have g(∞) = ∞, and thus the function H(z) := [g(1/z)]−1 is injective
+near 0, implying that H ′ (0) 6= 0. Moreover, note that H(0) = 0. All this to say that
+H has a power series expansion at 0 of the form
+                                                           ∞
+                                                           X
+                                                  H(z) =         bn z n
+                                                           n=1
+
+where b1 is nonzero. We now manipulate g as a formal power series using H:
+                  1                  1
+     g(z) =           1
+                          = b
+              H       z
+                               1
+                               z
+                                 + zb22 + · · ·
+                             z            1
+                           =    ·    b
+                             b1 1 + b z + bb3z + · · ·
+                                      2
+                                     1      2
+                                  "                                      2     #
+                             z           b2     b3            b2   b3
+                           =    · 1−        +        +··· +      +     +···    −··· .
+                             b1         b1 z b2 z            b1 z b2 z
+
+Multiplying this expression out, we get the following representation for g:
+                                                            c−1 c−2
+                                    g(z) = c1 z + c0 +         + 2 +···
+                                                             z   z
+for some complex coefficients ci , i ≤ 1, and where c1 is nonzero. This works because
+g is analytic on a neighbourhood of infinity, so considering |z| “large enough”, we can
+switch from the formal power series to a convergent one in the typical analytic sense
+by uniqueness of power series.
+    Now we calculate the power series expansion of g(z)n for n > 0. Let ω := 1/z.
+Using formal power series manipulation, ord [g(1/ω)n] = n(ord [g(1/ω)]) = −n, which
+means g(1/ω)n takes the form
+50                                APPENDIX C. EXISTENCE OF FABER SERIES
+                         n
+                         1    dn       d1
+                      g      = n +···+    + d0 + d−1 ω + · · ·
+                         ω    ω        ω
+for some complex coefficients di , i ≤ n, and where dn is nonzero. Changing variables,
+we can write
+                                                          d−1
+                     g(z)n = dn z n + · · · + d1 z + d0 +     +··· .
+                                                           z
+Next, for every integer n, the Jump formula says that the identity
+
+                                 g n = L+ (g n ) − L− (g n )
+
+hold on C. Since each side of the equation is analytic on an open neighbourhood of
+C, it follows that the relation will also hold on a neighbourhood of C. As g n and
+L− (g n ) are analytic on D − , and we have equality on an open set, we can analytically
+continue L+ (g n ) to the entire plane so that
+
+                                 L+ (g n ) = g n + L− (g n )                           (2)
+
+Recall from Theorem 1.1.12 that L− (g n ) vanishes as infinity. For n < 0, g(∞)n = 0, so
+from (2) L+ (g n ) vanishes at infinity, and in particular doesn’t have a pole at infinity.
+Thus it is must be constant, forcing L+ (g n ) ≡ 0.
+   When n ≥ 0, using Proposition C.0.3, L+ (g n ) must be a polynomial of degree n
+(the sought after Faber polynomial associated to the domain D + ), which we denote
+by Ψn . Thus we can write (1) as
+                                             ∞
+                                             X
+                                   f (z) =         an Ψn (z)
+                                             n=0
+
+for every z ∈ D + .
+
+Remark. A far messier, but still viable approach to proving that L+ (g n ) is a poly-
+nomial for n ≥ 0, and vanishes for n < 0 can be done by continuing the approach of
+formal power series manipulation.
+    First, we show that L+ (g(z)n ) is an n-degree polynomial for n ≥ 0. By analyticity
+of the integrand, we can move the contour C out to a circle C ′ satisfying |ζ| > |z| for
+every ζ ∈ C ′ . Expanding the kernel, we have
+
+                          1   1   1     1  z  z2
+                             = ·       = + 2 + 3 +···
+                        ζ −z  ζ 1 − ζz  ζ ζ   ζ
+
+for |ζ| > |z|. Now multiplying by the density g n :
+
+        g(ζ)n               z2
+                                                                         
+                   1   z                     n                      d−1
+               =     +   +     + · · · · dn ζ + · · · + d1 ζ + d0 +     +··· .
+        ζ −z       ζ ζ2 ζ3                                           ζ
+51
+
+Distributing on the left hand hand and integrating term by term, it follows that
+
+                              1                g(ζ)n
+                                       Z
+                      +     n
+                 L (g(z) ) =                         dτ = dn z n + · · · + d1 z + d0
+                             2πi           C ′ ζ − z
+using the fact that for every integer n:
+                                              (
+                                               2πi if n = −1
+                                Z
+                                       n
+                                       τ dτ =
+                                    C′         0   if n 6= −1.
+
+     Second, we show that L+ (g(z)n ) ≡ 0 for every n < 0. Fix n > 0, and write
+                        1                         1
+       [g(z)n ]−1 =          =
+                      g(z) n
+                               dn z + · · · + d1 z + d0 + d−1
+                                    n
+                                                             z
+                                                                 +···
+                                 1                     1
+                             =        ·
+                               dn z 1 + · · · + d dz0 n + d dz−1
+                                    n
+                                                               n+1 + · · ·
+                                                    n      n
+                                 1
+                                      · 1 − (powers of 1/z) + (powers of 1/z)2 − · · ·
+                                                                                      
+                             =      n
+                               dn z
+                               ωn ωn+1
+                             = n + n+1 + · · ·
+                               z       z
+for some coefficients ωi , i ≥ n, and ωn 6= 0. Thus when n < 0, another computation
+involving the kernel as done above yields
+
+                                          1     g(ζ)n
+                                            Z
+                             +     n
+                           L (g(z) ) =                dτ = 0.
+                                        2πi C ′ ζ − z
+52   APPENDIX C. EXISTENCE OF FABER SERIES
+References
+
+ [1] Robert A. Adams and Christopher Essex. Calculus: A Complete Course Ninth
+     Edition. Pearson Canada, 2017.
+ [2] Tom M. Apostol. Mathematical Analysis: Modern Approach to Advanced Cal-
+     culus second edition. 1974.
+ [3] James W. Brown and Ruel V Churchill. Complex variables and applications
+     eighth edition. McGraw-Hill Book Company, 2009.
+ [4] F. D. Gakhov. Boundary value problems. Elsevier, 2014.
+ [5] Bernard R. Gelbaum and John M.H. Olmsted. Counterexamples in Analysis.
+     Dover Publications, 2003.
+ [6] Sasho Kalajdzievski. An illustrated introduction to topology and homotopy. CRC
+     Press, 2015.
+ [7] Serge Lang. Complex Analysis. Vol. 103. Springer; Fourth Edition, 2013.
+ [8] Olli Lehto. Univalent functions and Teichmüller spaces. Vol. 109. Springer Sci-
+     ence & Business Media, 2012.
+ [9] James R. Munkres. Topology. Pearson; Second Edition, 2017.
+[10] Nikola Muskhelishvili. Singular integral equations: boundary problems of func-
+     tion theory and their application to mathematical physics. Courier Corporation,
+     2008.
+[11] M. H. A. Newman. Elements of the topology of plane sets of points. Cambridge,
+     1939.
+[12] Christian Pommerenke. Boundary behaviour of conformal maps. Vol. 299. Springer
+     Science & Business Media, 2013.
+[13] Karen Saxe. Beginning functional analysis. Springer, 2002.
+[14] Eric Schippers. Lecture Notes on Conformal Mappings.
+[15] Harold S Shapiro. The Schwarz function and its generalization to higher dimen-
+     sions. Vol. 4. John Wiley & Sons, 1992.
+[16] H. Tietz. “Faber series and the Laurent decomposition.” In: Michigan Mathe-
+     matical Journal 4.2 (1957), pp. 175–179.
+
+
+                                         53
+

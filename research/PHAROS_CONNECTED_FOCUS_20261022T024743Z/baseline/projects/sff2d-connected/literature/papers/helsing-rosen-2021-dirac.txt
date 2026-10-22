@@ -1,0 +1,2511 @@
+Integr. Equ. Oper. Theory (2021) 93:48
+https://doi.org/10.1007/s00020-021-02657-1
+Published online August 10, 2021                          Integral Equations
+c The Author(s) 2021                                     and Operator Theory
+
+
+
+
+Dirac Integral Equations for Dielectric
+and Plasmonic Scattering
+Johan Helsing        and Andreas Rosén
+
+     Abstract. A new integral equation formulation is presented for the
+     Maxwell transmission problem in Lipschitz domains. It builds on the
+     Cauchy integral for the Dirac equation, is free from false eigenwavenum-
+     bers for a wider range of permittivities than other known formulations,
+     can be used for magnetic materials, is applicable in both two and three
+     dimensions, and does not suﬀer from any low-frequency breakdown.
+     Numerical results for the two-dimensional version of the formulation,
+     including examples featuring surface plasmon waves, demonstrate com-
+     petitiveness relative to state-of-the-art integral formulations that are
+     constrained to two dimensions. However, our Dirac integral equation
+     performs equally well in three dimensions, as demonstrated in a com-
+     panion paper.
+     Mathematics Subject Classification. 45E05, 78M15, 15A66, 65R20.
+     Keywords. Maxwell scattering, Boundary integral equation, Spurious
+     resonances, Cliﬀord–Cauchy integral, Surface plasmon wave, Non-
+     smooth object, Nyström discretization.
+
+
+
+
+1. Introduction
+This paper introduces a new boundary integral equation (BIE) formulation
+for solving the time-harmonic Maxwell transmission problem across interfaces
+between domains of constant and isotropic, but otherwise general complex-
+valued, permittivities and permeabilities. The main novelty of our BIE is that
+it performs well for a very wide range of materials, including metamaterials
+with negative permittivities. We provide not only numerical evidence of such
+performance, but also rigorous proofs for general Lipschitz interfaces.
+      We refer to our new formulation as a Dirac integral equation, since
+our point of departure is to embed Maxwell’s equations into a Dirac-type
+equation by relaxing the constraints divE = 0 and divB = 0 on the electric
+and magnetic ﬁelds E and B and introducing two auxiliary Dirac variables,
+
+This work was supported by the Swedish Research Council under contract 2015-03780.
+48   Page 2 of 41               J. Helsing, A. Rosén                        IEOT
+
+
+
+which make the partial diﬀerential equation (PDE) elliptic also without these
+divergence-free constraints. This means that our integral equation uses eight
+unknown scalar densities in three dimensions (3D) and four unknown scalar
+densities in two dimensions (2D), where eight and four, respectively, are the
+dimensions of the Cliﬀord algebra which is the algebraic structure behind the
+Dirac equation and which we make use of in the analysis. This idea to write
+Maxwell’s equations as a Dirac equation is old, and appears in the works of
+M. Riesz and D. Hestenes. Even Maxwell himself formulated his equations
+using Hamilton’s quaternions. Picard [33,34] elliptiﬁes Maxwell’s equations
+by embedding these into a Dirac equation, without using Cliﬀord algebra but
+writing it as a div-curl-grad matrix system. This Picard’s extended Maxwell
+system is the basis for more recent works [38–40].
+      In harmonic analysis of non-smooth boundary value problems for
+Maxwell’s equations, BIEs based on the Dirac equation were developed by
+M. Mitrea, McIntosh et al., see [5,31]. Building on this, the second author
+of the present paper further developed the theory of Dirac integral equations
+for solving Maxwell’s equations in his PhD work [1–4,6] with Alan McIntosh.
+Applications of these methods to scattering from perfect electric conductors
+(PEC) are found in [35,36], and the spin integral equations there are pre-
+cursors of the Dirac integral equations presented here. More recent results
+on Dirac equations for Maxwell scattering problems with Lipschitz interfaces
+are also [26,30], which deal with the Lp boundary topology, but only treat
+the case of equal wave numbers in the two domains.
+      The focus in the present paper is on BIEs which are numerically good for
+a very wide range of material combinations, including such where permittivity
+ratios are negative real numbers. In this case, the relevant function space is
+the trace space for the L2 topology in the domains, since this is where surface
+plasmons waves may appear, as we approach purely negative permittivity
+ratios. In particular, we seek BIEs without false eigenwavenumbers in this
+plasmonic regime. In the simpler cases of scattering from PEC objects or from
+dielectric objects with less permissible restrictions on their permittivities, and
+also on the genus of the domains, there are many good formulations available.
+See, for example, [15] for a BIE with six scalar unknowns containing only
+weakly singular integral operators and extending results from the pioneering
+work [40]. However, for metamaterials in plasmonic scattering, we are only
+aware of two BIEs without false eigenwavenumbers, namely the Dirac integral
+equations presented here and the BIE in [23]. Both these works seem to
+indicate that eight is the number of scalar densities needed to construct a
+Maxwell BIE in 3D that is free from false eigenwavenumbers for all complex-
+valued choices of material constants.
+      Turning to the description of the present work, the main objective is to
+design the integral equations so that not only the operator has good Fredholm
+properties, but also so that no false eigenwavenumbers appear. This problem
+may be best explained by the relation
+
+
+                            PDE ◦ Ansatz = BIE .
+IEOT                   Dirac Integral Equations for Dielectric    Page 3 of 41   48
+
+
+
+The PDE problem, Helmholtz or Maxwell, is to invert a map (F + , F − ) → g,
+where g is boundary datum, and F ± are the solutions, the sought ﬁelds in the
+interior domain Ω+ and exterior domain Ω− , respectively. To obtain a BIE
+we need to choose an appropriate ansatz, that is an integral representation
+h → (F + , F − ) of the ﬁelds in terms of a density function h on the interface
+∂Ω between Ω+ and Ω− . From this we obtain a BIE as the composed map
+h → g, via (F + , F − ). A main objective is to use an invertible ansatz with
+as good condition number as possible, so that the BIE is invertible whenever
+the PDE problem is well posed.
+      Our main results, the Dirac integral equations for solving Maxwell’s
+equations in R2 as well as in R3 , are formulated in Sect. 2 and make use of
+ansatzes which are invertible for all choices of material constants. At a more
+technical level we make the following comments, where k± are wavenumbers
+in Ω± , Im k± ≥ 0, and k̂ = k+ /k− .
+
+   • Propositions 6.1 and 8.2 show suﬃcient conditions for the Helmholtz
+     and Maxwell transmission problems to have uniqueness of solutions.
+     For non-magnetic materials, our result is the hexagonal region shown
+     in Fig. 1, which strictly contains the regions earlier obtained for the
+     Helmholtz transmission problem in [27,28]. See, however, the proof
+     of [23, Prop. 3.1] for a comment on a minor ﬂaw in [28]. When also
+     the PDE problem deﬁnes a Fredholm map, something that can fail in
+     the hexagon only when | arg(k+ ) − arg(k− )| = π/2, then we also have
+     existence of solutions. Outside this region of existence and uniqueness,
+     and for a given k− , the uniqueness of solutions fails only for a discrete
+     set of k+ .
+   • The Dirac BIE, presented in Sect. 2, is only one possible choice from
+     a family of Dirac BIEs derived in Sects. 7 and 8. In R2 , these BIEs
+     depend on four Dirac parameters r, β, α , β  . The choice for r is criti-
+     cal for numerical performance, whereas the precise choices for the other
+     parameters seem to be of lesser importance as long as they are chosen so
+     that no false eigenwavenumbers appear. In R3 , there are two additional
+     parameters γ, γ  .
+     The Dirac BIE is constructed in Propositions 7.3 and 8.5 using a dual
+     PDE problem as ansatz. Our choice of dual PDE problem giving the
+     Dirac BIEs in Sect. 2, has to eﬀect that these BIEs are invertible when-
+     ever the PDE problem is well posed.
+   • Propositions 6.2 and 8.3 show that the PDE problem deﬁnes a Fred-
+     holm map provided that the quotient ˆ of the permittivities is not in
+     an interval [−C, −1/C] for some C ≥ 1 depending on the Lipschitz reg-
+     ularity of the interface. These estimates use Hodge potentials for the
+     ﬁelds and concern the physical energy norm, corresponding to a bound-
+     ary function space, H2 or H3 , which roughly speaking is a suitable mix
+     of the function space H 1/2 (∂Ω) ⊂ L2 (∂Ω) of traces to Sobolev H 1 (Ω)
+     functions and its dual space H −1/2 (∂Ω) ⊃ L2 (∂Ω). In the case of pure
+     metamaterials ˆ < 0, the PDE problem to be solved may fail to be
+     a Fredholm map, and hence no integral equation for solving it can be
+48   Page 4 of 41                J. Helsing, A. Rosén                       IEOT
+
+
+
+       Fredholm. However, when the PDE problem has unique solution we can
+       solve it by an injective Dirac integral equation, and when Fredholmness
+       fails we solve the PDE problem numerically for smooth boundary data
+       by taking a limit from Im ˆ > 0. Numerical experiments indicate the
+       existence of this limit. Theoretically it should be possible to prove its
+       existence by analyzing the problem in slightly larger fractional Sobolev
+       spaces.
+       More precisely, in Rn , n ≥ 2, one can show that the PDE problem (4)
+       deﬁnes a Fredholm map when (ˆ               − 1) is outside the essential
+                                           + 1)/(ˆ
+       spectrum of the double layer potential operator
+                        
+            Kd f (x) :=     ν(y), (∇Φ)(y − x) f (y)dσ(y),     x ∈ ∂Ω,       (1)
+                        ∂Ω
+
+       where Φ is the Laplace fundamental solution and ν is the outward unit
+       normal. Another basic operator for the Maxwell problem (14) in R3 is
+       the magnetic dipole operator
+                            
+         Km f (x) := ν(x) ×     (∇Φ)(y − x) × f (y)dσ(y),     x ∈ ∂Ω,    (2)
+                               ∂Ω
+
+       acting on tangential vector ﬁelds f . Compact perturbations of the oper-
+       ators Kd and Km , and their adjoints Kd∗ and Km     ∗
+                                                              with respect to the
+       standard L2 pairing on ∂Ω, appear along the diagonals of our basic
+       Cauchy integral operators (53) and (55). In particular, the (3:4,3:4) and
+       (7:8,7:8) size 2 × 2 diagonal blocks in (55) are compact perturbations of
+            ∗
+       −Km     .
+       It is important to note that in the energy norm, the essential spectra
+       of Kd and Km are subsets of (−1, 1). If considering instead the L2 (∂Ω)
+       norm, then on domains in R2 with one corner, the essential spectrum
+       of Kd is a lying “ﬁgure eight”, centered around 0. See Fabes, Jodeit and
+       Lewis [14] and the ﬁnal comments and (137) in the present paper.
+     • Although our main concern is wavenumbers k± = 0, it is important to
+       have a good behaviour of the BIEs as frequency ω → 0. Typical problems
+       which can occur are dense-mesh low-frequency breakdown and topolog-
+       ical low-frequency breakdown. We refer to [13,41] for a more detailed
+       discussion and for BIEs that are immune to such low-frequency break-
+       down, and remark that this immunity is shared by the Dirac BIEs pre-
+       sented in Sect. 2. One reason for this is that our four densities include
+       the gradient of the ﬁeld in R2 and our eight densities include the elec-
+       tric and the magnetic ﬁelds in R3 , so that no numerical diﬀerentiation
+       is needed. Moreover, if k± → 0 with k̂ constant in (10) or (20), then
+       P, P  , N, N  are all constant whereas the Cauchy singular integral oper-
+       ators Ek± converge to E0 in operator norm. That the limit Dirac BIE
+       does not have any false eigenwavenumbers, for ﬁxed 0 < |k̂| < ∞ as
+       k± → 0, is shown in [24, Sec. 7].
+       We remark that BIEs derived from the Picard system [39,40] do not suf-
+       fer from dense-mesh low-frequency breakdown, but are known to have
+IEOT                      Dirac Integral Equations for Dielectric   Page 5 of 41   48
+
+
+
+
+                     /2
+
+
+
+
+                      0
+                           0                     /2
+
+
+          Figure 1. The hexagonal region of (arg(k− ), arg(k+ ))
+          where the uniqueness condition from Proposition 6.1 holds,
+          in the case of non-magnetic materials. For such, the con-
+          dition reads k̂ ∈ WP (k− , k+ ), with notation from Deﬁni-
+          tion 2.1
+
+       false/near-false eigenwavenumbers. See [41, p. 163] for an excellent sur-
+       vey of such “charge-current formulations”. Note that the Picard equa-
+       tion [39, Eq. (45)] is the Dirac equation (41) written in matrix form,
+       and that the BIEs [39, Eqs. (43),(44)] are 8 × 8 systems of the second
+       kind with single and double potential type operator blocks. Thus there
+       is much formal resemblance with the Dirac BIE, but the real diﬀerence
+       lies in the precise choice of parameters made in the present paper.
+      The paper ends with Sect. 9, where the numerical performance of the
+Dirac integral equations is studied in R2 . Among other things, the perfor-
+mance is compared to that of a state-of-the-art system of integral equations
+of direct (Green’s theorem method) type [23,27] which is only applicable in
+R2 , which involves only two unknown scalar densities, and which for certain
+k± coincides with a 2D version of the classic Müller system [32, p. 319]. Not
+surprisingly this special-purpose system performs best, but the new 4 × 4
+Dirac system is not far behind. In particular it performs well under compu-
+tationally challenging plasmonic conditions, that is when ˆ is negative and
+real.
+      In the companion paper [24] by the authors joint with A. Karlsson, we
+test the new 8 × 8 Dirac system for the Maxwell transmission problem in R3
+using the numerical techniques in [20]. All BIE systems that we are aware of
+in the literature, with size less than 8 × 8, exhibit false eigenwavenumbers –
+primarily at the left middle corner point in Fig. 1. Our Theorem 2.3 gives very
+weak suﬃcient conditions for our Dirac integral equation (20) not to have false
+48   Page 6 of 41               J. Helsing, A. Rosén                        IEOT
+
+
+
+eigenwavenumbers. When these conditions fail, notably at the bottom middle
+corner point in Fig. 1, it is still possible to avoid false eigenwavenumbers with
+other choices of Dirac parameters in Sect. 8.
+
+
+
+2. Matrix Dirac Integrals
+This section states, in classical vector and matrix notation, the integral equa-
+tions which we propose for solving the Maxwell transmission problems. The
+derivation of these equations in later sections makes use of multivector alge-
+bra. We consider a bounded interior domain Ω+ , separated by the interface
+∂Ω from the exterior domain Ω− := Rn \ Ω+ . Fix a large R < ∞ and deﬁne
+Ω− R := {x ∈ Ω
+                −
+                  ; |x| < R}. For simplicity we assume throughout this paper
+        −
+that Ω is connected, although many results do not need this assumption.
+      The parameters that we use for problem description in the transmission
+problems (4) and (14), that we aim to solve, are wavenumbers k+ and k− in
+Ω+ and Ω− respectively, and a jump parameter ˆ. We assume that Im k± ≥ 0,
+but unless otherwise stated we do not assume any relation between k+ , k− and
+ˆ. We denote the ratio between the wavenumbers by k̂ = k+ /k− . Our main
+interest is in scattering for non-magnetic materials where ˆ = k̂ 2 . In applica-
+tions, the parameter ˆ appears as the ratio ˆ = + /− of the permittivities ±
+in Ω± . Similarly for magnetic materials, we have a ratio μ̂ = μ+ /μ− of the
+permeabilities μ± in Ω± . In this general case, we have the relation ˆ = k̂ 2 /μ̂.
+      We remark that in what follows, E ± denotes the standard electric ﬁelds,
+but we have rescaled the magnetic ﬁelds B ± so that what we here call B ± ,
+                                   √
+in standard notation reads B ± / ± μ± .
+      To formulate our results, we need the following conical subsets of C. We
+use the argument −π < arg(z) ≤ π.
+
+Definition 2.1. Let k− , k+ ∈ C \ {0} be such that Im k− ≥ 0 and Im k+ ≥ 0.
+Deﬁne φ± := | arg(k± /i)|. Let WP (k− , k+ ) ⊂ C\{0} be the set of z ∈ C\{0}
+satisfying
+   ⎧
+   ⎪| arg(z)| ≤ π − φ+ − φ− ,
+   ⎪
+   ⎪
+                                              if φ+ < π/2, φ+ + φ− > 0,
+   ⎨| arg(z)| < π,                            if φ+ = φ− = 0,
+                                                                         (3)
+   ⎪min(| arg(z)|, | arg(−z)|) ≤ π/2 − φ− , if φ+ = π/2, 0 < φ− ≤ π/2,
+   ⎪
+   ⎪
+   ⎩
+      Re z = 0,                               if φ+ = π/2, φ− = 0.
+
+     Our notation is to denote ﬁelds in the domains by F, U, . . ., with suitable
+superscript ±, and to write f, u, . . . for respective boundary traces. On ∂Ω
+we denote by ν the unit normal vector pointing into the exterior domain Ω− .
+Furthermore {ν, τ } and {ν, τ, θ} denote positive ON-frames on ∂Ω depending
+on dimension, so that τ is the counter-clockwise tangent on curves ∂Ω ⊂
+R2 . On surfaces ∂Ω ⊂ R3 , the theory we develop works for any choice of
+tangent ON-frame {τ, θ}. We denote the directional derivative in direction v
+by ∂v , and with slight abuse of notation, ∂ν u denotes normal derivative on
+∂Ω although this use values of U in a neighbourhood of ∂Ω.
+IEOT                    Dirac Integral Equations for Dielectric         Page 7 of 41    48
+
+
+
+     Our main result for 2D scattering concerns the Helmholtz transmission
+problem
+        ⎧
+        ⎪
+        ⎪ u+ = u− + u0 ,                                   x ∈ ∂Ω,
+        ⎪
+        ⎪
+        ⎪
+        ⎪     +          −    0
+                                                           x ∈ ∂Ω,
+        ⎨∂ν u = ˆ∂ν (u + u ),
+          ΔU + + k+ 2 +
+                      U = 0,                               x ∈ Ω+ ,    (4)
+        ⎪
+        ⎪
+        ⎪ΔU + k− U = 0,
+        ⎪     −     2  −
+                                                           x∈Ω ,−
+        ⎪
+        ⎪
+        ⎩∂        −        −         −(n−1)/2 Im k− |x|
+           x/|x| U − ik− U    = o(|x|        e          ), x → ∞,
+where Ω+ ⊂ R2 , n = 2, and with u0 ∈ H 1/2 (∂Ω) being the trace of an incom-
+ing wave U 0 , and we want to solve for U + ∈ H 1 (Ω+ ) and U − ∈ H 1 (Ω−     R ).
+We remark that for Im k− > 0, this not so well-known suﬃcient radiation
+condition of exponential growth entails a necessary condition of exponential
+decay. See [37, Prop. 9.3.6] for proofs.
+     Let diag D denote the square diagonal matrix with diagonal D, and let
+AT denote the transpose of a matrix A. Deﬁne
+                                                                  
+       P = diag (k̂ + |k̂|)−1/2 (k̂ + |k̂|)−1/2 (ˆ    + 1)−1 1 ,             (5)
+        
+                          −1/2               −1/2                   −1
+                                                                        
+      P = diag (k̂ + |k̂|)         (k̂ + |k̂|)      1 |k̂|(k̂ + |k̂|)     ,   (6)
+                                                                       
+      N = diag k̂(k̂ + |k̂|)−1/2 |k̂|(k̂ + |k̂|)−1/2 ˆ(ˆ  + 1)−1 1 ,        (7)
+                                                                           
+     N  = diag |k̂|(k̂ + |k̂|)−1/2 k̂(k̂ + |k̂|)−1/2 1 k̂(k̂ + |k̂|)−1 . (8)
+
+
+Theorem 2.2. Let Ω+ ⊂ R2 be a bounded Lipschitz domain, with Ω− being
+connected and notation as above. Then there exists a constant 1 ≤ C(∂Ω) <
+∞ depending on the Lipschitz constants of the parametrizations of Ω+ by
+smooth domains, so the following holds.
+     The transmission problem (4) is well posed if
+          ˆ ∈ C \ [−C(∂Ω), −1/C(∂Ω)]         and     ˆ/k̂ ∈ WP (k− , k+ ).           (9)
+       For its solution, consider the Dirac integral equation
+                     (I + P Ek+ N  − N Ek− P  )h = 2N f 0                        (10)
+for four scalar functions h = [h1 h2 h3 h4 ]T , where Ek is the singular integral
+operator (53) which we introduce in Sect. 4, P, P  , N, N  are the constant
+diagonal matrices (5)–(8), and
+                                                      T
+                     f 0 = ik− u0 0 ∂ν u0 ∂τ u0 .                            (11)
+The operator in (10) is invertible on the energy trace space H2 from (63),
+introduced in Sect. 7, whenever (9) holds and k̂ ∈ C \ (−∞, 0]. Moreover, the
+solution to (4) in Ω± is obtained from h+ = N  h and h− = P  h as
+                                                 
+                     U ± = 2ik1 ± −K̃kν± −K̃kτ± S̃k1± 0 h±                         (12)
+and
+                                        
+                    ∇U ± = 12 S̃kν± S̃kτ± −K̃kI± −K̃kJ± h± ,                       (13)
+48   Page 8 of 41                               J. Helsing, A. Rosén                                                           IEOT
+
+
+
+with notation as in Sect. 4, where K̃ and S̃ denote layer potentials, ν  and τ 
+denote the normal and tangential vector at the point of integration y ∈ ∂Ω,
+          1 0                0 −1
+and I =           and J =            .
+          0 1                1   0
+
+Proof. This result is derived in Sects. 6 and 7, where we arrive at equation
+(103) with α = ˆ. We precondition (103) by multiplying from the left by
+P and writing h̃ = P  h to obtain (10) with N = P M , N  = k̂M  P  and
+P (k̂M  + M )P  = I. We remark that the parameter ratios k̂ < 0 and ˆ = −1
+must be excluded for P and P  to be well-deﬁned. However, the only problem
+when k̂ < 0 is that we cannot precondition (103) with P and P  to achieve a
+non-integral term I in (10).
+      In applications of the Dirac problem (58) to the Helmholtz problem (4),
+as in Example 7.1, we have f 0 = ik− u0 + ∇u0 , that is (11). Equations (12)
+and (13) for the ﬁelds are seen from the ﬁrst row and the last two rows in (53)
+respectively, and the expressions for h± are seen from the right and middle
+factors in (95). Note that h− happens to coincide with the density h̃, which
+is introduced in (98) in a diﬀerent context.                                 
+
+      We remark that it is our experience that the precise choice of P and
+P  for Theorem 2.2, as well as for Theorem 2.3, is less important as long as
+they satisfy P (k̂M  + M )P  = I. With the choices made, our aim has been
+to minimize the growth of P , P  , N and N  as we vary |k|.
+      We next formulate the analogous result for the Maxwell transmission
+problem in R3 . Our transmission problem is
+              ⎧
+              ⎪
+              ⎪ν × E + = ν × (E − + E 0 ),                                                             x ∈ ∂Ω,
+              ⎪
+              ⎪
+              ⎪
+              ⎪ν × B + = (k̂/ˆ)ν × (B − + B 0 ),                                                      x ∈ ∂Ω,
+              ⎪
+              ⎪
+              ⎨∇ × E + = ik B + , ∇ × B + = −ik E + ,                                                  x ∈ Ω+ ,
+                             +                        +
+                                                                                                                                (14)
+              ⎪
+              ⎪ ∇ × E −
+                        =  ik− B −
+                                   , ∇ × B −
+                                             =  −ik   −E ,
+                                                            −
+                                                                                                       x ∈ Ω− ,
+              ⎪
+              ⎪
+              ⎪
+              ⎪          −      −
+               x/|x| × E − B = o(|x| e    −1 Im  k − |x|
+                                                         ),                                            x → ∞,
+              ⎪
+              ⎪
+              ⎩          −      −         −1 Im k− |x|
+               x/|x| × B − E = o(|x| e                   ),                                            x → ∞,
+
+where E 0 and B 0 are the incoming electric and magnetic ﬁelds, and we want
+to solve for E ± and B ± . All ﬁelds are assumed to be L2 integrable in a
+neighbourhood of ∂Ω.
+     Deﬁne matrices (where we write ĉ = 1/k̂ and μ̂ = k̂ 2 /ˆ
+                                                             )
+                      1             1                 1          1          1        1            |ĉ|          
+                                                                                                                ˆ
+(15) P = diag       ĉ+1
+                             √                      μ̂+1
+                                                                 √
+                                                                          μ̂+1
+                                                                                     √
+                                                                                                ĉ+|ĉ|       
+                                                                                                              ˆ+1
+                                                                                                                    1     1 ,
+                                 ĉ+    |ĉ|                      ĉ                  ĉ
+
+(16) P  = diag 1          √1             1
+                                          √            1
+                                                       √           1   1             1
+                                                                                   ĉ+1
+                                                                                                 1
+                                                                                               ĉ+1       ,
+                             ĉ+|ĉ|       ĉ           ĉ
+                      ĉ                          μ̂
+                                                       √             μ̂
+                                                                          √
+(17) N = diag       ĉ+1
+                              √ ĉ              μ̂+1
+                                                            ĉ     μ̂+1
+                                                                              ĉ        ĉ
+                                                                                     ĉ+|ĉ|          
+                                                                                                        1
+                                                                                                      ˆ+1
+                                                                                                               1    1 ,
+                               ĉ+|ĉ|
+                                          √          √
+(18) N  = diag 1          √ |ĉ|              ĉ          ĉ     1    1             ĉ
+                                                                                   ĉ+1
+                                                                                                 ĉ
+                                                                                               ĉ+1       .
+                             ĉ+|ĉ|
+IEOT                         Dirac Integral Equations for Dielectric                                    Page 9 of 41   48
+
+
+
+Theorem 2.3. Let Ω+ ⊂ R3 be a bounded Lipschitz domain, with Ω− being
+connected and notation as above. Then there exists a constant 1 ≤ C(∂Ω) <
+∞ depending on the Lipschitz constants of the parametrizations of Ω+ by
+smooth domains, so the following holds.
+     The transmission problem (14) is well posed if
+
+          ˆ ∈ C \ [−C(∂Ω), −1/C(∂Ω)]                        and      ˆ/k̂ ∈ WP (k− , k+ ).                       (19)
+
+       For its solution, consider the Dirac integral equation
+
+                          (I + P Ek+ N  − N Ek− P  )h = 2N f 0                                                   (20)
+
+for eight scalar functions h = [h1 h2 h3 h4 h5 h6 h7 h8 ]T , where Ek is the
+singular integral operator (55) which we introduce in Sect. 4, P, P  , N, N  are
+the constant diagonal matrices (15)–(18), and
+                                                                                              T
+              f0 = 0         Bν0       Bτ0           Bθ0     0       Eν0       Eτ0       Eθ0        ,              (21)
+
+with field components in the frame {ν, τ, θ}. The operator in (20) is invertible
+on the energy trace space H3 from (64), introduced in Sect. 8, whenever (19),
+k̂ 2 /ˆ∈C \ [−C(∂Ω), −1/C(∂Ω)] and k̂ ∈ C \ (−∞, 0] holds. Moreover, the
+solution to (14) in Ω± is obtained from h+ = N  h and h− = P  h as
+                                                                                                          
+B ± = 12 K̃kν±×·         −K̃kI±       −K̃kθ±×·             K̃kτ±×·     S̃kν±         0     S̃kθ±          −S̃kτ± h±
+                                                                                                                   (22)
+
+and
+                                                                                                          
+E ± = 12 S̃kν±       0     −S̃kθ±      S̃kτ±          −K̃kν±×·         −K̃kI±            −K̃kθ±×·           K̃kτ±×· h± ,
+                                                                                                                       (23)
+
+with notation as in Sect. 4, where K̃ and S̃ denote layer potentials, ν  , τ  , θ
+                                                                    10
+denote the frame vectors at the point of integration y ∈ ∂Ω, I =           , and
+                                                                    01
+v × · denotes the map x → v × x.
+
+Proof. This result is derived in Sect. 8, where we arrive at Eq. (133) with
+α = ˆ. We precondition (133) by multiplying from the left by P and writing
+h̃ = P  h to obtain (20) with N = P M , N  = k̂ −1 M  P  and P (k̂ −1 M  +
+M )P  = I. We remark that the parameter ratios k̂ < 0, μ̂ = k̂ 2 /ˆ = −1 and
+ˆ = −1 must be excluded for P and P  to be well-deﬁned. However, the only
+problem when k̂ < 0 is that we cannot precondition (133) with P and P  to
+achieve a non-integral term I in (20).
+      In applications of the Dirac problem (58) to the Maxwell problem (14),
+or in multivector notation (107), we have F 0 = E 0 + B 0 , that is (21). Equa-
+tions (22) and (23) for the ﬁelds are seen from the second to fourth rows and
+last three rows in (55) respectively.                                         
+48   Page 10 of 41                     J. Helsing, A. Rosén                  IEOT
+
+
+
+3. Multivector Algebra
+This section contains the basics of multivector algebra which we need. For a
+complete account of the theory of multivector algebra and Dirac equations
+which we use, we refer to [37]. For our purposes, multivectors are the same
+objects as Cartan’s alternating forms, and multivector ﬁelds are the same as
+diﬀerential forms, and amounts to an algebra of not only the one-dimensional
+vectors but also j-dimensional algebraic objects for 0 ≤ j ≤ n in Rn . Con-
+cretely, multivectors in Rn are the following type of objects, where our inter-
+est is in n = 2, 3. Denote by {e1 , . . . , en } the standard vector basis for Rn .
+We write ∧Rn for the complex 2n dimensional space of multivectors in Rn ,
+which is spanned by basis multivectors es , where s ⊂ n = {1, 2, . . . , n}. We
+write ∧j Rn for the subspace spanned by those es with j number of elements
+in the index set s, so that
+                     ∧ Rn = ∧0 Rn ⊕ ∧1 Rn ⊕ ∧2 Rn ⊕ · · · ⊕ ∧n Rn .            (24)
+                       n                  n       n
+We identify ∧ R = C and ∧ R = C with the scalars and vectors respec-
+                 0                  1
+
+tively. Objects in ∧2 Rn are referred to as bivectors.
+      In R2 , a multivector is of the form
+                              w = a + v1 e1 + v2 e2 + be12 ,                   (25)
+and so amounts to two scalars a, b and a vector v = v1 e1 + v2 e2 . In R3 , a
+multivector is of the form
+         w = a + v1 e1 + v2 e2 + v3 e3 + u1 e23 + u2 e13 + u3 e12 + be123 ,    (26)
+and so amounts to two scalars a, b and two vectors v = v1 e1 + v2 e2 + v3 e3
+and u = u1 e1 + u2 e2 + u3 e3 via Hodge duality (see below).
+       On this 2n dimensional space ∧Rn we use three products which, depend-
+ing on dimension, generalize the classical vector operations: the exterior
+product u ∧ w, the (left) interior product u  w and the Cliﬀord product
+uw. The last is the standard short hand notation for the Cliﬀord prod-
+uct, whereas the notation es  et was introduced in [37], for reasons which
+are clear from (29). Products of basis multivectors es correspond to signed
+unions, set diﬀerences and symmetric diﬀerences of index sets s respec-
+tively. More precisely, for index sets s, t ⊂ n we deﬁne the permutation sign
+(s, t) = (−1)|{(si ,tj )∈s×t ; si >tj }| , that is the sign of the permutation that
+rearranges s ∪ t in increasing order. Then
+                                          (s, t)es∪t , s ∩ t = ∅,
+                           es ∧ et =                                           (27)
+                                          0,            s ∩ t = ∅,
+                                          0,                   s ⊆ t,
+                           es  et =                                           (28)
+                                          (s, t \ s)et\s ,    s ⊆ t,
+                             es et = (s, t)est ,                             (29)
+where st = (s ∪ t) \ (s ∩ t) is the symmetric diﬀerence of sets. The exterior
+and Cliﬀord products are associative, but the interior product is not. On
+the one hand, orthogonal vectors in ∧1 Rn anticommute both with respect to
+the exterior and Cliﬀord products. On the other hand, ej ∧ ej = 0 whereas
+IEOT                    Dirac Integral Equations for Dielectric        Page 11 of 41   48
+
+
+
+ej ej = 1, j = 1, . . . , n. An important special case of the interior product is
+the Hodge star duality
+                                  ∗w = w  en .                                    (30)
+The most important instance of the above three products is when the ﬁrst fac-
+tor is a vector, and not a general multivector. In this case, the three products
+are related as
+               uw = u  w + u ∧ w,           u ∈ ∧1 Rn , w ∈ ∧Rn .                 (31)
+A multivector w ∈ ∧Rn at a point x ∈ ∂Ω, with normal vector ν ∈ ∧1 Rn , is
+called tangential if ν  w = 0 and is called normal if ν ∧ w = 0.
+
+Example 3.1. [R2 multivector algebra] A general multivector in R2 is of the
+form w = a1 + v + ∗a2 , where a1 , a2 ∈ ∧0 R2 and v ∈ ∧1 R2 . The three basic
+multivector products with a vector u ∈ ∧1 R2 can be written
+                 u ∧ w = 0 + a1 u + ∗((∗u) · v),                                   (32)
+                 u  w = u · v + a2 (∗u) + 0,                                      (33)
+                   uw = u · v + (a1 u + a2 (∗u)) + ∗((∗u) · v).                    (34)
+Note that on vectors u ∈ ∧1 R2 , the Hodge star ∗u is counter clockwise
+rotation π/2.
+
+Example 3.2. [R3 multivector algebra] A general multivector in R3 is of the
+form w = a1 + v1 + ∗v2 + ∗a2 , where a1 , a2 ∈ ∧0 R3 and v1 , v2 ∈ ∧1 R3 . The
+three basic multivector products with a vector u ∈ ∧1 R3 can be written
+        u ∧ w = 0 + ua1 + ∗(u × v1 ) + ∗(u · v2 ),                                 (35)
+        u  w = u · v1 − u × v2 + ∗(ua2 ) + 0,                                     (36)
+          uw = u · v1 + (ua1 − u × v2 ) + ∗(u × v1 + ua2 ) + ∗(u · v2 ).           (37)
+
+     We refer to [37, Chapters 2,3] for further details of multivector algebra.
+     In the same way that the scalar and vector products induce the diver-
+gence ∇ · F and curl ∇ × F in vector calculus, the exterior, interior and
+Cliﬀord products induce the exterior, interior and Cliﬀord/Dirac derivatives
+in multivector calculus, and we write these as
+                                              n
+                                              
+                     dF (x) = ∇ ∧ F (x) =            ej ∧ ∂ej F (x),               (38)
+                                              j=1
+                                              n
+                     δF (x) = ∇  F (x) =            ej  ∂ej F (x),               (39)
+                                              j=1
+                                              n
+                    DF (x) = ∇  F (x) =             ej ∂ej F (x).                 (40)
+                                               j=1
+
+Replacing u and w by ∇ and F (x) in Example 3.2, it follows how these
+diﬀerential operators can be written in terms of divergence, curl and gradient
+in R3 . We refer to [37, Chapters 7,8] for further details of multivector calculus.
+48   Page 12 of 41                J. Helsing, A. Rosén                       IEOT
+
+
+
+       The time-harmonic wave Dirac equation which we consider in this paper
+is
+                                DF (x) = ikF (x),                             (41)
+for multivector ﬁelds F , and wave number k ∈ C. The main applications
+are the Helmholtz and Maxwell equations. Given a scalar solution U to the
+Helmholtz equation ΔU + k 2 U = 0, we deﬁne the multivector ﬁeld
+                               Fhelm = ∇U + ikU.                              (42)
+It follows that F = Fhelm satisﬁes (41) since D = Δ.      2
+
+      For Maxwell’s equations, deﬁne the total electromagnetic (EM) ﬁeld to
+be the multivector ﬁeld
+Fem (x) = E1 (x)e1 + E2 (x)e2 + E3 (x)e3 + B1 (x)e23 − B2 (x)e13 + B3 (x)e12 ,
+                                                                               (43)
+where E is the electric ﬁeld and B is the magnetic ﬁeld, and the ∧ R and
+                                                                      0   3
+
+∧3 R3 parts are zero. In this formalism, the Dirac equation (41) for F =
+Fem given by (43) coincides with the time-harmonic Maxwell’s equations,
+that is the PDE from (14). Indeed, the ∧0 R3 , ∧1 R3 , ∧2 R3 and ∧3 R3 parts
+of (41) are the Gauss, Maxwell–Ampère, Faraday and magnetic Gauss law
+respectively. See [37, Sec. 9.2].
+
+
+4. The Rn Cauchy Integral
+A main reason for using the Dirac framework is that it provides us with a
+Cauchy-type reproducing formula, which allows for a generalization of com-
+plex function theory to n ≥ 2 and k = 0. See [37, Chapters 8,9] for further
+details. More precisely, if F satisﬁes (41) in a domain Ω with boundary ∂Ω,
+then a Cauchy-type reproducing formula
+                      
+             F (x) =       Ψk (y − x)ν(y)f (y)dσ(y),    x ∈ Ω,         (44)
+                        ∂Ω
+holds. We write dy and ν ∈ ∧1 Rn for the standard measure and outward
+pointing unit normal on ∂Ω respectively, and the integrand uses two Cliﬀord
+products. The ﬁrst factor
+           Ψk (x) = − 21 (∇Φk (x) − ikΦk (x)) ∈ ∧1 Rn ⊕ ∧0 Rn ⊂ ∧Rn           (45)
+is a fundamental solution to the elliptic operator D + ik, as DΨk (x) +
+ikΨk (x) = δ(x). Here Φk (x) ∈ ∧0 Rn = C is the Helmholtz fundamental solu-
+tion, and we use the normalization from [11] so that (Δ + k 2 )Φk = −2δ(x).
+Hence the factor −1/2 in (45). In dimension n = 3 we have
+                             Φk (x) = (2π|x|)−1 eik|x| ,                      (46)
+                                                                (1)
+and in dimension n = 2 we have in terms of the Hankel function H0 (z) that
+                                                (1)
+                             Φk (x) = (i/2)H0 (k|x|).                         (47)
+     The classical theory of complex Hardy spaces generalizes from complex
+function theory to our Dirac setting. Our basic operator, acting on a suitable
+IEOT                        Dirac Integral Equations for Dielectric   Page 13 of 41   48
+
+
+
+space H of functions h : ∂Ω → ∧Rn on ∂Ω, is the Cauchy principal value
+integral
+                         
+         Ek h(x) = 2p.v.   Ψk (y − x)ν(y)h(y)dσ(y), x ∈ ∂Ω,       (48)
+                               ∂Ω
+which reduces to the classical Cauchy integral when n = 2, k = 0. The basic
+operator algebra is that Ek2 = I, and
+                                    Ek± = (I ± Ek )/2                             (49)
+are two complementary projection operators, that is (Ek± )2 = Ek± . The oper-
+ator Ek± projects onto its range, the subspace of H which we denote Ek± H
+and consists of all traces F |∂Ω of ﬁelds satisfying DF = ikF in Ω± . For the
+                   −
+exterior domain Ω these ﬁelds also satisfy a Dirac radiation condition; See
+(58) below for its formulation.
+     For computations, we express the Cauchy singular operator Ek as a
+matrix with entries being double and single layer potential-type operators,
+using the notation
+                      
+         v
+      Kk h(x) = p.v.      v(x, y), (∇Φk )(y − x) h(y)dσ(y),    x ∈ ∂Ω, (50)
+                      ∂Ω
+       Ska h(x) = ik    a(x, y)Φk (y − x)h(y)dσ(y),      x ∈ ∂Ω,        (51)
+                       ∂Ω
+respectively. Here v(x, y) is a vector ﬁeld and a(x, y) is a scalar function,
+depending on x, y ∈ ∂Ω. The single layer Ska is a weakly singular integral
+operator, and so is also Kkv if ∂Ω is smooth and v = ν is the normal direction
+at x or y. Otherwise Kkv is a principal value singular integral, but is bounded
+on many natural function spaces H, also for general Lipschitz interfaces ∂Ω.
+     Consider ﬁrst dimension n = 2, with a curve ∂Ω and Φk given by (47).
+Here we use a positively oriented frame {ν, τ } at x ∈ ∂Ω, with ν = ν(x)
+being the normal vector into Ω− and τ = τ (x) the tangential vector counter
+clock-wise from ν. The corresponding frame at y ∈ ∂Ω we write as ν  = ν(y)
+and τ  = τ (y). In the plane, the Cliﬀord algebra ∧R2 is four dimensional and
+spanned by {1, e1 , e2 , e12 }. We prefer the ordering {1, e12 , e1 , e2 }, since Clif-
+ford multiplication by vectors then will be represented by block oﬀ-diagonal
+matrices. At x ∈ ∂Ω, we write
+                                                                   T
+            h = h1 + h2 ντ + h3 ν + h4 τ ≈ h1 h2 h3 h4 ,                          (52)
+using instead the vector frame {ν, τ }. Here ντ = e12 ∈ ∧2 R2 does not depend
+on x, even though ν and τ do so. By writing out ∇Φk and the Cliﬀord
+products in (48), we obtain
+                            ⎡                        ⎤
+                             −Kkν −Kkτ Sk1          0
+                            ⎢ K τ −K ν
+                                            
+                                               0   Sk1 ⎥
+                     Ek = ⎢      k        k            ⎥
+                            ⎣ S ν·ν  S ν·τ  −K ν K τ ⎦ ,                (53)
+                               k        k        k   k
+                                           
+                              Skτ ·ν Skτ ·τ −Kkτ −Kkν
+in the multivector frame {1, ντ, ν, τ }.
+      Next consider dimension n = 3, with a surface ∂Ω and Φk given by
+(46). Here we use a positively oriented ON-frame {ν, τ, θ} at x ∈ ∂Ω, with
+48   Page 14 of 41                        J. Helsing, A. Rosén                                  IEOT
+
+
+
+ν = ν(x) being the normal vector into Ω− and τ = τ (x) and θ = θ(x) being
+tangential vector ﬁelds. The frame vectors at y ∈ ∂Ω, we write as ν  = ν(y),
+τ  = τ (y) and θ = θ(y). A multivector ﬁeld at x ∈ ∂Ω we write as
+           h = h1 + h2 τ θ + h3 θν + h4 ντ + h5 ντ θ + h6 ν + h7 τ + h8 θ.                       (54)
+Here ντ θ = e123 ∈ ∧3 R3 does not depend on x, although in general each of
+the three vectors do so. Again, we prefer this ordering of the frame multivec-
+tors since Cliﬀord multiplication by vectors then is block oﬀ-diagonal. In the
+multivector frame {1, τ θ, θν, ντ, ντ θ, ν, τ, θ}, we have
+       ⎡                                                                                           ⎤
+       −Kkν            0     Kkθ            −Kkτ             0          Sk1       0            0
+     ⎢K ν×ν         −Kkν   −Kkν×θ
+                                      
+                                            Kkν×τ
+                                                     
+                                                          Skν·ν
+                                                                 
+                                                                               Skν·θ
+                                                                                      
+                                                                                            −Skν·τ ⎥
+                                                                                                    ⎥
+     ⎢ k                                                                0
+     ⎢ τ ×ν                    τ ×θ          τ ×τ                                               ⎥
+     ⎢Kk             −Kkτ   −Kk             Kk            Skτ ·ν         0     Skτ ·θ       −Skτ ·τ ⎥
+     ⎢ θ×ν                                                                                         ⎥
+     ⎢K              −Kkθ   −Kkθ×θ          Kkθ×τ         Skθ·ν 
+                                                                         0     Skθ·θ           θ·τ  ⎥
+                                                                                            −Sk ⎥
+Ek = ⎢
+     ⎢ 0
+        k
+                                                                                     
+                                                                                                τ ⎥ .
+     ⎢                Sk1     0                0          −Kkν           0     −Kkθ          Kk ⎥
+     ⎢ ν·ν                                                                                       ⎥
+                                                         −Kkν×ν               −Kkν×θ        Kkν×τ ⎥
+                                                  
+     ⎢ Sk              0    −Skν·θ          Skν·τ                      −Kkν
+     ⎢ τ ·ν                                               τ ×ν                τ ×θ       τ ×τ  ⎥
+     ⎣ Sk              0    −Skτ ·θ         Skτ ·τ       −Kk           −Kkτ   −Kk           Kk        ⎦
+                                                                                                 
+                                                         −Kkθ×ν               −Kkθ×θ        Kkθ×τ
+                                                 
+       Skθ·ν           0    −Skθ·θ          Skθ·τ                      −Kkθ
+                                                                                                   (55)
+     Finally we note that we similarly can write the Cauchy integral (44) for
+the ﬁelds in Ω± , in matrix form. The only diﬀerence is the normalization
+factor 2 and the fact that we choose the frame {e1 , . . . , en } at the ﬁeld point
+x ∈ Ω± . We also allow for a general function h : ∂Ω → ∧Rn and not only
+a trace f of a solution to the Dirac equation in (44). By the associativity
+of the Cliﬀord product, this still yields a ﬁeld F solving the Dirac equation,
+but h = F |∂Ω in general. In this case, when x ∈   / ∂Ω, we denote the layer
+                  v       a
+potentials by K̃k and S̃k , with v and a now only depending on y ∈ ∂Ω. The
+ﬁeld evaluation formulas (13), (22) and (23) also use vector versions
+                       
+             A
+          K̃k h(x) =        A(y)(∇Φk )(y − x)h(y)dσ(y),          x∈/ ∂Ω,       (56)
+                        ∂Ω
+                          
+           S̃kv h(x) = ik     v(y)Φk (y − x)h(y)dσ(y),        x∈ / ∂Ω,         (57)
+                               ∂Ω
+
+of K̃kv and S̃ka , where now A(y) : Rn → Rn is a matrix function and v(y) is
+a vector ﬁeld.
+
+
+5. The Energy Trace Space
+We deﬁne in this section the appropriate norms and function spaces for the
+Dirac equation (41). Let Ω+ ⊂ Rn be a bounded Lipschitz domain. The
+general Dirac transmission problem that we consider reads
+           ⎧ +
+           ⎪
+           ⎪ f = M (f − + f 0 ),                          x ∈ ∂Ω,
+           ⎪
+           ⎨DF + = ik F + ,
+                        +                                 x ∈ Ω+ ,
+                                                                      (58)
+           ⎪DF − = ik− F − ,
+           ⎪                                              x ∈ Ω− ,
+           ⎪
+           ⎩
+             (x/|x| − 1)F − = o(|x|−(n−1)/2 eIm k− |x| ), x → ∞.
+IEOT                   Dirac Integral Equations for Dielectric   Page 15 of 41   48
+
+
+
+This is our master transmission problem, into which we embed the Helmholtz
+and Maxwell transmission problems in Sects. 7 and 8, where the multiplier
+M will be speciﬁed. The radiation condition stated here for the Dirac equa-
+tion reduces to the classical Sommerfeld and Silver–Müller conditions for
+Helmholtz and Maxwell solutions Fhelm and Fem respectively. See [37, Sec.
+9.3].
+      For F = F + in Ω+ , we use the norm
+                                                  1/2
+                         (|F (x)| + |∇ ∧ F (x)| )dx
+                                 2             2
+                                                         .             (59)
+                       Ω+
+
+It is important to note that for both Helmholtz and Maxwell ﬁelds Fhelm and
+Fem , the second term ∇ ∧ F is bounded by the ﬁrst term F , and the norm
+reduces to the L2 norm of F . In Ω− we use the corresponding norm, but
+integrate only over the bounded set Ω−    R . Diﬀerent choices of R yield equiv-
+alent norms for solutions to the Dirac equation which satisfy the radiation
+condition. See [37, Sec. 9.3].
+       It was shown in [4] that there exists a unique Hilbert space H (although
+it does not come with a canonical norm) of multivector ﬁelds on the Lipschitz
+interface ∂Ω, which is the trace space corresponding to the above norms on
+F ± in Ω± , with the following properties. It splits into closed subspaces in
+two ways as
+
+                 H = Ek+ H ⊕ Ek− H       and H = H ⊕ H⊥ ,                   (60)
+
+where  means tangential and ⊥ means normal. There is a one-to-one cor-
+respondence F + ↔ f + between Dirac solutions F + in Ω+ and their traces
+f + ∈ Ek+ H, with inverse given by the Cauchy integral (44). Similarly, there
+is a one-to-one correspondence F − ↔ f − between Dirac solutions F − in Ω−
+satisfying the radiation condition, and their traces f − ∈ Ek− H, with inverse
+given by the Cauchy integral.
+      The subspace H denotes the subspace of tangential multivector ﬁelds,
+and there is a bounded and surjective tangential trace map
+
+                            F → ν  (ν ∧ f ) ∈ H ,                         (61)
+                                                              
+of multivector ﬁelds F in a neighbourhood U of ∂Ω with norm ( U (|F (x)|2 +
+|∇ ∧ F (x)|2 )dx)1/2 < ∞. The subspace H⊥ denotes the subspace of normal
+multivector ﬁelds, and there is a bounded and surjective normal trace map
+
+                            F → ν ∧ (ν  f ) ∈ H⊥ ,                    (62)
+                                                                
+of multivector ﬁelds F in a neighbourhood U of ∂Ω with norm ( U (|F (x)|2 +
+|∇  F (x)|2 )dx)1/2 < ∞.
+      For smooth interfaces ∂Ω, the trace space H consists of all f ∈
+H −1/2 (∂Ω; ∧Rn ) such that d f ∈ H −1/2 (∂Ω; ∧Rn ) and δ (ν  f ) ∈
+H −1/2 (∂Ω; ∧Rn ), with d and δ denoting the tangential exterior and inte-
+rior derivatives along ∂Ω. Here f denotes the tangential part of f and ν  f
+is the normal part of f with the factor ν removed.
+48   Page 16 of 41               J. Helsing, A. Rosén                              IEOT
+
+
+
+      To characterize H in terms of fractional Sobolev-type spaces on non-
+smooth Lipschitz interfaces ∂Ω is a non-trivial problem. Such a characteri-
+zation was achieved for polyhedra in [7,8], for general Lipschitz interfaces in
+[9] in R3 , and extended to general multivector traces in [42]. For the energy
+trace space space H on Lipschitz interfaces, this shows the following. For 2D
+domains, using the frame (52), our boundary function space is
+        H2 = H = H 1/2 (∂Ω) ⊕ H 1/2 (∂Ω) ⊕ H −1/2 (∂Ω) ⊕ H −1/2 (∂Ω).               (63)
+It is for 3D domains that the non-trivial result from [9, Thm. 4.1] is needed,
+which shows that in the frame (54), we have
+              H3 = H = H 1/2 (∂Ω) ⊕ H −1/2 (∂Ω) ⊕ ∗H −1/2 (curl, ∂Ω)
+                 ⊕H 1/2 (∂Ω) ⊕ H −1/2 (∂Ω) ⊕ H −1/2 (curl, ∂Ω).                     (64)
+Here ∗ is the 3D Hodge star and the space of tangential vector ﬁelds is deﬁned
+as
+     H −1/2 (curl, ∂Ω) = {f ∈ (ν × H 1/2 (∂Ω)3 )∗ ; curl f ∈ H −1/2 (∂Ω)}, (65)
+where curl denotes tangential surface curl on ∂Ω and (ν × H 1/2 (∂Ω)3 )∗
+denotes the dual space of ν × H 1/2 (∂Ω)3 . One should note that the test
+functions ν ×H 1/2 (∂Ω)3 will not be H 1/2 smooth on general Lipschitz regular
+∂Ω, since ν is in general only measurable. To summarize, the conditions
+on h3 , h4 , h7 , h8 are that h3 τ + h4 θ ∈ H −1/2 (curl, ∂Ω) and h7 τ + h8 θ ∈
+H −1/2 (curl, ∂Ω).
+     We remark that there is no canonical norm on H2 or H3 , but this does
+not present a problem and it should be clear from the context in the estimates
+to come, which choice among equivalent norms is used when such needs to
+be ﬁxed.
+     Throughout this paper X  Y means that there exists C < ∞ indepen-
+dent of relevant variables so that X ≤ CY , and X ≈ Y means that X  Y
+and Y  X.
+
+
+6. Helmholtz Existence and Uniqueness
+This section surveys basic solvability results for the Helmholtz transmission
+problem (4), which are valid in any dimension n ≥ 2. The proofs follow [4],
+with a translation from the Dirac to the Helmholtz framework. Consider ﬁrst
+uniqueness of solutions U ± .
+Proposition 6.1. Let Ω+ ⊂ Rn be a bounded Lipschitz domain with connected
+exterior Ω− , and consider a solution U ± to (4). Assume that the incoming
+wave vanishes so that u0 = 0. If ˆ from (4) satisfies
+                               ˆ/k̂ ∈ WP (k− , k+ ),                               (66)
+                                                            +        −
+recalling that k̂ = k+ /k− and Definition 2.1, then U           =U       = 0 identically.
+Proof. From the jump relations we have
+                                       
+                       u+ ∂ν u+ dσ = ˆ            u− ∂ν u− dσ.                     (67)
+                         ∂Ω                   ∂Ω
+IEOT                       Dirac Integral Equations for Dielectric    Page 17 of 41   48
+
+
+
+
+         Figure 2. Sectors and lines appearing, depending on φ±
+
+Apply Green’s ﬁrst identity for Ω+ and Ω−     R , use the Helmholtz equation for
+U ± and the radiation condition for U − , and multiply the equation by ˆk− /i
+to obtain
+                                               
+   ˆk− 1
+               (k+ |∇U | − k + |k+ U | )dx
+                        + 2             + 2
+     k+ i Ω+
+                                                                        
+             1
+        |2
+      +|ˆ          (k− |∇U − |2 − k − |k− U − |2 )dx +        |k− U − |2 dσ → 0,
+             i Ω−R                                      |x|=R
+
+                                                                                  (68)
+                                                                             −
+as R → ∞. Denote the three integrals appearing in (68) by I           +
+                                                                          , IR and IR
+respectively, including i−1 in the ﬁrst two, and set φ± := | arg(k± /i)| as in
+Deﬁnition 2.1, let z := ˆk− /k+ , and deﬁne the sector
+                 Sφ := {z ∈ C \ {0} ; | arg(z)| ≤ φ} ∪ {0}.                       (69)
+We note that
+                                   
+                 I   +
+                         = Im k+     (|∇U + |2 + |k+ U + |2 )dx
+                                    Ω+
+                                    
+                           −i Re k+     (|∇U + |2 − |k+ U + |2 )dx,               (70)
+                                         Ω+
+                     −
+and similarly for IR   .
+      We verify that the condition (66) implies U ± = 0, by examining (68) in
+the nine cases φ± = 0, 0 < φ± < π/2 and φ± = π/2 as follows.
+  (i) Assume 0 < φ− < π/2 and 0 < φ+ < π/2. Then U − decays expo-
+      nentially as R → ∞. Setting R = ∞ in (68), we have the equation
+                   −                            −
+      zI + +|ˆ|2 I∞ = 0, where I + ∈ Sφ+ and I∞   ∈ Sφ− . If | arg(z)|+φ− +φ+ <
+                                                −
+      π, then this is possible only if I + = I∞    = 0. See Fig. 2i. Indeed, the
+      sectors zSφ+ and −Sφ− intersect only at 0. We conclude in particular
+                                −
+      that Re I + = 0 = Re I∞      , and therefore U + = U − = 0 according to
+      (70).
+      If | arg(z)| + φ− + φ+ = π, then the rotated sectors zSφ+ and −Sφ−
+                                             −
+      touch and we observe that I + and I∞     lie on the boundary of respective
+48   Page 18 of 41              J. Helsing, A. Rosén                            IEOT
+
+                                                  
+      sector
+             Sφ± . From (70), we conclude that Ω+ (|∇U + |2 − |k+ U + |2 )dx =
+      ± Ω+ (|∇U + |2 + |k+ U + |2 )dx. This forces either U + = 0 or ∇U + = 0.
+      We conclude from the Helmholtz equation that U + = 0. A similar argu-
+      ment shows that U − = 0.
+ (ii) Assume φ± < π/2 and either φ+ = 0 or φ− = 0. When | arg(z)| + φ− +
+      φ+ < π, the argument in (i) applies. When | arg(z)| + φ− + φ+ = π and
+      φ+ = 0, the argument in (i) shows that U + = 0. The jump condition
+      then shows that U − = 0. If instead | arg(z)| + φ− + φ+ = π and φ− = 0,
+      a similar argument shows that U − = 0, from which U + = 0 follows from
+      the jump conditions.
+(iii) Assume φ− < π/2 and φ+ = π/2. We now have the equation zI + +
+            −                            −
+      |ˆ
+       |2 I∞  = 0, with Re I + = 0 and I∞ ∈ Sφ− . If min(| arg(z)|, | arg(−z)|) <
+      π/2 − φ− , then the line zSφ+ intersects the sector −Sφ− only at the
+                                         −
+      origin, which shows that I + = I∞    = 0. See Fig. 2iii. From the exterior
+      (Ω ) analogue of (70), we conclude U − = 0, and jump conditions imply
+         −
+
+      U + = 0.
+      If min(| arg(z)|, | arg(−z)|) = π/2 − φ− and if φ− > 0, then it follows
+              −
+      that I∞   lies on the boundary of Sφ− . As in (i), this shows that U − = 0,
+      and by jump conditions that U + = 0.
+                                       −
+(iv) Assume φ− = π/2. Then Re IR          = 0, and (68) reduces to Re(zI + ) +
+      limR→∞ IR = 0. If | arg(z)| + φ+ ≤ π/2, then Re(zI + ) ≥ 0 and
+      limR→∞ IR = 0 follows. See Fig. 2iv. By Rellich’s lemma this implies
+      that U − = 0. The jump relations then shows that U + = 0.
+      If also φ+ = π/2 then Re I + = 0, and we conclude that limR→∞ IR = 0
+      also when z < 0, and can in the same way conclude that U − = 0 = U + .
+                                                                                 
+     Next consider the existence of solutions U ± . The following result is
+essentially from [4], where more details and background can be found. For a
+short survey of the Fredholm theory that we apply, we refer to [37, Sec. 6.4].
+Proposition 6.2. Let Ω+ ⊂ Rn be a bounded Lipschitz domain with connected
+exterior Ω− . Then there exists 1 ≤ C(∂Ω) < ∞ such that if
+           ˆ ∈ C \ [−C(∂Ω), −1/C(∂Ω)]       and        ˆ/k̂ ∈ WP (k− , k+ ),   (71)
+recalling that k̂ = k+ /k− and Definition 2.1, then there exists a unique solu-
+tion U + ∈ H 1 (Ω+ ), U − ∈ H 1 (Ω−R ) to the Helmholtz transmission problem
+(4) in Rn , n ≥ 2, depending continuously on the datum u0 ∈ H 1/2 (∂Ω).
+Proof. (i) We ﬁrst use Fredholm theory to reduce the problem to an esti-
+     mate of
+                                  
+                        |∇U | dx +
+                            + 2
+                                        |∇U − |2 dx                (72)
+                         Ω+                  Ω−
+                                              R
+
+       by the H norm of u0 and compact terms. To this end, it is convenient to
+       consider the multivector ﬁelds F ± = ∇U ± + ik± U ± and F 0 = ∇U 0 +
+                                                                   1,± of such
+       ik− U 0 as in (42). For ﬁxed k± , we deﬁne function spaces H k±
+       F ± in Ω± , with potentials U ± solving ΔU ± + k±   2 ±
+                                                            U = 0, and U −
+IEOT                      Dirac Integral Equations for Dielectric          Page 19 of 41   48
+
+
+
+       satisfying the radiation condition in Ω− . The norm of F + ∈ H 1,+ is
+                                                                       k+
+       F L (Ω+ ) and the norm of F ∈ H
+          +                             −     1,−      −
+                                                   is F   − , with a ﬁxed
+              2                                      k−             L2 (ΩR )
+       large R. For the data/right-hand sides, we deﬁne the subspace Hk1− ⊂ H
+       consisting of f = f0 + f1 + f1⊥ , with f0 scalar and f1 , f1⊥ tangential
+       and normal vector ﬁelds respectively, satisfying the constraint ∇ f0 =
+       ik− f1 . The traces of incoming waves F 0 all belong to Hk1− .
+       The transmission problem (4) amounts to inverting a bounded linear
+       map
+                                       1,+ ⊕ H
+                         Tˆ,k+ ,k− : H        1,− → H1 .                             (73)
+                                        k+      k−     k−
+
+       Assume ﬁrst that k+ = k− and that ˆ = 1. In this case the jump con-
+       dition in (4) reduces to f + − f − = f 0 , and it follows that Tˆ,k+ ,k−
+       is invertible since the Cauchy integrals (44), with x ∈ Ω± , provide an
+       explicit inverse.
+       Next consider general parameters ˆ, k+ , k− satisfying (71). It suﬃces
+       to show that Tˆ,k+ ,k− is a Fredholm operator with index zero. Indeed,
+       Proposition 6.1 shows injectivity, from which surjectivity then follows.
+       To prove index zero, we note that C \ [−C(∂Ω), −1/C(∂Ω)] is an open
+       connected set, and aim to apply Fredholm perturbation theory, perturb-
+       ing ˆ to 1 and k+ to k− . We prove in (ii) below that the operator Tˆ,k+ ,k−
+       is semi-Fredholm whenever ˆ∈[−C(∂Ω),
+                                          /          −1/C(∂Ω)], so it remains to
+       verify that the operator and function spaces depend continuously on
+       the parameters.
+       From Hodge decompositions of the space H, see [4], it follows that for
+       k− = 0 there are projections H → Hk1− onto these subspaces, depending
+       continuously on k− . This uses the Hodge projections not for the exte-
+       rior and interior derivatives, but for zero order perturbations of these
+       deﬁned by the wave number k− (c.f. (74) below). The crucial observa-
+       tion is that for all k− = 0, the cohomology for this perturbed Hodge
+       decomposition vanishes. This implies that the perturbed Hodge projec-
+       tions depend continuously on k− .
+       For the domain spaces H      1,± , we note that the trace map and the
+                                     k±
+       Cauchy integral give an isomorphism between F ± ∈ H          1,± and f ± ∈
+                                                                           k±
+       Hk1,±
+          ±
+             ⊂ Ek± H ⊂ H. Like for Hk1− , it follows from Hodge decomposi-
+     tions of H that for k± = 0 there are projections H → Hk1,±  ±
+                                                                    onto these
+     trace spaces for Helmholtz ﬁelds, depending continuously on k± . Since
+     Tˆ,k+ ,k− clearly depend continuously on ˆ, perturbation theory applies
+     to show index zero, provided we show the estimate (72).
+(ii) To establish the estimate of (72), we construct certain auxiliary poten-
+     tials V ± to the gradient vector ﬁelds ∇U ± . In Ω−    R , we simply use
+     the given scalar potential V − = U − . In Ω+ , we ﬁnd a bivector ﬁeld
+     V + : Ω+ → ∧2 Rn and a vector ﬁeld Ṽ + : Ω+ → ∧1 Rn such that
+                           ∇U + = ∇  V + + ik+ Ṽ + ,
+                                                                                       (74)
+                           ik+ U + = ∇  Ṽ + .
+48   Page 20 of 41                    J. Helsing, A. Rosén                 IEOT
+
+
+
+       (Modulo the term Ṽ + , this means that V + is a conjugate function when
+       n = 2 and a vector potential when n = 3.) The existence and compact-
+       ness of the map H 1 (Ω+ ) → L2 (Ω+ )2 : U + → (V + , Ṽ + ) follows from
+       Hodge decompositions as in [6], after translation from the spacetime
+       framework using [37, Sec. 9.1]. To complete the construction of V ± , we
+       extend the potentials V ± to compactly supported functions on Rn , with
+       ∇V − and ∇  V + belonging to L2 (Rn ).
+       Pairing the jump relations with v ± , we have
+                               
+             ν ∧ ∇u+ , v + dσ = ∂Ω (ν ∧ ∇u− , v + + ν ∧ ∇u0 , v + )dσ,
+        ∂Ω −                                                               (75)
+          ∂Ω
+             v , ν  ∇u+ dσ = ˆ ∂Ω (v − , ν  ∇u− + v − , ν  ∇u0 )dσ.
+       Using the general Stokes theorem, see [37, Sec. 7.3], we have modulo
+       compact terms
+                                           
+                        ν ∧ ∇u+ , v + dσ ≈     |∇U + |2 dx,           (76)
+                     ∂Ω                      Ω+
+                                             
+                        v − , ν  ∇u− dσ ≈ −     |∇U − |2 dx,         (77)
+                          ∂Ω                             Ω−
+                                                          R
+
+       and
+                                           
+                        v − , ν  ∇u+ dσ −     ν ∧ ∇u− , v + dσ
+                     ∂Ω                      ∂Ω
+                                                
+                                    −
+                      ≈        ∇V , ∇U dx +
+                                         +
+                                                     ∇U − , ∇  V + dx
+                          Ω+                          Ω−
+                                                      R
+
+
+                      ≈        ∇V − , ∇  V + dx = 0.                      (78)
+                          Rn
+
+       Therefore, adding the equations (75) yields an estimate of (72) whenever
+       we do not have ˆ < 0. When ˆ is negative and close to ∞, we instead
+       subtract the equations to conclude. When ˆ is negative and close to 0, we
+       can also obtain an estimate of (72) by instead starting with a bivector
+       potential V + in Ω+ , and a scalar potential V − in Ω− .
+                                                                                
+
+
+7. The 2D Dirac Integral
+In this section, we derive the Dirac integral equation (10) in 2D by combining
+two Helmholtz problems, and using a duality ansatz. We start by recalling
+how 2D Maxwell transmission problems reduce to Helmholtz transmission
+problems. We end by optimizing the Dirac parameters r, β, α , β  , which is a
+main step in the construction of the Dirac BIE (10).
+
+Example 7.1. [Transverse magnetic (TM) scattering] We consider applica-
+tions of the Dirac equation to the scattering of EM ﬁelds as in (43), but
+independent of the e3 -coordinate and polarized so that
+             Fem (x) = E1 (x)e1 + E2 (x)e2 + B3 (x)e12 ,       x ∈ R2 .     (79)
+IEOT                    Dirac Integral Equations for Dielectric        Page 21 of 41   48
+
+
+
+To write a Helmholtz equation for this EM ﬁeld, we normalize by a left
+Cliﬀord multiplication and deﬁne the ﬁeld
+                               F = Fem (−ie12 ),                                  (80)
+where ± is suppressed. Since the Cliﬀord product is associative, we have
+                 (D − ik)F = ((D − ik)Fem )(−ie12 ) = 0.                          (81)
+Writing F = ikU + V1 e1 + V2 e2 , the Dirac equation DF = ikF amounts to
+V = ∇U and divV = −k 2 U , that is the Helmholtz equation ΔU + k 2 U = 0
+for the scalar function U . We have
+                               F = ikU + ∇U,                                       (82)
+                              E = (i)−1 (∇U )e12 ,                                (83)
+                             B3 = (k/)U.                                          (84)
+With this setup for both domains Ω± , jump relations for the electromagnetic
+ﬁeld specify the jump matrix
+                                                
+                        M = diag k̂ a ˆ 1                              (85)
+
+for F ± in the frame {1, ντ, ν, τ }. The parameter a can be chosen freely since
+F2 = 0 for the ﬁeld F .
+
+      The following Dirac well-posedness result exploits that the Dirac equa-
+tion in the plane consists of two coupled Helmholtz equations.
+
+Proposition 7.2. Consider the Dirac transmission problem (58) for a bounded
+Lipschitz domain Ω+ ⊂ R2 with connected exterior Ω− . Let
+                                                 
+                     M = diag k̂ k̂/β α 1 ,                            (86)
+with parameters β, α ∈ C \ {0}. Assume that
+       α, β ∈ C \ [−C(∂Ω), −1/C(∂Ω)]        and    α/k̂, β/k̂ ∈ WP (k− , k+ ),
+                                                                                   (87)
+
+recalling that k̂ = k+ /k− and Definition 2.1. Then the operator B2 : Ek++ H2 ⊕
+Ek−− H2 → H2 given by
+
+                          B2 (f + , f − ) := f + − M f −                           (88)
+is invertible, where we as in Sect. 5 denote the spaces of traces of solutions
+on ∂Ω by Ek±± H2 .
+
+Proof. Consider the equation
+                              f+ = Mf− + Mf0                                       (89)
+with a given source f 0 , and write f + = f0+ +f1+ +f2+ e12 with scalar functions
+f0+ and f2+ and a vector ﬁeld f1+ , and similarly for f − and f 0 . We ﬁrst prove
+                                                                      0
+uniqueness in two steps as follows. To this end we assume that f = 0.
+48    Page 22 of 41              J. Helsing, A. Rosén                                IEOT
+
+
+
+     (i) The scalar functions F2± solve the Helmholtz equation as a consequence
+         of F ± solving the Dirac equation, with wavenumbers k± respectively.
+         Moreover, the vector part of DF ± = ik± F ± shows that
+                          ∇F2± = (∇F0± − ik± F1± )e12 .                                (90)
+      From the assumed jump relations for f ± it therefore follows that f2+ =
+      k̂f2− /β and ∂ν f2+ = β∂ν (k̂f2− /β), and hence Proposition 6.1 with ˆ = β
+      shows that f2± = 0.
+ (ii) Next consider the scalar functions F0± , which also solve the Helmholtz
+      equation. Since F2± = 0 by (i), we have ∇F0± = ik± F1± and obtain
+      jump relations f0+ = k̂f0− and ∂ν f0+ = α∂ν (k̂f0− ). Again Proposition 6.1
+      applies, now with ˆ = α, and shows that f0± = 0. From (90) we conclude
+      f1± = 0 and in total f ± = 0.
+      To show existence, it suﬃces by perturbation theory for Fredholm oper-
+      ators to prove an estimate
+                         f + H2 + f − H2  f 0 H2 .                              (91)
+        This follows as in steps (i) and (ii) but instead appealing to Proposi-
+        tion 6.2. In this case, we obtain in step (i) that f2+ H2 + f2− H2 
+        f 0 H2 , which in step (ii) is used to estimate f0± and f1± .
+                                                                               
+     The next result is central to this paper, where we derive Dirac integral
+equations by using an ansatz obtained from an auxiliary Dirac transmission
+problem via duality.
+Proposition 7.3. Assume the hypothesis of Proposition 7.2, and further
+assume that
+                                                 
+                  M  = diag α 1 1/k̂ 1/(β  k̂) ,               (92)
+with parameters satisfying
+        α , β  ∈ C \ [−C(∂Ω), −1/C(∂Ω)]     and        α k̂, β  k̂ ∈ WP (k+ , k− ). (93)
+Then the operator
+                               rEk++ M  + M Ek−−                                      (94)
+is invertible on H2 , for any r ∈ C \ {0}.
+Proof. We factorize (94) via Ek++ H2 ⊕ Ek−− H2 as
+                                                   
+                                      r 0 Ek+ M 
+                                               +
+                                  −
+                      Ek+ −M Ek−
+                        +
+                                                      .                                (95)
+                                      01      −Ek−−
+By Proposition 7.2, the left factor is invertible, so it suﬃces to show that
+the right factor also is invertible. To this end, we use the (non-Hermitean)
+complex bi-linear duality
+                               
+                     (f, g)H =      ν(x)f(x), g(x) dσ(x)
+                                  ∂Ω
+IEOT                     Dirac Integral Equations for Dielectric         Page 23 of 41   48
+
+                   
+on H , where w  = j (−1)j wj denotes the involution of a multivector w =
+ 2            j n
+  j wj , wj ∈ ∧ R . It is readily veriﬁed that
+
+                          (Ek± f, g)H = −(f, Ek± g)H ,                       (96)
+                               
+                           (M f, g)H = (f, Mg)H ,                           (97)
+                                            
+where M  = diag 1/k̂ (1/k̂)/β  α 1 . This shows that in the natural
+way Ek∓± H2 is the dual space of Ek±± H2 . Hilbert space duality theory shows
+that in (95), invertibility of the right factor is equivalent to invertibility of
+the left factor, with M replaced by M , and k− and k+ swapped.                
+
+       Consider the Dirac integral equation
+                         (rEk++ M  + M Ek−− )h̃ = M f 0 ,                           (98)
+involving the operator from (94), with right-hand side speciﬁed by the jump
+condition in (58) and auxiliary density h̃ which we precondition as h̃ = P  h
+in the proof of Theorem 2.2. We optimize (98) by choosing the parameters
+r, β, α , β√
+            
+              . Recall that for EM ﬁelds α = ˆ, where our main interest is Im  ˆ≥0
+and k̂ = ˆ, so that Re k̂ ≥ 0. We therefore consider α as having a prescribed
+value. Clearly
+           rEk++ M  + M Ek−− = 12 (rM  + M + rEk+ M  − M Ek− ),                   (99)
+where
+                                                                                
+       rM  + M = diag rα + k̂        r + k̂/β      r/k̂ + α      r/(β  k̂) + 1 . (100)
+Let K v and S a be the static double and single layer type operators, that is
+K v = K0v , and S a is Ska without the factor ik at k = 0. Modulo operators of
+the form Kkv± − K v , Ska+ − ik− k̂S a and Ska− − ik− S a , the integral operator
+T = rEk+ M  − M Ek− from (99) is the entry-wise product of
+              ⎡                                                  ⎤
+                 rα − k̂      r − k̂    r − k̂      r/β  − k̂
+              ⎢rα − k̂/β r − k̂/β r − k̂/β         r/β  − k̂/β ⎥
+              ⎢                                                  ⎥.         (101)
+              ⎣ k̂rα − α     k̂r − α   r/k̂ − α r/(β  k̂) − α⎦
+                k̂rα − 1     k̂r − 1   r/k̂ − 1 r/(β  k̂) − 1
+and Ek , with diagonal and oﬀ-diagonal 2 × 2 blocks replaced by K v and
+ik− S a respectively. Indeed, under these approximations
+            ⎡                                                          ⎤
+                 −K ν              −K τ         k̂(ik− S 1 )      0
+            ⎢     Kτ
+                      
+                                   −K ν
+                                         
+                                                     0       k̂(ik− S 1 )⎥
+        T ≈⎢⎣k̂(ik− S
+                                                                         ⎥ (rM  )
+                                                                 Kτ ⎦
+                                           
+                       ν·ν              ν·τ            ν
+                             ) k̂(ik− S       )    −K
+                                          
+            k̂(ik− S τ ·ν ) k̂(ik− S τ ·τ )      −K τ         −K ν
+             ⎡                                          ⎤
+                 −K ν        −K τ         ik− S 1     0
+             ⎢ K    τ 
+                             −K   ν 
+                                            0      ik    1⎥
+                                                      −S ⎥
+          −M ⎢
+             ⎣ik− S                                         .                      (102)
+                                                     K ⎦
+                                      
+                     ν·ν          ν·τ          ν       τ
+                            ik− S          −K
+                                      
+               ik− S τ ·ν   ik− S τ ·τ     −K τ     −K ν
+48   Page 24 of 41                  J. Helsing, A. Rosén                      IEOT
+
+
+
+     • Our ﬁrst choice is to set r = k̂. This gives cancellation in the (1,2) and
+       (4,3) elements of the operator T , which for a smooth domain Ω yields
+       T 2 = 0 on H2 modulo compact operators. In particular the essential
+       spectrum of T is {0}.
+     • Our choices for β, β  , α are to set β = k̂/|k̂| and β  = α = k̂/|k̂|.
+       These choices make β/k̂ > 0, β  k̂ > 0 and α k̂ > 0. Therefore, if α ∈
+       C\[−C(∂Ω), −1/C(∂Ω)] and α/k̂ ∈ WP (k− , k+ ), then Propositions 7.2
+       and 7.3 guarantee invertibility of Ek++ M  + M Ek−− .
+       Furthermore, the choice of β, β  , α yields diagonal (1,1), (2,2) and (4,4)
+       elements in (94) which are compact perturbations of invertible operators
+       on any Lipschitz domain, whenever k̂ ∈ C \ (−∞, 0]. Indeed, Kkν± − K0ν
+       is compact and the essential spectrum of K0ν is contained in (−1, 1).
+       Moreover, when Re k̂ ≥ 0 then the normalization |β| = |β  | = |α | = 1
+       gives spectral points λ for K0ν on the imaginary axis with |λ| ≥ 1, since
+       λ = (1 + z)/(1 − z) maps {|z| = 1, Re z ≥ 0} onto {Re λ = 0, |λ| ≥ 1}.
+     To summarize, for solving the Helmholtz/TM Maxwell transmission
+problem as described above, we have obtained the 2D Dirac integral equation
+                     (k̂M  + M + Ek+ (k̂M  ) − M Ek− )h̃ = 2M f 0 ,         (103)
+with
+                                                            
+                             M = diag k̂ |k̂|         ˆ    1 ,               (104)
+                                                                 
+                           k̂M  = diag |k̂| k̂       1     k̂/|k̂| .         (105)
+
+
+8. The 3D Dirac Integral
+In Sects. 6 and 7, we derived an integral equation for solving Dirac transmis-
+sion problems in R2 , which applies to Helmholtz/TM Maxwell scattering. We
+here derive the completely analogous integral equation in R3 , with applica-
+tions to scattering for the full Maxwell equations and not only the Helmholtz
+equation. This Dirac integral equation in 3D combines one Maxwell problem
+and two Helmholtz problems, and uses a duality ansatz. We end this section
+by optimizing the Dirac parameters r, β, γ, α , β  , γ  , which is a main step in
+the construction of the Dirac BIE (20).
+Example 8.1. Maxwell’s equations correspond to an electromagnetic ﬁeld F
+with F0 = 0 = F3 as in (43). The energy norm that we consider is simply the
+L2 norm of F ± in Ω+ and Ω−  R , respectively, and the corresponding function
+                     −1/2
+space H3 on ∂Ω is (H      (∂Ω))6 , with tangential curls of E and B belonging
+     −1/2
+to H      (∂Ω).
+     In the 3D Dirac transmission problem (58), Maxwell scattering for the
+ﬁeld F = Fem from (43) speciﬁes the jump matrix
+                                                               
+            M = diag a 1/k̂ k̂/ˆ      k̂/ˆ  b ˆ−1 1 1                (106)
+in the frame (54), by the jump relations for the electric and magnetic ﬁeld.
+The parameters a and b can be chosen freely since F0 = 0 = F3 .
+IEOT                     Dirac Integral Equations for Dielectric        Page 25 of 41   48
+
+
+
+      Consider the Maxwell transmission problem (14), which we write in
+multivector notation, with F1± = E ± and F2± being the Hodge dual of B ± ,
+as follows.
+              ⎧
+              ⎪
+              ⎪
+              ⎪ ν ∧ f1+ = ν ∧ (f1− + f10 ),           x ∈ ∂Ω,
+              ⎪
+              ⎪                       −
+              ⎪
+              ⎨ν  f2 = (k̂/ˆ
+                      +
+                             )ν  (f2 + f2 ),0
+                                                      x ∈ ∂Ω,
+                DF + = ik+ F + , F0+ = F3+ = 0,       x ∈ Ω+ ,     (107)
+              ⎪
+              ⎪
+              ⎪
+              ⎪     −          −   −
+                DF = ik− F , F0 = F3 = 0,   −
+                                                      x∈Ω ,−
+              ⎪
+              ⎪
+              ⎩(x/|x| − 1)F − = o(|x|−1 eIm k− |x| ), x → ∞.
+
+       We require the following Maxwell versions of the results in Sect. 6.
+
+Proposition 8.2. Consider the Maxwell transmission problem (107) for a
+bounded Lipschitz domain Ω+ ⊂ R3 with connected exterior Ω− . Assume
+that the incoming wave vanishes so that f 0 = 0. If ˆ from (107) satisfies
+                               ˆ/k̂ ∈ WP (k− , k+ ),                              (108)
+recalling that k̂ = k+ /k− and Definition 2.1, then F + = F − = 0 identically.
+
+Proof. Similar to the proof of Proposition 6.1, we use the jump relations to
+obtain
+                                         
+                   f1 , ν  f2 dσ = k̂/ˆ
+                      +       +
+                                           f1− , ν  f2− dσ.         (109)
+                  ∂Ω                             ∂Ω
+
+We then apply a Stokes theorem for Ω and Ω−  +
+                                                 R , to obtain
+                                          
+    k̂ 1
+              (k+ |F2+ |2 − k + |F1+ |2 )dx
+     ˆ i Ω+
+                                                                 
+        |k̂|2 1              − 2            − 2                − 2
+       + 2            (k− |F2 | − k − |F1 | )dx + 21
+                                                             |F | dσ → 0,
+        |ˆ
+         |    i Ω− R                                  |x|=R
+
+                                                                                   (110)
+as R → ∞. We here used that ∇F2± = ik± F1± , ∇ ∧ F1± = ik± F2± , and by the
+radiation condition that F1− , ν  F2− ≈ |F1− |2 ≈ |F2− |2 ≈ 12 |F − |2 on |x| = R.
+Using (110), the result follows similarly to the proof of Proposition 6.1. 
+
+Proposition 8.3. Let Ω+ ⊂ R3 be a bounded Lipschitz domain with connected
+exterior Ω− . Then there exists 1 ≤ C(∂Ω) < ∞ such that if ˆ from (107)
+satisfies
+                   ∈ C \ [−C(∂Ω), −1/C(∂Ω)]
+        ˆ, k̂ 2 /ˆ                               and     ˆ/k̂ ∈ WP (k− , k+ ),   (111)
+recalling that k̂ = k+ /k− and Definition 2.1, then there exists a unique solu-
+tion F + ∈ L2 (Ω+ ), F − ∈ L2 (Ω−
+                                R ) to the Maxwell transmission problem (107),
+depending contiuously on the trace f 0 ∈ H3 of the incoming electromagnetic
+wave F 0 .
+
+Proof. (i) The proof is similar to that of Proposition 6.2, replacing the
+     scalar function ik± U ± by the vector ﬁeld F1± , and the vector ﬁeld ∇U ±
+48   Page 26 of 41                 J. Helsing, A. Rosén                    IEOT
+
+
+
+       by the bivector ﬁeld F2± . We ﬁrst use Fredholm theory to reduce the
+       problem to an estimate of
+                                         
+                             |F + |2 dx +   |F − |2 dx                (112)
+                              Ω+                Ω−
+                                                 R
+
+
+       by the norm of f 0 and compact terms. We deﬁne function spaces H    2,±
+                                                                            k±
+       of Maxwell ﬁelds F ± = F1± + F2± in Ω± (F − satisfying the radiation
+       condition in Ω− ). The norm of F + ∈ H    2,+ is F + L (Ω+ ) and the
+                                                  k+            2
+
+       norm of F − ∈ H 2,− is F −   − , with a ﬁxed large R. Furthermore
+                         k−             L2 (ΩR )
+       we deﬁne the closed subspace Hk2− ⊂ H3 , consisting of f = f1 +
+       f1⊥ + f2 + f2⊥ , with f1 , f1⊥ being tangential and normal vector ﬁelds
+       and f2 , f2⊥ being tangential and normal bivector ﬁelds, satisfying the
+       constraints d f1 = ik− f2 and δ (ν  f2⊥ ) = −ik− ν  f1⊥ . The traces
+       of incoming Maxwell ﬁelds F 0 all belong to Hk2− .
+       The transmission problem (107) deﬁnes a bounded linear map
+                                      2,+ ⊕ H
+                        Tˆ,k+ ,k− : H        2,− → Hk2 .                  (113)
+                                       k+      k−       −
+
+
+      Like in Proposition 6.2, we can continuously perturb the operator and
+      spaces to the case k+ = k− and that ˆ = 1, and, given (ii) below,
+      conclude by Fredholm perturbation theory that Tˆ,k+ ,k− is a Fredholm
+      operator with index zero and hence an isomorphism whenever (111)
+      holds.
+ (ii) To establish the estimate of (112), in Ω−
+                                              R we construct potentials such
+      that
+                              F2− = ∇ ∧ U1− ,
+                                                                            (114)
+                              F1− = ∇ ∧ U0− + ik− U1− ,
+       and in Ω+ we construct potentials such that
+                              F2+ = ∇  U3+ + ik+ U2+ ,
+                                                                            (115)
+                              F1+ = ∇  U2+ ,
+
+       where subscript j refers to a ∧j R3 valued ﬁeld. (In traditional termi-
+       nology, U0− is the scalar potential and U1− is the vector potential to the
+       electromagnetic ﬁeld F − .) The existence and estimates of such poten-
+       tials follow from the Hodge decompositions in [6], by writing out the
+       homogeneous parts of the multivector ﬁelds.
+       We consider ﬁrst F1± , where we pair the jump relation for ν ∧ f1± with
+                                               ±
+       u+2 . From the jump relation for ν  f2 and Maxwell’s equations, we
+       obtain
+                           ν  f1+ = ˆ−1 ν  (f1− + f10 ),                 (116)
+       which we pair with u− 0 . We get
+                                        −
+            ν ∧ f + , u+
+                        2 dσ = ∂Ω (ν ∧ f1 , u2 dσ + ν ∧ f1 , u2 )dσ,
+                                               +             0   +
+        ∂Ω − 1 +                        −        −     −                  (117)
+            u , ν  f1 dσ = 1/ˆ
+          ∂Ω 0
+                                   ∂Ω (u0 , ν  f1 + u0 , ν  f10 )dσ.
+IEOT                     Dirac Integral Equations for Dielectric        Page 27 of 41     48
+
+
+
+
+       Next consider F2± , where we pair the jump relation for ν  f2± with u−
+                                                                             1.
+       From the jump relation for ν ∧ f1± and Maxwell’s equations, we obtain
+                          ν ∧ f2+ = k̂ −1 ν ∧ (f2− + f20 ),                        (118)
+       which we pair with u+
+                           3 . We get
+                                               −
+            ν ∧ f2+ , u+
+            ∂Ω          3 dσ = (1/k̂) ∂Ω (ν ∧ f2 , u3 + ν ∧ f2 , u3 )dσ,
+                                                     +          0   +
+                                                                                 (119)
+            u− , ν  f2+ dσ = k̂/ˆ
+          ∂Ω 1
+                                   ∂Ω (u−        −     −
+                                          1 , ν  f2 + u1 , ν  f2 )dσ.
+                                                                  0
+
+
+       Applying the general Stokes theorem, see [37, Sec. 7.3], to (117) and
+       (119) and summing the so obtained estimates yield an estimate of (112),
+       similar to the proof of Proposition 6.2. A main idea is that the potentials
+       Uj± depend compactly on the ﬁelds Fj± , and for details of the estimates
+       we refer to [4, Lem. 4.9, 4.17].
+                                                                                
+      With this solvability result for Maxwell’s equations, we next derive solv-
+ability results for the 3D Dirac equation similarly to what was done in 2D in
+Sect. 7.
+Proposition 8.4. Consider the Dirac transmission problem (58) for a bounded
+Lipschitz domain Ω+ ⊂ R3 with connected exterior Ω− . Let
+                                                                 
+      M = diag k̂/(αβ) 1/k̂ k̂/α k̂/α 1/γ 1/α 1 1 , (120)
+with parameters α, β, γ ∈ C \ {0}. Assume that
+α, k̂2 /α, β, γ ∈ C \ [−C(∂Ω), −1/C(∂Ω)]       and    α/k̂, β/k̂, γ/k̂ ∈ WP (k− , k+ ),
+                                                                                   (121)
+recalling that k̂ = k+ /k− and Definition 2.1. Then the operator B3 : Ek++ H3 ⊕
+Ek−− H3 → H3 given by
+                           B3 (f + , f − ) := f + − M f −                          (122)
+is invertible, where we as in Sect. 5 denote the spaces of traces of solutions
+on ∂Ω by Ek±± H3 .
+Proof. The proof is similar to that of Proposition 7.2, but now using that
+in 3D the Dirac equation contains two Helmholtz equations along with
+Maxwell’s equations. We write
+                          F ± = F0± + F1± + F2± + F3±                              (123)
+and proceed in three steps. We ﬁrst prove uniqueness.
+ (i) The scalar functions F0± solve the Helmholtz equation as a consequence
+     of F ± solving the Dirac equation, which also shows
+                           ∇F0± = ik± F1± − ∇  F2± .                              (124)
+       From this and (120), we conclude that ∂ν f0+ = β∂ν (k̂f0− /(αβ)) and
+       f0+ = k̂f0− /(αβ) and hence Proposition 6.1 with ˆ = β shows that
+       F0± = 0.
+48    Page 28 of 41                         J. Helsing, A. Rosén                                     IEOT
+
+
+
+ (ii) Writing F3± = U3± e123 , as in (i) the scalar functions U3± solve the
+      Helmholtz equation. From the Dirac equation we have
+                                  ∇  F3± = ik± F2± − ∇ ∧ F1± .                                      (125)
+                                                             −
+      From this and (120), we conclude that ∂ν u+                       +
+                                                   3 = γ∂ν (u3 /γ) and u3 =
+      u3 /γ and hence Proposition 6.1 with ˆ = γ shows that F3 = 0 = U3± .
+       −                                                        ±
+
+(iii) From (i) and (ii) we conclude that F ± solve Maxwell’s equations (107)
+      with ˆ = α, and Proposition 8.2 applies to show that F ± = 0.
+      To show existence, it suﬃces by perturbation theory for Fredholm oper-
+      ators to prove an estimate
+                                  f + H3 + f − H3  f 0 H3 .                                   (126)
+        This follows similarly to steps (i)–(iii) by instead appealing to Proposi-
+        tions 6.2 and 8.3.
+                                                                                                             
+
+Proposition 8.5. Assume the hypothesis of Proposition 8.4, and further
+assume that
+                                                               
+  M  = diag 1/α 1/γ  1 1 k̂ 1/(k̂α β  ) 1/(α k̂) 1/(α k̂) , (127)
+with parameters satisfying
+
+α , α k̂2 , β  , γ  ∈ C \ [−C(∂Ω), −1/C(∂Ω)]           and      α k̂, β  k̂, γ  k̂ ∈ WP (k+ , k− ).
+                                                                                                     (128)
+Then the operator
+                                        rEk++ M  + M Ek−−                                           (129)
+
+is invertible on H3 , for any r ∈ C \ {0}.
+
+Proof. This follows by duality from Proposition 8.4, entirely analogously to
+the proof of Proposition 7.3.                                             
+
+        Consider the 3D Dirac integral equation
+
+                                  (rEk++ M  + M Ek−− )h̃ = M f 0 ,                                  (130)
+
+involving the operator from (129), with right-hand side speciﬁed by the jump
+condition in (58) and auxiliary density h̃ which we precondition as h̃ = P  h
+in the proof of Theorem 2.3. Similar to what we did for the 2D twin (98),
+we optimize (130) by choosing the parameters r, β, γ, α , β  , γ  . Recall that
+for EM ﬁelds α = ˆ. We therefore consider α as having a prescribed value.
+Writing (129) as in (99), we have in R3 that
+     rM  + M =
+            r     k̂   r
+     diag   α
+               + αβ    γ
+                          + k̂1        k̂
+                                    r+ α         k̂
+                                              r+ α     rk̂ + γ1        r
+                                                                    k̂α β 
+                                                                              1
+                                                                             +α     r
+                                                                                   α k̂
+                                                                                         +1      r
+                                                                                                α k̂
+                                                                                                      +1     .
+
+                                                                                                     (131)
+IEOT                               Dirac Integral Equations for Dielectric                     Page 29 of 41     48
+
+
+
+Modulo operators of the form Kkv± − K v , Ska+ − ik− k̂S a and Ska− − ik− S a , the
+integral operator T = rEk+ M  − M Ek− from (99) is the entry-wise product
+of
+⎡                                                                                                                ⎤
+  r
+    − αβ
+         k̂       r
+                  γ  − αβ
+                          k̂        k̂
+                               r − αβ           k̂
+                                           r − αβ      r k̂2 − αβ
+                                                                k̂       r
+                                                                      α β  − αβ
+                                                                                  k̂      r
+                                                                                          α − αβ
+                                                                                                  k̂   r
+                                                                                                       α − αβ
+                                                                                                               k̂
+⎢ αr                                                                                                           1 ⎥
+⎢ α − 1           r
+                        − 1
+                                r − k̂1     r − k̂1     r k̂2 − k̂1       r
+                                                                                − 1        r
+                                                                                                − 1     r
+                                                                                                             −    ⎥
+⎢        k̂        γ 
+                          k̂                                           α β  
+                                                                                  k̂       α 
+                                                                                                  k̂    α 
+                                                                                                               k̂ ⎥
+⎢ r − k̂           r      k̂      k̂          k̂
+                                                       r k̂2 − α
+                                                               k̂         r       k̂       r      k̂    r      k̂ ⎥
+⎢ α     α         γ − α      r− α        r− α                        α β  − α         α − α       α − α ⎥
+⎢ r                                                                                                            k̂ ⎥
+⎢ α − α k̂        r
+                   γ − α
+                          k̂
+                                r− α k̂
+                                            r− α k̂
+                                                       r k̂2 − α
+                                                               k̂         r
+                                                                       α β  − α
+                                                                                  k̂       r
+                                                                                          α − α
+                                                                                                  k̂    r
+                                                                                                       α − α ⎥
+                                                                                                                  ⎥
+⎢
+⎢ rk̂ − 1         r k̂    1                                                                                     1 ⎥.
+⎢ α     γ         γ   − γ    r k̂ − γ1   r k̂ − γ1    r k̂ − γ1         r
+                                                                      k̂α β 
+                                                                                −  1
+                                                                                   γ
+                                                                                           r
+                                                                                          α k̂
+                                                                                                −  1
+                                                                                                   γ
+                                                                                                        r
+                                                                                                       α k̂
+                                                                                                             −  γ⎥
+⎢                                                                                                                 ⎥
+⎢ rk̂ − 1        r k̂
+                        − 1
+                               r k̂ − α1
+                                           r k̂ − α1           1
+                                                        r k̂ − α          r
+                                                                                −  1       r
+                                                                                                −  1    r
+                                                                                                             − α1⎥
+⎢ α      α         γ     α                                           k̂α β      α      α k̂    α   α k̂      ⎥
+⎢ rk̂                                                                                                             ⎥
+⎢  −1             r k̂
+                        − 1    r k̂ − 1    r k̂ − 1      r k̂ − 1          r
+                                                                                −  1        r
+                                                                                                −  1     r
+                                                                                                             −1⎥
+⎣ α                γ  
+                                                                       k̂α β            α k̂        α k̂      ⎦
+    r k̂           r k̂                                                    r                r            r
+    α − 1         γ − 1      r k̂ − 1    r k̂ − 1      r k̂ − 1      k̂α β 
+                                                                                −1        α k̂
+                                                                                                −1     α k̂
+                                                                                                             −1
+
+                                                                                                              (132)
+
+and Ek , with diagonal and oﬀ-diagonal 2 × 2 blocks replaced by K v and
+ik− S a respectively. It is the diagonal 4 × 4 blocks in (132) which are our
+main concern, within which we note that the diagonal 2 × 2 blocks are weakly
+singular operators on smooth domains.
+    • Our ﬁrst choice is to set r = 1/k̂, αβ = k̂ 2 and α β  = 1/k̂ 2 . This gives
+      cancellation in the (1:2,3:4) and (7:8,5:6) size 2 × 2 blocks of T , which
+      for a smooth domain Ω yields a nilpotent operator T with essential
+      spectrum {0}, if H3 is replaced by a function space of ﬁxed regularity.
+    • It remains to choose γ, α , γ  . The choice of α concerns the diagonal
+      elements (1,1), (7,7) and (8,8). We set α = 1/k̂, and so β  = 1/k̂. The
+      choices of γ, γ  concern the diagonal elements (5,5) and (2,2). We set
+       γ = k̂/|k̂| and γ  = k̂/|k̂|.
+       These choices make β/k̂ = (α/k̂)−1 , α k̂ = β  k̂ = 1, γ  k̂ > 0 and γ/k̂ >
+       0. Therefore, if α, k̂ 2 /α ∈ C \ (−∞, 0] and α/k̂ ∈ WP (k− , k+ ), then
+       Propositions 8.4 and 8.5 guarantee invertibility of rEk++ M  + M Ek−− .
+       Note that for non-magnetic materials k̂ 2 /α = β = μ̂ = 1. Similar to
+       the situation in R2 , we also obtain good invertibility properties of the
+       (1,1), (2,2), (5,5) diagonal elements, as well as the (7:8,7:8) diagonal
+       block, on any Lipschitz domain in this way. Furthermore, with μ̂ = 1 we
+       also obtain good invertibility properties for the (3,3) and (4,4) diagonal
+       elements, so that it is only the (6,6) element which we do not control in
+       the sense that we may hit its essential spectrum for ˆ < 0.
+     To summarize, for solving the Maxwell transmission problem (14), we
+have obtained the 3D Dirac integral equation
+
+                    (k̂ −1 M  + M + Ek+ (k̂ −1 M  ) − M Ek− )h̃ = 2M f 0 ,                               (133)
+
+with
+
+                  M = diag 1/k̂ 1/k̂ k̂/ˆ     k̂/|k̂|
+                                         k̂/ˆ                                         1/ˆ
+                                                                                               1   1 , (134)
+             −1    
+                                                                                                  
+        k̂        M = diag 1 1/|k̂| 1/k̂ 1/k̂ 1 1                                      1/k̂    1/k̂ .   (135)
+48   Page 30 of 41              J. Helsing, A. Rosén                        IEOT
+
+
+
+9. Numerical Results for the 2D Dirac Integral Equation
+This section shows how the 2D Dirac integral equation (10), along with the
+ﬁeld representation formula (12), performs numerically when applied to the
+planar Helmholtz/TM Maxwell transmission problem. For comparison, we
+also investigate the performance of the 4 × 4 system of integral equations
+[23, Eq. (12.4)], along with its ﬁeld representation formulas [23, Eqs. (12.2)
+and (12.3)]. For simplicity, we refer to the system (10) as “Dirac” and to the
+system [23, Eq. (12.4)] as “HK 4-dens”. The reason for comparing with “HK
+4-dens” is that this system, just like “Dirac”, has a 8 × 8 counterpart in 3D
+which applies to Maxwell’s equations.
+      We also compare to a state-of-the-art 2 × 2 system of integral equations
+[23, Eq. (12.7)] of Kleinman–Martin type [27] and to the 2D version of the
+classic Müller system [32, p. 319], which also is a 2 × 2 system [23, Sec. 14.1],
+and refer to these systems as “best KM-type” and “2D Müller”. While “best
+KM-type” is limited to planar problems it yields, in general, the best results.
+For interior wavenumbers arg(k+ ) = 0, “best KM-type” coincides with “2D
+Müller”.
+      We stress, at this point, that the purpose of the numerical tests is to
+verify that “Dirac” has the properties claimed in the theoretical sections
+of this paper. We perform these tests in 2D simply because we have not
+yet access to a high-order accurate solver for “Dirac” in 3D. For example,
+we monitor condition numbers under wavenumber sweeps in order to detect
+eigenwavenumbers. For scattering problems, we investigate achievable ﬁeld
+accuracy and the convergence of iterative solvers. We are not trying to show
+that “Dirac” is more eﬃcient than “best KM-type” in 2D, because it is not.
+Rather, we demonstrate that “Dirac” is almost as eﬃcient as “best KM-type”
+in 2D and often more eﬃcient than “HK 4-dens”. This is of interest because
+“Dirac” is also applicable in 3D, while “best KM-type” is not.
+      All systems of integral equations are discretized using Nyström dis-
+cretization and underlying composite 16-point Gauss–Legendre quadrature.
+The reason for using Nyström discretization, rather than the more common
+Galerkin discretization (BEM or MoM), has to do with accuracy and speed.
+High achievable accuracy and fast execution is, in our opinion, more eas-
+ily obtained in a Nyström setting. This applies not only in 2D, but also to
+scattering problems involving rotationally symmetric interfaces ∂Ω in 3D.
+See, for example, [21, Sec. VII.A], where double-precision results, obtained
+with a high-order Fourier–Nyström method, agree to almost 14 digits with
+semi-analytical solutions given by Mie theory for an electromagnetic trans-
+mission eigenproblem on the unit sphere. See also [13,29] for other recent
+examples where authors prefer Nyström schemes over Galerkin for electro-
+magnetic scattering. The discussion of Nyström versus Galerkin discretization
+of integral equations in computational electromagnetics in [29, Sec. 1] is very
+informative.
+      On smooth ∂Ω we use a variant of the “Nyström scheme B” in [19].
+In the presense of singular boundary points on ∂Ω such as corner vertices,
+which would cause performance degradation in a naive implementation, the
+IEOT                   Dirac Integral Equations for Dielectric   Page 31 of 41   48
+
+
+
+Nyström scheme is stabilized and accelerated using recursively compressed
+inverse preconditioning (RCIP) [18]. We note, in passing, that RCIP is appli-
+cable also to Fourier–Nyström discretization near sharp edges and singular
+boundary points on rotationally symmetric ∂Ω in 3D [20,25]. Accurate eval-
+uation of singular operators on ∂Ω and accurate ﬁeld evaluation of layer
+potentials at ﬁeld points close to ∂Ω are accomplished using panel-wise prod-
+uct integration. See [22, Sec. 4], and references therein, for details. See also
+[22, Sec. 9.1] for a thorough test of the implementation of the integral oper-
+ators needed in “Best KM-type” and “2D Müller” via Calderón identites
+and see [19, Sec. 9] for a high-wavenumber test of the implementation of the
+corresponding layer potentials needed for ﬁeld evaluations. Large discretized
+linear systems are solved iteratively using GMRES (without restart).
+      Our codes are implemented in Matlab, release 2018b, and executed
+on a workstation equipped with an Intel Core i7-3930K CPU and 64 GB of
+RAM. Fields are computed at 106 points on a rectangular Cartesian grid
+in the computational domains shown. When assessing the accuracy of com-
+puted ﬁelds we compare to a reference solution. The reference solution is
+either obtained from a system deemed to give more accurate solutions, or
+by overresolution using roughly 50% more points in the discretization of the
+system under study. The absolute diﬀerence between the original solution
+and the reference solution is called the estimated absolute error.
+9.1. The Operators
+We compute condition numbers of the discretized system matrices in the sys-
+tems under study. The main purpose is to detect false eigenwavenumbers.
+Another purpose is to compare the conditions number of the system matri-
+ces with each other. The interface ∂Ω is the smooth starﬁsh-like curve [22,
+Eq. (92)], shown in Fig. 3a and originally suggested for scattering problems
+in [16]. A number of 976 discretization points are placed on ∂Ω. We study
+three cases of jumps k̂ where we vary k− or k+ :
+   • The positive dielectric case. The exterior wavenumber is positive real,
+      0 < k− ≤ 20, and k̂ = k+ /k− = 1.5 so that 0 < k+ ≤ 30 and ˆ =
+      2.25. This corresponds to the lower left corner point in Fig. 1, where
+      Theorem 2.2 guarantees that no true eigenwavenumbers exist, as well
+      as no false eigenwavenumbers for “Dirac”.
+      Figure 3b shows that “Dirac” and “HK 4-dens” perform equally well,
+      except at low frequencies where the condition number of “Dirac” fares
+      better and is comparable to that of “2D Müller”.
+   • The plasmonic case. Again the √ exterior wavenumber is positive
+                                                                  √ real, 0 <
+      k− ≤ 20, but k̂ = k+ /k− = i 1.1838 so that 0 < k+ /i ≤ 20 1.1838, k+
+      is imaginary, and ˆ = −1.1838 is rather close to the essential spectrum
+      {−1}. This corresponds to the left middle corner point in Fig. 1, where
+      Theorem 2.2 guarantees that no true eigenwavenumbers exist, as well
+      as no false eigenwavenumbers for “Dirac”.
+      Figure 3c shows that the condition number of “Dirac” is closer to that of
+      “best KM-type” than to “HK 4-dens”, in particular at high frequencies.
+      “2D Müller” exhibits 12 false eigenwavenumbers.
+48         Page 32 of 41                               J. Helsing, A. Rosén                            IEOT
+
+
+                                                                           3
+      0.6                                                             10
+
+
+      0.4
+
+
+      0.2                                                             102
+
+
+           0
+
+
+                                                                      101
+      -0.2
+
+
+      -0.4
+
+                                                                      100
+           -0.6     -0.4   -0.2   0   0.2   0.4                                0    5       10    15     20
+(a)                                                                 (b)
+
+           15                                                              15
+      10                                                              10
+
+
+
+
+      10
+           10
+                                                                      1010
+
+
+
+
+      10
+           5                                                              105
+
+
+
+
+      10
+           0                                                              100
+                0           5         10          15           20               0       5    10    15     20
+(c)                                                                 (d)
+
+
+                     Figure 3. Condition numbers of the operators in “Dirac”,
+                     in “HK 4-dens”, in “best KM-type”, and in “2D Müller”: a
+                     the starﬁsh-like interface ∂Ω; b the positive dielectric case;
+                     c the plasmonic case; d the reverse plasmonic case
+
+
+        • The reverse plasmonic case. Now the interior wavenumber
+                                                            √             is posi-
+          tive real, 0 < k√+ ≤ 20, and k̂ = k+ /k− = (i 1.1838)−1 so that
+          0 < k− /i ≤ 20 1.1838, k− is imaginary, and ˆ = −1/1.1838. This
+          corresponds to the lower middle corner point in Fig. 1, which does not
+          belong to the hexagon, and indeed Fig. 3d shows 37 true eigenwavenum-
+          bers. The diﬀerent systems here have a relative performance similar to
+          that of the plasmonic case, with “Dirac” performing rather close to “2D
+          Müller”.
+
+9.2. Field Computations
+We solve the Dirac system (10) for h, compute interior and exterior ﬁelds U ±
+via (12), and compare with results from the other systems. Gradient ﬁelds
+∇U ± are not computed, but we remark that the representation formula (13)
+for ∇U ± uses layer potentials with the same type of (near-logarithmic and
+near-Cauchy) singular kernels as the representation formula (12). The 2 × 2
+systems, on the other hand, have accompanying representation formulas for
+∇U ± with layer potentials that contain near-hypersingular kernels. Evalua-
+tion of these layer potentials at ﬁeld points near ∂Ω may cause additional
+loss of accuracy.
+IEOT                                          Dirac Integral Equations for Dielectric                              Page 33 of 41         48
+
+
+       0.5                                                      3        0.5                                                       -14
+
+       0.4                                                               0.4
+                                                                                                                                   -14.2
+                                                                2
+       0.3                                                               0.3
+                                                                                                                                   -14.4
+       0.2                                                               0.2
+                                                                1
+       0.1                                                               0.1                                                       -14.6
+
+            0                                                   0             0                                                    -14.8
+
+      -0.1                                                               -0.1
+                                                                                                                                   -15
+                                                                -1
+      -0.2                                                               -0.2
+                                                                                                                                   -15.2
+      -0.3                                                               -0.3
+                                                                -2
+                                                                                                                                   -15.4
+      -0.4                                                               -0.4
+
+      -0.5                                                      -3       -0.5                                                      -15.6
+                    0     0.2    0.4    0.6      0.8       1                          0       0.2    0.4    0.6    0.8    1
+ (a)                                                                   (b)
+
+      0.5                                                                     0.5                                                   -14.2
+
+      0.4                                                                     0.4
+                                                                                                                                    -14.4
+                                                               -13.5
+      0.3                                                                     0.3
+                                                                                                                                    -14.6
+      0.2                                                                     0.2
+                                                               -14
+      0.1                                                                     0.1                                                   -14.8
+       0                                                                          0
+                                                               -14.5                                                                -15
+  -0.1                                                                       -0.1
+
+  -0.2                                                                       -0.2                                                   -15.2
+                                                               -15
+  -0.3                                                                       -0.3
+                                                                                                                                    -15.4
+  -0.4                                                                       -0.4
+                                                               -15.5                                                                -15.6
+  -0.5                                                                       -0.5
+                0        0.2    0.4    0.6      0.8    1                                  0    0.2    0.4    0.6    0.8       1
+(c)                                                                     (d)
+
+
+                        Figure 4. Field computation in the positive dielectric case;
+                        a the scattered ﬁelds Re U ± ; b log10 of the estimated abso-
+                        lute error using “HK 4-dens”; c same using “Dirac”; d same
+                        using “2D Müller”
+
+
+      The curve ∂Ω is chosen as the boundary of the one-corner drop-like
+object [22, Eq. (92)], discernible in Fig. 4a. We let k− = 18 in the positive
+dielectric and plasmonic cases, and k+ = 18 in the reverse plasmonic case.  √
+The incoming wave is a plane wave from south-west, u0 (x, y) = eik− (x+y)/ 2 ,
+and 800 discretization points are placed on ∂Ω. When ˆ = −1.1838, then
+±(ˆ +1)/(ˆ −1) is in the essential H 1/2 (∂Ω)-spectrum of (1) and a homotopy-
+based numerical procedure is adopted where ˆ = −1.1838 is approached from
+above in the complex plane [17, Sec. 6.3].
+        • Figure 4 covers the positive dielectric case. The real parts of the scat-
+          tered ﬁelds U ± are shown in Fig. 4a. There are propagating waves in
+          both Ω+ and Ω− . The remaining images show log10 of the estimated
+          absolute pointwise error in Re U ± , computed from the diﬀerent systems.
+          “Dirac” loses one digit of accuracy in some regions near ∂Ω compared
+          to the other systems. Most likely, this is because (12) does not exploit
+          null-ﬁelds in the near-ﬁeld evaluation. See [23, Sec. 7].
+          The number of GMRES iterations needed to meet a stopping criterion
+          threshold of machine epsilon in the relative residual are 61, 65, and 44
+          for “HK 4-dens”, “Dirac”, and “2D Müller”, respectively. In this case
+          the operators in “HK 4-dens” and “Dirac” seem to have similar spectral
+48          Page 34 of 41                            J. Helsing, A. Rosén                                                  IEOT
+
+
+       0.5                                                             0.5                                                   -11
+                                                              3
+       0.4                                                             0.4                                                   -11.5
+
+       0.3                                                    2        0.3                                                   -12
+       0.2                                                             0.2                                                   -12.5
+                                                              1
+       0.1                                                             0.1
+                                                                                                                             -13
+            0                                                 0             0
+                                                                                                                             -13.5
+       -0.1                                                            -0.1
+                                                              -1                                                             -14
+       -0.2                                                            -0.2
+                                                                                                                             -14.5
+       -0.3                                                   -2       -0.3
+
+       -0.4                                                            -0.4                                                  -15
+                                                              -3
+       -0.5                                                            -0.5                                                  -15.5
+                    0     0.2    0.4    0.6    0.8       1                          0       0.2    0.4    0.6    0.8    1
+ (a)                                                                 (b)
+
+      0.5                                                                  0.5                                                -13
+
+      0.4                                                                  0.4
+                                                             -13
+      0.3                                                                  0.3                                                -13.5
+
+      0.2                                                    -13.5         0.2
+
+      0.1                                                                  0.1                                                -14
+                                                             -14
+       0                                                                        0
+
+  -0.1                                                                     -0.1                                               -14.5
+                                                             -14.5
+  -0.2                                                                     -0.2
+
+  -0.3                                                                     -0.3                                               -15
+                                                             -15
+
+  -0.4                                                                     -0.4
+                                                             -15.5                                                            -15.5
+  -0.5                                                                     -0.5
+                0        0.2    0.4    0.6    0.8    1                                  0    0.2    0.4    0.6    0.8   1
+(c)                                                                   (d)
+
+
+                        Figure 5. Field computation in the plasmonic case; a the
+                        scattered ﬁelds Re U ± ; b log10 of the estimated absolute
+                        error using “HK 4-dens”; c same using “Dirac”; d same using
+                        “best KM-type”
+
+
+
+
+          properties, while the spectral properties of the operator in “2D Müller”
+          are better.
+        • Fig. 5 covers the plasmonic case and is organized as Fig. 4. There are
+          propagating waves in Ω− , exponentially decaying waves into Ω+ , and a
+          surface plasmon wave along ∂Ω. “Dirac” here performs almost on par
+          with “best KM-type” and gives two more accurate digits than “HK 4-
+          dens”.
+          The number of GMRES iterations needed are 266, 173, and 143 for
+          “HK 4-dens”, “Dirac”, and “best KM-type”, respectively. In this case
+          the operator in “Dirac” seems to have considerably better spectral prop-
+          erties than the operator in “HK 4-dens”.
+        • Figure 6 covers the reverse plasmonic case. The results are similar to
+          those of the plasmonic case, although a digit is lost with all systems and
+          we have propagating waves in Ω+ and exponentially decaying waves into
+          Ω− . “Dirac” performs almost on par with “2D Müller” and gives two
+          more accurate digits than than “HK 4-dens”.
+IEOT                                          Dirac Integral Equations for Dielectric                       Page 35 of 41    48
+
+
+       0.5                                                          25          0.5
+                                                                    20                                                      -10
+       0.4                                                                      0.4
+
+       0.3                                                          15          0.3
+                                                                                                                            -11
+       0.2                                                          10          0.2
+
+       0.1                                                          5           0.1                                         -12
+
+            0                                                       0            0
+
+      -0.1                                                                  -0.1                                            -13
+                                                                    -5
+
+      -0.2                                                          -10     -0.2
+                                                                                                                            -14
+      -0.3                                                          -15     -0.3
+
+      -0.4                                                          -20     -0.4                                            -15
+      -0.5                                                          -25
+                                                                            -0.5
+                    0     0.2    0.4    0.6      0.8       1                          0   0.2   0.4   0.6    0.8   1
+ (a)                                                                      (b)
+
+                                                                  -11.5     0.5
+      0.5
+                                                                                                                            -12
+      0.4                                                         -12       0.4
+
+      0.3                                                                   0.3                                             -12.5
+                                                                  -12.5
+      0.2                                                                   0.2
+                                                                  -13                                                       -13
+      0.1                                                                   0.1
+                                                                  -13.5                                                     -13.5
+       0                                                                         0
+
+  -0.1                                                            -14       -0.1                                            -14
+
+  -0.2                                                                      -0.2
+                                                                  -14.5                                                     -14.5
+  -0.3                                                                      -0.3
+                                                                  -15                                                       -15
+  -0.4                                                                      -0.4
+
+  -0.5                                                            -15.5     -0.5                                            -15.5
+                0        0.2    0.4    0.6     0.8     1                              0   0.2   0.4   0.6   0.8    1
+(c)                                                                       (d)
+
+
+                        Figure 6. Field computation in the reverse plasmonic case;
+                        a the scattered ﬁelds Re U ± ; b log10 of the estimated abso-
+                        lute error using “HK 4-dens”; c same using “Dirac”; d same
+                        using “2D Müller”
+
+
+9.3. Densities and Function Spaces
+We show asymptotics of the density h = [h1 h2 h3 h4 ]T obtained from the
+Dirac integral equation (10). The computations relate to the three examples
+for the drop-like object in Sect. 9.2.
+        • The positive dielectric case: Here the hypothesis on ˆ and k̂ in Theo-
+          rem 2.2 is satisﬁed. Then h belongs to the energy function space H2
+          from (63), meaning that h1 , h2 ∈ H 1/2 (∂Ω) and h3 , h4 ∈ H −1/2 (∂Ω).
+          The result is shown in Fig. 7, where indeed h1 and h2 are seen to be
+          continuous at the corner vertex (note that h2 ≈ 0). The only singular
+          density is h3 , which is related to that it is only the (3, 3) diagonal ele-
+          ment in the 4 × 4 block-operator of (10) which we do not control by
+          the choices of parameters r, β, α , β  in Sect. 7. Using the automated
+          eigenvalue method of [18, Sec. 14], the asymptotic behaviour of h3 near
+          the corner is determined to be
+
+                                                               h3 (t) ∝ tη ,                                           (136)
+
+                where η = −0.12319432456634 and t is the arc length distance to the
+                corner vertex. So h3 is in fact in L2 (∂Ω).
+48        Page 36 of 41                               J. Helsing, A. Rosén                                 IEOT
+
+
+102                                10-12                           102                      10-12
+
+
+                                   10-13                                                    10-13
+101                                                                101
+
+                                   10-14                                                    10-14
+
+100                                                                100
+                                   10-15                                                    10-15
+
+
+10-1                               10-16                          10-1                      10-16
+             10-10           100              10-10         100              10-10    100           10-10     100
+
+
+
+
+                                    102                                                      102
+102                                                                102
+
+
+
+
+100                                 100                            100                       100
+
+
+
+
+10-2                                10-2                          10-2                       10-2
+             10-10           100              10-10         100              10-10    100           10-10     100
+
+
+
+
+                     Figure 7. The densities h1 , h2 , h3 , h4 as functions of the arc
+                     length distance to the corner vertex in the positive dielectric
+                     case: a along the lower part of ∂Ω; b along the upper part of
+                     ∂Ω
+ 102                                 102                           102                        102
+
+                                          1
+                                     10                                                       101
+ 101                                                               101
+                                          0
+                                     10                                                       100
+
+ 100                                                               100
+                                         -1
+                                    10                                                       10-1
+
+     -1                                  -2                             -1
+10                                  10                             10                        10-2
+             10-10           100              10-10         100               10-10   100           10-10     100
+
+
+
+
+1015                                 102                          1015                        102
+
+
+     10                                                                10
+10                                                                10
+                                     100                                                      100
+      5
+ 10                                                                105
+
+
+
+ 100                                10-2                           100                       10-2
+             10-10           100              10-10         100               10-10   100           10-10     100
+
+
+
+
+                       Figure 8. Same as Fig. 7, but for the plasmonic case
+ 102                                                               102
+                                    102                                                       102
+
+      1                                                                  1
+ 10                                 101                            10                         101
+
+
+ 100                                10   0                         100                        100
+
+
+10-1                                10-1                           10-1                      10-1
+             10-10           100              10-10         100               10-10   100           10-10     100
+
+
+
+
+1015                                                               1015
+                                    102                                                       102
+
+1010                                     1
+                                                                   1010
+                                    10                                                        101
+
+      5                                                                  5
+ 10                                 100                            10                         100
+
+
+ 100                                10-1                           100                       10-1
+             10-10           100              10-10         100               10-10   100           10-10     100
+
+
+
+
+              Figure 9. Same as Fig. 7, but for the reverse plasmonic case
+IEOT                    Dirac Integral Equations for Dielectric        Page 37 of 41   48
+
+
+
+   • The plasmonic case: Here the hypothesis on ˆ and k̂ in Theorem 2.2 is not
+     satisﬁed since ˆ < 0 makes ±(ˆ         − 1) hit the essential H −1/2 (∂Ω)-
+                                     + 1)/(ˆ
+     spectrum of (1). Nevertheless, the RCIP-accelerated Nyström scheme
+     manages to produce the limit solution h shown in Fig. 8. As in the
+     positive dielectric case, the densities h1 , h2 , h4 are good, although h4
+     exhibits an oscillatory behaviour. However h3 ∈        / H −1/2 (∂Ω). More
+     precisely, its asymptotics near the corner are as in (136) with η =
+     −1.00000000000000 − i1.57105873276994. So h3 ∈ H −s (∂Ω) for any
+     s > 1/2.
+   • The reverse plasmonic case: the results, shown in Fig. 9, are very similar
+     to those of the plasmonic case. The asymptotics of h3 are as in (136)
+     with η = −1.00000000000000 + i1.57105873276994.
+      We end with a remark on the densities h obtained in the plasmonic and
+reverse plasmonic cases, which fall outside the energy trace space H2 from
+(63). More generally, this energy trace space belongs to a family of function
+spaces, where Sobolev regularity s = 1/2 and s − 1 = −1/2 is replaced by a
+more general regularity index s. On Lipschitz domains, the possible range is
+0 ≤ s ≤ 1. In the plasmonic cases, our computed densities h belong to the
+larger spaces s < 1/2. For 0 ≤ s <1, the corresponding norms of the ﬁelds
+are weighted Sobolev norms using |∇U ± (x)|2 dist(x)1−2s dx, where dist(x)
+denotes distance from x to ∂Ω, whereas for the endpoint s = 1, this must be
+replaced by a norm involving a non-tangential maximal function. A reference
+for the elementary results for 0 < s < 1 is Costabel [12]. The bounds on
+double layer potential operators for the endpoints s = 0, 1 require harmonic
+analysis and the Coifman–McIntosh–Meyer theorem [10].
+      The essential spectrum of the double layer potential operator (1)
+depends on the choice of function space, that is on s. For the energy trace
+space s = 1/2 this spectrum is a subset of the real interval (−1, 1), but in
+the endpoint spaces s = 0, 1, as alluded to in the introduction, this spectrum
+can be computed to be a lying “ﬁgure eight”, parametrized as
+
+              ± sin(δπ(1 + iξ)/2)/ sin(π(1 + iξ)/2),              ξ ∈ R,         (137)
+
+where δ = θ/π − 1 on a domain with a corner of opening angle θ.
+       The point of departure for the investigations reported on in this paper
+was the spin integral equation proposed in [36, Sec. 5] for solving the Maxwell
+transmission problem (14). However, it was soon realized that this was not
+suitable for the plasmonic and reverse plasmonic cases. Indeed, the theory
+developed for this spin integral equation makes use of non-diagonal matrices
+P, P  , N, N  in (10) which mix H ±1/2 (∂Ω) and is limited to the function space
+L2 (∂Ω)4 , which is diﬀerent from H2 . As we have seen, surface plasmon waves
+appear in the function space H2 or, in the case of pure meta materials, in
+the larger function spaces s < 1/2. The numerical algorithm used here fails
+for the spin integral equation when the “ﬁgure eight” of (137) is approached.
+When ˆ = −1.1838 is approached from above in the complex plane, this
+happens near ˆ = −1.1838 + i0.2168.
+48   Page 38 of 41               J. Helsing, A. Rosén                          IEOT
+
+
+
+Acknowledgements
+We thank Anders Karlsson for many useful discussions.
+
+Funding Open access funding provided by University of Gothenburg.
+
+Open Access. This article is licensed under a Creative Commons Attribution 4.0
+International License, which permits use, sharing, adaptation, distribution and
+reproduction in any medium or format, as long as you give appropriate credit
+to the original author(s) and the source, provide a link to the Creative Commons
+licence, and indicate if changes were made. The images or other third party mate-
+rial in this article are included in the article’s Creative Commons licence, unless
+indicated otherwise in a credit line to the material. If material is not included in
+the article’s Creative Commons licence and your intended use is not permitted by
+statutory regulation or exceeds the permitted use, you will need to obtain permis-
+sion directly from the copyright holder. To view a copy of this licence, visit http://
+creativecommons.org/licenses/by/4.0/.
+Publisher’s Note Springer Nature remains neutral with regard to jurisdic-
+tional claims in published maps and institutional aﬃliations.
+
+
+
+
+References
+ [1] Axelsson, A.: Oblique and normal transmission problems for Dirac operators
+     with strongly Lipschitz interfaces. Commun. Partial Diﬀer. Equ. 28(11–12),
+     1911–1941 (2003)
+ [2] Axelsson, A.: Transmission problems for Dirac’s and Maxwell’s equations with
+     Lipschitz interfaces. Ph.D. thesis, The Australian National University, 2003.
+     Available at https://openresearch-repository.anu.edu.au/handle/1885/46056
+ [3] Axelsson, A.: Transmission problems and boundary operator algebras. Integral
+     Equ. Oper. Theory 50(2), 147–164 (2004)
+ [4] Axelsson, A.: Transmission problems for Maxwell’s equations with weakly Lip-
+     schitz interfaces. Math. Methods Appl. Sci. 29(6), 665–714 (2006)
+ [5] Axelsson, A., Grognard, R., Hogan, J., McIntosh, A.: Harmonic., analysis of
+     Dirac operators on Lipschitz domains. In: Cliﬀord analysis and its applications
+     (Prague 2000), vol. 25 of NATO Sci. Ser. II Math. Phys. Chem. Kluwer Acad.
+     Publ. Dordrecht 2001, 231–246 (2000)
+ [6] Axelsson, A., McIntosh, A.: Hodge decompositions on weakly Lipschitz
+     domains. In: Advances in analysis and geometry, Trends Math. Birkhäuser,
+     Basel, pp. 3–29 (2004)
+ [7] Buﬀa, A., Ciarlet, P.J.: On traces for functional spaces related to Maxwell’s
+     equations. I. An integration by parts formula in Lipschitz polyhedra. Math.
+     Methods Appl. Sci. 24(1), 9–30 (2001)
+ [8] Buﬀa, A., Ciarlet, P.J.: On traces for functional spaces related to Maxwell’s
+     equations. II. Hodge decompositions on the boundary of Lipschitz polyhedra
+     and applications. Math. Methods Appl. Sci. 24(1), 31–48 (2001)
+ [9] Buﬀa, A., Costabel, M., Sheen, D.: On traces for H(curl, Ω) in Lipschitz
+     domains. J. Math. Anal. Appl. 276(2), 845–867 (2002)
+IEOT                     Dirac Integral Equations for Dielectric     Page 39 of 41   48
+
+
+
+[10] Coifman, R.R., McIntosh, A., Meyer, Y.: L’intégrale de Cauchy déﬁnit un
+     opérateur borné sur L2 pour les courbes lipschitziennes. Ann. Math. 116(2),
+     361–387 (1982)
+[11] Colton, D., Kress, R.: Integral Equation Methods in Scattering Theory, 1st
+     edn. Wiley, New York (1983)
+[12] Costabel, M.: Boundary integral operators on Lipschitz domains: elementary
+     results. SIAM J. Math. Anal. 19(3), 613–626 (1988)
+[13] Epstein, C., Greengard, L., O’Neil, M.: A high-order wideband direct solver
+     for electromagnetic scattering from bodies of revolution. J. Comput. Phys. 387,
+     205–229 (2019)
+[14] Fabes, E., Jodeit, M., Lewis, J.: Double layer potentials for domains with cor-
+     ners and edges. Indiana Univ. Math. 26(1), 95–114 (1977)
+[15] Ganesh, M., Hawkins, S.C., Volkov, D.: An all-frequency weakly-singular sur-
+     face integral equation for electromagnetism in dielectric media: reformulation
+     and well-posedness analysis. J. Math. Anal. Appl. 412(1), 277–300 (2014)
+[16] Hao, S., Barnett, A.H., Martinsson, P.G., Young, P.: High-order accurate meth-
+     ods for Nyström discretization of integral equations on smooth curves in the
+     plane. Adv. Comput. Math. 40(1), 245–272 (2014)
+[17] Helsing, J.: The eﬀective conductivity of arrays of squares: large random unit
+     cells and extreme contrast ratios. J. Comput. Phys. 230(20), 7533–7547 (2011)
+[18] Helsing, J.: Solving integral equations on piecewise smooth boundaries using
+     the RCIP method: a tutorial. arXiv:1207.6737v9 [physics.comp-ph] (revised
+     2018)
+[19] Helsing, J., Holst, A.: Variants of an explicit kernel-split panel-based Nyström
+     discretization scheme for Helmholtz boundary value problems. Adv. Comput.
+     Math. 41(3), 691–708 (2015)
+[20] Helsing, J., Karlsson, A.: Determination of normalized electric eigenﬁelds in
+     microwave cavities with sharp edges. J. Comput. Phys. 304, 465–486 (2016)
+[21] Helsing, J., Karlsson, A.: Resonances in axially symmetric dielectric objects.
+     IEEE Trans. Microw. Theory Tech. 65(7), 2214–2227 (2017)
+[22] Helsing, J., Karlsson, A.: On a Helmholtz transmission problem in planar
+     domains with corners. J. Comput. Phys. 371, 315–332 (2018)
+[23] Helsing, J., Karlsson, A.: An extended charge-current formulation of the elec-
+     tromagnetic transmission problem. SIAM J. Appl. Math. 80(2), 951–976 (2020)
+[24] Helsing, J., Karlsson, A., Rosén, A.: Comparison of integral equations for
+     the Maxwell transmission problem with general permittivities. Preprint at
+     arXiv:2007.12260 [physics.comp-ph]
+[25] Helsing, J., Perfekt, K.-M.: The spectra of harmonic layer potential operators
+     on domains with rotationally symmetric conical points. J. Math. Pures Appl.
+     118, 235–287 (2018)
+[26] Hernández-Herrera, A.: Higher dimensional transmission problems for Dirac
+     operators on Lipschitz domains. J. Math. Anal. Appl. 478(2), 499–525 (2019)
+[27] Kleinman, R., Martin, P.: On single integral equations for the transmission
+     problem of acoustics. SIAM J. Appl. Math. 48(2), 307–325 (1988)
+[28] Kress, R., Roach, G.: Transmission problems for the Helmholtz equation. J.
+     Math. Phys. 19(6), 1433–1437 (1978)
+48   Page 40 of 41               J. Helsing, A. Rosén                          IEOT
+
+
+
+[29] Lai, J., O’Neil, M.: An FFT-accelerated direct solver for electromagnetic scat-
+     tering from penetrable axisymmetric objects. J. Comput. Phys. 390, 152–174
+     (2019)
+[30] Marmolejo-Olea, E., Mitrea, I., Mitrea, M., Shi, Q.: Transmission bound-
+     ary problems for Dirac operators on Lipschitz domains and applications to
+     Maxwell’s and Helmholtz’s equations. Trans. Am. Math. Soc. 364(8), 4369–
+     4424 (2012)
+[31] McIntosh, A., Mitrea, M.: Cliﬀord algebras and Maxwell’s equations in Lips-
+     chitz domains. Math. Methods Appl. Sci. 22(18), 1599–1620 (1999)
+[32] Müller, C.: Foundations of the mathematical theory of electromagnetic
+     waves. Revised and enlarged translation from the German. Die Grundlehren
+     der mathematischen Wissenschaften, Band 155. Springer, Berlin (1969)
+[33] Picard, R.: On the low frequency asymptotics in electromagnetic theory. J.
+     Reine Angew. Math. 354, 50–73 (1984)
+[34] Picard, R.: On a structural observation in generalized electromagnetic theory.
+     J. Math. Anal. Appl. 110(1), 247–264 (1985)
+[35] Rosén, A.: A spin integral equation for electromagnetic and acoustic scattering.
+     Appl. Anal. 96(13), 2250–2266 (2017)
+[36] Rosén, A.: Boosting the Maxwell double layer potential using a right spin
+     factor. Integral Equ. Oper. Theory 91, 3 (2019)
+[37] Rosén, A: Geometric multivector analysis. Birkhäuser Advanced Texts: Basler
+     Lehrbücher. [Birkhäuser Advanced Texts: Basel Textbooks]. Birkhäuser, Cham
+     (2019). From Grassmann to Dirac
+[38] Schulz, E., Hiptmair, R.: First-kind boundary integral equations for the Dirac
+     operator in 3D Lipschitz domains. Preprint at arXiv:2012.11994 [math.AP]
+[39] Taskinen, M., Vänskä, S.: Current and charge integral equation formulations
+     and Picard’s extended Maxwell system. IEEE Trans. Antennas Propag. 55(12),
+     3495–3503 (2007)
+[40] Taskinen, M., Ylä-Oijala, P.: Current and charge integral equation formulation.
+     IEEE Trans. Antennas Propag. 54(1), 58–67 (2006)
+[41] Vico, F., Greengard, L., Ferrando, M.: Decoupled ﬁeld integral equations for
+     electromagnetic scattering from homogeneous penetrable obstacles. Commun.
+     Part. Diﬀer. Equ. 43(2), 159–184 (2018)
+[42] Weck, N.: Traces of diﬀerential forms on Lipschitz boundaries. Analysis
+     (Munich) 24(2), 147–169 (2004)
+
+
+
+
+Johan Helsing
+Centre for Mathematical Sciences
+Lund University
+Box 118221 00 Lund
+Sweden
+e-mail: johan.helsing@math.lth.se
+IEOT                   Dirac Integral Equations for Dielectric   Page 41 of 41   48
+
+
+
+Andreas Rosén (B)
+Mathematical Sciences
+Chalmers University of Technology and University of Gothenburg
+412 96 Göteborg
+Sweden
+e-mail: andreas.rosen@chalmers.se
+
+Received: October 8, 2020.
+Revised: June 4, 2021.
+

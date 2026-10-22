@@ -1,0 +1,1910 @@
+                                                 MONOTONICITY IN INVERSE MEDIUM SCATTERING ON
+                                                             UNBOUNDED DOMAINS
+                                                                ROLAND GRIESMAIER∗ AND BASTIAN HARRACH†
+
+                                                Abstract. We discuss a time-harmonic inverse scattering problem for the Helmholtz equa-
+                                           tion with compactly supported penetrable and possibly inhomogeneous scattering objects in an
+arXiv:1802.06264v2 [math.AP] 26 Feb 2021
+
+
+
+
+                                           unbounded homogeneous background medium, and we develop a monotonicity relation for the far
+                                           field operator that maps superpositions of incident plane waves to the far field patterns of the corre-
+                                           sponding scattered waves. We utilize this monotonicity relation to establish novel characterizations
+                                           of the support of the scattering objects in terms of the far field operator. These are related to and
+                                           extend corresponding results known from factorization and linear sampling methods to determine the
+                                           support of unknown scattering objects from far field observations of scattered fields. An attraction
+                                           of the new characterizations is that they only require the refractive index of the scattering objects to
+                                           be above or below the refractive index of the background medium locally and near the boundary of
+                                           the scatterers. An important tool to prove these results are so-called localized wave functions that
+                                           have arbitrarily large norm in some prescribed region while at the same time having arbitrarily small
+                                           norm in some other prescribed region. We present numerical examples to illustrate our theoretical
+                                           findings.
+
+                                              Key words. Inverse scattering, Helmholtz equation, monotonicity, far field operator, inhomo-
+                                           geneous medium
+
+                                               AMS subject classifications. 35R30, 65N21
+
+
+                                                1. Introduction. Accurately recovering the location and the shape of unknown
+                                           scattering objects from far field observations of scattered acoustic or electromagnetic
+                                           waves is a basic but severely ill-posed inverse problem in remote sensing, and in the
+                                           past twenty years efficient qualitative reconstruction methods for this purpose have
+                                           received a lot of attention (see, e.g., [5, 7, 9, 36, 41] and the references therein). In this
+                                           work we develop a new approach for this shape reconstruction problem that is based on
+                                           a monotonicity relation for the far field operator that maps superpositions of incident
+                                           plane waves, which are being scattered at the unknown scattering objects, to the far
+                                           field patterns of the corresponding scattered waves. Throughout we assume that the
+                                           scattering objects are penetrable, non-absorbing, and possibly inhomogeneous.
+                                                The new monotonicity relation generalizes similar results for the Neumann-to-
+                                           Dirichlet map for the Laplace equation on bounded domains that have been estab-
+                                           lished in [26], where they have been utilized to justify and extend an earlier mono-
+                                           tonicity based reconstruction scheme for electrical impedance tomography developed
+                                           in [43], using so-called localized potentials introduced in [13]. This is also related to
+                                           corresponding estimates for the Laplace equation developed in [29, 30]. The analy-
+                                           sis from [26] has recently been extended for the Neumann-to-Dirichlet operator for
+                                           the Helmholtz equation on bounded domains in [24], and the main contribution of
+                                           the present work is the generalization of these results to the inverse medium scat-
+                                           tering problem on unbounded domains with plane wave incident fields and far field
+                                           observations of the scattered waves.
+
+                                              ∗ Institut für Angewandte und Numerische Mathematik, Karlsruher Institut für Technologie, 76049
+
+                                           Karlsruhe, Germany (roland.griesmaier@kit.edu).
+                                              † Institut für Mathematik Universität Frankfurt, 60325 Frankfurt am Main, Germany (har-
+
+                                           rach@math.uni-frankfurt.de).
+
+                                                             This is a preprint version of a journal article published in
+                                                 SIAM J. Appl. Math. 78(5), 2533–2557, 2018 (https://doi.org/10.1137/18M1171679).
+                                                                                              1
+2                          R. GRIESMAIER AND B. HARRACH
+
+
+     The monotonicity relation for the far field operator essentially states that the real
+part of a suitable unitary transform of the difference of two far field operators corre-
+sponding to two different inhomogeneous media is positive or negative semi-definite
+up to a finite dimensional subspace, if the difference of the corresponding refractive
+indices is either non-negative or non-positive pointwise almost everywhere. This can
+be translated into criteria and algorithms for shape reconstruction by comparing a
+given (or observed) far field operator to various virtual (or simulated) far field opera-
+tors corresponding to a sufficiently small or large index of refraction on some probing
+domains to decide whether these probing domains are contained inside the support of
+the unknown scattering objects or whether the probing domains contain the unknown
+scattering objects. In fact the situation is even more favorable, since it turns out to be
+sufficient to compare the given far field operator to linearized versions of the probing
+far field operators, i.e., Born far field operators, which can be simulated numerically
+very efficiently. An advantage of these new characterizations is that they only require
+the refractive index of the scattering object to be above or below the refractive index
+of the background medium locally and near the boundary of the scatterers, i.e., they
+apply to a large class of so-called indefinite scatterers.
+     Besides the monotonicity relation, the second main ingredient of our analysis are
+so-called localized wave functions, which are special solutions to scattering problems
+corresponding to suitably chosen incident waves that have arbitrarily large norm on
+some prescribed region B ⊆ Rd , while at the same time having arbitrarily small norm
+on a different prescribed region D ⊆ Rd , assuming that Rd \D is connected and B 6⊆ D.
+This generalizes corresponding results on so-called localized potentials for the Laplace
+equation established in [13]. The arguments that we use to prove the existence of such
+localized wave functions are inspired by the analysis of the factorization method (see
+[4, 31, 32, 33] for the origins of the method and [16, 19, 36] for recent overviews),
+and of the linear sampling method for the inverse medium scattering problem (see,
+e.g., [5, 7, 8]).
+     It is interesting to note that the characterizations of the support of the scattering
+objects in terms of the far field operator developed in this work are independent
+of so-called transmission eigenvalues (see, e.g., [5, 6, 9] and [39]). On the other
+hand, the monotonicity relation for the far field operator is somewhat related to
+well-known monotonicity principles for the phases of the eigenvalues of the so-called
+scattering operator, which have been discussed, e.g., in [37], where they have actually
+been utilized to characterize transmission eigenvalues. The latter have recently been
+extended to monotonicity relations for the difference of far field operators in [38] that
+are closely related to our results. Our work substantially extends the results in [38],
+using very different analytical tools.
+     For further recent contributions on monotonicity based reconstruction methods
+for various inverse problems for partial differential equations we refer to [2, 3, 10, 11,
+12, 20, 21, 22, 23, 27, 40, 42, 44, 45, 46]. We further note that this approach has also
+been utilized to obtain theoretical uniqueness results for inverse problems (see, e.g.,
+[1, 17, 18, 25, 28]).
+     The outline of this article is as follows. After briefly introducing the mathematical
+setting of the scattering problem in Section 2, we develop the monotonicity relation
+for the far field operator in Section 3. In Section 4 we discuss the existence of localized
+wave functions for the Helmholtz equation in unbounded domains, and we use them
+to provide a converse of the monotonicity relation from Section 3. In Section 5 we
+establish rigorous characterizations of the support of scattering objects in terms of
+the far field operator. An efficient and suitably regularized numerical implementation
+                     MONOTONICITY IN INVERSE MEDIUM SCATTERING                             3
+
+of these criteria is beyond the scope of this article, but we discuss a preliminary algo-
+rithm and two numerical examples for the sign-definite case (i.e., when the refractive
+index of the scattering objects is either above or below the refractive index of the back-
+ground medium) in Section 6 to illustrate our theoretical findings. This preliminary
+algorithm cannot be considered competitive when compared against state-of-the-art
+implementations of linear sampling or factorization methods, but, as outlined in our
+final remarks, this may change in the future.
+     2. Scattering by an inhomogeneous medium. We use the Helmholtz equa-
+tion as a simple model for the propagation of time-harmonic acoustic or electromag-
+netic waves in an isotropic non-absorbing inhomogeneous medium in Rd , d = 2, 3.
+Assuming that the inhomogeneity is compactly supported, the refractive index can
+be written as n2 = 1 + q with a real-valued contrast function q ∈ L∞       d
+                                                                    0,+ (R ), where
+L∞      d                                             ∞
+  0,+ (R ) denotes the space of compactly supported L -functions satisfying q > −1
+          d
+a.e. on R .
+     The wave motion caused by an incident field ui satisfying
+(2.1)                             ∆ui + k 2 ui = 0            in Rd ,
+with wave number k > 0, that is being scattered at the inhomogeneous medium is
+described by the total field uq , which is a superposition
+(2.2a)                                        uq = ui + usq
+of the incident field and the scattered field usq such that the Helmholtz equation
+
+(2.2b)                          ∆uq + k 2 n2 uq = 0            in Rd
+is satisfied together with the Sommerfeld radiation condition
+                          d−1
+                               ∂us                
+                                  q
+(2.2c)               lim r 2        (x) − ikusq (x) = 0 ,   r = |x| ,
+                    r→∞         ∂r
+uniformly with respect to all directions x/|x| ∈ S d−1 .
+    Remark 2.1. Throughout this work, Helmholtz equations are always to be un-
+                                                                   1
+derstood in distributional (or weak) sense. For instance, uq ∈ Hloc  (Rd ) is a solution
+to (2.2b) if and only if
+              Z
+                  (∇uq · ∇v − k 2 n2 uq v) dx = 0   for all v ∈ C0∞ (Rd ) .
+                Rd
+
+Accordingly, standard regularity results yield smoothness of uq and usq in Rd \ BR (0),
+where BR (0) is a ball containing the support of the contrast function supp(q), and the
+entire solution ui is smooth throughout Rd . In particular the Sommerfeld radiation
+condition (2.2c) is well defined.                                                     ♦
+    Lemma 2.2. Suppose that the incident field ui ∈ Hloc    1
+                                                               (Rd ) satisfies (2.1), then
+the scattering problem (2.2) has a unique solution uq ∈ Hloc (Rd ). Furthermore, the
+                                                              1
+
+scattered field usq = uq − ui ∈ Hloc
+                                 1
+                                     (Rd ) has the asymptotic behavior
+
+                                eik|x|                        d+1
+(2.3)            usq (x) = Cd         d−1   u∞  x) + O(|x|− 2 ) ,
+                                             q (b                       |x| → ∞ ,
+                                |x|    2
+
+
+
+      As usual, we call a (weak) solution to a Helmholtz equation on an unbounded domain that
+satisfies the Sommerfeld radiation condition a radiating solution.
+4                             R. GRIESMAIER AND B. HARRACH
+
+
+                            b := x/|x| ∈ S d−1 , where
+uniformly in all directions x
+                      √
+(2.4)     Cd = eiπ/4 / 8πk         if n = 2           and      Cd = 1/(4π)           if n = 3 ,
+
+and the far field pattern u∞
+                           q is given by
+
+                    Z                   ∂e−ikbx·y            ∂usq 
+(2.5)    u∞
+          q (b
+             x) =                usq (y)           − e−ikbx·y     (y) ds(y) ,             b ∈ S d−1 .
+                                                                                          x
+                        ∂BR (0)            ∂νy                ∂ν
+
+    Proof. The unique solvability follows, e.g., immediately from [9, Thm. 8.7] (see
+also [34, Thm. 6.9]), and the farfield asymptotics are, e.g., shown in [9, Thm. 2.6].
+     For the special case of a plane wave incident field ui (x; θ) := eikθ·x , we explicitly
+indicate the dependence on the incident direction θ ∈ S d−1 by a second argument,
+and accordingly we write uq (·; θ), usq (·; θ), and u∞
+                                                     q (·; θ) for the corresponding scattered
+field, total field, and far field pattern, respectively. As usual, we collect the far field
+patterns u∞ q (bx; θ) for all possible observation and incident directions x    b, θ ∈ S d−1 in
+the far field operator
+                                                             Z
+(2.6)       Fq : L2 (S d−1 ) → L2 (S d−1 ) , (Fq g)(bx) :=          u∞
+                                                                     q (b
+                                                                        x; θ)g(θ) ds(θ) ,
+                                                                      S d−1
+
+which is compact and normal (see, e.g., [9, Thm. 3.24]). Moreover, the scattering
+operator is defined by
+
+(2.7)           Sq : L2 (S d−1 ) → L2 (S d−1 ) ,        Sq g := (I + 2ik|Cd |2 Fq )g ,
+
+where Cd is again the constant from (2.4). The operator Sq is unitary, and con-
+sequently the eigenvalues of Fq lie on the circle of radius 1/(2k|Cd |2 ) centered in
+i/(2k|Cd |2 ) in the complex plane (cf., e.g., [9, pp. 285–286]).
+    By linearity, for any given function g ∈ L2 (S d−1 ), the solution to the direct
+scattering problem (2.2) with incident field
+                                Z
+                        i
+(2.8a)                 ug (x) =      eikx·θ g(θ) ds(θ) ,     x ∈ Rd ,
+                                      S d−1
+
+is given by
+                                  Z
+(2.8b)              uq,g (x) =                uq (x; θ)g(θ) ds(θ) ,           x ∈ Rd ,
+                                      S d−1
+
+and the corresponding scattered field
+                             Z
+(2.8c)           usq,g (x) =       usq (x; θ)g(θ) ds(θ) ,                     x ∈ Rd ,
+                                      S d−1
+
+has the far field pattern u∞
+                           q,g = Fq g satisfying
+
+                    Z                  ∂e−ikbx·y            ∂usq,g 
+(2.8d) u∞
+        q,g (b
+             x) =             usq,g (y)           − e−ikbx·y       (y) ds(y) ,               b ∈ S d−1 .
+                                                                                             x
+                     ∂BR (0)              ∂νy                 ∂ν
+
+Incident fields as in (2.8a) are usually called Herglotz wave functions.
+                    MONOTONICITY IN INVERSE MEDIUM SCATTERING                                     5
+
+     3. A monotonicity relation for the far field operator. We will frequently
+be discussing relative orderings compact self-adjoint operators. The following exten-
+sion of the Loewner order was introduced in [24]. Let A, B : X → X be two compact
+self-adjoint linear operators on a Hilbert space X. We write
+
+                               A ≤r B         for some r ∈ N ,
+if B − A has at most r negative eigenvalues. Similarly, we write A ≤fin B if A ≤r B
+holds for some r ∈ N, and the notations A ≥r B and A ≥fin B are defined accordingly.
+    The following result was shown in [24, Cor. 3.3].
+    Lemma 3.1. Let A, B : X → X be two compact self-adjoint linear operators on a
+Hilbert space X with scalar product h·, ·i, and let r ∈ N. Then the following statements
+are equivalent:
+    (a) A ≤r B
+    (b) There exists a finite-dimensional subspace V ⊆ X with dim(V ) ≤ r such that
+
+                              h(B − A)v, vi ≥ 0          for all v ∈ V ⊥ .
+     In particular this lemma shows that ≤fin and ≥fin are transitive relations (see [24,
+Lmm. 3.4]) and thus preorders. We use this notation in the following monotonicity
+relation for the far field operator.
+    Theorem 3.2. Let q1 , q2 ∈ L∞       d
+                                  0,+ (R ). Then there exists a finite-dimensional sub-
+            2  d−1
+space V ⊆ L (S     ) such that
+         Z                                  Z
+                                            2
+(3.1) Re           ∗
+               g Sq1 (Fq2 − Fq1 )g ds ≥ k       (q2 −q1 )|uq1 ,g |2 dx for all g ∈ V ⊥ .
+            S d−1                                  Rd
+
+In particular
+(3.2)           q1 ≤ q2     implies that        Re(Sq∗1 Fq1 ) ≤fin Re(Sq∗1 Fq2 ) ,
+where as usual the real part of a linear operator A : X → X on a Hilbert space X is
+the self-adjoint operator given by Re(A) := 12 (A + A∗ ).
+    Remark 3.3. Since the scattering operators S1 and S2 are unitary, we find us-
+ing (2.7) that
+                           1                                  1
+ Sq∗1 (Fq2 − Fq1 ) =              S ∗ (Sq − Sq1 ) =                (S ∗ Sq − I)
+                      2ik|Cd |2 q1 2                     2ik|Cd |2 q1 2
+         1                      ∗          1                        ∗                    ∗
+                        ∗                              ∗
+  =            2
+                 (I − S q2 S q1 )    =             2
+                                                     Sq2 (S q2  − Sq1 )   = Sq∗2 (Fq2 − Fq1 ) .
+      2ik|Cd |                            2ik|Cd |
+Recalling that the eigenvalues of a compact linear operator and of its adjoint are
+complex conjugates of each other, we conclude that the spectra of Re(Sq∗1 (Fq2 − Fq1 ))
+and Re(Sq∗2 (Fq2 − Fq1 )) coincide. Consequently, the monotonicity relations (3.1)–(3.2)
+remain true, if we replace Sq∗1 by Sq∗2 in these formulas.                            ♦
+    Interchanging the roles of q1 and q2 , except for Sq∗1 (see Remark 3.3), we may
+restate Theorem 3.2 as follows.
+    Corollary 3.4. Let q1 , q2 ∈ L∞        d
+                                     0,+ (R ). Then there exists a finite-dimensional
+subspace V ⊆ L2 (S d−1 ) such that
+         Z                                   Z
+                                             2
+(3.3) Re           ∗
+               g Sq1 (Fq2 − Fq1 )g ds ≤ k        (q2 −q1 )|uq2 ,g |2 dx for all g ∈ V ⊥ .
+            S d−1                                  Rd
+6                                          R. GRIESMAIER AND B. HARRACH
+
+
+    Remark 3.5. A well known monotonicity principle for the phases of the eigen-
+values of the far field operator, which has been discussed, e.g., in [37, Lmm. 4.1], can
+be rephrased as Re(Fq ) ≥fin 0 if q > 0 and Re(Fq ) ≤fin 0 if q < 0 a.e. on the support
+of the contrast function supp(q). This result can now also be obtained as a special
+case of (3.1) in Theorem 3.2 with q1 = 0 and q2 = q if q > 0 (or q1 = q and q2 = 0
+and Sq∗1 replaced by Sq∗2 (see Remark 3.3) if q < 0).
+    The monotonicity relation (3.2), which is a consequence of the stronger result
+(3.1), has already been established in [38, Lmm. 3], using rather different techniques. ♦
+    The proof of Theorem 3.2 is a simple corollary of the following lemmas. We begin
+by summarizing some useful identities for the solution of the scattering problem (2.2).
+    Lemma 3.6. Let q ∈ L∞       d   2
+                         0,+ (R ), n = 1 + q, and let BR (0) be a ball containing
+supp(q). Then
+          Z                   Z
+(3.4)         g Fq g ds = k 2       quig uq,g dx for all g ∈ L2 (S d−1 ) ,
+                S d−1                                  BR (0)
+
+
+and, for any v ∈ H 1 (BR (0)),
+      Z                                   Z                                                            Z
+                 s           2 2 s
+                                                                                ∂usq,g
+(3.5)        ∇uq,g · ∇v − k n uq,g v dx −                                      v        ds = k 2                  quig v dx .
+        BR (0)                                                         ∂BR (0)    ∂ν                     BR (0)
+
+
+    Furthermore, if q1 , q2 ∈ L∞        d
+                                  0,+ (R ) and BR (0) is a ball containing supp(q1 ) ∪
+supp(q2 ), then, for any j, l ∈ {1, 2},
+           Z                                                                                Z
+                                      ∂usql ,g           ∂usqj ,g 
+(3.6)                       usqj ,g            − usql ,g            ds = −2ik|Cd |2                    Fqj g Fql g ds ,
+            ∂BR (0)                    ∂ν                 ∂ν                                   S d−1
+
+where Cd denotes the constant from (2.4).
+    Proof. Let g ∈ L2 (S d−1 ), then the scattered field usq,g ∈ Hloc
+                                                                  1
+                                                                      (Rd ) from (2.8c)
+solves
+
+           ∆usq,g + k 2 n2 usq,g = −∆uiq,g − k 2 n2 uiq,g = −k 2 quiq,g                            in BR (0) ,
+
+and accordingly Green’s formula shows that, for any v ∈ H 1 (BR (0)),
+Z                      Z                         Z                         Z
+         s
+                                 ∂usq,g        2          2 s            2
+       ∇uq,g · ∇v dx =         v        ds + k           n uq,g v dx + k           quiq,g v dx ,
+ BR (0)                 ∂BR (0)   ∂ν               BR (0)                    BR (0)
+
+which proves (3.5).
+    Likewise, we obtain from (2.8d) and Green’s formula that
+                                      Z                         ∂e−ikθ·y           ∂usq,g 
+                u∞
+                 q,g (θ) =                           usq,g (y)            − e−ikθ·y       (y) ds(y)
+                                       ∂BR (0)                     ∂νy               ∂ν
+                                           Z
+                                       2
+                              = k                      q(y)uq,g (y)e−ikθ·y dy ,
+                                            BR (0)
+
+and thus
+            Z                                      Z                           Z
+                                               2
+                        g Fq g ds = k                           q(y)uq,g (y)           g(θ)eikθ·y ds(θ) dy .
+               S d−1                                 BR (0)                    S d−1
+                          MONOTONICITY IN INVERSE MEDIUM SCATTERING                                                          7
+
+Using (2.8a) this shows (3.4).
+    To see (3.6) let r > R, then usqj ,g , usql ,g ∈ Hloc
+                                                      1
+                                                          (Rd ) solve (for q = qj and q = ql )
+
+                                   ∆usq,g + k 2 usq,g = 0           in Br (0) \ BR (0) ,
+
+
+and applying Green’s formula we obtain that
+
+
+        Z                                                          Z
+                                ∂usql ,g          ∂usqj ,g                               ∂usql ,g          ∂usqj ,g 
+(3.7)                 usqj ,g            −usql ,g            ds =                usqj ,g            −usql ,g            ds .
+            ∂Br (0)              ∂ν                ∂ν                 ∂BR (0)               ∂ν                ∂ν
+
+
+Using the radiation condition (2.2c) and the far field expansion (2.3) (for q = qj and
+q = ql ) we find that, as r → ∞,
+
+
+        Z                                                     Z
+                  s
+                        ∂usql ,g          ∂usqj ,g 
+                 uqj ,g             s
+                                 − uql ,g            ds = −2ik          usqj ,g usql ,g ds + o(1)
+        ∂Br (0)          ∂ν                ∂ν                   ∂Br (0)
+(3.8)                                                                Z
+                                                        = −2ik|Cd |2          Fqj g Fql g ds + o(1) .
+                                                                                           S d−1
+
+
+
+Substituting (3.8) into (3.7) and letting r → ∞ finally gives (3.6).
+
+    The next tool we will use to prove the monotonicity relation for the far field
+operator in Theorem 3.2 is the following integral identity.
+
+    Lemma 3.7. Let q1 , q2 ∈ L∞      d
+                              0,+ (R ) and let BR (0) be a ball containing supp(q1 ) ∪
+supp(q2 ). Then, for any g ∈ L2 (S d−1 ),
+
+
+            Z                                         Z                             Z
+(3.9)            (g Fq2 g − g Fq1 g) ds + 2ik|Cd |2        Fq1 g Fq2 g ds + k 2 (q1 − q2 )|uq1 ,g |2 dx
+             S d−1                                     S d−1                           Rd
+                         Z
+                     =         (|∇(usq2 ,g − usq1 ,g )|2 − k 2 n22 |usq2 ,g − usq1 ,g |2 ) dx
+                                 BR (0)
+                                                            Z
+                                                                                                ∂(usq2 ,g − usq1 ,g )
+                                                        −               (usq2 ,g − usq1 ,g )                          ds .
+                                                             ∂BR (0)                                     ∂ν
+
+
+    Proof. The identity (3.6) (with j = 1 and l = 2) immediately implies that
+       Z
+                        ∂usq2 ,g
+  2 Re          usq1 ,g           ds
+        ∂BR (0)          ∂ν
+              Z                                                               Z
+                            s
+                                  ∂usq2 ,g    s
+                                                    ∂usq1 ,g                2
+          =                uq1 ,g          + uq2 ,g            ds − 2ik|Cd |          Fq1 g Fq2 g ds .
+                ∂BR (0)             ∂ν               ∂ν                         S d−1
+8                                      R. GRIESMAIER AND B. HARRACH
+
+
+Using this and (3.5) we find that
+ Z
+                                                                
+         |∇usq2 ,g − ∇usq1 ,g |2 − k 2 n22 |usq2 ,g − usq1 ,g |2 dx
+      BR (0)
+          Z
+                                      ∂(usq2 ,g − usq1 ,g )
+       −         (usq2 ,g − usq1 ,g )                       ds
+         ∂BR (0)                               ∂ν
+       Z                                                  Z
+                                                                                                          
+     =        |∇usq2 ,g |2 − k 2 n22 |usq2 ,g |2 dx +                    |∇usq1 ,g |2 − k 2 n22 |usq1 ,g |2 dx
+          BR (0)                                                BR (0)
+             Z                                                              
+                                                                                     Z
+                                                                                          ∂usq2 ,g       
+       − 2 Re                   ∇usq2 ,g · ∇usq1 ,g − k 2 n22 usq2 ,g usq1 ,g dx −            usq1 ,gds
+                  BR (0)                                                   ∂BR (0)           ∂ν
+                    Z                        Z                    s          Z
+                                                               ∂uq2 ,g                         ∂usq1 ,g
+      + 2ik|Cd |2           Fq1 g Fq2 g ds −           usq2 ,g         ds −            usq1 ,g           ds
+                      S d−1                    ∂BR (0)          ∂ν            ∂BR (0)            ∂ν
+           Z                                Z                                  Z
+         2              i s                  2                i s              2
+     = k            q2 ug uq2 ,g dx − 2 Re k            q2 ug uq1 ,g dx + k               q1 uig usq1 ,g dx
+             BR (0)                             BR (0)                             BR (0)
+             Z                                           Z
+           2                      s     2              2
+      +k             (q1 − q2 )|uq1 ,g | dx + 2ik|Cd |            Fq1 g Fq2 g ds .
+                  BR (0)                                           S d−1
+
+
+
+
+Further simple manipulations give
+Z
+                                                                      
+               |∇usq2 ,g − ∇usq1 ,g |2 − k 2 n22 |usq2 ,g − usq1 ,g |2 dx
+    BR (0)
+          Z
+                                     ∂(usq2 ,g − usq1 ,g )
+      −               (usq2 ,g − usq1 ,g )                 ds
+          ∂BR (0)                             ∂ν
+          Z                                  Z                                     
+        2
+    = k            q2 ug uq2 ,g dx − 2 Re k 2
+                       i s
+                                                           (q2 − q1 )uig usq1 ,g dx
+            B (0)                                 BR (0)
+            ZR                            Z                                               Z
+          2              i s            2                       s    2                  2
+     −k            q1 ug uq1 ,g dx − k           (q2 − q1 )|uq1 ,g | dx + 2ik|Cd |              Fq1 g Fq2 g ds
+             B (0)                         B (0)                                           S d−1
+          Z R                             Z R                              Z
+    = k2           q2 uig uq2 ,g dx − k 2         q1 uig uq1 ,g dx − k 2            (q2 − q1 )|uig |2 dx
+            BR (0)                         BR (0)                            BR (0)
+              Z                                             Z
+                 2                         s                2
+     − 2 Re k                           i
+                            (q2 − q1 )ug uq1 ,g dx − k                (q2 − q1 )|usq1 ,g |2 dx
+                     BR (0)                                    BR (0)
+                   Z
+     + 2ik|Cd |2            Fq1 g Fq2 g ds
+                     S d−1
+          Z                               Z                                Z
+        2               i               2                                2
+    = k            q2 ug uq2 ,g dx − k                  i
+                                                  q1 ug uq1 ,g dx − k               (q2 − q1 )|uq1 ,g |2 dx
+            BR (0)                         BR (0)                            BR (0)
+                   Z
+                 2
+     + 2ik|Cd |             Fq1 g Fq2 g ds .
+                        S d−1
+                    MONOTONICITY IN INVERSE MEDIUM SCATTERING                                  9
+
+Finally, applying (3.4) we obtain that
+             Z
+                                                                            
+                     |∇usq2 ,g − ∇usq1 ,g |2 − k 2 n22 |usq2 ,g − usq1 ,g |2 dx
+                 BR (0)
+                     Z
+                                                   ∂(usq2 ,g − usq1 ,g )
+                  −           (usq2 ,g − usq1 ,g )                       ds
+                      ∂BR (0)                               ∂ν
+                  Z                                          Z
+                =         (g Fq2 g − g Fq1 g) ds − k 2               (q2 − q1 )|uq1 ,g |2 dx
+                    S d−1                                     BR (0)
+                               Z
+                  + 2ik|Cd |2          Fq1 g Fq2 g ds ,
+                                  S d−1
+
+which proves the assertion.
+     Remark 3.8. Since the adjoint of the scattering operator Sq1 from (2.7) is given
+by
+
+                                       Sq∗1 = I − 2ik|Cd |2 Fq∗1 ,
+we find that
+
+                Sq∗1 (Fq2 − Fq1 ) = Fq2 − Fq1 − 2ik|Cd |2 (Fq∗1 Fq2 − Fq∗1 Fq1 ) ,
+and accordingly,
+
+                  Re(Sq∗1 (Fq2 − Fq1 )) = Re(Fq2 − Fq1 − 2ik|Cd |2 Fq∗1 Fq2 ) .
+Therefore the real part of the first two terms on the left hand side of (3.9) fulfills
+               Z                                           Z                     
+                                                          2
+            Re         (g Fq2 g − g Fq1 g) ds + 2ik|Cd |           Fq1 g Fq2 g ds
+                 S d−1                                       S d−1
+                        Z                                               
+(3.10)           = Re            g(Fq2 − Fq1 − 2ik|Cd |2 Fq∗1 Fq2 )g ds
+                           S d−1
+                        Z                              
+                 = Re            g Sq∗1 (Fq2 − Fq1 )g ds .
+                               S d−1
+
+The operator Sq∗1 (Fq2 − Fq1 ) is compact and normal (see [38, Lemma 1]).                      ♦
+    Next we consider the right hand side of (3.9), and we show that it is non-
+negative if g belongs to the complement of a certain finite dimensional subspace
+V ⊆ L2 (S d−1 ). To that end we denote by I : H 1 (BR (0)) → H 1 (BR (0)) the identity
+operator, by J : H 1 (BR (0)) → L2 (BR (0)) the compact embedding, and accordingly
+we define, for any q ∈ L∞     d
+                        0,+ (R ) and any ball BR (0) containing supp(q), the operator
+      1               1
+K : H (BR (0)) → H (BR (0)) by
+
+                                            Kv := J ∗ Jv ,
+and Kq : H 1 (BR (0)) → H 1 (BR (0)) by
+
+                                       Kq v := J ∗ ((1 + q)Jv) .
+Then K and Kq are compact self-adjoint linear operators, and, for any v ∈ H 1 (BR (0)),
+                                           Z
+                   2
+        (I − K − k Kq )v, v H 1 (BR (0)) =       (|∇v|2 − k 2 (1 + q)|v|2 ) dx .
+                                                       BR (0)
+10                                   R. GRIESMAIER AND B. HARRACH
+
+
+    For 0 < ε < R we denote by Nε : H 1 (BR (0)) → L2 (∂BR (0)) the bounded linear
+operator that maps v ∈ H 1 (BR (0)) to the normal derivative ∂vε /∂ν on ∂BR (0) of the
+radiating solution to the exterior boundary value problem
+
+               ∆vε + k 2 vε = 0          in Rd \ BR−ε (0) ,               vε = v     on ∂BR−ε (0) ,
+
+and Λ : L2 (∂BR (0)) → L2 (∂BR (0)) denotes the compact exterior Neumann-to-
+Dirichlet operator that maps ψ ∈ L2 (∂BR (0)) to the trace w|∂BR (0) of the radiat-
+ing solution to
+                                                                         ∂w
+                  ∆w + k 2 w = 0           in Rd \ BR (0) ,                 = ψ       on ∂BR (0) ,
+                                                                         ∂ν
+(see, e.g., [9, p. 51–55]). Then,
+                                       ∂v
+                          Nε v =                            and         ΛNε = v|∂BR (0) ,
+                                       ∂ν ∂BR (0)
+
+and accordingly
+                                                                                      Z
+                                                                                                     ∂v
+              Nε∗ ΛNε v, v H 1 (BR (0)) = ΛNε v, Nε v L2 (∂BR (0)) =                             v      ds
+                                                                                       ∂BR (0)       ∂ν
+
+for any v ∈ H 1 (BR (0)) that can be extended to a radiating solution of the Helmholtz
+equation
+
+                                     ∆v + k 2 v = 0 in Rd \ BR−ε (0) .
+
+In particular this holds for v = usq2 ,g − usq1 ,g if the ball BR−ε (0) contains supp(q1 ) and
+supp(q2 ).
+    Lemma 3.9. Let q1 , q2 ∈ L∞       d
+                                0,+ (R ) and let BR (0) be a ball containing supp(q1 ) ∪
+supp(q2 ). Then there exists a finite dimensional subspace V ⊂ L2 (S d−1 ) such that
+     Z
+              (|∇(usq2 ,g − usq1 ,g )|2 − k 2 n22 |usq2 ,g − usq1 ,g |2 ) dx
+     BR (0)
+                     Z                                  ∂(usq2 ,g − usq1 ,g ) 
+              − Re                (usq2 ,g − usq1 ,g )                        ds ≥ 0            for all g ∈ V ⊥ .
+                        ∂BR (0)                                   ∂ν
+
+   Proof. Let ε > 0 be sufficiently small, so that supp(q1 ) ∪ supp(q2 ) ⊂ BR−ε (0).
+Then
+     Z
+              (|∇(usq2 ,g − usq1 ,g )|2 − k 2 n22 |usq2 ,g − usq1 ,g |2 ) dx
+     BR (0)
+                                  Z                                  ∂(usq2 ,g − usq1 ,g ) 
+                           − Re                (usq2 ,g − usq1 ,g )                        ds
+                                  ∂BR (0)                                      ∂ν
+                    =     (I − K − k 2 Kq2 − Re(Nε∗ ΛNε ))(S2 − S1 )g, (S2 − S1 )g H 1 (BR (0)) ,
+
+where for j = 1, 2 we denote by Sj : L2 (S d−1 ) → H 1 (BR (0)) the bounded linear op-
+erator that maps g ∈ L2 (S d−1 ) to the restriction of the scattered field usqj ,g on BR (0).
+                  MONOTONICITY IN INVERSE MEDIUM SCATTERING                                   11
+
+   Let W be the sum of eigenspaces of the compact self-adjoint operator K +k 2 Kq2 +
+Re(Nε∗ ΛNε ) associated to eigenvalues larger than 1. Then W is finite dimensional and
+
+        (I − K − k 2 Kq2 − Re(Nε∗ ΛNε ))w, w H 1 (BR (0)) ≥ 0             for all w ∈ W ⊥ .
+
+Since, for any g ∈ L2 (S d−1 ),
+                                                                                ⊥
+              (S2 − S1 )g ∈ W ⊥       if and only if      g ∈ (S2 − S1 )∗ W          ,
+
+and of course dim((S2 − S1 )∗ W ) ≤ dim(W ) < ∞, choosing V := (S2 − S1 )∗ W ends
+the proof.
+     Proof of Theorem 3.2. Taking the real part of (3.9) and applying (3.10), the result
+follows immediately from Lemma 3.9.
+     4. Localized wave functions. In this section we establish the existence of local-
+ized wave functions that have arbitrarily large norm on some prescribed region B ⊆ Rd
+while at the same time having arbitrarily small norm in a different region D ⊆ Rd ,
+assuming that Rd \ D is connected. These will be utilized to establish a rigorous
+characterization of the support of scattering objects in terms of the far field operator
+using the monotonicity relations from Theorem 3.2 and Corollary 3.4 in Section 5
+below.
+    Theorem 4.1. Suppose that q ∈ L∞        d                  d
+                                      0,+ (R ) and let B, D ⊆ R be open and bounded
+            d
+such that R \ D is connected.
+    If B 6⊆ D, then for any finite dimensional subspace V ⊆ L2 (S d−1 ) there exists a
+sequence (gm )m∈N ⊆ V ⊥ such that
+        Z                                 Z
+           |uq,gm |2 dx → ∞      and         |uq,gm |2 dx → 0    as m → ∞ ,
+          B                                     D
+
+               1
+where uq,gm ∈ Hloc (Rd ) is given by (2.8b) with g = gm .
+    The proof of Theorem 4.1 relies on the following lemmas.
+    Lemma 4.2. Suppose that q ∈ L∞     d        2
+                                 0,+ (R ), let n = 1 + q, and assume that D ⊆ R
+                                                                                d
+
+is open and bounded. We define
+
+                        Lq,D : L2 (S d−1 ) → L2 (D) ,    g 7→ uq,g |D ,
+                 1
+where uq,g ∈ Hloc  (Rd ) is given by (2.8b). Then Lq,D is a compact linear operator and
+its adjoint is given by
+
+                       L∗q,D : L2 (D) → L2 (S d−1 ) ,    f 7→ Sq∗ w∞ ,
+
+where Sq denotes the scattering operator from (2.7), and w∞ ∈ L2 (S d−1 ) is the far
+                                             1
+field pattern of the radiating solution w ∈ Hloc (Rd ) to
+
+(4.1)                         ∆w + k 2 n2 w = −f          in Rd .
+
+     Proof. The representation formula for the total field in (2.8b) shows that Lq,D
+is a Fredholm integral operator with square integrable kernel and therefore compact
+and linear from L2 (S d−1 ) to L2 (D).
+
+    Throughout, we identify f ∈ L2 (D) with its continuation to Rd by zero whenever appropriate.
+12                                    R. GRIESMAIER AND B. HARRACH
+
+                                                                     1
+     The existence and uniqueness of a radiating solution w ∈ Hloc     (Rd ) of (4.1) follows
+again from [9, Thm. 8.7] (see also [34, Thm. 6.9]). To determine the adjoint of Lq,D we
+first observe that, for any ball BR (0), this solution satisfies, for any v ∈ H 1 (BR (0)),
+             Z                                   Z                 Z
+                                                                              ∂w
+(4.2)                (∇w · ∇v − k 2 n2 wv) dx =          f v dx +           v     ds .
+              BR (0)                              BR (0)            ∂BR (0) ∂ν
+
+We choose R > 0 large enough such that supp(q) and D are contained in BR (0).
+Applying (4.2), Green’s formula, and the representation formula for the far field pat-
+tern w∞ of w analogous to (2.5) we find that, for any g ∈ L2 (S d−1 ) and f ∈ L2 (D),
+      Z                      Z                                           Z
+                                                      2 2                              ∂w
+         (Lq,D g)f dx =              (∇uq,g · ∇w − k n uq,g w) dx −               uq,g    ds
+       D                      BR (0)                                      ∂BR (0)      ∂ν
+          Z         ∂u
+                        q,g           ∂w 
+       =                    w − uq,g        ds
+           ∂BR (0)    ∂ν              ∂ν
+          Z           Z          ∂eikθ·y               ∂w 
+       =         g(θ)                     w(y) − eikθ·y     (y) ds(y) ds(θ)
+           S d−1        ∂BR (0)     ∂νy                 ∂ν
+(4.3)       Z           Z          ∂us                             ∂w 
+                                      q,g
+         +         g(θ)                   (y; θ)w(y) − usq,g (y; θ)    (y) ds(y) ds(θ)
+             S d−1        ∂BR (0)    ∂νy                            ∂ν
+          Z
+       =         g(θ)w∞ (θ) ds(θ)
+                  S d−1
+                  Z               Z          ∂us
+                                                q,g                               ∂w 
+              +            g(θ)                       (y; θ)w(y) − usq,g (y; θ)      (y) ds(y) ds(θ) .
+                   S d−1          ∂BR (0)     ∂νy                                 ∂ν
+Using the radiation condition (2.2c) and the farfield expansion (2.3) we obtain that,
+as R → ∞,
+     Z         ∂us
+                  q,g                         ∂w 
+                      (y; θ)w(y)−usq,g (y; θ)    (y) ds(y)
+      ∂BR (0)    ∂νy                          ∂ν
+                                           Z
+                                  = 2ik             usq,g (y; θ)w(y) ds(y) + o(1)
+                                            ∂BR (0)
+                                                 Z
+                                  = 2ik|Cd |2           u∞      y ; θ)w∞ (b
+                                                           q,g (b         y) ds(b
+                                                                                y) + o(1) .
+                                                               S d−1
+
+Accordingly, substituting this into (4.3), and using (2.6) and (2.7) gives
+ Z
+    (Lq,D g)f dx
+  D
+     Z                                   Z           Z
+                                       2
+ =               ∞
+            g(θ)w (θ) ds(θ) + 2ik|Cd |          g(θ)         u∞    y ; θ)w∞ (b
+                                                              q,g (b         y) ds(b
+                                                                                   y) ds(θ)
+      S d−1                               S d−1        S d−1
+     Z                                  Z                                   Z
+ =         g(θ)w∞ (θ) ds(θ) + 2ik|Cd |2              y )w∞ (b
+                                              (Fq g)(b       y ) ds(b y) =       g Sq∗ w∞ ds .
+      S d−1                                            S d−1                               S d−1
+
+
+
+    Lemma 4.3. Suppose that q ∈ L∞         d               d
+                                     0,+ (R ). Let B, D ⊆ R be open and bounded
+such that Rd \ (B ∪ D) is connected and B ∩ D = ∅. Then,
+
+                                        R(L∗q,B ) ∩ R(L∗q,D ) = {0} ,
+and R(L∗q,B ), R(L∗q,D ) ⊆ L2 (S d−1 ) are both dense.
+                 MONOTONICITY IN INVERSE MEDIUM SCATTERING                             13
+
+     Proof. To start with, we show the injectivity of Lq,B , and we note that the injec-
+tivity of Lq,D follows analogously. Let R > 0 such that supp(q) ⊆ BR (0). Then the
+solution uq,g of (2.2) from (2.8b) satisfies the Lippmann-Schwinger equation
+                                     Z
+(4.4)       uq,g (x) = uig (x) + k 2   q(y)Φ(x − y)uq,g (y) dy ,    x ∈ BR (0) ,
+                                    Rd
+
+where Φ denotes the fundamental solution to the Helmholtz equation (cf., e.g., [9,
+Thm. 8.3]). By unique continuation, Lq,B g = uq,g |B = 0 implies that uq,g = 0 in Rd
+(cf., e.g., [24, Sec. 2.3]). Substituting this into (4.4), we find that the Herglotz wave
+function uig = 0 in BR (0), and thus by analyticity on all of Rd . This implies that
+g = 0 (cf., e.g., [9, Thm. 3.19]), i.e., Lq,B is injective.
+     The injectivity of Lq,B and Lq,D immediately yields that R(L∗q,B ) and R(L∗q,D )
+are dense in L2 (S d−1 ). Next suppose that h ∈ R(L∗q,B ) ∩ R(L∗q,D ). Then Lemma 4.2
+shows that there exist fB ∈ L2 (B), fD ∈ L2 (D), and wB , wD ∈ Hloc      1
+                                                                           (Rd ) such that
+                           ∞        ∞
+the far field patterns wB and wD of the radiating solutions to
+
+ ∆wB + k 2 (1 + q)wB = −fB           and     ∆wD + k 2 (1 + q)wD = −fD           in Rd ,
+satisfy
+                                   ∞    ∞
+                                  wB = wD = Sq h .
+Rellich’s lemma and unique continuation guarantee that wB = wD in Rd \ (B ∪ D)
+                                                      1
+(cf., e.g., [9, Thm. 2.14]). Hence we may define w ∈ Hloc (Rd ) by
+                                
+                                                d
+                                wB = wD in R \ (B ∪ D) ,
+                          w := wB            in D ,
+                                
+                                
+                                  wD         in B ,
+and w is the unique radiating solution to
+
+                           ∆w + k 2 (1 + q)w = 0       in Rd .
+Thus w = 0 in Rd , and since the scattering operator is unitary, this shows that
+h = Sq∗ w∞ = 0.
+    In the next lemma we quote a special case of Lemma 2.5 in [26].
+    Lemma 4.4. Let X, Y and Z be Hilbert spaces, and let A : X → Y and B : X → Z
+be bounded linear operators. Then,
+
+     ∃C > 0 : kAxk ≤ CkBxk        ∀x ∈ X       if and only if     R(A∗ ) ⊆ R(B ∗ ) .
+    Now we give the proof of Theorem 4.1.
+    Proof of Theorem 4.1. Suppose that q ∈ L∞         d                d
+                                                0,+ (R ), let B, D ⊆ R be open such
+       d                                   2   d−1
+that R \ D is connected, and let V ⊆ L (S          ) be a finite dimensional subspace.
+We first note that without loss of generality we may assume that B ∩ D = ∅ and
+that Rd \ (B ∪ D) is connected (otherwise we replace B by a sufficiently small ball
+Be ⊆ B \ Dε , where Dε denotes a sufficiently small neighborhood of D).
+    We denote by PV : L2 (S d−1 ) → L2 (S d−1 ) the orthogonal projection on V .
+Lemma 4.3 shows that R(L∗q,B ) ∩ R(L∗q,D ) = {0}, and that R(L∗q,B ) is infinite di-
+mensional. Using a simple dimensionality argument (see [24, Lemma 4.7]) it follows
+14                              R. GRIESMAIER AND B. HARRACH
+
+
+that
+                                                                        ∗ 
+                                                                    Lq,D
+             R(L∗q,B ) 6⊆ R(L∗q,D ) + V = R( L∗q,D        PV∗ ) = R            .
+                                                                      PV
+
+Accordingly, Lemma 4.4 implies that there is no constant C > 0 such that
+                                 2
+                            Lq,D                                                                 
+kLq,B gk2L2 (B) ≤ C 2             g                    = C 2 kLq,D gk2L2 (D) +kPV gk2L2 (S d−1 )
+                             PV     L2 (D)×L2 (S d−1 )
+
+
+for all g ∈ L2 (S d−1 ). Hence, there exists as sequence (e
+                                                          gm )m∈N ⊆ L2 (S d−1 ) such that
+
+kLq,B e
+      gm kL2 (B) → ∞ and kLq,D e
+                               gm kL2 (D) + kPV e
+                                                gm kL2 (S d−1 ) → 0                   as m → ∞ .
+
+Setting gm := gem − PV gem ∈ V ⊥ ⊆ L2 (S d−1 ) for any m ∈ N, we finally obtain
+
+     kLq,B gm kL2 (B) ≥ kLq,B e
+                              gm kL2 (B) − kLq,B kkPV e
+                                                      gm kL2 (S d−1 ) → ∞ as m → ∞ ,
+  kLq,D gm kL2 (D) ≤ kLq,D e
+                           gm kL2 (D) + kLq,D kkPV e
+                                                   gm kL2 (S d−1 ) → 0               as m → ∞ .
+
+Since Lq,B gm = uq,gm |B and Lq,D gm = uq,gm |D , this ends the proof.
+      The next result is a simple consequence of the Lemmas 4.2 and 4.4.
+     Theorem 4.5. Suppose that q1 , q2 ∈ L∞            d                   d
+                                               0,+ (R ), and let D ⊆ R be open and
+bounded. If q1 (x) = q2 (x) for a.e. x ∈ Rd \ D, then there exist constants c, C > 0 such
+that
+     Z                  Z                    Z
+   c    |uq1 ,g |2 dx ≤    |uq2 ,g |2 dx ≤ C    |uq1 ,g |2 dx   for all g ∈ L2 (S d−1 ) ,
+         D                  D                     D
+
+                1
+where uqj ,g ∈ Hloc (Rd ), j = 1, 2, is given by (2.8b) with q = qj .
+    Proof. Let q1 , q2 ∈ L∞     d
+                          0,+ (R ). We denote by Lq1 ,D and Lq2 ,D the operators from
+Lemma 4.2 with q = q1 and q = q2 , respectively. We showed in Lemma 4.2 that for
+any f ∈ L2 (D)
+
+(4.5)                L∗q1 ,D f = Sq∗1 w1∞      and      L∗q2 ,D f = Sq∗2 w2∞ ,
+
+where wj∞ , j = 1, 2, are the far field patterns of the radiating solutions to
+
+                            ∆wj + k 2 (1 + qj )wj = −f          in Rd .
+
+This implies that
+
+(4.6a)          ∆w1 + k 2 (1 + q2 )w1 = −(f + k 2 (q1 − q2 )w1 )           in Rd ,
+(4.6b)          ∆w2 + k 2 (1 + q1 )w2 = −(f + k 2 (q2 − q1 )w2 )           in Rd .
+
+Since q1 − q2 vanishes a.e. outside D, we find that
+
+Sq∗2 w1∞ = L∗q2 ,D (f + k 2 (q1 − q2 )w1 )     and      Sq∗1 w2∞ = L∗q1 ,D (f + k 2 (q2 − q1 )w2 ) .
+
+Combining (4.5) and (4.6), we obtain that R(Sq1 L∗q1 ,D ) = R(Sq2 L∗q2 ,D ). Since Sq1
+and Sq2 are unitary operators, the assertion follows from Lemma 4.4.
+                      MONOTONICITY IN INVERSE MEDIUM SCATTERING                                       15
+
+   As a first application of Theorem 4.1 we establish a converse of (3.2) in Theo-
+rem 3.2.
+    Theorem 4.6. Suppose that q1 , q2 ∈ L∞     d
+                                         0,+ (R ) with supp(qj ) ⊆ BR (0). If O ⊆ R
+                                                                                    d
+
+is an unbounded domain such that
+
+                                      q1 ≤ q2           a.e. in O ,
+and if B ⊆ BR (0) ∩ O is open with
+(4.7)                      q1 ≤ q2 − c         a.e. in B for some c > 0 ,
+then
+
+                                   Re(Sq∗1 Fq1 ) 6≥fin Re(Sq∗1 Fq2 ) ,
+i.e., the operator Re(Sq∗1 (Fq2 − Fq1 )) has infinitely many positive eigenvalues. In
+particular, this implies that Fq1 6= Fq2 .
+     Proof. We prove the result by contradiction and assume that
+(4.8)                               Re(Sq∗1 (Fq2 − Fq1 )) ≤fin 0 .
+Using the monotonicity relation (3.1) in Theorem 3.2, we find that there exists a finite
+dimensional subspace V ⊆ L2 (S d−1 ) such that
+(4.9)
+    Z                                  Z
+Re              g Sq∗1 (Fq2 − Fq1 )g ds    ≥ k2               (q2 − q1 )|uq1 ,g |2 dx   for all g ∈ V ⊥ .
+        S d−1                                        BR (0)
+
+Combining (4.8), (4.9), and (4.7) we obtain that there exists a finite dimensional
+subspace Ve ⊆ L2 (S d−1 ) such that, for any g ∈ Ve ⊥ ,
+                Z                                          Z
+       0 ≥ Re            g Sq∗1 (Fq2 − Fq1 )g ds ≥ k 2                (q2 − q1 )|uq1 ,g |2 dx
+                   S d−1                                       BR (0)
+               Z                                         Z
+          = k2             (q2 − q1 )|uq1 ,g |2 dx + k 2             (q2 − q1 )|uq1 ,g |2 dx
+                 O∩BR (0)                                 BR (0)\O
+                 Z                         Z
+          ≥ ck 2    |uq1 ,g |2 dx − Ck 2             |uq1 ,g |2 dx ,
+                       B                           BR (0)\O
+
+where C := kq1 kL∞ (Rd ) + kq2 kL∞ (Rd ) . However, this contradicts Theorem 4.1 with
+D = BR (0) \ O and q = q1 , which guarantees the existence of (gm )m∈N ⊆ Ve ⊥ with
+    Z                                     Z
+       |uq1 ,gm |2 dx → ∞     and                |uq1 ,gm |2 dx → 0   as m → ∞ .
+        B                                           BR (0)\O
+
+Consequently, Re(Sq∗1 (Fq2 − Fq1 )) 6≤fin 0.
+    5. Monotonicity based shape reconstruction. Given any open and bounded
+subset B ⊆ Rd , we define the operator TB : L2 (S d−1 ) → L2 (S d−1 ) by
+(5.1)                                     TB g := k 2 HB
+                                                       ∗
+                                                         HB g ,
+where HB : L2 (S d−1 ) → L2 (B) denotes the Herglotz operator given by
+                                Z
+                  (HB g)(x) :=        eikx·θ g(θ) ds(θ) ,  x∈ B.
+                                           S d−1
+16                          R. GRIESMAIER AND B. HARRACH
+
+
+Accordingly,
+               Z                          Z
+                                      2
+                       gTB g ds = k           |uig |2 dx    for all g ∈ L2 (S d−1 ) ,
+               S d−1                      B
+
+where uig denotes the Herglotz wave function with density g from (2.8a). The opera-
+tor TB is bounded, compact and self-adjoint, and it coincides with the Born approxi-
+mation of the far field operator Fq with contrast function q = χB , where χB denotes
+the characteristic function of B (see, e.g., [35]).
+    In the following we discuss criteria to determine the support supp(q) of an un-
+known scattering object in terms of the corresponding far field operator Fq . To begin
+with we discuss the case when the contrast function q is positive a.e. on its support.
+    Theorem 5.1. Let B, D ⊆ Rd be open and bounded such that Rd \D is connected,
+and let q ∈ L∞     d
+             0,+ (R ) with supp(q) = D. Suppose that 0 ≤ qmin ≤ q ≤ qmax < ∞ a.e.
+in D for some constants qmin , qmax ∈ R.
+    (a) If B ⊆ D, then
+
+                             αTB ≤fin Re(Fq )              for all α ≤ qmin .
+
+     (b) If B 6⊆ D, then
+
+                                αTB 6≤fin Re(Fq )           for any α > 0 ,
+
+         i.e., the operator Re(Fq ) − αTB has infinitely many negative eigenvalues for
+         all α > 0.
+     Proof. From Theorem 3.2 with q1 = 0 and q2 = q we obtain that there exists a
+finite dimensional subspace V ⊆ L2 (S d−1 ) such that
+                Z                     Z
+                                      2
+             Re        g Fq g ds ≥ k        q|uig |2 dx for all g ∈ V ⊥ .
+                   S d−1                           D
+
+Moreover, if B ⊆ D and α ≤ qmin , then
+                Z                   Z                    Z
+              α      gTB g ds = k 2    α|uig |2 dx ≤ k 2   q|uig |2 dx ,
+                   S d−1                       B                     D
+
+which shows part (a).
+    We prove part (b) by contradiction. Let B 6⊆ D, α > 0, and assume that
+
+(5.2)                                 αTB ≤fin Re(Fq ) .
+
+Using the monotonicity relation (3.3) in Corollary 3.4 with q1 = 0 and q2 = q, we find
+that there exists a finite dimensional subspace V ⊆ L2 (S d−1 ) such that
+                Z                      Z
+                                       2
+(5.3)       Re           g Fq g ds ≤ k      q|uq,g |2 dx   for all g ∈ V ⊥ .
+                   S d−1                           D
+
+Combining (5.2) and (5.3), we obtain that there exists a finite dimensional sub-
+space Ve ∈ L2 (S d−1 ) such that
+       Z                   Z                       Z
+    2
+   k α      i 2
+          |ug | dx ≤ k   2            2      2
+                              q|uq,g | dx ≤ k qmax   |uq,g |2 dx for all g ∈ Ve ⊥ .
+        B                   D                               D
+                      MONOTONICITY IN INVERSE MEDIUM SCATTERING                                         17
+
+Applying Theorem 4.5 with q1 = 0 and q2 = q, this implies that there exists a
+constant C > 0 such that
+                Z                     Z
+             2
+            k α      i 2        2
+                   |ug | dx ≤ Ck qmax   |uig |2 dx for all g ∈ Ve ⊥ .
+                          B                                       D
+
+However, this contradicts Theorem 4.1 with q = 0, which guarantees the existence of
+a sequence (gm )m∈N ⊆ Ve ⊥ with
+         Z                              Z
+             |uigm |2 dx → ∞    and        |uigm |2 dx → 0   as m → ∞ .
+             B                                                    D
+
+Hence, Re(Fq ) − αTB must have infinitely many negative eigenvalues.
+    The next result is analogous to Theorem 5.2, but with contrast functions being
+negative on the support of the scattering objects, instead of being positive.
+    Theorem 5.2. Let B, D ⊆ Rd be open and bounded such that Rd \D is connected,
+and let q ∈ L∞     d
+             0,+ (R ) with supp(q) = D. Suppose that −1 < qmin ≤ q ≤ qmax ≤ 0 a.e.
+in D for some constants qmin , qmax ∈ R.
+    (a) If B ⊆ D, then there exists a constant C > 0 such that
+
+                                    αTB ≥fin Re(Fq )                       for all α ≥ Cqmax .
+
+    (b) If B 6⊆ D, then
+
+                                          αTB 6≥fin Re(Fq )                   for any α < 0 ,
+
+        i.e., the operator Re(Fq ) − αTB has infinitely many positive eigenvalues.
+    Proof. If B ⊆ D, then Corollary 3.4 and Theorem 4.5 with q1 = 0 and q2 = q show
+that there exists a constant C > 0 and a finite dimensional subspace V ⊆ L2 (S d−1 )
+such that, for any g ∈ V ⊥ ,
+             Z                                    Z
+                                                2
+        Re                g Fq g ds       ≤ k      q|uq,g |2 dx
+                  S d−1                              D
+                                                     Z                          Z
+                                          ≤ k 2 qmax    |uq,g |2 dx ≤ Ck 2 qmax   |uig |2 dx .
+                                                              D                                 D
+
+In particular,
+
+                              Re(Fq ) ≤fin αTB                        for all α ≥ Cqmax ,
+
+and part (a) is proven.
+    We prove part (b) by contradiction. Let B 6⊆ D, α < 0, and assume that
+
+(5.4)                                           αTB ≥fin Re(Fq ) .
+
+Using the monotonicity relation (3.1) in Theorem 3.2 with q1 = 0 and q2 = q, we find
+that there exists a finite dimensional subspace V ⊆ L2 (S d−1 ) such that
+                      Z                                     Z
+                                                          2
+(5.5)            Re               g Fq g ds         ≥ k               q|uig |2 dx   for all g ∈ V ⊥ .
+                          S d−1                                   D
+18                            R. GRIESMAIER AND B. HARRACH
+
+
+Combining (5.4) and (5.5) shows that there exists a finite dimensional subspace
+Ve ∈ L2 (S d−1 ) such that
+          Z                   Z                        Z
+     k2 α    |uig |2 dx ≥ k 2   q|uig |2 dx ≥ k 2 qmin   |uig |2 dx for all g ∈ Ve ⊥ .
+           B                    D                          D
+
+However, since α < 0, this contradicts Theorem 4.1 with q = 0, which guarantees the
+existence of a sequence (gm )m∈N ⊆ Ve ⊥ such that
+                  Z                               Z
+                       i   2
+                α    |ugm | dx → −∞       and        |uigm |2 dx → 0 .
+                     B                                       D
+
+Hence, Re(Fq ) − αTB must have infinitely many positive eigenvalues for all α < 0.
+    Next we consider the general case, i.e., the contrast function q is no longer required
+to be either positive or negative a.e. on the support of all scattering objects. While in
+the sign definite case the criteria developed in Theorems 5.1–5.2 determine whether
+a certain probing domain B is contained in the support D of the scattering objects or
+not, the criterion for the indefinite case established in Theorem 5.3 below characterizes
+whether a certain probing domain B contains the support D of the scattering objects
+or not.
+     Theorem 5.3. Let B, D ⊆ Rd be open and bounded such that Rd \D is connected,
+and let q ∈ L∞     d
+             0,+ (R ) with supp(q) = D. Suppose that −1 < qmin ≤ q ≤ qmax < ∞
+a.e. on D for some constants qmin , qmax ∈ R.
+     Furthermore, we assume that for any point x ∈ ∂D on the boundary of D, and for
+any neighborhood U ⊆ D of x in D, there exists an unbounded neighborhood O ⊆ Rd
+of x with O ∩ D ⊆ U , and an open subset E ⊆ O ∩ D, such that
+(5.6)    q|O ≥ 0 and q|E ≥ qmin,E > 0              or      q|O ≤ 0 and q|E ≤ qmax,E < 0
+for some constants qmin,E , qmax,E ∈ R.
+    (a) If D ⊆ B, then there exists a constant C > 0 such that
+
+         αTB ≤fin Re(Fq ) ≤fin βTB           for all α ≤ min{0, qmin} , β ≥ max{0, Cqmax } .
+     (b) If D 6⊆ B, then
+
+          αTB 6≤fin Re(Fq )      for any α ∈ R      or    Re(Fq ) 6≤fin βTB      for any β ∈ R .
+     Remark 5.4. The local definiteness property (5.6) in Theorem 5.3 is, e.g., always
+satisfied, if the contrast function is piecewise analytic (see Appendix A of [26]) or if
+the supports of the positive part and of the negative part of the constrast function
+are well-separated from each other.                                                   ♦
+    Proof of Theorem 5.3. If D ⊆ B, then Corollary 3.4 and Theorem 4.5 with q1 = 0
+and q2 = q show that there exists a constant C > 0 and a finite dimensional subspace
+V ⊆ L2 (S d−1 ) such that, for all g ∈ V ⊥ and any β ≥ max{0, Cqmax },
+             Z                        Z                        Z
+                                      2            2        2
+          Re           g Fq g ds ≤ k       q|uq,g | dx ≤ k qmax     |uq,g |2 dx
+                 S d−1                   D                        D
+                                              Z                   Z
+                                      2              i 2       2
+                                  ≤ k Cqmax        |ug | dx ≤ k β    |uig |2 dx .
+                                                    D                      B
+
+     As usual, the inequalities in (5.6) are to be understood pointwise almost everywhere.
+                   MONOTONICITY IN INVERSE MEDIUM SCATTERING                                  19
+
+   Similarly, Theorem 3.2 with q1 = 0 and q2 = q shows that there exists a finite di-
+mensional subspace V ⊆ L2 (S d−1 ) such that, for all g ∈ V ⊥ and any α ≤ min{0, qmin},
+    Z                     Z                          Z                     Z
+ Re         g Fq g ds ≥ k 2    q|uig |2 dx ≥ k 2 qmin     |uig |2 dx ≥ k 2 α   |uig |2 dx ,
+        S d−1                     D                         D                     B
+
+and part (a) is proven.
+    We prove part (b) by contradiction. Since D 6⊆ B, U := D \ B is not empty,
+and there exists x ∈ U ∩ ∂D as well as an unbounded open neighborhood O ⊆ Rd
+of x with O ∩ D ⊆ U , and an open subset E ⊆ O ∩ D such that (5.6) is satisfied.
+Furthermore, let R > 0 be large enough such that B, D ⊆ BR (0).
+    We first assume that q|O ≥ 0 and q|B ≥ qmin,E > 0, and that Re(Fq ) ≤fin βTB for
+some β ∈ R. Using the monotonicity relation (3.1) in Theorem 3.2 with q1 = 0 and
+q2 = q, we find that there exists a finite dimensional subspace V ⊆ L2 (S d−1 ) such
+that, for any g ∈ V ⊥ ,
+              Z                                      Z
+         0 ≥         g(Re(Fq )g − βTB g) ds ≥ k 2            (q − βχB )|uig |2 dx
+               S d−1                                  B (0)
+                 Z                                   Z R
+               2                        i 2        2
+           = k              (q − βχB )|ug | dx + k               (q − βχB )|uig |2 dx
+                   BR (0)\O                            BR (0)∩O
+                                      Z                                Z
+                  2                              i 2           2
+           ≥ −k (kqkL∞ (Rd ) + |β|)            |ug | dx + k qmin,E        |uig |2 dx .
+                                          BR (0)\O                          E
+
+However, this contradicts Theorem 4.1 with B = E, D = BR (0) \ O, and q = 0, which
+guarantees the existence of a sequence (gm )m∈N ⊆ V ⊥ with
+      Z                               Z
+         |uigm |2 dx → ∞      and              |uigm |2 dx → 0  as m → ∞ .
+         E                                   BR (0)\O
+
+Consequently, Re(Fq ) 6≤fin βTB for all β ∈ R.
+     On the other hand, if q|O ≤ 0 and q|E ≤ qmax,E < 0, and if αTB ≤fin Re(Fq ) for
+some α ∈ R, then the monotonicity relation (3.3) in Corollary 3.4 with q1 = 0 and
+q2 = q shows that there exists a finite dimensional subspace V ⊆ L2 (S d−1 ) such that,
+for any g ∈ V ⊥ ,
+      Z                                       Z
+  0 ≤         g(Re(Fq )g − αTB g) ds ≤ k 2            (q|uq,g |2 − αχB |uig |2 ) dx
+        S d−1                                  BR (0)
+          Z                                          Z
+        2                    2        i 2          2
+    = k             (q|uq,g | − αχB |ug | ) dx + k               (q|uq,g |2 − αχB |uig |2 ) dx
+           BR (0)\O                                    BR (0)∩O
+               Z                             Z                                   Z
+        2                       2       2                 i 2         2
+    ≤ k qmax             |uq,g | dx + k |α|             |ug | dx + k qmax,E         |uq,g |2 dx .
+                 BR (0)\O                        BR (0)\O                        E
+
+Applying Theorem 4.5 with D = BR (0) \ O, q1 = 0, and q2 = q we find that there
+exists a constant C > 0 such that
+                                 Z                           Z
+           0 ≤ k 2 (Cqmax + |α|)    |uig |2 dx + k 2 Cqmax,E   |uig |2 dx .
+                                      BR (0)\O                          E
+
+However, since qmax,E < 0, this contradicts Theorem 4.1 with B = E, D = BR (0) \ O,
+and q = 0, which guarantees the existence of a sequence (gm )m∈N ⊆ V ⊥ with
+      Z                               Z
+           i   2
+         |ugm | dx → ∞        and              |uigm |2 dx → 0   as m → ∞ .
+         E                                   BR (0)\O
+20                           R. GRIESMAIER AND B. HARRACH
+
+
+Consequently, αTB 6≤fin Re(Fq ) for all α ∈ R, which ends the proof of part (b).
+     6. Numerical examples. In the following we discuss two numerical examples
+for the two-dimensional sign-definite case to illustrate the theoretical results developed
+in Theorems 5.1–5.2. The algorithm suggested below is preliminary, and does not
+immediately extend to the indefinite case considered in Theorem 5.3.
+     We assume that far field observations u∞ (b  xl ; θm ) are available for N equidistant
+observation and incident directions
+
+(6.1)     bl , θm ∈ {(cos φn , sin φn ) ∈ S 1 | φn = (n − 1)2π/N , n = 0, . . . , N − 1} ,
+          x
+
+1 ≤ l, m ≤ N . Accordingly, the matrix
+                                2π ∞
+(6.2)                    Fq =         xl ; θm )]1≤l,m≤N ∈ CN ×N ,
+                                  [u (b
+                                N
+approximates the far field operator Fq from (2.6). If the support of the contrast
+function q, i.e., of the scattering objects, is contained in the ball BR (0) for some R > 0,
+then it is appropriate to choose
+
+(6.3)                                     N & 2kR .
+
+where as before k denotes the wave number, to fully resolve the relevant information
+contained in the far field patterns (see, e.g., [15]).
+    We consider an equidistant grid on the region of interest
+                                            J
+                                            [
+                                      2
+(6.4)                         [−R, R] =           Pj ,    R > 0,
+                                            j=1
+
+with quadratic pixels Pj = zj + [− h2 , h2 ]2 , 1 ≤ j ≤ J, where zj ∈ R2 denotes the center
+of Pj and h is its side length. In this case a short computation shows that for each
+pixel Pj the operator TPj from (5.1) is approximated by the matrix
+        2π h                             kh                 kh            i
+TPj =       (kh)2 eikzj ·(θm −θl ) sinc      (θm −θl )1 sinc      (θm −θl )2           ∈ CN ×N .
+        N                                  2                    2              1≤l,m≤N
+
+                                               (j)       (j)
+Therewith, we compute the eigenvalues λ1 , . . . , λN ∈ R of the self-adjoint matrix
+
+(6.5)               APj = sign(q)(Re(Fq ) − αTPj ) ,           1≤j≤J.
+
+     For numerical stabilization, we discard those eigenvalues whose absolute values
+are smaller than some threshold. This number depends on the quality of the data. If
+there are good reasons to believe that APj is known up to a perturbation of size δ > 0
+(with respect to the spectral norm), then we can only trust in those eigenvalues with
+magnitude larger than δ (see, e.g., [14, Thm. 7.2.2]). To obtain a reasonable estimate
+for δ, we use the magnitude of the non-unitary part of Sq := (IN + i/(4π)Fq ), i.e. we
+take δ = kSq∗ Sq − IN k2 , since this quantity should be zero for exact data and be of
+the order of the data error, otherwise.
+     Assuming that the contrast function q is either larger or smaller than zero a.e.
+in supp(q), and that the parameter α ∈ R satisfies the conditions in part (a) of
+Theorems 5.1 or 5.2, respectively, we then simply count for each pixel Pj the number
+of negative eigenvalues of APj , and define the indicator function Iα : [−R, R]2 → N,
+
+(6.6)          Iα (x) = #{λ(j)  (j)
+                           n | λn < −δ , 1 ≤ n ≤ N } ,               if x ∈ Pj .
+                    MONOTONICITY IN INVERSE MEDIUM SCATTERING                                   21
+
+     5                        3     5                       3     5                        4
+
+
+                                                                                           3
+                              2                             2
+
+     0                              0                             0                        2
+
+                              1                             1
+                                                                                           1
+
+
+    -5                        0    -5                       0    -5                        0
+      -5        0         5          -5       0         5          -5        0         5
+
+     5                        7     5                       7     5                        7
+
+                              6                             6                              6
+
+                              5                             5                              5
+     0                              0                             0
+                              4                             4                              4
+
+                              3                             3                              3
+
+    -5                        2    -5                       2    -5                        2
+      -5        0         5          -5       0         5          -5        0         5
+
+     5                        28   5                        28   5                         29
+                              27                            27                             28
+
+                              26                            26                             27
+                                                                                           26
+                              25                            25
+     0                             0                             0                         25
+                              24                            24
+                                                                                           24
+                              23                            23                             23
+                              22                            22                             22
+    -5                        21   -5                       21   -5                        21
+      -5        0         5          -5       0         5          -5        0         5
+
+     Fig. 6.1. Scatterers with positive contrast functions: Visualization of the indicator func-
+tion Iα for three different parameters α = 0.01, 0.1, and α = 1 (left to right) and three
+different wave numbers k = 1, 2, and k = 5 (top down). Exact shape of the scatterers is
+shown as dashed lines.
+
+
+
+Theorems 5.1–5.2 suggest that Iα is larger on pixels Pj that do not intersect the
+support supp(q) of the scattering object than on pixels Pj contained in supp(q).
+    Example 6.1. We consider two penetrable scatterers, a kite and an ellipse, with
+positive constant contrast functions q = 1 (kite) and q = 2 (ellipse) as sketched in
+Figure 6.1 (dashed lines), and simulate the corresponding far field matrix Fq ∈ C64×64
+for N = 64 observation and incident directions as in (6.1) using a Nyström method for
+a boundary integral formulation of the scattering problem with three different wave
+numbers k = 1, 2, and k = 5.
+    In Figure 6.1, we show color coded plots of the indicator function Iα from (6.6)
+with threshold parameter δ = 10−14 (i.e., the number of negative eigenvalues smaller
+than −δ = −10−14 of the matrix APj from (6.5) on each pixel Pj ) in the region of
+interest [−5, 5]2 ⊆ R2 for three different parameters α = 0.01, 0.1, and α = 1 (left
+to right) and three different wave numbers k = 1, 2, and k = 5 (top down). The
+equidistant rectangular sampling grid on the region of interest from (6.4) consists
+of 100 pixels in each direction.
+    Overall, the number of negative eigenvalues of the matrix APj increases with
+increasing wave number, and it is larger on pixels Pj sufficiently far away from the
+support of the scatterers than on pixels Pj inside, as suggested by Theorems 5.1–5.2.
+22                           R. GRIESMAIER AND B. HARRACH
+
+
+     10                      4    10                         5    10                         5
+
+                                                             4                               4
+      5                      3      5                              5
+                                                             3                               3
+      0                      2      0                              0
+                                                             2                               2
+
+     -5                      1     -5                              -5
+                                                             1                               1
+
+  -10                        0    -10                        0    -10                        0
+    -10        0        10          -10       0         10          -10       0         10
+
+     10                      6    10                         7    10                         7
+
+                             5                               6                               6
+      5                             5                        5     5                         5
+                             4
+                                                             4                               4
+      0                      3      0                              0
+                                                             3                               3
+                             2
+                                                             2                               2
+     -5                            -5                              -5
+                             1                               1                               1
+  -10                        0    -10                        0    -10                        0
+    -10        0        10          -10       0         10          -10       0         10
+
+     10                      21   10                         21   10                         21
+                             20                              20                              20
+                             19                              19                              19
+      5                      18    5                         18    5                         18
+                             17                              17                              17
+                             16                              16                              16
+      0                      15
+                                   0                         15
+                                                                   0                         15
+                             14                              14                              14
+     -5                      13    -5                        13    -5                        13
+                             12                              12                              12
+                             11                              11                              11
+  -10                        10   -10                        10   -10                        10
+    -10       0         10          -10       0         10          -10       0         10
+
+     Fig. 6.2. Scatterers with negative contrast functions: Visualization of the indicator func-
+tion Iα for three different parameters α = −0.001, −0.01, and α = −0.1 (left to right) and
+three different wave numbers k = 1, 2, and k = 5 (top down). Exact shape of the scatterers
+is shown as dashed lines.
+
+
+
+The lower value always coincides with the number of negative eigenvalues of the real
+part Re(Fq ) of the far field matrix from (6.2) that are smaller than the threshold −δ.
+The number of eigenvalues of APj , j = 1, . . . , J, whose absolute values are larger
+than δ is approximately (on average) 25 (for k = 1), 36 (for k = 2), and 62 (for
+k = 5), independent of α.
+    If the parameter α is suitably chosen, depending on the wave number, then the
+lowest level set of the indicator function Iα nicely approximates the support of the
+two scatterers.                                                                      ♦
+     Example 6.2. In the second example, we consider three penetrable scatterers, a
+kite, an ellipse and a nut-shaped scatterer, with negative constant contrasts q = −0.8
+(kite), q = −0.4 (nut), and q = −0.2 (ellipse) as sketched in Figure 6.2 (dashed
+lines), and simulate the corresponding far field matrix Fq ∈ C128×128 for N = 128
+observation and incident directions for three different wave numbers k = 1, 2, and
+k = 5. We increase the number of discretization points because the diameter of the
+support of this configuration of scattering objects is roughly twice as large as in the
+previous example (i.e., to fulfill the sampling condition (6.3)).
+     In Figure 6.1, we show color coded plots of the indicator function Iα from (6.6)
+with threshold parameter δ = 10−14 in the region of interest [−10, 10]2 ⊆ R2 for
+                   MONOTONICITY IN INVERSE MEDIUM SCATTERING                                      23
+
+three different parameters α = −0.001, −0.01, and α = −0.1 (left to right) and three
+different wave numbers k = 1, 2, and k = 5 (top down). The equidistant rectangular
+sampling grid on the region of interest from (6.4) on this region of interest consists of
+100 pixels in each direction.
+     Again, the number of negative eigenvalues of the matrix APj increases with in-
+creasing wave number, and it is larger on pixels Pj sufficiently far away from the
+support of the scatterers than on pixels Pj inside, in compliance with Theorems 5.1–
+5.2. The lower value always coincides with the number of positive eigenvalues of the
+matrix Re(Fq ) from (6.2) that are larger than the threshold δ = 10−14 . The number
+of eigenvalues of APj , j = 1, . . . , J, whose absolute values are larger than δ is approx-
+imately (on average) 39 (for k = 1), 60 (for k = 2), and 115 (for k = 5), independent
+of α.
+     If the parameter α is suitably chosen, depending on the wave number, then the
+support of the indicator function Iα approximates the support of the three scatterers
+rather well.                                                                              ♦
+     An efficient and suitably regularized numerical implementation of the theoretical
+results developed in Theorems 5.1–5.3 is beyond the scope of this article, and the
+preliminary algorithm discussed in this section cannot be considered competitive when
+compared against state-of-the-art implementations of linear sampling or factorization
+methods. The numerical results in the Examples 6.1–6.2 have been obtained for highly
+accurate simulated far field data. Further numerical tests showed that the algorithm
+is rather sensitive to noise in the data.
+
+    Conclusions. We have derived new monotonicity relations for the far field oper-
+ator for the inverse medium scattering problem with compactly supported scattering
+objects, and we used them to provide novel monotonicity tests to determine the sup-
+port of unknown scattering objects from far field observations of scattered waves
+corresponding to infinitely many plane wave incident fields. Along the way we have
+shown the existence of localized wave functions that have arbitrarily large norm in
+some prescribed region while having arbitrarily small norm in some other prescribed
+region.
+    When compared to traditional qualitative reconstructions methods, advantages of
+these new characterizations are that they apply to indefinite scattering configurations.
+Moreover, these characterizations are independent of transmission eigenvalues. How-
+ever, although we presented some preliminary numerical examples for the sign definite
+case, a stable numerical implementation of these monotonicity tests still needs to be
+developed.
+
+    Acknowledgments. This research was initiated at the Oberwolfach Workshop
+“Computational Inverse Problems for Partial Differential Equations” in May 2017
+organized by Liliana Borcea, Thorsten Hohage, and Barbara Kaltenbacher. We thank
+the organizers and the Oberwolfach Research Institute for Mathematics (MFO) for
+the kind invitation.
+
+                                          REFERENCES
+
+[1] L. Arnold and B. Harrach. Unique shape detection in transient eddy current problems. Inverse
+        Problems, 29(9):095004, 2013.
+[2] A. Barth, B. Harrach, N. Hyvönen, and L. Mustonen. Detecting stochastic inclusions in electrical
+        impedance tomography. Inverse Problems, 33(11):115012, 2017.
+24                            R. GRIESMAIER AND B. HARRACH
+
+
+ [3] T. Brander, B. Harrach, M. Kar, and M. Salo. Monotonicity and enclosure methods for the
+         p-Laplace equation. SIAM J. Appl. Math., accepted for publication.
+ [4] M. Brühl. Explicit characterization of inclusions in electrical impedance tomography. SIAM J.
+         Math. Anal., 32(6):1327–1341, 2001.
+ [5] F. Cakoni and D. Colton. A qualitative approach to inverse scattering theory. Springer, New
+         York, 2014.
+ [6] F. Cakoni, D. Colton, and H. Haddar. Inverse scattering theory and transmission eigenvalues,
+         volume 88 of CBMS-NSF Regional Conference Series in Applied Mathematics. Society for
+         Industrial and Applied Mathematics (SIAM), Philadelphia, PA, 2016.
+ [7] F. Cakoni, D. Colton, and P. Monk. The linear sampling method in inverse electromagnetic
+         scattering, volume 80 of CBMS-NSF Regional Conference Series in Applied Mathematics.
+         Society for Industrial and Applied Mathematics (SIAM), Philadelphia, PA, 2011.
+ [8] D. Colton and A. Kirsch. A simple method for solving inverse scattering problems in the reso-
+         nance region. Inverse Problems, 12(4):383–393, 1996.
+ [9] D. Colton and R. Kress. Inverse acoustic and electromagnetic scattering theory. Springer, New
+         York, third edition, 2013.
+[10] H. Garde. Comparison of linear and non-linear monotonicity-based shape reconstruction using
+         exact matrix characterizations. Inverse Probl. Sci. Eng., 26(1):33–50, 2018.
+[11] H. Garde and S. Staboulis. Convergence and regularization for monotonicity-based shape re-
+         construction in electrical impedance tomography. Numer. Math., 135(4):1221–1251, 2017.
+[12] H. Garde and S. Staboulis. The regularized monotonicity method: detecting irregular indefinite
+         inclusions. arXiv preprint arXiv:1705.07372, 2017.
+[13] B. Gebauer. Localized potentials in electrical impedance tomography. Inverse Probl. Imaging,
+         2(2):251–269, 2008.
+[14] G. H. Golub and C. F. Van Loan. Matrix computations. Johns Hopkins Studies in the Mathe-
+         matical Sciences. Johns Hopkins University Press, Baltimore, MD, third edition, 1996.
+[15] R. Griesmaier and J. Sylvester. Uncertainty principles for inverse source problems, far field
+         splitting, and data completion. SIAM J. Appl. Math., 77(1):154–180, 2017.
+[16] M. Hanke and A. Kirsch. Sampling methods. In O. Scherzer, editor, Handbook of Mathematical
+         Models in Imaging, pages 501–550. Springer, 2011.
+[17] B. Harrach. On uniqueness in diffuse optical tomography. Inverse Problems, 25(5):055010, 2009.
+[18] B. Harrach. Simultaneous determination of the diffusion and absorption coefficient from bound-
+         ary data. Inverse Probl. Imaging, 6(4):663–679, 2012.
+[19] B. Harrach. Recent progress on the factorization method for electrical impedance tomography.
+         Comput. Math. Methods Med., page 425184, 2013.
+[20] B. Harrach, E. Lee, and M. Ullrich. Combining frequency-difference and ultrasound modulated
+         electrical impedance tomography. Inverse Problems, 31(9):095003, 2015.
+[21] B. Harrach and Y.-H. Lin. Monotonicity-based inversion of the fractional Schrödinger equation.
+         arXiv preprint arXiv:1711.05641, 2017.
+[22] B. Harrach and M. N. Minh. Enhancing residual-based techniques with shape reconstruction
+         features in electrical impedance tomography. Inverse Problems, 32(12):125002, 2016.
+[23] B. Harrach and M. N. Minh. Monotonicity-based regularization for phantom experiment data in
+         electrical impedance tomography. In B. Hofmann, A. Leitao, and J. P. Zubelli, editors, New
+         Trends in Parameter Identification for Mathematical Models, Trends Math., pages 107–120.
+         Springer International, 2018.
+[24] B. Harrach, V. Pohjola, and M. Salo. Monotonicity and local uniqueness for the Helmholtz
+         equation. arXiv preprint arXiv:1709.08756, 2017.
+[25] B. Harrach and J. K. Seo. Exact shape-reconstruction by one-step linearization in electrical
+         impedance tomography. SIAM J. Math. Anal., 42(4):1505–1518, 2010.
+[26] B. Harrach and M. Ullrich. Monotonicity-based shape reconstruction in electrical impedance
+         tomography. SIAM J. Math. Anal., 45(6):3382–3403, 2013.
+[27] B. Harrach and M. Ullrich. Resolution guarantees in electrical impedance tomography. IEEE
+         Trans. Med. Imaging, 34:1513–1521, 2015.
+[28] B. Harrach and M. Ullrich. Local uniqueness for an inverse boundary value problem with partial
+         data. Proc. Amer. Math. Soc., 145(3):1087–1095, 2017.
+[29] M. Ikehata. Size estimation of inclusion. J. Inverse Ill-Posed Probl., 6(2):127–140, 1998.
+[30] H. Kang, J. K. Seo, and D. Sheen. The inverse conductivity problem with one measurement:
+         stability and estimation of size. SIAM J. Math. Anal., 28(6):1389–1405, 1997.
+[31] A. Kirsch. Characterization of the shape of a scattering obstacle using the spectral data of the
+         far field operator. Inverse Problems, 14(6):1489–1512, 1998.
+[32] A. Kirsch. Factorization of the far-field operator for the inhomogeneous medium case and an
+         application in inverse scattering theory. Inverse Problems, 15(2):413–429, 1999.
+                   MONOTONICITY IN INVERSE MEDIUM SCATTERING                                      25
+
+[33] A. Kirsch. The MUSIC algorithm and the factorization method in inverse scattering theory for
+         inhomogeneous media. Inverse Problems, 18(4):1025–1040, 2002.
+[34] A. Kirsch. An introduction to the mathematical theory of inverse problems. Springer, New
+         York, second edition, 2011.
+[35] A. Kirsch. Remarks on the Born approximation and the factorization method. Appl. Anal.,
+         96(1):70–84, 2017.
+[36] A. Kirsch and N. Grinberg. The factorization method for inverse problems. Oxford University
+         Press, Oxford, 2008.
+[37] A. Kirsch and A. Lechleiter. The inside–outside duality for scattering problems by inhomoge-
+         neous media. Inverse Problems, 29(10):104011, 2013.
+[38] E. Lakshtanov and A. Lechleiter. Difference factorizations and monotonicity in inverse medium
+         scattering for contrasts with fixed sign on the boundary. SIAM J. Math. Anal., 48(6):3688–
+         3707, 2016.
+[39] A. Lechleiter. The factorization method is independent of transmission eigenvalues. Inverse
+         Probl. Imaging, 3(1):123–138, 2009.
+[40] A. Maffucci, A. Vento, S. Ventre, and A. Tamburrino. A novel technique for evaluating the
+         effective permittivity of inhomogeneous interconnects based on the monotonicity property.
+         IEEE Transactions on Components, Packaging and Manufacturing Technology, 6(9):1417–
+         1427, 2016.
+[41] R. Potthast. A survey on sampling and probe methods for inverse problems. Inverse Problems,
+         22(2):R1–R47, 2006.
+[42] Z. Su, L. Udpa, G. Giovinco, S. Ventre, and A. Tamburrino. Monotonicity principle in pulsed
+         eddy current testing and its application to defect sizing. In Applied Computational Electro-
+         magnetics Society Symposium-Italy (ACES), 2017 International, pages 1–2. IEEE, 2017.
+[43] A. Tamburrino and G. Rubinacci. A new non-iterative inversion method for electrical resistance
+         tomography. Inverse Problems, 18(6):1809–1829, 2002.
+[44] A. Tamburrino, Z. Sua, S. Ventre, L. Udpa, and S. S. Udpa. Monotonicity based imaging
+         method in time domain eddy current testing. Electromagnetic Nondestructive Evaluation
+         (XIX), 41:1, 2016.
+[45] S. Ventre, A. Maffucci, F. Caire, N. Le Lostec, A. Perrotta, G. Rubinacci, B. Sartre, A. Vento,
+         and A. Tamburrino. Design of a real-time eddy current tomography system. IEEE Trans-
+         actions on Magnetics, 53(3):1–8, 2017.
+[46] L. Zhou, B. Harrach, and J. K. Seo. Monotonicity-based electrical impedance tomography for
+         lung imaging. Inverse Problems, 34(4):045005, 25, 2018.
+          ERRATUM: MONOTONICITY IN INVERSE MEDIUM
+             SCATTERING ON UNBOUNDED DOMAINS
+                      ROLAND GRIESMAIER and BASTIAN HARRACH
+
+   Abstract. We correct a mistake in the proof of Theorem 5.3 in [R. Griesmaier and B. Harrach.
+SIAM J. Appl. Math., 78(5):2533–2557, 2018].
+
+   Key words. Inverse scattering, Helmholtz equation, monotonicity, far field operator, inhomo-
+geneous medium
+
+   AMS subject classifications. 35R30, 65N21
+
+
+     1. An error in the proof of Theorem 5.3 in [3]. At the end of the proof
+of Theorem 5.3 in [3] “Applying Theorem 4.5 with D = BR (0) \ O, q1 = 0, and
+q2 = q . . . ” is not possible, because the assumption of Theorem 4.5 in [3] that
+q1 (x) = q2 (x) for a.e. x ∈ Rd \ D is not satisfied for this choice of D, q1 and q2 .
+     To fix this issue we will extend the results on localized wave functions from Sec-
+tion 4 of [3] in Section 2 below. Then, in Section 3 we will reformulate Theorem 5.3
+of [3], making stronger assumptions on the domains and on the index of refraction,
+and we will correct the final argument in the original proof in [3].
+    2. Simultaneously localized wave functions. We establish the existence of
+simultaneously localized wave functions that have arbitrarily large norm on some
+prescribed region E ⊆ Rd while at the same time having arbitrarily small norm in
+a different region M ⊆ Rd , assuming among others that Rd \ (E ∪ M ) is connected.
+The result generalizes Theorem 4.1 in [3] in the sense that we not only control the
+total field but also the incident field. Similar results have recently been established for
+the Schrödinger equation in [4, Thm. 3.11] and for the Helmholtz obstacle scattering
+problem in [1, Thm. 4.5].
+     Theorem 2.1. Suppose that q ∈ L∞        d                     d
+                                      0,+ (R ), and let E, M ⊆ R be open and Lips-
+                                            d
+chitz bounded such that supp(q) ⊆ E ∪ M , R \ (E ∪ M ) is connected, and E ∩ M = ∅.
+Assume furthermore that there is a connected subset Γ ⊆ ∂E \ M that is relatively
+open and C 1,1 smooth.
+     Then for any finite dimensional subspace V ⊆ L2 (S d−1 ) there exists a sequence
+(gm )m∈N ⊆ V ⊥ such that
+  Z                                Z
+              2
+                                                            
+      |uq,gm | dx → ∞      and          |uq,gm |2 + |uigm |2 dx → 0    as m → ∞ ,
+    E                                      M
+                      1
+where uigm , uq,gm ∈ Hloc (Rd ) are given by (2.8a)–(2.8b) in [3] with g = gm .
+    The proof of Theorem 2.1 relies on the following three lemmas.
+    Lemma 2.2. Suppose that q ∈ L∞     d        2
+                                 0,+ (R ), let n = 1 + q, and assume that D ⊆ R
+                                                                                d
+
+is open and bounded. We define
+
+                         Lq,D : L2 (S d−1 ) → H 1 (D) ,     g 7→ uq,g |D ,
+
+    Institut für Angewandte und Numerische Mathematik, Karlsruher Institut für Technologie,
+76049 Karlsruhe, Germany (roland.griesmaier@kit.edu).
+    Institut für Mathematik, Universität Frankfurt, 60325 Frankfurt am Main, Germany (har-
+rach@math.uni-frankfurt.de).
+
+  This is a preprint version of an article that is accepted for publication in SIAM J. Appl. Math.
+2                          R. GRIESMAIER AND B. HARRACH
+
+                 1
+where uq,g ∈ Hloc  (Rd ) is given by (2.8b) in [3]. Then Lq,D is a linear operator and
+its adjoint is given by
+
+                      L∗q,D : H 1 (D)∗ → L2 (S d−1 ) ,    f 7→ Sq∗ w∞ ,
+
+where H 1 (D)∗ is the dual of H 1 (D), Sq∗ denotes the adjoint of the scattering operator
+from (2.7) in [3], and w∞ ∈ L2 (S d−1 ) is the far field pattern of the radiating solution
+      1
+w ∈ Hloc (Rd ) to
+
+(2.1)                       ∆w + k 2 n2 w = −f            in Rd .
+
+   Proof. This follows from the same arguments that have been used in the proof of
+Lemma 4.2 in [3].
+    Lemma 2.3. Suppose that q ∈ L∞       d                  d
+                                  0,+ (R ), and let E, M ⊆ R be open and Lipschitz
+                                        d
+bounded such that supp(q) ⊆ E ∪ M , R \ (E ∪ M ) is connected, and E ∩ M = ∅.
+Assume furthermore that there is a connected subset Γ ⊆ ∂E \ M that is relatively
+open and C 1,1 smooth. Then,
+                                                                 
+                             R(L∗q,E ) 6⊆ R L∗q,M        L∗0,M
+
+and there exists an infinite dimensional subspace Z ⊆ R(L∗q,E ) such that
+                                                   
+                            Z ∩ R L∗q,M      L∗0,M = {0} .
+                                                  
+    Proof. Let h ∈ R(L∗q,E ) ∩ R L∗q,M L∗0,M . Then Lemma 2.2 shows that there
+exist fq,E ∈ H 1 (E)∗ and fq,M , f0,M ∈ H 1 (M )∗ such that the far field patterns
+  ∞     ∞      ∞                                                    1
+wq,E , wq,M , w0,M of the radiating solutions wq,E , wq,M , w0,M ∈ Hloc (Rd ) to
+
+                ∆wq,E + k 2 (1 + q)wq,E = −fq,E                       in Rd ,
+               ∆wq,M + k 2 (1 + q)wq,M = −fq,M                        in Rd ,
+                      ∆w0,M + k 2 w0,M = −f0,M                        in Rd ,
+
+satisfy
+
+                           h = Sq∗ wq,E
+                                    ∞      ∞
+                                        = w0,M + Sq∗ wq,M
+                                                      ∞
+                                                          .
+
+Here we used that S0 is the identity operator. Accordingly, using the definition of the
+scattering operator in (2.7) of [3], we find that
+                          ∞      ∞         ∞
+                     0 = wq,E − wq,M − Sq w0,M
+                           ∞      ∞      ∞
+                        = wq,E − wq,M − w0,M − 2ik|Cd |2 Fq w0,M
+                                                             ∞
+
+                           ∞       ∞      ∞
+                        = wq,E − (wq,M + w0,M + vq∞ ) ,
+
+where vq∞ is the far field of a radiating solution vq ∈ Hloc
+                                                         1
+                                                             (Rd ) to
+
+                           ∆vq + k 2 (1 + q)vq = 0         in Rd .
+
+Since supp(q) ⊆ E ∪ M and Rd \ (E ∪ M ) is connected, Rellich’s lemma and unique
+continuation guarantee that
+
+(2.2)            wq,E − (wq,M + w0,M + vq ) = 0            in Rd \ (E ∪ M )
+                        MONOTONICITY IN INVERSE MEDIUM SCATTERING                              3
+
+(cf., e.g., [2, Thm. 2.14]).
+     Next we discuss the regularity of the traces of wq,E and wq,M + w0,M + vq at
+the boundary segment Γ ⊆ ∂E \ M . W.l.o.g. we may assume that Γ is bounded
+away from M . Since supp(fq,M + f0,M ) ⊆ M , interior regularity results (see, e.g.,
+                                                      3
+[7, Thm. 4.18]) show that (wq,M + w0,M + vq ) Γ ∈ H 2 (Γ). Thus (2.2) implies that
+        +    3
+wq,E Γ ∈ H 2 (Γ) as well.
+     On the other hand, let He 12 (Γ) be the closure of D(Γ) in H 12 (Γ) (see, e.g., [7, p. 99]).
+                                                                                     
+We will construct sources f ∈ H 1 (E)∗ such that L∗q,E f 6∈ R L∗q,M L∗0,M . Given
+any g ∈ He 12 (Γ), we denote by e        1
+                                  g ∈ H 2 (∂E) its extension to ∂E by zero. Accordingly,
+let u+ ∈ Hloc
+            1
+               (Rd \ E) be the radiating solution to the exterior Dirichlet problem
+
+(2.3)            ∆u+ + k 2 n2 u+ = 0       in Rd \ E ,        u+ = e
+                                                                   g           on ∂E .
+
+Similarly, we define u− ∈ H 1 (E) as the solution to the interior Dirichlet problem
+
+                            ∆u− = 0 in E ,           u− = ge      on ∂E .
+
+Therewith we introduce u ∈ L2loc (Rd ) by
+                                     (
+                                       u−           in E ,
+                              u :=
+                                       u+           in Rd \ E ,
+
+and f ∈ H 1 (E)∗ by
+                                                     ∂u +       ∂u − 
+                            f := −k 2 n2 u− − γ ∗            −          ,
+                                                     ∂ν ∂E       ∂ν ∂E
+                 − 21
+where γ ∗ : H (∂E) → H 1 (E)∗ denotes the adjoint of the interior trace operator
+                1
+γ : H 1 (E) → H 2 (∂E). Then u ∈ Hloc
+                                  1
+                                      (Rd ) (see, e.g., [8, Lmm. 5.3]), and
+
+                                  ∆u + k 2 n2 u = −f         in Rd
+
+(see, e.g., [7, Lmm. 6.9]). Accordingly, L∗q,E f = Sq∗ u∞ , where u∞ ∈ L2 (S d−1 )
+coincides with the far field of the radiating solution u+ to the exterior Dirichlet
+                            3
+problem (2.3). If ge 6∈ H 2 (∂E), then our regularity considerations above show that
+  ∗             ∗       ∗
+Lq,E f 6∈ R Lq,M L0,M .
+    Now let X ⊆ H    e 12 (Γ) be an infinite dimensional subspace of H e 21 (Γ) such that
+        3
+X ∩ H 2 (Γ) = {0} (e.g., the subspace of piecewise linear functions on Γ that vanish
+                                                                    1
+on ∂Γ as considered in the proof of Lemma 4.6 in [1]). Let GE : H 2 (Γ) → L2 (S d−1 ) be
+                                 1
+the operator that maps g ∈ H 2 (Γ) to the far field pattern of the radiating solution u+
+                         1
+of (2.3), where ge ∈ H 2 (∂E) is again the extension of g to ∂E by zero. Then GE is
+one-to-one (see, e.g., [1, Thm. 3.2]), and thus Z := Sq∗ GE (X) is infinite dimensional.
+Furthermore, we have just shown that
+                                                                          
+                 Z ⊆ R(L∗q,E )       and      Z ∩ R L∗q,M         L∗0,M        = {0} .
+
+
+    In the next lemma we quote a special case of Lemma 2.5 in [6].
+4                            R. GRIESMAIER AND B. HARRACH
+
+
+    Lemma 2.4. Let X, Y and Z be Hilbert spaces, and let A : X → Y and B : X → Z
+be bounded linear operators. Then,
+
+        ∃C > 0 : kAxk ≤ CkBxk        ∀x ∈ X            if and only if       R(A∗ ) ⊆ R(B ∗ ) .
+
+      Now we give the proof of Theorem 2.1.
+    Proof of Theorem 2.1. Let V ⊆ L2 (S d−1 ) be a finite dimensional subspace. We
+denote by PV : L2 (S d−1 ) → L2 (S d−1 ) the orthogonal projection on V . Combining
+Lemma 2.3 with a simple dimensionality argument (see [5, Lmm. 4.7]) shows that
+                                                                              
+                 Z 6⊆ R L∗q,M      L∗0,M        + V = R( L∗q,M      L∗0,M     PV ) ,
+
+where Z ⊆ R(L∗q,E ) denotes the subspace in Lemma 2.3. Thus,
+                                                                                 
+             R(L∗q,E ) 6⊆ R L∗q,M     L∗0,M          + V = R( L∗q,M     L∗0,M    PV ) ,
+
+and accordingly Lemma 2.4 implies that there is no constant C > 0 such that
+                                   
+                               Lq,M       2
+       kLq,E gk2L2 (E) ≤ C 2 L0,M  g
+                                PV        L2 (M)×L2 (M)×L2 (S d−1 )
+                                                                                    
+                       = C 2 kLq,M gk2L2 (M) + kL0,M gk2L2 (M) + kPV gk2L2 (S d−1 )
+
+for all g ∈ L2 (S d−1 ). Hence, there exists as sequence (e
+                                                          gm )m∈N ⊆ L2 (S d−1 ) such that
+
+                                                 kLq,E e
+                                                       gm kL2 (E) → ∞ ,
+        kLq,M gem kL2 (M) + kL0,M gem kL2 (M) + kPV e
+                                                    gm kL2 (S d−1 ) → 0          as m → ∞ .
+
+Setting gm := gem − PV gem ∈ V ⊥ ⊆ L2 (S d−1 ) for any m ∈ N, we finally obtain
+
+    kLq,E gm kL2 (E) ≥ kLq,E gem kL2 (E) − kLq,E kkPV gem kL2 (S d−1 ) → ∞             as m → ∞ ,
+
+and
+
+    kLq,M gm kL2 (M) + kL0,M gm kL2 (M) ≤ kLq,M e
+                                                gm kL2 (M) + kL0,M gem kL2 (M)
+                         + (kLq,M k + kL0,M k)kPV e
+                                                  gm kL2 (S d−1 ) → 0    as m → ∞ .
+
+Since Lq,E gm = uq,gm |E , Lq,M gm = uq,gm |M , and L0,M gm = uigm |M , this ends the
+proof.
+      3. Correction of the statement and of the proof of Theorem 5.3 in [3].
+     Theorem 3.1. Let B, D ⊆ Rd be open and Lipschitz bounded such that ∂D is
+piecewise C 1,1 smooth, and Rd \ B as well as Rd \ D are connected. Let q ∈ L∞     d
+                                                                             0,+ (R )
+with supp(q) = D, and suppose that −1 < qmin ≤ q ≤ qmax < ∞ a.e. on D for some
+constants qmin , qmax ∈ R.
+     Furthermore, we assume that for any point x ∈ ∂D on the boundary of D, there
+exists a connected unbounded neighborhood O ⊆ Rd of x such that, for E := O ∩ D,
+
+(3.1)                  q|E ≥ qmin,E > 0           or      q|E ≤ qmax,E < 0
+
+for some constants qmin,E , qmax,E ∈ R.
+                 MONOTONICITY IN INVERSE MEDIUM SCATTERING                               5
+
+    (a) If D ⊆ B, then there exists a constant C > 0 such that
+
+        αTB ≤fin Re(Fq ) ≤fin βTB       for all α ≤ min{0, qmin} , β ≥ max{0, Cqmax } .
+
+    (b) If D 6⊆ B, then
+
+         αTB 6≤fin Re(Fq )   for any α ∈ R       or   Re(Fq ) 6≤fin βTB    for any β ∈ R .
+
+     Remark 3.2. The assumptions on B and D as well as the local definiteness as-
+sumption (3.1) in Theorem 3.1 are stronger than in the original version of Theorem 5.3
+in [3].                                                                             ♦
+    Proof of Theorem 3.1. If D ⊆ B, then Corollary 3.4 and Theorem 4.5 in [3] with
+q1 = 0 and q2 = q show that there exists a constant C > 0 and a finite dimensional
+subspace V ⊆ L2 (S d−1 ) such that, for all g ∈ V ⊥ and any β ≥ max{0, Cqmax },
+             Z                      Z                        Z
+                                    2            2        2
+          Re         g Fq g ds ≤ k       q|uq,g | dx ≤ k qmax     |uq,g |2 dx
+               S d−1                   D                        D
+                                             Z                  Z
+                                    2              i 2       2
+                                ≤ k Cqmax        |ug | dx ≤ k β    |uig |2 dx .
+                                                 D                 B
+
+    Similarly, Theorem 3.2 in [3] with q1 = 0 and q2 = q shows that there exists
+a finite dimensional subspace V ⊆ L2 (S d−1 ) such that, for all g ∈ V ⊥ and any
+α ≤ min{0, qmin },
+     Z                    Z                     Z                 Z
+                          2       i 2       2          i 2        2
+ Re         g Fq g ds ≥ k      q|ug | dx ≥ k qmin    |ug | dx ≥ k α    |uig |2 dx ,
+       S d−1                   D                         D                   B
+
+and part (a) is proven.
+    We prove part (b) by contradiction. Since D 6⊆ B, U := D \ B is not empty, and
+there exists x ∈ U ∩∂D as well as a connected unbounded open neighborhood O ⊆ Rd
+of x with O ∩ D ⊆ U and O ∩ B = ∅, such that (3.1) is satisfied with E := O ∩ D.
+Furthermore, let R > 0 be large enough such that B, D ⊆ BR (0). Without loss of
+generality we assume that O ∩ BR (0), and BR (0) \ O are connected.
+    We first assume that q|E ≥ qmin,E > 0, and that Re(Fq ) ≤fin βTB for some β ∈ R.
+Using the monotonicity relation (3.1) in Theorem 3.2 of [3] with q1 = 0 and q2 = q,
+we find that there exists a finite dimensional subspace V ⊆ L2 (S d−1 ) such that, for
+any g ∈ V ⊥ ,
+              Z                                        Z
+                                                     2
+         0 ≥          g(Re(Fq )g − βTB g) ds ≥ k                (q − βχB )|uig |2 dx
+                S d−1                                    BR (0)
+                  Z                                     Z
+           = k2             (q − βχB )|uig |2 dx + k 2             (q − βχB )|uig |2 dx
+                   BR (0)\O                              BR (0)∩O
+                                      Z                                  Z
+           ≥ −k 2 (kqkL∞ (Rd ) + |β|)            |uig |2 dx + k 2 qmin,E     |uig |2 dx .
+                                      BR (0)\O                         E
+
+
+However, this contradicts Theorem 4.1 in [3] with B = E, D = BR (0) \ O, and q = 0,
+which guarantees the existence of a sequence (gm )m∈N ⊆ V ⊥ with
+      Z                               Z
+           i   2
+         |ugm | dx → ∞       and               |uigm |2 dx → 0   as m → ∞ .
+        E                                BR (0)\O
+6                            R. GRIESMAIER AND B. HARRACH
+
+
+Consequently, Re(Fq ) 6≤fin βTB for all β ∈ R.
+    On the other hand, if q|E ≤ qmax,E < 0, and if αTB ≤fin Re(Fq ) for some α ∈ R,
+then the monotonicity relation (3.3) in Corollary 3.4 of [3] with q1 = 0 and q2 = q
+shows that there exists a finite dimensional subspace V ⊆ L2 (S d−1 ) such that, for
+any g ∈ V ⊥ ,
+      Z                                      Z
+                                           2
+ 0 ≤          g(Re(Fq )g − αTB g) ds ≤ k             (q|uq,g |2 − αχB |uig |2 ) dx
+       S d−1                                  BR (0)
+         Z                                          Z
+       2                    2        i 2          2
+   = k             (q|uq,g | − αχB |ug | ) dx + k               (q|uq,g |2 − αχB |uig |2 ) dx
+          BR (0)\O                                    BR (0)∩O
+               Z                            Z                                   Z
+       2                       2       2                 i 2         2
+   ≤ k qmax             |uq,g | dx + k |α|             |ug | dx + k qmax,E         |uq,g |2 dx .
+                 BR (0)\O                       BR (0)\O                          E
+
+
+Let M := BR (0) \ O. Since ∂D is piecewise C 1,1 smooth, there is a connected subset
+Γ ⊆ ∂E \ M that is relatively open and C 1,1 smooth. Applying Theorem 2.1 we find
+that there exists a sequence (gm )m∈N ⊆ V ⊥ such that
+ Z                                 Z
+    |uq,gm |2 dx → ∞      and              |uq,gm |2 + |uigm |2 dx → 0  as m → ∞ .
+    E                                   BR (0)\O
+
+However, since qmax,E < 0, this gives a contradiction. Consequently, αTB 6≤fin Re(Fq )
+for all α ∈ R, which ends the proof of part (b).
+
+                                         REFERENCES
+
+[1] A. Albicker and R. Griesmaier. Monotonicity in inverse obstacle scattering on unbounded do-
+        mains. Inverse Problems, 36(8):085014, 27, 2020.
+[2] D. Colton and R. Kress. Inverse acoustic and electromagnetic scattering theory. Springer, New
+        York, third edition, 2013.
+[3] R. Griesmaier and B. Harrach. Monotonicity in inverse medium scattering on unbounded do-
+        mains. SIAM J. Appl. Math., 78(5):2533–2557, 2018.
+[4] B. Harrach and Y.-H. Lin. Monotonicity-based inversion of the fractional Schrödinger equation
+        II. General potentials and stability. SIAM Journal on Mathematical Analysis, 52(1):402–436,
+        2020.
+[5] B. Harrach, V. Pohjola, and M. Salo. Monotonicity and local uniqueness for the Helmholtz
+        equation. Anal. PDE, 12(7):1741–1771, 2019.
+[6] B. Harrach and M. Ullrich. Monotonicity-based shape reconstruction in electrical impedance
+        tomography. SIAM J. Math. Anal., 45(6):3382–3403, 2013.
+[7] W. McLean. Strongly elliptic systems and boundary integral equations. Cambridge University
+        Press, Cambridge, 2000.
+[8] P. Monk. Finite element methods for Maxwell’s equations. Numerical Mathematics and Scientific
+        Computation. Oxford University Press, New York, 2003.
+

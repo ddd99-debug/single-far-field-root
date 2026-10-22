@@ -1,0 +1,1318 @@
+                                                    Dirichlet-to-Neumann operator for the Helmholtz
+                                                   problem with general wavenumbers on the n-sphere
+                                                                     Benedikt Gräßle∗                 Stefan A. Sauter∗
+arXiv:2503.18837v3 [math.AP] 19 Jun 2026
+
+
+
+
+                                                                                            Abstract
+                                                       This paper considers the Helmholtz problem in the exterior of a ball with Dirich-
+                                                   let boundary conditions and radiation conditions imposed at infinity. The differential
+                                                   Helmholtz operator depends on the complex wavenumber with non-negative real part
+                                                   and is formulated for general spatial dimensions. We prove wavenumber explicit con-
+                                                   tinuity estimates of the corresponding Dirichlet-to-Neumann (DtN) operator which do
+                                                   not deteriorate as the complex wavenumber tends to zero.
+                                                       The exterior Helmholtz problem can be equivalently reformulated on a bounded
+                                                   domain with DtN boundary conditions on the artificial boundary of a ball. We derive
+                                                   wavenumber independent trace and Friedrichs-type inequalities for the solution space in
+                                                   wavenumber-indexed norms.
+
+                                           Keywords: Helmholtz equation, exterior problem, Dirichlet-to-Neumann, Sommerfeld radi-
+                                           ation
+                                           AMS Classification: 31B10, 35J05, 47G10
+
+
+                                           1       Introduction
+                                           Acoustic scattering problems modelled by the Helmholtz equation are fundamental for the
+                                           understanding of acoustic wave propagation and the design of efficient numerical methods. In
+                                           many real-world applications such as design of antennas, radar detection, ultrasound imaging,
+                                           and seismic wave analysis, the computational domain is the unbounded exterior of a bounded
+                                           scatterer or of an emitting source. This unboundedness presents additional challenges in both
+                                           theoretical analysis and the design of effective solution methods.
+                                               A popular approach to address this difficulty is to introduce a sufficiently large ball that
+                                           contains the compact, possibly, non-homogeneous material and the support of a compactly
+                                           supported source term. The boundary of this ball serves as an artificial boundary to the
+                                           original exterior problem, restricting the Helmholtz equation to its interior. The key idea is
+                                           to impose transparent boundary conditions on the artificial boundary such that a solution to
+                                           the original problem (restricted to the interior of the ball) coincides with the solution on the
+                                           finite domain, cf. [5, 7, 9, 10, 12, 15, 18] to only name a few.
+                                               This approach relies on the well-posedness of the unbounded problem, which, for exterior
+                                           problems, requires appropriate conditions towards infinity, such as the Sommerfeld radiation
+                                               ∗
+                                               Institut für Mathematik, Universität Zürich, Winterthurerstr. 190, CH-8057 Zürich, Switzerland
+                                           ({benedikt.graessle, stas}@math.uzh.ch).
+
+
+                                                                                                 1
+condition [16]. Under such conditions, the solution to the homogeneous Helmholtz problem in
+the exterior of the ball is uniquely determined by its Dirichlet data on the artificial boundary.
+The Dirichlet-to-Neumann (DtN) operator maps a given Dirichlet trace to the normal deriva-
+tive of the corresponding unique solution at the artificial boundary. The transparent boundary
+condition — also called DtN boundary condition — on the artificial boundary requires the
+Dirichlet and Neumann traces of the truncated solution to match those of the original solu-
+tion, which are expressed by the DtN operator. In this way, the DtN operator allows one to
+trade a finite computational domain for an additional boundary condition.
+    The theoretical justification and practical implementation of this approach require a thor-
+ough understanding of the involved DtN operator. In particular, for the numerical discretiza-
+tion of scattering problems, it is crucial to understand the explicit behaviour with respect to
+the wavenumber of the arising operators. Although the Fredholm theory in combination with
+(variants of) the unique continuation principle is a potent tool to establish well-posedness of
+acoustic problems, wavenumber explicit estimates require more refined analytical techniques.
+Among them are subtle definiteness (sign) properties of the real and imaginary part of the
+DtN operator [7, 9, 14, 18]. However, these properties have only been established for purely
+imaginary wavenumbers in n = 2, 3 dimensions [2, 14, 15], which prevents a unified the-
+ory for general complex wavenumbers: Existing results on Helmholtz problem based on the
+DtN approach are typically restricted to purely imaginary wavenumbers for n ∈ {2, 3}, see,
+e.g., [7, 18] for recent developments on general coefficient Helmholtz problems.
+    To close this gap, this paper presents a unified mathematical analysis of spherical DtN
+operators for Helmholtz problems with general wavenumbers in any spatial dimension and
+provides a clearer mathematical understanding of the important definiteness characteristics of
+the DtN operator. In particular, our results enable a unified analysis of generalised boundary
+layer operators for Helmholtz problems with general coefficients and wavenumbers for n ≥ 2
+dimensions in [9]. The new insights also facilitate an improved tuning of control parameters in
+numerical methods depending on the real and imaginary part of the wavenumber such as [1]
+in future research.
+Main results and further contributions.
+    a) The wavenumber-dependent DtN operator admits an explicit Fourier series represen-
+tation in terms of eigenfunctions of the Laplace-Beltrami operator and Bessel functions. A
+careful wavenumber-explicit control of the Fourier series coefficients enables sharp bounds
+on the real and imaginary part of the DtN operator for general wavenumbers and spatial
+dimensions. Our results extend the existing theory for purely imaginary wavenumbers, re-
+fining the bounds in [14, Sec. 3] for two dimensions and recovering the classical results [15,
+Eqn. (2.6.23)–(2.6.24)] for three dimensions.
+    b) The solution space of the Helmholtz equation in the truncated domain with transparent
+(DtN) boundary conditions on the artificial boundary satisfies a novel Friedrichs-type inequal-
+ity in n ≥ 3 dimensions. This enables wavenumber-explicit Sobolev and trace estimates in
+the natural weighted norms which do not deteriorate for small complex wavenumbers with
+non-negative real part. These estimates are the key to an explicit characterisation of the
+natural weighted trace norm for Helmholtz problems on exterior domains in [8, Thm. 3.4].
+    c) The enforced condition towards infinity affects the definition of the solution operator for
+the exterior Dirichlet Helmholtz problem, whose normal derivative defines the DtN operator.
+We discuss various types of radiation conditions and derive the well-posedness of the Helmholtz
+problem in the exterior of a ball with Dirichlet conditions on its boundary. This extends the
+
+
+                                                2
+results developed in [13] as well as the well-posedness results for the DtN operator in [3].
+   We expect that these results in the field of applied analysis can be useful for analysing
+numerical discretization methods for problems with transparent boundary conditions or ap-
+proximations thereof.
+Outline. Section 2 introduces the notation for the geometric setting and corresponding
+Sobolev spaces as well as some standard trace estimates.
+    Section 3 presents the exterior Helmholtz problem with Dirichlet boundary conditions and
+discusses the popular choices of the radiation conditions towards infinity. The well-posedness
+of the resulting exterior problems is established by Proposition 3.2. Its proof follows mainly the
+theory developed in [13] and is postponed to the appendix. Theorem 3.4 states the important
+definiteness properties of the DtN operator with sharp bounds on its real and imaginary
+parts. The Friedrichs-type inequality described in b) is formulated in Theorem 3.5 and leads
+in Corollary 3.6 to the announced wavenumber-explicit Sobolev and trace estimates.
+    Section 4 introduces series expansions of the DtN operators for the different radiation con-
+ditions. Sharp wavenumber-explicit estimates of the series coefficients for non-zero wavenum-
+bers are formulated as Theorem 4.1 and proved in Subsection 4.2. The special case of
+wavenumber zero (i.e., the Laplacian) requires extra care and is analysed in Subsection 4.3.
+This paper concludes with the proofs of Theorems 3.4 and 3.5 in Subsection 4.4.
+
+
+2         Preliminaries
+The set of natural numbers is denoted by N := {1, 2, . . . } and we write N0 := N ∪ {0}. The
+following subset of the complex numbers will be needed:
+
+              C>0 := {z ∈ C | Re z > 0},           C≥0 := {z ∈ C | Re z ≥ 0},        C•≥0 := C≥0 \{0}.
+
+   The physical problem is formulated in Rn for general dimension n ∈ {2, 3, . . .}. We consider
+Lipschitz domains ω ⊂ Rn which are open and connected (not necessarily bounded) sets whose
+boundary is compact and locally the graph of a Lipschitz function [13, Def. 3.28]. The classical
+Lebesgue and Sobolev spaces on ω are denoted by L2 (ω) and H κ (ω) with norms ∥·∥L2 (ω) and
+                                        κ
+∥·∥H κ (ω) . For κ ≥ 0, the space Hloc    (ω) is given by all distributions v on the compactly
+                           n                              ∞
+supported (relative to R ) and smooth functions Ccomp          (ω) such that φv ∈ H κ (ω) for all
+        ∞
+φ ∈ Ccomp    (ω). For the definition of Sobolev spaces H κ (Γ) on (n − 1)-dimensional Lipschitz
+hypersurfaces Γ and their norm ∥·∥H κ (Γ) we refer, e.g., to [13, pp. 96–99]. The duality-pairing
+that extends the bilinear version of the L2 (Γ) scalar product is denoted by ⟨•, •⟩Γ and satisfies
+                                      Z
+                           ⟨g, h⟩Γ = g h ds         for all g, h ∈ L2 (Γ).
+                                               Γ
+
+        We define wavenumber-indexed norms1 for s ∈ C≥0 by
+                                q
+                ∥v∥H 1 (ω),s := ∥∇v∥2L2 (ω) + |s|2 ∥v∥2L2 (ω)                  for all v ∈ H 1 (ω),      (2.1)
+                                q
+               ∥g∥H 1/2 (Γ),s := ∥g∥2H 1/2 (Γ) + |s|∥g∥2L2 (Γ)                 for all g ∈ H 1/2 (Γ).    (2.2)
+    1
+        For s = 0, the quantity ∥v∥H 1 (ω),0 = ∥∇v∥L2 (ω) is only a seminorm in H 1 (ω).
+
+
+
+                                                           3
+An immediate consequence is the estimate ∥ • ∥H 1/2 (Γ) ≤ ∥ • ∥H 1/2 (Γ),s . The space H 1 (ω, ∆) :=
+{u ∈ H 1 (ω) | ∆u ∈ L2 (ω)} is equipped with the (semi-)norms
+                            q
+            ∥v∥H 1 (ω,∆) := ∥v∥2H 1 (ω) + ∥∆v∥2L2 (ω)          for all v ∈ H 1 (ω, ∆),
+                            q
+             |v|H 1 (ω,∆) := ∥∇v∥2L2 (ω) + ∥∆v∥2L2 (ω)         for all v ∈ H 1 (ω, ∆).
+
+It is well-known that the outer unit normal n(x) ∈ S1 of the Lipschitz domain ω ⊂ Rn exists
+for almost every x ∈ ∂ω. The classical normal derivative ∂/∂n : ω → Γ on some relatively
+open connectivity component Γ ⊂ ∂ω of the boundary can be continuously extended to a
+continuous mapping γ1 : H 1 (ω, ∆) → H −1/2 (Γ) with
+
+                       ∥γ1 v∥H −1/2 (Γ) ≤ Cω,1 |v|H 1 (ω,∆)   for all v ∈ H 1 (ω, ∆).               (2.3)
+
+Also the following standard and multiplicative trace estimates are well known:
+                                                                1/2      1/2
+ ∥v∥H 1/2 (Γ) ≤ Cω,0 ∥v∥H 1 (ω)   and ∥v∥L2 (Γ) ≤ Cω,0 ∥v∥L2 (ω) ∥v∥H 1 (ω)     for all v ∈ H 1 (ω). (2.4)
+
+We define the Hilbert space H 1 (ω, Γ) as the completion of H 1 (ω, ∆) with respect to the norm
+                                         q
+                          ∥•∥H 1 (ω,Γ) := ∥•∥2H 1 (ω) + ∥γ1 •∥2H −1/2 (Γ)
+
+and note that γ1 : H 1 (ω, Γ) → H −1/2 (Γ) is continuous by construction. The space L(H1 ; H2 )
+of continuous linear maps A : H1 → H2 between Hilbert spaces H1 and H2 is equipped with
+the operator norm topology. An operator sequence {An }n∈N ⊂ L(H1 ; H2 ) converges strongly
+to A ∈ L(H1 ; H2 ) as n → ∞, if and only if An x → Ax converges in the H2 -norm for every
+x ∈ H1 . A map A : D ⊂ C → L(H1 ; H2 ) is strongly continuous, if and only if A(s) converges
+                                                                         1
+strongly to A(s0 ) for all s, s0 ∈ D as s → s0 . For the Fréchet space Hloc (ω), we set
+              1                      1                                           ∞
+      L(H1 ; Hloc (ω)) := {A : H1 → Hloc (ω) | φA ∈ L(H1 ; H 1 (ω)) for all φ ∈ Ccomp (ω)}.
+
+    Let BR ⊂ Rn denote the open ball of radius R > 0 at the origin. The outer unit normal
+vector x/∥x∥ on the boundary SR = ∂BR points into the unbounded complement BR+ :=
+Rn \ BR of BR and its derivative in this direction is denoted by ∂r . The notation | • | is
+context-sensitive and may refer to the Lebesgue measure |ω| of a bounded measurable n-
+dimensional set ω ⊂ Rn , the surface measure |Γ| of an (n − 1)-dimensional manifold Γ ⊂ Rn ,
+and the cardinality |J| of a countable set J.
+
+                                                               BR+ with ∆u + s2 u = 0 in a
+                                                             1
+                                                                  
+Remark 2.1. Let s ∈ C≥0 . Note that any function u ∈ Hloc
+bounded neighborhood ω of SR in BR+ satisfies u|ω ∈ H 1 (ω, ∆) and the normal derivative ∂r u
+of u on SR is well defined in H −1/2 (SR ).
+
+
+3     The Dirichlet-to-Neumann operator on a sphere
+This section discusses the well-posedness of the Dirichlet Helmholtz problem on the exterior
+of the ball BR and the properties of the associated Dirichlet-to-Neumann operator (DtN) on
+the sphere SR .
+
+
+                                                      4
+3.1     The Dirichlet Helmholtz problem on the exterior of a ball
+Let s ∈ C≥0 denote the wavenumber and consider the exterior Dirichlet Helmholtz problem
+
+                                          −∆u + s2 u = 0 in BR+ = R \ BR ,
+                                        
+                     1   +
+                           
+          find u ∈ Hloc BR   such that                                              (3.1)
+                                                    u = g on SR = ∂BR .
+
+These equations can be closed by prescribing the behaviour of u by some conditions towards
+infinity (denoted by ICs ). These conditions are by no means unique; the first version is given
+by (3.2a), (3.2b) and denoted by ICstrong
+                                     s
+                                             
+                             |u(rξ)| ≤ Crµ
+                  ∂u                              as r → ∞ uniformly in ξ ∈ S1 .         (3.2a)
+                  ∂r
+                     (rξ) + su(rξ) ≤ Crµ−1
+
+The rate µ depends on the spatial dimension n and the wavenumber s :
+
+                                              if s ∈ C•≥0 ,
+                                      1−n
+                                µ :=    2                                                            (3.2b)
+                                       2 − n if s = 0.
+
+Remark 3.1 (infinity conditions). There exist alternative conditions towards infinity in the
+literature2 .
+
+   1. Condition ICGreen
+                  s     is
+
+       (a) for s ∈ C•≥0 given by
+
+                           lim r(n−1)/2 (∂r u(rξ) + su(rξ)) = 0      uniformly in ξ ∈ S1 ,            (3.3)
+                           r→∞
+
+
+       (b) for s = 0 and
+              i. n ≥ 3 given by
+
+                                  |u(rξ)| ≤ Cr2−n        as r → ∞ uniformly in ξ ∈ S1 ,
+
+             ii. n = 2 given by
+
+                     ∃b ∈ R       u(rξ) − b log r ≤ Cr−1       as r → ∞ uniformly in ξ ∈ S1 .         (3.4)
+
+   2. Condition ICisom
+                   s   is the same as condition ICGreen
+                                                  s     for s ∈ C≥0 and (s, n) ̸= (0, 2) while
+                                       isom
+      for s = 0 and n = 2, condition IC0 is given by
+
+                               |u(rξ)| ≤ C     as r → ∞ uniformly in ξ ⊂ S1 .
+
+   In the following proposition we state the well-posedness of these exterior Dirichlet prob-
+lems. We say that problem (3.1) is well posed for ICs , if the corresponding solution operator
+SD ∈ L(H 1/2 (SR ); Hloc
+                      1
+                         (BR+ )) that assigns each Dirichlet data g ∈ H 1/2 (SR ) the unique solution
+         1
+SD g ∈ Hloc (BR+ ) with ICs to (3.1), is well-defined and continuous.
+Proposition 3.2 (well-posedness).
+   2
+    The superscript “Green” indicates that for ICGreen
+                                                 s     a Green’s representation theorem holds under certain
+assumptions while the superscript “isom” indicates that these conditions always lead to well-posed problems.
+
+
+                                                     5
+  1. Let s ∈ C•≥0 .
+
+       (a) Problem (3.1) with ICGreen
+                                s      is well posed with a continuous solution operator denoted
+           by SD (s) ∈ L(H (SR ); Hloc (BR+ )).
+                          1/2         1
+
+       (b) For any g ∈ H 1/2 (Γ) the solution SD (s)g also satisfies the stronger condition
+           ICstrong
+             s      . Hence (3.1) with ICstrong
+                                         s      is well posed with the solution operator SD (s).
+
+  2. Let s = 0.
+
+       (a) Then problem (3.1) with ICstrong
+                                        0     is well posed with a continuous solution operator
+           denoted by SD (0) ∈ L(H 1/2 (SR ); Hloc
+                                                1
+                                                   (BR+ )).
+       (b) Let s = 0 and n = 2. If and only if R ̸= 1, the problem (3.1) with ICGreen
+                                                                                0     is well
+                                                                 log
+           posed with a continuous solution operator denoted by SD ∈ L(H (SR ); Hloc (BR+ )).
+                                                                         1/2        1
+
+
+   Major part of the proof of Proposition 3.2 given in the appendix is a combination of results
+which are worked out in [13] in more generality.
+
+Remark 3.3 (Lipschitz domains). The results from Proposition 3.2 generalise to Dirichlet
+Helmholtz problems on the exterior of general bounded Lipschitz domains with the results
+in [13]. In this case, the condition R ̸= 1 for the Laplace case in n = 2 dimensions in
+Proposition 3.2.2b has to be replaced by the condition that the logarithmic capacity CapΓ
+defined in [13, p. 264] does not equal one, i.e., CapΓ ̸= 1.
+
+3.2    The DtN operator for the Helmholtz problem on a sphere
+The solution operators for the exterior Dirichlet Helmholtz problems from Proposition 3.2
+define the Dirichlet-to-Neumann operator. Recall that the normal derivative ∂r at SR is well
+defined for any solution to (3.1) by Remark 2.1. For any s ∈ C≥0 , the operator DtN(s) :
+H 1/2 (SR ) → H −1/2 (SR ) is given by
+
+                        DtN(s)g := ∂r SD (s)g       for all g ∈ H 1/2 (SR ).
+
+In the special case s = 0 and R ̸= 1 in n = 2 dimensions, we additionally set
+
+                        DtNlog g := ∂r Slog
+                                         D g      for all g ∈ H 1/2 (SR ).
+
+                       BR+ , we write DtN(s)v for DtN(s) v|SR and analogously for DtN(0).
+                    1
+                                                                   
+For functions v ∈ Hloc
+   The Dirichlet-to-Neumann operators allows us to characterize the solutions to the exterior
+problems stated in Proposition 3.2 by its traces on the sphere SR : For s ∈ C≥0 , their definition
+implies for any Helmholtz-harmonic function u ∈ Hloc  1
+                                                         (BR+ ) (i.e., −∆u + s2 u = 0 in BR+ ) that
+
+   • condition ICstrong
+                 s      holds if and only if its normal derivative satisfies
+
+                         ∂r u = DtN(s)u for s ∈ C≥0 and u = SD (s)(u|SR ),
+
+   • condition ICGreen
+                 0     holds for n = 2, s = 0, and R ̸= 1 if and only if
+
+                               ∂r u = DtNlog (u|SR ) for u = Slog
+                                                              D (u|SR ).
+
+
+                                                6
+    The first main result states the key properties of the DtN operator including bounds on its
+real and imaginary parts, and continuity in the strong operator topology. The symmetry and
+the boundedness, given here in terms of the natural wavenumber-indexed norms, are more
+standard and included with elementary proofs for completeness.
+
+Theorem 3.4 (properties of DtN). The operator DtN(s) ∈ L(H 1/2 (SR ); H −1/2 (SR )) is strongly
+continuous on the wavenumber s ∈ C•≥0 and admits a strongly continuous extension to C≥0 ,
+
+                       DtN(0)g := lim• DtN(s)g               for all g ∈ H 1/2 (SR ).     (3.5)
+                                      s∈C≥0
+                                       s→0
+
+
+Any g, h ∈ H 1/2 (SR ) satisfy
+                                                   D          E
+  (i) DtN(s)g, h S = g, DtN(s)h S                 = g, DtN(s)h  ,
+                     R                        R                       SR
+
+
+ (ii)   DtN(s)g, h S      ≤ C(n)∥g∥H 1/2 (SR ),s ∥h∥H 1/2 (SR ),s ,
+                      R
+
+
+      n−2
+           ∥g∥2L2 (SR ) ≤ − Re ⟨DtN(s)g, g⟩SR ≤ C(n)∥g∥2H 1/2 (SR ),s ,
+                                             
+(iii)
+        2
+ (iv) 0 < ∓ Im ⟨DtN(s)g, g⟩SR ≤ C(n)∥g∥2H 1/2 (SR ),s
+                                
+                                                            whenever ± Im s > 0 and g ̸= 0.
+
+The constant C(n) > 0 exclusively depends on R and the dimension n ≥ 2.
+
+    The second main result is a Friedrichs-type inequality for functions with homogeneous
+DtN boundary conditions on SR in n ≥ 3 dimensions. The proofs of Theorems 3.4 and 3.5
+follow in Subsection 4.4 below based an explicit representation of the DtN(s) operator derived
+in Section 4 in terms of its Fourier coefficients.
+
+Theorem 3.5 (Friedrichs-type inequality). Consider a bounded Lipschitz domain Ω ⊂ Rn in
+n ≥ 3 dimensions such that SR ⊂ ∂Ω is relatively closed in ∂Ω. Any v ∈ H 1 (Ω, SR ) with
+∂r v = DtN(s)v on SR for some s ∈ C≥0 satisfies
+                                     q
+                       ∥v∥L2 (Ω) ≤ CF ∥∇v∥2L2 (Ω) + ∥∂r v∥2H −1/2 (SR ) .          (3.6)
+
+The constant CF > 0 is independent of s and exclusively depends on Ω and R.
+
+   We remark that in n = 2 dimensions, the constants R ⊂ ker DtN(0) lie in the kernel of
+the DtN operator at s = 0 and prevent an estimate of the form (3.6) uniformly in s ∈ C≥0 . A
+corollary for Helmholtz-harmonic functions on a Lipschitz domain Ω concludes this section.
+Recall the constants Cω,0 , Cω,1 , and CF from (2.3)–(2.4) and Theorem 3.5.
+
+Corollary 3.6. Consider a bounded Lipschitz domain Ω ⊂ Rn , n ≥ 3 and let CF be as in
+Theorem 3.5. Any v ∈ H 1 (Ω) with the properties
+
+    (−∆v + s2 v)|ω = 0 for some ω ⊂ Ω such that SR is a relatively closed subset of ∂ω,
+      ∂r v = DtN(s)v   on SR for some s ∈ C≥0
+
+
+
+                                                       7
+satisfies
+                                               n q            o
+                                                        2
+                                ∥v∥L2 (Ω) ≤ max 1, 1 + Cω,1 CF ∥v∥H 1 (Ω),s ,                            (3.7)
+                        ∥v∥H 1/2 (SR ),s ≤ Ctr ∥v∥H 1 (Ω),s .                                            (3.8)
+                          p
+In particular, if |s| ≤ 1/ 2 max{1, Cω,1 CF }, then
+                                                 q
+                                                              2
+                              ∥v∥L2 (Ω) ≤ 2CF 1 + Cω,1          ∥∇v∥L2 (Ω) .                             (3.9)
+
+The constant Ctr > 0 exclusively depends on the trace constants CΩ,0 , Cω,1 as well as on CF .
+Proof. The estimate (3.7) is trivial for |s| ≥ 1 by definition of the norm ∥•∥H 1 (Ω),s . By
+assumption, the connected sphere SR ⊂ ∂ω is relatively closed in ∂ω and thereby with a
+positive distance from ∂ω \ SR . For |s| ≤ 1, Theorem 3.5 and (2.3) provide
+                                  q
+                                               ∥∇v∥2L2 (Ω) + Cω,1 ∥∆v∥2L2 (ω) .
+                                            2
+                                                             2
+                    ∥v∥L2 (Ω) ≤ CF 1 + Cω,1                                            (3.10)
+
+Since ∆v = s2 v in ω and |s|4 ≤ |s|2 , (3.7) follows for |s| ≤ 1 from
+                  q                                                 q
+                          2
+                                   2          2    2    2             2
+   ∥v∥L2 (Ω) ≤ CF   1 + Cω,1 ∥∇v∥L2 (Ω) + Cω,1 |s| ∥v∥L2 (ω) ≤ CF 1 + Cω,1 ∥v∥H 1 (Ω),s .               (3.11)
+
+Let max{1, Cω,1 CF }|s|2 ≤ 1/2 (which implies |s| ≤ 1) and observe from ∆v = s2 v in ω that
+
+                                ∥∆v∥L2 (ω) = |s|2 ∥v∥L2 (ω) ≤ |s|2 ∥v∥L2 (Ω) .                          (3.12)
+
+This and (3.10) establish the estimate (3.9) of the L2 (Ω) norm by
+                                                    (3.12)
+  ∥v∥L2 (Ω) /2 ≤ 1 − |s|2 max{1, Cω,1 CF } ∥v∥L2 (Ω) ≤ ∥v∥L2 (Ω) − max{1, Cω,1 CF }∥∆v∥L2 (ω)
+                                          
+                   q
+                           2
+               ≤ CF 1 + Cω,1 ∥∇v∥L2 (Ω) .
+
+It remains to prove the trace estimate in (3.8). An immediate consequence (known from [14,
+Cor. 3.2]) of a Young inequality and the trace estimate (2.4) reveals
+                                         2 
+                                        CΩ,0                              
+                            |s|∥v∥2L2 (SR ) ≤∥v∥2H 1 (Ω) + |s|2 ∥v∥2L2 (Ω) .
+                                         2
+                                                                        2  2
+Hence (3.8) follows from (3.7) with Ctr2 = 3 1 + max 1, 1 + Cω,1    2
+                                                                         CF CΩ,0 /2 as
+                                         2                 2
+                                      3CΩ,0               CΩ,0
+                ∥v∥2H 1/2 (SR ),s ≤         ∥v∥2H 1 (Ω) +      |s|2 ∥v∥2L2 (Ω) ≤ Ctr2 ∥v∥2H 1 (Ω),s .
+                                        2                  2
+Lemma 3.7 (special case for n = 2). Let s = 0, n = 2, and R > 1. The difference of DtN(0)
+for problem (3.1)–(3.2) and DtNlog for problem (3.1) and (3.4) is constant, namely
+                                                Z     
+                          log         1       1
+           DtN(0)g − DtN g = −                       g      for all g ∈ H 1/2 (SR ).
+                                   R log R |SR | SR
+
+   The proof of Lemma 3.7 follows from an explicit Fourier expansion of the solutions SD (0)g
+and Slog
+     D g in Subsection 4.3.
+
+
+                                                          8
+4     Spectral expansion of the DtN operator
+The DtN operator has an explicit series expansion in n-dimensional polar coordinates in
+terms of Laplace-Beltrami eigenfunctions known for s = i R, e.g., from [2] for n = 2 and [15,
+Eqn. (2.6.92)] for n = 3 dimensions. An extension to general wavenumbers s ∈ C≥0 and
+dimensions n ≥ 2 can be derived from [13, Chap. 9].
+
+4.1    Spectral representation of the Helmholtz DtN
+The spherical part of the DtN operator is expanded by an orthonormal basis of the eigenfunc-
+tions of the Laplace-Beltrami operator, whose properties are briefly recalled, e.g., from [17,
+Sec. 22.2]. The Laplace-Beltrami operator −∆S1 on the unit sphere S1 ⊂ Rn is defined by
+                                    −∆S1 g := −(∆G)|S1
+with the extension of g to Rn \{0} by G(x) := g(x/∥x∥). The eigenfunctions Ym,j (also called
+spherical harmonics) of the Laplace-Beltrami operator are given by
+                           −∆S1 Ym,j = λm Ym,j ,   m ∈ N 0 , j ∈ Jm ,                    (4.1)
+for some finite index set Jm which corresponds to the multiplicity of the eigenvalue λm for
+m ∈ N0 := N ∪ {0}. We assume an ascending enumeration of the eigenvalues λm , i.e.,
+                                                    m→∞
+                                 0 = λ0 < λ1 < . . . −→ ∞,
+and that the eigenfunctions are chosen such that {Ym,j }j∈Jm ,m∈N0 forms an orthonormal basis
+of L2 (S1 ). Explicitly it holds [17, Thm. 22.1] that
+                                                                                
+                                                          2m + n − 2 m + n − 2
+            λm = m(m + n − 2) with multiplicity |Jm | =                            .    (4.2)
+                                                           m+n−2          n−2
+   Next, we rewrite the exterior Helmholtz problem (3.1) in spherical coordinates x = rξ,
+where r := ∥x∥ and ξ := x/r ∈ S1 . Let x = ψ(r, ξ) denote the associated transformation and
+      b = w ◦ ψ for a function w in Cartesian coordinates. The Laplace operator in spherical
+write w
+coordinates takes the form
+                        c = (∆v) ◦ ψ = 1 ∂r rn−1 ∂r vb + 1 ∆S1 vb.
+                                                         
+                        ∆v
+                                         rn−1               r2
+By expanding the solution u
+                          b = u◦ψ to (3.1) by a Fourier series in terms of spherical harmonics
+                                       X X
+                             u
+                             b(r, ξ) =          u
+                                                bm,j (r)Ym,j (ξ),                        (4.3)
+                                       m∈N0 j∈Jm
+
+the Helmholtz equation (3.1) translates to an ODE for the Fourier coefficients u
+                                                                               bm,j (r):
+                                                   
+         1                         m(m + n − 2)
+     − n−1 ∂r rn−1 ∂r u                         + s2 u
+                              
+                      bm,j (r) +                      bm,j (r) = 0 for all r > R.        (4.4)
+       r                                 r2
+Let Iµ and Kµ denote the standard modified Bessel functions of order µ ∈ R (e.g., from [4,
+§10]) and introduce the dimension-dependent parameter
+                                           n−2 1
+                                      ν=      ∈ N0 .                                     (4.5)
+                                            2  2
+                                              9
+The ODE (4.4) is closely related to the (modified) Bessel’s equation (see, e.g., [13, p. 278] for
+                                                               (1)           (2)
+details). For any s ∈ C•≥0 , a fundamental system is given by fm,ν (sr) and fm,ν (sr) with
+                     r
+                         π Km+ν (z)                               Im+ν (z)
+        (1)
+       fm,ν (z) :=                       and           (2)
+                                                      fm,ν (z) := √                  for all z ∈ C•≥0 .    (4.6)
+                         2   zν                                     2πz ν
+Hence there exists coefficients Am,j,ν , Bm,j,ν ∈ C for the solution u
+                                                                     bm,j to (3.3) with
+                                        (1)                (2)
+                     u
+                     bm,j (r) = Am,j,ν fm,ν (sr) + Bm,j,ν fm,ν (sr)              for all r > R.            (4.7)
+
+Standard asymptotic expansions of modified Bessel functions [4, §10.40.1–4] for large argument
+provide
+             (1)        e−z                   d (1)             e−z
+            fm,ν (z) = zν+1/2 (1 + O(z −1 )),   f (z) = − zν+1/2
+                                              dz m,ν
+                                                                     (1 + O(z −1 )),
+             (2)           z                     (2)           z                          (4.8)
+                         e
+            fm,ν (z) = zν+1/2 (1 + O(z −1 )), d              e
+                                                f (z) = zν+1/2
+                                              dz m,ν
+                                                                   (1 + O(z −1 ))
+with the Landau-O notation as C≥0 ∋ z → ∞. Consequently, for any fixed s ∈ C•≥0 it holds
+                                              ( 1
+                     d (j)                       O r    if j = 1,
+            rν+1/2                    (j)
+                        fm,ν (sr) + sfm,ν (sr) =     sr
+                                                                  as r → ∞          (4.9)
+                     dr                          O(e ) if j = 2
+
+and this implies that the function u given by (4.3) satisfies condition ICGreen
+                                                                          s     if and only if
+                                                                                           (1)
+Bm,j,ν = 0 in (4.7) for all m ∈ N0 and j ∈ Jm . Moreover, (4.9) and the left relation for fm,ν
+in (4.8) reveal the implication
+                                    ICGreen
+                                      s     =⇒ ICstrong
+                                                  s     .                               (4.10)
+                                          b(R, ξ) = u ◦ ψ(R, ξ) = g ◦ ψ(R, ξ) at r = R imply
+This and the Dirichlet boundary condition u
+                                                                1
+                                             Am,j,ν =       (1)
+                                                                     gbm,j
+                                                           fm,ν (sR)
+
+for the Fourier coefficients gbm,j of the Dirichlet data g ∈ H 1/2 (SR ) given by
+                                            X X
+                                    gb(ξ) =          gbm,j Ym,j (ξ).                                      (4.11)
+                                                   m∈N0 j∈Jm
+
+
+Hence, the solution operator SD (s) for the exterior Helmholtz problem (3.1) maps the Dirichlet
+data gb ≡ g ∈ H 1/2 (SR ) in the form (4.11) to
+                                                (1)
+                                             X fm,ν (sr) X
+                                 u
+                                 b(r, ξ) =           (1)
+                                                                       gbm,j Ym,j (ξ).                    (4.12)
+                                             m∈N0 fm,ν (sR) j∈Jm
+
+
+Its normal (radial) derivative results for all s ∈ C•≥0 in the DtN(s) operator
+
+                                                                       d (1)
+                  1 X              X                                     f (s)
+                                                                       ds m,ν
+      DtN(s) g :=       zm,ν (sR)     gbm,j Ym,j (ξ) with zm,ν (s) := s (1)      .                        (4.13)
+                  R m∈N           j∈J                                   fm,ν (s)
+                             0                 m
+
+
+
+
+                                                           10
+4.2    Analysis of the spectral coefficients
+The following theorem generalises and improves the results from [14, 15] for purely imaginary
+wavenumbers s ∈ i R to general wavenumbers s ∈ C≥0 and spatial dimensions n.
+
+Theorem 4.1 (characterisation of zm,ν ). For any m ∈ N0 and ν ∈ 12 N0 , the spectral coeffi-
+cients zm,ν are holomorphic in C•≥0 with continuous extension to C≥0 and
+
+  (i) zm,ν (s) = zm,ν (s) for all s ∈ C≥0 .
+
+Moreover, the following holds for all s ∈ C≥0 and (m, ν) ̸= (0, 0) for some constant c2 > 0:
+
+ (ii) 0 ≤ − Re z0,0 (s) ≤ 21 + Re s      and     ν + 1/2 ≤ − Re zm,ν (s) ≤ m + 2ν + Re s.
+
+(iii) If ± Im s > 0, then        0 < ∓Imz0,0 (s) ≤ c2 + | Im s|   and   0 < ∓Imzm,ν (s) ≤ |Ims|.
+
+   The following lemma prepares the proof of Theorem 4.1 below. The modulus of the Hankel
+           (1)
+function Hµ = Jµ + i Yµ of order µ ∈ R reads
+                                 q
+                       Mµ (x) = Jµ2 (x) + Yµ2 (x)    for all x > 0                  (4.14)
+
+in the standard notation with the Bessel functions Jµ and Yµ of first and second kind [4, §10].
+
+Lemma 4.2 (estimates for Hankel modulus functions). The modulus Mµ satisfies
+
+                      d
+        Mµ2 (x) ≤ −x     Mµ2 (x) ≤ 2µMµ2 (x)
+                                 
+                                                    for all x > 0, for all µ ≥ 1/2,     (4.15)
+                     dx                                                              
+                      d                                                             1
+     2µ Mµ2 (x) ≤ −x     Mµ2 (x) ≤ Mµ2 (x)
+                                 
+                                                    for all x > 0, for all µ ∈ 0, .     (4.16)
+                     dx                                                             2
+                                            
+                  2              d     2
+(In particular, M1/2 (x) = −x dx     M1/2 (x) .) The bounds in (4.15)–(4.16) hold with a strict
+inequality (≤ replaced by <) whenever µ ̸∈ {0, 1/2} and are sharp in the sense that
+                       d    2
+                                  !                               d    2
+                                                                              !
+                          M µ (x)                                     M µ (x)
+              lim −x dx 2             = 2µ      and       lim −x dx 2            = 1.
+              x→0        Mµ (x)                          x→∞         Mµ (x)
+
+Proof. A holomorphic extension of Mµ2 in (4.14) to C>0 is known from Nicholson’s integral
+formula [19, §13.73] as
+                                  Z ∞
+       2        2        2      8
+    Mµ (z) := Jµ (z) + Yµ (z) = 2     cosh(2µt)K0 (2z sinh t)dt for all z ∈ C>0    (4.17)
+                               π 0
+with the modified Bessel function K0 of order 0. Since cosh and sinh are positive for positive
+arguments and increasing while K0 (x) is decreasing for increasing x > 0, it follows that Mµ2 (x)
+is decreasing in the real variable x > 0 for fixed µ ≥ 0. A differentiation under the integral
+for positive z ← x > 0 (both sides in (4.17) are analytic for Re z > 0) provides
+                                     Z ∞
+                    d              8
+                         2
+                                         2x sinh(t) cosh(2µt)K0′ (2x sinh(t))dt.
+                              
+                 x     Mµ (x) = 2
+                   dx             π 0
+
+                                                 11
+Employ dtd K0 (2x sinh(t)) = 2x cosh(t) K0′ (2x sinh(t)) from the chain rule and
+
+                                                sinh(t) cosh(2µ t)
+              gµ (t) := tanh(t)coth(2µ t) =                            for all t ∈ (0, ∞)
+                                              sinh(2µ t) cosh(t)
+to rewrite the last integral in the form
+                                      Z ∞
+                     d    2
+                                   8                     d
+                  x     Mµ (x) = 2        gµ (t) sinh(2µt) (K0 (2x sinh(t)))dt.             (4.18)
+                    dx             π 0                    dt
+A straightforward calculation yields
+                    dµ (t)
+ gµ′ (t) =                          with dµ (t) := w(2µt) − 2µw(t) and w(t) := sinh(t) cosh(t)
+             cosh (t) sinh2 (2µt)
+                 2
+
+
+for all t ∈ R. The derivative of dµ satisfies
+
+                           d′µ (t) = 2µ(cosh(4µt) − cosh(2t))   for all t ∈ R.
+
+For t > 0, the functions sinh(t) and cosh(t) are positive and increasing so these properties
+are inherited by w(t). For µ > 1/2 we have d′µ (t) > 0 and dµ (0) = 0 implies dµ (t) > 0. This
+allows us to conclude that gµ′ (t) is positive for µ > 1/2. An analogous reasoning verifies that
+gµ′ (t) is negative for µ ∈ ]0, 1/2[. Hence gµ is monotonic and the limits gµ (t) → 1/(2µ) as
+t → 0 and gµ (t) → 1 as t → ∞ result in
+
+                     min{1, 1/(2µ)} ≤ gµ (t) ≤ max{1, 1/(2µ)} for all t, µ ∈ (0, ∞)         (4.19)
+
+with strict inequalities for µ ̸= 1/2. For t > 0, the function sinh t > 0 is increasing while
+the function K0 (x) is decreasing in (0, ∞). Thus the term dtd (K0 (2x sinh(t))) < 0 is negative.
+Hence (4.18)–(4.19) reveal
+                                     d
+                                       Mµ2 (x) ≤ min{1, 2µ}Tµ (x) for all x, µ ∈ (0, ∞)
+                                              
+             max{1, 2µ}Tµ (x) ≤ x
+                                    dx
+(with strict inequality for µ ̸= 1//2) for
+                                     Z ∞
+                                   8       sinh(2µt) d
+                        Tµ (x) := 2                     (K0 (2x sinh(t)))dt.                (4.20)
+                                  π 0         2µ     dt
+The series and the asymptotic expansion [4, §10.25.2, .31.2, .40.2] of K0 result in
+
+                         sin(2µt)K0 (2x sinh(t)) → 0 as t → 0 and as t → ∞.
+
+This leads to vanishing boundary terms in the integration by parts
+                              Z ∞
+                            8                                (4.17)
+                 Tµ (x) = − 2     cosh(2µt)K0 (2x sinh(t))dt = −Mµ2 (x).                    (4.21)
+                           π 0
+The combination of (4.20)–(4.21) proves (4.15)–(4.16) for x, µ ∈ (0, ∞) (with strict inequality
+for µ ̸= 1/2). By continuity of Mµ2 = Jµ2 + Yµ2 in µ (Jµ and Yµ are entire in µ [4, §10.2(ii)]),
+(4.16) also holds for µ = 0. The exactness of the estimates in the limits x → 0 and x → ∞
+follows from the series and the asymptotic expansions of Mµ2 (x), see, e.g., [4, §10.2, 10.8, and
+10.18] for further details.
+
+                                                   12
+   Proof of Theorem 4.1. Consider any m ∈ N0 and set µ := m + ν with ν from (4.5).
+Step 1 departs with general remarks. The modified Bessel function Km+ν = Kµ has no zeroes
+[19, pp. 511–513] in C≥0 and is holomorphic [4, §10.25.ii] in C•≥0 . Hence zm,ν (s) is well defined
+and holomorphic for s ̸= 0. The product rule and the recurrence relations [4, §10.29.2] provide
+                                         Kµ′ (s)         Kµ+1 (s)
+                            zm,ν (s) = s         −ν =m−s          .                            (4.22)
+                                         Kµ (s)           Kµ (s)
+The behavior of Kµ for small s ∈ C•≥0 is known as
+                                  (µ−1)! 2 µ
+                                               + o(s−µ ) if µ > 0,
+                        Kµ (s) =       2   s
+                                    − ln 2s − γ + o(1) if µ = 0
+                                           
+
+(with Euler–Mascheroni constant γ = 0.5772 . . .), e.g., from [4, §10.30.2, .31.2]. Hence
+                                                 Kµ+1 (s)
+                                        lim• s            = 2µ
+                                       s∈C≥0      Kµ (s)
+                                        s→0
+
+reveals that zm,ν admits a continuous extension from C•≥0 to C≥0 by
+                        zm,ν (0) := lim• zm,ν (s) = m − 2µ = −(m + 2ν).                        (4.23)
+                                    s∈C≥0
+                                     s→0
+
+For any real parameter µ ∈ R, the modified Bessel function Kµ (t) is real-valued for positive
+real arguments t > 0 [4, §10.25.ii] and satisfies Kµ (z) = Kµ (z) [4, §10.34.7] for all z ∈ C•≥0 .
+Since complex conjugation commutes with differentiation, this and the definition of zm,ν (s)
+prove (i).
+Step 2 verifies (ii)–(iii) for purely imaginary wavenumbers s = − i k with k > 0. Recall the
+Bessel functions Jµ and Yµ of first and second kind [4, §10.2]. The representation of Kµ (s)
+                               (1)
+through Hankel functions Hµ (k) = Jµ (k) + i Yµ (k) [4, §10.27.8] is given by
+                                            d                  d
+       2Kµ (s) = π iµ+1 Hµ(1) (k) with 2       Kµ (s) = π iµ+2 Hµ(1) (k)      for s = − i k.
+                                            ds                dk
+This and (4.22) result in
+                       d  (1)                                                d  (1)
+                         H (k)
+                      dk µ
+                                                                               H (k)
+                                                                            dk µ
+      zm,ν (− i k) = k (1)     − ν = wµ (k) − ν           with   wµ (k) := k (1)     .         (4.24)
+                        Hµ (k)                                               Hµ (k)
+The investigation of wµ (k) departs with the decomposition into its real and imaginary parts
+known from [14, p. 1877] and is repeated here for convenience. First observe
+               (2)        (1)
+                                   Jµ (k)Jµ′ (k) + Yµ (k)Yµ′ (k) + i Jµ (k)Yµ′ (k) − Yµ (k)Jµ′ (k)
+                     d
+                                                                                                   
+             Hµ (k) dk Hµ (k)
+  wµ (k) = k (2)        (1)
+                               =k
+              Hµ (k)Hµ (k)                                Jµ2 (k) + Yµ2 (k)
+                              (2)
+by expanding (4.24) with Hµ (k) = Jµ (k) − i Yµ (k). The Wronskian identity Jµ (k)Yµ′ (k) −
+Yµ (k)Jµ′ (k) = 2/(πk) from [4, §10.5.2] is a consequence of the recurrence relations for Bessel
+functions. This reveals the characterisation [14, Eqn. (3.10)] of wµ , namely
+                        d
+                                  
+                     k dk Mµ2 (k)         2
+            wµ (k) =       2
+                                    +i    2
+                                                   for Mµ (k) = Hµ(1) (k) as in (4.14).
+                     2 Mµ (k)          πMµ (k)
+
+                                                   13
+Hence the real and imaginary parts of zm,n (− i k) satisfy by (4.24) that
+                                                                d
+                                                                         
+                                                             k dk Mµ2 (k)
+                    − Re zm,ν (− i k) = ν − Re wµ (k) = ν −                ,               (4.25)
+                                                             2 Mµ2 (k)
+                                                        2
+                      Im zm,ν (− i k) = Im wµ (k) =          .                             (4.26)
+                                                    πMµ2 (k)
+
+Recall the assumption k > 0 in this step. Lemma 4.2 controls the real part of wµ (k) by
+
+                            1
+                              ≤ − Re wµ (k) ≤ µ    for all µ ≥ 1/2,                        (4.27)
+                            2
+                            0 ≤ − Re w0 (k) ≤ 1/2.                                         (4.28)
+
+Since kMµ2 (k) is non-increasing for µ ≥ 1/2 and converges to 2/π as k → ∞ [19, §13.74], one
+has 2 ≤ πkMµ2 (k) < ∞ and
+
+                                            2
+                       0 < Im wµ (k) =             ≤k        for all µ ≥ 1/2.
+                                          πMµ2 (k)
+
+The situation is different for µ = 0 where M02 (k) admits no lower bound for k → 0 that is
+linear in 1/k. However, the asymptotic expansion [19, §13.75] of M02 (k) reveals the convergence
+kM02 (k) → 2/π as k → ∞ with the lower bound (see [4, §10.18.iii])
+                                    
+                           2       1
+                               1 − 2 ≤ kM02 (k)        for all k > 0.                      (4.29)
+                           π      8k
+
+Fix k0 > 2−3/2 and set C0 := 8kk20−1 . This leads to
+                                 0
+
+
+                  2           8k 2      k
+                  2
+                        ≤ k   2
+                                   =k+ 2     ≤ k + C0                   for all k > k0 .   (4.30)
+                πM0 (k)     8k − 1    8k − 1
+
+On the other hand, we have already seen that M02 is non-increasing so that
+                                         2           2
+                                 sup      2
+                                                ≤    2
+                                                             =: C0′ .
+                                0<k<k0 πM0  (k)   πM0  (k0 )
+
+For c2 := C0 + C0′ , this establishes
+                                           2
+                      0 < Im w0 (k) =             ≤ c2 + k       for all k > 0.            (4.31)
+                                         πM02 (k)
+
+The combination of (4.25)–(4.26) with (4.27) and (4.29) reads
+                  1
+             ν+     ≤ − Re zm,ν (− i k) ≤ ν + µ        and      0 < Im zm,ν (− i k) ≤ k    (4.32)
+                  2
+for all µ ≥ 1/2, whereas (4.28) and (4.31) result for µ = 0 = m = ν in
+                                         1
+               0 ≤ − Re z0,0 (− i k) ≤         and      0 < Im z0,0 (− i k) ≤ c2 + k.      (4.33)
+                                         2
+
+                                                 14
+Step 3 extends the analysis to general wavenumbers s ∈ C≥0 . The behaviour of the modified
+Bessel functions for large |s| and any fixed µ is known [4, §10.40.10] as
+                                    r                               
+                                       π −s        a1 (µ)
+                           Kµ (s) =       e    1+         + R2 (µ, s)
+                                      2s              s
+where a1 (µ) = (4µ2 − 1)/8 and the remainder R2 (µ, s) ≤ C|s|−2 uniformly tends to zero for
+large s ∈ C≥0 . Hence (4.22) reveals, for any µ = m + ν ∈ 21 N0 , the asymptotic behaviour
+                                          Kµ+1 (s) − Kµ (s)                            1
+        lim (m − zm,ν (s) − s) = lim s                      = a1 (µ + 1) − a1 (µ) = µ + .
+       s∈C≥0                      s∈C≥0        Kµ (s)                                  2
+        s→∞                        s→∞
+
+In other words, for any ε > 0 there is some r > 0 such that all s ∈ C≥0 with |s| = r satisfy
+        1                                                 1
+   ν+     − ε ≤ − Re (zm,ν (s) + s) ≤ − Re zm,ν (s) ≤ ν + + Re s + ε,
+        2                                                 2
+          −ε ≤ ∓ Im (zm,ν (s) + s) ≤ ∓ Im zm,ν (s) ≤ | Im s| + ε  whenever 0 ≤ ± Im s.
+Since Step 2 controls the real part of zm,ν on the imaginary axis (by (4.32)–(4.33) and zm,ν (s) =
+zm,ν (s) from (i)), this leads for all s ∈ ∂(Br ∩ C≥0 ) to
+               1
+         ν+      − ε ≤ − Re zm,ν (s) ≤ ν + µ + Re s + ε        if 1/2 ≤ µ = m + ν,           (4.34)
+               2
+                                      1
+                   0 ≤ − Re z0,0 (s) ≤ + Re s + ε.                                           (4.35)
+                                      2
+For the imaginary part, where s ∈ ∂Q+                                    +
+                                         r varies on the boundary of Qr := {s ∈ Br ∩ C≥0 :
+Im s ≥ 0} in the first quadrant, it follows from (4.32)–(4.33) with (i) that
+                               −ε ≤ − Im zm,ν (s) ≤ cn + Im s + ε                            (4.36)
+with c2 from (4.31) and cn := 0 for all n ≥ 3. It is well-known that the real and imaginary
+parts of the holomorphic function zm,ν (s) (by Step 1) are harmonic. The maximum principle
+for harmonic functions [6, Thm. 2.2] reveals (4.34)–(4.35) for all s ∈ Br ∩ C≥0 and (4.36) for
+all s ∈ Q+ r . Since this holds for all ε > 0 and sufficiently large r > 0, this concludes the proof
+of (ii) for the real part and leads for all r > 0 to
+                     −ε ≤ − Im zm,ν (s) ≤ cn + Im s + ε        for all s ∈ Q+
+                                                                            r .
+
+The strict sign 0 < ∓ Im zm,ν (s) on the imaginary axis with s ∈ i R\{0} (by (4.32)–(4.33) and
+(i)) contradicts that Im zm,ν (s) ≡ 0 vanishes in Q+r . Hence 0 < − Im zm,ν (s) also holds for all
+s ∈ int Q+r in  the interior of Q+
+                                 r by the (strong)  maximum    principle. This and Im zm,ν (s) =
+− Im zm,ν (s) from (i) conclude the proof of (iii).
+
+4.3    Spectral representation of the Laplace DtN
+                                                              1
+The discussion in Section 4.1 reveals for s = 0 that any u ∈ Hloc (BR+ ) with a series expansion
+of the form (4.3) solves the Laplace equation −∆u = 0 if its Fourier coefficients ubm,j given by
+(4.3) solve the ODE
+                        1                      m(m + n − 2)
+                     − n−1 ∂r rn−1 ∂r u
+                                      bm,j (r) +             u
+                                                             bm,j (r) = 0                    (4.37)
+                      r                             r2
+                                                15
+for all r > R and m ∈ N0 , j ∈ Jm . A fundamental system for this ODE is given by
+                                                m
+       (1)        −m−2ν             (2)         r     if m + 2ν > 0,
+     fm,ν (r) = r         and      fm,ν (r) :=                           for all m ∈ N0 .
+                                                log r if m + 2ν = 0
+                                                            (2)                                     (1)
+From this, we deduce that the behaviour of fm,ν contradicts the condition ICstrong   0     while fm,ν
+            strong
+satisfies IC0      . Hence, all coefficients Bm,ν,j in (4.7) must be zero. By matching the other
+coefficients with the series expansion of the Dirichlet data g (with (4.11)), we obtain
+           X fm,ν   (1)                        X  R m+2ν X
+                        (r) X
+u
+b(r, ξ) =          (1)
+                              gbm,j Ym,j (ξ) =                    gbm,j Ym,j (ξ) for all r > R, ξ ∈ S1 .
+           m∈N fm,ν (R) j∈J                    m∈N
+                                                     r        j∈J
+               0             m                          0                     m
+                                                                                                (4.38)
+Its normal (radial) derivative results in the DtN(s) operator for the Laplacian
+                                                               d (1)
+              1 X ∆ X                                            f (R)
+                                                              dR m,ν
+    DtN(0)g =       zm,ν     gbm,j Ym,j (ξ) with zm,ν (0) := R (1)       = −(m + 2ν).
+              R m∈N      j∈J                                    fm,ν (R)
+                         0         m
+
+It follows from (4.23) in Step 1 of the proof of Theorem 4.1 that zm,ν (0) is the limit zm,ν (s)
+as s → 0. This justifies the strong convergence DtN(s) → DtN(0) in Theorem 3.4. Next we
+prove Lemma 3.7.
+
+Proof of Lemma 3.7. Consider problem (3.1) with ICGreen   0     for the Laplacian (s = 0) and n = 2,
+                (2)          (1)                  Green
+R ̸= 1. Since f0,0 (and not f0,0 ≡ 1) satisfies IC0     , only the first term m = 0 (with J0 = {1})
+in the series representation (4.38) of the solution changes by the substitution of the constant
+                                           (1)                    (2)
+                                         f0,0 (r)            f0,0 (r)        log r
+                                   1=     (1)
+                                                       →     (2)
+                                                                        =
+                                         f0,0 (R)           f0,0 (R)        log R
+with a logarithmic term in r. This leads to the representation
+                                                              (1)
+                               log(r)                  X fm,ν     (r) X
+                u
+                blog (r, ξ) =         gb0,1 Y0,1 (ξ) +       (1)
+                                                                           gbm,j Ym,j (ξ)       (4.39)
+                              log(R)                   m∈N f m,ν  (R) j∈Jm
+
+of the unique solution of Laplace problem (3.1) for s = 0 with ICGreen     0 . Since Y0,1 (ξ) = Y0,1 is
+constant, the coefficient is explicitly given by the integral mean of g, namely
+                                               2
+                                                  R
+                                             Y0,1       g
+                                                                    Z
+                                                    SR           1
+                               gb0,1 Y0,1 =                  =          g.                      (4.40)
+                                            ∥Y0,1 ∥2L2 (SR )   |SR | SR
+Hence Proposition 3.2.2b reveals for any R ̸= 1 that the function (4.39) is the unique solution
+Slog
+ D g of the exterior Laplace problem with ICR0
+                                                   Green
+                                                         . In the case R = 1,R the first summand in
+(4.39) is only well defined (as zero) provided S1 g = 0. Conversely, if S1 g ̸= 0 for n = 2 and
+R = 1, then (3.1) does not admit a solution with ICGreen    0     .
+                                                          log
+     It remains to consider the difference SD (0)g − SD g which can be written as
+                                                                      log Rr 1
+                                                                                 Z
+                            log                 log(r)
+                 SD (0)g − SD g = gb0,1 Y0,1 −         gb0,1 Y0,1 = −                g.
+                                               log(R)                 log R |SR | SR
+Hence, the difference of the DtN operators satisfies
+                                                                                     Z
+                                                 log          1      1
+                             DtN(0)g − DtN             g=−                                g.
+                                                           R log R |SR |             SR
+
+This finishes the proof of Lemma 3.7.
+
+                                                        16
+4.4     Proofs of Theorems 3.4 and 3.5
+The sharp bounds in Theorem 4.1 and the explicit representation of the DtN operator (4.13)
+enable the proofs of Theorems 3.4 and 3.5 stated in Subsection 3.2.
+Proof of Theorem 3.4. This proof considers the unit disc S1 (R = 1) and the general case
+R > 0 follows from the scaling of the norms and the arising constants then also depend on R.
+Any g, h ∈ H 1/2 (S1 ) with Fourier coefficients gbm,j , b
+                                                         hm,j from (4.11) with respect to the L2 (S1 )
+orthonormal basis {Ym,j }m∈N0 ,j∈Jm result in
+                                         X X
+                   DtN(s)g, h S1 =                   zm,ν (s) gbm,j b
+                                                                    hm,j = g, DtN(s)h .                    (4.41)
+                                         m∈N0 j∈Jm
+
+
+Since zm,ν (s) = zm,ν (s) by Theorem 4.1.i, this proves Theorem 3.4.i. Recall from the definition
+of the Fourier coefficients (4.11) and the equivalence of norms [11, Rem. 7.6] in H 1/2 (S1 ) that
+there exists a constant C1 (n) > 0 that exclusively depends on n such that
+                    X X                    X X
+     ∥g∥2L2 (S1 ) =          gm,j |2 and
+                            |b                              gm,j |2 ≤ C1 (n)∥g∥2H 1/2 (S1 ) .
+                                                    (1 + m)|b                                 (4.42)
+                  m∈N0 j∈Jm                    m∈N0 j∈Jm
+
+
+Theorem   4.1.ii–iii implies |Re zm,ν (s)| ≤ A + Re s and |Im zm,ν (s)| ≤ B + |Im s| for A =
+max 12 , m + 2ν > 0 and B = c2 > 0 such that
+   
+
+
+   |zm,ν (s)|2 ≤ (A + Re s)2 + (B + | Im s|)2 = |A + Re s + i(B + | Im s|)|2 = |A ± i B + s|2 .
+
+A triangle inequality results in
+
+                     |zm,ν (s)| ≤ |A + i B + s| ≤ |A| + |B| + |s|
+                                            1
+                                ≤ m + 2ν + + c2 + |s| ≤ C2 (n)(m + 1) + |s|                                (4.43)
+                                            2
+for all s ∈ C≥0 with C2 (n) = 1 + 2ν + c2 > 0 that only depends on n = 2ν + 2.
+    Hence (4.41) and a Cauchy inequality verify for all g, h ∈ H 1/2 (S1 ) that
+                                 X X
+          | DtN(s)g, h S1 | ≤                (C2 (n)(1 + m) + |s|) |b
+                                                                    gm,j | b
+                                                                           hm,j
+                                 m∈N0 j∈Jm
+
+                              ≤ |s|∥g∥L2 (S1 ) ∥h∥L2 (S1 ) + C1 (n)C2 (n)∥g∥H 1/2 (S1 ) ∥h∥H 1/2 (S1 ) .
+
+This and a Cauchy inequality lead to the boundedness of DtN(s) ∈ L(H 1/2 (S1 ); H −1/2 (S1 ))
+in the form of Theorem 3.4.ii with C(n) = max{1, C1 (n)C2 (n)}. The strong continuity of
+DtN(s) in the wavenumber s ∈ C≥0 follows from Lebesgue’s dominated convergence theorem.
+Indeed, (4.41)–(4.42) imply for any s, s0 ∈ C•≥0 and the dual norm in H −1/2 (S1 ) = (H 1/2 (S1 ))∗
+that
+                                                        X X |zm,ν (s) − zm,ν (s0 )|2
+      ∥(DtN(s) − DtN(s0 ))g∥2H −1/2 (S1 ) ≤ C1 (n)                                            gm,j |2 .
+                                                                                             |b            (4.44)
+                                                       m∈N0 j∈Jm
+                                                                            1+m
+
+As s → s0 , the spectral coefficients |zm,ν (s) − zm,ν (s0 )|2 /(1 + m) → 0 remain bounded
+with (4.43) up to a constant by (1 + m). Hence using (4.42), the right-hand side of (4.44) is
+
+                                                      17
+absolutely convergent and DtN(s)g → DtN(s0 )g in H −1/2 (S1 ) follows. Theorem 4.1 controls
+the real and imaginary parts of (4.41) for g = h and results with (4.42) and c(n) = n−2      2
+                                                                                               in
+
+           c(n)∥g∥2L2 (S1 ) ≤ − Re ⟨DtN(s)g, g⟩S1 ≤ Re s∥g∥2L2 (S1 ) + C(n)∥g∥2H 1/2 (S1 ) ,
+                                                 
+
+                         0 < ∓ Im ⟨DtN(s)g, g⟩S1 ≤ C(n)| Im s|∥g∥2L2 (S1 )
+                                                 
+                                                                              if g ̸= 0
+
+for some constant C(n) that exclusively depends on n. This is (ii)–(iii) in Theorem 3.4 and
+concludes the proof.
+Proof of Theorem 3.5. Recall the Hilbert space H 1 (Ω, SR ) from Section 2 (for Γ = SR ).
+   Assume for a contradiction to (3.6) that there exists two sequences (vk )k∈N ⊂ H 1 (Ω, SR )
+and (sk )k∈N ⊂ C≥0 with ∂r vk = DtN(sk )vk on SR such that ∥vk ∥L2 (Ω) = 1 for all k ∈ N
+and ∥∇vk ∥L2 (Ω) + ∥∂r vk ∥H −1/2 (SR ) → 0 as k → ∞. Since the sequence (vk )k∈N is bounded
+in H 1 (Ω, SR ), it admits a weakly convergent subsequence with weak limit u ∈ H 1 (Ω, SR ).
+A standard compactness argument with the compact embedding H 1 (Ω) ,→ L2 (Ω) and the
+weak lower semicontinuity of norms reveal ∥u∥L2 (Ω) = 1 and ∥∇u∥L2 (Ω) = 0 = ∥∂r u∥H −1/2 (SR ) .
+Hence u ∈ H 1 (Ω, SR ) is constant on the (in particular connected) domain Ω.
+   The traces of vk and the constant u on SR have the Fourier expansions
+                  X X          (k)                                                      u       u
+       vk |SR =               vbm,j Ym,j         and   u|SR = u
+                                                              b0,0 Y0,0   for u
+                                                                              b0,0 =        =
+                  m∈N0 j∈Jm
+                                                                                       Y0,0   |SR |1/2
+
+      (k)
+with vb•,• ∈ C for all k ∈ N in terms of the L2 (SR )-orthonormal Laplace-Beltrami eigenfunc-
+tions Y•,• from (4.1). The DtN operator representation (4.13) and ∂r vk = DtN(sk )vk result in
+
+                      z0,ν (sk R) (k)
+                                       b0,0 = ⟨DtN(sk )vk , u⟩SR = ⟨∂r vk , u⟩SR → 0
+                                 vb0,0 u
+                           R
+with the weak convergence ∂r vk ⇀ ∂r u = 0 in H −1/2 (SR ) as k → ∞ in the last step. This and
+1 ≤ ν + 1/2 ≤ |z0,ν (sk R)| for n ≥ 3 from Theorem 4.1.ii establish
+            (k)                            (k)
+        |b
+         v0,0 ||b                      v0,0 ||b
+                u0,0 | ≤ |z0,ν (sk R)||b      u0,0 | = R ⟨DtN(sk )vk , u⟩SR → 0         as k → ∞.
+                                (k)
+Thus either u b0,0 = 0 or vb0,0 → 0 as k → ∞ hold. The weak convergence vk |SR ⇀ u|SR in
+                                                                           (k)
+H 1/2 (SR ) (by the continuity of the trace map) implies the convergence vb0,0 → u
+                                                                                 b0,0 in C as
+k → ∞ and reveals u    b0,0 = 0 in the second case. Hence u = 0 follows in any case. This
+contradicts ∥u∥L2 (Ω) = 1 and concludes the proof of (3.6).
+
+
+A     Appendix: Proof of Proposition 3.2
+The proof of Proposition 3.2 follows mainly from the theory in [13], where integral equation
+techniques are used. The key role is played by Green’s representation formula and we sketch
+the arguments in the following. The starting point is the exterior problem [13, Eqn. (7.31)] (
+for P = −∆ + s2 , f = 0, and Γ = SR therein) written as:
+
+                                                 −∆u + s2 u = 0 in BR+ ,
+                                                
+                           1
+                              BR+ such that
+                                  
+                find u ∈ Hloc                                 u = g on SR ,
+                                                           Mu = 0 .
+                                                
+
+                                                       18
+Here Mu = 0 is a condition for the behaviour at infinity which is defined in [13, (7.29)].
+Theorems 8.9 and 9.6 in [13] translate this condition for our setting to
+                                     u satisfies ICGreen
+                                                   s     ⇐⇒ Mu = 0.
+If the exterior problem (3.1) with condition ICGreen
+                                               s     has a solution u, then this solution satisfies
+Green’s representation theorem by [13, Thm. 7.15], namely
+                                     u = DL(s)g − SL(s)ψ            in BR+
+where SL(s) and DL(s) are the single and double layer potential operators for the operator
+(−∆ + s2 ) (see, e.g., [13, Eqn. (7.1)] for details) and ψ is a solution of
+                                                  
+                                             1
+                                  Sψ = − + T g            on SR ,                    (A.1)
+                                             2
+with the abbreviations S := 12 (γ + SL(s) + γ − SL(s)) and T := 21 (γ + DL(s) + γ − DL(s)). Note
+that for any g ∈ H 1/2 (SR ) and h ∈ H −1/2 (SR ), DL(s)g and SL(s)h define functions in Rn \SR
+and γ + denotes the trace from the outer domain BR+ , while γ − is the trace from the inner
+domain BR . It is proved in [13, Theorem 6.11] that the mappings
+                                     DL(s) : H 1/2 (Γ) → Hloc
+                                                          1
+                                                              (Rn \SR ),
+                                     SL(s) : H −1/2 (Γ) → Hloc
+                                                           1
+                                                               (Rn ),
+                                          S : H −1/2 (SR ) → H 1/2 (SR ),
+                                          T : H 1/2 (SR ) → H 1/2 (SR )
+are continuous linear operators. In this way, well-posedness of (3.1) with condition ICGreen
+                                                                                           s
+follows if S in (A.1) has a bounded inverse. Theorem 7.6 in [13] implies that S is a Fredholm
+operator of index 0 so that uniqueness implies bounded invertibility. Uniqueness follows for
+n ≥ 2 and s ∈ C•≥0 from [13, Theorem 9.11], for n ≥ 3 and s = 0 from [13, Corollary 8.11] and
+for n = 2, s = 0, and R ̸= 1 from [13, Theorem 8.16.(ii)]. Hence (3.1) with condition ICGreen
+                                                                                           s
+is well-posed in these three cases (with continuous solution operator). This finishes the proof
+of Proposition 3.2.1a and 3.2.2b, whereas 3.2.1b directly follows from the implication (4.10).
+    It remains to prove Proposition 3.2.2a. Uniqueness of solutions is guaranteed by [13,
+Thm 8.10]. Existence and well-posedness follows from the expansion (4.38) of the solution
+                          X  R m+2ν X
+                u
+                b(r, ξ) =                    gbm,j Ym,j (ξ) with u(rξ) = u
+                                                                         b(r, ξ)          (A.2)
+                          m∈N
+                                r        j∈J
+                                 0                m
+
+                                                                                1/2
+    1    +
+            the mapping g → u induced by this series is a continuous map from H (SR )
+We prove that
+to Hloc BR . For this, we show that for any d > R it holds
+                                                                                      !1/2
+                                         X X
+                                                       2
+                                                           + G2m,j + Hm,j
+                                                                      2
+                                                                            gm,j |2
+                                                                          
+              |||u|||H 1 (B + ∩Bd ) :=                Fm,j                 |b                <∞   (A.3)
+                          R
+                                         m∈N0 j∈Jm
+with
+                     Z d  2m+4ν               Z d     m+2ν 2
+               2          R        n−1        2     d R
+              Fm,j :=             r dr, Gm,j :=                  rn−1 dr,
+                      R   r                      R  dr  r
+                     Z d 2  2m+4ν
+              2          m R
+             Hm,j :=      2
+                                     rn−1 dr.
+                      R r   r
+
+                                                        19
+These coefficients allow for the straightforward estimate:
+
+                                                              R2(ν+1)
+                                                                                    m + ν ≥ 3,
+                                                              2(m+ν−2)
+             (                                               
+                 log Rd
+                                                             
+     2                     m + ν = 0,       2              2   R2(ν+1) log dr       m + ν = 2,
+    Fm,j ≤         R2ν                ,    Gm,j ≤ (m + 2ν)
+                           m + ν ≥ 1,                          1 2       2    2ν
+                 2(m+ν)                                       21 (d4 − R4 )R2ν−2   m + ν = 1,
+                                                             
+                                                             
+                                                                4
+                                                                  (d − R )R         m + ν = 0,
+             (
+    2            0         m + ν = 0,
+   Hm,j =        m2 R2ν
+                 2(m+ν)
+                           m + ν ≥ 1.
+
+Consequently,
+                                                  4
+                         2                       d
+                              , G2m,j , Hm,j
+                                         2
+                                                      R2ν 1 + R2 (m + 2ν)(ν + 2).
+                                                                
+                     max Fm,j                ≤
+                                                  R
+
+The combination of the previous arguments reveals
+                                                                                       !1/2
+                              √ d 2 νp
+                                                       X X
+       |||u|||H 1 (B + ∩Bd ) ≤ 3    R (1 + R2 )(ν + 2)            (m + 2ν)|b   gm,j |2
+                    R            R                      m∈N0 j∈Jm
+                              √ d 2 νp
+                                 
+                             ≤ 3    R (1 + R2 )(ν + 2)(1 + 2ν)∥g∥H 1/2 (SR ) .
+                                 R
+
+This implies for any g ∈ H 1/2 (SR ) that the series (A.2) defines a continuous map to a function
+      1
+u ∈ Hloc BR+ and concludes the proof of existence and well-posedness in Proposition 3.2.2a.
+
+Data availability. Not applicable. The manuscript has no associated data.
+Conflict of interest. There is no conflict of interest.
+Acknowledgements. The authors gratefully acknowledge the financial support by the Swiss
+National Science Foundation under grant no. 2000-1-240043.
+
+
+References
+ [1] S. Börm, M. Lopez-Fernandez, and S. A. Sauter. Variable order, directional H2 -matrices
+     for Helmholtz problems with complex frequency. IMA J. Numer. Anal., 41(4):2896–2935,
+     2021.
+
+ [2] S. Chandler-Wilde and P. Monk. Wave-number-explicit bounds in time-harmonic scat-
+     tering. SIAM J. Math. Anal., 39:1428–1455, 2008.
+
+ [3] D. Colton and R. Kress. Inverse Acoustic and Electromagnetic Scattering Theory, vol-
+     ume 93 of Applied Mathematical Sciences. Springer-Verlag, Berlin, 1992.
+
+ [4] NIST Digital Library of Mathematical Functions. http://dlmf.nist.gov/, Release 1.0.13
+     of 2016-09-16. F. W. J. Olver, A. B. Olde Daalhuis, D. W. Lozier, B. I. Schneider, R. F.
+     Boisvert, C. W. Clark, B. R. Miller and B. V. Saunders, eds.
+
+                                                    20
+ [5] K. Feng. Finite element method and natural boundary reduction. In Proc. Int. Congr.
+     Math., pages 1439–1453, 1983.
+
+ [6] D. Gilbarg and N. Trudinger. Elliptic Partial Differential Equations of Second Order.
+     Springer-Verlag, 1983.
+
+ [7] I. Graham, O. Pembery, and E. Spence. The Helmholtz equation in heterogeneous me-
+     dia: A priori bounds, well-posedness, and resonances. Journal of Differential Equations,
+     266(6):2869–2923, Mar. 2019.
+
+ [8] B. Gräßle. Optimal trace norms for Helmholtz problems. arXiv:2506.11944, 2025.
+
+ [9] B. Gräßle, R. Hiptmair, and S. A. Sauter. Stable skeleton integral equations for general
+     coefficient Helmholtz transmission problems. arXiv:2507.00991, 2025.
+
+[10] J. B. Keller and D. Givoli. Exact non-reflecting boundary conditions. Journal of Com-
+     putational Physics, 82(1):172–192, May 1989.
+
+[11] J. Lions and E. Magenes. Non-Homogeneous Boundary Value Problems and Applications.
+     Springer-Verlag, Berlin, 1972.
+
+[12] R. C. Maccamy and S. P. Marin. A finite element method for exterior interface problems.
+     International Journal of Mathematics and Mathematical Sciences, 3(2):311–350, Jan.
+     1980.
+
+[13] W. McLean. Strongly Elliptic Systems and Boundary Integral Equations. Cambridge,
+     Univ. Press, 2000.
+
+[14] J. M. Melenk and S. A. Sauter. Convergence analysis for finite element discretizations of
+     the Helmholtz equation with Dirichlet-to-Neumann boundary conditions. Math. Comp,
+     79:1871–1914, 2010.
+
+[15] J. C. Nédélec. Acoustic and Electromagnetic Equations. Springer, New York, 2001.
+
+[16] S. H. Schot. Eighty years of Sommerfeld’s radiation condition. Historia Mathematica,
+     19(4):385–401, Nov. 1992.
+
+[17] M. A. Shubin. Pseudodifferential Operators and Spectral Theory. Springer-Verlag, Berlin,
+     second edition, 2001.
+
+[18] E. A. Spence and J. Wunsch. Wavenumber-explicit parametric holomorphy of Helmholtz
+     solutions in the context of uncertainty quantification. SIAM/ASA J. Uncertainty Quan-
+     tification, 11(2):567–590, June 2023.
+
+[19] G. N. Watson. A Treatise on the Theory of Bessel Functions. Cambridge University
+     Press, 1966.
+
+
+
+
+                                             21
+

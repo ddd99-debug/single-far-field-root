@@ -1,0 +1,31 @@
+# stage11r2b — full perturbed-oblate consumer using a positive-capacity core
+
+Execution PHAROS, U1 replacing completed sub55 review within3C+3U. Main read your entire round26 report215009Z, your full S, and the entire independent sub55 review N_ZERO_VOLUME_AND_OBLATE_JUMP_WHOLE_REVIEW.md. The latter found no carrying gap in your full round25/26 objects, only two punctuation errors. This is advice, not acceptance. Prolate full theorem536348d713ad1b11 is now accepted, but exact oblate uniqueness remains historical C142 credit. No fact_submit in this task.
+
+## One complete question and the actual missing input
+
+Prove a complete positive-capacity-core consumer for a strong-analytic neighborhood of EVERY fixed axial oblate reference, with only an explicitly stated ACTUAL forward/continuation interface to be supplied by the independent stage11a26. The consumer must eliminate EVERY different original legal CB competitor B with the same coefficient-one-plane full FF4, not just B already assumed near the disk. State every forward premise in one precise list with domains/norms/constant order; do not hide an unknown-B response or the conclusion there. If the off-core zero-set/geometry step fails, identify that exact independent gap and return it rather than asserting full fiber.
+
+Fixed original k,d before geometry. Reference center c, focal a>0, shape s>0; X(xi,omega)=c+a[sqrt(1+xi²)omega_perp+xi(d dot omega)d], xi>0. K is the closed focal disk; complete known body D_g includes K and all0<xi<s+g(omega), legal smooth real strong-Q_S graphs. Unknown B has no extra topology, size, analyticity, proximity, norm, capacity, spectral or focal-containment premise. U-side X worker b16 and all C tasks are independent; do not duplicate them.
+
+## Source-budget and finite-height mechanism
+
+Reuse your full r2b25 uniform V_B'→V_B inverse and original-plane H1 budget for arbitrary individually smooth B confined near zero-volume K. Reproduce and prove it internally, not cite GM030158f23ed65c17 as a fact. Likewise preserve the complete r2b26 actual oblate jump proof GMf955d04191cbe097 internally, all modes/loading/physical face charts. The two new full modules may be composed into this one proof with exact source identities; editorial double-comma and area-differential comma fixes must be isolated in a diff and explained. No mathematical shortening disguised as source reuse.
+
+Read sub55's full independent review and main control/launch-20261021/N_POSITIVE_CAPACITY_FIXED_HEIGHT_ARCHITECTURE.md. The minimal consumer chooses the UNIFORM actual H1 upper bound C_B first, then reference annulus/jump j*, then positive observation height delta with |P|j*²/(8delta)>C_B², then a thinner fixed compatible core and a connected region around it joining both observation sheets to the true exterior seed. Only then choose perturbation width/size so the ACTUAL H_g is close on both fixed sheets. Ambient zero-extension of U_B fills the whole cylinder; actual own-fluid unique continuation gives the top/bottom values. Do not delete hidden branches or infer that arbitrary N_epsilon K has connected complement. For the disk/confocal core, provide exact geometry/path statements.
+
+Perturbed fields at xi=0 are not necessary for this finite-height version. A fixed positive core/height estimate with allowed constant deterioration suffices if choices are in this order. Do not shrink delta after choosing g without a uniform estimate. The original jump majorant M_J and response inverse M_res are different constants. Full H^-1 source upper bound remains true but H1 controls the slice energy.
+
+## The genuinely new complete competitor step
+
+Use accepted f0504a2b98a31670 parts2/4 ONLY after exact reference C142 C0–C4/W and complete ambient C1 map hypotheses have been paid. This gives each distinct matched B strictly inside D_g, with full hidden-fluid scope. Then prove the actual perturbed off-core known-wall quotient/common-zero structure forbids any accessible B wall outside the prechosen core. Do not assume B already confined, a radial B, a second full confocal level, or regular zeros. Pay known-wall division, both conjugate equations, complex fibers/projection stability, critical and axial strata, and actual nonzero-conormal accessible patch, or expose which of these differs from the prolate method.
+
+Historical C142 full ellipsoid proof supplies its exact oblate reference structure, not automatically a stable perturbed zero-set theorem. C048 complete confocal layer and C139/C140 carrier mechanisms retain credit only at valid ranges. Read the actual bearing original proof/review and explicit oblate signs/branch points before transferring an argument. Your previous prolate consumer and accepted536348d713ad1b11 offer architecture; the disk is positive capacity, so its old small-capacity exit cannot be copied. Whole original C043phase032 mass/mask/two-source remains credited, but its monotone sequence theorem does not replace your one-sided-confinement uniform inverse.
+
+All constants depend on fixed reference/original k,d, never B or a later g. The off-core tube input must be compatible with the independently fixed observation surfaces and the core required by the zero-set argument. If a finite set of nested smaller tubes is used, specify containment and identity of the same actual H_g, not independent germs on disconnected pieces. a26 alone owns the all-m forward inverse/loading/analytic continuation; formulate that interface without reproducing his derivation.
+
+## Completion
+
+Write results/launch-20261021/N_OBLATE_POSITIVE_CAPACITY_CONSUMER/ with complete S/P/RESULT/SOURCE_SCOPE/SELF_AUDIT/CHANGE_REUSE_MAP, including both original modules and exact differences, all used historical sources and actual review identities. State honestly whether the only remaining input is the precise forward list or another independent geometry/source gap. Main will later integrate with a26 and obtain a whole independent read before any single gate; no fragment gate or automatic next round.
+
+Publish full native GM evidence and exact readback, then mandatory natural timestamped report. No computation needed, extra roles/Goal/model/account, private sibling memory, root/truth mutation, other-project/C158 access or external publication. Fixed PROBLEM and currentGUIDANCE with3C+3U apply throughout.

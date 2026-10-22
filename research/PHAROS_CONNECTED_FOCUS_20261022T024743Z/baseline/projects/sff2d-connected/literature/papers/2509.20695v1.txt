@@ -1,0 +1,1346 @@
+                                            A DOMAIN DECOMPOSITION METHOD FOR COMPUTING THE
+                                                 SCATTERING MATRIX OF WAVEGUIDE CIRCUITS
+                                            TRISTAN GOODWILL∗ , SHIDONG JIANG† , MANAS RACHH‡ , AND KOSUKE SUGITA§
+
+                                               Abstract. We analyze and develop numerical methods for time-harmonic wave scattering in
+                                           metallic waveguide structures of infinite extent. We show that radiation boundary conditions formu-
+                                           lated via projectors onto outgoing modes determine the coefficients of propagating modes uniquely,
+                                           even when the structure supports trapped modes. Building on this, we introduce a fast divide-and-
+                                           conquer solver that constructs solution operators on subdomains as impedance-to-impedance maps
+arXiv:2509.20695v1 [math.NA] 25 Sep 2025
+
+
+
+
+                                           and couples them by enforcing continuity conditions across their interfaces. For Dirichlet wave-
+                                           guides, the computation of impedance-to-impedance maps requires the solution of mixed Dirich-
+                                           let–Impedance boundary value problems. We construct a second-kind Fredholm integral equation
+                                           that avoids near-hypersingular operators, requiring only integral operators whose kernels are at most
+                                           weakly singular. Numerical experiments on large structures with many circuit elements demon-
+                                           strate substantial efficiency gains: the proposed approach typically outperforms state-of-the-art fast
+                                           iterative and fast direct solvers by one to two orders of magnitude.
+
+                                              Key words. scattering matrices, waveguides, Helmholtz equation, boundary integral equations,
+                                           domain decomposition, fast algorithms
+
+                                              MSC codes. 31A10, 35Q61, 45B05, 65R20, 65F55
+
+
+                                                1. Introduction. Accurate simulations for integrated photonic circuits play a
+                                           vital part in their design process. For this reason, there exists a large variety of
+                                           methods for simulating these systems, such as finite difference time domain meth-
+                                           ods [5, 34, 44, 58], finite element methods [12, 37, 39, 56, 59, 61, 63], beam prop-
+                                           agation methods [1, 2, 4, 18, 40, 41, 60], and boundary integral equation meth-
+                                           ods [9, 50, 22, 53, 57]. A description of most of these methods can be found in [46].
+                                                In the time-harmonic setting, the electromagnetic waves in these devices satisfy
+                                           Maxwell’s equations with appropriate boundary conditions. In two dimensions, and
+                                           in the transverse electric or transverse magnetic modes, the waves satisfy Helmholtz
+                                           boundary value problems. A key difficulty in the simulation of these devices is their
+                                           large size as measured in wavelengths of propagating light — typically the wavelength
+                                           is about a micrometer, while the devices are millimeters in size. This corresponds to
+                                           a computational domain that is about 1000 wavelengths across. As this is a high
+                                           frequency problem, the complexity of many of the above methods tends to scale at
+                                           least quadratically in the size of the computational domain.
+                                                A device typically consists of several photonic circuit elements and a collection of
+                                           ports which support a finite number of propagating modes. In the ports, there also is
+                                           an evanescent field, which can be neglected as long as the length of the ports is O(1)
+                                           wavelengths in size. Moreover, the design of these devices tends to be modular, i.e.,
+                                           complicated photonic devices are assembled from a few identical circuit elements and
+                                           rectangular connectors (see Fig. 1).
+                                                In this paper, we develop an efficient method for the simulation of such metal-
+
+                                              ∗ Department of Statistics and CCAM, University of Chicago, Chicago, NY (tgood-
+
+                                           will@uchicago.edu).
+                                              † Center for Computational Mathematics, Flatiron Institute, Simons Foundation, New York, New
+
+                                           York 10010 (sjiang@flatironinstitute.org).
+                                              ‡ Department of Mathematics, Indian Institute of Technology Bombay, Mumbai, India
+
+                                           (mrachh@iitb.ac.in).
+                                              § Center for Computational Mathematics, Flatiron Institute, Simons Foundation, New York, New
+
+                                           York 10010 (ksugita@flatironinstitute.org).
+                                                                                             1
+2                   T. GOODWILL, S. JIANG, M. RACHH, K. SUGITA
+
+
+lic waveguide systems in two dimensions. The solver consists of two steps: dividing
+the domain into its individual circuit elements and storing their solution operators
+as impedance-to-impedance maps, followed by “gluing” the solutions across circuit
+elements by enforcing continuity of the potential and its normal derivative. The
+impedance-to-impedance maps of the circuit elements are projected onto an appro-
+priate bases whose cardinality depends only on the number of propagating modes
+supported in the element and its neighbors (i.e., other circuit elements that share an
+edge with it), and the size of the separator. More importantly, the cardinality of the
+basis for representing the solution in the individual components is independent of the
+size of element as measured in wavelengths. This significantly reduces the size of lin-
+ear system to be solved in the second stage — for many practical devices, dense linear
+algebra methods can be used for its solution. A key benefit of this modularization
+is that instead of solving a partial differential equation (PDE) on a domain with N
+photonic circuit elements, we can solve N uncoupled PDEs, one for each photonic
+element, followed by the inversion of a significantly smaller linear system.
+     Related work: The solution operators on the individual circuit elements are also
+often referred to as a scattering matrix which map “incoming” data to “outgoing”
+data. They have proven to be an extremely useful mathematical tool and concept for
+studying any system that exhibits the linear relationship between its input and output
+data. There is a long history of research on the scattering theory in mathematical
+physics, we do not seek to review the literature extensively, but some recent examples
+include [7, 6, 13, 14, 25, 10, 8]. A discussion of their uses in the design and development
+of microwave network systems can be found in [47], for example.
+     The solver presented in this work is also related to the Hierarchical Poincaré
+Steklov (HPS) solvers for computing solutions of time-harmonic wave-scattering prob-
+lems using piecewise high-order spectral elements, see [24, 23, 42, 20, 19], for example.
+Our method varies in two key regards. First, the discretization of the individual circuit
+elements is based on an integral equation formulation rather than a direct discretiza-
+tion of the PDE, and second a hierarchical solve is not necessary in this context owing
+to the small system size after constructing the solution operators of the circuit ele-
+ments. Akin to the method presented here, the HPS method also has a gluing stage
+where the solution operators computed on sub-domains are combined by enforcing
+smoothness of solutions across their boundaries. This approach can easily be adapted
+for the solution of very large networks of circuit elements when direct methods become
+computationally expensive.
+     Finally, a related approach has been applied for the simulation Stokes flow in
+complex branched structures [54]. In this case, similar to metallic waveguides, there
+is one static mode in each “circuit” element, while the rest of the modes decay expo-
+nentially. The work assumes that the circuit elements are separated by a sufficiently
+long straight channel so that all evanescent modes decay below a prescribed tolerance
+— we make no such assumption.
+     Contributions: There are four main contributions of this work. First, we present
+a well-posed PDE formulation of the problem, including appropriate radiation condi-
+tions at infinity. Following existing work, the outgoing radiation conditions at infinity
+are expressed in terms of projectors onto the propagating modes on the boundaries
+of the ports. The novelty here is a proof of uniqueness of the coefficients of outgoing
+propagating modes for any incoming data. While trapped modes are known to exist
+in certain geometries, they do not project onto the propagating part of the solution.
+     Second, the construction of the impedance-to-impedance maps on the circuit ele-
+ments requires the solution of a mixed Dirichlet-Impedance boundary value problem.
+          COMPUTING THE SCATTERING MATRIX OF WAVEGUIDE CIRCUITS                                 3
+
+                 L               Ω0
+                                             Γ                                             Ω2
+   Ω1                                                                              γ2
+            γ1
+                                                                                   γ3
+                                                                                           Ω3
+
+
+
+      Fig. 1. An example waveguide circuit. The compact region Ω0 and three straight chan-
+nels Ω1 , Ω2 , and Ω3 . The regions Ω0 and Ωj are separated by a line segment γj . The figure also
+illustrates the definition of the truncation length L.
+
+
+
+Standard integral equations tend to require the evaluation of near-hypersingular in-
+tegrals. Inspired by the work of [26], we introduce a fictitious symmetric boundary
+along the Dirichlet segment near the mixed-boundary junctions to cancel the nearly
+hypersingular contributions on the adjacent impedance segment. This modification
+results in an integral operator which is Fredholm and only requires evaluation of
+integral operators with weakly singular kernels.
+     Third, by retaining an appropriate number of decaying (evanescent) modes in the
+impedance-to-impedance map, the connectors between circuit elements can be made
+arbitrarily short without loss of accuracy. We provide a heuristic, backed by numerical
+experiments, to empirically determine the number of terms required in the basis.
+     Finally, our divide-and-conquer domain decomposition approach is highly effi-
+cient. We demonstrate its efficiency by comparing it to three other methods in terms
+of the CPU-time required for computing solutions on electromagnetically large pho-
+tonic devices — (i) a fast iterative solver accelerated by wide-band fast multipole
+methods (FMMs) [16, 28], (ii) a fast direct solver based on recursive skeletoniza-
+tion [36, 35], and (iii) a hybrid solver that uses a low-accuracy fast-direct solver as a
+preconditioner for the FMM-accelerated iterative solver. Our approach outperforms
+these solvers by one to two orders of magnitude.
+     The paper is organized as follows. Section 2 formulates the problem and proves
+that the scattering matrix is well-defined. Section 3 introduces the impedance-to-
+impedance map and a domain-decomposition strategy for its computation. Section 4
+constructs a Fredholm integral equation of the second kind for the mixed Dirich-
+let–Impedance problem. Section 5 outlines the complete numerical algorithm and an-
+alyzes its complexity. Section 6 presents numerical results and compares our method
+with state-of-the-art fast solvers.
+    2. Problem setup. In two dimensions, metallic waveguides can be modeled by
+the Helmholtz equation with homogeneous Dirichlet or Neumann boundary condi-
+tions. Let the interior of the waveguide circuit be denoted Ω, and let ∂Ω denote its
+boundary. Suppose that this domain can be split into a compact region Ω0 (with
+boundary ∂Ω0 ) and a collection of semi-infinite rectangles Ω1 , . . . , ΩP , which repre-
+sent the input/output channels of the device (see Fig. 1). Suppose further that the
+channels continue into Ω0 at least a distanceL. Finally, let γp be the boundary
+between Ω0 and Ωp and let Γ = ∂Ω0 \ ∪P    p=1 γp .
+    For concreteness, consider the Dirichlet boundary value problem. Inside Ω, there
+4                    T. GOODWILL, S. JIANG, M. RACHH, K. SUGITA
+
+
+is a potential u that satisfies
+                               ∆u(x) + k 2 u(x) = 0,              x ∈ Ω,
+(2.1)
+                                                   u(x) = 0,      x ∈ ∂Ω,
+with appropriate conditions at infinity. The formulation of the conditions at infinity
+requires understanding the nature of allowable solutions in each port Ωp .
+    The solutions in such rectangular ports are easily computed via separation of
+variables. Let (xp , yp ) denote local coordinates for the port Ωp , obtained by an ap-
+propriate translation and rotation, such that
+                                                                     
+                                   2                            dp dp
+(2.2)        Ωp = (xp , yp ) ∈ R : xp ∈ (0, ∞) , and yp ∈ − ,              ,
+                                                                2 2
+where dp is the width of port p, and xp = 0 corresponds to the boundary γp .
+                       1
+    Any solution u ∈ Hloc (Ωp ) of the Helmholtz equation in Ωp with Dirichlet bound-
+                                        1
+ary conditions can be written as an Hloc  -convergent series
+                                   ∞                                
+                                   X            p                p
+(2.3)            u(xp , yp ) =         cpm,+ eiβm xp + cpm,− e−iβm xp bpm (yp ),
+                                   m=1
+
+where
+                         s                                                  s              2
+                             2            mπ            dp                                 mπ
+(2.4)      bpm (yp ) =          sin                yp +           and     p
+                                                                         βm =   k2 −                 .
+                             dp           dp            2                                  dp
+                               p
+The basis functions e±iβm xp bpm (yp ) are referred to as the modes supported by Ωp .
+                 p
+For m small, βm     is real, and so the mode will propagate in the channel with constant
+modulus. We adopt the following convention: the coefficient cpm,− corresponds to a
+mode incident on γp (an “incoming” mode), whereas cpm,+ corresponds to a mode
+scattered away from γp (an “outgoing” propagating mode). For sufficiently large
+      p                                                                          p
+m, βm   is purely imaginary; adopting the standard square-root branch (so Imβm     > 0),
+               p                                                                     p
+the mode e   iβm xp
+                     is evanescent and decays exponentially, whereas the mode e−iβm xp
+grows exponentially. In what follows, let Mp denote the number of propagating modes
+for each subdomain Ωp . We will always assume that Mp > 0, i.e., kdp > π.
+     Physically meaningful scattering problems in such domains correspond to the
+computation of an outgoing scattered field in response to incoming propagating modes.
+An outgoing scattered field is one which includes only the outgoing propagating modes,
+and the evanescent modes. More precisely, for each port, we introduce the following
+projection operators
+                                Z                       Z
+                                                  ′
+                          p
+(2.5)                    Pm u=       b̄pm u and Pmp u =    b̄pm ∂xp u .
+                                      γp                            γp
+
+Using these, the coefficients in (2.3) are given by
+                                     1       ′
+                                                           
+(2.6)                     cpm,± =     p   ±Pmp u + iβm
+                                                     p  p
+                                                       Pm u .
+                                   2iβm
+Suppose further that the field can be written as
+                         (
+                            u|Ωp = uin
+                                    p + up   p = 1, . . . , P
+(2.7)                                                         ,
+                            u|Ω0 = u0
+         COMPUTING THE SCATTERING MATRIX OF WAVEGUIDE CIRCUITS                           5
+
+where uin
+       p are prescribed incoming fields of the form
+
+                                            Mp
+                                            X                  p
+(2.8)                    uin
+                          p (xp , yp ) =          cpm,− e−iβm xp bpm (yp )
+                                            m=1
+
+and the up ’s are outgoing in the sense that
+                                 ′            
+(2.9)                            Pmp − iβmp  p
+                                            Pm   up = 0
+
+for all m. By the relation (2.6), this outgoing condition is equivalent to the statement
+that each up can be written as
+                                            ∞
+                                            X              p
+(2.10)                    up (xp , yp ) =         cpm,+ eiβm xp bpm (yp ).
+                                            m=1
+
+    For u defined by (2.7) to be a solution of (2.1), u0 , . . . , uP satisfy the following
+system of equations
+
+                                  ∆u0 + k 2 u0 = 0 in Ω0
+(2.11)
+                                  ∆up + k 2 up = 0 in Ωp
+
+for p = 1, . . . , P , along with the boundary conditions,
+
+                                                  u0 = 0 on Γ
+                                                  up = 0 on ∂Ωp \ γp
+(2.12)
+                                       u0 = up + uin
+                                                  p on γp
+
+                          ∂np u0 = ∂np up + ∂np uin
+                                                 p on γp .
+
+Furthermore up , p = 1, 2, . . . P are outgoing solutions in Ωp and also satisfy (2.9) on
+γp .
+     It is well known that there may be nontrivial solutions of the whole system (2.9),
+(2.11), and (2.12) even with uin  p = 0 for all p. These nontrivial solutions are called
+trapped modes and are known to be evanescent. We will therefore generally only
+be able to uniquely determine the coefficients of the outgoing propagating modes.
+To prove this uniqueness, we introduce the following lemma, which is an immediate
+consequence of Green’s identity.
+     Lemma 2.1 (Generalized optical Theorem (See Lemma 3.2.1 in [45])).              If u0
+satisfies
+
+(2.13)                            ∆u0 + k 2 u0 = 0 in Ω0
+
+then the following equation holds:
+                                       Z
+                                                   ∂u0
+(2.14)                            Im          u0       ds = 0
+                                        ∂Ω0        ∂n
+
+where n is the outward normal to ∂Ω0 .
+This lemma allows us to prove the following uniqueness theorem.
+6                      T. GOODWILL, S. JIANG, M. RACHH, K. SUGITA
+
+
+    Theorem 2.2. If uin
+                     p = 0 for all p = 1, 2, . . . P and u0 , . . . , uP solve (2.9), (2.11),
+and (2.12), then
+                             ′              
+(2.15)                       Pmp + iβmp
+                                        Pm p
+                                                up = 0
+
+for m = 1, . . . , Mp and all p.
+    Proof. Since uin
+                  p = 0 for all p and u0 |Γ = 0, it follows from Lemma 2.1 that
+
+                        XZ         ∂up       XZ          ∂u0
+(2.16)               Im         up     = Im           u0      = 0.
+                         p   γp    ∂xp        p    γp    ∂xp
+
+
+     Substituting the outgoing expansion (2.10) of up into (2.16) for each p yields
+                       P
+                       X ∞
+                         X                               Z
+(2.17)            Im               cpm,+ (−iβnp )cpn,+        bpm (yp )bpn (yp )dyp = 0.
+                       p=1 m,n=1                         γp
+
+Using the orthonormality of the bpm ’s, we obtain
+
+                                     X ∞
+                                     P X                        
+(2.18)                          0=                             p
+                                               |cpm,+ |2 Im −iβm   .
+                                     p=1 m=1
+
+                       p
+When m ≤ Mp , we have βm ∈ R, so
+                                   
+                                  p       p
+(2.19)                      Im −iβm   = −βm .
+                       p
+When m > Mp , we have βm ∈ iR+ , so
+                                     
+                                    p
+(2.20)                        Im −iβm   = 0.
+
+Plugging these expressions into (2.18) gives that
+                                             Mp
+                                           P X
+                                           X
+(2.21)                                0=             |cpm,+ |2 βm
+                                                                p
+                                                                  .
+                                           p=1 m=1
+
+         p
+Because βm > 0 for m ≤ Mp , we concluse that cpm,+ = 0 for each m ≤ Mp .                        This
+completes the proof.
+ We now define the scattering matrix that completely characterizes the whole wave-
+ guide structure. The global vector of outgoing propagating mode coefficients, ⃗c+ ,
+ is the concatenation of the coefficient vectors from each of the P ports: ⃗c+ =
+ [⃗c+1 ; ⃗c+2 ; . . . ; ⃗c+P ]. Each block ⃗c+p is a column vector containing the Mp outgoing
+ mode coefficients for port p: ⃗c+p = [cp1,+ ; cp2,+ ; . . . ; cpMp ,+ ]. Similarly, the global vector
+ of incoming propagating mode coefficients, ⃗c− , is structured in the same manner:
+⃗c− = [⃗c−1 ; ⃗c−2 ; . . . ; ⃗c−P ]. Each corresponding block ⃗c−p contains the Mp incoming mode
+ coefficients for port p: ⃗c−p = [cp1,− ; cp2,− ; . . . ; cpMp ,− ].
+   Definition 2.3. The scattering matrix, denoted by S, is the linear operator that
+maps the incoming coefficients vector ⃗c− to the outgoing coefficients vector ⃗c+ , i.e.,
+(2.22)                                       ⃗c+ = S⃗c− .
+Theorem 2.2 shows that S is well-defined.
+            COMPUTING THE SCATTERING MATRIX OF WAVEGUIDE CIRCUITS                        7
+
+    2.1. Neumann boundary conditions. The above analysis extends to photonic
+circuits with Neumann boundary conditions:
+
+                              ∆u(x) + k 2 u(x) = 0,              x∈Ω
+(2.23)
+                                         ∂n u(x) = 0,            x ∈ ∂Ω,
+
+where n is the normal to Ω. For these systems, the modal decomposition (2.3) holds
+with (2.4) replaced by
+(2.24)                                                     s
+             s                                                          2
+   p           2 − δ m1       (m −  1)π       d       p       2
+                                                                   (m − 1)π
+  bm (yp ) =            cos              yp +      , βm = k −                   .
+                  dp             dp           2                        dp
+
+Since the bpm are still orthonormal on γp , the equivalent projections can still be used
+to find the coefficients cpm,+ and Theorem 2.2 remains valid.
+    3. Impedance-to-impedance maps. In order to solve the system of equa-
+tions (2.11) and (2.12), we will use the impedance-to-impedance map for the trun-
+cated domain  Ω0 , which we now define. Recall that the boundary of Ω0 is given by
+Γ ∪ ∪P p=1 j . We demonstrate the construction of solutions for the Dirichlet wave-
+          γ
+guides, an identical procedure can be used for the Neumann waveguides. Consider
+the following boundary value problem (BVP)
+
+                                (∆ + k 2 )v0 (x) = 0 ,        x ∈ Ω0 ,
+                                             v0 (x) = 0 ,     x ∈ Γ,
+(3.1)
+                            ∂v0 (x)
+                                    + iηv0 (x) = fp (x) ,           x ∈ γp ,
+                              ∂n
+for p = 1, 2, . . . P .
+    Lemma 3.1. Suppose η is complex and ℜη ̸= 0. For any fp ∈ H −1/2 (γp ) (3.1)
+has a unique solution v0 ∈ H 1 (Ω0 ).
+     Proof. Uniqueness follows from the energy identity plus unique continuation; ex-
+istence follows from a Gårding inequality and the Fredholm alternative (see, for ex-
+ample, [43, 23]).
+Once we have solved (3.1), we can compute the outgoing impedance data gp = ∂v         ∂n −
+                                                                                        0
+
+
+iηv0 for x ∈ γp , p = 1, 2 . . . P . We define the impedance-to-impedance map for this
+setup, denoted I, as the operator that maps the input vector [f1 ; f2 ; . . . fP ] to the
+output vector [g1 ; g2 ; . . . gP ]. Both fp and gp contain contributions from the complete
+basis of propagating and evanescent modes. Consequently, their modal coefficient
+vectors belong to the infinite-dimensional Hilbert space l2 .
+    We now introduce a truncated impedance-to-impedance map, denoted by I trunc .
+This map operates on a restricted input space, requiring that the input fp lies in the
+                     Mp
+subspace span{bpm }m=1       . The map then projects the corresponding full output, gp ,
+onto this same subspace to produce the final output, g̃p . In other words, we consider
+only the sine-series coefficients that correspond to propagating modes. More precisely,
+suppose that
+                                       Mp
+                                       X
+(3.2)                     fp (yp ) =         fˆm
+                                               p p
+                                                 bm (yp ) ,   p = 1, 2, . . . P ,
+                                       m=1
+8                       T. GOODWILL, S. JIANG, M. RACHH, K. SUGITA
+
+
+where yp as before is the transverse coordinate in port p. The functions g1 , g2 . . . gp can
+also be expressed in a sine-series expansion since the homogeneous Dirichlet conditions
+imply that ∂v       ∂v0                             p
+              ∂n = ∂xp = 0 at yp = ±dp /2. Let ĝm denote the sine-series coefficients
+                0
+
+
+of gp , i.e.,
+                                                   ∞
+                                                   X
+                                                           p p
+(3.3)                                 gp (yp ) =         ĝm bm (yp ) ,
+                                                   m=1
+
+for p = 1, 2, . . . P . In this basis, the truncated impedance-to-impedance operator
+I trunc is represented by a matrix that maps the input coefficients fˆm        p
+                                                                                  to the output
+               p
+coefficients ĝm , for m = 1, 2, . . . Mp and p = 1, 2, . . . P . In other words, we have
+(3.4)                                       I trunc = PIP,
+where P is the projection operator onto the finite dimensional subspace containing
+only propagating modes.
+     The key observation is that I trunc serves as a compact mathematical represen-
+tation of the interior domain Ω0 , containing all the necessary information about its
+scattering characteristics. To illustrate how I trunc can be used to solve the whole
+system (2.9), (2.11) and (2.12), we consider a simplified two-port geometry (P = 2)
+where each port supports a single propagating mode (M1 = M2 = 1). The field is
+                                                      −iβ11 x1 1
+excited by an incoming wave in Port 1, uin     1 = e          b1 (y1 ), while the incoming field
+in Port 2 is zero. We assume the port truncation length L is sufficiently large such
+                                                p
+that evanescent modes have decayed        (|e−iβm L | < ε for all m ≥ 2 and p = 1, 2). Under
+                          p iβ1p xp p
+this assumption, up = c+ e         b1 (yp ) + O(ε), where the coefficients of the outgoing
+propagating modes c1+ , c2+ are unknowns. Ignoring the O(ε) term, the impedance data
+on the boundaries γ1 and γ2 are defined in terms of their first basis coefficients, fˆ11
+and fˆ12 :
+
+    f1 (y1 ) = ∂n1 u0 + iηu0 = fˆ11 b11 (y1 )      and         f2 (y2 ) = ∂n2 u0 + iηu0 = fˆ12 b21 (y2 )
+Similarly, let ĝ1p be the sine series coefficients of ∂np u0 − iηu0 . The truncated operator
+I trunc then provides the linear map between these coefficients:
+                                                ˆ
+                                               1  1
+                                        trunc f1        ĝ1
+(3.5)                                 I         ˆ2 = ĝ 2
+                                               f1         1
+
+                         ⃗
+Let ⃗c+ = [c1+ ; c2+ ], fˆ = [fˆ11 ; fˆ12 ], and ⃗ĝ = [ĝ11 ; ĝ12 ]. Then the continuity conditions in
+(2.12) are equivalent to
+(3.6)         ∂np u0 ± iηu0 = (∂np up ± iηup ) + (∂np uin     in
+                                                       p ± iηup ),                 p = 1, 2.
+That is,
+                                                   1        
+                                      ⃗ˆ           i(β1 − η)
+                                     f = D+⃗c+ −               ,
+                                                       0
+(3.7)                                              1        
+                                     ⃗ĝ = D−⃗c+ − i(β1 + η) ,
+                                                       0
+where D± are 2 × 2 diagonal matrices given by
+                                1                     
+                                i(β1 ± η)        0
+(3.8)                    D± =                            .
+                                     0      i(β12 ± η)
+          COMPUTING THE SCATTERING MATRIX OF WAVEGUIDE CIRCUITS                                  9
+
+Combining (3.5) and (3.7), we obtain
+                                                     1        
+                                            " #     i(β1 − η)
+                                              ⃗c+
+                           
+                            D+      −I                  0     
+(3.9)                                 trunc      ⃗ =   1
+                                                               ,
+                            D−     −I           fˆ  i(β1 + η)
+                                                         0
+
+    This approach extends directly to a general waveguide circuit with P ports, each
+supporting Mp propagating modes. We define the global vector of impedance data
+                                                                          ⃗    ⃗ ⃗             ⃗
+coefficients as the concatenation of the coefficients from each port: fˆ = [fˆ1 ; fˆ2 ; . . . fˆP ]
+                      ⃗
+where each block is fˆp = [fˆ1p ; . . . fˆM
+                                          p
+                                            p
+                                              ]. The vector of unknown outgoing propagating
+mode coefficients, ⃗c+ , is structured in the same manner. Then the vectors for the
+                    ⃗
+impedance data (fˆ), the unknown outgoing propagating mode coefficients (⃗c+ ), and
+the incoming mode coefficients (⃗c− ) satisfy the system of equations
+                                                 " # 
+                                                   ⃗c+
+                                                                 
+                              D+          −I                D−⃗c−
+(3.10)                                                ⃗ =           ,
+                             D− −I trunc             fˆ     D+⃗c−
+
+where D+ and D− are diagonal matrices with diag D± = i[(β⃗ 1 ± η); (β⃗ 2 ± η); . . . (β⃗ P ±
+η)].
+     In summary, our method reduces the waveguide problem (2.9), (2.11) and (2.12)
+to a two-stage process. First, the matrix I trunc is computed to characterize the interior
+domain Ω0 . Second, the complete solution is found by solving the linear system (3.10)
+                                    ⃗
+with an auxiliary unknown vector fˆ. We note that solution to the linear system (3.10)
+is only an approximation to (2.9), (2.11), and (2.12), since the O(ε) evanescent terms
+in up were ignored in the derivation of (3.10).
+    Theorem 3.2. Suppose η in (3.1) satisfies Re(η) < 0. For any right-hand side,
+there exists a unique solution to the linear system (3.10).
+     Proof. Since (3.10) is a finite linear system, the uniqueness implies the existence.
+ Thus, we only need to show the uniqueness, that is, if ⃗c− is a zero vector, then both
+         ⃗                                                   ⃗
+⃗c+ and fˆ have to be the zero vectors. Suppose that [⃗c+ , fˆ] is a null vector of (3.10).
+ Suppose that w0 is a solution to (3.1) with data
+
+                                               Mp
+                               ∂w0             X
+(3.11)                             + iηw0    =     fˆm
+                                                     p
+                                                       bm (yp ) .
+                               ∂n         γp   m=1
+
+The first block row of equations in (3.10) imply that
+
+                              Mp                 Mp
+              ∂w0             X                  X
+(3.12)            + iηw0    =     fˆm
+                                    p
+                                      bm (yp ) =        p
+                                                     i(βm + η)cpm,+ bpm (yp ) .
+              ∂n         γp   m=1                m=1
+
+There exists a unique solution w0 to (3.1) with this data, and let apm denote the
+coefficients of the outgoing impedance data, i.e.,
+                                                ∞
+                               ∂w0             X
+(3.13)                             − iηw0    =     apm bpm (yp ) .
+                               ∂n         γp   m=1
+10                      T. GOODWILL, S. JIANG, M. RACHH, K. SUGITA
+
+
+Using the second block row of (3.10), it follows that
+
+(3.14)          apm = i(βm
+                         p
+                           − η)cpm,+ ,             m = 1, 2 . . . Mp , p = 1, 2, . . . P .
+
+and thus
+                              Mp                                                 ∞
+              ∂w0             X                                                  X
+(3.15)            − iηw0    =        p
+                                  i(βm − η)cpm,+ bpm (yp ) +                          apm bpm (yp ) .
+              ∂n         γp   m=1                                           m=Mp +1
+
+
+Combining (3.12) and (3.15), we get
+                                   Mp                           ∞
+                                   X                            X       apm p
+                        w0 |γp =         cpm,+ bpm (yp ) −                 b (yp )
+                                   m=1
+                                                                        2iη m
+                                                             m=Mp +1
+(3.16)
+                                   Mp                               ∞
+                    ∂w0    X                                        X      apm p
+                         =   iβ p cp bp (yp ) +                               b (yp )
+                    ∂n γp m=1 m m,+ m                                       2 m
+                                                                 m=Mp +1
+
+p = 1, 2, . . . P . Finally, applying Lemma 2.1 to w0 yields
+                    Z                    P Z
+                               ∂w0      X         ∂w0
+           0 = Im         w0       = Im        w0
+                    ∂Ω0        ∂n       p=1 γp
+                                                   ∂n
+                                                                                                  
+                                         P   Mp                                      ∞
+                                        X    X                                       X   apm apm 
+(3.17)                             = Im                    p p
+                                                  cpm,+ · iβm cm,+ −                           ·
+                                             p=1     m=1
+                                                                                         2iη 2
+                                                                                 m=Mp +1
+                                                                                              
+                                           P         Mp                           ∞
+                                           X         X                    1       X
+                                    =−                   |cpm,+ |2 −                  |apm |2  .
+                                           p=1     m=1
+                                                                        4Re(η)
+                                                                                 m=Mp +1
+
+
+Since Re(η) < 0, the result follows.
+    Remark 3.3. From (3.10), it is clear that if I trunc is known, the scattering matrix
+can be computed as follows
+                                                             −1     
+                                 S    D+              −I             D−
+(3.18)                             =                                       ,
+                                 F   D−              −I trunc         D+
+
+                                                   ⃗
+where F is the map from ⃗c− to the impedance data fˆ.
+     Remark 3.4. In order for the scattering matrix computed via (3.18) to be close to
+its true value for the original problem, up should be well approximated by the outgoing
+                       PMp p           p
+                                     iβm xp p
+propagating modes         m=1 c+,m e       bm (yp ). This can always be achieved because
+we can place the external ports at a truncation distance L in Fig. 1 large enough
+                                                               p
+from the interacting regime that all evanescent modes e−iβm xp bpm (yp ) (m > Mp ) have
+decayed to below a given tolerance.
+     3.1. Computing I trunc via domain decomposition. For simple geometries,
+one can find I trunc by directly discretizing and solving (3.1). However, the computa-
+tional cost of solving (3.1) grows rapidly with the size of the waveguide circuit.
+     It is possible to accelerate the construction of I trunc based on a domain decompo-
+sition approach. This can be done by partitioning the truncated domains into many
+           COMPUTING THE SCATTERING MATRIX OF WAVEGUIDE CIRCUITS                                   11
+
+
+
+              γ1                                                                     γ2
+                               Ω̃1           L1 L2               Ω̃2
+
+                                                   γ12
+
+
+     Fig. 2. An example of a component divided into components Ω̃1 and Ω̃2 by the curve γ12 . The
+figure also shows the definition of the lengths L1 and L2 .
+
+
+modular components, constructing the impedance-to-impedance operators for the in-
+                                                             ∂u
+dividual components, and imposing continuity of u and ∂n         at the common edges of
+the individual components.
+     To illustrate this approach, suppose that the region Ω0 with two ports γ1 , γ2 is
+partitioned into two components Ω̃1 and Ω̃2 , i.e., Ω0 = Ω̃1 ∪ Ω̃2 , with both components
+having one port each. Let γ12 denote their common boundary, i.e., γ12 = ∂ Ω̃1 ∩ ∂ Ω̃2 ,
+see Figure 2. We assume that the normal to γ12 is pointing away from Ω̃1 . Let Ijtrunc
+denote the impedance to impedance operators for Ω̃j , j = 1, 2 which we write in the
+following block 2 × 2 form corresponding to impedance data on γ1 and γ12 for Ω̃1 ,
+and γ2 and γ12 for Ω̃2 , i.e.,
+                         "                    #            "                    #
+                              (1)     (1)                      (2)         (2)
+                 trunc     Aγ1 ,γ1 Aγ1 ,γ12        trunc     Aγ2 ,γ2 Aγ2 ,γ12
+(3.19)          I1     =     (1)     (1)        , I2     =    (2)         (2)     .
+                           Aγ12 ,γ1 Aγ12 ,γ12               Aγ12 ,γ2 Aγ12 ,γ12
+
+                                     ⃗     ⃗ ⃗
+ Given the impedance data vectors fˆ = [fˆ1 ; fˆ2 ] and ⃗ĝ = [⃗ĝ 1 ; ⃗ĝ 2 ] on γ1 and γ2 , our goal
+                                         ⃗
+is to find the matrix I trunc such that fˆ = I trunc⃗ĝ. Let h± = ∂u ± iηu
+                                                                                        
+                                                                            ∂n            γ12
+                                                                                               denote
+the impedance data on the interface γ12 and ĥ± are the coefficient vectors of h± in
+the modal basis inherited from ∂ Ω̃1 . Then by definition, we have
+                               " #                          "       #
+                 ⃗ĝ
+                1              ⃗ˆ1        ⃗
+                                          2 
+                                            ĝ                 ⃗ˆ2
+(3.20)               = I1trunc  f     ,           = I2trunc    f      ,
+                 ĥ−            ĥ+       −Dĥ+               −Dĥ−
+
+where D is the diagonal matrix with entries ±1 depending on the symmetry of the
+corresponding basis function. Note that negative signs in the above equation relating
+to I2trunc account for the fact that the normal to γ12 points into Ω̃2 . These equations
+can be combined to give the following block system
+                (1)                  (1)
+                                                           ⃗   
+                 Aγ1 ,γ1      0     Aγ1 ,γ12      0          fˆ1      ⃗ĝ 1
+                             (2)                  (2)       ⃗2  ⃗ 2 
+                0        Aγ2 ,γ2      0      −Aγ2 ,γ12   fˆ  ĝ 
+               
+(3.21)          (1)                 (1)                    =  .
+               Aγ12 ,γ1      0    Aγ12 ,γ12     −I        ĥ+       0
+                            (2)                 (2)                     0
+                   0      Aγ12 ,γ2     D     −Aγ12 ,γ12 D    ĥ−
+
+    We can use a Schur complement to eliminate ĥ± and find
+                                               ⃗ˆ1
+                             " #             " #
+                              ⃗ĝ 1     trunc f
+(3.22)                        ⃗ĝ 2
+                                    = I        ⃗ ,
+                                              fˆ2
+12                         T. GOODWILL, S. JIANG, M. RACHH, K. SUGITA
+
+
+where
+                       "                  #
+                          (1)
+             trunc       Aγ1 ,γ1    0
+         I           =             (2)
+                           0      Aγ2 ,γ2
+(3.23)                 "                    #"                                #−1 "                         #
+                          (1)                  (1)                                      (1)
+                         Aγ1 ,γ12      0      Aγ12 ,γ12            −I                 Aγ12 ,γ1      0
+                     −                 (2)                        (2)                              (2)          .
+                           0      −Aγ2 ,γ12     D              −Aγ12 ,γ12 D             0        Aγ12 ,γ2
+
+    3.2. Selection of modes at the interface. The divide-and-conquer scheme,
+using truncated impedance-to-impedance maps, can effectively handle closely con-
+nected sub-components. When sub-components are close, retaining only propagating
+modes at the interface γ12 results in a significant loss of accuracy. It is therefore
+necessary to include a sufficient number of evanescent modes, b12   m for m > M12 , in
+the impedance-to-impedance maps I1trunc and I2trunc . These modes, which would de-
+cay in a semi-infinite port, are essential for resolving near-field interactions. The
+merging formulas (3.21)–(3.23) in Section 3.1 apply directly to this expanded modal
+basis. If these were ports instead of continuing to another subdomain, these modes
+would correspond to evanescent modes which would decay exponentially away from
+the interface γ12 . Based on this heuristic, we expect the error in (3.23) to decay like
+                                      12                   π
+(3.24)                          eiβM +1 min(L1 ,L2 ) ∼ e− d12 min(L1 ,L2 )M ,
+
+where M ≥ M12 is the total number of modes included in ĥ± . To verify the merging
+formula and the heuristic above, consider the domain in Fig. 3, which is constructed
+from two simple components with M12 = 1. In Fig. 4, we plot the error as a func-
+tion of the channel length, L, i.e., the length of the rectangular section between the
+two components, and the number of terms M included in the representation on γ12 .
+For both Dirichlet and Neumann waveguides, the error decreases exponentially with
+respect to L, and the rate of this decay increases as more modes are added.
+    Remark 3.5. In [51], a closely related approach is studied, with Dirichlet condi-
+tions imposed at the interfaces. As in [54], that work assumes the components are
+connected by sufficiently long straight channels so that evanescent modes decay below
+a prescribed tolerance and can be neglected at the interface.
+
+    3.3. A graph-based method for merging multiple components. If the
+region Ω0 is partitioned into the subcomponents Ω̃1 , . . . Ω̃N , we can extend the merging
+formulas in Section 3.1 to build I trunc for the whole domain. In this case, we can
+think of the subcomponents as nodes on a graph. The nodes Ω̃j and Ω̃l are said to
+be connected by an edge if γjl = ∂ Ω̃j ∩ ∂ Ω̃l is nonempty. If the local impedance-
+to-impedance maps Ijtrunc are known, we can construct I trunc through an analogue
+of (3.21) and (3.23).
+    To do this, we introduce the auxiliary coefficient vectors ĥj,l  ± which represent the
+impedance data ∂nj u ± iηu γ on the interfaces separating Ω̃j and Ω̃l . We then con-
+                                           jl
+
+struct a sparse block system of the form (3.21). If the node Ω̃j is connected to Pj
+other nodes, then its truncated impedance-to-impedance map Ijtrunc will have Pj × Pj
+blocks. The nonzero blocks in the row of the sparse block system corresponding
+to ĥj,l                                 trunc
+     ± will consist of Pj sub-blocks of Ij     and one diagonal matrix. If the external
+port Ωp is connected to the component Ω̃jp , then the row corresponding to the imped-
+            ⃗
+ance data fˆp will have Pj non-zero blocks. Matrices with this graph-based sparsity
+                                  p
+                                  COMPUTING THE SCATTERING MATRIX OF WAVEGUIDE CIRCUITS                                                              13
+
+
+
+
+    Fig. 3. The real part of an example solution in geometry used to test the accuracy of (3.23).
+The red dashed line indicates the line separating the components, γ12 .
+
+                         0                                                                         0
+                                                          Mmerge = 1                                                             Mmerge = 1
+                         -2                               Mmerge = 2                               -2                            Mmerge = 2
+                                                          Mmerge = 3                                                             Mmerge = 3
+    log10 merge error
+
+
+
+
+                                                                              log10 merge error
+
+
+
+
+                                                          Mmerge = 5                                                             Mmerge = 5
+                         -4                               Mmerge = 9                               -4                            Mmerge = 9
+                                                          Mmerge = 30                                                            Mmerge = 30
+                         -6                               Mmerge = 100                             -6                            Mmerge = 100
+
+                         -8                                                                        -8
+
+                        -10                                                                       -10
+                              0      2   4     6     8        10         12                             0   2   4     6     8        10         12
+                                         Channel length                                                         Channel length
+
+     Fig. 4. Error in merging impedance-to-impedance maps of two sub-domains separated by chan-
+nel length L. The left and right figures show the errors for Dirichlet and Neumann boundary
+conditions respectively.
+
+
+
+patterns have been well studied and there exist many algorithms capable of efficiently
+solving such systems, see [17, 62], for example. In practice the number of components
+and the number of modes per edge are small enough that the system can be solved
+quickly using any sparse matrix solver.
+     Remark 3.6. Some waveguide circuits may include long straight segments. If
+these are long enough, then the computational cost of discretizing these segments
+can be prohibitively expensive. To avoid this problem, we can replace the center of
+this segment by an extra circuit element. For this circuit element the impedance-to-
+impedance map can be found analytically, which removes the need to discretize these
+long segments.
+    4. Computing impedance maps via boundary integral equations. We
+use a boundary integral equation (BIE) formulation to solve the BVP (3.1) and com-
+pute the truncated impedance-to-impedance map for each sub-component. Truncat-
+ing the computational domains for waveguide systems typically results in many right-
+angled corners. It is well-known that solutions to boundary integral equations can de-
+velop singularities in the vicinity of these corners and at junctions with mixed bound-
+ary conditions. A related issue when solving integral equations with mixed boundary
+conditions is that using standard representations associated with each boundary con-
+14                  T. GOODWILL, S. JIANG, M. RACHH, K. SUGITA
+
+
+dition restricted to the relevant boundaries requires evaluation of nearly hypersingular
+integrals and the resulting integral operators may not be Fredholm.
+     To illustrate this issue, consider the case of Dirichlet waveguides. Let Gk (r) =
+   (1)
+iH0 (kr)/4 denote the fundamental solution to the 2D Helmholtz equation, where
+  (1)
+H0 is the zeroth-order Hankel function of the first kind. Let Sγ̃ and Dγ̃ denote the
+single and double layer operators given by
+                     Z                                         Z
+                                                                   ∂Gk
+(4.1) Sγ̃ [σ](x) :=      Gk (x, y)σ(y)dsy and Dγ̃ [σ](x) :=            (x, y)σ(y)dSy .
+                      γ̃                                        γ̃ ∂ny
+
+Here γ̃ is any curve in R2 . While the standard method for an interior Dirichlet problem
+uses a combined field representation D + ikS/2, the interior impedance problem is
+typically solved using only the single layer representation. Thus, it might be tempting
+to solve the mixed boundary value problem by representing the solution as
+                                                         
+                                                     ik
+(4.2)                      u = 2S∪p γp [µ] − 2 DΓ + SΓ [σ],
+                                                      2
+where the constants ±2 are chosen such that the jumps on the boundary lead to the
+identity matrix. Unfortunately, this representation will be hypersingular due to the
+mixed boundary conditions and the corner between Γ and γp .
+     Instead, we take inspiration from the method of images and let Γr be the portion
+of Γ within a distance r of γp . Let Γ̃r be the reflection of each piece of Γr about
+the closest γp , and let R : Γr → Γ̃r denote this reflection. Set σr := σ|Γr and
+σ̃r := σr ◦ R−1 on Γ̃r . In order to remove the dominant corner singularity, we add
+the layer potential DΓ̃r with density σ̃r to our representation:
+                                                  
+                                              ik
+(4.3)              u = 2S∪p γp [µ] − 2 DΓ + SΓ [σ] − 2DΓ̃r [σ̃r ] .
+                                               2
+This representation is analogous to using the half-space Dirichlet double layer poten-
+tial for the Helmholtz equation on Γr instead of Dk .
+     The standard jump relations and symmetry of Γr and Γ̃r give that u solves (3.1)
+provided σ and µ solve
+                                                                
+                                             ik
+         µ + (∂n + iη) 2S∪p γp [µ] − 2 DΓ + SΓ [σ] − 2DΓ̃r [σ̃r ] = f on ∪p γp
+                                              2
+(4.4)                                               
+                                                ik
+                      σ + 2S∪p γp [µ] − 2 DΓ + SΓ [σ] − 2DΓ̃r [σ̃r ] = 0 on Γ
+                                                 2
+                                                                   √
+    Theorem 4.1. If Γ is piecewise smooth and Lipschitz and |η| < ( 2 − 1)/2, then
+the integral operator in (4.4) is Fredholm index zero.
+    Proof. The only terms in (4.4) with potentially hypersingular behavior at the
+corner are
+                                                     
+(4.5)                      ∂n −2DΓ [σ] − 2DΓ̃r [σ̃r ] .
+
+To analyze the singularity, we further split Γr and Γ̃r into Γr,p and Γ̃r,p , their con-
+nected components touching γp . Since Gk is smooth away from the diagonal, the only
+potentially singular contribution in (4.5) is
+                                                         
+(4.6)                      ∂n −2DΓr,p [σ] − 2DΓ̃r,p [σ̃r ] γp .
+           COMPUTING THE SCATTERING MATRIX OF WAVEGUIDE CIRCUITS                                   15
+
+
+
+        Γ̃r      Γr
+
+
+
+
+     Fig. 5. An illustration of our image curves. The dashed red lines indicate the portion of Γ
+within a distance r of γ and the dashed blue lines are the reflection of those segments about the line
+segments γp .
+
+
+
+By construction, the quantity in parentheses is even with respect to reflection across
+γp , so its normal derivative is odd and therefore vanishes on γp . The remaining non-
+compact terms in (4.4) are the double layer and the normal derivative of the single
+layer at the corners of ∂Ω0 .
+      To prove the Fredholm structure, we note that it was proved in [49] (see [55] for
+a summary) that for all ϵ > 0 there exists a compact operator D̃ such that
+                                                  1      π  ϵ  1  ϵ
+(4.7)                 DΓ∪(∪p γp ) − D̃        ≤     sin    + = √ + .
+                                         L2       2     2·2 2 2 2 2
+
+There also exists a compact operator S̃ ′ such that ∥SΓ∪(∪
+                                                      ′
+                                                           p γp )
+                                                                  − S̃ ′ ∥L2 ≤ 2√
+                                                                                1
+                                                                                  2
+                                                                                    + 2ϵ . Thus,
+after multiplying by some cutoff functions, the operator on the left hand side (4.4)
+can be written
+            √ as an identity operator, plus a compact    √ operator, plus an operator
+of norm 1/ 2 + ϵ and an operator with norm 2η(1/ 2 + ϵ). A Neumann series
+argument thus gives
+                √ that the operator in (4.4) is of the form invertible plus compact
+provided |η| < ( 2 − 1)/2.
+    For the Neumann waveguides, the mixed boundary conditions are relatively easier
+to handle, as it can be reformulated as an impedance problem on the whole boundary
+but with a piecewise constant impedance function. Using a standard single layer
+representation (see [15]) results in a Fredholm system of equations for the unknown
+densities in this case.
+    5. Numerical algorithm.
+     5.1. Discretization. The boundary Γ is partitioned into 16th-order Gauss–
+Legendre panels, and (4.4) (or its Neumann counterpart) is discretized via a modified
+Nyström scheme. In this scheme, the unknown density σ is represented by its values
+at the quadrature nodes, and the equation is enforced by collocation at those nodes.
+     To evaluate the integral operators in (4.3) and (4.4) at a target x, we split the
+boundary integral into contributions from the self panel, panels near x, and the re-
+maining (far) panels. For the singular self-panel and nearly singular near-panel con-
+tributions we use generalized Gaussian quadrature [11], whereas the smooth far-panel
+contributions are evaluated with standard Gauss–Legendre quadrature. We note that
+there are several other high-order quadrature schemes for singular and nearly singu-
+lar layer potentials, including quadrature by expansion (QBX) and its variants, as
+well as kernel-split methods; see, e.g., [38, 33]. We treat corner singularities using
+16                  T. GOODWILL, S. JIANG, M. RACHH, K. SUGITA
+
+
+recursively compressed inverse preconditioning (RCIP) [32, 29, 30, 31]. Although the
+layer-potential densities are singular at corners, RCIP requires only quadrature rules
+that resolve the singularities of the integral kernels.
+    5.2. Algorithm and complexity analysis. Let ε > 0 denote the prescribed
+tolerance. We summarize our approach for computing S in Algorithm 5.1.
+
+Algorithm 5.1 Fast computation of the scattering matrix S
+     1. Subdivide the domain Ω0 into N components Ω̃i and let divide each channel
+        connecting components halfway between adjacent components.
+     2. Set the number of modes in port p of Ω̃i , denoted by M
+                                                              fi,p , in each port to be
+                                        iβM      Li,p
+        the largest value such that e     f
+                                           i,p          > ε.
+     3. Discretize each boundary ∂ Ω̃i , ensuring that there are enough points on
+        each γi,p to resolve the mode bM   fi,p . Then construct the system matrix
+        for (4.4), and its LU factorization.
+     4. Compute Iitrunc for each component Ω̃i by solving (3.1) once for each mode
+        in
+        PPeach    channel connected to the component. This step requires M       fi =
+            i
+           p=1 M
+               fi,p solves.
+     5. Construct the linear system equivalent to (3.21) that enforces continuity of
+        the solution and its normal derivative in every interface (see Section 3.3) and
+        use a sparse solver to find the Schur complement and compute the truncated
+        impedance-to-impedance map for Ω0 (see (3.23)).
+     6. Solve (3.18) to compute the scattering matrix for the domain Ω0 .
+
+     In order to analyze the computational complexity of the algorithm, for simplicity,
+suppose that each of the N components are distinct and so the local impedance-to-
+impedance maps Iitrunc can’t be reused. Suppose also that all Ω̃i ’s are comparable
+in size and thus discretized using n points each. Finally, suppose that M     fi = M  f is
+independent of i.
+     Under these assumptions, the most costly parts of the algorithm are step 3 with
+a cost of O(N n3 ) and step 4 with a cost of O(N n2 M f). The cost of building the linear
+system in step 5 is O(N M ) and the cost of solving the system with a modern sparse
+                            f
+solver such as [62] will be O(N M  f). In practice, M f ≪ n, so that any sparse solver
+makes the cost of step 5 negligible compared to the cost of steps 3 and 4. Finally the
+cost of step 6 is O(1) and so the total cost of our algorithm is O(N n3 + N n2 M  f).
+     Before proceeding, we discuss the criteria for identifying the components Ω̃i . If
+two components are connected by a very short channel, then the number of relevant
+modes M  fi,p will be large for some p. In the above, we noted that the cost of comput-
+      trunc
+ing Ii      for a single component will be n3 + n2 Mf. Thus, it is typically more efficient
+to treat adjacent subdomains as separate components unless the connecting channel
+is so short that M  fi,p is comparable to the number of discretization nodes for either
+element.
+     With this choice, each domain Ω̃i is O(1) wavelength in size, and for the examples
+considered in this work n is O(103 ). For such small n, dense linear algebra for steps
+3–4 typically outperforms FMM-accelerated iterative solvers or fast direct methods,
+because the latter incur large constant factors; this prefactor penalty is especially
+severe at high accuracies. For larger values of n, the dense linear methods can be easily
+be replaced by fast direct solvers (these would perform better than FMM accelerated
+          COMPUTING THE SCATTERING MATRIX OF WAVEGUIDE CIRCUITS                                17
+
+
+
+
+     Fig. 6. The results of the analytic solution test for our solvers for Dirichlet or Neumann
+waveguide components. In the left figure, we plot the real part of the reference solution. In the
+middle and right figures we plot log10 of the absolute error for the Dirichlet and Neumann solvers
+respectively.
+
+
+iterative solvers since solutions for M
+                                      f different boundary data are required).
+     Remark 5.1. The cost of RCIP compression is dominated by kernel evaluations
+within the recursion. Because our domains contain many corners, we fix the lengths
+of the panels adjacent to each corner and interpolate the resulting compressed RCIP
+blocks using a piecewise-Chebyshev expansion in the corner opening angle.
+     6. Numerical Examples. Algorithm 5.1 has been implemented using chunkie
+— an excellent MATLAB integral equation toolbox [3]. All numerical experiments in
+this section were run on a MacBook Pro with an M2 Max Chip (12 cores). The tol-
+erances were set to 10−14 , unless otherwise specified, and the Helmholtz wavenumber
+was fixed at k = 1.
+    6.1. Accuracy test. In order to test the accuracy of the solver for (3.1), consider
+the computational domain with a single output port in Fig. 6. Suppose that the
+boundary data in (3.1) corresponds to the known solution
+
+(6.1)                                 u(x) = Gk (x, x0 )
+
+with x0 located outside the domain. In Fig. 6, we compare the numerical solution
+(for x0 = (40, 20)) with the exact field. The computed solution is correct to about
+ten digits of accuracy throughout the domain and away from the corners, for both
+Dirichlet and Neumann boundary conditions.
+     6.2. Timing results and comparison with other fast solvers. We now
+study how the computational cost of Algorithm 5.1 scales with the number of com-
+ponents N . Consider a perturbed lattice of 6 × nx points with grid spacing 15 and
+perturbations drawn uniformly from [−2.25, 2.25] × [−2.25, 2.25]. Consider a graph
+where 80% of the edges corresponding to neighboring points on the unperturbed lat-
+tice are connected. The individual components Ω̃i are defined as the union of straight
+channels for all edges on the graph at vertex i, and the device Ω0 = ∪i=1 Ω̃i . The
+width of the channel to d = π + 1, so that there is one propagating mode for the
+Dirichlet case, and 2 propagating modes for the Neumann case. In this construction,
+we also enforce that the full device has exactly 3 external ports for all values of nx .
+     Fig. 7 illustrates an example with nx = 19. The number of components scale
+linearly with nx while n and M  f remain approximately the same. For the example
+with nx = 19, the average n was 2717 and the average M     f was 19. The maximum
+number of modes in any channel maxi,p Mi,p was 8 indicating the use of evanescent
+                                          f
+modes in the merge step were necessary to achieve the desired tolerance.
+18                   T. GOODWILL, S. JIANG, M. RACHH, K. SUGITA
+
+
+     We compare the performance of Algorithm 5.1 (labeled “Merged” in Fig. 8)
+against three fast algorithms that differ only in how they compute I trunc . The
+first, labeled “FMM,” solves (3.1) to a tolerance of 10−10 with GMRES [48], ac-
+celerating matrix–vector products using the fast multipole method [27] as imple-
+mented in fmm2d [28]. The second, labeled “FLAM,” solves (3.1) using the recursive-
+skeletonization fast direct solver [36] in FLAM [35]. The third, labeled “FMM +
+FLAM,” employs a low-accuracy recursive-skeletonization approximate inverse as a
+preconditioner for the FMM-accelerated GMRES solve; the approximate inverse was
+constructed to tolerance 10−3 .
+     The total number of discretization points npts on Ω0 also scales linearly with N ,
+but is a constant factor smaller than N n; in all examples this factor satisfies ≤ 2. This
+reduction occurs because discretizing Ω0 does not require discretizing the subdomain
+boundaries γp,i ⊂ Ω̃i . The runtimes of all four methods as a function of npts are
+plotted in Fig. 8. Algorithm 5.1 is faster than all three fast alternatives described
+above, and its CPU time scales linearly with npts . Although, asymptotically, the
+cost of solving the sparse linear system (3.21) would dominate, the prefactor is so
+small that it is negligible in these tests: in the largest Dirichlet waveguide example,
+constructing Iitrunc for i = 1, 2, . . . , N took 104 seconds, whereas the sparse solve took
+only 0.025 seconds.
+     The CPU time for the other three methods appears to scale worse than O(n2pts ).
+This can be attributed to several factors. For the iterative solvers, increasing N en-
+larges the domain diameter measured in wavelengths, Nλ ; one therefore expects the
+GMRES iteration count to grow with Nλ [21], and the FMM’s expansion order/tree
+depth also increase with frequency, inflating the per-iteration prefactor. For the fast
+direct solver, the cost of obtaining a compressed representation of the inverse is highly
+dependent on the size of the linear system to be inverted directly after all near inter-
+actions have been compressed. Similar to the results in [52], the scaling of O(n2pts )
+may in part be explained by the increased size of this linear system with increasing
+Nλ .
+
+
+      6.3. A large-scale example. As a final example, we compute the scattering
+ matrix S for the geometry in Fig. 9. The domain is constructed in the same manner as
+ the geometries from the previous section but uses a perturbed lattice of 20 × 20 points
+ with a spacing of 24 in both directions, and perturbations drawn uniformly from
+ [−7.8, 7.8] × [−7.8, 7.8]. The final geometry contains N = 380 components with 12
+                       P P f
+ external ports, and i p M      i,p = 10890 of modes. It contains 82 corner junctions,
+ 164 triple junctions, and 134 quadruple junctions. The average number of points
+ on each component Ω̃i was 3498, the average number of modes M        f = 29, and the
+ maximum number of modes in any channel maxi,p Mi,p was 20.
+                                                      f
+      The scattering matrix for this circuit with Neumann boundary conditions was
+ computed using Algorithm 5.1 with the computation of I trunc requiring 584 seconds,
+ of which 0.23 seconds were spent solving the sparse linear system. The cost of com-
+ puting S using (3.18) for this circuit was negligible. In Fig. 9, we plot the solution
+ to (2.11) and (2.12) with incoming data defined by a random collection of coefficients
+⃗c− . The solution u in Ω0 is computed using the impedance data on the interior edges
+ which is readily available through the solution of (3.10). Once the interior impedance
+ data is known, we use the single layer representation to compute the solution in each
+ component. For this example, solving the local systems and evaluating the field at
+ 918213 grid points took 95.4 seconds.
+                                COMPUTING THE SCATTERING MATRIX OF WAVEGUIDE CIRCUITS                                                         19
+
+
+
+
+     Fig. 7. This figure shows the geometry used in our speed tests. In each test, we build a 6 × nx
+grid of simple components and study how the computational time scales with nx . The red lines
+indicate the boundaries between adjacent components.
+
+
+                        3.5
+                                  Merged                                                                     Merged
+                                                                                                 3.5
+                                  FLAM                                                                       FLAM
+                         3        FMM                                                                        FMM
+                                                                             log10 t (seconds)
+
+
+
+                                                                                                  3
+    log10 t (seconds)
+
+
+
+
+                                  FMM + FLAM
+                                                                                                             FMM + FLAM
+                        2.5       O(npts )
+                                  O(n2pts )                                                      2.5         O(npts )
+                                                                                                             O(n2pts )
+                         2                                                                        2
+
+                        1.5                                                                      1.5
+
+                         1                                                                        1
+                          3.4     3.6   3.8       4        4.2   4.4   4.6                             3.4   3.6   3.8     4      4.2   4.4
+                                              log10 npts                                                             log10 npts
+
+     Fig. 8. These figures show the time to find I trunc for the geometry in Fig. 7 versus number of
+points in the global discretization as we increase nx . The left and rights figure shows the timings
+for the Dirichlet and Neumann boundary conditions respectively.
+
+
+
+
+    Fig. 9. An example solution of the Neumann waveguide problem in our larger computational
+domain formed from a 20 × 20 grid of simple components.
+20                    T. GOODWILL, S. JIANG, M. RACHH, K. SUGITA
+
+
+     7. Conclusion. In this work, we present an analysis of and a new numerical
+method for time-harmonic wave scattering problems in large metallic waveguide sys-
+tems in two dimensions. We first show that even though these waveguide systems can
+have trapped modes, the projection of the solution onto the propagating parts in the
+ports (which are infinite in extent) is uniquely determined. The proposed numerical
+method, based on a divide-and-conquer approach, first constructs the solution oper-
+ators of smaller subdomains in a compressed basis, then constructs the solution in
+the whole device by enforcing continuity conditions across interfaces. This approach
+outperforms FMM-accelerated iterative solvers, recursive skeletonization based fast
+direct solvers, and hybrid preconditioned iterative solvers by almost two orders of
+magnitude for devices 80 wavelengths in size in both directions.
+     For all the examples considered in this work, the size of the linear system to
+be solved post compression was sufficiently small so that dense inversion was the
+most computationally efficient. However, as the complexity of the devices grows, fast
+methods would be required for its inversion. The linear system to be inverted is block
+sparse with non-zero entries on subdomains that share an interface — enabling the
+use of fast sparse solvers like UMFPACK [17]. Alternatively, the hierarchical part
+of surface HPS solvers which relies on the local connectivity structure for merging
+solution operators on unstructured meshes (as opposed to standard HPS solvers, for
+which the data structure is a logical quadtree) can be easily adopted as well.
+     The other natural extensions of this work include its extension to the solution
+of metallic waveguide systems in three dimensions, and to dielectric waveguide sys-
+tems in two or three dimensions. While the approach presented in this work extends
+easily to three dimensional metallic waveguide systems, the extension to dielectric
+waveguide systems is significantly more challenging owing to slow decay of the lossy
+radiation into the exterior of the device. The identification of an appropriate basis
+for the solution operators in smaller subdomains which would result in its efficient
+compression remains an open area of research.
+
+    Acknowledgments. We would like to thank Leslie Greengard at Flatiron Insti-
+tute and New York University and Jeremy Hoskins at University of Chicago for many
+useful discussions. The Flatiron Institute is a division of the Simons Foundation.
+
+                                          REFERENCES
+
+ [1] X. Antoine, P. Dreyfuss, and K. Ramdani, A construction of beam propagation methods for
+         optical waveguides, Commun. Comput. Phys., 6 (2009), pp. 565–576.
+ [2] X. Antoine, Y. Huang, and Y. Y. Lu, Computing high-frequency scattered fields by beam
+         propagation methods: A prospective study, J. Algorithms Comput. Technol., 4(2) (2010),
+         pp. 147–166.
+ [3] T. Askham, M. Rachh, M. O’Neil, J. Hoskins, D. Fortunato, S. Jiang, F. Fryklund,
+         T. Goodwill, H. Yang, and H. Zhu, chunkIE: a MATLAB integral equation toolbox.
+         https://github.com/fastalgorithms/chunkie, 2024.
+ [4] A. Bamberger, F. Coron, and J.-M. Ghidaglia, An analysis of the B.P.M. approximation
+         of the Helmholtz equation in an optical fiber, RAIRO Modél. Math. Anal. Numér., 21(3)
+         (2017), pp. 405–424.
+ [5] J. P. Berenger, A perfectly matched layer for the absorption of electromagnetic waves, J.
+         Comput. Phys., 114(2) (1994), pp. 185–200.
+ [6] A. S. Bonnet-Bendhia, B. Goursaud, and C. Hazard, Mathematical analysis of the junction
+         of two acoustic open waveguides, SIAM J. Appl. Math., 71 (2011), pp. 2048–2071.
+ [7] A. S. Bonnet-Bendhia and A. Tillequin, A limiting absorption principle for scattering prob-
+         lems with unbounded obstacles, Math. Methods Appl. Sci., 24 (2001), pp. 1089–1111.
+ [8] C. Borges, L. Greengard, M. O’Neil, and M. Rachh, On the construction of scattering
+         matrices for irregular or elongated enclosures using Green’s representation formula, J. Sci.
+          COMPUTING THE SCATTERING MATRIX OF WAVEGUIDE CIRCUITS                                   21
+
+         Comput., 102 (2025), p. 2.
+ [9] S. V. Boriskina, T. M. Benson, P. Sewell, and A. I. Nosich, Highly efficient full-vectorial
+         integral equation solution for the bound, leaky, and complex modes of dielectric waveguides,
+         IEEE J. Sel. Top. Quantum Electron., 8 (2002), pp. 1225–1232.
+[10] J. Bremer, A. Gillman, and P.-G. Martinsson, A high-order accurate accelerated direct
+         solver for acoustic scattering from surfaces, BIT Numer. Math., 55 (2015), pp. 367–397.
+[11] J. Bremer, Z. Gimbutas, and V. Rokhlin, A nonlinear optimization procedure for generalized
+         Gaussian quadratures, SIAM J. Sci. Comput., 32 (2010), pp. 1761–1788.
+[12] S. C. Brenner and L. R. Scott, The Mathematical Theory of Finite Element Methods,
+         Springer, New York, 2007.
+[13] S. Chandler-wilde, P. Monk, and M. Thomas, The mathematics of scattering by unbounded,
+         rough, inhomogeneous layers, J. Comput. Appl. Math., 204 (2007), pp. 549–559.
+[14] S. Chandler-Wilde and B. Zhang, Electromagnetic scattering by an inhomogeneous conduct-
+         ing or dielectric layer on a perfectly conducting plate, R. Soc. Lond. Proc. Ser. A Math.
+         Phys. Eng. Sci., 454 (1998), pp. 519–542.
+[15] D. Colton and R. Kress, Integral Equation Methods in Scattering Theory, SIAM, 2013.
+[16] W. Crutchfield, Z. Gimbutas, L. Greengard, J. Huang, V. Rokhlin, N. Yarvin, and
+         J. Zhao, Remarks on the implementation of wideband FMM for the Helmholtz equation
+         in two dimensions, Contemp. Math., 408 (2006).
+[17] T. A. Davis, Algorithm 832: UMFPACK V4. 3—an unsymmetric-pattern multifrontal method,
+         ACM Trans. Math. Softw., 30 (2004), pp. 196–199.
+[18] K. Fan, W. Cai, and X. Ji, A full vectorial generalized discontinuous Galerkin beam propaga-
+         tion method (GDG–BPM) for nonsmooth electromagnetic fields in waveguides, J. Comput.
+         Phys., 227(15) (2008), pp. 7178–7191.
+[19] D. Fortunato, A high-order fast direct solver for surface pdes, SIAM J. Sci. Comput., 46
+         (2024), pp. A2582–A2606.
+[20] D. Fortunato, N. Hale, and A. Townsend, The ultraspherical spectral element method, J.
+         Comput. Phys., 436 (2021), p. 110087.
+[21] J. Galkowski, E. H. Müller, and E. A. Spence, Wavenumber-explicit analysis for the
+         helmholtz h-bem: error estimates and iteration counts for the dirichlet problem, Nu-
+         merische Mathematik, 142 (2019), pp. 329–357.
+[22] E. Garza, Boundary integral equation methods for simulation and design of photonic devices,
+         California Institute of Technology, 2020.
+[23] A. Gillman, A. H. Barnett, and P.-G. Martinsson, A spectrally accurate direct solu-
+         tion technique for frequency-domain scattering problems with variable media, BIT Numer.
+         Math., 55 (2015), pp. 141–170.
+[24] A. Gillman and P.-G. Martinsson, A direct solver with O(N ) complexity for variable coeffi-
+         cient elliptic pdes discretized via a high-order composite spectral collocation method, SIAM
+         J. Sci. Comput., 36 (2014), pp. A2023–A2046.
+[25] Z. Gimbutas and L. Greengard, Fast multi-particle scattering: A hybrid solver for the Max-
+         well equations in microstructured materials, J. Comput. Phys., 232 (2013), pp. 22–32.
+[26] L. Greengard, K. L. Ho, and J.-Y. Lee, A fast direct solver for scattering from periodic
+         structures with multiple material interfaces in two dimensions, J. Comput. Phys., 258
+         (2014), pp. 738–751.
+[27] L. Greengard and V. Rokhlin, A fast algorithm for particle simulations, J. Comput. Phys.,
+         73(2) (1987), pp. 325–348.
+[28] Z. Gymbutas, L. Greengard, M. O’Neil, M. Rachh, and V. Rokhlin, Fast multipole meth-
+         ods in two dimensions (fmm2d). https://fmm2d.readthedocs.io/en/latest/.
+[29] J. Helsing, Solving integral equations on piecewise smooth boundaries using the RCIP method:
+         a tutorial. https://www.maths.lth.se/na/staff/helsing/Tutor/index.html. Accessed: Feb-
+         ruary 13th, 2023.
+[30] J. Helsing and S. Jiang, On integral equation methods for the first Dirichlet problem of
+         the biharmonic and modified biharmonic equations, SIAM J. Sci. Comput., 40(4) (2018),
+         pp. A2609–A2630.
+[31] J. Helsing and S. Jiang, Solving Fredholm second-kind integral equations with singular right-
+         hand sides on non-smooth boundaries, J. Comput. Phys., 448 (2022).
+[32] J. Helsing and R. Ojala, Corner singularities for elliptic problems: Integral equations, graded
+         meshes, quadrature and compressed inverse preconditioning, J. Comput. Phys., 227 (2008).
+[33] J. Helsing and R. Ojala, On the evaluation of layer potentials close to their sources, J.
+         Comput. Phys., 227 (2008), pp. 2899–2921.
+[34] R. Higdon, Absorbing boundary conditions for difference approximations to the multi-
+         dimensional wave equation, Math. Comput., 47(176) (1986), pp. 437–459.
+22                   T. GOODWILL, S. JIANG, M. RACHH, K. SUGITA
+
+
+[35] K. L. Ho, FLAM: Fast linear algebra in matlab-algorithms for hierarchical matrices, JOSS, 5
+         (2020), p. 1906.
+[36] K. L. Ho and L. Greengard, A fast direct solver for structured linear systems by recursive
+         skeletonization, SIAM J. Sci. Comput., 34(5) (2012), pp. A2507–A2532.
+[37] T. Itoh, G. Pelosi, and P. Silvester, Finite Element Software for Microwave Engineering,
+         Wiley-Interscience, 1996.
+[38] A. Klöckner, A. Barnett, L. Greengard, and M. O’Neil, Quadrature by expansion: A new
+         method for the evaluation of layer potentials, J. Comput. Phys., 252 (2013), pp. 332–349.
+[39] M. Koshiba, Optical Waveguide Theory by the Finite Element Method, Springer, Dordrecht,
+         1992.
+[40] H. Kragl, Cases of structural equality between the scalar wave equations of optics and the
+         quantum-mechanical Schrödinger equation, J. Opt. Soc. Am. A, 9(6) (1992), pp. 964–973.
+[41] D. Kumbhakar, Condensed matrix method for implicit type scheme in imaginary distance
+         beam propagation method, J. Comput. Methods Sci., 8(1-2) (2008), pp. 139–146.
+[42] P. Martinsson, The hierarchical Poincaré-Steklov (HPS) solver for elliptic PDEs: A tutorial,
+         arXiv preprint arXiv:1506.01308, (2015).
+[43] W. C. H. McLean, Strongly elliptic systems and boundary integral equations, Cambridge uni-
+         versity press, 2000.
+[44] G. Mur, Absorbing boundary conditions for the finite-difference approximation of the time-
+         domain electromagnetic field equations, IEEE Trans. Electromagn. Compat., 23(4) (1981),
+         p. 377–382.
+[45] J. Neédélec, Acoustic and Electromagnetic Equations, Springer, 2001.
+[46] K. Okamoto, Fundamentals of Optical Wavuguides, Academic Press, 2022.
+[47] S. Rao, Time Domain Electromagnetics, Academic Press, 1999.
+[48] Y. Saad and M. Schultz, GMRES: A generalized minimal residual algorithm for solving
+         nonsymmetric linear systems, SIAM J. Sci. Stat. Comp., 7 (1986).
+[49] V. Shelepov, The index of an integral operator of potential type in the space Lp , in Doklady
+         Akademii Nauk, vol. 186, Russian Academy of Sciences, 1969, pp. 1266–1268.
+[50] C. Sideris, E. Garza, and O. P. Bruno, Ultrafast simulation and optimization of nanopho-
+         tonic devices with integral equation methods, ACS Photonics, 6 (2019), pp. 3233–3240.
+[51] K. Sugita, Boundary Integral Equation Methods for Superhydrophobic Flow and Integrated
+         Photonics, PhD thesis, New Jersey Institute of Technology, 2023.
+[52] D. Sushnikova, L. Greengard, M. O’Neil, and M. Rachh, FMM-LU: A fast direct solver
+         for multiscale boundary integral equations in three dimensions, Multiscale Modeling &
+         Simulation, 21 (2023), pp. 1570–1601.
+[53] I. Tsukerman, Computational methods for nanoscale applications, Springer, 2008.
+[54] H. Wang, F. Fryklund, S. Potter, and L. Greengard, Scattering theory for Stokes flow in
+         complex branched structures, arXiv preprint arXiv:2509.12500, (2025).
+[55] W. L. Wendland, On the double layer potential, in Analysis, Partial Differential Equations
+         and Applications: The Vladimir Maz’ya Anniversary Volume, Springer, 2009, pp. 319–334.
+[56] E. Yamashita, Analysis Methods for Electromagnetic Wave Problems, Artech House Publish-
+         ers, 1990.
+[57] K. Yasumoto, Electromagnetic theory and applications for photonic crystals, CRC press, 2018.
+[58] K. Yee, Numerical solution of initial boundary value problems involving Maxwell’s equations
+         in isotropic media, IEEE Trans. Antennas Propag., 14(3) (1966), pp. 302–307.
+[59] C. Yeh, K. W. Ha, S. B. Dong, and W. P. Brown, Single-mode optical waveguides, Appl.
+         Opt., 18 (1979), pp. 1490–504.
+[60] T. V. Yioultsis, G. D. Ziogos, and E. E. Kriezis, Explicit finite-difference vector beam
+         propagation method based on the iterated Crank-Nicolson scheme, J. Opt. Soc. Amer. A,
+         26(10) (2009), pp. 2183–2191.
+[61] T. P. Young, Design of integrated optical circuits using finite elements, IEEE Proc., 135(3)
+         (1988), pp. 135–144.
+[62] X. Zhu and J. Lai, Recursive sparse LU decomposition based on nested dissection and low
+         rank approximations, J. Comput. Phys., 539 (2025), p. 114231.
+[63] O. C. Zienkiewicz, The Finite Element Method In Engineering Science, Butterworth-
+         Heinemann, 2013.
+

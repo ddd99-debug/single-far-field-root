@@ -1,0 +1,2834 @@
+Numerische Mathematik (2021) 147:785–837                                          Numerische
+https://doi.org/10.1007/s00211-021-01182-y                                        Mathematik
+
+
+Boundary element methods for acoustic scattering by
+fractal screens
+
+Simon N. Chandler-Wilde1 · David P. Hewett2 · Andrea Moiola3 ·
+Jeanne Besson4,5
+
+Received: 12 September 2019 / Revised: 22 September 2020 / Accepted: 30 January 2021 /
+Published online: 24 February 2021
+© The Author(s) 2021
+
+
+Abstract
+We study boundary element methods for time-harmonic scattering in Rn (n = 2, 3) by
+a fractal planar screen, assumed to be a non-empty bounded subset  of the hyperplane
+∞ = Rn−1 × {0}. We consider two distinct cases: (i)  is a relatively open subset
+of ∞ with fractal boundary (e.g. the interior of the Koch snowflake in the case
+n = 3); (ii)  is a compact fractal subset of ∞ with empty interior (e.g. the Sierpinski
+triangle in the case n = 3). In both cases our numerical simulation strategy involves
+approximating the fractal screen  by a sequence of smoother “prefractal” screens, for
+which we compute the scattered field using boundary element methods that discretise
+the associated first kind boundary integral equations. We prove sufficient conditions
+on the mesh sizes guaranteeing convergence to the limiting fractal solution, using the
+framework of Mosco convergence. We also provide numerical examples illustrating
+our theoretical results.
+
+
+
+
+B David P. Hewett
+    d.hewett@ucl.ac.uk
+    Simon N. Chandler-Wilde
+    s.n.chandler-wilde@reading.ac.uk
+    Andrea Moiola
+    andrea.moiola@unipv.it
+    Jeanne Besson
+    jeanne.besson@ensta.org
+
+1   Department of Mathematics and Statistics, University of Reading, Whiteknights, PO Box 220,
+    Reading RG6 6AX, UK
+2   Department of Mathematics, University College London, Gower Street, London WC1E 6BT, UK
+3   Dipartimento di Matematica, Università degli Studi di Pavia, Via Ferrata, 27100 Pavia, Italy
+4   ENSTA Paris, 828 Boulevard des Maréchaux, 91120 Palaiseau, France
+5   Université Paris-Sud, 15 Rue Georges Clemenceau, 91400 Orsay, France
+
+
+                                                                                             123
+786                                                                                  S. N. Chandler-Wilde et al.
+
+
+Mathematics Subject Classification 28A80 Fractals · 65R20 Numerical methods for
+integral equations · 65N38 Boundary element methods for boundary value problems
+involving PDEs · 78A45 Diffraction, scattering · 78M15 Boundary element methods
+applied to problems in optics and electromagnetic theory
+
+
+1 Introduction
+
+The scattering of acoustic waves by screens (or “cracks” in the elasticity literature) is
+a classical topic in physics, applied mathematics and scientific computing. The basic
+scattering problem involves an incident wave propagating in Rn (n = 2 or 3), striking a
+screen , assumed to be a bounded subset (typically, a relatively open subset) of some
+(n −1)-dimensional submanifold of Rn , and producing a scattered field which radiates
+outward to infinity. In a homogeneous background medium, the scattering problem can
+be reformulated as a boundary integral equation (BIE) on the screen, as described in e.g.
+[35,42,74,75,80], and numerical solutions can then be computed using the boundary
+element method (BEM), as in e.g. [46,74,75,80]. The classical work cited above has
+since been extended in many directions, e.g. to the electromagnetic case [13,16], to
+“multi-screens” (the union of multiple screens intersecting non-trivially) [31], and to
+hybrid numerical-asymptotic approximation spaces [44] for high-frequency problems.
+   For simplicity we focus on the case where the screen is flat, and the underlying (n −
+1)-dimensional submanifold is the hyperplane ∞ := Rn−1 × {0} ⊂ Rn . Restricted to
+this setting, existing studies all assume (either explicitly or implicitly) that the screen
+ ⊂ ∞ is a (relatively) open set with smooth (or piecewise smooth) boundary. In
+our recent paper [27] we derived well-posed boundary value problem (BVP) and BIE
+formulations for sound-soft and sound-hard acoustic scattering by arbitrary bounded
+screens  ⊂ ∞ , including cases where  or ∂ has fractal structure. In this paper
+we consider the numerical solution of these BVPs/BIEs using the BEM.
+   Our focus is on scattering by two general classes of fractal screens1 :
+
+ (i)  is a bounded, relatively open subset of ∞ with fractal boundary, for instance
+     the interior of the Koch snowflake in the case n = 3;
+(ii)  is a compact fractal subset of ∞ with empty relative interior, for instance the
+     Sierpinski triangle in the case n = 3.
+
+In both cases our general approach to analysis and numerical simulation is to approx-
+imate the fractal screen  by a sequence of smoother “prefractal” screens  j , j ∈ N0 ,
+for which BVP/BIE well-posedness and BEM approximation is classical. The key
+question we address in this paper is:
+
+   Given a fractal screen , how should the prefractals  j and the corresponding
+   BEM discretisations be chosen so as to ensure convergence of the numerical
+   solutions on  j to the limiting solution on ?
+
+1 While our focus in this paper is on fractal screens, our main results (for instance, Theorems 5.2 and 5.3) do
+not require fractality (neither self-similarity nor non-integer fractal dimension), but apply to any non-smooth
+screen approximated by a sequence of smoother screens.
+
+
+123
+Boundary element methods for acoustic scattering…                                                         787
+
+
+   In this paper we focus exclusively on sound-soft screens, on which homogeneous
+Dirichlet boundary conditions are imposed. Our decision to restrict attention to this
+case was made partly to make numerical simulations as simple as possible, since one
+has only to discretise the weakly-singular single-layer boundary integral operator.
+But the sound-soft case is also particularly interesting from a physical point of view,
+as there is a strong dependence of the scattering properties on the fractal dimension
+of the screen (see Proposition 6.2 and the numerical results in Sects. 7.3–7.4). We
+leave for future work the application of the techniques developed in this paper to the
+numerical simulation of the well-posed BVP/BIE formulations for scattering by fractal
+sound-hard and impedance screens presented in [26,27,43]. (See [26] for simulations
+of diffraction through fractal apertures in sound-hard screens, equivalent, by Babinet’s
+Principle [14], to the sound-soft screen problem that we focus on in this paper.)
+
+1.1 Our main results and their novelty
+
+The main focus of this paper is to address the “key question” above, proving results
+(Theorems 5.2 and 5.3) that specify, for each of the classes (i) and (ii), how to choose a
+sequence of prefractals and their BEM discretisations so as to achieve convergence of
+the resulting numerical scheme to the limiting solution on . While BEM simulations
+have been carried out previously on sequences of prefractals (see Jones et al. [52] in
+the context of potential theory and Panagiotopulos and Panagouli [63] in elasticity),
+prior to the results in this paper there does not appear to exist any analysis to justify the
+convergence of such simulations, that the sequence of numerical solutions converges
+to the desired limiting solution on .
+   Our focus throughout the paper is on particular BIEs for sound-soft fractal screens,
+but we expect the methods and arguments that we introduce to be much more widely
+applicable. Indeed, our analysis is based on a variational formulation of the BIEs in
+terms of (complex-valued) continuous sesquilinear forms, which allows the question of
+prefractal to fractal convergence to be rephrased in terms of the Mosco convergence2 of
+the discrete BEM subspaces to the fractional Sobolev space in which the limiting fractal
+solution lives. The methods that we develop, to reduce proof of convergence of the
+numerical solution to the Mosco convergence of the BEM subspaces (Lemma 2.5), and
+to prove Mosco convergence of the BEM subspaces, are potentially widely applicable
+to Galerkin discretisations of other integral or differential equations posed on rough
+(not necessarily fractal) domains that are approximated by more regular sets. For
+example, the proof of Theorem 5.3 depends only on a characterisation of Mosco
+convergence (Lemma 2.4), quantitative bounds on the norms of mollification operators
+on scales of Sobolev spaces (Appendix 2), and a quantitative extension of standard
+
+
+2 Mosco convergence (Definition 2.2 below) is a standard notion in the study of variational inequalities,
+closely related to Gamma convergence. Introduced by Mosco [58] (almost exactly 50 years ago), it has been
+applied by a number of authors to the study of PDEs on sequences of domains, see e.g. [5,15,34,57] and
+the references therein. It has been mainly used (e.g. the references just cited) in relation to convergence at
+a continuous rather than a discrete level (i.e. in the context of mathematical analysis rather than numerical
+analysis). But it is also relevant to proving convergence of numerical methods, as was illustrated already in
+[59, Chapt. 3] in the context of numerical methods for variational inequalities.
+
+
+                                                                                                 123
+788                                                                    S. N. Chandler-Wilde et al.
+
+
+piecewise constant finite element approximation theory (Lemma A.1), all of which
+should be widely applicable.
+   A feature of our numerical analysis based on Mosco convergence is that our discrete
+BEM subspaces need not be subspaces of the Hilbert space in which the solution on
+ lies; indeed, this is crucial whenever the prefractals are not subsets of the limiting
+fractal . Our Lemma 2.5, which applies in such cases (and is proved in slightly more
+generality than we need for the results in Sect. 5, anticipating wider application) can
+be seen as a replacement in this circumstance for the standard Céa lemma and its
+generalisation to compact perturbations (see, e.g. [73, Thms. 8.10, 8.11]).
+   While our main results, Theorems 5.2 and 5.3, are quite general in terms of geometry
+of the screen  and its approximating prefractal sequence, we pay particular attention
+in our theory, examples, and numerical simulations to cases where  (or the boundary
+of ) is the fixed point of an iterated function system (IFS) (e.g. Corollaries 4.6 and 5.8).
+In particular our examples in Sects. 6 and 7 include the cases where  is (when n = 2)
+a Cantor set and (when n = 3) a Cantor dust, the Sierpinski triangle, or the interior of a
+Koch snowflake. These are cases where the BIEs we wish to solve are posed either on
+fractal sets or on rough domains with fractal boundaries. Unsurprisingly, subtle and
+interesting properties of fractional Sobolev spaces and integral operators on rough
+sets, explored recently in [17,25,28,29,45], are crucial to our arguments throughout.
+   A novel feature of our BEM and its analysis is that convergence can be achieved
+in regimes where each boundary element contains many disjoint components of a
+prefractal (e.g. Corollary 5.8(ii) and Fig. 1). To justify this we need an extension, that
+applies in such cases, of standard piecewise constant approximation theory in scales
+of Sobolev spaces with explicit constants. We supply this in Lemma A.1.
+
+1.2 Applications and motivations
+
+Wave scattering by fractal structures is relevant for numerous applications, since frac-
+tals provide a natural mathematical framework for modelling the multiscale roughness
+of many natural and man-made scatterers. We highlight in particular the propagation
+of acoustic and electromagnetic waves in dendritic structures like the human lung in
+medical science [1,51], and the scattering of electromagnetic waves by snowflakes, ice
+crystals and other atmospheric particles in climate science [9,22,72,78]. But particu-
+larly close to the fractal screen scattering problems that we focus on in this paper are
+configurations arising in the design of fractal antennas for electromagnetic wave trans-
+mission/reception (see e.g. [39,65,81]) and fractal piezoelectric ultrasound transducers
+(see e.g. [2,3,38,61]) (fractal structures being attractive in these contexts because of
+the possibility of wideband performance), and configurations that arise in the study of
+fractal aperture problems in laser physics [30,47,50,79]. The current study into acous-
+tic scattering by fractal screens represents a first step towards the rigorous numerical
+analysis of integral equation methods for the study of such challenging problems
+involving fractal scatterers.
+
+
+
+
+123
+Boundary element methods for acoustic scattering…                                    789
+
+
+1.3 Related literature
+
+One of the first studies of wave scattering by fractals appears to be M. Berry’s 1979
+paper [12] on scattering by “random phase screens”, in which Berry coins the term
+“diffractal” to describe waves that have undergone interactions with fractal structures.
+The difficult problem of studying high frequency asymptotics for fractal scattering
+problems was investigated by Sleeman and Hua [48,70]. Concerning the study of PDE
+problems on fractal domains more generally, Mosco notes in [60] that “…introducing
+fractal constructions into the classic theory of PDEs opens a vast new field of study,
+both theoretically and numerically”, but also that “this new field has been only
+scratched”. In addition to papers cited above, research that has started to explore this
+field of study includes work on finite element method approximations of heat trans-
+mission across fractal interfaces [6,18,20,21,55] and H 1 extension problems [36];
+Dirichlet-to-Neumann (Poincaré-Steklov) operators on domains with fractal bound-
+aries [4]; and finite difference [62] and conformal mapping [7] approaches to the
+computation of Laplace eigenfunctions on fractal domains.
+
+1.4 Structure of the paper
+
+In Sect. 2 we collect some important Hilbert and Sobolev space results that will be
+used throughout the paper. The main new result here is Lemma 2.5, which proves
+convergence of solutions of variational problems for “compactly perturbed coercive”
+sesquilinear forms on a Mosco-convergent sequence of closed subspaces. The com-
+pactly perturbed coercive setting is more general than we need for the particular
+problem under consideration in this paper, since for flat sound-soft screens the first-
+kind formulation is coercive (strongly elliptic) [25]. However, it is included here to
+lay the foundations for future investigations into other, closely related problems, such
+as curved sound-soft screens (as studied e.g. in [75,80]), and impedance screens (as
+studied e.g. in [8,11,43,54]). In Sect. 3 we state well-posed BVPs and BIEs for open
+and closed screens, refining results from [27], and in Sect. 4 we prove convergence of
+solutions on prefractal screens to solutions on limiting fractal screens using the Mosco
+framework; in particular we prove for the first time convergence in cases where the
+prefractal sequence is not monotonic, and it holds neither that  ⊂  j for all j, nor
+that  j ⊂  for all j. In Sect. 5 we study numerical discretisations based on piecewise
+constant BEM approximations on prefractals, determining conditions under which the
+BEM solution converges to the limiting fractal solution in the joint limit of prefractal
+and mesh refinement. In Sect. 6 we present examples of the kind of fractal screens we
+have in mind, and in Sect. 7 we provide numerical results which illustrate our theoreti-
+cal predictions through a number of concrete examples. We also include in this section
+preliminary numerical investigations into physical questions such as how the fractal
+dimension of a screen affects the magnitude of the resulting scattered field. In Sect. 8
+we make a brief conclusion and list some of the many intriguing open problems.
+
+
+
+
+                                                                             123
+790                                                                  S. N. Chandler-Wilde et al.
+
+
+2 Preliminaries
+
+2.1 Dual space realisations
+
+We say that a linear isomorphism between Hilbert spaces is unitary if it preserves
+the inner product (equivalently, if it is isometric [33, Prop. 5.2]). If H is a complex
+Hilbert space (as all the Hilbert spaces in this paper are) by its dual space H ∗ we
+mean, following Kato [53], the space of anti-linear continuous functionals on H . It
+is often convenient to identify H ∗ , itself a Hilbert space with the standard induced
+operator norm, with some other Hilbert space H, termed a realisation of H ∗ . If ·, · is
+a continuous sesquilinear form on H × H , and the mapping taking φ ∈ H to φ ∈ H ∗ ,
+given by φ (ψ) = φ, ψ, ψ ∈ H , is a unitary isomorphism, then we say that H is a
+unitary realisation of H ∗ with associated duality pairing ·, ·. If W ⊂ H is a closed
+subspace, then a unitary realisation of W ∗ is provided by the following simple but
+important result, e.g. [29, Lem. 2.2], which is a special case of a more general Banach
+space result, e.g. [67, Thm. 4.9].
+
+Lemma 2.1 Suppose that H and H are Hilbert spaces, and H is a unitary realisation
+of H ∗ , with duality pairing ·, ·, and W ⊂ H is a closed linear subspace. Set W :=
+ a,H ⊥
+ W          ⊂ H, where ⊥ denotes orthogonal complement and
+
+                W a,H := {ψ ∈ H : ψ, φ = 0, for all φ ∈ W } ⊂ H
+
+is the annihilator of W in H. Then W is a unitary realisation of W ∗ , and its associated
+duality pairing is just the restriction to W × W of the duality pairing on H × H .
+
+For a closed subspace W ⊂ H , (W ⊥ )a,H = (W a,H )⊥ and (W a,H )a,H = W .
+
+2.2 Variational problems
+
+Suppose H is a Hilbert space with norm · H , and a(·, ·) is a sesquilinear form on
+H × H that is continuous, i.e., for some C > 0 (the continuity constant), |a(u, v)| ≤
+C u H v H , for all u, v ∈ H . To each such a, and each unitary realisation H of
+the dual space H ∗ , with associated duality pairing ·, ·, there corresponds a unique
+bounded linear operator A : H → H defined by
+
+                           a(u, v) = Au, v, u, v ∈ H .                                    (1)
+
+Conversely, every bounded linear operator A : H → H defines via (1) an associated
+sesquilinear form a(·, ·) on H × H .
+   We say that a and A are coercive if, for some α > 0 (the coercivity constant),
+
+                        |a(u, u)| ≥ α u 2H , for all u ∈ H .
+
+We recall that A is compact, i.e. maps bounded sets to relatively compact sets, if and
+only if it is completely continuous, i.e., for every sequence (u j ) ⊂ H and u ∈ H ,
+
+123
+Boundary element methods for acoustic scattering…                                                      791
+
+
+u j u implies that Au j → Au. (Here → denotes norm convergence in H and 
+weak convergence in H .) We say that a is compact if A is compact: equivalently, if
+a(u j , v j ) → a(u, v) whenever (u j ) ⊂ H , (v j ) ⊂ H and u, v ∈ H satisfy u j u and
+v j v. We say that a and A are compactly perturbed coercive if a = a0 + a1 with
+a0 coercive and a1 compact; equivalently, A = A0 + A1 with A0 coercive and A1
+compact.3
+    Let W ⊂ H be a closed subspace of H and let W := (W a,H )⊥ ⊂ H be the unitary
+realisation of W ∗ provided by Lemma 2.1. We say that a is invertible on W if, for
+every f ∈ W, the variational problem: find u W ∈ W such that
+
+                             a(u W , v) =  f , v, for all v ∈ W ,                                    (2)
+
+has exactly one solution u W ∈ W . This holds (e.g. [49, Thm. 2.15]) if and only if
+
+ β :=        inf            sup      |a(u, v)| > 0 and sup |a(u, v)| > 0 ∀v ∈ W \{0}.
+        u∈W , u H =1 v∈W , v =1                               u∈W
+
+
+In terms of the associated operator A, (2) can be written equivalently as
+
+                                               PW Au = f ,                                             (3)
+
+where PW is orthogonal projection in H onto W, so that a is invertible on W if and
+only if PW A|W is invertible, in which case (PW A|W )−1 = β −1 . If a is coercive
+then a is invertible on W by the Lax–Milgram lemma and β ≥ α. More generally, if a
+is compactly perturbed coercive, then a is invertible on W if and only if it is injective,
+meaning that the problem (2) has at most one solution u W ∈ W for every f ∈ W.
+
+2.3 Mosco convergence
+
+We now consider the problem of approximating the solution of the variational problem
+(2) by the solutions of variational problems posed on a sequence of closed subspaces
+(W j )∞                                                                         ∞
+       j=1 ⊂ H . We say that a is uniformly invertible on such a sequence (W j ) j=1 if
+a is invertible on W j for all j ∈ N and the inverses are uniformly bounded, meaning
+                                                                     H ⊥
+that, for some constant C > 0 and all j ∈ N and f j ∈ W j := (W a, j  ) ,
+
+                                        uW j    H ≤C     f j Wj ,
+
+where u W j is the unique solution of (2) with W replaced by W j and f by f j . Equiv-
+alently, a is uniformly invertible on (W j ) if PW j A|W j is invertible for j ∈ N and
+                                            −1 
+                                                 
+                                  sup   P A|
+                                       Wj Wj
+                                                   < ∞.
+                                                  
+                                  j∈N
+
+3 Terminology varies: what we call here coercive is often termed H -elliptic or strongly elliptic, and what
+we call here compactly perturbed coercive is often termed coercive (e.g. [73]).
+
+
+                                                                                              123
+792                                                                  S. N. Chandler-Wilde et al.
+
+
+   Roughly speaking, given a variational problem (2), to ensure that the corresponding
+solutions on (W j )∞
+                   j=1 converge to the solution in W we require that a is sufficiently
+“well-behaved” and that W j approximates W increasingly well as j → ∞ in an
+appropriate sense. The precise requirement on W j is that it converges to W in the
+Mosco sense (Lemma 2.7 below), and Lemma 2.5 makes clear that a being compactly
+perturbed coercive is sufficiently “well-behaved”. The following definition of Mosco
+convergence is precisely the notion of set convergence for convex sets introduced in
+[58, Definition 1.1], except that we specialise here from the general Banach space
+setting to the Hilbert space case, and our convex sets are specifically closed linear
+subspaces (as, for example, in [57]).
+Definition 2.2 (Mosco convergence) Let W and W j , for j ∈ N, be closed subspaces of
+a Hilbert space H . We say that W j converges in the Mosco sense, or Mosco-converges,
+                    M
+to W (written W j −
+                  → W ) if the following conditions hold:
+ (i) For every w ∈ W and j ∈ N there exists w j ∈ W j such that w j − w H → 0.
+(ii) If (W jm ) is a subsequence of (W j ), wm ∈ W jm , for m ∈ N, and wm w as m → ∞,
+     then w ∈ W .
+Two simple cases in which Mosco convergence holds [58, Lems. 1.2 and 1.3] are
+
+                                                      ∞
+                                                      
+                    W1 ⊂ W2 ⊂ · · · , with W =              W j , and                       (4)
+                                                      j=1
+                                                     ∞
+                                                     
+                    W1 ⊃ W2 ⊃ · · · with W =               Wj.                              (5)
+                                                     j=1
+
+The following “sandwich lemma” is a trivial consequence of Definition 2.2.
+Lemma 2.3 If W +       −                                                −
+                 j , W j and W j are closed subspaces of H satisfying W j ⊂ W j ⊂
+W+                              +        −
+  j for each j ∈ N, and both W j and W j Mosco-converge to some closed subspace
+W of H , then W j also Mosco-converges to W .
+   The following lemma will also be useful. Again the proof is straightforward.
+                                                                                    M
+Lemma 2.4 Let W j and W be closed subspaces of H . To prove that W j −     → W it
+suffices to show that (i) there exists a dense subspace W ⊂ W such that for every
+w ∈ W and j ∈ N there exists w j ∈ W j such that w j − w H → 0, and (ii) there
+exists a sequence of closed subspaces W +                           +
+                                           j of H such that W j ⊂ W j for all j ∈ N
+and W +
+          M
+      j −
+        → W.
+   Mosco convergence was introduced to study convergence of approximate solutions
+to variational inequalities. The following lemma, which applies to variational equali-
+ties, appears to be new, but its proof, if specialised to the coercive case, has something
+of the flavour of the original arguments of Mosco [58, Thm. A and its Corollary].
+Indeed, in the case that H is a real Hilbert space and a is coercive, this lemma is a
+corollary of the results in [58], since variational inequalities on linear subspaces of
+real Hilbert spaces are in fact equalities.
+
+123
+Boundary element methods for acoustic scattering…                                         793
+
+
+Lemma 2.5 Let W ⊂ H and W j ⊂ H , for j ∈ N, be closed subspaces such that
+W j Mosco-converges to W as j → ∞. Let a be compactly perturbed coercive and
+invertible on W . Then there exists J ∈ N such that a is uniformly invertible on W j for
+ j ≥ J . Further, if, for some f ∈ H, u W denotes the solution to (2) and, for j ≥ J ,
+u W j denotes the solution to (2) with W replaced by W j , then u W j − u W H → 0 as
+ j → ∞.
+
+Proof We show first that, for some J ∈ N, a is uniformly invertible on W j for j ≥ J .
+Suppose first that a is not invertible on W j for all sufficiently large j, in which case
+neither is it injective on W j . Then there exists a subsequence of (W j ), which we will
+denote again by (W j ), and v j ∈ W j with v j H = 1, such that
+
+                                   a(v j , v) = 0, v ∈ W j .                              (6)
+
+If on the other hand a is invertible on W j for all sufficiently large j but is not uniformly
+invertible then there exists a subsequence of (W j ), which we will denote again by (W j ),
+and v j ∈ W j with v j H = 1 such that
+
+                               sup         |a(v j , v)| → 0 as j → ∞.                     (7)
+                          v∈W j , v H =1
+
+
+In both of these cases as v j H = 1 is bounded we can extract a subsequence that is
+weakly convergent to some v ∈ H . Denoting the subsequence again by (v j ), we have
+that v j ∈ W j and v ∈ W by (ii) in Definition 2.2. Further, by (i) in Definition 2.2, for all
+w ∈ W , there exists a sequence (w j ) ⊂ H with w j ∈ W j such that w j − w H → 0.
+Thus, and by (6) or (7),
+
+               a(v j , w) = a(v j , w j ) + a(v j , w − w j ) → 0 as j → ∞.
+
+But also a(v j , w) → a(v, w). Thus a(v, w) = 0 for all w ∈ W , so that v = 0 as a is
+invertible on W . So v j v = 0 and, by (6) or (7), a(v j , v j ) → 0. Further, recalling
+that a = a0 + a1 with a0 coercive and a1 compact, we have also a1 (v j , v j ) → 0
+as a1 is compact. But this implies that a0 (v j , v j ) → 0, which contradicts that a0 is
+coercive. Thus, for some J ∈ N, a is invertible on W j for j ≥ J and is uniformly
+bounded.
+   Thus, for j ≥ J , u W j is well-defined and (u W j )∞   j=J is bounded and so has a
+weakly convergent subsequence, converging to a limit u ∗ , and u ∗ ∈ W by (ii) in
+Definition 2.2. Further, by (i) in Definition 2.2, for all w ∈ W there exists w j ∈ W j
+such that w j − w H → 0, and (2) gives
+
+                  a(u W , w) =  f , w =  f , w − w j  +  f , w j 
+                             =  f , w − w j  + a(u W j , w j ) → a(u ∗ , w),
+
+as j → ∞ through that subsequence. Thus a(u W , w) = a(u ∗ , w), for all w ∈ W , so
+that u ∗ = u W by the invertibility of a on W . By the same argument every subsequence
+
+                                                                                  123
+794                                                                       S. N. Chandler-Wilde et al.
+
+
+of (u W j )∞                                                                ∞
+           j=J has a subsequence converging weakly to u W , so that (u W j ) j=J converges
+weakly to u W . Finally, we see that
+
+   a(u W j − u W , u W j − u W ) =  f , u W j  − a(u W j , u W ) − a(u W , u W j − u W ) → 0
+
+as j → ∞, by the weak convergence of (u W j )∞         j=J and (2). Since a1 is compact,
+a1 (u W j − u W , u W j − u W ) → 0, so that also a0 (u W j − u W , u W j − u W ) → 0. Since
+a0 is coercive it follows that u W j → u W .                                               
+                                                                                           
+
+Remark 2.6 The statement of Lemma 2.5 can be strengthened if additional assumptions
+are made on a, (W j )∞
+                     j=1 and W .
+ (i) If a is coercive then one can take J = 1 (since a coercive sesquilinear form is
+     automatically invertible on every subspace). In the special case when (5) holds,
+     this was noted already in [29, Lem. 2.4].
+(ii) If W j ⊂ W for each j ∈ N then (ii) in Definition 2.2 holds automatically and
+     quasi-optimality holds asymptotically [73, Thms. 8.10-11], meaning that, for some
+     M > 0 and J ∈ N, a is invertible on W j for j ≥ J , and
+
+                   uW j − uW     H ≤ M      inf      u W − w j H , for j ≥ J .                   (8)
+                                          w j ∈W j
+
+
+      Furthermore, if a is coercive then, by Céa’s lemma, (8) holds with J = 1 and
+      M = C/α, where C and α are the continuity and coercivity constants for a.
+
+   The following lemma [24, Theorem 2] (and see [34, Proposition 9.4]) makes clear
+           M
+that W j −
+         → W is necessary for the convergence in Lemma 2.5 to hold.
+Lemma 2.7 Suppose that W ⊂ H and W j ⊂ H , for j ∈ N, are closed subspaces, and
+that a is invertible on W and, for some J ∈ N, on W j for j ≥ J . Suppose also that
+ u W j − u W H → 0 as j → ∞, for every f ∈ H, where u W and u W j are as defined
+                             M
+in Lemma 2.5. Then W j −
+                       → W as j → ∞.
+
+2.4 Sobolev spaces and trace operators
+
+Our notation follows that of [29,56]. Let m ∈ N. For a subset E ⊂ Rm we denote its
+complement E c := Rm \E, its closure E and its interior E ◦ . We denote the Hausdorff
+(fractal) dimension of E by dimH E (see, e.g., [76, §I.2]). We say that a non-empty
+closed set F ⊂ Rm is a d-set for some 0 ≤ d ≤ m, if it is “uniformly d-dimensional”,
+more precisely if there exist c1 , c2 > 0 such that
+                                     
+                c1 r d ≤ Hd Br (x) ∩ F ≤ c2 r d , x ∈ F, 0 < r ≤ 1,
+
+where Br (x) is the closed ball of radius r with centre at x and Hd denotes the d-
+dimensional Hausdorff measure on Rm [76, §I.3]. We say that a non-empty open set
+   ⊂ Rm is C 0 (respectively Lipschitz) if its boundary ∂ can at each point be locally
+represented as the graph (suitably rotated) of a C 0 (respectively Lipschitz) function
+
+123
+Boundary element methods for acoustic scattering…                                       795
+
+
+from Rm−1 to R, with lying only on one side of ∂ . For a more detailed definition
+see, e.g., [41, Defn 1.2.1.1]. For m = 1 these definitions coincide: we interpret them
+both to mean that is a countable union of open intervals whose closures are disjoint
+and whose endpoints have no limit points.
+   For s ∈ R, let H s (Rm ) denote the Hilbert space of tempered distributions whose
+Fourier transforms (defined for ξ ∈ Rm as û(ξ ) := (2π1)m/2 Rm e−iξ ·x u(x) dx in the
+case that u ∈ C0∞ (Rm )) are locally integrable with
+
+
+                       u 2H s (Rm ) :=         (1 + |ξ |2 )s |û(ξ )|2 dξ < ∞.
+                                          Rm
+
+In particular, H 0 (Rm ) = L 2 (Rm ) with equal norms. For the dual space of H s (Rm )
+we have the unitary realisation (H s (Rm ))∗ ∼
+                                             = H −s (Rm ), with duality pairing
+
+                        u, v H −s (Rm )×H s (Rm ) :=          û(ξ )v̂(ξ ) dξ ,       (9)
+                                                           Rm
+
+which coincides with the L 2 (Rm ) inner product when both u and v are in L 2 (Rm ).
+  Given a closed set F ⊂ Rm , we define
+
+                           H Fs := {u ∈ H s (Rm ) : supp u ⊂ F},
+
+and given a non-empty open set             ⊂ Rm , we define
+
+                                                          H s (Rm )
+                                  H s ( ) := C0∞ ( )                  ,
+
+the closure of C0∞ ( ) in H s (Rm ). Clearly H s ( ) ⊂ H s , and when is sufficiently
+regular it holds that H s ( ) = H s (see Proposition 3.4 for results relevant to the current
+study); however, in general these spaces can be different [29, §3.5]. For non-empty
+open we also define
+
+                       H s ( ) := {u = U | for some U ∈ H s (Rm )},
+                        u H s ( ) :=   inf    U H s (Rm ) .
+                                        sU ∈H (R )
+                                           m
+                                           U | =u
+
+
+Although H s ( ) is a space of distributions on , it can be naturally identified with a
+space of distributions on Rm , namely (H s c )⊥ ⊂ H s (Rm ), where ⊥ denotes orthog-
+onal complement in H s (Rm ), with the restriction operator | : (H s c )⊥ → H s ( )
+providing a unitary isomorphism between the two spaces.
+   Regarding duality, for arbitrary F ⊂ Rm closed and ⊂ Rm open, we can unitarily
+realise the dual spaces of H Fs and H s ( ) by certain closed subspaces of H −s (Rm ),
+with the duality pairing inherited from (9). Precisely, by Lemma 2.1,
+
+                                    (H Fs )∗ ∼
+                                             = ( H −s (F c ))⊥ ,                       (10)
+
+                                                                                    123
+796                                                                   S. N. Chandler-Wilde et al.
+
+
+                                 ( H s ( ))∗ ∼
+                                             = (H −sc )⊥ ,                                 (11)
+
+where ⊥ denotes orthogonal complement in H −s (Rm ), since [29, §3.2] H −s (F c ) and
+H −sc are the annihilators of H Fs and H s ( ), respectively, with respect to the duality
+pairing (9). An alternative, and more widely-known unitary realisation of ( H s ( ))∗
+(also valid for arbitrary open ⊂ Rm , see [29, Thm. 3.3]) is
+
+ ( H s ( ))∗ ∼
+             = H −s ( ) with u, v H −s ( )× H s ( ) := U , v H −s (Rm )×H s (Rm ) , (12)
+
+where U ∈ H −s (Rm ) is any extension of u ∈ H −s ( ) with U | = u. That (11)
+and (12) are both unitary realisations of ( H s ( ))∗ is consistent with the fact that
+| : (H −sc )⊥ → H −s ( ) is a unitary isomorphism, as mentioned above.
+    In the context of our screen scattering problem, we define Sobolev spaces on the
+hyperplane ∞ = Rn−1 × {0} by associating ∞ with Rn−1 and setting H s (∞ ) :=
+H s (Rn−1 ), for s ∈ R, which we shall frequently abbreviate to simply H s . For E ⊂ ∞
+we set E := {x ∈ Rn−1 : (x, 0) ∈ E} ⊂ Rn−1 . Then for a closed subset F ⊂ ∞
+we define H Fs := H Fs ⊂ H s , and for a (relatively) open subset         ⊂ ∞ we set
+H ( ) := H ( ) ⊂ H and H ( ) := H ( ), etc. We stress that all Sobolev
+   s             s          s        s            s
+
+spaces on subsets of ∞ such as H Fs , H s ( ) and H s ( ) are defined starting from
+H s = H s (∞ ) = H s (Rn−1 ), as opposed to H s (Rn ); in other words, in the definitions
+earlier in this section we have m = n − 1.
+    In the exterior domain D := Rn \ we work with Sobolev spaces defined via weak
+derivatives. Given a non-empty open ⊂ Rn , let W 1 ( ) := {u ∈ L 2 ( ) : ∇u ∈
+L 2 ( )} and let W 1,loc ( ) denote the “local” space in which square integrability of u
+and ∇u is required only on bounded subsets of . We note that, typically, H 1 (D) 
+W 1 (D), since the restriction space inherits from H 1 (Rn ) a requirement of (weak)
+continuity across . We define U + := {(x1 , . . . , xn ) ∈ Rn : xn > 0} and U − :=
+Rn \U + , and adopt the convention that the unit normal vector n on ∞ points into
+U + . From the half spaces U ± to the hyperplane ∞ we define the standard trace
+operators γ ± : W 1 (U ± ) → H 1/2 = H 1/2 (∞ ) and ∂n± : {u ∈ W 1 (U ± ) : u ∈
+L 2 (U ± )} → H −1/2 = H −1/2 (∞ ). We shall frequently abuse notation and apply
+γ ± and ∂n± to elements u of the local space W 1,loc (D), assuming implicitly that u has
+been pre-multiplied by a cutoff φ ∈ C0∞ (Rn ) satisfying φ = 1 in some neighbourhood
+of , and restricted to U ± as appropriate; for example, γ + u should be interpreted as
+γ + ((uφ)|U + ).
+
+
+3 Boundary value problems and boundary integral equations
+
+Given a screen  ⊂ ∞ (a bounded subset of ∞ ), and an incident wave u i ∈
+H 1,loc (Rn ) (for instance, a plane wave u i (x) := eikd·x with d a unit direction vector),
+we seek a scattered acoustic field u satisfying the Helmholtz equation
+
+                                 u + k 2 u = 0,      k > 0,                                (13)
+
+
+123
+Boundary element methods for acoustic scattering…                                     797
+
+
+in D = Rn \, the Sommerfeld radiation condition
+
+  ∂u(x)
+        − iku(x) = o(r (1−n)/2 ),            r := |x| → ∞, uniformly in x̂ := x/|x|, (14)
+   ∂r
+
+and the Dirichlet boundary condition
+
+                                       u = −u i       on .                          (15)
+
+To formulate a well-posed BVP, one needs to be more precise about the sense in which
+the boundary condition (15) holds. A detailed investigation into this issue for general
+bounded subsets  ⊂ ∞ was carried out in [27]. Here we apply the results of [27]
+to describe well-posed BVP formulations for the two types of screen mentioned in
+the Introduction, namely (i) bounded, relatively open subsets of ∞ , and (ii) compact
+subsets of ∞ , possibly with empty relative interior. From now on, for brevity we shall
+omit the words “relative” and “relatively” when discussing relatively open subsets of
+∞ and relative complements, boundaries and interiors of subsets of ∞ .
+
+3.1 Well-posed BVPs and BIEs for bounded open screens
+
+Let  be a non-empty bounded open subset of ∞ . Then we can formulate the scat-
+tering BVP by imposing the Dirichlet boundary condition (15) by restriction to 
+(denoting this problem as D()r , D for Dirichlet, r for restriction).
+
+Definition 3.1 (Pr oblem D()r f or bounded open scr eens) Let  ⊂ ∞ be non-
+empty, bounded and open. Given g r ∈ H 1/2 () (specifically g r := −(γ ± u i )| for
+the scattering problem), find u ∈ C 2 (D) ∩ W 1,loc (D) satisfying (13) in D, (14), and
+
+                                          (γ ± u)| = g r .
+
+   A well-posedness result for this formulation is provided in Theorem 3.2, which
+is proved in [27, Thm. 6.2(a)]. Before stating it we need some more notation. For
+ ⊂ ∞ non-empty, bounded and open let S : H −1/2 () → C 2 (D) ∩ W 1,loc (Rn )
+denote the standard single-layer potential, defined for φ ∈ C0∞ () by
+
+
+                       S φ(x) =          (x, y)φ(y) ds(y),    x ∈ D,               (16)
+                                      
+
+                                                                            (1)
+with (x, y) = eik|x−y| /(4π |x − y|) (n = 3) or (x, y) = (i/4)H0 (k|x − y|)
+(n = 2), and Sr : H −1/2 () → H 1/2 () the single layer boundary integral operator
+(BIO), the bounded linear operator defined by
+
+                                      Sr φ := (γ ± S φ)| .                        (17)
+
+
+
+                                                                                  123
+ 798                                                                  S. N. Chandler-Wilde et al.
+
+
+ Theorem 3.2 ( [27, Thm. 6.2(a)], [17, Lem. 4.15(ii)]) Let  ⊂ ∞ be non-empty,
+                                              −1/2
+ bounded and open, with H −1/2 () = H . Then problem D()r has a unique
+ solution. Moreover, it satisfies the representation formula
+
+                              u(x) = − S φ(x),          x ∈ D,                            (18)
+
+ where φ = ∂n+ u − ∂n− u ∈ H −1/2 () is the unique solution of the BIE
+
+                                       Sr φ = − g r .                                     (19)
+
+ Remark 3.3 The statement of [27, Thm. 6.2(a)] includes an extra assumption that
+   1/2
+ H∂ = {0}, where ∂ denotes the relative boundary of  ⊂ ∞ . But this extra
+ assumption is superfluous, since by [17, Lem. 4.15(ii)] it follows automatically from
+                                     −1/2
+ the assumption that H −1/2 () = H .
+
+                                                                                          −1/2
+    The key condition for the well-posedness in Theorem 3.2 is H −1/2 () = H                   ;
+ the next proposition gives sufficient conditions on  for this to hold.
+                                                                              −1/2
+ Proposition 3.4 Each of the following are sufficient for H −1/2 () = H            :
+
+  (i)  is C 0 (which holds in particular if  is Lipschitz) [56, Thm. 3.29];
+ (ii)  is C 0 except at a set of countably many points P ⊂ ∂ such that P has only
+      finitely many limit points [29, Thm. 3.24];
+(iii) |∂| = 0, where |·| denotes the Lebesgue measure on ∞ ∼    = Rn−1 , and  is “thick”
+      in the sense of Triebel ([17, Def. 4.5(iii)] or [77, Def. 3.1(ii)-(iv), Rem. 3.2]).
+
+    In Sect. 6 we shall combine Theorem 3.2 and Proposition 3.4 to obtain well-posed-
+ ness results for three-dimensional scattering by certain generalisations of the classical
+ Koch snowflake, as immediate corollaries of the recently established thickness results
+ in [17] (which build on earlier results in [77, Prop. 3.8(iii)]). We shall also deduce
+ well-posedness results for scattering by the standard prefractal approximations to
+ various well-known fractals including the Koch snowflake (and its generalisations),
+ the Sierpinski triangle, and the Cantor dust. In all these cases the standard prefractals
+ are either C 0 or C 0 except at a finite set of points.
+    Recalling from Sect. 2.4 that | : (H c )⊥ → H 1/2 () is a unitary isomorphism,
+                                             1/2
+
+ we note that the problem D() can be equivalently stated with the boundary condition
+                                 r
+
+ (15) imposed by orthogonal projection. (See Remark 3.6 below for an explanation
+ of why this makes sense physically.) It is instructive to write down this equivalent
+ formulation explicitly, since we will adopt a similar viewpoint when defining BVPs
+ for scattering by compact screens in Sect. 3.2. In the following let P : H 1/2 →
+ (H c )⊥ denote orthogonal projection and define S : H −1/2 () → (H c )⊥ by
+     1/2                                                                         1/2
+             ±
+ S := P γ S .
+
+ Definition 3.5 (Pr oblem D() f or bounded open scr eens) Let  ⊂ ∞ be non-
+ empty, bounded and open. Given g ∈ (H c )⊥ (specifically g := −P γ ± u i for the
+                                        1/2
+
+
+
+ 123
+Boundary element methods for acoustic scattering…                                           799
+
+
+scattering problem), find u ∈ C 2 (D) ∩ W 1,loc (D) satisfying (13) in D, (14), and the
+boundary condition
+
+                                           P γ ± u = g.                                   (20)
+
+Remark 3.6 To understand why the boundary condition (20) makes sense in the scat-
+tering problem, let u t := u + u i be the total field (the sum of the scattered and incident
+fields), and consider the traces γ ± u t of u t on ∞ ⊃ . According to formulation D()r
+these traces vanish on , so their supports lie in the complement  c , i.e. γ ± u t ∈ H c
+                                                                                         1/2
+
+(more precisely γ ± (χ u t ) ∈ H c for every χ ∈ C0∞ (Rn ) with χ = 1 in a neigh-
+                                   1/2
+
+bourhood of ). But since the kernel of P is H c , this is equivalent to P γ ± u t = 0
+                                                      1/2
+
+(more precisely P γ (χ u ) = 0), which is just (20) with g := −P γ ± u i .
+                       ±     t
+
+                                               −1/2
+   Since the restriction operator | : (H c )⊥ → H −1/2 () is unitary, the following
+proposition is a restatement of Theorem 3.2.
+Proposition 3.7 Problems D()r and D() are equivalent, under the identification
+                                              −1/2
+g r = g| . Furthermore, when H −1/2 () = H      the common unique solution of
+both problems can be represented as (18) where φ = ∂n+ u − ∂n− u ∈ H −1/2 () is the
+common unique solution of the BIE (19) and the BIE
+
+                                            S φ = −g.                                     (21)
+
+3.2 Well-posed BVPs and BIEs for compact screens
+
+Now let  ⊂ ∞ be compact. In particular we have in mind the case where  has
+empty interior, in which case it is not possible to impose the boundary condition (15)
+by restriction. But, inspired by Definition 3.5 and Proposition 3.7, we can impose
+(15) by an appropriate orthogonal projection; we justify this in Remark 3.9 below.
+Extending our existing notation, for compact  let P denote the orthogonal projection
+P : H 1/2 → ( H 1/2 ( c ))⊥ .
+Definition 3.8 (Pr oblem D() f or compact scr eens) Let  ⊂ ∞ be non-empty
+and compact. Given g ∈ ( H 1/2 ( c ))⊥ (specifically g := −P γ ± u i for the scattering
+problem), find u ∈ C 2 (D) ∩ W 1,loc (D) satisfying (13) in D, (14), and
+
+                                           P γ ± u = g.                                   (22)
+
+Remark 3.9 We can justify the formulation in Definition 3.8, in particular (22), by
+relating it to a more familiar formulation of the scattering problem for compact screens
+[27, Def. 3.1] that replaces (22) with the requirement that u t := u + u i ∈ W01,loc (D),
+where W01,loc (D) is the “local” version of W01 (D), and W01 (D) is the closure of C0∞ (D)
+in W 1 (D). This formulation is well-posed [27, Thm 3.1] when  is any compact subset
+of Rn . In the particular case when  ⊂ ∞ is a screen it is easy to see that u t ∈
+W01,loc (D) implies that γ ± u t ∈ H 1/2 ( c ) (more accurately γ ± (χ u t ) ∈ H 1/2 ( c ) for
+every χ ∈ C0∞ (Rn ) with χ = 1 in a neighbourhood of ). But since the kernel of
+
+                                                                                    123
+800                                                                     S. N. Chandler-Wilde et al.
+
+
+P is H 1/2 ( c ), this is equivalent to P γ ± u t = 0 (more precisely P γ ± (χ u t ) = 0),
+which is just (22) with g := −P γ ± u i .
+
+Before stating a well-posedness result for this formulation (which we do in The-
+orem 3.10), we need some more notation. Given  ⊂ ∞ compact and  > 0,
+let () := {x ∈ ∞ : dist(x, ) < } and D := Rn \(). Define S() :
+H −1/2 (()) → C 2 (D ) ∩ W 1,loc (Rn ) by (16) with  replaced by (). Define
+         −1/2
+S : H       → C 2 (D) ∩ W 1,loc (Rn ) by S φ(x) := S() φ(x) for x ∈ D and
+0 <  < dist(x, ), which is well-defined and independent of  > 0 since
+   −1/2                                                  −1/2
+H      ⊂ H −1/2 (()) for every  > 0. Define S : H       → ( H 1/2 ( c ))⊥ by
+            ±
+S := P γ S .
+
+Theorem 3.10 ([27, Thm. 3.29 and Thm. 6.4]) Let  ⊂ ∞ be non-empty and com-
+pact. Then problem D() has a unique solution satisfying the representation formula
+                                 −1/2
+(18), where φ = ∂n+ u − ∂n− u ∈ H    is the unique solution of the BIE
+
+                                       S φ = −g.
+
+Remark 3.11 Suppose that  ⊂ ∞ is non-empty, bounded and open, in which case 
+                                                   −1/2
+is compact, and suppose also that H −1/2 () = H . Then we have a choice of well-
+posed formulations for the scattering problem, potentially with different solutions:
+problem D() (see Definition 3.5) with g := −P γ ± u i (equivalently, D()r with
+g r := −(γ ± u i )| ) and problem D() (see Definition 3.8) with g := −P γ ± u i . But
+                                     −1/2                                             c
+the assumption that H −1/2 () = H       implies (in fact, is equivalent to) H 1/2 ( ) =
+  1/2
+H c (see [29, Lem. 3.26] and the proof of [17, Lem. 4.15]), and from this it follows
+that S = S , P = P , and S = S = |−1   ◦ S . So the two problems D() and
+                                                  r
+
+D() are equivalent, sharing the same unique solution.
+
+   It is natural to ask whether, in the case where  ⊂ ∞ is compact with empty
+interior, the screen scatters waves at all. This question was answered in [27].
+Proposition 3.12 ( [27, Thm. 4.6]) Let  ⊂ ∞ be non-empty and compact. If
+  −1/2
+H       = {0} then the solution of D() satisfies u = 0 for all g ∈ ( H 1/2 ( c ))⊥
+                                           −1/2
+(and so for all incident waves u i ). If H     = {0} and 0 = g ∈ ( H 1/2 ( c ))⊥ (in
+particular, if g = −P γ ± u i and u i is C ∞ in a neighbourhood of  with u i (x) = 0
+for all x ∈ ) then u = 0.
+   The question of whether HKs = {0} for given s ∈ R and compact K ⊂ Rm
+was investigated in detail in [45]. For sets of Lebesgue measure zero, the Hausdorff
+dimension dimH K provides a partial characterisation. Specifically, if s > (dimH K −
+m)/2 then HKs = {0}, and if s < (dimH K − m)/2 then HKs = {0}. For s = (dimH K −
+m)/2 both behaviours are possible. But if K is a d-set for some 0 ≤ d < m (see
+                                (d−m)/2
+Sect. 2.4 for definition) then HK       = {0}. For such d-sets, the question of whether
+HKt is dense in HKs for s < t < (d − m)/2 was investigated in [17]. The following
+lemma collects the results from [17,45] relevant to our current purposes, translated to
+our spaces Hs , where  ⊂ ∞ = Rn−1 × {0}.
+
+123
+Boundary element methods for acoustic scattering…                                     801
+
+
+Lemma 3.13 ([45, Thms. 2.12, 2.17, Cor. 2.16], [17, Prop. 3.7(i), Thm. 6.14]) Let
+ ⊂ ∞ = Rn−1 × {0} (n = 2, 3) be compact. If d := dimH () > n − 2 then
+Ht = {0} for −1/2 ≤ t < (d − n + 1)/2. If  is countable, or if n = 3 and
+                                               −1/2
+dimH () < n − 2 or  is an (n − 2)-set, then H    = {0}. Furthermore, if  is a
+                                                                      −1/2
+compact d-set for some n − 2 < d < n − 1 then Ht = {0} is dense in H    = {0}
+for −1/2 ≤ t < (d − n + 1)/2.
+
+3.3 Variational formulations of the BIEs
+
+To state and analyse Galerkin methods for the BIE formulations, in particular to use
+the Mosco convergence theory of Sect. 2.3, we need variational formulations.
+                                                    −1/2
+   When  is a bounded open set and H −1/2 () = H , or when  is compact, we
+have written down, in Proposition 3.7 and Theorem 3.10, BIEs that are equivalent to
+the corresponding BVP formulation D(). In each case these take the form (21), i.e.
+S φ = −g. In this equation φ ∈ V (), where
+
+                                 H −1/2 () if  is bounded and open,
+                    V () =        −1/2                                             (23)
+                                 H         if  is compact,
+
+and g ∈ V ()∗ , where V ()∗ is a unitary realisation of the dual space of V (),
+specifically V ()∗ = (H c )⊥ or V ()∗ = ( H 1/2 ( c ))⊥ , in the respective cases.
+                           1/2
+
+In each case S : V () → V ()∗ is a bounded linear operator, a version of the
+single-layer potential operator.
+   As noted in Sect. 2.2, S has an associated sesquilinear form a (·, ·) defined by
+
+                   a (φ, ψ) := S φ, ψV ()∗ ×V () , φ, ψ ∈ V ().
+
+Further (see Sect. 2.4), the duality pairing on V ()∗ × V () is simply the restriction
+to V ()∗ × V () of the duality pairing (9) on H 1/2 × H −1/2 . Thus, for φ, ψ ∈ V (),
+
+             a (φ, ψ) = S φ, ψ H 1/2 ×H −1/2 = γ ± S φ, ψ H 1/2 ×H −1/2 .    (24)
+
+The second equality in (24) holds since S = P γ ± S , where P is orthogonal
+projection onto V ()∗ , and since (V ()∗ )⊥ is the annihilator of V (), as noted below
+(11).
+   A consequence of (24) and the definition of S is that, if † ⊂ ∞ is any bounded
+open set containing , in which case V () is a closed subspace of H −1/2 († ), then
+
+        a (φ, ψ) = γ ± S† φ, ψ H 1/2 ×H −1/2 = a† (φ, ψ), φ, ψ ∈ V (),        (25)
+
+i.e. a (·, ·) is the restriction to V () of a† (·, ·). Since we can choose † to be as
+smooth as we wish, e.g. C ∞ , or indeed just an open disk, we see that, even when 
+is fractal or has fractal boundary, the sesquilinear forms we have to deal with are no
+more complicated than in the case when  is a disk.
+
+                                                                                   123
+802                                                                       S. N. Chandler-Wilde et al.
+
+
+   A further consequence of (24) is that, in the case when  is bounded and open,
+
+      a (φ, ψ) = (γ ± S φ)| , ψ H 1/2 ()× H −1/2 () , φ, ψ ∈ V () = H −1/2 (), (26)
+
+so that, where Sr is the more familiar screen single-layer potential operator defined
+by (17), a (·, ·) is also the sesquilinear form associated to Sr .
+   Whether  is bounded and open or is compact, the sesquilinear form a (·, ·) is
+continuous. Further, as a consequence of our assumption that the screen is flat (i.e.  ⊂
+∞ = Rn−1 × {0}), it is coercive. For the bounded open case this is hinted at in
+[42, Rem. 6] and proved rigorously in [25], the latter reference also detailing the
+wavenumber-dependence of the continuity and coercivity constants. That coercivity
+of a (·, ·) holds also for every compact  is a simple consequence of (25), since
+coercivity implies coercivity on every closed subspace.
+   As noted in the general Hilbert space setting in Sect. 2.2 (see (2) and (3)), the
+variational problem: given g ∈ V ()∗
+
+            find φ ∈ V () s.t. a (φ, ψ) = −g, ψV ()∗ ×V () ,       ∀ψ ∈ V (),           (27)
+
+is equivalent to the BIE S φ = −g. The duality pairing on the right hand side can be
+written equivalently as
+
+                          g, ψV ()∗ ×V () = g, ψ H 1/2 ×H −1/2 .
+
+Since a (·, ·) is coercive, (27) is well-posed by the Lax–Milgram lemma.
+
+
+4 Prefractal to fractal convergence
+
+Now suppose we want to study a sequence of problems on a sequence of screens
+( j ) j∈N0 (each non-empty and either bounded and open or compact) approximating
+a limiting screen  (again, non-empty and either bounded and open or compact).
+Assuming that the  j are uniformly bounded, let † ⊂ ∞ be a bounded open set (e.g.
+a disk) such that  ⊂ † and  j ⊂ † for each j ∈ N0 . Let g† ∈ (H c )⊥ ⊂ H 1/2 be
+                                                                   1/2
+                                                                               †
+fixed. Then by the continuity and coercivity of the sesquilinear form a† (·, ·) (discussed
+in Sect. 3.3), for any closed subspaces V j and V of V († ) = H −1/2 († ) the variational
+problems
+
+                find φ ∈ V s.t. a† (φ, ψ) = −g† , ψ H 1/2 ×H −1/2 ,     ∀ψ ∈ V ,            (28)
+             find φ j ∈ V j s.t. a† (φ j , ψ) = −g† , ψ H 1/2 ×H −1/2 , ∀ψ ∈ V j ,          (29)
+
+are well-posed. The following theorem follows from Lemma 2.5, combined with the
+continuity of S† : H −1/2 († ) → W 1,loc (Rn ) (defined by (16)).
+
+Theorem 4.1 Let V j and V be closed subspaces of V († ) = H −1/2 († ) and let φ ∈ V
+                                                                              M
+and φ j ∈ V j denote the solutions of (28) and (29) respectively. If V j −
+                                                                         → V as j → ∞
+
+123
+ Boundary element methods for acoustic scattering…                                                     803
+
+
+ then φ j → φ as j → ∞ in H −1/2 († ), and hence S j φ j = S† φ j → S† φ = S φ
+ as j → ∞ in W 1,loc (Rn ).
+ Definition 4.2 (BVP convergence) Suppose that  is non-empty and either bounded
+ and open or compact, and that the sequence ( j ) j∈N0 is uniformly bounded, and that
+ each  j is non-empty and either bounded and open or compact. Then we say that “BVP
+                                   M
+ convergence holds” if V j − → V as j → ∞, where V := V () and V j := V ( j ),
+ with V (·) defined as in (23).
+   The rationale behind this terminology is that, with these conditions on  and  j ,
+         M
+        → V , then it follows by Theorem 4.1 that φ j → φ in H −1/2 , where φ and φ j
+ if V j −
+ are the solutions to (28) and (29), respectively, and that S j φ j → S φ in W 1,loc (Rn ),
+ where (noting (25) and the equivalence of (26) with the BIE) S φ and S j φ j are the
+ unique solutions to the BVPs D() and D( j ), with data g := P g† and g j := P j g† .
+ In particular, S φ and S j φ j are the scattered fields for scattering of the incident field
+ u i by  and  j , respectively, provided g† := −P† γ ± u i .
+    Sufficient conditions guaranteeing BVP convergence are given in the following
+ proposition, which follows trivially from (4), (5), [29, Props. 3.33 and 3.34] and the
+ “sandwich lemma” of Mosco convergence, Lemma 2.3.4
+                           M
+ Proposition 4.3 V j −
+                     → V in any of the three following situations:
+ (i) (increasing open) V := V () = H −1/2 () and V j := V ( j ) = H −1/2 ( j ),
+     where  and  j are non-empty, bounded and open with  j ⊂  j+1 , j ∈ N0 , and
+      = j∈N0  j ;
+                                                            −1/2                                    −1/2
+ (ii) (decreasing compact) V := V () = H            and V j := V ( j ) = H j ,
+      where and  j are non-empty and compact with  j ⊃  j+1 , j ∈ N0 , and
+       = j∈N0  j ;
+(iii) (sandwiched) V := V () = H −1/2 () and V j = V ( j ) = H −1/2 ( j ), where
+                                                                     −1/2
+       and  j are non-empty, bounded and open with H −1/2 () = H , and there
+             −                                       +
+      exist  j non-empty, bounded and open and  j non-empty and compact such
+      that:  −      −              +     +                −             +
+              j ⊂  j+1 , j ∈ N0 ;  j ⊃  j+1 , j ∈ N0 ;  j ⊂  j ⊂  j , j ∈ N0 ;
+                            
+       = j∈N0  −  j ; =
+                                     +
+                              j∈N0  j .
+ Remark 4.4 By combining Theorem 4.1 with Proposition 4.3 (i)–(ii) we reproduce
+ the convergence results of [27, Thm. 7.1] (these phrased without reference to Mosco
+ convergence). The convergence result obtained by combining Theorem 4.1 with Propo-
+ sition 4.3 (iii), that applies in more subtle cases where neither  j ⊂  nor  ⊂  j , is
+ new. We present an example of this type (the “square snowflake”) in Sect. 6.5 below.
+ Remark 4.5 The sequences  ±
+                            j required in Proposition 4.3(iii) exist if and only if%
+                                                                                     ⎛        ⎞◦
+                                                          ∞
+                                                                                   ∞
+         +j =  and          −j = , where +j :=  ∪          i and −j :=  ∩ ⎝ i ⎠          ; (30)
+  j∈N0                 j∈N0                                 i= j                    i= j
+
+ 4 We need only the case s = −1/2, but this proposition in fact holds, by the identical argument, with −1/2
+ replaced throughout by any s ∈ R.
+
+
+                                                                                              123
+804                                                                         S. N. Chandler-Wilde et al.
+
+
+indeed if (30) holds then we can take  ±     ±
+                                        j :=  j .
+
+While parts (i) and (iii) of Proposition 4.3, and their BEM versions in Proposition 5.2
+below, apply to more general bounded open screens , we are particularly interested
+in cases where  has fractal boundary. The main challenge in applying part (iii) in
+                                             −1/2
+such cases is to show that H −1/2 () = H . But, as noted in Proposition 3.4, this
+holds if  is “thick” in the sense of Triebel, as recently shown in [17]. Moreover, it
+follows from [17, Prop. 5.1] that a large class of domains with fractal boundaries are
+thick. We provide some examples in Sects. 6 and 7.
+
+4.1 Fractals that are attractors of iterated function systems
+
+While Proposition 4.3 (ii), and its BEM version in Proposition 5.3 below, apply to
+more general compact , our main motivation for these results is the case when  is
+fractal. An important fractal class (e.g. [37, Chap. 9]) is the set of fractals obtained as
+attractors of an iterated function system (IFS) {s1 , s2 , . . . , sν }. Here ν ≥ 2 and each
+sm : Rn−1 → Rn−1 is a contraction, meaning that
+
+                     |sm (x) − sm (y)| ≤ c|x − y|, x, y ∈ Rn−1 ,
+
+for some c ∈ (0, 1). The attractor of the IFS is the unique non-empty compact set 
+satisfying
+                                                ν
+                                                
+              = s(), where s(U ) :=                 sm (U ), for U ⊂ Rn−1 .                    (31)
+                                                m=1
+
+That (31) has a unique fixed point follows from the contraction mapping theorem
+since s is a contraction on the set of compact subsets of Rn−1 , a complete metric space
+equipped with the standard Hausdorff metric, e.g. [37, Thm. 9.1 and its proof]. If 0
+is any non-empty compact set then the sequence  j defined by
+
+                             j+1 := s( j ),     j = 0, 1, . . .                                (32)
+
+converges in the Hausdorff metric to . In particular, if 0 is such that s(0 ) ⊂ 0
+then [37, Thm. 9.1]
+                                                               
+                      j+1 ⊂  j ,   j ∈ N0 , and  =                 j.                        (33)
+                                                               j∈N0
+
+In the case that  is a fractal or where  is not fractal but has a fractal boundary it is
+common to refer to  j as a sequence of prefractals.
+   The following is an obvious corollary of the above observations, Theorem 4.1, and
+Proposition 4.3(ii).
+Corollary 4.6 Suppose that ν ≥ 2, s1 , . . . , sν are contractions, and that the non-empty
+compact set  ⊂ ∞ ∼= Rn−1 is the unique attractor of the IFS {s1 , . . . , sν }, satisfying
+
+123
+Boundary element methods for acoustic scattering…                                              805
+
+
+(31). Suppose that 0 is non-empty and compact with s(0 ) ⊂ 0 , and define the
+sequence of compact sets  j by (32). Then BVP convergence holds.
+
+Remark 4.7 With  j defined by (32), it holds for any non-empty compact 0 that
+ j →  in the Hausdorff metric. However, if s(0 ) ⊂ 0 it may or may not hold
+that φ j → φ as j → ∞. In particular, if: i) 0 is a countable set; or ii) n = 3
+and dimH 0 < 1; then  j defined by (32) is also countable or has dimH  j < 1,
+respectively. (The latter case is a consequence of [37, Prop. 2.3].) In such cases it
+                                    −1/2
+follows from Lemma 3.13 that H j        = {0} so that φ j = 0, for j ∈ N0 . Thus
+φ j → φ unless φ = 0.
+
+
+5 Boundary element methods and their convergence
+
+In this section we propose Galerkin boundary element methods, based on piecewise
+constant approximations, for solving the screen scattering problems of Sect. 3 and
+prove their convergence. These methods are based on discretisation of a sequence
+of more regular screens ( j ) j∈N0 ; as in the previous section these converge in an
+appropriate sense to a limiting screen  ⊂ ∞ for which we wish to compute the
+solution to the scattering problem D() of Definition 3.5 or 3.8.
+   In particular we have in mind cases where  is a compact set with fractal dimension
+< n − 1, and cases where  is a bounded open set with fractal boundary. We prove
+convergence results that apply in both of these cases, and our examples in Sect. 6 and
+our numerical results in Sect. 7 are of these types. In each of our convergence results,
+ j is a sequence of open sets, divided into a mesh of elements. Appropriately, given
+that we are approximating on very rough domains, the constraints on the elements are
+mild compared to conventional BEM results. In particular our elements need not be
+convex or even connected.
+   In more detail, we assume each  j is a non-empty bounded open set. On each  j we
+construct a pre-convex mesh M j = {T j,1 , T j,2 , . . . , T j,N j } in the sense of Appendix
+1, meaning that T j,l ⊂  j is non-empty and open for l = 1, . . . , N j , the convex hulls
+of T j,l and T j,l  are disjoint for l  = l, ∂ T j,l has zero (n − 1)-dimensional Lebesgue
+measure, and  j is the interior of the union of the closures of the T j,l , i.e.
+                                                                ◦
+                                                    Nj
+                                    j =                  T j,l        .
+                                                    l=1
+
+
+We call h j := maxl∈{1,...,N j } diam(T j,l ) the mesh size and T j,1 , T j,2 , . . . , T j,N j the
+elements of the mesh.
+   Our Galerkin boundary element method (BEM) is to solve the variational problem
+(29) with V j chosen to be the N j -dimensional space of piecewise constant functions
+on the mesh M j , which we denote by V jh . It follows from (25), (26), and the comment
+following (9), that the BEM solution φ hj is defined explicitly by
+
+                        (Sr j φ hj , ψ) L 2 = −(g† , ψ) L 2 , ∀ψ ∈ V jh ,                    (34)
+
+                                                                                       123
+806                                                                             S. N. Chandler-Wilde et al.
+
+
+where (·, ·) L 2 is the inner product on L 2 = L 2 (∞ ) = L 2 (Rn−1 ). Moreover, when
+we are solving the scattering problem, g† = −P† γ ± u i , and (34) can be written as
+
+
+                       (Sr j φ hj , ψ) L 2 = (γ ± u i , ψ) L 2 , ∀ψ ∈ V jh .
+
+
+Definition 5.1 (BEM convergence) Let the discrete approximation space V jh be defined
+as above, and let the Sobolev space V () be defined as in (23). If V jh Mosco-converges
+to V () then we say that “BEM convergence holds”. In this case, it follows by The-
+orem 4.1 that φ hj → φ in H −1/2 , where φ hj and φ are the solutions to (34) and (28),
+respectively, and S j φ hj → S φ in W 1,loc (Rn ), with S φ the solution to D() with
+g = P g† .
+
+5.1 Bounded open screens
+
+The following theorem provides a BEM convergence result in the case where the
+limiting screen  is non-empty, bounded and open. The result is stated for case (iii)
+                                                                        −1/2
+in Proposition 4.3, but it also covers case (i), since if H −1/2 () = H    (which we
+require in any case for well-posedness of D()) then case (i) is a special case of case
+(iii) with  −             +
+             j =  j and  j = , j ∈ N0 .
+
+
+Theorem 5.2 ( bounded and open) Let ,  j and  ±       j satisfy the conditions of
+Proposition 4.3(iii). For each j, let M j be a pre-convex mesh on  j with mesh size
+h j . Then BEM convergence holds provided that h j → 0 as j → ∞.
+
+                             M
+Proof To show that V jh − → V = H −1/2 () we proceed by verifying that the condi-
+tions (i) and (ii) in Lemma 2.4 hold (with W j = V jh , W = V , and H = H −1/2 (0+ )).
+                                                                                    M
+Regarding condition (ii), note that V jh ⊂ H −1/2 ( j ), and H −1/2 ( j ) −→ H −1/2 () =
+                                                                    ∞
+V by Proposition 4.3(iii). Regarding condition (i), let v ∈ C0 () (which is dense
+in V = H −1/2 () by definition of the latter) be given. Since  = j∈N0  −           j and
+  −      −
+ j ⊂  j+1 for j ∈ N0 , it follows (e.g. [23, Lem. 4.15]) that there exists j∗ ∈ N such
+that supp v ⊂  −                                  ∞
+                  j∗ ⊂  j∗ , and hence that v ∈ C 0 ( j ) ⊂ H
+                                                                 −1/2 ( ), for all j ≥ j .
+                                                                           j              ∗
+In particular, v| j ∈ L ( j ), so that by Lemma A.1
+                        2
+
+
+
+      v − v j H −1/2 () = v − v j H −1/2 ( j ) ≤ (h j /π )1/2 v| j L 2 ( j ) ,        j ≥ j∗ ,
+
+
+where v j ∈ V jh is the L 2 projection of v onto the discrete space V jh . But since for
+j ≥ j∗ the norm v| j L 2 ( j ) = v| j∗ L 2 ( j∗ ) does not depend on j, it follows that
+v j → v provided h j → 0.
+                                                                                         
+                                                                                         
+
+123
+Boundary element methods for acoustic scattering…                                                   807
+
+
+5.2 Compact screens
+
+                                                                           −1/2
+When the limiting screen  is compact and H −1/2 ( ◦ ) = H , neither Theorem
+                                                                   −1/2
+5.2 nor its method of analysis can be applied. In particular, if H     = {0} and  has
+                    ◦
+empty interior ( = ∅) then it is clearly impossible to approximate a limiting non-
+                                         −1/2
+trivial integral equation solution v ∈ H     by a sequence of elements of C0∞ (Rn−1 )
+supported inside , since no such non-trivial functions exist. In the following theorem
+we address this case. The proof relies on mollification arguments (see Appendix 2) to
+obtain smooth approximations to v to which we can apply the BEM approximation
+theory (Lemma A.1). This produces approximating smooth functions whose support
+is strictly larger than that of v. This introduces a constraint on the sequence  j to
+which the analysis applies. In particular, each  j must contain () := {x ∈ ∞ :
+dist(x, ) < }, the -neighbourhood of , for some carefully chosen j-dependent
+ > 0. As is the case throughout this section, our approximation space on  j remains
+the space V jh of piecewise constants on a mesh M j .
+Theorem 5.3 ( compact) Let  ⊂ ∞ be non-empty and compact. Let  j be a
+sequence of bounded open subsets of ∞ such that  ⊂ ( j ) ⊂  j ⊂ (η j ), for
+some 0 <  j < η j , with η j → 0 as j → ∞. Let M j be a pre-convex mesh on  j
+                                         −1/2
+with mesh size h j . If Ht is dense in H    for some t ∈ [−1/2, 0] (always true for
+t = −1/2) then BEM convergence holds if h j = o(( j )−2t ) as j → ∞.
+                                                                              M             −1/2
+Proof Assuming that η j → 0 as j → ∞, to show that V jh −     → V = H         we
+proceed by verifying the two conditions (i) and (ii) in Lemma 2.4 (with W j = V jh ,
+W = V , and H = H −1/2 († ) for some bounded open set † ⊂  ∞ that contains
+                                                                              −1/2            −1/2 M
+(η j ) for j ∈ N0 ). Regarding condition (ii) we note that V jh ⊂ H                  , and H        −
+                                                                                                     →
+                                                                              (η j )        (η j )
+  −1/2
+H       = V by Proposition 4.3(ii), since η j → 0. To establish condition (i), suppose
+                                                                        −1/2
+that v ∈ Ht , where t ∈ [−1/2, 0] is such that Ht is dense in H . (Note that we
+are including t = −1/2 as a possibility here, in which case density holds trivially.)
+For each j ∈ N define ṽ j := ψ j /2 ∗ v to be the mollification defined in Appendix 2.
+Then ṽ j ∈ C0∞ ( j ) (since ṽ j is smooth and supp ṽ j ⊂ ( j /2) ⊂ ( j ) ⊂  j ) and
+ ṽ j − v H −1/2 (∞ ) → 0 as j → ∞, since  j → 0. It remains to show that there exists
+v j ∈ V jh such that v j − ṽ j H −1/2 (∞ ) → 0 as j → ∞. For this we define v j to be
+the orthogonal projection in L 2 ( j ) of ṽ j ∈ C0∞ ( j ) onto V jh ⊂ L 2 ( j ). From (47)
+we have that
+                                                   
+                            ṽ j L 2 (∞ ) ≤ cn−1 c−t ( j /2)t v H t ,
+                                                                       
+
+
+so that, by Lemma A.1,
+
+    v j − ṽ j H −1/2 (∞ ) = v j − ṽ j H −1/2 ( j ) ≤ (h j /π )1/2 ṽ j L 2 ( j )
+                                                       = (h j /π )1/2 ṽ j L 2 (∞ )
+                                                               
+                                                       = cn−1 c−t ( j /2)t (h j /π )1/2 v H t .
+                                                                                                
+
+
+                                                                                          123
+808                                                                   S. N. Chandler-Wilde et al.
+
+                                                                1/2
+Hence v j − ṽ j H −1/2 (∞ ) → 0 as j → ∞ provided that h j  tj → 0 as j → ∞,
+which is equivalent to saying that h j = o( −2t
+                                             j ) as j → ∞.
+                                                                                              
+                                                                                              
+                                                            −1/2
+Remark 5.4 Theorem 5.3 applies in the case when V = H             = {0} when (trivially)
+                                            M
+H0 = {0} is dense in V , to give that V jh −
+                                            → V as j → ∞, provided that η j → 0
+and h j → 0 as j → ∞. But, in this case, if η j → 0 then, as argued in the above
+                −1/2 M                                           M
+proof, V jh ⊂ H        −
+                       → V as j → ∞, so that, by Lemma 2.4, V jh −
+                                                                 → V = {0} as
+               (η j )
+j → ∞, with no constraint on the mesh size h j . More generally, if M j is any mesh
+                                                  M                   M
+on any open set  j such that V j = H −1/2 ( j ) −
+                                                  → {0}, then V jh −
+                                                                   → {0}.
+
+Remark 5.5 For many compact  of interest it is straightforward to see how to construct
+sequences  j and M j satisfying the conditions of Theorem 5.3 (see, for instance the
+examples in Sect. 6). But here is a construction that works in every case. Let M1 ,
+M2 , …be a sequence of uniform meshes of convex elements on ∞ = Rn−1 × {0},
+i.e. M j = {S j,n : n ∈ N} is a family of open, bounded, convex, pairwise disjoint,
+congruent subsets of ∞ that tile ∞ in the sense that ∞ is the closure of ∞ n=1 S j,n .
+Let h j be the (common) diameter of S j,n , for n ∈ N, and assume that h j → 0 as
+ j → ∞. (For example, we might take (for n = 2) M j = {((n − 1)h j , nh j ) : n ∈
+Z} × {0}.) For j ∈ N choose  j > 0 with  j → 0 as j → ∞, let M j denote the set
+of those elements of M j that have a non-empty intersection with ( j ), and let  j
+denote the interior of T ∈M j T , so that M j is a convex mesh on  j in the sense of
+Sect. 1 (and, in particular, is pre-convex). Then ( j ) ⊂  j ⊂ ( j + h j ) ⊂ (η j )
+provided η j >  j + h j , so that  j and M j satisfy the conditions of Theorem 5.3
+                                                                                  −1/2
+provided that h j = o( −2t
+                         j ) for some t ∈ [−1/2, 0] such that H is dense in H
+                                                                  t                    .
+
+  Combining Theorem 5.3 and Remark 5.4 with the density results in Lemma 3.13
+we obtain the following corollary.
+
+Corollary 5.6 Suppose that  ⊂ ∞ = Rn−1 × {0}, V ,  j , V jh and M j satisfy the
+assumptions of Theorem 5.3. Then BEM convergence holds if either
+ (i) dimH  < n − 2 or  is a (n − 2)-set (so that V = {0});
+                                                                             μ
+(ii)  is a d-set for some n − 2 < d < n − 1 (so that V = {0}) and h j = o( j ) as
+     j → ∞, for some μ > n − 1 − d.
+
+We emphasize that in Corollary 5.6(ii) it is possible (since 0 < n − 1 − d < 1) to
+take μ < 1, giving convergence when h j ∼ ε j or even h j   j . See the discussion
+around (42) and after Corollary 5.8(b) below, where this result is applied.
+
+5.3 The BEM on fractals and prefractals arising from iterated function systems
+
+An important IFS subclass is where each sm is a contracting similarity, i.e.
+
+                   |sm (x) − sm (y)| = rm |x − y|, x, y ∈ Rn−1 ,                           (35)
+
+123
+Boundary element methods for acoustic scattering…                                          809
+
+
+for some rm ∈ (0, 1). In the case that the IFS additionally satisfies the standard open
+set condition [37, (9.11)], that there exists a non-empty bounded open set O ⊂ Rn−1
+such that
+
+                    s(O) ⊂ O and sm (O) ∩ sm  (O) = ∅, m = m  ,                        (36)
+
+it is well known [76, Thm. 4.7] that  is a d-set, in particular that dimH  = d, where
+d ∈ (0, n − 1] is the unique solution of the equation
+                                           ν
+                                           
+                                                 rmd = 1.                                 (37)
+                                           m=1
+
+Thus Corollary 5.6 applies to this important class of fractal examples.
+  Suppose that O satisfies the open set condition, and consider the sequence of com-
+pact sets  j defined by (32) with 0 := O, i.e.
+
+                        0 := O,  j+1 := s( j ),          j = 0, 1, . . .               (38)
+
+so that  j = s j (O), where s j is the mapping s iterated j times. Then the open set
+condition implies that s(O) ⊂ O, so that (33) holds, in particular  ⊂ O, and it follows
+from Corollary 4.6 that the solution to the BVP D( j ) converges   to that of D() as
+ j → ∞. Note also that s(O) has Lebesgue measure |s(O)| = νm=1 rmn−1 |O|, so it
+follows from (37) that d < n − 1 unless |s(O)| = |O|, in which case s(O) = O so
+that  = O (as  is the unique fixed point).
+   Furthermore, for any O satisfying the open set condition, the sequence  j (cf. (38))
+given by
+
+                        0 := O,  j+1 := s( j ),          j = 0, 1, . . .               (39)
+
+so that  j = s j (O), is a natural sequence of open sets converging to the fractal  that
+can be discretised by the BEM. For simplicity we assume for the rest of this subsection
+that rm = r ∈ (0, 1) for m = 1, . . . , ν in (35), in which case (37) becomes
+
+                                    d = log(1/ν)/ log(r ).                                (40)
+
+Assume that O is connected. Then the open set condition implies that  j given by
+(39) has ν j components, each component similar to O but reduced in diameter by a
+factor r j . If O is convex and M0 = {T0,1 , . . . , T0,N0 } is a convex mesh on 0 , a natural
+construction of a convex mesh on  j is to take
+                                                                                   
+ M j := sm 1 ◦ · · · ◦ sm j T0,l : 1 ≤ m j  ≤ ν for j  = 1, . . . , j and 1 ≤ l ≤ N0 .
+                                                                                       (41)
+
+The mesh M j has N0 elements on each component of  j , so N j = ν j N0 elements in
+total. If h 0 is the mesh size for M0 , then M j has mesh size h j = r j h 0 .
+
+                                                                                   123
+810                                                                                  S. N. Chandler-Wilde et al.
+
+
+
+
+Fig. 1 Six pre-convex meshes, given by (42) with j = 0, 1, 2 and i = 0, . . . , j, for the Cantor dust example
+of Sect. 6.2 with parameter α = 1/3. The prefractals  j are defined by (39) with 0 := O := (−δ, 1 + δ)2
+and δ = 1/4, and with ν = 4 and the similarities s1 , . . . , sν given by (43). Each mesh corresponds
+to a different pair of values ( j, i). In each mesh the number inside each component of  j is the index
+ ∈ {1, . . . , N j } of the mesh element  j ∩ τi, to which that component belongs, and N j = ν i is the total
+number of elements in the mesh on  j
+
+
+   One can also consider meshes for which there is less than one degree of freedom
+(DOF) per component of  j . Precisely, for each j choose i = i( j) ∈ {0, . . . , j}, let
+τi,1 , …, τi,ν i be the components of i , and consider the mesh M j on  j defined by
+                                                                      
+                               M j :=  j ∩ τi,1 , . . . ,  j ∩ τi,ν i .                                 (42)
+
+(Figure 1 shows the meshes given by (42) for j = 0, 1, 2 and 0 ≤ i ≤ j for a Cantor
+dust example from Sect. 6.2 below.) If i = j the mesh (42) is convex (the elements
+are convex sets), indeed M j coincides with the mesh given by (41) with N0 = 1. But
+if i < j then the mesh M j given by (42) has only N j = ν i elements and each element
+is comprised of ν j−i separate components. This mesh M j is clearly not convex, if
+i < j, but it is pre-convex (in the sense of Appendix 1) under the above assumptions
+on O, as captured in the following straightforward lemma.
+Lemma 5.7 Suppose that the bounded open set O ⊂ Rn−1 is convex and satisfies the
+open set condition (36). Then M j given by (42) is a pre-convex mesh on  j .
+  The following corollary, which follows from Theorems 4.1 and 5.3, Corollary 5.6
+and Lemma 5.7, justifies convergence of the BEM when  j is the sequence of prefrac-
+
+123
+Boundary element methods for acoustic scattering…                                                 811
+
+
+tals (39) and M j is defined by either (41) or (42), under the additional requirement that
+ ⊂ O (rather than  ⊂ O). We will see that this condition holds for obvious choices
+of O in the Cantor set and Cantor dust examples that we treat in the next sections.
+
+Corollary 5.8 Suppose that ν ≥ 2 and s1 , …, sν are contracting similarities, satisfying
+(35) with rm = r , for m = 1, . . . , ν and some r ∈ (0, 1), and that the compact set
+ is the unique fixed point of the IFS {s1 , . . . , sν }, satisfying (31). Suppose that the
+bounded open set O ⊂ Rn−1 is convex and satisfies the open set condition (36) and
+that  ⊂ O. Then  is a d-set with d ∈ (0, n − 1) given by (40).
+   Define  j by (39). Then BEM convergence holds if either
+(a) M j is the convex mesh defined by (41); or
+(b) M j is the pre-convex mesh defined by (42) and either
+    (i) d ≤ n − 2 (so that V = {0}); or
+   (ii) n − 2 < d < n − 1 and i( j) > μ j, j ∈ N0 , for some μ > n − 1 − d.
+
+Proof That  is a d-set with d given by (40) follows as discussed above; it holds, as
+discussed above (38), that d < n − 1 since  ⊂ O so that  = O. Since O is bounded
+and open and  ⊂ O = 0 , it follows that  ⊂ (0 ) ⊂ 0 ⊂ (η0 ), for some
+0 < 0 < η0 , so that, since  = s j () and  j = s j (0 ),  ⊂ ( j ) ⊂  j ⊂ (η j ),
+for j ∈ N0 , with  j = r j 0 and η j = r j η0 .
+   Suppose next that the mesh M j on  j is given by (41). Then the mesh size for M j
+                                 M
+is h j = r j h 0 , and that V jh −
+                                 → V as j → ∞ follows from Corollary 5.6 applied with
+μ = 1.
+   Suppose instead that M j is given by (42) with i = i( j) ∈ {0, 1, . . . , j} and let L
+                                                                M
+be the diameter of 0 . Then h j = r i L, and that V jh −
+                                                        → V as j → ∞ follows from
+Lemma 5.7 and Corollary 5.6, since, in the case n − 2 < d < n − 1, i > μ j for some
+                                       μ
+μ > n − 1 − d implies that h j = o( j ) as j → ∞.                                
+                                                                                  
+
+   Corollary 5.8 proves BEM convergence for the case  ⊂ O under rather mild mesh
+refinement. When d ≤ n −2 (zero limiting solution) there is no restriction on the mesh
+size, in accordance with Remark 5.4. When n − 2 < d < n − 1 (non-zero limiting
+solution) it is possible to take μ < 1 in Corollary 5.8(ii)(b).5 This means that BEM
+convergence holds with just one, or even less than one DOF per component of  j .
+
+Remark 5.9 Corollary 5.8 does not apply to what is the standard choice of prefractal
+sequence in the Cantor set, Cantor dust, and Sierpinski triangle examples that we treat
+in Sect. 6, namely to define the sequence  j by (39) with O := (Conv())◦ , the
+interior of the convex hull of , which is an open interval, an open square, an open
+triangle, in the Cantor set, Cantor dust, and Sierpinski triangle cases, respectively. In
+each case this choice of O satisfies the open set condition, but it does not hold that
+ ⊂ O, only that  ⊂ O.
+
+5 There is a curious “discontinuity in convergence” in Corollaries 5.6 and 5.8(ii): the infimum of the
+permitted μ values increases from 0 to 1 as d decreases from n − 1 to n − 2, then jumps back to 0 for
+d < n − 2.
+
+
+                                                                                         123
+812                                                                       S. N. Chandler-Wilde et al.
+
+                                                         −1/2
+   In such cases, assuming that H −1/2 ( j ) = H              for each j, given an arbitrary
+                                                          j
+                         −1/2
+element v ∈ V = H            one can prove the existence of a sequence of mesh sizes h j for
+which inf v h ∈V h v − v hj H −1/2 → 0 as j → ∞ by a simple diagonal argument: since
+             j   j
+                                  −1/2
+V ⊂ V j = H −1/2 ( j ) = H , there exists v j ∈ C0∞ ( j ) such that v−v j H −1/2 ≤
+                                   j
+(1 + j)−1 , say, and then by Lemma A.1 there exists h j such that, if the mesh size on
+ j is less than h j , there exists v hj ∈ V jh such that v j − v hj H −1/2 ≤ (1 + j)−1 , and the
+claimed convergence follows by the triangle inequality. However, the required choice
+of h j depends on v j , which itself depends on v. So such an argument does not prove
+                                                                          M
+the existence of a single mesh refinement strategy for which V jh −
+                                                                  → V.
+   The development of a satisfactory convergence analysis for BEM on these standard
+prefractal sequences remains an open problem.
+
+
+6 Examples
+
+We now apply the theory developed above to some specific examples of fractal screens.
+In our first example, the Cantor set, the scattering problem is posed in R2 (so n = 2),
+the screen being a subset of the one-dimensional hyperplane ∞ = R × {0}. In all
+other examples, the scattering problem is posed in R3 (so n = 3), the screen being a
+subset of the two-dimensional hyperplane ∞ = R2 × {0}. In the first three examples
+ is a compact fractal d-set (for some d < n − 1) that is the attractor (31) of some IFS
+of contracting similarities {s1 , . . . , sν }. In the remaining examples  is a (relatively)
+open subset of ∞ with fractal boundary.
+
+6.1 Cantor sets
+
+We consider first the Cantor set , a compact subset of R with empty interior, depending
+on a parameter 0 < α < 1/2, defined by (31) with ν = 2 and
+
+                        s1 (x1 ) = αx1 , s2 (x1 ) = αx1 + 1 − α.
+
+Since the open set condition (36) holds with O = (0, 1),  is a d-set with Hausdorff
+dimension d = log 2/ log(1/α). The standard prefractals  j are defined by (32) with
+0 := O = [0, 1], so that  j is the union of 2 j closed intervals of length α j , and the  j
+are a decreasing nested sequence of compact sets satisfying (33). To construct what we
+will term “thickened” open prefractals satisfying the conditions of Theorem 5.3, choose
+a parameter 0 < δ < 2α    1
+                             − 1, and define  j by (39) with 0 := O := (−δ, 1 + δ), so
+that  j is the disjoint union of the 2 j intervals of length α j (1+2δ) centred at the centres
+of the 2 j components of the standard prefractals. Then  ⊂ ( j ) ⊂  j ⊂ (η j ),
+for  j = α j δ and for any η j > supx∈ j dist(x, ) = α j max{δ, 1/2 − α}. Clearly we
+can choose η j so that η j = O(α j ) → 0 as j → ∞.
+   The following result follows from Proposition 3.12, Lemma 3.13, Remark 5.4,
+Corollaries 5.6, and 5.8.
+
+123
+Boundary element methods for acoustic scattering…                                                 813
+
+
+Proposition 6.1 (Cantor set) For 0 < α < 1/2, let  be the Cantor set defined
+above and let  j be either the standard compact prefractals or the thickened open
+prefractals. Then the BVPs D() and D( j ) are well-posed, BVP convergence holds,
+and the solution of D() is non-zero if and only if g = 0.
+   For the thickened prefractals, BEM convergence holds if h j = o(α μ j ) for some
+                   log 2
+μ > μ0 := 1 − log(1/α)   . In particular, BEM convergence holds for the convex mesh
+(41), and for the pre-convex mesh (42) with i( j) > μ j, j ∈ N0 , provided μ > μ0 .
+
+  Interpreted in terms of DOFs, the final statement in Proposition 6.1 says that BEM
+convergence holds for the pre-convex mesh (42) on the thickened prefractal  j using
+  1− log 2 +
+(2 log 1/α ) j DOFs, for arbitrary  > 0. For example, for the middle third Cantor
+set (α = 1/3) it suffices to take 1.3 j DOFs on  j (note that  j has 2 j components).
+
+6.2 Cantor dusts
+
+We now consider the Cantor dust , a compact subset of R2 with empty interior,
+defined for 0 < α < 1/2 to be the Cartesian product of two identical Cantor sets from
+Sect. 6.1. Equivalently, the set  is defined by (31) with ν = 4 and
+
+ s1 (x1 , x2 ) = α(x1 , x2 ),                         s2 (x1 , x2 ) = α(x1 , x2 ) + (1 − α)(1, 0),
+ s3 (x1 , x2 ) = α(x1 , x2 ) + (1 − α)(0, 1),         s4 (x1 , x2 ) = α(x1 , x2 ) + (1 − α)(1, 1).
+                                                                                                (43)
+
+Since the open set condition (36) holds with O = (0, 1)2 ,  is a d-set with Hausdorff
+dimension d = log 4/ log(1/α). The standard prefractals  j are defined by (32) with
+0 := O = [0, 1]2 , so that  j is the union of 4 j closed squares of side length α j , and
+the  j are a decreasing nested sequence of compact sets satisfying (33). See Fig. 2 for
+an illustration.
+   Thickened open prefractals satisfying the conditions of Theorem 5.3 can be con-
+structed by taking Cartesian products of the thickened prefractals for the Cantor set.
+Explicitly, given 0 < δ < 2α  1
+                                − 1 we define  j by (39) with 0 := O := (−δ, 1 + δ)2 ,
+so that  j is the disjoint union of the 4 j squares of side length α j (1 + 2δ) centred at
+the centres of the 4 j components of the standard prefractals. (Figure 1 shows (meshes
+on) 0 , 1 , and 2 when α = 1/3 and δ = 1/4.) Then      √  ⊂ ( j ) ⊂  j ⊂ (η j ),
+for  j = α j δ and for any η j > supx∈ j dist(x, ) = 2α j max{δ, 1/2 − α} → 0 as
+ j → ∞.
+
+
+
+
+Fig. 2 The first five standard prefractals 0 , …, 4 of the middle third Cantor dust (α = 1/3)
+
+
+                                                                                              123
+814                                                                                 S. N. Chandler-Wilde et al.
+
+
+  The following result (cf. Proposition 6.1) follows from Proposition 3.12, Lemma 3.13,
+Remark 5.4, Corollaries 5.6, and 5.8.
+
+Proposition 6.2 (Cantor dust) For 0 < α < 1/2, let  be the Cantor dust defined
+above and let  j be either the standard compact prefractals or the thickened open
+prefractals. Then the BVPs D() and D( j ) are well-posed, and BVP convergence
+holds.
+   Now let  j be either the interior of the standard compact prefractals, or the thick-
+ened open prefractals. Then
+ (i) for 0 < α ≤ 1/4, the solution of D() is zero, and BEM convergence holds for
+     any pre-convex mesh on  j ;
+(ii) for 1/4 < α < 1/2, the solution of D() is non-zero if and only if g = 0, and
+     BEM convergence holds for the thickened prefractals if h j = o(α μ j ) for some
+                        log 4
+     μ > μ0 := 2 − log(1/α)   . In particular, BEM convergence holds for the convex
+     mesh defined by (41), and the pre-convex mesh defined by (42) with i( j) > μ j,
+      j ∈ N0 , and μ > μ0 .
+
+   Recalling Proposition 3.12, and comparing Propositions 6.1 and 6.2, we see that
+(provided the incident field doesn’t vanish on the fractal screen), Cantor sets (n = 2)
+give rise to non-zero scattered fields for any value of α, while Cantor dusts (n = 3)
+give rise to non-zero scattered fields only for α > 1/4.
+
+6.3 Sierpinski triangle
+
+The Sierpinski triangle (or gasket)  is a compact subset of R2 with empty interior,
+defined by (31) with ν = 3 and
+
+       s1 (x1 , x2 ) = 21 (x1 , x2 ),                       s2 (x1 , x2 ) = 21 (x1 , x2 ) + ( 21 , 0),
+                                              √
+       s3 (x1 , x2 ) = 21 (x1 , x2 ) + ( 41 , 43 ).
+
+Since the open set condition (36) √   holds with O the open unit equilateral triangle
+with vertices (0, 0), (1, 0), (1/2, 3/2),  is a d-set with Hausdorff dimension
+d = log 3/ log 2. The standard prefractals  j are defined by (32) with 0 := O
+(the closed unit equilaterateral triangle), so that  j is the (non-disjoint) union of 3 j
+closed equilateral triangles of side length 2− j , and the  j are a decreasing nested
+sequence of compact sets satisfying (33). The first five prefractals are shown in Fig. 3.
+   The interior  ◦j of each prefractal is C 0 except at a finite set of points (the inter-
+section points between neighbouring triangles), and hence by the results of Sect. 3
+
+
+
+
+Fig. 3 The first five standard prefractals 0 , …, 4 of the Sierpinski triangle
+
+
+123
+Boundary element methods for acoustic scattering…                                          815
+
+
+(see in particular Remark 3.11), the problems D( j ) and D( ◦j ) share the same unique
+solution. To define thickened open prefractals satisfying the conditions of Theorem
+5.3, given δ > 0 we define O to be the open triangle of side length 1+2δ with the same
+centre and side alignment as the unit equilateral triangle considered above, and define
+ j by (39) with 0 := O, so that  j is the (non-disjoint) union of 3 j equilateral trian-
+                                                                                          √
+gles of side length 2− j (1 + 2δ). Then  ⊂ ( j√    ) ⊂  j ⊂ (η j ), for  j = 2− j δ/ 3
+and for any η j > supx∈ j dist(x, ) = (2− j+1 / 3) max{δ, 1/4} → 0 as j → ∞.
+   For this choice of O, BEM convergence again follows from Theorem 5.3. But
+Corollary 5.8 does not apply here, because O does not satisfy the open set condition
+(disjointness fails). In fact, it is easy to see that for the Sierpinksi triangle there does
+not exist an open set O satisfying both the open set condition and the additional
+requirement that  ⊂ O.
+Proposition 6.3 (Sierpinski triangle) Let  be the Sierpinski triangle defined above and
+let  j be either the standard compact prefractals or the thickened open prefractals.
+Then the BVPs D() and D( j ) are well-posed, BVP convergence holds, and the
+solution of D() is non-zero if and only if g = 0.
+   For the thickened prefractals, BEM convergence holds if h j = o(2−μ j ) for some
+μ > 2 − loglog 3                             −j
+               2 , in particular if h j = O(2 ).
+
+
+6.4 Classical snowflakes
+
+We now consider the family of “classical snowflakes” studied in [19], which generalise
+the standard Koch snowflake. Each snowflake  is a bounded open subset of R2
+with fractal boundary, depending on a parameter 0 < β < π2 , or equivalently on
+4 < ξ := 2(1+sin β) < 2 . The standard Koch snowflake corresponds to the choice
+1                1         1
+
+β = π/6 (ξ = 1/3). We note that ξ is denoted α −1 in [19, §2]; our notation follows
+that in [17].
+   To define and approximate  we introduce a sequence of increasing nested open
+“inner prefractals” ( −j ) j∈N0 , defining  by  :=
+                                                                        −
+                                                                 j∈N0  j , and a sequence of
+decreasing nested closed “outer prefractals” ( +                               +
+                                                    j ) j∈N0 , such that  ⊂  j , j ∈ N0 . The
+inner and outer prefractals for three examples (including the standard Koch snowflake)
+are shown in Fig. 4.
+   Each  −                                    −
+           j is an open polygon with M j := 3 · 4√ edges of length ξ . 0 is the
+                                                             j                     j   −
+                                                                                 −
+equilateral triangle with vertices (0, 0), (1, 0), ( 2 , 2 3). For j ∈ N,  j is the union
+                                                       1 1
+
+of  −          −
+     j−1 and M j−1 identical disjoint isosceles triangles     (together with their bases) with
+base length ξ j−1 (1 − 2ξ ), side length ξ j , height ξ j−1 ξ − 14 , apex angle 2β, placed
+in such a way that the midpoint of the base of the kth such triangle coincides with the
+midpoint of the kth side of  −                            −
+                                j−1 , for k = 1, . . . , M j .
+   Our sequence of “outer prefractals” generalises those considered in [7] for the
+standard Koch snowflake. Each  +                                         +
+                                       j is a closed polygon with M j := 6 · 4 edges of
+                                                                                     j
+
+length ξ j+ 2 . 0+ is the convex hexagon obtained as union of 0− and the three
+             1
+                                                                              isosceles
+closed triangles with base the three sides of 0− , respectively, and height       ξ − 41 (0+
+
+                                                                                   123
+816                                                                                  S. N. Chandler-Wilde et al.
+
+
+
+
+Fig. 4 The first 6 inner and outer prefractals 0± , . . . , 5± of the classical snowflakes for β = π3 (top),
+β = π6 (centre), β = 20 π (bottom). The inner prefractals  − are the black shapes and the outer ones  +
+                                                                 j                                            j
+are the union of the blue and the black shapes. The parameter 0 < β < π2 represents half the width of each
+convex angle of the inner prefractals (except possibly the three angles of the first inner prefractal), and the
+parameter 1/4 < ξ = 2(1+sin 1
+                               β) < 1/2 represents the ratio of the side lengths of two successive prefractals
+
+
+
+
+is a regular hexagon only if β = π6 ). For j ∈ N,  +                                +
+                                                            j is the difference of  j−1 and
+   +
+M j−1 identical disjoint isosceles triangles (together with their bases) with base length
+     1                             1                1
+                                                      
+ξ j− 2 (1 − 2ξ ), side length ξ j+ 2 , height ξ j− 2 ξ − 14 , apex angle 2β, placed in such a
+way that the midpoint of the base of the kth such triangle coincides with the midpoint
+of the kth side of  +                            +
+                       j−1 , for k = 1, . . . , M j .
+   Note that (cf. Fig. 4)  −          +    −        −        +       +
+                               j ⊂  j ,  j ⊂  j+1 and  j+1 ⊂  j for each j ∈ N0 .
+   In [17] we proved that
+        
+ •  = j∈N0  +              ◦
+                  j ,  = () and |∂| = 0;
+ • ∂ is a d-set with Hausdorff dimension d = log 4/ log(1/ξ ) (with the standard
+   Koch snowflake having dimension log 4/ log 3);
+ •  is a “thick” domain (in the sense of Triebel), so H s () = Hs for all s ∈ R.
+
+Combining these facts with Theorems 3.2 and 5.2; Propositions 3.7 and 4.3(iii), gives
+the following result.
+
+
+Proposition 6.4 (Classical snowflakes) Let 0 < β < π2 , and define the classical
+snowflake  and its inner and outer prefractals  ±
+                                                  j as above. Let  j be any sequence
+                                                                                                    −1/2
+of bounded open sets satisfying  −          +
+                                  j ⊂  j ⊂  j , with H
+                                                         −1/2 ( ) = H
+                                                                j     
+                                                                                                            (in
+                                                                                                      j
+particular this applies if  j =  −            + ◦
+                                   j or  j = ( j ) , since then  j is C ). Then the
+                                                                          0
+
+BVPs D() and D( j ) are well-posed, and BVP convergence holds. Furthermore,
+BEM convergence holds if h j → 0 as j → ∞.
+
+
+123
+Boundary element methods for acoustic scattering…                                      817
+
+
+6.5 Square snowflake
+
+As our final example we consider the “square snowflake” studied in [68] (see also [40,
+§7.6] and the references therein). This is an open subset of R2 with fractal boundary,
+constructed as the limit of a sequence of non-nested polygonal prefractals  j , j ∈ N0 ,
+the first five of which are shown in Fig. 5.
+   Each prefractal  j is an open polygon whose boundary is the union of N j := 4 · 8 j
+line segments of length  j := 4− j aligned to the Cartesian axes. Let 0 = (0, 1)2
+be the open unit square. For j ∈ N, ∂ j is constructed by replacing each horizontal
+edge and each vertical edge of ∂ j−1 respectively by the following polygonal lines
+composed of 8 edges each:
+
+
+
+                                                                            
+
+
+
+(Note that the fourth and the fifth segments obtained are aligned; in the following
+however we count them as two different edges of  j .) Each polygonal path ∂ j
+constructed with this procedure is the boundary of a simply connected polygon  j of
+unit area, composed of 16 j squares of side length  j . (See [17, §5.2] for more detail
+of this construction.) The resulting sequence of prefractals { j } j∈N0 is not nested:
+for each j ∈ N neither  j ⊂  j−1 nor  j ⊃  j−1 . Indeed, the two set differences
+ j \ j−1 and  j−1 \ j are composed of 4 · 8 j−1 = 23 j−1 disjoint squares of side
+length  j . Thus the limit set of the sequence cannot be defined simply as a union or
+intersection of the prefractals.
+    In [17] we showed how to construct inner and outer nested prefractal sequences
+±                       ±
+  j such that  j and  j satisfy the assumptions   of Proposition 4.3(iii), with the limit
+                                  −            + ◦
+set  defined as  := j∈N0  j =           j∈N0  j   . In [17] we proved further that ∂
+is a d-set with Hausdorff dimension d = 3/2, and that  is a thick domain, so that
+H s () = Hs for all s ∈ R. Combining these facts with Theorem 3.2, Proposition 3.7,
+Proposition 4.3(iii) and Theorem 5.2, gives the following result.
+
+Proposition 6.5 (Square snowflake) Define the square snowflake  and its standard
+prefractals  j as above. Then the BVPs D() and D( j ) are well-posed, and BVP
+convergence holds. Furthermore, BEM convergence holds if h j → 0.
+
+
+
+
+Fig. 5 The first five standard prefractals 0 , . . . , 4 of the square snowflake
+
+
+                                                                                     123
+818                                                                           S. N. Chandler-Wilde et al.
+
+
+7 Numerical results
+
+In this section we present numerical results validating our theory, and demonstrate the
+feasibility of using BEM to calculate scattering by fractal screens.
+    While our theoretical convergence analysis in Sects. 5 and 6 is for Galerkin discreti-
+sations, the numerical results in this section were obtained using a collocation method,
+to make implementation as simple and flexible as possible. Our Matlab collocation
+code was validated against our own 2D Galerkin code for the case of the Cantor set
+(see Fig. 8 below) and the open-source 3D Galerkin software Bempp [71] for the case
+of the Sierpinski triangle. In both cases, for fixed prefractal level the collocation code
+was found to give similar accuracy to the Galerkin codes (using the same meshes), but
+with a slightly lower computational cost, allowing us to reach slightly higher prefractal
+levels in 3D than was possible with the Galerkin code (using default Bempp settings
+and dense linear algebra).
+    All our experiments are on prefractals that are finite unions of disjoint line segments
+(when n = 2) or finite unions of Lipschitz polygons (when n = 3). For simplicity we
+use uniform meshes throughout. In fact, in each experiment the elements are either
+congruent segments (when n = 2), or congruent squares, or congruent equilateral
+triangles.
+
+7.1 Collocation method
+
+Given a prefractal  j partitioned by a uniform mesh M j = {T j,1 , . . . , T j,N j } with
+mesh size h j (the diameter of each element of the uniform mesh), our collocation dis-
+cretisation of the BIE (21) computes φ hj ∈ V jh (the N j -dimensional space of piecewise
+constants on M j ) by solving the equations
+
+                     (Sr j φ hj )(xl ) = −g† (xl ),   l = 1, . . . , N j ,
+
+where xl is the centre of the element T j,l . This is equivalent to approximating the
+testing integrals in the Galerkin equations (34) with a 1-point-per-element quadrature
+formula.
+   The vector u containing the values of φ hj on each mesh element satisfies a square
+linear system Au = b where the matrix A and right-hand side vector b have entries
+Al,m = T j,m (xl , x)ds(x) and bl = −g† (xl ), respectively. The integrals in the
+off-diagonal matrix entries are approximated with Gauss–Legendre quadrature on
+line segments and the tensorized version of the same rule on square elements; in
+both cases the number of quadrature points per element is chosen to be at least
+max{20h j /λ, 3}n−1 , λ = 2π/k being the wavelength. Numerical tests show that
+higher-order quadratures do not noticeably improve the solution accuracy for the
+range of parameters considered. On triangular elements we use a classical 7-point
+symmetric formula (as in [66, p. 415], with degree of exactness 3). The integrands
+of the diagonal entries Al,l have a weak singularity at the element centre xl . For line
+segments, Al,l is computed by dividing the segment in half and applying a high-order
+Gauss–Legendre quadrature on each side of the singularity. For square and equilateral
+
+123
+Boundary element methods for acoustic scattering…                                                         819
+
+
+triangle elements we split T j,l into 4 or 3 identical isosceles triangles respectively
+(with a common corner at the singularity), apply symmetry, and transform to polar
+coordinates, to evaluate Al,l as
+
+                                   ⎧       π/4
+                                   ⎪  1             ik L
+                    ik|x−x  |
+                                   ⎪
+                                   ⎨           (e 2 cos θ − 1)dθ    if T j,l is a square,
+                  e       l
+                                     π ik −π/4
+    Al,l =                    dx =          π/3
+           T j,l 4π |x − xl |      ⎪
+                                   ⎪   3              √ik L
+                                   ⎩            (e 2 3 cos θ − 1)dθ if T j,l is a triangle,
+                                     4π ik −π/3
+
+where L is the element side length. The integrals over θ are computed using Matlab’s
+integral function. Since the mesh is uniform, all diagonal terms coincide and
+only one such computation is needed for a given value of k L. The (dense, complex,
+non-Hermitian) linear systems in our numerical experiments are relatively small (with
+fewer than 11000 DOFs) and are solved with a direct solver (Matlab’s backslash).
+
+7.2 Experiments performed
+
+We use our BEM code to compare the numerical solutions on a sequence of prefractal
+screens  j approximating a limiting fractal screen , for the examples in Sect. 6. In
+addition to showing domain plots of the scattered fields for different  j , we study the
+ j-dependence of the norm of the numerical solution using the three norms defined in
+Table 1. The table also shows the marker type these norms will be represented by in all
+the plots. To validate our theoretical convergence results we also compute near- and
+far-field errors for the solution on  j , relative to the solution on the finest prefractal
+ jmax , using these same norms. In all tests we simulate scattering problems, and the
+incident field is a plane wave, so that g† (x) = −eikd·x , x ∈  j , for some d ∈ Sn−1 , the
+incident wave direction. In the convergence plots for compact screens, red continuous
+
+
+Table 1 The graphical conventions used in the plots
+
+Marker       Norm
+
+            The H −1/2 ( j ) norm on  j , computed via an accurate numerical integration of the
+              representation φ hj 2 −1/2        = 2  (Si φ hj )φ hj ds, where Si is the single-layer
+                                    H    ( j )      j    j                        j
+              operator for the equation u − u = 0 (compare the definition of the norm in Sect. 2.4 and
+              [42, eq. (3.5), (3.28)])
+            The L 2 (Box) norm in a near-field region, computed over the “box” used for the domain plots.
+              For the Cantor set this “box” is the square (−1, 2) × (−1.5, 1.5). For all other examples it
+              comprises three perpendicular faces of the cuboid (−1, 2) × (−1, 2) × (−1, 1). See e.g.
+              Figs. 6 and 10
+∗            The L 2 (Sn−1 ) norm on Sn−1 := {x̂ ∈ Rn , |x̂| = 1}, the unit sphere. In particular we compute
+              this quantity for the far-field pattern u j,∞ of the field scattered from  j , defined by
+                                (n−3)/2
+              u j,∞ (x̂) := −ik (n−1)/2  e−ik x̂·y φ hj (y)ds(y), for x̂ ∈ Sn−1 [32, (2.13), (3.64)]. This
+                           2(2π i)          j
+              norm is proportional to the square root of the total acoustic power flux in the scattered field
+
+
+
+                                                                                                123
+820                                                                             S. N. Chandler-Wilde et al.
+
+
+lines correspond to results for standard prefractals and blue dashed lines to results for
+thickened prefractals.
+
+7.3 Cantor set
+
+We first fix  to be the standard Cantor set, as defined in Sect. 6.1, with α = 1/3,
+set k = 30 (so that the acoustic wavelength λ := 2π/k ≈ 0.209 and there are
+roughly 5 wavelengths
+                    √     across ), and choose the direction of the incident plane wave
+as d = (1/2, − 3/2).
+   We make BEM computations on both the standard (open) prefractals  j , defined
+by (39) with O = (0, 1), which have 2 j components of length 3− j (cf. Sect. 6.1),
+and the thickened prefractals as defined in Sect. 6.1 with δ = 4α  1
+                                                                     − 21 = 41 , which we
+                δ                                            3 −j
+denote by  j , and which have 2 components of length 2 3 . We present results for
+                                   j
+
+the simplest case where the BEM meshes have exactly one element per component of
+each prefractal, so that we are using the convex mesh (41) with N0 = 1. Thus there are
+N j = 2 j elements and DOFs on the jth prefractal. For these simple meshes (Galerkin)
+BEM convergence is guaranteed for the thickened prefractals by Proposition 6.1.
+   Figure 6 shows the real part and magnitude of the scattered and total fields on the
+box (−1, 2) × (−1.5, 1.5), computed for prefractal level j = 13, discretising 13  δ with
+
+N13 = 2 = 8192 elements and DOFs.
+          13
+
+   The left panel in Fig. 7 shows the norms, as defined in Table 1, of the (collocation)
+BEM solution on  j and  δj for j = 0, . . . , 13. In all cases the norms quickly settle
+to an approximately constant value, suggesting that a limiting value as j → ∞ has
+been reached. The right panel in Fig. 7 shows the near- and far-field relative errors for
+ j = 0, . . . , 12, measured against the solutions for j = 13. Standard prefractals seem
+to give slightly smaller errors than thickened ones. But in both cases the relative errors
+decay exponentially in j, this numerical evidence of collocation BEM convergence,
+both for standard and thickened prefractals.
+   For this specific 2D problem we have also implemented a Galerkin BEM. The left
+panel of Fig. 8 demonstrates the close agreement between our collocation solutions
+and the corresponding Galerkin solution (to which Proposition 6.1 applies to prove
+convergence in the thickened prefractal case). Taken together, since we know from
+Proposition 6.1 that the Galerkin solution on the thickened prefractal sequence con-
+
+
+
+
+Fig. 6 The real part and magnitude of the scattered and total fields on the box (−1, 2) × (−1.5, 1.5) for
+                                                                                            δ and using
+the Cantor set problem in Sect. 7.3, approximating  by the level 13 thickened prefractal 13
+N13 = 8192 DOFs
+
+
+123
+Boundary element methods for acoustic scattering…                                                              821
+
+
+
+
+Fig. 7 Numerical results for the Cantor set problem in Sect. 7.3 for prefractal levels 0 to 13. Left: the
+convergence of the boundary, near- and far-field norms of the discrete solutions. Right: the exponential
+decay (in j) of the near- and far-field relative errors between the solutions on the jth prefractal and the 13th
+prefractal. Continuous red lines correspond to standard prefractals and dashed blue lines show the same
+quantities for thickened prefractals
+
+
+
+
+Fig. 8 Left: validation of our collocation code against a Galerkin implementation for the Cantor set problem
+in Sect. 7.3. Continuous red lines correspond to standard prefractals and dashed blue lines show the same
+quantities for thickened prefractals (see Table 1). Note that there are 6 lines in total on this graph, but the
+near-field and far-field relative errors are almost indistinguishable. Right: exponential decay of the relative
+difference between the fields scattered by the standard ( j ) and thickened ( δj ) prefractals for the Cantor set
+problem in Sect. 7.3. Here φ h,δ    δ                                δ
+                             j and u j,∞ denote the BEM solution on  j and the corresponding far-field
+pattern
+
+
+
+verges to the correct limiting solution of the BIE on the Cantor set , Figs. 7 and 8 are
+persuasive numerical evidence that: i) the Galerkin solution on the standard prefractal
+sequence; and ii) the collocation solutions on both the standard and the thickened
+prefractal sequences, are all converging to the correct limiting solution for the Cantor
+set  as j → ∞. These conclusions are further supported by the right panel in Fig. 8
+which shows that the near and far-field relative differences between the fields com-
+puted on the standard and thickened prefractals (using collocation BEM) also decrease
+exponentially in j.
+
+                                                                                                     123
+822                                                                                S. N. Chandler-Wilde et al.
+
+
+
+
+Fig. 9 Solution norms for the finest standard prefractal 13 , plotted against the Cantor set parameter α
+
+
+
+
+    Figure 9 shows how norms of the Cantor set solution, approximated by (collocation
+BEM) computations on the finest prefractal level, vary as a function of the Cantor
+set parameter α. Recall that α is related to the Hausdorff dimension of the Cantor
+set  by d = log 2/ log(1/α). The strength of the scattered field decreases with
+decreasing α (decreasing d). This is consistent with our earlier theory. Specifically,
+let (α )∈N0 ⊂ (0, 1/2) be any decreasing sequence such that α → 0, and let C
+denote the corresponding sequence of Cantor sets, and let C,+ := i≥ iC . Then,
+         C,+
+since +1    ⊂ C,+ , it follows from Theorem 4.1 and Proposition 4.3(ii) that BVP
+convergence holds, specifically that the solution for C,+ converges to that for  C :=
+         C,+
+   ∈N0     as  → ∞. But  C = {0, 1}, since {0, 1} ⊂ C,+ ⊂ [0, α ] ∪ [1 − α , 1]
+                                                                            −1/2
+for each . Thus, by Lemma 3.13 and Proposition 3.12, HC                          = {0} and the field
+scattered by  C is zero. Further, by Lemma 2.3, since C ⊂ C,+ , the solution for
+C also converges to zero as  → ∞.
+
+7.4 Cantor dust
+
+We now make computations for two Cantor dusts, as defined in Sect. 6.2, with α = 1/3
+and α = 1/10 respectively, setting k = 50 (so that λ ≈ 0.126 and there are roughly
+11 wavelengths across the diagonal of ), and choosing d = (0, √1 , − √1 ).
+                                                                      2     2
+   Similarly to Sect. 7.3 we make (collocation) BEM computations on both the stan-
+dard (open) prefractals  j , defined by (39) with O = (0, 1)2 (cf. Sect. 6.2), and the
+thickened prefractals as defined in Sect. 6.2 with δ = 41 , which we denote by  δj . As in
+Sect. 7.3 we use BEM meshes with exactly one element per component of each pre-
+fractal, giving N j = 4 j DOFs in total. It follows from Proposition 6.2 that (Galerkin)
+
+123
+Boundary element methods for acoustic scattering…                                                      823
+
+
+
+
+Fig. 10 The scattered field for the Cantor dust problem in Sect. 7.4 with α = 1/3, computed on 6 with
+N6 = 4096 DOFs. Left and centre: the real part and magnitude of the scattered field on three faces of the
+box (−1, 2)×(−1, 2)×(−1, 1) (with  ⊂ (0, 1)2 ×{0}). The red/blue segment denotes the direction of the
+incoming wave. Right: the magnitude of the far-field pattern u j,∞ on the upper half-sphere S2 ∩ {x3 > 0};
+the angular coordinate is the longitude, the radial coordinate the colatitude (the green circle through the
+bright spot is the π/4 parallel)
+
+
+
+BEM convergence is guaranteed for the standard prefractals for α = 1/10 (since the
+limiting solution is zero), and for the thickened prefractals for both α = 1/3 and
+α = 1/10.
+   Figure 10 shows near- and far-field plots of the scattered field for the standard
+prefractal of level j = 6 with N6 = 46 = 4096 DOFs.
+   Figure 11 shows the solution norms for prefractal levels 0 to 6 and the relative
+errors against the computations on the finest prefractal. From the left panels we see
+that for α = 1/3 the norms appear to converge to a constant positive value, while for
+α = 1/10 they converge (exponentially) to 0, consistent with Proposition 6.2. The
+superior convergence rate in the near- and far-field L 2 norms compared to the H −1/2
+energy norm, visible for α = 1/10, is in line with standard superconvergence theory
+for functionals of a BEM solution—see e.g. [69, §4.2.5].
+   In the right panels of Fig. 11 we observe the exponential (in j) decay of the errors
+of near- and far-fields against the solutions on the finest prefractal. We have also
+computed (but do not plot) the differences between standard and thickened prefractals
+in the near- and far-fields. These behave similarly to those in Fig. 8 (for n = 2).
+These various numerical experiments, together with validations we have made (see
+the beginning of Sect. 7) of our collocation code against 3D Galerkin code, and the
+theoretical (Galerkin) BEM convergence results of Proposition 6.2, provide persuasive
+evidence (cf. the penultimate paragraph of Sect. 7.3) that our collocation BEM results
+are converging as j → ∞ to the correct limiting solution for scattering by the Cantor
+dust .
+   The left panel of Fig. 12 shows how the magnitude of the scattered field depends
+on the parameter α, and thus on the Hausdorff dimension d = log 4/ log(1/α), for
+different prefractal levels j. Note that in this experiment we used a fixed total number
+N j = 4096 of DOFs on each prefractal, so that the lower order prefractal solutions are
+computed more accurately than they would be using our usual prescription N j = 4 j .
+We recall (Proposition 6.2) that in the limit j → ∞ the field should vanish for α ≤ 1/4;
+compare this to the right panel of Fig. 9 for the Cantor set (n = 2), where the limit is
+non-zero for all α.
+
+                                                                                              123
+824                                                                                     S. N. Chandler-Wilde et al.
+
+
+
+
+Fig. 11 Analogue of Fig. 7 for the Cantor dust problem in Sect. 7.4, except that in the right column we
+show absolute errors. Top row: α = 1/3, bottom row: α = 1/10. From the left plots we see that, when the
+prefractal is refined, the solution norms converge to positive values for α = 1/3 and to 0 for α = 1/10, in
+agreement with theory
+
+
+
+
+Fig. 12 Left: the L 2 (S2 ) norms of the far-field pattern for the Cantor dust, plotted against the parameter α, for
+standard prefractals of level j = 0, 1, . . . , 6, computed with N j = 4096 DOFs for each j. Proposition 6.2
+implies that the limit for j → ∞ is 0 for α ≤ 1/4. Right: solution norms for α = 1/3 and j = 6 (in red)
+and j = 0 (unit square, in green) as a function of the wavenumber k
+
+
+
+
+123
+Boundary element methods for acoustic scattering…                                                    825
+
+
+   The right panel of Fig. 12 shows the dependence on the wavenumber k of
+ φ hj H −1/2 ( j ) , for the largest prefractal level j = 6 that approximates the fractal
+limit. We find that φ6h H −1/2 (6 ) grows with increasing k like k 0.19 for the larger
+values of k. In the same panel we also plot φ6h H −1/2 ( ) and φ0h H −1/2 ( ) against k
+                                                                     k       6       k     0
+(φ0h the numerical solution on the screen 0 , i.e. the solution for a unit square screen,
+this computed with 10000 DOFs corresponding to more than 6 DOFs/wavelength at
+the highest wavenumber k = 100). Here · H −1/2 ( ) is a wavenumber-dependent
+                                                                 k       j
+norm on H −1/2 ( j ) commonly used in high frequency analysis (see the discussion in
+[25, §2.1]), given by
+
+
+            ψ 2 −1/2            =                              (ξ )|2 dξ , ψ ∈ H −1/2 ( j ).
+                                           (k 2 + |ξ |2 )−1/2 |ψ
+               Hk      ( j )       Rn−1
+
+
+Clearly · H −1/2 ( ) coincides with the standard norm for k = 1 and is equivalent to
+               k      j
+it for any fixed k, precisely [25, Eqn. (28)]
+                                                            
+  min 1, k −1/2 ψ H −1/2 ( j ) ≤ ψ H −1/2 ( ) ≤ max 1, k −1/2 ψ 2H −1/2 ( ) ,
+                                                      k      j                                   j
+
+
+
+for ψ ∈ H −1/2 ( j ).
+   Plotting these wavenumber-dependent norms enables comparison with the theoret-
+ical bounds in [25] that are expressed in terms of these norms. It follows from the
+coercivity and inhomogeneous term estimates in [25, Thms. 1.7, Lemma 6.1(i), (27)]
+that, for every value of j, φ j H −1/2 ( ) (φ j the exact solution for the screen  j )
+                                                k     j
+grows with increasing k at a rate no faster than k 1/2 . In the results in the right panel
+ φ0h H −1/2 ( ) , the solution for a unit square, grows for larger k at a rate k 0.48 , while
+        k      0
+ φ6h H −1/2 ( ) , the solution approximating the fractal limit, grows at a much more
+        k      6
+modest rate k 0.15 . This suggests that the upper bounds in [25], which depend only on
+k and on the diameter of the screen, are sharp for large k in terms of their dependence
+on screen geometry for a regular screen, but are not sharp for screens with fractal
+dimension < n − 1.
+
+7.5 Sierpinski triangle
+
+We approximate the Sierpinski triangle with the standard prefractals  j described
+in Sect. 6.3 (to be precise we mesh  ◦j , the interior of  j ). We set k = 40, so that
+λ ≈ 0.157 and the diameter of  is approximately 6.4 wavelengths, and consider a
+downward-pointing incoming wave with d = (0, 0, −1).
+    Figure 13 shows the near field and the magnitude of the (collocation) BEM solution
+φ hj for prefractal level j = 8 and N8 = 6561 DOFs (one per component of  ◦j ). We
+note that |φ hj | achieves its maxima at the midpoints of the sides of the triangular holes
+of side length 1/8, this size comparable with the wavelength λ.
+
+                                                                                               123
+826                                                                                S. N. Chandler-Wilde et al.
+
+
+
+
+Fig. 13 Left and centre: the real part and magnitude of the field scattered by the level 8 prefractal approx-
+imation of the Sierpinski triangle, for the problem in Sect. 7.5, computed with N8 = 38 = 6561 DOFs.
+Right: the magnitude |φ hj | of the piecewise constant BEM solution. Note that the peaks in |φ hj | (shown in
+yellow) are located close to the midpoints of the sides of the 9 triangular holes of size comparable to the
+wavelength (red segment)
+
+
+
+
+Fig. 14 Analogue of Figs. 7 and 11 for the Sierpinski triangle, for the problem of Sect. 7.5, showing results
+for standard (non-thickened) prefractals only
+
+
+
+
+    Figure 14 (left panel) shows the solution norms for prefractal levels 0 to 8. In these
+computations we vary from our prescription in the results above of one DOF per
+component of the prefractal, using a larger number of elements at the lower prefractal
+levels to ensure that quadrature errors in the evaluation of the coefficients in the linear
+system are not significant with the 7-point quadrature rule that we use on triangular
+elements (see Sect. 7.1). Precisely, for prefractals 0 to 5 we use a mesh of equilateral
+triangles of side h j = 2−5 . For 5 to 8 we use equilateral triangles of size h j = 2− j ,
+i.e. with one DOF per component of  ◦j . The numbers of DOFs for j = 0, . . . , 8
+are N0 = 1024, N1 = 768, N2 = 576, N3 = 432, N4 = 324, N5 = 243, N6 =
+729, N7 = 2187, N8 = 6561. As in previous examples (Figs. 7 and 11 for α = 1/3),
+we observe in the left panel rapid convergence of the norms to positive constant values.
+In the right panel we plot relative errors compared to the result for the finest prefractal
+8 . As in the right panel of Fig. 11 we see convergence which is exponential in j for
+ j ≥ 5. But the convergence is not monotonic in j for j ≤ 5 where we fix h j as we
+increase j.
+
+123
+Boundary element methods for acoustic scattering…                                                        827
+
+
+7.6 Classical snowflakes
+
+We now turn to examples in which the limiting screen  is a bounded open set with
+fractal boundary. In these cases, as j → ∞ the area of the prefractals must tend to
+the (non-zero) area of the limiting screen. Thus, in our simulations based on uniform
+meshes, the cost increase associated with the increasingly fine mesh required to repre-
+sent the prefractal boundary exactly as j → ∞ will not be compensated by a decrease
+in the area to be meshed, as was the case for the Cantor sets/dusts and the Sierpinski
+triangle. This in turn means that our simulations based on uniform meshes and direct
+solvers will be more expensive than the numerical experiments reported above, lim-
+iting the prefractal level that can be attained. More efficient BEM approaches could
+be developed for these problems using appropriate non-uniform meshes such as those
+in [6,21,55], and/or fast iterative matrix-free linear solvers. But for brevity we leave
+such considerations to future work.
+    We consider first the standard Koch snowflake  with β = π/6 and ξ = 1/3, in
+the notation of Sect. 6.4. We approximate  with both the inner (open) and the outer
+(compact) prefractals  −          +
+                          j and  j defined in Sect. 6.4, on which we build uniform
+meshes conforming to the prefractal geometries (strictly, our mesh is on ( +     ◦
+                                                                               j ) in the
+outer prefractal case). Figure 15 shows the scattered field for an incident plane wave
+with k = 61 (wavelength λ ≈ 0.103) and d = (0, √1 , − √1 ), at inner prefractal level
+                                                                  2       2
+4, computed with N4− = 10344 DOFs.
+   By Proposition 6.4, which relies on the fact that  is thick, so that H −1/2 () =
+   −1/2
+H , Galerkin BEM solutions for the inner and outer prefractals should both con-
+verge to the unique limiting solution on , provided that h j → 0 as j → ∞. We
+investigate this numerically (for the collocation BEM) in Fig. 16 (though our simula-
+tions use a fixed h j on each  −                                             +
+                                j and a fixed mesh size also on each  j , as is described
+in more detail below). This figure shows that the alternating inner/outer sequence of
+prefractal approximations 0− , 0+ , 1− , 1+ , 2− , 2+ , 3− , 3+ , 4− has the property
+that the H −1/2 (R2 ) norm of the difference between the BEM solutions on consecutive
+prefractals in the sequence tends to zero monotonically (and approximately exponen-
+
+
+
+
+Fig. 15 The real part, magnitude and far-field pattern of the field scattered by the level 4 inner prefractal
+approximation 4− of the Koch snowflake, for the problem in Sect. 7.6, computed using a uniform BEM
+mesh with N4− = 10344 DOFs
+
+
+                                                                                                123
+828                                                                                       S. N. Chandler-Wilde et al.
+
+
+
+
+Fig. 16 The relative difference, measured in the H −1/2 norm, between the BEM solutions on  −
+                                                                                             j and on      in
++jout , for jin + jout = 0, 1, . . . , 7, with jout ∈ { jin − 1, jin }, for the problem described in Sect. 7.6 (green
+curve). We show results also for four other similar problems with different values of k and either vertically,
+horizontally or obliquely incident plane waves
+
+
+
+
+tially) as one moves along the sequence. The figure also suggests that plane waves
+hitting the screen perpendicularly lead to the lowest relative difference between solu-
+tions on inner and outer prefractals, that grazing incident waves lead to the largest
+difference, and that the relative errors are rather insensitive to the wavenumber for the
+values of k investigated.
+    For completeness we give a brief explanation of how the results in Fig. 16 were
+computed. The inner prefractals  −   j of levels 0 ≤ j ≤ 4 are the union of 1, 12, 120,
+1128 and 10344 equilateral triangles of side 3− j , respectively. We mesh them all with
+equilateral triangles of the same side length 3−4 ≈ 0.0123, so that the total numbers
+of DOFs on the respective meshes M −             −                    −
+                                        j are N0 = 6561 = 3 , N1 = 8748 = 3 · 12,
+                                                                 8                 6
+
+N2− = 9720 = 34 · 120, N3− = 10152 = 32 · 1128, and N4− = 10344. The outer
+prefractals  +j of levels 0 ≤ j ≤ 3 are the union of 6, 48, 408 and 3576 equilateral
+                             1
+triangles of side 3− j− 2 , respectively. We mesh them all with equilateral triangles of the
+                      7
+same side length 3− 2 ≈ 0.0214, so that the total numbers of DOFs on the respective
+meshes M j are N0 = 4374 = 36 · 6, N1+ = 3888 = 34 · 48, N2+ = 3672 = 32 · 408
+           +        +
+                                                                                                      ±
+and N3+ = 3576. Figure 17 shows the real part of the BEM solution φ hj for these
+prefractals and meshes.
+                                                                              −     +
+   To compute an approximation to the H −1/2 (R2 ) norm of the difference φ hj −φ hj ,
+as plotted in Fig. 16, we first represent both piecewise-constant fields on the same
+mesh. We note that the equilateral triangles of M +  j are rotated by an angle of π/2
+                                                                    √
+with respect to those of M −j  and  are larger by a (linear) factor  3. We define M ∗j
+
+123
+Boundary element methods for acoustic scattering…                                                            829
+
+
+
+
+                                                    ±
+Fig. 17 The real part of the BEM solutions φ hj        on the inner and outer prefractals 0− , . . . , 4− and
+ +            +
+0 , . . . , 3 of the standard Koch snowflake, for the problem in Sect. 7.6. All plots are in the same colour
+scale
+
+
+
+
+                                                                                                                −
+Fig. 18 Left: a portion of the meshes used to compute the norm of the difference of the BEM solutions φ2h
+        +
+and φ2h on the inner and the outer prefractals 2− and 2+ . The black triangles are the elements of M2−
+and the red triangles are the elements of M2+ . The circles denote the centres of the triangles of the same
+colour. The extended uniform mesh M2∗ is composed of the black and the yellow triangles, which cover the
+                                                                                                  −             +
+whole of 2+ . Right: the analogous construction for the comparison between the solutions φ4h         and φ3h
+on the prefractals 4− and 3+
+
+
+
+to be the smallest uniform mesh that extends M −               +
+                                                 j and covers  j ; see Fig. 18 for an
+illustration. We define two piecewise constant functions ψ ±
+                                                           j on this mesh. The first,
+                                                    −                                                    +
+ψ−                                                            +
+  j , is simply the zero-extension of φ j . The second, ψ j , is defined from φ j
+                                          h                                         h as
+                                                                              +
+follows: noting that the centre of each element of M ∗j lies on an edge of M j , we define
+the value of ψ +      ∗       ∗
+               j on T j,l ∈ M j to be the average of the values of (the zero-extension of)
+   +
+φ hj on the two triangles of (the uniform extension of) M +                ∗
+                                                          j intersecting T j,l . The norm
+                                                   −        +
+ ψ−       +
+   j −ψ j H −1/2 (R2 ) approximates φ j −φ j
+                                       h      h
+                                                  H −1/2 (R2 ) and can be computed using
+the reaction–diffusion single-layer operator as in the previous examples. To compute
+                −        +
+the norm of φ hj+1 − φ hj we proceed similarly.
+
+                                                                                                 123
+830                                                                                 S. N. Chandler-Wilde et al.
+
+
+
+
+Fig. 19 Left and centre: the real part and magnitude of the field scattered by the level 3 prefractal approxi-
+mation of the square snowflake, for the problem in Sect. 7.7, computed with N3 = 163 = 4096 DOFs, i.e.
+≈ 10 DOFs per wavelength. Right: the far-field pattern for the same problem
+
+
+
+
+7.7 Square snowflake
+
+Finally, we consider the square snowflake  and the associated sequence of non-nested
+prefractals  j described in Sect. 6.5. We choose k = 40 and d = (0, 0, −1). Plots
+of the resulting near- and far-field solutions for prefractal level j = 3 are shown in
+Fig. 19. Proposition 6.5 implies that we have (Galerkin) BEM convergence provided
+h j → 0 as j → ∞. But numerical validation of this convergence is hampered by the
+fact that the minimal number of DOFs required to discretise the jth-level prefractal
+with a uniform mesh of squares is 16 j . In order to simulate higher-level prefractals
+more sophisticated BEM implementations are needed, e.g. using fast matrix–vector
+multiplications, and non-uniform or non-convex meshes. This will be considered in
+future work.
+
+
+8 Conclusion and open problems
+
+In this paper we have written down in Sect. 3 well-posed BVP and BIE formulations for
+scattering by an acoustic screen  that is either fractal or has fractal boundary, refining,
+simplifying, and extending (in particular through application of recent results from
+[17]) the earlier results of [27]. Generalising the treatment in [27], we have studied in
+Sect. 4 (using Mosco convergence for the first time in this context) the convergence
+of BIE solutions on a sequence of prefractals  j to the solution on a limiting set ;
+in particular we have proved in Theorem 4.1 and Proposition 4.3 new convergence
+results in cases where the sequence of prefractals  j is not monotonically convergent
+to , and have applied these results in Sect. 4.1 to sequences of prefractals generated
+by general iterated function systems.
+    But the crucial novelty of the paper has been the analysis and implementation of
+the BEM in Sects. 5–7. In Sect. 4.1 we have obtained, to our knowledge, the first
+rigorous convergence analysis of a numerical method for scattering by a fractal object
+and the first proofs of convergence of BEM, applied on a sequence of prefractal sets
+ j , to the solution of the BIE on the limiting set , both in cases when  is fractal (in
+particular the fixed point of an IFS of contracting similarities satisfying the standard
+
+123
+Boundary element methods for acoustic scattering…                                                       831
+
+
+open set condition, for example the Cantor set or dust, the Sierpinski triangle) and in
+cases where  is an open set with fractal boundary (for example the Koch or square
+snowflake). We have studied these specific cases as examples of applying these new
+convergence results in Sect. 6, and in numerical experiments in Sect. 7.
+   These results are, we consider, important first steps in understanding BIEs and
+their solutions on sets that are fractal or have fractal boundary, and the convergence
+to these solutions of BEM approximations on sequences of more regular prefractals.
+More generally, these results and methods are applicable to the convergence analysis
+of Galerkin methods for BIEs (and, we anticipate, other integral equations and PDEs)
+posed on any rough domain that cannot be discretised exactly but first needs to be
+approximated by a sequence of more regular sets.
+   For the specific screen scattering problems that have been the focus of this paper,
+and for large classes of related problems, there remain many intriguing and important
+open questions. These include:
+1. What is the regularity of the BIE solution on the limiting screen , and how does
+   this depend on the fractal dimension of  or its boundary? In the case when 
+   is fractal the density results summarised in Lemma 3.13 are one step towards
+   addressing this question.
+2. At what rate do BIE solutions on a prefractal sequence  j converge to the limiting
+   BIE solution on ?
+3. If the BIE is additionally discretised by BEM, how does the convergence rate
+   depend jointly on the prefractal level j and the discretisation? (The numerical
+   simulations in Sect. 7 provide some experimental data.)
+4. Extending this question, what is the optimal balance (to achieve an accurate approx-
+   imation of the solution on  with least work) between increasing the prefractal
+   level and mesh refinement? For example, for the family of pre-convex meshes (42),
+   what is the optimal choice of the parameter i( j)?
+5. In the case when  is a self-similar fractal (is the attractor of an IFS of contracting
+   similarities), can efficient BEM solvers be built making use of the self-similarity?
+We hope to address some of these questions in future work, together with exploring
+more efficient BEM implementations (e.g. using locally-refined meshes, fast iterative
+solvers for structured meshes), and the extension of the methods developed here to
+more general problems (e.g. curvilinear screens, different boundary conditions, elastic
+and electromagnetic waves, other PDEs).
+
+Acknowledgements We acknowledge support from EPSRC grants EP/S01375X/1 and EP/N019407/1,
+from GNCS–INDAM, from MIUR through the “Dipartimenti di Eccellenza” Programme (2018–2022)–
+Dept. of Mathematics, University of Pavia, and from PRIN for the project “NA_FROM-PDEs”. The last
+author acknowledges funding from the “Bourses de stages à l’étranger” scheme of Université Paris-Saclay,
+which supported a research visit to UCL in May-August 2018. The authors are grateful to M. Berry, A. Buffa,
+A. Caetano, R. Capitanelli, R. Hiptmair, M. R. Lancia, U. Mosco, M. Negri, G. Savaré, C. Schwab, E. Spence
+and M. A. Vivaldi for instructive discussions.
+
+Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which
+permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give
+appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence,
+and indicate if changes were made. The images or other third party material in this article are included
+in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If
+
+
+                                                                                               123
+832                                                                                  S. N. Chandler-Wilde et al.
+
+
+material is not included in the article’s Creative Commons licence and your intended use is not permitted
+by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the
+copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+
+
+
+Appendix 1: Finite element approximation by piecewise constants
+
+Let m ∈ N and ⊂ Rm be a non-empty bounded open set. Let us say that M is a
+pre-convex mesh on if, for some N ∈ N, M = {T1 , T2 , . . . , TN } is a collection of
+open subsets T j ⊂ such that: (i) the convex hulls Conv(T j ) are pairwise disjoint;
+                                                                                    ◦
+                                                                             N
+(ii) each ∂ T j has zero m-dimensional Lebesgue measure; and (iii) =         j=1 T j    .
+We note that (ii) holds (and this will be the case in the applications that we make)
+if each T j is the union of a finite number of pairwise disjoint Lipschitz open sets, in
+particular if each T j is convex, in which case we term M a convex mesh.
+    In the case that is a curvilinear Lipschitz polygon and each T j is a curvilinear
+triangle or quadrilateral, the following lemma is a standard BEM error estimate (e.g.
+[73, Thm. 10.4, (10.10)]), except that in the standard versions the explicit constant
+π s−t in (44) is replaced by an unknown constant that depends (in an unspecified way)
+on the domain and the shape regularity of the elements. The version we prove here,
+which applies to any bounded open set and any pre-convex mesh M, and provides
+explicit constants independent of the domain and element shape, should be of some
+independent interest and is essential for our application to BEM on sequences of
+prefractals converging to a fractal limit.
+
+Lemma A.1 Let m ∈ N and N ∈ N, and let ⊂ Rm be a non-empty bounded open
+set and M = {T1 , T2 , . . . , TN } be a pre-convex mesh on . Let V ⊂ L 2 ( ) denote
+the set of piecewise constant functions on M, so that u ∈ V if u ∈ L 2 ( ) and u|T j is
+constant, for j = 1, . . . , N . Let  : L 2 ( ) → V be orthogonal projection, so that
+
+                                       1
+                       (u)|T j =                   u(x) dx,    j = 1, . . . , N .
+                                      |T j |   Tj
+
+
+Let h := maxT ∈M diam(T ). Then, for −1 ≤ s ≤ 0 and 0 ≤ t ≤ 1, if u ∈ H t ( ),
+then
+
+                             u − u H s ( ) ≤ (h/π )t−s u H t ( ) ,                                       (44)
+
+where on the left hand side we extend u − u from                      to Rm by zero to become an
+element of H 0 ( ) ⊂ H s ( ).
+
+Proof Clearly (44) holds for s = t = 0 as H 0 ( ) = L 2 ( ), with identical norms, and
+ is an orthogonal projection operator on L 2 ( ). Now suppose that s = 0 and t = 1.
+                                                         L 2 (Rm )
+In this case, recalling that H 0 ( ) = C0∞ ( )          = L 2 ( ) with equal norms, and
+that u H 1 ( ) = minU ∈H 1 (Rm ), u=U | U H 1 (Rm ) , the required bound (44) is implied
+
+123
+Boundary element methods for acoustic scattering…                                                            833
+
+
+by
+
+                                                       h
+                              u − u L 2 ( ) ≤           ∇U L 2 (Rm ) ,                                   (45)
+                                                       π
+
+where U ∈ H 1 (Rm ) is such that u = U | and u H 1 ( ) = U H 1 (Rm ) . To see that
+this bound holds, let T jH denote the convex hull of T j , for j = 1, . . . , N , which has the
+                                                    ◦
+                                            N
+same diameter as T j , and let H :=             T
+                                            j=1 j
+                                                   H      , so that M H := {T1H , . . . , TNH }
+is a convex mesh on H . Let V H ⊂ L 2 ( H ) denote the space of piecewise constant
+functions on M H ,  H : L 2 ( H ) → V H be orthogonal projection, and u H := U | H .
+Then ( H u H )| ∈ V so that
+
+      u − u 2L 2 ( ) ≤ u − ( H u H )|             2
+                                                    L2( )
+                                                               
+                                                               N
+                       ≤ u H −  H u H 2L 2 ( H ) =                     (u H −  H u H )|T H 2L 2 (T H ) .
+                                                                                               j      j
+                                                                  j=1
+
+But
+
+                    (u H −  H u H )|T H        L 2 (T jH ) ≤ C    (∇U )|T H     L 2 (T jH )
+                                            j                                j
+
+
+for some C > 0, by the standard Poincaré inequality. Indeed, since T jH is convex, this
+bound holds with C = h j /π , where h j = diam(T j ) = diam(T jH ), which is known
+[10,64] to be the best constant in this inequality for convex domains. The inequality
+                            j
+(45) follows since the TH are pairwise disjoint.
+   Thus (44) is proved for s = 0 and t = 0, 1, and by interpolation it extends to s = 0
+and 0 < t < 1. Precisely, let · t denote the norm on the K -method interpolation
+space K t,2 ((L 2 ( ), H 1 ( ))), with the normalisation defined in [28, (7,8)]. Then
+
+            u − u L 2 ( ) ≤ (h/π )t u t ≤ (h/π )t u H t ( ) , 0 < t < 1,                                 (46)
+
+where the first inequality follows by interpolation since K t,2 ((L 2 ( ), L 2 ( ))) =
+L 2 ( ) with equality of norms given the normalisation [28, (7,8)] (see [28, Lem. 2.1(iii),
+Thm. 2.2(i)]); the second inequality holds since, again given this normalisation, the
+embedding of H t ( ) into K t,2 ((L 2 ( ), H 1 ( ))) has norm ≤ 1 [28, Lem. 4.2].
+    Finally, suppose that −1 ≤ s < 0 and 0 ≤ t ≤ 1. Then, as H −s ( ) is a unitary
+realisation of the dual space of H s ( ) via an extension of the L 2 ( ) inner product, if
+u ∈ H t ( ) then
+
+                                            |(u − u, v) L 2 ( ) |
+      u − u H s ( ) =        sup
+                          0=v∈H −s ( )           v H −s ( )
+                                            |(u − u, v − v) L 2 ( ) |
+                      =       sup                                                ≤ (h/π )t−s u H t ( ) ,
+                          0=v∈H −s (   )             v H −s ( )
+
+
+                                                                                                   123
+834                                                                                  S. N. Chandler-Wilde et al.
+
+
+where the final bound follows from the Cauchy–Schwarz inequality and two applica-
+tions of (46).                                                                 
+                                                                               
+
+
+Appendix 2: Mollification and Sobolev regularity
+
+Given m ∈ N, choose ψ ∈ C0∞ (Rm ) with ψ(x) = 0 for |x| > 1 and Rm ψ(x)dx = 1,
+and for  > 0 let
+
+                                  ψ (x) :=  m ψ(x/), x ∈ Rm .
+
+Given s ∈ R, for φ ∈ H s (Rm ) and  > 0 we define φ , the -mollification of φ, by
+φ := ψ ∗ φ, where
+
+
+                     ψ ∗ φ(x) :=                 ψ (x − y)φ(y) dy, x ∈ Rm ,
+                                             Rm
+
+
+in the case that φ ∈ L 2 (), and, in the case that s < 0, the definition of ψ ∗ φ is
+extended to all φ ∈ H s (Rm ) by continuity and density. It is standard that φε → φ in
+H s (Rm ) as  → 0 (e.g. [56, Exercise 3.17]). Moreover, with the Fourier transform
+normalised as in Sect. 2.4, we have that
+
+          ψ         (ξ )
+           (ξ ) = ψ                  and        φ             (ξ )φ
+                                                   (ξ ) = cm ψ      (ξ ), for ξ ∈ Rm ,
+
+where cm := (2π )m/2 . Hence it holds for t ≥ s that
+
+
+        φ 2H t (Rm ) = cm
+                         2              (ξ )|2 |φ
+                                       |ψ         (ξ )|2 (1 + ξ 2 )t dξ ≤ cm C φ 2H s (Rm ) ,
+                                                                            2 2
+                                  Rm
+
+
+where
+                                                                            
+                                                                          
+      C := sup ψ (ξ )(1 + ξ 2 )(t−s)/2  = sup ψ (ξ )(1 + (ξ /)2 )(t−s)/2  .
+               ξ ∈Rm                                        ξ ∈Rm
+
+
+Since ψ ∈ C0∞ (Rm ), it holds for 0 <  ≤ 1 that
+
+                                      !(t−s)/2
+                       1 + ξ 2 / 2
+       
+ C ≤ ct−s   sup                                    
+                                                 ≤ ct−s                            (ξ )|(1 + ξ 2 ) p/2 ,
+                                                         s−t , where cp := maxm |ψ
+             ξ ∈Rm       1 + ξ2                                               ξ ∈R
+
+
+
+for p ≥ 0. Thus, for t ≥ s,  > 0, and φ ∈ H s (Rm ), it holds that
+
+                                                 
+                              φ H t (Rm ) ≤ cm ct−s  s−t φ H s (Rm ) .                                  (47)
+
+
+123
+Boundary element methods for acoustic scattering…                                                          835
+
+
+References
+ 1. Achdou, Y., Sabot, C., Tchou, N.: Transparent boundary conditions for the Helmholtz equation in some
+    ramified domains with a fractal boundary. J. Comput. Phys. 220, 712–739 (2007)
+ 2. Algehyne, E.A., Mulholland, A.J.: A finite element approach to modelling fractal ultrasonic transduc-
+    ers. IMA J. Appl. Math. 80, 1684–1702 (2015)
+ 3. Algehyne, E.A., Mulholland, A.J.: Analysis of a fractal ultrasonic transducer with a range of piezo-
+    electric length scales. IMA J. Appl. Math. 84, 605–631 (2019)
+ 4. Arfi, K., Rozanova-Pierrat, A.: Dirichlet-to-Neumann or Poincaré-Steklov operator on fractals
+    described by d-sets. Discret. Contin. Dyn. S. 12, 1–26 (2019)
+ 5. Arrieta, J.M., Lamberti, P.D.: Higher order elliptic operators on variable domains stability results and
+    boundary oscillations for intermediate problems. J. Differ. Equ. 263, 4222–4266 (2017)
+ 6. Bagnerini, P., Buffa, A., Vacca, E.: Mesh generation and numerical analysis of a Galerkin method for
+    highly conductive prefractal layers. Appl. Numer. Math. 65, 63–78 (2013)
+ 7. Banjai, L., Boulton, L.: The Poincaré constant of the Koch snowflake. arxiv:1708.08401 (2017)
+ 8. Bannister, J., Gibbs, A., Hewett, D. P.: Acoustic scattering by impedance screens/cracks with fractal
+    boundary: well-posedness analysis and boundary element approximation. arxiv:2009.13236 (2020)
+ 9. Baran, A.J.: A review of the light scattering properties of cirrus. J. Quant. Spectrosc. Ra. 110, 1239–
+    1260 (2009)
+10. Bebendorf, M.: A note on the Poincaré inequality for convex domains. Z. Anal. Anwend. 22, 751–756
+    (2003)
+11. Ben Hassen, F., Boukari, Y., Haddar, H.: Application of the linear sampling method to identify cracks
+    with impedance boundary conditions. Inverse Probl. Sci. Eng. 21, 210–234 (2013)
+12. Berry, M.V.: Diffractals. J. Phys. A Math. Gen. 12, 781 (1979)
+13. Bespalov, A., Heuer, N., Hiptmair, R.: Convergence of the natural hp-BEM for the electric field integral
+    equation on polyhedral surfaces. SIAM J. Numer. Anal. 48, 1518–1529 (2010)
+14. Bouwkamp, C.J.: Diffraction theory. Rep. Prog. Phys. 17, 35–100 (1954)
+15. Bucur, D., Varchon, N.: Boundary variation for a Neumann problem. Ann. Scuola Norm. Sup. Pisa Cl.
+    Sci. (4) 29, 807–821 (2000)
+16. Buffa, A., Christiansen, S.H.: The electric field integral equation on Lipschitz screens: definitions and
+    numerical approximation. Numer. Math. 94, 229–267 (2003)
+17. Caetano, A., Hewett, D. P., Moiola, A.: Density results for Sobolev, Besov and Triebel-Lizorkin spaces
+    on rough sets. arxiv:1904.05420 (2018)
+18. Capitanelli, R., Vivaldi, M.: FEM for quasilinear obstacle problems in bad domains. ESAIM Math.
+    Model. Numer. 51, 2465–2485 (2017)
+19. Capitanelli, R., Vivaldi, M.A.: Weighted estimates on fractal domains. Mathematika 61, 370–384
+    (2015)
+20. Cefalo, M., Lancia, M., Liang, H.: Heat-flow problems across fractal mixtures: regularity results of
+    the solutions and numerical approximation. Differ. Integral Equ. 26, 1027–1054 (2013)
+21. Cefalo, M., Lancia, M.R.: An optimal mesh generation algorithm for domains with Koch type bound-
+    aries. Math. Comput. Simulat. 106, 133–162 (2014)
+22. Ceolato, R., Berg, M.J., Riviere, N.: Spectral and angular light-scattering from silica fractal aggregates.
+    J. Quant. Spectrosc. Ra. 131, 160–165 (2013)
+23. Chandler-Wilde, S., Lindner, M.: Coburn’s lemma and the finite section method for random Jacobi
+    operators. J. Funct. Anal. 270, 802–841 (2016)
+24. Chandler-Wilde, S. N.: Convergence of boundary element methods on fractals. In: Chaillat-Loseille, S.,
+    Hiptmair, R., Steinbach, O. (eds.), Boundary Elements Methods, Mathematisches Forschungsinstitut
+    Oberwolfach Report No. 5/2020, pp. 26–30 (2020)
+25. Chandler-Wilde, S.N., Hewett, D.P.: Wavenumber-explicit continuity and coercivity estimates in acous-
+    tic scattering by planar screens. Integr. Equ. Oper. Theor. 82, 423–449 (2015)
+26. Chandler-Wilde, S. N., Hewett, D. P.: BVP and BIE formulations for scattering by fractal screens.
+    In: Proceedings of 13th International Conference on Mathematical and Numerical Aspects of Wave
+    Propagation, Minneapolis, USA, pp. 85–90 (2017)
+27. Chandler-Wilde, S.N., Hewett, D.P.: Well-posed PDE and integral equation formulations for scattering
+    by fractal screens. SIAM J. Math. Anal. 50, 677–717 (2018)
+28. Chandler-Wilde, S.N., Hewett, D.P., Moiola, A.: Interpolation of Hilbert and Sobolev spaces: quanti-
+    tative estimates and counterexamples. Mathematika 61, 414–443 (2015)
+
+
+
+                                                                                                 123
+836                                                                                  S. N. Chandler-Wilde et al.
+
+
+29. Chandler-Wilde, S.N., Hewett, D.P., Moiola, A.: Sobolev spaces on non-Lipschitz subsets of Rn with
+    application to boundary integral equations on fractal screens. Integr. Equ. Operat. Theor. 87, 179–224
+    (2017)
+30. Christian, J.M., McDonald, G.S., Kotsampaseris, A., Huang, J.: Fresnel diffraction patterns from fractal
+    apertures: boundary conditions and circulation, pentaflakes and islands. In: Proceedings of EOSAM
+    2016, Germany, European Optical Society, Berlin (2016)
+31. Claeys, X., Hiptmair, R.: Integral equations on multi-screens. Integr. Equ. Oper. Theor. 77, 167–197
+    (2013)
+32. Colton, D., Kress, R.: Inverse Acoustic and Electromagnetic Scattering Theory, 2nd edn. Springer,
+    Berln (1998)
+33. Conway, J.B.: A Course in Functional Analysis, 2nd edn. Springer, Berlin (1990)
+34. Daners, D.: Dirichlet problems on varying domains. J. Differ. Equ. 188, 591–624 (2003)
+35. Durand, M.: Layer potentials and boundary value problems for the Helmholtz equation in the comple-
+    ment of a thin obstacle. Math. Methods Appl. Sci. 5, 389–421 (1983)
+36. Evans, E.: A finite element approach to H 1 extension using prefractals. Adv. Math. Sci. Appl 22,
+    391–420 (2012)
+37. Falconer, K.: Fractal Geometry: Mathematical Foundations and Applications, 3rd edn. Wiley, New
+    York (2014)
+38. Fang, H., Qiu, Z., Mulholland, A., O’Leary, R., Gachagan, A.: Broadband 1–3 piezoelectric composite
+    transducer design using Sierpinski gasket fractal geometry. IEEE Trans. Ultrason. Ferroelectr. 65,
+    2429–2439 (2018)
+39. Ghosh, B., Sinha, S.N., Kartikeyan, M.V.: Fractal Apertures in Waveguides, Conducting Screens and
+    Cavities. Springer, Berlin (2014)
+40. Grebenkov, D.S., Nguyen, B.-T.: Geometrical structure of Laplacian eigenfunctions. SIAM Rev. 55,
+    601–667 (2013)
+41. Grisvard, P.: Elliptic Problems in Nonsmooth Domains. Pitman, London (1985)
+42. Ha-Duong, T.: On the transient acoustic scattering by a flat object. Jpn. J. Ind. Appl. Math. 7, 489–513
+    (1990)
+43. Hewett, D. P., Bannister, J.: Acoustic scattering by impedance screens with fractal boundary. In:
+    Proceedings of 14th International Conference on Mathematical and Numerical Aspects of Wave Prop-
+    agation, Vienna, Austria, pp. 80–81 (2019)
+44. Hewett, D.P., Langdon, S., Chandler-Wilde, S.N.: A frequency-independent boundary element method
+    for scattering by two-dimensional screens and apertures. IMA J. Numer. Anal. 35, 1698–1728 (2015)
+45. Hewett, D.P., Moiola, A.: On the maximal Sobolev regularity of distributions supported by subsets of
+    Euclidean space. Anal. Appl. 15, 731–770 (2017)
+46. Holm, H., Maischak, M., Stephan, E.P.: The hp-version of the boundary element method for Helmholtz
+    screen problems. Computing 57, 105–134 (1996)
+47. Horváth, P., Šmíd, P., Vašková, I., Hrabovskỳ, M.: Koch fractals in physical optics and their Fraunhofer
+    diffraction patterns. Optik 121, 206–213 (2010)
+48. Hua, C., Sleeman, B.: High-frequency estimates for the Neumann scattering phase in non-smooth
+    obstacle scattering. Inverse Probl. 17, 1 (2001)
+49. Ihlenburg, F.: Finite Element Analysis of Acoustic Scattering. Springer, Berlin (1998)
+50. Jaggard, A.D., Jaggard, D.L.: Cantor ring diffractals. Opt. Commun. 158, 141–148 (1998)
+51. Joly, P., Semin, A.: Mathematical and numerical modeling of wave propagation in fractal trees. C. R.
+    Acad. Sci. Math. 349, 1047–1051 (2011)
+52. Jones, P., Ma, J., Rokhlin, V.: A fast direct algorithm for the solution of the Laplace equation on regions
+    with fractal boundaries. J. Comput. Phys. 113, 35–51 (1994)
+53. Kato, T.: Perturbation Theory for Linear Operators, 2nd edn. Springer, Berlin (1995)
+54. Kress, R., Lee, K.-M.: Integral equation methods for scattering from an impedance crack. J. Comput.
+    Appl. Math. 161, 161–177 (2003)
+55. Lancia, M.R., Cefalo, M., Dell’Acqua, G.: Numerical approximation of transmission problems across
+    Koch-type highly conductive layers. Appl. Math. Comput. 218, 5453–5473 (2012)
+56. McLean, W.: Strongly Elliptic Systems and Boundary Integral Equations. CUP, Cambridge (2000)
+57. Menegatti, G., Rondi, L.: Stability for the acoustic scattering problem for sound-hard scatterers. Inverse
+    Probl. Imaging 7, 1307–1329 (2013)
+58. Mosco, U.: Convergence of convex sets and of solutions of variational inequalities. Adv. Math. 3,
+    510–585 (1969)
+
+
+
+123
+Boundary element methods for acoustic scattering…                                                       837
+
+
+59. Mosco, U.: An introduction to the approximate solution of variational inequalities. In: Geymonat, G.
+    (ed.), Constructive Aspects of Functional Analysis, C.I.M.E., Ed. Cremonese, Roma, pp. 497–682
+    (1971)
+60. Mosco, U.: Analysis and numerics of some fractal boundary value problems. In: Brezzi, F., Colli
+    Franzone, P., Gianazza, U., Gilardi, G. (eds.) Analysis and Numerics of Partial Differential Equations,
+    pp. 237–255. Springer, Berlin (2013)
+61. Mulholland, A.J., Walker, A.J.: Piezoelectric ultrasonic transducers with fractal geometry. Fractals 19,
+    469–479 (2011)
+62. Neuberger, J.M., Sieben, N., Swift, J.W.: Computing eigenfunctions on the Koch snowflake: a new
+    grid and symmetry. J. Comput. Appl. Math. 191, 126–142 (2006)
+63. Panagiotopoulos, P., Panagouli, O.: The BEM in plates with boundaries of fractal geometry. Eng. Anal.
+    Bound. Elem. 17, 153–160 (1996)
+64. Payne, L.E., Weinberger, H.F.: An optimal Poincaré inequality for convex domains. Arch. Ration.
+    Mech. Anal. 5, 286–292 (1960)
+65. Puente-Baliarda, C., Romeu, J., Pous, R., Cardama, A.: On the behavior of the Sierpinski multiband
+    fractal antenna. IEEE Trans. Antenn. Propag. 46, 517–524 (1998)
+66. Quarteroni, A., Sacco, R., Saleri, F.: Numerical Mathematics, 2nd edn. Springer, Berlin (2007)
+67. Rudin, W.: Functional Analysis, 2nd edn. McGraw-Hill, New York (1991)
+68. Sapoval, B., Gobron, T., Margolina, A.: Vibrations of fractal drums. Phys. Rev. Lett. 67, 2974 (1991)
+69. Sauter, S.A., Schwab, C.: Boundary Element Methods. Springer, Berlin (2011)
+70. Sleeman, B., Hua, C.: An analogue of Berry’s conjecture for the phase in fractal obstacle scattering.
+    IMA J. Appl. Math. 49, 193–202 (1992)
+71. Śmigaj, W., Betcke, T., Arridge, S., Phillips, J., Schweiger, M.: Solving boundary integral problems
+    with BEM++. ACM Trans. Math. Softw. 41, 40 (2015)
+72. Stein, T.H.M., Westbrook, C.D., Nicol, J.C.: Fractal geometry of aggregate snowflakes revealed by
+    triple-wavelength radar measurements. Geophys. Res. Lett. 42, 176–183 (2015)
+73. Steinbach, O.: Numerical Approximation Methods for Elliptic Boundary Value Problems. Springer,
+    Berlin (2008)
+74. Stephan, E.P.: Boundary integral equations for screen problems in R3 . Integr. Equ. Oper. Theor. 10,
+    236–257 (1987)
+75. Stephan, E.P., Wendland, W.L.: An augmented Galerkin procedure for the boundary integral method
+    applied to two-dimensional screen and crack problems. Appl. Anal. 18, 183–219 (1984)
+76. Triebel, H.: Fractals and Spectra. Birkhäuser, Basel (1997)
+77. Triebel, H.: Function spaces and wavelets on domains, EMS (2008)
+78. Tyynelä, J., Leinonen, J., Moisseev, D., Nousiainen, T.: Radar backscattering from snowflakes: com-
+    parison of fractal, aggregate, and soft spheroid models. J. Atmos. Ocean. Tech. 28, 1365–1372 (2011)
+79. Verma, R., Sharma, M.K., Banerjee, V., Senthilkumaran, P.: Robustness of Cantor diffractals. Opt.
+    Express 21, 7951–7956 (2013)
+80. Wendland, W.L., Stephan, E.P.: A hypersingular boundary integral method for two-dimensional screen
+    and crack problems. Arch. Ration. Mech. Anal. 112, 363–390 (1990)
+81. Werner, D.H., Ganguly, S.: An overview of fractal antenna engineering research. IEEE Antenn. Propag.
+    Mag. 45, 38–57 (2003)
+
+
+Publisher’s Note Springer Nature remains neutral with regard to jurisdictional claims in published maps
+and institutional affiliations.
+
+
+
+
+                                                                                               123
+

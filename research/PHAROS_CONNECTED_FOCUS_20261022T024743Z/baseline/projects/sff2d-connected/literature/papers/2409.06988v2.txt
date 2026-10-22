@@ -1,0 +1,1500 @@
+                                                                                                     STATUS: arXiv pre-print
+
+
+
+
+                                          Coordinate complexification for the Helmholtz equation
+                                          with Dirichlet boundary conditions in a perturbed
+                                          half-space
+arXiv:2409.06988v2 [math.NA] 6 Jan 2025
+
+
+
+
+                                          Charles L. Epstein
+                                          Center for Computational Mathematics, Flatiron Institute
+                                          New York, NY 10010
+                                          cepstein@flatironinstitute.org
+
+                                          Leslie Greengard
+                                          Courant Institute, NYU
+                                          New York, NY 10012
+                                          and
+                                          Center for Computational Mathematics, Flatiron Institute
+                                          New York, NY 10010
+                                          greengard@courant.nyu.edu
+
+                                          Jeremy Hoskins
+                                          Department of Statistics and CCAM, University of Chicago
+                                          Chicago, IL 60637
+                                          jeremyhoskins@uchicago.edu
+
+                                          Shidong Jiang
+                                          Center for Computational Mathematics, Flatiron Institute
+                                          New York, NY 10010
+                                          sjiang@flatironinstitute.org
+
+                                          Manas Rachh
+                                          Center for Computational Mathematics, Flatiron Institute
+                                          New York, NY 10010
+                                          mrachh@flatironinstitute.org
+
+                                          January 7, 2025
+                                                    Abstract
+          We present a new complexification scheme based on the classical double layer potential
+      for the solution of the Helmholtz equation with Dirichlet boundary conditions in compactly
+      perturbed half-spaces in two and three dimensions. The kernel for the double layer potential
+      is the normal derivative of the free-space Green’s function, which has a well-known analytic
+      continuation into the complex plane as a function of both target and source locations. Here, we
+      prove that - when the incident data are analytic and satisfy a precise asymptotic estimate - the
+      solution to the boundary integral equation itself admits an analytic continuation into specific
+      regions of the complex plane, and satisfies a related asymptotic estimate (this class of data
+      includes both plane waves and the field induced by point sources). We then show that, with a
+      carefully chosen contour deformation, the oscillatory integrals are converted to exponentially
+      decaying integrals, effectively reducing the infinite domain to a domain of finite size. Our
+      scheme is different from existing methods that use complex coordinate transformations, such
+      as perfectly matched layers, or absorbing regions, such as the gradual complexification of the
+      governing wavenumber. More precisely, in our method, we are still solving a boundary integral
+      equation, albeit on a truncated, complexified version of the original boundary. In other words,
+      no volumetric/domain modifications are introduced. The scheme can be extended to other
+      boundary conditions, to open wave guides and to layered media. We illustrate the performance
+      of the scheme with two and three dimensional examples.
+      Keywords: analytic continuation, coordinate complexification, the Helmholtz equation, layered
+      media, integral equation methods, infinite boundary.
+
+
+
+1    Introduction
+In this paper we consider the classical problem of sound soft time-harmonic wave scattering from an
+infinite boundary. As a model, consider the region to be the compactly perturbed upper half space
+in two dimensions, denoted by Ω with boundary Γ. The scattered field 𝑢 satisfies,
+
+                                         (Δ + 𝑘 2 )𝑢(𝒙) = 0 ,                  𝒙 ∈ Ω,
+                                                  𝑢(𝒙) = 𝑓 (𝒙) ,              𝒙 on Γ,                    (1)
+                                 1/2
+                       lim |𝒙|         (𝜕| 𝒙| − 𝑖𝑘)𝑢(𝒙) = 0 ,      uniformly in angle,
+                      | 𝒙|→∞
+
+where 𝑓 satisfies suitable conditions at infinity. Such problems arise frequently in modeling acoustic
+and electromagnetic scattering from large obstacles and layered media.
+    For scattering from compact obstacles, boundary integral equations (BIEs) are a robust and
+mature class of techniques. Rather than discretizing the partial differential equation (PDE) directly,
+the scattered field is represented using single and double layer potentials with unknown densities.
+In addition to reducing the dimension of the unknowns, this reduction typically leads to discretized
+linear systems which are as well-conditioned as the underlying physical problem. Unlike PDE-
+based methods however, the discretized BIEs give rise to dense matrices. For large systems this
+necessitates the use of fast algorithms either for applying these matrices quickly (see for example [13,
+14, 17, 18, 21, 26, 27, 29, 31, 34, 35, 41, 52, 63, 68]) or to construct a compressed representation of the
+inverse (see for example [1,3,9–12,25,32,36–38,40,45,47,51,53–55,55,66,67]). These techniques
+apply, for example, to the Laplace, Stokes, Helmholtz, Maxwell, Dirac, and elastic wave equations,
+subject to a variety of boundary conditions, e.g. Dirichlet, Neumann, Robin, transmission, traction,
+and mixed, depending on the context. Moreover, there are a number of modifications of these
+
+
+                                                        1
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                  2
+
+
+methods that permit the treatment of domains with corners, edges, and multiple junctions (see for
+example [16, 33, 39, 42, 44, 64]).
+     The application of BIEs to non-compact scatterers, such as half-plane problems and infinite
+interfaces, poses significant challenges both algorithmically and analytically. In such cases the data
+and/or the solution of the integral equation can decay slowly and even the invertibility of the integral
+equation can be a subtle question. Over the past several decades, a number of methods have been
+developed to circumvent these issues. One of the standard approaches is to discretize the problem
+partially in the Fourier domain using Sommerfeld integrals [20, 46, 56, 58, 60–62, 65, 69, 70]. These
+methods tend to be inefficient in the presence of scatterers or point sources close to the infinite
+interfaces, which lead to slow decay in the Sommerfeld representation of the solution. These issues
+have been effectively addressed using windowed Green’s function approaches, which use partitions
+of unity to discretize the perturbation in physical space and the infinite flat part of the geometry in
+Fourier space [19,49]. While effective in practice, these methods don’t directly address the solvability
+of either the half-space integral equation or its truncated counterpart. After discretization, there
+have also been advances in the design of fast algorithms for the solution of the corresponding linear
+systems [23].
+     Half-space matching methods are another class of methods that have been shown to be effective
+for solving scattering problems on infinite interfaces with dissipative media (ℑ(𝑘) > 0) [8]. The idea
+is to represent the solution via their unknown traces on boundaries of intersecting half-spaces (the
+interior of which encloses the perturbation of the boundary), and use the dissipation to effectively
+truncate the integral equations. This work was extended to the case of non-dissipative media
+(ℑ(𝑘) = 0) by solving for the trace of the solution along complexified contour where the solution
+decays due to its outgoing nature [5, 6]. Extensions of this approach, and the analysis therein, can be
+particularly challenging for more complicated settings such as transmission problems, and layered
+media. In [7] a complexification method is used, in the context of linear water waves, to solve the
+Laplace equation with an unusual radiation condition in a strip in R2 .
+     A related set of methods are perfectly matched layers (PMLs), which are often used for truncating
+unbounded regions for PDE discretizations of the problem. These methods use the outgoing nature of
+the solutions to extend them to a two dimensional manifold in C2 where the solution is exponentially
+decaying and can be effectively truncated [4, 22, 28].
+     In this paper, we take a different approach, ‘complexifying’ the coordinates of the interface itself.
+This is closely related to the work of [50], which the authors refer to as a PML-based boundary
+integral method. The main contribution of this paper is a proof of invertibility of the integral
+equation in suitable spaces which encode the outgoing nature of the data and solutions. We show
+that the complexified integral equation is equivalent to the original equation and that its truncation
+introduces an exponentially small error. The approach is simple to implement, involving a small and
+straightforward modification of existing methods, and extends naturally to transmission problems,
+layered media, waveguides, leaky quantum graphs, and certain models of edge states in insulating
+media.
+
+
+2    Preliminaries
+Let us first consider half-space problems in which the boundary is a compact perturbation of the 𝑥 1 -
+axis ({(𝑥 1 , 𝑥2 ) ∈ R2 | 𝑥 2 = 0}). In particular, we suppose the boundary Γ is the 𝑥 1 -axis in R2 , except
+for the interval 𝑥 1 ∈ [−𝐿 + 𝛿, 𝐿 − 𝛿] for some 𝛿 > 0, where Γ is parameterized by 𝜸(𝑡) : R → R2 ,
+with |𝛾1 (𝑠)| ≤ 𝐿 − 𝛿 for all |𝑠| ≤ 𝐿 − 𝛿, and 𝜸(𝑠) = (𝑠, 0) for all |𝑠| ≥ 𝐿 − 𝛿. Let Ω denote the
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space              3
+
+
+infinite region corresponding to the upper half space whose boundary is Γ, see Figure 1. Let 𝒏
+denote the positively oriented normal to the boundary 𝜸, which for 𝑥 1 ∈ R \ [−𝐿 + 𝛿, 𝐿 − 𝛿] is given
+by 𝒏 = (0, −1).
+
+
+                                        Ω
+
+
+                          −L + δ                                             L−δ
+                     x1                                                                 n
+                                                       Γ
+
+                                   Figure 1: Perturbed half-space geometry
+
+
+
+
+2.1   Boundary integral equations for Helmholtz Dirichlet problems
+A standard approach to solve Equation (1) is to represent the potential 𝑢 via a Helmholtz double
+layer potential denoted by DΓ [𝜎], and given by,
+
+                                                 𝐻1(1) (𝑘 |𝒙 − 𝒚|) ((𝒙 − 𝒚) · 𝒏( 𝒚))
+                                           ∫
+                                   𝑖𝑘
+               𝑢(𝒙) = DΓ [𝜎] (𝒙) =                                                     𝜎( 𝒚) d𝑠 𝒚 ,   (2)
+                                    4        Γ                |𝒙 − 𝒚|
+
+where 𝐻1(1) (𝑧) = −𝜕𝑧 𝐻1(0) (𝑧) denotes the Hankel function of the first kind and order 1. For clarity
+of notation in the following we omit the superscripts on the Hankel functions.
+    Upon imposing the boundary condition, and using the standard jump relations for the Helmholtz
+double layer potential [24], we obtain the following integral equation for the density 𝜎,
+                                1
+                               − 𝜎(𝒙) + 𝐷 Γ [𝜎] (𝒙) = 𝑓 (𝒙) ,              𝒙 ∈ Γ,                     (3)
+                                2
+where 𝐷 Γ [𝜎] is the principal value part of the double layer potential restricted to the boundary Γ.
+
+
+3     Intuition for coordinate complexification
+In this section we give an informal description of the coordinate complexification method. We first
+temporarily set aside solvability of the boundary integral equation (3), supposing for now that a
+solution 𝜎 exists and has sufficient algebraic decay at infinity. Rearranging the terms in (3), we see
+that
+                              𝜎(𝒙) = −2 𝑓 (𝒙) + 2𝐷 Γ [𝜎] (𝒙) , 𝒙 ∈ Γ .                             (4)
+The key idea of this work is to observe that if 𝑓 admits an analytic extension to the upper half plane
+for 𝑥 1 > 𝐿, and lower half plane with 𝑥 1 < −𝐿, and satisfies the estimate
+
+                  𝑓 ((𝑥 1 + sgn(𝑥 1 )𝜂, 0)) ≲ 𝑒 −𝑘 𝜂 /(1 + |𝑥 1 |) 1/2 ,    |𝑥 1 | > 𝐿, 𝜂 > 0 ,       (5)
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                      4
+
+
+then the density 𝜎 also admits an analytic extension to the upper half plane for 𝑥 1 > 𝐿, and lower
+half plane for 𝑥1 < −𝐿 and satisfies a similar estimate. This is evident from the fact that 𝐷 Γ [𝜎] (𝒙)
+can be analytically continued to (𝑥 1 + 𝑖sgn(𝑥 1 )𝜂, 0) for 𝜂 > 0, and |𝑥1 | > 𝐿 with its kernel satisfying
+the estimate
+                            𝑔(𝑥 1 + 𝑖sgn(𝑥 1 )𝜂, 𝑠) ≲ 𝑒 −𝑘 𝜂 /(1 + |𝑥1 |) 1/2 .                         (6)
+   The choice of extension of the solution, and the behavior of the kernel in those regions of the
+complex plane follows from the fact that the scattered field is outgoing, and hence both the Green’s
+function Φ of the Helmholtz equation, and the scattered field behave like
+
+                                               𝑒 𝑖𝑘 | 𝑥1 |
+                                      𝑢, Φ ∼ √︁            , as 𝑥 1 → ±∞ .                                   (7)
+                                                  |𝑥 1 |
+                                     √︃
+Note that, for 𝑥 1 ∈ [0, ∞), |𝑥 1 | = 𝑥 12 , and for 𝑥 1 𝑡 ≥ 0,
+                                    √︁               √︃
+                                   ℑ (𝑥 1 + 𝑖𝑡) 2 = ℑ 𝑥 12 − 𝑡 2 + 2𝑖𝑥1 𝑡 ≥ 0.                               (8)
+
+Therefore it follows that that the analytic continuations both 𝑢 and Φ decay exponentially as in Equa-
+tion (6) in the upper half plane for positive 𝑥 1 , and the lower half plane for negative 𝑥 1 , with |𝑥 1 | large
+                                                              √                                     √
+enough in either case. Here and throughout this paper 𝑧 is defined in C \ (−∞, 0) with 𝑥 > 0 for
+𝑥 ∈ (0, ∞).
+      It is natural to ask what sort of boundary data, 𝑓 , has such an extension, since the boundary data
+itself may not be outgoing as is the case with plane waves. It turns out that, after subtracting the
+contribution from Snell’s law, the remaining boundary data is compactly supported on the perturbed
+part of the boundary, and hence admits an exponentially decaying extension to the required regions
+of the complex plane. Moreover, data generated by point or compactly supported volumetric sources
+in R2 , which are bounded away from the interface, also naturally satisfy these estimates. These
+boundary conditions encompass a large set of relevant boundary value problems of interest.
+      Now since the density 𝜎 formally admits an analytic extension to the upper half plane for 𝑥 1 > 𝐿,
+and lower half plane for 𝑥 1 < −𝐿, it is tempting to deform the integral equation itself to complex
+coordinates and solve for the density for a different curve in the complex plane, rather than the real
+axis. This is advantageous since on the real axis the density admits at most algebraic decay of the
+form (1 + |𝑥 1 |) −1/2 , which needs to be dealt with in some manner in order to obtain high accuracy
+solutions efficiently, i.e. without having to discretize the problem out to large enough 𝑅 ≲ 1/𝜀 2 . In
+fact, ideally, it is desirable to have 𝑂 (1) unknowns describing the solution for |𝑥 1 | ≥ 𝐿, since the
+interface is flat, it should be possible to exploit the analytic Green’s function in this setting.
+      Suppose that the density and the integral equation can be continued to a curve of the form
+𝑥 1 + 𝑖𝜏(𝑥 1 ), with the property that 𝜏(𝑥 1 ) is strictly monotonically increasing, and 𝜏 ′ (𝑥 1 ) > 𝑐 > 0 for
+|𝑥 1 | > 𝐿, with 𝜏(𝑥 1 ) = 0 for |𝑥 1 | ≤ 𝐿, then the density along this contour would be exponentially
+decaying as |𝑥 1 | → ∞, thereby allowing for its efficient discretization for |𝑥 1 | > 𝐿. Let Γ̃ be the
+curve which agrees with Γ for |𝑥 1 | ≤ 𝐿, and is given by (𝑥 1 + 𝑖𝜏(𝑥 1 ), 0), for |𝑥 1 | > 𝐿, then the
+integral equation on the deformed contour is given by
+                                   1
+                                  − 𝜎(𝒙) + DΓ̃ [𝜎] (𝒙) = 𝑓 (𝒙) ,                𝒙 ∈ Γ̃ .                     (9)
+                                   2
+In this setting, since the density would now asymptotically behave as
+
+                      𝜎((𝑥 1 + 𝑖𝜏(𝑥 1 ), 0)) ∼ 𝑒 −𝑘 | 𝜏 ( 𝑥1 ) | /(1 + |𝑥 1 |) 1/2 ,   |𝑥 1 | → ∞ ,         (10)
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                     5
+
+
+we are free to choose an appropriate contour 𝜏(𝑥 1 ), and a discretization adapted to the exponential
+decay of the density such that it could be represented using 𝑂 (log(1/𝜀)) points on this part of the
+contour. The rest of the paper provides a rigorous analysis of this formal picture.
+
+
+4      Main results
+We require our data and densities to satisfy suitable analyticity and decay conditions. The following
+subsets of C × R play an essential role in defining these conditions, and are closely related to the
+notion of outgoing solutions to the Helmholtz problem.
+
+Definition 1. Given Γ ⊂ R2 and 𝐿 ∈ R+ , as in Figure 1, we define the sets Γ𝐿 , Γ𝑀 , Γ𝑅 , and ΓC in
+C × R by
+
+                    Γ𝐿 := {(𝑧, 0) ∈ C × R | ℜ𝑧 < −𝐿, ℑ𝑧 ≤ 0} ,
+                   Γ𝑀 := {(𝑧, 𝑦) ∈ C × R | ℑ𝑧 = 0, and (𝑧, 𝑦) = (𝑥, 𝑦) ∈ Γ, |𝑧| ≤ 𝐿} ,
+                   Γ𝑅 := {(𝑧, 0) ∈ C × R | ℜ𝑧 > 𝐿, ℑ𝑧 ≥ 0} ,
+
+and
+                                            ΓC := Γ𝐿 ∪ Γ𝑀 ∪ Γ𝑅 .
+
+      It is also be convenient to define certain families of curves in C × R.
+
+Definition 2. Let G denote the set of all simple 𝐶 ∞ curves in ΓC satisfying the following conditions:
+
+    (i) If Γ̃ ∈ G, then Γ̃ goes to infinity in Γ𝐿 and Γ𝑅 , i.e. there exists a parameterization 𝜸˜ of Γ̃
+        such that 𝜸(𝑡)
+                  ˜     ⊂ Γ𝐿 = ( 𝛾˜ 1 (𝑡), 0) for 𝑡 sufficiently small and lim𝑡→−∞ | 𝛾˜ 1 (𝑡)| 2 = ∞. Similarly,
+        𝜸(𝑡)
+         ˜    ⊂ Γ𝑅 = ( 𝛾˜ 1 (𝑡), 0) for 𝑡 sufficiently large and lim𝑡→∞ | 𝛾˜ 1 (𝑡)| 2 = ∞.
+
+    (ii) If Γ̃ ∈ G then for any 𝒙, 𝒚 ∈ Γ̃, whenever either ℑ𝑥 1 or ℑ𝑦 1 is non-zero,
+
+                                         sgn ℜ(𝑦 1 − 𝑥 1 ) = sgn ℑ(𝑦 1 − 𝑥 1 ),
+
+        where the subscript ‘1’ denotes the first component. In particular, the imaginary part of Γ̃ is
+        monotonically increasing in Γ𝐿 and Γ𝑅 as a function of its real part.
+
+Finally, for any 𝒙 ∈ ΓC we let G𝒙 denote the subset of curves in G which pass through 𝒙.
+
+Remark 1. We note that Γ ∈ G, and so this set is non-empty. It also follows straightforwardly from
+the definitions that G𝒙 is non-empty for any 𝒙 ∈ ΓC .
+
+      The following spaces will be used in our analysis and the statements of our main results.
+
+Definition 3. For any positive real numbers 𝛼 and 𝛽 we define the space C 𝛼,𝛽 to be the set of all
+continuous functions on the closure of ΓC which are analytic in int Γ𝐿 ∪ int Γ𝑅 , and further satisfy
+the condition
+                                sup 𝑒 𝛽 |ℑ𝒙| (1 + |𝒙|) 𝛼 | 𝑓 (𝒙)| < ∞ .                         (11)
+                                     𝒙∈ΓC
+
+The norm on C 𝛼,𝛽 is given by
+
+                                  ∥ 𝑓 ∥ 𝛼,𝛽 := sup 𝑒 𝛽 |ℑ𝒙| (1 + |𝒙|) 𝛼 | 𝑓 (𝒙)|.
+                                               𝒙∈ΓC
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                             6
+
+
+   Using the fact that a uniformly convergent sequence of analytic functions has an analytic limit,
+we easily prove the following proposition:
+Proposition 1. For any positive real numbers 𝛼 and 𝛽 the space C 𝛼,𝛽 , with the norm ∥ 𝑓 ∥ 𝛼,𝛽 is a
+Banach space.
+    We also require an analytic extension of the double layer kernel and operator to certain regions
+of the complex plane.
+Definition 4. Suppose that Γ and 𝐿 are as defined in Section 2, and Γ𝐿, 𝑀,𝑅,C as defined in
+Definition 1. We define the function 𝒏C : ΓC → C2 by
+                                            (
+                                              𝒏(𝒙),    𝒙 ∈ Γ𝑀 ,
+                                  𝒏C (𝒙) :=                                                                         (12)
+                                              (0, −1), 𝒙 ∈ Γ𝐿 , Γ𝑅 ,
+
+and the function 𝑔 : C2 × ΓC → C by
+                                                    𝑖𝑘 𝐻1(1) (𝑘𝑟 (𝒙, 𝒚)) (𝒙 − 𝒚) · 𝒏C ( 𝒚)
+                                  𝑔(𝒙, 𝒚) := −                                                     ,                (13)
+                                                                      2𝑟 (𝒙, 𝒚)
+             √︁
+where 𝑟 =         (𝑥 1 − 𝑦 1 ) 2 + (𝑥 2 − 𝑦 2 ) 2 is an analytically continued distance function.
+Remark 2. Where the distance function is analytically continued, the assumption that sgn ℜ(𝑦 1 − 𝑥 1 ) =
+sgn ℑ(𝑦 1 − 𝑥 1 ) implies that that ℑ(𝑥 1 − 𝑦 1 ) 2 > 0, hence the square root is well defined and lies in
+the first quadrant.
+Definition 5. Let Γ̃ ∈ G and let 𝜸 : R → Γ̃ be a smooth parameterization of Γ̃. We define the
+integral operator 𝐾ΓC by
+                                      ∫ ∞                                √︃
+                    𝐾Γ̃ [𝜎] (𝒙) =            𝑔(𝒙, 𝜸(𝑠)) 𝜎(𝜸(𝑠))               𝛾1′ (𝑠) 2 + 𝛾2′ (𝑠) 2 d𝑠,   𝒙 ∈ Γ̃.
+                                        −∞
+For ease of notation we will also write this as
+                                                              ∫
+                                             𝐾Γ̃ [𝜎] (𝒙) =           𝑔(𝒙, 𝒚) 𝜎(𝒚) d𝑦.
+                                                                Γ̃
+Remark 3. It follows immediately from the definitions of 𝑘 and 𝒏C that
+                                             𝑔(𝒙, 𝒚) ≡ 0, if 𝒙, 𝒚 ∈ Γ𝐿 ∪ Γ𝑅 .
+    We now state the main analytical result of this paper.
+Theorem 1. Let 𝛼 ∈ (0, 1/2) and 0 < 𝛽 ≤ 𝑘. For any 𝑓 ∈ C 𝛼,𝛽 , there exists a unique 𝜎 ∈ C 𝛼,𝛽
+satisfying
+                            𝜎(𝒙) + 𝐾Γ̃ [𝜎] (𝒙) = 𝑓 (𝒙),               for all Γ̃ ∈ G𝒙 , and 𝒙 ∈ Γ̃,                 (14)
+and Equation (14) restricted to any curve Γ̃ ∈ G𝒙 has a unique solution.
+   Suppose further that 𝑓 ∈ C 1/2,𝑘 and, along the real axis, 𝑓 has asymptotic expansions
+
+                                      𝑒 𝑖𝑘 | 𝑥1 | ∑︁ 𝑎 ℓ±
+                                                   𝑁                              
+                                                                          − 𝑁 −3/2
+                         𝑓 (𝑥 1 ) =                          + O   |𝑥 1 |            ,     as ± 𝑥 1 → ∞,            (15)
+                                       |𝑥 1 | 2 ℓ=0 |𝑥 1 |
+                                              1            ℓ
+
+
+for any 𝑁 > 0. Then the solution 𝜎 above is also in C 1/2,𝑘 , satisfies a similar estimate along Γ, and
+DΓ [𝜎] (𝒙) is a solution of Equation (1). Moreover, for any curve Γ̃ ∈ G, DΓ̃ [𝜎] (𝒙) agrees with
+DΓ [𝜎] (𝒙) for all 𝒙 ∈ Ω ∩ {|𝑥 1 | < 𝐿}.
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space            7
+
+
+    This theorem plays a critical role in the construction of an efficient discretization as it asserts
+that the integral equation can be imposed on any contour Γ̃ ∈ G, and recover the restriction of the
+density along that contour. Moreover if 𝑓 is outgoing in the sense of Equation (15), then the density
+is also outgoing and rapidly decaying along appropriately chosen contours, for example, ones for
+which the derivative of the imaginary part is bounded below by a positive constant. Along, all such
+contours, 𝜎 can be represented to accuracy 𝜖 using 𝑂 (log (1/𝜀)) degrees of freedom.
+
+
+5    Overview of the proof
+The first stage of the proof is to use the operators 𝐾Γ̃ to define a new integral operator 𝐾 : C 𝛼,𝛽 →
+C 𝛼,𝛽 for any 0 < 𝛽 ≤ 𝑘 and 𝛼 ∈ (0, 1/2), and prove its compactness.
+    We begin with the following Proposition, relating the values of 𝐾Γ̃ [𝜎] for different Γ̃ ∈ G𝒙 .
+Proposition 2. Suppose 𝜎 ∈ C 𝛼,𝛽 for some 0 < 𝛽 ≤ 𝑘 and 𝛼 ≤ 1/2. Fix 𝒙 ∈ ΓC . For each Γ̃ ⊂ G𝒙 ,
+let 𝐾Γ̃ [𝜎] be defined as in Definition 6. Then, for any other curve b
+                                                                     Γ in G𝒙 ,
+
+                                        𝐾Γ̃ [𝜎] (𝒙) = 𝐾bΓ [𝜎] (𝒙).
+
+Thus 𝐾Γ̃ [𝜎] (𝒙) is well-defined as a function from G𝒙 to C, independent of the choice of Γ̃. Moreover,
+the function so defined is in C 𝛼,𝛽 .
+    The previous proposition justifies the following definition.
+Definition 6. Suppose 𝜎 ∈ C 𝛼,𝛽 for some 0 < 𝛽 ≤ 𝑘 and 𝛼 ≤ 1/2. Define the operator 𝐾 : 𝐶 𝛼,𝛽 →
+𝐶 𝛼,𝛽 by
+                                         𝐾 [𝜎] (𝒙) = 𝐾Γ̃ [𝜎] (𝒙),
+for any 𝒙 ∈ Γ̃ and any Γ̃ ∈ G𝒙 .
+    Given the above definition, it is now straightforward to show the following.
+Lemma 1. Let 𝐾 be the integral operator defined above. For any 𝛼 ∈ (0, 1/2), 0 < 𝛽 ≤ 𝑘, the
+operator 𝐾 is compact from C 𝛼,𝛽 to itself.
+    The second stage is to show the invertibility of 𝐼 + 𝐾. The following theorem proves that the
+restriction of (𝐼 + 𝐾) to any curve Γ̃ is injective.
+Theorem 2. Suppose 𝜎 ∈ C 𝛼,𝛽 for some 0 < 𝛽 ≤ 𝑘 and 𝛼 ∈ (0, 1/2) and let 𝐾 [𝜎] be the function
+given in Definition 6. If 𝜎 + 𝐾 [𝜎] vanishes along any curve Γ̃ ∈ G then 𝜎 vanishes in all of ΓC .
+    From this we obtain the following result on the invertibility of our equation.
+Theorem 3. For any 𝑓 ∈ C 𝛼,𝛽 , 0 < 𝛼 < 1/2, 0 < 𝛽 ≤ 𝑘, there exists a unique solution to the
+integral equation
+                                   𝜎(𝒙) + 𝐾 [𝜎] (𝒙) = 𝑓 (𝒙),     𝒙 ∈ ΓC .
+Moreover, for any Γ̃ ∈ G, the integral equation
+
+                                   𝜎(𝒙) + 𝐾Γ̃ [𝜎] (𝒙) = 𝑓 (𝒙),      𝒙 ∈ Γ̃                        (16)
+
+has a unique solution in C 𝛼,𝛽 .
+    These results are proved in the following sections.
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space         8
+
+
+6     Proof of the main result
+6.1      Preliminary results on the uniqueness of certain Helmholtz problems in half-
+         spaces
+The following result has been known since the early 1960s.
+Theorem 4. Let 𝑢 ∈ 𝐶 2 (Ω) ∩ 𝐶 (Ω) be a solution to the homogeneous Helmholtz equation in Ω, for
+                                                                               𝜕𝑢
+which a normal derivative on 𝜕Ω exists. Suppose, in addition, that either 𝑢 or 𝜕𝑛 vanishes on 𝜕Ω,
+and that
+    1.
+                                            √
+                                                                         
+                                                      𝜕
+                                         lim 𝑟           𝑢( 𝜃𝑟) − 𝑖𝑘𝑢( 𝜃𝑟) = 0,
+                                                            ˆ          ˆ
+                                        𝑟→∞           𝜕𝑟
+    2.
+                                                 lim sup |𝑢( 𝜃𝑟)|
+                                                             ˆ <∞
+                                                   𝑟→∞
+
+uniformly in 𝜃ˆ = (𝜃 1 , 𝜃 2 ) ∈ 𝑆 1 with 𝜃 2 > 0, then 𝑢 ≡ 0.
+      The proof can be found in [57], for example.
+Remark 4. The above theorem applies equally well to the lower half-space R2 \ Ω.
+    The following theorem, proved in [30], gives conditions on the density for which the correspond-
+ing double layer potential is outgoing.
+Theorem 5 ( [30]). Suppose that 𝜎 ∈ 𝐶 1 (Γ; C) is a density possessing an asymptotic expansion of
+the form
+                              𝑒 𝑖 | 𝒙| 𝑘 ∑︁ 𝑎 ℓ±
+                                          𝑁                         
+                                                            − 𝑁 −3/2
+                       𝜎(𝒙) =                     + O   |𝒙|            ,   as ± 𝑥 1 → ∞.
+                               |𝒙| 2 ℓ=0 |𝒙|
+                                     1          ℓ
+
+Suppose further that we define the function 𝑢 : Ω → C by
+                                      𝑢(𝒙) = DΓ [𝜎] (𝒙),         for 𝒙 ∈ Ω.
+Then,
+    1. 𝑢 satisfies the homogeneous Helmholtz equation in Ω
+    2.
+                                                      1
+                                         lim 𝑢( 𝒚) = − 𝜎(𝒙) + 𝐷 Γ [𝜎] (𝒙)
+                                       𝒚→𝒙∈Γ          2
+       𝜕𝑢
+    3. 𝜕𝑛 exists everywhere on Γ.
+Moreover, for some 𝑀 depending on 𝑁, 𝑢 has the following asymptotic expansion
+                                               𝑀
+                                           𝑖𝑘𝑟 ∑︁ 𝛼 𝑗 ( 𝜃)
+                                                        ˆ
+                                      ˆ = 𝑒√
+                                   𝑢( 𝜃𝑟)                  + O (𝑟 − 𝑀 −1 ),
+                                            𝑟 𝑗=0 𝑟 𝑗
+
+for some coefficients 𝛼 𝑗 which are smooth away from 𝜃ˆ = ±(1, 0). Moreover, these coefficients have
+smooth extensions to 𝜃ˆ → ±(1, 0) with error estimates which are uniformly correct.
+Remark 5. Intuitively, the previous theorem shows that solutions 𝑢 generated by an ‘outgoing’
+density are also outgoing. An identical result holds for the lower half-space R2 \ Ω.
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space             9
+
+
+6.2     Proof of Proposition 2 and Lemma 1
+We now turn to the proofs that 𝐾 in Definition 6 is well-defined and compact. We first establish
+bounds on 𝐾Γ̃ [𝜎] when 𝜎 ∈ C 𝛼,𝛽 , 𝛼 ∈ (0, 1/2), 0 < 𝛽 ≤ 𝑘, and Γ̃ ∈ G.
+    Before doing this, we first review several standard inequalities which will be useful in formulating
+bounds on 𝐾ΓC . The first lemma is elementary (the result follows from Equation 10.17.13 of [59],
+for example).
+
+Lemma 2. There is a constant, 𝐶, so that for any 𝑧 ∈ C,
+                                                                          !
+                                                                  1    1
+                                       |𝐻1(1) (𝑧)| ≤ 𝐶𝑒 −ℑ𝑧     √︁ +        .
+                                                                  |𝑧| |𝑧|
+
+   Our next lemmas are similarly elementary, but summarize several identities pertaining to complex
+square roots which will be used in subsequent proofs.
+
+Lemma 3. Suppose 𝑧 is a complex number with arg(𝑧) ∈ [0, 𝜋/2] ∪ [𝜋, 3𝜋/2], and |ℜ𝑧| > 𝐿
+for some positive constant 𝐿. Moreover suppose 𝑥, 𝑦 are two real numbers with 𝑥 ∈ [−𝐿, 𝐿] and
+𝑦 ∈ [−𝐻, 𝐻], where 𝐻 is an arbitrary positive constant.
+
+   1. If 𝐻 2 < |𝑧 − 𝐿| 2 then            √︃
+                                        ℑ (𝑧 − 𝑥) 2 + 𝑦 2 = |ℑ𝑧| + 𝑅(𝑥, 𝑦, 𝑧),
+                                 𝐻 2
+        where |𝑅(𝑥, 𝑦, 𝑧)| ≤ 2| 𝑧−𝐿 |2
+                                       .
+
+   2. If 𝐻 2 < 12 |𝑧 − 𝐿| 2 then
+                                            √︃                           √
+                                           | (𝑧 − 𝑥) 2 + 𝑦 2 | ≥ |𝑧 − 𝐿|/ 2
+
+   3. If |𝑥| < 𝐿 − 𝛿 for some 𝛿 > 0, then
+                                     √︃              √︃ √
+                                    | (𝑧 − 𝑥) + 𝑦 | > 2( 2 − 1) 𝛿.
+                                             2   2
+
+
+      The previous lemmas immediately imply the following bound on the kernel 𝑔.
+
+Lemma 4. There exists a positive constants 𝐶1 and 𝐶2 , depending on 𝐿, Γ, and 𝑘 such that
+
+   1.
+                                                                𝑒 −𝑘 |ℑ𝑥1 |
+                                                 |𝑔(𝒙, 𝒚)| ≤ 𝐶1 √︁          ,
+                                                                   1 + |𝒙|
+        for all 𝒙 = (𝑥 1 , 0) ∈ Γ𝐿 ∪ Γ𝑅 and all 𝒚 ∈ Γ𝑀
+
+   2.
+                                                                  𝑒 −𝑘 |ℑ𝑦1 |
+                                              |𝑔(𝒙, 𝒚)| ≤ 𝐶2                    3
+                                                                                    ,
+                                                                 (1 + | 𝒚|) 2
+        for all 𝒚 = (𝑦 1 , 0) ∈ Γ𝐿 ∪ Γ𝑅 and all 𝒙 ∈ Γ𝑀 .
+
+   3. For 𝒙, 𝒚 ∈ Γ𝑀 , 𝑔 is continuously differentiable.
+
+Moreover, 𝑔 vanishes if both 𝒙, 𝒚 ∈ Γ𝐿 ∪ Γ𝑅 .
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                     10
+
+
+Proof. For notational clarity, here we temporarily write Γ𝐿 and Γ𝑅 in place of Γ𝐿 and Γ𝑅 .
+     For 𝒙, 𝒚 ∈ Γ𝐿 ∪ Γ𝑅 , the kernel is zero (see Remark 3). For 𝒙, 𝒚 ∈ Γ𝑀 the result is classical,
+see [48], for example.
+     Suppose now that 𝒙 ∈ Γ𝑅 and 𝒚 ∈ Γ𝑀 . We begin by observing that for | 𝒚| > 𝐿 −𝛿, 𝑔(𝒙, 𝒚) ≡ 0 for
+all 𝒙 ∈ Γ𝑅 . Thus, it remains to consider points 𝒙 = (𝑥 1 , 0), and 𝒚 = (𝑦 1 , 𝑦 2 ) such that ℜ(𝑥 1 − 𝑦 1 ) > 𝛿.
+Using Lemma 3, together with the continuity of 𝑔 away from the diagonal, then shows that for any
+𝜌 > 0 there exists a positive constant 𝐶𝜌 such that
+                                               |𝑔(𝒙, 𝒚)| < 𝐶𝜌 ,
+for all |𝒙 − (𝐿, 0)| < 𝜌 and all 𝒚 ∈ Γ𝑀 . In the following we set 𝜌 = 2 sup𝒚 ∈Γ𝑀 |𝑦 2 | =: 𝐻.
+    We now bound 𝑔 for |𝒙 − (𝐿, 0)| > 𝜌. From the previous lemma, Lemma 3, we have
+                                        ℑ𝑟 (𝒙, 𝒚) = |ℑ𝑥 1 | + 𝑅(𝒙, 𝒚),
+where |𝑅| ≤ 𝐻 2 /(2|𝒙 − (𝐿, 0)| 2 ) ≤ 1/2. Moreover, again by Lemma 3,
+                                                                √
+                                      |𝑟 (𝒙, 𝒚)| > |𝒙 − (𝐿, 0)|/ 2.
+Using these last two inequalities in the bound for 𝐻1(1) , and substituting into the expression for 𝑔, we
+obtain
+                                                                            ! √ √︁
+                       ′ −𝑘 |ℑ𝑥1 |+𝑘 | 𝑅 |          1              1           2 |𝑥 1 + 𝐿| 2 + 𝐻 2
+        |𝑔(𝒙, 𝒚)| ≤ 𝐶 𝑒                                     +                                      ,
+                                              𝑘 |𝒙 − (𝐿, 0)| 𝑘 |𝒙 − (𝐿, 0)|      |𝒙 − (𝐿, 0)|
+                                           √︁
+
+for some 𝐶 ′ independent of 𝒙 and 𝒚. We note that |𝒙 − (𝐿, 0)| ≥ 𝛿 and, for ℜ𝑥 1 ≥ 2𝐿, |𝒙 − (𝐿, 0)| ≥
+|𝒙|/2. Averaging these bounds yields |𝒙 − (𝐿, 0)| ≥ (2𝛿 + |𝒙|)/4. Similarly, we observe that
+                              √︁                   √︁
+                                 |𝑥1 + 𝐿| 2 + 𝐻 2 ≤ 2|𝒙| 2 + 2𝐿 2 + 𝐻 2 .
+    Using these inequalities in the previous bound for 𝑔, we obtain
+                                                         𝑒 −𝑘 |ℑ𝑥1 |
+                                          |𝑔(𝒙, 𝒚)| ≤ 𝐶1 √︁          ,
+                                                           1 + |𝒙|
+for some constant 𝐶1 depending on 𝜌, 𝛿, 𝐻, 𝐿, and 𝑘. Using the local bound, possibly increasing 𝐶
+we have that the above inequality holds for all 𝒙 ∈ Γ𝑅 and 𝒚 ∈ Γ𝑀 . We omit the proof for 𝒚 ∈ Γ𝑀
+and 𝒙 ∈ Γ𝐿 which follows almost identical reasoning.
+     We now turn to the last two cases: 𝒙 ∈ Γ𝑀 and 𝒚 ∈ Γ𝑅 or Γ𝐿 . We prove only the first, since the
+latter follows by analogy. The local estimate (for |𝒚 − (𝐿, 0)| < 𝜌) follows identical reasoning as for
+the previous case. For the far part, again employing similar arguments as for the previous case, we
+arrive at                                                                       !    √
+                             −𝑘 |ℑ𝑦1 |+𝑘 | 𝑅 |          1               1              2𝐻
+               |𝑔(𝒙, 𝒚)| ≤ 𝑒                                    +                              .
+                                                  𝑘 |𝒚 − (𝐿, 0)| 𝑘 | 𝒚 − (𝐿, 0)| | 𝒚 − (𝐿, 0)|
+                                               √︁
+
+provided that | 𝒚 − (𝐿, 0)| 2 > 2𝐻 2 and |𝑥 1 | < 𝐿 − 𝛿. The change in the factor on the right is due to
+the fact that for 𝒚 ∈ Γ𝑅 , 𝒏C = (0, −1) and 𝒙 − 𝒚 = (𝑥 1 − 𝑦 1 , 𝑥2 ), since the second component 𝑦 2 of 𝒚
+is zero. Using similar bounds on | 𝒚 − (𝐿, 0)| as in the previous case we arrive at the bound
+                                                            𝑒 −𝑘 |ℑ𝑦1 |
+                                          |𝑔(𝒙, 𝒚)| ≤ 𝐶2                  3
+                                                           (1 + | 𝒚|) 2
+where 𝐶2 again depends on 𝜌, 𝛿, 𝐻, 𝐿 and 𝑘. Using the local bound, possibly increasing 𝐶2 we have
+that the above inequality holds for all 𝒙 ∈ Γ𝑀 and 𝒚 ∈ Γ𝑅 .                                     □
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space              11
+
+
+Corollary 1. Let 𝜎 ∈ C 𝛼,𝛽 , 𝛼 ∈ (0, 1/2), 0 < 𝛽 ≤ 𝑘, and Γ̃ ∈ G𝒙 . Then
+
+                                                            𝑒 −𝛽 |ℑ𝒙|
+                                  |𝐾Γ̃ [𝜎] (𝒙)| ≤ 𝐶                     ∥𝜎∥ 𝛼,𝛽
+                                                          (1 + |𝒙|) 1/2
+
+for all 𝒙 ∈ Γ̃.
+
+Proof. The bound follows immediately from the previous Lemma. All that is required of 𝜎 is that
+it be bounded on ΓC .                                                                        □
+
+Remark 6. Actually, we have shown something stronger. For any 𝜎 ∈ C 𝛼,𝛽 , 𝛼 < (0, 1/2),
+0 < 𝛽 ≤ 𝑘, we have shown that 𝐾 [𝜎] is well-defined and is in C 1/2,𝑘 .
+
+    We are now ready to prove Proposition 2.
+
+Proof of Proposition 2. Let 𝜎 ∈ C 𝛼,𝛽 , 𝛼 ∈ (0, 1/2), 0 < 𝛽 ≤ 𝑘. For any 𝒙 ∈ Γ𝐿 ∪ Γ𝑅 and any
+Γ̃ ∈ G𝒙 , the value of 𝐾Γ̃ [𝜎] at 𝒙 is determined by an integral over Γ̃ ∩ Γ𝑀 . Since every Γ̃ ∈ G𝒙
+(or in G for that matter) is identical on Γ𝑀 (agreeing with the real curve Γ) the independence of
+𝐾Γ̃ [𝜎] on Γ̃ is clear. Establishing analyticity is also straightforward, since for 𝒚 ∈ Γ𝑀 and 𝒙 ∈ Γ𝑅
+or 𝒙 ∈ Γ𝐿 , the argument of the square-root in the function 𝑟 (𝒙, 𝒚) lies in the upper half plane or
+[0, ∞) and therefore does not hit the branch cut of the square-root. Thus 𝑔 is analytic in 𝑥 1 , the first
+(and only non-zero) component of 𝒙. Finally, the required decay follows from Corollary 1.
+     The only part that remains to show is that the values along Γ𝑀 are independent of Γ̃. This follows
+immediately by Cauchy’s integral theorem, invoking the analyticity of 𝜎 and of the kernel 𝑔(𝒙, 𝒚)
+for 𝒚 ∈ Γ𝐿 ∪ Γ𝑅 and their decay properties.                                                             □
+
+Lemma 5. Let 𝜎 ∈ C 𝛼,𝛽 , 𝛼 ∈ (0, 1/2), 0 < 𝛽 ≤ 𝑘. Then (1 + |𝒙|) 𝛼 𝑒 𝑘 |ℑ𝒙| 𝐾 [𝜎] is equicontinuous
+on ΓC .
+
+Proof. Equicontinuity follows immediately from the continuity of the kernel 𝑔 and the bounds in
+Lemma 4.                                                                                      □
+
+   Having established the well-defined nature of the operator 𝐾 given in Definition 6, and its
+bounded mapping from C 𝛼,𝛽 → C 1/2,𝑘 ⊂ C 𝛼,𝛽 , we now turn to the proof of Lemma 1.
+
+Proof of Lemma 1. Suppose 𝜎𝑛 , 𝑛 = 1, 2, . . ., is a bounded sequence in C 𝛼,𝛽 . To prove compactness
+of 𝐾, it suffices to show that 𝑓𝑛 = 𝐾 [𝜎𝑛 ] has a Cauchy subsequence in C 𝛼,𝛽 . From the results,
+above, we know that that the 𝑓𝑛 ’s are equicontinuous on ΓC and in C 1/2,𝑘 . Let 𝑇𝑅 := {𝒙 ∈
+Γ𝐿 ∪ Γ𝑅 , |𝒙 ± (𝐿, 0)| ≤ 𝑅} ∪ Γ𝑀 . Then for any 𝜖, there exists 𝑅 𝜖 such that,
+
+                                     sup                | 𝑓𝑛 (𝒙)|𝑒 𝛽 |ℑ𝒙| (1 + |𝒙|) 𝛼 < 𝜖
+                          𝒙∈Γ𝐿 ∪Γ𝑅 , | 𝒙±( 𝐿,0) |>𝑅 𝜖
+
+for all 𝑛; and 𝑓𝑛 has a Cauchy subsequence when restricted to 𝑇𝑅 𝜖 in the C 𝛼,𝛽 topology. The proof
+then follows using a standard diagonalization argument.                                          □
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space              12
+
+
+6.3     Proof of Theorem 2
+We begin with the following lemma, which establishes that if (𝐼 + 𝐾) [𝜎] vanishes on any Γ̃ ∈ G
+then (𝐼 + 𝐾) [𝜎] vanishes on Γ.
+Lemma 6. Suppose 𝜎 ∈ 𝐶 𝛼,𝛽 for some 0 < 𝛽 ≤ 𝑘 and 𝛼 ∈ (0, 1/2) and let 𝐾 [𝜎] be the function
+given in Definition 6. If 𝜎 + 𝐾 [𝜎] vanishes along any curve Γ̃ ∈ G then 𝜎 + 𝐾 [𝜎] vanishes on Γ.
+Proof. Note that by assumption (𝐼 + 𝐾) [𝜎] is analytic on Γ𝐿 ∪ Γ𝑅 . If Γ̃ contains a point in the interior
+of Γ𝑅 then analyticity implies that it vanishes everywhere in the interior of Γ𝑅 . Since (𝐼 + 𝐾) [𝜎]
+is continuous up to its boundary Γ ∈ Γ𝑅 , it follows that it vanishes on Γ𝑅 ∩ Γ. Similar reasoning
+applies to Γ𝐿 .                                                                                         □
+
+    We also have the following result, which shows that if (𝐼 +𝐾) [𝜎] vanishes on Γ, then the function
+𝑢 = DΓ [𝜎] and its derivatives vanish everywhere in Ω.
+Lemma 7. Let 𝜎 ∈ 𝐶 𝛼,𝛽 for some 𝛽 > 0 and 𝛼 ∈ (0, 1/2) and suppose that (𝐼+𝐾) [𝜎] vanishes on Γ.
+Let 𝑢 be the double-layer potential generated by 𝜎 in the upper half-space Ω, i.e. 𝑢(𝒙) = DΓ [𝜎] (𝒙)
+for 𝒙 ∈ Ω. Then 𝑢 ≡ 0 in Ω.
+Proof. From Lemma 4 and the equation 𝜎 = −𝐾 [𝜎] it follows that, for 𝑥 1 ∈ Γ𝐿 ∪ Γ𝑅
+                                        ∫
+                            𝜎(𝑥 1 ) = −   𝑔(𝑥 1 , 𝒚)𝜎(𝑦)𝑑𝑠(𝑦).                                       (17)
+                                               Γ𝑀
+
+Since 𝑔(𝑥 1 , 𝒚) has an asymptotic expansion as 𝑥 1 → ±∞, which holds uniformly for 𝒚 in a compact
+set, we conclude that 𝜎 must also have asymptotic expansions like those in Equation (15). Hence
+Theorem 5 implies that the hypotheses of Theorem 4 are also satisfied and therefore 𝑢 ≡ 0.      □
+
+   Using this last result, and the continuity of the derivative of the double-layer potential across Γ,
+we can also show that 𝑢 = DΓ [𝜎] vanishes in the lower half-space R2 \ Ω.
+Lemma 8. Let 𝜎 ∈ 𝐶 𝛼,𝛽 for some 𝛽 > 0 and 𝛼 ∈ (0, 1/2) and suppose that (𝐼 + 𝐾) [𝜎] vanishes
+on Γ. Let 𝑢 be the double-layer potential generated by 𝜎 in the lower half-space R2 \ Ω, i.e.
+𝑢(𝒙) = DΓ [𝜎] (𝒙) for 𝒙 ∈ R2 \ Ω. Then 𝑢 ≡ 0 in R2 \ Ω.
+      The previous two lemmas imply the following corollary.
+Corollary 2. Let 𝜎 ∈ 𝐶 𝛼,𝛽 for some 𝛽 > 0 and 𝛼 ∈ (0, 1/2) and suppose that (𝐼 + 𝐾) [𝜎] vanishes
+on Γ. Then 𝜎 ≡ 0 on Γ.
+      We are now ready to prove Theorem 2.
+
+Proof of Theorem 2. Suppose that 𝜎 ∈ C 𝛼,𝛽 , 0 < 𝛼 < 1/2, 0 < 𝛽 ≤ 𝑘 and 𝜎 + 𝐾 [𝜎] vanishes
+on any Γ̃ ∈ G. From Lemma 6, 𝜎 + 𝐾 [𝜎] vanishes on the real contour Γ. Then, by Corollary 2,
+𝜎 ≡ 0 on Γ. In particular, 𝜎 ≡ 0 in Γ𝑀 . By construction of the operator 𝐾Γ̃ , see Remark 3, it follows
+immediately that 𝜎 vanishes on Γ𝐿 ∪ Γ𝑅 and hence on all of ΓC .
+                                                                                                      □
+
+Proof of Theorem 3. We begin by recalling from Lemma 1 that for all 𝛼 ∈ (0, 1/2), and 0 < 𝛽 ≤ 𝑘,
+the operator 𝐾 : C 𝛼,𝛽 → C 𝛼,𝛽 is compact. In Theorem 2 it was also shown that (𝐼 + 𝐾) : C 𝛼,𝛽 →
+C 𝛼,𝛽 is injective. It follows immediately from standard results in Riesz theory, see [48] for example,
+that 𝐾 is surjective with a bounded inverse.
+                                                                                                     □
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                 13
+
+
+Proof of Theorem 1. The first part of the result has already been shown in Theorem 3. Suppose now
+𝑓 ∈ C 1/2,𝑘 ⊂ C 𝛼,𝑘 with 𝛼 < 1/2. Thus, by Theorem 3 there exists 𝜎 ∈ C 𝛼,𝑘 which then satisfies
+
+                                        𝜎(𝒙) = 𝑓 (𝒙) − 𝐾Γ [𝜎] (𝒙) .                                     (18)
+
+Since 𝑓 and 𝑔 both have asymptotic expansions like those in Equation (15), it follows that 𝜎 has
+the same type of asymptotic expansion. Finally, since 𝑓 ∈ C 1/2,𝑘 and 𝐾 : C 𝛼,𝛽 → C 1/2,𝑘 for all
+𝛼 ∈ (0, 1/2), 0 < 𝛽 ≤ 𝑘, we conclude that 𝜎 is also in C 1/2,𝑘 .
+    The fact that DΓ [𝜎] satisfies Equation (1) follows from the proof of Theorem 5. Finally, using
+estimates similar to the ones derived in Lemma 4, it is easy to show that for 𝜎 ∈ C 1/2,𝑘 , and
+𝒙 ∈ Ω ∩ {|𝑥 1 | ≤ 𝐿}, that DΓ [𝜎] (𝒙) = DΓ̃ [𝜎] (𝒙) for all Γ̃ ∈ G.
+                                                                                                  □
+
+
+7    Extension to three dimensions
+The results presented in Section 4 extend naturally to solutions of the Helmholtz Dirichlet scattering
+problem on perturbed half-spaces in three dimensions as well. The key ingredient for the method
+is the outgoing nature of solutions of the associated integral equation. As in the two dimensional
+case, the solution of the Helmholtz Dirichlet problem in three dimensions can be expressed using a
+double layer potential with density 𝜎, denoted by DΓ3𝑑 [𝜎], and given by
+                                ∫
+                    3𝑑              (𝒙 − 𝒚) · 𝒏(𝒚)
+          𝑢(𝒙) = DΓ [𝜎] (𝒙) =                      (1 − 𝑖𝑘 |𝒙 − 𝒚|) exp(𝑖𝑘 |𝒙 − 𝒚|)𝜎( 𝒚)𝑑𝑠 𝒚 .    (19)
+                                  Γ 4𝜋.|𝒙 − 𝒚|
+                                                3
+
+
+   Upon imposing the boundary condition, and using the standard jump relations for the Helmholtz
+double layer potential [24], we obtain the following integral equation for the density 𝜎,
+                                1
+                               − 𝜎(𝒙) + 𝐷 3𝑑
+                                          Γ [𝜎] (𝒙) = 𝑓 (𝒙) ,               𝒙 ∈ Γ,                      (20)
+                                2
+
+         Γ [𝜎] is the principal value part of the double layer potential in three dimensions restricted
+where 𝐷 3𝑑
+to the boundary Γ. We assume that the surface Γ is flat outside of a ball of radius√︃ 𝐿 centered at the
+origin, and that in the flat region, the surface is parametrized as {(𝑥 1 , 𝑥2 , 0) :    𝑥 12 + 𝑥 22 > 𝐿}. As
+before, if both 𝒙 and 𝒚 lie outside the ball of radius 𝐿, then the kernel function for 𝐷 3𝑑
+                                                                                         Γ vanishes.
+    The outgoing nature of the Green’s function implies that the solution 𝜎 to the integral equation
+above, and the data 𝑓 satisfy the estimate
+
+                                                              𝑒 𝑖𝑘 | 𝒙|
+                                           𝜎(𝒙), 𝑓 (𝒙) ≲                ,                               (21)
+                                                                |𝒙|
+as |𝒙| → ∞ for outgoing data generated either by a collection of point/volumetric sources or incident
+plane waves/wave packets. If we replace |𝒙| by
+                                              √︃
+                                      𝑟 (𝒙) = 𝑥12 + 𝑥22 + 𝑥32 ,
+
+then we note that the integral equation can be deformed to a complex surface Γ̃ with the coordinates
+complexified independently as in the 2d-case, i.e. the complexified surface is parameterized by
+
+                             {(𝑥 1 + 𝑖𝜂(𝑥 1 ), 𝑥2 + 𝑖𝜂(𝑥 2 ), 0) : 𝑥 12 + 𝑥 22 > 𝐿 2 }
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                   14
+
+
+where 𝜂(𝑡) is a monotonic function that is non-zero only outside the support of the perturbation, i.e.
+𝜂(𝑡) = 0 for |𝑡| ≤ 𝐿, and ±𝜂(𝑡) > 0 for ±𝑡 > 𝐿.
+    The proof of this result relies on the following key components:
+
+    1. Uniqueness of solutions to the differential equation with Dirichlet and Neumann boundary
+       conditions under the assumption of solutions being uniformly outgoing (Theorem 4).
+
+    2. The analogue of Theorem 5 showing that, in 3D, layer potentials with ‘outgoing densities’
+       result in outgoing solutions.
+
+    3. The analogue of Lemma 3 giving estimates for the decay rate of the Green’s function, and
+       outgoing data on the complex surface Γ̃.
+
+    4. The analogue of Lemma 1, proving the compactness of the integral operator from C 𝛼,𝛽 to
+       itself for 𝛼 ∈ (0, 1/2), and 0 < 𝛽 ≤ 𝑘.
+
+    5. Finally analogues of Theorems 2 and 3, establishing the analyticity properties of the Green’s
+       function, the boundary data, and the integral operator
+
+    The uniqueness of solutions to Dirichlet and Neumann boundary value problems is proved
+in [57]. The proof that the outgoing densities result in outgoing solutions in three dimensions turns
+out to be rather technical and will be published in a forthcoming paper. The rest of the results extend
+to three dimensions modulo the following minor caveats.
+    First, due to the decay of the Green’s function, the results extend to 𝛼 ∈ (0, 1) as opposed to
+𝛼 ∈ (0, 1/2). Secondly, the proof of compactness, which relies on the estimates of the kernel of
+the integral operator, needs to be suitably modified. In particular, the kernel is not continuously
+differentiable in three dimensions for 𝒙, 𝒚 ∈ Γ𝑀 . However, the singularity is weak and does not
+affect the proof of compactness from C 𝛼,𝛽 to itself. Moreover, it is easier to prove the estimate
+that 𝑔(𝒙, 𝒚), for fixed 𝒚, and 𝒙 ∈ Γ𝐿 ∪ Γ𝑅 , satisfies an estimate with an exponential decay of
+exp (−(𝑘 − 𝛿)|ℑ𝑥 1 |) for any 𝛿 > 0, as opposed to exp (−𝑘 |ℑ𝑥 1 |) (with a similar result holding for
+fixed 𝒙, and 𝒚 ∈ Γ𝐿 ∪ Γ𝑅 ). A consequence of this weaker estimate is that the integral operator can
+be shown to be compact from C 𝛼,𝛽 to itself for 𝛼 ∈ (0, 1), and 0 < 𝛽 < 𝑘. The compactness of the
+integral operator in this space, has no affect on the remainder of the proof.
+
+
+8     Error analysis
+In this section, we detail our numerical approach to discretize and solve the integral equation Equa-
+tion (14) for a suitable choice of ΓC ∈ G and bound the error in the solution when computed using
+the truncated integral equation.
+
+8.1    Choice of the contour, cutoff, and discretization
+We note from Theorem 3 that for any Γ̃ ∈ G, Equation (14) has a unique solution. The advantage of
+choosing a Γ̃ ∈ G ≠ Γ lies in truncation, since for 𝑓 ∈ C 1/2,𝑘 , the density is also in 𝜎 ∈ C 1/2,𝑘 . Let
+𝒙 = (𝑥 1 , 𝑥2 ) ∈ Γ̃. For any given 𝜀, we truncate the curve Γ̃ ∈ G at 𝑥 1 = ±𝐿 trunc , so that 𝑘 |ℑ𝑥 1 | >
+log (1/𝜀) for |ℜ𝑥 1 | > 𝐿 trunc . This truncation implies that |𝜎(𝒙)|, | 𝑓 (𝒙)| < 𝐶𝜀, for some constant
+𝐶, and for all |ℜ(𝑥 1 )| > 𝐿 trunc . Let Γ̃trunc ⊂ Γ̃ denote the truncated curve Γ̃ ∩ {|ℜ𝑥 1 | ≤ 𝐿 trunc }. The
+truncation of surfaces in the three dimensional case follows, mutatis mutandis. One should think of
+𝜀 as “machine-epsilon.”
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                  15
+
+
+    In two dimensions, the curves are discretized using the boundary integral equation package
+chunkie [2], which uses piecewise Legendre polynomial expansions to represent boundary curves
+and densities. For all experiments in this section, we use 16th order expansions for representing both
+the boundary and the densities. The kernel of the double layer potential is weakly singular and is
+computed using locally corrected quadrature rules, which use standard Gauss-Legendre quadrature
+for well-separated points where the kernel is smooth, and specialized generalized Gaussian quadra-
+ture [15] rules for nearby points where the kernel is weakly-singular. The generalized Gaussian
+quadrature rule extends as is to curves Γ̃ ∈ G with non-zero imaginary parts, as complexifying the
+coordinates does not affect the singularity of the kernel of the integral operator.
+    In three dimensions, even though the coordinate complexification method extends in a trivial
+manner, the design of appropriate quadrature for the associated weakly singular integrals is a more
+subtle question. In particular, the standard locally corrected quadrature rules which rely on gen-
+eralized Gaussian quadratures or high-order corrected trapezoid rules require suitable modification
+to allow for first fundamental forms which are complex symmetric as opposed to being positive
+definite. We follow the discretization procedure and high-order corrected trapezoid quadratures
+discussed in [43], which relies on an equispaced discretization of the geometry and adapts the
+high-order corrected trapezoid quadratures of [71] for complex symmetric first fundamental forms.
+    For our numerical examples, we define suitable smooth, complexified contours Γ̃ using the
+function
+                                     𝛼
+                         𝜙𝑖, 𝛼 (𝑥) = (𝜙(3(𝑥 + 𝐿 + 𝑡0 )) − 𝜙(3(𝐿 + 𝑡0 − 𝑥)))                       (22)
+                                     3
+          √︁
+with 𝑡0 = log (1/𝜀)/2, and 𝜙(𝑥) given by
+
+                                 1 ∞
+                                   ∫                                           
+                                                     1              exp (−𝑥 2 )
+                       𝜙(𝑥) = −        erfc(𝑡) 𝑑𝑡 =      𝑥erfc(𝑥) −    √          .               (23)
+                                 2 𝑥                 2                   𝜋
+
+These choices guarantee that |𝜙𝑖, 𝛼 (𝑥)| < 𝜀 for |𝑥| < 𝐿, and that 𝜙𝑖, 𝛼 to precision 𝜀 is 𝛼(𝑥 + 𝐿 + 𝑡0 )
+for 𝑥 < −𝐿 − 2𝑡0 , and 𝛼(𝑥 − 𝐿 − 𝑡0 ) for 𝑥 > 𝐿 + 2𝑡0 . In several of our examples, we will also employ
+a suitable bump function to guarantee that the 𝑥 2 -component of Γ̃ is sufficiently small when ℑ𝑥 1 is
+non-zero. Here we use the function 𝜓 𝐿− 𝛿 (𝑥) given by
+
+                       𝜓 𝑠 (𝑥) = 2 − (erfc(2(𝑥 + 𝑠 − 𝑡0 )) + erfc(2(𝑠 − 𝑥 − 𝑡0 ))) .                     (24)
+
+For these parameters,
+          √︁          |𝜓 𝐿− 𝛿 (𝑥)| < 𝜀 for all |𝑥| > 𝐿 − 𝛿, and |𝜓 𝐿− 𝛿 (𝑥) − 2| < 𝜀 for all |𝑥| < 𝐿 − 𝛿 −𝑡0 ,
+with 𝑡0 = log (1/𝜀)/2.
+
+8.2   Truncation error analysis
+                                                                                                            √
+Suppose that the complexified curve Γ̃ with contour 𝜙𝑖,1 is truncated at 𝐿 trunc = 𝐿+𝑡0 +max (𝑡0 , log (1/ 𝜀)/𝑘)
+and the truncated curve is denoted by Γ̃trunc . Furthermore, suppose that 𝜎 ˜ is a solution to the truncated
+integral equation
+                             1
+                           − 𝜎(𝒙)
+                               ˜                  ˜ (𝒙) = 𝑓 (𝒙) , 𝒙 ∈ Γ̃trunc .
+                                     + DΓ̃trunc [ 𝜎]                                                    (25)
+                             2
+We would like to show that there exists an 0 < 𝜀 0 such that, for all 𝜀 < 𝜀 0 , the truncated integral
+equation Equation (25) is invertible and ∥ 𝜎    ˜ − 𝜎∥ 𝛼,𝑘;Γ̃ = 𝑂 (𝜀), for any 𝛼 < 1/2 (we assume that
+𝛼 < 1/2 for the rest of this analysis). For Γ̃ ⊂ ΓC , here and in the sequel we let
+
+                                 ∥ 𝑓 ∥ 𝛼,𝛽;Γ̃ := sup 𝑒 𝛽 | 𝒙| (1 + |𝒙|) 𝛼 | 𝑓 (𝒙)|.                      (26)
+                                                 𝒙∈ Γ̃
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                    16
+
+                                                                                                      √
+Lemma 9. There exists 0 < 𝜀 0 , such that for all 𝜀 < 𝜀 0 , and 𝐿 trunc = 𝐿+𝑡 0 +max (𝑡 0 + log (1/ 𝜀)/𝑘),
+such that the integral operator −1/2 + 𝐷 Γ̃trunc is invertible on the restriction of C 𝛼,𝑘 to Γ̃trunc .
+Proof. Let Γ1 = Γ𝑀 , Γ2 = Γ̃trunc \ Γ𝑀 , and Γ3 = Γ̃ \ Γ̃trunc , and let 𝐾 𝑗,ℓ denote the corresponding
+blocks of the integral operators mapping functions in C 𝛼,𝑘 restricted to Γ̃ℓ to functions in C 𝛼,𝑘
+restricted to Γ̃ 𝑗 . Let 𝜎 𝑗 denote the restrictions of 𝜎 ∈ C 𝛼,𝑘 to Γ 𝑗 , 𝑗 = 1, 2, 3. Owing to the
+properties of the kernel 𝑔 𝑘 (see Lemma 4), the integral equation on Γ̃ takes the form
+                                     𝐾1,1 𝐾1,2 𝐾1,3  𝜎1 (𝒙)   𝑓1 (𝒙) 
+                             © 1                    ª                       
+                             ­− 𝐼 + 𝐾2,1  0    0  ® 𝜎2 (𝒙)  =  𝑓2 (𝒙)                          (27)
+                               2
+                             «
+                                     𝐾3,1
+                                           0    0  ¬ 𝜎3 (𝒙)   𝑓3 (𝒙) 
+Theorem 3 states that the above equation is invertible. Since the (3, 3) block of the integral equation
+is just the identity operator, using the Schur complement, we conclude that the operator
+                                                                  
+                                      1      𝐾1,1 + 2𝐾1,3 𝐾3,1 𝐾1,2
+                                     − 𝐼+                                                          (28)
+                                      2            𝐾2,1         0
+is invertible with a bounded inverse in the C 𝛼,𝑘 topology. This operator differs from the truncated
+integral equation by the 2𝐾1,3 𝐾3,1 term in the (1, 1) block. To prove invertibility of the truncated
+integral equation, it suffices to show that 2𝐾1,3 𝐾3,1 in norm is 𝑂 (𝜀). Note that the C 𝛼,𝑘 topology
+restricted to Γ1 is equivalent to the topology of continuous functions with the sup norm. Let 𝜎 be a
+continuous function on Γ1 with sup norm 1. Then 𝜇 = 𝐾3,1 [𝜎] is given by
+                                     ∫ 𝐿
+                            𝜇(𝒙) =       𝑔 𝑘 (𝒙, 𝒚)𝜎(𝒚) 𝑑𝑦 𝒙 ∈ Γ̃ \ Γ̃trunc .                    (29)
+                                           −𝐿
+
+Using the bound on 𝑔 𝑘 (𝒙, 𝒚) in Lemma 4, it follows that there exists 𝐶1 such that
+                                  |𝜇(𝒙)| ≤ 2𝐿𝐶1 𝑒 −𝑘 |ℑ( 𝑥1 ) | ,   𝒙 ∈ Γ̃ \ Γ̃trunc .                     (30)
+Let 𝜏 = 𝐾1,3 [𝜇] = 𝐾1,3 𝐾3,1 [𝜎], then 𝜏 is given by
+
+  𝜏=
+           ∫ −𝐿trunc ∫ ∞                                                           √︃
+                    +                                                                    ′2 (𝑦 )𝑑𝑦 , (31)
+                         𝑔 𝑘 (𝒙, (𝑦 1 + 𝑖𝜙𝑖,1 (𝑦 1 ), 0))𝜇((𝑦 1 + 𝑖𝜙𝑖,1 (𝑦 1 ), 0)) 1 + 𝜙𝑖,1  1   1
+             −∞          𝐿trunc
+
+for 𝒙 ∈ Γ𝑀 . For 𝒚 ∈ Γ̃ \ Γ̃trunc , Lemma 4 implies that |𝑔 𝑘 (𝒙, 𝒚)| ≤ 𝐶2 𝑒 −𝑘 |ℑ𝑦1 | .√︃Finally, the choice
+of the contour implies 𝜙𝑖,1 (𝑦 1 ) ≥ 𝑦 1 − 𝐿 − 𝑡0 − 𝜀 for 𝑦 1 > 𝐿 + 2𝑡0 , and that | 1 + 𝜙𝑖,1       ′2 | ≤ 𝐶 for
+                                                                                                            3
+some constant 𝐶3 . Combining these estimates, and the bound on 𝜇 in Equation (30), we get that
+there exists 𝐶 such that
+             ∫ ∞                                                                  √︃
+                                                                                        ′2 (𝑦 ) 𝑑𝑦 ≤
+                      𝑔 𝑘 (𝒙, (𝑦 1 + 𝑖𝜙𝑖,1 (𝑦 1 ), 0))𝜇((𝑦 1 + 𝑖𝜙𝑖,1 (𝑦 1 ), 0)) 1 + 𝜙𝑖,1    1    1
+              𝐿trunc
+                        ∫ ∞
+                     𝐶˜          𝑒 −2𝑘 𝜙𝑖,1 ( 𝑦1 ) 𝑑𝑦 1                                                     (32)
+                          𝐿trunc
+                            ∫ ∞                                                 √
+                      ≤ 𝐶˜           𝑒 −2𝑘 ( 𝑦1 −𝐿−𝑡0 − 𝜀) 𝑑𝑦 1 ≤ 𝐶𝑒 −2𝑘 log (1/ 𝜀)/𝑘 ≤ 𝐶𝜀
+                            𝐿trunc
+
+The bound for the contribution to 𝜏 from (−∞, −𝐿 trunc ) follows in a similar manner. Thus we
+conclude that 𝐾1,3 𝐾3,1 in the sup-norm topology is 𝑂 (𝜀), and hence there exists an 0 < 𝜀0 so that
+the truncated integral equation is invertible for 𝜀 < 𝜀0 .                                       □
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                17
+
+
+                                       ˜ on Γ̃trunc , it can be extended to Γ̃ via the formula
+    Note that even though we solve for 𝜎
+
+                                      ˜
+                                      𝜎(𝒙) = −2 𝑓 (𝒙) + 2DΓ𝑀 [ 𝜎]
+                                                               ˜ (𝒙) ,                                  (33)
+
+since the kernel 𝑔 𝑘 (𝒙, 𝒚) is 0 for 𝒙, 𝒚 ∈ Γ̃ \ Γ𝑀 .
+Lemma 10. Suppose 𝛼 < 1/2, and 𝜎
+                               ˜ satisfies Equation (25), and for Γ̃trunc truncated at 𝐿 trunc with
+𝜀 < 𝜀0 . Then | 𝜎
+                ˜ − 𝜎| 𝛼,𝑘 < 𝐶𝜀| 𝑓 | 𝛼,𝑘
+Proof. By linearity, it suffices to take 𝑓 with norm 1. Let 𝑣 = 𝜎 − 𝜎,
+                                                                    ˜ using the properties of the
+kernel 𝑔 𝑘 , 𝑣 satisfies
+
+    1
+   − 𝑣(𝒙) + DΓ̃ [𝑣] (𝒙) =
+    2                           (
+                                    DΓ3 [ 𝜎]
+                                          ˜ (𝒙) = −2𝐾1,3 [ 𝑓 ] + 2𝐾1,3 𝐾3,1 [ 𝜎]
+                                                                              ˜ (𝒙) ,   𝒙 ∈ Γ𝑀 ,
+                                                                                                        (34)
+                                    0,                                                  𝒙 ∈ Γ̃ \ Γ𝑀 ,
+
+where 𝜎 ˜ on Γ3 is defined via Equation (33). Using an estimate similar to the one for 𝐾1,3 𝐾3,1 [ 𝜎],
+                                                                                                    ˜
+it can be shown that 𝐾1,3 𝑓 is also 𝑂 (𝜀) for 𝑓 ∈ C 1/2,𝑘 . Then, the data for the integral equation is
+clearly in C 1/2,𝑘 (continuity follows from the flatness of the geometry for |𝑥 1 | ∈ (𝐿 − 𝛿, 𝐿]), with
+C 𝛼,𝑘 norm 𝑂 (𝜀). Since the integral equations, (34) and (25) have uniformly bounded inverses in
+the C 𝛼,𝑘 topology, for 𝜀 < 𝜀0 , we conclude that 𝑣 is 𝑂 (𝜀) ∥ 𝑓 ∥ 𝛼,𝑘 in the C 𝛼,𝑘 .                 □
+
+    Finally, we would like to show that for 𝑥 ∈ Ω𝐸 = Ω ∩ {|𝑥 1 | < 𝐿 − 𝛿1 }, for any 𝛿1 ∈ (0, 𝛿], the
+solution computed via the truncated density 𝜎˜ is an 𝑂 (𝜀) approximation to the solution 𝑢. It suffices
+                         ˜ which is 𝑂 (𝜀) in the C 𝛼,𝑘 topology, that D [𝑣] (𝒙) for 𝒙 ∈ Ω𝐸 is 𝑂 (𝜀).
+to show that for 𝑣 = 𝜎 − 𝜎
+Lemma 11. Suppose that the boundary Γ𝑀 is of class C 2 , and that 𝑣 satisfies Equation (34), then
+there exists 𝐶 > 0, such that |DΓ̃ [𝑣] (𝒙)| ≤ 𝐶𝜀 for all 𝒙 ∈ Ω𝐸 .
+Proof. We first show that 𝑣 is Hölder continuous on Γ𝑀 . This follows from the facts that, (a) the
+operators 𝐾1,3 , and 𝐾1,3 𝐾3,1 map restrictions of functions in C 𝛼,𝑘 to Hölder continuous functions
+on Γ𝑀 , and (b) DΓ𝑀 maps continuous functions of Γ𝑀 to Hölder continuous functions on Γ𝑀 as
+well. Thus,
+                       𝑣(𝒙) = −2DΓ̃ [𝑣] + 4𝐾1,3 [ 𝑓 ] (𝒙) + 2𝐾1,3 𝐾3,1 [ 𝜎]
+                                                                         ˜ (𝒙) ,                 (35)
+for 𝒙 ∈ Γ𝑀 is Hölder continuous.
+     Suppose that 𝜓 is a partition of unity on Γ̃ which is 1 on {|𝑥 1 | ≤ 𝐿 − 2𝛿1 /3} and 0 for
+{|𝑥 1 | ≥ 𝐿 − 𝛿1 /3}. Let 𝑇 = Ω𝐸 ∩ |𝑥 2 | ≤ 2𝐻 be a tubular neighborhood of the boundary, where
+𝐻 as before is the maximum 𝑥 2 extent of Γ𝑀 . For DΓ̃ [𝑣𝜓] (𝒙), and 𝒙 ∈ 𝑇, the estimate follows
+from boundedness of D from Hölder continuous functions on the boundary to Hölder continuous
+functions in the bulk. The contributions DΓ̃ [𝑣𝜓] (𝒙) and 𝒙 ∈ Ω𝐸 \𝑇, and DΓ̃∩Γ𝑀 [𝑣(1 − 𝜓)] (𝒙), and
+𝒙 ∈ Ω𝐸 , the estimate follows from an 𝐿 ∞ norm on the kernel, and 𝑣 being 𝑂 (𝜀). All that remains is
+to estimate 𝑤 = DΓ̃\Γ𝑀 [𝑣] (𝒙), since 𝜓 = 0 for 𝒙 ∈ Γ̃ \ Γ𝑀 .
+
+            ∫ −𝐿 ∫ ∞                                                           √︃
+         𝑤=     +                                                                    ′2 (𝑦 )𝑑𝑦
+                     𝑔 𝑘 (𝒙, (𝑦 1 + 𝑖𝜙𝑖,1 (𝑦 1 ), 0))𝑣((𝑦 1 + 𝑖𝜙𝑖,1 (𝑦 1 ), 0)) 1 + 𝜙𝑖,1                (36)
+                                                                                          1    1
+                −∞       𝐿
+
+Since 𝑣 is 𝑂 (𝜀) in the C 𝛼,𝑘 topology, there exists 𝐶 > √︃0 such that |𝑣(𝑦 1 + 𝑖𝜙𝑖,1 (𝑦 1 ), 0)| ≤
+𝐶𝜀𝑒 −ℑ𝜙𝑖,1 ( 𝑦1) for |𝑦 1 | > 𝐿. Note that ℑ(𝑟 (𝒙, 𝒚)) = ℑ( (𝑥 1 − 𝑦 1 − 𝑖𝜙(𝑦 1 )) 2 + 𝑥 22 ) ≥ 0, and
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space             18
+
+
+|𝑟 (𝒙, 𝒚)| > 0, for 𝒙 ∈ Ω𝐸 , and 𝒚 ∈ Γ̃ \ Γ𝑀 , which guarantees that 𝑔 𝑘 (𝒙, 𝒚) is uniformly bounded
+there. The imaginary part is non-negative since 𝑥 1 − 𝑦 1 − 𝑖𝜙(𝑦 1 ) is in the first or third quadrant,
+which implies its square is in the upper half-plane, and so is 𝑥 22 . This bound combined with the
+estimate on 𝑣 for |𝑦 1 | > 𝐿 completes the proof.                                                    □
+
+
+9     Numerical examples
+In the following, we illustrate the performance of our approach through several numerical examples.
+We consider 𝑓 ∈ C 1/2,𝑘 in two dimensions and 𝑓 ∈ C 1,𝑘 in three dimensions.
+
+9.1   Accuracy illustration in two dimensions
+Suppose that the interface is parametrized by
+                                                                
+                       𝑥 1 (𝑡)                    𝑡
+                                =                                    ,   𝑡 ∈ (−∞, ∞) ,              (37)
+                       𝑥 2 (𝑡)     exp (−𝑡 2 /4) cos (𝑡)𝜓 𝐿− 𝛿 (𝑡)
+
+with 𝐿 = 10, and 𝛿 = 1. The truncated complexified contour Γ̃trunc is parametrized as
+                                                            
+                   𝑥 1 (𝑡)              𝑡 + 𝑖𝜙𝑖,1 (𝑡)
+                            =                                    , 𝑡 ∈ [−𝐿 trunc , 𝐿 trunc ] ,      (38)
+                   𝑥 2 (𝑡)     exp (−𝑡 2 /4) cos (𝑡)𝜓 𝐿− 𝛿 (𝑡)
+                                         √
+with 𝐿 trunc = 𝐿 + 𝑡0 + max (𝑡0 , log (1/ 𝜀)/𝑘).
+      To test the accuracy of our approach, we first consider an analytical solution test. Suppose that
+the boundary data 𝑓 (𝒙) is given by 𝐻0(1) (𝑘𝑟 (𝒙, 𝒙 0 )), with 𝒙 0 = (1/10, −1), which lies below Γ, and
+𝑘 = 2𝜋. By uniqueness, the solution 𝑢 in the upper half plane is also given by 𝐻0(1) (𝑘𝑟 (𝒙, 𝒙 0 )). In
+the left panel of Figure 2, we plot the solution in the upper half plane, and the middle panel shows
+the log of the pointwise error in the computed solution. The solution in the volume is computed
+using the smooth quadrature rule for the panels in Γ𝐿 ∪ Γ𝑅 , and locally corrected quadrature based
+on adaptive integration for panels in Γ𝑀 . The solution has more than 12 digits of accuracy for
+|𝑥 1 | ≤ 𝐿, excluding a small region close to 𝒙 = (±𝐿, 0), which can be attributed to the quadrature
+errors due to near singular interactions from panels in Γ𝐿 , and Γ𝑅 . The right panel in Figure 2 shows
+the extension of the solution, 𝜎, to the integral equation into part of the region Γ𝑅 , which in this
+case can be evaluated using its values on Γ𝑀 and the identity
+
+                            𝜎(𝒙) = −2( 𝑓 (𝒙) − DΓ𝑀 [𝜎| Γ𝑀 ]) (𝒙) ,       𝒙 ∈ Γ𝑅 ,                   (39)
+
+and note that 𝜎(𝒙) has the expected asymptotic behavior in Γ𝑅 as given by Equation (10).
+    To determine the impact of coordinate complexification, for the same boundary data, we measure
+the error at a single point 𝒙 = (−1, 2) in the upper half plane as we vary the truncation point and
+the slope of the complexified contour. Suppose that the complexified contour Γ̃trunc is parametrized
+as above but with 𝜙𝑖, 𝛼 as the imaginary part instead of 𝜙𝑖,1 , and that 𝛼 and 𝐿 trunc are varied so
+that 𝑥 1 (𝐿 trunc ) = 𝜂𝑟 + 𝑖𝜂𝑖 covers the rectangle 𝜂𝑟 ∈ [15, 20], and 𝜂𝑖 ∈ [0, 2]. The result is plotted
+in Figure 3. The accuracy of the solution scales approximately as 𝑂 (𝑒 − 𝜂𝑖 𝑘 ), thus illustrating that
+the imaginary part of truncated complexified curve must scale like log (1/𝜀)/𝑘 in order to achieve
+precision 𝜀.
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                                    19
+
+
+                                                                                                                             0
+
+                                                                                                                             -1
+
+                                                                                                     2                       -2
+
+                                                                                                                             -3
+
+                                                                                                     1                       -4
+
+                                                                                                                             -5
+
+                                                                                                     0                       -6
+
+                                                                                                                             -7
+
+                                                                                                                             -8
+                                                                                                     15         17.5   20
+
+
+
+
+Figure 2: Solution for data generated by a point source at (1/10, −1). Left: the real part of the scattered field. Middle:
+the log (base 10) error computed using the analytic solution (in this case, the standard Helmholtz Green’s function). In
+both cases the black line denotes the real part of the interface, and the blue line is its imaginary part. Right: log10 |𝜎| in
+part of Γ𝑅 .
+
+
+                                        2                                                        0
+
+                                                                                                 -2
+
+                                      1.5                                                        -4
+
+                                                                                                 -6
+
+                                        1                                                        -8
+
+                                                                                                 -10
+
+                                      0.5                                                        -12
+
+                                                                                                 -14
+
+                                        0                                                        -16
+                                         15        16        17        18        19        20
+
+
+Figure 3: Dependence of the error on the endpoints of the solution contour Γ̃. The horizontal and vertical axis correspond
+to the real and imaginary parts of the endpoint of Γ̃ in Γ𝑅 (ℑ ( Γ̃) was chosen to be odd). The color denotes the log10
+relative error.
+
+
+    In Figure 4, we plot the scattered field from the interface due to an incident incoming plane wave
+at 𝜃 = −𝜋/4. Note that the reflected plane wave from the flat contour is also accounted for in the
+incident plane wave, i.e.
+
+                              𝑢 in = 𝑒 𝑖𝑘 ( 𝑥1 cos ( 𝜃 )+𝑥2 sin( 𝜃 ) ) − 𝑒 𝑖𝑘 ( 𝑥1 cos ( 𝜃 ) −𝑥2 sin( 𝜃 ) ) ,               (40)
+
+and 𝑓 = −𝑢 in . Including the reflected wave ensures that 𝑓 (𝒙) ≡ 0 for |𝑥 1 | > 𝐿, and thus remains 0 on
+the complexified contour as well (as opposed to a plane wave which grows exponentially in Γ𝐿 ∪ Γ𝑅 ).
+We also plot the error in the solution at 𝒙 = (−1, 2) as a function of the number of points used to
+                                                                                               √
+discretize the interface. In this example, we use 𝐿 trunc = 𝐿 + 8 > 𝐿 + 𝑡0 + max (𝑡0 , log (1/ 𝜀)/𝑘), so
+that the length of the panels on Γ𝐿 , Γ𝑀 , and Γ𝑅 scale in a commensurate manner. Since an analytical
+solution is not known for this case, the error is measured by comparing the solution to a reference
+solution computed with the boundary discretized using 𝑁 = 2016 points. The error decays at the
+expected rate of 𝑂 (𝑁 −16 ).
+
+9.2    Acoustic scattering from complicated two dimensional interface
+In this section, we illustrate the performance of the coordinate complexification approach on a more
+complicated interface due to an incoming point source, and a Gaussian beam. The interface in this
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                          20
+
+
+
+
+                                                                            -2
+                                                                       10
+
+
+
+
+                                                                       10 -7
+
+
+
+
+                                                                      10 -12
+                                                                                         500     1000
+
+
+
+Figure 4: Solution of a Helmholtz Dirichlet problem with wavenumber 𝑘 = 2𝜋 in a half-space. The data was generated
+from a plane source at −45o to the interface. The reflected plane wave (at 45o ) is also subtracted. Left: real part of
+the scattered field. Right: Self-convergence plot of the error at (−1, 2) as a function of number of points used in the
+discretization.
+
+
+setup is parametrized as
+                                                             
+                                     𝑥 1 (𝑡)           𝑡
+                                              =                   ,      𝑡 ∈ (−∞, ∞) ,                           (41)
+                                     𝑥 2 (𝑡)     ℎ(𝑡)𝜓 𝐿− 𝛿 (𝑡)
+with                                                                       √
+                 ℎ(𝑡) = 2 cos (2𝜋𝑡 + 0.8) − cos (10𝜋/13𝑡 + 1.5) + 0.6 cos ( 2𝜋𝑡 + 3.2) ,
+𝐿 = 20, and 𝛿 = 1. The truncated complexified contour Γ̃trunc is parametrized as
+                                                       
+                               𝑥 1 (𝑡)      𝑡 + 𝑖𝜙𝑖,1 (𝑡)
+                                        =                   , 𝑡 ∈ [−𝐿 trunc , 𝐿 trunc ] ,            (42)
+                               𝑥 2 (𝑡)     ℎ(𝑡)𝜓 𝐿− 𝛿 (𝑡)
+                                             √
+with 𝐿 trunc = 𝐿 + 𝑡0 + max (𝑡0 , log (1/ 𝜀)/𝑘).
+     We compute the solution due to a point source in the upper half plane placed at 𝒙 0 = (0.1, 10), i.e.
+ 𝑓 (𝒙) = −𝐻0(1) (𝑘𝑟 (𝒙, 𝒙 0 )), and due to a Gaussian beam with source located at 𝒙 𝑔 = (−10+4𝑖; 20−8𝑖),
+i.e. 𝑓 (𝒙) = −1.5×10−23 𝐻0(1) (𝑘𝑟 (𝒙, 𝒙 𝑔 ))). Note that the Gaussian beam is scaled so that the incident
+field is 𝑂 (1) for 𝒙 ∈ R2 . The accuracy of the computed solutions determined through an analytical
+solution test is at least 10−11 . In the left and middle panels of Figure 5, we plot the real part of the
+incident field, and the real part of the scattered field; the right panel shows the absolute value of the
+total field for the point source boundary data. In Figure 6, we plot the corresponding results for the
+Gaussian beam. For both of the examples, we use 𝑘 = 2𝜋 as before.
+
+9.3    Three dimensional examples
+To illustrate the performance in three dimensions, we consider scattering from a perturbed half-plane
+parametrized as
+                                                        √
+                               2 2                                         
+                        4𝑒 − (𝑢 10+𝑣 ) + 2 − erfc( 𝑢 2 + 𝑣 2 + 6) /2 𝑢 
+                       
+       𝑥 1 (𝑢, 𝑣)                                                          
+                                                        √
+                             2    2                                      
+       𝑥 2 (𝑢, 𝑣)  =       (𝑢 +𝑣 )                                                    2
+                    4𝑒 − 10 + 2 − erfc( 𝑢 2 + 𝑣 2 + 6) /2 𝑣  , (𝑢, 𝑣) ∈ (−∞, ∞) .           (43)
+       𝑥 3 (𝑢, 𝑣)  
+                                                            √
+                                      2 +𝑣 2 )
+                                                                                
+                                     − (𝑢 10             −2( 𝑢2 +𝑣 2 −8) 2
+                                                                                
+                       
+                                2𝑒               + 1.5𝑒                        
+                                                                                
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                                 21
+
+
+
+
+Figure 5: Solution due to a point source located at (1/10, 10). Left: real part of the incident field. Middle: real part of
+the scattered field. Right: absolute value of the total field. In all three cases the black line denotes the real part of the
+interface, and the blue line is its imaginary part.
+
+
+
+
+Figure 6: Solution due to a Gaussian beam located at (−10 + 4𝑖, 20 − 8𝑖). Left: real part of the incident field. Middle:
+real part of the scattered field. Right: absolute value of the total field. In all three cases the black line denotes the real
+part of the interface, and the blue line is its imaginary part.
+
+
+The truncated complexified contour Γ̃trunc is parameterized as
+                                                    √
+                          2 2                                      
+                   4𝑒 − (𝑢 10+𝑣 ) + 2 − erfc( 𝑢 2 + 𝑣 2 + 6) /2 𝑢 + 𝜙𝑖,3𝑑 (𝑢) 
+                                                                              
+  𝑥 1 (𝑢, 𝑣)   
+                                                                              
+                                                     √
+                                                                           
+                         (𝑢2 +𝑣 2 )
+                                                                   
+  𝑥 2 (𝑢, 𝑣)  =                                                                               (𝑢, 𝑣) ∈ (−30, 30) 2 .
+                                                                               
+                      −
+                4𝑒 10 + 2 − erfc( 𝑢 2 + 𝑣 2 + 6) /2 𝑣 + 𝜙𝑖,3𝑑 (𝑣)  ,
+  𝑥 3 (𝑢, 𝑣)  
+                                                              √
+                                        2 +𝑣 2 )
+                                                                               
+                                       − (𝑢 10             −2( 𝑢2 +𝑣 2 −8) 2
+                                                                               
+                  
+                                   2𝑒              + 1.5𝑒                     
+                                                                               
+                                                                                                                        (44)
+with
+                                  𝜙𝑖,3𝑑 (𝑡) = 𝜙(0.75(𝑡 + 10) − 𝜙(0.75(10 − 𝑡)) .
+We plot the geometry and the complexified contours in Figure 7.
+    In this example, the wavenumber 𝑘 = 𝜋. When the boundary is discretized with 1001 × 1001
+equispaced points in (𝑢, 𝑣) using 5th order quadrature corrections, the accuracy of the computed
+solution estimated via an analytical solution test is approximately 10−4 . In the left panel of Figure 8
+we plot the log10 of the absolute√value of the density on the surface due to an incident plane wave
+with wave-vector 𝑘 (1/2, 1/2, 1/ 2) (the reflected wave, as before, is included in the incident field),
+the middle panel shows the real part of the scattered field and the right panel the absolute value of
+the total field along the plane {𝑥 2 = 0}.
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space                           22
+
+
+
+
+Figure 7: Geometry for three-dimensional examples. Left: the real surface. The region Ω is taken to be the portion of R3
+above the surface. Right: visualization of complexification. The red surface is the imaginary part of the 𝑥1 component
+(plotted against the real parts of 𝑥1 and 𝑥2 ). The blue surface corresponds to the imaginary part of the 𝑥2 component
+(plotted against the real parts of 𝑥1 and 𝑥2 ).
+
+
+
+
+Figure 8: Scattering √
+                     of a plane wave from the geometry of Figure 7. The plane wave has unit amplitude and wavevector
+k = 𝑘 (1/2, 1/2, −1/ 2), with 𝑘 = 𝜋. Left: the log10 absolute value of the density solved for in the complexified BIE.
+Middle: the real part of the computed solution. Right: the absolute value of the computed solution.
+
+
+10     Concluding remarks
+In this work, we developed a coordinate complexification approach for the efficient solution of
+acoustic scattering problem from sound-soft perturbed half-spaces in two and three dimensions. In
+particular, we prove that the integral equation admits an analytical extension to complex coordinates
+(in its flat parts), and in appropriate quadrants of the complex plane, the incoming scattering data,
+and the solution to the integral equation exhibit exponential decay with a rate proportional to the
+wave number of the problem. The proof relies on the asymptotic behavior of the Green’s function,
+the outgoing nature and analytic extensibility of the data, which together imply the outgoing nature
+of the solution to the integral equation.
+     This observation enables the efficient discretization of the integral equation on the complexified
+contour, as the integral equation can be truncated at 𝑂 (log (1/𝜀)/𝑘) distance in the infinite flat
+parts (see Section 8.2), as opposed to 𝑂 (1/𝜀 2 ) in order to achieve a precision 𝜖. While there exist
+several other numerical approaches which achieve similar computational complexity, our approach is
+mathematical rigorous, and numerically easy to implement. We illustrate the accuracy and efficiency
+of our approach through several numerical examples.
+     There are many natural extensions of this work, such as its extension to fast algorithms like
+the fast multipole methods, and fast direct solvers for problems with complex coordinates. This
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space        23
+
+
+general approach can be applied to the analysis of dielectric acoustic half-spaces, perfect electric
+conductors, as well as impedance and dielectric scattering for electromagnetic applications. In a
+forthcoming paper we show how this method leads to accurate and efficient solvers for layered media
+with multiple perturbed half-spaces, and open waveguides.
+
+
+11    Acknowledgments
+C. Epstein, J. Hoskins, S. Jiang, and M. Rachh would like to thank the American Institute of
+Mathematics and, in particular, John Fry for hosting them on Bock Cay during the SQuaREs
+program, where parts of this work were completed.
+
+
+References
+ [1] S. Ambikasaran and E. Darve, The Inverse Fast Multipole Method, arXiv preprint
+     arXiv:1407.1572, (2014).
+
+ [2] T. Askham and et al., chunkie:                 A    MATLAB      integral   equation   toolbox.
+     https://github.com/fastalgorithms/chunkie, 2024.
+
+ [3] M. Bebendorf, Hierarchical LU decomposition-based preconditioners for BEM, Computing,
+     74 (2005), pp. 225–247.
+
+ [4] J.-P. Berenger, A perfectly matched layer for the absorption of electromagnetic waves, Journal
+     of computational physics, 114 (1994), pp. 185–200.
+
+ [5] A.-S. Bonnet-Ben Dhia, S. N. Chandler-Wilde, and S. Fliss, On the half-space matching
+     method for real wavenumber, SIAM Journal on Applied Mathematics, 82 (2022), pp. 1287–
+     1311.
+
+ [6] A.-S. Bonnet-Ben Dhia, S. N. Chandler-Wilde, S. Fliss, C. Hazard, K.-M. Perfekt,
+     and Y. Tjandrawidjaja, The complex-scaled half-space matching method, SIAM Journal on
+     Mathematical Analysis, 54 (2022), pp. 512–557.
+
+ [7] A.-S. Bonnet-Ben Dhia, L. M. Faria, and C. Pérez-Arancibia, The complex-scaled bound-
+     ary integral equation for time-harmonic water waves, SIAM Journal on Applied Mathematics,
+     84 (2024), pp. 1532–1556.
+
+ [8] A.-S. Bonnet-Ben Dhia, S. Fliss, and A. Tonnoir, The halfspace matching method: A new
+     method to solve scattering problems in infinite media, Journal of Computational and Applied
+     Mathematics, 338 (2018), pp. 44–68.
+
+ [9] S. Börm, H 2lib package. http://www.h2lib.org/.
+
+[10] S. Börm, Efficient numerical methods for non-local operators: H 2 -matrix compression, algo-
+     rithms and analysis, vol. 14, European Mathematical Society, 2010.
+
+[11] S. Börm, L. Grasedyck, and W. Hackbusch, Introduction to hierarchical matrices with
+     applications, Eng. Anal. Bound Elem., 27 (2003), pp. 405–422.
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space         24
+
+
+[12] S. Börm and K. Reimer, Efficient arithmetic operations for rank-structured matrices based
+     on hierarchical low-rank updates, Comput. Vis. Sci., 16 (2013), pp. 247–258.
+
+[13] A. Brandt and A. Lubrecht, Multilevel matrix multiplication and fast solution of integral
+     equations, Journal of Computational Physics, 90 (1990), pp. 348–370.
+
+[14] A. Brandt and C. H. Venner, Multilevel evaluation of integral transforms with asymptotically
+     smooth kernels, SIAM Journal on Scientific Computing, 19 (1998), pp. 468–492.
+
+[15] J. Bremer, A fast direct solver for the integral equations of scattering theory on planar curves
+     with corners, J. Comput. Phys., 231 (2012), pp. 1879–1899.
+
+[16] J. Bremer, On the Nyström discretization of integral equations on planar curves with corners,
+     Applied and Computational Harmonic Analysis, 32 (2012), pp. 45–64.
+
+[17] O. P. Bruno and L. A. Kunyansky, A fast, high-order algorithm for the solution of surface
+     scattering problems: basic implementation, tests, and applications, J. Comput. Phys., 169
+     (2001), pp. 80–110.
+
+[18]        , Surface scattering in three dimensions: an accelerated high-order solver, R. Soc. Lond.
+       Proc. Ser. A Math. Phys. Eng. Sci., 457 (2001), pp. 2921–2934.
+
+[19] O. P. Bruno, M. Lyon, C. Pérez-Arancibia, and C. Turc, Windowed green function method
+     for layered-media scattering, SIAM Journal on Applied Mathematics, 76 (2016), pp. 1871–
+     1898.
+
+[20] W. Cai, Computational Methods for Electromagnetic Phenomena: electrostatics in solvation,
+     scattering, and electron transport, Cambridge University Press, 2013.
+
+[21] J. Carrier, L. Greengard, and V. Rokhlin, A fast adaptive multipole algorithm for particle
+     simulations, SIAM J. Sci. Statist. Comput., 9 (1988), pp. 669–686.
+
+[22] W. C. Chew and W. H. Weedon, A 3d perfectly matched medium from modified Maxwell’s
+     equations with stretched coordinates, Microwave and optical technology letters, 7 (1994),
+     pp. 599–604.
+
+[23] M. H. Cho, , J. Huang, D. Chen, and W. Cai, A heterogeneous FMM for layered media
+     Helmholtz equation I: Two layers in R2 , J. Comput. Phys., 369 (2018), pp. 237–251.
+
+[24] D. Colton and R. Kress, Inverse acoustic and electromagnetic scattering theory, vol. 93 of
+     Applied Mathematical Sciences, Springer, New York, third ed., 2013.
+
+[25] P. Coulier, H. Pouransari, and E. Darve, The inverse fast multipole method: Using a fast
+     approximate direct solver as a preconditioner for dense linear systems, SIAM J. Sci. Comput.,
+     39 (2017), pp. A761–A796.
+
+[26] W. Crutchfield, Z. Gimbutas, L. Greengard, J. Huang, V. Rokhlin, N. Yarvin, and
+     J. Zhao, Remarks on the implementation of wideband FMM for the Helmholtz equation in two
+     dimensions, Contemporary Mathematics, 408 (2006).
+
+[27] T. Darden, D. York, and L. Pedersen, Particle mesh ewald: An “N log (N)” method for
+     Ewald sums in large systems, The Journal of chemical physics, 98 (1993), pp. 10089–10092.
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space     25
+
+
+[28] S. Dyatlov and M. Zworski, Mathematical theory of scattering resonances, vol. 200, Amer-
+     ican Mathematical Soc., 2019.
+
+[29] J. W. Eastwood and R. W. Hockney, Shaping the force law in two-dimensional particle-mesh
+     models, Journal of Computational Physics, 16 (1974), pp. 342–359.
+
+[30] C. L. Epstein, Solving the transmission problem for open wave-guides, II Outgoing estimates,
+     arXiv preprint arXiv:2310.05816, (2023).
+
+[31] W. Fong and E. Darve, The black-box fast multipole method, Journal of Computational
+     Physics, 228 (2009), pp. 8712–8725.
+
+[32] A. Gillman, P. M. Young, and P.-G. Martinsson, A direct solver with 𝑂 (𝑁) complexity for
+     integral equations on one-dimensional domains, Frontiers of Mathematics in China, 7 (2012),
+     pp. 217–247.
+
+[33] H. Ginn and L. N. Trefethen, Lightning Helmholtz solver, arXiv preprint arXiv:2310.01665,
+     (2023).
+
+[34] L. Greengard and S. Jiang, A dual-space multilevel kernel-splitting framework for discrete
+     and continuous convolution, arXiv preprint arXiv:2308.00292, (2023).
+
+[35] L. Greengard and V. Rokhlin, A fast algorithm for particle simulations, J. Comput. Phys.,
+     73 (1987), pp. 325–348.
+
+[36] W. Hackbusch, A sparse matrix arithmetic based on H -matrices. Part I: Introduction to
+     H -matrices, Computing, 62 (1999), pp. 89–108.
+
+[37] W. Hackbusch, B. Khoromskij, and S. Sauter, On H 2 -matrices, in H.-J. Bungartz, et al.
+     (eds.), Lectures on Applied Mathematics, Springer-Verlag, Berlin Heidelberg, 2000, pp. 9–30.
+
+[38] W. Hackbusch and B. N. Khoromskij, A Sparse H -Matrix Arithmetic, Computing, 64 (2000),
+     pp. 21–47.
+
+[39] J. Helsing et al., Solving integral equations on piecewise smooth boundaries using the rcip
+     method: a tutorial, in Abstract and applied analysis, vol. 2013, Hindawi, 2013.
+
+[40] K. L. Ho and L. Greengard, A fast direct solver for structured linear systems by recursive
+     skeletonization, SIAM J. Sci. Comput., 34 (2012), pp. A2507–A2532.
+
+[41] R. W. Hockney and J. W. Eastwood, Computer simulation using particles, CRC Press, 2021.
+
+[42] J. Hoskins and M. Rachh, On the solution of Laplace’s equation in the vicinity of triple
+     junctions, Pure and Applied Analysis, 2 (2020), pp. 447–476.
+
+[43] J. Hoskins, M. Rachh, and B. Wu, On quadrature for singular integral operators with
+     complex symmetric quadratic forms, 2023.
+
+[44] J. G. Hoskins, V. Rokhlin, and K. Serkh, On the numerical solution of elliptic partial
+     differential equations on polygonal domains, SIAM Journal on Scientific Computing, 41
+     (2019), pp. A2552–A2578.
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space    26
+
+
+[45] M. Jiang, Z. Rong, X. Yang, L. Lei, P. Li, Y. Chen, and J. Hu, Analysis of Electromagnetic
+     Scattering From Homogeneous Penetrable Objects by a Strong Skeletonization-Based Fast
+     Direct Solver, IEEE Trans. Antennas Propag., 70 (2022), pp. 6883–6892.
+
+[46] I.-S. Koh and J.-G. Yook, Exact closed-form expression of a sommerfeld integral for
+     the impedance plane problem, IEEE transactions on antennas and propagation, 54 (2006),
+     pp. 2568–2576.
+
+[47] W. Y. Kong, J. Bremer, and V. Rokhlin, An adaptive fast direct solver for boundary integral
+     equations in two dimensions, Appl. Comput. Harm. Anal., 31 (2011), pp. 346–369.
+
+[48] R. Kress, Linear Integral Equations, vol. 82 of Applied Mathematical Sciences, Springer–
+     Verlag, Berlin, third ed., 2014.
+
+[49] J. Lai, L. Greengard, and M. O’Neil, A new hybrid integral representation for frequency
+     domain scattering in layered media, Applied and Computational Harmonic Analysis, 45 (2018),
+     pp. 359–378.
+
+[50] W. Lu, Y. Y. Lu, and J. Qian, Perfectly matched layer boundary integral equation method
+     for wave scattering in a layered medium, SIAM Journal on Applied Mathematics, 78 (2018),
+     pp. 246–265.
+
+[51] M. Ma and D. Jiao, Accuracy Directly Controlled Fast Direct Solution of General H 2 -
+     Matrices and Its Application to Solving Electrodynamic Volume Integral Equations, IEEE
+     Trans. Micro. Theory Tech., 66 (2018), pp. 35–48.
+
+[52] D. Malhotra and G. Biros, PVFMM: A parallel kernel independent FMM for particle and
+     volume potentials, Communications in Computational Physics, 18 (2015), pp. 808–830.
+
+[53] P. G. Martinsson, A fast randomized algorithm for computing a hierarchically semiseparable
+     representation of a matrix, SIAM J. Matrix Anal. A., 32 (2011), pp. 1251–1274.
+
+[54] P.-G. Martinsson and V. Rokhlin, A fast direct solver for boundary integral equations in
+     two dimensions, J. Comput. Phys, 205 (2005), pp. 1–23.
+
+[55] V. Minden, K. L. Ho, A. Damle, and L. Ying, A recursive skeletonization factorization based
+     on strong admissibility, Multiscale Model. Simul., 15 (2017), pp. 768–796.
+
+[56] M. Ochmann, The complex equivalent source method for sound propagation over an impedance
+     plane, The Journal of the Acoustical Society of America, 116 (2004), pp. 3304–3311.
+
+[57] F. M. Odeh, Uniqueness theorems for the Helmholtz equation in domains with infinite bound-
+     aries, Journal of Mathematics and Mechanics, (1963), pp. 857–867.
+
+[58] V. I. Okhmatovski and A. C. Cangellaris, Evaluation of layered media Green’s functions
+     via rational function fitting, IEEE microwave and wireless components letters, 14 (2004),
+     pp. 22–24.
+
+[59] F. W. J. Olver, D. W. Lozier, R. F. Boisvert, and C. W. Clark, eds., NIST Handbook of
+     Mathematical Functions, Cambridge University Press, May 2010.
+Coordinate Complexification for the Helmholtz Dirichlet problem in a perturbed half-space           27
+
+
+[60] M. O’Neil, L. Greengard, and A. Pataki, On the efficient representation of the half-space
+     impedance Green’s function for the helmholtz equation, Wave Motion, 51 (2014), pp. 1–13.
+
+[61] M. Paulus, P. Gay-Balmaz, and O. J. Martin, Accurate and efficient computation of the
+     Green’s tensor for stratified media, Physical Review E, 62 (2000), p. 5797.
+
+[62] C. Pérez-Arancibia and O. P. Bruno, High-order integral equation methods for problems of
+     scattering by bumps and cavities on half-planes, JOSA A, 31 (2014), pp. 1738–1746.
+
+[63] V. Rokhlin, Rapid solution of integral equations of scattering theory in two dimensions,
+     Journal of Computational physics, 86 (1990), pp. 414–439.
+
+[64] K. Serkh and V. Rokhlin, On the solution of the Helmholtz equation on regions with corners,
+     Proceedings of the National Academy of Sciences, 113 (2016), pp. 9171–9176.
+
+[65] A. Sommerfeld, Über die Ausbreitung der Wellen in der drahtlosen Telegraphie, Annalen der
+     Physik, 333 (1909), pp. 665–736.
+
+[66] D. Sushnikova, L. Greengard, M. O’Neil, and M. Rachh, FMM-LU: A fast direct solver
+     for multiscale boundary integral equations in three dimensions, Multiscale Modeling & Sim-
+     ulation, 21 (2023), pp. 1570–1601.
+
+[67] D. A. Sushnikova and I. V. Oseledets, “Compress and eliminate” solver for symmetric
+     positive definite sparse matrices, SIAM J. Sci. Comput., 40 (2018), pp. A1742–A1762.
+
+[68] A. Y. Toukmaji and J. A. Board Jr, Ewald summation techniques in perspective: a survey,
+     Computer physics communications, 95 (1996), pp. 73–92.
+
+[69] B. Van Der Pol, Theory of the reflection of the light from a point source by a finitely conducting
+     flat mirror, with an application to radiotelegraphy, Physica, 2 (1935), pp. 843–853.
+
+[70] H. Weyl, Ausbreitung elektromagnetischer wellen über einem ebenen leiter, Annalen der
+     Physik, 365 (1919), pp. 481–500.
+
+[71] B. Wu and P.-G. Martinsson, Corrected Trapezoidal Rules for Boundary Integral Equations
+     in Three Dimensions, Num. Math., 149 (2021), pp. 1025–1071.
+

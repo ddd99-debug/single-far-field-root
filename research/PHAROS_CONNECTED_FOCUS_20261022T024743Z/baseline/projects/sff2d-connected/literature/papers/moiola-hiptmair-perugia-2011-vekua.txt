@@ -1,0 +1,1953 @@
+Vekua theory for the Helmholtz operator
+Article
+
+Accepted Version
+
+
+
+
+Moiola, A., Hiptmair, R. and Perugia, I. (2011) Vekua theory for
+the Helmholtz operator. Zeitschrift für Angewandte Mathematik
+und Physik, 62 (5). pp. 779-807. ISSN 0044-2275 doi:
+10.1007/s00033-011-0142-3 Available at
+https://centaur.reading.ac.uk/28022/
+
+
+
+It is advisable to refer to the publisher’s version if you intend to cite from the
+work. See Guidance on citing .
+To link to this article DOI: http://dx.doi.org/10.1007/s00033-011-0142-3
+
+Publisher: Springer
+
+
+
+All outputs in CentAUR are protected by Intellectual Property Rights law,
+including copyright law. Copyright and IPR is retained by the creators or other
+copyright holders. Terms and conditions for use of this material are defined in
+the End User Agreement .
+
+
+www.reading.ac.uk/centaur
+
+CentAUR
+Central Archive at the University of Reading
+Reading’s research outputs online
+Vekua theory for the Helmholtz operator
+A. Moiola, R. Hiptmair and I. Perugia
+
+     Abstract. Vekua1 operators map harmonic functions defined on domain in R2 to solutions of elliptic
+     partial differential equations on the same domain and vice versa. In this paper, following the original
+     work of I. Vekua, we define Vekua operators in the case of the Helmholtz equation in a completely
+     explicit fashion, in any space dimension N ≥ 2. We prove i) that they actually transform harmonic
+     functions and Helmholtz solutions into each other; ii) that they are inverse to each other; iii) that
+     they are continuous in any Sobolev norm in star-shaped Lipschitz domains.
+           Finally, we define and compute the generalized harmonic polynomials as the Vekua transforms
+     of harmonic polynomials. These results are instrumental in proving approximation estimates for
+     solutions of the Helmholtz equation in spaces of circular, spherical and plane waves.
+     Mathematics Subject Classification (2010). 35C15, 35J05.
+     Keywords. Vekua transform, Helmholtz equation, generalized harmonic polynomials, Sobolev con-
+     tinuity.
+
+
+
+
+1. Introduction and Motivation
+Vekua’s theory (see [20, 36]) is a tool for linking properties of harmonic functions (solutions of the
+Laplace equation ∆u = 0) to solutions of general second-order elliptic PDEs Lu = 0: the so-called
+Vekua operators (inverses of each other) map harmonic functions to solutions of Lu = 0 and vice
+versa.
+      The original formulation targets elliptic PDEs with analytic coefficients in two space dimensions.
+Some generalizations to higher space dimensions have been attempted, see [10–12, 18, 23, 24] and the
+references therein, but the Vekua operators in these general cases are not completely explicit.
+      Here, the PDE we are interested in is the homogeneous Helmholtz equation Lu := ∆u + ω 2 u = 0.
+In this particular case, simple explicit integral operators have been defined in the original work of Vekua
+in any space dimension N ≥ 2 (see [34, 35], [36, p. 59], and Fig. 1), but no proofs of their properties
+are provided and, to the best of our knowledge, these results have been used later on only in very few
+cases [9, 25].
+      Vekua’s theory has surprising relevance for numerical analysis. Several finite element methods
+used in the numerical discretization of the Helmholtz equation ∆u+ω 2 u = 0 are based on incorporating
+a priori knowledge about the differential equation into the local approximation spaces by using Trefftz-
+type basis functions, namely functions which belong to the kernel of the Helmholtz operator.
+      Examples of methods using local approximating spaces spanned by plane wave functions x 7→
+eiωx·d , d ∈ S N −1 , are the Plane Wave Partition of Unit Method (see, [4]), the Ultra Weak Variational
+Formulation (see [8]), the Plane Wave Least Squares Method (see [32]), the Discontinuous Enrichment
+Method (see [16]), and the Plane Wave Discontinuous Galerkin Method (see [19, 22]). Other methods
+are based on generalized harmonic polynomials (Fourier-Bessel functions), like the Partition of Unit
+1 Ilja Vekua (1907-1977), Soviet-Georgian mathematician
+2                                A. Moiola, R. Hiptmair and I. Perugia
+
+
+
+
+                    ...
+
+
+
+
+        Figure 1. Two paragraphs of Vekua’s book [36] addressing the theory for the Helm-
+        holtz equation
+
+Method of [29], the version of the Least Squares Method presented again in [32] and the method of [6],
+or on Hankel functions, like the Method of Fundamental Solutions of [5].
+      The convergence analysis of each of these techniques requires best approximation estimates: the
+finite element space must contain a function which approximates the analytic solution of the problem
+with an error that tends to zero when the mesh size h is reduced (h-convergence), or when the
+dimension p of the local approximating space is raised (p-convergence). This error is usually measured
+in Sobolev norms and an explicit estimation of the convergence rate with respect to the parameters h
+and p is very desirable.
+      In the case of plane waves, only few approximation estimates are available in the literature. A
+first one is contained in Theorem 3.7 of [8]: the proof was based on Taylor expansion and only h–
+convergence for two-dimensional domains was proved; moreover, the obtained order of convergence
+is not sharp. A more sophisticated result is Proposition 8.4.14 of [27]: in this case, p–estimates were
+obtained in the two-dimensional case by using complex analysis techniques and Vekua’s theory. A
+similar approach was used in [30] to prove sharp estimates in h for the PWDG method in 2D; there,
+the dependence on the wave number was made explicit. In order to generalize and make precise the
+results of [27] and [30], it is necessary to study in more details the basic tool used: Vekua’s theory. This
+paper is devoted to this purpose: the results developed here will be the main ingredients in the proof
+of best approximation estimates by circular, spherical and plane waves. This has been done in [21]
+and greately improved in [31].
+      We proceed as follows: in Section 2, we will start by defining the Vekua operators for the Helm-
+holtz equation with N ≥ 2 and prove their basic properties, namely, that they are inverse to each
+other and map harmonic functions to solutions of the homogeneous Helmholtz equation and vice versa
+(see Theorem 2.5). Next, in Section 3, we establish their continuity properties in (weighted) Sobolev
+norms, like in [27], but with continuity constants explicit in the domain shape parameter, in the
+Sobolev regularity exponent and in the product of the wavenumber times the diameter of the domain
+(see Theorem 3.1). The main difficulty in proving these continuity estimates consists in establishing
+precise interior estimates. Finally, in Section 4, we introduce the generalized harmonic polynomials,
+which are the mapping through the direct Vekua operator of the harmonic polynomials, and derive
+their explicit expression. They correspond to circular and spherical waves in two and three dimensions,
+respectively.
+      All the proofs are self-contained and do not need the use of other results connected with Vekua’s
+theory. Theorem 2.5 was already stated in [36], but the proof given in this paper is new; all the
+other results presented in this paper are new, although many ideas come from the work of M. Melenk
+(see [27, 28]).
+                                  Vekua theory for the Helmholtz operator                                           3
+
+     We conclude this introduction by fixing some notation used throughout this paper.
+1.1. Notation
+In order to prove inequalities with constants that are explicit and sharp with respect to the indices,
+we need precise definitions of Sobolev norms and seminorms, because equivalent norms give different
+bounds.
+     We denote by N the set of natural numbers, including 0. We set
+           Br (x0 ) = {x ∈ RN , |x − x0 | < r} ,                   Br = Br (0) ,            S N −1 = ∂B1 ⊂ RN .
+We introduce the standard multi-index notation
+                                                               N
+                                ∂ |α|                          X
+               Dα φ =               αN ,               |α| =         αj       ∀ α = (α1 , . . . , αN ) ∈ NN ,      (1)
+                        ∂xα
+                          1 · · · ∂xN
+                           1
+                                                               j=1
+
+and define the Sobolev seminorms and norms
+                                                      p1
+                                 X     Z
+                |u|W k,p (Ω) =          |Dα u(x)|p dx ,
+                                    α∈NN ,|α|=k        Ω
+
+                                                        p1                                           p1
+                                    k                                                Z
+                                               p
+                                    X                                     X
+              kukW k,p (Ω) =             |u|W j,p (Ω)  =                              |Dα u(x)|p dx ,
+                                    j=1                                α∈NN ,|α|≤k   Ω
+
+                    |u|k,Ω = |u|W k,2 (Ω) ,                                              kukk,Ω = kukW k,2 (Ω) ,
+                                                               α
+               |u|W k,∞ (Ω) =           sup         ess sup|D u(x)|,
+                                α∈NN ,|α|=k          x∈Ω
+
+              kukW k,∞ (Ω) =      sup |u|W j,∞ (Ω) ,
+                                j=0,...,k
+
+and the ω–weighted Sobolev norms
+                                                 21
+                                 k
+                                               2
+                                 X
+                    kuk      =
+                          k,ω,Ω    ω 2(k−j) |u|               j,Ω                            ∀ω>0.                (2)
+                                              j=0
+
+We denote the space of harmonic functions and of solutions to the homogeneous Helmholtz equation,
+respectively, by
+                 Hj (D) : = φ ∈ H j (D) : ∆φ = 0
+                            
+                                                                  ∀j∈N,
+                 Hωj (D) : = u ∈ H j (D) : ∆u + ω 2 u = 0
+                            
+                                                                  ∀ j ∈ N, ω ∈ C .
+Finally, we denote the number of the independent spherical harmonics of degree l in RN (see [33,
+eq. (11)] and [3, Prop. 5.8]) by
+                                 
+                                 1                               if l = 0,
+                      n(N, l) : = (2l + N − 2)(l + N − 3)!                                   (3)
+                                                                 if l ≥ 1 .
+                                         l! (N − 2)!
+
+2. N-Dimensional Vekua Theory for the Helmholtz Operator
+Throughout domains satisfy the following assumption.
+Assumption 2.1. The domain D ⊂ RN , N ≥ 2, is a bounded open set such that
+  • D is star-shaped with respect to the origin,
+  • and there exists ρ ∈ (0, 1/2] such that Bρh ⊆ D, where h := diam D.
+    Not all these assumptions are necessary in order to establish the results of this section (see
+Remark 2.7 below).
+4                               A. Moiola, R. Hiptmair and I. Perugia
+
+Remark 2.2. If D is a domain as in Assumption 2.1, then
+                                            Bρh ⊆ D ⊆ B(1−ρ)h .
+The maximum 1/2 for the parameter ρ is achieved when the domain is a sphere: D = B h .
+                                                                                                       2
+
+
+
+
+                        Figure 2. A domain D that satisfies Assumption 2.1
+
+
+
+
+                                                                         0
+
+                                                                             rh
+
+
+
+
+                                                              h
+
+
+Definition 2.3. Given a positive number ω, we define two continuous functions M1 , M2 : D ×[0, 1) → R
+as follows
+                                                √ N −2
+                                           ω|x| t                √
+                            M1 (x, t) := −      √        J1 (ω|x| 1 − t),
+                                            2     1−t
+                                                √ N −3                                             (4)
+                                           iω|x| t                 p
+                            M2 (x, t) := −      √         J1 (iω|x| t(1 − t)),
+                                             2     1−t
+where J1 is the 1-st order Bessel function of the first kind, see Appendix A.
+     Using the expression (60), we can write
+                                                                               2k+2
+                                                                         ω|x|
+                                            N
+                                                      X (−1)k             2             (1 − t)k
+                           M1 (x, t) = −t   2 −1                                                   ,
+                                                                      k! (k + 1)!
+                                                      k≥0
+                                                          2k+2
+                                                    ω|x|                           N
+                                         X           2             (1 − t)k tk+ 2 −1
+                           M2 (x, t) =                                                    .
+                                                             k! (k + 1)!
+                                         k≥0
+
+Note that M1 and M2 are radially symmetric in x and belong to C ∞ (D × (0, 1]); if N is even, they
+have a C ∞ -extension to RN × R.
+Definition 2.4. We define the Vekua operator V1 : C(D) → C(D) and the inverse Vekua operator
+V2 : C(D) → C(D) for the Helmholtz equation according to
+                                      Z 1
+                   Vj [φ](x) = φ(x) +     Mj (x, t)φ(tx) dt ∀ x ∈ D, j = 1, 2,           (5)
+                                            0
+where C(D) is the space of the complex-valued continuous functions on D. V1 [φ] is called the Vekua
+transform of φ.
+      Notice that t 7→ Mj (x, t)φ(tx), j = 1, 2, belong to L1 ([0, 1]) for every x ∈ D; consequently, V1
+and V2 are well defined. The operators V1 and V2 can also be defined with the same formulas from the
+space of the essentially bounded functions L∞ (D) to itself, or from Lp (D) to L2 (D), with p sufficiently
+large, depending on the spatial dimension N . In the following theorem, we summarize general results
+about the Vekua operators, while their continuity will be proved in Theorem 3.1 below.
+                                   Vekua theory for the Helmholtz operator                                           5
+
+Theorem 2.5. Let D be a domain as in Assumption 2.1; the Vekua operators satisfy:
+ (i) V2 is the inverse of V1 :
+                                           
+                         V1 V2 [φ] = V2 V1 [φ] = φ         ∀ φ ∈ C(D) .                                            (6)
+(ii) If φ is harmonic in D, i.e.,
+                                                ∆φ = 0         in D ,                                              (7)
+      then
+                                        ∆V1 [φ] + ω 2 V1 [φ] = 0        in D .
+(iii) If u is a solution of the homogeneous Helmholtz equation with wavenumber ω > 0 in D, i.e.,
+                                            ∆u + ω 2 u = 0         in D ,                                          (8)
+      then
+                                              ∆V2 [u] = 0        in D .
+     Theorem 2.5 states that the operators V1 and V2 are inverse to each other and map harmonic
+functions to solutions of the homogeneous Helmholtz equation and vice versa.
+     The results of this theorem were stated in [36, Chapter 1, § 13.2-3]. In two space dimensions, the
+operator V1 followed from the general Vekua theory for elliptic PDEs; this implies that V1 is a bijection
+between the space of complex harmonic function and the space of solutions of the homogeneous
+Helmholtz equation 1 . The fact that the inverse of V1 can be written as the operator V2 (part (i) of
+Theorem 2.5) was stated in [35], and the proof was skipped as an “easy calculation”, after reducing
+the problem to a one-dimensional Volterra integral equation. Here, we give a completely self-contained
+and general proof of Theorem 2.5 merely using elementary calculus.
+     As in Theorem 2.5, in the following we will usually denote the solutions of the homogeneous
+Helmholtz equation with the letter u, and harmonic functions, as well as generic functions defined on
+D, with the letter φ.
+Remark 2.6. Theorem 2.5 holds with the same proof also for every ω ∈ C, i.e., for the Helmholtz
+equation in lossy materials.
+Remark 2.7. Theorem 2.5 holds also for an unbounded or irregular domain: the only necessary hypothe-
+ses are that D has to be open and star-shaped with respect to the origin. In fact the proof only relies
+on the local properties of the functions on the segment [0, x]. For the same reason, the singularities of
+φ and u on the boundary of D do not affect the results of the theorem.
+     Theorem 2.5 can be proved by using elementary mathematical analysis results. We proceed by
+proving the parts (i) and (ii) separately.
+Proof of Theorem 2.5, part (i). We define a function
+                                         g : [0, ∞) × [0, ∞) → R,
+                                                 √
+                                                ω rt         √ √
+                                   g(r, t) = √          J1 (ω r r − t).
+                                               2 r−t
+Note that if r < t the argument of the Bessel function J1 is imaginary on the standard branch cut
+but the function g is always real-valued.
+     Using the change of variable s = t|x|, for every φ ∈ C(D) and for every x ∈ D, we can compute
+                            Z |x|     s   x  1
+         V1 [φ](x) = φ(x) +       M1 x,         φ s          ds
+                             0            |x|       |x| |x|
+                            Z |x|      r N −2        p
+                                  ω|x|     s           |x|    1     p p           x
+                   = φ(x) −                       p              J1 ω |x| |x| − s φ s     ds
+                             0     2      |x|        |x| − s |x|                      |x|
+
+1 The proof in higher space dimensions might be contained in the Georgian language article [34] that is hard to obtain.
+6                                   A. Moiola, R. Hiptmair and I. Perugia
+
+                              Z |x|     N −4
+                                      s 2                       x 
+                  = φ(x) −                  N −2    g(|x|, s) φ s     ds,
+                               0      |x|    2                    |x|
+                              Z |x|    s   x  1
+         V2 [φ](x) = φ(x) +       M2 x,          φ s            ds
+                             0              |x|       |x| |x|
+                           Z |x|         r N −3          p                  √ p
+                                  iω|x|       s            |x|      1                         x 
+                  = φ(x) −                            p                 J1 iω s |x| − s φ s             ds
+                             0      2        |x|         |x| − s |x|                              |x|
+                           Z |x| N −4
+                                   s 2                     x 
+                  = φ(x) +            N −2    g(s, |x|) φ  s       ds
+                             0    |x| 2                      |x|
+                                                 p              p
+because s ≤ |x| and we have fixed the sign s − |x| = i |x| − s. Note that in the expressions for the
+two operators the arguments of the functions g are swapped. Now we apply the first operator after
+the second one, switch the order of the integration in the resulting double integral and get
+                        "         Z |x| N −4                                 #
+                                         s 2                   x
+         V1 V2 [φ] (x) = φ(x) +               N −2 g(s, |x|) φ s          ds
+                                    0    |x| 2                      |x|
+                          Z |x| N −4                   "                                              #
+                                  s 2                      x  Z s z N2−4                  x 
+                        −            N −2    g(|x|, s) φ s          +         N −2 g(z, s)φ z     dz ds
+                            0    |x| 2                        |x|        0 s 2                |x|
+                               Z |x| N −4
+                                        s 2                                 x
+                       =φ(x) +             N −2    g(s, |x|) − g(|x|, s) φ s          ds
+                                  0    |x| 2                                     |x|
+                          Z |x| N −4            x  Z |x| 1
+                                  z 2
+                        −            N −2    φ z                  g(z, s) g(|x|, s) ds dz.
+                            0    |x| 2            |x| z s
+The exchange of the order of integration is possible because φ is continuous and in the domain of
+                                            4
+integration |s−1 z −1 g(|x|, s)g(z, s)| ≤ ω16 s |x| eω|x| thanks to (63), so Fubini theorem can be applied.
+                                          
+     Notice that V1 V2 [φ] =    V2 V1 [φ] , so we only have to show that V2 is right inverse of V1 . In
+order to prove that V1 V2 [φ] = φ it is enough to show that
+                                            Z r
+                                                 g(t, s) g(r, s)
+                        g(t, r) − g(r, t) =                      ds         ∀ r ≥ t ≥ 0,                 (9)
+                                              t         s
+so that all the integrals in the previous expression vanish, and we are done. Using (60), we expand g
+in power series (recall that, for k ≥ 0 integer, Γ(k + 1) = k!):
+                                                   ω 2 r t X (−1)l ω 2l rl (r − t)l
+                                   g(r, t) =                                        ,                  (10)
+                                                      4         22l l! (l + 1)!
+                                                          l≥0
+
+from which we get
+                                          ω 2 r t X (−1)l ω 2l (r − t)l (−t)l − rl
+                                                                                   
+                      g(t, r) − g(r, t) =                                            .                 (11)
+                                             4               22l l! (l + 1)!
+                                                          l≥0
+
+We compute the following integral using the change of variables z = s−t      r−t and the expression of the
+             R1                                          p!  q!
+beta integral 0 (1 − z)p z q dz = B(p + 1, q + 1) =                 :
+                                                     (p + q + 1)!
+              Z r                                           Z 1
+                          j      k           k      j+k+1
+                                                                (1−z)j z k zr + (1−z)t dz
+                                                                                      
+                  s(r−s) (t−s) ds = (−1) (r−t)
+               t                                              0
+                                                                                                      (12)
+                                             k      j+k+1        j! k!                    
+                                     = (−1) (r−t)                         r(k+1) + t(j +1) .
+                                                            (j + k + 2)!
+                                           Vekua theory for the Helmholtz operator                      7
+
+Thus, expanding the product of g(t, s) g(r, s) in a double power series, integrating term by term and
+using the previous identity give
+             Z r
+                 g(t, s) g(r, s)
+                                  ds
+              t         s
+                   2                                              Z r 2
+             (10) ω r t X            (−1)j+k ω 2(j+k+1) rj tk        s (r − s)j (t − s)k
+              =                                                                          ds
+                    4            22(j+k+1) j! (j + 1)! k! (k + 1)! t
+                             j,k≥0
+                                                                             s
+                        2
+             (12) ω      r t X (−1)j ω 2(j+k+1) rj tk (r − t)j+k+1                         
+              =                 2(j+k+1)
+                                                                        r(k + 1) + t(j + 1)
+                        4     2          (j + 1)! (k + 1)! (j + k + 2)!
+                             j,k≥0
+                                                      l−1
+             (l=j+k+1)      ω 2 r t X ω 2l (r − t)l 1 X (−1)j rj tl−j−1                   
+                    =                  2l
+                                                          l!              r(l−j) + t(j +1)
+                               4      2 (l + 1)! l! j=0 (j + 1)! (l − j)!
+                                           l≥1
+                                        l−1  
+               ω 2 r t X ω 2l (r − t)l X
+                                                                             
+                                                l      j+1 l−j−1    l     j l−j
+             =                               −     (−r)   t      +    (−r) t
+                  4     22l (l + 1)! l! j=0    j+1                  j
+                            l≥1
+
+               ω 2 r t X ω 2l (r − t)l 
+                                         −(t − r)l + tl + (t − r)l − (−r)l
+                                                                           
+             =           2l
+                  4     2 (l + 1)! l!
+                            l≥1
+             (11)
+              = g(t, r) − g(r, t),
+thanks to the binomial theorem and (11), where the term corresponding to l = 0 is zero. This proves
+(9), and the proof is complete.                                                                  
+
+Proof of Theorem 2.5, part (ii). Let φ be a harmonic function, then φ ∈ C ∞ (D), thanks to the regu-
+larity theorem for harmonic functions (see, e.g., [17, Corollary 8.11]). We prove that (∆+ω 2 )V1 [φ](x) =
+0. In order to do that, we establish some useful identities.
+      We set r := |x| and compute
+                                                       " √ N −2                            #
+                ∂                 √            ∂              t         √           √
+                   M1 (x, t) = ω 1 − t       √          −            ωr 1 − t J1 (ωr 1 − t)
+              ∂|x|                       ∂(ωr 1 − t)      2(1 − t)
+                                        √ N −2
+                             (65)   ω2r t             √
+                              = −               J0 (ωr 1 − t),
+                                         2                                                            (13)
+                                N −1 ∂                   ∂2
+                 ∆M1 (x, t) =              M1 (x, t) +        M1 (x, t)
+                                   r ∂|x|               ∂|x|2
+                                     √ N −2
+                                  ω2 t                √              √           √      
+                            =−               N J0 (ωr 1 − t) − ωr 1 − t J1 (ωr 1 − t) ,
+                                      2
+where the Laplacian acts on the x variable.
+      Since M1 depends on x only through r, we can compute
+                              
+            ∆ M1 (x, t)φ(tx) = ∆M1 (x, t) φ(tx) + 2∇M1 (x, t) · ∇φ(tx) + M1 (x, t)∆φ(tx)
+                                                                   ∂            x
+                                           = ∆M1 (x, t) φ(tx) + 2      M1 (x, t) · t∇φ + 0
+                                                                  ∂|x|           r     tx
+                                                                  t ∂              ∂
+                                           = ∆M1 (x, t) φ(tx) + 2        M1 (x, t) φ(tx),
+                                                                  r ∂|x|           ∂t
+        ∂
+because ∂t φ(tx) = x · ∇φ              .
+                                  tx
+     Finally, we define an auxiliary function f1 : [0, h] × [0, 1] → R by
+                                                √N          √
+                                     f1 (r, t) = t J0 (ωr 1 − t).
+8                                  A. Moiola, R. Hiptmair and I. Perugia
+
+This function verifies
+                                        √ N −2                    √N
+                       ∂              N t            √             t ωr       √
+                          f1 (r, t) =          J0 (ωr 1 − t) + √        J1 (ωr 1 − t),
+                       ∂t                2                       2 1−t
+                         f1 (r, 0) = 0,             f1 (r, 1) = 1.
+
+    At this point, we can use all these identities to prove that V1 [φ] is a solution of the homogeneous
+Helmholtz equation:
+                                              Z 1                          Z 1
+            2                        2
+     (∆ + ω )V1 [φ](x) = ∆φ(x) + ω φ(x) +          ∆ M1 (x, t)φ(tx) dt +         ω 2 M1 (x, t)φ(tx) dt
+                                                         0                     0
+                                             Z 1√
+                                                   N          √       ∂
+                            = ω 2 φ(x) − ω 2      t J0 (ωr 1 − t) φ(tx) dt
+                                               0                      ∂t
+                                     Z 1     √ N −2                        √ N −2
+                                   2      N t                √           ωr t      1−t        √
+                              −ω                     J0 (ωr 1 − t) −              √     J1 (ωr 1 − t)
+                                      0         2                           2       1−t
+                                     √ N −2                !
+                                ωr t              √
+                              + √           J1 (ωr 1 − t) φ(tx) dt
+                                  2 1−t
+                                             Z 1                                    
+                                                            ∂           ∂
+                            = ω 2 φ(x) − ω 2      f1 (r, t) φ(tx) + f1 (r, t)φ(tx) dt
+                                               0           ∂t           ∂t
+                                           h              i t=1 
+                            = ω 2 φ(x) − f1 (r, t)φ(tx)            = 0.
+                                                                   t=0
+
+We have used the values assumed by φ only in the segment [0, x] that lies inside D, because D is star-
+shaped with respect to 0. Thus, the values of the function φ and of its derivative are well defined and
+the fundamental theorem of calculus applies, thanks to the regularity theorem for harmonic functions.
+      Now, let u be a solution of the homogeneous Helmholtz equation. Since interior regularity results
+also hold for solutions of the homogeneous Helmholtz equation, we infer u ∈ C ∞ (D). In order to prove
+that ∆V2 [u] = 0, we proceed as before and compute
+                                 √ N −2
+              ∂               ω2r t              p
+                 M2 (x, t) =              J0 (iωr t(1 − t)),
+            ∂|x|                  2
+                                √  N −2 
+                              ω2 t                 p                p                   p       
+               ∆M2 (x, t) =               N J0 (iωr t(1 − t)) − iωr t(1 − t) J1 (iωr t(1 − t)) ,
+                                 2
+                                                  t ∂           ∂
+       ∆ (M2 (x, t)u(tx)) = ∆M2 (x, t)u(tx) + 2        M2 (x, t) u(tx) − ω 2 t2 M2 (x, t)u(tx),
+                                                  r ∂r          ∂t
+and we define the function
+                                                √N         p
+                                    f2 (r, t) = t J0 (iωr t(1 − t)),
+which verifies
+                             √ N −2                     √N
+             ∂              N t            p             t iωr(1 − 2t)        p
+                f2 (r, t) =         J0 (iωr t(1 − t)) −    p           J1 (iωr t(1 − t)),
+             ∂t               2                           2 t(1 − t)
+                 f2 (r, 0) = 0,                   f2 (r, 1) = 1.
+We conclude by computing the Laplacian of V2 [u]:
+                             Z 1                 
+        ∆V2 [u](x) = ∆u(x) +    ∆ M2 (x, t)u(tx) dt
+                                    0
+                                            Z 1
+                             2          2
+                                               √N        p         ∂
+                      = −ω u(x) + ω             t J0 (iωr t(1 − t)) u(tx) dt
+                                             0                     ∂t
+                               Vekua theory for the Helmholtz operator                               9
+
+                           Z 1 √ N −2 
+                          2      t                   p
+                      +ω                  N J0 (iωr t(1 − t))
+                             0     2
+                                                                √
+                            √ 1−t
+                                                                                    
+                                              p             iωrt t        p
+                      −iωr t √        J1 (iωr t(1 − t)) + √        J1 (iωr t(1 − t)) u(tx) dt
+                                1−t                           1−t
+                                      Z 1                                  
+                                                     ∂        ∂
+                    = −ω 2 u(x) + ω 2       f2 (r, t) u(tx) + f2 (r, t)u(tx) dt = 0.                 
+                                       0             ∂t       ∂t
+Remark 2.8. With a slight modification in the proof, it is possible to show that V1 transforms the
+solutions of the homogeneous Helmholtz equation
+                                               ∆φ + ω02 φ = 0
+into solutions of
+                                            ∆φ + (ω02 + ω 2 )φ = 0
+for every ω and ω0 ∈ C, and V2 does the converse.
+
+
+3. Continuity of the Vekua Operators
+In the following theorem, we establish the continuity of V1 and V2 in Sobolev norms with continuity
+constants as explicit as possible.
+Theorem 3.1. Let D be a domain as in the Assumption 2.1; the Vekua operators
+                          V1 : Hj (D) → Hωj (D)      ,       V2 : Hωj (D) → Hj (D) ,
+with Hj (D) and Hωj (D) both endowed with the norm k·kj,ω,D defined in (2), are continuous. More
+precisely, for all space dimensions N ≥ 2, for all φ and u in H j (D), j ≥ 0, solutions to (7) and (8),
+respectively, the following continuity estimates hold:
+                                           1−N        3     1
+                  kV1 [φ]kj,ω,D ≤ C1 (N ) ρ 2 (1 + j) 2 N + 2 ej 1 + (ωh)2 kφkj,ω,D ,
+                                                                          
+                                                                                                   (14)
+
+                                                         3     1
+                kV2 [u]kj,ω,D ≤ C2 (N, ωh, ρ) (1 + j) 2 N − 2 ej kukj,ω,D ,                       (15)
+
+where the constant C1 > 0 depends only on the space dimension N , and C2 > 0 also depends on the
+product ωh and the shape parameter ρ. Moreover, we can establish the following continuity estimates
+for V2 with constants depending only on N :
+                                    1−N          1                           
+                  kV2 [u]k0,D ≤ CN ρ 2 1 + (ωh)4 e 2 (1−ρ)ωh kuk0,D + h |u|1,D                 (16)
+                                                   if N = 2, . . . , 5, u ∈ H 1 (D),
+                                      1−N                             3
+                kV2 [u]kj,ω,D ≤ CN ρ 2      (1 + j)2N −1 ej 1 + (ωh)4 e 4 (1−ρ)ωh kukj,ω,D        (17)
+                                                                                 j
+                                                   if N = 2, 3, j ≥ 1, u ∈ H (D),
+
+and the following continuity estimates in L∞ –norm:
+                                                2 
+                                      (1 − ρ)ωh
+                               
+               kV1 [φ]kL∞ (D) ≤ 1 +                  kφkL∞ (D)                                    (18)
+                                           4
+                                              2
+                                    (1 − ρ)ωh
+                                                            
+                                                   1
+                                                     (1−ρ)ωh
+               kV2 [u]kL∞ (D) ≤ 1 +              e 2           kukL∞ (D)                          (19)
+                                         4
+                                             if N ≥ 2, φ, u ∈ L∞ (D).
+10                                     A. Moiola, R. Hiptmair and I. Perugia
+
+      Theorem 3.1 states that the operators V1 and V2 preserve the Sobolev regularity when applied
+to harmonic functions and solutions of the homogeneous Helmholtz equation (see Theorem 2.5). For
+such functions, these operators are continuous from H j (D) to itself with continuity constants that
+depend on the wavenumber ω only through the product ωh. In two and three space dimensions, we
+can make explicit the dependence of the bounds on ωh. The only exception is the L2 -continuity of V2
+(see (16)), where a weighted H 1 -norm appears on the right-hand side; this is due to the poor explicit
+interior estimates available for the solutions of the homogeneous Helmholtz equation.
+      All the continuity constants are explicit with respect to the order of the Sobolev norm and depend
+on D only through its shape parameter ρ and its diameter h, the latter only appearing within the
+product ωh.
+      In the literature, there exist many proofs of the continuity of V1 and V2 in L∞ -norm (in two
+space dimensions); see, for example, [7, 15]. To our knowledge, the only continuity result in Sobolev
+norms is the one given in [27, Section 4.2]: this holds for general PDEs and for norms with non-integer
+indices, but is restricted to the two-dimensional case, and the constants in the bounds are not explicit
+in the various parameters.
+      Since the proof of Theorem 3.1 is quite lengthy and requires several preliminary results, we give
+here a short outline. In Lemma 3.2, a direct attempt to compute the Sobolev norms of Vξ [φ] shows
+that two types of intermediate estimates are required. The first ones consist in bounds of the kernel
+functions M1 and M2 in W j,∞ –norms; these are proved in Lemma 3.3. The second ones are interior
+estimates for harmonic functions and for Helmholtz solutions: the former are well-known and recalled
+in Lemma 3.8, while the latter are proved in Lemma 3.11. Since we want explicit dependence of the
+bounding constants on the wave number, this step turns out to be the hardest one. Finally, we combine
+all these ingredients and prove Theorem 3.1.
+      From here on, if β is a multi-index in NN , we will denote by Dβ the corresponding differential
+operator with respect to the space variable x ∈ RN ; see (1).
+Lemma 3.2. For ξ = 1, 2, j ≥ 0 and φ ∈ H j (D), we have
+                                                        j
+           2           2                                                       2
+                                                        X
+     |Vξ [φ]|j,D ≤ 2 |φ|j,D + 2(j + 1)3N −2 e2j                sup |Mξ (·, t)|W j−k,∞ (D) ·
+                                                        k=0 t∈[0,1]
+                                                                                       X Z 1Z                       2
+                                                                                                         Dβ φ(tx)       dx dt.   (20)
+                                                                                       |β|=k     0   D
+
+Proof. From Definition 2.4, we have
+                                                        Z 1                             2
+                 2          2
+                                       X Z
+           Vξ [φ] j,D ≤ 2 |φ|j,D + 2                          Dα (Mξ (x, t)φ(tx)) dt        dx
+                                       |α|=j    D        0
+
+                                                                           2
+                             2
+                                        X Z Z 1 X α
+                      ≤ 2 |φ|j,D + 2                 Dα−β Mξ (x, t)Dβ φ(tx) dt dx
+                                           D 0     β
+                                        |α|=j                 β≤α
+                                              j X
+                                        Z Z 1 X                                                                 2
+                             2
+                                                                               X α
+                      ≤ 2 |φ|j,D + 2                                Dβ φ(tx)                   Dα−β Mξ (x, t)       dt dx,
+                                         D      0                                       β
+                                                        k=0 |β|=k              |α|=j
+                                                                                α≥β
+
+where in the second inequality we have applied the Jensen inequality and the product (Leibniz) rule
+                                                                                              QN αi 
+for multi-indices (see [1, Sec. 1.1]); here, the binomial coefficient for multi-indices is α
+                                                                                           β  = i=1 βi .
+                                 N +k−1                                           N
+                                        
+We multiply by the number N −1 of the multi-indices β of length k in N , in order to move the
+square inside the sum, and we obtain
+                                     Z Z 1           j
+                  2          2
+                                                    X
+                                                       N +k−1
+                                                               
+           Vξ [φ] j,D ≤ 2 |φ|j,D + 2        (j + 1)      N −1
+                                           D        0            k=0
+                                   Vekua theory for the Helmholtz operator                                                   11
+
+                                                                                                                2
+                                                 X                  2   X α
+                                             ·           Dβ φ(tx)                       Dα−β Mξ (x, t)              dt dx
+                                                                                 β
+                                                 |β|=k                  |α|=j
+                                                                         α≥β
+                                                    j X                 Z Z 1
+                              2                    X                                             2
+                       ≤ 2 |φ|j,D + 2(j + 1) NN+j−1
+                                                −1                                Dβ φ(tx)            dt dx
+                                                           k=0 |β|=k    D   0
+                                                                                            "         #2
+                                                                                                 X α
+                                             · sup |Mξ (·, t)|2W j−k,∞ (D) sup                                  ;
+                                              t∈[0,1]                     |β|=k                         β
+                                                                                                |α|=j
+                                                                                                 α≥β
+
+the last factor can be bounded as
+                              N                                N
+                          X Y     αi         X                   Y αβi  i
+                                                                                X           PN
+                                                                                             i=1 αi
+                     sup             ≤ sup                                  ≤           e
+                    |β|=k    i=1
+                                  βi   |β|=k                        β!
+                                                                 i=1 i
+                           |α|=j                         |α|=j                  |α|=j
+                            α≥β                           α≥β
+                                                                                                  N +k−1
+                                               ≤ ej · #{α ∈ NN , |α| = j} = ej
+                                                                                                            
+                                                                                                   N −1 .
+
+Finally, we note that, for every j ∈ N, N ≥ 2, we have
+                               
+                     N +j−1          N +j−1 N +j−2         1+j
+                                   =                   ···     ≤ (1 + j)N −1 ,                                              (21)
+                        N −1           N −1      N −2       1
+from which the assertion follows.                                                                                             
+
+     Now we need to bound the terms present in (20). The next lemma provides W j,∞ (D)–estimates
+for M1 and M2 uniformly in t. The proof relies on some properties of Bessel functions.
+Lemma 3.3. The functions M1 and M2 satisfy the following bounds:
+                                                      2
+                                         (1 − ρ) ω h
+                    kM1 kL∞ (D×[0,1]) ≤                  ,                                                                  (22)
+                                               4
+                                        (1 − ρ) ω 2 h
+             sup |M1 (·, t)|W 1,∞ (D) ≤               ,                                                                     (23)
+            t∈[0,1]                           2
+                                             ωj
+                  sup |M1 (·, t)|W j,∞ (D) ≤     (j + (1 − ρ) ω h)        ∀j ≥ 2,                                           (24)
+                 t∈[0,1]                      2
+                                                           2
+                                              (1 − ρ) ω h       1
+                         kM2 kL∞ (D×[0,1]) ≤                  e 2 (1−ρ)ωh ,                                                 (25)
+                                                    4
+                                             (1 − ρ) ω 2 h 12 (1−ρ)ωh
+                  sup |M2 (·, t)|W 1,∞ (D) ≤                e          ,                                                    (26)
+                 t∈[0,1]                           2
+                                              ωj
+                                                                       
+                                                          (1 − ρ) ω h       3
+                  sup |M2 (·, t)|W j,∞ (D) ≤ j−1 j +                      e 4 (1−ρ)ωh                    ∀j ≥ 2.            (27)
+                 t∈[0,1]                     2                  2
+
+Proof. Thanks to Remark 2.2, we have that supx∈D |x| ≤ (1 − ρ) h. Now, the L∞ –inequalities (22)
+and (25) follow directly from (63).
+     Since M1 and M2 depend on x only through |x|, we obtain the W 1,∞ bounds (23) and (26):
+                                                     ∂
+        sup |M1 (·, t)|W 1,∞ (D) =       sup             M1 (x, t)
+       t∈[0,1]                        t∈[0,1], x∈D  ∂|x|
+                                                              √ N −2
+                                   (65)                ω 2 |x| t             √       (62) (1 − ρ) ω 2 h
+                                    ≤        sup                     J0 (ω|x| 1 − t) ≤                  ,
+                                           t∈[0,1],           2                                 2
+                                       |x|∈[0,(1−ρ)h]
+12                                     A. Moiola, R. Hiptmair and I. Perugia
+
+                                                                      √ N −2
+                                      (65)                     ω 2 |x| t              p
+          sup |M2 (·, t)|W 1,∞ (D) ≤             sup                         J0 (iω|x| t(1 − t))
+         t∈[0,1]                                 t∈[0,1],             2
+                                             |x|∈[0,(1−ρ)h]
+                                      (63) (1 − ρ) ω 2 h        1
+                                       ≤          e 2 (1−ρ)ωh .
+                                           2
+      In order to prove (24) and (27), we define the auxiliary complex-valued function f (s) = s J1 (s).
+It is easy to verify by induction that its derivative of order k is
+                               ∂k            ∂ k−1              ∂k
+                                  f (s) = k        J 1 (s) + s      J1 (s).
+                              ∂sk           ∂sk−1               ∂sk
+We can bound this derivative using (66) and the binomial theorem:
+                        k−1                                          k
+     ∂k
+                                                                            
+                     1 X          m k−1                          1 X        m k
+         f (s) = k           (−1)           J 2m−k+2    (s) + s         (−1)    J2m−k+1 (s)                 (28)
+     ∂sk           2k−1 m=0             m                       2k m=0        m
+                   ≤ (k + |s|)        max         |Jl (s)| .
+                                 l=1−k,...,1+k
+
+The functions M1 and M2 are related to f by
+                                            √ N −2
+                                              t             √
+                              M1 (x, t) = −          f (ω|x| 1 − t),
+                                            2(1 − t)
+                                            √ N −4
+                                              t              p
+                              M2 (x, t) = −          f (iω|x| t(1 − t)),
+                                            2(1 − t)
+so we can bound their derivatives of order j ≥ 2:
+                                          ∂j
+      sup |M1 |W j,∞ (D) ≤         sup        j
+                                                M1 (x, t)
+     t∈[0,1]                t∈[0,1], x∈D ∂|x|
+                                         √ N −2
+                                           t         √    j       ∂j              √
+                          ≤     sup                 ω 1−t          √        f (ω|x| 1 − t)
+                            t∈[0,1], x∈D 2(1 − t)            ∂(ω|x| 1 − t)j
+
+                          (28), (62) ω j
+                             ≤               (j + (1 − ρ)ωh),
+                                       2
+                                          √ N −4
+                                            t        p           j        ∂j                  p
+      sup |M2 |W j,∞ (D) ≤         sup             iω t(1 − t)             p           f (iω|x| t(1 − t))
+     t∈[0,1]                 t∈[0,1], x∈D 2(1 − t)                  ∂(iω|x| t(1 − t))j
+                          (28), (63) ω j
+                                                         
+                                                (1 − ρ)ωh     3
+                              ≤             j+              e 4 (1−ρ)ωh .                                     
+                                     2j−1           2
+Remark 3.4. With less detail the bounds of Lemma 3.3 for every j ≥ 0 can be summarized as:
+                          sup |M1 (·, t)|W j,∞ (D) ≤ ω j j + (ωh)2 ,
+                                                                  
+                                                                                                            (29)
+                                 t∈[0,1]
+                                                                                  3
+                                  sup |M2 (·, t)|W j,∞ (D) ≤ ω j (1 + ωh) e 4 (1−ρ)ωh .                     (30)
+                                 t∈[0,1]
+
+We ignore the algebraic dependence on ρ because it will be absorbed in a generic bounding constant.
+In a shape regular domain, a precise lower bound for ρ ∈ (0, 21 ] can be used to reduce the exponential
+dependence on ωh.
+Remark 3.5. By performing some small changes in the proof of Lemma 3.3, we can extend Theorem 3.1
+to every ω ∈ C, similarly to Theorem 2.5 (see Remark 2.6). In fact, the case ω = 0 is trivial, since
+V1 and V2 reduce to the identity, while in general, Theorem 3.1 holds by substituting ω with |ω| in the
+estimates and in the definition of the weighted norm (2), and multiplying the right-hand side of (14)
+     3
+by e 2 |ω|h (see Remark 1.2.5 in [21]).
+                               Vekua theory for the Helmholtz operator                                              13
+
+Lemma 3.6. Let φ ∈ H k (D), β ∈ NN be a multi-index of length |β| = k and Dβ be the corresponding
+differential operator in the variable x. Then
+                                        1
+                                
+                                                      2
+    Z 1Z                        
+                                              Dβ φ 0,D                           if 2k − N ≥ 0,
+                      2
+                                  2k − N + 1
+             Dβ φ(tx) dx dt ≤                      ρ 2k+1 |D|
+                                            2                           2
+      0  D                       K Dβ φ 0,D +                    Dβ φ L∞ (B ) if 2k − N < 0,
+                                
+                                
+                                                    2      2k + 1            ρh
+                                                                              2
+                                          N −1
+where K = log ρ2 if 2k − N = −1, K = ρ2          if 2k − N < −1, |D| denotes the measure of D and ρ
+is given in Assumption 2.1.
+Proof. In the first case, we can simply compute the integral with respect to t with the change of
+variables y = tx:
+                       Z 1Z                       Z 1Z
+                                 β      2                              2 dy
+                               D φ(tx) dx dt =           t2|β| Dβ φ(y) N dt
+                         0  D                      0  tD                 t
+                                                       1             2
+                                                ≤              Dβ φ 0,D ;
+                                                  2k − N + 1
+the set tD is included in D because D is star-shaped with respect to 0.
+      In the case 2k − N < 0, the integral in t is not bounded so we need to split it in two parts,
+treating the second part as before:
+       Z 1Z                      Z ρ2 Z                     Z 1Z
+                β      2                          2                         2
+              D φ(tx) dx dt =             Dβ φ(tx) dx dt +         Dβ φ(tx) dx dt
+                                                                         ρ
+       0   D                       0        D                            2     D
+                                   Z   ρ                                       Z 1
+                                       2                    2                                       2
+                               ≤           t2|β| dt|D| Dβ φ L∞ (B        )
+                                                                           +           t2k−N Dβ φ 0,tD dt
+                                                                    ρh             ρ
+                                   0                                 2             2
+                                                                                        Z 1
+                                   1  ρ 2k+1          2                                                 2
+                               =               |D| Dβ φ L∞ (B ) +                             t2k−N Dβ φ 0,tD dt,
+                                 2k + 1 2                    ρh
+                                                              2
+                                                                                          ρ
+                                                                                          2
+
+and the assertion comes from the expression
+                                2
+                          
+                           log ρ                                            if 2k − N = −1,
+                          
+            Z1            
+                          
+               t2k−N dt =          2k−N +1    N −1
+                           1 − ρ2             2
+            ρ
+                                            ≤                                if 2k − N < −1.            
+                          
+                          
+            2
+                              2k − N + 1       ρ
+                          
+
+Remark 3.7. We can improve the bounds of Lemma 3.6 for every value of the multi-index length k
+with the estimate
+          Z 1Z                     N −1             ρ 2k+1 |D|
+                   β     2         2           2                           2
+                  D φ(tx) dx dt ≤         Dβ φ 0,D +                  Dβ φ L∞ (B ) .      (31)
+           0   D                   ρ                   2      2k + 1             ρh
+                                                                                  2
+
+
+     From Lemma 3.6, it is clear that, in order to prove the continuity of V1 and V2 in the L2 -norm
+and in high-order Sobolev norms, we need interior estimates that bound the L∞ -norm of φ and its
+derivatives in a small ball contained in D with its L2 -norm and H j -norms in D. It is easy to find such
+estimates for harmonic functions, thanks to the mean value theorem (see, e.g., Theorem 2.1 of [17]).
+     Notice that it is not possible to avoid the use of interior estimates for the continuity in H j (D)
+when j ≥ N2 , as the assertion of Lemma 3.6 might suggest: in fact, Lemma 3.2 requires to estimate
+R1R      β       2
+ 0 D D φ(tx)       dx dt for all the multi-index lengths |β| = k ≤ j, so we inevitably confront the cases
+2k − N = −1 and 2k − N < −1.
+Lemma 3.8 (Interior estimates for harmonic functions). Let φ be a harmonic function in BR (x),
+R > 0, then
+                                       2     1        2
+                                 |φ(x)| ≤ N       kφk0,BR (x) ,                          (32)
+                                          R |B1 |
+14                                A. Moiola, R. Hiptmair and I. Perugia
+
+                     N
+where |B1 | = Γ(πN 2+1) is the volume of the unit ball in RN . If φ ∈ H k (D) and β ∈ NN , |β| ≤ k, then
+                 2
+                                                                   N
+                                   β       2    1               2                 2
+                                 D φ L∞ (B ) ≤                               Dβ φ 0,D ,               (33)
+                                          ρh
+                                           2
+                                               |B1 |           ρh
+Proof. By the mean value property of harmonic functions (see Theorem 2.1 of [17]) and the Jensen
+inequality, we get the first estimate:
+                                                          2
+                                       1
+                                            Z
+                         |φ(x)|2 =                φ(y) dy
+                                    |BR (x)| BR (x)
+                                     1                        1
+                                         Z
+                                 ≤            |φ(y)|2 dy = N        kφk20,BR (x) .
+                                   |BR | BR (x)             R |B1 |
+The second bound follows by applying the first one to the derivatives of φ, which are harmonic in the
+ball B ρh (x) ⊂ Bρh ⊂ D.                                                                           
+       2
+
+
+Remark 3.9. The interior estimates for harmonic functions are related to Cauchy’s estimates for
+their derivatives. Theorem 2.10 in [17] states that, given two domains Ω1 ⊂ Ω2 ⊂ RN such that
+d(Ω1 , ∂Ω2 ) = d, if φ is harmonic in Ω2 , then for every multi-index α it holds
+                                                         |α|
+                                   α                N |α|
+                                kD φkL∞ (Ω1 ) ≤                kφkL∞ (Ω2 ) .               (34)
+                                                      d
+      In order to find analogous estimates for the Sobolev norms, we can combine (34) and (32) using
+the intermediate domain {x ∈ RN : d(x, Ω1 ) < d2 } and obtain
+                                                                                  2
+                              kDα φk0,Ω1 ≤ CN,α |Ω1 | /2 d−|α|− /2 kφk0,Ω2 ,
+                                                       N                 N
+
+
+
+but the order of the power of d is not satisfactory. In order to improve it, we represent the derivatives
+of a harmonic function ψ in B 1 ⊂ RN using the Poisson kernel P :
+                               Z
+                    Dα ψ(y) =         ψ(z) D1α P (y, z) dσ(z)     y ∈ B1 , ∀ α ∈ NN ,
+                                  S N −1
+where the derivatives of P are taken with respect to the first variable (see (1.22) in [3]). Rewriting this
+formula in y = 0 and then translating in a point x, if ψ is harmonic in B 1 (x), we have
+                                 Z
+                        α
+                      D ψ(x) =          ψ(x + z) D1α P (0, z) dσ(z)      ∀ α ∈ NN .
+                                        S N −1
+
+Given two domains Ω̂1 ⊂ Ω̂2 such that d(Ω̂1 , ∂ Ω̂2 ) = 1, if φ̂ is harmonic in Ω̂2 , it holds
+                           Z                     Z     Z                                   2
+             Dα φ̂       =     |Dα φ̂(x)|2 dx =                φ̂(x + z) D1α P (0, z) dσ(z) dx
+                   0,Ω̂1    Ω̂                     Ω̂1  S N −1
+            y=x+z
+                           Z 1 Z                    
+                                                                    2
+              ≤ |S N −1 |               |φ̂(y)|2 dy |D1α P (0, z)| dσ(z) ≤ CN,α φ̂             ,
+                               S N −1      Ω̂2                                            0,Ω̂2
+
+where we have used the Jensen inequality and the Fubini theorem. By summing over all the multi-
+indices of the same length and scaling the domains such that Ω1 ⊂ Ω2 ⊂ RN and d(Ω1 , ∂Ω2 ) = d, we
+finally obtain
+                            |φ|j+k,Ω1 ≤ CN,j,k d−k |φ|j,Ω2 ,   j, k ∈ N.                      (35)
+      We can use the bicontinuity of the Vekua operator to prove an analogous result for the solutions
+of the Helmholtz equations; see Lemma 3.2.1 of [21].
+     The main tool used to prove the interior estimates for harmonic functions is the mean value
+theorem. For the solutions of the homogeneous Helmholtz equation, we have an analogous mean value
+formula [14, page 289] but it does not provide good estimates.
+                                    Vekua theory for the Helmholtz operator                                      15
+
+      Another way to prove interior estimates for the solutions of the homogeneous Helmholtz equation
+is to use the Green formula for the Laplacian in a ball, but this gives estimates that either involve the
+H 1 -norm of u on the right-hand side of the bound or give bad order in the domain diameter R.
+      A third way is to use the technique presented in Lemma 4.2.7 of [27] for the two-dimensional case.
+This method can be generalized only to three space dimensions, and does not provide estimates with
+only the L2 -norm of u on the right-hand side. On the other hand, it is possible to make the dependence
+of the bounding constants on ωR explicit. We will prove these interior estimates in Lemma 3.11.
+      A more general way is to use Theorem 8.17 of [17]. This holds in every space dimension with the
+desired norms and the desired order in R. The only shortcoming of this result is that the bounding
+constant still depends on the product ωR but this dependence is not explicit. We report this result in
+Theorem 3.10.
+      Summarizing: we are able to prove interior estimates for homogeneous Helmholtz solutions with
+sharp order in R in two fashions. Theorem 3.10 works in any space dimension and with only the
+L2 –norm on the right-hand side. Lemma 3.11 works only in low space dimensions and with different
+norms but the constant in front of the estimates is explicit in ωR. Both techniques, however, allow
+to prove the final best approximation results we are looking for with the same order and in the same
+norms.
+Theorem 3.10 (Interior estimates for Helmholtz solutions, version 12 ). For
+every N ≥ 2, let u ∈ H 1 (BR (x0 )) be a solution of the homogeneous Helmholtz equation. Then there
+exists a constant C > 0 depending only on the product ωR and the dimension N , such that
+                                                                    N
+                               kukL∞ (B R (x0 )) ≤ C(ωR, N ) R− 2 kuk0,BR (x0 ) .                              (36)
+                                         2
+
+
+Lemma 3.11 (Interior estimates for Helmholtz solutions, version 2). Let u ∈ H 1 (BR (x0 )) be a solution
+of the inhomogeneous Helmholtz equation
+                                                 −∆u − ω 2 u = f,
+with f ∈ H 1 (BR (x0 )). Then there exists a constant C > 0 depending only on the space dimension N
+such that
+                                            
+                 kukL∞ (B R (x0 )) ≤ C R−1 1 + ω 2 R2 kuk0,BR (x0 ) + R k∇uk0,BR (x0 )
+                                                          
+                                                                                                (37)
+                            2
+                                                        
+                                     +R2 kf k0,BR (x0 )           for N = 2,
+                                       N
+                                          
+              kukL∞ (B R (x0 )) ≤ C R− 2 (1 + ω 2 R2 ) (kuk0,BR (x0 ) + R k∇uk0,BR (x0 ) )      (38)
+                         2
+                                                                          
+                                  +R2 kf k0,BR (x0 ) + R3 k∇f k0,BR (x0 )     for N = 3, 4, 5,
+                                          N
+                                            
+              k∇ukL∞ (B R (x0 )) ≤ C R− 2 ω 2 R kuk0,BR (x0 ) + (1 + ω 2 R2 ) k∇uk0,BR (x0 )    (39)
+                           2
+                                                                            
+                                    +R kf k0,BR (x0 ) + R2 k∇f k0,BR (x0 )      for N = 2, 3.
+
+Remark 3.12. In the homogeneous case, Lemma 3.11 reads as follows. Let u ∈ H 1 (BR (x0 )) be a
+solution of the homogeneous Helmholtz equation. Then there exists a constant C > 0 depending only
+on the space dimension N such that for
+                 N = 2, 3, 4, 5 :
+                                             N
+                kukL∞ (B R (x0 )) ≤ C R− 2 (1 + ω 2 R2 ) (kuk0,BR (x0 ) + R k∇uk0,BR (x0 ) ),                  (40)
+                           2
+
+                      N = 2, 3 :
+
+2 This is exactly Theorem 8.17 of [17]; with that notation, for the homogeneous Helmholtz equation we have k(R) = 0,
+            √
+λ = 1, Λ = N ν = ω and p = 2 (q is not relevant for the homogeneous problem); see also [17], p. 178.
+16                                A. Moiola, R. Hiptmair and I. Perugia
+
+                                          N
+                                                                                                
+             k∇ukL∞ (B R (x0 )) ≤ C R− 2       ω 2 R kuk0,BR (x0 ) + (1 + ω 2 R2 ) k∇uk0,BR (x0 ) .   (41)
+                         2
+
+
+Proof of Lemma 3.11. It is enough to bound |u(x0 )| and |∇u(x0 )|, because for all x ∈ B R (x0 ) we can
+                                                                                         2
+repeat the proof using B R (x) instead of BR (x0 ) with the same constants. We can also fix x0 = 0.
+                         2
+     Let ϕ : R+ → [0, 1] be a smooth cut-off function such that
+
+                                                        |r| ≤ 41 ,
+                                               (
+                                                  1
+                                        ϕ(r) =
+                                                  0     |r| ≥ 43 ,
+
+and ϕR : RN → [0, 1], ϕR (x) := ϕ |x|
+                                      
+                                   R . Then
+                                                                     
+                             |x|   x                1      |x|   N − 1 ′ |x|
+            ∇ϕR (x) = ϕ′                , ∆ϕR (x) = 2 ϕ′′      +      ϕ      .
+                              R R|x|               R        R    R|x|     R
+We define the average of u and two auxiliary functions on BR :
+                                              1
+                                                 Z
+                                     u :=            u(y) dy,
+                                            |BR | BR
+
+                             g(x) := u(x) ϕR (x),       g(x) := (u(x) − u) ϕR (x);
+their Laplacians are:
+
+f˜(x) : = f˜1 (x) + f˜2 (x) + f˜3 (x) := −∆g(x)
+                                            
+                1 ′′ |x|  N − 1 ′ |x|                     x
+        =−         ϕ R +                ϕ R u(x) − 2ϕ′ |x|                 |x|  2
+                                                        R R|x| · ∇u(x) + ϕ R (ω u(x) + f (x)),
+                R2               R|x|
+f (x) : = f 1 (x) + f 2 (x) + f 3 (x) := −∆g(x)
+                                           
+                1 ′′ |x|  N − 1 ′ |x|                          x
+                                       ϕ R (u(x) − u) − 2ϕ′ |x|       · ∇u(x) + ϕ |x|
+                                                                                       2
+        =−       2
+                   ϕ R +                                     R                     R   (ω u(x) + f (x)).
+               R                R|x|                             R|x|
+
+     The fundamental solution formula for Poisson equation states that, if −∆a = b in RN , then
+                                                                1
+                                                          
+                                                           − 2π log |x|     N = 2,
+                    Z                                     
+                                                          
+             a(x) =     Φ(x − y) b(y) dy, with Φ(x) =                                          (42)
+                     RN                                         |x|2−N
+                                                                             N ≥ 3.
+                                                          
+                                                          
+                                                             N (N − 2)|B1 |
+                                                          
+
+The identity (42) holds for all b ∈ L2 (BR ), thanks to Theorem 9.9 of [17]. We notice that
+                                         1       x      1
+                        |∇Φ(x)| = −                 =         |x|1−N           ∀ N ≥ 2.
+                                       N |B1 | |x|N   N |B1 |
+
+
+     We start by bounding |u(0)| for N = 2. In this case, it is easy to see that, for all R > 0, we have
+                                                                π
+                                 Z
+                                                      2
+                                       log |x| − log R dx = R2 .                                    (43)
+                                   BR                           2
+We note that from the divergence theorem
+                    Z                 Z               Z
+                         ˜
+                         f (y) dy = −    ∆g(y) dy = −                  ∇g(s) · n ds = 0,
+                         BR                   BR                 ∂BR
+
+because g ≡ 0 in R2 \ B 43 R and, since f˜ = 0 outside B 43 R then f˜ has zero mean value in the whole R2 .
+                                           Vekua theory for the Helmholtz operator                                                                       17
+
+     We apply (42) with a = g and b = f˜; using the Cauchy–Schwarz inequality, the identity (43) and
+the fact that f˜ has zero mean value in R2 , we obtain:
+                                                                          r
+                                    1                                   1   π
+                                       Z
+                                                             ˜                R kf˜k0,B 3 R
+                                                           
+              |u(0)| = |g(0)| = −           log |y| − log R f (y) dy ≤
+                                   2π R2                               2π   2           4
+                                                                                   
+                                 1               1
+                     ≤ CN,ϕ R        kuk0,BR + k∇uk0,BR + ω 2 kuk0,BR + kf k0,BR ,
+                                 R2              R
+where the constant CN,ϕ depends only on N and ϕ; in the last step we have used the definition of f˜
+and the fact that ϕ′ ( |x|
+                        R ) = 0 in B R . The estimate (37) easily follows.
+                                                   4
+
+
+
+
+     Proving all the other bounds (on |u(0)| for N ≥ 2 and on |∇u(0)| for N ≥ 2) is more involved.
+We fix p, p′ > 1 such that p1 + p1′ = 1. For α > 0, we calculate
+                                                                             Z R                                        ! 1′
+                                                                   Z                                                      p
+                               α                                                          αp′ N −1
+                       k|y| kLp′ (BR ) =                                              r         r            dr dS
+                                                                    S N −1       0
+                                                                                                                                                        (44)
+                                                                                  p1′
+                                                                   |S N −1 |
+                                                               
+                                                                                               α+ pN′                               α+N − N
+                                                       =                                   R                 = CN,p′ ,α R                 p      ,
+                                                                   αp′ + N
+that holds if αp′ + N 6= 0, that is equivalent to (α + N )p 6= N , for every N ≥ 2. We compute also
+                                                  Z 3                    ! p1
+                                                                                      4R
+              kΦkLp (B 3 \B 1 ) = CN,p |S N −1 |                                           r(2−N )p rN −1 dr
+                           R           R                                             1
+                                                                                     4R
+                       4           4
+
+                                                                                               (2−N )p+N                           (2−N )p+N ! p1   (45)
+                                                                        1
+                                                                   N −1 p                 3                                     1
+                                           = CN,p |S                    |                   R                           −         R
+                                                                                          4                                     4
+                                                                             N
+                                           = CN,p R2−N + p ,
+for every p 6= NN−2 , N ≥ 3, and the analogue
+                                                                                                     Z 43 R                                     ! p1
+                                                                                          N −1                       (1−N )p        N −1
+                     k∇ΦkLp (B 3 \B 1 ) = CN,p                                       |S          |               r              r          dr
+                                           4
+                                               R
+                                                       4
+                                                           R                                             1
+                                                                                                         4R
+                                                                                                                                                        (46)
+                                                                                     1−N + N
+                                                               = CN,p R                    p         ,
+that holds for every p 6= NN−1 , N ≥ 2.
+      Then, for all ψ ∈ H01 (BR ), using scaling arguments, the continuity of the Sobolev embeddings
+H0 (B1 ) ֒→ Lp (B1 ) which hold provided that 2 ≤ p ≤ N2N
+  1
+                                                             −2 , if N ≥ 3, and 2 ≤ p < ∞, if N = 2
+(see [1, Th. 5.4,I,A-B]), and the Poincaré inequality, we obtain
+                                                   N                                                     N
+                    kψkLp (BR ) = R p kψ̂kLp (B1 ) ≤ CN,p R p kψ̂k1,B1
+                                                                   N                                             N          N
+                                                                                                                                                        (47)
+                                           ≤ CN,p R p k∇ψ̂k0,B1 ≤ CN,p R p +1− 2 k∇ψk0,BR .
+      Now we can estimate u in the case N ≥ 3. From the Hölder inequality for the pair of spaces
+Lp , Lp , p > 2 (thus, p′ < 2), and the fact that f˜1 ≡ f˜2 ≡ 0 in B 41 R (see the definition of f˜), we can
+  ′
+
+
+write
+                                 Z
+              |u(0)| = |g(0)| =      Φ(x)f˜(x) dx
+                                               RN
+                    ≤ kΦkLp (B 3 \B 1 ) kf˜1 + f˜2 kLp′ (B 3 \B 1 ) + kΦkLp′ (BR ) kf˜3 kLp (BR ) .
+                                               R           R                                    R            R
+                                           4           4                                    4            4
+18                                   A. Moiola, R. Hiptmair and I. Perugia
+
+                                                                                                                      ′
+Using (45) to bound the Lp -norm of Φ, the continuity of the embedding of Lp (B 34 R \ B 14 R ) into
+                                                                    1
+                                                                      −1
+L2 (B 3 \ B 1 ) (recall that 1 < p′ < 2) with constant |B 3 \ B 1 | p′ 2 for the norm of f˜1 + f˜2 , the
+     4R      4R                                                                           4R         4R
+                                                                                                                           ′
+definition (42) of Φ and (44) with α = 2 − N , which requires p > N2 , to bound the Lp -norm of Φ, and
+finally (47)which requires 2 ≤ p ≤ N2N                           ˜              ˜      1
+                                     −2 , to bound the norm of f3 (recall that f3 ∈ H0 (BR )), we have
+                                             1
+                             N                   − 12                                                        N   N    N
+      |u(0)| ≤ CN,p R2−N + p |B 43 R | p′                 f˜1 + f˜2                               + CN,p R2− p R p +1− 2       ∇f˜3
+                                                                      0,B 3 R \B 1 R                                                  0,BR
+                                                                              4           4
+
+
+Finally, using the definitions of the f˜i ’s, |∇ϕR | ≤ R1
+                                                          Cϕ and p1 + p1′ = 1 we obtain
+                                                                  
+                 2−N + N     N
+                               ′− 2
+                                   N    1             1
+|u(0)| ≤CN,p,ϕ R         p R p             kuk0,BR + k∇uk0,BR
+                                        R2            R
+                                                                                       
+                        N
+                     3− 2       2                            1 2              1
+          + CN,p,ϕ R         ω k∇uk0,BR + k∇f k0,BR + ω kuk0,BR + kf k0,BR
+                                                             R               R
+                                                                                         
+                  −N
+       ≤CN,p,ϕ R 2 (1 + ω R ) kuk0,BR + R (1 + ω R ) k∇uk0,BR + R2 kf k0,BR + R3 k∇f k0,BR .
+                                 2   2                     2  2
+
+
+The previous argument for bounding |u(0)| requires that there exists p such that N2 < p ≤ N2N    −2 ,
+which is possible only if N < 6; this is the reason of the upper bound on the space dimension in the
+statement.
+
+
+     In order to conclude this proof, we have to estimate |∇u(0)|. We use the same technique as
+before, after differentiating the relation (42) with a = g and b = f . For every N ≥ 2, thanks to (46),
+                      ′
+the embedding of Lp (B 34 R \ B 14 R ) into L2 (B 43 R \ B 14 R ), (44) with α = 1 − N and (47), that require
+N < p ≤ N2N −2 , we have
+                             Z
+     |∇u(0)| = |∇g(0)| =         ∇Φ(x)f (x) dx
+                                RN
+              ≤ k∇ΦkLp (B 3 \B 1 ) kf 1 + f 2 kLp′ (B 3 \B 1 ) + k∇ΦkLp′ (BR ) kf 3 kLp (BR )
+                                R        R                                R           R
+                            4        4                                4           4
+                                                1
+                         1−N + N                   − 12                                         N   N    N
+              ≤ CN,p R         p    |B 43 R |   p′        kf 1 + f 2 k0,B 3 R \B 1 R + CN,p R1− p R p +1− 2 k∇f˜3 k0,BR .
+                                                                                  4           4
+
+
+By using the Poincaré-Wirtinger inequality, whose constant scales with R, to bound ku − uk0,BR , we
+obtain
+                           N
+                                                                
+    |∇u(0)| ≤ CN,p,ϕ R−1− 2 R−2 ku − uk0,BR + R−1 k∇uk0,BR
+                            N
+                                                                        
+              + CN,p,ϕ R2− 2 R−1 ω 2 u + f 0,B + ∇(ω 2 u + f ) 0,B
+                                                 R                     R
+                                                                                            
+                       −N
+            ≤ CN,p,ϕ R 2 ω R kuk0,BR + (1 + ω R ) k∇uk0,BR + R kf k0,BR + R2 k∇f k0,BR ,
+                              2                   2  2
+
+
+The requirement that there exists p such that N < p ≤ N2N
+                                                        −2 can be satisfied only if N < 4.                                                   
+
+     Lemma 3.11 is the only result in this section which we are not able to generalize to all the space
+dimensions N ≥ 2. This is because in its proof we make use of a pair of conjugate exponents p and
+p′ such that the fundamental solution Φ of the Laplace equation (together with its gradient) belongs
+      ′
+to Lp (BR ) and, at the same time, H 1 (BR ) is continuously embedded in Lp (BR ). This requirement
+yields the upper bounds on the space dimension we have required in the statement of Lemma 3.11.
+
+
+     Combining the results of the previous lemmas, we can now prove Theorem 3.1.
+                                 Vekua theory for the Helmholtz operator                                                                19
+
+Proof of Theorem 3.1. We start by proving the continuity bound (14) for V1 . For every j ∈ N, N ≥ 2,
+φ ∈ Hj (D), inserting (29) and (31) into (20) with ξ = 1, we have
+                                                       j
+                         "
+                               2
+                                                       X                        2
+            |V1 [φ]|j,D ≤ 2 |φ|j,D + 2(1 + j)3N −2 e2j   ω 2(j−k) j − k + (ωh)2
+                                                                          k=0
+                                N −1                                                                                      !# 21
+                                2                ρ 2k+1 |D| X                                                2
+                                          2                                                            β
+                          ·            |φ|k,D +                                                      D φ       L∞ (B ρh )
+                                                                                                                                    .
+                                ρ                 2      2k + 1                                                       2
+                                                                                            |β|=k
+
+Then, using the interior estimates (33), we get
+                                                                       " j                                               # 12
+                               3
+                                                                                                        2k+1 |D|       2
+                                                                       X
+    |V1 [φ]|j,D ≤ CN (1 + j)   2 N −1+1   e   j
+                                                  1 + (ωh)        2
+                                                                                 ω   2(j−k)
+                                                                                               ρ 1−N
+                                                                                                     +ρ             |φ|k,D
+                                                                                                            (ρh)N
+                                                                          k=0
+                       1−N            3
+                              (1 + j) 2 N ej 1 + (ωh)2 kφkj,ω,D ,
+                                                      
+               ≤ CN ρ 2
+by the definition of weighted Sobolev norms (2), and because |D| ≤ hN and ρ < 1. The constant CN
+depends only on the dimension N of the space. Passing from the seminorms to the complete Sobolev
+norms gives an extra coefficient (1 + j)1/2 and the bound (14) follows.
+
+     In order to prove the continuity bound (15) for V2 , we proceed similarly. For every j ∈ N, N ≥ 2,
+u ∈ Hωj (D), inserting (30) and (31) into (20) with ξ = 2, we have
+                                                 j
+                   "
+                         2                                              3
+                                                 X
+      |V2 [u]|j,D ≤ 2 |u|j,D + 2(1 + j)3N −2 e2j   ω 2(j−k) (1 + ωh)2 e 2 (1−ρ)ωh
+                                                             k=0
+                        N −1                                                                                   !# 21
+                        2                ρ 2k+1 |D| X                                             2
+                                  2
+                   ·           |u|k,D +                                                     Dβ u    L∞ (B ρh )
+                        ρ                 2      2k + 1                                                    2
+                                                                                 |β|=k
+                                                                      "   j                                        # 12
+                (36)                                                                                   |D|
+                                                      3                                                          2
+                                                                          X
+                 ≤ C(N, ωh, ωρh) (1 + j)              2 N −1     ej             ω 2(j−k) ρ1−N + ρ2k+1         |u|k,D
+                                                                                                      (ρh)N
+                                                                          k=0
+                                              3
+                ≤ C(N, ωh, ρ) (1 + j)         2 N −1     j
+                                                        e kukj,ω,D .
+Again, passing from the seminorms to the complete Sobolev norms gives an extra coefficient (1 + j)1/2
+and the bound (15) follows.
+
+     Now we proceed by proving the bounds (16), (17) and (19) for V2 with constants depending only
+on N .
+     For the continuity bound (16) for the V2 operator from H 1 (D) to L2 (D), we repeat the same
+reasoning as above. If u ∈ Hω1 (D), N = 2, . . . , 5, using the definition of V2 , (25), (31) and (40), we
+have
+                         "                                 Z 1Z                 # 21
+                                2           2                            2
+            kV2 [u]k0,D ≤ 2 kuk0,D + 2 kM2 kL∞ (D×[0,1])          |u(tx)| dx dt
+                                                                                  0     D
+                          "                                 2
+                                                                     2   N −1
+                                                      (ωh) 1 (1−ρ)ωh       2
+                        ≤ 2 kuk20,D + 2                   e 2                     kuk20,D
+                                                        4                  ρ
+                                                                               # 1
+                                                                              2 2
+                               
+                           ρ          −N             2
+                                                       
+                         + |D| CN (ρh) 2 1 + (ωρh)       kuk0,D + ρh k∇uk0,D
+                           2
+                             1−N          1
+                        ≤CN ρ 2 1 + (ωh)4 e 2 (1−ρ)ωh kuk0,D + ρh k∇uk0,D ,
+                                                                           
+20                                      A. Moiola, R. Hiptmair and I. Perugia
+
+which immediately gives (16).
+     Let us now prove (17). To this end, given a multi-index β ∈ NN , we need to bound Dβ u L∞ (B                                            .
+                                                                                                                                      ρh )
+                                                                                                                                       2
+If |β| = 0, for N = 2, 3, 4, 5, we simply use (40) and get
+                  Dβ u L∞ (B              = kukL∞ (B ρh )                                                                             (48)
+                                   ρh )
+                                    2                     2
+                                                     N
+                                                                                          
+                                          ≤ CN (ρh)− 2 (1 + ω 2 ρ2 h2 ) kuk0,D + ρh k∇uk0,D .
+
+If |β| = j ≥ 1, we note that there exists another multi-index α ∈ NN of length |α| = j − 1, such that
+for N = 2, 3 and u ∈ Hωj (D) it holds
+              Dβ u L∞ (B          ≤ k∇Dα ukL∞ (B ρh )                                                                                 (49)
+                           ρh )
+                            2                     2
+                                                                                   
+                                           −N
+                                  ≤ CN (ρh) 2 ω ρh kDα uk0,D + 1 + (ωρh)2 k∇Dα uk0,D ,
+                                                 2
+                                                                         
+
+thanks to (41). Notice that the restriction to N = 2, 3 in this proof is due to the use of (41). Again,
+inserting (30) and (31) into (20) with ξ = 2 gives
+                                                         j
+                             "
+                                  2                                              3
+                                                        X
+             |V2 [u]|j,D ≤ CN |u|j,D + (1 + j)3N −2 e2j     ω 2(j−k) (1 + ωh)2 e 2 (1−ρ)ωh
+                                                                               k=0
+                                                                                                       # 21
+                                   2
+                                                   X                                      2
+                         · ρ1−N |u|k,D + ρ2k+1 |D|                                 Dβ u   L∞ (B ρh )
+                                                                      |β|=k                        2
+
+                                              3                                3
+                       ≤ CN (1 + j)           2 N −1
+                                         ej (1 + ωh) e                         4 (1−ρ)ωh
+
+                          " j                                                                                            # 21
+                                                                                                             2
+                              ω 2(j−k) ρ1−N |u|2k,D + ρ2k+1 |D|
+                           X                                    X
+                                                                                                        β
+                        ·                                                                              D u L∞ (B                  ,
+                                                                                                                   ρh )
+                              k=0                                                          |β|=k                    2
+
+
+and thus, as a consequence of (48) and (49), we obtain
+                                              3                                3
+           |V2 [u]|j,D ≤ CN (1 + j) 2 N −1 ej (1 + ωh) e 4 (1−ρ)ωh
+                        "         
+                                               |D|                              2 
+                          2j 1−N        2                2 2 2 2
+                       · ω ρ         kuk0,D + N (1 + ω ρ h ) kuk0,D + ρh k∇uk0,D
+                                               h
+                             j                  
+                            X                       2                  |D|
+                          +     ω 2(j−k) 1−N
+                                         ρ       |u|k,D + ρ2k NN+k−1
+                                                                   −1   hN
+                            k=1
+                                                                             #1
+                                                                        2  2
+                                    2                       2 2 2
+                               · ω ρh |u|k−1,D + (1 + ω ρ h ) |u|k,D
+
+                                              3          1−N                          3
+                      ≤ CN (1 + j) 2 N −1 ρ 2 ej (1 + ωh) e 4 (1−ρ)ωh
+                       "
+                                                              2
+                      · ω 2j (1 + ω 2 h2 )2 kuk0,D + h k∇uk0,D
+
+                                  j
+                                                                                                                               # 12
+                                  X                                                                                      2
+                                            2(j−k)             N −1        2                                2 2
+                            +           ω            (1 + k)              ω h |u|k−1,D + (1 + ω h ) |u|k,D
+                                  k=1
+                                                     3   1−N                          3
+                      ≤ CN (1 + j)2N − 2 ρ 2 ej (1 + ωh) e 4 (1−ρ)ωh
+                       "
+                                  2        2                             2
+                      · 1 + (ωh)2 ω 2j kuk0,D + (ωh)2 + (ωh)6 ω 2(j−1) |u|1,D
+                                                                  
+                              Vekua theory for the Helmholtz operator                                                 21
+
+                                 j                                                   j
+                                                                                                               # 21
+                                                     2                           2 2               2
+                                 X                                                 X
+                       + (ωh)2         ω 2(j−k+1) |u|k−1,D +             1 + (ωh)      ω 2(j−k) |u|k,D
+                                 k=1                                                         k=1
+                                                     1−N
+                                       2N − 32                 j          4           3
+                                                                                      4 (1−ρ)ωh
+                                                                              
+                     ≤ CN (1 + j)                ρ    2    e       1 + (ωh)       e               kukj,ω,D ,
+where the binomial coefficient comes from the number of the multi-indices |β| = k and is bounded by
+(21). As before, passing from the seminorms to the complete Sobolev norms gives an extra coefficient
+(1 + j)1/2 and the bound (17) follows.
+      Finally, we prove the continuity of V1 and V2 in the L∞ -norm stated in (18), (19). Thanks to the
+definition of V1 and V2 , the bounds (22) and (25), we have
+                                                               
+                       kV1 [φ]kL∞ (D) ≤ 1 + kM1 kL∞ (D×[0,1]) kφkL∞ (D)
+                                                         2 
+                                               (1 − ρ)ωh
+                                        
+                                      ≤ 1+                     kφkL∞ (D) ,
+                                                    4
+                                                         2
+                                               (1 − ρ)ωh
+                                                                       
+                                                              1
+                                                                (1−ρ)ωh
+                       kV2 [u]kL∞ (D) ≤ 1 +                 e 2           kukL∞ (D) ,
+                                                    4
+that holds for every φ, u ∈ L∞ (D) and for every N ≥ 2. This proves (18) and (19), the proof of
+Theorem 3.1 is complete.                                                                     
+
+
+4. Generalized Harmonic Polynomials
+Vekua’s theory can be used to derive approximation estimates for the solutions of the homogeneous
+Helmholtz equation by using finite dimensional spaces of particular functions, the generalized harmonic
+polynomials, for instance.
+Definition 4.1. A function u ∈ C(D) is called a generalized harmonic polynomial of degree L if its
+inverse Vekua transform V2 [u] is a harmonic polynomial of degree L.
+      Thanks to the results of the previous sections, the generalized harmonic polynomials are solutions
+of the homogeneous Helmholtz equation with wavenumber ω and belong to H k (D) for every k ∈ N,
+so they are also in C ∞ (D).
+      Let u be a solution to the homogeneous Helmholtz equation in D, and let PL be an approximation
+of the harmonic function V2 [u] in the space of harmonic polynomials of degree at most L in a suitable
+Sobolev norm, for which an estimate of the approximation error is available. Then, using the continuity
+of V1 and V2 given by (14) and (17), respectively, one can derive an approximation estimate for
+u − V1 [PL ] (V1 [PL ] is a generalized harmonic polynomial) in a suitable ω–weighted Sobolev norm (see
+Chapter 2 of [21]). This also implies that, if D is such that the harmonic polynomials are dense in
+Hk (D) for some k, then the generalized harmonic polynomials are dense in Hωk (D).
+      In the next section, we show that the generalized harmonic polynomials in 2D and 3D are circular
+and spherical waves, respectively.
+4.1. Generalized Harmonic Polynomials in 2D and 3D
+In order to explicitly write the generalized harmonic polynomials, we prove the following lemma.
+Lemma 4.2. If φ ∈ C(D) is an l-homogeneous function with l ∈ R, l > − N2 , i.e., there exists g ∈
+L2 (S N −1 ) such that                      x
+                                   φ(x) = g       |x|l     ∀ x ∈ D,
+                                             |x|
+then its Vekua transform is
+                                     l+ N2 −1  
+                                N 2                 x      N
+               V1 [φ](x) = Γ l +                 g      |x|1− 2 Jl+ N −1 (ω|x|) ∀ x ∈ D.      (50)
+                                 2    ω             |x|             2
+22                                   A. Moiola, R. Hiptmair and I. Perugia
+                               R1
+Proof. Using the Beta integral 0 ta (1 − t)b dt = Γ(a+1)    Γ(b+1)
+                                                      Γ(a+b+2) , a, b > −1, we can directly compute the
+Vekua transform from the definition of V1 :
+                          x         Z 1  
+                                  l           x
+            V1 [φ](x) = g      |x| +      g         (|x|t)l M1 (x, t) dt
+                           |x|         0     |x|
+                          x           Z 1                 
+                      =g       |x|l 1 +      tl M1 (x, t) dt
+                           |x|            0
+                                                                          2j+2            
+                                                                   j ω|x|                j
+                          x            Z 1
+                                                  N
+                                                        X    (−1)       2         (1 − t)
+                      =g       |x|l 1 −      tl+ 2 −1                                     dt
+                                                                                            
+                           |x|             0                          j!  (j + 1)!
+                                                                     j≥0
+                                                                         2j+2
+                                                                                        
+                                                                     ω|x|   N
+                          x                   X (−1)j             Γ 2 l + 2   Γ(j + 1)
+                      =g        |x|l 1 −
+                                                                                    
+                           |x|                      j! (j + 1)!
+                                                                                         
+                                                                            N
+                                            j≥0                     Γ l+ 2 +j+1
+                                                                2k               
+                                                           k ω|x|
+                      k=j+1
+                               x              X    (−1)       2
+                                                                              N 
+                        = g          |x|l 1 +                        Γ l+
+                                                        
+                               |x|                                              2
+                                                                                    
+                                                              N
+                                                k≥1 k! Γ l + 2 + k
+                                                       2k
+                                                   ω|x|
+                         x         X (−1)k 2                     N
+                      =g        |x|l                       Γ l+
+                           |x|            k! Γ l + N + k            2
+                                        k≥0               2
+                                                                          2k+l+ N2 −1
+                                                   l+ N2 −1 X (−1)k ω|x|
+                           N      x        N   2                    2
+                      =Γ l+     g         |x|1− 2                               
+                            2       |x|            ω              k! Γ l + N + k    k≥0      2
+                                    l+ N2 −1  
+                             N 2                   x         N
+                     =Γ l+                      g        |x|1− 2 Jl+ N −1 (ω|x|).
+                               2     ω              |x|              2
+
+                                                                             R1   N
+The condition l > − N2 is necessary to ensure a finite value of the integral 0 tl+ 2 −1 (1 − t)j dt.     
+     As a consequence, the general (non homogeneous) harmonic polynomial of degree L and its
+Vekua transform can be written, in terms of spherical harmonics Yl,m (see [2, 33]) and hyperspherical
+Bessel functions jlN (see the Appendix), by
+                                                L n(N,l)
+                                                X  X                                x 
+                                     P (x) =                  al,m |x|l Yl,m             ,             (51)
+                                                                                     |x|
+                                                l=0 m=1
+
+                                     L n(N,l)         l+ N2 −1
+                              1− N
+                                     X  X               2              x 
+                                                al,m Γ l+ N2
+                                                                     
+             V1 [P ](x) = |x|    2                               Yl,m        J N (ω|x|)
+                                                       ω                 |x| l+ 2 −1
+                                 l=0 m=1
+                                                   2 l
+                 2 N2 −1 PL Pn(N,l) al,m Γ l + N               x
+                                                                    N
+                            l=0   m=1            2   ω    Yl,m |x|   jl (ω|x|), N even,
+             =       N −1 P
+                            L     n(N,l)                l                                              (52)
+                  2 √2                          N   2          x
+                                                                     jlN (ω|x|), N odd.
+                                P                                
+                       π    l=0   m=1 al,m Γ l + 2   ω    Yl,m |x|
+
+If N = 2, identifying R2 = C and using the complex variable z = reiψ , using directly (50), we have
+                                                L
+                                                X
+                                      P (z) =          al r|l| eilψ ,                                  (53)
+                                                l=−L
+                                                L                 |l|
+                                                X                 2
+                                V1 [P ](z) =           al |l|!          eilψ J|l| (ωr).                (54)
+                                                                  ω
+                                                l=−L
+                                 Vekua theory for the Helmholtz operator                                         23
+
+If N = 3, we use the definition of spherical Bessel function (67) to get
+                                 L X
+                                 X l                         x 
+                      P (x) =               al,m |x|l Yl,m                ,                                     (55)
+                                                                  |x|
+                                 l=0 m=−l
+                                  L l               l
+                               2 X X            3 2        x 
+                 V1 [P ](x) = √       al,m Γ l +        Yl,m      jl (ω|x|)                                     (56)
+                                π                2  ω         |x|
+                                    l=0 m=−l
+                                 L X
+                                   l                                         l
+                                 X                  (2l + 1)!            1                x 
+                             =              al,m                                   Yl,m          jl (ω|x|),
+                                                        l!              2ω                 |x|
+                                 l=0 m=−l
+
+where {Yl,m }m=−l,...,l are a basis of spherical harmonics of order l, and we have used Γ(l + 32 ) =
+√                                                              √
+ π (2l+1)!                                               1
+ 22l+1 l! , which follows from Γ(s + 1) = s Γ(s) and Γ( 2 ) =    π. This means that the generalized
+harmonic polynomials in 2D and 3D are the well-known circular and spherical waves, respectively.
+
+4.2. Generalized Harmonic Polynomials as Herglotz Functions
+In this section, we define an important family of solutions of the homogeneous Helmholtz equation: the
+Herglotz functions (see [13, Def. 3.14]), and prove that the generalized harmonic polynomials belong
+to this class. This result can be used to prove approximation properties of homogeneous Helmholtz
+solutions by plane waves, as in [27, Prop. 8.4.14].
+Definition 4.3. Given a function g ∈ L2 (S N −1 ) we define the Herglotz function wg with Herglotz
+kernel g and wavenumber ω as the the function in C ∞ (RN ) defined by
+                                  Z
+                         wg (x) =      g(d) eiωx·d dσ(d)          x ∈ RN .                    (57)
+                                       S N −1
+
+      The Herglotz functions are entire solutions of the homogeneous Helmholtz equation; it is known
+that they are dense in Hωk (D) with respect to the H k (D)-norm or the C ∞ (D) topology, whenever D
+is a C k−1,1 domain; the proof is given in Theorem 2 of [38]. As already mentioned, if D is such that
+the harmonic polynomials are dense in Hk (D), then the generalized harmonic polynomials, which are
+Herglotz functions, are dense in Hωk (D). This means that, for k ≥ 2, we generalize the result of [38]
+to weaker assumptions on the domain D (see Section 1.3.1 and Theorem 2.2.1 of [21] for details).
+Lemma 4.4. Let P be a harmonic polynomial of degree L ∈ N in R2 or RN , N ≥ 3, defined as in (53)
+or in (51), respectively. Then the corresponding generalized harmonic polynomial V1 [P ] is a Herglotz
+function wg with Herglotz kernel
+                       L           |l|
+                      X      |l|!   2
+             g(θ) =       al             eilθ                                    N = 2,
+                             2π iω
+                     l=−L
+                                           
+                     XL n(N,l)
+                          X         Γ l + N2  2 l
+             g(d) =            al,m      N          Yl,m (d)                     N ≥ 3.
+                          m=1          2π2     iω
+                    l=0
+
+Proof. We write the Jacobi-Anger expansions combined with the addition theorem for (orthonormal)
+spherical harmonics, in two and N dimensions, see [2, 13, 33]:
+                         X
+             eit cos θ =   il Jl (t) eilθ                  ∀ θ, t ∈ R,                      (58)
+                       l∈Z
+                                                                 n(N,l)
+                                             X                    X
+              eirξ·η = (N − 2)!! |S N −1 |          il jlN (r)                Yl,m (ξ)Yl,m (η)                  (59)
+                                              l≥0                m=1
+
+                                                                              ∀ ξ, η ∈ S N −1 , r ≥ 0, N ≥ 3.
+24                                         A. Moiola, R. Hiptmair and I. Perugia
+
+These series converge absolutely and uniformly on compact subsets of RN . Now we only have to use
+these formulas to verify that the Herglotz functions with the kernels written above correspond to (54)
+and (52), respectively.
+     In two space dimensions with the polar coordinates z = r eiψ we have
+                            Z 2π X L           |l|
+                                         |l|!   2
+                   wg (z) =           al             eilθ eiωr(cos ψ,sin ψ)·(cos θ,sin θ) dθ
+                             0           2π    iω
+                                           l=−L
+                                   L                            |l| Z 2π
+                                   X            |l|!         2
+                              =            al                                         eilθ eiωr cos(ψ−θ) dθ
+                                                2π          iω            0
+                                  l=−L
+                                      L                            |l| Z 2π
+                              (58)    X            |l|!         2                              X        ′                   ′
+                               =              al                                        eilθ           il Jl′ (ωr) eil (ψ−θ) dθ
+                                                   2π          iω             0
+                                     l=−L                                                      l′ ∈Z
+                                   L                                    |l|                                   Z 2π
+                                   X        X           |l|!         2                 ′                                        ′
+                              =                    al                                 il Jl′ (ωr) eilψ                   ei(l−l )θ dθ
+                                                        2π          iω                                           0
+                                  l=−L l′ ∈Z
+                                      L                |l|
+                              (61)    X                2                                                (54)
+                               =              al |l|!        J|l| (ωr) eilψ                                 =        V1 [P ](z),
+                                                       ω
+                                     l=−L
+                                                                  R 2π       ′
+where in the second last step we have used the identity 0 ei(l−l )θ dθ = 2π δl,l′ . In the previous
+chain of equalities, we could exchange the order of summation and integration because the serie in l′
+converges uniformly and absolutely in [0, 2π], thanks to (63).                            R
+      In higher space dimensions, we use the orthonormality of the spherical harmonics S N −1 Yl,m Yl′ ,m′
+= δl,l′ δm,m′ :
+                                                           
+                          Z       XL n(N,l)
+                                      X          Γ l + N2  2 l
+                wg (x) =                    al,m        N           Yl,m (d) eiωx·d dσ(d)
+                           S N −1 l=0 m=1           2π 2       iω
+                                                           
+                                   L n(N,l)               N
+                     (59)
+                          Z       X   X          Γ   l +  2
+                                                               l
+                                                                2
+                      =                     al,m        N           Yl,m (d)
+                           S N −1
+                                      m=1           2π  2      iω
+                                     l=0
+                                  n(N,l′ )                                                                       x
+                            X X                                                   ′
+                        ·                    (N − 2)!! |S N −1 | il jlN′ (ω|x|) Yl′ ,m′                                     Yl′ ,m′ (d) dσ(d)
+                                                                                                                     |x|
+                            l′ ≥0 m′ =1
+                                   L n(N,l)                 l
+                        (N − 2)!! X X                   N 2         x
+                    =                       a l,m Γ  l +        Yl,m      jlN (ω|x|)
+                         Γ N2
+                              
+                                                         2  ω         |x|
+                                  l=0 m=1
+                 (52), (68)
+                    =         V1 [P ](x),
+                                                                                                                     N          N
+where in the second last step we have used the formula |S N −1 | = 2π 2 /Γ
+                                                                                                                                    
+                                                                                                                                2    .          
+      Lemma 4.4 also gives an easy formula to compute the Vekua transform of any Herglotz function
+wg , given the expansion of its kernel g in harmonics.
+
+
+Appendix A. Bessel Functions
+We denote the usual Bessel functions of the first kind by Jν (z) and the spherical Bessel functions of
+the first kind by jν (z). The first ones are defined, for every ν, z ∈ C, as
+                                             ∞
+                                            X        (−1)t      z 2t+ν
+                                   Jν (z) =                              ,                        (60)
+                                            t=0
+                                                t! Γ(t + ν + 1) 2
+                                  Vekua theory for the Helmholtz operator                                25
+
+where Γ is the gamma function. When ν ∈      / Z and z belongs to the segment [−∞, 0], Jν (z) is not
+single-valued. When ν ∈ Z, Jν is an entire function.
+      We list some properties of these functions (references can be found in [26, 37]):
+                  J−k (z) = (−1)k Jk (z)                                           ∀ k ∈ Z,            (61)
+                                            
+                Im Jk (t) = 0,     Re Jk (it) = 0                                  ∀ k ∈ Z, t ∈ R,
+                   |Jk (t)| ≤ 1                                                    ∀ k ∈ Z, t ∈ R,     (62)
+                                  | Im z|
+                                               ν
+                               e        |z|                                                1
+                   |Jν (z)| ≤                                                      ∀ ν > − , z ∈ C,    (63)
+                             Γ(ν + 1) 2                                                    2
+                    J0 (0) = 1,      Jk (0) = 0                                    ∀ k ∈ Z \ {0},
+                   ∂          1
+                      Jν (z) = (Jν−1 (z) − Jν+1 (z)) ,                                                 (64)
+                  ∂z          2
+           ∂
+                 z k Jk (z) = z k Jk−1 (z),
+                           
+           ∂z
+                  ∂                         ∂
+                      J0 (z) = −J1 (z),        (zJ1 (z)) = zJ0 (z),                                    (65)
+                  ∂z                       ∂z
+                                   l
+                 ∂l
+                                             
+                                1 X       m   l
+                    l
+                      J k (z) =  l
+                                      (−1)       J2m−l+k (z).                                          (66)
+                 ∂z             2 m=0         m
+The last equality can be easily proved by induction from (64).
+     The spherical Bessel functions are defined as
+                                                  r
+                                                       π
+                                         jν (z) =        J 1 (z).                                   (67)
+                                                     2z ν+ 2
+These functions are a particular case of the so-called hyperspherical Bessel functions (see [2] p. 52):
+                       ∞
+                                                         (     N
+             N
+                     X            (−1)t z 2t+k             z 1− 2 Jk+ N −1 (z),      N even,
+            jk (z) =                                    = p π 1− N 2
+                      t=0
+                          (2t)!! (N + 2t  + 2k  − 2)!!        2 z
+                                                                    2  Jk+ N −1 (z), N odd,
+                                                                               2
+
+                             Jk (z) = jk2 (z),                 jk (z) = jk3 (z).
+The above equality is proved using (60) and
+                                                             Γ m + 32 2m+1
+                                                                      
+                                   m
+                      (2m)!! = 2 m!,            (2m + 1)!! =      √        ,       m ∈ N.              (68)
+                                                                     π
+
+References
+ [1] R. Adams, Sobolev spaces, Pure and Applied Mathematics, Academic Press, 1975.
+ [2] J. Avery, Hyperspherical Harmonics: applications in quantum theory, Reidel texts in the mathematical
+     sciences, Kluwer Academic Publishers, 1989.
+ [3] S. Axler, P. Bourdon, and W. Ramey, Harmonic function theory, Graduate Texts in Mathematics,
+     Springer-Verlag, New York, 2001.
+ [4] I. Babuška and J. Melenk, The partition of unity method, Int. J. Numer. Methods Eng., 40 (1997),
+     pp. 727–758.
+ [5] A. H. Barnett and T. Betcke, Stability and convergence of the method of fundamental solutions for
+     Helmholtz problems on analytic domains, J. Comput. Phys., 227 (2008), pp. 7003–7026.
+ [6]       , An exponentially convergent nonpolynomial finite element method for time-harmonic scattering
+     from polygons, SIAM J. Sci. Comput., 32 (2010), pp. 1417–1441.
+ [7] T. Betcke, Numerical computation of eigenfunctions of planar regions, PhD thesis, University of Oxford,
+     2005.
+ [8] O. Cessenat and B. Després, Application of an ultra weak variational formulation of elliptic PDEs to
+     the two-dimensional Helmholtz equation, SIAM J. Numer. Anal., 35 (1998), pp. 255–299.
+26                                 A. Moiola, R. Hiptmair and I. Perugia
+
+ [9] A. Charalambopoulos and G. Dassios, On the Vekua pair in spheroidal geometry and its role in
+     solving boundary value problems, Appl. Anal., 81 (2002), pp. 85–113.
+[10] D. Colton, Bergman operators for elliptic equations in three independent variables, Bull. Amer. Math.
+     Soc., 77 (1971), pp. 752–756.
+[11]        , Integral operators for elliptic equations in three independent variables. I, Applicable Anal., 4
+     (1974/75), pp. 77–95.
+[12]        , Integral operators for elliptic equations in three independent variables. II, Applicable Anal., 4
+     (1974/75), pp. 283–295.
+[13] D. Colton and R. Kress, Inverse Acoustic and Electromagnetic Scattering Theory, vol. 93 of Applied
+     Mathematical Sciences, Springer, Heidelberg, 2nd ed., 1998.
+[14] R. Courant and D. Hilbert, Methods of mathematical physics. Volume II: partial differential equations,
+     Interscience Publishers, 1962.
+[15] S. C. Eisenstat, On the rate of convergence of the Bergman-Vekua method for the numerical solution of
+     elliptic boundary value problems, SIAM J. Numer. Anal., 11 (1974), pp. 654–680.
+[16] C. Farhat, I.Harari, and L. Franca, The discontinuous enrichment method, Comput. Methods Appl.
+     Mech. Eng., 190 (2001), pp. 6455–6479.
+[17] D. Gilbarg and N. Trudinger, Elliptic Partial Differential Equations of Second Order, Classics in
+     Mathematics, Springer-Verlag, 2nd ed., 1983.
+[18] R. P. Gilbert and C. Y. Lo, On the approximation of solutions of elliptic partial differential equations
+     in two and three dimensions, SIAM J. Math. Anal., 2 (1971), pp. 17–30.
+[19] C. Gittelson, R. Hiptmair, and I. Perugia, Plane wave discontinuous Galerkin methods: analysis of
+     the h-version, M2AN Math. Model. Numer. Anal., 43 (2009), pp. 297–332.
+[20] P. Henrici, A survey of I. N. Vekua’s theory of elliptic partial differential equations with analytic coeffi-
+     cients, Z. Angew. Math. Phys., 8 (1957), pp. 169–202.
+[21] R. Hiptmair, A. Moiola, and I. Perugia, Approximation by plane waves, Preprint 2009-27, SAM
+     Report, ETH Zürich, Switzerland, 2009.
+[22]        , Plane wave discontinuous Galerkin methods for the 2D Helmholtz equation: analysis of the p-
+     version, SIAM J. Numer. Anal., 49 (2011), pp. 264–284.
+[23] N. T. Hop, Some extensions of I. N. Vekua’s method in higher dimensions. I. Integral representation of
+     solutions of an elliptic system. Properties of solutions, Math. Nachr., 130 (1987), pp. 17–34.
+[24]        , Some extensions of I. N. Vekua’s method in higher dimensions. II. Boundary value problems, Math.
+     Nachr., 130 (1987), pp. 35–46.
+[25] M. Ikehata, Probe method and a Carleman function, Inverse Problems, 23 (2007), pp. 1871–1894.
+[26] N. Lebedev, Special functions and their applications, Prentice-Hall, Englewood Cliffs, N.J., 1965.
+[27] J. Melenk, On Generalized Finite Element Methods, PhD thesis, University of Maryland, 1995.
+[28]        , Operator adapted spectral element methods I: harmonic and generalized harmonic polynomials,
+     Numer. Math., 84 (1999), pp. 35–69.
+[29] J. Melenk and I. Babuška, Approximation with harmonic and generalized harmonic polinomials in the
+     partition of unit method, Comput. Assist. Mech. Eng. Sci., 4 (1997), pp. 607–632.
+[30] A. Moiola, Approximation properties of plane wave spaces and application to the analysis of the plane
+     wave discontinuous Galerkin method, Tech. Rep. 2009-06, SAM Report, ETH Zürich, Switzerland, 2009.
+[31] A. Moiola, R. Hiptmair, and I. Perugia, Plane wave approximation of homogeneous Helmholtz solu-
+     tions, Z. Angew. Math. Phys., to appear (2011).
+[32] P. Monk and D. Wang, A least squares method for the Helmholtz equation, Comput. Methods Appl.
+     Mech. Eng., 175 (1999), pp. 121–136.
+[33] C. Müller, Spherical harmonics, Lecture notes in Mathematics, Springer-Verlag, 1966.
+[34] I. Vekua, Solutions of the equation ∆u + λ2 u = 0, Soobshch. Akad. Nauk Gruz. SSR, 3 (1942), pp. 307–
+     314.
+[35]        , Inversion of an integral transformation and some applications, Soobshch. Akad. Nauk Gruz. SSR,
+     6 (1945), pp. 177–183.
+[36]        , New methods for solving elliptic equations, North Holland, 1967.
+                                Vekua theory for the Helmholtz operator                               27
+
+[37] G. Watson, Theory of Bessel functions, Cambridge University Press, 1966.
+[38] N. Weck, Approximation by Herglotz wave functions, Math. Methods Appl. Sci., 27 (2004), pp. 155–162.
+
+A. Moiola
+SAM, ETH Zürich, CH-8092 Zürich, Switzerland
+e-mail: andrea.moiola@sam.math.ethz.ch
+R. Hiptmair
+SAM, ETH Zürich, CH-8092 Zürich, Switzerland
+e-mail: hiptmair@sam.math.ethz.ch
+I. Perugia
+Dipartimento di Matematica, Università di Pavia, Via Ferrata 1, 27100 Pavia, Italy
+e-mail: ilaria.perugia@unipv.it
+

@@ -1,0 +1,11 @@
+# Recovery control beat — 2026-10-21 11:05 UTC
+
+Context recovery completed; anchored scheduled boundaries remain11:15:51 UTC and14:15:51 UTC. Read fixed PROBLEM, current GUIDANCE, latest1049 checkpoint, live ROUTES, relevant global memory and current worker status. No worker-local memory read.
+
+Native fact f6548348a72fbee7 is the first accepted result. Main read its whole statement and proof. W now has an exact four-real-observable antecedent and complete first stress-moment obstruction. The original uniqueness target and C_W remain open. Auxiliary grade: modest but real clarification; central theorem grade: lack of progress.
+
+Portfolio judgement: H/T have historically paid normal-image and full comparison-cell interfaces, with actual source exclusion unpaid. I has finite rather than singleton fibers. M is independent and still credible; sub1 is checking the exact historical mixed-boundary source relation before proposing any new proof. O's full-operator tools have not supplied a single-column constraint; its blanket distributional regularity proposal needs counterpressure, not standing allocation. A/S/Q/G retain their precise additional hypotheses and are conditional tools, not covert general proofs. F's specific failed closures remain visible. C remains human-closed.
+
+Allocation decision: continue max's first C_W assignment. Its first accepted reduction warrants pursuing the still-open exact source question; its new high-geometric-frequency family idea is only a screening plan, with exact equality and uniform remainders essential. There is no completed max worker report, so no reassignment. Continue sub1's M audit, whose preliminary finding distinguishes already-paid finite endpoint traces from the unpaid mixed-source incompatibility; await the actual written report before deciding its next task. Other six workers remain intentionally unstarted under the two-research-role cap. No route abandoned or primary selected.
+
+Monitor indicates max active, API errors0, low pressure; verifier belongs to this project at8192. No infrastructure incident requiring repair. Next scheduled beat is still11:15:51. The first native fact is now on ROUTES and in shared memory; a new checkpoint is reserved for a material architectural change or the mandatory macro audit, rather than every new formula fact.

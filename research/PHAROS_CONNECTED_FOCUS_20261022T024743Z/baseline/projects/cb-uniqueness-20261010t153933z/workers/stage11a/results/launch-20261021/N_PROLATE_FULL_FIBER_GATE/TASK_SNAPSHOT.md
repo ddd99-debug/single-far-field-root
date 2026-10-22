@@ -1,0 +1,21 @@
+# stage11a — one whole strong-analytic prolate full-fiber gate
+
+PHAROS; same U-N share, current 3C+3U, fixed original PROBLEM, model/current account, at most one verifier. Your round24 naturally completed. Main read its entire20261021T210411Z report, final S/RESULT/SOURCE_SCOPE/SELF_AUDIT/CHANGE_REUSE_MAP and all257 lines of INTEGRATION, and the complete final independent review. Main does not claim personal whole P reading. This round is a bounded correctness gate for one complete object, not a restart of mathematical exploration or fragment sequence.
+
+## Whole object, scope and credit
+
+Packet: workers/stage11a/results/launch-20261021/N_PROLATE_STRONG_ANALYTIC_FULL_FIBER/; native source GM007cd3a0402aff2a, evidence139246 characters. S94 SHA2564d6a4a01a5eb4bb7dbda4c45e6a43525d04362d37ecaf81baba60362cf5dee86; P2427 SHA256ecca4ffac475ea85d3289a9a9eae0977c30a4731456351f95eb24b7375991f4a. Preserve entire author mathematical bytes. Full740-line forward and1101-line consumer proofs are internal, not unaccepted predecessors. New integration pays complete actual material, fixed core before forward choices, actual unit p, same reference and connected whole tube, all margins before arbitrary B, global native bridge, full actual wall or whole-B capacity exit.
+
+Exact result: for every fixed original k,d,c,f>0,xi0>1, a finite prescribed strong Q_S analytic confocal graph neighborhood of the reference prolate with long axis parallel to d has singleton full FF4 fiber among ALL original legal CB competitors. Unknown B has no extra analytic/proximity/size/topology/focal containment/response assumption. Constants may depend on reference; no all-C1-small analytic class, arbitrary known-body topology, nonaxial reference illumination or general CB conclusion. Preserve C029/C043/C137/C139/C140/C142 and carrying C048 exact original credit. C140 exact prolate uniqueness is old; this is the perturbed strong analytic full-fiber increment. No worldwide novelty claim.
+
+Only direct native predecessor f0504a2b98a31670 parts2 and4, after exact premises are supplied. Fetch entire statement. c9 and new9c6765dbbdd8695f are context, not added predecessors. Preserve full C043(B), C137 foundation, C140 reference, C142 criterion and C048/C139 dependency originals with actual reviews and source identities. No default historical reproof.
+
+## Independent review and exclusive authorization
+
+Read whole control/launch-20261021/N_PROLATE_FULL_FIBER_WHOLE_INDEPENDENT_REVIEW.md. sub55 personally read all modules across successive tasks, verified exact bytes in final proof and read all additions plus actual original sources; no carrying gap found. This is advice, not verdict. Current source and final review must match all recorded hashes.
+
+Read main-owned control/launch-20261021/N_PROLATE_FULL_FIBER_GATE_RELEASE.json. X b15 terminal accepted21:14:28UTC and natural report21:18 read; that gate is over. No other actor has current gate permission. Once you complete your whole self-audit, exact source-GM readback, predecessor/source checks and confirm release, at most ONE fact_submit of THIS COMPLETE theorem is authorized. No retry, replacement theorem or fragment gate. A genuine defect means preserve/report/hold, not silently changing authorized mathematics. Source-only appended full texts are permitted with exact addition-only diff and original full S/P preserved. Do not substitute source summaries for originals.
+
+## Exact artifacts and natural boundary
+
+Create results/launch-20261021/N_PROLATE_FULL_FIBER_GATE/. Preserve exact request, source refs/access, source identity, review/release, launch/run, actual complete response/verdict/log, actual graph and native retrieval. Read full verdict and verify accepted identity/predecessors/full proof even across embedded headings. Source status remains its historical unverified text; current acceptance must come from actual correct verdict and graph write. No direct fact/GM file edits or formatting resubmission. Publish status via native GM and complete timestamped mandatory report, then stop naturally. No automatic next round. No private sibling memory, computation, actor/Goal/model/account/root changes or publication. All current C research and U-X helper remain undisturbed.

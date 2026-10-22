@@ -1,0 +1,15 @@
+# Stefanov–Uhlmann — full comparison volume and local uniqueness
+
+**Source.** Plamen Stefanov and Gunther Uhlmann, *Local uniqueness for the fixed energy fixed angle inverse problem in obstacle scattering*, Proc. AMS 132 (2004), 1351–1354. Read the three-page [author-hosted manuscript](https://www.math.purdue.edu/~stefanov/publications/obst.pdf), retrieved 2026-10-21; no arXiv version located. Local PDF/text: `../papers/stefanov-uhlmann-2004.*`. The author manuscript does not print a revision date. Do not mistake a website crawl date for publication date.
+
+**Exact scope, paraphrased.** Obstacles are compact C² subsets of Rⁿ, n≥2, with connected complements. Theorem 1 fixes k₀>0 and θ₀; if O₋⊂Oⱼ⊂O₊ and |O₊\O₋|<ωₙk₀^{-n}, equal complete far fields imply O₁=O₂. Proposition 1 instead assumes |Ω_int\Oᵢ|<ωₙk₀^{-n}, i=1,2, where Ω_int is the complement of the closure of the unbounded common exterior. The concluding proof remark allows the largest connected-component volume in place of the total. Lemma 1 gives ωₙ≤kⁿ|G| whenever k² is a Dirichlet eigenvalue on a bounded open G. In two dimensions the stated threshold is π/k².
+
+**Mechanism/read scope.** Read the entire manuscript. The load-bearing step is Proposition 1: Rellich yields a nonzero restriction u₁∈H₀¹(G) on a full comparison component G; the Poincaré inequality contradicts its volume. The H₀¹ justification is essential because ∂G can be irregular. Theorem 1 then explicitly proves that bounded hidden-fluid components are contained in O₊\O₋, using connectedness of the exterior of O₊.
+
+**Transfer.** The full-component construction is immediately relevant to X2/X0 and is better than silently using only D₁△D₂. It supplies local uniqueness near arbitrary smooth obstacles at the already fixed k,d; no small obstacle diameter is required. But the pair must be close in the stated enclosure sense. A chain of nearby obstacles cannot globalize the theorem: equality of the original far field is not supplied along the chain. An isolated second preimage is entirely compatible with local injectivity.
+
+**First probe / grade.** Verify that each proposed comparison region includes all hidden fluid, and that any smallness estimate applies to this region. Use the result as a certified local exclusion, not as a new route from R017's large resonant shell. Grade: **no new reduction of the global matching obstacle**; useful geometric bookkeeping.
+
+**Normalization/editorial caution.** The manuscript's displayed scattered-field expansion appears to repeat the incident plane wave in v. Nothing here imports that display's constants: the proof uses only equality and Rellich. PROBLEM's normalization should govern any later energy identity.
+
+**Checks/searches.** No GUIDANCE prohibition. Exact title + arXiv/corrigendum searches found the author PDF and publication entry, no correction. Gintides/Faber–Krahn searches led to a stronger related paper, recorded separately as an access gap. No claim of a globally uniform neighborhood or stability follows from this note.

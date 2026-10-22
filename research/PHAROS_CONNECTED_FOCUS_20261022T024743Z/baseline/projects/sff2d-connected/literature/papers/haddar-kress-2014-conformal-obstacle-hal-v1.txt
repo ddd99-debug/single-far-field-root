@@ -1,0 +1,1115 @@
+     A conformal mapping method in inverse obstacle scattering
+                                       Houssem Haddar, Rainer Kress
+
+
+
+      To cite this version:
+     Houssem Haddar, Rainer Kress. A conformal mapping method in inverse obstacle scattering. Complex Vari-
+     ables and Elliptic Equations, 2013. ⟨hal-00768726⟩
+
+
+
+
+                                        HAL Id: hal-00768726
+                          https://inria.hal.science/hal-00768726v1
+                                           Submitted on 23 Dec 2012
+
+
+
+
+    HAL is a multi-disciplinary open access archive             L’archive ouverte pluridisciplinaire HAL, est des-
+for the deposit and dissemination of scientific re-        tinée au dépôt et à la diffusion de documents scien-
+search documents, whether they are published or not.       tifiques de niveau recherche, publiés ou non, émanant
+The documents may come from teaching and research          des établissements d’enseignement et de recherche
+institutions in France or abroad, or from public or pri-   français ou étrangers, des laboratoires publics ou
+vate research centers.                                     privés.
+
+
+                                              HAL Authorization
+                    A conformal mapping method
+                    in inverse obstacle scattering
+                       Houssem Haddar∗ and Rainer Kress†
+                                  November 7, 2012
+
+
+                                         Abstract
+            Akduman, Haddar and Kress [1, 5, 11] have employed a conformal map-
+        ping technique for the inverse problem to reconstruct a perfectly conducting
+        inclusion in a homogeneous background medium from Cauchy data for elec-
+        trostatic imaging, that is, for solving an inverse boundary value problem for
+        the Laplace equation. We propose an extension of this approach to inverse
+        obstacle scattering for time-harmonic waves, that is, to the solution of an
+        inverse boundary value problem for the Helmholtz equation. The main idea
+        is to use the conformal mapping algorithm in an iterative procedure to ob-
+        tain Cauchy data for a Laplace problem from the given Cauchy data for the
+        Helmholtz problem. We present the foundations of the method together with
+        a convergence result and exhibit the feasibility of the method via numerical
+        examples.
+
+
+1       Introduction
+The mathematical modeling of the use of electrostatic (or magnetostatic) meth-
+ods or electromagnetic wave scattering methods in various non-destructive testing
+and evaluation schemes leads to a variety of inverse boundary value problems for
+the Laplace and the Helmholtz equation. In principle, in the corresponding two-
+dimensional model problems, in many of these applications an unknown inclusion
+    ∗
+     Ecole Polytechnique, Route de Saclay, 91128 Palaiseau Cedex, France (had-
+dar@cmapx.polytechnique.fr)
+   †
+     University of Göttingen, Lotzestrasse 16-18 D-37083 Göttingen, Germany (kress@math.uni-
+goettingen.de)
+
+
+
+                                              1
+within a homogeneous conducting host medium is assessed from over determined
+Cauchy data on an accessible closed curve surrounding the unknown object.
+   For simplicity of our presentation, we assume that D0 and D1 are two simply
+connected bounded domains in R2 with C 1 smooth boundaries Γ0 := ∂D0 and
+Γ1 := ∂D1 such that D0 ⊂ D1 and denote by D the doubly connected domain
+D := D1 \ D0 . The inverse problems we are concerned with is to determine the
+unknown interior boundary curve Γ0 from the Cauchy data
+                                                       ∂u
+                             f := u|Γ1    and g :=                                 (1.1)
+                                                       ∂ν Γ1
+on Γ1 of a solution u ∈ H 1 (D) of the Laplace equation ∆u = 0 or the Helmholtz
+equation ∆u+k 2 u = 0 with wave number k > 0 satisfying the homogeneous Dirichlet
+condition
+                                       u=0                                  (1.2)
+on Γ0 . Here, the unit normal ν to Γ1 is assumed to be directed into the exterior of
+D1 .
+    For the Laplace case over the last decade Akduman, Haddar and Kress [1, 5, 6,
+7, 11, 12] have developed and analyzed an inverse algorithm for the above inverse
+Dirichlet problem together with extensions to other boundary conditions. To de-
+scribe the main idea of this approach, in the sequel we will identify R2 and C in the
+usual manner. We introduce the annulus B bounded by two concentric circles C0
+with radius ρ < 1 and C1 with radius one centered at the origin. By the Riemann
+conformal mapping theorem for doubly connected domains (see [15]) there exists a
+uniquely determined radius ρ and a holomorphic function Ψ that maps B bijectively
+onto D such that the boundaries C0 and C1 are mapped onto Γ0 and Γ1 , respectively,
+with all boundary curves in counter clockwise orientation. The function Ψ is unique
+up to a rotation of the annulus B. We parameterize the exterior boundary
+
+                                Γ0 = {γ(t) : t ∈ [0, 2π)}
+
+by a continuously differentiable 2π periodic function γ : R → C with the property
+that γ|[0,2π) is injective. The latter, in particular, implies that |γ ′ (t)| =
+                                                                              6 0 for all
+t ∈ [0, 2π]. We fix the freedom in rotating B by prescribing Ψ(1) = γ(0) and define
+a boundary correspondence function ϕ : [0, 2π] → [0, 2π] by setting
+
+                           ϕ(t) := γ −1 (Ψ(eit )),   t ∈ [0, 2π].                  (1.3)
+
+Clearly, the boundary values ϕ uniquely determine Ψ as the solution to the Cauchy
+problem with Ψ|C1 given by Ψ(eit ) = γ(ϕ(t)) for t ∈ [0, 2π].
+
+                                             2
+    The main ingredient of the conformal mapping method for the solution of the
+inverse Dirichlet problem for the Laplace equation is an ordinary differential equa-
+tion for the boundary correspondence function ϕ. We denote by Aρ : H 1/2 [0, 2π] →
+H −1/2 [0, 2π] the Dirichlet-to-Neumann operator for the annulus B that maps func-
+tions fe ∈ H 1/2 [0, 2π] onto the normal derivative
+                                         ∂v it
+                              Aρ fe (t) :=    (e ), t ∈ [0, 2π],                (1.4)
+                                           ∂ν
+of the harmonic function v ∈ H 1 (B) with boundary values on C1 and C0 given by
+
+                     v(eit ) = fe(t) and v(ρeit ) = 0 for t ∈ [0, 2π].
+
+Via v := u ◦ Ψ we associate the harmonic function u in D with a harmonic function
+v in B and can use the Cauchy–Riemann equations for u and v and their harmonic
+conjugates to derive the nonlocal differential equation
+                                           Aρ (f ◦ γ ◦ ϕ)
+                                  ϕ′ =                                                        (1.5)
+                                         |γ ′ ◦ ϕ| g ◦ γ ◦ ϕ
+together with the boundary conditions
+
+                                 ϕ(0) = 0,     ϕ(2π) = 2π                                     (1.6)
+
+for the boundary correspondence function ϕ as the central piece of the inverse algo-
+rithm. Note, that (1.5) is slightly more general than in [1, 5, 11] since here we do not
+assume that Γ1 is parameterized by arc length. The differential equation has to be
+complemented by an equation for the radius ρ obtained by applying Green’s integral
+theorem to v and an appropriate harmonic test function w in B. Its simplest version
+                                         R 2π              !
+                                              f ◦ γ ◦ ϕ dt
+                             ρ = exp − 0 R                                         (1.7)
+                                               Γ1
+                                                  g ds
+
+is obtained by choosing w(x) = ln |x|. However, eventually we want to employ the
+                                                                      1
+algorithm to the restriction of bounded harmonic functions u ∈ Hloc     (R2 \ D̄0 ) and
+in this case equation (1.7) fails because here the normal derivative g has mean value
+zero over Γ0 (see [10]). Hence we rely on the quadratic equations
+
+     [|m| am (ϕ; f ) + bm (ϕ; g)]ρ2|m| + |m| am (ϕ; f ) − bm (ϕ; g) = 0,         m 6= 0,      (1.8)
+
+in terms of the Fourier coefficients
+                 Z 2π                                          Z 2π
+   am (ϕ; f ) :=      f (γ(ϕ(t))) e−imt dt,   bm (ϕ; g) :=            g(γ(ϕ(t))) ϕ′ (t) e−imt dt,
+                 0                                              0
+
+                                              3
+which is obtained using w(x) = rm e±imθ (in polar coordinates (r, θ) for x) as test
+function. From this we observe that if |m|am 6= 0 then bm ± |m| am 6= 0 and we can
+solve (1.8) to obtain
+                                 ρ = cm (ϕ; f, g)                             (1.9)
+where we have set
+                                                                 2|m|
+                                                                     1
+                                    bm (ϕ; g) − |m| am (ϕ; f )
+                    cm (ϕ; f, g) :=                                       .    (1.10)
+                                    bm (ϕ; g) + |m| am (ϕ; f )
+
+     Under appropriate assumptions it can be shown that (1.5) and (1.9) can be
+solved by successive approximations [1, 5]. Once ϕ and ρ are available the highly
+ill-posed Cauchy problem to determine the holomorphic functions Ψ in B from its
+boundary values ϕ can be solved by a Laurent expansion that need to be stabilized,
+for example, by a Tikhonov type regularization.
+     In accordance with the uniqueness for the above inverse Dirichlet problem for
+the Laplace equation, in principle one pair of real valued Cauchy data suffices for
+the conformal mapping algorithm to work. However, to cope with the difficulty
+arising from possible zeros of g a variant of the algorithm using two pairs of real
+real valued Cauchy data has been developed in [5]. In the application to inverse
+scattering problems further below we always will have complex valued Cauchy data,
+that is, two pairs of real valued Cauchy data. In this case, the differential equation
+to be used has the form
+                          dϕ   ℜ [(ḡ ◦ γ ◦ ϕ) Aρ (f ◦ γ ◦ ϕ)]
+                             =                                                 (1.11)
+                          dt        |γ ′ ◦ ϕ| |g ◦ γ ◦ ϕ|2
+
+which is obtained as a combination of (1.5) for the real and imaginary parts of the
+Cauchy data.
+     Summarizing, the conformal mapping method for the Laplace case defines a
+solution operator R taking the Cauchy data f, g onto the interior boundary curve
+Γ0 , that is,
+                                  Γ0 = R(f, g).                              (1.12)
+Its regularized version Rα with regularization parameter α > 0 leads to the regular-
+ized solution
+                                  Γ0,α = Rα (f, g).                           (1.13)
+   The setting in the development of the conformal mapping method in [1, 5, 11]
+always has been a Dirichlet boundary value problem for a solution u ∈ H 1 (D) for
+the Laplace equation in the doubly connected domain D with boundary conditions
+u = 0 on Γ0 and u = f on Γ1 for a given f ∈ H 1/2 (Γ1 ) with the goal to reconstruct
+
+                                           4
+the unknown Γ0 from f and the resulting normal derivative g ∈ H −1/2 (Γ1 ). The most
+natural extension to the Helmholtz equation would treat the corresponding inverse
+problem for solutions u ∈ H 1 (D) to the Helmholtz equation in D. However, we
+have chosen to slightly modify the setting and consider inverse scattering problems
+in an exterior domain, although we note that the following analysis, in principle,
+also covers the inverse problem for the Helmholtz equation in the bounded domain
+D.
+     Given incident fields ui,0 and ui,k by solutions to the Laplace and Helmholtz
+equation in D1 respectively, we now consider the scattering problems for solutions
+            1
+u0 , uk in Hloc (R2 \ D̄0 ) to the Laplace equation ∆u0 = 0 or the Helmholtz equation
+∆uk + k 2 uk = 0 in R2 \ D̄0 satisfying the Dirichlet boundary conditions
+                          u0 = −ui,0      and uk = −ui,k        on Γ0                         (1.14)
+together with an appropriate condition at infinity. In particular, for the Helmholtz
+case we require the Sommerfeld radiation condition (see [2, 10]) for the scattered
+field uk . If for the Laplace case we assume boundedness for u0 then from the low
+wave number estimates for the difference of solutions to exterior boundary value
+problems for the Helmholtz and Laplace equation due to Kress [8] and Werner [16]
+we only have a slow convergence uk → u0 of order 1/| ln k| as k → 0. Hence, in
+order to improve on the speed of convergence we require that
+                                          1
+                         u0 (x) = a ln       + v0 (x),   x ∈ R2 \ D̄0 ,                       (1.15)
+                                         |x|
+where v0 is bounded at infinity and the choice of the constant a will be specified
+later. Here, without loss of generality we assume that the origin is contained in D0 .
+    The solutions of the two exterior Dirichlet problems define operators F0 and Fk
+that for fixed incident fields ui,0 and uk,0 map the interior boundary Γ0 onto the
+Cauchy data (fL , gL ) and (fH , gH ) of the total fields utot                  tot
+                                                           0 := u0 + ui,0 and uk :=
+uk + ui,k on Γ1 , respectively, that is, the Cauchy data on Γ1 are given by
+                      (fL , gL ) = F0 (Γ0 ) and (fH , gH ) = Fk (Γ0 ).
+Combining both equations and inserting (1.12) for Γ0 yields
+                  (fL , gL ) = (fH , gH ) + F0 (R(fL , gL )) − Fk (R(fL , gL )),              (1.16)
+which, given the Cauchy data (fH , gH ) for the Helmholtz solution utot k , can be inter-
+preted as a fixed point equation for the Cauchy data (fL , gL ) for the Laplace solution
+utot
+ 0 . We may try solving it via successive approximations
+
+   (fn+1 , gn+1 ) := (fH , gH ) + F0 (R(fn , gn )) − Fk (R(fn , gn )),    n = 0, 1, . . . ,   (1.17)
+
+                                                5
+starting with the given Helmholtz data as initial guess (f0 , g0 ) = (fH , gH ) and use
+the regularized version Rα of the solution operator. Each iteration step consists of
+two parts. First the conformal mapping algorithm for the Laplace case is applied
+with Cauchy data (fn , gn ) to obtain an approximation Γn for the interior boundary
+curve. Then in the second part both boundary value problems (1.14) are solved
+for the interior boundary Γn to obtain F0 (R(fn , gn )) and Fk (R(fn , gn )) in order to
+update the Cauchy data via (1.17).
+    The purpose of this research is to establish a local convergence result for the
+iteration scheme (1.17) for small wave numbers and exhibit the feasibility of the
+proposed algorithm through some numerical examples. The plan of the paper is as
+follows: In Section 2 we will analyze the solution operator R occurring in (1.17) more
+closely and establish a Lipschitz condition for the regularized solution operator Rα .
+This is followed in Section 3 by the preparation of the low wave number estimates for
+the difference Fk − F0 that are required in the convergence analysis of the iteration
+scheme which is the topic of the following Section 4. The final Section 5 is devoted to
+a short description of the numerical implementation and some numerical examples.
+    In principle, our algorithm belongs to the general class of methods in inverse
+obstacle scattering that create a sequence of boundary curves Γn by solving the
+forward problem for Γn and use this solution to update Γn into Γn+1 , for example
+in the various types of regularized Newton iterations that have been developed
+in the literature, see [3] among many others. The new features in the conformal
+mapping algorithm are two-fold. Firstly, as counterpart to the many low wave
+number iterative procedures to solving the direct scattering problem (see [4]) it
+provides a first algorithm of this type for the inverse scattering problem. Secondly,
+a rare convergence result for the method was attainable. We note that in a similar
+iterative manner in [13] the solution of an inverse source problem for the Helmholtz
+equation is reduced to the solution of a corresponding inverse source problem for
+the Laplace equation.
+
+
+2     The conformal mapping operator
+The solution operator R given by the conformal mapping method consists of two
+parts. In the first part we solve the nonlocal differential equation (1.11) with bound-
+ary condition (1.6) for the boundary correspondence map ϕ by a fixed point equation
+for the operator
+                   Z t                     Z 2π                  
+                                          1
+ T (ψ; f, g)(t) :=     U (ψ; f, g)(τ ) −         U (ψ; f, g)(θ) dθ dτ, t ∈ [0, 2π], (2.1)
+                    0                    2π 0
+
+
+                                           6
+where                                                                     
+                               ℜ (ḡ ◦ γ ◦ V ψ) Acm (V ψ;f,g) (f ◦ γ ◦ V ψ)
+                U (ψ; f, g) :=
+                                        |γ ′ ◦ V ψ| |g ◦ γ ◦ V ψ|2
+and
+                           (V ψ)(t) := t + ψ(t),       t ∈ [0, 2π].
+Let X = H01 [0, 2π] and Y = H 1/2 (Γ1 ) × H −1/2 (Γ1 ) and, for the remainder of the
+paper, assume that the requirements of Theorem 3.1 and Corollary 3.2 in [5] are
+satisfied, that is, D does not differ too much from the annulus B and the Cauchy
+data (fL , gL ) for the Laplace problem are such that for some m 6= 0 there exists a
+closed ball BY := B[fL , gL ; r] ⊂ Y centered at (fL , gL ) with radius r and a closed ball
+BX := B[0; p] ⊂ H01 [0, 2π] centered at ψ0 = 0 with radius p such that T : BX → BX
+is a contraction operator for all pairs (f, g) ∈ BY , that is, the fixed point iterations
+
+                         ψn+1 := T (ψn ; f, g),     n = 0, 1, 2, . . . ,             (2.2)
+
+starting with ψ0 = 0 converge for any pair (f, g) ∈ BY to some ψ = ψ(f, g) in
+H01 [0, 2π] representing the solution ϕ = V ψ of (1.11) and (1.6). Simultaneously also
+the radius ρ is known through (1.9) and bounded away from zero and one. In the
+sequel we will refer to the above as Assumption I.
+     On V := BX × BY ⊂ X × Y we define the operator
+
+                              G(ψ; f, g) := ψ − T (ψ; f, g).
+
+Then G has partial Fréchet derivatives in V with respect to all variables and these
+derivatives are continuous. For the explicit form of the derivative with respect to ψ
+we refer to [5] and the derivatives with respect to f and g are similar in structure.
+In particular, inspecting the form of the derivatives, we can assume that V is chosen
+such that all three derivatives are uniformly bounded on V . By our assumptions
+the Fréchet derivative
+
+                         ∂G(ψ0 ; fL , gL ) = I − ∂ψ T (ψ0 ; fL , gL ),
+
+where ψ0 is the limit of the fixed point iterations (2.2) for the Laplace data pair
+(fL , gL ) has a bounded inverse, since ∂ψ T (ψ0 ; fL , gL ) has spectral radius less than
+one by Theorem 3.1 in [5]. Because of G(ψ0 ; fL , gL ) = 0, from the implicit function
+theorem, we can conclude that the ball BY can be assumed to be chosen such that
+there exists a unique mapping H : BY → X with the properties
+
+                          G(H(f, g); f, g) = 0,       (f, g) ∈ BY ,
+
+
+                                              7
+and H(fL , gL ) = ψ0 . Furthermore, by the implicit function theorem, H is Fréchet
+differentiable with
+                           ∂f H(f, g) = −[∂ψ G(ψ; f, g)]−1 ∂f G(ψ; f, g),
+                                                                                                      (2.3)
+                                                               −1
+                           ∂g H(f, g) = −[∂ψ G(ψ; f, g)] ∂g G(ψ; f, g).
+In particular, with the aid of the mean value theorem we can estimate
+                      kH(f1 , g1 ) − H(f2 , g2 )kX ≤ ck(f1 , g1 ) − (f2 , g2 )kY                      (2.4)
+for all (f1 , g1 ), (f2 , g2 ) ∈ BY and some constant c.
+    Clearly, we have that
+                                          R α = Pα ◦ H                                                (2.5)
+in terms of the regularized solution operator Pα for the Cauchy problem. The linear
+operator Pα : ϕ = V ψ → Ψα |C0 mapping the boundary correspondence function ϕ
+to the restriction of the regularized solution Ψα of the Cauchy problem is bounded,
+for example, with respect to the C 1 norm on the image space. Since a Tikhonov
+regularization is involved in Ψα its norm can be estimated by
+                                                                   β
+                                     kΨα kH01 [0,2π]→C 1 [0,2π] ≤ √                                   (2.6)
+                                                                    α
+for some constant β (see [10]). Combining (2.4) and (2.6) we obtain the following
+lemma.
+Lemma 2.1 Under the Assumption I the regularized solution operator Rα of the
+conformal mapping method satisfies a Lipschitz condition
+                                                C
+    kRα (f1 , g2 ) − Rα (f2 , g2 )kC 1 [0,2π] ≤ √ k(f1 , g1 ) − (f2 , g2 )kH 1/2 (Γ1 )×H −1/2 (Γ1 )   (2.7)
+                                                 α
+for all (f1 , g1 ), (f2 , g2 ) ∈ BY and some constant C.
+   This concludes our investigation of the solution operator R as part of the iteration
+operator in (1.17).
+
+
+3       The boundary to Cauchy data operators
+We no proceed with analyzing the difference between the boundary to Cauchy data
+operators F0 and Fk for the Laplace and Helmholtz problems. In order to prove a
+contraction property of the iteration operator
+                           Jα (f, g) := (fH , gH ) + (F0 − Fk )(Rα (f, g)),                           (3.1)
+
+                                                     8
+for the regularized version of (1.17) via the mean value theorem we need a low wave
+number estimate for the difference of the Fréchet derivative F0′ (Γ) − Fk′ (Γ) for all
+boundary curves Γ in a neighborhood of Γ0 . For this we consider the set of curves
+                   
+            Wη := Γ0,h := {x + h(x) : x ∈ Γ0 } : h ∈ C 1 (Γ0 ), khkC 1 ≤ η        (3.2)
+
+where η > 0 is chosen such that all Γ0,h ∈ Wη are boundaries of simply connected
+domains D0,h with D̄0,h ⊂ D1 .
+   In terms of the fundamental solutions
+                                                1       1
+                              Φ0 (x, y) :=        ln
+                                               2π    |x − y|
+
+to the Laplace equation and
+                                              i (1)
+                            Φk (x, y) :=       H (k|x − y|)
+                                              4 0
+to the Helmholtz equation, for κ = 0 and κ = k we define single-layer operators
+Sκ : H −1/2 (Γ0 ) → Hloc
+                       1
+                         (R2 \ D̄0 ) by
+                                Z
+                   (Sκ χ)(x) :=      Φk (x, y)χ(y) ds(y), x ∈ R2 \ D̄0 ,  (3.3)
+                                Γ0
+
+
+and single-layer boundary integral operators Sκ : H −1/2 (Γ0 ) → H 1/2 (Γ0 ) by the
+trace
+                                Sκ χ := (Sκ χ)|Γ0
+on Γ0 . Further, for notational convenience we introduce the mean values M :
+H −1/2 (Γ0 ) → Hloc
+                1
+                    (R2 \ D̄0 ) and M : H −1/2 (Γ0 ) → H 1/2 (Γ0 ) by
+                                        Z
+                                    1
+                    (Mχ)(x) :=              χ(y) ds(y), x ∈ R2 \ D̄0 ,
+                                   |Γ0 | Γ0
+
+and M χ := (Mχ)|Γ0 . Here, by |Γ0 | we denote the length of Γ0 . We define Lk , L0 :
+H −1/2 (Γ0 ) → Hloc
+                1
+                    (R2 \ D̄0 ) by
+                                             
+                                          2π
+                               Lk := 1 −        Sk − Sk M                     (3.4)
+                                         ln k
+
+and                                          
+                                        2π
+                        L0 :=       1−            S0 − S0 M + βk M                (3.5)
+                                       ln k
+
+                                               9
+where                                                   
+                                     1       k iπ
+                              βk =         ln −      +C
+                                    ln k     2     2
+and C denotes Euler’s constant. Finally, for κ = k and κ = 0 we introduce Lκ :
+H −1/2 (Γ0 ) → H 1/2 (Γ0 ) by Lκ χ := (Lκ χ)|Γ0 . We note that for the Laplace case
+κ = 0 the operators L0 and L0 depend on the wavenumber k through the constant
+βk . For simplicity of notation we refrained from indicating this by writing L0,k and
+L0,k instead of L0 and L0 . In particular, L0 and L0 are not the limits of Lk and Lk
+as k → 0.
+    Motivated by the analysis in [8, 9], both for κ = k and κ = 0, we seek the solution
+to the exterior Dirichlet problem (1.14) in the form of a single-layer potential
+                                     uκ χκ = Lκ χκ                                 (3.6)
+with density χκ ∈ H −1/2 (Γ0 ). Clearly, uk satisfies the Sommerfeld radiation condi-
+tion and u0 is of the form (1.15) with
+                                            Z
+                                         1
+                                a=−             χ0 ds.                          (3.7)
+                                       ln k Γ0
+For both κ = k and κ = 0 the boundary condition (1.14) is satisfied provided the
+density χκ satisfy the integral equation
+                                   Lκ χκ = −ui,κ |Γ0 .                             (3.8)
+Clearly, the definition of the integral operators and the integral equation (3.8) extend
+to all curves Γ ∈ Wη .
+    The operator L : H −1/2 (Γ0 ) → H 1/2 (Γ0 ) given by
+                                 L = S0 − S 0 M + M
+is an isomorphism, see for example [10]. Therefore, in view of
+                                                          2π
+                           L − L0 = (1 − βk )M +              S0
+                                                         ln k
+a Neumann series argument implies that L0 is an isomorphism, provided k is suffi-
+ciently small.
+    From the proof of Theorem 6.20 in [10] we have the existence of a function
+α ∈ H −1/2 (Γ0 ) satisfying S0 α = 1 and ξ := M α 6= 1. Taking the L2 inner product
+of the integral equation (3.8) for κ = 0 with α and using the self-adjointness of S0
+we obtain that                     Z          Z
+                               bk
+                                      χ0 ds =     αui,0 ds                     (3.9)
+                              ln k Γ0          Γ0
+
+
+                                           10
+where                                              
+                                             k iπ
+                              bk := 2π − ξ ln −   +C .
+                                             2  2
+For sufficiently small k we have βk 6= 0 and therefore inserting (3.9) into (3.7) finally
+the coefficient for u0 in the decomposition (1.15) can be specified as
+                                             Z
+                                           1
+                               a = ak = −       αui,0 ds.                         (3.10)
+                                          bk Γ0
+
+   In the sequel by c we denote a generic constant that differs for each inequality.
+                                                            (1)
+From the asymptotic behavior of the Hankel function H0 (t) as t → 0 it can be seen
+that
+                   k(Lk − L0 )χkH 1/2 (Γ) ≤ c | ln k| k 2 kχkH −1/2 (Γ)      (3.11)
+for all Γ ∈ Wη and all χ ∈ H −1/2 (Γ). Furthermore the operators L0 are uniformly
+bounded for all Γ ∈ Wη . Then again a Neumann series argument shows that for all
+sufficiently small k the operator Lk is an isomorphism and for the unique solutions
+of the integral equations (3.8) we have
+                                                                                        
+        kχk − χ0 kH −1/2 (Γ) ≤ c | ln k| k 2 kui,0 kH 1/2 (Γ) + kui,k − ui,0 kH 1/2 (Γ)   (3.12)
+
+for all Γ ∈ Wη . Analogously to (3.11) for the traces on Γ1 we have that
+
+                      k(Lk − L0 )χkH 1/2 (Γ1 ) ≤ c | ln k| k 2 kχkH −1/2 (Γ)             (3.13)
+
+and the same order estimate also holds for the normal derivative of |(Lk − L0 )χ on
+Γ1 . Combining this with (3.12) and using the triangle inequality we obtain that
+                                                                                     
+       kFk (Γ) − F0 (Γ)kY ≤ c | ln k| k 2 kui,0 kH 1 (D1 ) + kui,k − ui,0 kH 1 (D1 )   (3.14)
+
+for all Γ ∈ Wη . Here, on the right hand side we have combined the H 1/2 norm over
+Γ arising from the insertion of (3.12) in the difference of the scattered fields and the
+H 1/2 norm over Γ1 coming from the difference of the incident fields via the trace
+theorem into the H 1 norm over the domain D1 .
+    For the Fréchet derivative of F0 and Fk with respect to the boundary Γ0 we
+first need to investigate the Fréchet differentiability of the solution to the integral
+equations (3.8). To this end, the boundary integral operators have to be transformed
+onto a fixed integration domain via parameterization
+
+                                {Γ0 : x = z(t), 0 ≤ t < 2π}
+
+
+
+                                                 11
+in terms of a regular 2π periodic C 1 parameterization z of Γ0 . The parameterized
+single-layer operator Seκ : H −1/2 [0, 2π] → H 1/2 [0, 2π] defined by
+
+                                      Seκ (|z ′ | χ ◦ z) = (Sκ χ) ◦ z
+
+for all χ ∈ H −1/2 (Γ0 ) has the form
+                               Z 2π
+                    e
+                 (Sκ ϕ)(t) =        Φκ (z(t), z(τ ))ϕ(τ ) dτ,                t ∈ [0, 2π].
+                                      0
+
+
+Its Fréchet derivative Seκ′ (·; z, ζ) at z in direction ζ ∈ C 1 [0, 2π] is obtained by taking
+the Fréchet derivative of the kernel [14], that is, it is given by
+                      Z 2π
+     e′
+    Sκ (ϕ; z, ζ)(t) =        gradx Φκ (z(t), z(τ )) · {ζ(t) − ζ(τ )}ϕ(τ ) dτ, t ∈ [0, 2π].
+                          0
+
+                                                          (1)
+The asymptotics of the Hankel function H1 (t) as t → 0 implies that
+
+      kSek′ (·; z, ζ) − Se0 (·; z, ζ)kH −1/2 [0,2π]→H 1/2 [0,2π] ≤ c | ln k| k 2 kζkC 1 [0,2π] .         (3.15)
+
+                                                   f is given by
+Analogously, the parameterized mean value operator M
+                                R 2π
+                      fϕ)(t) = R 0 ϕ(τ ) dτ , t ∈ [0, 2π],
+                     (M           2π
+                                 0
+                                     |z ′ (τ )| dτ
+
+with Fréchet derivative
+                                 Z 2π                              R 2π
+        f′ (ϕ; z, ζ)(t) = −               z ′ (τ ) · ζ ′ (τ )            ϕ(τ ) dτ
+        M                                         ′
+                                                              dτ hR 0              i2 ,   t ∈ [0, 2π].
+                                  0            |z (τ )|             2π   ′
+                                                                   0
+                                                                       |z (τ )| dτ
+
+From this we conclude that for κ = 0 and κ = k the corresponding parameterized
+          eκ are Fréchet differentiable with an estimate
+operators L
+       e′ (·; z, ζ) − L
+      kL              e0 (·; z, ζ)kH −1/2 [0,2π]→H 1/2 [0,2π] ≤ c | ln k| k 2 kζkC 1 [0,2π] .            (3.16)
+         k
+
+
+Since Leκ has a bounded inverse and is Fréchet differentiable the inverse L
+                                                                           e−1 and
+                                                                             κ
+consequently the solution ϕκ of the parametrized form of (3.8) is also Fréchet dif-
+ferentiable. Differentiating (3.8) we obtain
+
+                         eκ ϕ′ (z, ζ) = −L
+                         L               eκ ϕκ (z, ζ) − grad ui,κ ◦ z · ζ                                (3.17)
+                             κ
+
+
+                                                       12
+as integral equation for the derivative ϕ′κ (z, ζ). From this, putting (3.11), (3.12) and
+(3.16) together, with the aid of the Neumann series and the triangle inequality we
+obtain that
+                                                                                             
+ kϕ′k (z, ζ)−ϕ′0 (z, ζ)kH −1/2 [0,2π] ≤ c |ln k| k 2 kui,0 kH 3/2 (Γ) +kui,k −ui,0 kH 3/2 (Γ) . (3.18)
+
+The occurrence of the H 3/2 norm in (3.18) is due to the derivative of ui,κ in the
+integral equation (3.17).
+    For the Fréchet derivatives of the restriction of the parameterized potential op-
+erator Leκ onto Γ1 as given by
+
+                              Leκ (|z ′ | χ ◦ z) = Lκ (χ)(x),     x ∈ Γ1 ,
+
+for all χ ∈ H −1/2 (Γ0 ) and the corresponding normal derivative on Γ1 we refrain from
+repeating ourselves and just note that their norms also satisfy an order | ln k| k 2
+estimate. Hence, differentiating Lek ϕk |Γ1 − Le0 ϕ0 |Γ1 and the corresponding difference
+for the normal derivative on Γ1 and estimating with the aid of the triangle inequality
+we finally arrive at
+                                                                                      
+    k(Fk′ (Γ) − F0′ (Γ))hkY ≤ c | ln k| k 2 kui,0 kH 2 (D1 ) + kui,k − ui,0 kH 2 (D1 ) khkC 1 (Γ)
+
+for all Γ ∈ Wη and all h ∈ C 1 [0, 2π], that is,
+                                                                                              
+    kFk′ (Γ) − F0′ (Γ)kC 1 (Γ)→Y ≤ c | ln k| k 2 kui,0 kH 2 (D1 ) + kui,k − ui,0 kH 2 (D1 )       (3.19)
+
+for all Γ ∈ Wη .
+    For convenience, we assume that
+
+                                 kui,k − ui,0 kH 2 (D1 ) ≤ d | ln k| k 2                          (3.20)
+
+for some constant d and refer to this as Assumption II. Then the estimates (3.14)
+and (3.19) simplify into the form of the following lemma.
+
+Lemma 3.1 Under the Assumption II there exists k0 > 0 such that for the operators
+Fk and F0 we have that
+
+                      kFk (Γ) − F0 (Γ)kH 1/2 (Γ1 )×H −1/2 (Γ1 ) ≤ K | ln k| k 2                   (3.21)
+
+and
+                   kFk′ (Γ) − F0′ (Γ)kC 1 (Γ)→H 1/2 (Γ1 )×H −1/2 (Γ1 ) ≤ K | ln k| k 2            (3.22)
+for all Γ in the neighborhood Wη of Γ0 , all 0 < k ≤ k0 and some constant K.
+
+                                                   13
+4      A convergence result
+We are now ready to prove our main result.
+
+Theorem 4.1 Under the Assumptions I and II, with the constants occurring in
+(3.2) and in Lemmas 2.1 and 3.1 set
+                                         √
+                                        η α
+                                   δ :=
+                                         2C
+and assume that
+                                                                            δ
+                      k(fH , gH ) − (fL , gL )kH 1/2 (Γ1 )×H −1/2 (Γ1 ) ≤     ,            (4.1)
+                                                                            2
+                                                         η
+                                                           ,
+                             k(Rα − R)(fL , gL )kC 1 [0,2π] ≤                              (4.2)
+                                                         2
+                                             √      η
+                              CK| ln k| k 2 < α max 1,     .                               (4.3)
+                                                       4
+Then the iteration operator Jα maps the ball B[fL , gL ; δ] ⊂ H 1/2 (Γ1 ) × H −1/2 (Γ1 )
+into itself and is a contraction, that is, the iteration scheme (1.17) with R replaced
+by Rα converges.
+
+Proof. We abbreviate Bδ := B[fL , gL ; δ] and set Z := C 2 [0, 2π]. For each (f, g) ∈ Bδ ,
+using (2.7), (4.2) and the definition of δ, we can estimate
+
+    kRα (f, g) − R(fL , gL )kZ ≤ kRα [(f, g) − fL , gL )]kZ + k(Rα − R)(fL , gL )kZ ≤ η,
+
+that is, in view of R(fL , gL ) = Γ0 the curve Rα (f, g) belongs to Wη . Hence, we can
+use (3.21), (4.1), (4.3) and the definition of δ to obtain
+
+kJα (f, g)−(fL , gL )kY ≤ k(fH , gH )−(fL , gL )kY +kFk (Rα (f, g))−F0 (Rα (f, g))kY ≤ δ
+
+for all (f, g) ∈ Bδ , that is, Jα maps Bδ into itself.
+    Again using Rα (f, g) ∈ Wη for all (f, g) ∈ Bδ , with the aid of the mean value
+theorem and the inequalities (2.7) and (3.22) we can estimate
+
+ kJα (f1 , g1 ) − Jα (f2 , g2 )kY ≤ sup kFk′ (Γ) − F0′ (Γ)kZ→Y kRα (f1 , g1 ) − Rα (f2 , g2 )kZ
+                                   Λ∈Wη
+
+
+                                   KC| ln k| k 2
+                               ≤     √           k(f1 , g1 ) − (f2 , g2 )kY
+                                        α
+
+                                                14
+for all (f1 , g1 ), (f1 , g1 ) ∈ Bδ , that is, in view of assumption (4.3) the operator Jα is
+a contraction.                                                                             
+
+    Clearly, the limit (fLα , gLα ) of the successive approximations
+      (fn+1 , gn+1 ) := (fH , gH ) + F0 (Rα (fn , gn )) − Fk (Rα (fn , gn )),         n = 0, 1, . . . ,
+starting with the initial guess (f0 , g0 ) = (fH , gH ) satisfies
+                  (fLα , gLα ) = (fH , gH ) + F0 (Rα (fLα , gLα )) − Fk (Rα (fLα , gLα )).
+Subtracting from this the identity (1.16) yields
+          (fLα , gLα ) − (fL , gL ) = (F0 − Fk )(Rα (fLα , gLα )) − (F0 − Fk )(R(fL , gL )).
+Using the mean value theorem and (3.22) as in the above proof we can estimate
+             k(fLα , gLα ) − (fL , gL )kY ≤ K| ln k| k 2 kRα (fLα , gLα ) − R(fL , gL )kZ .
+From this with the aid of the triangle inequality and (2.7) and (4.2) we obtain
+                                     KC| ln k| k 2                               1
+    k(fLα , gLα ) − (fL , gL )kY ≤     √           k(fLα , gLα ) − (fL , gL )kY + Kη| ln k| k 2 .
+                                          α                                      2
+In view of (4.3) this finally implies that
+                     k(fLα , gLα ) − (fL , gL )kH 1/2 (Γ1 )×H −1/2 (Γ1 ) ≤ L| ln k| k 2
+for some constant L. From this, for the reconstructed curves, via the triangle in-
+equality and (2.7) we obtain the estimate
+                                            LC| ln k| k 2
+      kRα (fLα , gLα ) − Γ0 kC 1 [0,2π] ≤      √          + kRα (fL , gL ) − R(fL , gL )kC 1 [0,2π] .
+                                                  α
+                                                                                  √
+with the right side tending to zero if k and α go the zero such that | ln k| K 2 / α
+tends to zero.
+
+
+5      Numerical algorithm and results
+5.1      Numerical implementation
+In the above iterative procedure, we need the solution of the Cauchy problem for
+the construction of the interior boundary Γ0 from the boundary function ϕ. To this
+end we expand γ ◦ ϕ in a Fourier series
+                                                ∞
+                                                X
+                             (γ ◦ ϕ)(t) =             an eint ,   t ∈ [0, 2π],
+                                               n=−∞
+
+
+                                                     15
+                                                  P∞          n                    it
+and obtain Ψ by the Laurent series Ψ(z) =            n=−∞ an z . Then, t 7→ Ψ(ρe ),
+t ∈ [0, 2π), gives a parametrization of Γ0 . In order to numerically cope with the
+instability of this parametrization with respect to errors in the Fourier coefficients
+an for n < 0 we incorporate a regularization of Tikhonov type and shall also play with
+the truncation level of the series during iterations. The regularized parametrization
+will always be of the form
+                                 N
+                                 X                    N
+                                                      X
+                                          n int                      ρn
+                 Lρ,α,N (t) :=         an ρ e     +         a−n            e−int   (5.4)
+                                 n=0                  n=1
+                                                                  αn + ρ2n
+
+where α = (α1 , · · · , αN ) serves as a regularization parameter. Suggested by the
+algorithm described above, we implemented the following algorithm.
+
+  1. Initiate the iteration procedure with (f, g) = (fH , gH ) and ϕ(t) = t, t ∈ [0, 2π],
+     then find the integer m0 = m for which
+                                                                      2|m|
+                                                                          1
+                                 bm (ϕ; g) − |m| am (ϕ; f )
+                            ρ0 =
+                                 bm (ϕ; g) + |m| am (ϕ; f )
+
+     has the closest value to a given threshold (we choose it equal to 0.5).
+
+  2. Initiate the number of Fourier coefficients by N = Nmin = 1 and put αN =
+     αmin .
+
+  3. At step n + 1, start iterations for fixed (f, g):
+
+        • Update ϕ by solving the differential equation (1.5).
+        • Update ρ using (1.10) with m = m0 .
+        • Update Γ0 = R(f, g) using (5.4). If Γ0 does not lie inside Γ1 or Γ0
+          has crossing points (see comments below), then decrease the number of
+          Fourier coefficients N = max(N −1, Nmin ) and increase the regularization
+          parameter αN = 2αN .
+        • If kLρn+1 ,α,N − Lρn ,α,N k ≤ δkLρn ,α,N k then exit the current loop.
+
+  4. If kϕn+1 − ϕn k ≤ δǫkϕn k or N = Nmax then stop the iterations.
+
+  5. Increase N by one and set αN +1 = αN .
+
+  6. Update (f, g) using (1.17).
+
+
+
+                                                16
+Note that our algorithm gives more power to the regularization by Fourier truncation
+than to the Tikhonov regularization. This was suggested by numerical experiments
+since, for instance, the use of uniform regularization coefficients would decrease the
+accuracy of the final reconstruction. The algorithm contains some parameters: δ, ǫ,
+Nmax , αmin , that have to be tuned. In our experiments, we took δ = 1% and ǫ to be
+equal to the noise level. The choice of the other two parameters is less important
+and would only have effect on the number of iterations. In our experiments we took
+αmin = 0.001 and Nmax = 10.
+    Another issue with the algorithm was how to ensure that Γ0 has no crossing
+points. We were not able to come up with a simple criterion that allows us to check
+this item. However, by requiring that the increment in the length of Γ0 should
+be smaller than the increment in the parametrization norm we observed that the
+obtained parameterizations remain injective during iterations.
+
+5.2    Numerical results
+We choose D1 to be the unit disk in all subsequent experiments. The data (fH , gH )
+used to solve the inverse problem are synthetically produced by numerical compu-
+tation of the solution to the forward problem. Our forward solver is based on a
+boundary integral equation formulation of the problem and the use of a Nyström
+method with weighted trigonometric interpolation quadratures on an equidistant
+mesh, as explained in [2, Chapter 3]. The Cauchy data correspond with an incident
+field of the form
+                                             2
+                                ui,k (x) = J1 (kr)eiθ
+                                             k
+where (r, θ) denotes the polar coordinates of x. The associated incident field for the
+Laplace problem is
+                                      ui,0 (x) = x.
+The Helmholtz Cauchy data is corrupted with 1% point wise random noise. We
+note that this incident field ui,k can be generated from plane incident waves using
+the Jacobi-Anger expansion,
+                                         Z
+                                  iθ  −i 2π ikx·d(θ0 ) iθ0
+                         J1 (kr)e =           e       e dθ0
+                                      2π 0
+
+with d(θ0 ) := (cos θ0 , sin θ0 ).
+   In the following examples we illustrate the satisfactory performance of the al-
+gorithm, even for moderate values of the frequency. We choose k = 1.5 which
+corresponds to a wavelength λ = 4.2, i.e., roughly 4 to 5 times the diameter of the
+
+
+                                         17
+sought obstacles. We observed that for this range, the algorithm is always converg-
+ing, as demonstrated by Figures 5.1–5.3. These figures correspond to obstacles Γ0
+with increasing non convexity and are parametrized by
+
+                     z(t) = (0.2 + 0.4 cos t + q cos 2t, 0.4 sin t),                    0 ≤ t ≤ 2π,              (5.5)
+
+with increasing values q = 0.1, 0.2 , 0, 3 of the parameter q.
+    In all the figures the upper left shows the iterations of the reconstructed geometry
+and the upper right shows the final reconstruction (with the exact curve in dashed
+red). The bottom plots show the Cauchy data (fn , gn ) during the iteration (the
+dashed red lines correspond to the Helmholtz data (fH , gH )). The relative amplitude
+of added random noise is 1% in all examples.
+
+
+
+
+                               Dirichlet dat a                                      Neum ann dat a
+           1.2
+
+                                                                  1.5
+           1.1
+
+
+           1.0
+
+
+           0.9
+
+
+                                                                  1.0
+           0.8
+
+
+           0.7
+
+
+           0.6
+
+
+           0.5                                                    0.5
+
+
+           0.4
+
+
+           0.3
+                 0     1   2      3       4      5   6   7              0   1   2      3      4      5   6   7
+
+
+
+
+      Figure 5.1: Frequency k = 1.5 and exact geometry (5.5) with q = 0.1.
+
+
+
+
+                                                             18
+                      Dirichlet dat a                                      Neum ann dat a
+    1.2                                                  2.0
+
+
+    1.1                                                  1.8
+
+
+                                                         1.6
+    1.0
+
+                                                         1.4
+    0.9
+
+                                                         1.2
+    0.8
+                                                         1.0
+    0.7
+                                                         0.8
+
+    0.6
+                                                         0.6
+
+    0.5
+                                                         0.4
+
+
+    0.4                                                  0.2
+
+
+    0.3                                                  0.0
+          0   1   2      3       4      5   6   7              0   1   2      3      4      5   6   7
+
+
+
+
+Figure 5.2: Frequency k = 1.5 and exact geometry (5.5) with q = 0.2.
+
+
+
+
+                                                    19
+                             Dirichlet dat a                                      Neum ann dat a
+           1.2                                                  2.2
+
+
+                                                                2.0
+
+           1.0
+                                                                1.8
+
+
+                                                                1.6
+
+           0.8
+                                                                1.4
+
+
+                                                                1.2
+           0.6
+                                                                1.0
+
+
+                                                                0.8
+           0.4
+
+                                                                0.6
+
+
+           0.2                                                  0.4
+
+
+                                                                0.2
+                 0   1   2      3       4      5   6   7              0   1   2      3      4      5   6   7
+
+
+
+
+      Figure 5.3: Frequency k = 1.5 and exact geometry (5.5) with q = 0.3.
+
+    For the frequency k = 1.5 we observe that the sequence (fn , gn ) converges to
+(fL , gL ) after a few iterations. Therefore the difference in the accuracy of the recon-
+struction of the geometry is mainly due to the conformal mapping algorithm and
+not to the use of data coming from the Helmholtz equation. Indeed better recon-
+structions are obtained for the convex obstacle, where only a few Fourier coefficients
+are necessary to obtain a good approximation of the shape.
+    In the next series of experiments illustrated in Figures 5.4-5.6 we maintained the
+same settings as for Figures 5.1-5.3 but increased the frequency to k = 2. As one
+observes, more iterations are needed for (fn , gn ) to converge to (fL , gL ). Moreover,
+the accuracy deteriorates as the non convexity increases. In the convex case we
+obtain almost the same accuracy of reconstruction as for k = 1.5.
+
+
+
+
+                                                           20
+                     Dirichlet dat a                                      Neum ann dat a
+   1.4                                                  1.8
+
+
+                                                        1.6
+
+   1.2
+                                                        1.4
+
+
+                                                        1.2
+   1.0
+
+                                                        1.0
+
+
+   0.8                                                  0.8
+
+
+                                                        0.6
+
+   0.6
+                                                        0.4
+
+
+                                                        0.2
+   0.4
+
+
+                                                        0.0
+         0   1   2      3       4      5   6   7              0   1   2      3      4      5   6   7
+
+
+
+
+Figure 5.4: Frequency k = 2 and exact geometry (5.5) with q = 0.1.
+
+
+
+
+                                                   21
+                     Dirichlet dat a                                      Neum ann dat a
+   1.4                                                  1.8
+
+
+                                                        1.6
+   1.2
+                                                        1.4
+
+
+   1.0                                                  1.2
+
+
+                                                        1.0
+   0.8
+                                                        0.8
+
+
+   0.6                                                  0.6
+
+
+                                                        0.4
+   0.4
+
+                                                        0.2
+
+
+   0.2                                                  0.0
+         0   1   2      3       4      5   6   7              0   1   2      3      4      5   6   7
+
+
+
+
+Figure 5.5: Frequency k = 2 and exact geometry (5.5) with q = 0.2.
+
+
+
+
+                                                   22
+                             Dirichlet dat a                                      Neum ann dat a
+                                                                2.5
+
+
+
+
+                                                                2.0
+
+           1.0
+
+
+                                                                1.5
+
+
+
+
+                                                                1.0
+           0.5
+
+
+
+
+                                                                0.5
+
+
+
+
+           0.0                                                  0.0
+                 0   1   2      3       4      5   6   7              0   1   2      3      4      5   6   7
+
+
+
+
+       Figure 5.6: Frequency k = 2 and exact geometry (5.5) with q = 0.3.
+
+Acknowledgement
+Part of this research was carried out while R.K. was visiting INRIA Saclay Ile de France
+and Ecole Polytechnique, Palaiseau. The hospitality and the support are gratefully ac-
+knowledged.
+
+
+References
+ [1] Akduman, I. and Kress, R.: Electrostatic imaging via conformal mapping. Inverse
+     Problems 18, 1659–1672 (2002).
+
+ [2] Colton, D. and Kress, R.: Inverse Acoustic and Electromagnetic Scattering Theory,
+     2nd. ed. Springer, Berlin, 1998.
+
+
+
+                                                           23
+ [3] Colton, D. and Kress, R.: Inverse scattering. In: Handbook of Mathematical Methods
+     in Imaging, Scherzer, ed., Springer, Berlin, 2011, pp. 551–598.
+
+ [4] Dassios, G. and Kleinman, R.: Low Frequency Scattering. Clarendon Press, Oxford,
+     2000.
+
+ [5] Haddar, H. and Kress, R.: Conformal mappings and inverse boundary value problems.
+     Inverse Problems 21, 935–953 (2005).
+
+ [6] Haddar, H. and Kress, R.: Conformal mapping and an inverse impedance boundary
+     value problem. Jour. on Inverse and Ill-Posed Problems 14, 785–804 (2006).
+
+ [7] Haddar, H. and Kress, R.: Conformal mapping and impedance tomography. Inverse
+     Problems 26, 074002 (2010).
+
+ [8] Kress, R.: On the low wave number asymptotics for the two-dimensional exterior
+     Dirichlet problem for the reduced wave equation. Math. Meth. in the Appl. Sci. 9,
+     335–341 (1987).
+
+ [9] Kress, R.: On the low wave number behavior of two-dimensional scattering problems
+     for an open arc. Zeit. für Analysis und Anwend. 18, 297–305 (1999).
+
+[10] Kress, R.: Linear integral equations, 2nd ed. Springer, New York, 1999.
+
+[11] Kress, R.: Inverse Dirichlet problem and conformal mapping. Mathematics and Com-
+     puters in Simulation 66, 255–265 (2004).
+
+[12] Kress, R.: Inverse problems and conformal mapping. Complex Variables and Elliptic
+     Equations 57, 301–316 (2012).
+
+[13] Kress, R. and Rundell, W.: Reconstruction of extended sources for the Helmholtz
+     equation. Submitted.
+
+[14] Potthast, R.: Fréchet differentiability of boundary integral operators in inverse
+     acoustic scattering. Inverse Problems 10, 431–447 (1994).
+
+[15] Wegmann, R.: Methods for numerical conformal mapping. In Handbock of Complex
+     Analysis: Geometric Function Theory, Vol 2, Kühnau, ed., North Holland, Amster-
+     dam, 2006, pp. 351–477.
+
+[16] Werner, P.: Low frequency asymptotics for the reduced wave equation in two-
+     dimensional exterior spaces. Math. Meth. in the Appl. Sci. 8, 134–156 (1986).
+
+
+
+
+                                           24
+

@@ -1,0 +1,2853 @@
+        Max-Plan k-Institut
+         für Mathematik
+   in den Naturwissenschaften
+              Leipzig
+
+
+
+
+  Analysis of Multiple Scattering Iterations for
+     High-frequency Scattering Problems.
+         I: The Two-dimensional Case
+
+
+                               by
+
+                Fatih Ecevit, and Fernando Reitich
+
+Preprint no.: 137                                    2006
+  ANALYSIS OF MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY
+        SCATTERING PROBLEMS. I: THE TWO-DIMENSIONAL CASE
+
+                                      FATIH ECEVIT AND FERNANDO REITICH
+
+
+        Abstract. We present an analysis of a recently proposed integral-equation method for the solution of
+        high-frequency electromagnetic and acoustic scattering problems that delivers error-controllable solutions in
+        frequency-independent computational times. Within single scattering configurations the method is based on
+        the use of an appropriate ansatz for the unknown surface densities and on suitable extensions of the method
+        of stationary phase. The extension to multiple-scattering configurations, in turn, is attained through consid-
+        eration of an iterative (Neumann) series that successively accounts for further geometrical wave reflections.
+        As we show, for a collection of two-dimensional (cylindrical) convex obstacles, this series can be rearranged
+        into a sum of periodic orbits (of increasing period), each corresponding to contributions arising from waves
+        that reflect off a fixed subset of scatterers when these are transversed sequentially in a periodic manner.
+        Here, we analyze the properties of these periodic orbits in the high-frequency regime, by deriving precise
+        asymptotic expansions for the “currents” (i.e. the normal derivative of the fields) that they induce on the
+        surface of the obstacles. As we demonstrate these expansions can be used to provide accurate estimates of
+        the rate at which their magnitude decreases with increasing number of reflections, which defines the over-
+        all rate of convergence of the multiple-scattering series. Moreover, we show that the detailed asymptotic
+        knowledge of these currents can be used to accelerate this convergence and, thus, to reduce the number of
+        iterations necessary to attain a prescribed accuracy.
+
+
+
+
+                                                   1. Introduction
+   The problem of simulating the behavior of wave-like processes has provided a particularly sustained,
+demanding and motivating challenge for the development of efficient and accurate numerical methods since
+the advent of computers. The classical issues present in most other applications, such as those related to
+the environmental and/or geometrical intricacies of the media in which quantities of interest are defined, are
+augmented in the context of wave propagation by the intrinsic complexities (i.e. oscillations) of the quantities
+themselves. In the realm of acoustic or electromagnetic waves, which concerns the present paper, very efficient
+methodologies have been devised, particularly in the last twenty years, to simulate their propagation in rather
+complicated settings. These techniques can be based, for instance, on finite elements (see e.g. [17, 16, 28]
+and the references therein), finite differences [25, 29] or boundary integral equations [8, 3, 10, 4], and they
+can, today, effectively address these problems, with a high degree of accuracy, in domains that can span
+tens or perhaps even a few hundred wavelengths. The very nature of these classical approaches, however,
+limits their applicability at higher frequencies since the numerical resolution of field oscillations translates
+in a commensurately higher number of degrees of freedom and this, in turn, can easily lead to impractical
+computational times. Recently, a new approach that bypasses these limitations was proposed in [6] to deal
+with single-scattering configurations, which was shown to deliver error-controllable solutions with a number
+of operations that is frequency independent. The method was extended in [7] to iteratively include multiple
+scattering effects and, again, each iteration (corresponding to a geometrical reflection in the limit of infinite
+frequency) was shown to be attainable to within any prescribed accuracy with a computational cost that
+does not increase with increasing frequency. Although every numerical experiment in [7] suggests that the
+iterative procedure does converge spectrally (with varying rates), this issue was not explicitly addressed
+and, perhaps more importantly, the dependence of the rate of convergence on the specific configuration
+remains unknown. Here, we take on this very question as we develop a framework for the analysis of the
+multiple-scattering iterations in the context of a set of smooth (convex) interacting scatterers.
+
+  1991 Mathematics Subject Classification. Primary 65N38; Secondary 45M05, 65B99.
+  Key words and phrases. Multiple scattering, high-frequency, integral equations, asymptotic expansions.
+                                                              1
+2                                          F. ECEVIT AND F. REITICH
+
+
+    As we mentioned, our work is based on the recent developments of [6] which rely on a combination of a few
+ideas to efficiently resolve the integral equation formulation of the scattering problem. First, as in previous
+attempts (see e.g. [21, 20, 2, 13, 26]), the method resorts to high-frequency asymptotics (geometrical optics)
+to pre-determine the phase of the unknown field variables, which reduces the problem to one of evaluating
+slowly varying modulations. In contrast with prior work, however, the scheme rigorously accounts for the
+sharp transitions that may be present in these slow envelopes (e.g. across shadow boundaries) and it further
+uses novel quadrature formulas that result in frequency independent evaluations. More precisely, a second
+element in the procedure consists of the use of appropriately refined grids to capture boundary layers, with
+increasing densities in their vicinity but with a fixed, frequncy-independent overall number of nodes. The
+integration scheme, finally, is based on the realization that the extraction of the phase from the unknown
+fields has the additional implication of allowing for a complete determination of the phase of the integrands.
+Indeed, as shown in [6], this characteristic enables the design of a method of “localized integration” around
+critical points (i.e. singular and stationary points) which provides a mechanism for the evauation of the
+integrals to any desired accuracy using a number of quadrature points that remians constant for arbitrarily
+high wavenumbers k. Within single-scattering configurations (i.e. those wherein reflected rays do not return
+to the scatterer) the results in [6] show that these prescriptions lead to a most efficient scattering     solver.
+An actual proof that provides a rigorous upper bound for the operation count (of O k 1/9 ) to maintain
+                                                                                                  
+a prescribed accuracy with increasing frequency in the case of circular/spherical boundaries was recently
+established in [14] for a p-version of a boundary element implementation of this approach. Also, the design
+and implementation of a related methodology (also based on an appropriate “ansatz” and on suitably refined
+discretizations) that is applicable to the treatment of convex polygons has been presented in [9]; in this
+case, the main theoretical result guarantees that, within the framework proposed therein, the error in best
+approximation of the surface current grows at most logarithmically in k.
+    Work on the rigorous incorporation of multiple-scattering effects, on the other hand, reduces to that in [7].
+A basic observation that is exploited in this work concerns a relation between an iterative solution procedure
+for the integral equation and successive geometrical wave reflections in the limit of infinite frequency. More
+precisely, the m-th term in the Neumann series solution of a suitable re-formulation of the integral equation
+(cf. Sect. 2.3 below) can be shown to correspond to the contributions to the overall solution that arise from
+waves that have, in the infinite-frequency limit, reflected precisely m times. As demonstrated in [7], the
+relevance of this interpretation lies in the fact that it allows for the reduction of the full problem to the
+iterated solution of single-scattering problems, to which the methods described above can be readily applied.
+These guarantee that each successive reflection can be accounted for to any desired accuracy in times that do
+not increase with increasing wavenumber, but they do not elucidate the relative size of these contributions
+or their dependence on the geometrical configuration. Here we shed some light on precisely these issues. To
+this end, we begin by showing that the aforementioned series can be rearranged into a sum of periodic orbits
+(of increasing period), each corresponding to contributions arising from waves that reflect off a fixed subset
+of scatterers when these are transversed sequentially in a periodic manner. Thus, these orbits constitute a
+fundamental building block for the multiple-scattering effects, and we proceed to analyze their properties in
+the high-frequency regime. Our approach is based on a derivation of precise asymptotic expansions for the
+“currents” (i.e. the normal derivative of the total fields) that they induce on the surface of the obstacles.
+As we demonstrate these expansions can be used to provide accurate estimates of the rate at which their
+magnitude decreases with increasing number of reflections, which impacts the overall rate of convergence of
+the multiple-scattering series. Moreover, we show that the detailed asymptotic knowledge of these currents
+can be used to accelerate this convergence and, thus, to reduce the number of iterations necessary to attain
+a prescribed accuracy. Finally, our theoretical developments are complemented by a variety of numerical
+results that confirm the accuracy of the high-frequency expansions as well as the benefits of the proposed
+acceleration strategies.
+    The rest of the paper is organized as follows. In Sect. 2 we introduce the scattering problem and its integral
+equation formulations (Sect. 2.1), and we review the basic ideas behind the methods of [6, 7] to resolve these in
+the high-frequency regime (Sects. 2.2 and 2.3, respectively). Further, in Sect. 2.4, we derive a reformulation
+of the multiple scattering series in the form of a sum of contributions arising from periodic orbits which
+highlights the relevance of these paths. Periodic orbits are analyzed in Sects. 3 and 4, where we derive
+asymptotic expansions for the currents induced on the surface of the obstacles and for the rate of decrease
+                          MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                      3
+
+
+of their amplitude as the number of reflections increases. The results of these analyses are exemplified in
+Sect. 5. Sample evaluations of convergence rates and comparisons with the derived asymptotic formulas are
+presented in Sect. 5.1. Finally, in Sect. 5.2 we introduce and illustrate a strategy to accelerate the evaluation
+of the contribution of periodic orbits by incorporating the knowledge garnered from the considerations in
+Sects. 3 and 4. These numerical results demonstrate the sharp characteristics of the analytical derivations,
+and the practical consequences that they may have in evaluating high-frequency scattering returns.
+
+                                                  2. Preliminaries
+   In this section we collect some preliminary results that will provide the framework for the developments
+that follow. We begin with a statement of the scattering problem and recall its integral equation formulation.
+We then review some recently introduced methods for its solution at high frequencies that incorporate
+multiple scattering effects; finally, we show that these effects can be fully accounted for through consideration
+of periodic orbits.
+
+2.1. The scattering problem and integral equations. We consider the problem of evaluating the scat-
+tering of an incident (acoustic / electromagnetic) plane wave uinc (x) = eikα·x , |α| = 1, from a smooth
+impenetrable obstacle K. Throughout this paper we concentrate on two-dimensional configurations for
+which the relevant (frequency-domain) problem is modeled by the scalar Helmholtz equation
+(2.1)                                 ∆u(x) + k 2 u(x) = 0,      x ∈ Ω = R2 \K,
+where the scattered field u is required to satisfy the Sommerfeld radiation condition
+                                                                   
+                                                   x
+(2.2)                               lim |x|1/2        , ∇u(x) − iku(x) = 0.
+                                  |x|→∞           |x|
+For definiteness, we assume Dirichlet conditions on the boundary of the scatterer K (TE polarization in
+electromagnetics)
+(2.3)                                 u(x) = −uinc (x) = −eikα·x ,       x ∈ ∂K.
+As will be clear from the derivations that follow, extensions to other boundary conditions are rather straight-
+forward. The treatment of fully three-dimensional geometries and vector scattering models (e.g. Maxwell’s
+equations) can be carried over with a similar strategy. For these latter cases, however, the actual derivations
+are significantly more involved and the results display some distinct characteristics; their detailed discussion
+is therefore left for future work.
+    The problem (2.1)–(2.3) can be recast in the form of an integral equation in a variety of ways (see e.g. [11]).
+For our purposes, a most convenient form is that derived from the Green identities
+                                       Z                                   
+                                              ∂u(y)                ∂Φ(x, y)
+(2.4)                         −u(x) =               Φ(x, y) − u(y)            ds(y)
+                                        ∂K    ∂ν(y)                 ∂ν(y)
+and
+                                            ∂uinc (y)
+                                                                                   
+                                                                         ∂Φ(x, y)
+                                  Z
+(2.5)                        0=                       Φ(x, y) − uinc (y)                ds(y)
+                                   ∂K        ∂ν(y)                        ∂ν(y)
+valid for all x ∈ Ω, where ν(y) denotes the vector normal to ∂K and exterior to K, and
+                                                  i (1)
+                                              Φ(x, y) =
+                                                    H (k|x − y|)
+                                                  4 0
+is the outgoing Green function. Adding (2.4) and (2.5), and using (2.3), it follows that
+                                          Z
+(2.6)                            u(x) = −     Φ(x, y)η(y) ds(y), x ∈ Ω,
+                                                  ∂K
+where
+                                                     ∂ u(y) + uinc (y)
+                                                                      
+(2.7)                                         η(y) =
+                                                          ∂ν(y)
+4                                            F. ECEVIT AND F. REITICH
+
+
+
+          1
+                                      1000                                      1000
+
+          0
+                                       500                                       500
+
+         −1
+
+                                         0                                         0
+         −2
+
+                                      −500                                     −500
+         −3
+
+
+                                     −1000                                     −1000
+         −4
+              −2   −1   0   1   2        0      1    2     3    4     5    6       0   1   2   3   4   5   6
+
+
+
+                                        30
+                                                                                1000
+                                        25
+
+                                        20                                       500
+
+                                        15
+                                                                                   0
+                                        10
+
+                                         5                                     −500
+
+
+                                         0
+                                                                               −1000
+                                       −5
+                                         0      1    2     3    4     5    6       0   1   2   3   4   5   6
+
+
+
+
+         Figure 1. A single-scattering configuration: the incidence is a plane wave aligned with the
+         x axis and with wavenumber k = 400. Top row: real and imaginary parts of the solution η
+         to (2.8); bottom row: real and imaginary parts of η slow as defined in (2.9).
+
+represents the total induced current in the electromagnetic case. Using (2.6), (2.7) and the jump relations
+for the derivatives of single-layer potentials [11] we obtain the second-kind integral equation
+                                        ∂G(x, y)                 ∂uinc (x)
+                                    Z
+(2.8)                       η(x) −                η(y) ds(y) = 2           , x ∈ ∂K
+                                     ∂K ∂ν(x)                      ∂ν(x)
+for the unknown current η, where we have set G = −2Φ. The solution of the integral equation (2.8) is not
+unique when the wavenumber k is an internal resonance and thus, in practical implementations, a “combined
+field” integral equation (CFIE) formulation is traditionally used [11]. However, the ideas that follow clearly
+extend to the CFIE formulation and thus, for the sake of simplicity in presentation, we shall assume that
+the wave number k is not an internal resonance and work with the integral equation (2.8).
+2.2. High-frequency integral-equation method: single scattering [6]. As recognized in [6, 7], the
+advantages of (2.8) over alternative formulations (e.g. such as those based on the “indirect approach” [11])
+in the numerical simulation of high-frequency applications stem from the physical nature of the unknown
+density η. Indeed, in the absence of multiple scattering, physical considerations suggest that the actual
+current should oscillate in-sync with the incident radiation, which allows for the pre-determination of its
+phase. More precisely, in this case, the current admits a factorization
+(2.9)                                         η(x) = η slow (x) eikα·x ,
+where η slow is “slowly oscillatory”, that is, its variations do not accentuate with increasing frequency and,
+therefore, its numerical approximation demands a significantly reduced number of degrees of freedom (see
+Figure 1). In fact, in case K is convex, a very precise form of (2.9) has been shown to hold [23], which
+provides accurate descriptions for the behavior of the slow envelope in the illuminated and shadow regions
+(2.10)                                ∂K IL = {x ∈ ∂K : α · ν(x) < 0}
+(2.11)                                ∂K SR = {x ∈ ∂K : α · ν(x) > 0}
+(see Figure 2), and for the transition between these through the shadow boundaries
+                                     ∂K SB = {x ∈ ∂K : α · ν(x) = 0}.
+                                  MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                              5
+
+
+
+
+                                                 Reflected                            Penumbra
+                                                   Rays
+
+
+                              Incident                                                Deep
+                                Rays                                                 Shadow
+
+
+
+                                                 Reflected
+                                                   Rays                               Penumbra
+
+
+
+
+              Figure 2. The regions outside a convex object determined by an incident field.
+
+
+
+
+Theorem 2.1 ([23]). If K is convex then, for all P, Q ≥ 0, the current η slow admits the representation
+                                                         Q
+                                                       P X
+                                                       X
+                 slow             slow
+(2.12)       η          (x) = η          (x, k, α) =             k 2/3−2p/3−q bp,q (α, x)Ψ(p) (k 1/3 Z(α, x)) + RP,Q (k, α, x)
+                                                       p=0 q=0
+
+where the complex-valued functions bp,q and the real-valued function Z are smooth, and Ψ is entire in the
+complex plane. Moreover, Z is positive in the illuminated region, negative in the shadow region, and vanishes
+precisely to first order at the shadow boundary (see Figure 2). The function Ψ behaves asymptotically as
+                                    ( P
+                                         n        1−3p
+                                         p=0 ap τ      + O(τ 1−3(n+1) ) as τ → ∞,
+(2.13)                      Ψ(τ ) =          3
+                                      c0 e−iτ /3−iτ β (1 + O(eτ c1 ))   as τ → −∞,
+
+for some constants c0 and c1 > 0, where β = e−2πi/3 β1 and β1 is the right-most root of Ai. And the
+remainder RP,Q satisfies
+                              |Dxγ RP,Q (k, α, x)| ≤ CP,Q,γ (1 + k)− min{2P/3,Q+1/3}+1/3|γ|
+for some constants CP,Q,γ .
+   As was shown in [6], the representations (2.9), (2.12) can be used as the basis for an efficient (spectral)
+numerical scheme for the solution of the scattering problem, which can deliver answers within any prescribed
+accuracy in frequency-independent computational times. The procedure is based on the determination of
+the slow envelope η slow which, from (2.8) and (2.9) clearly solves
+                                  ∂G(x, y) ikα·(y−x) slow
+                              Z
+(2.14)           η slow (x) −              e         η    (y) ds(y) = 2ik α · ν(x), x ∈ ∂K.
+                               ∂K ∂ν(x)
+
+The method of [6] relies on the iterative solution of a discretized version of (2.14), which reduces the problem
+to 1) the determination of an appropriate finite-dimensional representation of the unknown η slow and 2)
+the design of an effective quadrature formula for the integral in the left-hand side. The expansion (2.12)
+provides the theoretical grounds to resolve the first problem: the discretization is chosen to be equispaced,
+and frequency-independent, in the illuminated region and it is refined in a neighborhood of the shadow
+boundaries to capture the corresponding boundary layers. In accordance with (2.12), this neighborhood
+covers a region of size proportional to k −1/3 , where the constant of proportionality is chosen so as to allow
+for the neglect, to within a desired accuracy, of the (exponentially small) contributions arising from the
+remaining, deep shadow region (cf. τ → −∞ in (2.13)). Moreover, equation (2.13) guarantees that a
+fixed , frequency-independent number of points can be placed in these transition regions to obtain uniformly
+accurate solutions.
+6                                             F. ECEVIT AND F. REITICH
+
+
+
+          1
+                                       1000                                      1000
+
+          0
+                                        500                                       500
+
+         −1
+
+                                          0                                         0
+         −2
+
+                                       −500                                     −500
+         −3
+
+
+                                      −1000                                     −1000
+         −4
+              −2   −1   0   1   2         0      1    2    3     4    5     6       0   1   2   3   4   5   6
+
+
+
+
+                                       1000                                      1000
+
+
+
+                                        500                                       500
+
+
+
+                                          0                                         0
+
+
+
+                                       −500                                     −500
+
+
+
+                                      −1000                                     −1000
+
+                                          0      1    2    3     4    5     6       0   1   2   3   4   5   6
+
+
+
+
+         Figure 3. A multiple-scattering configuration: the incidence is a plane wave aligned with
+         the x axis and with wavenumber k = 400. Top row: real and imaginary parts of the solution
+         η to (2.8); bottom row: real and imaginary parts of η(x)e−ikα·x (cf. (2.9)).
+
+
+   The integration scheme, on the other hand, is based on an error controllable extension of the Method of
+Stationary Phase [5]. More precisely, the non-oscillatory nature of η slow and the asymptotic behavior [15]
+                                                            s
+                                    i (1)                 i       2
+(2.15)     G(x, y) = −2Φ(x, y) = − H0 (k|x − y|) ∼ −                     eik|x−y|−iπ/4 as k → ∞, x 6= y,
+                                    2                     2 πk|x − y|
+
+allows for the complete determination of the phase of the integrand in (2.14) for each fixed value of the “target
+point” x. And, as shown in [6], this can be used to suitably localize the integral around critical points (i.e.
+singular points of the integrand, and stationary points of the phase), thereby enabling its evaluation in a
+fixed number of operations independently of k.
+
+2.3. High-frequency integral-equation method: multiple scattering [7]. As is clear from the pre-
+ceding discussion, a factorization of the form (2.9) is crucial in allowing for an efficient numerical solution
+of the integral equation (2.8) in the high-frequency regime. Evidently, in the presence of multiple-scattering
+the relation (2.9) is no longer valid (see Figure 3). However, as suggested in [7], this relation possesses a
+natural extension to this case in the form
+(2.16)                                        η(x) = η slow (x) eikϕ(x) ,
+where ϕ corresponds to the solution of the asymptotic geometrical optics (GO) model, that is, to the solution
+of the eikonal equation.
+   Still, an additional problem arises in this case, as the solution ϕ(x) will generally be multi-valued. On
+the other hand, these multiple values correspond precisely to successive wave reflections which suggests that
+they may be amenable to a sequential treatment. As was shown in [7], this is indeed possible if the integral
+equation (2.8) is suitably reformulated. To review this (with a view to our analysis of the iterations in
+Sects. 3 and
+           S 4), let us assume that the scatterer K is decomposed into a collection of finitely many disjoint
+sets K = σ∈I Kσ . Then, the integral equation (2.8) can be written as
+(2.17)                                               (I − R)η = f
+                           MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                             7
+
+
+where η(x) = (ησ1 (x), . . . , ησ|I| (x))t and f (x) = (fσ1 (x), . . . , fσ|I| (x))t with ησ and fσ defined on ∂Kσ and
+
+                                      fσ (x) = 2ikeikα·x α · νσ (x)              σ∈I ,
+and the operator R is defined as
+                                                     ∂G(x, y)
+                                              Z
+(2.18)                       (Rστ ητ )(x) =                   ητ (y) ds(y)        for x ∈ ∂Kσ .
+                                                  ∂Kτ ∂νσ (x)
+
+Inverting the diagonal part of (2.17) yields the equivalent relation
+(2.19)                                                 (I − T )η = g
+with
+(2.20)                                    gσ = (I − Rσσ )−1 fσ ,            σ∈I
+and
+                                                  (I − Rσσ )−1 Rστ
+                                             
+                                                                           if σ 6= τ
+(2.21)                               Tστ =
+                                                  0                        otherwise.
+As described in [7], the formulation (2.19) provides a convenient mechanism to account for multiple scattering
+since the m-th term in its Neumann series solution
+                                                      ∞
+                                                      X             ∞
+                                                                    X
+(2.22)                                           η=         ηm =          T mg
+                                                      m=0           m=0
+
+corresponds exactly to contributions arising as a result of waves that (in the high-frequency regime) have
+undergone m geometrical reflections. More precisely, we have
+                                           X
+(2.23)                        η m ∂Kσ =         Tστm−1 Tτm−1 τm−2 · · · Tτ1 τ0 gτ0 ,
+                                            τ0 ,···τm−1 ∈I
+                                         σ6=τm−1 ,τj 6=τj−1
+
+where each application of a Tστ entails an evaluation on ∂Kσ of a field generated by a current on ∂Kτ
+(cf. (2.18)), and its use as an incidence for a subsequent solution of a (single-)scattering problem on ∂Kσ
+(corresponding to the inversion of I − Rσσ in (2.21)). In particular, this interpretation guarantees that for
+every path (τ0 , · · · , τm−1 , τm ) with τm = σ in (2.23) the geometrical phase is uniquely defined as
+                                            
+                                            α ·x                                  if m = 0
+                                                           m−1
+(2.24)                    ϕ(x) = ϕm (x) =          m
+                                                           P m              m
+                                             α · x0 (x) +     |xj+1 (x) − xj (x)| if m ≥ 1
+                                                              j=0
+
+for x ∈ ∂Kσ , where the points
+(2.25)                              (xm               m
+                                      0 (x), . . . , xm (x)) ∈ ∂Kτ0 × · · · × ∂Kτm
+
+satisfy
+        m
+        xm (x) = x
+        α · ν(xm (x)) < 0
+       
+                0
+       
+       
+        (xm (x) − xm (x)) · ν(xm (x)) > 0, 0 < j < m
+       
+        j+1
+                      j         j
+(2.26)    xm         m
+           1 (x) − x0 (x)                m         m
+       
+        |xm (x) − xm (x)| = α − 2α · ν(x0 (x)) ν(x0 (x))
+          1         0
+          xm           m
+           j+1 (x) − xj (x)     xm        m
+                                 j (x) − xj−1 (x)      xm        m
+                                                        j (x) − xj−1 (x)
+       
+       
+                                                                          · ν(xm         m
+       
+                             = m                   −2 m                        j (x)) ν(xj (x)), 0 < j < m
+       
+       
+        m             m                  m
+         |xj+1 (x) − xj (x)|   |xj (x) − xj−1 (x)|    |xj (x) − xm
+                                                                 j−1 (x)|
+
+and ν(xm                m
+        j (x)) = ντj (xj (x)). Thus, using (2.24) in (2.16), the numerical approximation of each term in
+(2.23) can be effected following the single-scattering prescriptions described in Sect. 2.2.
+8                                            F. ECEVIT AND F. REITICH
+
+
+2.4. Primitive periodic orbits and multiple scattering reformulation. While, as we mentioned, the
+formulation (2.22), (2.23) of the multiple-scattering effects can be used to reduce the problem of their
+numerical evaluation to that of solving a sequence of single-scattering problems, it is not the one that is
+best suited to analyze their asymptotic properties. To this end, it is more convenient to re-arrange the sum
+(2.22) in a manner that makes it explicit that the multiple-scattering contributions to the induced currents
+can be viewed as arising from a superposition of fields corresponding to infinite, periodic ray paths since, as
+we shall see, these are amenable to an analysis that can determine their asymptotic behavior.
+   The precise definition of these paths, which we shall refer to as “primitive periodic orbits”, is as follows:
+Definition 2.2 (Primitive Periodic Orbits). For n ≥ 2, we call an infinite sequence {σm }m≥0 ∈ I N a
+“primitive n−periodic orbit” if
+                   
+                   
+                      σn−1 6= σ0
+                       σm 6= σm−1 for m = 1, . . . , n − 1
+                   
+                   
+                                       n
+                       ∄m < n with l =    ∈ N and (σ0 , . . . , σm−1 )l = (σ0 , . . . , σn−1 )
+                                       m
+                   
+                   
+                   
+                       σm+jn = σm for m = 0, . . . , n − 1 and j ≥ 0;
+                   
+
+and denote by P n the collection of all primitive n−periodic orbits. For each σ n = {σm
+                                                                                      n
+                                                                                        }m≥0 ∈ P n , we define
+the corresponding “primitive n−periodic orbit correction”
+                                                     
+                                               ησn = ησmn
+                                                           m≥0
+
+by
+                                             
+                                                 gσ0n                if m = 0,
+(2.27)                               ησm
+                                       n =
+                                                 Tσmn σn  η n
+                                                       m−1 σm−1
+                                                                     if m > 0,
+and we let
+(2.28)                                η σn = {η σm
+                                                 n }m≥n−1 = {ησ n }m≥n−1 .
+                                                               m
+
+
+     With this definition, the next result is now immediate.
+Lemma 2.3 (Rearrangement into Primitive Periodic Orbits). If the Neumann series (2.22) converges ab-
+solutely, then
+                                                      ∞
+                                                      X     X
+(2.29)                                       η=g+                   η σn .
+                                                      n=2 σn ∈P n
+
+   Note that explicitly, from (2.20) and (2.21), the components of g = (gσ1 , . . . , gσI )t in (2.29) are the
+solutions of the integral equations
+                                      ∂G(x, y)                  ∂uinc (x)
+                                   Z
+(2.30)                    gσ (x) −             gσ (y) ds(y) = 2           , x ∈ ∂Kσ
+                                    ∂Kσ ∂ν(x)                    ∂ν(x)
+while the functions ησmn in (2.28) that contribute to η n solve
+                                                       σ
+
+                               ∂G(x, y)                        ∂G(x, y)
+                         Z                              Z
+(2.31)        ησmn (x) −                ησm
+                                          n (y) ds(y) =                 ησm−1
+                                                                          n   (y) ds(y),        x ∈ ∂Kσm
+                                                                                                       n .
+                          ∂Kσ n ∂ν(x)                    ∂Kσ n  ∂ν(x)
+                               m                                  m−1
+
+Equivalently, the equations for the slow envelopes read
+                                                                                  ∂uinc (x)
+                                                                                           
+                          ∂G(x, y) ik(ϕ0 (y)−ϕ0 (x)) slow
+                      Z
+            slow                                                     −ikϕ0 (x)
+(2.32)     gσ (x) −                 e               gσ (y) ds(y) = e            2             ,      x ∈ ∂Kσ
+                       ∂Kσ ∂ν(x)                                                   ∂ν(x)
+and
+                          ∂G(x, y) ik(ϕσn (y)−ϕσn (x)) slow
+                     Z
+(2.33) ησslow
+           n (x) −                e     m       m     ησmn (y) ds(y)
+          m
+                      ∂Kσm
+                         n ∂ν(x)
+                                                                             ∂G(x, y) ikϕσm−1
+                                                                  Z
+                                                      −ikϕσmn (x)                         n   (y) slow
+                                                   =e                                e           ησm−1
+                                                                                                    n  (y) ds(y),
+                                                                        ∂Kσn  ∂ν(x)
+                                                                             m−1
+                              MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                                9
+
+                                                                                m               m
+for x ∈ ∂Kσm n , where the phase ϕσ n (x) is defined as in (2.24) on the path (x
+                                   m                                            0 (x), . . . , xm (x)) ∈ ∂Kσ0n ×
+. . . × ∂Kσm
+           n given by (2.26).
+
+
+
+                        3. Asymptotic expansions of currents on periodic orbits
+   In this section we derive expressions for the asymptotic behavior of the currents ησm    n (x) in (2.31) with
+
+arbitrary period n. As we shall show in the following sections these formulas can be used to derive asymptotic
+convergence rates as the number of reflections increases and, moreover, they can also serve as the basis for
+acceleration strategies that allow for the attainment of accurate solutions with a reduced number of iterations.
+   For the derivations that follow we shall assume that the obstacles {Kσ : σ ∈ I} are convex, that they
+possess regular parameterizations
+(3.1)                                    xσ (tσ ) = (x1σ (tσ ), x2σ (tσ )),   0 ≤ t ≤ 2π
+(in counterclockwise orientation), and that they satisfy
+    (a) the visibility condition
+                                ∀σ, τ, ρ ∈ I :       Kρ ∩ co(Kσ , Kτ ) 6= ∅ ⇒ ρ ∈ {σ, τ }
+and
+      (b) the no-occlusion condition
+                            ∀σ, τ ∈ I :       {x + tα : x ∈ Kσ , t ∈ R} ∩ Kτ 6= ∅ ⇒ σ = τ.
+                                                                                         m               m
+These conditions guarantee that, for any given x ∈ ∂Kσm          n , the ray path (x
+                                                                                         0 (x), . . . , xm (x)) ∈ ∂Kσ0n × . . . ×
+∂Kσm n determined by the conditions (2.26) is well-defined. For brevity, we shall henceforth refer to this path
+
+as the “broken (m + 1)-ray terminating at x ∈ ∂Kσm          n ”. Further, the calculations below on the asymptotic
+
+behavior of the induced currents are independent of the periodicity of the path σ n and we shall therefore
+simply write Km , ηm , xm , tm , . . ., for Kσm
+                                              n , ησ n , xσ n , tσ n , . . ., to simplify the notation.
+                                                    m      m      m
+   The main result in this section is summarized in the following theorem.
+Theorem 3.1. For any m ≥ 0, the iterated current ηm satisfies
+                                      
+                                       2ik α · ν(x)                                                if m = 0
+            slow
+                 (x) = 1 + O k −1 ×
+                                 
+(3.2)      ηm
+                                                   m      −1/2 slow
+                                         Qm (x) [Rm  (x)]     ηm−1 (xm
+                                                                     m−1 (x))                       if m ≥ 1
+                                      
+                                                                 IL
+as k → ∞, on any compact subset of the illuminated region ∂Km        (cf. (2.10)). Here
+                                       m                       m                     −1
+                                  x − xm−1 (x)            x − xm−1 (x)
+                                                       
+                                                                             m
+                       Qm (x) =                 · ν(x)                  · ν(xm−1 (x))
+                                 |x − xm
+                                       m−1 (x)|          |x − xm
+                                                               m−1 (x)|
+and Rjm (x) is defined recursively as
+                                        m
+                                        b1 (x)
+                                                                               !    if j = 1
+(3.3)                      Rjm (x) =      m        m            1
+                                        bj (x) + cj (x) 1 − Rm (x)
+                                                                                    if 2 ≤ j ≤ m
+                                                              j−1
+
+where
+                                             2κ(xm           m         m
+                                                  j−1 (x)) |xj (x) − xj−1 (x)|
+(3.4)                       bm
+                             j (x) = 1 +                                               1≤j≤m
+                                              xm         m
+                                               j (x) − xj−1 (x)
+                                                                  · ν(xm
+                                                                       j−1 (x))
+                                             |xj (x) − xm
+                                               m
+                                                         j−1 (x)|
+
+                                                  |xm        m
+                                                    j (x) − xj−1 (x)|
+(3.5)                                 cm
+                                       j (x) =                                  2≤j≤m
+                                                 |xj−1 (x) − xm
+                                                   m
+                                                              j−2 (x)|
+
+and κ(z) denotes the curvature at the point z.
+Remark 3.2. Note that the definition of the sequence {Rjm (x)}1≤j≤m coincides precisely with that of
+{Sj−1 }1≤j≤m in equations (A.9)-(A.10) of Appendix A and it is therefore related to the second derivatives
+of the phase through the corresponding version of (A.8).
+10                                          F. ECEVIT AND F. REITICH
+
+
+  As a simple consequence of Theorem 3.1, we have the following corollary which will constitute the starting
+point of our derivation of a rate of convergence formula on periodic orbits in §4.
+Corollary 3.3. For any m ≥ 1, the iterated current ηm satisfies
+(3.6)                                   ηm (x) = (1 + O(k −1 )) 2ik ηm
+                                                                     A
+                                                                       (x)
+                                                          IL                  A
+on any compact subset Sm of the m-th illuminated region ∂Km  as k → ∞. Here, ηm is defined over the
+entire boundary ∂Km by
+                                       A
+(3.7)                                 ηm (x) = (−1)m eikϕm (x) βm (x) γm (x)
+where
+                                    m
+                                    Y     1                           x − xm
+                                                                           m−1 (x)
+(3.8)                    βm (x) =                   and   γm (x) =                  · ν(x)
+                                                                     |x − xm
+                                        q
+                                    j=1  Rjm (x)                           m−1 (x)|
+
+and where Rjm (x) are as given in Theorem 3.1.
+
+Proof. Given x ∈ ∂Km , let (x0 , . . . , xm ) be the broken (m + 1)-ray terminating at x.        As ηm (x) =
+              slow
+exp(ikϕm (x))ηm    (x), and
+                                 x1 − x0              xj+1 − xj             xj − xj−1
+                     α · v0 = −            · ν0 and               · νj = −              · νj
+                                |x1 − x0 |           |xj+1 − xj |          |xj − xj−1 |
+(1 ≤ j ≤ m − 1), repeated application of Theorem 3.1 yields
+                                                                             m
+                                                                             Y     1
+                        ηm (x) = (1 + O(k −1 )) 2ik(−1)m eikϕm (x) γm (x)        q          .
+                                                                             j=1  Rjj (xj )
+
+Since, for 1 ≤ j ≤ m, Rjm (x) = Rjj (xj ), the result follows.                                               
+   The proof of Theorem 3.1 is based on an asymptotic analysis of the integrals in (2.32)-(2.33). The first
+result below determines the asymptotic value of the right-hand side of (2.33), which correspond to the
+(normal derivative of) the field
+                                 Z
+                      scat                    slow
+(3.9)                um−1 (x) ≡      G(x, y) ηm−1  (y)eikϕm−1 (y) ds(y) x ∈ R2 \K m−1
+                                    ∂Km−1
+scattered by a current generated on the m − 1st obstacle in the path and evaluated on the mth obstacle.
+Lemma 3.4 (Asymptotic Expansions of Right-hand Sides). For m ≥ 1, the asymptotic expansion, as
+k → ∞, of the right-hand side of (2.33) coincides with the right-hand side of (3.2) on any compact subset of
+        SB
+∂Km \∂Km   .
+
+Proof. Given x = xm (tm ) = xm                   m         m
+                              m ∈ ∂Km , let (x0 , . . . , xm ) ∈ ∂K0 × · · · × ∂Km be the broken (m + 1)-ray
+terminating at x. We write the right-hand side integral in (2.33) as
+                                                    2 Z
+              ∂G(x, y) slow                                            ∂G(x, y) slow
+       Z                                           X
+                      ηm−1 (y)eik ϕm−1 (y) ds(y) =              Λj (y)          ηm−1 (y)eik ϕm−1 (y) ds(y)
+         ∂Km−1 ∂ν(x)                               j=1 ∂Km−1
+                                                                        ∂ν(x)
+where {Λj }j=1,2 is a smooth partition of unity defined on the curve ∂Km−1 , and the support of Λ1 is chosen
+to be a small neighborhood of xm  m−1 whose size is independent of k. Then, the convexity, visibility and
+no-occlusion conditions combined with Lemma A.2 in Appendix A, imply that [24]
+                                      ∂G(x, y) slow
+                         Z
+                               Λ2 (y)           η    (y)eik ϕm−1 (y) ds(y) = O(k −∞ )
+                          ∂Km−1         ∂ν(x) m−1
+since the integrand is regular and its phase is never stationary on the support of Λ2 . Concerning the integral
+                                (1)              (1)
+on the support of Λ1 , since dH0 (z)/dz = −H1 (z) [15], we have
+                                            (1)
+                       ∂G(x, y)    i ∂H0 (k|x − y|)  ik (1)          x−y
+                                =−                  = H1 (k|x − y|)         · ν(x)
+                        ∂ν(x)      2    ∂ν(x)         2             |x − y|
+                               MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                                      11
+
+
+so that                                r
+                                            k ei(k|x−y|−π/4) x − y
+                                                                                         
+                     ∂G(x, y)                                                        1
+                              =                  p                 · ν(x) 1 + O               ;
+                      ∂ν(x)                2π      |x − y| |x − y|                k|x − y|
+accordingly
+                                              ∂G(x, y) slow
+                           Z
+                                     Λ1 (y)           η     (y) eik ϕm−1 (y) ds(y) = I + O(I/k)
+                           ∂Km−1               ∂ν(x) m−1
+where
+                                           r
+                                                k
+                                                    Z
+(3.10)                     I = e−iπ/4                          eik{|x−y|+ϕm−1 (y)} h(y) ηm−1
+                                                                                         slow
+                                                                                              (y) ds(y)
+                                               2π       ∂Km−1
+
+and
+                                                        Λ1 (y) x − y
+                                                h(y) = p                · ν(x) .
+                                                        |x − y| |x − y|
+To estimate I, first let
+
+(3.11) ϕtm (tm−1 ) ≡ |x − xm−1 (tm−1 )| + ϕm−1 (xm−1 (tm−1 ))
+                                                                                                           m−2
+                                                                                                           X
+                                                                       = |x − xm−1 (tm−1 )| + α · xm−1
+                                                                                                   0   +            |xm−1    m−1
+                                                                                                                      j+1 − xj   |
+                                                                                                            j=0
+
+where xm−1                      m−1
+       m−1 = xm−1 (tm−1 ) and (x0   , · · · , xm−1
+                                               m−1 ) is the broken m-ray terminating at xm−1 (tm−1 ), denote
+the phase of the integrand in (3.10), so that the integral in (3.10) has the parametric representation
+                           Z 2π
+                                                                 ·
+(3.12)                          eik ϕtm (tm−1 ) h(xm−1 (tm−1 )) |xm−1 (tm−1 )| dtm−1 .
+                                 0
+Lemma A.2 states that the phase in (3.11) is stationary at tm−1 only when
+(3.13)                                                  xm−1 (tm−1 ) = xm
+                                                                        m−1 .
+                                             IL
+Second, recall that on any compact set S ⊂ ∂Km−1 , we have [23, 24]
+                                                                       ∞
+                                                                       X
+                                                      slow
+                                                     ηm−1  (x) ∼             k 1−j aj (x)
+                                                                       j=0
+
+in the sense that                                                        
+                                                        M
+                                                                                                −M
+                                                        X
+                               Dxr ηm−1
+                                     slow
+                                          (x) −               k 1−j aj (x) ≤ C(M, r, S) (1 + k)
+                                                        j=0
+
+for all M ≥ 0 and r ≥ 0. Therefore
+    Z                                                                                 Z
+            ik{|x−y|+ϕm−1 (y)}
+                                    slow       slow  m
+                                                                                  −M
+          e                    h(y) ηm−1 (y) − ηm−1 (xm−1 ) ds(y) ≤ 2C(M, S)(1 + k)                                    |h(y)| ds(y)
+      ∂Km−1                                                                                                   ∂Km−1
+                                                     M
+                                                     X             Z
+                                                           k 1−j             eik{|x−y|+ϕm−1 (y)} h(y) aj (y) − aj (xm
+                                                                                                                        
+(3.14)                                           +                                                                  m−1 ) ds(y)
+                                                     j=0            ∂Km−1
+
+                           ′                                                                                   ′′
+for all M ≥ 0. Since φtm (tm−1 ) = 0 only when (3.13) is satisfied and, in this case, φtm (tm−1 ) > 0 (cf.
+equation (A.8) and Theorem A.3 in Appendix A), an appeal to stationary phase lemma [18] yields
+                   Z
+                          eik{|x−y|+ϕm−1 (y)} h(y) aj (y) − aj (xm                 −3/2
+                                                                     
+                                                                 m−1 ) ds(y) = O(k      )
+                      ∂Km−1
+
+where we have used that aj (y) − aj (xm                        m
+                                      m−1 ) vanishes at y = xm−1 . By (3.14), we therefore get that
+                      Z
+                              eik{|x−y|+ϕm−1 (y)} h(y) ηm−1
+                                                       slow        slow
+                                                                         (xm
+                                                                                
+                                                             (y) − ηm−1    m−1 ) ds(y)
+                               ∂Km−1
+12                                            F. ECEVIT AND F. REITICH
+
+
+is bounded by O(k −M ) + O(k −1/2 ) for all M ≥ 0. This implies, in particular, that
+                                             r
+                                       −iπ/4    k slow m
+(3.15)                          I −e              η    (x    ) J ≤ O(1)
+                                               2π m−1 m−1
+where we have set                        Z
+                                   J =             eik{|x−y|+ϕm−1 (y)} h(y) ds(y) .
+                                             ∂Km−1
+Applying the stationary phase lemma once more, we obtain
+                                  s
+                             iπ/4        2π               ·m
+(3.16)                 J =e           ′′         h(xm
+                                                    m−1 )|xm−1 |e
+                                                                  ikϕm (x)
+                                                                           + O(k −3/2 )
+                                    kφtm (tm−1 )
+where we have used that, under the condition (3.13),
+                                                                  m−2
+                                                                  X
+                       ϕtm (tm−1 ) = |x − xm            m
+                                           m−1 | + α · x0 +             |xm      m
+                                                                          j+1 − xj | = ϕm (x).
+                                                                  j=0
+
+It therefore follows from (3.15) and (3.16) that
+                  ·m                                                      ·m
+                                        
+           m
+       h(x      )|x    |                                         h(xm
+                                                                    m−1 )|xm−1 | ikϕm (x) slow
+I =  qm−1 m−1 eikϕm (x) + O(k −1 ) ηm−1    slow
+                                                  (xm
+                                                    m−1 )+O(1) =  q             e        ηm−1 (xm
+                                                                                                m−1 )+O(1) .
+            ′′                                                       ′′
+           φtm (tm−1 )                                              φtm (tm−1 )
+Accordingly the right-hand side of (2.33) satisfies
+                                                                    ·m
+                      ∂G(x, y) slow                        h(xm
+                                                              m−1 )|xm−1 | slow
+                 Z
+      −ik ϕm (x)                        ikϕm−1 (y)
+    e                         ηm−1 (y)e             ds(y) = p ′′          ηm−1 (xm
+                                                                                 m−1 ) + O(1)
+                  ∂Km−1 ∂ν(x)                                 ϕtm (tm−1 )
+                                                   ·m
+                                          |xm−1 |           x − xm
+                                                                 m−1
+                                  =p                                   · ν(x) ηm−1 (xm
+                                                                                     m−1 ) + O(1)
+                                    |x − xm−1 |ϕtm (tm−1 ) |x − xm
+                                          m     ′′
+                                                                 m−1 |
+                                              ·m
+                                       |xm−1 | Qm (x)       x − xm
+                                                                 m−1
+                                  =p      m     ′′               m     · ν(xm            m
+                                                                            m−1 ) ηm−1 (xm−1 ) + O(1)
+                                    |x − xm−1 |ϕtm (tm−1 ) |x − xm−1 |
+                                      m         −1/2
+                                  = [Rm (x)]            Qm (x) ηm−1 (xm
+                                                                      m−1 ) + O(1)
+
+where the last equality follows from Remark 3.2 and the definition (A.8).                                   
+   To complete the proof of Theorem 3.1 we need only show that, for a target point in the m-th illuminated
+region, the integrals on the left-hand sides of (2.32)–(2.33) are negligible. To this end, we will make use of
+the following identities.
+Lemma 3.5. Let m ≥ 0 and xm = xm (tm ) ∈ ∂Km be fixed. Then, letting
+               f (τm ) = ϕm (xm (τm )) − ϕm (xm (tm ))         and       g(τm ) = |xm (τm ) − xm (tm )|
+we have
+                                         ·
+                                    
+                                     α · xm (τm )                               if m = 0
+                          df (τm )  
+(3.17)                             =
+                            dτm         x (τ ) − xm−1 (τm ) ·
+                                      m m                     · xm (τm )        if m ≥ 1
+                                     
+                                     
+                                       |xm (τm ) − xm−1 (τm )|
+and
+                                       xm (τm ) − xm (tm ) ·
+                                    
+                                                         · xm (τm )          if τm 6= tm ,
+                                     m (τm ) − xm (tm )|
+                                      |x
+                                    
+                                    
+                                    
+                         dg(τm )
+(3.18)                           =
+                          dτm      
+                                     ·
+                                      xm (tm ) ·
+                                                · xm (tm )                    if τm = tm .
+                                   
+                                   
+                                    ·
+                                     |xm (tm )|
+                               MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                       13
+
+
+where, for m ≥ 1 and xm (τm ) ∈ ∂Km , we denote by (x0 , . . . , xm ) ∈ ∂K0 × · · · × ∂Km the broken (m + 1)-ray
+terminating at xm (τm ).
+
+Proof. A direct calculation yields
+                                          m−1
+                                            X  xi − xi−1                   
+    df (τm )         x1 − x0       · dτ0                        xi+1 − xi       · dτi     xm − xm−1 ·
+             = α−                · x0     +                  −                · xi     +              · xm
+      dτm           |x1 − x0 |        dτm   i=1
+                                                |xi − xi−1 |   |xi+1 − xi |        dτm   |xm − xm−1 |
+
+which reduces to (3.17) since the tuple (x0 , . . . , xm ) is the broken (m + 1)-ray terminating at xm (τm ). The
+proof of (3.18) is straighforward.                                                                             
+  With the identities (3.17) and (3.18), we are now in a position to prove the following lemma.
+Lemma 3.6 (Asymptotic Expansions of Left-hand Sides). For any m ≥ 0, the left-hand side integral in
+(2.32)–(2.33) satisfies
+                        ∂G(x, y) ik{ϕm (y)−ϕm (x)} slow
+                   Z
+                                e                 ηm (y)ds(y) = O(k −1 )ηm
+                                                                         slow
+                                                                              (x) + O(k −1 )
+                    ∂Km ∂ν(x)
+                           IL
+on any compact subset of ∂Km  as k → ∞.
+
+                                            IL
+Proof. Let S be a compact subset of ∂Km        , and x ∈ S. Denoting the parametrization of the curve ∂Km by
+          1       2
+y(τ ) = (y (τ ), y (τ )) and assuming that x = y(t), we have
+                                                                     Z 2π
+                            ∂G(x, y) ik{ϕm (y)−ϕm (x)} slow
+                       Z
+                                                                                slow
+                                    e                 ηm (y)ds(y) =      F (τ )ηm    (y(τ ))dτ
+                         ∂Km ∂ν(x)                                    0
+where we have set
+                       ik ik(ϕm (y(τ ))−ϕm(y(t))+|y(τ )−y(t)|)                       y(τ ) − y(t)             ·
+(3.19)      F (τ ) =      e                                    × H(k|y(τ ) − y(t)|)                · ν(y(t)) |y(τ )|
+                        2                                                           |y(τ ) − y(t)|
+                       (1)
+with H(z) = e−iz H1 (z). Parallel with the treatment of the right-hand side integrals, we write
+                       Z 2π                      X2 Z 2π
+                                  slow                                  slow
+(3.20)                    F (τ ) ηm (y(τ )) dτ =        Λj (τ ) F (τ ) ηm    (y(τ )) dτ
+                                   0                        j=1   0
+
+where Λ1 and Λ2 form a smooth partition of unity of the curve ∂Km but, in this case, the support of Λ1 is
+a small neighborhood of x whose size will be chosen below, independently of k. As with the right-hand-side
+integrals [24], the integral involving Λ2 is of order O(k −∞ ) so that
+                         Z 2π                       Z 2π
+                                    slow                           slow
+(3.21)                       F (τ )ηm    (y(τ ))dτ = Λ1 (τ )F (τ )ηm    (y(τ ))dτ + O(k −∞ )
+                               0                        0
+Since the estimation of the integral on the right-hand side of (3.21) is the same on the intervals [t, t + π] and
+[t − π, t], we shall only consider the one on [t, t + π]. To this end, we introduce the change of variables
+                             u = h(τ ) := ϕm (y(τ )) − ϕm (y(t)) + |y(τ ) − y(t)| = f (τ ) + g(τ )
+where the functions f and g are as given in Lemma 3.5. From this lemma it follows that we can choose
+ε so that the functions f, g and h are invertible in [t, t + ε] and we let the support of Λ1 be contained in
+[t − ε, t + ε]. Note that, as we anticipated, ε is independent of k and, moreover, it can be chosen to depend
+only on S. Therefore, setting ǫ = h−1 (t + ε), we have
+                            Z t+π
+                                                               ik ǫ iku
+                                                                 Z
+                                              slow
+(3.22)                          Λ1 (τ )F (τ )ηm    (y(τ ))dτ =      e F1 (k, u)ρ(k, u)du
+                              t                                 2 0
+where
+                                                                         ′ y(h
+                                                                               −1
+                                                         ·                        (u)) − y(t)
+(3.23)        F1 (k, u) = Λ1 (h−1 (u))H(kg(h−1 (u)))|y(h−1 (u))|[h−1 (u)]      −1
+                                                                                              · ν(y(t))
+                                                                          |y(h (u)) − y(t)|
+and
+                                                           slow
+(3.24)                                          ρ(k, u) = ηm    (y(h−1 (u))) .
+14                                               F. ECEVIT AND F. REITICH
+
+                                                                                                          IL
+  To estimate the integral in the right-hand-side of (3.22) we first recall that on any compact set S ⊂ ∂Km  ,
+we have [23, 24]
+                                                               ∞
+                                                               X
+                                                  slow
+(3.25)                                           ηm    (x) ∼         k 1−j aj (x)
+                                                               j=0
+
+in the sense that
+                                                                
+                                                 M
+                                                                                                      −M
+                                                 X
+(3.26)                     Dxr ηm
+                                 slow
+                                      (x) −            k 1−j aj (x) ≤ C(M, r, S) (1 + k)
+                                                 j=0
+
+for all M ≥ 0 and r ≥ 0. Then, setting bj (u) = aj (y(h−1 (u))), we obtain
+    Z ǫ                                                          Z ǫ
+       eiku F1 (k, u) [ρ(k, u) − ρ(k, 0)] du ≤ C(M, S) (1 + k)−M    |F1 (k, u)| du
+      0                                                                        0
+                                                                               XM            Z ǫ
+                                                                           +         k 1−j      eiku [bj (u) − bj (0)] F1 (k, u)du
+                                                                               j=0            0
+
+                                slow
+for all M ≥ 0. Since ρ(k, 0) = ηm    (x) the result will follow provided that
+                                          Z ǫ
+(3.27)                                       eiku F1 (k, u)du = O(k −2 )
+                                                 0
+
+and
+                                    Z ǫ
+(3.28)                                 eiku [bj (u) − bj (0)] F1 (k, u)du = O(k −3 ) .
+                                     0
+
+These equalities, on the other hand, follow from the first order vanishing of F1 (k, u) at u = 0. Indeed, if b(u)
+vanishes at 0, an integration by parts yields
+                               Z ǫ                         Z ǫ
+                                                                                ′
+(3.29)                      k 3 eiku b(u)F1 (k, u)du = ik 2 eiku [b(u)F1 (k, u)] du
+                                0                                      0
+
+and the expression on the right-hand side of (3.29) can be treated similar to (3.27) by expanding b into a
+Taylor series. We shall therefore verify only (3.27). To this end, expanding F1 in a Taylor series around 0,
+we see that the left-hand side of (3.27) has the same asymptotic order in k (as k → ∞) with that of
+                                     Z ǫ                            !
+                                          iku    ku ku             u
+                                   k     e H             Λ1 t + ·       du
+                                      0           β   β          β|x|
+for some non-zero constant β. To complete the proof, it therefore suffices to show that, as k → ∞, we have
+                                     Z ǫ1
+                                   k      eikβv H(kv) kv Λ(v) dv = O(1)
+                                             0
+                                             ·
+where ǫ1 = ǫ/β and Λ(v) = Λ1 (t + v/|x|). Equivalently, with β1 = β − 1, it suffices to show that
+                                 Z a+b
+                                                (1)
+(3.30)                         k       eiβ1 kv H1 (kv) kv Γa,b (v) dv = O(1)
+                                         0
+
+where Γa,b = Λ, a + b = ǫ1 , Γa,b ≡ 1 on [−a, a] and reduces smoothly to zero on [−ǫ1 , ǫ1 ]\[−a, a].
+   Now, let Γǫ2 ,ǫ2 be a smooth cut-off function that is identically 1 on [−ǫ2 , ǫ2 ] and that reduces smoothly
+to zero on [−2ǫ2 , 2ǫ2 ] − [−ǫ2 , ǫ2 ]; here we have chosen ǫ2 so that ǫ2 ≫ k −1 but ǫ2 k = O(1) is independent of
+k. Therefore
+      Z 2ǫ2                                    Z 2ǫ2 k                               Z 2ǫ2 k
+                   (1)                                                    (1)                 (1)
+     k    eiβ1 kv H1 (kv)kvΓǫ2 ,ǫ2 (v)dv =           eiβ1 v Γǫ2 ,ǫ2 (v/k)H1 (v)vdv ≤         H1 (v) v dv = O(1)
+          0                                      0                                                0
+                            MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                                                                15
+
+
+since ǫ2 k = O(1). On the other hand, on account of the asymptotic expansion (2.15) and our choice that
+ǫ2 k ≫ 1, the integral
+                              Z a+b
+                                             (1)
+                            k       eiβ1 kv H1 (kv) kv (Γa,b (v) − Γǫ2 ,ǫ2 (v)) dv
+                                        ǫ2
+have the same order in k (as k → ∞) with that of
+                                     Z a+b
+(3.31)                         k 3/2       eiβkv v 1/2 (Γa,b (v) − Γǫ2 ,ǫ2 (v)) dv ;
+                                               ǫ2
+
+and integrating by parts, we see that (3.31) have the same order in k as
+             Z a+b      h                              i′
+(3.32) k 1/2       eiβkv (Γa,b (v) − Γǫ2 ,ǫ2 (v)) v 1/2 dv
+              ǫ2
+                  (Z
+                        a+b                                           2ǫ2                                       Z a
+                                                                                                            1
+                                                      Z
+            = k 1/2           eiβkv v 1/2 Γ′a,b (v) dv −                    eiβkv v 1/2 Γ′ǫ2 ,ǫ2 (v) dv +              eiβkv v −1/2 dv
+                        a                                            ǫ2                                     2    2ǫ2
+                                              Z 2ǫ2                                                    Z a+b                                         )
+                                          1               iβkv       −1/2                          1                 iβkv                −1/2
+                                        +             e          v          (1 − Γǫ2 ,ǫ2 (v)) dv +               e          Γa,b (v) v          dv       .
+                                          2    ǫ2                                                  2    a
+
+Now, by repeated integration by parts, we see that the first integral on the right-hand side of (3.32) is of
+order O(k −n ) for all n ≥ 1; using the relation ǫ2 k = O(1), the second and fourth integrals are easily shown to
+be of order O(k −1/2 ); and an integration by parts shows that the last integral is of order O(k −1/2 ). Finally,
+concerning the second integral on the right-hand side of (3.32), we recall that [15]
+                                 Z 1
+                                     eiγ w−1/2 dw = 2 1 F1 (1/2, 3/2, iγ) , γ>0
+                                    0
+where 1 F1 is a hypergeometric function. Therefore, a straightforward computation yields
+                Z a
+(3.33)              eiβkv v −1/2 dv = 2a1/2 1 F1 (1/2, 3/2, iβak) − 2(2ǫ2 )1/2 1 F1 (1/2, 3/2, 2iβǫ2k) .
+                  2ǫ2
+
+Since a is independent of k, the asymptotic expansion [15]
+                                                                                         √
+                                               1 F1 (1/2, 3/2, iβak) = O(1/               ak)
+implies that the first term on the right-hand side of (3.33) is of O(k −1/2 ). On the other hand, since
+                                                                           1/2
+ǫ2 k = O(1), the second term on the right-hand side of (3.33) is of order ǫ2 = O(k −1/2 ). This completes
+the proof.                                                                                             
+
+                                 4. Rate of convergence on periodic orbits
+   In this section we analyze the asymptotic expansions in Corollary 3.3 to derive high-frequency rate-of-
+convergence formulas for periodic orbits. Throughout this section, we shall assume that {σm }m≥0 ∈ I ∞
+is a fixed n−periodic multiple-scattering sequence (i.e. σm+1 6= σm for all m ≥ 0, and σr+qn = σr for
+0 ≤ r ≤ n − 1 and q ≥ 0); as before, we will write Km , ηm , . . . instead of Kσm , ησm , etc.
+   As is apparent from Corollary 3.3, the analysis of the currents ηm on an n−periodic orbit requires the
+                        A     A                                                IL          IL
+analysis of the ratios ηm+n /ηm and of the jointly illuminated regions ∂Km+n        ∩ ∂Km     . Our main results
+in this direction are summarized in the next two theorems. The first result identifies a rate-of-convergence
+                                      A
+Rn,k for the “approximate currents” ηm   defined in (3.7).
+Theorem 4.1. There exist uniquely determined constants
+(4.1)                          Φn ∈ R+              and              {Lr : r = 0, . . . , n − 1} ⊂ (1, ∞)
+with the property that, for any m > 2n and x ∈ ∂Km ,
+                                                                                  A
+                                     A               A                           ηm (x)
+                                    ηm+n (x) − Rn,k ηm (x) ≤                            F ≤ δ m/2 F
+                                                                                 γm (x)
+16                                                 F. ECEVIT AND F. REITICH
+
+
+where
+                                                                        n−1
+                                                              n ikΦn1   Y
+                                                Rn,k = (−1) e      √ ,
+                                                               r=0
+                                                                    Lr
+                                                       n       m/2
+                                                                    o
+                            F = F (C, k, δ, m, n) = min 2, eCkδ − 1 δ n/2 + Cδ (m−n)/2
+and the constants C = C(K, α) and δ = δ(K, α) ∈ (0, 1) are independent of the given periodic orbit.
+   The next result, in turn, guarantees the existence of jointly illuminated regions for large values of the
+index m in a periodic orbit {σm }m≥0 .
+Theorem 4.2. For 0 ≤ r ≤ n − 1, there exist compact connected subsets Sr and Tr of ∂Kr with the property
+that
+                                                                                           IL
+        ∃m0 ≥ 1 : ∀m ≥ m0 [m ≡ r mod n] ⇒ Jm+1 (∂Km+1 ) ⊂ Tr ⊂ int(Sr ) ⊂ Sr ⊂ ∂Km
+where, for m ≥ 1, Jm : ∂Km → ∂Km−1 : x 7→ xm
+                                           m−1 (x).
+
+   We have separated the proof of Theorem 4.1 into four parts. First, we begin in §4.1 by recalling some
+classical estimates from the “theory of dispersing billiard flows” [19, 27] that we use throughout the rest of
+this section. In §4.2, we characterize the constant Φn appearing in Theorem 4.1, and explain its relationship
+with the phase differences ϕm+n − ϕm . The connection between the ratios βm+n /βm (cf. (3.8)) and the
+constants Lr as well as an algorithm for the efficient determination of these latter quantities are discussed
+in §4.3. Finally, in §4.4, we study the ratios γm+n /γm and complete the proof of Theorem 4.1.
+   The proof of Theorem 4.2, on the other hand, is presented in §4.5, where we further characterize the
+                                                       IL        IL
+limiting behavior of the jointly illuminated regions ∂Km+n  ∩∂Km    . Finally, in §4.6, we combine Theorems 4.1
+and 4.2 to obtain an asymptotic rate of convergence formula for the actual currents ηm (cf. (3.6)) that are
+valid throughout the entire boundary ∂Km .
+
+4.1. Properties of broken rays. In this section, we recall two classical results from the theory of dispersing
+billiard flows [19, 27]. The first one depends only on the convexity and the visibility conditions and is given
+in the next lemma.
+Lemma 4.3. There exist constants C1 = C1 (K) and δ1 = δ1 (K) < 1 with the property that, given any
+sequence {Kσj }j=0,...,m of obstacles with σj−1 6= σj (j = 1, . . . , m), and any two sequences {ξj }j=0,...,m and
+{ζj }j=0,...,m in ∂Kσ0 × . . . × ∂Kσm satisfying the conditions
+      (a) the segments [ξj−1 , ξj ] and [ξj , ξj+1 ] (resp. [ζj−1 , ζj ] and [ζj , ζj+1 ]) satisfy the law of reflection at ξj
+          (resp. ζj ) (j = 1, . . . , m − 1), and
+      (b) neither of the segments [ξj−1 , ξj ] nor [ζj−1 , ζj ] have a point in common with the interior of K
+          (j = 2, . . . , m − 1)
+we have
+                                       |ξj − ζj | ≤ C1 (δ1j + δ1m−j )         (0 ≤ j ≤ m).
+In addition, we have
+                                  ξ0 = ζ0      ⇒     |ξj − ζj | ≤ C1 δ1m−j        (0 ≤ j ≤ m),
+and
+                                  ξm = ζm        ⇒     |ξj − ζj | ≤ C1 δ1j       (0 ≤ j ≤ m).
+  The second result, given in the next lemma, makes use of the no-occlusion condition in addition to
+convexity and visibility.
+Lemma 4.4. If α ∈ S 1 = {α ∈ R2 : |α| = 1} is such that the no-occlusion condition is satisfied, then
+there exist constants C2 = C2 (K, α) and δ2 = δ2 (K, α) < 1 with the property that, for any two sequences
+{ξj }j=0,...,m and {ζj }j=0,...,m satisfying the conditions in Lemma 4.3, the additional condition that these
+sequences correspond to broken rays with initial direction α implies
+                                            |ξj − ζj | ≤ C2 δ2m−j       (0 ≤ j ≤ m) .
+                             MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                17
+
+
+4.2. Analysis of phase the differences ϕm+n − ϕm on n−periodic orbits. To characterize the phase
+constant Φn appearing in Theorem 4.1, we consider the “n-periodic distance function”
+                                                                             n−2
+                                                                             X
+(4.2)                            Φn (x0 , . . . , xn−1 ) = |xn−1 − x0 | +          |xr+1 − xr |
+                                                                             r=0
+
+defined on ∂K0 × . . . × ∂Kn−1 . As the next lemma shows, the minimum of Φn has a simple geometric
+characterization. Its proof is immediate from the convexity and visibility conditions.
+
+Lemma 4.5. Φn attains its minimum at a uniquely determined point (a0 , . . . , an−1 ) ∈ ∂K0 × . . . × ∂Kn−1 .
+Moreover, with the extended definition
+
+                               ar+qn := ar           for     [0 ≤ r ≤ n − 1        and   q ∈ Z] ,
+
+the points {aj }j∈Z satisy
+                                                                                        
+                              aj+1 − aj      aj − aj−1               aj − aj−1
+                                          =              −2                      · ν(aj ) ν(aj ) .
+                             |aj+1 − aj |   |aj − aj−1 |            |aj − aj−1 |
+
+That is, a ray starting from aj and arriving at aj+1 transverses the path formed by the points {aj }j∈Z
+indefinitely.
+
+   The next result provides a relationship between Φn (a0 , . . . , an−1 ) and the phase differences ϕm+n − ϕm .
+
+Lemma 4.6. For any m > 2n and any x ∈ ∂Km , we have
+
+(4.3)                            |ϕm+n (x) − ϕm (x) − Φn (a0 , . . . , an−1 )| ≤ C δ m/2
+
+where the constants C = C(K, α) and δ = δ(K, α) ∈ (0, 1) are independent of the given periodic orbit.
+
+
+Proof. Repeated application of triangle inequality yields
+
+ |ϕm+n (x) − ϕm (x) − Φn (a0 , . . . , an−1 )|
+                                    p−1
+                                    X
+    ≤ |α| |xm+n (x) − xm                      |xm+n        m            m+n
+                                                                            (x) − xm
+                                                                                        
+            0          0 (x)| +                 j+1 (x) − xj+1 (x)| + |xj          j (x)|
+                                    j=0
+        m−1
+        X      m+n                        m+n
+                                                             n−1
+                                                               X
+               |xj+n+1 (x) − xm                       m
+                                                                  |xm+n                      m+n
+                                                                                                             
+    +                         j+1 (x)| + |xj+n (x) − xj (x)| +      p+r+1 (x) − ap+r+1 | + |xp+r (x) − ap+r |
+        j=p                                                            r=0
+
+where we have set p = [m/2]. Letting C and δ be the maxima of the corresponding constants from Lemmas 4.3
+and 4.4, we obtain
+
+C −1 |ϕm+n (x) − ϕm (x) − Φn (a0 , . . . , an−1 )|
+           p−1                    i m−1
+           Xh                        X             n−1
+                                                      Xh                                                   i
+  ≤ δm +         δ m−(j+1) + δ m−j +    δ j+1 + δ j +    δ p+r+1 + δ (m+n)−(p+r+1) + δ p+r + δ (m+n)−(p+r)
+           j=0                            j=p                  r=0
+
+so that
+
+  C −1 |ϕm+n (x) − ϕm (x) − Φn (a0 , . . . , an−1 )|
+                       1+δ                                                                 1+δ p
+              ≤ δm +         (1 − δ p )δ m−p + (1 − δ m−p )δ p + (1 − δ n ) δ p + δ m−p ≤ 2     δ + δ m−p
+                                                                                                        
+                       1−δ                                                                  1−δ
+completing the proof.                                                                                         
+18                                            F. ECEVIT AND F. REITICH
+
+
+4.3. Analysis of the ratios βm+n (x)/βm (x) on n-periodic orbits. In this section we analyze the ratios
+of the quantities βm (x) defined in (3.8) as the product of the inverse of the square roots of the “continued
+fractions” Rjm (x) in (3.3).
+Theorem 4.7. There exist uniquely determined constants
+(4.4)                                    {Lr : r = 0, . . . , n − 1} ⊂ (1, ∞)
+with the property that, for any m > 2n and x ∈ ∂Km , we have
+                                                  n−1
+                                        βm+n (x) Y 1
+                                                −     √   ≤ Cδ (m−n)/2
+                                         βm (x)   r=0
+                                                       Lr
+
+where the constants C = C(K, α) and δ = δ(K, α) ∈ (0, 1) are independent of the given periodic orbit.
+  We need two technical lemmas for the proof of Theorem 4.7. First we introduce a sequence {Lj } defined
+by the geometry of the periodic orbit ∂K0 × . . . × ∂Kn−1 at the points (a0 , . . . , an−1 ).
+Definition 4.8. The sequence {Lj }j≥1 is defined by
+                                    
+                                     b1                                if j = 1
+(4.5)                         Lj =                             1
+                                     b j + cj 1 −                        if j ≥ 2
+                                                              Lj−1
+where
+                                          2κ(aj−1 ) |aj − aj−1 |
+(4.6)                            bj = 1 + a − a                          for       j∈Z
+                                            j    j−1
+                                                       · ν(aj−1 )
+                                          |aj − aj−1 |
+                                              |aj − aj−1 |
+(4.7)                                 cj =                         for    j∈Z.
+                                             |aj−1 − aj−2 |
+     The connection between the ratios βm+n (x)/βm (x), and the sequence {Lj } is given in the next lemma.
+Lemma 4.9. For any m > 2n and x ∈ ∂Km , we have
+                                                  p−1
+                                      βm+n (x)    Y     1
+(4.8)                                          −       p    ≤ Cδ (m−n)/2
+                                       βm (x)    j=p−n
+                                                        L j
+
+where p = [m/2] and the constants C = C(K, α) and δ = δ(K, α) ∈ (0, 1) are independent of the given
+periodic orbit.
+Remark 4.10. As we show in Lemma B.10 in Appendix B, each one of the first two products on the right-hand
+side of the equation
+                                                                            1/2
+                                   p−1    m       m    m     p+n−1
+                      βm+n (x)    Y    R j (x)  Y   R j (x)  Y       1
+                               =         m+n          m+n           m+n
+                                                                             
+                       βm (x)          R
+                                   j=1 j
+                                             (x)    R
+                                                 j=p j+n
+                                                          (x)     R
+                                                              j=p j
+                                                                         (x)
+                                                               Qp−1
+can be approximated by 1, and the last one behaves like             j=p−n 1/Lj .
+
+Proof of Lemma 4.9 Since for any A, B, C ∈ R the identity
+     ABC − 1 = [(A − 1)(B − 1) + (A − 1) + (B − 1) + 1] (C − 1) + [(A − 1)(B − 1) + (A − 1) + (B − 1)]
+holds, an appeal to triangle inequality yields
+      |ABC − 1| ≤ [|A − 1||B − 1| + |A − 1| + |B − 1| + 1] |C − 1| + [|A − 1||B − 1| + |A − 1| + |B − 1|] .
+Therefore, a simple manipulation using Lemma B.10 shows that, with the choice of the constant C =
+2(C6 + 1)2 max{C6 , 1}, we have
+                           p−1           m        p+n−1
+                           Y     Rjm (x) Y Rjm (x) Y Lj−n
+                                                                           − 1 ≤ Cδ m/2−n
+                              Rm+n (x) j=p Rj+n
+                           j=1 j
+                                            m+n
+                                                (x) j=p Rjm+n (x)
+                         MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                19
+
+
+Therefore, it follows from Remark B.11 that
+                                                                             1/2
+                        p−1           p−1    m       m    m     p+n−1                 p−1
+         βm+n (x)       Y     1       Y    R j (x)  Y   R j (x)  Y    Lj−n           Y     1
+                    −        p    =        m+n          m+n          m+n        − 1       p
+           βm (x)      j=p−n
+                              L j         R
+                                      j=1 j
+                                                (x)    R
+                                                    j=p j+n
+                                                             (x)    R
+                                                                 j=p j
+                                                                          (x)        j=p−n
+                                                                                            Lj
+
+                                                      p−1
+                                            m/2−n
+                                                      Y    1
+                                     ≤ Cδ                 p
+                                                    j=p−n
+                                                           Lj
+
+and accordingly, (4.8) follows from Lemma B.2 and Remark B.6.                                             
+  Combined with the next one, Lemma 4.9 completes the proof of Theorem 4.7.
+Lemma 4.11. The limits
+(4.9)                             Lr := lim Lr+qn               for       0≤r ≤n−1
+                                         q→∞
+
+exist and are all in (1, ∞). Moreover, for any m > 2n
+                                        p−1       n−1
+                                        Y     1   Y 1
+(4.10)                                       p −      √    ≤ Cδ (m−n)/2
+                                       j=p−n
+                                              L j r=0
+                                                        Lr
+
+
+where p = [m/2] and the constants C = C(K) and δ = δ(K) ∈ (0, 1) are independent of the given periodic
+orbit.
+
+                                                       m+n
+Proof. First note that (B.15) holds with R1m (x) and R1+n  (x) replaced respectively by L1 and L1+n ; on the
+other hand                                                    
+                           Lj             cj         Lj−1
+                                −1=                         −1        for    j≥2
+                          Lj+n         Lj+n Lj−1 Lj+n−1
+(since, in this case, bj+n − bj = cj+n − cj = 0) so that by Lemma B.2
+                                 Lj       cj Lj−1
+                                     −1 ≤ 2       −1                           for            j≥2.
+                                Lj+n     θ Lj+n−1
+Therefore, by Remark B.4,
+                                Lj       2ϑθdmax 1      C
+(4.11)                              −1 ≤          2j
+                                                     := 2j                          for            j≥1.
+                               Lj+n        dmin θ      θ
+For j ≥ 1 and p ≥ 1, writing
+                                                            p−1
+                                                 Lj         Y    Lj+sn
+                                                       =
+                                               Lj+pn           L
+                                                            s=0 j+(s+1)n
+and applying (B.19) yields on account of (4.11)
+                                                                p−1
+                                                                               ! p−1
+                                Lj                              X     1          1
+                                                                                 X
+                                       − 1 ≤ C exp C         2(j+sn)         2(j+sn)
+                               Lj+pn                   s=0
+                                                           θ           s=0
+                                                                           θ
+                                                                               ′
+                                                Cθ2        Cθ2
+                                                                
+                                                                     1      C
+(4.12)                                        ≤ 2   exp                 := 2j .
+                                               θ −1       θ2 − 1 θ2j        θ
+The first implication of (4.12) is that, by Lemma B.2, it gives
+                                                            ′              ′                  ′′
+                                                    C Lj+pn      Cϑ C
+                                     |Lj+pn − Lj | ≤    2j
+                                                             ≤ 2j := 2j
+                                                      θ          θ  θ
+and this, in turn, implies that, for 0 ≤ r ≤ n − 1 and p, q ≥ 1,
+                                                                               ′′
+                                                                          C
+                                        Lr+(p+q)n − Lr+qn ≤                               .
+                                                                      θ2(r+qn)
+20                                           F. ECEVIT AND F. REITICH
+
+
+Therefore the sequences {Lr+qn }q≥1 converge. That their limits Lr belong to (1, ∞) is immediate from
+Lemma B.2. On the other hand, applying (B.19) yields on account of (4.12)
+                                                 
+         q+n−1                          q+n−1       q+n−1         ′            ′
+                                                                                     !        ′′′
+                                                                      2            2
+          Y     Lj           ′        ′  X 1         X 1        C   θ        C   θ     1   C
+                     − 1 ≤ C exp C                          ≤ 2       exp              := 2q
+          j=q
+               Lj+pn                     j=q
+                                              θ2j    j=q
+                                                          θ2j  θ −1         θ2 − 1 θ2q      θ
+
+for q ≥ 1. Since
+                                                                             1/2      
+                      q+n−1           q+n−1                 q+n−1
+                                                            q+n−1
+                       Y      1        1
+                                       Y          Lj      Y 1
+                                                             Y
+                                  −   p =            − 1
+                                          
+                            p                                    p
+                        j=q
+                             Lj+pn j=q Lj    j=q
+                                                 Lj+pn       j=q
+                                                                  Lj
+
+we therefore obtain by Remark B.11 and Lemma B.2
+                            q+n−1        q+n−1      ′′′ q+n−1        ′′′
+                             Y      1     Y 1    C       Y 1       C
+                                  p     −    p  ≤ 2q         p ≤ 2q+n/2
+                              j=q
+                                   Lj+pn j=q Lj   θ      j=q
+                                                              Lj θ
+
+Letting p → ∞, we get
+                                       n−1      q+n−1       ′′′
+                                       Y     1   Y 1      C
+                                            √ −     p  ≤ 2q+n/2
+                                        r=0
+                                             Lr j=q Lj  θ
+
+and this gives (4.10) upon choosing q = [m/2] − n.                                                              
+                                                      Qn−1 √
+     To derive an explicit formula for the product     r=0     Lr , we extend the definition of Lr by setting
+
+                              Lr+pn = Lr       for      [0 ≤ r ≤ n − 1          and p ∈ Z]
+
+and define
+                                        dj = bj + cj         for         j∈Z.
+It follows from equations (4.5) and (4.9) that
+                                                      cr
+(4.13)                                Lr = dr −                for            r∈Z.
+                                                     Lr−1
+
+As is apparent then, L0 determines {Lr }r=0,...,n−1 (and thereby their product) uniquely through (4.13), and
+it also satisfies the equation
+
+                                                               cn
+(4.14)                                x = dn −                                       ;
+                                                                       cn−1
+                                                 dn−1 −
+                                                              ..
+                                                                   .
+                                                                                c1
+                                                                         d1 −
+                                                                                x
+equation (4.14), in turn, can be used to obtain a quadratic equation in x whose solutions x1 , x2 must be real
+since L0 ∈ {x1 , x2 }. Once these roots are computed, Lemma 4.11 provides an efficient way to recover the
+        Qn−1 √
+product r=0 Lr .
+   Moreover, in the special case that the period is n = 2, it can be readily verified that, with d = |a1 − a0 |
+and κj = κ(aj ),
+                                                        s                           !
+                                                                        1
+                        L0 L1 = (1 + dκ0 )(1 + dκ1 ) 1 + 1 −                           .
+                                                               (1 + dκ0 )(1 + dκ1 )
+                            MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                21
+
+
+4.4. Analysis of the differences γm+n (x) − γm (x) on n−periodic orbits and proof of Theorem 4.1.
+Lemma 4.12. For any m ≥ 1 and x ∈ ∂Km , we have
+                                             |γm+n (x) − γm (x)| ≤ Cδ m
+where the constants C = C(K, α) and δ = δ(K, α) ∈ (0, 1) are independent of the given periodic orbit.
+
+Proof. Using the notation Jm (x) = xm
+                                    m−1 (x) for m ≥ 1, we have
+                            Jm (x) − Jm+n (x)           |Jm+n (x) − x| − |Jm (x) − x| Jm (x) − x
+         γm+n (x) − γm (x) =                   · ν(x) +                                            · ν(x)
+                              |Jm+n (x) − x|                   |Jm+n (x) − x|         |Jm (x) − x|
+so that by triangle inequality
+                                           |Jm+n (x) − Jm (x)|     2
+                   |γm+n (x) − γm (x)| ≤ 2                     ≤       |Jm+n (x) − Jm (x)| ;
+                                             |Jm+n (x) − x|       dmin
+applying Lemma 4.3 completes the proof with the choice of the constants C = 2C1 /δ1 dmin and δ = δ1 . 
+                                  Qn−1 √
+Proof of Theorem 4.1 Setting β = r=0 1/ Lr , we have
+             A
+  (−1)m+n ηm+n            A
+                              = eikϕm+n (βm+n − ββm ) γm+n + eikϕm+n ββm (γm+n − γm )
+                            
+                 − Rn,k ηm
+                                                                                               
+                                                         + eikϕm+n − eik{ϕm +Φn (a0 ,...,an−1 )} ββm γm .
+Taking absolute values, and using triangle inequality, we obtain on account of Theorem 4.7 and Lemmas 4.6
+and 4.12 (choosing C and δ to be the maximums of the corresponding constants)
+                                                                               m/2
+     A               A
+   ηm+n  (x) − Rn,k ηm (x) ≤ C δ (m−n)/2 |γm+n (x)| + δ m β βm (x) + min{2, eCkδ     − 1}ββm (x)|γm (x)|
+where we made use of the inequality
+                eikϕm+n − eik{ϕm +Φn (a0 ,...,an−1 )} ≤ min{2, ek|ϕm+n(x)−ϕm (x)−Φn (a0 ,...,an−1 )| − 1}.
+
+By Lemma B.2 and Remark B.6, we have β ≤ δ n/2 ; also γm and γm+n are bounded above by 1. Therefore,
+replacing C by 2C, we obtain
+                                 A                A
+                               ηm+n (x) − Rn,k ηm   (x) ≤ Fβm (x) .
+                 A
+Since βm (x) = |ηm (x)|/|γm (x)|, an appeal to Lemma B.2 and Remark B.6 completes the proof.                 
+                                              IL
+4.5. Analysis of illuminated regions ∂Km         on n−periodic orbits and proof of Theorem 4.2. Our
+main result in this section, summarized in the next lemma, provides a quantitative analysis of the illuminated
+           IL
+regions ∂Km    on n−periodic orbits. In particular, Theorem 4.2 is an immediate consequence of (4.19).
+Lemma 4.13. Given 0 ≤ r ≤ n − 1 and x ∈ ∂Kr , there exists a unique direction αr (x) ∈ S 1 = {α ∈
+R2 : |α| = 1} with the property that the broken ray with direction αr (x) passes through x and transverses the
+backwards infinite path {Kr−m }m≥1 where Kj1 = Kj2 provided j1 ≡ j2 mod n. The function
+(4.15)                                      ∂Kr → R : x 7→ αr (x) · ν(x)
+is continuous; the limiting illuminated and shadow regions
+                                        IL
+(4.16)                                ∂Kr,∞ := {x ∈ ∂Kr : αr (x) · ν(x) > 0}
+                                        SR
+(4.17)                                ∂Kr,∞ := {x ∈ ∂Kr : αr (x) · ν(x) < 0}
+are non-empty and connected, and the limiting shadow boundary
+                                        SB
+(4.18)                                ∂Kr,∞ := {x ∈ ∂Kr : αr (x) · ν(x) = 0}
+consists precisely of two distinct points. Moreover, for all m ≥ 1,
+                                      SB
+(4.19)                              ∂Km  ⊂ {x ∈ ∂Kr : |αr (x) · ν(x)| ≤ Cδ m }
+(cf. Figure 4) provided m ≡ r mod n where the constants C = C(K, α) and δ = δ(K, α) ∈ (0, 1) are
+independent of the given periodic orbit.
+22                                                     F. ECEVIT AND F. REITICH
+
+
+
+                                            5                                                5
+
+
+
+
+                                            0                                                0
+
+
+
+
+                                           −5                                              −5
+
+
+
+
+                                          −10                                              −10
+
+
+
+
+                                          −15                                              −15
+
+
+
+
+                                                 −15     −10   −5    0   5       10   15         −15   −10   −5    0    5      10   15
+
+
+
+         (a) First reflection                            (b) Second reflection                          (c) Third reflection
+
+
+                  Figure 4. Geometrical Optics solutions for a two-periodic configuration.
+
+
+
+Proof. For a fixed 0 ≤ r ≤ n − 1 and x ∈ ∂Kr , let
+                                (xm               m
+                                  r (x), . . . , xr−m (x)) ∈ ∂Kr × . . . × ∂Kr−m                   (m ≥ 1)
+be the unique broken ray with
+                                                xm              m
+                                                 r (x) = x and xm (x) = am−r
+and define the sequence of functions {Fm }m≥1 by
+(4.20)                                    Fm : ∂Kr −→ ∂Kr−1 : x 7−→ xm
+                                                                     r−1 (x) .
+
+Since the functions Fm are continuous, and Lemma 4.3 implies that
+                           |Fm1 (x) − Fm2 (x)| = xm          m2
+                                                  r−1 (x) − xr−1 (x) ≤ Cδ
+                                                    1                     min{m1 ,m2 }−1
+
+
+for all m1 , m2 ≥ 1, we conclude that there exists a continuous function Fr : ∂Kr → ∂Kr−1 such that
+Fm → Fr uniformly on ∂Kr . As is apparent from the construction, the broken ray with direction
+                                                                      Fr (x) − x
+(4.21)                                                   αr (x) :=
+                                                                     |Fr (x) − x|
+passes through x and transverses the infinite path {∂Kr−m }m≥1 ; if α ∈ S 1 is another direction possessing
+the same properties with αr (x), then we choose y ∈ ∂Kr−1 with
+                                                                 y−x
+                                                                        =α
+                                                                |y − x|
+and note that Lemma 4.3 implies
+                                                         |y − Fr (x)| ≤ Cδ m−1
+for all m ≥ 1; and this, in turn, implies that y = Fr (x) and thus α = αr (x). Since Fr is continuous and
+dist(∂Kr , ∂Kr−1 ) > 0, the function αr : ∂Kr → S 1 is continuous, and therefore, so is the function (4.15).
+   Now, consider the m−th illuminated regions
+                                                                             
+                                   IL                  Fm (x) − x
+                               ∂Kr,m  := x ∈ ∂Kr :                 · ν(x) > 0
+                                                      |Fm (x) − x|
+and the m−th shadow regions
+                                                                                         
+                                       SR                          Fm (x) − x
+                                     ∂Kr,m :=           x ∈ ∂Kr :              · ν(x) < 0
+                                                                  |Fm (x) − x|
+                                                                        IL         SR
+determined by the sequence {Fm }m≥1 . Clearly each one of the sets ∂Kr,m   and ∂Kr,m  are open and connected;
+writing                                                                               
+               Fr (x) − x            Fm (x) − x              Fr (x) − x     Fm (x) − x
+                           · ν(x) −              · ν(x) =                −                · ν(x)
+              |Fr (x) − x|          |Fm (x) − x|            |Fr (x) − x| |Fm (x) − x|
+                          MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                     23
+
+
+and letting m → ∞ one obtains using the convergence Fm → Fr
+                                     ∞ \
+                                     [ ∞                                  ∞ \
+                                                                          [ ∞
+                            IL                  IL           SR                      SR
+                          ∂Kr,∞ =             ∂Kr,p    and ∂Kr,∞ =                 ∂Kr,p .
+                                    m=1 p=m                              m=1 p=m
+
+                                         IL        SR
+Accordingly, to conclude that the sets ∂Kr,∞ and ∂Kr,∞ are connected, it suffices to show that
+                                    ∞
+                                    \                          ∞
+                                                               \
+                                           IL                         SR
+                                         ∂Kr,m 6= ∅    and          ∂Kr,m 6= ∅ .
+                                   m=1                        m=1
+                                       IL
+In fact, Lemma 4.5 implies that ar ∈ ∂Kr,m for all m ≥ 1; and, on the other hand, convexity implies that
+there exists a (unique) xr ∈ ∂Kr such that
+                                            ar − xr
+                                                      = αr (ar ) = αr (xr )
+                                           |ar − xr |
+                        SR                                       IL          SR
+and therefore xr ∈ ∂Kr,m    for all m ≥ 1. Therefore, the sets ∂Kr,∞ and ∂Kr,∞  are non-empty and connected.
+                                             SB
+This implies, in particular, that the set ∂Kr,∞ consists precisely of two closed connected components; and a
+simple (purely geometric) argument shows that these components must both be singletons.
+   Finally, to prove (4.19), suppose that m ≥ 1 and m ≡ r mod n; given x ∈ ∂Km , let (xm                  m
+                                                                                          0 (x), . . . , xm (x)) ∈
+∂K0 × . . . × ∂Km be the unique broken ray as defined by (2.25). Defining the function
+                                     Jm : ∂Km → ∂Km−1 : x 7→ xm
+                                                              m−1 (x) ,
+
+we get exactly as in the proof of Lemma 4.12
+                         Fr (x) − x            Jm (x) − x            2
+                                     · ν(x) −              · ν(x) ≤      |Fr (x) − Jm (x)|
+                        |Fr (x) − x|          |Jm (x) − x|          dmin
+so that an appeal to Lemma 4.3 gives
+                                 Fr (x) − x            Jm (x) − x
+                                             · ν(x) −              · ν(x) ≤ Cδ m
+                                |Fr (x) − x|          |Jm (x) − x|
+with the choice of the constants C = 2C1 /δ1 dmin and δ = δ1 . Accordingly, we have the inclusion
+                                                                                     
+                         SB                                 Fr (x) − x
+                     ∂Km    ⊂ x ∈ ∂Kr : |αr (x) · ν(x)| =               · ν(x) ≤ Cδ m
+                                                           |Fr (x) − x|
+completing the proof.                                                                                           
+
+4.6. Asymptotic behavior of the actual currents ηm on n−periodic orbits. Appealing to Corol-
+lary 3.3, we have
+                        ηm (x) = (1 + k −1 Pm (x, k)) 2ik ηm
+                                                           A
+                                                             (x) as k → ∞
+                           IL
+on any compact subset of ∂Km  where Pm (k, x) = O(k 0 ). Accordingly
+
+                             Pm+n (x, k) − Pm (x, k)
+  ηm+n (x) − Rn,k ηm (x) =                           Rn,k ηm (x)
+                                k + Pm (x, k)
+                                                                                
+                                              k + Pm+n (x, k)          Pm (x, k)    A               A
+                                                                                                         
+                                            +                  2ik 1 +             ηm+n (x) − Rn,k ηm (x)
+                                               k + Pm (x, k)              k
+                                                                            IL      IL
+holds, as k → ∞, on any compact subset of the jointly illuminated regions ∂Km+n ∩ ∂Km  ; Theorem 4.1, in
+turn, yields
+
+                               Pm+n (x, k) − Pm (x, k)
+  |ηm+n (x) − Rn,k ηm (x)| ≤                            |Rn,k | |ηm (x)|
+                                  k + Pm (x, k)
+                                                                                          
+                                                       k + Pm+n (x, k)           Pm (x, k)    A        F
+                                                  +                      2ik 1 +             ηm (x)
+                                                        k + Pm (x, k)                k              |γm (x)|
+24                                            F. ECEVIT AND F. REITICH
+
+
+so that, since |γm (x)| ≤ 1, we get
+                                                                                               
+                                      Pm+n (x, k) − Pm (x, k)               k + Pm+n (x, k)         ηm (x)
+        |ηm+n (x) − Rn,k ηm (x)| ≤                               |Rn,k | +                  F
+                                           k + Pm (x, k)                     k + Pm (x, k)          γm (x)
+                                                                           ηm (x)
+                                 := (Sm,n (x, k) |Rn,k | + Tm,n (x, k) F )
+                                                                           γm (x)
+                           IL        IL
+on any compact subset of ∂Km+n ∩ ∂Km    as k → ∞. As |Rn,k | ≤ δ n/2 , and |γm | is bounded away from zero
+on any compact subset of ∂Km , replacing δ in Theorem 4.1 with δ 1/2 , we obtain the following result.
+                           IL
+
+                                                                                 IL        IL
+Corollary 4.14. On any compact subset of the jointly illuminated regions ∂Km+n        ∩ ∂Km    , if Sm,n (x, k) =
+    −1                       0
+O(k ) and Tm,n (x, k) = O(k ) as k → ∞ independently of m, then
+
+(4.22) |ηm+n (x) − Rn,k ηm (x)| = O(k −1 δ n ) + O(k 0 F ) |ηm (x)|
+                                                          
+
+                                                          = O(k −1 δ n ) + O(kδ m+n ) + O(k 0 δ m−n ) |ηm (x)|
+                                                                                                     
+
+provided m > 2n where all the order terms depend only on the compact subset in consideration.
+   To see that the relation given in Corollary 4.14 must hold uniformly on ∂Kr for 0 ≤ r ≤ n − 1 (not only
+on the jointly illuminated regions), we argue as follows.
+   Theorem 4.2 implies that the relation given in Corollary 4.14 holds for the right-hand side integrals (2.33)
+                                      SB
+on any compact subset of ∂Km \∂Km        . For k ≫ 1 and m = m(k) ≫ 1, the factor modulating ηm on the
+right-hand side of (4.22) being essentially zero, this means that ηm+n+1 and ηm+1 are the solutions of the
+same linear integral equation with the right-hand sides modulated by the constant Rn,k . Therefore, they
+must satisfy the relation
+            |ηm+n+1 (x) − Rn,k ηm+1 (x)| ≤ O(k −1 δ n ) + O(kδ m+n+1 ) + O(k 0 δ m−n+1 ) |ηm+1 (x)|
+                                                                                        
+
+over the whole boundary ∂Km+1 .
+
+                                              5. Numerical results
+5.1. Examples of asymptotic convergence rates. In this section, we present numerical examples testing
+our rate of convergence formula (4.22) on two– and three–periodic orbits.
+   In Figures 5−8, the left pane provides the corresponding geometrical configuration; middle pane displays
+                                                  ηm+n (x)
+(5.1)                                     log10            − Rn,k
+                                                   ηm (x)         L∞ (∂Km )
+
+for m = 0, n, . . . , 25n on ∂K0 ; the right pane, on the other hand, displays (5.1) against log10 k for the
+particular value m = 25n.
+   As is apparent in these Figures, the error involved in any finite number of reflections is, as implied by our
+rate of convergence formula (4.22), of order O(k −1 ) (right panes); and this error is uniformly bounded as the
+number of reflections m tends to infinity (middle panes).
+   Moreover, as is clear from these Figures, our rate of convergence formula (4.22) does not depend on
+the direction of incidence even when the obstacles are occluded (cf. Figures 6–8); it applies to non-convex
+geometries in the case that an observer walking on the boundary of any particular obstacle in the period
+would think that all the other obstacles are convex (cf. Figures 7–8); and it also applies without any
+modification when illumination by a point source is considered (see the second rows of Figures 7–8).
+
+5.2. Acceleration of convergence. Here we present two algorithms, based on our analysis, accelerating
+the convergence of multiple-scattering iterates.
+   The first one, which we shall call “geometrical optics correction (GOC),” utilizes the rate of convergence
+formula (4.22) to obtain O(k −1 ) corrections at each reflection. The underlying idea is, as is apparent from
+(4.22), the tail of the multiple-scattering iterates on an n−periodic orbit are at a uniform distance of O(k −1 )
+from a geometric series. The resultant sum of the iterates on this orbit must therefore lie in an O(k −1 )
+neighborhood of the sum of the first m iterates plus the terms ηm−n+1 , . . . , ηm multiplied by 1/(1 − Rn,k ).
+                                                 MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                                        25
+
+
+
+                                                                                             k = 10     −1.6
+                                                                 1                           k = 20
+     0                                     K0                                                k = 40
+                                                                                             k = 80
+                                                                                             k = 160
+                                                                                                         −2
+                                                                                                                                          1
+
+ −2                                                             −1
+                                                                                                        −2.4                                      1
+                                                           K1
+
+
+
+ −4                                                                                                     −2.8
+                                                                −3
+            −2               0                   2                   5              15             25               1        1.5          2
+
+
+                                                                                              k=5
+     5
+                                                                                              k = 10     −1.2
+                                                                 2                            k = 20
+                                                                                              k = 40
+                                      K0                         1                            k = 80
+                                                                                                                                          1
+ −5
+                                                                 0                                       −1.6
+                                                                                                                                                  1
+                                                                −1
+                             K1
+
+−15                                                             −2
+                                                                                                           −2
+
+                  −10             0                   10             5              15             25                   1          1.5
+
+
+                  (a) Configuration                                      (b) Stabilization                              (c) Convergence
+
+
+
+          Figure 5. Two-periodic configurations without occlusion; plane-wave illumination from the left.
+
+                                                                                                        −2.2
+ 1                                                               1                           k = 10
+                                            K0
+                                                                                             k = 20
+                                                                                             k = 40
+                                                                 0                           k = 80
+ 0                                                                                           k = 160    −2.6
+
+                                                                −1                                                                        1
+
+−1                                                                                                       −3
+                                                                −2                                                                                1
+
+                                           K1
+−2                                                              −3
+                                                                                                        −3.4
+             −1         0              1                  2          5              15             25               1        1.5          2
+
+
+                                                                                             k = 10
+ 1                                                                                           k = 20
+                                                                                             k = 40
+                                                                                             k = 80     −1.4
+                                                                 0
+                                                                                             k = 160
+ 0
+                                                                                                                                              1
+
+                        K0                                      −1
+−1                                                                                                      −1.8
+                                                                                                                                                      1
+
+                                                     K1
+−2                                                              −2
+                                                                                                        −2.2
+     −2          −1     0              1             2               5              15             25           1            1.5              2
+
+
+                  (a) Configuration                                      (b) Stabilization                              (c) Convergence
+
+
+
+           Figure 6. Two-periodic configurations with occlusion; plane-wave illumination from the left.
+26                                                                    F. ECEVIT AND F. REITICH
+
+
+                                                                  1                           k = 10      −2
+                                                                                              k = 20
+     1                                                                                        k = 40
+                                                                                              k = 80
+                                                                                              k = 160
+                                                    K1                                                   −2.4
+                                                                                                                                      1
+                                                                 −1
+
+     0
+                                                                                                         −2.8                                    1
+
+
+                                      K0
+                                                                 −3
+                                                                                                         −3.2
+         −1                       0                 1                 5              15             25           1          1.5          2
+
+
+                                                                  1
+                                                                                              k = 10        −2
+                                                                                              k = 20
+     1                                                                                        k = 40
+                                                                                              k = 80
+                                                                                              k = 160
+                                                    K1                                                    −2.4
+                                                                                                                                      1
+                                                                 −1
+
+     0
+                                                                                                          −2.8                                   1
+
+
+
+                                  K0
+                                                                 −3
+                                                                                                          −3.2
+         −1                       0                     1             5              15             25           1          1.5          2
+
+
+                   (a) Configuration                                      (b) Stabilization                            (c) Convergence
+
+
+               Figure 7. Two-periodic configurations with occlusion and non-convex scatterers; top:
+               plane-wave illumination from left; bottom: point-source illumination (at [1, −0.5]).
+
+                                                                  1
+                                                                                              k = 20
+                             K1                                                               k = 40
+                                                                                              k = 80
+ 0.5                                                              0                           k = 160     −2
+                                                                                              k = 320
+                                                                                                                                             1
+                                                                 −1
+ 0
+                                                                                                         −2.4
+                                                                                                                                                     1
+                                                                 −2
+−0.5          K0
+                                                            K2
+                                                                 −3                                      −2.8
+                        0                      1                      5              15             25               1.5          2              2.5
+
+
+                            K1                                    1                           k = 20
+                                                                                              k = 40
+0.5                                                                                           k = 80
+                                                                                              k = 160
+                                                                 0                                        −2
+                                                                                              k = 320
+     0                                                                                                                                   1
+                                                                 −1
+
+−0.5      K0                                                                                             −2.4                                        1
+                                                   K2
+                                                                 −2
+
+
+
+                                                                 −3                                      −2.8
+                    0                      1                          5              15             25               1.5          2              2.5
+
+
+                   (a) Configuration                                      (b) Stabilization                            (c) Convergence
+
+
+               Figure 8. Three-periodic configurations with occlusion and non-convex scatterers; top:
+               plane-wave illumination from the left; bottom: point-source illumination (at [1, −1]).
+                            MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                                 27
+
+
+
+
+                                                                  0                                             Series
+                                                                                                                GOC
+     0                                 K                                                                        EGOC
+                                       0
+
+
+                                                                −4
+
+
+
+   −2
+                                                                −8
+                                                     K
+                                                        1
+
+
+
+                                                                −12
+   −4
+           −2               0                    2                   0          20           40            60            80
+
+
+                   (a) Configuration                                           (b) log10 (Maximum error / k)
+
+
+         Figure 9. Left: two-periodic configuration illuminated by a plane-wave from the left; Right:
+         number of reflections versus the maximum error on ∂K0 (k = 400).
+
+More precisely, assuming that the first M currents ηm on an n–periodic are computed, the GOC algorithm
+reads
+                                  ∞         M                 n−1
+                                 X         X             1    X
+(5.2)                                 ηm ≈     ηm +               ηM−r .
+                                 m=0       m=0
+                                                     1 − Rn,k r=0
+   Our second algorithm, which we shall call “exact geomerical optics corrections (EGOC),” takes into
+account of the the numerical experiments in Sect. 5.1 that display the fact that the tail of the multiple-
+scattering iterates on an n−periodic orbit are themselves (perturbations) of a geometric series. Therefore,
+instead of using (5.2), one computes
+                                           ∞             M           n−1
+                                           X             X           X      1
+                                                 ηm ≈         ηm +               ηM−r
+                                           m=0          m=0           r=0
+                                                                          1 − γr
+where, for 0 ≤ r ≤ n − 1,                                             
+                                               ηM−r (x)
+                                γr = average              : x ∈ ∂KM−r .
+                                              ηM−r−n (x)
+Figure 9 depicts the improvements provided by these two algorithms on a 2–periodic orbit where we compare
+the exact solution with the solutions obtained by summing the first M −terms of the series, and by using
+the GOC and EGOC algorithms. As we claimed, GOC provides an O(k −1 ) improvement once the series
+stabilizes, while EGOC, taking direct account of the geometric nature of the series, provides a significant
+improment on the rate of convergence.
+
+
+Acknowledgments. Fernando Reitich gratefully acknowledges support from AFOSR through contract
+No. FA9550-05-1-0019, from NSF through grant No. DMS–0311763, and from the Army High Performance
+Computing Research Center (AHPCRC) under Army Research Laboratory cooperative agreement number
+DAAD19-01-2-0014.
+
+Disclaimer. Effort sponsored by the Air Force Office of Scientific Research, Air Force Materials Command,
+USAF, under grant number FA9550-05-1-0019, and by AHPCRC under the auspices of the Department of the
+Army, Army Research Laboratory cooperative agreement number DAAD19-01-2-0014. The US Government
+is authorized to reproduce and distribute reprints for governmental purposes notwithstanding any copyright
+28                                              F. ECEVIT AND F. REITICH
+
+
+notation thereon. The views and conclusions contained herein are those of the author and should not be
+interpreted as necessarily representing the official policies or endorsements, either expressed or implied, of
+the Air Force Office of Scientific Research, the Army Research Laboratory or the US Government.
+
+                                Appendix A. Derivatives of phase functions
+   In this appendix we collect some detailed properties of the phase functions (2.24), particularly on their
+derivatives, that are used in Sect. 3 to derive the asymptotic expression (3.2). More precisely, these deriva-
+tions necessitate expressions for the first and second derivatives of the phase function (cf. (3.11))
+                                                                     m
+                                                                     X
+(A.1)         ϕtm+1 (tm ) = |xm+1 − xm | + ϕm (xm ) = α · x0 +             |xj+1 − xj | ,     xm = xm (tm ) ∈ ∂Km ,
+                                                                     j=0
+
+where xm+1 = xm+1 (tm+1 ) is an arbitrary but fixed point on ∂Km+1 , ϕm is given by (2.24), and (x0 , . . . , xm ) ∈
+∂K0 × · · · × ∂Km denotes the broken (m + 1)-ray terminating at xm ∈ ∂Km . The first lemma provides an
+explicit representation for the first derivatives.
+Lemma A.1 (First Derivatives). The derivatives of the phase functions (A.1) are given by
+                                                              
+                                 d                   x1 − x0       ·
+(A.2)                               ϕt1 (t0 ) = α −              · x0 ,
+                                dt0                 |x1 − x0 |
+and
+                                                                                
+                         d                       xm − xm−1    xm+1 − xm               ·
+(A.3)                      ϕt   (tm ) =                     −                        · xm ,   m ≥ 1.
+                        dtm m+1                 |xm − xm−1 | |xm+1 − xm |
+
+Proof. The proof of (A.2) is straightforward. To obtain (A.3), we differentiate (A.1) with respect to tm to
+obtain
+                                               m−2
+                                                 X  xi+1 − xi                   
+   d                      x1 − x0       · dt0                        xi+2 − xi+1     ·    dti+1
+       ϕtm+1 (tm ) = α −              · x0     +                 −                 · xi+1
+  dtm                    |x1 − x0 |        dtm   i=0
+                                                     |xi+1 − xi | |xi+2 − xi+1 |           dtm
+                                                                                                
+                                                                      xm − xm−1       xm+1 − xm      ·
+                                                                 +                −                · xm .
+                                                                     |xm − xm−1 | |xm+1 − xm |
+Since the tuple (x0 , . . . , xm ) is the broken (m + 1)-ray terminating at xm , this reduces to (A.3).                  
+
+    The next result states that ϕtm+1 (tm ) is stationary at a point tm if, and only if, the tuple (x0 , . . . , xm , xm+1 )
+is the broken (m + 2)-ray terminating at xm+1 .
+Lemma A.2 ((i) Stationary Points in First Reflections). For m = 0, the phase (A.1) is stationary at a
+point x0 if and only if
+                                 x1 − x0             x1 − x0
+(A.4)                                      =α+2                · ν0 ν0
+                                |x1 − x0 |          |x1 − x0 |
+or
+                                            x1 − x0
+(A.5)                                                 = α.
+                                           |x1 − x0 |
+((ii) Stationary Points in Further Reflections). For m ≥ 1, the phase (A.1) is stationary at a point xm if
+and only if
+                             xm+1 − xm       xm − xm−1       xm+1 − xm
+(A.6)                                    =               +2              · νm νm
+                            |xm+1 − xm |    |xm − xm−1 |    |xm+1 − xm |
+or
+                                         xm+1 − xm       xm − xm−1
+(A.7)                                                =               .
+                                        |xm+1 − xm |    |xm − xm−1 |
+                         MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                   29
+
+
+Proof. Equation (A.2) implies
+                                    d                             x1 − x0
+                                      ϕt (t0 ) = 0 ⇔ α = λ0 ν0 +
+                                   dt0 1                         |x1 − x0 |
+for some λ0 . Also, since |α| = 1, we have
+                                                                x1 − x0
+                                     1 = α · α = λ20 + 2λ0                · ν0 + 1
+                                                               |x1 − x0 |
+so that
+                                              x1 − x0
+                                   λ0 = −2              · ν0       or      λ0 = 0.
+                                             |x1 − x0 |
+Similarly, for m ≥ 1, equation (A.3) gives
+                         d                      xm − xm−1               xm+1 − xm
+                            ϕt   (tm ) = 0 ⇔                 = λm νm +
+                        dtm m+1                |xm − xm−1 |            |xm+1 − xm |
+for some λm . Since
+                           xm − xm−1     xm − xm−1                 xm+1 − xm
+                     1=                ·              = λ2m + 2λm              · νm + 1
+                          |xm − xm−1 | |xm − xm−1 |               |xm+1 − xm |
+we get
+                                          xm+1 − xm
+                                λm = −2               · νm     or    λm = 0
+                                         |xm+1 − xm |
+completing the proof.                                                                                        
+   The derivations in Sect. 3 further demand the evaluation of the second derivatives of the phase (A.1)
+at the stationary points as derived in Lemma A.2. We note, however, that the conditions (A.5) and (A.7)
+cannot hold under the no-occlusion and visibility assumptions. Our next result then provides and expression
+for the second derivatives at the points characterized by (A.4) and (A.6). To simplify the notation in what
+follows, we introduce the quantities Sm defined by the identities
+                                                 ·                          2
+                           d2                   |xm |2
+                                                         
+                                                            xm+1 − xm
+(A.8)                          ϕt   (tm ) =                             · νm Sm
+                          dt2m m+1          |xm+1 − xm | |xm+1 − xm |
+for m ≥ 0.
+Theorem A.3 ((i) Second Derivatives in First Reflections). For m = 0, if (A.4) holds, then
+                                                                     −1
+                                                       x1 − x0
+(A.9)                       S0 = 1 + 2κ0 |x1 − x0 |              · ν0     .
+                                                      |x1 − x0 |
+((ii) Second Derivatives in Further Reflections). For m ≥ 1, if (A.6) holds, then
+                                                                      −1
+                                                      xm+1 − xm
+(A.10)                      Sm = 2κm |xm+1 − xm |                 · νm     + Tm
+                                                     |xm+1 − xm |
+where
+                                                                      
+                                              |xm+1 − xm |         1
+(A.11)                             Tm = 1 +                 1−           .
+                                              |xm − xm−1 |       Sm−1
+
+Proof. Differentiating (A.2) yields
+                                                                                                  !2 
+                                                            · 2                              ·
+                  d2
+                                              
+                                     x1 − x0       ··     |x 0 |                 x1 − x0    x0
+                     ϕt (t0 ) = α −              · x0 +            1 −                   · ·         
+                 dt20 1             |x1 − x0 |          |x1 − x0 |              |x1 − x0 | |x0 |
+                                                           ·                      2
+                                                          |x0 |2
+                                                                
+                                     x1 − x0       ··               x1 − x0
+                            =    α−              · x0 +                       · ν0 .
+                                    |x1 − x0 |          |x1 − x0 | |x1 − x0 |
+Substituting the condition (A.4) in the first term on the right hand side, equation (A.9) readily follows. 
+   To prove the result for further reflections we need several additional lemmas. For future reference we first
+record a simple geometrical identity.
+30                                           F. ECEVIT AND F. REITICH
+
+
+Lemma A.4. Let u, v and w be three unit vectors, and let Θ be the matrix of rotation by π/2 in the
+counterclockwise direction. Then
+(A.12)                             Θu · Θv − (w · Θu) (w · Θv) = (w · u) (w · v) .
+
+Proof. Let α1 = cos−1 (w ·u) and α2 = cos−1 (w ·v). Then, (A.12) is equivalent to the trigonometric difference
+formula cos(α1 − α2 ) − sin α1 sin α2 = cos α1 cos α2 .                                                     
+  The next lemma provides a preliminary representation for the second derivatives in terms of the relative
+coordinate derivatives dtm−1 /dtm . Again here, to simplify notation we define the quantities Vm as
+                                 ·                                             −1
+                      dtm−1     |xm | xm − xm−1              xm − xm−1
+(A.13)                      = ·                      · νm                · νm−1     Vm .
+                       dtm     |xm−1 | |xm − xm−1 |         |xm − xm−1 |
+Lemma A.5 (Second Derivatives in terms of Coordinate Derivatives). For m ≥ 1, if (A.6) holds, then
+                                                                 −1
+                                                xm+1 − xm
+(A.14)                Sm = 2κm |xm+1 − xm |                  · νm     + Um
+                                               |xm+1 − xm |
+where
+                                          |xm+1 − xm |
+(A.15)                          Um = 1 +               (1 − Vm ) .
+                                          |xm − xm−1 |
+
+Proof. Differentiating (A.3) and using Lemma A.4 we obtain
+         d2
+                                                      
+                             xm − xm−1    xm+1 − xm        ··
+            ϕt    (tm ) =               −                · xm
+        dt2m m+1            |xm − xm−1 | |xm+1 − xm |
+                               ·                          2      ·                          2
+                              |xm |2                             |xm |2
+                                                                         
+                                         xm − xm−1                          xm+1 − xm
+                        +                            · νm +                             · νm
+                           |xm − xm−1 | |xm − xm−1 |          |xm+1 − xm | |xm+1 − xm |
+                               ·      ·
+                               |xm−1 ||xm | xm − xm−1           xm − xm−1        dtm−1
+                          −                             · νm−1              · νm       .
+                              |xm − xm−1 | |xm − xm−1 |        |xm − xm−1 |       dtm
+Now, if (A.6) holds, then
+                                                                                                                      2
+      d2
+                                                                                            
+                         xm+1 − xm           ·       ·                1            1               xm+1 − xm
+         ϕt   (tm ) = 2              ·νm κm |xm |2 +|xm |2                   +                                 · νm
+     dt2m m+1           |xm+1 − xm |                             |xm − xm−1 | |xm+1 − xm |        |xm+1 − xm |
+                                                     ·       ·
+                                                     |xm−1 ||xm | xm − xm−1           xm − xm−1        dtm−1
+                                                −                             · νm−1              · νm
+                                                    |xm − xm−1 | |xm − xm−1 |        |xm − xm−1 |       dtm
+completing the proof.                                                                                             
+  Finally, comparing (A.10) and (A.11) with (A.14) and (A.15) we see that, to establish (A.10) and thus
+complete the proof of Theorem A.3, there only remains to show that
+                                                    −1
+(A.16)                                        Vm = Sm−1 ,         m ≥ 1.
+This next lemma establishes this identity.
+Lemma A.6 ((i) Relative Coordinate Derivatives in First Reflections). For m = 1, if (A.4) holds, then
+                                                                   −1 !−1
+                                                     x1 − x0
+(A.17)                    V1 = 1 + 2κ0 |x1 − x0 |              · ν0         .
+                                                    |x1 − x0 |
+((ii) Relative Coordinate Derivatives in Further Reflections). For m > 1, if (A.6) holds, then
+                                                                      −1         !−1
+                                                    xm − xm−1
+(A.18)               Vm = 2κm−1 |xm − xm−1 |                    · νm−1     + Um−1
+                                                   |xm − xm−1 |
+where Um is as given by (A.15).
+                                MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                  31
+
+
+Proof. Differentiating the identity
+                                                            
+                                                   x1 − x0       ·
+                                               α−              · x0 = 0
+                                                  |x1 − x0 |
+with respect to t1 , and using Lemma A.4, we obtain
+             ·   ·                                                                ·                       2 !−1
+                                                                                 |x0 |2
+                                                                                       
+    dt0    |x0 ||x1 | x1 − x0         x1 − x0               x1 − x0       ··               x1 − x0
+        =                       · ν0            · ν1    α−              · x0 +                       · ν0
+    dt1   |x1 − x0 | |x1 − x0 |      |x1 − x0 |            |x1 − x0 |          |x1 − x0 | |x1 − x0 |
+
+from which (A.17) follows upon straightforward computations. To obtain (A.18), we differentiate the identity
+                                                             
+                                 xm−1 − xm−2      xm − xm−1       ·
+                                                −               · xm−1 = 0
+                                |xm−1 − xm−2 | |xm − xm−1 |
+with respect to tm
+                                                          
+                           xm−1 − xm−2       xm − xm−1         ··   dtm−1
+                     0=                   −                  · xm−1
+                          |xm−1 − xm−2 | |xm − xm−1 |                dtm
+                                                                              2 !
+                               1           ·     2       xm−1 − xm−2 ·              dtm−1
+                      +                   |xm−1 | −                    · xm−1
+                        |xm−1 − xm−2 |                  |xm−1 − xm−2 |               dtm
+                                                                         2 !
+                             1          ·             xm − xm−1 ·              dtm−1
+                      +                |xm−1 |2 −                 · xm−1
+                        |xm − xm−1 |                 |xm − xm−1 |               dtm
+                               1       dtm−2 dtm−1
+                      −
+                        |xm−1 − xm−2 | dtm−1 dtm
+                                                                                    
+                          ·      ·        xm−1 − xm−2 ·         xm−1 − xm−2 ·
+                      × xm−2 · xm−1 −                   · xm−2                · xm−1
+                                         |xm−1 − xm−2 |        |xm−1 − xm−2 |
+                                                                                        
+                             1         ·      ·     xm − xm−1 ·          xm − xm−1 ·
+                      −                xm−1 · xm −               · xm−1              · xm ,
+                        |xm − xm−1 |               |xm − xm−1 |         |xm − xm−1 |
+so that if (A.6) holds, an appeal to Lemma A.4 yields
+                                                  
+                       xm−1 − xm−2      xm − xm−1       ··   dtm−1
+               0=                    −                · xm−1
+                      |xm−1 − xm−2 | |xm − xm−1 |             dtm
+                                                                                 2
+                    ·               1               1            xm − xm−1             dtm−1
+                 + |xm−1 |2                 +                                · νm−1
+                              |xm−1 − xm−2 | |xm − xm−1 |       |xm − xm−1 |            dtm
+                        ·        ·
+                       |xm−2 ||xm−1 | xm−1 − xm−2           xm−1 − xm−2          dtm−2 dtm−1
+                 −                                  · νm−2                · νm−1
+                      |xm−1 − xm−2 | |xm−1 − xm−2 |        |xm−1 − xm−2 |        dtm−1 dtm
+                        ·        ·
+                       |xm−1 ||xm | xm − xm−1           xm − xm−1
+                 −                              · νm−1              · νm
+                      |xm − xm−1 | |xm − xm−1 |        |xm − xm−1 |
+from which (A.18) follows, thus completing the proof of the lemma and of Therorem A.3.                             
+
+                                       Appendix B. Analysis of β ratios
+  Here we present the proof of Lemmas 4.9 and 4.11. To begin with, we note two simple geometrical facts.
+Remark B.1. The visibility condition holds if and anly if there exists an angle φv ∈ (0, π/2) with the property
+that given any three points ξ1 , ξ2 , ξ3 ∈ ∂K such that the segments [ξ1 , ξ2 ] and [ξ2 , ξ3 ] (a) have no point in
+common with the interior of the connected component of K containing ξ2 , and (b) satisfy the law of reflection
+at ξ2 , we have
+                                  ξ1 − ξ2               ξ3 − ξ2
+                                            · ν(ξ2 ) =            · ν(ξ2 ) ≥ cos ϑv .
+                                 |ξ1 − ξ2 |            |ξ3 − ξ2 |
+32                                           F. ECEVIT AND F. REITICH
+
+
+Similarly, the no-occlusion condition holds if and only if there exists an angle φno ∈ (0, π/2) with the
+property that given any two points ξ1 , ξ2 ∈ ∂K such that the segment [ξ1 , ξ2 ] have no point in common with
+the interior of the connected component of K containing ξ1 , we have
+                                        ξ1 − ξ2               ξ2 − ξ1
+                          α · ν(ξ1 ) =            · ν(ξ1 ) ⇒            · ν(ξ1 ) ≥ cos φno .
+                                       |ξ1 − ξ2 |            |ξ2 − ξ1 |
+Lemma B.2. There exist constants θ = θ(K), ϑv = ϑv (K) and ϑv,no = ϑv,no (K, α) such that, for 1 ≤ j ≤
+m, we have
+(B.1)                                         1 < θ ≤ Rjm (x) ≤ ϑv,no
+and, for j ≥ 1, we have
+(B.2)                                              1 < θ ≤ Lj ≤ ϑv
+In particular, the functions βm (x) are non-vanishing on ∂Km .
+
+Proof. Set φ0 = max{φno , φv } and define the quantities θj and ϑj by
+                                                                        2dmax κmax
+                                    θ1 = 1 + 2dminκmin       ϑ1 = 1 +
+                                                                          cos φ0
+and, for j ≥ 2,                                                                
+                                  dmin          1                  dmax        1
+                        θj = θ1 +         1−             ϑj = ϑ1 +        1−         .
+                                  dmax        θj−1                 dmin      ϑj−1
+It follows from definition (3.3) that, for 1 ≤ j ≤ m, we have
+                                                                     dmax
+                                   1 < θ1 ≤ θj ≤ Rjm (x) ≤ ϑj ≤ ϑ1 +      .
+                                                                     dmin
+Setting θ = θ1 and ϑv,no = ϑ1 + dmax /dmin yields (B.1) Similarly, using φ0 = φv in the definition of ϑ1 one
+obtains (B.2).                                                                                            
+     In what follows, we shall simply write ϑ instead of ϑv,oc and ϑv .
+Lemma B.3. There exists a constant C3 = C3 (K, α) such that
+                                                        1
+                                     R1m (x)        C3 X m+n
+(B.3)                                         − 1 ≤        |xl (x) − xm
+                                                                      l (x)|
+                                    R1m+n (x)       θ
+                                                       l=0
+and, for 2 ≤ j ≤ m, we have
+                                             2
+                       Rjm (x)           C3 X m+n                       cm       m
+                                                                         j (x) Rj−1 (x)
+(B.4)                             −1 ≤          |xj−l (x) − xm
+                                                             j−l (x)| +                  −1
+                      Rjm+n (x)          θ
+                                            l=0
+                                                                          θ2    m+n
+                                                                               Rj−1  (x)
+and
+                                            2
+                      Rjm (x)           C3 X m+n                         cm
+                                                                          j (x)
+                                                                                  m
+                                                                                 Rj−1 (x)
+(B.5)                m+n         −1 ≤          |xj+n−l (x) − xm
+                                                              j−l (x)| +     2   m+n       −1
+                    Rj+n (x)            θ                                  θ    Rj+n−1 (x)
+                                           l=0
+and
+                                               2
+                           Lj              C3 X m+n                     cj  Lj−1
+(B.6)                    m+n       −1 ≤           |xj+n−l (x) − aj−l | + 2 m+n       −1
+                        Rj+n (x)           θ                            θ Rj+n−1 (x)
+                                              l=0
+
+
+Proof. We note that the identity
+                                !
+                     m
+                   R j (x)
+(B.7) Rjm+n (x)             − 1 = bm        m+n
+                                                   
+                    m+n            j (x) − bj   (x)
+                  Rj    (x)
+                                                                                 !                                 !!
+                                                                          1                                1
+                                           + (1 − δ1j )   cm
+                                                           j (x)   1−    m (x)       − cjm+n (x)   1−    m+n
+                                                                        Rj−1                            Rj−1 (x)
+                                 MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                                   33
+
+
+(where δ1j is the Kronecker symbol ) holds for 1 ≤ j ≤ m. Setting
+                                                  dm         m          m
+                                                   j (x) = |xj+1 (x) − xj (x)|
+
+and
+                                                         xm          m
+                                                          j+1 (x) − xj (x)
+                                         cos αm
+                                              j (x) =                       · ν(xm
+                                                                                 j (x))
+                                                        |xm          m
+                                                          j+1 (x) − xj (x)|
+we see that the identities
+
+                m+n
+                                    2dm+n
+                                      j−1 (x)                        m+n
+(B.8) bm                                            κ(xm
+                                                                             
+       j (x) − bj   (x) =                              j−1 (x)) − κ(xj−1 (x))
+                                   cos αm+n
+                                        j−1 (x)
+                   2κ(xm
+                       j−1 (x))   dm
+                                   j−1 (x)        m+n            m
+                                                                         2κ(xm j−1 (x))             m+n
+                                                                                         dm
+                                                                                                             
+               +        m+n          m       cos αj−1 (x) − cos αj−1 (x) +      m+n       j−1 (x) − dj−1 (x))
+                   cos αj−1 (x) cos αj−1 (x)                               cos αj−1 (x)
+and
+                                               [xm+n
+                                                 j
+                                                            m+n
+                                                     (x) − xj−1 (x)] − [xm        m
+                                                                         j (x) − xj−1 (x)]
+(B.9)    cos αm+n            m
+              j−1 (x) − cos αj−1 (x) =                                                     · ν(xm
+                                                                                                j−1 (x))
+                                                                dm
+                                                                 j−1 (x)
+                m+n      m+n
+    dm
+     j−1 (x) − dj−1 (x) xj   (x) − xm+n
+                                    j−1 (x)                xm+n
+                                                            j   (x) − xm+n
+                                                                       j−1 (x)
+                                             ·ν(xm                              · ν(xm+n           m
+                                                                                                           
++                        m+n        m+n          j−1 (x))+ m+n                       j−1 (x)) − ν(xj−1 (x))
+           m
+          dj−1 (x)     |xj   (x) − xj−1 (x)|              |xj   (x) − xm+n
+                                                                       j−1 (x)|
+hold for 1 ≤ j ≤ m, and the identity
+(B.10)
+                             !                                 !                                                                 !
+                      1                                 1                  1                                             1
+    cm                           − cjm+n (x)                                      dm          m+n
+                                                                                                             
+     j (x)    1−                               1−    m+n           =               j−1 (x) − dj−1 (x)            1−
+                    m (x)
+                   Rj−1                             Rj−1 (x)           dm+n
+                                                                        j−2 (x)
+                                                                                                                       m+n
+                                                                                                                      Rj−1 (x)
+                                                                                                                  m+n
+                                                                                           !                                     !
+                              dm
+                               j−1 (x)                                             1                cm
+                                                                                                     j (x)       Rj−1  (x)
+                                               dm+n        m
+                                                                       
+                      +                         j−2 (x) − dj−2 (x)         1−                  −                           −1
+                          dm+n     m
+                           j−2 (x)dj−2 (x)
+                                                                                 m+n
+                                                                                Rj−1 (x)            m+n
+                                                                                                   Rj−1 (x)        m
+                                                                                                                 Rj−1 (x)
+holds for 2 ≤ j ≤ m. Now, since the curvature is a smooth function of the (compact) boundary curve, an
+appeal to the mean value theorem implies that
+                                   κ(xm+n           m               m+n        m
+                                      j−1 (x)) − κ(xj−1 (x)) ≤ Cκ |xj−1 (x) − xj−1 (x)|
+
+for some constant Cκ = Cκ (K). We also note that
+                           dm+n        m           m+n
+                            j−1 (x) − dj−1 (x) ≤ |xj   (x) − xm          m+n        m
+                                                              j (x)| + |xj−1 (x) − xj−1 (x)|
+
+and
+                           dm+n        m           m+n        m            m+n        m
+                            j−2 (x) − dj−2 (x) ≤ |xj−1 (x) − xj−1 (x)| + |xj−2 (x) − xj−2 (x)|
+and
+                                     m+n
+             [xm        m
+               j (x) − xj−1 (x)] − [xj   (x) − xm+n          m+n
+                                                j−1 (x)] ≤ |xj   (x) − xm            m+n        m
+                                                                        j−1 (x)| + |xj−1 (x) − xj−1 (x)| ;
+
+and using a simple geometric argument, we obtain
+
+      xm+n
+       j   (x) − xm+n
+                  j−1 (x)                           m+n
+                                   ν(xm
+                                                            
+                           ·          j−1 (x)) − ν(xj−1 (x))
+     |xm+n
+       j
+                  m+n
+           (x) − xj−1 (x)|
+                                                                               m+n               m+n
+                                                            ≤ ν(xm                                          m
+                                                                 j−1 (x)) − ν(xj−1 (x)) ≤ κmax |xj−1 (x) − xj−1 (x)|
+
+Finally, we note that 0 < 1/Rjm(x) < 1/θ and |1 − 1/Rjm (x)| < 1 − 1/ϑ < 1. In light of these estimates using
+triangle inequality in equations (B.8), (B.9) and (B.10) yields the estimates (B.3) and (B.4) for the choice
+of the constant
+                           2κmax     4κmax     2κ2 dmax      2Cκ dmax     1      dmax
+                      C3 =         +    2
+                                             + max2       +            +      + 2      .
+                            cos φ0   cos φ0      cos φ0        cos φ0    dmin    dmin
+Similarly (B.5) and (B.6) hold with the same constant.                                                      
+    Equation (3.5) and Definition 4.8 yield the following estimates.
+34                                               F. ECEVIT AND F. REITICH
+
+
+Lemma B.4. For any 2 ≤ j1 ≤ j2 ≤ m, we have
+                                  j2                                        j2
+                                  Y                 dmax                    Y              dmax
+(B.11)                                   cm
+                                          q (x) ≤               and               cq ≤
+                                  q=j1
+                                                    dmin                   q=j1
+                                                                                           dmin
+
+Remark B.5. In what follows, we utilize the conventions that an empty sum is 0 and an empty product is 1.
+Remark B.6. From now on, we set δ = max{δ1 , δ2 , 1/θ}.
+Lemma B.7. There exists a constant C4 = C4 (K, α) such that, for 1 ≤ j ≤ m, we have
+                                                  Rjm (x)
+(B.12)                                                         − 1 ≤ C4 δ m−j
+                                                 Rjm+n (x)
+and, for 2 ≤ j ≤ m, we have
+                                             Rjm (x)
+                                                        − 1 ≤ C4 δ j + δ m−j
+                                                                                       
+(B.13)                                       m+n
+                                            Rj+n (x)
+and
+                                               Lj
+                                                                ≤ C4 δ j + δ m−j
+                                                                                       
+(B.14)                                       m+n      −1
+                                            Rj+n  (x)
+
+Proof. Using Lemma 4.4 in (B.3) and (B.4) yields with C = C2 C3
+                                                               j                j−2                               j
+              Rjm (x)                                          Y                X                                Y
+      C −1               − 1 ≤ δ m−(j−1)+3(j−1) (1 + δ)              cm
+                                                                      q (x) +         δ m−(j−1)+3l 1 + δ + δ 2        cm
+                                                                                                                       q (x)
+             Rjm+n (x)                                         q=2              l=0                          q=j−l+1
+
+On account of Lemma B.4, we therefore obtain
+                                            Rjm (x)                   Cδ dmax m−j
+                                                     −1        ≤                δ
+                                           Rjm+n (x)                 1 − δ dmin
+
+which proves (B.12). To prove (B.13), first we note that
+
+                                                 R1m (x)       2ϑ
+(B.15)                                           m+n      −1 ≤    ≤ 2ϑδ .
+                                                R1+n  (x)       θ
+
+Using (B.15) and Lemma 4.3 in (B.5) yields with C = max{C1 C3 , 2ϑ}
+                                           j                              j−1                          j
+                 Rjm (x)                   Y                             X                            Y
+         C −1    m+n       − 1 ≤ δ 2j−1         cm
+                                                 q (x) + 1 + δ + δ
+                                                                   2
+                                                                                δ j−1+l + δ m−(j−1)+3l    cm
+                                                                                                           q (x)
+                Rj+n (x)                  q=2                              l=0                            q=j−l+1
+
+so that, using Lemma B.4, we obtain
+                             Rjm (x)                            1 1 + δ + δ2 j
+                                                                 
+                                                    dmax
+                                                                             δ + δ m−j
+                                                                                       
+                             m+n       −1 ≤C             max δ,
+                            Rj+n (x)                dmin        δ   1−δ
+
+proving (B.13). The proof of (B.14) is similar to that of (B.13); first one notes that (B.15) holds with R1m (x)
+replaced by L1 , and uses this inequality together with Lemma 4.3 in (B.6) to obtain (B.14).                  
+
+Lemma B.8. There exists a constant C5 = C5 (K, α) such that, for [m/2] ≤ j ≤ m, we have
+                                                     Rjm (x)
+(B.16)                                               m+n        − 1 ≤ C5 δ j
+                                                    Rj+n (x)
+                            MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                               35
+
+
+Proof. It follows from (B.13) that with p = [m/2]
+                                             Rpm (x)
+                                                               ≤ C4 δ p + δ m−p
+                                                                                    
+(B.17)                                      m+n     −1
+                                           Rp+n (x)
+Using (B.17) and Lemma 4.3 in (B.5) yields, for 0 ≤ j ≤ m − p,
+               m                                         j                         j−1                       j
+              Rp+j (x)                                  Y                        X                         Y
+      C −1    m+n         − 1 ≤ δ p+2j + δ m−p+2j          cm
+                                                            p+q (x) + 1 + δ + δ 2
+                                                                                       δ p−1+j+l                 cm
+                                                                                                                  p+q (x)
+             Rp+j+n (x)                                  q=1                                 l=0           q=j−l+1
+
+where C = max{C2 C3 , C4 }. Therefore, Lemma B.4 yields
+                                            m
+                                           Rp+j (x)                  4C dmax p+j
+                                           m+n       −1        ≤                 δ
+                                          Rp+j+n (x)               δ(1 − δ) dmin
+for 0 ≤ j ≤ m − p.                                                                                                          
+Lemma B.9. Let {Aj }j∈Z and {Bj }j∈Z be two sets of complex numbers. Then, for any m1 ≤ m2 , we have
+                             m2
+                             Y             m2
+                                           Y             m2
+                                                         X                  j−1
+                                                                            Y               m2
+                                                                                            Y
+(B.18)                             Aj −          Bj ≤          |Aj − Bj |          |Ap |           |Bq |
+                            j=m1          j=m1          j=m1                p=m1           q=j+1
+
+and
+                                                                           
+                                  m2
+                                  Y                          m2
+                                                             X                  m2
+                                                                                X
+(B.19)                                  Aj − 1 ≤ exp               |Aj − 1|           |Aj − 1|
+                                j=m1                         j=m1               j=m1
+
+
+Proof. A straightforward induction yields (B.18). Applying (B.18) with Bj = 1, and noting that |Aj | ≤
+1 + |Aj − 1|, we obtain
+                                   m2
+                                   Y                   m2
+                                                       Y                     m2
+                                                                             X
+                                        Aj − 1 ≤            (1 + |Aj − 1|)          |Aj − 1| .
+                                j=m1                j=m1                     j=m1
+
+Since the function f (x) = ln(1 + x) − x is decreasing on [0, ∞) and f (0) = 0, (B.19) follows.                             
+Lemma B.10. There exists a constant C6 = C6 (K, α) such that with p = [m/2]
+                                             p−1
+                                             Y      Rjm (x)
+(B.20)                                                         − 1 ≤ C6 δ m/2
+                                                Rm+n (x)
+                                             j=1 j
+
+and
+                                                m
+                                                Y Rjm (x)
+(B.21)                                                         − 1 ≤ C6 δ m/2
+                                                Rm+n (x)
+                                             j=p j+n
+
+and
+                                           p+n−1
+                                            Y       Lj−n
+(B.22)                                              m+n     −1        ≤ C6 δ m/2−n
+                                            j=p
+                                                   Rj   (x)
+
+provided n < m/2.
+
+Proof. Applying (B.19) with Aj = Rjm (x)/Rjm+n (x) yields via (B.12)
+                                                                     
+                          p−1
+                          Y Rjm (x)                         p−1
+                                                            X           p−1
+                                                                        X
+                                                                  m−j 
+                                m+n     − 1 ≤ C 4 exp  C 4     δ           δ m−j
+                              R
+                          j=1 j
+                                    (x)                     j=1         j=1
+36                                                F. ECEVIT AND F. REITICH
+
+
+so that
+                                      p−1
+                                            Rjm (x)
+                                                                                     
+                                      Y                   C4                     C4
+                                           m+n     −1 ≤      exp                          δ m/2
+                                         R
+                                      j=1 j
+                                               (x)      1 −δ                    1−δ
+which proves (B.20). The proof of (B.21) making use of (B.19) and Lemma B.8 is similar. Finally, to prove
+(B.22), applying (B.19) with Aj = Lj−n /Rjm+n (x) yields on account of (B.14)
+                                                                      
+           p+n−1                              p+n−1                      p+n−1
+            Y      Lj−n                        X
+                                                       j−n     m−(j−n) 
+                                                                          X
+                   m+n     − 1 ≤  C4 exp  C4       (δ     + δ        )       (δ j−n + δ m−(j−n) )
+            j=p
+                 R j   (x)                     j=p                        j=p
+
+so that
+                                  p+n−1                                             
+                                   Y       Lj−n         2C4                   2C4 p−n p−n
+                                           m+n     −1 ≤     exp                   δ    δ
+                                   j=p
+                                          Rj   (x)      1−δ                   1−δ
+from which (B.22) follows at once.                                                                                              
+Remark B.11. For a positive real number A, we have
+                                    √          |A − 1|
+                                      A−1 = √          ≤ |A − 1| .
+                                                 A+1
+                                                         References
+[1] Abboud, T., Nédélec, J.-C., Zhou, B.: Méthode des équations intégrales pour les hautes fréquences, C. R. Acad. Sci. Paris
+ 318 (1994), 165-170.
+[2] Aberegg, K.R., Peterson, A.F.: Application of the integral equation asymptotic phase method to two-dimensional scattering,
+ IEEE Trans. Antennas Propag. 43 (1995), 534-537.
+[3] Amini, S., Profit, A.: Multi-level fast multipole solution of the scattering problem. Engineering Analysis with Boundary
+ Elements, 27 (2003), 547-564.
+[4] Banjai, L., Hackbusch, W.: H- and H 2 -matrices for low and high frequency Helmholtz equation, Max Planck Institute für
+ Mathematik in den Natürwissenschaften Preprint 17 (2005), 1–22.
+[5] Bleistein, N., Handelsman, R.A.: Asymptotic Expansions of Integrals (Dover, New York, 1986).
+[6] Bruno, O.P., Geuzaine, C.A., Monroe, J.A., Reitich F.: Prescribed error tolerances within fixed computational times for
+ scattering problems of arbitrarily high frequency: the convex case, Phil. Trans. Roy. Soc. London 362 (2004), 629–645.
+[7] Bruno, O.P., Geuzaine, C.A., Reitich, F.: On the O(1) solution of multiple-scattering problems, IEEE Trans. Magn. 41
+ (2005), 1488–1491.
+[8] Bruno, O.P., Kunyansky, L. A.: A fast, high-order algorithm for the solution of surface scattering problems: basic imple-
+ mentation, tests and applications, J. Comp. Phys 169 (2001), 80–110.
+[9] Chandler-Wilde, S.N., Langdon, S.: A Galerkin boundary element method for high frequency scattering by convex polygons,
+ Reading University Numerical Analysis Report 7/06 (2006), 1–28.
+[10] Chew, W.C., Song, J.M., Cui, T.J., Velamparambil, S., Hastriter, M.L., Hu, B.: Review of large scale computing in
+ electromagnetics with fast integral equation solvers, CMES Comput. Model. Eng. Sci. 5 (2004), 361–372.
+[11] Colton, D., Kress, R.: Inverse Acoustic and Electromagnetic Scattering Theory (Springer-Verlag, Berlin, 1992).
+[12] Darve, E.: The fast multipole method: numerical implementation, J. Comput. Phys. 160 (2000), 195-240.
+[13] Giladi, E., Keller, J.B.: A hybrid numerical asymptotic method for scattering problems, J. Comput. Phys. 174 (2001),
+ 226-247.
+[14] Dominguez, V., Graham, I.G., Smyshlyaev, V.P.: A hybrid numerical asymptotic boundary integral method for high-
+ frequency acoustic scattering, Bath Institute For Complex Systems Preprint 1 (2006), 1–24.
+[15] Gradshteyn, I.S., Ryzhik, I.M.: Table of Integrals, Series, and Products (Academic Press, San Diego, 2000).
+[16] Hassan, O., Morgan, K., Jones, J., Larwood, B., Weatherill, N.P.: Parallel 3D time domain electromagnetic scattering
+ simulations on unstructured meshes, CMES Comput. Model. Eng. Sci. 5 (2004), 383–394.
+[17] Hesthaven, J.S., T. Warburton, T.: High-order accurate methods for time-domain electromagnetics, CMES Comput.
+ Model. Eng. Sci. 5 (2004), 395–408.
+[18] Hörmander, L.: The analysis of linear partial differential operators. I. Distribution theory and Fourier analysis (Springer-
+ Verlag, Berlin, 2003).
+[19] Ikawa, M.: Decay of solutions of the wave equation in the exterior of several convex bodies. Ann. Inst. Fourier 38 (1988),
+ 113–146.
+[20] James, R.M.: A contribution to scattering calculation for small wavelengths -the high frequency panel method. IEEE
+ Trans. Antennas Propag. 38 (1990), 1625-1630.
+[21] Ling, R.T.: Numerical solution for the scattering of sound waves by a circular cylinder, AIAA Journal 25 (1987), 560-566.
+[22] Lorentzen, L., Waadeland, H.: Continued fractions with applications, Studies in Computational Mathematics 3 (North-
+ Holland Publishing Co., Amsterdam, 1992).
+                             MULTIPLE SCATTERING ITERATIONS FOR HIGH-FREQUENCY                                             37
+
+
+[23] Melrose, R.B., Taylor, M.E.: Near peak scattering and the corrected Kirchhoff approximation for a convex obstacle. Adv.
+ in Math. 55 (1985), 242–315.
+[24] Melrose, R.B., Taylor, M.E.: The radiation pattern of a diffracted wave near shadow boundary, Comm. PDE 11 (1986),
+ 599–672.
+[25] Namburu, R.R., Mark, E.R., Clarke, J.A.: Scalable electromagnetic simulation environment, CMES Comput. Model. Eng.
+ Sci. 5 (2004), 443–453.
+[26] Perrey-Debain, E., Trevelyan, J., Bettess, P.: Use of wave boundary elements for acoustic computations, J. Comput.
+ Acoust. 11 (2003), 305-321.
+[27] Petkov, V.M., Stoyanov, L.N.: Geometry of Reflecting Rays and Inverse Spectral Problems (John Wiley & Sons, Ltd.,
+ New York, 1992).
+[28] Rieben, R.N., Rodrigue, G.H., White, D.A.: A high order mixed vector finite element method for solving the time dependent
+ Maxwell equations on unstructured grids, J. Comp. Phys 204 (2005), 490–519.
+[29] Sherer, S.E., Visbal, M.R.: Time-domain scattering simulations using a high-order overset-grid approach, in Proc. 2005
+ IEEE Workshop on Computational Electromagnetics in the Time-Domain, 44–47.
+
+   Max Planck Institute for Mathematics in the Sciences, Inselstrasse 22, D-04103, Leipzig, Germany.
+   E-mail address: ecevit@mis.mpg.de
+
+   School of Mathematics, University of Minnesota, 206 Church Street S.E., Minneapolis, MN 55455, USA.
+   E-mail address: reitich@math.umn.edu
+

@@ -1,0 +1,1263 @@
+                                                                                                                                                             1
+
+
+
+                                        Applications of Stochastic Ordering to Wireless
+                                                                               Communications
+                                                  Cihan Tepedelenlioğlu, Member, IEEE, Adithya Rajan, Yuan Zhang
+arXiv:1101.4617v1 [cs.IT] 24 Jan 2011
+
+
+
+
+                                                                                               Abstract
+
+                                                   Stochastic orders are binary relations defined on probability distributions which capture intuitive no-
+                                              tions like being larger or being more variable. This paper introduces stochastic ordering of instantaneous
+                                              SNRs of fading channels as a tool to compare the performance of communication systems over different
+                                              channels. Stochastic orders unify existing performance metrics such as ergodic capacity, and metrics
+                                              based on error rate functions for commonly used modulation schemes through their relation with convex,
+                                              and completely monotonic (c.m.) functions. Toward this goal, performance metrics such as instantaneous
+                                              error rates of M-QAM and M-PSK modulations are shown to be c.m. functions of the instantaneous SNR,
+                                              while metrics such as the instantaneous capacity are seen to have a completely monotonic derivative
+                                              (c.m.d.). It is shown that the commonly used parametric fading distributions for modeling line of sight
+                                              (LoS), exhibit a monotonicity in the LoS parameter with respect to the stochastic Laplace transform
+                                              order. Using stochastic orders, average performance of systems involving multiple random variables
+                                              are compared over different channels, even when closed form expressions for such averages are not
+                                              tractable. These include diversity combining schemes, relay networks, and signal detection over fading
+                                              channels with non-Gaussian additive noise, which are investigated herein. Simulations are also provided
+                                              to corroborate our results.
+
+
+
+                                                                                        I. I NTRODUCTION
+
+                                           Given the vast number of wireless systems with different purposes operating over fading
+                                        channels, it is of interest to know how to decide whether one communication channel is superior
+                                        to another. The performance of such systems are quantified by averaging a metric (e.g. bit
+                                        or symbol error rates, or channel capacity) over the distribution of the random channel. Very
+
+                                          The authors are with the School of Electrical, Computer, and Energy Engineering, Arizona State University, Tempe, AZ
+                                        85287, USA. (Email: {cihan, arajan2, yzhang93}@asu.edu).
+
+
+                                        October 27, 2018                                                                                                 DRAFT
+                                                                                                   2
+
+
+
+often, when one channel is better than another in terms of a particular metric, it is also better
+with respect to another metric. However, this is not always true. Traditionally, answering this
+question has relied on single parameter comparisons between channels using characteristics
+such as diversity order, “amount of fading”, Ricean factor and others [1]. These are parametric
+approaches that quantify how much fading the channel exhibits, but do not provide a unified
+framework to compare channels across many different performance metrics. In this work, we
+propose to use stochastic orders to address this issue.
+   The theory of stochastic orders (or dominance) provides a comprehensive framework to
+compare two random variables (RVs) or vectors [2]. The simplest and most widely used stochastic
+order compares the cumulative distribution functions (CDF) of two RVs, which defines a partial
+order between pairs of RVs. When the RVs represent instantaneous SNRs in a fading envi-
+ronment, this corresponds to comparing the outage probabilities in a wireless communication
+context. There are many other stochastic orders that capture comparisons of RVs in terms of
+size, and variability. Different than the related majorization theory [3], [4], which defines a
+partial order on deterministic vectors, stochastic orders apply to random variables. Stochastic
+ordering has become an indispensable tool in many increasingly diverse areas of probability and
+applied statistics over the past sixty years. Examples of such areas include reliability theory [5],
+actuarial sciences [6], risk analysis [7], economics [8], and stochastic processes [9]. However,
+the applications of this set of tools in physical layer wireless communications are surprisingly
+very few, although it has found numerous applications in communication networks (please see
+[9], [2, Ch. 13-14] and references therein).
+   We now review the limited literature on the applications of stochastic orders in physical
+layer communications. Bounds on the per cell sum rate under arbitrary fading in the high SNR
+regime have been obtained using the aforementioned outage-based “usual stochastic order” in
+[10]. Stochastic ordering has also been applied to obtain bounds on the outage probability in
+Bluetooth piconets under Ricean fading in [11]. In [12], the usual stochastic order is used
+to bound monotone performance metrics in Ricean fading environments with beam selection.
+Reference [13] shows that stochastic ordering of the SNR between the sender and any two
+receivers is sufficient for the existence of a degraded channel in a layered erasure broadcast
+channel modeled using the binary expansion model.
+   To the best of our knowledge, there is no systematic exploitation of the general stochastic
+
+October 27, 2018                                                                              DRAFT
+                                                                                                    3
+
+
+
+ordering theory which can be used to provide a means for comparing wireless systems. All the
+above references use the usual stochastic order, which can be interpreted as a comparison of
+the outage probabilities, and do not exploit the full gamut of stochastic orders available [2].
+In this paper, we give a wide range of examples illustrating how different stochastic orders
+are appropriate for comparing systems using different metrics with analytical properties such
+as monotonicity, convexity, and complete monotonicity, which shed light into the connections
+between performance metrics such as error rates and ergodic capacity. Additionally, we find the
+conditions for the preservation of inequalities satisfied by the averages of performance metrics
+of individual systems, when multiple such systems are combined. These may be combinations
+in parallel, in series, or otherwise, as may be seen in relay networks. Such a study permits the
+comparison of performance of systems, even in settings where closed-form expressions are not
+tractable.
+
+
+                          II. S TOCHASTIC O RDERING P RELIMINARIES
+
+   The literature on stochastic ordering, primarily in reliability theory and statistics, delineates
+numerous stochastic orders, many of which fall under the subclass of integral stochastic orders.
+We begin with a short description of the theory of integral stochastic orders, which can be found
+in [2], [6].
+   Let G denote a class of real valued functions g : R+ → R, and X and Y be RVs with CDFs
+FX (·) and FY (·) respectively. We define the integral stochastic order with respect to G as [6]:
+
+                          X ≤G Y ⇐⇒ E [g(X)] ≤ E [g(Y )] , ∀g ∈ G.                               (1)
+
+In this case, G is known as a generator of the order ≤G . A stochastic order can have more than
+one generator. For a given stochastic order, it is of interest to identify “large” generators which
+are useful in identifying the equivalence of two orders. The largest generator set of functions for
+a stochastic order contains all other generators, and is termed the maximal generator [6]. It is also
+of interest to find “small” generators which specify necessary conditions for the ordering of two
+RVs. We now give three examples of integral stochastic orders by specifying the corresponding
+generator set of functions G.
+
+
+
+
+October 27, 2018                                                                               DRAFT
+                                                                                                  4
+
+
+
+A. Usual Stochastic Order
+
+   The usual stochastic order compares the magnitude of two RVs. In this case a small generator
+G is the set of all non-decreasing indicator functions: G = {g(x) : g(x) = I[x > ρ], ρ ∈ R}.
+From (1) it follows that this order is equivalent to comparing the CDFs of the RVs. Formally,
+we write
+                              X ≤st Y ⇐⇒ FX (x) ≥ FY (x) ∀x .                                   (2)
+
+To see the interpretation of this in the context of wireless channels, consider two channels to be
+compared, with effective channels X := |hX |2 and Y := |hY |2 , where hX and hY correspond
+to the complex channel gains of two wireless systems. The usual stochastic ordering of X and
+Y is equivalent to comparing their corresponding outage probabilities for all outage thresholds.
+The maximal generator for the usual stochastic order is the set of all increasing functions [6].
+As a result, with the choice g(x) = x in (1), we obtain E [X] ≤ E [Y ] whenever X ≤Lt Y ,
+which agrees with the intuition that a larger random variable must have a larger mean value.
+
+
+B. Convex Order
+
+   In this case G is the set of all convex functions, and the order is denoted as X ≤cx Y . Since
+g(x) = x and g(x) = −x are both convex, from (1), we have E [X] = E [Y ] whenever X and Y
+are convex ordered. Therefore, convex ordering establishes that the RVs have the same mean and
+X is “less variable” than Y . Clearly, in the fading context, this can be used to identify channels
+with “less fading”. Since ≤cx is a measure of variability, one would expect that a degenerate
+RV is less in the convex sense than any other RV with the same mean. Indeed, this is the case:
+If FX (x) = I[x ≥ µ], then X ≤cx Y for all RVs Y with E [Y ] = µ. So the degenerate RV has
+an absolute minimum dispersion, as measured by the convex order, which is a consequence of
+Jensen’s inequality.
+   Many performance metrics, such as channel capacity, error rates for different modulations [14]
+and coding schemes in wireless systems are convex or concave functions of the instantaneous
+SNR. Therefore, establishing convex ordering of two RVs can help us qualitatively measure
+the relative average performance of the corresponding systems. Note that if instead of convex
+functions, the class G is chosen as the set of all concave functions, one would get the same
+order with a reversal in the inequality.
+
+
+October 27, 2018                                                                             DRAFT
+                                                                                                 5
+
+
+
+   Verifying the usual stochastic ordering of two RVs is straightforward through (2). What follows
+are easily testable sufficient conditions for X ≤cx Y . Let S − (g(x)) denote the number of sign
+changes of g(x) as x increases over [0, ∞), then X ≤cx Y if E [X] = E [Y ] and any of the
+following hold [2]:
+
+                   S − (fY (x) − fX (x)) = 2 and the sign sequence is +, −, +.                 (3)
+
+                   S − (FY (x) − FX (x)) = 1 and the sign sequence is +, − ,                   (4)
+
+where fX (·) and fY (·) are the probability density functions (PDFs) of X and Y respectively.
+   Interestingly, to the best of our knowledge, although convex ordering of RVs is widely used
+in many other areas, it has never been used in physical-layer wireless communications.
+
+
+C. Laplace Transform Order
+
+   Similar to ≤st and ≤cx , it is possible to order random variables based on their Laplace
+transforms (LT). In this case, G = {g(x) : g(x) = − exp (−ρx) , ρ ≥ 0}, so that
+
+                    X ≤Lt Y ⇐⇒ E [exp(−Y ρ)] ≤ E [exp(−Xρ)] , ∀ ρ > 0 .                        (5)
+
+Interpreting exp(−ρx) as being proportional to the instantaneous error rate (as in the case for
+differential-PSK (DPSK) modulation and Chernoff bounds for other modulations), LT ordering
+of the instantaneous SNRs in (5) can be interpreted as an inequality in the average error rates
+satisfied at all values of SNR ρ. One of the powerful consequences of LT ordering is that
+
+                                X ≤Lt Y ⇐⇒ E [g(X)] ≥ E [g(Y )] ,                              (6)
+
+for all completely monotonic (c.m.) functions g(·) [2, pp. 96]. A similar result with a reversal
+in the inequality states that
+
+                                X ≤Lt Y ⇐⇒ E [g(X)] ≤ E [g(Y )] ,                              (7)
+
+for all functions g(·) that have a completely monotonic derivative (c.m.d) function. Recall
+that the derivatives of a c.m. function alternate in sign. Also, they can be written as a pos-
+itive mixture of decaying exponentials. More formally, a c.m. function by definition satis-
+fies (−1)n dn g(x)/dxn ≥ 0, for x > 0 and n = 0, 1, 2, . . ., which by the celebrated Bern-
+stein’s theorem is equivalent to the existence of a positive function µ(·) such that g(x) =
+
+
+October 27, 2018                                                                            DRAFT
+                                                                                                    6
+
+
+R∞
+     exp (−x u) µ(u) du [2, pp. 96]. It can be easily verified that c.m. (c.m.d) functions are convex
+0
+(concave) and decreasing (increasing). Further, if g1 (x) is completely monotonic, and g2 (x) ≥ 0
+has a completely monotonic derivative, then the composition g1 (g2 (x)) is completely monotonic.
+     It is useful to mention that for any two RVs X and Y , X ≤cx Y ⇒ Y ≤Lt X, which follows
+from the fact that − exp(−ρx) is concave in x for any ρ > 0. Hence, convex ordering provides
+a method to generate or verify LT ordering between two RVs. Indeed either of the conditions
+(3) or (4) together with equal mean values for X and Y imply that X ≤Lt Y . Further, observe
+that X ≤st Y ⇒ X ≤Lt Y , which follows since − exp(−ρx) is increasing in x for ρ > 0.
+     In the rest of the paper, we illustrate the power of the stochastic ordering framework in
+comparing wireless channels and systems. We will investigate the convexity and complete
+monotonicity properties related to the error rate and capacity expressions in Section III, which
+will facilitate comparing the average performances of systems by using (6) and (7). In Section
+IV we identify commonly used channel distributions which are LT or convex ordered. Section V
+investigates the conditions under which these stochastic orders are preserved in complex systems
+where the performance of their constituent parts satisfy an order. Finally, relevant simulations
+to supplement the theoretical results are provided in Section VI.
+
+
+         III. O RDERING OF AVERAGE E RROR R ATE AND E RGODIC C APACITY M ETRICS
+
+A. Symbol Error Rate
+
+     It has been established in [15] that the error rate of binary signaling in the presence of noise
+with a uni-modal and differentiable PDF is a convex function of the SNR when maximum
+likelihood decoding is performed. Also, it is known that the instantaneous error probabilities
+of all one-dimensional and two-dimensional constellations with ML decoding in the presence
+additive white Gaussian noise (AWGN) is a convex function of the SNR [14]. In this section, we
+go one step further and establish the complete monotonicity of some two-dimensional modulation
+schemes, which will be useful in establishing inequalities between averaged performance metrics.
+                            √
+It is well known that Q ( x) is c.m. [16], from which the complete monotonicity of the
+                                                       √ 
+instantaneous error rate of the form Pe (ρx) = aQ        bρx easily follows, for a, b > 0. Here
+a and b are modulation dependent constants which can be chosen to get exact performance in
+some cases (e.g. a = 1, b = 2 for BPSK), or approximations in others (a = 3/4, b = 4/5 for
+
+
+October 27, 2018                                                                               DRAFT
+                                                                                                          7
+
+
+
+16-QAM). For the exact case, it follows from (6) that E [Pe (ρY )] ≤ E [Pe (ρX)], for ρ > 0
+whenever X ≤Lt Y .
+  We now establish, for the first time, the complete monotonicity of exact symbol error rates
+                                                                                     √ 
+of square M-QAM and M-PSK modulations which are not in the form Pe (ρx) = aQ           bρx ,
+and offer sharper results than those mentioned above, since they do not rely on approximations.
+   The M-PSK symbol error rate is given by the following [1, pp.195]:
+                                               (M −1)π/M
+                                       1                             αPSK 
+                                                  Z              
+                          PePSK (ρx) =                        exp −ρx 2     dθ ,                        (8)
+                                       π                             sin θ
+                                                   0
+                    2
+where αPSK := sin (π/M). After a change of variables, (8) can be expressed as the Laplace
+transform of a positive function:
+                                                                                          
+                                                                               αPSK
+                                    √          Z∞             I       u ≥ sin2 (M
+                                        αPSK                                  ( −1) Mπ )
+                    PePSK (ρx) =                    e  −ρux
+                                                                        √                      du ,     (9)
+                                        2π                             u u − αPSK
+                                               0
+
+which together with Bernstein’s Theorem suggests that PePSK (ρx) is c.m..
+   Consider now the square M-QAM error rate function [1, pp.195]:
+                                               √                 √
+                        PeQAM (ρx) = aQ            αQAM ρx − bQ2
+                                                                         
+                                                                   αQAM ρx ,                           (10)
+                                √       √
+where αQAM := 3/(M − 1), a := 4( M − 1)/ M and b := a2 /4. Note that 0 ≤ b ≤ a. We
+claim that (10) is c.m. for any a, b such that b ≤ a. To see this, recall
+                                                   π/2k
+                                √  1                                      x 
+                                                   Z       
+                             Qk  x =                    exp −                   dθ ,                   (11)
+                                     π                                 2 sin2 θ
+                                                   0
+
+for k = 1, 2 [1]. After a change of variables similar to (8), we obtain
+                          √      Z∞
+                            αQAM
+                                                                                 
+            QAM                      −uρx aI [0.5 ≤ u ≤ 1]       (a − b)I [u ≥ 1]
+          Pe      (ρx) =            e            √            +      √              du ,               (12)
+                            2π                  u 2u − 1            u 2u − 1
+                                    0
+
+which is also c.m. by Bernstein’s theorem, since b ≤ a. In conclusion, whenever X ≤Lt Y ,
+E [Pe (ρY )] ≤ E [Pe (ρX)] for all average SNR ρ, where Pe (·) could be given by either (8) or
+(10). This follows from the definition of the LT order and the c.m. properties of instantaneous
+error rates of M-QAM or M-PSK modulations.
+
+
+
+
+October 27, 2018                                                                                      DRAFT
+                                                                                                 8
+
+
+
+B. Ergodic Capacity
+
+   We now show that stochastic ordering of instantaneous effective channel distributions implies
+that their ergodic channel capacities satisfy a corresponding inequality at all average SNRs. We
+begin with the case where only the receiver has channel status information (CSI).
+   1) Ergodic Capacity with Receive CSI only: The instantaneous capacity, conditioned on the
+effective channel X = x when only the receiver has CSI is given by C(ρx) = log(1 + ρx),
+where ρ is the average SNR. Since dC(ρx)/dx = ρ/(1 + ρx) is c.m. in x, from (7) X ≤Lt Y
+implies that the ergodic capacities satisfy EX [C (ρX)] ≤ EY [C (ρY )] for ρ ≥ 0. Recall that by
+(5), LT ordering of the channels X and Y can be interpreted as a comparison of the average
+error rates, when the instantaneous error rate is a decaying exponential. As a result, one can
+loosely say that if the average error rates of two channels X and Y satisfy the inequality (5)
+at all SNRs, then so do the ergodic capacities. Surprisingly, however, the converse is not true,
+as we now illustrate. Consider a Pareto-type distribution, which is appropriate for modeling the
+instantaneous SINR in the presence of interference [17] :
+                                             zβ
+                               FX (z) =              , z > 0, β > 0 .                        (13)
+                                          (1 + z β )
+Using integration by parts and simplifying, we obtain
+                                           Z∞
+                                                      ρ
+                            EX [C (ρX)] =                        dz .                        (14)
+                                              (1 + ρz)(1 + z β )
+                                             0
+
+Taking the derivative with respect to β, it is seen that EX [C (ρX)] is a decreasing function of
+β, for ρ > 0. This shows that for β X ≤ β Y , EX [C (ρX)] ≥ EY [C (ρY )] for ρ > 0. On the other
+hand, since FX (z) = z β + o(z β ) near z = 0, the average symbol error rate for an exponential
+instantaneous error rate function satisfies E [exp(−ρX)] = (Gc ρ)−β + o ρ−β , where Gc is
+                                                                                
+
+the array gain and β is the diversity order [18]. Hence, as β increases, the high-SNR average
+error rate decreases, while the capacity also decreases at all SNR ρ! Interpreting the ergodic
+capacity as what is achievable by coding over an i.i.d. time-extension of the channel, we reach
+the conclusion that even though Y offers more diversity than X for an uncoded system, the i.i.d.
+extension of X lends itself to more diversity than that of Y . To put it more simply, at high SNR,
+it is possible for one channel to be superior to another in terms of error rates in the absence of
+coding, while being inferior when the capacity achieving code is employed over both channels.
+
+
+October 27, 2018                                                                            DRAFT
+                                                                                                       9
+
+
+
+   2) Channel Inversion and Delay-Limited Capacity: When CSI is available at the transmitter,
+it can be used for power adaptation. A simple, suboptimal approach is to “invert” the channel
+at the transmitter, so that effectively the receiver sees a non-fading AWGN channel. Such an
+approach is viable only when E [X −1 ] < ∞, leading to a finite average transmit power. This is
+the case whenever the channel offers a diversity order strictly greater than one. Channel inversion
+has the advantage that a channel code designed for the AWGN channel can be used effectively,
+and that the code length need not depend on the channel coherence time to average out the
+fading. This “delay-limited” approach [19] gives rise to an achievable rate given by
+                                                             
+                                  X                    ρ
+                                C CI (ρ) = log 1 +              .                                 (15)
+                                                    E [X −1 ]
+Clearly, since g(x) = x−1 is a c.m. function of x, E [X −1 ] ≥ E [Y −1 ], whenever X ≤Lt Y . This
+             X       Y                             X
+implies C CI (ρ) ≤ C CI (ρ) for all ρ, since C CI (ρ) in (15) is a decreasing function of E [X −1 ].
+   3) Optimal Power and Rate Adaptation (OA): It is well known that CI is not optimal, since
+when the channel gain becomes arbitrarily small, the transmitter uses extremely high power. To
+overcome this limitation, the optimal power and rate adaptation scheme is proposed in [19],
+where water-filling across time is performed subject to an average transmit power constraint.
+The capacity so obtained over a channel with instantaneous SNR X is given by [19] :
+                                    Z∞             
+                           X                 zt (ρ)
+                         C OA (ρ) =    log            d [1 − FX (z)] ,                            (16)
+                                                z
+                                          zt (ρ)
+
+where zt (ρ) is the signaling threshold, which is implicitly governed by the power constraint as
+follows:
+                                  Z∞                   
+                                               1    1
+                                                  −         dFX (z) = ρ .                         (17)
+                                            zt (ρ) z
+                                 zt (ρ)
+
+                                                                X           Y
+It can be shown that X ≤Lt Y does not guarantee C OA (ρ) ≤ C OA (ρ) for all ρ. However, in
+                                                                                X           Y
+what follows, we will show that under the stronger assumption X ≤st Y , C OA (ρ) ≤ C OA (ρ) for
+all ρ.
+   Using integration by parts on (17), it is observed that for X ≤st Y , we have ztX (ρ) ≥ ztY (ρ).
+Now, integrating (16) by parts, under the assumptions that lim (1 − FX (z)) log(z/ztX (ρ)) = 0
+                                                            z→∞
+                               Y                           X            Y
+and lim (1 − FY (z)) log(z/zt (ρ)) = 0, it is seen that C OA (ρ) ≤ C OA (ρ) for ρ ≥ 0, since
+      z→∞
+                                          X          Y
+ztX (ρ) ≥ ztY (ρ). Therefore, X ≤st Y ⇒ C OA (ρ) ≤ C OA (ρ), for ρ > 0.
+
+October 27, 2018                                                                                DRAFT
+                                                                                               10
+
+
+
+                      IV. O RDERING OF PARAMETRIC FADING D ISTRIBUTIONS
+
+   We now proceed to show that commonly used parametric fading distributions are completely
+monotonic in the line of sight parameter with respect to LT and convex orders.
+
+
+A. Nakagami Fading
+                                                            √
+   Consider Nakagami fading model, where the envelope           X is Nakagami and the effective
+channel X is Gamma distributed [20], with PDF given by
+                                          mm m−1
+                              fX (x) =        x  exp(−mx) , x ≥ 0 .                         (18)
+                                         Γ(m)
+Since E [exp(−ρX)] = (1 + ρ/m)−m is a decreasing function of m for each ρ, it follows that
+if the m parameters of two channel distributions satisfy mX ≤ mY , then X ≤Lt Y , where X
+and Y have normalized Gamma distributions with parameters mX and mY respectively. This
+shows that for example, all the performance metrics in (8) or (10) that are c.m. have averages
+over fading distributions that satisfy the inequality EY [Pe (ρY )] ≤ EX [Pe (ρX)] for all values
+of average SNR ρ. A similar claim with a reversal in the inequality can be made for the ergodic
+capacity metric. Note that the PDFs of X and Y in (18) are defined to satisfy E [X] = E [Y ] = 1,
+independent of the fading parameter m. Hence, the improvements in error rate or ergodic capacity
+at all values of ρ with increased m is not due to an improvement in average SNR. A stronger
+convex ordering result can also be established. Since E [X] = E [Y ], mX ≤ mY ⇒ Y ≤cx X
+can be shown by using (3). We can summarize the results herein by using the terminology that
+the normalized Gamma distribution is monotonically increasing in m with respect to the orders
+≤Lt and ≤cx .
+
+
+B. Ricean Fading
+
+   As in the Nakagami case, the Rice distribution will also be shown to be monotonic in the
+LoS parameter K with respect to the orders ≤Lt and ≤cx . The instantaneous SNR distribution
+is given by
+                                                               p         
+                   fX (x) = (1 + K) exp(−K) exp [−(K + 1)x] I0 2 K(K + 1)x ,                (19)
+
+where I0 (·) is the modified Bessel function of the first kind of order zero. Clearly, E [X] = 1
+is independent of K. Taking the Laplace transform of (19), we have E [exp(−Xρ)] = (1 +
+
+October 27, 2018                                                                           DRAFT
+                                                                                                       11
+
+
+
+K)/(1 + K + ρ) exp [Kρ/(1 + K + ρ)], which decreases with K for each ρ. This implies that,
+similar to the Nakagami case, increasing K without increasing the average SNR improves the
+average symbol error rate, ergodic capacity, or any average metric obtained from a c.m. or c.m.d.
+function. Thus, if K X ≤ K Y are the Ricean parameters of two channels, then X ≤Lt Y . Similar
+to the Nakagami case, equation (3) can be used to establish a stronger claim that Y ≤cx X.
+     In this specific Ricean context, similar results for the ergodic capacity are found in [21] and
+the references therein, in a more general MIMO setting. However, in these results, either the
+channel power increases with an increase in the LoS component, or only an asymptotically large
+number of antennas is considered.
+
+                   V. C OMMUNICATION S YSTEMS I NVOLVING M ULTIPLE RV S
+
+     In the following discussion, we will consider systems involving multiple independent random
+channel coefficients and compare their performance in two different sets of channels, where the
+effective channels associated with the first system are denoted by X := [X1 , . . . , XM ] while
+those of the second channel by Y := [Y1 , . . . , YM ]. Toward this goal, we use the following result
+[2, pp. 97], which shows that LT ordering is preserved by multivariate functions that are c.m.d.:
+
+Theorem 1. Let X1 , . . . , XM be independent and Y1 , . . . , YM also be independent. If Xm ≤Lt
+Ym for m = 1, . . . , M, then g (X1 , . . . , XM ) ≤Lt g (Y1 , . . . , YM ) for all functions g : Rm → R+
+such that for m = 1, . . . , M, (∂/∂xm ) g (x1 , . . . , xM ) is c.m. in xm , when all other variables
+are fixed.
+
+     We now investigate the systems for which the combined instantaneous SNR is given by a
+function g(x) := g(x1 , . . . , xM ), which satisfies the conditions of Theorem 1. Unless otherwise
+mentioned, we will assume throughout that Xm ≤Lt Ym for m = 1, . . . , M.
+
+A. Maximum Ratio Combining
+
+     Consider a SIMO diversity combining system with M receive antennas which have complete
+CSI. If maximum ratio combining (MRC) is performed, conditioned on the effective channels
+Xm = xm for m = 1, . . . , M, the instantaneous SNR at the output of the combiner is proportional
+to
+                                                      M
+                                                      X
+                                         gMRC (x) =         xm ,                                    (20)
+                                                      m=1
+
+
+October 27, 2018                                                                                   DRAFT
+                                                                                                12
+
+
+
+which satisfies the conditions of Theorem 1 as easily seen by taking derivatives. Thus, we infer
+that when MRC is performed, gMRC (X) ≤Lt gMRC (Y). Consequently, whenever Pe (ρx) is c.m.
+and C(ρx) is c.m.d., the average error rates satisfy EY [Pe (ρgMRC (Y))] ≤ EX [Pe (ρgMRC (X))]
+for all ρ, and the ergodic capacities satisfy EY [C(ρgMRC (Y))] ≥ EX [C(ρgMRC (X))], for all ρ.
+
+
+B. Equal Gain Combining
+
+   Next, assume that the SIMO diversity system adopts equal gain combining (EGC) at the
+receiver. In this case, conditioned on the instantaneous effective channels Xm = xm for m =
+1, . . . , M, the instantaneous SNR at the combiner is proportional to
+                                                       M
+                                                              !2
+                                                  1    X √
+                                   gEGC (x) =              xm    .                           (21)
+                                                  M m=1
+                                                       M      
+                                                    −1
+                                                        P √        √
+The derivative (∂/∂xi ) gEGC (x1 , . . . , xM ) = M         xm / xi is a c.m. function of xi , for
+                                                    m=1
+i = 1, . . . , M. Therefore, equal gain combining of a better set of branches results in a better
+system overall, as also expressed more rigorously after (20) in the MRC example.
+
+
+C. Selection Combining
+
+   In contrast to the previous two examples, this example shows that even though the individual
+branch instantaneous SNRs are LT ordered, the combined SNR at the output of the combiner need
+not be LT ordered. For selection combining (SC), conditioning on the instantaneous effective
+channels Xm = xm for m = 1, . . . , M, we have
+
+                                       gSC (x) = max xm ,                                    (22)
+                                                   m
+
+which is not differentiable, and hence is not c.m.. In fact, Xm ≤Lt Ym , m = 1, . . . , M does
+not imply maxm Xm ≤Lt maxm Ym . We provide a simple counterexample in Section VI. This
+shows that even though channels Ym provide better average error rates at all ρ than Xm , for
+m = 1, . . . , M for a SISO system, the composite SC channel does not.
+
+
+D. Multi-hop Amplify and Forward (AF)
+
+   Consider a multi-hop system with M links subject to AWGN, where Xm is the effective
+channel gain over the mth link. It is assumed that the mth node has channel information of
+
+
+October 27, 2018                                                                            DRAFT
+                                                                                                   13
+
+
+
+the (m − 1)th hop, for m = 2, . . . , M, and the amplification factor for each node is the same.
+Conditioned on the instantaneous effective channels Xm = xm for m = 1, . . . , M, the SNR at
+the destination in this case is proportional to [22]:
+                                           "M               #−1
+                                             Y         1
+                             gMH−AF (x) =          1+      −1     .                             (23)
+                                             m=1
+                                                      xm
+Taking the partial derivatives of gMH−AF (x) with respect to each xm for m = 1, . . . , M, it is seen
+that gMH−AF (x) satisfies the conditions of Theorem 1. Thus, gMH−AF (X) ≤Lt gMH−AF (Y). As
+                                                                                      
+a result, the average error rates for the multi-hop AF system satisfy EY Pe ρgMH−AF (Y) ≤
+                     
+EX Pe ρgMH−AF (X) , for ρ > 0. Importantly, a closed-form expression for the average per-
+formance of this system is not tractable for most practical channel distributions. Despite this, it
+is still possible to compare the error rates of two otherwise identical systems systems with two
+sets of LT ordered effective channels at all average SNRs.
+
+
+E. Multi-hop Channels with Decode and Forward
+
+   Consider an M-hop channel, where each terminal decodes a received symbol into a binary
+alphabet and forwards it over to the next terminal. Let the instantaneous error rate over the
+ith link be given by Pei (ρxi ) , i = 1, . . . , M, where we assume 0 ≤ Pei (x) ≤ 1/2 is c.m..
+For convenience, we define X1:m := [X1 , . . . , Xm ] and let Pe1:m (ρX1:m ) be the combined
+instantaneous error rate of the first 1 ≤ m ≤ M hops. We have the following:
+
+Theorem 2. Let X1 , . . . , XM be independent, and likewise for Y1 , . . . , YM . Suppose Xm ≤Lt Ym
+                                 h             i          h                   i
+for m = 1, . . . , M. Then EX1:m Pe1:m (ρX1:m ) ≥ EY1:m Pe1:m (ρY1:m ) , m = 1, . . . , M.
+
+      Proof: See Appendix.
+  Note that Theorem 2 and its proof carry over when each hop adopts M-ary modulation as
+                                                         h              i
+well, provided that ρ is large enough to ensure 0 ≤ EX1:m Pe1:m (ρX1:m ) ≤ 1/2.
+
+
+F. Post Detection Combining
+
+   Consider an M-antenna post-detection combining (PDC) scheme, where the instantaneous
+symbol error rate on the mth branch is Pem (ρxm ) and is c.m. as in the previous example. The
+
+
+
+
+October 27, 2018                                                                               DRAFT
+                                                                                                                   14
+
+
+
+instantaneous probability of error of the PDC system is given by1 [23] :
+                                M
+                                                       !                      
+                               X     X Y                   Y                 
+            Pe (ρX1:M ) =                    Pei (ρxi )        1 − Pej (ρxj )  ,                               (24)
+                       1:M
+                                        k= M2+1   Sk      i∈Sk               j∈Skc
+
+where Sk is a set running over all subsets of {1, . . . , M} with k elements. Taking expectation
+with respect to X1:M , which is assumed to have independent components, we have,
+                            M
+                                                        !                          
+       h              i    X X Y              h        i     Y          h        i
+EX1:m Pe (ρX1:m ) =
+                 1:m
+                                          EXi Pe (ρXi )         1 − EXj Pe (ρXj )  .
+                                                                  i                                         j
+                                    k= M2+1 Sk         i∈Sk                          j∈Skc
+                                                                                            (25)
+                                                                                     
+Clearly, the average error rate is an increasing function of any of the EXm Pem (ρXm ) , since it
+is not possible to get improved performance by increasing the average error rate on any particular
+link. This shows that when Xm ≤Lt Ym , for m = 1, . . . , M, and Pem (ρx) is c.m., so that the
+                                                                
+average error rates of PDC satisfy EX Pem (ρXm ) ≥ EY Pem (ρYm ) for ρ > 0, it follows that
+    h               i      h             i
+EX Pe (ρX1:M ) ≥ EY Pe (ρY1:M ) for ρ > 0.
+           1:M                           1:M
+
+
+
+
+G. Generalized Multi-branch Multi-hop AF Cooperative Relay Networks
+
+      We now consider the generalized relay structure illustrated Fig. 1, which consists of M
+independent branches, each involving Nm relays, for m = 1, . . . , M, which assist the direct
+link between the source S and the destination D by performing amplify and forward (AF). It is
+assumed that all the links are impaired by AWGN with fixed variance. This model requires the
+branches to communicate through mutually orthogonal channels, so that M independent copies
+are available at the destination which performs MRC (using combining coefficients given in
+[24]). Although approximate expressions for the error rate have been obtained for the case of
+Ricean fading in [24], closed-form expressions are intractable.
+      Note that the two-hop fixed AF relay, which finds frequent application in cooperative diversity
+literature [24] and illustrated in Fig. 2 is a special case of this general relay, with M = 1 and
+Nm = 1. Thus, the forthcoming results obtained for the general case apply for the two-hop relay
+as well.
+      We now show that the exact average symbol error rate can be compared over a number of
+fading distributions where the pairs of effective channels are LT ordered. To this end, we show
+
+  1
+      We assume M is odd. Extensions to even M are straight-forward by adding a tie breaker term to (24).
+
+
+October 27, 2018                                                                                                DRAFT
+                                                                                                  15
+
+
+
+that the output SNR of the MRC combiner at the destination satisfies the conditions of Theorem
+1. Let X0,0 denote the effective channel on the direct link, and Xm,n the effective channel at the
+nth hop on link m. Since the destination performs MRC, the instantaneous output SNR is the
+sum of individual end-to-end branch SNRs, each of which are given by (23). Thus, conditioned
+on Xm,n = xm,n for m = 0, . . . , M and n = 0, . . . , Nm , and defining gMB−MH−AF (X) :=
+                                                    
+gMB−MH−AF x0,0 , x1,0 , . . . , x1,N1 , . . . , xM,NM , we have
+
+                                    M
+                                      "N                              #−1
+                                        m                     
+                                    X  Y                 1
+                    gMB−MH−AF (X) =       1+                      −1         + x0,0 .          (26)
+                                       m=1   n=1
+                                                       xm,n
+As shown in the arguments following (23), the summand in the RHS of (26) has a c.m. deriva-
+                                                                                     
+tive in each variable. Combining this with Theorem 1, we have EY Pe ρgMB−MH−AF (Y) ≤
+                        
+EX Pe ρgMB−MH−AF (X) for ρ > 0.
+
+
+H. Combined Multipath Fading and Shadowing
+
+   It is well known that the effect of shadow fading on the instantaneous SNR distribution can be
+modeled as a product of a shadowing random variable with a multipath fading random variable
+[1]. Let X1 ≤Lt Y1 be the two multipath fading SNR distributions, and X2 ≤Lt Y2 be the
+two shadowing distributions. Then, from Theorem 1, it follows that the composite RV satisfies
+X1 X2 ≤Lt Y1 Y2 , since g(x1 , x2 ) = x1 x2 has a c.m. derivative in each variable. We conclude that
+EX1 ,X2 [Pe (ρX1 X2 )] ≥ EY1 ,Y2 [Pe (ρY1 Y2 )] , ∀ρ, whenever Pe (·) is c.m.. Such conclusions can
+be drawn even in cases where the composite distribution of X1 X2 or Y1 Y2 cannot be written in
+closed-form.
+
+
+I. Systems with non-Gaussian Channel Noise
+
+   In this discussion, we assume the following system model:
+                                             p
+                                       Z=        ρXS + W ,                                     (27)
+
+where for simplicity, S ∈ {−1, 1}, ρX is the instantaneous SNR, ρ the average SNR, and W is
+non-Gaussian noise.
+
+
+
+
+October 27, 2018                                                                              DRAFT
+                                                                                                  16
+
+
+
+  1) Gaussian Mixture: In this model, W represents compound Gaussian noise (also called
+                                              √
+Gaussian mixture), which can be written as W = AG, where A is a positive valued RV, which
+represents the scale of G, and G ∼ N (0, 1). Such a formulation is possible for symmetric alpha-
+stable noise, Middleton class-A noise, as well as other compound Gaussian noise distributions.
+The error rate conditioned on the effective channel X = x is given by
+                                              "     r     !#
+                                                      2ρx
+                                Pe (ρx) = EA Q                ,                                (28)
+                                                       A
+which is a c.m. function of x as can be verified by differentiating inside the expectation with
+respect to x. Using (6), this shows that when X ≤Lt Y then the average error rates satisfy
+EX [Pe (ρX)] ≥ EY [Pe (ρY )], even for mixed (compound) Gaussian noise. Similar results can
+also be shown to hold for noise distributions such as the Laplace distribution which cannot be
+expressed as a compound Gaussian.
+   2) Bounded Noise: Recall the system model from (27). If |W | ≤ C for some constant C,
+                                                         √ 
+almost surely then FW (x) = 1 for x ≥ C and 1 − FW        2x = 0 for x2 /2 ≥ C. It is clear
+                                                          √ 
+from Bernstein’s theorem that a function, such as 1 − FW   2x with bounded support cannot
+be c.m.. From this, we can conclude that if the noise is bounded, it is possible for two SNR
+distributions to be LT ordered, although EY [Pe (ρY )] need not be less than EX [Pe (ρX)] for all
+ρ > 0. This negative result emphasizes the effect of the noise distribution in claims of ordering
+and concludes our discussion of systems with non-Gaussian noise.
+
+
+                                        VI. S IMULATIONS
+
+   We now corroborate our theoretical results using Monte-Carlo simulations. For ease of no-
+                     X
+tation, we define P e (ρ) := EX [Pe (ρX)] to denote the average error rates of SISO systems
+                                                       X
+operated in the effective channel X. Also, we use P e (ρ) := EX [Pe (ρg (X))] to represent the
+average error rates of systems involving multiple effective channel coefficients.
+   One of the central results of Section III-B is that it is possible for one channel to be superior
+to another (in terms of error rates) at high SNR in the absence of coding, while being inferior
+when the capacity achieving code is used over both channels. This is illustrated in Fig. 3, which
+shows the comparative error rate performance of DPSK employed over an interference dominated
+fading channel with Pareto type distributed instantaneous SINR (having parameters β X = 2 and
+                           X          Y
+β Y = 5. Clearly, since P e (ρ) < P e (ρ) for ρ < −0.5 dB and vice-versa for ρ > −0.5 dB,
+
+October 27, 2018                                                                              DRAFT
+                                                                                               17
+
+
+
+the system with effective channel X is not better than that with effective channel Y at every
+average SNR. On the other hand, Fig. 4, shows that the ergodic capacity of the system with
+instantaneous channel X is consistently larger than that when operated in the channel Y with
+parameter β Y = 5.
+   Figures 5, 6 and 7 show the performance of diversity combining schemes such as MRC, EGC
+and SC with L = 3 branches over two sets of i.i.d Ricean fading channels with parameters
+K X = 2 and K Y = 5. Note that from Subsection IV-B, Xm ≤Lt Ym for m = 1, 2, 3. The trend
+observed in the performance analysis curves obtained herein can be equivalently obtained for
+any other sets of LT ordered effective channel random variables, using any modulation scheme
+whose error rate is a c.m. function of the effective channel.
+   In Fig. 5, we demonstrate that LT ordering of the instantaneous SNR distributions for the
+individual branches can be used to compare average error rates when MRC is performed at
+the receiver. For L = 3 receive diversity branches, it is observed that the error rate of BPSK
+in the channel with instantaneous SNR ρY is consistently less than that in the channel with
+instantaneous SNR ρX, which agrees with the fact that since the effective channel for Ricean
+                                                                    Y       X
+fading is c.m. in K, Xm ≤Lt Ym , for m = 1, 2, 3, and hence P e (ρ) ≤ P e (ρ) for ρ > 0.
+                                                                                Y      X
+   Figure 6 illustrates that when Xm ≤Lt Ym , for m = 1, 2, 3, we get P e (ρ) ≤ P e (ρ) for
+ρ > 0 for the case of EGC employing BPSK. The error rate curves help demonstrate that fading
+channels with larger Ricean parameters offer smaller error rates than those with smaller Ricean
+parameters at all values of average SNR ρ when EGC is used, as predicted in Subsection V-B.
+Such a conclusion is not present in the literature due to the unavailability of a closed-form
+expression for the average error rate of coherent EGC in Ricean channels, which is applicable
+in all SNR regimes [1].
+   The comparative performance of SC using DPSK symbols is shown in Fig. 7. It is evident
+                                                                Y       X
+that although the individual branch SNRs are LT ordered, P e (ρ) ≥ P e (ρ), for ρ < −0.4 dB,
+           Y         X
+while P e (ρ) ≤ P e (ρ), for ρ ≥ −0.4 dB. This cross-over point is clearly depicted in Fig. 7
+using a linear scale for the error rate axis, since it is more easily discernible compared to the
+conventional log scale. Hence, selection combining of a better set of channels (in terms of error
+rates) need not yield a better system overall, at low SNR.
+   The performance of a multi-hop amplify and forward relay is studied in Fig. 8. We assume
+the model described in Section V-D with M = 3 relays under two different Ricean fading
+
+October 27, 2018                                                                           DRAFT
+                                                                                                    18
+
+
+
+scenarios, one with parameter K X = 2 and the other with K Y = 5. It is observed that the
+average symbol error rate of Y is consistently less than that of X at all SNRs. This, due to the
+                                         Y          X
+fact that Xm ≤Lt Ym , m = 1, 2, 3 ⇒ P e (ρ) ≤ P e (ρ) , ∀ρ.
+   Fig. 9 illustrates the comparative performance of an uncoded BPSK system over an additive
+compound Gaussian noise channel subject to two different Ricean fading effects modeled using
+                                                     Y         X
+parameters K X = 2 and K Y = 5. We show that P e (ρ) ≤ P e (ρ) for all ρ > 0, when the noise
+follows a symmetric alpha-stable distribution with a characteristic exponent of 1.6. This shows
+that LT ordering results apply to systems with compound Gaussian noise, since an alpha-stable
+                     √
+RV can be written as AG, where G ∼ CN (0, 1) and A is a positively skewed alpha-stable RV
+[23]. Such results are not found in literature, since a closed-form expression for the average error
+rate of BPSK under Ricean fading with symmetric alpha-stable noise is analytically intractable.
+In fact, even for the special case of K = 1 i.e. Rayleigh fading, a closed-form expression valid
+in the asymptotic high SNR regime is known [23].
+   In direct contrast to the results for the compound-Gaussian noise case, LT ordering of effective
+channels does not imply that the average error rate performance for noise with bounded support
+will satisfy the corresponding inequality at all SNR. In fact, as depicted in Fig. 10, where the
+                                                                  √ √
+unit-variance noise is assumed to be uniformly distributed on [− 3, 3], it is observed that for
+                   X      Y
+ρ < 2.6 dB, P e (ρ) ≤ P e (ρ), while the opposite holds for ρ > 2.6 dB. This corroborates the
+claim of Subsection V-I2, which states that LT ordering of effective channels does not imply that
+                                 Y           X
+the average error rates satisfy P e (ρ) ≤ P e (ρ) for all ρ > 0, under noise with finite support.
+
+
+                                       VII. C ONCLUSIONS
+
+   In this paper, we illustrate the power of stochastic orders such as the convex order and the LT
+order, which have never been used in physical layer communication/information theory, to relate
+and unify existing performance metrics such as ergodic capacity and error rate functions through
+their relationship with completely monotonic functions. We first identify that the instantaneous
+symbol error rate functions for various signaling constellations such as M-PSK and M-QAM
+are completely monotonic functions of the instantaneous SNR. Recognizing the importance of
+LT ordering of instantaneous SNR distributions, we identify parametric fading distributions such
+as Nakagami and Ricean, which are monotonic in the LoS parameters in the orders ≤Lt and ≤cx .
+We also lay the groundwork to find the conditions for the preservation of inequalities satisfied
+
+October 27, 2018                                                                              DRAFT
+                                                                                                                            19
+
+
+
+by the averages of performance metrics of individual systems, when multiple such systems are
+combined, even when closed form expressions for such averages are not tractable. These include
+diversity combining schemes such as MRC, EGC and a variety of relay networks.
+   In summary, this framework provides a novel approach to compare the performance of a
+vast range of systems on the basis of the analytical properties of the performance metric
+such as monotonicity, convexity, or complete monotonicity, even in settings where closed-form
+expressions are not tractable.
+
+
+                                                       A PPENDIX
+                                               P ROOF OF T HEOREM 2
+
+   For any m, viewing the m-hop channel as a series cascade of the first m − 1 hops and the
+mth hop, we have the following:
+
+ Pe1:m (ρX1:m ) = Pe1:m−1 (ρX1:m−1 ) (1 − Pem (ρxm )) + (1 − Pe1:m−1 (ρX1:m−1 ))Pem (ρxm ) , (29)
+
+for m = 2, . . . , M. To prove the theorem, we will use induction. Clearly, Theorem 2 holds for
+m = 1. Taking expectation of both sides of (29), we have
+           h              i          h                  i                 
+      EX1:m Pe1:m (ρX1:m ) = EX1:m−1 Pe1:m−1 (ρX1:m−1 ) 1 − EXm Pem (ρXm )
+                                          h                i              
+                            + 1 − EX1:m−1 Pe1:m−1 (ρX1:m−1 ) EXm Pem (ρXm ) .        (30)
+                  h                i             h             i
+We have EX1:m−1 Pe1:m−1 (ρX1:m−1 ) ≥ EY1:m−1 Pe1:m−1 (ρY1:m−1 ) by the induction hypoth-
+                h             i          h             i
+esis, and EX1:m Pe1:m (ρX1:m ) ≥ EY1:m Pe1:m (ρY1:m ) follows because Pem (·) is c.m. and
+Xm ≤Lt Ym . The theorem then follows because the RHS of (30) is of the form P1 (1−P2 )+P2(1−
+P1 ), which is an increasing function of both P1 and P2 , since 0 ≤ P1 ≤ 1/2, 0 ≤ P2 ≤ 1/2.
+
+
+                                                     R EFERENCES
+
+ [1] M. Simon and M. Alouini, Digital communication over fading channels.       Wiley-IEEE Press, 2000.
+ [2] M. Shaked and J. G. Shanthikumar, Stochastic orders and their applications, 1st ed.   Springer, Oct. 1994.
+ [3] A. W. Marshall and I. Olkin, Inequalities: Theory of majorization and its applications.   Academic Press, Jan. 1980.
+ [4] D. P. Palomar and Y. Jiang, MIMO transceiver design via majorization theory.     Now Publishers Inc, Jun. 2007.
+ [5] F. Belzunce and M. Shaked, “Failure profiles of coherent systems,” Naval Research Logistics (NRL), vol. 51, no. 4, pp.
+     477–490, 2004.
+ [6] A. Müller and D. Stoyan, Comparison methods for stochastic models and risks.     John Wiley & Sons Inc, 2002.
+
+
+
+October 27, 2018                                                                                                       DRAFT
+                                                                                                                              20
+
+
+
+ [7] J. Caballe and J. Esteban, “Stochastic dominance and absolute risk aversion,” Social Choice and Welfare, vol. 28, pp.
+     89–110, 2007.
+ [8] J. Quirk and R. Saposnik, “Admissibility and measurable utility functions,” The Review of Economic Studies, vol. 29,
+     no. 2, pp. 140–146, 1962.
+ [9] S. Ross, Stochastic processes.   Wiley New York, 1996.
+[10] N. Levy, O. Somekh, S. Shamai, and O. Zeitouni, “On certain large random Hermitian Jacobi matrices with applications
+     to wireless communications,” Information Theory, IEEE Transactions on, vol. 55, no. 4, pp. 1534 –1554, Apr. 2009.
+[11] A. Karnik and A. Kumar, “Performance analysis of the Bluetooth physical layer,” in Personal Wireless Communications,
+     2000 IEEE International Conference on, 2000, pp. 70 –74.
+[12] D. Bai, S. Ghassemzadeh, R. Miller, and V. Tarokh, “Beam selection gain from Butler matrices,” in Vehicular Technology
+     Conference, 2008. VTC 2008-Fall. IEEE 68th, 2008, pp. 1–5.
+[13] D. Tse, R. Yates, and Z. Li, “Fading broadcast channels with state information at the receivers,” in Communication, Control,
+     and Computing, 2008 46th Annual Allerton Conference on.        IEEE, 2009, pp. 221–227.
+[14] S. Loyka, V. Kostina, and F. Gagnon, “Error rates of the maximum-likelihood detector for arbitrary constellations:
+     convex/concave behavior and applications,” Information Theory, IEEE Transactions on, vol. 56, no. 4, pp. 1948–1960,
+     2010.
+[15] M. Azizoglu, “Convexity properties in binary detection problems,” Information Theory, IEEE Transactions on, vol. 42,
+     no. 4, pp. 1316–1321, 2002.
+[16] M. Nesenbergs, “Error probability for multipath fading - the slow and flat idealization,” IEEE Transactions on
+     Communication Technology, vol. 15, no. 6, pp. 797–805, Dec. 1967.
+[17] M. Pun, V. Koivunen, and H. Poor, “Performance analysis of joint opportunistic scheduling and receiver design for MIMO-
+     SDMA downlink systems,” Communications, IEEE Transactions on, no. 99, pp. 1 –13, 2010.
+[18] Z. Wang and G. Giannakis, “A simple and general parametrization quantifying performance in fading channels,”
+     Communications, IEEE Transactions on, vol. 51, no. 8, pp. 1389–1398, 2003.
+[19] A. Goldsmith and P. Varaiya, “Capacity of fading channels with channel side information,” Information Theory, IEEE
+     Transactions on, vol. 43, no. 6, pp. 1986–1992, 2002.
+[20] C. Tepedelenlioglu and P. Gao, “Estimators of the Nakagami-m parameter and performance analysis,” Wireless Communi-
+     cations, IEEE Transactions on, vol. 4, no. 2, pp. 519–527, 2005.
+[21] D. Hoesli, Y. Kim, and A. Lapidoth, “Monotonicity results for coherent MIMO Rician channels,” Information Theory,
+     IEEE Transactions on, vol. 51, no. 12, pp. 4334–4339, 2005.
+[22] M. Hasna and M. Alouini, “Outage probability of multihop transmission over Nakagami fading channels,” Communications
+     Letters, IEEE, vol. 7, no. 5, pp. 216–218, 2003.
+[23] A. Rajan and C. Tepedelenlioglu, “Diversity combining over Rayleigh fading channels with symmetric alpha-stable noise,”
+     Wireless Communications, IEEE Transactions on, vol. 9, no. 9, pp. 2968–2976, 2010.
+[24] A. Ribeiro, X. Cai, and G. Giannakis, “Symbol error probabilities for general cooperative links,” Wireless Communications,
+     IEEE Transactions on, vol. 4, no. 3, pp. 1264–1273, 2005.
+
+
+
+
+October 27, 2018                                                                                                         DRAFT
+                                                                                                                           21
+
+
+
+
+Fig. 1.   Multi-branch multi-hop cooperative relay network. Rm,1 . . . Rm,Nm represent the relays on the mth link from the
+source S to the destination D. The corresponding instantaneous effective channel gains are denoted as Xm,0 . . . Xm,Nm .
+
+
+
+
+Fig. 2.   Two hop AF cooperative relay network.
+
+
+
+
+                                                                                                        Y
+                                                                                                       P e (ρ)
+                                                                                                        X
+                                                                                                       P e (ρ)
+                      Symbol Error Probability P e (ρ)
+
+
+
+
+                                                          −1
+                                                         10
+
+
+
+
+                                                          −2
+                                                         10
+
+
+
+
+                                                               −6   −4   −2   0            2   4   6             8
+                                                                                  ρ (dB)
+
+
+
+
+Fig. 3.   Error probability comparison of DPSK modulation, under two different fading scenarios with LT ordered Pareto-type
+SNR distributions, using parameters β X = 2 and β Y = 5.
+
+
+October 27, 2018                                                                                                      DRAFT
+                                                                                                                                                         22
+
+
+
+
+                     Ergodic Capacity C(ρ) (b/s/Hz)
+                                                           0
+                                                          10
+
+
+
+
+                                                                                                                                    X
+                                                                                                                                   C (ρ)
+                                                                                                                                    Y
+                                                                                                                                   C (ρ)
+
+                                                           −10      −8       −6       −4   −2            0   2            4        6          8
+                                                                                                ρ (dB)
+
+
+
+
+Fig. 4.   Ergodic capacity comparison of two different fading scenarios with LT ordered Pareto-type SNR distributions, using
+                                                                     X        Y
+parameters β X = 2 and β Y = 5. C (ρ) (C (ρ)) represents the ergodic capacity in the effective channel X (Y ).
+
+
+
+
+                                                               −2                                                                       X
+                                                          10                                                                       P e (ρ)
+                                                                                                                                        Y
+                                                                                                                                   P e (ρ)
+                                                               −3
+                                                          10
+                       Symbol Error Probability P e (ρ)
+
+
+
+
+                                                               −4
+                                                          10
+
+
+                                                               −5
+                                                          10
+
+
+                                                               −6
+                                                          10
+
+
+                                                               −7
+                                                          10
+
+
+                                                               −8
+                                                          10
+                                                                         2        4        6             8       10           12             14
+                                                                                                ρ (dB)
+
+
+
+                                                                                                                                                  X
+Fig. 5.   Error rate comparison of maximum ratio combining using L = 3 antennas with BPSK. P e (ρ) corresponds to the
+                                                                                                                      Y
+average symbol error rate under Ricean fading with parameter K X = 2 and P e (ρ) to the average symbol error rate under
+Ricean fading with parameter K Y = 5.
+
+
+
+October 27, 2018                                                                                                                                      DRAFT
+                                                                                                                                            23
+
+
+
+
+                                                                  −2                                                          X
+                                                                10                                                        P e (ρ)
+                                                                                                                              Y
+                                                                                                                          P e (ρ)
+                                                                  −3
+                                                                10
+
+                             Symbol Error Probability P e (ρ)
+                                                                  −4
+                                                                10
+
+
+                                                                  −5
+                                                                10
+
+
+                                                                  −6
+                                                                10
+
+
+                                                                  −7
+                                                                10
+
+
+                                                                  −8
+                                                                10
+                                                                            2        4        6             8   10   12             14
+                                                                                                  ρ (dB)
+
+
+
+                                                                                                                              X
+Fig. 6.   Error rate comparison of equal gain combining using L = 3 antennas with BPSK. P e (ρ) corresponds to the average
+                                                                                                   Y
+error rate under Ricean fading with parameter K X = 2 and P e (ρ) to the average symbol error rate under Ricean fading with
+parameter K Y = 5.
+
+
+
+
+                                                                                                                          X
+                                                                0.35                                                  P e (ρ)
+                                                                                                                          Y
+                                                                                                                      P e (ρ)
+                                                                 0.3
+                      Symbol Error Probability P e (ρ)
+
+
+
+
+                                                                0.25
+
+
+                                                                 0.2
+
+
+                                                                0.15
+
+
+                                                                 0.1
+
+
+                                                                0.05
+
+
+                                                                       −6       −4       −2             0        2        4
+                                                                                                  ρ (dB)
+
+
+
+                                                                                                                              X
+Fig. 7.   Error rate comparison of selection combining using L = 3 antennas with DPSK. P e (ρ) corresponds to the average
+                                                                   Y
+symbol error rate under Ricean fading with parameter K X = 2 and P e (ρ) to the average symbol error rate under Ricean
+fading with parameter K Y = 5.
+
+
+October 27, 2018                                                                                                                         DRAFT
+                                                                                                                                                                 24
+
+
+
+                                                                               0
+                                                                           10
+                                                                                                                                          X
+                                                                                                                                         P e (ρ)
+                                                                                                                                          Y
+                                                                                                                                         P e (ρ)
+                                                                               −1
+
+
+
+                                        Symbol Error Probability P e (ρ)
+                                                                           10
+
+
+
+
+                                                                               −2
+                                                                           10
+
+
+
+
+                                                                               −3
+                                                                           10
+
+
+
+
+                                                                               −4
+                                                                           10
+                                                                                    0           5             10               15                    20
+                                                                                                            ρ (dB)
+
+
+
+                                                                                                                                                          X
+Fig. 8.   Error rate comparison of M = 3 hop amplify-forward relay with BPSK under Ricean fading. P e (ρ) corresponds to
+                                                                                                                                Y
+the average symbol error rate under Ricean fading with parameter K X = 2 and P e (ρ) to the average error rate under Ricean
+fading with parameter K Y = 5.
+
+
+
+                                                                           0
+                                                                   10
+                                                                                                                                              X
+                                                                                                                                           P e (ρ)
+                                                                                                                                              Y
+                                                                                                                                           P e (ρ)
+                     Symbol Error Probability P e (ρ)
+
+
+
+
+                                                                           −1
+                                                                   10
+
+
+
+
+                                                                           −2
+                                                                   10
+
+
+
+
+                                                                           −3
+                                                                   10
+                                                                                0       2   4       6   8     10     12   14        16     18        20
+                                                                                                            ρ (dB)
+
+
+
+
+Fig. 9.   Performance comparison of BPSK in compound Gaussian noise (normalized symmetric alpha-stable distribution with
+                                                                                    X
+characteristic exponent 1.6). P e (ρ) corresponds to the average symbol error rate under Ricean fading with parameter K X = 2
+      Y
+and P e (ρ) corresponds to the average symbol error rate under Ricean fading with parameter K Y = 5.
+
+
+October 27, 2018                                                                                                                                              DRAFT
+                                                                                                                      25
+
+
+
+
+                                                                                           X
+                                                                                          P e (ρ)
+                                                                                           Y
+                                                                                          P e (ρ)
+                    Symbol Error Probability P e (ρ)
+
+
+
+
+                                                        −1
+                                                       10
+
+
+
+
+                                                             1   2   3       4    5   6        7
+                                                                         ρ (dB)
+
+
+
+
+Fig. 10.   Performance comparison of BPSK in noise with finite support (symmetric uniformly distributed noise with unit
+             X                                                                                                    Y
+variance). P e (ρ) corresponds to the average symbol error rate under Ricean fading with parameter K X = 2 and P e (ρ)
+corresponds to the average error rate under Ricean fading with parameter K Y = 5.
+
+
+
+
+October 27, 2018                                                                                                DRAFT
+

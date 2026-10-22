@@ -1,0 +1,615 @@
+                                           Shape reconstruction of a conductivity inclusion using the Faber
+                                                                     polynomials∗
+                                                             Doosung Choi†            Junbeom Kim †              Mikyoung Lim†
+
+                                                                                    December 20, 2024
+arXiv:1901.01044v1 [math.NA] 4 Jan 2019
+
+
+
+
+                                                                                          Abstract
+                                                     We consider the shape reconstruction of a conductivity inclusion in two dimensions. We
+                                                  use the concept of Faber polynomials Polarization Tensors (FPTs) introduced in [7] to derive
+                                                  an exact shape recovery formula for an inclusion with the extreme conductivity. This shape
+                                                  can be a good initial guess in the shape recovery optimization for an inclusion with either
+                                                  small or large conductivity values. We illustrate and validate our results with numerical
+                                                  examples.
+
+                                          AMS subject classifications. 35J05; 30C35;45P05
+                                          Key words. Transmission problem; Neumann-Poincaré operator; Shape optimization; Conformal mapping
+
+
+                                          1       Introduction
+                                          Let Ω in R2 be simply connected, bounded, and Lipschitz. The background is homogeneous
+                                          with conductivity 1 and Ω is occupied with a material of dielectric constant σ0 with 0 ≤ σ0 6=
+                                          1 ≤ ∞. We consider the following transmission problem of the quasi-static approximation of
+                                          electromagnetic fields:    (
+                                                                       ∇ · σ∇u = 0              in R2 ,
+                                                                                          −1
+                                                                                                                                   (1.1)
+                                                                       u(x) − H(x) = O(|x| ) as |x| → ∞
+
+                                          with σ = σ0 χ(Ω) + χ(R2 \ Ω), where H is an entire harmonic function and the symbol χ(D) indi-
+                                          cates the characteristic function for a domain D. The solution u should satisfy the transmission
+                                          condition
+                                                                      +      −          ∂u +       ∂u −
+                                                                    u =u         and         = σ0            on ∂Ω.
+                                                                                        ∂ν         ∂ν
+                                          Here, ν is the outward unit normal vector on ∂Ω and the symbols + and − indicate the limit
+                                          from the interior and exterior of Ω, respectively.
+                                             In this paper, we consider the problem of reconstructing the shape of Ω from the measurements
+                                          of u away from Ω. Regarding the shape reconstruction, we refer readers to see previous papers
+                                          in [5, 2]. We use the solution expression of u associated with the exterior conformal mapping
+                                              ∗
+                                               This work is supported by the Korean Ministry of Science, ICT and Future Planning through NRF grant No.
+                                          2016R1A2B4014530 (to D.C., J.K., and M.L.).
+                                             †
+                                               Department of Mathematical Sciences, Korea Advanced Institute of Science and Technology, Daejeon 34141,
+                                          Korea (7john@kaist.ac.kr, kjb2474@kaist.ac.kr, mklim@kaist.ac.kr).
+
+
+                                                                                               1
+developed in [14] and the geometric multipole expansion introduced in [7]. To explain the
+details, let’s denote Ψ the exterior conformal mapping associated with Ω. Indeed, according to
+the Riemann mapping theorem, there exist γ > 0 uniquely and the conformal mapping Ψ from
+{w ∈ C : |w| > γ} onto C \ Ω such that
+                                                     a1  a2
+                                Ψ(w) = w + a0 +         + 2 + ··· .                             (1.2)
+                                                     w   w
+Here and after, we identify z = x1 + ix2 in C with x = (x1 , x2 ) in R2 . The conformal map-
+ping coefficients an can be solved numerically by the boundary integral equation involving the
+Neumann-Poincaré (NP) operator; see [14].
+   As a univalent function, the exterior conformal mapping Ψ defines the so-called Faber poly-
+nomials, which is a basis for holomorphic functions in the domain associated with the exterior
+conformal mapping. We use the concept of Faber polynomials Polarization Tensors (FPTs)
+introduced in [7] to derive an exact shape recovery formula for an inclusion with the extreme
+conductivity. This shape can be a good initial guess in the shape recovery optimization for
+inclusions with either small or large conductivity values. We illustrate and validate our results
+with numerical examples.
+   The rest of the paper is organized as follows. In section 2, we formulate the transmission
+problem (1.1) by boundary integrals and review the multipole expansions. Section 3 derives the
+exact inversion formula for the inclusion with the extreme conductivity. In section 4, we propose
+an optimization scheme with the initial guess that obtained from the exact shape recovery
+formula for the inclusion with the extreme conductivity.
+
+
+2    Faber polynomial Polarization Tensors (FPTs)
+In this section we provide the boundary integral formulation for the transmission problem.
+We then explain the classical multipole expansion. Following [7], we finally define the Faber
+polynomial Polarization Tensors (FPTs) as follows we define the Faber polynomial Polarization
+Tensors (FPTs) and the geometric multipole.
+  Let Ω be a simply connected and Lipschitz domain in R2 . The single layer potential S∂Ω
+and the Neumann-Poincaré (NP) operator K∂Ω   ∗ associated with Ω are defined as follows: for
+
+ϕ ∈ L2 (∂Ω),
+                               Z
+                  S∂Ω [ϕ](x) =      Γ(x − x̃)ϕ(x̃) dσ(x̃), x ∈ Rd ,
+                                ∂D
+                                            hx − x̃, νx i
+                                       Z
+                    ∗                1
+                  K∂Ω [ϕ](x) = p.v.                       ϕ(x̃) dσ(x̃), x ∈ ∂Ω.
+                                    2π ∂Ω |x − x̃|2
+Here, ν is the outward unit normal vector to ∂Ω and Γ(x) is the fundamental solution to the
+Laplacian, i.e., Γ(x) = (2π)−1 ln |x|. We also denote S∂Ω [ϕ](z) := S∂Ω [ϕ](x) for x = (x1 , x2 ) and
+z = x1 + ix2 .
+  One can express the solution to (1.1) as
+
+                               u(x) = H(x) + S∂Ω [ϕ](x),     x ∈ R2 ,                           (2.1)
+
+where
+                                   ∗ −1                             σ0 + 1
+                        ϕ = (λI − K∂Ω ) [ν · ∇H]        with λ =             .                  (2.2)
+                                                                   2(σ0 − 1)
+
+                                                 2
+                                          ∗ ) is well-known for |λ| ≥ 1/2 as shown in [9, 15, 16]
+The invertibility of the operator (λI − K∂Ω
+(see also [9, 10]). We commend readers to see [12, 13] for the Numerical method to solve the
+integral equation and [3, 4] and references therein for more about the NP operator.
+
+2.1   Generalized Polarization Tensors (GPTs)
+By applying the Taylor series expansion to (2.1), one can derive a multipole expansion for the
+transmission problem. In terms of the conventional multi-index notation,
+
+                                  xα = xα1 1 xα2 2 ,       |α| = α1 + α2 ,
+
+the fundamental solution to the Laplacian and the background potential admit the Taylor series
+expansion
+                                               ∞
+                                               X (−1)|α|
+                               Γ(x − y) =                              ∂ α Γ(x)y α ,              (2.3)
+                                                            α!
+                                               |α|=0
+                                                 ∞
+                                                X      1 β
+                                    H(y) =                ∂ H(0)y β                               (2.4)
+                                                       β!
+                                               |β|=0
+
+for y ∈ ∂Ω and sufficiently large x. The Generalized Polarization Tensors (GPTs) associated
+with a domain Ω and the conductivity σ0 are defined as
+                                  Z                   h        i
+                                                 ∗ −1
+                    Mαβ (Ω, λ) =      y α (λI − K∂Ω )  ν · ∇y β (y) dσ(y)             (2.5)
+                                      ∂Ω
+
+for the multi-indices α, β. By applying (2.3) and (2.4) into (2.1) and (2.2), the multipole
+expansion for the solution to (1.1) is (see [4] for detail)
+                                ∞
+                                X         (−1)|α| α
+              u(x) = H(x) +                      ∂ Γ(x)Mαβ (Ω, σ0 )∂ β H(0),           |x|  1,   (2.6)
+                                           α!β!
+                              |α|,|β|=1
+
+                                               (1)               (2)
+Definition 1. Following [1], we denote Nmk and Nmk as complex contracted GPTs:
+                             Z                    m
+                (1)                         ∗ −1 ∂z
+               Nmk (Ω, λ) =      z k (λI − K∂Ω )      dσ(z),
+                              ∂Ω                  ∂ν
+                             Z                    m
+                (2)                k        ∗ −1 ∂z
+               Nmk (Ω, λ) =      z (λI − K∂Ω )        dσ(z) for m, k ∈ N.
+                              ∂Ω                  ∂ν
+
+Here, z = x1 + ix2 for (x1 , x2 ) ∈ ∂Ω. As the complex polynomials are linear combinations of
+real polynomials, the complex contracted GPTs are linear combinations of Mαβ ’s.
+
+2.2   Faber polynomials and FPTs
+As a univalent function, the exterior conformal mapping Ψ defines the so-called Faber polyno-
+mials, Fm (z)’s, which is complex monomials and form a basis for complex analytic functions
+in Ω (see [8]). The Faber polynomials are first introduced by G. Faber in [11] and have been
+extensively studied in various areas.
+
+                                                       3
+  The Faber polynomials {Fm (z)} associated with Ψ are defined by the relation
+                                          ∞
+                             wΨ0 (ζ)   X Fm (z)
+                                     =          ,            z ∈ Ω, |w| > γ.               (2.7)
+                            Ψ(w) − z      wm
+                                         m=0
+
+The complex logarithm admits the series expansion (see [8, 11, 14]): for z = Ψ(w) ∈ C \ Ω and
+z̃ ∈ Ω,
+                                                ∞
+                                               X    1
+                         log(z − z̃) = log w −        Fm (z̃)w−m                         (2.8)
+                                                    m
+                                                       m=1
+with a proper branch cut. Each Fm is an m-th order monic polynomial. For example, the first
+three polynomials are
+                 F0 (z) = 1,                   F2 (z) = z 2 − 2a0 z + a20 − 2a1 .
+                               F1 (z) = z − a0 ,
+In general, if denote the Faber polynomial as Fm (z) = m            n
+                                                       P
+                                                           n=0 amn z , we can find {amn } recur-
+sively by the relation
+                                                       n
+                                                       X
+                       Fn+1 (z) = zFn (z) − nan −            as Fn−s (z),   n ≥ 0.         (2.9)
+                                                       s=0
+
+By substituting z = Ψ(w), we obtain
+                                                        ∞
+                                                        X
+                                Fm (Ψ(w)) = w +    m
+                                                              cmk w−k ,                   (2.10)
+                                                        k=1
+
+where cmk ’s are so-called Grunsky coefficients. In view of the Laurent series expansion (1.2),
+one can easily see by setting m = 1 that
+                                     c1k = ak      for all k ∈ N.
+Recursive relation for general m is also well-known (see [8]).
+Definition 2. Following [7], we define the Faber polynomial Polarization Tensors (FPTs) as
+follows: For m, k ∈ N, we define
+                                 Z                          
+                      (1)                          ∗ −1 ∂Fm
+                    Fmk (Ω, λ) =     Fk (z) (λI − K∂Ω )        (z) dσ(z),           (2.11)
+                                  ∂Ω                      ∂ν
+                                 Z                          
+                      (2)                          ∗ −1 ∂Fm
+                    Fmk (Ω, λ) =     Fk (z) (λI − K∂Ω )        (z) dσ(z).           (2.12)
+                                  ∂Ω                      ∂ν
+          (1)            (2)
+We call Fmk (Ω, λ) and Fmk (Ω, λ) the Faber polynomial Polarization Tensors (FPTs) associated
+with Ω.
+  By using the expansion of the complex logarithm (2.8) and the integral formulation (2.1),
+one can express the solution tothe transmission problem
+                                                        (1.1) as follows [7]: for a given har-
+                        P∞
+monic function H(z) = m=1 αm Fm (z) + βm Fm (z) with complex coefficients αm and βm ,
+the solution u to (1.1) satisfies that for z = Ψ(w) ∈ C \ Ω,
+                   ∞ X ∞                                                 
+                  X          1           (1)      (2)   −k     (2)   (1)   −k
+  u(z) = H(z) −                     αm Fmk + βm Fmk w + αm Fmk + βm Fmk w       .         (2.13)
+                           4πk
+                  k=1 m=1
+
+
+                                                   4
+It is worth highlighting that the geometric expansion holds for all z in the exterior of Ω while
+the classical multipole expansion holds for |z|  1.
+   The FPTs contains the information on the material parameter and the shape of the inclusion
+Ω. Actually, one can express the FPTs in terms of the Grunsky coefficients of Ω and λ (or, in
+terms of σ0 ).
+
+Lemma 2.1 ([7]). Let C be the Grunsky matrix with elements {cmk }, and γ ±2N be diagonal
+matrices whose (k, k)-entry is γ ±2k . For each m, k ∈ N, the FPTs satisfy
+                                               "              γ −2N C 2 −1
+                                                                                      #
+          (1)                           1    2      2N    2                       −2N
+        Fmk (Ω, λ) = 4πkcmk + 4πk         −λ      γ      λ I−                   γ     C      ,
+                                        4                          2
+                                                                                          mk
+                                                   "                   −2N
+                                                                                    −1 #
+          (2)                               1                          γ     C  2
+        Fmk (Ω, λ) = 8πkλγ 2k δmk + 4πk        − λ2    2λγ 2N λ2 I −                         .
+                                            4                              2
+                                                                                                mk
+
+Here, δmk is the Kronecker delta function.
+
+
+3    Exact inversion formula from the GPTs of extreme conduc-
+     tivities
+In this section, we provide the exact inversion formula for the extreme conductivities σ0 = ∞ or 0
+(in other words, λ = ±1/2) from the GPTs. We derive the formula by using Lemma 2.1.
+
+Theorem 3.1. We have the following formulas.
+
+ (a) For m ≥ 1,
+                                  s
+                                         (2)                             (1)
+                                       F11 (D, ± 21 )               Fm1 (D, ± 12 )
+                             γ=      ±                ,        am =                .
+                                            4π                         4πm
+
+ (b) For the extreme conductivity cases, i.e., when λ = ± 12 , the coefficients of the exterior
+     conformal mapping can be derived as follows.
+                    s
+                          (2)                    (2)                  (1)
+                        N (D, ± 12 )            N (D, ± 12 )         N11 (D, ± 12 )
+                 γ = ± 11            , a0 = 21    (2)
+                                                             , a1 =                 .     (3.1)
+                              4π               2N (D, ± 1 )               4π
+                                                          11         2
+
+     For m ≥ 2,
+                                               Pm        (1)      1
+                                                n=1 amn Nn1 (D, ± 2 )
+                                      am =                                     ,                     (3.2)
+                                                          4πm
+     where we get {amn }m
+                        n=1 from (2.9).
+
+Proof. From Lemma 2.1, when λ = ± 12 , the FPTs satisfy
+                     (1)
+                   Fm1 (D, ± 21 ) = 4πcm1 = 4πmam                 for m ≥ 1,
+                    (2)                          (2)
+                   F11 (D, ± 12 ) = ±4πγ 2 ,    Fm1 (D, ± 21 ) = 0                 for m ≥ 2.
+
+
+                                                    5
+Recall that Fm (z) = m                 n                                                 m
+                           P
+                              n=0 amn z . Note that amm = 1 and the coefficients {amn }n=1 can be
+induced by {a0 , a1 , · · · , am−1 } using (2.9). From the definition, the FPTs can be expressed as
+                              m                                          m
+                (1)                         (1)            (2)                      (2)
+                              X                                          X
+               Fm1 (D, λ) =         amn Nn1 (D, λ),       Fm1 (D, λ) =         amn Nn1 (D, λ).
+                              n=1                                        n=1
+
+Hence, we obtain γ, a0 , and a1 as follows.
+                                s                   s
+                                       (2)       1      (2)
+                                     F11 (D, ± 2 )     N11 (D, ± 21 )
+                           γ= ±                    = ±                ,
+                                           4π               4π
+                                   (2)
+                                 N (D, ± 21 )
+                           a0 = 21  (2)
+                                                 ,                                               (3.3)
+                                 2N11 (D, ± 21 )
+                                      (1)                 (1)
+                                F (D, ± 12 )  N (D, ± 12 )
+                            a1 = 11          = 11          .
+                                    4π            4π
+                                                           (1)
+For m ≥ 2, each am is derived from the relation Fm1 (D, ± 12 ) = 4πmam .                           2
+  For the insulating inclusion, a recursion formula similiar to (3.1) and (3.2) was derived in [6].
+Theorem 3.2. Suppose that the inclusion has the extreme conductivity, i.e., λ = 12 or − 12 .
+                fαβ with |α|, |β| ≤ N , there exist a unique simply connected domain D that
+For given GPTs, M
+satisfies
+                   fαβ for |α|, |β| ≤ N .
+  (i) Mαβ (D, λ) = M
+ (ii) The exterior conformal mapping Ψ of D has finite terms of order at most N , i.e.
+                                                 a1          aN
+                                Ψ(w) = w + a0 +      + ··· + N .
+                                                  w         w
+   Below Figure 3.1 shows the shape recovered from the exact formula in Theorem 3.1 for various
+σ0 . When σ0 is large, the shape recovery is very close to the true shape. The example in Figure
+3.1 is the initial guess with extreme conductivity for cap-shaped domain. Even the target domain
+has corners, the initial guess with extreme conductivity is quite accurate. Figure 3.2 reveals the
+initial guess with errors. For each GPT, we put the random error at most 0%, 10%, 20%. The
+results in Figure 3.2 shows the stability of the method.
+
+
+
+
+Figure 3.1: The initial guess for the cap-shaped domain. The black curve is the reconstructed
+curve and the gray curve is the actual shape. Starting from the left side to the right side, the
+conductivity is 10, 50, 100.
+
+
+                                                      6
+Figure 3.2: The initial guess with errors. The black curve is the reconstructed curve and the
+gray curve is the actual shape. Starting from the left side to the right side, the results are
+reconstructed shapes from the data with 0%, 10%, 20% error. Here, the conductivity k = 50.
+
+
+4     Optimization scheme to reconstruct shape from the GPTs
+The exact recovery formula obtined in the previous section holds only for the extreme case
+λ = ±1/2. However, we may use the shape from the formula, assuming λ = ±1/2, as an initial
+guess when λ is close to ±1/2. We call such a shape the reference shape for the inclusion. In the
+following we compare the reference shape with the equivalent ellipse, which is commonly used
+as the initial guess for the shape recovery problem, and then provide the optimization method
+to recover the shape for general conductivity value.
+
+4.1   Initial guess
+Equivalent ellipse One way to make initial guess is to find the equivalent ellipse, which is
+explained in [3]. When the first order GPTs
+                                                   
+                                            m11 m12
+                                      M=
+                                            m21 m22
+
+are given, we can compute the equivalent ellipse. Suppose that the eigenvalues of M are λ1 , λ2
+with λ1 > λ2 and corresponding eigenvectors are (e11 , e12 )T and (e21 , e22 )T . Then for p1 =
+             
+σ0 −1   1   1          λ2 −σ0 λ1
+σ0 +1 λ1  + λ2 and q = λ1 −σ0 λ2 ,
+
+                               r               r                                
+                                   p               pq                      e21
+                          a=          ,   b=          ,   θ = arctan                 .
+                                   πq              π                       e11
+
+  The location of inclusion can be approximated from the second order GPTs since the first
+order GPTs are invariant under translation.
+Reference shape In this paper, we suggest new initial guess based on Theorem 3.1. From
+Lemma 2.1, we can express the conformal mapping coefficient as follows,
+                                     (1)
+                                    Fm1 (B, ± 12 )
+                                                              
+                                                             1
+                               am =                + O |λ| −     .
+                                         4π                  2
+
+
+
+                                                     7
+Hence, for nearly extreme conductivity case, let λ = 12 when σ0  1 and λ = − 12 when σ0  1.
+Then calculating γ and conformal mapping coefficients with the method on the proof of Theorem
+3.1 become a good initial guess.
+   Let’s compare two methods to make the initial guess. Both methods have advantages and
+disadvantages. Using the equivalent ellipse is always stable, but it does not contain information
+of high order GPTs. Using approximation from FPTs is almost exact for extreme conductivities,
+but the error increases as conductivity closes to 1. Figure 4.1 shows the initial guess for the
+perturbed circle with perturbation 0.3 cos 3θ on the radius r and GPTs of order 6 are given.
+When conductivity is 3, the equivalent ellipse is more accurate. But as conductivity goes to
+infinite, the initial guess approximating from FPTs becomes similar to the target domain. The
+target domain of Figure 4.2 is the kite-shaped domain and GPTs of order 6 are given. When
+the conductivity is 0.5, the initial guess approximating from FPTs is not even simply connected.
+But as conductivity goes to zero, the initial guess approximating from FPTs becomes almost
+same as the target domain.
+
+
+
+
+Figure 4.1: The initial guess for sinusoidal perturbation of a disk. The black curve is the
+reconstructed curve and the gray curve is the actual shape. Starting from the left side to the
+right side, the conductivity is 3, 10, 50, and the first row shows the equivalent ellipse and the
+second row shows the reference shape.
+
+
+
+
+                                               8
+Figure 4.2: The initial guess for the kite-shaped domain. The black curve is the reconstructed
+curve and the gray curve is the actual shape. Starting from the left side to the right side, the
+conductivity is 0.5, 0.1, 0.02, and the first row shows the equivalent ellipse and the second row
+shows the reference shape.
+
+
+4.2   Recursive scheme
+We now provide the optimization method which uses the cost function defined by the GPTs.
+We let B denote the target domain.
+ For the optimization process, we use the cost function JK [D] given by
+                                                                                               2
+                         1       X         X                          X
+               JK [D] :=                         aα bβ Mαβ (D, λ) −            aα bβ Mαβ (B, λ) ,
+                         2
+                               |α|,|β|≤K   α,β                           α,β
+
+
+where aα and bβ are coefficients of the harmonic polynomials H = α aα xα and F = β bβ xβ .
+                                                                  P                  P
+Note that the cost function vanishes only when each Mαβ is same. To minimize the cost function,
+we use following lemma.
+
+Lemma 4.1 ([5]). Let ∂DP ε (x) := {x + εh(x)ν(x) | x ∈ ∂D}. Suppose that aα and bβ are
+constants such that H = α aα xα and F = β bβ xβ are harmonic polynomials. Then
+                                        P
+
+               X                              X
+                     aα bβ Mαβ (Dε , σ0 ) −         aα bβ Mαβ (D, σ0 )
+               α,β                            α,β
+                                      "                 #
+                                ∂v − ∂u −   1 ∂v − ∂u −
+                           Z
+             =ε(σ0 − 1)    h(x)           +               (x)dσ(x) + O(ε2 ),
+                        ∂D      ∂ν ∂ν       σ0 ∂T ∂T
+
+
+
+
+                                                         9
+where u and v are solutions to the following transmission problems:
+                         
+                         
+                         ∆u = 0                             in D ∪ (R2 \ D),
+                           +     −
+                         u = u                              on ∂D,
+                         
+                         
+                           ∂u +       ∂u −                                                (4.1)
+                               = σ 0      ,                 on ∂D,
+                           ∂ν         ∂ν
+                         
+                         
+                         
+                         
+                          u(x) − H(x) = O(|x|−1 )            as |x| → ∞
+                         
+
+and                  
+                     
+                      ∆v = 0                   in D ∪ (R2 \ D),
+                          +      −
+                     σ0 v = v                  on ∂D,
+                     
+                     
+                           +        −                                                     (4.2)
+                       ∂v       ∂v
+                            =        ,         on ∂D,
+                      ∂ν      ∂ν
+                     
+                     
+                     
+                       v(x) − F (x) = O(|x|−1 ) as |x| → ∞,
+                     
+
+where H(x) = aα xα and F (x) = bβ xβ are harmonic polynomials.
+            P                  P
+
+  From Lemma 4.1, the shape derivative of JK [D] becomes
+                                          X
+                       hdS JK [D], hi =        δHF hφHF , hiL2 (∂D) ,
+                                             |α|,|β|≤K
+
+with
+                         X                          X
+                 δHF =         aα bβ Mαβ (D, λ) −         aα bβ Mαβ (B, λ),
+                         α,β                        α,β
+                                   "                   #
+                               ∂u − ∂v −   1 ∂u − ∂v −
+                φHF = (σ0 − 1)           +               (x),                   x ∈ ∂D.
+                               ∂ν ∂ν       σ0 ∂T ∂T
+
+Here, u and v satisfy (4.1) and (4.2) for H = α aα xα and F = β bβ xβ .
+                                                 P                     P
+  For each step, we modify the shape using the gradient descent method with the cost function
+when De = Dinit . The formula becomes
+                                                                                        !
+                                           JK [Dinit ]         X
+             ∂Dmod = ∂Dinit − P                              2
+                                                                 hds JK [Dinit ], ϕj iϕj ν,
+                                      j hds JK [Dinit ], ϕj i    j
+
+where {ϕj } is the basis on L2 (∂Dinit ). From Lemma 4.1, we only know the information about
+h is the inner product   with φHF . Hence,   we take the basis set {ϕi } as φHF ’s for harmonic
+polynomials H = α aα xα and F = β bβ xβ .
+                  P                   P
+
+
+4.3    Numerical results
+The Figure 4.3 shows the reconstructed results for kite-shaped domain with the initial guess
+given by the reference shape.
+
+
+
+
+                                                    10
+Figure 4.3: The reconstructed inclusion for the kite-shaped target with conductivity 10. The left
+figures are the initial guesses and the right figures are the reconstructed results. The first row
+is shape reconstruction starting from the equivalent ellipse and the second row is reconstruction
+approximating from FPTs.
+
+  The Figure 4.4 reveals the reconstructed results for the cap-shaped domain. Figure 4.4 shows
+the importance of the initial guess.
+
+
+References
+ [1] Habib Ammari, Josselin Garnier, Wenjia Jing, Hyeonbae Kang, Mikyoung Lim, Knut Sølna,
+     and Han Wang. Mathematical and Statistical Methods for Multistatic Imaging, volume 2098
+     of Lecture Notes in Mathematics. Springer, Cham, 2013.
+ [2] Habib Ammari, Josselin Garnier, Hyeonbae Kang, Mikyoung Lim, and Sanghyeon Yu. Gen-
+     eralized polarization tensors for shape description. Numerische Mathematik, 126(2):199–
+     224, Feb 2014.
+ [3] Habib Ammari and Hyeonbae Kang. Reconstruction of small inhomogeneities from bound-
+     ary measurements, volume 1846 of Lecture Notes in Mathematics. Springer, Berlin, Heidel-
+     berg, 2004.
+ [4] Habib Ammari and Hyeonbae Kang. Polarization and Moment Tensors: With Applications
+     to Inverse Problems and Effective Medium Theory, volume 162 of Applied Mathematical
+     Sciences. Springer Science+Business Media, 2007.
+ [5] Habib Ammari, Hyeonbae Kang, Mikyoung Lim, and Habib Zribi. The generalized polariza-
+     tion tensors for resolved imaging. part i: Shape reconstruction of a conductivity inclusion.
+     Mathematics of Computation, 81(277):367–386, 2012.
+
+                                               11
+Figure 4.4: The reconstructed inclusion for the cap-shaped target with conductivity 50. The
+left figures are the initial guesses and the right figures are the reconstructed results. The first
+row is shape reconstruction starting from equivalent ellipse and the second row is reconstruction
+starting from approximation from FPTs.
+
+
+ [6] D. Choi, J. Helsing, and M. Lim. Corner effects on the perturbation of an electric potential.
+     SIAM Journal on Applied Mathematics, 78(3):1577–1601, 2018.
+
+ [7] Doosung Choi, Junbeom Kim, and Mikyoung Lim. Geometric multipole expansion and its
+     application to neutral inclusions of general shape. arXiv preprint arXiv:1808.02446, 2018.
+
+ [8] Peter L. Duren. Univalent Functions, volume 259 of Grundlehren der mathematischen
+     Wissenschaften. Springer-Verlag New York, 1983.
+
+ [9] Luis Escauriaza, Eugene B. Fabes, and Gregory Verchota. On a regularity theorem for
+     weak solutions to transmission problems with internal lipschitz boundaries. Proceedings of
+     the American Mathematical Society, 115(4):1069–1076, 1992.
+
+[10] Luis Escauriaza and Jin Keun Seo. Regularity properties of solutions to transmission prob-
+     lems. Transactions of the American Mathematical Society, 338(1):405–430, 1993.
+
+[11] Georg Faber. Über polynomische entwickelungen. Mathematische Annalen, 57:389–408,
+     1903.
+
+[12] Johan Helsing. Solving integral equations on piecewise smooth boundaries using the rcip
+     method: A tutorial. Abstract and Applied Analysis, vol. 2013, Article ID 938167:20 pages,
+     2013.
+
+
+
+
+                                                12
+[13] Johan Helsing, Hyeonbae Kang, and Mikyoung Lim. Classification of spectra of the neu-
+     mann–poincaré operator on planar domains with corners by resonance. Annales de l’Institut
+     Henri Poincare (C) Non Linear Analysis, 34(4):991 – 1011, 2017.
+
+[14] YoungHoon Jung and Mikyoung Lim. A new series solution method for the transmission
+     problem. arXiv preprint arXiv:1803.09458, 2018.
+
+[15] Oliver Dimon Kellogg. Foundations of Potential Theory, volume 31 of Die Grundlehren der
+     Mathematischen Wissenschaften. Springer, Berlin, Heidelberg, 1967.
+
+[16] Gregory Verchota. Layer potentials and regularity for the dirichlet problem for laplace’s
+     equation in lipschitz domains. Journal of Functional Analysis, 59(3):572 – 611, 1984.
+
+
+
+
+                                              13
+
