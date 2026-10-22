@@ -1,0 +1,17 @@
+# Human-authorized resource decision
+
+那就按你的建议执行：当前所有pharos上传github仓库，然后集中三维反例构造，保留 main＋2份研究容量；二维在途审核自然收尾后暂停，保存全部成果。让三维 main 充分利用 Rethlas 历史，避免重复研究，当然也要有自主意识探索新机制，并明确下一次复盘的止损条件。
+
+这是用户已经明确批准并要求执行的资源决策，不再是前一轮的咨询。
+原题标准仍是完整证明或严格原题反例；几何、预定k/d、系数恰为1的单平面波、全部观测方向完整复远场均不改变。
+保持现有模型、reasoning配置、当前桌面账号；只允许按需一个原生验证器，不增加账号或付费API。
+初始两项目公开研究全量快照已完整冻结，正在上传；最终远端路径/blob/清单核对由ops完成，状态及链接见ARCHIVE_BASELINE.json。为节省额度，上传传输与本次已授权的收缩/自然收尾并行，不等待网络期间继续旧预算研究。
+请自行将人类原文追加进expert_guidance/INSTRUCTIONS.md并更新GUIDANCE/ROUTES及检查点；ops不编辑你们的数学真值库。
+仅在准确范围复用历史结论。已绑定的历史正面机制、失败和原审信用均保留；没有native登记不等于结果不成立。
+不要为本次调整增加证明审核或重跑已审历史。待审作者稿、独立无缺口意见与native接受继续分开记录。
+
+现在进入DRAIN，不再补位作者、助手、修订轮或新研究。仅让收到本指令前已经在途的原生审核/独立整包核查自然返回；不要把此前所有候选重新开gate排队以延长收尾。已经开始的验证请保持原冻结版本，失败记录与修订候选均原样保存。
+当前研究作者若尚在运行，至最近安全的自然报告边界保存成果后不再追加新轮；在途助手返回后记录内容并停放。已成熟但没有启动审核的整包保持UNVERIFIED/待审，不为暂停临时新增审查。
+用native工具将现有Goal设为paused，原因是用户明确要求暂停，不标complete/blocked，不改Goal数据库。写可恢复检查点、每件结果/候选/失败的路径、哈希及准确审核状态，保存全部公开数学成果与原文，不删除任何本地研究。
+请先写human_report/RESOURCE_FOCUS_ACK_20261022.md说明已接收和在途清单。收尾完成后写control/focus-20261022/DRAIN_READY.json，至少包含：ready_for_ops_stop、native_goal_status、in_flight_audit_remaining、active_research_roles、checkpoint_path、accepted_fact_ids、unverified_candidates、pause_tool_receipt_path。ready=true必须对应已无在途审核/研究角色且native Goal paused。
+ops会读取DRAIN_READY与实际进程，再停止仅属于本项目的main/tmux、研究循环、验证及其他服务，并补传最终归档。不要自行重启Goal或自动恢复；恢复等待人类后续明确指令。
