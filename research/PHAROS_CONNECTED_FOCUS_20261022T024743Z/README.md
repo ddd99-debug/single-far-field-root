@@ -1,16 +1,19 @@
-# Pharos 二维、三维成果归档与资源交接
+# Pharos 二维、三维全部研究成果
 
-本归档保存两个现有 Pharos 项目的公开研究原稿、已接受事实、完整审核与失败记录、待审候选、路线和历史来源。原题仍为 CHECKPOINT，未宣称已证明或已证否。
+最新完整成果与最终暂停状态已保存。原题仍未完成，归档为 CHECKPOINT，不提升任何候选或被拒稿的证明状态。
 
-- [初始完整快照](baseline/README.md)：逐文件清单、SHA-256、压缩对象及恢复脚本；全部文件已实际恢复并核对哈希。
-- [收尾与资源调整快照](handoff/README.md)：以其 MANIFEST.json 获取最新完整公开研究视图；未变化文件引用初始快照的固定路径。
-- [执行状态和远端核对回执](ARCHIVE_STATUS.json)。每个快照均已通过 GitHub 固定提交的完整路径、blob ID、大小及清单原始字节核对。
-- [三维下次复盘与止损合同](NEXT_REVIEW.md)、[三维当前配置](THREE_DIMENSIONAL_STATE.json)、[二维暂停回执](TWO_DIMENSIONAL_PAUSE.json)。
+- [最新完整快照](paused-20261022t110821z/README.md)
+- [三维成果入口](paused-20261022t110821z/browse/3d/README.md)：已接受事实、完整证明、候选、审核和失败记录
+- [二维成果入口](paused-20261022t110821z/browse/2d/README.md)：全部保留成果及暂停交接
+- [最新完整逐文件清单](paused-20261022t110821z/MANIFEST.json)
+- [暂停执行回执](ALL_PHAROS_PAUSED.json)
+- [上传、完整恢复及远端核对记录](ARCHIVE_UPDATE_STATUS.json)
+- [最新快照定位与统计](LATEST.json)
 
-三维集中严格原题反例构造，main 加两份研究容量，助手与工人合计计数，按需至多一个验证器。具体任务由原生 main 决定；充分复用 Rethlas 的正面机制和失败记录，在两份容量内自主探索新机制。下次复盘、止损和当前角色见收尾快照中的三维指导、执行回执及 NEXT_REVIEW 文件。
+二维、三维已按用户指令全部暂停。原生 Goal 为 paused，main、工人、助手、审核/索引/监控服务以及后台 keeper 均已停止；完整本机研究与私有运行资料保留。恢复研究须用户后续明确指令。
 
-二维已完成在途收尾，原生 Goal paused，所属研究进程及项目服务已停止。已接受、失败和待审内容均保存；待审仍保持待审，不为暂停追加审核。恢复研究需要用户后续明确指令。
+完整逻辑视图包含所有已接受证明、候选和中断稿、被拒审核、路线、main/工人报告、公开日志、计算、文献和 Rethlas 来源。小文本可直接浏览；大文件无损 gzip 保存，restore.py 可按当前 MANIFEST.json 恢复所有公开文件并核对 SHA-256。未变化文件引用先前快照的固定内容路径。
 
-小型文本可直接浏览。大型日志、参考文献和二进制来源按内容哈希无损压缩，恢复方法见各快照 README 和 restore.py。原始账号凭据、私有 actor homes/local memory、进程锁及可重建工具缓存留在本机；四处公开网页/日志内的 JWT 形态临时令牌仅在上传副本中移除，原始和脱敏版本哈希记入清单。没有删除本机研究成果。
+历史快照保留：[baseline](baseline/README.md)、[handoff](handoff/README.md)、[本次在线增量](update-20261022t105343z/README.md)。旧记录中的 main+2、高强度运行及旧复盘时间均是当时历史状态，当前以本页暂停回执为准。
 
-本目录的 .gitattributes 禁止换行自动转换，以便跨平台检出后保持校验哈希。此次归档未修改原仓库的 canonical control 状态或既有研究历史。
+账号凭据、私有 actor homes/local memory 和可重建缓存保留在本机；公开缓存/日志若含凭据形态内容，仅上传副本脱敏，并保留原始及脱敏哈希。没有删除本机研究成果，也没有改动 canonical Rethlas 数学控制状态。
