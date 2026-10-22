@@ -1,0 +1,32 @@
+# C2 — independent whole review of original-plane illumination and positive thickness
+
+Same C2 share released by max3round30's natural stop. Main read the ENTIRE126-line worker_report/max3/20261022T000648Z.md and confirmed actualstopped; current sole gate remains U3/max2. Your prior C1 physical_multi_control_geometry_probe.md514lines/final were fully read and naturally ended. This is a DIFFERENT assignment/home share, not a seventh actor. Fixed PROBLEM/GUIDANCE,3C3U/research6/oneverifier unchanged. Native helper advice only, no gate or actors.
+
+## Whole new candidate and scope
+
+Read and independently audit the FULL501-line workers/max3/drafts/C2_connected_primitive/illumination_and_thickness_after_native_return.md, SHAa12adcac19246b9e578f832e621b9da5c625af5233bf892a7dcbe13f5f0aad98, GM5ddc680c768afd63. Full126-line latest report and precise task max3_tilted_connected_output_20261022.md are the handoff. Check exact GM/file equality and any later version change. This successor replaces the old420-line bdfd candidate as the actual whole-review target; do not blend their statuses.
+
+Sole native predecessor7408e92180c4a7e1 pays the SAME finite tilted two-arm screen's full outgoing-circle return/whole inverse/firstmaterialderivatives. Fetch exact accepted statement/proof as needed for use interfaces, but do NOT re-prove this accepted theorem or reopen its fixed resolved domain issue. Its original first rejection is an important countercheck, not present nonacceptance. Actual p illumination and positive thickness are NEW, not inside7408.
+
+Claimed whole new unit: for original coefficient-one p, ||s_T[p]-g_R||C1(Q_R;Y)<=CR^-1/2, retaining full m_tilde=(1+m)/2 and both first physical controls; complete fixed-R actual Dirichlet positive-thickness convergence for SAME p and ENTIRE compatible W_a unit ball, all modes/source derivatives/material control derivatives; then choose one finiteR and onepositiveh with strict scalar rank and return margins BEFORE any projection. This is one two-real-control remote primitive, not an original equal-far-field pair or fullM family.
+
+## Carrying audit questions
+
+1. Exact fixed incident forcing: X=(x-Z0)/R with Z0=Z(0); fixed annulus/cutoff; both auxiliary and affine material maps identity on ENTIRE source support. Verify f_K=[-Delta,chi](p(Z0)exp(iKd.Y)), physical coefficientone, both control derivatives exactlyzero, full R_D f_K identification atcenter. Changing origins/source pullbacks may create missing terms.
+2. Section3 complete annular-source wave/free-tail assembly and C1uniformity. Explicit E:D0c->D(J+2)c, E' same withR^-1; f_K L2sizeK; same-order resolvents only; R P' R E with full two-order loss and bothinversefactors. All smoothing gained inE/E', not full resolvent. Time/gain/indexchoices beforeK, full arbitrarylate returns, 2Dfree-tail, no EulerianH1 atmovingtips.
+3. Section4 exhaustive original-plane source-to-center geometry. Nativecentral-to-central linkgaps alone do not cover incomingplaneports. Check allprimary/secondary/rereflection paths, fixedq strict gaps and microlocal transitions atdetuningK^-1/2.
+4. Sections5–6 full source integral and PRIMARY matching, not just phase/amplitude heuristic: sourcephase transverse Hessian1/u, raw K^-1 kernel times sizeK force is onlyO1; exactstationaryintegration and allsource/control derivatives. Sourcecovector cut applied before eliminating variables near transition. Canonical chi_H U_H completezero trace/incomingport normalization versus previouslyfalse s_H+chi p. Full halfline parabolic-coordinate PDE/bothfaces/Friedrichstip/outgoinguniqueness and odd-double factor2 must be consistent. Count directplane once and retainwhole Fresnel coefficient and -2iketa derivative.
+5. Section7 exact native7408 consumer and fixedsourcecircle compactload. Sourcepoints onS_a are representationkernels, not W_a members. Everyconsumednorm/holomorphicball/signedmode/source-normal derivative accounted.
+6. Section8 whole positive-thickness unit: Gaussianlevelset/analyticJordan geometry/one-sidedness/containment/connectedexterior, exactaffinecontrolfamily, oneH1space/Mosco/fullcircularDtN, fullfixedRinverse/compactloadoperatorconvergence andBOTHmaterialderivative equations. H^1-pointtip regularity notinvented; no uniformR/hrate. Check strictmargin/rankcalculation usesactualJacobian and samefiniteconfiguration for everycoefficientprojection.
+
+Return ONE complete list of carryingerrors/gaps withlocations, or explicitnoidentifiedgap ADVICE withfullreadscope. Check the whole statement, not only highlightedsections. If failed, identifyactualunpaidterm -R_D E_N f_K, itsderivatives, oractual-primary-minuscanonicalincoming piece; don'tcallrawtracenorm failureatheoremcounterexample. Do notspawnfragmentedauditrounds orwriteauthorproof.
+
+## History and sources
+
+Native7408 fixed fullstatement and acceptedproof, actualrun20261021T234335Z_62dc52b272be; firstrejection177dc9fc2d72c58b and repaired88521ab039245415 explainadmissibledomains. Earlierexacttip/node/tiltedtransfer are AUTHOR andmustbeproved/adoptedinsidecurrentunit whereused, notcitedasfacts. Preservecountertest32a1e6d6f0e8fa78 globalhalflinecutofffailure. ReviewedC093–C095positivearchitecture is actualsame-plane finite material, strictmargins, wholefeedback; original3Dformulasnot2Dfacts. Native1a8eSECTION needsM=2N+4, notthisunit'stwo controls. R013common-germandfullcentralports remain.
+
+Read exact primary carrying parts/proofs used by the candidate in savedBW1209.4883v2,FW1411.6913v3,FHH1505.01043v1 andCHMB1909.05547v2. EspeciallyFHHProposition3.3/Th3.1/Cor3.4 foractualtransition and normalization, CHMBLemma2.5 fullproof/Remark2.6 forabstractMoscoonly. No flat-screen result silentlymadebent-screen theorem, no wavetraceexponentaspointkernelorder. Checkversion/definitions/actualapplicability; queryprimaryonlyforrealmissinginterface. No broadsearch/corpusreproof.
+
+C1'sshortpanel+twolegs differsgeometrically andinputquestion; C3sub6wholeMgraphreturn hascollapsingclusters andisnotthisaudit. U1maxlinearanalyticcollars,U2sub7actualsourcewinding,U3max2firstvariationgate. No newactor/gate orbrothers'workduplicated.
+
+Write literature/notes/illumination_thickness_whole_audit.md, allnewconclusionsADVICE, withcompleteversion/readbinding, exacttheoremscope, wholeproblem-listandactualremainingconsumer. No fact_submit, main/author/sharedstoreedits, workerprivatememory, otherprojects, mathematicalcomputation, publication/messages, model/account/Goalchanges. Endboundedreviewnaturally.

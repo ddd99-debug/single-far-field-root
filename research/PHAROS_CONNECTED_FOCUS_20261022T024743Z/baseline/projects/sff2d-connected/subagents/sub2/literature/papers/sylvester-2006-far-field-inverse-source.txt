@@ -1,0 +1,813 @@
+INSTITUTE OF PHYSICS PUBLISHING                                                          INVERSE PROBLEMS
+
+Inverse Problems 22 (2006) 1273–1288                                    doi:10.1088/0266-5611/22/4/010
+
+
+
+
+Notions of support for far fields
+                 John Sylvester
+                 Department of Mathematics, University of Washington, Seattle, WA 98195, USA
+
+                 E-mail: sylvest@math.washington.edu
+
+                 Received 14 March 2006, in final form 23 May 2006
+                 Published 20 June 2006
+                 Online at stacks.iop.org/IP/22/1273
+
+                 Abstract
+                 In practical remote sensing, faraway sources radiate fields that, within
+                 measurement precision, are nearly those radiated by point sources. Algorithms
+                 like MUSIC (Devaney J. Acoust. Soc. Am. at press, Kirsch 2002 Inverse
+                 Problems 18 1025–40) correctly identify their number, their locations and
+                 their strengths based on observations of the near or far fields they radiate.
+                 Asymptotic perturbation formulae (Ammari et al 2005 SIAM J. Appl. Math.
+                 65 2107–27, Brühl et al 2003 Numer. Math. 93 635–54) have been used to
+                 successfully locate small sparse inclusions based on remote measurements.
+                 The main motivation for this paper is to locate sources which are supported
+                 on sets that are larger and less sparse. Although the far field of a solution to
+                 the inhomogeneous Helmholtz equation does not determine the source, or its
+                 support, uniquely, we will show how to associate with any far field a unique
+                 union of well-separated-convex sets (UWSC sets) that is both big enough to
+                 support a source that can radiate that far field, and small enough that it must be
+                 contained in the UWSC-support of any source that radiates the same far field.
+                 This means that it makes theoretical sense to look for not only the number
+                 and the locations, but also the convex geometry of sources based on the far
+                 field they radiate. The only requirement is that sources be well separated—the
+                 diameter of each convex component is strictly smaller than the distance to the
+                 other components. We also give examples to illustrate the extent to which both
+                 the convexity and well-separated properties in UWSC are necessary, i.e. we
+                 will exhibit far fields with which it is not possible to associate a unique smallest
+                 compact set or, in R2 , a unique smallest disjoint union of convex sets.
+
+
+
+
+1. Introduction
+
+The Helmholtz equation is a model for an electro-magnetic or acoustical field radiated by a
+time harmonic source:
+                 ( + k 2 )u = f,         x ∈ Rn ,     n ⩾ 2.                                        (1)
+
+0266-5611/06/041273+16$30.00 © 2006 IOP Publishing Ltd Printed in the UK                            1273
+1274                                                                                                      J Sylvester
+
+     The far field radiated by the source f means the large x asymptotics of the unique outgoing
+solution to (1). As long as the source decays fast enough (e.g. f ∈ L2δ , δ > 12 ),1 there is a
+radiated field, u, an L2−δ solution to (1). Every L2−δ solution has asymptotics of the form
+                         eikr             e−ikr
+                   u∼      n−1   α() +
+                                     n−1 β()                                                   (2)
+                     r      2      r 2
+where r = |x| and  = |x|x
+                            ∈ S n−1 . These asymptotics are called the far field of u. Individually,
+α and β are called the outgoing and incoming far fields2 . The unique solution with β = 0
+is the outgoing field radiated by f . A short calculation using the Fourier transform and the
+limiting absorption principle [15] shows that the unique outgoing solution to (1), which we
+will subsequently refer to as the field radiated by f , is given by
+                                 f
+                  u+ = lim
+                                                                                               (3)
+                     ↓0 k 2 − ξ · ξ + i
+
+and that the outgoing far field is exactly the Fourier transform of f , restricted to the sphere of
+radius k. That is,
+                   α() = f(k).                                                                                 (4)
+     In the inverse source problem, we attempt to deduce the location or properties of the
+source based on observations of the outgoing far field radiated by the source. A basic feature
+of the inverse source problem is non-uniqueness. We pointed out in (4) that the outgoing far
+field is the restricted Fourier transform. Thus the far field map
+                      F
+                   f → f||ξ |=k                                                                                 (5)
+has a large kernel. In fact,
+                                                          
+                ker(F ) = g|g = ( + k 2 )φ, φ ∈ C0∞ (Rn )                                                        (6)
+where the closure may be in the L2−δ topology or the topology of tempered distributions.
+     It is a consequence of Rellich’s lemma and unique continuation [4] that if the far field
+vanishes, then the field radiated by the source is identically zero outside the support of the
+source f . For this reason, such an f is called a non-radiating source. These sources are
+invisible at wavenumber k.
+     Work on the inverse source problem must account for this non-uniqueness. One alternative
+is to restrict attention to a special class of sources for which uniqueness holds. In [8], it is
+shown that sources which belong to each of the following classes can be uniquely identified
+(among other sources in that same class) on the basis of observations of the outgoing far field
+that they radiate.
+    • f is the indicator (Heavyside) function of a bounded convex set.
+    • f is the indicator function of a bounded setwhich is star shaped about a fixed point p.
+    • f is a finite sum of point sources, i.e. f = Ni=1 ai δpi .
+
+Once we make such a restriction, it is then (at least theoretically) possible to compute the
+source from its radiated far field. Note that, although the inverse source problem is linear, two
+of the three classes listed above are not linear. One reason for this is that the properties of
+physical interest often do not depend linearly on the source. The property that we will focus
+on this paper is location, the support of the source. If the source belongs to one of the classes
+1 We will give the definition in (7).
+2 This is because the first term in (2) is approximately the Fourier transform in time of δ(|x| − t) and the second is
+approximately the Fourier transform of δ(|x| + t).
+Notions of support for far fields                                                                   1275
+
+above, it makes sense to compute the support of the source from the far field. The rub is that
+the special form of the source can be too restrictive for many applications.
+      Our approach will be to make no assumptions about the source, f . However, we will
+compute only a lower bound on the support of f . Because of the large kernel of the far field
+map (6), f and f + ( + k 2 )φ radiate the same far field for any φ ∈ C0∞ . Since we can choose
+the support of φ arbitrarily, no upper bound for the support of the source is possible.
+      Roughly speaking, we will define the support of a far field to be the smallest set that
+supports a source which radiates that far field. The support of a far field must be simultaneously
+big enough to radiate the field (in particular, the support of a nonzero far field should not be
+empty) and small enough that it must be contained in the support of any source which radiates
+that far field. It tells us something that all sources that radiate that field must have in common.
+      We will develop a systematic method to construct equivalent sources (sources which
+radiate the same far field) in section 3. As a consequence of the examples we construct there,
+we will see that, in general, there can be no smallest compact set that supports (a source that
+radiates) a far field. We will need to restrict the class of sets to what we call far-field support
+classes.
+      In [12], we defined the convex scattering support, the smallest convex set that supports a
+source that radiates a far field. In subsequent work [13, 14], we elaborated on its properties,
+showed how to compute it, and applied the notion to the inverse scattering problem in addition
+to the inverse source problem. This allowed us to associate a convex set with a far field. This
+convex set must be a subset of the convex hull of the support of any source that radiates that
+far field. Thus, in spite of the non-uniqueness in the problem, we could make a practically
+useful statement about location. However, many important aspects of the support of the source
+cannot be deduced from that single convex set. In particular, we cannot distinguish a far field
+radiated by many separate sources scattered throughout a convex set from one large distributed
+source that covers the entire convex set.
+      In this paper, we show that is is possible to define a more precise notion of far field support
+that allows us to distinguish sources with several components. We will show how to associate
+with any far field a smallest union of well-separated-convex sets (UWSC sets) that supports a
+source that can radiate it. Well-separated means that the diameter of each convex component
+is strictly smaller than the distance to the other components.
+      In section 3, we show how to systematically construct examples to show why these
+restricted classes of sets are necessary, i.e. we will exhibit far fields with which it is not
+possible to associate a smallest connected set, or a disjoint union of convex sets.
+
+
+2. Far field support
+
+In this section and the next, we will use the letter P to represent the Helmholtz operator,
+( + k 2 ).
+
+
+2.1. Sources, fields and far fields
+In this section we list the technical details that one needs to carefully define the far field. We
+will work in the Hilbert spaces that are the completions of C0∞ (Rn ) in the norms
+                                          δ                                 δ            s
+                   f L2δ = (1 + |x|2 ) 2 f L2 ,   f Hδs = (1 + |x|2 ) 2 (− + 1) 2 f L2 .    (7)
+We will make use of both the unique continuation principle and Rellich’s lemma, here, and in
+the rest of the paper [4, 9, 10].
+1276                                                                                      J Sylvester
+
+Theorem 1 (unique continuation principle). If P u = 0 on a connected set             and u ≡ 0 on
+an open subset of , then u ≡ 0 on all of .
+Theorem 2 (Rellich’s lemma). Let BR denote the ball of radius R. Any L2−δ solution to
+P u = 0 in Rn \BR with vanishing far field is identically zero in Rn \BR .
+      We will only consider sources that are compactly supported, and our results would be
+unchanged if we insisted that all of our sources be smooth. However, in order to motivate our
+definitions, it is useful to consider sources which are compactly supported distributions. In
+section 3, we will make extensive use of sources that radiate single and double layer potentials.
+It is not hard to check that the definition in (3) defines a unique outgoing field for any compactly
+supported tempered distribution. Every such distribution is in Hδs (Rn ) for some s ∈ R and
+any δ ∈ R. We need to choose δ > 12 in the following theorem, which is due to [1]. The
+statement below can be found in [13].
+Theorem 3. If f ∈ Hδs (Rn ) then formula (3) gives the unique outgoing solution to P u = f
+which is in H−δ s+2
+                    (Rn ). Furthermore, modulo functions in H−δ+1
+                                                              s+2
+                                                                  (Rn ), which decay more
+rapidly at infinity,
+                       eikr
+                u∼  n−1 α()
+                   r 2
+and α = f(k), the Fourier transform of the source, restricted to the sphere of radius k.
+     We will continue to call f the source, and u the field radiated by f . We refer to α both as
+the far field of u and as the far field radiated by f .
+
+2.2. Sets
+Although many sources, with many different supports, can radiate the same far field, we intend
+to associate a unique smallest set with each far field. We will insist that this set carry the far
+field, in the sense defined below.
+Definition 4. A compact set M carries a far field, if every open neighbourhood of M supports
+a source that radiates that far field.
+     To see why we make this definition, let Hn+ denote the outgoing Hankel function of order
+n, δ the dirac delta supported at the origin, and ∂ the Cauchy–Riemann operator. Define un on
+R2 , by
+                un := Hn+ (r) einθ
+and note that
+                       eikr
+                un ∼      1   einθ
+                        r2
+and solve
+                ( + k 2 )un = (∂)n δ.
+Thus each of the far fields
+                αn = einθ
+is radiated by sources supported at the origin. The outgoing far field
+                     einθ
+                α=
+                         (n!)2
+Notions of support for far fields                                                            1277
+
+cannot be radiated by a source that is a distribution supported at the origin, because any
+distribution supported at the origin must necessarily be a finite sum of derivatives of the δ,
+which would imply that α had a finite Fourier series. However, because the series
+                                        einθ
+                   u=         Hn+ (r)
+                                        (n!)2
+converges for all nonzero r, we may choose any C0∞ function φ which does not contain the
+origin in its support and see that
+                   f := P (φu)
+radiates α. Thus the origin is α’s smallest carrier, although the origin does not support a
+source that radiates α.
+     Although a carrier of a far field may not support a distribution that radiates that field, it
+is a consequence of the unique continuation principle that the field u is well defined outside
+any carrier M whose complement has no bounded connected component. The complement of
+a compact set is open, and therefore a union of open components. One of these components
+is unbounded, and the rest are bounded. The far field uniquely continues to the unbounded
+component, but not to the bounded components. We will often use the condition that Rn \M
+has no bounded components, or equivalently that Rn \M is connected. A simpler statement
+might be to say that M has no holes.
+
+Lemma 5. Let M be compact and Rn \M have no bounded connected component. Then M
+carries a far field α ⇐⇒ there exists a unique smooth field u satisfying
+                   Pu = 0           in Rn \M
+which has far field α.
+
+Proof. Suppose first that there exists such a u. For any  > 0, let N (M) denote the
+-neighbourhood of M and φ a C ∞ function satisfying
+                   
+                    1 on Rn \N (M)
+             φ =
+                    0 M
+then f := P (φ u) is a source supported in N (M) that radiates α, proving that M carries α.
+    If M carries α, for every  > 0 there exists f supported in N (M) radiating α. Let u
+denote the fields
+                   P u = f
+and (R \N (M))∞ the unbounded component of Rn \N (M). As  decreases, (Rn \N (M))∞
+        n
+
+increases. We claim that it increases to (Rn \M)∞ , which we have assumed to be equal to
+(Rn \M).
+     To show this, let x ∈ (Rn \M)∞ , and let x∗ denote a fixed point in some (Rn \N∗ (M))∞ .
+Now x can be connected to x∗ by a path that avoids M. Because M is compact, this path avoids
+Nδ (M) for some δ > 0, so x ∈ (Rn \Nδ (M))∞ .
+     We can now define u by the formula
+                   u(x) = u (x)               for   x ∈ (Rn \N (M))∞ .
+The definition of u makes sense because the unique continuation principle guarantees that all
+the u agree on their common domains of definition. Because each P u = 0 on Rn \N (M),
+1278                                                                                   J Sylvester
+
+it follows that
+                  Pu = 0     on Rn \M
+and the proof is complete.                                                                     
+     We will construct our smallest carriers by intersecting other carriers. Lemma 6 will play
+a crucial role.
+Lemma 6. Let M1 and M2 be compact and carry the far field α. Suppose that neither
+Rn \M1 , Rn \M2 , nor Rn \(M1 ∪ M2 ) have bounded components. Then M1 ∩ M2 carries α.
+Proof. Let u1 and u2 denote the unique fields with far field α described in lemma 5, which are
+defined on Rn \M1 and Rn \M2 respectively. For any  > 0, let φ ∈ C ∞ satisfy
+                    
+                      1 on Rn \N (M1 ∩ M2 )
+               φ =
+                      0 M1 ∩ M2 .
+The unique continuation principle allows us to define
+                   
+                   φ u1 on R \M1
+                                  n
+
+              v = φ u2 on Rn \M2
+                   
+                     0       M1 ∩ M2 .
+Because φ is identically one outside some compact set, v has far field α and therefore
+f = P v radiates α.                                                                 
+       Motivated by the lemma, we make the definition below:
+Definition 7. A far-field support class is a collection, M, of compact sets that satisfy
+ 1. M is closed under intersection.
+ 2. If M ∈ M, Rn \M has no bounded component.
+ 3. If M1 and M2 ∈ M, then Rn \(M1 ∪ M2 ) has no bounded component.
+Property 2 is actually a special case of property 3 with M2 equal to the empty set, but it is
+convenient to state it and to verify it separately.
+Definition 8. The M-support of a far field α is
+                  Mα =       ∩          M
+                           M∈M
+                         M carries α.
+Theorem 9. Mα is the smallest set in M that carries α.
+Proof. Mα ’s definition guarantees that it is a subset of any M ∈ M that carries α. We only
+need to show that Mα itself carries α. It suffices to show that N (M)α carries α for every
+ > 0, and this will follow from repeated application of lemma 6 as soon as we show that
+                                 N
+                  N (Mα ) ⊃ ∩ Mj                                                             (8)
+                               j =0
+
+for some finite N. To see this, fix one (compact) M0 ∈ M that carries α and note that
+                  M0 \Mα = M0 \(              ∩         M)
+                                           M∈M
+                                          M carries α
+
+                           =          ∪       (M0 \M)
+                                M∈M
+                               M carries α
+Notions of support for far fields                                                            1279
+
+so that
+                   M0 \N (Mα ) ⊂                 ∪    (M0 \M)                                (9)
+                                             M∈M
+                                           M carries α.
+
+The set on the left-hand side of (9) is compact and covered by the open sets on the right-hand
+side, so a finite sub-cover {Mj }N
+                                 j =1 suffices, i.e.
+                                            N
+                   M0 \N (Mα ) ⊂ ∪ (M0 \Mj )
+                                           j =1
+
+and therefore
+                                                  N
+                   N (Mα ) ∩ M0 ⊃                ∩ Mj ∩ M 0
+                                                j =1
+                                     N
+                   N (Mα ) ⊃ ∩ Mj
+                                    j =0
+
+which establishes (8) and completes the proof.                                                 
+
+2.3. Far field support classes
+We recall two definitions and make a new one.
+
+Definition 10. A set S is p-star shaped if the line segment connecting p and any s ∈ S
+belongs to S.
+
+Definition 11. A set K is convex if it is p-star shaped for every p ∈ K.
+
+Definition 12. A set W is a union of well-separated convex sets (UWSCS) if
+  1. W is the disjoint union of closed convex sets.
+  2. The distance between any connected component A of W and W \A is strictly greater than
+     the diameter of A.
+
+Lemma 13. A compact UWSCS has only finitely many connected components.
+
+Proof. Suppose W contains infinitely many connected (closed convex) components, choose
+xi ∈ Bi , they converge to some x∗ because W is compact. The distance between the connected
+component of W containing x∗ and the rest of W is zero, so that component cannot be well
+separated.                                                                               
+
+Theorem 14. The following classes of subsets of Rn are far field support classes. That is,
+they satisfy the requirements in definition 7.
+  1. compact convex sets;
+  2. compact p-star shaped sets;
+  3. compact unions of well-separated convex sets.
+
+Proof. We shall prove each of the required properties 1 through 3 for each of the three classes.
+(a) M is closed under intersection. That the intersection of compact sets is compact, the
+intersection of convex sets is convex, and the intersection of p-star shaped sets is p-star shaped
+is immediate. That the intersection of UWSC sets is UWSC requires a short proof. Let Wα be
+UWSC sets and
+                   W = ∩ Wα .
+1280                                                                                   J Sylvester
+
+                                                                                            p
+Let p ∈ W and let B p denote the maximal connected component of W containing p and Bα the
+                                                                 p
+corresponding components of the Wα . Now Bp must be a subset of Bα for every α—otherwise
+                                  p                                                  p
+it would be disconnected. Each Bα is compact and convex, so the intersection of the Bα is
+compact and convex, hence connected. Thus we conclude that
+               Bp = ∩ Bpα
+                      α
+
+and hence is both compact and convex. Now intersection decreases diameters, i.e.
+               diam(Bp ) ⩽ diam Bpα
+and increases the distances between components. To see the latter, let p ∈ Bp and q ∈ Bq . If
+Bp and Bq are different components, then Bpα and Bqα are different for at least one α, so
+
+               dist(p, q) > min diam Bpα , diam Bqα
+                          ⩾ min(diam(Bp ), diam(Bq ))
+which shows that Bp and Bq are well separated, completing the proof that W is UWSCS.
+(b) Rn \M is connected. The complement of a convex or a p-star shaped set is homeomorphic
+to the complement of a point, which is certainly connected. The homeomorphism is just
+a stretching of the radial coordinate of spherical coordinates based at p. Similarly, the
+complement of a disjoint union of finitely many compact convex sets is homeomorphic to the
+complement of finitely many points, so it is also connected.
+(c) Rn \M1 ∪ M2 is connected. The union of p-star shaped sets is again p-star shaped, and the
+union of two convex sets is either disjoint or star shaped about any point in the intersection,
+so property (c) for the convex and p-star shaped classes follows from what we have already
+proved in (b).
+     For the class of compact UWSC sets, we first observe that the connected components of
+M1 ∪ M2 are unions of the finitely many (compact convex) connected components of M1 and
+M2 . That is, if C denotes one connected component of M1 ∪ M2 , then
+                       N1        j       N2
+               C=         ∪ M1 ∪         ∪ M2k .                                            (10)
+                      j =1               k=1
+
+From among these components of M1 and M2 , choose one with largest diameter d, say M11 .
+                                                 j
+Now the distance between M11 and any other M1 is strictly greater than d, and the diameters
+                 k
+of each of the M2 is less than or equal to d, so M11 can be the only M1 component contained
+in C. Thus (10) actually reads
+                            N2
+               C = M11 ∪ M2k .
+                          k=1
+
+Recall that the M2k are disjoint. Each of the intersections M11 ∩ M2k is nonempty, convex and
+disjoint. We illustrate this in figure 1.
+     Because each M2k is star shaped about  any kpoint pk in M1 ∩ M2 it is possible to construct
+                                                               1    k
+
+a homeomorphism from R \C to R C\M2 by just deforming the radial coordinate in
+                              n          n
+
+spherical coordinates based at pk . If we do this for each k we construct a homeomorphism to
+Rn \M11 . In addition, we can construct this homeomorphism so that it is the identity outside
+an arbitrary open neighbourhood of C. Therefore, we can find a homeomorphism, h,
+                                     h
+               Rn \(M1 ∪ M2 ) −→ Rn \ ∪ Cl
+Notions of support for far fields                                                                              1281
+
+                             M21
+
+
+                                                   M22
+
+
+
+                                                          M11
+
+
+
+
+                                                                      M23
+
+                   Figure 1. A component in the union of two UWSCS.
+
+
+
+where the Cl are disjoint convex and compact (each Cl is either an M1k or an M2k ). We showed
+in the proof of property (b) that Rn \ ∪ Cl is connected, so we may conclude that Rn \(M1 ∪ M2 )
+is connected as well.
+     This completes the proof of the theorem.                                                
+
+3. Carriers, minimal carriers and supports
+
+The more restrictive a class of sets we consider, the less we learn about the source. The class
+of UWSC sets is bigger than the class of convex sets, so we learn more about a source by
+finding the UWSC-support of its far field than by finding the convex-support of its far field.
+We would learn still more if we could work in the class of closed bounded sets, the class closed
+bounded sets with connected complements, or even the class of compact unions of disjoint
+convex sets.
+      In this section, we will illustrate that this is not possible by constructing far fields which
+are carried by two different sets in these classes but not by their intersection—for the last class
+we only prove this in dimension two. To accomplish this, we need a way to show that some
+far fields cannot be carried by sets which are too small. We introduce the notion of a minimal
+carrier3 for this purpose.
+Definition 15. A set is a minimal carrier for a far field α if it carries α and no proper subset
+of carries α. We say that ∈ M is an M-minimal carrier if no proper subset of in the
+class M also carries α.
+     A restatement of definition 8 is
+Definition 16. The M-support of a far field is the unique M-minimal carrier of that far field.
+    The following theorem shows that minimal carriers must be small. Roughly speaking,
+these are the sets that support the distributional sources which arise in the theory of single and
+double layer potentials.
+3 Both the notion of carrier and minimal carrier appear in the study of bounded linear functionals on spaces of
+
+holomorphic functions of several complex variables [7]. It turns out that it is impossible to define even the convex
+support of such a functional. Although we have not done so, it is possible to pursue that analogy here. One can
+identify every far field with a unique linear functional on the space of free solutions.
+1282                                                                                         J Sylvester
+
+Theorem 17. Suppose that a far field is carried by a compact set , then it is also carried by
+∂ . In fact, it is carried by the subset of ∂ that is the boundary of the unbounded component
+of Rn \ .
+
+Proof. Without loss of generality, we can assume that Rn \ is connected, since we can
+replace with the complement of the unbounded component of its complement (i.e. fill in the
+bounded holes). Let u be the free field on Rn \ guaranteed by lemma 5, let α be its far field,
+and let  > 0. Because u is in L1loc (Rn \ ), we may define the distribution ω by
+                          
+               ω , φ =            (P φ)u.                                             (11)
+                               Rn \N ( )
+
+        Because P u = 0 on Rn \N ( ) we see that ω is supported in ∂N  ( ) and that the L1loc
+field
+                         
+                          0 x ∈ N ( )
+                   v :=
+                           u x ∈ Rn \N ( )
+satisfies
+                   P v = ω
+and has far field α. Thus we have produced a source supported in ∂N  ( ), which is a subset
+of N2 (∂ ), proving that ∂ carries α.                                                    
+
+        If ∂   and the field u are smooth, then we may integrate by parts in (11) to see that
+                               
+                                           ∂u    ∂φ
+                   ω , φ =            φ    −u     dS
+                                ∂N  ( )   ∂ν    ∂ν
+and let  → 0 to obtain the source of the classical single and double layer potentials on ∂
+which radiates our far field.
+                          
+                                ∂u      ∂φ
+               ω, φ =       φ    −u        dS.                                         (12)
+                           ∂    ∂ν      ∂ν
+    Single and double layer potentials are fields radiated by distributional sources. We can
+construct these sources from the Cauchy data of any function restricted to a surface, as long as
+both the function and the surface are smooth enough. If S1 is a C 1 surface with boundary and
+                                                                      −3
+u ∈ H 2 + (Rn ) (i.e. H s (Rn ) for some s > 32 ), then CS1 u is an H 2 − (Rn ) distribution defined by
+       3
+
+
+                                
+                                     ∂u      ∂φ
+                  CS1 u, φ =         φ    −u          dS.                                          (13)
+                                 S1    ∂ν      ∂ν
+     When S is the boundary of a bounded open set, and u is a free field in that set, we need
+not require as much smoothness. In the previous proof, even if were not smooth, we could
+have replaced N ( ) with a sequence (not a continuously parameterized family) of sets B
+with smooth boundary that decrease to . In this case, the distributions ω could have been
+represented as sources of single and double layer potentials supported on ∂B 
+                          
+                                   ∂u    ∂φ
+               ω , φ =        φ    −u       dS.
+                           ∂B     ∂ν     ∂ν
+In general, we cannot send  to zero to exhibit a source supported on ∂ that radiates this far
+field. However, if the free field u is in L1 (Rn \ ), then we can let  → 0 in (11) and produce a
+distribution ω supported on ∂ that radiates the far field. Only if both ∂ and u are smoother,
+Notions of support for far fields                                                           1283
+
+can ω be represented as the source of a classical multiple layer potential as in (12). With this
+in mind, we make the following definition.
+
+Definition 18. Suppose that is a bounded open set and that u ∈ L1 ( ) is free (i.e. P u = 0
+in ), then we define C∂ u, the Cauchy data of u on ∂ , to be the distribution
+                           
+               C∂ u, φ = (P φ)u.
+
+     The distribution C∂ u clearly vanishes on any φ supported away from ∂ . If ∂ and u are
+smooth, then C∂ u is exactly the multiple layer source with densities equal to the restrictions
+of u and ∂u
+         ∂ν
+            to ∂ . Even in the absence of additional smoothness, if we choose Bn ⊂ with
+smooth boundary increasing to as n → ∞,
+                                  
+                                           ∂u     ∂φ
+                C∂ u, φ = lim          φ    −u       dS.
+                             n→∞ ∂B
+                                      n
+                                           ∂ν     ∂ν
+     This natural extension of the definition of Cauchy data allows us to make a precise
+statement about non-radiating sources.
+
+Theorem 19. Suppose that ω ∈ H −2+ (Rn ), and that supp ω is compact and has measure zero,
+then
+                       ω is a non-radiating source
+                                           ⇐⇒
+                   supp(ω) is the boundary of a bounded open set B
+                                           and
+                           ω = C∂B u with u free (P u = 0) in B.
+
+Proof. Because the support of ω is a compact set,
+                   Rn \supp ω = B ∪ U
+with B representing the union of the open-bounded components of Rn \supp ω and U
+representing the unbounded component. Because ω ∈ H −2+ (Rn ), u ∈ H 0+ (Rn ) ⊂ L1loc ,
+so that
+                                           
+               ω, φ =   (P φ)u = (P φ)u + (P φ)u.
+                                    Rn       B           U
+If ω is non-radiating, u is identically zero in U, so the second term is zero, and the first term
+is exactly C∂B u.
+     Conversely, if ω = C∂B u with P u = 0 in B, then
+                     
+                       u x∈B
+                w=
+                       0 x ∈ Rn \B
+satisfies
+                   Pw = ω
+and has zero far field, proving that ω is non-radiating.                                      
+
+    The previous theorem told us that the compact measure zero supports of non-radiating
+sources were boundaries of bounded open sets. The next theorem tells us that the compact
+measure zero supports that do not contain such a boundary are minimal carriers.
+1284                                                                                    J Sylvester
+
+Theorem 20. Suppose that ω ∈ H −2+ (Rn ), supp ω is compact and has measure zero, and
+Rn \supp ω has no bounded component. Then supp ω is a minimal carrier for the far field
+radiated by ω and ω is the only distribution supported on this set that radiates that far field.
+
+Proof. Suppose that a compact subset of supp ω, denoted by S1 , carries the same far field.
+Rn \S1 is connected, so, according to lemma 5, there is a field u1 which is free (P u1 = 0)
+on Rn \S1 . Unique continuation guarantees that this field agrees with the field u ∈ L1loc (Rn )
+radiated by ω on Rn \supp ω. Thus
+                                     
+               ω, φ =     (P φ)u =     (P φ)u1                                            (14)
+                           Rn                 Rn
+                           
+                       =            (P φ)u1                                                  (15)
+                           Rn \S1
+
+
+which shows that supp ω is contained in S1 . But we began with the hypothesis that S1 ⊂ supp ω,
+so the two sets must be equal. Finally, note that (15) gives a formula for ω that depends only
+on the unique continuation of the far field, proving that ω is unique.                       
+
+Corollary 21. Let v be free in Rn and let S1 and S2 be two smooth surfaces with boundary
+that satisfy
+ 1. Rn \S1 and Rn \S2 are connected;
+ 2. S1 ∪ S2 is the boundary of a bounded open set;
+then CS1 v and −CS2 v radiate the same far field and both S1 and S2 are minimal carriers for
+that far field.
+
+Proof. Because v, S1 and S2 are smooth, formula (13) shows us that the distributions CS1 v
+and −CS2 v are in H −3/2 (Rn ), so we may apply theorem 20 to conclude that each surface is a
+minimal carrier and theorem 19 to conclude that
+               CS1 v + CS2 v = CS1 ∪ S2 v
+is non-radiating, and therefore that CS1 v and −CS2 v radiate the same far field.               
+
+Corollary 22. The class of compact sets (with connected complements) is not a support class
+for far fields. In R2 , compact unions of disjoint convex sets are not a support class.
+
+Proof. Recall that within a support class M, there can be at most one minimal carrier (that
+carrier is the M-support of the far field) for any far field. According to corollary 21, a support
+class cannot contain two distinct sets of measure zero whose union is a boundary. If it does,
+then the Cauchy data of any free solution (e.g. v = eikθ·x ) on those sets provide distinct
+minimal carriers of the same field.
+     The class of compact sets (with connected complements) certainly contains two
+hemispheres. In R2 , we may choose S1 to be the two vertical sides of a rectangle and S2
+to be the two horizontal sides of the same rectangle. Both are compact disjoint unions of
+convex sets, and their union is the boundary of the interior of the rectangle.                  
+
+    It is worth remarking that at most one of S1 and S2 , in the previous proof, is a well-
+separated union of convex sets. If the rectangle is not a square, then the two shorter sides are
+well separated but the longer ones are not. If the rectangle is a square, then neither S1 nor S2
+is well separated.
+Notions of support for far fields                                                               1285
+
+    We emphasize that we have only shown that disjoint unions of convex sets cannot provide
+an adequate notion of far field support in R2 . It appears that, in R3 , it is not possible to find a
+boundary that is the union of two disjoint unions of convex sets.
+
+
+4. Generalizations
+
+The analysis and the conclusions in section 2 do not depend on the wave nature of the solutions
+to the Helmholtz equation, or the details of the behaviour or the far field as described in (2).
+We could replace the Helmholtz equation by any differential equation or system for which
+the unique continuation principle holds, and the far field by a set of data which uniquely
+determines a solution to the free equation (P (x, D)u = 0) on an open set. We will list a few
+examples below. In each case the first line is the partial differential equation and the second
+the measured data.
+
+  1. The gravitational far field inverse source problem:
+
+                         u = f in R3
+                             ∞
+                         u∼     an r |n| Yn ()
+                               n=−∞
+
+     where the Yn are spherical harmonics.
+  2. A near field inverse source problem in a bounded domain D, with smooth boundary:
+
+                         ( + k 2 )u = f    in D
+                                               
+                                           ∂u 
+                         u|D = α                 = β.                                           (16)
+                                           ∂ν D
+
+  3. The inhomogeneous Cauchy–Riemann equations in R2 :
+                                             ∞
+                                              an
+                         ∂u = f        u∼                .
+                                              n=1
+                                                    zn
+
+     In each case, it is possible to associate a smallest convex set, a smallest UWSC set,
+and a smallest set that is star shaped about p with the measured data. In each case the data
+are somewhat different. The correct Hilbert spaces describing the sources f , and the fields
+u are different. These differences would undoubtedly be important in any reconstruction, but
+in the issue we treat here—the fact that certain notions of support of the measured data make
+sense and others do not—these differences are not relevant.
+     In the following paragraphs, we indicate how to modify the previous definitions, which
+were specific to the Helmholtz equation, in a way that the concepts in section 2 will apply to
+other equations defined on an open domain D. We have structured the proofs in section 2 in
+such a way, that, together with the definitions below, they would suffice to prove an abstract
+theorem analogous to theorem 14. Our goal, however, is not to prove a general theorem,
+but simply to convince the reader that it is possible to apply these concepts in other inverse
+problems, should the need arise.
+     We start with an open domain D on which our sources and fields will be defined (e.g.
+Rn if our data are asymptotic far fields or a bounded domain if our data are to be Cauchy
+data on ∂D). We let P (x, D) denote a differential operator for which the unique continuation
+principle holds (e.g. a uniformly elliptic operator). Our sources f will be compactly supported
+1286                                                                                     J Sylvester
+
+distributions in D. We say a field u is radiated by a source f if
+               Pu = f       in D.                                                             (17)
+     If D is Rn , then we say that two solutions to (17) have the same far field if they agree
+outside some ball. Rellich’s lemma tells us that this is the case for two solutions to the
+Helmholtz equation with the same asymptotics. Because P u = 0 outside the compact support
+of f , two fields which have the same Cauchy data on the boundary of a bounded domain D
+will agree on some open neighbourhood of ∂D. To accommodate both situations, we define
+our far field as the germ of a field.
+
+Definition 23. We say that two fields (solutions to (17)) have the same far field if they are
+identical outside some compact subset of D.
+
+Definition 24. Two sources radiate the same far field if there exist fields u1 and u2 satisfying
+               P u1 = f1         P u2 = f2
+which have the same far field.
+
+     Definition 24 should be an equivalence relation; two compactly supported distributions
+are equivalent if there is a far field that both radiate. In particular, f should be equivalent
+to itself. We therefore require the existence of a right fundamental solution in D, that is the
+existence of an operator E, such that, for every source f
+               P Ef = f.
+     However, we do not require in (17), or in definition 24, that u be the unique solution to a
+particular boundary value problem, or that it satisfies a radiation condition. This definition has
+the advantage that it simultaneously applies to far field data and the near-field data described
+in item 2, where we do not have (or need) a natural notion of outgoing solution.
+     For the far-field inverse source problem for the Helmholtz equation, we did require that
+u be the unique outgoing solution. We did this because the outgoing field is the physically
+relevant solution, the one that is genuinely radiated by a time harmonic electro-magnetic or
+acoustic source. However, our mathematical analysis would have been identical if we had not.
+Every L2−δ solution to (1) has asymptotics (2), and can be uniquely represented as the sum of
+an outgoing wave and a free field (also called an incident wave). A free field solves
+               ( + k 2 )u = 0
+and has asymptotics of the form
+                     eikr           e−ikr
+               u∼     n−1 α() +     n−1 iα(−).
+                      r 2           r 2
+Therefore, if two fields have the same far field, they have the same incident far field and
+the same outgoing far field. Thus, for the Helmholtz equation, two sources radiate the same
+outgoing far field if and only if every field radiated by one source is also radiated by the other.
+     Finally, we generalize our definition of unbounded and bounded open subsets of a domain
+D, just as we did far fields.
+
+Definition 25. An open set in D is unbounded if it intersects the complement of every compact
+subset of D.
+
+Definition 26. Let O ⊂ D be an open set and O ∞ denote the unbounded connected
+components of O. We say that O has no bounded connected component if O = O ∞ .
+Notions of support for far fields                                                                            1287
+
+    If D is connected, then the complement of a compact set has only one unbounded
+component. If D is Rn , then O ∞ is exactly what it was before. If D is a bounded domain,
+O ∞ is the union of open components which intersect every neighbourhood of ∂D.
+
+
+5. Conclusions
+
+We have defined the UWSC-support of a far field. It carries a far field and must be a subset
+of the UWSC-hull of the support of any source that radiates that field. This is a very general
+notion. In particular it is not wavelength dependent. We have not proposed any algorithm
+to compute the UWSC-support. The articles [13, 14] have illustrated that it is possible to
+compute the convex scattering support. Computations in [2, 3] show that very small and very
+well separated sources can be effectively computed from far field data. We consider the task
+of understanding the relationship between wavelength, size and separation that is necessary to
+produce a stable algorithm an important task, but one which we have not undertaken here.
+     We have discussed only the inverse source problem, not the inverse scattering problem,
+which is the one considered in [2, 3, 5, 11]. The inverse source problem is linear, which
+makes our analysis simpler and more complete. The Born, or linear, approximation to the
+inverse scattering problem is an inverse source problem, so our results apply directly to that.
+In [6, 12, 13], we applied the notion of convex scattering support to inverse scattering problems.
+We expect similar applications of the UWSC-support, and we intend to address this in future
+work. We have not touched on the issue of how to incorporate a priori information about the
+source or scatterer.
+     In R2 , we have argued convincingly that we need both convexity and the well-separated
+property in order to unambiguously define the support of a far field. In three (or more)
+dimensions, we have made an equally strong case for convexity, but the necessity of the
+well-separated condition is not apparent.
+
+
+Acknowledgments
+
+The research was supported by NSF grant DMS-0355455 and ONR grant N00014-05-1-0716.
+
+
+References
+
+ [1] Agmon S 1975 Spectral properties of Schrödinger operators and scattering theory Ann. Scuola Norm. Sup. Pisa
+        Cl. Sci. 2 151–218
+ [2] Ammari H, Iakovleva E and Kang H 2005 Reconstruction of a small inclusion in a two-dimensional open
+        waveguide Ammari SIAM J. Appl. Math. 65 2107–27 (electronic)
+ [3] Brühl M, Hanke M and Vogelius M S 2003 A direct impedance tomography algorithm for locating small
+        inhomogeneities Brühl Numer. Math. 93 635–54
+ [4] Colton D and Kress R 1998 Inverse Acoustic and Electromagnetic Scattering Theory (Berlin: Springer)
+ [5] Devaney A, Super-resolution processing of multi-static data using time reversal and music J. Acoust. Soc. Am.
+        at press
+ [6] Haddar H, Kusiak S and Sylvester J 2006 The convex back-scattering support SIAM J. Appl. Math. 66 591–615
+ [7] Hörmander L 1994 Notions of convexity Progress in Mathematics vol 127 (Boston, MA: Birkhäuser)
+ [8] Isakov V 1990 Inverse source problems Mathematical Surveys and Monographs vol 34 (Providence, RI:
+        American Mathematical Society)
+ [9] Jerison D and Kenig C E 1985 Unique continuation and the absence of positive eigenvalues for schrödinger
+        operators Ann. Math. 121 463–94
+[10] Kenig C, Ruiz A and Sogge C D 1987 Uniform Sobolev inequalities and unique continuation for second order
+        constant coefficient differential operators Duke Math. J. 55 329–47
+1288                                                                                               J Sylvester
+
+[11] Kirsch A 2002 The MUSIC algorithm and the factorization method in inverse scattering theory for
+        inhomogeneous media Inverse Problems 18 1025–40
+[12] Kusiak S and Sylvester J 2003 The scattering support Commun. Pure Appl. Math. 56 1525–48
+[13] Kusiak S and Sylvester J 2005 The convex scattering support in a background medium SIAM J. Math. Anal.
+         36 1142–8
+[14] Potthast R, Sylvester J and Kusiak S 2003 A ‘range test’ for determining scatterers with unknown physical
+        properties Inverse Problems 19 533–47
+[15] Taylor M E 1996 Partial Differential Equations II: Qualitative Studies of Linear Equations (Applied
+        Mathematical Sciences number 116) (Berlin: Springer)
+

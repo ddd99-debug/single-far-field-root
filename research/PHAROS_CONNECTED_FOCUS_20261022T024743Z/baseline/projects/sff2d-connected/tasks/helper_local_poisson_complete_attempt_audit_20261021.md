@@ -1,0 +1,11 @@
+# sub5 — complete independent audit of the local Poisson attempt
+
+Continue in the SAME native home after completed frozen_airy_poisson_plan_audit.md, which main fully read. Preserve all prior reports. Read fixed PROBLEM/current GUIDANCE. Advice only, no gate or proof ownership.
+
+Read ALL1014lines of workers/max3/drafts/W_local_plane_poisson_probe.md (SHA20579bf8f995abe63d4b5d4f910ac1014d51a19653af820d94cf0470d396059e), full report worker_report/max3/20261021T181045Z.md and actual GM1b1f67eb44d4a84c. Bind repeated body rather than claiming separate evidence. Audit the concrete construction, especially frozen actual-plane existence and full-half-line extraction, §5 forced resolvent symbolic closure, polynomial/normal decay bounds, finite transport, exact-metric weighted residual/lift/cutoff and full field-gradient overlap. Decide whether the stated ID_J selector is the ONLY remaining substantive gap or whether an earlier concrete estimate fails. Check your prior plan hazards against what the author actually proved; do not repeat a resolved hazard as still missing.
+
+Max3 independently owns the next actual ER/DGS finite-jet selector proof. Do not duplicate that derivation; you inspect the already frozen construction and the validity of its claimed sufficient repair. A partial attempt can contain useful correct mechanisms; neither its incompleteness nor positive leading coefficient justifies a blanket verdict. Identify exact formulas, repairable constants/function-space issues and implications for the same complete consumer. No need to recompute energy inverse or read all unrelated facts.
+
+Read precise native0cd/4a/51d/16c scopes and primary papers only where the actual candidate calls them. R009/R017 original source/covariance and C093–C095 same-plane realization/full-feedback/joint closure remain the positive baseline, as in your previous maps; no corpus reproof, 3D import or physical construction. Max endpointadoption/max2compactgate/sub4effectiveaction/sub2global complex observation are separate.
+
+Write project-root literature/notes/local_poisson_complete_attempt_audit.md, with complete reading/version/binding ledger. No GM/fact edits, worker-local memory, computation, new actor, assignment, Goal/model/account change or external messages. Stop at this bounded full audit.

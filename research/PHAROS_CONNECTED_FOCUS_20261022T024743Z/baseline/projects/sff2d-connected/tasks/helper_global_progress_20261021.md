@@ -1,0 +1,26 @@
+# sub2 — independent global mathematical assessment and next architecture
+
+Native advisory helper, project /home/ddd/src/Pharos/runtime/projects/sff2d-connected. Read fixed PROBLEM.md and current GUIDANCE. Your shape_transfer_range_feasibility.md has been read in full; no worker will be assigned merely to package its adjoint/Green algebra. Use this natural boundary for a genuinely global assessment. No actors, facts, computation, original physical construction, or outside-project access. Do not change ROUTES or worker TASKs.
+
+Apply the project's assessing-genuine-mathematical-progress skill: assess the actual mathematical movement over the last two hours, preserving reliable earlier routes and trusted history. Main needs independent criticism of its judgment, not an endorsement. Latest complete checkpoint is checkpoints/sff2d-connected_2610211249.md; ROUTES contains newer dated entries if any. Read exact relevant accepted statements and completed worker reports, not worker-local memory or hundreds of raw facts.
+
+## Concrete questions
+
+1. Which current frontier has genuinely become easier, and which remains essentially the original source-exclusion problem? Grade W/M/O/I and the retained H/T/P/A/S/Q/G mechanisms with explicit evidence. Distinguish a useful auxiliary countertest from a reduction of uniqueness. State whether the present 1W worker+2 distinct M workers, 3 distinct helpers is justified by the new C005 primary interface, or likely to produce only technical facts with no outlet.
+2. Identify at most ONE materially distinct next architecture or decisive intermediate test worth genuine investigation. It must have an exact source/geometry input, a clear implication toward the fixed target (or a specific route decision), and a first gap not merely renamed uniqueness. Compare it against all already tried mechanisms and the positive C093 benchmark. If no such proposal survives, say so; give the concrete evidence needed to choose among the current obstacles rather than inventing a ceremonial task.
+3. Specifically pressure-test the possibility that C005 singular balance plus the existing complete-source zero relations yields a new useful analytic class or topological restriction BEYOND the conditional factorization note. Do not duplicate the worker's proof or max2's moment. If the terminal remains unpaid C010 correlation, explain whether another old positive mechanism could combine with it at a precise step. The source-coverage helper separately checks missing planar history, so use its existing mapped baseline rather than rereading all rounds.
+
+## Materials / current evidence
+
+- Four native facts: f6548348a72fbee7 exact actual-source pressure reduction;20f9e688b3a33c06 zero-row-matched negative finite weight;0535d8ff0f63926f exact positive pressure on EVERY preassigned compact rescaled-weight window (family may depend on window);d485c004149d13c6 actual finite-atomic multiwave singular matching kernel with trivial L2 kernel. Read statements and only proof portions necessary to assess mechanism. Original target is open.
+- Full completed worker_report/max/20261021T123529Z.md: joint-weight/anomaly candidate and exact quantitative two-phase shadow-cap gap, no S_W conclusion. Existing task continues, sub3 obtains primary both-creeping-path relative-error sources.
+- Full worker_report/max2/20261021T123300Z.md: complete but UNVERIFIED entire cosh-square-root majorant, exact original-cover escape remainder, conditional weighted entropy; no half-moment. Queued next review at report boundary.
+- worker_report/max3/20261021T124250Z.md: accepted O and remaining corrected delta/time-reversal interface. Now actually assigned tasks/max3_singular_balance_next_20261021.md, old C005 plus relative-Poisson/JP2004 all-singular balance, no verification permission.
+- singular_source_balance_architecture.md and common_factor_downstream_audit.md: precise new primary interface, still unproved; common factor can persist, ratio on S conditionally N+ with inverse, H1 equivalent to existing half-moment, C009/C010 and full deck periods retained.
+- history_r017_interfaces.md, m_boundary_control_audit.md, c093_c095_positive_interfaces.md, your completed I/shape notes, crossweight_source_feasibility.md. Complete reviewed history is high-confidence baseline, not false because unregistered. Missing native IDs do not justify corpus reproof.
+
+## Constraints and output
+
+No added data/frequency/convexity/analyticity/symmetry/nonresonance in the target. No equal-data path, automatic physical eigenfunction angular regularity, dropped response, incomplete comparison cell or source truncation. Do not reopen the human-closed original physical counterexample/root search. Auxiliary mathematical counterpressure is permitted as advice only; any theorem needs a later worker gate.
+
+Write literature/notes/global_architecture_assessment_20261021.md, preferably compact: evidence-based grades, strongest critique of current allocation, one precise new proposal if credible and why it is not repetition, exact first unpaid arrow/revisit conditions. Reuse completed primary readings; search narrowly only when a new idea truly needs an original theorem. Report what was actually read. Main makes the final allocation. Omit project argument from pinned MCP.

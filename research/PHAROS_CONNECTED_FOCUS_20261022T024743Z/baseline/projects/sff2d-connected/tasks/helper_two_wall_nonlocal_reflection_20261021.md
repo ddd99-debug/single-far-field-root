@@ -1,0 +1,27 @@
+# sub2 — complete nonlocal reflection across actual analytic zero walls
+
+Continue SAME native helper home after the completed conformal/Faber screen. Main read your entire247-line report and retained its three positive mechanisms and exact missing input conditions. Read fixed PROBLEM/currentGUIDANCE. No additional actor, native proof or gate. This is a bounded PRIMARY mechanism investigation, not a standing route or a request to prove uniqueness.
+
+## Specific question
+
+Does the exact nonlocal reflection formula for TWO-DIMENSIONAL Helmholtz solutions across a real-analytic zero arc have a compositional/global continuation consequence that constrains the SAME original unit-plane-plus-outgoing field at a second complete zero wall? The intended new issue is the composition and its full source-history term, not the already known local reflection formula, analyticity of an outer zero wall, or Schwarz singularity propagation. Seek a precise primary result or a clearly specified new mechanism; return at most one bounded first probe or an honest zero.
+
+First read the actual reflection content in SURVEY and literature/notes/m_boundary_control_audit.md, local_continuation_global_consumer_audit.md, r002_focal_schwarz_source_transfer_audit.md and physical_oval_normalization_topology_audit.md, taking only needed sections and recording scope. Determine what has already been read before downloading. Savina-type nonlocal reflection retains an integral involving a Riemann function/full field; it is not odd reflection. Two compositions may retain both path-dependent integrals and source terms. If a primary formula is usable, read its carrying derivation, domains and branch conditions, not only its statement.
+
+## Legal original entrance and decisive checks
+
+For a strictly nested hypothetical original pair the outer zero wall lies in the actual analytic fluid field and has the reviewed R013 analytic/common-germ properties. The inner physical wall is only C-infinity in the original problem; do not assume its analytic continuation. State explicitly whether the suggested mechanism requires two analytic walls, a compact accessible continuation domain, or another hypothesis unavailable here. General nonnested geometry must retain R001 full cells and hidden fluid; no Rellich equality is supplied in hidden components.
+
+The original field is p+s with fixed k,d, p=exp(ik d.x), outgoing s. Reflection must act on both pieces together, with the correct 2D Hankel/source normalization. An interior reflected germ does not inherit outgoing radiation. A loop in the real physical domain is not automatically a return on the radial logarithmic cover. If a composition is cast as a monodromy or compact operator, identify the actual domain and source normalization; a fixed point equation equivalent to the original matching is not by itself a reduced difficulty.
+
+## Positive history and nearest stopped attempts
+
+Reviewed R001–R017 are high-confidence at exact scopes. R007/R008 already give qualified original mixed collars and some local analytic continuation, plus bounded canonical log on every finite two-coordinate base. These do not remove ordinary Mixed or full nonlocal compensation. R002's ellipse focal/incoming Hardy mechanism, M007/M010 rational cases and the exact legal incoming cancellation are retained. Martin2012 generic singularity results cannot be applied to the special actual source without a noncancellation argument. R013 finite actual fibers and common-germ rigidity do not supply a path joining distinct walls. Read c093_c095_positive_interfaces.md: local analytic input freedom and full actual source feedback must be retained, not excluded by the name of a reflection method. No 3D theorem becomes planar.
+
+Native62d3bf00a06845a8 and45afb76ace565c1e supply full actual-source entrance and zero singular coordinate-log loss, but not proper projections, absent sheets or moment bounds. Fetch statements if used. Natived485c004149d13c6 is a finite REAL multiwave zero-loop countertest of source-blind reflection obstructions, not a single complex plane counterexample. Do not re-prove finite-fiber/envelope selection, old source-line Calderon characterization, Vekua/plane-seed factorization, or general moment bounds.
+
+## Output and siblings
+
+Write /home/ddd/src/Pharos/runtime/projects/sff2d-connected/literature/notes/two_wall_nonlocal_reflection_composition_screen.md. Include exact primary versions/actual read sections, retained nonlocal terms, a side-by-side comparison with the nearest old failure, original-source entry, first finite unpaid step and downstream consequence. If only conditional tooling is obtained, identify the precise additional hypothesis and preserve the useful mechanism without labeling it an original-target proof.
+
+Max3 alone owns final whole W gate; max2 now makes a first actual mixed-end half-moment probe, complemented by sub5's narrowing-tract primary screen. Sub4 investigates Cauchy-data/Maslov fixed-source intersections. Sub1's global architecture audit is completing. Do not duplicate these, launch actors, assign workers, edit GM/facts, read others' local memories, change Goal/models/accounts or publish outward. No mathematics computation. Public primary-source searches only; no private content uploaded. Project/allowed deployment tree only. Preserve earlier reports and end this bounded task when its reading/synthesis is complete.

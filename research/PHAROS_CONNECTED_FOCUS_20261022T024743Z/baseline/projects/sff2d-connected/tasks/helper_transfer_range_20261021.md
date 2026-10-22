@@ -1,0 +1,21 @@
+# sub2 follow-up — full-source shape-transfer range, feasibility only
+
+Continue in project root /home/ddd/src/Pharos/runtime/projects/sff2d-connected. Read unchanged PROBLEM.md and current GUIDANCE. Native advisory helper only: no workers/helpers, computation, fact submission, physical counterexample construction, or other-project access. Your completed isofield_global_architecture.md has been read by main.
+
+## Question
+
+Assess the mechanism of your proposed full-wall real-linear transfer operator C h = Im(conj(q_Omega) v_h|Sigma), with v_h the actual outgoing shape-derivative field from real inner normal displacement h and boundary value -h q_D. Under an actual strictly nested equal-data pair at original k,d,p, can one expect C not identically zero, and what precise full-source input would prove or refute that? Go beyond restating the formula: identify a controllability/reciprocity/Runge or Green-kernel mechanism and its exact applicability. Do not present a new theorem as established; this is an architecture audit preparing a worker statement only if the mechanism survives.
+
+Check first whether C identically zero is already ruled out or allowed by the exact R017 normal-image/rank and source-response results. The existing common-translation kernel is paid and must remain; we ask nonzero operator, not injectivity. Preserve every zero of q_D,q_Omega. The real input h times the fixed complex q_D is not arbitrary complex boundary control. A complex Runge theorem cannot be used without proving the needed real-phase density. No extra incident waves or measured Green kernel are available as data; auxiliary mathematical Green functions are allowed if their use preserves the fixed-source target.
+
+Main's concern: proving absence of a C1 all-neighborhood matching section would invalidate one unproved covering architecture but still permit a second isolated root. Give a precise downstream gain and do not call a conditional obstruction a reduction of the uniqueness problem. If your audit finds no nontrivial route beyond the old full-source constraint, report this promptly and specify a genuinely different mechanism worth revisiting; do not recommend a worker merely to reprove shape differentiability.
+
+## Reuse and nonduplication
+
+- R013 MAIN002 §§2–7 and independent §9, actual R1/R2 reviews at the fixed source commits in your ledger: finite actual fiber, directed-germ uniqueness, minimal not least member, and automatic full-source consistency of any legal enclosing zero loop. These remain high-confidence baseline, not a fresh proof assignment.
+- R017 full normal-source image at arbitrary multiplicity, constrained rank-two isometry conclusion and historical failed frozen-source detuning: literature/notes/history_r017_interfaces.md. Read only precise relevant original passages not already read; give their paths/versions.
+- Kirsch1993 precise real shape-derivative theorem and the dimensional caveat in phase_current_architecture_audit.md; smoothing/injective derivative has no natural bounded inverse. Your covered-space/proper-degree sources are already screened and need not be surveyed again.
+- c093_c095_positive_interfaces.md: a full local-input section plus actual response and joint degree is possible in the historical3D class; do not infer impossibility from a fixed global plane. Identify exactly where one complete planar source boundary adds a restriction. No transfer of a3D counterexample to2D, no dropping finite-real controls or response.
+- max3's candidate d9b40bac07708544/report20261021T122025Z concerns finite atomic multiwave kernels and is not accepted yet. It suggests why incoming angular regularity cannot be assumed; do not duplicate the atomic construction. max3 is being assigned its sole native verification turn. max owns W joint scales; sub3 audits cross-weight defects; max2/sub1 own M moments/singular-boundary sources. Your task is the real shape-transfer mechanism only.
+
+Deliver literature/notes/shape_transfer_range_feasibility.md: short verdict, exact useful/unpaid implication, potential worker probe only with an actual new mechanism, source/dimension checks and reading ledger. All speculative derivations labeled advice. Retain complete reviewed history and do not reprove it merely for registration.

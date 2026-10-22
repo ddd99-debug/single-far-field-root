@@ -1,0 +1,27 @@
+# U2 — exact-original-source jump/period consumer after native64f1
+
+You occupy the U2 share released by max4's naturally stoppedround4. Main read its entire91-line report230611Z, wholeacceptedstatement, verdict andexplicitRELEASE23:06:11. No extraactor/gate. CurrentfixedPROBLEM/GUIDANCE/3C+3U apply; originalk,d, coefficient-onep, wholefarfield andconnectedgeometryunchanged. NativegateisfreebutNOTgrantedtothistask. This isUniquenessmechanismadvice, neveroriginalcounterexampleconstruction.
+
+## New paid input and actual question
+
+Native64f1f0a8e3cfe9d0, solepredecessor1a8e9272aeee0a0b, nowproves theCOMPLETEactualmodified-input sourcecomponent: p+h withnonzerofiniteincomingh, fullnormalizedannulusA_Q, allcoordinates/Rbounded, allfinitecoordinate/logmoments/fullGreenareas, zeroHerglotzsingularloss, eachMixedmass1/2. Wholeoriginal-source/conjugate/log/arcterms, nonzeroH/determinant andexactpointpolecompensation arepaid. h(0)=-i exp(i chi)H0(a)/epsilon!=0. Productmapproper, coordinateprojectionsnonproper. Optionaloptical/periodidentitiesinhelperadvicewereNOTincludedintheacceptedtheorem. This isnotanoriginalp counterexample anddoesnotrefutenative62/45. Readtheacceptedstatement, notthe742-lineproofagain.
+
+Native62d3bf00a06845a8 gives the GENERALoriginalp selectedsourcecomponentS,R,actualdiskcoverandendpointmeasuremu, withfullsourcejumps andMixedfaces. Native45afb76ace565c1e givesoriginalcoordinate-log zero singularloss. Neitherpaysoriginalhalf-momentorzeroMixed. HistoricalR012 suppliesa successfulone-color full-kernelpoint-pole testwithunitoriginalsourcemoment butretainscompletecomplementarycolorcompensation. R005C010 keepsallsourcearcs/endpoints/integers andhas a nonvanishingperiodidentity, notzeroperiod. Fullreviews/mapsinliterature/notes/two_color_native_source_revisit.md, original_surface_weighted_counting_audit.md andplanar_positive_history_coverage.md are theentrypoints. Reviewedhistoryremainshigh-confidence; no corpusreproof.
+
+Investigate ONE focusedprospectiveconsumer: can the two EXACTreciprocalincomingrows p,p^-1 andthefullactualsourcejump relations be organized as a boundaryjump/period problem ontheORIGINALsourcecomponent thatimposes a new source-specific obstruction, beyond the alreadycorrectGreenmean/area identities? A possibleframework is Riemann–Hilbert/additiveCousin orSchottkydouble bookkeeping for the complete source differential and arc jumps. These arecandidate methods, NOTassertedapplicabletheorems. The taskis to determineanactualcarryinginterface, nottorelabeltheexistingcompensationascohomology.
+
+As a calibration, the bilinearHelmholtzform associatedwiththeentiretestp^-1 is
+ omega=(p^-1 U_z-U (p^-1)_z) dz-(p^-1 U_w-U(p^-1)_w) dw.
+Itisclosedwherebothfieldsaredefined; on acontinuedzerocurve itsformalrestrictionis2p^-1U_z dz. Recheck exactsign/branch/scopeagainstR005C010andthecurrentacceptedsourceconventionsbeforeusingit. Itsphysicalperiodis tiedtoactualsource/farfield; itisNOTautomaticallyzerojustbecauseRiscoordinatebounded. Theadvice section_original_surface_countercheck.md§6.3proposesanopticalperiodformula; itremainsADVICEandneedsindependentcheckingifconsumed. Do notspendthetaskmerelyrederivingthatoneidentity.
+
+The genuinelynewdesiredstepwould be an applicablejump/dualityconstraint using EXACTp,p^-1 (or actualfullpointpolemoment) thattheacceptedp+hcomponentfails, andthatcanconstrainactualMixed/periodcompensation. Stateitprecisely, withallsourcearcs, real/complexnormal conventions, arrivalintegers, repeatedsheets andpossibleinfinite-typeS retained. No finitegenus/properprojection/compactdouble/zero-period assumption withoutproof. Test any claimed source-blind sign orvanishing againstnative64f1and the known3Ddisconnectedcounterexamplemechanism; explainwhereactual2Dconnectedwallsand/or exactplaneenters.
+
+If alltheproposedjumpframework doesisrenameC010/R012'sunpaidperiod, saysoandidentifytheexactremainingfunctional, withZEROreadyworkerprobes. If itworks onlyfor a sharplyspecifiedsubclass, saythatandassesswhetherit isalreadyhistorical orwould genuinelyreduceanopenpart. Do notmanufactureanothermomentboundastheconsumer orclaimfailureofgeneralM. AtmostONEnewsmallerworkerproblem, notalistofequivalentrestatements.
+
+## Reading and sibling boundaries
+
+ReadcurrentGUIDANCE,thefullnative64statement,native62statementandtheproofsectionsactuallyusedforjump/periods;native45statementforlimits. Reuseyourinternalnotesfromthisprojectifany. Narrowprimaryliteraturesearch onlyafterstatingthemissingjumpinterface; exacttheoremhypotheses/proofs, notsearchsnippets. SuppliedR005C010/R012precisesources shouldbereadtargetedlywhen needed; filesremaininprojectmaterials. Nootherproject/archive reads. Citeprimarypublicsourceswithoutuploadingprivatemath.
+
+C1sub5exploresoriginaloutgoingglobalbase, C2max3provesactualfinite-treeillumination, C3sub6auditswholeactualreturn, U1sub2auditsnewactualHessian, U3sub1Moutardregularbranchmatching. Do notduplicatethose orspawnahelper. YouroutputisADVICE, notafactandnotanativePASS.
+
+Write literature/notes/exact_source_jump_period_consumer_audit.md: exactreadscope/historydedup, candidatejumpobjectandactualsource-specificcondition, explicitfailureorsmallerconsumer, atmostoneprobeorzero. No mathcomputationexpected; ifneededframeitformain todelegateONLYpharoscomputeDEFAULTwithscripts/outputcomputation/. No fact_submit/sharedstore/main/authormanuscript/workerprivatememory changes,noextraactors/gate/externalmessages/publication/model/account/Goalchanges. Finishthisboundedreviewnaturally.

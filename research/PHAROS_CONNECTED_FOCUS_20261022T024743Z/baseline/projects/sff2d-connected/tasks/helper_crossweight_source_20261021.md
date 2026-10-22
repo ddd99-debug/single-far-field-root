@@ -1,0 +1,21 @@
+# sub3 follow-up — source-sensitive cross-weight feasibility
+
+You are an advisory native helper in the same project, not an evidentiary worker. Work in project root /home/ddd/src/Pharos/runtime/projects/sff2d-connected. Read fixed PROBLEM.md and current expert_guidance/GUIDANCE.md. Do not spawn actors, submit facts, run computation, construct an original physical counterexample or modify worker tasks. Six research slots are already allocated.
+
+Main has read your completed literature/notes/weight_transform_architecture.md. Its signed cumulative matrix Laplace-order distinction is useful: neither ordinary positivity nor analyticity gives cross-weight Hankel positivity. The proposed Gram lift includes the actual mass and skew current; it is not the Hankel kernel of L alone. Keep that distinction and every outer-response correction.
+
+## One bounded architectural question
+
+Does the proposed two-weight/two-phase block supply a genuinely stronger, source-sensitive route than the already paid one-weight Gram tests, once the actual full single-Jordan exterior response is retained? Audit the exact nonzero-outer-trace defect and identify a precise hypothesis on the actual source which would force a negative block. Seek a usable estimate or a sharply located obstruction, not another identity collection. Do not prove a new theorem as a substitute for a worker: your deliverable is a feasibility/technique assessment with a precise possible worker statement only if a new ingredient survives.
+
+Particular counterpressure from main: since the right side is a Gram matrix for ANY actual inner field on the annulus, is the entire left-side block test merely a repackaging of the mismatch correction, with no source-free restriction beyond old compensation? Different weights permit signed axial profiles but also introduce derivative costs; localization or arbitrary phase alignment is not free. Check whether zero-mode limits or exponential density actually pay anything rather than conceal the missing sign. Compare the same-source DtN relation with passivity: its radiative imaginary pairing does not automatically control weighted real cross terms. If no independent constraint emerges, say so and name the smallest genuinely new physical input; do not recommend a ceremonial worker round to verify only the algebra.
+
+## Exact reusable history and sibling boundaries
+
+- Native f6548348a72fbee7: full one-weight mismatch and matched Gram. Historical R017 P002, MAIN002, MAIN003 and original reviews at a3331d9111f12cbdccee1ec8171929016b26866d retain all trace/current/response terms. Your reading ledger already locates the exact passages; use them instead of rereading the corpus.
+- Native0535d8ff0f63926f, accepted since your initial assignment: for each fixed S, actual nested pairs match zero rows and have positive full phase pressure for ALL directions and 0<tau<=S/L; shapes may depend on S. It says nothing about a single all-weight pair. max alone investigates joint sigma=L*tau,L/glancing/shadow asymptotics. Do not duplicate that construction or make a compact-window/all-weight interchange.
+- C093–C095 positive mechanisms in c093_c095_positive_interfaces.md: actual same-original-plane illumination and jointly closed response show why an omitted source term is substantive. They are high-confidence 3D baseline, not a planar counterexample or a sign theorem. A useful new planar argument must use the complete single connected source boundary at an identifiable step.
+- Your primary Bernstein, Buescu–Paixao, matrix moment and Spence–Kamotski–Smyshlyaev readings remain available. Search/read additional primary sources only if the exact defect points to a technique with applicable hypotheses. No generic survey of the same transform theorems.
+- max2/sub1 own original-cover moment/singular-boundary analysis. max3 owns the complete atomic angular-kernel countertest and native verification. sub2 owns finite-isofield global architecture. Do not duplicate those questions.
+
+Write literature/notes/crossweight_source_feasibility.md with a concise verdict, exact new/unpaid interface, source and dimension checks, positive historical reuse, and actual read ledger. Return a short final report. Advisory algebra or speculation must be labeled unverified. No whole-corpus reproof or automatic native-gate request.

@@ -1,0 +1,1087 @@
+# Global original-plane bulk assembly on the exact-action collar
+
+Author research draft, max3, continuation round 20, 2026-10-21/22.
+**CONDITIONAL AND UNVERIFIED. No fact submission is authorized or made.**
+
+This is a new manuscript. The frozen 1426-line local manuscript
+`W_local_plane_poisson_selector.md`, SHA256
+`2f81a85d20cf36ee85641677b6f8448ad6771d666a28dd3654bae8830fd36f35`,
+is not changed. Its actual-source selector is undergoing an independent
+audit. Nothing in that manuscript is an accepted predecessor.
+
+The present construction has one explicitly provisional interface, LP
+below, concerning its *constructed* finite Poisson hierarchy. It does
+not assume ID_J, an expansion of the unknown actual field, or any of the
+local manuscript's section 9 actual-layer comparison. Source selection
+in the present argument would follow at the end from a global exact
+comparison with native fact_id `209e370a8eed8fc1`.
+
+The new work is the continuation from LP to a complete periodic
+approximate scattered field: variable-curvature transport on fixed
+shadow arcs, a wider illuminated overlap with directly constructed
+reflected GO, localization between the two computed fields, both
+complex branches, all scalar cutoffs, and the entire normal interval.
+The implication is an author proof, not a verified project fact.
+The fixed general smooth connected-obstacle uniqueness problem is not
+altered and is not claimed solved.
+
+## 1. Setting, accepted input, and the precise conditional conclusion
+
+Let B range over the finite analytic positive-curvature compact
+similarity family in fact_id `209e370a8eed8fc1`. Thus its reference
+bodies are finitely many bounded strictly convex planar bodies with
+real-analytic embedded Jordan boundaries and positive curvature; the
+scale belongs to a fixed compact positive interval, rotations are
+arbitrary, and translations are bounded. Let alpha range over S^1.
+All constants below are uniform in this family and alpha, but may
+depend on any stated fixed construction order. At frequency K put
+
+    N=K^(1/3), epsilon=N^(-1), omega=exp(i pi/3),
+    c_0=sqrt(3)/2, lambda=2^(-1/3)c_0 a_1.
+
+Here Ai is the standard real Airy function and a_1>0 is its first
+positive zero modulus: Ai(-a_1)=0. In periodic arclength s, write
+X for the boundary, nu for its material-to-fluid unit normal, and
+kappa>0 for curvature. In either orientation X''=-kappa nu and
+nu'=kappa X'. The collar coordinates are X(s)+omega t nu(s), with
+the exact operator
+
+    A=1+omega kappa(s)t,
+    P_K=-omega^(-2) A^(-1) partial_t(A partial_t)
+        -A^(-1) partial_s(A^(-1)partial_s)-K^2.                 (1)
+
+Let I={alpha.nu<=0} be the closed illuminated arc. On its complementary
+shadow arc, let Gamma_1 and Gamma_2 be lambda times the integrals of
+kappa^(2/3) along the two shadow paths from their respective actual
+tangencies to the observation point. Set Gamma=min(Gamma_1,Gamma_2)
+on shadow and Gamma=0 on I. Extend Gamma constantly in t. Its uniform
+upper bound Gamma_* is exactly the one in native209.
+
+Fix A_0>0 and the admissible constant c_b of native209. To avoid
+overloading the source cutoff symbol, denote the inverse deficit by
+
+    delta_K=A_0 log(K)/N, b_K=c_b delta_K,
+    C_K=(R/(L_B Z)) x (0,b_K).                                (2)
+
+All bulk norms use ds dt, not a complex volume form. The domain D_K
+is periodic H^2(C_K) with zero Dirichlet traces at t=0 and t=b_K.
+The complete actual total field is U=p+s_out for the coefficient-one
+plane p(x)=exp(iK alpha.x). Let p_c and s_c be their prescribed
+complex-normal continuations, with s_c given by the *complete*
+outgoing Hankel layer. Native209, with predecessors native0cd and
+native51d, supplies their physical traces, P_K p_c=P_K s_c=0, and
+the following two inputs used here:
+
+    ||exp(N Gamma) K^(-1)omega^(-1) partial_t e|_0||_2
+      <= C K^(A_0 Gamma_*-2/3)/log(K)
+                       ||exp(N Gamma) P_K e||_2, e in D_K;   (3)
+
+    ||exp(N Gamma)[P_K,zeta_b]s_c||_2=O(K^(-T))               (4)
+
+for every fixed T, where zeta_b is any fixed-profile normal cutoff
+equal to one near zero and zero near b_K. The derivative support of
+zeta_b lies in [theta b_K,(1-theta)b_K], with fixed theta>0.
+For (4), see native209 proof (39),(43),(47): its complete-source
+bound has exp[-cK b_K^(3/2)+N Gamma_*] and only polynomial factors.
+It does not delete the unknown current from the original layer.
+
+Here is the conditional conclusion developed below. **Assume LP of
+section 2.** For every fixed M>0, one can choose finitely many Poisson,
+reflected GO, and shadow transport coefficients, fixed cutoffs and a
+threshold K_M, using only B, alpha, K and the coefficient-one plane,
+such that a smooth periodic scattered approximation S_M has
+
+    S_M(s,0)=-p_c(s,0),
+    ||exp(N Gamma) P_K S_M||_(L2(C_K)) <= C_M K^(-M),
+    ||exp(N Gamma)[P_K,zeta_b]S_M||_(L2(C_K)) <= C_M K^(-M).
+                                                                    (5)
+
+Consequently, using precisely the known incident cutoff theta_K of
+native209 proof section 6, define
+
+    U_c=zeta_b s_c+theta_K p_c,
+    V_M=zeta_b S_M+theta_K p_c,
+    w_M=omega^(-1)K^(-1) partial_t V_M(s,0).                 (6)
+
+Both U_c and V_M belong to D_K, and the entire exact residual obeys
+
+    ||exp(N Gamma){zeta_b P_K S_M
+                 -[P_K,zeta_b](s_c-S_M)}||_2 <= C_M K^(-M).
+                                                                    (7)
+
+The normalized actual physical current w=K^(-1)partial_nu U then has
+
+    ||exp(N Gamma)(w-w_M)||_L2(ds)
+       <= C_M K^(-M-2/3+A_0 Gamma_*)/log(K).                 (8)
+
+Every construction order is fixed before K tends to infinity. There
+is no fit to an unknown actual current. Formula (8) is an absolute
+complex L2 error, including at action ties; it is not a lower bound
+or an error relative to a possibly cancelling two-wave sum.
+
+## 2. LP: the sole provisional local interface, with its full content
+
+This interface is isolated so that the global argument cannot silently
+promote the old candidate. At a tangency g orient local arclength u
+into shadow, put u=0 at g, and take X'(0)=alpha. Thus the orientation
+at the second tangency reverses with respect to a chosen global s.
+Write sigma=u/epsilon, y=t/epsilon^2 and
+
+    E_g(u)=exp(iK(alpha.X(g)+u)),
+    P_K(E_g v)=E_g epsilon^(-4) L_epsilon v.
+
+The exact expression used to define every coefficient is
+
+    L_epsilon=-omega^(-2)A_epsilon^(-1)
+                         partial_y(A_epsilon partial_y)
+       -2i A_epsilon^(-2)partial_sigma
+       +epsilon^(-2)(A_epsilon^(-2)-1)
+       -epsilon^2 A_epsilon^(-2)partial_sigma^2
+       +i omega epsilon^3 kappa'(epsilon sigma)y A_epsilon^(-3)
+       +omega epsilon^5 kappa'(epsilon sigma)y
+                                  A_epsilon^(-3)partial_sigma,
+    A_epsilon=1+omega epsilon^2 kappa(epsilon sigma)y.         (9)
+
+Its expansion is L_0+sum_(m>=1)epsilon^m L_m, where
+
+    H_g=-partial_y^2+2kappa(g)y,
+    z=-i omega/2, Re z=sqrt(3)/4,
+    L_0=-2i(partial_sigma+zH_g).                             (10)
+
+Each L_m is obtained by actual Taylor expansion of (9), and is a
+finite polynomial differential operator in sigma,y. Let f_j and p_j
+be the coefficients of the exact incident envelope, respectively on
+y=0 and in the bulk, after removing E_g. In particular
+
+    p_0=exp(-i kappa(g)^2 sigma^3/6+i omega kappa(g)sigma y),
+    f_j=p_j|_(y=0).                                         (11)
+
+LP consists of the following assertions for every fixed finite J
+and every fixed finite list of derivatives and normal moments.
+
+1. There are explicit outgoing scattered coefficient fields S_j,
+   j=0,...,J, selected on the entire real sigma axis by the original
+   boundary plane and the decaying real-frequency normal resolvent.
+   They solve
+
+       L_0 S_0=0, S_0|_0=-f_0,
+       L_0 S_j=-sum_(m=1)^j L_m S_(j-m), S_j|_0=-f_j.         (12)
+
+   The chosen hierarchy uses no actual U or q. In the normalization
+   c_g=(2kappa(g))^(1/3), x=c_g^2 sigma/2, eta=c_g y, its initial
+   field is exactly
+
+       S_0=-integral_R exp(iqx) Ai(q)
+                     Ai(eta+omega^2q)/Ai(omega^2q) dq.       (13)
+
+   The integral has its outgoing oscillatory wall trace. The recursive
+   forced Poisson equations retain the same entire-real tempered
+   selector, not independent homogeneous launches.
+
+2. For each finite J,a,b there are finite P,C and c_J>0 such that
+
+       |partial_sigma^a partial_y^b S_j(sigma,y)|
+          <=C(1+|sigma|)^P exp(-c_J y^(3/2)), y>=1,
+
+   and the same bound without the exponential for 0<=y<=1.
+   Weighted L2 versions with every required fixed polynomial normal
+   moment also hold. These estimates apply on the *whole real*
+   sigma axis, with no dependence on a later cutoff width.
+
+3. On sigma>=2, write G_j=p_j+S_j. There are polynomials W_j in
+   sigma with smooth, zero-Dirichlet, exponentially decaying normal
+   coefficient profiles such that
+
+       G_j=exp(-z E_g^1 sigma)W_j+R_j,
+       E_g^1=a_1 c_g^2,
+       ||(1+y)^v partial_y^b partial_sigma^a R_j||_2
+          <=C(1+sigma)^P exp(-d_{2,g}sigma),                 (14)
+       d_{n,g}=(sqrt(3)/4)c_g^2 a_n,
+
+   where a_2 is the next Airy zero modulus. All finite derivatives
+   needed in (9) and in the gluing commutators are included. In
+   particular d_{2,g}-d_{1,g} has a uniform positive lower bound.
+   The W_j solve the polynomial part of (12) for the total field,
+   retain all normal moments, and have the exact leading value
+
+       W_0=Ai(c_g y-a_1)/Ai'(-a_1)^2.                        (15)
+
+   Each subsequent ground constant is fixed by the same constructed
+   G_j, for example by its projected value at sigma=2 plus the
+   convergent projected forcing tail integral in local formula (39).
+
+This is precisely the constructed-hierarchy content of local manuscript
+sections 3--6, including (35),(37a),(38),(39), rather than the assertion
+of its actual-source section 9. The preceding section states all
+definitions needed to understand the interface. The local manuscript
+also gives a candidate proof of LP, but this paper does not certify it.
+LP is the first unverified mathematical premise of the global result.
+
+In particular, (14) controls the whole normal complement. A statement
+only about the wall derivative or about finitely many isolated poles
+would not imply LP and is not sufficient here. The global proof below
+does not assume an arbitrary algebraic extension of a boundary Fock
+symbol into fixed shadow, nor rotate a smooth real-variable remainder.
+
+## 3. Why the illuminated overlap is widened
+
+Let rho_K=epsilon^(1-delta), where delta>0 is a small *fixed* number
+chosen after the finite Poisson order and its polynomial exponents.
+The three relevant tangential scales will be
+
+    epsilon << D epsilon log K << rho_K << 1.                (16)
+
+On an illuminated point whose arclength distance from tangency is
+comparable to rho_K, a=-alpha.nu is comparable to rho_K. Ordinary
+reflected GO has expansion parameter (K a^3)^(-1). At the logarithmic
+distance D epsilon log K this parameter is only O((log K)^(-3));
+a fixed number of GO terms cannot be assigned arbitrary K^(-M)
+accuracy there. At rho_K, in contrast,
+
+    K rho_K^3=K^delta.                                       (17)
+
+This is why the positive/shadow overlap remains logarithmic, while
+the illuminated overlap is algebraically wider. The old local actual
+selector need not be reproved to make this change: LP's constructed
+coefficient estimates already hold for every real sigma, with a finite
+polynomial exponent at every fixed order.
+
+### 3.1 An asymmetric glancing patch and exact bottom lift
+
+Fix a large reserve accuracy T>M+10, a shadow-overlap D, and a
+Poisson order J to be chosen below. Use the patch
+
+    -5rho_K < u < 3D epsilon log K.
+
+Put Y_K=H(log K)^(2/3), h_K=epsilon^2Y_K. Let chi_n be one on
+[0,1], zero on [2,infinity), smooth and constant near zero. Let
+rho_b be one near zero and zero on [2,infinity). Define
+
+    g_J(u)=p_c(u,0)-E_g(u) sum_(j=0)^J epsilon^j f_j(u/epsilon),
+    B_J(u,t)=rho_b(Kt)g_J(u),
+    S_g=E_g chi_n(y/Y_K) sum_(j=0)^J epsilon^j S_j-B_J,
+    G_g=p_c+S_g.                                             (18)
+
+Then S_g|_0=-p_c|_0 exactly, and B_J has zero normal derivative at
+zero. Both S_g and its derivatives vanish for t>2h_K+2/K. In
+particular they vanish before the support of [P_K,zeta_b] for large
+K. The exact incident field in G_g is never normally truncated or
+Taylor expanded on the illuminated bulk.
+
+For reference, direct differentiation of this lift gives
+
+    ||exp(N Gamma) P_K B_J||_2
+       <= C{K^(3/2)||exp(N Gamma)g_J||_2
+          +K^(-1/2)(||exp(N Gamma)partial_u g_J||_2
+                    +||exp(N Gamma)partial_u^2 g_J||_2)}.    (19)
+
+This formula retains the K-carrier in tangential derivatives. No
+derivative of the nonsmooth weight Gamma is used.
+
+### 3.2 Fixed-order Taylor bounds on the wider illuminated side
+
+For a fixed J, Taylor's integral remainder in (9) and in the real
+wall value of the plane bounds every remainder by epsilon^(J+1)
+times a finite polynomial in |sigma| and y, after the necessary fixed
+derivatives. The constants are uniform while |epsilon sigma| is in
+a fixed geometric chart and epsilon^2y is small. To see that no
+exponential in |sigma| is introduced at the wall, the exponent is
+purely imaginary for real epsilon,sigma; differentiation with respect
+to epsilon gives only finite polynomial factors. The first phase
+perturbation is epsilon times a polynomial of degree four in sigma.
+We also impose delta<1/8, so epsilon|sigma|^4 tends to zero on the
+widened interval. Either the integral remainder or this latter
+observation gives the asserted finite-order bound.
+
+By LP, substitution into the finite sum in (18) leaves only such
+polynomial factors. Enlarge one finite exponent P_J to cover every
+retained bulk coefficient, first derivative, wall remainder and the
+derivatives used in (19). On -5rho_K<u<0,
+|sigma|<=5epsilon^(-delta), Gamma=0. An intentionally generous
+bound for all the residual and lift terms is
+
+    C_J K^4 epsilon^(J+1) epsilon^(-delta P_J)(log K)^P
+     +C_J K^(4+delta P_J/3)(log K)^P
+                              exp(-c_J Y_K^(3/2)).           (20)
+
+The fixed K^4 reserve exceeds the costs of the exact second-order
+operator, the lift (19), and conversion of the finite first
+derivatives; it is independent of J and delta. High construction
+orders change P_J and constants, not the physical order of P_K.
+On 0<u<3D epsilon log K the same argument has the factor
+exp(N Gamma)<=K^(C_D), where one can take
+C_D=3 lambda (max kappa^(2/3))D+1, and
+only logarithmic polynomial factors instead of epsilon^(-delta P_J).
+
+Choose J with (J+1)/3>T+C_D+12. Only after P_J is known choose
+
+    0<delta<min(1/8,1/(P_J+1)).                              (21)
+
+Then choose H so that c_J H^(3/2) exceeds T+C_D+delta P_J/3+12,
+and enlarge H for the finitely many other normal tails below.
+Every fixed logarithmic power is at most K for sufficiently large K.
+These choices prove, conditionally on LP,
+
+    ||exp(N Gamma)P_K S_g||_(patch x (0,b_K))=O(K^(-T)).      (22)
+
+This argument requires no bound on how P_J grows as J tends to
+infinity. J is selected first and delta is then selected from its
+finite value. Later increasing the GO order does not change J or
+P_J. This avoids a circular order/window choice.
+
+## 4. Reflected GO constructed directly in an analytic illuminated collar
+
+This section is an internal construction, not an invocation of a
+smooth real-variable parametrix at complex arguments. At a real
+illuminated boundary point u, set
+
+    T(u)=X'(u), mu(u)=alpha.nu(u)<0,
+    a(u)=-mu(u)>0, tau(u)=alpha.T(u),
+    v(u)=alpha-2mu(u)nu(u)=tau(u)T(u)+a(u)nu(u),
+    F(u,l)=X(u)+l v(u).                                      (23)
+
+All these functions have holomorphic extensions on fixed complex
+arclength charts because the finite reference family is analytic.
+On real u, a^2+tau^2=1 and
+
+    v'=2kappa(aT-tau nu),
+    det_(T,nu)(F_u,F_l)=a+2kappa l=:J_r(u,l).                 (24)
+
+In (24) the displayed determinant is in the ordered orthonormal
+frame (T,nu); its positive absolute Jacobian on the outward rays
+is J_r. Define the phase by
+
+    psi(F(u,l))=alpha.X(u)+l.                                (25)
+
+Since v.F_l=1 and v.F_u=tau, differentiating (25) gives
+grad psi=v and (grad psi)^2=1, with the bilinear Euclidean square
+under complex continuation. On the wall psi=alpha.X and
+partial_nu psi=a, the outgoing reflected sign.
+
+### 4.1 The shrinking analytic domain and its attenuation
+
+Fix a real point s with a(s)=a_s. For sufficiently small fixed c,
+the map (23) can be inverted holomorphically at
+X(s)+r nu(s) for |r|<c a_s^2, and
+
+    |u-s|+|l|<=C |r|/a_s,
+    |J_r|>=c' a_s.                                          (26)
+
+Here constants are uniform. One quantitative justification is to
+write the tangential equation in the frame (T(s),nu(s)). Its
+derivative in u is 1+O(|u-s|+|l|); hence it solves u=u(s,l,r)
+with u-s=-tau(s)l+O(l^2+|r||l|). Substitution in the normal
+equation has derivative a_s+O(|l|+|r|), and second derivative
+bounded independently of a_s. On |l|<c a_s this is a nonvanishing
+analytic derivative, and for |r|<c' a_s^2 the contraction obtained
+by dividing the remaining quadratic error by a_s stays in that
+disk. It yields (26), with uniqueness on the smaller disks.
+The same estimates hold in a fixed relative complex neighborhood
+|s-s_0|<c a_(s_0). Finite compactness treats a_s bounded away
+from zero. Overlapping inverse charts agree by this local uniqueness.
+
+Taylor expansion of the now-defined analytic phase in r gives
+
+    psi(s,r)=alpha.X(s)+a_s r+O(r^2/a_s).                    (27)
+
+For example the eikonal equation yields
+partial_r^2 psi(s,0)=2kappa(s)tau(s)^2/a_s, which also checks
+the glancing denominator and the relevant domain. The remainder
+bound follows from (26), since grad psi=v(u), |u-s|<=C|r|/a_s,
+and v' is bounded. At r=omega t, by decreasing c,
+
+    Im psi(s,omega t)>= (c_0/2) a_s t,
+                0<=t<=c a_s^2.                             (28)
+
+No whole smooth glancing phase was analytically continued to obtain
+(28); the reflected ray map is analytically inverted in its
+noncharacteristic domain.
+
+### 4.2 Finite transport equations, including boundary data
+
+Let A_0^r=-sqrt(a/J_r), with square root fixed to give -1 at l=0.
+For j>=1 define the amplitudes on the same local ray charts by
+
+    A_j^r(u,l)= i/(2 sqrt(J_r(u,l)))
+       integral_0^l sqrt(J_r(u,v)) Delta_x A_(j-1)^r(u,v)dv.  (29)
+
+Here Delta_x is the ordinary Euclidean Laplacian expressed through
+the inverse ray coordinates, and the integral is inside the analytic
+domain. The endpoint values are A_0^r(u,0)=-1 and A_j^r(u,0)=0
+for j>=1. Because div v=J_r^(-1)partial_l J_r, (29) solves
+
+    2partial_l A_j^r+(partial_l log J_r)A_j^r
+                                =i Delta_x A_(j-1)^r.       (30)
+
+All fields are determined by the original Dirichlet plane load.
+Uniqueness of this first-order initial-value equation makes the
+amplitudes agree on overlapping analytic charts.
+
+For a fixed truncation L, on smaller relative disks there are constants
+C_L such that
+
+    |A_j^r|<=C_j a_s^(-3j),
+    |Delta_x A_j^r|<=C_j a_s^(-3j-4), j<=L.                 (31)
+
+Here are the power counts underlying this estimate. The ray coordinate
+disk has size comparable to a_s in both u and l and J_r comparable
+to a_s. Inverting the spatial Jacobian costs at most a_s^(-1).
+Cauchy differentiation in u or l costs a_s^(-1), so one spatial
+derivative costs at most C a_s^(-2); a Laplacian costs a_s^(-4),
+including differentiated inverse coefficients. The integral in
+(29) has length O(a_s), and its square-root factors have bounded
+ratio. Thus each recursion adds at most a_s^(-3). A finite nested
+sequence of analytic disks proves (31), with constants allowed to
+depend on L. Additional fixed spatial derivatives have corresponding
+finite polynomial losses. This argument does not require a
+convergent infinite WKB series.
+
+Set, before its normal cutoff,
+
+    S_GO^raw=e^(iK psi) sum_(j=0)^L K^(-j) A_j^r.             (32)
+
+Equations (25),(30) imply the exact remaining bulk expression
+
+    P_K S_GO^raw=-e^(iK psi)K^(-L)Delta_x A_L^r,              (33)
+
+evaluated at the complex coordinates. The sign is immaterial for
+the norm but recorded: P_K=-(Delta_x+K^2) in these coordinates.
+The wall value of (32) is exactly -p_c(s,0).
+
+Use S_GO=chi_n(t/h_K)S_GO^raw on the illuminated arc at distance
+at least rho_K/4 from either tangency. There a_s>=c rho_K, and
+
+    h_K/a_s^2<=C H epsilon^(2delta)(log K)^(2/3) ->0.         (34)
+
+Thus the entire support of the normal cutoff lies inside the analytic
+domain for all sufficiently large K, even after the finite disk
+reductions required by L. By (17),(28),(31),(33),
+
+    |P_K S_GO^raw|<=C_L K^(-delta L+4/3),                    (35)
+
+with harmless fixed constants from a_s>=c rho_K. Every normal
+cutoff error contains exp(-cK rho_K h_K), where
+
+    K rho_K h_K=H K^(delta/3)(log K)^(2/3).                  (36)
+
+This exceeds any fixed multiple of log K. It pays all finite
+polynomial derivative costs of (32) and the cutoff. Choosing the
+fixed L so delta L>T+12 gives
+
+    ||P_K S_GO||_2=O(K^(-T))                                (37)
+
+on its entire illuminated domain. Its value and any needed fixed
+derivative are polynomially bounded in K there. The amplitude
+sum itself is uniformly bounded for large K, since
+K^(-j)a_s^(-3j)=O(K^(-delta j)); derivatives need only polynomial
+bounds. This construction includes a complete outgoing reflected
+normal field before its explicitly estimated normal cutoff.
+
+There is a useful direct wall-sign check. At l=0, A_0^r=-1,
+partial_l A_0^r=kappa/a and partial_u A_0^r=0. The inverse ray
+map has partial_r l=1/a at the wall. Thus
+partial_r A_0^r=kappa/a^2 and partial_r psi=a=-mu. The first
+two normalized physical wall terms are consequently
+
+    exp(iK alpha.X){2i mu+K^(-1)kappa/mu^2}.
+
+This calculation keeps the unit incident coefficient and the
+material-to-fluid normal sign. It is consistent with the actual
+illuminated normalization recalled in native4a; it is an internal
+check of (23)--(33), not an import of that fact at broader scope.
+
+## 5. Paying the illuminated seam by comparison of computed fields
+
+An all-order stationary-phase identification of (13) with (32) is
+not needed for this seam. Both have exact boundary -p_c, small exact
+P_K residuals on the same illuminated overlap, normal support below
+2h_K+2/K, and polynomial K norms. These properties permit a local
+comparison using the *accepted* collar energy argument.
+
+### 5.1 The localized estimate from native209
+
+For a real periodic smooth phi with
+
+    |phi'|<=gamma N, |phi''|<=C N^2,
+
+choose fixed gamma<(lambda/2)min kappa^(2/3). Apply equations
+(7),(15),(17),(23)--(25) in the proof of accepted fact_id209 with
+its auxiliary margin eta=1/2, and width b=b_K. This is a use of
+the same accepted differential estimate, not substitution of a
+variable parameter in native16c. Its conditions (16) hold for all
+large K because b_K tends to zero and N tends to infinity. For
+v in D_K and f=exp(phi)P_Kv the result is
+
+    ||exp(phi)v||_2<=C K^(-4/3)||f||_2,
+    ||partial_t(exp(phi)v)||_2<=C K^(-2/3)||f||_2,
+    ||partial_s(exp(phi)v)||_2<=C K^(-1/3)||f||_2.            (38)
+
+The sign or size of phi itself is unrestricted in those energy
+identities; only its stated derivatives enter. The H^2 and domain
+arguments in native209 justify their use for the smooth localized
+fields below. Only this low-order estimate is needed. No claim
+about all higher weighted Sobolev norms is imported from local
+section 9.
+
+### 5.2 A buffer that dominates every fixed polynomial loss
+
+Around the interval -2rho_K<=u<=-rho_K, choose a smooth cutoff
+chi_o supported in -4rho_K<u<-rho_K/2, equal to one on a slightly
+larger neighborhood of that target interval. Its first two derivatives
+are O(rho_K^(-1)), O(rho_K^(-2)). Both S_g and S_GO are defined
+throughout its support. Let
+
+    E=S_g-S_GO, v=chi_o E.
+
+Then v belongs to D_K: its bottom trace is zero, its top trace is
+zero, and extension by zero across the tangential support gives
+a smooth periodic field. There is a real nonpositive phi, zero
+on a neighborhood of the target interval, such that
+
+    |phi'|<=gamma N, |phi''|<=C N^2,
+    exp(phi)<=exp(-c gamma N rho_K) on supp d chi_o.          (39)
+
+For instance smooth the circle distance to a slightly larger closed
+target interval at scale N^(-1), preserving an inner zero region,
+and multiply its negative by gamma N. Since rho_K/N^(-1) tends
+to infinity, the two separated buffers can be fixed as above.
+
+Exactly,
+
+    P_Kv=chi_o(P_KS_g-P_KS_GO)+[P_K,chi_o]E.                 (40)
+
+The first term in exp(phi) norm is O(K^(-T)) by (22),(37).
+The second is bounded by a fixed power K^C times
+
+    exp(-c gamma N rho_K)=exp(-c gamma K^(delta/3)).          (41)
+
+Here C may depend on J,L and the selected finite derivative orders;
+it need not be independent of them. They are all fixed, and (41)
+dominates every such polynomial. Applying (38), and using phi=0
+near the target, yields there
+
+    ||S_g-S_GO||_2
+       +K^(-1)||grad_(u,t)(S_g-S_GO)||_2=O(K^(-T)).          (42)
+
+The norms cover 0<t<b_K. Both scattered fields are zero above
+their paid normal cutoff. This is a comparison of two completely
+specified constructed fields, with no actual s_c at its outer buffer.
+It does not rely on a polynomial exponent uniform in arbitrarily
+large logarithmic buffer widths. A cutoff switching the fields on
+this target interval costs at most CK/rho_K+C/rho_K^2<=CK^(4/3),
+and is paid by the reserve T>M+10 in (42).
+
+## 6. Finite variable-curvature shadow transport over a fixed arc
+
+Fix either tangency g and use its directed arclength u into the
+whole shadow arc, 0<=u<=L_sh. Write
+
+    c(u)=(2kappa(u))^(1/3), E(u)=a_1 c(u)^2,
+    phi_u(y)=sqrt(c(u)) Ai(c(u)y-a_1)/Ai'(-a_1),
+    H_u=-partial_y^2+2kappa(u)y,
+    Pi_u=projection onto phi_u, Q_u=1-Pi_u.                 (43)
+
+The real normalization has ||phi_u||_2=1, so
+<phi_u,partial_u phi_u>=0. The gap of H_u-E(u) on Q_u is
+bounded below uniformly by (a_2-a_1)min c(u)^2>0. Let
+
+    C_g^raw(u,t)=exp{iK(alpha.X(g)+u)
+                       -z epsilon^(-1)int_0^u E(v)dv}
+                         sum_(j=0)^J epsilon^j a_j(u,y).     (44)
+
+The modulus of the carrier is exactly exp(-N Gamma_g(u)), where
+Gamma_g=lambda int_0^u kappa^(2/3)dv. Both its optical phase and
+the real part of its Airy phase are retained.
+
+### 6.1 The exact operator that generates the hierarchy
+
+Put D_epsilon=partial_u-zE(u)/epsilon, A=1+omega epsilon^2kappa y.
+After removing the carrier and multiplying P_K by epsilon^4, the
+operator acting on the amplitude is exactly
+
+    T_epsilon=-omega^(-2)A^(-1)partial_y(A partial_y)
+       +epsilon^(-2)(A^(-2)-1)-2i epsilon A^(-2)D_epsilon
+       -epsilon^4 A^(-2)D_epsilon^2
+       +i omega epsilon^3 kappa' y A^(-3)
+       +omega epsilon^6 kappa' y A^(-3)D_epsilon.            (45)
+
+Thus T_epsilon=T_0+epsilon T_1+sum_(r>=2)epsilon^r T_r, with
+
+    T_0=-omega(H_u-E(u)), T_1=-2i partial_u,
+    T_2=omega^2{kappa partial_y+3kappa^2y^2
+                              -2kappa E y+E^2/4},
+    T_3=4i omega kappa y partial_u+2zE partial_u
+                                      +zE'+i omega kappa' y. (46)
+
+The higher coefficients are defined by (45), so curvature derivatives,
+detuning, second tangential derivatives, and all exact metric terms
+remain in the finite equations. This display also checks the two
+leading correction orders against a frozen glancing calculation.
+
+### 6.2 Ground/complement recursion with fixed launch values
+
+Write a_j=b_j phi_u+q_j, with Pi_u q_j=0. At order zero q_0=0.
+For n>=1 the coefficient equation is
+
+    T_0 a_n=2i partial_u a_(n-1)
+                         -sum_(r=2)^n T_r a_(n-r)=:F_n.      (47)
+
+It is solved in the following order. Suppose q_(n-1) and all lower
+amplitudes are known. The solvability equation is
+
+    b_(n-1)'=-<phi_u,partial_u q_(n-1)>
+                +(1/(2i))sum_(r=2)^n
+                                      <phi_u,T_r a_(n-r)>.  (48)
+
+Give b_(n-1) its launch value at u=0, integrate (48), and define
+
+    q_n=-omega^(-1)(H_u-E(u))^(-1)Q_u F_n.                  (49)
+
+For j=J one may solve (48) at n=J+1 to define b_J on the whole
+arc; q_(J+1) need not be retained. This produces a finite system
+in which every right side is known when it is used. In particular
+b_0 is constant, rather than a freely fitted slowly varying amplitude.
+
+The profiles and every required fixed u,y derivative have uniform
+bounds by a polynomial in y times exp(-c_J y^(3/2)). Here is a
+functional justification of this assertion. The uniformly bounded
+reduced inverse in (49) is furnished by the real spectral gap.
+For its normal tail use the scalar equation
+-q''+(2kappa y-E)q=F outside a fixed large Y_0. Conjugating by
+exp(c y^(3/2)), with c sufficiently small, leaves a positive
+multiple of y in its real quadratic form. An outer cutoff and
+integration by parts bound the tail by its forcing and its L2 norm
+on [0,2Y_0]. The latter is controlled by the reduced inverse. Reduce
+c for finitely many polynomial normal factors. Differentiating
+in u gives the same scalar equation with forcing terms involving
+2kappa' y-E' and derivatives of the projection; normalization
+Pi_u q=0 supplies the differentiated ground component. The ground
+profile and its derivatives have the same tail. Scalar elliptic
+regularity then gives all fixed normal derivatives. Inducting on
+the finite hierarchy proves the stated bounds. The coefficients in
+(48) are bounded smooth functions on an interval of bounded length,
+and integration with fixed initial values keeps each b_j bounded.
+No estimate on infinitely many transport orders is asserted.
+
+### 6.3 Matching the actual finite local launch construction
+
+The b_j(0) in (48) are fixed by the polynomials W_j of LP. This is
+an algebraic identification of two *constructed* finite hierarchies,
+not a wall-jet continuation of an unknown physical remainder.
+Substitute u=epsilon sigma in (44), and expand its profile and its
+additional phase relative to exp(-z E(0)sigma). The coefficient
+of epsilon^j is a polynomial V_j(sigma,y). The extra phase is
+
+    exp{-z sum_(m>=1) E^(m)(0)
+                       epsilon^m sigma^(m+1)/(m+1)!}.        (50)
+
+Expansion of (45) shows that the V_j solve exactly the local total
+hierarchy (12). If V_m=W_m below j, their difference at order j
+satisfies
+
+    (partial_sigma+z(H_g-E_g^1))(V_j-W_j)=0.                 (51)
+
+It is a polynomial in sigma with decaying zero-Dirichlet normal
+profiles. Its complementary part is zero: its highest polynomial
+coefficient is killed by the invertible reduced H_g-E_g^1, and
+descending induction kills all the others. Its ground part is a
+constant. The remaining freedom in V_j is precisely b_j(0)phi_g.
+Choose that constant to make V_j=W_j. Equivalently,
+
+    b_j(0)=<phi_g,W_j(0,.)>.                                (52)
+
+The complementary compatibility in (52) follows from (51), rather
+than being a new matching condition. At leading order,
+
+    b_0=1/(Ai'(-a_1)sqrt(c_g)),
+    a_0(u,y)=sqrt(c(u)/c_g)
+                         Ai(c(u)y-a_1)/Ai'(-a_1)^2.          (53)
+
+These nonzero values and all higher constants carry the original
+unit-plane phase at their own tangency; no phase choice is made
+after transport and no exact unknown q is read off to choose them.
+
+Taylor's remainder, uniform for 0<=u<=2D epsilon log K and on
+the active normal interval, then compares the two finite coefficient
+fields to epsilon^(J+1) times fixed logarithmic powers, after their
+common first exponential factor. The decaying normal profile bounds
+give the same statement for the full L2 normal profiles and the
+first physical derivatives used below.
+
+### 6.4 Exact weighted residual and the full normal complement
+
+Set C_g=chi_n(y/Y_K) C_g^raw. On y<=2Y_K, Taylor expansion of
+the rational coefficients in (45), using equations (47), leaves
+epsilon^(J+1) times finitely many polynomial normal coefficients
+and uniformly bounded profile derivatives. Its physical operator
+factor is epsilon^(-4). Since Gamma<=Gamma_g,
+
+    ||exp(N Gamma)P_K C_g||_2
+       <=C_J epsilon^(J-3)(log K)^P
+                        +C_J K^4(log K)^P exp(-c_JY_K^(3/2)). (54)
+
+This intentionally discards a favorable normal volume factor and
+uses a polynomial reserve for the normal cutoff. The order and H
+choices in section 3, enlarged finitely if necessary, make (54)
+O(K^(-T)) on the *entire fixed shadow arc*. The error is weighted
+before estimation; an unweighted fixed-arc algebraic error is not
+being used. All corrected profiles vanish at y=0 exactly.
+
+On D epsilon log K<=u<=2D epsilon log K the original local patch
+and the global first-mode field satisfy
+
+    ||exp(N Gamma)(G_g-C_g)||_2
+       +K^(-1)||exp(N Gamma)grad_(u,t)(G_g-C_g)||_2
+                                                   =O(K^(-T)). (55)
+
+To verify this on 0<t<b_K, decompose the difference into:
+the LP remainder sum sum epsilon^j R_j; the finite Taylor difference
+between W_j and the variable-curvature field just matched; the
+shadow-side Taylor remainder of the *exact* p_c in the active
+normal range; (1-chi_n)p_c above that range; and the bottom lift
+B_J. The first term, after the exact action weight, is bounded by
+K^(-(min_g(d_2-d_1))D) times logarithmic powers. The second and
+third are epsilon^(J+1) times logarithmic powers, with the
+already budgeted polynomial weight where needed. The lift is paid
+by (19). For the fourth term alpha.nu>=c epsilon sigma and
+y>=Y_K; hence its modulus is at most exp(-c sigma y), while the
+action factor on this overlap is at most exp(C sigma). Since
+sigma Y_K>=c D H(log K)^(5/3), its value and first physical
+derivatives are smaller than any prescribed algebraic order on
+the whole complementary normal interval. Choose D so the spectral
+gap times D exceeds T+12. This proves (55), with no restriction
+to a bounded y interval and no omission of the higher modes.
+
+## 7. Both paths, terminal action gaps, and a genuinely periodic field
+
+Let A_sh be the total shadow curvature action,
+
+    A_sh=lambda integral_(shadow arc) kappa^(2/3)ds.
+
+The normal angle traverses pi on this arc. Therefore
+
+    A_sh>=lambda pi kappa_max^(-1/3)=:a_*>0.                 (56)
+
+At every shadow point Gamma_1+Gamma_2=A_sh. Choose a fixed smooth
+function beta(x) equal to one for x<=3/4 and zero for x>=7/8.
+Define terminal cutoffs
+
+    beta_g(s)=beta(Gamma_g(s)/A_sh),
+    C_sh=beta_1 C_1+beta_2 C_2.                              (57)
+
+Both cutoffs are one at every action tie. On their derivative
+supports and wherever a branch is removed,
+
+    Gamma_g-Gamma>=A_sh/2>=a_*/2.                            (58)
+
+All fixed derivatives of beta_g are uniformly bounded. First
+physical tangential derivatives of the branch cost at most CK
+times the finite bounded profiles, and its normal derivatives have
+only polynomial K costs. Thus the exact terminal commutators are
+O(K^(-T)) for every fixed T, by exp(-a_*N/2). The discarded
+branch itself has the same property near the opposite tangency.
+This uses the *actual path integral*, not an assumed equal-length
+geometry. In particular C_sh equals the field launched from g in
+a full neighborhood of that tangency, apart from its own local
+glancing replacement.
+
+The complete sum (57) is retained on the central shadow arc, including
+the equal-action point. Gamma is only its norm weight. Neither
+carrier in (44) is replaced by a phase containing min(Gamma_1,Gamma_2).
+
+### 7.1 Tangential partition and the scattered, rather than total, field
+
+Choose a smooth partition on the physical boundary circle consisting
+of h_I, h_1, h_2, h_S, with sum one, as follows. Each h_g equals
+one near its tangency; on its illuminated side it is zero for
+u<=-2rho_K and one for u>=-rho_K, with its transition between
+these endpoints. On its shadow side it decreases from one to zero
+on D epsilon log K<=u<=2D epsilon log K.
+The two glancing supports are disjoint for all large K. Set
+h_I=1-h_1-h_2 on illumination and zero on shadow, and
+h_S=1-h_1-h_2 on shadow and zero on illumination. These are smooth
+because h_g=1 near each endpoint of the two arcs. They have first
+and second derivatives bounded by CN and CN^2. Let
+
+    S_sh=C_sh-p_c,
+    S_M=h_I S_GO+h_1 S_1+h_2 S_2+h_S S_sh.                 (59)
+
+Each component has bottom value -p_c, so S_M|_0=-p_c exactly.
+The h_g fields are the explicit lifted scattered patches (18).
+The shared -p_c in S_sh is subtracted once, after summing the two
+total creeping branches. On a shadow seam it cancels in the
+difference S_g-S_sh=G_g-C_sh.
+
+The domain of (59) is the boundary circle, not an unrolled interval.
+The illuminated GO field is defined by the unique local analytic ray
+construction throughout the connected illuminated arc. Place a
+coordinate seam in its interior. All other pieces vanish near this
+seam. Their carriers are only used on their supported proper arcs;
+they are never required to satisfy exp(iK L_B)=1. Thus S_M is a
+smooth periodic field, with matching values and derivatives across
+the chosen coordinate seam.
+
+### 7.2 Complete laps and returning waves
+
+There is no claim that the actual solution contains no complete lap
+or that its monodromy is a prescribed scalar. The periodic comparison
+will instead be made directly between the exact U_c and the periodic
+V_M. Every actual return is inside their exact difference. The
+finite outgoing branches are stopped where (58) pays their full
+residual. After the complete residual is estimated, native209's
+injective, surjective periodic realization and (3) bound that exact
+difference. This is the justified-periodic-solution option in TASK.
+It requires no unproved denominator estimate for an infinite lap
+series, and it does not infer actual attenuation from a formal carrier
+before the global comparison has been paid.
+
+## 8. Exhaustive residual and endpoint ledger
+
+For any scalar cutoff h, the commutator for (1) is exactly
+
+    [P_K,h]v=-omega^(-2){2h_t v_t+(h_tt+A^(-1)A_t h_t)v}
+       -2A^(-2)h_s v_s-A^(-2)h_ss v+A^(-3)A_s h_s v,
+    A_t=omega kappa, A_s=omega kappa't.                     (60)
+
+There is no mixed second derivative in P_K. The following list
+accounts for every term in P_K S_M.
+
+* Interior illuminated field: (37), with Gamma=0.
+* Interior glancing fields, including both explicit bottom lifts:
+  (22), with the exact action on the shadow halves.
+* Interior directed shadow fields: (54); P_K p_c=0 exactly.
+* Their terminal tangential cutoffs: (58),(60).
+* Illuminated/glancing seams: (42),(60), with costs bounded by
+  CK/rho_K+C/rho_K^2, and Gamma=0.
+* Glancing/shadow seams: (55),(60), with costs at most
+  CK N/log K+CN^2/(log K)^2+Cb_K N/log K.
+  The other branch is identically removed there for all large K
+  by its terminal cutoff, whose cost has already been included.
+* All normal cutoffs and their full normal complement: included in
+  (20),(35)--(37),(54),(55). The latter explicitly covers p_c
+  above the active layer on each shadow seam.
+
+Indeed, applying P_K to (59) gives the component residuals plus
+sum [P_K,h_j]S_j. Since the cutoffs sum to one, on each transition
+the latter sum is the single commutator against the corresponding
+field difference. There is no third field there. The displayed
+seam bounds therefore exhaust the partition derivatives, including
+the A_s term. With T>M+10 they prove the first bulk bound in (5).
+
+### 8.1 The outer normal cutoff of the approximation
+
+All constructed scattered glancing and GO parts vanish below the
+support of [P_K,zeta_b], as do all constructed creeping profiles.
+Thus (59) gives the *exact* identity on that support
+
+    S_M=-h_S p_c,
+    [P_K,zeta_b]S_M=-h_S[P_K,zeta_b]p_c.                    (61)
+
+No tangential derivative of h_S occurs in this commutator, because
+zeta_b depends only on t and P_K has no mixed derivative.
+Where h_S is nonzero, the distance ell to the illuminated arc
+satisfies ell>=D epsilon log K, and strict positive curvature gives
+
+    alpha.nu>=c ell, Gamma<=C ell,
+    exp(N Gamma)|p_c|<=exp[-(cK b_K-CN)ell]                 (62)
+
+on the outer cutoff support. Normal derivatives of the plane cost
+at most CK; normal cutoff derivatives cost b_K^(-1),b_K^(-2).
+Since K b_K/N is a positive constant times N log K, (62) bounds
+(61) by every prescribed negative power of K. This proves the
+second bound in (5). It also explains why S_M need not itself
+have zero top trace: its remaining top value is the explicitly
+controlled shadow term -h_S p_c, and zeta_b gives V_M its exact
+zero top trace.
+
+### 8.2 The source cutoff is retained until its accepted bound is used
+
+For clarity, the incident cutoff in (6) is the one used in native209:
+
+    theta_K=(1-chi_N)eta_(0,K)+chi_N eta_(1,b),
+    eta_(0,K)(t)=eta_base(Kt), eta_(1,b)(t)=eta_(1,*)(t/b_K).
+
+Here chi_N is zero on illumination and shadow ell<=1/N, one on
+shadow ell>=2/N, with the stated smooth transition; all normal
+cutoffs equal one near zero and vanish near b_K. In particular
+theta_K is different from the deficit delta_K and from the
+partition h_I,h_g,h_S. The exact incident forcing [P_K,theta_K]p_c
+occurs identically in P_KU_c and P_KV_M, including its generally
+polynomially large illuminated part. It cancels only upon subtraction.
+
+The entire exact error identity is
+
+    e=U_c-V_M=zeta_b(s_c-S_M),
+    P_K e=[P_K,zeta_b](s_c-S_M)-zeta_b P_K S_M.               (63)
+
+The unknown s_c is still present here. Its term is bounded by (4),
+whose proof used the complete actual density and the all-source
+distance bound Im sqrt((X+omega t nu-y)^2)>=ct^(3/2).
+For b_K in (2),
+
+    K b_K^(3/2) is a positive constant times
+                     K^(1/2)(log K)^(3/2) >> N Gamma_*.
+
+This is the reason (4) is sufficient, rather than an assertion that
+the actual field can be discarded. The other outer-cutoff term is
+paid by (61),(62), and the full bulk term by the preceding ledger.
+Thus (63) gives (7) exactly.
+
+At t=0 the lower traces cancel, both common cutoffs have zero normal
+derivative, and partial_t U_c|_0=omega partial_nu U. At t=b_K
+both fields in (6) are identically zero near the end. All components
+are smooth at each finite K and periodic, so e belongs to D_K.
+Applying the accepted estimate (3) proves the conditional wall
+conclusion (8). No new endpoint lift or unidentified boundary datum
+is left after (18),(19),(59),(61).
+
+## 9. The complete wall approximation and fixed-order choices
+
+The formula for the wall is explicit: at the bottom, the derivatives
+of the source cutoffs vanish and the tangential partition sums to one,
+so
+
+    w_M=h_I K^(-1)omega^(-1)partial_t(p_c+S_GO)|_0
+       +sum_g h_g K^(-1)omega^(-1)partial_t G_g|_0
+       +h_S sum_g beta_g K^(-1)omega^(-1)partial_t C_g|_0.    (64)
+
+Each bottom lift in G_g has zero normal derivative. In the fixed
+central shadow portion, the contribution of each directed branch is
+
+    epsilon omega^(-1)
+       exp{iK(alpha.X(g)+u_g)
+                  +i omega a_1 2^(-1/3)N int_0^(u_g)kappa^(2/3)dv}
+          sum_(j=0)^J epsilon^j partial_y a_(g,j)(u_g,0).    (65)
+
+The leading profile derivative in (65) is
+c(u_g)^(3/2)/(Ai'(-a_1)sqrt(c_g)), by (53). Every higher
+profile and its launch value is fixed by (47)--(52), with the local
+Poisson data of LP. Both complex expressions (65) remain at an
+action tie. Formulas (64),(65),(8), rather than a phase constructed
+from Gamma, are the claimed complete actual wall approximation.
+They preserve the original factor exp(iK alpha.X(g)) at each
+tangency, and exp(iK alpha.v) under translation of the obstacle.
+
+One admissible acyclic order of choices is:
+
+1. Fix the finite analytic geometry, A_0, c_b, the exact source
+   cutoffs, and desired bulk precision M. Fix a reserve T>M+10.
+2. Choose D so its uniform first/second spectral gap times D exceeds
+   T+12. This determines the finite local action exponent C_D.
+3. Choose a finite J with (J+1)/3>T+C_D+12. Construct the LP
+   coefficients and the global transport through this order. Record
+   the finite polynomial exponent P_J actually used in (20).
+4. Choose delta by (21), then L so delta L>T+12. Construct the
+   illuminated reflected GO through that finite order. There is no
+   feedback from L to the previously selected Poisson order J.
+5. Choose H large enough for all finitely many local and transport
+   normal tails; these choices also cover the harmless polynomial
+   losses of the finite construction. GO's cutoff has the stronger
+   decay (36) for every positive fixed H.
+6. Choose K_M large so the charts, disjoint tangency supports,
+   scale separations (16),(34), all logarithmic-power estimates,
+   analytic disk reductions, and native209 conditions hold together.
+
+All constants are uniform over the stated family and all incidences:
+the curvature bounds, fixed finite jets and analytic radii are uniform;
+the two tangencies are smooth functions of incidence by the nonsingular
+Gauss map; and arclength and curvature action have bounded periods.
+This does not claim uniformity in an arbitrary moving analytic shape
+family or differentiate measured data with respect to incidence.
+
+## 10. Stress tests, status, and the first unverified arrow
+
+The following checks are part of the author reasoning, not native
+verification.
+
+* If a free first mode epsilon^r exp(-zE_g^1 sigma)phi_g were added
+  to the local scattered hierarchy, it would grow exponentially
+  as sigma tends to negative infinity. It violates LP's entire-real
+  polynomial growth. On the widened illuminated buffer its growth
+  is exp(c K^(delta/3)), so the computed-field localization cannot
+  silently treat it as a polynomial error. Thus the old free-launch
+  warning remains respected.
+* If a branch were cut at the action tie, its action excess would
+  be zero. On a constant-curvature arc the carrier after weighting
+  has modulus one there, and the derivative part of its cutoff
+  commutator is of order K times its nonzero profile. Formula (58)
+  fails. The cutoffs in (57) deliberately retain both branches until
+  the actual excess is uniformly positive.
+* The negative-distance comparison is only between two constructed
+  scattered fields in illumination. It uses a polynomial norm whose
+  exponent may depend on the fixed finite orders. The buffer is
+  algebraic, so exp(-c K^(delta/3)) pays that exponent. The proof
+  does not repeat the delicate buffer-independent exponent claim
+  in the frozen local selector.
+* A homogeneous periodic field with zero boundary at both normal
+  ends and very small residual cannot independently prescribe
+  nonzero launches: native209 would force its complete current to
+  be small. Our nonzero launch normalization is compatible with
+  that fact because V_M retains the original incident forcing in
+  (6),(63). That forcing is never declared negligible.
+* No complete-lap assumption, real-phase Gram lower bound, cap
+  lower asymptotic, or signed all-weight comparison enters (8).
+
+The exact first provisional input is LP(12)--(15), including its
+entire-real polynomial scattered bounds and the full-normal
+higher-mode remainder. The newly developed global implication is
+also an unverified author argument. If an audit rejects LP, the
+global approximation is not established by this document. If an
+audit finds a defect in the reflected analytic-domain estimates,
+the local-to-global polynomial matching, or a cutoff budget above,
+that defect must likewise be repaired before a whole theorem is
+submitted. There is no unconditional result asserted here.
+
+Subject to that qualification, the global source/seam architecture
+now has a complete proposed residual calculation, rather than a
+placeholder for fixed-shadow propagation or periodicity. It avoids
+using the unverified actual-source identification ID_J as a brick;
+the only actual field enters through accepted native209 at (63).
+It is therefore useful to distinguish LP's construction audit from
+the separately ongoing audit of local section 9.
+
+## 11. Reading, source scope, and preservation
+
+Read this round: TASK and the fixed PROBLEM verbatim; current
+expert_guidance/GUIDANCE.md; own recent local memory; indexed GM
+and fact results; the entire accepted native209 statement/proof;
+the 751-line full_action_residual_architecture.md; the 404-line
+bulk_poisson_primary_input_audit.md; the 301-line
+effective_action_geometry_screen.md; the local manuscript's
+construction sections 1--8 and the previous report's complete
+summary. The frozen section 9 source proof is not repeated here.
+Its previously read content was recalled only for scope control.
+
+Primary source context newly reread: Michael Taylor, *Diffraction
+Effects in the Scattering of Waves*, author revised TeX version,
+section 1, printed pp.4--6, especially (1.12)--(1.21) and the
+following amplitude discussion. Its actual statement is a real
+wave-equation Fourier--Airy parametrix modulo smooth errors; the
+phase construction uses a real fold and, on the other side, formal
+Taylor/Whitney extension. It is methodological context only. It is
+not cited as a complex-normal remainder theorem. The reflected
+analytic estimates (23)--(36) are derived internally here instead.
+No newer external theorem is assumed.
+
+A targeted search_arxiv_theorems query for illuminated reflected GO
+with a cubic glancing expansion parameter returned unrelated
+perturbation, elasticity, and kinetic statements. A narrow public
+fallback located standard diffraction references, but none was
+used as a proof premise or substituted for exact source scope.
+No unavailable-source or whole-corpus search was repeated. The
+already accepted Airy and Hankel inputs remain inside native209;
+the new local Airy construction is explicitly LP, not an unrecorded
+external black box.
+
+The supplied ER/DGS, Melrose--Taylor, Laubin, Harge--Lebeau and ZF
+audits retain their original scopes. In particular, arbitrary real
+algebraic continuation of boundary Airy coefficients into shadow
+does not provide (54); real smoothing cannot be rotated; and the
+finite-order reflected construction on a noncharacteristic analytic
+domain does not purport to analytically continue the entire smooth
+glancing normal form. No physical equal-far-field pair is constructed.
+
+No computation, extra actor, fact_submit, goal/model/account change,
+or outward publication was used. The old local manuscript and prior
+reports are preserved. This bounded deliverable awaits the local
+audit and a whole-global-argument review before any native gate.

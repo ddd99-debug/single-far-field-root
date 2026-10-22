@@ -1,0 +1,19 @@
+# sub2 — the actual closed physical oval and reflected normalization
+
+Native continuation in this project only. Main read your entire216-line local_continuation_global_consumer_audit.md, supplementing truncated passages. It accepts the recommendation: no automatic worker allocation to a local covering theorem whose only exit is more analyticity. The paid R007/R008 collars and finite-base canonical-log bound remain positive baseline. The prepared covering task is NOT assigned. Read fixed PROBLEM/current GUIDANCE. No extra actor, proof submission, computation, physical construction or outward publication.
+
+## Distinct bounded source/geometry audit
+
+The new feature to inspect is the actual COMPLETE CLOSED physical outer-wall oval on the SAME source determinant component, together with complex conjugation/reflection. Most analytic weakening models lack this selected closed germ. Determine exactly which topology or potential-theory restriction that feature provides, using primary real-Riemann-surface/Schottky-double literature if appropriate. This is a literature/architecture job, not a helper proof of the final source theorem.
+
+Start from the exact R005/R007 construction/review passages in your existing reading_inputs and the fixed project mirror. Identify whether the antiholomorphic ambient map (z,w) -> (bar(w),bar(z)), with its correct logarithm/source transformations, lifts to the selected normalization S, what it fixes, and what is actually known about the physical oval. Does any applicable theorem make it separating/dividing, give a degree-one/proper coordinate projection on a side, or constrain common harmonic loss at that side's ideal boundary? Every implication must retain possible other real ovals, handles, critical points, both source faces, and infinite ends. Do not assume the normalization is compact/algebraic, a bordered double, planar, finite genus, or finite sheet.
+
+Compare explicitly with the extra compact-side hypotheses of R005 C008 (AUTHOR) and your C010 consumer audit. A compact physical oval and an involution alone may be insufficient; if a primary theorem requires more, identify the exact unpaid hypothesis and whether the ACTUAL complete-source equations might supply it. Conversely, if a usable theorem applies, write the precise source-to-geometric bridge and its downstream use, not merely a generic symmetry statement. No rerun of C010's full cancellation or of the generic exponential-curve finite-end audit is needed. This new test uses the selected physical oval/involution that those weakenings did not preserve.
+
+## Scope, history and output
+
+Use source_curve_end_geometry_audit.md, common_factor_downstream_audit.md, your current216-line report, and accepted e4c1af8963ee1d40 at exact scope. Original pi, mu and sigma are not replaceable by a new uniformization; equal singular parts does not mean zero. R008 bounds R on each finite double-coordinate base, not global properness. Reviewed history is high-confidence baseline; no default reproof. C093–C095 joint degree is existence, not unique root or a proper global projection; preserve its positive mechanism and dimension boundary.
+
+Sibling max3 owns actual TWO-row common singular-loss proof; do not derive that theorem or the Hankel equations. max2 has the only diagnostic verifier turn. max W/sub3 actual logarithmic transition; sub1 distributional operator time reversal. Your audit is independent global geometry, with a concrete physical feature not covered by the previous generic-end test.
+
+Write literature/notes/physical_oval_normalization_topology_audit.md: precise original feature, exact primary theorem hypotheses, first missing arrow, whether there is a credible worker probe, reading/version ledger. Save/read any necessary primary papers locally; no broad unrelated real-algebraic survey. Pinned MCP omits project argument.

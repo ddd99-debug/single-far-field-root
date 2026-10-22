@@ -1,0 +1,26 @@
+# sub1 — source-class counterpressure beyond the completed real-atomic obstruction
+
+Native SAME-home bounded exploratory source/primary task. Main read your FULL245-line one-coordinateactualsourceend audit: wholewallartificialendpointtermscancel, largeparametertransformsarenotfixedanglecoefficients, reciprocalphaseleadingJacobian maycancel, andno worker-readyend/momentestimate emerged. Do not reissueT-asymptotics orautomaticmomentproof. Completeactualsource andpositivehistory remain.
+
+Read fixedPROBLEM/currentGUIDANCE. No actor/gate/computation/physicalcounterexampleconstruction/allocation/publication. Speculativemethod adviceonly,notfact. Mainis testing whether a materiallydifferent O/H source-class mechanismexists.
+
+## Bounded question
+
+Native d485c004149d13c6 refutes blanketdistributional-kernelregularity using a REAL finiteantipodalplanewave superposition with exactnestedzeroovals. The original incidentdelta has two realphysicalphases anddoesnotbelongto thatrealclass. Investigate whether established primaryresults on commonnodalcurves of FINITE Fourier/exponentialpolynomials, irreducibility/divisibility and spectral support ononecircle give a genuinely stronger restriction when TWO real-linearlyindependent same-frequency entirefinite-plane sums share a completecompactregularcurvedzero loop.
+
+Do not assertthisrestrictiontrue. The concrete candidate toscreen is: sharedcompactregularzerooval forces the twofinite-plane sums tobeproportional, or forces a specific exceptional separable/commonfactor geometry. Checkknownexactcounterexamples and the exactfrequency-arithmeticassumptions (commensurateLaurentpolynomial versusarbitraryrealwavevectors). LocalconfocalHelmholtztwo-phasegerms alreadydefeat genericPDElocalrigidity, but are notautomaticallyfiniteFouriersums; straightnodallines/separablegridsare different fromcompletecompactregularovals. The finitefrequencyrestrictionmustdo realwork.
+
+Then examine the ORIGINAL consumer honestly. A finite-atomic result alone doesNOT prove the originaltarget: actual time reversal in the matchingkernel produces reverseddelta PLUSa smoothangularcorrection, not anotherpurefiniteatomicincidence. Determinewhetheranyvalid mechanism survives adding a specified analytic/L2 angularremainder, or whetherthatpassageisessentiallytheoriginalopenproblem. No useofadditionalmeasuredincidences. No changedmultiwaveexperimentcanbe advertisedasoriginalunitplanefact. Ifthereisnocredibleconsumer beyondanothernarrowtoyclass, sayso and do notrequestaworkerjusttoproduce examples.
+
+## Historical / nativebaseline and exclusions
+
+- Native d485c004149d13c6 fullstatement/proofmechanism: arbitraryfiniteJ0zeroselection, positiveequispacedantipodalatomicincidence, actualanalyticconvexnestedzeroovals; consecutivecasekernelH^-s exactlyatomicspan, L2kernel0. OneREALphase. Do notrebuildit or claimtrivialL2kernelregularizesallinputs.
+- Read literature/notes/operator_methods_single_column.md and the completedtime-reversalreport locatedviaSURVEY/ROUTES/GM: T=ThetaS is anantilinearinvolution onfullmatchingkernel, reversedatomcomeswithsmoothcorrection, no extraL2vector byiteration. R017completeannularnormalimage keepsallmultiplicity; ranktwo/globalreversingisometryexclusionsdonotcoverarbitrarypairs.
+- R002 reviewedHardy/incomingclass precise factorialFourierdecay andfinitecentercancellation: do notconfusefiniteatoms,smoothangularL2waves,periodicentirefactorialclass oractualoutgoingscatteredfields. Checkwhichspace a citeddivisibilitytheoremactuallyuses.
+- crossing_common_germ_rigidity_audit.md preservesrealindependentcurvedlocalgerms, notfiniteFourier/globalovals. R013legalouterzeroovalalreadyrealizesfullsourceidentities. C093–C095positivegeneralinput/finitephysicalillumination/jointclosure warnagainstunqualifiedlocalimpossibility;3Dnot2D.
+
+No originalphysicalcounterexample constructionis authorized. Purelogicalsource-classcounterpressuremay be usedonlyatitsstatedauxiliaryscope; no donors/tubes/radiussearch/numericalrootfinding. No computationneeded; no barscripts.
+
+## Output / siblings
+
+Write absoluteproject literature/notes/atomic_two_phase_source_class_audit.md. Includeexactcandidate/refutationorprimaryscope,finitefrequencyarithmeticlimits,firstnewmechanism,actualsourceconsumerorconcretefailure,readingledger. Atmostone worker-readyprobe onlyifitadds real informationbeyond d485 andtheknownsmoothcorrection. maxAirysign/max2W12gate/max3sharpaction/sub2globalreview/sub3certificate are separate. No broadoperatorliteraturesurvey orrepeateddelta-specifictautology.

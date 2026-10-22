@@ -1,0 +1,29 @@
+# U1 — new actual-source quadratic kernel form: whole audit and uniqueness interface
+
+Main read all386 lines of cubic_stream_weighted_matching_source_audit.md, its final and your native exit. Same released U1 share, no added actor/gate. Its positive2511.16516v1 single-orthant C1,alpha tool and precise missing full matching are retained; U3max2 owns the explicit positive-k second-phase construction. Do not duplicate it or continue generic weighted literature review.
+
+## Current picture and genuinely new material
+
+Read fixedPROBLEM and currentGUIDANCE. Goal remains the original coefficient-one plane at pre-fixedk,d and whole complex farfield for connected smooth planar obstacles. HumanhalfC/halfU applies. Native1a8e9272aeee0a0b is the complete general-input double-wallSECTION, not an original-p theorem. ReviewedR001–R017/C093–C095 stay high-confidence at their scopes, no blanket reproof.
+
+C1max just returned a NEW593-line manuscript workers/max/drafts/C1_actual_kernel_quadratic.md, SHA0cc8e72371e83c66fcb8b0bb372c25aa0f5d617938c3bd1607922723b2c343cc, GM e28741aafa2a4793 (28975characters); fullreport worker_report/max/20261021T225043Z.md290lines. Main read the entire report, not all593prooflines. Its actual-source Hessian and normal frame are new, no viable finite original-source base was found, no gate. This is AUTHOR, never a predecessor.
+
+For full actual trace F(Gamma,Sigma), full kernel directionsv=(h,H),w=(j,J), and a cokernel rowell annihilating BOTH complete real shape spaces, the proposed curvature-free formula is
+ Q_ell(v,w)=ell(E[h Lambda_a(qj)+j Lambda_a(qh)]-H Lambda_b(gJ)-J Lambda_b(gH)-HJ(f_ss+k²f)).
+Hereq isactualinnercurrent,g actualU outer normal,f actualoutertrace,E full outgoing transfer. It retains the full Schurkernel/cokernel, not a finite matrix truncation. At a root scalarflux row is quadraticnull and joint translations are mixed-null; offrootnormaltranslations retain -(t.t_b)f_s. A centroid slice treats translations geometrically. A new real analytic Bezout frame for g,g# avoids division by individual complex normal zeros and gives finitejet compatibility when common zeros occur. It is LINEAR, no repair of the prior fixed gained-width Hessian failure. The conditionalquadraticroot certificate remains unapplied.
+
+## Bounded question
+
+Read and audit the WHOLE593-line manuscript against actualsource/normalchart conventions, fullphysicalspaces and the already completed literature/notes/actual_root_index_source_obstruction.md and actual_trace_source_sensor_transport_audit.md interfaces (targeted relevant parts; do not redo oldwholeaudits). Is the exact quadratic form/flux/translation/normalframe package sound at its stated scope, and does it identify ANY new original-source obstruction or admissible nontranslation-kernel mechanism that the prior conditional index/sensor did not already supply? This is U1 mathematical audit and architecture, not C1 root construction and not a new fact proof by a helper.
+
+Focus on the genuine uncertainty: weighted outgoing boundary forms are not automatically signed, and ordinaryL2 adjoint representations are not every analyticfunctional cokernel. Identify whether actual source/Helmholtz/completeannular Green identities force any further null or sign property beyond the alreadyremoved scalarflux andtranslations. If no such inference follows, locate the first free fullsource term precisely and state zero ready uniquenessprobe. Do not assume a hypothetical matchedpair exists merely to declareoriginalC solved; conditional identities may still be useful. Do not manufacture a changed-input/free-density counterexample and label it an originalsource counterexample. If an explicit changed-input test helps disprove an OVERBROAD algebraic inference, retain exactly what it cannot decide forp.
+
+Audit actual offrootterms and widths carefully: inner/outer curvature cancellation uses annihilation of FULLrange; alltailinverse andSchurcolumns remain hypotheses. No double-spendinglowvariables, hidden trace/source replacement, arbitraryslice or total-versusleast-squaresHessian swap. Check the realnormalframe commonzeros/stripboundarydivision, finitejet realdimension and whether these rows were already included inSchur. Check conditionalrangebalance andfinitequadraticcertificate only as needed to judge claimed carrying content; they are not a physicalbase.
+
+## History and boundaries
+
+Read c093_c095_positive_interfaces.md and planar_positive_history_coverage.md/R017 interfaces: historicalrealshapeinverse/finitecompatibility/actualfeedback are positive models; R014linearload exclusion,R016fullisolatedkernelassumption,R017translation-rank failure prevent repeating oldclaims. The acceptedSECTION's movingconformalscale differsfromthisfixedtarget; do not refute it by the oldnonlinearwidthcountertest. Full indexed localisofield rigidity remains an open globalconsumer, not suppliedbythis report.
+
+C2max3 ownsoriginalplaneFresnelillumination; C3sub6 auditsnewwholeconicreturn; U2max4 provescompletealtered-inputsourcecomponentandholdssolegate; U3max2 constructsfullsecondphase. C1's nextfinitebasearchitecture is main's decision. Do not duplicate those questions or spawn anyone.
+
+Write literature/notes/actual_kernel_hessian_source_audit.md with exactread/hashscope, carryingerrors/repairs ifany, whatisnewversusold, and atmostONE genuinelysmalleroriginal-sourceUprobe (orzero). State difficulty/progress honestly; no ceremonial localpasslist. Primary sources only when needed, projectcopiesfirst; no privateupload. AllnewconclusionsADVICE, no fact_submit/main/store/authormanuscript/workerprivatememory changes, no otherprojectread, no externalpublication/messages/model/account/Goal change. Mathematics is textual; if real computationneeded, frameitformain todelegateONLYpharoscomputeDEFAULT, scripts/resultscomputation/. Finish boundedreviewnaturally.

@@ -1,0 +1,1457 @@
+              www.oeaw.ac.at
+
+
+
+
+ Inverse acoustic obstacle
+ scattering problems using
+multifrequency measurements
+
+
+      M. Sini, T.T. Nguyen
+
+
+
+       RICAM-Report 2011-28
+
+
+
+
+                      www.ricam.oeaw.ac.at
+           Inverse acoustic obstacle scattering problems using
+                           multifrequency measurements
+                        Mourad Sini and Nguyen Trung Thành
+    Johann Radon Institute for Computational and Applied Mathematics (RICAM),
+                            Austrian Academy of Sciences
+                      Altenbergerstrasse 69, A-4040 Linz, Austria
+       Email addresses: mourad.sini@oeaw.ac.at, trung-thanh.nguyen@oeaw.ac.at
+
+                                         October 13, 2011
+
+
+                                              Abstract
+
+         In this paper, we investigate the problem of reconstructing sound-soft acoustic obstacles
+     using multifrequency far field measurements corresponding to one direction of incidence.
+     The idea is to obtain a rough estimate of the obstacle’s shape at the lowest frequency using
+     the least-squares approach, then refine it using a recursive linearization algorithm at higher
+     frequencies. Using this approach, we show that an accurate reconstruction can be obtained
+     without requiring a good initial guess. The analysis is divided into three steps. Firstly, we
+     give a quantitative estimate of the domain of local convexity of the least-squares objective
+     functional at the lowest frequency. This result enables us to obtain a rough approximation
+     of the obstacle at the lowest frequency from any initial guess in this convex domain using
+     gradient-based iterative procedures. Secondly, we describe the recursive linearization algo-
+     rithm and analyze its convergence for noisy data. We qualitatively explain the relationship
+     between the noise level and the resolution limit of the reconstruction. Thirdly, we justify a
+     conditional asymptotic Lipschitz stability estimate of the illuminated part of the obstacle at
+     high frequencies. The performance of the algorithm is illustrated with numerical examples.
+
+   Keywords: Inverse obstacle scattering, multifrequency, recursive linearization algorithm,
+convergence, high frequency stability.
+   AMS classification codes: 35R30, 65N21, 78A46.
+
+
+1    Introduction
+The main objective of inverse obstacle scattering problems is to reconstruct the shape and/or
+physical properties of penetrable or impenetrable obstacles using the scattering theory of waves,
+for example acoustic, electromagnetic or elastic waves. Its applications can be found in several
+fields such as nondestructive evaluations, medical imaging, geophysics and remote sensing. In
+
+
+                                                   1
+                                                                                                    2
+
+these problems, incident waves are sent and the waves scattered by the obstacles are measured
+either near (near field measurements) or far away (far field measurements) from the obstacles.
+In the literature, different methods have been used to solve the inverse scattering problems,
+depending on the types of measurements. For methods applied to measurements at a fixed
+frequency, we refer the reader to [6, 10, 20, 23] and the references therein.
+     In this work, we consider the problem of reconstructing the shape of a sound-soft acoustic
+obstacle using far field measurements associated with incident plane waves sent from only one
+incident direction but at multiple frequencies. Using only one incident direction makes this
+type of measurements very feasible in practice, especially when it is not possible or too time-
+consuming to perform the data acquisition for many different incident directions. The motivation
+for using multifrequency data is explained as follows. On the one hand, at low frequencies, we
+know that the reconstruction problem is uniquely solvable, see [11], but its stability is poor
+(only of log-type), see [18, 25]. That means, at low frequencies, it is difficult to reconstruct small
+details of the obstacle. On the other hand, at high frequencies, this inverse problem may not be
+uniquely solvable but it is more stable (see section 5).
+     To take the advantages of both low and high frequencies, we use the following approach. We
+first use the data at the lowest frequency to reconstruct a rough approximation of the obstacle’s
+shape by minimizing the least-squares objective functional. Then, we refine the reconstruction
+by using recursive optimization methods at higher frequencies. As shown in the next sections,
+this approach enables us to obtain an accurate reconstruction of the part of the obstacle’s
+boundary illuminated by the incident plane waves without requiring a good initial guess. The
+analysis of this approach is divided into three steps.
+     In the first step, we investigate the behavior of the least-squares objective functional at the
+lowest frequency. More precisely, we derive a quantitative estimate of the set of local convexity
+of the objective functional at a fixed frequency, see Theorem 3.2. Our analysis shows that, the
+size of this set is inversely proportional to the used frequency, i.e., the smaller the frequency, the
+larger the set of convexity. As a consequence, if the obstacle is expected to be contained in a
+known domain, the lowest frequency should be chosen small enough so that the set of convexity
+of the objective functional contains this domain. Then any shape in this domain can be used as
+an initial guess to obtain an approximation of the obstacle’s shape due to the convexity of the
+objective functional. The proof of this result is based on the quantitative uniqueness results of
+Colton and Sleeman [11], see also Gintides [13], and the injectivity of the domain derivative of
+the far field operator which maps the obstacle’s shape to the far field pattern of the scattered
+wave.
+     The appropriate choice of the lowest frequency avoids the need of a good initial guess to
+obtain an approximation of the true shape. However, due to the lack of good stability at low
+frequencies, we can only expect a rough approximation (e.g., we may obtain only an approx-
+imation of the obstacle’s size). To increase the accuracy, our idea is then to use this rough
+approximation as an initial guess for minimizing the objective functional at a higher frequency.
+                                                                                                3
+
+For this purpose, we make use of recursive optimization methods. The second step is devoted
+to the convergence of the recursive optimization algorithms. As an example, we use a recursive
+linearization algorithm (RLA) which was proposed by Chen [7] for the inhomogeneous medium
+problem. The idea of this algorithm is to replace the nonlinear least-squares objective functional
+at each frequency by a linearized one using the Taylor expansion at the solution at a lower fre-
+quency. The linear convergence of this algorithm was first proved by Bao and Triki in [4] for the
+inhomogeneous medium problem in the case of noiseless data. Following the same techniques as
+[4], we also prove the linear convergence of the RLA for the obstacle problem with the presence
+of noise, see Theorem 4.5. We should emphasize that, unlike the noiseless case of [4], we show
+that a condition relating the noise level and the resolution limit of the reconstruction must be
+satisfied in order to guarantee the convergence of the algorithm (see Remark 4.3). In the proof,
+we also simplify some arguments and hypotheses of [4]. Note that other recursive optimization
+methods, such as the second order approximation or fully nonlinear recursive algorithm, are
+possible instead of the RLA, see, e.g., [5, 9].
+     The approximation at the highest frequency is considered as the reconstruction of the ob-
+stacle’s shape using this type of algorithms. To understand its accuracy, in the third step, we
+discuss the stability at high frequencies. In this part, an asymptotic expansion of the far field
+pattern with respect to frequency obtained by Gutman and Ramm [14] is used. The asymptotic
+expansion represents the far field pattern as a function of the curvature and the so-called sup-
+port function of the obstacle at high frequencies. We justify a conditional asymptotic Lipschitz
+stability estimate of the support function on the part of the obstacle’s boundary illuminated by
+the incident wave, see Theorem 5.2. This result explains why we can reconstruct small details
+of the illuminated part at high frequencies.
+     The rest of the paper is organized as follows. In section 2, we state the forward and inverse
+problems under investigation. Section 3 is devoted to the analysis of the reconstruction problem
+at the lowest frequency. In section 4 we recall the RLA and discuss its convergence. The high
+frequency stability estimate is given in section 5. In section 6, we show numerical results to
+illustrate the performance of the method. Finally, we draw some conclusions and perspectives
+in section 7.
+
+
+2    Problem statement
+We consider the scattering of time-harmonic acoustic waves by a two-dimensional sound-soft
+obstacle D ⊂ R2 . The total field u associated with an incident wave ui can be represented as
+the solution to the following two-dimensional Dirichlet boundary value problem [10]
+
+                                ∆u(x) + k 2 u(x) = 0, x ∈ R2 \ D̄,                            (1)
+                                u(x) = 0, x ∈ ∂D,                                             (2)
+                                             s              
+                                      p      ∂u (x)      s
+                                  lim   |x|         − iku (x) = 0,                            (3)
+                                |x|→∞         ∂|x|
+                                                                                                     4
+
+where k is the wavenumber and us := u − ui is the scattered field. In the above system, the
+incident wave ui is assumed to satisfy the equation ∆ui (x) + k2 ui (x) = 0, x ∈ R2 . The equation
+(3) is called the Sommerfeld radiation condition, which guarantees the unique solvability of the
+problem (1)–(2).
+    The well-posedness of the problem (1)–(3) is well-known under the assumption that ∂D is
+Lipschitz (see, e.g., [22]). Moreover, the asymptotic behavior of the scattered field us at infinity
+can be represented by
+
+                                    eik|x|
+                           us (x) = p u∞ (x̂) + O(|x|−3/2 ), |x| → ∞,                              (4)
+                                       |x|
+
+where x̂ := x/|x| and u∞ is an analytic function on the unit circle S1 := {x ∈ R2 : |x| = 1}
+referred to as the far field pattern of the scattered field us .
+      In this work, we make use of incident plane waves of the form ui (x) := eikx·θ , with θ ∈ S1
+being a fixed direction of incidence. The inverse problem we investigate here is to reconstruct
+the obstacle D from measured far field patterns u∞ (x̂, k), x̂ ∈ S1 , for one direction of incidence
+θ ∈ S1 and multiple wavenumbers k in the interval [kl , kh ]. Here kl and kh satisfy the condition
+0 < kl < kh and we denote the far field pattern by u∞ (x̂, k) to emphasize its dependence on the
+wavenumber k.
+      The uniqueness of this inverse problem is known in the literature if a band of wavenumbers
+[kl , kh ] is used, see, e.g., [24]. For a finite number of wavenumbers, as we consider in this paper,
+the uniqueness is guaranteed if the lowest frequency is small enough, see, e.g., [11, 13]. For
+local uniqueness at each frequency, see [26]. In the case that we have more a priori information
+about the obstacle’s shape, some global uniqueness results at an arbitrary but fixed frequency
+have been published. For example, if the obstacle is polygonal, see [2, 8] and if the obstacle is
+nowhere analytic, see [16]. Regarding the stability issue, loglog stability estimates are given in
+[18] and an improved log stability estimate is shown in [25].
+      To reconstruct the obstacle’s shape using iterative algorithms, parametrization methods are
+usually required to represent the shape. One of the most common parametrization methods is
+to use harmonic expansions. For the sake of simplicity, we confine our investigation to the case
+of star-shaped obstacles. We note that, our analysis can also be applied to other types of shapes
+using, e.g., perturbation representations, see, e.g., [3, 21]. Under the assumption of star-shaped,
+the boundary of the obstacle D can be represented by the following formula in polar coordinates
+
+                    ∂D = {x(t) ∈ R2 : x(t) = x0 + r(t)(cos t, sin t), t ∈ [0, 2π]},                (5)
+
+where x0 is a given internal point of D in R2 and the radial function r is positive in [0, 2π] with
+r(0) = r(2π). In the following, we denote by D(r) to indicate the dependence of the obstacle on
+its radial function r. In this paper, we assume that the shape is of class C 3 , i.e., r ∈ C 3 [0, 2π].
+We denote by X := {ϕ ∈ C 3 [0, 2π] : ϕ(0) = ϕ(2π)} and X + := {ϕ ∈ X : ϕ(t) > 0 ∀t ∈ [0, 2π]}.
+It is clear that r ∈ X + . The space X is equipped with the C 3 −norm.
+                                                                                                   5
+
+    For each wavenumber k, we define the far field operator F (·, k) from X + to Y := L2 (S1 )
+which assigns each function r ∈ X + to the far field pattern u∞ (·, k, r) of the forward scattering
+problem (1)–(3) with D = D(r). The “domain derivative” of F at r in the direction a ∈ X is
+defined by
+                                               F (r + ǫa, k) − F (r, k)
+                           ∂r F (r, k)a := lim                          .
+                                           ǫց0            ǫ
+We call ∂r F (r, k) the domain derivative of F at r. It is a linear operator from X to Y . The
+calculation of ∂r F (r, k)a is given in the following theorem, which was proved by Kirsch, see [19].
+
+Theorem 2.1. Let r ∈ X + , a ∈ X and u be the total field of the problem (1)–(3) with D = D(r).
+Then the domain derivative ∂r F (r, k)a exists and is given by
+
+                                          ∂r F (r, k)a = ũ∞ ,
+
+where ũ∞ is the far field pattern of the following problem
+
+                 ∆ũ(x) + k2 ũ(x) = 0, x ∈ R2 \ D̄,                                             (6)
+                                                          ∂u(x(t))
+                 ũ(x(t)) = −a(t)(cos t, sin t) · ν(x(t))          , x(t) ∈ ∂D, t ∈ [0, 2π],     (7)
+                                                          ∂ν
+                        p       ∂ ũ(x)
+                   lim    |x|           − ikũ(x) = 0,                                           (8)
+                 |x|→∞           ∂|x|
+with ν(x) being the outward unit normal vector at x ∈ ∂D.
+
+    The following lemma, which is a consequence of Theorem 2.1, plays a crucial role in estimat-
+ing the domain of local convexity in Section 3 as well as the convergence analysis of the RLA in
+Section 4.2. For its proof, see [19, 21].
+
+Lemma 2.2. For each r ∈ X + , the domain derivative ∂r F (r, k) is an injective linear operator
+from X to Y .
+
+Remark 2.1. Theorem 2.1 and Lemma 2.2 are also valid for domains of class C 2 , see [19].
+However, since we need the boundedness of the derivatives of the far field operator up to the
+second order, the shape needs to be more regular, see [15] for the formulation of the second
+domain derivative of the far field operator. In this case, the far field operator can be proved to
+be twice continuously differentiable with respect to r and k.
+
+    In the following sections, we denote by u∞,δ
+                                              m (·, k) the noisy measured far field pattern, which
+is assumed to belong to L2 (S1 ), at the wavenumber k with the noise level δ ≥ 0. We define the
+operator F̃δ from X + to Y by F̃δ (r, k) := F (r, k) − u∞,δ
+                                                        m (·, k). Using the recursive optimization
+methods, we determine the obstacle’s shape by minimizing the objective functional
+                                           1
+                                 Gδ (r, k) :=kF̃δ (r, k)k2Y , r ∈ X + ,                           (9)
+                                           2
+recursively with respect to frequency. That is, we first minimize Gδ (r, kl ) at the lowest frequency
+kl . Then the obtained solution is used as an initial guess to minimize the objective functional
+(9) at a higher frequency. The process is repeated until the highest frequency.
+                                                                                                    6
+
+3    Obstacle reconstruction at the lowest frequency
+To minimize the objective functional Gδ (r, kl ), we make use of gradient-based iterative algo-
+rithms. Since these algorithms can, in general, only determine a local minimum of Gδ (r, kl ), it
+is necessary to start from a ”good” initial guess. To quantify how good the initial guess should
+be, we derive a quantitative result concerning the set of local convexity of Gδ (r, kl ). We show
+in the following that this set is inversely proportional to the wavenumber kl . As a consequence,
+for kl high, the objective functional is very oscillatory and has many local minima which needs
+an initial guess close to the true solution. On the contrary, for small kl , the set of local convex-
+ity around its solution is large enough which allows us to obtain an approximation of the true
+solution without the need of a good initial guess.
+     We should note that the results of this section are not only crucial for the performance of
+the RLA but also of importance on their own in the framework of inverse scattering theory.
+In particular, it shows how a quantitative uniqueness result of the inverse problem provides an
+estimate of the set of local convexity of the corresponding objective functional to be minimized.
+     Denote by re the radial function of the true shape. Let us first consider the noiseless data,
+i.e., δ = 0. Recall that F̃0 (re , kl ) = 0. The following theorem gives an explicit estimate of the
+region of local convexity of the objective functional G0 (·, kl ).
+
+Theorem 3.1. Suppose that the obstacle D is contained in the disk B(x0 , kπl ) centered at the
+point x0 as given in (5) and radius kπl . Then the objective functional G0 (·, kl ) is convex in the
+set B( kπl ) := {r ∈ X + : krk ≤ kπl }, where krk represents the maximum norm of r.
+
+Proof. The proof is based on the quantitative uniqueness result of Colton and Sleemann [11]
+and the injectivity of the domain derivative ∂r F (r, kl ). Recall the definition of the derivative of
+G0 (·, kl ) at r in the direction a ∈ X:
+
+                                                     G0 (r + ǫa, kl ) − G0 (r, kl )
+                            G′0 (r, kl )a := lim                                    .
+                                              ǫց0                 ǫ
+
+From (9) we have
+
+                                       1              F̃02 (r + ǫa, kl ) − F̃02 (r, kl )
+                                                 Z
+                        G′0 (r, kl )a = lim                                              ds
+                                       2 ǫց0                         ǫ
+                                                S1
+                                        Z                                                        (10)
+                                    =        F̃0 (r, kl )∂r F̃0 (r, kl )ads.
+                                        S1
+
+Suppose that r ∈ X + is an extreme point of G0 (·, kl ). Then we have G′0 (r, kl )a = 0 for all
+a ∈ X. On the other hand, it follows from Lemma 2.2 that the domain derivative ∂r F̃0 (r, kl ),
+which is equal to ∂r F (r, kl ), is injective. Moreover, as remarked by Kress [21], this operator can
+be extended to be a bounded linear operator, which we also denote by ∂r F̃0 (r, kl ), from L2 [0, 2π]
+to L2 (S1 ) and this extended operator has a dense range. From the denseness of X in L2 [0, 2π]
+                                                                                                                    7
+
+we deduce that the set {∂r F̃0 (r, kl )a, a ∈ X} is dense in L2 (S1 ). Therefore, it follows from (10)
+that F̃0 (r, kl ) ≡ 0. This is equivalent to G0 (r, kl ) = 0.
+    Now we make use of the uniqueness result by Colton and Sleeman [11]. It says that, using
+one incident plane wave, the inverse obstacle problem has a unique solution provided that the
+obstacle falls within the disk centered at the origin and radius kπl . It is still true for the disk of
+the same radius centered at x0 . This uniqueness implies that re is the only zero point of the
+objective functional G0 (·, kl ) in B( kπl ). Thus, G0 (·, kl ) has only one extreme point in the set
+B( kπl ). Moreover, this point is a minimum of G0 (·, kl ). Hence, it is convex in B( kπl ). The proof
+is complete.
+
+    Next, let us consider the noisy operator F̃δ (r, kl ) and the corresponding least-squares objec-
+tive functional Gδ (r, kl ). We rewrite F̃δ as
+
+                                       F̃δ (r, kl ) = F̃0 (r, kl ) + f δ (re , kl ),
+
+where f δ (re , kl ) := F (re , kl ) − u∞,δ                                         δ
+                                        m (·, kl ) represents the noisy term with kf (re , kl )kY ≤ δ. Due
+to the presence of the noise, the objective functional Gδ (·, kl ) may not be convex in the set B( kπl )
+any more. To restore its convexity, we add a Tikhonov regularization term, i.e., we consider the
+following regularized objective functional
+                                    1                                   1
+                       Gγ (r, kl ) = kF̃0 (r, kl ) + f δ (re , kl )k2Y + γkrk2X , r ∈ X + ,                     (11)
+                                    2                                   2
+where γ is a positive parameter known as the regularization parameter. We show that for
+properly chosen γ, the objective functional Gγ (·, kl ) becomes convex in the set B( kπl ). Indeed,
+differentiating (11) with respect to r twice, we obtain:
+                                                                                  
+      G′′γ (r, kl )(a, a) = F̃0 (r, kl ) + f δ (re , kl ), ∂rr
+                                                            2
+                                                               F̃0 (r, kl )(a, a)      + k∂r F̃0 (r, kl )ak2Y + γkak2X
+                                                                                     Y
+                                                                                        
+                          = G′′0 (r, kl )(a, a) + f δ (re , kl ), ∂rr2
+                                                                       F̃0 (r, kl )(a, a)    + γkak2X , ∀a ∈ X.
+                                                                                       Y
+
+Since the noiseless objective functional G0 (·, kl ) is convex in B( kπl ), G′′0 (r, kl )(a, a) ≥ 0 ∀r ∈
+B( kπl ), ∀a ∈ X. If γ is chosen to be γ = dδ with d ≥ maxπ k∂rr   2 F̃ (r, k )k
+                                                                          0      l L(X×X,Y ) , which is
+                                                        r∈B( k )
+                                                               l
+bounded (see Remark 2.1), then it is clear that Gγ (r, kl ) is positive semi-definite in B( kπl ).
+                                                 ′′                                                               As
+a consequence, Gγ (·, kl ) is also convex in the same set.
+    We summarize the above analysis in the following theorem.
+
+Theorem 3.2. Let δ ≥ 0 be the measured noise level. Then with the regularization parameter
+                                  2 F̃ (r, k )k
+γ chosen to be γ = dδ, d ≥ maxπ k∂rr  0     l L(X×X,Y ) , the regularized objective functional
+                                 r∈B( k )
+                                         l
+Gγ (·, kl ) is convex in the set B( kπl ).
+
+    From this theorem we can conclude that, any radial function in the set B( kπl ) can be used
+as an initial guess for locally convergent gradient-based methods to obtain an approximation
+                                                                                                     8
+
+of the exact shape. Clearly, the smaller kl , the larger the set. In particular, if the obstacle is
+expected to fall into a given region, we should start with kl small enough so that B( kπl ) contains
+this region. Note that the radius of the convex disk in Theorems 3.1 and 3.2 can also be chosen
+to be 4.49
+        kl based on the uniqueness result by Gintides [13] which improved the result of Colton
+and Sleeman. We can also use the local uniqueness result of Stefanov and Uhlmann [26] to prove
+the local convexity of the objective functionals G0 (·, kl ) and Gγ (·, kl ) at an arbitrary frequency.
+
+
+4     Recursive linearization algorithm and its convergence rate
+The reconstruction at the lowest frequency kl provides an approximation of the obstacle. How-
+ever, due to the poor stability of the reconstruction problem at low frequencies, the result of this
+step is just a rough estimate of the obstacle. To enhance the reconstruction accuracy, we make
+use of the RLA, as an example of the recursive optimization methods, to obtain approximations
+at higher frequencies. The algorithm was first described in [7] for medium scattering problems.
+The idea of this algorithm is to replace the original nonlinear ill-posed problem at each frequency
+by a linearized one. The linearization is done using Taylor expansion of the far field operator at
+a solution of the inverse problem at a lower frequency. The algorithm is described hereafter for
+the problem under consideration.
+
+4.1   Description of the RLA
+Suppose that the far field pattern is measured at the discrete set of frequencies kj := kl +j∆k, j =
+0, 1, . . . , N, with ∆k = khN−kl . Assume further that we have a rough approximation r0 of the
+exact radial function at the lowest frequency k0 = kl , which can be obtained by the first step
+described in the previous section. At the wavenumber kj+1 , given an approximation rj at kj ,
+we write the far field operator F as
+
+                F (r, kj+1 ) = F (rj , kj+1 ) + ∂r F (rj , kj+1 )(r − rj ) + O(kr − rj k2X ).
+
+The nonlinear objective functional Gδ (r, kj+1 ) given by (9) is linearized using this equality.
+Then, we find an approximation rj+1 at kj+1 by rj+1 = rj + ∆rj , with ∆rj being the solution
+to the linear least-squares problem
+                                     1
+                      ∆rj := argmin∆r kF̃δ (rj , kj+1 ) + ∂r F (rj , kj+1 )∆rk2Y .
+                                     2
+Since this problem is generally ill-posed, we replace it by the following regularized one using the
+Tikhonov regularization method
+                                                                                     
+                                 1                                         2  1     2
+             ∆rj := argmin∆r       kF̃δ (rj , kj+1 ) + ∂r F (rj , kj+1 )∆rkY + αk∆rkX .        (12)
+                                 2                                            2
+The solution to this minimization problem is given by
+
+                               ∆rj = −(αI + A∗j Aj )−1 A∗j F̃δ (rj , kj+1 ),
+                                                                                                  9
+
+where Aj = ∂r F (rj , kj+1 ) and A∗j is its adjoint operator. Hence, the approximation rj+1 is given
+by
+                              rj+1 = rj − (αI + A∗j Aj )−1 A∗j F̃δ (rj , kj+1 ).                (13)
+
+The equation (13) is solved recursively until the highest wavenumber kN = kh . The algorithm
+is summarized as follows.
+
+Algorithm 4.1 (Recursive linearization algorithm).
+
+   • Given u∞,δ
+            m (·, k) for k = k0 , . . . , kN and the parameters α > 0, γ > 0.
+
+   • Step 1: find an approximation r0 of r at the lowest frequency k0 by minimizing the objective
+     functional (11).
+
+   • Step 2 (recurrence)
+      For j = 0, . . . , N − 1
+                                                         ∞,δ
+        – Calculate F̃δ (rj , kj+1 ) = F (rj , kj+1 ) − um   (·, kj+1 ).
+        – Calculate Aj = ∂r F (rj , kj+1 ) and its adjoint A∗j .
+        – Update the reconstruction: rj+1 = rj − (αI + A∗j Aj )−1 A∗j F̃δ (rj , kj+1 ).
+
+      End (for).
+
+    The approximation rN is considered as the reconstruction result of the RLA. The convergence
+of the algorithm is discussed in the next subsection, while its accuracy is investigated in Section
+5.
+    To implement Algorithm 4.1, it is necessary to represent the radial functions rj as functions
+of a finite number of parameters. Since any radial function r(t) satisfies r(0) = r(2π), it can
+be considered as a periodic function with the period of 2π. Hence, we can represent it as the
+following Fourier series
+                                         X∞
+                             r(t) = β0 +     (βm cos mt + γm sin mt).                          (14)
+                                             m=1
+
+We note that the Fourier coefficients βm and γm converge to zero at infinity. Their convergence
+rate depends on the smoothness of the function r(t), see [12]. For each number M ∈ N , we
+define the cut-off approximation r M (t) of r(t) by
+                                               M
+                                               X
+                             r M (t) := β0 +         (βm cos mt + γm sin mt).                  (15)
+                                               m=1
+
+It is clear that, for large M , r M is different from r just in high frequency modes which represent
+small details of the obstacle shape. For a given value δ̃ > δ, there exists a number M0 (k) ∈ N
+depending on k such that kF (r M , k) − F (r, k)kY ≤ δ̃ − δ for all M ≥ M0 (k). Consequently,
+kF (r M , k) − u∞,δ
+                m (·, k)kY ≤ δ̃ for M ≥ M0 (k). Note that M0 (k) depends also on δ̃ and δ, but
+                                                                                                        10
+
+we ignore these parameters since they are fixed throughout the rest of this section. From this
+analysis, we can simplify the inverse problem by determining the cut-off approximation r M (or
+its Fourier coefficients) instead of the radial function r itself. By this simplification, the inverse
+problem becomes finite dimensional. For later use, we denote by XM the subspace of X which
+contains all functions of the form (15), i.e., XM is spanned by {1, cos t, sin t, . . . , cos M t, sin M t}
+        +
+and XM    := {ϕ ∈ XM : ϕ(t) > 0, ∀t ∈ [0, 2π]}. In the following, we focus on reconstructing a
+finite dimensional observable shape which is defined as follows.
+
+Definition 4.2. For each wavenumber k and a given δ̃ > δ, a finite dimensional observable shape
+(or, in short, observable shape) D(r̃(k)) is defined as a domain of which the radial function
+          +
+r̃(k) ∈ XM   for some M ∈ N and the corresponding far field pattern F (r̃(k), k) satisfies the
+condition kF (r̃(k), k) − u∞,δ
+                           m (·, k)kY ≤ δ̃.
+
+    It is obvious that D(r M ) is a finite dimensional observable shape of the obstacle D(r) for
+M ≥ M0 (k). However, we should emphasize that, there may be several finite dimensional
+observable shapes which are very different from D(r M ) due to the ill-posedness of the considered
+inverse problem. The question on how these observable shapes approximate the original one
+relates closely to the stability of the inverse problem. This topic is discussed in Section 5.
+
+Remark 4.1. In the above definition, we made use of the value δ̃ instead of the noise level δ
+because if the latter is used, the finite dimensional observable shapes may not exist. However,
+it is possible to choose δ̃ close to δ while M0 (k) can still be chosen not too large. This can
+be explained using the Heisenberg’s uncertainty principle in Physics on the resolution limit of
+scattering problems. It says that, at a fix frequency, we cannot observe small details of the
+scatterer using noisy measurements of the far field pattern, regardless the noise magnitude. In
+other words, choosing too many Fourier modes does not help to improve the reconstruction
+accuracy but increases the instability of the reconstruction. Therefore, M0 (k) should not be
+chosen too large. As shown in [7], this resolution limit is about half of the wavelength for weak
+scatterers, see also [3, 4]. Due to this uncertainty principle, we also choose rj , j = 0, . . . , N , in
+Algorithm 4.1 such that they contain finite numbers of Fourier modes.
+
+4.2    Convergence of the RLA
+To prove the convergence of the RLA, the following lemma on compact operators is needed. It
+can be proved using the spectral theory of linear operators.
+
+Lemma 4.3. Let A be a compact linear operator from a Banach space X to a Banach space Y
+and Rα (A) := (αI + A∗ A)−1 A∗ with α > 0. Then
+                                                                    1
+                                       k(αI + A∗ A)−1 kL(X,Y ) ≤      ,                               (16)
+                                                                    α
+                                                         1
+                                       kRα (A)kL(Y,X) ≤ √ ,                                           (17)
+                                                       2 α
+                                       kRα (A)AkL(X,X) ≤ 1.                                           (18)
+                                                                                                       11
+
+Moreover, if Ã is also a compact linear operator from X to Y , we have
+                                                                     9
+                            kRα (A) − Rα (Ã)kL(Y,X) ≤                 kA − ÃkL(X,Y ) .             (19)
+                                                                    4α
+    For the proof of convergence of the RLA, we make use of the assumption that there exists
+a constant d0 > 0 such that the set {r̃(kj ), j = 0, . . . , N } of the radial functions of the observable
+shapes satisfies
+                      kr̃(kj+1 ) − r̃(kj )kX ≤ d0 |kj+1 − kj |, ∀j = 0, . . . , N − 1.                (20)
+
+Remark 4.2. Concerning the existence of this set of observable shapes, we can choose r̃(kj ) =
+r M ∀j = 0, . . . , N , with M ≥ M0 (kh ) fixed. For this fixed observable shape, the convergence of
+the RLA is guaranteed if δ̃ = 0. However, in the case of noisy data, the assumptions of Theorem
+4.5 may not be satisfied for this choice of the observable shapes. In this case, the number of
+Fourier modes of r̃(k) must be chosen to be increasing as k increases, see condition (45) below
+and Remark 4.3. A rigorous proof for the existence of the radial functions r̃(kj ), j = 0, . . . , N,
+satisfying both (20) and the hypothesis of Theorem 4.5 is still missed in general.
+    However, if the exact domain is smooth enough, say, of class C 5 , and the weak scattering is
+valid, we can point out a set of truncated Fourier expansions of r which satisfies this assumption.
+Indeed, consider two truncated functions r M (k1 ) and r M (k2 ) of the form (15) with M (k1 ) ≤ M (k2 )
+which correspond to two observable shapes at k1 and k2 , respectively. It is clear that
+                                                        M (k2 )
+                                                         X
+                    r M (k2 ) (t) − r M (k1 ) (t) =                 (βm cos mt + γm sin mt).
+                                                      m=M (k1 )+1
+
+
+Since r ∈ C 5 [0, 2π], the Fourier coefficients βm and γm satisfy βm = o( m15 ) and γm = o( m15 ),
+see [12]. Note that we only need to deal with the third derivative, the other terms are similar
+and easier. Differentiating both sides three times and taking the C−norm, we have
+                                                          M (k2 )
+                  d3 r M (k2 ) − r M (k1 )
+                                          
+                                                           X
+                k                            kC = k                   m3 (βm sin mtγm cos mt)kC
+                           dt3
+                                                       m=M (k1 )+1
+                                                          M (k2 )
+                                                           X          1     M (k2 ) − M (k1 )
+                                                ≤2                       ≤2                   .
+                                                                      m2     M (k1 )M (k2 )
+                                                       m=M (k1 )+1
+
+Using the Heisenberg’s uncertainty principle, it was shown in [7] that in case of weak scattering,
+it is only possible to stably reconstruct the Fourier modes up to approximately 2k. That is, M (kj )
+can be chosen to be ≈ 2kj . Replacing this into the above equation, we obtain (20).
+
+   For the radial functions r̃(k), k ∈ [kl , kh ] associated with a given set of finite dimensional
+observable shapes of r, we write the operator F̃δ as
+
+                                      F̃δ (r, k) = F̃ (r, k) + f δ̃ (r̃(k), k)                       (21)
+                                                                                                            12
+
+with F̃ (r, k) := F (r, k) − F (r̃(k), k) and f δ̃ (r̃(k), k) := F (r̃(k), k) − u∞,δ
+                                                                                 m (·, k).          Note that
+  δ̃
+kf (r̃(k), k)kY ≤ δ̃. It is obvious that
+
+                                       F̃ (r̃(k), k) = 0, ∀k ∈ [kl , kh ].                               (22)
+
+It follows from Remark 2.1 that F̃ (r, k) is twice continuously differentiable. That is, there exist
+some positive constants di , i = 1, . . . , 5, such that for all r ∈ B( kπl ) and k ∈ [kl , kh ], we have
+
+            k∂r F̃ (r, k)kL(X,Y ) ≤ d1 , k∂k F̃ (r, k)kY ≤ d2 ,
+                                                                                                         (23)
+              2                               2                             2
+            k∂rr F̃ (r, k)kL(X×X,Y ) ≤ d3 , k∂rk F̃ (r, k)kL(X,Y ) ≤ d4 , k∂kk F̃ (r, k)kY ≤ d5 .
+
+The following lemma shows the convergence rate of the RLA for the noiseless data. We note
+that this lemma was proved by Bao and Triki in [4] for a general setup. However, since some
+arguments of its proof are needed for the case of noisy data, we repeat it here for the convenience
+of the reader. Moreover, we should remark that in this lemma, the assumption H2 in [4] on the
+twice differentiability of the observable shape r̃(k) with respect to k is replaced by the weaker
+condition (20) and the assumption H3 in [4] is not needed. We also simplify their proof.
+
+Lemma 4.4. Assume that the observable shapes r̃(kj ), j = 0, . . . , N, satisfy the condition (20)
+and rj , j = 0, . . . , N, are given by Algorithm 4.1 with F̃δ being replaced by F̃ . Then there exist
+constants α, c0 and N0 such that if
+
+                                           kr̃(kl ) − r0 kX ≤ c0 α,                                      (24)
+
+then the following error estimate holds
+                                                          C
+                                  kr̃(kh ) − rN kX ≤      √ , ∀N ≥ N0 ,                                  (25)
+                                                         N α
+
+where C is a constant independent of α and N .
+
+Proof. Denote by ej := r̃(kj ) − rj , Rj := (αI + A∗j Aj )−1 A∗j and R̃j := (αI + Ã∗j Ãj )−1 Ã∗j , where
+Ãj := ∂r F (r̃(kj ), kj ). It follows from (13) and (21) that
+
+                 ej+1 =r̃(kj+1 ) − rj + Rj F̃ (rj , kj+1 )
+                                                                                                         (26)
+                       =r̃(kj+1 ) − r̃(kj ) + ej − R̃j Ãj ej + R̃j Ãj ej + Rj F̃ (rj , kj+1 ).
+
+Let us evaluate the right hand side. Firstly, the first two terms are estimated by (20). Secondly,
+since both r̃(kj ) and rj have finite numbers of Fourier modes, see Remark 4.1, there exists a
+finite dimensional subspace XMj of X which contains both of them. Therefore, as Ãj is injective
+by Lemma 2.2, the smallest singular value σj of this operator restricted to XMj , Ãj X , is
+                                                                                                       Mj
+
+positive. We denote by σ := min{σj , . . . , σN }. It is obvious that σ > 0. The spectral theory
+implies that
+                                                        α
+                             kej − R̃j Ãj ej kX ≤          kej kX .                        (27)
+                                                     α + σ2
+                                                                                                           13
+
+Thirdly,
+
+              R̃j Ãj ej + Rj F̃ (rj , kj+1 ) = R̃j [Ãj ej + F̃ (rj , kj )] − (R̃j − Rj )F̃ (rj , kj )
+                                                                                                          (28)
+                                             + Rj [F̃ (rj , kj+1 ) − F̃ (rj , kj )].
+
+Using the Taylor expansion of F̃ (rj , kj ) at r̃(kj ) up to the second order, (17) and (22)–(23), we
+have
+                                                               d3
+                           kR̃j [Ãj ej + F̃ (rj , kj )]kX ≤ √ kej k2X .                         (29)
+                                                              4 α
+On the other hand, it follows from Lemma 4.3 and (22)–(23) that
+                                            9
+            k(R̃j − Rj )F̃ (rj , kj )kX ≤     kAj − Ãj kL(X,Y ) kF̃ (rj , kj ) − F̃ (r̃(kj ), kj )kY
+                                           4α
+                                           9d1
+                                         ≤     kAj − Ãj kL(X,Y ) kej kX .
+                                           4α
+From the definition of Aj and Ãj we have
+
+                    kAj − Ãj kL(X,Y ) ≤k∂r F̃ (rj , kj+1 ) − ∂r F̃ (rj , kj )kL(X,Y )
+                                              + k∂r F̃ (rj , kj ) − ∂r F̃ (r̃(kj ), kj )kL(X,Y )
+                                           ≤∆kd4 + d3 kej kX .
+
+Replacing this estimate into the above inequality we obtain
+                                                        9d1
+                      k(R̃j − Rj )F̃ (rj , kj )kX ≤         [∆kd4 + d3 kej kX ] kej kX .                  (30)
+                                                        4α
+It follows from (23) that
+                                                                        d2
+                              kRj [F̃ (rj , kj+1 ) − F̃ (rj , kj )]kX ≤ √ ∆k.                             (31)
+                                                                       2 α
+Substituting (29)–(31) into (28), we obtain
+                                                                                         
+                                                    d2                   9d1 d3   d3
+               kR̃j Ãj ej + Rj F̃ (rj , kj+1 )kX ≤ √ ∆k +                      + √           kej k2X .   (32)
+                                                   2 α                    4α     4 α
+By combining (20), (27) and (32) we have
+                                              
+                                           d2         α
+                    kej+1 kX ≤ ∆k d0 + √         +         kej kX
+                                         2 α       α + σ2
+                                                                                                        (33)
+                               9d1 d4              9d1 d3     d3
+                             +        ∆kkej kX +          + √       kej k2X .
+                                4α                  4α      4 α
+For a fixed value ǫ ∈ (0, 1), we first choose α such that
+                                                    α      ǫ
+                                                       2
+                                                         ≤                                                (34)
+                                                   α+σ     3
+                             ǫσ   2
+which is equivalent to α ≤ 3−ǫ  . Next, the condition
+
+                                                 9d1 d3 d3 √
+                                                           
+                      9d1 d3     d3                             kej kX   ǫ
+                             + √      kej kX =         +    α          ≤                                  (35)
+                       4α       4 α                 4    4        α      3
+                                                                                                                14
+
+is satisfied if kej kX ≤ c0 α with
+                                                             √    −1
+                                           ǫ       9d1 d3 d3    ǫσ
+                                     c0 :=               +   √         .                                      (36)
+                                           3         4     4 3−ǫ
+
+For the given α, we can also choose a number N1 = N1 (α) such that for all N ≥ N1 , we have
+
+                                                   9d1 d4      ǫ
+                                                          ∆k ≤                                                (37)
+                                                    4α         3
+
+(we recall that ∆k = khN−kl ) and
+                                                        
+                                               d2
+                                       ∆k d0 + √             ≤ (1 − ǫ)c0 α.                                   (38)
+                                              2 α
+
+It follows from (33)–(38) that kej+1 kX ≤ (1 − ǫ)c0 α + ǫkej kX . Therefore, if ke0 kX ≤ c0 α, we can
+prove by recurrence that kej kX ≤ c0 α for j = 1, . . . , N . Hence,
+                                             
+                                           d2
+                    kej+1 kX ≤ ∆k d0 + √         + ǫkej kX , ∀j = 0, . . . , N − 1.
+                                         2 α
+
+Consequently,
+
+                                            1 − ǫN
+                                         
+                                       d2
+                   keN kX ≤ ∆k d0 +    √           + ǫN ke0 kX
+                                      2 α 1−ǫ
+                                                             √                                                (39)
+                                         √    d2 1 − ǫN        αN ǫN
+                                                                         
+                            kh − kl
+                          =    √       d0 α +             +           ke0 kX .
+                             N α               2   1−ǫ        kh − kl
+
+Since N ǫN is bounded in terms of N , there exists a constant C > 0 independent of N and α
+such that                       √                     √
+                                       d2 1 − ǫN        ǫσ N ǫN
+                                                                        
+                                  ǫσ
+              (kh − kl )    d0 √     +            +√                 ke0 kX ≤ C.
+                                3−ǫ    2   1−ǫ         3 − ǫ kh − kl
+Replacing this inequality into (39) we obtain (25). The lemma is proved.
+
+   Let us now consider the noisy operator F̃δ . In this case, the error is given by
+
+  ej+1 = r̃(kj+1 ) − r̃(kj ) + ej − R̃j Ãj ej + R̃j Ãj ej + Rj F̃ (rj , kj+1 ) + Rj f δ̃ (r̃(kj+1 ), kj+1 ). (40)
+
+It follows from Lemma 4.4 that
+
+                                                                     δ̃
+                                     kRj f δ̃ (r̃(kj+1 ), kj+1 )kX ≤ √ .                                      (41)
+                                                                    2 α
+
+Using the estimate (33) for the noiseless case, from (40)–(41) we have
+                                                  
+                                               d2        δ̃      α
+                        kej+1 kX ≤ ∆k d0 + √         + √ +          kej kX
+                                             2 α       2 α α + σ2
+                                                                                                            (42)
+                                   9d1 d4              9d1 d3   d3
+                                 +        ∆kkej kX +          + √    kej k2X .
+                                    4α                  4α     4 α
+                                                                                                  15
+
+For α satisfying the condition (34) and c0 given by (36), we choose N1 such that the condition
+(37) is satisfied and                      
+                                        d2
+                             ∆k d0 + √         ≤ (1 − ξ)(1 − ǫ)c0 α,                      (43)
+                                       2 α
+where ξ ∈ (0, 1) is fixed. Furthermore, we assume that α is chosen such that
+
+                                           δ̃
+                                           √ ≤ ξ(1 − ǫ)c0 α.                                    (44)
+                                          2 α
+Or, equivalently,                                                √    
+                               3/2         3δ̃          9d1 d3 d3   ǫσ
+                            α        ≥                        + √        .
+                                       2ξ(1 − ǫ)ǫ         4    4 3−ǫ
+                                                                               ǫσ     2
+We note that the regularization parameter must also satisfy the inequality α ≤ 3−ǫ . Therefore,
+for the existence of α, the following condition must be satisfied
+                            3/2                               √   
+                         ǫ         3       3δ̃      9d1 d3 d3     ǫσ
+                                  σ −                     +     √      ≥ 0.               (45)
+                       3−ǫ             2ξ(1 − ǫ)ǫ     4      4 3−ǫ
+This inequality can be rewritten as
+                                                         σ3
+                                                δ̃ ≤          ,                                 (46)
+                                                       aσ + b
+with a and b being positive constants independent of σ and δ̃ which can be calculated from (45).
+In this case, the regularization parameter α must be chosen so that
+                          3/2                                     √    
+                       ǫ         3    3/2       3δ̃      9d1 d3 d3     ǫσ
+                                σ ≥α ≥                         +    √        .              (47)
+                      3−ǫ                   2ξ(1 − ǫ)ǫ     4     4 3−ǫ
+Under condition (47), using the same arguments as above, we obtain the following error estimate
+
+                                                 C      δ̃
+                                     keN kX ≤    √ + √
+                                                N α 2 α(1 − ǫ)
+if ke0 kX ≤ c0 α. We summarize the above analysis in the following theorem.
+
+Theorem 4.5. Let δ be the noise level of the measured far field patterns and δ̃ > δ. Let XMj
+the subspace of X containing both rj and r̃(kj ), the radial functions of the observable shapes
+as defined in Definition 4.2, j = 0, . . . , N . We assume that the smallest singular value σ of
+the linear operators Ãj X , j ∈ {0, . . . , N }, satisfies the condition (45) and the regularization
+                          Mj
+
+parameter α satisfies (47) for some fixed values ǫ, ξ ∈ (0, 1). Then there exists a constant
+N0 = N0 (α) such that if
+                                   kr̃(kl ) − r0 kX ≤ c0 α,                             (48)
+
+then the following estimate holds
+
+                                              C      δ̃
+                        kr̃(kh ) − rN kX ≤    √ + √         , ∀N ≥ N0 ,                         (49)
+                                             N α 2 α(1 − ǫ)
+
+where c0 is given by (36) and C is a constant independent of δ̃, α and N .
+                                                                                                                                                                          16
+
+    It is clear that the second term on the right hand side of (49) converges to zero as δ̃ tends
+to zero due to the condition (47) (we note that it is not necessary to choose the regularization
+parameter α to converge to zero as the noise level tends to zero). That means, for δ̃ = 0 we
+obtain the noiseless error estimate as in Lemma 4.4. However, we emphasize that the noiseless
+assumption used in [4] is not applicable here even for exact far field measurements. The reason
+is that the finite dimensional observable shape is generally different from the exact one (except
+when the exact shape has a finite number of nonzero Fourier modes). Therefore, their far field
+patterns must be different due to the local uniqueness, see [26]. Moreover, the hypothesis H3
+and Lemma 3.2 of [4] are not enough to guarantee that the condition (45) is satisfied.
+                           120                                                                             120
+                                                                                k = 0.5                                                                         k = 0.5
+                                                                                k=2                                                                             k=2
+                           100                                                  k=5                        100                                                  k=5
+                                                                                k = 10                                                                          k = 10
+
+
+                           80                                                                              80
+          Singular value
+
+
+
+
+                                                                                          Singular value
+                           60                                                                              60
+
+
+                           40                                                                              40
+
+
+                           20                                                                              20
+
+
+                            0                                                                               0
+                                 2   4   6    8      10      12       14   16      18                            2   4   6    8      10      12       14   16      18
+                                         Number of Fourier coefficients                                                  Number of Fourier coefficients
+
+
+                                                 (a)                                                                             (b)
+
+
+Figure 1: Singular values of the operator Ãj associated with a flower-shaped obstacle: (a) for a
+fixed number of Fourier modes at all frequencies; (b) For increasing numbers of Fourier modes.
+
+
+Remark 4.3. Unlike the case of noiseless data, the smallest singular value σ must satisfy the
+condition (45). It says that σ must be large enough compared to the noise level. The justification
+of this condition for an arbitrary obstacle and an arbitrary noise level is still open to us. However,
+this condition is satisfied for small enough noise level. Moreover, let us explain the link between
+this condition and the number of Fourier modes chosen in the reconstruction. For this purpose,
+we show in Figure 1 the singular values of the operators Ãj associated with a flower-shaped
+obstacle (see Section 6) at four wavenumbers of 0.5, 2, 5 and 10. In Figure 1(a), the observable
+shapes r̃(kj ) are chosen the same as the true one at all frequencies which contains 19 Fourier
+coefficients while in Figure 1(b) the observable shapes contain respectively 3, 7, 11 and 19 Fourier
+coefficients.
+    The figure indicates that, on the one hand, for a given sequence of frequencies, the more
+Fourier modes to be reconstructed, the smaller σ. Therefore, the higher the noise level is, the
+smaller the number of Fourier modes must be chosen. In other words, we should not try to
+reconstruct small details if the noise level is high.
+    On the other hand, for a given noise level, since the singular values of the operators Ãj
+increase when the frequency is increased, we should choose a small number of Fourier modes for
+                                                                                             17
+
+the lowest frequency and add more and more modes when we increase the frequency. Condition
+(45) also suggests that we should increase the highest frequency to reconstruct more Fourier
+modes, or small details, of the obstacle.
+
+
+5    Stability of the inverse problem at high frequencies
+The RLA reconstructs an approximation of the observable shape D(r̃(kh )) of the obstacle at
+the highest frequency kh . To complete the analysis, we need to investigate the link between
+the observable and the exact shapes or, in other words, the stability of the inverse problem at
+the highest frequency. To do so, let us analyze the behavior of the far field pattern at high
+frequencies. We note that the multifrequency data is not needed in this section. Instead, only
+one high frequency and one incident direction, but multiple observation directions, are required
+for the stability estimate. In this section, we only consider strictly convex obstacles.
+    The far field pattern of problem (1)–(3) with wavenumber k can be represented by the
+following integral form due to the Green’s theorem [10]
+
+                                             eiπ/4    ∂u(y) −ikx̂·y
+                                                   Z
+                           u∞ (x̂, θ, k) = − √              e       ds(y).
+                                              8πk     ∂ν(y)
+                                                      ∂D
+
+In the high frequency regime, the normal derivative ∂u(y)
+                                                    ∂ν(y) of the total field can be approximated
+by (Kirchhoff approximation)
+                   ∂u(y)    ∂ui (y)                          ∂u(y)
+                         =2         for y ∈ ∂D+ ,                  = 0 for y ∈ ∂D− ,
+                   ∂ν(y)    ∂ν(y)                            ∂ν(y)
+where ∂D+ and ∂D− are respectively the illuminated part and the shadowed part of the bound-
+ary ∂D by the incident wave defined as follows
+
+              ∂D+ := {x ∈ ∂D : ν(x) · θ < 0},            ∂D− := {x ∈ ∂D : ν(x) · θ ≥ 0}.
+
+Thus the far field pattern can be rewritten as
+                                       ikeiπ/4
+                                                     Z
+                        ∞
+                       u (x̂, θ, k) = − √                  θ · ν(y)eik(θ−x̂)·y ds(y).       (50)
+                                          2πk
+                                                    ∂D+
+
+From this equation we see that the far field pattern depends only on the illuminated part of the
+obstacle’s boundary at high frequencies. Now let us represent (50) for the star-shaped obstacle
+using (5). Without loss of generality, we assume that ∂D+ is given by
+
+                    ∂D+ = {x(t) ∈ R2 : x(t) = r(t)(cos t, sin t), t ∈ (t1 , t2 )},
+
+with t1 < t2 . Using this parametrization, we obtain
+                                               Zt2
+                                     ikeiπ/4
+                    u∞ (x̂, θ, k) = − √              θ · ν(x(t))|x′ (t)|eik|θ−x̂|ϕ(t) dt,   (51)
+                                        2πk
+                                               t1
+                                                                                                       18
+
+
+
+
+                          (a)                                         (b)
+
+Figure 2: (a) Illustration of the illuminated part (the solid curve), the shadowed part (the dashed
+curve) and the specular points; (b) Relation between the support functions of two obstacles.
+
+                θ−x̂
+where ϕ(t) := |θ−x̂| · (cos t, sin t)r(t). To approximate the integral of (51) in the high frequency
+regime, the stationary phase method can be used. Here, we follow the arguments of Gutman and
+Ramm [14] for reconstructing the so-called support function and the curvature of the obstacle.
+We define the specular point x0 (s) ∈ ∂D+ associated with a vector s ∈ S1 from the condition
+x0 (s) · s = min x · s, see Figure 2(a). The support function d(s) is defined by
+            x∈∂D+
+
+                                           d(s) := x0 (s) · s.
+
+
+   As noted in [14], |d(s)| is the distance from the origin to the unique tangent line to ∂D+
+perpendicular to s. For the given direction of incidence θ and an observation direction x̂ 6= θ,
+we denote by t0 ∈ (t1 , t2 ) such that x0 (s) := (cos t0 , sin t0 )r(t0 ) is the specular point associated
+with the vector
+                                                   θ − x̂
+                                             s :=           .                                         (52)
+                                                  |θ − x̂|
+Note that, due to the strict convexity of D, there exists a one-to-one correspondence between
+t0 ∈ (t1 , t2 ) and x̂ ∈ S1 \ {θ}. Moreover, t0 is the unique minimum point of ϕ(t). Note that
+ϕ(t0 ) = d(s). Using the stationary phase method, see Theorem 7.7.5 of [17], we obtain
+                                         s                                          
+                       ∞               1   |θ − x̂| ik|θ−x̂|d(s)              1
+                      u (x̂, θ, k) = −              e              1 + O(           ) ,   (53)
+                                       2 κ(x0 (s))                        k|θ − x̂|
+
+where κ(x0 (s)) is the curvature of the shape at x0 (s) which is positive due to the strict convexity
+of D. Note that we replace the term O( k1 ) in [14] by O( k|θ−x̂|
+                                                             1
+                                                                  ) to take into account the effect of
+|θ − x̂| on the validity of the expansion (53). From this equality, we obtain the following stability
+estimate for the curvature.
+                                                                                                                   19
+
+Theorem 5.1. Let D and D̃ be two strictly convex sound-soft obstacles whose curvatures are
+bounded from below by κl > 0. For a given incident direction θ ∈ S1 and an observation direction
+x̂ 6= θ, we denote by κ(x0 (s)) and κ̃(x̃0 (s)) the curvature of D and D̃ at the specular points x0 (s)
+and x̃0 (s), respectively. Assume that the far field patterns u∞ (x̂, θ, k, D) and u∞ (x̂, θ, k, D̃) of
+the two obstacles satisfy
+
+                               sup |u∞ (x̂, θ, k, D) − u∞ (x̂, θ, k, D̃)| ≤ δ.
+                               x̂∈S1
+
+Then, at the high frequency regime we have
+
+                           1                 1                2δ         1       1
+                     p               −p                 ≤p            + √ O(           ).                  (54)
+                         κ(x0 (s))        κ̃(x̃0 (s))        |θ − x̂|    κ l k|θ − x̂|
+
+Proof. It follows from (53) that
+                                        2|u∞ (x̂, θ, k, D)|
+                                                                               
+                              1                                          1
+                          p           =    p                  1 + O(           ) .
+                            κ(x0 (s))         |θ − x̂|               k|θ − x̂|
+
+A similar equality can be obtained for the obstacle D̃. Subtracting these two equalities, we
+obtain
+                                                                                                    i
+       1             1             2                   1      h
+                                                                 ∞                   ∞
+ p            −p              =p           δ + O(            ) |u (x̂, θ, k, D)| + |u (x̂, θ, k, D̃)|
+    κ(x0 (s))     κ̃(x̃0 (s))    |θ − x̂|          k|θ − x̂|
+                                                                                                    (55)
+                                                                  ∞
+On the other hand, since κ(x0 (s)) ≥ κl , the far field pattern u (x̂, θ, k, D) is bounded by
+                                                       p
+                                     ∞                   |θ − x̂|
+                                  |u (x̂, θ, k, D)| ≤ √
+                                                             κl
+                                       1
+for k large enough such that |1+ O( k|θ−x̂| )| < 2. The same estimate is also true for |u∞ (x̂, θ, D̃)|.
+Replacing into (55), we obtain (54). The proof is complete.
+
+    This theorem says that the curvature of the obstacle can be stably reconstructed in the
+illuminated part. However, the curvature does not determine the obstacle uniquely. For the
+uniqueness of the reconstruction, we use also the support function d(s). Note that from (53) we
+can see that u∞ (x̂, θ, k, D) 6= 0. Dividing (53) by the similar equation for D̃, we have
+                                    s
+                u∞ (x̂, θ, k, D)
+                                                                                          
+                                       κ̃(x̃0 (s)) ik|θ−x̂|[d(s)−d(s)]
+                                                                 ˜                  1
+                                  =               e                      1 + O(           ) ,
+                u∞ (x̂, θ, k, D̃)      κ(x0 (s))                                k|θ − x̂|
+                                                                                                       1
+                                                                                              1+O(             )
+where d˜ is the support function of the obstacle D̃. Here, we have used the estimate 1+O( k|θ−x̂|
+                                                                                             1
+                                                                                                  )
+                                                                                                    =
+                                                                                                     k|θ−x̂|
+          1
+1 + O( k|θ−x̂| ). We take the logarithm of the both sides to obtain
+                       ∞                       "s             #                        
+                       u (x̂, θ, k, D)              κ̃(x̃0 (s))                    1
+                  Log                      = log                  + Log 1 + O(           )
+                       u∞ (x̂, θ, k, D̃)            κ(x0 (s))                  k|θ − x̂|                   (56)
+                                                                 ˜
+                                             + ik|θ − x̂|[d(s) − d(s)] + 2iπm,
+                                                                                                 20
+
+where m is an arbitrary integer and Log represents the principle value of the logarithm of
+complex numbers. In the following, we use the estimate Log(1 + ξ) = O(ξ) for ξ ∈ C with small
+modulus. Then, for small noise level δ, we have
+               ∞                                           
+                u (x̂, θ, k, D)                  O(δ)                        δ
+          Log                      = Log 1 +                    = O(                    ).
+                 ∞
+                u (x̂, θ, k, D̃)              ∞
+                                             u (x̂, θ, k, D̃)          ∞
+                                                                     |u (x̂, θ, k, D̃)|
+Now we assume that the curvature of the obstacles are bounded, i.e., κ(x0 (s)) ≤ κu and
+κ̃(x̃                                                                       ∞
+√ 0 (s)) ≤ κu for some positive constant κu . This condition implies that |u (x̂, θ, k, D̃)| ≥
+  |θ−x̂|            1        1
+ 4 κu for 1 + O( k|θ−x̂| ) > 2 . Therefore,
+  √
+
+                                   ∞                      √
+                                                         4 κu
+                                                     
+                                   u (x̂, θ, k, D)
+                              Log                      ≤p          O(δ).                       (57)
+                                   u∞ (x̂, θ, k, D̃)      |θ − x̂|
+Similarly,                                         
+                                             1                1
+                              Log 1 + O(           ) = O(           ).                         (58)
+                                         k|θ − x̂|        k|θ − x̂|
+Finally, since the first term on the right hand side of (56) is real, taking the imaginary part of
+the both sides and using (57) and (58), we obtain
+                                         ( √                              )
+                        ˜          1       4   κu                  1          2π|m|
+               |d(s) − d(s)| ≤            p          O(δ) + O(           ) +                 (59)
+                               k|θ − x̂|    |θ − x̂|           k|θ − x̂|     k|θ − x̂|
+
+and                                                 (      √                            )
+                                      ˜
+                     k|θ − x̂||d(s) − d(s)|    1         4 κu                    1
+               |m| ≤                        +           p          O(δ) + O(           ) .     (60)
+                               2π             2π          |θ − x̂|           k|θ − x̂|
+In general, the right hand side of (59) can be arbitrary large since m is arbitrary. To reconstruct
+the support function, Ramm and Gutman used different combinations of θ and x̂ to eliminate
+m, see [14]. In our work, to obtain a good stability estimate for each fixed pair of θ and x̂,
+we propose a condition under which m must be zero. For this purpose, let us assume that the
+                             ˜ satisfy the condition
+support functions d(s) and d(s)
+
+                                                ˜        π
+                                        |d(s) − d(s)| ≤ǫ                                       (61)
+                                                         k
+for a fixed value ǫ ∈ (0, 1), see Figure 2(b) (ǫ can be taken to be 1 for x̂ 6= −θ). Then, from (60)
+we can see that for δ small enough and k large enough, with the note that |θ − x̂| ≤ 2, we have
+                                       ( √                                )
+                                     1     4 κu                    1
+                        |m| ≤ ǫ +        p           O(δ) + O(           ) < 1.
+                                    2π      |θ − x̂|           k|θ − x̂|
+
+Thus m = 0. Replacing this into (59), we obtain the point-wise stability estimate for the support
+function. We summarize the above results in the following theorem.
+                                                        ˜ of D and D̃ satisfy
+Theorem 5.2. Assume that the support functions d(s) and d(s)
+
+                                 d∗ ≤ d(s) ≤ d∗ ,            ˜ ≤ d∗
+                                                        d∗ ≤ d(s)                              (62)
+                                                                                                21
+
+with |d∗ − d∗ | ≤ ǫ πk for a fixed value ǫ ∈ (0, 1). Then, for δ small enough and k large enough,
+we have                                        √
+                                   ˜          4 κu                    1
+                          |d(s) − d(s)| ≤               O(δ) + O( 2          ),              (63)
+                                           k|θ − x̂|3/2          k |θ − x̂|2
+where κu is the upper bound of the curvature of the obstacles.
+
+Remark 5.1. We remark that the condition (61) is natural since if it is not satisfied, the
+uniqueness of the inverse obstacle scattering problem can not be guaranteed in general and,
+therefore, the stability estimate (59) is meaningless.
+
+    From Theorem 5.1 and Theorem 5.2 we can conclude that if the observable shape D(r̃(kh ))
+satisfies the condition (61) compared with the exact shape, its curvature and support function
+approximate well those of the exact shape in the illuminated part. However, as shown in (54)
+and (63), the stability depends on the angle between θ and x̂. The best stability is obtained at
+x̂ = −θ, i.e., at the specular point x0 (θ), and the higher the angle between θ and x̂, the worse
+the stability. Near the two ends of the illuminated part ∂D+ , |θ − x̂| becomes very small which
+makes the expansion (53) useless. The theorems do not say anything about the reconstruction
+accuracy in the shadowed part of the obstacle’s boundary in the high frequency regime.
+    Note that, we can also obtain stability estimates in the L2 -norm as follows. For a fixed value
+γ ∈ (0, 2), we denote by x̂1 and x̂2 the directions such that |θ − x̂j | = γ. We also denote by
+        θ−x̂
+sj := |θ−x̂jj | , j = 1, 2, and S1γ ⊂ S1 the set of directions s between s1 and s2 (the directions
+associated with the solid curves in Figure 2(b), or equivalently, with the observation angles x̂
+such that |θ − x̂| ≥ γ). Then, buy integrating the estimate (63) with respect to s over this set,
+we obtain                                          √
+                                     ˜            4 2πκu             1
+                               kd − dkL2 (S1γ ) ≤     3/2
+                                                          O(δ) + O( 2 2 ).                     (64)
+                                                   kγ              k γ
+For obstacles whose shapes are not strictly convex, the above point-wise stability estimates can
+still be obtained for its convex illuminated part provided that the shape satisfies some conditions
+as described by Alber and Ramm [1]. Under these conditions, the Kirchhoff approximation is
+still valid and we can use the above analysis for the convex illuminated part.
+     Finally, given the support function, the illuminated part of the obstacle can be stably re-
+                                        √
+constructed with the accuracy of O( δd), where δd is the error of the support function, see
+[14].
+
+
+6    Numerical results and discussion
+The analysis of the previous sections suggests that, given the measured far field patterns at
+a set of frequency, the reconstruction of the obstacle should be done as follows: we choose
+an initial guess in the set of convexity B( kπl ) of the least-squares objective functional at the
+lowest frequency and estimate an approximation r0 of r̃(kl ) using a gradient-based optimization
+method. Then the approximation is updated using the RLA. In this section, we show some
+                                                                                                                                                                 22
+
+numerical examples to illustrate the theoretical results in the previous sections. That is, (i) the
+choice of the lowest frequency and initial guesses; (ii) the effect of the number of frequencies on
+the convergence of the RLA; and (iii) the accuracy at the highest frequency.
+
+           2.5                                                True shape                 2.5                                                True shape
+                                                              Initial guess                                                                 Initial guess
+               2                                              Estimate, κ =0.5               2                                              Estimate, κ =0.5
+                                                              Estimate, κ =8                                                                Estimate, κ =8
+           1.5                                                                           1.5
+
+               1                                                                             1
+
+           0.5                                                                           0.5
+      2
+
+
+
+
+                                                                                   2
+     x
+
+
+
+
+                                                                                   x
+               0                                                                             0
+
+          −0.5                                                                          −0.5
+
+           −1                                                                            −1
+
+          −1.5                                                                          −1.5
+
+                    −2.5   −2   −1.5   −1     −0.5    0        0.5     1     1.5                  −2.5   −2   −1.5   −1     −0.5    0        0.5     1     1.5
+                                             x                                                                             x
+                                              1                                                                             1
+
+
+                                       (a)                                                                           (b)
+
+Figure 3: Reconstruction of the kite with different initial guesses: (a) |x| = 0.8; (b) |x −
+(−1.5, 2)| = 0.8.
+
+
+                                                              True shape                                                                    True shape
+           3                                                  Initial guess              3                                                  Initial guess
+                                                              Estimate, κ =0.5                                                              Estimate, κ =0.5
+           2                                                  Estimate, κ =8             2                                                  Estimate, κ =8
+
+
+           1                                                                             1
+     x2
+
+
+
+
+                                                                                   x2
+
+
+
+
+           0                                                                             0
+
+
+          −1                                                                            −1
+
+
+          −2                                                                            −2
+
+               −3          −2     −1              0       1           2                      −3          −2     −1              0       1           2
+                                             x1                                                                            x1
+
+
+                                       (a)                                                                           (b)
+
+Figure 4: Reconstruction of the flower with different initial guesses: (a) |x| = 0.8; (b) |x −
+(−1.5, 2)| = 0.8..
+
+     In the following examples, we consider two obstacles. The first one is a kite-shaped domain
+of which the boundary is given by {x(t) = (cos t + 0.65(cos 2t − 1), sin t), t ∈ [0, 2π)}. The second
+one is a flower-shaped obstacle defined by the equation {x(t) = c1 (1 + c2 cos c3 t)(cos t, sin t), t ∈
+[0, 2π)} with positive constants c1 , c2 and c3 . The first parameter determines the area of the
+obstacle, the second one relates to the curvature and the last one determines the number of
+                                                                                                      23
+
+petals of the ”flower”. In the following tests, these parameters were set to be c1 = 2, c2 = 0.2,
+and c3 = 9.
+    The measured far field patterns u∞   m (·, kj , r), j = 0, . . . , N , used in these tests were simu-
+lated as the solution of the forward problem (1)–(3) which was solved by the integral equation
+method [10]. We used 16 observation directions uniformly distributed on the unit circle. The
+same method was also used to calculate the domain derivative of the far field operator. For
+simulating measurement noise, we added 5% random noise to the measured far field patterns.
+    The regularization parameter α was chosen to be 10−2 . We note that this parameter need
+not be dependent on the noise level. Using numerical tests, we have heuristically found that α
+can be chosen in a wide range, says, from 10−6 to 10−1 which still gives good reconstruction
+results.
+    Let us first analyze the effect of the choice of the lowest frequency and initial guesses on
+the convergence and accuracy of the algorithm. Here we fix the direction of incidence to be
+θ = (−1, 0). We show in Figure 3 two estimates of the kite using N = 24 wavenumbers
+between 0.5 and 8. The approximation r0 at the lowest frequency was calculated by solving
+the least-squares nonlinear problem with only three unknowns β0 , β1 and γ1 using the Matlab
+optimization routine fmincon. For this nonlinear minimization problem, two different initial
+guesses were chosen. In Figure 3(a), the algorithm was started at {|x| = 0.8} and in Figure 3(b)
+the initial guess was chosen to be {|x − (−1.5, 2)| = 0.8}. Note that in this case, the interior
+point x0 of the obstacle in the representation (5) could not be chosen as the center of the initial
+guess circle. In order to find an interior point of the real obstacle, we updated the center of
+the initial guess after each run of the inverse problem at the lowest frequency. Then it was run
+again at the lowest frequency with the new initial guess which is also a circle of the same radius
+as the original initial guess but with the updated center. The update was done for a few times
+until the center could not be significantly improved. Then the RLA was started.
+    From the figure we see clearly that the estimates at the lowest frequency of the two tests
+are almost the same. This is due to the fact that the two initial guesses are in the domain
+of convexity of the objective functional. Consequently, the RLA gives similar estimates at the
+highest frequency. Moreover, these estimates approximate well the exact shape in the illuminated
+part. However, the approximation is not accurate in the shadowed part. Similar results were
+also obtained for the flower, see Figure 4.
+    If the lowest frequency kl is chosen higher, care must be taken in choosing the initial guesses
+to guarantee the convergence of the algorithm because the domain of local convexity of the
+objective functional is reduced.
+    Next, we show that the performance of the algorithm is affected by the number of frequencies.
+Theorem 4.5 says that the more frequencies are used, the better the reconstruction should be. To
+show this, we plot in Figure 5 the results using only 8 frequencies instead of 24 as in the previous
+tests. Figure 5(a) shows that the reconstruction of the kite is still good. This is probably due
+to its regular illuminated part. However, the reconstruction of the flower is poor as shown in
+                                                                                                                          24
+
+
+           2.5                          True shape                                                     True shape
+                                        Initial guess            3                                     Initial guess
+            2                           Estimate, κ =0.5                                               Estimate, κ =0.5
+                                        Estimate, κ =8           2                                     Estimate, κ =8
+           1.5
+
+            1
+                                                                 1
+           0.5
+      2
+
+
+
+
+                                                           x2
+     x
+
+
+
+
+                                                                 0
+            0
+
+          −0.5                                                  −1
+           −1
+                                                                −2
+          −1.5
+
+                 −2      −1         0           1                    −3   −2   −1              0   1          2
+                               x1                                                         x1
+
+
+                         (a)                                                        (b)
+
+      Figure 5: Effect of the number of frequencies, N = 8: (a) The kite; (b) The flower.
+
+
+Figure 5(b).
+   Finally, let us analyze the reconstruction accuracy at the highest frequency. We have shown
+in Figures 3 and 4 that the reconstruction of the obstacles are accurate in the illuminated
+part, even for the non-convex flower. However, if we reduce the highest frequency, small details
+should be lost. Indeed, Figure 6 shows the reconstruction results of the obstacles with the highest
+wavenumber kh = 4. In these runs, we also used the same number of frequencies N = 24. It is
+shown that the kite was reconstructed with almost the same accuracy as with kh = 8 due to its
+regular shape. However, the details of the flower were not well reconstructed (compare Figure
+6(b) with Figure 4). That means, small details can be reconstructed only using high frequencies.
+
+
+7    Conclusions and perspectives
+In conclusion, the RLA can produce accurate reconstructions of the obstacles from a very rough
+initial guess with the condition that the frequencies should be chosen appropriately, say, the
+lowest frequency should be small enough (depending on the problem under consideration), the
+highest frequency and the number of intermediate frequencies should be large. For sound-soft
+obstacles, we obtained an upper bound for the lowest frequency so that the objective functional
+is convex in a given region.
+    The following points are some perspectives for the near future. Firstly, we want to obtain
+explicit estimates of the constants dj , j = 1 . . . 5, of (23) using Theorem 2.1 and the results of
+[15]. Secondly, we want to estimate an approximation of the singular value σ by replacing the
+observable shape at each frequency by the corresponding solution of the RLA. Combining this
+with the estimates of the constants dj , j = 1 . . . 5, will enable us to verify the condition (45).
+Thirdly, to improve the convergence rate of the algorithm, higher order approximations should
+                                                                                                                          25
+
+
+          2.5                            True shape                                                    True shape
+                                         Initial guess           3                                     Initial guess
+           2                             Estimate, κ =0.5                                              Estimate, κ =0.5
+                                         Estimate, κ =4                                                Estimate, κ =4
+          1.5                                                    2
+
+           1
+                                                                 1
+          0.5
+     2
+
+
+
+
+                                                            2
+    x
+
+
+
+
+                                                            x
+                                                                 0
+           0
+
+         −0.5                                                   −1
+          −1
+                                                                −2
+         −1.5
+
+                 −2       −1         0           1                   −3   −2   −1              0   1         2
+                                x1                                                        x1
+
+
+                          (a)                                                       (b)
+
+          Figure 6: Effect of the highest frequency, kh = 4: (a) The kite; (b) The flower.
+
+
+be used. Finally, we want to extend this type of algorithms for multiple obstacles. In this
+case, the reconstruction accuracy could be improved in some shadowed part due to the multiple
+scattering between the obstacles.
+
+
+Acknowledgements
+This work was supported by the Johann Radon Institute for Computational and Applied Math-
+ematics (RICAM), Austrian Academy of Sciences and by the Austrian Science Fund (FWF)
+under the project No. P22341-N18. The authors would like to thank V. Isakov and T. Hohage
+for discussions concerning this work.
+
+
+References
+ [1] H.-D. Alber and A. G. Ramm. Scattering amplitude and algorithm for solving the inverse
+     scattering problem for a class of nonconvex obstacles. J. Math. Anal. Appl., 117(2):570–597,
+     1986.
+
+ [2] G. Alessandrini and L. Rondi. Determining a sound-soft polyhedral scatterer by a single
+     far-field measurement. Proc. Amer. Math. Soc., 133(6):1685–1691 (electronic), 2005.
+
+ [3] H. Ammari, J. Garnier, H. Kang, M. Lim, and K. Sølna. Multistatic imaging of extended
+     targets. SIAM J. Imaging Sci. To appear.
+
+ [4] G. Bao and F. Triki. Error estimates for the recursive linearization of inverse medium
+     problems. Journal of Computational Mathematics, 28(6):725–744, 2010.
+                                                                                              26
+
+ [5] O. Bucci, L. Crocco, T. Isernia, and V. Pascazio. Inverse scattering problems with multi-
+     frequency data: reconstruction capabilities and solution strategies. IEEE Transactions on
+     Geoscience and Remote Sensing, 38(4):1749–1756, 2000.
+
+ [6] F. Cakoni and D. Colton. Qualitative Methods in Inverse Scattering Theory. Springer,
+     2006.
+
+ [7] Y. Chen. Inverse scattering via Heisenberg’s uncertainty principle. Inverse Problems,
+     13(2):253–282, 1997.
+
+ [8] J. Cheng and M. Yamamoto. Global uniqueness in the inverse acoustic scattering problem
+     within polygonal obstacles. Chinese Ann. Math. Ser. B, 25(1):1–6, 2004.
+
+ [9] W. Chew and J. Lin. A frequency-hopping approach for microwave imaging of large inho-
+     mogeneous bodies. IEEE Microwave and Guided Wave Letters, 5:439–441, 1995.
+
+[10] D. Colton and R. Kress. Inverse acoustic and electromagnetic scattering theory. Springer-
+     Verlag, Berlin, second edition, 1998.
+
+[11] D. Colton and B. D. Sleeman. Uniqueness theorems for the inverse problem of acoustic
+     scattering. IMA J. Appl. Math., 31(3):253–259, 1983.
+
+[12] G. B. Folland. Fourier analysis and its applications. The Wadsworth & Brooks/Cole
+     Mathematics Series. Wadsworth & Brooks/Cole Advanced Books & Software, Pacific Grove,
+     CA, 1992.
+
+[13] D. Gintides. Local uniqueness for the inverse scattering problem in acoustics via the Faber-
+     Krahn inequality. Inverse Problems, 21(4):1195–1205, 2005.
+
+[14] S. Gutman and A. G. Ramm. Support function method for inverse obstacle scattering
+     problems. In Acoustics, mechanics, and the related topics of mathematical analysis, pages
+     179–184. World Sci. Publ., River Edge, NJ, 2002.
+
+[15] F. Hettlich and W. Rundell. A second degree method for nonlinear inverse problems. SIAM
+     J. Numer. Anal., 37(2):587–620 (electronic), 2000.
+
+[16] N. Honda, G. Nakamura, and M. Sini. Analytic extention and reconstruction of obstacles
+     from few measurements for elliptic second order operators. Preprint.
+
+[17] L. Hörmander. The analysis of linear partial differential operators I. Distribution theory
+     and Fourier analysis. Springer-Verlag, Berlin, 2003. Reprint of the second (1990) edition.
+
+[18] V. Isakov. Inverse problems for partial differential equations. Springer, New York, second
+     edition, 2006.
+                                                                                              27
+
+[19] A. Kirsch. The domain derivative and two applications in inverse scattering theory. Inverse
+     Problems, 9(1):81–96, 1993.
+
+[20] A. Kirsch and N. Grinberg. The factorization method for inverse problems, volume 36
+     of Oxford Lecture Series in Mathematics and its Applications. Oxford University Press,
+     Oxford, 2008.
+
+[21] R. Kress. Newton’s method for inverse obstacle scattering meets the method of least squares.
+     Inverse Problems, 19(6):S91–S104, 2003.
+
+[22] W. McLean. Strongly elliptic systems and boundary integral equations. Cambridge Univer-
+     sity Press, Cambridge, 2000.
+
+[23] R. Potthast. A survey on sampling and probe methods for inverse problems. Inverse
+     Problems, 22(2):R1–R47, 2006.
+
+[24] A. G. Ramm. Multidimensional inverse scattering problems. Longman Scientific & Techni-
+     cal, Harlow, 1992.
+
+[25] E. Sincich and M. Sini. Local stability for soft obstacles by a single measurement. Inverse
+     Probl. Imaging, 2(2):301–315, 2008.
+
+[26] P. Stefanov and G. Uhlmann. Local uniqueness for the fixed energy fixed angle inverse
+     problem in obstacle scattering. Proc. Amer. Math. Soc., 132(5):1351–1354 (electronic),
+     2004.
+

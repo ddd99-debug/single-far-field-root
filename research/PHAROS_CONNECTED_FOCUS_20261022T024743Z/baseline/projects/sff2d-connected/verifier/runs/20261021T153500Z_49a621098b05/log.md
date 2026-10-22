@@ -1,0 +1,2611 @@
+started_at_utc: 2026-10-21T15:35:00.387255+00:00
+command: /home/ddd/src/Pharos/runtime/venv/bin/codex exec --model gpt-6-astra --config 'model_reasoning_effort="max"' -C /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier --skip-git-repo-check -c 'mcp_servers.pharos={command="python3",args=["-m","pharos.gateway"],env={PHAROS_ROLE="verifier"}}' --dangerously-bypass-approvals-and-sandbox -
+
+OpenAI Codex v0.153.4
+--------
+workdir: /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: max
+reasoning summaries: none
+session id: 01a15f1a-0043-71c3-ac85-fee8f9510abe
+--------
+user
+Run_id: 20261021T153500Z_49a621098b05. Statement: Let J be a positive integer and let B_1,...,B_J be nonempty bounded strictly
+convex open subsets of R^2 whose complete boundaries are real-analytic embedded
+Jordan curves with everywhere positive curvature. Fix real constants
+0<s_0<=s_1<infinity and Z_0>=0. Let calC consist of the bodies
+B=s R B_j+v, where 1<=j<=J, s_0<=s<=s_1, R belongs to SO(2), and |v|<=Z_0.
+For B in calC, K>0 and alpha in S^1, let
+u_(B,K,alpha)(x)=exp(iK alpha.x)+s_(B,K,alpha)(x) be the actual total
+sound-soft field: (Delta+K^2)u=0 in R^2\closure(B), its trace on the
+complete boundary is zero, and s satisfies the outgoing two-dimensional
+Sommerfeld radiation condition. Let nu_B point from B into its exterior and set
+
+    w_(B,K,alpha)=K^(-1) partial_(nu_B) u_(B,K,alpha),
+    I_(B,alpha)={x in boundary(B):alpha.nu_B(x)<=0},
+    ell_(B,alpha)(x)=dist_(boundary(B))(x,I_(B,alpha)).
+
+Here dist_(boundary(B)) is intrinsic arclength distance on the complete closed
+curve, so ell is zero in illumination and in shadow is the distance to the
+nearer of its two tangencies. There are constants gamma,C,K_0>0, depending
+only on the finite reference list, s_0,s_1,Z_0, such that uniformly in B and alpha,
+
+    integral_boundary(B) exp(2gamma K^(1/3)ell_(B,alpha)(x))
+                          |w_(B,K,alpha)(x)|^2 ds(x)
+        <= C K^(7/3),  K>=K_0.                                  (S)
+
+The current in (S) is the complete actual current, including both directions
+of propagation on shadow. No lower bound or asymptotic formula is asserted
+by (S).
+
+For the signed-pressure consequence, fix k>0 and d in S^1, and let e be the
+counterclockwise quarter-turn of d. For theta in R define
+
+    n(theta)=-cos(theta)d+sin(theta)e,
+    t(theta)=sin(theta)d+cos(theta)e,
+    h(theta)=1+(89/24)cos(theta)^4-(81/40)cos(theta)^6,
+    p(theta)=-(5/3)sin(2theta)+(28/15)sin(4theta)+(9/5)sin(6theta),
+    epsilon=1/1000,
+    H_+=1+epsilon h, H_-=1+delta p,
+    X_j=H_j n+H_j' t, rho_j=H_j+H_j'', j in {+,-},
+
+where delta is any fixed real number with 0<delta<min(1/192,3epsilon/32),
+and a prime denotes differentiation in theta. Let B_+,B_- be the bounded
+open interiors of these support curves; these are analytic strictly convex
+bodies with positive curvature. Set r_+=1+epsilon, r_-=1 and
+H_0=161epsilon/60. The notation B_+,B_- in this part specifies two bodies;
+the finite-list estimate (S) applies to their compact similarities.
+
+Choose once any exact-balanced sequence supplied by fact_id 459d8bd60c5aab79
+for these fixed data. Explicitly, for every sufficiently large integer m,
+write K=K_m>0, L=K/k, E_K=log(2+K)/K; the sequence has real parameters
+s_K>0, phi_K, psi_K and a fixed constant C_*>0 with
+
+    |K_m-pi m/H_0|<=C_* log(2+pi m/H_0),
+    |s_K-1|+|phi_K|+|psi_K|<=C_*E_K,
+    D_L=L R_(psi_K) B_-,
+    Omega_L=L s_K R_(phi_K) B_+,
+    closure(D_L) contained in Omega_L,
+
+where R_omega is counterclockwise spatial rotation through omega.
+For A=D_L or Omega_L let U_A(x)=exp(ik d.x)+s_A(x) be its independently
+solved total field, with (Delta+k^2)U_A=0 in the complete exterior,
+zero trace on the complete boundary and outgoing s_A. Every incident
+coefficient is exactly one. Let nu_A be the material-to-fluid unit normal
+and put
+
+    q_A=partial_(nu_A)U_A, Q_A=(Re q_A,Im q_A)^T,
+    P_A(tau,a)=integral_boundary(A)
+                    exp(2tau a.x)(a.nu_A) Q_A Q_A^T ds,
+
+for tau>=0 and a in S^1, where ds is positive arclength. This same sequence
+has the exact identities P_(Omega_L)(0,a)=P_(D_L)(0,a) for every a.
+Its selection is independent of all weight and cone parameters below.
+
+For every fixed finite Z>=0 there exist constants t_*>0, S_*>=2Z+1 and
+K_*>0, depending on the fixed data and Z but independent of m, sigma and z,
+such that for every member of the sequence with K>=K_*, every
+S_*<=sigma<=t_*K^(1/3) and every real z with |z|<=Z, setting
+
+    a_(sigma,z)=sqrt(1-z^2/sigma^2)d+(z/sigma)e,
+    c_epsilon=(11/16)epsilon/(1+epsilon)^4,
+
+one has
+
+    P_(Omega_L)(sigma/L,a_(sigma,z))
+       -P_(D_L)(sigma/L,a_(sigma,z))
+        >=c_epsilon k^2 L sigma^(-4) I_2.                         (T)
+
+Here I_2 is the real two by two identity and matrix inequalities mean
+inequalities of real quadratic forms. The positive t_* is fixed before K
+tends to infinity. This is the complete signed pressure of the actual
+unit-plane currents on the same selected sequence. It asserts neither a
+sign for every fixed positive sigma/K^(1/3) nor a sign in all directions,
+and it does not assert equality of the full far fields.. Proof:
+## 1. Exact normal-coordinate energy estimate in two dimensions
+
+Work first on one reference boundary parametrized by positive arclength
+s modulo its length. Choose its tangent orientation so that the outward
+normal satisfies nu'=kappa T, where T=X', kappa(s)>0. Then
+X(s)+r nu(s) has metric dr^2+(1+kappa(s)r)^2 ds^2.
+All constants below can be uniform over the indicated compact
+similarities: kappa has a positive lower bound, and every fixed finite
+geometric derivative and the boundary length have uniform bounds.
+
+Put omega=exp(i*pi/3), fix a small b>0, and consider the cylinder
+C_b=(R/length Z) x (0,b). Its normal coordinate is r=omega t. Write
+
+    A(s,t)=1+omega kappa(s)t,
+    P_K=-omega^(-2) A^(-1)partial_t(A partial_t)
+        -A^(-1)partial_s(A^(-1)partial_s)-K^2.             (1)
+
+This is the exact pullback of -Delta-K^2 to the complex-normal contour.
+Require Dirichlet data at t=0,b and periodicity in s. Norms in this
+section use the real measure ds dt. For u smooth with these boundary
+conditions, integration by parts gives the EXACT identity
+
+    B_K(u,u):=integral A(P_Ku) conjugate(u)
+      =integral[omega^(-2)A |u_t|^2
+                +A^(-1)|u_s|^2-K^2 A|u|^2].             (2)
+
+No kappa' term is lost: both differential terms in (1) are in the
+divergence form needed for (2). Taking the imaginary part yields
+
+    -Im B_K(u,u)=(sqrt(3)/2) integral[
+        (1+kappa t)|u_t|^2
+        +(kappa t/|A|^2)|u_s|^2
+        +K^2 kappa t |u|^2].                            (3)
+
+In particular, EVERY term on the right is nonnegative. The positive
+K^2 kappa t term is essential; this is an identity for the full
+Helmholtz operator with the complex density A, not just its principal
+normal part.
+
+Here is an elementary Airy-scale inequality sufficient for our purpose.
+If v(0)=0, a>0, and a^(-1/3)<b, split its L2 norm at h=a^(-1/3).
+The fundamental theorem of calculus and Cauchy-Schwarz give
+
+    integral_0^h |v|^2 <=(h^2/2) integral_0^h |v'|^2,
+    integral_h^b |v|^2 <=h^(-1) integral_h^b t|v|^2.
+
+Consequently
+
+    integral_0^b (|v'|^2+a t|v|^2)
+        >=a^(2/3) integral_0^b |v|^2.                   (4)
+
+Use a=K^2 kappa_min in (4), integrate over s, and apply (3). Since A
+and its inverse are uniformly bounded, Cauchy-Schwarz in (2) gives
+
+    ||u||_2<=C K^(-4/3)||P_Ku||_2,
+    ||u_t||_2<=C K^(-2/3)||P_Ku||_2.                    (5)
+
+Also Re(A^(-1))=(1+kappa t/2)/|A|^2 is bounded below by a positive
+constant, while Re(omega^(-2)A)=(-1+kappa t)/2. Taking real parts of
+(2), moving the other two terms to the right, and using (5) gives
+
+    ||u_s||_2<=C K^(-1/3)||P_Ku||_2.                    (6)
+
+The Dirichlet inverse exists, not only the a priori estimate. For
+completeness, set eta=c K^(-2/3) with c>0 sufficiently small. The real
+part of (i+eta)B_K is the positive form (3) plus eta Re B_K. The only
+negative terms of the latter are bounded by
+
+    C eta ||u_t||_2^2+C eta K^2||u||_2^2.
+
+Absorb the first into (3), and the second into (3)-(4) by choosing c
+small. The remaining tangential term is at least c'eta||u_s||_2^2.
+Thus this rotated form is coercive on the periodic H1 space with zero
+traces at t=0,b. The variational Dirichlet solution exists uniquely.
+For clarity, Lax--Milgram is applied to the sesquilinear form
+(i+eta)B_K(u,v), with right-hand side (i+eta) integral A f conjugate(v).
+The coercivity constant may depend on K; it is positive for each fixed K.
+This constructs the weak solution and rules out a surjectivity gap.
+
+The differential operator A(P_K+K^2) is in divergence form with
+coefficients omega^(-2)A and A^(-1). Multiplication by exp(i*pi/3)
+makes both coefficients have real part bounded below by a fixed
+positive constant, for small fixed b. The coefficients and their
+needed derivatives are bounded independently of K. Tangential
+difference quotients in the periodic coordinate, with boundary
+Dirichlet data at each cylinder end, control the tangential and
+mixed second derivatives; the equation then controls u_tt because
+omega^(-2)A is bounded away from zero. Lower-order terms are absorbed
+with the interpolation bound for the H1 norm. This gives the
+Dirichlet estimate, with constants independent of K after moving
+K^2u to the right,
+
+    ||u||_(H2)<=C(||P_Ku||_2+(1+K^2)||u||_2).
+
+This argument applies in periodic charts and at each flat cylinder end;
+the same estimates follow by a partition in s. With (5), it proves
+
+    ||P_K^(-1)f||_(H2)<=C K^(2/3)||f||_2.               (7)
+
+These estimates use no field asymptotics, no incidence, and no curvature
+analyticity. The strict positive curvature in (3)-(4) is indispensable.
+
+## 2. An exponential tangential weight with a uniform inverse
+
+The boundary distance ell to illumination is nonnegative, periodic and
+1-Lipschitz. Smooth it by a fixed nonnegative periodic mollifier at
+scale N^(-1), where N=K^(1/3), and call the result ell_N. Then
+
+    |ell_N-ell|<=C/N, |ell_N'|<=1, |ell_N''|<=C N.         (8)
+
+Put Phi=gamma N ell_N. The exact conjugation formula is
+
+    exp(Phi)P_K exp(-Phi)=P_K+B_Phi,
+    B_Phi=2 A^(-2)Phi' partial_s
+        +A^(-1)partial_s(A^(-1)Phi')-A^(-2)(Phi')^2.     (9)
+
+By (5)-(6),(8),
+
+    ||B_Phi P_K^(-1)||_(L2->L2)
+       <=C gamma+C(gamma+gamma^2)K^(-2/3).               (10)
+
+Choose ONCE 0<gamma<=1 sufficiently small, and then K_0 large, so
+that the right side is at most 1/2. A Neumann inverse gives
+
+    (P_K+B_Phi)^(-1)
+       =P_K^(-1)(I+B_Phi P_K^(-1))^(-1).                (11)
+
+In particular, for P_Ku=f with zero traces at both cylinder ends,
+
+    ||exp(Phi)u||_(H2)<=C K^(2/3)||exp(Phi)f||_2.        (12)
+
+The H2 bound here follows directly from (7),(11); it does not assume
+second derivatives of ell_N are uniformly bounded independent of K.
+Their explicit O(N) size has already been included in (10).
+
+The weight covers the full boundary and both glancing points. No
+one-way propagation selection has occurred. The small gamma obtained
+from (10) is a proved positive exponential-decay threshold, not the
+optimal first creeping-wave attenuation constant.
+
+## 3. Place the ACTUAL unit-plane solution on this cylinder
+
+Let u=p+s_ext, p(x)=exp(iK alpha.x), be the actual total field. Set
+q=partial_nu u and w=q/K. By fact_id 51d952a7eaff5c6e,
+
+    ||q||_(L2(boundary B))<=C K.                         (13)
+
+The actual outgoing Green representation, with
+G_K(x,y)=(i/4)H_0^(1)(K|x-y|), is
+
+    s_ext(x)=-integral_boundary(B) G_K(x,y)q(y) ds_y.    (14)
+
+For complex x=X(s)+omega t nu(s), t>0, use the square root with positive
+imaginary part in (14). This defines the continuation s_c. To check the
+branch, write v=X(s)-y. The supporting-plane property gives v.nu>=0,
+and
+
+    Im[(v+omega t nu).(v+omega t nu)]
+       =sqrt(3)(t v.nu+t^2/2)>0.                        (15)
+
+Thus the radicand has no zero on the contour. On every fixed closed
+normal interval 0<b_0<=t<=b, its square root has an imaginary part
+bounded below by a positive constant, uniformly in s,y and the allowed
+similarities. The large-argument Hankel formula in this closed sector is
+H_0^(1)(z)=(2/(pi z))^(1/2)exp(i(z-pi/4))(1+O(|z|^(-1))),
+uniformly on closed subsectors of -pi<arg z<2pi as |z| tends to infinity.
+Its derivative expansion has the same exponential and polynomial
+order. These are NIST DLMF (10.17.5), (10.17.2), Section 10.17(ii);
+here arg z lies in (0,pi/2) and |z| is bounded below by cK.
+These formulas therefore give, for each fixed finite
+derivative order a,
+
+    sup_(b_0<=t<=b)|partial_(s,t)^a s_c|
+        <=C_a K^(M_a)exp(-cK).                          (16)
+
+Only the L2 bound (13) is used in this estimate. This is where outgoing
+normalization and the COMPLETE actual source enter the construction.
+
+The continuation satisfies P_K s_c=0: differentiate the holomorphic
+kernel for t>0, and use the normal-coordinate metric to pull back its
+Helmholtz equation. We justify both its exterior traces and the domain
+membership needed below. Everything in this paragraph is qualitative
+at a fixed K; no frequency-uniform derivative bound for q is used.
+The physical solution on a smooth boundary with smooth incident data
+has q smooth, by local boundary elliptic regularity.
+
+Use arclength y=X(s+v) in a small chart. Write
+D(s,v,r)=(X(s)+r nu(s)-X(s+v)).(X(s)+r nu(s)-X(s+v)).
+At r=omega t its leading part is v^2+omega^2 t^2, and
+
+    |v^2+omega^2 t^2|^2=v^4-v^2t^2+t^4
+        >=(v^2+t^2)^2/4.
+
+Taylor expansion gives D=v^2+r^2+O(|v|^3+|r|v^2);
+the same lower separation holds after reducing this fixed chart.
+There is also an explicit factorization that controls derivatives.
+Analytic arclength coordinates exist for an analytic regular curve.
+Set X_+(s)=X_1(s)+iX_2(s), X_-(s)=X_1(s)-iX_2(s)
+and define nu_+,nu_- in the same way, extending these real-analytic
+functions holomorphically locally. Each derivative X_+' and X_-'
+is nonzero near the real chart. The analytic inverse function theorem
+therefore gives two roots in v,
+
+    v_+(s,r)= i r+O(r^2), v_-(s,r)=-i r+O(r^2),
+
+after labelling them according to the tangent orientation, and
+
+    D(s,v,r)=(v-v_+(s,r))(v-v_-(s,r)) c(s,v,r),
+
+where c is analytic and nonzero near (v,r)=(0,0).
+For r=omega t, the two roots approach the real v axis from opposite
+half-planes and non-tangentially: their imaginary parts are
++/- t/2+O(t^2). The same half-plane labels hold for positive real r.
+For each fixed K the local Hankel kernel has the form
+a_K(D) log D+b_K(D), with a_K,b_K analytic at D=0 and
+a_K(0)=-1/(4pi). This follows from the convergent J_0,Y_0 series
+(DLMF10.2.2 and10.8.2). Factor log D into the two logarithms
+log(v-v_+) and log(v-v_-) and the smooth log c, with branches
+continued from real exterior r>0.
+
+For completeness, these logarithmic integrals against smooth
+compactly supported v amplitudes have smooth one-sided parameter
+limits. After one differentiation their only singular pieces are
+Cauchy integrals integral f(v)/(v-z) dv, with z=v_+ or v_-.
+Higher z derivatives are moved to f by integration by parts in v.
+To bound a Cauchy integral and take its limit, put x=Re z,
+subtract f(x) times a cutoff equal to one near x, and use
+|f(v)-f(x)|<=C|v-x|. The subtracted numerator gives an integrable
+quotient and a limit; the constant-cutoff integral has the explicit
+logarithmic endpoint limit in each half-plane. Apply the same
+argument to the derivatives of f. The two boundary values are
+therefore smooth, depend only on the half-plane of approach, and
+are the real-exterior values. Amplitudes depending smoothly on s,r
+are handled by the product rule. This argument applies to derivatives
+through order two (indeed to every fixed order). The remainder of
+the layer, away from v=0, is smooth by direct differentiation.
+Consequently s_c belongs to H2 on the closed finite cylinder for
+each fixed K and has exactly the physical exterior trace and
+r-derivative. The flat singular normal kernel r/(v^2+r^2) has
+integral pi for Re r>0; it gives the same jump as on real r>0.
+The change r=omega t multiplies the normal derivative by omega.
+Since the physical Dirichlet trace of p+s_ext is zero, we obtain
+
+    (p_c+s_c)|_(t=0)=0,
+    partial_t(p_c+s_c)|_(t=0)=omega q,                  (17)
+
+where p_c=exp(iK alpha.(X+omega t nu)). In particular,
+
+    |p_c|=exp[-(sqrt(3)/2)K t(alpha.nu)].                (18)
+
+No remote source is introduced and no plane-wave limit is taken.
+
+Choose smooth normal cutoffs zeta and eta_1 equal to one near t=0 and
+zero near t=b, with their derivatives supported a fixed positive
+distance from both ends. Let eta_0(t)=eta_base(Kt), where eta_base is
+one near zero and zero for its argument>=2. Choose a smooth chi_N(s)
+which is zero on illumination and on shadow ell<=1/N, one on shadow
+ell>=2/N, and satisfies |chi_N^(a)|<=C_a N^a for a<=2.
+It is smooth because its transition lies only in the two monotone
+tangency charts; it is constant near the midpoint cusp of ell.
+
+Set
+
+    eta(s,t)=(1-chi_N(s))eta_0(t)+chi_N(s)eta_1(t),
+    U_c=zeta(t)s_c+eta(s,t)p_c.                          (19)
+
+For each fixed K this construction gives U_c in H2 with zero
+Dirichlet traces at both ends. Its derivative at zero is omega q.
+All normal cutoffs equal one in a neighborhood of zero, so their
+normal derivatives vanish there; the two coefficients of p_c sum
+to one there. Its exact equation is
+
+    P_K U_c=f_K=[P_K,zeta]s_c+[P_K,eta]p_c.              (20)
+
+The full commutator for any scalar cutoff beta is
+
+    [P_K,beta]v =
+      -omega^(-2)[2 beta_t v_t+(beta_tt+A^(-1)A_t beta_t)v]
+      -2 A^(-2) beta_s v_s
+      -A^(-1)partial_s(A^(-1)beta_s)v.
+
+There is no mixed s,t second derivative in P_K. For beta=eta,
+eta_s=chi_N'(eta_1-eta_0) and
+eta_ss=chi_N''(eta_1-eta_0); the normal derivatives of eta are
+(1-chi_N) times those of eta_0 plus chi_N times those of eta_1.
+Thus the following four classes exhaust the exact residual,
+including all coefficient derivatives and cutoff products.
+
+* The first term has weighted L2 norm smaller than every inverse power
+  of K by (16), since sup Phi=O(N).
+* The eta_0 normal-cutoff terms have t-support O(1/K). Wherever
+  1-chi_N is nonzero, ell<=2/N or the point is illuminated. The
+  exponential weight is bounded there by (8). Formula (18) is bounded
+  for t<=2/K, and derivatives of p_c of order a cost at most C_a K^a.
+  The resulting L2 bound is C K^2 K^(-1/2)=C K^(3/2).
+* Terms with s-derivatives of chi_N have ell in [1/N,2/N], where the
+  weight is bounded and alpha.nu>=0, so |p_c|<=1. Their pointwise
+  bound is C(NK+N^2), and their s-support has length O(1/N).
+  Their L2 norm is at most C K^(7/6).
+* Normal derivatives of eta_1 are supported at fixed positive t and
+  in shadow. Uniform convexity gives alpha.nu>=c ell throughout
+  shadow: in normal angle this is sin v>=2min(v,pi-v)/pi, and
+  arclength and angle are uniformly comparable. Thus (18), even after
+  multiplication by exp(Phi), is at most
+  C exp[-(cK-gamma N)ell]. Since chi_N is supported at ell>=1/N,
+  these terms are exponentially small in K^(2/3), times a polynomial.
+
+These four bounds prove
+
+    ||exp(Phi)f_K||_2<=C K^(3/2).                        (21)
+
+Equations (12),(17),(19),(21) and the H2 normal-trace estimate give
+
+    ||exp(Phi)q||_(L2(boundary B))
+        <=C ||exp(Phi)U_c||_(H2)
+        <=C K^(13/6).
+
+Divide by K and use (8) to replace ell_N by ell. This proves (S).
+The proof uses only the original coefficient-one wave, the actual
+source (14), and exact PDE correction. All constants above are uniform
+in alpha: tangency cutoffs use the normal angle, the reference
+contours form a finite fixed list, and the compact similarities have uniform metric
+and derivative bounds. There is no hidden source-location constant.
+
+## 4. Actual Airy input, with its precise use
+
+The high-frequency input is used with the following exact source
+conventions and scopes. ER06 is Fatih Ecevit--Fernando Reitich,
+Analysis of Multiple Scattering Iterations for High-frequency Scattering
+Problems I: The Two-dimensional Case, MPI-MiS Preprint137/2006,
+Theorem2.1, (2.12)-(2.13). It explicitly keeps incidence alpha.
+ER09 is the published article with the same authors/title, Numerische
+Mathematik114 (2009),271-354, DOI10.1007/s00211-009-0249-z,
+Theorem2.1, Corollary2.1 and Remark2.1. Its displayed theorem suppresses
+alpha, and its printed remainder exponent differs from the preprint.
+We keep that distinction. Both concern the actual total-field normal
+current on a fixed positive-curvature convex obstacle, not an
+arbitrarily chosen density. ER09(2.5) defines that current with the
+material-to-fluid normal and (2.6) explains how to avoid any reliance
+on invertibility of the uncombined boundary integral equation at
+interior resonances. Only fixed-body incidence and frequency vary here.
+
+In the normalization
+
+    q_B(K,alpha,x)=K exp(iK alpha.x)V_B(K,alpha,x),
+
+their expansion near both tangencies has the form
+
+    V_B=sum_(p=0)^P sum_(q=0)^Q
+          K^(-1/3-2p/3-q)b_pq(alpha,x)Psi^(p)(N Z(alpha,x))
+          +R_PQ.                                       (22)
+
+For every prescribed M>0, finite P,Q can be chosen with
+|R_PQ|<=C_M K^(-M), uniformly on fixed tangency charts and the fixed
+incidence set. The coefficients and Z are smooth there, Z has simple
+zeros, and Z is positive in illumination and negative in shadow.
+The global absolute envelope needed below follows from the global
+extension of this expansion. The source is the actual total-field
+normal derivative for the unit plane wave, not a freely chosen density.
+More explicitly, ER06 gives the normalized exponent
+-1-min(2P/3,Q+1/3)+|a|/3 for partial_x^a R_PQ.
+ER09 Theorem2.1 gives the weaker normalized exponent
+-1-min(2P/3,Q)+|a|/3 (and the additional -2n/3 for n frequency
+derivatives). Use this weaker exponent here. For any prescribed M,
+choose fixed P,Q with 1+min(2P/3,Q)>=M. The direction parameter and
+constants are supplied by ER06's explicit parameterized formulation;
+we only weaken its error to the published rate. No estimate of the
+growth of constants in P,Q is used. Only a=0 is needed for the
+logarithmic matching. Smooth incidence-dependent coefficients, simple
+zeros and the stated direction-uniform remainder yield uniform
+constants on the compact incidence set.
+
+The accompanying Fock function bounds used here are stated and explained
+in Victor Dominguez--Ivan G. Graham--Valery P. Smyshlyaev,
+A hybrid numerical-asymptotic boundary integral method for high-frequency
+acoustic scattering, Numerische Mathematik106 (2007),471-510,
+DOI10.1007/s00211-007-0071-4 (DGS07), Section5, Theorem5.1,
+Remark 5.2, Corollary 5.3 and its proof, especially (5.3)-(5.15):
+
+    Psi(u)=a_0 u+O(u^(-2)) as u->+infinity, a_0 nonzero,
+    Psi^(p)(u)=O_p((1+|u|)^(2p)exp(-b|u|)) as u->-infinity,
+    a_0 b_00 Z=2i alpha.nu on illumination.             (23)
+
+Here b>0 can be chosen independent of any FIXED finite list of p,
+by decreasing the first-root exponent in DGS (5.5). Formula (5.5)
+retains the highly oscillatory cubic phase; only its modulus is used
+on shadow in this proof. Its sign convention has alpha_1 equal to
+exp(-2pi i/3) times the rightmost negative Ai zero, giving positive
+Im alpha_1 and therefore decay for negative u.
+
+For the low-order estimate, DGS07 Corollary5.3 and its proof give
+the global normalized remainder exponent
+-min{2(P+1)/3,Q+1}, with a further +n/3 for n boundary derivatives.
+Choose P=1,Q=0: the remainder is O(K^(-1)).
+The p=1 term is K^(-1)b_10 Psi', also O(K^(-1)).
+On illumination, the p=0 term differs from a_0 b_00 Z by
+O(N^(-1)(1+N ell_g)^(-2)); this follows from the positive-side
+expansion in (23), smoothness on a bounded argument interval, and
+the simple zeros of Z. The identity a_0 b_00 Z=2i alpha.nu is
+DGS07(5.15)'s leading coefficient identity, obtained by matching its
+illuminated expansion (5.13). Consequently, with
+V_0=2i min(alpha.nu,0),
+
+    |V_B-V_0|<=C[K^(-1)
+           +N^(-1)(1+N ell_g)^(-2)],                    (24)
+
+where ell_g is distance to the nearer tangency on either side.
+We use (24) in illumination, not as a weighted shadow estimate.
+
+The exact transformation under similarities is
+
+    q_(LsRB)(LsRx)/k
+       =exp(i sK (R^(-1)d).x)V_B(sK,R^(-1)d,x).          (25)
+
+Thus only frequency and incidence on the same two reference bodies
+vary. The asymptotic constants required in (22)-(24) have precisely
+the explicit incidence scope in ER; no variable-shape asymptotic
+theorem or DGS Remark 6.6 interpretation is used.
+
+## 5. Quantitative logarithmic matching in the full-current norm
+
+Apply (S) directly to the rescaled actual bodies
+Y_-(theta)=R_(psi_K)X_-(theta+psi_K),
+Y_+(theta)=s_KR_(phi_K)X_+(theta+phi_K), at frequency K and incidence d.
+Write w_j(theta)=q_(A_j)(LY_j(theta))/k. Define ell on each shadow
+as its arclength distance to the nearer tangency. In what follows it
+is this RESCALED arclength, not physical arclength.
+
+For a suitable lambda>0, uniformly on the fixed shadow tangency
+charts, (22)-(23) imply that any one sufficiently high finite
+truncation A_(K,M) in (22) satisfies
+
+    |A_(K,M)(x)|<=C_M N^(-1)exp(-lambda N ell(x)),
+    |V_K(x)-A_(K,M)(x)|<=C_M K^(-M).                    (26)
+
+The harmless finite polynomial powers in (23) have been absorbed by
+decreasing lambda. The finite list of coefficients is bounded. We
+choose lambda once from the simple zeros of Z and the positive Fock
+decay rate, then use finite truncations; no uniformity in truncation
+order is asserted.
+
+Fix
+
+    0<T<=min(1,gamma/4,lambda/4).
+
+Choose fixed D>0 and M>0 so that
+
+    2(gamma-T)D>=8, M>TD+3, and set ell_0=D log K/N.     (27)
+
+For large K this lies inside the fixed tangency charts. On shadow
+define the explicitly truncated current
+
+    w_app=exp(iK d.Y) A_(K,M) for ell<=ell_0,
+    w_app=0 for ell>ell_0.                              (28)
+
+No PDE boundary condition is asserted for this approximation; its
+purpose is a weighted current comparison. The current w itself
+remains the complete actual current everywhere.
+
+The geometry supplied by fact_id 459d8bd60c5aab79 gives
+max_glancing |d.Y|=O(E_K^2). On shadow, |d.Y-d.Y_glancing|<=ell
+along the nearer path. For sigma<=TN and a=a_(sigma,z), |z|<=Z,
+the transverse part of sigma a.Y is bounded by C_Z, the difference
+between the d coefficient and one contributes at most C_Z/sigma,
+and sigma E_K^2=o(1). Thus
+
+    exp(2sigma a.Y)<=C_Z exp(2sigma ell).                (29)
+
+Using (S) and (27), the actual complete tail satisfies
+
+    integral_(shadow,ell>ell_0) exp(2sigma a.Y)|w|^2 ds
+       <=C_Z K^(7/3-2(gamma-T)D)
+       <=C_Z K^(-17/3).                                (30)
+
+On ell<=ell_0, (26),(29) bound the squared remainder integral by
+C_Z K^(-2M+2TD). Since |a.nu|<=1, (27)-(30) give the promised
+explicit weighted error
+
+    integral_shadow exp(2sigma a.Y)|a.nu|
+                    |w-w_app|^2 ds <=C_Z K^(-5),        (31)
+
+uniformly for 2Z+1<=sigma<=TN, |z|<=Z. This is an actual full-current squared-error estimate. It is
+not itself a linear pressure error of order K^(-5). For the positive
+measure dmu=exp(2sigma a.Y)|a.nu|ds and r=w-w_app,
+Cauchy--Schwarz gives, for either square encoding,
+
+    integral ||w|^2-|w_app|^2| dmu,
+    integral |w^2-w_app^2| dmu
+       <= ||r||_(L2(dmu)) [2||w_app||_(L2(dmu))+||r||_(L2(dmu))].
+
+Below we use an even simpler absolute bound on the complete shadow
+current, which retains these factors and does not require linear
+transfer of the K^(-5) exponent.
+
+Moreover |a.nu|<=C_Z(ell+sigma^(-1)) near either tangency. Equations
+(26),(29) and T<=lambda/4 therefore give
+
+    integral_shadow exp(2sigma a.Y)|a.nu| |w|^2 ds
+        <=C_Z[N^(-4)+N^(-3)/sigma]+C_Z K^(-5).           (32)
+
+Indeed the two integrals of ell exp(-cNell) and exp(-cNell)/sigma
+are O(N^(-2)) and O((N sigma)^(-1)), respectively, before the
+N^(-2) current factor. The residual is controlled using
+|w|^2<=2|w_app|^2+2|w-w_app|^2.
+
+For the real rank-one matrix Q(w)Q(w)^T, trace is |w|^2 and
+chi:=M_11-M_22+2iM_12 is w^2. Absolute values of BOTH are bounded by
+|w|^2. Thus (30)-(32) bound the signed shadow contributions without
+discarding their signs or any phase. Two-path competition elsewhere
+on shadow is included in w in (30). We do not conclude that its chi
+averages to zero; we prove its complete weighted contribution is small
+in this restricted range. This distinction is necessary because the
+two-path product in chi can be nonoscillatory.
+
+## 6. Illuminated pressure error, with both encodings retained
+
+Set Pi_j=P_(A_j)/(k^2L), with tau=sigma/L. On each rescaled wall
+write w=exp(iK d.Y)V and V_0=2i min(d.nu,0). In either illuminated
+endpoint chart use v>=0 for inward angular distance from tangency.
+The accepted geometry, positive curvature, and bounded transverse
+weight give
+
+    exp(2sigma a.Y)<=C_Z exp(-c sigma v),
+    |a.nu|<=C_Z(v+sigma^(-1)), |V_0|<=C v.               (33)
+
+The compact illuminated remainder is exponentially suppressed in sigma.
+Arclength and angular distance are uniformly comparable. By (24),
+
+    ||V|^2-|V_0|^2|, |V^2-V_0^2|
+      <=C[vK^(-1)+vN^(-1)(1+Nv)^(-2)
+             +K^(-2)+N^(-2)(1+Nv)^(-4)].                (34)
+
+Multiplication by (33) and integration give, for 1<=sigma<=N,
+
+    E_ill<=C_Z[K^(-1)sigma^(-1)log(2+N/sigma)
+                         +N^(-4)+K^(-2)sigma^(-2)].     (35)
+
+For clarity, the potentially largest term comes from
+
+    N^(-1)integral_0^infinity
+       exp(-c sigma v)(v+sigma^(-1))v(1+Nv)^(-2)dv.
+
+Putting u=Nv, its v^2 piece is O((K sigma)^(-1)); its
+v/sigma piece is O(log(2+N/sigma)/(K sigma)), by splitting u at
+1 and N/sigma. The square term has integrable u(1+u)^(-4) and
+(1+u)^(-4), yielding O(N^(-4)+(K sigma)^(-1)). The remaining
+constant cross term and square term are O(K^(-1)sigma^(-3)) and
+O(K^(-2)sigma^(-2)); these are covered by (35).
+
+Define the geometric illuminated scalar
+
+    J_j=integral_(-pi/2)^(pi/2)
+       exp(2sigma a.Y_j)(a.n)cos(theta)^2 rho_(K,j)dtheta.
+
+Combining (32),(35), with t=sigma/N, controls both the actual
+trace error relative to 4J_j and the actual chi error relative to
+the geometrical complex-square integral:
+
+    sigma^4 E_source
+       <=C_Z[t^3 log(2+1/t)+t^4]+o_K(1).                (36)
+
+The o_K(1) is uniform for S<=sigma<=TN and any fixed S>=2Z+1.
+The shadow term sigma^3/K=t^3 is absorbed by the logarithm in (36).
+The K^(-5) term in (32) and K^(-2)sigma^2 in (35) tend uniformly
+to zero after the stated scaling. No differentiation of an actual
+remainder was needed.
+
+## 7. Complete signed geometric margin and the remaining chi
+
+The following signed endpoint calculation is proved here. No W10 result is a predecessor.
+The accepted glancing jets imply, at theta_top=pi/2 and theta_bottom=-pi/2,
+
+    d.Y_j(theta_top/bottom)=O(E_K^2),
+    e.Y_j(theta_top)=r_j+O(E_K),
+    e.Y_j(theta_bottom)=-r_j+O(E_K),
+    rho_(K,j)(theta_top/bottom)=r_j+O(E_K),              (37)
+
+with uniform finite derivative bounds. For sigma<=TN,
+sigma E_K^2=o(1). At the top set theta=pi/2-u/sigma. Then
+
+    sigma d.Y=-r_j u+o(1), e.Y=r_j+o(1),
+    sigma(a.n)=z-u+o(1), sigma^2 cos(theta)^2=u^2+o(1),
+    rho_(K,j)=r_j+o(1).
+
+The upper contribution to sigma^4 J_j tends to
+
+    exp(2r_j z)[z/(4r_j^2)-3/(8r_j^3)].
+
+At the lower endpoint z is replaced by -z. Thus define
+
+    F_r(z)=z sinh(2rz)/(2r^2)-3 cosh(2rz)/(4r^3).         (38)
+
+Here is also a two-parameter bound for the endpoint limit.
+Let v be inward angle and v=u/sigma. Taylor's theorem with the
+uniform geometric jets in (37) gives, for 0<=u<=v_0 sigma,
+
+    sigma d.Y = -r_j u
+      +O(sigma E_K^2+E_K u+u^2/sigma),
+    e.Y = +/- r_j+O(E_K+u/sigma),
+    sigma(a.n)=+/- z-u+O_Z(u^2/sigma+u/sigma^2),
+    sigma^2 cos(theta)^2=u^2+O(u^4/sigma^2),
+    rho_(K,j)=r_j+O(E_K+u/sigma).
+
+The constants depend only on the fixed chart and Z.
+The coefficient sqrt(1-z^2/sigma^2) of d differs from one by
+O_Z(sigma^(-2)). Use the negative linear bound (33) for both
+interpolated endpoint exponents, reducing v_0 if necessary.
+Integration against (1+u)^m exp(-cu), plus the exponentially small
+complement of the fixed endpoint charts, bounds the geometric error
+by C_Z[sigma^(-1)+E_K+sigma E_K^2]
++C_Z sigma^4 exp(-c sigma). Since sigma<=TN,
+E_K+sigma E_K^2 tends to zero uniformly. Thus a decreasing bound
+omega_Z(S) tending to zero can be chosen so that
+
+    sup_(S<=sigma<=TN,|z|<=Z)|sigma^4 J_j-F_(r_j)(z)|
+         <=omega_Z(S)+o_K(1).                           (39)
+
+The leading chi integral is
+
+    -4 integral_illumination exp(2sigma a.Y)(a.n)
+            cos(theta)^2 rho_(K,j) exp(2iK d.Y)dtheta.   (40)
+
+After the same endpoint substitution, its scaled amplitude and its
+u derivative have integrable bounds C_Z(1+u)^m exp(-cu). The phase
+derivative has modulus at least cK/sigma in fixed endpoint charts,
+because d.Y'=rho sin(theta); its second u derivative is O(K/sigma^2).
+Integration by parts with a fixed angular cutoff bounds the scaled
+endpoint integrals by C_Z sigma/K. The u=0 boundary term vanishes
+because cos(theta)^2 does, and the other cutoff boundary term vanishes.
+The middle illuminated arc has the absolute exponentially small bound.
+Therefore the scaled (40) is at most omega_Z(S)+o_K(1) in (39)'s range.
+This averaging is applied ONLY to the explicit illuminated GO current.
+
+For a real symmetric 2 by 2 matrix, its eigenvalues are
+(trace +/- |chi|)/2. Equations (36),(39),(40) consequently give
+
+    ||sigma^4 Pi_j-2F_(r_j)(z)I_2||
+      <=C_Z[t^3 log(2+1/t)+t^4]+omega_Z(S)+o_K(1).       (41)
+
+This is a quantitative comparison, not a claim that the exact Airy
+limit equals the GO limit at fixed positive t.
+
+Differentiate (38), put w=rz, and use |sinh(2w)|<=cosh(2w):
+
+    partial_r F_r(z)
+      =r^(-4)[(9/4+w^2)cosh(2w)-(5/2)w sinh(2w)]
+      >=r^(-4)cosh(2w)[w^2-(5/2)|w|+9/4]
+      >=(11/16)r^(-4).
+
+The last quadratic has minimum 11/16. Hence, for every real z,
+
+    F_(1+epsilon)(z)-F_1(z)>=c_epsilon.                 (42)
+
+## 8. Fixed positive t interval, quantitative overlap, and scope
+
+Fix the constants gamma,lambda,T,D,M above and the resulting C_Z in
+(41). The function
+
+    b(t)=t^3 log(2+1/t)+t^4
+
+is increasing for t>0 and tends to zero as t decreases to zero.
+Choose a FIXED t_* with
+
+    0<t_*<=T, 2C_Z b(t_*)<=c_epsilon/3.                 (43)
+
+Choose S_*>=2Z+1 so that 2omega_Z(S_*)<=c_epsilon/3,
+then K_* so the sum of the two uniform o_K(1) errors is at most
+c_epsilon/3. Subtract (41) for the two walls and apply (42).
+The limiting signed margin is at least 2c_epsilon I_2, and the
+combined error is at most c_epsilon. This proves (T).
+
+This includes a genuine nonzero fixed interval of Airy-scale parameters:
+for every fixed 0<t<=t_*, sigma=tK^(1/3) eventually satisfies the
+theorem. The threshold in (43) may be small and depends on Z and the
+geometric gap. It is not a claimed optimal action threshold.
+
+For every fixed 0<eta<1/3, the earlier power-loss upper endpoint obeys
+
+    K^(1/3-eta)<=t_*K^(1/3) whenever K>=t_*^(-1/eta).
+
+Thus the new band contains the old S<=sigma<=K^(1/3-eta) range after
+the explicit threshold above and an increase of the fixed lower cutoff.
+Their overlap is nonempty once K^(1/3-eta) exceeds that lower cutoff.
+This is one and the same exact-balanced sequence; no roots, shapes or
+physical k,d have been reselected as a function of eta or t.
+
+The first remaining forward-cone range is t>t_*: even below T, (41)
+need not keep an error smaller than the outer-minus-inner margin.
+A signed Fock-profile comparison or a sharper actual argument is then
+needed. Above the proved decay thresholds a remote shadow action can
+compete with glancing, and both creeping paths and the nonoscillatory
+cross term in chi must be retained. This proof makes no sign claim
+there. The accepted all-direction tail from 51d952a7eaff5c6e still
+begins at sigma>=A K, and general directions outside the stated forward
+cone remain outside (T). Neither S_W nor the original single-wave
+uniqueness problem is settled.
+
+
+
+Use AGENTS.md to verify the above proof for the statement. Write the verification JSON to this exact path: /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json.
+codex
+I’ll use the sequential verification, reference checking, and report synthesis skills to check the proof and write the verdict to the requested JSON file.
+exec
+/bin/bash -lc 'cat /home/ddd/src/Pharos/agents/skills/verify/verify-sequential-statements/SKILL.md' in /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier
+ succeeded in 0ms:
+---
+name: verify-sequential-statements
+description: Verify a markdown proof in the order it is written. Use when the task is to check local correctness, theorem applicability, and reasoning gaps statement by statement through a paper-style proof.
+---
+
+# Verify Sequential Statements
+
+Check each statement and subproof in order and log all local issues.
+
+## Input Contract
+
+Assume:
+
+- `Proof` is markdown text.
+- The proof is written in good mathematical order.
+- `Statement` contains the target theorem statement and its hypotheses.
+
+Do not split the proof with utility code. Read the markdown in order and use its own structure.
+
+## Procedure
+
+1. Extract the assumptions and hypotheses from `Statement` before checking the proof.
+2. Iterate through the statements/subproofs in the order they appear in the markdown.
+3. For each item, determine a location key:
+   - use the displayed theorem/lemma/claim heading if present,
+   - otherwise use a local textual locator such as `proof paragraph 2`.
+4. Check local reasoning:
+   - Is the inference valid?
+   - Are assumptions stated and sufficient?
+   - Is each theorem application valid in context?
+   - Are there skipped or hand-wavy steps?
+5. Pay special attention to assumptions that an object exists or satisfies a property — sometimes such an object has not been constructed, or it exists but has not been proved to satisfy the claimed property.
+6. Audit whether the assumptions from `Statement` are actually used in the proof.
+7. If some assumptions seem unused, do not assume they are harmless. Reason carefully about whether:
+   - the assumption is truly redundant, or
+   - the proof is silently omitting a necessary use of it and therefore has a gap or error.
+8. Classify findings:
+   - `critical_error`: logical contradiction, invalid theorem use, false implication.
+   - `gap`: missing derivation, vague justification, unsupported step, or suspiciously unused assumptions whose role is not justified.
+9. Also apply the **Hard Prohibitions** defined in the verifier contract (`agents/contracts/verifier.md`, "Hard Prohibitions to enforce"): P1 (citing `problem.md` / `data/<NAME>.md` as a substantive math source), P3 (an unproven conditional premise with no same-paragraph `fact_id` citation), P5 (a vague gesture at a "well-known"/"classical" result without a specific citation), and P6 (a statement that is not self-contained). Do not restate or fork the prohibition wording here — read and apply it from the contract so there is a single source of truth. These prohibitions are strictly additive: they only ever add findings (reject more), never remove them.
+10. Keep each checked item in context for the synthesis step. You persist nothing —
+   the verifier is stateless; the worker does all writing.
+
+## Output Contract
+
+Produce one record per checked item, kept in context for synthesis:
+
+```json
+{
+  "location": "Lemma 3",
+  "status": "checked",
+  "critical_errors": [
+    {"location": "Lemma 3", "issue": "Incorrect implication from A to B."}
+  ],
+  "gaps": [
+    {"location": "Lemma 3", "issue": "Missing justification of boundedness."}
+  ]
+}
+```
+
+## Tools
+
+- None — pure reasoning over the proof; findings stay in context.
+
+exec
+/bin/bash -lc "pwd
+rg --files -g AGENTS.md -g GUIDANCE.md -g '*459d8bd60c5aab79*' -g '*51d952a7eaff5c6e*' -g glossary.json .." in /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier
+ succeeded in 0ms:
+/home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier
+../materials/history-preservation-20261021/archive/AGENTS.md
+../materials/rethlas-history-20261021/snapshots/2D_ROOT_R017/research/CB2D_UNIQUENESS/rounds/R017/native/C/AGENTS.md
+../materials/rethlas-history-20261021/snapshots/2D_ROOT_R017/research/CB2D_UNIQUENESS/rounds/R017/native/R/AGENTS.md
+../materials/rethlas-history-20261021/snapshots/2D_ROOT_R017/research/CB2D_UNIQUENESS/rounds/R017/native/generation/AGENTS.md
+../materials/rethlas-history-20261021/snapshots/2D_ROOT_R017/research/CB2D_UNIQUENESS/rounds/R017/native/P/AGENTS.md
+../fact_graph/facts/51d952a7eaff5c6e.md
+../fact_graph/facts/459d8bd60c5aab79.md
+../expert_guidance/GUIDANCE.md
+
+exec
+/bin/bash -lc 'cat /home/ddd/src/Pharos/agents/skills/verify/check-referenced-statements/SKILL.md' in /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier
+ succeeded in 0ms:
+---
+name: check-referenced-statements
+description: Validate externally referenced theorems by querying arXiv theorem search first and Codex's built-in web search second. Use when a markdown proof cites statements from external papers.
+---
+
+# Check Referenced Statements
+
+Validate every external-paper reference used in the proof.
+
+## Input Contract
+
+For each cited external theorem/lemma/definition:
+
+- location where it is used,
+- the full referenced statement text.
+
+## Procedure
+
+1. Query `search_arxiv_theorems` using the full referenced statement as `query`.
+2. Inspect returned results and compare theorem text directly to the referenced statement in reasoning.
+3. Expand the definitions and terminology appearing in the cited statement using the cited paper's context before deciding whether the theorem applies.
+4. Check whether the same words in the current proof mean the same thing as they do in the cited paper. In mathematics, identical words can carry different definitions in different contexts. Distinguish similar-looking definitions: compare their exact formulas, notation, and quantifiers; do not collapse two just because the names or formulas look close.
+5. Accept as matched and applicable only when both are true:
+   - the result clearly corresponds to the cited statement,
+   - the contextual definitions and hypotheses align with the current problem.
+6. If the theorem exists but the current proof uses different definitions, hypotheses, ambient objects, or a subtly different defining formula, record a critical error for incorrect application.
+7. If the proof uses the cited statement to derive further conclusions, verify that transition too: a hand-wavy specialization or instantiation is a `gap`; a logically invalid transition is a `critical_error`; if it deduces one property from another, compare their exact defining formulas before accepting.
+8. If no match is found, use Codex's built-in web search with the same statement text.
+9. If still not found, emit a critical error:
+   - location: where the citation is used,
+   - issue: referenced theorem appears non-existent or incorrectly cited.
+10. When a step cites an internal `fact_id` (16 hex characters) rather than an external paper, apply the verifier contract's P3-supplement **chain check** (`agents/contracts/verifier.md`): read the cited fact from the project fact graph and, if its own statement carries an unproven conditional premise, record the inherited defect as a `critical_error`. Read and apply the wording from the contract; do not fork it here.
+11. Keep each reference check in context for the synthesis step (you persist nothing —
+   the verifier is stateless).
+
+Do not rely on dedicated comparison utility code; perform comparison through careful reasoning.
+
+## Output Contract
+
+Produce one record per reference check, kept in context for synthesis:
+
+```json
+{
+  "location": "Lemma 2",
+  "referenced_statement": "Exact statement text",
+  "context_expansion": "In the cited paper, 'regular' means regular with respect to the valuation topology.",
+  "arxiv_match_found": false,
+  "web_match_found": false,
+  "critical_error": {
+    "location": "Lemma 2",
+    "issue": "Referenced external theorem was not found in arXiv search or Codex built-in web search."
+  }
+}
+```
+
+## Tools
+
+- `search_arxiv_theorems`
+- Codex's built-in web search
+
+(Findings stay in context for synthesis — nothing is persisted.)
+
+exec
+/bin/bash -lc 'cat ../fact_graph/facts/51d952a7eaff5c6e.md' in /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier
+exec
+/bin/bash -lc 'cat ../fact_graph/facts/459d8bd60c5aab79.md' in /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier
+ succeeded in 0ms:
+---
+fact_id: 51d952a7eaff5c6e
+problem_id: sff2d-connected
+author: max3
+predecessors: []
+glossary_introduces: {}
+external_refs: [{"key": "ER06", "authors": ["Fatih Ecevit", "Fernando Reitich"], "title": "Analysis of Multiple Scattering Iterations for High-frequency Scattering Problems. I: The Two-dimensional Case", "year": 2006, "cited_for": "Theorem 2.1, (2.12)-(2.13), with incident direction alpha explicit: smooth joint coefficients on S^1 times the complete fixed wall and the uniform remainder. The P=Q=0 case yields the global O(K) current bound and the uniform illuminated expansion after identifying its leading coefficient in DGS07/ER09. The exact preprint was read together with the published revision. Matlas search did not return this non-arXiv result; source and bibliographic record were checked directly.", "paper_id": "MPI-MiS preprint 137/2006", "url": "https://www.mis.mpg.de/publications/preprint-repository/article/2006/issue-137"}, {"key": "ER09", "authors": ["Fatih Ecevit", "Fernando Reitich"], "title": "Analysis of multiple scattering iterations for high-frequency scattering problems. I: The two-dimensional case", "year": 2009, "doi": "10.1007/s00211-009-0249-z", "cited_for": "Theorem 2.1, Corollary 2.1 and Theorem 3.3 (3.43) with m=0: the actual normal-current expansion and illuminated leading coefficient 2i alpha dot nu after division by K. Read definitions (2.5)-(2.7), the physical-source and integral-equation scope at pp.277-282, and the m=0 statement. No multiple-reflection estimate or nonresonance assumption is used. Direction uniformity is retained in the explicit ER06 formulation."}, {"key": "DGS07", "authors": ["Victor Dominguez", "Ivan G. Graham", "Valery P. Smyshlyaev"], "title": "A hybrid numerical-asymptotic boundary integral method for high-frequency acoustic scattering", "year": 2007, "doi": "10.1007/s00211-007-0071-4", "cited_for": "Section 5, Theorem 5.4 n=0 and (5.13)-(5.15) with proof: uniform boundedness of the normalized actual source and its leading illuminated coefficient. The complete global extension and source normalization were read. No relative creeping-wave estimate is imported."}, {"key": "LZ20-local", "authors": ["Fanghua Lin", "Jiuyi Zhu"], "title": "Upper bounds of nodal sets for eigenfunctions of eigenvalue problems", "arxiv": "2005.04079v3", "year": 2020, "cited_for": "Proof of Proposition 1, local parameter-free analytic boundary extension step (2.3)-(2.7), especially (2.6), pp.5-6, and Remark 1 p.7 including Laplace Dirichlet problems. Only the local analytic regularity estimate is used. The proof gives the explicit cylindrical Fermi-coordinate three-dimensional second-order operator, its analytic coefficient bounds, uniform ellipticity, Dirichlet complementing condition, and artificial-boundary separation. The global eigenfunction theorem is not applied to an exterior solution. Matlas exact-statement search returned Proposition 1; primary arXiv page confirmed v3 is latest."}, {"key": "TZ07-scope-only", "authors": ["John A. Toth", "Steve Zelditch"], "title": "Counting Nodal Lines Which Touch the Boundary of an Analytic Domain", "arxiv": "0710.0101v4", "year": 2007, "cited_for": "Scope comparison only, not a mathematical premise: Section 6 Lemma 14 and Section 7 concern complexified Cauchy data of bounded-domain eigenfunctions. Their Volterra proof and boundary normalizations were read; no eigenfunction bound is imported into exterior scattering. The primary arXiv page confirmed v4 is latest."}]
+---
+
+## statement
+Let m>=1 be an integer, and let B_1,...,B_m be a finite collection of
+nonempty bounded strictly convex open subsets of R^2 whose complete
+boundaries are real-analytic embedded
+Jordan curves with everywhere positive curvature. Fix 0<s_0<=s_1<infinity
+and 0<=Z<infinity. Let calC be the collection of all bodies
+
+    B=s R B_j+z,
+    1<=j<=m, s_0<=s<=s_1, R in SO(2), |z|<=Z.
+
+For B in calC, K>0, and alpha in S^1, let u_(B,K,alpha) be the actual total
+sound-soft field for the coefficient-one incident wave exp(iK alpha.x):
+it solves (Delta+K^2)u=0 in R^2\closure(B), has zero trace on the entire
+boundary, and u-exp(iK alpha.x) satisfies the outgoing Sommerfeld condition.
+Let nu_B be the material-to-fluid normal and put
+
+    w_(B,K,alpha)=K^(-1) partial_nu_B u_(B,K,alpha),
+    W_(B,K,alpha)=(Re w_(B,K,alpha), Im w_(B,K,alpha))^T,
+    h_B(a)=max_(x in closure(B)) a.x,
+    Gamma_B(a,r)={x in boundary(B): h_B(a)-a.x<=r}.
+
+All matrix inequalities below are inequalities of real symmetric quadratic
+forms. The identity matrix of order two is I_2.
+
+For every fixed r>0 there are constants c,C,M,K_0>0, depending only on the
+finite reference list, s_0,s_1,Z and r, such that, for every B in calC,
+K>=K_0 and alpha,a in S^1,
+
+    integral_Gamma_B(a,r) W_(B,K,alpha) W_(B,K,alpha)^T ds
+        >= c exp(-C K) I_2,                                      (1)
+    integral_boundary(B) |w_(B,K,alpha)|^2 ds <= M.                 (2)
+
+Moreover, fix a separation delta>0. For each reference boundary let
+kappa_j(x)>0 denote its curvature, and define
+
+    rho_* = s_0 min_(1<=j<=m) min_(x in boundary(B_j)) 1/kappa_j(x),
+    r_delta=min(delta/4,rho_*/16).
+
+Use the constants c,C,M,K_0 from (1)--(2) with r=r_delta, and set
+
+    K_1=max(K_0,1),
+    A=[C+1+max(0,log(8M/c))]/(6r_delta).
+
+These constants depend only on the reference list, s_0,s_1,Z and delta.
+Fix any original k>0 and d in S^1, any L>0 with kL>=K_1, and any
+B_-,B_+ in calC satisfying
+
+    h_(B_+)(a)-h_(B_-)(a)>=delta for every a in S^1.               (3)
+
+Set D_L=L B_- and Omega_L=L B_+. For j in {D_L,Omega_L}, let
+U_j(x)=exp(ik d.x)+s_j(x) be its independently solved total field:
+(Delta+k^2)U_j=0 in R^2\closure(j), U_j=0 on boundary(j), and s_j
+satisfies the outgoing two-dimensional Sommerfeld condition. Let nu_j
+point from j into its exterior, and define
+
+    q_j=partial_nu_j U_j, Q_j=(Re q_j,Im q_j)^T,
+    P_j(tau,a)=integral_boundary(j)
+                    exp(2tau a.x)(a.nu_j) Q_j Q_j^T ds.
+
+Then
+
+    P_Omega_L(tau,a)-P_D_L(tau,a)
+      >=(c/4) k^2 L
+           exp(2L tau(h_(B_+)(a)-r_delta)-CkL) I_2>0
+       for every tau>=A k and every a in S^1.                    (4)
+
+In (4), >0 means positive definite, simultaneously for every nonzero real
+phase vector. The constants are independent of k,L, of the chosen members
+of calC, of d, and of tau in this entire tail. No zero-weight equality is
+assumed. No equality of full far fields is asserted. The additional
+analyticity and convexity here restrict this auxiliary result only; they
+are not added to the project's original target.
+
+## proof
+### 1. Exact scope of the external input
+
+We use the following two local/physical estimates, with their meanings
+expanded here. Neither is a theorem about an arbitrary assigned density.
+
+**Physical convex-current estimate.** On one fixed C-infinity strictly
+convex planar body B with positive curvature, write its actual normal
+derivative as
+
+    partial_nu u_(B,K,alpha)(x)
+      =K exp(iK alpha.x) V_B(K,alpha,x).
+
+For K sufficiently large, uniformly in alpha and x,
+
+    |V_B(K,alpha,x)|<=C_B.                                      (5)
+
+For every eta>0, on alpha.nu_B(x)<=-eta one has
+
+    V_B(K,alpha,x)=2i alpha.nu_B(x)+O_eta(K^(-1)),                 (6)
+
+uniformly in alpha and x. The normal is outward from the obstacle. V is
+the demodulated total-field normal derivative, not an arbitrary potential
+density. Here and below an illuminated margin eta can be restricted to
+0<eta<1; larger margins either reduce to this case or give an empty set.
+
+Sources: Ecevit--Reitich, *Analysis of multiple scattering iterations for
+high-frequency scattering problems. I: The two-dimensional case*, MPI-MiS
+preprint 137/2006, Theorem 2.1 and (2.12), with incidence alpha explicit;
+published Numer. Math. 114 (2009), 271--354, DOI
+10.1007/s00211-009-0249-z, Theorem 2.1, Corollary 2.1, and Theorem 3.3
+(3.43). Dominguez--Graham--Smyshlyaev, *A hybrid numerical-asymptotic
+boundary integral method for high-frequency acoustic scattering*, Numer.
+Math. 106 (2007), 471--510, DOI 10.1007/s00211-007-0071-4, Section 5:
+Theorem 5.4 with n=0 gives (5); (5.13)--(5.15), with their proof, identify
+the leading illuminated coefficient in (6). All these source sections have
+been read. In DGS07 (1.1) and (5.1), their v is partial_nu of the TOTAL
+field and their V is exactly the V defined here. In ER09 (2.5)--(2.7),
+their eta is the same normal derivative and eta^slow=K V. Thus (3.43)
+is precisely an O(K^(-1)) remainder after our normalization. The
+nonuniqueness at interior resonances of ER09's integral equation (2.4)
+does not change the actual exterior current. ER09 pp.277--278 gives the
+combined-field equation (2.6) and states that the expansions do not depend
+on invertibility of (2.4). No nonresonance hypothesis is imported.
+
+The incident-direction uniformity is contained in the parameter-explicit
+ER06 Theorem 2.1 (2.12). In its notation the coefficient functions
+b_(p,q)(alpha,x) and Z(alpha,x) are smooth, Z is positive on the
+illuminated side and has a simple zero at each tangency, and its remainder
+bounds have constants independent of alpha. In particular the P=Q=0
+case is
+
+    K V=K^(2/3)b_(0,0)(alpha,x) Psi(K^(1/3)Z(alpha,x))+R_(0,0),
+    |R_(0,0)|<=C_B.
+
+On the real line Psi(t)=O(1+|t|); this follows from its positive-side
+expansion and its negative-side decay in ER06 (2.13), with boundedness on
+a compact t-interval. Compactness of S^1 times boundary(B) then gives (5).
+On {alpha.nu<=-eta}, the continuous positive function Z has a positive
+minimum. There Psi(t)=a_0 t+O(t^(-2)), so the preceding formula gives
+V=a_0 b_(0,0)Z+O_eta(K^(-1)) uniformly in alpha. The illuminated
+coefficient identification in DGS07 (5.13)--(5.15), or equivalently
+ER09 (3.43), is a_0 b_(0,0)Z=2i alpha.nu. This proves the stated uniform
+form of (6). Only these two consequences of the full current expansion
+are used; no relative shadow asymptotics or lower creeping estimate is used.
+
+**Local analytic homogeneous-boundary estimate.** The local analytic
+elliptic boundary estimate used here has the following precise form.
+Fix the dimension and an analytic uniformly elliptic second-order operator
+L on a coordinate half-box. Impose homogeneous Dirichlet trace on its flat
+face; this is a complementing elliptic boundary condition. On a smaller
+box around an interior point of that face, every smooth solution of
+Lv=0 with that trace extends real-analytically through the face. The
+extension radius and its supremum bound depend only
+on the fixed coordinate boxes, ellipticity constants, and analytic
+coefficient bounds, not on the solution. Specializing to the Laplacian
+and zero Dirichlet trace on a fixed analytic hypersurface patch gives:
+a harmonic function v on a one-sided real collar, smooth to the patch and
+zero there, extends harmonically through a smaller fixed patch/collar, and
+
+    ||v_extended||_(L-infinity, smaller collar)
+       <= C ||v||_(L-infinity, original one-sided collar).        (7)
+
+Here the norm on the right is taken over a larger fixed one-sided
+neighborhood of the patch on the left. The estimate is local: no boundary
+condition is required on the artificial remaining collar boundary. The
+extended analytic function is harmonic because its Laplacian is analytic
+and zero on the original open side. Subsequent interior harmonic
+derivative estimates give a holomorphic extension to a still smaller
+fixed complex neighborhood, also controlling any one fixed derivative.
+
+We use the parameter-free analytic boundary regularity step as explicitly
+implemented in Lin--Zhu, *Upper bounds of nodal sets for eigenfunctions of
+eigenvalue problems*, arXiv:2005.04079v3, proof of Proposition 1,
+(2.3)--(2.7), pp.5--6, particularly the local estimate (2.6), and Remark 1
+on p.7. That proof
+flattens the analytic boundary, applies analytic elliptic boundary
+regularity to the parameter-free equation, and obtains a fixed extension
+radius and a norm bound. Here the operator is the Laplacian and the
+boundary operator is its homogeneous Dirichlet trace, rather than the
+fourth-order operator used in their application. Remark 1 expressly
+includes Laplace Dirichlet problems in this continuation mechanism. The
+adaptation needed here is local and can be checked in coordinates, as
+follows; it does not identify an exterior scattering solution with a
+bounded-domain eigenfunction.
+
+Let s be arclength on an analytic planar curve X(s), with outward normal
+nu(s), positive curvature kappa(s), and nu'(s)=kappa(s)X'(s). In the
+three-dimensional cylindrical chart
+
+    (s,r,t) -> (X(s)+r nu(s),t),
+
+put J(s,r)=1+r kappa(s). Choose the chart so that 1/2<J<3/2. The
+three-dimensional Euclidean Laplacian becomes exactly
+
+    L=partial_r^2 + (kappa/J) partial_r + J^(-2) partial_s^2
+         -(r kappa'/J^3) partial_s + partial_t^2.
+
+Its coefficients are analytic on a fixed neighborhood of r=0 and its
+principal matrix is diag(1,J^(-2),1). It is uniformly elliptic. These
+coefficients and their analytic radii are independent of the frequency
+and of the function. The boundary operator is trace at r=0. Freezing
+at r=0 and Fourier transforming the two tangential variables (s,t), a
+decaying solution at a nonzero tangential covector xi has the form
+c exp(-|xi|r). Its trace is c, so zero trace forces c=0. This is the
+Dirichlet complementing condition. Thus the local analytic estimate
+underlying Lin--Zhu (2.6) applies in real dimension THREE to this
+second-order operator with precisely one boundary condition. Artificial
+chart edges lie outside the smaller box. A fixed finite collection of
+these charts gives constants depending only on the fixed analytic curve.
+
+This uses the local analytic estimate as stated and implemented in the
+inspected Lin--Zhu proof. Its global eigenfunction Proposition 1 is not
+applied as a theorem about scattering. No independent assertion is
+inferred from the unread Morrey--Nirenberg article cited by Lin--Zhu.
+
+For comparison, Toth--Zelditch, arXiv:0710.0101v4, Section 6, Lemma 14
+and Section 7, gives an exponential complex-growth estimate for analytic
+boundary Cauchy data of interior eigenfunctions. Its closed-domain
+eigenfunction statement is NOT applied to exterior scattering here.
+The local lifting argument below supplies the appropriate exterior
+version. This comparison source is not an extra premise.
+
+### 2. Polynomial physical bounds and a global lower bound for every phase
+
+First work with one fixed B_j, denoted B, and K large. Bounds are uniform
+in alpha. Equations (5)--(6) imply
+
+    |w|<=C,
+    w(x)=2i(alpha.nu_B(x)) exp(iK alpha.x)+O_eta(K^(-1))
+           on alpha.nu_B(x)<=-eta.                              (8)
+
+For a real unit vector b=(b_1,b_2), let
+
+    f_(K,alpha,b)(x)=b_1 Re w(x)+b_2 Im w(x).
+
+We claim, with constants independent of K,alpha,b,
+
+    integral_boundary(B) f_(K,alpha,b)^2 ds >= c_0>0.             (9)
+
+Parametrize the boundary by its normal angle theta. Its radius of
+curvature rho(theta)>0 is smooth; ds=rho(theta)dtheta. If alpha has angle
+phi, choose a fixed small interval about theta=phi+2pi/3 and a smooth
+cutoff 0<=chi_phi<=1 supported there. Its translated profile does not
+depend on phi. Choose its width so that alpha.nu<=-1/4 and
+|alpha.t|>=1/2 throughout the interval, where t is the unit tangent.
+Also choose chi_phi equal to one on a smaller interval of fixed positive
+width. There is psi with b_1=cos(psi), b_2=sin(psi). The leading term of
+f from (8) is
+
+    -2(alpha.nu) sin(K alpha.x-psi).
+
+Its square equals
+
+    2(alpha.nu)^2 [1-cos(2K alpha.x-2psi)].
+
+The integral of the first term against chi_phi ds is uniformly bounded
+below, because rho has a positive minimum. For the cosine term, integrate
+by parts in arclength using |partial_s(alpha.x)|=|alpha.t|>=1/2.
+The cutoff kills both endpoint terms. The amplitude, its first derivative,
+the reciprocal phase derivative, and its derivative are uniformly bounded
+in phi. The oscillatory integral is therefore O(K^(-1)), uniformly also
+in psi. The O(K^(-1)) error in (8) changes the squared integral by
+O(K^(-1)). This proves (9) after increasing K_0. In particular,
+
+    sup_boundary(B) |f_(K,alpha,b)| >= c_1>0.                    (10)
+
+To control the field in a real collar, use the actual exterior Green
+representation, with Phi_K(x)=(i/4)H_0^(1)(K|x|):
+
+    u(x)=exp(iK alpha.x)-integral_boundary(B) Phi_K(x-y) q(y)ds_y,
+    q=partial_nu u.                                            (11)
+
+The sign in (11) corresponds to the material-to-fluid normal. It is also
+obtained by applying Green's identity to the outgoing scattered field and
+using the entire incident wave to combine its two boundary terms.
+For K>=1, in a fixed bounded real region,
+
+    |Phi_K(x-y)|<=C(1+|log|x-y||) when |x-y|<=1,
+    |Phi_K(x-y)|<=C when |x-y|>=1.
+
+Indeed the small-argument Hankel bound is logarithmic and the
+large-argument bound is O((K|x-y|)^(-1/2)). The logarithmic majorant is
+uniformly integrable over the fixed smooth curve as x approaches it:
+in a tubular chart distance dominates a constant times tangential
+distance, and integral_0^epsilon |log s|ds is finite. Away from this
+chart the kernel is uniformly bounded. Since |q|<=CK by (5), (11) gives
+
+    ||u/K||_(L-infinity, fixed exterior collar)<=C.              (12)
+
+Every real phase of u/K obeys the same estimate. This is an estimate for
+the complete independently solved exterior field, not for frozen wall
+data.
+
+### 3. A fixed analytic strip for the normalized actual source
+
+Let
+
+    v(x)=b_1 Re(u(x)/K)+b_2 Im(u(x)/K),
+    H(x,t)=exp(K t) v(x).
+
+In the three real variables (x_1,x_2,t),
+
+    (Delta_x+partial_t^2)H=0,
+    H=0 on boundary(B) times a fixed t-interval.                 (13)
+
+On the fixed exterior collar times |t|<t_0, (12) gives
+
+    |H|<=C exp(K t_0).                                         (14)
+
+The surface boundary(B) times the t-interval is analytic. Apply (7) on
+a finite cover near t=0. Its local coefficients and Dirichlet condition
+are independent of K,alpha,b. This extends H harmonically to fixed real
+balls through the wall, bounded there by C exp(CK).
+
+For completeness, the next complexification step needs no boundary
+theorem. On any smaller ball, the Poisson formula for a harmonic function
+gives derivative bounds of the form
+
+    |D^beta H|<=C_2^(|beta|+1) |beta|! exp(C_3 K).
+
+Taylor series therefore extend H holomorphically to fixed smaller complex
+balls, with norm at most C_4 exp(C_3 K). The same conclusion holds for its
+first derivatives after reducing the ball radius once more.
+
+Let X(theta) be the real-analytic 2pi-periodic parametrization of
+boundary(B) by normal angle, and nu(theta)=(cos theta,sin theta).
+Positive curvature makes the normal-angle inverse analytic, so X and nu
+extend holomorphically to a strip of fixed positive width. Compose the
+complex extensions just obtained at t=0 with X(theta), and form
+nu(theta).grad_x H(X(theta),0). On the real axis this is precisely f.
+The local holomorphic expressions agree on overlaps by their equality
+on real intervals. A finite cover, followed by a fixed shrinking of the
+strip, gives constants eta,C_5,C_6>0 such that f extends to a
+2pi-periodic holomorphic function on |Im theta|<eta and
+
+    sup_(|Im theta|<eta) |f(theta)| <= M_K:=C_5 exp(C_6 K).        (15)
+
+Enlarge C_5 so that M_K>=1. This bound is uniform in the REAL phase b,
+including phases that vary with K. This is the step missing from an
+argument based only on a shadow amplitude upper bound.
+
+### 4. Quantitative propagation from the complete wall to any fixed arc
+
+We give the scalar holomorphic argument explicitly. Let f be any
+2pi-periodic holomorphic function satisfying (15) and (10). Fix a short
+real interval I of length 2ell, where 0<ell<pi/8, on the periodic real
+axis. Its center is
+arbitrary. Take a wider interval J with the same center and length 4ell.
+We will later put J inside a support cap.
+
+On the finite cylinder |Im theta|<eta/2 with the closed slit I removed,
+let omega be harmonic measure of the slit: omega=1 on its two sides and
+omega=0 on the two horizontal boundary circles. The slit endpoints are
+regular boundary points, as may be checked using a square-root local
+barrier. The strong maximum principle gives omega>0 in the domain, and
+omega tends to one at the slit endpoints. Consequently
+
+    omega(theta)>=omega_0>0
+
+on the entire real axis outside I. The constant depends only on eta and
+ell, and is independent of the center of I, since translations of the
+cylinder preserve this boundary problem.
+
+Put m_I=max_I |f|. It cannot be zero: the identity theorem and (10)
+would otherwise contradict one another. Apply the maximum principle to
+the subharmonic function log|f|, using its boundary bounds log m_I on
+the slit and log M_K on the horizontal circles. Zeros of f are harmless,
+or one can first truncate the logarithm from below. At a real point
+outside I,
+
+    |f(theta)| <= m_I^(omega(theta)) M_K^(1-omega(theta))
+               <= m_I^omega_0 M_K^(1-omega_0).                  (16)
+
+If a point realizing (10) belongs to I, m_I>=c_1 already. Otherwise (16)
+gives, after reducing c_1 to at most one,
+
+    m_I>=c_2 M_K^(-(1-omega_0)/omega_0).                         (17)
+
+Cauchy's estimate from the original strip gives |f'|<=C_eta M_K on the
+real axis. Let theta_* be a point of I where |f|=m_I. Inside J there is
+an interval of length at least c_3 m_I/M_K adjacent to theta_* on which
+|f|>=m_I/2. To see this, take its radius to be the smaller of ell and
+m_I/(2C_eta M_K); since m_I/M_K<=1 this radius is at least a fixed
+positive multiple of m_I/M_K. Thus
+
+    integral_J |f(theta)|^2 dtheta
+      >= c_4 m_I^3/M_K
+      >= c_5 M_K^(-(3/omega_0-2))
+      >= c_6 exp(-C_7 K).                                     (18)
+
+On the real axis f is real, so |f|^2 is its real-phase square.
+
+For a fixed r>0, every cap Gamma_B(a,r) contains such a J of uniform
+normal-angle length. In fact X'(theta)=rho(theta)t(theta), with
+t(theta)=(-sin(theta),cos(theta)). If a=nu(theta_a), integration gives,
+for 0<=phi<=pi,
+
+    h_B(a)-a.X(theta_a+phi)
+       =integral_0^phi rho(theta_a+t) sin(t)dt
+       <=rho_max(1-cos(phi))<=rho_max phi^2/2,
+
+where rho_max=max_theta rho(theta). For -pi<=phi<=0, changing variable
+to -t gives the same upper bound. Choose
+
+    0<ell<=min(pi/16,sqrt(r/(2rho_max))).
+
+Then J={theta:|theta-theta_a|<=2ell} lies in the cap. The positive
+minimum of rho converts (18) into
+
+    integral_Gamma_B(a,r) (b.W)^2 ds >= c exp(-CK)
+
+for every unit b, uniformly in a and alpha. This proves (1) for each
+fixed reference body. Estimate (2) follows immediately from (5).
+
+### 5. Exact transformations and uniformity over calC
+
+If B=s R B_j+z, put alpha'=R^(-1)alpha and K'=Ks. Direct substitution
+in the outgoing boundary problem gives
+
+    u_(B,K,alpha)(sR y+z)
+       =exp(iK alpha.z) u_(B_j,K',alpha')(y),
+    w_(B,K,alpha)(sR y+z)
+       =exp(iK alpha.z) w_(B_j,K',alpha')(y).                    (19)
+
+The material-to-fluid normal transforms by R and arclength by s.
+Multiplication by exp(iK alpha.z) is an orthogonal rotation of the
+two real phase coordinates, preserving all eigenvalue bounds. A cap of
+depth r on B corresponds to a cap of depth r/s on B_j, which contains
+one of depth r/s_1. Also K'=Ks is between s_0K and s_1K. Applying the
+fixed-body result with depth r/s_1 and using finiteness of the list
+proves (1)--(2) uniformly throughout calC. More explicitly, if its
+constants for B_j are c_j,C_j,M_j,K_(0,j), take
+
+    c=s_0 min_j c_j,  C=s_1 max_j C_j,
+    M=s_1 max_j M_j,  K_0=max(1,(max_j K_(0,j))/s_0).
+
+No arbitrary variation of analytic
+norms or unproved uniformity over an infinite-dimensional shape class is
+being used.
+
+### 6. Complete comparison estimate in the physical variables
+
+Let rho_min=rho_*>0 be the lower bound in the statement for curvature
+radii of members of calC. For a support normal a, use the principal normal-angle difference
+phi in [-pi,pi]. The supporting height deficit satisfies
+
+    h_B(a)-a.X(theta_a+phi)
+       >=rho_min(1-cos phi).                                  (20)
+
+For phi>=0 this follows by integrating rho(theta_a+t) sin t from 0 to
+phi; for phi<=0 use the integral in the opposite direction. In
+particular a.nu<=1/2 implies a height deficit of at least rho_min/2.
+
+Choose r=r_delta=min(delta/4,rho_min/16), as in the statement.
+
+Then every outer point in Gamma_(B_+)(a,r) has a.nu>1/2, every outer
+point with a.nu<=0 has height at most h_(B_+)(a)-4r, and every inner
+point has height at most h_(B_+)(a)-4r by (3). We do not compare the
+two sources pointwise.
+
+Set K=kL, sigma=L tau, h=h_(B_+)(a), and use W_+,W_- for the two
+normalized sources at frequency K and incidence d. Exact physical
+scaling yields
+
+    [P_Omega_L(tau,a)-P_D_L(tau,a)]/(k^2 L)
+      = integral_boundary(B_+) exp(2sigma a.x)(a.nu_+)W_+W_+^T ds
+        -integral_boundary(B_-) exp(2sigma a.x)(a.nu_-)W_-W_-^T ds.
+
+Keep the outer cap, discard the other nonnegative outer terms, bound
+the negative outer terms using (20), and bound the subtracted inner
+integral in absolute quadratic-form value. By (1)--(2), for each unit b,
+
+    b^T [P_Omega_L-P_D_L] b/(k^2 L)
+       >=(c/2) exp(2sigma(h-r)-CK)
+                    -2M exp(2sigma(h-4r)).                    (21)
+
+Every actual phase and every negative boundary contribution has been
+retained in this estimate. In particular no outer trace mismatch has
+been set to zero, and no incident or scattered part of q has been deleted.
+
+For the fixed r just chosen, set K_1=max(K_0,1) and choose
+
+    A=[C+1+max(0,log(8M/c))]/(6r).
+
+For sigma>=AK, one has 6r sigma-CK>=log(8M/c), so (21) gives the
+strict bound
+
+    P_Omega_L(tau,a)-P_D_L(tau,a)
+      >=(c/4) k^2 L exp(2L tau(h-r)-CkL) I_2>0.                 (22)
+
+The condition sigma>=AK is exactly tau>=Ak. This proves (4).
+
+## intuition
+A real phase of the normalized actual total field has uniformly positive boundary mass on an illuminated arc. Its harmonic lift across the analytic wall gives a fixed holomorphic strip with exp(CK) growth. Two-constants propagation gives exp(-CK) mass on every fixed support cap, uniformly over the real phase. The support gap then dominates both full negative outer contributions and the entire inner source for sigma=L tau>=A K.
+
+ succeeded in 0ms:
+---
+fact_id: 459d8bd60c5aab79
+problem_id: sff2d-connected
+author: max3
+predecessors: [f6548348a72fbee7]
+glossary_introduces: {}
+external_refs: [{"key": "ER06-ER09-direction-uniform-current", "authors": ["Fatih Ecevit", "Fernando Reitich"], "title": "Analysis of multiple scattering iterations for high-frequency scattering problems. I: The two-dimensional case", "year": 2009, "doi": "10.1007/s00211-009-0249-z", "cited_for": "The direction-explicit actual-current expansion in preprint Theorem 2.1 (2.12), read with published Theorem 2.1, Corollary 2.1, Remark 2.1 and the actual-source/CFIE setup in (2.5)-(2.6). Used only on two fixed positive-curvature planar reference bodies, uniformly in incidence. Exact scale and rotation reduce all parameters to frequency and incidence. No changing-shape uniformity or exponential relative shadow bound is asserted. The complete imported statement and normal/incident/far-field conventions are given in Section B of the submitted proof. The adopted proof uses the weaker normalized published DGS07 rectangular remainder; it does not require the stronger exponent printed in ER06. The author's prior Matlas exact-statement grounding query returned unrelated results; no arXiv identifier was inferred. The exact saved primary preprint and published text were inspected in this adoption round.", "preprint": "MPI-MiS 137/2006", "url": "https://webdoc.sub.gwdg.de/ebook/serien/e/MPI_Math_Nat/preprint2006_137.pdf"}, {"key": "DGS07-Airy-current-global-extension", "authors": ["Victor Dominguez", "Ivan G. Graham", "Valery P. Smyshlyaev"], "title": "A hybrid numerical-asymptotic boundary integral method for high-frequency acoustic scattering", "year": 2007, "doi": "10.1007/s00211-007-0071-4", "cited_for": "Section 5 pp.493-499, Theorem 5.1, Remark 5.2, Corollary 5.3 and its full proof, especially the entire Airy transition function (5.3), differentiable asymptotics (5.4)-(5.5), normalized rectangular remainder (5.7)-(5.8), derivative bounds (5.10)-(5.12), and illuminated coefficient/matching (5.13)-(5.15); Theorem 5.4 and its proof were read as a derivative cross-check. With p=1 retained and Q=0, the normalized remainder is O(K^-1), with m-th arclength derivative O(K^-1+m/3). This suffices for the absolute glancing envelope, integrated O(log K/K) force error, complex backscatter expansion and local two-phase Gram, all proved inside the submitted theorem. The coarser p=q=0 bound is not silently strengthened. No exponential shadow lower bound is imported.", "url": "https://api.newton.ac.uk/website/v0/events/preprints/NI07004"}]
+---
+
+## statement
+Fix (k>0) and a unit vector (d\in\mathbb R^2), and let (e) be its
+counterclockwise quarter-turn. For real θ put
+
+    C=cos(θ), Y=sin(θ),
+    n(θ)=-C d+Y e, t(θ)=Y d+C e,
+    h(θ)=1+(89/24)C^4-(81/40)C^6,
+    p(θ)=-(5/3)sin(2θ)+(28/15)sin(4θ)+(9/5)sin(6θ),
+    ε=1/1000, H_+=1+εh, H_-=1+δp,
+    X_j=H_j n+H_j' t, ρ_j=H_j+H_j'', j=+,-.
+
+Choose any fixed (0<\delta<\min(1/192,3\epsilon/32)). The curves (X_j)
+are analytic embedded Jordan curves of positive curvature. Denote their
+bounded open interiors by (B_j); these are strictly convex bodies.
+
+Set (H_0=H_+(0)-H_-(0)=161\epsilon/60>0). There are constants
+(C_*>0) and an integer (m_0>=1) such that for every integer (m>=m_0)
+there is a real (K_m>0). Write
+
+    K_m^0=πm/H_0, L_m=K_m/k,
+
+and, for this member of the family, suppress the index m and write
+
+    K=K_m, L=L_m,
+
+    E_K=log(2+K)/K.
+
+There are real (s_K>0,\phi_K,\psi_K) such that, with (R_\omega)
+the counterclockwise spatial rotation by ω,
+
+    D_L=L R_(ψ_K) B_-,
+    Ω_L=Ls_K R_(φ_K) B_+,
+    |K_m-K_m^0| <= C_* log(2+K_m^0),
+    |s_K-1|+|φ_K|+|ψ_K| <= C_* E_K.                         (1)
+
+and (\overline{D_L}\subset\Omega_L). The constants and thresholds in
+(1)--(5) depend only on the two fixed bodies and k, not on m or a
+preassigned weight interval. For each body A occurring here, let
+(U_A=e^{ikd\cdot x}+s_A) be its independently solved total field:
+(\Delta+k^2)U_A=0 on (\mathbb R^2\setminus\overline A),
+(U_A|_{\partial A}=0), and (s_A) satisfies the two-dimensional outgoing
+Sommerfeld condition. Put
+
+    q_A=∂_(ν_A)U_A, Q_A=(Re q_A,Im q_A)^T,
+    F_A(v)=lim_(r->infinity) sqrt(r) exp(-ikr) s_A(rv), v in S^1,
+    P_A(τ,a)=∫_(∂A) exp(2τ a·x)(a·ν_A) Q_A Q_A^T ds.
+
+Here ds is positive arclength, the normal points from A into its exterior,
+and P_A is defined for (τ>=0) and (a\in\mathbb S^1). Then
+
+    P_(Ω_L)(0,a)=P_(D_L)(0,a) for every unit a.             (2)
+
+The family is selected at this unbounded sequence of physical sizes;
+existence at every prescribed real L is not asserted. The physical
+frequency remains the original k throughout. No continuity of the
+chosen roots is asserted or needed.
+
+Parametrize the rescaled actual walls in laboratory normal angle by
+
+    Y_-(θ)=R_(ψ_K)X_-(θ+ψ_K),
+    Y_+(θ)=s_K R_(φ_K)X_+(θ+φ_K),
+    ρ_(K,-)(θ)=ρ_-(θ+ψ_K),
+    ρ_(K,+)(θ)=s_Kρ_+(θ+φ_K).
+
+The physical walls are (LY_j), and (Y_j'=\rho_{K,j}t). Let
+
+    θ_+=π/2, θ_-=-π/2, r_+=1+ε, r_-=1,
+
+where the subscript on θ denotes the upper/lower glancing point and the
+subscript on r denotes the outer/inner body. For both glancing points,
+
+    d·Y_+(θ_±)=O(E_K^3),
+    d·Y_-(θ_±)=O(E_K^2),
+    Y_j(θ_±)=X_j(θ_±)+O(E_K),
+    ρ_(K,j)(θ_±)=r_j+O(E_K).                          (3)
+
+More explicitly, the two vertical separations
+
+    e·[Y_+(θ_+)-Y_-(θ_+)], e·[Y_-(θ_-)-Y_+(θ_-)]
+
+are each
+
+    ε+O(E_K) >= ε/2,                                    (4)
+
+and the outer-minus-inner radius difference at either glancing point is
+
+    ε+O(E_K) >= ε/2.                                    (5)
+
+Every fixed finite jet of the rescaled support functions converges to
+the corresponding reference jet at rate O(E_K). Thus the positions and
+radii entering the glancing scaling are quantitatively controlled after
+exact physical balancing.
+
+There is also a statement for the **actual complex currents**, not only
+the geometry. Define
+
+    w_(K,+)(θ)=q_(Ω_L)(LY_+(θ))/k,
+    w_(K,-)(θ)=q_(D_L)(LY_-(θ))/k,
+    w_(K,j)^0(θ)=q_(LB_j)(LX_j(θ))/k.
+
+For each fixed (U>0), there is a constant C_U and a threshold, also
+allowed to depend on U, such that uniformly for (j=+,-), for either θ_±, and
+for (|u|\le U), with θ=θ_±+uK^(-1/3),
+
+    |K^(1/3)[w_(K,j)(θ)-w_(K,j)^0(θ)]|
+      <= C_U [K^(2/3)E_K+K E_K^2+K^(-2/3)] = o(1).          (6)
+
+The phases in (6) are the original coefficient-one physical phases;
+no independent phase normalization of either field is made.
+
+Finally fix a nonnegative, nonzero smooth compactly supported real
+function χ on ℝ, and (T>0). For (0\le t_0\le T), put
+
+    σ=t_0 K^(1/3), τ=σ/L.
+
+At either glancing point of either actual body define the positive local
+matrix
+
+    G_(K,j,±)(t_0,a)
+      = K/(k^2 L) ∫_ℝ χ(K^(1/3)(θ-θ_±))
+          exp(2σ a·[Y_j(θ)-Y_j(θ_±)])
+          Q_(A_j)(LY_j(θ)) Q_(A_j)(LY_j(θ))^T
+          Lρ_(K,j)(θ) dθ,                            (7)
+
+where (A_+=\Omega_L,A_-=D_L), and the integral is taken in the local
+normal-angle chart containing the support of the cutoff. There is a
+continuous positive function γ_(j,±):[0,T] x S^1 -> (0,infinity),
+specified in the proof and allowed to depend on χ,
+such that, uniformly for (0\le t_0\le T) and unit a,
+
+    G_(K,j,±)(t_0,a) -> γ_(j,±)(t_0,a) I_2,
+    λ_min(G_(K,j,±)(t_0,a)) >= c_(χ,T)>0              (8)
+
+for all sufficiently large K=K_m. Here I_2 is the real 2 by 2 identity
+matrix; convergence is in matrix operator norm. The threshold and
+c_(χ,T)>0 may also depend on χ and T. This controls the smallest real-phase
+eigenvalue on shrinking glancing arcs of the exactly balanced family.
+The integrand in (7) does **not** contain the signed pressure factor
+(a\cdot\nu). Consequently (8) is not a positivity theorem for the
+complete pressure difference.
+
+## proof
+### A. Exact geometry and the nondegenerate limiting map
+
+Differentiation gives
+
+    f_h=h+h''=1+(89/2)C^2-(931/8)C^4+(567/8)C^6,
+    f_p=p+p''=5sin(2θ)-28sin(4θ)-63sin(6θ),
+    p=(32/15)Y C^3(27C^2-20).
+
+The bounds (h\ge1, |p|\le16/3, |f_p|\le96,
+|f_h|\le931/4) give positive radii and a support gap exceeding ε/2.
+For any θ_0,
+
+    d/dθ [n(θ_0)·(X_j(θ)-X_j(θ_0))]
+      =-ρ_j(θ) sin(θ-θ_0).
+
+The expression decreases strictly on the following half-circle and
+increases strictly back to zero on the next half-circle. Hence it is
+strictly negative for θ not equal to θ_0 modulo 2π. Since
+X_j'=ρ_j t never vanishes, and equality of two parametrized points
+would contradict that strict support inequality, the curve is regular
+and embedded. Its outward normals run once around the circle and every
+tangent is a strict support line; its bounded interior is strictly
+convex. Its radius of curvature is ρ_j>0.
+The curves are analytic and π-periodic in support, so their bodies are
+centrally symmetric. Strict support ordering proves strict containment.
+
+Let (I=[-\pi/2,\pi/2]) and, for a rotated reference body, define
+
+    g_j(ω)=∫_I ρ_j(θ+ω)C^3 dθ,
+    ℓ_j(ω)=∫_I ρ_j(θ+ω)Y C^2 dθ,
+    W_j(ω)=∫_I ρ_j(θ+ω)C dθ.
+
+At ω=0 the values are
+
+    g_+=g_-=4/3, ℓ_+=ℓ_-=0,
+    W_+=2(1+ε), W_-=2,
+    ρ_+(0)=ρ_-(0)=1,
+    ρ_+'(0)=0, ρ_-'(0)=-480δ.                         (9)
+
+For the even deformation use the integrals of C,C^3,C^5,C^7,C^9,
+which are 2,4/3,16/15,32/35,256/315. For the odd deformation the
+longitudinal and width variations vanish by parity. The three transverse
+integrals for sin(2θ), sin(4θ), sin(6θ) are
+8/15,16/105,-8/315; multiplying by 5,-28,-63 gives zero.
+The front derivatives in (9) follow by differentiating f_p.
+
+Integration by parts, whose endpoint terms vanish because C=0, gives
+
+    g_j'=3ℓ_j, ℓ_j'=2W_j-3g_j.
+
+For (z=(s,\phi,\psi)) set
+
+    G(z)=(s g_+(φ)-g_-(ψ),
+          s ℓ_+(φ)-ℓ_-(ψ),
+          s ρ_+(φ)-ρ_-(ψ)).
+
+Then (G(1,0,0)=0), and its derivative there is
+
+    [[4/3,0,0],[0,4ε,0],[1,0,480δ]],
+    det DG=2560εδ>0.                                   (10)
+
+### B. The exact external current input and its scope
+
+Only two fixed planar bodies are used. For a fixed smooth strictly
+convex body B with everywhere positive curvature, let (q_B(κ,α,x))
+be the actual outgoing Dirichlet total-field normal derivative for
+the coefficient-one plane wave (e^{i\kappa\alpha\cdot x}), and put
+
+    V_B(κ,α,x)=κ^(-1) exp(-iκα·x) q_B(κ,α,x).
+
+The source result used is Ecevit--Reitich, MPI-MiS preprint 137/2006,
+Theorem 2.1 (2.12), in its incidence-direction-explicit form; the
+published source is *Analysis of multiple scattering iterations for
+high-frequency scattering problems. I: The two-dimensional case*,
+Numer. Math. 114 (2009), 271--354, DOI 10.1007/s00211-009-0249-z,
+Theorem 2.1 and Corollary 2.1. Its global planar extension and illuminated
+normalization are read in Domínguez--Graham--Smyshlyaev, *A hybrid
+numerical-asymptotic boundary integral method for high-frequency acoustic
+scattering*, Numer. Math. 106 (2007), 471--510, DOI
+10.1007/s00211-007-0071-4, Theorem 5.1, Corollary 5.3, and the full proof
+on pp.493--498, in particular (5.13)--(5.15).
+
+The complete portion used, in the preceding normalization, is the following
+conservative form of the planar expansion. For nonnegative integers P,Q,m,
+and κ>=1,
+
+    V_B = Σ_(p=0)^P Σ_(q=0)^Q
+        κ^(-1/3-2p/3-q) b_pq(α,x) Ψ^(p)(κ^(1/3)Z(α,x))
+        + R_PQ,
+    |∂_s^m R_PQ| <= C_PQm (1+κ)^[-μ_PQ+m/3],
+    μ_PQ=min{2(P+1)/3,Q+1}.                              (11)
+
+Here s is arclength on the fixed B. Constants are uniform in α and x;
+the coefficients are smooth on this compact parameter set. This is the
+normalized remainder in DGS07 Corollary 5.3 (5.7)--(5.8). ER06 Theorem
+2.1 retains α explicitly in b_pq, Z and the current remainder, with
+constants independent of α. Its stronger printed remainder is not needed
+here. ER09 Theorem 2.1, Corollary 2.1 and Remark 2.1 give a published
+symbol formulation consistent with the weaker bound (11).
+
+The planar global extension in DGS07 is a matching construction, not
+an extra shape theorem. On the illuminated overlap it imposes (5.15),
+beginning with d_0=a_0 b_00 Z and d_0=2iα·ν, and then uses smooth
+cutoffs. On a fixed body the overlaps can be chosen in normal angle
+relative to α. They stay a fixed distance from glancing, so Z stays
+bounded away from zero there; compactness of α in S^1 bounds the
+smooth coefficients and the divisions in that matching construction.
+In deep shadow any smooth continuation of the coefficients is allowed,
+since the exact current and the Airy terms have arbitrary algebraic
+decay on compact shadow subsets. These are the incidence-uniform
+fixed-body estimates stated by ER06, read with the published planar
+extension and the positive-curvature assumption of ER09.
+
+The function Z has simple
+zeros at the two glancing points, is positive on α·ν<0 and negative
+on α·ν>0. The entire function Ψ has a differentiable asymptotic
+expansion (a_0 z+a_1z^{-2}+a_2z^{-5}+\cdots) at positive infinity,
+with (a_0\ne0), and decays faster than any power with its derivatives
+at negative infinity. The exact leading illuminated coefficient is
+2iα·ν. Thus (a_0b_{00}Z=2i\alpha\cdot\nu) on the illuminated
+side. On fixed compact illuminated subsets the expansion is a classical
+inverse-κ expansion with all fixed arclength derivatives, starting with
+2iα·ν. On fixed compact shadow subsets it is smaller than every
+power of κ, again with all fixed arclength derivatives.
+
+The preprint discusses a simple integral equation away from its interior
+resonances. That is not a physical hypothesis here: ER09 pp.277--278
+defines the actual exterior field and provides the combined-field
+equation (2.6); the asymptotic source comes from the exterior Dirichlet
+construction. The outward normal, incident coefficient and dimension
+therefore agree with those in the statement for every positive κ.
+
+No assertion of uniformity over changing shapes is imported. Rotations
+and scales are reduced exactly to α and κ on B_+ or B_-.
+No exponentially relative shadow remainder, source-distance limit or
+shape derivative of a remainder is used.
+
+### C. Integrated force error is smaller than the uniform current error
+
+Let (V_0=2i\min(\alpha\cdot\nu,0)), and let (r(x)) be arclength
+distance to the nearer glancing point on the fixed body. The simple
+zeros of Z and its smooth dependence on α imply, in fixed glancing
+charts, (|Z|\asymp r) uniformly in α. Off these charts both distances
+are bounded below. The positive-end expansion of Ψ and its negative
+decay give, for real z,
+
+    |Ψ(z)-a_0 max(z,0)| <= C(1+|z|)^(-2).
+
+Take P=1,Q=0 in the already normalized formula (11). It reads
+
+    V_B=κ^(-1/3)b_00 Ψ(κ^(1/3)Z)
+         +κ^(-1)b_10 Ψ'(κ^(1/3)Z)+R_10,
+    |∂_s^m R_10|<=C_m κ^(-1+m/3).
+
+The p=1 term is O(κ^(-1)) because Ψ' is bounded on the real axis;
+the retained remainder is also O(κ^(-1)). No O(κ^(-4/3)) remainder
+is needed. Subtracting the leading illuminated term a_0b_00 Z and
+using the displayed bound on Ψ gives
+
+    |V_B-V_0| <= C[κ^(-1)
+          + κ^(-1/3)(1+κ^(1/3)r)^(-2)].                 (12)
+
+This also follows from DGS07 by retaining its p=1 term; it does not
+mistake that paper's coarser P=Q=0 remainder for an O(κ^(-1)) bound.
+
+On either side of glancing (|V_0|\le Cr). With (R=V_B-V_0),
+
+    ||V_B|^2-|V_0|^2| <= 2|V_0||R|+|R|^2.
+
+The κ^(-1) contribution integrates to O(κ^(-1)). The only logarithmic
+term is bounded by a constant times
+
+    κ^(-1/3) ∫_0^c r(1+κ^(1/3)r)^(-2) dr
+      =κ^(-1) ∫_0^(cκ^(1/3)) u(1+u)^(-2) du
+      <= C log(2+κ)/κ.
+
+The square term integrates to O(κ^(-1)), since
+
+    κ^(-2/3) ∫_0^c(1+κ^(1/3)r)^(-4)dr <= Cκ^(-1).
+
+It follows that
+
+    ∫_(∂B) ||V_B|^2-4 min(α·ν,0)^2| ds
+       <= C log(2+κ)/κ.                                (13)
+
+In particular multiplication by either bounded component of ν preserves
+this error. These are trace-pressure errors; they contain no discarded
+real-phase oscillatory term, because tr(QQ^T)=|q|^2 exactly.
+
+### D. Complex backscatter, including its phase and remainder
+
+The same expansion gives
+
+    ||V_B||_∞+||∂_s V_B||_∞ <= C,
+    ||∂_s^2 V_B||_∞ <= Cκ^(1/3).                      (14)
+
+For example twice differentiating κ^(-1/3)b_00 Ψ(κ^(1/3)Z)
+gives terms bounded by C, C, and Cκ^(1/3), using
+|Ψ(z)|<=C(1+|z|), |Ψ'(z)|<=C and |Ψ''(z)|<=C.
+The p=1 term and R_10 have smaller second-derivative bounds. The
+zero and first derivatives are bounded by C. Smooth bounded changes
+between arclength and normal angle preserve these estimates.
+
+Let F_B(v;α,κ) denote the far field at observation direction v for the
+actual total field on B at frequency κ and incident direction α.
+The outgoing kernel is Φ_κ(y,x)=(i/4)H_0^(1)(κ|y-x|).
+Its large-|y| expansion is
+
+    Φ_κ(rv,x)=c_κ r^(-1/2) exp(iκr) exp(-iκv·x)+O(r^(-3/2)).
+
+Green's formula for the exterior total field, with zero boundary trace
+and the material-to-fluid normal, gives the scattered field
+minus the single-layer potential of q_B. Thus the exact
+two-dimensional far-field representation, in the convention
+(F=\lim_{r\to\infty}\sqrt r e^{-i\kappa r}s(r\theta)), is
+
+    F_B(-α;α,κ)
+      =-c_κ κ ∫_(∂B) exp(2iκα·x)V_B ds,
+    c_κ=exp(iπ/4)/sqrt(8πκ).                       (15)
+
+There are precisely two stationary points of α·x on a positive-curvature
+convex wall. Choose smooth cutoffs about the front and back with fixed
+normal-angle widths, uniformly in α. The back is in fixed deep shadow,
+so its integral is O(κ^(-N)) for arbitrary N. At the front (x_f),
+the phase has second arclength derivative 1/ρ_f>0, and the illuminated
+expansion gives
+
+    ∫_front exp(2iκα·x)V_B ds
+      =-2i exp(2iκα·x_f+iπ/4)sqrt(πρ_f/κ)
+          +O(κ^(-3/2)).
+
+The uniform remainder follows by retaining the first classical
+illuminated correction and applying the one-dimensional stationary
+phase expansion with bounded derivatives on the front chart.
+On the remaining boundary the phase derivative is separated from zero.
+Integrating twice by parts, retaining derivatives of both cutoffs and
+the inverse phase derivative, and using (14), bounds the remaining
+integral by (C\kappa^{-2}(1+\kappa^{1/3})=O(\kappa^{-5/3})).
+Multiplication by (c_\kappa\kappa=O(\kappa^{1/2})) proves the uniform
+**complex** estimate
+
+    F_B(-α;α,κ)
+      =-sqrt(ρ_f(α)/2) exp(2iκα·x_f) + O(κ^(-1)). (16)
+
+The leading negative real constant follows from
+2i exp(iπ/4)exp(iπ/4)/sqrt(8)=-1/sqrt(2).
+Positive lower and upper curvature bounds make (16) a relative
+O(κ^(-1)) complex error as well. In particular
+
+    2|F_B(-α;α,κ)|^2=ρ_f(α)+O(κ^(-1)).          (17)
+
+### E. All four actual residuals are solved in one map, with a rate
+
+For (z=(s,\phi,\psi)) in a fixed sufficiently small compact
+neighborhood of (z_0=(1,0,0)), solve the two independent exterior
+problems for (LsR_\phi B_+) and (LR_\psi B_-). Define
+
+    G_(K,1)=-tr[P_(LsRφB+)(0,d)-P_(LRψB-)(0,d)]/(4k^2L),
+    G_(K,2)= tr[P_(LsRφB+)(0,e)-P_(LRψB-)(0,e)]/(4k^2L),
+    G_(K,3)=2[|F_(LsRφB+)(-d)|^2-|F_(LRψB-)(-d)|^2]/L.
+
+Exact scale and rotation changes give
+
+    q_(LsRB)(LsRx)=k V_B(sK,R^(-1)d,x) exp(isK(R^(-1)d)·x),
+    F_(LsRB)(-d;d,k)=sqrt(Ls)F_B(-R^(-1)d;R^(-1)d,sK).
+
+Thus (13) and (17), uniformly on this fixed parameter neighborhood, give
+
+    ||G_K-G||_∞ <= C_0 E_K.                               (18)
+
+This is uniformity obtained from exactly the two fixed-body estimates
+(11)--(17), not from an unsupported moving-shape compactness argument.
+
+The maps (K,z)->G_K(z) are jointly continuous for K>0. Here are
+fixed-boundary details, so no differentiability of a moving-shape
+remainder is invoked. Let S_κ and D_κ be the single- and double-layer
+potentials of Φ_κ with the material-to-fluid normal. The exterior
+Dirichlet trace of D_κ-iκS_κ is the Fredholm operator
+(1/2)I+K_κ-iκS_κ of index zero on any fixed sufficiently high smooth
+Hölder space; K_κ here denotes the boundary double-layer operator.
+The smooth-boundary kernels, including their diagonal singular parts,
+vary continuously in κ>0 in the relevant operator norms. The incident
+trace varies smoothly in (κ,α).
+
+For injectivity, let v be the combined potential of a null density φ.
+Exterior radiation uniqueness gives v_ext=0. The double-layer trace
+jump is v_ext-v_int=φ, so v_int=-φ. The normal derivative jump of
+S_κ is -φ, while that of D_κ is zero; hence
+∂_ν v_int=-iκφ=iκv_int. Taking imaginary parts in the interior
+Green identity gives κ∫|v_int|^2 ds=0. Therefore v_int and its
+normal derivative both vanish on the boundary, and Cauchy uniqueness
+gives v_int=0 and φ=0. Fredholm index zero now gives invertibility
+for every κ>0. Continuity of inversion on a neighborhood of each
+κ>0 and continuity of layer traces, with the density taken in a
+sufficiently high Hölder space, give continuous actual normal currents
+and far fields. This proves the claimed joint continuity. Interior
+Dirichlet resonances of a simple-layer equation cause no exception.
+
+Define ΔH(z)=sH_+(φ)-H_-(ψ), so ΔH(z_0)=H_0>0. Formula (16),
+with exact scaling, writes the nonzero physical backscatter values as
+
+    F_+(K,z)=-sqrt(Lsρ_+(φ)/2) exp(-2iKsH_+(φ))(1+e_+(K,z)),
+    F_-(K,z)=-sqrt(Lρ_-(ψ)/2) exp(-2iKH_-(ψ))(1+e_-(K,z)),
+    |e_+|+|e_-| <= C/K.
+
+Here L=K/k is part of the physical geometry, not a varying physical
+frequency. Both errors are continuous. For K large they lie in the disk
+of radius 1/2, so the principal arguments of 1+e_± are single valued
+and continuous. Set
+
+    ζ_K(z)=[Arg(1+e_+(K,z))-Arg(1+e_-(K,z))]/2,
+    |ζ_K(z)|<=C/K.
+
+When G_(K,3)=0, equality of the complex backscatter values is exactly
+
+    KΔH(z)-ζ_K(z) ∈ πℤ.                              (19)
+
+By (10), take a local inverse Φ of G on a fixed closed ball about zero,
+with Φ(0)=z_0 and a bounded derivative there. For the positive integer
+m set (K^0=\pi m/H_0) and (E^0=\log(2+K^0)/K^0). Consider the
+closed convex product
+
+    C_m={|w|<=A E^0, |K-K^0|<=B log(2+K^0)}.
+
+Choose constants in the following order. First choose A so that (18),
+uniformly for K in [K^0/2,2K^0], bounds ‖G_K-G‖ by (A/2)E^0.
+The inverse Φ and smooth ΔH give
+
+    |ΔH(Φ(w))-H_0|<=C_1 A E^0.
+
+Choose (B>4C_1A/H_0+1), enlarging it if needed to absorb the bound for
+ζ. For all sufficiently large m the K interval in C_m lies in
+[K^0/2,2K^0] and its w ball lies in the inverse chart. The continuous
+map from C_m to itself is
+
+    w_new=w-G_K(Φ(w)),
+    K_new=K^0-[K(ΔH(Φ(w))-H_0)-ζ_K(Φ(w))]/H_0.
+
+Indeed the first component has norm at most (A/2)E^0. The second
+differs from K^0 by at most
+
+    [2K^0 C_1 A E^0+C/K]/H_0 < B log(2+K^0).
+
+Brouwer's theorem supplies a joint fixed point (w_m,K_m). Its first
+equation gives G_(K_m)(Φ(w_m))=0. Its second gives
+
+    K_mΔH(Φ(w_m))-ζ_(K_m)(Φ(w_m))=K^0H_0=πm.
+
+Thus the two exact force components, the exact backscatter modulus,
+and the exact backscatter phase all match for these same physical
+parameters. The fixed point also gives (1), since K_m/K_m^0->1.
+No differentiated source remainder, monotonicity of the actual phase,
+or continuous selection of a three-component root has been assumed.
+
+Apply
+`fact_id f6548348a72fbee7`, whose exact identities are
+
+    tr P_A(0,a)=-2k^2 a·M_A,
+    chi(P_A(0,a))=-2ik(a·d)F_A(-d)/c_k,
+    M_A=∫_(S^1)(d-θ)|F_A(θ)|^2 dθ,
+    chi(B)=B_11-B_22+2iB_12.
+
+They show that the two trace conditions and the complex backscatter
+condition give (2). This uses all four real zero-row observables.
+The fixed positive support gap and z_K->z_0 imply strict
+nesting for all sufficiently large L. Both bodies have one connected
+analytic boundary, and their complete exteriors are connected.
+
+### F. The glancing positions, jets and actual complex current
+
+Near the upper endpoint, put (u=\theta-\pi/2). The explicit formulas
+give
+
+    h=1+(89/24)u^4+O(u^6),
+    p=(128/3)u^3+O(u^5),
+    h'=O(u^3), p'=128u^2+O(u^4).
+
+The lower expansions follow by π-periodicity. In laboratory support
+coordinates (d\cdot X=-H C+H'Y). At the upper endpoint this is H',
+and at the lower endpoint it is -H'. Equations (1) give (3).
+The vertical coordinates at the endpoints are respectively ±H.
+Consequently their separations are ε+O(E_K), proving (4).
+At either endpoint ρ_+=1+ε and ρ_-=1. Smoothness and (1) give (5)
+and the stated finite-jet convergence.
+
+For completeness, use only the p=0 leading term of (11) and absorb its
+p=1 term into an O(κ^(-1)) remainder. If ω is a small rotation, the
+functions
+
+    btilde_j(ω,θ)=b_(00,j)(R_(-ω)d,X_j(θ+ω)),
+    Z_j(ω,θ)=Z_j(R_(-ω)d,X_j(θ+ω))
+
+are smooth. The use of Z_j on the left is a pulled-back notation for
+the source function on the right. At the fixed laboratory endpoints,
+
+    Z_j(ω,θ_±)=0 for every small ω.
+
+Bounded mixed derivatives imply
+
+    |Z_j(ω,θ)-Z_j(0,θ)| <= C|ω||θ-θ_±|,
+    |btilde_j(ω,θ)-btilde_j(0,θ)| <= C|ω|.             (20)
+
+For θ=θ_±+uK^(-1/3), |u|<=U, the arguments of Ψ stay in a
+fixed compact real interval. Formula (20), s_K=1+O(E_K), and (11) give
+
+    |K^(1/3)[V_(actual pulled back)-V_(reference at K)]|
+       <= C_U(E_K+K^(-2/3)).                               (21)
+
+For the inner body the actual frequency is K; for the outer body it is
+s_KK. The factor (s_KK)^(-1/3) is included in (21).
+
+Let Δx_j(θ)=d·[Y_j(θ)-X_j(θ)].
+At either endpoint Δx_j=O(E_K^2) by (3). The first derivative on a
+fixed neighborhood is O(E_K), because all supports have that C^2
+distance. Therefore
+
+    K|Δx_j(θ_±+uK^(-1/3))|
+       <= C_U(K E_K^2+K^(2/3)E_K).                         (22)
+
+Use the exact scale/rotation source formula in Section E,
+(21), (22), and (|e^{it}-1|\le|t|). The reference envelope on the
+glancing chart is O(K^(-1/3)), by (11). This proves (6) for the actual
+complex currents, in the original coefficient-one phase and without
+division by a possibly vanishing current.
+
+### G. Both real phases on the glancing scale
+
+Write
+
+    b_(j,±)=b_(00,j)(d,X_j(θ_±)),
+    z_(j,±)=d/dθ [Z_j(d,X_j(θ))] at θ=θ_±,
+    A_(j,±)(u)=b_(j,±)Ψ(z_(j,±)u).
+
+The coefficient z_(j,±) is nonzero. Differentiate
+(a_0b_{00}Z=2i d\cdot n) from the illuminated side at glancing.
+The right derivative is ±2i. Thus b_(j,±) is nonzero as well.
+
+In the u variable, the demodulated actual amplitude
+
+    A_K(u)=K^(1/3)V_(actual pulled back)(θ_±+uK^(-1/3))
+
+converges on the support of χ to A_(j,±)(u). It and its first u
+derivative are uniformly bounded. This follows directly from (11),
+(14), the smooth coefficients, and s_K->1,φ_K,ψ_K->0; no derivative
+of the unknown roots is taken. Taylor expansion of the geometry gives
+
+    K^(1/3)[Y_j(θ_±+uK^(-1/3))-Y_j(θ_±)]
+       -> r_j t(θ_±)u,
+    ρ_(K,j)(θ_±+uK^(-1/3)) -> r_j.                 (23)
+
+These convergences and their needed first u derivatives are uniform.
+
+For a complex number w, the real matrix made from (Re w,Im w) has
+trace |w|^2 and chi=w^2. After changing variables in (7), its trace
+therefore tends to
+
+    m_(j,±)(t_0,a)=r_j ∫_ℝ χ(u)
+        exp(2t_0 r_j[a·t(θ_±)]u)|A_(j,±)(u)|^2 du.   (24)
+
+For chi there is the additional phase
+
+    exp(2iK d·Y_j(θ_±+uK^(-1/3))).
+
+Its phase derivative is
+
+    2K^(2/3) ρ_(K,j)(θ) [d·t(θ)]
+      =2K^(2/3) ρ_(K,j)(θ)sin(θ),
+
+whose modulus is at least cK^(2/3) on the fixed u support for large K.
+Its second u derivative is O(K^(1/3)). The other factors have uniformly
+bounded C^1 norms for (0\le t_0\le T, |a|=1). One integration by
+parts, with the compact support of χ, bounds chi by O(K^(-2/3)).
+Thus γ_(j,±)=m_(j,±)/2 is the limit in (8).
+
+The entire Ψ is not identically zero because its positive-end leading
+coefficient a_0 is nonzero. Since b and z are nonzero, A_(j,±) cannot
+vanish on an interval. A nonnegative smooth nonzero χ is positive on
+some interval, so the integral (24) is strictly positive. The exponential
+weight is uniformly bounded above and below on the fixed support for
+the compact (t_0,a) parameter set. It follows that m has a positive
+minimum. The eigenvalues are exactly (tr G ± |chi G|)/2. This proves
+the uniform smallest-eigenvalue lower bound in (8), completing the proof.
+
+## intuition
+The fourth control is the common physical size, so one joint Brouwer map can match the full complex backscatter and both real force components without translating either wall. The integrated Airy error is O(log K/K); the resulting rotations and scale preserve glancing locations strongly enough that the actual complex currents remain stable and their rapidly oscillating local real-phase Gram becomes scalar.
+
+exec
+/bin/bash -lc 'cat ../expert_guidance/GUIDANCE.md
+rg --files -g AGENTS.md -g glossary.json /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier /home/ddd/src/Pharos/runtime/projects/sff2d-connected/fact_graph' in /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier
+ exited 1 in 0ms:
+# CURRENT — 2026-10-21 已授权的2维连续攻坚
+
+用户本次已明确要求配置并启动；原话逐字登记在INSTRUCTIONS.md及materials/launch-20261021/USER_AUTHORIZATION.md。本项目的数学目标为固定PROBLEM.md。
+
+2026-10-21 main-session 明确指令已登记：读取 AGENTS.md 并开始执行；当前持续研究授权生效。
+
+## 当前并行预算：用户明确扩容（2026-10-21 12:02UTC）
+
+用户原话与完整执行指令已追加INSTRUCTIONS.md；本项目入口materials/parallel-expansion-20261021/USER_REQUEST.md、POLICY.json、START_HERE.md已读。此条**显式取代**此前先两名研究角色、最多四个模型角色以及历史补充中的不扩并行限制。
+
+- 本项目目标且最多同时6名研究角色，证明工人和原生pharos sub助手合计；参考3工人＋3助手，main按独立问题调整。加main1名、在途verifier至多1名，总模型角色上限8。数字为运维实施预算，不冒充用户逐字指定。
+- 在当前自然控制点立即实际启动多条非重复任务，不等下一心跳；保留有价值在途工作。工人逐个完整TASK后assign/start，助手只用原生pharos sub，不能批量恢复旧任务。已在途角色计入6名。
+- 每个新增任务标出具体历史来源、已付结论、正面机制、已失败路径、新缺口和兄弟任务边界；历史完整原审查仍为高可信基线，无默认整库重证。只对实际新证明依赖作必要gate。
+- 同一Goal/PROBLEM/模型/账号、单在途验证、human-closed物理构造限制与共享计算限额不变。main实际安排并写PARALLEL_EXPANSION_ACK_20261021.md。只有真实限流/资源/后端故障才据证据调整，不能沿用旧上限永久退回2名。
+
+## 最新补充：高可信历史基线与正面机制复用（2026-10-21 11:18UTC）
+
+用户强调Rethlas历史成果的投入、重要性和可信度，并指出有限分离障碍反例正是受历史成果启发的突破。原话及本次完整指令已逐字追加INSTRUCTIONS.md。入口：materials/history-preservation-20261021/README.zh-CN.md与USER_CONTEXT.md。
+
+- 对完整且有原审查的旧成果，以原陈述和已知勘误作为**高可信研究基线**。未在本项目登记不等于数学不成立；不默认整库重证。新承重前提按实际调用做必要的本项目gate，仅有具体疑点才定向复查，并说明疑点及影响范围。
+- 49项输入的固定提交/Git blob/SHA256核对与18个缺失建议路径修复，以及12份C093/C095原始证明/审查/绑定/修订材料，都是保全来源；不伪称本次重证，也不因此忽略原审查的价值。
+- 优先提炼C093—C095的一般局部解析输入双壁逆、同一原单位平面波下有限共同远环面实现局部照射、联合自洽/度数闭合等正面机制。记录当前二维M/W/P及完整比较域路线如何使用、受其启发，或暂不能使用的具体原因与再访条件。不可只写“不直接证明连通边界版本”。
+- 既有三维有限分离反例是新普适断言的反检验基准：必须指出连通性/完整边界在哪一步使用，保留共同远材料的完整源。二维只迁移方法并逐项检查维数，不能导入三维反例作为二维事实；二维R001—R017的已完成成果继续保留。
+- 写HISTORY_REUSE_ACK_20261021.md，列已读入口、正面机制、纳入记录和还需定向读的原件。此项已完成完整原件阅读与机制接续。不打断在途验证、不新建Goal、不重开物理反例构造仍有效；原不增加角色限制已由12:02UTC新指令取代。
+
+## 当前入口与连续性
+
+1. 先读materials/launch-20261021/START_HERE.md及materials/rethlas-history-20261021/START_HERE.md。恢复承重数学而非旧排队/时钟。这是独立二维项目，原生事实图在本次启动时为空、现已产生事实，当前状态以fact graph与ROUTES为准；Rethlas二维R001—R017数学历史始终保留。先从R017精确断点接续，不把三维名称当二维分类。核对Jordan拓扑、全比较域隐藏流体和远场常数。legacy-3d-facts-source仅是可审的三维来源，不是二维接受。
+2. 本次是本项目的连续研究授权，没有新设固定研究截止时刻或固定修复次数。旧GUIDANCE已完整保存在HISTORY_BEFORE_20261021.md；旧LIVE_STAGE/stages/OPERATOR中的阶段期限、actor数、旧Goal操作、上传/watchdog指令及旧“停止/只准备”均只是历史，不支配当前启动。
+3. 按原生main合同维护本会话的持续Goal、即时恢复控制、30分钟控制与4小时策略审计；不把审计间隔当停止门槛。真实额度/后端故障须保存断点并如实报告，不切换账户、付费API或重置旧记录。
+
+## 历史使用与适用范围
+
+4. 材料是来源，不是原生接受。逐项记录精确陈述、维数、几何/数据/频率、前件、原证明和真实审查范围、证据等级、第一未证箭头。已固定174个分支；默认main不是全部历史。
+5. 新的可用前提须走合法本项目fact_submit。三维原项目未变的既有事实按其准确范围复用，无须形式性重复送审；二维不得继承三维fact_id。ops未手改任何事实图或全局/工人私有记忆。
+6. R017仅有限子类排除与限定重建，不是完整N2[2]/N2/X2/原题。新增作者附录不继承原检查者自己的PASS；浮点下降不是近根认证。C157仅指定盒的条件数值证书；C158仍在别处运行，不能当完成或重复派同一A158工作。
+7. 二维新旧远场归一化有固定非零因子，所有范数/能量/Green常数先核对；三维保留FF4。泛型、小尺寸、局部、特殊对称/位似族、有限频带/模态均按实际范围报告，不升级为一般唯一性。
+
+## 研究方向（采用用户已批准方案的运维摘要，非伪造用户原话）
+
+8. 以原维数下一般唯一性证明为主线，允许反检验候选引理并诚实保留错误/开放桥梁。既有human-closed物理反例构造不因工人空闲重开；旧二维TERMINAL_DUAL_TRACK不自动成为本次目标。不能预先认定主命题必真。
+9. main持续做全局数学综合。每条路线有原物理入口、完整承重命题、历史失败机制和通向最终结论的出口；主代理决定具体数学分工。新颖性看是否消去实际缺口，不看文件/事实数量。
+10. 当前并行采用上述12:02扩容：目标/上限6研究角色、总模型上限8、每项目最多1在途验证。原2研究/4模型配置已被明确取代。工人与原生pharos sub的组合由main依据承重问题决定；逐个更新任务后启动，禁止整批恢复旧任务、过期deadline或旧roundcap。未用容量须写具体原因，不能因为旧限制而空置。
+11. 保持现有gpt-6-astra与桌面当前账户，main为原生ultra，工人按其原角色，验证器沿用现有配置。所有数学计算走pharos compute及共享资源上限。除Pharos原生持续Goal与服务维护外，不创建外部automation/定时任务。
+12. 启动回执LAUNCH_ACK_20261021.md保留为历史；当前扩容另写PARALLEL_EXPANSION_ACK_20261021.md，列实际角色/问题、历史入口与未用容量的具体原因。回执不是数学结果；随后持续研究，不因完成回执结束。每次实质报告列出新增精确数学、证据、首未证箭头和下游作用。
+
+## Papers the expert named
+
+未指定新公开论文；指定历史仓库与本项目已固定材料。新增重点来源：C093—C095原证明与原审查，materials/history-preservation-20261021/by-id/R014.md、R016.md—R020.md及COUNTEREXAMPLE_EVIDENCE_MANIFEST.json所列原件。用户要求提取正面机制并据原范围复用，不默认重证。原论文/定理按原生prior-work读取和引用。
+
+## Do not cite / superseded
+
+- 不将旧默认main的早期INITIALIZING当作后续历史总状态。
+- 不以相邻命题PASS、作者状态或目标JSON当完成证明；不把旧时间/额度/上传规则作为本次指令。
+- 原human-closed数学路线的准确禁令保留，原历史证据与失败不删除。
+- 不push、发布、评论、联系其他任务/专家、修改旧Rethlas Goal/控制器或接管当前C158。外部检索只使用公共数学查询，不上传私有稿件。
+
+### 文献版本审计补记（main检索记录，非新增用户原话）
+
+- 13:22UTC历史覆盖补记（main接续记录，非新增指令）：literature/notes/planar_positive_history_coverage.md以固定平面树a3331d9111f12cbdccee1ec8171929016b26866d逐项绑定R001–R017原成果/审查。除原L1–L12，还须保留R008有限基底规范对数界、R010五阶角点条件、R011完整计数/严格谱界、R012成功的单色全核点极及R014实际重放的固定线性余核证书等正面内容；失败的最终路线不抹去其中成功机制。来源覆盖报告是索引和范围接续，不是新native事实或全库重审。
+
+- Alessandrini–Rondi math/0307004v2 的原 Proposition3.2 排序证明不完整；使用该命题及下游时须配读 math/0601406v1 勘误。原多面体定理不升级为光滑结论。原文及勘误保存在literature/papers/，范围见literature/notes/math-0601406.md。
+- Honda–Nakamura–Sini2008预印本只作背景，精确假设和定理号用2013正式版本，尤其“处处非解析”。两版本都保留。
+- Griesmaier–Harrach1802.06264采用v2及所附勘误；旧Thm5.3的局域化调用不可使用，详见literature/notes/operator_methods_single_column.md。此文为穿透介质方法类比，不是声软单列定理。
+
+exec
+/bin/bash -lc "sed -n '1,240p' ../fact_graph/facts/459d8bd60c5aab79.md" in /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier
+ succeeded in 0ms:
+---
+fact_id: 459d8bd60c5aab79
+problem_id: sff2d-connected
+author: max3
+predecessors: [f6548348a72fbee7]
+glossary_introduces: {}
+external_refs: [{"key": "ER06-ER09-direction-uniform-current", "authors": ["Fatih Ecevit", "Fernando Reitich"], "title": "Analysis of multiple scattering iterations for high-frequency scattering problems. I: The two-dimensional case", "year": 2009, "doi": "10.1007/s00211-009-0249-z", "cited_for": "The direction-explicit actual-current expansion in preprint Theorem 2.1 (2.12), read with published Theorem 2.1, Corollary 2.1, Remark 2.1 and the actual-source/CFIE setup in (2.5)-(2.6). Used only on two fixed positive-curvature planar reference bodies, uniformly in incidence. Exact scale and rotation reduce all parameters to frequency and incidence. No changing-shape uniformity or exponential relative shadow bound is asserted. The complete imported statement and normal/incident/far-field conventions are given in Section B of the submitted proof. The adopted proof uses the weaker normalized published DGS07 rectangular remainder; it does not require the stronger exponent printed in ER06. The author's prior Matlas exact-statement grounding query returned unrelated results; no arXiv identifier was inferred. The exact saved primary preprint and published text were inspected in this adoption round.", "preprint": "MPI-MiS 137/2006", "url": "https://webdoc.sub.gwdg.de/ebook/serien/e/MPI_Math_Nat/preprint2006_137.pdf"}, {"key": "DGS07-Airy-current-global-extension", "authors": ["Victor Dominguez", "Ivan G. Graham", "Valery P. Smyshlyaev"], "title": "A hybrid numerical-asymptotic boundary integral method for high-frequency acoustic scattering", "year": 2007, "doi": "10.1007/s00211-007-0071-4", "cited_for": "Section 5 pp.493-499, Theorem 5.1, Remark 5.2, Corollary 5.3 and its full proof, especially the entire Airy transition function (5.3), differentiable asymptotics (5.4)-(5.5), normalized rectangular remainder (5.7)-(5.8), derivative bounds (5.10)-(5.12), and illuminated coefficient/matching (5.13)-(5.15); Theorem 5.4 and its proof were read as a derivative cross-check. With p=1 retained and Q=0, the normalized remainder is O(K^-1), with m-th arclength derivative O(K^-1+m/3). This suffices for the absolute glancing envelope, integrated O(log K/K) force error, complex backscatter expansion and local two-phase Gram, all proved inside the submitted theorem. The coarser p=q=0 bound is not silently strengthened. No exponential shadow lower bound is imported.", "url": "https://api.newton.ac.uk/website/v0/events/preprints/NI07004"}]
+---
+
+## statement
+Fix (k>0) and a unit vector (d\in\mathbb R^2), and let (e) be its
+counterclockwise quarter-turn. For real θ put
+
+    C=cos(θ), Y=sin(θ),
+    n(θ)=-C d+Y e, t(θ)=Y d+C e,
+    h(θ)=1+(89/24)C^4-(81/40)C^6,
+    p(θ)=-(5/3)sin(2θ)+(28/15)sin(4θ)+(9/5)sin(6θ),
+    ε=1/1000, H_+=1+εh, H_-=1+δp,
+    X_j=H_j n+H_j' t, ρ_j=H_j+H_j'', j=+,-.
+
+Choose any fixed (0<\delta<\min(1/192,3\epsilon/32)). The curves (X_j)
+are analytic embedded Jordan curves of positive curvature. Denote their
+bounded open interiors by (B_j); these are strictly convex bodies.
+
+Set (H_0=H_+(0)-H_-(0)=161\epsilon/60>0). There are constants
+(C_*>0) and an integer (m_0>=1) such that for every integer (m>=m_0)
+there is a real (K_m>0). Write
+
+    K_m^0=πm/H_0, L_m=K_m/k,
+
+and, for this member of the family, suppress the index m and write
+
+    K=K_m, L=L_m,
+
+    E_K=log(2+K)/K.
+
+There are real (s_K>0,\phi_K,\psi_K) such that, with (R_\omega)
+the counterclockwise spatial rotation by ω,
+
+    D_L=L R_(ψ_K) B_-,
+    Ω_L=Ls_K R_(φ_K) B_+,
+    |K_m-K_m^0| <= C_* log(2+K_m^0),
+    |s_K-1|+|φ_K|+|ψ_K| <= C_* E_K.                         (1)
+
+and (\overline{D_L}\subset\Omega_L). The constants and thresholds in
+(1)--(5) depend only on the two fixed bodies and k, not on m or a
+preassigned weight interval. For each body A occurring here, let
+(U_A=e^{ikd\cdot x}+s_A) be its independently solved total field:
+(\Delta+k^2)U_A=0 on (\mathbb R^2\setminus\overline A),
+(U_A|_{\partial A}=0), and (s_A) satisfies the two-dimensional outgoing
+Sommerfeld condition. Put
+
+    q_A=∂_(ν_A)U_A, Q_A=(Re q_A,Im q_A)^T,
+    F_A(v)=lim_(r->infinity) sqrt(r) exp(-ikr) s_A(rv), v in S^1,
+    P_A(τ,a)=∫_(∂A) exp(2τ a·x)(a·ν_A) Q_A Q_A^T ds.
+
+Here ds is positive arclength, the normal points from A into its exterior,
+and P_A is defined for (τ>=0) and (a\in\mathbb S^1). Then
+
+    P_(Ω_L)(0,a)=P_(D_L)(0,a) for every unit a.             (2)
+
+The family is selected at this unbounded sequence of physical sizes;
+existence at every prescribed real L is not asserted. The physical
+frequency remains the original k throughout. No continuity of the
+chosen roots is asserted or needed.
+
+Parametrize the rescaled actual walls in laboratory normal angle by
+
+    Y_-(θ)=R_(ψ_K)X_-(θ+ψ_K),
+    Y_+(θ)=s_K R_(φ_K)X_+(θ+φ_K),
+    ρ_(K,-)(θ)=ρ_-(θ+ψ_K),
+    ρ_(K,+)(θ)=s_Kρ_+(θ+φ_K).
+
+The physical walls are (LY_j), and (Y_j'=\rho_{K,j}t). Let
+
+    θ_+=π/2, θ_-=-π/2, r_+=1+ε, r_-=1,
+
+where the subscript on θ denotes the upper/lower glancing point and the
+subscript on r denotes the outer/inner body. For both glancing points,
+
+    d·Y_+(θ_±)=O(E_K^3),
+    d·Y_-(θ_±)=O(E_K^2),
+    Y_j(θ_±)=X_j(θ_±)+O(E_K),
+    ρ_(K,j)(θ_±)=r_j+O(E_K).                          (3)
+
+More explicitly, the two vertical separations
+
+    e·[Y_+(θ_+)-Y_-(θ_+)], e·[Y_-(θ_-)-Y_+(θ_-)]
+
+are each
+
+    ε+O(E_K) >= ε/2,                                    (4)
+
+and the outer-minus-inner radius difference at either glancing point is
+
+    ε+O(E_K) >= ε/2.                                    (5)
+
+Every fixed finite jet of the rescaled support functions converges to
+the corresponding reference jet at rate O(E_K). Thus the positions and
+radii entering the glancing scaling are quantitatively controlled after
+exact physical balancing.
+
+There is also a statement for the **actual complex currents**, not only
+the geometry. Define
+
+    w_(K,+)(θ)=q_(Ω_L)(LY_+(θ))/k,
+    w_(K,-)(θ)=q_(D_L)(LY_-(θ))/k,
+    w_(K,j)^0(θ)=q_(LB_j)(LX_j(θ))/k.
+
+For each fixed (U>0), there is a constant C_U and a threshold, also
+allowed to depend on U, such that uniformly for (j=+,-), for either θ_±, and
+for (|u|\le U), with θ=θ_±+uK^(-1/3),
+
+    |K^(1/3)[w_(K,j)(θ)-w_(K,j)^0(θ)]|
+      <= C_U [K^(2/3)E_K+K E_K^2+K^(-2/3)] = o(1).          (6)
+
+The phases in (6) are the original coefficient-one physical phases;
+no independent phase normalization of either field is made.
+
+Finally fix a nonnegative, nonzero smooth compactly supported real
+function χ on ℝ, and (T>0). For (0\le t_0\le T), put
+
+    σ=t_0 K^(1/3), τ=σ/L.
+
+At either glancing point of either actual body define the positive local
+matrix
+
+    G_(K,j,±)(t_0,a)
+      = K/(k^2 L) ∫_ℝ χ(K^(1/3)(θ-θ_±))
+          exp(2σ a·[Y_j(θ)-Y_j(θ_±)])
+          Q_(A_j)(LY_j(θ)) Q_(A_j)(LY_j(θ))^T
+          Lρ_(K,j)(θ) dθ,                            (7)
+
+where (A_+=\Omega_L,A_-=D_L), and the integral is taken in the local
+normal-angle chart containing the support of the cutoff. There is a
+continuous positive function γ_(j,±):[0,T] x S^1 -> (0,infinity),
+specified in the proof and allowed to depend on χ,
+such that, uniformly for (0\le t_0\le T) and unit a,
+
+    G_(K,j,±)(t_0,a) -> γ_(j,±)(t_0,a) I_2,
+    λ_min(G_(K,j,±)(t_0,a)) >= c_(χ,T)>0              (8)
+
+for all sufficiently large K=K_m. Here I_2 is the real 2 by 2 identity
+matrix; convergence is in matrix operator norm. The threshold and
+c_(χ,T)>0 may also depend on χ and T. This controls the smallest real-phase
+eigenvalue on shrinking glancing arcs of the exactly balanced family.
+The integrand in (7) does **not** contain the signed pressure factor
+(a\cdot\nu). Consequently (8) is not a positivity theorem for the
+complete pressure difference.
+
+## proof
+### A. Exact geometry and the nondegenerate limiting map
+
+Differentiation gives
+
+    f_h=h+h''=1+(89/2)C^2-(931/8)C^4+(567/8)C^6,
+    f_p=p+p''=5sin(2θ)-28sin(4θ)-63sin(6θ),
+    p=(32/15)Y C^3(27C^2-20).
+
+The bounds (h\ge1, |p|\le16/3, |f_p|\le96,
+|f_h|\le931/4) give positive radii and a support gap exceeding ε/2.
+For any θ_0,
+
+    d/dθ [n(θ_0)·(X_j(θ)-X_j(θ_0))]
+      =-ρ_j(θ) sin(θ-θ_0).
+
+The expression decreases strictly on the following half-circle and
+increases strictly back to zero on the next half-circle. Hence it is
+strictly negative for θ not equal to θ_0 modulo 2π. Since
+X_j'=ρ_j t never vanishes, and equality of two parametrized points
+would contradict that strict support inequality, the curve is regular
+and embedded. Its outward normals run once around the circle and every
+tangent is a strict support line; its bounded interior is strictly
+convex. Its radius of curvature is ρ_j>0.
+The curves are analytic and π-periodic in support, so their bodies are
+centrally symmetric. Strict support ordering proves strict containment.
+
+Let (I=[-\pi/2,\pi/2]) and, for a rotated reference body, define
+
+    g_j(ω)=∫_I ρ_j(θ+ω)C^3 dθ,
+    ℓ_j(ω)=∫_I ρ_j(θ+ω)Y C^2 dθ,
+    W_j(ω)=∫_I ρ_j(θ+ω)C dθ.
+
+At ω=0 the values are
+
+    g_+=g_-=4/3, ℓ_+=ℓ_-=0,
+    W_+=2(1+ε), W_-=2,
+    ρ_+(0)=ρ_-(0)=1,
+    ρ_+'(0)=0, ρ_-'(0)=-480δ.                         (9)
+
+For the even deformation use the integrals of C,C^3,C^5,C^7,C^9,
+which are 2,4/3,16/15,32/35,256/315. For the odd deformation the
+longitudinal and width variations vanish by parity. The three transverse
+integrals for sin(2θ), sin(4θ), sin(6θ) are
+8/15,16/105,-8/315; multiplying by 5,-28,-63 gives zero.
+The front derivatives in (9) follow by differentiating f_p.
+
+Integration by parts, whose endpoint terms vanish because C=0, gives
+
+    g_j'=3ℓ_j, ℓ_j'=2W_j-3g_j.
+
+For (z=(s,\phi,\psi)) set
+
+    G(z)=(s g_+(φ)-g_-(ψ),
+          s ℓ_+(φ)-ℓ_-(ψ),
+          s ρ_+(φ)-ρ_-(ψ)).
+
+Then (G(1,0,0)=0), and its derivative there is
+
+    [[4/3,0,0],[0,4ε,0],[1,0,480δ]],
+    det DG=2560εδ>0.                                   (10)
+
+### B. The exact external current input and its scope
+
+Only two fixed planar bodies are used. For a fixed smooth strictly
+convex body B with everywhere positive curvature, let (q_B(κ,α,x))
+be the actual outgoing Dirichlet total-field normal derivative for
+the coefficient-one plane wave (e^{i\kappa\alpha\cdot x}), and put
+
+    V_B(κ,α,x)=κ^(-1) exp(-iκα·x) q_B(κ,α,x).
+
+The source result used is Ecevit--Reitich, MPI-MiS preprint 137/2006,
+Theorem 2.1 (2.12), in its incidence-direction-explicit form; the
+published source is *Analysis of multiple scattering iterations for
+high-frequency scattering problems. I: The two-dimensional case*,
+Numer. Math. 114 (2009), 271--354, DOI 10.1007/s00211-009-0249-z,
+Theorem 2.1 and Corollary 2.1. Its global planar extension and illuminated
+normalization are read in Domínguez--Graham--Smyshlyaev, *A hybrid
+numerical-asymptotic boundary integral method for high-frequency acoustic
+scattering*, Numer. Math. 106 (2007), 471--510, DOI
+10.1007/s00211-007-0071-4, Theorem 5.1, Corollary 5.3, and the full proof
+on pp.493--498, in particular (5.13)--(5.15).
+
+The complete portion used, in the preceding normalization, is the following
+conservative form of the planar expansion. For nonnegative integers P,Q,m,
+and κ>=1,
+
+    V_B = Σ_(p=0)^P Σ_(q=0)^Q
+        κ^(-1/3-2p/3-q) b_pq(α,x) Ψ^(p)(κ^(1/3)Z(α,x))
+        + R_PQ,
+
+mcp: pharos/search_arxiv_theorems started
+mcp: pharos/search_arxiv_theorems (completed)
+mcp: pharos/search_arxiv_theorems started
+mcp: pharos/search_arxiv_theorems (completed)
+mcp: pharos/search_arxiv_theorems started
+mcp: pharos/search_arxiv_theorems (completed)
+codex
+The two cited fact statements supply the current bound and balanced sequence used here, with no unproven conditional premise in either statement. The energy estimate and weighted inverse also check out so far. I’m now checking the complex-contour traces and the exact versions of the Airy estimates.
+web search: 
+web search: Ecevit Reitich Theorem 2.1 137 2006 normal derivative eta slow expansion b p q Psi remainder ...
+web search: 
+codex
+The complex-contour argument appears consistent: convexity keeps the continued Green kernel away from singularities, and the trace calculation recovers the actual current. I’m checking the later weighted error estimates, particularly whether they control both components of the pressure matrix.
+codex
+The pressure calculation checks out so far: it keeps both the trace and complex-square terms, and the scaled error tends to zero as the fixed upper parameter \(t_*\) decreases. The signed geometric margin is also positive with the stated constant. The remaining check is the precise source statements.
+web search: 
+web search: 'Theorem 2.1'
+web search: 
+web search: "10.1007/s00211-009-0249-z" pdf ...
+web search: 
+web search: 
+web search: 
+web search: 
+web search: 
+web search: https://www.mis.mpg.de/publications/preprint-repository/article/2006/issue-137
+web search: 
+exec
+/bin/bash -lc 'cat /home/ddd/src/Pharos/agents/skills/verify/synthesize-verification-report/SKILL.md' in /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier
+ succeeded in 0ms:
+---
+name: synthesize-verification-report
+description: Aggregate all detected errors and gaps into the final verification report, apply strict accept/reject logic, and produce repair hints when rejected.
+---
+
+# Synthesize Verification Report
+
+Produce the final verification output JSON and verdict.
+
+## Input Contract
+
+Aggregate all findings you produced earlier in this verification session — the
+per-item records from the sequential check and the reference check, held in
+context. Each issue must include `location` and `issue`.
+
+## Procedure
+
+1. Collect all critical errors and all gaps from previous checks.
+2. Build a complete `verification_report` object with:
+   - `summary`
+   - `critical_errors`
+   - `gaps`
+3. Apply strict verdict rule:
+   - `correct` iff `critical_errors=[]` and `gaps=[]`.
+   - otherwise `wrong`.
+4. If verdict is `wrong`, produce concrete non-empty `repair_hints`.
+5. Self-check the JSON against its schema before emitting — do this by reasoning, not by calling a tool:
+   - `verdict` is exactly `"correct"` or `"wrong"`,
+   - `repair_hints` is non-empty **iff** `verdict == "wrong"` (empty string when `"correct"`),
+   - every entry of `critical_errors` and `gaps` has both `location` and `issue`,
+   - the verdict is consistent with the rule in step 3 (any critical error or gap forces `"wrong"`).
+   If the self-check fails, correct the object before continuing.
+6. Write the final JSON to the run's result file and emit it as your final message.
+   Use the exact absolute output path supplied in the launch prompt
+   (by default `runs/{run_id}/verification.json` in the verifier home).
+   The verify service reads this file
+   back and returns it verbatim as the HTTP `/verify` response; you invoke no MCP
+   tool to persist it. Stop only after the file is written and the same JSON is
+   your final message.
+
+## Output Contract
+
+Final output JSON:
+
+```json
+{
+  "verification_report": {
+    "summary": "string",
+    "critical_errors": [],
+    "gaps": []
+  },
+  "verdict": "correct",
+  "repair_hints": ""
+}
+```
+
+If there is any error or gap, verdict must be `"wrong"` and `repair_hints` must be non-empty.
+
+## Tools
+
+- None — you build, self-check, and write the report by reasoning. The final JSON
+  is written to the output path supplied in the launch prompt; the verify service returns it
+  as the `/verify` response.
+
+(The verdict is the verifier's only output — no memory is written; the worker does
+all writing to global memory and the fact graph.)
+
+web search: 'Theorem 2.1 ([32])'
+codex
+The retrieved sources confirm the Airy remainder bounds and the distinction between the preprint and published rates. I haven’t found an error or gap. I’m finishing the source-normalization check and preparing the verification JSON.
+web search: 
+web search: 
+apply patch
+patch: completed
+/home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json
+diff --git a/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json b/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..36827bc047f50adde864e0c4841bf5b2e942dd56
+--- /dev/null
++++ b/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json
+@@ -0,0 +1,9 @@
++{
++  "verification_report": {
++    "summary": "The proof establishes both (S) and (T). All eight sections were checked in textual order using written reasoning only. The statement defines its objects and hypotheses adequately. The statements of facts 51d952a7eaff5c6e and 459d8bd60c5aab79 supply, respectively, the uniform unweighted current bound and the balanced sequence with the required glancing geometry. Neither cited statement contains an unproven conditional premise. No hard-prohibition violation was found.\n\nIn Sections 1-2, the divergence-form identity retains every coefficient term, and its imaginary part has the stated positive signs. The elementary Airy-scale inequality yields the claimed resolvent estimates. The rotated variational form proves existence, and the elliptic regularity argument gives the uniform H2 estimate. The conjugation terms satisfy the stated smallness estimate, so the weighted inverse follows.\n\nIn Section 3, convexity fixes the outgoing square-root branch and provides uniform exponential kernel decay away from t=0. The local factorization and Cauchy-integral argument justify H2 membership and the physical exterior traces. The cited Hankel estimates and local series agree with [DLMF 10.17](https://dlmf.nist.gov/10.17), [10.2](https://dlmf.nist.gov/10.2), and [10.8](https://dlmf.nist.gov/10.8). The four residual classes exhaust the commutator, including coefficient derivatives. Their weighted norm is O(K^(3/2)); the normal trace estimate consequently gives the squared normalized-current bound O(K^(7/3)) in (S), uniformly over the stated similarities and incidences.\n\nFor Section 4, arXiv theorem searches were followed by direct source verification. [ER06, Theorem 2.1](https://webdoc.sub.gwdg.de/ebook/serien/e/MPI_Math_Nat/preprint2006_137.pdf) supplies the explicit incidence parameter. The revised ER09 theorem, current normalization, and resonance discussion were checked in the [author-provided text](https://www.researchgate.net/publication/225156275_Analysis_of_multiple_scattering_iterations_for_high-frequency_scattering_problems_I_The_two-dimensional_case). The proof correctly distinguishes the remainder rates. [DGS07, Section 5](https://api.newton.ac.uk/website/v0/events/preprints/NI07004) supports the Fock-function bounds, global extension, illuminated leading coefficient, and O(K^(-1)) remainder for P=1, Q=0. These inputs apply to the actual unit-plane currents on the fixed reference bodies.\n\nSections 5-6 correctly combine logarithmic matching with (S) to control the complete shadow current. The squared-current comparison is not incorrectly treated as a linear pressure error. Both the trace and complex-square encodings are controlled, and the scaled error has the stated bound C_Z[t^3 log(2+1/t)+t^4]+o_K(1).\n\nIn Sections 7-8, the signed endpoint integrals give F_r with the stated constants. Integration by parts controls the explicit illuminated complex-square term uniformly. Differentiation verifies the lower bound (11/16)r^(-4), yielding the margin c_epsilon. Choosing t_*, then S_*, then K_* makes the combined matrix error at most c_epsilon against a leading margin of at least 2c_epsilon. Restoring the factor k^2 L proves (T) on the same previously selected sequence. No extension beyond the stated cone and parameter range is required.",
++    "critical_errors": [],
++    "gaps": []
++  },
++  "verdict": "correct",
++  "repair_hints": ""
++}
+
+diff --git a/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json b/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..36827bc047f50adde864e0c4841bf5b2e942dd56
+--- /dev/null
++++ b/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json
+@@ -0,0 +1,9 @@
++{
++  "verification_report": {
++    "summary": "The proof establishes both (S) and (T). All eight sections were checked in textual order using written reasoning only. The statement defines its objects and hypotheses adequately. The statements of facts 51d952a7eaff5c6e and 459d8bd60c5aab79 supply, respectively, the uniform unweighted current bound and the balanced sequence with the required glancing geometry. Neither cited statement contains an unproven conditional premise. No hard-prohibition violation was found.\n\nIn Sections 1-2, the divergence-form identity retains every coefficient term, and its imaginary part has the stated positive signs. The elementary Airy-scale inequality yields the claimed resolvent estimates. The rotated variational form proves existence, and the elliptic regularity argument gives the uniform H2 estimate. The conjugation terms satisfy the stated smallness estimate, so the weighted inverse follows.\n\nIn Section 3, convexity fixes the outgoing square-root branch and provides uniform exponential kernel decay away from t=0. The local factorization and Cauchy-integral argument justify H2 membership and the physical exterior traces. The cited Hankel estimates and local series agree with [DLMF 10.17](https://dlmf.nist.gov/10.17), [10.2](https://dlmf.nist.gov/10.2), and [10.8](https://dlmf.nist.gov/10.8). The four residual classes exhaust the commutator, including coefficient derivatives. Their weighted norm is O(K^(3/2)); the normal trace estimate consequently gives the squared normalized-current bound O(K^(7/3)) in (S), uniformly over the stated similarities and incidences.\n\nFor Section 4, arXiv theorem searches were followed by direct source verification. [ER06, Theorem 2.1](https://webdoc.sub.gwdg.de/ebook/serien/e/MPI_Math_Nat/preprint2006_137.pdf) supplies the explicit incidence parameter. The revised ER09 theorem, current normalization, and resonance discussion were checked in the [author-provided text](https://www.researchgate.net/publication/225156275_Analysis_of_multiple_scattering_iterations_for_high-frequency_scattering_problems_I_The_two-dimensional_case). The proof correctly distinguishes the remainder rates. [DGS07, Section 5](https://api.newton.ac.uk/website/v0/events/preprints/NI07004) supports the Fock-function bounds, global extension, illuminated leading coefficient, and O(K^(-1)) remainder for P=1, Q=0. These inputs apply to the actual unit-plane currents on the fixed reference bodies.\n\nSections 5-6 correctly combine logarithmic matching with (S) to control the complete shadow current. The squared-current comparison is not incorrectly treated as a linear pressure error. Both the trace and complex-square encodings are controlled, and the scaled error has the stated bound C_Z[t^3 log(2+1/t)+t^4]+o_K(1).\n\nIn Sections 7-8, the signed endpoint integrals give F_r with the stated constants. Integration by parts controls the explicit illuminated complex-square term uniformly. Differentiation verifies the lower bound (11/16)r^(-4), yielding the margin c_epsilon. Choosing t_*, then S_*, then K_* makes the combined matrix error at most c_epsilon against a leading margin of at least 2c_epsilon. Restoring the factor k^2 L proves (T) on the same previously selected sequence. No extension beyond the stated cone and parameter range is required.",
++    "critical_errors": [],
++    "gaps": []
++  },
++  "verdict": "correct",
++  "repair_hints": ""
++}
+
+exec
+/bin/bash -lc 'cat /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json' in /home/ddd/src/Pharos/runtime/projects/sff2d-connected/verifier
+ succeeded in 0ms:
+{
+  "verification_report": {
+    "summary": "The proof establishes both (S) and (T). All eight sections were checked in textual order using written reasoning only. The statement defines its objects and hypotheses adequately. The statements of facts 51d952a7eaff5c6e and 459d8bd60c5aab79 supply, respectively, the uniform unweighted current bound and the balanced sequence with the required glancing geometry. Neither cited statement contains an unproven conditional premise. No hard-prohibition violation was found.\n\nIn Sections 1-2, the divergence-form identity retains every coefficient term, and its imaginary part has the stated positive signs. The elementary Airy-scale inequality yields the claimed resolvent estimates. The rotated variational form proves existence, and the elliptic regularity argument gives the uniform H2 estimate. The conjugation terms satisfy the stated smallness estimate, so the weighted inverse follows.\n\nIn Section 3, convexity fixes the outgoing square-root branch and provides uniform exponential kernel decay away from t=0. The local factorization and Cauchy-integral argument justify H2 membership and the physical exterior traces. The cited Hankel estimates and local series agree with [DLMF 10.17](https://dlmf.nist.gov/10.17), [10.2](https://dlmf.nist.gov/10.2), and [10.8](https://dlmf.nist.gov/10.8). The four residual classes exhaust the commutator, including coefficient derivatives. Their weighted norm is O(K^(3/2)); the normal trace estimate consequently gives the squared normalized-current bound O(K^(7/3)) in (S), uniformly over the stated similarities and incidences.\n\nFor Section 4, arXiv theorem searches were followed by direct source verification. [ER06, Theorem 2.1](https://webdoc.sub.gwdg.de/ebook/serien/e/MPI_Math_Nat/preprint2006_137.pdf) supplies the explicit incidence parameter. The revised ER09 theorem, current normalization, and resonance discussion were checked in the [author-provided text](https://www.researchgate.net/publication/225156275_Analysis_of_multiple_scattering_iterations_for_high-frequency_scattering_problems_I_The_two-dimensional_case). The proof correctly distinguishes the remainder rates. [DGS07, Section 5](https://api.newton.ac.uk/website/v0/events/preprints/NI07004) supports the Fock-function bounds, global extension, illuminated leading coefficient, and O(K^(-1)) remainder for P=1, Q=0. These inputs apply to the actual unit-plane currents on the fixed reference bodies.\n\nSections 5-6 correctly combine logarithmic matching with (S) to control the complete shadow current. The squared-current comparison is not incorrectly treated as a linear pressure error. Both the trace and complex-square encodings are controlled, and the scaled error has the stated bound C_Z[t^3 log(2+1/t)+t^4]+o_K(1).\n\nIn Sections 7-8, the signed endpoint integrals give F_r with the stated constants. Integration by parts controls the explicit illuminated complex-square term uniformly. Differentiation verifies the lower bound (11/16)r^(-4), yielding the margin c_epsilon. Choosing t_*, then S_*, then K_* makes the combined matrix error at most c_epsilon against a leading margin of at least 2c_epsilon. Restoring the factor k^2 L proves (T) on the same previously selected sequence. No extension beyond the stated cone and parameter range is required.",
+    "critical_errors": [],
+    "gaps": []
+  },
+  "verdict": "correct",
+  "repair_hints": ""
+}
+
+diff --git a/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json b/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..36827bc047f50adde864e0c4841bf5b2e942dd56
+--- /dev/null
++++ b/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json
+@@ -0,0 +1,9 @@
++{
++  "verification_report": {
++    "summary": "The proof establishes both (S) and (T). All eight sections were checked in textual order using written reasoning only. The statement defines its objects and hypotheses adequately. The statements of facts 51d952a7eaff5c6e and 459d8bd60c5aab79 supply, respectively, the uniform unweighted current bound and the balanced sequence with the required glancing geometry. Neither cited statement contains an unproven conditional premise. No hard-prohibition violation was found.\n\nIn Sections 1-2, the divergence-form identity retains every coefficient term, and its imaginary part has the stated positive signs. The elementary Airy-scale inequality yields the claimed resolvent estimates. The rotated variational form proves existence, and the elliptic regularity argument gives the uniform H2 estimate. The conjugation terms satisfy the stated smallness estimate, so the weighted inverse follows.\n\nIn Section 3, convexity fixes the outgoing square-root branch and provides uniform exponential kernel decay away from t=0. The local factorization and Cauchy-integral argument justify H2 membership and the physical exterior traces. The cited Hankel estimates and local series agree with [DLMF 10.17](https://dlmf.nist.gov/10.17), [10.2](https://dlmf.nist.gov/10.2), and [10.8](https://dlmf.nist.gov/10.8). The four residual classes exhaust the commutator, including coefficient derivatives. Their weighted norm is O(K^(3/2)); the normal trace estimate consequently gives the squared normalized-current bound O(K^(7/3)) in (S), uniformly over the stated similarities and incidences.\n\nFor Section 4, arXiv theorem searches were followed by direct source verification. [ER06, Theorem 2.1](https://webdoc.sub.gwdg.de/ebook/serien/e/MPI_Math_Nat/preprint2006_137.pdf) supplies the explicit incidence parameter. The revised ER09 theorem, current normalization, and resonance discussion were checked in the [author-provided text](https://www.researchgate.net/publication/225156275_Analysis_of_multiple_scattering_iterations_for_high-frequency_scattering_problems_I_The_two-dimensional_case). The proof correctly distinguishes the remainder rates. [DGS07, Section 5](https://api.newton.ac.uk/website/v0/events/preprints/NI07004) supports the Fock-function bounds, global extension, illuminated leading coefficient, and O(K^(-1)) remainder for P=1, Q=0. These inputs apply to the actual unit-plane currents on the fixed reference bodies.\n\nSections 5-6 correctly combine logarithmic matching with (S) to control the complete shadow current. The squared-current comparison is not incorrectly treated as a linear pressure error. Both the trace and complex-square encodings are controlled, and the scaled error has the stated bound C_Z[t^3 log(2+1/t)+t^4]+o_K(1).\n\nIn Sections 7-8, the signed endpoint integrals give F_r with the stated constants. Integration by parts controls the explicit illuminated complex-square term uniformly. Differentiation verifies the lower bound (11/16)r^(-4), yielding the margin c_epsilon. Choosing t_*, then S_*, then K_* makes the combined matrix error at most c_epsilon against a leading margin of at least 2c_epsilon. Restoring the factor k^2 L proves (T) on the same previously selected sequence. No extension beyond the stated cone and parameter range is required.",
++    "critical_errors": [],
++    "gaps": []
++  },
++  "verdict": "correct",
++  "repair_hints": ""
++}
+
+codex
+{
+  "verification_report": {
+    "summary": "The proof establishes both (S) and (T). All eight sections were checked in textual order using written reasoning only. The statement defines its objects and hypotheses adequately. The statements of facts 51d952a7eaff5c6e and 459d8bd60c5aab79 supply, respectively, the uniform unweighted current bound and the balanced sequence with the required glancing geometry. Neither cited statement contains an unproven conditional premise. No hard-prohibition violation was found.\n\nIn Sections 1-2, the divergence-form identity retains every coefficient term, and its imaginary part has the stated positive signs. The elementary Airy-scale inequality yields the claimed resolvent estimates. The rotated variational form proves existence, and the elliptic regularity argument gives the uniform H2 estimate. The conjugation terms satisfy the stated smallness estimate, so the weighted inverse follows.\n\nIn Section 3, convexity fixes the outgoing square-root branch and provides uniform exponential kernel decay away from t=0. The local factorization and Cauchy-integral argument justify H2 membership and the physical exterior traces. The cited Hankel estimates and local series agree with [DLMF 10.17](https://dlmf.nist.gov/10.17), [10.2](https://dlmf.nist.gov/10.2), and [10.8](https://dlmf.nist.gov/10.8). The four residual classes exhaust the commutator, including coefficient derivatives. Their weighted norm is O(K^(3/2)); the normal trace estimate consequently gives the squared normalized-current bound O(K^(7/3)) in (S), uniformly over the stated similarities and incidences.\n\nFor Section 4, arXiv theorem searches were followed by direct source verification. [ER06, Theorem 2.1](https://webdoc.sub.gwdg.de/ebook/serien/e/MPI_Math_Nat/preprint2006_137.pdf) supplies the explicit incidence parameter. The revised ER09 theorem, current normalization, and resonance discussion were checked in the [author-provided text](https://www.researchgate.net/publication/225156275_Analysis_of_multiple_scattering_iterations_for_high-frequency_scattering_problems_I_The_two-dimensional_case). The proof correctly distinguishes the remainder rates. [DGS07, Section 5](https://api.newton.ac.uk/website/v0/events/preprints/NI07004) supports the Fock-function bounds, global extension, illuminated leading coefficient, and O(K^(-1)) remainder for P=1, Q=0. These inputs apply to the actual unit-plane currents on the fixed reference bodies.\n\nSections 5-6 correctly combine logarithmic matching with (S) to control the complete shadow current. The squared-current comparison is not incorrectly treated as a linear pressure error. Both the trace and complex-square encodings are controlled, and the scaled error has the stated bound C_Z[t^3 log(2+1/t)+t^4]+o_K(1).\n\nIn Sections 7-8, the signed endpoint integrals give F_r with the stated constants. Integration by parts controls the explicit illuminated complex-square term uniformly. Differentiation verifies the lower bound (11/16)r^(-4), yielding the margin c_epsilon. Choosing t_*, then S_*, then K_* makes the combined matrix error at most c_epsilon against a leading margin of at least 2c_epsilon. Restoring the factor k^2 L proves (T) on the same previously selected sequence. No extension beyond the stated cone and parameter range is required.",
+    "critical_errors": [],
+    "gaps": []
+  },
+  "verdict": "correct",
+  "repair_hints": ""
+}
+diff --git a/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json b/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..36827bc047f50adde864e0c4841bf5b2e942dd56
+--- /dev/null
++++ b/runtime/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json
+@@ -0,0 +1,9 @@
++{
++  "verification_report": {
++    "summary": "The proof establishes both (S) and (T). All eight sections were checked in textual order using written reasoning only. The statement defines its objects and hypotheses adequately. The statements of facts 51d952a7eaff5c6e and 459d8bd60c5aab79 supply, respectively, the uniform unweighted current bound and the balanced sequence with the required glancing geometry. Neither cited statement contains an unproven conditional premise. No hard-prohibition violation was found.\n\nIn Sections 1-2, the divergence-form identity retains every coefficient term, and its imaginary part has the stated positive signs. The elementary Airy-scale inequality yields the claimed resolvent estimates. The rotated variational form proves existence, and the elliptic regularity argument gives the uniform H2 estimate. The conjugation terms satisfy the stated smallness estimate, so the weighted inverse follows.\n\nIn Section 3, convexity fixes the outgoing square-root branch and provides uniform exponential kernel decay away from t=0. The local factorization and Cauchy-integral argument justify H2 membership and the physical exterior traces. The cited Hankel estimates and local series agree with [DLMF 10.17](https://dlmf.nist.gov/10.17), [10.2](https://dlmf.nist.gov/10.2), and [10.8](https://dlmf.nist.gov/10.8). The four residual classes exhaust the commutator, including coefficient derivatives. Their weighted norm is O(K^(3/2)); the normal trace estimate consequently gives the squared normalized-current bound O(K^(7/3)) in (S), uniformly over the stated similarities and incidences.\n\nFor Section 4, arXiv theorem searches were followed by direct source verification. [ER06, Theorem 2.1](https://webdoc.sub.gwdg.de/ebook/serien/e/MPI_Math_Nat/preprint2006_137.pdf) supplies the explicit incidence parameter. The revised ER09 theorem, current normalization, and resonance discussion were checked in the [author-provided text](https://www.researchgate.net/publication/225156275_Analysis_of_multiple_scattering_iterations_for_high-frequency_scattering_problems_I_The_two-dimensional_case). The proof correctly distinguishes the remainder rates. [DGS07, Section 5](https://api.newton.ac.uk/website/v0/events/preprints/NI07004) supports the Fock-function bounds, global extension, illuminated leading coefficient, and O(K^(-1)) remainder for P=1, Q=0. These inputs apply to the actual unit-plane currents on the fixed reference bodies.\n\nSections 5-6 correctly combine logarithmic matching with (S) to control the complete shadow current. The squared-current comparison is not incorrectly treated as a linear pressure error. Both the trace and complex-square encodings are controlled, and the scaled error has the stated bound C_Z[t^3 log(2+1/t)+t^4]+o_K(1).\n\nIn Sections 7-8, the signed endpoint integrals give F_r with the stated constants. Integration by parts controls the explicit illuminated complex-square term uniformly. Differentiation verifies the lower bound (11/16)r^(-4), yielding the margin c_epsilon. Choosing t_*, then S_*, then K_* makes the combined matrix error at most c_epsilon against a leading margin of at least 2c_epsilon. Restoring the factor k^2 L proves (T) on the same previously selected sequence. No extension beyond the stated cone and parameter range is required.",
++    "critical_errors": [],
++    "gaps": []
++  },
++  "verdict": "correct",
++  "repair_hints": ""
++}
+
+tokens used
+172,850
+{
+  "verification_report": {
+    "summary": "The proof establishes both (S) and (T). All eight sections were checked in textual order using written reasoning only. The statement defines its objects and hypotheses adequately. The statements of facts 51d952a7eaff5c6e and 459d8bd60c5aab79 supply, respectively, the uniform unweighted current bound and the balanced sequence with the required glancing geometry. Neither cited statement contains an unproven conditional premise. No hard-prohibition violation was found.\n\nIn Sections 1-2, the divergence-form identity retains every coefficient term, and its imaginary part has the stated positive signs. The elementary Airy-scale inequality yields the claimed resolvent estimates. The rotated variational form proves existence, and the elliptic regularity argument gives the uniform H2 estimate. The conjugation terms satisfy the stated smallness estimate, so the weighted inverse follows.\n\nIn Section 3, convexity fixes the outgoing square-root branch and provides uniform exponential kernel decay away from t=0. The local factorization and Cauchy-integral argument justify H2 membership and the physical exterior traces. The cited Hankel estimates and local series agree with [DLMF 10.17](https://dlmf.nist.gov/10.17), [10.2](https://dlmf.nist.gov/10.2), and [10.8](https://dlmf.nist.gov/10.8). The four residual classes exhaust the commutator, including coefficient derivatives. Their weighted norm is O(K^(3/2)); the normal trace estimate consequently gives the squared normalized-current bound O(K^(7/3)) in (S), uniformly over the stated similarities and incidences.\n\nFor Section 4, arXiv theorem searches were followed by direct source verification. [ER06, Theorem 2.1](https://webdoc.sub.gwdg.de/ebook/serien/e/MPI_Math_Nat/preprint2006_137.pdf) supplies the explicit incidence parameter. The revised ER09 theorem, current normalization, and resonance discussion were checked in the [author-provided text](https://www.researchgate.net/publication/225156275_Analysis_of_multiple_scattering_iterations_for_high-frequency_scattering_problems_I_The_two-dimensional_case). The proof correctly distinguishes the remainder rates. [DGS07, Section 5](https://api.newton.ac.uk/website/v0/events/preprints/NI07004) supports the Fock-function bounds, global extension, illuminated leading coefficient, and O(K^(-1)) remainder for P=1, Q=0. These inputs apply to the actual unit-plane currents on the fixed reference bodies.\n\nSections 5-6 correctly combine logarithmic matching with (S) to control the complete shadow current. The squared-current comparison is not incorrectly treated as a linear pressure error. Both the trace and complex-square encodings are controlled, and the scaled error has the stated bound C_Z[t^3 log(2+1/t)+t^4]+o_K(1).\n\nIn Sections 7-8, the signed endpoint integrals give F_r with the stated constants. Integration by parts controls the explicit illuminated complex-square term uniformly. Differentiation verifies the lower bound (11/16)r^(-4), yielding the margin c_epsilon. Choosing t_*, then S_*, then K_* makes the combined matrix error at most c_epsilon against a leading margin of at least 2c_epsilon. Restoring the factor k^2 L proves (T) on the same previously selected sequence. No extension beyond the stated cone and parameter range is required.",
+    "critical_errors": [],
+    "gaps": []
+  },
+  "verdict": "correct",
+  "repair_hints": ""
+}

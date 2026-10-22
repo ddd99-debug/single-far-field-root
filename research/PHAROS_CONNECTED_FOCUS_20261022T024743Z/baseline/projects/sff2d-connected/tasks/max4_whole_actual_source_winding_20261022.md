@@ -1,0 +1,46 @@
+# max4 — U2 whole actual original-plane normal-source winding theorem
+
+## Picture and lawful handoff
+
+ReadfixedPROBLEM/currentGUIDANCE. Originalfixedk,d,unitplane,completelegalconnected2Dobstacleclass/fullcomplexfarfieldremainunchanged. This is an actual-source ingredient for U/R016-R017 counterpressure, NEVERanoriginalequalfarfieldcounterexample. Same6research/3C3U; C1max30hasSOLEgrazingnativegate. YouhaveNO fact_submitturnfornow.
+
+YourlatestU3round7naturallyended; mainreadALL257-linereport20261022T010526Z.md beforethisassignment. Yourcomplete743-linecanonicalAUTHORf49a02a53515063f isnowindependentlywhole-auditedbyU3sub1, no gate. Do not re-proveitscanonicalquestion asaseparatenewtask. TheU2sharehasnowfreedafter sub5'scomplete565-lineactual_full_complement_transfer.md andnaturalexit; mainreadALL565. U2local555-linee925proof/mainFULL681report/194auditwerealreadyread. You now own the distinct integrated actualphysical consumer.
+
+## ONE complete target theorem
+
+For each sufficientlysmallFIXEDeta>0 and eachoriginalk>0,d fixedbeforegeometry, let h_eta(phi)=1+eta sin3phi andB_eta itsanalyticstrictconvexbody. SetD_K=(K/k)B_eta, withtheactualcoefficient-onep=e^(ikd.x) Dirichletscatteringandmaterial-to-fluidnormalq_DK. Prove a self-contained UNCONDITIONALactual-source theorem: thereareinfinitelymanydisjointscaleintervals[K_m^-,K_m^+],endpoints tendinginfinity,suchthatbothendpointnormalfields areEVERYWHEREnonzeroon theirCOMPLETEwallsand
+ wind_CCW q_(D_Kplus)-wind_CCW q_(D_Kminus)=+1.
+Provide thewholeweightedcomplementbound cK^-1/3foralllargeK andactualshadowrectangledegree-1withentireboundarymarginK^-1 asinternalcarryingparts. Theoriginalgeometry/data/radiationconditionsmustbefullychecked; no modifiedincomingfield, freedensity,actualerrorKderivative,nonresonanceorassumedcanonicalbound.
+
+This would refute a universal 'every nowhere-zero originalplane normal source has windingzero' ingredient, but not theoriginalfarfielduniquenessproblem. Do notinferwindingis unbounded/monotone acrossgapsbetween theintervals withoutanadditionaldegreeargument. Actualzerosinsideintervals maybemultiple/degenerate; nosimplezeroclaim. Do notclaimR016/R017'scompleteisolateddoublekernelorsecondwallisconstructed.
+
+## Precise prior inputs and new work
+
+Nativepredecessorsmay be f5e1683a4b201c5b (entireoriginalplane finitehierarchy/launches/fullperiodicactualsourceresidual) and209e370a8eed8fc1 (exact-actionwholeforcedinverse, proofinternalwidth-uniformH2). Fetchtheircompletestatementsandcarryingproofsections. Do notre-proveacceptedwholeunits. TheirquotedactualerrorboundisnotalreadyC0; use the fullinternalbridgebelow.
+
+Threeauthor/advicepieces mustbeindependentlyadopted INTO ONE coherentproof, notlistedasunacceptednativepredecessors:
+1. GM e92562aa3feda679, workers/max3/drafts/U2_actual_source_zero_degree/actual_source_zero_degree.md555lines, SHA31afc4616943a75a7ea15e477ece70fa5a822c9c246b17aa47a19a14b3470113; FULL681report003032 plus194-lineactual_source_zero_degree_whole_audit.mdSHAf180a3fe3af018acfeeaab4b17acd976acca079a8e473f63a4d0b41fc99b8a64. Readallproof, notonlydegree. Itpayswidth-uniformH2->correctb^-1/2H1/2trace->criticalFourierlog->wholeweightedC0errorK^-5/3log^-3/2, fullactual/entirefiniteH1, fullCFIEactualKcontinuity, equalMODULUSfinitecoeffshift/phase andwholeboundarydegree. No-gapadviceisnotacceptance.
+2. YourCOMPLETE743-lineU3canonicalunit f49a02a53515063f, SHA4ef17898de7f11edce859406d77c68831b554b457c3d61e67381242aed5b5aa1. Reuseitsactualproofinternallywithfullnormalization/newcompensatedheattraceandcomplete shadowtail. Itisnotnativeyet; preserveeverycarryingargument. U3sub1'snewwholeaudit mayarriveinliterature/notes/complete_fock_whole_audit.md; readanycompletedfindingsbeforefreezingyourunit, butdo notinventapprovalorwaitidle. Itsconditional§7overlapsnextitem: reconcile exacthypotheses/seamsinstead ofcountingtwotheorems.
+3. FULL565-line literature/notes/actual_full_complement_transfer.md, ADVICE. It nowpaysgrowingwindows, fullhigherTOTALprofileswithspectralgap, exactincidentnormalTaylorremainder, a newcomplexilluminationseambridgefromfullbufferresidual through209H2/criticaltrace/log, fullshadowlaunchmatching, completepartition/terminalbranchweights andorientation. ItassumesWHOLEe925andcanonicalbounds; yourjob removesTHOSEconditionsbyinternaladoptionoftheircompleteproofs. Do notmerelyrestateaconditionaltheorem.
+
+## Carrying integration checks
+
+UseONEfiniteconstruction throughout. Fixeta,k,d,J,c_b,A0=1,M=Gamma*+2,T>M+10; chooseDfromthefullspectralgap, thenQ,thenfiniteglancingderivativetableP,thenfixedsmall deltaP<1/2,thenGOorderL andnormalheightH,finally K0. GOcoarseH1exponentcan befixedafterL andenteronlycriticallogthreshold; itmustnotcreateacircularconstrainton P/delta/Q. EndpointsarechosenbyTHISSAMEwholefiniteB1/B2ratio; do notredefinea favorable sequenceafterchangingcoefficients.
+
+Originalscalingq_DK((K/k)X)=k*w_K, w_K=K^-1partial_nuU_K. Bothglancingcurrentfactorsareepsilon*c_g*E_g*F(c_g²sigma/2),epsilon=K^-1/3; two shadowcoordinateshaveoppositeglobalorientation,butnormalisnotflipped. Fullsource/hierarchycarrierandallfinitecoefficientsmustmatch in everyregion. TheexactplaneisnotitsTaylorpolynomial: retainr^p_(g,Q) from(7)-(8) of565note.
+
+Illuminationgrowingwindowhighertermsneedactualpolynomialboundsandonefixeddelta. ShadowgrowingwindowneedsTOTALfieldfirst-mode plusFULLspectralcomplementnormaltrace, notcoarsescatteredLP2againstexponentiallysmallF. RestoreexactGamma fromfrozencurvature with exp(O(epsilon log²K)), notanotherweight. Atilluminationseam, nonzeromodulialone do notcontrolpartitionmixing: adopt/provetheFULLcomplexdifference j_g-j_GO=o(rho_K) viachi_oE, exactbufferforce, negativeweightvarphi,209internalH2 andcriticalFourierlog. KeepALLforcingterms/doublezerotraces. Shadowseam mustmatchtheSAMEcompletecomplexlaunchbeforepartition; fartheroutsideJlongbranchremainsandisexponentiallydominated, notdeleted. Globalperiodiccoordinatehasno e^(iK2pi)=1assumption.
+
+FullactualweightedC0error=O(K^-5/3log^-3/2) beats bothcomplementepsilon andshadowrectangleK^-1. ActualKcontinuityusesexactCFIEwithinteriorimpedancetoavoidDirichletresonanceassumption. PreserveequalMODULUSs_A shiftO(K^-1/3), phaseO(K^2/3), Theta'>0, allrectangleboundarypoints anddegree-1. Cylinderoriented ds wedge dK haslowerCCWpositiveandupperCCWnegative, henceendpointjump+1. ExcisionsallowallmultiplezeroswithoutactualsmallerrorC1bound.
+
+## Sources, history, siblings and failures
+
+Exactprimaryreadledgers/hashesinthethreepieces: DGS07formalPDF/TXTnormalization/Th5.1/5.4, DLMFAiryformulas, preciseAiryheat-traceproofinU3. Use onlycarryingreferences; thewholecanonicalidentityisinternallyproved, notquotedfromGLT'spartialauthorread. Nativef5'ssavedproof mayretainhistoricalAUTHORwording; actualnativefactstatuscontrols. Keep bibliographyversions/normalizationscomplete.
+
+ReviewedR016/R017requiresfullisolatedranktwoactualkernelandbothfullnormalmaps; winding alone isonlyoneingredient. Native64p+hdoesnotpayoriginalp; a1c exactWfailurestaysclosed. C093-C095 actualfullsourceandjointdegree positivearchitectureis reused, no3Dformulas/counterexampleimport, R001-R017preserved. Current C1maxwholegate/C2sub2globalbase/C3sub6waveaudit/U1sub7fixed-epsilonaudit/U3sub1canonicalauditaredistinct. Thisintegratedphysicalsourceproof isnotanothercanonicalresearchassignmentorU1copy.
+
+## Deliverable and limits
+
+ONEcompleteAUTHORstatement/proof withallinternallemmasactuallyproved/adopted, preciseexternal_refsandselfaudit; publishfullnativeGMandFULLtimestampedreport. No fact_submitwhileC1maxholdsturn. No theoremfragmentation orautomaticnextquestion. Ifrealincompatibilityappears, preservetheexactthreepiecesandidentifyfirstcarryinggap; do nothideitbehindconditionaladoption. Naturallyendafterwholeunit/reportfor mainreview/nextserializedgate.
+
+Prosefirst; any indispensablemathcomputationONLYpharoscomputeDEFAULT/computationwithframedquestion. Nohelper/newactor,otherproject/workerprivatememory,main/sharedstorehandedits,Goal/model/accountchangeoroutwardmessage/publication.

@@ -1,0 +1,2019 @@
+                                                  A high frequency boundary element method for
+                                                   scattering by a class of nonconvex obstacles
+                                                  S. N. Chandler-Wilde∗, D. P. Hewett∗†, S. Langdon∗, A. Twigger∗
+                                                                                November 7, 2021
+arXiv:1401.2817v1 [math.NA] 13 Jan 2014
+
+
+
+
+                                                                                      Abstract
+                                                      In this paper we propose and analyse a hybrid numerical-asymptotic boundary
+                                                  element method for the solution of problems of high frequency acoustic scattering
+                                                  by a class of sound-soft nonconvex polygons. The approximation space is enriched
+                                                  with carefully chosen oscillatory basis functions; these are selected via a study
+                                                  of the high frequency asymptotic behaviour of the solution. We demonstrate via
+                                                  a rigorous error analysis, supported by numerical examples, that to achieve any
+                                                  desired accuracy it is sufficient for the number of degrees of freedom to grow
+                                                  only in proportion to the logarithm of the frequency as the frequency increases,
+                                                  in contrast to the at least linear growth required by conventional methods. This
+                                                  appears to be the first such numerical analysis result for any problem of scattering
+                                                  by a nonconvex obstacle. Our analysis is based on new frequency-explicit bounds
+                                                  on the normal derivative of the solution on the boundary and on its analytic
+                                                  continuation into the complex plane.
+
+
+                                          1       Introduction
+                                          There has been considerable interest in recent years in the development of numerical
+                                          methods for time harmonic acoustic and electromagnetic scattering problems that can
+                                          efficiently resolve the scattered field at high frequencies. Standard finite or boundary
+                                          element methods, with piecewise polynomial approximation spaces, suffer from the re-
+                                          striction that a fixed number of degrees of freedom is required per wavelength in order
+                                          to represent the oscillatory solution, leading to excessive computational cost when the
+                                          scatterer is large compared to the wavelength.
+                                              A general methodology that has shown a great deal of promise is the so-called “hybrid
+                                          numerical-asymptotic” (HNA) approach, where the numerical approximation space is
+                                          enriched with oscillatory functions, chosen using partial knowledge of the high frequency
+                                          (short wavelength) asymptotic behaviour. We refer to [12] (and the very many references
+                                          therein) for a review of this fast-evolving field and its historical development. The HNA
+                                              ∗
+                                              Department of Mathematics and Statistics, University of Reading, Whiteknights PO Box 220,
+                                          Reading RG6 6AX, UK. This work was supported by EPSRC grant EP/F067798/1.
+                                            †
+                                              Current address: Mathematical Institute, University of Oxford, Radcliffe Observatory Quarter,
+                                          Woodstock Road, Oxford, OX2 6GG, UK. Email: hewett@maths.ox.ac.uk
+
+
+                                                                                           1
+approach is particularly attractive when employed within a boundary element method
+(BEM) framework, since knowledge of the high frequency asymptotics is required only
+on the boundary of the scatterer. In this setting one first reformulates the boundary
+value problem (defined precisely in §2) as a boundary integral equation, with frequency
+dependent solution V , and then seeks to approximate V using an ansatz of the form
+                                         M
+                                         X
+                V (x, k) ≈ V0 (x, k) +         Vm (x, k) exp(ikψm (x)),   x ∈ Γ,            (1)
+                                         m=1
+
+where k (the wavenumber) is proportional to the frequency of the incident wave, Γ is the
+boundary of the scatterer, V0 is a known (generally oscillatory) function (derived from
+the high frequency asymptotics), the phases ψm are chosen a-priori and the amplitudes
+Vm , m = 1, . . . , M , are approximated numerically. The key idea behind the HNA
+approach is that if V0 and ψm , m = 1, . . . , M , in (1) are chosen wisely, then Vm (·, k), m =
+1, . . . , M , will be much less oscillatory than V (·, k) and so can be better approximated
+by piecewise polynomials than V itself.
+     Indeed, whereas conventional BEMs for two-dimensional (2D) problems require the
+number of degrees of freedom to grow at least linearly with respect to frequency in
+order to maintain a prescribed level of accuracy as the frequency increases, HNA BEMs
+have been shown, for a range of problems, to require a significantly milder (often only
+logarithmic) growth in computational cost [12]. However, to date, the vast majority
+of HNA algorithms have been restricted to problems of scattering by single convex
+obstacles.
+     The aim of this paper is to show, via rigorous numerical analysis supported by nu-
+merical results, that HNA methods can be as effective for nonconvex scatterers as they
+are for convex scatterers. We propose and analyse a HNA BEM for a class of nonconvex
+polygons, using an ansatz of the form (1), with Vm , m = 1, . . . , M , approximated using
+an hp approximation space. The novelty of our analysis compared to most numerical
+analysis for scattering problems is that it is uniform with respect to both the discreti-
+sation and the frequency. On the one hand, our rigorous error estimates prove that,
+for fixed frequency, the method converges exponentially as the number of degrees of
+freedom is increased. On the other hand, they also show that to achieve any prescribed
+level of accuracy it is sufficient for the number of degrees of freedom to grow only log-
+arithmically with respect to frequency, as frequency increases. This is the same growth
+as that required by the scheme for convex polygons in [24]. But this is the first time,
+to our knowledge, that an algorithm has been proposed, for any configuration where
+multiple scattering is present, that provably maintains accuracy at high frequency with
+degrees of freedom growing only logarithmically with frequency.
+     The main difficulty in developing and analysing HNA methods for nonconvex scat-
+terers is that the high frequency asymptotic behaviour is significantly more complicated
+than in the convex case, because of the possibility of highly non-trivial multiple scat-
+tering and shadowing effects. Indeed, constructing a high-order uniform asymptotic
+solution for any given nonconvex obstacle, using, for example, the Geometrical Theory
+of Diffraction [25, 26, 6], is a formidable task in general (cf. e.g. [6, §7-§8]), and prov-
+ing rigorously the validity of high frequency asymptotic approximations is extremely
+challenging. Indeed, even for the simpler case of scattering by a convex polygon, while
+
+                                                  2
+there exist methodologies to construct asymptotic approximations (e.g. [6, 29]), the
+authors know of no rigorous theory which establishes the accuracy of such asymptotic
+approximations.
+     The HNA methodology proposed in this paper does not require knowledge of the
+full asymptotic solution. Rather, in order to design a HNA approximation space one
+needs only a representation of the form (1), with an explicit (and relatively simple)
+term V0 and explicit phases ψm , that captures the high frequency oscillations present in
+the solution. But to design HNA algorithms optimally, and prove their effectiveness by
+rigorous numerical analysis, one needs additionally to understand the regularity of the
+amplitudes Vm , m = 1, . . . , M , moreover obtaining bounds on these amplitudes that are
+explicit in their dependence on the wavenumber. This requires rigorous high frequency
+asymptotics which aims at coarser information than the full asymptotic solution. Results
+of this type are proved for the case of convex polygons in [14, 15, 24]; we emphasise that
+even for the considerably simpler case of scattering by convex polygons, the results of
+these papers are the only rigorous high frequency asymptotics known to the authors.
+Because of multiple scattering and shadowing effects, developing any sort of rigorous
+high frequency asymptotics for scattering by nonconvex polygons is a formidable task.
+The results of this kind needed to analyse our HNA algorithm form the largest section
+of the paper and are proved in §3 and §4 below.
+     At present our full analysis applies only to a particular class of nonconvex polygons,
+defined explicitly in §3. Essentially we assume: (i) an “orthogonality” condition, that
+each exterior angle smaller than π is a right-angle; (ii) a “visibility” condition, ensuring
+that each point on the boundary is only visible to at most three corners of the polygon
+(notably, this assumption avoids “trapping” domains as discussed, e.g., in [11, 5]). As
+will be discussed in detail in §3, these assumptions limit the possible complexity of
+the high frequency asymptotic behaviour, and hence the complexity of the ansatz (1).
+The reason for adopting them is that they make possible a full frequency-explicit best
+approximation error analysis of our HNA approximation space (even so, as we shall see,
+this requires significant new ideas compared to the convex case [24]). We believe though
+that the underlying principles behind our method apply much more generally, and in §8
+we give detailed suggestions as to how these assumptions could be relaxed to allow the
+development of both algorithms and analysis for more general nonconvex polygons.
+     An outline of the paper is as follows. We begin in §2 by stating the scattering
+problem and its boundary integral equation reformulation. In §3 we clarify the class
+of nonconvex polygons for which our analysis holds, and state the exact form of the
+ansatz (1) that we use. We then provide regularity estimates for those parts of the
+solution (Vm , m = 1, . . . , M ) that we will approximate numerically. These estimates,
+which take the form of k-explicit bounds on the analytic continuation of Vm , m =
+1, . . . , M , into the complex plane, constitute one of the main results of this paper, since
+they prove that Vm , m = 1, . . . , M , are not oscillatory, which is the key to achieving
+our goal of approximating the solution in an (almost) frequency independent way. The
+proof of these estimates occupies §4. We define our hp-approximation space in §5, and
+prove best approximation estimates based on the results obtained in §3-4. In §6 we
+describe our Galerkin method, combining the results of the earlier sections to derive
+rigorous k-explicit error estimates for our approximations to the boundary solution, the
+
+
+                                              3
+total field in the exterior domain and the far field pattern. In §7 we present numerical
+examples, demonstrating the efficiency and accuracy of our scheme, and in §8 we discuss
+extensions to more general geometries.
+    We end this section with some comments on the existing HNA literature. Of the few
+HNA methods previously proposed for nonconvex scatterers we note the algorithm for
+single smooth nonconvex scatterers outlined in [8, 9]. The numerical results presented
+in [8, 9] suggest good performance at high frequencies for certain scattering configura-
+tions; however, these results are not supported by a rigorous numerical analysis, and
+it is not clear how the number of degrees of freedom required to achieve a prescribed
+accuracy depends on either the frequency or the scatterer geometry. We also mention
+the preliminary work in [13], where an outline of some key steps of the algorithm de-
+scribed in this paper is presented without analysis. We remark also on the related case
+of multiple convex scatterers, which shares many of the difficulties associated with sin-
+gle nonconvex scatterers (multiple scattering, shadowing). The case of multiple smooth
+convex scatterers has been considered in [22, 20, 21, 3]. The key theme of that body
+of work is a decomposition of the multiple scattering problem into a series of scattering
+problems for single convex obstacles, with in each case the incident field consisting of
+the original incident field or previously scattered waves. Although this approach cannot
+be applied directly to the single nonconvex scatterers considered in this paper, it may,
+as we will discuss in §8, provide some insight into how to extend the ideas presented
+here to more general nonconvex scatterers.
+
+
+2    Problem statement and integral equation formu-
+     lation
+We consider the 2D problem of scattering of a time harmonic incident plane wave
+
+                          ui (x) := eikx·d ,       x = (x1 , x2 ) ∈ R2 ,               (2)
+
+with wavenumber k > 0 (proportional to frequency) and unit direction vector d, by
+a sound soft polygon. Let Ω denote the interior of the polygon, and D := R2 \Ω the
+unbounded exterior domain. The boundary value problem (BVP)      we study is: given
+                    i                                 2
+the incident field u , determine the total field u ∈ C (D) ∩ C D such that
+
+                                   ∆u + k 2 u = 0, in D,                               (3)
+                                   u = 0, on Γ := ∂Ω,                                  (4)
+
+and us := u − ui satisfies the Sommerfeld radiation condition (see, e.g., [12, (2.9)]). The
+unique solvability of this BVP is well known (see, e.g., [12, Theorem 2.12]). Standard
+arguments connecting formulations in classical function spaces to those in a Sobolev
+space setting (see, e.g., [17, Theorem 3.7] and [12, p. 107]) imply that if u satisfies the
+                               1
+above BVP then also u ∈ Hloc     (D). From standard elliptic regularity results, it follows
+                      ∞
+moreover that u is C up to the boundary of ∂D, excluding the corners of the polygon
+[12, Lemma 2.35].
+
+
+                                               4
+    The starting point of the boundary integral equation (BIE) formulation is that, if u
+satisfies the BVP then a form of Green’s representation theorem holds, namely
+                                  Z
+                            i                ∂u
+                  u(x) = u (x) − Φk (x, y) (y) ds(y),         x∈D                    (5)
+                                   Γ         ∂n
+                                                        (1)
+(see [14] and [12, (2.107)]), where Φk (x, y) := (i/4)H0 (k |x − y|) is the fundamental
+                    (1)
+solution for (3), Hν the Hankel function of the first kind of order ν, and ∂u/∂n is the
+normal derivative, with n the unit normal directed into D. We note that, as discussed
+in [14] and [12, Theorem 2.12], it holds that ∂u/∂n ∈ L2 (Γ). It is well known (see, e.g.,
+[12, §2]) that, starting from the representation formula (5), we can derive various BIEs
+for ∂u/∂n ∈ L2 (Γ), each taking the form
+                                            ∂u
+                                        A      = f,                                    (6)
+                                            ∂n
+where f ∈ L2 (Γ) and A : L2 (Γ) → L2 (Γ) is a bounded linear operator.
+  In the standard combined potential formulation (see [12, (2.114) and (2.69)]),
+                                         1
+                              A = Ak,η := I + Dk0 − iηSk ,                             (7)
+                                         2
+and f = ∂ui /∂n − iηui , where η ∈ R is a coupling parameter, I is the identity operator,
+and the single-layer potential operator Sk and the adjoint double-layer potential operator
+Dk0 are defined, for x ∈ Γ and ψ ∈ L2 (Γ), by
+                   Z                                      Z
+                                                 0            ∂Φk (x, y)
+       Sk ψ(x) := Φk (x, y)ψ(y) ds(y),        Dk ψ(x) :=                 ψ(y) ds(y).
+                    Γ                                       Γ  ∂n(x)
+From results in [18] for C 2 domains, and [14] and [12, Theorem 2.27] for general Lipschitz
+domains, Ak,η is invertible for k > 0, and hence (6) is uniquely solvable, provided
+η ∈ R\ {0}. Recent results ([11, (6.10)], [4, Theorem 2.11]), building on earlier work
+[27], suggest η = k is a good choice for large k, in that it approximately minimises the
+condition number of Ak,η and its boundary element discretization.
+    In an important recent theoretical development [31] a new formulation has been
+derived for the case when Ω is star-like. This takes the form (6) with
+                                                                     
+                                   1       0                   1
+              A = Ak := (x · n)      I + Dk + x · ∇Γ Sk +        − ik|x| Sk ,           (8)
+                                   2                           2
+the so-called “star-combined” operator (in which ∇Γ denotes surface gradient), and
+f (x) = x · ∇ui (x) + (1/2 − ik|x|)ui (x). From [31], for Ω Lipschitz and star-like with
+respect to the origin, Ak is invertible for all k > 0. The point of this new formulation,
+as shown in [31] and discussed below, is that Ak is coercive on L2 (Γ), moreover with a
+coercivity constant which is explicitly known and wavenumber independent.
+    For both formulations the following lemma holds provided Ω is Lipschitz and pro-
+vided |η| ≤ Ck in the standard formulation (we shall assume henceforth that this
+condition always holds). Here and for the remainder of this paper C > 0 denotes a
+constant whose value may change from one occurence to the next, but which is always
+independent of k, although it may (possibly) be dependent on Ω.
+
+                                              5
+Lemma 2.1 (Continuity). [11, Theorem 3.6], [31, Theorem 4.2] Assume that Ω is a
+bounded Lipschitz domain and k0 > 0. In the case A = Ak,η assume additionally that
+|η| ≤ Ck. Then for both A = Ak and A = Ak,η there exists a constant C0 > 0,
+independent of k, such that
+
+                             kAkL2 (Γ) ≤ C0 k 1/2 ,     k ≥ k0 .
+
+    Lemma 2.1 suggests at worst mild growth in kAkL2 (Γ) for both formulations as k
+increases. For the case A = Ak,η , with η proportional to k, it is shown in [11, 4] that
+kAkL2 (Γ) does grow proportionally to k 1/2 for a polygonal scatterer, i.e. for this case at
+least it is known that the bound is sharp.
+    The regularity results we derive in §3-§4, and the resulting best approximation error
+estimates in §5, will make use of the following assumption on the boundary solution,
+which, as will be discussed shortly, is known to hold in certain cases.
+Assumption 2.2 (proved in [24, Lemma 4.2] in the star-like Lipschitz case). There
+exist constants C1 > 0 and k1 > 0, independent of k, such that
+                               ∂u
+                                         ≤ C1 k,        k ≥ k1 .
+                               ∂n L2 (Γ)
+
+    The numerical analysis of our Galerkin method will be based on the following as-
+sumption on the boundary integral operator, which, as alluded to above, is also known
+to hold in certain cases.
+Assumption 2.3 (Coercivity). There exist constants C2 > 0 and k2 > 0, independent
+of k, such that (where h·, ·iL2 (Γ) denotes the inner product in L2 (Γ))
+
+                   hAψ, ψiL2 (Γ) ≥ C2 kψk2L2 (Γ) ,    ψ ∈ L2 (Γ) , k ≥ k2 .
+
+   If Assumption 2.3 holds, then by Lemma 2.1 and the Lax-Milgram lemma it follows
+that A is invertible; moreover that A−1 is uniformly bounded as k → ∞, with
+
+                              A−1 L2 (Γ) ≤ 1/C2 ,        k ≥ k2 .                       (9)
+
+In particular, since for either formulation there exists a k-independent constant C > 0
+such that kf kL2 (Γ) ≤ Ck, Assumption 2.2 then holds with k1 = k2 and C1 = C/C2 .
+Moreover, Assumption 2.3 guarantees that the linear system arising from any Galerkin
+approximation method for (6) is invertible, and, via Céa’s lemma, implies explicit error
+estimates for the Galerkin solution, as discussed in §6.
+    The main achievement of [31] is to show, via Morawetz-Ludwig identities, that, for
+the star-combined formulation A = Ak , Assumption 2.3 (and hence (9)) holds for any
+star-like Lipschitz Ω (including those star-like members of our class C of polygons defined
+below), and for all k2 > 0, moreover with the explicit constant
+                                      1
+                               C2 =     ess inf x∈Γ (x · n(x)).
+                                      2
+By contrast, for the standard formulation A = Ak,η , while (9) is known to hold for all
+star-like Lipschitz Ω and for all k2 > 0 (provided η is proportional to k) [16], Assumption
+
+                                              6
+                  d
+
+                MR                                              SB
+                DR
+
+
+
+                                                            d
+
+          (a)   Multiple           reflections.       (b)   Partial       illumination.
+          MR=multiply-reflected            ray,       SB=shadow boundary.
+          DR=diffracted-reflected ray.
+
+
+Figure 1: Plots of the real part of the total field for scattering of a plane wave by a
+sound-soft nonconvex polygon for two incidence directions d (exact dimensions are given
+in §7; the circle surrounding the scatterer is used for the computation of errors in the
+total field, see Figure 9).
+
+2.3 has only been proven to hold (for all k2 > 0) when the scatterer is circular [19, 31]
+and, for k2 sufficiently large, when the scatterer is a strictly convex C 3 domain with
+strictly positive curvature ([32] and [12, Theorem 5.25]). However, recent 2D numerical
+evidence, based on clever numerical computations of coercivity constants, suggests that
+Assumption 2.3 holds much more generally, in particular for all star-like obstacles, and
+also for “non-trapping” non-star-like polygons (hence for all members of the class of
+nonconvex polygons (defined in §3) we study in this paper) [5, Conjecture 6.2].
+
+
+3    High frequency asymptotics and regularity of so-
+     lutions
+Our goal is to derive a numerical method for the solution of the BIE (6) (and hence
+of the scattering problem (3)-(4)), whose performance does not deteriorate significantly
+as the wavenumber k increases, equivalently as the wavelength λ := 2π/k decreases.
+Specifically, we wish to avoid the requirement of conventional schemes for a fixed number
+of degrees of freedom per wavelength. To achieve this goal, our numerical method for
+solving (6) uses a HNA approximation space (defined explicitly in §5) adapted to the
+high frequency asymptotic behaviour of the solution ∂u/∂n on each of the sides of the
+polygon. For sound-soft convex polygons, this behaviour was determined in [24, 14]. A
+key contribution of this paper is to introduce new methods of argument which enable us
+to deduce precisely and rigorously this behaviour for a range of cases when the polygon
+is not convex.
+    As alluded to in §1, the main difficulty in developing HNA methods for nonconvex
+scatterers is that the high frequency asymptotic behaviour, knowledge of which is re-
+
+                                                  7
+quired for the choice of V0 and ψm in (1), is significantly more complicated than in the
+convex case. For polygonal scatterers in 2D two additional complexities are illustrated
+in Figure 1. First, multiply-reflected and diffracted-reflected rays can be present in the
+asymptotic solution, as in Figure 1(a). (These do not occur in the convex case, where all
+reflected rays propagate to infinity without further interaction with the scatterer.) We
+expect this to increase the number of terms required in the HNA ansatz (1). Second,
+there is the possibility of partial illumination of a side of the polygon by one of the ray
+fields in the asymptotic solution, as in Figure 1(b). To explain the significance of this
+effect, we note that in the schemes proposed for convex polygons in [14, 15, 24], the
+sides of the polygon are classified according to whether they are “illuminated” or “in
+shadow” with respect to the incident wave, with a different approximation space being
+used on the two types of side. In the nonconvex case, a side can be partially illuminated
+and partially in shadow, because of the shadowing effect of another part of the scat-
+terer, as for the vertical side in Figure 1(b). Across the shadow boundary between the
+illuminated and shadow regions the solution varies smoothly, but increasingly rapidly
+as the frequency increases, approaching the jump discontinuity predicted by the clas-
+sical “geometrical optics” approximation in the limit of infinite frequency. This rapid
+variation must be correctly captured by the HNA ansatz (1).
+    To restrict the complexity of the asymptotic behaviour that can arise, and to allow a
+full numerical analysis of our HNA method, we will focus our attention on the following
+particular class of polygons.
+Definition 3.1. Let C denote the class of all polygons Ω ⊂ R2 for which the following
+two conditions are satisfied:
+ (i) “Orthogonality”: Each external angle is either greater than π or equal to π/2.
+
+ (ii) “Visibility”: For each external angle equal to π/2, if Ω is rotated into the config-
+      uration in Figure 2(a), then Ω is contained entirely in the region bounded by the
+      sides Γnc and Γ0nc and the two dotted lines.
+
+
+                                                                        C
+                                                                                 C
+                                          NC                   NC
+                  Γ0nc                                                      NC
+                                        NC                          Ω
+                Γnc                                  C         NC
+                                                 Ω                          NC
+                                                           C
+                            Ω              C
+                                                                    C
+                      (a)               (b) Star-like.      (c) Non-star-like.
+
+
+
+Figure 2: (a) Illustration of condition 2 in Definition 3.1; (b)-(c) examples of polygonal
+scatterers in the class C, with convex (C) and nonconvex (NC) sides labelled.
+
+   For a polygon in the class C we define two types of side: if the external angles at the
+endpoints of the side are both greater than π then we say that it is a “convex” side; if
+
+                                             8
+one is equal to π/2 then we say that it is a “nonconvex” side; note that nonconvex sides
+come in pairs. We say that a convex side is illuminated by the incident wave if d · n < 0
+on the side, and is in shadow if d · n ≥ 0.
+    In Figure 2(b)-(c) we show two examples of members of the class C, one star-like
+and one non-star-like. Of course, C represents only a small subset of the set of all
+nonconvex polygons; in §8 we provide detailed suggestions as to how the design of our
+HNA approximation space, and our rigorous analysis, might be generalised to polygons
+outside this class.
+    Our approach to tackling the issues of multiple reflections and partial illumination
+described above is to follow the spirit of high frequency asymptotic methods such as the
+Geometrical Theory of Diffraction [6], and consider simple “canonical problems” which
+encapsulate the behaviour in question. This is consistent with the approach taken for
+the convex polygon case in [24, 14], where the reflection of the incident wave by the
+illuminated sides is treated by considering the canonical problem of reflection by a half-
+plane (cf. [14, pp. 621-622]). For nonconvex polygons in the class C, the canonical
+problem associated with multiple reflections is that of scattering in a quarter-plane.
+The canonical problem associated with partial illumination is that of diffraction by a
+wedge (equivalently, as we shall see, diffraction by a knife edge). We shall now show how
+consideration of these canonical problems allows us to choose V0 and ψm appropriately
+in (1) so that Vm , m = 1, . . . , M , are non-oscillatory.
+
+3.1    Behaviour on convex sides
+We first consider the behaviour on a typical convex side, which we denote Γc . As
+illustrated in Figure 3, P± will denote the endpoints of Γc , and ω ± ∈ (π, 2π) the corre-
+sponding exterior angles. A point x on Γc is given in terms of the arc length s measured
+from P+ by x(s) = P+ + (s/Lc )(P− − P+ ) for s ∈ [0, Lc ], where Lc = |P− − P+ | is the
+length of Γc . The analysis for convex polygons in [24, 14] carries over virtually verbatim
+to this case. Precisely, arguing as in [24, §3] gives:
+Theorem 3.2. On a convex side Γc ,
+                     ∂u
+                        (x(s)) = Ψ(x(s)) + v + (s)eiks + v − (Lc − s)e−iks ,              (10)
+                     ∂n
+for s ∈ [0, Lc ], where
+ (i) Ψ := 2∂ui /∂n if Γc is illuminated and Ψ := 0 otherwise;
+ (ii) the functions v ± (s) are analytic in the right half-plane Re [s] > 0; further, for every
+      k0 > 0 we have
+                              (                 ±
+                    ±           CM (u)k|ks|−δ , 0 < |s| ≤ 1/k,
+                  |v (s)| ≤                                             Re [s] > 0,        (11)
+                                CM (u)k|ks|−1/2 , |s| > 1/k,
+      for k ≥ k0 , where δ ± := 1 − π/ω ± ∈ (0, 1/2),
+                                        M (u) := sup |u(x)|,                              (12)
+                                                   x∈D
+
+      and the constant C > 0 depends only on Ω and k0 .
+
+                                               9
+                             H
+                                 ω−       −
+                                                                 ω+
+                                      P       x Γc       P   +
+
+                            γ−                       s                γ+
+                                                Ω
+
+
+                     Figure 3: Geometry of a typical convex side Γc .
+
+Proof. Follows similar arguments to those used in [24, 14]. We merely summarise the
+key steps in the proof here, in order to motivate the arguments used in the (more
+complicated) proof of the analogous result for the nonconvex sides (Theorem 3.6 below).
+The key first step is to apply Green’s representation theorem in the half plane H ⊂ D
+whose boundary extends Γc (cf. Figure 3). The Dirichlet Green’s function for H is
+known explicitly by the method of images in terms of the fundamental solution Φk .
+This gives ∂u/∂n on Γc as a leading order term, plus the sum of two integrals over the
+contours γ ± of Figure 3. The integrand in the integral over γ ± contains u restricted
+to γ ± as a factor, and the integrals over γ + and γ − correspond to the diffracted fields
+emanating from the corners P+ and P− , respectively. This motivates extracting out as
+factors the respective phases eiks and e−iks , leaving the factors v + (s) and v − (Lc − s) in
+(10). Finally, using analyticity properties of the Hankel function that appears in the
+definition of Φk , it can be shown that the functions v ± (s) can be analytically continued
+into the complex plane where they satisfy the bounds (11) (see [24, Theorem 3.2]).
+
+Remark 3.3. The dependence of M (u) on the wavenumber k is not yet fully understood.
+In [24, Theorem 4.3] it is shown that M (u) = O(k 1/2 log1/2 k) as k → ∞, uniformly with
+respect to the angle of incidence, when Ω is a star-like polygon. However, it is plausible,
+and consistent with the numerical results in §7, that in fact M (u) = O (1) as k → ∞ in
+this case, and indeed for the whole class C.
+
+Remark 3.4. The representation (10) can be interpreted in terms of high frequency
+asymptotics as follows. The first term, Ψ (corresponding to V0 in (1)), is the geomet-
+rical optics approximation to ∂u/∂n, representing the contribution of the incident and
+reflected rays (where they are present). (Using this approximation alone in the represen-
+tation (5) gives the “physical optics” approximation of u in D.) The second and third
+terms in (10) represent the combined contribution of all the diffracted rays emanating
+from the corners P+ and P− , respectively (including those multiply-diffracted rays which
+have travelled arbitrarily many times around the boundary).
+
+3.2    Behaviour on nonconvex sides
+We now consider the typical behaviour on a nonconvex side, which we denote Γnc . As
+illustrated in Figure 4(a), P and Q will denote the endpoints of Γnc , and R and Q
+the endpoints of the adjoining nonconvex side, which we denote Γ0nc . We let Lnc and
+L0nc denote the lengths of Γnc and Γ0nc , respectively, and we denote the exterior angle
+at P by ω. A point x on Γnc is then given in terms of the arc length s measured from
+Q by x(s) = Q + (s/Lnc )(P − Q) for s ∈ [0, Lnc ]. We also introduce local Cartesian
+
+                                                10
+                                   γ0
+                                        x2              ui                              ui
+                Q              θ                                   θ
+                                                   d                                d
+                                   R         x1                        R
+                                         α                                 α
+                             r                                    r
+                                 Γ0nc
+                      P x Γnc                     P0          x
+            γ
+                    ω      s Q
+                                             Ω
+
+                    (a) Local coordinates on Γnc             (b) Diffraction by a knife edge
+
+                    Figure 4: Geometry of a typical nonconvex side Γnc .
+
+
+coordinates x = (x1 , x2 ) and polar coordinates (r, θ) (both with the origin at R), as
+defined in Figure 4(a). We note that any nonconvex side can be transformed to this
+configuration by a rotation and a reflection of Ω.
+    We expect the high frequency asymptotic behaviour of ∂u/∂n on Γnc to involve:
+diffracted waves from the corners P and R; reflection by the side Γ0nc ; and, depending
+on the direction of incidence, illumination (partial or otherwise). One might expect the
+leading order behaviour on Γnc to be given by the canonical solution for diffraction of
+ui by the infinite wedge formed by extending the two sides emanating from R towards
+the bottom right of Figure 4(a). In fact, it is sufficient to consider a simpler canonical
+solution, namely that for diffraction of ui by the infinite knife edge formed by extending
+the side Γ0nc towards the bottom of Figure 4(a), as illustrated in Figure 4(b). This
+is because, on Γnc , the difference between these two canonical solutions is, in the √high
+                                                                                  ikr
+frequency regime (kr → ∞), a circular wave emanating from R of the form d(θ)e / kr,
+where the angle-dependent amplitude d(θ) varies slowly across the incident/reflected
+shadow boundaries [28].
+Lemma 3.5 ([7, §8.2]). Let (r, θ) be polar coordinates with r ∈ [0, ∞) and θ ∈ [0, 2π).
+Let ud denote the solution to the problem of diffraction of the plane wave ui = eikx·d by
+the infinite knife edge {(r, 0) : r ∈ [0, ∞)} with Dirichlet boundary conditions. If θ = α
+is the direction from which the incident wave arrives (as in Figure 4(b)), then
+                           ud (r, θ, α) = E(r, θ − α) − E(r, θ + α),
+                                  √
+where E(r, ψ) = e−ikr cos ψ Fr(− 2kr√cos(ψ/2)),
+                                              R ∞ iz2 and Fr is a Fresnel integral, defined as the
+                                 −iπ/4
+improper integral Fr(µ) = (e            / π) µ e dz. We note that E(r, ψ) is 4π-periodic
+in ψ, and, by standard properties of Fr (cf. e.g. [1, §7]),
+            (
+                             ˜ √   eikr
+              e−ikr cos ψ + d(ψ)                  1
+                                                    
+                                     kr
+                                         1  + O  kr
+                                                       , ψ ∈ [(4n + 1)π + δ, (4n + 3)π − δ],
+  E(r, ψ) ∼          ikr
+               ˜ √ 1+O
+              d(ψ)  e                1
+                                          ,              ψ ∈ [(4n − 1)π + δ, (4n + 1)π − δ],
+                        kr              kr
+                                     √
+                    ˜
+as kr → ∞, where d(ψ)    = −eiπ/4 /(2 2π cos (ψ/2)), n ∈ Z, 0 < δ < π is arbitrary
+and the approximations hold uniformly in ψ in the stated intervals. The term e−ikr cos ψ
+
+                                                       11
+                                                                  ˜ √  eikr
+represents a plane wave propagating from the direction ψ = 0, and d(ψ)   kr
+                                                                            represents
+                                                         ˜
+a circular wave emanating from r = 0 with directionality d(ψ).
+
+    The key result that we require for the design of our approximation space is the
+following theorem, which we prove in §4.
+
+Theorem 3.6. Suppose that Assumption 2.3 holds. Then, on a nonconvex side Γnc ,
+           ∂u
+              (x(s)) = Ψ(x(s)) + v + (Lnc + s)eiks + v − (Lnc − s)e−iks + v(s)eikr ,     (13)
+           ∂n
+                                   p
+for s ∈ [0, Lnc ], where r = r(s) = s2 + L02nc and
+
+ (i) Ψ := 2∂ud /∂n if π/2 ≤ α ≤ 3π/2, and Ψ := 0 otherwise;
+
+ (ii) the functions v ± (s) are analytic in Re [s] > 0; further, for every k0 > 0 they satisfy
+      the bounds (11) for k ≥ k0 , with δ ± = 1 − π/ω ∈ (0, 1/2) and C > 0 depending
+      only on Ω and k0 ;
+
+(iii) the function v(s) is analytic in the k-independent complex neighbourhood Dε :=
+      {s ∈ C : dist(s, [0, Lnc ]) < ε} of [0, Lnc ], where
+                                                         √
+                                          ε := L0nc /(32 2 );                   (14)
+
+     further, where k1 and C1 are the constants from Assumption 2.2,
+
+                        |v(s)| ≤ CC1 k log1/2 (2 + k),     s ∈ Dε , k ≥ k1 ,             (15)
+
+     where C > 0 depends only on Ω and k1 .
+
+Remark 3.7. The representation (13) can be interpreted in terms of high frequency
+asymptotics as follows. The first term, Ψ, represents a uniform approximation to the
+leading order high frequency behaviour of ∂u/∂n on Γnc , in the form of a modified geo-
+metrical optics approximation; depending on the value of α, this includes contributions
+from the incident wave (via E(r, θ − α)), and the reflection of the incident wave in Γ0nc
+(via E(r, θ + α)), with the jump discontinuties of the geometrical optics approximation
+smoothed by the use of Fresnel integrals. The final term represents the contribution due
+to diffracted rays emanating from the corner R, and also compensates for use of the knife
+edge canonical solution in Ψ rather than the wedge canonical solution (cf. the discussion
+before Lemma 3.5). The third term represents the contribution due to diffracted rays
+emanating from the corner P, and the second term represents the contribution due to
+“diffracted-reflected” rays emanating from the corner P and being reflected at Q. These
+rays can be thought of as emanating from a non-physical “image corner” P0 (cf. Figure
+4(a)), obtained by the reflection of P in Γ0nc . (Hence, while the third term is singular at
+P, the second term is not singular at either P or Q.)
+
+
+
+
+                                              12
+4     Proof of Theorem 3.6
+We begin by outlining the structure of the proof of Theorem 3.6. We adopt a similar
+methodology to that used in the proof of the corresponding result for convex sides,
+Theorem 3.2, although significant modifications and new ideas are needed to deal with
+the nonconvex geometry. We begin (in Lemma 4.1) by applying Green’s representation
+theorem in the quarter plane Q whose boundary extends the sides Γnc and Γ0nc , as
+illustrated in Figure 4(a). The Dirichlet Green’s function for this domain is known
+explicitly (see (16)) by the method of images. (This simple representation for the Green’s
+function simplifies the calculations throughout this section; it is this which motivates
+the requirement in Definition 3.1 that the exterior angles less than π are exactly π/2.)
+This gives ∂u/∂n on Γnc as a leading order term, plus the sum of integrals over the
+contours γ and γ 0 of Figure 4(a); these integrals contain u restricted to γ or γ 0 as a
+factor (see (22)).
+      We expect the integral over γ to correspond to the field diffracted at P, and its
+subsequent reflection at Q. In fact, this integral can be analysed exactly as for a convex
+side, and gives rise to the terms v + (Lnc + s)eiks and v − (Lnc − s)e−iks in the representa-
+tion (13). The analysis of the integral over γ 0 , which gives rise to the remaining terms
+in (13), corresponding to the field diffracted at R, is considerably more complicated.
+      To analyse the integral over γ 0 we split it further, using the fact that u = ui + us .
+We consider the contribution from us in Lemma 4.3 (proved in §4.1), where we extract
+the expected phase eikr and show that the remaining factor W s (s) can be analytically
+continued into the complex plane. This is the most technical part of the proof. First we
+substitute for us using the representation theorem (5), which gives, after an application
+of Fubini’s theorem, the representation (26) as an integral around Γ involving ∂u/∂n.
+The next task is to show that K(·, z) in the integrand, given as the integral (27) along
+γ 0 , has an analytic continuation into a (z- and k-independent) neighbourhood of [0, Lnc ],
+and to bound K(·, z) in this neighbourhood for z ∈ Γ (Lemma 4.5). To achieve this aim
+it is convenient first to show that one can deform the contour of integration γ 0 in (27)
+to a contour on which the integrand decays exponentially, obtaining the representation
+(37). To show these results we require auxiliary results, Lemmas 4.4, 4.6, and 4.7. In a
+final step we bound W s (s) in the complex plane via the application (48) of the Cauchy-
+Schwarz inequality, bounding k∂u/∂nkL2 (Γ) using Assumption 2.2. (It is precisely at
+this point where Assumption 2.2 is needed.)
+      We consider the contribution from ui in Lemma 4.2 (proved in §4.2), where we ap-
+ply a similar (but simpler) approach, making use of the tools developed in the proof
+of Lemma 4.3. There is one complication: when α ∈ (π/2, 3π/2), in which case Γnc is
+partially (or fully) illuminated by the incident wave, we first have to subtract off the
+canonical solution ud from ui . The analysis is completed by applying Green’s represen-
+tation theorem for ud in the half-plane x1 < 0 (Proposition 4.8).
+      We thus begin our proof of Theorem 3.6 by deriving a representation formula for
+u in the quarter-plane whose boundary contains the sides Γ0nc and Γnc . Let γ :=
+{(x1 , −L0nc ) : x1 < −Lnc } and γ 0 := {(0, x2 ) : x2 > 0} denote the extensions of Γnc and
+Γ0nc , respectively (see Figure 4(a)). Then ∂Q := γ ∪ Γnc ∪ Γ0nc ∪ γ 0 is the boundary of the
+quarter-plane Q := {(x1 , x2 ) : x1 < 0, x2 > −L0nc } whose Dirichlet Green’s function is,
+
+
+                                             13
+by the method of images,
+
+                 Gk (x, y) := Φk (x, y) − Φk (x, y∗ ) − Φk (x, y0 ) + Φk (x, y∗0 ),        (16)
+
+where ∗ and 0 are operations of reflection in the lines γ ∪Γnc and Γ0nc ∪γ 0 , respectively. For
+reference, the incident wave and its reflections in the extensions of these lines (assuming
+a sound-soft boundary condition (4)) are given explicitly by
+
+                       ui (x) = exp (ik(−x1 sin α + x2 cos α)),
+                    (ui )∗ (x) = − exp (ik(−x1 sin α − (x2 + 2L0nc ) cos α)),
+                     (ui )0 (x) = − exp (ik(x1 sin α + x2 cos α)),
+                    (ui )∗0 (x) = exp (ik(x1 sin α − (x2 + 2L0nc ) cos α)).
+
+We also recall that n is the unit normal directed into D, i.e. into the interior of Q.
+  We then have the following representation formulae:
+Lemma 4.1. (i)           s
+                                Z
+                                     ∂Gk (x, y) s
+                        u (x) =                u (y) ds(y),      x ∈ Q;                (17)
+                                  ∂Q  ∂n(y)
+
+ (ii)                  i
+                                         Z
+                                               ∂Gk (x, y) i
+                     u (x) = Ψ1 (x) +                    u (y) ds(y),         x ∈ Q,       (18)
+                                            ∂Q  ∂n(y)
+        where, for π ≤ α ≤ 3π/2,
+
+              Ψ1 (x) := ui (x) + (ui )∗ (x) + (ui )0 (x) + (ui )∗0 (x)
+                      = 4 exp(−ikL0nc cos α) sin (kx1 sin α) sin (k(x2 + L0nc ) cos α) ,
+
+        while Ψ1 (x) := 0, otherwise;
+(iii)                                   Z
+                                               ∂Gk (x, y)
+                     u(x) = Ψ1 (x) +                      u(y) ds(y),         x ∈ Q.
+                                         γ∪γ 0  ∂n(y)
+Proof. (i) For R > 0 define QR := {y ∈ Q : |y| < R}, with boundary ∂QR . By Green’s
+theorem and Green’s representation theorem [12, Theorems 2.19, 2.20],
+                                                  ∂us
+               Z                                        
+       s              ∂Gk (x, y) s
+      u (x) =                   u (y) − Gk (x, y)     (y) ds(y),  x ∈ QR ,     (19)
+                ∂QR    ∂n(y)                      ∂n
+where the normal n is directed into the interior of QR . Then, since Gk (x, y) = 0 on ∂Q
+and both Gk (x, ·) and us satisfy the Sommerfeld radiation condition, (17) is obtained
+from (19) by taking the limit R → ∞ (see, e.g., [18, Theorem 3.3]).
+    (ii) For R > 0 √define xR := −Rd = R(sin α, − cos α), and uiR (x) := CR Φk (x, xR ),
+where CR := e−iπ/4 8πkRe−ikR . Note that, for fixed R, uiR (x) satisfies the Sommerfeld
+radiation condition as |x| → ∞, but, for fixed x, uiR (x) → ui (x) as R → ∞. If
+α 6∈ [π, 3π/2], then uiR (x) is regular in Q, and, arguing as in part (i),
+                                 Z
+                       i             ∂Gk (x, y) i
+                     uR (x) =                  u (y) ds(y),      x ∈ Q.              (20)
+                                  ∂Q   ∂n(y) R
+
+                                                 14
+If α ∈ (π, 3π/2), uiR (x) is singular at x = xR ∈ Q, and (20) must be modified to
+                                 Z
+        i                             ∂Gk (x, y) i
+      uR (x) = CR Gk (x, xR ) +                 u (y) ds(y),   x ∈ Q, x 6= xR .              (21)
+                                   ∂Q   ∂n(y) R
+By the dominated convergence theorem, formula (18) is then obtained by letting R → ∞
+in (20) and (21), since, for fixed x, CR Gk (x, xR ) tends to ui (x) + (ui )∗ (x) + (ui )0 (x) +
+(ui )∗0 (x) as R → ∞. The result for α = π and 3π/2 follows by taking the limits α → π
+and α → 3π/2 in (18).
+     (iii) This is a trivial consequence of (i) and (ii) and the fact that u = 0 on Γ.
+   As a consequence of Lemma 4.1(iii) we have that
+                                      ∂ 2 Gk (x, y)
+                               Z
+            ∂u       ∂Ψ1
+               (x) =     (x) +                      u(y) ds(y),           x ∈ Γnc .          (22)
+            ∂n       ∂n         γ∪γ 0 ∂n(x)∂n(y)
+
+Theorem 3.6 follows from a careful analysis of the integral in (22). The terms v + (Lnc +
+s)eiks and v − (Lnc − s)e−iks in the representation (13) arise from the integral over γ.
+Indeed, noting that
+             ∂ 2 Gk (x, y)     ∂ 2 Φk (x, y)    ∂ 2 Φk (x, y0 )
+                           =2                −2                 ,   x ∈ Γnc , y ∈ γ,
+             ∂n(x)∂n(y)       ∂n(x)∂n(y)        ∂n(x)∂n(y)
+where y0 := (−y1 , y2 ), we find that, for x ∈ Γnc ,
+   ∂ 2 Gk (x, y)                     ∂ 2 Φk (x, y)                     ∂ 2 Φk (x, y)
+Z                                Z                                Z
+                 u(y) ds(y) = 2                    u(y) ds(y) − 2                    u(y0 ) ds(y),
+ γ ∂n(x)∂n(y)                     γ ∂n(x)∂n(y)                     γ̃ ∂n(x)∂n(y)
+                                                                                              (23)
+with γ̃ := {(x1 , −L0nc ) : x1 > Lnc }. This expression is very similar to that encountered
+in the derivation of the regularity results on a convex side. Indeed, arguing almost
+exactly as in [24, §3] (and see also [14, §3]), it can be shown from (23) that
+         ∂ 2 Gk (x, y)
+     Z
+                       u(y) ds(y) = v − (Lnc − s)e−iks + v + (Lnc + s)eiks , x(s) ∈ Γnc ,
+       γ ∂n(x)∂n(y)
+where v ± (s) are analytic in Re [s] > 0, where they satisfy the bounds (11) with δ ± =
+1 − π/ω. This is the assertion in paragraph (ii) of Theorem 3.6.
+   We now consider the integral over γ 0 in (22). Noting that
+                    ∂ 2 Gk (x, y)      ∂ 2 Φk (x, y)
+                                  = −4               ,     x ∈ Γnc , y ∈ γ 0 ,
+                    ∂n(x)∂n(y)            ∂x2 ∂y1
+and using the decomposition u = ui + us , we have, for x ∈ Γnc , that
+     ∂ 2 Gk (x, y)                     ∂ 2 Φk (x, y) i                  ∂ 2 Φk (x, y) s
+Z                                  Z                                Z
+                   u(y) ds(y) = −4                  u (y) ds(y) − 4                  u (y) ds(y).
+ γ 0 ∂n(x)∂n(y)                     γ0    ∂x2 ∂y1                    γ0    ∂x2 ∂y1
+                                                                                            (24)
+The assertions in paragraphs (i) and (iii) of Theorem 3.6 then follow from (22), (24)
+and Lemmas 4.2 and 4.3 below.
+
+                                               15
+Lemma 4.2. For x = (−s, −L0nc ) ∈ Γnc ,
+                 ∂ 2 Φk (x, y) i
+             Z
+                                                   ∂Ψ1
+          −4                  u (y) ds(y) = Ψ(x) −     (x) + eikr W i (s),
+              γ0    ∂x2 ∂y1                        ∂n
+
+where W i (s) is analytic in Dε , with ε given by (14); further, for every k0 > 0,
+
+                            W i (s) ≤ Ck 1/2 ,        s ∈ Dε , k ≥ k0 ,
+
+where C > 0 depends only on Ω and k0 .
+Lemma 4.3. If Assumption 2.2 holds, then, for x = (−s, −L0nc ) ∈ Γnc ,
+                           ∂ 2 Φk (x, y) s
+                      Z
+                  −4                    u (y) ds(y) = eikr W s (s),
+                       γ 0    ∂x 2 ∂y 1
+
+where W s (s) is analytic in Dε , with ε given by (14); further,
+
+                    |W s (s)| ≤ CC1 k log1/2 (2 + k),        s ∈ Dε , k ≥ k1 ,               (25)
+
+where k1 and C1 are as in Assumption 2.2 and C > 0 depends only on Ω and k1 .
+   We begin by proving Lemma 4.3. Some of the intermediate results derived in this
+proof will be used again in the proof of Lemma 4.2.
+
+4.1    Proof of Lemma 4.3
+                                               p
+For x = (−s, −L0nc ) ∈ Γnc we have r = r(s) = s2 + L02  nc . Thus, to prove Lemma 4.3
+we have to show that
+                                              Z ∂ 2 Φ (x, y)
+                                                       k
+               s
+                                   p
+                                      2
+             W (s) := −4 exp −ik s + Lnc   02                  us (y) ds(y)
+                                                 γ0  ∂x2 ∂y1
+
+is analytic in Dε , satisfying the bound (25). Substituting for us using (5), and switching
+the order of integration, justified by Fubini’s theorem, gives
+                                       Z
+                                 s                ∂u
+                               W (s) = K(s, z) (z) ds(z),                              (26)
+                                         Γ        ∂n
+where, for s ∈ R and z ∈ Γ,
+                                 Z ∞ ∂ 2 Φ ((−s, −L0 ), (0, y ))
+                                            k                  2
+                        p                             nc
+                            2
+  K(s, z) := 4 exp −ik s + Lnc02                                   Φk ((0, y2 ), z) dy2 ,
+                                    0           ∂x 2 ∂y 1
+                                                                                       (27)
+
+and, by the recurrence and differentiation formulae for Hankel functions [1, §10.6],
+                                              q                     
+                                      i (1)
+                   Φk ((0, y2 ), z) = H0         k z12 + (y2 − z2 )2 ,
+                                      4
+     ∂ 2 Φk ((−s, −L0nc ), (0, y2 ))       ik 2 s(L0nc + y2 )    (1)
+                                                                      p                
+                                                                          2 + (L0 + y )2 .
+                                     =−                        H      k s            2
+               ∂x2 ∂y1                  4 (s2 + (L0nc + y2 )2 ) 2               nc
+
+
+
+                                                 16
+                     (1)
+We recall that Hn (z) is analytic in |z| > 0, | arg(z)| < π. To derive bounds on K(s, z)
+                                    (1)
+we need bounds on Hn∗ (z) := e−iz Hn (z). From [1, §10.2(ii), §10.17.5] it follows that,
+for some constant C > 0,
+
+                           |H0∗ (z)| ≤ C|z|−1/2 ,      |z| > 0, | arg(z)| ≤ π/2                         (28)
+
+and that, for every c > 0 there exists C > 0 such that
+
+                           |H2∗ (z)| ≤ C|z|−1/2 ,      |z| > c, | arg(z)| ≤ π/2.                        (29)
+
+    Note that, for s ∈ R and z ∈ Γ,
+                                   Z ∞
+                         K(s, z) =     eikφ(s,y2 ,z) Sk (s, y2 , z) dy2 ,                               (30)
+                                              0
+
+where φ(s, y2 , z) := χ(s, L0nc , y2 ) − χ(s, L0nc , 0) + χ(z1 , −z2 , y2 ) and
+
+                                 k 2 s(L0nc + y2 )
+          Sk (s, y2 , z) := −                       H ∗ (kχ(s, L0nc , y2 )) H0∗ (kχ(z1 , −z2 , y2 )),
+                                4(χ(s, L0nc , y2 ))2 2
+                  p
+with χ(a, b, c) :=  a2 + (b + c)2 . We now state some elementary properties of χ.
+                                                                p
+Lemma 4.4. Let a, b ∈ R and c ∈ C, and let χ(a, b, c) := a2 + (b + c)2 , taking the
+principal value square root. Then χ(a, b, c) is analytic in Re [c] > −b, with
+
+                 Re [χ(a, b, c)] ≥ Re [c] + b > 0,                                                      (31)
+                 Im [χ(a, b, c)] ≥ 0,                                       if Im [c] ≥ 0.              (32)
+
+In particular, for b > 0 and t ≥ 0,
+                                                            √
+                                                         a2 + b 2 + t
+                                  Re χ(a, b, teiπ/4 ) ≥
+                                                    
+                                                                      ,                                 (33)
+                                                             2
+                                                            bt
+                                  Im χ(a, b, teiπ/4 ) ≥ √ √
+                                                    
+                                                                     .                                  (34)
+                                                         2 a2 + b 2
+Proof. Write c = cr + ici where cr > −b, ci ∈ R. Then a2 + (b + c)2 = ξ + iη, where
+ξ := a2 + (b + cr )2 − c2i , η := 2ci (b + cr ). If cr > −b then η 6= 0, unless ci = 0, in which
+case ξ > 0. So χ(a, b, c) is analytic in Re [c] > −b with
+                                              s
+                                                 ξ + (ξ 2 + η 2 )1/2
+                      Re [χ(a, b, c)] =                              > 0,                   (35)
+                                                          2
+                                                       s
+                                                          −ξ + (ξ 2 + η 2 )1/2
+                      Im [χ(a, b, c)] = sgn(ci )                               ,            (36)
+                                                                    2
+                                                                                         q
+                                                                                                            2
+which gives (32). Writing 2Re [χ(a, b, c)]2 = 2(b+cr )2 +µ1 , where we define µ1 := (a2 − c2i + (b + cr )2 ) +
+                                                  2                                             2
+and noting that (a2 − c2i + (b + cr )2 ) + 4c2i (b + cr )2 − (a2 − c2i − (b + cr )2 ) = 4a2 (b +
+cr )2 ≥ 0, it follows that µ1 ≥ 0, and hence (31) holds.
+
+                                                      17
+                                                     √                       √
+     When c = teiπ/4 with t ≥ 0, we have ξ = a2 +b2 + 2bt ≥ a2 +b2 and η = t( 2b+t) ≥
+t2 , and (33) follows from (35). Also, by (36),
+                                                        2
+                         2(a2 + b2 ) Im χ(a, b, teiπ/4 ) = b2 t2 + µ2 ,
+                                       
+
+                                                    p
+where µ2 := −(b2 t2 + (a2 + b2 )ξ) + (a2 + b2 ) ξ 2 + η 2 . One can check that
+                                                           √                            
+ (a2 + b2 )2 (ξ 2 + η 2 ) − (b2 t2 + (a2 + b2 )ξ)2 = t3 a2 2 2 b(a2 + b2 ) + (a2 + 2b2 )t ≥ 0,
+
+from which we deduce that µ2 ≥ 0, from which (34) follows.
+    In order to prove Lemma 4.3 we must consider the analytic continuation of K(s, z)
+into the complex s-plane. But before complexifying s it is helpful to modify the represen-
+tation (30) by deforming the contour of integration off the real line. From (30) it follows
+from Cauchy’s theorem that, for s ∈ R and z ∈ Γ, where f (w) := eikφ(s,w,z) Sk (s, w, z)
+and γ ∗ := {w = teiπ/4 : t ≥ 0},
+                        Z                    Z ∞
+                                        iπ/4              iπ/4
+             K(s, z) =      f (w) dw = e         eikφ(s,te ,z) Sk (s, teiπ/4 , z) dt.  (37)
+                          γ∗                    0
+
+This application of Cauchy’s theorem is valid since, by Lemma 4.4, f (w) is analytic
+in Re [w] > 0; further, Im [φ(s, w, z)] ≥ 0, so that |eikφ(s,w,z) | ≤ 1, if Re [w] > 0 and
+Im [w] ≥ 0; moreover, the bounds (31), (28), and (29) imply that
+
+    Sk (s, w, z) = O |w|−1/2 , as |w| → 0, Sk (s, w, z) = O |w|−2 , as |w| → ∞,
+                                                                      
+
+
+uniformly in arg(w), for 0 ≤ arg(w) ≤ π/4.
+   Having established the validity of the representation (37) for s ∈ R, we now show
+that this same formula represents the analytic continuation of K(s, z).
+
+Lemma 4.5. For z ∈ Γ, K(s, z), defined by (37), is analytic as a function of s in Dε ,
+with ε given by (14). Further, for every k0 > 0,
+
+                    |K(s, z)| ≤ Ck 1/2 ζ(z),        s ∈ Dε , k ≥ k0 , z ∈ Γ,               (38)
+
+where C > 0 depends only on Ω and k0 , and
+                                (
+                                 1,            0 < k |z| < 1,
+                        ζ(z) :=         −1/2
+                                 (k |z|)     , k |z| ≥ 1.
+
+   The proof of Lemma 4.5 is based on the following two intermediate results.
+
+Lemma 4.6. For t ≥ 0 and z ∈ Γ, φ(s, teiπ/4 , z) is analytic as a function of s in Dε ,
+with ε given by (14). Further,
+
+                                     L0 t
+            Im φ(s, teiπ/4 , z) ≥ √ p nc
+                              
+                                                ,            s ∈ Dε , t ≥ 0, z ∈ Γ.        (39)
+                                 2 2 L02     2
+                                       nc + Lnc
+
+
+
+                                               18
+Proof. Suppose t ≥ 0 and z ∈ Γ. For s0 ∈ [0, Lnc ],
+                                                                                   L0 t
+ Im φ(s0 , teiπ/4 , z) = Im χ(s0 , L0nc , teiπ/4 ) + Im χ(z1 , −z2 , teiπ/4 ) ≥ √ p nc
+                                                                        
+                                                                                             ,
+                                                                                 2 s20 + L02
+                                                                                          nc
+                                                                                          (40)
+
+by (34) and (32), applied to χ(s0 , L0nc , teiπ/4 ) and χ(z1 , −z2 , teiπ/4 ), respectively. We next
+note that, for s ∈ C,
+                                                    A
+                             φ(s, teiπ/4 , z) =         + χ(z1 , −z2 , teiπ/4 ),
+                                                   B(s)
+
+where A := teiπ/4 (2L0nc + teiπ/4 ) and B(s) := χ(s, L0nc , teiπ/4 ) + χ(s, L0nc , 0). Thus, for
+s0 ∈ [0, Lnc ] and |s − s0 | < ε,
+                                            |A| |B(s) − B(s0 )|            |A| |B(s) − B(s0 )|
+|φ(s, teiπ/4 , z) − φ(s0 , teiπ/4 , z)| =                       ≤                                       .
+                                              |B(s0 )| |B(s)|     |B(s0 )| ||B(s0 )| − |B(s) − B(s0 )||
+                                                                                                (41)
+
+Now |A| ≤ t(2L0nc + t), and, by (31),
+                                                          t
+                                                                           q
+                         |B(s0 )| ≥ Re [B(s0 )] ≥ L0nc + √             +       s20 + L02
+                                                                                      nc .
+                                                                   2
+Also, Re χ(s, L0nc , teiπ/4 ) > 0 for s ∈ Dε , since ε < L0nc so that Re s2 + (L0nc + teiπ/4 )2 ≥
+                                                                                            
+
+−Im [s]2 + L02
+            nc > 0. Thus, using (33),
+
+                                                                       |s − s0 | |s + s0 |
+         χ(s, L0nc , teiπ/4 ) − χ(s0 , L0nc , teiπ/4 ) =
+                                                           |χ(s, Lnc , teiπ/4 ) + χ(s0 , L0nc , teiπ/4 )|
+                                                                  0
+
+                                                              ε(2s0 + ε)
+                                                       ≤
+                                                         Re [χ(s0 , L0nc , teiπ/4 )]
+                                                         4ε(s0 + L0nc )         √
+                                                       ≤ p 2               ≤ 4 2ε.                          (42)
+                                                            s0 + L02nc
+                                            √
+This implies that |B(s) − B(s0 )| ≤ 8 2 ε. Inserting these bounds into (41) gives
+                                                           √
+                                                          8 2 tε(2L0nc + t)
+    |φ(s, teiπ/4 , z) − φ(s0 , teiπ/4 , z)| ≤           √        p              √ 
+                                              2L0nc + t/ 2 L0nc + s20 + L02 nc − 8 2ε
+                                                       L0 t
+                                               ≤     √ p nc2     ,                                          (43)
+                                                    2 2 s0 + L02
+                                                              nc
+
+on using (14). The result (39) follows by combining (40) and (43).
+Lemma 4.7. For t ≥ 0 and z ∈ Γ, Sk (s, teiπ/4 , z) is analytic as a function of s in Dε ,
+with ε given by (14). Further, for every k0 > 0,
+
+                     |Sk (s, teiπ/4 , z)| ≤ Ck(L0nc + t)(|z| + t)−1/2 ,             s ∈ Dε ,                (44)
+
+for t ≥ 0, z ∈ Γ, and k ≥ k0 , where C > 0 depends only on Ω and k0 .
+
+                                                      19
+Proof. Suppose t ≥ 0 and z ∈ Γ. By (31) and (33) we have, for s0 ∈ [0, Lnc ],
+                                                                   |z| + t
+             Re χ(s0 , L0nc , teiπ/4 ) ≥ L0nc ,
+                                          Re χ(z1 , −z2 , teiπ/4 ) ≥
+                                           
+                                                                            .           (45)
+                                                                       2
+Combining (45) with (42) and recalling (14) gives
+                                                 7L0nc
+                         Re χ(s, L0nc , teiπ/4 ) ≥
+                           
+                                                        ,      s ∈ Dε .                 (46)
+                                                   8
+Thus Sk (s, teiπ/4 , z) is analytic in Dε , and applying (28) and (29) gives (44).
+   We are now ready to prove Lemma 4.5.
+Proof of Lemma 4.5. The analyticity of K(s, z) follows immediately from that of φ(s, teiπ/4 , z)
+and Sk (s, teiπ/4 , z), and the fact that the integral (37) converges uniformly for s ∈ Dε
+in view of the bounds in Lemmas 4.6 and 4.7 (see, e.g., [34, §1.88, §4.4]). Further, by
+Lemmas 4.6 and 4.7 we have, for s ∈ Dε , that
+                                          Z ∞                  "                #
+                                                  0                    0
+                                                L    + t            kL   t
+   |K(s, z)| ≤ CkL0−5/2 nc  (L0nc + Lnc )         nc
+                                                        1/2
+                                                            exp − √ p nc          dt. (47)
+                                           0  (|z| + t)          2 2 L02     2
+                                                                       nc + Lnc
+
+The integral in (47) is bounded above by
+                   Z ∞ 0           "               #
+                                           0
+                        Lnc + t          kL t
+                           1/2
+                                exp − √ p nc         dt ≤ Ck −1/2 ,
+                    0     t                02   2
+                                     2 2 Lnc + Lnc
+for k ≥ k0 , for some C > 0 depending only on L0nc , Lnc and k0 . For k|z| > 1 a sharper
+upper bound is
+                      Z ∞            "                  #
+                                             0
+                                           kL    t
+               |z|−1/2 (L0nc + t) exp − √ p nc            dt ≤ Ck −1 |z|−1/2 .
+                                              02
+                                       2 2 Lnc + Lnc  2
+                       0
+
+Combining these two results gives (38).
+   We can now complete the proof of Lemma 4.3. Applying the Cauchy-Schwarz in-
+equality to (26), and recalling Assumption 2.2, we estimate
+                                        ∂u
+          |W s (s)| ≤ kK(s, ·)kL2 (Γ)             ≤ C1 k kK(s, ·)kL2 (Γ) ,   k ≥ k1 .   (48)
+                                        ∂n L2 (Γ)
+It therefore remains to bound kK(s, ·)kL2 (Γ) . But, by (38), this just requires a bound on
+kζkL2 (Γ) . Let Γ∗ denote any one of theRsides of Γ. Then it is clear that, if Γ∗ is not one
+of the sides of Γ adjacent to R, then Γ∗ (ζ(z))2 ds ≤ Ck −1 , for k ≥ k0 . On the other
+hand, if Γ∗ has length L∗ and is adjacent to R, then
+             Z                 Z 1/k             Z L∗
+                                              −1
+                       2
+                 (ζ(z)) ds ≤ C       ds + Ck          t−1 dt ≤ Ck −1 log(2 + k).
+             Γ∗                    0                   1/k
+
+Thus kζkL2 (Γ) ≤ Ck −1/2 log1/2 (2 + k), so that, by (38),
+                               kK(s, ·)kL2 (Γ) ≤ C log1/2 (2 + k).                      (49)
+Finally, combining (48) and (49) proves (25), completing the proof of Lemma 4.3.
+
+                                                  20
+4.2     Proof of Lemma 4.2
+Suppose first that α 6∈ (π/2, 3π/2), in which case both Ψ and Ψ1 are zero. Then, since
+ui (y) = eiky2 cos α for y ∈ γ 0 , we have
+                                      ∂ 2 Φk (x, y) i
+                               Z
+                           −4                      u (y) ds(y) = eikr W i (s),
+                                  γ 0    ∂x 2 ∂y 1
+
+where
+                                     Z ∞
+                             i
+                           W (s) =         eik$(s,y2 ,α) Tk (s, y2 ) dy2 ,                   (50)
+                                       0
+                    $(s, y2 , α) := χ(s, L0nc , y2 ) − χ(s, L0nc , 0) + y2 cos α,
+                                    ik 2 s(L0nc + y2 ) ∗
+                     Tk (s, y2 ) :=                    H (kχ(s, L0nc , y2 )).
+                                    [χ(s, L0nc , y2 )]2 2
+We deform the contour of integration in (50) to γ ∗ = {teiπ/4 : t ≥ 0}, as in (37).
+Then, arguing as in the proofs of Lemmas 4.6 and 4.7, we find that $(s, teiπ/4 , α) and
+T (s, teiπ/4 ) are analytic as functions of s in Dε , with ε given by (14). Further, since
+cos α ≥ 0, it follows from the calculations in the proof of Lemma 4.6 that
+                                          L0 t
+                 Im $(s, teiπ/4 , α) ≥ √ p nc
+                                   
+                                                     ,                  s ∈ Dε , t ≥ 0,      (51)
+                                      2 2 L02     2
+                                            nc + Lnc
+
+while, from (46) and (29), it follows that, for all k0 > 0,
+                                 |Tk (s, teiπ/4 )| ≤ Ck 3/2 (L0nc + t),
+if s ∈ Dε , t ≥ 0, and k ≥ k0 , where C > 0 depends only on Ω and k0 . Thus
+                            Z ∞
+                                 e−kIm[$(s,te ,α)] |Tk (s, teiπ/4 )| dt ≤ Ck 1/2 .
+                                             iπ/4
+                     i
+                  |W (s)| ≤                                                                  (52)
+                                 0
+
+   If α ∈ (π/2, 3π/2), however, (51) no longer holds (since cos α < 0). In this case we
+write ui = ud + (ui − ud ), and note that, by Lemma 3.5, for y ∈ γ 0 ,
+                                               p              
+                       i        d         iky2
+                      u (y) − u (y) = 2e h       2ky2 sin (α/2) ,
+                       2
+where h(w) := e−iw Fr(w). The function h(w) is entire, and is uniformly bounded
+in the sector arg[w] ∈ [−π/2, π] (this follows from the asymptotic behaviour of the
+                                                                      2
+complementary error function [1, §7.12(i)], and that h(w) = 21 e−iw erfc(e−iπ/4 w)). Hence
+a similar argument to that leading to (52), but applied to ui − ud rather than to ui ,
+shows that
+                          ∂ 2 Φk (x, y) i
+                     Z
+                 −4                    (u (y) − ud (y)) ds(y) = eikr W i (s),         (53)
+                      γ 0    ∂x 2 ∂y 1
+
+with W i (s) analytic in Dε , satisfying (52) with $(s, teiπ/4 , α) replaced  by $(s, teiπ/4 , 0)
+                                                  √                   
+and Tk (s, teiπ/4 ) replaced by 2Tk (s, teiπ/4 )h  2kt sin (α/2) eiπ/8 ; in particular, |W i (s)| ≤
+Ck 1/2 for k ≥ k0 and s ∈ DεR, where C depends only on k0 and Ω. The next result deals
+with the remaining term, 4 γ 0 (∂ 2 Φk (x, y)/∂x2 ∂y1 )ud (y) ds(y).
+
+                                                   21
+Proposition 4.8.
+                                     Z
+                 d                        ∂Φk (x, y) d
+                u (x) = Ψ2 (x) − 2                  u (y) ds(y),   x1 < 0,            (54)
+                                       γ0   ∂y1
+where
+                   (
+                    0,                                                 0 ≤ α ≤ π,
+         Ψ2 (x) :=   i        i 0          ikx2 cos α
+                    u (x) + (u ) (x) = −2ie           sin (kx1 sin α), π < α < 2π.
+
+Proof. Suppose first that 0 ≤ α ≤ π/2. Let k temporarily have a positive imaginary
+part. Then it is straightforward to show that ud is uniformly bounded in the half-plane
+x1 < 0, and hence (54) follows from [10, Theorem 3.1] for Im [k] > 0, and for k > 0 by
+taking the limit as Im [k] → 0 [10, Theorem 3.2].
+    For π/2 < α ≤ π this argument fails, since if k has a positive imaginary part, |ud (x)|
+grows exponentially as x2 → ∞ for any fixed x1 < 0. However, the argument does
+provide a proof that (54) holds (with Ψ2 = 0) with ud replaced by ud − ui , which is
+uniformly bounded in x1 < 0. Also, the analysis of [10, p. 193] shows that (54) holds
+(with Ψ2 = 0) with ud replaced by the plane wave ui . Adding together these two results
+proves (54).
+    The above two paragraphs prove (54) for the case 0 ≤ α ≤ π when Ψ2 = 0. For
+π < α < 2π, the above arguments allow us to prove (54) (with Ψ2 = 0) with ud replaced
+by ũd , the solution to the knife edge scattering problem of Figure 4(b) corresponding
+to the incident direction 2π − α ∈ (0, π). Since ũd = ud − ui − (ui )0 , and in particular
+ũd = ud on γ 0 , this implies that
+                                           Z
+              d         i        i 0           ∂Φk (x, y) d
+             u (x) − u (x) − (u ) (x) = −2               u (y) ds(y), x1 < 0,
+                                            γ0    ∂y1
+
+i.e. that (54) holds for π < α < 2π.
+   For α ∈ (π/2, 3π/2) we have 2∂Ψ2 /∂n = ∂Ψ1 /∂n on Γnc , and so it follows from
+Proposition 4.8 that, for x ∈ Γnc ,
+                          ∂ 2 Φk (x, y) d              ∂ud
+                     Z
+                                                                 ∂Ψ1
+                  −4                   u (y) ds(y) = 2     (x) −     (x).
+                       γ0    ∂x2 ∂y1                   ∂n        ∂n
+
+Recalling (53), this completes the proof of Lemma 4.2, and hence of Theorem 3.6.
+
+
+5       hp Approximation Space and Approximation Re-
+        sults
+We now design an hp approximation space for the numerical solution of (6), based on
+the regularity results provided by Theorems 3.2 and 3.6. Rather than approximating
+∂u/∂n itself (as in conventional methods), we will approximate
+                                                  
+                                 1 ∂u
+                         ϕ(x) :=       (x) − Ψ(x) , x ∈ Γ,                     (55)
+                                 k ∂n
+
+                                              22
+which represents the difference between ∂u/∂n and the known leading order high fre-
+quency behaviour Ψ (cf. Remarks 3.4 and 3.7), scaled by 1/k so that ϕ is nondimensional.
+This leading order behaviour is as defined in Theorems 3.2 and 3.6. Thus, on a convex
+side, Ψ := 2∂ui /∂n if the side is illuminated and Ψ := 0 otherwise. On a nonconvex
+side, Ψ := 2ui (R)∂ud /∂n if π/2 ≤ α ≤ 3π/2, and Ψ := 0 otherwise; here ud is defined
+as in Lemma 3.5 in terms of the local variables r, θ, α of Figure 4(a) (as remarked pre-
+viously, any nonconvex side can be transformed to the configuration in Figure 4(a) by a
+suitable rotation and reflection of Ω). The factor ui (R) is a phase shift arising because
+the origin of the global coordinates x may not be located at the point R, as was assumed
+in Theorem 3.6.
+    Furthermore, instead of approximating ϕ directly by conventional piecewise poly-
+nomials, on each side of the polygon we use the appropriate representation (10) or
+(13), with the non-oscillatory coefficients v ± and v replaced by piecewise polynomial
+approximations supported on overlapping meshes, graded towards corner singularities
+(where these are present). Before detailing the approximation space, we introduce some
+notation.
+Definition 5.1. Given −∞ < a < b < ∞ and an integer p ≥ 0, let Pp (a, b) denote
+the space of polynomials on (a, b) of degree ≤ p. Given A > 0 and an integer n ≥ 1 we
+denote by Gn (0, A) = {x0 , x1 , . . . , xn } the geometric mesh on [0, A] with n layers, whose
+meshpoints xi are defined by
+                        x0 := 0,      xi := σ n−i A,   i = 1, 2, . . . , n,
+where 0 < σ < 1 is a fixed grading parameter. We denote by Pp,n (0, A) the space of
+piecewise polynomials on Gn (0, A) with degree ≤ p, i.e.
+                        
+          Pp,n (0, A) := ρ : [0, A] → C : ρ|(xi−1 ,xi ) ∈ Pp (xi−1 , xi ), i = 1, . . . , n .
+                                                                      √
+    A smaller σ represents a more severe grading. While σ = ( 2 − 1)2 ≈ 0.17 is in some
+sense an optimal choice, e.g., [30, p.96], it is common practice to slightly “overrefine”
+by taking σ = 0.15; we use this value in the computations in §7.
+    For simplicity we use the same polynomial degree p and the same number of layers
+n in each graded mesh in our approximation space. We also assume that
+                                           n ≥ cp,                                                (56)
+for some fixed constant c > 0.
+    On a convex side Γc , we recall from (10) that
+                           1 +
+                             v (s)eiks + v − (Lc − s)e−iks ,
+                                                          
+               ϕ(x(s)) =                                               s ∈ [0, Lc ],
+                           k
+where the coefficients v + (s) and v − (Lc −s) are singular at s = 0 and s = Lc , respectively.
+To approximate ϕ on Γc we approximate v + (s) ≈ ρ+ (s) and v − (Lc − s) ≈ ρ− (Lc − s),
+for some ρ± ∈ Pp,n (0, Lc ).
+    On a nonconvex side Γc , we recall from (13) that
+                 1 +
+                   v (Lnc + s)eiks + v − (Lnc − s)e−iks + v(s)eikr ,
+                                                                  
+     ϕ(x(s)) =                                                                   s ∈ [0, Lnc ].
+                 k
+
+                                              23
+The coefficient v − (Lc − s) is singular at s = Lnc , but the coefficients v + (Lnc + s) and
+v(s) are both analytic in a neighbourhood of [0, Lnc ] and can be approximated by sin-
+gle polynomials supported on the whole side. To approximate ϕ on Γnc we therefore
+approximate v − (Lnc − s) ≈ ρ− (Lnc − s) for some ρ− ∈ Pp,n (0, Lnc ), and approximate
+v + (s) ≈ ρ+ (s) and v(s) ≈ ρ(s) for some ρ+ , ρ ∈ Pp (0, Lnc ). An illustration of the
+resulting meshes is given in Figure 5.
+
+
+                                                                     v(s)
+           −                                                    −
+         v (Lc − s)                                         v (Lnc − s)
+             v + (s)                                        v + (Lnc + s)
+                                        s                                            s
+
+                       (a) Convex side Γc                            (b) Nonconvex side Γnc
+
+
+                           Figure 5: Illustration of the overlapping meshes.
+
+   The above construction amounts to constraining the approximation to ϕ to lie in a
+particular finite-dimensional approximation space VN,k ⊂ L2 (Γ), of dimension N (the
+total number of degrees of freedom), given by
+                                        N = (p + 1)(2nnc + (n + 2)nnc ),                             (57)
+where nc and nnc denote the number of convex and nonconvex sides, respectively.
+  For a < b and r > b − a, let
+                                   Ea,b,r := {w ∈ C : |w − a| + |w − b| < r} ,                       (58)
+the interior of an ellipse with foci {a, b}. Our best approximation estimates are based
+on the following standard result, which follows from [33, Theorem 2.1.1].
+Lemma 5.2. If the function g is analytic and bounded in Ea,b,r , for some a, b, r ∈ R
+with a < b and r > b − a, then
+                                                                 2 −p
+                               inf       kg − v 0 kL∞ (a,b) ≤       ρ kgkL∞ (Ea,b,r ) ,
+                             0
+                           v ∈Pp (a,b)                          ρ−1
+                    p
+where ρ = (r +       r2 − (b − a)2 )/(b − a) > 1.
+   Lemma 5.2 implies the following best approximation results for the two nonsingular
+terms in the representation on a nonconvex side.
+Theorem 5.3. Suppose that Assumption 2.2 holds. Then, for every k0 > 0, for the
+approximation of v + (Lnc + s) on a nonconvex side Γnc we have
+                inf              kv + (Lnc + ·) − v 0 kL2 (0,Lnc ) ≤ CM (u)k 1/2 e−pτ ,   k ≥ k0 ,
+           v 0 ∈P   p (0,Lnc )
+
+                          √
+where τ = log (2 +         3) and C > 0 depends only on Ω and k0 .
+
+                                                          24
+Proof. By Theorem 3.6, v+ (s) is analytic in Re [s] > 0 where it satisfies the bound (11).
+Thus g(s) := v + (Lnc +s) is analytic in Re [s] > −Lnc , in particular analytic and bounded
+in Re [s] > −Lnc /2, which contains the ellipse E0,Lnc ,r with r = 2Lnc . Thus combining
+Lemma 5.2 with (11) gives
+                           inf           kv + (Lnc + ·) − v 0 kL∞ (0,Lnc ) ≤ CM (u)k 1/2 ρ−p ,
+                      v 0 ∈Pp (0,Lnc )
+               √
+with ρ = 2 +    3, from which the result follows.
+Theorem 5.4. Suppose that Assumption 2.2 holds. Then, for the approximation of v(s)
+on a nonconvex side Γnc , we have
+                     inf           kv − v 0 kL2 (0,Lnc ) ≤ CC1 k log1/2 (2 + k)e−pτ ,     k ≥ k1 ,
+             v 0 ∈P   p (0,Lnc )
+
+               p
+where τ = log ( 1 + (2ε/Lnc )2 + 2ε/Lnc ), ε is given by (14), k1 > 0 and C1 > 0 are as
+in Assumption 2.2, and C > 0 depends only on Ω and k1 .
+Proof. By Theorem 3.6, v(s) is analytic and bounded in Dε ⊃ E0,Lnc ,ε . The result follows
+by combining Lemma 5.2 with (15).
+   The remaining terms all have singularities associated with corner singularities re-
+quiring geometric mesh refinement. Let
+                                             δ∗ := 1 − π/ωmin ∈ (0, 1/2),                              (59)
+where ωmin denotes the smallest of the exterior angles of the polygon that are larger
+than π. Arguing as in [24, §5] one can use Lemma 5.2 to prove:
+Theorem 5.5 (cf. [24, Theorem 5.4]). If (56) holds, then, for every k0 > 0, for the
+approximation of v + (s) and v − (Lc − s) on a convex side Γc we have
+                          inf           kv ± − v 0 kL2 (0,Lc ) ≤ CM (u)k 1−δ∗ e−pτ ,    k ≥ k0 ,
+                    v 0 ∈Pp,n (0,Lc )
+
+where τ > 0 depends only on σ, the corner angles at the ends of Γc , and c (the constant
+in (56)), and C > 0 only on Ω and k0 . If also Assumption 2.2 holds, then the same
+estimate holds for the approximation of v − (Lnc − s) on a nonconvex side Γnc , except that
+Lc is replaced by Lnc in the above formula, and τ depends now on σ, c, and the exterior
+angle ω in Figure 4(a).
+   We now combine these results into a single estimate for the best approximation error
+associated with the approximation of ϕ ∈ L2 (Γ) by an element of VN,k . From (10), (13),
+(55), Theorems 5.3, 5.4, and 5.5, and the definition of the approximation space VN,k ,
+the following result follows:
+Theorem 5.6. Suppose that Assumption 2.2 and (56) hold. Then, where k1 , C1 , and c
+are the constants in those assumptions, we have
+            inf kϕ − v 0 kL2 (Γ) ≤ C(M (u)k −δ∗ + log1/2 (2 + k)) e−pτ ,                    k ≥ k1 ,   (60)
+          v 0 ∈V   N,k
+
+
+where C > 0 depends only on C1 , Ω and k1 , and τ > 0 only on c, σ, and Ω.
+
+                                                            25
+6     Galerkin Method
+Having designed a HNA approximation space VN,k which can efficiently approximate ϕ,
+we select an element of VN,k by applying the Galerkin method to the integral equation
+(6), rewritten with ϕ defined by (55) as the unknown. That is, we seek ϕN ∈ VN,k ⊂
+L2 (Γ) such that
+                                     1
+                 hAϕN , viL2 (Γ) =     hf − AΨ, viL2 (Γ) ,   for all v ∈ VN,k .         (61)
+                                     k
+If Assumption 2.3 holds (cf. the discussion at the end of §2), then existence and unique-
+ness of the Galerkin solution ϕN is guaranteed by the Lax-Milgram lemma. Moreover,
+Céa’s lemma (e.g., [12, Lemma 6.9]) gives the quasi-optimality estimate
+
+                                     C0 k 1/2
+                 kϕ − ϕN kL2 (Γ) ≤            inf kϕ − vkL2 (Γ) ,     k ≥ k2 ,          (62)
+                                      C2 v0 ∈VN,k
+
+where C2 and k2 are the constants from Assumption 2.3, and C0 is the constant from
+Lemma 2.1 in the case that k0 = k2 . Combined with Theorem 5.6, this gives:
+
+Theorem 6.1. Suppose that Assumption 2.3 and (56) hold. Then, where k2 , C2 , and c
+are the constants in those assumptions, we have
+
+           kϕ − ϕN kL2 (Γ) ≤ Ck 1/2 (M (u)k −δ∗ + log1/2 (2 + k)) e−pτ ,     k ≥ k2 ,   (63)
+
+where C > 0 depends only on C2 , Ω and k2 , and τ > 0 only on c, σ, and Ω.
+
+   An approximation uN to the solution u of the BVP can be found by inserting the
+approximation ∂u/∂n ≈ Ψ + kϕN into the formula (5), i.e.
+                          Z
+                    i
+         uN (x) := u (x) − Φk (x, y) (Ψ(y) + kϕN (y)) ds(y),   x ∈ D.
+                               Γ
+
+Arguing as in the proof of [24, Theorem 6.3], noting that M (u) = kukL∞ (D) ≥ 1 (since
+|u(x)| ∼ |ui (x)| = 1 as |x| → ∞), we deduce:
+
+Theorem 6.2. Under the assumptions of Theorem 6.1 we have
+
+                     ku − uN kL∞ (D)
+                                       ≤ Ck log(2 + k) e−pτ ,     k ≥ k2 ,              (64)
+                        kukL∞ (D)
+
+where C > 0 depends only on C2 , Ω and k2 , and τ > 0 only on c, σ, and Ω.
+
+   An object of interest in applications is the far field pattern of the scattered field. An
+asymptotic expansion of the representation (5) reveals that (cf. [17])
+
+                               eiπ/4 eikr
+                      us (x) ∼ √ √ F (x̂),           as r := |x| → ∞,                   (65)
+                              2 2π kr
+
+
+
+                                              26
+where x̂ := x/|x| ∈ S1 , the unit circle, and
+                                  Z
+                                            ∂u
+                     F (x̂) := − e−ikx̂·y (y) ds(y),             x̂ ∈ S1 .              (66)
+                                   Γ        ∂n
+An approximation FN to the far field pattern F can be found by inserting the approxi-
+mation ∂u/∂n ≈ Ψ + kϕN into the formula (66), i.e.
+                        Z
+            FN (x̂) := − e−ikx̂·y (Ψ(y) + kϕN (y)) ds(y),      x̂ ∈ S1 .         (67)
+                             Γ
+
+The proof of the following estimate follows precisely that of [24, Theorem 6.4].
+Theorem 6.3. Under the assumptions of Theorem 6.1 we have
+
+          kF − FN kL∞ (S1 ) ≤ Ck 3/2 (M (u)k −δ∗ + log1/2 (2 + k)) e−pτ ,    k ≥ k2 ,   (68)
+
+where C > 0 depends only on C2 , Ω and k2 , and τ > 0 only on c, σ, and Ω.
+    The above results hold for all polygons Ω in the class C of Definition 3.1, provided
+that Assumption 2.3 holds. But, as remarked in §2, if Ω is star-like and A = Ak , then
+Assumption 2.3 holds for every k2 > 0. Furthermore, in this case it has been shown in
+[24, Theorem 4.3] (and see Remark 3.3) that
+
+                         M (u) ≤ Ck 1/2 log1/2 (2 + k),       k ≥ k2 ,                  (69)
+
+where C depends only on k2 and Ω. Thus the above results have the following corollary
+which requires no coercivity assumption.
+Corollary 6.4. Suppose that Ω is a star-like member of the class C. Suppose also that
+we choose A = Ak , the star-combined potential operator defined in (8), and that we
+choose n so that (56) holds. Then, for any k2 > 0, for k ≥ k2 we have
+
+                        kϕ − ϕN kL2 (Γ) ≤ Ck 1−δ∗ log1/2 (2 + k) e−pτ ,                 (70)
+                       ku − uN kL∞ (D)
+                                         ≤ Ck log(2 + k) e−pτ ,                         (71)
+                          kukL∞ (D)
+                      kF − FN kL∞ (S1 ) ≤ Ck 2−δ∗ log1/2 (2 + k) e−pτ ,                 (72)
+
+where C > 0 depends only on Ω and k2 , and τ > 0 depends only on c, σ, and Ω.
+Remark 6.5. As remarked at the end of §2, it is reasonable, based on the numerical
+evidence in [5], to conjecture that Assumption 2.3 holds for every k2 > 0 also for A =
+Ak,k , for all members of the class C (not necessarily star-like). Thus we conjecture that
+(70)–(72) hold also for A = Ak,k , for all members of the class C.
+Remark 6.6. The algebraically k-dependent prefactors in the error estimates of this
+section can be absorbed into the exponentially decaying factors by allowing p to grow
+modestly with increasing k. We illustrate this in the case of (71). If
+                                       log (k log(2 + k))
+                                  p≥                      ,
+                                                c0
+
+                                             27
+for some 0 < c0 < τ , then (71) can be replaced by
+
+                            ku − uN kL∞ (D)
+                                              ≤ Ce−pκ ,   k ≥ k2 ,                      (73)
+                               kukL∞ (D)
+
+where κ = τ − c0 , and both C and κ are independent of k. Since the number of degrees
+of freedom, N , is given by (57), and it is sufficient to increase n in proportion to p
+for (73) to hold, it follows from (73) that, to maintain a fixed accuracy, we need only
+increase N in proportion to (log(k log k))2 as k → ∞.
+
+
+7     Numerical Results
+We present numerical computations of the Galerkin approximation ϕN defined by (61),
+using the standard combined-potential formulation, A = Ak,k , given by (7), for a partic-
+ular star-like scatterer in the class C. In contrast to the choice A = Ak , the star-combined
+operator given by (8), for which Corollory 6.4 holds, we do not have a complete theory
+for A = Ak,k in the sense that, while Theorems 6.1–6.3 apply, Assumption 2.3 has not
+been shown to hold for obstacles in the class C for A = Ak,k . One point of the com-
+putations in this section is to provide evidence for the conjecture in Remark 6.5 that
+(70)–(72) hold also for A = Ak,k .
+    The scatterer we consider is shown in Figure 2(b). Its nonconvex sides have length
+2π and its convex sides length 4π, so the total length of the boundary is 12π, which
+is 6k wavelengths since the wavelength λ = 2π/k. We consider two different incident
+directions α, measured anticlockwise from the downwards vertical (as in Figure 4):
+
+    1. α = 5π/4, as shown in Figure 1(a); in this case, multiply-reflected rays are present
+       in the asymptotic solution.
+
+    2. α = 5π/3, as shown in Figure 1(b); in this case, one of the nonconvex sides is
+       partially illuminated.
+
+The scatterers, the incident directions, the corresponding total fields for k = 10, and a
+circle of radius 3π on which we compute the total field for the purpose of calculating
+errors (see Figure 9 below) are plotted in Figure 1. In all of our experiments we take n =
+2(p + 1). From (57), the total number of degrees of freedom is then N = 12p2 + 28p + 16.
+Quadrature routines for the evaluation of oscillatory integrals similar to those that
+appear in our (N -dimensional) linear system (arising from (61)) are described in [12,
+§4] - for more details see [35, §4]. We evaluate the Fresnel integral Fr appearing in the
+leading order behaviour Ψ on nonconvex sides (cf. Lemma 3.5 and Theorem 3.6), and
+hence in the integrals on the right hand side of (61), efficiently and accurately using the
+method of [2].
+    We will demonstrate exponential decay of kϕ − ϕN kL2 (Γ) as p increases, for fixed k,
+as predicted by (63). More significantly, we will also see that, as k increases with p
+fixed, kϕ − ϕN kL2 (Γ) actually decreases, suggesting that we can maintain accuracy as
+k → ∞ with a fixed number of degrees of freedom, and that the bound (70) is not sharp.
+Similarly, we will see that the relative error, kϕ − ϕN kL2 (Γ) / kϕkL2 (Γ) , grows only very
+
+                                              28
+                 (a) α = 5π/3, k = 10                (b) α = 5π/3, k = 160
+
+
+
+         Figure 6: Boundary solution for α = 5π/3, with k = 10 and k = 160.
+
+slowly as k increases with N fixed. We will also compute the solution in the domain
+and the far field pattern, making comparison with the error estimates (71) and (72).
+    Since N depends only on p, and the values of p are more intuitively meaningful,
+we introduce the additional notation ψp (s) := ϕN (s). We begin in Figure 6 by plotting
+|ψ7 (s)| (sampled at 100,000 evenly spaced points on the boundary) for α = 5π/3 and k =
+10 and 160. The corner between the two nonconvex sides is at s/(2π) = 1; the corners
+between convex and nonconvex sides are at s/(2π) = 2 and s/(2π) = 0 (equivalently,
+by periodicity, s/(2π) = 6), and the corner between the two convex sides is at s/(2π) =
+4. There is a singularity in the solution ϕ at all corners except the one between the
+nonconvex sides, where ϕ = 0. These singularities are evident in Figure 6 as is the
+increased oscillation for larger k. (The apparent shaded region is an artefact of very
+high oscillation.)
+    In Figure 7 we plot the relative L2 and L1 errors against p, for the two angles of
+incidence, for three values of k. We take the “exact” reference solutions to be those
+computed with p = 7, as plotted in Figure 6 for the case α = 5π/3. The L2 and L1
+norms are computed by high-order composite Gaussian quadrature on a mesh graded
+towards the corner singularities; experimental evidence suggests that these calculations
+are accurate to at least two significant figures.
+    Figure 7 shows the exponential decay as p increases that is predicted for the L2 error
+by (63). A key question is how the accuracy depends on k; we see that in all four plots
+in Figure 7 the relative errors increase only very mildly as k increases. To investigate
+this further, in Table 1 we show results for the two angles of incidence for p = 4 (and
+hence N = 320), for a range of k. We tabulate L2 errors, relative L2 and L1 errors, and
+also N/(L/λ), the average number of degrees of freedom per wavelength. As k increases,
+the relative errors increase very slowly, the absolute L2 error actually decreases, while
+the average number of degrees of freedom per wavelength decreases in proportion to
+k −1 . We also tabulate log2 (error(2k)/error(k)), where error(k) refers to the absolute L2
+error for a particular value of k. This is an estimate of the order of convergence, µ, on a
+hypothesis that error(k) ∼ k µ as k → ∞. Since, for this scatterer, δ∗ ≈ 0.4350, a value
+µ ≈ 0.5650 is the largest consistent with the bound (70). In fact, we see values in the
+
+
+                                            29
+             (a) α = 5π/4 - relative L2 errors        (b) α = 5π/4 - relative L1 errors
+
+
+
+
+             (c) α = 5π/3 - relative L2 errors        (d) α = 5π/3 - relative L1 errors
+
+
+
+               Figure 7: Relative L2 and L1 errors in boundary solution.
+
+range (−0.91, −0.19), suggestive that the bound (70) overestimates the error growth as
+k increases. In part this overestimate may be due to using the bound (69) to get (70);
+as noted in Remark 3.3 we conjecture that in fact M (u) = O (1) as k → ∞.
+    In the final column of Table 1 we also show the condition number (COND) of the
+N -dimensional linear system arising from (61). For fixed p = 4, the condition number
+increases slowly as k increases, for k ≥ 10. The condition number is significantly larger
+for k = 5. We investigate the dependence of the condition number on both k and p
+further in Figure 8. For fixed k, the condition number grows slowly (approximately
+with O(log2 p)) as p increases, for p < p0 , before growing approximately exponentially
+with respect to p for p > p0 , where the value of p0 appears to increase as k increases;
+indeed, it appears from Figure 8 that, for k = 5, 10, 20, the value of p0 corresponds
+to the point at which our discretisation is equivalent to approximately 5–7 degrees of
+freedom per wavelength (recalling that N = 12p2 + 28p + 16 and the boundary is 6k
+wavelengths long). For k = 5, as p increases beyond p = 5 (representing approximately
+15 degrees of freedom per wavelength) this exponential growth appears to tail off.
+    We now return to Figure 7 where we see that the L2 errors, while decreasing expo-
+nentially as p increases, are large in absolute value. Errors of a similar magnitude are
+seen in the corresponding convex case [24]. There it is noted that the L2 errors blow
+up as the largest exterior angle, ωmax , approaches 2π, this because kϕkL2 (Γ) itself blows
+up in the same limit (this can be seen from the bound (11) which is sharp in the limit
+
+
+                                                 30
+Table 1: L2 and L1 errors for each example, fixed p = 4 (and hence N = 320), vari-
+ous k, with N/(L/λ) the average number of degrees of freedom per wavelength along
+the boundary.
+
+                  N                               kψ7 −ψ4 kL2 (Γ)   kψ7 −ψ4 kL1 (Γ)
+    α      k     L/λ
+                       kψ7 − ψ4 kL2 (Γ)    µ        kψ7 kL2 (Γ)       kψ7 kL1 (Γ)
+                                                                                      COND
+   5π/4  5 10.67         8.37×10−1        -0.35   3.90×10     −1
+                                                                    1.03×10     −2
+                                                                                      3.36×105
+        10  5.33         6.55×10−1        -0.19   4.04×10−1         1.43×10−2         1.87×102
+        20  2.67         5.72×10−1        -0.29   4.24×10−1         1.69×10−2         1.34×102
+        40  1.33         4.68×10−1        -0.91   4.47×10−1         1.85×10−2         1.73×102
+        80  0.67         2.48×10−1        -0.20   4.39×10−1         1.91×10−2         2.30×102
+        160 0.33         2.16×10−1                4.62×10−1         2.09×10−2         3.03×102
+   5π/3 5 10.67          8.64×10−1        -0.46   4.05×10−1         1.17×10−2         3.36×105
+        10  5.33         6.30×10−1        -0.54   4.18×10−1         1.60×10−2         1.87×102
+        20  2.67         4.32×10−1        -0.46   4.27×10−1         1.80×10−2         1.34×102
+        40  1.33         3.15×10−1        -0.46   4.40×10−1         1.80×10−2         1.73×102
+        80  0.67         2.30×10−1        -0.45   4.54×10−1         1.88×10−2         2.30×102
+        160 0.33         1.69×10−1                4.69×10−1         1.92×10−2         3.03×102
+
+
+
+
+  Figure 8: Condition number of the N -dimensional linear system arising from (61).
+
+
+
+
+                                           31
+s → 0). Thus large L2 errors are inevitable for ωmax close to 2π. One “solution” is to
+measure errors in a more appropriate norm: in particular this blow up is not seen in the
+L1 norm and, indeed, the relative L1 errors in Figure 7 are 20–40 times smaller than the
+corresponding L2 errors (note the different scales in (b) and (d) compared to (a) and
+(c)).
+    We now turn our attention to the approximation of u(x), x ∈ D, and of the far field
+pattern F (often the quantities of real interest in scattering problems). As is common
+for linear functionals of the solution on the boundary, the errors in u(x) and F (x̂) are, in
+general, much smaller than the relative errors in ϕ. To investigate the accuracy of uN (x),
+we compute the error in this solution on a circle of radius 3π surrounding the scatterer,
+as illustrated in Figure 1. To allow easy comparison between different discretizations,
+noting again that for each example N depends only on p, we denote the solution on this
+circle (with a slight abuse of notation) by up (t) := uN (x(t)), t ∈ [0, 2π], where t = 0
+corresponds to the direction from which ui is incident, and x(t) is a point at angular
+distance t around the circle.
+    In Figure 9 we plot for each example the relative maximum error on the circle,
+
+                                 maxt∈[0,2π] |u7 (t) − up (t)|
+                                                               ,
+                                    maxt∈[0,2π] |u7 (t)|
+
+computed over 30,000 evenly spaced points in [0, 2π], for k = 10, 40, and 160. The
+
+
+
+
+                     (a) α = 5π/4                              (b) α = 5π/3
+
+
+              Figure 9: Relative maximum errors on the circle of Figure 1.
+
+exponential decay as p increases predicted by Theorem 6.2 is clear. Moreover, for fixed
+p ≥ 2, the relative maximum error decreases as k increases; this is better than the mild
+growth with k of the bound (71). These relative errors are much smaller than those on
+the boundary in Figure 7.
+    Finally, we compute our approximation (67) to the far field pattern. Again, with a
+slight abuse of notation, we define Fp (t) := FN (x̂(t)), t ∈ [0, 2π], where t = 0 corresponds
+to the direction from which ui is incident and x̂(t) is a point at angular distance t around
+the unit circle. Plots of |F7 (t)| (the magnitude of the far field pattern computed with
+our finest discretization), for k = 10 and 160 and the two incident directions, are shown
+in Figure 10. In Figure 11 we plot approximations to kF7 − Fp kL∞ (S1 ) for k = 10, 40,
+
+                                              32
+             (a) α = 5π/4, k = 10                (b) α = 5π/4, k = 160
+
+
+
+
+             (c) α = 5π/3, k = 10                (d) α = 5π/3, k = 160
+
+
+
+      Figure 10: Far field patterns, |F7 (t)| ≈ |F (t)|, k = 10 and k = 160.
+
+
+
+
+                (a) α = 5π/4                         (b) α = 5π/3
+
+
+
+Figure 11: Absolute maximum errors kF7 − Fp kL∞ (0,2π) in the far field pattern.
+
+
+
+                                       33
+and 160, for the two incident directions. To approximate the L∞ norm, we compute
+F7 and Fp at 30,000 evenly spaced points on the unit circle. The exponential decay
+as p increases predicted by Theorem 6.3 is clear. For fixed p, the error does not grow
+significantly as k increases, indicating that the mild k-dependence of the bound (72)
+may not be optimal. The errors are comparable in magnitude for each incidence angle,
+suggesting that our algorithm copes equally well with cases of multiple reflection and
+partial illumination.
+    In summary, our numerical examples demonstrate that the predicted exponential
+convergence of our hp scheme is achieved in practice. Moreover, for a fixed number of
+degrees of freedom, the accuracy of our numerical solution appears to deteriorate only
+very slowly (or not at all) as the wavenumber k increases. The p- and k-dependence
+of our results appears to mimic closely that of the comparable results for the convex
+polygon in [24]. The k-explicit error bounds in Corollary 6.4 predict at worst mild
+growth in errors as k increases, which can be controlled by a logarithmic growth in
+the degrees of freedom N , as discussed in Remark 6.6. The numerical results support
+the conjecture that this mild growth is pessimistic; the estimates in Corollary 6.4 are
+not quite sharp in their k-dependence. We suspect this is due to lack of sharpness in
+k-dependence of the estimate (69) for M (u), of our best approximation estimate (60),
+and of the quasi-optimality estimate (62).
+
+
+8    Discussion - extension to more general nonconvex
+     polygons
+In this section we discuss the possibility of extending our algorithm and analysis to more
+general nonconvex polygons not in the class C of Definition 3.1. We provide suggestions,
+informed by high frequency asymptotics, as to how the conditions of Definition 3.1 might
+be relaxed, and what effect this would have on our HNA approximation space and the
+accompanying analysis.
+    We first make the rather trivial remark that we expect the “visibility” condition (ii)
+of Definition 3.1 can be relaxed, without any change to our approximation space, to the
+following slightly weaker condition, illustrated in Figure 12(a).
+Condition (ii)0 : For each neighbouring pair {Γnc , Γ0nc } of nonconvex sides, let P and Q
+denote the endpoints of Γnc , and let Q and R denote those of Γ0nc . Then Ω \ {P, R}
+must lie entirely on one side of the line (shown as dashed in Figure 12(a)) through P
+and R.
+     This weakened assumption is still sufficient to ensure that only three corners of Ω
+are visible at any point of Γ; it also ensures that any shadow boundaries associated with
+diffraction at P and R of waves scattered from other parts of Γ do not intersect Γnc or
+Γ0nc , respectively. We believe it should also be possible to extend our rigorous analysis
+to this case; in particular we expect that Theorem 5.6, for example, should still hold.
+However, a proof of this would require modification and generalisation of the results in
+Lemmas 4.4–4.7, which we have yet to achieve.
+     Next we consider relaxing the “orthogonality” condition (i) of Definition 3.1, which
+stipulates that neighbouring nonconvex sides must meet at right-angles. We expect this
+
+                                           34
+                                    dα                       d
+                                                                    α
+                                   R                         R
+                                           Γ0nc                φR Γ0nc
+                       P                               P     φP φQ
+                              Γnc      Q                       Γnc   Q
+                                       Ω                           Ω
+                             (a)                              (b)
+
+
+
+Figure 12: Generalising the conditions of Definition 3.1. The whole of Ω \ {P, R} must
+lie on one side of the (dashed) line through P and R.
+
+condition can be relaxed completely to allow the angle φQ between Γnc and Γ0nc to be any
+angle between 0 and π, with condition (ii) of Definition 3.1 replaced by condition (ii)0
+above, with the more general geometry illustrated in Figure 12(b). However, to return
+similar performance and accuracy for the same number of degrees of freedom we would,
+to cope with this extension, need to make significant changes to our HNA approximation
+space on Γnc , as we now explain. In general, the complexity of the approximation space
+(in particular the number of terms required in the ansatz (1)) will need to increase as
+the angle φQ decreases, in order to capture the increasing number of multiple reflections
+that can occur between the two sides Γnc and Γ0nc . The form of the approximation space
+will also differ depending on whether or not π/φQ is an integer.
+    We first consider the case where φQ = π/m for some integer m ≥ 2. (In this case, we
+note that the method of images provides a simple closed form Green’s function for the
+relevant canonical problem of scattering in a sector of angle φQ .) Informed by the case
+m = 2 (cf. in particular the discussion in Remark 3.7), we would define our (known)
+“leading order” behaviour (i.e. the generalisation of the first term Ψ in (13)) to be two
+times the normal derivative of a modified geometrical optics approximation to ∂u/∂n
+on Γnc , which would be a sum of m terms corresponding to the incident wave and the
+m − 1 higher order reflections of it in the sides Γnc and Γ0nc , with Fresnel integrals used
+to deal with shadow boundary effects. According to the principles of the Geometrical
+Theory of Diffraction (see, e.g., [6]), the remainder of the field on Γnc should then
+comprise diffracted waves emanating from P and R, and the (multiple) reflections of
+these waves in the sides Γnc and Γ0nc (we shall call such waves “diffracted-reflected”). To
+determine the phases associated with each of the diffracted-reflected waves, we appeal
+to the method of images, thinking of each diffracted-reflected wave as emanating from
+a certain “image corner”, obtained by an appropriate series of reflections of either P or
+R in the lines Γnc and Γ0nc . Recalling from the case m = 2 the interpretation in Remark
+3.7 of the second term in (13) as originating from the image corner P0 shown in Figure
+4(a), we can rewrite the second, third and fourth terms on the right hand side of (13)
+as
+
+                               vP eikrP + vR eikrR + vP0 eikrP0 ,                      (74)
+
+                                                  35
+                                    P0
+                                                                             P0
+                   R                                       R
+                        Γ0nc                                Γ0nc
+                          π/3                                  φ
+             P        π/3    π/3         R0        P       φQ QφQ
+                     Γnc Q                               Γnc Q    R0
+                     (a) φQ = π/3                      (b) φQ ∈ (π/3, π/2)
+
+
+
+Figure 13: Identifying phases of diffracted-reflected waves using the method of images.
+
+where, for an observation point x ∈ Γnc , we define rP := kx − Pk etc. Recall that
+the amplitude vP is approximated on a mesh geometrically graded towards P, and vR
+and vP0 are approximated by single polynomials supported on the whole side Γnc . The
+situation for the case m = 3 is illustrated in Figure 13(a). Here there are two image
+corners to consider: P0 , the reflection of P in Γ0nc (corresponding to diffracted waves
+emanating from P and being reflected onto Γnc by Γ0nc ), and R0 , the reflection of R,
+first in Γnc , then in Γ0nc (corresponding to diffracted waves emanating from R and being
+reflected onto Γnc via first Γnc then Γ0nc ). In the case m = 3 our HNA ansatz for ∂u/∂n
+on Γnc would then comprise the three-term leading order behaviour mentioned above,
+plus the sum
+
+                        vP eikrP + vR eikrR + vP0 eikrP0 + vR0 eikrR0 ,              (75)
+
+where the amplitudes vP , vR , vP0 and vR0 are to be approximated numerically. As in
+the case m = 2, we expect vP to have a singularity at P, and therefore propose to
+approximate it on a mesh geometrically graded towards P (as per the middle mesh in
+Figure 5). We expect vR to be slowly-varying on Γnc , and propose to approximate it
+by a single polynomial supported on the whole of Γnc ; we also expect that the same
+approximation strategy should work for the amplitudes vP0 and vR0 associated with
+the diffracted-reflected waves, provided that the shadow boundaries generated by the
+reflection processes involved do not intersect Γnc . A sufficient condition to ensure that
+such intersection does not occur is that max(φR , φP ) < π/2, where the angles φR and φP
+are defined as in Figure 12(b). When this condition fails it would be necessary to modify
+the approximation strategy for vP0 and vR0 to deal with possible rapid variation across
+the shadow boundaries. One approach to this could be to premultiply vP0 and vR0 by
+appropriate special functions/canonical solutions such as Fresnel integrals or generalised
+Fresnel integrals (cf. [6, §5.10]); another could be to approximate vP0 and vR0 on meshes
+geometrically graded towards the relevant shadow boundaries.
+    For φQ = π/m, m > 3, the above remarks generalise in a straightfoward way: to
+capture the diffracted-reflected fields one must add to the leading order behaviour a gen-
+eralisation of the sum (74) consisting of m+1 terms, with the final term in (74) replaced
+by a sum of m − 1 terms associated with the first m − 1 image corners encountered when
+moving clockwise around Q, starting from R, in angular increments of φQ . Provided
+that max(φR , φP ) < π/2, each of the associated amplitudes would be approximated by
+
+                                              36
+a single polynomial supported on the whole side Γnc . (By symmetry, the image corners
+encountered when moving anti-clockwise around Q need not be considered, since these
+produce waves which have the same phases on Γnc as the clockwise image corners.)
+    When φQ ∈ (π/m, π/(m − 1)) for some integer m ≥ 2, the situation is a little more
+complicated. (In this case, we note that the method of images no longer provides an
+exact Green’s function for scattering in a sector of angle φQ ; the Green’s function now
+has a component corresponding to diffraction from the reentrant corner.) Provided that
+max(φR , φP ) < π/2, we would, as usual, base our (known) leading order behaviour on
+a modified geometrical optics approximation, with shadow boundary effects dealt with
+using Fresnel integrals. This would again involve a sum of m terms corresponding to
+the incident wave and its m − 1 higher order reflections; but geometrical considerations
+imply that the highest order reflected wave in the geometrical optics approximation is
+non-zero on Γnc over a reduced range of incidence directions compared to the other
+reflected waves.
+    To illustrate this, it is simplest to consider the case m = 2, so that φQ ∈ (π/2, π).
+In this case we would take our leading order behaviour to be two times the normal
+derivative of the sum
+      (                                      (
+        E(r, θ − α), α ∈ [π/2, π + φQ ],        E(r, θ + α), α ∈ [π/2, 2π − φQ ],
+                                           +                                         (76)
+        0,             otherwise                0,           otherwise
+
+where E(r, ψ) is defined as in Lemma 3.5. Note that the term corresponding to the
+incident wave (E(r, θ−α)) is non-zero for α up to π+φQ , whereas the term corresponding
+to the reflected wave (E(r, θ + α)) is non-zero only for α up to 2π − φQ , because the
+reflected rays do not strike Γnc for α ∈ [2π − φQ , π + φQ ).
+    To determine the phases present in the remainder of the field, and obtain an ansatz
+similar to (74) or (75), one can again appeal to the method of images, as illustrated for
+the case m = 3 in Figure 13(b). But we need to make two changes compared to the case
+φQ = π/m. First, we need only consider the first m − 2 image corners encountered when
+moving clockwise around Q, starting from R, in angular increments of φQ , because the
+(m − 1)th image corner is no longer “visible” on Γnc . (So in the case m = 2 we should
+remove the term vP0 eikrP0 from the ansatz (74); in the case m = 3 we should remove
+the term vR0 eikrR0 from (75)). Second, we need to add a term vQ eikrQ , corresponding
+to diffraction from the reentrant corner Q. The amplitude vQ will have a derivative
+singularity at Q (in contrast to the case φQ = π/m when the solution is smooth at Q),
+and we therefore propose to approximate it on a geometric mesh graded towards Q.
+    To summarize, we have sketched how to modify our HNA approximation space for the
+numerical approximation of the solution of the Dirichlet scattering problem for polygons
+in the following class (which contains our original class C):
+Definition 8.1 (The class C 0 ). A polygon Ω ⊂ R2 is a member of the class C 0 if, relative
+to each corner Q at which the exterior angle φQ is smaller than π, the following two
+conditions hold (where P, Q, R, φR and φP are as in Figure 12(b)):
+ (i) The whole of Ω \ {P, R} lies on one side of the line through P and R;
+
+ (ii) max(φR , φP ) < π/2.
+
+                                            37
+    We believe that with the modifications described above, one should observe the same
+qualitative performance of our BEM to that for the class C (i.e. exponential decay in error
+with increasing polynomial degree and only logarithmic growth in number of degrees of
+freedom to maintain accuracy as k increases). We leave experimental verification of this
+for future work. At present our rigorous best approximation analysis holds only for the
+case φQ = π/2. But it seems plausible that, with significant further work, our analysis
+could be generalised, at least to the case φQ = π/m, where m ≥ 3 an integer, because
+of the existence of a simple closed form Green’s function for scattering in a sector of
+angle π/m (this was a key ingredient in our analysis for the case φQ = π/2). However,
+we anticipate that extending the analysis to general φQ would be considerably more
+challenging.
+    Further generalisation to polygons outside the class C 0 would require more significant
+modifications to our HNA approximation space. In particular, when more than three
+corners of the polygon are visible from one side of the polygon, the multiple scattering
+effects are in general considerably more complicated. However, as remarked in §1, algo-
+rithms developed for determining the high frequency behaviour in the case of scattering
+by multiple smooth convex scatterers (e.g. [22, 20, 21, 3]) may be helpful as a source of
+ideas for how to deal with the interactions between distant parts of the scatterer which
+are visible to each other. We note also the recent work [23] on the design of HNA ap-
+proximation spaces for transmission problems, which exhibit similar multiple scattering
+phenomena to those encountered here. However, we leave further discussion to future
+work.
+
+
+References
+ [1] Digital Library of Mathematical Functions. National Institute of Standards and
+     Technology, from http://dlmf.nist.gov/, release date: 2010-05-07.
+
+ [2] M. Alazah, S. N. Chandler-Wilde, and S. La Porte, Computing Fresnel
+     integrals via modified trapezium rules, submitted to Numer. Math., preprint at
+     http://arxiv.org/abs/1209.3451, (2012).
+
+ [3] A. Anand, Y. Boubendir, F. Ecevit, and F. Reitich, Analysis of mul-
+     tiple scattering iterations for high-frequency scattering problems. II: The three-
+     dimensional scalar case, Numer. Math., 114 (2010), pp. 373–427.
+
+ [4] T. Betcke, S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and
+     M. Lindner, Condition number estimates for combined potential boundary integral
+     operators in acoustics and their boundary element discretisation, Numer. Methods
+     PDEs, 27 (2011), pp. 31–69.
+
+ [5] T. Betcke and E. A. Spence, Numerical estimation of coercivity constants
+     for boundary integral operators in acoustic scattering, SIAM J. Numer. Anal., 49
+     (2011), pp. 1572–1601.
+
+
+
+
+                                            38
+ [6] V. A. Borovikov and B. Y. Kinber, Geometrical Theory of Diffraction, vol. 37
+     of IEE Electromagnetic Waves Series, Institution of Electrical Engineers (IEE),
+     London, 1994.
+
+ [7] J. J. Bowman, T. B. A. Senior, and P. L. E. Uslenghi, Electromagnetic
+     and acoustic scattering by simple shapes , New York, Hemisphere Publishing Corp.,
+     1987.
+
+ [8] O. P. Bruno, Fast, high-order, high-frequency integral methods for computational
+     acoustics and electromagnetics, in Topics in Computational Wave Propagation,
+     vol. 31 of Lect. Notes Comput. Sci. Eng., Springer, 2003, pp. 43–82.
+
+ [9] O. P. Bruno and F. Reitich, High order methods for high-frequency scattering
+     applications, in Modeling and Computations in Electromagnetics, H. Ammari, ed.,
+     vol. 59 of Lect. Notes Comput. Sci. Eng., Springer, 2007, pp. 129–164.
+
+[10] S. N. Chandler-Wilde, Boundary value problems for the Helmholtz equation in
+     a half-plane, in Proc. Third Int. Conf. on Mathematical and Numerical Aspects of
+     Wave Propagation, SIAM, 1995, pp. 188–197.
+
+[11] S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and M. Lindner,
+     Condition number estimates for combined potential boundary integral operators in
+     acoustic scattering, J. Integral Equations Appl., 21 (2009), pp. 229–279.
+
+[12] S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and E. A. Spence,
+     Numerical-asymptotic boundary integral methods in high-frequency acoustic scatter-
+     ing, Acta Numer., 21 (2012), pp. 89–305.
+
+[13] S. N. Chandler-Wilde, D. P. Hewett, S. Langdon, and A. Twigger,
+     A high frequency BEM for scattering by non-convex obstacles, in Proc. 10th Int.
+     Conf. on Mathematical and Numerical Aspects of Waves, Vancouver, Canada, 2011,
+     pp. 307–310.
+
+[14] S. N. Chandler-Wilde and S. Langdon, A Galerkin boundary element method
+     for high frequency scattering by convex polygons, SIAM J. Numer. Anal., 45 (2007),
+     pp. 610–640.
+
+[15] S. N. Chandler-Wilde, S. Langdon, and M. Mokgolele, A high frequency
+     boundary element method for scattering by convex polygons with impedance bound-
+     ary conditions, Commun. Comput. Phys., 11 (2012), pp. 573–593.
+
+[16] S. N. Chandler-Wilde and P. Monk, Wave-number-explicit bounds in time-
+     harmonic scattering, SIAM J. Math. Anal., 39 (2008), pp. 1428–1455.
+
+[17] D. Colton and R. Kress, Inverse Acoustic and Electromagnetic Scattering The-
+     ory, Springer-Verlag, Berlin, 1992.
+
+[18] D. L. Colton and R. Kress, Integral Equation Methods in Scattering Theory,
+     John Wiley & Sons Inc., New York, 1983.
+
+
+                                          39
+[19] V. Domı́nguez, I. G. Graham, and V. P. Smyshlyaev, A hybrid numerical-
+     asymptotic boundary integral method for high-frequency acoustic scattering, Numer.
+     Math., 106 (2007), pp. 471–510.
+
+[20] F. Ecevit, Integral equation formulations of electromagnetic and acoustic scat-
+     tering problems: convergence of multiple scattering interations and high-frequency
+     asymptotic expansions, PhD thesis, University of Minnesota, 2005.
+
+[21] F. Ecevit and F. Reitich, Analysis of multiple scattering iterations for high-
+     frequency scattering problems. Part I: the two-dimensional case, Numer. Math., 114
+     (2009), pp. 271–354.
+
+[22] C. Geuzaine, O. Bruno, and F. Reitich, On the O(1) solution of multiple-
+     scattering problems, IEEE Trans. Magn., 41 (2005), pp. 1488–1491.
+
+[23] S. G. Groth, D. P. Hewett, and S. Langdon, Hybrid numerical-asymptotic
+     approximation for high frequency scattering by penetrable convex polygons, Submit-
+     ted for publication - University of Reading preprint MPS-2013-02, (2013).
+
+[24] D. P. Hewett, S. Langdon, and J. M. Melenk, A high frequency hp boundary
+     element method for scattering by convex polygons, SIAM J. Numer. Anal., 51 (2013),
+     pp. 629–653.
+
+[25] J. B. Keller, Geometrical theory of diffraction, J. Opt. Soc. Am. A, 52 (1962),
+     pp. 116–130.
+
+[26] R. G. Kouyoumjian and P. H. Pathak, A uniform geometrical theory of
+     diffraction for an edge in a perfectly conducting surface, P. IEEE, 62 (1974),
+     pp. 1448–1461.
+
+[27] R. Kress, Minimizing the condition number of boundary integral operators in
+     acoustic and electromagnetic scattering, Quart. J. Mech. Appl. Math., 38 (1985),
+     p. 323.
+
+[28] F. Oberhettinger, On asymptotic series for functions occuring in the theory of
+     diffraction of waves by wedges, J. Math. Phys., 34 (1956), pp. 245–255.
+
+[29] A. D. Rawlins, High-frequency diffraction of a electromagnetic plane wave by an
+     imperfectly conducting rectangular cylinder, J. Engrg. Math., 76 (2012), pp. 157–
+     180.
+
+[30] C. Schwab, p− and hp− Finite Element Methods., Clarendon Press, Oxford, 1998.
+
+[31] E. A. Spence, S. N. Chandler-Wilde, I. G. Graham, and V. P.
+     Smyshlyaev, A new frequency-uniform coercive boundary integral equation for
+     acoustic scattering, Comm. Pure Appl. Math., 64 (2011), pp. 1384–1415.
+
+[32] E. A. Spence, I. V. Kamotski, and V. P. Smyshlyaev, Coercivity of com-
+     bined boundary integral equations in high-frequency scattering, Submitted, (2013).
+
+
+                                          40
+[33] F. Stenger, Numerical Methods Based on Sinc and Analytic Functions, Springer-
+     Verlag, 1993.
+
+[34] E. C. Titchmarsh, Theory of Functions, 2nd ed., OUP, 1939.
+
+[35] A. Twigger, Boundary Element Methods for High Frequency Scattering, PhD
+     thesis, University of Reading, 2013.
+
+
+
+
+                                       41
+

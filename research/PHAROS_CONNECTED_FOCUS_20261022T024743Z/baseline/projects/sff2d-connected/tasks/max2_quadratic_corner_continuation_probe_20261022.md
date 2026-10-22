@@ -1,0 +1,44 @@
+# max2 — U3 first proof probe: complete quadratic corner continuation
+
+## Where the project stands
+
+Read fixedPROBLEM.md and expert_guidance/GUIDANCE.md. Original2D fixedk,d/unitp/fullcomplexF and completeconnectedobstacle class unchanged. Humanrequires3C+3U; this is aUproofprobe, not anoriginalphysicalcounterexampletask. Native62d3bf00a06845a8 already supplies the generaloriginal-source/cover entrance withoutCE, and45afb76ace565c1e supplieszero singularcoordinate-logloss; neitherclaimsCEororiginaluniqueness.
+
+Your latest completedreport worker_report/max2/20261021T210423Z.md (782lines, wholefinalmanuscriptincluded) wasFULLYread bymain before its priorhandoff; its routeassessment has justbeen reread. Independent full_closed_source_cancellation_audit.md confirmed thecompletefixed-orderabsolute-rankfailure, notanoriginalsourceexclusion. ThatboundedMtask endednaturallyandstoppedround22. No morefixedHankelorders areassigned. Mminimumexplorationnowcontinues throughsub5'sdifferentoriginalsurfaceweightedcounting audit; sub2checks a newactualsourcefiniteclusterexclusion. Youreplace thenaturallycompletedsub1 U3share aftermainread itsentire313linereport/final.
+
+## One precise local theorem to probe
+
+Fix k>0. In a diskB centered0 letGamma1,Gamma2 becompleteembeddedC∞arcs through0, transversal there, eachdividingB intoonefluidhalf-neighborhoodH_j andonesidedmaterial. Choosefluidhalves soOmega=H1 unionH2 hasthree sectorsnear0. Let complexU_j solve(Delta+k²)U_j=0 inH_j, beC∞up totheirwholelocalboundary, vanishonALL ofGamma_j intersectB, and agreeonH1 intersectH2. TheircommonfieldU thuslivesonOmega. Retaincompletehalf-arcs, commonjetsandactualoverlap; nottwoindependentlychosensectorfields.
+
+Assumeafteroneconstantphase rotation thatu=ReU has a nonzeroquadraticleadinghomogeneousharmonicjet andv=ImU has a firstnonzero finitejet ofordern>2. Retainreal-linearindependence of thetwofields and finitevanishingorder for everynonzeroreallinearprojection, as in theactualcomparisonconfiguration. Quadraticu forcesits twoleadingnodallinesorthogonal; this is a subcaseofCE, notanextraassumptiononthe originalglobalgoal.
+
+**ProbeQCE:** Mustthis SAME U extendtoafullneighborhoodof0 asananalytic solutionof(Delta+k²)U=0? ProveQCE, orconstructanexactlocalcountermodelmeetingALLlistedconditions, orreporttheprecise failedmechanism after a substantiveattempt. A countermodelwouldrefute onlythisauxiliarycontinuationlemma, nottheoriginalscattererproblem andnotC. An arbitraryflatVekuasectorfieldwithoutbothactualcompletezerowalls isnotacountermodel.
+
+## Concrete proposed mechanism and fragility test
+
+Mainproposesa firstevidentiaryprobe using the specialquadraticnodalstructure, NOTanothergeneralFuchsname. Atm=2, thegivenfourwallhalf-branches mayexhaustthelocalu-zero set. Ifthatcanbeprovedwiththefullone-sidednodalremainder, bothwalls mayprovideactual localzeroinclusionforv, enablingexactdivisionthroughtransversalzeros and acontrolledratio v/u. The localratio equation div(u² grad(v/u))=0 mustretainallzeros anddegeneracy. Combineit, iflegitimate, withtheactualquadraticgradient/Legendrecoordinate fromthelatestreport or apositiveHelmholtzhost/stream/quasiregularfactorization. Thepurposeisto useBOTHcompletewalls andtwoindependentphases tocontrolthepreviouslyfreewallmode orfillthemissingsector.
+
+Theseareideas toTEST, not premises. Youmustprove zeroinclusionin theentireactualnearbydomain beforedivision; nohiddenu-nodalbranchmaybedeleted. A ratioonOmegaalone doesnotextendthroughmissingmaterial. Astream/branchedcoordinateisnotautomaticallyholomorphicor globallyone-to-one; anyoverlappingcovertransition, transformedpotential andsource termmustbe retained. Ifthisspecialmechanismonlyrephrases theunknownCEsystem orfailsa concreteexample, recordthat andstopatacoherentboundary ratherthanclaiming newregularity.
+
+Thealreadyvalidgradientcoordinate form=2aloneisnotthenewresult. Theincrement is whether fullnodaldivision/two-wallstructure controls themissingpiece; theprevioushelperdidnotattemptthatcompleteproof. Itsrecommendationwas0readygeneralworkerprobes; mainmakes this explicitlyboundedfragilitytestwithlowerconfidence, not a claimof standingrouteprogress. Generalm>2 andglobaluniquenessareoutside this firstprobe.
+
+## Materials and earlier failures
+
+- literature/notes/degenerate_corner_regularity_source_audit.md: copiedEXACTLYfromsubagents/sub1/literature/notes/ afternaturalcompletion, all313linesread bymain. ReadFULL. Itgiveslegalblow-upPDE((D+m)²+partial_theta²+k²r²)a=0 andm2gradientcoordinates, butnoCE. ItshowsordinarymovingwallDirichletprincipalconditionleavesonefreewallmode; angularprincipalcoefficientdoesnotvanish,soBriot–Bouquet/TaharaorhyperbolicFuchs theoremcannotbesimplycited.
+- literature/notes/actual_corner_three_sector_continuation.md: actualC/Fsplit, samefulltwo-wallconfiguration, fixed-wallSUCPversusmoving-wallproblem, conditionalWatsonq beta>pi. NoC∞rate follows. Weakflatdiagnosticlacksrequiredwalls.
+- literature/notes/actual_corner_analytic_extension_audit.md andmixed_source_free_boundary_applicability.md: ordinaryKN/KNS extra-boundary-law/coveragefailure, not proofthatallcoordinatesfail.
+- literature/notes/1402.2888.md,1506.08041.md andprimary Logunov–Malinnikova1402.2888v2/1506.08041v3: exactfullzeroinclusion/equalityrequirements andinterioranalyticdivision. Readactualhypotheses/proofbeforeuse; theirinteriordomaintheoremdoesnotbyitselfextendyourfieldacrossunknownwallorvertex.
+- planar_positive_history_coverage.md andhistory_r017_interfaces.md: reviewedR001completecells/hiddenfluid/finiteone-sidednodalbranches,R010five-orderconstraints,R013finitefibers/commongerm arehighconfidencebaseline. Useprecisesourcesandonlynecessarynativegatefornewloadbearinguse; nohistoricalcorpusreproof.
+- C093–C095positivegeneralinputinverse/physicalrealization/jointdegree,c093_c095_positive_interfaces.md: localdoublewallgermsarepossible, soevenQCEdoesnotbyitselfexclude originalpair. No3Dfactimport.
+
+## Intended original consumer and siblings
+
+Ifproved,QCEpaysonlythequadratic actualcrossing continuation interface, afterits ownnativegate. It doesnotshowallcrossingsquadratic, exclude curvedanalyticdoublewallgerms, closehiddenfluid/globalmonodromy, orproveoriginaluniqueness. Explainwhat additionalglobalroute wouldconsume it andwhatstillfails; do notcounta restrictivecaseasfulltargetprogress.
+
+C1maxactualp construction,C2max3actualtiltedconnectedoutput,C3max4completeSECTIONgate areseparate. U1sub2sourceclusterexclusionaudit,U2sub5Greenweightedcountingaudit areseparate. Noadditionalactors.
+
+## Deliverable and single gate
+
+NO fact_submit untilnewindividualmaingrant; max4holds solecurrentgate. Publishonecompletecandidate/prooforprecisefailure/countermodel withalllocalhypotheseschecked, fullGMtextandmandatorytimestampedreport, exactold/newinputs, routeassessmentandfirstunpaidarrow. Endatnaturalcompleteboundaryso maincanassesswhetherthisprobeearnsfurtherallocation.
+
+Prosefirst; any mathematicalcomputationONLYpharoscomputeDEFAULT andscripts/results incomputation, neverbarescripts/blindsweeps/routineheavy. Nootherproject/others'worker-private-memory, externalpublication/messages, model/account/Goalchanges. Preserve6research/oneverifiercap.

@@ -1,0 +1,916 @@
+## External-reference identities and conventions
+
+The reference identifier NIST-DLMF-Ch10 denotes NIST Digital Library of
+Mathematical Functions, Chapter 10, Bessel Functions, by F. W. J. Olver and
+L. C. Maximon, https://dlmf.nist.gov/10; the exact sections below were
+read on 2026-10-21. This reference work has no arXiv identifier. The proof
+uses no searched arXiv theorem and no unverified project predecessor.
+
+DLMF 10.2.2 defines
+J_n(z)=(z/2)^n sum_{j>=0}(-z^2/4)^j/[j!(n+j)!] for integer n>=0.
+DLMF 10.8.1 gives, on a branch of log avoiding the nonpositive real axis,
+
+Y_n(z)=-(z/2)^(-n)/pi sum_{j=0}^{n-1}(n-j-1)!(z^2/4)^j/j!
+       +(2/pi)log(z/2)J_n(z)
+       -(z/2)^n/pi sum_{j>=0}[psi(j+1)+psi(n+j+1)]
+                         (-z^2/4)^j/[j!(n+j)!],
+
+where an empty finite sum is zero, psi(m)=sum_{h=1}^{m-1}1/h-gamma_E
+for integer m>=1, and gamma_E is Euler's constant. The logarithmic
+branch continues the real logarithm at positive radii.
+
+DLMF 10.5.2--3 gives W(J_n,Y_n)=2/(pi z) and
+W(J_n,H_n^(1))=2i/(pi z), with W(f,g)=fg'-f'g and H_n^(1)=J_n+iY_n.
+DLMF 10.6.1--2 gives C_{n-1}+C_{n+1}=2n C_n/z and
+C_n'=C_{n-1}-n C_n/z=-C_{n+1}+n C_n/z for C=J,Y,H^(1).
+These are used at positive real radii and their chosen complex neighborhoods.
+
+DLMF 10.2.5 gives
+H_n^(1)(z)~sqrt(2/(pi z))exp(i(z-n pi/2-pi/4))
+as |z| tends to infinity in every closed subsector of -pi<arg z<2pi,
+for fixed n. The derivative recurrence gives the needed differentiated
+outgoing leading terms for the fixed orders of the circle Green kernel.
+The kernel uses n=0 and finitely many derivatives with a source on a fixed
+compact circle, so the large-distance asymptotic is uniform there.
+
+DLMF 10.21(i), specifically 10.21.2, says that the positive zeros j_{nu,m}
+of J_nu are simple for nu>=0 and
+j_{nu,1}<j_{nu+1,1}<j_{nu,2}<j_{nu+1,2}<... .
+DLMF 10.21(iv) gives strict increase of j_{nu,m} with nu>=0 for
+each integer m>=1. Only nonnegative integer orders and positive radii are
+used in the seed argument. The uniform large-order operator estimates
+needed later are derived from the complete series within this proof;
+they are not imported from a fixed-order asymptotic.
+
+## 2. The exact seed, including the entire real kernel
+
+Zeros of phi_m to the right of a are simple by uniqueness for its second order
+ODE. After v=sqrt(r)phi_m the equation is
+
+    -v''+(m^2-1/4)r^(-2)v=v.
+
+As a tends to infinity its potential tends uniformly to zero on any fixed
+length interval measured from a. Normalize v'(a)=1, which does not change
+the zeros. ODE continuous dependence, simplicity, and
+the zero count therefore give b_(m,j)(a)-a -> j pi. As a decreases to zero,
+phi_m(r;a)/Y_m(a) tends to J_m(r), locally away from zero. There are no extra
+zeros before j_(m,1): on the interval preceding that first J_m zero,
+(Y_m/J_m)'=2/(pi r J_m^2)>0, and the equation phi_m=0 has only r=a.
+Simple-zero convergence on successive compact intervals and this count give
+b_(m,j)(a)->j_(m,j).
+More explicitly, on each interval between two consecutive J_m zeros the
+same ratio Y_m/J_m increases from minus infinity to plus infinity and takes
+the value Y_m(a)/J_m(a) exactly once. This rules out an uncounted zero
+between the compact neighborhoods of the limiting simple zeros.
+
+The Bessel zeros satisfy j_(0,2)<j_(3,1). Here is a useful check that does not
+use decimal root tables. Interlacing gives j_(0,2)>j_(1,1). The first zero
+of J_1 is larger than pi: apply the Dirichlet Poincare inequality to
+sqrt(r)J_1 on (0,j_(1,1)); its strictly positive potential is 3/(4r^2).
+At x=j_(0,2), J_1(x)<0 and the recurrence gives
+J_3(x)=(8/x^2-1)J_1(x)>0. Monotonicity in order gives
+j_(3,2)>j_(0,2). Since J_3 is positive before its first zero and negative
+between its first two zeros, this proves the claimed inequality.
+
+The zero interlacing and order monotonicity just used are, explicitly, the
+positive-simple-zero interlacing for contiguous J orders and strict increase
+of j_(nu,j) with nu>=0 (NIST DLMF 10.21(i),(iv), consulted 2026-10-21).
+They also follow by Sturm comparison of the displayed radial operators.
+No asymptotic zero or approximate root is substituted for a or b.
+
+Thus b_(0,2)-b_(3,1) is negative near zero and tends to pi at infinity.
+It is continuous. Its zero set is nonempty, closed away from zero, and bounded
+away from zero, so its least positive element a exists.
+
+On (a,b), write lambda_(m,j) for the Dirichlet eigenvalues of the radial
+operator above. Its quadratic form shows, by min-max, that for m>m',
+
+    lambda_(m,j)>=lambda_(m',j)+(m^2-m'^2)/b^2.
+
+Eigenvalues for fixed m are simple and strictly increasing in j. At our
+crossing lambda_(0,2)=lambda_(3,1)=1. For m=1,2 the first eigenvalue is
+strictly below 1 and the second is strictly above 1. For m>=4 even the first
+is above 1. All later radial states are above the corresponding first or
+second state. Fourier separation consequently proves that the complete
+REAL Dirichlet kernel of Delta+1 on the annulus is exactly
+
+    span_R{phi_0,phi_3 cos(3theta),phi_3 sin(3theta)}.                (2.1)
+
+This also gives a positive gap on its full complement: only finitely many
+angular orders can have eigenvalues in a fixed bounded interval, by the form
+inequality. The sine mode has not been omitted.
+
+The Wronskian gives phi_m'(a)=-2/(pi a). At a common zero b,
+J_m(b)=E_m J_m(a) and Y_m(b)=E_m Y_m(a); hence
+phi_m'(b)=-2/(pi b E_m). The second radial zero for m=0 has negative
+derivative and the first for m=3 has positive derivative. Therefore
+E_0>0>E_3 and the constants in Section 1 have the stated signs.
+
+Equation (1.1) gives U0=q0+s0 by direct expansion of H=J+iY.
+The scattered field s0 is the actual outgoing Dirichlet response to q0 on
+the inner circle, since H_m(a)!=0. Its phase-normalized material normals are
+
+    c_a0=gamma(1+zeta C), c_b0=B.
+
+For real t, |1+zeta t|>=v/|zeta| and
+|alpha+zeta beta t|>=|alpha|v/|zeta|. Both normal fields are everywhere
+nonzero, and both have winding zero (their image is a repeatedly traversed
+line segment avoiding zero).
+
+## 3. Complete real Fourier algebra and the fixed tail inverse
+
+On the circular pair, the complete outgoing propagation is the multiplier E_n.
+For an incident increment delta g put
+F=e^(-i chi)(delta g|_b-E delta g|_a). The full linearized outer trace is
+
+    F-gamma E[(1+zeta C)h]+B h_b.                                  (3.1)
+
+Here h,h_b are real material-normal velocities. With e_r=Re E and
+e_i=Im E, the condition that h_b be real is Ah=r(F), where
+
+    A=alpha e_i+v(alpha e_r M_C-beta M_C e_r)
+       +u(alpha e_i M_C+beta M_C e_i)
+       +(u^2+v^2)beta M_C e_i M_C,
+    r(F)=gamma^(-1)[alpha Im F+u beta C Im F-v beta C Re F].         (3.2)
+
+These real and imaginary parts are those of functions, not of individual
+complex Fourier coefficients. Multiplication satisfies
+(M_C h)_n=(h_(n-3)+h_(n+3))/2 for all integers. This derives (3.2), including
+both shifts at every intermediate step. In particular it retains all cross-zero
+rows. The mean row of A is zero: Im E_0=Im E_3=0 and
+alpha E_0=beta E_3=-2/(pi b). A regular incident mismatch has
+F_0=F_3=F_-3=0, so r(F) also has zero mean.
+
+For n>=N>=7 restrict h to have zero coefficients for |n|<N and inspect row
+n+3 in either the real cosine or the real sine basis. Its diagonal coefficient
+is
+
+    D_n=(v/2)(alpha Re E_(n+3)-beta Re E_n)
+           +(u/2)(alpha Im E_(n+3)+beta Im E_n).                    (3.3)
+
+The only other possible input indices are n-3,n+3,n+6,n+9. The coefficient
+of n+6 divided by D_n tends to
+
+    rho=(alpha q^3-beta q^6)/(alpha q^3-beta)
+       =(t q^3+q^6)/(t q^3+1), t=-alpha/beta>0,
+
+which lies in (0,1). All other normalized bands tend to zero.
+
+For clarity, all-order estimates, rather than a sampled tail, justify this.
+Uniformly on any fixed compact radial set away from zero and its chosen log
+cut, the integer-order series give
+
+    J_n(z)=(z/2)^n/n! [1+O(n^(-1))],
+    Y_n(z)=-(n-1)!(2/z)^n/pi [1+O(n^(-1))],
+    H_n'(z)/H_n(z)=-n/z+O(n^(-1)).                                (3.4)
+
+One can check uniformity directly in the finite leading sum for Y_n:
+successive absolute ratios are at most Z^2/[4(n-1)], because
+(j+1)(n-j-1)>=n-1. The logarithmic J_n term and the remaining infinite series,
+after division by (n-1)!(2/z)^n, are bounded by a constant times
+(Z^2/4)^n(1+log(n+1))/[n!(n-1)!]. The same bounds differentiated once
+follow by inserting the powers j; fixed further derivatives are similar.
+The J_n series has successive ratio at most Z^2/[4(n+1)]. These estimates
+prove (3.4), including its derivative, on compact complex sets.
+The complete integer Y series is DLMF 10.8.1; this argument proves the needed
+uniform bounds instead of using the fixed-z asymptotic alone.
+
+Consequently E_n/q^n->1, Im E_n/q^n->0, and
+D_n/q^n -> v(alpha q^3-beta)/2 !=0. For the normalized high-row operator
+B_N, its difference from I+rho S^6 is a finite sum of shifts whose coefficient
+suprema tend to zero as N tends to infinity; (S^6 h)_n=h_(n+6).
+After conjugation by e^(sigma n)(1+n)^p, all shift weights are bounded
+uniformly for 0<=sigma<=5 and n>=N. Thus the remainder R_N tends to zero
+in operator norm, simultaneously in the cosine and sine tails. Choose N
+once as the first integer >=7 for which D_n!=0 for all n>=N and
+
+    sup_(0<=sigma<=5)||R_N||<= (1-rho)/2.                          (3.5)
+
+This is an exact definition by a full-tail bound whose existence has just
+been proved. For each of these weights ||S^6||<=1, so
+||B_N-I||<=(1+rho)/2<1. Its Neumann inverse retains every tail row.
+
+The low nonconstant rows are the 2N+4 real coordinates of frequencies
+1,...,N+2. Once they are filled by the controls in Section 4, the map
+
+    (h,c) -> Ah-sum c_psi psi
+
+is a bounded real isomorphism
+
+    {h in A_sigma^p real:h_n=0 for |n|<N} x R^M
+             -> {f in A_(sigma+ell)^p real:f_0=0}.                (3.6)
+
+To solve it, invert all rows >=N+3 with B_N and set each low coefficient
+c_psi=(Ah-f)_psi. Low rows involving high inputs are finite bands and hence
+bounded. No low-row rank assertion about the unsliced operator is required.
+In particular (3.6) has zero kernel and zero cokernel.
+
+## 4. Controls, their exact compatibility margin, and the anchor
+
+For n!=0,3 the determinant Delta_n is nonzero by (2.1). For (1.3) its
+phase-normalized mismatch is F_psi=gamma zeta psi/(alpha v), and
+
+    gamma^(-1) Im(conjugate(B) F_psi)=psi.                         (4.1)
+
+For n=3 use (1.4), whose mismatch is
+
+    F_psi3=-2gamma psi_6/(v beta)-gamma zeta psi_9/(alpha v).
+
+The identity C psi_6=(psi_9+psi_3)/2 holds for *both* cosine and sine. With
+the real function t_psi=-2gamma psi_6/(alpha v beta), it gives
+
+    F_psi3=gamma zeta psi_3/(alpha v)+B t_psi.
+
+Equation (4.1) follows here too. Thus the finite compatibility matrix in the
+normalization (3.6) is exactly -I_M, of minimum singular value one. This is
+not a genericity assertion. Each Q is a finite regular field and belongs to
+every X_L.
+
+Define the bounded real linear map
+
+    C0 f = [(r(e^(-i chi)(f|_b-E f|_a)))_psi]_(psi in Psi).          (4.2)
+
+The subscript means the usual real cosine or sine coefficient (integral
+against psi divided by pi). Only finitely many input modes enter these
+coordinates. Formula (4.1) proves C0 Q_psi=e_psi. It also proves real linear
+independence of the entire control list. Let P0=I-Qvec C0, where
+Qvec lambda=sum lambda Q_psi. Start the iteration for g at the base geometry
+with
+
+    c^(0)=-C0(g-q0),
+    g+c^(0).Q=q0+P0(g-q0).                                      (4.3)
+
+The effective initial input is unchanged when g is replaced by g-lambda.Q
+and c^(0) by c^(0)+lambda. This is the exact anchor used in (1.6).
+
+## 5. Real conformal geometry and the complete pulled-back problem
+
+Allow arbitrary complex Laurent coefficients for Phi; no reflection symmetry
+of the physical curves is imposed. Define Phi^*(w)=conjugate(Phi(conjugate(w))).
+For real s,theta put r=e^s and
+
+    z_+=Phi(r e^(i theta)), z_-=Phi^*(r e^(-i theta)),
+    X_r=((z_++z_-)/2,(z_+-z_-)/(2i)),
+    J_r=Phi'(r e^(i theta))Phi^*'(r e^(-i theta)),
+    j_r=r sqrt(J_r).                                             (5.1)
+
+The square root is the branch close to b. On the real shell X_r is the
+ordinary plane map Phi and j_r=|partial_theta X_r|. Its material normal
+points in the increasing-r direction on *both* walls. On the inner boundary
+this is opposite to the shell's outward normal. Closeness in ||.||_(16,H)
+makes Phi a diffeomorphism on the real compact shell. One direct proof is
+to extend the small perturbation from this compact annulus to a slightly
+larger real neighborhood with uniformly small first derivative, and then
+use the Lipschitz lower bound for bw plus that perturbation. Its circles
+are therefore embedded, strictly nested Jordan curves. The same conclusion
+also follows from local invertibility plus the separation of distant pairs.
+
+For a true Helmholtz field u pulled back by Phi the exact planar equation is
+
+    u_ss+u_thetatheta+V_Phi(s,theta)u=0,
+    V_Phi=e^(2s)J_(e^s),     log Q<s<0.                           (5.2)
+
+Let Lambda_X denote the complete exterior outgoing Dirichlet-to-conormal
+operator in the theta parameter: Lambda_X f=|X'| partial_nu u for the actual
+outgoing solution with trace f. Its construction is supplied next. The exact
+outer condition for the scattered field is simply
+
+    u_s(0)=Lambda_(X_1) u(0).                                    (5.3)
+
+There is no gauge factor, half-integer radial shift, or approximate Robin
+operator in (5.2)-(5.3). For analytic estimates the product in J is the
+analytic reflection product in (5.1), not an antiholomorphic substitution
+at a complex theta.
+
+The input series also has an explicit complex meaning. With
+z_+=x_1+i x_2,z_-=x_1-i x_2, its n>=0 basis is
+
+    z_+^n sum_(j>=0) (-z_+z_-/4)^j n!/[j!(n+j)!],
+
+and for n<0 replace z_+^n by z_-^|n|. On |z_+|,|z_-|<=M<L this converges
+normally with all fixed derivatives; the series after its leading power is
+bounded by exp(M^2/4), and differentiation introduces only fixed powers of
+|n| absorbed by (M/L)^|n|. With M=b e^H0+1 the selected L therefore controls
+all compositions and derivatives required here. This establishes the
+regular local Helmholtz meaning of every g in X_L.
+
+## 6. Actual exterior conormal operator and its same-width estimates
+
+Fix a reference circle of radius r0 near a or b, and a larger circle R.
+Pull a nearby boundary X(theta) back to r0 e^(i theta) by
+
+    Psi_X(r,theta)=r e^(i theta)+eta(r)(X(theta)-r0 e^(i theta)),
+
+where eta=1 near r0 and eta=0 near R. For small real perturbations this is a
+diffeomorphism, identical outside R. With B_X=D Psi_X, d_X=det B_X and
+A_X=d_X B_X^(-1)B_X^(-T), the variational form on the fixed annulus is
+
+    a_X(u,v)=int[A_X grad u.grad conjugate(v)-d_X u conjugate(v)]
+                  -int_(r=R)(T_R u)conjugate(v) ds,               (6.1)
+
+where T_R e^(in theta)=H_|n|'(R)/H_|n|(R)e^(in theta). It imposes the
+*exact* exterior radiation condition. In particular
+
+    Im[H_n'(R)/H_n(R)]=2/(pi R |H_n(R)|^2)>0.                    (6.2)
+
+The base form is a compact perturbation of the coercive form with volume
+|grad u|^2+|u|^2 and boundary |D_theta|/R. Compactness of the volume
+perturbation follows by Fourier separation and one-dimensional compactness
+in the radial interval. The boundary perturbation is compact from H^(1/2)
+to H^(-1/2), since (3.4) makes its diagonal O((1+|n|)^(-1)). The kernel is
+zero: the imaginary part with v=u and (6.2) forces every outer trace
+coefficient to vanish; the natural condition also forces its radial
+derivative to vanish, and the radial ODE has zero Cauchy data. An injective
+identity plus compact is invertible: factor off a norm-small remainder of
+a finite-rank approximation and use finite-dimensional linear algebra.
+
+The fixed trace H^1->H^(1/2) has a bounded right inverse. In Fourier modes
+one can use a cutoff times exp[-(1+|n|)(r-r0)/r0]; the trace inequality is
+the one-dimensional inequality on intervals of length min(c,1/(1+|n|)).
+These constructions prove the required trace assertions directly.
+For completeness the exterior continuation at R is genuinely outgoing,
+including its whole infinite series. With Phi_free=iH_0^(1)/4, use the
+circle Green representation
+
+    u(x)=int_(|y|=R)[f(y)partial_(nu_y)Phi_free(x-y)
+                              -(T_R f)(y)Phi_free(x-y)] ds_y.
+
+Separation of the fundamental solution into angular modes, with its radial
+jump fixed by the Wronskian, gives for |x|>R the coefficient
+f_n H_|n|(|x|)/H_|n|(R). Equivalently the outgoing radial kernel there is
+(i/4)J_|n|(R)H_|n|(|x|); differentiating its R-variable gives the double
+layer term and the Wronskian gives the stated coefficient. The integral
+is interpreted by Sobolev duality for H^(1/2) data. The large-distance
+asymptotic of H_0 and its derivatives is uniform for y on this fixed
+circle and proves the Sommerfeld condition of the complete integral.
+Thus the continuation is not justified by interchanging a mode limit
+with infinity without a bound. Its full Cauchy trace agrees at R.
+Prescribing f and solving for the zero-inner-trace part using (6.1) yields
+an actual exterior solution with ||u||_H1<=C||f||_H^(1/2). The inverse remains
+bounded and holomorphic for small complex X by its resolvent Neumann series.
+Define Lambda_X through -a_X(u,Eg), with Eg supported near the inner wall.
+The minus sign accounts for the shell's inner outward normal. Integration
+by parts gives exactly |X'| partial_nu u, and gluing at R gives a genuine
+outgoing solution with no interface source. Thus
+
+    ||Lambda_X-Lambda_(r0)||_(H^(1/2)->H^(-1/2))
+                    <=C||X-r0 e^(i theta)||_C2.                 (6.3)
+
+All uses below are of this complete operator, including every low mode.
+
+For the angular weight, set X_z(theta)=R_(-z)X(theta+z), where R_z is the
+complexified planar rotation. The circle is fixed under this transformation.
+For real z covariance gives Lambda_(X_z) f_z=(Lambda_X f)_z. Both sides are
+holomorphic in z, so their Fourier coefficients agree for complex z as
+well. The sum of the squared H^s norms of f(theta+i tau) and f(theta-i tau)
+is
+
+    sum_n 2 cosh(2tau n)(1+n^2)^s |f_n|^2,
+
+uniformly equivalent to ||f||_(tau,s)^2. Applying (6.3) at the two shifts
+therefore gives the same-width bound A_tau^(1/2)->A_tau^(-1/2).
+For 0<=r<=6 differentiate the shifted operator product r times and retain
+*all* input derivatives:
+
+    ||partial_z^r[(Lambda_(X_z)-Lambda_(r0))f_z]||_H^(-1/2)
+      <=C_r epsilon sum_(j=0)^r ||partial_z^j f_z||_H^(1/2).       (6.4)
+
+Derivative bounds for the resolvent follow by differentiating (6.1);
+derivatives of X_z through order r in C^2 suffice. The Fourier identity
+then proves
+
+    Lambda_X-Lambda_(r0):A_tau^(p+r)->A_tau^(p+r-1),
+    operator norm <=C_r epsilon,  p=1/2,  0<=r<=6.               (6.5)
+
+This is a same-width assertion with the differentiated input domain, not a
+claim that high derivatives can be bounded by an undifferentiated input.
+For X_r in (5.1), the sixteen map derivatives control every rotated C^2
+embedding and every derivative used in (6.4), at the endpoint angular
+weights below. Limits from slightly smaller widths give endpoint estimates
+by Fourier coefficient convergence and Fatou's inequality.
+
+A multiplication estimate used repeatedly is
+
+    ||af||_(tau,t)<=C_t ||a||_(tau,t+1)||f||_(tau,t), t>=0.        (6.6)
+
+It follows by weighted convolution: exponential weights are submultiplicative,
+(1+|n|)^t<=(1+|j|)^t(1+|n-j|)^t, and weighted l1 is controlled by l2 with
+one extra power. Fixed finite derivatives bounded on both shifted circles
+also control these multiplier norms. These arguments retain all Fourier
+signs and introduce no angular-width loss on f.
+
+## 7. The exact-width planar Green inverse and actual propagation
+
+Fix H in [Hinf,H0], Q in I, sigma=H-log(1/Q), and s0=log Q. On the shell
+let omega(s)=sigma+s-s0, so omega(0)=H. The two arguments in (5.1), on the
+complex theta strip of width omega(s), have moduli between
+
+    e^s e^(-omega(s))=e^(-H)
+    and e^s e^(omega(s))<=e^H.
+
+Thus every coefficient needed in (5.2) and (6.5) is controlled by the *same*
+sixteen-derivative geometry norm, without an unstated positive margin.
+
+At Phi=bw, define for n>=0
+
+    A_n(s)=phi_n(b e^s;bQ), C_n(s)=H_n(b e^s),
+    G_n(s,t)=pi A_n(min(s,t)) C_n(max(s,t))/(2H_n(bQ)),
+    Z_n(s)=-G_n(s,0), P_n(s)=H_n(b e^s)/H_n(bQ),
+    B0,n=b H_n'(b)/H_n(b).                                      (7.1)
+
+The radial Wronskian is 2H_n(bQ)/(pi r), hence the s-Wronskian is
+2H_n(bQ)/pi. Consequently G has derivative jump +1, vanishes at s0, and
+obeys the exact outer outgoing condition. Z has outer load
+(partial_s-B0)Z=1. P has inner trace one and zero outer load. These formulas
+do not divide by the annular Dirichlet determinant, which is allowed to
+vanish.
+
+By (3.4), uniformly in all n>=0, Q in I, and s,t in [s0,0],
+
+    |G_n(s,t)|<=C(1+n)^(-1)e^(-n|s-t|),
+    |partial_s G_n(s,t)|<=C e^(-n|s-t|)     (s!=t),
+    |P_n(s)|<=C e^(-n(s-s0)),
+    |partial_s P_n(s)|<=C(1+n)e^(-n(s-s0)).                      (7.2)
+
+For the first bound expand phi into its two products. One contributes
+e^(-n|s-t|)/(1+n), the other contributes
+e^(-n(s+t-2s0))/(1+n), which is smaller. The differentiated series prove
+the derivative bound. Finitely many low orders have bounded nonzero
+H_n(bQ) on this compact interval, so increasing C includes all of them.
+
+Let X_t denote the space of continuous shell traces in fixed weighted Fourier
+coordinates with norm sup_s ||u(s)||_(omega(s),t). Minkowski's inequality,
+omega(s)-omega(t)=s-t, and (7.2) imply
+
+    ||Gf||_X_t<=C||f||_X_(t-1),
+    ||Zr||_X_t<=C||r||_(H,t-1),
+    ||Pf||_X_t<=C||f||_(sigma,t).                                (7.3)
+
+The expression e^((omega(s)-omega(t))n)e^(-n|s-t|) is at most one.
+This proves (7.3) with exactly *one* polynomial derivative gain for the volume
+Green operator; a second gain is not being assumed. Differentiation in s
+gives the corresponding X_(t-1) bounds. Continuity follows first for finite
+Fourier sums and then by uniform bounds and density.
+
+Put V=V_Phi-b^2 e^(2s) and B=Lambda_(X_1). For prescribed inner trace f,
+solve the complete integral equation
+
+    u=Pf-G(Vu)+Z[(B-B0)u(0)].                                   (7.4)
+
+Here V is O(epsilon) as a multiplier in X_t for t=p and t=p+6, while
+B-B0:A_H^t->A_H^(t-1) is O(epsilon) by (6.5). The two correction operators
+have total norm at most C epsilon. Choose the geometry neighborhood small
+enough for this norm to be below 1/2. The full Neumann series then proves
+
+    ||u-Pf||_X_t<=C epsilon||f||_(sigma,t), t=p,p+6.              (7.5)
+
+The solution is the actual outgoing response. Indeed positive sigma makes
+the angular series and all its real derivatives convergent. The kernel
+jump gives (5.2), and (7.4) gives the exact outer condition (5.3). Attach the
+actual exterior solution of Section 6 at the outer curve: traces and
+normal derivatives match, so there is no surface source. Exterior uniqueness
+from Section 6, now at the inner curve, identifies the glued solution with
+the actual complete outgoing Dirichlet solution for f.
+
+Write E_(Phi,Q)f=u(0). Then
+
+    K_(Phi,Q)=Q^(-|D_theta|) E_(Phi,Q):A_sigma^p->A_sigma^p,
+    ||K_(Phi,Q)-K_(bw,Q)||<=C epsilon,                            (7.6)
+
+and the circular diagonal of K is
+
+    m_n(Q)=Q^(-|n|)H_|n|(b)/H_|n|(bQ).
+
+It is nonzero and tends uniformly to one, so it has a uniformly bounded
+inverse. Making epsilon smaller gives a bounded inverse of (7.6) too.
+In particular propagation maps *onto* A_H^p, not just into it.
+
+The current-modulus dependence is in operator norm:
+
+    partial_Q log m_n(Q)=-n/Q-b H_n'(bQ)/H_n(bQ)=O((1+n)^(-1))
+
+for large n, with the finite low orders treated separately. Thus K_(bw,Q)
+is norm Lipschitz. Unlike in the three-dimensional formula, there is no
+surviving 1/Q term in this planar asymptotic.
+
+For an effective incident field f_inc close to q0 in X_L, its actual residual
+and normals are
+
+    F=e^(-i chi)[f_inc|_(X_1)-E_(Phi,Q) f_inc|_(X_Q)],
+    c_a=e^(-i chi)partial_nu U|_(X_Q),
+    c_b=e^(-i chi)partial_nu U|_(X_1),                            (7.7)
+
+where U=f_inc+s and s is the actual inner outgoing response. The series in
+Section 5 proves the requisite input trace bounds at orders p+6. Applying
+(7.5) at that order and then differentiating (7.4) gives normals at orders
+p+5. Division by j_Q,j_1 is bounded by (6.6), since these factors remain
+close to bQ,b. Comparing with the finite n=0,3 solution for Phi=bw at the
+same Q, and then with Q=q, proves
+
+    ||c_a-c_a0||_(sigma,p+5)+||c_b-B||_(H,p+5)
+      <=C[||Phi-bw||_(16,H)+|Q-q|+||f_inc-q0||_L].               (7.8)
+
+In particular the actual residual F belongs to the exact inverse domain
+A_H^p at *every* step. The same assertion holds for the responses F_psi of
+each fixed Q_psi. This is a range statement for the actual source, not an
+assumption on an arbitrary outer trace.
+
+## 8. Paying the full operator-norm estimate (W)
+
+For a function f let f#(theta)=conjugate(f(conjugate(theta))) and define
+
+    Rf=Re f-(u/v)Im f, Sf=Im f/v, f=Rf+zeta Sf,
+    b_R=Rc_b, b_S=Sc_b,
+    J_b f=Sf-(b_S/b_R)Rf.
+
+Real and imaginary parts here mean (f+f#)/2 and (f-f#)/(2i). By (7.8) and
+the algebra estimate (6.6), b_R is close to the nonzero constant alpha on
+the entire complex strip of width H, and its inverse is a bounded analytic
+multiplier. No division by c_a or c_b is used.
+
+Define the actual scalar operator and actual control columns
+
+    A_t h=(v alpha/gamma) J_b E_(Phi,Q)(c_a h),
+    G_psi=(v alpha/gamma) J_b F_psi,
+    L_t(h,d)=P_nonzero[A_t h-sum d_psi G_psi].                    (8.1)
+
+The domain for h is the real tail |n|>=N in A_sigma^p. At the base A_t=A
+and G_psi=psi, so (8.1) is (3.6). For high output frequency n+3 normalize
+by the *actual-modulus* denominator
+
+    D_n(Q)=(Q/q)^n D_n, n>=N,                                   (8.2)
+
+and keep the low real coordinates unchanged. This identifies the output
+with the fixed tail norm A_sigma^p and R^M, uniformly for (1.2).
+To make "fixed" completely explicit, conjugate the input tail and the
+normalized output tail also by e^(sigma|D|)(1+|D|)^p to l2. At each sigma
+compare with the base operator conjugated by that same weight; this is a
+uniformly invertible reference family for 13/4<=sigma<=17/4. The spaces
+are fixed l2 spaces, and all perturbation bounds are uniform in this
+reference parameter. It is unnecessary to identify different exponential
+weights without their conjugating maps.
+
+Here are the individual components of the claimed operator-norm estimate.
+The input multiplier c_a is close in its A_sigma multiplier norm by (7.8).
+The entire propagation is Q^|D|K_(Phi,Q), with K satisfying (7.6).
+Output multipliers, including b_R^(-1),b_S, are controlled at H. For any
+such multiplier a,
+
+    ||Q^(-|D|) M_a Q^|D|||_(A_sigma^p->A_sigma^p)
+                   =||M_a||_(A_H^p->A_H^p),                    (8.3)
+
+as follows by the isometric identification of the two weighted spaces.
+The same holds for real-linear reflection, since Q is real and its diagonal
+commutes with #. Small deformed multiplier remainders therefore remain
+small after exponential desmoothing. The base multipliers are trigonometric
+polynomials, so their finitely many shifted Q factors are norm Lipschitz.
+The remaining circular K variation is norm Lipschitz by (7.6). All cross-zero
+entries of these finite shifts are retained; those finitely many entries
+are continuous. The control columns are close in A_H^p by their actual
+regular traces and (7.5). Equation (8.2) adds only the bounded fixed
+three-row shift and the bounded multipliers D_n/q^n.
+
+It follows, on the fixed normalized spaces, that
+
+    ||Lhat_t-Lhat_0||<=C eps,
+    eps=||Phi-bw||_(16,H)+|Q-q|+||f_inc-q0||_L.                  (8.4)
+
+The constants are uniform in (1.2). This pays (W) for the repaired moving
+normal-correction slice. Choose eps_* so that its right side is less than
+1/(2||Lhat_0^(-1)||), as well as all previous neighborhood bounds. The
+Neumann series then supplies the actual real inverse with a uniform bound.
+This is an operator estimate after exponential normalization, not ordinary
+finite-C^m shape differentiability.
+
+Given the current residual F, solve
+
+    L_t(h_a,d)=P_nonzero[(v alpha/gamma)J_b F],
+    h_b=-R[F+sum d_psi F_psi-E_(Phi,Q)(c_a h_a)]/b_R.             (8.5)
+
+Then h_a,h_b,d are real and
+
+    ||h_a||_(sigma,p)+||h_b||_(H,p)+|d|<=C_inv ||F||_(H,p).       (8.6)
+
+The full normal-graph linearized residual
+
+    V=F+sum d_psi F_psi-E_(Phi,Q)(c_a h_a)+c_b h_b
+
+satisfies RV=0 and P_nonzero J_b V=0, hence V=zeta kappa for a real
+constant kappa. The scalar mean has been retained for the later flux step.
+
+For justification of the physical derivative, differentiate (6.1) under a
+compactly supported real deformation of the inner boundary. Subtracting the
+transport derivative grad U dotted with the deformation from the material
+derivative gives the unchanged Helmholtz equation, with inner value
+-partial_nu U h_a and the actual outgoing condition. Exterior uniqueness
+identifies its response as -E(c_a h_a); varying the incident coefficients
+adds sum d F_psi. Outer normal evaluation adds c_b h_b. The inner tangential
+term is zero because the inner trace is exactly zero. An outer tangential
+term is not zero away from a root; it is included next.
+
+## 9. An actual chart update with all Fourier signs and explicit losses
+
+Set g_a=h_a/j_Q, g_b=h_b/j_1, and write their real Fourier coefficients as
+A_n,B_n (so A_-n=conjugate(A_n), B_-n=conjugate(B_n)). For n>=1 define
+
+    f_n=2(B_n-Q^n A_n)/(1-Q^(2n)),
+    f_-n=2(Q^n conjugate(A_n)-Q^(2n)conjugate(B_n))/(1-Q^(2n)),
+    f_0=B_0, dQ=Q(A_0-B_0),
+    f(w)=sum_(n in Z) f_n w^n, Xi(w)=w Phi'(w) f(w).             (9.1)
+
+The choice Im f_0=0 fixes only the infinitesimal common-parameter rotation.
+The denominators are uniformly separated from zero for all n>=1. On the
+outer boundary Re f=g_b. On the inner boundary
+Re f(Qe^(i theta))+dQ/Q=g_a. A variation
+
+    Phi_eta=Phi+eta Xi, Q_eta=Q+eta dQ,
+    f_inc,eta=f_inc+eta sum d_psi Q_psi                          (9.2)
+
+therefore has *exactly* the actual normal velocities h_a,h_b at eta=0.
+The tangential speed on the outer wall divided by its metric j_1 is
+Im f(e^(i theta)). The extra derivative of the pulled-back actual residual
+is consequently
+
+    [Im f(e^(i theta))] partial_theta F.                        (9.3)
+
+It is included rather than set to zero. Notice that the chart construction
+does not impose an illicit real-conjugation symmetry on Phi or discard the
+negative Laurent coefficients.
+
+Put e=||F||_(H,p), 0<delta<=1/16. By (8.6),(6.6),
+
+    |A_n|<=C e(1+|n|)^(-1/2)e^(-sigma|n|),
+    |B_n|<=C e(1+|n|)^(-1/2)e^(-H|n|).
+
+Since Q^n e^(-sigma n)=e^(-Hn), (9.1) gives the same bound with width H
+for *both* signs of the Laurent coefficients of f. Summing after a width
+loss delta proves ||f||_(0,H-delta)<=C delta^(-1)e. The factor wPhi' is
+uniformly bounded there, so Cauchy's estimate on the smaller annulus gives
+
+    ||Xi||_(16,H-2delta)<=C_geo delta^(-17)e,
+    |dQ|+|d|<=C_geo e.                                         (9.4)
+
+This derivation uses only one derivative of Phi for the supremum estimate
+and then differentiates Xi by Cauchy. It never assumes a seventeenth
+geometry derivative. Thus the explicit iteration exponent is R=17.
+
+For (9.3), on the theta strip H-delta, the first factor is at most
+C delta^(-1)e and partial_theta F at most C delta^(-2)e (coefficient
+Cauchy-Schwarz, with deliberately enlarged integer powers). Converting a
+strip supremum to A_(H-2delta)^p costs at most another delta^(-1).
+Therefore
+
+    ||[Im f] partial_theta F||_(H-2delta,p)<=C delta^(-4)e^2.     (9.5)
+
+This loss estimate is independent of any extra unused angular margin.
+
+## 10. Analytic Taylor estimate for the actual source, including complex Q
+
+Here the complex parameter is an analytic-estimate device, not a physical
+obstacle. Complexify the real geometry space by treating Phi and Phi^* as
+independent components. In (9.2) the second component is Phi^*+eta Xi^*,
+not the conjugate of Phi+eta Xi when eta is nonreal. Similarly complexify
+the real incident/control parameters. This makes all coefficient and
+resolvent formulas holomorphic.
+
+For complex Q near I choose the branch of log Q continued from I and put
+s(x)=(1-x)log Q, 0<=x<=1. In (7.1) use the same radial functions and
+integrate along this straight complex segment. The finitely many low
+H_n(bQ) remain nonzero after choosing a fixed small complex neighborhood
+of I. The all-order series proof (3.4) controls the others there.
+The Green inequalities (7.2) now have exponentials of real parts and a
+bounded arc-length factor |log Q|. After conjugating a trace at x by
+
+    exp[(s(x)-log Q)|D_theta|]=Q^(-x|D_theta|),
+
+the integral equation acts on the fixed space C([0,1],A_sigma^p).
+For forward propagation the degree exponent cancels exactly; for backward
+propagation a factor of modulus exp[-2n Re(s(x')-s(x))]<=1 remains.
+The transformed volume and true outgoing boundary operators have exactly
+the bounds in Section 7. Their finite Fourier matrix entries are
+holomorphic in Q and the complexified geometry. Uniform operator bounds
+on a slightly larger parameter disk, the scalar Cauchy formula on finite
+vectors, and density give norm-holomorphy, including the Neumann inverse.
+No comparison of Q^n and q^n in unnormalized spaces is being made.
+
+More concretely, suppose geometry is controlled on mathcal A_h. On a
+complex-Q disk with oscillation of Re log(1/Q) less than delta/4 choose
+the fixed inner width
+
+    sigma0=h-delta-min Re log(1/Q).
+
+Its output widths are between h-delta and h-3delta/4. All the arguments
+in (5.1) lie strictly inside mathcal A_h. Positivity of sigma0 follows from
+(1.2). Equations (5.1)-(7.5), with the complete input series, therefore
+give a uniformly bounded holomorphic actual residual map into A_(h-delta)^p.
+It agrees with the physical residual for real parameters. This is also a
+direct domain check for the updated residual.
+
+Use h=H-2delta and put
+
+    Bstep=||Xi||_(16,h)+|dQ|+||sum d_psi Q_psi||_L
+                      <=C_step delta^(-17)e.                  (10.1)
+
+There is a fixed c_par>0 such that, for
+|eta|<c_par delta/Bstep, (9.2) remains in the above uniform geometric and
+input neighborhood and |log Q_eta-log Q|<c delta. Decrease c_par also to
+keep the geometry norm inside its small neighborhood. The residual is
+uniformly bounded by M_res in A_(H-3delta)^p on this disk. If
+e<=c_small delta^18 its radius is at least two. The Cauchy formula for its
+Taylor series at eta=0 then bounds the second and higher terms at eta=1 by
+
+    C delta^(-36)e^2 in A_(H-3delta)^p.                         (10.2)
+
+If Bstep=0 the conclusion is immediate. The exponent is explicitly
+2(17+1)=36. This estimate is obtained for the actual changed geometry and
+complete source, not from a real C^m remainder or a fictitious two-derivative
+gain of the Green kernel.
+
+Combining (8.5), (9.3), (9.5), and (10.2), the new actual residual has the
+form
+
+    F_new=zeta kappa+R2,
+    ||R2||_(H-3delta,p)<=C delta^(-36)e^2.                       (10.3)
+
+The inner wall of the new actual solution is exactly zero. For real data,
+Green's identity on the complete real shell gives
+
+    0=int_(Sigma_new) Im(conjugate(U_new)partial_nu U_new) ds.
+
+Its coefficient of kappa is
+
+    J_flux=int_(Sigma_new) Im(conjugate(zeta)c_b,new) ds.
+
+At the seed it is -2pi b v alpha, nonzero. Smallness in the real geometric
+and actual normal norms ensures |J_flux|>=pi b|v alpha| throughout the
+chosen neighborhood. All actual normals and lengths are uniformly bounded.
+Substitution of (10.3) gives |kappa|<=C||R2||_C0. The positive widths control
+this C0 norm, and a constant has bounded A^p norm. Consequently, with
+Hnew=H-4delta,
+
+    ||F_new||_(Hnew,p)<=C_quad delta^(-36)e^2,
+    ||Phi_new-Phi||_(16,Hnew)<=C_geo delta^(-17)e,
+    |Q_new-Q|+|c_new-c|<=C_geo e.                               (10.4)
+
+The nonlinear mean is paid only here, after the other equations. No
+pointwise normal division, discarded source zero, or removed mean datum
+was used. The exponents for this planar construction are P=36 and R=17.
+
+## 11. Execution, quantitative neighborhood, and continuity
+
+Set delta_j=delta0 2^(-j-1), H_(j+1)=H_j-4delta_j. Then H_j decreases to
+Hinf and every sigma_j=H_j-log(1/Q_j) remains at least 13/4 as long as
+Q_j is in I. Start at Phi_0=bw,Q_0=q and (4.3); at each step apply exactly
+(8.5),(9.1),(9.2) with eta=1. When the residual is zero, use zero increments.
+All choices, including the tail N, Neumann inverses, and Im f_0=0, are fixed.
+
+Let C_init be an upper bound for the circular residual map X_L->A_H0^p,
+and C_P=||P0||. Thus e_0<=C_init C_P||g-q0||_L. Enlarge C_geo,C_quad to
+include all uniform constants above and put
+
+    A=C_quad delta0^(-36) 2^72,
+    G=C_geo delta0^(-17)2^17/(1-2^(-19)).                        (11.1)
+
+From (10.4), w_j=A2^(36j)e_j obeys w_(j+1)<=w_j^2. If Ae_0<=1/2,
+
+    e_j<=A^(-1)2^(-36j)(Ae_0)^(2^j)<=2^(-36j)e_0.              (11.2)
+
+In particular sum e_j<=2e_0 and
+sum C_geo delta_j^(-17)e_j<=G e_0. The step-size requirement follows at
+every j if e_0<=c_small delta0^18 2^(-18).
+
+Here is one precise choice scheme for the theorem's constants; no constants
+depend on g. Choose the interval I also so that
+b sup_I|Q-q|<(b-a)/8. Choose epsilon_* small enough for every Neumann
+bound (Sections 6-8), the complex-parameter bounds (Section 10),
+|J_flux|>=pi b|v alpha|, and geometric displacement below (b-a)/16.
+Let d_I=dist(q,boundary I)>0 and C_Q=||Qvec||. Choose rho_*>0 satisfying
+
+    C_init C_P rho_* < min{1/(2A),
+        c_small delta0^18 2^(-18), epsilon_*/(4G),
+        epsilon_*/(8C_geo), d_I/(4C_geo)},
+    [C_P+2 C_Q C_geo C_init C_P]rho_* < epsilon_*/4.             (11.3)
+
+Shrink it once more if needed for the fixed real embedding margins.
+All quantities in (11.3) were defined as bounded norms or explicit constants
+on fixed compact parameter sets, and their finiteness was proved above.
+This supplies actual nested quantifiers rather than a radius chosen after
+an input or an iteration index. It makes the induction self-contained:
+the map increments remain inside their geometric budget, Q_j remains in
+I, and the effective input remains within its source budget. Since
+H_(j+1)<H_j-2delta_j, every new map is holomorphic beyond the closure of
+the annulus needed at the next step.
+
+The maps converge in the C^16 annulus norm at Hinf; Q_j,c_j converge as
+well. Their limits retain the real embedded Jordan geometry and strict
+separation. At every fixed smaller annulus all spatial derivatives
+converge by Cauchy estimates. The complete exterior variational inverse
+depends continuously on the boundaries and on the local incident trace;
+therefore the limiting scattered field is the actual outgoing response,
+and its inner trace is exactly the prescribed one. Equation (11.2) and
+continuity of the outer trace give exact zero on the whole outer curve.
+
+The section is continuous. Each finite step is continuous on a slightly
+smaller annulus by the fixed-space normalized inverse and the actual
+holomorphic source construction of Section 10. Formula (11.2) gives a
+uniformly summable tail in the fixed final geometric norm and in the
+coefficients. Thus their limits are continuous. The exterior Cauchy data
+are continuous by (6.1) and the outgoing Fourier continuation at R.
+The quantitative bounds are
+
+    ||Phi-bw||_(16,Hinf)<=G C_init C_P||g-q0||_L,
+    |Q-q|<=2C_geo C_init C_P||g-q0||_L,
+    |c|<=[||C0||+2C_geo C_init C_P]||g-q0||_L.                  (11.4)
+
+Their sum defines a permissible K_*.
+
+## 12. Exact affine anchoring, the degree margin, and differentiability scope
+
+For g_lambda+v, (4.3) gives c^(0)=lambda-C0 v and the effective input
+q0+P0 v. Every subsequent step is identical to that for q0+v, since its
+geometry, effective input, and residual are identical. This proves the
+exact identities (1.6). In particular v=0 freezes the algorithm at the
+base geometry with c=lambda. Set
+
+    L_c=||C0||+2C_geo C_init C_P.
+
+Equation (11.4) proves the uniform control estimate claimed in (1.6).
+For |lambda|=r, C_Q r+rho<rho_* and L_c rho<r/4 give
+lambda.c>=r^2-r L_c rho>3r^2/4, with the same section for all lambda.
+
+For precision about parameter regularity, real Frechet differentiability
+at q0 follows already from the first step. The initial residual is linear
+in P0(g-q0). In (8.5) the current normal coefficients and inverse differ
+from the base coefficients and inverse by O(||g-q0||_L), by (7.8),(8.4).
+Consequently the first correction differs in any fixed smaller analytic
+norm from the base linear correction by O(||g-q0||_L^2). Formula (9.1)
+has the same property. The first new residual is O(||g-q0||_L^2), and
+the summable estimates (11.2) applied to all subsequent steps show that
+their total corrections are O(||g-q0||_L^2) in the final norm. Thus the
+derivative is the explicitly defined base linear solve (8.5),(9.1),
+together with the initial coefficient derivative -C0. Exact equivariance
+transfers this statement to every g_lambda in the domain. No global C^1
+or analytic dependence of the final section at arbitrary g is claimed.
+
+## 13. Scope, source ledger, and audit boundary
+
+The only roles of the advisory seed report and the three-dimensional
+C093-C095 history were to suggest a route. Their new claims or old
+three-dimensional fact identifiers are not premises of this proposed
+planar theorem. Every analytical estimate used here was re-derived in
+Fourier coordinates with the planar Green function and actual outgoing
+conormal operator. There is no invocation of a Nash-Moser theorem as a
+black box; (11.1)-(11.3) execute the iteration directly.
+
+Primary special-function references consulted on 2026-10-21:
+
+* NIST Digital Library of Mathematical Functions, 10.5.2-10.5.3:
+  W(J_n,Y_n)=2/(pi z), W(J_n,H_n^(1))=2i/(pi z).
+  https://dlmf.nist.gov/10.5
+* DLMF 10.8.1 and 10.2.2: the complete integer-order Y_n and J_n series;
+  their uniform large-order consequences are proved in Section 3.
+  https://dlmf.nist.gov/10.8 and https://dlmf.nist.gov/10.2
+* DLMF 10.21(i),(iv): positive-zero simplicity, contiguous-order
+  interlacing, and increase of j_(nu,j) with nonnegative order.
+  https://dlmf.nist.gov/10.21
+
+An exact-width planar outgoing-propagation query to search_arxiv_theorems
+returned elastostatic and harmonic-level-set statements, not an applicable
+Helmholtz result. None is cited or used. DLMF is a reference work with no
+arXiv identifier; the external_refs metadata retains this source identity
+and the exact identities above, not invent an arXiv grounding.
+
+Differences from the advisory construction are substantive and explicit:
+
+1. The real high-mode condition is imposed on successive actual normal
+   corrections in the current conformal parameter, rather than asserted
+   for the final fixed-polar graph. A fixed-polar slice would require a
+   further composition analysis not used by this theorem.
+2. General complex Laurent coefficients and both Fourier signs are retained;
+   no axis or reflection restriction is imported from three dimensions.
+3. The conormal condition in the plane is u_s=Lambda_X u, with no gauge.
+   The Green bound gains one polynomial derivative at the critical weight.
+4. The finite left inverse (4.2) anchors the entire affine control family
+   exactly, and yields the strict degree boundary without an assumed
+   Lipschitz estimate for an unspecified choice of roots.
+5. The explicit derivative budget is sixteen geometry derivatives,
+   P=36 and R=17, with the loss schedule H_(j+1)=H_j-4delta_j.
+
+A concrete check explains why the slice qualification matters. For fixed
+tau>0, composition by theta->theta+epsilon sin(theta), epsilon>0, is not
+a bounded operator on the same strip norm A_tau^p. Indeed the function
+e^(-in theta), normalized by e^(-tau n)(1+n)^(-p), has input norm one;
+after composition its value at theta=i tau has an extra factor
+exp[n epsilon sinh(tau)]. Choose a sufficiently small fixed eta>0 so that
+epsilon sinh(tau-eta)>eta. Point evaluation at tau-eta then gives an
+unbounded sequence at a fixed strictly interior line. The bound from A_tau^p to
+that interior line contradicts any proposed same-space composition bound.
+This does not refute a fixed-polar slice with an additional width-loss
+analysis; it rules out silently treating that composition as a bounded
+same-width coordinate change. The update (9.1) avoids this assertion.
+
+The topology limitation remains: any material arm from the central inner
+obstacle to material outside the retained complete outer zero curve crosses
+that curve. This theorem supplies no port conditions or connected remote
+realization and must not be presented as supplying them.
+

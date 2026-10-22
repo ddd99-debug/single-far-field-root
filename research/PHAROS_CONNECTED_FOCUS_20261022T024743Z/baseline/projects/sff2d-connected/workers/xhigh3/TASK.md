@@ -1,0 +1,35 @@
+# xhigh3 — C2 continuation of the SAME actual tip-response question
+
+## Current position and lawful handoff
+
+Your round1 naturally ended with the precise partial alternative, not a tip theorem. Main read ALL761 lines worker_report/xhigh3/20261022T023642Z.md (SHA9482a905903deabe22b94c99ec2adddf1e8eada315a847983ca2813ff658557d), including the entire631-line unit GM6a6751b9446c2dbf, exact source identities and both method countertests. Main has also read ALL1131 C1 inverse report and ALL799 whole independent audit. This next assignment keeps the SAME C2 original construction share/question, not a new route or an implementation of the resource consultation. Read fixed PROBLEM/GUIDANCE. Six-share3C3U budget/models/Goal remain; no extra actors.
+
+C1/max2 now owns the SOLE gate for its entire inverse/residual unit16ea0165e0864746. You have NO fact_submit permission. C3 keeps the distinct complete graph-return/seam problem; do not reprove its compact-time scalar unit. U work is separate. Accepted ca99ee9ea5928740 is an actual one-body winding theorem, not a second obstacle or C premise. No source/geometry/incident change is allowed.
+
+## One continuing complete question
+
+Settle the actual two-tip response on the exact native9b finite three-edge screen, now through your exact forward-ray representation. With c0=1/sqrt2 and the SAME complete outgoing Dirichlet Green kernel G_T,
+
+    Q_e(x)=-i sqrt2 p(E_e) integral_0^infinity G_T(x,E_e+w e_e) exp(ic0 w)dw,
+    Q=Q_-+Q_+.
+
+The integral has precisely your trace-continuous improper/Abel meaning; Q-J is outgoing while Q itself has a noncompact source. Determine Q=o1 uniformly in the entire prescribed compact angle/length/control family, in every fixed central L2 ball; or derive its honest nonzero leading response with controlled remainder. Retain complete source attachment at w=0, both faces, the sqrtR node cluster, all geometric/diffractive/return contributions and the full infinite forward rays. A proof must pay the uniform whole Green amplitude/interface, not integrate a known phase against an unbounded unknown kernel. If neither conclusion can be justified, deliver the exact concrete failed construction and first genuinely smaller unpaid estimate, with no claim the equivalent Q_b rewrite alone reduced difficulty.
+
+Use your exact identities (5),(6): finite B_e and bare J_e are O(R^-1/2), old tip tails C_e cancel inside the actual inverse with their original native counterparts, and native corrected/node traces have O(R^-3/2 sqrtlogR) common lift. C1's complete candidate beta1 inverse has independent whole support but is NOT yet a fact. Retrieve its actual native status when needed. Until accepted, either incorporate the entire applicable inverse proof internally in a complete AUTHOR unit or leave the exact dependency visibly conditional; never cite GM as a native predecessor. Even granting that inverse does not prove Q_b.
+
+Your strongest new favorable geometric input is e_e.(E_e-z)>=0 on the ENTIRE actual screen, hence partial_w(c0 w+|E_e+w e_e-z|)>=c0 for every first contact. A plausible route is a genuine finite-time/canonical-tip construction with full two-node propagation followed by a proved small complete force residual. Another is a source-specific whole Green estimate that legitimately retains its endpoint and all subsequent interactions. Choose the architecture that actually controls these terms. No assertion that all receiving-edge phases are nonstationary: your exact theta=arctan(4/3) example has a true interior transmission stationary point and nonzero R^-1/2 trial-layer term. Retain it, without miscalling it the actual output or order-one failure.
+
+## Positive inputs, exact history and failed approaches
+
+- Native9b5f259c2bbd5308: full actual canonical sources, grazing correction, common trace/Friedrichs/finite-R problem, all residuals and physical/mode covariance. Reuse it, do not rederive the already accepted correction.
+- Your complete631-line C2_actual_tip_forward_source.md SHAec4c4354d9f9953aa55ee858b92525987b446da7b83defb3b713f42b48502970, full GM6a6751b9446c2dbf; method countertests ed292d8a16efb5ec, closure1957d59ed1efb74d. Preserve the exact nonzero common-node values and positive opposite-leg trace mass.
+- Whole C1 inverse AUTHOR16ea0165e0864746, worker_report/max2/20261022T021737Z.md; complete audit literature/notes/complete_three_edge_inverse_whole_audit.md. Direct two-center multiplier keeps favorable tip flux and full H_R^*; this is a distinct task, already complete, not yours to duplicate.
+- b878930cfbe3181a and7408e92180c4a7e1: actual originalplane/two-arm full return, source attachment and positive thickness in a DIFFERENT geometry. Their full methods can inform a new proof; their estimates cannot be imported for this screen. Preserve177dc no-arbitrary-resolvent-smoothing and32a1 no-compact-cutoff-full-halfline shortcuts.
+- Entire new C3 boundary-lift unit ee2a9b115a64ba63 and its complete546-line audit literature/notes/complete_seam_lift_whole_audit.md are AUTHOR/ADVICE. Physical local extraction includes the same-order -<L+,NF-> term; compact local-time is not whole late return. Only read/use a concrete interface if needed; no black-box global transfer.
+- C093-C095 reviewed analytic-input inverse, actual same-original-plane finite far realization and joint complete feedback/degree closure are positive baselines. This question follows their physical-source discipline; retain planar dimension/connectedness limits and R001-R017. No corpus reproof or3D formula import.
+
+Closed method: your radial cutoff has COMPLETE H^-1 force Theta(R^-1/2), including the off-screen line current, so an O(R) norm bound does not prove decay. Removing the radial switch leaves actual tip forcing and geometric sectors; it is not a small residual. No universal receiving-edge integration-by-parts, no new density/plane input, no source truncation, no assumed M coefficient, no b878 coefficient substitution. Collinear1401.2786v2 retains unknownM(u) and does not furnish the bent-screen bound. Search narrowly only at a specific newly exposed interface, with existing primary versions reused.
+
+## Complete delivery and boundary
+
+One complete AUTHOR proof/report, with every new source-specific estimate inside, full fixed spatial derivatives, signedX_a, complex balls and rigid physicalC1 obtained from legitimate central estimates/covariance. Keep fixed physicalk,d and originalunitp. Do not split routine identities into facts. Exact payload/source bindings, full self-audit and any remaining conditional interfaces must be explicit. Final original connected host, complete kernel/source matching, Mcontrol/thickness/joint root and full far-field pair remain separate until actually built. End naturally after the bounded full result or honest failed proof; no automatic successor or gate. No new actors/model/account/Goal/main-record/private-worker/other-project changes or outward messages. Mathematical computation ONLY pharos compute DEFAULT/computation for a concrete need, prose first.

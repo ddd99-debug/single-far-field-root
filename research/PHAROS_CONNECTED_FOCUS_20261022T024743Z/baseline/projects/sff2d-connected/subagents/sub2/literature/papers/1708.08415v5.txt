@@ -1,0 +1,2832 @@
+                                              High-frequency bounds for the Helmholtz equation under
+                                              parabolic trapping and applications in numerical analysis
+                                                S. N. Chandler-Wilde∗, E. A. Spence†, A. Gibbs‡, § , and V. P. Smyshlyaev§
+                                                                                    December 4, 2019
+
+
+                                                                                          Abstract
+arXiv:1708.08415v5 [math.AP] 3 Dec 2019
+
+
+
+
+                                                    This paper is concerned with resolvent estimates on the real axis for the Helmholtz equation
+                                                posed in the exterior of a bounded obstacle with Dirichlet boundary conditions when the
+                                                obstacle is trapping. There are two resolvent estimates for this situation currently in the
+                                                literature: (i) in the case of elliptic trapping the general “worst case” bound of exponential
+                                                growth applies, and examples show that this growth can be realised through some sequence of
+                                                wavenumbers; (ii) in the prototypical case of hyperbolic trapping where the Helmholtz equation
+                                                is posed in the exterior of two strictly convex obstacles (or several obstacles with additional
+                                                constraints) the nontrapping resolvent estimate holds with a logarithmic loss.
+                                                    This paper proves the first resolvent estimate for parabolic trapping by obstacles, studying
+                                                a class of obstacles the prototypical example of which is the exterior of two squares (in 2-d),
+                                                or two cubes (in 3-d), whose sides are parallel. We show, via developments of the vector-
+                                                field/multiplier argument of Morawetz and the first application of this methodology to trapping
+                                                configurations, that a resolvent estimate holds with a polynomial loss over the nontrapping
+                                                estimate. We use this bound, along with the other trapping resolvent estimates, to prove
+                                                results about integral-equation formulations of the boundary value problem in the case of
+                                                trapping. Feeding these bounds into existing frameworks for analysing finite and boundary
+                                                element methods, we obtain the first wavenumber-explicit proofs of convergence for numerical
+                                                methods for solving the Helmholtz equation in the exterior of a trapping obstacle.
+                                                Keywords: Helmholtz equation, high frequency, trapping, resolvent, scattering theory,
+                                                semiclassical analysis, boundary integral equation.
+                                                AMS subject classifications: 35J05, 35J25, 35P25, 65N30, 65N38, 78A45
+
+
+                                          1     Introduction
+                                          1.1    Context, and informal discussion of the main results
+                                          Trapping and nontrapping are central concepts in scattering theory. In the case of the Helmholtz
+                                          equation, ∆u + k 2 u = −f , posed in the exterior of a bounded, Dirichlet obstacle Ω− in 2- or
+                                          3-dimensions, Ω− is nontrapping if all billiard trajectories starting in an exterior neighbourhood of
+                                          Ω− escape from that neighbourhood after some uniform time, and Ω− is trapping otherwise (see
+                                          Definitions 1.3 and 1.12 below for more precise statements, taking into account subtleties about
+                                          diffraction from corners).
+                                              This paper is concerned with resolvent estimates (i.e. a priori bounds on the solution u in terms
+                                          of the data f ) for the exterior Dirichlet problem when k is real. We can write these in terms of the
+                                          outgoing cut-off resolvent χ1 R(k)χ2 : L2 (Ω+ ) → L2 (Ω+ ) for k ∈ R \ {0}, where Ω+ := Rd \ Ω− ,
+                                             ∗ Department of Mathematics and Statistics, University of Reading, Whiteknights, PO Box 220, Reading, RG6
+
+                                          6AX, UK, S.N.Chandler-Wilde@reading.ac.uk
+                                             † Department of Mathematical Sciences, University of Bath, Bath, BA2 7AY, UK, E.A.Spence@bath.ac.uk
+                                             ‡ Department of Computer Science, Celestijnenlaan 200 A box 2402, 3001 Leuven, Belgium
+                                             § Department of Mathematics, University College London, Gower Street, London, WC1E 6BT, UK,
+
+                                          Andrew.Gibbs@ucl.ac.uk, V.Smyshlyaev@ucl.ac.uk
+
+
+
+
+                                                                                               1
+           ∞
+χ1 , χ2 ∈ Ccomp (Ω+ ) and R(k) := (∆ + k 2 )−1 , with Dirichlet boundary conditions, is such that
+R(k) : L (Ω+ ) → L2 (Ω+ ) for =k > 0. When Ω− is nontrapping, given k0 > 0,
+         2
+
+
+                                                            1
+                          kχ1 R(k)χ2 kL2 (Ω+ )→L2 (Ω+ ) .          for all k ≥ k0 ;               (1.1)
+                                                            k
+this classic result was first obtained by the combination of the results on propagation of singularities
+for the wave equation on manifolds with boundary by Melrose and Sjöstrand [68, 69] with either
+the parametrix method of Vainberg [88] (see [79]) or the methods of Lax and Phillips [56] (see
+[67]), following the proof by Morawetz, Ralston, and Strauss [72, 74] of the bound under a slightly-
+stronger condition than nontrapping.
+    In this situation of scattering by a (Dirichlet) obstacle, there are two resolvent estimates in the
+literature when Ω− is trapping. The first is the general result of Burq [12, Theorem 2] that, given
+any smooth Ω− and k0 > 0, there exists α > 0 such that
+
+                         kχ1 R(k)χ2 kL2 (Ω+ )→L2 (Ω+ ) . eαk       for all k ≥ k0 .               (1.2)
+
+If Ω− has an ellipse-shaped cavity (see Figure 1.1(a)) then there exists a sequence of wavenumbers
+0 < k1 < k2 < . . ., with kj → ∞, and α > 0 such that
+
+                          kχ1 R(kj )χ2 kL2 (Ω+ )→L2 (Ω+ ) & eαkj     j = 1, 2, . . . ,            (1.3)
+
+see, e.g., [7, §2.5], and thus the bound (1.2) is sharp. More generally, if there exists an elliptic
+trapped ray (i.e. an elliptic closed broken geodesic), and ∂Ω− is analytic in neighbourhoods of the
+vertices of the broken geodesic, then the resolvent can grow at least as fast as exp (αkjq ), through
+a sequence kj as above and for some range of q ∈ (0, 1), by the quasimode construction of Cardoso
+and Popov [17] (note that Popov proved superalgebraic growth for certain elliptic trapped rays
+when ∂Ω− is smooth in [78]).
+
+ (a)                              (b)                                       (c)
+
+
+
+
+ Figure 1.1: Examples of: (a) elliptic trapping; (b) hyperbolic trapping; (c) parabolic trapping.
+
+   The second trapping resolvent estimate in the literature concerns hyperbolic trapping, the
+standard example of which is when Ω− equals two disjoint convex obstacles with strictly positive
+curvature; see Figure 1.1(b). The work of Ikawa on this problem (and its generalisation to a finite
+number of such obstacles satisfying additional conditions – see Definition 4.5 below) implies that
+there exists N > 0 such that
+
+                          kχ1 R(k)χ2 kL2 (Ω+ )→L2 (Ω+ ) . k N       for all k ≥ k0                (1.4)
+
+[48, Theorem 2.1], [14, Theorem 4.5], and this bound was later improved by Burq [14, Proposition
+4.4] to
+                                                      log(2 + k)
+                      kχ1 R(k)χ2 kL2 (Ω+ )→L2 (Ω+ ) .             for all k ≥ k0 ,             (1.5)
+                                                          k
+i.e. the trapping is so weak there is only a logarithmic loss over the nontrapping estimate (1.1).
+
+Summary of the main results and their novelty. This paper considers the exterior Dirichlet
+problem for a certain class of parabolic-trapping obstacles, and the heart of this paper and its main
+result is the following theorem, which is subsumed into the more-general Theorem 1.10 below.
+
+Theorem 1.1 For the class of obstacles in Definition 1.4 below, the simplest example of which
+is two squares (in 2-d) or two cubes (in 3-d) with their sides parallel (see Figure 1.1(c)), given
+k0 > 0,
+                         kχ1 R(k)χ2 kL2 (Ω+ )→L2 (Ω+ ) . k for all k ≥ k0 .                  (1.6)
+
+
+                                                    2
+    We believe that (1.6) is the first resolvent estimate proved for parabolic trapping by obstacles.
+A simple construction involving the eigenfunctions of the Dirichlet Laplacian on an interval gives
+an example of a compactly-supported f such that kχ1 R(k)f kL2 (Ω+ ) & kf kL2 (Ω+ ) (see [25, End of
+§3]), so that (1.6) is at most one power of k away from being sharp. Furthermore, we prove that if
+either supp χ1 or supp χ2 is sufficiently far away from the “trapping region” (this is defined more
+precisely below, but in the example of two squares/cubes one can think of it as the region between
+the two obstacles), then kχ1 R(k)χ2 kL2 →L2 . 1, and if both supp χ1 and supp χ2 are sufficiently
+far away from the trapping region, then the nontrapping estimate kχ1 R(k)χ2 kL2 →L2 . 1/k holds.
+    We prove these resolvent estimates by adapting and developing the vector-field/multiplier ar-
+gument of Morawetz; this argument famously proves the estimate (1.1) for the Dirichlet resolvent
+for star-shaped domains [72, 73] (see also [25]) using the vector field x, and (in d = 2) for a class of
+domains slightly more restrictive than nontrapping [72], [74, §4]. The present paper represents the
+first application of this methodology to trapping by a bounded obstacle. Our argument is based
+on using the vector field ed xd (with ed the unit vector in the xd direction) in the trapping region
+and the vector field x in the far-field; see Figure 1.4 below for an example obstacle along with the
+corresponding vector field. The main technical challenge is achieving a transition between these
+vector fields (and other coefficients in the multiplier) in a controllable way, and a main source of
+difficulty in accomplishing this is that the derivative matrix of ed xd is only semidefinite, in con-
+trast to related transitioning arguments applied in nontrapping configurations where the derivative
+matrices of the vector fields are positive definite (e.g. [72, Lemma 2, Proof of Lemma 5]); a more-
+detailed outline of the ideas behind the proof is given in §3.1. We note that the vector field ed xd
+(on its own) has been used by the first author and Monk [24] to prove a priori bounds on solutions
+of scattering by unbounded rough surfaces, and also by Burq, Hassell, and Wunsch [15] to study
+spreading of quasimodes in the Bunimovich stadium.
+    An advantage of these vector-field arguments in this obstacle setting is that they avoid the
+substantial technicalities involved with propagation of singularities on manifolds with boundary.
+Indeed, the only other results in the literature that deal with parabolic and/or degenerate hy-
+perbolic configurations, these proved with propagation-of-singularities methods, are the results of
+Christianson and Wunsch [27], [26] in the setting of scattering by metrics (where there is no bound-
+ary); see the discussion in §1.3. Moreover, using these propagation-of-singularities techniques to
+prove resolvent estimates for scattering by non-smooth obstacles is highly nontrivial; the only re-
+sult for non-smooth obstacles obtained with these methods is that of Baskin and Wunsch [5], that
+the nontrapping resolvent estimate (1.1) holds in 2-d for nontrapping polygons (in the sense of
+Definition 1.12 below).
+    Additionally, our vector-field arguments lead naturally to the improvements described above
+in the k-dependence of (1.6) if either suppχ1 or suppχ2 is sufficiently far away from the trapping
+region. In the case of scattering by smooth obstacles such improvements have been established by
+propagation-of-singularities arguments, but only when suppχ1 ≡ suppχ2 and both are sufficiently
+far away from the obstacle; see Burq [13, Theorem 4] and Cardoso and Vodev [18, Theorem 1.1].
+Related results where the cut-off functions are replaced by semiclassical pseudodifferential operators
+restricting attention to areas of phase space isolated from the trapped set have been proved in the
+setting of scattering by a potential and/or by a metric (but not an obstacle) by Datchev and Vasy
+[32, Theorems 1.1, 1.2].
+    One further advantage of these vector-field arguments is that, for k ≥ k0 for some explicitly
+given k0 , they enable us to obtain an expression for the omitted constant in (1.6) that is explicit in
+all parameters (in particular, parameters describing the geometries of the domain, and the choice
+of the cut-off functions; see Lemma 3.5 below); thus our resolvent estimates are “quantitative” in
+the sense of, e.g., Rodnianski and Tao [82].
+    The resolvent estimate (1.6) has immediate implications for boundary-integral-equation formu-
+lations of the scattering problem, for the numerical analysis of these integral-equation formulations,
+and also for the numerical analysis of the finite element method (based on the standard domain-
+based variational formulation of the scattering problem); these implications are outlined in §1.4
+and §1.5.3 below. In this sense, this paper follows the theme of [25], [84], and [4] of proving high-
+frequency estimates for the Helmholtz equation and then exploring their implications for integral
+equations and numerical analysis. Novelties of the present paper with respect to [25], [84], and [4]
+include that:
+
+
+                                                   3
+  1. We show how to write down the passage from resolvent estimate, to bound on the Dirichlet-
+     to-Neumann map, to bounds on integral operators, explicitly as a general black-box “recipe”,
+     and use this recipe – applied implicitly to C ∞ nontrapping scenarios in [4] – to deduce the first
+     bounds for trapping scenarios. As a consequence, this paper includes the first wavenumber-
+     explicit proofs of convergence for a numerical method for solving the Helmholtz equation in
+     a trapping domain (see §1.4 and §1.5.3).
+  2. Whereas [25], [84], and [4] proved bounds on integral operators posed only on the space
+     L2 (Γ), where Γ := ∂Ω− , we prove wavenumber-explicit bounds for the Sobolev spaces H s (Γ)
+     and Hks (Γ) for −1 ≤ s ≤ 1 (defined in §2.3). One motivation for this is that, just as there
+     is large interest in the L2 (Γ)-theory of these integral operators, there is also a large interest
+                                                              ±1/2
+     in the theory in the “energy spaces” H ±1/2 (Γ) and Hk        (Γ) (see, e.g., [65, Chapter 7], [83,
+     Chapter 3], [87, Chapter 6]).
+
+  3. To complement the upper bound on the integral operator under parabolic trapping proved in
+     Corollary 1.14, we prove a new lower bound in this scenario in Lemma 6.3. The arguments
+     used in the proof of the lower bound additionally lead to a counterexample to a conjecture
+     on k-uniform coercivity of integral operators made in [8, Conjecture 6.1]; see §6.3.2 below.
+
+1.2     Statement of the main resolvent-estimate and DtN-map results
+1.2.1   Geometric definitions
+Let Ω− ⊂ Rd , d = 2, 3, be a bounded Lipschitz open set such that the open complement Ω+ :=
+Rd \ Ω− is connected, and let Γ := ∂Ω+ = ∂Ω− and RΓ := maxx∈Γ |x|. Let γ± denote the trace
+operators from Ω± to Γ, let ∂n± denote the normal derivative trace operators (the normal pointing
+                                                                                              1
+out of Ω− and into Ω+ ), and let ∇S denote the surface gradient operator on Γ. Let Hloc         (Ω+ )
+                                                                                     1
+denote the set of functions, v, such that v is locally integrable on Ω+ and χv ∈ H (Ω+ ) for every
+       ∞
+χ ∈ Ccomp  (Ω+ ) := {χ|Ω+ : χ ∈ C ∞ (Rd ) is compactly supported}. We abbreviate r := |x|, and xj
+and nj (x) denote the jth components of x and n(x), respectively, so that nj (x) = ej · n(x), where
+ej is the unit vector in the xj direction. Let BR (x) := {y ∈ Rd : |x − y| < R} and BR := BR (0).
+Finally, let ΩR := Ω+ ∩ BR .
+    In discussing resolvent estimates, the following geometric definitions play a central role.
+
+Definition 1.2 (Star-shaped, and star-shaped with respect to a ball) We say that a
+bounded open set Ω is:
+   (i) star-shaped with respect to the point x0 ∈ Ω if, whenever x ∈ Ω, the segment [x0 , x] ⊂ Ω;
+   (ii) star-shaped if there exists an x0 ∈ Ω such that Ω is star-shaped with respect to x0 ;
+   (iii) star-shaped with respect to the ball Ba (x0 ) if it is star-shaped with respect to every point
+in Ba (x0 );
+   (iv) star-shaped with respect to a ball if there exists a > 0 and x0 ∈ Ω such that Ω is star-shaped
+with respect to the ball Ba (x0 ).
+
+   Recall that if Ω− is Lipschitz, then it is star-shaped with respect to x0 if and only if (x − x0 ) ·
+n(x) ≥ 0 for all x ∈ Γ for which n(x) is defined, and Ω− is star-shaped with respect to Ba (x0 ) if
+and only if (x − x0 ) · n(x) ≥ a for all x ∈ Γ for which n(x) is defined; see, e.g., [70, Lemma 5.4.1].
+
+Definition 1.3 (Nontrapping) We say that Ω− ⊂ Rd , d = 2, 3, is nontrapping if Γ is smooth
+(C ∞ ) and, given R such that Ω− ⊂ BR , there exists a T (R) < ∞ such that all the billiard
+trajectories (in the sense of Melrose–Sjöstrand [69, Definition 7.20]) that start in ΩR at time zero
+leave ΩR by time T (R).
+
+    We now introduce the classes of Lipschitz obstacles to which our new resolvent estimates apply
+(Definitions 1.4 and 1.6). The most general class is the class of (R0 , R1 ) obstacles (Definition 1.4).
+The definition of this class is somewhat implicit, in terms of existence of an appropriate vector
+field Z that we use when proving the resolvent estimate (1.6). But it follows from the definition
+and Remark 1.5 that, expressed in terms of the geometry of the obstacle, membership of this class
+is nothing more than a requirement that, for some concentric circles centred on the origin of radii
+
+
+                                                   4
+R0 and R1 with R1 /R0 > e1/4 , it holds that xd nd (x) ≥ 0 for almost all x ∈ Γ inside the smaller
+circle, that x · n(x) ≥ 0 for almost all x ∈ Γ outside the larger circle, and that some particular
+convex combination of xd nd (x) and x · n(x) is non-negative for almost all x ∈ Γ in the transition
+zone between the two circles.
+
+Definition 1.4 ((R0 , R1 ) obstacle) For 0 < R0 < R1 we say that Ω− is an (R0 , R1 ) obstacle if
+there exists χ ∈ C 3 [0, ∞) with
+  (i) χ(r) = 0 for 0 ≤ r ≤ R0 , χ(r) = 1, for r ≥ R1 , 0 < χ(r) < 1, for R0 < r < R1 ; and
+ (ii) 0 ≤ rχ0 (r) < 4, for r > 0;
+
+such that Z(x) · n(x) ≥ 0 for all x ∈ Γ for which the normal n(x) is defined, where
+
+                            Z(x) := ed xd 1 − χ(r) + xχ(r), x ∈ Rd .
+                                                   
+                                                                                                   (1.7)
+
+Remark 1.5 (Constraint on R1 /R0 ) If Ω− is an (R0 , R1 ) obstacle then R1 /R0 > e1/4 ≈ 1.284.
+For, if χ ∈ C 3 [0, ∞) satisfies (i) and (ii), then
+                                 Z R1                 Z R1
+                                                             4
+                            1=          χ0 (r) dr <            dr = 4 log(R1 /R0 ).
+                                   R0                  R0    r
+
+Conversely (see the proof of Lemma 1.7 below), if R1 > e1/4 R0 , then χ ∈ C 3 [0, ∞) can be con-
+structed satisfying the constraints (i) and (ii) of the above definition.
+
+    An important sub-class of (R0 , R1 ) obstacles is the class of strongly (R0 , R1 ) obstacles (Defini-
+tion 1.6 and see Figures 1.1(c), 1.2 and 1.3). The difference between these definitions is precisely
+that we require that both xd nd (x) and x · n(x) be non-negative for almost all x ∈ Γ in the transition
+zone between the two circles for an obstacle to be strongly (R0 , R1 ).
+
+Definition 1.6 (Strongly (R0 , R1 ) obstacle) For R1 > e1/4 R0 > 0 we say that Ω− is a strongly
+(R0 , R1 ) obstacle if, for all x ∈ Γ for which n(x) is defined, xd nd (x) ≥ 0 if |x| ≤ R1 , while
+x · n(x) ≥ 0 if |x| ≥ R0 .
+
+Lemma 1.7 (A strongly (R0 , R1 ) obstacle is an (R0 , R1 ) obstacle) If Ω− is a strongly
+(R0 , R1 ) obstacle, then Ω− is an (R0 , R1 ) obstacle.
+
+Proof. To show that a strongly (R0 , R1 ) obstacle Ω− is an (R0 , R1 ) obstacle we just need to
+construct a χ ∈ C 3 [0, ∞) satisfying the constraints (i) and (ii) of Definition 1.4. For if we do that
+and define Z by (1.7), then Z(x) · n(x) = xd nd (x)(1 − χ(r)) + x · n(x)χ(r) ≥ 0. But, given any
+0 <  < (R1 − R0 )/2, we can construct a p ∈ C 2 (R) such that p(r) = 0, for r ≤ R0 and r ≥ R1 ,
+0 < p(r) ≤ 1, for R0 < r < R1 , and p(r) = 1 for R0 +  ≤ r ≤ R1 − . Then, if R1 /R0 > e1/4 , the
+function                             Z r         Z R1
+                                         p(s)             p(s)
+                            χ(r) :=           ds               ds, r ≥ 0,
+                                      R0   s         R0    s
+is in C 3 [0, ∞) and satisfies the constraints (i) and (ii) provided
+
+                                                       R1 − R0 e1/4
+                                            ≤ 0 :=                .                              (1.8)
+                                                        e1/4 + 1
+In particular, for r > 0,
+
+                                    p(r)              1                    1
+              0 ≤ rχ0 (r) = R R1             < R R1 −        =                        ,
+                                 (p(s)/s) ds           s−1 ds   log((R 1 − )/(R0 + )
+                              R0                R0 +
+
+and this last expression is ≤ 4 if and only if (1.8) holds.
+
+
+
+
+                                                        5
+                                x2
+                                        n
+
+
+
+                                                      Γ
+                                              a
+
+                                                                     x1
+
+
+Figure 1.2: The obstacle Ω− is the union of two parallel squares. For R1 > e1/4 R0 ≥ RΓ :=
+maxx∈Γ |x|, it is a 2-d example both of a strongly (R0 , R1 ) obstacle and of an (R0 , R1 , a) parallel
+trapping obstacle, since x2 n2 (x) ≥ 0 for all x ∈ Γ for which n(x) is defined.
+
+
+
+
+                                                                x2
+                               n
+                                                                             Γ
+
+                                                      R0
+                                                                     a
+                                                                                     x1
+
+
+                                                                            R1
+
+
+
+
+Figure 1.3: The grey-shaded obstacle Ω− is a 2-d example both of a strongly (R0 , R1 ) obstacle
+and of an (R0 , R1 , a) parallel trapping obstacle, with the values of R0 , R1 , and a indicated, since
+R1 > e1/4 R0 and, for x ∈ Γ, x2 n2 (x) ≥ 0 for |x| ≤ R1 and x · n(x) ≥ 0 for |x| ≥ R0 .
+
+
+Remark 1.8 (Examples of strongly (R0 , R1 ) obstacles) It is clear that Ω− is a strongly
+(R0 , R1 ) obstacle (and so an (R0 , R1 ) obstacle) if R1 > e1/4 R0 > 0 and either of the following
+conditions holds.
+    (i) R0 ≥ RΓ := maxx∈Γ |x|, and xd nd (x) ≥ 0 for all x ∈ Γ for which n(x) is defined (e.g. Ω−
+is the union of two or more balls with centres in the plane xd = 0, or the union of two or more
+parallel squares, see Figure 1.2).
+    (ii) minx∈Γ |x| ≥ R1 and Ω− is star-shaped with respect to the origin.
+
+   The second example shows that an (R0 , R1 ) obstacle need not be trapping, and so it is conve-
+nient to define a class of (R0 , R1 ) obstacles that are trapping.
+
+Definition 1.9 ((R0 , R1 , a) parallel trapping obstacle) For 0 < R0 < R1 and a > 0 we say
+that Ω− is an (R0 , R1 , a) parallel trapping obstacle if it is an (R0 , R1 ) obstacle and there exist
+y, z ∈ Γ with nd (y) = 0 and n(z) = −n(y) such that z = y + an(y) and, for some  > 0,
+n(x) = n(y) for x ∈ Γ ∩ B (y), n(x) = n(z) for x ∈ Γ ∩ B (z), and
+                             
+                     ΩC := x + tn(x) : 0 < t < a and x ∈ Γ ∩ B (y) ⊂ Ω+ .
+
+   The point of this definition is that Γ ∩ B (y) and Γ ∩ B (z) are parallel parts of Γ and that
+{x + tn(x) : 0 < t < a} is a (trapped) billiard trajectory in Ω+ for x ∈ Γ ∩ B (y).
+
+
+                                                  6
+Figure 1.4: The obstacle Ω− of Figure 1.3 and the same concentric circles centred on the origin of
+radii R1 > R0 , but with arrows showing the direction of the vector field Z, where Z is defined by
+(1.7) with χ constructed as in the proof of Lemma 1.7 (with  := 0 , where 0 is given by (1.8)).
+Note that Z(x) = x outside the larger circle, that Z(x) = x2 e2 inside the smaller circle (so that
+Z vanishes and its direction is undefined on the thick green line), and that Z(x) · n(x) ≥ 0 for all
+x ∈ Γ for which n(x) is defined.
+
+
+    Figures 1.2 and 1.3 are examples both of Definition 1.9 and Definition 1.6. By Lemma 1.7 they
+are also examples of Definition 1.4, satisfying Z(x) · n(x) ≥ 0 for all x ∈ Γ for which n(x) is defined,
+where Z is given by (1.7), with R1 > e1/4 R0 as indicated in the figures and χ ∈ C 3 [0, ∞) satisfying
+the conditions of Definition 1.4. Figure 1.4 illustrates the direction of the vector field Z for the
+obstacle and choice of R0 and R1 in Figure 1.3, with χ constructed as in the proof of Lemma 1.7.
+    One example of a strongly (R0 , R1 ) obstacle supporting parabolic trapping that is not an
+(R0 , R1 , a) parallel trapping obstacle is a 3-d cube with a circular cylinder (of diameter a) taken
+out of one side; to be specific let us take the obstacle Ω− := {x : |xj | < a for j = 1, 2, 3} \ {x :
+x21 + x22 ≤ a2 /4 and x3 ≥ 0}. This is strongly (R0 , R1 ) by Remark 1.8(i), but is not an (R0 , R1 , a)
+parallel trapping obstacle because, although there exist y, z ∈ Γ with nd (y) = 0 and n(z) = −n(y)
+such that z = y + an(y) (on the inside of the cylinder), the normal vector is not constant in a
+neighbourhood of y, z, and so there does not exist an  > 0 such that n(x) = n(y) for x ∈ Γ ∩ B (y)
+and n(x) = n(z) for x ∈ Γ ∩ B (z).
+    There also exist obstacles supporting parabolic trapping that are not (R0 , R1 ) obstacles, in
+which case they are also not strongly (R0 , R1 ) obstacles nor (R0 , R1 , a) parallel trapping obstacles.
+For example, let
+
+           S1 := {x : |x1 | ≤ 1/2, x2 ≥ 0}   and S2 := {x : x1 ≥ 1, −3/2 ≤ x2 ≤ −1/2}.
+
+Then the obstacle Ω− := {x : |x1 | < 2, −3 < x2 < 1} \ S1 , a square with a smaller, unit square
+removed, is a √ strongly (R0 , R1 ) obstacle and an (R0 , R1 , a) parallel trapping obstacle, if R1 >
+e1/4 R0 , R0 ≥ 5/2, and a = 1. But Ω := Ω− \ S2 , a square with two unit squares removed from
+sides that point in different directions, supports parabolic trapping for the same wavenumbers as
+Ω− , but is not an (R0 , R1 ) obstacle for any choice of R1 > e1/4 R0 , since, where Z is given by (1.7),
+it does not hold that Z(x) · n(x) ≥ 0 for all x ∈ ∂Ω ∩ ∂S2 for which n(x) is defined. Since the sides
+from which the squares are removed point in different directions, the obstacle Ω is, moreover, not
+
+
+                                                   7
+an (R0 , R1 ) obstacle in any coordinate system 1 .
+
+1.2.2    Resolvent estimates and bounds on the Dirichlet-to-Neumann (DtN) map
+In the following theorem χ is any function such that Ω− is an (R0 , R1 ) obstacle in the sense of
+Definition 1.4 and, for k > 0 and R > RΓ ,
+                    Z                                             Z
+   kuk2H 1 (ΩR ) :=    |∇u|2 + k 2 |u|2 dx and kuk2H 1 (ΩR ;χ) :=   |∇u|2 + k 2 |u|2 χdx. (1.9)
+                                                                                   
+         k                                                        k
+                      ΩR                                                       ΩR
+
+The notation A . B (or B & A) means that A ≤ CB, where the constant C > 0 does not depend
+on k or f (but will depend on Ω+ , R, and k0 ). We write A ∼ B if A . B and A & B.
+Theorem 1.10 (Resolvent estimates) Let f ∈ L2 (Ω+ ) have compact support in Ω+ , and let
+     1
+u ∈ Hloc (Ω+ ) be a solution to the Helmholtz equation ∆u + k 2 u = −f in Ω+ that satisfies the
+Sommerfeld radiation condition
+                                                               
+                                 ∂u                       1
+                                    (x) − iku(x) = o              ,                      (1.10)
+                                 ∂r                    r(d−1)/2
+as r → ∞, uniformly in xb := x/r, and the boundary condition γ+ u = 0. If Ω− is an (R0 , R1 )
+obstacle for some R1 > R0 > 0 then, for all R > maxx∈Γ∪supp(f ) |x|, given k0 > 0,
+
+                       k −1 kukHk1 (ΩR ) + k∂d ukL2 (ΩR ) + kukHk1 (ΩR ;χ) . kkf kL2 (Ω+ ) ,                  (1.11)
+for all k ≥ k0 . If the support of f does not intersect BR0 and
+                                                                !1/2
+                                                       |f |2
+                                                   Z
+                              kf kL2 (Ω+ ;χ−1 ) :=           dx      < ∞,                                     (1.12)
+                                                    Ω+ χ
+
+then the bound (1.11) holds with kkf kL2 (Ω+ ) replaced by kf kL2 (Ω+ ;χ−1 ) .
+   This theorem contains the following important special cases.
+   1. Ω− is star-shaped and R1 ≤ inf x∈Γ |x|. In this case, since χ(r) = 1 for r ≥ R1 , the bound
+recovers the standard bound when Ω− is Lipschitz and star-shaped that is sharp in its dependence
+on k (see [25] and the discussion in §1.3), namely
+                                    kukHk1 (ΩR ) . kf kL2 (Ω+ ) ,     for k ≥ k0 .                            (1.13)
+
+   2. Ω− is an (R0 , R1 , a) parallel trapping obstacle, such as those in Figures 1.2 and 1.3. In this
+case it holds that
+                              kukHk1 (ΩR ) + kkukHk1 (ΩR ;χ) . k 2 kf kL2 (Ω+ ) .               (1.14)
+Furthermore, if, for some R0 > R0 , the support of f does not intersect BR0 then
+                                  kukHk1 (ΩR ) + kkukHk1 (ΩR ;χ) . kkf kL2 (Ω+ ) .                            (1.15)
+
+    The simple constructions at the end of [25, §3] show that, for every (R0 , R1 ) obstacle, there
+exists an f supported outside BR1 such that kukHk1 (ΩR ;χ) & kf kL2 (Ω+ ) , so that the power of k in
+front of kukHk1 (ΩR ;χ) in (1.15) is sharp, and that, for every (R0 , R1 , a) parallel trapping obstacle,
+there exists a compactly supported f such that
+                           kukHk1 (ΩR ) & kkf kL2 (Ω+ ) ,       for k ∈ {mπ/a : m ∈ N}                        (1.16)
+
+(this quantisation condition is a requirement that the length a of the billiard orbits between the
+parallel sides of the trapping domain is a multiple of half the wavelength). These lower bounds
+show that the power of k on the right hand side of (1.14) can be reduced at most from k 2 to k,
+and that on the right hand side of (1.15) cannot be reduced.
+    In the following theorem we use the notation k·kHks (Γ) defined by equations (2.16)–(2.17) below.
+   1 Thus Theorem 1.1 does not apply to Ω. But we expect that a modified Theorem 1.1 holds for Ω, based on a
+
+more elaborate construction of the vector field Z, since the arguments related to the construction of the vector field
+around a trapping region are to a large extent local.
+
+
+                                                            8
+                                                               1
+Theorem 1.11 (Bounds on the DtN map) Let u ∈ Hloc                (Ω+ ) be a solution to the Helmholtz
+                2
+equation ∆u + k u = 0 in Ω+ that satisfies the Sommerfeld radiation condition (1.10) and the
+boundary condition γ+ u = g. If Ω− is an (R0 , R1 ) obstacle for some R1 > R0 > 0 then, for all
+R > RΓ , given k0 > 0,
+                            kukHk1 (ΩR ) + k∂n+ ukL2 (Γ) . k 2 kgkHk1 (Γ) ,                    (1.17)
+for all k ≥ k0 if g ∈ H 1 (Γ). Further, uniformly for 0 ≤ s ≤ 1, provided g ∈ H s (Γ),
+
+       k∂n+ ukH s−1 (Γ) . k 2 kgkHks (Γ) ,   and   k∂n+ ukH s−1 (Γ) . k 3 kgkH s (Γ)   for k ≥ k0 .   (1.18)
+                k
+
+
+If g = −ui |Γ , where ui satisfies ∆ui + k 2 ui = 0 in a neighbourhood G of Ω− ∪ BR0 , then
+
+                                 kukHk1 (ΩR ) + k∂n+ ukL2 (Γ) . k 2 sup |ui (x)|.                     (1.19)
+                                                                    x∈G
+
+    We derive the bounds (1.17) and (1.18) from the resolvent estimate in Theorem 1.10 using the
+method in Baskin et al. [4] (a sharpening of previous arguments in [54, 84]), which we capture below
+in Lemma 4.2. (This method was used in [4] to deduce the sharp DtN map bound k∂n+ ukL2 (Γ) .
+kgkHk1 (Γ) , when Ω− is nontrapping, from the resolvent estimate (1.1)/(1.13).)
+    We also apply Lemma 4.2 to write down DtN bounds for the two other trapping configurations
+for which resolvent estimates are known, namely elliptic and hyperbolic trapping discussed in §1.1;
+see Corollaries 4.4 and 4.6 below.
+    The final bound (1.19) in Theorem 1.11 is derived from (1.15). To illustrate this result, suppose
+that u in Theorem 1.11 is the scattered field corresponding to an incident plane wave ui (x) =
+exp(ikx · â), for some unit vector â, with γ+ u = g = −ui |Γ . Then kgkHk1 (Γ) ∼ k so that (1.17)
+implies k∂n+ ukL2 (Γ) . k 3 for k ≥ k0 , while (1.19) implies the sharper bound k∂n+ ukL2 (Γ) . k 2 .
+
+1.3    Discussion of related results
+In §1.1 we discussed the resolvent estimate in Theorem 1.10 in the context of the nontrapping resol-
+vent estimate (1.1) and the resolvent estimates for elliptic trapping (1.2) and hyperbolic trapping
+(1.5), all in the obstacle case. In this section we discuss Theorem 1.10 in a slightly wider context.
+
+Local energy decay and resonance-free regions. In the paper so far, we have only been
+concerned with resolvent estimates on the real axis (i.e. for k real), but establishing such an
+estimate is intimately related to (i) meromorphic continuation of the resolvent and resonance-free
+regions beneath the real axis, and (ii) local energy decay of the solution of the wave equation;
+results about the link between these three properties can be found in [89, Theorems 1.1 and 1.2],
+[14, Proposition 4.4 and Lemma 4.7], [9, Theorem 1.3], [31], [90, Theorem 1.5], and [50, Theorem
+1], and overviews of results about resonances in obstacle scattering can be found in [93, Page 24],
+[34, Chapter 6]. In particular, the result of Datchev [31] (suitably translated from the setting of
+scattering from a potential to the setting of scattering by an obstacle) could be used to prove that
+the resolvent estimate of Theorem 1.10 holds for k in a prescribed neighbourhood below the real
+axis, but we do not pursue this here.
+
+Trapping by diffraction from corners. When a ray hits a corner of, say, a polygon, it produces
+diffracted rays emanating from the corner, and in particular some that travel along the sides of
+the polygon. This means that there exist glancing rays that travel around the boundary of the
+polygon (hitting a corner and then either continuing on the next side or travelling back) and do
+not escape to infinity; thus the exterior of a polygon is, in this sense, a trapping domain. At each
+diffraction from a corner, however, these rays lose energy, and thus the trapping is in a weaker sense
+than having a closed path of rays. Baskin and Wunsch [5] proved that the nontrapping resolvent
+estimate (1.1) holds when Ω− is a nontrapping polygon.
+
+Definition 1.12 (Nontrapping polygon [5]) Ω− ⊂ R2 is a nontrapping polygon if Ω− is a
+finite union of disjoint polygons such that: (i) no three vertices are colinear; and (ii), given R > RΓ ,
+there exists a T (R) < ∞ such that all the billiard trajectories that start in ΩR at time zero and
+miss the vertices leave ΩR by time T (R). (For a more precise statement of (ii) see [5, Section 5].)
+
+                                                        9
+Parabolic and degenerate hyperbolic trapping by metrics. In the setting of scattering by
+metrics, Christianson and Wunsch [27] exhibited a sequence of metrics, indexed by m = 1, 2, . . .,
+where the case m = 1 corresponds to a single trapped hyperbolic geodesic, but the hyperbolicity
+degenerates as m increases, and for m ≥ 2 the sharp bound
+
+                                      kχ1 R(k)χ2 kL2 →L2 . k −2/(m+1)                              (1.20)
+
+holds (see also the review [91]). Observe that, as m → ∞, the right-hand side of the bound tends
+to k 0 , i.e. a constant. This case of infinite-degeneracy was studied by Christianson [26], who proved
+the bound
+                                           kχ1 R(k)χ2 kL2 →L2 . k ε                               (1.21)
+for any ε > 0 (where the omitted constant depends on ε) [26, Theorem 1 and Proposition 3.8].
+The analogue of the situation in [27] in the obstacle setting is two strictly convex obstacles being
+flattened (in the neighbourhood of the trapped ray), and the bounds (1.20) and (1.21) are therefore
+consistent with an expectation that the sharp bound for an (R0 , R1 , a) parallel trapping obstacle
+should be kχ1 R(k)χ2 kL2 (Ω+ )→L2 (Ω+ ) . 1.
+    The situation of two convex obstacles being flattened was investigated by Ikawa in [47] and
+[49], with [49, Theorem 3.6.2] bounding a mapping related to the resolvent in a region below the
+real axis but excluding neighbourhoods of the resonances. Although this estimate depends on the
+order of the degeneracy, it is not a resolvent estimate per se and does not apply everywhere on the
+real axis, so it does not appear to lead to a bound similar to (1.20).
+
+Obstacles rougher than Lipschitz. The vector-field/commutator method of Morawetz can
+be used to obtain resolvent estimates for rough domains under the assumption of star-shapedness.
+Indeed, essentially this method was used in Chandler-Wilde and Monk [25] to prove the nontrapping
+resolvent estimate (1.1), not only for Lipschitz star-shaped Ω− in 2- and 3-d, but also for C 0 star-
+shaped Ω− ; indeed their proof of the resolvent estimate (1.1) assumes only that Rd \Ω+ is bounded,
+that 0 6∈ Ω+ , and that if x ∈ Ω+ then sx ∈ Ω+ for every s > 1 [25, Lemma 3.8].
+
+Parallel trapping domains in rough surface scattering. A resolvent estimate with the
+same k-dependence as (1.6) was proved for the Helmholtz equation posed above an unbounded
+rough surface in [24, Theorem 4.1]. Denoting the domain above the surface by Ω+ , the geometric
+assumption in [24, Theorem 4.1] is that x ∈ Ω+ implies that x + sed ∈ Ω+ for all s > 0, and that,
+for some h ≤ H, UH ⊂ Ω+ ⊂ Uh , where Ua := {x : xd > a}; these conditions allow square/cube-
+shaped cavities in the surface, and therefore allow the same type of parabolic trapping as present
+for (R0 , R1 , a) parallel trapping obstacles. At the beginning of §3 we discuss how the proof of
+Theorem 1.10 uses ideas from the proof of [24, Theorem 4.1].
+
+1.4    Application to finite element discretisations
+A standard reformulation of the problem studied in Theorem 1.10, and the starting point for
+discretisation by finite element methods (FEMs) (e.g., [66]), is the variational problem (5.1) below
+in which the unknown is uR := u|ΩR , for some R > RΓ , which lies in the Hilbert space VR :=
+                1
+{w|ΩR : w ∈ Hloc  (Ω+ ) and γ+ w = 0}. The following corollary bounds the inf-sup constant in this
+formulation, the upper bound (1.24) taken from [25].
+
+Corollary 1.13 (Bound on the inf-sup constant) If Ω− is an (R0 , R1 ) obstacle for some
+R1 > R0 > 0, then, for all R > RΓ , given k0 > 0,
+
+                                                            |a(u, v)|
+                           βR :=     inf     sup                             & k −3                (1.22)
+                                   06=u∈VR 06=v∈VR kukH 1 (Ω ) kvkH 1 (Ω )
+                                                       k    R      k    R
+
+
+for all k ≥ k0 , where
+                           Z                                Z
+              a(u, v) :=         (∇u · ∇v − k 2 uv̄) dx −        γv PR+ γu ds,   for u, v ∈ VR ,   (1.23)
+                            ΩR                              ΓR
+
+
+
+                                                     10
+is the sesquilinear form in (5.1). Here γ is the trace operator from ΩR to ΓR := ∂BR , and PR+
+is the DtN map in the case that Ω− = BR and Γ = ΓR . Further, if Ω+ is an (R0 , R1 , a) parallel
+trapping obstacle for some a > 0, then
+                                βR . k −2 ,    for k ∈ {mπ/a : m ∈ N}.                            (1.24)
+    We point out in Remark 5.2 (and see Table 6.1) that the arguments (derived from [25]) that we
+use to derive the lower bound on βR from the resolvent estimates in Theorem 1.10 apply whenever
+a resolvent estimate is available. Thus we can also write down lower bounds on βR for the worst
+case of elliptic trapping, and for the case of the mild hyperbolic trapping between two smooth
+strictly convex obstacles: see Remark 5.2 and Table 6.1 for details.
+    Our results also prove the missing assumption needed to apply the wavenumber-explicit hp-
+finite element analysis of Melenk and Sauter [66] to problems of obstacle scattering when Ω+ is
+trapping. Suppose that Γ is analytic, R > RΓ , and let Th be a quasi-uniform triangulation of ΩR
+in the sense of [66, Assumption 5.1], with h := maxK∈Th diam(K) the maximum element diameter.
+Let S0p,1 (Th ) := S p,1 (Th ) ∩ VR , where S p,1 (Th ) is the space of continuous, piecewise polynomials
+of degree ≤ p on the triangulation Th [66, Equation (5.1)]. Then a (Galerkin) finite element
+approximation, uhp ∈ S0p,1 (Th ), to the solution uR of (5.1) is defined by
+                            a(uhp , vhp ) = G(vhp ),    for all vhp ∈ S0p,1 (Th ),
+where the anti-linear functional G is given by (5.2). Melenk and Sauter’s results imply that if,
+given k0 > 0, there exists q ≥ 1 such that
+                                        βR & k −q ,     for k ≥ k0 ,                              (1.25)
+then the finite element method is quasi-optimal, i.e.
+                       kuR − uhp kHk1 (ΩR ) ≤ C         inf          kuR − vhp kHk1 (ΩR ) ,       (1.26)
+                                                  vhp ∈S0p,1 (Th )
+
+provided that p increases logarithmically with k, and Nhp , the degrees of freedom (the dimension
+of the subspace S0p,1 (Th )), increases with k so as to maintain a fixed number of degrees of freedom
+per wavelength (so that Nhp ∼ k d ). This is a strong result, in particular the “pollution effect”
+[3] that arises with standard h-version finite element methods, which implies a requirement to
+increase Nhp at a faster rate than k d , is avoided, and this analysis is fully wavenumber-explicit
+(the constant C in (1.26) is independent of k, h, and p). However, the result in [66] is established
+only for the case when Ω− is star-shaped with respect to a ball. Corollary 1.13 implies that (1.25),
+and hence also (1.26), applies also for (R0 , R1 ) obstacles with Γ analytic. This class includes
+many domains Ω+ that allow trapped periodic orbits, though not (R0 , R1 , a) parallel trapping
+obstacles for which Γ is not analytic. However, we expect that a version of (1.26) can be proved
+for (R0 , R1 , a) parallel trapping obstacles in 2-d that are polygonal, by combining Corollary 1.13
+with the wavenumber-explicit hp-FEM analysis for non-convex polygonal domains in [36].
+
+1.5    Our main results for boundary integral equations
+The results of Theorems 1.11 can be used to prove results about integral equations. Our main
+result concerns the standard boundary integral equation formulations of the Helmholtz exterior
+Dirichlet problem.
+    If u is the solution to the Helmholtz exterior Dirichlet problem, the Neumann trace of u, ∂n+ u,
+satisfies the integral equation
+                                           A0k,η ∂n+ u = fk,η                                (1.27)
+on Γ, where the integral operator A0k,η is the so-called combined-potential or combined-field integral
+operator (defined by (6.7) below), the parameter η is a real constant different from zero, and fk,η
+is given in terms of the known Dirichlet data γ+ u (see (6.6)). The equation (1.27) also arises in so-
+called sound soft scattering problems in which u is interpreted as the scattered field corresponding
+to an incident field ui , the total field ut := u + ui satisfies γ+ ut = 0 on Γ, and (1.27) is satisfied
+by ∂n+ ut with fk,η given in terms of Dirichlet and Neumann traces of ui on Γ; see (6.12). The
+other standard integral equation for the exterior Dirichlet problem ((6.8) below) takes the form
+Ak,η φ = h, where h = γ + u and Ak,η is the adjoint of A0k,η with respect to the real inner product
+on L2 (Γ) (as defined below (2.18)).
+
+
+                                                       11
+1.5.1    Bounds on (A0k,η )−1 and A−1
+                                   k,η
+
+The following corollary gives bounds on (A0k,η )−1 ; bounds on A−1
+                                                                k,η follow by duality (see (6.10) and
+(6.11) below).
+
+Corollary 1.14 (Bounds on (A0k,η )−1 ) Suppose that the (finite number of ) disjoint components
+of the Lipschitz open set Ω− are each either star-shaped with respect to a ball or C ∞ , that Ω− is
+an (R0 , R1 ) obstacle for some R1 > R0 > 0, and that η = ck, for some c ∈ R \ {0}. Then, given
+k0 > 0, for all k ≥ k0 ,
+                                   k(A0k,η )−1 kL2 (Γ)→L2 (Γ) . k 2 ;                         (1.28)
+indeed
+               k(A0k,η )−1 kHks (Γ)→Hks (Γ) . k 2   and   k(A0k,η )−1 kH s (Γ)→H s (Γ) . k 2−s ,   (1.29)
+for −1 ≤ s ≤ 0. If Ω− is an (R0 , R1 , a) parallel trapping obstacle for some a > 0, then
+
+                       k(A0k,η )−1 kL2 (Γ)→L2 (Γ) & k,    for k ∈ {mπ/a : m ∈ N}.                  (1.30)
+
+Definition 1.15 (Piecewise smooth) We say that the bounded Lipschitz open set Ω− and its
+boundary Γ are piecewise smooth if Γ can be written as a finite union Γ = ∪M      j=1 Γj where each Γj
+is relatively open in Γ, the Γj are pairwise disjoint, Γsing := Γ \ ∪M
+                                                                     j=1 Γ j has zero  surface measure,
+                                                               ∞
+and each Γj ⊂ Γj , where Γj is the boundary of a bounded C open set.
+                 e         e
+
+Remark 1.16 (Extensions of Corollary 1.14) If the components of Ω− are not all C ∞ or
+star-shaped with respect to a ball, using the bounds from Theorem 6.1 that apply in more general
+cases it follows that (1.28) and (1.29) still hold but with k 2 and k 2−s replaced by k 9/4 and k 9/4−s ,
+respectively, if each component of Ω− is piecewise smooth or star-shaped with respect to a ball, with
+k 2 and k 2−s replaced by k 5/2 and k 5/2−s , respectively, in the general case.
+
+Remark 1.17 (How sharp are the bounds in Corollary 1.14?) The numerical computa-
+tions in [7, §4.7] and [44, Example 5.2] give an example of an (R0 , R1 , a) parallel trapping domain
+for which, when η = ±k, k(A0k,η )−1 kL2 (Γ)→L2 (Γ) ∼ k (at least for the range of k considered in the
+experiments), i.e., they indicate that the lower bound rate of k in (1.30) is sharp.
+
+Remark 1.18 (Previous upper bounds on (A0k,η )−1 ) There have been three previous upper
+bounds for k(A0k,η )−1 kL2 (Γ)→L2 (Γ) proved in the literature, all for nontrapping cases. The first
+is the bound
+                                                               k
+                             k(A0k,η )−1 kL2 (Γ)→L2 (Γ) . 1 +     , for k > 0,               (1.31)
+                                                              |η|
+for the case when Ω− is Lipschitz and star-shaped with respect to a ball [25, Theorem 4.3]
+([25] assumes additionally that Γ is piecewise smooth, but this requirement can be avoided us-
+ing density results from [30, Lemmas 2 and 3]; see [84, Remark 3.8]). The second is the bound
+k(A0k,η )−1 kL2 (Γ)→L2 (Γ) . 1 when Ω+ is nontrapping (in the sense of Definition 1.3) and |η| ∼ k
+[4, Theorem 1.13]. The third is the bound, given k0 > 0, that
+
+                                                             k 3/4
+                                                                  
+                      k(A0k,η )−1 kL2 (Γ)→L2 (Γ) . k 5/4 1 +         ,    for k ≥ k0 ,             (1.32)
+                                                              |η|
+
+when Ω− is a nontrapping polygon [84, Theorem 1.11]. (In §6.4 below we improve this bound, when
+|η| ∼ k, to k(A0k,η )−1 kL2 (Γ)→L2 (Γ) . k 1/4 as a corollary of results in [4].)
+    The only other known bound on (A0k,η )−1 appears in the thesis of the third author [41, Theorem
+5.19] and we obtain a sharpened and generalised form of it as (1.36) below.
+
+    The upper bounds on k(A0k,η )−1 kL2 (Γ)→L2 (Γ) in Corollary 1.14 and Remark 1.18 use the repre-
+sentation (6.13) below that expresses (A0k,η )−1 in terms of the exterior DtN map and an interior
+impedance to Dirichlet map (the use of this representation in [25] was implicit, and the represen-
+tation was stated explicitly for the first time as [20, Theorem 2.33]). We prove the bound (1.28)
+in the same way, using the DtN map bound (1.17) along with existing bounds on the solution of
+
+
+                                                     12
+the interior impedance problem; see §6.2 and §6.3 below. We extend this methodology to prove
+the bounds (1.29) on (A0k,η )−1 also as an operator on H s (Γ), for −1 ≤ s ≤ 0. These arguments
+also show that, when |η| ∼ k,
+
+                k(A0k,η )−1 kHks (Γ)→Hks (Γ) . 1   and     k(A0k,η )−1 kH s (Γ)→H s (Γ) . k −s ,     (1.33)
+
+for −1 ≤ s ≤ 0 in the cases when Ω− is either Lipschitz and star-shaped with respect to a ball or
+nontrapping.
+    The arguments from [25] and [4] are summarised in Lemma 6.2 as a general “recipe” where
+the input is a resolvent estimate for the exterior Dirichlet problem, and the output is a bound on
+(A0k,η )−1 and A−1
+                k,η . We apply this recipe to the two other existing resolvent estimates for trapping
+obstacles (1.2) and (1.5), showing that, when |η| ∼ k,
+
+                                   k(A0k,η )−1 kL2 (Γ)→L2 (Γ) . log(2 + k)                           (1.34)
+
+for the mild (hyperbolic) trapping case of a finite number of smooth convex obstacles with strictly
+positive curvature (additionally satisfying the conditions in Definition 4.5). Similarly
+
+                                   k(A0k,η )−1 kL2 (Γ)→L2 (Γ) . exp(αk),                             (1.35)
+
+for some α > 0, for the general C ∞ case, this “worst case” exponential growth achieved, as
+observed earlier in 2-d [7], when the geometry of Γ is such that there exists a stable (elliptic)
+periodic orbit. The same bounds hold on k(A0k,η )−1 kHks (Γ)→Hks (Γ) for −1 ≤ s ≤ 0, and they apply
+also to k(A0k,η )−1 kH s (Γ)→H s (Γ) with the bounds increased by an additional factor k −s . In particular,
+in the hyperbolic trapping case, we have that, when |η| ∼ k, given k0 > 0,
+
+                    k(A0k,η )−1 kH −1/2 (Γ)→H −1/2 (Γ) . k 1/2 log(2 + k),    for k ≥ k0 ;           (1.36)
+
+this is an improvement of the bound in [41, Theorem 5.19] by a factor k 1/2 .
+    These new bounds on the norm of (A0k,η )−1 in the cases of elliptic and hyperbolic trapping
+are of interest in their own right, but also contrast strongly with the new bounds for (R0 , R1 , a)
+parallel trapping obstacles in Corollary 1.14. The bound (1.34) is only worse than the nontrapping
+bound (1.31) by a log factor, while in the worst case of elliptic trapping the norm of (A0k,η )−1
+can grow exponentially through some sequence of wavenumbers [7, Theorem 2.8]. In between,
+for (R0 , R1 , a) parallel trapping obstacles, Corollary 1.14 proves polynomial growth (through a
+particular sequence of wavenumbers) at a rate between k and k 2 .
+
+1.5.2   Bounds on the condition numbers of A0k,η and Ak,η
+Many authors [53, 52, 1, 19, 7, 4] have studied, in addition to the norm of A0k,η , its L2 condition
+number, defined by
+
+                       cond(A0k,η ) := kA0k,η kL2 (Γ)→L2 (Γ) k(A0k,η )−1 kL2 (Γ)→L2 (Γ) .            (1.37)
+
+This quantity is of interest because the condition number at a continuous level is closely related
+to the condition numbers of the matrices that arise in Galerkin-method discretisations. Indeed, if
+orthogonal basis functions are used and Γ is smooth enough, the condition number of the Galerkin
+matrix converges to (1.37) as the discretisation is refined [7, §3]. Thus, understanding the depen-
+dence of cond(A0k,η ) on k and on the geometry provides quantitative information about condition
+numbers of matrices at a discrete level, which in turn is relevant to the stability of numerical
+methods and the convergence of iterative solvers (though see the discussion in [4, Section 7.2], [38]
+regarding related quantities that may be more informative still). In §6.5 we study cond(A0k,η ) for
+trapping geometries, by combining bounds on (A0k,η )−1 with known bounds on the norm of A0k,η ,
+notably those in Chandler-Wilde et al. [19] and those due to Galkowski and Smith [39, 45], proving
+the first upper bounds on the condition number for trapping obstacles, see Corollary 6.4.
+
+
+
+
+                                                      13
+1.5.3    k-explicit convergence of boundary element methods
+Along with bounding the condition number of A0k,η , our results have another important application
+in the numerical solution of scattering problems by boundary integral equation methods. Recall
+that the boundary element method (BEM) is the standard term for the numerical solution of
+boundary integral equations by the Galerkin method when the finite-dimensional subspaces consist
+of piecewise polynomials. When convergence is achieved by both increasing the degree p of the
+polynomials and decreasing the mesh diameter h the method is called the hp-BEM; when only the
+mesh diameter h is decreased the method is called the h-BEM.
+
+hp-BEM. Löhndorf and Melenk [59] provided the first wavenumber-explicit error analysis for hp-
+boundary element methods applied to the integral equations (1.27) and (6.8) under the assumption
+that Γ is analytic. Their convergence results however require that, for some k0 > 0 and γ ≥ 0,
+
+                              k(A0k,η )−1 kL2 (Γ)→L2 (Γ) . k γ ,      for k ≥ k0 ,                (1.38)
+
+so that these convergence results have been proved to date only for nontrapping domains (see
+[59] [4, §1.4]). Corollary 1.14 above shows that (1.38) holds for all (R0 , R1 ) obstacles, and the
+bound (1.34) shows that (1.38) holds also for an Ikawa-like union of convex obstacles (in the sense
+of Definition 4.5). Putting these results together with [59, Corollary 3.18] we have the following
+result. In this corollary we use the notation S p (T ) for the set of piecewise polynomials of degree
+p on the triangulation T in the sense of [59, Equation (3.17)].
+
+Corollary 1.19 (Quasi-optimality of the hp-BEM) Suppose that Γ is analytic, that Th is a
+quasi-uniform triangulation with mesh size h of Γ in the sense of [59, Definition 3.15], that η = ck,
+for some non-zero real constant c, and that Ω− is either nontrapping, or an Ikawa-like union of
+convex obstacles, or an (R0 , R1 ) obstacle.
+    Let ∂n+ u be the solution of (1.27) and let vhp ∈ S p (Th ) be its Galerkin-method approximation,
+defined by
+                            (A0k,η vhp , v)Γ = (fk,η , v)Γ , for all v ∈ S p (Th ),            (1.39)
+where (·, ·)Γ denotes the inner product on L2 (Γ). Then, given k0 > 0, there exist constants
+C1 , C2 , C3 (independent of h, p, and k) such that, if k ≥ k0 ,
+
+                                 kh
+                                    ≤ C1 ,      and    p ≥ C2 log(2 + k),                         (1.40)
+                                  p
+then the quasi-optimal error estimate
+
+                           kvhp − ∂n+ ukL2 (Γ) ≤ C3        inf      kv − ∂n+ ukL2 (Γ)             (1.41)
+                                                      v∈S p (Th )
+
+holds.
+
+An attractive feature of this result is that it demonstrates, via the bounds (1.40), that it is enough to
+maintain a “fixed number of degrees of freedom per wavelength”, meaning increasing the dimension
+Nhp of the approximating subspace S p (Th ) in proportion to k d−1 , in order to maintain accuracy as
+k increases, in agreement with much computational experience [60] (and the numerical results in
+[59] show that this requirement is sharp). This corollary applies to all (R0 , R1 ) obstacles, including
+geometries that allow trapped periodic orbits, but does not apply to (R0 , R1 , a) parallel trapping
+obstacles for which Γ is not analytic.
+
+h-BEM. It is commonly believed that, for nontrapping obstacles, the error estimate (1.41) holds
+(with C3 independent of k) for the h-BEM when hk is sufficiently small, i.e., that a fixed number
+of degrees of freedom per wavelength is sufficient to maintain accuracy; this property can also be
+described by saying that the h-BEM does not suffer from the pollution effect [3]. However, the
+recent numerical experiments of Marburg [62], [63], [6] give examples of nontrapping situations
+where pollution appears to occur, and therefore determining the sharp threshold on h for the error
+estimate (1.41) to hold in general is an exciting open question.
+
+
+                                                      14
+    The best results so far in this direction are by Galkowski et al. [38] (building on results in [44]).
+Indeed [38, Theorem 1.10] proves that (1.41) holds (with C3 independent of k) if: (i) Ω− is smooth
+with strictly positive curvature2 and hk 4/3 is sufficiently small; and (ii) Ω− is nontrapping and
+hk 3/2 is sufficiently small (2-d) and hk 3/2 log(2 + k) is sufficiently small (3-d).
+    The arguments and results in [38, 44], combined with the bounds on k(A0k,η )−1 kL2 (Γ)→L2 (Γ)
+that we obtain in this paper, enable us to prove in the next corollary the first h-BEM convergence
+results for trapping obstacles. The bounds in this corollary are, unsurprisingly, weaker than the
+best results for nontrapping obstacles, but only by log factors for Ikawa-like unions of convex
+obstacles.
+
+Corollary 1.20 (Quasi-optimality of the h-BEM) Suppose that Ω− is C 2,α for some α ∈
+(0, 1), that η = ck, for some non-zero real constant c, that k0 > 0, that p ≥ 0, and that Th
+is a shape-regular triangulation of Γ in the sense of Definition 6.7, with h > 0 the maximum
+diameter of the elements K ∈ Th . Let ∂n+ u be the solution of (1.27), and let vhp ∈ S p (Th ) be the
+Galerkin-method approximation to ∂n+ u, defined by (1.39).
+    (a) If Ω− is an Ikawa-like union of convex obstacles then there exists C > 0 such that, provided
+k ≥ k0 and hk 4/3 log(2 + k) ≤ C, it holds that
+
+                          kvhp − ∂n+ ukL2 (Γ) . log(2 + k)           inf      kv − ∂n+ ukL2 (Γ) .              (1.42)
+                                                                v∈S p (Th )
+
+   (b) If Ω− is a piecewise smooth (R0 , R1 ) obstacle, then there exists C > 0 such that, provided
+k ≥ k0 and hk 7/2 log(2 + k) ≤ C, it holds that
+
+                              kvhp − ∂n+ ukL2 (Γ) . k 2        inf      kv − ∂n+ ukL2 (Γ) .                    (1.43)
+                                                          v∈S p (Th )
+
+The hidden constants in (1.42) and (1.43) are independent of h, p, and k.
+
+1.6     Outline of paper
+In §2 we establish notations and definitions and collect a few basic results that are used throughout
+the paper. In §3 we prove Theorem 1.10 (the resolvent estimates for (R0 , R1 ) obstacles). In §4 we
+prove Theorem 1.11 (bounds on the DtN map for (R0 , R1 ) obstacles), and deduce DtN bounds also
+for hyperbolic and elliptic trapping. In §5 we deduce bounds on the inf-sup constant for trapping
+confugurations, proving Corollary 1.13. We consider applications to boundary integral equations
+in §6, proving Corollaries 1.14 and 1.20, and discussing the other issues summarised in §1.5. We
+also, as an extension of the proof of the lower bound (1.30), provide in §6.3.2 a counterexample
+to the conjecture of Betcke and Spence [8, Conjecture 6.2] that A0k,η is coercive uniformly in k for
+large k whenever Ω− is nontrapping. Table 6.1 provides a useful summary of the results of this
+paper, and of the existing known sharpest bounds.
+
+
+2     Preliminaries
+2.1     Morawetz/Rellich-type identities and associated results
+Lemma 2.1 (Morawetz-type identity) Let v ∈ C 2 (D) for some open set D ⊂ Rd , d ≥ 2. Let
+Lv := (∆ + k 2 )v with k ∈ R. Let Z ∈ (C 1 (D))d , β ∈ C 1 (D), and α ∈ C 2 (D) (i.e. Z is a vector
+and β and α are scalars) and let all three be real-valued. Let
+
+                                           Zv := Z · ∇v − ikβv + αv.                                             (2.1)
+
+Then, with the usual summation convention,
+                   h                                         i
+  2< Zv Lv = ∇ · 2< Zv ∇v + k 2 |v|2 − |∇v|2 Z − ∇α|v|2 + 2α − ∇ · Z k 2 |v|2 − |∇v|2
+                                                                                  
+
+                − 2< ∂i Zj ∂i v∂j v − 2< ik v ∇β · ∇v + ∆α|v|2 .
+                                                    
+                                                                                    (2.2)
+    2 Here (and elsewhere in the paper), when d = 3 we say that a piecewise-smooth Γ has strictly positive curvature
+
+if there exists c > 0 such that, for almost every x ∈ Γ, the principal curvatures at x are ≥ c. When d = 2 we say
+that Γ has strictly positive curvature if the above holds with the principal curvatures replaced by just the curvature.
+
+
+                                                          15
+    Lemma 2.1 can be proved by expanding the divergence on the right-hand side; see [86, Proof
+of Lemma 2.1]. The identity (2.2) was essentially introduced by Morawetz in [72, §I.2]; see the
+bibliographic remarks in [86, Remark 2.7]. Identities arising from the multiplier Z · ∇u are often
+called Rellich-type, due to Rellich’s use of the multiplier x · ∇v in [80] and the multiplier ed · ∇u
+in [81] (see, e.g., the discussion in [20, §5.3] and [71, §I.4]).
+    We now prove an integrated form of the identity (2.2); when we use this in the proof of Theorem
+1.10, it turns out that we only need to consider constant β, and so we restrict attention to this
+case.
+
+Lemma 2.2 (Integrated form of the identity (2.2)) Let D ⊂ Rd be a bounded Lipschitz do-
+main with outward-pointing unit normal ν, let γ denote the trace operator, and ∂ν the normal
+derivative operator. If Z ∈ (C 1 (D))d and α ∈ C 2 (D) are real-valued, β ∈ R, and v ∈ V (D), where
+                         n                                                        o
+               V (D) := v ∈ H 1 (D) : ∆v ∈ L2 (D), γv ∈ H 1 (∂D), ∂ν v ∈ L2 (∂D) ,             (2.3)
+
+and if Lv := (∆ + k 2 )v with k ∈ R, and Zv is defined by (2.1), then
+         Z
+              2< Zv Lv + 2< ∂i Zj ∂i v∂j v − 2α − ∇ · Z k 2 |v|2 − |∇v|2 − ∆α|v|2 dx
+                                                                             
+           D
+            Z h                                         
+                               2
+         =       (Z · ν) |∂ν v| − |∇S (γv)|2 + k 2 |γv|2
+             ∂D
+                                                     ∂α          
+                                                              |γv|2 ds.
+                                               
+             +2< Z · ∇S (γv) + ikβγv + α γv ∂ν v −                                                (2.4)
+                                                           ∂ν
+
+Proof of Lemma 2.2. We first assume that Z, α, and β are as in the statement        of theR lemma, but
+v ∈ D(D) := {U |D : U ∈ C ∞ (Rd )}. Recall that the divergence theorem D ∇ · F = ∂D γF · ν is
+                                                                            R
+
+valid when F ∈ H 1 (D) by [65, Theorems 3.29, 3.34, and 3.38]. Recall also that the product of an
+H 1 (D) function and a C 1 (D) function  is in H 1(D), and the usual product rule for differentiation
+holds. Thus F = 2< Zv ∇v + k |v| − |∇v|2 Z − ∇α|v|2 is in H 1 (D) and ∇ · F is given by the
+                                    2   2
+
+integrand on the left-hand side of (2.4). Furthermore,
+                                                  !
+                            2                                                       
+                       ∂v        2    2         2
+                                                                                 ∂v       ∂α
+     γF · ν = (Z · ν)         + k |v| − |∇S v| + 2< Z · ∇S v + ikβv + αv                −     |γv|2
+                       ∂ν                                                         ∂ν       ∂ν
+
+on ∂D, where we have used the fact that ∇v = ν(∂v/∂ν) + ∇S v on ∂D for v ∈ D(D); the identity
+(2.4) then follows from the divergence theorem.
+    The result for v ∈ V (D) then follows from (i) the density of D(D) in V (D) [30, Lemmas 2 and
+3] and (ii) the fact that (2.4) is continuous in v with respect to the topology of V (D).
+
+Lemma 2.3 (Morawetz-Ludwig identity, [73, Equation 1.2]) Let v ∈ C 2 (D) for some open
+D ⊂ Rd , d ≥ 2. Let Lv := (∆ + k 2 )v and let
+                                                          
+                                               ∂v        α
+                                 Mα v := r        − ikv + v ,                     (2.5)
+                                               ∂r        r
+
+where α ∈ R and ∂v/∂r = x · ∇v/r. Then
+                                                 
+  2<(Mα vLv) = ∇ · 2< Mα v∇v + k 2 |v|2 − |∇v|2 x
+                                              
+
+                                                                                   2
+                   + 2α − (d − 1) k 2 |v|2 − |∇v|2 − |∇v|2 − |∂v/∂r|2 − ∂v/∂r − ikv .
+                                                                   
+                                                                                                  (2.6)
+
+   The Morawetz-Ludwig identity is a particular example of the identity (2.2) with Z = x, β = r,
+and α a constant, and some further manipulation of the non-divergence terms (using the fact that
+x = β∇β). For a proof, see [73], [85, Proof of Lemma 2.2], or [86, Proof of Lemma 2.3].
+   The Morawetz-Ludwig identity (2.6) has two key properties. With this identity rearranged and
+written as ∇ · Q(v) = P (v), the key properties are:
+
+
+                                                  16
+  1. If u is a solution of Lu = 0 in Rd \ BR0 , for some R0 > 0, satisfying the Sommerfeld radiation
+     condition (1.10), then, where ΓR := ∂BR ,
+                                     Z
+                                          Q(u) · x
+                                                 b ds → 0 as R → ∞                             (2.7)
+                                     ΓR
+
+     (independent of the value of α in the multiplier Mα u); see [73, Proof of Lemma 5], [85,
+     Lemma 2.4].
+  2. If Lu = 0 and 2α = (d − 1), then
+                                                P (u) ≥ 0.                                      (2.8)
+
+The two properties of the Morawetz-Ludwig identity above mean that if the multiplier that we
+use on the operator L is equal to M(d−1)/2 outside a large ball, then there is no contribution from
+infinity. A convenient way to encode this information is the following lemma due to Chandler-Wilde
+and Monk [25, Lemma 2.1].
+Lemma 2.4 (Inequality on ΓR used to deal with the contribution from infinity) Let u
+be a solution of the homogeneous Helmholtz equation in Rd \ BR0 , d = 2, 3, for some R0 > 0,
+satisfying the Sommerfeld radiation condition (1.10). Let α ∈ R with 2α ≥ d − 1. Then, for
+R > R0 ,
+                                       !
+         Z         2                              Z                  Z
+               ∂u            2   2   2                   ∂u               ∂u
+       R             − |∇S u| + k |u| ds − 2kR =       u    ds + 2α<    u    ds ≤ 0,    (2.9)
+          ΓR    ∂r                                  ΓR   ∂r           ΓR ∂r
+
+where ∇S is the surface gradient on ΓR = ∂BR .
+    We have purposely
+                 R       denoted the constant in (2.9) by α to emphasise the fact that the left-hand
+side of (2.9) is ΓR Q(u) · xb ds with Q(u) arising from the multiplier Mα u = x · ∇u − ikru + αu.
+We will see below that the Morawetz-Ludwig identity proves the inequality (2.9) when 2α = d − 1,
+but it will be slightly more convenient to have this result for 2α ≥ d − 1. For the proof of this we
+need the following, slightly simpler, inequality on ΓR .
+Lemma 2.5 Let u be a solution of the homogeneous Helmholtz equation in Rd \ BR0 , d = 2, 3, for
+some R0 > 0, satisfying the Sommerfeld radiation condition (1.10). Then, for R > R0 ,
+                                        Z
+                                               ∂u
+                                      <     ū    ds ≤ 0.                               (2.10)
+                                         ΓR ∂r
+
+Proof of Lemma 2.5. This result is proved in [76, Theorem 2.6.4, p.97] or [25, Lemma 2.1] using
+the explicit expression for the solution of the Helmholtz equation in the exterior of a ball (i.e. an
+expansion in either trigonometric polynomials, for d = 2, or spherical harmonics, for d = 3, with
+coefficients given in terms of Bessel and Hankel functions) and then proving bounds on particular
+combinations of Bessel and Hankel functions.
+
+Proof of Lemma 2.4. This result is proved in [25, Lemma 2.1] by using the explicit expression for
+the solution of the Helmholtz equation in the exterior of a ball, as in the proof of Lemma 2.5, and
+proving monotonicity properties of combinations of Bessel and Hankel functions. We provide here
+an alternative, shorter, proof via the Morawetz-Ludwig identity but note that in fact, [25, Lemma
+2.1] is slightly stronger result than Lemma 2.4 when d = 3, showing that (2.9) holds whenever
+2α ≥ 1.
+    By the inequality (2.10), it is sufficient to prove (2.9) with 2α = d − 1. We now integrate (2.6)
+with v = u and 2α = d − 1 over BR1 \ BR , use the divergence theorem, and then let R1 → ∞
+(note that using the divergence theorem is allowed since u is C ∞ by elliptic regularity). The first
+key property of the Morawetz-Ludwig identity stated above (as (2.7)) implies that the surface
+integral on |x| = R1 tends to zero as R1 → ∞ [85, Lemma 2.4]. Then, using the decomposition
+∇v = ∇S v + x   b∂r v on the integral over ΓR , we obtain that
+                                                                 !
+           Z                   Z            2
+                                        ∂u            2     2  2
+                Q(u) · x
+                       b ds =      R          − |∇S u| + k |u|     ds
+             ΓR                 ΓR      ∂r
+
+
+                                                 17
+                                                                          Z           Z
+                                                                    ∂u                      ∂u
+                                                           − 2kR =     ds + (d − 1)<
+                                                                                  ū     ū    ds
+                                                                ΓR ∂r                  ΓR ∂r
+                                      Z                                            
+                                                                                  2
+                                                  |∇u|2 − |∂u/∂r|2 + |∂u/∂r − iku| dx ≤ 0
+                                                                  
+                                 =−
+                                       Rd \BR
+
+(where this last inequality is the second key property (2.8) above); i.e. we have established (2.9)
+with 2α = d − 1 and we are done.
+
+   The inequality (2.10) combined with Green’s identity (i.e. pairing Lv with v) has the following
+simple consequence, which we use later.
+                                                                       1
+Lemma 2.6 Let f ∈ L2 (Ω+ ) have compact support in Ω+ , and let u ∈ Hloc (Ω+ ) be a solution to
+                               2
+the Helmholtz equation ∆u + k u = −f in Ω+ that satisfies the Sommerfeld radiation condition
+(1.10) and the boundary condition γ+ u = 0. For any R > RΓ such that suppf ⊂ BR ,
+                           Z                  Z             Z
+                                    2       2       2
+                                |∇u| dx ≤ k      |u| dx + <    f ū .                    (2.11)
+                                     ΩR                         ΩR                     ΩR
+
+Proof. By multiplying Lu = −f by ū, integrating over ΩR , and applying the divergence theorem,
+we have            Z                  Z             Z             Z
+                                                                        ∂u
+                       |∇u|2 dx − k 2     |u|2 dx −     f ū dx =    ū    ds.
+                    ΩR                 ΩR            ΩR            ΓR ∂r
+
+The result then follows by taking the real part and using (2.10).
+
+2.2    A Poincaré-Friedrichs-type inequality
+The following Poincaré-Friedrichs-type inequality will play a key role in the proof of Theorem 1.10
+(see Lemma 3.3 below).
+
+Lemma 2.7 For R > 0 and v ∈ H 1 (Rd ) it holds that
+               Z                Z                          Z
+                    |v|2 dx ≤ 8              |v|2 dx + 4R2                                        |∂d v|2 dx.                (2.12)
+                           B2R                     B√13R \B2R                          B√13R
+
+
+Proof. Suppose that φ ∈ C0∞ (R) and h, H > 0. Then, for 0 ≤ t ≤ h ≤ s ≤ h + H,
+                                                 Z s
+                                   φ(t) = φ(s) −     φ0 (r) dr
+                                                                      t
+
+so that, by the Cauchy-Schwarz inequality and the inequality
+
+                                       2ab ≤ a2 + b2 /             for all a, b,  > 0,                                    (2.13)
+
+we have                                                                                Z s
+                           |φ(t)|2 ≤ (1 + )|φ(s)|2 + (1 + −1 )(s − t)                      |φ0 (r)|2 dr.
+                                                                                        t
+Hence, for 0 ≤ h ≤ s ≤ h + H,
+          Z h                                                                Z h(        Z h+H           )
+                      2                                2              −1                         0    2
+                  |φ(t)| dt ≤       (1 + )h|φ(s)| + (1 +                 )     (s − t)       |φ (r)| dr dt
+              0                                                               0                   0
+                                                                                             Z h+H
+                                                     1
+                               =    (1 + )h|φ(s)|2 + (1 + −1 )h(2s − h)                             |φ0 (r)|2 dr,
+                                                     2                                        0
+
+so that, integrating with respect to s from h to h + H and dividing by H,
+       Z h                                    Z h+H                                                    Z h+H
+                                   (1 + )h                                (1 + −1 )h(h + H)
+              |φ(t)|2 dt   ≤                           |φ(s)|2 ds +                                             |φ0 (r)|2 dr. (2.14)
+          0                           H        h                                    2                   0
+
+
+
+                                                                18
+    For h1 < h2 and A > 0 let U (h1 , h2 , A) := {x = (ex, xd ) ∈ Rd : h1 < xd < h2 , |e x| < A}. Then,
+         ∞
+for v ∈ C0 (R ) in the first instance, and then by density for all v ∈ H 1 (Rd ), it follows from (2.14)
+               d
+
+with  = 3 that, for h, H, A > 0,
+         Z                          Z                                  Z
+                                 4h                        2h(h + H)
+                     |v|2 dx ≤                  |v|2 dx +                            |∂d v|2 dx.
+           U (0,h,A)             H U (h,h+H,A)                   3      U (0,h+H,A)
+
+Similarly,
+      Z                                      Z                                                       Z
+                       2               4h                            2h(h + H)
+                                                                        2
+                     |v| dx     ≤                           |v| dx +                                                   |∂d v|2 dx,
+        U (−h,0,A)                     H      U (−h−H,−h,A)              3                              U (−h−H,0,A)
+
+
+for v ∈ H 1 (Rd ). Thus, for v ∈ H 1 (Rd ) it holds for h > 0 that
+      Z                 Z
+          |v|2 dx ≤                |v|2 dx
+       Bh                     U (−h,h,h)
+                                 (Z                                         Z                            )
+                           4h                                  2                                 2
+                      ≤                                   |v| dx +                          |v| dx
+                           H          U (−h−H,−h,h)                         U (h,h+H,h)
+                                                      Z
+                                       2h(h + H)
+                                     +                                              |∂d v|2 dx
+                                           3           U (−h−H,h+H,h)
+                                 Z                                                           Z
+                           4h                                                   2h(h + H)
+                      ≤                     √ 2               |v|2 dx +                                √ 2             |∂d v|2 dx,
+                           H         B(h,    h +(h+H)2 )                            3            B(0,    h +(h+H)2 )
+
+
+where for 0 ≤ h1 ≤ h2 , B(h1 , h2 ) := Bh2 \ Bh1 . Applying this bound with h = 2R and H = R we
+obtain the required result.
+                                                               √
+Corollary 2.8 If v ∈ H 1 (ΩR ) with γ+ v = 0 on Γ, and R ≥ 13R0 , then
+                      Z                  Z                       Z
+                                2                     2        2
+                            |v| dx ≤ 8             |v| dx + 4R0     |∂d v|2 dx.           (2.15)
+                              Ω2R0                    ΩR \Ω2R0                             ΩR
+
+
+Proof. This follows from Lemma 2.7 since, given v ∈ H 1 (ΩR ) with γ+ v = 0 on Γ, we can extend
+the definition of v to Rd so that v ∈ H 1 (Rd ) and v = 0 in Ω− .
+
+2.3    Boundary Sobolev spaces and interpolation
+We use boundary Sobolev spaces H s (Γ) defined in the usual way (see, e.g., [65, Pages 98 and 99]),
+and denote by Hks (Γ) the space H s (Γ) equipped with a wavenumber dependent norm k · kHks (Γ) .
+Precisely, we equip H 0 (Γ) = Hk0 (Γ) = L2 (Γ) with the L2 (Γ) norm. We define k · kH s (Γ) and
+k · kHks (Γ) for s = 1 by
+
+      kφk2H 1 (Γ) = k∇S φk2L2 (Γ) + kφk2L2 (Γ)            and kφk2H 1 (Γ) = k∇S φk2L2 (Γ) + k 2 kφk2L2 (Γ) ,                         (2.16)
+                                                                                k
+
+
+and for 0 < s < 1 by interpolation, choosing the specific norm given by the complex interpolation
+method (equivalently, by real methods of interpolation appropriately defined and normalised; see
+[64], [23, Remark 3.6]). We then define the norms on H s (Γ) and Hks (Γ) for −1 ≤ s < 0 by duality,
+
+                                         |hφ, ψiΓ |                                                           |hφ, ψiΓ |
+      kφkH s (Γ) :=        sup                             and kφkHks (Γ) :=                     sup                     ,           (2.17)
+                      06=ψ∈H −s (Γ)     kψkH −s (Γ)                                       06=ψ∈H −s (Γ)      kψkH −s (Γ)
+                                                                                                                   k
+
+
+for φ ∈ H s (Γ), where hφ, ψiΓ denotes the standard duality pairing that reduces to (φ, ψ)Γ , the
+inner product on L2 (Γ), when φ ∈ L2 (Γ). In the terminology of [23, Remark 3.8], with the norms
+we have selected, {H s (Γ) : −1 ≤ s ≤ 1} and {Hks (Γ) : −1 ≤ s ≤ 1} are exact interpolation scales,
+                 s           t
+so that, if B : Hk j (Γ) → Hkj (Γ) is a bounded linear operator and
+
+                                       kBkH sj (Γ)→H tj (Γ) ≤ Cj ,                  for j = 1, 2,
+                                                  k       k
+
+
+
+
+                                                                   19
+with sj , tj ∈ [−1, 1], then B : Hks (Γ) → Hkt (Γ) and
+
+ kBkHks (Γ)→Hkt (Γ) ≤ C11−θ C2θ ,     for s = θs1 +(1−θ)s2 and t = θt1 +(1−θ)t2 with 0 < θ < 1. (2.18)
+
+Moreover (by definition) H −s (Γ) is an isometric realisation of (H s (Γ))0 , the dual space of H s (Γ),
+for −1 ≤ s ≤ 1, so that, if A : Hks (Γ) → Hkt (Γ) is bounded and B is the adjoint of A with
+respect toRthe L2 (Γ) inner product, or with respect to the real inner product (·, ·)rΓ , defined by
+(φ, ψ)rΓ = Γ φψds, then B : Hk−t (Γ) → Hk−s (Γ) is bounded and
+
+                                    kBkH −t (Γ)→H −s (Γ) = kAkHks (Γ)→Hkt (Γ) .                  (2.19)
+                                           k       k
+
+
+Combining these observations, if A : Hks (Γ) → Hkt (Γ) is bounded and self-adjoint, or is self-adjoint
+with respect to the real inner product, meaning that (Aφ, ψ)rΓ = (φ, Aψ)rΓ , for φ, ψ ∈ H 1 (Γ), then
+
+                                     kAkHkσ (Γ)→Hkτ (Γ) ≤ kAkHks (Γ)→Hkt (Γ) ,                   (2.20)
+
+for σ = θs − (1 − θ)t, τ = θt − (1 − θ)s, and 0 ≤ θ ≤ 1.
+
+
+3     Proof of Theorem 1.10 on resolvent estimates
+3.1    The ideas behind the proof
+The proof is based on the Morawetz-type identity (2.2). Recall that in [72], [74, §4], Morawetz and
+co-workers showed that if there exists a vector field Z(x), R > RΓ = maxx∈Γ |x|, and c1 > 0 such
+that
+                           Z(x) = x in a neighbourhood of ΓR = ∂BR ,                           (3.1)
+                                     d
+                   
+   < ∂i Zj (x)ξi ξj ≥ 0 for all ξ ∈ C and x ∈ ΩR ,     and Z(x) · n(x) ≥ c1 for all x ∈ Γ, (3.2)
+then (2.2) can be used to prove the resolvent estimate (1.1) ([74, §4] then constructed such a Z
+for a class of obstacles slightly more restrictive than nontrapping). Implicit in [72] is the fact that
+one can replace the two conditions (3.2) with
+
+  < ∂i Zj (x)ξi ξj ≥ c2 |ξ|2 for all ξ ∈ Cd and x ∈ ΩR ,
+                  
+                                                           and Z(x) · n(x) ≥ 0 for all x ∈ Γ, (3.3)
+
+for some c2 > 0; i.e., one needs strict positivity either in ΩR or on Γ. Note that Z(x) = x satisfies
+this second set of conditions, implying that the resolvent estimate holds for Ω− that are star-shaped
+(see also [73, 25]).
+    We cannot expect to satisfy one of these sets of conditions on Z (either (3.1) and (3.2) or (3.1)
+and (3.3)) for every (R0 , R1 ) obstacle, since we know the nontrapping resolvent estimate (1.1) does
+not hold for (R0 , R1 , a) parallel trapping obstacles. The Z that we use in our arguments is the one
+in the definition of (R0 , R1 ) obstacles, namely (1.7). By the definition of (R0 ,R1 ) obstacles, we
+have Z(x) · n(x) ≥ 0 for all x ∈ Γ, but now, for r < R0 at least, < ∂i Zj (x)ξi ξj = |ξd |2 , which is
+only positive semi-definite. (Note that the vector field ed xd is often used in arguments involving
+Rellich/Morawetz-type identities in rough surface scattering; see [81, 92, 24, 57], [20, §5.3], [71,
+§I.4], and the references therein.)
+    We apply the Morawetz-type identity (2.2) in ΩR with Z given by (1.7) in terms of a function
+χ that satisfies the constraints of Definition 1.4, β = R, and α defined by (3.7) below (the rationale
+for this choice of α is explained below (3.11)). Using Lemma 2.4 to deal with the contribution at
+infinity, we find in Lemma 3.1 below that
+  Z                                                                              
+         2|∂d u|2 1 − χ(r) + |∇u|2 (2 − q)χ(r) + qk 2 |u|2 χ(r) + 2r|∂r u|2 χ0 (r) dx
+                               
+   ΩR
+        Z
+  − 2<        xd ∂d ū∂r uχ0 (r) dx
+          ΩR
+                  Z                  Z                                              Z
+                                                                                          ∆α|u|2 dx,
+                                                           
+      ≤ −2kR=            f ū dx + <   f 2xd ∂d ū 1 − χ(r) + 2r∂r ūχ(r) + 2αū dx +
+                  ΩR                  ΩR                                                ΩR
+                                                                                                  (3.4)
+
+
+                                                        20
+for any q ∈ [0, 1]. We see that in the “trapping region”, namely when χ = 0, we only have control of
+|∂d u|2 , but in the “nontrapping region” (in supp(χ)) we have control of |∇u|2 +k 2 |u|2 (as expected,
+since here Z = x).
+    We then proceed via a series of lemmas. In Lemma 3.2 we get rid of the sign-indefinite “cross”
+term on the second line of (3.4). In Lemma 3.3 we use the Poincaré-Friedrichs-type inequality of
+Corollary 2.8, and then Lemma 2.6, to put first |u|2 and then |∇u|2 back in the trapping region
+– here is the place where we lose powers of k compared to the nontrapping estimate, since, in
+the Poincaré-Friedrichs-type inequality, |∂d u|2 is bounded below by |u|2 without a corresponding
+factor of k.
+    Finally, in Lemmas 3.4 and 3.5 we obtain bounds that imply the resolvent estimate (1.11).
+In particular, in Lemma 3.5 we bound the term involving the Laplacian of α, using that, by our
+assumptions on χ back in Definition 1.4, ∆α is continuous and vanishes for r ≤ R0 .
+    As discussed in §1.3, the analogue of the resolvent estimate (1.11) in the case of rough surface
+scattering was proved in [24, Theorem 4.1]; the proof of this estimate uses Z(x) = ed xd , along with
+the analogue of Lemma 2.4 in this case [24, Lemma 2.2], avoiding the subtleties of transitioning
+between the vector fields ed xd and x that we encounter here.
+    After Theorem 1.10 we discussed how quasimodes can be constructed that indicate that the
+power on the right-hand side of the bound (1.14) should be reduced from k 2 to k to obtain a sharp
+bound. Choosing β in the multiplier Z (2.1) to be zero when χ = 0 has the potential to produce
+this new bound, but β cannot then be brought up to equal R on ΓR (so that one can use Lemma
+2.4 to deal with the contribution from infinity) whilst keeping the resulting cross term involving
+∇β in (2.2) under control.
+
+3.2    Lemmas 3.1–3.5, their proofs, and the proof of Theorem 1.10
+Throughout this subsection χ will be any function such that Ω− is an (R0 , R1 ) obstacle in the
+sense of Definition 1.4, so that, in particular,
+
+                                       cχ := sup (rχ0 (r)) < 4.                                   (3.5)
+                                              r>0
+
+The vector field Z will be defined in terms of χ by (1.7), and we will take
+                                                      √
+                                     R > max(RΓ , R1 , 13 R0 )                                    (3.6)
+
+so that, respectively, Ω− ⊂ ΩR , χ = 1 in a neighbourhood of ∂BR , and Corollary 2.8 applies.
+
+Lemma 3.1 Let Ω− be an (R0 , R1 ) obstacle, and let
+
+                                        2α := ∇ · Z − q χ(r),                                     (3.7)
+
+for some q ∈ [0, 1]. If u is the solution of the exterior Dirichlet problem described in Theorem 1.10
+and R is large enough so that supp(f ) ⊂ ΩR , then (3.4) holds.
+
+Proof. The regularity result of Nečas [75, §5.1.2], [65, Theorem 4.24(ii)] (stated for u the solution
+of the exterior Dirichlet problem in [84, Lemma 3.5]) implies that u ∈ V (ΩR ) defined by (2.3). We
+use the integrated Morawetz identity (2.4) with D = ΩR , Z the vector field in (1.7) (observe that
+Z ∈ (C 3 (Rd ))d by Definition 1.4), β = R, and α ∈ C 2 (ΩR ). We fix α as given in (3.7) later, but
+assume at this stage that α is constant in a neighbourhood of ΓR and 2α ≥ d − 1 on ΓR := ∂BR .
+Using the fact that γ+ u = 0 on Γ and Z = x on ΓR , we obtain
+   Z h                                                                               i
+         − 2< Zu f + 2< ∂i Zj ∂i u∂j u − 2α − ∇ · Z k 2 |u|2 − |∇u|2 − ∆α|u|2 dx
+                                                                      
+    ΩR
+                                                              !
+     Z                      Z            2                             Z                       
+                     2               ∂u            2     2  2
+                                                                                            ∂u
+   + (Z · n) |∂n u| ds =        R          − |∇S u| + k |u| ds + 2<             ikRu + αu         ds.
+       Γ                     ΓR      ∂r                                  ΓR                  ∂r
+                                                                                                  (3.8)
+
+
+
+                                                    21
+Since 2α ≥ d − 1 on ΓR , the right-hand side of (3.8) is non-positive by Lemma 2.4. Then, since
+Z · n ≥ 0 almost everywhere on Γ from the definition of an (R0 , R1 ) obstacle (Definition 1.4), we
+have
+               Z h                                                              i
+                    2< ∂i Zj ∂i u∂j u − 2α − ∇ · Z k 2 |u|2 − |∇u|2 − ∆α|u|2 dx
+                                                                  
+                ΩR
+                                   Z
+                                                           
+                            ≤ 2<       Z · ∇u + ikRu + αu f dx.                               (3.9)
+                                       ΩR
+
+Simple calculations imply that (with the summation convention for the indices i and j but not d)
+                                                      
+                             Z · ∇u = xd ∂d u 1 − χ(r) + r∂r uχ(r)                        (3.10)
+
+and
+
+            ∂i Zj ∂i u∂j u = |∂d u|2 1 − χ(r) + |∇u|2 χ(r) + r|∂r u|2 − xd ∂d ū∂r u χ0 (r).
+                                                                                   
+                                                                                                     (3.11)
+
+We now choose α ∈ C 2 (ΩR ) as in (3.7), the rationale behind this choice that: (i) we want 2α to be
+constant in a neighbourhood of ΓR and indeed satisfy 2α ≥ d − 1 there, allowing the application
+above of Lemma 2.4; and (ii) we want 2α = ∇ · Z in the trapping region to kill the sign-indefinite
+combination k 2 |u|2 − |∇u|2 in (3.9), and leave 2<(∂i Zj ∂i u∂j u) as the only volume term in this
+region. Using (3.10) and (3.11) in (3.9), we find
+         Z                                                                           
+               |∂d u|2 1 − χ(r) + |∇u|2 χ(r) + r|∂r u|2 − xd ∂d ū∂r u χ0 (r) − ∆α|u|2 dx
+                                                                     
+      2<
+          Ω
+          ZR
+      −q      χ(r)(|∇u|2 − k 2 |u|2 ) dx
+           ΩR
+                               Z                Z                                          
+                                                                        
+                     ≤ −2kR=        f ū dx + <    f 2xd ∂d ū 1 − χ(r) + 2r∂r ūχ(r) + 2αū dx
+                                 ΩR              ΩR
+
+which rearranges to the result (3.4).
+
+Lemma 3.2 Let Ω− be an (R0 , R1 ) obstacle. If v ∈ H 1 (ΩR ), then
+   Z h                                                         i        Z
+       2|∂d v|2 1 − χ(r) + |∇v|2 (2 − q)χ(r) + 2r|∂r v|2 χ0 (r) dx − 2<     xd ∂d v̄∂r vχ0 (r) dx
+                         
+    ΩR                                                                   ΩR
+                        Z                 Z
+                  cχ            2               2
+   ≥ 2−q−µ−                 |∂d v| dx + µ     |∇v| χ(r) dx,                                     (3.12)
+                    2    ΩR                ΩR
+
+for all q, µ > 0 with 0 < q + µ ≤ 2.
+
+Proof. By the inequality (2.13), it follows that
+              Z                              Z                        Z
+                               0          −1            2 0
+           2<     xd ∂d v̄∂r vχ (r)dx ≤ ε        r|∂d v| χ (r) dx + ε          r|∂r v|2 χ0 (r) dx,
+                ΩR                              ΩR                       ΩR
+
+for all ε > 0. Using this last inequality with ε = 2, along with the definition of cχ (3.5), we have
+that the left-hand side of (3.12) is
+                       Z h
+                                             cχ                             i
+                     ≥         2(1 − χ(r)) −      |∂d v|2 + |∇v|2 (2 − q)χ(r) dx.
+                        ΩR                    2
+
+   Further, since 2 − q − µ ≥ 0 and |∇v|2 ≥ |∂d v|2 ,
+
+         2|∂d v|2 (1 − χ) + (2 − q)|∇v|2 χ = 2|∂d v|2 (1 − χ) + (2 − q − µ)|∇v|2 χ + µ|∇v|2 χ
+                                            ≥ (2 − q − µ)|∂d v|2 + µ|∇v|2 χ,
+
+and the result (3.12) follows.
+
+
+                                                     22
+Lemma 3.3 Let Ω− be an (R0 , R1 ) obstacle and p, q > 0. If v ∈ H 1 (ΩR ) with γ+ v = 0, then
+                                   qk 2
+                  Z                     Z                       Z
+                            2                  2             p
+                p     |∂d v| dx +           |v| χ(r) dx ≥            |v|2 dx,
+                   ΩR               2 ΩR                   4R02 ΩR
+if k is large enough so that
+                                                         9p
+                                         k 2 R02 ≥              .                                (3.13)
+                                                     2q χ(2R0 )
+Proof. Since χ satisfies the constraints (i) and (ii) of Definition 1.4, χ(r) ≥ χ(2R0 ) for r ≥ 2R0 , so
+that
+                         qk 2                        qk 2 χ(2R0 )
+                               Z                                  Z
+                                   |v|2 χ(r) dx ≥                            |v|2 dx.
+                          18 ΩR                           18        ΩR \Ω2R0
+                                                    √
+Using Corollary 2.8 (which applies since R ≥ 13R0 by our assumption (3.6)), and provided that
+(3.13) holds, we have
+                         8qk 2
+       Z                       Z
+     p     |∂d v|2 dx +             |v|2 χ(r) dx
+        ΩR                18 ΩR
+                                 Z                    Z                 !          Z
+                     p         2             2                     2           p
+               ≥           4R  0     |∂ d v|   dx + 8           |v|  dx    ≥            |v|2 dx,
+                    4R02          ΩR                   ΩR \Ω2R0               4R02 Ω2R0
+
+so that
+                       qk 2
+       Z                    Z
+                2
+     p     |∂d v| dx +           |v|2 χ(r) dx
+        ΩR              2 ΩR
+                                         qk 2
+                       Z                      Z
+                    p            2
+               ≥              |v|  dx  +          |v|2 χ(r) dx
+                   4R02 Ω2R0              18 ΩR
+                                         qk 2 χ(2R0 )
+                       Z                              Z                          Z
+                    p            2                                   2       p
+               ≥              |v|  dx  +                         |v|   dx ≥         |v|2 dx.
+                   4R02 Ω2R0                  18        ΩR \Ω2R0            4R 2
+                                                                               0 ΩR
+
+
+
+Lemma 3.4 Let Ω− be an (R0 , R1 ) obstacle and α be defined by (3.7), for some q ∈ (0, 1]. If u is
+the solution of the exterior Dirichlet problem described in Theorem 1.10, p > 0, R is large enough
+so that supp(f ) ⊂ ΩR , and k is large enough so that (3.13) holds, then
+                    Z                                                  Z
+               p               2     2    2              3q          cχ
+                                                                              |∂d u|2 dx
+                                            
+                         |∇u| + k |u| dx + 2 −               −p−
+            8k 2 R02 ΩR                                  2            2    ΩR
+                 Z
+              q
+                      |∇u|2 + k 2 |u|2 χ(r) dx
+                                       
+            +
+              2 ΩR
+                                     Z                    Z              Z
+                             p
+                      ≤            <      f ū dx − 2kR=       f ū dx +      ∆α|u|2 dx
+                          8k 2 R02     ΩR                   ΩR            ΩR
+                                   Z                                                
+                              +<        f 2xd ∂d ū(1 − χ(r)) + 2r∂r ūχ(r) + 2αū dx.       (3.14)
+                                  ΩR
+
+Proof. By Lemmas 3.1 and 3.2, for all q, µ > 0 with q ≤ 1 and q + µ ≤ 2,
+                   Z                  Z                         Z
+             cχ              2               2              2
+    2−q−µ−              |∂d u| dx + µ      |∇u| χ(r) dx + qk        |u|2 χ(r) dx
+               2    ΩR                  ΩR                       ΩR
+                      Z
+           ≤ −2kR=          f ū dx
+                       Ω
+                     Z R                                                  Z
+                 +<       f 2xd ∂d ū(1 − χ(r)) + 2r∂r ūχ(r) + 2αū dx +        ∆α|u|2 dx.
+                         ΩR                                                     ΩR
+
+If also p > 0 and (3.13) holds, then it follows from Lemmas 3.3 and 2.6 that
+                    qk 2
+  Z                      Z                        Z                               Z
+                                             p                               p
+       |∂d u|2 dx +        |u|2 χ(r) dx ≥ 2 2         |∇u|2 + k 2 |u|2 dx − 2 2 <
+                                                                      
+p                                                                                     f ū dx.
+   ΩR                2 ΩR                  8k R0 ΩR                        8k R0   ΩR
+
+
+                                                     23
+Combining these two inequalities and choosing µ = q/2 gives the required result.
+
+   In the following lemma α is defined by (3.7) (with Z given by (1.7)), so that
+
+                           2α(x) = 1 + (d − q − 1)χ(r) + (r2 − x2d )χ0 (r)/r                        (3.15)
+
+and
+                                       (d − 1)(d − q) − 2 (d + 1) x2d
+                                                                      
+                 2∆α(x)     =    χ0 (r)                   +
+                                                r               r  r2
+                                                      x2                    (r2 − x2d )
+                                                               
+                                    +χ00 (r) 2d − q − 2d (d + 1) + χ000 (r)             .           (3.16)
+                                                      r                         r
+
+   Moreover, we use the notations
+
+                       mα (r) := sup ∆α(x), for r > 0,             and Mα := mα (R).                (3.17)
+                                  x∈Br
+
+It is clear from (3.16) and since χ ∈ C 3 [0, ∞) and χ(r) = 0 for 0 ≤ r ≤ R0 , that mα ∈ C(0, ∞)
+with mα (r) = 0, for 0 < r ≤ R0 .
+
+Lemma 3.5 Let Ω− be an (R0 , R1 ) obstacle and α be defined by (3.7) with
+                                                    1
+                                              q=      (4 − cχ ),                                    (3.18)
+                                                    8
+where cχ is given by (3.5). Suppose that u is the solution of the exterior Dirichlet problem described
+in Theorem 1.10, that R is large enough so that supp(f ) ⊂ ΩR , that R0 < R∗ < R1 and R∗ is
+chosen small enough so that
+                                                        q
+                                         mα (R∗ ) ≤         ,                                   (3.19)
+                                                     128R02
+and that k is chosen large enough so that
+                                                                       
+                                    2              4Mα         9
+                                  k ≥ max                ,  2               .                       (3.20)
+                                                  qχ(R∗ ) 4R0 χ(2R0 )
+
+Then (where the k-dependent norms are as defined in (1.9))
+
+         q2          2            2       2         q2
+                 kuk   1
+                     Hk (ΩR ) + q   k∂d uk   2
+                                          L (ΩR ) +    kuk2H 1 (ΩR ;χ)
+       32k 2 R02                                    4       k
+                        2 2                                               
+                         2q R0                                     
+                  ≤                        2    2 2      2             2 2
+                                 + 128R0 k R + kαkL∞ (ΩR ) + 4R + R1 kf k2L2 (Ω+ ) .                (3.21)
+                           81
+
+If the support of f does not intersect ΩR0 and (1.12) holds, then also
+
+        5q 2        2            2         2           q2
+                 kuk   1
+                    Hk (ΩR ) + q   k∂ d uk L 2 (Ω  ) +    kuk2H 1 (ΩR ;χ)
+      128k 2 R02                                 R
+                                                       8       k
+                   2 2                                              
+                   2q R0
+            ≤              + 128R0 kαkL∞ (ΩR ) + 4R + R1 kf k2L2 (Ω+ ) + 8R2 kf k2L2 (Ω+ ;χ−1 ) .
+                                     2      2              2       2
+                                                                                                    (3.22)
+                      81
+
+Proof. The assumption (3.20) ensures that (3.13) holds with p = q/2, so that (3.14) holds with
+p = q/2 and q given by (3.18), which implies that
+               q                                         q
+                      kuk2H 1 (ΩR ) + 2qk∂d uk2L2 (ΩR ) + kuk2H 1 (ΩR ;χ)
+            16k 2 R02      k                             2      k
+                                        Z                   Z               Z
+                                q
+                       ≤              <      f ū dx − 2kR=       f ū dx +     ∆α|u|2 dx
+                            16k 2 R02    ΩR                   ΩR             ΩR
+                                     Z                                             
+                                +<        f 2xd ∂d ū(1 − χ(r)) + 2r∂r ūχ(r) + 2αū dx.            (3.23)
+                                   ΩR
+
+
+                                                      24
+We proceed by bounding, in terms of the left hand side, the various terms on the right hand side
+of this last inequality. Firstly, we note that
+                  Z                            Z                Z
+                              2                     2
+                        ∆α|u| dx ≤ mα (R∗ )      |u| dx + Mα            |u|2 dx
+                      ΩR                                   ΩR∗                    Ω \Ω
+                                                                       Z R R∗
+                                                                   M α
+                                        ≤ mα (R∗ )kuk2L2 (ΩR ) +             |u|2 χ(r) dx
+                                                                 χ(R∗ ) ΩR
+                                                                k2 q
+                                                                     Z
+                                            q       2
+                                        ≤        kuk  2
+                                                    L (ΩR )  +          |u|2 χ(r) dx,                      (3.24)
+                                          128R02                 4 ΩR
+
+since (3.19) and (3.20) hold. Secondly, using (2.13), we see that, for 1 , 2 > 0,
+        Z                                          
+     <      f 2xd ∂d ū(1 − χ(r)) + 2r∂r ūχ(r) dx
+         ΩR
+                                                                                   Z
+           ≤ −11  R 2
+                     1 kf k 2
+                              2
+                            L (Ω+ ) +  1 k∂d uk2
+                                                  2
+                                                L (ΩR ) + R 2 −1
+                                                              2 kf k2
+                                                                       2
+                                                                     L (Ω+ ) +  2   |∇u|2 χ(r) dx
+                                                                                             ΩR
+                R12                                             2                 Z
+                                                           4R                 q
+           =          kf k2L2 (Ω+ ) + qk∂d uk2L2 (ΩR ) +      kf k2L2 (Ω+ ) +              |∇u|2 χ(r) dx   (3.25)
+                 q                                          q                 4    ΩR
+
+if 1 = q and 2 = q/4. Similarly, for 3 , 4 > 0, since k 2 R02 ≥ 9/4 by (3.20),
+                  Z                   Z
+         q
+                <      f ū dx  +  2<     f αū dx
+      16k 2 R02     ΩR                 ΩR
+                       Z                 Z
+                   q
+            ≤                f ū dx + 2      f αū dx
+                  36 ΩR                    ΩR
+                 q 2 −1
+           ≤          kf k2L2 (Ω+ ) + 3 kuk2L2 (ΩR ) + −1       2          2              2
+                                                          4 kαkL∞ (ΩR ) kf kL2 (Ω+ ) + 4 kukL2 (ΩR )
+                5184 3
+                2qR02                 128R02                                q
+           =          kf k2L2 (Ω+ ) +        kαk2L∞ (ΩR ) kf k2L2 (Ω+ ) +       kuk2L2 (ΩR )               (3.26)
+                 81                     q                                 64R02
+
+if 3 = 4 = q/(128R02 ). Finally, for  > 0,
+                          Z
+                 −2kR=        f ū dx ≤ k 2 R2 −1 kf k2L2 (Ω+ ) + kuk2L2 (ΩR )
+                              ΩR
+                                                128k 2 R2 R02                   q
+                                           =                  kf k2L2 (Ω+ ) +        kuk2L2 (ΩR )          (3.27)
+                                                     q                        128R02
+
+if  = q/(128R02 ). Combining (3.23), (3.24), (3.26), and (3.27) we obtain (3.21).
+     If the support of f does not intersect ΩR0 and (1.12) holds then we can replace (3.27) by
+                          Z                                              Z
+                  −2kR=       f ū dx ≤ R2 −1 kf k2L2 (Ω+ ;χ−1 ) + k 2   |u|2 χ(r) dx
+                              ΩR                                                      ΩR
+                                                    2                        2 Z
+                                                8R                      qk
+                                           =       kf k2L2 (Ω+ ;χ−1 ) +                |u|2 χ(r) dx,       (3.28)
+                                                 q                       8        ΩR
+
+if we choose  = q/8. Combining (3.23), (3.24), (3.26), and (3.28) we obtain (3.22).
+
+Proof of Theorem 1.10 from Lemma 3.5. The bound (3.21) implies that there exists a constant
+C > 0, depending only on the function χ in Definition 1.4, such that
+             1
+                kukHk1 (ΩR ) + k∂d ukL2 (ΩR ) + kukHk1 (ΩR ;1−χ) ≤ CR(1 + kR0 )kf kL2 (Ω+ ) ,  (3.29)
+            kR0
+                                 √
+for k ≥ k1 and R > max(R1 , 13 R0 ), where k1 > 0 is given by          √ (3.20). Clearly, (3.29) im-
+plies that the same bound holds also for RΓ < R ≤ max(R1 , 13 R0 ), with C replaced by
+
+
+                                                           25
+         √
+max(R1 , 13 R0 )C/RΓ . Thus (1.11) holds for k ≥ k1 . Given k0 > 0, that the bound (1.11)
+holds for k ∈ (k0 , k1 ) follows by standard arguments; see the text after Definition 4.1.
+   Arguing similarly, if the support of f does not intersect ΩR0 and (1.12) holds, then (3.22)
+implies that there exists a constant C 0 > 0, depending only on the function χ in Definition 1.4,
+such that
+                1
+                    kukHk1 (ΩR ) + k∂d ukL2 (ΩR ) + kukHk1 (ΩR ;1−χ) ≤ C 0 Rkf kL2 (Ω+ ;χ−1 ) , (3.30)
+               kR0
+                                √
+for k ≥ k1 and R > max(R1 , 13 R0 ), and it follows that the bound (1.11) holds with kkf kL2 (Ω+ )
+replaced by kf kL2 (Ω+ ;χ−1 ) .
+
+
+4    Proof of Theorem 1.11 on the exterior DtN map
+Definition 4.1 (K resolvent estimate) For K ∈ C[0, ∞), with K(k) ≥ 1 for k > 0, we say
+                                                           1
+that Ω+ satisfies a K resolvent estimate if, whenever u ∈ Hloc (Ω+ ) satisfies the radiation condition
+(1.10), the boundary condition γ+ u = 0, and the Helmholtz equation ∆u + k 2 u = −f in Ω+ , with
+f ∈ L2 (Ω+ ) compactly supported, it holds for all R > maxx∈Γ∪supp(f ) |x| that
+
+                             kukHk1 (ΩR ) . K(k)kf kL2 (Ω+ ) ,   for k > 0,                      (4.1)
+
+where the omitted constant depends on R.
+
+To show that Ω+ satisfies a K resolvent estimate it is enough to show that (4.1) holds for all
+sufficiently large k. For, as observed at the end of §5 below in (5.7) and Lemma 5.1, the bound
+(4.1) holds for every Ω+ for all sufficiently small k > 0. Further, for every k0 > 0, it then follows,
+by continuity arguments and well-posedness at every fixed k > 0, that (4.1) holds for 0 < k ≤ k0 .
+(Concretely, one route to carrying out these latter arguments is to note that the inf-sup constant
+βR , given by (5.4) below, is positive for each fixed k and depends continuously on k, and then
+apply Lemma 5.1.)
+    The bounds (1.17) and (1.18) in Theorem 1.11 follow from Theorem 1.10 combined with the
+following lemma; this lemma encapsulates the method laid out in [4, §3] for deriving wavenumber-
+explicit bounds on the exterior DtN map from resolvent estimates in the exterior domain.
+
+Lemma 4.2 (From resolvent estimates to DtN map bounds) Suppose that Ω+ satisfies a
+K resolvent estimate, for some K ∈ C[0, ∞) with K(k) ≥ 1 for k > 0. Then, whenever u ∈
+  1
+Hloc (Ω+ ) satisfies the radiation condition (1.10) and ∆u + k 2 u = 0 in Ω+ , it holds for all R > RΓ
+that, given k0 > 0,
+
+                     kukHk1 (ΩR ) + k∂n+ ukL2 (Γ) . K(k) kgkHk1 (Γ) ,   for k ≥ k0 ,             (4.2)
+
+provided g := γ+ u ∈ H 1 (Γ). Moreover, for k ≥ k0 ,
+
+             k∂n+ ukH s−1 (Γ) . K(k)kgkHks (Γ)   and    k∂n+ ukH s−1 (Γ) . kK(k)kgkH s (Γ) ,     (4.3)
+                      k
+
+
+uniformly for 0 ≤ s ≤ 1, assuming, in the case s > 1/2, that g ∈ H s (Γ).
+
+Proof. We sketch the proof, which is essentially contained in [4, §3]. Suppose that Ω+ satisfies
+                                                                         1
+a K resolvent estimate, with the given conditions on K, and that u ∈ Hloc  (Ω+ ) satisfies (1.10),
+∆u + k u = 0 in Ω+ , and g := γ+ u ∈ H (Γ). Let w ∈ H (Ω+ ) satisfy ∆w + (k 2 + ik)w = 0 in
+        2                                 1                  1
+
+Ω+ and the boundary condition γ+ w = g. Green’s identity can then be used to show that, given
+k0 > 0,
+                              kwkHk1 (Ω+ ) . kgkHk1 (Γ) , for k ≥ k0                         (4.4)
+[4, Lemma 3.3]. Choose ψ ∈ C0∞ (Rd ) that is equal to one on Ω− , and define v := u − ψw. Then
+      1
+v ∈ Hloc (Ω+ ) satisfies (1.10), γ+ v = 0, and ∆v + k 2 v = h := ikψw − w∆ψ − 2∇w · ∇ψ ∈ L2 (Γ),
+and h is compactly supported. Thus, for all R > RΓ ,
+
+                          kvkHk1 (ΩR ) . K(k)khkL2 (Ω+ ) . K(k)kwkHk1 (Ω+ ) ,                    (4.5)
+
+
+                                                   26
+for k ≥ k0 . Combining (4.4) and (4.5) we see that, for all R > RΓ ,
+
+                              kukHk1 (ΩR ) . K(k)kgkHk1 (Γ) ,     for k ≥ k0 .
+
+That k∂n+ ukL2 (Γ) is also bounded by the right hand side of this last equation follows from [4,
+Lemma 2.3] (essentially Nečas’ regularity result [75, §5.1.2], [65, Theorem 4.24(ii)], proved using a
+                                        +
+Rellich identity). Using the notation PDtN   : H 1/2 (Γ) → H −1/2 (Γ) to denote the DtN map for the
+exterior domain Ω+ , we see equation (4.2) implies that
+                   +                                        +
+                 kPDtN kHk1 (Γ)→L2 (Γ) . K(k)       so    kPDtN kH 1 (Γ)→L2 (Γ) . kK(k),
+                                                                   +
+for k ≥ k0 . It is well known (e.g., [20, Theorem 2.31]) that PDtN      can be extended uniquely to
+                            s+1/2           s−1/2                             +
+a bounded mapping from H          (Γ) → H         (Γ) for |s| ≤ 1/2. Since PDtN    is self-adjoint with
+                                        r
+respect to the real inner product (·, ·)Γ (see [20, Section 2.7]), (4.3) follows from (2.20) (cf. [84,
+Lemma 2.3]).
+
+Remark 4.3 (Previous uses of the arguments in Lemma 4.2) The method in Lemma 4.2
+is a sharpening of arguments used to obtain bounds on the DtN map from resolvent estimates in
+[54, 84], with this type of argument going back at least to [55, §5]. Indeed, in [54, 84] the equation
+∆w + (k 2 + ik)w = 0 in the proof of Lemma 4.2 below is replaced by ∆w − k 2 w = 0, losing a factor
+k in the final estimates.
+
+    To prove the last part of Theorem 1.11, namely the bound (1.19), we use the interior elliptic
+regularity estimate that if, for some x ∈ Rd and ε > 0, v ∈ C 2 (B (x)), ∆v = f in Bε (x) and
+v, f ∈ L∞ (Bε (x)), then [43, Theorem 3.9], for some constant Cd > 0 that depends only on d,
+                                        Cd
+                                           kvkL∞ (Bε ) + ε2 kf kL∞ (Bd (x)) .
+                                                                           
+                            |∇v(x)| ≤
+                                        ε
+In the particular case that f = −k 2 v, so that ∆v + k 2 v = 0, this estimate is
+
+                                                (1 + k 2 ε2 )
+                                |∇v(x)| ≤ Cd                  kvkL∞ (Bε (x)) .                    (4.6)
+                                                    ε
+Proof of Theorem 1.11. The bounds (1.17) and (1.18) follow immediately from Lemma 4.2 and
+Theorem 1.10, which shows (under the conditions on Ω+ , R1 , and R0 , and taking into account the
+text after Definition 4.1) that Ω+ satisfies a K resolvent estimate with K(k) = 1 + k 2 . The bound
+(1.17) and (4.6) imply a version of (1.19), but with k 2 replaced by k 3 . To show the sharper bound
+(1.19), choose ψ ∈ C0∞ (Rd ) supported in G that is equal to one on Ω− ∪ BR0 , for some R0 > R0 ,
+and let w := u + ψui . Then w satisfies (1.10), γ+ w = 0, and ∆w + k 2 w = h := 2∇ui · ∇ψ + ui ∆ψ
+in Ω+ . Further, h ∈ L2 (Ω+ ) is compactly supported, h = 0 in BR0 ∩ Ω+ , and, applying (4.6) with
+ε = min(, k −1 ) for some sufficiently small , we see that
+
+                            khkL2 (Ω+ ) . (1 + k) max |ui (x)|,       for k > 0.
+                                                    x∈G
+
+It follows from Theorem 1.10 (see (1.15)) that, given k0 > 0 and R > RΓ ,
+
+                                        kwkHk1 (ΩR ) . kkhkL2 (Ω+ ) ,
+
+for k ≥ k0 . Applying [4, Lemma 2.3] we deduce that also k∂n+ wkL2 (Γ) . kkhkL2 (Ω+ ) . Applying
+(4.6) again, with the same choice of ε, we obtain also that
+
+                  kψui kHk1 (Ω+ ) + k∂n+ ui kL2 (Ω+ ) . (1 + k) max |ui (x)|,    for k > 0.
+                                                                x∈G
+
+Combining these inequalities it follows that (1.19) holds.
+
+    Using Lemma 4.2 we can derive other bounds on the exterior DtN map that apply to classes
+of trapping domains, using the two other trapping resolvent estimates in the literature, which we
+discussed in §1.1.
+
+
+                                                     27
+                                                                   1
+Corollary 4.4 (Worst case bounds on the DtN map) Let u ∈ Hloc        (Ω+ ) be a solution to the
+Helmholtz equation ∆u + k u = 0 in Ω+ that satisfies (1.10) and γ+ u = g. If Ω− is C ∞ there
+                            2
+
+exists α > 0 such that, given k0 > 0,
+                                      k∂n+ ukL2 (Γ) . exp(αk) kgkHk1 (Γ) ,                               (4.7)
+for all k ≥ k0 if g ∈ H 1 (Γ). In fact, for k ≥ k0 ,
+           k∂n+ ukH s−1 (Γ) . exp(αk)kgkHks (Γ)       and    k∂n+ ukH s−1 (Γ) . k exp(αk)kgkH s (Γ) ,    (4.8)
+                    k
+
+uniformly for 0 ≤ s ≤ 1, assuming, in the case s > 1/2, that g ∈ H s (Γ).
+   The second resolvent estimate, developed by Ikawa [46, 48] and Burq [14], is for mild, hyperbolic
+trapping, where Ω− is an Ikawa-like union of convex obstacles in the following sense.
+Definition 4.5 (Ikawa-like union of convex obstacles [48, 14]) We say that Ω− is an
+Ikawa-like union of convex obstacles if:
+                                      N
+                                      [
+    (i) for some M ∈ N, Ω− =              Θi , where Θ1 , ..., ΘN ⊂ Rd are disjoint compact C ∞ strictly
+                                     i=1
+       convex sets with κ > 0, where κ is the infimum of the principal curvatures of the boundaries
+       of the obstacles Θi ;
+ (ii) for 1 ≤ i, j, ` ≤ N , i 6= j, j 6= `, ` 6= i,
+                                           Convex hull(Θi ∪ Θj ) ∩ Θ` = ∅;
+
+(iii) if N > 2, κL > N , where L denotes the minimum of the distances between pairs of obstacles.
+                                                                                       1
+Corollary 4.6 (DtN map for Ikawa-like union of convex obstacles) Let u ∈ Hloc            (Ω+ ) be
+                                            2
+a solution to the Helmholtz equation ∆u + k u = 0 in Ω+ that satisfies (1.10) and γ+ u = g. If Ω−
+is an Ikawa-like union of convex obstacles then, given k0 > 0,
+                                     k∂n+ ukL2 (Γ) . log(2 + k) kgkHk1 (Γ) ,                             (4.9)
+for all k ≥ k0 if g ∈ H 1 (Γ). In fact, for k ≥ k0 ,
+      k∂n+ ukH s−1 (Γ) . log(2 + k)kgkHks (Γ)     and    k∂n+ ukH s−1 (Γ) . k log(2 + k)kgkH s (Γ) ,    (4.10)
+               k
+
+uniformly for 0 ≤ s ≤ 1, assuming, in the case s > 1/2, that g ∈ H s (Γ).
+
+
+5      Proof of Corollary 1.13 on the inf-sup constant
+Since Ω+ is unbounded, standard FEMs cannot be applied directly to the exterior Dirichlet prob-
+lem. A standard fix is to reformulate the exterior Dirichlet problem as a variational problem in
+the truncated domain ΩR , for some R > RΓ . The effect of the rest of Ω+ , i.e. of Ω+   R := Ω+ \ ΩR ,
+is replaced by the exact DtN map on ΓR for Ω+  R , abbreviated    as P +
+                                                                       R (our  notation as in Corollary
+1.13). As Ω+ R is a geometry in which the  Helmholtz   equation    separates, the action of  PR+ can be
+computed analytically (e.g. [25, Equations (3.5)–(3.6)]).
+    Given f ∈ L2 (Ω+ ) with compact support in Ω+ , consider the problem of finding u ∈ Hloc     1
+                                                                                                   (Ω+ )
+                                                                                           2
+such that u satisfies the radiation condition (1.10), the Helmholtz equation ∆u + k u = −f in
+Ω+ , and γ+ u = 0 on Γ. It is well-known that a variational formulation in ΩR can be obtained by
+multiplying the Helmholtz equation by a test function vR ∈ VR , integrating by parts, and applying
+the boundary condition γ+ u = 0. In particular (e.g., [76]), if the support of f lies in ΩR , u satisfies
+this BVP in Ω+ if and only if uR := u|ΩR ∈ VR and
+                                   a(uR , vR ) = G(vR ),     for all vR ∈ VR ,                           (5.1)
+where a(·, ·) is defined in (1.23), VR is defined immediately before Corollary 1.13, and
+                                            Z
+                                    G(v) :=      v̄f dx, for v ∈ VR .                                    (5.2)
+                                                 ΩR
+
+     The following lemma is proved as [25, Lemmas 3.3, 3.4].
+
+
+                                                        28
+Lemma 5.1 (Link between resolvent estimates and bounds on the inf-sup constant)
+Suppose that R > RΓ , L > 0, k > 0, and that
+
+                                         kukHk1 (ΩR ) ≤ Lkf kL2 (Ω+ ) ,                         (5.3)
+
+for all f ∈ L2 (Ω+ ) supported in ΩR , where u ∈ Hloc
+                                                  1
+                                                      (Ω+ ) is the solution of ∆u + k 2 u = −f in Ω+
+that satisfies (1.10) and γ+ u = 0. Then
+
+                                                             |a(u, v)|
+                           βR :=       inf    sup                            ≥ α,               (5.4)
+                                   06=u∈VR 06=v∈VR kukH 1 (Ω ) kvkH 1 (Ω )
+                                                       k    R      k    R
+
+
+
+where α = (1 + 2kL)−1 . Conversely, if (5.4) holds for some α > 0, then (5.3) holds for all
+f ∈ L2 (Ω+ ) supported in ΩR , with L = α−1 min(k −1 , cR ), where
+
+                                                          kvkL2 (ΩR )
+                                         cR :=    sup                 .                         (5.5)
+                                                 06=v∈VR k∇vkL2 (ΩR )
+
+    Corollary 1.13 follows immediately from Theorem 1.10 and Lemma 5.1.
+    We remark also that (see [76] or [25, Lemma 2.1])
+
+                                                      (|∇v|2 − k 2 |v|2 )dx
+                                                  R
+                            <(a(u, v))             ΩR                         1 − k 2 c2R
+              βR ≥ inf                 ≥     inf  R                         ≥             .     (5.6)
+                    06=v∈VR kvk2 1        06=v∈VR     (|∇v|2 + k 2 |v|2 )dx   1 + k 2 c2R
+                               H (ΩR )
+                                   k
+                                                   ΩR
+
+
+This, combined with Lemma 5.1, shows that, if kcR < 1, (5.3) holds for all f ∈ L2 (Ω+ ) supported
+in ΩR , with
+                                              1 + k 2 c2R
+                                     L = cR               .                                 (5.7)
+                                              1 − k 2 c2R
+                              −1
+Remark 5.2 (Bound on βR          from a K resolvent estimate) In the language of Definition
+4.1, Lemma 5.1 tells us that Ω+ satisfies a K resolvent estimate (with K satisfying the condi-
+tions of Definition 4.1) if and only if the inf-sup constant satisfies
+                                     −1
+                                    βR  . (1 + k)K(k),         for k > 0,                       (5.8)
+
+for all R > RΓ . Table 6.1 lists the known resolvent estimates for scattering by an obstacle, as well
+                −1
+as the bounds βR   that follows from these.
+
+Remark 5.3 (Upper bound on βR ) The simple constructions in [25, Lemma 3.10] (see also
+[84, Lemma 4.12]) show that for every Ω+ and every R > RΓ ,
+
+                                        βR . (1 + k)−1 ,     for k > 0;                         (5.9)
+
+and the nontrapping resolvent estimate combined with (5.8) shows that this is sharp.
+
+
+6     Combined-potential integral equation formulations and
+      the proof of Corollary 1.14
+Integral equation methods are widely used for both the theoretical analysis and the numerical
+solution of direct and inverse acoustic scattering problems (e.g., [28, 29, 20]). In this section we
+recall the standard integral equation formulations for the exterior Dirichlet problem, and derive
+new wavenumber-explicit bounds in the case when Ω− is trapping, combining the resolvent and
+DtN estimates in Theorems 1.10 and 1.11 (proved in Sections 3 and 4) with the sharp bounds for
+the interior impedance problem recently obtained in [4].
+
+
+
+
+                                                        29
+6.1     Integral equations for the exterior Dirichlet problem
+If u is a solution of ∆u + k 2 u = 0 in Ω+ that satisfies the radiation condition (1.10) then Green’s
+representation theorem (see, e.g., [20, Theorem 2.21]) gives
+                       Z                           Z
+                                                       ∂Φk (x, y)
+              u(x) = − Φk (x, y)∂n+ u(y) ds(y) +                  γ+ u(y) ds(y), x ∈ Ω+ ,       (6.1)
+                        Γ                           Γ    ∂n(y)
+where Φk (x, y) is the fundamental solution of the Helmholtz equation given by
+                                                               i (1)
+                                                                             
+                 i
+                   
+                         k
+                             (d−2)/2                       H0 k|x − y| ,
+                                                                                    d = 2,
+   Φk (x, y) :=
+                                        (1)            
+                                      H(d−2)/2 k|x − y| =      4                                (6.2)
+                 4 2π|x − y|                                       eik|x−y|
+                                                           
+                                                                           ,        d = 3,
+                                                                 4π|x − y|
+         (1)
+where Hν denotes the Hankel function of the first kind of order ν. Taking the exterior Dirichlet
+and Neumann traces of (6.1) on Γ and using the jump relations for the single- and double-layer
+potentials (e.g. [20, Equation 2.41]) we obtain the integral equations
+                                                                
+                      +        1                          1      0
+                  Sk ∂n u = − I + Dk γ+ u and               I + Dk ∂n+ u = Hk γ+ u,        (6.3)
+                               2                          2
+where Sk , Dk are the single- and double-layer operators, Dk0 is the adjoint double-layer operator,
+and Hk is the hypersingular operator. These four integral operators are defined for φ ∈ L2 (Γ),
+ψ ∈ H 1 (Γ), and almost all x ∈ Γ by
+                  Z                                     Z
+                                                           ∂Φk (x, y)
+      Sk φ(x) :=      Φk (x, y)φ(y) ds(y),   Dk φ(x) :=               φ(y) ds(y),             (6.4)
+                                                             ∂n(y)
+                  ZΓ                                     Γ
+                                                               Z
+                      ∂Φk (x, y)                           ∂       ∂Φk (x, y)
+      Dk0 φ(x) :=                φ(y) ds(y), Hk ψ(x) :=                       ψ(y) ds(y).     (6.5)
+                    Γ   ∂n(x)                           ∂n(x)    Γ  ∂n(y)
+When Γ is Lipschitz, the integrals defining Dk and Dk0 must be understood as Cauchy principal
+value integrals and even when Γ is smooth there are subtleties in defining Hk ψ for ψ ∈ H 1 (Γ)
+which we ignore here (see, e.g., [20, §2.3]).
+   For the exterior Dirichlet problem, the integral equations (6.3) are both equations for the
+unknown Neumann trace ∂n+ u. However the first of these equations is not uniquely solvable when
+−k 2 is a Dirichlet eigenvalue of the Laplacian in Ω− , and the second is not uniquely solvable when
+−k 2 is a Neumann eigenvalue of the Laplacian in Ω− ; see, e.g., [20, Theorem 2.25].
+   One standard way to resolve this difficulty (going back to the work of [16]) is to take a linear
+combination of the two equations, which yields the integral equation
+
+                                        A0k,η ∂n+ u = Bk,η γ+ u                                 (6.6)
+
+where                                                                          
+                          1                                             1
+                  A0k,η := I + Dk0 − iηSk     and Bk,η := Hk + iη         I − Dk .              (6.7)
+                           2                                            2
+If η ∈ R \ {0} then the integral operator A0k,η is invertible (on appropriate Sobolev spaces) and so
+(6.6) can be used to solve the exterior Dirichlet problem for all k > 0. Indeed, if η ∈ R \ {0} then
+A0k,η is a bounded invertible operator from H s (Γ) to itself for −1 ≤ s ≤ 0; [20, Theorem 2.27].
+    An alternative resolution (proposed essentially simultaneously by [10, 58, 77]) is to work with
+a so-called indirect formulation, looking for a solution to the exterior Dirichlet problem as the
+combined double- and single-layer potential
+                       Z                             Z
+                           ∂Φk (x, y)
+                u(x) =                φ(y) ds(y) − iη Φk (x, y)φ(y) ds(y), x ∈ Ω+ ,
+                         Γ  ∂n(y)                     Γ
+
+for some φ ∈ H 1/2 (Γ) and η ∈ R \ {0}. It follows from the jump relations [20, Equation 2.41] that
+this ansatz satisfies the exterior Dirichlet problem with Dirchlet data h = γ+ u ∈ H 1/2 (Γ) if and
+only if
+                                              Ak,η φ = h,                                      (6.8)
+
+
+                                                  30
+where
+                                             1
+                                               I + Dk − iηSk .
+                                           Ak,η :=                                                    (6.9)
+                                             2
+If η ∈ R \ {0} then Ak,η is a bounded invertible operator from H s (Γ) to itself for 0 ≤ s ≤ 1; [20,
+Theorem 2.27]. The operators A0k,η and Ak,η are closely related in that A0k,η is the adjoint of Ak,η
+with respect to the real L2 inner product on Γ, i.e. (Ak,η φ, ψ)rΓ = (φ, A0k,η ψ)rΓ , for all φ, ψ ∈ L2 (Γ).
+Thus, by (2.19),
+
+                 k(A0k,η )−1 kH −s (Γ)→H −s (Γ)    =       kA−1
+                                                             k,η kHk (Γ)→Hk (Γ)
+                                                                   s      s          and              (6.10)
+                               k          k
+
+                 k(A0k,η )−1 kH −s (Γ)→H −s (Γ)    =       kA−1
+                                                             k,η kH s (Γ)→H s (Γ)    for 0 ≤ s ≤ 1.   (6.11)
+
+    For the general exterior Dirichlet problem it is natural to pose Dirichlet data in H 1/2 (Γ) (since
+γ+ u ∈ H 1/2 (Γ)). The mapping properties of Hk and Dk (see [20, Theorems 2.17, 2.18]) imply that
+Bk,η : H s+1 (Γ) → H s (Γ) for −1 ≤ s ≤ 0, and thus Bk,η γ+ u ∈ H −1/2 (Γ). Thus, for Dirichlet data
+in H 1/2 (Γ), the invertibility of A0k,η on H −1/2 (Γ) is particularly relevant and, for the solution of
+(6.8), the invertibility of Ak,η on H 1/2 (Γ). The major application of (6.6), however, is the solution
+of problems of sound soft acoustic scattering (see [20, Definition 2.11, Theorem 2.46]), in which u is
+interpreted as the scattered field corresponding to an incident field ui that satisfies ∆ui + k 2 ui = 0
+in some neighbourhood G of Ω− , and here the Dirichlet data γ+ u = −ui |Γ ∈ H 1 (Γ) is smoother,
+so that Bk,η γ+ u ∈ L2 (Γ). Indeed, in this case [20, Theorem 2.46], the unknown ∂n+ ut satisfies the
+integral equation,
+                              A0k,η ∂n+ ut = fk,η := ∂n+ ui − iηγ+ ui ∈ L2 (Γ).                   (6.12)
+where ut := u + ui is the so-called total field satisfying γ+ ut = 0. Therefore, in applications
+to acoustic scattering, the invertibility of A0k,η on L2 (Γ) is also important. Indeed, L2 (Γ) is a
+natural function space setting for implementation and analysis of Galerkin numerical methods
+for the solution of the direct equations (6.6) and (6.12), and the indirect equation (6.8) (e.g.,
+[59, 22, 44, 35, 38] and recall the discussion in §1.5.3).
+
+6.2     Inverses of the combined-field operators in terms of the exterior
+        DtN and the interior impedance to Dirichlet maps
+                                                         +
+We introduced in the proof of Lemma 4.2 the notation PDtN    for the exterior DtN map. Similarly,
+                                      −,η    −1/2        1/2
+for the Lipschitz open set Ω− , let PItD : H      (Γ) → H (Γ) denote the interior impedance-to-
+Dirichlet map, that takes impedance data g ∈ H −1/2 (Γ) to γ− u ∈ H 1/2 (Γ), where u is the solution
+                                                                                         −,η
+of ∆u+k 2 u = 0 in Ω− that satisfies the impedance boundary condition (6.16) below. PItD     extends
+uniquely to a bounded mapping from H s (Γ) → H s+1 (Γ) for −1 ≤ s ≤ 0 (see [20, Theorem 2.32]).
+                                                      +        −,η
+    The inverse of A0k,η can be written in terms of PDtN and PItD  as
+                                                            −,η      −,η
+                                     (A0k,η )−1 = I − PDtN
+                                                       +
+                                                           PItD + iηPItD                              (6.13)
+                                         −,η                +
+[20, Theorem 2.33]. The fact that PItD       , as well as PDtN , appears in this formula is because
+a boundary integral equation formulation of the interior impedance problem leads to the same
+operator A0k,η ; see [20, Theorem 2.38]. To use (6.13) to bound (A0k,η )−1 one therefore needs bounds
+on the exterior DtN map, provided for (R0 , R1 ) obstacles in Theorem 1.11, but also bounds on the
+interior impedance to Dirichlet map given by the following theorem.
+
+Theorem 6.1 If Ω− is either star-shaped with respect to a ball or C ∞ then
+                                     −,η
+                                   kPItD kH s (Γ)→H s+1 (Γ) . 1,       for k > 0,                     (6.14)
+                                              k        k
+
+
+uniformly for −1 ≤ s ≤ 0, and
+                                     −,η
+                                   kPItD kHks (Γ)→Hks (Γ) . k −1 ,      for k > 0,                    (6.15)
+
+uniformly for −1 ≤ s ≤ 1. If Ω− is only piecewise smooth, the bounds (6.14) and (6.15) hold with
+1 and k −1 replaced by k 1/4 and k −3/4 . If Ω− is only Lipschitz, the bounds (6.14) and (6.15) hold
+with 1 and k −1 replaced by k 1/2 and k −1/2 .
+
+                                                           31
+Proof. We first show that (6.14) holds for s = 0. Given g ∈ L2 (Γ) let u ∈ H 1 (Ω− ) denote the
+solution to ∆u + k 2 u = 0 in Ω− that satisfies
+
+                                       ∂n− u − iηγ− u = g    on Γ,                                   (6.16)
+
+with η = ck, for some c ∈ R \ {0}. Then, for k > 0,
+
+                               k∂n− ukL2 (Γ) + kkγ− ukL2 (Γ) . kgkL2 (Γ) .                           (6.17)
+
+by Green’s theorem; see, e.g., [84, Lemma 4.2]. If Ω− is either star-shaped with respect to a ball
+or C ∞ , then
+                                    k∇S (γ− u)kL2 (Γ) . kgkL2 (Γ)                           (6.18)
+by [71, Equation 3.12] and [4, Corollary 1.9] respectively. Combining (6.17) and (6.18) then gives
+(6.14) for s = 0.
+            −,η
+    Since PItD  is self-adjoint with respect to the real inner product (·, ·)rΓ [20, p. 130], it follows
+from (2.20) that (6.14) holds for −1 ≤ s ≤ 0, uniformly in s. Further, it is immediate from the
+definition of the norm on Hks (Γ) that the embedding operator from Hks (Γ) to Hks−1 (Γ) has norm
+≤ k −1 for k > 0 and s = 0, 1, and hence for 0 ≤ s ≤ 1 by interpolation (see (2.18)). Thus (6.15)
+follows from (6.14).
+    If Ω− is piecewise smooth, then, given k0 > 0, the bound (6.18) holds for k ≥ k0 , but with
+kgkL2 (Γ) replaced by k 1/4 kgkL2 (Γ) and in the general Lipschitz case (6.18) holds for k ≥ k0 with
+kgkL2 (Γ) replaced by k 1/2 kgkL2 (Γ) ; see [84, Lemma 4.6]. The adjustments to (6.14) and (6.15) then
+follow.
+
+6.3    From resolvent estimates to Corollary 1.14
+The following lemma captures arguments made in [4] for the nontrapping case (where K(k) = 1 for
+k ≥ 0), and provides a general recipe for bounding (A0k,η )−1 as a corollary of resolvent estimates
+in Ω+ . Bounds on A−1                     0
+                    k,η (as opposed to (Ak,η )
+                                               −1
+                                                  ) then follow immediately from (6.10) and (6.11).
+
+Lemma 6.2 Suppose that Ω+ satisfies a K resolvent estimate, for some K ∈ C[0, ∞) with K(k) ≥
+1 for k > 0, and that η = ck, for some c ∈ R \ {0}. Then, given k0 > 0, provided each component
+of Ω− is either star-shaped with respect to a ball or C ∞ ,
+
+  k(A0k,η )−1 kHks (Γ)→Hks (Γ) . K(k) and k(A0k,η )−1 kH s (Γ)→H s (Γ) . k −s K(k),   for k ≥ k0 ,   (6.19)
+
+uniformly for −1 ≤ s ≤ 0. The bounds (6.19) hold with K(k) and k −s K(k) replaced by k 1/4 K(k)
+and k 1/4−s K(k), respectively, if each component of Ω− is either star-shaped with respect to a ball
+(and Lipschitz) or piecewise smooth. They hold with K(k) and k −s K(k) replaced by k 1/2 K(k) and
+k 1/2−s K(k), respectively, in the general Lipschitz case.
+
+Proof. The first bound in (6.19) follows by combining Lemma 4.2, (6.13), and Theorem 6.1.
+The second bound in (6.19) when s = 0 and s = −1 follows from the first and the fact that
+kψkH −1 (Γ) . kψkH −1 (Γ) . kkψkH −1 (Γ) for ψ ∈ H −1 (Γ) and k ≥ k0 . The second bound in (6.19)
+     k                           k
+when −1 < s < 0 then follows by the interpolation bound (2.18).
+
+   The upper bounds (1.28) and (1.29) in Corollary 1.14 and the comments in Remark 1.16 follow
+immediately from combining Lemma 6.2 and Theorem 1.10. The following lemma proves the lower
+bound (1.30) and so completes the proof of Corollary 1.14. In this lemma, for x = (x1 , ..., xd ) ∈ Rd
+         e := (x2 , ..., xd ) ∈ Rd−1 , so that x = (x1 , x
+we write x                                               e).
+
+Lemma 6.3 Suppose that  > 0, a2 > a1 , and that Γ1 ∪ Γ2 ⊂ Γ and ΩC ⊂ Ω+ , where Γj := {x =
+      e) : |e
+(aj , x     x| < }, for j = 1, 2, and ΩC := {x = (x1 , x
+                                                        e) : |e
+                                                              x| <  and a1 < x1 < a2 }. Then, where
+a := a2 − a1 , provided |η| . k,
+
+                   k(A0k,η )−1 kL2 (Γ)→L2 (Γ) & k,   for k ∈ Q := {mπ/a : m ∈ N}.                    (6.20)
+
+
+
+                                                     32
+   Observe that the geometric assumptions in Lemma 6.3 include every (R0 , R1 , a) parallel trap-
+ping obstacle, if necessary after an appropriate change of coordinate system.
+
+Proof of Lemma 6.3.       Let S := {e  x ∈ Rd−1 : |e x| < /2}. Choose a non-zero χ ∈ C0∞ (Rd−1 )
+supported in S. For some cj ∈ C with |c1 | = |c2 | = 1, let φj ((aj , xe)) := cj χ(e   e ∈ Rd−1 , for
+                                                                                   x), x
+                     1
+j = 1, 2. Let φ ∈ C (Γ) be defined by φ(x) = φj (x), x ∈ Γj , for j = 1, 2, φ(x) = 0 otherwise, and
+             1
+define u ∈ Hloc (Rd ) ∩ C(Rd ) ∩ C 2 (Rd \ supp(φ)) by
+                                      Z
+                            u(x) :=      Φk (x, y)φ(y) ds(y), for x ∈ Rd .                    (6.21)
+                                           Γ
+
+Using the standard jump relations [20, p. 115], we see that
+
+                                       A0k,η φ = fk,η := ∂n− u − iηγ− u.                            (6.22)
+
+Clearly, kφkL2 (Γ) & 1. We prove the lemma by showing that kfk,η kL2 (Γ) . k −1 if k ∈ Q and
+|η| . k, provided we choose the phase of c2 /c1 correctly.
+    Let χ
+        b denote the Fourier transform of χ, given by
+                                     Z
+                             χ
+                             b(ξ) :=       χ(ex)e−iex·ξ de
+                                                         x, ξ ∈ Rd−1 .
+                                               Rd−1
+
+Clearly u = u(1) + u(2) , where
+                  Z
+         (j)
+       u (x) :=       Φk (x, y)φj (y) ds(y)                                                         (6.23)
+                     Γj
+                               Z
+                       icj                 χ
+                                           b(ξ)                               p          
+                =                                            e · ξ + |x1 − aj | k 2 − |ξ|2 dξ,
+                                                       exp i x                                      (6.24)
+                    2(2π)d−1
+                                      p
+                               Rd−1       k 2 − |ξ|2
+                                  p                  p
+for j = 1, 2 and x ∈ Rd , with k 2 − |ξ|2 = i |ξ|2 − k 2 for |ξ| > k. The fact that (6.23) and
+(6.24) are equivalent follows from Fourier representations for layer potentials and boundary integral
+operators; see, e.g., [21, Theorem 3.1].
+    For x ∈ Rd ,
+                                              icj
+                                 u(j) (x) =         x) eik|x1 −aj | + v (j) (x)
+                                                  χ(e
+                                              2k
+where
+                                                                     p                             !
+                              Z
+                                                   exp(i|x    − a   |  k 2 − |ξ|2 )    ik|x1 −aj |
+                        ic j                               1      j                   e
+         v (j) (x) =                 χb(ξ) eiex·ξ                                   −                dξ.
+                     2(2π)d−1 Rd−1
+                                                            p
+                                                               k 2 − |ξ|2                  k
+
+The point of this decomposition is that v (j) (x) = O(k −2 ) as k → ∞, uniformly on every bounded
+subset of Rd , and, provided k ∈ Q, one can choose c1 and c2 such that
+                                   ic1                     ic2
+                                         x) eik|x1 −a1 | +
+                                       χ(e                       x) eik|x1 −a2 |
+                                                               χ(e                                  (6.25)
+                                   2k                      2k
+is zero for x ∈ Γ (indeed for all x 6∈ ΩC ); these observations will lead to the required estimate
+kfk,η kL2 (Γ) = O(k −1 ).
+    To obtain the bound on v (j) (x) we observe that, for x ∈ Rd ,
+                                                           p                            p            !
+                                           exp(i|x1 − aj |( k 2 − |ξ|2 − k)) − 1   |k − k 2 − |ξ|2 |
+                          Z
+  (j)               1
+|v (x)| ≤                        |b
+                                  χ(ξ)|                                          +                     dξ
+                2(2π)d−1 Rd−1
+                                                        p                              p
+                                                           k 2 − |ξ|2                k| k 2 − |ξ|2 |
+                k|x1 − aj | + 3          χ(ξ)||ξ|2
+                                        |b
+                                Z
+            ≤                                       dξ,
+                 2(2π)d−1 k 2 Rd−1 | k 2 − |ξ|2 |
+                                        p
+
+
+since |eit − 1| ≤ |t| for t ∈ R,
+                   p                         p
+                  | k 2 − |ξ|2 − k| = |ξ|2 /| k 2 − |ξ|2 + k| ≤ |ξ|2 /k            for ξ ∈ Rd−1 ,   (6.26)
+
+
+                                                         33
+and, for |ξ| > k and b ≥ 0,
+                                     p
+                              exp(ib( k 2 − |ξ|2 − k)) − 1 ≤ 2 ≤ 2|ξ|2 /k 2 .                       (6.27)
+
+Moreover, since χ̂ is in the Schwartz space S(Rd−1 ), it vanishes rapidly at infinity, and thus for
+some C > 0 we have |χ̂(ξ)| ≤ C(1 + |ξ|)−2−d for ξ ∈ Rd−1 , so that, for some C 0 , C 00 > 0,
+                                   Z ∞
+            |χ̂(ξ)||ξ|2
+    Z
+                                                    dr
+            p            dξ ≤ C 0          √
+       d−1      2
+           | k − |ξ| | 2                  |   k 2 − r 2 |(1 + r)2
+     R                               0
+                                            Z 3k/2                    Z ∞             !
+                                       1                  dr        1
+                             ≤ C 00                 √             +       (1 + r)−2 dr = O(k −1 ).
+                                       k 2 k/2 | k 2 − r2 | k 0
+
+Thus v (j) (x) = O(k −2 ) as k → ∞ for j = 1, 2, uniformly in x in every bounded subset of Rd .
+   Since ΩC ⊂ Ω+ , we have Γ ⊂ Ω∗ and Γ\(Γ1 ∪Γ2 ) ⊂ Ω∗ , where Ω∗ := {x ∈ Rd : x1 < a1 or x1 >
+       x| > /2}. Choosing c1 = 1 and c2 = −eika , we see that (6.25) equals zero for x ∈ Ω∗ and
+a2 or |e
+k ∈ Q, and thus
+
+              u(x) = u(1) (x) + u(2) (x) = v (1) (x) + v (2) (x),   so that   u(x) = O(k −2 )       (6.28)
+
+for k ∈ Q, uniformly on bounded subsets of Ω∗ , in particular uniformly on Γ. Since ∆u + k 2 u = 0
+in Ω∗ , it follows using (4.6) that ∇u(x) = O(k −1 ) for k ∈ Q, uniformly for x ∈ Γ \ (Γ1 ∪ Γ2 ).
+Finally, from (6.24) we have that, with this choice of c1 and c2 and k ∈ Q, for x ∈ Γ1 ∪ Γ2 ,
+                                     Z
+                 −            1                    x·ξ
+                                                  ie
+                                                               p                     
+                                                                    2 − |ξ|2 − k)) − 1 dξ
+               |∂n u(x)| =                 χ (ξ)e        exp(ia(  k
+                           2(2π)d−1 Rd−1
+                                           b
+                                     Z
+                               a
+                         ≤                  χ(ξ)||ξ|2 dξ,
+                                           |b                                                 (6.29)
+                           2(2π)d−1 k Rd−1
+
+using (6.26), (6.27), and that π ≤ ka for k ∈ Q. Putting these bounds together in (6.22), we have
+shown that fk,η (x) = O(k −1 ) as k → ∞ with k ∈ Q and |η| . k, uniformly on Γ.
+
+    The proof of Lemma 6.3 was inspired by the billiard-type arguments used to construct high-
+frequency quasimodes, going back to Keller and Rubinow [51]; see, e.g., [2] and the references
+therein. We also expect that lower bounds on k(A0k,η )−1 k similar to that in Lemma 6.3 can be
+obtained when Ω+ supports arbitrary closed finite billiards and Γ is flat in the neighbourhood of
+each reflection.
+
+6.3.1   Comparison between Lemma 6.3 and the results of [19]
+In the proof of Lemma 6.3, fk,η is bounded via its representation (6.22) as boundary data for
+an interior impedance problem satisfied by u. In [19] a less-sharp bound is obtained in 2-d, that
+k(A0k,η )−1 kL2 (Γ)→L2 (Γ) & k 9/10 for k ∈ Q, via an alternative formula for fk,η . Precisely, with φ and
+fk,η as in the above proof, it is shown that φ = ∂n+ ut is the normal derivative of the total field for
+sound soft scattering when the incident field is
+                                          Z
+                                 ui (x) =     Φk (x, y)f (y) ds(y), x ∈ Rd ,                         (6.30)
+                                         Ω+
+
+
+with f supported in ΩC ⊂ Ω+ given by f (x) := k −1 sin(kx1 )∆χ(e    e x), for x ∈ ΩC , where ∆    e is
+                    d−1                                          + i           i
+the Laplacian in R . It follows from (6.12) that fk,η = ∂n u − iηγ+ u . This, together with
+(6.30), is a formula for fk,η as an oscillatory integral over supp(f ) ⊂ ΩC . Estimating this integral
+(suboptimally) in [19, Theorem 5.1] led to the bound kfk,η kL2 (Γ) . k −9/10 .
+
+6.3.2   Counterexample to a conjecture on coercivity
+Under the assumptions that Ω− is C 3 , piecewise analytic, and has strictly positive curvature, [86]
+shows that there exists an η0 > 0 (equal to one when Ω− is a ball) and k0 > 0 such that if η ≥ η0 k
+
+
+                                                     34
+then A0k,η is coercive uniformly in k for k ≥ k0 , meaning that
+
+              A0k,η φ, φ Γ ≥ ck kφk2L2 (Γ) ,   for all k ≥ k0 and φ ∈ L2 (Γ),
+                        
+                                                                                with ck & 1;    (6.31)
+
+this is shown via a novel use of Morawetz identities in [86], generalising an earlier result
+for the case of a circle/sphere obtained via Fourier analysis [33]. This result implies that
+k(A0k,η )−1 kL2 (Γ)→L2 (Γ) . 1, but this bound on the inverse does not imply the stronger (6.31).
+
+
+
+
+                                 Γ1                  a                 Γ2
+
+
+
+
+Figure 6.1: The obstacle Ω− shaded grey is nontrapping, so that k(A0k,η )−1 kL2 (Γ)→L2 (Γ) . 1 if
+η = ck, for some constant c ∈ R \ {0}. However, §6.3.2 shows that A0k,η is not coercive uniformly
+in k.
+    The advantage of coercivity, as opposed to just boundedness of the inverse, for the numerical
+analysis of Galerkin methods is discussed in [86]; for example, the coercivity result in [86] completes
+the numerical analysis of high frequency numerical-asymptotic boundary element methods for
+scattering by convex obstacles [33, 35].
+    Based on computations of the numerical range (an operator is coercive if and only if zero is
+not in the closure of its numerical range), [8] conjectured that, if Ω− is nontrapping, then (6.31)
+holds with η = k (i.e. A0k,k is coercive uniformly in k) [8, Conjecture 6.2]. This conjecture implies
+that k(A0k,k )−1 kL2 (Γ)→L2 (Γ) . 1 for nontrapping domains, and this result was recently proved in
+[4, Theorem 1.13]. The calculations in Lemma 6.3, however, show that this conjecture is false.
+    Suppose that Ω+ satisfies the conditions of Lemma 6.3, except that we no longer require that
+ΩC ⊂ Ω+ , instead we require that Ω− is nontrapping (which implies that Γ passes through ΩC ),
+and we require that n(x) = e1 on Γ1 , n(x) = −e1 on Γ2 . An example is Figure 6.1. Define
+φ ∈ L2 (Γ) as in the proof of Lemma 6.3, so that the value of kφkL2 (Γ) 6= 0 is independent of k.
+Equations (6.21), (6.22), (6.28) and (6.29) still hold, and still imply that fk,η (x) = O(k −1 ) for
+k ∈ Q = {mπ/a : m ∈ N} with |η| . k, uniformly on Γ1 ∪ Γ2 (but now not on all of Γ since
+Γ 6⊂ Ω∗ ). Thus, provided |η| . k, since supp(φ) ⊂ Γ1 ∪ Γ2 ,
+                                               Z
+                                  0
+                                                     fk,η φ ds = O(k −1 ),
+                                          
+                                 Ak,η φ, φ Γ =
+                                                 Γ1 ∪Γ2
+
+as k → ∞ through the sequence Q, so that (6.31) is false in this case. It may still hold that A0k,η
+is coercive, but if this is the case then the coercivity constant ck = O(k −1 ) as k → ∞ through the
+sequence Q.
+
+6.4    Summary of wavenumber-explicit bounds on (A0k,η )−1
+Table 6.1 below summarises: (i) the (sharpest) known resolvent estimates for scattering by ob-
+stacles, discussed in §1; (ii) the sharpest known bounds on the DtN map, taken from [4] for the
+nontrapping cases, proved as corollaries in §4 for the trapping cases; (iii) the bounds on the inf-sup
+constant obtained from the resolvent estimates (as discussed in Remark 5.2); and (iv) the upper
+bounds on k(A0k,η )−1 kL2 (Γ)→L2 (Γ) that follow from the resolvent estimates by the general Lemma
+6.2. (The bounds that were already known have been discussed earlier in §1.5.1, the other bounds
+
+
+                                                    35
+are stated here for the first time as corollaries of the resolvent estimates and Lemma 6.2.) The
+upper bounds in the last column, by Lemma 6.2, are also upper bounds for k(A0k,η )−1 kHks (Γ)→Hks (Γ) ,
+uniformly for −1 ≤ s ≤ 0, and the same bounds, multiplied by a factor k −s , are upper bounds for
+k(A0k,η )−1 kH s (Γ)→H s (Γ) . Further, bounds on A−1
+                                                   k,η follow immediately from (6.10) and (6.11).
+    In the last column of Table 6.1 and in row 6 we include lower as well as upper bounds. Each
+lower bound holds for at least one example in the class indicated and for at least some unbounded
+sequence of wavenumbers. (The particular bound k(A0k,η )−1 kL2 (Γ)→L2 (Γ) & 1 [19, Lemma 4.1] holds
+for k ≥ k0 whenever part of Γ is C 1 .) The lower bounds in the last row and column of the table,
+and their relationship to the upper bound, should be interpreted as follows. Firstly, that in 2-d
+there exists an Ω+ that is C ∞ ([7] gives specific elliptic-cavity trapping examples of which Figure
+1.1(a) is typical) and positive constants α2 ≥ α1 such that, with η = ck for some c ∈ R \ {0},
+
+                               exp(α1 k) . k(A0k,η )−1 kL2 (Γ)→L2 (Γ) . exp(α2 k)
+
+as k → ∞ through some positive, unbounded sequence of wavenumbers. Secondly, that in both
+2-d and 3-d, whenever Ω− permits elliptic trapping, allowing an elliptic closed broken geodesic
+γ, provided Γ is analytic in neighbourhoods of the vertices of γ and the local Poincaré map near
+γ satisfies the additional conditions of [17, (H1)], it holds for every q < 2/11 (d = 2), q < 1/7
+(d = 3), that there exists α3 > 0 such that
+
+                                         exp(α3 k q ) . k(A0k,η )−1 kL2 (Γ)→L2 (Γ)                               (6.32)
+
+as k → ∞ through some positive, unbounded sequence of wavenumbers. The lower bound (6.32)
+follows immediately from Theorem 1 in Cardoso and Popov [17], which shows the existence, under
+these assumptions, of exponentially small quasi-modes, which moreoever can be constructed to
+be localised arbitrarily close to γ, and [20, Equation (5.39)], which converts exponentially small
+quasi-modes into lower bounds on k(A0k,η )−1 kL2 (Γ)→L2 (Γ) .
+
+                                                       +                 −1
+      Geometry of Ω−           K(k)                  kPDtN kH 1 →L2     βR                 k(A0k,η )−1 kL2 (Γ)→L2 (Γ)
+      1. C∞    and nontrap-    . 1 [88, 69]          . 1 [4]            . k [84]           . 1 [4]       (& 1 [19])
+      ping
+      2. Nontrapping poly-     . 1 [5]               . 1 [4]            . k [84]           . k1/4        (& 1 [19])
+      gon
+      3. Star-shaped and       . 1 [72, 25]          . 1 [4]            . k [25]           . kβ          (& 1 [19])
+      Lipschitz
+      4. Star-shaped with      . 1 [72, 25]          . 1 [4]            . k [25]           . 1 [25, 84] (& 1 [19])
+      respect to a ball and
+      Lipschitz
+      5. Ikawa-like union of   . log(2 + k) [14]     . log(2 + k)       . k log(2 + k)     . log(2 + k) (& 1 [19])
+      convex obstacles
+      6. (R0 , R1 ) obstacle   . k2 (& k [25])       . k2               . k3 (& k2 [25])   . k2+β             (& k)
+
+      7. Arbitrary C ∞         . eαk [12]            . eαk              . keαk             . eαk (& eαk (2-d) [7],
+                                                                                                               q
+                                                                                                         & eαk )
+
+
+Table 6.1: Summarising the known wavenumber-explicit upper bounds that hold for k ≥ k0 > 0; in the last
+column and in row 6 we also show the known lower bounds. Rows 1-4 apply in nontrapping cases. Rows 5-7 apply
+to trapping geometries, row 6 in particular to (R0 , R1 , a) parallel trapping obstacles. In the last column we assume
+that η = ck, for some non-zero real constant c, and β = 0 if each component of Ω− is C ∞ or star-shaped with
+respect to a ball, β = 1/4 if each component is merely piecewise smooth or star-shaped with respect to a ball,
+β = 1/2 for general Lipschitz Ω− . The bounds without citations are stated explicitly for the first time in this paper.
+
+
+
+6.5      Bounds on cond(A0k,η )
+There has been sustained interest in the condition number cond(A0k,η ), defined by (1.37), of A0k,η
+as an operator on L2 (Γ); see Remark 6.5 below and the references therein. We therefore put the
+bounds in the last column of Table 6.1 together with existing bounds on the norm of A0k,η to
+produce the following result giving upper and lower bounds on cond(A0k,η ) and how this depends
+on the geometry of Ω− . The bounds in Parts (iii), (iv), (v), and the upper bound and most of the
+
+
+                                                             36
+lower bounds in (vi) are given here for the first time, with the bounds in (i) and (ii) given in [19,
+§6] and [4, §7.1], and the lower bound (6.39) in (vi) for a 2-d elliptic cavity given in [7, Theorem
+2.8].
+
+Theorem 6.4 (Bounds on the condition number) Suppose that η = ck, for some non-zero
+real constant c, and that k0 > 0.
+  (i) Let Ω− be C ∞ and nontrapping, or star-shaped with respect to a ball and piecewise smooth,
+      and suppose that Γ has strictly positive curvature. Then, for k ≥ k0 ,
+
+                    k 1/3 . cond(A0k,η ) . k 1/3 log(2 + k);       indeed    cond(A0k,η ) ∼ k 1/3     (6.33)
+
+     if Ω− is a ball in 2-d or 3-d (i.e., a circle or sphere).
+ (ii) Let Ω− be C ∞ and nontrapping, or star-shaped with respect to a ball and piecewise smooth.
+      Then, for k ≥ k0 ,
+
+       k 1/3 . cond(A0k,η ) . k 1/2 log(2 + k);      indeed    k 1/2 . cond(A0k,η ) . k 1/2 log(2 + k) (6.34)
+
+     if Γ contains a line segment. Moreover these bounds hold without the log factors in 2-d; in
+     particular cond(A0k,η ) ∼ k 1/2 in 2-d if Ω− is C ∞ and nontrapping and Γ contains a line
+     segment.
+(iii) Let Ω− be a nontrapping polygon. Then, for k ≥ k0 ,
+
+                          k 1/2 . cond(A0k,η ) . k 3/4 ;      indeed   cond(A0k,η ) ∼ k 1/2           (6.35)
+
+     if Ω− is star-shaped with respect to a ball.
+(iv) Let Ω− be an Ikawa-like union of convex obstacles. Then, for k ≥ k0 ,
+
+                                   k 1/3 . cond(A0k,η ) . k 1/3 [log(2 + k)]2 .                       (6.36)
+
+ (v) Let Ω− be an (R0 , R1 , a) parallel trapping obstacle. Then, where the upper bounds hold for
+     all k ≥ k0 while the lower bounds apply specifically for k ∈ Q := {mπ/a : m ∈ N}, it holds
+     that
+
+           k 3/2 . cond(A0k,η ) . k 2+d/2 ;     indeed k 3/2 . cond(A0k,η ) . k 5/2+β log(2 + k)      (6.37)
+
+     if Γ is piecewise smooth, with β = 0 if each component of Ω− is either C ∞ or star-shaped
+     with respect to a ball, β = 1/4 otherwise. For all k ≥ k0 the weaker lower bound holds that
+     cond(A0k,η ) & k 1/2 .
+
+(vi) Let Ω− be C ∞ . Then there exists α > 0 such that, for k ≥ k0 ,
+
+                                        k 1/3 . cond(A0k,η ) . exp(αk).                               (6.38)
+
+     Further, whenever Ω− permits elliptic trapping, allowing an elliptic closed broken geodesic
+     γ, provided Γ is analytic in neighbourhoods of the vertices of γ and the local Poincaré map
+     near γ satisfies the additional conditions of [17, (H1)], it holds for every q < 2/11 (d = 2),
+     q < 1/7 (d = 3), that there exists α0 > 0 such that
+
+                                              cond(A0k,η ) & exp(α0 k q ),                            (6.39)
+
+     for some unbounded sequence of positive wavenumbers k. Moreover, (6.39) holds with q = 1
+     in the 2-d case of an elliptic cavity in the sense of [7, Theorem 2.8] (an example is Figure
+     1.1(a)).
+
+
+
+
+                                                       37
+Proof of Theorem 6.4. To bound A0k,η (6.7) it is sufficient to obtain bounds on the operators Sk
+and Dk0 (and note that Dk0 has the same norm as Dk as an operator on L2 (Γ) as Dk0 is the adjoint
+of Dk with respect to the real inner product on L2 (Γ); see, e.g., [20, Equation 2.37]). Given k0 > 0,
+for k ≥ k0 , if Γ is Lipschitz, then
+
+                  kSk kL2 (Γ)→L2 (Γ) . k (d−3)/2    and kDk0 kL2 (Γ)→L2 (Γ) . k (d−1)/2           (6.40)
+
+[19, Theorems 3.3, 3.5]. Furthermore, if Γ is piecewise smooth then
+
+ k −1/2 . kSk kL2 (Γ)→L2 (Γ) . k −1/2 log(2 + k)and k 1/4 . kDk0 kL2 (Γ)→L2 (Γ) . k 1/4 log(2 + k),
+                                                                                               (6.41)
+and if Γ is piecewise smooth and has strictly positive curvature then
+
+  k −2/3 . kSk kL2 (Γ)→L2 (Γ) . k −2/3 log(2 + k)    and k 1/6 . kDk0 kL2 (Γ)→L2 (Γ) . k 1/6 log(2 + k)
+                                                                                                   (6.42)
+[45, Appendix A] (with the upper bounds on Sk first given in [39, Theorem 1.2]). The lower bound
+kSk kL2 (Γ)→L2 (Γ) & k −1/2 holds when Γ contains a line segment and is C 2 in a neighbourhood
+thereof by [19, Theorem 4.2] in 2-d and [40, Lemma 3.1] in 3-d.
+    These bounds imply that, with η = ck, kA0k,η kL2 (Γ)→L2 (Γ) . k 1/3 log(2 + k) if Γ is piecewise
+smooth with each piece having strictly positive curvature; is . k 1/2 log(2 + k) if Γ is piecewise
+smooth; and is . k (d−1)/2 in general. These same results imply that kA0k,η kL2 (Γ)→L2 (Γ) & k 1/3
+if Γ is piecewise smooth; is & k 1/2 if Γ contains a line segment and is C 2 in a neighbourhood
+thereof. Furthermore, kA0k,η kL2 (Γ)→L2 (Γ) ∼ k 1/3 for a ball (in 2-d and 3-d) by [42, 33], and,
+because of the compactness of Dk0 (and Sk ) on L2 (Γ) when Γ is C 1 [37], if a part of Γ is C 1 then
+kA0k,η kL2 (Γ)→L2 (Γ) ≥ 1/2 and k(A0k,η )−1 kL2 (Γ)→L2 (Γ) ≥ 2 for k > 0 [19, Lemma 4.1].
+    The corollary follows by combining these estimates with the bounds on k(A0k,η )−1 kL2 (Γ)→L2 (Γ)
+summarised in Table 6.1 (recalling the discussion of case (vi) in §6.4).
+
+    The theorem makes clear that the conditioning of A0k,η (with η proportional to k) depends
+strongly on the type of trapping. When Ω− is a ball the conditioning grows precisely as k 1/3 . The
+conditioning is worse than this for the mild hyperbolic trapping of an Ikawa-like union of convex
+obstacles, but at most by logarithmic factors. A C ∞ nontrapping obstacle has slightly higher
+growth in condition number (proportional to k 1/2 ) if Γ contains a line segment.
+    By contrast, (R0 , R1 , a) parallel trapping obstacles (the main focus of this paper), have only
+polynomial growth in condition number, but at a faster rate than all the nontrapping cases consid-
+ered in the above corollary, at least as fast as k 3/2 as k increases through a particular unbounded
+sequence. Finally, if the obstacle allows a stable (elliptic) periodic orbit, then the condition number
+grows exponentially as k increases through some unbounded sequence.
+
+Remark 6.5 (The history of studies of the conditioning of A0k,η ) The study of the condi-
+tioning of A0k,η , and its dependence on the choice of the coupling parameter η, and latterly also
+on the geometry of Γ, has a long history, dating back to the original studies by Kress and Spassov
+[53, 52] for the case where Ω− is a circle or sphere, these studies focussed on the low-wavenumber
+limit. The first rigorous (and sharp) high frequency bounds on cond(A0k,η ), specifically for a cir-
+cle/sphere and carried out using the Fourier analysis framework of [53], were obtained in [33], and
+rigorous results for high frequency for more general geometries were obtained in [19], [7], and [4].
+
+Remark 6.6 (Other choices of coupling parameter η) Corollary 6.4 focused on the case
+when the coupling parameter η is chosen proportional to k as this is the recommendation from
+various computational and theoretical studies [52, 1, 11, 19, 38]. For discussions of conditioning
+for other choices of η, and of the effect of choices of η on the condition number and other aspects
+of the effectiveness of numerical solution methods, see [52, 1, 11, 19, 7, 61, 4, 38].
+
+6.6    Proof of Corollary 1.20 (convergence of the h-BEM)
+Definition 6.7 (Shape-regular triangulation) Suppose T is a triangulation of Γ in the sense,
+e.g., of [59], so that each element K ∈ T (with K ⊂ Γ) is the image of a reference element
+
+
+                                                    38
+Kb = {ξ ∈ Rd−1 : 0 < ξi < 1, Pd−1 ξi < 1} under a C 1 -diffeomorphism FK : K   b → K, with
+                               i=1
+Jacobian JK := DFK . Then T is shape-regular if there exists a constant cS > 0 such that, for
+every K ∈ T ,
+                                  supξ∈K λmax
+                                            K (ξ)
+                                            min
+                                                  ≤ cS ,                               (6.43)
+                                   inf ξ∈K λK (ξ)
+where λmax
+       K   and λmin
+                K
+                                                                   T
+                    denote the maximum and minimum eigenvalues of JK JK .
+
+Proof of Corollary 1.20. With p ≥ 0, define the boundary element space S p (Th ) as in §1.5.3, and
+let Php : L2 (Γ) → S p (Th ) be orthogonal projection. The heart of the proof is the fact that if, for
+some δ > 0,
+                                                                                            δ
+       kI − Php kH 1 (Γ)→L2 (Γ) kDk0 − iηSk kL2 (Γ)→H 1 (Γ) k(A0k,η )−1 kL2 (Γ)→L2 (Γ) ≤       ,     (6.44)
+                                                                                           1+δ
+then the Galerkin solution vhp of the variational problem (1.39) is well-defined and the quasi-
+optimal error estimate (1.41) holds with
+                                        1
+                                 C3 =     (1 + δ)k(A0k,η )−1 kL2 (Γ)→L2 (Γ) ;                        (6.45)
+                                        2
+see [44, Lemma 4.1], [38, Lemma 3.3].
+    Since S p (Th ) ⊂ S 0 (Th ) it is clear that kI − Php kH 1 (Γ)→L2 (Γ) ≤ kI − Ph0 kH 1 (Γ)→L2 (Γ) . The
+approximation result
+                                        kI − Ph0 kH 1 (Γ)→L2 (Γ) ≤ Ch,                                (6.46)
+with C > 0 dependent only on the constant cS in (6.43), is proved in [87, Theorem 1.4] for the
+case when Γ is piecewise smooth and each element K ∈ Th is flat, and the argument extends to
+the case when Γ is piecewise C 1 .
+   Part (a) of Corollary 1.20 follows from combining (6.44), (6.46), the bound on
+k(A0k,η )−1 kL2 (Γ)→L2 (Γ) in (1.34), and the bound
+
+                              kDk0 − iηSk kL2 (Γ)→H 1 (Γ) . k 4/3 log(2 + k).
+
+when |η| ∼ k, Ω− is C 2,α for some α ∈ (0, 1), and Γ additionally has strictly positive curvature;
+this last bound is proved in [40, Theorem 1.5].
+    Part (b) of Corollary 1.20 follows from combining (6.44), (6.46), the bound on
+k(A0k,η )−1 kL2 (Γ)→L2 (Γ) in (1.28), and the bound
+
+                              kDk0 − iηSk kL2 (Γ)→H 1 (Γ) . k 3/2 log(2 + k),
+
+when |η| ∼ k, Ω− is C 2,α for some α ∈ (0, 1), and Γ is additionally piecewise smooth; this last
+bound is also proved in [40, Theorem 1.5].
+
+Acknowledgements The heart of this paper is a novel use of Morawetz’s identities, and during
+the final stages of preparing this paper we learnt of Cathleen Morawetz’s death. We gratefully
+acknowledge here the sustained and large influence her work has had on our own research, as well
+as her wider contributions to the mathematics community.
+    VPS thanks Vladimir Kamotski for introducing him to the spatial Fourier-transform arguments
+that we used to prove Lemma 6.3, and thanks Ilia Kamotski (University College London) for a
+suggestion that led to a strengthening of the results in §3. EAS thanks Jeff Galkowski (Stan-
+ford) and Jared Wunsch (Northwestern) for useful discussions about the semiclassical literature on
+trapping, and acknowledges support from EPSRC grants EP/1025995/1 and EP/R005591/1. AG
+acknowledges the support of an EPSRC PhD Studentship held at the University of Reading. We
+are grateful to the anonymous referee for many helpful comments, including the suggestion to add
+the final example in §1.2.1.
+
+
+
+
+                                                     39
+References
+ [1] S. Amini. On the choice of the coupling parameter in boundary integral formulations of the exterior acoustic
+     problem. Applicable Analysis, 35(1-4):75–92, 1990.
+ [2] V. M. Babich and V. S. Buldyrev. Asymptotic Methods in Short-Wavelength Diffraction Theory. Alpha Science
+     Series on Wave Phenomena, 2008.
+ [3] I. M. Babuška and S. A. Sauter. Is the pollution effect of the FEM avoidable for the Helmholtz equation
+     considering high wave numbers? SIAM Review, pages 451–484, 2000.
+ [4] D. Baskin, E. A. Spence, and J. Wunsch. Sharp high-frequency estimates for the Helmholtz equation and
+     applications to boundary integral equations. SIAM Journal on Mathematical Analysis, 48(1):229–267, 2016.
+ [5] D. Baskin and J. Wunsch. Resolvent estimates and local decay of waves on conic manifolds. J.Differential
+     Geom., 95:183–214, 2013.
+ [6] S. K. Baydoun and S. Marburg. Quantification of numerical damping in the acoustic boundary element method
+     for the example of a traveling wave in a duct. J. Acoust. Soc. Am., 141(5):3976–3976, 2017.
+ [7] T. Betcke, S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and M. Lindner. Condition number estimates
+     for combined potential boundary integral operators in acoustics and their boundary element discretisation.
+     Numer. Methods Partial Differential Eq., 27(1):31–69, 2011.
+ [8] T. Betcke and E. A. Spence. Numerical estimation of coercivity constants for boundary integral operators in
+     acoustic scattering. SIAM Journal on Numerical Analysis, 49(4):1572–1601, 2011.
+ [9] J.-F. Bony and V. Petkov. Resolvent estimates and local energy decay for hyperbolic equations. Annali
+     dell’Universita di Ferrara, 52(2):233–246, 2006.
+[10] H. Brakhage and P. Werner. Über das Dirichletsche Aussenraumproblem für die Helmholtzsche Schwingungs-
+     gleichung. Archiv der Mathematik, 16:325–329, 1965.
+[11] O. P. Bruno and L. A. Kunyansky. Surface scattering in three dimensions: an accelerated high-order solver.
+     Proc. R. Soc. A, 457:2921–2934, 2001.
+[12] N. Burq. Décroissance des ondes absence de de l’énergie locale de l’équation pour le problème extérieur et
+     absence de resonance au voisinage du réel. Acta Math., 180:1–29, 1998.
+[13] N. Burq. Lower bounds for shape resonances widths of long range Schrödinger operators. American Journal
+     of Mathematics, 124(4):677–735, 2002.
+[14] N. Burq. Smoothing effect for Schrödinger boundary value problems. Duke Math. J., 123:403–427, 2004.
+[15] N. Burq, A. Hassell, and J. Wunsch. Spreading of quasimodes in the Bunimovich stadium. Proceedings of the
+     American Mathematical Society, 135(4):1029–1037, 2007.
+[16] A. J. Burton and G. F. Miller. The application of integral equation methods to the numerical solution of some
+     exterior boundary-value problems. Proc. R. Soc. A, 323(1553):201–210, 1971.
+[17] F. Cardoso and G. Popov. Quasimodes with exponentially small errors associated with elliptic periodic rays.
+     Asymptotic Analysis, 30(3, 4):217–247, 2002.
+[18] F. Cardoso and G. Vodev. Uniform estimates of the resolvent of the Laplace-Beltrami operator on infinite
+     volume Riemannian manifolds. II. Annales Henri Poincaré, 3(4):673–691, 2002.
+[19] S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and M. Lindner. Condition number estimates for combined
+     potential boundary integral operators in acoustic scattering. J. Integral Equ. Appl., 21(2):229–279, 2009.
+[20] S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and E. A. Spence. Numerical-asymptotic boundary integral
+     methods in high-frequency acoustic scattering. Acta Numerica, 21(1):89–305, 2012.
+[21] S. N. Chandler-Wilde and D. P. Hewett. Wavenumber-explicit continuity and coercivity estimates in acoustic
+     scattering by planar screens. Integral Equations and Operator Theory, 82(3):423–449, 2015.
+[22] S. N. Chandler-Wilde, D. P. Hewett, S. Langdon, and A. Twigger. A high frequency boundary element method
+     for scattering by a class of nonconvex obstacles. Numer. Math., 129:647–689, 2015.
+[23] S. N. Chandler-Wilde, D. P. Hewett, and A. Moiola. Interpolation of Hilbert and Sobolev spaces: quantitative
+     estimates and counterexamples. Mathematika, 61:414–443, 2015.
+[24] S. N. Chandler-Wilde and P. Monk. Existence, uniqueness, and variational methods for scattering by unbounded
+     rough surfaces. SIAM J. Math. Anal., 37(2):598–618, 2005.
+[25] S. N. Chandler-Wilde and P. Monk. Wave-number-explicit bounds in time-harmonic scattering. SIAM J. Math.
+     Anal., 39(5):1428–1455, 2008.
+[26] H. Christianson. High-frequency resolvent estimates on asymptotically Euclidean warped products. Commu-
+     nications in Partial Differential Equations, 43(9):1306–1362, 2018.
+[27] H. Christianson and J. Wunsch. Local smoothing for the Schrödinger equation with a prescribed loss. American
+     Journal of Mathematics, 135(6):1601–1632, 2013.
+[28] D. Colton and R. Kress. Integral Equation Methods in Scattering Theory. Wiley, New York, 1983.
+[29] D. Colton and R. Kress. Inverse Acoustic and Electromagnetic Scattering Theory. Springer, 1998.
+[30] M. Costabel and M. Dauge. Un résultat de densité pour les équations de Maxwell régularisées dans un domaine
+     lipschitzien. Comptes Rendus de l’Académie des Sciences-Series I-Mathematics, 327(9):849–854, 1998.
+
+
+                                                         40
+[31] K. Datchev. Extending cutoff resolvent estimates via propagation of singularities. Communications in Partial
+     Differential Equations, 37(8):1456–1461, 2012.
+[32] K. Datchev and A. Vasy. Propagation through trapped sets and semiclassical resolvent estimates. In Microlocal
+     Methods in Mathematical Physics and Global Analysis, pages 7–10. Springer, 2013.
+[33] V. Domı́nguez, I. G. Graham, and V. P. Smyshlyaev. A hybrid numerical-asymptotic boundary integral method
+     for high-frequency acoustic scattering. Numer. Math., 106(3):471–510, 2007.
+[34] S. Dyatlov and M. Zworski. Mathematical theory of scattering resonances, volume 200 of Graduate Studies in
+     Mathematics. AMS, 2019.
+[35] F. Ecevit and H. Ç. Özen. Frequency-adapted Galerkin boundary element methods for convex scattering
+     problems. Numer. Math., 135:27–71, 2017.
+[36] S. Esterhazy and J. M. Melenk. On stability of discretizations of the Helmholtz equation. In I. G. Graham,
+     T. Y. Hou, O. Lakkis, and R. Scheichl, editors, Numerical Analysis of Multiscale Problems, pages 285–324.
+     Springer, 2012.
+[37] E. B. Fabes, M. Jodeit, and N. M. Riviere. Potential techniques for boundary value problems on C 1 domains.
+     Acta Mathematica, 141(1):165–186, 1978.
+[38] J. Galkowski, E. H. Müller, and E. A. Spence. Wavenumber-explicit analysis for the Helmholtz h-BEM: error
+     estimates and iteration counts for the Dirichlet problem. Numer. Math., 142(2):329–357, 2019.
+[39] J. Galkowski and H. F. Smith. Restriction bounds for the free resolvent and resonances in lossy scattering.
+     Internat. Math. Res. Notices, 16:7473–7509, 2015.
+[40] J. Galkowski and E. A. Spence. Wavenumber-explicit regularity estimates on the acoustic single-and double-
+     layer operators. Integr. Equat. Oper. Th., 91(6), 2019.
+[41] A. Gibbs. Numerical methods for high frequency scattering by multiple obstacles. PhD thesis, University of
+     Reading, 2017.
+[42] K. Giebermann. Schnelle Summationsverfahren zur numerischen Lösung von Integralgleichungen für Stre-
+     uprobleme im R3 . PhD thesis, University of Karlsruhe, 1997.
+[43] D. Gilbarg and N.S. Trudinger. Elliptic Partial Differential Equations of Second Order. Springer, 2001.
+[44] I. G. Graham, M. Löhndorf, J. M. Melenk, and E. A. Spence. When is the error in the h-BEM for solving the
+     Helmholtz equation bounded independently of k? BIT Numer. Math., 55(1):171–214, 2015.
+[45] X. Han and M. Tacy. Sharp norm estimates of layer potentials and operators at high frequency. J. Funct.
+     Anal., 269:2890–2926, 2015. With an appendix by Jeffrey Galkowski.
+[46] M. Ikawa. On the poles of the scattering matrix for two strictly convex obstacles. J. Math. Kyoto Univ,
+     23(1):127–194, 1983.
+[47] M. Ikawa. Trapping obstacles with a sequence of poles of the scattering matrix converging to the real axis.
+     Osaka Journal of Mathematics, 22(4):657–689, 1985.
+[48] M. Ikawa. Decay of solutions of the wave equation in the exterior of several convex bodies. Ann. Inst. Fourier
+     (Grenoble), 38:113–146, 1988.
+[49] M. Ikawa. Poles of scattering matrices for two degenerate convex bodies. In Spectral and Scattering Theory,
+     volume 161 of Lecture notes in pure and applied mathematics, pages 33–62. Marcel Dekker, 1994.
+[50] M. Ingremeau. Sharp resolvent bounds and resonance-free regions. Communications in Partial Differential
+     Equations, 43(2):286–291, 2018.
+[51] J. B. Keller and S. I. Rubinow. Asymptotic solution of eigenvalue problems. Ann. Phys., 9(1):24–75, 1960.
+[52] R. Kress. Minimizing the condition number of boundary integral operators in acoustic and electromagnetic
+     scattering. Q. J. Mech. Appl. Math., 38(2):323, 1985.
+[53] R. Kress and W. T. Spassov. On the condition number of boundary integral operators in acoustic and electro-
+     magnetic scattering. Numerische Mathematik, 42:77–95, 1983.
+[54] E. Lakshtanov and B. Vainberg. A priori estimates for high frequency scattering by obstacles of arbitrary
+     shape. Communications in Partial Differential Equations, 37(10):1789–1804, 2012.
+[55] P. D. Lax and R. S. Phillips. Scattering theory for the acoustic equation in an even number of space dimensions.
+     Indiana University Mathematics Journal, 22(2):101–134, 1972.
+[56] P. D. Lax and R. S. Phillips. Scattering Theory. Academic Press, Boston, 2nd edition, 1989.
+[57] A. Lechleiter and S. Ritterbusch. A variational method for wave scattering from penetrable rough layers. IMA
+     J. Appl. Math., 75:366–391, 2009.
+[58] R. Leis. Zur dirichletschen randwertaufgabe des auenraumes der schwingungsgleichung.            Mathematische
+     Zeitschrift, 90:205– 211, 1965.
+[59] M. Löhndorf and J. M. Melenk. Wavenumber-Explicit hp-BEM for High Frequency Scattering. SIAM Journal
+     on Numerical Analysis, 49(6):2340–2363, 2011.
+[60] S. Marburg. Six boundary elements per wavelength: is that enough? J. Comp. Acous., 10(01):25–51, 2002.
+[61] S. Marburg. The Burton and Miller method: Unlocking another mystery of its coupling parameter. J. Comp.
+     Acous., 24:1550016, 2016.
+
+
+                                                         41
+[62] S. Marburg. Numerical damping in the acoustic boundary element method. Acta Acustica united with Acustica,
+     102(3):415–418, 2016.
+[63] S. Marburg. Benchmark problem identifying a pollution effect in boundary element method. J. Acoust. Soc.
+     Am., 141(5):3975–3975, 2017.
+[64] J. E. McCarthy. Geometric interpolation between Hilbert spaces. Ark. Mat., 30:321–330, 1992.
+[65] W. McLean. Strongly elliptic systems and boundary integral equations. Cambridge University Press, 2000.
+[66] J. M. Melenk and S. Sauter. Wavenumber explicit convergence analysis for Galerkin discretizations of the
+     Helmholtz equation. SIAM J. Numer. Anal., 49:1210–1243, 2011.
+[67] R. B. Melrose. Singularities and energy decay in acoustical scattering. Duke Math. J., 46(1):43–59, 1979.
+[68] R. B. Melrose and J. Sjöstrand. Singularities of boundary value problems. I. Communications on Pure and
+     Applied Mathematics, 31(5):593–617, 1978.
+[69] R. B. Melrose and J. Sjöstrand. Singularities of boundary value problems. II. Communications on Pure and
+     Applied Mathematics, 35(2):129–168, 1982.
+[70] A. Moiola. Trefftz-discontinuous Galerkin methods for time-harmonic wave problems. PhD thesis, Seminar for
+     applied mathematics, ETH Zürich, 2011.
+[71] A. Moiola and E. A. Spence. Is the Helmholtz equation really sign-indefinite? SIAM Review, 56(2):274–312,
+     2014.
+[72] C. S. Morawetz. Decay for solutions of the exterior problem for the wave equation. Comm. Pure Appl. Math.,
+     28(2):229–264, 1975.
+[73] C. S. Morawetz and D. Ludwig. An inequality for the reduced wave operator and the justification of geometrical
+     optics. Comm. Pure Appl. Math., 21:187–203, 1968.
+[74] C. S. Morawetz, J. V. Ralston, and W. A. Strauss. Decay of solutions of the wave equation outside nontrapping
+     obstacles. Comm. Pure Appl. Math., 30(4):447–508, 1977.
+[75] J. Nečas. Les méthodes directes en théorie des équations elliptiques. Masson, 1967.
+[76] J. C. Nédélec. Acoustic and electromagnetic equations: integral representations for harmonic problems.
+     Springer Verlag, 2001.
+[77] O. I. Panich. On the question of the solvability of exterior boundary-value problems for the wave equation and
+     for a system of Maxwell’s equations (in Russian). Uspekhi Mat. Nauk, 20:1(121):221–226, 1965.
+[78] G. S. Popov. Quasimodes for the Laplace operator and glancing hypersurfaces. In Microlocal Analysis and
+     Nonlinear Waves, pages 167–178. Springer, 1991.
+[79] J. Ralston. Note on the decay of acoustic waves. Duke Math. J., 46(4):799–804, 1979.
+[80] F. Rellich. Darstellung der Eigenwerte von ∆u + λu = 0 durch ein Randintegral. Mathematische Zeitschrift,
+     46(1):635–636, 1940.
+[81] F. Rellich. Über das asymptotische Verhalten der Lösungen von ∆u + λu = 0 in unendlichen Gebieten.
+     Jahresbericht der Deutschen Mathematiker-Vereinigung, 53:57–65, 1943.
+[82] I. Rodnianski and T. Tao. Effective limiting absorption principles, and applications. Commun. Math. Phys.,
+     333:1–95, 2015.
+[83] S. A. Sauter and C. Schwab. Boundary Element Methods. Springer-Verlag, Berlin, 2011.
+[84] E. A. Spence. Wavenumber-explicit bounds in time-harmonic acoustic scattering. SIAM Journal on Mathe-
+     matical Analysis, 46(4):2987–3024, 2014.
+[85] E. A. Spence, S. N. Chandler-Wilde, I. G. Graham, and V. P. Smyshlyaev. A new frequency-uniform coercive
+     boundary integral equation for acoustic scattering. Comm. Pure Appl. Math., 64(10):1384–1415, 2011.
+[86] E. A. Spence, I. V. Kamotski, and V. P. Smyshlyaev. Coercivity of combined boundary integral equations in
+     high frequency scattering. Comm. Pure Appl. Math., 68:1587–1639, 2015.
+[87] O. Steinbach. Numerical Approximation Methods for Elliptic Boundary Value Problems: Finite and Boundary
+     Elements. Springer, New York, 2008.
+[88] B. R. Vainberg. On the short wave asymptotic behaviour of solutions of stationary problems and the asymptotic
+     behaviour as t → ∞ of solutions of non-stationary problems. Russian Mathematical Surveys, 30(2):1–58, 1975.
+[89] G. Vodev. On the uniform decay of the local energy. Serdica Mathematical Journal, 25(3):191–206, 1999.
+[90] G. Vodev. Semi-classical resolvent estimates and regions free of resonances. Mathematische Nachrichten,
+     287(7):825–835, 2014.
+[91] J. Wunsch. Resolvent estimates with mild trapping. Journées équations aux dérivées partielles, Exposé XIII:1–
+     15, 2012.
+[92] B. Zhang and S. N. Chandler-Wilde. Acoustic scattering by an inhomogeneous layer on a rigid plate. SIAM
+     J. Appl. Math., 58:1931–1950, 1998.
+[93] M. Zworski. Mathematical study of scattering resonances. Bulletin of Mathematical Sciences, 7(1):1–85, 2017.
+
+
+
+
+                                                          42
+

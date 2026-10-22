@@ -1,0 +1,40 @@
+# max — actual source closure after the glancing-preserving model repair
+
+## Where the project stands
+
+Read fixed PROBLEM.md and current GUIDANCE. Original k,d and coefficient-one plane, complete complex far field, arbitrary admissible smooth connected planar obstacles/boundaries/exteriors remain fixed. No general uniqueness theorem is proved. Main read your ENTIRE completed290-line report20261021T131659Z.md, full obstruction GMfd2ddc6467c68572, and the independent global assessment. Your natural stop/report boundary is complete. This task replaces the old reference-family plan with the actual frontier you identified; it is not another C_W or fixed-S probe.
+
+Native f6548348a72fbee7 gives the exact pressure/source mismatch and four real zero-row observables;20f9e688b3a33c06 refutes zero-row redundancy;0535d8ff0f63926f gives every PREASSIGNED compact sigma interval, with family depending on that interval. S_W asks whether EVERY actual distinct strict nested zero-row pair has some tau>0,a,b!=0 with b^T DeltaP b<=0. One all-weight-positive actual pair would refute this auxiliary separator, not give full far-field equality or a physical counterexample to the original problem.
+
+## One question: can the repaired fixed model be closed with the complete actual response?
+
+Take your glancing-preserving three-mode reference geometry as the candidate. Establish or decisively test an actual finite-L balancing/pressure bridge for ONE family independent of a preassigned compact S, retaining the actual four observables, all shape/phase corrections and the smallest real-phase eigenvalue. The first obstruction to address is whether exact zero-row balancing can preserve the illumination tangencies sufficiently to prevent the W8 negative-window mechanism from reappearing. A quantitatively controlled exact balance map preserving the needed tangency positions/jets would be a substantive first deliverable if the full weight bridge remains open; a conditional assertion that such a map exists is not.
+
+An architectural alternative worth testing, not a supplied theorem: replace rotation/longitudinal translation as the free correction variables by additional finite analytic shape controls that preserve prescribed glancing jets, while adjusting force, front curvature and the complex backscatter phase. A small front-support control may carry the phase correction without translating both illumination endpoints. This follows C093–C095's positive principle of solving ALL physical residuals in one finite response map. You must supply the actual two-dimensional parameter-uniform source estimates, nondegenerate map and error hierarchy; no frozen/free density or automatic compact-family uniformity is assumed. Compare it with your existing rotation/translation method before choosing. Do not generate a toy table or move directly to physical root search.
+
+For the remaining growing interval, choose only an estimate with a path to overlapping the verified compact range and a quantitative tail. If a sharper creeping scale is necessary, retain both actual paths and their complex errors. A possible comparison at sigma proportional to K^(1/3) is only a hypothesis about complete weighted actions, not an available sign bound. W7's exp(-CK) cap/tail remains a separate useful candidate; improving a cap bound alone cannot fix a negative middle interval. Your W6 phase anisotropy and the finite-L translation phase must remain in every relevant comparison.
+
+Done means one complete substantial theorem/candidate with explicit physical quantifiers and all used premises, or a precise actual-source obstruction/revised feasible bridge with its exact still-unpaid step. No further fixed-S construction, no count of routine identities, no inference of general S_W from one failed family.
+
+## New primary input actually available
+
+Read the ENTIRE literature/notes/two_phase_creeping_source_audit.md, including exact theorem geometry and the reading ledger. sub3 retrieved and read all12 pages of the Russian1984 Zayaev–Filippov paper and all17 of its1983 dependency from official GDZ. Local PDFs are literature/papers/zayaev-filippov-1984-friedlander-keller-gdz.pdf and zayaev-filippov-1983-creeping-gdz.pdf. This is now a positive full primary input, not metadata.
+
+The1984 Theorem2 is a finite-source two-creeping-path complex ADDITIVE exponentially weighted expansion for Phi=normal derivative of the Dirichlet Green function, away from specified boundary/glancing layers; finite C^N is enough in its final scope. Its leading const/Airy conventions, a printed c^(-2/3) versus c^(2/3) discrepancy, and the normalized coefficient-one plane-wave error require exact handling. DGS07 Rem6.6 does pay the source-location-uniform exponential plane-wave UPPER result at its scope. Do not erase that or infer a phase-Gram lower bound. The report does not supply a relative error after cancellation, differentiated remainders, compact-shape uniformity or a two-point phase determinant.
+
+sub3 now separately audits exact cited constants, signs, Airy branch and source-distance uniformity; it is NOT proving your plane-wave transfer or pressure theorem. Do not duplicate its retrieval. Main read all247 report lines and will integrate its later exact source result. You own the mathematical application if needed.
+
+## History, paid work and failures
+
+- Your W8 full obstructionfd2ddc6467c68572, moving bad-scalea725688126788f92 and repaired-model59acae7910d0fa99 are UNVERIFIED candidates. Do not cite them as graph facts. A new coherent proof may incorporate their needed proofs internally. Main accepts the family-specific diagnosis as research direction, not an independently verified theorem. The accepted0535 quantifiers remain unchanged.
+- W7 GM58563dc96f87598f gives a complete UNVERIFIED analytic cap exp(-CK)/tau>=Ak tail candidate; your public report125607 was fully read. W6 GM8131106cdea2ee8e remains unverified. Neither grants an all-weight physical family. No separate review of every diagnostic is needed merely to increase fact count.
+- Exact historical R017 pressure/source/translation compensation in history_r017_interfaces.md remains baseline. Complete reviewed C093–C095 in c093_c095_positive_interfaces.md supplies local analytic-input section, true same-plane finite response and joint degree with parameter order. It does not supply planar Airy constants or this full-weight conclusion. Three-dimensional example remains a universal-claim benchmark, not a planar counterexample; no corpus reproof.
+- global_architecture_assessment_20261021.md supports a bounded continued W probe because it has a real route-decision exit. It also warns that all current proof workers concentrate on nested branches; do not portray auxiliary W progress as full-problem reduction. M and historical nonnested routes remain open.
+
+## Why continued allocation and boundaries
+
+Your previous round found a concrete flaw and a geometrically different positive model with an invertible limiting balance map. That is new information worth testing, rather than repeated failure on the old geometry. We do not keep the old fixed family alive by asking for better shadow errors. Continue the repaired model long enough for a serious actual-response test; main will reassess by whether that physical bridge moves.
+
+max2 owns original-cover joint exit using accepted0e9e4b0317bb0e20; max3 alone holds the full-singular-balance verification turn. Helpers have separate historical/primary-source questions. You have NO native submission turn: prepare complete candidate/GM and timestamped report, then request serialized allocation. Do not spawn actors or run a parallel verifier. Six research/eight total cap, same model/account/Goal, no new data or physical counterexample/root-search route. No outside-project access or outward publication. Pinned MCP omits project argument.
+
+Reason in prose. If a framed mathematical computation is genuinely needed, use only pharos compute DEFAULT with scripts/output in computation/. No bare scripts; no computation is requested here.

@@ -1,0 +1,1447 @@
+Citation for published version:
+Spence, EA, Chandler-Wilde, SN, Graham, IG & Smyshlyaev, VP 2011, 'A new frequency-uniform coercive
+boundary integral equation for acoustic scattering', Communications on Pure and Applied Mathematics, vol. 64,
+no. 10, pp. 1384-1415. https://doi.org/10.1002/cpa.20378
+
+
+DOI:
+10.1002/cpa.20378
+
+
+Publication date:
+2011
+
+
+Document Version
+Early version, also known as pre-print
+
+
+Link to publication
+
+
+
+
+This is the pre-peer
+reviewed version of the following article: Spence, E. A., Chandler-Wilde, S. N., Graham, I. G. and Smyshlyaev,
+V. P., 2011. A new frequency-uniform coercive boundary integral equation for acoustic scattering.
+Communications on Pure and Applied Mathematics, 64 (10), pp. 1384-1415 which has been
+published in final form at http://dx.doi.org/10.1002/cpa.20378
+
+
+
+
+University of Bath
+
+
+
+Alternative formats
+If you require this document in an alternative format, please contact:
+openaccess@bath.ac.uk
+General rights
+Copyright and moral rights for the publications made accessible in the public portal are retained by the authors and/or other copyright owners
+and it is a condition of accessing publications that users recognise and abide by the legal requirements associated with these rights.
+
+
+Take down policy
+If you believe that this document breaches copyright please contact us providing details, and we will remove access to the work immediately
+and investigate your claim.
+
+
+
+
+Download date: 21. Oct. 2026
+       A New Frequency-uniform Coercive Boundary Integral
+                Equation for Acoustic Scattering
+    E. A. Spence∗†, S. N. Chandler-Wilde‡, I. G. Graham∗, and V. P. Smyshlyaev∗§
+
+
+                                                    Abstract
+           A new boundary integral operator is introduced for the solution of the sound-soft acoustic
+       scattering problem, i.e. for the exterior problem for Helmholtz equation with Dirichlet bound-
+       ary conditions. We prove that this integral operator is coercive in L2 (Γ) (where Γ is the surface
+       of the scatterer) for all Lipschitz star-shaped domains. Moreover, the coercivity is uniform in
+       the wavenumber k = ω/c, where ω is the frequency and c is the speed of sound. The new
+       boundary integral operator, which we call the “star-combined” potential operator, is a slight
+       modification of the standard combined potential operator, and is shown to be as easy to imple-
+       ment as the standard one. Additionally, to the authors’ knowledge, it is the only second-kind
+       integral operator for which convergence of the Galerkin method in L2 (Γ) is proved without
+       smoothness assumptions on Γ except that it is Lipschitz. The coercivity of the star-combined
+       operator implies frequency-explicit error bounds for the Galerkin method for any approxima-
+       tion space. In particular these error estimates apply to several hybrid asymptotic-numerical
+       methods developed recently which provide robust approximations in the high frequency case.
+       The proof of coercivity of the star-combined operator critically relies on an identity first in-
+       troduced by Morawetz and Ludwig in 1968, supplemented further by more recent harmonic
+       analysis techniques for Lipschitz domains.
+
+
+1      Introduction
+The aim of this paper is to introduce a new boundary integral operator (the so-called “star-
+combined” operator) for the Helmholtz equation describing acoustic scattering in two and three
+dimensions with Dirichlet boundary conditions. This formulation constitutes new advances in two
+different directions. On the one hand, for a wide class of scattering geometries, it yields a method
+for numerically evaluating the scattered field with rigorous frequency-explicit error estimates. On
+the other hand, even for moderate and small frequencies, it is the only second-kind integral op-
+erator known to the authors for which L2 -convergence of the Galerkin method is proved without
+smoothness assumptions on the boundary except that it is Lipschitz.
+    Geometrical optics (GO) and Keller’s Geometrical Theory of Diffraction (GTD) [37] provide a
+set of general recipes for constructing the asymptotics of the scattered field for large frequencies.
+Over recent decades considerable effort has been devoted both to constructing and to justifying
+these asymptotics, i.e. proving error bounds with respect to large wavenumber k. (We do not
+attempt here to review this vast subject, referring the interested reader to e.g. [16], [47], [5], [23],
+[22], [6] and further references therein.) One of the first works justifying GO asymptotics was
+by Morawetz and Ludwig in 1968 [52]. This paper introduced a new identity which establishes
+continuous dependence (in a suitable norm) of the solution to a scattering problem upon the
+boundary data, and is thus capable of justifying the GO approximation for smooth convex scatterers
+with Dirichlet boundary conditions. Along with the more widely-known simultaneous work of
+Morawetz [50], this laid the foundation of the method of so-called “Morawetz-multipliers”, which
+    ∗ Department of Mathematical Sciences, University of Bath, Bath, BA2 7AY, UK
+    † Corresponding author: E.A.Spence@bath.ac.uk
+  ‡ Department of Mathematics and Statistics, University of Reading, Whiteknights, PO Box 220, Reading, RG6
+
+6AX, UK
+  § Current address: Department of Mathematics, University College London, Gower Street, London, WC1E 6BT,
+
+UK
+
+
+
+
+                                                       1
+have since been intensively used and further developed for both linear and non-linear PDEs (e.g.
+[53], [57], [35], [27]).
+    As a separate development, “hybrid asymptotic-numerical” boundary integral methods have
+attracted considerable recent attention e.g. [1, 34, 10, 20, 28, 36, 18]. These methods seek to in-
+corporate the oscillatory components from GO and the GTD explicitly into the numerical method,
+and thus efficiently compute the highly oscillatory solutions. The convergence analysis for these
+hybrid methods requires two key ingredients. One ingredient uses the results that justify the GO
+and GTD approximations to ensure that the specific oscillatory approximation space (constructed
+by considering the asymptotics) has small “best approximation error”. This first ingredient, suffi-
+cient from the asymptotic point of view, is not sufficient in this numerical analysis context, and an
+additional second ingredient is essential. This other key ingredient is a “quasi-optimality” property,
+guaranteeing that the error in the computed numerical solution is close to the best approximation
+error, where “closeness” should be quantified explicitly with respect to k. This quasi-optimality
+may be obtained by proving that the boundary integral operator is coercive, with explicitly known
+k-dependence of the corresponding coercivity constant. (Note that coercivity is a stronger property
+than boundedness of the inverse of the operator.) The first main contribution of this paper is that
+the newly proposed “star-combined” boundary integral operator is coercive, uniformly in k, for
+all star-shaped domains, leading to the first frequency-explicit error bounds for hybrid methods
+in domains other than the circle and sphere. We prove this coercivity (and indeed construct this
+new operator) by a novel application of the Morawetz and Ludwig identity. Thus, the classical
+arguments of Morawetz and Ludwig, initially used to justify GO (and thus best approximation
+properties of the new hybrid numerical methods), are now also used to provide a novel formulation
+of the boundary value problem and a proof of its numerical stability.
+    The Morawetz and Ludwig identity is related to an identity introduced by Rellich [58] and
+generalised by Payne and Weinberger [56]. A Rellich-type identity was a key tool in Verchota’s
+proof in 1984 that the standard boundary integral operators for the Laplace equation are invertible
+on Lipschitz domains [60]. This present paper appears to be the first one to realise the additional
+potential of the Morawetz and Ludwig identity in this context, and make the extensions required
+to these arguments (albeit with slight modifications to the integral operator) to prove the much
+stronger property of coercivity for a class of Lipschitz domains. Thus, we expect this to be of
+additional interest in its own right, i.e. independently of the original motivation in high-frequency
+scattering.
+
+1.1    Formulation of the problem
+Consider the problem of scattering of a time-harmonic (e−iωt time dependence) acoustic wave by
+a bounded, sound soft, obstacle occupying a compact set Ωi ⊂ Rd (d = 2 or 3) with Lipschitz
+boundary Γ, such that the set Ωe := Rd \ Ωi is connected. The medium of propagation, occupying
+Ωe , is assumed to be homogeneous, isotropic, and at rest. Under the assumption that uI is an
+entire solution of the Helmholtz (or reduced wave) equation with wave number k = ω/c > 0 (where
+c > 0 denotes the speed of sound) we seek the resulting time-harmonic acoustic pressure field u
+that satisfies the Helmholtz equation
+
+                                Lu := ∆u + k 2 u = 0       in     Ωe ,                           (1.1)
+
+the sound soft (Dirichlet) boundary condition
+
+                                    u=0        on       Γ := ∂Ωe ,                               (1.2)
+
+and the Sommerfeld radiation condition
+                                     ∂uS
+                                         − ikuS = o(r−(d−1)/2 )                                  (1.3)
+                                      ∂r
+as r := |x| → ∞, uniformly in x̂ := x/r, where uS := u − uI is the scattered part of the field (see
+e.g. [25]). This problem has exactly one solution under the constraint that u and ∇u are locally
+square integrable.
+
+
+                                                    2
+   This boundary value problem can be reformulated as an integral equation on the surface of the
+scatterer, Γ, using Green’s integral representation for the solution u, that is
+                                         Z
+                                                     ∂u
+                         u(x) = uI (x) − Φk (x, y) (y)ds(y), x ∈ Ωe ,                      (1.4)
+                                           Γ         ∂n
+where ∂/∂n is the derivative in the normal direction, with the unit normal n directed into Ωe , and
+Φk (x, y) the fundamental solution of the Helmholtz equation given by
+
+                             i (1)                                          eik|x−y|
+               Φk (x, y) =    H (k|x − y|), d = 2,           Φk (x, y) =             , d = 3.
+                             4 0                                           4π|x − y|
+
+Taking the Dirichlet and Neumann traces of (1.4) on Γ one obtains two integral equations for the
+unknown Neumann boundary value ∂u/∂n:
+                                                       ∂u
+                                                    Sk    = uI ,                                 (1.5)
+                                                       ∂n
+                                                  
+                                          1      ′   ∂u   ∂uI
+                                            I + Dk      =      ,                                 (1.6)
+                                          2          ∂n    ∂n
+
+where the integral operators Sk and Dk′ , the single layer potential and its normal derivative, are
+defined for ψ ∈ L2 (Γ) by
+                                      Z
+                           Sk ψ(x) =     Φk (x, y)ψ(y)ds(y) ,                                 (1.7)
+                                      ZΓ
+                                         ∂Φk (x, y)
+                           Dk′ ψ(x) =               ψ(y)ds(y), x ∈ Γ.                         (1.8)
+                                       Γ   ∂n(x)
+
+Both integral equations (1.5) and (1.6) fail to be uniquely solvable for certain values of k (those
+such that k 2 is a Dirichlet or Neumann eigenvalue of the Laplacian in Ωi respectively), and the
+standard way to resolve this difficulty is to take a linear combination of the two equations. This
+yields the integral equation
+                                                  ∂u
+                                             Ak,η    =f                                        (1.9)
+                                                  ∂n
+where
+                                               1
+                                       Ak,η := I + Dk′ − iηSk                                (1.10)
+                                               2
+is the standard combined potential operator, with η ∈ R \ {0} the so-called coupling parameter,
+and
+                                         ∂uI
+                                 f (x) =     (x) − iηuI (x), x ∈ Γ.
+                                          ∂n
+Standard trace results imply that the unknown Neumann boundary value ∂u/∂n is in H −1/2 (Γ),
+and a regularity result due to Nečas [54] (stated as Theorem 3.2 below) implies that ∂u/∂n is in
+fact in L2 (Γ). Thus we can consider the integral equation (1.9) as an operator equation in L2 (Γ),
+which is a natural space for the practical solution of second kind integral equations since it is
+self-dual. It is well known that, for η 6= 0, Ak,η is a bounded and invertible operator on L2 (Γ) (see
+[20] for details, particularly regarding how classical results can be adapted to the general Lipschitz
+case).
+    Commonly recommended choices for the coupling parameter η are to take η proportional to
+k for k large, and η constant (when d = 3) or proportional to (log k)−1 (when d = 2) for k
+small. These choices have been justified by theoretical studies for the case of Γ a circle or sphere
+[41, 40, 2, 3], and also on the basis of computational experience [11]. Recently these choices have
+been shown to be near optimal in terms of minimising the condition number of Ak,η for more
+general domains by the analysis and numerical experiments of [19] and [8].
+    A well-known method for solving the integral equation (1.9) is the Galerkin method, namely,
+given an approximation space (of dimension N ) SN ⊂ L2 (Γ), find vN ∈ SN such that
+
+                              (Ak,η vN , φ)L2 (Γ) = (f, φ)L2 (Γ) ,   ∀φ ∈ SN .
+
+                                                      3
+Denoting the unknown Neumann boundary value ∂u/∂n on Γ by v, one would then like to prove
+an error estimate of the form
+
+                             kv − vN kL2 (Γ) ≤ C       inf   kv − φN kL2 (Γ) ,                (1.11)
+                                                   φN ∈SN
+
+and if such an estimate holds the Galerkin scheme is said to be “quasi-optimal”. In the high
+frequency context, one would also like to know how the constant C depends on k.
+    When the boundary Γ is C 1 the integral operators Dk′ and Sk are compact on L2 (Γ) so that
+Ak,η is a compact perturbation of the identity (see e.g. [33]). Classical arguments based on this
+property can be used to show that the numerical solution vN obtained by the Galerkin method
+with an approximation space of piecewise polynomials satisfies the error estimate (1.11) once the
+dimension N of the approximation space is sufficiently high, i.e. N ≥ N0 for some N0 ∈ N (see e.g.
+[4]). However these arguments have the following severe limitations: (a) since the perturbation
+depends on k in a complicated nonlinear way, the classical compact perturbation argument gives
+no information about how the constants C and N0 depend on k, rendering the bound (1.11) that is
+obtained useless in the high frequency case; and (b) they do not apply in the case when Γ is non-
+smooth, in particular Lipschitz. Recently, using a sophisticated k-explicit version of the classical
+arguments, Melenk has overcome the limitation (a) in the case when Γ is C ∞ and an hp-Galerkin
+boundary element method is used on a quasi-uniform mesh. Indeed, he has shown that given ε > 0,
+(1.11) holds with C = 1 + ε provided that firstly N ≥ k d−1 N0 (ε), where N0 (ε) depends only on ε,
+and secondly that the polynomial degree is carefully chosen to depend logarithmically on k [42].
+This result was obtained using a novel splitting of the operator Ak,η [45] motivated by a related
+numerical analysis for a domain-based (finite element) formulation [46].
+
+1.2    The main result of this paper
+This paper introduces a new boundary integral operator closely related to Ak,η . Note that with u
+given by (1.4), the integral equation (1.9) involving Ak,η arises from
+
+                                        (n.∇u)|Γ − i η u|Γ                                    (1.12)
+
+expressed in terms of boundary integral operators. In fact, with u given by (1.4), recalling the
+boundary condition (1.2), we find that u|Γ yields the integral equation (1.5) and ∇u|Γ yields the
+integral equation                                  
+                                   1      ′              ∂u
+                               n     I + Dk + ∇Γ Sk         = ∇uI ,
+                                   2                    ∂n
+where the vector valued boundary integral operator ∇Γ Sk is defined on L2 (Γ) by
+                                         Z
+                            ∇Γ Sk ψ(x) =    ∇Γ, x Φk (x, y)ψ(y)ds(y)                          (1.13)
+                                            Γ
+
+                                                                          ∂Φk
+for almost every x ∈ Γ, and where ∇Γ, x Φk (x, y) = ∇x Φk (x, y) − n(x) ∂n(x)  (x, y) is the surface
+gradient on Γ of the fundamental solution. The integral in (1.13) must be understood in the
+principal value sense.
+    The boundary integral operator that we focus on in this paper is obtained by replacing the
+normal vector in (1.12) with the position vector x with respect to a suitable origin, i.e.
+
+                                        (x.∇u)|Γ − i η u|Γ ,
+
+and this choice is motivated by the Morawetz and Ludwig identity, as clarified below. The main
+result of this paper is that this resulting new boundary integral operator is coercive, uniformly in
+k, for star-shaped Lipschitz domains with a particular choice of η. Because of this property on
+star-shaped domains, we call this integral operator, denoted by Ak and defined by (1.15) below,
+the “star-combined” potential operator. The main result is the following:
+
+
+
+
+                                                   4
+Theorem 1.1 (Coercivity of the star-combined operator) Suppose that Ωi is a bounded star-
+shaped Lipschitz domain, and x is the position vector relative to an origin from which Ωi is star-
+shaped. Then for all φ ∈ L2 (Γ)
+
+                                   ℜ(Ak φ, φ)L2 (Γ) ≥ γkφk2L2 (Γ) ,                          (1.14)
+
+where the “star-combined” operator Ak is given by
+                                                 
+                                         1      ′
+                          Ak = (x · n)     I + Dk + x · ∇Γ Sk − iηSk                         (1.15)
+                                         2
+with the function η chosen as
+                                                   d−1
+                                         η = kr + i     ,                                    (1.16)
+                                                     2
+and the k-independent coercivity constant γ is given by
+                                         1
+                                    γ=     ess inf (x · n(x)) > 0.                           (1.17)
+                                         2 x∈Γ
+This is an interesting result for the following reasons:
+   Firstly, it is perhaps surprising that this formulation of the Helmholtz equation is coercive
+at all, let alone for a large class of non-smooth domains and uniformly in k. Indeed, Helmholtz
+problems are usually thought to be sign-indefinite, and the standard analysis for both the domain-
+based weak formulation and Galerkin boundary integral equation methods is to attempt to prove
+a Gårding inequality, i.e. to attempt to show that the operator is a compact perturbation of a
+coercive operator. Moreover, in the boundary integral context, for general Lipschitz domains, not
+even a Gårding inequality is known for the operator (1.10). The only rigorous coercivity result
+known until now is that Ak,k is coercive uniformly in k on the circle and sphere in the limit k → ∞.
+Indeed, it was proved in [28] that for the circle there exists a k0 such that
+
+                            ℜ(Ak,k φ, φ)L2 (Γ) ≥ γkφk2L2 (Γ) ,   ∀k ≥ k0 ,
+
+with γ = 1/2. (For the sphere, it was proved that coercivity holds for any γ < 1/2 [28].) These
+proofs relied on Fourier analysis on the circle/sphere and involved bounding combinations of Bessel
+functions uniformly in argument and order. Numerical computations indicate that the coercivity
+of Ak,k in the high frequency limit holds for much more general domains [9], however this has yet
+to be proved. When Γ is the unit circle or sphere, the star-combined operator Ak reduces to Ak,η ,
+with the choice of η given by (1.16), since in this case x · n = 1 and x · ∇Γ Sk = 0 as ∇Γ Sk is
+a vector-valued operator in the tangent space of Γ. Thus Theorem 1.1 provides alternative (and,
+as we shall see, much simpler) proofs of the coercivity results as k → ∞ of [28], and also shows
+that coercivity holds uniformly for all k on the circle and sphere provided we make the choice of
+coupling constant (1.16).
+    Returning to numerical methods for the Helmholtz equation (1.1), the unknown Neumann
+boundary value ∂u/∂n on Γ satisfies the following boundary integral equation involving the star-
+combined operator,
+                                           ∂u
+                                       Ak      = x.∇uI − iηuI .                              (1.18)
+                                           ∂n
+Supposing the coercivity (1.14) holds, if (1.18) is solved by the Galerkin method using any ap-
+proximation space SN then, by the Lax-Milgram Theorem and Céa’s Lemma (see e.g. [4]), the
+error estimate (1.11) holds with
+                                                 kAk kL2 (Γ)
+                                           C=                .                               (1.19)
+                                                     γ
+Thus, once the k-dependence of kAk kL2 (Γ) is established (see Theorem 4.2 below), the k-dependence
+of the constant C in (1.11) is then explicitly known. Note also that no “threshold” requirement of
+a minimum value of N is needed in contrast to error estimates obtained via a Gårding inequality.
+    Recently there has been much research interest in designing “hybrid asymptotic-numerical”
+boundary integral methods for the solution of the Helmholtz equation (1.1) when k is very large.
+The reason for this is that in conventional methods, using approximation spaces comprising of
+
+                                                  5
+piecewise polynomials, the dimension of the approximation space N must grow like k d−1 as k → ∞
+to maintain accuracy, putting very high frequency problems out of reach of standard methods. One
+popular approach to overcome this difficultly is to incorporate the oscillation of the solution into
+the approximation space, often using asymptotic results from GO and the GTD to identify the
+rapidly oscillating part of the solution. Some of the pioneering work in this area was carried out
+in [1], [34], and [10] – see e.g. the review [18] for a survey. The goal of these methods is to design
+approximation spaces SN,k such that the best approximation error inf φN ∈SN,k kv − φN kL2 (Γ) is
+bounded, or grows mildly, as k → ∞ for fixed N . Since these approximation spaces depend on k,
+both the standard and the novel (due to Melenk) perturbation arguments, where the perturbation is
+k-dependent, apparently cannot be used to prove useful estimates for the stability and convergence
+of these hybrid methods. However, if the star-combined operator Ak is used instead of Ak,η , then
+Theorem 1.1 gives the first stability and convergence proofs of the hybrid Galerkin methods of
+e.g. [20, 28] in domains other than the circle/sphere. A natural question is then, how much more
+difficult is the star-combined operator Ak to implement than the standard combined operator Ak,η ?
+In Section §4.3 we show that in principle Ak is no more difficult to implement that Ak,η . Indeed,
+the only substantial difference between the two is the presence of the Cauchy singular operator
+∇Γ Sk in Ak . However, this integral operator is equal to the surface gradient, ∇Γ , of the single
+layer potential, i.e. ∇Γ (Sk ) (which is the reason for this notation), and in the Galerkin method
+the surface gradient in this term can be moved onto the test function by integration by parts. This
+means that the relevant integrals only require evaluations of the single layer potential Sk .
+    The theory of boundary integral equations in L2 (Γ) on Lipschitz domains relies on the harmonic
+analysis results of (among others) Calderón, Coifman, McIntosh, Meyer, and Verchota [17], [24],
+[60] (and is summarised in e.g. [48], [38]). However, a proof has yet to be found that the Galerkin
+method for the boundary integral equation (1.9) converges in L2 (Γ) on a general Lipschitz domain.
+(A summary of related results, including the notable work of Elschner [30], is given in [61].) To
+compensate for this lack of theory there have been several recent investigations proposing modified
+or “stabilized” boundary integral equation formulations of the Helmholtz and Maxwell equations
+e.g. [14], [13], [31], [32], [15]. These investigations are all based on the fact that the single layer
+potential Sk satisfies a Gårding inequality when viewed as a mapping from H −1/2 (Γ) → H 1/2 (Γ).
+Thus suitable operators can be constructed which act on 12 I+Dk′ in the combined potential operator
+Ak,η so that the resulting modified combined potential operator maps H −1/2 (Γ) → H 1/2 (Γ) and
+satisfies a Gårding inequality on general Lipschitz domains. To the authors’ knowledge, the star-
+combined operator Ak is unique in being the only second kind boundary integral formulation of
+the Helmholtz equation (1.1) that is coercive in L2 (Γ) on a general Lipschitz domain (albeit a
+star-shaped one).
+
+1.3    The motivation for the proof of Theorem 1.1
+In the rest of the introduction we give an outline of the main ideas in the proof of Theorem
+1.1. The proof is completely dependent on an identity introduced by Morawetz and Ludwig in
+[52]. Morawetz-type estimates have formed the basis of many investigations of well-posedness of
+PDEs following the pioneering work [50], and the related Rellich-type identities for linear elliptic
+equations have been used extensively in numerical analysis of the Helmholtz equation. However it
+appears that the natural role of the identity in [52] has been overlooked in a numerical analysis
+context until now.
+    The proof of Theorem 1.1 is motivated by a simple result about the single layer potential Sk ,
+namely that ℜ(−i(Sk v, v)L2 (Γ) ) ≥ 0 for all v ∈ L2 (Γ). This can be proved using Green’s identity,
+as we shall now show. (A different proof of this result appears in [55, §3.4.4], while essentially the
+same proof as that given here also appears in [31].)
+    Let D be any bounded Lipschitz domain with outward normal ν. If u is sufficiently regular up
+to the boundary, namely u ∈ C 2 (D), then, by Green’s identity and the divergence theorem,
+                          Z                                   Z
+                                                                   ∂u
+                                ūLu − k 2 |u|2 + |∇u|2 dx =      ū ds.                        (1.20)
+                            D                                  ∂D ∂ν
+
+Let Ωi be as described at the beginning of the paper, and let u be the single layer potential Sk
+
+
+
+                                                  6
+                                          n                         BR (0)
+
+
+
+                                      Γ
+                                                   Ωi
+                                                        0
+                                                                      R
+
+
+
+
+Figure 1: The domain Ωi , with boundary Γ and outward pointing normal n, and the ball of radius
+R denoted by BR (0)
+
+
+with density φ ∈ L2 (Γ), that is,
+                                              Z
+                        u(x) = Sk φ(x) :=         Φk (x, y)φ(y)ds(y),        x ∈ Rd \ Γ.
+                                              Γ
+
+Then Lu = 0 in Ωi ∪ Ωe , u is continuous across Γ, but ∂u/∂n has a jump across Γ. Assume Ωi
+contains the origin and let R > 0 be such that Ωi ⊂ BR (0), see Figure 1. Apply the identity (1.20)
+first with D = Ωi and then with D = Ωe ∩ BR (0) (for a general Lipschitz domain this involves
+some technicalities, see Remark 4.7 below). Adding the two resulting equations yields
+           Z                                 Z                       Z
+                          2   2       2
+                                                  ∂u−     ∂u+                    ∂u
+       0=                k |u| − |∇u| dx + ū           −         ds +          ū ds        (1.21)
+            (Ω∪Ωe )∩BR                         Γ    ∂n      ∂n           ∂BR (0) ∂r
+
+where ∂u± /∂n denote the limits of ∂u/∂n on Γ from within Ωe and Ωi respectively (and recall
+that n points into Ωe ). The term involving k 2 |u|2 − |∇u|2 is real, but, in general, sign-indefinite, so
+we take the imaginary part of the expression (1.21). After using the jump relation for the normal
+derivative of Sk on Γ, this yields
+                                      Z                  Z
+                                                                 ∂u
+                                 0 = ℑ Sk φ φ ds + ℑ           ū ds.
+                                        Γ                 ∂BR ∂r
+
+When R → ∞ the last term can be expressed in terms of the far-field pattern of u, which we
+denote by f1 (x̂) where x̂ := x/r, see (2.12) below, and the result is
+                                                       Z
+                             ℜ(−i(Sk φ, φ)L2 (Γ) ) = k    |f1 (x̂)|2 ds ≥ 0,         (1.22)
+                                                            S d−1
+
+where S d−1 is the d-dimensional unit sphere. Note that (1.22) implies non-negativity of the operator
+−iSk , but that this operator is not invertible, let alone coercive. Indeed, if k 2 = λj and φ = ∂uj /∂n,
+where λj and uj are an eigenvalue and a corresponding eigenfunction of the Dirichlet Laplacian in
+Ωi respectively, then u = Sk φ ≡ 0 in Ωe and hence f1 ≡ 0.
+   The motivation for the proof of Theorem 1.1 is the following question: Given that the above
+argument involving Green’s identity yields information about part of the combined potential op-
+erator Ak,η (1.10), namely the part involving Sk , can we repeat the argument using a different
+identity to obtain information about more, or even all, of Ak,η ? This leads us to consider other
+identities involving solutions of the Helmholtz equation.
+
+                                                        7
+    One way of obtaining identities for solutions of the Helmholtz equation is to multiply Lu = 0
+by N u, where the “multiplier” N is some suitable operator, and integrate by parts. For example,
+in this framework (1.20) arises from the choice N u = u. Rellich-type identities are obtained by
+choosing N u to be a derivative of u. Common choices of derivatives include a derivative in the
+radial direction in the case of star-shaped obstacles (so N u = x · ∇u) and a derivative along
+the vertical co-ordinate axis in the case of scattering by a rough surface. Originally introduced
+by Rellich in [58], these identities have been used extensively in analysis, for example to prove
+elliptic regularity results [54] (which we use below as Theorem 3.2), to prove the invertibility of
+the boundary integral operator A0,0 on Lipschitz domains [60], and in the famous work on elliptic
+problems on non-smooth domains by Jerison and Kenig, see e.g. [38]. In a numerical analysis
+context Rellich identities have recently been used to prove regularity results for the Helmholtz
+equation in interior domains with impedence boundary conditions [44, Prop. 8.1.4], [26], and to
+prove k-explicit bounds in the exterior of star-shaped domains for both kA−1     k,η k and the inf-sup
+constant for the domain based formulation of the Helmholtz equation [21].
+    For simplicity, let d = 2 (the three dimensional case, d = 3, is slightly more complicated). The
+multiplier N u = x · ∇u leads to the following identity for solutions of Lu = 0:
+                                                                 
+                                                              
+                         ∇ · 2ℜ x · ∇u∇u + k 2 |u|2 − |∇u|2 x = 2k 2 |u|2                       (1.23)
+
+(see Lemma 2.1 below). The reason this identity can be used to obtain estimates is that the non-
+divergence terms are sign-definite. However, when u satisfies the radiation condition (1.3) and this
+identity is integrated over Ωe ∩ BR (0), the contribution from the surface integral is unbounded as
+R → ∞, meaning that repeating the argument leading to (1.22) is not possible. This drawback of
+the Rellich identity was encountered in [21]. There the authors avoided this difficulty by keeping R
+fixed, expanding u on ∂BR (0) as a Fourier series and using properties of Bessel functions to relate
+the integral over ∂BR (0) to an integral on Γ [21, Lemma 2.1].
+    In [52] Morawetz and Ludwig introduced the multiplier N u = rMu where
+
+                                          x              d−1
+                                   Mu =     · ∇u − iku +     u.                                (1.24)
+                                          r               2r
+This leads to an identity very similar to (1.23), namely that for solutions of Lu = 0,
+                                                                       
+                                                                      2              2
+            ∇ · 2ℜ rMu∇u + k 2 |u|2 − |∇u|2 x = |∇u|2 − |ur | + |ur − iku|                     (1.25)
+
+where rur = x · ∇u. As before the non-divergence terms are all positive. However, the choice of
+terms subtracted from x · ∇u in the multiplier (1.24) means that the integral on ∂BR (0) tends to
+zero as R → ∞, making it perfectly suited for repeating the argument leading to (1.22). In this
+way we ultimately obtain the inequality
+
+                           ℜ ((x · n Dk′ + x · ∇Γ Sk − iηS) φ, φ)L2 (Γ) ≥ 0,
+
+where η is given by (1.16), which gives the coercivity result of Theorem 1.1. We also note that
+using the Morawetz-Ludwig identity (1.25) instead of the Rellich one (1.23) yields the main results
+of [21] without the use of the result [21, Lemma 2.1] described above. Thus for Helmholtz problems
+in unbounded domains the Morawetz-Ludwig identity has a distinct advantage over the standard
+Rellich one.
+
+1.4    Outline of paper
+For completeness, in Section 2 we briefly derive the Rellich and Morawetz-Ludwig identities, and
+emphasise the advantages the latter has over the former in this context. Section 3 states precisely
+the acoustic scattering problem in Lipschitz domains and recalls standard results we shall use later.
+Section 4 introduces the star-combined operator, with §4.2 containing the proof of Theorem 1.1,
+and §4.3 demonstrating that the star-combined operator is as easy to implement as the standard
+combined operator in a Galerkin context. We conclude with some remarks in Section 5.
+
+
+                                                  8
+2     The Rellich and Morawetz-Ludwig identities
+
+Lemma 2.1 (Rellich identity) Let v ∈ C 2 (D) where D ⊂ Rd , and Lv = ∆v + k 2 v where k ∈ R.
+Then
+                                                        
+     2ℜ(x · ∇vLv) = ∇ · 2ℜ x · ∇v∇v + (k 2 |v|2 − |∇v|2 )x + (d − 2)|∇v|2 − dk 2 |v|2 . (2.1)
+Proof. The basic building block of the Rellich identity is
+                                                                   
+                   (x.∇v)∆v = ∇ · x · ∇v ∇v − |∇v|2 − ∇v · (x · ∇) ∇v                           (2.2)
+which can be proved by expanding the divergence term on the right hand side. We would like each
+term on the right hand side of (2.2) to either be sign-definite, or be the divergence of something,
+and the only term that is not one of these is the final term. However, the real part of this final
+term can be expressed as the sum of a divergence and a quadratic term using
+                                                                      
+                        ∇ · |∇v|2 x = d|∇v|2 + 2ℜ ∇v · (x · ∇) ∇v .                           (2.3)
+Thus, by taking twice the real part of (2.2) and using (2.3), we obtain
+                                                                     
+             2ℜ(x · ∇v∆v) = ∇ · 2ℜ x · ∇v∇v − 2|∇v|2 − ∇ · |∇v|2 x + d|∇v|2 .                   (2.4)
+Finally we add k 2 times the identity
+                                                          
+                                 2ℜ(x · ∇v v) = ∇ · |v|2 x − d|v|2
+to (2.4) to obtain (2.1).
+    The identity (2.1) with k = 0 (which appears in [38, Lemma 2.1.13]) is a special case of a
+general identity for second order strongly elliptic operators introduced by Payne and Weinberger
+[56], [43, Lemma 4.22].
+    To obtain the Morawetz-Ludwig identity from the Rellich one, we seek to add more terms to
+the instances of x · ∇v appearing on the left and right hand sides of (2.1).
+Lemma 2.2 (Morawetz-Ludwig identity) [52, Equation 1.2] Let v and Lv be as in Lemma
+2.1 and define the operator Mα by
+                                                              α
+                                        Mα v = vr − ikv +       v,                              (2.5)
+                                                              r
+where α ∈ R and vr = x · ∇v/r. Then
+                                                 
+    2ℜ(rMα vLv) =∇ · 2ℜ rMα v∇v + k 2 |v|2 − |∇v|2 x
+                                                                                        α 2
+                     + (2α − (d − 1))(k 2 |v|2 − |∇v|2 ) − (|∇v|2 − |vr |2 ) − Mα v −     v .   (2.6)
+                                                                                        r
+Proof. By expanding the divergences on the right hand sides we have both
+                          2ℜ(ikrv̄Lv) = ∇ · [2ℜ (ikrv̄∇v)] − 2ℜ (ikvr v̄)                       (2.7)
+and
+                          2ℜ (v̄Lv) = ∇ · [2ℜ (v̄∇v)] − 2|∇v|2 + 2k 2 |v|2 .                    (2.8)
+Thus adding (2.1), (2.7) and α times (2.8) we obtain
+                                                           
+              2ℜ(rMα vLv) =∇ · 2ℜ rMα v∇v + k 2 |v|2 − |∇v|2 x
+                                + (d − 2 − 2α)|∇v|2 + (2α − d)k 2 |v|2 + 2ℜ(ikv̄r v),           (2.9)
+(this is [52, Equation (A.3)]). As before, we would like each term on the right hand side to either
+be sign-definite or be a divergence; the only term not of this form is 2ℜ(ikv̄r v). By expanding
+|Mα v|2 , 2ℜ(ikv̄r v) can be written as
+                                                          α2 2 2α
+                          |vr |2 + k 2 |v|2 − |Mα v|2 +      |v| +   ℜ(vr v̄),
+                                                          r2       r
+
+                                                   9
+and thus the non-divergence terms in (2.9) become
+
+                                                                        α2 2 2α
+     (d − 2 − 2α)|∇v|2 + (2α − (d − 1))k 2 |v|2 + |vr |2 − |Mα v|2 +       |v| +   ℜ(vr v̄).        (2.10)
+                                                                        r2       r
+Using
+                   2α            2α                     2α         α 
+                      ℜ(vr v̄) =    ℜ(v (v̄r + ikv̄)) =    ℜ v Mα v − v̄ ,
+                    r             r                      r           r
+upon straightforward rearrangement (2.10) becomes
+
+                                                                            α2 2 2α             
+        (2α − (d − 1))(k 2 |v|2 − |∇v|2 ) − (|∇v|2 − |vr |2 ) − |Mα v|2 −     2
+                                                                                |v| +   ℜ vMα v
+                                                                            r         r
+and thus, factorising the last three terms of the above expression, (2.9) yields (2.6).
+     The Rellich and Morawetz-Ludwig identities, derived above for an arbitrary function v ∈
+C 2 (D), are designed to be used for solution of the Helmholtz equation Lu = 0 (or its inho-
+mogeneous form). Both the next remark and the next lemma concern properties of these identities
+in this situation.
+
+Remark 2.3 (The choice of α in Mα and connection with the radiation condition) Noting
+firstly that |∇v|2 − |vr |2 ≥ 0, and secondly that (k 2 |v|2 − |∇v|2 ) is, in general, sign-indefinite, the
+choice
+                                                   (d − 1)
+                                              α=                                                     (2.11)
+                                                       2
+ensures that all the non-divergence terms on the right hand side of (2.6) have the same sign (i.e. all
+non-positive). It is perhaps surprising that this choice (2.11) is connected to the far-field behaviour
+of solutions of the Helmholtz equation. Indeed, if Lu = 0 and u itself satisfies the radiation
+condition (1.3) (i.e. (1.3) holds with uS replaced by u) then
+                                                               
+                                  eikr            f2 (x̂)        1
+                       u(x) = (d−1)/2 f1 (x̂) +           +O             as r → ∞,                   (2.12)
+                                r                   r            r2
+where f1 and f2 are functions of the angular variable x̂ = x/r, and the asymptotics admits differ-
+entiation in r and x̂, see e.g. [25, Theorem 3.6]. A simple calculation shows that
+                                                                          
+                         α        eikr         d−1                       1
+   Mα u = ur − iku + u = (d+1)/2 α −                    f1 (r̂) + O              as r → ∞. (2.13)
+                         r      r                2                    r(d+3)/2
+
+Thus, for general α, Mα u is O(r−(d+1)/2 ), but the choice (2.11) makes the coefficient of the
+O(r−(d+1)/2 ) term in (2.13) zero, so
+                                                     
+                                                1
+                               M d−1 u = O              as r → ∞.
+                                   2         r(d+3)/2
+Lemma 2.4 (The key difference between the Rellich and Morawetz-Ludwig identities)
+Let u satisfy Lu = 0 in the domain {|x| ≥ R0 } for some R0 > 0, and suppose that u satisfies the
+radiation condition (1.3). Then, when the Rellich (2.1) and Morawetz-Ludwig (2.6) identities,
+with v replaced by u, are integrated in {R0 ≤ |x| ≤ R} using the divergence theorem, the surface
+integral on |x| = R is O(R) as R → ∞ in the Rellich case and O(R−1 ) in the Morawetz-Ludwig
+case (independent of the value of α in Mα ).
+
+Proof. Using the fact that the outward normal to the surface |x| = R is x, which equals Rx̂, the
+relevant surface integral is
+                             Z                                   
+                                       2   2   2        2       2
+                                R |ur | + k |u| − (|∇u| − |ur | ) ds
+                              |x|=R
+
+in the Rellich case, and
+                Z                             h    α     i                   
+                       R |ur |2 + k 2 |u|2 + 2ℜ ik +    ūur − (|∇u|2 − |ur |2 ) ds
+                 |x|=R                               R
+
+                                                    10
+                            Z                  2
+                                                                   
+                                       2   2 |u|         2       2
+                       =       R |Mα u| − α       − (|∇u| − |ur | ) ds
+                         |x|=R                R2
+in the Morawetz-Ludwig case. The asymptotics of u above, equation (2.12), imply that |u|2 and
+|ur |2 are both O(R1−d ) on |x| = R as R → ∞, and |Mα u|2 is O(R−1−d ) (for any α). The
+quantity |∇u|2 − |ur |2 equals |∇S u|2 where ∇S is the surface gradient on |x| = R, which satisfies
+∇S u = ∇u − x̂ur . This differential operator is equal to 1/R multiplied R by an operator acting
+only on x̂, i.e. the angular variables, thus |∇S u|2 is O(R−1−d ). Since |x|=R ds = O(Rd−1 ) the
+conclusions follow.
+     Later we will need the Morawetz-Ludwig identity (2.6) integrated over a Lipschitz domain,
+which is given by the next lemma. Following Remark 2.3, from now on we shall only consider the
+Morawetz-Ludwig identity (2.6) with the particular choice of α given by (2.11).
+Lemma 2.5 Let D ⊆ Rd be a bounded Lipschitz domain, let v ∈ C 2 (D) and let ν denote the
+outward pointing unit normal to D. Let
+
+                                                                   (d − 1)
+                                 Mv := M d−1 v = vr − ikv +                v.                 (2.14)
+                                             2                       2r
+Then,
+                        Z
+                                                                        
+                            2ℜ(rMvLv) + |vr − ikv|2 + (|∇v|2 − |vr |2 ) dx
+                         D
+                          Z                                         
+                                       ∂v
+                        =       2ℜ rMv       + (k 2 |v|2 − |∇v|2 )x · ν ds.                   (2.15)
+                           ∂D          ∂ν
+
+Proof. This is a consequence of applying the divergence theorem to the identity (2.6) with α given
+by (2.11). The divergence theorem
+                                    Z             Z
+                                       ∇ · F dx =     F · ν ds
+                                         D                    ∂D
+
+is valid when D is Lipschitz and F ∈ C 1 (D). [43, Theorem 3.34]. (Note that by the density of
+C 1 (D) in H 1 (D) and the continuity of the trace operator γ : H 1 (D) → H 1/2 (∂D) (2.15) holds for
+v ∈ H 2 (D), however we will not need this in what follows.)
+
+Remark 2.6 (The second Morawetz and Ludwig identity) In addition to the identity (2.6),
+Morawetz and Ludwig obtained a second identity, namely
+                                                                
+                                                           |v|2
+2ℜ(rMα vLv) =∇ · 2ℜ rMα v∇v + k 2 |v|2 − |∇v|2 + α 2 x
+                                                             r
+                                                                 α(d − 2 − α) 2
+               + (2α − (d − 1))(k 2 |v|2 − |∇v|2 ) − |Mα v|2 −               |v| − (|∇v|2 − |vr |2 ).
+                                                                      r2
+                                                                                             (2.16)
+
+This is obtained by using
+                                                              
+                                2α                       |v|2     α(d − 2) 2
+                                   ℜ(vr v̄) = α∇ ·            x −         |v|
+                                 r                        r2         r2
+
+in (2.10), and combined with (2.9) this yields (2.16). In this identity two conditions need to be
+met for the non-divergence terms to be the same sign, namely (2.11) and 0 ≤ α ≤ (d − 2). These
+two conditions hold if and only if d ≥ 3, but not for d = 2. Morawetz and Ludwig used the identity
+(2.16) for d = 3 and (2.6) for d = 2. The reason for this is that |Mα v|2 appears in the non-
+divergence terms of (2.16) instead of |Mα v − αv/r|2 in (2.6), and this fact simplifies the proof of
+the main result in [52] for d = 3. For our purposes this difference does not matter, and so will we
+use (2.6) for both d = 2 and 3.
+
+
+
+
+                                                         11
+3     The acoustic scattering problem in Lipschitz domains
+In this section we formulate the boundary value problem in a standard Sobolev setting. (Formula-
+tions in other function spaces are possible, see e.g. [20, Remark 2.2] for an overview.) Recall that
+we assume that the domain corresponding to the scatterer, Ωi , is Lipschitz (and hence so is Ωe ),
+and we denote the outward pointing normal to Ωi (i.e. into Ωe ) by n. We now summarise some
+standard facts about Lipschitz domains, see e.g. [43].
+    Given a Lipschitz domain D ⊂ Rd with outward pointing normal ν, recall that there is a well-
+defined trace operator γ : H 1 (D) → H 1/2 (∂D) which satisfies γv = v|∂D when v ∈ D(D) := {w|D̄ :
+w ∈ C ∞ (Rd )}. Let H 1 (D, ∆) := {v ∈ H 1 (D) : ∆v ∈ L2 (D)} (where ∆ is the Laplacian in a weak
+sense). There is also a well-defined normal derivative operator, which is the unique bounded linear
+operator ∂ν : H 1 (D, ∆) → H −1/2 (∂D) such that
+                                                  ∂v
+                                         ∂ν v =      := ν · ∇v
+                                                  ∂ν
+                                                        1
+almost everywhere on ∂D, when v ∈ D(D). Let Hloc          (D) denote the space of measurable v :
+                           1
+D → C for which χv ∈ H (D) for every compactly supported χ ∈ D(D). Finally, there exists a
+unique operator ∇Γ , the surface (or tangential) gradient, such that the mapping ∇Γ : H 1 (∂D) →
+(L2 (∂D))d is bounded, ν · ∇Γ v = 0 for all v ∈ H 1 (∂D), and if w is C 1 in a neighbourhood of ∂D
+then
+                                                     ∂w
+                             ∇w(x) = ∇Γ w(x) + ν        (x), x ∈ ∂D.                          (3.1)
+                                                     ∂ν
+An explicit formula for ∇Γ in terms of a parametrisation of the boundary is given by Definition
+4.10 in §4.3.
+Definition 3.1 (The plane-wave time harmonic acoustic scattering problem) Given k >
+0 and uI an entire solution of the Helmholtz equation (1.1) (such as a plane wave), find u ∈
+C 2 (Ωe )∩Hloc
+             1
+               (Ωe ) such that u satisfies the Helmholtz equation (1.1), γu = 0 on Γ, and uS = u − uI
+satisfies the radiation condition (1.3).
+   The boundary integral equation method reformulates the problem of finding u in Ωe to finding
+                                                    1
+the normal derivative of u, ∂u/∂n, on Γ. Since u ∈ Hloc (Ωe ), ∂u/∂n ∈ H −1/2 (Γ). However, since
+                                       2
+u = 0 on Γ, we actually have ∂u/∂n ∈ L (Γ) by the following theorem of Nečas.
+Theorem 3.2 [54, Chapter 5], [43, Theorem 4.24] Let D be a bounded Lipschitz domain with
+outward pointing normal ν and let u ∈ H 1 (D) satisfy Lu = 0 (in a distributional sense). If
+γu ∈ H 1 (∂D) then ∂u/∂ν ∈ L2 (∂D).
+    When Ωe is Lipschitz and φ ∈ L2 (Γ), the boundary integral operators Sk , Dk′ and ∇Γ Sk are
+defined by (1.7), (1.8), and (1.13) respectively, where the first integral is well-defined in a Lebesgue
+sense and the last two are understood in the Cauchy principal value sense, see e.g. [48]. All three
+operators are bounded operators on L2 (Γ). In fact, Sk is a bounded operator from L2 (Γ) to H 1 (Γ)
+and the surface gradient of Sk is ∇Γ Sk , i.e. ∇Γ (Sk ) = ∇Γ Sk [48]. Note that this last fact implies
+that n · ∇Γ Sk φ = 0 for all φ ∈ L2 (Γ).
+
+
+4      The star-combined boundary integral equation
+4.1    Derivation of star-combined operator
+In this section we obtain the integral equation involving the star-combined operator (1.18) from
+Green’s integral representation for the solution u, and investigate the properties of the star-
+combined operator as an operator on L2 (Γ). We actually consider a more general integral operator
+than the star-combined, replacing x in (1.15) by a suitable vector field Z.
+                                                                                                    d
+Lemma 4.1 Suppose u solves the scattering problem of Definition 3.1 and suppose Z ∈ (L∞ (Γ)) , η ∈
+L∞ (Γ). Then ∂u/∂n satisfies the integral equation
+                                                     ∂u
+                                            Ak,η,Z      =f                                        (4.1)
+                                                     ∂n
+
+                                                   12
+where the integral operator Ak,η,Z is defined by
+                                                    
+                                            1      ′
+                         Ak,η,Z = (Z · n)     I + Dk + Z · ∇Γ Sk − iηSk ,                          (4.2)
+                                            2
+and the known function f is defined in terms of uI by
+                                         f = Z · ∇uI − iηuI .
+Proof. Green’s integral representation (1.4) holds, e.g. by combining Theorems 9.6 and 7.15 of
+[43]. Apply the Dirichlet and Neumann traces on Ωe , γ and ∂n respectively, use the standard jump
+relations for the single layer potential Sk , and rearrange the resulting equations to yield the integral
+equations (1.5) and (1.6). Take the surface gradient of (1.5) (valid since Sk : L2 (Γ) → H 1 (Γ) and
+∂u/∂n ∈ L2 (Γ) by Theorem 3.2) to obtain
+                                              ∂u
+                                          ∇Γ Sk  = ∇Γ uI .
+                                              ∂n
+Equation (4.2) follows by taking the scalar product of this last equation with Z, adding (Z · n)
+times by (1.6), and subtracting iη times (1.5).
+Theorem 4.2 If Γ is Lipschitz, then Ak,η,Z is a bounded operator on L2 (Γ) and, for every k0 > 0,
+                                                             
+                                            (d−1)/2      kηk∞
+                              kAk,η,Z k . k          1+                                     (4.3)
+                                                           k
+for all k ≥ k0 , where k.k denotes the L2 (Γ) norm, and the notation D . E means D ≤ c E where
+c is independent of k and η.
+Proof. The mapping property of Ak,η,Z follows from mapping properties of Sk , D′ , and ∇Γ Sk . The
+bounds
+                             kSk k . k (d−3)/2 , kDk′ k . k (d−1)/2                           (4.4)
+are proved using the Riesz-Thorin interpolation theorem in [19]. Mimicking the proof of the bound
+for kDk′ k it is straightforward to obtain
+                                         k∇Γ Sk k . k (d−1)/2 .                                    (4.5)
+The bound (4.3) then follows via the triangle inequality.
+   The standard combined potential operator Ak,η is equal to the operator Ak,η,Z (4.2) with Z = n.
+The star-combined operator Ak (1.15) is equal to Ak,η,Z with Z = x and the particular choice of
+η given by (1.16), and thus the integral equation (4.1) reduces to (1.18) in this case.
+
+4.2    Coercivity of the star-combined operator
+In this section we prove the main theorem, Theorem 1.1, which we restate here in slightly more
+detail.
+Assumption 4.3 (Γ Lipschitz and star-shaped) Let S d−1 := {x ∈ Rd : |x| = 1}. For some
+f ∈ C 0,1 (S d−1 , R) with f− := minx̂∈S d−1 f (x̂) > 0, we have
+                                       Γ = {f (x̂)x̂ : x̂ ∈ S d−1 }.
+Recall that f ∈ C 0,1 (S d−1 , R) means that there exists L > 0 such that
+                                       |f (x̂) − f (ŷ)| ≤ L|x̂ − ŷ|
+               d−1
+for all x̂, ŷ ∈ S , and that, by Rademacher’s theorem, f is differentiable a.e. with ∇S d−1 f ∈ L∞
+where ∇S d−1 is the surface gradient on S d−1 . The unit outward normal and the surface measure
+on Γ are given by
+                                                  f (x̂)x̂ − ∇S d−1 f (x̂)
+                             n(x) = nΓ (x) := p
+                                                 (f (x̂))2 + |∇S d−1 f (x̂)|2
+and                                           p
+                         dsΓ (x) = (f (x̂))d−2 (f (x̂))2 + |∇S d−1 f (x̂)|2 ds(x̂)
+where ds(x̂) is the surface measure on S d−1 .
+
+                                                    13
+Theorem 4.4 (Coercivity for star-shaped Lipschitz domains) Suppose that Γ := ∂Ωi sat-
+isfies Assumption 4.3. Then, for all φ ∈ L2 (Γ),
+                                      ℜ(Ak φ, φ)L2 (Γ) ≥ γkφk2L2 (Γ)
+where the star-combined operator Ak is given by (1.15) and the coercivity constant γ is given by
+                                           1
+                                      γ=     ess inf (x · n(x)) > 0.                             (4.6)
+                                           2 x∈Γ
+A lower bound on γ in terms of the function f defining Γ is given by
+                                                 f2
+                                            γ≥ q −
+                                                       2
+                                              2 L 2 + f+
+
+where f+ := maxx̂∈S f (x̂), and both f− and L are defined in terms of f in Assumption 4.3.
+Coercivity of Ak implies that Ak is invertible, and thus the solution of the integral equation (1.18)
+is unique. Theorem 4.4 will follow immediately from the following key lemma:
+Lemma 4.5 Suppose that Γ satisfies Assumption 4.3. Then for all φ ∈ L2 (Γ)
+              Z                                               
+                          ′                          d−1
+            ℜ      x · n Dk φ + x · ∇Γ Sk φ + −ikr +         Sk φ φ̄ ds ≥ 0.                     (4.7)
+               Γ                                       2
+Remark 4.6 The inequality (4.7) actually holds when Γ is Lipschitz, not just star-shaped. How-
+ever we will only need it for the case when Assumption 4.3 holds, and this assumption also min-
+imises technicalities in the proof.
+Proof of Theorem 4.4. By Lemma 4.5, using equations (1.15), (1.16), and (4.6),
+                                           Z
+                                         1
+                       ℜ(Ak φ, φ)L2 (Γ) ≥ ℜ (x · n)|φ|2 ds ≥ γkφk2L2 (Γ) .
+                                         2  Γ
+
+The lower bound for the coercivity constant γ in (1.17) follows from the definition of the normal
+vector n in Assumption 4.3.
+   It now remains to prove Lemma 4.5.                             R
+Proof of Lemma 4.5. Our strategy is to mimic the proof of ℜ(−i Γ Sk φ φ̄ds) ≥ 0 discussed in §1.3
+with Green’s identity replaced by the Morawetz-Ludwig identity. That is, apply the identity (2.15)
+with v replaced by u = Sk φ with φ ∈ L2 (Γ), and D first equal to Ωi , and then equal to Ωe ∩ BR (0).
+This formally results in
+                                      Z           Z
+                                                                                   
+                                          Q− ds =      |∇u|2 − |ur |2 + |ur − iku|2 dx,        (4.8a)
+                                        Γ          Ωi
+               Z           Z               Z
+                                                                                   
+             − Q+ ds +            QR ds =              |∇u|2 − |ur |2 + |ur − iku|2 dx,       (4.8b)
+                 Γ          ∂BR (0)            Ωe ∩BR (0)
+
+where                                 
+                                  ∂u±
+                 Q± (x) = 2ℜ rMu±        + (k 2 |u± |2 − |∇u± |2 )(x · n), x ∈ Γ,
+                                   ∂n
+                                      
+                   QR (x) = 2ℜ RMu ur + (k 2 |u|2 − |∇u|2 )R, x ∈ ∂BR (0).
+and the subscripts ± denote limits on Γ from Ωe and Ωi respectively. However, u does not
+satisfy the conditions of Lemma 2.5 since it is only in C 2 (Ωi ) and not necessarily in C 2 (Ωi ) (and
+similarly for Ωe ). A careful limiting argument, making explicit use of Lipschitz domain results
+from harmonic analysis, shows that nevertheless the equations (4.8) do hold, with u± , ∇u± given
+almost everywhere on Γ by
+                           u± (x) = Sk φ(x),                                                    (4.9a)
+                                                 
+                                             1  ′
+                          ∇u± (x) = n(x) ∓ I + Dk φ(x) + ∇Γ Sk φ(x).                            (4.9b)
+                                             2
+
+
+                                                   14
+We postpone this argument, proceed with the proof, and then return to it at the end.
+  Adding (4.8a) and (4.8b) yields
+       Z                 Z                Z
+                                                                              
+         (Q− − Q+ ) ds +          QR ds =         |∇u|2 − |ur |2 + |ur − iku|2 dx.                 (4.10)
+          Γ                     ∂BR (0)                BR (0)
+
+Note that, using the definition of Mu (2.14) and the fact that, on Γ, r(ur )± = (x·n) ∂u  ±
+                                                                                         ∂n +x·∇Γ u± ,
+                     2                                            
+                ∂u±                   ∂u±            d−1         ∂u±
+Q± = (x · n)           + 2ℜ x · ∇Γ u±     + ikr +            u±        + (k 2 |u± |2 − |∇Γ u± |2 )(x · n).
+                 ∂n                    ∂n              2          ∂n
+                                                                                                   (4.11)
+Now let R → ∞ in (4.10).R Since u is a solution of the Helmholtz equation in Ωe satisfying the
+radiation condition (1.3), ∂BR (0) QR ds → 0 as R → ∞ by Lemma 2.4, and the volume integral
+over BR (0) tends to the integral over Rd . Next, combine the expression (4.11) for Q± with the
+expressions (4.9) for u± and ∇u± (noting that (4.9b) implies ∇Γ u is continuous across Γ) and
+substitute into equation (4.10) to obtain
+   Z "                  2         2
+                                    !                                                 
+                   ∂u−       ∂u+                                 d−1            ∂u−     ∂u+
+        (x · n)           −           +2ℜ    x · ∇Γ u + ikr +           u            −             ds
+    Γ               ∂n        ∂n                                   2             ∂n      ∂n
+                                        Z
+                                                                        
+                                      =     |∇u|2 − |ur |2 + |ur − iku|2 dx.                       (4.12)
+                                                Rd
+
+Finally, note that (4.9b) implies that
+                                     ∂u−       ∂u+
+                                         (x) −     (x) = φ(x),           x ∈ Γ,                    (4.13)
+                                      ∂n        ∂n
+and
+                                ∂u−       ∂u+
+                                    (x) +     (x) = 2Dk′ φ(x),             x ∈ Γ,
+                                 ∂n        ∂n
+so that
+                                                 "                                      #
+                     2               2
+           ∂u−             ∂u+                        ∂u−       ∂u+       ∂u−       ∂u+
+               (x)       −     (x)         = ℜ            (x) +     (x)       (x) −     (x)
+            ∂n              ∂n                         ∂n        ∂n        ∂n        ∂n
+                                           = 2ℜ(Dk′ φ(x)φ̄(x)),         x ∈ Γ.                     (4.14)
+Substitute (4.13) and (4.14) into (4.12), and note that the right hand side of (4.12) is positive, to
+obtain (4.7).
+    We now need to justify the claim made earlier that (4.8) holds with u± , ∇u± given by (4.9).
+Consider (4.8a). The standard strategy for proving an identity involving the single layer potential
+such as this is to approximate Ωi by a sequence of domains inside Ωi , apply the identity in each
+of these domains, and then take the limit. In the general Lipschitz case, both a sequence of
+approximating domains and the limiting process are described in [60, Theorem 1.12, Remark 1.14].
+Since we are dealing with a star-shaped domain a convenient sequence is given by
+                                         Ωt = tΩi ,   t ∈ (0, 1),     t → 1− .
+In order to justify the limiting process we need the following two facts, consequences of the famous
+results about the single layer potential on Lipschitz domains [48], [60] (see Remark 4.7 below): if
+u = Sk φ for φ ∈ L2 (Γ) with Γ satisfying Assumption 4.3 and x ∈ Γ then
+   1. the limits
+                                              lim u(tx) and lim− ∇u(tx)
+                                             t→1−               t→1
+      exist for almost every x ∈ Γ and are given by the right hand sides of (4.9).
+   2. u∗ and (∇u)∗ ∈ L2 (Γ) where u∗ is defined by
+                                                 u∗ (x) = sup |u(tx)|,
+                                                           0<t<1
+                ∗
+      and (∇u) is defined similarly.
+
+                                                         15
+To obtain (4.8a) apply Lemma 2.5 with v = u and D = tΩi , for t ∈ (0, 1); this is allowed since
+u ∈ C 2 (Ωi ). Note that the volume term in (2.15) involving Lu is zero as u is a solution of the
+Helmholtz equation. The integrals over ∂(tΩi ) are of the following form
+                           Z
+                                                            
+                                 Q u(x), ∇u(x), n∂(tΩi ) (x) ds∂(tΩi ) (x)
+                            ∂(tΩi )
+
+where Q is a continuous function which is quadratic in the first two variables. Making the change
+of variable x = ty, y ∈ Γ, this becomes
+                                    Z
+                                                            
+                                td−1 Q u(ty), ∇u(ty), nΓ (y) dsΓ (y)
+                                      Γ
+
+where we have used the fact that n∂(tΩi ) (x) = nΓ (y). This expression tends to
+                              Z
+                                                            
+                                 Q u− (y), ∇u− (y), nΓ (y) dsΓ (y),
+                                  Γ
+
+where u− , ∇u− are given by (4.9), as t → 1− by the dominated convergence theorem. Indeed,
+the integrand converges pointwise almost everywhere due to point 1 above, and the integral is
+dominated by a multiple of ku∗ k2L2 (Γ) + k∇u∗ k2L2 (Γ) which is finite due to point 2. The equation
+(4.8b) follows in an almost identical way.
+
+Remark 4.7 (The single layer potential on Lipschitz domains) This material is summarised
+in e.g. [38, Chapter 2 §2], [60], with a particularly accessible account found in [48, Chapter 15].
+Given a Lipschitz domain D, a key concept in formulating boundary conditions for potential prob-
+lems with L2 boundary data is the notion of non-tangential limit. This is defined by assigning to
+every point x ∈ ∂D a “non-tangential approach cone”, Θ(x). The important point about these
+cones is that if y ∈ Θ(x), then there exists an α > 1 such that |y − x| ≤ α dist(y, ∂D). Thus when y
+tends to x whilst remaining in Θ(x), y is “relatively far” from the other points on ∂D. If u = Sk φ
+then the non-tangential limits of u and ∇u exist almost everywhere on ∂D and are given by the
+right hand sides of the expressions (4.9), and the “non-tangential maximal functions” of u and ∇u,
+defined as the supremums in the approach cone of |u| and |∇u| respectively, are in L2 (Γ). Thus,
+the statements 1 and 2 in the proof of Lemma 4.5 follow from these results since for any L∗ > L,
+and given x ∈ Γ, there exists a neighbourhood of x such that the surface Γ in this neighbourhood is
+the graph of a Lipschitz function with Lipschitz constant L∗ where the vertical co-ordinate lies in
+the direction of x̂; thus the limit tx → x is contained inside the approach cone. (Strictly speaking
+the references cited above contain these results only for the Laplace case, but the results are in fact
+true for the Helmholtz case as well. For a little more detail on this see [59].)
+
+Corollary 4.8 (Coercivity for circle (d = 2) and sphere (d = 3)) Let Γ = S d−1 , that is f ≡
+1 in Assumption 4.3. Then the standard combined potential operator Ak,η given by (1.10) is coercive
+uniformly in k, that is
+                                                       1
+                                  ℜ(Ak,η φ, φ)L2 (Γ) ≥ kφk2L2 (Γ)
+                                                       2
+for all k > 0 if
+                                                   d−1
+                                           η=k+          i.                                  (4.15)
+                                                     2
+If the choice η = k is made then given δ > 0 there exists k0 such that
+                                                    
+                                               1
+                        ℜ(Ak,k φ, φ)L2 (Γ) ≥     − δ kφk2L2 (Γ) , ∀k ≥ k0 ,                  (4.16)
+                                               2
+i.e. coercivity holds with any constant less than 1/2 for large enough k.
+
+Proof. The first part follows immediately from the fact that on the unit circle and sphere the
+star-combined potential operator Ak is the standard one Ak,η with η given by (4.15). The second
+part (when η = k) follows from the first if we can show that
+
+                                          kSk k → 0 as k → ∞.
+
+                                                  16
+When d = 2 this follows from the bound given by (4.4), however when d = 3 this is too crude and
+we must use the bound
+                                   kSk k . k −2/3 , ∀k > 0,                               (4.17)
+obtained in [7] via the explicit expressions for the eigenvalues of Sk .
+
+Remark 4.9 (Comparison of the different proofs of coercivity for the circle and sphere)
+For smooth domains the coercivity result of Theorem 4.4 does not require any of the deep harmonic
+analysis results of Remark 4.7. Thus, Corollary 4.8 gives a much simpler proof of coercivity for the
+circle and sphere than the proof by Fourier analysis given in [28] (although this latter proof shows
+that δ can be taken to be zero in (4.16)). Note that the proof in Corollary 4.8 for the sphere does
+require one result obtained by Fourier analysis, namely the bound (4.17), however this upper bound
+is much easier to prove than the lower bound required for coercivity itself.
+
+4.3    Implementing the star-combined operator
+In this section we show that implementing the Galerkin approximation of the new star-combined
+operator (1.15) is in principle no more difficult than implementing the standard combined potential
+operator (1.10). We present this just for three dimensions; the demonstration for two dimensions
+is even simpler.
+    Comparing the star-combined operator with the standard one, the only new term is the one
+involving the surface gradient of the single layer potential, namely x.∇Γ Sk . The Galerkin approx-
+imation of this operator requires computing surface integrals of the form
+                    Z                               Z
+                       x.∇Γ (Sk φ) ψ(x) ds(x) =       (ψ(x)x) . ∇Γ (Sk φ)(x) ds(x)           (4.18)
+                     Γ                              Γ
+
+where φ and ψ belong to the approximation space SN used in the method.
+    The integration by parts formula which we shall give in Proposition 4.11 below shows that
+integrals of the form (4.18) are easily computable in terms of integrals of certain derivatives of ψ
+and values (but not derivatives) of Sk φ.
+    We first set up some notation: Consider a surface patch Γ0 ⊂ Γ (not necessarily all of Γ) which
+is parametrised by a Lipschitz map η : Γ  b 0 → Γ0 , where Γ
+                                                           b 0 ⊂ R2 is a reference plane polygonal
+domain. For x      b 0
+              b ∈ Γ , η is given by                     
+                                                     x
+                                                     b
+                                          η(bx) =
+                                                    ξ(b
+                                                      x)
+                                                                                           b 0 is a unit
+where ξ : R2 → R is a Lipschitz function, see e.g. [43, 12]. (A typical situation is where Γ
+planar triangle or a square.) Note that since ξ is Lipschitz its gradient exists almost everywhere
+on Γ, and hence so does the gradient of η. All expressions below involving derivatives of η are to
+be understood as holding almost everywhere on Γ    c0 . A point x ∈ Γ0 then corresponds to x     b∈Γ b0
+                                                               0
+via x = η(bx). The map η provides a parametrization of Γ such that the columns of the 3 × 2
+Jacobian matrix                                                 
+                                               ∂η        ∂η
+                                   J(b
+                                     x) =          (b
+                                                    x) ,     (b
+                                                              x)
+                                               ∂b
+                                                x1       ∂b
+                                                          x2
+are linearly independent and form a basis for the tangent plane at x = η(b
+                                                                         x). The unit normal n(x)
+is orthogonal to this plane at x = η(b
+                                     x). The Gram determinant of η is defined as
+
+                         g(b           x))1/2
+                           x) = (det G(b         where G(b      x)T J(b
+                                                         x) = J(b     x) .
+
+Definition 4.10 (The surface gradient ∇Γ ) On the patch Γ0 defined above, the surface gradi-
+ent operator ∇Γ is defined by
+
+                              (∇Γ v)(x) = J(b
+                                            x)G(b    b v (b
+                                                x)−1 ∇b   x),     x c0 ,
+                                                                  b∈Γ                            (4.19)
+
+where vb(b
+         x) := v(η(b       b denotes the (two dimensional) gradient with respect to the vector x
+                   x)) and ∇                                                                   b.
+
+
+
+
+                                                  17
+This is a standard formula for the surface gradient in terms of the parametrization η and coincides
+with those given for general Lipschitz domains in [12, Definition 3.1] and [60, Definition 1.9] and
+for smooth domains in [49, §3.4] [25, §2.1]. (See [55, §2.5.6] for an alternative point of view.) To
+see that the property (3.1) holds, let w be C 1 in a neighbourhood of Γ0 . The chain rule implies
+that
+                              b w(b
+                              ∇ b x) = J(b  x)T (∇w)(η(b x )) x b∈Γ b0 .
+
+This expression can be used to resolve ∇w(η(bx)) in terms of the basis
+                                                           
+                                      ∂η(b
+                                         x) ∂η(bx)
+                                           ,       , n(η(b
+                                                         x))
+                                       ∂b
+                                        x1    ∂b
+                                               x2
+to obtain
+                                                b w(b                ∂w
+                             ∇w(x) = J(b   x)−1 ∇
+                                       x)G(b      b x) +                (x)n(x)
+                                                                     ∂n
+which is equal to (3.1) using the definition (4.19).
+   Any vector field w : Γ0 → R3 can be resolved in the tangent and normal directions via the
+formula
+                        w(x) = w(η(b  x)) = J(b  x)b
+                                                   ω (b
+                                                      x) + (w(x).n(x))n(x),
+for some field ω
+               b:Γb 0 → R2 . Since ∇Γ v is in the tangent plane (by (4.19)), we have
+                                                           
+                w(x).∇Γ v(x) = ω  b (b
+                                     x). J(bx)T J(b   x)−1 ∇b
+                                                  x)G(b      b v (b
+                                                                  x) = ω
+                                                                       b (b  b v (b
+                                                                          x).∇b   x) .                     (4.20)
+
+    We now derive the integration by parts formula for dealing with integrals of the form (4.18).
+For simplicity we will assume that ξ (and hence also η) is C 2 , as is the case in many applications.
+Note that this does not imply that Γ has to be globally smooth; Γ could be a Lipschitz polyhedron,
+for example, but the edges of the polyhedron are required to coincide with element edges. This
+assumption avoids difficulties in taking the derivative of the Gram determinant g(b     x).
+    The formula obtained is given on the reference domain Γb 0 , since this is where practical boundary
+integral computation would be done.
+
+Proposition 4.11 Suppose w ∈ (C 1 (Γ0 ))3 and v ∈ C 1 (Γ0 ). Then
+  Z                      Z                                       Z
+    w(x).∇Γ v(x)ds(x) =       g(bx) (b
+                                     ω (bx).b
+                                            ν (b
+                                               x)) vb(b     x) −
+                                                      x) dγ(b                  b [g(b
+                                                                               ∇.   x)b
+                                                                                      ω (b
+                                                                                         x)] vb(b
+                                                                                                x) dx̂ ,
+      Γ0                            ∂ Γ̂0                                 Γ0
+
+where νb(b                             b 0 at x
+         x) is the outward normal from Γ      b ∈ ∂ Γ̂0 .
+
+Proof. By (4.20), we have
+                    Z                         Z
+                       (w(x).∇Γ v(x)) ds(x) =   (b
+                                                 ω (b  b v (b
+                                                    x).∇b   x)) g(b
+                                                                  x) ds(b
+                                                                        x)
+                       Γ0                                  b0
+                                                           Γ
+
+and the result follows from the divergence theorem on Γ   b 0 . Note that all the integrals make sense
+classically because of the assumed smoothness of w, v and η, η −1 .
+    Finally we note that if Proposition 4.11 is used to compute the integral (4.18) with φ supported
+on Γ0 then the functions vb and ωb are given by
+
+                                              vb(b
+                                                 x) = (Sk φ)(η(b
+                                                               x))
+
+and
+
+                            ω
+                            b (b
+                               x)      =    G(bx)−1 J(b
+                                                      x)T (b
+                                                           xψ(bx))
+                                                                            
+                                                     −1    (∂η(b
+                                                               x)/∂b
+                                                                   x1 ).η(b
+                                                                          x)
+                                       =    ψ(b
+                                              x) G(b
+                                                   x)                          .
+                                                           (∂η(b
+                                                               x)/∂b
+                                                                   x2 ).η(b
+                                                                          x)
+
+In the high frequency case, the resulting integrals will be highly oscillatory. The efficient calculation
+of these type of integrals is an active area of research (see e.g. [10], [36], [29] and the references
+therein).
+
+                                                      18
+5    Concluding remarks
+One of the attractions of the coercivity result of Theorem 1.1 is that it proves that if the new
+integral equation (1.18) is solved by any Galerkin method, then the error estimate (1.11) holds.
+Moreover, it follows from Theorems 1.1 and 4.2 and the expression (1.19) that given k0 > 0, the
+constant C in the estimate (1.11) satisfies
+
+                                          C ≤ C0 k (d−1)/2 ,                                     (5.1)
+
+for all k ≥ k0 , where C0 is independent of k. In particular, this result applies to the non-standard
+Galerkin methods of [28] and [20], for high frequency scattering by smooth convex two-dimensional
+obstacles and convex polygons respectively (if the star-combined formulation (1.18) is used instead
+of the standard combined potential formulation (1.9)).
+    The method of [28] designs a k-dependent approximation space, SN,k , based on knowledge
+of the high frequency asymptotics (e.g. [47]), for scattering by a smooth convex obstacle in two
+dimensions. The space SN,k approximates v := ∂u/∂n on Γ as an oscillatory factor multiplied by
+a polynomial of degree N in the illuminated zone and in the two shadow boundary zones; and
+is designed so that the best approximation error inf φN ∈SN,k kv − φN kL2 (Γ) grows slowly with k
+for fixed N . If the method is implemented using the star-combined formulation (1.18), then the
+estimate (1.11), with C given by the right hand side of (5.1), combined with the bound on the
+best approximation error from [28] yields the following theorem:
+
+Theorem 5.1 (k-explicit quasi-optimality for the method of [28]) Let N denote the degree
+of the polynomials used in each of the three zones (so N is proportional to the total number of de-
+grees of freedom of the method), and let p be an integer with 6 ≤ p ≤ N + 1. Then for every k0 > 0
+there exist δ, C1 , and Cp all greater than zero such that
+                                                  (       p                )
+                      kv − vN kL2 (Γ)        1/18    k 1/9       4/9       δ
+                                      ≤ Cp k                  + k exp(−C1 k ) ,               (5.2)
+                            k                         N
+
+for all k ≥ k0 , where Cp only depends on p and Γ, and δ and C1 only depend on Γ.
+
+    Since kvkL2 (Γ) is proportional to k as k increases, the left hand side of (5.2) measures the
+relative error. This bound shows that the number of degrees of freedom only needs to grow slighter
+faster than k 1/9 in order to maintain accuracy as k → ∞; this is to be contrasted with the linear
+growth required in conventional boundary element methods in two dimensions as proved in [42].
+Preliminary results on implementing the star-combined formulation show that this property is
+realised in practice [39].
+    The method of [20], which concerns high frequency scattering by convex polygons, is slightly
+more complicated to explain. However similarly, if this method is implemented using the star-
+combined formulation, then combining (1.11) and (5.1) with results about the best approximation
+error in [20] proves k-explicit quasi-optimality of the method. In this case, the number of degrees of
+freedom only needs to grow like (log k)3/2 in order to maintain accuracy as k → ∞. This rigorous
+convergence analysis has been made possible by the coercivity result of this paper.
+    Finally we note that the proof of Theorem 1.1 required only the most basic Morawetz-type
+identity for the Helmholtz equation from [52]. The application of more sophisticated identities,
+such as those appearing in [51] and [53], to these type of problems (in particular for more general
+“non-trapping” scattering geometries) is underway.
+
+
+Acknowledgements
+The authors thank Vassilii Babich (Steklov Institute, St. Petersburg), Ilia Kamotski (University of
+Bath), and Vladimir Maz’ya (Universities of Liverpool and Linköping) for helpful discussions and
+comments. E.A.S., I.G.G., and V.P.S. are supported by the UK Engineering and Physical Sciences
+Research Council grant EP/F06795X/1, and S.N.C.W. is supported by the grant EP/F067798/1.
+
+
+
+                                                 19
+References
+ [1] T. Abboud, J. C. Nédélec, and B. Zhou. Méthode des équations intégrales pour les hautes
+     fréquences. Comptes rendus de l’Académie des sciences. Série 1, Mathématique, 318(2):165–
+     170, 1994.
+ [2] S. Amini. On the choice of the coupling parameter in boundary integral formulations of the
+     exterior acoustic problem. Applicable analysis, 35(1-4):75–92, 1990.
+ [3] S. Amini. Boundary integral solution of the exterior acoustic problem. Computational Me-
+     chanics, 13:2–11, 1993.
+ [4] K. E. Atkinson. The numerical solution of integral equations of the second kind. Cambridge
+     Monographs on Applied and Computational Mathematics, 1997.
+ [5] V. M. Babich and V. S. Buldyrev. Asymptotic Methods in Short-Wavelength Diffraction
+     Theory, 2008.
+
+ [6] V.M. Babich, B.A. Dement’ev, D.B. Samokish, and V.P. Smyshlyaev. On Evaluation of the
+     Diffraction Coefficients for Arbitrary” Nonsingular” Directions of a Smooth Convex Cone.
+     SIAM Journal on Applied Mathematics, 60:536–573, 2000.
+ [7] L. Banjai and S. Sauter. A refined Galerkin error and stability analysis for highly indefinite
+     variational problems. SIAM Journal on Numerical Analysis, 45(1):37–53, 2008.
+ [8] T. Betcke, S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and M. Lindner. Condition num-
+     ber estimates for combined potential boundary integral operators in acoustics and their bound-
+     ary element discretisation. Numerical Methods for Partial Differential Equations, 27(1):31–69,
+     2011.
+ [9] T. Betcke and E. A. Spence. Numerical estimation of coercivity constants for boundary
+     integral operators in acoustic scattering. submitted to SIAM Journal on Numerical Analysis,
+     2010.
+[10] O. P. Bruno, C. A. Geuzaine, J. A. Monro, and F. Reitich. Prescribed error tolerances within
+     fixed computational times for scattering problems of arbitrarily high frequency: the convex
+     case. Philosophical Transactions of the Royal Society of London. Series A: Mathematical,
+     Physical and Engineering Sciences, 362(1816):629, 2004.
+[11] O. P. Bruno and L. A. Kunyansky. Surface scattering in three dimensions: an accelerated
+     high-order solver. Proceedings of the Royal Society of London. Series A, Mathematical and
+     Physical Sciences, 457:2921–2934, 2001.
+[12] A. Buffa, M. Costabel, and D. Sheen. On traces for H (curl, Ω) in Lipschitz domains. Journal
+     of Mathematical Analysis and Applications, 276(2):845–867, 2002.
+[13] A. Buffa and R. Hiptmair. A coercive combined field integral equation for electromagnetic
+     scattering. SIAM Journal on Numerical Analysis, 42(2):621–640, 2005.
+[14] A. Buffa and R. Hiptmair. Regularized combined field integral equations. Numerische Math-
+     ematik, 100(1):1–19, 2005.
+[15] A. Buffa and S. Sauter. On the acoustic single layer potential: stabilization and Fourier
+     analysis. SIAM Journal on Scientific Computing, 28(5):1974–1999, 2007.
+[16] V. S. Buslaev. On the Short-Wave Asymptotic Limit in the Problem of Diffraction by Convex
+     Bodies. In Soviet Physics Doklady, volume 7, pages 685–687, 1963.
+[17] A. P. Calderón. Cauchy integrals on Lipschitz curves and related operators. Proceedings of
+     the National Academy of Sciences, 74(4):1324, 1977.
+
+
+
+
+                                                20
+[18] S. N. Chandler-Wilde and I. G. Graham. Boundary integral methods in high frequency scatter-
+     ing. In B. Engquist, A. Fokas, E. Hairer, and A. Iserles, editors, Highly Oscillatory Problems:
+     Computation, Theory and Applications. Cambridge University Press, 2009.
+[19] S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and M. Lindner. Condition number esti-
+     mates for combined potential boundary integral operators in acoustic scattering. Journal of
+     Integral Equations and Applications, 21(2):229–279, 2009.
+[20] S. N. Chandler-Wilde and S. Langdon. A Galerkin boundary element method for high fre-
+     quency scattering by convex polygons. SIAM Journal on Numerical Analysis, 45(2):610–640,
+     2007.
+[21] S. N. Chandler-Wilde and P. Monk. Wave-number-explicit bounds in time-harmonic scatter-
+     ing. SIAM Journal on Mathematical Analysis, 39(5):1428–1455, 2008.
+[22] J. Cheeger and M. Taylor. Diffraction by conical singularities. II. Communications on Pure
+     and Applied Mathematics, 35(4):487–529, 1982.
+[23] J. Cheeger and M. Taylor. On the diffraction of waves by conical singularities. I. Communi-
+     cations on Pure and Applied Mathematics, 35(3):275–331, 1982.
+[24] R. R. Coifman, A. McIntosh, and Y. Meyer. L’intégrale de Cauchy définit un opérateur borné
+     sur L2 pour les courbes lipschitziennes. Annals of Mathematics, 116(2):361–387, 1982.
+[25] D. L. Colton and R. Kress. Integral equation methods in scattering theory. John Wiley & Sons
+     Inc., New York, 1983.
+[26] P. Cummings and X. Feng. Sharp regularity coefficient estimates for complex-valued acoustic
+     and elastic Helmholtz equations. Mathematical Models and Methods in Applied Sciences,
+     16(1):139, 2006.
+[27] M. Dafermos and I. Rodnianski. The red-shift effect and radiation decay on black hole space-
+     times. Communications on Pure and Applied Mathematics, 62(7):859–919, 2009.
+[28] V. Domı́nguez, I. G. Graham, and V. P. Smyshlyaev. A hybrid numerical-asymptotic boundary
+     integral method for high-frequency acoustic scattering. Numerische Mathematik, 106(3):471–
+     510, 2007.
+[29] V. Domı́nguez, I. G. Graham, and V. P. Smyshlyaev. Stability and error estimates for Filon-
+     Clenshaw-Curtis rules for highly-oscillatory integrals. IMA Journal of Numerical Analysis, to
+     appear.
+[30] J. Elschner. The double layer potential operator over polyhedral domains I: Solvability in
+     weighted Sobolev spaces. Applicable Analysis, 45(1):117–134, 1992.
+[31] S. Engleder and O. Steinbach. Modified boundary integral formulations for the Helmholtz
+     equation. Journal of Mathematical Analysis and Applications, 331(1):396–407, 2007.
+[32] S. Engleder and O. Steinbach. Stabilized boundary element methods for exterior Helmholtz
+     problems. Numerische Mathematik, 110(2):145–160, 2008.
+[33] E. B. Fabes, M. Jodeit, and N. M. Riviere. Potential techniques for boundary value problems
+     on C 1 domains. Acta Mathematica, 141(1):165–186, 1978.
+[34] E. Giladi and J. B. Keller. A hybrid numerical asymptotic method for scattering problems.
+     Journal of Computational Physics, 174(1):226–247, 2001.
+[35] A. Hassell, T. Tao, and J. Wunsch. A Strichartz inequality for the Schrödinger equation on
+     nontrapping asymptotically conic manifolds. Communications in Partial Differential Equa-
+     tions, 30(1):157–205, 2005.
+
+
+
+
+                                                21
+[36] D. Huybrechs and S. Vandewalle. A sparse discretisation for integral equation formulations of
+     high frequency scattering problems. SIAM Journal on Scientific Computing, 29(6):2305–2328,
+     2007.
+[37] J. B. Keller. Geometrical theory of diffraction. Journal of the Optical Society of America,
+     52(2):116–130, 1962.
+[38] C. E. Kenig. Harmonic analysis techniques for second order elliptic boundary value problems.
+     American Mathematical Society, 1994.
+[39] T. Kim. Asymptotic and numerical methods in high frequency scattering. PhD thesis, Univer-
+     sity of Bath, in preparation.
+[40] R. Kress. Minimizing the condition number of boundary integral operators in acoustic and
+     electromagnetic scattering. The Quarterly Journal of Mechanics and Applied Mathematics,
+     38(2):323, 1985.
+[41] R. Kress and W. T. Spassov. On the condition number of boundary integral operators in
+     acoustic and electromagnetic scattering. Numerische Mathematik, 42:77–95, 1983.
+[42] M. Löhndorf and J. M. Melenk. Wavenumber-explicit hp-BEM for high frequency scattering.
+     ASC Report 02/2010, 2010.
+[43] W. C. H. McLean. Strongly elliptic systems and boundary integral equations. Cambridge
+     University Press, 2000.
+[44] J. M. Melenk. On generalized finite element methods. PhD thesis, The University of Maryland,
+     1995.
+[45] J. M. Melenk. Mapping properties of combined field Helmholtz boundary integral operators.
+     ASC Report 01/2010, 2010.
+[46] J. M. Melenk and S. Sauter. Wave-Number Explicit Convergence Analysis for Galerkin Dis-
+     cretizations of the Helmholtz Equation. SIAM Journal on Numerical Analysis, to appear,
+     2011.
+[47] R. B. Melrose and M. E. Taylor. Near peak scattering and the corrected Kirchhoff approxi-
+     mation for a convex obstacle. Advances in Mathematics, 55(3):242–315, 1985.
+[48] Y. Meyer and R. Coifman. Wavelets: Calderón-Zygmund and multilinear operators. Cam-
+     bridge University Press, 2000.
+[49] P. Monk. Finite element methods for Maxwell’s equations. Oxford University Press, 2003.
+[50] C. S. Morawetz. Time decay for the nonlinear Klein-Gordon equation. Proceedings of the
+     Royal Society of London. Series A, Mathematical and Physical Sciences, 306(1486):291–296,
+     1968.
+[51] C. S. Morawetz. Decay for solutions of the exterior problem for the wave equation. Commu-
+     nications on Pure and Applied Mathematics, 28(2):229–264, 1975.
+[52] C. S. Morawetz and D. Ludwig. An inequality for the reduced wave operator and the justifica-
+     tion of geometrical optics. Communications on Pure and Applied Mathematics, 21(2):187–203,
+     1968.
+[53] C. S. Morawetz, J. V. Ralston, and W. A. Strauss. Decay of solutions of the wave equation
+     outside nontrapping obstacles. Communications on Pure and Applied Mathematics, 30(4):447–
+     508, 1977.
+[54] J. Nečas. Les Méthodes directes en théorie des équations elliptiques. Masson, 1967.
+[55] J. C. Nédélec. Acoustic and electromagnetic equations: integral representations for harmonic
+     problems. Springer Verlag, 2001.
+
+                                                 22
+[56] L. E. Payne and H. F. Weinberger. New bounds for solutions of second order elliptic partial
+     differential equations. Pacific Jouranl of Mathematics, 8(3):551–573, 1958.
+[57] B. Perthame and L. Vega. Morrey-Campanato estimates for Helmholtz equations. Journal of
+     Functional Analysis, 164(2):340–355, 1999.
+[58] F. Rellich. Darstellung der Eigenwerte von ∆u+λu= 0 durch ein Randintegral. Mathematische
+     Zeitschrift, 46(1):635–636, 1940.
+[59] R. H. Torres and G. V. Welland. The Helmholtz equation and transmission problems with
+     Lipschitz interfaces. Indiana University Mathematics Journal, 42(4):1457–1486, 1993.
+[60] G. Verchota. Layer potentials and regularity for the Dirichlet problem for Laplace’s equation
+     in Lipschitz domains. Journal of Functional Analysis, 59(3):572–611, 1984.
+[61] W. L. Wendland. On the Double Layer Potential. Analysis, Partial Differential Equations
+     and Applications, pages 319–334, 2009.
+
+
+
+
+                                               23
+

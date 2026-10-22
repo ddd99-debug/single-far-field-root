@@ -1,0 +1,15 @@
+# sub5 — independent whole critical comparison audit
+
+Continue SAMEhome after completed477-line local-selector audit, fullyread bymain. Preserve allreports. FixedPROBLEM/GUIDANCE apply. Advice only; no nativegate orsourceedit. Mainhasassignedlocalcandidatewholeadoption/gatetoexistingmax; no longer auditthat unchangedcandidateunlessa concretequeryarises.
+
+Read ENTIRE744-line workers/max/drafts/W19_full_angle_outer_pole_transition.md,SHA826cad1a4f59bc5501d37bd6f2de779f339281257356035585ab3d9f2020af2a, ENTIRE208-line W19_author_audit.md,SHA99b31e21b64dd3a8d82d2834795e3fa49f695ff738737d4569edef572eaba807, full worker_report/max/20261021T190130Z.md andGM1dc84eca1fbc2b12. Bind repeatedbodiesexactly; authoraudit isnotindependentverification. This isone complete UNVERIFIED theorem.
+
+Question: does the wholeproof establish SAMEoncechosen459d small-delta roots, one t_lo,c,K0, 0<t_lo<tp<Tg<T_hi=(Tg+Tdelta)/2<Tdelta<lambda, and completeDeltaP(tN/L,a)>=c k²L N^-4I forALLselectedK>=K0,t∈[t_lo,T_hi],ALLangles? Independentcheck allcarryingstepsincludingfullinnerupper17, ENTIREnegativeouter23, endpointgaps30,growinganglenormalization31,andbothoriginalphaseGramarguments. Do not checkonlyboundedz orsubtracttwoindividuallowerbounds.
+
+Main architectural concern resolved onlyifwrittenestimatevalid: negativeouter cost is Cbad exp(2tN B+)N^-4(1+N|a.e|)^2, innercost CI exp(2tN M-)N^-4(1+N|a.e|). Claimednormalizedbadterms CIexp(-epsilon|z|)+Cbad(1+|z|/(tp/2))exp(-|z|) have NO residualK^P, hencehandle|z|->infinityslowerthanlogK. Auditcompletealgebraicactualsourceboundonnearnegativeendpoints includingallshadow, signednormalvanishing/projectedheightgeometry, actualendpointreversalCE², andalluniformconstants. FiniteouterpolepatchmustbepositiveBEFOREunsignedGram, chosenUbeforet_lo/K; originalchiandbackwarda=-dnotdiscarded. Entireinneractionmargin Tdelta-T_hi isstrict,usesbothpathswith209exactupper, notarbitraryfixedeta substitution.
+
+Accepted directsources459d exactbalancedgeometry/source,4a actualfiniteorders/logstrip/pole normalization,209 exact-actionfull-currentupper,51d completeunweightedsource/illuminatedGO. Readtheirprecisescopes andtargetedprimarysourceonlyifneeded. Native842nowacceptedseparateallangleSUBcriticaltheorem butauthorrebuiltitsneededpiecesanddoesnotuseitaspremise. Old7c30boundedZpoleproofattributionisnotaccepted. HelpereffectiveactiongeometryonlydefinesTg; ifothergeometryisusedtheproofmustpayitinternally. No globalcapL/lower/globalresidualorallweightsclaim.
+
+History: R009/R017 originalplane/sourcecovariance/fullsignedmatrix; C093–C095 actualsource/jointfixedconfiguration/strictmargin architecture preserved atreviewedscope. No3Dfactimport/historyreproof/physicalconstruction. Siblings: maxlocalwholegate,max2low-Airy,max3globalresidual,sub4finitephaseconsumer,sub2globalarchitecture. Do not duplicate them.
+
+Write literature/notes/full_angle_critical_complete_audit.md withcomplete reading/version/bindingledger, preciseerrorsorpassedmechanisms, scopeandfirstremainingconsumer. NoGM/factedits, computation,newactor,assignment,Goal/model/accountchangeorexternalmessage. Stopafterthisboundedwholeaudit.

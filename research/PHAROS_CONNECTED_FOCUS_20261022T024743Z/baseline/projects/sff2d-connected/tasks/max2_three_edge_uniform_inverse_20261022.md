@@ -1,0 +1,46 @@
+# max2 — C1 actual three-edge inverse at the corrected residual scale
+
+## Handoff and project picture
+
+PREPARED by main; effective only after individual assign/start at a genuinely released C1 share. Your latest completed worker_report/max2/20261022T005024Z.md (910 lines, SHA7bbc76dc85d25a46d5848147636b44b7dc238e1f02754c0bb08783e175956e1c) has now been read ENTIRELY by main, including the full accepted proof/verdict/release. It finished your original-plane/thickness theorem b878930cfbe3181a. Do not re-prove that unit or its predecessor7408 merely to obtain another fact. Read fixed PROBLEM/current GUIDANCE: fixed original k,d, coefficient-one p, full connected smooth 2D class/full complex far fields and authorized3C3U remain.
+
+The C1 share's whole exact grazing correction has now been accepted as9b5f259c2bbd5308 (no predecessors), source2dc2365a734e4bfb, actual correct verification510aaa588c287c85 at01:43:12UTC. Read its complete statement and carrying proof, which fixes the actual three-edge geometry, common trace space, normals, all finite currents and tails. Main has read its full statement/verdict and independently bound actual payload to native strings, but does not claim to have read every887 proof line. You own the new evidentiary inverse probe below, not a re-adoption of the accepted correction.
+
+## One precise question
+
+For the EXACT three-edge screens and compact angle/length ranges of native9b, prove a uniform physical outgoing supported-force inverse bound strong enough to make its newly corrected residual harmless. The preferred target is O(R); any rigorously proved fixed power O(R^beta) with beta<3/2 is sufficient and must retain the entire actual inverse and every source. State the exact force/output norms and exponent, all uniform parameters and domain conventions. The finite-R invertibility already accepted in9b is not this bound.
+
+In normalized k=1 coordinates, let T_R=[A,B] union(A+[0,L_minus R]e_minus) union(B+[0,L_plus R]e_plus), with A,B,e_minus,e_plus and theta in I_theta compactly contained in(pi/6,pi/3) EXACTLY as9b. The short edge has D~sqrtR; both outer legs have length~R. For fixed sufficiently large C<C', obtain an estimate of the form
+
+ ||u||_{H1(B_(C'R) minus T_R)} <= C_0 R^beta ||f||_{H^{-1}_comp(B_(CR) minus T_R)}
+
+for the full outgoing Friedrichs solution (Delta+1)u=f with zero trace on BOTH faces, finite-energy tips and common node compatibility. Define the supported negative norm through the legitimate zero-Dirichlet energy dual/common lift formulation, including any harmless fixed cutoffs needed by the theorem. Do not weaken to one source, a finite angular truncation, an unbounded smoothing assertion or a nonresonance hypothesis. An equivalent precise full inverse estimate is acceptable if its application to the native common H1 lift is actually proved.
+
+Then consume the accepted common lift bound for e_far+e_cl^(1)=O(R^-3/2 sqrtlogR) to show that their ACTUAL central Dirichlet response is o(1), preferably an explicit O(R^(beta-3/2)sqrtlogR), in every fixed central spatial derivative, full X_a/complex-ball norm and one rigid physical translation derivative. This consumer belongs inside the same complete unit. Keep the exact h_minus+h_plus tip response UNPAID unless you also genuinely establish it; its positive opposite-leg L2 mass cannot be discarded or included in the small residual. The source identity in9b, not a prescribed physical-optics current, must be the final interface.
+
+If the desired sub-3/2 power fails, give a checkable actual full-screen mechanism/quasimode that forces the worse growth and explains whether the accepted particular residual still avoids it. A failed black-box hypothesis is not by itself a counterexample. If unresolved, identify the exact nonroutine estimate and strongest valid intermediate statement without labeling a conditional inverse as proved.
+
+## Mechanism to test and distinction from C3
+
+This is a new two-scale FULL inverse probe after the accepted finite correction, not the short-edge fixed-time source-attachment repair. Test a cluster-scale nontrapping/conic inverse joined to the macro-scale free tips by a full resolvent gluing/Schur construction, or a direct full boundary-integral/energy method if it controls the actual domains better. Choose the best method after checking the exact ray geometry and primary hypotheses.
+
+The present C1 node fluid angles are 5pi/4-phi and5pi/4+phi, phi=theta/2, with complementary sectors retained. C3's different many-panel/right-angle connector has a genuine B-left->V-left->B-left geometric chain violating old BW no-three-cone. Do NOT transfer that failure or a successful compact-family theorem blindly: check every cone copy, reflection and repeated itinerary for THIS three-edge geometry. Nor does having non-right angles alone establish uniform escape or a uniform inverse as the two macro-scaled nodes approach. At cluster scale the legs become long, and the model's ends/domain must be proved compatible with the actual full finite screen. A uniform family with fixed cone separation is not the collapsing macro-family.
+
+If using gluing, write the complete forcing/error identity, the precise domain chains and actual small-error norm before taking a Neumann inverse. Count all returns across overlap interfaces, full two-dimensional free tails and both Cauchy components. A local spectral off-band gain is not whole late-time smoothing. The accepted three-symbol-derivative-loss transfer in9b is not automatically a contraction under arbitrarily many iterations; prove a closed functional space and losses if using it. No unsupported full resolvent smoothing: preserve the source logarithmic singularity and use only legitimate same-order mappings plus separately proved error gain.
+
+## Materials and historical de-duplication
+
+- Native9b5f259c2bbd5308: exact outgoing-symbol two-face transfer with N+3 source seminorms, all four correction tails, common H1 lift, residualO(R^-3/2sqrtlogR), central finite correctionO(R^-5/4), whole inverse identity and rigid translation/mode bounds. Full source files workers/max/drafts/C1_grazing_adoption/actual_submission.json, statement.md, proof.md; the new report will appear under worker_report/max. No uniform inverse is claimed there.
+- Native7408e92180c4a7e1: supported-force O(R) inverse and full compatible outgoing return for a DIFFERENT fixed two-arm geometry; your nativeb878930cfbe3181a adds its genuine original-plane/positive-thickness realization. Reuse proof techniques and correct domain chains only after proving new geometry hypotheses. Do not cite either as the desired three-edge bound.
+- literature/notes/grazing_cluster_whole_audit.md and workers/max4/drafts/C1_three_edge_two_scale_remainder.md: full actual tip mass, phase-specific correction and original exact residual. Native9b supersedes the author correction as a usable premise.
+- literature/notes/many_panel_actual_return_probe.md and short_edge_whole_audit.md: precise right-angle-chain and seam-domain failure boundaries, not predecessors for this proof. C3/xhigh alone repairs the full fixed-window actual attachment; no duplicate derivation or assumed success.
+- GM177dc9fc2d72c58b rejects arbitrary full resolvent domain gain; GM32a1e6d6f0e8fa78 rejects the infinite-half-line s_H+chi p shortcut. Retain full canonical chi_H U_H and actual sources.
+- Exact primary BW1209.4883v2/FW1411.6913v3/FHH1505.01043v1 files and read ledgers already in your C2 report; re-read only the needed complete hypotheses. A new resolvent-gluing theorem requires narrow primary literature reading and exact domain/source application, not a citation by title. Fixed physicalk is restored by the exact normalization in9b.
+
+Reviewed C093-C095 supplies the positive general local-input inverse, finite actual same-plane illumination and joint full-feedback/degree discipline. This unit advances the complete inverse needed by that physical architecture in2D, not the original two-wall root by itself. Keep all planarR001-R017 completed restrictions and positives. No entire-history reproof, 3D formulas/counterexamples as2D facts, modified incoming field or auxiliary-pressure example counted as C.
+
+## Siblings, delivery and resource boundary
+
+C2/sub2 studies a genuinely global nonnested connected original-source base; C3/xhigh repairs short-edge exact source attachment. U1/sub7 finite-order wall scope, U2/max4 full actual-source winding, U3/sub1 pair-source architecture remain distinct. Do not duplicate their work or create actors.
+
+No fact_submit in this assignment; main serializes the next complete gate separately. Produce one complete AUTHOR theorem/proof or precise failed-mechanism report, exact source/ref ledger and detailed self-audit, publish via native GM, then write your full timestamped report and end naturally. Do not fragment routine identities into submissions or continue to an unassigned successor. Mathematical computation only pharos compute DEFAULT, scripts/outputs under computation/, after a concrete framed need; no unbounded numerical scan. No other-project/worker-private reads, main/shared-store hand edits, model/account/Goal changes or outward messages/publication.

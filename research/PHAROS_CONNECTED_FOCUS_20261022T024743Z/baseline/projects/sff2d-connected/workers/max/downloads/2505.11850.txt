@@ -1,0 +1,1406 @@
+                                                          Identifying strictly convex obstacles from
+                                                                 backscattering far field data
+                                                                  Jialei Li∗,         Xiaodong Liu†,             Qingxiang Shi‡
+arXiv:2505.11850v2 [math.NA] 25 Dec 2025
+
+
+
+
+                                                                                             Abstract
+                                                       The recovery of anomalies from backscattering far field data is a long-standing open
+                                                   problem in inverse scattering theory. We make a first step in this direction by establishing the
+                                                   unique identifiability of strictly convex impenetrable obstacles from backscattering far field
+                                                   measurements. Specifically, we prove that both the boundary and the boundary conditions
+                                                   of the strictly convex obstacle are uniquely determined by the far field pattern measured in
+                                                   backscattering directions for all frequencies. The key tool is Majda’s asymptotic estimate
+                                                   of the far field patterns in the high-frequency regime. Furthermore, we introduce a fast and
+                                                   stable numerical algorithm for reconstructing the boundary and computing the boundary
+                                                   condition. A key feature of the algorithm is that the boundary condition can be computed
+                                                   even if the boundary is not known, and vice versa. Numerical experiments demonstrate the
+                                                   validity and robustness of the proposed algorithm.
+
+                                                      Keywords: inverse scattering; multi-frequency; sparse; backscattering; direct sampling
+                                                   method.
+
+                                                      AMS subject classifications: 35P25, 45Q05, 78A46
+
+
+                                           1       Introduction
+                                           Inverse obstacle scattering problems (ISPs) concern reconstructing unknown obstacles from mea-
+                                           surements of scattered fields resulting from incident waves. These problems are of paramount
+                                           importance in numerous applications, including radar, non-destructive testing, medical imaging,
+                                           geophysical prospecting, and remote sensing. Substantial theoretical and computational ad-
+                                           vances have been made in the past decades for solving time harmonic ISPs, as comprehensively
+                                           documented in the seminal monograph by Colton and Kress [13].
+                                               However, ISPs can not be considered completely solved, especially from a numerical point
+                                           of view, and remain the subject matter of much ongoing research. The fundamental difficulties
+                                           in solving ISPs originate from their nonlinearity and ill-posed nature, which present significant
+                                           challenges for numerical computations. In recent decades, non-iterative reconstruction methods
+                                               ∗
+                                                  School of Mathematical Sciences, University of Chinese Academy of Sciences, Beijing 100049, China, and
+                                           Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing 100190, China. Email:
+                                           lijialei21@mails.ucas.ac.cn
+                                                †
+                                                  Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing 100190, China. Email:
+                                           xdliu@amt.ac.cn
+                                                ‡
+                                                  Corresponding author. School of Mathematical Sciences, Dalian University of Technology, Dalian 116024,
+                                           China. Email: sqxsqx142857@126.com
+
+
+                                                                                                  1
+have drawn considerable research interest due to their computational efficiency and robustness,
+including the linear sampling method [12], the factorization method [22, 23], and more recently
+developed direct sampling methods [7, 21, 32, 33, 35, 43]. In particular, direct sampling methods
+inherit many advantages of the classical linear sampling method and factorization method, e.g.,
+they are independent of any a priori information on the geometry and physical properties of the
+unknown objects. Moreover, the major advantage of direct sampling methods is their compu-
+tational simplicity. Specifically, only the inner product of the measurement with some suitably
+chosen function is involved in the computation of the indicators of the direct sampling methods.
+This formulation renders the methods computationally efficient and remarkably stable against
+measurement noise.
+    A notable limitation of the sampling methods discussed above is their qualitative nature.
+While they can effectively provide an approximation of the locations and shapes of the objects,
+they generally cannot determine the physical properties. This shortcoming significantly restricts
+their applicability in many practical scenarios, such as geophysical prospecting, where precise
+determination of boundary conditions is often essential to identify the targets. In particular,
+the determination of the impedance parameter has been a central focus in inverse scattering
+research. To the best of our knowledge, it is always assumed that the boundary is known
+exactly to non-iteratively solve the impedance parameter via either moment equation methods
+[8, 10, 11] or probe-type methods [4, 5, 34]. The moment equation methods involve solving
+an integral equation of the first kind with noisy kernel and noisy right-hand sides. Therefore,
+such methods are highly unstable, particularly for variable impedance parameters. Probe-type
+methods offer a direct reconstruction formula for the impedance parameter at any boundary
+point but require measurements in all observation directions from all incident directions, which
+may be expensive in applications. For simultaneous reconstruction of both the boundary and the
+impedance parameter, we refer to gradient-based iterative methods, including the first regularized
+Newton method by Kress and Rundell [26] and more [19, 27, 29, 46].
+    The other limitation for direct sampling methods is that they are usually designed for the
+full aperture scenario. However, practical implementations often must deal with the more chal-
+lenging limited-aperture configuration and even backscattering data, i.e., one receiver and one
+transmitter with a fixed location are used to collect data. Currently, there is still a lack of global
+uniqueness results for inverse backscattering problems. For the case of Schördinger operator and
+acoustic medium, it is shown that the local uniqueness is valid in a dense subset of compactly
+supported smooth potential (or medium) [16, 17, 51]. However, the global uniqueness remains
+open, although researchers are making progress on this subject [28, 42, 44, 45]. For inverse obsta-
+cle backscattering problems, there are even fewer results due to the high nonlinearity. Kress and
+Rundell [25] proved the local uniqueness near the unit disk by analyzing the Fréchet derivatives.
+Based on the high-frequency asymptotics of the far field, Christiansen [9] proved that a strictly
+convex real-analytic obstacle with Dirichlet or Neumann boundary condition can be determined
+by the generalized backscattering data in two directions. Besides, Shin [47] showed that the
+radius of a sound-soft ball can be uniquely determined via phaseless backscattering data and
+proposed a frozen Newton method for numerically reconstructing convex objects. The numerical
+methods using the multi-frequency backscattering far field patterns date back to Bojarski [3] via
+physical optics approximation. The well-known Bojarski identity is proposed for reconstructing
+sound-soft or sound-hard obstacles. In a similar spirit, Arens, Ji, and Liu [1] developed a direct
+sampling method to reconstruct perfect conductors in the electromagnetic scattering context.
+
+
+
+                                                  2
+Numerical experiments indicate that the high-frequency requirement could be relaxed to a cer-
+tain extent, but a rigorous proof is not known. Additionally, there are some numerical results
+using backscattering aperture data. We refer to [14] and [15] for the linear sampling method and
+the direct sampling method, respectively, for limited-aperture single frequency "backscattering"
+data (in the sense that both the incident and observation directions are made on the same aper-
+ture). The size is well reconstructed, but the reconstruction is highly elongated down range. Li,
+Liu, and Wang [30, 31] developed a scheme for convex polygonal obstacles based on a certain
+local maximum behavior of high-frequency far field pattern in the backscattering aperture.
+     This paper introduces a novel approach to ISPs through the analysis of point-wise backscat-
+tering data. We show that both the boundary geometry and the physical property of a convex
+obstacle can be uniquely determined from the multi-frequency backscattering far field patterns.
+To the best of our knowledge, this is the first rigorous uniqueness result for identifying all the
+parameters of an obstacle from the backscattering far field patterns. Furthermore, we design an
+efficient and robust algorithm for identifying the obstacles, which is the first solution for the si-
+multaneous determination of both shape and impedance parameters from the backscattering far
+field data. In particular, we develop direct sampling methods that are capable of reconstructing
+the obstacle’s boundary independent of boundary conditions, and vice versa.
+     The remainder of this paper is structured as follows: Section 2 outlines the problem setup,
+while Section 3 presents the proof of uniqueness. Numerical algorithms based on this proof are
+introduced in Section 4, and numerical examples are provided in Section 5 to demonstrate the
+effectiveness of the proposed methods.
+
+
+2     Problem setting
+We begin with the formulation of the acoustic scattering problem. Let k = ω/c > 0 be the wave
+number of a time harmonic wave, where ω > 0 and c > 0 denote the frequency and sound speed,
+respectively. In the whole paper, we consider multiple frequencies in a bounded band, i.e.,
+
+                                          k ∈ (k− , k + ),
+
+with two positive wave numbers k− and k + . Furthermore, let the incident field uin be a plane
+wave of the form
+
+                           uin (x) = uin (x, θ, k) = eikx·θ ,   x ∈ Rn ,                        (2.1)
+
+where θ ∈ Sn−1 := {x ∈ Rn : |x| = 1} (n = 2, 3) denotes the direction of the incident wave.
+   The scattering of plane waves by impenetrable obstacle D involves finding the total field
+u = uin + us such that
+
+                                      ∆u + k 2 u = 0 in Rn \ D,                                 (2.2)
+                                            B(u) = 0 on ∂D,                                     (2.3)
+                                            s          
+                                       n−1   ∂u
+                                 lim r  2
+                                                      s
+                                                 − iku = 0,                                     (2.4)
+                              r:=|x|→∞       ∂r
+where B denotes one of the following three boundary conditions
+                                             ∂u                               ∂u
+    (1) B(u) := u on ∂D;       (2) B(u) :=        on ∂D;        (3) B(u) :=      + ikλu on ∂D
+                                             ∂ν                               ∂ν
+
+                                                   3
+corresponding the cases in which the scatterer D is sound-soft, sound-hard, and of impedance
+type, respectively. Here, ν is the unit outward normal on ∂D and λ ∈ L∞ (∂D), inf λ(x) > 0, is
+a positive real-value function on ∂D.
+    The well-posedness of the direct scattering problems (2.2)–(2.4) have been established and
+can be found in [13, 40]. Every radiating solution of the Helmholtz equation has the asymptotic
+behavior at infinity
+                              eikr
+                                                   
+                                     ∞                1
+                 s
+               u (x, θ, k) = n−1 u (x̂, θ, k) + O            as r := |x| → ∞,             (2.5)
+                             r 2                      r
+uniformly in all directions x̂ := x/|x| ∈ Sn−1 where the function u∞ (x̂, θ, k) defined on the unit
+sphere Sn−1 is known as the far field pattern of us with x̂ ∈ Sn−1 denoting the observation
+direction. For l ∈ Z+ ∪ {+∞}, define
+                              Θl := {θj |j = 1, 2, · · · , l} ⊂ Sn−1 .
+   In this paper, we consider the following two types of generalized backscattering direction
+configurations:
+    • A1 := {(x̂, θ) ∈ Sn−1 × Sn−1 | x̂ = Qθ, ∀θ ∈ Θl }. The first data set A1 corresponds to the
+      general backscattering experiment. Here, Q is a fixed rotation in Rn . In particular, the
+      data set A1 reduces to the classical backscattering experiment if Q = −I, where I is the
+      identity matrix. The two sensors serve as the source and the receiver. The measurements
+      are then taken by moving these two sensors around the scatterer simultaneously.
+               (1) S (2) S (3)
+    • A2 := A1       A1    A1 . The second data set A2 is a union of three generalized data sets
+        (j)
+      A1 , j = 1, 2, 3 with different rotations Qj and the same direction set Θl .
+   The inverse backscattering problem consists of the determination of the boundary ∂D and the
+boundary condition B from the far field patterns u∞ (x̂, θ, k) for all (x̂, θ) ∈ Aj with j = 1 or 2
+and all wave numbers k ∈ (k− , k + ).
+
+
+3     Uniqueness
+In this section, we use high-frequency expansion of the far field pattern to derive uniqueness
+results from multi-frequency data. First, we recall Majda’s asymptotics (Theorem 3.1) and
+extend it to the case of an impedance obstacle in R2 . We then prove our main results based on
+the high-frequency asymptotics.
+
+3.1    Asymptotics of far field patterns
+As shown in Figure 1, for any fixed (x̂, θ) ∈ Aj , j = 1, 2 satisfying x̂ ̸= θ, define the normal
+vector of the reflecting plane as
+                                                      θ − x̂
+                                       ϕ(x̂, θ) :=            .                               (3.6)
+                                                     |θ − x̂|
+For strictly convex obstacles, the Gauss map G : ∂D → S n−1 defined by G(y) = ν(y) is bijective.
+In this case, we denote G : Sn−1 × Sn−1 → ∂D by
+                              y + (x̂, θ) = G(x̂, θ) := G−1 (−ϕ(x̂, θ)) .                     (3.7)
+
+                                                     4
+    Figure 1: Physical optics diagram for incident direction θ and observation direction x̂.
+
+
+In other words, y + (x̂, θ) is the point at ∂D such that ν(y + (x̂, θ)) = −ϕ(x̂, θ). For clarity and
+brevity, we will simply denote them as ϕ and y + when the context is unambiguous.
+    A key tool of the uniqueness proof is stated in the following theorem on the high-frequency
+asymptotic behavior of far field patterns.
+
+Theorem 3.1. Suppose that D ⊂ Rn , n = 2, 3 is a smooth, strictly convex obstacle. Assume that
+any one of Dirichlet, Neumann, or impedance boundary conditions is satisfied on ∂D. Then, for
+any x̂ ̸= θ,                                                                   
+                                          +                                    1
+                      u∞ (x̂, θ, k) − eiky ·(x̂−θ) κ−1/2 (y + )Rλ (x̂, θ) = O     ,      (3.8)
+                                                                               k
+as k → ∞. Here, κ(y + ) > 0 is the Gauss curvature at y + and
+
+                                                  n−1         λ(y + ) + ϕ · x̂
+                           Rλ (x̂, θ) = −|x̂ − θ|− 2 ϕ · x̂
+                                                              λ(y + ) − ϕ · x̂
+
+is the reflection coefficient concerned with the boundary condition. For the Dirichlet and Neumann
+boundary conditions, we set λ = ∞ and 0, respectively.
+
+    Theorem 3.1 was established by Majda [39] except for the impedance obstacles in two di-
+mensions due to technical reasons. The results concerning such asymptotic expansion of the
+radiating solution of the Helmholtz equation can be traced back to Ludwig [38]. Majda [39]
+significantly extended these results through the construction of approximate solutions using the
+parametrix method developed by Taylor [50]. Majda specified the high-frequency asymptotics
+of the approximate solution, as well as the corresponding far field patterns, which is expected to
+dominate in (3.8).
+    When the discrepancy between the approximate and exact solutions becomes sufficiently
+small as k → ∞ (see [39, Lemma 2.2]), one can rigorously establish the asymptotic behavior of
+the true solution. Majda demonstrated this argument in the three-dimensional scenario in his
+work. For Dirichlet and Neumann boundary conditions in two dimensions, he referred to earlier
+results from Morawetz [41]. The remaining challenge lies in establishing the estimates for the
+impedance boundary condition in two-dimensional settings, which we formally state as follows.
+
+Lemma 3.2. Consider the two-dimensional case, where u is a radiating solution in the exterior
+of obstacle D with a Lipschitz boundary, subject to the impedance boundary condition ∂u/∂ν +
+ikλu = g. Then the following estimate holds:
+
+                                  ∥u∥L2 (BR \D) ≤ Ck α ∥g∥L2 (∂D) .
+
+                                                 5
+Here, BR is a disk of radius R centered at the origin such that D ⊂ BR , α > 0, and C is a
+constant depending on R, α, λ.
+   Spence [48] proved this result in 2014 when λ > 0 is a positive constant. Now we extend
+Spence’s work to establish Lemma 3.2.
+   The fundamental solution to the Helmholtz equation in two dimensions is given by
+                                              i (1)
+                                  Φk (x, y) := H0 (k|x − y|), x ̸= y,
+                                              4
+         (1)
+where H0 denotes the Hankel function of the first kind of order zero. For any integrable function
+ϕ ∈ L2 (∂D), we recall the acoustic single-layer potential Sk and acoustic double-layer potential
+Dk , which are defined respectively by
+                                Z
+                        Sk ϕ :=     Φk (x, y)ϕ(y)ds(y), x ∈ R2 \∂D,
+                                          ∂D
+
+and
+                                      Z
+                                         ∂Φk (x, y)
+                            Dk ϕ :=                 ϕ(y)ds(y) x ∈ R2 \∂D.
+                                      ∂D  ∂ν(y)
+We employ the notation a ≲ b if there is a constant C independent of k such that a ≤ Cb. Now
+we state two key lemmas that are essential for the proof of Lemma 3.2.
+Lemma 3.3. Let D be an obstacle with Lipschitz boundary. For any cutoff function χ ∈ Cc∞ (R2 ),
+given k0 > 0, the following estimates hold:
+                                                1                                        1
+                   ∥χSk ∥L2 (∂D)→L2 (R2 ) ≲ k − 2   and       ∥χDk ∥L2 (∂D)→L2 (R2 ) ≲ k 2       (3.9)
+
+for all k > k0 .
+   We refer the reader to either [6, Theorem 2.15 and Theorem 2.16] or [48, Lemma 4.3] for the
+proof. Note that the results in Lemma 3.3 are independent of the boundary conditions of the
+obstacle.
+Lemma 3.4. Let u ∈ Hloc  1 (R2 \D) be a radiating solution to the Helmholtz equation ∆u+k 2 u = 0
+
+in R2 \D subject to the impedance boundary condition
+                                               ∂u
+                                                  + ikλu = g
+                                               ∂ν
+where λ ∈ L∞ (∂D), inf λ > 0 and g ∈ L2 (∂D). Then we have the following estimates:
+                                  
+          ∂u                 sup λ                                  1
+                     ≤ 1+            ∥g∥L2 (∂D) and ∥u∥L2 (∂D) ≤         ∥g∥L2 (∂D)             (3.10)
+          ∂ν L2 (∂D)         inf λ                               k inf λ
+
+Proof. By Green’s identity, we obtain
+             Z
+         0=         u(∆ + k 2 )udy
+                    BR \D
+                                                          Z                   Z                 (3.11)
+                                                              ∂u                   ∂u
+               = k ∥u∥2L2 (B \D) − ∥∇u∥2L2 (B \D) +
+                    2
+                                                                 uds(y) −             uds(y).
+                                                          ∂BR ∂ν                ∂D ∂ν
+                            R                R
+
+
+
+                                                      6
+Taking the imaginary part of both sides and letting R → ∞, it turns out that
+                Z                         Z
+                    ∂u                          ∂u
+             Im        uds(y) = lim Im             uds(y) = k∥u∞ ∥2L2 (S 1 ) > 0             (3.12)
+                 ∂D ∂ν           R→∞       ∂BR  ∂ν
+
+by the radiation condition (2.4). Substituting the impedance boundary condition into (3.12), we
+get
+                             Z                          Z
+                         −k                 2
+                                  λ(y)|u(y)| ds(y) + Im    gu > 0.                       (3.13)
+                              ∂D                             ∂D
+
+Applying the Cauchy-Schwarz inequality, we obtain
+
+                           ∥g∥L2 (∂D) ∥u∥L2 (∂D) ≥ k inf λ∥u∥2L2 (∂D) ,                      (3.14)
+
+which proves the second inequality in (3.10). The first inequality follows directly from the
+boundary condition and the triangle inequality.
+
+   We are ready to prove Lemma 3.2.
+
+Proof of Lemma 3.2. By Green’s representation formula [13, Theorem 2.5], the solution u can
+be expressed as
+                                             ∂u
+                                u = −Sk         + Dk u, in R2 \D.
+                                             ∂ν
+Applying the operator norm estimates from Lemma 3.3 and the Cauchy data estimates from
+Lemma 3.4, we obtain the following estimate:
+
+                                             ∂u
+                     ∥u∥L2 (BR \D) ≤ Sk                    + ∥Dk u∥L2 (BR \D)
+                                             ∂ν L2 (BR \D)
+                                         1  ∂u              1
+                                   ≲ k− 2               + k 2 ∥u∥L2 (∂D)
+                                            ∂ν L2 (∂D)
+                                                          
+                                      − 12      sup λ + 1
+                                   ≤k        1+               ∥g∥L2 (∂D) .
+                                                   inf λ
+
+This completes the proof of the lemma.
+
+    Theorem 3.1 holds universally for all boundary conditions in both two- and three-dimensional
+settings.
+
+3.2   Uniqueness results
+Based on Theorem 3.1, we establish the following uniqueness theorem using multi-frequency data
+in sparse directions.
+
+Theorem 3.5. Let D ⊂ Rn , n = 2, 3 be a smooth, strictly convex obstacle with an arbitrary
+boundary condition given by (2.3). Consider an incident-observation direction pair (x̂, θ) where
+x̂ ̸= θ, and assume the reflection coefficient Rλ ̸= 0, i.e., λ(y + ) ̸= −ϕ · x̂. Then the following
+results hold:
+
+                                                    7
+  1. The line {y ∈ Rn |y · (x̂ − θ) = y + · (x̂ − θ)} and the combined parameter κ−1/2 (y + )Rλ (x̂, θ)
+     are determined by the far field data {u∞ (x̂, θ, k)|k ∈ (0, ∞)}.
+
+  2. Both the curvature κ(y + ) and impedance parameter λ(y + ) at the reflection point y +
+     are determined by {u∞ (x̂j , θj , k)|k ∈ (0, ∞), j = 1, 2} for (x̂j , θj ), j = 1, 2 such that
+     −ϕ(x̂1 , θ1 ) = −ϕ(x̂2 , θ2 ) is the normal vector at y + .
+
+Proof.    1. By (3.8) in Theorem 3.1,
+
+                                                                                 if t ̸= y + · (x̂ − θ);
+                   Z 2K                             (
+              1                                      0,
+          lim             u∞ (x̂, θ, k)e−ikt dk =                                                           (3.15)
+         K→∞ K       K                                κ−1/2 (y + )Rλ (x̂, θ), if t = y + · (x̂ − θ).
+
+     Obviously, y + · (x̂ − θ) and κ−1/2 (y + )Rλ (x̂, θ) are determined if Rλ (x̂, θ) ̸= 0, which is
+     satisfied by the assumption. Hence, the line {y ∈ Rn |y ·(x̂−θ) = y + ·(x̂−θ)} is determined.
+
+  2. It suffices to prove that λ(y + ) is determined by
+
+                                        κ−1/2 (y + )Rλ (x̂j , θj ),   j = 1, 2
+
+     First, λ(y + ) ̸= 0 if κ−1/2 (y + )Rλ (x̂j , θj ) > 0 and λ(y + ) ̸= ∞ if κ−1/2 (y + )Rλ (x̂j , θj ) < 0.
+     By the assumptions on λ(y + ), we can define the quotient
+                                  n−1
+                  −|x̂2 − θ2 |− 2 ϕ2 · x̂2 Rλ (x̂1 , θ1 )   (λ(y + ) + ϕ1 · x̂1 ) (λ(y + ) − ϕ2 · x̂2 )
+             L :=              n−1          λ
+                                                          =                                             ,
+                  −|x̂1 − θ1 |− 2 ϕ1 · x̂1 R (x̂2 , θ2 )    (λ(y + ) − ϕ1 · x̂1 ) (λ(y + ) + ϕ2 · x̂2 )
+
+     where ϕj = ϕ(x̂j , θj ), j = 1, 2. If λ(y + ) = 0 or ∞, then L = 1. Conversely, if L = 1 and
+     λ ̸= ∞, then λ = 0. In consequence, λ(y + ) is determined if the boundary condition is
+     Dirichlet or Neumann.
+     For the impedance case, λ(y + ) is the solution of a quadratic equation
+
+                                   L+1
+                            λ2 +       (ϕ2 · x̂2 − ϕ1 · x̂1 )λ − ϕ1 · x̂1 ϕ2 · x̂2 = 0.
+                                   L−1
+     The left-hand side takes the value −ϕ1 · x̂1 ϕ2 · x̂2 < 0 at λ = 0 and goes to +∞ as |λ| → ∞.
+     Therefore, the equation has exactly one negative solution and one positive solution, that
+     is, λ(y + ) is determined.
+
+
+Remark 3.6.
+
+   • While the condition λ(y + ) ̸= −ϕ · x̂ is fundamental in Theorem 3.5, the underlying ar-
+     guments remain valid when supplementary data becomes available. Notably, this condition
+     fails for a single direction pair. By incorporating far-field patterns u∞ (x̂∗ , θ∗ , k) correspond-
+     ing to an additional direction pair (x̂∗ , θ∗ ) satisfying −ϕ(x̂∗ , θ∗ ) = ν(y + ), the method can
+     be successfully implemented without relying on his initial assumption. This indicates that
+     the direction set A2 can reliably identify the obstacle without requiring prior knowledge of
+     λ.
+
+
+
+                                                       8
+    • In the case when λ(y + ) = −ϕ · x̂, equation (3.15) produces zero for all t ∈ R - a result that
+      differs markedly from the case when λ(y + ) ̸= −ϕ · x̂. Consequently, we can still establish
+      that κ−1/2 (y + )Rλ (x̂, θ) = 0 under these conditions.
+
+    • For strictly convex obstacles (κ > 0), the boundary condition can be partially classified
+      based on the sign of κ−1/2 (y + )Rλ (x̂, θ):
+
+         – When κ−1/2 (y + )Rλ (x̂, θ) ≥ 0, the boundary must be either Dirichlet or impedance
+           with λ(y + ) ≥ ϕ · x̂.
+         – When κ−1/2 (y + )Rλ (x̂, θ) ≤ 0, the boundary must be either Neumann or impedance
+           with λ(y + ) ≤ ϕ · x̂.
+
+       Thus, the sign of this quantity can eliminate either Dirichlet or Neumann boundary condi-
+       tions for fixed directions x̂ and θ.
+
+   In conclusion, the line tangent to the obstacle at y + is determined except for the critical
+condition λ(y + ) = −ϕ · x̂, in which the main term in the asymptotics (3.8) vanishes. Applying
+Theorem 3.5 to the data set A1 , we can derive the following uniqueness results.
+
+Corollary 3.7. Let D and λ satisfy the assumptions in Theorem 3.5. Given far field data
+{u∞ (x̂, θ, k)|(x̂, θ) ∈ A1 , k ∈ (k− , k + )}, the following results hold:
+
+    1. The A1 -hull of D, defined as
+                                       \
+                                                    z ∈ Rn |z · ϕ(x̂, θ) > y + · ϕ(x̂, θ) ,   (3.16)
+                                                
+                           DA1 :=
+                                    (x̂,θ)∈A1
+
+       is uniquely determined.
+
+    2. For the case of infinitely many measurement directions (l = ∞), both the obstacle boundary
+       ∂D and its boundary condition are uniquely determined.
+
+Proof.     1. This is a direct consequence of Theorem 3.5.
+
+    2. The generalized backscattering data u∞ (Qd, d, k) exhibits analytic dependence on the in-
+       cident direction d ∈ S n−1 , as established in [18]. This analytic property demonstrates
+       the equivalence between our backscattering measurements and full aperture backscattering
+       data. Consequently, we can uniquely determine the convex hull of D, which coincides with
+       D itself. With the determined obstacle D, the Gauss curvature κ(x) at all boundary points
+       x ∈ ∂D becomes uniquely specified. This consequently leads to the determination of Rλ (x)
+       through Theorem 3.5, from which the function λ(x) naturally follows.
+
+
+
+4     Numerical Algorithm
+This section is devoted to introducing the reconstruction algorithm. For simplicity, we describe
+our algorithm for the two-dimensional case. The three-dimensional case can be obtained by
+
+
+
+
+                                                         9
+proper modification. The far field patterns are obtained via the boundary integral equation
+method [13, 24]. We further perturb these synthetic data with relative random noise as follows:
+                                                                            
+                     u∞,δ (x̂, θ, ω) = u∞ (x̂, θ, ω) 1 + δ Xθ,x̂,ω + iYθ,x̂,ω ,          (4.17)
+                                                          
+
+
+where Xθ,x̂,ω , Yθ,x̂,ω ∼ N (0, 1) are independent random variables, N (0, 1) is the normal distribu-
+tion with mean zero and standard deviation of one. If not stated otherwise, we take δ = 0.1.
+
+4.1     Determine the boundary condition
+In this subsection, we introduce two methods to determine the boundary conditions.
+
+4.1.1    Determine the boundary condition without knowing ∂D
+We begin with a method for computing the impedance coefficient λ without knowing the bound-
+ary ∂D. To do so, we use the multi-frequency far field patterns with direction set A2 . The
+theoretical basis is established in the following theorem.
+                              n−1 , we select three pairs (x̂ , θ ) satisfying −ϕ(x̂ , θ ) = x̂ , j =
+           n For every x̂0 ∈ S
+Theorem 4.1.                                         o       j j                    j j        0
+1, 2, 3. Using   |u∞ (x̂j , θj , k)| k ∈ (k− , k + ), j = 1, 2, 3 , we can distinguish between the following
+two cases:
+
+   • The scatterer D is either sound-soft or sound-hard.
+
+   • The scatterer D is of impedance type, in which case λ (G(−x̂0 , x̂0 )) can be additionally
+     determined.
+
+Proof. According to (3.8), we define the following equations
+                                                      n−1          ∞
+                                                                    R k+
+                                                              k− |u (x̂j , θj , k)| dk
+                                         |x̂1 − θ1 |− 2 x̂0 · x̂1
+                    Lj (x̂0 ) : = lim            n−1         R k+
+                                 k− →∞ |x̂ − θ |− 2 x̂ · x̂        ∞
+                                          j   j       0     j k− |u (x̂1 , θ1 , k)| dk                  (4.18)
+                                (λ − x̂0 · x̂j )(λ + x̂0 · x̂1 )
+                              =                                       j = 2, 3.
+                                (λ + x̂0 · x̂j )(λ − x̂0 · x̂1 )
+
+    Note that we regard λ as ∞ and 0 for the Dirichlet and Neumann boundary conditions. This
+implies that we know that B(u) = u or ∂u         ∂ν if L2 (x̂0 ) = L3 (x̂0 ) = 1, ∀ x̂0 ∈ S
+                                                                                           n−1 .
+
+    Otherwise, the scatterer D is of impedance type. Then, it is sufficient to consider the case that
+λ (G(−x̂0 , x̂0 )) − x̂0 · x̂1 ̸= 0. Similar to the arguments in Theorem 3.5, for j = 2, 3 every equation
+(4.18) has two positive solutions, denoted by λ (G(−x̂0 , x̂0 )) and λ∗j , respectively. Without loss
+of generality, we assume that
+
+             (λ (G(−x̂0 , x̂0 )) − x̂0 · x̂j )(λ (G(−x̂0 , x̂0 )) + x̂0 · x̂1 )
+                                                                                = Lj (x̂0 ) j = 2, 3.
+             (λ (G(−x̂0 , x̂0 )) + x̂0 · x̂j )(λ (G(−x̂0 , x̂0 )) − x̂0 · x̂1 )
+
+Suppose that λ∗2 = λ∗3 = λ∗ > 0 satisfies
+
+                          (λ∗ − x̂0 · x̂j )(λ∗ + x̂0 · x̂1 )
+                                                             = −Lj (x̂0 ) j = 2, 3.
+                          (λ∗ + x̂0 · x̂j )(λ∗ − x̂0 · x̂1 )
+
+
+                                                       10
+Then, the equation
+
+                                    (λ − x̂0 · x̂2 )(λ + x̂0 · x̂3 )   L2 (x̂0 )
+                                                                     =           .
+                                    (λ + x̂0 · x̂2 )(λ − x̂0 · x̂3 )   L3 (x̂0 )
+
+has two positive solutions, which leads to a contradiction to the arguments in Theorem 3.5. Hence
+λ∗2 ̸= λ∗3 . Then the impedance coefficient λ (G(−x̂0 , x̂0 )) can be obtained because it appears twice
+among the four above solutions.
+
+   Numerically, we take α1 = 8 and α2 = 10, set
+
+                           k + − k−
+                   δk :=            ,      and km := k− + mδk,                     m = 0, 1, 2, · · · , M.
+                              M
+and compute
+                                                                        M
+                                                                              u∞,δ (x̂j , θj , km )
+                                                                        P
+                                                       − 12
+                                            |x̂ − θ|          x̂ · x̂   m=0
+                           L(x̂, αj ) :=                  1              M
+                                                                                                       ,                       (4.19)
+                                           |x̂j − θj |− 2 x̂ · x̂j
+                                                                              |u∞,δ (x̂, θ, k
+                                                                         P
+                                                                                                m )|
+                                                                        m=0
+
+where x̂ = −θ, x̂j := Qαj θj and θj := Rαj θ with
+                    α π
+                       j          j α π                                           α π
+                                                                                    j         j   α π      
+                − cos 16  ,  sin 16                                            cos 32  , sin 32
+   Qαj :=            αj π        αj π            and Rαj :=                       αj π       αj π              ,     j = 1, 2. (4.20)
+                − sin 16 , − cos 16                                          − sin 32 , cos 32
+
+   First, we regard the boundary condition as a Dirichlet or Neumann boundary condition if
+                                                     δ
+                           |L(−θ, αj ) − 1| <          = 0.05, ∀θ ∈ Θl , j = 1 (or 2).                                         (4.21)
+                                                     2
+The threshold values established in (4.21) for the backscattering scenario induce a dual trunca-
+tion of the impedance parameter at critical values λ = 12.06 and λ = 0.06. This formulation
+effectively establishes a classification criterion where impedance values below 0.06 are treated as
+Neumann-type boundaries, while those exceeding 12.06 are interpreted as Dirichlet-type bound-
+aries. As demonstrated in Table 1, these carefully selected threshold values yield backscattering
+far-field data that deviates by approximately 2%−10% from pure Neumann or Dirichlet reference
+solutions. Therefore, criterion (4.21) provides a valid means to determine whether the boundary
+condition is of impedance type.
+
+        λ              0 (Neumann)                     0.06                           12.06                           ∞ (Dirichlet)
+  u∞ (d, d, 20)     -3.3288 + 3.8856i           -3.5254 + 3.9288i              -4.3081 + 3.6514i                   -4.3184 + 3.6405i
+ u∞ (d, −d, 20)     -0.8189 + 0.2814i           -0.7255 + 0.2493i                0.7007 - 0.2172i                   0.8278 - 0.2555i
+  u∞ (d, d, 50)     -5.5900 + 6.0797i           -5.8112 + 6.1183i              -6.4356 + 5.8676i                   -6.4422 + 5.8608i
+ u∞ (d, −d, 50)      0.6111 + 0.6135i           0.5418 + 0.5442i                -0.5109 - 0.5262i                   -0.6030 - 0.6217i
+
+Table 1: The noise-free far field pattern at d = (1, 0)T for a disk D = {x ∈ R2 , |x| ≤ 1.5} with
+different boundary conditions.
+
+
+
+                                                                11
+   Second, for the impedance boundary condition, combining (4.18) and (4.19), we can obtain
+two positive solutions for each x̂ and αj by solving
+                                        (λ − x̂ · x̂j )(λ + 1)
+                                                               = L(x̂, αj ).                                  (4.22)
+                                        (λ + x̂ · x̂j )(λ − 1)
+Specifically, for j = 1, 2, we have
+                     s                                                                                 
+                                                         2
+         (1)       1       1 + L(x̂, α j )                               1 + L(x̂, α j )
+        λαj ,x̂ :=                        (1 − x̂ · x̂j ) + 4x̂ · x̂j −                 (1 − x̂ · x̂j ) ,
+                   2       1 − L(x̂, αj )                                1 − L(x̂, αj )
+                     s                                                                                 
+                                                         2
+         (2)       1       1 − L(x̂, αj )                                1 − L(x̂, αj )
+        λαj ,x̂ :=                        (1 − x̂ · x̂j ) + 4x̂ · x̂j −                 (1 − x̂ · x̂j ) .
+                   2       1 + L(x̂, αj )                                1 + L(x̂, αj )
+
+With the help of Theorem 4.1, λ(G(−x̂, x̂)) is approximated by
+                                           1  (i)        (j)
+                                                                
+                                 λ̃(x̂) :=     λα1 ,x̂ + λα2 ,x̂ ,                                            (4.23)
+                                           2
+where
+                                                                 (s)      (t)
+                                                              λα1 ,x̂ − λα2 ,x̂
+                               (i, j) =      arg min      r        2          2 .
+                                        (s,t)∈{1,2}×{1,2}     (s)            (t)
+                                                             λα1 ,x̂ + λα2 ,x̂
+
+Note that
+             (1)
+          dλαj ,x̂            (1 − x̂ · x̂j ) 1+L
+                                              1−L               (1 − x̂ · x̂j )   2(1 − x̂ · x̂j )
+                     = q                                     −1            2
+                                                                                ≤                  ,          (4.24)
+            dL          [ 1+L (1 − x̂ · x̂  )] 2 + 4x̂ · x̂      (1 − L)            (1 − L)2
+                          1−L             j                j
+
+which implies that under the perturbation of noise, equation (4.22) remains stable when L is far
+from 1, whereas the equation becomes ill-posed when L ≈ 1 (L = 1 is equivalent to the case
+in which Bu = u or Bu = ∂u/∂ν). This phenomenon also indicates that we need to select a
+larger αj to keep L away from 1 (note also that too large αj will strengthen the residual term in
+(3.8), thereby making the algorithm less effective) and our criterion for determining the boundary
+conditions is reasonable.
+
+4.1.2    Determine the boundary condition with given ∂D
+Given ∂D, following Theorem 3.5, one may compute the impedance coefficient λ (G(−x̂, x̂)) for
+−x̂ ∈ Θl via data on the direction set A1 . Specifically, for large k− and k + , the impedance
+coefficient can be approximately computed by
+                                                                H+1
+                                             λ (G(−x̂, x̂)) ≈       ,                                         (4.25)
+                                                                H−1
+where
+                                      p         M
+                                       2κ(y + ) X ∞,δ                     +
+                             H(x̂) :=             u (x̂, −x̂, km )e−2ikm y ·x̂
+                                       M +1
+                                                   m=0
+
+with y + = G(−x̂, x̂).
+
+                                                         12
+4.2     Direct sampling methods for the boundary
+We introduce two direct sampling methods for shape reconstructions. Precisely, two indicators
+with and without boundary conditions, respectively, are proposed.
+
+4.2.1    Shape reconstruction based on the computed boundary condition
+Before introducing our direct sampling method, we may recall the Kirchhoff’s approximation.
+For any convex obstacle D, let
+         ∂D− (θ) := {x ∈ ∂D| ν(x) · θ < 0}           and ∂D+ (θ) := {x ∈ ∂D| ν(x) · θ ≥ 0}                 (4.26)
+be the illuminated region and shadow region, respectively, with respect to the incident direction
+θ. For a large wave number k, i.e., for a small wavelength, an obstacle D is locally almost a
+hyperplane with normal ν(x) at each point x ∈ ∂D. Consequently, the scattered field can be
+locally viewed as a reflected plane wave. For the near field, this implies that [13, 30]
+                                               ∂uin
+                                        ∂u      2 ∂ν on ∂D− (θ);
+                         u = 0 on ∂D,      ≈                                               (4.27)
+                                        ∂ν      0        on ∂D+ (θ)
+if D is sound soft, and
+                                      2uin on ∂D− (θ);
+                                  
+                                                                ∂u
+                            u≈                                     = 0 on ∂D                               (4.28)
+                                      0    on ∂D+ (θ).          ∂ν
+if D is sound hard.
+    For the impedance case, under the same methodology, we assume that
+                                      us (y) ≈ T (θ, y)eikθ̃(y)·x , y ∈ ∂D− ,
+where θ̃(y) ∈ Sn−1 such that ν(y) = G(θ, θ̃). In addition, ignoring the derivative of T and θ̃, we
+approximate the boundary condition as follows
+            ikλ(y)(eikx·θ + T eikθ̃·x ) + ik(ν(y) · θeikx·θ + T ν(y) · θ̃eikx·θ̃ ) = 0, ∀ y ∈ ∂D− .
+Note that ν(y) · θ = −ν(y) · θ̃(y), thus the scattered field has the following approximation
+                                                        ( in
+                         on ∂D− (θ);                                     ∂uin
+       in λ+ν·θ in
+        u − λ−ν·θ u                              ∂u        ∂u
+                                                                + λ+ν·θ       on ∂D− (θ);
+ u≈                                        and       ≈      ∂ν    λ−ν·θ   ∂ν                (4.29)
+        0                on ∂D+ (θ),             ∂ν        0                  on ∂D+ (θ).
+   Inspired by the famous Bojarski identity [3], we deduce that
+                 Cn k (n−3)/2                            ∂e−ikx̂·y
+                              Z                                   
+ ∞                                    ∂u −ikx̂·y
+u (x̂, −x̂, k) =                         e        −u                 ds(y)
+                       2       ∂D ∂ν                        ∂ν
+                 Cn k (n−3)/2
+                              Z
+               =                    (−ikλ(y) + ikx̂ · ν(y)) ue−ikx̂·y ds(y)
+                       2       ∂D
+                 Cn k (n−3)/2
+                                                                                           
+                                                                        λ(y) − ν(y) · x̂
+                              Z
+               ≈                     (−ikλ(y) + ikx̂ · ν(y)) 1 −                              uin e−ikx̂·y ds(y)
+                       2       ∂D−                                      λ(y) +   ν(y)  · x̂
+                 Cn k (n−3)/2 Z
+                                      λ(y) − ν(y) · x̂
+               =                                          (−2ikx̂ · ν(y))e−2ikx̂·y ds(y)
+                       2       ∂D−    λ(y) + ν(y)    · x̂
+                      (n−3)/2              e−2ikx̂·y
+                                    Z
+                 Cn k
+               ≈              γ(x̂)                  ds(y), x̂ ∈ S n−1 .
+                       2             ∂D−     ∂ν
+
+                                                        13
+                π √                            λ(G(−x̂,x̂))−1
+Here, C2 = −ei 4 / 2π, C3 = −1/2π and γ(x̂) = λ(G(−x̂,x̂))+1  . The final high-frequency approx-
+imation is derived by the stationary phase method (Theorem 7.7.5 in [20]). Consequently, by
+Green’s theorem, we have
+
+                     γ(x̂)−1 u∞ (x̂, −x̂, k) + i3−n γ(−x̂)−1 u∞ (−x̂, x̂, k)
+                                                Cn k (n−3)/2     ∂e−2ikx̂·y
+                                                             Z
+                                             ≈                              ds(y)
+                                                      2       ∂D    ∂ν
+                                                Cn k (n−3)/2
+                                                             Z
+                                             =                  ∆e−2ikx̂·y dy
+                                                      2       DZ
+
+                                             = −2Cn k   (n+1)/2
+                                                                  e−2ikx̂·y dy.
+                                                                       D
+
+We rewrite it as
+                            γ(x̂)−1 u∞ (x̂, −x̂, k) + i3−n γ(−x̂)−1 u∞ (−x̂, x̂, k)
+    Z
+        χD e−2ikx̂·y dy ≈ −                                                         =: V (x̂, k).         (4.30)
+     Rn                                           2Cn k (n+1)/2
+Here, χD is the characteristic function of the domain D. V (x̂, k) can be viewed as the far field
+pattern of source χD in the direction x̂ and wave number 2k.
+    Motivated by the indicators in [36] for the inverse source problem, we define the following
+indicator using the backscattering data:
+                                                        1 X
+                                          I(z) :=           Ix̂ (z),                                      (4.31)
+                                                        l
+                                                         −x̂∈Θl
+
+where
+                   Z k+
+      Ix̂ (z) :=           k n−1 V (x̂, k)e2ikx̂·z dk
+                     k−
+                       Z k+
+                               γ(x̂)−1 u∞ (x̂, −x̂, k)e2ikx̂·z + i3−n γ(−x̂)−1 u∞ (−x̂, x̂, k)e−2ikx̂·z
+              =    −                                                                                    dk.
+                          k−                                 2Cn k (3−n)/2
+Letting l tend to infinity, we find that
+                                       Z
+                                    1
+                         I(z) ≈ n−1           Ix̂ (z)dsx̂
+                                 2    π Sn−1
+                                       Z             Z
+                                    1
+                              ≈ n−1                       χD e−2iξ·y dy e2iξ·z dξ
+                                 2    π k− <|ξ|<k+ Rn
+                                   Z
+                                 1
+                              =               F[χD ](2ξ) e2iξ·z dξ.
+                                 2 k− <|ξ|<k+
+
+This implies that I(z) is again expected to capture the boundary ∂D when k− is large because
+∂D carries the high-frequency Fourier pattern of χD .
+   Numerically, we use the computed λ in (4.23), define
+                                 
+                                  λ̃(x̂) − 1 , if (4.21) is established,
+                                 
+                         γ̃(x̂) = λ̃(x̂) + 1                                           (4.32)
+                                              , if (4.21) is not established,
+                                 
+                                    1
+                                 
+
+
+                                                           14
+and plot the following indicator function on the domain of interest,
+                                                          1 X
+                                                 I(z) =       Ix̂ (z),                                         (4.33)
+                                                          l
+                                                            −x̂∈Θl
+
+where
+                      M
+                      X γ̃(x̂)−1 u∞,δ (x̂, −x̂, km )e2ikm x̂·z + iγ̃(−x̂)−1 u∞,δ (−x̂, x̂, km )e−2ikm x̂·z
+       Ix̂ (z) := −                                                    1/2
+                                                                                                             δk.
+                      m=0                                         2Cn km
+
+Comparing (4.31) and (4.33), we derive that
+                                
+                                 I(z), for Dirichlet condition,
+                                
+                         I(z) ≈ −I(z), for Neumann condition,
+                                
+                                    I(z), for Impedance condition,
+                                
+
+which means that the indicator function I(z) is expected to catch the boundary ∂D. Moreover,
+I(z) can also be used to distinguish whether the boundary condition is the Dirichlet condition
+or the Neumann condition. We regard the boundary condition as
+                                    
+                                     u, if I|∂D+ < 0 < I|∂D− ,
+                              Bu = ∂u                                                   (4.34)
+                                     , if I|∂D+ > 0 > I|∂D− .
+                                      ∂ν
+Here, ∂D± represents the outer and inner neighborhoods of ∂D. The explanation for criterion
+(4.34) can be obtained from the Gibbs phenomenon. Gibbs phenomenon is a classic phenomenon
+in signal processing and Fourier analysis, mainly manifested as fixed amplitude overshoot peak
+and oscillation near discontinuous points when approximating discontinuous periodic signals with
+finite M term Fourier series, details are shown in Figure 2. Note that I can be approximated
+by the difference between the ⌊k + ⌋-term Fourier series of χD and the ⌊k− ⌋-term Fourier series
+of χD .
+
+4.2.2     Shape reconstruction without the boundary condition
+On the other hand, owing to Theorem 3.1, we define the second indicator:
+                                                        1 X   |Tx̂ (z)|
+                                             T (z) :=                                                          (4.35)
+                                                        l   sup |Tx̂ (y)|
+                                                          −x̂∈Θl y∈G
+
+
+with
+                                     Z k+
+                        Tx̂ (z) :=          u∞ (x̂, −x̂, k)e−2ikx̂·z k (n−3)/2 dk,   z ∈ G.
+                                      k−
+
+The behavior of Tx̂ (z) is illuminated in the following proposition.
+Proposition 4.2. For a fixed (x̂, −x̂) ∈ A2 , denote y + = G(−x̂, x̂), we have
+                                           n−1       n−1
+                                                                   +
+                                                                       
+   Tx̂ (z) = κ−1/2 (y + )Rλ (x̂, −x̂) (k + ) 2 − (k− ) 2 + O ln kk− , if (z − y + ) · x̂ = 0
+
+                                                             15
+Figure 2: As M increases, the peak of finite M -term Fourier series gradually approaches discon-
+tinuous points.
+
+Moreover, we have
+                                                                     
+                                                         − 3−n
+                                                                               k+
+                                                                                 
+                                                        k− 2
+                                      Tx̂ (z) = O                     + O ln
+                                                    |(z − y + ) · x̂|          k−
+
+for any z such that (z − y + ) · x̂ ̸= 0.
+Proof. Inserting Theorem 3.1 into Tx̂ in (4.35), we derive
+                                Z k+
+                                                                                           k+
+                                                                                             
+                                        n−3                              +
+                Tx̂ (z) −              k 2 κ−1/2 (y + )Rλ (x̂, −x̂)e2ik(y −z)·x̂ dk = O ln      .
+                                 k−                                                        k−
+
+The results follow by straightforward calculations if (z − y ± ) · x̂ = 0.
+When (z − y + ) · x̂ ̸= 0, note that
+                       Z k+
+                                   +                   1                          k+
+                                                                   2ik(y + −z)·x̂
+                             e2ik(y −z)·x̂ dk =                  e
+                         k−                     2i(y + − z) · x̂                  k−
+                                                                     
+                                                          1
+                                              =O
+                                                    |(z − y + ) · x̂|
+for dimension n = 3 and that
+         Z k+                                         1       +         k+     Z +        +
+                     − 12   2ik(y + −z)·x̂        k − 2 e2ik(y −z)·x̂         1 k e2ik(y −z)·x̂ − 3
+                 k          e                dk =                           +                       k 2 dk
+           k−                                      2i(y + − z) · x̂           2 k− 2i(y + − z) · x̂
+                                                                        k−
+                                                                         
+                                                              − 21               Z k+       − 23
+                                                                                                       !
+                                                             k−                           k
+                                                = O                      +O                       dk
+                                                        |(z − y + ) · x̂|               +
+                                                                                  k− (y − z) · x̂
+                                                                         
+                                                              − 21
+                                                             k−
+                                                = O                      
+                                                        |(z − y + ) · x̂|
+
+
+                                                                 16
+for dimension n = 2. The proof is complete.
+
+   In conclusion, the indicator Tx̂ (z) has a large value near the line {z ∈ R2 |(z − y + ) · x̂ = 0},
+which passes through y + ∈ ∂D, and decays when z is away from this line. We divide Tx̂ (z) by
+sup |Tx̂ (y)| to counteract the effect of κ−1/2 (y + )Rλ (x̂, −x̂). The boundary ∂D is consequently
+y∈G
+shown from the superposition of these lines, i.e., T (z).
+   Numerically, we plot the following indicator function:
+                                          1 X         |Tx̂ (z)|
+                                  T (z) =                         ,                            (4.36)
+                                          l         sup |Tx̂ (y)|
+                                                      −x̂∈Θl y∈G
+
+where
+                                      M
+                                      X
+                         Tx̂ (z) :=         u∞,δ (x̂, −x̂, km )e2ikm x̂·z km
+                                                                           −1/2
+                                                                                ,   z ∈ G.
+                                      m=0
+
+Obviously, T (z) ≈ T (z). Therefore, T (z) is also expected to catch the boundary ∂D. Notably,
+the indicator T (z) requires less data than the indicator I(z), but the cost is that the boundary
+conditions cannot be determined.
+
+4.3      Summary of reconstruction algorithm
+Based on the methods proposed in the previous two subsections, we formulate Algorithm 1 for
+identifying an obstacle using the noisy multi-frequency backscattering far field patterns.
+
+ Algorithm 1: Reconstruct the boundary ∂D and identify boundary condition
+                             n                                             o
+   Input: Far field data set u∞,δ (x̂, θ, k) (x̂, θ) ∈ A2 , k ∈ (k− , k + ) with
+           Q1 = −I, Q2 = Qα1 and Q3 = Qα2 such that Θl = Rα1 Θl = Rα2 Θl . Here, Rα1 ,
+           Rα2 , Qα1 and Qα2 are defined in (4.20) with α1 = 8 and α2 = 10.
+   Output: The boundary ∂D. The type of boundary condition. Furthermore, for
+             impedance type scatterer D, output λ(G(−x̂, x̂)), x̂ ∈ ΘL .
+ 1 Compute L(x̂, αj ) in (4.19) for −x̂ ∈ Θl , j = 1, 2.
+ 2 Follow (4.21), (4.22) and (4.23) to obtain γ̃(x̂) in (4.32) for −x̂ ∈ Θl . For impedance
+    type scatterer, calculate λ(G(−x̂, x̂)).
+ 3 Plot the indicator function I(z) to reconstruct ∂D.
+ 4 Use (4.34) to distinguish whether the boundary condition is the Dirichlet condition or
+    the Neumann condition.
+
+      Remarks:
+      • One may use the indicator T given by (4.36) directly to reconstruct the boundary ∂D.
+        Different to I given by (4.33), the behavior of the indicator T is independent of the physical
+        property of the obstacles.
+      • Given that ∂D is known or reconstructed in a high resolution (e.g., by the direct sampling
+        method with the indicator T ), we can now compute the impedance coefficient λ by the
+        formula (4.25). Note that the formula (4.25) is much more robust to measurement noises
+        but highly rely on the resolution of ∂D since we have used the Gauss curvature.
+
+                                                          17
+    • In step 2, we encounter an inherent ambiguity in distinguishing between Dirichlet and
+      Neumann scatterers, as both boundary conditions satisfy the threshold criterion specified
+      in (4.21). This limitation is subsequently resolved in step 4 through the diagnostic behavior
+      of our indicator function I(z), as mathematically characterized in (4.34).
+
+
+5     Numerical examples and discussions
+In this section, a variety of numerical examples are presented in two dimensions to illustrate
+the applicability and the effectiveness of our sampling methods. We consider the following two
+benchmark examples:
+                                                         T
+                                                sin t
+               Egg:      x(t) = 1.5 cos t,                   , −π ≤ t ≤ π,                (5.1)
+                                            1 + 0.2 cos t
+                 Kite:      x(t) = (cos t + 0.65 cos 2t − 0.65, 1.5 sin t)T ,   −π ≤ t ≤ π.         (5.2)
+
+Note that the egg shaped domain is convex, while the kite shaped domain is concave. In our
+simulations, if not stated otherwise, we will always consider equally distributed wave numbers
+with δk = 0.1 and 64 equally distributed directions of the incident wave in S1 . The grids are
+equally distributed on the rectangle [−3, 3]2 with a sampling distance of 0.01.
+   For each example, we consider the following different boundary conditions:
+    • Dirichlet condition,
+
+    • Neumann condition,
+
+    • λ1 (t) = 1 + 0.1 sin(t), −π < t < π,
+
+    • λ2 (t) = 2 + 0.5 sin(t) + 0.2 sin(5t), −π < t < π.
+
+5.1    Reconstructions for the Egg Example
+Following Algorithm 1, we begin by distinguishing between the following two scenarios:
+    • The scatterer D is either sound-soft or sound-hard.
+
+    • The scatterer D is of impedance type.
+
+
+
+
+      (a) Dirichlet case.       (b) Neumann case.            (c) λ1 case.            (d) λ2 case.
+
+Figure 3: The values of L(x̂, α1 ) for four different boundary conditions with frequency band
+[20, 50].
+
+   Taking x̂ = (cos β, sin β)T , −π < β < π. Based on the criteria (4.21), Figure 3 obviously
+show that the values of L(x̂, α1 ) indeed lie in the interval (0.95, 1.05) for the Dirichlet and the
+
+                                                     18
+                           (a) Comparison for λ1 .         (b) Comparison for λ2 .
+
+    Figure 4: True and reconstructed λ1 and λ2 using (4.23) with frequency band [20, 50].
+
+
+Neumann cases. Furthermore, Figure 4 shows the reconstruction of λ(G(−x̂, x̂)) = λ(β) using
+(4.23). The reconstruction of λ is well-defined for values λ ≈ 1, with the exception of the specific
+case when λ = 1. This is reasonable because L → ∞ as λ → 1 in (4.22), and according to
+(4.24), it further makes the equation (4.22) so stable. However, L is always calculated as a finite
+value, which is naturally not good for reconstruction in the case of λ = 1. Figure 5 shows the
+
+
+
+
+     (a) Dirichlet case.          (b) Neumann case.        (c) λ1 case.              (d) λ2 case.
+
+
+
+
+     (e) Dirichlet case.          (f) Neumann case.        (g) λ1 case.              (h) λ2 case.
+
+Figure 5: Reconstructions of ∂D with I(z) in different case using frequency band [20, 50]. Top:
+Plot of I(z). Bottom: Comparison with true ∂D (red dotted curve).
+
+the effectiveness of the indicator function I(z). Owing to the high-frequency data, these images
+seem somewhat not obvious. Using more low frequency data can improve this drawback for some
+examples. Although it is not compatible with the previous approximate theory, it is useful in
+practice. The details are shown in Figure 6. Note that in the λ1 case, the indicator function
+I(z) obtained significantly larger values at two points than elsewhere, because λ1 ≈ 1 near these
+points and λ = 1 have indeed caused us trouble.
+    Meanwhile, Figure 5 and Figure 6 demonstrate the effectiveness of the judgment criteria
+(4.34). Furthermore, from the Gibbs phenomenon, ignoring the approximation error of the scat-
+tering field and choosing a smaller k− and a larger k + can lead to more accurate judgment.
+Figure 7(a) and 7(b) confirm the validity of our inference. Figure 7(c) and 7(d) use the recon-
+structed λ from Figure 4, which implies that if the reconstructed impedance coefficient λ is not
+approximately 1, we can also use low-frequency data to obtain a good reconstruction of D or
+∂D.
+
+                                                      19
+      (a) Dirichlet case.    (b) Neumann case.               (c) λ1 case.       (d) λ2 case.
+
+
+
+
+      (e) Dirichlet case.     (f) Neumann case.            (g) λ1 case.         (h) λ2 case.
+
+Figure 6: Reconstructions of ∂D with I(z) in different case using frequency band [5, 30]. Top:
+Plot of I(z). Bottom: Comparison with true ∂D(red dotted curve).
+
+
+
+
+      (a) Dirichlet case.    (b) Neumann case.               (c) λ1 case.       (d) λ2 case.
+
+   Figure 7: Reconstructions of ∂D with I(z) in different case using frequency band [1, 30].
+
+    So far, we have completed the reconstruction for boundary conditions and boundary ∂D. As-
+suming that the boundary is exactly reconstructed, Figure 8 shows that with greater noise, the
+method (4.25) can effectively reconstruct the impedance coefficient λ. The superior effectiveness
+of method (4.25) stems from two key advantages over (4.23). First, unlike (4.23) which suffers
+from pseudo-solution interference, (4.25) completely eliminates this computational artifact. Sec-
+ond, (4.25) incorporates significantly more prior information - specifically the given boundary
+conditions - than (4.23), leading to more robust and accurate results.
+    We end this example with Figure 9. Figure 9 shows the reconstruction using the indicator
+function T with sparse directional data. Similar to the analysis of Proposition 4.2, we capture
+these lines mentioned above. The reconstruction is improved with the increase of the observation
+direction number SD.
+
+5.2    Reconstructions for the Kite Example
+For nonconvex obstacles, owing to the invalidity of the Theorem 3.8 for concave obstacles, we
+sometimes fail to determine whether their boundary conditions are Dirichlet or Neumann bound-
+ary conditions. Fortunately, changing the criteria (4.21) to the following criteria can effectively
+solve this problem,
+                                                           δ
+                                  min |L(x̂, αj ) − 1| <     = 0.05.                           (5.3)
+                                  θ∈Θl                     2
+Figure 10 verifies the validity of the new criteria (5.3).
+
+                                                  20
+                           (a) Comparison for λ1 .         (b) Comparison for λ2 .
+
+
+
+
+                           (c) Comparison for λ1 .         (d) Comparison for λ2 .
+
+Figure 8: True and reconstructed λ1 and λ2 with δ = 0.3 using frequency band [20, 50]. Top:
+Reconstructed λ by using (4.23). Bottom: Reconstructed λ by using (4.25).
+
+
+
+
+     (a) Dirichlet case.          (b) Neumann case.        (c) λ1 case.              (d) λ2 case.
+
+
+
+
+     (e) Dirichlet case.          (f) Neumann case.        (g) λ1 case.              (h) λ2 case.
+
+
+
+
+     (i) Dirichlet case.          (j) Neumann case.        (k) λ1 case.              (l) λ2 case.
+
+Figure 9: Reconstructions with T (z) in different cases using SD equally distributed directions
+data and frequency band [20, 50], the true boundary ∂D is plotted by a red dotted curve. Top:
+SD = 4. Middle: SD = 16. Bottom: SD = 64.
+
+
+
+                                                      21
+     (a) Dirichlet case.          (b) Neumann case.        (c) λ1 case.              (d) λ2 case.
+
+Figure 10: The values of L(x̂, α1 ) for four different boundary conditions with frequency band
+[20, 50].
+
+
+   Figure 11 shows the reconstruction of λ(G(−x̂, x̂)) = λ(β), −π < β < π using (4.23). Note
+that mapping G(β) is not injective with respect to β. Denote by ΛD ⊂ (−π, π) the component
+such that G is injective. We observe that the impedance coefficient λ can be well reconstructed
+only in some subset of ΛD .
+
+
+
+
+                           (a) Comparison for λ1 .         (b) Comparison for λ2 .
+
+    Figure 11: True and reconstructed λ1 and λ2 using (4.23) with frequency band [20, 50].
+
+    Figures 12 and 13 illustrate that the indicator function I(z) and the criteria (4.34) can be used
+directly in concave situations. Surprisingly, I(z) performs very well in the Dirichlet and Neumann
+situations. Considering the poor reconstruction of λ on (−π, π)\ΛD , such reconstruction of ∂D
+for λ1 and λ2 case is acceptable. An interesting phenomenon worth discussing here is that
+for those λ near the concave structure, our algorithm always obtains the wrong solution in
+                                        (2)
+(4.23), note that for larger λ > 1, λαj ,x̂ ≈ x̂ · x̂j is always the wrong solution. Thus, the
+                                                p
+
+wrong calculation γ(x̂)−1 becomes large. It implies that the indicator function I(z) can properly
+reconstruct concave structures if the concave structure has a larger impedance coefficient λ, as
+shown in Figure 13(d) and 13(h).
+    Figure 14 demonstrates that we can obtain a better reconstruction for λ via the method
+(4.25) with known ∂D. Note that λ received poor reconstruction near β = −π because G is not
+injective here.
+    Figure 15 shows that the indicator T can reconstruct concave obstacles and has fairly good
+performance. The indicator T is insensitive to changes in λ but is susceptible to the influence of
+high-curvature structures.
+
+
+
+
+                                                      22
+     (a) Dirichlet case.          (b) Neumann case.        (c) λ1 case.              (d) λ2 case.
+
+
+
+
+     (e) Dirichlet case.          (f) Neumann case.        (g) λ1 case.              (h) λ2 case.
+
+Figure 12: Reconstructions of ∂D with I(z) in different case using frequency band [20, 50]. Top:
+Plot of I(z). Bottom: Comparison with true ∂D(red dotted curve).
+
+
+
+
+     (a) Dirichlet case.          (b) Neumann case.        (c) λ1 case.              (d) λ2 case.
+
+
+
+
+     (e) Dirichlet case.          (f) Neumann case.        (g) λ1 case.              (h) λ2 case.
+
+Figure 13: Reconstructions of ∂D with I(z) in different case using frequency band [5, 30]. Top:
+Plot of I(z). Bottom: Comparison with true ∂D(red dotted curve).
+
+
+
+
+                           (a) Comparison for λ1 .         (b) Comparison for λ2 .
+
+Figure 14: True λ1 and λ2 and reconstructed by (4.25) with δ = 0.3 using frequency band [20, 50].
+
+
+
+                                                      23
+     (a) Dirichlet case.     (b) Neumann case.          (c) λ1 case.             (d) λ2 case.
+
+
+
+
+     (e) Dirichlet case.     (f) Neumann case.          (g) λ1 case.             (h) λ2 case.
+
+
+
+
+     (i) Dirichlet case.     (j) Neumann case.          (k) λ1 case.             (l) λ2 case.
+
+Figure 15: Reconstructions with T (z) in different cases using SD equally distributed directions
+data and frequency band [20, 50], the true boundary ∂D is plotted by a red dotted curve. Top:
+SD = 4. Middle: SD = 16. Bottom: SD = 64.
+
+6    Concluding remarks
+This paper presents a uniqueness result and a non-iterative numerical approach for identifying
+an obstacle from the multi-frequency backscattering far-field data.
+     Our theoretical development builds upon Majda’s seminal work, which we extend to cover
+impedance boundary conditions in two-dimensional scenarios. As a consequence, we derive a
+high-wavenumber asymptotic expansion of the far-field pattern for strictly convex obstacles. The
+result covers arbitrary boundary conditions in both two and three dimensions. Most significantly,
+under the convexity assumption, our analysis shows that backscattering far-field data alone
+suffice to simultaneously determine both the boundary condition and the geometric shape of the
+obstacle. To the best of our knowledge, this is the first uniqueness result from the multi-frequency
+backscattering far-field data.
+     The inverse obstacle scattering problem exhibits significant ill-posedness and nonlinearity.
+To circumvent this fundamental challenge, we introduce a two-stage reconstruction strategy:
+first decoupling the impedance parameter estimation from geometric constraints (albeit requir-
+ing supplementary multi-directional backscattering data), followed by boundary reconstruction
+through our innovative sampling-based imaging technique. The numerical simulations demon-
+strate the exceptional performance of our proposed methodology, successfully reconstructing all
+key characteristics of the scatterer - including its spatial location, geometric configuration, and
+impedance parameter - with high accuracy.
+     Notably, our algorithm maintains its effectiveness even when applied to concave obstacle
+geometries, a particularly challenging class of inverse problems. While these empirical results
+are highly promising, we acknowledge that the underlying theoretical foundations remain to be
+
+
+                                                 24
+rigorously established. This critical theoretical aspect will constitute the focus of our subsequent
+research publications.
+
+
+Acknowledgement
+The research of X. Liu is supported by the National Key R&D Program of China under grant
+2024YFA1012303 and the NNSF of China under grant 12371430.
+
+
+References
+ [1] T. Arens, X. Ji and X. Liu, Inverse electromagnetic obstacle scattering problems with multi-
+     frequency sparse backscattering far field data, Inverse Probl. 36(10), (2020), 105007.
+
+ [2] L. Beilina and M. V. Klibanov, A new approximate mathematical model for global conver-
+     gence for acoefficient inverse problem with backscattering data, J. Inverse Ill-Posed Probl.
+     20(4), (2012), 513–565.
+
+ [3] N. Bojarski, A survey of the physical optics inverse scattering identity, IEEE Trans. Anten-
+     nas Propag. 20(5) (1982), 980-989.
+
+ [4] F. Cakoni and D. Colton, The determination of the surface impedance of a partially coated
+     obstacle from far field data, SIAM J. Appl. Math. 64, (2004), 709–723.
+
+ [5] F. Caconi, D. Colton and P. Monk, The determination of boundary coefficients from far
+     field measurements, J. Integr. Equations Appl. 22(2) (2010), 167-191.
+
+ [6] S. N. Chandler-Wilde, I. G. Graham, S. Langdon and E.A. Spence, Numerical asymptotic
+     boundary integral methods in high-frequency acoustic scattering, Acta Numer. 21 (2012),
+     89-305.
+
+ [7] J. Chen, Z. Chen and G. Huang, Reverse time migration for extended obstacles: acoustic
+     Waves, Inverse Probl. 29 (2013), 085005.
+
+ [8] J. Cheng, J. Liu and G. Nakamura, Recovery of the shape of an obstacle and the boundary
+     impedance from the far field pattern, Kyoto J. Math. 43(1), (2003), 165-186.
+
+ [9] T. J. Christiansen, Inverse obstacle problems with backscattering or generalized backscat-
+     tering data in one or two directions, Asymptot. Anal. 81, (2013), 315-335.
+
+[10] D. Colton, Stable methods for determining the surface impedance of an obstacle from low
+     frequency far field data, Appl. Anal. 14, (1982), 61–70.
+
+[11] D. Colton and A. Kirsch, The determination of the surface impedance of an obstacle from
+     measurements of the far field pattern, SIAM J. Appl. Math. 41, (1981), 8–15.
+
+[12] D. Colton and A. Kirsch, A simple method for solving inverse scattering problems in the
+     resonance region, Inverse Probl. 12, (1996), 383-393.
+
+[13] D. Colton and R. Kress, Inverse Acoustic and Electromagnetic Scattering Theory (Fourth
+     Edition), Springer, Berlin, 2019.
+
+                                                25
+[14] D. Colton and P. Monk, Target identification of coated objects, IEEE Trans. Antennas
+     Propagat. 54, (2006), 1232-1242.
+
+[15] F. Dou, X. Liu, S. Meng and B. Zhang, Data completion algorithms and their applications
+     in inverse acoustic scattering with limited-aperture backscattering data, J. Comput. Phys.
+     469, (2022), 111550.
+
+[16] G. Eskin and J. Ralston, The inverse backscattering problem in three dimensions, Commun.
+     Math. Phys. 124 (1989), 169-215.
+
+[17] G. Eskin and J. Ralston, Inverse backscattering problem in two dimensions, Commun. Math.
+     Phys. 138 (1991), 456-486.
+
+[18] R. Griesmaier, N. Hyvönen and O. Seiskari, A note on analyticity properties of far field
+     patterns, Inverse Probl. Imag. 7, (2013), 491–498.
+
+[19] L. He, S. Kindermann and M. Sini, Reconstruction of shapes and impedance functions using
+     few far field measurements, J. Comput. Phys. 228, (2009), 717–730.
+
+[20] L. Hörmander, The Analysis of Linear Partial Differential Operators I: Distribution Theory
+     and Fourier Analysis (2nd Edition), Springer, Berlin Heidelberg, 2003.
+
+[21] K. Ito, B. Jin, and J. Zou, A direct sampling method to an inverse medium scattering
+     problem, Inverse Probl. 28 (2012), 025003.
+
+[22] A. Kirsch, Charaterization of the shape of a scattering obstacle using the spectral data of
+     the far field operator, Inverse Probl. 14 (1998),1489–1512.
+
+[23] A. Kirsch and N. Grinberg, The Factorization Method for Inverse Problems, Oxford Uni-
+     versity Press, 2008.
+
+[24] R. Kress, On the numerical solution of a hypersingular integral equation in scattering theory,
+     J. Comput. Appl. Math. 61 (1995), 345-360 .
+
+[25] R. Kress and W. Rundell, Inverse obstacle scattering using reduced data, SIAM J. Appl.
+     Math. 59 (1998), 442-454.
+
+[26] R. Kress and W. Rundell, Inverse scattering for shape and impedance, Inverse Probl. 17,
+     (2001), 1075–1085.
+
+[27] R. Kress and W. Rundell, Inverse scattering for shape and impedance revisited, J. Integr.
+     Equations Appl. 30, (2018), 293-331.
+
+[28] R. Lagergren, The back-scattering problem in three dimensions, J Pseudo-Differ. Oper. 2,
+     (2011), 1–64.
+
+[29] K. M. Lee, Inverse scattering problem from an impedance obstacle via two-steps method,
+     J. Comput. Phys. 274, (2014), 182–190.
+
+[30] J. Li and H. Liu, Recovering a polyhedral obstacle by a few backscattering measurements,
+     J. Differ. Equations 259 (2015), 2101-2120.
+
+
+                                                26
+[31] J. Li, H. Liu and Y. Wang, Recovering an electromagnetic obstacle by a few phaseless
+     backscattering measurements, Inverse Probl. 33, (2017), 035011.
+
+[32] J. Li, H. Liu and J. Zou, Locating multiple multiscale acoustic scatterers, SIAM Multi.
+     Model. Simul. 12 (2014), 927-952.
+
+[33] J. Li and J. Zou, A direct sampling method for inverse scattering using far field data, Inverse
+     Probl. Imag. 7 (2013), 757-775.
+
+[34] J. Liu, G. Nakamura and M. Sini, Reconstruction of the shape and surface impedance
+     from acoustic scattering data for an arbitrary cylinder, SIAM J. Appl. Math. 67, (2007),
+     1124–1146.
+
+[35] X. Liu, A novel sampling method for multiple multiscale targets from scattering amplitudes
+     at a fixed frequency, Inverse Probl. 33 (2017), 085011.
+
+[36] X. Liu and Q. Shi, A quantitative sampling method for elastic and electromagnetic sources,
+     J. Comput. Phys. 539 (2025), Paper No. 114251.
+
+[37] X. Liu and J. Sun, Data recovery in inverse scattering: from limited-aperture to full-
+     aperture, J. Comput. Phys. 386 (2019), 350-364.
+
+[38] D. Ludwig, Uniform asymptotic expansion of the field scattered by a convex object at high
+     frequencies, Commun. Pure Appl. Math. 20(1) (1967), 187-203
+
+[39] A. Majda, High frequency asymptotics for the scattering matrix and the inverse problem of
+     acoustical scattering, Commun. Pure Appl. Math. 29(3) (1976), 261-291.
+
+[40] W. Mclean, Strongly Elliptic Systems and Boundary Integral Equation, Cambridge Univer-
+     sity Press, Cambridge, 2000.
+
+[41] C. Morawetz, Decay for solutions of the exterior problem for the wave equation, Commun.
+     Pure Appl. Math. 28(2) (1975), 229-264.
+
+[42] P. Ola, L. Päivärinta and V. Serov, Recovering singularities from backscattering in two
+     dimensions, Commun. Part. Diff. Equat. 26, (2001), 697–715.
+
+[43] R. Potthast, A study on orthogonality sampling, Inverse Probl. 26 (2010), 074075.
+
+[44] Rakesh and G. Uhlmann, Uniqueness for the inverse backscattering problem for angularly
+     controlled potentials, Inverse Probl. 30, (2014), 065005.
+
+[45] V. Serov, Inverse fixed angle scattering and backscattering problems in two dimensions,
+     Inverse Probl. 24, (2008), 065002.
+
+[46] P. Serranho, A hybrid method for inverse scattering for shape and impedance, Inverse Probl.
+     22, (2006), 663–680.
+
+[47] J. Shin, Inverse obstacle backscattering problems with phaseless data, Eur. J. Appl. Math.
+     27, (2016), 111–130.
+
+
+
+                                                27
+[48] E. A. Spence, Wavenumber-Explicit Bounds in Time-Harmonic Acoustic Scattering, SIAM
+     J. Math. Anal. 46(4), (2014) 2987–3024.
+
+[49] P. Stefanov and G. Uhlmann, Inverse backscattering for the acoustic equation, SIAM J.
+     Math. Anal. 28 (1997), 1191-1204.
+
+[50] M. Taylor, Grazing rays and reflection of singularities of solutions to wave equations, Com-
+     mun. Pure Appl. Math. 29(1), (1976), 1-37.
+
+[51] G. Uhlmann, A time-dependent approach to the inverse backscattering problem, Inverse
+     Probl. 17, (2001), 703–716.
+
+[52] J.-N. Wang, Inverse backscattering problem for the acoustic equation in even dimensions,
+     J. Math. Anal. Appl. 220, (1998), 676–696.
+
+
+
+
+                                               28
+
