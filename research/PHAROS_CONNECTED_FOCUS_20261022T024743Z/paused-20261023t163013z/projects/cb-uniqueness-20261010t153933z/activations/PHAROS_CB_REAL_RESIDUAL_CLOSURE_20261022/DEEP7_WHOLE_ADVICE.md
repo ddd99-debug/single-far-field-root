@@ -1,0 +1,76 @@
+DEEP7 WHOLE ADVICE — sub75 — 2026-10-23
+
+**Whole judgment: no material mathematical gap found in the entire R7 candidate at its stated scope.** This covers S, all of P1–P8, RESULT, the complete source/cost/quantifier ledger, self-audit, and natural report 20261023T133334Z. It is one whole advisory judgment, not a fragment verdict or native acceptance. Fresh GM `66ce1b8903d3cef3` remains `proof_attempt`, `status=unverified`, `fact_id=null`.
+
+The supported scope is a **new jointly initialized deep member**: source-specific positive real correlation for the exact native-ac6 outer profile up to sign, realization by one finite positive-h physical source, and one finite ordinary outer decrease with complete finite costs. The comparison with a moving common-field interval is conditional on that independently supplied interval. No certificate at a frozen radius, first return, moving-source C1 transfer, renewal, or exact CB pair is included.
+
+Let P denote project `cb-uniqueness-20261010t153933z`, A=`P/activations/PHAROS_CB_REAL_RESIDUAL_CLOSURE_20261022`, and D=[DEEP7_WHOLE_ADVICE_SUPPORT](DEEP7_WHOLE_ADVICE_SUPPORT). The [complete reading/binding ledger](DEEP7_WHOLE_READ_LEDGER.md) distinguishes fresh proof reading from reused earlier scope records. The exact audited files are preserved under D/packet; all original worker files remain unchanged.
+
+**1. The physical-radius analyticity argument covers the complete observer.** R7 P2 works locally at every real b in `(237/(50k),8/k)`, using the actual sealed-housing exterior problem. The collar map sends the complete torus of radius b to the complete torus of radius b+t and is the identity near the full sphere `45/k`. Its metric and determinant are analytic in t in the required coefficient norms. The complete zero-inner-trace weak operator is invertible at every real reference b by native `9c6765dbbdd8695f`; a local Neumann series supplies analytic inverse dependence. No shell inverse or interior spectral exclusion is inserted.
+
+The upgrade from H1 dependence to point-source columns is paid: separated fundamental-solution loads, uniform finite-order boundary estimates, and the H1 Cauchy series with stronger local bounds give convergent series in sufficiently high wall Sobolev spaces before normal traces or point evaluations are taken. The physical normal factor in P2.4 is one for this parallel-wall map. The physical area Jacobian is separately J_b and is included exactly once. The annulus lies outside the fixed weak sphere. For the other observation component, the full Poisson FF4 kernel is the actual conormal for the indexed test plane; its angular derivatives and the full sphere are retained. This proves the required Yplus-valued analyticity and hence X-valued analyticity with the unchanged Cartesian derivative weights. It is stronger than merely smooth shape dependence and uses no additional measured incident data.
+
+Native `b0d83d237e1e7fff` supplies one actual stationary analytic W on all of `G_C_(237/(50k))`. Its trace, source derivatives, and real/imaginary parts are real analytic along the entire open radial interval. The local analytic inverse neighborhoods need not have a common size; they represent the same unique physical solutions on overlaps. No global bound is inferred from patching them.
+
+**2. The shallow nonzero witness is exactly the one needed here.** Fresh native ac6 S1–S6 and P §§1,3–4 were checked directly. They supply the same θ*, fixed real finite Fourier profile f0, and V0, with
+
+`(Obs L_(b_s), V0)_R >= δ_s z0²/2 > 0`.
+
+Native ac6 P4 chooses `δ_s<1/(2k)`, so `b_s=8/k−δ_s` lies inside R7's connected analytic interval. The continued fields agree by their common actual U_B and analytic uniqueness. At `b=b_s`, the parametrization, physical-area J, point `(θ*+π,π)`, three real profiles, original load `4πF(-d)`, ordinary far-field convention, c0, passive derivative, and complete X norm all coincide. Thus R7's L_b is literally ac6's L_delta there. The same native witness also gives both nonzero phase tests. R6 S20–28 explicitly retains this ac6 profile, and R6 P1 uses its θ*. No profile from native34 or a newly fitted Fourier truncation is substituted.
+
+The exact finite polynomial is an already selected mathematical witness, not a numerically printed coefficient list. Its coefficient sum in R7 P1.2 is a valid finite C^j price for that same profile. The later sign change only reverses its parameter orientation.
+
+**3. Passive normalization and simultaneous nonvanishing are correct.** Write T=P_b g_b and E=||T∞||² in ordinary far-field normalization. The full layer flux, using W=0 on the entire outer torus, gives
+
+`−Im(c0* bload(H0)) = kE`, hence `ρ(H0)=1`.
+
+Transpose reciprocity and the full conjugated Green identity make the Gram of real trace sources real symmetric; smooth approximation passes this identity to atomic rows in the separated observer. Differentiating the original quotient gives exactly
+
+`dρ(H0)[D] = [−Im(c0* bload(D)) − 2k Re<T∞,D∞c0>]/(kE) = N/(kE)`.
+
+Accordingly `L = Dc0 + (N/(kE))T`. R7 continues the numerator `Ltilde=kE Dc0+NT`, not an undefined normalized source through a zero of E. Conjugation and the real bilinear pairings preserve real analyticity. The fixed-profile scalar Φ is therefore analytic everywhere in the open radial interval, including any zero of E, and is strictly positive at b_s.
+
+The product `Φ Jphase Kphase` has that same nonzero shallow witness. Its zeros on the stated compact deep window are finite because the window lies strictly inside the analytic interval. Choosing a new b outside this finite set simultaneously pays the source correlation, the phase determinant, and the opposite-point value. Axisymmetry makes the first two real profiles independent of φ, and the third profile cosφ is independent of them. Full far-field uniqueness then gives G0>0 and E>0 at the chosen b. The argument does not infer the correlation from rank alone.
+
+The passive term is orthogonal to the half-turn-odd V0 in this exact norm, but is retained in L, ||L||, the quotient, and every source/error estimate. The full adjoint formula S6 has the correct conjugations. Its positive pairing excludes annihilation by this source's own Riesz functional; it establishes neither range membership nor absence of all other separating covectors. No angle lower bound uniform in b is claimed.
+
+**4. The finite row construction realizes this source, including the reduced row.** In P4, periodic quadrature of the complete Yplus-valued integrand has an O(s6) alias bound from six angular derivatives. The far-corner node is exactly `(θ*+π−s/2,π−s/2)`, so its contribution is `s²D+O(s³)`. Replacing its row by zero is only intermediate coefficient bookkeeping. The final total real perturbation is at most s8 and makes every row nonzero, nonpolar, and direction-distinct. At fixed n the finitely many forbidden rays have empty interior, so the stated selection is possible. The small corner channel remains present.
+
+Thus `H_n=H0−s²D+O_Yplus(s³)`. The complete quotient gives `ρ_n=1−s²N/(kE)+O(s³)` and hence the actual source residual `T−ρ_n H_n c0=s²L+O_Yplus(s³)`, with the passive term's sign as printed. The full real symmetric A_n satisfies all three rows of `(A_n−ikG_n)ρ_n c0=b_n`. Its off-diagonal consistency is exactly the optical quotient identity. Fixing the intended source coefficient's third entry to zero does not remove the physical third equation or physical third coefficient.
+
+The constant offsets for the R6 cell-integral law include the deliberate O(s²) deletion bias as well as the midpoint error; their total is O(s²), and is already charged in the source expansion. This identifies the a=0 rows only. It does not supply a moving-row interval or import R6's author-level conclusions.
+
+**5. Every native428 input is occupied for the constant compact family.** The following checks use its full I1–I6 statement and the carrying proof passages, rather than treating conditional transfer as unconditional occupancy.
+
+| Native input | R7's actual supplied data and check |
+|---|---|
+| I1: housing, cavity and control clearance | The torus is legal, smooth, has connected exterior and positive reach, and lies inside 44/k. The original cavity fits because `z1<3π/2<3799/800<kb`; distance to the core circle is at most distance to x0. The usable clearance is the actual positive `b−z1/k`, not the old shallow `>2/k` reserve. A control collar fits inside it. |
+| I2: rows, endpoints, routes and all margins | P4 supplies a finite nonzero real row list and distinct fixed housing endpoints. P5 protects the two polar caps and a separate tuning patch, and constructs disjoint smooth normal-ended arcs in the connected torus-minus-cavity region. Finiteness and compactness give positive row, endpoint, mutual, unintended-wall, nonlocal and tubular margins, finite curvature/derivative bounds, and positive actual lengths. These may deteriorate with n; n is fixed before h. In the native tube formula, the lengths are the arclengths in z=kx, as required by native428, so a physical route length is multiplied by k before use. |
+| I3: literal geometry | The housing/cavity positive defining functions, exact circular distance-tube function, fixed smooth extensions, and the native even smoothed minimum at h²/100 are specified. Normal end segments give independent wall/tube gradients at the only junctions; all other intersections are excluded by the paid margins. The subsequent protected controls do not enlarge the housing. |
+| I4: actual sealed-field bounds | P2 gives finite full-observer Poisson/source-derivative and conormal bounds for this fixed smooth housing, including complete FF4 and the original-plane conormal. These bounds concern the sealed housing and do not assume thin-channel convergence. |
+| I5: original load, Gram and real target | P4 provides the full H_n, linked b_n, real symmetric A_n, and `G_n >= λ_min(G0)I/2`. The third row and all Gram cross terms remain. Every parameter derivative of this constant family is zero. |
+| I6: nesting | The original B is fixed and legal, with `C_b` compactly contained in B and gap `8/k−b>0`. The control support is strictly internal. |
+
+The six controls have an invertible quadratic Gram on their protected open patch: a homogeneous quadratic form vanishing on that patch vanishes on the sphere and hence has zero matrix. The construction uses the original six-control form, not extra modes or controls. Native428 then supplies the **same vector root of all six real equations** `Re Z=t_h² A_n`, with `|u_h|=O_n(h³)`.
+
+The radius normalization agrees exactly with the native cell law. With `γ_cell=−q_cav η_cell/k³` and `Y(ξ)=sqrt(3/(4π))ξ`, the printed β gives
+
+`γ_cell ℓ_p³ exp(μβ_p) Y(ξ_p) = |r_p| ξ_p = r_p`.
+
+Thus the physical area, cavity normalization, actual dimensionless route length, full cell, and row strength are consistent. There is no missing k or 4π factor and no double counting of the spherical-harmonic normalization. The very small reduced row only enlarges finite design-dependent β/clearance thresholds; h is chosen afterwards.
+
+At these same roots, the complete physical reconstruction is `U_D=v_phys+Hhat chat`, with the original linked load and full `Ghat`. The difference formula P5.2 and error P5.3 match native428 S4–S6. They retain background, cap variation, mass errors, all three coefficients, all Gram entries and the complementary fluid. The physical C0 modulus tends to zero at fixed n. Its derivative is never taken. Genus n², positive channels, reach `c_n h²/k`, fixed gap, and the large full inverse `C_n[1+2/(kg_n t_h²)]` follow at the same root and scale.
+
+**6. Initial choice order and the finite outer decrease close without a circular price.** First fix b, f, η, ell, v, all profile prices, the macroscopic outer chart/inverse, and the quadratic constant M. In the optional CW branch, first also fix a symmetric subinterval of the independently supplied same-f0 family and the continuum Gram/phase reserves. Choose one even n meeting all source and amplitude inequalities; construct its finite rows/routes/controls; then choose one strictly positive h meeting the native physical thresholds and `E_n(h)<=η s² ell/16`. Each h condition is eventual for this fixed design. No n-uniform inner inverse or differentiated small error is used.
+
+The resulting original residual satisfies `||R−s²L||_X<=ε s²ell`, ε=η/8, so its norm is comparable to s²ell and `(R,V)_R >= (η/2)e v`. The actual amplitude is `a_R=(R,V)_R/(4v²)>0`, bounded above by e/(4v). The outer chart is separated from C_b; its geometry, normal/area, ambient inverse, complete pulled field and complete far-field costs are O(a_R)=O(e), with constants fixed before n,h. The potentially enormous inner inverse is recorded separately: the inner physical material does not move in this step.
+
+The fixed outer weak problem yields the actual Taylor remainder `<=M a_R²/2`; it is not a formal jet in an unknown deep domain. The exact linear calculation gives `q_lin²=1−7η²/64`. Since the initial selection pays `e<=16v²(1−q_lin)/M` when M>0, the nonlinear remainder is at most `(1−q_lin)e/2`. Therefore the claimed full-X decrease by `q_step=(1+q_lin)/2<1` follows on this one actual positive-h pair. The proof uses the original pre-step residual, retains the complete physical fields, and preserves nesting and CB geometry.
+
+**7. The CW and frozen-state boundaries are essential parts of the whole result.** The supplied W_t^0 must be the actual same-f0 family on all `G_C_(237/(50k))`, on an open interval containing zero with the required finite mixed bounds. The sign choice uses `W_a=W^0_(sign(Φ)a)` on a symmetric subinterval of that same family. Gram/phase reserves and the final amplitude comparison are selected before n,h, so `a_R<=α/2` places the full executed segment inside the supplied interval. Native b0 supplies only the stationary W. Neither finite jets nor R5's author packet supplies this CW input.
+
+The new good b is not a certificate for exactly `19/(4k)` or any other previously frozen R6 radius. The old finite source, positive h, roots and ac6 amplitude are not reselected under an old-state label. A zero of Φ at an old radius would leave the full adjoint test undecided. Even in the new construction, no moving finite-row/route margin, normalized physical C1 transfer, first same-class return, affordable repeat, or exact equal-FF4 endpoint is proved.
+
+**Delivery and status.** All 20 final-manifest entries, all 21 declared source bindings, all eight component sizes, the nine exact GM component frames, natural-report equality, and fresh GM claim/evidence/links equality passed. Fresh S/P/predecessor strings for all six used native facts match the author's cited native copies. These are identity checks, not a gate. The earlier scope ledgers and main receipt `f9092c9f9079db23` were reused without reopening the conormal history or repeating a conditional eliminator. R37's new-deep first-return work and R8's moving C1 work were not rederived or modified.
+
+Only this advice, its complete concise ledger and reader-owned support files are delivered. No Goal call, actor action, gate, credential/private-memory access, mathematical computation, external publication, automatic successor, or original-packet edit occurred.

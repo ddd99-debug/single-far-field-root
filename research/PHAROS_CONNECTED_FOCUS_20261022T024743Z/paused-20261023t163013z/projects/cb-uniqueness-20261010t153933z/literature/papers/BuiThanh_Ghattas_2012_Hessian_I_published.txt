@@ -1,0 +1,2280 @@
+Home   Search    Collections   Journals   About   Contact us    My IOPscience
+
+
+
+
+       Analysis of the Hessian for inverse scattering problems: I. Inverse shape scattering of
+
+       acoustic waves
+
+
+
+       This article has been downloaded from IOPscience. Please scroll down to see the full text article.
+
+       2012 Inverse Problems 28 055001
+
+       (http://iopscience.iop.org/0266-5611/28/5/055001)
+
+       View the table of contents for this issue, or go to the journal homepage for more
+
+
+
+
+       Download details:
+       IP Address: 128.83.68.73
+       The article was downloaded on 05/04/2012 at 07:31
+
+
+
+       Please note that terms and conditions apply.
+IOP PUBLISHING                                                                              INVERSE PROBLEMS
+Inverse Problems 28 (2012) 055001 (32pp)                              doi:10.1088/0266-5611/28/5/055001
+
+
+
+
+Analysis of the Hessian for inverse scattering
+problems: I. Inverse shape scattering of acoustic waves
+                 Tan Bui-Thanh 1 and Omar Ghattas 1,2,3
+                 1 Institute for Computational Engineering and Sciences, The University of Texas at Austin,
+
+                 Austin, TX 78712, USA
+                 2 Jackson School of Geosciences, The University of Texas at Austin, Austin, TX 78712, USA
+                 3 Department of Mechanical Engineering, The University of Texas at Austin, Austin, TX 78712,
+
+                 USA
+
+                 E-mail: tanbui@ices.utexas.edu and omar@ices.utexas.edu
+
+                 Received 20 June 2011
+                 Published 4 April 2012
+                 Online at stacks.iop.org/IP/28/055001
+
+                 Abstract
+                 We derive expressions for the shape Hessian operator of the data misfit
+                 functional corresponding to the inverse problem of inferring the shape of a
+                 scatterer from reflected acoustic waves, using a Banach space setting and the
+                 Lagrangian approach. The shape Hessian is then analyzed in both Hölder and
+                 Sobolev spaces. Using an integral equation approach and compact embeddings
+                 in Hölder and Sobolev spaces, we show that the shape Hessian can be
+                 decomposed into four components, of which the Gauss–Newton part is a
+                 compact operator, while the others are not. Based on the Hessian analysis, we
+                 are able to express the eigenvalues of the Gauss–Newton Hessian as a function
+                 of the smoothness of the shape space, which shows that the smoother the shape
+                 is, the faster the decay rate. Analytical and numerical examples are presented
+                 to validate our theoretical results. The implication of the compactness of the
+                 Gauss–Newton Hessian is that for small data noise and model error, the discrete
+                 Hessian can be approximated by a low-rank matrix. This in turn enables fast
+                 solution of an appropriately regularized inverse problem, as well as Gaussian-
+                 based quantification of uncertainty in the estimated shape.
+                 (Some figures may appear in colour only in the online journal)
+
+
+1. Introduction
+
+A feature of many ill-posed inverse problems is that the Hessian operator of the data misfit
+functional is a compact operator with rapidly decaying eigenvalues. This is a manifestation of
+the typically sparse observations, which are informative about a limited number of modes of
+the infinite-dimensional field we seek to infer. The Hessian operator (and its finite-dimensional
+discretization) play an important role in the analysis and solution of the inverse problem. In
+particular, the spectrum of the Hessian at the solution of the inverse problem determines the
+degree of ill-posedness and provides intuition on the construction of appropriate regularization
+0266-5611/12/055001+32$33.00 © 2012 IOP Publishing Ltd        Printed in the UK & the USA                   1
+Inverse Problems 28 (2012) 055001                                        T Bui-Thanh and O Ghattas
+
+strategies. This has been observed, analyzed and exploited in several applications including
+shape optimization [1, 2] and inverse wave propagation [3–5], to name a few.
+     Moreover, solution of the inverse problem by the gold standard iterative method—
+Newton’s method—requires ‘inversion’ of the Hessian at each iteration. Compactness of
+the Hessian of the data misfit functional accompanied by sufficiently fast eigenvalue decay
+permits a low rank approximation, which in turn facilitates rapid inversion or preconditioning
+of the regularized Hessian [3, 6]. Alternatively, the solution of the linear system arising at
+each Newton iteration by a conjugate gradient method can be very fast if the data misfit
+Hessian is compact with rapidly decaying eigenvalues and the conjugate gradient iteration is
+preconditioned by the regularization operator [7]. Finally, under a Gaussian approximation
+to the Bayesian solution of the inverse problem, the covariance of the posterior probability
+distribution is given by the inverse of the Hessian of the negative log likelihood function.
+For Gaussian data noise and model error, this Hessian is given by an appropriately weighted
+Hessian of the data misfit operator, e.g. [8]. Here again, exploiting the low-rank character of
+the data misfit component of the Hessian is critical for rapidly approximating its inverse, and
+hence the uncertainty in the inverse solution [4, 5, 9, 10].
+     In all of the cases described above, compactness of the data misfit Hessian is a critical
+feature that enables fast solution of the inverse problem, scalability of solvers to high
+dimensions and estimation of uncertainty in the solution. With this motivation, here we
+analyze the shape Hessian operator for inverse acoustic shape scattering problems, and study
+its compactness. Our analysis is based on an integral equation formulation of the Helmholtz
+equation, adjoint methods and compact embeddings in Hölder and Sobolev spaces. These tools
+allow us to state the shape derivatives in a Banach space setting, and then to analyze the shape
+Hessian in detail. In particular, the Gauss–Newton component of the full Hessian is shown
+to be a compact operator, and the decay rate of its eigenvalues is quantified as a function of
+the shape smoothness. Furthermore, under certain conditions, the eigenvalues can be shown
+to decay exponentially.
+     The remainder of the paper is organized as follows. Section 2 briefly derives and formulates
+two-dimensional forward and inverse shape acoustic scattering problems, followed by
+section 3 on a general framework for shape derivatives in a Banach space setting. Using
+the results in section 3 and a Lagrangian approach, we then derive shape derivatives for the
+inverse shape scattering problem in section 4. Section 5 justifies the shape derivations by
+studying the well-posedness of the (incremental) forward and (incremental) adjoint equations,
+and the regularity of their solutions. Next, we analyze the shape Hessian in Hölder spaces in
+section 6, and then extend the analysis to Sobolev spaces in section 7. Section 8 expresses
+the decay rate of the eigenvalues of the Gauss–Newton component in terms of the shape
+smoothness. In order to validate our theoretical developments, we give analytical as well as
+numerical examples in sections 9 and 10. Finally, the conclusions of the paper are presented
+in section 11, and straightforward extensions of two-dimensional results to three dimensions
+are discussed in the appendix.
+
+
+2. Forward and inverse shape scattering formulations
+
+2.1. Forward shape scattering formulation
+For simplicity of exposition, we will exclusively work with the two-dimensional setting;
+extensions to three dimensions will be presented in the appendix. We further assume that
+the scatterer S (for convenience, one scatterer is considered, but all the results in this paper
+hold true for multiple scatterers) under consideration is sound-soft. If the incident wave is a
+
+2
+Inverse Problems 28 (2012) 055001                                          T Bui-Thanh and O Ghattas
+
+plane wave, we can eliminate the time harmonic factor e−iωt , where i2 = −1, and the acoustic
+scattering problem can be cast into the following exterior Helmholtz equation [11]:
+                 ∇ 2U + k2U = 0 in ,                                                          (1a)
+
+                 U = −U I on s ,                                                              (1b)
+                                 
+                     √ ∂U
+                  lim r      − ikU = 0,                                                        (1c)
+                 r→∞      ∂r
+where k is the wave number, U the scattered field, U I the incident field which is assumed to be
+an entire solution of the Helmholtz equation (1a),  the exterior domain given by  = R2 \ S
+                                                                                             x
+and (1c) the radiation condition which is assumed to be valid uniformly in all directions x  .
+     We have derived the governing equations (1) for two-dimensional acoustic scattering under
+time harmonic incident wave assumption. It turns out that two-dimensional electromagnetic
+scattering on perfect electric conducting obstacles is governed by the same set of equations.
+Consequently, all the results in this paper are valid for both acoustic and electromagnetic
+scattering problems in two dimensions.
+
+
+2.2. Inverse shape scattering formulation
+For the inverse problem, the task is to reconstruct the scatterer’s shape given scattered field data
+observed at some parts of the domain. For simplicity in the following analysis, the observed
+scattering data are assumed to be noise-free.
+     The inverse task can be formulated as the following PDE-constrained shape optimization
+problem:
+                          
+                min J =       K(x)|U − U obs |2 d                                               (2)
+                  S                
+
+ subject to
+                 ∇ 2U + k2U = 0 in ,                                                          (3a)
+
+                 U = −U I            on s ,                                                   (3b)
+                                              
+                        √           ∂U
+                  lim       r          − ikU          = 0,                                     (3c)
+                 r→∞                ∂r
+where quantities with superscript ‘obs’ are the observed data. K(x) denotes the observation
+operator with compact support and supp K ⊂ . We identify
+                                  
+               Kϕ =     Kϕ d =       1supp K ϕ d,
+                                              
+
+where 1supp K is the characteristic function of the set supp K. In particular, if the measurements
+                   j , j = 1, . . . , N
+are pointwise at xobs                   obs
+                                            , we have
+                                        
+                                                obs
+                                         N
+                                                 
+                 Kϕ =            Kϕ d =   ϕ xobs
+                                              j     .
+                                              j=1
+
+For simplicity in writing, we define b = supp K.
+
+                                                                                                  3
+Inverse Problems 28 (2012) 055001                                              T Bui-Thanh and O Ghattas
+
+3. Shape derivatives in a Banach space setting
+
+If we restrict our attention to a special shape space which is Banach, the shape calculus
+becomes the usual differential calculus on Banach spaces and many interesting conclusions
+can be drawn. As we will see in what follows, only Fubini’s theorem and Leibniz’ rule are
+necessary to derive the first and second order shape derivatives in this setting.
+     Following [12, 13], we represent the shape by its boundary. In particular, we assume that
+the scatterer S  R2 is a simply connected domain and starlike with respect to the origin.
+Thus, its boundary ∂S can be parametrized as
+                 ∂S ≡ s = {r = r(θ ) er : θ ∈ [0, 2π ]} ,       er = [cos θ , sin θ ]T .          (4)
+We assume that s belongs to the Hölder continuous class C          for 0 < α ⩽ 1. That is, the
+                                                                    m,α
+
+radius r lives in the Hölder continuous space Cm,α ([0, 2π ]) with the periodic condition
+                 r ( j) (0) = r ( j) (2π ),   j = 0, . . . , m,                                     (5)
+where the superscript ( j) denotes the jth derivative with respect to θ . To the end of the paper,
+unless otherwise stated, functions defined on [0, 2π ] are periodic in the sense of (5).
+     We are now in the position to derive the shape derivatives. For the purpose of this paper,
+it suffices to consider the first order shape derivative of the following functional:
+                      
+                 I=       f (x) d.                                                            (6)
+                         
+The following lemma provides the shape derivatives of I that will be used later in the derivation
+of the shape Hessian for our inverse shape scattering problems (an analogous result for interior
+problems can be found in [13]).
+                                       
+Lemma 1. Assume that f ∈ C1 R2 ; then, I is twice continuously Fréchet differentiable for
+all r ∈ C1 ([0, 2π ]), and its shape derivatives are given as
+                   2π                
+                                                    rr̂
+DI(r; r̂) = −            f rr̂ dθ = −       f√           ds,                                 (7a)
+                    0                    s       r +r2
+                                                   2
+
+                       2π                                       
+                                ∂f     f                     ∂f    f      rr̂r̃
+D2 I(r; r̂, r̃) = −                 +       rr̂r̃ dθ = −         +     √        ds           (7b)
+                       0        ∂er   r                   s ∂er   r    r 2 +r2
+for all r̂, r̃ ∈ C1 ([0, 2π ]).
+
+Proof. We use the Leibniz rule to compute the first Gâteaux variation to obtain the shape
+derivative formulas (7a) and (7b). Then, it is obvious that both DI(r; r̂) and D2 I(r; r̂, r̃)
+are linear and continuous with respect to r̂ (and r̃). Now the continuity of DI(r; r̂) and
+D2 I(r; r̂, r̃) with respect to r is straightforward owing to f ∈ C1 (R2 ). Hence, a classical result
+on sufficiency for the Fréchet derivative [14] ends the proof.                                    
+
+
+4. Shape derivative derivations for inverse wave scattering problems
+
+In this section, we derive the shape gradient and shape Hessian using a reduced space approach,
+and the justifications for our derivations are provided in the next section. We begin with a useful
+observation on the radiation condition. Since the radiation condition (1c) is valid uniformly in
+                 x
+all directions x , we rewrite the radiation condition as
+                 ∂U
+                    − ikU = ϕ(r) = o(r−1/2 ),
+                 ∂r
+4
+Inverse Problems 28 (2012) 055001                                            T Bui-Thanh and O Ghattas
+
+where r is the radius of a sufficiently large circle ∞ .
+   It can be seen that the cost functional (2) is real-valued while the constraints (3a)–(3c) are
+complex-valued. Consequently, the usual Lagrangian approach will not make sense and care
+must be taken. Following Kreutz-Delgado [15], we define the Lagrangian as
+                                                                                 
+                                                                    ∂U
+L=J +         u(∇ 2U + k2U ) d +         us U + U I ds +       ur        − ikU − ϕ ds
+                                      s                    ∞       ∂r
+                                                                    
+                                                          I              ∂U
+                +     u(∇ U+k U ) d+
+                          2      2
+                                                us (U+U ) ds+       ur       + ikU − ϕ ds,
+                                            s                  ∞      ∂r
+                                                                                                   (8)
+where the overline, when acting on forward and adjoint states (and their variations), denotes
+the complex conjugate.
+     Taking the first variation of the Lagrangian with respect to u, us , ur in the
+directions û, ûs , ûr and arguing that the variations û, ûs , ûr are arbitrary yield the forward
+equations (3a)–(3c).
+     Now taking the first variation of the Lagrangian with respect to U and arguing that its
+variation Û is arbitrary yields the following adjoint equations:
+                  ∇ 2 u + k2 u = −K (U − U m ) in ,                                              (9a)
+
+                  u = 0 on s ,                                                                  (9b)
+                                   
+                       √ ∂u
+                   lim r       + iku = 0.                                                        (9c)
+                  r→∞       ∂r
+    The other adjoint variables are found to be
+                     ∂u
+               us =        on s , and ur = −u on ∞ ,
+                     ∂n
+and they are
+           eliminated so that the Lagrangian now becomes
+                                            
+L=J +        u(∇ 2U + k2U ) + ∇ · U + U I ∇u d
+                                      
+                                                
+                           ∂U                                  ∂u
+               −      u       − ikU − ϕ ds −            U + UI       ds
+                   ∞      ∂r                     ∞             ∂r
+                                                        
+                                                    I
+               +     u ∇ 2U + k2U + ∇ · U + U ∇u d
+                        
+                                                
+                           ∂U                                    ∂u
+               −      u       + ikU − ϕ ds −          (U + U I ) ds.                     (10)
+                   ∞      ∂r                      ∞            ∂r
+Now the shape derivative of the Lagrangian (10) can be obtained using formula (7a), i.e.
+                               2π
+                                                                   I
+               DJ (r; r̂) = −      [∇(U + U I ) · ∇u + ∇(U + U ) · ∇u]rr̂ dθ ,           (11)
+                                    0
+where the boundary conditions for both forward and adjoint states on the scatterer’s surface
+have been used to lead to (11).
+     For the sake of convenience in deriving the shape Hessian, the state and adjoint equations
+are best expressed in the weak form. As a direct consequence of the above variational calculus
+steps, the weak
+             form of the forward problem reads
+S(r, U ) =        û(∇ 2U + k2U ) + ∇ · [(U + U I )∇ û] d
+              
+                                                 
+                                ∂U                                  ∂ û
+                   −       û      − ikU − ϕ ds −         (U + U I ) ds = 0,       ∀û,          (12)
+                        ∞      ∂r                     ∞           ∂r
+                                                                                                    5
+Inverse Problems 28 (2012) 055001                                            T Bui-Thanh and O Ghattas
+
+and similarly for the adjoint problem we have
+                                                          
+T (r, U, u) =     Û ∇ 2 u + k2 u + K (U − U m ) + ∇ · u∇Û d
+                 
+                                              
+                                   ∂u                  ∂ Û
+                 −        Û          + iku ds −     u      ds = 0,   ∀Û.                       (13)
+                     ∞            ∂r             ∞   ∂r
+
+    Next, the shape Hessian is obtained by simply computing the first variation of the shape
+gradient DJ r; r̂ using the shape derivative formula (7b), i.e.
+                      2π                                     I
+                          ∂[∇(U + U I ) · ∇u + ∇(U + U ) · ∇u]
+D2 J (r; r̂, r̃) = −                                                rr̂r̃ dθ
+                       0                       ∂er
+                     2π
+                                                           I
+                  −      [∇(U + U I ) · ∇u + ∇(U + U ) · ∇u] r̂r̃ dθ
+                      0
+                     2π
+                  −      [∇Ũ (r̃) · ∇u + ∇Ũ (r̃) · ∇u] rr̂ dθ
+                      0
+                     2π
+                                                               I
+                  −      [∇(U + U I ) · ∇ ũ(r̃) + ∇(U + U ) · ∇ ũ(r̃)] rr̂ dθ .         (14)
+                     0
+As mentioned at the beginning of this section, the reduced space approach is employed, and
+hence the variations in state Ũ and adjoint ũ cannot be arbitrary. Instead, by forcing the first
+variations of S(r, U ) and T (r, U, e) to vanish, Ũ is the solution of the so-called incremental
+forward equation:
+                                                      
+                                  ∂ û       ∂  U +  U I
+    û(∇ 2Ũ + k2Ũ ) d +              Ũ +              r̃ ds
+                              s ∂n             ∂er
+                          
+                             ∂ Ũ
+                −       û        − ikŨ ds = 0, ∀û,                                        (15)
+                     ∞      ∂r
+and ũ is the solution of the incremental adjoint equation
+                                                        
+                                         ∂ Û        ∂u
+    Û (∇ ũ + k ũ + KŨ ) d +
+          2      2
+                                                ũ +     r̃ ds
+                                     s ∂n          ∂er
+                                       
+                              ∂ ũ
+                 −       Û        + ikũ ds = 0, ∀Û.                                           (16)
+                      ∞      ∂r
+The corresponding strong form of the incremental forward equation reads
+                 ∇ 2Ũ + k2Ũ = 0 in ,                                                        (17a)
+
+                      ∂ (U + U I )
+                 Ũ = −            r̃ on s ,                                                  (17b)
+                          ∂er
+                        
+                     √ ∂ Ũ
+                  lim r       − ikŨ = 0.                                                       (17c)
+                 r→∞      ∂r
+
+     Similarly, the incremental adjoint equation in the strong form is
+                 ∇ 2 ũ + k2 ũ = −KŨ         in ,                                           (18a)
+
+                          ∂u
+                 ũ = −       r̃     on s ,                                                   (18b)
+                          ∂er
+6
+Inverse Problems 28 (2012) 055001                                                              T Bui-Thanh and O Ghattas
+
+                                                   
+                             √           ∂ ũ
+                  lim            r            + ikũ = 0.                                                         (18c)
+                 r→∞                     ∂r
+
+     Unlike the speed method [16], the Banach space setting always guarantees the symmetry
+of the shape Hessian due to the standard result on symmetry of mixed derivatives in differential
+calculus [17, 14]. The symmetry of the shape Hessian in (14) is hidden in the last two terms.
+Our next step is to rewrite them into a form where the symmetry is apparent. In order to do this,
+we choose r̃ = r̂ and û = ũ(r̃) in the incremental forward equation (15). For the incremental
+adjoint equation (16), we take Û = Ũ (r̂). Then, subtracting the forward equation from the
+adjoint equation, after some simple integration by parts, gives
+                                                                          
+                     ∂ (U + U I ) ∂ ũ(r̃)             ∂ Ũ (r̂) ∂u
+                                           r̂ ds =                  r̃ ds +     KŨ (r̂)Ũ (r̃) d. (19)
+                  s     ∂er        ∂n              s    ∂n ∂er              
+Moreover, on s , we have the following trivial identities:
+                                                                             ∂ (U + U I )
+                 U + UI = 0                   ⇒ ∇(U + U I ) =                             n,
+                                                                                 ∂n
+                                                     ∂u
+                 u=0                 ⇒ ∇u =             n,
+                                                     ∂n
+                                               r                  ∂ (U + U I )    ∂ (U + U I )     r
+                 er · n = −                                 ⇒                 =−                          ,
+                         r2 + r (1) 2                                 ∂er             ∂n        r + r (1) 2
+                                                                                                 2
+                   ∂u    ∂u         r
+                 ⇒     =−               .
+                   ∂er   ∂n r2 + r (1) 2
+Thus, (19) becomes
+     2π                                    2π                         
+         ∂ (U + U I ) ∂ ũ(r̃)                    ∂ Ũ (r̂) ∂u
+−                              rr̂ dθ = −                      rr̃ dθ +    KŨ (r̂)Ũ (r̃) d. (20)
+     0         ∂n       ∂n                   0       ∂n ∂n               
+Finally, combining equations (20) and (14) gives the symmetric form of the shape Hessian
+                  
+D J (r; r̂, r̃) =
+  2
+                     K[Ũ (r̂)Ũ (r̃) + Ũ (r̃)Ũ (r̂)] d
+                                                       
+                                            H1 (r;r̂,r̃)
+                      2π                                     
+                                     ∂ Ũ (r̂) ∂u ∂ Ũ (r̂) ∂u
+                 −                               +               rr̃ dθ
+                         0              ∂n ∂n        ∂n ∂n
+                                                                   
+                                                   H2 (r;r̂,r̃)
+                      2π                                     
+                                     ∂ Ũ (r̃) ∂u ∂ Ũ (r̃) ∂u
+                 −                               +               rr̂ dθ
+                         0              ∂n ∂n        ∂n ∂n
+                                                                   
+                                                   H2 (r;r̃,r̂)
+                      2π                                   I
+                                                                   
+                                     ∂ (U + U I ) ∂u ∂ (U + U ) ∂u
+                 −                                   +               r̂r̃ dθ
+                         0               ∂n       ∂n     ∂n     ∂n
+                                                                        
+                                                           H3 (r;r̂,r̃)
+                      2π                                                         I
+                                 ∂[∇(U + U ) · ∇u + ∇(U + U ) · ∇u]
+                                                      I
+                 −                                                  rr̂r̃ dθ .                                     (21)
+                                                ∂er
+                     0                                                  
+                                                              H4 (r;r̂,r̃)
+
+
+                                                                                                                      7
+Inverse Problems 28 (2012) 055001                                              T Bui-Thanh and O Ghattas
+
+5. Regularity of the forward and adjoint solutions
+
+In this section, we will justify what we have done in section 4 by studying the well-posedness
+of the forward and adjoint equations, and the regularity of their solutions. We will assume that
+the scatterer’s surface s is sufficiently smooth so that the forward and adjoint solutions can
+be shown to be classical using an integral equation method.
+     First we introduce the standard surface potentials [11, 18],
+                            
+                 Sϕ(x) = 2        (x, y)ϕ(y) ds(y), x ∈ s ,                              (22a)
+                               s
+
+                              
+                                    ∂ (x, y)
+                  Dϕ(x) = 2                  ϕ(y) ds(y),     x ∈ s ,                            (22b)
+                                  s ∂n(y)
+
+                               
+                   ∗                  ∂ (x, y)
+                  D ϕ(x) = 2                   ϕ(y) ds(y),    x ∈ s ,                            (22c)
+                                    s ∂n(x)
+
+                                       
+                               ∂             ∂ (x, y)
+                  T ϕ(x) = 2                          ϕ(y) ds(y),   x ∈ s ,                     (22d)
+                             ∂n(x)         s ∂n(y)
+where     is the zero order Hankel function of the first kind for the (incremental) forward
+equation(s), namely
+                           i
+                 (x, y) = H01 (x − y),
+                           4
+and the zero order Hankel function of the second kind for the (incremental) adjoint solution(s),
+i.e.
+                             i                 i
+                 (x, y) = − H02 (x − y) = − H01 (x − y).
+                             4                 4
+     Our analysis needs the following useful result due to Kirsch [19, 20].
+Lemma 2. Let m ∈ N ∪ {0} and α ∈ (0, 1]. Then,
+ (i) Let s ∈ Cm+1,α if m ⩾ 1, and s ∈ C2 if m = 0, then:
+      • S and D map Cm,α (s ) continuously into Cm+1,α (s ).
+      • T maps Cm+1,α (s ) continuously into Cm,α (s ).
+(ii) Let s ∈ Cm+2,α , then D∗ maps Cm,α (s ) continuously into Cm+1,α (s ).
+
+
+Proof. See Kirsch [20] for the proof.                                                                
+    Note that Cm,α (s ), provided s ∈ Cm,α , denotes the space of m-times differentiable
+functions whose mth derivative is Hölder continuous with exponent α on s . If s is
+parametrized as in (4), where r ∈ Cm,α ([0, 2π ]), we define Cm,α (s ) as the space of all
+functions ϕ such that ϕ (r) ∈ Cm,α ([0, 2π ]). The following corollary follows immediately
+from the preceding lemma.
+Corollary 1. Let m ∈ N ∪ {0} and α ∈ (0, 1]. Suppose s ∈ Cm+1,α if m ⩾ 1, and s ∈ C2 if
+m = 0; then, S and D are compact in both Cm,α (s ) and Cm+1,α (s ).
+
+Proof. The proof is trivial by the following two facts.
+    (i) For s ∈ C0,1 and i < j, the embedding from C j,α into Ci,α is compact [21].
+
+8
+Inverse Problems 28 (2012) 055001                                                T Bui-Thanh and O Ghattas
+
+(ii) For continuous linear operators L : X → Y and M : Y → Z, the operator ML is compact
+     if either L or M is compact [22].
+Now it is obvious that S is compact in Cm,α (s ) since it maps Cm,α (s ) continuously into
+Cm+1,α (s ) and the continuous embedding from Cm+1,α (s ) into Cm,α (s ) is compact. The
+proofs for other cases are similar.                                                       
+    A standard approach for solving the (incremental) forward equation(s) using integral
+equation methods is to look for solution as the combination of the single and double potentials
+
+                 v(x) = D̃ϕ(x) − iS̃ϕ(x),       x ∈ R2 \ s ,                                        (23)
+where                       
+                 S̃ϕ(x) =           (x, y)ϕ(y) ds(y),    x ∈ R2 \ s ,                               (24)
+                               s
+                             
+                                  ∂ (x, y)
+                 D̃ϕ(x) =                  ϕ(y) ds(y),     x ∈ R2 \ s .                             (25)
+                                s ∂n(y)
+
+    The following extension properties of S̃ and D̃ determine the regularity of the forward and
+adjoint solutions.
+Lemma 3. Assume m ∈ N ∪ {0} and α ∈ (0, 1]. Let s ∈ Cm+1,α if m ⩾ 1, and s ∈ C2 if
+m = 0. Then,
+                                                        
+ (i) S̃ maps Cm,α (s ) continuously into Cm+1,α R2 \ s , 
+(ii) D̃ maps Cm+1,α (s ) continuously into Cm+1,α R2 \ s .
+
+Proof. We proceed by induction. The proof for m = 0 is done in [18] (theorems 2.17 and
+2.23). Now assume that the assertions are true for m − 1 and we need to show that they hold
+for m as well. We begin by the following important identities: ∀x ∈ R2 \ s :
+                                                                      
+                                                                ∂ (ϕτ )
+                 ∇x S̃ϕ(x) =      ∇x (x, y)ϕ(y) ds(y) = S̃                 − D̃ (ϕn)            (26)
+                               s                                 ∂s
+and
+                             
+                                     ∂ (x, y)
+                 ∇x D̃ϕ(x) =      ∇x           ϕ(y) ds(y) = k2 S̃ (ϕn) + ∇˜ x S̃ (∇ϕ · τ ),     (27)
+                               s     ∂n(y)
+                                                                                  
+where we have defined the tangent vector τ = dy    ds
+                                                      and ∇˜ x ϕ = ∂x ∂ϕ
+                                                                        2
+                                                                          , − ∂ϕ
+                                                                              ∂x1
+                                                                                   . We now give the
+proof for (26) and the proof for (27) follows similarly. Using ∇x (x, y) = −∇y (x, y), we
+have
+                                                       
+                                                              ∂ (x, y)
+∇x S̃ϕ = −       [∇y (x, y) · τ (y)] ϕ(y) τ (y) ds(y) −                  ϕ(y) n(y) ds(y).
+              s                                      s ∂n(y)
+                         ∂ (x,y)
+                          ∂s(y)
+
+A simple integration by parts yields
+                                                
+                   ∂ (x, y)                                              ∂ [ϕ(y) τ (y)]
+                            ϕ(y) τ (y) ds(y) = −                (x, y)                  ds(y),
+                s  ∂s(y)                          s                        ∂s(y)
+
+                       proof of (26). Equation (26) shows that ∇x S̃ϕ(x) maps C (s )
+                                                                                    m,α
+and this completes the
+continuously into Cm,α R2 \ s by the induction
+                                               hypothesis
+                                                          for m−1. This implies that S̃ϕ(x)
+maps Cm,α (s ) continuously into Cm+1,α R2 \ s . The argument for the second assertion
+follows similarly.                                                                        
+
+                                                                                                        9
+Inverse Problems 28 (2012) 055001                                          T Bui-Thanh and O Ghattas
+
+     The ansatz (23) automatically satisfies the Helmholtz equation and the radiation condition,
+and hence v is analytic in R2 \ s . What remains is to determine ϕ that satisfies the boundary
+condition on the scatterer surface. Thus, the boundary condition determines the space for ϕ,
+which in turn suggests the correct space for the solution v by lemma 3. Now, by letting x
+approach a point on s , provided that ϕ ∈ C(s ), and using the standard limiting values on
+the boundary s for the single and double potentials [18, 11], the trace of the solution on s
+can be written as
+                  2v(x) = (ϕ + Dϕ − iSϕ) (x),      x ∈ s .                                    (28)
+The regularity of the forward and incremental forward solutions is now presented.
+
+Theorem 1. Assume m ∈ N ∪ {0} and α ∈ (0, 1]. Let s ∈ Cm+1,α if m ⩾ 1, and s ∈ C2 if
+m = 0. There hold the following.
+ (i) The forward equation (3) is well-posed; in particular, U ∈ Cm+1,α (R2 \ s ) and the trace
+     U|s ∈ Cm+1,α (s ). Both U and U|s depend continuously on U I |s in the Cm+1,α -norm.
+(ii) The incremental forward equation (17) is well-posed; in particular, Ũ ∈ Cm,α (R2 \ s ),
+     and the trace Ũ|s ∈ Cm,α (s ). Both Ũ and Ũ|s depend continuously on ∂ (U+U    )
+                                                                                        I
+
+                                                                                    ∂er
+                                                                                            r̃|s in
+          m,α
+     the C -norm.
+
+Proof.
+ (i) Equations (28) and (3b) allow us to write
+                       (ϕ + Dϕ − iSϕ) (x) = −2U I |s (x) ,     x ∈ s .                       (29)
+     Now, U |s ∈ C
+              I        m+1,α
+                            (s ) because the restriction of an analytic function on a curve is as
+     smooth as the curve is. By the compactness of S and D in Cm+1,α from corollary 1 and the
+     injectivity of I + D − iS from [11], the Riesz–Fredholm theory [18] tells us that (29) is
+     well-posed in the sense of Hadamard [23], namely, I +D−iS : Cm+1,α (s ) → Cm+1,α (s )
+     is bijective and its inverse (I + D − iS)−1 : Cm+1,α (s ) → Cm+1,α (s ) is bounded. As
+     a result, ϕ ∈ Cm+1,α (s ), and hence U ∈ Cm+1,α (R2 \ s ) by lemma 3. Moreover,
+     U|s ∈ Cm+1,α (s ) depends continuously on −U I |s in the Cm+1,α -norm. It follows that
+     U depends continuously on −U I |s as well.
+(ii) The proof, which is completely analogous to item (i), is clear from the incremental forward
+     boundary condition (17b) and from the result of item (i).
+                                                                                                
+     For the adjoint equations, we first state their representation formulas.
+
+Proposition 1. The solution(s) of the (incremental) adjoint equation(s) can be represented as
+                                                     
+                 ∂ (x, y)               ∂v(y)
+v(x) =      v(y)           − (x, y)             ds(y) −     K̂(y) (x, y) d, x ∈ R2 , (30)
+        s        ∂n(y)                 ∂n(y)            
+where
+          
+           K(y)[U (y) − U obs (y)] for adjoint equation (9)
+K̂(y) =                                                                                        (31)
+           K(y)Ũ (y)              for incremental adjoint equation (18).
+
+
+Proof. . It is easy by following the proof of the representation theorem for the forward
+equation [11] and noting that the appearance of the last term is due to the inhomogeneity of
+the (incremental) adjoint equation(s).                                                    
+
+10
+Inverse Problems 28 (2012) 055001                                        T Bui-Thanh and O Ghattas
+
+    Proposition 1 suggests that one should look for (incremental) adjoint solution(s) of the
+form
+                                             
+             ∂ (x, y)
+v(x) =                − i (x, y) ϕ(y) ds(y) −       K̂(y) (x, y) d, x ∈ R2 .           (32)
+        s    ∂n(y)                               
+
+We are now in the position to address the regularity of the adjoint solutions.
+
+Theorem 2. Assume m ∈ N ∪ {0} and α ∈ (0, 1]. Let s ∈ Cm+1,α if m ⩾ 1, and s ∈ C2 if
+m = 0. Then, there hold the following.
+ (i) The adjoint equation (9) is well-posed; in particular, u ∈ Cm+1,α (R2 \ (s ∪ b )), and
+     the trace u|s ∈ Cm+1,α (s ).
+(ii) The incremental adjoint equation (18) is well-posed; in particular, ũ ∈ Cm,α
+     (R2 \ (s ∪ b )), and in particular, the trace ũ|s ∈ Cm,α (s ).
+
+
+Proof. Denote
+                          
+                 g(x) =        K̂(y) (x, y) d,   x ∈ R2 ;                                   (33)
+                           
+
+then, g satisfies the Helmholtz equation, and hence analytic, in R2 \ b . It follows that the
+restriction of g on s , namely g|s , belongs to Cm+1,α (s ).
+ (i) On the scatterer’s surface, again by the standard limiting values of single and double
+     potentials on the boundary s , we have
+
+                      ϕ + Dϕ − iSϕ = 2g|s .                                                 (34)
+     As in the proof of theorem 1, we conclude that u ∈ Cm+1,α (R2 \s ) and u|s ∈ Cm+1,α (s ).
+(ii) The result is clear from the incremental adjoint boundary condition (18b) and from the
+     result of item (i).
+                                                                                              
+
+     Let us now justify the findings in section 4 in the following theorem.
+
+Theorem 3. Let m ∈ N ∪ {0} and α ∈ (0, 1]. Suppose s ∈ Cm+1,α if m ⩾ 1, and s ∈ C2 if
+m = 0. Then, the cost functional (2) is twice Gâteaux differentiable. Furthermore, if m ⩾ 1,
+then the cost functional is twice continuously Fréchet differentiable. The shape gradient and
+shape Hessian are well defined and given in (11) and (21), respectively.
+
+
+Proof. It is sufficient to consider two cases: m = 0 and m = 1. By theorems 1 and 2, if m = 0,
+one has
+                 U ∈ C1,1 (R2 \ s ),    u ∈ C1,1 (R2 \ (s ∪ b )),
+                 Ũ ∈ C0,1 (R2 \ s ),   ũ ∈ C0,1 (R2 \ (s ∪ b )),
+where we have taken α = 1. This means all derivatives in the shape gradient (11) and shape
+Hessian (21) exist almost everywhere, and hence are well defined. Furthermore, if m = 1, and
+hence s ∈ C2,α , theorems 1 and 2 additionally imply that they are continuous with respect
+to r. A similar argument as in the proof of lemma 1 shows that the cost is twice continuously
+Fréchet differentiable.                                                                   
+
+
+                                                                                               11
+Inverse Problems 28 (2012) 055001                                                       T Bui-Thanh and O Ghattas
+
+6. Shape Hessian analysis in Hölder spaces
+
+In this section, we use regularity results developed in section 5 to study the shape Hessian.
+For concreteness, we restricted ourselves to two exemplary cases of the observation operator,
+namely, the observation is everywhere on a closed curved b surrounding the obstacle (we call
+                                                                           N obs
+this case continuous observation) and pointwise observation b = {xobs j } j=1 . Unless otherwise
+stated, we assume s ∈ Cm+1,α , m ⩾ 1. We begin by studying the first component of the shape
+Hessian, i.e. H1 (r), which can be shown to be the Gauss–Newton part of the full Hessian.
+     If b ∈ Cn,α , n ∈ N ∪ {0}, the proof of theorem 1 implies that the trace of the incremental
+forward solution on b can be identified with the following operator composition:
+                   Ũ|b : Cm+1,α (s )  r̂ → Ũ (r̂) = (D◦ − iS◦ )(I + D − iS)−1 M1 r̂ ∈ Cn,α (b ),
+where
+                                                                    
+                                                            ∂ U + UI
+                   M1 : C   m+1,α
+                                    (s )  dr → M1 dr = −            dr ∈ Cm,α (s ),
+                                                               ∂er
+and                                 
+                   S◦ ϕ(x) = 2            (x, y)ϕ(y) ds(y),          x ∈ b ,
+                                    s
+                               ∂ (x, y)
+                   D◦ ϕ(x) = 2           ϕ(y) ds(y), x ∈ b .
+                             s ∂n(y)
+Unlike S and D, S◦ and D◦ have non-singular kernels. In fact, they are analytic in both x and
+y owing to x ∈ b , y ∈ s and b ∩ s = ∅. As an immediate consequence, all the properties
+of S and D apply to S◦ and D◦ as well. In particular, the following stronger result holds.
+Lemma 4. Let s ∈ Cm+1,α and b ∈ Cn,α ; then, S◦ and D◦ are linear, bounded and compact
+maps from Cm+1,α (s ) to Cn,α (b ) for all n ∈ N ∪ {0} and α ∈ (0, 1].
+
+Proof. We rewrite S◦ and D◦ as
+            2π                        
+ ◦
+S ϕ(x) = 2        (r̂(θˆ ), r(θ ))ϕ(θ ) r(θ )2 + [r (1) (θ )]2 dθ ,             θ ∈ [0, 2π ]
+               0
+               2π                           
+                    ∂ (r̂(θˆ ), r(θ ))
+D◦ ϕ(x) = 2                            ϕ(θ ) r(θ )2 + [r (1) (θ )]2 dθ , θ ∈ [0, 2π ],
+               0         ∂n(θ )
+where x = r̂(θ̂ )er̂ with r̂(θˆ ) ∈ Cn,α [0, 2π ] and y = r(θ )er with r (θ ) ∈ Cm+1,α [0, 2π ]. Now
+it can be observed that differentiation in θˆ can be interchanged with integration in θ due to the
+non-singularity and analyticity of the kernels. Moreover, since (·, r (θ )) ∈ Cn,α [0, 2π ], we
+have
+                                                      
+                 S◦ ϕCn,α ⩽ 4π  (·, r(θ ))Cn,α  r(θ )2 + [r (1) (θ )]2 ∞ ϕ∞ , ∀n.
+A similar result holds for D◦ , and this ends the proof for the first assertion. The second assertion
+is simply a direct consequence of the first assertion and the proof of corollary 1.                
+    Now, it is easy to see that M1 is continuous due to lemma 5 (to be stated and
+proved momentarily), and this implies the compactness of Ũ|b owing to the continuity of
+(I + D − iS)−1 and compactness of (D◦ − iS◦ ). Using the definition of the adjoint operator,
+H1 (r; r̂, r̃) can be written as
+                   H1 (r; r̂, r̃) = 2R(Ũ|b (r̂), Ũ|b (r̃))L2 (b ) = 2R(Ũ|∗b Ũ|b (r̂), r̃)L2 (s ) ,
+where R denotes the real operator which returns the real part of its argument, and (·)∗ denotes
+the adjoint operator. Now the compactness of Ũ|b and Ũ|∗b implies the compactness of H1 (r).
+
+12
+Inverse Problems 28 (2012) 055001                                                         T Bui-Thanh and O Ghattas
+
+      We have proved the compactness of H1 (r) for continuous observation. An immediate
+question that needs to be addressed is whether the same conclusion holds true for pointwise
+observation as well. The incremental forward solution evaluated at xobs
+                                                                     j reads
+                                                 
+                      ∂ (xobs
+                            j , y)                                −1
+Ũ r̂, xobs   =     2              − i (xobs
+                                         j , y)ϕ(y) (I + D − iS)      M1 r̂ ds(y)
+        j
+                 s       ∂n(y)
+                                                
+                                             ˜ j (y)
+                    ⎛                                        ⎞
+                   ⎜                  ∗        ⎟
+                 = ⎝M1∗ (I + D − iS)−1 ˜ j , r̂⎠                            .
+                                   
+                                         N                      L2 (s )
+Therefore, H1 (r; r̂, r̃) becomes
+                      
+                         obs
+                      N
+                                            obs 
+H1 (r)[r̂, r̃] = 2R            Ũ r̂, xobs
+                                       j    Ũ r̃, x j
+                        j=1
+                      ⎛⎛ obs                 ⎞                        ⎞
+                        N
+                 = 2R ⎝⎝     N ˜ j N ˜ j , r̂⎠                      , r̃⎠             ,                       (35)
+                                   j=1
+                                                         L2 (s )          L2 (s )
+
+where N is the complex conjugate of N , i.e. Nϕ = Nϕ. Equation (35) shows that the dimension
+of the range of H1 (r) is at most N obs . The compactness of H1 (r) then follows immediately.
+Thus, we have proved the following result on the compactness of H1 (r) for both continuous
+and pointwise observations.
+Theorem 4. The Gauss–Newton component of the Hessian operator, H1 (r), as a continuous
+bilinear form on Cm+1,α (s ) × Cm+1,α (s ), is a compact operator.
+    In order to study the second component of the shape Hessian, i.e. H2 (r), we identify the
+normal derivative of the incremental forward solution with the following operator composition:
+                 ∂ Ũ
+                               : Cm,α (s ) → Cm−1,α (s ),
+                 ∂n
+                         s
+                          ∂ Ũ (M1 r̂)               
+                 M1 r̂ →             = iI − iD∗ + T (I + D − iS)−1 M1 r̂
+                               ∂n
+for M1 r̂ ∈ Cm,α (s ). This is known as the Dirichlet-to-Neumann (DtN) map [11].
+Proposition 2. The DtN map is one-to-one and onto from Cm,α (s ) to Cm−1,α (s ), and its
+inverse is continuous.
+
+Proof. The proof that the DtN map is bijective with the bounded inverse from C1,α (s ) to
+C0,α (s ) is given in [11]. The extension of the proof to the case of mapping from Cm,α (s ) to
+Cm−1,α (s ) is straightforward with the help of corollary 1, lemma 3, and hence we omit the
+details here.                                                                                  
+     We next prove the following simple lemma.
+Lemma 5. Let u, v ∈ Cm,α ([0, 2π ]) and m ∈ N ∪ {0}; there hold
+ (i) uv ∈ Cm,α ([0, 2π ]) and uvCm,α ⩽ uCm,α vCm,α
+(ii) If min[0,2π] |u| > > 0, then 1u ∈ Cm,α ([0, 2π ]).
+
+                                                                                                                13
+Inverse Problems 28 (2012) 055001                                             T Bui-Thanh and O Ghattas
+
+Proof.
+ (i) It is easy to see that if u, v ∈ C0,α ([0, 2π ]), then
+                      uvC0,α ⩽ uC0,α vC0,α ,
+     which in turn implies uv ∈ C0,α ([0, 2π ]) [24]. Now u, v ∈ Cm,α ([0, 2π ]) implies
+     u( j) , v ( j) ∈ C0,α ([0, 2π ]), ∀ j ⩽ m. The proof is now complete by observing that (uv)(k)
+     with k ⩽ m only involves products of the type u( j) v (i) with i ⩽ k, j ⩽ k, and that the
+     product uCm,α vCm,α has more terms than uvCm,α .
+(ii) Let w = 1/u; then, l ⩽ |w| ⩽ L where 1/l = max[0,2π] |u| and 1/L = min[0,2π] |u|. It is
+     trivial to show that w ∈ C0,α ([0, 2π ]). Now observe that w (k) for k ⩽ m only involves
+     products of three terms w, u( j) and u(i) for j ⩽ k, i ⩽ k, and this ends the proof.
+                                                                                                 
+      It is convenient to denote
+                          ∂ (U + U I )                    ∂u
+                 ζ1 = −                ∈ Cm,α (s ), ζ2 =    ∈ Cm,α (s ).
+                              ∂er                         ∂n
+If either ζ1 or ζ2 is zero almost everywhere, then H2 (r) = 0, and hence it will not contribute
+to the full Hessian. On the other hand, if this does not happen, then the following result on
+H2 (r) holds.
+
+Theorem 5. Assume mins |ζ1 | > 1 > 0, min s |ζ2 | >           2 > 0; then, H2 (r), as a continuous
+bilinear form on Cm,α (s ) × Cm,α (s ), is not compact.
+
+Proof. The bilinearity and continuity are trivial by the definition of H2 (r) in (21) and the
+property of the DtN map in proposition 2. Now, due to the assumptions on ζ1 and ζ2 , it is
+obvious to see that both
+                 M1 : Cm,α (s )  dr → M1 dr = ζ1 dr ∈ Cm,α (s )                               (36)
+and
+                 M2 : Cm,α (s )  dr → M2 dr = ζ2 r dr ∈ Cm,α (s )                             (37)
+are bijective and have bounded inverses due to lemma 5. On the other hand, the operator H2 (r)
+acting on r̂ and r̃ can be written as
+                                            ∗
+                                        ∂ Ũ                ∂ Ũ
+                H2 (r; r̂, r̃) = 2R M1∗        (M2 r̂) + M2      (M1 r̂), r̃   .         (38)
+                                        ∂n                  ∂n
+                                                                            L (s )
+                                                                             2
+
+                                                                        2
+As can be observed, both terms in the first argument of the L -inner product in (38) are
+a composition of three bijective operators with bounded inverses, and they are adjoints of
+each other. As a result, H2 (r) is bijective with bounded inverse, and hence is not a compact
+operator.                                                                                  
+      In order to study H3 (r) and H4 (r), it is convenient to denote
+                        ∂ (U + U I ) ∂u                         ∂[∇(U + U I ) · ∇u]
+                 ζ3 =                   ∈ Cm,α (s ),    ζ4 =                       r ∈ Cm−1,α (s ),
+                            ∂n       ∂n                               ∂er
+where we have used lemma 5 to conclude that ζ3 ∈ Cm,α (s ) and ζ4 ∈ Cm−1,α (s ). If ζ3 and
+ζ4 are zero almost everywhere on s , then H3 (r) = 0 and H4 (r) = 0, and hence they have no
+contributions in the full Hessian. On the other hand, if H3 and H4 are not trivial, then their
+mapping properties are given in the following theorem.
+
+14
+Inverse Problems 28 (2012) 055001                                                   T Bui-Thanh and O Ghattas
+
+Theorem 6. H3 (r) and H4 (r), as continuous bilinear forms on C(s ) × C(s ), are not
+compact. If, in addition, mins |ζ3 | > 3 > 0 and mins |ζ4 | > 4 > 0, then H3 (r) and H4 (r)
+are not compact in Cm,α (s ) and Cm−1,α (s ), respectively.
+
+Proof. The fact that H3 (r) and H4 (r) are bilinear and continuous is trivial. On the other hand,
+their action on r̂, r̃ can be written as
+                                                             
+                                       ∂ (U + U I ) ∂u
+                H3 (r; r̂, r̃) = 2R                    r̂, r̃           ,                    (39)
+                                           ∂n       ∂n         L2 (s )
+
+                                                                    
+                                       ∂[∇(U + U I ) · ∇u]
+                 H4 r; r̂, r̃ = 2R                           rr̂, r̃            .                       (40)
+                                               ∂er                     L2 (s )
+
+The first arguments of the L2 -inner products in (39) and (40) are multiplication operators on
+C(s ), and hence H3 and H4 are not compact due to a result in [25].
+    Moreover, if mins |ζ3 | > 3 > 0 and mins |ζ4 | > 4 > 0, lemma 5 tells us that
+H3 (r) and H4 (r) are invertible multiplication operators with bounded inverse in Cm,α (s ) and
+Cm−1,α (s ), respectively. Consequently, they are not compact.                               
+
+Remark 1. If m = 0, and hence s ∈ C2 , results for H1 (r) and H3 (r) still hold, but not for
+H2 (r) and H4 (r). It is not clear to us whether the DtN map is still continuously invertible in
+this case. Nevertheless, if α = 1, H4 (r) is a multiplication operator in L p (0, 2π ), 1 ⩽ p < ∞,
+and hence not compact in L p (0, 2π ) [26].
+
+7. Shape Hessian analysis in Sobolev spaces
+
+The (non-)compactness of the shape Hessian components in section 6 has been carried out
+in Hölder spaces. This is natural due to our regularity study in section 5. In this section, we
+briefly show that it is possible to extend most of the results to a Sobolev space setting. To the
+end of this section, we conventionally use C2,1 for m = {0, 1} in the expression Cm+1,1 .
+     We first recall some important mapping properties of surface potentials in Sobolev
+spaces [19].
+Lemma 6. Let s ∈ R, s ⩾ −1/2, and m be the smallest integer greater or equal to |s|.
+ (i) Let s ∈ Cm+1,1 . Then,
+      • S and D map H s (s ) continuously into H s+1 (s )
+      • T maps H s+1 (s ) continuously into H s (s ).
+(ii) Let s ∈ Cm+2,1 ; then, D∗ maps H s (s ) continuously into H s+1 (s ).
+
+The following compactness result, analogous to corollary 1, is a direct consequence of lemma
+6 and the Rellich theorem on compact embeddings of Sobolev spaces [24, 27].
+Corollary 2. Let s ∈ R, s ⩾ −1/2, and m be the smallest integer greater or equal to |s|, and
+s ∈ Cm+1,1 . Then, S and D are compact in both H s (s ) and H s+1 (s ).
+     Thus, the Riesz–Fredholm theory still holds to deduce that (I + D − iS) is bijective
+with continuous inverse in both H s (s ) and H s+1 (s ), since (I + D − iS) is injective
+in L2 (s ) [19].
+     A result similar to lemma 4 reads as follows.
+
+                                                                                                          15
+Inverse Problems 28 (2012) 055001                                          T Bui-Thanh and O Ghattas
+
+Lemma 7. Let s, t ∈ R, s ⩾ −1/2, m be the smallest integer greater or equal to |s|, and n
+be the smallest integer greater or equal to |t|. Suppose b ∈ Cn,1 and s ∈ Cm+1,1 . Then,
+S◦ and D◦ are linear, bounded and compact maps from H s ([0, 2π ]) to H t ([0, 2π ]) for all
+s, t ∈ R, s ⩾ −1/2.
+
+Proof. We present a proof for S◦ using the Sobolev space theory for periodic functions
+developed in Kress [24], and the proof for D◦ follows similarly. Denote
+                                         
+              ˜ (θ,
+                 ˆ θ ) = (r̂(θˆ ), r(θ )) r2 (θ ) + [r (1) (θ )]2 ;
+
+then, we immediately have ˜ (θ,
+                             ˆ θ ) ∈ Cn,1 [0, 2π ] × Cn,1 [0, 2π ]. As a result, ˜ (θ,
+                                                                                    ˆ θ ) admits
+a Fourier series, i.e.
+                                        ˆ
+                ˜ (θ,
+                    ˆ θ) =      c j,k ei jθ eikθ ,
+                                     k       j
+
+and its Fourier coefficients decay faster than n-order polynomials in j and than m-order
+polynomials in k, i.e.
+                                      
+                    j2n |c j,k |2 < ∞,   k2m |c j,k |2 < ∞.                         (41)
+                  j,k                                     j,k
+                          ! 2π                       ˆ
+Let us denote dk = 2π   1
+                          ϕ(θˆ )eikθ dθˆ; then, we have
+                           0
+                            
+                           
+                  ◦
+                 S ϕ = 4π           c j,k dk ei jθ .
+                                 j               k
+                                                             
+                                                     Tj
+
+Next using the Cauchy–Schwarz inequality and (41), the linearity and boundedness of S◦ are
+readily available such as
+                                           ⎛                         ⎞
+                                               1+ j  2 t
+                                                               c j,k
+                                                                     2
+                                                                          
+                        1 + j2 Tj ⩽ (4π )2 ⎝                           ⎠
+                               t
+S◦ ϕ2H t = (4π )2
+                                 2
+                                                                            (1 + k2 )s |dk |2 ,
+                    j                         j,k
+                                                     (1 +  k 2 )s
+                                                                          k
+                                                                                      
+                                                                    <∞              ϕ2 s
+                                                                                       H
+
+where −1 < s < −1/2. The second assertion follows immediately since the embedding from
+H s [0, 2π ] to H s [0, 2π ] is compact [24, 27].                                    
+   We next need the mapping properties of the potentials S̃ and D̃ to investigate the DtN
+map. A result due to Kirsch [19], analogous to lemma 3, states
+
+Lemma 8. Let s ∈ R, s ⩾ −1/2, and m be the smallest integer greater than or equal to |s|.
+ (i) If s ∈ Cm+1,1
+                 , then S̃ can be extended to the bounded linear operator from H (s ) into
+                                                                                 s
+        s+3/2
+     Hloc      .
+(ii) If s ∈Cm,1
+                 , then D̃ can be extended to the bounded linear operator from H (s ) into
+                                                                                 s
+        s+1/2
+     Hloc      .
+
+    Here comes an extension of the DtN map in proposition 2 from Hölder spaces to Sobolev
+spaces.
+
+Proposition 3. Let s ∈ R, s ⩾ −1/2, m be the smallest integer greater or equal to |s|, and
+s ∈ Cm+1,1 . Then, the DtN map is bijective with continuous inverse from H s (s ) to H s−1 (s ).
+
+16
+Inverse Problems 28 (2012) 055001                                            T Bui-Thanh and O Ghattas
+
+Proof. Using corollary 2 and lemma 8 instead of corollary 1 and lemma 3, the proof follows
+the same line as the proof of proposition 2.                                            
+
+   We are now in the position to discuss our main results on the (non-)compactness of each
+component of the full shape Hessian.
+
+Theorem 7. s ∈ R, s ⩾ −1/2, m be the smallest integer greater or equal to |s|, and
+s ∈ Cm+1,1 .
+
+  (i) H1 (r) is compact in H s(s ).
+ (ii) Assume mins |ζ1 | > 1 > 0, min s |ζ2 | > 2 > 0; then, H1 (r) is bijective with
+      continuous inverse in H s(s ).
+(iii) Assume mins |ζ3 | > 3 > 0; then, H3 (r) is bijective with continuous inverse in H s(s ).
+(iv) Assume mins |ζ4 | > 4 > 0; then, H1 (r) is bijective with continuous inverse in H s−1(s ).
+     Consequently, H2 (r), H3 (r) and H4 (r) are not compact.
+
+
+Proof. With the above developments, the proofs of these assertions follow exactly the same
+line as those of theorems 4, 5 and 6.
+
+  (i) Theorem 1 and lemma 5 imply that M1 is a continuous map in H s(s ). Since (I + D − iS)
+      is continuously invertible due to corollary 2 and (D◦ − iS◦ ) is compact due to lemma 8,
+      the compactness of H1 (r) follows for both continuous and pointwise observations.
+ (ii) With the assumptions mins |ζ1 | > 1 > 0 and min s |ζ2 | > 2 > 0, M1 and M2 are
+      bijective with continuous inverse in H s(s ). Together with the continuous invertibility of
+      the DtN map, we conclude that H2 (r) is continuously invertible.
+(iii) Under the assumption mins |ζ3 | > 3 > 0, H3 (r) is a bijective multiplication operator
+      with continuous inverse in H s(s ).
+(iv) Under the assumption mins |ζ4 | > 4 > 0, H4 (r) is a bijective multiplication operator
+      with continuous inverse in H s−1(s ).                                                    
+
+
+
+8. Eigenvalues of the shape Hessian
+
+We have showed that the Gauss–Newton component of the shape Hessian, namely H1 (r),
+is compact while others are not. This implies the ill-posedness of the inverse problem
+(2)–(3c), which is now explained in more detail. Suppose we are solving the inverse
+problem (2)–(3c) iteratively using a Newton method. As the iterated shape r is sufficiently
+close to the optimal shape, all Hessian components are negligible except H1 (r). That is, one
+has to invert H1 (r) in order to obtain the Newton steps. Due to the compactness of H1 (r),
+solving for the Newton steps is an example of solving linear equations of the first kind, which
+is ill-posed (e.g. [11]). The degree of ill-posedness is reflected by the decay of the eigenvalues
+of H1 (r). If the eigenvalues decay slowly to zero, the problem is called mildly ill-posed. If the
+decay is, however, very rapid, the problem is severely ill-posed [11]. This begs for a study on
+the decay rate of the eigenvalues of H1 (r). We begin by rewriting H1 (r) in terms of operator
+composition as
+H1 (r; r̂, r̃) = 2R(M1∗ K[(D◦ − iS◦ )(I + D − iS)−1 ]∗ (D◦ − iS◦ )(I + D − iS)−1 M1 r̂, r̃)L2 (s ) ,
+                                                                                                 (42)
+
+                                                                                                   17
+Inverse Problems 28 (2012) 055001                                          T Bui-Thanh and O Ghattas
+
+for continuous observation, and as
+                    ⎛⎛ obs                                                     ⎞                ⎞
+                      N
+H1 (r; r̂, r̃) = 2R ⎝⎝     M1∗ [(I+D − iS)−1 ]∗ ˜ j M1∗ [(I+D−iS)−1 ]∗ ˜ j , r̂⎠              , r̃⎠
+                         j=1
+                                                                                   L2 (s )           L2 (s )
+                                                                                                             (43)
+for pointwise observation. We now have the following asymptotic result on the decay rate for
+both continuous and pointwise observations.
+Theorem 8. Assume m ∈ N ∪ {0} and α ∈ (0, 1]. Let s ∈ Cm+1,α if m ⩾ 1, and s ∈ C2 if
+m = 0. Then, the nth eigenvalues of H1 (r) asymptotically decay as
+                                 
+                             1
+              λ1,n = O 2m+1+α .
+                          n
+
+Proof. The fact that H1 (r) is Hermitian and semi-positive definite is clear from (21). In
+fact, it is positive definite for the continuous observation due to the unique continuation
+of
+√ solutions ofm,α the Helmholtz equation. By the analyticity of (x, y), M1 ∈ Cm,α (s ) and
+   r + r ∈ C (s ), equations (42) and (43) show that H1 (r) ∈ Cm,α ([0, 2π ] × [0, 2π ]).
+    2     2
+
+Using the main theorem in [28] completes the proof.                                      
+
+Remark 2. It is important to emphasize that the result in theorem 8 is asymptotic, and hence
+is only valid for sufficiently large n. The decay rate can be improved further if the shape space
+and M1 are analytic. In that case, invoking a result in [29] one can conclude that the decay rate
+is in fact exponential.
+
+9. An analytical example
+
+In this section, we present an analytical example in which eigenvalues can be expressed in
+terms of Bessel functions and eigenfunctions can be shown to be Fourier modes. Most of the
+results are elementary but the proofs are long and tedious, so most of the details are omitted
+to keep the length of the paper reasonable.
+     We first recall that the plane wave eikx in the positive x-direction can be represented as the
+superposition of an infinite number of cylindrical waves [30], i.e.
+                          ∞
+                eikx =         iN JN (kr) eiNθ .
+                        N=−∞
+Next, we assume that the incident wave is one of such cylindrical waves, namely,
+                 U ic = JN (kr) eiNθ ,                                                                       (44)
+which is an analytic function in R2 . We further assume that the synthetic observation data
+U obs , as the scattered field obtained from a circular scatterer of radius r = c, are observed
+everywhere on a circle of radius r = b. Now, we would like to investigate the shape Hessian
+evaluated at a circular scatterer of radius r = a < b.
+      For incident plane wave, the analytical solution for circular scatterers is standard [30],
+and one can adapt the derivation easily to obtain the analytical solution for incident cylindrical
+waves given by (44). In particular, the solution of the forward equation reads
+                          JN (ka) 1
+                 U =− 1          H (kr)eiNθ ,
+                         HN (ka) N
+
+18
+Inverse Problems 28 (2012) 055001                                       T Bui-Thanh and O Ghattas
+
+from which the synthetic observation data follows, namely,
+                          JN (kc) 1
+                U obs = − 1       H (kr)eiNθ .
+                          HN (kc) N
+The total field is now readily available as
+                                                    
+                                        JN (ka) 1
+                U + U = JN (kr) − 1
+                       ic
+                                               H (kr) eiNθ .
+                                        HN (ka) N
+                                                  
+                                                  fN (kr)
+     Similarly, the solution of the incremental forward equation can be shown to be
+                          ∞
+                Ũ (r̃) =      An (r̃)Hn1 (kr)einθ ,
+                          n=−∞
+where
+                                   
+                         CN (ka) 1 2π i(N−n)θ                                 i
+               An (r̃) = 1             e      r̃(θ ) dθ and CN (ka) =                .
+                         Hn (ka) π 0                                     π aHN1 (ka)
+By using a Green function approach, one can show that the analytical solution of the adjoint
+equation is given by
+                                                
+                                  JN (ka) 2
+               u = BN JN (kr) − 2        HN (kr) eiNθ ,
+                                  H (ka)
+                                 N            
+                                        gN (kr)
+where                                                 
+                        π kb JN (ka)         JN (kc)
+                 BN = −                  −               HN1 (kb)HN2 (kb).
+                          2    HN1 (ka) HN1 (kc)
+    The final step is to substitute these analytical solutions into the shape Hessian (21). We
+begin with the Gauss–Newton component H1 (a). After some simple manipulations, we have
+                           ∞
+               H1 (a) =         λ1,n ϕnN (θ )ϕnN (θˆ ),                                    (45)
+                            n=−∞
+where
+                                                                2
+                                    b                Hn1 (kb)
+                 λ1,n =                    2      2
+                                                    ,                                       (46)
+                        2a2 π 4 HN1 (ka) Hn1 (ka)
+                           
+                             cos (N − n) θ
+               ϕnN (θ ) =                    .                                              (47)
+                             sin (N − n) θ
+As can be seen, the eigenfunctions are Fourier modes. In order to understand the eigenvalues
+we need the following asymptotic results for Bessel functions of large orders [31], i.e. n  1:
+                            1      er n
+               Jn (r) ≈ √                 ,                                                (48a)
+                           2π n 2n
+                                 n
+                           2      2n
+               Yn (r) ≈ √                .                                                 (48b)
+                            π n er
+
+Since the first term on the right-hand side of (46) does not depend on n, it can be omitted
+without changing the asymptotic behavior of the eigenvalues. Asymptotically, the eigenvalues
+can now be estimated as
+                                
+                         Yn (kb) 2    a 2n
+                λ1,n ≈             ≈        .                                           (49)
+                         Yn (ka)      b
+                                                                                              19
+Inverse Problems 28 (2012) 055001                                                            T Bui-Thanh and O Ghattas
+                         0
+                        10
+
+
+
+                                                                     kb=2
+                                                                     k b = 10
+                         −5
+                                                                     k b = 1000
+                        10
+                                                                     k b = 5000
+                                                                     asymptotic k b = 5000
+                  1,n
+                λ
+
+
+
+
+                         −10
+                        10
+
+
+
+
+                         −15
+                        10
+                              0        5             10              15            20              25
+                                                             n
+
+
+                 Figure 1. Exponential decay of the eigenvalues of H1 (a) for ka = 1. We show the eigenvalue
+                 plots for four different values of observation radius, kb = {2, 10, 1000, 5000}, together with the
+                 asymptotic curve for kb = 5000.
+
+
+
+Typically a  b, and (49) implies the exponential decay of λ1,n with respect to the index
+n of the Fourier modes. For this example, it is straightforward to prove the compactness in
+L2 (0, 2π ) of the Gauss–Newton component H1 (a) without using the integral equation method
+as in sections 6 and 7.
+Proposition 4. H1 (a) given by (45) is a compact operator in L2 (0, 2π ).
+
+Proof. First, the series of eigenvalues converges by the root test. Second, if we form a series
+of finite-dimensional approximation to H1 (a) as
+                                    
+                                    M
+                 H1M (θ , θˆ ) =           λ1,n ϕnN (θ )ϕnN (θˆ ),                                               (50)
+                                    n=−M
+
+then H1M (θ , θˆ ) is trivially linear and continuous from L2 (0, 2π ) to L2 (0, 2π ) by Cauchy–
+Schwarz inequality and the convergence of the eigenvalue series. That is, H1M (θ , θˆ ) is compact.
+Finally, it can be shown that H1M (θ , θˆ ) converges to H1 (a) in the operator norm as M
+approaches infinity, again using the convergence of the eigenvalue series. Hence, H1 (a) is
+compact.                                                                                        
+     In figure 1, we plot λ1,n against the index n in the linear-log scale. Straight lines indicate
+exponential convergence to zero, in agreement with the estimation (49). Rigorously, the
+exponential decay in (49) is valid only for large n and this is confirmed for the case kb = 5000
+in which the asymptotic curve is also plotted. Nevertheless, the decay is very fast so that with
+kb = 10, for example, only nine eigenvalues are sufficient to represent the spectrum of H1 (a)
+accurately since the rest of the spectra are below machine zero. Figure 1 also shows that as the
+observation location is further away from the scatterer, i.e. the observation radius b is larger,
+the decay is faster, and hence the number of significant eigenvalues is less. We will come back
+to this point in the later discussion.
+
+20
+Inverse Problems 28 (2012) 055001                                                      T Bui-Thanh and O Ghattas
+
+     For H2 (a), simple algebra manipulations show that
+                          ∞
+               H2 (a) =        λ2,n ϕnN (θ )ϕnN (θˆ ),
+                            n=−∞
+where                                                              
+                        ka           ∂gN (ka) Hn−1
+                                               1
+                                                   (ka) − Hn+1
+                                                             1
+                                                               (ka)
+                 λ2,n =    R CN (ka)                                 .
+                        2π             ∂r            Hn1 (ka)
+Ignoring all the terms independent of n and using the asymptotic formulas (48a)–(48b) yield
+                       Yn−1 (ka) − Yn+1 (ka)
+                λ2,n ≈                         .
+                              Yn (ka)
+Now the estimates
+                                                      
+                Yn+1 (ka)      n + 1 n−3/2 2(n + 1) 2
+                          ≈                                  ,
+                Yn−1 (ka)      n−1                   eka
+                                                      
+                Yn+1 (ka)      n + 1 n−1/2 2(n + 1)
+                          ≈                                ,
+                 Yn (ka)         n                   eka
+                                                    
+                Yn−1 (ka)      n − 1 n−3/2 eka
+                          ≈
+                 Yn (ka)         n                2n
+imply that λ2,n grows with n. As a consequence, H2 is not compact since the growth of λ2,n
+violates the necessary condition for a self-adjoint operator to be compact.
+     For H3 (a) and H4 (a), it is transparent that they are not compact as follows. Similar to
+H1 (a) and H2 (a), they can be written as
+                          ∞                                     ∞
+                                                                 
+                H3 (a) =        λ3,n ϕn0 (θ )ϕn0 (θˆ ), H4 (a) =     λ4,n ϕn0 (θ )ϕn0 (θˆ ),
+                            n=−∞                                        n=−∞
+where                                                                                  ⎤
+                                                                   ⎡
+                                                                      ∂   ∂ fN ∂gN
+                                    ∂ fN ∂gN                                 ∂r ∂r
+                 λ3,n = 2π R                       ,   λ4,n = 2π aR ⎣                   ⎦.
+                                     ∂r ∂r                                   ∂r
+As λ3,n and λ4,n are constants independent of n, they violate the necessary condition for
+compactness of H3 (a) and H4 (a). As a result, H3 (a) and H4 (a) are not compact.
+     The above example is consistent with the theoretical results in section 6 even though
+only elementary analytical means are employed here instead of the sophisticated integral
+equation method. We have shown that the shape Hessian is not compact for non-optimal
+shapes. However, as a shape approaches an optimal one, the non-compact parts of the shape
+Hessian, namely, H2 (r), H3 (r) and H4 (r), converge to zero. In that case, the shape Hessian,
+as a whole, converges to the compact part H1 (r).
+     In this example, we have two parameters, namely the incident wave number k and the
+observation radius b. It is then naturally to ask whether these two parameters can affect the
+ill-posedness, that is, whether the problem is less or more ill-posed when these parameters
+change is of interest to us. For this purpose, we, to the end of this section, consider only H1 (a)
+and a fixed index n.
+
+9.1. Increase the wave number k
+From [31] we have the following asymptotic results as k approaches ∞:
+                        &
+                           2
+              Jn (kr) ≈        cos (kr − nπ /2 − π /4),                                                  (51a)
+                          π kr
+                                                                                                             21
+Inverse Problems 28 (2012) 055001                                                      T Bui-Thanh and O Ghattas
+                         0
+                        10
+
+
+
+                         −20
+                        10
+
+
+
+                         −40
+                        10
+                  1,n
+                λ
+
+
+
+
+                         −60
+                        10
+                                                                          n = 10
+                                                                          n = 20
+                         −80
+                        10                                                n = 30
+                                                                          n = 40
+                                                                          asymptotic
+                         −100
+                        10
+                               0               5             10              15               20
+                                                              k
+
+
+                 Figure 2. Variations of λ1,n for n = {10, 20, 30, 40} as k increases from 1 to 20. Other parameters
+                 are a = 1, b = 10 and N = 2.
+
+
+                                   &
+                                        2
+                 Yn (kr) ≈                  sin (kr − nπ /2 − π /4).                                         (51b)
+                                       π kr
+
+     The eigenvalues in (46) now asymptotically become
+                         k
+                λ1,n ≈         as k → ∞.                                                     (52)
+                        4π 3
+That is, the eigenvalues tend to be independent of the index n and grow linearly as k increases.
+This in turns means that H1 (a) tends to be a non-compact operator. In other words, as k → ∞,
+the problem of finding Newton steps is continuously invertible in the vicinity of an optimal
+shape, and hence the ill-posedness due to the compactness of the Hessian is circumvented.
+However, increasing the wave number induces a different kind of ill-posedness known as the
+non-uniqueness of stationary shapes or multiple minima phenomenon.
+     Again, the above result is asymptotic for all n, and we would like to know for each
+n when the asymptotic behavior is attained. Figure 2 shows λ1,n as a function of k for
+n ∈ {10, 20, 30, 40}, k ∈ [1, 20], a = 1, b = 10 and N = 2. The independence and increase of
+the index n as predicted by the asymptotic result (52) are clearly demonstrated. As can also be
+seen, eigenvalues with larger indices (smaller eigenvalues) need a larger wave number to bring
+them to the asymptotic level. The practical implication here is that while it might be ‘easier’ to
+identify the scatterer with a larger wave number, low rank approximation to the H1 (r) needs
+more work because the number of dominant eigenvalues grows as k increases.
+
+9.2. Increase the observation radius b
+Now let us fix the incident wave number k and allow the observation radius b to vary. The
+goal is to study the variation of eigenvalues λ1,n for a fixed index n. Ignoring all constants
+independent of b and m and using the asymptotic formulas (51) and (48) yield
+                                                    &         
+                  2      2                2            n eka n
+λ1,n ≈ b Hn1 (kb)                ≈                ≈               , b → ∞,                (53)
+                    π H 1 (ka)
+                               2
+                                     π H 1 (ka)
+                                                2      π 2n
+                                   n                n
+
+22
+Inverse Problems 28 (2012) 055001                                                         T Bui-Thanh and O Ghattas
+                         0
+                        10
+
+
+
+
+                         −5
+                        10
+
+                  1,n
+
+
+                         −10
+                        10
+                λ
+
+
+
+
+                         −15
+                        10
+                                     n=2
+                                     n=5
+                                     n = 10
+                         −20
+                                     asymptotic n=10
+                        10
+                              0       5      10        15      20      25     30        35      40
+                                                               kb
+
+
+                 Figure 3. Variations of λ1,n with n ∈ {2, 5, 10} as kb increases from 2 to 20 and ka = 1. Also
+                 shown is the asymptotic value in (53) for n = 10.
+
+
+
+
+which decay much faster than those in equation (49) for a fixed but large n. This fact can also
+be seen in figure 1. We conclude that as the observation radius is larger, the eigenvalues of
+the Hessian operator decay faster, and hence the problem of finding the Newton steps is more
+ill-posed. In other words, the number of dominant eigenvalues is less, which is advantageous
+for low rank approximation of the Gauss–Newton part. It can also be observed in (53) that the
+eigenvalues become independent of the observation radius b for sufficiently large b.
+     In figure 3, we compute the exact eigenvalues n from equation (53) (ignoring constants
+independent of b and n) for n ∈ {2, 5, 10} as kb varies from 2 to 20 and ka = 1. The asymptotic
+value in (53) is confirmed and attained for small b.
+
+
+9.3. On the assumption |ζ1 | >            1 > 0, |ζ2 | >     2 >0
+
+Finally we would like to check whether this assumption is satisfied in the above example.
+Simple algebra manipulations show that
+                                −2i                           −2iBN iNθ
+                 ζ1 =                    eiNθ ,   ζ2 =                  e ,
+                             π aHN1 (ka)                    π aHN2 (ka)
+that is, ζ2 is zero if kc and ka are zeros of the Bessel function of the first kind JN . But this
+cannot happen because both U and U obs would be identically zero in that case.
+     Recall that the above example is for a cylindrical wave which is a part of the plane wave.
+As numerically shown in the following, the assumption is also valid for an incident plane wave
+for which ζ1 and ζ2 become
+                              ∞
+                                                                   ∞
+                                                                    
+                            2in+1 N iNθ                               2in+1 BN N
+                 ζ1 =                  e ,                  ζ2 =                      eiNθ .
+                      n=−∞
+                           π aHN1 (ka)                             n=−∞
+                                                                        π aHN2 (ka)
+
+Figure 4 plots ζ1 and ζ2 versus θ for the case of k = 1, a = 1, b = 10, c = 2. As can be seen,
+|ζ1 | > 1 > 0 and |ζ2 | > 2 > 0.
+
+                                                                                                                23
+Inverse Problems 28 (2012) 055001                                                        T Bui-Thanh and O Ghattas
+
+                       0.25
+
+                                                                                     ζ1/10
+                                                                                     ζ2
+                        0.2
+
+
+
+
+                       0.15
+                  2
+                ζ ,ζ
+                  1
+
+
+
+
+                        0.1
+
+
+
+
+                       0.05
+
+
+
+
+                         0
+                          0         1         2        3         4          5        6          7
+                                                           θ
+
+
+                 Figure 4. ζ1 and ζ2 versus θ for the case of k = 1, a = 1, b = 10, c = 2.
+
+
+
+10. Numerical results
+
+In this section, we numerically compute the eigenvalues of the shape Hessian (21) to validate
+our theoretical developments in sections 6 and 7. We choose the Nyström method [11] to
+discretize the integral equations (29) and (33). Since the normal derivatives of the single and
+double potentials are required in the incremental forward and adjoint equations, we use the
+Nyström method of Kress [32] to treat hyper-singular integrals properly.
+     We consider two shape spaces. The first shape space is analytic and is given by Fourier
+basis functions:
+                     K
+                 r=      ak cos(kθ ) + bk sin(kθ ).                                        (54)
+                         k=0
+
+The second shape space consisting of C3 shapes is constructed as follows. We use B-spline
+to fit the above Fourier basis in the least-squares sense and enforce the periodic boundary
+condition, i.e.
+                 r ( j) (0) = r ( j) (2π ),   j = 0, 1, 2, 3.
+The Fourier basis functions are sampled sufficiently well so that the original and B-spline
+fitting results look identical. The difference between the two shape spaces is therefore on
+r ( j) (θ ) for j ⩾ 1. Note that we choose C3 shape space since the Nyström methods in [11, 32]
+require the third derivative.
+        For continuous observation, we choose to synthesize the data on the circle centered at
+the origin with radius b = 10, and take unity incident wave number k = 1 unless otherwise
+stated. For pointwise observation, the data are synthesized at 31 points equally distributed in
+the interval y ∈ [−b, b] and at x = −b. For all examples, we use the trapezoidal rule with
+240 points equally distributed in [0, 2π ] as the numerical quadrature. We are interested in the
+following drop and kite shapes. The original drop shape reads
+                 x = −2 sin(θ /2) + 1,            y = sin(θ ),       t ∈ [0, 2π ].
+
+24
+Inverse Problems 28 (2012) 055001                                                     T Bui-Thanh and O Ghattas
+
+
+
+
+                      (a) Drop shape geometry                  (b) Kite shape geometry
+
+                 Figure 5. Shapes of interest: the drop and kite shapes.
+
+
+                 Table 1. Convergence of the Nyström method for the drop geometry.
+                       # Nq      R (U∞ )                        I (U∞ )
+                       120       −1.285 454 916 526 683         0.307 119 250 858 291
+                       240       −1.285 454 865 187 779         0.307 119 279 365 475
+                       480       −1.285 454 865 187 758         0.307 119 279 365 487
+
+
+
+However, the actual drop geometry used in our computations is shown in figure 5(a); a 30
+degree rotated version of the original one. Note that we have smoothed out the tip of the drop
+so that it is a member of the analytic shape space. The kite shape, on the other hand, is given
+by
+                 x = cos(t ) + 0.65 cos(2t ) − 0.65,            y = 1.5 sin(t ),   t ∈ [0, 2π ],
+whose geometry is shown in figure 5(b).
+      In order to show the efficiency of the Nyström method and to verify our implementation,
+we present a convergence result for the drop shape (a similar convergence of the kite shape is
+tabulated in [11], and hence omitted here). In particular, we are interested in computing the
+far field pattern:
+                                π 
+                          e−i 4                                       ' '
+                 U∞ x̂ = √             n (y) · x̂ + 1 e−x̂·y ϕ (y) ds(y), 'x̂' = 1.
+                              8π s
+We choose x̂ = (1, 0) and show the real together with the imaginary parts of U∞ , namely
+R (U∞ ) and I (U∞ ), versus the number of Nyström quadrature points #Nq in table 1. As
+can be observed, the exponential convergence is clearly exhibited, and the result suggests that
+using 240 quadrature points is enough.
+     Our goal is to numerically examine the necessary condition for an operator to be compact,
+namely the convergence of its eigenvalues to zero. If the set of all eigenvalues has a positive
+lower bound (or negative upper bound), then the operator is not compact. However, even in
+this case, it is impossible to study all the eigenvalues since they are countably infinite. We
+will therefore resort to investigate a small dominant part of the spectrum, from which we
+draw conclusions. In the rest of this section, we ‘measure’ the degree of ill-posedness by the
+magnitude of eigenvalues. For example, given two ill-posed inverse problems, i.e. the Hessian
+                                                                                                            25
+Inverse Problems 28 (2012) 055001                                                                                        T Bui-Thanh and O Ghattas
+             5                                                                                     5
+            10                                                                                10
+
+
+
+                                                   11 shape parameters                                                            11 shape parameters
+             0                                                                                     0
+            10                                     21 shape parameters                        10                                  21 shape parameters
+                                                   31 shape parameters                                                            31 shape parameters
+                                                   41 shape parameters                                                            41 shape parameters
+)
+
+
+
+
+                                                                              λ1,n(rdrop)
+ 1,n drop
+
+
+
+
+             −5                                                                                    −5
+            10                                                                                10
+(r
+λ
+
+
+
+
+             −10                                                                                   −10
+            10                                                                                10
+
+
+
+
+             −15                                                                                   −15
+            10                                                                                10
+                  0   5         10          15          20        25     30                             0    5            10               15           20
+                                     eigenvalue index n                                                            eigenvalue index n
+                          (a) Continuous observation                                                        (b) Pointwise observation
+
+                            Figure 6. Eigenvalues of H1 (rdrop ) versus the number of shape parameters using analytic shape
+                            space.
+
+
+             5                                                                                 5
+            10                                                                                10
+
+
+
+                                                  21 shape parameters                                                           21 shape parameters
+             0                                                                                 0
+            10                                    51 shape parameters                         10                                51 shape parameters
+                                                  101 shape parameters                                                          101 shape parameters
+                                                  201 shape parameters                                                          201 shape parameters
+)
+
+
+
+
+                                                                               )
+ 1,n kite
+
+
+
+
+                                                                                   1,n kite
+
+
+
+
+             −5                                                                                −5
+(r
+
+
+
+
+                                                                               (r
+
+
+
+
+            10                                                                                10
+λ
+
+
+
+
+                                                                              λ
+
+
+
+
+             −10                                                                               −10
+            10                                                                                10
+
+
+
+
+             −15                                                                               −15
+            10                                                                                10
+                  0         5               10               15          20                             0    5           10                15           20
+                                     eigenvalue index n                                                           eigenvalue index n
+
+                      (a) Continuous observation                                                            (b) Pointwise observation
+
+                            Figure 7. Eigenvalues of H1 (rkite ) versus the number of shape parameters using analytic shape
+                            space.
+
+
+
+
+eigenvalues decay to zero, we say one problem is more ill-posed than another if the eigenvalues
+of the former are smaller than those of the latter at the same indices.
+     Figure 6 shows the eigenvalues of H1 (rdrop ) for both continuous and pointwise
+observations using the analytic shape space. The number of shape parameters is chosen to be
+2K −1 ∈ {11, 21, 31, 41}. As can be seen, the numerical spectrum as a whole converges rapidly
+and exhibits dimension-independent property. The spectrum for the pointwise observation
+tends to converge faster than that of the continuous one. One can also draw a similar conclusion
+for the convergence to zero of the eigenvalues. This is intuitively consistent since the pointwise
+case is expected to be more ill-posed, i.e. the decay rate of the eigenvalues to zero is faster.
+Moreover, the linear–log scale in figure 6 shows the exponential decay to zero, agreeing with
+remark 2.
+     Similar to figure 6, we plot λ1,n (rkite ) versus the index n in figure 7 for both continuous and
+pointwise observations using the analytic shape space. Since the kite shape is non-convex and
+has small features at the wing tips, the number of shape parameters is expected to be large for
+
+26
+Inverse Problems 28 (2012) 055001                                                                             T Bui-Thanh and O Ghattas
+             5                                                                          5
+            10                                                                         10
+
+
+
+                                                11 shape parameters                                                   21 shape parameters
+             0                                                                          0
+            10                                  21 shape parameters                    10                             51 shape parameters
+                                                31 shape parameters                                                   101 shape parameters
+                                                41 shape parameters                                                   201 shape parameters
+)
+
+
+
+
+                                                                           )
+ 1,n drop
+
+
+
+
+                                                                            1,n kite
+             −5                                                                         −5
+
+
+
+
+                                                                           (r
+            10                                                                         10
+(r
+
+
+
+
+                                                                           λ
+λ
+
+
+
+
+             −10                                                                        −10
+            10                                                                         10
+
+
+
+
+             −15                                                                        −15
+            10                                                                         10
+                  0   5      10          15          20       25      30                     0   5              10              15           20
+                                  eigenvalue index n                                                     eigenvalue index n
+
+                          (a) Drop geometry                                                          (b) Kite geometry
+
+                          Figure 8. Eigenvalues of H1 (rdrop ) and H1 (rkite ) versus the number of shape parameters using C3
+                          shape space and continuous observation operator.
+
+
+
+
+the numerical spectrum to converge. This is clearly demonstrated in figure 7 in which we use
+2K − 1 ∈ {21, 51, 101, 201} shape parameters. Compared to figure 6, five times more shape
+parameters are used, yet the numerical spectrum does not seem to converge for the continuous
+observation case, especially for small eigenvalues. Since the pointwise observation case is
+more ill-posed, the convergence is expected to be faster and this is confirmed in figure 7(b). In
+either case, the compactness of H1 (r) is clear from the exponential collapsing of eigenvalues
+to zero on the linear–log scale.
+     It is of interest to see how the eigenvalues λ1,n behave in the less smooth C3 shape space
+using continuous observation (similar results are observed for the pointwise observation case,
+but not presented here). Figure 8 shows that the eigenvalues decay exponentially to machine
+zero for both the drop and kite geometries and for all numbers of shape parameters under
+consideration. Note that this does not contradict theorem 8. Instead it suggests that numerical
+dominant eigenvalues, captured by the shape space under consideration, already converge
+to machine zero before we can see the asymptotic result predicted by theorem 8. It can be
+observed that for both geometries, the dominant numerical eigenvalues for C3 shape space
+in figures 8(a) and (b) are almost identical to those for analytic shape space in figures 6(a)
+and 7(a). Since the B-splines are piecewise polynomial, the result indicates that countable
+discontinuities in higher order derivatives of shape basis functions have insignificant impact
+on the numerical spectrum.
+     We next study the variation of λ1,n when the observation radius b increases. For
+convenience, we choose the drop geometry and 41 shape parameters for the analytic shape
+space. Figure 9(a) shows that for a fixed index n, the corresponding eigenvalue of the continuous
+observation case decreases initially but then stays constant for sufficiently large b, which is
+consistent with our analytical result in section 9. For pointwise measurement,
+                                                                                   however, the
+eigenvalues, shown in figure 9(b), are observed to decrease constantly as O 1b . This is expected
+since we lose a factor of b by changing from continuous to pointwise observation as can be
+seen in (21).
+     Analogous to section 9, we now study the variation of eigenvalues λ1,n when the incident
+wave number k increases. Again, we choose the drop shape and 41 shape parameters for the
+analytic shape space. Figure 10 shows that, for a fixed index n, the corresponding eigenvalue
+increases, in agreement with the result and discussion of section 9. That is, solving for Newton
+
+                                                                                                                                             27
+Inverse Problems 28 (2012) 055001                                                                                                           T Bui-Thanh and O Ghattas
+                  5                                                                                       5
+             10                                                                                      10
+
+
+
+                                                                     b=2                                                                                        b=2
+                  0                                                                                       0
+             10                                                      b = 10                          10                                                         b = 10
+                                                                     b = 100                                                                                    b = 100
+                                                                     b = 1000                                                                                   b = 1000
+)
+
+
+
+
+                                                                                        )
+  1,n drop
+
+
+
+
+                                                                                          1,n drop
+                  −5                                                                                      −5
+             10                                                                                      10
+(r
+
+
+
+
+                                                                                        (r
+λ
+
+
+
+
+                                                                                        λ
+                  −10                                                                                     −10
+             10                                                                                      10
+
+
+
+
+                  −15                                                                                     −15
+             10                                                                                      10
+                       0   5   10      15       20      25     30   35        40   45                          0       5          10          15          20        25        30
+                                            eigenvalue index n                                                                         eigenvalue index n
+                                    (a) Continuous observation                                                                  (b) Pointwise observation
+
+
+                                    Figure 9. Variation of eigenvalues of H1 (rdrop ) as the observation radius b increases using analytic
+                                    shape space.
+
+              10                                                                                      10
+             10                                                                                      10
+
+
+
+              5                                                                                       5
+             10                                                                                      10                                                         ω=2
+                                                                                                                                                                ω = 10
+                                                                                                                                                                ω = 100
+              0                                                                                       0                                                         ω = 1000
+             10                                                                                      10
+)
+
+
+
+
+                                                                                        )
+ 1,n drop
+
+
+
+
+                                                                                         1,n drop
+(r
+
+
+
+
+                                                                                        (r
+λ
+
+
+
+
+                                                                                        λ
+
+
+
+
+              −5                                                                                      −5
+             10                                                                                      10
+
+                                                                     ω=1
+
+              −10
+                                                                     ω = 10                           −10
+             10                                                      ω = 100                         10
+                                                                     ω = 1000
+
+              −15                                                                                     −15
+             10                                                                                      10
+                       0   5   10      15       20      25     30   35        40   45                          0   5       10    15        20      25     30   35        40   45
+                                            eigenvalue index n                                                                         eigenvalue index n
+
+                               (a) Continuous observation                                                                   (b) Pointwise observation
+
+                                    Figure 10. Variation of eigenvalues of H1 (rdrop ) as the incident wave number k increases using
+                                    analytic shape space.
+
+
+
+steps in the proximity of an optimal shape is less ill-posed as the incident wave number
+increases.
+     To the end of this section, we will numerically study the eigenvalues of H2 (r) and H3 (r)
+(H4 (r) is similar to H3 (r) and hence omitted). Since the results for continuous and pointwise
+observations are similar, only the latter will be presented using the analytic shape space. We
+synthesize observation data from the scattering field of a unit circle centered at the origin,
+and evaluate the eigenvalues of H2 (r) and H3 (r) for both the drop and the kite geometries.
+Figure 11 plots the numerical spectra of H2 (rdrop ) and H2 (rkite ) for various numbers of
+shape parameters. For all numbers of shape parameters under consideration, the plots suggest
+the smallest eigenvalue of 0.014 for the drop and 1.7 for the kite. As the number of shape
+parameters increases, the numerical spectrum resolves more eigenvalues above the smallest
+eigenvalues. We deduce that H2 (r) is not compact, in agreement with our analytical results
+in sections 6 and 7. This validation would be rigorous if we could check all the eigenvalues
+of H2 , but it is again an impossible task. Hence, we have shown only the trend up to 201
+eigenvalues.
+
+28
+ Inverse Problems 28 (2012) 055001                                                                                       T Bui-Thanh and O Ghattas
+
+               3                                                                                      4
+              10                                                                                 10
+
+
+
+               2
+              10                                   21 shape parameters                                                          21 shape parameters
+                                                                                                      3
+                                                   51 shape parameters                           10                             51 shape parameters
+                                                   101 shape parameters                                                         101 shape parameters
+               1                                   201 shape parameters                                                         201 shape parameters
+              10
+
+
+
+
+                                                                                  )
+)
+
+
+
+
+                                                                                      2,n kite
+   2,n drop
+
+
+
+
+                                                                                                      2
+
+
+
+
+                                                                                  (r
+                                                                                                 10
+(r
+
+
+
+
+                                                                                λ
+λ
+
+
+
+
+               0
+              10
+
+
+                                                                                                      1
+                                                                                                 10
+               −1
+              10
+
+
+
+               −2                                                                                     0
+              10                                                                                 10
+                       0   50        100           150         200        250                         0   50      100           150         200        250
+                                     eigenvalue index n                                                           eigenvalue index n
+                                 (a) Drop geometry                                                             (b) Kite geometry
+
+                                Figure 11. Eigenvalues of H2 (rdrop ) and H2 (rkite ) versus the number of shape parameters using
+                                analytic shape space.
+
+
+                   0                                                                              2
+              10                                                                                 10
+
+
+
+
+                                                   21 shape parameters                                          21 shape parameters
+                                                   51 shape parameters                                          51 shape parameters
+                   −1                              101 shape parameters                                         101 shape parameters
+              10
+                                                   201 shape parameters                                         201 shape parameters
+                                                                                λ3,n(rkite)
+)
+   drop
+
+
+
+
+                                                                                                  1
+                                                                                                 10
+λ3,n(r
+
+
+
+
+                   −2
+              10
+
+
+
+
+                   −3                                                                             0
+              10                                                                                 10
+                       0   50        100           150         200        250                         0   50      100           150         200        250
+                                     eigenvalue index n                                                           eigenvalue index n
+
+                                 (a) Drop geometry                                                             (b) Kite geometry
+
+                                Figure 12. Eigenvalues of H3 (rdrop ) and H3 (rkite ) versus the number of shape parameters using
+                                analytic shape space.
+
+
+      Figure 12 is similar to figure 11, but now for H3 . As can be seen, the numerical results
+ validate the non-compactness of H3 proved in sections 6 and 7. Again, up to 201 shape
+ parameters, the trend of having smallest eigenvalues of 0.004 for the drop and 1.23 for the kite
+ is clear.
+      It should be pointed out that, unlike the compact Gauss–Newton part, the spectrum of the
+ non-compact parts of the Hessian does not exhibit dimension-independent property.
+
+
+ 11. Conclusions
+
+ We have presented a shape Hessian analysis for inverse acoustic shape scattering problems.
+ In either Hölder or Sobolev space settings, the shape Hessian is shown to be symmetric and
+ consists of four components, the Gauss–Newton part of which is a compact operator while the
+ others are not. The relationship between the decay rate of the eigenvalues of the Gauss–Newton
+ part and the smoothness of the shape space is presented, which shows that the smoother the
+
+                                                                                                                                                       29
+Inverse Problems 28 (2012) 055001                                       T Bui-Thanh and O Ghattas
+
+shape space, the faster the decay rate. At the heart of our analysis are the integral equation
+method, Riesz–Fredholm theory and compact embeddings in Hölder and Sobolev spaces.
+Analytical and numerical examples are shown to be in agreement with our theoretical results.
+Ongoing research is to extend our analysis to inverse shape electromagnetic and inverse
+medium acoustic scattering problems [33, 34]. Our future work also includes application
+of knowledge of the Hessian and the decaying eigenvalues of the Gauss–Newton part in
+constructing effective algorithms for inverse shape scattering of acoustic waves.
+
+Acknowledgments
+
+We would like to thank Professor Andreas Kirsch for his generosity in giving us of a copy of
+his habilitation thesis, without which this article would not have been possible. We also
+thank Professor Karsten Eppler for sending us a preprint of his paper [13] which was
+very useful for our developments. This research was supported by AFOSR grant FA9550-
+09-1-0608; DOE grants DE-SC0002710, DE-FG02-08ER25860, DE-FC52-08NA28615 and
+DEFC02-06ER25782; and NSF grants CMS-1028889, OPP-0941678, DMS-0724746 and
+CMS-0619078. The authors would like to thank the anonymous referees for their useful
+comments and suggestions.
+
+Appendix
+
+In the following, we provide necessary ingredients to extend our theoretical results to three-
+dimensional scattering problems. To begin, we again identify shapes with their boundaries,
+but this time for both two and three dimensions in a unified manner. In particular, we assume
+that the scatterer S  Rd for d = 2, 3 is a simply connected domain and starlike with respect
+to the origin. Thus, its boundary ∂S can be parametrized as
+                 ∂S ≡ s = {r = r(θ)er : θ ∈ S} ,
+where                 
+                       θ            if d = 2
+                 θ=                         ,
+                        (θ , ψ )    if d = 3
+                      
+                       [cos θ , sin θ ]T                     if d = 2
+                 er =
+                       [sin θ cos ψ, sin θ sin ψ, cos θ ]T   if d = 3
+and                 
+                      [0, 2π ]            if d = 2
+              S=                                   .
+                      [0, π ] × [0, 2π ] if d = 3
+The shape derivatives for the functional I in (6) can be shown to be
+                                   
+              DI(r; r̂)       = − f rr̂g dθ,
+                                   S                  
+                                        ∂f            f
+              D I(r; r̂, r̃) = −
+                2
+                                            + (d − 1)     rr̂r̃g dθ,
+                                     S ∂er            r
+where               
+                     1         if d = 2
+              g=                        .
+                     r sin θ if d = 3
+The following useful identities are employed to derive the shape gradient and Hessian:
+                           r
+              er · n = −       and ds = gn dθ,
+                           n
+30
+Inverse Problems 28 (2012) 055001                                                                T Bui-Thanh and O Ghattas
+
+where
+                    ⎧ 2
+                    ⎪
+                    ⎪  r + (r (1) )2                                     if d = 2
+                    ⎨,                (1)
+                      -                                              2
+                  n= -                rψ                                            ,
+                    ⎪
+                    ⎪ .        (1)
+                    ⎩ r + (rθ ) + sin θ                                  if d = 3
+                        2          2
+
+
+where the subscripts θ and ψ denote partial derivatives with respect to θ and ψ, respectively.
+The fundamental solution of the Helmholtz equation is now given by
+                             ⎧
+                             ⎪
+                             ⎨ 4 H0 (x − y) if d = 2
+                               i 1
+
+                  (x − y) =     1 eik|x−y|             ,
+                             ⎪
+                             ⎩                if d = 3
+                               4π |x − y|
+and the radiation condition can be written as
+                ∂U                             
+                    − ikU = ϕ(r) = o r (1−d)/2 .
+                ∂r
+    With all these prerequisites, it can be verified that the shape gradient and Hessian now
+read, for d = 2, 3,
+                
+                                                  I
+DJ (r; r̂) = − [∇(U + U I ) · ∇u + ∇(U + U ) · ∇u] rr̂ g dθ,
+                    S
+
+                                                                                                       
+                                                                                ∂ Ũ (r̂) ∂u ∂ Ũ (r̂) ∂u
+D J (r; r̂, r̃) =
+  2
+                      K[Ũ (r̂)Ũ (r̃) + Ũ (r̃)Ũ (r̂)] d −                               +               rr̃ g dθ
+                                                                                  ∂n ∂n        ∂n ∂n
+                                                        S                                                   
+                                       H1 (r;r̂,r̃)
+                                                                                           H2 (r;r̂,r̃)
+                                                               
+                                ∂ Ũ (r̃) ∂u ∂ Ũ (r̃) ∂u
+                  −                         +             rr̂ g dθ
+                            S      ∂n ∂n        ∂n ∂n
+                                                              
+                                           H2 (r;r̃,r̂)
+                                                  I
+                                                          
+                            ∂ (U + U I ) ∂u ∂ (U + U ) ∂u
+                  − (d − 1)                 +               r̂r̃ g dθ
+                     S          ∂n       ∂n     ∂n     ∂n
+                                                                 
+                                                          H3 (r;r̂,r̃)
+                                                                         I
+                           ∂[∇(U + U ) · ∇u + ∇(U + U ) · ∇u]
+                                            I
+                  −                                           rr̂r̃ g dθ .
+                                          ∂er
+                        S                                           
+                                                      H4 (r;r̂,r̃)
+
+     One can also verify that all the results from section 5 to section 7 hold for three-dimensional
+setting as well with minor adjustments; hence, we omit the details. Results on the decay of
+eigenvalues of the Gauss–Newton part similar to that of section 8 can be extracted from [35].
+
+References
+
+ [1] Eppler K and Harbrecht H 2008 Compact gradient tracking in shape optimization Comput. Optim.
+        Appl. 39 297–318
+ [2] Eppler K and Harbrecht H 2006 Coupling of FEM–BEM in shape optimization Numer. Math. 104 47–68
+ [3] Demanet L, Létourneau P-D, Boumal N, Calandra H, Chiu J and Snelson S 2011 Matrix probing: a randomized
+        preconditioner for the wave-equation Hessian arXiv:1101.3615v1 [math.NA]
+ [4] Flath H P, Wilcox L C, Akçelik V, Hill J, van Bloemen Waanders B and Ghattas O 2011 Fast algorithms for
+        Bayesian uncertainty quantification in large-scale linear inverse problems based on low-rank partial Hessian
+        approximations SIAM J. Sci. Comput. 33 407–32
+
+                                                                                                                       31
+Inverse Problems 28 (2012) 055001                                                      T Bui-Thanh and O Ghattas
+
+ [5] Bui-Thanh T, Burstedde C, Ghattas O, Martin J, Stadler G and Wilcox L C 2012 Scalable parallel algorithms
+        for uncertainty quantification in high dimensional inverse problems (in preparation)
+ [6] Chaillat S and Biros G 2012 FaIMS: a fast algorithm for the inverse medium problem with multiple frequencies
+        and multiple sources for the scalar Helmholtz equations (under review)
+ [7] Björk A 1996 Numerical Methods for Least Squares Problems (Philadelphia, PA: SIAM)
+ [8] Tarantola A 2005 Inverse Problem Theory and Methods for Model Parameter Estimation (Philadelphia, PA:
+        SIAM)
+ [9] Martin J, Wilcox L C, Burstedde C and Ghattas O 2012 A stochastic Newton MCMC method for large scale
+        statistical inverse problems with application to seismic inversion SIAM J. Sci. Comput. at press
+[10] Bui-Thanh T, Ghattas O and Higdon D 2011 Hessian-informed Gaussian process response surface methods for
+        probability density approximation (submitted)
+[11] Colton D and Kress R 1998 Inverse Acoustic and Electromagnetic Scattering (Applied Mathematical Sciences
+        vol 93) 2nd edn (Berlin: Springer)
+[12] Cea J 1980 Problems of shape optimal design Optimization of Distributed Parameter Structures ed E J Haug
+        and J Cea (Sijthoff & Noordhoff) pp 1005–48
+[13] Eppler K 2000 Second derivatives and sufficient optimality conditions for shape functionals Control Cybern.
+        29 485–512
+[14] Blanchard P and Brüning E 2003 Mathematical Methods in Physics (Basel: Birkhäuser)
+[15] Kreutz-Delgado K 2009 The complex gradient operator and the CR-calculus Technical Report UCSD-
+        ECE275CG-S2009v1.0 University of California, San Diego, CA
+[16] Delfour M C and Zolésio J-P 2001 Shapes and Geometries. Analysis, Differential Calculus, and Optimization
+        (Advances in Design and Control) (Philadelphia, PA: SIAM)
+[17] Marsden J E, Abraham R and Ratiu T S 1988 Manifolds, Tensor Analysis, and Applications 2nd edn (Berlin:
+        Springer)
+[18] Colton D and Kress R 1983 Integral Equation Methods in Scattering Theory (New York: Wiley)
+[19] Kirsch A 1984 Generalized boundary value- and control problems for the Helmholtz equation Habilitation
+        Thesis University of Göttingen
+[20] Kirsch A 1989 Surface gradients and continuity properties for some integral operators in classical scattering
+        theory Math. Methods Appl. Sci. 11 789–804
+[21] Zeidler E 1986 Nonlinear Functional Analysis and Its Applications: I. Fixed Point Theorems (Berlin: Springer)
+[22] Tinsley Oden J and Demkowicz L F 2010 Applied Functional Analysis (Boca Raton, FL: CRC Press)
+[23] Hadamard J 1923 Lectures on the Cauchy Problem in Linear Partial Differential Equations (New Haven, CT:
+        Yale University Press)
+[24] Kress R 1989 Linear Integral Equations (Berlin: Springer)
+[25] Singh R K and Summers W H 1987 Compact and weakly compact composition operators on spaces of vector
+        valued continuous functions Proc. Am. Math. Soc. vol 99 pp 667–70
+[26] Singh R K and Manhas J S 1993 Composition Operators on Function Spaces (Mathematical Studies)
+        (Amsterdam: North-Holland)
+[27] Cakoni F and Colton D 2006 Qualitative Methods in Inverse Scattering Theory (Berlin: Springer)
+[28] Cochran J A and Lukas M A 1988 Differentiable positive definite kernels and Lipschitz continuity Math. Proc.
+        Camb. Phil. Soc. 104 361–9
+[29] Ganapathi Raman S and Vittal Rao R 1994 Eigenvalues of integral operators on l 2 (i) given by analytic kernels
+        Integr. Eqns Operator Theory 18 109–17
+[30] Balanis C A 1989 Advanced Engineering Electromagnetics (New York: Wiley)
+[31] Abramowitz M and Stegun I A (ed) 1965 Handbook of Mathematical Functions with Formulas, Graphs and
+        Mathematical Tables (New York: Dover)
+[32] Kress R 1995 On the numerical solution of a hypersingular integral equation in scattering theory J. Comput.
+        Appl. Math. 61 345–60
+[33] Bui-Thanh T and Ghattas O 2012 Analysis of the Hessian for inverse scattering problems: III. Inverse shape
+        scattering of electromagnetic waves (in preparation)
+[34] Bui-Thanh T and Ghattas O 2012 Analysis of the Hessian for inverse scattering problems: II. Inverse medium
+        scattering of acoustic waves Inverse Problems 28 055002
+[35] Ferreira J C, Menegatto V A and Peron A P 2008 Integral operators on the sphere generated by positive definite
+        smooth kernels J. Complexity 24 632–47
+
+
+
+
+32
+

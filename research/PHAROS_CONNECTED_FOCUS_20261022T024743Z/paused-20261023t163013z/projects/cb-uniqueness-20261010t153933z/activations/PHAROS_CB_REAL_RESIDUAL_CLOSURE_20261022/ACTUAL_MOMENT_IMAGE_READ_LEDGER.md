@@ -1,0 +1,53 @@
+ADVICE_ONLY — native sub77, same home — 2026-10-23 UTC — execution_backend: PHAROS.
+
+This is the complete direct/source ledger for ACTUAL_MOMENT_IMAGE_ADVICE. It records personal reading, retrieval and limits, not a whole-proof verdict. No reading credit is inherited from the four-return reviewer or other actors.
+
+Aliases: P=/home/ddd/src/Pharos/runtime/projects/cb-uniqueness-20261010t153933z; A=P/activations/PHAROS_CB_REAL_RESIDUAL_CLOSURE_20261022; H=P/subagents/sub77; S=H/actual_moment_sources; M=H/phase_moment_sources; I=H/inner_phase_inverse_sources.
+
+**Direct assignment and handoff.**
+
+| Source | Actual read and use |
+|---|---|
+| Current conversation assignment and supplied AGENTS instructions | Entire. The bounded same-home ADVICE_ONLY instruction controls; zero Goal tools, actors, gates, credentials/private memory, mathematical computation, publication and successors. Budget R4/sub82 ownership retained. |
+| M/snapshots/PROBLEM.md | Entire fixed 74-line problem, displayed first in the initial aggregate and later cleanly. No edits or change of physical objective. |
+| M/snapshots/OPERATOR.md | Current operative prefix 1–90 cleanly; an earlier long concatenated display was truncated and is not full-history credit. Current assignment controls actor/Goal boundaries. |
+| Current A/PARALLEL24_COMMON.md | Entire current file, once, including the 13:55 accepted60541 update and consumed gate. S/snapshots stores a documentary copy. No use of the new deep continuation fact in the mathematics. |
+| Current P/expert_guidance/GUIDANCE.md | Lines 1–100 once, including current account/capacity/activation direction and the beginning of clearly historical records. Complete file retrieved into S/snapshots; remainder not read. No account action. |
+| M/snapshots/{PARALLEL24_COMMON,GUIDANCE}.md | Initial historical snapshot aggregate was oversized/truncated. It led to the above current direct reads; no extra proof or historical-direction credit. |
+| A/FOUR_RETURNS_SYNTHESIS_1346.md | Entire. Same frozen-state successor scope and all four return boundaries; underlying other-actor proofs not personally credited. Stored in S/snapshots. |
+| A/PHASE_MOMENT_COMPENSATOR_ADVICE.md | Entire; final lines 228–241 restored separately after a large combined output. Reuses its actual matrix, phase convention, constant-weight exclusion and prior limits without treating advice as a fact. Stored in S/snapshots. |
+| A/PHASE_MOMENT_COMPENSATOR_READ_LEDGER.md | Entire, including direct prior scopes and no whole-proof claim. Stored in S/snapshots. |
+| M/snapshots/INTERFACE.md | Entire displayed file, including all eight numbered master-interface clauses and appended historical updates. Only its unchanged master X/Yplus and physical full-field conventions are used; old pre-H status is historical. |
+| A/TASK_closurebudget_constrained_inverse.md | Heading and complete long assignment/source paragraphs returned by targeted matches. Full file retrieved into S/snapshots. Establishes R4 ownership, not a mathematical premise. |
+| A/INITIAL_OPTICAL_QUALIFICATION_ADVICE.md | Targeted keyword-matched lines only. Confirms that new-initial selection is a different scope; no theorem from it is used here. No whole read claimed. |
+| M/snapshots/PRIOR_READ_LEDGER.md, PRIOR_INPUT_PATHS.txt; M/NATIVE_BINDINGS.json, SHA256SUMS.sources | Provenance/path metadata and prior reading scopes displayed in an aggregate, partly truncated. Native bindings and source files locate the reused accepted objects; no inherited whole-proof credit. |
+
+**Accepted native material reused from this same home's preserved retrievals.** Historical AUTHOR headers in native S/P remain untouched; accepted status is the native endpoint status recorded in M/NATIVE_BINDINGS.json, or I's prior ledger. New author deductions in the report are not accepted facts.
+
+| Native fact / exact local copy | Personal read in this continuation | Mathematical use and limit |
+|---|---|---|
+| edd0edcc980e8fcc, M/edd0edcc980e8fcc.P.md | Clean P 1–250, 253–329 and 505–624; heading/keyword matches elsewhere. | Whole zero-moment complement and complete lifts; exact source densities and PDE, physical U=v+wα, original incident load, b=4πF∞(−d), complete Gram radiation identity and aperture trace bounds. No fresh whole R35 review; its retuned branch is not substituted for this fixed-root moment problem. |
+| 91c17995419db195, M/91c17995419db195.P.md | Clean P 1–162, 537–635 and 701–858. | Actual-area balanced phase class; full outgoing DtN split; exact commutator convention; all mixed finite-carrier tests and their C8 remainder; nonzero finite carrier/radiation. No full reread of the calculus repair or nonlinear remainder section. |
+| edce6d1507222d53, M/edce6d1507222d53.S.md and .P.md | Clean S 1–76 and P 1–160. | Full physical source law, FF4 normalization, outgoing Green skew form, boundary regularity and zero-far-field continuation. Rotation/force conclusions not used. The source papers cited in P§0 were not opened or imported separately. |
+| ac6edaca56e3ddfa, I/ac6edaca56e3ddfa.S.md and .P.md | S 1–220; P 715–840. | Actual first output has unchanged inner D/roots and moved B; complete original source, observer and frozen positive-scale setup. Exact (8.1)–(8.5) source/n/h selection audited for a possible transfer of moment rank. No new selection or renewal claim. |
+| 0344a2af43a272ae, M/0344a2af43a272ae.S.md and .P.md | Entire 149-line S; P 505–622. | Exposed protected patch is the housing wall, separated from mouths, with the actual q annulus; full linked aperture/background representation and actual conormal transfer. No source or zero construction repeated. |
+| be009316fe50f7a8, I/be009316fe50f7a8.S.md | S 1–150; P heading/keyword discovery only. | Physical cavity/source notation and full seed scope. No proof mechanism beyond the directly read R35 source identities is imported from these excerpts. |
+| 9c6765dbbdd8695f, M/9c6765dbbdd8695f.P.md | Targeted heading/keyword matches only in this continuation. | Source-kernel/PDE discovery. No fresh whole or targeted proof credit; carrying Green/source formulas are read directly from R35/edce. Prior same-home scopes remain in the older ledger. |
+
+**Fresh native retrievals and targeted discovery.** Complete successful raw returns are preserved in S; extracted reading copies retain the original text.
+
+| Call / saved object | Actual reading and scope |
+|---|---|
+| fact_get(3079f11ab880c409, with_proof=true); physical_range.native.json, .S.md, .P.md | Entire S 1–227; P 1–150. Accepted augmented complete-wall range theorem. Used to distinguish its all-balanced-phase tests and outer source from the present ordinary-only modal annihilator. Its generic applicability does not decide the moment rank. Remaining P retrieved, not reviewed. |
+| gm_get(entry_id=b70513fe265f81dd); r50.native.json, r50.E.md | Full metadata/claim; evidence 482–568, 691–718, 768–831; headings/keywords elsewhere. AUTHOR R50 only. Credits the already known cubic wall-to-fluid phase leakage and checks its admitted common-kernel gap. No imported nodal/logarithmic theorem or claimed whole review. The report independently differentiates the local PDE at the modal-source scope it uses. |
+| gm_get(entry_id=2f973271b33dd67b); main_reception.native.json, main_reception.E.md | Entire returned entry, including complete evidence and links. Main's reception and assignment boundary only. |
+| fact_search: “real moment annihilator q kappa normalized lifts exposed annulus finite carrier”, limit 5; search_facts.native.json | Full return retrieved; initial huge statement output truncated. Clean extracted titles/ids read for 24e75b775030b033, affc6ad13adab66d, aa9b6ba2ea9d515f, 5548e170a60211ff, edd0edcc980e8fcc. Discovery, not proof reading; no new rank theorem located. Not an exhaustive search claim. |
+| gm_search: “actual moment annihilator nonconstant sigma balanced phase complete q kappa frozen”, limit 5; search_memory.native.json | Returned claims/summaries read. Hits a96638ca85a9038b, 0f7a52b8f864b0b5, ca71415db57ed114, 504320fe8fcbfb0e, 2f973271b33dd67b. Only the explicitly listed subsequent gm_get/fact_get objects were fetched. Other summaries are not mathematical premises. |
+
+Two initial gm_get calls used the wrong argument name `id`; both returned the explicit validation error that `entry_id` was required. They made no retrieval or state change. Corrected project-wired calls with `entry_id` succeeded. No project override, credential access or service repair was attempted.
+
+Filesystem discovery used local rg/filename lists in H and explicitly named public A inputs; no host-wide or other-project search occurred. A speculative PHASE_PROFILE_FINITE* filename pattern yielded no readable input and supplied no premise. Initial oversize/truncated displays, filename matches and undeclared portions of retrieved objects are not complete reads. No worker-local memories or runtime logs were opened. No external paper/site was retrieved; all literature mentions remain source records within the accepted proofs.
+
+**New mathematics and unresolved task.** The report derives the normalized modal-source/radiation identities, the totally-real dimension bound d0≤3, independence of its balanced-phase restrictions, the source-forced quotient equation, the full weighted finite-carrier flux/commutator test, and the master-X optical mismatch lower bound. It also checks the exact linked aperture sources and ac6's existing h-selection tests; no later h refinement is made. The cubic mechanism was already present in R50 and is credited there. None of these deductions evaluates the actual rank or supplies an actual violating z. The prescribed effective and finite-carrier compatibility tests remain open; no positive-eigenspace price is certified for that target. No path-inverse or finite-phase-realization ownership is taken.
+
+**Preservation and documentary checks.** S/INPUT_PATHS.txt lists the reused source paths; S/SHA256SUMS.sources binds the new successful raw retrievals, reading copies, snapshots, path list and reused source bytes. A/ACTUAL_MOMENT_IMAGE_OUTPUT_SHA256.sha256 binds the advice, this ledger and the source manifest. Manifests are checked after writing and exclude themselves. Copying, JSON extraction, line counts and SHA-256 checks are documentary operations, not mathematical computation. Every earlier source, report, ledger, native object and frozen packet is unchanged. No Goal tools, actor launch, gate/submission/revoke, shared-memory write, credential/private-memory access, computation, model/account action, publication, external message or automatic successor occurred.

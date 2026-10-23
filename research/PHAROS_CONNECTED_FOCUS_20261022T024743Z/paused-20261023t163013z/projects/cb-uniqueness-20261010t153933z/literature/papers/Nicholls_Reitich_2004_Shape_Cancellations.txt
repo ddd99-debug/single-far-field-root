@@ -1,0 +1,1457 @@
+590    J. Opt. Soc. Am. A / Vol. 21, No. 4 / April 2004                                                      D. P. Nicholls and F. Reitich
+
+
+
+
+            Shape deformations in rough-surface scattering:
+             cancellations, conditioning, and convergence
+
+                                                          David P. Nicholls
+                          Department of Mathematics, University of Notre Dame, Notre Dame, Indiana 46556
+
+
+                                                          Fernando Reitich
+                            School of Mathematics, University of Minnesota, Minneapolis, Minnesota 55455
+
+
+               Received February 21, 2003; revised manuscript received August 27, 2003; accepted November 14, 2003
+            We analyze the conditioning properties of classical shape-perturbation methods for the prediction of scattering
+            returns from rough surfaces. A central observation relates to the identification of significant cancellations
+            that are present in the recurrence relations satisfied by successive terms in a perturbation series. We show
+            that these cancellations are precisely responsible for the observed performance of shape-deformation methods,
+            which typically deteriorates with decreasing regularity of the scattering surfaces. We further demonstrate
+            that the cancellations preclude a straightforward recursive estimation of the size of the terms in the pertur-
+            bation series, which, in turn, has historically prevented the derivation of a direct proof of its convergence. On
+            the other hand, we also show that such a direct proof can be attained if a simple change of independent vari-
+            ables is effected in advance of the derivation of the perturbation series. Finally, we show that the relevance
+            of these observations goes beyond the theoretical, as we explain how they provide definite guiding principles
+            for the design of new, stabilized implementations of methods based on shape deformations. © 2004 Optical
+            Society of America
+               OCIS codes: 050.0050, 050.2770, 290.0290.
+
+
+
+1. INTRODUCTION                                                        (periodic) rough surfaces, this result asserts that the scat-
+                                                                       tered field analytically continues to that of a flat surface,
+Analytical and numerical methods based on shape defor-
+                                                                       thereby guaranteeing the convergence of the series, at
+mations have been widely used in scattering calculations
+                                                                       least for small perturbations. More importantly per-
+since the original work of Rayleigh1 and Rice2 and have
+successfully led to new insights in a variety of applica-              haps, in this case the theoretical results in Ref. 23 (sub-
+tions, including acoustics, spectroscopy, optics, remote               sequently illustrated in numerical simulations in Refs.
+sensing, etc. Besides being simple to implement, these                 24–29) establish that the fields corresponding to a flat
+perturbative approaches generally lead, quite efficiently,             surface analytically continue to perturbations of arbitrary
+to quality predictions within their domain of applicability.           size. Of course, such perturbations may not be attain-
+Indeed, it was these characteristics that prompted a num-              able by a simple Taylor-series sum; rather, alternative
+ber of investigations in the last 30 years, mainly in the              summation (i.e., analytic continuation) mechanisms may
+area of scattering by rough surfaces, and that resulted in             be necessary (see, e.g., Refs. 25 and 26).
+a variety of low-order theories (see, e.g., Refs. 2–9). The               The issue of accuracy and, more precisely, conditioning
+efficiency of these approaches naturally led to consider-              of shape-perturbation approaches, on the other hand, has
+ation of their applicability and accuracy; despite signifi-            remained largely unexplored. This is, in fact, apparently
+cant advances in the elucidation of these properties over              the case for all perturbative schemes, including alterna-
+the last decade, some important aspects remain unre-                   tives such as the operator expansion (OE) method of
+solved.                                                                Milder et al.30–38 In this paper, we address this issue as
+   The issue of applicability of shape-perturbation meth-              we uncover the precise mechanism giving rise to potential
+ods is, of course, closely related to the order of the pertur-         instabilities in classical shape-perturbation methods. As
+bation expansion and therefore to its convergence proper-              we demonstrate, these instabilities arise as a result of sig-
+ties.    These properties, in turn, have apparently                    nificant cancellations that occur in the recurrences under-
+generated a controversy in the literature, dating back to              lying a typical shape-deformation scheme. Indeed, we
+the work of Meecham10 and Uretsky11 and further en-                    show that these cancellations are precisely responsible for
+hanced by the limited success of straightforward attempts              the observed performance of these methods, which typi-
+at high-order expansions in numerical simulations (see,                cally deteriorates with decreasing regularity of the scat-
+e.g., Refs. 12–22). A definitive answer to the question of             tering surfaces. We further show that the cancellations
+convergence of shape-perturbation expansions was finally               preclude a straightforward recursive estimation of the
+provided in Ref. 23, where it was proved that, for analytic            size of the terms in the perturbation series, which, in
+scattering surfaces, the scattered fields are analytic func-           turn, has historically prevented the derivation of a direct
+tions of a deformation parameter. For the case of infinite             proof of its convergence. On the other hand, we also
+
+
+                                1084-7529/2004/040590-16$15.00        © 2004 Optical Society of America
+D. P. Nicholls and F. Reitich                                                          Vol. 21, No. 4 / April 2004 / J. Opt. Soc. Am. A                  591
+
+
+show that such a direct proof can be attained if a simple                 on y ⬎ g(x), where the wave number k satisfies k 2 ⫽ ␣ 2
+change of independent variables is effected in advance of                 ⫹ ␤ 2 ⫽ (2 ␲ /␭) 2 and ␭ is the wavelength of radiation.
+the derivation of the perturbation series. In addition to                 The uniqueness of solutions coupled to the periodicity of
+providing a more straightforward path to convergence                      the profile g(x) then implies that v scat will be ‘‘quasi-
+than that presented in Ref. 23, which we therefore hope                   periodic’’ in x, that is,
+will be more readily accepted by practitioners, these ob-
+servations have immediate practical relevance, as they                                v scat共 x ⫹ d, y 兲 ⫽ exp共 i ␣ d 兲 v scat共 x, y 兲 .                (2.2)
+provide definite guiding principles for the design of new,                Any of a number of physically relevant boundary condi-
+stabilized implementations of boundary perturbation                       tions can be imposed on the rough surface. For the sake
+methods.                                                                  of definiteness, we shall work with a pressure release or
+   The rest of the paper is organized as follows. In Sec-                 perfectly conducting (TE) surface, where
+tion 2, we introduce our notation, and we briefly review
+some of the most commonly used shape-perturbation                          v scat(x, g 共 x 兲 ) ⫽ ⫺v inc(x, g 共 x 兲 ) ⫽ ⫺exp关 i ␣ x ⫺ i ␤ g 共 x 兲兴 .
+methods. In Section 3, we discuss the conditioning is-
+                                                                          Finally, the Sommerfeld radiation condition must be im-
+sues that we alluded to above, as we describe the way in
+                                                                          posed to specify the physical solution. Within the
+which cancellations arise at both low and high orders of
+                                                                          present context, this condition can be stated in terms of
+the recurrences. Section 4 is devoted to the convergence
+                                                                          the Rayleigh series: If a is any number satisfying a
+properties of the perturbation series. There we first ex-
+                                                                          ⬎ max兩 g(x)兩, then the scattered field in y ⬎ a must admit
+plain how the cancellations preclude an iterative estima-
+                                                                          a representation
+tion of the terms in the series in the original variables.
+We then also show that a simple change of variables can                                                       ⬁
+
+be effected to implicitly account for cancellations, thus
+permitting a direct, inductive bound of the perturbation
+                                                                                     v scat共 x, y 兲 ⫽
+                                                                                                          p⫽⫺⬁
+                                                                                                              兺 B exp共 i ␣ x ⫹ i ␤ y 兲
+                                                                                                                        p              p            p   (2.3)
+
+coefficients that delivers a convergence result. Finally,                 as a superposition of outgoing waves. Here
+some concluding remarks are presented in Section 5,
+which include a set of guidelines for the design of im-                                                2␲
+proved numerical simulation strategies based on shape                                  ␣p ⫽ ␣ ⫹                p,           ␤ p ⫽ 冑k 2 ⫺ ␣ p2 .
+                                                                                                          d
+deformations.
+                                                                             Equivalently, the radiation condition can be stated in
+                                                                          terms of a ‘‘Dirichlet-to-Neumann’’ operator (DNO), with
+2. SHAPE-DEFORMATION METHODS                                              the advantage that the resulting problem is formulated in
+As we mentioned, we shall be centrally concerned with                     a bounded domain. We recall that given a surface y
+stability properties of shape-perturbation methods in                     ⫽ ␴ (x) the DNO T( ␴ ) associated with the scattering
+rough-surface-scattering calculations. For simplicity, we                 problem (2.1) and (2.2) on y ⬎ ␴ (x) is an operator that
+shall restrict our discussion to the scalar case in two                   acts on (quasi-periodic) functions ␰ (x) defined on y
+space dimensions, although our observations and algo-                     ⫽ ␴ (x): The operator maps the function ␰ onto a func-
+rithms clearly extend to the full vector equations in three-              tion T( ␴ ) 关 ␰ 兴 , also defined on the surface, according to
+dimensional space; see the remarks at the end of this sec-
+                                                                                                                       ⳵ v scat
+tion. Here we first set up our notation and then briefly                                   T 共 ␴ 兲关 ␰ 兴共 x 兲 ⫽                    (x, ␴ 共 x 兲 ),
+review some classical perturbative algorithms.                                                                         ⳵n共 x 兲
+                                                                          where v scat is the (quasi-periodic) solution to Eq. (2.1)
+A. Scattering by Rough Surfaces
+                                                                          with boundary condition
+We shall consider the scattering of an acoustic or electro-
+magnetic time-harmonic plane wave                                                                  v scat(x, ␴ 共 x 兲 ) ⫽ ␰ 共 x 兲 .
+         ṽ inc共 x, y, t 兲 ⫽ exp共 ⫺i ␻ t 兲 v inc共 x, y 兲                  In particular, if ␴ (x) ⬅ a ⬎ max兩 g(x)兩 and
+                          ⫽ exp共 ⫺i ␻ t 兲 exp共 i ␣ x ⫺ i ␤ y 兲                                                  ⬁
+
+
+incident upon a rough d-periodic surface
+                                                                                               ␰共 x 兲 ⫽        兺 ␰ˆ exp共 i ␣ x 兲 ,
+                                                                                                              p⫽⫺⬁
+                                                                                                                        p              p
+
+
+               y ⫽ g共 x 兲,         g共 x ⫹ d 兲 ⫽ g共 x 兲,                   the corresponding solution in y ⬎ a is
+and we shall be interested in predictions of the generated                                            ⬁
+scattered field                                                                 v scat共 x, y 兲 ⫽     兺 ␰ˆ exp关 i ␣ x ⫹ i ␤ 共 y ⫺ a 兲兴 ,
+                                                                                                   p⫽⫺⬁
+                                                                                                                   p          p             p
+
+            ṽ scat共 x, y, t 兲 ⫽ exp共 ⫺i ␻ t 兲 v scat共 x, y 兲 .
+                                                                          so that
+Here, of course, ṽ denotes the pressure in acoustics or the
+component of the electric or magnetic field parallel to the                                                                  ⳵ v scat
+invariant (z) direction in electromagnetics. In any case,                           T 共 ␴ 兲关 ␰ 兴共 x 兲 ⫽ T 共 a 兲关 ␰ 兴共 x 兲 ⫽ ⫺         共 x, a 兲
+                                                                                                                               ⳵y
+the (reduced) scattered field v scat(x, y) propagates accord-
+                                                                                                               ⬁
+ing to the Helmholtz equation
+
+                       ⌬v scat ⫹ k 2 v scat ⫽ 0                   (2.1)
+                                                                                                     ⫽
+                                                                                                          p⫽⫺⬁
+                                                                                                              兺 共 ⫺i ␤ 兲 ␰ˆ exp共 i ␣ x 兲 .
+                                                                                                                             p     p            p       (2.4)
+592    J. Opt. Soc. Am. A / Vol. 21, No. 4 / April 2004                                                                    D. P. Nicholls and F. Reitich
+
+
+Hence an equivalent form of Sommerfeld’s condition is                                                                                ⬁
+
+given by                                                                                   v 共 x, y 兲 ⫽ V 共 x, y; ␦ ⫽ 1 兲 ⫽         兺 v 共 x, y 兲 .
+                                                                                                                                    n⫽0
+                                                                                                                                           n                   (2.11)
+        ⳵ v scat
+                   共 x, a 兲 ⫹ T 共 a 兲关 v scat共 • , a 兲兴共 x 兲 ⫽ 0.                 This formal procedure (or slight variations thereof )
+          ⳵y
+                                                                                  has been used extensively in both low- and high-order
+Summarizing, and denoting v scat(x, y) by v(x, y), we                             implementations. It has been referred to by a variety
+shall seek a solution of the system of equations                                  of names, including small-perturbation method,38,39
+                                                                                  Rayleigh–Fourier Method,17 Rayleigh–Rice theory,16 it-
+            ⌬v ⫹ k 2 v ⫽ 0,                                              (2.5a)
+                                                                                  erative series solution,15 etc. Here we shall refer to it
+            v(x, g 共 x 兲 ) ⫽ ⫺exp关 i ␣ x ⫺ i ␤ g 共 x 兲兴 ,                (2.5b)   with the generic name of method of ‘‘field expansion’’ (FE).
+                                                                                  Our choice for this name is motivated by the actual ex-
+            ⳵ y v 共 x, a 兲 ⫹ T 共 a 兲关 v 共 • , a 兲兴共 x 兲 ⫽ 0,             (2.5c)   pansion of fields that underlies the method; this name
+                                                                                  will also help us distinguish it from the operator expan-
+            v 共 x ⫹ d, y 兲 ⫽ exp共 i ␣ d 兲 v 共 x, y 兲                     (2.5d)
+                                                                                  sion (OE) method, which we review in Subsection 2.C.
+for g(x) ⬍ y ⬍ a.                                                                     As we mentioned in Section 1, the convergence of the
+                                                                                  series in Eq. (2.11) was a subject of much controversy over
+B. Field Expansions                                                               the last 50 years and was eventually resolved in Ref. 23.
+The basic idea behind shape-perturbation methods is to                            There it was also shown that, for analytic profiles g(x),
+exploit the explicit solvability of Eqs. (2.5) in the case                        the function (scattered field) V(x, y; ␦ ) is analytic for all
+where g(x) ⬅ 0, that is, for a flat surface. In this case,                        values of ␦ on the real line. Besides its intrinsic theoret-
+the law of reflection gives, for y ⬎ 0,                                           ical value, this observation has a significant practical con-
+                                                                                  sequence, as it guarantees that the Taylor coefficients
+             v ⫽ v 0 共 x, y 兲 ⫽ ⫺exp共 i ␣ x ⫹ i ␤ y 兲 ,                   (2.6)   v n (x, y) contain all the necessary information to deter-
+and, more generally, if v inc(x, 0) ⫽ ⫺d p exp(i␣p x), then                       mine the values of V(x, y; ␦ ) for every ␦, even beyond the
+                                                                                  disk of convergence of the series. As proposed in Ref. 23,
+               v 共 x, y 兲 ⫽ d p exp共 i ␣ p x ⫹ i ␤ p y 兲 .                        the FE approach can be combined with mechanisms of
+These relations can be used to advantage if a general sur-                        analytic continuation (e.g., conformal mappings,24 Padé
+face y ⫽ g(x) is embedded in a family y ⫽ ␦ g(x), 0 ⭐ ␦                           approximation,25,26,29 etc.) to produce a method that can
+⭐ 1, and the solutions V(x, y; ␦ ) of Eqs. (2.5), with g(x)                       accurately compute scattering returns for large deforma-
+replaced by ␦ g(x), are sought in the form of a perturba-                         tions of a plane that lie well beyond the radius of conver-
+tion series:                                                                      gence of the perturbation series.
+                                                                                      For a practical implementation of this approach, it is
+                                       ⬁
+                                                                                  convenient to work in Fourier space. More precisely, the
+                   V 共 x, y; ␦ 兲 ⫽    兺 v 共 x, y 兲 ␦ .
+                                      n⫽0
+                                             n
+                                                            n
+                                                                          (2.7)   most general solution to Eqs. (2.8a), (2.8c), and (2.8d) is of
+                                                                                  the form
+Indeed, as can be readily checked, the functions v n are, at
+                                                                                                              ⬁
+least formally, solutions to scattering problems over a flat
+interface and can therefore be explicitly found. More pre-                                  v n 共 x, y 兲 ⫽   兺 d
+                                                                                                             p⫽⫺⬁
+                                                                                                                     n, p exp共 i ␣ p x ⫹ i ␤ p y 兲             (2.12)
+cisely, the functions v n satisfy (see, e.g., Ref. 24)
+          ⌬v n ⫹ k 2 v n ⫽ 0,                                            (2.8a)   for some coefficients d n, p . Equations (2.8b) and (2.10)
+                                                                                  then translate into a recursion for these coefficients24:
+          v n 共 x, 0兲 ⫽ P n 共 x 兲 ,                                      (2.8b)
+                                                                                                                    n⫺1    ⬁
+          ⳵ y v n 共 x, a 兲 ⫹ T 共 a 兲关 v n 共 • , a 兲兴共 x 兲 ⫽ 0,           (2.8c)    d n, p ⫽ ⫺共 ⫺i ␤ 兲 n C n, p ⫺    兺 兺 C
+                                                                                                                    l⫽0 q⫽⫺⬁
+                                                                                                                                    n⫺l, p⫺q 共 i ␤ q 兲
+                                                                                                                                                         n⫺l
+                                                                                                                                                               d l,q ,
+          v n 共 x ⫹ d, y 兲 ⫽ exp共 i ␣ d 兲 v n 共 x, y 兲 .                 (2.8d)                                                                                (2.13)
+for 0 ⬍ y ⬍ a. To find the specific form of the ‘‘incident
+                                                                                  where
+field’’ P n (x), one resorts to the condition satisfied by
+V(x, y; ␦ ) at y ⫽ ␦ g(x), namely,                                                                                   ⬁
+
+         V(x, ␦ g 共 x 兲 ; ␦ ) ⫽ ⫺exp关 i ␣ x ⫺ i ␤ ␦ 共 x 兲兴 .              (2.9)                 关 g 共 x 兲兴 /l! ⫽
+                                                                                                         l
+                                                                                                                    兺 C
+                                                                                                                    p⫽⫺⬁
+                                                                                                                               l, p exp共 ipx 兲 .               (2.14)
+
+Formal differentiations with respect to ␦ then yield
+                                                                                  Note that the inner sum in Eq. (2.13) is a discrete convo-
+                                        关 ⫺i ␤ g 共 x 兲兴 n                         lution, so that it can be performed efficiently by means of
+         P n 共 x 兲 ⫽ ⫺exp共 i ␣ x 兲
+                                                 n!                               fast Fourier transforms (FFTs). Equivalently, an effi-
+                                                                                  cient implementation of Eqs. (2.8b) and (2.10) can be at-
+                             n⫺1
+                                   关 g 共 x 兲兴 n⫺l                                 tained by performing all multiplications [e.g., by powers
+                         ⫺   兺 共 n ⫺ l 兲! ⳵
+                             l⫽0
+                                                      n⫺l
+                                                      y v l 共 x, 0 兲 ,   (2.10)   of the profile g(x)] in physical space and all differentia-
+                                                                                  tions in the frequency domain and by using FFTs to trans-
+so that the equations can be solved recursively, starting                         form from one to the other. Also, from Eqs. (2.3), (2.11),
+from Eq. (2.6), to define                                                         and (2.12), we have
+D. P. Nicholls and F. Reitich                                                                                      Vol. 21, No. 4 / April 2004 / J. Opt. Soc. Am. A                                593
+
+                                                   ⬁                                                                                ⬁
+
+                                       Bp ⫽      兺d
+                                                 n⫽0
+                                                          n, p ,                        (2.15)                 v 共 x, y 兲 ⫽       兺 B exp共 i ␣ x ⫹ i ␤ y 兲 ,
+                                                                                                                                  p⫽⫺⬁
+                                                                                                                                                p                 p              p
+
+
+
+so that the Rayleigh amplitudes can be readily computed                                          where
+once Eq. (2.13) has been resolved. In fact, as we said, the
+series in Eq. (2.15) may not converge for large perturba-
+tions. As has been shown, however, Padé approximation                                                       Bp ⫽
+                                                                                                                            i
+                                                                                                                        2d ␤ p
+                                                                                                                                  冕 0
+                                                                                                                                      d
+                                                                                                                                          f p共 x ⬘ 兲 兵 关 i ␣ p⳵ xg 共 x ⬘ 兲 ⫺ i ␤ p 兴
+provides an effective analytic continuation mechanism in
+this case (see, e.g., Ref. 29).                                                                                          ⫹ T 共 g 兲 其 关 f inc兴共 x ⬘ 兲 dx ⬘ ,                                      (2.20)
+
+C. Operator Expansions                                                                                    f p 共 x 兲 ⫽ exp关 ⫺i ␣ p x ⫺ i ␤ p g 共 x 兲兴 .                                           (2.21)
+An alternative and elegant shape-perturbation scheme
+was pioneered by Milder et al.30–36,38 in scattering calcu-                                        As follows from Eq. (2.20), a central component of the
+lations, based on earlier work on simulations of the evo-                                        method relates to the calculation of the DNO. For this, a
+lution of gravity water waves40–42 (see also Refs. 43 and                                        perturbative scheme appears to be particularly appropri-
+44). In the context of two-dimensional, periodic scatter-                                        ate, as we recall (cf. Subsection 2.A) that the operator can
+ing configurations, this approach starts with consider-                                          be explicitly found for a flat interface. Indeed, letting a
+ation of the Helmholtz integral for the scattered field in                                       ⫽ 0 in Eq. (2.4), we have
+
+
+                                                                                                            再兺                               冎 兺
+y ⬎ g(x):                                                                                                      ⬁                                            ⬁
+
+
+
+                 冕冋   d           ⳵⌽                                                               T共 0 兲             ␰ˆ p exp共 i ␣ p x 兲           ⫽              共 ⫺i ␤ p 兲 ␰ˆ p exp共 i ␣ p x 兲 .
+  v 共 x, y 兲 ⫽                              (x ⫺ x ⬘ , y ⫺ g 共 x ⬘ 兲 )v(x ⬘ , g 共 x ⬘ 兲 )                   p⫽⫺⬁                                         p⫽⫺⬁
+                   0          ⳵n共 x⬘兲
+                                                                                                 For a general surface y ⫽ g(x), we shall seek an expres-
+                                  ⳵v                                                             sion for the operator T( g) in the form of a perturbation
+                 ⫺                         (x ⬘ , g 共 x ⬘ 兲 )                                    series:
+                          ⳵n共 x⬘兲
+
+
+                                                                   册                                                                                 冋兺                          册冏
+                                                                                                                                                            ⬁
+
+                 ⫻ ⌽(x ⫺ x ⬘ , y ⫺ g 共 x ⬘ 兲 ) dx ⬘ ,                                   (2.16)               T 共 g 兲 ⫽ T 共 ␦ g 兲 兩 ␦ ⫽1 ⫽                        T n共 g 兲 ␦ n                .   (2.22)
+                                                                                                                                                         n⫽0
+                                                                                                                                                                                      ␦ ⫽1
+
+where23                                                                                          To find a recursion for the (operator) coefficients T n ( g),
+                                  ⬁                                                              we note that the functions
+                          i
+    ⌽ 共 x, y 兲 ⫽
+                       4 n⫽⫺⬁
+                                  兺 exp共 ⫺i ␣ nd 兲 H (k 关共 x ⫹ nd 兲 共1兲
+                                                                    0
+                                                                                        2
+                                                                                                                       w p 共 x, y 兲 ⫽ exp共 i ␣ p x ⫹ i ␤ p y 兲                                   (2.23)
+
+                          ⫹ y 2 兴 1/2)                                                           solve Eqs. (2.5a), (2.5c), and (2.5d), so that
+                                       ⬁
+                              i              exp共 i ␤ p 兩 y 兩 兲                                  T 共 ␦ g 兲关 exp兵 i ␣ p x ⫹ i ␤ p ␦ g 共 x 兲 其 兴
+                 ⫽
+                       2d
+                          兺                         ␤p
+                                                                   exp共 i ␣ p x 兲       (2.17)
+                                  p⫽⫺⬁
+                                                                                                        ⫽ 关 i ␣ p ␦ ⳵ x g 共 x 兲 ⫺ i ␤ p 兴 exp关 i ␣ p x ⫹ i ␤ p ␦ g 共 x 兲兴 .                      (2.24)
+is the (periodized) free-space Green’s function and n(x)                                         Expanding Eq. (2.24) in powers of ␦ and equating like
+⫽ ( ⳵ x g(x), ⫺1) is the (unnormalized) outward normal                                           powers, we obtain
+vector to the scattering surface. Next, we introduce the
+Dirichlet-to-Neumann operator (DNO) T( g), as defined                                            T n 共 g 兲关 exp共 i ␣ p x 兲兴
+in Subsection 2.A, in terms of which Eq. (2.16) can be
+written in the form                                                                                                                                               关 g 共 x 兲兴 n⫺1
+                                                                                                                   ⫽ 关 ⳵ x g 共 x 兲兴共 i ␣ p 兲共 i ␤ p 兲 n⫺1                             exp共 i ␣ p x 兲
+
+                 冕冋d               ⳵⌽                                                                                                                              共 n ⫺ 1 兲!
+ v 共 x, y 兲 ⫽             ⫺        (x ⫺ x ⬘ , y ⫺ g 共 x ⬘ 兲 )f inc共 x ⬘ 兲
+                  0        ⳵n共 x⬘兲                                                                                                           关 g 共 x 兲兴 n
+                                                                                                                        ⫺ 共 i ␤ p 兲 n⫹1                         exp共 i ␣ p x 兲
+
+                                                                                    册
+                                                                                                                                                    n!
+
+
+                                                                                                                                                冋                                                      册
+                 ⫹ ⌽(x ⫺ x ⬘ , y ⫺ g 共 x ⬘ 兲 )T 共 g 兲关 f inc兴共 x ⬘ 兲 dx ⬘ ,                                                 n⫺1
+                                                                                                                                                                   兵 g 共 x 兲 其 n⫺l
+                                                                                        (2.18)
+                                                                                                                        ⫺   兺
+                                                                                                                            l⫽0
+                                                                                                                                  T l 共 g 兲 共 i ␤ p 兲 n⫺l
+                                                                                                                                                                      共 n ⫺ l 兲!
+                                                                                                                                                                                      exp共 i ␣ p x 兲 .
+
+where we have used v(x, g(x)) ⫽ ⫺v inc(x, g(x)) and have                                         Therefore, if
+set
+                                                                                                                                            ⬁
+
+       f inc共 x 兲 ⫽ v inc(x, g 共 x 兲 ) ⫽ exp关 i ␣ x ⫺ i ␤ g 共 x 兲兴 .
+                                                                                        (2.19)
+                                                                                                                          ␰共 x 兲 ⫽        兺 ␰ˆ exp共 i ␣ x 兲 ,
+                                                                                                                                        p⫽⫺⬁
+                                                                                                                                                        p              p
+
+
+
+Substituting the modal expansion of the Green’s function                                         then, using the linear character of the operator T n ( g), we
+(2.17) into Eq. (2.18), we obtain, for y ⬎ max 兩 g(x)兩,                                          find that
+594      J. Opt. Soc. Am. A / Vol. 21, No. 4 / April 2004                                                                                                           D. P. Nicholls and F. Reitich
+
+
+
+  T n 共 g 兲关 ␰ 兴 ⫽ 关 ⳵ x g 共 x 兲兴
+                                           关 g 共 x 兲兴 n⫺1
+                                            共 n ⫺ 1 兲 ! p⫽⫺⬁
+                                                                          ⬁
+
+                                                                          兺 共i␣ 兲       p                                                            再
+                                                                                                                       T n 共 g 兲关 ␰ 兴 ⫽ 共 i ␤ D 兲 n⫺1 ⳵ x
+                                                                                                                                                            关 g 共 x 兲兴 n
+                                                                                                                                                               n!
+                                                                                                                                                                           ⳵ x␰ ⫹ k 2
+                                                                                                                                                                                         关 g 共 x 兲兴 n
+                                                                                                                                                                                            n!
+                                                                                                                                                                                                        ␰   冎
+                                                                                                                                             n⫺1
+                       ⫻ 共 i ␤ p 兲 n⫺1 ␰ˆ p exp共 i ␣ p x 兲                                                                                                         关 g 共 x 兲兴 n⫺l
+                                                         ⬁
+                                                                                                                                         ⫺   兺
+                                                                                                                                             l⫽0
+                                                                                                                                                   共 i ␤ D 兲 n⫺l
+                                                                                                                                                                   共 n ⫺ l 兲!
+                                                                                                                                                                                    T l 共 g 兲关 ␰ 兴 . (2.29)
+                             关 g 共 x 兲兴         n
+                       ⫺
+                                      n!            p⫽⫺⬁
+                                                        兺 共i␤ 兲           p
+                                                                              n⫹1 ˆ
+                                                                                   ␰ p exp共 i ␣ p x 兲                This latter form significantly reduces the computational
+                                                                                                                     effort, as now the operators T l ( g), 0 ⭐ l ⭐ n ⫺ 1, are al-
+
+                                                        冋                                                            ways evaluated on the same function ␰, independently of
+                             n⫺1
+                                                            兵 g 共 x 兲 其 n⫺l
+                       ⫺     兺 T 共 g 兲 共 n ⫺ l 兲!
+                             l⫽0
+                                            l
+                                                                                                                     n, and can therefore be stored and reused at each order.
+                                                                                                                     In fact, with this addition, a numerical implementation of
+
+
+                                                                                            册
+                                  ⬁                                                                                  this approach can be attained with prescriptions similar
+                       ⫻      兺 共i␤ 兲
+                             p⫽⫺⬁
+                                                    p
+                                                          n⫺l ˆ
+                                                                    ␰ p exp共 i ␣ p x 兲
+                                                                                                                     to those described above in the context of the FE proce-
+                                                                                                                     dure. Indeed, here the values of T l ( g) 关 ␰ 兴 on a fixed eq-
+                                                                                                                     uispaced grid can, once again, be recursively obtained
+or, equivalently, using ␤ p2 ⫽ k 2 ⫺ ␣ p2 ,                                                                          from Eq. (2.29) by effecting multiplications in physical
+                                                                                                                     space and applications of ␤ D in the frequency domain and
+
+                       再                                                                                         冎   by alternating between these by means of FFTs.
+                                                    ⬁
+                           关 g 共 x 兲兴 n
+T n 共 g 兲关 ␰ 兴 ⫽ ⳵ x
+                                 n!
+                                                兺 共 i ␣ 兲共 i ␤ 兲
+                                                p⫽⫺⬁
+                                                                      p        p
+                                                                                   n⫺1 ˆ
+                                                                                            ␰ p exp共 i ␣ p x 兲
+                                                                                                                     D. Partial Field Expansions
+                                                            ⬁                                                        When one is interested in the scatter off a specific surface
+                                 关 g 共 x 兲兴 n                                                                        y ⫽ g(x) [and not on that generated by the intermediate
+                   ⫹ k2
+                                       n!
+                                                         兺 共i␤ 兲
+                                                        p⫽⫺⬁
+                                                                          p
+                                                                              n⫺1 ˆ
+                                                                                    ␰ p exp共 i ␣ p x 兲
+                                                                                                                     surfaces y ⫽ ␦ g(x)], a particularly appealing feature of
+
+
+                                                    冋
+                                                                                                                     the OE procedure is that only the DNO is approximated
+                           n⫺1
+                                                        兵 g 共 x 兲 其 n⫺l                                              perturbatively. In particular, the function f inc in Eq.
+                   ⫺       兺
+                           l⫽0
+                                   T l共 g 兲
+                                                        共 n ⫺ l 兲!
+                                                                                                                     (2.19) is not expanded in powers of g [and neither is f p in
+                                                                                                                     Eq. (2.21)]. This suggests an alternative to the FE
+
+                                                                                        册
+                             ⬁                                                                                       scheme presented in Subsection 2.B, wherein the incom-
+                   ⫻       兺 共i␤ 兲
+                           p⫽⫺⬁
+                                                p
+                                                    n⫺l ˆ
+                                                             ␰ p exp共 i ␣ p x 兲 .                          (2.25)    ing wave is not expanded in powers of ␦. More precisely,
+                                                                                                                     an alternative form of the recursions can be derived if we
+                                                                                                                     replace Eq. (2.9) by
+Setting
+                                                                                                                                V(x, ␦ g 共 x 兲 ; ␦ ) ⫽ ⫺exp关 i ␣ x ⫺ i ␤ g 共 x 兲兴 ,                 (2.30)
+                                            D ⫽ ⫺i ⳵ x                                                     (2.26)    so that, at zero order, we have
+
+and introducing a (pseudo-differential) operator ␤ D , de-                                                                          v 0 共 x, 0兲 ⫽ ⫺exp关 i ␣ x ⫺ i ␤ g 共 x 兲兴 .
+fined by                                                                                                             Indeed, in this case, Eqs. (2.8) are replaced by a similar
+                                                                                                                     recursion, but now P n in Eq. (2.10) takes on the simpler
+                                                ⬁
+                                                                                                                     form
+                   ␤ D关 ␰ 兴 ⫽               兺 ␤ ␰ˆ exp共 i ␣ x 兲 ,
+                                         p⫽⫺⬁
+                                                                p p                p                       (2.27)                               n⫺1
+                                                                                                                                                         关 g 共 x 兲兴 n⫺l
+                                                                                                                                 P n共 x 兲 ⫽ ⫺    兺 共 n ⫺ l 兲! ⳵
+                                                                                                                                                 l⫽0
+                                                                                                                                                                            n⫺l
+                                                                                                                                                                            y v l 共 x, 0 兲 .        (2.31)
+we can write Eq. (2.25) as
+
+
+                                 再                                                 冎
+                                                                                                                     As expected, this modified approach, which we shall refer
+                                      关 g 共 x 兲兴 n                                                                   to as a partial field expansion (PFE), generally exhibits
+      T n 共 g 兲关 ␰ 兴 ⫽ ⳵ x                                  共 i ␤ D 兲 n⫺1 ⳵ x ␰                                      better convergence properties than the FE method; see
+                                           n!
+                                                                                                                     Fig. 1.
+                                           关 g 共 x 兲兴 n                                                                 As follows from Eqs. (2.13), (2.29), and (2.31) and as ex-
+                             ⫹ k2                                   共 i ␤ D 兲 n⫺1 ␰                                  plained above, methods based on shape deformations
+                                                    n!
+                                                                                                                     lead, in this case, to very simple and efficient algorithms,
+
+                                                                冋                                      册
+                                     n⫺1
+                                                                    兵 g 共 x 兲 其 n⫺l                                  entailing only straightforward FFTs and multiplications.
+                             ⫺        兺
+                                      l⫽0
+                                                T l共 g 兲
+                                                                    共 n ⫺ l 兲!
+                                                                                       共 i ␤ D 兲 n⫺1 ␰ .             In fact, it is these characteristics that can make these ap-
+                                                                                                                     proaches the method of choice over other classical proce-
+                                                                                                           (2.28)    dures (e.g., integral equations, finite elements, etc.) in
+                                                                                                                     many instances; see, e.g., Refs. 47 and 48 for a recent ex-
+A further simplification is possible at this point, as first                                                         ample of application and comparison with alternative
+noted in Refs. 45 and 46. Indeed, note that Eq. (2.28) for                                                           methods.
+T n ( g) involves the operators T l ( g), 0 ⭐ l ⭐ n ⫺ 1,                                                                In fact, the advantages of shape-deformation methods
+evaluated on functions that change with the order n. In                                                              over other rigorous numerical schemes can become more
+contrast, using the self-adjointness of these operators                                                              pronounced for scalar and vector problems in three di-
+(and the fact that the operator ␤ D commutes with differ-                                                            mensions. Indeed, in this case, finite-element ap-
+entiation), we can rewrite Eq. (2.28) in the form                                                                    proaches, for instance, must deal with volumetric discreti-
+D. P. Nicholls and F. Reitich                                                     Vol. 21, No. 4 / April 2004 / J. Opt. Soc. Am. A   595
+
+
+                                                                      perturbation expansions has a long history, as does the
+                                                                      question of validity of recursions such as those in Eqs.
+                                                                      (2.8) and (2.29). With regard to the issue of convergence,
+                                                                      a rather general result can be derived from the work of
+                                                                      Calderón,53 and Coifman and Meyer54 on the theory of
+                                                                      singular integrals. Indeed, it follows from this work that
+                                                                      the series in Eq. (2.22) converges for sufficiently small ␦
+                                                                      (in appropriate functional spaces) provided that g(x) is a
+                                                                      Lipschitz-continuous function [i.e., there is a constant M
+                                                                      such that 兩 g(x) ⫺ g(x ⬘ ) 兩 ⭐ M 兩 x ⫺ x ⬘ 兩 for 0 ⭐ x, x ⬘
+                                                                      ⭐ d]. From this, in turn, it also follows that the series
+                                                                      (2.7) converges inside the domain y ⬎ ␦ g(x). However,
+                                                                      these results do not shed light on the, perhaps more im-
+Fig. 1. Plot of ‘‘energy defect’’ (error in conservation of energy)   portant, issue of validity of the recursive formulas. This,
+versus perturbation order n for a sinusoidal profile under normal     in fact, is a more subtle issue, as it involves the behavior
+incidence; the height-to-period ratio is 0.05, and the wavelength-    of the fields on the boundary y ⫽ ␦ g(x) of their domains
+to-period ratio is 0.065. A comparison is given of FE and PFE         of definition. An affirmative answer on the validity of
+implementations.
+                                                                      the recursive relations was finally provided in Ref. 23 for
+                                                                      the case where g(x) is an analytic function.
+zations and artificial boundary conditions,49 while the                  The discrepancy in the smoothness requirements of the
+design of efficient integral equation methods faces signifi-          results quoted above, Lipschitz regularity for Ref. 54 and
+cant challenges in the design of both appropriate quadra-             analyticity for Ref. 23, can be used to motivate one of our
+ture rules and efficient matrix inversion mechanisms; see,            main observations. Indeed, the analyticity assumption
+e.g., Refs. 39 and 50. In contrast, the FE and PFE ap-                in Ref. 23 was fundamental to the derivation of the recur-
+proaches described above can be readily extended to these             rence (2.8), which, when analyzed in detail, can be shown
+cases, leading to similarly simple recurrences.26,28,48 The           to involve derivatives of g(x) of arbitrarily high order.
+OE approach can also be extended, although, for general               This property is shared by the recurrence (2.29), where it
+three-dimensional electromagnetic problems, it requires a             is, in fact, much more obvious ( ␤ D is a pseudo-differential
+more careful treatment on account of the more compli-                 operator of order 1; i.e., with regard to regularity proper-
+cated boundary conditions that must be enforced in this               ties, it acts like differentiation). On the other hand, as
+case and that lead to a correspondingly more complicated              we said, the results in Ref. 54 apply to general ‘‘rough’’
+definition for the relevant DNO.36,37 [In this connection,            (Lipschitz) perturbations of a plane. As we have
+we point out that the treatment in Refs. 36 and 37 does               shown,55,56 this apparent contradiction is at the heart of
+not constitute the only possibility, and, in fact, a perhaps          the instabilities that may arise in OE and FE calcula-
+more natural version of the recurrence can be derived.                tions. Indeed, as argued there, substantial cancellations
+Indeed, for instance in the case of perfectly conducting              occur in Eqs. (2.8b) and (2.29), so that the overall sums on
+surfaces, such a recurrence can be derived by defining the            their respective right-hand sides give rise to finite quan-
+DNO as directly providing the surface current from                    tities in spite of possible singularities in the individual
+knowledge of the electric field on the surface for use in a           terms.
+Stratton–Chu formula51—the analog of Eq. (2.16). The                     In the remainder of this section, we shall substantiate
+recurrence for the perturbation coefficients of the DNO               this argument with some analytical remarks and some
+can then be derived by simply enforcing that the operator             numerical examples. In particular, we shall first explain
+vanish on normal fields and that it satisfy the analog of             the manner in which the cancellations manifest them-
+Eq. (2.24) on electric fields that are tangential to the sur-         selves at low orders, where explicit calculations can be
+face.]                                                                performed to reveal them. In addition to providing a di-
+   The aforementioned advantages of shape-deformation                 rect verification of their presence, these low-order calcu-
+methods hold throughout their domain of applicability.                lations will also shed light on the rather dramatic effect of
+And, as was shown in Refs. 23 and 52, the theoretical va-             cancellations in high-order simulations (Subsection 3.C).
+lidity of boundary perturbation expansions extends to                 In Section 4, we shall further demonstrate how these can-
+perturbations of arbitrary order and arbitrary size.                  cellations preclude an iterative estimation of the func-
+However, a numerical implementation of these schemes                  tions v n in Eqs. (2.8) or T n ( g) 关 ␰ 兴 in Eq. (2.29), as any use
+leads to a restricted domain of applicability on account of           of the triangle inequality destroys these, rendering a use-
+inaccuracies that arise from finite arithmetic and round-             less bound. Interestingly, we will also show that a simple
+off errors, which have, until now, remained unexplained.              change of independent variables can be made to implicitly
+The origins of these instabilities are elucidated in Section          account for cancellations, allowing then for an iterative
+3 in the context of both the OE and FE implementations.               estimation in the new coordinates.
+
+                                                                      A. Cancellations in the Operator Expansion Method
+3. CANCELLATIONS AND CONDITIONING                                     In the OE formulation, a cancellation of high-order de-
+It is important to note that the derivations of the recur-            rivatives occurs at every order and can, in fact, be explic-
+sions in Section 2 are formal in nature. Indeed, as we                itly identified at low orders in Eq. (2.29). Indeed, for n
+mentioned, the question of convergence of shape-                      ⫽ 0, 1, 2, Eq. (2.29) reads as
+596       J. Opt. Soc. Am. A / Vol. 21, No. 4 / April 2004                                                                                    D. P. Nicholls and F. Reitich
+
+
+             T 0 关 ␰ 兴 ⫽ ⫺i ␤ D ␰ ,                                          (3.1a)   from that of the corresponding OE relations [cf. Eqs. (3.4)
+                                                                                      and (3.5)], as we explain next.
+        T 1 共 g 兲关 ␰ 兴 ⫽ ⫺DgD ␰ ⫹ k 2 g ␰ ⫺ i ␤ D gT 0 关 ␰ 兴 ,                           As discussed in Subsections 2.B and 2.D, the recur-
+                                                                             (3.1b)   rences for the FE and PFE approaches are similar in na-
+        T 2 共 g 兲关 ␰ 兴 ⫽ i ␤ D 兵 ⫺D 共 g 2 /2兲 D ␰ ⫹ k 2 共 g 2 /2兲 ␰                   ture and differ only in the manner in which the incident
+                                                                                      wave is treated. For this reason, cancellations in these
+                         ⫺ i ␤ D 共 g 2 /2兲 T 0 关 ␰ 兴 ⫺ gT 1 共 g 兲关 ␰ 兴 其 ,            procedures arise in precisely the same way, which, for the
+                                                                                      sake of brevity, we shall exemplify on the PFE approach;
+                                                                             (3.1c)
+                                                                                      as will be clear from these developments, entirely analo-
+where the D and the ␤ D are defined as in Eqs. (2.26) and                             gous remarks apply to the FE scheme.
+(2.27), respectively. Note that T 1 ( g) 关 ␰ 兴 appears to in-                            To shed light on the cancellations in the PFE method,
+volve second derivatives of the data ␰ and that T 2 ( g) 关 ␰ 兴                        we begin by noting that the partial derivatives with re-
+appears to involve third derivatives. On the other hand                               spect to the transverse ( y) variable in Eq. (2.31) are
+(see Appendix A, Theorem A.1), if f is Lipschitz continuous                           closely related to the operator ␤ D in Eq. (2.27); indeed, we
+and ␩ is square-integrable, the operator ␤ D satisfies a                              have
+kind of ‘‘product rule:’’
+                                                                                                                             ⳵y ⫽ i␤D .
+                    ␤ D关 f ␩ 兴 ⫺ f ␤ D关 ␩ 兴 ⫽ R f 关 ␩ 兴 ,                     (3.2)   For n ⫽ 0, 1, 2 then, and letting ␰ denote the incident
+where R f 关 ␩ 兴 is more regular than either of the two terms                          wave on the scattering surface, we can write the PFE re-
+on the left-hand side (in particular, it is itself square-                            currences as
+integrable). In other words,                                                                                  v0 ⫽ ␰,                                                (3.7a)
+           most singular part of ␤ D 关 f ␩ 兴 ⫽ f ␤ D 关 ␩ 兴 .                                                  v 1 ⫽ ⫺ig ␤ D v 0 ,                                    (3.7b)
+Thus we can write                                                                                                        g   2
+                                                                                                              v2 ⫽               ␤D
+                                                                                                                                  2
+                                                                                                                                    v 0 ⫺ ig ␤ D v 1 .               (3.7c)
+      T 1 共 g 兲关 ␰ 兴 ⫽ ⫺共 Dg 兲共 D ␰ 兲 ⫺ g 共 D ␰ 兲 ⫹ k
+                                                  2            2
+                                                                   g␰ ⫺ g␤D
+                                                                          2
+                                                                            ␰                                            2
+                      ⫺ R g关 ␤ D␰ 兴 ,                                                 If ␰ has a square-integrable derivative, it follows from
+                                                                                      Eqs. (3.7) that both v 0 and v 1 are well defined. To see
+and since                                                                             how cancellations arise in v 2 , we write, from Eq. (3.7c),
+                             ␤D
+                              2
+                                ⫽ k 2 ⫺ D 2,                                  (3.3)                              g2
+                                                                                                      v2 ⫽            共 k 2 ⫺ D 2 兲␰ ⫺ g ␤ Dg ␤ D␰ ,                  (3.8)
+we see that the second derivatives of ␰ and the term in-                                                          2
+volving k 2 exactly cancel out, yielding
+                                                                                      where we have used Eqs. (3.7a) and (3.7b) and the equal-
+              T 1 共 g 兲关 ␰ 兴 ⫽ ⫺共 Dg 兲共 D ␰ 兲 ⫺ R g 关 ␤ D ␰ 兴 .               (3.4)   ity (3.3). Then, from Eq. (3.2),
+
+Similarly, using Eq. (3.4) in Eq. (3.1c) and expanding the                                       g2
+derivatives, we get
+                                                                                          v2 ⫽        共 k 2 ⫺ D 2 兲␰ ⫺ g 2␤ D
+                                                                                                                            2
+                                                                                                                              ␰ ⫺ gR g 关 ␤ D ␰ 兴
+                                                                                                 2
+T 2 共 g 兲关 ␰ 兴 ⫽ i ␤ D 兵 ⫺共 g 2 /2兲 D 2 ␰ ⫺ g 共 Dg 兲共 D ␰ 兲 ⫹ k 2 共 g 2 /2兲 ␰                    g2
+                                                                                             ⫽           共 k 2 ⫺ D 2 兲 ␰ ⫺ g 2 共 k 2 ⫺ D 2 兲 ␰ ⫺ gR g 关 ␤ D ␰ 兴
+                  ⫺ 共 g 2 /2兲 ␤ D
+                                2
+                                  ␰ ⫺ R g 2 /2关 ␤ D ␰ 兴 ⫺ g(共 Dg 兲共 D ␰ 兲                        2
+
+                  ⫺ R g关 ␤ D␰ 兴 兲其                                                              g2
+                                                                                             ⫽ ⫺ 共 k 2 ⫺ D 2 兲 ␰ ⫺ gR g 关 ␤ D ␰ 兴 .                                   (3.9)
+or, deleting terms that exactly cancel out (first/third/                                        2
+fourth and second/sixth terms on the right-hand side),                                On the other hand, we also have that
+                      T 2 共 g 兲关 ␰ 兴 ⫽ i ␤ D S g 关 ␤ D ␰ 兴 ,                  (3.5)                g2                  g2
+                                                                                              ␤D          ␤ D␰ ⫽             共 k 2 ⫺ D 2 兲 ␰ ⫹ R g 2 /2关 ␤ D ␰ 兴 ,   (3.10)
+where the operator S f is defined as                                                                 2                  2
+                   S f 关 ␩ 兴 ⫽ ⫺R f 2 /2关 ␩ 兴 ⫹ fR f 关 ␩ 兴 .                  (3.6)   so that Eq. (3.9) can be transformed to
+
+Again here, and in contrast with the individual terms on
+the right-hand side of Eq. (3.1c), the right-hand side of
+Eq. (3.5) is square-integrable, as the operator S f in Eq.
+                                                                                            v 2 ⫽ ⫺␤ D       冋   g2
+                                                                                                                 2
+                                                                                                                             册
+                                                                                                                      ␤ D ␰ ⫹ R g 2 /2关 ␤ D ␰ 兴 ⫺ gR g 关 ␤ D ␰ 兴
+
+(3.6) maps square-integrable functions onto functions                                 or, by using Eq. (3.6),
+with a square-integrable derivative (see Appendix A,
+Theorem A.2).                                                                                             v 2 ⫽ ⫺␤ D         冋   g2
+                                                                                                                                 2
+                                                                                                                                          册
+                                                                                                                                      ␤ D␰ ⫺ S g关 ␤ D␰ 兴 .           (3.11)
+
+B. Cancellations in Field Expansion Methods                                           As follows from the above derivation, this last form of
+Not surprisingly, the cancellations in the FE and PFE ap-                             definition for v 2 rectifies some cancellations present in
+proaches lead to consideration of the same operators as                               the original form (3.7c). Indeed, from Theorem A.2, the
+those in Subsection 3.A. The behavior of the ‘‘cancelled                              second term in Eq. (3.11) is more regular than any of the
+equations’’ in this case, however, is somewhat different                              terms in Eq. (3.7c). The first term in Eq. (3.11), on the
+D. P. Nicholls and F. Reitich                                                                                      Vol. 21, No. 4 / April 2004 / J. Opt. Soc. Am. A                 597
+
+
+other hand, precisely identifies the most singular part of
+v 2 and expresses it in a manner that is better suited for
+approximation. Indeed, a comparative analysis of this
+                                                                                                           most singular part of v n ⫽ 共 ⫺i 兲 n ␤ D
+                                                                                                                                                  n⫺1
+                                                                                                                                                                  冋   gn
+                                                                                                                                                                      n!
+                                                                                                                                                                               册
+                                                                                                                                                                           ␤ D␰ .
+
+term with the first term in Eq. (3.7c), for instance, reveals                                                                                                                  (3.18)
+that the latter will lead to larger errors on truncation of                                            From Eq. (3.17) and letting C 3,r denote the Fourier coef-
+the profile g and the incidence ␰. To illustrate this addi-                                            ficients of g 3 /6, we see that the analog of the series (3.14)
+tional and subtle effect, we let b r and C 2,r [cf. Eq. (2.14)]                                        at third order, namely a truncated version of the first
+denote the Fourier coefficients of ␤ D ␰ and 关 g(x) 兴 2 /2, re-                                        term in Eq. (3.16), leads to
+spectively:
+                                                                                                                                       F
+                                                    ⬁
+
+                             ␤ D␰共 x 兲 ⫽            兺 b exp共 i ␣ x 兲 ,
+                                                               r            p
+                                                                                                                                  i   兺 C
+                                                                                                                                      p⫽⫺F
+                                                                                                                                                 3,r⫺p ␤ p b p
+                                                                                                                                                         2
+                                                                                                                                                                               (3.19)
+                                                r⫽⫺⬁
+
+                                                    ⬁                                                  while that corresponding to the first term on the right-
+                        关 g 共 x 兲兴 2 /2 ⫽
+                                                r⫽⫺⬁
+                                                    兺        C 2,r exp关 i 共 2 ␲ /d 兲 px 兴 .            hand side of Eq. (3.17) is
+
+                                                                                                                                           F
+Then the first term in Eq. (3.7c) is                                                                                             i ␤ 2r    兺 C     3,r⫺p b p .                 (3.20)
+
+                                                    冉兺                            冊
+                                        ⬁                ⬁                                                                                p⫽⫺F
+  关 g 共 x 兲兴     2
+
+
+      2
+                     ␤D
+                      2
+                        ␰共 x 兲 ⫽     兺
+                                     r⫽⫺⬁            p⫽⫺⬁
+                                                                   C 2,r⫺p ␤ p b p exp共 i ␣ r x 兲 ,    These latter expressions then imply that the relative er-
+                                                                                              (3.12)   ror in an approximation of the original recursion signifi-
+                                                                                                       cantly deteriorates at third order, while it remains con-
+while that in Eq. (3.11) reads as                                                                      stant if reformulated as in Eq. (3.17) after cancellations
+
+
+        冋                册                               冉兺                       冊
+                                        ⬁                     ⬁                                        have been accounted for. Similar remarks apply at
+            g2
+   ␤D
+            2
+                 ␤ D␰ 共 x 兲 ⫽        兺
+                                     r⫽⫺⬁
+                                                    ␤r
+                                                         p⫽⫺⬁
+                                                                      C 2,r⫺p b p exp共 i ␣ r x 兲 .     higher order [cf. Eq. (3.18)].
+                                                                                                          As follows from these calculations, the cancellations
+                                                                                              (3.13)   are very significant, as they occur in the most singular
+                                                                                                       part on the right-hand sides in Eqs. (2.29) and (2.31).
+The issue here then is the approximation of the Fourier
+                                                                                                       Within a numerical implementation, this amounts to cal-
+coefficients in Eqs. (3.12) and (3.13) with the use of trun-
+                                                                                                       culating relatively small numbers (e.g., the Fourier coef-
+cated series, that is, as
+                                                                                                       ficients of T n ( g) 关 ␰ 兴 ) as a difference of very large numbers
+                                        F                                                              [e.g., the Fourier coefficients of each (singular) individual
+                                     兺 C
+                                     p⫽⫺F
+                                                      2,r⫺p ␤ p b p ,                         (3.14)   term in the recurrence], which is, of course, a recipe for
+                                                                                                       ill-conditioning (see Fig. 2).
+                                                F
+
+                                     ␤r     兺 C
+                                          p⫽⫺F
+                                                         2,r⫺p b p ,                          (3.15)
+                                                                                                       C. Effect of Cancellations in High-Order
+                                                                                                       Implementations
+                                                                                                       In connection with calculations of arbitrary order, the ar-
+respectively. The benefits of the formulation (3.11) are                                               guments in the preceding sections also suggest that this
+now evident from Eqs. (3.14) and (3.15) as the additional                                              ill-conditioning should increase with increasing interface
+factor ␤ p (⬇兩 p 兩 ) inside the sum of the former decreases                                            roughness as the terms in the recursions become more
+the rate of convergence of the series and translates into                                              singular. Moreover, even for very smooth profiles, the in-
+larger errors. In fact, these effects are clearly influenced                                           stabilities should be enhanced as the number of Fourier
+by the regularity, or lack thereof, of both the profile g and                                          modes in a calculation are increased, since the small con-
+the incidence ␰, as it is these characteristics that deter-                                            tributions to high wave numbers are still attained as dif-
+mine the decay of the coefficients C 2,r and b r (and thus                                             ferences of large numbers (e.g., as in Fig. 2). The next
+the speed of convergence of the series). Moreover, even                                                series of numerical experiments (Figs. 3 and 4) were de-
+in the case of smooth data, the detrimental effects of these                                           signed to confirm these predictions. To this end, we se-
+cancellations are consistently accentuated at higher or-                                               lected scattering profiles given by
+ders. Indeed, proceeding as in the derivation of Eq.
+(3.11), we also find that, after significant cancellation,                                                      g s 共 x 兲 ⫽ cos共 x 兲 ,                                        (3.21a)
+                                g3                       g2
+                      v3 ⫽ i         ␤D
+                                      3
+                                        v0 ⫹                   ␤D
+                                                                2
+                                                                  v 1 ⫺ ig ␤ D v 2            (3.16)            g r 共 x 兲 ⫽ 共 2 ⫻ 10⫺4 兲 x 4 共 2 ␲ ⫺ x 兲 4 ⫺ c 0 ,            (3.21b)
+                                6                        2
+
+
+
+
+                                                                                                                             冦
+                                                                                                                                  2
+can be reduced to                                                                                                                ⫺ x ⫹ 1,              0⭐x⭐␲
+
+                                        冋                册
+                                                3
+                                                                                                                                  ␲
+                                            g                                                                   g L共 x 兲 ⫽                                        ,           (3.21c)
+                     v 3共 x 兲 ⫽ i ␤ D
+                                    2
+                                                    ␤ D ␰ ⫹ ig ␤ D S g 关 ␤ D ␰ 兴 ,            (3.17)                             2
+                                            6                                                                                         x ⫺ 3,         ␲ ⭐ x ⭐ 2␲
+                                                                                                                                 ␲
+where again the first term entails the most singular part,
+on account of Theorem A.2; in fact, it can be shown induc-                                             with decreasing regularity: g s is ‘‘smooth’’ (analytic), g r
+tively that                                                                                            is ‘‘rough’’ (i.e., finite smoothness; four but not five times
+598     J. Opt. Soc. Am. A / Vol. 21, No. 4 / April 2004                                                                    D. P. Nicholls and F. Reitich
+
+continuously differentiable), and g L is only Lipschitz con-                                                 P
+                                                                                                                  96共 2k 2 ␲ 2 ⫺ 21兲
+tinuous (it possesses a discontinuous first derivative).
+The constant c 0 in Eq. (3.21b) was chosen so that g r has
+                                                                                            g r,P 共 x 兲 ⫽   兺
+                                                                                                            k⫽1        125k 8
+                                                                                                                                       cos共 kx 兲 ,
+
+zero mean (as do g s and g L ). To facilitate a comparison,
+we chose the scaling of each of the profiles so that they all                                               P/2
+                                                                                                                        8
+have approximate amplitudes of 2 and maximum slopes
+of approximately 1. The Fourier-series representations of
+                                                                                           g L,P 共 x 兲 ⫽    兺 ␲ 共 2k ⫺ 1 兲 cos关共 2k ⫺ 1 兲兴 .
+                                                                                                            k⫽1
+                                                                                                                   2            2
+
+g r and g L are given by
+                                                                                Indeed, if P Ⰶ N x /2, the number of modes in our numeri-
+                                                                                cal approximation, the effects of aliasing will be minimal
+                          ⬁                                                     (in fact, no aliasing occurs if nP ⫹ F ⭐ N x /2, where n is
+                               96共 2k 2 ␲ 2 ⫺ 21兲
+            g r共 x 兲 ⫽   兺
+                         k⫽1        125k 8
+                                                    cos共 kx 兲 ,                 the degree of the perturbation series and F is the number
+                                                                                of Fourier modes in the Dirichlet data).
+                                                                                   Figures 3 and 4 display the errors associated with per-
+                                                                                turbative approximations to surface currents (DNO) in-
+                          ⬁                                                     duced on the profiles in Eqs. (3.21). The figures show er-
+                                     8
+            g L共 x 兲 ⫽   兺 ␲ 共 2k ⫺ 1 兲 cos关共 2k ⫺ 1 兲 x 兴 ,
+                         k⫽1
+                                2            2
+                                                                                rors from approximations of increasing order
+                                                                                corresponding to the OE and PFE formalisms as in Eq.
+                                                                                (2.29) and Eqs. (2.8) and (2.31), respectively. More pre-
+                                                                                cisely, the errors correspond to approximations of the ex-
+and, to minimize the effects of aliasing errors, we approxi-                    act solutions (2.23), for which we can explicitly compute
+mate them by their truncated Fourier series:                                    [cf. Eq. (2.24)]
+
+
+
+
+                                                                                  d
+Fig. 2. Plots of relative error in (absolute value of) the Fourier coefficients (T  2 ( g) 关 ␰ 兴 ) p and (v̂ 3 ) p for different values of the wave number
+(and oblique incidence) as computed from the original OE and PFE recursions, respectively [cf. Eqs. (3.1c) and (3.16)]; the results are for
+rough profile g and incidence ␰ with ĝ p ⫽ ␰ˆ p ⫽ p ⫺2 for 兩 p 兩 ⭐ F. To avoid aliasing effects and isolate the instabilities, here F was chosen
+as F ⫽ N x /3 for T 2 and F ⫽ N x /4 for v 3 , where N x ⫽ 2048 is the number of discretization points.
+
+
+
+
+Fig. 3. Maximum error [cf. Eq. (3.23)] in the evaluation of the DNO with the OE, PFE, and PTFE algorithms. A comparison is given
+with exact solution (3.22) and p ⫽ 1 for normal incidence with a wavelength-to-period ratio of 0.4368. (a) Sinusoidal profile (3.21a)
+( ␦ ⫽ 0.09, N x ⫽ 64), (b) ‘‘rough’’ profile (3.21b) ( ␦ ⫽ 0.03, N x ⫽ 256), (c) Lipschitz profile (3.21c) ( ␦ ⫽ 0.03, N x ⫽ 256).
+D. P. Nicholls and F. Reitich                                                                   Vol. 21, No. 4 / April 2004 / J. Opt. Soc. Am. A      599
+
+
+
+
+Fig. 4. Maximum error [cf. Eq. (3.23)] in the evaluation of the DNO with the OE, PFE, and PTFE algorithms. A comparison is given
+with exact solution (3.22) and p ⫽ 1 for normal incidence with a wavelength-to-period ratio of 0.4368. The effect of different discreti-
+zations for Lipschitz profile (3.21c) is given, showing the existence of an optimal number of discretization points (N x ⫽ 512), a compro-
+mise between aliasing and conditioning errors: (a) effect on OE scheme, (b) effect on PFE algorithm.
+
+T 共 g 兲关 exp兵 i ␣ p x ⫹ i ␤ p g 共 x 兲 其 兴                                            discretization with N x ⫽ 512 actually produces slightly
+                                                                                     better results, but they again deteriorate at N x ⫽ 1024;
+          ⫽ 关 i ␣ p ⳵ x g 共 x 兲 ⫺ i ␤ p 兴 exp关 i ␣ p x ⫹ i ␤ p g 共 x 兲兴 .   (3.22)   see Fig. 4.
+As explained in Subsections 2.B and 2.C, the approxima-
+tions are computed by using (fast) Fourier collocation on                            4. CONVERGENCE
+N x equally spaced nodes x j on 关 0, d 兴 . 57 When truncated                         As we demonstrated in Section 3, the cancellations ap-
+and summed up to order n, this approach produces an ap-                              pear at every order n and, in fact, they become more se-
+               approx
+proximation T n,N  x
+                      for which the error is defined as                              vere with increasing n. In this section, we address the
+                                                                                     consequences of these observations on attempts at estab-
+           Error ⫽ Error共 n, N x 兲
+                                                                                     lishing the convergence of the perturbation series. In-
+                                                          approx                     deed, we shall first explain how what is perhaps the most
+                    ⫽ max 兩 T 共 g 兲关 ␰ 兴共 x j 兲 ⫺ T n,N x 共 x j 兲 兩 .       (3.23)
+                        1⭐j⭐N x                                                      natural approach cannot succeed, precisely on account of
+                                                                                     cancellations. In this connection, it can be argued that it
+The figures display this error as a function of n, the num-
+                                                                                     is the failure of this approach that largely contributed to
+ber of terms retained in the Taylor series, for each of the
+                                                                                     the historical confusion over the convergence of shape-
+profiles (P ⫽ 40, ␦ ⫽ 0.09 for g s and ␦ ⫽ 0.03 for g r and
+                                                                                     perturbation expansions. We shall further show here
+g L ). For comparison purposes, the figures also display
+                                                                                     that a strategy, based on a change of independent vari-
+the results corresponding to a more stable algorithm, la-
+                                                                                     ables, can be devised to implicitly account for cancella-
+beled partial transformed field expansions (PTFEs). This
+                                                                                     tions in a manner that then allows for a rather straight-
+latter scheme corresponds to the implementation of alter-
+                                                                                     forward proof of the convergence of the perturbation
+native recursions that can be obtained much as in the
+                                                                                     series.
+PFE approach but with the addition of a nonlinear trans-
+                                                                                        To begin, we note that a most natural attempt at the
+formation effected a priori of the expansion (thus the
+                                                                                     convergence of the series (2.7) or (2.22) would be to try to
+PTFE name). As we shall see, our theoretical results in
+                                                                                     estimate the growth of the terms in the series inductively,
+Section 4 guarantee that the transformation implicitly ac-
+                                                                                     appealing to the corresponding recursions. Indeed, if we
+counts for all cancellations and thus they predict the ob-
+                                                                                     could show that the size of the nth term in the series is
+served enhanced stability of the method.
+                                                                                     bounded by B n , for some constant B, then the existence of
+    The effect of the ill-conditioning of the OE and PFE for-
+                                                                                     a positive radius of convergence will follow. Now, rather
+mulas is evidenced in Fig. 3 and 4 in the form of an ex-
+                                                                                     clearly, such a procedure cannot succeed, as any attempt
+plosive divergence of the series beyond a few terms.
+                                                                                     at estimating the right-hand sides of the recursions will
+Moreover, as predicted, the onset of this divergence is pre-
+                                                                                     destroy the cancellations. This, in fact, can be easily il-
+cipitated by a profile’s roughness. Indeed, the figures
+                                                                                     lustrated within the Fourier version (2.13) of Eqs. (2.8) [a
+show that as the profile is varied from smooth to rough to
+                                                                                     similar calculation can be done for Eq. (2.29)]. To this
+Lipschitz, the onset of divergence for the OE approach
+                                                                                     end, consider an arbitrary M-mode Fourier profile
+changes from n ⫽ 13 to 7 to 6 while that for the PFE pro-
+                                                                                                                       M
+cedure occurs at n ⫽ 15, 9, and 7, respectively (note that,
+in contrast, the results of PTFE are consistently stable).                                             g共 x 兲 ⫽       兺 ĝ exp共 ipx 兲 ,
+                                                                                                                      p⫽⫺M
+                                                                                                                              p
+A further refinement of the discretization (from N x ⫽ 64
+for g s and N x ⫽ 256 for g r ) results in a loss of accuracy                        and define C l, p by
+for both the smooth and rough profiles, indicating that                                                                lM
+                                                                                                   关 g 共 x 兲兴 l
+conditioning errors overcome those that may arise from
+aliasing. For the Lipschitz profile, on the other hand, a                                              l!
+                                                                                                                  ⫽    兺 C
+                                                                                                                      p⫽⫺lM
+                                                                                                                                  l, p exp共 ipx 兲 .
+600     J. Opt. Soc. Am. A / Vol. 21, No. 4 / April 2004                                                                                       D. P. Nicholls and F. Reitich
+
+
+
+
+Fig. 5. (a) Results of the implementation of the recursion (4.1) in exact and finite-precision arithmetic, (b) root test for the sequences D n
+and ⌬ n in Eqs. (4.1) and (4.2), respectively.
+
+Then, from Eq. (2.13), it follows that                                                    which maps the domain g(x) ⬍ y ⬍ a to the strip 0
+                                    n⫺1                                                   ⬍ y ⬘ ⬍ a. Problem (2.5) then transforms into
+   D n ⫽ ⫺共 ⫺i ␤ 兲 n C n,nM ⫺       兺C
+                                    l⫽0
+                                              n⫺l, 共 n⫺l 兲 M 共 i ␤ lM 兲
+                                                                          n⫺l
+                                                                                Dl ,             ⌬ ⬘u ⫹ k 2u ⫽ F共 x ⬘, y ⬘ 兲,                                                    (4.4a)
+                                                                                  (4.1)          u 共 x ⬘ , 0兲 ⫽ ⫺exp关 i ␣ x ⬘ ⫺ i ␤ g 共 x ⬘ 兲兴 ,                                 (4.4b)
+where D l is the amplitude of the highest-order Fourier
+mode at order l:                                                                                ⳵ y ⬘ u 共 x ⬘ , a 兲 ⫹ T 共 a 兲关 u 共 • , a 兲兴共 x ⬘ 兲 ⫽ R 共 x ⬘ 兲 , (4.4c)
+
+                              D l ⫽ d l,lM .                                                     u 共 x ⬘ ⫹ d, y ⬘ 兲 ⫽ exp共 i ␣ d 兲 u 共 x ⬘ , y ⬘ 兲                               (4.4d)
+In Fig. 5, we show some numerical results obtained from                                   for 0 ⬍ y ⬘ ⬍ a, where
+implementation of Eq. (4.1) in the most favorable case of
+an analytic boundary                                                                            u 共 x ⬘ , y ⬘ 兲 ⫽ v(x ⬘ , 兵 关 a ⫺ g 共 x 兲兴 /a 其 y ⬘ ⫹ g 共 x 兲 ),                     (4.5)
+
+  g 共 x 兲 ⫽ 2 cos共 x 兲 ⫽ exp共 ix 兲 ⫹ exp共 ⫺ix 兲
+the wave number is k ⫽ 1, and the incidence is normal.
+                                                                       共 M ⫽ 1 兲;
+                                                                                                F 共 x ⬘ , y ⬘ 兲 ⫽ divx ⬘   再   2g 共 x ⬘ 兲
+                                                                                                                                       a
+                                                                                                                                               ⵜx ⬘ u ⫺
+                                                                                                                                                          关 g 共 x ⬘ 兲兴 2
+                                                                                                                                                                a2
+                                                                                                                                                                            ⵜx ⬘ u
+
+Figure 5(a) shows the effect of cancellations on the accu-
+                                                                                                                         共 a ⫺ y ⬘ 兲 ⵜx ⬘ g 共 x ⬘ 兲
+racy that can be attained: At sufficiently high orders,                                                           ⫹                                       ⳵ y⬘u
+round-off errors completely overcome the values of inter-                                                                                  a
+
+
+                                                                                                                                                                            冎
+est. These errors, of course, arise from computing
+                                                                                                                         共 a ⫺ y ⬘ 兲 g 共 x ⬘ 兲 ⵜx ⬘ g 共 x ⬘ 兲
+smaller values (i.e., the values of D n ) as differences of                                                       ⫺                                               ⳵ y⬘u
+larger numbers [i.e., the individual terms on the right-                                                                                       a2
+
+
+                                                                                                                               冋
+hand side of Eq. (4.1)]. The fact that these large num-
+                                                                                                                                   共 a ⫺ y ⬘ 兲 ⵜx ⬘ g 共 x ⬘ 兲
+bers do indeed significantly cancel out is further demon-                                                         ⫹ ⳵ y⬘                                         • ⵜx ⬘ u
+strated in Fig. 5(b), which also exemplifies the effect of                                                                                       a
+straightforward bounds on the recursion. For this, we
+                                                                                                                         共 a ⫺ y ⬘ 兲 g 共 x ⬘ 兲 ⵜx ⬘ g 共 x ⬘ 兲
+introduce the majorizing sequence ⌬ n , defined by the re-                                                        ⫺                                                  • ⵜx ⬘ u
+currence                                                                                                                                       a2
+
+
+                                                                                                                                                                        册
+                                   n⫺1
+                                                                                                                         共 a ⫺ y ⬘ 兲 2 兩 ⵜx ⬘ g 共 x ⬘ 兲 兩 2
+      ⌬ n ⫽ 兩 ␤ 兩 n 兩 C n,nM 兩 ⫹   兺
+                                   l⫽0
+                                         兩 C n⫺l, 共 n⫺l 兲 M 兩兩 ␤ lM 兩 n⫺l ⌬ l .                                   ⫺
+                                                                                                                                            a2
+                                                                                                                                                                ⳵ y⬘u
+
+                                                                                  (4.2)
+                                                                                                                         ⵜx ⬘ g 共 x ⬘ 兲
+Clearly,                                                                                                          ⫺                            • ⵜx ⬘ u
+                                                                                                                                   a
+                              兩 D n兩 ⭐ ⌬ n ,
+                                                                                                                         g 共 x ⬘ 兲 ⵜx ⬘ g 共 x ⬘ 兲
+as Eq. (4.2) can be obtained from Eq. (4.1) upon use of the                                                       ⫹                                  • ⵜx ⬘ u
+triangle inequality. As we show in Fig. 5(b), this esti-                                                                               a2
+mate, which destroys the cancellations in Eq. (4.1), leads                                                               共 a ⫺ y ⬘ 兲 兩 ⵜx ⬘ g 共 x ⬘ 兲 兩 2
+to a series with a vanishing radius of convergence.58                                                             ⫹                                          ⳵ y⬘u
+   Interestingly, however, a direct estimation of the terms                                                                                 a2
+of the series can be achieved if a change of independent                                                                 2g 共 x ⬘ 兲 k 2              关 g 共 x ⬘ 兲兴 2 k 2
+variables is effected before the perturbation expansion.                                                          ⫹                            u⫺                           u,
+Indeed, consider the transformation                                                                                                a                        a2
+
+
+                 x ⬘ ⫽ x,          y⬘ ⫽ a     冋   y ⫺ g共 x 兲
+                                                  a ⫺ g共 x 兲
+                                                               册   ,              (4.3)             R共 x⬘兲 ⫽
+                                                                                                                  g共 x⬘兲
+                                                                                                                     a
+                                                                                                                               T 共 a 兲关 u 共 • , a 兲兴共 x ⬘ 兲 .
+D. P. Nicholls and F. Reitich                                                                                     Vol. 21, No. 4 / April 2004 / J. Opt. Soc. Am. A                               601
+
+
+Note that, coincidentally, this change of independent vari-                                          兵 u l 其 l⫽0
+                                                                                                             n⫺1
+                                                                                                                 , and thus they do not require derivatives of the
+ables agrees with that used in the C method of Chand-                                                profile g(x) of increasingly high order. In fact, at this
+ezon et al.59,60 Our use of the transformation, however,                                             point, under the sole assumption that g(x) has two con-
+differs from that of the C method, where it is introduced                                            tinuous derivatives, it can be inductively shown, by using
+to conveniently recast Eqs. (4.4) in the form of an eigen-                                           the techniques of Ref. 55, that
+value problem for the vertical propagation constants. In
+contrast, our appeal to the transformation (4.3) is based                                                                             储 u n储 2 ⭐ K 1B n                                         (4.7)
+on an entirely different property, specifically related to
+                                                                                                     for some constants K 1 , B ⬎ 0, where the (Sobolev) norm
+conditioning and convergence of shape-perturbation ap-
+                                                                                                     of index s is defined by
+proaches. Indeed, dropping primes and formally expand-
+
+                                                                                                                                                           冕
+ing                                                                                                                     s     ⬁
+                                                                                                                                                               a
+                                                 ⬁                                                         储 u 储 2s ⫽   兺 兺 共 1 ⫹ 兩 p兩 兲           2 s⫺l
+                                                                                                                                                                   兩 ⳵ ly û p 共 y 兲 兩 2 dy.
+                             u 共 x, y 兲 ⫽       兺 u 共 x, y 兲 ,
+                                                n⫽0
+                                                        n
+                                                                                                                        l⫽0 p⫽⫺⬁                           0
+
+
+                                                                                                     Indeed, in contrast with the solutions to Eqs. (2.8), the so-
+where u n ⫽ O(g(x) n ), we obtain                                                                    lutions u n to Eqs. (4.6) can be iteratively bounded in these
+                                                                                                     Sobolev norms with a direct use of the triangle inequality
+            ⌬u n ⫹ k 2 u n ⫽ 共 1 ⫺ ␦ n,0兲 F n 共 x, y 兲 ,                                    (4.6a)   on the right-hand sides F n and R n that depend on
+                                                                   关 g 共 x 兲兴   n                    兵 u l 其 l⫽0
+                                                                                                             n⫺1
+                                                                                                                 . Such a strategy readily delivers inequality (4.7),
+            u n 共 x, 0兲 ⫽ ⫺共 ⫺i ␤ 兲 n exp共 i ␣ x 兲                                  ,       (4.6b)   which, in particular, demonstrates that the transformed
+                                                                       n!                            field u is analytic with respect to the perturbation param-
+            ⳵ y u n 共 x, a 兲 ⫹ T 共 a 兲关 u 共 • , a 兲兴共 x 兲 ⫽ R n 共 x 兲 ,                     (4.6c)   eter ␦ under rather permissive smoothness restrictions on
+                                                                                                     g(x).
+            u n 共 x ⫹ d, y 兲 ⫽ exp共 i ␣ d 兲 u n 共 x, y 兲                                    (4.6d)       In more detail, classical results from the theory of ellip-
+                                                                                                     tic partial differential equations61,62 indicate that if
+for 0 ⬍ y ⬍ a, where ␦ n, j is the Kronecker delta,
+                                                                                                     ␾ (x, y), ␮ (x), and ␩ (x) are such that
+ F n 共 x, y 兲 ⫽ divx 关 F 共n1 兲 共 x, y 兲兴 ⫹ ⳵ y F 共n2 兲 共 x, y 兲 ⫹ F 共n3 兲 共 x, y 兲 ,
+
+                                                                                                                                       兺 冕 兩 ␾ˆ 共 y 兲兩 dy,
+                                                                                                                                         ⬁
+                                                                                                                                                a
+                     2g 共 x 兲                     关 g 共 x 兲兴   2                                                         储␾ 储0 ⫽                      p
+                                                                                                                                                                   2
+
+F 共n1 兲 共 x, y 兲 ⫽               ⵜx u n⫺1 ⫺                        ⵜx u n⫺2                                                           p⫽⫺⬁     0
+                         a                              a2
+                                                                                                                                         ⬁
+
+                     ⫹
+                             共 a ⫺ y 兲 ⵜx g 共 x 兲
+                                                      ⳵ y u n⫺1
+                                                                                                                        储 ␮ 储 1/2 ⫽    兺 共 1 ⫹ 兩 p 兩 兲 兩 ␮ˆ 兩 ,
+                                                                                                                                      p⫽⫺⬁
+                                                                                                                                                           2 1/2
+                                                                                                                                                                          p
+                                                                                                                                                                              2
+
+                                       a
+                                                                                                                                         ⬁
+                             共 a ⫺ y 兲 g 共 x 兲 ⵜx g 共 x 兲
+                     ⫺
+                                           a2
+                                                              ⳵ y u n⫺2 ,                                               储 ␩ 储 3/2 ⫽    兺 共 1 ⫹ 兩 p 兩 兲 兩 ␩ˆ 兩
+                                                                                                                                      p⫽⫺⬁
+                                                                                                                                                           2 3/2
+                                                                                                                                                                          p
+                                                                                                                                                                              2
+
+
+
+                     共 a ⫺ y 兲 ⵜx g 共 x 兲                                                            are all bounded, then there exists a unique solution of
+F 共n2 兲 共 x, y 兲 ⫽                              • ⵜx u n⫺1
+                                 a
+                                                                                                               ⌬w 共 x, y 兲 ⫹ k 2 w 共 x, y 兲 ⫽ ␾ 共 x, y 兲 ,                                 (4.8a)
+                             共 a ⫺ y 兲 g 共 x 兲 ⵜx g 共 x 兲
+                     ⫺                                         • ⵜx u n⫺2                                      w 共 x, 0兲 ⫽ ␩ 共 x 兲 ,                                                       (4.8b)
+                                           a2
+                             共 a ⫺ y 兲 2 兩 ⵜx g 共 x 兲 兩 2                                                      ⳵ y w 共 x, a 兲 ⫹ T 共 a 兲关 w 共 • , a 兲兴共 x 兲 ⫽ ␮ 共 x 兲 ,                         (4.8c)
+                     ⫺                                       ⳵ y u n⫺2 ,
+                                         a2                                                                    w 共 x ⫹ d, y 兲 ⫽ exp共 i ␣ d 兲 w 共 x, y 兲                                    (4.8d)
+                    ⵜx g 共 x 兲              g 共 x 兲 ⵜx g 共 x 兲                                       for 0 ⬍ y ⬍ a satisfying
+F 共n3 兲 共 x, y 兲 ⫽ ⫺           • ⵜx u n⫺1 ⫹                    • ⵜx u n⫺2
+                       a                           a2
+                                                                                                                    储 w 储 2 ⭐ K e 共 储 ␾ 储 0 ⫹ 储 ␩ 储 3/2 ⫹ 储 ␮ 储 1/2兲                            (4.9)
+                           共 a ⫺ y 兲 兩 ⵜx g 共 x 兲 兩 2                       2g 共 x 兲 k 2
+                     ⫹                                  ⳵ y u n⫺2 ⫹                         u n⫺1    for some K e ⬎ 0. Now, the explicit solution of Eqs. (4.6)
+                                       a2                                               a            at order 0 verifies the inequality (4.7) for n ⫽ 0. On the
+                                                                                                     other hand, if we assume the inequality (4.7) for all n
+                           关 g 共 x 兲兴 2 k 2
+                     ⫺                        u n⫺2 ,                                                 ⬍ N, it can be shown, again as in Refs. 52 and 55, by us-
+                                  a2                                                                 ing the triangle inequality, that
+                     g共 x 兲                                                                                        储 F N 储 0 ⭐ K 1 K 0 共 C g B N⫺1 ⫹ C g2 B N⫺2 兲 ,                      (4.10a)
+     R n共 x 兲 ⫽               T 共 a 兲关 u n⫺1 共 • , a 兲兴共 x 兲 .
+                       a
+                                                                                                                 储 R N 储 1/2 ⭐ K 1 K 0 C g B N⫺1 ,                                       (4.10b)
+  Equations (4.6) are obviously similar in structure to
+Eqs. (2.8). There are, however, significant differences.                                             where K 0 ⬎ 0, and C g ⬎ 0 is a constant bounding the sec-
+Most notably, in contrast with Eqs. (2.8), Eqs. (4.6) do not                                         ond (continuous) derivative of g(x) on 关 0, d 兴 . Then, from
+involve high-order derivatives of lower-order iterates                                               inequalities (4.9) and (4.10), we have
+602     J. Opt. Soc. Am. A / Vol. 21, No. 4 / April 2004                                                                          D. P. Nicholls and F. Reitich
+
+
+
+                     再                     冐
+   储 u N 储 2 ⭐ K e 储 F N 储 0 ⫹ ⫺共 i ␤ 兲 N exp共 i ␣ x 兲
+                                                                 关 g 共 x 兲兴 N
+                                                                     N!
+                                                                                  冐   3/2
+                                                                                            more pronounced with decreasing surface regularity. In
+                                                                                            particular, even for smooth profiles, the cancellations im-
+                                                                                            pose certain restrictions on the discretizations (in either
+
+
+                                       冎
+                                                                                            physical or Fourier space), as these must balance accu-
+                  ⫹ 储 R N 储 1/2                                                             racy requirements, which demand a large number of
+                                                                                            points, with stability, which favors a small number of fre-
+
+
+                     冋
+                                                                                            quencies.
+                                                                             C gN              Finally, our results can be interpreted as providing
+           ⭐ K e K 1 K 0 共 C g B N⫺1 ⫹ C g2 B N⫺2 兲 ⫹ ␤ N
+                                                                             N!             guidelines for the design of new, stabilized implementa-
+
+
+                                               册
+                                                                                            tions of boundary perturbation methods. Indeed, our
+                                                                                            very precise identification of the origins of instabilities
+                  ⫹ K 1 K 0 C g B N⫺1 ⭐ K 1 B N                                             can be used in attempting to mollify them. In the case of
+                                                                                            low- (first-, second-) order calculations, the relative sim-
+if       we          choose         B ⬎ C g max兵6KeK0 , 冑3K e K 0 ,                         plicity of the recurrence could potentially allow for an ex-
+关 3K e /(K 1 N!) 兴 1/N ␤ 其 , which, by induction, proves the in-                            plicit account of cancellations, that is, for a restatement of
+equality (4.7). We remark again that the success of this                                    the formulas in a manner that explicitly avoids the calcu-
+argument relied on the possibility of bounding the norms                                    lation of small numbers (e.g., high-frequency Fourier co-
+of F n and R n by the sum of the norms of each of their con-                                efficients) as differences of large ones. For higher-order
+stitutive terms to obtain the inequalities (4.10), a possi-                                 simulations, on the other hand, this strategy becomes in-
+bility that, in turn, relies on the absence of cancellations                                creasingly complex, as the formulas get progressively
+in these sums.                                                                              more complicated. In this case, however, our theoretical
+   Finally, by similar arguments,52 it can be shown that if                                 results suggest a number of schemes to implicitly account
+g(x) is analytic, then                                                                      for cancellations. Indeed, as we stated, the success of our
+
+
+          冐                   冐
+                                                                                            approach to convergence of the perturbation series im-
+              ⳵ lx ⳵ m
+                     y                              Dm          Al                          plies that the newly derived recursions in the trans-
+                         un           ⭐ C 2B n                           ,
+              l!m!                2
+                                                 共 m ⫹ 1 兲2 共 l ⫹ 1 兲2                      formed variables do not exhibit significant cancellations
+                                                                                            and thus they must lead to a well-conditioned scheme (in
+which, in particular, implies that u is jointly analytic with                               fact, the curves labeled PTFE in Figs. 3 and 4, which pre-
+respect to ␦ and the spatial variables x and y. If we recall                                cisely correspond to such a scheme, provide some evidence
+the change of variables (4.3) that produced u from v in Eq.                                 to support this assertion). More generally, a more funda-
+(4.5), it then follows that the original field v itself enjoys                              mental property of the transformed recursions that could
+this joint analyticity property. This latter observation, in                                prove useful in the design of new implementations is that,
+turn, guarantees the validity of the recurrences, and it                                    in contrast with the original recurrences, they are derived
+also recovers the original result of Ref. 23 in a direct man-                               without the need to differentiate the fields across the
+ner, bypassing any reference to the integral equation for-                                  boundary of their domains of definition. Indeed, it is this
+mulation.                                                                                   characteristic that eventually leads to formulas that do
+                                                                                            not involve high-order derivatives of the surface [cf. Eqs.
+                                                                                            (4.6)] and that, more generally, could guide the design of
+5. CONCLUDING REMARKS                                                                       alternative stabilized schemes.
+In this paper, we have analyzed the conditioning proper-
+ties of shape-deformation methods for rough-surface-
+scattering simulations. In particular, we have presented
+a theory that explains the observed behavior of these                                       APPENDIX A: SMOOTHNESS OF
+schemes, whose performance typically deteriorates with                                      REMAINDERS IN LOW-ORDER OPERATOR
+increasing surface roughness and/or increasing number of                                    EXPANSION AND PARTIAL FIELD
+discretization points beyond a threshold. The theory at-                                    EXPANSION FORMULAS
+tributes this behavior to significant cancellations in the                                  For the sake of completeness, in this appendix we present
+recursions underlying these numerical procedures. A va-                                     a discussion on the regularity properties of the operators
+riety of analytical and numerical results, encompassing                                     R f and S f introduced in Subsection 3.A [cf. Eqs. (3.2) and
+both low- and high-order calculations, were presented                                       (3.6), respectively]. Specifically, we have the following:
+that support this contention.
+   Our discussion also addressed theoretical and numeri-                                      Theorem A.1. Let f(x) be a d-periodic and Lipschitz-
+cal consequences of these cancellations. On the theoret-                                    continuous function, and let ␩ (x) be quasi-periodic and
+ical side, we showed how they prevent a most straightfor-                                   square-integrable on [0, d]. Define R f 关 ␩ 兴 by
+ward proof of convergence of the perturbation series, and
+we suggested that this significantly added to the histori-                                                  R f关 ␩ 兴 ⫽ ␤ D关 f ␩ 兴 ⫺ f ␤ D关 ␩ 兴 .          (A1)
+cal controversy over the properties of the series. More-
+over, we also showed that a simple change of independent                                    Then R f 关 ␩ 兴 is square-integrable on [0, d].
+variables can be used to rectify the cancellations and al-
+low for a new, direct demonstration of convergence. As                                        Note that this result implies that R f 关 ␩ 兴 is more regular
+for numerical implementations, we showed that the can-                                      than either ␤ D 关 f ␩ 兴 or f ␤ D 关 ␩ 兴 .
+cellations are always significant and that they become                                        Proof. We begin by introducing the function
+D. P. Nicholls and F. Reitich                                                                                      Vol. 21, No. 4 / April 2004 / J. Opt. Soc. Am. A                       603
+
+
+
+                        Q共 x 兲 ⫽
+                                          p⫽⫺⬁
+                                              ⬁
+
+                                              兺 ␤ exp共 i ␣ x 兲 ,
+                                                       p             p
+                                                                                                         S f 关 ␩ 兴共 x 兲 ⫽
+                                                                                                                            1
+                                                                                                                            d
+                                                                                                                                冕
+                                                                                                                                0
+                                                                                                                                    d
+                                                                                                                                                              冠
+                                                                                                                                        ␩ 共 y 兲 Q 共 x ⫺ y 兲 f 共 x 兲关 f 共 y 兲 ⫺ f 共 x 兲兴
+
+
+where the sum is to be understood in the sense of Abel.63
+We note that the function Q has a (periodic) quadratic sin-
+                                                                                                                            ⫺   再   关 f 共 y 兲兴 2
+                                                                                                                                             2
+                                                                                                                                                    ⫺
+                                                                                                                                                        关 f 共 x 兲兴 2
+                                                                                                                                                            2
+                                                                                                                                                                       冎冡   dy,
+gularity at x ⫽ 0. In fact, from the asymptotic expansion
+                                                                                                   which can be simply written as
+                                                                k2
+         ␤ p ⫽ i 兩 p 兩 ⫹ i ␣ sgn共 p 兲 ⫺ i                                ⫹ O 共 p ⫺2 兲
+
+                    as p → ⬁,
+                                                               2兩 p兩
+                                                                                                     S f 关 ␩ 兴共 x 兲 ⫽ ⫺
+                                                                                                                        1
+                                                                                                                       2d
+                                                                                                                                冕       d
+
+                                                                                                                                        0
+                                                                                                                                            ␩ 共 y 兲 Q 共 x ⫺ y 兲关 f 共 y 兲 ⫺ f 共 x 兲兴 2 dy.
+                                                                                                                                                                                      (A4)
+it is easy to see that
+                                                                                                   Then, again, classical results in singular-integral theory64
+
+     Q 共 x 兲 ⫽ exp共 i ␣ x 兲 ⫺
+                              i      1
+                                      再
+                             2 sin 共 ␲ x/d 兲
+                                  2
+                                             ⫺␣
+                                                cos共 ␲ x/d 兲
+                                                sin共 ␲ x/d 兲
+                                                                                                   imply that a derivative of S f 关 ␩ 兴 [and thus the function
+                                                                                                   ␤ D S f 关 ␩ 兴 ] will be square-integrable on account of the ad-
+                                                                                                   ditional regularity of the kernel Q(x ⫺ y) 关 f( y) ⫺ f(x) 兴 2
+
+                                                                           冎
+                         ik 2                                                                      in Eq. (A4).                                                 䊐
+                    ⫹            ln关 sin2 共 ␲ x/d 兲兴 ⫹ P 共 x 兲 ,                            (A2)
+                            2
+
+where P(x) is bounded. Then, expanding
+                                                                                                   ACKNOWLEDGMENTS
+                                                                                                   David P. Nicholls gratefully acknowledges support from
+                                               ⬁                                                   the National Science Foundation (NSF) through grants
+                        ␩共 x 兲 ⫽
+                                          p⫽⫺⬁
+                                              兺 ␩ˆ exp共 i ␣ x 兲
+                                                       p             p                             DMS-0196452 and DMS-0139822. Fernando Reitich
+                                                                                                   gratefully acknowledges support from the NSF through
+                                                                                                   grants DMS-9971379 and DMS-0311763, from the U.S.
+and using the definition (2.27), we have that
+                                                                                                   Air Force Office of Scientific Research through contract
+                        ⬁                                                                          F49620-02-1-0052, and from the U.S. Army High Perfor-
+ ␤ D 关 ␩ 兴共 x 兲 ⫽    兺 ␤ ␩ˆ exp共 i ␣ x 兲
+                    p⫽⫺⬁
+                                  p       p            p
+                                                                                                   mance Computing Research Center (AHPCRC) under
+                                                                                                   U.S. Army Research Laboratory cooperative agreement
+                                                                                                   DAAD19-01-2-0014.
+
+                     兺 ␤ exp共 i ␣ x 兲 d 冕 ␩ 共 y 兲 exp共 ⫺i ␣ y 兲 dy
+                        ⬁
+                                                           1    d
+              ⫽                   p                p                                    p             Disclaimer. Effort sponsored by the Air Force Office of
+                    p⫽⫺⬁                                        0                                  Scientific Research, Air Force Materials Command,
+
+                        冕
+                                                                                                   USAF, under grant F49620-02-1-0052, and by the AH-
+                    1        d
+              ⫽                  ␩ 共 y 兲 Q 共 x ⫺ y 兲 dy,                                           PCRC under the auspices of the Department of the Army,
+                    d       0                                                                      Army Research Laboratory cooperative agreement
+                                                                                                   DAAD19-01-2-0014. The U.S. Government is authorized
+and then, from Eq. (A1), it follows that                                                           to reproduce and distribute reprints for governmental
+                                                                                                   purposes notwithstanding any copyright notation
+     R f 关 ␩ 兴共 x 兲 ⫽ ␤ D 关 f ␩ 兴 ⫺ f ␤ D 关 ␩ 兴                                                    thereon. The views and the conclusions contained herein
+
+                                冕
+                            1       d                                                              are those of the author and should not be interpreted as
+                    ⫽                   ␩ 共 y 兲关 f 共 y 兲 ⫺ f 共 x 兲兴 Q 共 x ⫺ y 兲 dy.                necessarily representing the official policies or endorse-
+                            d     0                                                                ments, either expressed or implied, of the Air Force Office
+                                                                                            (A3)   of Scientific Research, the Army Research Laboratory, or
+                                                                                                   the U.S. Government.
+Finally, since f is Lipschitz continuous, the last integral is
+precisely a (nonconvolution) singular integral in the sense                                          The authors’ e-mail addresses are Nicholls.2@nd.edu
+that the singularity in the kernel                                                                 and reitich@math.umn.edu.
+
+                            关 f 共 y 兲 ⫺ f 共 x 兲兴 Q 共 x ⫺ y 兲
+                                                                                                   REFERENCES
+behaves like 1/sin关␲(x ⫺ y)/d兴 [cf. Eq. (A2)]. The square
+                                                                                                    1.    Lord Rayleigh, ‘‘On the dynamical theory of gratings,’’ Proc.
+integrability of R( f ) 关 ␩ 兴 then follows from the classical                                             R. Soc. London Ser. A 79, 399–416 (1907).
+theory of singular-integral operators.64                   䊐                                        2.    S. O. Rice, ‘‘Reflection of electromagnetic waves from
+                                                                                                          slightly rough surfaces,’’ Commun. Pure Appl. Math. 4,
+  Theorem A.2. Let f(x) and ␩ be as in Theorem A.1, and                                                   351–378 (1951).
+define                                                                                              3.    G. V. Anand and M. K. George, ‘‘Normal mode sound propa-
+                                                                                                          gation in an ocean with sinusoidal surface waves,’’ J.
+                                                                                                          Acoust. Soc. Am. 80, 238–243 (1986).
+                    S f 关 ␩ 兴 ⫽ ⫺R f 2 /2关 ␩ 兴 ⫹ fR f 关 ␩ 兴 .                                       4.    G. V. Anand and M. K. George, ‘‘Normal mode sound propa-
+                                                                                                          gation in an ocean with random narrow-band surface
+Then the function ␤ D S f 关 ␩ 兴 is square-integrable on [0, d].                                           waves,’’ J. Acoust. Soc. Am. 94, 279–292 (1993).
+  Proof. From Eq. (A3), we have                                                                     5.    E. Y. Harper and F. M. Labianca, ‘‘Perturbation theory for
+604     J. Opt. Soc. Am. A / Vol. 21, No. 4 / April 2004                                                     D. P. Nicholls and F. Reitich
+
+      scattering of sound from a point source by a moving rough         28.   O. P. Bruno and F. Reitich, ‘‘Boundary-variation solutions
+      surface in the presence of refraction,’’ J. Acoust. Soc. Am.            for bounded-obstacle scattering problems in three dimen-
+      57, 1044–1051 (1975).                                                   sions,’’ J. Acoust. Soc. Am. 104, 2579–2583 (1998).
+ 6.   E. Y. Harper and F. M. Labianca, ‘‘Scattering of sound from       29.   O. P. Bruno and F. Reitich, ‘‘High-order boundary perturba-
+      a point source by a rough surface progressing over an isove-            tion methods,’’ in Mathematical Modeling in Optical Sci-
+      locity ocean,’’ J. Acoust. Soc. Am. 58, 349–364 (1975).                 ence, Vol. 22 of Frontiers in Applied Mathematics (Society
+ 7.   W. A. Kuperman and F. F. Ingenito, ‘‘Attenuation of the co-             for Industrial and Applied Mathematics, Philadelphia, Pa.,
+      herent component of sound propagating in shallow water                  2001), pp. 71–110.
+      with rough boundaries,’’ J. Acoust. Soc. Am. 61, 1178–1187        30.   D. M. Milder, ‘‘An improved formalism for rough-surface
+      (1977).                                                                 scattering of acoustic and electromagnetic waves,’’ in Wave
+ 8.   A. H. Nayfeh and O. R. Asfar, ‘‘Parallel-plate waveguide                Propagation and Scattering in Varied Media II, V. Varadan,
+      with sinusoidally perturbed boundaries,’’ J. Appl. Phys. 45,            ed., Proc. SPIE 1558, 213–221 (1991).
+      4797–4800 (1974).                                                 31.   D. M. Milder, ‘‘An improved formalism for wave scattering
+ 9.   J. R. Wait, ‘‘Perturbation analysis for reflection from two-            from rough surfaces,’’ J. Acoust. Soc. Am. 89, 529–541
+      dimensional periodic sea waves,’’ Radio Sci. 6, 387–391                 (1991).
+      (1971).                                                           32.   D. M. Milder and H. T. Sharp, ‘‘Efficient computation of
+10.   W. C. Meecham, ‘‘On the use of the Kirchoff approximation               rough surface scattering,’’ in Mathematical and Numerical
+      for the solution of reflection problems,’’ J. Rat. Mech. Anal.          Aspects of Wave Propagation Phenomena (Society for Indus-
+      5, 323–334 (1956).                                                      trial and Applied Mathematics, Philadelphia, Pa., 1991),
+11.   J. L. Uretsky, ‘‘The scattering of plane waves from periodic            pp. 314–322.
+      surfaces,’’ Ann. Phys. 33, 400–427 (1965).                        33.   D. M. Milder and H. T. Sharp, ‘‘An improved formalism for
+12.   J. M. Chesneaux and A. A. Wirgin, ‘‘Response to comments                rough surface scattering. II: Numerical trials in three di-
+      on ‘Reflection from a corrugated surface revisited’,’’ J.               mensions,’’ J. Acoust. Soc. Am. 91, 2620–2626 (1992).
+      Acoust. Soc. Am. 98, 1815–1816 (1995).                            34.   P. J. Kaczkowski and E. I. Thorsos, ‘‘Application of the op-
+13.   J. J. Greffet, ‘‘Scattering of electromagnetic waves by rough           erator expansion method to scattering from one-
+      dielectric surfaces,’’ Phys. Rev. B 37, 6436–6441 (1988).               dimensional moderately rough Dirichlet random surfaces,’’
+14.   J. J. Greffet, C. Baylard, and P. Versaevel, ‘‘Diffraction of           J. Acoust. Soc. Am. 96, 957–972 (1994).
+      electromagnetic waves by crossed gratings: a series solu-         35.   D. M. Milder, ‘‘Role of the admittance operator in rough-
+      tion,’’ Opt. Lett. 17, 1740–1742 (1992).                                surface scattering,’’ J. Acoust. Soc. Am. 100, 759–768
+15.   J. J. Greffet and Z. Maassarani, ‘‘Scattering of electromag-            (1996).
+      netic waves by a grating: a numerical evaluation of the           36.   D. M. Milder, ‘‘An improved formalism for electromagnetic
+      iterative-series solution,’’ J. Opt. Soc. Am. A 7, 1483–1493            scattering from a perfectly conducting rough surface,’’ Ra-
+      (1990).                                                                 dio Sci. 31, 1369–1376 (1996).
+16.   D. R. Jackson, D. P. Winebrenner, and A. Ishimaru, ‘‘Com-
+                                                                        37.   R. A. Smith, ‘‘The operator expansion formalism for electro-
+      parison of perturbation theories for rough-surface scatter-
+                                                                              magnetic scattering from rough dielectric surfaces,’’ Radio
+      ing,’’ J. Acoust. Soc. Am. 83, 961–969 (1988).
+                                                                              Sci. 31, 1377–1385 (1996).
+17.   L. Kazandjian, ‘‘Comparison of the Rayleigh–Fourier and
+                                                                        38.   A. G. Voronovich, Wave Scattering from Rough Surfaces,
+      extinction theorem methods applied to scattering and
+                                                                              2nd ed. (Springer-Verlag, Berlin, 1999).
+      transmission at a rough solid–solid interface,’’ J. Acoust.
+                                                                        39.   K. F. Warnick and W. C. Chew, ‘‘Numerical simulation
+      Soc. Am. 92, 1679–1691 (1992).
+                                                                              methods for rough surface scattering,’’ Waves Random Me-
+18.   C. Lopez, F. J. Yndurain, and N. Garcia, ‘‘Iterative series for
+                                                                              dia 11, R1–R30 (2001).
+      calculating the scattering of waves from hard corrugated
+      surfaces,’’ Phys. Rev. B 18, 970–972 (1978).                      40.   H. Hasimoto and H. Ono, ‘‘Nonlinear modulation of gravity
+19.   A. A. Maradudin, ‘‘Iterative solutions for electromagnetic              waves,’’ J. Phys. Soc. Jpn. 33, 805–811 (1972).
+      scattering by gratings,’’ J. Opt. Soc. Am. 73, 759–764            41.   K. M. Watson and B. J. West, ‘‘A transport-equation de-
+      (1983).                                                                 scription of nonlinear ocean surface wave interactions,’’ J.
+20.   J. Roginsky, ‘‘Derivation of closed-form expressions for the            Fluid Mech. 70, 815–826 (1975).
+      T matrices of Rayleigh–Rice and extinction-theorem per-           42.   D. M. Milder, ‘‘The effects of truncation on surface-wave
+      turbation theories,’’ J. Acoust. Soc. Am. 90, 1130–1137                 Hamiltonians,’’ J. Fluid Mech. 217, 249–262 (1990).
+      (1991).                                                           43.   W. Craig and C. Sulem, ‘‘Numerical simulation of gravity
+21.   V. I. Tatarskii, ‘‘Relation between the Rayleigh equation in            waves,’’ J. Comput. Phys. 108, 73–83 (1993).
+      diffraction theory and the equation based on Green’s for-         44.   R. A. Smith, ‘‘An operator expansion formalism for nonlin-
+      mula,’’ J. Opt. Soc. Am. A 12, 1254–1260 (1995).                        ear surface waves over variable depth,’’ J. Fluid Mech. 363,
+22.   A. Wirgin, ‘‘Scattering from hard and soft corrugated sur-              333–347 (1998).
+      faces: iterative corrections to the Kirchhoff approximation       45.   D. P. Nicholls, ‘‘Traveling gravity water waves in two and
+      through the extinction theorem,’’ J. Acoust. Soc. Am. 85,               three dimensions,’’ Ph.D. thesis (Brown University, Provi-
+      670–679 (1989).                                                         dence, R.I., 1998).
+23.   O. P. Bruno and F. Reitich, ‘‘Solution of a boundary value        46.   D. P. Nicholls, ‘‘Traveling water waves: spectral continua-
+      problem for the Helmholtz equation via variation of the                 tion methods with parallel implementation,’’ J. Comput.
+      boundary into the complex domain,’’ Proc. R. Soc. Edin-                 Phys. 143, 224–240 (1998).
+      burgh Sect. A 122, 317–340 (1992).                                47.   P. Dinesen and J. S. Hesthaven, ‘‘Fast and accurate model-
+24.   O. P. Bruno and F. Reitich, ‘‘Numerical solution of diffrac-            ing of waveguide grating couplers,’’ J. Opt. Soc. Am. A 17,
+      tion problems: a method of variation of boundaries,’’ J.                1565–1572 (2000).
+      Opt. Soc. Am. A 10, 1168–1175 (1993).                             48.   P. Dinesen and J. S. Hesthaven, ‘‘Fast and accurate model-
+25.   O. P. Bruno and F. Reitich, ‘‘Numerical solution of diffrac-            ing of waveguide grating couplers.          II.  The three-
+      tion problems: a method of variation of boundaries. II.                 dimensional vectorial case,’’ J. Opt. Soc. Am. A 18, 2876–
+      Finitely conducting gratings, Padé approximants, and sin-              2885 (2001).
+      gularities,’’ J. Opt. Soc. Am. A 10, 2307–2316 (1993).            49.   G. Bao and D. Dobson, ‘‘Variational methods for diffractive
+26.   O. P. Bruno and F. Reitich, ‘‘Numerical solution of diffrac-            optics modeling,’’ in Mathematical Modeling in Optical Sci-
+      tion problems: a method of variation of boundaries. III.                ence, Vol. 22 of Frontiers in Applied Mathematics (Society
+      Doubly periodic gratings,’’ J. Opt. Soc. Am. A 10, 2551–2562            for Industrial and Applied Mathematics, Philadelphia, Pa.,
+      (1993).                                                                 2001), pp. 37–70.
+27.   O. P. Bruno and F. Reitich, ‘‘Calculation of electromag-          50.   O. P. Bruno and L. A. Kunyansky, ‘‘A fast, high-order algo-
+      netic scattering via boundary variations and analytic con-              rithm for the solution of surface scattering problems. I:
+      tinuation,’’ Appl. Comput. Electromagn. Soc. J. 11, 17–31               Basic implementation, tests and applications,’’ J. Comput.
+      (1996).                                                                 Phys. 169, 80–110 (2001).
+D. P. Nicholls and F. Reitich                                                      Vol. 21, No. 4 / April 2004 / J. Opt. Soc. Am. A   605
+
+51.   D. Colton and R. Kress, Inverse Acoustic and Electromag-               Spectral Methods in Fluid Dynamics (Springer-Verlag, New
+      netic Scattering Theory, 2nd ed. (Springer-Verlag, Berlin,             York, 1988).
+      1998).                                                           58.   A. Friedman and F. Reitich, ‘‘Symmetry-breaking bifurca-
+52.   D. P. Nicholls and F. Reitich, ‘‘Analytic continuation of              tion of analytic solutions to free boundary problems: an
+      Dirichlet–Neumann operators,’’ Numer. Math. 94, 107–146                application to a model of tumor growth,’’ Trans. Am. Math.
+      (2003).                                                                Soc. 353, 1587–1634 (2001).
+53.   A. P. Calderón, ‘‘Cauchy integrals on Lipschitz curves and      59.   J. Chandezon, D. Maystre, and G. Raoult, ‘‘A new theoreti-
+      related operators,’’ Proc. Natl. Acad. Sci. USA 75, 1324–              cal method for diffraction gratings and its numerical appli-
+      1327 (1977).                                                           cation,’’ J. Mod. Opt. 11, 235–241 (1980).
+54.   R. Coifman and Y. Meyer, ‘‘Nonlinear harmonic analysis           60.   L. Li, J. Chandezon, G. Granet, and J. P. Plumey, ‘‘Rigorous
+      and analytic dependence,’’ in Pseudodifferential Operators             and efficient grating-analysis method made easy for optical
+      and Applications (American Mathematical Society, Provi-                engineers,’’ Appl. Opt. 38, 304–313 (1999).
+      dence, R.I., 1985), pp. 71–78.                                   61.   O. A. Ladyzhenskaya and N. N. Ural’tseva, Linear and
+55.   D. P. Nicholls and F. Reitich, ‘‘A new approach to analyticity         Quasilinear Elliptic Equations (Academic, New York, 1968).
+      of Dirichlet–Neumann operators,’’ Proc. R. Soc. Edinburgh,       62.   L. C. Evans, Partial Differential Equations (American
+      Sect. A 131, 1411–1433 (2001).                                         Mathematical Society, Providence, R.I., 1998).
+56.   D. P. Nicholls and F. Reitich, ‘‘Stability of high-order         63.   P. L. Butzer and R. J. Nessel, Fourier Analysis and Approxi-
+      perturbative methods for the computation of Dirichlet–                 mation (Academic, New York, 1971).
+      Neumann operators,’’ J. Comput. Phys. 170, 276–298               64.   E. M. Stein, Singular Integrals and Differentiability Prop-
+      (2001).                                                                erties of Functions (Princeton U. Press, Princeton, N.J.,
+57.   C. Canuto, M. Y. Hussaini, A. Quarteroni, and T. A. Zang,              1970).
+

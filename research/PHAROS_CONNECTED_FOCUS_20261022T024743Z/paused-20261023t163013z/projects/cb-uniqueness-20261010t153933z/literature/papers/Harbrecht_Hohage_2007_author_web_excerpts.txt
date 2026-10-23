@@ -1,0 +1,2414 @@
+PRIMARY-SOURCE WEB EXTRACTION, saved 2026-10-23 by sub66.
+Source: https://num.math.uni-goettingen.de/hohage/obstacle3D.pdf
+This is the web tool's text extraction of an author-hosted 20-page manuscript, NOT a local PDF or the published 24-page typesetting. Requested excerpts centered at source lines 0, 400, 1210, 1480; excerpts overlap. PDF byte downloads failed (TLS / access HTML). Overbars and formula layouts are unreliable in this extraction. Do not use these characters as a verified conjugation convention.
+
+ (https://num.math.uni-goettingen.de/hohage/obstacle3D.pdf)
+citeturn20view0 [wordlim: 200] Crawled: 2 days ago; Content type: application/pdf; Number of pages: 20; Source: open({"ref_id":"https://num.math.uni-goettingen.de/hohage/obstacle3D.pdf","lineno":0}); Total lines: 1844
+L0@P0: FAST METHODS FOR THREE–DIMENSIONAL INVERSE
+L1@P0: OBSTACLE SCATTERING PROBLEMS
+L2@P0: HELMUT HARBRECHT AND THORSTEN HOHAGE
+L3@P0: Abstract. We study the inverse problem to reconstruct the shape of a three–
+L4@P0: dimensional sound–soft obstacle from measurements of scattered acoustic waves.
+L5@P0: To solve the forward problem we use a wavelet based boundary element method
+L6@P0: and prove 4th order accuracy both for the evaluation of the forward solution
+L7@P0: operator and its Fr´echet derivative. Moreover, we discuss the characterization
+L8@P0: and implementation of the adjoint of the Fr´echet derivative. For the solution of
+L9@P0: the inverse problem we use a regularized Newton method. The boundaries are
+L10@P0: represented by a class of parametrizations, which include non star–shaped domains
+L11@P0: and which are not uniquely determined by the obstacle. To prevent degeneration
+L12@P0: of the parametrizations during the Newton iteration, we introduce an additional
+L13@P0: penalty term. Numerical examples illustrate the performance of our method.
+L14@P0: 1. Introduction
+L15@P0: It is well known that the propagation of an acoustic wave in a homogeneous,
+L16@P0: isotropic, and inviscid fluid is approximately described by a velocity potential U(x, t)
+L17@P0: satisfying the wave equation Utt = c
+L18@P0: 2∆U. Here, c denotes the speed of sound, v = Ux
+L19@P0: is the velocity field, and p = −Utis the pressure. For more details on the physical
+L20@P0: background we refer the reader to the monograph [5]. If U is time harmonic, that
+L21@P0: is U(x, t) = Re
+L22@P0: u(x)e
+L23@P0: −iωt
+L24@P0: , ω > 0, in complex notation, then the complex–valued
+L25@P0: space–dependent function u satisfies the Helmholtz equation
+L26@P0: (1.1) ∆u + κ
+L27@P0: 2u = 0 in R3
+L28@P0: \ Ω.
+L29@P0: Here, Ω ⊂ R
+L30@P0: 3 describes an obstacle and κ = ω/c is the wave number. We assume
+L31@P0: that Ω is bounded, that R
+L32@P0: 3 \ Ω is simply connected and that the boundary Γ = ∂Ω
+L33@P0: is smooth. For sound–soft obstacles the pressure p vanishes on Γ, which leads to the
+L34@P0: Dirichlet boundary condition
+L35@P0: (1.2) u = 0 on Γ.
+L36@P0: We shall consider the situation that u = ui + us is composed of a known incident
+L37@P0: plane wave ui(x) = e
+L38@P0: iκd·x with direction d (kdk = 1), and a scattered wave us. The
+L39@P0-1: 12 HELMUT HARBRECHT AND THORSTEN HOHAGE
+L40@P1: scattered field satisfies the Sommerfeld radiation condition
+L41@P1: (1.3) limr→∞r
+L42@P1: 
+L43@P1: ∂us
+L44@P1: ∂r − iκus
+L45@P1: 
+L46@P1: = 0, r = kxk,
+L47@P1: which implies the asymptotic behavior
+L48@P1: (1.4) us(x) = e
+L49@P1: iκkxk
+L50@P1: kxk
+L51@P1: 
+L52@P1: u∞
+L53@P1:  x
+L54@P1: kxk
+L55@P1: 
+L56@P1: + O
+L57@P1:  1
+L58@P1: kxk
+L59@P1: 
+L60@P1: , kxk → ∞.
+L61@P1: A function which satisfies (1.1) and (1.3) is called a radiating solution to the
+L62@P1: Helmholtz equation. The function u∞ : S
+L63@P1: 2
+L64@P1: := {x : kxk = 1} → C is called the
+L65@P1: far field pattern, which is always analytic (see [5]).
+L66@P1: The direct scattering problem consists in finding us as solution to the exterior boundary value problem (1.1)–(1.3), given ui and Ω. We shall be concerned with the inverse
+L67@P1: problem to find an approximation of Ω, given ui and measurement data u
+L68@P1: δ
+L69@P1: ∞ of the
+L70@P1: exact far field pattern u∞. Here, δ denotes the noise level, which is measured in the
+L71@P1: L
+L72@P1: 2
+L73@P1: (S
+L74@P1: 2
+L75@P1: )-norm, i.e. ku
+L76@P1: δ
+L77@P1: ∞ − u∞kL2(S
+L78@P1: 2) ≤ δ.
+L79@P1: The numerical solution of two–dimensional inverse obstacle scattering problems by
+L80@P1: iterative regularization methods has been studied intensively in the literature (see
+L81@P1: e.g. [10, 15, 16, 26, 27, 29]). On the other hand, we are only aware of the paper by
+L82@P1: Farhat et al. [8] concerning three–dimensional inverse obstacle scattering problems
+L83@P1: in the resonance region. In [8] the forward problem was solved on a 24 processor
+L84@P1: machine by finite elements using domain decomposition and transparent boundary
+L85@P1: conditions on the artificial boundary of the computational domain. The number of
+L86@P1: unknowns can be significantly reduced if boundary element methods are employed,
+L87@P1: but this leads to a dense system matrix. To cope with this difficulty one may either
+L88@P1: apply multipole and panel clustering methods or wavelet based methods. Whereas
+L89@P1: in the first class of methods the system matrix is never set up, in the second class of
+L90@P1: methods the system matrix is computed with respect to a wavelet basis in which it
+L91@P1: can accurately be approximated by a sparse matrix. Computing the system matrix
+L92@P1: is comparatively expensive, but then matrix–vector multiplications can be carried
+L93@P1: out extremely fast. This is advantageous in the context of Newton–type methods
+L94@P1: where the same matrix equation has to be solved for a large number of right hand
+L95@P1: sides.
+L96@P1: A particular emphasis of this paper is on the reconstruction of non star–shaped obstacles. Therefore, we start the following section with a discussion of the parametrization of the boundaries of such obstacles. Since the parametrization of the boundary
+L97@P1: will not be unique, and some parametrizations are preferable to others from a numerical perspective, we introduce an additional penalty term in the regularized Newton
+L98@P1-2: method for finding an approximate parametrization of the true obstacle.FAST METHODS FOR 3D INVERSE OBSTACLE SCATTERING PROBLEMS 3
+L99@P2: In sections 3 and 4 we describe the wavelet based boundary element method and
+L100@P2: show that bilinear shape functions lead to 4th order accurate approximations of the
+L101@P2: forward solution operator F and its Fr´echet derivative F
+L102@P2: 0
+L103@P2: . Moreover, in section 5 we
+L104@P2: discuss the characterization and implementation of the adjoint operator F
+L105@P2: 0
+L106@P2: [·]
+L107@P2: ∗ which
+L108@P2: is needed in our implementation of the Newton method.
+L109@P2: Finally, in section 6 we present numerical examples.
+L110@P2: 2. Parametrization of the boundary and iterative regularization
+L111@P2: methods
+L112@P2: Let Γref ⊂ R
+L113@P2: 3 be a smooth closed reference surface of the same genus as Γ. (In our
+L114@P2: numerical examples in section 6 we will always choose Γref = S
+L115@P2: 2
+L116@P2: .) Then Γ can be
+L117@P2: parametrized by a smooth mapping
+L118@P2: Ψ : Γref → Γ
+L119@P2: which is one–to–one, preserves orientation, and DΨ(x) is one–to–one for all x ∈ Γref.
+L120@P2: Here DΨ(x) : Tx → TΨ(x) denotes the derivative of Ψ at x, which is a linear mapping
+L121@P2: from the tangent space of Γref at x to the tangent space of Γ at Ψ(x). A linear
+L122@P2: mapping L : Tx → TΨ(x)is called orientation–preserving if (La)×(Lb) is an outward
+L123@P2: pointing normal vector on Γ for all a, b ∈ Tx such that a×b is an outward pointing
+L124@P2: normal vector on Γref. Ψ is called orientation–preserving if DΨ(x) is orientation–
+L125@P2: preserving for all x ∈ Γref. The tangent spaces are equipped with an inner product
+L126@P2: induced by the standard inner product in R
+L127@P2: 3
+L128@P2: . If O : TΨ(x) → Tx is any orthogonal,
+L129@P2: orientation–preserving mapping, then ODΨ(x) maps Tx to itself, and we can define
+L130@P2: det(DΨ(x)) := det(ODΨ(x)). It is easy to check that this definition does not depend
+L131@P2: on the choice of O. If we choose any orthonormal bases {a, b} in Tx and {c, d} in
+L132@P2: TΨ(x) such that a×b and c×d are pointing outwards and if A ∈ R
+L133@P2: 2×2
+L134@P2: is the matrix
+L135@P2: representing DΨ(x) with respect to these bases, we have det(DΨ(x)) = det(A).
+L136@P2: With this notation, the transformation formula
+L137@P2: (2.1) Z
+L138@P2: Γ
+L139@P2: f(y) dσy =
+L140@P2: Z
+L141@P2: Γref
+L142@P2: f
+L143@P2: 
+L144@P2: Ψ(x)
+L145@P2: 
+L146@P2: det DΨ(x)
+L147@P2: 
+L148@P2: dσx
+L149@P2: holds true for any f ∈ C(Γ).
+L150@P2: Since we want to work in a Hilbert space setting, we describe the smoothness of Ψ
+L151@P2: by a Sobolev spaces X := Hs(Γref; R
+L152@P2: 3
+L153@P2: ) with s > 2. Let
+L154@P2: Xadm := (Ψ ∈ H
+L155@P2: s
+L156@P2: (Γref; R
+L157@P2: 3
+L158@P2: ) : Ψ is one–to–one , orientation–preserving,
+L159@P2: and det(DΨ(x)) 6= 0 for all x ∈ Γref )
+L160@P2: be the set of admissible parametrizations, let Y := L
+L161@P2: 2
+L162@P2: (S
+L163@P2: 2
+L164@P2: ), and define the operator
+L165@P2-3: (2.2) F : Xadm → Y, Ψ 7→ u∞,4 HELMUT HARBRECHT AND THORSTEN HOHAGE
+L166@P3: which maps a parametrization Ψ to the far field pattern u∞ corresponding to the
+L167@P3: obstacle described by Ψ. Thus, the inverse scattering problem can be formulated as
+L168@P3: an operator equation
+L169@P3: (2.3) F(Ψ) = u
+L170@P3: δ
+L171@P3: ∞.
+L172@P3: The special case that the obstacle is star–shaped with respect to a known point
+L173@P3: (w.l.o.g. the origin) has been studied intensively in the literature (see [10, 16, 26,
+L174@P3: 27, 29]). In this case it is natural to choose Ψ in the form
+L175@P3: (2.4) Ψ(x) = r(x)x, x ∈ Γref = S
+L176@P3: 2
+L177@P3: with a positive scalar function r and define the operator
+L178@P3: (2.5) Fstar : X˜
+L179@P3: adm → Y, r 7→ u∞
+L180@P3: on the domain X˜
+L181@P3: adm := {r ∈ Hs
+L182@P3: (S
+L183@P3: 2
+L184@P3: ; R) : r > 0}.
+L185@P3: Whereas the function r in (2.4) is uniquely determined by the obstacle, the parametrization of a surface Γ by elements of Xadm is not unique. In fact, if Φ ∈ Xadm is any
+L186@P3: smooth bijective mapping on Γref, then Ψ ◦ Φ is another admissible parametrization
+L187@P3: of Γ. Therefore, F is not one–to–one even if Γ is uniquely determined by u∞. We
+L188@P3: will further discuss this problem below.
+L189@P3: It can be shown that the operator F is Fr´echet differentiable and that the derivative
+L190@P3: can be characterized by a boundary value problem (see Kirsch [24]). More precisely,
+L191@P3: for Ψ ∈ Xadm and V ∈ Hs(Γref; R
+L192@P3: 3
+L193@P3: ) the derivative of F at Ψ in direction V is given
+L194@P3: by
+L195@P3: (2.6) F
+L196@P3: 0
+L197@P3: [Ψ](V) = u
+L198@P3: 0
+L199@P3: V,∞
+L200@P3: where u
+L201@P3: 0
+L202@P3: V,∞ is the far field pattern of a solution u
+L203@P3: 0
+L204@P3: V to the Helmholtz equation (1.1),
+L205@P3: which satisfies the Sommerfeld radiation condition (1.3) and the boundary condition
+L206@P3: (2.7) u
+L207@P3: 0
+L208@P3: V = −(V · n)
+L209@P3: ∂u
+L210@P3: ∂n
+L211@P3: on Γ.
+L212@P3: Here and in the sequel, n(x) denotes the outward normal vector on Ω at x ∈ Γ.
+L213@P3: One of the most attractive methods for the solution of nonlinear ill–posed operator
+L214@P3: equations is the iteratively regularized Gauss–Newton method. The nth step of this
+L215@P3: method consists in computing an update Vn = Ψn+1 − Ψn by solving the quadratic
+L216@P3: minimization problem
+L217@P3: (2.8)
+L218@P3: 
+L219@P3: 
+L220@P3: 
+L221@P3: F
+L222@P3: 0
+L223@P3: [Ψn]V + F(Ψn) − u
+L224@P3: δ
+L225@P3: ∞
+L226@P3: 
+L227@P3: 
+L228@P3: 
+L229@P3: 
+L230@P3: 2
+L231@P3: Y
+L232@P3: + αn kV + Ψn − Ψ0k
+L233@P3: 2
+L234@P3: X = min!, V ∈ H
+L235@P3: s
+L236@P3: (Γref; R
+L237@P3: 3
+L238@P3: )
+L239@P3: with regularization parameters αn which can be chosen of the form αn = α0q
+L240@P3: n
+L241@P3: ,
+L242@P3: q ∈ (0, 1). More precisely, we used q = 2/3 and chose α0 such that kF
+L243@P3: 0
+L244@P3-4: [Ψ0]V0 +FAST METHODS FOR 3D INVERSE OBSTACLE SCATTERING PROBLEMS 5
+L245@P4: F(Ψ0) − u
+L246@P4: δ
+L247@P4: ∞kY ≈ 0.8kF(Ψ0) − u
+L248@P4: δ
+L249@P4: ∞kY . The convergence of the IRGNM was analyzed
+L250@P4: by Bakushinskii [1], Blaschke/Kaltenbacher, Neubauer & Scherzer [2], and Hohage
+L251@P4: [16]. This analysis (see also the recent monograph [20]) also includes the case that
+L252@P4: F is not one–to–one. In this case the sequence (Ψn) converges to a solution with
+L253@P4: minimal distance to Ψ0.
+L254@P4: In our problem not all parametrizations of a given boundary are equally well suited in
+L255@P4: a Newton iteration. The derivative DΦ(x) should not only be non–singular for all x ∈
+L256@P4: Γref, but the inverse [DΦ(x)]−1should also be of reasonable size. This is advantageous
+L257@P4: for the solution of the forward problem by boundary element methods, and it reduces
+L258@P4: the danger of getting an inadmissible parametrization in the following Newton steps.
+L259@P4: If kDΦ(x0)k is small for some x0 ∈ Γref, then there exists a small perturbation V of
+L260@P4: Φ such that Φ + V describes a self–penetrating and hence inadmissable surface near
+L261@P4: x0. We typically observed this type of self–penetrations already after a few Newton
+L262@P4: iterations.
+L263@P4: Therefore, we introduce a mapping G : Xadm → Z with values in a Hilbert space
+L264@P4: Z such that kG(Ψ)kZ is small for desirable parametrizations and include this as an
+L265@P4: additional penalty term in the Newton iteration:
+L266@P4: (2.9)
+L267@P4: 
+L268@P4: 
+L269@P4: 
+L270@P4: F
+L271@P4: 0
+L272@P4: [Ψn]V + F(Ψn) − u
+L273@P4: δ
+L274@P4: ∞
+L275@P4: 
+L276@P4: 
+L277@P4: 
+L278@P4: 
+L279@P4: 2
+L280@P4: Y
+L281@P4: +αn kG
+L282@P4: 0
+L283@P4: [Ψn]V + G(Ψn)k
+L284@P4: 2
+L285@P4: Z+αn kV + Ψn − Ψ0k
+L286@P4: 2
+L287@P4: X = min!
+L288@P4: To define a possible choice of G, we identify DΨ(x) : Tx → TΨ(x) with its 3 × 2
+L289@P4: matrix representation using a fixed choice of orthonormal bases of the tangent spaces
+L290@P4: Tx, x ∈ Γref and the embedding of TΨ(x)in R
+L291@P4: 3
+L292@P4: . Moreover, we denote by DΨ(x)
+L293@P4: † =
+L294@P4: (DΨ(x)
+L295@P4: ∗DΨ(x))−1DΨ(x)∗
+L296@P4: the Moore–Penrose inverse of DΨ(x) and define the inner
+L297@P4: product (A : B) := Pm
+L298@P4: j=1
+L299@P4: Pn
+L300@P4: k=1 ajkbjk of m × n matrices A = (ajk) and B = (bjk)
+L301@P4: corresponding to the Frobenius norm kAkF = (A : A)
+L302@P4: 1/2
+L303@P4: . Moreover we define the
+L304@P4: Hilbert space Z := L
+L305@P4: 2
+L306@P4: (Γref; R
+L307@P4: 3×2
+L308@P4: ) of square integrable (3×2)-matrix valued functions
+L309@P4: on Γref with inner product
+L310@P4: hA, BiZ:= Z
+L311@P4: Γref
+L312@P4: A(x) : B(x) dσx,
+L313@P4: and the operator G : Xadm → Z by
+L314@P4: (2.10) G(Ψ)(x) := DΨ(x)
+L315@P4: †
+L316@P4: , x ∈ Γref.
+L317@P4: For our problem, it would be computationally very expensive to compute and invert
+L318@P4: the matrix for F
+L319@P4: 0
+L320@P4: [Ψn]. Instead, we solve the minimization problem (2.9) iteratively
+L321@P4: by the conjugate gradient method. In [17] a preconditioning technique was developed
+L322@P4: for CG iteration applied to (2.8), which keeps F
+L323@P4: 0
+L324@P4-5: [Ψm] fixed for a number of Newton6 HELMUT HARBRECHT AND THORSTEN HOHAGE
+L325@P5: steps (m ≤ n). To apply the same technique to (2.9) we use the modified problems
+L326@P5: 
+L327@P5: 
+L328@P5: 
+L329@P5: F
+L330@P5: 0
+L331@P5: [Ψm]V + F(Ψn) − u
+L332@P5: δ
+L333@P5: ∞
+L334@P5: 
+L335@P5: 
+L336@P5: 
+L337@P5: 
+L338@P5: 2
+L339@P5: Y
+L340@P5: +αm kG
+L341@P5: 0
+L342@P5: [Ψm]V + G(Ψn)k
+L343@P5: 2
+L344@P5: Z+αn kV + Ψn − Ψ0k
+L345@P5: 2
+L346@P5: X = min!
+L347@P5: or equivalently
+L348@P5: (2.11)
+L349@P5: 
+L350@P5: 
+L351@P5: 
+L352@P5: 
+L353@P5: 
+L354@P5: 
+L355@P5: 
+L356@P5: 
+L357@P5: 
+L358@P5: 
+L359@P5: 
+L360@P5: 
+L361@P5: 
+L362@P5: 
+L363@P5: 
+L364@P5: 
+L365@P5: 
+L366@P5: F
+L367@P5: 0
+L368@P5: [Ψm]
+L369@P5: √
+L370@P5: αmG0[Ψm]
+L371@P5: √
+L372@P5: αnI
+L373@P5: 
+L374@P5: 
+L375@P5: 
+L376@P5: V −
+L377@P5: 
+L378@P5: 
+L379@P5: 
+L380@P5: u
+L381@P5: δ
+L382@P5: ∞ − F(Ψn)
+L383@P5: −
+L384@P5: √
+L385@P5: αmG(Ψn)
+L386@P5: √
+L387@P5: αn(Ψ0 − Ψn)
+L388@P5: 
+L389@P5: 
+L390@P5: 
+L391@P5: 
+L392@P5: 
+L393@P5: 
+L394@P5: 
+L395@P5: 
+L396@P5: 
+L397@P5: 
+L398@P5: 
+L399@P5: 
+L400@P5: 
+L401@P5: 
+L402@P5: 
+L403@P5: 
+L404@P5: 
+L405@P5: 2
+L406@P5: Y ×Z×X
+L407@P5: = min!
+L408@P5: Let us introduce the notation Am for the operator (F
+L409@P5: 0
+L410@P5: [Ψm],
+L411@P5: √
+L412@P5: αmG0[Ψm])T: X →
+L413@P5: Y × Z. In the mth Newton step (n = m) we apply the CG method to the normal
+L414@P5: equation corresponding to (2.11), i.e. to invert the operator A∗
+L415@P5: mAm + αmI. Memorizing all quantities computed in the CG method, we can then apply the Lanczos
+L416@P5: algorithm to obtain good approximations to the largest eigenvalues and eigenvectors
+L417@P5: of A∗
+L418@P5: mAm+αmI. These quantities are used in the following Newton steps to construct
+L419@P5: a preconditioner which shifts the largest eigenvalues of the matrix A∗
+L420@P5: mAm + αnI to
+L421@P5: the cluster at αn. Therefore, the condition number of the preconditioned system is
+L422@P5: small, and only a few preconditioned CG steps are required to solve it. For details
+L423@P5: we refer to [17].
+L424@P5: 3. Boundary Integral Equations
+L425@P5: In this section we review boundary integral equations both for solving the forward
+L426@P5: scattering problem and for evaluating domain derivatives using a combination of a
+L427@P5: Green’s and a potential ansatz (see [26]). In the following
+L428@P5: E(x, y) = e
+L429@P5: iκkx−yk
+L430@P5: 4πkx − yk
+L431@P5: denotes the fundamental solution to the Helmholtz equation. Adding Green’s representation formula for us and Green’s Second Theorem in Ω for E(x, ·) and ui
+L432@P5: , it can
+L433@P5: be shown that the total field u = ui + us for Dirichlet boundary conditions satisfies
+L434@P5: (3.1) u(x) + Z
+L435@P5: Γ
+L436@P5: ∂u(y)
+L437@P5: ∂n
+L438@P5: E(x, y) dσy = ui(x), x ∈ R
+L439@P5: 3
+L440@P5: \ Ω.
+L441@P5: We introduce the acoustic single layer potential potential operator S, its normal
+L442@P5: derivative D0, and the double layer potential operator D by
+L443@P5: (Sρ)(x) := Z
+L444@P5: Γ
+L445@P5: E(x, y)ρ(y) dσy, x ∈ Γ,
+L446@P5: (D
+L447@P5: 0
+L448@P5: ρ)(x) := Z
+L449@P5: Γ
+L450@P5: ∂E(x, y)
+L451@P5: ∂n(x)
+L452@P5: ρ(y) dσy, x ∈ Γ,
+L453@P5: (Dρ)(x) := Z
+L454@P5: Γ
+L455@P5: ∂E(x, y)
+L456@P5: ∂n(y)
+L457@P5-6: ρ(y) dσy, x ∈ Γ.FAST METHODS FOR 3D INVERSE OBSTACLE SCATTERING PROBLEMS 7
+L458@P6: Throughout this paper these integral operators will be considered as operators from
+L459@P6: L
+L460@P6: 2
+L461@P6: (Γ) to L
+L462@P6: 2
+L463@P6: (Γ). For jump relations for densities ρ ∈ L
+L464@P6: 2
+L465@P6: (Γ) we refer to [21]. Letting
+L466@P6: x tend to Γ in (3.1) and taking the normal derivative, it can be shown that the
+L467@P6: Neumann data ∂u/∂n of the total field satisfy the integral equation
+L468@P6: (3.2) 
+L469@P6: 1
+L470@P6: 2
+L471@P6: I + D
+L472@P6: 0 − iηS
+L473@P6: 
+L474@P6: ∂u
+L475@P6: ∂n
+L476@P6: =
+L477@P6: ∂ui
+L478@P6: ∂n
+L479@P6: − iηui on Γ,
+L480@P6: for any η ≥ 0. The term involving η has been introduced to ensure unique solvability
+L481@P6: of the integral equation (3.2). In accordance with Kress [25] and Giebermann [9] we
+L482@P6: choose η = κ/2 to obtain a small condition number of the operator on the left hand
+L483@P6: side. Letting x tend to ∞ in (3.1) we obtain the following formula for the far field
+L484@P6: pattern of the scattered field:
+L485@P6: (3.3) u∞(xˆ) = −
+L486@P6: 1
+L487@P6: 4π
+L488@P6: Z
+L489@P6: Γ
+L490@P6: e
+L491@P6: −iκxˆ·y
+L492@P6: ∂u
+L493@P6: ∂n
+L494@P6: (y) dσy, xˆ ∈ S
+L495@P6: 2
+L496@P6: To compute the derivate u
+L497@P6: 0
+L498@P6: V of the scattered field, we make the ansatz
+L499@P6: (3.4) u
+L500@P6: 0
+L501@P6: V(x) = Z
+L502@P6: Γ
+L503@P6: 
+L504@P6: ∂E(x, y)
+L505@P6: ∂n(y)
+L506@P6: − iηE(x, y)
+L507@P6: 
+L508@P6: ρ(y) dσy x ∈ R
+L509@P6: 3
+L510@P6: \ Ω.
+L511@P6: Using the boundary condition (2.7) and the jump relations, this leads to the boundary integral equation
+L512@P6: (3.5) 
+L513@P6: 1
+L514@P6: 2
+L515@P6: I + D − iηSρ = −(V · n)
+L516@P6: ∂u
+L517@P6: ∂n
+L518@P6: on Γ.
+L519@P6: The advantage of this ansatz is that the operator on the left hand side of this
+L520@P6: equation is the transposed of the operator in (3.2), and the right hand side can
+L521@P6: easily be computed using the solution of (3.2). A formula for the far field pattern of
+L522@P6: u
+L523@P6: 0
+L524@P6: V is obtained by letting kxk tend to ∞ in (3.4):
+L525@P6: (3.6) u
+
+
+===== NEXT REQUESTED EXCERPT =====
+
+ (https://num.math.uni-goettingen.de/hohage/obstacle3D.pdf)
+citeturn21view0 [wordlim: 200] Crawled: 2 days ago; Content type: application/pdf; Number of pages: 20; Source: open({"ref_id":"https://num.math.uni-goettingen.de/hohage/obstacle3D.pdf","lineno":400}); Total lines: 1844
+L175@P3: (2.4) Ψ(x) = r(x)x, x ∈ Γref = S
+L176@P3: 2
+L177@P3: with a positive scalar function r and define the operator
+L178@P3: (2.5) Fstar : X˜
+L179@P3: adm → Y, r 7→ u∞
+L180@P3: on the domain X˜
+L181@P3: adm := {r ∈ Hs
+L182@P3: (S
+L183@P3: 2
+L184@P3: ; R) : r > 0}.
+L185@P3: Whereas the function r in (2.4) is uniquely determined by the obstacle, the parametrization of a surface Γ by elements of Xadm is not unique. In fact, if Φ ∈ Xadm is any
+L186@P3: smooth bijective mapping on Γref, then Ψ ◦ Φ is another admissible parametrization
+L187@P3: of Γ. Therefore, F is not one–to–one even if Γ is uniquely determined by u∞. We
+L188@P3: will further discuss this problem below.
+L189@P3: It can be shown that the operator F is Fr´echet differentiable and that the derivative
+L190@P3: can be characterized by a boundary value problem (see Kirsch [24]). More precisely,
+L191@P3: for Ψ ∈ Xadm and V ∈ Hs(Γref; R
+L192@P3: 3
+L193@P3: ) the derivative of F at Ψ in direction V is given
+L194@P3: by
+L195@P3: (2.6) F
+L196@P3: 0
+L197@P3: [Ψ](V) = u
+L198@P3: 0
+L199@P3: V,∞
+L200@P3: where u
+L201@P3: 0
+L202@P3: V,∞ is the far field pattern of a solution u
+L203@P3: 0
+L204@P3: V to the Helmholtz equation (1.1),
+L205@P3: which satisfies the Sommerfeld radiation condition (1.3) and the boundary condition
+L206@P3: (2.7) u
+L207@P3: 0
+L208@P3: V = −(V · n)
+L209@P3: ∂u
+L210@P3: ∂n
+L211@P3: on Γ.
+L212@P3: Here and in the sequel, n(x) denotes the outward normal vector on Ω at x ∈ Γ.
+L213@P3: One of the most attractive methods for the solution of nonlinear ill–posed operator
+L214@P3: equations is the iteratively regularized Gauss–Newton method. The nth step of this
+L215@P3: method consists in computing an update Vn = Ψn+1 − Ψn by solving the quadratic
+L216@P3: minimization problem
+L217@P3: (2.8)
+L218@P3: 
+L219@P3: 
+L220@P3: 
+L221@P3: F
+L222@P3: 0
+L223@P3: [Ψn]V + F(Ψn) − u
+L224@P3: δ
+L225@P3: ∞
+L226@P3: 
+L227@P3: 
+L228@P3: 
+L229@P3: 
+L230@P3: 2
+L231@P3: Y
+L232@P3: + αn kV + Ψn − Ψ0k
+L233@P3: 2
+L234@P3: X = min!, V ∈ H
+L235@P3: s
+L236@P3: (Γref; R
+L237@P3: 3
+L238@P3: )
+L239@P3: with regularization parameters αn which can be chosen of the form αn = α0q
+L240@P3: n
+L241@P3: ,
+L242@P3: q ∈ (0, 1). More precisely, we used q = 2/3 and chose α0 such that kF
+L243@P3: 0
+L244@P3-4: [Ψ0]V0 +FAST METHODS FOR 3D INVERSE OBSTACLE SCATTERING PROBLEMS 5
+L245@P4: F(Ψ0) − u
+L246@P4: δ
+L247@P4: ∞kY ≈ 0.8kF(Ψ0) − u
+L248@P4: δ
+L249@P4: ∞kY . The convergence of the IRGNM was analyzed
+L250@P4: by Bakushinskii [1], Blaschke/Kaltenbacher, Neubauer & Scherzer [2], and Hohage
+L251@P4: [16]. This analysis (see also the recent monograph [20]) also includes the case that
+L252@P4: F is not one–to–one. In this case the sequence (Ψn) converges to a solution with
+L253@P4: minimal distance to Ψ0.
+L254@P4: In our problem not all parametrizations of a given boundary are equally well suited in
+L255@P4: a Newton iteration. The derivative DΦ(x) should not only be non–singular for all x ∈
+L256@P4: Γref, but the inverse [DΦ(x)]−1should also be of reasonable size. This is advantageous
+L257@P4: for the solution of the forward problem by boundary element methods, and it reduces
+L258@P4: the danger of getting an inadmissible parametrization in the following Newton steps.
+L259@P4: If kDΦ(x0)k is small for some x0 ∈ Γref, then there exists a small perturbation V of
+L260@P4: Φ such that Φ + V describes a self–penetrating and hence inadmissable surface near
+L261@P4: x0. We typically observed this type of self–penetrations already after a few Newton
+L262@P4: iterations.
+L263@P4: Therefore, we introduce a mapping G : Xadm → Z with values in a Hilbert space
+L264@P4: Z such that kG(Ψ)kZ is small for desirable parametrizations and include this as an
+L265@P4: additional penalty term in the Newton iteration:
+L266@P4: (2.9)
+L267@P4: 
+L268@P4: 
+L269@P4: 
+L270@P4: F
+L271@P4: 0
+L272@P4: [Ψn]V + F(Ψn) − u
+L273@P4: δ
+L274@P4: ∞
+L275@P4: 
+L276@P4: 
+L277@P4: 
+L278@P4: 
+L279@P4: 2
+L280@P4: Y
+L281@P4: +αn kG
+L282@P4: 0
+L283@P4: [Ψn]V + G(Ψn)k
+L284@P4: 2
+L285@P4: Z+αn kV + Ψn − Ψ0k
+L286@P4: 2
+L287@P4: X = min!
+L288@P4: To define a possible choice of G, we identify DΨ(x) : Tx → TΨ(x) with its 3 × 2
+L289@P4: matrix representation using a fixed choice of orthonormal bases of the tangent spaces
+L290@P4: Tx, x ∈ Γref and the embedding of TΨ(x)in R
+L291@P4: 3
+L292@P4: . Moreover, we denote by DΨ(x)
+L293@P4: † =
+L294@P4: (DΨ(x)
+L295@P4: ∗DΨ(x))−1DΨ(x)∗
+L296@P4: the Moore–Penrose inverse of DΨ(x) and define the inner
+L297@P4: product (A : B) := Pm
+L298@P4: j=1
+L299@P4: Pn
+L300@P4: k=1 ajkbjk of m × n matrices A = (ajk) and B = (bjk)
+L301@P4: corresponding to the Frobenius norm kAkF = (A : A)
+L302@P4: 1/2
+L303@P4: . Moreover we define the
+L304@P4: Hilbert space Z := L
+L305@P4: 2
+L306@P4: (Γref; R
+L307@P4: 3×2
+L308@P4: ) of square integrable (3×2)-matrix valued functions
+L309@P4: on Γref with inner product
+L310@P4: hA, BiZ:= Z
+L311@P4: Γref
+L312@P4: A(x) : B(x) dσx,
+L313@P4: and the operator G : Xadm → Z by
+L314@P4: (2.10) G(Ψ)(x) := DΨ(x)
+L315@P4: †
+L316@P4: , x ∈ Γref.
+L317@P4: For our problem, it would be computationally very expensive to compute and invert
+L318@P4: the matrix for F
+L319@P4: 0
+L320@P4: [Ψn]. Instead, we solve the minimization problem (2.9) iteratively
+L321@P4: by the conjugate gradient method. In [17] a preconditioning technique was developed
+L322@P4: for CG iteration applied to (2.8), which keeps F
+L323@P4: 0
+L324@P4-5: [Ψm] fixed for a number of Newton6 HELMUT HARBRECHT AND THORSTEN HOHAGE
+L325@P5: steps (m ≤ n). To apply the same technique to (2.9) we use the modified problems
+L326@P5: 
+L327@P5: 
+L328@P5: 
+L329@P5: F
+L330@P5: 0
+L331@P5: [Ψm]V + F(Ψn) − u
+L332@P5: δ
+L333@P5: ∞
+L334@P5: 
+L335@P5: 
+L336@P5: 
+L337@P5: 
+L338@P5: 2
+L339@P5: Y
+L340@P5: +αm kG
+L341@P5: 0
+L342@P5: [Ψm]V + G(Ψn)k
+L343@P5: 2
+L344@P5: Z+αn kV + Ψn − Ψ0k
+L345@P5: 2
+L346@P5: X = min!
+L347@P5: or equivalently
+L348@P5: (2.11)
+L349@P5: 
+L350@P5: 
+L351@P5: 
+L352@P5: 
+L353@P5: 
+L354@P5: 
+L355@P5: 
+L356@P5: 
+L357@P5: 
+L358@P5: 
+L359@P5: 
+L360@P5: 
+L361@P5: 
+L362@P5: 
+L363@P5: 
+L364@P5: 
+L365@P5: 
+L366@P5: F
+L367@P5: 0
+L368@P5: [Ψm]
+L369@P5: √
+L370@P5: αmG0[Ψm]
+L371@P5: √
+L372@P5: αnI
+L373@P5: 
+L374@P5: 
+L375@P5: 
+L376@P5: V −
+L377@P5: 
+L378@P5: 
+L379@P5: 
+L380@P5: u
+L381@P5: δ
+L382@P5: ∞ − F(Ψn)
+L383@P5: −
+L384@P5: √
+L385@P5: αmG(Ψn)
+L386@P5: √
+L387@P5: αn(Ψ0 − Ψn)
+L388@P5: 
+L389@P5: 
+L390@P5: 
+L391@P5: 
+L392@P5: 
+L393@P5: 
+L394@P5: 
+L395@P5: 
+L396@P5: 
+L397@P5: 
+L398@P5: 
+L399@P5: 
+L400@P5: 
+L401@P5: 
+L402@P5: 
+L403@P5: 
+L404@P5: 
+L405@P5: 2
+L406@P5: Y ×Z×X
+L407@P5: = min!
+L408@P5: Let us introduce the notation Am for the operator (F
+L409@P5: 0
+L410@P5: [Ψm],
+L411@P5: √
+L412@P5: αmG0[Ψm])T: X →
+L413@P5: Y × Z. In the mth Newton step (n = m) we apply the CG method to the normal
+L414@P5: equation corresponding to (2.11), i.e. to invert the operator A∗
+L415@P5: mAm + αmI. Memorizing all quantities computed in the CG method, we can then apply the Lanczos
+L416@P5: algorithm to obtain good approximations to the largest eigenvalues and eigenvectors
+L417@P5: of A∗
+L418@P5: mAm+αmI. These quantities are used in the following Newton steps to construct
+L419@P5: a preconditioner which shifts the largest eigenvalues of the matrix A∗
+L420@P5: mAm + αnI to
+L421@P5: the cluster at αn. Therefore, the condition number of the preconditioned system is
+L422@P5: small, and only a few preconditioned CG steps are required to solve it. For details
+L423@P5: we refer to [17].
+L424@P5: 3. Boundary Integral Equations
+L425@P5: In this section we review boundary integral equations both for solving the forward
+L426@P5: scattering problem and for evaluating domain derivatives using a combination of a
+L427@P5: Green’s and a potential ansatz (see [26]). In the following
+L428@P5: E(x, y) = e
+L429@P5: iκkx−yk
+L430@P5: 4πkx − yk
+L431@P5: denotes the fundamental solution to the Helmholtz equation. Adding Green’s representation formula for us and Green’s Second Theorem in Ω for E(x, ·) and ui
+L432@P5: , it can
+L433@P5: be shown that the total field u = ui + us for Dirichlet boundary conditions satisfies
+L434@P5: (3.1) u(x) + Z
+L435@P5: Γ
+L436@P5: ∂u(y)
+L437@P5: ∂n
+L438@P5: E(x, y) dσy = ui(x), x ∈ R
+L439@P5: 3
+L440@P5: \ Ω.
+L441@P5: We introduce the acoustic single layer potential potential operator S, its normal
+L442@P5: derivative D0, and the double layer potential operator D by
+L443@P5: (Sρ)(x) := Z
+L444@P5: Γ
+L445@P5: E(x, y)ρ(y) dσy, x ∈ Γ,
+L446@P5: (D
+L447@P5: 0
+L448@P5: ρ)(x) := Z
+L449@P5: Γ
+L450@P5: ∂E(x, y)
+L451@P5: ∂n(x)
+L452@P5: ρ(y) dσy, x ∈ Γ,
+L453@P5: (Dρ)(x) := Z
+L454@P5: Γ
+L455@P5: ∂E(x, y)
+L456@P5: ∂n(y)
+L457@P5-6: ρ(y) dσy, x ∈ Γ.FAST METHODS FOR 3D INVERSE OBSTACLE SCATTERING PROBLEMS 7
+L458@P6: Throughout this paper these integral operators will be considered as operators from
+L459@P6: L
+L460@P6: 2
+L461@P6: (Γ) to L
+L462@P6: 2
+L463@P6: (Γ). For jump relations for densities ρ ∈ L
+L464@P6: 2
+L465@P6: (Γ) we refer to [21]. Letting
+L466@P6: x tend to Γ in (3.1) and taking the normal derivative, it can be shown that the
+L467@P6: Neumann data ∂u/∂n of the total field satisfy the integral equation
+L468@P6: (3.2) 
+L469@P6: 1
+L470@P6: 2
+L471@P6: I + D
+L472@P6: 0 − iηS
+L473@P6: 
+L474@P6: ∂u
+L475@P6: ∂n
+L476@P6: =
+L477@P6: ∂ui
+L478@P6: ∂n
+L479@P6: − iηui on Γ,
+L480@P6: for any η ≥ 0. The term involving η has been introduced to ensure unique solvability
+L481@P6: of the integral equation (3.2). In accordance with Kress [25] and Giebermann [9] we
+L482@P6: choose η = κ/2 to obtain a small condition number of the operator on the left hand
+L483@P6: side. Letting x tend to ∞ in (3.1) we obtain the following formula for the far field
+L484@P6: pattern of the scattered field:
+L485@P6: (3.3) u∞(xˆ) = −
+L486@P6: 1
+L487@P6: 4π
+L488@P6: Z
+L489@P6: Γ
+L490@P6: e
+L491@P6: −iκxˆ·y
+L492@P6: ∂u
+L493@P6: ∂n
+L494@P6: (y) dσy, xˆ ∈ S
+L495@P6: 2
+L496@P6: To compute the derivate u
+L497@P6: 0
+L498@P6: V of the scattered field, we make the ansatz
+L499@P6: (3.4) u
+L500@P6: 0
+L501@P6: V(x) = Z
+L502@P6: Γ
+L503@P6: 
+L504@P6: ∂E(x, y)
+L505@P6: ∂n(y)
+L506@P6: − iηE(x, y)
+L507@P6: 
+L508@P6: ρ(y) dσy x ∈ R
+L509@P6: 3
+L510@P6: \ Ω.
+L511@P6: Using the boundary condition (2.7) and the jump relations, this leads to the boundary integral equation
+L512@P6: (3.5) 
+L513@P6: 1
+L514@P6: 2
+L515@P6: I + D − iηSρ = −(V · n)
+L516@P6: ∂u
+L517@P6: ∂n
+L518@P6: on Γ.
+L519@P6: The advantage of this ansatz is that the operator on the left hand side of this
+L520@P6: equation is the transposed of the operator in (3.2), and the right hand side can
+L521@P6: easily be computed using the solution of (3.2). A formula for the far field pattern of
+L522@P6: u
+L523@P6: 0
+L524@P6: V is obtained by letting kxk tend to ∞ in (3.4):
+L525@P6: (3.6) u
+L526@P6: 0
+L527@P6: ∞,V(xˆ) = 1
+L528@P6: 4π
+L529@P6: Z
+L530@P6: Γ
+L531@P6: e
+L532@P6: −iκxˆ·y
+L533@P6: (−iκ(n(y) · xˆ) − iη) ρ(y) dσy, xˆ ∈ S
+L534@P6: 2
+L535@P6: .
+L536@P6: 4. Wavelet based boundary element methods
+L537@P6: We will assume that the boundary manifold Γ is given as a parametric surface
+L538@P6: consisting of smooth patches. More precisely, let  := [0, 1]2 denote the unit square.
+L539@P6: The manifold Γ ⊂ R
+L540@P6: 3
+L541@P6: is partitioned into a finite number of patches
+L542@P6: (4.1) Γ = [
+L543@P6: M
+L544@P6: i=1
+L545@P6: Γi, Γi = γi(), i = 1, 2, . . . , M,
+L546@P6: where each γi:  → Γi defines a diffeomorphism of  onto Γi. The intersection
+L547@P6: Γi ∩Γi
+L548@P6: 0, i 6= i
+L549@P6: 0
+L550@P6: , of the patches Γi and Γi
+L551@P6: 0 is assumed to be either ∅ or a common edge
+L552@P6-7: or vertex.8 HELMUT HARBRECHT AND THORSTEN HOHAGE
+L553@P7: Obviously, it suffices to construct such a parametrization of the reference manifold
+L554@P7: Γref. For the unit sphere Γref = S
+L555@P7: 2
+L556@P7: this can be done as follows: The surface of the
+L557@P7: cube [−0.5, 0.5]3consists of six patches. Each point x ∈ ∂([−0.5, 0.5]3) can be lifted
+L558@P7: onto the boundary Γ via the operation
+L559@P7: (4.2) y(x) = Ψ x
+L560@P7: kxk
+L561@P7: 
+L562@P7: .
+L563@P7: That way, the surface Γ is subdivided into M = 6 patches. This subdivision of
+L564@P7: the reconstructed surfaces is illustrated in Fig. 3 together with further uniform
+L565@P7: subdivisions of the 6 patches. The parametric representations γi: Γi → Γ can
+L566@P7: easily be derived from (4.2). Note that the surface of the cube itself cannot serve as
+L567@P7: reference manifold Γref since it is not smooth.
+L568@P7: We shall be concerned with the wavelet Galerkin scheme for solving the given boundary integral equations (3.2) and (3.5). We consider the Fredholm integral equation
+L569@P7: of second kind
+L570@P7: (4.3) Au(x) = u(x) + Z
+L571@P7: Γ
+L572@P7: k(x, y)u(y) dσy = f(x), x ∈ Γ,
+L573@P7: with A : L
+L574@P7: 2
+L575@P7: (Γ) → L
+L576@P7: 2
+L577@P7: (Γ). The crucial ingredient in wavelet methods is a hierarchy of
+L578@P7: trial spaces Vj ⊆ Vj+1 ⊆ L
+L579@P7: 2
+L580@P7: (Γ). Such spaces can be constructed using the parametric
+L581@P7: representation described above.
+L582@P7: We introduce a mesh of level j on the unit square by dyadic subdivisions of depth
+L583@P7: j into 4jsquares. On this mesh we consider piecewise bilinear nodal basis functions
+L584@P7: {φ
+L585@P7: 
+L586@P7: j,k : k ∈ 4
+L587@P7: j }, where 4j denotes a suitable index set satisfying |4j
+L588@P7: | = (2j + 1)2.
+L589@P7: We define the set of basis functions on the surface Γ via parametrization
+L590@P7: φi,j,k(x) :=
+L591@P7: 
+L592@P7: 
+L593@P7: 
+L594@P7: φ
+L595@P7: 
+L596@P7: j,k
+L597@P7: s), x = γi(s) ∈ Γi,
+L598@P7: 0, elsewhere,
+L599@P7: where i = 1, 2, . . . , M. Then, the trial spaces
+L600@P7: Vj:= span{φi,j,k : (i, k) ∈ 4j},
+L601@P7: where 4j:= {(i, k) : i = 1, . . . , M, k ∈ 4
+L602@P7: j }, are nested with respect to j.
+L603@P7: The Galerkin formulation of (4.3) reads: find uj ∈ Vj such that
+L604@P7: hAuj, vj i = hf, vj i for all vj ∈ Vj.
+L605@P7: Equivalently, considering any (stable) basis {ξi,j,k : (i, k) ∈ 4j} of Vj and making
+L606@P7: the ansatz uj =
+L607@P7: P
+L608@P7: (i,k)∈4j
+L609@P7: [u
+L610@P7: ξ
+L611@P7: j
+L612@P7: ](i,k)ξi,j,k, we seek the vector uj ∈ R
+L613@P7: |4j |
+L614@P7: solving the
+L615@P7: linear system of equations
+L616@P7: (4.4) A
+L617@P7: ξ
+L618@P7: ju
+L619@P7: ξ
+L620@P7: j = f
+L621@P7: ξ
+L622@P7: j
+L623@P7-8: ,FAST METHODS FOR 3D INVERSE OBSTACLE SCATTERING PROBLEMS 9
+L624@P8: where the system matrix respective the load vector are given by
+L625@P8: (4.5) A
+L626@P8: ξ
+L627@P8: j
+L628@P8: 
+L629@P8: (i,k),(i
+L630@P8: 0
+L631@P8: ,k0)
+L632@P8: = (Aξi
+L633@P8: 0
+L634@P8: ,j,k0, ξi,j,k)L2(Γ),
+L635@P8: 
+L636@P8: f
+L637@P8: ξ
+L638@P8: j
+L639@P8: 
+L640@P8: i,k = (f, ξi,j,k)L2(Γ).
+L641@P8: Using the single scale bases {φi,j,k : (i, k) ∈ 4j} we obtain the traditional boundary
+L642@P8: element method. Then, the system matrix A
+L643@P8: φ
+L644@P8: j
+L645@P8: is densely populated and we end up
+L646@P8: with an at least quadratic complexity for computing the approximate solution of
+L647@P8: (4.4), i.e., the computational work scales like O(|4j|
+L648@P8: 2
+L649@P8: ) = O(16j).
+L650@P8: We employ instead appropriate biorthogonal spline wavelets {ψi,j,k : (i, k) ∈ 4j} as
+L651@P8: constructed in several papers, see e.g. [7, 12, 14]. Then, we obtain a quasi–sparse
+L652@P8: system matrix A
+L653@P8: ψ
+L654@P8: j having only O(|4j
+L655@P8: |) relevant matrix coefficients. Applying the
+L656@P8: matrix compression strategy developed in [6, 28] combined with an exponentially
+L657@P8: convergent hp–quadrature method [13], the wavelet Galerkin scheme produces the
+L658@P8: approximate solution of (4.3) within linear complexity. However, one has to adopt
+L659@P8: the bandwidth parameters in the wavelet matrix compression appropriately since
+L660@P8: the Helmholtz kernel oscillates. It turns out that it is sufficient to increase them
+L661@P8: proportional to the wave number κ, see [19] for the details.
+L662@P8: Next, we shall investigate the approximation errors which appear in the iterative
+L663@P8: solution of (2.3), namely the approximation errors of the far field patterns (3.3) and
+L664@P8: (3.6) of the scattered field and its derivative.
+L665@P8: Theorem 1. If Ψ ∈ Xadm is a smooth parametrization of the boundary Γ and
+L666@P8: hj ∼ 2
+L667@P8: −j denotes the step width of the Galerkin discretization, then the discretization
+L668@P8: error in our approximation Fhjof the forward solution operator F satisfies
+L669@P8: 
+L670@P8: 
+L671@P8: 
+L672@P8: F(Ψ) − Fhj
+L673@P8: (Ψ)
+L674@P8: 
+L675@P8: 
+L676@P8: 
+L677@P8: 
+L678@P8: L2 = O(h
+L679@P8: 4
+L680@P8: j
+L681@P8: )
+L682@P8: uniformly in j.
+L683@P8: Proof. Since the domain Ω is assumed to be smooth, the Neumann data ∂u/∂n
+L684@P8: are contained in H2(Γ) by elliptic regularity theory. Therefore, in accordance with
+L685@P8: [6, 28], the approximate Neumann data computed by the Fredholm integral equation
+L686@P8: of second kind (3.2) satisfy
+L687@P8: (4.6)
+L688@P8: 
+L689@P8: 
+L690@P8: 
+L691@P8: 
+L692@P8: 
+L693@P8: 
+L694@P8: 
+L695@P8: 
+L696@P8: ∂u
+L697@P8: ∂n
+L698@P8: −
+L699@P8: h
+L700@P8: ∂u
+L701@P8: ∂n
+L702@P8: iapp
+L703@P8: hj
+L704@P8: 
+L705@P8: 
+L706@P8: 
+L707@P8: 
+L708@P8: 
+L709@P8: 
+L710@P8: 
+L711@P8: 
+L712@P8: Ht(Γ)
+L713@P8: . h
+L714@P8: 2−t
+L715@P8: j
+L716@P8: 
+L717@P8: 
+L718@P8: 
+L719@P8: 
+L720@P8: 
+L721@P8: 
+L722@P8: 
+L723@P8: 
+L724@P8: ∂u
+L725@P8: ∂n
+L726@P8: 
+L727@P8: 
+L728@P8: 
+L729@P8: 
+L730@P8: 
+L731@P8: 
+L732@P8: 
+L733@P8: 
+L734@P8: H2(Γ)
+L735@P8: , t ∈ [−2, 0]
+L736@P8: uniformly in j. Now, we consider the far field evaluation (3.3). Since the kernel
+L737@P8: −e
+L738@P8: −iκx·y/(4π) is analytic in xˆ ∈ S2 and y ∈ Γ, the integral operator defined by
+L739@P8: the right hand side of (3.3), which maps ∂u/∂n to u∞ is bounded from H−2(Γ) to
+L740@P8: L
+L741@P8: 2
+L742@P8: (S
+L743@P8: 2
+L744@P8: ). Therefore,
+L745@P8: 
+L746@P8: 
+L747@P8: 
+L748@P8: 
+L749@P8: 
+L750@P8: 
+L751@P8: u∞ − u
+
+
+===== NEXT REQUESTED EXCERPT =====
+
+ (https://num.math.uni-goettingen.de/hohage/obstacle3D.pdf)
+citeturn22view0 [wordlim: 200] Crawled: 2 days ago; Content type: application/pdf; Number of pages: 20; Source: open({"ref_id":"https://num.math.uni-goettingen.de/hohage/obstacle3D.pdf","lineno":1210}); Total lines: 1844
+L807@P9: [Ψ]hjV
+L808@P9: 
+L809@P9: 
+L810@P9: 
+L811@P9: 
+L812@P9: L2 = O(h
+L813@P9: 4
+L814@P9: j
+L815@P9: )
+L816@P9: uniformly in j.
+L817@P9: Proof. Let f := −(V · n)
+L818@P9: ∂u
+L819@P9: ∂n
+L820@P9: denote the exact right hand side of (3.5) and f
+L821@P9: app
+L822@P9: hj
+L823@P9: :=
+L824@P9: −(V · n)
+L825@P9: 
+L826@P9: ∂u
+L827@P9: ∂n
+L828@P9: app
+L829@P9: hj
+L830@P9: its approximation. Using V · n ∈ C
+L831@P9: 2
+L832@P9: (Γ) and (4.6) we obtain
+L833@P9: (4.7)
+L834@P9: 
+L835@P9: 
+L836@P9: 
+L837@P9: 
+L838@P9: 
+L839@P9: f − f
+L840@P9: app
+L841@P9: hj
+L842@P9: 
+L843@P9: 
+L844@P9: 
+L845@P9: 
+L846@P9: 
+L847@P9: 
+L848@P9: Ht(Γ)
+L849@P9: . h
+L850@P9: 2−t
+L851@P9: j
+L870@P9: with the integral operator A on the right hand side of (3.5). For any g ∈ L
+L871@P9: 2
+L872@P9: (Γ) let
+L873@P9: ϕ
+L874@P9: g ∈ L2
+L875@P9: (Γ) denote the solution to the adjoint problem
+L876@P9: hAv, ϕgi = hg, vi for all v ∈ L
+L877@P9: 2
+L878@P9: (Γ).
+L879@P9: Moreover, let ϕ
+L880@P9: g
+L881@P9: hj
+L882@P9: ∈ Vj denote the L
+L883@P9: 2–orthogonal projection of ϕg onto Vj
+L884@P9: . Using the
+L885@P9: definition of the adjoint problem we obtain
+L886@P9: 
+L887@P9: 
+L888@P9: 
+L889@P9: 
+L890@P9: 
+L891@P9: ρ − ρ
+L892@P9: app
+L893@P9: hj
+L894@P9: 
+L895@P9: 
+L896@P9: 
+L897@P9: 
+L898@P9: 
+L899@P9: 
+L900@P9: H−2(Γ)
+L901@P9: = sup
+L902@P9: kgkH2(Γ)≤1
+L903@P9: 
+L904@P9: 
+L905@P9: 
+L906@P9: 
+L907@P9: 
+L908@P9: 
+L909@P9: D
+L910@P9: g, ρ − ρ
+L911@P9: app
+L912@P9: hj
+L913@P9: E
+L914@P9: 
+L915@P9: 
+L916@P9: 
+L917@P9: 
+L918@P9: 
+L919@P9: = sup
+L920@P9: kgkH2(Γ)≤1
+L921@P9: 
+L922@P9: 
+L923@P9: 
+L924@P9: 
+L925@P9: 
+L926@P9: 
+L927@P9: D
+L928@P9: A(ρ − ρ
+L929@P9: app
+L930@P9: hj
+L931@P9: ), ϕg
+L932@P9: E
+L933@P9: 
+L934@P9: 
+L935@P9: 
+L936@P9: (4.8)
+L937@P9: 
+L938@P9: ≤ sup
+L939@P9: kgkH2(Γ)≤1
+L940@P9: n
+L941@P9: 
+L942@P9: 
+L943@P9: 
+L944@P9: 
+L945@P9: 
+L946@P9: D
+L947@P9: A(ρ − ρ
+L948@P9: app
+L949@P9: hj
+L950@P9: ), ϕg − ϕ
+L951@P9: g
+L952@P9: hj
+L953@P9: E
+L954@P9: 
+L955@P9: 
+L956@P9: 
+L957@P9: 
+L958@P9:  +
+L959@P9: 
+L960@P9: 
+L961@P9: 
+L962@P9: 
+L963@P9: 
+L964@P9: 
+L965@P9: D
+L966@P9: A(ρ − ρ
+L967@P9: app
+L968@P9: hj
+L969@P9: ), ϕ
+L970@P9: g
+L971@P9: hj
+L972@P9: E
+L973@P9: 
+L974@P9: 
+L975@P9: 
+L976@P9: 
+L977@P9: 
+L978@P9: o
+L979@P9: . sup
+L980@P9: kgkH2(Γ)≤1
+L981@P9: 
+L982@P9: 
+L983@P9: 
+L984@P9: 
+L985@P9: 
+L986@P9: ρ − ρ
+L987@P9: app
+L988@P9: hj
+L989@P9: 
+L990@P9: 
+L991@P9: 
+L992@P9: 
+L993@P9: 
+L994@P9: 
+L995@P9: L2(Γ)
+L996@P9: 
+L997@P9: 
+L998@P9: 
+L999@P9: 
+L1000@P9: 
+L1001@P9: ϕ
+L1002@P9: g − ϕ
+L1003@P9: g
+L1004@P9: hj
+L1005@P9: 
+L1006@P9: 
+L1007@P9: 
+L1008@P9: 
+L1009@P9: 
+L1010@P9: 
+L1011@P9: L2(Γ)
+L1012@P9: +
+L1013@P9: 
+L1014@P9: 
+L1015@P9: 
+L1016@P9: 
+L1017@P9: 
+L1018@P9: 
+L1019@P9: D
+L1020@P9: f − f
+L1021@P9: app
+L1022@P9: hj
+L1023@P9: , ϕ
+L1024@P9: g
+L1025@P9: hj
+L1026@P9: E
+L1027@P9: 
+L1028@P9: 
+L1029@P9: 
+L1030@P9: 
+L1031@P9: 
+L1032@P9: 
+L1033@P9: .
+L1034@P9: We now estimate the terms on the right hand side of this inequality separately. By
+L1035@P9: the first Strang lemma we have
+L1036@P9: 
+L1037@P9: 
+L1038@P9: 
+L1039@P9: 
+L1040@P9: 
+L1041@P9: ρ − ρ
+L1042@P9: app
+L1043@P9: hj
+L1044@P9: 
+L1045@P9: 
+L1046@P9: 
+L1047@P9: 
+L1048@P9: 
+L1049@P9: 
+L1050@P9: L2(Γ)
+L1051@P9: . h
+L1052@P9: 2
+L1053@P9: j
+L1054@P9: .
+L1055@P9: Moreover,
+L1056@P9: (4.9)
+L1057@P9: 
+L1058@P9: 
+L1059@P9: 
+L1060@P9: 
+L1061@P9: 
+L1062@P9: ϕ
+L1063@P9: g − ϕ
+L1064@P9: g
+L1065@P9: hj
+L1066@P9: L2(Γ)
+L1067@P9: . h
+L1068@P9: 2
+L1069@P9: j kϕ
+L1070@P9: g
+L1071@P9: kH2(Γ) . h
+L1072@P9: 2
+L1073@P9-10: j kgkH2(Γ) .FAST METHODS FOR 3D INVERSE OBSTACLE SCATTERING PROBLEMS 11
+L1074@P10: Here the second inequality follows from the fact the A∗: H2(Γ) → H2(Γ) is bounded
+L1075@P10: and boundedly invertible (see e.g. Kirsch [22]). Finally, the last term can be estimated by
+L1076@P10: 
+L1077@P10: 
+L1078@P10: 
+L1079@P10: 
+L1080@P10: 
+L1081@P10: 
+L1082@P10: D
+L1083@P10: f − f
+L1084@P10: app
+L1085@P10: hj
+L1086@P10: , ϕ
+L1087@P10: g
+L1088@P10: hj
+L1089@P10: E
+L1090@P10: 
+L1091@P10: 
+L1092@P10: 
+L1093@P10: 
+L1094@P10:  ≤
+L1095@P10: 
+L1096@P10: 
+L1097@P10: 
+L1098@P10: 
+L1099@P10: 
+L1100@P10: 
+L1101@P10: D
+L1102@P10: f − f
+L1103@P10: app
+L1104@P10: hj
+L1105@P10: , ϕ
+L1106@P10: g
+L1107@P10: hj − ϕ
+L1108@P10: g
+L1109@P10: E
+L1110@P10: 
+L1111@P10: 
+L1112@P10: 
+L1113@P10: 
+L1114@P10:  +
+L1115@P10: 
+L1116@P10: 
+L1117@P10: 
+L1118@P10: 
+L1119@P10: 
+L1120@P10: 
+L1121@P10: D
+L1122@P10: f − f
+L1123@P10: app
+L1124@P10: hj
+L1125@P10: , ϕg
+L1126@P10: E
+L1127@P10: 
+L1128@P10: 
+L1129@P10: 
+L1130@P10: 
+L1131@P10: 
+L1132@P10: ≤
+L1133@P10: 
+L1134@P10: 
+L1135@P10: 
+L1136@P10: 
+L1137@P10: 
+L1138@P10: f − f
+L1139@P10: app
+L1140@P10: hj
+L1141@P10: 
+L1142@P10: 
+L1143@P10: 
+L1144@P10: 
+L1145@P10: 
+L1146@P10: 
+L1147@P10: L2(Γ)
+L1148@P10: 
+L1149@P10: 
+L1150@P10: 
+L1151@P10: 
+L1152@P10: 
+L1153@P10: ϕ
+L1154@P10: g
+L1155@P10: hj − ϕ
+L1156@P10: g
+L1157@P10: 
+L1158@P10: 
+L1159@P10: 
+L1160@P10: 
+L1161@P10: 
+L1162@P10: 
+L1163@P10: L2(Γ)
+L1164@P10: +
+L1165@P10: 
+L1166@P10: 
+L1167@P10: 
+L1168@P10: 
+L1169@P10: 
+L1170@P10: f − f
+L1171@P10: app
+L1172@P10: hj
+L1173@P10: 
+L1174@P10: 
+L1175@P10: 
+L1176@P10: 
+L1177@P10: 
+L1178@P10: 
+L1179@P10: H−2(Γ)
+L1180@P10: kϕ
+L1181@P10: g
+L1182@P10: kH2(Γ)
+L1183@P10: . h
+L1184@P10: 4
+L1185@P10: j kgkH2(Γ)
+L1186@P10: using (4.7) and (4.9). Putting the last four inequalities together, we arrive at
+L1187@P10: 
+L1188@P10: 
+L1189@P10: 
+L1190@P10: 
+L1191@P10: 
+L1192@P10: ρ − ρ
+L1193@P10: app
+L1194@P10: hj
+L1195@P10: 
+L1196@P10: 
+L1197@P10: 
+L1198@P10: 
+L1199@P10: 
+L1200@P10: 
+L1201@P10: H−2(Γ)
+L1202@P10: . h
+L1203@P10: 4
+L1204@P10: j
+L1205@P10: uniformly in j. Now the proof is finished by applying the last argument of the proof
+L1206@P10: of Theorem 1 to (3.6) instead of (3.3). 
+L1207@P10: Obviously, the constants in Theorems 1 and 2 hidden in the Landau symbols O
+L1208@P10: depend on Ψ. In particular, these constants may deteriorate in a Newton iteration,
+L1209@P10: e.g. if Ψn(Γref) approaches a self–penetrating surface or if the mesh on Ψn(Γref)
+L1210@P10: becomes too non–uniform. We try to avoid these effects by the incoroporation of the
+L1211@P10: additional penalty term in (2.9).
+L1212@P10: 5. The Adjoint of F
+L1213@P10: 0
+L1214@P10: [Ψ]
+L1215@P10: Our method is based on iteratively solving the normal equation corresponding to
+L1216@P10: (2.11), which requires repeated application of the adjoint of the Fr´echet derivative F
+L1217@P10: 0
+L1218@P10: [Ψ], a topic which we now discuss. It can easily be shown using (5.1) below that F
+L1219@P10: 0
+L1220@P10: [Ψ] can uniquely be extended to a bounded linear operator F
+L1221@P10: 0
+L1222@P10: [Ψ]L2 :
+L1223@P10: L
+L1224@P10: 2
+L1225@P10: (Γref; R
+L1226@P10: 3
+L1227@P10: ) → L
+L1228@P10: 2
+L1229@P10: (S
+L1230@P10: 2
+L1231@P10: ; C) for every Ψ ∈ Xadm. Its adjoint will be denoted by F
+L1232@P10: 0
+L1233@P10: [Ψ]∗
+L1234@P10: L2 .
+L1235@P10: Since F
+L1236@P10: 0
+L1237@P10: [Ψ] = F
+L1238@P10: 0
+L1239@P10: [Ψ]L2 Js where Js : Hs(Γref; R
+L1240@P10: 3
+L1241@P10: ) ,→ L
+L1242@P10: 2
+L1243@P10: (Γref; R
+L1244@P10: 3
+L1245@P10: ) denotes the embedding operator, the relation of F
+L1246@P10: 0
+L1247@P10: [Ψ]∗ and F
+L1248@P10: 0
+L1249@P10: [Ψ]∗
+L1250@P10: L2 is given by
+L1251@P10: F
+L1252@P10: 0
+L1253@P10: [Ψ]∗ = J
+L1254@P10: ∗
+L1255@P10: s F
+L1256@P10: 0
+L1257@P10: [Ψ]∗
+L1258@P10: L2 .
+L1259@P10: Note that F
+L1260@P10: 0
+L1261@P10: [Ψ] maps from a real to a complex Hilbert space. To speak of the
+L1262@P10: adjoint we interpret the image space L
+L1263@P10: 2
+L1264@P10: (S
+L1265@P10: 2
+L1266@P10: ; C) as a real Hilbert space with inner
+L1267@P10: product (u∞, v∞) := Re R
+L1268@P10: S
+L1269@P10: 2 u∞v∞ dσ. In the following we will silently interpret other
+L1270@P10: complex Hilbert spaces as real Hilbert spaces in the same manner. Note that for a
+L1271@P10: bounded linear mapping A : H1 → H2 between complex Hilbert spaces H1 and H2,
+L1272@P10: the adjoint of A is the same whether we interpret H1 and H2 as real or as complex
+L1273@P10-11: Hilbert spaces.12 HELMUT HARBRECHT AND THORSTEN HOHAGE
+L1274@P11: We now discuss the implementation of the operator J
+L1275@P11: ∗
+L1276@P11: s
+L1277@P11: if Γref is the unit sphere S
+L1278@P11: 2
+L1279@P11: .
+L1280@P11: Recall that the norm in Hs(S
+L1281@P11: 2
+L1282@P11: ; R
+L1283@P11: 3
+L1284@P11: ) can be defined by
+L1285@P11: kΨk
+L1286@P11: 2
+L1287@P11: Hs =
+L1288@P11: X∞
+L1289@P11: n=0
+L1290@P11: Xn
+L1291@P11: m=−n
+L1292@P11: (1 + n
+L1293@P11: 2
+L1294@P11: )
+L1295@P11: s
+L1296@P11: 
+L1297@P11: 
+L1298@P11: 
+L1299@P11: 
+L1300@P11: 
+L1301@P11: 
+L1302@P11: 
+L1303@P11: 
+L1304@P11: Z
+L1305@P11: S
+L1306@P11: 2
+L1307@P11: Ψ Yn,m ds
+L1308@P11: 
+L1309@P11: 
+L1310@P11: 
+L1311@P11: 
+L1312@P11: 
+L1313@P11: 
+L1314@P11: 
+L1315@P11: 
+L1316@P11: 2
+L1317@P11: 2
+L1318@P11: in terms of the spherical harmonics Yn,m (see e.g. [5]). Hence,
+L1319@P11: J
+L1320@P11: ∗
+L1321@P11: s Ψ = X∞
+L1322@P11: n=0
+L1323@P11: Xn
+L1324@P11: m=−n
+L1325@P11: (1 + n
+L1326@P11: 2
+L1327@P11: )
+L1328@P11: −s
+L1329@P11: Z
+L1330@P11: S
+L1331@P11: 2
+L1332@P11: ΨYn,m dsYn,m.
+L1333@P11: This is easy to implement since we use the spherical harmonics as basis functions.
+L1334@P11: By the formula (2.7) the operator F
+L1335@P11: 0
+L1336@P11: [Ψ]L2 can be factorized as follows:
+L1337@P11: (5.1) F
+L1338@P11: 0
+L1339@P11: [Ψ]L2 = GΨAΨ
+L1340@P11: Here AΨ : L
+L1341@P11: 2
+L1342@P11: (Γref; R
+L1343@P11: 3
+L1344@P11: ) → L
+L1345@P11: 2
+L1346@P11: (Γ; C) is defined by
+L1347@P11: (AΨV)(y) := −
+L1348@P11: ∂u
+L1349@P11: ∂n
+L1350@P11: (y) V
+L1351@P11: 
+L1352@P11: Ψ
+L1353@P11: −1
+L1354@P11: (y)
+L1355@P11: 
+L1356@P11: · n(y), y ∈ Γ,
+L1357@P11: and GΨ : L
+L1358@P11: 2
+L1359@P11: (Γ; C) → L
+L1360@P11: 2
+L1361@P11: (S
+L1362@P11: 2
+L1363@P11: ; C) is the operator which maps Dirichlet data f ∈ L
+L1364@P11: 2
+L1365@P11: (Γ)
+L1366@P11: to the far field pattern v∞ of the radiating solution v to the Helmholtz equation
+L1367@P11: satisfying the Dirichlet condition v = f on Γ. It follows from (5.1) that
+L1368@P11: (5.2) F
+L1369@P11: 0
+L1370@P11: [Ψ]∗
+L1371@P11: L2 = A
+L1372@P11: ∗
+L1373@P11: ΨG
+L1374@P11: ∗
+L1375@P11: Ψ.
+L1376@P11: Therefore, we have to characterize the operators G∗
+L1377@P11: Ψ and A∗Ψ. A characterization
+L1378@P11: of G∗
+L1379@P11: Ψ has been obtained by Kirsch [23]. We will give another proof of this result
+L1380@P11: corresponding to our implementation of this operator for reasons to be discussed
+L1381@P11: below.
+L1382@P11: Theorem 3. (1) Let
+L1383@P11: (5.3) v
+L1384@P11: g
+L1385@P11: i
+L1386@P11: (y) := 1
+L1387@P11: 4π
+L1388@P11: Z
+L1389@P11: S
+L1390@P11: 2
+L1391@P11: e
+L1392@P11: −iκxˆ·y
+L1393@P11: g(xˆ) dσxˆ, y ∈ R
+L1394@P11: 3
+L1395@P11: denote the Herglotz wave function with kernel g ∈ L
+L1396@P11: 2
+L1397@P11: (S
+L1398@P11: 2
+L1399@P11: ), and let vg be the
+L1400@P11: total field corresponding to v
+L1401@P11: g
+L1402@P11: i
+L1403@P11: as incident field, i.e. v
+L1404@P11: g = v
+L1405@P11: g
+L1406@P11: i + v
+L1407@P11: g
+L1408@P11: s where v = 0
+L1409@P11: on Γ and v
+L1410@P11: g
+L1411@P11: s
+L1412@P11: is a radiating solution to the Helmholtz equation. Then
+L1413@P11: (5.4) G
+L1414@P11: ∗
+L1415@P11: Ψg =
+L1416@P11: ∂vg
+L1417@P11: ∂n
+L1418@P11: .
+L1419@P11: (2) The adjoint of AΨ applied to a function f ∈ L
+L1420@P11: 2
+L1421@P11: (Γ; C) is given by
+L1422@P11: (5.5) (A
+L1423@P11: ∗
+L1424@P11: Ψf)(x) = − Re 
+L1425@P11: f(y) ·
+L1426@P11: ∂u
+L1427@P11: ∂n
+L1428@P11: (y)
+L1429@P11: 
+L1430@P11: n(y) det DΨ(x)
+L1431@P11: 
+L1432@P11: , x ∈ Γref
+L1433@P11-12: where y := Ψ(x).FAST METHODS FOR 3D INVERSE OBSTACLE SCATTERING PROBLEMS 13
+L1434@P12: Proof. 1. If the right hand side of (3.6) is denoted by (Bρ)(xˆ) with B : L
+L1435@P12: 2
+L1436@P12: (Γ; C) →
+L1437@P12: L
+L1438@P12: 2
+L1439@P12: (S
+L1440@P12: 2
+L1441@P12: ; C), then
+L1442@P12: (5.6) GΨ = B
+L1443@P12: 
+L1444@P12: 1
+L1445@P12: 2
+L1446@P12: I + D − iηS−1.
+L1447@P12: We denote the adjoint of an integral operator T by T
+L1448@P12: ∗ and the transposed by T0
+L1449@P12: ,
+L1450@P12: i.e. T
+L1451@P12: 0
+L1452@P12: g = T
+L1453@P12: ∗g. Then
+L1454@P12: (5.7) G
+L1455@P12: ∗
+L1456@P12: Ψg =
+L1457@P12: 
+L1458@P12: 1
+L1459@P12: 2
+L1460@P12: I + D
+L1461@P12: ∗ − (iηS)∗
+L1462@P12: −1
+L1463@P12: B
+L1464@P12: ∗
+L1465@P12: g =
+L1466@P12: 
+L1467@P12: 1
+L1468@P12: 2
+L1469@P12: I + D0 − iηS0
+L1470@P12: −1
+L1471@P12: B0 g.
+L1472@P12: We obtain immediately from the definitions (3.6) and (5.3) that
+L1473@P12: B
+L1474@P12: 0
+L1475@P12: g =
+L1476@P12: ∂vg
+L1477@P12: i
+L1478@P12: ∂n
+L1479@P12: − iηvg
+L1480@P12: i
+L1481@P12: .
+L1482@P12: Now (5.4) follows from (3.2).
+L1483@P12: 2. Let f ∈ L
+L1484@P12: 2
+L1485@P12: (Γ; C) and V ∈ L
+L1486@P12: 2
+L1487@P12: (Γref; R
+L1488@P12: 3
+L1489@P12: ). Then
+L1490@P12: Re Z
+L1491@P12: Γ
+L1492@P12: f(y)(AV)(y) dσy = − Re Z
+L1493@P12: Γ
+L1494@P12: f(y)
+L1495@P12: ∂u
+L1496@P12: ∂n
+L1497@P12: (y) V
+L1498@P12: 
+L1499@P12: Ψ
+L1500@P12: −1
+L1501@P12: (y)
+L1502@P12: 
+L1503@P12: · n(y) dσy
+L1504@P12: =
+L1505@P12: Z
+L1506@P12: Γref
+L1507@P12: 
+L1508@P12: − Re f
+L1509@P12: 
+L1510@P12: Ψ(x)
+L1511@P12: 
+L1512@P12: ·
+L1513@P12: ∂u
+L1514@P12: ∂n
+L1515@P12: 
+L1516@P12: Ψ(x)
+L1517@P12: 
+L1518@P12: 
+L1519@P12: n
+L1520@P12: 
+L1521@P12: Ψ(x)
+L1522@P12: 
+L1523@P12: det DΨ(x)
+L1524@P12: 
+L1525@P12: 
+L1526@P12: · V(x) dσx
+L1527@P12: by the transformation formula (2.1). This implies (5.5). 
+L1528@P12: For the performance of the inner CG iteration in the Newton method it is essential
+L1529@P12: that the operators F
+L1530@P12: 0
+L1531@P12: [Ψ] and F
+L1532@P12: 0
+L1533@P12: [Ψ]∗ are discretized in such a way that the discrete
+L1534@P12: operators are adjoint to each other. Since the factorization (5.6) describes our implementation of GΨ, we have to replace the operators in the factorization (5.7) of
+L1535@P12: G∗
+L1536@P12: Ψ by the adjoints of the corresponding matrices described in section 3. The same
+L1537@P12: holds true for the discretization of the adjoint of AΨ using (5.5). If the inversion of
+L1538@P12: the boundary integral operators is done approximately by an iterative method, the
+L1539@P12: solution of the discrete equation systems should be computed to high accuracy.
+L1540@P12: We now consider star–shaped domains described by parametrizations of the form
+L1541@P12: (2.4). In R
+L1542@P12: 2
+L1543@P12: the adjoint of the Fr´echet derivative for star–shaped obstacles was
+L1544@P12: characterized by Hanke, Hettlich & Scherzer [10]. To show the connection to this
+L1545@P12: result and explain the different powers of the radial function r, we formulate the
+L1546@P12: following corrolary for arbitrary space dimensions d ≥ 2:
+
+
+===== NEXT REQUESTED EXCERPT =====
+
+ (https://num.math.uni-goettingen.de/hohage/obstacle3D.pdf)
+citeturn23view0 [wordlim: 200] Crawled: 2 days ago; Content type: application/pdf; Number of pages: 20; Source: open({"ref_id":"https://num.math.uni-goettingen.de/hohage/obstacle3D.pdf","lineno":1480}); Total lines: 1844
+L1208@P10: depend on Ψ. In particular, these constants may deteriorate in a Newton iteration,
+L1209@P10: e.g. if Ψn(Γref) approaches a self–penetrating surface or if the mesh on Ψn(Γref)
+L1210@P10: becomes too non–uniform. We try to avoid these effects by the incoroporation of the
+L1211@P10: additional penalty term in (2.9).
+L1212@P10: 5. The Adjoint of F
+L1213@P10: 0
+L1214@P10: [Ψ]
+L1215@P10: Our method is based on iteratively solving the normal equation corresponding to
+L1216@P10: (2.11), which requires repeated application of the adjoint of the Fr´echet derivative F
+L1217@P10: 0
+L1218@P10: [Ψ], a topic which we now discuss. It can easily be shown using (5.1) below that F
+L1219@P10: 0
+L1220@P10: [Ψ] can uniquely be extended to a bounded linear operator F
+L1221@P10: 0
+L1222@P10: [Ψ]L2 :
+L1223@P10: L
+L1224@P10: 2
+L1225@P10: (Γref; R
+L1226@P10: 3
+L1227@P10: ) → L
+L1228@P10: 2
+L1229@P10: (S
+L1230@P10: 2
+L1231@P10: ; C) for every Ψ ∈ Xadm. Its adjoint will be denoted by F
+L1232@P10: 0
+L1233@P10: [Ψ]∗
+L1234@P10: L2 .
+L1235@P10: Since F
+L1236@P10: 0
+L1237@P10: [Ψ] = F
+L1238@P10: 0
+L1239@P10: [Ψ]L2 Js where Js : Hs(Γref; R
+L1240@P10: 3
+L1241@P10: ) ,→ L
+L1242@P10: 2
+L1243@P10: (Γref; R
+L1244@P10: 3
+L1245@P10: ) denotes the embedding operator, the relation of F
+L1246@P10: 0
+L1247@P10: [Ψ]∗ and F
+L1248@P10: 0
+L1249@P10: [Ψ]∗
+L1250@P10: L2 is given by
+L1251@P10: F
+L1252@P10: 0
+L1253@P10: [Ψ]∗ = J
+L1254@P10: ∗
+L1255@P10: s F
+L1256@P10: 0
+L1257@P10: [Ψ]∗
+L1258@P10: L2 .
+L1259@P10: Note that F
+L1260@P10: 0
+L1261@P10: [Ψ] maps from a real to a complex Hilbert space. To speak of the
+L1262@P10: adjoint we interpret the image space L
+L1263@P10: 2
+L1264@P10: (S
+L1265@P10: 2
+L1266@P10: ; C) as a real Hilbert space with inner
+L1267@P10: product (u∞, v∞) := Re R
+L1268@P10: S
+L1269@P10: 2 u∞v∞ dσ. In the following we will silently interpret other
+L1270@P10: complex Hilbert spaces as real Hilbert spaces in the same manner. Note that for a
+L1271@P10: bounded linear mapping A : H1 → H2 between complex Hilbert spaces H1 and H2,
+L1272@P10: the adjoint of A is the same whether we interpret H1 and H2 as real or as complex
+L1273@P10-11: Hilbert spaces.12 HELMUT HARBRECHT AND THORSTEN HOHAGE
+L1274@P11: We now discuss the implementation of the operator J
+L1275@P11: ∗
+L1276@P11: s
+L1277@P11: if Γref is the unit sphere S
+L1278@P11: 2
+L1279@P11: .
+L1280@P11: Recall that the norm in Hs(S
+L1281@P11: 2
+L1282@P11: ; R
+L1283@P11: 3
+L1284@P11: ) can be defined by
+L1285@P11: kΨk
+L1286@P11: 2
+L1287@P11: Hs =
+L1288@P11: X∞
+L1289@P11: n=0
+L1290@P11: Xn
+L1291@P11: m=−n
+L1292@P11: (1 + n
+L1293@P11: 2
+L1294@P11: )
+L1295@P11: s
+L1296@P11: 
+L1297@P11: 
+L1298@P11: 
+L1299@P11: 
+L1300@P11: 
+L1301@P11: 
+L1302@P11: 
+L1303@P11: 
+L1304@P11: Z
+L1305@P11: S
+L1306@P11: 2
+L1307@P11: Ψ Yn,m ds
+L1308@P11: 
+L1309@P11: 
+L1310@P11: 
+L1311@P11: 
+L1312@P11: 
+L1313@P11: 
+L1314@P11: 
+L1315@P11: 
+L1316@P11: 2
+L1317@P11: 2
+L1318@P11: in terms of the spherical harmonics Yn,m (see e.g. [5]). Hence,
+L1319@P11: J
+L1320@P11: ∗
+L1321@P11: s Ψ = X∞
+L1322@P11: n=0
+L1323@P11: Xn
+L1324@P11: m=−n
+L1325@P11: (1 + n
+L1326@P11: 2
+L1327@P11: )
+L1328@P11: −s
+L1329@P11: Z
+L1330@P11: S
+L1331@P11: 2
+L1332@P11: ΨYn,m dsYn,m.
+L1333@P11: This is easy to implement since we use the spherical harmonics as basis functions.
+L1334@P11: By the formula (2.7) the operator F
+L1335@P11: 0
+L1336@P11: [Ψ]L2 can be factorized as follows:
+L1337@P11: (5.1) F
+L1338@P11: 0
+L1339@P11: [Ψ]L2 = GΨAΨ
+L1340@P11: Here AΨ : L
+L1341@P11: 2
+L1342@P11: (Γref; R
+L1343@P11: 3
+L1344@P11: ) → L
+L1345@P11: 2
+L1346@P11: (Γ; C) is defined by
+L1347@P11: (AΨV)(y) := −
+L1348@P11: ∂u
+L1349@P11: ∂n
+L1350@P11: (y) V
+L1351@P11: 
+L1352@P11: Ψ
+L1353@P11: −1
+L1354@P11: (y)
+L1355@P11: 
+L1356@P11: · n(y), y ∈ Γ,
+L1357@P11: and GΨ : L
+L1358@P11: 2
+L1359@P11: (Γ; C) → L
+L1360@P11: 2
+L1361@P11: (S
+L1362@P11: 2
+L1363@P11: ; C) is the operator which maps Dirichlet data f ∈ L
+L1364@P11: 2
+L1365@P11: (Γ)
+L1366@P11: to the far field pattern v∞ of the radiating solution v to the Helmholtz equation
+L1367@P11: satisfying the Dirichlet condition v = f on Γ. It follows from (5.1) that
+L1368@P11: (5.2) F
+L1369@P11: 0
+L1370@P11: [Ψ]∗
+L1371@P11: L2 = A
+L1372@P11: ∗
+L1373@P11: ΨG
+L1374@P11: ∗
+L1375@P11: Ψ.
+L1376@P11: Therefore, we have to characterize the operators G∗
+L1377@P11: Ψ and A∗Ψ. A characterization
+L1378@P11: of G∗
+L1379@P11: Ψ has been obtained by Kirsch [23]. We will give another proof of this result
+L1380@P11: corresponding to our implementation of this operator for reasons to be discussed
+L1381@P11: below.
+L1382@P11: Theorem 3. (1) Let
+L1383@P11: (5.3) v
+L1384@P11: g
+L1385@P11: i
+L1386@P11: (y) := 1
+L1387@P11: 4π
+L1388@P11: Z
+L1389@P11: S
+L1390@P11: 2
+L1391@P11: e
+L1392@P11: −iκxˆ·y
+L1393@P11: g(xˆ) dσxˆ, y ∈ R
+L1394@P11: 3
+L1395@P11: denote the Herglotz wave function with kernel g ∈ L
+L1396@P11: 2
+L1397@P11: (S
+L1398@P11: 2
+L1399@P11: ), and let vg be the
+L1400@P11: total field corresponding to v
+L1401@P11: g
+L1402@P11: i
+L1403@P11: as incident field, i.e. v
+L1404@P11: g = v
+L1405@P11: g
+L1406@P11: i + v
+L1407@P11: g
+L1408@P11: s where v = 0
+L1409@P11: on Γ and v
+L1410@P11: g
+L1411@P11: s
+L1412@P11: is a radiating solution to the Helmholtz equation. Then
+L1413@P11: (5.4) G
+L1414@P11: ∗
+L1415@P11: Ψg =
+L1416@P11: ∂vg
+L1417@P11: ∂n
+L1418@P11: .
+L1419@P11: (2) The adjoint of AΨ applied to a function f ∈ L
+L1420@P11: 2
+L1421@P11: (Γ; C) is given by
+L1422@P11: (5.5) (A
+L1423@P11: ∗
+L1424@P11: Ψf)(x) = − Re 
+L1425@P11: f(y) ·
+L1426@P11: ∂u
+L1427@P11: ∂n
+L1428@P11: (y)
+L1429@P11: 
+L1430@P11: n(y) det DΨ(x)
+L1431@P11: 
+L1432@P11: , x ∈ Γref
+L1433@P11-12: where y := Ψ(x).FAST METHODS FOR 3D INVERSE OBSTACLE SCATTERING PROBLEMS 13
+L1434@P12: Proof. 1. If the right hand side of (3.6) is denoted by (Bρ)(xˆ) with B : L
+L1435@P12: 2
+L1436@P12: (Γ; C) →
+L1437@P12: L
+L1438@P12: 2
+L1439@P12: (S
+L1440@P12: 2
+L1441@P12: ; C), then
+L1442@P12: (5.6) GΨ = B
+L1443@P12: 
+L1444@P12: 1
+L1445@P12: 2
+L1446@P12: I + D − iηS−1.
+L1447@P12: We denote the adjoint of an integral operator T by T
+L1448@P12: ∗ and the transposed by T0
+L1449@P12: ,
+L1450@P12: i.e. T
+L1451@P12: 0
+L1452@P12: g = T
+L1453@P12: ∗g. Then
+L1454@P12: (5.7) G
+L1455@P12: ∗
+L1456@P12: Ψg =
+L1457@P12: 
+L1458@P12: 1
+L1459@P12: 2
+L1460@P12: I + D
+L1461@P12: ∗ − (iηS)∗
+L1462@P12: −1
+L1463@P12: B
+L1464@P12: ∗
+L1465@P12: g =
+L1466@P12: 
+L1467@P12: 1
+L1468@P12: 2
+L1469@P12: I + D0 − iηS0
+L1470@P12: −1
+L1471@P12: B0 g.
+L1472@P12: We obtain immediately from the definitions (3.6) and (5.3) that
+L1473@P12: B
+L1474@P12: 0
+L1475@P12: g =
+L1476@P12: ∂vg
+L1477@P12: i
+L1478@P12: ∂n
+L1479@P12: − iηvg
+L1480@P12: i
+L1481@P12: .
+L1482@P12: Now (5.4) follows from (3.2).
+L1483@P12: 2. Let f ∈ L
+L1484@P12: 2
+L1485@P12: (Γ; C) and V ∈ L
+L1486@P12: 2
+L1487@P12: (Γref; R
+L1488@P12: 3
+L1489@P12: ). Then
+L1490@P12: Re Z
+L1491@P12: Γ
+L1492@P12: f(y)(AV)(y) dσy = − Re Z
+L1493@P12: Γ
+L1494@P12: f(y)
+L1495@P12: ∂u
+L1496@P12: ∂n
+L1497@P12: (y) V
+L1498@P12: 
+L1499@P12: Ψ
+L1500@P12: −1
+L1501@P12: (y)
+L1502@P12: 
+L1503@P12: · n(y) dσy
+L1504@P12: =
+L1505@P12: Z
+L1506@P12: Γref
+L1507@P12: 
+L1508@P12: − Re f
+L1509@P12: 
+L1510@P12: Ψ(x)
+L1511@P12: 
+L1512@P12: ·
+L1513@P12: ∂u
+L1514@P12: ∂n
+L1515@P12: 
+L1516@P12: Ψ(x)
+L1517@P12: 
+L1518@P12: 
+L1519@P12: n
+L1520@P12: 
+L1521@P12: Ψ(x)
+L1522@P12: 
+L1523@P12: det DΨ(x)
+L1524@P12: 
+L1525@P12: 
+L1526@P12: · V(x) dσx
+L1527@P12: by the transformation formula (2.1). This implies (5.5). 
+L1528@P12: For the performance of the inner CG iteration in the Newton method it is essential
+L1529@P12: that the operators F
+L1530@P12: 0
+L1531@P12: [Ψ] and F
+L1532@P12: 0
+L1533@P12: [Ψ]∗ are discretized in such a way that the discrete
+L1534@P12: operators are adjoint to each other. Since the factorization (5.6) describes our implementation of GΨ, we have to replace the operators in the factorization (5.7) of
+L1535@P12: G∗
+L1536@P12: Ψ by the adjoints of the corresponding matrices described in section 3. The same
+L1537@P12: holds true for the discretization of the adjoint of AΨ using (5.5). If the inversion of
+L1538@P12: the boundary integral operators is done approximately by an iterative method, the
+L1539@P12: solution of the discrete equation systems should be computed to high accuracy.
+L1540@P12: We now consider star–shaped domains described by parametrizations of the form
+L1541@P12: (2.4). In R
+L1542@P12: 2
+L1543@P12: the adjoint of the Fr´echet derivative for star–shaped obstacles was
+L1544@P12: characterized by Hanke, Hettlich & Scherzer [10]. To show the connection to this
+L1545@P12: result and explain the different powers of the radial function r, we formulate the
+L1546@P12: following corrolary for arbitrary space dimensions d ≥ 2:
+L1547@P12: Corollary 4. The adjoint of the Fr´echet derivative F
+L1548@P12: 0
+L1549@P12: star[r] of the solution operator
+L1550@P12: Fstar for star–shaped obstacles defined in (2.5) is given by
+L1551@P12: (5.8) (F
+L1552@P12: 0
+L1553@P12: star[r]
+L1554@P12: ∗
+L1555@P12: g) (x) = −r(x)
+L1556@P12: d−1 Re
+L1557@P12: ∂vg
+L1558@P12: ∂n
+L1559@P12: 
+L1560@P12: Ψ(x)
+L1561@P12: 
+L1562@P12: ·
+L1563@P12: ∂u
+L1564@P12: ∂n
+L1565@P12: 
+L1566@P12: Ψ(x)
+L1567@P12: 
+L1568@P12: !
+L1569@P12: , x ∈ S
+L1570@P12: d−1
+L1571@P12-13: .14 HELMUT HARBRECHT AND THORSTEN HOHAGE
+L1572@P13: Proof. In analogy to (5.1) the Fr´echet derivative can be decomposed into F
+L1573@P13: 0
+L1574@P13: star[r]h =
+L1575@P13: GΨA˜
+L1576@P13: r with the operator A˜r : L
+L1577@P13: 2
+L1578@P13: (S
+L1579@P13: 2
+L1580@P13: ; R) → L
+L1581@P13: 2
+L1582@P13: (Γ; C) defined by
+L1583@P13: 
+L1584@P13: A˜
+L1585@P13: rh
+L1586@P13: 
+L1587@P13: r(x)x
+L1588@P13: 
+L1589@P13: := −
+L1590@P13: ∂u
+L1591@P13: ∂n
+L1592@P13: 
+L1593@P13: Ψ(x)
+L1594@P13: 
+L1595@P13: h(x)
+L1596@P13: 
+L1597@P13: x · n
+L1598@P13: 
+L1599@P13: Ψ(x)
+L1600@P13: 	, x ∈ S
+L1601@P13: d−1
+L1602@P13: .
+L1603@P13: For a fixed x ∈ S
+L1604@P13: d−1 we introduce an orthonormal system {v1, . . . , vd−1} of Tx and
+L1605@P13: denote by ∂j the derivative in the direction vj. Note that vj = ∂jx. By Grad r :=
+L1606@P13: Pd−1
+L1607@P13: j=1 ∂jrvj we denote the surface gradient of r. Then the normal vector is given by
+L1608@P13: n
+L1609@P13: 
+L1610@P13: Ψ(x)
+L1611@P13: 
+L1612@P13: =
+L1613@P13: 
+L1614@P13: r(x)
+L1615@P13: 2 + k Grad r(x)k2
+L1616@P13: 2
+L1617@P13: −1/2
+L1618@P13: r(x)x − Grad r(x)
+L1619@P13: 
+L1620@P13: since
+L1621@P13: ∂jΨ(y) ·
+L1622@P13: 
+L1623@P13: r(x)x − Grad r(x)
+L1624@P13: 
+L1625@P13: =
+L1626@P13: 
+L1627@P13: ∂jr(x)x + r(x)vj
+L1628@P13: 
+L1629@P13: ·
+L1630@P13: 
+L1631@P13: r(x)x − Grad r(x)
+L1632@P13: 
+L1633@P13: = ∂jr(x) r(x) − r(x) ∂jr(x) = 0
+L1634@P13: for j = 1, . . . , d − 1. To compute det(DΨ(x)) we consider the augmented mapping
+L1635@P13: Bx : R
+L1636@P13: d → Rd defined by Bxx := n(x) and Bvj
+L1637@P13: := vjfor j = 1, . . . , d − 1 and note
+L1638@P13: that det(DΨ(x)) = det(B). Hence, using the orthnormal basis {x, v1, . . . vd−1} we
+L1639@P13: obtain
+L1640@P13: det DΨ(x)
+L1641@P13: 
+L1642@P13: =
+L1643@P13: 1
+L1644@P13: p
+L1645@P13: r(x)
+L1646@P13: 2 + k Grad r(x)k
+L1647@P13: 2
+L1648@P13: 2
+L1649@P13: 
+L1650@P13: 
+L1651@P13: 
+L1652@P13: 
+L1653@P13: 
+L1654@P13: 
+L1655@P13: r(x) ∂1r(x) · · · ∂d−1r(x)
+L1656@P13: −∂1r(x) r(x) 0
+L1657@P13: .
+L1658@P13: .
+L1659@P13: .
+L1660@P13: .
+L1661@P13: .
+L1662@P13: .
+L1663@P13: −∂d−1r(x) 0 r(x)
+L1664@P13: 
+L1665@P13: 
+L1666@P13: 
+L1667@P13: 
+L1668@P13: 
+L1669@P13: 
+L1670@P13: =
+L1671@P13: q
+L1672@P13: r(x)
+L1673@P13: 2 + k Grad r(x)k
+L1674@P13: 2
+L1675@P13: 2
+L1676@P13: r(x)
+L1677@P13: d−2
+L1678@P13: .
+L1679@P13: Using (5.5) (which holds true for any d = 2, 3, . . .) we obtain
+L1680@P13: (A˜∗
+L1681@P13: r
+L1682@P13: f)(x) = − Re f(y) ·
+L1683@P13: ∂u
+L1684@P13: ∂n
+L1685@P13: 
+L1686@P13: Ψ(x)
+L1687@P13: 
+L1688@P13: 
+L1689@P13: 
+L1690@P13: x · n
+L1691@P13: 
+L1692@P13: Ψ(x)
+L1693@P13: 	 det
+L1694@P13: DΨ(x)
+L1695@P13: 
+L1696@P13: = − Re f
+L1697@P13: 
+L1698@P13: Ψ(x)
+L1699@P13: 
+L1700@P13: ·
+L1701@P13: ∂u
+L1702@P13: ∂n
+L1703@P13: (y)
+L1704@P13: 
+L1705@P13: r(x)
+L1706@P13: d−1
+L1707@P13: , x ∈ S
+L1708@P13: d−1
+L1709@P13: .
+L1710@P13: Together with (5.4) we obtain the assertion. 
+L1711@P13: 6. Numerical results
+L1712@P13: Our first test is concerned with the reconstruction of a star–shaped domain shown in
+L1713@P13: Fig. 1 using the operator Fstar defined in (2.5). The diameter of the obstacle is roughly
+L1714@P13: 2.8. In two of the experiments the data consisted of 6 far field patterns corresponding
+L1715@P13: to plane incident waves from top, bottom, right, left, front, and back. A comparison
+L1716@P13: of the results for k = 4 and k = 1 shows that the quality of the reconstructions is very
+L1717@P13-14: sensitive to the size of the wave number. The reconstruction for k = 4 is surprisinglyFAST METHODS FOR 3D INVERSE OBSTACLE SCATTERING PROBLEMS 15
+L1718@P14: Figure 1. reconstruction of a star–shaped obstacle.
+L1719@P14: good considering the fact that the problem is (asymptotically!) exponentially ill–
+L1720@P14: posed. In the bottom left picture, where only one incident wave from top was used,
+L1721@P14: the reconstruction is poor on the shadow side of the obstacle.
+L1722@P14: In all cases the unit ball was used as initial guess. The reconstruction in the top right
+L1723@P14: picture was obtained in 9 preconditioned Newton steps after 21 minutes computation
+L1724@P14: time on a PC. The radial functions describing the reconstructions belonged to the
+L1725@P14: space of spherical harmonics of order ≤ 20 resulting in 202 = 400 degrees of freedom.
+L1726@P14-15: To avoid an inverse crime, we chose an obstacle which does not belong to the ansatz16 HELMUT HARBRECHT AND THORSTEN HOHAGE
+L1727@P15: Figure 2. reconstruction of a dolphin with 6 incident waves with
+L1728@P15: wave number k = 2 and 1% noise. Top: initial guess (a ball of radius
+L1729@P15: 0.5) and reconstruction. Bottom: true obstacle.
+L1730@P15: space and used a potential ansatz with a finer discretization to compute synthetic
+L1731@P15: data.
+L1732@P15: In a second test we studied the reconstruction of dolphin–shaped scatterer. This scatterer is not star–shaped, and we used the operator F defined in (2.2). The surface of
+L1733@P15: the obstacle was given by a triangulation shown at the bottom of Fig. 2, which we
+L1734@P15-16: refined to generate synthetic data. Each Cartesian component of the parametrizations of the reconstructed surfaces was represented by spherical harmonics of orderFAST METHODS FOR 3D INVERSE OBSTACLE SCATTERING PROBLEMS 17
+L1735@P16: Figure 3. reconstruction of a dolphin with 6 incident waves with
+L1736@P16-17: wave number k = 8 and 1% noise.18 HELMUT HARBRECHT AND THORSTEN HOHAGE
+L1737@P17: ≤ 20 resulting in 3 · 202 = 1200 unknown design parameters. As initial guess we
+L1738@P17: used a sphere of diameter 1 shown at the top of Fig. 2, which has an empty intersection with the true scatterer. To obtain a coarse approximation from a bad initial
+L1739@P17: guess, we found the Newton–CG method (see [11]) the fastest and most reliable. To
+L1740@P17: obtain more accurate reconstructions given a sufficiently good initial guess, a preconditioned Newton method is more efficient. The reconstruction shown in Fig. 2
+L1741@P17: was obtained in 10 Newton–CG steps after only 6 minutes of computation time. We
+L1742@P17: did not need a step length control for the Newton iteration in this example.
+L1743@P17: For the computations with wave number k = 8 shown in Fig. 3 we used the result
+L1744@P17: for k = 2 as an initial guess. The result was obtained after 6 preconditioned Newton
+L1745@P17: steps and 75 minutes computation time on a PC. To solve the forward problems we
+L1746@P17: used the grid shown in Fig. 3 corresponding to 6 · (16 + 1)2 = 1734 bilinear basis
+L1747@P17: functions.
+L1748@P17: Finally, we comment on the effect of the choice of the parametrization and the
+L1749@P17: penalty terms in (2.9). Fig. 3 shows that our scheme automatically leads to an
+L1750@P17: anisotropic mesh refinement in directions of large curvature. This is due to the
+L1751@P17: penalty term kV + Ψn − Ψ0k
+L1752@P17: 2
+L1753@P17: Hs in (2.9) since a parametrization of given surface
+L1754@P17: has small second derivatives if it varies slowly in directions of large curvature. This
+L1755@P17: is a desirable effect both for the accurate solution of the forward problems and for
+L1756@P17: the accurate approximation of the geometry using a limited number of degrees of
+L1757@P17: freedom on the unit sphere.
+L1758@P17: Without the additional penalty term involving the operator G the meshes often
+L1759@P17: deteriorate leading to self–penetrations. The operator G in (2.10) was scaled such
+L1760@P17: that both penalty terms are of the same size at the initial guess. As an alternative to
+L1761@P17: incorporating G in the Newton scheme we also tried to perform a remeshing every
+L1762@P17: few Newton steps. However, this strategy did not turn out to be successful since
+L1763@P17: a remeshing increases the penalty term kV + Ψn − Ψ0k
+L1764@P17: 2
+L1765@P17: X, and in the next Newton
+L1766@P17: step the residual kF(Ψn) − u
+L1767@P17: δ
+L1768@P17: ∞kY tends to increase considerably. This leads to a
+L1769@P17: stagnation or a significant slowdown of the convergence of the Newton iteration.
+L1770@P17: We finally mention that our choice (2.10) of G only protects against local, but not
+L1771@P17: against global self–penetrations. Therefore, different choices of G may be a subject
+

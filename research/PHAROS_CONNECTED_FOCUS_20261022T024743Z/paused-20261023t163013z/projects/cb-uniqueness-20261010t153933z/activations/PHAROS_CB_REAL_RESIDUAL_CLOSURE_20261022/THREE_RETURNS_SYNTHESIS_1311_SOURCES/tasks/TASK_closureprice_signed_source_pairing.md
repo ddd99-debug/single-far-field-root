@@ -1,0 +1,10 @@
+# closureprice R6 — signed finite source under its actual residual dual
+
+## Picture and question
+Read PROBLEM/currentGUIDANCE/PARALLEL24_COMMON/INTERFACE; sameGoal/currentaccount/model, no Goal calls/actors/credentials. Nativeac6 fixes the exact first-output pair and fullX/FF4. Your whole R5 authoraf57d4bae59e0f4c and fullnatural125434 were main-read. Its genuine new lambda-uniform transferred dual-source bound leaves exact signed P14/P17 finite-grid/passive expression. Now evaluate that expression for ONE legitimate actual test v=R/e, rather than another arbitrary-weight norm bound: seek a paid positive lower bound Pi_lambda=(R,O_B(q m_lambda))_R>=c e² at some actuallambda, including E_D(R/e), OR an actual signed obstruction for this canonical family. Use removed-row, linkedpassivefeedback, complexcoefficient/spread/background correlations at the unchanged n,h,delta,f. A generic optical scalar, alternativeincidentcountertest or a conditional 'if Pi>0' step repeats completed work.
+
+## Inputs/failures
+workers/closureprice/results/round5_weighted_current/ entirepacket, c0aa61f5d76e2b83 obstacle, nativeac6/affc/be009/edce/9c fullscope. R5 transferredkernelchi bound is uniformlambda but its new coefficientL_* is not paid by oldhthreshold. Can you exploit actual same-source positivity or crosscovariance to compare signed error to the main paired term without a new n/h? Keep lambda-dependent physical Cjprices. FullXalignment to originalf does not imply canonicalm alignment; collar thinning does not remove old linearcrosscurrent; diagnostic two-modeincident is not actualCB. BudgetR3/adjR4 opticaldivisor are related but distinct, and their authorclaims are not premises.
+
+## Deliverable/boundaries
+One complete bounded AUTHOR S/P/RESULT with source/parameter/cost ledger, exactGMreadback and timestamped naturalreport. No fact_submit, gate, automatic successor, private memory or new seed. No mathematical computation requested; concrete justified check only pharos compute DEFAULT in computation. Preserve originals. Explain new signed estimate or precise unresolved source pairing; do not relabel another upper bound as actual failure.

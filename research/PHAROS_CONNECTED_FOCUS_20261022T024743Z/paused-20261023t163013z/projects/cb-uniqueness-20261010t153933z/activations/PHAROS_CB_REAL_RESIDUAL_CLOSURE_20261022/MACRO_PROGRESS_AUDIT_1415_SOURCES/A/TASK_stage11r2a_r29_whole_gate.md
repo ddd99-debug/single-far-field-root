@@ -1,0 +1,33 @@
+# stage11r2a R30 — entire R29 first-reuse consumer and sole native gate
+
+execution_backend: PHAROS. One bounded continuation, cap30. Main read your ENTIRE completed natural report worker_report/stage11r2a/20261023T085200Z.md and final S.md/RESULT.md before this reassignment. R29 has naturally ended; its bytes and earlier R27/R28 packets remain frozen. Same active Goal, original model/account, one verifier, protected old Goals and 2D unchanged.
+
+## Where the project stands
+
+Original fixed unit plane, k/d, legal CB geometry, complete complex FF4 and master X remain exactly PROBLEM.md and the active pinned PHAROS_LONG_TERM_TASK.md. Current goal is an exact legal original counterexample; the first milestone H requires one actual finite positive-scale member, fixed-factor original residual NET improvement, all full-wall costs and actual first same-predicate reentry. No infinite invariant theorem or exact root is an additional prerequisite for that first milestone. The current accepted inputs affc6ad13adab66d (same-h finite two contractions and full costs) and 428d11a65fe08077 (one supplied smooth-path complete normalized transfer) do not themselves supply H.
+
+R29 now supplies a complete AUTHOR candidate for the missing actual new-response M/L, one initial parameter intersection and first qualification in an independently specified class. Native whole GM 0c19a97de21509fd remains unverified/null. Main considers its DECLARED scope capable of addressing first H, subject to correctness and exact effective-control-class review; this is not acceptance. The original target remains open. Other five workers continue distinct N56 source family, R45 normalized phase, full leading-defect price, actual real adjoint, and deep continuation. No sibling gate is authorized.
+
+## Your question and concrete deliverable
+
+Prepare and, only after the complete independent review below, submit at most ONE complete R29 consumer at the SAME full declared scope to the sole native verifier. Put the new packet in round30_r29_whole_gate, never edit the frozen R29 source. Read entire R29 S/P, all cost/class/read/source/binding ledgers, exact full native GM evidence and the natural report. Verify source/GM/hash bindings and actual carrying predecessor scopes.
+
+Independent whole final review is already running in sub66 and will be at activations/PHAROS_CB_REAL_RESIDUAL_CLOSURE_20261022/R29_GLOBAL_OUTER_REUSE_WHOLE_ADVICE.md. Read the ENTIRE FINAL report and its final S/P/natural/wholeGM binding BEFORE fact_submit. A provisional or missing report is not clearance. While it is pending, perform useful full-proof/payload preflight. If review exposes a substantive issue, repair the full same proposition with an explicit correction ledger or return the precise unresolved gap without submission. Do not hide the issue by narrowing scope, dropping first reuse, replacing original e, or splitting auxiliary facts. No invented positive review and no automatic second gate/retry.
+
+Checks carrying this consumer: actual initial-gap nonconstant-phase and full Poisson coupling; once-fixed global real polynomial chosen before n/h; full master H2/FF4 norm with no rotation-isometry shortcut; complete outgoing inverse and original load differentiated twice; actual q_B and transported normal/physical area; complete inner inverse retained while its executed perturbation is zero; entire-path max e and fixed q against pre-update e; one finite n/positive h jointly meeting all original source/third/background/root/chart conditions; identical initial/output C tests and reserves, including actual NEW response. Price the independent full inner variation from both qualified states, complete q-chart/inverse/geometry stability and actual accessible violation of the precise old-housing predicate. Distinguish G, eligible C and executed path. No root existence from absence of an exclusion; no blanket all-C invariance. Do not impose an unused receiver/new W continuation or fixed-B-specific escape on this moving-B rule, but do not disguise decorative freedoms as qualified controls.
+
+The entire final independent report, your full preflight and any necessary repairs must support the exact full statement before the sole authorized fact_submit. If accepted, fresh fact_get with full proof must bind exact accepted S/P/predecessors to submitted payload, recording terminal-LF differences. Save actual run id, terminal verdict/errors/gaps, correction ledger, hashes and binding. Report rejection faithfully and stop; do not call author/read advice accepted. No change to frozen author GM. Main will make the final H status report from the actual accepted theorem, not its title.
+
+## Materials and exact reusable inputs
+
+Read expert_guidance/GUIDANCE.md, active pinned task sections3–4, activation INTERFACE.md, PARALLEL12_COMMON.md and 9c877c331b603ab4 scope advice (not predecessor). Your full R29 packet is workers/stage11r2a/results/real_residual_closure_20261022/round29_global_outer_reuse. Main has read S/RESULT/natural, not claimed a whole P reread.
+
+Native affc6ad13adab66d: full positive-scale seed and finite-net source construction; be009316fe50f7a8: original torus collar, complete three-mode physical seed; 0344a2af43a272ae: actual exposed conormal zeros; 9c6765dbbdd8695f: full outgoing inverse/shape/normal calculus at its exact scope; edce6d1507222d53: original source and FF4 conventions; 9777c4cd61c4e2fd: exact strict-nested matching outer analyticity, only if used. Use actual fact_get texts, not author headings. R27/R28 and any new R29 arguments are internal proofs, never accepted predecessors. Only use real external references whose hypotheses you check.
+
+## What failed and why this task
+
+R27 lacked actual first reuse. R28 only excluded localized subclasses and supplied a conditional global-profile repair; its broader C was neither excluded nor qualified. R29 claims to have paid those exact new-response and qualification gaps. This completed specific object now deserves the whole correctness gate rather than another local-constant refinement. Its exact endpoint, macroscopic future receiver and invariant nonstalling remain separate unproved frontiers, studied by distinct helpers/workers. No duplicate R29 proof assignment elsewhere.
+
+## Boundaries
+
+No new actors, computation, private other-worker memory, protected/frozen edits, Goal/model/account changes or outward publication. One coherent entire-gate packet and required timestamped natural report, truthful final scope and next frontier. At most one native submission after actual final whole review. If the final review is still absent after useful preflight, report ready/pending with no submission. No automatic successor. Long-term Goal remains active.

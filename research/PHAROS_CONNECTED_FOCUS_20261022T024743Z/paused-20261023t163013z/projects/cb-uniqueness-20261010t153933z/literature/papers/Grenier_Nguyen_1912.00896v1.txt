@@ -1,0 +1,526 @@
+                                                  Generator functions and their applications
+arXiv:1912.00896v1 [math.AP] 2 Dec 2019
+
+
+
+
+                                                           Emmanuel Grenier∗               Toan T. Nguyen†
+
+                                                                          December 3, 2019
+
+
+
+                                          Abstract
+                                          In [13], we introduced so called generators functions to precisely follow the
+                                          regularity of analytic solutions of Navier Stokes equations. In this short note,
+                                          we give a presentation of these generator functions and use them to give
+                                          existence results of analytic solutions to some classical equations, namely to
+                                          hyperbolic equations, to incompressible Euler equations, and to hydrostatic
+                                          Euler and Vlasov models. The use of these generator functions appear to be
+                                          an alternative way to the use of the classical abstract Cauchy-Kovalevskaya
+                                          theorem [1, 10, 20, 21].
+
+
+                                          1    Introduction
+                                          The general abstract Cauchy-Kovalevskaya theorem has been intensively
+                                          used to construct analytic solutions to various evolution partial differential
+                                          equations, including first order hyperbolic and parabolic equations, or Euler
+                                          and Navier-Stokes equations. We refer for instance to Asano [1], Caflisch
+                                          [10], Nirenberg [20], Safonov [21], among others. In this short note, we use
+                                          generators functions as introduced in [13] to obtain existence results for these
+                                          equations. The results are not new, but show the versatility and simplicity
+                                          of use of these generator functions. We believe that such approaches could
+                                          be used on many other equations and provide easy ways to get existence
+                                          results or to investigate instabilities.
+                                             ∗
+                                               Equipe Projet Inria NUMED, INRIA Rhône Alpes, Unité de Mathématiques Pures et
+                                          Appliquées., UMR 5669, CNRS et École Normale Supérieure de Lyon, 46, allée d’Italie,
+                                          69364 Lyon Cedex 07, France. Email: Emmanuel.Grenier@ens-lyon.fr
+                                             †
+                                               Department of Mathematics, Penn State University, State College, PA 16803. Email:
+                                          nguyen@math.psu.edu. TN’s research was partly supported by the NSF under grant
+                                          DMS-1764119, an AMS Centennial fellowship, and a Simons fellowship.
+
+
+                                                                                     1
+    Let us first introduce generator functions in the particular case of a
+periodic function f (t, x) on t ≥ 0 and x ∈ Td , d ≥ 1. For z ∈ R, we
+introduce the generator function Gen[f ] defined by
+                                       X
+                       Gen[f ](t, z) =   ez|α| |fα (t)|              (1.1)
+                                         α∈Zd
+
+in which fα denotes the Fourier transform of f (t, x) with respect to x ∈ Td .
+If f is analytic in x, Gen[f ] is only defined for small enough |z|, up to the an-
+alyticity radius of f (t, .). The results in this note also apply to the case when
+x ∈ Rd , with which the above summation is replaced by the integral over
+Rd . In applications, we may also introduce generator functions depending
+on multi-variables z = (z1 , · · · , zd ) that correspond to the analyticity radius
+of f (x) in (x1 , · · · , xd ), respectively; see, for instance, [13] for the case of
+boundary layers on the half space T × R+ .
+    First note that generator functions are non negative, and that all their
+derivatives are non negative and non decreasing in z. Moreover generator
+functions have very nice properties with respect to algebraic operations and
+differentiation. Namely they ”commute” with the product, the sum and the
+differentiation, making their use very versatile.
+
+Lemma 1.1. For any f, g, there hold the following properties
+
+                         Gen[f + g] ≤ Gen[f ] + Gen[g]                         (1.2)
+
+                             Gen[f g] ≤ Gen[f ]Gen[g]                          (1.3)
+                            Gen[∇x f ] = ∂z Gen[f ]                            (1.4)
+                            ∂t Gen[f ] ≤ Gen[∂t f ]                            (1.5)
+for all z ≥ 0.
+
+Proof. Let fα and gα be the Fourier transform of f and g, respectively. It
+follows that
+                            (f g)α = fα ⋆α gα
+for α ∈ Zd . For z ≥ 0, we compute
+                    X                        X X
+     Gen[f g](z) =       ez|α| |fα ⋆α gα | ≤     ez|β| ez|α−β| |fβ ||gα−β |
+                     α∈Zd                     α∈Zd β∈Zd
+
+                  ≤ Gen[f ]Gen[g]
+
+
+
+                                          2
+which is the second inequality. The first and third identities follow directly
+from the definition. The last inequality is a direct consequence of
+
+                                ∂t |fα | ≤ |∂t fα |.
+
+
+
+  The use of generator functions are not limited to polynomial operations.
+Namely, we have
+Lemma 1.2. Let F be an analytic function
+                                  X
+                         F (z) =     an z n
+                                         n≥0
+
+with some convergence radius ρ. Let us introduce
+                                   X
+                           Fe(z) =     |an |z n .
+                                        n≥0
+
+Then, for any function f , provided |f | < ρ, there holds
+
+                          Gen[F (f )] ≤ Fe(Gen[f ]).                      (1.6)
+
+Proof. First, using (1.3), we have
+
+                          Gen[an f n ] ≤ |an |Gen[f ]n .
+
+The lemma follows from multiplying the inequality by z n and summing over
+n.
+
+   Moreover generator functions easily combine with truncation. Let PN
+be the projection of the first N Fourier modes; namely
+                                       X
+                       PN (f )(x) =          eiαx fα .            (1.7)
+                                      α∈Zd ,|α|≤N
+
+Then it follows that
+                            Gen[PN (f )] ≤ Gen[f ].                       (1.8)
+The main point is that if f (t, x) satisfies a non linear partial differential
+equation then Gen[f ] satisfies a similar differential inequality. This inequal-
+ity describes in an acute way how the radius of analyticity shrinks as time
+goes on, and allows to get analytic bounds on f , and in particular to bound
+all its derivatives at the same time. We now illustrate this remark in the
+particular case of hyperbolic equations.
+
+                                         3
+2    Hyperbolic equations
+We consider the following system of evolution equations
+                                ∂t u = A(u, ∇x u)                            (2.1)
+for a vector valued function u = u(x, t), with x ∈ Td , d ≥ 1, and t ≥ 0. We
+assume that the function A(·, ·) satisfies
+                                                          
+              Gen[A(u, ∇x u)] ≤ C0 F (Gen[u]) 1 + ∂z Gen[u]                  (2.2)
+for some constant C0 and some analytic functions F . For instance, A may
+be a quadratic polynomial in u and ∇u, in which case F = Id, or more
+generally, A may be of the form G(u) · ∇x u, for which F = G e (see Lemma
+1.2).
+    We shall construct solutions in the function space Xρ defined by
+                              n                    o
+                       Xρ := u : Gen[u](ρ) < ∞ .                      (2.3)
+
+Theorem 2.1. Let ρ > 0 and u0 be in Xρ . Then the Cauchy problem (2.4)
+with initial data u0 has a unique solution u(t) in Xρ(t) for positive times
+t as long as ρ(t) = ρ − C1 t remains positive, C1 being some large positive
+constant depending on u0 .
+Proof. We shall construct solutions via the standard approximation. First,
+recall the projection PN defined as in (1.7). Let uN (t) be a solution to the
+following regularized equations
+                     ∂t uN = PN A(PN (uN ), ∇x PN (uN ))                     (2.4)
+with initial data uN (0, x) = PN u0 (x) for all N . As the right hand side
+consists of only a finite number of Fourier modes, this equation is in fact an
+ordinary differential equation. Hence there exists a unique solution uN (t),
+defined for t small enough. It suffices to prove that uN (t) is a Cauchy
+sequence in Xρ(t) , as long as ρ(t) remains positive.
+    The Fourier coefficients of the solution to (2.4) satisfy
+                     ∂t uN,α = PN,α A(PN uN , ∇x PN uN )
+where PN,α f denotes the Fourier coefficient fα if |α| ≤ N , and zero, if
+otherwise. We therefore get
+          X                     X
+              ∂t |uN,α |ez|α| ≤   |∂t uN,α |ez|α|
+         |α|≤N                  |α|≤N
+                                 X
+                            ≤           |PN,α A(PN uN , ∇x PN uN )|ez|α| .
+                                |α|≤N
+
+
+                                         4
+Using (1.8) and the assumption (2.2), we obtain the following Hopf-type
+differential inequality
+                                                            
+                ∂t Gen[uN ] ≤ C0 F (Gen[uN ]) 1 + ∂z Gen[uN ] ,    (2.5)
+
+in which C0 is independent of N . For convenience, we set
+
+                          GN (t, z) = Gen[uN (t)](z).
+
+The previous inequality yields
+
+                       ∂t GN ≤ C0 F (GN )(1 + ∂z GN ),                    (2.6)
+
+which is a differential inequality that we will now exploit in order to bound
+uN and all its derivatives. Note that GN is a finite sum and is therefore
+defined for all z. As N goes to +∞, GN (0, z) converges to Gen[u0 ](z),
+which is defined for |z| ≤ ρ.
+    As usual with analytic solutions, the domain of analyticity shrinks with
+time, hence we introduce
+
+                           FN (t, z) = GN (t, θ(t)z)
+
+for t, z ≥ 0, where θ(·) will be determined later. It follows that FN satisfies
+
+               ∂t FN ≤ C0 F (FN ) + C0 (F (FN ) + θ ′ (t)z)∂z FN .        (2.7)
+
+Note that FN is defined for any z. In the limit N → +∞ we focus on
+0 ≤ z ≤ ρ.
+    We will choose θ(t) is such a way that the characteristics of (2.7) are
+outgoing on [0, ρ], namely such that at z = 0, F (FN ) > 0 (which is always
+satisfied) and such that at z = ρ, F (FN ) + θ ′ (t)ρ < 0.
+    At t = 0, we choose θ(0) = 1 and thus
+
+            FN (0, z) = GN (0, z) = Gen[PN u0 ](z) ≤ Gen[u0 ](z),
+
+which is well-defined on [0, ρ]. Set
+
+                           M0 = sup Gen[u0 ](z).
+                                  0≤z≤ρ
+
+We will focus on times 0 ≤ t ≤ TN such that FN (t, z) ≤ 2M0 for 0 ≤ t ≤ TN
+and 0 ≤ z ≤ ρ. We choose
+
+                           θ(t) = 1 − F (3M0 )ρ−1 t.
+
+                                       5
+Observe that on 0 ≤ t ≤ TN , as long as θ(t) > 0, F (FN ) + θ ′ (t)ρ < 0. On
+such a time interval, (2.7) is a nonlinear transport equation with a source
+term and with outgoing characteristics at 0 and ρ. As a consequence, we
+have
+          ∂t sup FN (t, z) ≤ C0 sup F (FN (t, z)) ≤ C0 F (2M0 ),
+              0≤z≤1                0≤z≤1
+hence
+                        FN (t, z) ≤ M0 + C0 tF (2M0 ).
+Classical arguments then leads to the fact that TN is bounded away from 0,
+namely there exists some T > 0 such that TN ≥ T for any N , and such that
+ρ(t) > 0 for any t ≤ T . This implies that
+                      FN (t, z) ≤ C(FN (0, z)) ≤ C(M0 )
+for any 0 ≤ z ≤ ρ and any 0 ≤ t ≤ T . Thus uN (t) is uniformly bounded in
+Xρ(t) for all N . As a consequence, uN and all its derivatives of all orders are
+uniformly bounded in L∞ . Up to the extraction of a subsequence, uN and all
+its derivatives converge uniformly, towards some function u, solution of (2.4).
+Moreover, classical arguments show that u(t) ∈ Xρ(t) for any 0 ≤ t ≤ T ,
+which ends the proof of the theorem.
+
+
+3    Euler equations
+In this section, we apply the previous framework to construct analytic so-
+lutions to incompressible Euler equations on Td or Rd , d ≥ 2. Namely, we
+consider
+                           ∂t u + u · ∇u + ∇p = 0
+                                                                     (3.1)
+                                         ∇·u =0
+on Td (the case Rd is treated similarly). Again, the existence result is
+classical (see, for instance, [4, 5]). The function space Xρ is defined in (2.3).
+We have
+Theorem 3.1. Let ρ > 0 and u0 be a divergence-free vector field in Xρ .
+Then the Cauchy problem (3.1) with initial data u0 has a solution u(t) in
+Xρ(t) for positive times t as long as ρ(t) = ρ− C1 t remains positive, C1 being
+a constant depending on u0 .
+Proof. Introduce the Leray projector P, projection onto the divergence-free
+L2 vector space. In Fourier coefficients, Pα is an d × d matrix with entries
+                                            αj αk
+                           (Pα )jk = δjk −        .
+                                            |α|2
+
+                                       6
+In particular, |Pα | is bounded, uniformly in α ∈ Zd . Taking the Leray
+projection of (3.1), we obtain
+
+                             ∂t u = −P(u · ∇u),                            (3.2)
+
+which falls into the previous abstract framework. It remains to check the
+assumption (2.2). Indeed, using (1.2) and the uniform boundedness of |Pα |
+in α, we compute
+
+    Gen[P(u · ∇u)] ≤ Gen[u · ∇u] ≤ Gen[u]Gen[∇u] ≤ Gen[u]∂z Gen[u].
+
+Theorem 3.1 follows from Theorem 2.1, upon noting that the divergence-free
+condition is invariant under (3.2).
+
+
+4    Hydrostatic Euler equation and Vlasov models
+In this section, we apply the abstract framework to two more examples that
+arise as a singular limit of Euler equations and Vlasov-Poisson systems. The
+first is the hydrostatic Euler equations which read
+
+                               ∂t ω + u · ∇ω = 0,                          (4.1)
+
+on T × [−1, 1] for vorticity function
+
+                                   ω = ∂y2 ϕ                               (4.2)
+
+and velocity field u = ∇⊥ ϕ, with ϕ being the stream function, satisfying the
+boundary condition
+                                 ϕ|y=±1 = 0.                            (4.3)
+The model (4.1)-(4.3) can be derived from the two-dimensional incompress-
+ible Euler equations in a narrow channel [19, 12, 9]. The Cauchy problem for
+data with Sobolev regularity is illposed [15], except for convex profiles [8],
+due to the loss of derivatives in x through u2 = −∂x ϕ = −∂x ∂y−2 ω. However,
+the local solution can be constructed for data with analytic regularity [18].
+    We now show that the previous abstract framework also applies to the
+hydrostatic Euler model (4.1)-(4.3). For z ≥ 0, we introduce the notion of
+generator functions as follows:
+                               XX                                   zβ
+                Gen[ω](z) :=             ez|α| k∂yβ ωα kL∞ [−1,1]      ,   (4.4)
+                                                                    β!
+                               α∈Z β≥0
+
+
+
+                                         7
+in which ωα (y) denotes the Fourier transform of ω(x, y) with respect to x.
+The analyticity radius for x and y needs not to be the same [13], however
+for simplicity, we have taken the generator of the form (4.4). We obtain the
+following.
+Theorem 4.1. Let ρ > 0 and ω0 be in Xρ . Then, the Cauchy problem
+(4.1)-(4.3) with initial data ω0 has a solution ω(t) in Xρ(t) for positive times
+t as long as ρ(t) = ρ − 3C1 t remains positive, C1 being a constant depending
+on ω0 .
+Proof. Let us first check the properties of the new generator function. For
+any f, g, we compute
+                                X X                    β!         ′         ′
+              ∂yβ (f g)α =                         ′       ′
+                                                               ∂yβ fα′ ∂yβ−β gα−α′ ,
+                                                  β !(β − β )!
+                                α′ ∈Z 0≤β ′ ≤β
+
+for any α ∈ Z and β ≥ 0. Therefore, for z ≥ 0, we have
+
+   Gen(f g)(z)
+     XX                            zβ
+   =         ez|α| k∂yβ (f g)α kL∞
+                                   β!
+        α∈Z β≥0
+        XX X X                                ′                 ′                  zβ
+    ≤                              ez|α| k∂yβ fα′ kL∞ k∂yβ−β gα−α′ kL∞
+                                                                            β ′ !(β − β ′ )!
+        α∈Z β≥0 α′ ∈Z 0≤β ′ ≤β
+                                                                                       ′       ′
+         X XX                                                                     z β z β−β
+                            z|α′ | z|α−α′ |       ′              ′
+    ≤                       e      e          k∂yβ fα′ kL∞ k∂yβ−β gα−α′ kL∞
+                                                                                β ′ !(β − β ′ )!
+        α,α′ ∈Z β≥0 β≥β ′
+
+    ≤ Gen[f ](z)Gen[g](z),
+
+which proves the second identity in Lemma 1.1. The other identities are
+straightforward.
+    Let us now verify assumption (2.2). In this case
+
+                                       A(ω, ∇ω) = −u · ∇ω,
+
+where u = ∇⊥ ϕ, with ϕ defined through (4.2)-(4.3). We first note that
+
+                            Gen[u · ∇ω] ≤ Gen[u]∂z Gen[ω].
+
+Next, ∂y2 ϕ = ω (with the Dirichlet boundary conditions on [−1, 1]) can be
+explicitly solved, leading to
+
+                   kϕkL∞ + k∂y ϕkL∞ + k∂y2 ϕkL∞ ≤ C0 kωkL∞ .
+
+                                                     8
+This yields to                   h                  i
+                      Gen[u] ≤ C0 Gen[ω] + ∂z Gen[ω] ,
+
+recalling the loss of derivatives in variable x through u2 = −∂x ϕ. As a
+result, we have obtained
+                                  h                  i
+            Gen[A(ω, ∇ω)] ≤ C0 Gen[ω] + ∂z Gen[ω] ∂z Gen[ω].        (4.5)
+
+To fit into the previous framework, we introduce the vector functions
+
+          U := [ω, ∇ω],       A(U, ∇U ) := [A(ω, ∇ω), ∇A(ω, ∇ω)].
+
+It follows that ∂t U = A(U, ∇U ). The theorem follows from the previous
+abstract framework.
+
+    We conclude our paper with an application to kinetic models, known as
+the kinetic incompressible Euler and Vlasov-Dirac-Benney systems. These
+models are derived from the quasineutral limit or the vanishing Debye length
+limit of Vlasov-Poisson systems [7, 11, 14, 16, 2, 15]. The Vlasov equation
+reads
+                      ∂t f + v · ∇x f − ∇x ϕ · ∇v f = 0,                (4.6)
+on Td × Rd , d ≥ 1, where the potential function ϕ is defined by
+                              Z
+                          ϕ=      f (t, x, v) dv − 1                           (4.7)
+                                  Rd
+
+for the Vlasov-Dirac-Benney system [2, 14], or alternatively, defined through
+the elliptic equation
+                                       Z            
+                      − ∆ϕ = ∇ · ∇ · f v ⊗ v dv                          (4.8)
+
+for the kinetic incompressible Euler model [7]. Again, the system (4.6)-(4.8)
+experiences a loss of derivatives in x. As a consequence, the Cauchy problem
+for data with Sobolev regularity is illposed [15], except for stable data [3, 16].
+The local analytic solutions were constructed in [14, 17, 6].
+    We now show that the abstract framework also applies to the kinetic
+model (4.6)-(4.8). Indeed, we introduce the following modified notion of
+generator functions:
+                              X X                                       zβ
+              Gen[f ](z) :=              ez|α| khvim ∂vβ fα kL∞ (Rd )      ,   (4.9)
+                                                                        β!
+                              α∈Zd β≥0
+
+
+                                          9
+for some m > d + 2, in which fα (v) denotes the Fourier transform of f (x, v)
+with respect to x, and hvi = (1 + kvk2 )1/2 . With exception of the weight
+in v, the generator function is identical to (4.4). Thus, Lemma 1.1 follows
+similarly. As a result, we have the following
+
+Theorem 4.2. Let ρ > 0 and f0 be in Xρ . Then, the Cauchy problem (4.6)-
+(4.8) with initial data f0 has a solution f (t) in Xρ(t) for positive times t as
+long as ρ(t) = ρ − 3C1 t remains positive, where C1 is a constant depending
+on f0 .
+
+Proof. It remains to verify assumption (2.2) for
+
+                           A(f, ∇v f ) = ∇x ϕ[f ] · ∇v f
+
+for ϕ[f ] defined by the relation (4.7) or (4.8). In the first case, for α 6= 0,
+we have                    Z
+                   |ϕα | ≤    |fα (t, v)| dv ≤ C0 khvim fα kL∞
+                            Rd
+for some m > d. The second case is similar, with m > d + 2. This proves
+that
+                       Gen[∇x ϕ] ≤ C0 ∂z Gen[f ]
+and hence
+                   Gen[A(f, ∇v f )] ≤ C0 ∂z Gen[f ]∂z Gen[f ].
+Again, as in the previous case, to fit into the abstract framework, we intro-
+duce the vector functions
+
+                                 U := [f, ∇x f, ∇v f ]
+
+            A(U, ∇U ) := [A(f, ∇x f ), ∇x A(f, ∇x f ), ∇v A(f, ∇x f )],
+which yields ∂t U = A(U, ∇U ). The theorem follows from Theorem (2.1).
+
+
+References
+ [1] K. Asano. A note on the abstract Cauchy-Kowalewski theorem. Proc.
+     Japan Acad. Ser. A Math. Sci., 64(4):102–105, 1988.
+
+ [2] C. Bardos. About a Variant of the 1d Vlasov equation, dubbed “Vlasov-
+     Dirac-Benney” Equation. Séminaire Laurent Schwartz - EDP et appli-
+     cations, 15:21 p., 2012-2013.
+
+
+                                          10
+ [3] C. Bardos and N. Besse. The Cauchy problem for the Vlasov-Dirac-
+     Benney equation and related issues in fluid mechanics and semi-classical
+     limits. Kinet. Relat. Models, 6(4):893–917, 2013.
+
+ [4] C. Bardos and S. Benachour. Domaine d’analycité des solutions de
+     l’équation d’Euler dans un ouvert de Rn . (French) Ann. Scuola Norm.
+     Sup. Pisa Cl. Sci. (4) 4 (1977), no. 4, 647-687.
+
+ [5] C. Bardos, S. Benachour, and M. Zerner. Analyticité des solutions
+     périodiques de l’équation d’Euler en deux dimensions. (English sum-
+     mary) C. R. Acad. Sci. Paris Sér. A-B 282 (1976), no. 17, Aiii, A995-
+     A998.
+
+ [6] M. Bossy, J. Fontbona, P.-E. Jabin, and J.-F. Jabir. Local exis-
+     tence of analytical solutions to an incompressible Lagrangian stochas-
+     tic model in a periodic domain. Comm. Partial Differential Equations,
+     38(7):1141–1182, 2013.
+
+ [7] Y. Brenier. A Vlasov-Poisson type formulation of the Euler equations
+     for perfect incompressible fluids. Rapport de recherche INRIA, 1989.
+
+ [8] Y. Brenier. Homogeneous hydrostatic flows with convex velocity pro-
+     files. Nonlinearity, 12(3):495–512, 1999.
+
+ [9] Y. Brenier. Remarks on the derivation of the hydrostatic Euler equa-
+     tions. Bull. Sci. Math., 127(7):585–595, 2003.
+
+[10] R. E. Caflisch. A simplified version of the abstract Cauchy-Kowalewski
+     theorem with weak singularities. Bull. Amer. Math. Soc. (N.S.),
+     23(2):495–500, 1990.
+
+[11] E. Grenier. Limite quasineutre en dimension 1. In Journées “Équations
+     aux Dérivées Partielles” (Saint-Jean-de-Monts, 1999), pages Exp. No.
+     II, 8. Univ. Nantes, Nantes, 1999.
+
+[12] E. Grenier. On the derivation of homogeneous hydrostatic equations.
+     M2AN Math. Model. Numer. Anal., 33(5):965–970, 1999.
+
+[13] E. Grenier and T. T. Nguyen. L∞ instability of Prandtl’s layers. Annals
+     of PDE, 2019.
+
+[14] D. Han-Kwan. Quasineutral limit of the Vlasov-Poisson system with
+     massless electrons. Comm. Partial Differential Equations, 36(8):1385–
+     1425, 2011.
+
+                                     11
+[15] D. Han-Kwan and T. T. Nguyen. Ill-posedness of the hydrostatic Euler
+     and singular Vlasov equations. Arch. Ration. Mech. Anal., 221(3):1317–
+     1344, 2016.
+
+[16] D. Han-Kwan and F. Rousset. Quasineutral limit for Vlasov-Poisson
+     with Penrose stable data. Ann. Sci. Éc. Norm. Supér. (4), 49(6):1445–
+     1495, 2016.
+
+[17] P.-E. Jabin and A. Nouri. Analytic solutions to a strongly nonlinear
+     Vlasov equation. C. R. Math. Acad. Sci. Paris, 349(9-10):541–546,
+     2011.
+
+[18] I. Kukavica, R. Temam, V. C. Vicol, and M. Ziane. Local existence and
+     uniqueness for the hydrostatic Euler equations on a bounded domain.
+     J. Differential Equations, 250(3):1719–1746, 2011.
+
+[19] P.-L. Lions. Mathematical topics in fluid mechanics. Vol. 1, volume 3 of
+     Oxford Lecture Series in Mathematics and its Applications. The Claren-
+     don Press, Oxford University Press, New York, 1996. Incompressible
+     models, Oxford Science Publications.
+
+[20] L. Nirenberg. An abstract form of the nonlinear Cauchy-Kowalewski
+     theorem. J. Differential Geometry, 6:561–576, 1972. Collection of ar-
+     ticles dedicated to S. S. Chern and D. C. Spencer on their sixtieth
+     birthdays.
+
+[21] M. V. Safonov. The abstract Cauchy-Kovalevskaya theorem in a
+     weighted Banach space. Comm. Pure Appl. Math., 48(6):629–637, 1995.
+
+
+
+
+                                     12
+

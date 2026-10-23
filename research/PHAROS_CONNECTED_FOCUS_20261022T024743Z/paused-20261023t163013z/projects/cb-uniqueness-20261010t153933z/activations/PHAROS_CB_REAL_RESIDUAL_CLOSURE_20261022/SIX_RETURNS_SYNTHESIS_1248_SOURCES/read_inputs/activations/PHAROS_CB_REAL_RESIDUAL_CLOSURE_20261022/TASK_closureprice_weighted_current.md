@@ -1,0 +1,16 @@
+# R5 — actual observed phase through the complete weighted shell current
+
+## Where the project stands
+Read COMMON, fixed PROBLEM and GUIDANCE. Exact original distinct CB/one fixed unit plane/full FF4 Goal remains open. Nativeac6edaca56e3ddfa is one compatible finite H and first reentry, native34fbf721b9d4334b is initial leading-real-source price, native51343c4890a489e9 is conditional cost-to-endpoint only. Main fully received your latest natural20261023T115935Z, a55d417109bf166a. R4 AUTHOR7e058d027c562c79 gives actual phase normalform and a nonzero quadratic coefficient, but no signed total comparison. Independent whole review will be arranged; preserve all prior packets.
+
+## Your question
+Test a different mechanism for the SAME frozen ac6 first output: bound the complete OBSERVED signed phase remainder using the exact weighted shell-current identity, with the Poisson/master-X dual weights themselves as test functions. Keep z=-U_D|Sigma, cD=q_B-Lambda_B z, J=Im(z conjugate(q_B)). The identity from RETHLAS_ERROR_IDENTITY_ADVICE gives a weighted bulk current plus the full quadratic boundary term. Can the actual finite source/quadrature/passive/Gram structure make this weighted bulk contribution a strict useful fraction of the original residual, or yield a favorable original-X correlation, without a new n,h,delta,f or assumed pointwise quadratic phase? Derive any needed identity internally from nativeedce6d1507222d53/9c6765dbbdd8695f. A bound on the relevant observation-dual weights is preferable to an unneeded uniform bound for arbitrary weights.
+
+## Materials
+Your complete R3/R4 packets; RETHLAS_ERROR_IDENTITY_ADVICE.md and its exact source ledger (history is literature, not a fact); METHOD_RETURNS_SYNTHESIS_1158.md is preliminary advice until its complete ledger is supplied. Native original sourceaffc/be009/ac6 and complete Green lawedce at exact scopes. Closurephase R2 AUTHOR supplies a paid pairing repair only AFTER a useful supplied phasecontrol; it does not fill this estimate. Closureadjoint separately studies augmented target selection, closurebudget quantitative outgoing Runge, so stay with this exact conserved-current test.
+
+## What already failed
+The optical constant weight controls only one scalar. A positive quadratic coefficient does not bound a signed sum; upper remainder constants not selected in old e_star are not automatically affordable. Exact finite-source notation does not make its phase real. Retain all aperture masses/spreads, three coefficients, full load/Gram/background and every actual fluid wall. Do not replace an observed norm by a graph norm defined through the desired inverse.
+
+## Why this follow-up
+The coefficient expansion is complete but its sign remains unpaid. The new historical-current identity tests a materially different cancellation before taking norms. Deliver a whole AUTHOR proof/diagnosis with the actual strongest inequality and parameter order, not another conditional single-step restatement. No fact_submit/new actors/Goal operations/automatic successor; exact native GM readback, full source-cost ledger and timestamped natural report. Computation only via pharos compute DEFAULT for a named need; none requested.

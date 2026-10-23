@@ -1,0 +1,24 @@
+# stage11r2a R31 — actual positive-scale budget-to-limit interface
+
+## Where the project stands
+Main fully read completed093032 natural, entire accepted ac6edaca56e3ddfa statement, actual correct/0critical/0gaps terminal and exact fresh native S/P/predecessor binding. Main classifies this as FIRST H ACHIEVED at pinned3.1–3.3 scope. Same long-termGoal remainsactive: exact legal originalCBcounterexample is unproved. No infinite recurrence follows from firstH. Preserve all frozen R29/R30 files.
+
+Current mechanism work is actual whole-source price, physical real adjoint, correlated-source handoff, deep continuation and deep source inputs. Your distinct bounded preparation is the precise geometric/PDE limit interface, tied to the actual accepted finite positive-scale seed. It must tell those mechanisms exactly what cumulative budget suffices. Do not claim that a conditional limit theorem provides the missing renewing control.
+
+## Your question
+Starting with the actual finite n,h*, legal marked D*,B0 and complete forward operators of nativeac6, prove a quantitative sufficient budget-to-limit proposition for a sequence of REAL complete-wall ordinary ambient updates, allowing finitely many paid regraphs. Derive a finite low-order cumulative smallness allowance from the actual positive reach/channel/gap/embedding and complete inverse constants, and sufficient summability hypotheses for every fixed higher Cj norm. Under these explicitly stated independent geometric update budgets and original residual e_l->0 in the unchanged masterX, prove the limit pair remains distinct legalCB, has strictly positive marked channels and whole-wall embedding/one-sidedness/material-boundary-ownexterior connectedness, solves the original unit-plane full outgoing PDE, and has exactlyequalcompleteFF4.
+
+The useful technical point is to avoid an impossible infinite intersection of initial smallness conditions: only finitely many low-order norms should need small TOTAL variation to preserve geometry/inverse; every higherfixedj may have its own finite summable allowance without uniformallorders analytic/Gevrey bounds. Show this from actual composition/inverse/normal/regraph recursions, not by assuming the limiting diffeomorphism/PDEalreadyexists. Keep independent D/B maps and wholehiddenfluid, no sphere-mode truncation, no newobserver or physicalincident. Retain strict positive separation/distinction using the original gap, including if topology already distinguishes them. Use correct fixed-space DtN weak inverse stability to pass the original load and strong farobserver/FF4; convergence of X observations alone does not imply boundarytrace convergence.
+
+State one transparent sufficient rate package, for example e_l<=q^l e0 and actual fixed-order update costs bounded by C_j e_l^(alpha_j) with alpha_j>0 (if that really suffices), separating any uniform complete inverse assumption that can be DERIVED from low-order map control from one thatmustremaininput. No free assumption of renewed angle, feasible controls or preserved qzerocharts. If the same q charts are genuinely needed to define futurealgorithm, distinguish their preservation budget from what is needed onlyfor the legalendpoint. Do not import unnecessary analytic regularity thatwouldconceal knownreference exclusions.
+
+Deliver exact endpoint-conversion statement/proof and costdictionary for futurecontrolworkers, or a precise missing geometric/PDE ingredient. No trajectory existence claimed, no infiniteH claimed, no new fact_submit in this bounded preparatory round. This is one necessary interface audit; do not generate a sequence of conditional restatements or call its assumptions the solved core.
+
+## Materials and why this task
+Nativeac6edaca56e3ddfa: accepted finite firstH andactualseed/ordinarycosts; native9c6765dbbdd8695f: complete actual fixed-space inverse/shape/normal calculus; nativebe009/affc: finitepositivegeometry andfullsource. Read pinnedtask§5 exactlimit and near-spherecountercheck, currentGUIDANCE, INTERFACE, sub70/AFTER_FIRST_H_ARCHITECTURE_ADVICE.md and mainc5ce64b6904a6ce5. Actualrenewal remainswiththe other mechanismprobes, not anassumptionadvertisedasprogress. ExistingR18same-order/Gevrey reset isnotautomaticallyrequired for ordinaryC-infinity endpoint.
+
+R30 ended successfully with acceptedfiniteH; a third fixedprofile contraction wouldnot address the next globaltask. This single budget-to-limit interface uses your actualconstant knowledge and prepares the exactconsumer while mainredirects toward nonstallingactual-target controls. Gradeit asconditionalpreparation, notanotherHbreakthrough. All necessaryprimary facts at exactscope, noAUTHORpredecessors.
+
+## Boundaries
+Oneboundedround31 withcomplete S/P/RESULT/fullcost/readledger/wholeGM/hashreadback/naturalreport. No gate, automatic successor, newactors, mathcompute, privateotherworker/protected/frozen/otherproject/Goal/model/account/outwardactions. Original Goal staysactive.
+

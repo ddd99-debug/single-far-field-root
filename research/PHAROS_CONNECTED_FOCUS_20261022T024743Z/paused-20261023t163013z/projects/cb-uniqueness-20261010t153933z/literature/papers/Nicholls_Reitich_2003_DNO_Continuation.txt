@@ -1,0 +1,2019 @@
+Numer. Math. (2003) 94: 107–146
+Digital Object Identiﬁer (DOI) 10.1007/s002110200399             Numerische
+                                                                 Mathematik
+
+
+
+Analytic continuation
+of Dirichlet-Neumann operators
+David P. Nicholls, Fernando Reitich
+School of Mathematics, University of Minnesota, Minneapolis, MN 5545, USA;
+e-mail: {nicholls,reitich}@math.umn.edu
+
+Received October 10, 2000 / Revised version received January 21, 2002 /
+Published online June 17, 2002 – Springer-Verlag
+                                 c                 2002
+
+
+
+Summary. The analytic dependence of Dirichlet-Neumann operators
+(DNO) with respect to variations of their domain of deﬁnition has been
+successfully used to devise diverse computational strategies for their es-
+timation. These strategies have historically proven very competitive when
+dealing with small deviations from exactly solvable geometries, as in this
+case the perturbation series of the DNO can be easily and recursively eval-
+uated. In this paper we introduce a scheme for the enhancement of the
+domain of applicability of these approaches that is based on techniques of
+analytic continuation. We show that, in fact, DNO depend analytically on
+variations of arbitrary smooth domains. In particular, this implies that they
+generally remain analytic beyond the disk of convergence of their power se-
+ries representations about a canonical separable geometry. And this, in turn,
+guarantees that alternative summation mechanisms, such as Padé approxi-
+mation, can be effectively used to numerically access this extended domain
+of analyticity. Our method of proof is motivated by our recent development
+of stable recursions for the coefﬁcients of the perturbation series. Here, we
+again utilize this recursion as we compare and contrast the performance of
+our new algorithms with that of previously advanced perturbative methods.
+The numerical results clearly demonstrate the beneﬁcial effect of incorporat-
+ing analytic continuation procedures into boundary perturbation methods.
+Moreover, the results also establish the superior accuracy and applicability
+of our new approach which, as we show, allows for precise calculations
+corresponding to very large perturbations of a basic geometry.
+108                                                       D.P. Nicholls, F. Reitich
+
+
+1 Introduction
+
+Many fundamental problems in mathematical physics are phrased in terms of
+partial differential equations posed on irregular or moving domains. While,
+in many cases, the equations governing quantities in the interior of the do-
+main may be simple (linear, and even constant coefﬁcient), the geometrical
+complexity of the boundary and/or nonlinearities in the boundary conditions
+generally render these problems analytically intractable. This is the case,
+for instance, for standard boundary value problems such as those arising in
+scattering models associated with irregular obstacles (see e.g. [3]), or for
+classical free boundary problems such as those modeling water waves, Hele-
+Shaw ﬂows [15], precipitate growth, and solid-liquid phase transformations
+[12]. It is a general principle of the aforementioned problems that a simpli-
+ﬁcation and reduction in dimension can be accomplished by considering the
+ﬁeld quantities evaluated at the boundary and, if applicable, the shape of the
+boundary itself, as fundamental variables. From these boundary variables
+the ﬁeld quantities can be recovered from suitable representation formulas.
+Generally, a complication in such a reduction is that normal derivatives of the
+ﬁelds at the boundary of their domain of deﬁnition may be required (to en-
+force continuity of electromagnetic quantities, or kinematic/dynamic com-
+patibility, or conservation of energy, etc). Such requirements then demand
+that Dirichlet-Neumann operators (DNO), and their higher order analogues,
+enter into these surface formulations to relate boundary values (“Dirichlet
+data”) to normal derivatives (“Neumann data”).
+    From a computational perspective, the above reduction procedure makes
+the accurate and stable estimation of DNO essential. Among the myriad
+of methods that can be devised for the numerical approximation of DNO,
+boundary perturbation methods present an appealing alternative within their
+regime of relevance. These methods are based on the observation that for
+certain (“separable”) simple geometries, DNO can be explicitly constructed.
+Thus, a perturbation series in powers of a parameter measuring deviation
+from such a geometry can be effectively obtained through the recursive so-
+lution of a sequence of relatively simple problems. A particularly attractive
+feature of these methods is that, in contrast with alternative approaches (e.g.
+ﬁnite elements or surface potentials), their implementation and performance
+do not depend strongly on the spatial dimension. In fact, it has been shown
+that perturbation methods can lead very efﬁciently to highly accurate results
+for small to moderate perturbations of two- and three-dimensional separable
+geometries, see e.g. [10, 16, 17, 20, 21, 9, 14, 19, 18, 27]. For large deforma-
+tions, on the other hand, these implementations are limited by the radius of
+convergence of the perturbation series. In this paper we address this very
+issue, as we introduce a scheme for the enhancement of the domain of ap-
+plicability of boundary perturbation approaches that is based on techniques
+Analytic continuation of Dirichlet-Neumann operators                        109
+
+
+of analytic continuation. We show that, in fact, DNO depend analytically
+on variations of arbitrary smooth domains (see Sect. 3). In particular, this
+implies that they generally remain analytic beyond the disk of convergence
+of their power series representations about a canonical geometry. And this,
+in turn, guarantees that alternative mechanisms for summation of Taylor
+series, such as Padé approximation, can be effectively used to numerically
+access this extended domain of analyticity (corresponding to large deforma-
+tions; see Sect. 5). As we demonstrate, the incorporation of these analytic
+continuation techniques substantially improves the overall performance of
+algorithms based on boundary variations.
+     The extended analyticity theorems for DNO that we present in Sect. 3 and
+4 are in the spirit of the results in [3] where similar properties were shown to
+hold for solutions to (exterior) scattering problems. In [3] these properties
+were established through a careful inversion in a space of holomorphic
+functions of an appropriate integral equation formulation. Our method of
+proof is quite different and, in fact, more direct and generally applicable, as
+it is based on the inductive estimation of suitable recurrences for the Taylor
+coefﬁcients of the ﬁeld quantities. In particular, and as we show in Sect. 4, a
+simple extension of our arguments delivers an alternative proof of the exact
+analogue of the results in [3], namely that of joint analyticity of the ﬁelds
+in spatial variables and variation parameter.
+     As we said, the recurring nature of the formulas for the coefﬁcients in
+a representation of the DNO in powers of a boundary roughness parame-
+ter constitutes a main ingredient in perturbative approaches. And, in fact,
+several implementations of these recursions have been proposed. In the con-
+text of simulations of gravity water waves, for instance, the early work of
+Dommermuth and Yue [10] advocated the expansion of the ﬁeld (i.e. the
+velocity potential) in powers of the water’s surface elevation and the sub-
+sequent evaluation of its normal derivative (normal velocity). In contrast,
+and still within the context of water waves, Craig and Sulem [9] later on
+devised a recursion that applies to the DNO itself and thus directly produces
+the normal velocity at the surface from the values of the potential there (see
+also [26,23,22, 7]). Their scheme, in fact, closely resembles that introduced
+earlier by Milder [16, 17] (see also [20, 21, 14, 19, 18, 27]) in his studies of
+electromagnetic ocean scattering. Interestingly, we have recently shown [24]
+that none of these procedures produces recursions that are suitable for an in-
+ductive estimation that would lead to a proof of analyticity of DNO. Indeed,
+we have demonstrated that both the “ﬁeld expansion” (FE) approach of [10]
+and the “operator expansion” (OE) method of [9, 16, 17] result in recurrences
+that contain cancellations and, thus, lead to rather unstable numerics (see
+Sect. 2). From a theoretical standpoint, these cancellations conspire against a
+straightforward estimation of the terms in the series. In [24] we resolved this
+110                                                       D.P. Nicholls, F. Reitich
+
+
+problem by introducing yet another set of recursive formulas for the Taylor
+series of the DNO, leading to what we termed the method of “transformed
+ﬁeld expansions” (TFE). These formulas, which are obtained after a change
+of variables is effected that transforms the perturbed domain onto the unper-
+turbed geometry, can be shown to be free of cancellations and were used in
+[24] to establish the analyticity of DNO for small boundary perturbations.
+Here, we again utilize this idea to establish the analytic continuation results
+mentioned above.
+    The paper is organized as follows: ﬁrst, and for the sake of completeness,
+we review, in Sect. 2, the basic concepts relating to perturbation methods
+as applied to the approximation of DNO. We further introduce the FE and
+OE implementations and we demonstrate their rather unstable behavior,
+due to the presence of strong cancellations in the associated recursions. In
+Sect. 3 we introduce our new recurrence based on collapsing the perturbed
+domains onto the unperturbed geometry. We show that, in contrast with
+those arising in the OE and FE schemes, these formulas can in fact be used to
+establish the analyticity of DNO for perturbations of an arbitrary (smooth)
+domain. A similar, though slightly more subtle, argument is presented in
+Sect. 4 that shows that, for analytic perturbations, the ﬁeld is in fact jointly
+analytic in spatial variables and perturbation parameter. Finally, in Sect. 5,
+we present a variety of numerical results that demonstrate the beneﬁcial
+effect of incorporating analytic continuation mechanisms into perturbative
+approaches as we compare the OE and FE schemes with our new TFE
+method. These results also establish the superior accuracy and applicability
+of TFE which, as we show, allows for precise calculations corresponding to
+very large perturbations of a basic geometry.
+
+
+2 Perturbative methods for evaluation of DNO
+
+In this section we review the fundamental ideas underlying the perturbative
+expansion of DNO as we introduce the recursive formulas that constitute
+the basis of the various implementations of these approximation schemes.
+Clearly, the details of these recurrences will depend upon the physical model
+under consideration, its natural characteristics, and geometrical features. For
+the sake of deﬁniteness, and for ease of comparison with prior work, here
+we shall consider a model that arises in the study of water waves [10, 9] and
+which leads to the DNO associated with a (periodic) rectangular geometry.
+As will be evident, our results apply more generally to perturbations of any
+exactly solvable geometry. More precisely, we shall consider
+
+(1)           Sσ = {(x, y) ∈ Rd−1 × R | − 1 < y < σ(x)}
+Analytic continuation of Dirichlet-Neumann operators                          111
+
+
+and the unique solution, v, of the problem
+
+(2a)           ∆v = 0                                      in Sσ
+(2b)           v(x, σ(x)) = ξ(x)
+(2c)           ∂y v(x, −1) = 0
+(2d)           v(x + γ, y) = v(x, y)                       for all γ ∈ Γ
+
+where Γ ⊂ Rd−1 is a lattice of periodicity. Then the Dirichlet-Neumann
+operator, G(σ), is deﬁned as
+
+(3)                    G(σ) ξ = ∇v|y=σ · (−∇x σ, 1)T .
+
+We remark that the above deﬁnition could be based upon a domain of any
+depth h (i.e. −h < y < σ(x)) or even of inﬁnite depth (−∞ < y < σ(x))
+by suitably adjusting (2c), e.g. for inﬁnite depth by enforcing
+
+(4)                     ∂y v(x, y) → 0          as y → −∞.
+
+    The accurate numerical evaluation of DNO is evidently a nontrivial mat-
+ter as it entails, directly or indirectly, the approximation of singular integrals
+(see e.g. [8]). There is, however, one exception: for a separable geometry, the
+operator can be explicitly found. In our case, such a geometry is provided
+by a “ﬂat ocean”, corresponding to σ = 0. Indeed, in this case, we have
+                                                  
+(5)         G(0) ξ = |D| tanh(|D|)ξ(x) =                           ˆ
+                                                      |k| tanh(|k|)ξ(k)
+                                                  k∈Γ 
+
+for a domain of unit depth (c.f. (1)), or
+                                                  
+(6)                    G(0) ξ = |D| ξ(x) =                    ˆ
+                                                          |k| ξ(k)
+                                                 k∈Γ 
+
+for a domain of inﬁnite depth, where D = −i∇x and Γ  is the conjugate
+lattice to Γ (i.e. wavenumbers). In view of this, a perturbative approach
+suggests itself whereby a general surface is viewed as a deviation from a
+plane. More precisely, a family of surfaces σ = εf , |ε| ≤ ε̄, gives rise to
+DNO, G(εf ), and a perturbation series
+                                        ∞
+                                        
+(7)                       G(εf ) ξ =          (Gn (f ) ξ)εn
+                                        n=0
+
+could be used for their approximation. The feasibility of such an approach
+obviously hinges on two main factors: 1) the convergence of the series (7),
+and 2) the development of an algorithm for the efﬁcient evaluation of its
+coefﬁcients.
+112                                                              D.P. Nicholls, F. Reitich
+
+
+    The question of convergence of the series (7) has a long history and,
+for two-dimensional domains (i.e. d = 2), an afﬁrmative answer can be
+derived from the work of Calderón [4] and Coifman and Meyer [5]. Indeed,
+it follows from these that for any Lipschitz proﬁle f there exists a constant
+B > 0 such that
+
+(8)                    Gn (f ) ξL2 ≤ C ξH 1 B n
+
+which implies that the series (7) converges in L2 for sufﬁciently small values
+of ε. Extensions of these results to higher dimensions were recently estab-
+lished by Craig, Schanz, and Sulem [8] and Craig and Nicholls [6] (see also
+Nicholls and Reitich [24]).
+    As for the numerical evaluation of the Taylor coefﬁcients Gn (f ) in (7),
+the perturbative nature of the series implies that, at least formally, they can
+be recursively obtained. In the next section we review two implementations
+of these recursions that have been previously proposed. As we explain in
+Sect. 2.2 these algorithms, though very efﬁcient, are somewhat limited by
+their conditioning properties.
+
+
+2.1 The ﬁeld expansion and operator expansion methods
+
+A natural approach to the perturbative approximation of DNO, which we
+shall refer to as the method of Field Expansions (FE), consists of simply
+expanding the ﬁeld v = v(x, y, ε) solving Eqn. (2) (or (2) with (2c) replaced
+by (4)), for σ(x) = εf (x), in the form
+                                       ∞
+                                       
+(9)                     v(x, y, ε) =         vn (x, y)εn
+                                       n=0
+
+and, a posteriori, of computing the DNO based on this expansion via the
+formula
+(10)
+                        fl
+                       n−1                           
+                                                     n
+                                                       f l l+1
+  Gn (f ) ξ = −∇x f ·         ∂yl ∇x vn−1−l (x, 0) +      ∂ vn−l (x, 0)
+                           l!                          l! y
+                        l=0                                l=0
+
+(see [10]). For instance, in the case of inﬁnite depth (cf. (4)) it is easy to
+show that the functions vn (x, y) must satisfy
+
+(11a)        ∆vn (x, y) = 0                           in S0
+(11b)        ∂y v(x, y) → 0                           as y → −∞
+(11c)        vn (x, 0) = Hn (x)
+(11d)        vn (x + γ, y) = vn (x, y)                for all γ ∈ Γ
+Analytic continuation of Dirichlet-Neumann operators                                 113
+
+
+where
+                             
+                             n−1
+                                    f n−l n−l
+(12)          Hn (x) = −                   ∂ vl (x, 0) + δn,0 ξ(x)
+                                   (n − l)! y
+                             l=0
+
+and δj,k is the Kronecker delta. A spectral representation of the solution of
+Eqns. (11a), (11b), (11d) is given by
+                                   
+(13)                   vn (x, y) =     dn,k eik·x+|k|y
+                                         k∈Γ 
+
+where dn,k are Fourier coefﬁcients. Eqn. (11c) then translates into the re-
+cursion
+                         
+                         n−1
+(14)          dn,k = −                                            ˆ
+                                      Cn−l,k−q dl,q |q|n−l + δn,0 ξ(k),
+                          l=0 q∈Γ 
+
+
+where the numbers Cl,k are the Fourier coefﬁcients of the function f (x)l /l!,
+that is
+                              f (x)l   
+(15)                                 =    Cl,k eik·x .
+                                 l!      k∈Γ
+
+The formula (14) can be used to recursively evaluate the coefﬁcients dn,k
+and these, in turn, allow for the calculation of the Fourier representation of
+Gn (f ) by means of equation (10).
+    An alternative and elegant scheme for the calculation of the operators
+Gn (f ) was proposed by Milder [16] in the context of ocean scattering and
+again by Craig and Sulem [9] in their study of gravity water waves. The
+method works directly with the DNO without reference to the bulk potential
+and has thus been termed the “Operator Expansion” (OE) method. To review
+this approach, let us assume again that the basic geometry is of inﬁnite extent
+in y, in which case the unperturbed DNO is given by (6). Since the function
+
+(16)                          wp (x, y) = eip·x+|p|y ,
+
+is a solution of (2a), (2d), (4) we have
+                                                             
+                                                               
+(17)       G(εf ) eipx+|p|εf = (∂y − ε∇x f · ∇x ) (eip·x+|p|y )                 ,
+                                                                          y=εf
+
+that is
+                              
+(18)          G(εf ) eipx+|p|εf = (|p| − ε∇x f · ip)eip·x+|p|εf .
+114                                                           D.P. Nicholls, F. Reitich
+
+
+Thus, expanding the equality (18) in the form of a series in ε and equating
+like powers we obtain the recursion
+                        f n n+1 ip·x                f n−1
+       Gn (f )eip·x =      |p|     e    − (∇x f )           · (ip) |p|n−1 eip·x
+                        n!                        (n − 1)!
+                          
+                          n−1          n−l                 
+                                        f          n−l ip·x
+(19)                    −     Gl (f )           |p|    e
+                                       (n − l)!
+                          l=0
+
+or, symbolically,
+(20)
+                                 
+                                 n−1          n−l                
+                fn    n−1                      f          n−l
+Gn (f ) ξ(x) = D D |D|    ξ(x) −     Gl (f )           |D|    ξ(x) .
+                n!                            (n − l)!
+                                              l=0
+
+Finally, using the self-adjoint nature of Gn (f ) and |D|, we may rewrite (20)
+in the form
+
+                             n−1    fn             n−1
+                                                      f n−l
+(21) Gn (f ) ξ(x) = |D|            D Dξ(x)−   |D|n−l          Gl (f )ξ(x)
+                                    n!               (n − l)!
+                                                    l=0
+
+which gives a direct recurrence for the operators Gn (f ).
+
+
+2.2 Cancellations and Ill-conditioning
+
+It is important to note that the above derivations of (14) and (21) are for-
+mal in nature. Indeed, although the results in [4, 5, 8, 6, 24] do guarantee the
+convergence of the expansion (7), the validity of these recursions demands
+more careful consideration. In fact, at ﬁrst glance the formulas would seem
+to require a high degree of regularity on the proﬁle f , as is most evidently
+displayed in equation (21). On the other hand, the theoretical results on an-
+alyticity of DNO apply to general “rough” (Lipschitz or C 1 ) perturbations
+of a plane. As conjectured in [24] and demonstrated in [25], this apparent
+contradiction is at the heart of the unstable behavior of the OE and FE algo-
+rithms in high-order calculations. Indeed, as shown in [24, 25], substantial
+cancellations occur in (14) and (21) so that the overall sums in their re-
+spective right-hand-sides give rise to ﬁnite quantities in spite of possible
+singularities in the individual terms.
+    To motivate the need for a better conditioned approach let us consider
+here the case of smooth (one dimensional) perturbations of the plane y = 0
+given by
+                               f (x) = 2 cos(x)
+Analytic continuation of Dirichlet-Neumann operators                               115
+
+
+
+
+        Fig. 1. Computation of Qn and Pn in ﬁnite precision and exact arithmetic
+
+
+with Dirichlet data
+                                  ξ(x) = 2 cos(x).
+In this case, calculations in exact (rational) arithmetic can be performed by
+resorting to a symbolic manipulator (Maple, in our case) with rather modest
+memory and time requirements. In this manner the precise values of the
+Fourier coefﬁcients dn,k (cf. (14)) and those of an,k corresponding to the
+(periodic) functions
+                                        
+                          Gn (f ) ξ =       an,k eik·x
+                                           k∈Γ 
+
+can be obtained and compared to the outcome of FE and OE implementa-
+tions in double precision arithmetic, respectively. In fact, an even simpler
+calculation can be performed in this case. Indeed, setting Qn = an,n−1 and
+Pn = dn,n+1 we have (see [24])
+
+                               (n − 1)n  (n − 1)n−l
+                                              n−1
+(22a)              Qn = −2             −             Ql
+                                  n!       (n − l)!
+                                              l=2
+                              
+                              n−1
+                                    (l + 1)n−l
+(22b)               Pn = −                     Pl + δn,0 .
+                                     (n − l)!
+                              l=0
+
+The computed values are displayed in Fig. 1, showing the detrimental effect
+of cancellations in formulas (21) and (14): in ﬁnite precision the values of
+Qn and Pn lose approximately one digit of accuracy every time n increases
+by one and ﬁve, respectively.
+116                                                             D.P. Nicholls, F. Reitich
+
+
+                   Table 1. Signiﬁcant digits in real part of an,1
+
+                                  n      FE    OE
+                                  2      16    16
+                                  4      15    15
+                                  6      15    15
+                                  8      14    14
+                                  10     13    14
+                                  12     12    14
+                                  14     10    12
+                                  16     7     11
+                                  18     5     6
+                                  20     2     5
+                                  22     0     2
+
+
+
+   Although suggestive of the overall behavior of the recursions (21) and
+(14) the example above does not provide us with an estimate of the loss of
+accuracy that can be expected on a ﬁxed Fourier coefﬁcient ak (ε) of the
+DNO                                 
+                     G(εf ) ξ(x) =       ak (ε)eik·x
+                                          k∈Γ 
+when using the FE and OE approaches. For this, we have recorded in Table 1
+the signiﬁcant digits retained by FE and OE in the calculation of the Taylor
+coefﬁcients an,1 of a1 (ε), that is
+                                         ∞
+                                         
+                              a1 (ε) =         an,1 εn
+                                         n=0
+
+(the behavior for other coefﬁcients ak (ε) is qualitatively similar, and it de-
+teriorates with increasing wavenumber k). We see that even in this most
+favorable case of analytic, low frequency perturbations and Dirichlet data,
+there is a substantial loss of accuracy in the calculation of the coefﬁcients
+an,1 as n increases: approximately one digit is lost every time the number
+of derivatives n increases by one beyond n = 10.
+
+
+3 Analytic continuation: the method of transformed ﬁeld expansions
+
+From a theoretical standpoint, the cancellations in the FE and OE recur-
+rences conspire against a straightforward iterative estimation of the Taylor
+coefﬁcients of the DNO. As we have shown [24], however, an alternative
+formulation that allows for such a strategy can be attained with a simple
+change of variables. Indeed, we have demonstrated that by transforming the
+perturbed domains onto the unperturbed geometry, a new set of recursive
+Analytic continuation of Dirichlet-Neumann operators                      117
+
+
+formulas is obtained that is free of cancellations. These formulas were used
+in [24] to provide an alternative (simple) proof of analyticity of DNO and
+in [25] to introduce a new stable perturbative scheme for its evaluation,
+which we termed the method of “Transformed Field Expansions” (TFE).
+The results of [25] clearly establish the superior applicability and precision
+of TFE as it allows for accurate high-order calculations.
+    Still, all theoretical and numerical results to date are obviously limited
+to the domain of convergence of the perturbation series about a separable
+geometry. On the other hand, perturbative methods deliver the full Taylor
+series of the DNO which, as we know, sufﬁces to determine the operators
+throughout their domain of analyticity. In this section we shall show, using
+a generalization of the TFE approach, that this domain of analyticity actu-
+ally extends well beyond the disk of convergence. This, in turn, implies that
+classical mechanisms of analytic continuation may be incorporated into per-
+turbative procedures thus enabling predictions for very large deformations
+of the basic domain. In Sect. 5 we demonstrate that this can be numerically
+realized, for instance, with the aid of Padé approximants.
+    To investigate the domain of analyticity of DNO we shall consider a ﬁxed
+proﬁle f (x) and the operator
+                                    G(δf )
+which we shall show is analytic for δ ∈ R as long as y = δf does not
+intersect the bottom boundary of the domain of deﬁnition. In particular, our
+results will imply that for a domain of depth h the operator is analytic in a
+complex neighborhood of the interval [−h/µ, h/µ] where µ = |f |L∞ (and
+in all of R if h = ∞).
+    For the sake of deﬁniteness we shall assume that h = 1 and we shall
+consider a ﬁxed δ0 ∈ [−1/µ, 1/µ]. Writing
+                           f0 = δ0 f,        ε = δ − δ0 ,
+for δ near δ0 , we have
+                              G(δf ) = G(f0 + εf )
+and our problem reduces to establishing analyticity in ε at ε = 0. For this,
+following [24], we introduce the change of variables
+(23a)                       x = x
+                                 y − f0 (x) − εf (x)
+(23b)                       y =                     ,
+                                 1 + f0 (x) + εf (x)
+118                                                                     D.P. Nicholls, F. Reitich
+
+
+which maps Sf0 +εf onto the strip S0 . The change of variables (23) trans-
+forms v into
+
+(24)                    u(x , y  , ε) = v(x , y  + (f0 + εf )(1 + y  ), ε),
+
+and (2) into
+
+(25a)                   L u = F (x , y  , ε)                      in S0
+(25b)                   u(x , 0, ε) = ξ(x )
+(25c)                   ∂y u(x , −1, ε) = 0
+(25d)                   u(x + γ, y  , ε) = u(x , y  , ε)         for all γ ∈ Γ .
+
+The operator L and the function F (x , y  ) are deﬁned respectively as
+                                                    
+                          (∇x f0 )(1 + y  )
+(26) L u ≡ divx ∇x u −                       ∂y u
+                                 1 + f0
+                
+                      1               (∇x f0 )(1 + y  )
+          + ∂y            2
+                             ∂y u −                      · ∇ x u
+                  (1 + f0 )                 1 + f0
+                                                     
+                        |∇x f0 |2 (1 + y  )2
+                     +                         ∂y u
+                             (1 + f0 )2
+                                            ∇x f0          |∇x f0 |2 (1 + y  )
+                                          +        · ∇x u −
+                                                                                 ∂y u,
+                                            1 + f0             (1 + f0 )2
+and
+                                       
+                               (∇x f0 + ε∇x f )(1 + y  )
+(27) F (x , y , ε) ≡ divx
+                                        1 + f0 + εf
+                                                        
+                             (∇x f0 )(1 + y  )
+                           −                      ∂y u
+                                  1 + f0
+                       
+                                   1                  1
+                + ∂y    −                 2
+                                             +                ∂y u
+                            (1 + f0 + εf )       (1 + f0 )2
+             
+               (∇x f0 + ε∇x f )(1 + y  ) (∇x f0 )(1 + y  )
+           +                               −                       · ∇ x u
+                      1 + f0 + εf                  1 + f0
+                                                                                            
+                 |∇x f0 + ε∇x f |2 (1 + y  )2 |∇x f0 |2 (1 + y  )2
+       +       −                                +                                   ∂y u
+                        (1 + f0 + εf )2                (1 + f0 )2
+                         
+                             ∇x f0 + ε∇x f      ∇x f0
+                      + −                       +          · ∇ x u
+                              1 + f0 + εf         1 + f0
+                            |∇x f0 + ε∇x f |2 (1 + y  ) |∇x f0 |2 (1 + y  )
+                    +                                     −                            ∂y u.
+                                  (1 + f0 + εf )2             (1 + f0 )2
+Analytic continuation of Dirichlet-Neumann operators                                119
+
+
+In these new coordinates, and upon dropping the primes, the DNO becomes
+
+
+(28) G(f0 + εf ) ξ = −(∇x f0 + ε∇x f ) · ∇x u(x, 0, ε)
+                                                 1 + |∇x f0 + ε∇x f |2
+                                             +                         ∂y u(x, 0, ε).
+                                                     1 + f0 + εf
+
+
+Note that, since ∇x u(x, 0, ε) = ∇x ξ(x), to evaluate (28) it sufﬁces to
+compute ∂y u(x, 0, ε). Thus, expanding
+
+                                             ∞
+                                             
+(29)                         u(x, y, ε) =          un (x, y)εn ,
+                                             n=0
+
+
+we need only ﬁnd
+
+                                             ∞
+                                             
+                           ∂y u(x, 0, ε) =         ∂y un (x, 0)εn .
+                                             n=0
+
+
+The equations for un are
+
+
+(30a)        Lun = (1 − δn,0 )Fn (x, y)                      in S0
+(30b)        un (x, 0) = δn,0 ξ(x)
+(30c)        ∂y un (x, −1) = 0
+(30d)        un (x + γ, y) = un (x, y)                       for all γ ∈ Γ ,
+
+
+where L is given by (26) (with the primes omitted) and
+
+                                    
+                             (1)            (2)         (3)
+(31)       Fn (x, y) = divx Fn (x, y) + ∂y Fn (x, y) + Fn (x, y).
+
+
+                     (j)
+The functions Fn are given by
+
+
+               (1)              1+y                           n−1
+(32a)        Fn (x, y) =               [(∇x f0 )q + ∇x f ]   q j ∂y un−1−j ,
+                                1 + f0
+                                                                j=0
+120                                                                 D.P. Nicholls, F. Reitich
+
+
+         (2)                 1        n−1
+(32b) Fn (x, y) = −                   (j + 2)q j+1 ∂y un−1−j
+                         (1 + f0 )2
+                                       j=0
+
+                 1+y                                  n−1
+               +        [(∇x f0 )q + ∇x f ] ·   q j ∇x un−1−j
+                 1 + f0
+                                                       j=0
+
+                   |∇x f0 |2 (1 + y) 
+                                   2 n−1
+               −                             (j + 2)q j+1 ∂y un−1−j
+                      (1 + f0 )2
+                                       j=0
+
+              (∇x f0 ) · (∇x f )(1 + y)2 
+                                                 n−1
+           −2                              (j + 1)q j ∂y un−1−j
+                      (1 + f0 )2
+                                                 j=0
+
+                                 |∇x f | (1 + y)2 
+                                             2               n−2
+                               −                    (j + 1)q j ∂y un−2−j
+                                    (1 + f0 )2
+                                                             j=0
+
+
+and
+
+
+         (3)             1                                   n−1
+(32c) Fn (x, y) =             [−(∇x f0 )q − ∇x f ] ·   q j ∇x un−1−j
+                       1 + f0
+                                                              j=0
+
+                   |∇x f0 |2 (1 + y)   
+                                       n−1
+               +                             (j + 2)q j+1 ∂y un−1−j
+                     (1 + f0 )2
+                                       j=0
+
+              (∇x f0 ) · (∇x f )(1 + y) 
+                                                 n−1
+           +2                             (j + 1)q j ∂y un−1−j
+                     (1 + f0 )2
+                                                 j=0
+
+                                  |∇x f |2 (1 + y) 
+                                                             n−2
+                                +                    (j + 1)q j ∂y un−2−j
+                                    (1 + f0 )2
+                                                             j=0
+
+
+where q(x) is deﬁned as
+
+                                           f (x)
+(33)                         q(x) = −               .
+                                         1 + f0 (x)
+
+Finally, the DNO can be formally expanded as
+
+                                        ∞
+                                        
+(34)                G(f0 + εf ) ξ =              Gn (f0 , f ) ξ εn .
+                                        n=0
+Analytic continuation of Dirichlet-Neumann operators                           121
+
+
+where the n-th term in the expansion is
+
+(35) Gn (f0 , f ) ξ = −(∇x f0 ) · (∇x ξ)δn,0 − (∇x f ) · (∇x ξ)δn,1
+                      1 + |∇x f0 |2  j
+                                     n
+                    +                   q ∂y un−j (x, 0)
+                         1 + f0
+                                          j=0
+
+                          ∇x f0 · ∇x f  j
+                                         n−1
+                     +2                 q ∂y un−1−j (x, 0)
+                            1 + f0
+                                         j=0
+
+                                                 |∇x f |2  j
+                                                          n−2
+                                               +           q ∂y un−2−j (x, 0).
+                                                 1 + f0
+                                                          j=0
+
+    To recursively estimate the functions un we shall make repeated use of
+the inequality
+
+(36)                        f gH s ≤ M |f |C s gH s
+
+where M = M (d, s) and which is valid for any f ∈ C s (P (Γ )) and g ∈
+H s (P (Γ ) × [−1, 0]) where P (Γ ) is the basic periodicity cell associated
+with the lattice Γ . Our main result is:
+Theorem 1 Given an integer s ≥ 0, if f0 , f ∈ C s+2 (P (Γ )) and ξ ∈
+H s+3/2 (P (Γ )), there exist constants C0 = C0 (d, s, |f0 |C s+2 ), K0 =
+K0 (d, s, |f0 |C s+2 ), and a unique solution (29) of Eqn. (25) satisfying
+
+(37)           un H s+2 (P (Γ )×[−1,0]) ≤ K0 ξH s+3/2 (P (Γ )) B n
+
+for any B > max{3 |f |C s+2 K0 C0 , 2M (d, s) |q|C s+1 }.
+   From this the analyticity of DNO follows immediately by combining
+(37) and (35). Indeed, we have
+Theorem 2 For an integer s ≥ 0, if f0 , f ∈ C s+2 (P (Γ )) then the
+series (34) converges strongly as an operator from H s+3/2 (P (Γ )) to
+H s+1/2 (P (Γ )). More precisely, there exists a constant
+
+                             K0∗ = K0∗ (d, s, |f0 |C s+2 )
+
+such that
+
+(38)        Gn (f0 , f ) ξH s+1/2 (P (Γ )) ≤ K0∗ ξH s+3/2 (P (Γ )) B n ,
+
+for any B > max{3 |f |C s+2 K0 C0 , 2M (d, s) |q|C s+1 }.
+122                                                               D.P. Nicholls, F. Reitich
+
+
+      Note that, using (33), we have
+  max{3 |f |C s+2 K0 C0 , 2M (d, s) |q|C s+1 } ≤ C0∗ (d, s, |f0 |C s+2 ) |f |C s+2
+so that, as expected, the radius of convergence of the series (29) and (34)
+depend linearly on the size of the perturbation f .
+    As we said, to derive (38) it sufﬁces to establish Thm. 1. For this we
+shall show that the Sobolev norms of the functions un can be recursively
+controlled from (30) by appealing to classical elliptic estimates. In our case,
+these estimates correspond to the periodic analogue of Theorem 8.13 in [11],
+which we record here for the sake of completeness.
+Lemma 1 For an integer s ≥ 0 there exists a constant
+                            K0 = K0 (d, s, |f0 |C s+2 )
+
+such that for any ξ ∈ H s+3/2 (P (Γ )) and g (j) ∈ H s+1 (P (Γ ) × [−1, 0]),
+the solution w(x, y) of
+                            
+ Lw(x, y) = divx g (1) (x, y) + ∂y g (2) (x, y) + g (3) (x, y) in S0
+w(x, 0) = ξ(x)
+∂y w(x, −1) = 0
+w(x + γ, y) = w(x, y)                                                    for all γ ∈ Γ
+satisﬁes
+
+
+  wH s+2 (P (Γ )×[−1,0]) ≤ K0 ξH s+3/2 (P (Γ ))
+
+                                                3
+                                                                                        
+                                                
+                                                          (j)
+                                            +         g                                     .
+                                                                H s+1 (P (Γ )×[−1,0])
+                                                j=1
+
+   The recursive estimation of the functions un demand that we obtain
+bounds on the right hand sides of (30) at each step of the inductive procedure.
+With this in mind we next establish
+Lemma 2 Let s ≥ 0 be an integer and let f0 , f ∈ C s+2 (P (Γ )). Assume
+(40)                   un H s+2 (P (Γ )×[−1,0]) ≤ K1 B n
+for n < N and constants K1 , B > 0. Then if
+                    B > max{|f |C s+2 , 2M (d, s) |q|C s+1 }
+Analytic continuation of Dirichlet-Neumann operators                                  123
+
+                                                                                      (j)
+there exists a constant C0 = C0 (d, s, |f0 |C s+2 ) such that the functions FN
+in (32) satisfy
+
+
+
+                  (j)
+(41)            FN                                 ≤ K1 |f |C s+2 C0 B N −1 .
+                        H s+1 (P (Γ )×[−1,0])
+
+
+                                                                                (3)   (1)
+Proof. For the sake of brevity we shall only consider the term FN ; FN
+      (2)
+and FN can be similarly handled. From (32c) and (36) we have
+
+
+                                                                      
+    (3)              1 
+                        2
+                                                 ∇x f0 
+   FN           ≤ M                M |f |                   + |f |
+          H s+1      1 + f0  s+1        C s+1 
+                                                  1 + f0  s+1       C s+2
+                                       C                              C
+                        
+                        N −1
+                   ×           M j |q|jC s+1 ∇x uN −1−j H s+1
+                        j=0
+                                                
+                                  ∇x f0 · ∇x f0 
+                          2      
+                   + M |f |C s+1                
+                                    (1 + f0 )3 C s+1
+                        
+                        N −1
+                   ×           (j + 2)M j |q|jC s+1 2 ∂y uN −1−j H s+1
+                        j=0
+                                              
+                                   ∇x f0 
+                              2   
+                   + 2M |f |C s+2             
+                                    (1 + f0 )2  s+1      C
+                        
+                        N −1
+                   ×           (j + 1)M j |q|jC s+1 2 ∂y uN −1−j H s+1
+                        j=0
+                                                    
+                                               1 2
+                   +M     3
+                              |f |2C s+2 
+                                              1 + f0 C s+1
+                        
+                        N −2
+                   ×           (j + 1)M j |q|jC s+1 2 ∂y uN −2−j H s+1
+                        j=0
+
+
+
+
+where we have used
+
+
+
+           (1 + y)gH s+1 (P (Γ )×[−1,0]) ≤ 2 gH s+1 (P (Γ )×[−1,0])
+124                                                                         D.P. Nicholls, F. Reitich
+
+
+which holds for any g ∈ H s+1 (P (Γ ) × [−1, 0]). Then, using (40), we get
+
+                                                    
+                                                    N −1                    j
+       (3)                                 N −1                M |q|C s+1
+      FN             ≤ K1 |f |C s+2 CB
+             H s+1                                                B
+                                                      j=0
+
+                                              
+                                              N −1                                  j
+                                       N −1                           M |q|C s+1
+                + K1 |f |C s+2 CB                     (j + 2)
+                                                                         B
+                                                j=0
+
+                                              
+                                              N −1                                  j
+                                       N −1                           M |q|C s+1
+                + K1 |f |C s+2 CB                     (j + 1)
+                                                                         B
+                                                j=0
+                                                             
+                                                               N −2                             j
+                                    |f |C s+2           N −1                        M |q|C s+1
+             + K1 |f |C s+2 C                       B                 (j + 1)
+                                        B                                              B
+                                                               j=0
+
+where C = C(d, s, |f0 |C s+2 ). Finally, if B > |f |C s+2 , the estimate (41)
+follows provided that B > 2M |q|C s+1 .
+Proof. (Theorem 1) The proof of the estimate (37) proceeds inductively.
+The case n = 0 follows directly from Lemma 1 (g (j) = 0). Now assume
+that (37) holds for all n < N . Again an application of Lemma 1 implies that
+                                                 3
+                                                              (j)
+        uN H s+2 (P (Γ )×[−1,0]) ≤ K0                     FN                               .
+                                                                     H s+1 (P (Γ )×[−1,0])
+                                                    j=1
+
+Thus, from Lemma 2 (letting K1 = K0 ξs+3/2 ) we obtain
+                                                       
+uN H s+2 (P (Γ )×[−1,0]) ≤ K0 3 K0 ξH s+3/2 (P (Γ )) C0 |f |C s+2 B N −1 ,
+
+and (37) holds provided that 3K0 C0 |f |C s+2 < B.
+
+
+4 Joint analyticity
+
+As we said (see Sect. 2.2), the basic recursions underlying the OE and FE
+methods involve high order derivatives of the perturbation proﬁle f and
+therefore demand a suitable interpretation if f is not smooth. This remark
+was actually at the core of our observation that these recurrences are rather
+unstable [24]. In fact, the very validity of the OE and FE formulas (in the
+strong sense in which they were proposed) becomes questionable for a gen-
+eral proﬁle of ﬁnite regularity. On the other hand, the formulas would be
+completely justiﬁed if the potential u could be shown to be holomorphic in
+(x, y, ε) up to and beyond the boundary y = f0 (x) + εf (x), for in this case
+all differentiations leading to the recurrence would be amply substantiated.
+Analytic continuation of Dirichlet-Neumann operators                                125
+
+
+In this section we show that such a result can be derived for analytic pertur-
+bations f with a suitable modiﬁcation of the arguments in Sect. 3. As stated
+in the introduction, an analogous result in the context of scattering applica-
+tions was previously derived in [3]. There, the analyticity of the scattered
+ﬁelds was established with a subtle use of potential theoretic and complex
+analytic techniques that avoided any reference to the corresponding recur-
+sions. In particular, for instance, the extension to three dimensional space
+was not immediate, due to the different nature of the singularities of the
+corresponding surface potentials [2]. In contrast, our approach here is based
+once again on the direct estimation of the (transformed) recursions (30), and
+it therefore easily extends to any number of dimensions and, in fact, to a
+variety of other physical scenarios (including the scattering applications of
+[3,2]).
+    For simplicity of presentation we establish the analyticity result in the
+setting of perturbations from a ﬂat domain (f0 = 0); the extension to general
+basic (analytic) geometries is straightforward. Of course, to establish the
+joint analyticity of the potential u in (x, y, ε) up to and beyond the boundary
+y = εf (x), we must certainly require that both the perturbation f itself and
+the Dirichlet data ξ be spatially analytic. In particular, we must have that
+                       k 
+                       ∂x              Akj
+                                        d−1
+(42a)                      ξ  ≤ Cξ                      ∀k
+                       |k|!  2            (kj + 1)2
+                               C         j=1
+                       k            Akj
+                       ∂x          d−1
+(42b)                      f  ≤ Cf                           ∀k
+                       |k|!  2         (kj + 1)2
+                               C          j=1
+
+and some constants Cξ , Cf , A ∈ R. Here we use “multi-index” notation
+where, for l = (l1 , . . . , ld−1 )
+                                                 l
+                               ∂xl = ∂xl11 . . . ∂xd−1
+                                                   d−1
+
+                                l! = l1 ! . . . ld−1 !
+                               |l| = l1 + . . . + ld−1
+and if r = (r1 , . . . , rd−1 ) then r ≤ l if and only if rj ≤ lj for j = 1 . . . d−1.
+For such data, our main result is
+Theorem 3 If f and ξ satisfy (42) then the solution
+                                         ∞
+                                         
+                          u(x, y, ε) =          un (x, y) εn
+                                         n=0
+of Eqn. (25) (f0 = 0) satisﬁes
+                                                Dl  Akj
+                                                       d−1
+            ∂xk ∂yl
+(43)                 un        ≤ K2 Cξ B n                               ∀k, l, n
+          (|k| + l)!                         (l + 1)2 (kj + 1)2
+                          H2                           j=1
+126                                                          D.P. Nicholls, F. Reitich
+
+
+for any B > K3 Cf , D > C(1 + A), where C, K2 and K3 are constants
+depending only on d.
+
+Remark 1 Note that if (43) holds then, since
+
+                                  1       d|k|+l
+                                      ≤            ,
+                                 k!l!   (|k| + l)!
+
+we have
+
+                                                     (dD)l  (dA)kj
+                                                           d−1
+           ∂xk ∂yl ∂εn
+                       u(·, 0)        ≤ K2 Cξ B n
+           k! l! n!                                 (l + 1)2 (kj + 1)2
+                                 H2                        j=1
+
+so that the function u(x, y, ε) is indeed jointly analytic in (x, y, ε). Further-
+more, from equation (35) it is clear that joint analyticity of u(x, y, ε) leads
+directly to that of DNO.
+
+    We shall prove Theorem 3 by induction in l. Thus we must ﬁrst establish
+(43) for l = 0 which we accomplish, for each k, with an inductive procedure
+in the order n. More precisely we ﬁrst show that
+Lemma 3 If f and ξ satisfy (42) then, there exist constants K2 = K2 (d),
+K4 = K4 (d) such that
+
+                  ∂xk                    Akjd−1
+(44)                  un    ≤ K2 Cξ B n                          ∀k, n
+                 |k|!    H2              (kj + 1)2
+                                             j=1
+
+and any B > K4 Cf .
+      To prove Lemma 3 we need
+Lemma 4 Let f satisfy (42) and assume
+
+                   ∂xk                    Akjd−1
+                       un    ≤ K2 Cξ B n                         ∀k,
+                  |k|!    H2              (kj + 1)2
+                                              j=1
+
+for all n < N , and for some constants K2 , B > 0. Then if B > 2Cf S (with
+S as in (64)) there exists a constant K5 = K5 (d) such that the functions
+  (j)
+FN in (32) satisfy
+
+             ∂xk (j)                          Akj   d−1
+(45)             FN     ≤ K2 K5 Cξ Cf B N −1                             ∀k.
+            |k|!     H1                       (kj + 1)2
+                                                     j=1
+Analytic continuation of Dirichlet-Neumann operators                           127
+
+
+Proof. As before, for the sake of brevity, we shall only consider the term
+  (3)
+Fn ; the other terms can be dealt with in the same manner. From (32c) we
+have
+
+                      −1   r                
+        ∂xk (3)
+                     N
+                             ∂x
+                  ≤M                          l 
+           F
+       |k|! N H 1            |r|! (∇x f )(−f )  1
+                              l=0 r≤k               C
+
+                                ∂xk−r               k! |r|! |k − r|!
+                         ×               ∇x uN −1−l
+                            |k − r|!            H 1 |k|!r!(k − r)!
+                                 −2           r                    
+                               
+                               N             ∂
+                         + 2M       (l + 1)                 2      l 
+                                              |r|! |∇x f | (−f )  1
+                                                 x
+
+                                  l=0           r≤k                      C
+                                 k−r
+                                ∂x                  k! |r|! |k − r|!
+                         ×               ∂y uN −2−l
+                           |k − r|!             H 1 |k|!r!(k − r)!
+                            −1       r                 
+                            ∂
+                          N
+                       ≤M                              l 
+                                     |r|! (∇x f )(−f )  1
+                                        x
+
+                              l=0 r≤k                              C
+
+                                ∂xk−r
+                         ×               ∇x uN −1−l
+                              |k − r|!                  H1
+                                                                      
+                                 
+                                 N −2             ∂r 
+                         + 2M           (l + 1)                2     l 
+                                                   |r|! |∇x f | (−f )  1
+                                                      x
+
+                                  l=0           r≤k                        C
+                                 k−r
+                                ∂x
+(46)                     ×               ∂y uN −2−l
+                              |k − r|!                  H1
+
+
+where we have used the inequality
+
+                                k!            |k|!
+(47)                                   ≤               .
+                            r!(k − r)!   |r|! |k − r|!
+
+On the other hand, from Lemma 7 we have
+            r                                           
+            ∂x                                ∂ r    (−f )l+1 
+                                                             
+            |r|! (∇x f )(−f )  1 = (−1) |r|! ∇x
+                              l                  x
+                                    C                   l + 1 C 1
+                                          r          
+                                          ∂x (−f )l+1 
+                                      ≤               
+                                           |r|!   l+1  2        C
+                                                      
+                                            Cfl+1 S l d−1      Arj
+(48)                                    ≤
+                                             l+1             (rj + 1)2
+                                                       j=1
+128                                                                    D.P. Nicholls, F. Reitich
+
+
+and, again using (47),
+
+(49)
+   r                                                          
+   ∂x                                ∂xr                   (−f )l+1 
+               2      l        
+   |r|! |∇x f | (−f )  1 = (−1) |r|! (∇x f ) · ∇x           l+1       1
+                   s C  r−s                                           C
+               ∂   ∂               (−f  )l+1    r! |s|! |r − s|!
+           ≤       x f  x                     
+                   |s|!  2  |r − s|! l + 1  2 |r|!s!(r − s)!
+                s≤r         C                      C
+
+                          
+                           d−1
+                                    Asj Cf
+                                             l+1     
+                                                     d−1
+                                                             Arj −sj
+            ≤         Cf                         S l
+                                 (sj + 1)2 l + 1         (rj − sj + 1)2
+                s≤r        j=1                           j=1
+
+                                                             Cfl+2           
+                                                                             d−1
+                                                                                      Arj
+                                                         ≤           S l+1                   .
+                                                             l+1                   (rj + 1)2
+                                                                             j=1
+
+Combining (46), (48), and (49) we get
+
+                   −1  l+1 l d−1
+    ∂xk (3)
+                  N
+                        Cf S  Arj
+        FN     ≤M                            K C B N −1−l
+                                            2 2 ξ
+   |k|!     H1           l + 1     (r j + 1)
+                           l=0 r≤k              j=1
+
+                          
+                          d−1
+                                    Akj −rj
+                      ×
+                                (kj − rj + 1)2
+                          j=1
+
+                                
+                                N −2                    
+                                                         d−1
+                                                                  Arj
+                      + 2M                 Cfl+2 S l+1                   K2 Cξ B N −2−l
+                                                               (rj + 1)2
+                                 l=0 r≤k                 j=1
+
+                          
+                          d−1
+                                    Akj −rj
+                      ×
+                                (kj − rj + 1)2
+                          j=1
+
+                                                
+                                                N −1           l                         
+                                    N −1                 Cf S                          Cf S
+                 ≤ M K2 Cξ B               Cf                            1+2
+                                                          B                             B
+                                                 l=0
+                                                                                       
+                          
+                          d−1
+                           Akj                 kj
+                                                   (kj + 1)2
+                      ×                                            
+                        (kj + 1)2          (rj + 1)2 (kj − rj + 1)2
+                    j=1              rj =0
+                                       N−1        l 
+                                               C  S
+                 ≤ M K2 Cξ B N −1 Cf
+                                                f
+                                                B
+                                        l=0
+                                  d−1   Akj
+                              Cf S
+                   × 1+2                 S
+                                B              (kj + 1)2
+                                                     j=1
+
+so that (45) follows provided (Cf S)/B < 1/2.
+Analytic continuation of Dirichlet-Neumann operators                             129
+
+
+Proof. (Lemma 3) The proof proceeds inductively in n; notice that since the
+un satisfy (30) (with f0 = 0), the functions [∂xk /k!]un satisfy
+                  ∂xk                    ∂k
+(50a)          ∆      un = (1 − δn,0 ) x Fn                    in S0
+                 |k|!                   |k|!
+                 k
+                ∂x                   ∂ k
+(50b)               un (x, 0) = δn,0 x ξ(x)
+               |k|!                 |k|!
+                   ∂k
+(50c)          ∂y x un (x, −1) = 0
+                  |k|!
+                 k
+                ∂x                    ∂k
+(50d)               u0 (x + γ, y) = x u0 (x, y)                for all γ ∈ Γ .
+               |k|!                  |k|!
+In the case n = 0, Lemma 1 and the analyticity of ξ imply
+
+              ∂xk             ∂xk                Akj     d−1
+                  u0    ≤ K0      ξ     ≤ K2 Cξ
+             |k|!    H2      |k|! H 3/2          (kj + 1)2
+                                                          j=1
+
+for all indices k ≥ 0. Now suppose that
+
+                       ∂xk                    Akj
+                                                 d−1
+                           un    ≤ K2 Cξ B n
+                      |k|!    H2              (kj + 1)2
+                                                  j=1
+
+for all n < N and all indices k ≥ 0. Using Lemma 1 we can estimate
+                                             3
+                                       ∂ k (j)
+                       ∂xk
+                           uN    ≤ K0     x
+                                             FN    .
+                      |k|!    H2        |k|!    H1
+                                           j=1
+
+Finally, using Lemma 4 we obtain
+
+              ∂xk                                 Akj   d−1
+                  uN    ≤ 3K0 K2 K5 Cξ Cf B N −1            ,
+             |k|!    H2                           (kj + 1)2
+                                                         j=1
+
+and the proof is complete provided that K4 = max{2S, 3K0 K5 }.
+   Lemma 3 establishes (43) for l = 0. To enable the inductive step for
+l > 0 we will need the following two results.
+Lemma 5 If ξ satisﬁes (42) then the solution w(x, y) of
+(51a)         ∆w(x, y) = 0                              in S0
+(51b)         w(x, 0) = ξ(x)
+(51c)         ∂y w(x, −1) = 0
+(51d)         w(x + γ, y) = w(x, y)                     for all γ ∈ Γ
+130                                                                       D.P. Nicholls, F. Reitich
+
+
+satisﬁes
+
+                                                   DL  Akj
+                                                                  d−1
+                ∂xk ∂yL
+(52)                     w             ≤ K2 Cξ                                       ∀k, L
+              (|k| + L)!                         (L + 1)2 (kj + 1)2
+                               H2                                 j=1
+
+provided that D > C(1 + A) where C = C(d) is a constant.
+Proof. To simplify the notation we shall denote by C(d) a generic constant
+depending only on dimension. From Lemma 3 we have the estimate in the
+case L = 0. Proceeding by induction, assume that the estimate holds for all
+l < L, then
+         ∂xk ∂yL                      ∂xk ∂yL                         ∂xk ∂yL
+                  w            ≤               w              +                ∇x w
+       (|k| + L)!                   (|k| + L)!                      (|k| + L)!
+                          H2                             H1                             H1
+                                         ∂xk ∂yL+1
+                                   +                     w
+                                        (|k| + L)!
+                                                             H1
+                                       ∂xk ∂yL−1                  ∂xk ∂yL−1
+                               ≤                   w           +            ∇x w
+                                    (|k| + L)!               2
+                                                                 (|k| + L)!
+                                                      H                                 H2
+                                                  k  L−1
+                                                 ∂x ∂y
+                                   + C(d)                      ∇x w          ,
+                                              (|k| + L)!
+                                                                        H2
+the last term coming from the fact that w solves Laplace’s equation. By the
+inductive assumption
+
+             ∂xk ∂yL                        DL−1              Akj        d−1
+                      w        ≤ K2 Cξ           C(d)(1 + A)
+           (|k| + L)!                        L2               (kj + 1)2
+                          H2                                              j=1
+
+and the proof is complete as long as D ≥ C(1 + A).
+Lemma 6 Let f satisfy (42). Assume
+
+                                                  Dl  Akj
+                                                                    d−1
+                ∂xk ∂yl
+(53)                     un          ≤ K2 Cξ B       n
+              (|k| + l)!           2
+                                               (l + 1)2 (kj + 1)2
+                               H                                    j=1
+
+for all indices n, k ≥ 0, when l < L, and for all k ≥ 0 and n < N when
+l = L. Then there exists a constant K6 = K6 (d) such that the function FN
+in (31) satisﬁes
+(54)
+                                              DL  Akj
+                                                     d−1
+     ∂xk ∂yL−1
+               FN      ≤ K2 K6 Cξ Cf B N −1                           ∀k
+    (|k| + L)!       1
+                                            (L + 1)2     (kj + 1)2
+                     H                                                  j=1
+
+provided that B > 2Cf S.
+Analytic continuation of Dirichlet-Neumann operators                                           131
+
+
+Proof. We ﬁrst note that from (31)
+
+            ∂xk ∂yL−1                    ∂xk ∂yL−1          
+                                                         (1)
+(55)                  FN            ≤              divx FN
+           (|k| + L)!                   (|k| + L)!
+                               H1                                      H1
+                                 ∂xk ∂yL−1     (2)                   ∂xk ∂yL−1    (3)
+                           +               ∂y FN               +                 FN            .
+                                (|k| + L)!                          (|k| + L)!
+                                                          H1                              H1
+
+Once again, in the interests of brevity, we shall establish the bound (54) for
+the second term in (55) only; the other terms can be handled in a similar
+fashion. Moreover, since
+
+                            
+                            N −1
+           (2)
+       ∂y FN = ∂y       −           (m + 2)(−f )m+1 ∂y uN −1−m
+                            m=0
+                                          
+                                          N −1
+                   + (1 + y)∇x f ·               (−f )m ∇x uN −1−m
+                                          m=0
+                                               −2
+                                                                                      
+                               2
+                                             
+                                             N
+                                           2
+                   − |∇x f | (1 + y)                (m + 1)(−f )m ∂y uN −2−m
+                                              m=0
+
+(c.f. (32b) (f0 = 0)) we shall only estimate the last term, as the others can
+be dealt with more simply. We begin with
+                                          −2
+                                                                      
+            ∂xk ∂yL          2
+                                        
+                                        N
+                                      2
+ R≡                   |∇x f | (1 + y)        (m + 1)(−f ) ∂y uN −2−m
+                                                         m
+         (|k| + L)!
+                                        m=0                               H1
+           −2                                  
+           N
+                             ∂  r                  
+    ≤M              (m + 1)  x |∇x f |2 (−f )m 
+                               |r|!                   C1
+           m=0 k≤r
+
+                ∂xk−r ∂yL                                          k! |r|!(|k − r| + L)!
+       ×                     (1 + y)2 ∂y uN −2−m
+            (|k − r|! + L)!                                        1
+                                                                     r!(k − r)!(|k| + L)!
+                                                               H
+           
+           N −2                        
+                                        d−1
+                                                 Arj
+    ≤M               Cfm+2 S m+1
+                                              (rj + 1)2
+           m=0 k≤r                      j=1
+
+               ∂xk−r ∂yL                            
+       ×                         (1 + y)2 ∂y uN −2−m
+            (|k − r|! + L)!
+                                                               H1
+
+where we have used (49) and
+                               k! |r|!(|k − r| + L)!
+                                                     ≤ 1.
+                               r!(k − r)!(|k| + L)!
+132                                                                D.P. Nicholls, F. Reitich
+
+
+Next, since
+                                
+          ∂yL (1 + y)2 ∂y uN −2−m = (1 + y)2 ∂yL+1 uN −2−m
+                                              + 2L(1 + y)∂yL uN −2−m
+                                              + L(L − 1)∂yL−1 uN −2−m
+we can estimate
+                         
+                         N −2                      
+                                                    d−1
+                                                             Arj
+              R≤M                   Cfm+2 S m+1                     C(d)
+                                                          (rj + 1)2
+                         m=0 k≤r                    j=1
+
+                               ∂xk−r ∂yL
+                     ×                     uN −2−m
+                           (|k − r|! + L)!
+                                                            H2
+                                ∂xk−r ∂yL−1
+                     +L                          uN −2−m
+                              (|k − r|! + L)!
+                                                            H2
+                                ∂xk−r ∂yL−2
+                     +L2                         uN −2−m
+                              (|k − r|! + L)!
+                                                             H2
+
+so that, using (53), we obtain
+                                                          N
+                                                             −2           m
+                                        N −1       Cf S             Cf S
+          R ≤ M C(d)Cf K2 Cξ B
+                                                    B                B
+                                                           m=0
+                       
+                      d−1        Arj      
+                                           d−1
+                                                     Akj −rj
+                 ×
+                               (rj + 1)2         (kj − rj + 1)2
+                     k≤r j=1               j=1
+                 
+                       DL           L      DL−1
+                            +
+                  (L + 1)2 |k − r| + L L2
+                                                           
+                                 L2                DL−2
+                 +
+                   (|k − r| + L)(|k − r| + L − 1) (L − 1)2
+                                                   DL  Akj
+                                                             d−1
+              ≤ M C(d)Cf K2 Cξ SB N −1
+                                                 (L + 1)2 (kj + 1)2
+                                                             j=1
+
+and (54) follows provided that K6 ≥ M C(d)S.
+Proof. (Theorem 3) Once again we work inductively. We begin with an
+induction on l. For l = 0 and any k, n ≥ 0 we use Lemma 3. Now we
+assume
+                                                      Dl  Akj
+                                                             d−1
+                ∂xk ∂yl
+                         un         ≤ K2 Cξ B n
+              (|k| + l)!                           (l + 1)2 (kj + 1)2
+                               H2                            j=1
+Analytic continuation of Dirichlet-Neumann operators                                             133
+
+
+for all l < L and any k, n ≥ 0, and seek to prove
+                                                  DL  Akj
+                                                                      d−1
+              ∂xk ∂yL
+(56)                   un             ≤ K2 Cξ B     n
+            (|k| + L)!              2
+                                                (L + 1)2 (kj + 1)2
+                                H                                     j=1
+
+for any k, n ≥ 0. We accomplish this with another induction, this time on
+n. Lemma 5 gives (56) in the case n = 0. We next assume
+                                                          DL  Akj
+                                                                      d−1
+              ∂xk ∂yL
+                       un             ≤ K2 Cξ B n
+            (|k| + L)!                                  (L + 1)2 (kj + 1)2
+                                H2                                    j=1
+
+for all n < N and seek to establish
+                                                          DL  Akj
+                                                                       d−1
+             ∂xk ∂yL
+                      uN             ≤ K2 Cξ B N                           .
+           (|k| + L)!                                   (L + 1)2 (kj + 1)2
+                                H2                                     j=1
+
+We proceed with
+    ∂xk ∂yL                    ∂xk ∂yL                           ∂xk ∂yL
+             uN         ≤               uN               +                ∇x u N
+  (|k| + L)!                 (|k| + L)!                        (|k| + L)!
+                   H2                               H1                                    H1
+                                     ∂xk ∂yL+1
+                            +                    uN
+                                 (|k| + L)!
+                                                        H1
+                                ∂xk ∂yL−1                       ∂xk ∂yL−1
+                        ≤                    uN          +                ∇x u N
+                             (|k| + L)!                        (|k| + L)!
+                                                    H2                                    H2
+                                     ∂xk ∂yL−1                             ∂xk ∂yL−1
+                            +                    ∆x u N           +                    FN
+                                 (|k| + L)!                             (|k| + L)!
+                                                             H1                             H1
+                                ∂xk ∂yL−1                         ∂xk ∂yL−1
+                        ≤                    uN          +                     ∇x u N
+                             (|k| + L)!                        (|k| + L)!
+                                                    H2                                    H2
+                                        ∂xk ∂yL−1                             ∂xk ∂yL−1
+                        + C(d)                        ∇x u N           +                  FN
+                                       (|k| + L)!                            (|k| + L)!
+                                                                  H2                             H1
+where C is a generic function of dimension and we have used the fact that
+uN solves (30a). Using Lemma 6 we get
+      ∂xk ∂yL                                                             
+                                                                      L−1 d−1         Akj
+                                                              ND
+               uN          ≤ K2 Cξ [1 + C(d)A] B
+    (|k| + L)!                                                      L2             (kj + 1)2
+                      H2                                                     j=1
+
+                                                                    DL  Akj
+                                                                               d−1
+                                                          N −1
+                             + K2 Cξ [K6 Cf ] B
+                                                                  (L + 1)2 (kj + 1)2
+                                                                               j=1
+
+and the desired estimate holds provided that D > C(1+A) and B > K6 Cf .
+134                                                      D.P. Nicholls, F. Reitich
+
+
+5 Numerical implementation and results
+As we anticipated, the relevance of the analytic continuation results es-
+tablished in previous sections goes beyond the theoretical. Indeed, Theo-
+rem 2 guarantees the existence of a complex neighborhood of the interval
+[−1/ |f |L∞ , 1/ |f |L∞ ] in the ε complex plane where DNO is holomorphic.
+On the other hand, the formulas (10), (21), (35) (f0 = 0) produce the full
+Taylor series of the operators at ε = 0 and these, of course, completely
+determine the DNO throughout their domain of analyticity. Thus, our theo-
+retical results suggest a means to enhance the performance of perturbative
+approaches, namely by “numerical analytic continuation” of the power se-
+ries of the DNO. In this section we present numerical results that illustrate
+how this can, in fact, be attained with classical Padé approximation [1].
+These examples show that, overall, substantial gains in performance can be
+achieved regardless of the particular perturbative implementation (OE, FE
+or TFE). Moreover, they further show that the improved stability properties
+of TFE [25], which allow for very high-order calculations, can result in sig-
+niﬁcantly more accurate results over those produced by the classical OE and
+FE realizations.
+
+5.1 Numerical implementation
+The implementation of OE is based upon the evaluation of Eqn. (21) (or its
+analogue in ﬁnite depth). The periodic boundary conditions in the x vari-
+able and the conspicuous appearance of Fourier multipliers in the formula
+naturally suggest a Fourier spectral method. In this scheme the unknowns
+are represented by Fourier series of a ﬁxed order Nx /2 (with Nx collocation
+points) and all nonlinearities are evaluated using fast convolutions via the
+FFT algorithm. These calculations are partially de-aliased: a product of two
+series of size Nx /2 is computed exactly (in the form of a series of size Nx )
+and a posteriori truncated back to size Nx /2.
+    The FE approximation, on the other hand, is constructed from the re-
+currence (14) (or its analogue in ﬁnite depth) and the representation (10).
+Once again a Fourier basis is very natural and we thus use a Fourier spectral
+approach with fast, partially de-aliased convolutions.
+    The implementation of the TFE approximation is somewhat different
+from that of the OE and FE methods. Indeed, both the OE and FE approaches
+rely on the homogeneity of the differential equation (11a) to express the so-
+lutions in closed form as linear combinations of suitable basis functions
+(exponentials in this case, cf. (13), (16)). In contrast, the “source terms”
+in (30) preclude the use of a standard basis for the exact representation of
+solutions, which we therefore approximate numerically. As we shall demon-
+strate, the consequent increase in computational cost is compensated by a
+Analytic continuation of Dirichlet-Neumann operators                        135
+
+
+substantial increase in accuracy that can, in fact, allow for computations
+beyond the reach of the OE and FE algorithms (see also [25]).
+   For the numerical solution of (30) we have chosen a spectral
+Fourier/Chebyshev-tau method which posits an approximate solution of the
+form
+                                   Ny
+           ũn (x, y) =                 ûn (k, l)eik·x Tl (2y + 1)
+                          k∈Γ  ,|k|<Nx /2 l=0
+
+where Tl (z) is the l-th Chebyshev polynomial. The resulting set of equations
+can be efﬁciently solved via the use of fast Fourier and Chebyshev transforms
+in conjunction with the fast elliptic solve outlined in [13, §10]. Finally, the
+DNO is approximated from this representation through Eqn. (35).
+    All three methods deliver spectral approximations of DNO in the form
+                                          
+                                          N 
+                                                      an,k eik·x εn
+                      approx
+                     GN (εf ) ξ =
+                                          n=0 k∈Γ 
+                                          
+                                      =           SkN (ε)eik·x
+                                          k∈Γ 
+
+for ε small, where SkN (ε) is a truncated Taylor series of the k-th Fourier
+coefﬁcient Sk (ε). On the other hand, our results ensure the possibility of
+extending the functions Sk (ε), and therefore the DNO, beyond the disk of
+convergence of their power series about ε = 0. For the numerical realization
+of such analytic continuations, we shall resort here to Padé approximation
+[1]. We recall that the [P,Q] Padé approximant to a series
+                                           ∞
+                                           
+(57)                             S(ε) =           an εn
+                                           n=0
+
+is the unique rational function of order P over Q which coincides with
+S(ε) to order P + Q + 1. In the experiments below we use diagonal or
+paradiagonal Padé sequences. As is well-known, Padé approximants have
+some remarkable properties of approximation of (a large subclass of) ana-
+lytic functions from their Taylor series (57) for points far outside their radii
+of convergence, see e.g. [1]. They can be calculated by ﬁrst solving a set
+of linear equations for the denominator coefﬁcients, and then using simple
+formulas to compute the numerator coefﬁcients.
+
+
+5.2 Numerical results
+
+In this section we present numerical results for representative surface pro-
+ﬁles in two and three dimensions. Our ﬁrst set of experiments are designed
+136                                                               D.P. Nicholls, F. Reitich
+
+
+
+
+Fig. 2. Plot of approximations to Re(S2 (ε)) for f (x1 ) = cos(x1 ) and ξ(x1 ) = cos(x1 ):
+Taylor series of order 40, and Padé approximations of order [5,5], [10,10], [15,15], and
+[20,20]
+
+
+to demonstrate the exceptional performance of Padé approximation in the
+numerical analytic continuation of power series. For this, we consider the
+evaluation of the Taylor series (7) of the DNO corresponding to the proﬁle
+y = f (x1 ) = cos(x1 ) applied to Dirichlet data ξ(x1 ) = cos(x1 ) in two
+dimensions. The results in Fig. 2 were obtained with a TFE implementation
+with Nx = 256 and Ny = 64. The outcome of such computations con-
+sists of the coefﬁcients an,k of the Taylor expansion of each Fourier mode
+Sk (ε) in the spectral representation of the function (7). Figure 2 contains
+plots of the Taylor series and various Padé approximants to the second mode
+S2 (ε), which clearly show the convergence of the diagonal Padé sequence;
+the effect on other modes is similar. Moreover, the ﬁgure also shows the
+very signiﬁcant extension of the domain of convergence of a perturbative
+algorithm when used in combination with Padé approximation.
+    In a second set of experiments we compare the performance of each of
+the three implementations (OE, FE, TFE), with and without Padé approx-
+imation, on some model two and three-dimensional proﬁles. To allow for
+very signiﬁcant perturbations without topological complications we have
+chosen to experiment on domains of depth h = 10, that is
+
+               Sf = {(x, y) ∈ Rd−1 × R | − 10 < y < f (x)}.
+Analytic continuation of Dirichlet-Neumann operators                     137
+
+
+
+
+                      Fig. 3. Plot of go , the “rough ocean” proﬁle
+
+
+We consider a smooth sinusoidal proﬁle
+(58a)                            fs (x1 ) = cos(x1 )
+and a Lipschitz proﬁle
+
+                                   − π2 x1 + 1 0 ≤ x1 < π
+(58b)               fL (x1 ) =     2
+                                   π x1 − 3    π ≤ x1 < 2π
+
+in two dimensions, and a rather generic proﬁle
+                                   1               1
+(58c) go (x1 , x2 ) = cos(x1 +x2 )+ cos(2x1 +3x2 )+ cos(7x1 +4x2 ).
+                                   3               9
+reminiscent of a “rough ocean,” in three dimensions (see Fig. 3). To test the
+convergence of the algorithms in each case we consider exact solutions to
+(2) of the form
+(59)                vk (x, y) = cosh(|k| (y + 1)) cos(k · x).
+For these, we obviously have
+(60)          G(εf )(vk (x, εf (x)) = ∇vk |y=εf · (−ε∇x f, 1)T
+138                                                        D.P. Nicholls, F. Reitich
+
+
+for any function f . Then, for the outcome of a numerical simulation, the
+defect in this relation (e.g. in the discrete L2 norm) can be used as an error
+estimate.
+    Figures 4 and 5 display results with Nx = 256 and Ny = 64 for the
+proﬁle (58a). The ﬁgures correspond to two different values of ε, one in-
+side the disk of convergence of the Taylor series (ε = 1.0) and one outside
+(ε = 2.0). We see then that Padé approximation substantially enhances the
+performance of each algorithm not only by enlarging the domain of ap-
+plicability (Fig. 5) but also by accelerating the rate of convergence of the
+Taylor series whenever it has a ﬁnite sum (Fig. 4). Moreover, the effect of
+ill-conditioning in the OE and FE approaches is quite evident here as these
+results sharply deviate from those given by the TFE method beyond a critical
+order (n = 10 for OE and n = 20 for FE). Indeed, the continued reduction
+in the error displayed by the TFE implementation as n increases demon-
+strates that the OE and FE results are genuinely corrupted beyond these
+critical values. This corruption can be attributed solely to ill-conditioning
+as the number of Fourier modes retained in the calculation (Nx /2 = 128)
+is sufﬁcient to guarantee the absence of substantial aliasing errors.
+    Similar comments apply to Figs. 6 and 7 corresponding to the sawtooth
+proﬁle (58b) again performed with Nx = 256 and Ny = 64. For compu-
+tational purposes the Fourier series representation of the proﬁle must, of
+course, be truncated. Here, for illustration, we have chosen to approximate
+(58b) with a Fourier series of order 20. In this case, and in contrast with
+the sinusoidal proﬁle, the resolution of our computations is not sufﬁcient to
+preclude potentially signiﬁcant aliasing errors (e.g. the n-th power of the
+truncated proﬁle will contain modes of order 20n so that aliasing occurs if
+20n > 128). However, computations with larger values of Nx do not yield
+improved results for the OE and FE implementations which again implies
+that their observed divergence from the TFE results is due to ill-conditioning.
+
+    Finally we present in Figs. 8 and 9 results for the proﬁle (58c) performed
+with Nx1 = 64, Nx2 = 64, and Ny = 64. Here, the onset of divergence of
+the OE and FE methods appears at a relatively low order (n = 5) in spite of
+the smoothness of the proﬁle, hinting to the possible effects of aliasing errors.
+In fact, Figs. 10 and 11, which display the results of calculations with Nx1 =
+Nx2 = 128, conﬁrm this conjecture: further de-aliasing results in divergence
+at a higher order (n = 10). In other words, this example demonstrates a
+further limitation of the OE and FE algorithms, which compute quantities
+with larger high-frequency content than those produced by TFE. As a result,
+Padé approximation has little effect for OE and FE in these calculations
+since the higher order derivatives are not accurately computed. In contrast,
+Analytic continuation of Dirichlet-Neumann operators                                    139
+
+
+
+
+        Fig. 4. Convergence of FE, OE, TFE with smooth proﬁle in 2D (ε = 1.0)
+
+
+a substantial improvement is observed when Padé approximation is used in
+conjunction with the TFE approach.
+
+Acknowledgements. DPN gratefully acknowledges support from NSF through grant
+No. DMS-0072462. FR gratefully acknowledges support from AFOSR through contract
+No. F49620-99-1-0193 and from NSF through grant No. DMS-9971379. Effort sponsored
+by the Air Force Ofﬁce of Scientiﬁc Research, Air Force Materials Command, USAF, under
+grant number F49620-99-1-0193. The US Government is authorized to reproduce and dis-
+tribute reprints for governmental purposes notwithstanding any copyright notation thereon.
+The views and conclusions contained herein are those of the authors and should not be in-
+terpreted as necessarily representing the ofﬁcial policies or endorsements, either expressed
+or implied, of the Air Force Ofﬁce of Scientiﬁc Research or the US Government.
+140                                                          D.P. Nicholls, F. Reitich
+
+
+
+
+       Fig. 5. Convergence of FE, OE, TFE with smooth proﬁle in 2D (ε = 2.0)
+
+
+A Estimates on products of analytic functions
+
+Lemma 7 Given analytic functions g, h ∈ C ω (P (Γ )) which satisfy
+                         k 
+                         ∂x             Akj
+                                         d−1
+(61)                         g    ≤ C
+                         |k|!  2     g
+                                             (kj + 1)2
+                                  C       j=1
+                         k              Akj
+                         ∂x            d−1
+(62)                         h    ≤ C
+                         |k|!  2     h
+                                             (kj + 1)2
+                                  C        j=1
+
+we have
+Analytic continuation of Dirichlet-Neumann operators                                 141
+
+
+
+
+        Fig. 6. Convergence of FE, OE, TFE with Lipschitz proﬁle in 2D (ε = 1.3)
+
+
+                      k        
+                      ∂x                   Akj
+                                            d−1
+(63a)                      (gh) ≤ Cg Ch S
+                      |k|!      2             (kj + 1)2
+                                  C              j=1
+                      k                      Akj
+                      ∂x l                  d−1
+(63b)                      (g ) ≤ Cgl S l−1
+                      |k|!      2               (kj + 1)2
+                                  C             j=1
+                      k         
+                                                 Akj
+                      ∂x l                    d−1
+(63c)                      (g h) ≤ Cgl Ch S l
+                      |k|!       2                (kj + 1)2
+                                   C                 j=1
+
+where
+                                               d−1
+                                  ∞
+                                                                        d−1
+                                           8                       4π 2
+(64)          S = S(d) =                                 =                     .
+                                        (p + 1)2                    3
+                                  p=0
+142                                                           D.P. Nicholls, F. Reitich
+
+
+
+
+      Fig. 7. Convergence of FE, OE, TFE with Lipschitz proﬁle in 2D (ε = 2.0)
+
+
+
+Proof. It sufﬁces to establish (63a). For this we compute
+
+  k                                
+  ∂x             |∂ m g| 2 ∂xk−m h 2  |m|! |k − m|!k! 
+           
+  |k|! (gh) 2 ≤   2 x    C            C
+              C        |m|!     |k − m|!   m!(k − m)! |k|!
+                   0≤m≤k
+
+                               d−1
+                                          Amj       d−1
+                                                         Akj −mj
+                ≤ 2Cg Ch
+                                         (mj + 1)2   (kj − mj + 1)2
+                            0≤m≤k j=1                 j=1
+
+                            
+                            d−1
+                                     Akj       kj
+                                                     (kj + 1)2
+                ≤ 2Cg Ch
+                                  (kj + 1)2   (mj + 1)2 (kj − mj + 1)2
+                            j=1              mj =0
+
+                              
+                              d−1
+                                       Akj
+                ≤ 2SCg Ch
+                                    (kj + 1)2
+                              j=1
+Analytic continuation of Dirichlet-Neumann operators                            143
+
+
+
+
+         Fig. 8. Convergence of FE, OE, TFE with ocean proﬁle in 3D (ε = 0.3)
+
+
+which holds by (47) and since
+
+                              2 
+                                        
+                                 k      
+                   |f g|C 2 =   ∂x (f g) ∞ ≤ 2 |g|C 2 |f |C 2
+                                             L
+                               k=0
+
+
+and (for integers p and q)
+
+
+   
+   q
+               (q + 1)2
+         (p + 1)2 (q − p + 1)2
+   p=0
+                 [q/2]
+                              (q + 1)2          
+                                                 q
+                                                         (q + 1)2
+             =                                 +
+                         (p + 1)2 (q − p + 1)2     (p + 1)2 (q − p + 1)2
+                 p=0                              p=[q/2]
+144                                                                D.P. Nicholls, F. Reitich
+
+
+
+
+        Fig. 9. Convergence of FE, OE, TFE with ocean proﬁle in 3D (ε = 0.5)
+
+
+
+
+      [q/2]
+                    (q + 1)2           
+                                        q
+                                                 (q + 1)2
+  ≤                                   +
+              (p + 1)2 (q − q/2 + 1)2     (q/2 + 1)2 (q − p + 1)2
+      p=0                                       p=[q/2]
+                [q/2]
+                          4(q + 1)2        
+                                            q
+                                                   4(q + 1)2
+            ≤                             +
+                        (p + 1)2 (q + 2)2     (q + 2)2 (q − p + 1)2
+                p=0                             p=[q/2]
+                             [q/2]
+                                       1         
+                                                  q
+                                                         1
+                        ≤4                    + 4
+                                     (p + 1)2       (q − p + 1)2
+                             p=0                 p=[q/2]
+                                                [q/2]+1                 ∞
+                                                            1             1
+                                           ≤8                    2
+                                                                   ≤ 8            .
+                                                          (p + 1)        (p + 1)2
+                                                  p=0                  p=0
+Analytic continuation of Dirichlet-Neumann operators                                   145
+
+
+
+
+Fig. 10. Convergence of FE and OE with ocean proﬁle in 3D (ε = 0.3) with higher precision
+
+
+
+
+Fig. 11. Convergence of FE and OE with ocean proﬁle in 3D (ε = 0.5) with higher precision
+
+
+References
+ 1. George A. Baker, Jr. and Peter Graves-Morris. Padé approximants. Cambridge Univer-
+    sity Press, Cambridge, second edition, 1996.
+ 2. Oscar P. Bruno and Peter Laurence. Existence of three-dimensional toroidal MHD
+    equilibria with nonconstant pressure. Comm. Pure Appl. Math., 49(7):717–764, 1996.
+ 3. Oscar P. Bruno and Fernando Reitich. Solution of a boundary value problem for the
+    Helmholtz equation via variation of the boundary into the complex domain. Proc. Roy.
+    Soc. Edinburgh Sect. A, 122(3-4):317–340, 1992.
+ 4. A. P. Calderón. Cauchy integrals on lipschitz curves and related operators. Proc. Nat.
+    Acad. Sci. USA, 75:1324–1327, 1977.
+ 5. R. Coifman and Y. Meyer. Nonlinear harmonic analysis and analytic dependence. In
+    Pseudodifferential operators and applications (Notre Dame, Ind., 1984), pages 71–78.
+    Amer. Math. Soc., 1985.
+ 6. Walter Craig and David P. Nicholls. Traveling two and three dimensional capillary
+    gravity water waves. SIAM Journal on Mathematical Analysis, 32(2):323–359, 2000.
+ 7. Walter Craig and David P. Nicholls. Traveling gravity water waves in two and three
+    dimensions. submitted, 2001.
+146                                                                D.P. Nicholls, F. Reitich
+
+
+ 8. Walter Craig, Ulrich Schanz, and Catherine Sulem. The modulation regime of three-
+    dimensional water waves and the Davey-Stewartson system. Ann. Inst. Henri Poincaré,
+    14:615–667, 1997.
+ 9. Walter Craig and Catherine Sulem. Numerical simulation of gravity waves. Journal of
+    Computational Physics, 108:73–83, 1993.
+10. Douglas G. Dommermuth and Dick K. P. Yue. A high-order spectral method for the
+    study of nonlinear gravity waves. Journal of Fluid Mechanics, 184:267–288, 1987.
+11. David Gilbarg and Neil S. Trudinger. Elliptic partial differential equations of second
+    order. Springer-Verlag, Berlin, second edition, 1983.
+12. C. Godrèche, editor. Solids far from equilibrium. Cambridge University Press, Cam-
+    bridge, 1992.
+13. David Gottlieb and Steven A. Orszag. Numerical analysis of spectral methods: theory
+    and applications. Society for Industrial and Applied Mathematics, Philadelphia, Pa.,
+    1977. CBMS-NSF Regional Conference Series in Applied Mathematics, No. 26.
+14. Peter J. Kaczkowski and Eric I. Thorsos. Application of the operator expansion method
+    to scattering from one-dimensional moderately rough Dirichlet random surfaces. J.
+    Acoust. Soc. Am., 96(2):957–972, 1994.
+15. Horace Lamb. Hydrodynamics. Cambridge University Press, Cambridge, sixth edition,
+    1993. With a foreword by R. A. Caﬂisch.
+16. D. Michael Milder. An improved formalism for rough-surface scattering of acoustic and
+    electromagnetic waves. In Proceedings of SPIE - The International Society for Optical
+    Engineering (San Diego, 1991), volume 1558, pages 213–221. Int. Soc. for Optical
+    Engineering, Bellingham, WA, 1991.
+17. D. Michael Milder. An improved formalism for wave scattering from rough surfaces.
+    J. Acoust. Soc. Am., 89(2):529–541, 1991.
+18. D. Michael Milder. An improved formalism for electromagnetic scattering from a
+    perfectly conducting rough surface. Radio Science, 31(6):1369–1376, 1996.
+19. D. Michael Milder. Role of the admittance operator in rough-surface scattering. J.
+    Acoust. Soc. Am., 100(2):759–768, 1996.
+20. D. Michael Milder and H. Thomas Sharp. Efﬁcient computation of rough surface
+    scattering. In Mathematical and numerical aspects of wave propagation phenomena
+    (Strasbourg, 1991), pages 314–322. SIAM, Philadelphia, PA, 1991.
+21. D. Michael Milder and H. Thomas Sharp. An improved formalism for rough surface
+    scattering. ii: Numerical trials in three dimensions. J. Acoust. Soc. Am., 91(5):2620–
+    2626, 1992.
+22. David P. Nicholls. Traveling Gravity Water Waves in Two and Three Dimensions. PhD
+    thesis, Brown University, 1998.
+23. David P. Nicholls. Traveling water waves: Spectral continuation methods with parallel
+    implementation. Journal of Computational Physics, 143(1):224–240, 1998.
+24. David P. Nicholls and Fernando Reitich. A new approach to analyticity of Dirichlet-
+    Neumann operators. Proc. Roy. Soc. Edinburgh Sect. A, 131(6):1411–1433, 2001.
+25. David P. Nicholls and Fernando Reitich. Stability of high-order perturbative methods for
+    the computation of Dirichlet-Neumann operators. Journal of Computational Physics,
+    170(1):276–298, 2001.
+26. Ulrich Schanz. On the Evolution of Gravity-Capillary Waves in Three Dimensions.
+    PhD thesis, University of Toronto, 1997.
+27. Alexander G. Voronovich. Wave scattering from rough surfaces. Springer-Verlag,
+    Berlin, second edition, 1999.
+
