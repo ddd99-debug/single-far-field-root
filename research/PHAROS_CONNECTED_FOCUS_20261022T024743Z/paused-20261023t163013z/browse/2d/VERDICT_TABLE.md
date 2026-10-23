@@ -1,0 +1,39 @@
+# 审核终态表
+
+| run | verdict | critical | gaps | 文件 |
+|---|---|---:|---:|---|
+| 20261021T203131Z_abd1445a36d5 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T203131Z_abd1445a36d5/verification.json) |
+| 20261021T174945Z_e437cb2edcf2 | wrong | 0 | 1 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T174945Z_e437cb2edcf2/verification.json) |
+| 20261021T142936Z_4bdb27ff2f36 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T142936Z_4bdb27ff2f36/verification.json) |
+| 20261021T220429Z_3d8b9f5a44e2 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T220429Z_3d8b9f5a44e2/verification.json) |
+| 20261022T012946Z_935414a1ce0c | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261022T012946Z_935414a1ce0c/verification.json) |
+| 20261021T164003Z_7d3fdac4c0fe | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T164003Z_7d3fdac4c0fe/verification.json) |
+| 20261021T151438Z_5ccff8ece207 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T151438Z_5ccff8ece207/verification.json) |
+| 20261021T182954Z_98228e2b0952 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T182954Z_98228e2b0952/verification.json) |
+| 20261022T025341Z_06e3f4a6b668 | correct | 0 | 0 | [原文](../../../handoff/projects/sff2d-connected/verifier/runs/20261022T025341Z_06e3f4a6b668/verification.json) |
+| 20261021T140700Z_5359a8952dbd | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T140700Z_5359a8952dbd/verification.json) |
+| 20261021T184545Z_fa9ec710d5c5 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T184545Z_fa9ec710d5c5/verification.json) |
+| 20261021T192126Z_1d83d9028711 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T192126Z_1d83d9028711/verification.json) |
+| 20261021T112343Z_6a4e42a3117d | wrong | 0 | 1 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T112343Z_6a4e42a3117d/verification.json) |
+| 20261021T194007Z_37719dac3980 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T194007Z_37719dac3980/verification.json) |
+| 20261022T022144Z_d67e3162eab9 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261022T022144Z_d67e3162eab9/verification.json) |
+| 20261022T000656Z_72ecc78a1e77 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261022T000656Z_72ecc78a1e77/verification.json) |
+| 20261021T171029Z_6610b64379d0 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T171029Z_6610b64379d0/verification.json) |
+| 20261021T195417Z_9e56cf0cfbc1 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T195417Z_9e56cf0cfbc1/verification.json) |
+| 20261021T172749Z_4978ab4ee492 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T172749Z_4978ab4ee492/verification.json) |
+| 20261021T161433Z_204976ccdced | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T161433Z_204976ccdced/verification.json) |
+| 20261021T134108Z_e926e5db522f | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T134108Z_e926e5db522f/verification.json) |
+| 20261021T232845Z_62dc52b272be | wrong | 1 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T232845Z_62dc52b272be/verification.json) |
+| 20261021T131622Z_451e68fb21c9 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T131622Z_451e68fb21c9/verification.json) |
+| 20261021T105645Z_77601155bf1f | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T105645Z_77601155bf1f/verification.json) |
+| 20261021T130320Z_3bf2d4dc1f23 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T130320Z_3bf2d4dc1f23/verification.json) |
+| 20261021T181348Z_e437cb2edcf2 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T181348Z_e437cb2edcf2/verification.json) |
+| 20261021T200731Z_fdf2225a9f61 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T200731Z_fdf2225a9f61/verification.json) |
+| 20261021T123506Z_697336839497 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T123506Z_697336839497/verification.json) |
+| 20261021T153500Z_49a621098b05 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T153500Z_49a621098b05/verification.json) |
+| 20261021T145444Z_d9ee533d678b | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T145444Z_d9ee533d678b/verification.json) |
+| 20261021T113144Z_94a4d8806bf7 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T113144Z_94a4d8806bf7/verification.json) |
+| 20261021T234335Z_62dc52b272be | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T234335Z_62dc52b272be/verification.json) |
+| 20261021T120601Z_774e2f42aa04 | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T120601Z_774e2f42aa04/verification.json) |
+| 20261021T225827Z_59e079eb23ae | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261021T225827Z_59e079eb23ae/verification.json) |
+| 20261022T003714Z_0049b62290ee | correct | 0 | 0 | [原文](../../../baseline/projects/sff2d-connected/verifier/runs/20261022T003714Z_0049b62290ee/verification.json) |
