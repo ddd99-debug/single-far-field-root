@@ -1,0 +1,13 @@
+# R1 actual nonlinear phase actuator costs versus summable geometry
+
+## Where the project stands
+Read activations/PHAROS_CB_REAL_RESIDUAL_CLOSURE_20261022/PARALLEL24_COMMON.md COMPLETELY before work. All paths below are project-relative unless absolute. This one bounded proof round has NO fact_submit release, NO automatic successor, no new actors. Same original problem, current Goal, original model/account, one verifier.
+
+## Question, previous outcome and reason for this assignment
+This new proof probe reuses the accepted N37 nonlinear phase actuator rather than re-proving it. Native91c17995419db195 shows actual phase increments with diverging normalized LINEAR price; that is not automatically a lower bound against Holder-type costs. A conditional budget-to-limit theorem exists only as AUTHOR R31 8fadd07da15c0ce2.
+Question: quantify the actual N37 control amplitude, oscillation scale, all fixed Cj ambient/inverse/wall costs and resulting residual correction, and determine whether one can obtain a positive-power cost law Cj e^{alpha_j} (alpha_j>0) on a family that preserves the SAME finite positive-h body design and actual target hypotheses needed by a successive correction. Separate (a) a sequence of changing designs, (b) increasingly oscillatory controls on one body, and (c) a realizable new-target update. If only (a) is proved, state exactly why it cannot enter the desired cumulative budget. A legitimate outcome is an explicit cost tradeoff blocking the proposed sufficient schedule, not a universal no-go from a divergent upper bound. Do not assume nonstalling or a fixed-input target sequence.
+Materials: native91c17995419db195 full proof; N48 AUTHORaa3fb4b0dd8e6d90 and worker_report/stage11n/20261022T105705Z.md; R31 full cost dictionary/natural20261023T101330Z; nativeaa9b6ba2ea9d515f actual moving-input regularity-loss step and edd0edcc980e8fcc only exact separated-exposed tuning scope. Helper66 PHASE_ACTUATOR_BUDGET_ADVICE.md supports this probe independently. Near-reference uniqueness/native c9b870abbc056ca4 is counterpressure: do not postulate a control theorem that would contradict its actual hypotheses. No other worker owns this nonlinear cost question.
+
+## Deliverable and boundaries
+One coherent complete S.md, P.md, RESULT.md and source/parameter/cost ledger in a fresh round1 public packet. Record exact unresolved alternatives, native predecessors at exact scope, authors only as leads, and full timestamped natural report. Return without submitting or auto-continuing. This task inherits the common file's materials/history/computation restrictions and preserves all earlier packets.
+

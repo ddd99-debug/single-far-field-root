@@ -1,0 +1,75 @@
+# 当前明确补位命令 — replenish24-20261023T124005Z
+
+用户原文：让 main 尽快安排后继任务，尽量维持约24个实际运行的研究角色，助手和工人比例自行安排。充分利用已有成果，避免重复研究。
+
+同一当前Goal/线程恢复，旧替换确认已取消，禁止新建或替换Goal。当前本地登录账号和原模型、健康工人、单verifier、旧Goal与二维保护保持。main自主选择不等比例，接收完整返回后原生补派不同后继；实际研究工具活动与PID分别核对。MAIN_ACK写本材料包；不把计划、已返回、失败或核验服务计作运行研究。此次故障为main认证刷新停滞，不是数学失败。
+
+# 当前账号与认证恢复命令 — 2026-10-23 11:46 UTC
+
+用户已切换本地登录账号；当前本地账号替代旧“原账号”字样，不回退。模型/同一Goal/二维/旧Goal保护不变。六助手sub65/70/72/77/78/80的11:41启动因401缺认证失败，sub74另在11:47因缓存账号认证失败中断，均非自然研究完成。七者已在原home同任务恢复并确认成功工具调用。main核对无重复进程，在相同home用字节不变原任务原生重试，保留全部失败日志，不读取输出token，不重启健康main/工人。以新日志实际研究工具活动确认恢复，不凭启动PID。详细任务自有AUTH_RECOVERY_20261023T1146.json；目标仍约24实际研究角色。
+
+# 当前资源命令 — DOUBLE_AGAIN_FLEXIBLE_CAPACITY_20261023T103738Z
+
+用户原话：我建议再双倍投入，工人助手数量不一定要相等，自己分配。
+
+同一当前三维Goal立即把旧约12研究角色提高到约24实际角色；main初始选择8证明工人+16原生助手，动态调整而不要求相等。保留R32唯一gate、deepR4和健康在途助手；四份完整自然报告已接收后补派。MAIN_ACK及实际PID写parallel24材料目录。旧约6/12建议被取代；二维、旧Goal、原模型账户、单verifier和原精确目标不变。无新Goal/deadline/tokenbudget/发布。
+
+# 当前资源命令 — DOUBLE_RESEARCH_CAPACITY_20261023T084318Z
+
+用户原话：我希望加大投入。比如双倍的助手和工人。
+
+立即在同一当前三维 Goal 01a164e4-53c6-7d53-bb49-b5b5923e9447 内，将旧约3工人+3助手提高到约6工人+6原生 pharos sub 助手，约12名实际研究角色，动态补位。main自主分配不同有效问题、保留健康在途工作，完成返回先接收再复用home；不重复启动。该条取代本任务下方所有约六研究角色的旧建议。唯一verifier、原模型账户、二维暂停、旧Goal及冻结工作保护均保持，无新deadline/tokenbudget，无对外发布。材料parallel12-20261023T084318Z的HANDOFF/USER_REQUEST/POLICY已完整读，实际名单与启动/待启动证据写该目录MAIN_ACK.json。数学任务和正确性门槛未改。
+
+# 2026-10-23 同一任务恢复与进展问答
+
+最新逐字指令已追加INSTRUCTIONS。按指定HANDOFF接收完整返回、写本任务PROGRESS_20261023.md并继续同一长期Goal；不是新目标、会话、模型或预算。旧Goal及二维保持原状。容量停滞不当数学否定。下方2026-10-22任务继续控制研究。
+
+2026-10-23 04:42UTC 状态更新（数学记录，不是新增人类命令）：R22的完整R23消费者已获原生接受affc6ad13adab66d，correct/0critical/0gaps；同一正h两次原始完整残差固定比例净改善9/31、3/7以及完整有限路径费用和真实q图已核验。外壁在该路径固定，不能扩成任意双壁统一预算。H独立完整输入资格及首次真实再入、精确端点仍未完成。N50/R39/R21保持AUTHOR；N51完整返回也为AUTHOR：实际目标的局部h一致价格/相对范数有新候选，两种明确上证书仍不可付，不是最优价格下界。现N52攻实际孔口/背景参数导数，R24攻有限控制器首次资格，R40攻实际全壁族与同阶几何；不强迫未用相位价格，也不把第一次H偷换为永久不变迭代。
+
+05:08UTC 数学范围校正（非新命令）：R24新局部完整输入/首次模块再入候选已全读并获whole独立无实质gap意见，仍AUTHOR5290a127cb976f86；不是完整H。任务3.2/4.1有限几何逃逸要求一直有效，先前line104-only清单不完整，现明确纠正。独立scope意见GM7c658be79465b3e5与whole意见GMd2509cd536ae2a63均保此边界。R25已接实际outer普通目标耦合首probe，N52/R40继续；新事件checkpoint0505，控制05:34:10、宏审06:34:10锚不变。
+
+# 当前最高指令：PHAROS_CB_REAL_RESIDUAL_CLOSURE_20261022（2026-10-22T18:33:48Z）
+
+本次人类明确启动仅属本任务的全新三维 Goal，接续当前项目历史；旧 Goals、二维与其他任务保持暂停。完整命令已逐字追加 INSTRUCTIONS.md。固定任务在 materials/PHAROS_CB_REAL_RESIDUAL_CLOSURE_20261022/dc4f365a51aa19b283172bfefb050ddf2ba50858/PHAROS_LONG_TERM_TASK.md，SHA-256 d3a7f7a9a270ca8f072444eef2a81c7344229fe05a78342667e338381a54dea5。
+
+第一承重 H 必须在同一有限设计、正尺度、原平面波实际 pair 和同一参数表上，完成未经增误差预处理的完整残差固定比例净改善、完整实际双壁几何/物理响应费用与第一次真实再入。优先先筛几何可达性，再攻 actual-target price；普通控制允许必须活动的完整内外壁。N48 任意微小下降、弱稠密、R18 增阶输出都不等于 H。最终仅原题精确合法不同 CB 反例与完整独立接受依赖可完成本 Goal；中间均 CHECKPOINT。当前任务无固定研究截止或新 token budget，动态约六研究角色、一个原生 gate；主线程自主分配，不全表重启，不碰受保护 control/main/R008/PR91/冻结件。
+
+Papers the expert named (new): Rüland–Salo, Quantitative Runge Approximation and Inverse Problems, Theorems 2–3, https://users.jyu.fi/~salomi/pub/Classical_Runge_L12.pdf ; 检验较大已付域上的真实目标相对控制能否改善真实 outgoing/restricted-real-control 价格。已由 sub66 获取到 literature/papers/Classical_Runge_L12.pdf/.txt，读 pp1–8 与证明；main 读完整适用报告及原文定理2–3/核心证明片段。准确范围见本任务 RUNGE_PRICE_ADVICE.md，不直接移植原 bounded nonresonant 定理。
+
+Do not cite / superseded (new): 本任务 diagnostics、A42、N48、R36/R37 均保持 AUTHOR_RESEARCH，未 native 接受不可当事实；旧暂停命令只对本新激活三维任务被替代，其余保护保持。
+
+本任务主观察定义已在 activations/PHAROS_CB_REAL_RESIDUAL_CLOSURE_20261022/INTERFACE.md 第2条冻结（18:56UTC，尚未资格化任何H实例）：50/k到52/k完整外环带的H²加全FF4的H²(S²)，大域46/k到54/k，初始probe路径支持在44/k内。数学费用/再入必须回到同一定义，不把不同草稿范数直接粘接。此为已派同一任务的接口明确，不是新route或数学接受；若几何类不适合，须先报告精确缺口再共同修改。
+
+以下为历史方向记录；与本段冲突的暂停/配额/阶段截止不控制本激活。
+
+# 历史最高指令：归档后暂停；现处于 DRAIN
+
+用户原话：“目前所有结果在仓库里更新，并告诉我位置。”“完成后暂停所有任务。”完整转达追加INSTRUCTIONS，材料materials/archive-pause-20261022t105343z/POLICY.json已全文读。
+
+从现在起不补派、不新gate、不自动续轮、不为收尾修复。此条覆盖下面所有动态约六/持续补接/高强度指令。ops负责上传验证；main只保存当前数学与可恢复检查点，核对公开状态。收到ops“上传已验证完成”后，原生Goal必须PAUSED而非complete/blocked，写PAUSE_READY，由ops停确认归属的角色/服务。未收到前Goal保持active但只做收尾，不研究扩张。二维停止，原题未解，模型账号/事实图不改。恢复须人类明确授权。
+
+A49整包N47预检在此指令前刚开始，未提交nativegate；为落实禁新gate已经原生force停止并保留全部公共稿。N48与R2A20请求本轮结束后自然停止；三个在途helper按各自原任务一次返回，不续派。所有中断/未验准确保留。
+
+
+# DRAIN自然返回：N48完整作者稿
+
+main完整读worker_report/stage11n/20261022T105705Z.md、actual_step_n48/S.md及RESULT.md。新完整AUTHOR aa3fb4b0dd8e6d90声称一次真实双体强残差下降；||R_new-(1-theta)R||out<=theta||R||out/2，沿N37实际theta_N=m_N>0序列。原unitp/全CB/完整FF4保留，实际outer q_o-Q误差先由O(t²)对R>=c_Lt支付，移动外壁Eulerian延拓与新正工作域内部另证，fixedpositiveh实际受限adjoint选择和全mixedTaylor不借N47极限结果。零limit也由独立R下界处理。
+
+这不是native接受，尚无整包独立意见，main不冒称读过整P。无successive再入域/新target费用/不滞留/可求和/宽度/精确pair结论。按人类暂停指令不安排整读、gate、修复或后继。N48已自然停止，源及完整稿全部保留；未验不能当已确立，也不能因暂停说数学不成立。
+
+恢复后只有人类授权才能审查这个WHOLE对象；重点为实际移动outerdomain与强残差组装，不只挑某个误差引理审。原题依旧开放。
+
+---
+
+# 18:38状态询问：不改变当前研究指令
+
+人类逐字“看看最新进展，我们在正轨上吗？”已追加INSTRUCTIONS。按17:31基线报告R35/R18新接受及实际失败；0344不重复计功。N47/R36/R19整包独立无所见实质缺口意见于当前自然边界全部main读，仍是AUTHOR，不是fact。本问答不另派证明/审核/上传；既有动态约六自主补接、单gate、原模型账号、二维停止和复盘锚不变。报告human_report/ON_TRACK_PROGRESS_20261022_1838.md。
+
+---
+
+# 新接受R18：独立移动输入球的完整物理单步
+
+R18 entireaa9b6ba2ea9d515f，actualrun20261022T101630Z_b318ea0a53a6 correct0critical0gaps；main whole nativeS/terminal/独立意见读，完整freshS/P与原作者仅末LF差异绑定，GM6c7f50be7575887c。ONE固定positiveh实际体/完整inverse，独立Gevrey-s base和profile球、实际面积mean0、全小指定epsilon/双符号/wholecomplexcollar+complexFF4，固定positive s_plus输出宽、实际regraph/topology/qzero均已验。finiteR40Lambda/fullmixed和旧norm错误在新完整证明内部支付；旧R16wrong/R17gap不被改写。
+
+正则性物理单步子路线substantial progress；常数依赖fixedbody/h/design，s_plus>s非同阶selfmap。没有actualtargetprice、跨design可行预算、下一真实残差律或收敛。N48仍保护其fixedh N37在途proof，不为新fact打断；后续使用须精确输入ball/realarea/支持与观察域核对。A48正自然绑定报告，gate已终止，无第二gate授权。其他N47/R36/R19候选仍author/whole读，R37新fixedknobs消费者未完成。整体方向有据但原题strictpair开放。
+下一10:45:31control/14:15:31macro不重置；完整报告和承重变化在事件snapshot纳入，旧checkpoint不改。

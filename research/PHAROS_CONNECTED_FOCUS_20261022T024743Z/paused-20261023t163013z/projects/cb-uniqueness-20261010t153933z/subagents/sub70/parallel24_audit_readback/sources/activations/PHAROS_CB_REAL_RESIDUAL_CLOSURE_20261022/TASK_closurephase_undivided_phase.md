@@ -1,0 +1,13 @@
+# R1 real two-wall correction of the undivided physical phase defect
+
+## Where the project stands
+Read activations/PHAROS_CB_REAL_RESIDUAL_CLOSURE_20261022/PARALLEL24_COMMON.md COMPLETELY before work. All paths below are project-relative unless absolute. This one bounded proof round has NO fact_submit release, NO automatic successor, no new actors. Same original problem, current Goal, original model/account, one verifier.
+
+## Question, previous outcome and reason for this assignment
+This is a new proof home on a previously probed mechanism, not a standing claim of a new route. Native first H is accepted but the next actual source may leave the real ordinary-control image. Optical unitarity forces an O(e^2) scalar normal component, which cannot be discarded.
+Question: on the actual frozen first-H pair, define the unDIVIDED defect Phi=Im(conj(q_B) T), T=U_D|B, including all q_B zeros. Derive its full physical two-wall variation using E_D(q_D f_D)|B, the outer DtN terms, and current normal/area changes. Prove or refute an actual real-control correction estimate that reduces the nonoptical defect with a specified derivative loss and costs small enough to preserve legal geometry. Do not divide by q_B across zeros, freely assign complex phases, or infer full solvability from a principal symbol. A bounded outcome may be an explicit actual mixed term or compatibility obstruction with all real/complex conventions proved, rather than a claim of a new inverse.
+Materials: ac6,9c,edce native; EXACT_SOURCE_RENEWAL_METHOD_ADVICE.md and UPDATED_SOURCE_COUNTERPRESSURE_ADVICE.md (advice), closureadjoint/actual_adjoint_round2/ AUTHOR; helper68 UNDVI... locate exact UNDVIDED/UNDIVIDED_PHASE_TRANSPORT_ADVICE.md when returned. The known optical functional satisfies ell_B(R)=-gamma||F_R||^2; any claimed exact real outer representation for nonzero R must respect it. R45 transverse q-zero same-order countersequence does not by itself exclude finite derivative loss/coupled walls. Existing helper68 studies the method independently; your deliverable must be a precise complete physical proof packet. Do not duplicate R48's special radial-cavity analytic-domain question.
+
+## Deliverable and boundaries
+One coherent complete S.md, P.md, RESULT.md and source/parameter/cost ledger in a fresh round1 public packet. Record exact unresolved alternatives, native predecessors at exact scope, authors only as leads, and full timestamped natural report. Return without submitting or auto-continuing. This task inherits the common file's materials/history/computation restrictions and preserves all earlier packets.
+

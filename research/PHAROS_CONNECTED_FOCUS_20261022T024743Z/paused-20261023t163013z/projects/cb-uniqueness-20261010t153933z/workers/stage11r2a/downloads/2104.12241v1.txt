@@ -1,0 +1,2970 @@
+                                           In this manuscript, we develop an efficient algorithm to evaluate the azimuthal Fourier
+                                           components of the Green’s function for the Helmholtz equation in cylindrical coordinates. A
+                                           computationally efficient algorithm for this modal Green’s function is essential for solvers for
+                                           electromagnetic scattering from bodies of revolution (e.g., radar cross sections, antennas).
+                                           Current algorithms to evaluate this modal Green’s function become computationally in-
+                                           tractable when the source and target are close or when the wavenumber is large. Furthermore,
+                                           most state of the art methods cannot be easily parallelized. In this manuscript, we present
+                                           an algorithm for evaluating the modal Green’s function that has performance independent
+arXiv:2104.12241v1 [math.NA] 25 Apr 2021
+
+
+
+
+                                           of both source-to-target proximity and wavenumber, and whose cost grows as O(m), where
+                                           m is the Fourier mode. Furthermore, our algorithm is embarrassingly parallelizable.
+
+
+
+
+                                                        On the Efficient Evaluation of the Azimuthal Fourier
+                                                        Components of the Green’s Function for Helmholtz’s
+                                                               Equation in Cylindrical Coordinates
+
+
+
+                                                                     James Garritano∗ ] ⊗ , Yuval Kluger∗ ] ,
+                                                                     Vladimir Rokhlin∗ ‡ ⊕ , Kirill Serkh† 
+                                                                               April 27, 2021
+
+
+
+
+                                           ⊗ This author’s work was supported in part by NIH F30HG011193 and by US NIH MSTP
+
+                                           Training Grant T32GM007205.
+                                           ⊕ This author’s work was supported in part by ONR N00014-18-1-2353 and NSF DMS-
+
+                                           1952751.
+                                            This author’s work was supported in part by the NSERC Discovery Grants RGPIN-
+
+                                           2020-06022 and DGECR-2020-00356.
+                                           ∗ Program in Applied Mathematics, Yale University, New Haven, CT 06511
+                                           ] Yale School of Medicine, New Haven, CT 06511
+                                           ‡ Dept. of Mathematics, Yale University, New Haven, CT 06511
+                                           † Dept. of Math. and Computer Science, University of Toronto, Toronto, ON M5S 2E4
+Contents
+
+1 Introduction                                                                              3
+  1.1 The Modal Green’s Functions for the Helmholtz Equation . . . . . . . . .              3
+  1.2 Review of the Literature . . . . . . . . . . . . . . . . . . . . . . . . . . . .      8
+
+2 Preliminaries                                                                            12
+  2.1 Chebyshev Polynomials . . . . . . . . . . . . . . . . . . . . . . . . . . . .        12
+  2.2 The Chebyshev Polynomials Evaluated on the Bernstein Ellipse . . . . . .             13
+  2.3 Recurrence
+       √         for a Certain Integral involving a Monomial Divided by a
+           2
+         aτ + b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    14
+  2.4 The Mapping Between a Chebyshev Expansion and a Taylor Series . . . .                14
+  2.5 Chebyshev Coefficients of Analytic functions . . . . . . . . . . . . . . . .         15
+  2.6 Contour Integral of a Monomial Divided by a First Degree Polynomial . .              15
+  2.7 The Numerical Solution of the Quadratic Equation . . . . . . . . . . . . .           16
+
+3 Analytical Apparatus                                                               16
+  3.1 Steepest Descent Contour . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+  3.2 Rational Function Approximation of the Chebyshev Polynomial . . . . . . 19
+  3.3 The Number of Terms in the Chebyshev Expansions of Analytic Functions 21
+  3.4 The Geometry of the Bernstein Ellipse . . . . . . . . . . . . . . . . . . . . 22
+  3.5 Evaluating the Modal Green’s Function . . . . . . . . . . . . . . . . . . . 25
+  3.6 Removing the Singularity . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+  3.7 Intersection of the Bernstein Ellipse with the Gustafsson Contour . . . . . 28
+
+4 Algorithm                                                                                29
+  4.1 Choice of the Rational Function Approximation . . . . . . . . . . . . . . .          30
+  4.2 Evaluation of the Integral on Gustafsson’s Contour when α ≈ 1 . . . . . .            35
+  4.3 Construction of the Quadratures to Evaluate the Integral over the Contour
+      Cρ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   36
+  4.4 Summary of the Algorithm . . . . . . . . . . . . . . . . . . . . . . . . . .         43
+  4.5 Numerical Miscellanea . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      44
+
+5 Numerical Experiments                                                                    47
+  5.1 Performance of the Algorithm with Varying Source-to-Target Distance . .              48
+  5.2 Performance of the Algorithm with Varying κ . . . . . . . . . . . . . . . .          49
+  5.3 Performance of the Algorithm with Varying Fourier Mode (m) . . . . . .               53
+  5.4 Parallelization of the Algorithm . . . . . . . . . . . . . . . . . . . . . . . .     54
+
+6 Conclusions and Generalizations                                                   55
+  6.1 An O(1) Evaluator for Small Wavenumber (κ  m) . . . . . . . . . . . . 55
+  6.2 An O(1) Evaluator of the Modal Green’s Functions for the Laplace Equation 55
+  6.3 Extension of the Algorithm to Complex κ . . . . . . . . . . . . . . . . . . 55
+  6.4 Extension to an O(m) Evaluator for a Collection of Modal Green’s Func-
+      tions, with Amortized Cost O(1) . . . . . . . . . . . . . . . . . . . . . . . 55
+
+
+
+
+                                             2
+1     Introduction
+This manuscript will detail how to efficiently compute the azimuthal Fourier components
+of the Green’s function (i.e., the modal Green’s functions) for the Helmholtz equation in
+three dimensions, known to be
+                                                                0
+                                                      1 eik|x−x | −imθ
+                                                 Z π
+                        0               0      1
+                Gm (x, x ) = Gm (|x − x |) =                      e    dθ,            (1)
+                                              2π −π 4π |x − x0 |
+
+where x, x0 ∈ R3 , k is the wavenumber, and m is the mth azimuthal Fourier mode.
+Rewriting this equation in cylindrical coordinates, with x = (r, θ, z) and x0 = (r0 , θ0 , z 0 ),
+and letting φ = θ − θ0 , the formula for the mth Fourier coefficient becomes
+                                    Z π −iκ√1−α cos φ
+                         0       1       e
+               Gm (x, x ) = 2             √             cos mφdφ,                          (2)
+                              4π R0 0       1 − α cos φ
+
+where κ = kR0 , α = 2rr0 /R02 , and R02 = r2 + r02 + (z − z 0 )2 .
+    This integral has two features which make numeric integration difficult: the integrand
+is oscillatory, and it is near-singular when the distance between x and x0 is small (i.e., as
+α approaches 1). However, the integrand vanishes for sufficiently large imaginary values
+of κ, suggesting that Cauchy’s theorem can be used to construct a contour on which all
+the oscillations occur where the integrand is negligible.
+    When devising an appropriate contour, it is helpful to consider three cases: 1) when
+κ is zero and m ≥ 0, 2) when κ is arbitrary and m is small, and 3) when both κ and m
+are large.
+    Determining the appropriate contour when κ = 0 and m ≥ 0 (when the Helmholtz
+equation becomes the Laplace equation) is trivial, because on any vertical contour (into
+quadrant IV of the complex plane) the integrand monotonically decays. When κ > 0
+and m = 1, the appropriate contours were solved by Gustafsson [11] via the method
+of steepest descent. However, Gustafsson did not analyze cases where both κ > 0 and
+m > 1. In fact, when both m and κ are large, it turns out that no contour exists on
+which the entire integrand monotonically decays.
+    We develop on Gustafsson’s work by integrating along the contour on which the
+spherical wave component,
+                     √
+                e−iκ 1−α cos φ
+                √              ,                                                             (3)
+                  1 − α cos φ
+monotonically decays. However, the part of the integrand dependent on azimuthal
+frequency, cos(mφ), behaves poorly and grows on this contour. To circumvent this
+behavior, we replace the term cos(mφ) with a rational function approximation which does
+not grow in the complex plane. The growth of cos(mφ) along the contour is subsumed in
+a collection of residues which must be added to the resulting integral.
+
+1.1    The Modal Green’s Functions for the Helmholtz Equation
+The Green’s function for the Helmholtz equation in three dimensions satisfies the equation
+
+                (∇2 + k 2 )Gk (x, x0 ) = δ(x − x0 ),                                         (4)
+
+
+                                               3
+where k is the wave number and x, x0 ∈ R3 . The solution is an outgoing spherical wave,
+given by the formula
+                                                                0
+                                                    1 eik|x−x |
+                Gk (x, x0 ) = Gk (|x − x0 |) =                  .                        (5)
+                                                   4π |x − x0 |
+We consider a problem with rotational symmetry (i.e., a body of revolution). Switching
+to cylindrical coordinates and expanding Gk in Fourier series, we have
+                                ∞
+                                                                     0
+                                X
+                        0
+                Gk (x, x ) =           Gm,k (r, z, r0 , z 0 )eim(θ−θ ) ,                 (6)
+                                m=−∞
+
+where x = (r, θ, z), x0 = (r0 , θ0 , z 0 ). Let φ = θ − θ0 denote the difference in azimuthal
+angles. The formula for the mth coefficient is
+                                            Z π
+                            0 0          1
+               Gm,k (r, z, r , z ) =            Gk (r, z, r0 , z 0 , φ)e−imφ dφ.          (7)
+                                        2π −π
+We adopt notation consistent with the literature (see, for example, [7, 9, 23]) and omit
+the subscript k denoting the wavenumber. Expanding the representation for the mth
+Fourier coefficient, we have
+                                            √
+                                  Z π     ik r2 +r02 −2rr0 cos φ+(z−z 0 )2
+                                1       e
+        Gm (r, z, r0 , z 0 ) =         p                                    e−imφ dφ. (8)
+                               2π −π 4π r2 + r02 − 2rr0 cos φ + (z − z 0 )2
+We then introduce the parameter R0 , given by
+                    p
+              R0 = r2 + r02 + (z − z 0 )2 ,                                              (9)
+which we use to rewrite (8), by defining κ = kR0 and α = 2rr0 /R02 , obtaining
+                                    Z π iκ√1−α cos φ
+                       0       1        e
+              Gm (x, x ) = 2            √            e−imφ dφ.                          (10)
+                            8π R0 −π 1 − α cos φ
+Any numerical scheme for evaluating Gm must depend on four parameters: κ, α, R0 , and
+m. Notably, α is bounded by 0 ≤ α < 1, and determines the growth of the integrand
+near φ = 0. In Section 3.6, we will introduce the parameters β− and β+ , defined to be
+                     p                     p
+               β− = 1/α − 1,          β+ = 1/α + 1.                                (11)
+We also introduce the parameters ∆ and ρ0 , defined as
+                    p
+               ∆ = (r − r0 )2 + (z − z 0 )2 ,                                           (12)
+                            0
+                ρ0 = 2rr .                                                              (13)
+Note that ∆ is the minimum distance between the source and the target, R0 is the
+maximum distance between the source and the target, and that ∆2 = R02 − ρ0 . Lastly,
+we observe that β− and β+ also given by the formulae,
+                                  s
+                    ∆               R02 + ρ0
+              β− = ,       β+ =              .                                 (14)
+                    ρ0                 ρ0
+We note that numerically computing β− from α using (11) will result in cancellation
+error when α ≈ 1, so it is usually better to compute β− directly from formula (14).
+    A representative sample of the literature related to the evaluation of the modal Green’s
+functions can be found in [1, 3, 6, 8, 9, 10, 12, 14, 15, 17, 21].
+
+                                                   4
+1.1.1   Number of Fourier Coefficients Needed
+Matviyenko in [17] derived an upper bound, r+ , such that all Fourier modes m > r+
+geometrically decay as m increases, with r+ given by
+                        q
+                     κ        p
+               r+ = √     1 + 1 − α2 ,                                        (15)
+                      2
+where α = ρ0 /R02 and κ = kR0 (see [17], formulae (37) and (38)). When α ≈ 1, formula
+(15) simplifies to
+                    κ
+               r+ ≈ √ .                                                                    (16)
+                     2
+Using Matviyenko’s formula for the decay of the modal Green’s functions (see [17], formula
+(40)), it can be shown that the magnitude of any Fourier coefficient m > r+ is bounded
+by
+                                 p   √       !m−br+ c
+                                  1 − 1 − α2
+               |Gm | < |Gbr+ c | p   √                .                                    (17)
+                                  1 + 1 − α2
+                     2 + 1) into (17), this bound can be simplified to
+Substituting α = 1/(β−
+                                     q        m−br+ c             q          m−br+ c
+                                β−     2 + 2!
+                                      β−        2            β−     2 + 2 !−
+                                                                   β−          2
+
+        |Gm | < |Gbr+ c | 1 −         2                 1+         2                   ,   (18)
+                                 1 + β−                       1 + β−
+
+                                                                         2 ≈ 1, and (18)
+where β− is the scaled source-to-target distance. When β− is small, 1 + β−
+can be approximated as
+
+                                √ ! m−br +c
+                          1 − β− 2    2
+                                                                √ m−br+ c
+        |Gm | . |Gbr+ c |       √           ≈ |Gbr+ c |(1 − β− 2 2) 2 ,                    (19)
+                          1 + β− 2
+
+where we have replaced the exponentiated term with its truncated Taylor expansion in
+β− . Formula (19) can be used to determine the Fourier mode M such that for m > M ,
+|Gm | < , where M is given by
+
+                     2 log() − 2 log (|Gbr+ c |)
+               M≈                   √             + br+ c.                                 (20)
+                          log(1 − 2 2β− )
+
+By substituting (15) into (20, we can characterize the order of M as a function of β− and
+κ when the source and target are close (i.e., α & 0.99 or equivalently β− . 10−2 ) as
+
+               2 log() − 2 log (|Gbr+ c |)   κ
+            M≈                √             +√
+                    log(1 − 2 2β− )            2
+                            
+                        1                                κ      2
+             = 1− √             log() − log (|Gbr+ c | + √ + O(β− )                       (21)
+                        2β−                                2
+                  1       
+             =O        +κ ,
+                   β−
+
+                                               5
+where we have replaced the denominator of (20) with its Taylor expansion in β− . Lastly,
+it is often useful to write (21) in terms of the radius of the body of revolution and the
+minimum source-to-target distance, ∆. We rewrite (21) as
+                        ρ                
+                           0
+                                p
+                M =O         + k ρ0 + ∆2 ,                                           (22)
+                          ∆
+where we have substituted κ = kR0 and β− = ρ0 /∆. Because ∆2  ρ0 ,
+                     ρ
+                        0    √ 
+              M =O        + k ρ0 .                                                         (23)
+                       ∆
+Recall that ρ0 = 2rr0 . When ∆ is very small, 2rr0 ≈ 2r2 , meaning that formula (23)
+becomes
+                        2r2     √      r2     
+               M =O          + kr 2 = O      + kr .                             (24)
+                          ∆               ∆
+
+1.1.2    Informal Description of the Spectra of the Green’s Functions
+The Green’s function for the Helmholtz equation in cylindrical coordinates,
+                                √
+                            eiκ 1−α cos φ
+                G(x, x0 ) = √             ,                                                (25)
+                              1 − α cos φ
+can be viewed as the product of the Green’s function for the Laplace equation,
+                                      1
+                GL (x, x0 ) = √               ,                                            (26)
+                                  1 − α cos φ
+                                                                  √
+with the band-limited term exp(iκR(θ)), where R = 1 − α cos φ, x = (r, θ, z), x0 =
+(r0 , θ0 , z 0 ), φ = θ − θ0 , α = 2rr0 /R02 , and κ = kR0 , where G and GL are understood to be
+a functions of κ, α, and R0 .
+      Recall that the Fourier transform of the product of two functions is the convolution
+of their Fourier transforms. Hence, the modal Green’s function can be thought of as
+the convolution of the Fourier coefficients of GL (x, x0 ) and the Fourier coefficients of
+exp(iκR(θ)). Using this observation, combined with Matviyenko’s formulae for the cut-off
+frequency (formula (15)) and the rate of the decay of Fourier coefficients (formula (17)),
+we now provide a rough description of the spectra of the Green’s functions.
+      First, we describe the spectra of the Green’s functions of the Laplace equation. The
+Fourier coefficients of the Green’s functions of the Laplace equation decay as a function
+of α, with the rate given by formula (17) (see Figure 1).
+
+
+
+
+                                                  6
+      100
+                   -
+                       =10 -5
+
+                   -
+                       =10 -4
+
+                   -
+                       =10 -3
+
+                   -
+                       =10 -2
+      10-5             =10 -1
+                   -
+
+
+           100                                 101                                   102
+                                       Fourier mode (m)
+
+Figure 1: Spectra of the Green’s functions for the Laplace equation with
+varying source-to-target distance.
+
+    Now that we have characterized the spectra of the Green’s functions for the Laplace
+equation, we are ready to describe the spectra of the Green’s functions for the Helmholtz
+equation when κ > 0. Recall that formula (15) provides a cut-off frequency r+ such that,
+for m > r+ , Gm geometrically decays; recall also that r+ scales with κ (see Figure 2).
+For all m > r+ , the rate of the decay of the Fourier coefficients is determined by the
+source-to-target distance by formula (17) (see Figure 3).
+
+      102
+
+
+      100
+
+                                                                      =0 (Laplace)
+           -2                                                         =10
+      10
+                                                                      =25
+                                                                      =100
+                                                                      =250
+      10-4
+         100                     101                      102                        103
+                                       Fourier mode (m)
+
+Figure 2: Spectra of the Green’s functions for the Helmholtz equation when
+the source and target are close with β− = 10−3 and varying κ.
+
+
+
+
+                                           7
+        101
+
+
+
+                       -
+                           =10 -5
+
+                       -
+                           =10 -4
+        100                =10 -3
+                       -
+
+                       -
+                           =10 -2
+
+              0            20          40             60             80             100
+                                      Fourier mode (m)
+
+Figure 3: Spectra of the Green’s functions for the Helmholtz equation when
+the source and target are close for κ = 100 with varying β− . The approximation
+for the index r+ after which the Fourier modes geometrically decay (given by formula
+(16)) is represented by a vertical dashed line.
+
+
+1.2     Review of the Literature
+Recall from Section 1.1 that the modal Green’s function is a function of three parameters:
+κ, m, and α. We divide the literature on fast algorithms for evaluating the modal Green’s
+function into two categories: those that evaluate the general case of any combination of
+input parameters and those that evaluate special cases of input parameters (e.g., when
+the source and target are well-separated, when m = 1, etc.).
+    Almost all modern fast general-case algorithms are based on the application of the
+Fast Fourier Transform (FFT) (see, for example, [9, 10, 13, 12, 14, 21, 22, 23]). In
+contrast, the special-case algorithms have a diverse set of methodologies which cannot
+easily be summarized. Because this manuscript’s topic is a general-case algorithm which
+works for all input parameters, we do not review the literature of special-case algorithms,
+with the exception of Gustfasson’s contour integration technique [11], which we develop
+on extensively in this manuscript.
+
+1.2.1    Introduction to FFT-Based Kernel Splitting
+Almost all published fast general-case algorithms for evaluating the modal Green’s
+functions (i.e., those that take as input an arbitrary source-to-target distance and
+arbitrary Fourier mode) use the Fast Fourier Transform (FFT). Because computing the
+Fourier coefficients of a near-singular function is not efficient, and because the Green’s
+function becomes near-singular for α ≈ 1 (i.e., when the source and target are close), all
+modern implementations of FFT-based methods employ kernel splitting, the technique
+of splitting the integrand into a near-singular portion and a non-singular portion, then
+computing each portion’s coefficient’s separately. For the non-singular portion, the FFT
+is often fast and efficient. For the near-singular portion, some other technique, usually a
+purpose-made recurrence relation, is used to evaluate the singular integral.
+    Two kernel splittings are used in the literature of FFT-based evaluations of the modal
+Green’s function: the splitting of Gedney and Mittra [10] (see, for example, [10, 21, 22])
+
+                                            8
+and the splitting of Helsing [13] (see, for example, [9, 13, 14, 23]).
+   Gedney and Mittra in [10] isolate the near-singular portion of the integral by adding
+and subtracting a 1/R term, resulting in the splitting
+                              √
+                      e−iκ 1−α cos φ
+                      Z
+                                             1                1
+               Gm =   √              +√              −√               dφ
+                        1 − α cos φ      1 − α cos φ      1 − α cos φ
+                                         Z iκ√1−α cos φ
+                                                          −1                            (27)
+                    Z
+                            1               e
+                  =   √             dφ +       √             dφ .
+                        1 − α cos φ              1 − α cos φ
+                    |      {z        }   |          {z          }
+                           near-singular      non-singular, not very smooth
+
+With this splitting, as α → 1, the near-singular term’s growth is unbounded, while
+the non-singular term’s growth is bounded. Although this splitting isolates the near-
+singular portion of the integral, the resulting non-singular integral is not very smooth as
+α → 1. Hence, directly applying the FFT to the non-singular portion remains inefficient
+when α ≈ 1, meaning that efficient evaluation of the non-singular term in (27) requires
+additional manipulation of the integrand.
+    Helsing in [13] split the integral via application of Euler’s formula, resulting in
+                              √
+                      e−iκ 1−α cos φ
+                      Z
+               Gm =   √              dφ
+                        1 − α cos φ
+                          √                          √
+                      cos( 1 − α cos φ)        i sin( 1 − α cos φ)                      (28)
+                    Z                        Z
+                  =     √               dφ +       √               dφ .
+                          1 − α cos φ                1 − α cos φ
+                    |        {z          } |            {z          }
+                              near-singular              non-singular, smooth
+
+In contrast to (27), the non-singular portion of formula (28) is smooth as α → 1.
+Consequently, the Fourier coefficients of the non-singular portion of (28) can be efficiently
+evaluated by the FFT.
+    Careful analysis of recent implementations of both kernel splitting techniques shows
+that the splitting of Helsing is sufficient to efficiently utilize the FFT to compute the
+modal Green’s function (see Section 1.2.2), while the splitting of Gedney and Mittra
+requires further techniques to evaluate the non-singular integral. In fact, the fastest
+algorithm utilizing the splitting of Gedney and Mittra, published by Vaessen et al. [21],
+split the non-singular integral again into a part which is smooth as α → and a part
+which is not. It turns out that this final splitting is essentially equivalent to Helsing’s.
+Because the splitting of Helsing is utilized in the fastest algorithm for both techniques,
+we first summarize the splitting of Helsing by examining a recent fast implementation,
+then conclude our review by summarizing the fastest implementation of Gedney and
+Mittra’s splitting. Lastly, we demonstrate that it is algorithmically equivalent to the
+fastest implementation of Helsing’s splitting.
+
+1.2.2   Method of Epstein et al., a Recent Implementation of Helsing’s Kernel
+        Splitting
+In Epstein et al. [9], the modal Green’s functions are computed using a Fast Fourier
+Transform (FFT)-based method, with the kernel splitting of Helsing [13]. In the following,
+the definitions for m, κ, α, and R0 are identical to those used in Section 1.1.
+
+
+                                               9
+    The authors divide the evaluation of the modal Green’s function for Fourier modes
+−M, −M + 1, . . . , M − 1, M into two cases: one where the source and target are well-
+separated (0 ≤ α ≤ 1/1.005), and one where the source and target are close (1/1.005 ≤
+α < 1).
+    In the former case, the integrand is relatively smooth, and the modal Green’s functions
+are computed using an L-point FFT, obtaining near double precision accuracy when
+L ≥ 4|κ|. When |κ| ≤ 256, a 1024 point FFT is used. The parameter L must be chosen
+such that L > 2M , but in practical situations 2M is usually smaller than the L chosen
+via this heuristic.
+    For the near-singular case, α ≈ 1, the authors follow [13] by first rewriting (10) as
+                          Z π       √                        √
+                  0     1      cos(κ 1 − α cos φ) + i sin(κ 1 − α cos φ) −imφ
+         Gm (x, x ) =                             √                      e     dφ      (29)
+                       2π −π                4πR0 1 − α cos φ
+
+(see [13] Section 3, formula (9)). The integrand of (29) is split into a smooth sine term,
+H s , and a near-singular cosine term, H c , where H s and H c are given by
+                             √                                     √
+           s            sin(κ 1 − α cos φ)       c           cos(κ 1 − α cos φ)
+         H (φ; κ, α) =     √                , H (φ; κ, α) =     √               .     (30)
+                             1 − α cos φ                           1 − α cos φ
+The Fourier              c
+         √ modes of H are computed as the linear    √ convolution of the Fourier modes
+     √ 1 − α cos φ) and the Fourier modes of 1/ 1 − α cos φ. The Fourier
+of cos(κ                                                                   √ modes of
+cos(κ 1 − α cos φ) are computed via the FFT, while the Fourier modes of 1/ 1 − α cos φ
+are known to be proportional to Qm−1/2 (χ) (see [7]), where Qm−1/2 is the Legendre
+function of the second kind of half-order, with χ given by
+
+                    r2 + r02 + (z − z 0 )2  1
+               χ=               0
+                                           = .                                         (31)
+                            2rr             α
+Note that χ ≈ 1 when α ≈ 1 (i.e., when the minimum distance between the source and
+target is very small). The authors complete their algorithm by computing Qm−1/2 (χ)
+via a recurrence, which has cost that grows as O(1/β− ), where β− = ∆/ρ0 . Thus, their
+recurrence has poor performance for χ ≈ 1 (i.e., when the target and source are close).
+We note that a fast algorithm was recently introduced by Bremer in [4], which evaluates
+Qm−1/2 (χ) in constant run-time independent of m. Bremer’s algorithm for evaluating
+the Legendre function of the second kind of half-order [4] is practically useful, not only
+as an improvement to [9], but as an ingredient in a potential O(1) evaluator for an
+arbitrary mode of the Green’s function for the Laplace equation (see also Section 6.2 for
+an alternative algorithm). We are now ready    √ to discuss the total computational cost of
+Epstein et al.’s algorithm. Recall that R = 1 − α cos φ. After performing the splitting
+of Helsing, the sin(R)/R term is evaluated in O(L log L) time with the FFT, where L is
+the maximum of 4κ and M . The cos(R)/R term is evaluated as the convolution of the
+Fourier coefficients of the 1/R (the Laplace term) and Fourier coefficients of cos(R). The
+Fourier coefficients of cos(R) are evaluated in O(L log L) time, and the coefficients of 1/R
+term are evaluated in O(1/β− ) time, where β− = ∆/ρ0 . Lastly, the convolution of the
+coefficients of cos(R) and the coefficients of 1/R is evaluated in O(κM ) time. Finally, we
+
+
+
+
+                                            10
+summarize the Epstein et al.’s algorithm for the modal Green’s function and its cost as
+                            !                         !           √             !
+             p                               1             sin(κ 1 − α cos φ)
+   F cos κ 1 − α cos φ           ? F √                  +F      √                ,
+                                          1 − α cos φ             1 − α cos φ
+   |           {z            } |{z} |        {z       } |           {z          }
+              O(L log L)        O(κM )      O(1/β− )                 O(L log L)
+                                                                                       (32)
+
+where ? is the discrete convolution operator, F is the discrete Fourier transform (with its
+cost denoted by its implementation via the FFT), L = max(4κ, M ), and β− is the scaled
+minimum source-to-target distance given by β− = ∆/ρ0 . Hence, the cost of Epstein et
+al.’s algorithm for the modal Green’s function is
+
+               O(L log L) + O(κM ) + O(1/β− ).                                         (33)
+
+Epstein et al.’s algorithm can be improved by the application of an O(1) evaluator for
+the modal Green’s function for the Laplace equation, resulting in a cost of
+
+               O(L log L) + O(κM ).                                                    (34)
+
+Lastly, recall from Section 1.1.1 that the number of Fourier coefficients needed when the
+source and target are close is
+                        1       
+                 M =O        +κ .                                                    (35)
+                         β−
+
+1.2.3   Method of Vaessen, a Modern Implementation of Gedney and Mittra’s
+        Kernel Splitting
+In Vaessen et al. [21], the authors compute the modal Green’s functions via an FFT-based
+kernel-splitting method, using the kernel-splitting of Gedney and Mittra [10]. However,
+to integrate the non-singular term, they subsequently split it again (i.e., they perform
+two splittings). This second splitting is actually the same splitting which was later used
+by Helsing [13]. In the summary below, we depart from the authors’ notation to make
+it consistent with our summarization of Epstein et al.’s√algorithm. The authors follow
+[10], and begin by adding and subtracting the term 1/ 1 − α cos φ to the integrand of
+(10), then split the integral into a near-singular and a non-singular term, resulting in the
+splitting
+                                                             √              !
+                                                         e−iκ 1−α cos φ − 1
+                   Z π                     Z π
+                          cos(mφ)
+           Gm =         √             dφ +     cos(mφ)     √                 dφ,        (36)
+                     0    1 − α cos φ       0                1 − α cos φ
+                   |         {z        } |                  {z                }
+                            gm1                            gm2
+
+where the integral corresponding to the gm1 term is the near-singular portion, and the
+integral corresponding to the gm2 term is the non-singular portion.
+    To compute the gm1 term, the authors use a recurrence inspired by the recurrence
+published in [10]. The authors improved on [10] by reversing the direction of the recurrence
+when α ≈ 1 (i.e., when the source and target are close). However, we note that the
+gm1 term is the modal Green’s function of the Laplace equation. Because Section 1.2.2
+
+                                            11
+discusses a potential fast O(1) evaluator for the Laplace equation, we do not reproduce
+Vaessen’s method here.
+    The authors show that directly applying the FFT to gm2 is inefficient when α ≈ 1.
+The cost of accurately computing each Fourier coefficient of gm2 grows as O(1/β− ),
+where β− is the scaled minimum distance between the source and the target given by
+β− = ∆/ρ0 .
+    To evaluate the gm2 term, the authors split the integral again, resulting in the splitting
+                          √              !
+                      e−iκ 1−α cos φ − 1
+       Z π
+gm2 =      cos(mφ)      √                  dφ
+        0                 1 − α cos φ
+       Z π                 √                       √                  !
+                      cos(κ 1 − α cos φ) + i sin(κ 1 − α cos φ) − 1
+     =     cos(mφ)                     √                                dφ
+        0                                1 − α cos φ
+       Z π                 √                  !        Z π                  √               !
+                      cos(κ 1 − α cos φ) − 1                          sin(κ 1 − α cos φ)
+     =     cos(mφ)         √                    dφ + i     cos(mφ)        √                  dφ.
+        0                    1 − α cos φ                0                   1 − α cos φ
+                                                                             (37)
+
+Formula (37) is almost identical to Epstein et al.’s formula for Gm after the authors
+applied the splitting of Helsing (see formula (29) in Section 1.2.2). Furthermore, both
+Epstein et al. and Vaessen et al. evaluate formula (37) by applying the FFT to compute
+the Fourier coefficients associated with the cosine and sine terms. A superficial difference
+between the two techniques is that Vaessen et al. use the fact that the Fourier coefficients
+of
+                        1
+                √                                                                        (38)
+                    1 − α cos φ
+are identical to the values of gm1 (recall that this is the definition of the modal Green’s
+function for the Laplace equation), which they evaluate with a recurrence, while Epstein et
+al. compute these Fourier coefficients by evaluating the associated Legendre functions of
+half order (see Section 1.2.2). Since the modal Green’s functions of the Laplace equation
+are expressible in terms of associated Legendre functions of half order, the two methods
+are equivalent. As we noted in Section 1.2.2, due to a recent algorithm by Bremer, each
+coefficient can be evaluated easily with a fast algorithm in O(1) time. The computational
+cost of Vaessen et al.’s algorithm is the same as Epstein et al.’s algorithm.
+
+
+2     Preliminaries
+2.1   Chebyshev Polynomials
+The Chebyshev polynomials are a collection of polynomials on the unit
+                                                                  √ interval [−1, 1],
+denoted by Tn (x), which are orthogonal to the weight function 1/ 1 − x2 . The nth
+Chebyshev polynomial is given by the formula
+
+                Tn (x) = cos(n arccos(x))                                                (39)
+
+(see [2]). The extension of Tn (z) to the complex plane is given by the same formula, only
+with z replacing x.
+
+                                             12
+2.2     The Chebyshev Polynomials Evaluated on the Bernstein Ellipse
+Recall that the mth order Chebyshev polynomial with complex argument, Tm (z), is given
+by
+
+               Tm (z) = cos mθ,                                                      (40)
+
+where θ = arccos(z). An equivalent form of (40) is often used for applications on ellipses
+(see, for example, [20]), given by
+
+                          wm − w−m
+               Tm (z) =            ,                                                 (41)
+                              2
+where z = 12 (w + w−1 ), for all z ∈ C. This form can be conveniently rewritten in terms
+of the Joukouwski transformation, defined as
+                        1   1
+               J(ζ) =     ζ+ .                                                       (42)
+                        2   ζ
+
+Rewriting the Chebyshev polynomial using (42) we have
+
+                          (J −1 (z))m − (J −1 (z))−m
+               Tm (z) =                              .                               (43)
+                                       2
+This immediately implies the useful formula
+
+                             z m + z −m
+               Tm (J(z)) =              ,                                            (44)
+                                  2
+for the composition of the Chebyshev polynomial with the Joukowski transformation.
+    Let Cρ denote a circle of radius ρ. The Joukowski transformation of the family of
+circles Cρ with ρ 6= 1 has special significance in approximation theory and are named the
+Bernstein ellipses, denoted Eρ , given by
+
+                                                1
+               Eρ (θ) = J Cρ (θ) = J(ρeiθ ) = (ρeiθ + ρ−1 e−iθ )
+                                
+                                                2                                    (45)
+                      1
+                   = (ρ cos θ + iρ sin θ + ρ−1 cos θ − iρ−1 sin θ),
+                      2
+where we used the standard parametrization of the circle, Cρ (θ) = ρeiθ . Note that both
+Cρ and C1/ρ under the Joukowski transformation yield the same Bernstein ellipse, that
+is, Eρ = E1/ρ . We adopt the convention in the literature (see, for example, [16, 20]) of
+parameterizing the Bernstein ellipses by ρ > 1. Formula (45) can be simplified into the
+familiar form of an ellipse, albeit with the minor axis in the complex plane, given by
+
+               Eρ (θ) = a cos θ + ib sin θ,                                          (46)
+
+where
+                  1                      1
+               a = (ρ + ρ−1 ),        b = (ρ − ρ−1 ).                                (47)
+                  2                      2
+
+
+
+                                              13
+Because the Bernstein ellipses are the Joukowski transformations of circles, and the
+Chebyshev polynomials can be defined in terms of the inverse of the Joukowski transfor-
+mation, combining (45) and (44) leads to a formula for the composition of a Chebyshev
+polynomial and a Bernstein ellipse, given by
+                                        ρm eimθ + ρ−m e−imθ
+                Tm Eρ (θ) = Tm J(Cρ (θ)) =                    .                                   (48)
+                                                   2
+Formula (48) leads to a useful inequality,
+                1 m                           1
+                  (ρ − ρ−m ) ≤ |Tm (Eρ (θ))| ≤ (ρm + ρ−m ),                                       (49)
+                2                             2
+for ρ > 1.
+
+2.3    Recurrence for a Certain Integral involving a Monomial Divided
+           √
+       by a aτ 2 + b
+In Gustafsson (see [11], equations (25) and (26)), a recurrence relation is given for the
+integral of an nth degree monomial divided by the square root of a pure quadratic,
+                                       √
+                      τn          τ n−1 aτ 2 + b (n − 1)b       τ n−2
+                Z                                          Z
+                  √          dτ =               −             √          dτ,         (50)
+                    aτ 2 + b            na           na         aτ 2 + b
+for n ≥ 2, with the base case given by the formula
+               Z
+                      1            1    √     p     
+                  √          dτ = √ ln τ a + aτ 2 + b ,                                           (51)
+                    aτ 2 + b        a
+which is stable when |b| < |a|.
+
+2.4    The Mapping Between a Chebyshev Expansion and a Taylor Series
+The following lemma describes the mapping from a Chebyshev expansion to its corre-
+sponding Taylor series. It can be derived in a straightforward way from the formulas
+in [2].
+Lemma 2.1. Suppose that c0 , c1 , . . . , cn ∈            R. Let a0, a1, . . . , an ∈ R be given by the
+formula
+                        bn/2c
+                         X
+                a0 =             c2j (−1)j ,                                                      (52)
+                         j=0
+
+and
+                        b(n−i)/2c
+                          X                      (i + 2j)(−1)j
+                ai =                ci+2j ·                        ,                              (53)
+                                               2i · j!(i + j − 1)j
+                           j=0
+
+for i = 1, 2, . . . , n, where (·)n is the falling Pochhammer symbol. Then
+                n
+                X                n
+                                 X
+                       ai xi =         ci Ti (x),                                                 (54)
+                i=0              i=0
+
+for all x ∈ [−1, 1].
+
+                                                        14
+   To determine the Taylor series centered at another point on [−1, 1], the following
+lemma can be used, after applying Lemma 2.1.
+
+Lemma 2.2. Suppose that a0 , a1 , . . . , an ∈                  R. Let b0, b1, . . . , bn ∈ R be given by the
+formula
+                         n           
+                         X           j j−i
+                  bi =         aj ·    x ,                                                              (55)
+                                     i 0
+                         j=i
+
+for all i = 0, 1, . . . , n. Then
+                  n
+                  X                        n
+                                           X
+                        bi (x − x0 )i =          ai xi ,                                                (56)
+                  i=0                      i=0
+
+for all x.
+
+2.5    Chebyshev Coefficients of Analytic functions
+The following theorem states that, if a function f (z) can be analytically continued to the
+Bernstein ellipse Eρ , then the decay of the coefficients of its Chebyshev expansion can be
+nicely bounded. It can be found in, for example, Chapter 8 of [19].
+
+Theorem 2.3. Suppose that f (z) is a analytic function on a neighborhood of the interior
+of the Bernstein ellipse Eρ , where it satisfies |f (z)| ≤ M for all z ∈ Eρo , for some constant
+M > 0. Suppose further that
+                            ∞
+                            X
+                  f (z) =         ak Tk (z),                                                            (57)
+                            k=0
+
+for all z ∈ [−1, 1], where Tk (z) is the Chebyshev polynomial of order k. Then its Chebyshev
+expansion coefficients ak satisfy
+
+                  |ak | ≤ 2M ρ−k ,                                                                      (58)
+
+for all k ≥ 1.
+
+2.6    Contour Integral of a Monomial Divided by a First Degree Poly-
+       nomial
+For any k ≥ 0, note the elementary indefinite integral
+                                     k−1
+                       zk        X z k−i xi
+                  Z
+                            dz =            + xk log(z − x),                                            (59)
+                   γ z −  x         k −  i
+                                     i=0
+
+for all x ∈ C
+
+
+
+
+                                                           15
+2.7   The Numerical Solution of the Quadratic Equation
+Suppose that a, b, c ∈    R, and suppose that the quadratic equation
+                ax2 + bx + c = 0                                                         (60)
+
+has two distinct roots. The roots are given by either the formula
+                         √
+                    −b ± b2 − 4ac
+               x=                   ,                                                    (61)
+                          2a
+or, alternatively, by
+                             2c
+                x=          √         ,                                                  (62)
+                        −b ∓ b2 − 4ac
+where the root x1 corresponding to the + in (61) is the root corresponding to − in (62),
+and the root x2 corresponding to the − in (61) is the root corresponding to + in (62).
+To avoid cancellation error in the numerical evaluation of the roots, the formula should
+be chosen based on the sign of b. For example, if x1 is sought, then formula (61) should
+be used when b < 0; if b ≥ 0, then formula (62) should be used.
+
+
+3     Analytical Apparatus
+3.1   Steepest Descent Contour
+The modal Green’s function is given by
+                                  Z π −iκ√1−α cos φ
+                     0        1        e
+             Gm (x, x ) = 2            √            e−imφ dφ,                            (63)
+                          8π R0 −π 1 − α cos φ
+
+where κ = kR0 , α = 2rr0 /R02 , and R02 = r2 + r02 + (z − z 0 )2 . Recall that (63) is the mth
+Fourier coefficient of the spherical wave
+                                √
+                          e−iκ 1−α cos φ
+                H w (φ) = √              .                                               (64)
+                            1 − α cos φ
+Observe that (64) is an even function. Rewriting (63) using (64) and applying the formula
+for the mth Fourier coefficient of an even function, we have
+                              Z π                          Z π
+                         1          w     −iwφ         1
+               Gm = 2             H (φ)e       dφ = 2          H w (φ) cos(φ)dφ,     (65)
+                       8π R0 −π                     4π R0 0
+where we have omitted rewriting the variables x, x0 . In the form (65), Gm is understood
+to be a function of four parameters: R0 , α, κ, and m. Lastly, we denote the integrand of
+(65) by Hm , where
+
+                Hm (φ) = H w (φ) cos(mφ).                                                (66)
+
+    This leads to an abbreviated form of Gm , given by
+                      Z π
+                Gm =      Hm (φ)dφ.                                                      (67)
+                          0
+
+
+                                             16
+When κ or m are large, Hm (φ) is highly oscillatory along the real axis. However, Hm (φ)
+decays to zero in quadrant IV of the complex plane for complex arguments with sufficiently
+large positive imaginary components, provided that 0 < Re(φ) < π. This suggests that
+contour integration may be used to avoid evaluating the oscillatory segment along the
+real axis. The integrand is analytic on a neighborhood of [0, π], so Cauchy’s integral
+theorem can be used to deform the integration contour to complex valued φ.
+    Applying Cauchy’s integral theorem, we have
+                I
+                   Hm (z)dz = 0,                                                      (68)
+                 Γ
+
+where Γ is some closed contour passing along the interval [0, π] on the real axis, and
+extending into quadrant IV in the complex plane. We rearrange (68) into an expression
+for Gm , given by
+                       I
+                Gm = −        Hm (z)dz.                                            (69)
+                          Γ\[0,π]
+
+Determining an appropriate contour Γ \ [0, π] is the subject of the subsequent section.
+Ideally, one would construct a contour on which Hm (z) undergoes a finite number of
+oscillations independent of both κ and m. Unfortunately, this is not possible for the
+general case when both κ > 0 and m > 0. Although it is not always possible to construct
+a contour on which Hm (z) (given by formula (66)) has a finite number of oscillations, it
+is always possible to construct a contour on which the spherical wave component H w (φ)
+(given by (64)) has exactly one oscillation, regardless of κ, α, or R0 .
+
+3.1.1   Gustafsson’s Contours
+Gustafsson [11] proposed using contour integration to evaluate the modal Green’s functions
+by selecting a contour on which the spherical wave component (64) is non-oscillatory.
+The spherical wave component with complex argument is given by
+                               √
+                  w     e−iκ 1−α cos φ
+                H (φ) = √              ,                                                 (70)
+                          1 − α cos φ
+where φ ∈ C, with α and κ defined the same as in (63). Recall that our goal is to construct
+a contour Γ \ [0, π] which begins at the point φ = 0, travels down into the complex plane
+sufficiently low, traverses parallel to the real axis, then travels up to the point φ = π. An
+adequate contour has the property that it decays (or grows) monotonically during the
+first and last segments, which we name γ1 and γ2 respectively. The contour parallel to the
+real axis connecting γ1 and γ2 , corresponds to an integral which by design evaluates to
+zero. We assign this segment the label γc for “connecting.” Because it is noncontributory
+we do not derive its expression. We split the integral in (68) into
+                 Z                Z               Z              Z
+                      H(φ)dφ +        H(φ)dφ +        H(φ)dφ +       H(φ)dφ = 0.          (71)
+                 [0,π]              γ1               γc         γ2
+
+We then combine (71) with (69) to obtain the formula
+                      Z             Z            Z
+             Gm = −      H(φ)dφ −      H(φ)dφ −      H(φ)dφ,                             (72)
+                          γ1               γc             γ2
+
+
+                                                17
+where γ1 , γ2 are constructed below, with γc as a contour connecting γ1 and γ2 .
+    To construct γ1 , we choose a curve which intersects φ = 0 on which H w (z) does not
+oscillate. This occurs when Re(1 − α cos z) is constant. Because γ1 must intersect x = φ,
+this contour is defined by
+                                  p                      √
+                γ1 = {(x, y) : Re( 1 − α cos(x + iy)) = 1 − α, y > 0},               (73)
+
+To convert (73) into a parametric equation, we perform a change of variables cos φ = x+iy,
+giving the equation for γ1 ,
+                    p                  √
+               Re( 1 − α(x + iy)) = 1 − α.                                            (74)
+
+Recall that the formula for the square root of a complex number with negative imaginary
+part is
+                           s√                  s√
+               √                 2   2
+                               a +b +a             a2 + b2 − a
+                  a + ib =                 −i                  .                   (75)
+                                   2                   2
+
+We solve (74) by substituting for the left hand side the formula (75), then squaring both
+sides, giving the equation
+                p
+                  (1 − αx)2 + α2 y 2 + 1 − αx = 2(1 − α).                            (76)
+
+We further simplify (76) by subtracting (1 − αx) from both sides, and then square both
+sides. After solving for x, (76) becomes
+
+                          y2
+               x=                + 1.                                                   (77)
+                      4(1/α − 1)
+
+    To construct γ2 , we choose a contour in a similar fashion, except that γ2 must intersect
+the point φ = π. The same procedure used to arrive at (77) results in an equation for γ2
+in the cos φ-plane, given by
+
+                          y2
+               x=                − 1.                                                   (78)
+                      4(1/α + 1)
+
+Integration on these√contours requires the change of variables z = x + iy = cos φ. Thus,
+dz = − sin φdφ = − 1 − z 2 . Recalling that the Chebyshev polynomial of the first kind
+has the formula
+
+               Tm (z) = cos(m arccos(z)),                                               (79)
+
+the cos mφ term with the above substitution becomes Tm (z). It is not difficult to show
+that for Re(κ) > 0 the integrand vanishes as Im(z) → +∞ provided that 0 ≤ Re(φ) ≤ π.
+Thus, if we construct γ1 and γ2 to travel sufficiently high into the complex plane, we have
+               Z
+                   H(z)dz → 0,                                                         (80)
+                 γc
+
+
+
+
+                                             18
+where γc is the contour connecting γ1 and γ2 . After this change of variables, we arrive at
+a formula for Gm where the integrand has a non-oscillatory spherical wave component,
+given by
+                            √                                  √
+                    e−iκ 1−αz                            e−iκ 1−αz
+                Z                                  Z
+         Gm =    √       √        Tm (z)dz +          √       √        Tm (z)dz,          (81)
+              γ1   1 − αz 1 − z 2                  γ2   1 − αz 1 − z 2
+
+where we have used (80) to omit the integral corresponding to γc .
+    Our formula (81) departs from the form given in [11] (see [11], formula (19)) in that
+(81) is a formula for all m, while the formula appearing in [11] is for the special case m = 1.
+Although the integrand in (81) has a spherical wave component which monotonically
+decays on γ1 and γ2 , the rest of the integrand oscillates and grows along γ1 and γ2 . In
+the subsequent section, we characterize the growth, oscillation, and sign behavior of
+the integrand on these contours. We then demonstrate that this results in concomitant
+cancellation error from integrating the form in (81).
+
+3.1.2    Cancellation Error on Gustafsson’s Contours
+We consider the integrand as the product of three terms, H w (z), T m (z), and H r (z), with
+H w and H r given as
+                                √
+                    w   e−iκ 1−αz                          1
+                H (z) = √         ,        H r (z) = √          .                         (82)
+                          1 − αz                         1 − z2
+On both contours γ1 and γ2 , for points distant from the real axis (with large imaginary
+component), the exponential term in H w (z) decays far faster than Tm (z) grows, meaning
+the integrand decays to zero as Im(z) → +∞. However, for points on γ1 and γ2 near the
+real axis, Tm (z) can be far larger than 1/H w (z), meaning that the integrand takes on
+values with large magnitude, particularly when evaluating the modal Green’s function
+for large values of m and small values of κ.
+    Being the Fourier coefficient of an analytic function, Gm exhibits geometric decay in
+m but equals the sum of two integrals, each of which exhibit geometric growth in m. We
+summarize this behavior with the formula
+                                  Z             Z
+                    −m
+                O(a ) ≈ Gm =          H(z)dz +      H(z)dz ≈ O(am ) + O(am ),        (83)
+                                    γ1             γ2
+
+which is only possible if the integrals have opposite sign. Therefore, integrating the form
+in (81) incurs cancellation error which grows geometrically with m.
+
+3.2     Rational Function Approximation of the Chebyshev Polynomial
+Integration of (81) incurs cancellation error which grows geometrically in m, due to the
+growth of the Chebyshev polynomial away from the real axis. In this section, we charac-
+terize its growth, then propose a rational function approximation which approximately
+equals the Chebyshev polynomial on the interval [−1, 1] but instead decays in the complex
+plane.
+
+
+
+
+                                              19
+3.2.1   The Growth of the Chebyshev Polynomial in the Complex Plane
+It is helpful to characterize the growth of the Chebyshev polynomial in the complex plane.
+Recall that the formula for the Bernstein ellipse indexed by parameter ρ is
+
+               Eρ (θ) = a cos θ + ib sin θ,                                          (84)
+
+where
+                  1                      1
+               a = (ρ + ρ−1 ),        b = (ρ − ρ−1 ).                                (85)
+                  2                      2
+Recall that (49) provides a useful bound
+               1 m                           1
+                 (ρ − ρ−m ) ≤ |Tm (Eρ (θ))| ≤ (ρm + ρ−m ),                           (86)
+               2                             2
+characterizing the growth of Tm (Eρ (θ)). Note that (86) can be immediately extended to
+any point z in the interior of the Bernstein ellipse Eρ . Thus,
+
+               1 m                       1
+                 (ρ − ρ−m ) ≤ |Tm (z))| ≤ (ρm + ρ−m ),                               (87)
+               2                         2
+for all z ∈ Eρ◦ , where Eρ◦ ∈ C denotes the interior of the region bounded by Eρ .
+
+3.2.2   Choice of the Bernstein Ellipse Parameter ρ for an mth order Cheby-
+        shev Polynomial
+Recall that by convention, the parameter ρ > 1. Hence, by (87),
+                         1
+               |Tm (z)| ≤ (ρm + ρ−m ) < ρm ,                                         (88)
+                         2
+for all z ∈ Eρ◦ . Thus, to bound the mth order Chebyshev polynomial by an arbitrary
+constant M , we pick ρ with the formula,
+                       1
+               ρ = M m,                                                              (89)
+
+which by (88) bounds |Tm (z)| < M for z ∈ Eρ◦ , where Eρ◦ ∈ C denotes the interior of the
+region bounded by Eρ .
+
+3.2.3   Rational Function Approximation of the Chebyshev Polynomial via
+        the Cauchy Integral Formula
+In this section, we construct a rational function approximation which is approximately
+equal to Tm (z) on the interval [−1, 1], but, instead of exhibiting polynomial growth in
+the complex plane, decays.
+    The Chebyshev polynomial, Tm (z), is analytic everywhere in the complex plane. Thus,
+by Cauchy’s integral formula
+                             I
+                          1     Tm (v)
+                Tm (z) =               dv,                                          (90)
+                         2πi    v−z
+                              Γ
+
+
+                                              20
+where Γ is any simple closed contour, and z is a point in the interior of Γ. Let Γ be a
+Bernstein ellipse with parameter ρ, denoted by Eρ . Then (90) is given by
+
+                                      Z2π
+                              1               Tm (Eρ (θ))Eρ0 (θ)
+                    Tm (z) =                                     dθ.                        (91)
+                             2πi                 Eρ (θ) − z
+                                      0
+
+Suppose that the integral in (91) can be efficiently estimated with a quadrature rule, given
+by the nodes θ1 , θ2 , . . . , θn and weights w1 , w2 , . . . , wn . Then, Tm (z) ≈ Rm (z), where
+                                 n
+                              1 X Tm (Eρ (θi ))Eρ0 (θi )
+                    Rm (z) =                             wi .                               (92)
+                             2πi      Eρ (θi ) − z
+                                       i=1
+
+Recall from Section 2.2 that
+                                            ρm eimθ + ρ−m e−imθ
+                    Tm Eρ (θ) = Tm J(Cρ (θ)) =                    .                         (93)
+                                                       2
+Thus, we rewrite (92) as
+                                          n
+                              1 X ai
+                    Rm (z) =            ,                                                   (94)
+                             2πi vi − z
+                                       i=1
+
+where
+                           ρm eimθi + ρ−m e−imθi  0
+                    ai =                          Eρ (θi )wi ,         vi = Eρ (θi ),       (95)
+                                     2
+for i = 1, 2, . . . , n.
+
+3.3     The Number of Terms in the Chebyshev Expansions of Analytic
+        Functions
+The following theorem states that the number of Chebyshev polynomials required to
+represent f (z) which is ≤ L and analytic on the interior of Eρ , with ρ = M 1/m , can be
+bounded in terms of M and L.
+
+Corollary 3.1. Suppose that M > 1, and let ρ = M 1/m , for some integer m > 1.
+Suppose further that f (z) is an analytic function on the interior of the Bernstein ellipse
+Eρ , where it satisfies |f (z)| ≤ M for all z ∈ Eρo , for some constant L > 0. Suppose
+further that
+                              ∞
+                              X
+                    f (z) =         ak Tk (z),                                              (96)
+                              k=0
+
+for all z ∈ [−1, 1], where Tk (z) is the Chebyshev polynomial of order k. Finally, let
+0 <   1 be some small real number. Then, if
+
+                    k0 = m(log(2L) − log())/ log(M ),                                      (97)
+
+then |ak | ≤  for all k ≥ k0 .
+
+                                                           21
+Proof. The proof follows in a straightforward way from Theorem 2.3.
+                                                                                         
+
+   Clearly, k0 = O(m). If, for example, M = 100, L = 2, and  = 10−16 , then the
+analytic function f (z), bounded by L in Eρo , could be approximated by a Chebyshev
+expansion with only k0 ≈ 8.3m terms.
+
+Remark 3.1. We point out, without proving in detail, that this corollary extends to
+analytic functions on contours in the complex plane. Suppose that f (z) is defined on a
+contour C of length 2, and can be analytically continued onto some neighborhood Ω of C,
+where it stays nicely bounded. Suppose that the nearest points on ∂Ω to the ends of C
+are at a distance approximately (log(M )/m)2 away, and the nearest points to the middle
+of C are approximately log(M )/m away. If the curve is quite smooth, then the arc length
+parameterization z(s) : [−1, 1] → C of C is a conformal mapping from a neighborhood of
+                                                                                1/m
+[−1, 1] to a neighborhood of C. If we construct a Bernstein ellipse with ρ = M2     around
+the interval [−1, 1] in the arc length parameter, then the distance from ∂Eρ to the ends
+will be (log(M2 )/m)2 , and the distance to the middle will be log(M2 )/m (see Section 3.4).
+For some M2 ≈ M , the image of that ellipse will be inside Ω. Thus, the function f (z(s))
+will be representable by an O(m)-term Chebyshev expansion by Corollary 3.1. In fact,
+the number of terms will also be given by formula (97).
+
+3.4     The Geometry of the Bernstein Ellipse
+Recall from Section 3.2.2 that, for the mth order Chebyshev polynomial, we choose the
+Bernstein ellipse parameter ρ using the formula
+                       1
+                ρ = M m,                                                               (98)
+
+where M > 1 is an arbitrary constant. In this section, we demonstrate that the distances
+from Gustafsson’s contours to their intersections with Eρ are well-behaved.
+
+3.4.1    Approximations for the Major and Minor Axes as a Function of m
+Recall from Section 2.2 that the axes of the Bernstein ellipse are given by
+                     1   1              1   1
+                a=     ρ+ ,         b=     ρ− ,                                        (99)
+                     2   ρ               2   ρ
+
+where a is the semi-major axis (along the real axis) and b is the semi-minor axis (along
+the imaginary axis). For convenience we analyze the case where M = e, giving ρ = e1/m .
+The Taylor expansion of ρ is
+                           1   1      1
+                ρ=1+         + 2 + O( 3 )                                             (100)
+                           m m 2!    m
+Consequently,
+                1            1
+                  =                          .                                        (101)
+                ρ   1 + m + m2 2! + O( m13 )
+                        1    1
+
+
+
+
+                                            22
+Recall the formulae for the geometric series for 0 ≤ |r| < 1,
+            1                                    1
+               = 1 + r + r2 + r3 · · · ,            = 1 − r + r2 − r3 , · · · .       (102)
+           1−r                                  1+r
+Rewriting 1/ρ using the formula for a geometric series, we have that
+                1     1   1      1 
+                  =1−   +   2
+                              +O 3 .                                                  (103)
+                ρ     m 2m      m
+
+Hence, substituting the Taylor expansions of ρ and 1/ρ for the semi-major and semi-minor
+axes, we have that
+                    1    1      1      1 
+               a=     ρ+    =1+     + O     .                                         (104)
+                    2    ρ      2m2     m3
+Likewise, the minor axis is
+                    1    1   1    1 
+               b=     ρ−    =   +O 3 .                                                (105)
+                    2    ρ    m   m
+
+3.4.2   The Distances from the Points z = 1 and z = −1 to the Bernstein
+        Ellipse as a Function of m
+Recall that Gustafsson’s two contours have origins located at z = −1 and z = 1, which
+are the foci of the Bernstein ellipses. For each focus, we are interested in two quantities:
+the quantity a − 1, where a is the semi-major axis, and the y-coordinate of the intersection
+of the line x = 1 with the Bernstein ellipse Eρ . Formula (104) immediately yields
+
+                         1        1
+               a−1=        2
+                             + O( 3 ).                                                (106)
+                        2m       m
+The intersection point of x = 1 with Eρ is approximated by substituting the Taylor series
+expansions of the semi-major and semi-minor axes into the formula for the Bernstein
+ellipse, and solving for resulting y.
+    Recall the formula for the ellipse,
+
+                x2 y 2
+                   + 2 = 1.                                                           (107)
+                a2  b
+Substituting in the Taylor expansions from Section 3.4 for the semi-major and semi-minor
+axes, we have that
+
+                         x2                      y2
+                      1        1
+                                      2 +   1      1
+                                                         = 1.
+                                                         2                            (108)
+                 1 + 2m 2 + O( m3 )          m + O( m3 )
+
+Setting x2 = 1, we arrive at an equation for y, given by
+
+                         1                       y2
+                      1        1
+                                      2 +   1      1
+                                                         = 1.
+                                                         2                            (109)
+                 1 + 2m 2 + O( m3 )          m + O( m3 )
+
+
+
+
+                                               23
+                            m4             y 2 m2
+                                    2 +             2 = 1.                               (110)
+                  m2 + 12 + O( m
+                               1
+                                        1 + O( m13 )
+                                  
+                                 )
+We then solve for y.
+                       y2         1          m2
+                              2 =    −                2
+                         1        m2               1
+                            
+                  1 + O( m )           m2 + 1 + O( m )
+                       y2            1       1            1
+                               2 = 2− 2
+                        1           m      m 1 + 12 + O( 13 ) 2
+                                                                  
+                1 + O( m   )                          m        m
+                    y2               1       1        1         1 2
+                               2 =       −       1 −      +  O(    )
+                        1           m2 m2             m2        m3
+                            
+                1 + O( m   )
+                     y2              1       1        2         1                      (111)
+                          1      =       −       1 −      +  O
+                                    m2 m2             m2        m3
+                               
+                 1 + O( m    )
+                     y2              1       1      2        1 
+                          1      =       −      +       + O
+                                    m2 m2 m4                  m5
+                               
+                 1 + O( m    )
+                                                                   
+                               2       2         1               1
+                             y =           +O             (1 + O( )
+                                      m4         m5               m
+                                   r       r
+                                        2             1
+                             y2 =        4
+                                              1 + O( )
+                                       m              m
+                                    √
+Recall that the Taylor series of 1 + x is
+               √                   1       1
+                 1 + x = 1 + x − x2 + · · · .                                             (112)
+                                   2       8
+Substituting (112) into (111), we have that
+                    √
+                      2          1 
+                y = 2 1 + O( )                                                     (113)
+                    m
+                    √            m
+                      2        1
+                y = 2 + O( 3 )                                                     (114)
+                    m         m
+where we have used the formula for a geometric series. Hence, the vertical distance from
+|z| = 1 to the Bernstein ellipse is on the order of 1/m2 (see Figure 4).
+
+3.4.3    Length of Gustafsson’s Contours within the Bernstein Ellipse
+Recall from Section 3.1.1 that Gustafsson’s contours γ1 and γ2 can be parameterized as
+                γe1 (τ ) = τ 4 + 2iβ− τ 2 + 1,                                            (115)
+                γe2 (τ ) = τ 4 + 2iβ+ τ 2 − 1.                                            (116)
+Consider the sets Γ1 , Γ2 , consisting of all possible γ1 , and γ2 , respectively, defined as
+                Γ1 = {γ1 : 0 < β− < ∞},           Γ2 = {γ2 : 1 < β+ < ∞}.                 (117)
+The boundary of Γ2 , denoted as ∂Γ2 , is given by γ2 associated with β+ = 1 and the
+γ1 associated with β+ = ∞. We observe that in the limit as β− → ∞, formula (114)
+resembles a vertical line (see Figure 5). Together with bounds from Section 3.4.2, it is
+clear that the angle that ∂Γ2 makes with Eρ is bounded from below.
+
+                                                 24
+Figure 4: Distances 1 − a, b, and the intersection of x = 1 with the Bernstein
+ellipse as a function of m. The distance from z = 1 to the intersection of Eρ with the
+Re(cos φ) axis is ≈ 1/m2 , and is equal to 1 − a, where√a is the semi-major axis of Eρ .
+The intersection of x = 1 with Eρ has a distance of ≈ 2/m2 to the point z = 1. The
+vertical distance from z = 0 to Eρ is ≈ 1/m, and is equal to b, the semi-minor axis of Eρ .
+
+
+
+
+Figure 5: The intersection of all possible Gustafsson contours with the Bern-
+stein ellipse Eρ in the z = cos φ plane. Recall that Gustafsson’s contours are denoted
+γ1 and γ2 , where γ1 begins at the point z = 1 and γ2 begins at the point z = −1. The
+set of all possible γ1 is denoted Γ1 . The set of all possible γ2 is denoted Γ2 .
+
+
+3.5   Evaluating the Modal Green’s Function
+After the variable substitution of z = cos φ, dz = − sin φ dφ, the formula for the modal
+Green’s function, Gm , is
+                                      √
+                                  e−iκ 1−αz
+                        Z
+               Gm =            √       √        Tm (z)dz.                             (118)
+                                 1 − αz 1 − z 2
+                      [−1,1]
+
+Our rational function approximation, Rm (z), is approximately equal to Tm (z) on the
+interval [−1, 1]. Therefore, substituting Rm (z) for Tm (z), we arrive at a formula for Gm ,
+                                      √
+                                  e−iκ 1−αz
+                        Z
+               Gm ≈            √       √        Rm (z)dz.                             (119)
+                                 1 − αz 1 − z 2
+                      [−1,1]
+
+
+
+
+                                               25
+The integrand of (119) is analytic everywhere in the complex plane except for a finite
+number of poles, so the integral can be deformed. By Cauchy’s residue theorem,
+                  √                          n             √               !
+              e−iκ 1−αz                                e−iκ 1−αz
+        I                                   X
+           √       √        Rm (z)dz = 2πi      Res √       √        Rm (z) ,   (120)
+         Γ   1 − αz 1 − z 2                 k=1
+                                                z=zk  1 − αz 1 − z 2
+
+where z1 , ..., zn are the poles inside Γ. Thus, if Γ is a closed contour containing the
+interval [−1, 1], we have that
+                             √                         n              √               !
+                         e−iκ 1−αz                                e−iκ 1−αz
+                  Z                                   X
+    Gm ≈ −            √        √       Rm (z)dz + 2πi     Res √        √        Rm (z) ,
+                        1 − αz 1 − z 2                k=1
+                                                          z=zk   1 − αz 1 − z 2
+              Γ\[−1,1]
+                                                                                        (121)
+
+where Γ is a contour starting at z = 1 and ending at z = −1. We select Γ \ [−1, 1] to
+be the Gustafsson contour γ1 + γc + γ2 , which we described in Section 3.1.1. Since the
+integrand vanishes over γc , we have that
+                        √                                  √
+                    e−iκ 1−αz                         e−iκ 1−αz
+                  Z                           Z
+         Gm ≈    √       √        Rm (z)dz +      √         √       Rm (z)dz
+              γ1   1 − αz 1 − z 2              γ2    1 − αz 1 − z 2
+                         n               √                 !                            (122)
+                        X            e−iκ 1−αz
+                 + 2πi      Res √         √          Rm (z) .
+                            z=zk   1 − αz   1 −  z 2
+                        k=1
+
+
+3.6   Removing the Singularity
+Recall that the integral in (81) corresponding to the γ1 contour has the formula
+                         √                                      √
+                  e−iκ 1−αz                                  e−iκ 1−αz
+          Z                                     Z
+               √       √        Tm (z)dz =             √       √     √      Tm (z)dz.   (123)
+            γ1   1 − αz 1 − z 2                     γ1   1 − αz 1 − z 1 + z
+
+Observe that the integrand in (123) has square-root singularities at z = 1 and z = −1.
+Furthermore, when α ≈ 1, the product of the terms,
+                           1          1
+                  √          √     ≈     ,                                              (124)
+                      1 − αz 1 − z   1−z
+
+meaning that the integrand will have a 1/z-type singularity at z = 1. By careful
+reparameterization of the contour γ1 , the singularities in (123) can be removed. The
+variable substitutions and analysis of the singularities in this section are unchanged when
+Rm (z) is substituted for Tm (z). Recall from Section 3.1.1 that the contour γ1 can be
+parameterized as
+
+                                 t2
+                 γ1 (t) =               + 1 + it,                                       (125)
+                             4(1/α − 1)
+
+for t > 0. For convenience, we introduce the parameter β− , defined as
+                     p
+                β− = 1/α − 1,                                                           (126)
+
+
+                                                26
+and we observe that, since 0 ≤ α < 1, we have 0 < β− < ∞. We then follow [11] and
+perform the substitution t = 2β− τ 2 and reparameterize the contour γ1 as γe1 , given by
+
+               γe1 (τ ) = γ1 (2β− τ 2 ) = τ 4 + 2iβ− τ 2 + 1.                         (127)
+
+Gustafsson showed (see [11], equations (15) and (16)) that, after substituting z = γe1 (τ ),
+dz = γe1 0 (τ )dτ ,
+
+                        dz = 4τ (τ 2 + iβ− )dτ,                                       (128)
+               √              √
+                   1 − αz = −i α(τ 2 + iβ− ).                                         (129)
+
+Thus, with the parameterization z = γe1 (τ ), formula (123) becomes
+                                  √
+               −4i ∞        e−iκ 1−αf   γ1 (τ )
+                   Z
+               √       p              p             Tm (τ )dτ,                        (130)
+                 α 0      1 − γe1 (τ ) 1 + γe1 (τ )
+                                                     √
+where we have used (128) and (129) to cancel the 1 − αz term. The integrand in (130)
+has a square-root singularity near z = 1. Substituting (127) into (130), we have
+                                   √
+               −4i             e−iκ 1−αf  γ1 (τ )
+                    Z
+               √      p                    p             Tm (γe1 (τ ))τ dτ,      (131)
+                 α       −(τ 4 + 2iβ− τ 2 ) 1 + γe1 (τ )
+
+which can be simplified to
+                      Z ∞               √
+                −4               e−iκ       1−αf
+                                               γ1 (τ )
+                √           p          p             Tm (γe1 (τ ))dτ.                 (132)
+                  α   0      τ 2 + 2iβ− 1 + γe1 (τ )
+
+Note
+  p that the integrand of (132) is the product of a smooth function and the function
+1/ τ 2 + 2iβ− . Let F1 (γe1 (τ )) be the smooth term, given by the formula
+                               √
+                         e−iκ 1−αf   γ1 1 (τ )
+               F1 (τ ) = p                     Tm (γe1 (τ ))                   (133)
+                               1 + γe1 (τ )
+
+We now rewrite (132) using (133), so that
+
+              −4 ∞
+                  Z
+                         F (τ )
+              √        p 1         dτ.                                                (134)
+                α 0      τ 2 + iβ−
+
+The variable substitutions for the integral corresponding to the γ2 contour are similar.
+Recall that γ2 can be parameterized as
+
+                            t2
+               γ2 (t) =           − 1 + it.                                           (135)
+                          1/α + 1
+
+For the γ2 contour, we introduce the parameter β+ , defined as
+                     p
+               β+ = 1/α + 1,                                                          (136)
+
+
+
+                                                         27
+and we observe that, since 0 ≤ α < 1, we have 1 < β+ < ∞. We reparameterize γ2 (t) as
+γe2 (t), given by the formula
+
+               γe2 (τ ) = τ 4 + 2iβ+ τ 2 − 1,                                       (137)
+
+By proceeding as before, we arrive at the formula for F2 (τ ),
+                           √
+                       e−iκ 1−αf γ2 (τ )
+              F2 (τ ) = p                Tm (γe2 (τ )).                             (138)
+                          1 − γe2 (τ )
+The formula for the integral corresponding to the γ2 contour is thus
+                   Z ∞
+               4i          F (τ )
+              √         p 2          dτ.                                            (139)
+                 α 0      τ 2 + 2iβ+
+We combine (134) and (139) to write a formula for the mth modal Green’s function,
+                    −4 ∞
+                        Z                          Z ∞
+                                F (τ )         4i         F (τ )
+             Gm = √         p 1          dτ + √        p 2          dτ.        (140)
+                      α 0       2
+                               τ + 2iβ−         α   0    τ 2 + 2iβ+
+Because β+ is bounded from below by 1, the denominator in (139) is always greater than
+1. In contrast,
+        √       when α ≈ 1, we have that β− ≈ 0, which means that the denominator in
+(134) ≈ τ 2 = τ .
+
+3.7     Intersection of the Bernstein Ellipse with the Gustafsson Contour
+It is natural to split each contour integral into two segments, one within the Bernstein
+ellipse and one beyond the ellipse. In this section, we solve for the locations where the
+Gustafsson contour, γ1 ∪ γ2 (introduced in 3.1.1), intersects the Bernstein ellipse in the
+z = cos φ-plane. We derive formulae in terms of the Bernstein ellipse’s parameter and in
+terms of the Gustafsson contours’ parameter.
+
+3.7.1    Intersection in Terms of the Bernstein Ellipse’s Parameter
+Recall from Section 2.2 that the Bernstein ellipse, Eρ , is parameterized by the formula
+
+               Eρ (θ) = a cos θ + ib sin θ,                                         (141)
+
+for θ ∈ [0, 2π), where
+                  1                          1
+               a = (ρ + ρ−1 ),            b = (ρ − ρ−1 ).                           (142)
+                  2                          2
+Also recall from Section 3.1.1 that Gustfasson’s contours, γ1 and γ2 , can be reparameter-
+ized as
+
+               γe1 (τ ) = τ 4 + 2iβ− τ 2 + 1,                                       (143)
+                          4           2
+               γe2 (τ ) = τ + 2iβ+ τ − 1,                                           (144)
+
+where
+                      p                          p
+               β− =    1/α − 1,           β+ =    1/α + 1.                          (145)
+
+
+                                                 28
+To solve for the parameter θ for which Eρ (θ) intersects γ  e1 , we substitute the real and
+imaginary parts of Eρ into γe1 , to arrive at a quadratic equation in theta.
+   Let s be the larger of the two roots of
+
+                 b2 2               b2 
+                   2 s + as +   1 +    2  = 0.                                        (146)
+                4β+                 4β+
+
+Then,
+
+               θ = arccos(s)                                                          (147)
+
+A similar procedure is used to solve for τ such that of γ
+                                                        e2 (τ ) intersects Eρ , resulting in
+the formula
+
+
+                 b2 2                 b2 
+                   2 s + as +   − 1 +    2  = 0.                                      (148)
+                4β−                   4β−
+
+Then
+
+               θ = arccos(s)                                                          (149)
+
+3.7.2   Intersection in Terms of the Gustafsson’s Contours’ Parameters
+We now solve for parameter τ for which γ
+                                       e1 (τ ) intersects Eρ .
+   Let s > 0 be the positive root of
+
+                       4a2 β 2       
+                               −
+               s2 +                + 2 s + (1 − a2 ) = 0.                             (150)
+                          b2
+Then,
+                      1
+               τ = s4 .                                                               (151)
+
+The parameter τ for which γ
+                          e2 (τ ) intersects Eρ is solved in a similar fashion.
+
+                       4a2 β 2       
+                               +
+               s2 +                − 2 s + (1 − a2 ) = 0.                             (152)
+                          b2
+Then,
+                      1
+               τ = s4 .                                                               (153)
+
+
+4    Algorithm
+Recall that the method of Epstein et al. [9] has computational cost which scales with
+both |κ| and 1/(1 − α), and cannot be easily parallelized (see Section 1.2.2). In contrast,
+the method of Gustafsson [11] has computational cost independent of κ and α, but incurs
+cancellation error which grows geometrically in m (see Section 3.1.2).
+
+                                                 29
+     Our technique is to compute the modal Green’s function by integrating along Gustafs-
+son’s contours using a rational function approximation in place of the Chebyshev poly-
+nomial. Because the spherical wave term in the integrand monotonically decays, our
+algorithm’s order is completely independent of κ. Unlike the method of Gustafsson,
+because our rational function approximation Rm (z) is bounded by our choice of Bernstein
+ellipse ρ, our approach does not have cancellation error which geometrically grows in m.
+This comes at the price of having to evaluate the residues of Rm on the boundary of the
+corresponding Bernstein ellipse Eρ , which scales with m. We also use the same technique
+as Gustafsson to evaluate the Green’s function when α ≈ 1, in time independent of of α.
+Consequently, our algorithm’s computational cost depends only on m and is independent
+of both κ and α, and scales as O(m).
+
+4.1   Choice of the Rational Function Approximation
+Recall from Section 3.2.3 that the Chebyshev polynomial Tm (z) can be approximated
+on the interval [−1, 1] with a rational function, Rm (z), constructed via an application of
+Cauchy’s integral formula followed by the application of a quadrature rule. This rational
+function approximation decays quickly in the complex plane. In this section, we introduce
+a different approximation, also denoted Rm (z), which is the sum of a Cauchy integral
+and a rational function.
+   By Cauchy’s integral formula, Tm (z) can be expressed as the contour integral,
+                              I
+                           1     Tm (v)
+                Tm (z) =                dv,                                           (154)
+                          2πi    v−z
+                             Γ
+
+where Γ is any simple closed contour, and z is a point in the interior of Γ. Similarly,
+                  I
+                1     Tm (v)
+                             dv = 0,                                                (155)
+               2πi Γ v − z
+
+for all z outside Γ. Recall from 3.2.2 that for any mth order Chebyshev polynomial,
+there is an associated ρ such that, within the Bernstein ellipse Eρ , Tm (z) is bounded
+by the constant M . Furthermore, within the interior of Eρ , the Chebyshev polynomial
+oscillates exactly once along any possible Gustafsson contour (see Section 3.4). Note
+that the parameter ρ associated with the Bernstein ellipse Eρ is a function of m, but we
+denote it simply as ρ. We also denote a scaled copy of Eρ by Eρe, where Eρe has twice the
+major axis and twice the minor axis of Eρ (see Figure 6). Note that Eρe is not a Bernstein
+ellipse.
+    Let Cρ denote the part of the Bernstein ellipse Eρ between the contours γ1 and γ2 ,
+represented as the blue arc between p1 and p2 in Figure 6, where p1 ∈ C and p2 ∈ C are
+the intersection points of γ1 and γ2 with Eρ , respectively. We split the Cauchy integral
+into two parts,
+                             Z                    Z
+                          1     Tm (v)       1        Tm (v)
+                Tm (z) =               dv +                  dv                      (156)
+                         2πi    v−z         2πi        v−z
+                            Cρ                   Eρ\Cρ
+
+
+
+
+                                            30
+Figure 6: Contours of interest with respect to the function Rm (z) in the z = cos φ
+plane. Gustafsson’s contours are labeled as γ1 and γ2 . The inner Bernstein ellipse is
+denoted by Eρ . The outer ellipse is denoted by Eρe. The intersection of γ1 with Eρ is
+denoted by p1 , and the intersection of γ2 with Eρ is denoted by p2 . The arc of Eρ between
+p2 and p1 is denoted by Cρ . The contours highlighted in red and region shaded in red
+correspond to the values of z on which the quadrature in (157) must be accurate, in the
+sense of (159)-(162).
+
+   Now, suppose that θ1 , . . . , θn , w1 , . . . , wn are the nodes and weights of a quadrature
+formula such that
+                   Z                           n
+                1    Tm (v)             1 X Tm (vi )
+                              dv ≈                          dvi wi ,                       (157)
+               2πi   v−z               2πi           vi − z
+                        Cρ                    i=1
+
+where vi = Eρ (θi ), dvi = Eρ0 (θi ), and the quadrature is accurate to precision  > 0 for
+all z ∈ [−1, 1], z ∈ γ1 ∩ Eρeo , z ∈ γ2 ∩ Eρeo , z ∈ C \ Eρeo , where Eρeo is the interior of Eρe (see
+Figure 6). Now, let Rm (z) be defined by
+                                   Z                         N
+                             1          Tm (v)         1 X Tm (vi )
+                 Rm (z) =                        dv +                   dvi wi .                (158)
+                           2πi          v−z           2πi        vi − z
+                                                          i=1
+                                     Eρ\Cρ
+
+We observe that, due to formula (154), we have that
+                     |Tm (z) − Rm (z)| < ,                                                    (159)
+for z ∈ [−1, 1]. We also observe that, due to formula (154), we have that
+                     |Tm (z) − Rm (z)| < ,                                                    (160)
+for z ∈ γ1 ∩ Eρo and z ∈ γ2 ∩ Eρo . Likewise, due to formula (155),
+                     |Rm (z)| < ,                                                             (161)
+for z ∈ γ1 \ Eρo and z ∈ γ2 \ Eρo . We also observe that, due to formula (155),
+                     |Rm (z)| < ,                                                             (162)
+for z ∈ C \ Eρeo .
+
+                                                    31
+4.1.1   Deformation of the Contour
+Recall from Section 3.5 that after the variable substitution of z = cos φ, dz = − sin φ dφ,
+the formula for the modal Green’s function, Gm , is
+                                   √
+                              e−iκ 1−αz
+                       Z
+               Gm =        √        √        Tm (z)dz.                               (163)
+                             1 − αz 1 − z 2
+                        [−1,1]
+
+Our approximation, Rm (z), by formula (154), is approximately equal to Tm (z) on the
+interval [−1, 1]. Therefore, substituting Rm (z) for Tm (z), we arrive at a formula for Gm ,
+                                    √
+                                e−iκ 1−αz
+                        Z
+                 Gm ≈        √       √        Rm (z)dz.                               (164)
+                               1 − αz 1 − z 2
+                        [−1,1]
+
+The integrand of (164) is analytic everywhere in the complex plane except for a finite
+number of poles, so the integral can be deformed. Recall that, for any closed contour
+Γ ∈ C, by Cauchy’s residue theorem,
+                  √                         n              √               !
+              e−iκ 1−αz                                e−iκ 1−αz
+        I                                  X
+           √       √        Rm (z)dz = 2πi     Res √        √        Rm (z) ,   (165)
+         Γ   1 − αz 1 − z 2                k=1
+                                               z=zk   1 − αz 1 − z 2
+where z1 , ..., zn are the poles inside Γ. For brevity, let the portion of the integrand in
+(165) corresponding to the spherical wave component be represented by the function
+H(z), given by
+                                   √
+                          e−iκ 1−αz
+                H(z) = √       √        .                                               (166)
+                         1 − αz 1 − z 2
+If Γ is a closed contour containing the interval [−1, 1], we have that
+                         Z                         n
+                                                   X                  
+              Gm ≈ −         H(z)Rm (z)dz + 2πi        Res H(z)Rm (z) ,                 (167)
+                                                             z=zk
+                       Γ\[−1,1]                        k=1
+
+where we have substituted formula (166) for the spherical wave term. We select Γ \ [−1, 1]
+to be Gustafsson’s contours within the outer ellipse, Eρe, with both segments connected
+by a short segment γc ⊂ C \ Eρeo (see Figure 7). Substituting this choice of Γ \ [−1, 1] into
+(167), we have
+                  Z                       Z                     Z
+           Gm ≈       H(z)Rm (z)dz +          H(z)Rm (z)dz + H(z)Rm (z)dz
+                 γ1 ∩Eρoe                   γ2 ∩Eρoe                    γc
+                                                                                        (168)
+                                                              n
+                                                                                  !
+                                                              X
+                                                       +2πi          Res H(z)Rm (z) ,
+                                                                     z=zk
+                                                               k=1
+
+where γ1 and γ2 are Gustafsson’s contours as described in Section 3.1.1, and Eρeo is the
+interior of the scaled Bernstein ellipse introduced earlier (see Figure 7). We split the
+integral corresponding to the γ1 contour into
+           Z                    Z                     Z
+              H(z)Rm (z)dz =         H(z)Rm (z)dz +       H(z)Rm (z)dz.            (169)
+           γ1                     γ1 ∩Eρo                γ1 \Eρo
+
+
+
+                                                  32
+Figure 7: Contours used in formula (168) in the z = cos φ plane. The interior
+Bernstein ellipse is denoted by Eρ and drawn in blue. The exterior ellipse is denoted by
+Eρe. Gustafsson’s contours within the exterior ellipse are denoted by γ2 ∩ Eρeo and γ2 ∩ Eρeo
+and drawn in red. The contour γc ⊂ C \ Eρeo , connecting the γ1 and γ2 segments, is drawn
+in green. The intersection of γ1 with Eρ is denoted by p1 , and the intersection of γ2 with
+Eρ is denoted by p2 .
+
+
+Recall that by formula (160), Rm (z) ≈ Tm (z) for z ∈ γ1 ∩ Eρo and for z ∈ γ2 ∩ Eρo . Also,
+recall that by formula (161), Rm (z) ≈  for z ∈ γ1 \ Eρo and for z ∈ γ2 \ Eρo . Substituting
+(160) and (161) into (169), we arrive at a formula for the γ1 contour within the interior
+of Eρe,
+             Z                     Z
+                 H(z)Rm (z)dz ≈        H(z)Tm (z)dz.                                    (170)
+          γ1 ∩Eρoe                   γ1 ∩Eρo
+
+
+Likewise, the formula for the γ2 contour within the interior of Eρe is
+            Z                      Z
+                 H(z)Rm (z)dz ≈       H(z)Tm (z)dz.                                               (171)
+          γ2 ∩Eρoe                   γ2 ∩Eρo
+
+
+We also observe that, due to formula (162), the integral corresponding to γc evaluates
+to zero. We now substitute our formulas for the γ1 ∩ Eρeo , γ2 ∩ Eρeo , and γc contours into
+(168) to arrive at
+                                 √                                           √
+                             e−iκ 1−αz                                   e−iκ 1−αz
+                     Z                                        Z
+        Gm ≈              √       √        Tm (z)dz +                 √       √        Tm (z)dz
+                            1 − αz 1 − z 2                              1 − αz 1 − z 2
+                γ1 ∩Eρo                                     γ2 ∩Eρo
+                                                                             √                    (172)
+                                                      n
+                                                                                             !
+                                                      X                  e−iκ 1−αz
+                                               +2πi         Res       √       √        Rm (z) .
+                                                      k=1
+                                                            z=zk        1 − αz 1 − z 2
+
+
+
+
+                                                  33
+4.1.2    Interpretation of the Residues in Formula (172) as a Quadrature For-
+         mula for the Contour Cρ
+By Cauchy’s integral theorem,
+               Z                  Z                                            Z
+       Gm ≈        H(z)Tm (z)dz +                       H(z)Tm (z)dz +             H(z)Tm (z)dz,     (173)
+                 γ1 ∩Eρo                      γ2 ∩Eρo                       Cρ
+
+where γ1 , γ2 , Eρo , and Cρ are described in Section 4.1.
+   Subtracting (172) from (173), and rearranging, we arrive at a formula for the Cρ
+contour,
+                      √                        n                √               !
+                e−iκ 1−αz                                   e−iκ 1−αz
+        Z                                     X
+            √          √       Tm (z)dz ≈ 2πi     Res √          √        Rm (z) . (174)
+               1 − αz 1 − z 2                 k=1
+                                                  z=zk     1 − αz 1 − z 2
+         Cρ
+
+Recall from Section 4.1 that
+                                      Z                              n
+                                1            Tm (v)       1 X Tm (vi )
+                  Rm (z) =                          dv +               dvi wi ,                      (175)
+                               2πi           v−z         2πi  vi − z
+                                                                 i=1
+                                     Eρ\Cρ
+
+where vi = Eρ (θi ), dvi = Eρ0 (θi ), and θ1 , . . . , θn , w1 , . . . , wn are nodes and weights of the
+quadrature constructed in (157). Thus, the residues z1 , . . . , zn in (174) correspond to the
+points v1 , . . . , vn and
+            n                  √                  !         n              √
+          X                e−iκ 1−αz                      X           e−iκ 1−αvi
+     2πi          Res √         √        Rm (z) =              √             q       Tm (vi )dvi wi . (176)
+           i=1
+                 z=zi     1 − αz 1 − z 2                   i=1     1 − αvi 1 − v 2      i
+
+Substituting (176) into (174), we have that
+                  n           √                                    √
+                          e−iκ 1−αvi                           e−iκ 1−αz
+                  X                                      Z
+                      √         q       Tm (vi )dvi wi ≈    √       √        Tm (z)dz, (177)
+                  i=1   1 − αvi 1 − vi2                       1 − αz 1 − z 2
+                                                         Cρ
+
+which resembles a quadrature formula for the contour integral on Cρ . Substituting formula
+(177) into formula (172), we arrive at
+                                  √                                                √
+                              e−iκ 1−αz                                     e−iκ 1−αz
+                   Z                                             Z
+          Gm ≈             √       √        Tm (z)dz +                   √       √        Tm (z)dz
+                             1 − αz 1 − z 2                                1 − αz 1 − z 2
+                 γ1 ∩Eρo                                     γ2 ∩Eρo
+                                                             n             √                         (178)
+                                                             X    e−iκ 1−αvi
+                                                        +     √        q        Tm (vi )dvi wi ,
+                                                          i=1   1 − αvi 1 − vi2
+
+where vi = Eρ (θi ), dvi = Eρ0 (θi ), and θ1 , . . . , θn , w1 , . . . , wn are the nodes and weights of
+the quadrature constructed in (157).
+
+
+
+
+                                                        34
+4.2     Evaluation of the Integral on Gustafsson’s Contour when α ≈ 1
+Recall from Section 4.1.2 that the formula for the mth modal Green’s function is
+                            √                                √
+                        e−iκ 1−αz                        e−iκ 1−αz
+                Z                                 Z
+         Gm ≈       √        √        Tm (z)dz +      √       √        Tm (z)dz
+                      1 − αz 1 − z 2                    1 − αz 1 − z 2
+                 γ1 ∩Eρo                                 γ2 ∩Eρo
+                                                       n           √                             (179)
+                                                       X     e−iκ 1−αvi
+                                                   +     √        q       Tm (vi )dvi wi ,
+                                                                        2
+                                                           1 − αvi 1 − vi
+                                                     i=1
+
+
+where vi = Eρ (θi ), dvi = Eρ0 (θi ), and θ1 , . . . , θn , w1 , . . . , wn are the nodes and weights of
+the quadrature constructed in (157). Recall also from Section 3.6 that the integrals in
+(179) can be written as
+
+                        −4 τ1
+                           Z                                      Z τ2
+                                       F1 (τ )               4               F (τ )
+               Gm ≈ √              p                dτ + √                p 2           dτ
+                          α 0          2
+                                      τ + 2iβ−                α 0           τ 2 + 2iβ+
+                                                             √
+                                             n                                                    (180)
+                                           X            e−iκ 1−αvi
+                                         +       √             q            T   (v
+                                                                              m i  )dv  w
+                                                                                       i i ,
+                                           i=1       1 − αvi 1 − vi2
+
+where F1 (τ ) and F2 (τ ) are smooth functions corresponding to the γ1 and γ2 contours,
+respectively (see Section 3.6, equations (134) and (139)), τ1 and τ2 are positive parameters
+such that γ1 (τ1 ) and γ2 (τ2 ) intersect Eρ , respectively, and
+                      p                         p
+                β− = 1/α − 1,            β+ = 1/α + 1.                                 (181)
+
+When α ≈ 1, the parameter β+ ≈ 2, meaning that the integrand in (180) corresponding
+γ2 remains a smooth function of τ for all values of 0 ≤ α < 1, and can be evaluated
+efficiently with a Gauss-Legendre quadrature. In contrast, when α ≈ 1, the parameter
+β− ≈ 0. Consequently, for α ≈ 1, the integrand in (180) corresponding to the γ1 contour
+resembles a 1/τ singularity at τ = 0.
+
+4.2.1    Evaluation of the Integral on the Contour γ1 when α ≈ 1
+We integrate along the contour γ1 using the following procedure. Observe that for τ
+sufficiently large, the integrand is smooth. Thus we split the integral into two parts,
+
+        −4 τ1                     −4 τ0                     −4 τ1
+            Z                         Z                        Z
+                    F1 (τ )                  F1 (τ )                  F (τ )
+       √         p           dτ = √       p            dτ + √       p 1         dτ. (182)
+         α 0       τ 2 + iβ−        α 0      τ 2 + iβ−        α τ0    τ 2 + iβ−
+
+The integral corresponding to the interval [τ0 , τ1 ] can be efficiently computed using a
+Gauss-Legendre quadrature. The integral corresponding to the interval [0, τ0 ] is evaluated
+with a specialized quadrature based on the technique used by Gustafsson (see [11], Section
+4.2), described below. Recall that F1 (τ ) is smooth, given by the formula
+                             √
+                         e−iκ 1−αf γ1 (τ )
+                F1 (τ ) = p                Tm (γe1 (τ )),                             (183)
+                            1 + γe1 (τ )
+
+
+
+                                                  35
+where γe1 (τ ) is
+                    γe1 (τ ) = τ 4 + iβ− τ 2 + 1.                                        (184)
+We expand F1 (τ ) in k terms of its Taylor series about the point τ = 0, given by the
+formula
+                                k
+                                X
+                    F1 (τ ) ≈         an τ n .                                           (185)
+                                n=0
+
+We compute the coefficients an by first forming a Chebyshev expansion of F1 (τ ) on
+the interval [0, τ0 ], and then using the mapping (56) described in Section 2.4. This
+mapping takes the Chebyshev expansion coefficients and returns the corresponding Taylor
+expansion at τ = 0.
+    We substitute (185) into the integral corresponding to the interal [0, τ0 ] from (180),
+resulting in
+                −4 τ0                            −4 τ0 kn=0 an τ n
+                      Z                              Z P
+                                F1 (τ )
+                √           p               dτ ≈ √        p             dτ            (186)
+                   α 0        τ 2 + 2iβ−           α 0      τ 2 + iβ−
+                                                      k     Z τ0
+                                                 −4 X                   τn
+                                               =√        an      p              dτ    (187)
+                                                   α n=0     0      τ 2 + 2iβ−
+                                                                   √
+Recall from Section 2.3 that the integral of τ n divided by aτ 2 + b has the recurrence
+relation
+                                             √
+                        τn              τ n−1 aτ 2 + b (n − 1)b           τ n−2
+                Z                                                  Z
+                    √           dτ =                   −               √          dτ, (188)
+                       aτ 2 + b               na            na           aτ 2 + b
+for n ≥ 2, where the base case has the formula
+               Z
+                      1            1    √     p     
+                  √          dτ = √ ln τ a + aτ 2 + b ,                                  (189)
+                    aτ 2 + b        a
+and this recurrence is known to be stable when |b| < |a|. We observe that β−  1 when
+α ≈ 1, meaning that the recurrence given by (188) is stable when applied to (186).
+
+4.3    Construction of the Quadratures to Evaluate the Integral over the
+       Contour Cρ
+Recall from Section 4.1 that our approximation, Rm (z), of the mth order Chebyshev
+polynomial, Tm (z), has the formula
+                               Z                  n
+                          1       Tm (v)       1 X Tm (vi )
+              Rm (z) =                   dv +               dvi wi ,         (190)
+                         2πi       v−z        2πi   vi − z
+                                                            i=1
+                                       Eρ\Cρ
+
+where vi = Eρ (θi ), dvi = Eρ0 (θi ), Cρ is the region of the Bernstein ellipse Eρ between and
+the contours γ1 and γ2 , and θ1 , . . . , θn and w1 , . . . , wn are the nodes and weights of a
+quadrature such that
+                     Z                       n
+                 1       Tm (v)         1 X Tm (vi )
+                                dv ≈                    dvi wi ,                          (191)
+               2πi       v−z           2πi       vi − z
+                        Cρ                       i=1
+
+
+
+                                                       36
+for z ∈ [−1, 1], z ∈ γ1 ∩ Eρeo , z ∈ γ2 ∩ Eρeo , z ∈ C \ Eρeo , where Eρeo is the interior of Eρe.
+Recall also from Section 4.1 that, by Cauchy’s integral formula,
+                         I
+                               Tm (v)
+                Tm (z) =              dv,                                                  (192)
+                          Eρ v − z
+
+for z ∈ Eρ , where Eρ is the Bernstein ellipse described in Section 4.1. Finally, recall
+from Section 3.2.2 that, if ρ = M 1/m , then |Tm (z)| < M for all z ∈ Eρo . For the sake
+of simplicity, we first assume that M = e, and then consider the case for general M in
+Sections 4.3.3 and 4.3.4.
+    We summarize the contours on which Rm (z) approximates Tm (z) point-wise by stating
+that
+                 Z                n
+                      Tm (v)      X Tm (vi )dvi wi
+                             dv −                  < ,                            (193)
+                   Cρ  v − z           vi − z
+                                     i=1
+
+for all z ∈ [−1, 1], z ∈ γ1 ∩ Eρeo , z ∈ γ2 ∩ Eρeo , z ∈ C \ Eρeo , where Eρeo is the interior of Eρe.
+Let p1 ∈ C and p2 ∈ C denote the intersections of γ1 and γ2 with Eρ , respectively (see
+Figure 8). Let Ceρ ⊂ Cρ denote the portion of Cρ no closer than 1/m2 from the points p1
+
+
+
+
+Figure 8: Splitting of the Bernstein ellipse into C           eρ and Cρ \ C eρ based on
+proximity to Gustafsson’s contours in the cos φ plane. Gustafsson’s contours are
+denoted as γ1 and γ2 , and drawn in green. The points where γ1 and γ2 intersect Eρ are
+denoted as p1 and p2 , respectively. The region of the ellipse bounded by the intersections
+p1 and p2 defines the segment Cρ . The segment of Cρ not close to the points p1 and p2 is
+denoted as Ceρ and drawn in red. The segments of Cρ which are close to the points p1
+and p2 are denoted as Cρ \ Ceρ and drawn in blue. The remainder of the ellipse is denoted
+as Eρ \ Cρ and drawn in black.
+
+and p2 , defined by
+                 eρ = {z : z ∈ Cρ , |p1 − z| > 1/m2 , |p2 − z| > 1/m2 }.
+                 C                                                                             (194)
+
+We split the integral in (157) into Ceρ and Cρ , arriving at
+               Z                Z                Z
+                    Tm (v)           Tm (v)              Tm (v)
+                           dv =             dv +                dv.                            (195)
+                 Cρ v − z         eρ v − z
+                                  C                   eρ v − z
+                                                  Cρ \C
+
+
+
+                                                 37
+The domain of integration Ceρ is relatively well-separated for all values of z on which the
+quadrature rule in (193) must hold. In contrast, the domain of integration Cρ \ C  eρ is not
+well-separated. Hence, we split the task of constructing the quadratures on Cρ into two
+tasks.
+
+4.3.1    Quadratures for the Portion of Cρ Away From Gustafsson’s Contours
+
+Recall from formula (194) that, by construction, C
+                                                 eρ is separated from the poles near its
+                    2
+end points by 1/m . Recall also from Section 3.4 that, in the middle, Cρ is separated
+from the interval [−1, 1] by ≈ 1/m. Hence, by Remark 3.1,
+               Z
+                    Tm (v)
+                           dv                                                     (196)
+                Ceρ v − z
+
+
+is well approximated by an O(m) Gauss-Legendre quadrature, for all z ∈ [−1, 1], z ∈
+γ1 ∩ Eρeo , z ∈ γ2 ∩ Eρeo , z ∈ C \ Eρeo , where Eρeo is the interior of Eρe.
+
+4.3.2    Quadratures for the Portions of Cρ Near Gustafsson’s Contours
+In this section, we present the construction of a quadrature rule which approximates the
+contour integral
+                 Z
+                          Tm (v)
+                                 dv,                                               (197)
+                       eρ v − z
+                  Cρ \ C
+
+for z ∈ [−1, 1], z ∈ γ1 ∩ Eρeo , z ∈ γ2 ∩ Eρeo , z ∈ C \ Eρeo , where Eρeo is the interior of Eρe.
+Since [−1, 1] is well-separated from Cρ \ C  eρ , we focus only on z ∈ (γ1 ∩ Eρe) ∪ (γ2 ∩ Eρe).
+Observe that Cρ \ C  eρ consists of two disjoint segments (see Figure 8). One segment of
+Cρ \ Ceρ approaches the point p1 , which denotes the intersection of γ1 (associated with
+z = 1) with Eρ , the other segment of Cρ \ C      eρ approaches the point p2 , which denotes
+the intersection of γ2 (associated with z = −1) with Eρ . We denote the points where
+Cρ \ Ceρ ends and Ceρ begins with the points pe1 and pe2 , where pe1 is the point closer to p1 ,
+and pe2 is the point closer to p2 . We analyze the segment of Cρ \ C       eρ near p2 , with the
+understanding that the Bernstein ellipse is symmetric and an identical argument applies
+to the segment of Cρ \ C eρ near p1 . We define Bδ as
+                                  π
+                Bδ = z : |Arg(z)| ≥ , |z| ≤ δ .                                            (198)
+                                   6
+
+Recall from Section 3.4 that γ2 , in the vicinity of p2 , always lies in p2 + B bδ , where B bδ is
+a rotated version of Bδ , such that the opening in Bδ is bisected by Cρ (see Figure 9). We
+note that, due to the same argument in Section 4.3.1, for z outside of Bδ but elsewhere
+where the quadrature must hold, z is well-separated from the domain of integration
+Cρ \ C
+     eρ , meaning that a Gauss-Legendre quadrature accurately approximates the integral.
+Hence, for the remainder of this section we exclusively focus on developing a quadrature
+rule which approximates (197) for z ∈ p2 + B   bδ .
+    For convenience, we rotate, translate, and rescale Cρ \ C eρ and p2 + B  bδ (see Figure 10),
+so that the segment Cρ \ Ceρ is by approximated by the interval [0, 1] (i.e., it is translated by
+
+
+                                               38
+Figure 9: Region p2 + B       bδ in which the quadrature in formula (191) must
+accurately evaluate the integral over the contour Cρ \ C          eρ for z ∈ γ2 . The values
+of z for which the quadrature must be accurate in the sense of formula (205) are the
+interior of the region denoted by p2 + B bδ , whose boundary is drawn in red. Note that the
+angle that B bd makes with Cρ \ C  eρ is π/6 from above and π/6 from below. Gustafsson’s
+contour which begins at z = −1 is denoted γ2 and is drawn in green. The intersection of
+γ2 with the Bernstein Ellipse is denoted by p2 . The Bernstein ellipse, Eρ , is drawn as
+three contiguous segments. The left segment, colored grey, corresponds to the Bernstein
+ellipse which is not in Cρ , and is denoted Eρ \ Cρ . The middle segment, denoted Cρ \ C  eρ ,
+is drawn in blue. The right segment, colored black, corresponds to C   eρ . The point where
+Cρ \ Ceρ ends and where C   eρ begins is denoted by pe2 .
+
+
+p2 , rotated, and scaled by a factor of m2 ). Likewise, γq2 represents a similarly translated,
+rotated, and scaled copy of γ2 . Note that we associate p2 with the point x = 0 and the
+point pe2 with x = 1 (see Figure 10). Consider a quadrature rule xi , . . . , xn and w1 , . . . , wn
+such that
+                  Z 1             n
+                      ρ(x)       X    ρ(xi )
+                           dx −              wi <                                           (199)
+                   0 x−z             xi − z
+                                   i=1
+
+for all z ∈ B1 , where ρ(x) is smooth. Such a quadrature, if used to approximate (197),
+will be accurate to precision , for all z ∈ p2 + B
+                                                  bδ . However, recall that we are integrating
+Rm (z) given by (175) over γ1 ∩ Eρe and γ2 ∩ Eρeo . In the rotated and rescaled coordinates,
+                                     o
+
+this means that we are integrating z ∈ γ    q2 ⊂ B1 , where γ
+                                                            q2 starts at z1 ∈ ∂B1 and ends
+at z2 ∈ ∂B1 , with |z1 | = |z2 | = 1. We thus relax the requirement (199) to hold in
+L1 (q
+    γ2 ∩ B1 ), meaning that the integral and the quadrature approximation in (199) can
+disagree on a set of measure .
+    This allows us to relax (199) to the condition
+                  Z 1               n
+                        ρ(x)      X ρ(xi )       
+                             dz −          wi <     ,                                        (200)
+                   0    x−z         xi − z      |z|
+                                   i=1
+
+for z ∈ B1 . Thus, for each δ > 0, if z ∈ Bδ , then the quadrature is accurate to within an
+                               q2 ∩ Bδ is on the order δ, the L1 error in the quadrature is
+error /δ. Since the length of γ
+δ · /δ = .
+
+                                                39
+Figure 10: Rescaling and rotation of region of interest depicted in Figure 9.
+Region B1 is a translation, rotation, and rescaling of B
+                                                       bδ such that B1 has radius 1. For
+z ∈ B1 , the quadrature formula must satisfy (200).
+
+
+   We can construct this quadrature by first sampling zi ∈ ∂B1 , and then computing a
+generalized Gaussian quadrature (see [5]) on x ∈ [0, 1], where (200) is enforced on all the
+sampled zi ’s. By Cauchy’s theorem, if (200) holds on ∂B1 , then it will also hold on B1 .
+However, this still results in a quadrature rule with several hundred nodes. It turns out
+that far fewer nodes can be used, due to the following observation.
+   Recall that, in the integrand of (179), Rm (z) is multiplied by a spherical wave term,
+denoted as H(z), given by
+                                              √
+                          e−iκ 1−αz
+                H(z) = √       √        .                                                                     (201)
+                         1 − αz 1 − z 2
+
+Because H(z) is smooth near z = p2 , we only need that
+                 Z                       Z 1                 Z                    n
+                                               ρ(x)                               X ρ(xi )
+                            σ(z)                    dxdz −                 σ(z)                  wi dz < ,   (202)
+                   q2 ∩B1
+                   γ                      0    x−z            q2 ∩B1
+                                                              γ                         xi − z
+                                                                                  i=1
+
+for all sufficiently smooth functions σ(z). Since σ(z) is smooth, it can be represented by
+a Taylor series of a small order k, so that
+                         k
+                         X
+                σ(z) ≈              aj z j .                                                                  (203)
+                            j=0
+
+Thus, inequality (202) becomes
+                 Z                  Z 1                 Z                  n
+                                j         ρ(x)                         j
+                                                                           X ρ(xi )
+                            z                  dxdz −              z                      wi dz < ,          (204)
+                   q2 ∩B1
+                   γ                 0    x−z            q2 ∩B1
+                                                         γ                       xi − z
+                                                                           i=1
+
+for each j = 0, 1, . . . , k. Exchanging the order of integration,
+                 Z 1                                         n
+                                             zj                                           zj
+                                Z                       X                   Z
+                       ρ(x)                      dzdx −   ρ(xi )                               dz wi < .     (205)
+                   0                q2 ∩B1 x − z
+                                    γ                        i=1                 q2 ∩B1 xi − z
+                                                                                 γ
+
+
+
+                                                        40
+Recall from Section 2.6 that
+                         zj                       x − z 
+              Z
+                                                        1
+                             dz = φ(x) + ψ(x) log          ,                         (206)
+                q2 ∩B1 x − z
+                γ                                  x − z2
+
+                                                                             q2 ∩ B1 .
+where φ and ψ are polynomials of order j, and z1 and z2 are the endpoints of γ
+Due to the geometry of B1 , we have that
+                         1                 1
+               |z1 − x| ≥ ,      |z2 − x| ≥ ,                                        (207)
+                         2                 2
+for all x ∈ [0, 1]. We also observe that the branch cut of
+                              
+                        x − z1
+                  log                                                                (208)
+                        x − z2
+
+does not intersect [0, 1], so (208) smooth on [0, 1]. Since ρ(x) is smooth and (208) is
+smooth, we observe that the integrand in (205), given by
+
+                               zj
+                    Z
+               ρ(x)                dz,                                           (209)
+                     γq2 ∩B1 x − z
+
+is a smooth function of x for x ∈ [0, 1]. Hence, a Gauss-Legendre quadrature with O(1)
+points will satisfy (205).
+    Because (205) is satisfied, (202) is satisfied, and so the contour deformation argument
+presented in Section 4.1.1 can be carried out without change, using a Gauss-Legendre
+quadrature with O(1) points on Cρ \ C    eρ and O(m) points on C   eρ .
+
+4.3.3   The Error in the Approximation Rm (z)
+In order to derive the approximation (178) to the Green’s function Gm , we approximated
+the Chebyshev polynomial Tm (z) by the function Rm (z), defined by (175) (see also (163)
+and (164)). Recall from Section 3.2.2 that, when ρ = M 1/m , we have that |Tm (z)| ≈ M
+for all z ∈ Eρ . If the formula for Rm (z) is evaluated numerically, then the integrand
+and summand in that formula will both have size approximately M , while the sum,
+Rm (z), will have size approximately one for z ∈ [−1, 1]. Thus, due to cancellation error,
+|Rm (z) − Tm (z)| ≈ M  for all z ∈ [−1, 1], where  is equal to machine precision. This
+means that, for ρ = M 1/m , the approximation for Gm given by formula (178) has an
+error of M .
+
+4.3.4   The Number of Quadrature Nodes on C
+                                          eρ
+
+In Section 4.3.2, we demonstrated that only O(1) nodes are required on Cρ \ C    eρ . In
+Section 4.3.1, we showed that O(m) nodes are required on Cρ by pointing out that the
+                                                              e
+distance from C eρ to the nearest pole is 1/m2 at its endpoints and ≈ 1/m in the middle.
+We then used Corollary 3.1 and Remark 3.1 to state that the number of terms required
+to expand the integrand in (196) in Chebyshev polynomials is O(m), which means that
+O(m) nodes are needed in the corresponding quadrature formula.
+    In fact, Corollary 3.1 and Remark 3.1 provide a quantitative estimate for how many
+terms are required. If a function on a contour of length 2 is analytic and bounded by
+
+                                            41
+L on a region containing the contour, where the boundary of the region is separated
+from the contour by a distance of (log(M )/m)2 at the endpoints and log(M )/m in the
+middle, then the number of Chebyshev expansion coefficients required to approximate
+that function on the contour to precision  is
+
+                k0 ≈ m(log(2L) − log())/ log(M ).                                     (210)
+
+    When ρ = M 1/m , a straightforward modification of the argument in Section 4.3.1
+shows that the distance from the contour Ceρ to the nearest pole is (log(M )/m)2 at its
+endpoints and ≈ log(M )/m in the middle. Thus, if we take a slightly smaller region,
+say, 90% the size, then L ≈ 10M . Replacing  in formula (210) by M , since this is the
+minimum error we can hope to achieve (see Section 4.3.3), the estimate for the number
+of terms in the Chebyshev expansion of the integrand of (196) becomes
+                       m
+                k0 ≈       (log(2 · 10M ) − log(M ))/ log(M ),                        (211)
+                       0.9
+which simplifies to
+
+                k0 ≈ 1.11m(log(20) − log())/ log(M ).                                 (212)
+
+Taking  = 10−16 , we compute the number of terms k0 in the Chebyshev expansion
+required to approximate the integrand of (196) to precision M  for M = 10, 100, . . . , 1012
+(see Table 1). Likewise, taking  = 10−34 , we compute the number of terms k0 for
+M = 10, 100, . . . , 1015 (see Table 2). We note that, if k0 Chebyshev expansion coefficients
+are required to approximate the integrand, then the integral (196) can be evaluated
+using a Gauss-Legendre quadrature with approximately k0 /2 points, since that a Gauss-
+Legendre quadrature integrates approximately twice as many polynomials as the number
+of quadrature points.
+
+                                 M      M          k0   k0 /2
+                                 10    10−15    19.2m     9.6m
+                                100    10−14    9.6m     4.8m
+                                103    10−13    6.4m     3.2m
+                                106    10−10    3.2m     1.6m
+                                109    10−7     2.13m    1.07m
+                                1012   10−4     1.6m     0.8m
+
+Table 1: The required number of Gauss-Legendre nodes on C      eρ to approximate
+(196), in double precision. In this table, k0 /2 is the required number of nodes,
+ = 10−16 , and ρ = M 1/m .
+
+
+
+
+                                               42
+                                M      M          k0   k0 /2
+                               10     10−33    39.2m    19.6m
+                              100     10−32    19.6m     9.8m
+                              103     10−31    13.1m    6.53m
+                              106     10−28    6.53m    3.27m
+                              109     10−25    4.35m    2.18m
+                              1012    10−22    3.27m    1.63m
+                              1015    10−19    2.61m    1.31m
+
+Table 2: The required number of Gauss-Legendre nodes on C          eρ to approxi-
+mate (196), in quadruple precision. In this table, k0 /2 is the required number of
+nodes,  = 10−34 , and ρ = M 1/m .
+
+
+    Finally, we observe that, in practice, we can place a single O(m) Gauss-Legendre
+quadrature with k0 /2 nodes on the entire contour Cρ , rather than placing two O(1)
+quadratures on each part of Cρ \ C
+                                 eρ and one O(m) quadrature on C eρ . Also, we note that,
+in practice, the minimum number of quadrature nodes required to achieve the accuracy
+M  matches the estimates in Tables 1 and 2 very closely.
+
+4.4   Summary of the Algorithm
+Recall from Section 1.1 that Gm is a function of κ, m, and α. Recall also that α can be
+determined from β− (see formula 11)), and vice versa. We consider Gm as a function of
+κ, m, and β1 . We compute Gm as follows. Recall from Section 4.2 the formula for Gm ,
+                      −4 τ1
+                          Z                          Z τ2
+                                 F1 (τ )          4i         F (τ )
+               Gm ≈ √         p            dτ + √         p 2           dτ
+                        α 0      2
+                                τ + 2iβ−           α  0     τ 2 + 2iβ+
+                                                  √
+                                       n                                          (213)
+                                     X        e−iκ 1−αvi
+                                   +      √         q       T   (v
+                                                              m i  )dv  w
+                                                                       i i ,
+                                      i=1   1 − αvi 1 − vi2
+
+where F1 (τ ) and F2 (τ ) are smooth functions corresponding to the γ1 and γ2 contours,
+respectively defined by (133) and (138), τ1 and τ2 are positive parameters such that γ1 (τ1 )
+and γ2 (τ2 ) intersect Eρ (see Section 3.7) , respectively, Tm is the mth order Chebyshev
+polynomial, and
+                       p                     p
+                 β− = 1/α − 1,         β+ = 1/α + 1.                                 (214)
+
+Recall from Section 3.4 that both γ1 ∩ Eρ and γ2 ∩ Eρ have length ≈ 1/m2 . Hence, Tm (z)
+oscillates at most once along each contour. By construction, on Gustafsson’s contours
+(see Section 3.1.1), the spherical wave portion of the integrand does not oscillate. Hence,
+the entire integrand oscillates at most once. By the argument in Section 4.2 the integrand
+associated with the γ2 contour is always smooth and hence can be evaluated with an
+O(1) Gauss-Legendre quadrature.
+    The integrand associated with the contour γ1 has a singularity for β− ≈ 0. For this
+case, we follow the method in Section 4.2 and evaluate the portion near the singularity
+
+                                              43
+by expanding the function F1 (τ ) into its Taylor series, then use the recurrence described
+in Section 4.2.1. Due to the smoothness of F1 (τ ), this integral is computed with an O(1)
+Gauss-Legendre quadrature. The remainder of the integral is smooth and oscillates at
+most once, and hence is evaluated with an O(1) Gauss-Legendre quadrature. Hence, both
+integrals in (213) are evaluated in O(1) operations.
+      The remaining term in (213) is a sum of residues evaluated on Cρ , where Cρ denotes the
+portion of a Bernstein ellipse connecting γ1 and γ2 (see Section 4.1). We select the residues
+v1 , . . . , vn and weights w1 , . . . , wn by constructing a quadrature which approximates
+                    I
+                        Tm (v)
+                               dv,                                                       (215)
+                     Cρ v − z
+
+which holds for values of z relevant to the evaluation of Gm (see Section 4.3.2). By the
+argument in Section 4.3, this is accomplished using O(m) Gauss Legendre nodes on Cρ .
+    Therefore, the entire cost of our algorithm for Gm is O(m) and completely indepen-
+dent of both κ and β− . Lastly, since the algorithm is entirely quadrature based, it is
+embarrassingly parallelizable. Finally, we note that implementing this algorithm requires
+certain numerical issues to be treated with care, which we describe in Section 4.5.
+
+4.5     Numerical Miscellanea
+This section contains various facts required for the accurate evaluation of some of the
+quantities and formulas used by the numerical algorithm of this manuscript.
+
+4.5.1    Evaluating the Semi-major and Semi-minor Axes of the Bernstein
+         Ellipse
+We will need to compute the quantities a − 1 and b, where a is the semi-major axis of
+the Bernstein ellipse Eρ described in Section 2.2 and b is the semi-minor axis. When
+ρ ≈ 1, we have that a ≈ 1, so computing a − 1 ≈ 0 directly from a will result in a large
+cancellation error. Likewise, when ρ ≈ 1, we have that b ≈ 0, so computing it from
+formula (45) will also result in cancellation error. Instead of computing
+                       1
+                ρ = M m,                                                                (216)
+as in formula (89), we instead compute the value of the semi-minor axis b directly using
+the formula
+                                  1                           1      1
+          b = sinh(log(M )/m) = (elog(M )/m − e− log(M )/m ) = (ρ − ).             (217)
+                                  2                           2      ρ
+which can be done stably even when m is very large. We then compute the value of the
+semi-major axis a from b using the formula
+                   p                            1     1
+              a = b2 + 1 = cosh(log(M )/m) = (ρ + ).                          (218)
+                                                2     ρ
+The value of a − 1 is also given by the formula
+                            b2
+                a−1=           ,                                                        (219)
+                           a+1
+and is likewise derived from identities involving the hyperbolic functions.
+
+                                             44
+4.5.2   The Evaluation of β− when α ≈ 1
+                                  p
+When α ≈ 1, the quantity β− = 1/α − 1 will be computed with a very large cancellation
+error. Thus, instead of using α as an input parameter to our algorithm, we use β− . The
+quantity α can be obtained from β− by the formula α = 1/(β−     2 + 1), and β can be
+                                                                              −
+evaluated to full relative precision from (14).
+                                                   √
+4.5.3   The Evaluation of the Quantity            1 − αz when α ≈ 1 and z ≈ 1
+                                                    √
+Sometimes we will need to evaluate the quantity 1 − αz on Gustafsson’s contours when
+α ≈ 1 and z ≈ 1. As mentioned in Section 1.1, we use β− as an input parameter to
+prevent a loss of accuracy. With the parameterization z = γe1 (τ ) of the contour γ1 , given
+by (127), we have
+                p                   √
+                  1 − αeγ1 (τ ) = −i α(τ 2 + iβ− ),                                    (220)
+
+as stated in (128). This formula can be evaluated to relative precision when β− ≈ 0 and
+τ ≈ 0 (equivalently, when α ≈ 1 and z ≈ 1).
+
+4.5.4   The Evaluation of the Intersection Points p1 and p2
+In Section 3.7, we determine the intersection points of the Gustafsson contours γ1 and γ2
+with the Bernstein ellipse Eρ , in both the Bernstein ellipse parameter θ and Gustafsson’s
+contours’ parameter τ . These formulas all involve solving a quadratic equation. To solve
+it accurately, we use the observation in Section 2.7.
+
+4.5.5   The Evaluation of arccos(s) for s ≈ 1
+In the construction of the intersection points of the Gustaffson contours γ1 and γ2 with
+the Bernstein ellipse Eρ , in the Bernstein ellipse parameter θ, it is sometimes the case
+that θ = arccos(s) ≈ 0 and s ≈ 1 in formula (146). The condition number of arccos(s)
+becomes infinite near s = 1, so a straightforward application of the formula results in a
+loss of accuracy. We observe that the function arccos(1 + z) can be evaluated accurately
+for z ≈ 0 (by, for example, Taylor series). Thus, instead of solving the quadratic equation
+for s, we solve for s − 1, and then evalate arccos(1 + z) for z = s − 1.
+
+4.5.6   The Evaluation of Tm (z) when z ≈ ±1
+Since we use the parameterizations z = γ  e1 (τ ) and z = γe2 (τ ) for Gustafsson’s contours,
+we are able to evaluate z − 1 and z + 1 to full relative precision on γ1 and γ2 , respectively.
+However, the formula
+
+                Tm (z) = cos(m arccos(z))                                               (221)
+
+requires the evaluation of arccos(z) near z = 1, where its condition number is infinite.
+Instead, we observe that arccos(1 + z) can be evaluated to full relative accuracy near
+z = 0 (using, for example, Taylor series). Thus, we evaluate
+
+                Tm (z) = cos(m arccos(1 + w))                                           (222)
+
+
+                                              45
+accurately for w = z − 1 ≈ 0 with z ∈ γ1 . Likewise, we use the fact that arccos(−z) =
+π − arccos(z) to evaluate
+
+                   Tm (z) = (−1)m cos(m arccos(1 + w))                                               (223)
+
+accurately for w = −z − 1 ≈ 0 with z ∈ γ2 .
+
+4.5.7    The Limits of Integration on Gustafsson’s Contours
+In order to approximate the modal Green’s function Gm using formula (213), it is
+necessary to evaluate the integrals
+                                                 √
+                                             e−iκ 1−αf
+      Z τ1                                             γ1 (τ )
+              F1 (τ )
+           p            dτ,    with F1 (τ ) = p                Tm (γe1 (τ )), (224)
+       0     τ 2 + 2iβ−                         1 + γe1 (τ )
+and
+                                                                      √
+                                                                  e−iκ 1−αf
+        Z τ2                                                                γ2 (τ )
+                  F2 (τ )
+               p           dτ,                with       F2 (τ ) = p                Tm (γe2 (τ )),   (225)
+         0      τ 2 + 2iβ+                                           1 + γe2 (τ )
+
+where γe1 (τ1 ) and γ e2 (τ2 ) are, respectively, the intersection points of γ1 and γ2 with Eρ
+(see (133) and (138). The integrands decay exponentially in τ at a rate proportional to κ.
+Thus, when κ is large, care must be taken to choose the domains of integration when
+evaluating the integrals numerically.
+    In order to evaluate the integrals (224) and (225) to within an error of M  (see
+Section 4.3.3), the integrals only need to be evaluated over values of τ for which F1 (τ ) ≥
+M  and F2 (τ ) ≥ M , respectively. Since γ   e1 (τ ) ∈ Eρo for all τ ∈ [0, τ1 ) and γ
+                                                                                      e2 (τ ) ∈ Eρo for
+all τ ∈ [0, τ2 ), by (87), it follows that, when ρ = M 1/m , |Tm (e     γ1 (τ ))| < M for τ ∈ [0, τ1 )
+and |Tm (eγ2 (τ ))| < M for τ ∈ [0, τ2 ). We observe then that
+                                     √                                          √
+                  F1 (τ ) ≈ M e−iκ 1−αeγ1 (τ )      and       F2 (τ ) ≈ M e−iκ 1−αeγ2 (τ ) .     (226)
+
+By (129),
+                   p                    √
+                            γ1 (τ ) = −i α(τ 2 + iβ− ),
+                       1 − αe                                                                        (227)
+
+and, likewise,
+                   p                    √
+                            γ2 (τ ) = −i α(τ 2 + iβ+ ).
+                       1 − αe                                                                        (228)
+
+Thus,
+                            √                        √   2
+                   |e−iκ        1−αe
+                                   γ1 (τ )
+                                             | = |e−κ ατ |,                                          (229)
+
+and
+                            √                        √   2
+                   |e−iκ        1−αe
+                                   γ2 (τ )
+                                             | = |e−κ ατ |.                                          (230)
+
+Solving the equation
+                        √       2
+                   e−κ ατ =                                                                         (231)
+
+
+                                                             46
+for τ , we arrive at the formula
+                      s
+                         − log()
+                 τc =       √ ,                                                        (232)
+                           κ α
+from which we see that F1 (τc ) ≈ M  and F2 (τc ) ≈ M . Thus, we evaluate the inte-
+grals (224) and (225) over Gustafsson’s contours only on the intervals [0, min(τ1 , τc )) and
+[0, min(τ2 , τc )), respectively. Hence, rather than evaluate (224) and (225), we instead
+evaluate
+       Z min(τ1 ,τc )                            Z min(τ2 ,τc )
+                         F (τ )                                   F (τ )
+                      p 1          dτ   and                     p 2         dτ.         (233)
+        0               τ 2 + 2iβ−                0              τ 2 + 2iβ+
+
+5    Numerical Experiments
+In Sections 5.1-5.4 we characterize the speed and accuracy of our method. Importantly,
+as demonstrated below, we achieve full precision for all possible ranges of β− and κ, and
+our algorithm’s performance is completely independent of β− and κ.
+    We use adaptive integration applied to (63) as the gold standard, and measure the
+error of our algorithm by comparing the two results. We use the change of variables
+φ = x3 , dφ = 3x2 dx, to ensure that adaptive integration is accurate when α ≈ 1. We
+compute the 1 − α cos(φ) term using the double angle formula to avoid cancellation error.
+The error in evaluating the modal Green’s function for very large κ is not measured,
+as adaptive integration is too expensive and no prior method can compute the modal
+Green’s function for large κ.
+    An implementation of the previously described algorithm was written in Fortran 77.
+In our implementation, we chose M = 100, and used 5m quadrature nodes on Cρ in double
+precision, and 11m quadrature nodes on Cρ in extended precision (see Section 4.3.4).
+The timing and performance experiments in Sections 5.1–5.3 were performed using a
+consumer laptop with a four-core 2.6 GHz Intel i7 processor running a timing script in
+MATLAB 2018b with two threads. The parallel computing experiment in Section 5.4
+was run on a server with a 16-core Intel Xeon 2.9 GHz processor.
+
+5.0.1   The Interpretation of β− and κ
+Recall from Section 1.1 that the modal Green’s function can be thought of as a function
+of four parameters: m, k, α, and R0 . After the introduction of the parameters κ and
+β− (see formula (10)), the R0 term exclusively appears as a 1/R0 scaling outside the
+integral. Hence, with this parameterization, R0 is of no independent consequence to the
+performance of our algorithm, so we only characterize our algorithm’s performance as a
+function of κ, β− , and m. Recall also that β− is defined as
+                      ∆
+               β− =      ,                                                             (234)
+                      ρ0
+where ∆ is the minimum source-to-target distance and ρ0 = 2rr0 , with r and r0 being the
+radial distances of the source and target in cylindrical coordinates. Recall finally from
+Section 1.1 that κ is defined as
+               κ = kR0 .                                                               (235)
+
+                                             47
+5.1    Performance of the Algorithm with Varying Source-to-Target Dis-
+       tance
+We examined the performance of our algorithm over a wide range of source-to-target
+distances. As shown in Table 3 and Table 4, our algorithm’s performance is independent
+of β− .
+
+
+                    κ = 10, 000, m = 10              κ = 10, 000, m = 1000
+       β−     Evaluation Time Absolute Error    Evaluation Time Absolute Error
+       1015   4.66×10−5 secs    1.47×10−13       1.33×10−3 secs     7.29×10−13
+       1012   4.76×10−5 secs    1.53×10−13       1.34×10−3 secs     7.29×10−13
+       109    4.73×10−5 secs    1.46×10−13       1.34×10−3 secs     7.29×10−13
+       106    5.00×10−5 secs    2.55×10−11       1.41×10−3 secs     2.11×10−12
+       103    4.89×10−5 secs    6.03×10−12       1.41×10−3 secs     2.64×10−12
+       100    3.76×10−5 secs    3.34×10−14       1.44×10−3 secs     4.71×10−13
+      10−3    3.57×10−5 secs    3.43×10−14       1.44×10−3 secs     1.79×10−12
+      10−6    3.51×10−5 secs    3.92×10−14       1.44×10−3 secs     3.43×10−13
+      10−9    3.59×10−5 secs    5.50×10−14       1.44×10−3 secs     5.27×10−13
+      10−12   3.52×10−5 secs    3.33×10−14       1.44×10−3 secs     5.28×10−13
+      10−15   3.46×10−5 secs    1.69×10−14       1.44×10−3 secs     4.81×10−13
+      10−18   3.45×10−5 secs    3.95×10−14       1.44×10−3 secs     4.84×10−13
+      10−21   3.44×10−5 secs    6.63×10−14       1.44×10−3 secs     5.11×10−13
+
+Table 3: The evaluation of the modal Green’s function in double precision for
+a large wavenumber (κ = 10, 000). The error is evaluated by using adaptive Gaussian
+quadrature as the gold standard.
+
+
+
+
+                                         48
+                    κ = 10, 000, m = 10             κ = 10, 000, m = 1000
+       β−     Evaluation Time Absolute Error   Evaluation Time Absolute Error
+       1015   6.62×10−3 secs    1.03×10−30     2.14×10−1 secs    2.11×10−30
+       1012   6.51×10−3 secs    1.73×10−29     2.10×10−1 secs    2.24×10−30
+       109    6.51×10−3 secs    1.58×10−29     2.11×10−1 secs    1.44×10−30
+       106    6.88×10−3 secs    8.94×10−30     2.10×10−1 secs    1.58×10−30
+       103    6.88×10−3 secs    1.78×10−29     2.11×10−1 secs    1.99×10−30
+       100    5.82×10−3 secs    2.89×10−32     2.11×10−1 secs    6.59×10−31
+      10−3    5.84×10−3 secs    2.31×10−32     2.11×10−1 secs    1.07×10−30
+      10−6    5.74×10−3 secs    2.06×10−31     2.11×10−1 secs    1.82×10−30
+      10−9    6.25×10−3 secs    3.45×10−33     2.12×10−1 secs    2.63×10−31
+      10−12   6.27×10−3 secs    2.07×10−32     2.12×10−1 secs    1.55×10−31
+      10−15   6.22×10−3 secs    9.65×10−32     2.12×10−1 secs    5.53×10−31
+      10−18   6.06×10−3 secs    1.58×10−31     2.11×10−1 secs    5.60×10−31
+      10−21   5.92×10−3 secs    2.18×10−31     2.11×10−1 secs    6.36×10−31
+
+Table 4: The evaluation of the modal Green’s function in quadruple precision
+for a large wavenumber (κ = 10, 000). The error is evaluated by using adaptive
+Gaussian quadrature as the gold standard.
+
+
+
+5.2    Performance of the Algorithm with Varying κ
+We examined the performance of our algorithm over a wide range of values for κ. As
+shown in Tables 5-8, our algorithm’s performance is independent of κ.
+
+
+
+
+                                        49
+                    β− = 1 , m = 10                     β− = 1 , m = 1000
+      κ    Evaluation Time Absolute Error       Evaluation Time Absolute Error
+    10−6    1.22×10−4 secs       1.45×10−13      1.84×10−3 secs      2.05×10−12
+    10−3    6.26×10−5 secs       1.50×10−13      1.64×10−3 secs      2.05×10−12
+     100    6.08×10−5 secs       1.61×10−13      1.66×10−3 secs      2.02×10−12
+     101    1.36×10−4 secs       2.71×10−14      2.50×10−3 secs      1.83×10−12
+     102    1.02×10−4 secs       4.94×10−15      2.43×10−3 secs      2.23×10−12
+     103    4.56×10−5 secs       1.30×10−14      1.73×10−3 secs      1.51×10−12
+     104    3.89×10−5 secs       3.34×10−14      1.69×10−3 secs      1.03×10−12
+     105    3.94×10−5 secs       2.25×10−14      1.70×10−3 secs      5.05×10−13
+     106    4.15×10−5 secs       2.75×10−13      1.75×10−3 secs      3.32×10−13
+     107    3.78×10−5 secs            –          8.39×10−4 secs           –
+     108    3.91×10−5 secs            –          8.33×10−4 secs           –
+     109    4.46×10−5 secs            –          8.23×10−4 secs           –
+    1012    3.77×10−5 secs            –          8.14×10−4 secs           –
+    1015    4.46×10−5 secs            –          8.18×10−4 secs           –
+    1018    3.98×10−5 secs            –          8.33×10−4 secs           –
+
+Table 5: The evaluation of the modal Green’s function in double precision for
+varying κ (β− = 1). The error is evaluated by using adaptive Gaussian quadrature as
+the gold standard. Note for κ > 106 , the resource requirements of prior methods becomes
+excessive.
+
+
+
+
+                                          50
+                    β− = 1 , m = 10                     β− = 1 , m = 1000
+      κ    Evaluation Time Absolute Error       Evaluation Time Absolute Error
+    10−6    7.17×10−3 secs       4.06×10−31      2.07×10−1 secs      1.12×10−30
+    10−3    6.43×10−3 secs       3.99×10−31      2.07×10−1 secs      1.12×10−30
+     100    6.92×10−3 secs       3.94×10−31      2.09×10−1 secs      1.20×10−30
+     101    7.09×10−3 secs       1.34×10−31      2.11×10−1 secs      9.06×10−31
+     102    6.93×10−3 secs       7.74×10−34      2.10×10−1 secs      1.32×10−30
+     103    6.81×10−3 secs       9.49×10−33      2.11×10−1 secs      1.01×10−30
+     104    5.79×10−3 secs       2.89×10−32      2.12×10−1 secs      6.59×10−31
+     105    5.78×10−3 secs       1.59×10−31      2.12×10−1 secs      6.05×10−31
+     106    5.76×10−3 secs       2.23×10−31      2.11×10−1 secs      4.69×10−31
+     107    5.76×10−3 secs            –          2.11×10−1 secs           –
+     108    5.82×10−3 secs            –          1.52×10−1 secs           –
+     109    5.72×10−3 secs            –          1.52×10−1 secs           –
+    1012    5.72×10−3 secs            –          1.52×10−1 secs           –
+    1015    5.70×10−3 secs            –          1.52×10−1 secs           –
+    1018    5.70×10−3 secs            –          1.52×10−1 secs           –
+
+Table 6: The evaluation of the modal Green’s function in quadruple precision
+for a for varying κ with large source-to-target distance (β− = 1). The error is
+evaluated by using adaptive Gaussian quadrature as the gold standard. Note for κ > 106 ,
+the resource requirements of prior methods becomes excessive.
+
+
+
+
+                                          51
+                 β− = 10−12 , m = 10                 β− = 10−12 , m = 1000
+      κ    Evaluation Time Absolute Error       Evaluation Time Absolute Error
+    10−6    4.49×10−5 secs       3.08×10−13      1.34×10−3 secs      2.90×10−11
+    10−3    4.45×10−5 secs       2.90×10−13      1.37×10−3 secs      2.88×10−11
+     100    4.77×10−5 secs       1.90×10−13      1.40×10−3 secs      2.84×10−11
+     101    4.79×10−5 secs       4.35×10−14      1.41×10−3 secs      2.74×10−11
+     102    4.61×10−5 secs       1.80×10−14      1.43×10−3 secs      2.29×10−11
+     103    3.57×10−5 secs       1.07×10−14      1.44×10−3 secs      4.19×10−12
+     104    3.49×10−5 secs       3.33×10−14      1.43×10−3 secs      5.28×10−13
+     105    3.46×10−5 secs       1.50×10−13      1.44×10−3 secs      6.58×10−13
+     106    3.41×10−5 secs       5.11×10−13      1.45×10−3 secs      3.04×10−13
+     107    3.48×10−5 secs            –          7.88×10−4 secs           –
+     108    3.43×10−5 secs            –          7.87×10−4 secs           –
+     109    3.38×10−5 secs            –          7.87×10−4 secs           –
+    1012    3.22×10−5 secs            –          7.85×10−4 secs           –
+    1015    3.38×10−5 secs            –          7.87×10−4 secs           –
+    1018    3.33×10−5 secs            –          7.85×10−4 secs           –
+
+Table 7: The evaluation of the modal Green’s function in double precision
+for varying κ with small source-to-target distance (β− = 10−12 ). The error is
+evaluated by using adaptive Gaussian quadrature as the gold standard. Note for κ > 106 ,
+the resource requirements of prior methods becomes excessive.
+
+
+
+
+                                          52
+                   β− = 10−12 , m = 10               β− = 10−12 , m = 1000
+       κ     Evaluation Time Absolute Error     Evaluation Time Absolute Error
+      10−6   7.23×10−3 secs      7.06×10−31      2.08×10−1 secs       5.75×10−29
+      10−3   7.53×10−3 secs      7.12×10−31      2.08×10−1 secs       5.75×10−29
+       100   7.16×10−3 secs      6.54×10−31      2.10×10−1 secs       5.70×10−29
+       101   7.53×10−3 secs      8.03×10−32      2.11×10−1 secs       5.56×10−29
+       102   7.09×10−3 secs      5.00×10−32      2.11×10−1 secs       4.55×10−29
+       103   6.25×10−3 secs      6.41×10−32      2.12×10−1 secs       7.93×10−30
+       104   6.23×10−3 secs      2.07×10−32      2.11×10−1 secs       1.55×10−31
+       105   6.21×10−3 secs      1.43×10−31      2.12×10−1 secs       2.21×10−31
+       106   6.21×10−3 secs      2.37×10−31      2.12×10−1 secs       3.88×10−31
+       107   6.25×10−3 secs           –          1.52×10−1 secs            –
+       108   6.22×10−3 secs           –          1.53×10−1 secs            –
+       109   6.19×10−3 secs           –          1.52×10−1 secs            –
+      1012   5.78×10−3 secs           –          1.52×10−1 secs            –
+      1015   5.72×10−3 secs           –          1.52×10−1 secs            –
+      1018   5.69×10−3 secs           –          1.52×10−1 secs            –
+
+Table 8: The evaluation of the modal Green’s function in quadruple precision
+for varying κ with small source-to-target distance (β− = 10−12 ). The error is
+evaluated by using adaptive Gaussian quadrature as the gold standard. Note for κ > 106 ,
+the resource requirements of prior methods becomes excessive.
+
+
+
+5.3    Performance of the Algorithm with Varying Fourier Mode (m)
+We examined the performance of our algorithm over a wide range of Fourier modes
+(represented by the parameter m). Because the number of points in the quadrature
+scales linearly with m, as demonstrated by Table 9, evaluation time scales linearly with
+the Fourier mode. Recall from the introduction of this section that the evaluation was
+performed on a four-core processor using two threads.
+
+
+
+
+                                          53
+                                 m       Evaluation Time
+                                  1      3.88×10−5 secs
+                                 10      5.56×10−5 secs
+                                 102     1.75×10−4 secs
+                                 103     1.46×10−3 secs
+                                 104     1.43×10−2 secs
+                                 105     1.37×10−1 secs
+                                 106      1.36×100 secs
+                                 107      1.29×101 secs
+
+Table 9: The evaluation time of the modal Green’s function in double precision
+for varying m (β− = 10−12 , κ = 10, 000).
+
+
+
+5.4   Parallelization of the Algorithm
+The cost of our algorithm is O(m) and does not depend on κ or β− (see Section 4.4).
+Because our algorithm is quadrature based, it is embarrassingly parallelizable.
+   We measured the algorithm’s performance on a server with a 16-core Intel Xeon 2.9
+GHz processor, where each core can run two threads for a total of 32-threads. We vary
+the number of threads from 1 to 32, and report the results in Figure 11.
+
+                      10 2
+
+
+
+
+                      10 0
+           Time (s)
+
+
+
+
+                                                              1 thread
+                      10 -2                                   2 threads
+                                                              4 threads
+                                                              8 threads
+                                                              16 threads
+                                                              32 threads
+                      10 -4
+                          10 3   10 4              10 5    10 6            10 7
+                                        Fourier mode (m)
+Figure 11: Evaluation time of the modal Green’s function plotted against m
+with varying numbers of threads (β− = 10−7 , κ = 10, 000). The calculation is
+performed in double precision. The evaluation times corresponding to 32 threads are not
+plotted for small m.
+
+
+
+                                              54
+6     Conclusions and Generalizations
+We have developed an algorithm which evaluates the modal Green’s function for the
+Helmholtz equation in O(m) time, that is completely independent of both the wavenum-
+ber and the source-to-target distance. Furthermore, our algorithm is embarrassingly
+parallelizable. Our algorithm’s method can be readily extended to several associated
+problems in computational electromagnetics, described in Sections 6.1- 6.4.
+
+6.1   An O(1) Evaluator for Small Wavenumber (κ  m)
+Recall that our algorithm is independent of the wavenumber because we integrate along
+Gustafsson’s contours, which are the steepest descent contours with respect to the
+spherical wave component (see Section 3.1). When the Fourier mode m is larger than
+the scaled wavenumber κ, it is more efficient to integrate along a different contour. If
+instead, we choose the steepest descent contour on which exp (imφ) does not oscillate,
+we arrive at an alternative algorithm whose cost is O(κ) and independent of m . When κ
+is extremely small, this algorithm is essentially O(1). The case where β− is small (i.e.,
+when the source and target are close) is handled in an identical fashion to the method
+described in Section 4.2. Thus, this alternative algorithm’s cost is completely independent
+of both m and β− , and grows as O(κ).
+
+6.2   An O(1) Evaluator of the Modal Green’s Functions for the Laplace
+      Equation
+The same method described in Section 6.1 can be applied to the case where κ = 0 to
+yield an O(1) evaluator of the modal Green’s function for the Laplace equation, whose
+cost is independent of β− (i.e., the cost is independent of the source-to-target distance).
+
+6.3   Extension of the Algorithm to Complex κ
+In this manuscript, we assumed κ ∈ R and κ > 0, where κ is the scaled wavenumber.
+When the scaled wavenumber κ is complex (i.e., when the medium is attenuating),
+Gustafsson’s steepest descent contours are rotated in the complex plane. The same
+algorithm described in this manuscript applies in this case, with the only modification
+being a change in the geometry of the steepest descent contours and the locations of the
+intersection points of the contours with the Bernstein ellipse.
+
+6.4   Extension to an O(m) Evaluator for a Collection of Modal Green’s
+      Functions, with Amortized Cost O(1)
+This manuscript presents an algorithm for the evaluation of a single modal Green’s function
+for the Helmholtz Equation in O(m) time, independent of β− and κ, where β− is the scaled
+minimum source-to-target distance and κ is the scaled wavenumber. It is possible to use
+this algorithm to compute all of the modal Green’s functions −M, −M + 1, . . . , M − 1, M
+in O(M ) time using the following method. In [17], Matviyenko presents a five-term
+recurrence relation for the modal Green’s functions for the Helmholtz equation. He
+observes that the recurrence relation is stable upwards for one range of Fourier modes
+and stable downwards for another range of modes. Furthermore, there exists a range of
+
+
+                                            55
+modes for which the recurrence is bi-unstable. Thus, a classical Miller-type algorithm
+cannot be applied. However, it was recently observed in [18] that if a recurrence relation
+is represented as a banded matrix, then the inverse power method can be used to find
+a solution, even when the stability behavior is mixed in the sense just described. We
+thus apply the inverse power method, as described in [18], to the resulting five-diagonal
+matrix corresponding to Matviyenko’s recurrence relation. In this fashion, we obtain all
+the eigenvectors corresponding to the zero eigenvalue; only one vector in this eigenspace
+corresponds to the vector of modal Green’s functions. We thus use the O(m) evaluator of
+this manuscript to select the vector corresponding to the modal Green’s functions. The
+cost of performing the inverse-power method is O(M ), and the cost of the evaluation of
+the M th modal Green’s function is O(M ), meaning that all M Fourier coefficients are
+obtained in O(M ) time.
+
+
+
+
+                                           56
+References
+ [1] Abdelmageed, Alaa K. “Efficient evaluation of modal Green’s function arising in EM
+     scattering by bodies of revolution.” Pr. Electromag. Res. S. 27 (2000): 337–356.
+
+ [2] Abramowitz, Milton and Irene A. Stegun. Handbook of Mathematical Functions.
+     National Bureau of Standards, 1964.
+
+ [3] Andreasen, M. “Scattering from bodies of revolution.” IEEE. T. Antenn. Propag.
+     13.2 (1965): 303–310.
+
+ [4] Bremer, James. “An algorithm for the numerical evaluation of the associated Legendre
+     functions that runs in time independent of degree and order.” J. Comput. Phys. 360
+     (2018): 15-38.
+
+ [5] Bremer J., Z. Gimbutas, and V. Rokhlin. “A nonlinear optimization prcocedure for
+     generalized Gaussian quadratures.” SIAM J. Sci. Comput. 32.4 (2010): 1761–1788.
+
+ [6] Cheng, Hongwei, W.Y. Crutchfield, Z. Gimbutas, L.F. Greengard, J.F. Ethridge, J.
+     Huang, V. Rokhlin, N. Yarvin, and J. Zhao. “A wideband fast multipole method
+     for the Helmholtz equation in three dimensions.” J. Comput. Phys. 216.1 (2006):
+     300–325.
+
+ [7] Cohl, H. and J. Tohline. “A Compact Cylindrical Green’s Function expansion for
+     the Solution of Potential Problems.” Astrophys. J. 527.1 (1999): 86.
+
+ [8] Conway, J. and H.S. Cohl. “Exact Fourier expansion in cylindrical coordinates for the
+     three-dimensional Helmholtz Green function.” Z. Angew. Math. Phys. 61.3 (2010):
+     425–443.
+
+ [9] Epstein, C., L. Greengard, and M. O’Neil. “A high-order wideband direct solver for
+     electromagnetic scattering from bodies of revolution.” J. Comput. Phys. 387 (2019):
+     205–229.
+
+[10] Gedney, S. and R. Mittra. “The use of the FFT for the efficient solution of the
+     problem of electromagnetic scattering by a obdy of revolution.” IEEE. T. Antenn.
+     Propag. (1988): 92–95.
+
+[11] Gustafsson, Mats. “Accurate and efficient evaluation of modal Green’s functions.” J.
+     of Electromagnet. Waves. 24.10 (2010): 1291–1301.
+
+[12] Helsing, J. and A. Holst. “Variants of an explicit kernel-split panel based Nystrom
+     discretization scheme for Helmholtz boundary value problems.” Adv. Comput. Math.
+     41.3 (2015): 691–708.
+
+[13] Helsing, J. and A. Karlsson. “An explicit kernel-split panel-based Nystrom scheme
+     for integral equations on axially symmetric surfaces.” J. Comput. Phys. 272 (2014):
+     686–703.
+
+[14] Lai, J. and M. O’Neil. “An FFT-accelerated direct solver for electromagnetic scater-
+     ring from penetrable axisymmetric objects.” J. Comput. Phys. 390 (2019): 152–174.
+
+
+                                           57
+[15] Liu, Y. and A. Barnett. “Efficient numerical solution of acoustic scattering from
+     doubly-periodic arrays of axisymmetric objects.” J. Comput. Phys. 324 (2016):
+     226–245.
+
+[16] Mason, J. Chebyshev polynomials. CRC Press, 2002
+
+[17] Matviyenko, Gregory. “On the azimuthal Fourier components of the Green’s function
+     for the Helmholtz equation in three dimensions.” J. Math. Phys. 36.9 (1995): 5159–
+     5169.
+
+[18] Osipov, Andrei. “Evaluation of small elements of the eigenvectors of certain symmetric
+     tridiagonal matrices with high relative accuracy.” Appl. Comput. Harmon. A. 43.2
+     (2017): 173–211
+
+[19] Trefethen, N. Approximation Theory and Practice. SIAM, 2019
+
+[20] Trefethen, N. Spectral methods in MATLAB. SIAM, 2000
+
+[21] Vaessen, Jean-Pierre A., and M. van Beurden. “Accurate and efficient computation
+     of the modal Green’s function arising in the electric-field integral equations for a
+     body of revolution.” IEEE T. Antenn. Propag. 60.7 (2012): 3294–3304.
+
+[22] Wang, Peng and G. Xiao. “A Note on the Singularity Extraction Technique in
+     Solving Scattering Problems for Bodies of Revolution.” Asia Pacif. Microwave.
+     (2010): 2146–2148.
+
+[23] Young, P., S. Hao, and P.G. Martinsson. “A high-order Nystrom discretization
+     scheme for boundary integral equations defined on rotationally symmetric surfaces.”
+     J. Comput. Phys. 40.1 (2014): 4142–4159.
+
+
+
+
+                                            58
+

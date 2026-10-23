@@ -1,0 +1,1243 @@
+                                                     Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+
+                                                                   Contents lists available at ScienceDirect
+
+
+                             Journal of Quantitative Spectroscopy & Radiative Transfer
+                                                             journal homepage: www.elsevier.com/locate/jqsrt
+
+
+
+
+Transcending the Rayleigh Hypothesis with multipolar sources
+distributed across the topological skeleton of a scatterer
+Aristeidis G. Lamprianidis a,b,∗, Carsten Rockstuhl a,b,c, Ivan Fernandez-Corbaton c
+a
+  Institute of Theoretical Solid State Physics, Karlsruhe Institute of Technology, 76128, Karlsruhe, Germany
+b
+  Max Planck School of Photonics, Jena, 07745, Germany
+c
+  Institute of Nanotechnology, Karlsruhe Institute of Technology, Karlsruhe, 76021, Germany
+
+
+
+
+a r t i c l e             i n f o                           a b s t r a c t
+
+Article history:                                            There is an ever-growing need to study the optical response of complex photonic systems involving multi-
+Received 29 September 2022                                  scattering phenomena with strong near-ﬁeld interactions. Since fully numerical methods often imply high
+Revised 15 November 2022
+                                                            computational costs, semi-analytical methods are preferred. However, most semi-analytical methods are
+Accepted 3 December 2022
+                                                            commonly plagued by what is known as the problem of the Rayleigh Hypothesis: they typically use an-
+Available online 8 December 2022
+                                                            alytical representations of the scattered ﬁelds that are invalid in the near-ﬁeld region of the scatterer.
+Keywords:                                                   In this work, we present an alternative representation scheme for the scattered ﬁelds based on a distri-
+Rayleigh hypothesis                                         bution of multipolar sources across the topological skeleton of the scatterer. We demonstrate how such
+Scattering theory                                           a representation overcomes the problem of the Rayleigh Hypothesis for scatterers of arbitrary geometry.
+Topological skeleton                                        In that regard, our work enriches the available toolkit of semi-analytical methods in light-scattering by
+Discrete sources                                            pushing decisively against one of the fundamental limitations of the existing methods.
+Near-ﬁeld
+Multipolar representations                                                                                           © 2022 The Author(s). Published by Elsevier Ltd.
+                                                                  This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/)
+
+
+
+
+1. Introduction                                                                                 the scatterer) [2]. Since then, physicists and engineers have strug-
+                                                                                                gled to explicitly capitalize on the mathematical achievements
+    In 1907, Lord Rayleigh studied the diffraction of waves from                                and the state-of-the-art understanding of the problem. They also
+gratings [1]. His famous hypothesis back then was that the re-                                  have been working to develop alternative practical methods to
+ﬂected ﬁeld by the grating could be represented everywhere above                                semi-analytically (i.e., not purely numerically) solve wave scatter-
+the grating -even inside the region of the corrugations- as a su-                               ing problems that are not plagued with spurious effects related to
+perposition of propagating and evanescent plane waves, propagat-                                the problem of the Rayleigh Hypothesis, as has usually been the
+ing/decaying in discrete directions corresponding to the diffraction                            case with the existing conventional methods.
+orders. This hypothesis was used to enforce the interface condi-                                    Today, there is a growing need for the eﬃcient simulation
+tions at the surface of the grating to solve the diffraction prob-                              of complex photonic systems. Complex scattering phenomena
+lem. Since then, it has remained known in scientiﬁc history as the                              are prominent in diverse research ﬁelds related to optical sen-
+Rayleigh Hypothesis, and it has been imbued with a more gen-                                    sors [25,26], solar cells [27–30], optoelectronic devices such as
+eralized content that concerns the region of validity of analytical                             light emitting diodes [31], disordered media [31,32], metamate-
+representations of ﬁelds. Initially constituting a topic of scientiﬁc                           rials [33,34], etc. Novel semi-analytical methods are being de-
+dispute, the Rayleigh Hypothesis has been revisited multiple times                              veloped to eﬃciently simulate such complex photonic systems
+from a mathematical, physical, or engineering point of view. Today,                             [35–43]. Quite often, the fully-numerical simulation of such sys-
+more than a century later, it remains an active topic of scientiﬁc                              tems, which are frequently characterized by a disparity of the in-
+research [2–24].                                                                                volved optical length scales, can be expensive, if possible at all.
+    The ﬁrst major mathematical treatment of the problem of the                                 Semi-analytical methods usually attempt to ﬁll that gap. Their
+Rayleigh Hypothesis came several decades later when Millar high-                                primary advantage is an analytical representation of the ﬁelds
+lighted the critical role of the analytic properties of the ﬁelds                               across an extended region of space. This enables the eﬃcient semi-
+(i.e., related to their analytic continuation within the domain of                              analytical modeling of complex wave interactions in the simulated
+
+    ∗
+        Corresponding author.
+        E-mail address: aristeidis.lamprianidis@kit.edu (A.G. Lamprianidis).
+
+
+
+https://doi.org/10.1016/j.jqsrt.2022.108455
+0022-4073/© 2022 The Author(s). Published by Elsevier Ltd. This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/)
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                            Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+system, which helps to reduce the computational burden tremen-               thermore, we provide a numerical example with a comparison of
+dously. Therefore, it is evident that the problem of the Rayleigh            the method against the conventional representation, demonstrate
+Hypothesis, which is exactly related to the region of validity of the        the advantages of the method, and discuss some related practical
+analytical representations of the ﬁelds, plays a pivotal role in all         aspects. Finally, we discuss how our method can improve compu-
+such semi-analytical methods since it directly affects their major           tational strategies in multi-scattering phenomena.
+advantage as a method.
+    A year after the seminal work of Lord Rayleigh, Gustav Mie               2. Theoretical treatment of the scattering problem of the
+solved the canonical problem of light scattering by a sphere [44].           Rayleigh Hypothesis
+As a representation of the scattered ﬁeld, he employed a multi-
+polar series where the origin was the center of the sphere. That                 In this section, we will theoretically introduce the scattering
+constituted a natural representation for his case due to the geom-           problem of the Rayleigh Hypothesis. Afterwards, we brieﬂy re-
+etry of the scatterer. However, the paradigm of Mie’s representa-            view the state-of-the-art treatment of the problem. Finally, we
+tion still resonates today due to its strength. Today, we commonly           will approach it in our proposed way that helps to overcome the
+keep employing the same representation Mie used to treat scat-               fundamental limitations of the Rayleigh Hypothesis. In particular,
+terers of non-spherical geometry [45,46]. However, here comes the            we will theoretically introduce a representation of the scattered
+devil of the Rayleigh Hypothesis indoors; it is known that such a            ﬁelds based on multipolar sources distributed across the topologi-
+representation is guaranteed to be valid only outside a sphere that          cal skeleton of the scatterer. This particular distribution grants ac-
+circumscribes the scatterer.                                                 cess to the ﬁelds in the near-ﬁeld region of the scatterer, which
+    Nevertheless, representations that unlock the access to the              under conventional representation schemes is not the case.
+near-ﬁelds of the scatterers are essential for modeling multi-
+scattering phenomena involving scatterers placed in proximity, in-           2.1. Theoretical statement and discussion of the problem
+side that problematic near-ﬁeld region of each other. For example,
+modeling the electromagnetic coupling of nanoemitters such as                   Let us consider a surface S that may enclose the scatterer
+molecules/quantum dots with nanoantennas or modeling the elec-               embedded in free space (see Fig. 1). An extension to the case
+tromagnetic coupling of an array of tightly packed nanoparticles             of scatterers embedded in linear, isotropic, and homogeneous
+whose circumscribing spheres intersect with each other are fur-              media is trivial. By making use of a Stratton-Chu-type integral
+ther examples where semi-analytical modeling methods, employ-                [50,58,59] (see also Appendix A), we can represent the scattered
+ing Mie’s conventional representation, usually fail to address the           ﬁeld Esca (which we always consider being monochromatic) every-
+Rayleigh Hypothesis issue, which ends up posing as a fundamental             where in the physical domain, i.e., in the free space VSout outside
+challenge to the applicability of the method itself. Moreover, var-          the surface S, in the following way:
+ious semi-analytical methods exist for solving simpler scattering                           ↔                                      
+problems related to individual scatterers [47–50]. Enforcing cor-            Esca (r ) ≡     G ( r, r0 ) · nˆ (r0 ) × ∇ × Esca (r0 )
+                                                                                             S
+rectly, in some way (frequently with a point-matching technique),                                  ↔                               
+the boundary conditions at the interface of the scatterer plays a                          + ∇ × G ( r, r0 ) · n
+                                                                                                               ˆ (r0 ) × Esca (r0 ) d2 r0 ,      r ∈ VSout (1)
+central role in many of these methods. Hence, dealing with the
+problem of the Rayleigh Hypothesis, i.e., adopting representations                 ˆ (r0 ) is the normal unit vector of S pointing inside VSout and
+                                                                             where n
+                                                                             ↔
+for the ﬁelds whose region of validity includes the surface of the           G (r, r0 ) is the Dyadic Green’s Function (DGF) of the free space that
+scatterers, is, again, of fundamental importance when it comes to            gives the ﬁeld induced at point r from a unit point source placed at
+the point of the semi-analytical method being functional.                    r0 . Equation (1) constitutes a representation of the scattered ﬁeld
+    The effects of the Rayleigh Hypothesis on conventional repre-            as the collective emission product of a radiating electric and mag-
+sentations of the scattered ﬁelds have been explored. A plethora of          netic surface current density distributed across the surface S of the
+methods employing alternative representations, usually based on              scatterer.
+a scheme with a spatial distribution of discrete sources, has been                However, following Morse & Feshbach, the DGF can be ex-
+reported in the literature, including the Discrete Sources Method            panded in terms of the eigenmodes of the Helmholtz equation in
+(DSM), the Null Field Method with Discrete Sources (NFM-DS),                 free space [60]. This expansion offers alternative ways to represent
+the Multiple Multipole Method (MMM), the Method of Auxilliary                the scattered ﬁelds with analytical expansions into such eigen-
+Sources (MAS), the Global Polarizability Matrix Method (GPMM)                modes. The advantage of such representations is that they pro-
+[39,49,51–55]. Those alternative methods provided improved rep-              vide analytical access to the scattered ﬁelds into a big part of the
+resentation schemes that helped to model, with greater accuracy,             physical domain VSout , which is rather beneﬁcial when it comes
+the scattering from particles with extreme geometries in practice.           to the analytical modeling of complex light-matter interactions. At
+They had their respective limitations, but, arguably, their most im-         the core of the Rayleigh Hypothesis is this region of validity of
+portant problem was the lack of much evidence, maybe apart from              such analytical representations of the scattered ﬁelds. Dealing with
+intuition or some empirical rules [55], for the optimal placement of         the Rayleigh Hypothesis problematic practically means pushing the
+the discrete sources representing the scattered ﬁelds from a parti-          boundaries of the region of validity of such representations to in-
+cle of arbitrary geometry.                                                   clude the whole physical domain VSout .
+    In this work, we demonstrate that the distribution of multipo-                Let us further discuss the physics involved to elucidate the
+lar sources across the topological skeleton of a scatterer constitutes       Rayleigh Hypothesis problematic better. There are eleven coordi-
+a representation of the scatterer’s ﬁeld that transcends the prob-           nate systems under which the monochromatic scalar Helmholtz
+lem of the Rayleigh Hypothesis, i.e., it can provide a valid repre-          equation in three dimensions is separable, with two introduced
+sentation of the ﬁelds everywhere outside the scatterer. The article         separation constants related to a couple of commuting symme-
+is organized as follows: We begin with the theoretical statement             try operators in the enveloping algebra of the Helmholtz operator
+and discussion of the problem of the Rayleigh Hypothesis. Then,              for each such coordinate system [60,61]. The three most common
+we highlight the important aspects of the analytic properties of             out of the eleven coordinate systems are the Cartesian, cylindri-
+the ﬁelds before we introduce our proposed representation based              cal, and spherical. Once employed to separate the homogeneous
+on a distribution of sources across the topological skeleton of the          wave equation, they give its Cartesian, cylindrical, and spherical
+scatterer, which constitutes a descriptor of its shape [56,57]. Fur-         eigenmodes, which are the plane, cylindrical, and spherical waves,
+
+                                                                         2
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                                            Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+
+
+Fig. 1. The regions of validity of analytical representations of the scattered ﬁelds in terms of series of a) plane waves, b) cylindrical waves, and c) spherical waves. The
+scatterer is denoted with a grey color (bounded by surface S). With brown color, we denote the region inside the scatterer that encloses all the singularities of the analytic
+continuation of the scattered ﬁeld inside the scatterer (bounded by surface S ). With green color, we denote the part of the physical domain where the representation is
+valid. The red color indicates the part of the physical domain where the representation is invalid. The domains of validity are bounded by a planar surface  (a), or
+                                                                                                                                                                     cylindrical
+surface (b), or spherical surface (c), that is indicated by the dashed lines above and is tangential to the singular surface S , and is deﬁned as ξ (3) = max ξs(3) (see text).
+Representations based on expansions with respect to translated/rotated coordinate systems generally have an altered region of validity. (For interpretation of the references
+to colour in this ﬁgure legend, the reader is referred to the web version of this article.).
+
+
+
+respectively. For those three cases, the corresponding commuting                           sponding scalar ones (see Eq. 13.1.6 in [60]). Let us note that the
+symmetry operators can be (Px , Py ), (Pz , Jz ), and (J2 , Jz ), respec-                  eigenvalues ξ1 , ξ2 may not be discrete and, in that case, the sum-
+tively, with P being the linear momentum operator and J being                              mation will be an integral over such continuous eigenvalue. For ex-
+the total angular momentum operator. If (ξ (1 ) , ξ (2 ) , ξ (3 ) ) are the                ample, such is the case of the eigenvalues of the projection of the
+three coordinates of our coordinate system, the two commuting                              linear momentum operator P on some axis. Note, also, that there
+operators will be associated with two of those coordinates, let’s                          is always a fourth eigenvalue, the wavenumber of the medium,
+say with ξ (1 ) , ξ (2 ) (see p.829 of [60]). For example, in the Carte-                   k, corresponding to the operator P2 . However, we suppress this
+sian coordinate system (x, y, z ) the coordinates (x, y ) are associated                   eigenvalue for brevity reasons since it is ﬁxed as long as we are
+with the commuting symmetry operators (Px , Py ), whereas in the                           considering monochromatic ﬁelds. Speciﬁc expressions of such ex-
+cylindrical coordinate system (ρ , φ , z) the coordinates (φ , z) are as-                  pansions of the DGF in the ξ -eigenmode series are presented in
+sociated with the commuting symmetry operators (Pz , Jz ), and in                          Appendix B.
+the spherical coordinate system (r, θ , φ ) the coordinates (θ , φ ) are                       The problem of the Rayleigh Hypothesis becomes clear now.
+associated with the commuting symmetry operators (J2 , Jz ).                               Assuming that the surface S of our scatterer is bounded by the
+    For our purposes, the important thing to notice here is that                           two planes z = min{z0 }, z = max{z0 }, or by the cylindrical surface
+due to the point singularity at r = r0 , the expansion of the DGF in                       ρ = max{ρ0 }, or by the spherical surface r = max{r0 }, then, in view
+terms of such eigenmodes becomes discontinuous across the sur-                             of Eqs. (1), (2), we can see that, as long as we pick a single branch
+face that is deﬁned by ﬁxing the third coordinate ξ (3 ) , i.e., the one                   of the above expansion of the DGF, a representation of the scat-
+that is not associated with the two commuting symmetry oper-                               tered ﬁeld in terms of series of plane waves guarantees access
+ators, to that of the respective coordinate of the position of the                         to the ﬁelds in the regions z > max{z0 } (or z < min{z0 }). In con-
+point source ξ0(3 ) . So, the representation of the DGF in terms of the                    trast, a representation of the scattered ﬁeld in terms of a series
+eigenmodes of the homogeneous wave equation associated with                                of cylindrical waves (with an origin corresponding to that of the
+the considered coordinate system will be discontinuous across the                          coordinate system) guarantees access to the ﬁelds in the region
+surface ξ (3 ) = ξ0(3 ) (see Eq. 7.2.63 in [60]) and will take different                   ρ > max{ρ0 } (i.e., outside the inﬁnite cylinder that circumscribes
+forms for the two regions, ξ (3 ) < ξ0(3 ) and ξ (3 ) > ξ0(3 ) , so that the               the scatterer). Finally, a representation of the scattered ﬁeld in
+necessary condition for the regularity of the ﬁelds in all space                           terms of a series of spherical waves (again, with and origin cor-
+apart from r = r0 , plus the radiation boundary conditions at inﬁn-                        responding to that of the coordinate system) guarantees access to
+ity, are respected. Hence, we can expand the DGF in converging                             the ﬁelds in the region r > max{r0 } (i.e., outside the sphere that
+series of such plane, cylindrical, or spherical waves, although the                        circumscribes the scatterer). Hence, these representations are only
+convergence becomes poor due to the point singularity once we                              valid inside a part V˜Sout of the physical domain VSout . The remain-
+go close to the ξ (3 ) = ξ0(3 ) surface. Such expansion will have the                      ing part of the physical domain, VSout \V˜Sout , corresponds to a “re-
+following branch-form:                                                                     stricted space” where the validity of our representation of the scat-
+                                                                                           tered ﬁeld is not guaranteed. Consequently, a representation of the
+                ⎧           ↔−
+                ⎪
+                ⎨           ξG
+                                 α ,ξ1 ξ2 (r, r0 ),   ξ (3) < ξ0(3)                        scattered ﬁeld in terms of plane/cylindrical/spherical waves consti-
+↔          ξ                                                                               tutes a natural choice for the case of planar/cylindrical/spherical-
+                 α ,ξ1 ξ2
+G ( r, r0 ) ≡               ↔+                                                   (2)       like scatterers, respectively, in the sense that it allows for a valid
+                ⎪
+                ⎩           ξG                        ξ (3) > ξ0(3)
+                                 α ,ξ1 ξ2 (r, r0 ),                                        representation of the scattered ﬁelds in the biggest part of the em-
+                 α ,ξ1 ξ2
+                                                                                           bedding medium.
+where we use the symbol ξ that takes the values (p, c, s) in order
+to refer to representations of the DGF in terms of expansions in                           2.2. The role of the analytic properties of the scattered ﬁelds
+plane, cylindrical, and spherical waves respectively. The expansion
+above involves a summation over the three eigenvalues with the                                 Importantly, the analytic properties of the scattered ﬁelds have
+two of them being ξ1 , ξ2 , i.e., the two eigenvalues that correspond                      been at the core of the discussion involved around the Rayleigh
+to the two commuting symmetry operators of the ξ -coordinate                               Hypothesis problematic.
+system and the third one, α , accounting for the vectorial nature                              First of all, let us highlight that it is rather frequently the case
+of the eigenmodes, i.e., referring to the TE, TM modes where the                           that a series representation of the scattered ﬁeld in terms of such
+electric (magnetic) ﬁeld has no component along the vector that                            ξ -eigenmodes that we described in the previous subsection pro-
+was used to construct the vectorial eigenmodes from the corre-                             vides access to some part of that “restricted volume” VSout \V˜Sout .
+
+                                                                                       3
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                             Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+This implies that the above-mentioned boundaries are generally                 this line, recently, there have been several attempts to circum-
+not the “hard boundaries” of the region of validity of such series             vent the Rayleigh Hypothesis problematic by alternative round-
+representations. It has been mathematically shown that the po-                 about ways that involve an interplay of different representations
+sition of the “hard boundaries” is related to the analytic proper-             of the scattered ﬁelds, i.e., employing expansions into eigen-waves
+ties of the scattered ﬁeld [10]. Speciﬁcally, Kyurkchan et al. note            with respect to appropriately translated/rotated coordinate sys-
+in [9,10] the following: 1) The scattered ﬁeld, being a solution of            tems. Speciﬁcally, in [62–64], an interplay between representa-
+the Helmholtz equation, hence a ramifying analytic function, has a             tions in terms of spherical and plane waves is used to access the
+unique analytic continuation inside the non-physical domain up to              ﬁelds inside the circumscribing sphere of the scatterers. In that
+a convex envelope inside S containing the singularities of the an-             case, modeling their coupling to planar interfaces or neighboring
+alytic continuation. 2) Such singularities of the analytic continua-           scatterers in close proximity becomes feasible. That work demon-
+tion of the scattered ﬁeld inside S always exist since the scattered           strated that a plane wave representation of the scattered ﬁelds
+ﬁeld is an analytic function that vanishes at inﬁnity according to             could unlock access to an arbitrarily oriented half-space tangen-
+the radiation condition. 3) The position of the singularities inside           tial to the scatterer. Furthermore, in [65], an interplay between
+S depends on the geometry of the surface S and on the position                 representations of the scattered ﬁeld in terms of spherical waves
+of potential singularities of the excitation source, which appear              with displaced origins was employed to move the spherical bound-
+as image-singularities of the analytic continuation of the scattered           aries of the regions of validity of the representations arbitrarily.
+ﬁeld inside the volume of the scatterer. Such image-singularities              That allows for the solution of the scattering problem of a dimer
+may appear from the presence of singularities inside neighboring               of disks with high aspect ratios placed at closed proximity. Such
+scatterers as well. This can render the task of locating the presence          approaches involve analytical transformations among the different
+of singularities rather cumbersome and, most importantly, depen-               representations employed to solve the scattering problem, and this,
+dent on the actual scattering scenario in which the individual scat-           although analytically relatively trivial, numerically may be chal-
+terer gets involved.                                                           lenging [64]. In any case, such approaches to the problem of the
+    Two important concluding points have been highlighted by                   Rayleigh Hypothesis avoid dealing with the core of the problem
+Kyurkchan et al. regarding the Rayleigh Hypothesis under the                   since they maintain problematic representations of the scattered
+prism of the analytic continuation properties of the scattered ﬁelds           ﬁelds that are not valid everywhere needed in the physical domain.
+[9,10].                                                                        Arguably, such an interplay between different ﬁeld representations
+    The ﬁrst point is that a series representation of the scattered            to access the ﬁelds into different sub-regions of the physical do-
+ﬁeld in terms of ξ -eigenmodes converges only in the region ξ (3 ) >           main VSout (which allows for the proper treatment of different parts
+max ξs(3 ) , where ξs(3 ) refers to the ξ (3 ) coordinate of the singu-        of the scattering problem) increases the complexity of the problem
+                                                                               and may lead to unnecessary computational overhead also.
+larities inside S. This is, in general, a less strict condition compared
+                                                                                   The second highlighted point is that an alternative integral rep-
+to the one that we had initially since for a smooth surface S we
+                                                                               resentation of the scattered ﬁeld in terms of radiation emanating
+have that max ξs(3 ) < max ξ0(3 ) . Actually, one of the ﬁrst treat-           from distributed current sources across a surface S exists. Such
+ments of the original Rayleigh Hypothesis issue showed, by mak-                representation provides full access to the ﬁelds in the entire phys-
+ing use of conformal mapping transformations to study the an-                  ical domain VSout , as long as the support of the currents, i.e., sur-
+alytic continuation properties of the ﬁelds, that the ﬁeld that is             face S , circumscribes all the singularities of the analytic continu-
+diffracted by a sinusoidal grating with proﬁle y = bcos(kx ), can be           ation of the scattered ﬁeld, and gets circumscribed by the surface
+represented everywhere in the physical domain -even inside the                 of the scatterer, S, too. In Appendix A, we show how a current dis-
+area of the corrugations- as a series of plane waves, only under               tribution over such a more compact (with which, in this work, we
+the condition of kb < 0.448. Satisfying this condition corresponds             mean more compressed/economical) support of currents, S , than
+to the case where all the singularities of the analytic continua-              the surface S where originally the current sources are distributed
+tion of the ﬁelds are located below the plane y = −b [2,5,10]. Re-             in the representation of Eq. (1), can be used to represent with va-
+cently, it has been demonstrated with numerical simulations that,              lidity the scattered ﬁeld everywhere inside the physical domain. It
+for the case of spheroids, an expansion of the scattered ﬁeld in               has been numerically demonstrated in several cases that the semi-
+terms of a series of spherical waves emanating from the origin of              analytical methods on scattering problems, which adopt such an
+the scatterer is valid only outside the sphere circumscribing the              integral representation of the scattered ﬁeld, have a stable perfor-
+two foci of the spheroid, instead of the whole spheroid [23,24].               mance only when the auxiliary radiating current sources are dis-
+And this is because the foci of the ellipse coincide with the sin-             tributed over such a closed contour that circumscribes all the sin-
+gularities of the analytic continuation of the ﬁelds inside such a             gularities of the analytic continuation of the ﬁelds inside the non-
+scatterer, as predicted by the above theory [9,10]. Let us also note           physical domain [10,66]. An algebraic theoretical framework that
+here, though, another important thing that those numerical simu-               locates a priori the position of the shape-related singularities in-
+lations revealed. When such series representations of the scattered            side a scatterer of arbitrary geometry has been developed [9,10].
+ﬁeld in ξ -eigenmodes ﬁnally fail to represent the ﬁelds with va-              Computational methods such as MAS or MMM adopt such a repre-
+lidity, they usually fail blatantly. The errors inside this “restricted        sentation scheme for the scattered ﬁeld as the radiation emanating
+volume” become orders of magnitude larger than the actual ﬁelds                from distributed current sources over a surface S inside the scat-
+because there the series of the representation diverges due to the             terer [55,67,68]. Initially, a substantial problem with these methods
+presence of the singularities [23,24]. This ﬁrst point, highlighted by         was the optimal placement of these auxiliary sources inside the
+Kyurkchan et al., sheds light on the case of the Rayleigh Hypoth-              scatterer. The analytic properties of the continuation of the ﬁelds
+esis that plagues representations of the scattered ﬁeld based on a             inside the scatterer provided signiﬁcant guidance in that regard.
+series of plane waves or a series of localized cylindrical/spherical           However, one could claim that, in practice, the scientiﬁc commu-
+waves (with ﬁxed origin).                                                      nity has barely capitalized on this analysis so far, probably due to
+    In Fig. 2, we illustrate the regions of validity of such represen-         the mathematical complexity of the task of locating the singulari-
+tations of the scattered ﬁeld for the three cases. It is important             ties of the analytic continuation of the ﬁelds in the case of an ar-
+to note that such analytical expansions of the ﬁelds with respect              bitrary scattering problem. As we mentioned already, apart from
+to rotated/translated coordinate systems generally change the re-              the standard geometry-related singularities, extra image singulari-
+gions of validity of the representations of the scattered ﬁeld. Along          ties related to the ﬁeld exciting the scatterer may also exist. This
+
+                                                                           4
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                                              Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+
+
+Fig. 2. Representations based on the topological skeleton of the scatterer: a) Illustration of the geometry of the problem in the 2D case, with the blue line being the outer
+surface of the scatterer S and with the red line being the topological skeleton of the scatterer  where the multipolar sources of the proposed representation of the scattered
+ﬁeld are placed. b) The effect of the discretization of the topological skeleton of a prolate spheroid on the region of validity of the representation (green region). The cases
+of 1,2,3, and 6 origins of multipolar expansions (red stars) compared to the full topological skeleton, are illustrated. (For interpretation of the references to colour in this
+ﬁgure legend, the reader is referred to the web version of this article.)
+
+
+
+would imply the need for varying representation schemes adapted                            domain VSout :
+each time to the scattering scenario that the scatterer gets involved
+                                                                                                       ξ               ↔+                                                     
+                                                                                           Esca (r ) ≡                  ξG                                  ˆ × ∇ × Esca (r0 )
+                                                                                                                             α ,ξ1 ξ2 (r − rσ , r0 − rσ ) · n
+in, which constitutes an undesired complication.
+    In what follows, we provide a general solution for the repre-                                          α ,ξ1 ξ2 S
+sentation of the scattered ﬁelds that provides a path to overcome                                                       ↔+                                           
+the problem of the Rayleigh Hypothesis while transcending such                                       +∇ × ξ Gα ,ξ1 ξ2 (r − rσ , r0 − rσ ) · nˆ × Esca (r0 ) d2 r0
+considerations of the analytic properties of the ﬁelds. Importantly,                                    
+                                                                                                             ξB               ξ (3 )
+                                                                                                                α ,ξ1 ξ2 (r0 ) Fα ,ξ ξ (r − rσ (r0 ))d r0 ,
+                                                                                                                                                      2
+our method shall provide an all-around representation that can be                                  =                                                                                 (5)
+                                                                                                                                              1 2
+employed to represent the ﬁelds radiated by a scatterer of arbitrary                                        α ,ξ1 ξ2 S
+geometry, being involved in an arbitrary scattering scenario.                                for r ∈ VSout ,
+                                                                                           where ξ Bα ,ξ1 ξ2 (r0 ) are some complex amplitude coeﬃcients that
+2.3. Introduction of the representation in terms of multipolar sources
+                                                                                           are to be calculated according to the formula above, and as
+distributed across the topological skeleton of the scatterer                               ξ F (3 )
+                                                                                              α ,ξ ξ (r − rσ (r0 )) we denoted the spatial representation of ei-
+                                                                                                 1 2
+
+    We need to take just a couple of small steps forward to tweak                          ther of the radiating Vector Cylindrical Harmonics (VCH), (ξ = c),
+the integral representation of the scattered ﬁeld already given by                         of Vector Spherical Harmonics (VSH), (ξ = s), with origin at r =
+Eqs. (1), (2) and introduce a representation that is valid inside the                      rσ (r0 ). Note that in the case of 2D scatterers, the surface integral
+whole physical domain VSout . Such a representation will be tailored                       above becomes a contour integral (see Appendix C for explicit ex-
+to the arbitrary shape of the particular scatterer. It will provide a                      pressions for the 2D and 3D cases). We ended up with a represen-
+valid representation for any scattering scenario involving the par-                        tation scheme of the scattered ﬁeld in terms of a distribution of
+ticular scatterer while transcending the need for considerations re-                       multipolar sources over a closed surface inside the scatterer. Let us
+lated to the analytic properties of the ﬁelds.                                             highlight that the position of each such elementary source is de-
+    The ﬁrst step is to consider the following change of reference                         termined according to Eq. (4) relevant to the position of a point
+frame for the DGF, which consists of a shift of the origin of the                          r0 on the surface S of the scatterer (see Fig. 2a), and that its am-
+multipolar sources by a displacement rσ (r0 ), which depends on                            plitude ξ Bα ,ξ1 ξ2 (r0 ) is also directly speciﬁed by the values of the
+each r0 point of the surface of the object:                                                tangential electric and magnetic scattered ﬁelds at the same point
+                                                                                           r0 on the surface S of the scatterer (see Eqs. (C.2) and (C.6)). How-
+↔             ↔
+G (r, r0 ) = G (r − rσ (r0 ), r0 − rσ (r0 )),                                    (3)       ever, even though we assign them such speciﬁc values here, it is
+                                                                                           important to note that those amplitudes are generally not unique
+where:                                                                                     (see Appendix A).
+                                                                                               In this way, we have achieved a representation of the scattered
+                 ˆ ( r0 )R ( r0 )σ ( r0 ),
+rσ ( r0 ) = r0 − n                                                               (4)
+                                                                                           ﬁeld that is valid everywhere inside the physical domain VSout . And
+with R(r0 ) being the radius of the largest circle (sphere) that can                       we achieved it by picking a representation
+                                                                                                                                                for
+                                                                                                                                                    the individual ra-
+be inscribed inside S, without intersecting it, tangentially to point                      diation of each surface current n      ˆ × Esca (r0 ) , nˆ × ∇ × Esca (r0 ) at
+r0 , and σ (r0 ) is some function that takes values within the range                       each point r0 that is valid everywhere in VSout . And we achieved
+[0,1] (see Fig. 2a). Then, by introducing such a change of reference                       this by placing the center of the expansion of the DGF, which acts
+frame and using, also, exclusively the second branch of the expan-                         on those particular surface currents, somewhere on top of a lin-
+sion of the DGF of Eq. (2) in terms of either cylindrical waves (for                       ear segment inside the scatterer (see the green linear segment in
+2D scatterers, translationally invariant along the z-axis) or spheri-                      Fig. 2a) that is the locus of the centers of all circles (spheres in the
+cal waves (for 3D scatterers), we get the following representation                         3D case) that are tangent on S at r0 , and that do not intersect S at
+of the scattered ﬁeld that is valid everywhere inside the physical                         any other point. In this case, the expansion of the second branch
+
+                                                                                       5
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                               Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+of the employed DGF in Eq. (2)is valid everywhere in |r − rσ | >                On the other hand, by placing the multipolar sources on the topo-
+|r0 − rσ |, and, hence, everywhere in VSout . By hiding in this way,            logical skeleton  , we also managed to move the singularities of
+at the interior of the scatterer, the surfaces where the branch of              the representation of the scattered ﬁeld as far away from the sur-
+Eq. (2) lies for each individual surface current, |r − rσ | = |r0 − rσ |        face of the scatterer S as possible. In that sense, this is the opti-
+(see the yellow dashed circles in Fig. 2a), we get a representation             mal placement of the distribution of the sources among all cases
+of Esca (r ) that is valid everywhere in VSout . If the representation of       of different σ (r0 ), guaranteeing better convergent properties of the
+the radiation of each surface current is valid everywhere in VSout ,            near-ﬁelds. However, as it can be seen in Fig. 2a, the topologi-
+then so does the collective radiation emanating from all those sur-             cal skeleton  touches the surface of the scatterer S at its sharp
+face currents, i.e., so does the representation that we use for the             edges; such points always host singularities. This is not the case
+scattered ﬁeld in Eq. (5).                                                      for a smooth surface S (which, in this work, we generally consider
+    Actually, Eq. (5) corresponds to a family of representations of             it to be).
+the scattered ﬁeld. That is because to each function σ (r0 ) cor-                   Importantly, let us note that not all parts of the topological
+responds a different representation with multipolar sources dis-                skeleton are equally signiﬁcant. On the one hand, signiﬁcant small
+tributed over different surfaces inside the scatterer. In the limit-            parts can be responsible for the radiation of a big part of the sur-
+ing case that σ (r0 ) = 0, ∀ r0 , we have the sources distributed ex-           face currents. Take, for example, a sphere whose topological skele-
+actly across the surface of the scatterer S. This case corresponds to           ton is a single point at its center. That point can host the origin
+a representation equivalent to the representation used in classical             of a multipolar series that validly represents the ﬁelds all over the
+surface integral methods [69]. The disadvantage of such an integral             physical domain VSout . On the other hand, it is also possible that
+representation is that the kernel has singularities located across              large parts of the topological skeleton correspond to only a mi-
+the surface S. This results in a poor convergence of the ﬁelds’ rep-            nor part of the radiating surface currents. In such a case, we could
+resentation when the observation point r comes close to S, i.e.,                “prune” such insigniﬁcant parts of the topological skeleton to at-
+in the vicinity of the scatterer. However, we can push the singu-               tain a more compact representation of the ﬁelds. This comes at
+larities of the kernel further inside the scatterer by letting σ (r0 )          the cost of sacriﬁcing the guaranteed access to a valid representa-
+take non-zero values. Speciﬁcally, taking the other limiting case of            tion of the ﬁelds at a small enough region of the physical domain
+σ (r0 ) = 1, ∀ r0 , we end up with a representation that is based on            in the vicinity of the scatterer.
+multipolar sources distributed across the surface  , which is de-                  Equation (5) describes an inﬁnite-dimensional representation of
+ﬁned as: r (r0 ) = rσ (r0 )|σ (r0 )=1, ∀ r0 . This zero-volume-enclosing       the scattered ﬁelds that allows us to transcend the problem of the
+surface,  , is by deﬁnition the topological skeleton of the scatterer          Rayleigh Hypothesis. However, for practical purposes, we need to
+(see Fig. 2a).                                                                  render that representation ﬁnite-dimensional. This means that the
+    The topological skeleton (also known as the medial axis) of an              integral in Eq. (5) should be replaced by a ﬁnite sum. This implies
+object is deﬁned as the locus of the centers of circles (spheres in             the discretization of the topological skeleton  and its substitution
+3D) that are tangent to its outer surface at two or more points,                by a set of N points that act as centers of multipolar expansions for
+where all such circles (spheres in 3D) are contained inside the ob-             the ﬁeld that is radiated by the surface currents distributed over
+ject [57]. It was initially introduced by Blum in 1967 as a tool for            a surface Si , that is part of S = N   i=1 Si . Speciﬁcally, for a ﬁnite-
+biological shape recognition [56]. The medial axis, together with               dimensional representation of the scattered ﬁeld with multipolar
+the associated radius function of the maximally inscribed circles               sources distributed over the discretized topological skeleton, we
+(spheres in 3D), which we denote as R(r0 ), is called the medial                can write:
+axis transform (MAT) of the object. The MAT is a complete shape                                   N 
+                                                                                                                   ↔+                                                    
+                                                                                           ξ                       ξG
+descriptor, meaning it can be used to reconstruct the shape of the              Esca (r ) ≡                                                            ˆ × ∇ × Esca (r0 )
+                                                                                                                        α ,ξ1 ξ2 (r − ri , r0 − ri ) · n
+original object. So, in that sense, it constitutes a compressed way                            α ,ξ1 ξ2 i=1 Si
+to encode the shape of the object. Apart from medical imaging                                             ↔+                                               
+applications, the topological skeleton has found a wide variety of                             +∇ × ξ Gα ,ξ1 ξ2 (r − ri , r0 − ri ) · n
+                                                                                                                                      ˆ × Esca (r0 ) d2 r0
+applications in ﬁelds such as computer graphics, animation, visu-
+                                                                                                 
+                                                                                                  N
+alization, digital inspection, computer design, pattern recognition,                                          ξB              ξ (3 )
+                                                                                        =                          α ,ξ1 ξ2 ,i Fα ,ξ1 ξ2 (r − ri ),
+robotics, collision detection, etc., where a compact shape represen-                           α ,ξ1 ξ2 i=1
+tation supporting shape analysis and synthesis is important [57].
+It is a quite mature ﬁeld of research, and several methods exist to
+                                                                                               for     |r − ri | > Ri , ∀ i                                             (6)
+calculate the topological skeleton of a given object, with Voronoi              with ξ B α ,ξ1 ξ2 ,i being some complex amplitudes. See Appendix C for
+diagrams usually playing a central role in that regard [70–72].                 explicit expressions for the 2D and 3D cases.
+    From the physical point of view, on the one hand, we can claim                  The above expression is only valid outside the union of circles
+that the introduced topological-skeleton-based representation of                (spheres in 3D) that are centered at r = ri and have a radius of Ri
+the ﬁelds constitutes an optimal representation since it provides               that is large enough to contain inside each circle (sphere in 3D)
+the locus of the most compact support of multipolar sources able                the surface current sources that are distributed over the surface Si
+to overcome the problem of the Rayleigh Hypothesis for an arbi-                 (highlighted with light blue color in Fig. 2b) that is associated with
+trary scattering scenario involving the considered scatterer. Let us            the ith center of multipolar expansion of the discretized topolog-
+highlight that the topological skeleton does not necessarily pass               ical skeleton. In Fig. 2b, we illustrate the effect of discretization
+through the singularities of the analytic continuation of the scat-             of the topological skeleton of a prolate spheroid on the region of
+tered ﬁelds, yet it provides a representation of the scattered ﬁeld             validity of the representation of the scattered ﬁelds. By increas-
+that is valid everywhere in VSout (see Eq. (5) above). As we demon-             ing the number of points of expansion employed, i.e., by increas-
+strate in Appendix A, if we would assume the a priori knowledge                 ing the dimensionality of the representation, we unlock access to
+of the analytic properties of the scattered ﬁelds, then the most op-            the near-ﬁelds closer and closer to the surface of the scatterer S.
+timal and compact representation that does not suffer from the                  For example, already with six centers of multipolar expansion, we
+problem of the Rayleigh Hypothesis, would, instead, be the one                  can see that we have reduced the problematic near-ﬁeld region
+based on a distribution of multipolar sources across the topological            (with red color in Fig. 2b) rather signiﬁcantly. The full topologi-
+skeleton of the surface S , inside S, that encloses all the singular-          cal skeleton of a prolate spheroid of semi-minor axis a and semi-
+ities of the analytic continuation of the ﬁelds inside the scatterer.           major axis b (along z) is a linear segment connecting the points
+
+                                                                            6
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                                Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+(x, y, z ) = (0, 0, ±(b2 − a2 )/b). Let us note that those two points are       tations that we compare. For this, we establish the following loga-
+not the foci of the spheroid, which are singular points of the ana-             rithmic relative error metric:
+lytic continuation of the scattered ﬁelds inside a prolate spheroid
+                                                                                               ⎡                                     ⎤
+                                                                                                                                       
+                                                                                                    analytical
+                                                                                                  Esca        (r ) − Enumerical
+                                                                                                                       sca       ( r ) 
+[9,10,23,24].
+                                                                                E (r ) = log10 ⎣                                       ⎦.                     (7)
+    We want to emphasize three things. First, the surface bound-                                           Enumerical
+                                                                                                               sca     ( r )
+ing the union of spheres deﬁned by |r − ri | = Ri does not consti-
+tute a hard boundary for the region of validity of the representa-                  First, we consider the conventional representation of the scat-
+tion of the scattered ﬁelds. The hard boundary is expected to be                tered ﬁeld based on a single center of multipolar expansion at
+the surface bounding a union of spheres deﬁned by |r − ri | = Ri .             r = 0. Speciﬁcally, we use Eq. (C.8) to get the amplitudes of the
+Here, Ri ≤ Ri . Ri shall be the radius of the smallest sphere that en-        representation of the scattered ﬁeld in terms of a series of ra-
+closes all the singularities of the analytic continuation of the ﬁelds          diating VSHs centered at r = 0 (magenta star in Fig. 3b). As dis-
+that are radiated by the surface current sources distributed over               cussed already, such a representation of the ﬁelds is expected to
+the surface Si .                                                                be valid outside the minimal sphere that circumscribes the scat-
+    Second, let us note that the region of validity of the ﬁnite-               terer (r > max{r0 }). We use the numerically calculated amplitudes
+dimensional representation of the scattered ﬁelds that we intro-                of the series expansion of the ﬁelds to reconstruct them analyt-
+duced is not unique since the amplitudes ξ Bα ,ξ1 ξ2 ,i are not unique.         ically by making use of Eq. (C.7) and calculate the log. relative
+Speciﬁcally, an arbitrary and non-optimal assignment of the ra-                 error E (r ) by comparing them against the numerical results. In
+diating surface currents to the N multipolar centers of expansion               Fig. 3b, we show color plots of E (r ) for increasing multipolar or-
+(which, let us consider ﬁxed here), may still lead, on the one hand,            der of truncation of the inﬁnite series (νmax ). The dashed magenta
+to multipolar amplitudes that can represent the far-ﬁeld but, on                line denotes the spherical shell of r = max{r0 }, inside of which the
+the other hand, may obstruct the access to the near-ﬁelds.                      Rayleigh Hypothesis is expected to get violated. Indeed, we ob-
+    Finally, let us note that the maximum multipolar order of the               serve that, for νmax = 10, we barely have any errors recorded in
+sources placed at r = ri needed to accurately represent the ﬁelds               the dark blue region outside of the magenta sphere. Actually, the
+emanating from the corresponding radiating surface currents dis-                errors are small, even a bit inside that sphere. As we discussed
+tributed over Si shall depend on the radius Ri . Points of the topo-            already, the hard boundary of validity of such a representation is
+logical skeleton placed at a large optical distance from the surface            not the magenta sphere but a sphere of a generally smaller radius
+of the scatterer S generally require a larger number of multipoles              that circumscribes all the singularities of the analytic continuation
+for their expansions compared to points closer to S. We will dis-               of the scattered ﬁeld inside the region of the scatterer. It is im-
+cuss the effects of the multipolar truncations in further detail in             portant to observe that by increasing νmax , on the one hand, we
+the following section.                                                          achieve better and better convergence of the series representation
+                                                                                of the ﬁelds closer and closer to that spherical shell enclosing the
+3. Numerical demonstration of the topological skeleton                          singularities. But, on the other hand, we get a worse and worse di-
+method                                                                          vergence of the series representation of the ﬁelds in the physical
+                                                                                domain contained inside the spherical shell that encloses the sin-
+    In this section, we demonstrate the performance of the method               gularities. Such divergence of the ﬁelds has already been observed
+of the topological skeleton numerically. We explore how it deals                in References [23,24]. Here, whereas, for νmax = 1, we observe a
+with the problem of the Rayleigh Hypothesis and how it provides                 relative error of an order of magnitude larger than the norm of
+a valid representation of the near-ﬁeld of a scatterer.                         the scattered near-ﬁeld, for νmax = 10, we observe a relative error
+    In our indicative example, we use as a scatterer an axially sym-            of twelve orders of magnitude larger than the norm of the scat-
+metric object with the complex shape of a seahorse. In Fig. 3, the              tered near-ﬁeld.
+white-shaded region indicates the cross-section of such a scatterer                 Such large errors may at ﬁrst suggest that the existing semi-
+along a meridian plane. We consider the scatterer to be circum-                 analytical method of multiple light scattering, based on such con-
+scribed by a sphere of radius half the wavelength of light in free              ventional multipolar representations of the ﬁelds in terms of lo-
+space (λ). The scatterer is embedded in free space and made of                  calized series of VSHs, would always become useless for model-
+an isotropic, non-magnetic material with a refractive index of n =              ing the near-ﬁeld coupling between closely placed scatterers. In
+3.477. We consider the excitation of the scatterer by a monochro-               practice, this is not strictly the case, however. In Ref. [24], it was
+matic, TE-polarized regular VSH of angular momentum along the                   shown, with counterexamples featuring near-ﬁeld interactions be-
+z-axis, μ = 0, and multipolar order, ν = 2 [see Eq. (B.10) for its              tween dimers of prolate spheroids, that suﬃciently convergent re-
+deﬁnition]. We perform a full-wave numerical simulation with a                  sults can be obtained in unexpected near-ﬁeld regions when a very
+ﬁnite element solver JCM-suite [73] to record the electromagnetic               large number (40) of multipolar contributions is considered (in-
+response of the scatterer under such excitation. By exploiting the              creasing the dimensionality of the problem dramatically, though).
+axial symmetry of both the geometry and the excitation, we per-                 Eventually, this additionally requires that the calculations are per-
+formed the simulations in two dimensions, and we were able to                   formed with quadruple-precision arithmetic to account for the in-
+reach an accuracy of the recorded near-ﬁelds up to at least the                 teractions between multipoles of high order properly. Those re-
+fourth signiﬁcant digit. We used ﬁnite elements of size λ/50 and                sults seem to suggest that the problem of the Rayleigh Hypothe-
+polynomial order 10. We recorded the scattered ﬁeld within the                  sis within the context of multi-scattering calculations is not intrin-
+near-ﬁeld zone, inside a sphere of radius 0.65λ containing the scat-            sic, i.e., associated with the inherently problematic analytic proper-
+terer. The norm of the scattered ﬁeld, |Esca (r )|, that we recorded            ties of the adopted representations of the ﬁelds. Instead, it appears
+from the full-wave simulation is plotted in Fig. 3a.                            to be a problem of numerical nature if we are always able to get
+    Next, we want to study and compare how the problem of the                   convergent solutions for the general multi-scattering problem as-
+Rayleigh Hypothesis is manifested in that particular example, once              sociated with an arbitrary geometric setup by ever increasing the
+we employ different analytical representation schemes to recon-                 multipolar truncation order and the arithmetic precision used for
+struct the simulated target scattered ﬁeld. For this, we record the             the calculations. However, on the one hand, whether this sugges-
+tangential ﬁeld components at 60 0 0 points on the contour of the               tion is true in its generality remains an interesting open question,
+surface of the scatterer across a meridian plane, and we use them               and, on the other hand, even in such a case, it is evident that such
+to get the complex amplitudes of the different analytical represen-             problematic numerical issues stem from the analytic aspects of the
+
+                                                                            7
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                                           Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+
+
+Fig. 3. Numerical example with a comparison of the performance of different analytical representations of the scattered ﬁeld, elucidating their relation with the problem of
+the Rayleigh Hypothesis. a) Plot of the norm of the scattered near-ﬁeld of a sub-wavelength, axially symmetric seahorse (with its cross-section along a meridian plane being
+white-shaded) excited by a regular VSH, as it was calculated by a ﬁnite element solver. Plots of the logarithmic relative error, E, in the representation of the scattered near
+ﬁelds by: b) the conventional case of a single center of multipolar expansion of the ﬁelds (magenta star), c) a distribution of multipolar sources across the entire topological
+skeleton of the seahorse (magenta line), d) a distribution of multipolar sources across the topological skeleton of the seahorse with its tail being truncated and substituted
+by a single origin of multipolar expansion (magenta star) to represent the radiation of the tail speciﬁcally. The plots are given for different truncation orders, νmax , of the
+inﬁnite multipolar sums. The dashed magenta circles in (b) and (d) indicate the theoretical regions of validity of the representations. We can see how the representation of
+the topological skeleton allows for the transcendence of the problem of the Rayleigh Hypothesis that plagues the conventional representation of the ﬁelds.
+
+
+
+problem. We highlight that the method presented in this paper                              region we monitor. Actually, already by νmax = 3, we get an ac-
+provides representations of the scattered ﬁeld that converge every-                        ceptable convergence of the series representation of the ﬁelds. The
+where outside the scatterers for general geometries and that re-                           topological skeleton method can fully transcend the problem of the
+quire only a reasonable number of multipoles. In the next section,                         Rayleigh Hypothesis. Let us note again that the closer the observa-
+we discuss how our method can be used to improve computational                             tion point to the surface of the scatterer, the larger the number of
+strategies for multi-scattering phenomena.                                                 multipoles needed for an accurate representation of the ﬁelds.
+    Next, we consider the newly introduced representation scheme,                              Finally, we consider another representation scheme for the scat-
+which is based on a distribution of multipolar sources over the                            tered ﬁelds to study the discretization effects of the topological
+topological skeleton of the scatterer, to represent the scattered                          skeleton method. Speciﬁcally, as in the previous case, we begin
+ﬁelds. We ﬁrst construct the topological skeleton of the axially                           with the full topological skeleton of the seahorse, but now we
+symmetric seahorse based on a constrained Delaunay Triangula-                              truncate its tail and employ a single center of multipolar expan-
+tion method [72] (see the magenta solid line in Fig. 3c for a cross-                       sion to represent the radiating ﬁelds emanating from the surface
+section of the topological skeleton of the seahorse along a meridian                       currents distributed over the tail of the seahorse. The magenta star
+plane). Then, we use Eq. (C.8) to get the amplitudes ξ Bα ,ξ1 ξ2 ,i and                    in Fig. 3d denotes that introduced center of multipolar expansion.
+represent the scattered ﬁeld in terms of radiating VSHs distributed                        Due to the axial symmetry, note that the star represents a ring
+over the topological skeleton of the seahorse with Eq. (C.7). We                           of multipolar sources rather than a single multipolar center. Inter-
+densely discretize the meridian cross-section of the topological                           estingly, DSM commonly employs multipolar sources placed in the
+skeleton using N = 60 0 0 points, i.e., we assign each considered el-                      complex plane that constitute the image of such a ring of sources
+ementary radiating surface current to a distinct center of multipo-                        in the real space [49]. Again, we use Eq. (C.8) to get the ampli-
+lar expansion. The integration over the azimuthal dimension of the                         tudes ξ Bα ,ξ1 ξ2 ,i of our new representation. Now, the dimensional-
+skeleton is performed adaptively, resembling a perfectly ﬁne dis-                          ity of the representation is reduced to N = 4451, as we truncated
+cretization along the azimuthal dimension. In Fig. 3c, we plot again                       1550 points belonging to the tail of the skeleton of the seahorse
+the calculated log. relative errors of the considered representation                       and substituted them with a single origin of expansion. It is ex-
+scheme for increasing multipolar order for the truncation of the se-                       pected that the representation provides access to the near-ﬁelds
+ries. We can observe that, by νmax = 10, an accuracy of more than                          everywhere outside a torus centered at the magenta star and cir-
+three signiﬁcant digits is achieved almost all over the near-ﬁeld                          cumscribing the truncated tail of the seahorse. The dashed ma-
+
+                                                                                       8
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                            Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+genta circle in Fig. 3d indicates a cross-section of this torus along a       a crucial need to represent the incident ﬁeld properly. In a multi-
+meridian plane where we plot a map of the calculated log. relative            scattering scenario, the effective incident ﬁeld on each scatterer,
+errors E (r ) again. Indeed, we can observe that such a represen-             including the scattered ﬁelds from the rest of the scatterers, also
+tation still provides great accuracy of the reconstructed ﬁelds ev-           possesses singularities in its analytic continuation in the near-ﬁeld
+erywhere outside the aforementioned torus (actually, everywhere               region of the scatterer, which also affect the region of conver-
+outside the torus -of a bit smaller radius- that circumscribes the            gence of the representations. Adopting a representation of the in-
+singularities of the analytic continuation of the ﬁelds radiated by           cident ﬁeld that is based on a series of regular VSHs centered
+the truncated tail of the seahorse). Therefore, in practice, we can           at the same origins of expansion on the topological skeleton that
+signiﬁcantly reduce the dimensionality of the topological-skeleton-           are used for the radiating multipolar sources of the scattered ﬁeld
+based representation of the ﬁelds to a small enough number of                 provides a means to represent the incident ﬁeld accurately every-
+centers of multipolar expansions by sacriﬁcing the access of the              where within the scatterer. Each center of expansion has a differ-
+representation to a small enough near-ﬁeld region in the vicinity             ent spherical region of convergence, and the union of all those re-
+of the scatterer. For example, we saw in Fig. 2b that only six prop-          gions encloses the whole domain of the scatterer under the con-
+erly placed centers of multipolar expansion already provide a good            dition that the analytic continuation of the effective incident ﬁeld
+representation of the scattered ﬁelds by a prolate spheroid with an           possesses no singularities inside a surface Si/o enclosing, e.g., the
+aspect ratio of three. Nevertheless, more complicated geometries              red volume in Fig. 2b, which encloses the scatterer. As a result, be-
+generally require representations of higher dimensionality.                   ing able to represent the incident ﬁeld properly everywhere over
+    We want to emphasize the following two key observations re-               such a surface Si/o , we can use Eq. (A.5), in the absence of ex-
+garding the number of multipoles needed for suﬃcient conver-                  ternal sources inside Si/o , and expand the tangential surface cur-
+gence of the aforementioned multipolar series representations of              rents using the same multipolar series representation to end up
+the scattered ﬁeld: 1) the smaller the optical distance between the           with a topological-skeleton-based series representation of the in-
+observation point and the spherical (cylindrical in 2D) shell enclos-         cident ﬁeld, whose amplitudes are associated with the tangential
+ing the singularities of the analytic continuation of the ﬁeld repre-         surface currents of the incident ﬁeld on Si/o . Such a representation
+sented by the particular multipolar center of expansion, and 2) the           of the incident ﬁeld can also be employed as a basis for the new
+larger the optical distance between the multipolar center of ex-              topological-skeleton-based T-matrix. The latter can then be used
+pansion and the aforementioned singular shell, i.e., the larger the           to model multi-scattering phenomena with strong near-ﬁeld cou-
+radius of the shell, the more multipoles are needed for the conver-           pling, whose study, previously, has been problematic by conven-
+gence of the series representation of the ﬁeld. Let us note that this         tional semi-analytical methods due to the problem of the Rayleigh
+implies quite signiﬁcant limitations for methods based on dipolar-            Hypothesis. As long as there is, in general, a guaranteed convergent
+only representations, such as e.g., in [39]. Such representations can         representation of both the incident and scattered ﬁelds of each ar-
+only be practically applicable either for cases of scatterers that are        bitrary scatterer inside and outside its input/output surface Si/o re-
+suﬃciently optically small or for distributions of dipolar sources            spectively, then the multi-scattering method should be computa-
+that are placed at close enough optical distances from the sur-               tionally stable.
+face of the scatterer [this would correspond, for example, to the
+non-optimal case of the representation of Eq. (5) with small val-             5. Final remarks
+ues of σ (r0 )], which would typically increase the dimensionality
+of the representation signiﬁcantly, though, since it would generally              In this work, we focused on the problem of the Rayleigh Hy-
+require the spatial distribution of a larger number of centers of ex-         pothesis as it is commonly manifested in semi-analytical meth-
+pansion.                                                                      ods of solving wave scattering problems that are based on, fre-
+    In Appendix D, we provide three ﬁgures as additional support              quently problematic in the near-ﬁeld region, analytical represen-
+for the above-mentioned observations on the convergence of the                tations of the radiated ﬁeld from scatterers with complex geome-
+scattered ﬁeld representations based on inﬁnite multipolar series.            tries. We discussed how the problem of the Rayleigh Hypothesis
+                                                                              could plague such methods, and we proposed an alternative repre-
+4. Improving multi-scattering computational strategies with                   sentation of the ﬁelds, based on sources distributed over the topo-
+the topological skeleton method                                               logical skeleton of the scatterer, that is demonstratively able to
+                                                                              transcend the problem of the Rayleigh Hypothesis. We also stud-
+    Our contribution paves the way toward the eﬃcient semi-                   ied some practical aspects of the implementation of the proposed
+analytical modeling of complex optical systems comprised of                   method and discussed how it can be used to improve computa-
+large ensembles of particles and characterized by strong near-                tional strategies for multi-scattering phenomena.
+ﬁeld coupling. Fully numerical methods of analyzing such systems                  We want to note that, although in this work we only deal with
+are computationally rather demanding, and semi-analytical meth-               the representations of the scattered ﬁeld, i.e., with the exterior
+ods have proved to be useful in that regard. Our ﬁndings are                  problem, the Rayleigh Hypothesis issue may also exist for the inte-
+pushing decisively against the limitations that the existing semi-            rior problem, i.e., there is always a need for valid representations
+analytical methods traditionally face concerning the problem of               of the ﬁeld induced inside the scatterer, as well. The induced ﬁeld
+the Rayleigh Hypothesis, i.e., concerning the problematic repre-              also has singularities in its analytic continuation outside the scat-
+sentation of the near-ﬁelds of the scatterers. Speciﬁcally, our in-           terer, which may plague its representation [74]. For example, the
+troduced topological-skeleton-based representation of the radiated            Extended Boundary Condition Method (EBCM) is said to disregard
+ﬁelds provides clear and general guidelines for the proper place-             the Rayleigh Hypothesis. Still, it does employ, however, a particular
+ment of the sources in existing semi-analytical scattering meth-              representation of the ﬁeld induced inside the scatterer based on a
+ods based on discrete sources, freeing them from the fundamental              series of localized regular VSHs to apply the boundary conditions
+problem of the Rayleigh Hypothesis [39,49,51–55].                             and solve the scattering problem [50]. This does assume, though,
+    Numerical methods, such as in References [39,45,46], can be               that such a series representation of the induced ﬁelds is conver-
+generalized to calculate the T-matrices of scatterers of arbitrary            gent across the whole surface of the scatterer. And because such
+geometry, by making use of our introduced topological-skeleton-               is not generally the case, this can be the reason that the method
+based representation of the scattered ﬁelds. However, apart from              fails to solve the scattering problem in the case of scatterers with
+a proper basis for representing the scattered ﬁelds, there is also            high aspect ratios, for example. Improved representation schemes
+
+                                                                          9
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                             Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+of the ﬁelds induced inside the scatterer that were based on dis-            by a surface S0 , and applying the Gauss’s theorem, ﬁnally gives the
+crete sources have been employed by several methods to practi-               following main result:
+cally deal with that manifestation of the problem of the Rayleigh                                                        ↔
+Hypothesis for the case of the interior problem [49,51–53,75]. Fi-           E(r )δ (r ∈ V0 ) = iωμ0                      G ( r , r 0 ) · J ( r 0 )d 3 r 0
+                                                                                                                V0
+nally, we would like to note that, even though our analysis was for-                                           ↔                                                 
+mulated in the context of the scattering of electromagnetic waves,                                +                           ˆ ( r0 ) × ∇ × E ( r0 )
+                                                                                                                G ( r, r0 ) · n
+the key ideas also apply to the scattering of acoustic waves, for                                          S0
+which a similar method can be readily developed.                                                                     ↔                                        
+                                                                                                  + ∇ × G ( r, r0 ) · n
+                                                                                                                      ˆ ( r0 ) × E ( r0 ) d2 r0 ,                              (A.4)
+Declaration of Competing Interest                                            where δ (r ∈ V0 ) takes the value 1 for r ∈ V0 and the value 0 oth-
+                                                                             erwise, and nˆ (r0 ) is the unit vector normal to the surface S0 and
+    The authors declare that they have no known competing ﬁnan-              that points towards the interior of V0 . We also made use of the
+cial interests or personal relationships that could have appeared to         vector identity: a · (b × c ) = (a × b ) · c. Equation (A.4) can be used
+inﬂuence the work reported in this paper.                                    to derive several integral representations in scattering theory.
+                                                                                First of all, by applying Eq. (A.4) for the case of the inﬁnite
+CRediT authorship contribution statement                                     background medium that is involved in the scattering problem and
+                                                                             integrating over an arbitrary volume V0 bounded by S0 , we can get
+   Aristeidis G. Lamprianidis: Conceptualization, Methodology, In-           the following integral representation of the incident ﬁeld inside
+vestigation, Writing – original draft. Carsten Rockstuhl: Writ-              V0 as a sum of a volume integral term involving ﬁelds by sources
+ing – review & editing, Project administration. Ivan Fernandez-              hosted inside V0 , and another surface integral term that is related
+Corbaton: Writing – review & editing, Supervision.                           to an electromagnetic ﬁeld radiated from sources outside of V0 :
+
+Data availability                                                            Einc (r )δ (r ∈ V0 ) = Einc,inside (r ) + Einc,outside (r )
+                                                                                                            ↔
+    Data will be made available on request.                                                       = iωμ0         G (r, r0 ) · J(r0 )dr30
+                                                                                                                      V0
+                                                                                                                    ↔                                                    
+Acknowledgments                                                                                        +                           ˆ (r0 ) × ∇ × Einc (r0 )
+                                                                                                                     G ( r, r0 ) · n
+                                                                                                                S0
+
+    A.G.L., and C.R. are part of the Max Planck School of Photonics,                                                   ↔                                          
+                                                                                                       +∇ × G ( r, r0 ) · n
+                                                                                                                          ˆ (r0 ) × Einc (r0 ) d2 r0 .                         (A.5)
+supported by the Bundesministerium für Bildung und Forschung,
+the Max Planck Society, and the Fraunhofer Society. A.G.L. acknowl-              Let us now derive Eq. (1) of the main text. For this, ﬁrst we
+edges support from the Karlsruhe School of Optics and Photonics              will make use of Eq. (A.4) for the case of the total ﬁelds, Etot (r ) =
+(KSOP). C.R. acknowledges support by the German Research Foun-               Einc (r ) + Esca (r ), that are deﬁned inside the space VSout that is
+dation through Germany’s Excellence Strategy via the Excellence              bounded by the surface of the scatterer S and some spherical sur-
+Cluster 3D Matter Made to Order (EXC-2082/1 - 390761711) and                 face at inﬁnity S∞ . This gives that:
+the Carl Zeiss Foundation through the “Carl-Zeiss-Focus@HEiKA”.                                                                      ↔
+I.F.C., and C.R. acknowledge support by the Helmholtz Association            Etot (r )δ (r ∈ VSout ) = iωμ0                           G (r, r0 ) · J(r0 )dr30
+                                                                                                                              VSout
+via the Helmholtz program Materials Systems Engineering (MSE).                                                                 ↔                                             
+                                                                                                           +                                   ˆ (r0 ) × ∇ × Etot (r0 )
+                                                                                                                                 G ( r, r0 ) · n
+Appendix A. Stratton-Chu-type integral representations of the                                                         S+S∞
+scattered ﬁeld                                                                                                           ↔                                            
+                                                                                                           + ∇ × G ( r, r0 ) · n
+                                                                                                                               ˆ (r0 ) × Etot (r0 ) d2 r0 . (A.6)
+    Stratton-Chu-type integral representations of the scattered              Then, by making use of the far-ﬁeld expressions of the scattered
+ﬁelds are a classic [50,58–60]. Here, in this Appendix, we will de-          ﬁelds (see Eqs. (2.94,2.95) in [50]), together with the far-ﬁeld ex-
+rive Eq. (1) of the main text and discuss further related details.           pression of the DGF and its curl (see Eqs. (8.55,8.57) in [76]), we
+    The derivation of Stratton-Chu-type integral representations al-         can prove that:
+ways begins with employing the Green’s vector identity in its dif-             ↔                                                         
+ferential form:                                                                              ˆ (r0 ) × ∇ × Esca (r0 )
+                                                                               G ( r, r0 ) · n
+P · (∇ × ∇ × Q ) − Q · (∇ × ∇ × P )                                                  ↔                                                   
+                                                                             +∇ × G ( r, r0 ) · n
+                                                                                                ˆ (r0 ) × Esca (r0 ) = 0,                                                      (A.7)
+    = ∇ · [Q × (∇ × P ) − P × (∇ × Q )].                        (A.1)
+                                                                                               for r       r0 , r0 ∈ S∞ .
+where P, Q are some vector ﬁelds. For our purposes, we choose
+them to be the electric ﬁeld E(r0 ) and the Dyadic Green’s Func-             Finally, by making use of Eq. (A.5) both for S0 = S and S0 = S∞
+              ↔                                                              (considering that there are no current sources inside the space of
+tion (DGF) G (r, r0 ) of the background medium, respectively. Those          the scatterer, VSin , that is bounded by S), and combining those re-
+satisfy the following monochromatic wave equations in linear, loss-          sults together with Eqs. (A.6,A.7), we readily get Eq. (1) of the main
+less, isotropic, and homogeneous media:                                      text, as well as the following Stratton-Chu formula:
+                                                                                                     
+ ∇ × ∇ × −k2 E(r0 ) = iωμ0 J(r0 ),                              (A.2)                                                 ↔                                      
+                                                                             −Einc (r )δ (r ∈ VSin )
+                                                                                                           =           G ( r, r0 ) · nˆ (r0 ) × ∇ × Etot (r0 )
+           ↔            ↔
+                                                                             Esca (r )δ (r ∈ VSout )                  S
+ ∇ × ∇ × −k2 G (r, r0 ) = I δ (r − r0 ),                        (A.3)                                                             ↔                                       
+                                                                                                                     +∇ × G ( r, r0 ) · n
+                                                                                                                                        ˆ (r0 ) × Etot (r0 ) d2 r0 .
+where k is the wavenumber of the medium, ω is the frequency of
+the waves, μ0 is the magnetic permeability of the medium, J(r0 ) is                                                                                                            (A.8)
+                                                            ↔
+the electric current density hosted in the medium, I is the identity         Note that in the above integral, we consider that n points towards
+matrix, and δ is the Dirac-delta function. Doing this substitution in        the interior of VSout , and hence this minus in front of Einc (r ) gets
+Eq. (A.1), integrating both sides over a closed volume V0 bounded            introduced.
+
+                                                                        10
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                                                     Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+      In view of the second branch of the last equation, to-                                 scalar modes are eigenstates of two symmetry operators. There-
+gether with Eq. (1) of the main text, we can deduce that such                                fore, apart from the wavenumber of the medium k, they will also
+an integral representation of the scattered ﬁeld is not unique.                              depend on two other eigenvalues. For these three coordinate sys-
+Apart from the electric and            magnetic surface      current distribu-           tems those scalar eigenmodes ξ ψ (r ) are given by:
+tions, n   ˆ (r0 ) × ∇ × Esca (r0 ) , n   ˆ (r0 ) × Esca (r0 ) , there is a big fam-                                                            √2                       
+                                                                                                      (± )                       i kx x+ky y±         k −k2ρ (kx ,ky )z
+ily of current distributions          over the surface
+                                                               of the scatterer S,          p
+                                                                                                 ψkx ky (x, y, z ) = e                                                        ,                  (B.1)
+   ˆ (r0 ) × ∇ × Etot (r0 ) , n
+   n                              ˆ (r0 ) × Etot (r0 ) , that are able to generate
+ the same scattered         ﬁelds Esca (r ) in VSout . This is because,
+                                                                            the sur-
+ face currents n      ˆ (r0 ) × ∇ × Einc (r0 ) , n   ˆ (r0 ) × Einc (r0 ) that corre-        c
+                                                                                                 ψμ(ιk)z (ρ , φ , z ) = Zμ(ι) (ρ˜ )eiμφ eikz z ,                                                 (B.2)
+ spond to an incident ﬁeld that has no singularities inside the re-
+ gion of the scatterer, demonstrate zero contribution to the ﬁelds
+ radiated in VSout through the DGF in the Stratton-Chu integral rep-
+                                                                                             s    (ι )
+                                                                                                 ψμν   (r, θ , φ ) = γμν zν(ι) (kr )Pμ
+                                                                                                                                     ν (cosθ )e
+                                                                                                                                                iμφ
+                                                                                                                                                    ,                                            (B.3)
+ resentation. In that sense, it is important to highlight that the am-                       where kx , ky , kz are the eigenvalues of the projection of the linear
+ plitudes ξ Bα ,ξ1 ξ2 (r0 ) of the representation in Eq. (5) of the main
+ text are not unique.
+                                                                                             momentum operator     along the x−, y−, z−axis, respectively. More-
+                                                                                             over, kρ (kx , ky ) = k2x + k2y . μ is the eigenvalue of the projection
+      Finally, let us discuss how the knowledge of the analytic prop-                        of the total angular momentum           operator along the z-axis and
+ erties of the scattered ﬁeld can further modify the integral repre-                                                           
+                                                                                             ρ˜ = kρ (kz )ρ with kρ (kz ) = k2 − k2z . ν (ν + 1 ) is the eigenvalue
+ sentation of Eq. (1). Let us assume that we know that all the singu-                                                                                 (ι )
+ larities, branch points, of the analytic continuation of the function                       of the total angular momentum squared operator. Zμ            (x ) denotes
+ of the scattered ﬁeld Esca (r ) are enclosed inside a surface S , that is                  the cylindrical Bessel (ι = 1) and Hankel (ι = 3) functions of the
+ enclosed inside the surface of the scatterer S. Then, we can proceed                        ﬁrst kind, of order μ, whereas zν(ι ) (x ) denotes the spherical Bessel
+ in the same way that we derived Eq. (1), but now integrating over                           (ι = 1) and Hankel (ι = 3) functions of the ﬁrst kind, of order ν .
+                                                                                               μ
+ S instead of S, and, due to the analytic continuation of Esca (r ) in-                     Pν ( x ) 
+                                                                                                      are the associated Legendre functions of the ﬁrst kind and
+                                                                                                                 (2ν +1 )(ν −μ )!
+ side the volume bounded by S and S (which practically means the                            γμν =              4π ν (ν +1 )(ν +μ )!
+                                                                                                                                     are some normalization coeﬃcients.
+ analytic continuation of the solution of the Helmholtz equation of                             When following [60], we can construct a full set of divergent-
+ the scattered ﬁeld inside that “unphysical” domain), we can get the                         free vectorial eigenmodes based on the above scalar eigenmodes.
+ following formula:                                                                          We will use the symbol α to denote the TE (α = M) and TM (α =
+                                     ↔                                                    N) such modes.
+Esca (r )δ (r ∈ VSout ) ≡                          ˆ (r0 ) × ∇ × Esca (r0 )
+                                      G ( r, r0 ) · n
+                                 S
+                                                                                                The VPHs p Fα(±,k) k (r ), will be given by the formulas below:
+                                                                                                                                 x y
+                                          ↔                                                                                                                         
+                             +∇ × G ( r, r0 ) · n
+                                                ˆ (r0 ) × Esca (r0 ) d2 r0 , (A.9)           p (± )                  1
+                                                                                              FM,k k          (r )     ∇ × zˆ p ψk(x±k)y (x, y, z )
+                                                                                                    x y              kρ
+where VSout is the volume outside the surface S (bounding the
+brown domain in Fig. 1), and where we also assume the knowledge                                                       = −iφˆ kˆ (kx , ky ) p ψk(±k) (x, y, z ),                                  (B.4)
+                                                                                                                                                          x y
+of the analytic continuation of the scattered ﬁeld on S . In that
+sense, S constitutes the most compact support of radiating cur-                                                                                           
+                                                                                             p (± )                    1             (± )
+rents that can reconstruct the scattered ﬁeld everywhere inside the                           FN,k k          (r )      ∇ × p FM      ,kx ky
+                                                                                                                                              (r )
+physical domain VSout ∈ VSout . Hence, assuming the a priori knowl-
+                                                                                                   x y                 k
+edge of the analytic properties of the scattered ﬁelds, we can claim                                                 = −θˆ (±) (kx , ky ) p ψ (±) (x, y, z ),
+                                                                                                                             ˆ                            kx ky
+                                                                                                                                                                                                 (B.5)
+                                                                                                                             k
+that the most optimal representation of the scattered ﬁelds shall
+                                                                                             where:
+be based on multipolar sources distributed across the topological
+skeleton, not of surface S, but of surface S , instead. Nevertheless,                                                   −ky xˆ + kx yˆ
+                                                                                             φˆ kˆ (kx , ky ) =                         ,                                                        (B.6)
+as we discuss in the main text, such a representation, being tai-                                                             kρ
+lored to the particular analytic properties of the ﬁelds, cannot be
+                                                                                                                             
+generalized for an arbitrary scenario involving the scatterer since                                                               k2 − k2ρ                                      kρ
+the surface S generally varies because of the image singularities                           ˆ (± )
+                                                                                             θkˆ (kx , ky ) = ±                                       kx xˆ + ky yˆ −                zˆ .        (B.7)
+                                                                                                                                     kkρ                                           k
+induced by the arbitrary ﬁeld that may excite the scatterer.
+                                                                                                      The VCHs, c Fα(ι,)μk (r ), will be given by the formulas below:
+                                                                                                                                     z
+Appendix B. Analytical expansions of the Dyadic Green’s
+                                                                                                                1
+                                                                                                                                                                          
+                                                                                                  c (ι )
+Function of free space in terms of the Cartesian, cylindrical,                                     FM,μk (r )     ∇ × zˆ c ψμ(ιk)z (ρ , φ , z ) =
+spherical eigenmodes of the Helmholtz equation                                                           z      kρ
+                                                                                                                         (ι )                                     
+                                                                                                                         Zμ    (ρ˜ )     ∂ Z (ι) (ρ˜ ) ˆ
+                                               ↔
+    The Dyadic Green’s Function G (r, r0 ) of an inﬁnite, linear, loss-                           e   ikz z iμφ
+                                                                                                          e           iμ             ρˆ − μ           φ ,                                        (B.8)
+                                                                                                                             ρ˜              ∂ ρ˜
+less, isotropic, and homogeneous medium obeys the monochro-
+matic wave equation given in Eq. (A.3). Following [60], the DGF                                                                                  1
+                                                                                                                                                                      
+                                                                                                                          c (ι )                         (ι )
+can be expanded into a series of eigenmodes of the homogeneous                                                             FN,μk          ( r )  ∇ × c FM  ,μkz
+                                                                                                                                                                 ( r )   =
+                                                                                                                                 z                    k
+wave equation of its corresponding medium. The three most com-
+                                                                                                                                                                          eikz z eiμφ ×
+mon expansions we also use in the main part of the article are                                            (ι )                              (ι )                                           
+the ones into plane, cylindrical, and spherical waves. We will call                                  kz ∂ Zμ (ρ˜ )                       kz Zμ (ρ˜ ) ˆ       k
+                                                                                                 i                       ρˆ − μ                           φ + ρ Zμ(ι) (ρ˜ ) zˆ .                 (B.9)
+those eigenmodes as Vector Planar/Cylindrical/Spherical Harmonics                                     k       ∂ ρ˜                       k       ρ˜           k
+(VPHs/VCHs/VSHs), respectively. We will denote their spatial rep-
+resentation as ξ F(r ). The symbol ξ takes the values p, c, s to re-                            And ﬁnally, the VSHs, s Fα(ι,)μν (r ), will be given by the formulas
+fer to the planar/cylindrical/spherical case, respectively. The eigen-                       below:
+modes can be constructed from the solutions of the monochro-                                 s (ι )
+                                                                                                                            (ι )
+                                                                                                                                              
+                                                                                              FM,μν          (r )  ∇ × r s ψμν   (r, θ , φ )
+matic, scalar homogeneous wave equation expressed in the corre-
+sponding coordinate system. As mentioned in the main text, those                                                  = izν(ι) (kr )fM,μν (rˆ ),                                                    (B.10)
+
+                                                                                        11
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                                                           Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+s (ι )                 1          (ι )                                                                with
+ FN,μν   (r )           ∇ × s FM    ,μν
+                                         (r )                                                                                                                  +∞
+                       k                                                                                                           i
+                         ν ( ν + 1 ) s (ι )
+                                                                                                          c
+                                                                                                              Bα ,μkz (r0 ) =        (−1 )μ                                dz0 ×
+                    = rˆ               ψμν (r, θ , φ ) + z˜ν(ι) (kr )fN,μν (rˆ ),       (B.11)                                    8π                              −∞
+                              kr                                                                                                                                             
+                                                                                                              c (1 )
+where:                                                                                                         Fα ,−μ−k (r0 + z0 zˆ − rσ (r0 )) · nˆ × ∇ × Esca (r0 + z0 zˆ )
+                                                                
+                                                                                                                        z
+
+
+                     (1 )            (2 )                                                                                                                                  
+fM,μν (rˆ ) = γμν θτ
+                  ˆ μν    (θ ) + iφτ
+                                  ˆ μν    (θ ) eiμφ ,                                   (B.12)             +k c Fβ(1,)−μ−k (r0 + z0 zˆ − rσ (r0 )) · nˆ × Esca (r0 + z0 zˆ ) .                                       (C.2)
+                                                                                                                          z
+
+
+                                                                                                    Note that here C is the contour of the cross-section of the scatterer
+                     (2 )            (1 )
+fN,μν (rˆ ) = γμν θτ
+                  ˆ μν    (θ ) + iφτ
+                                  ˆ μν    (θ ) eiμφ ,                                   (B.13)        across the z = 0 plane, and n ˆ (r0 ) is the vector normal to the con-
+                                                                                                      tour C, pointing outwards. Moreover, note that here β = α and we
+                    1 ∂                                                                               made use of the property that the curl of a TE(TM) wave gives a
+z˜ν(ι) (x ) =            [x zν(ι) (x )],                                                (B.14)        TM(TE) wave multiplied by the wavenumber k. For ﬁnite dimen-
+                    x ∂x
+                                                                                                      sional representations, i.e. for a discretized topological skeleton,
+                          μ                                                                           the above expressions take the following form:
+                         P (cosθ )
+ (1 )
+τμν   (θ ) = μ ν                   ,                                                    (B.15)
+                           sinθ                                                                                           +∞                      
+                                                                                                                                                    N
+                                                                                                                                                                  Bα ,μkz ,i c Fα(3,μ
+                                                                                                                                                                                    )
+                                                                                                                    c
+                                                                                                      Esca (r ) ≡                          dkz                c
+                                                                                                                                                                                      k
+                                                                                                                                                                                        ( r − ri ),                  (C.3)
+                                                                                                                                                                                       z
+                                                                                                                        α ,μ −∞
+ (2 )                ∂ Pμν (cosθ )                                                                                                
+                                                                                                                                                     i=1
+τμν   (θ ) =                             .                                              (B.16)
+                             ∂θ                                                                                          for            (x − xi )2 + (y − yi )2 > Ri , ∀ i,
+     Having deﬁned the above vector wave functions in the three                                       with
+coordinate systems, let us now give the formulas that expand the                                                                                                    +∞
+DGF into such eigenmodes. Avoiding the point singularity at r = r0 ,                                                       i
+                                                                                                      c
+                                                                                                          Bα ,μkz ,i =       (−1 )μ                          dr0             dz0
+i.e., the irrotational terms, the DGF can be expanded into a series                                                       8π                            Ci            −∞
+of VPHs, VCHs, VSHs according to the following formulas [59]:
+                                                                                                                                                                                                                    
+                                                                                                                         × c Fα(1,−
+                                                                                                                                  )
+                                                                                                                                    μ−k (r0 + z0 z          ˆ × ∇ × Esca (r0 + z0 zˆ )
+                                                                                                                                                 ˆ − ri ) · n
+↔                                 +∞                                                                                                             z
+
+                                                                                                                                                                                                                
+                p      i                               dkx dky
+G ( r, r0 ) ≡                                                                                                                                                                      
+                      8π 2 α             −∞           k2 − k2x − k2y                                                      +k c Fβ(1,)−μ−k (r0 + z0 zˆ − ri ) · n
+                                                                                                                                                               ˆ × Esca (r0 + z0 zˆ )                            .
+                                                                                                                                                       z
+
+                             p (− )
+                              Fα ,k k    (r )  p Fα(+,−k
+                                                       )
+                                                          x −ky
+                                                                ( r0 ),        z < z0                                                                                                                                (C.4)
+                     ×       p (+ )
+                                   x y
+                                                p (− )
+                                                                                        (B.17)
+                              Fα ,k k
+                                   x y
+                                         (r )  Fα,−kx −ky (r0 ),              z > z0                 Note that here we use N centers (axis) of expansion that are cen-
+                                                                                                      tered at ri = xi xˆ + yi yˆ . Ci is the i-th segment of the contour C and
+                                     +∞
+↔                      i                                                                             Ri is the minimum radius of the circle centered at ri enclosing the
+                             (−1 )μ
+                c
+G ( r, r0 ) ≡                            dkz                                                          segment Ci .
+                      8π μ,α         −∞
+                                                                                                          For 3D scatterers, we can get the following representation of
+                           c (1 )
+                            Fα ,μk      (r )  c Fα(3,−) μ−kz (r0 ),          ρ < ρ0                  the scattered ﬁeld as a series expansion of spherical waves dis-
+                     ×     c (3 )
+                                   z
+                                                                                        (B.18)        tributed on top of the topological skeleton of the scatterer. By mak-
+                            Fα ,μk      (r )  c Fα(1,−) μ−kz (r0 ),          ρ > ρ0
+                                   z                                                                  ing use of Eq. (1) and the second branch of Eq. (B.19) we get the
+                                                                                                      following expressions:
+↔                        
+                                 (−1 )μ                                                                                 
+                s
+G ( r, r0 ) ≡ ik
+                                                                                                                                      d2 r0 s Bα ,μν (r0 )s Fα(3,μν
+                                                                                                                                                                 )
+                                                                                                                    s
+                         νμ,α                                                                         Esca (r ) ≡                                                   (r − rσ (r0 )), for                     r ∈ VSout ,
+                                                                                                                        α ,μν S
+                           s (1 )                  (3 )
+                            Fα ,μν     (r )    s Fα ,−μν   ( r0 ),        r < r0
+                     ×     s (3 )               s (1 )
+                                                                                        (B.19)                                                                                                                       (C.5)
+                            Fα ,μν     (r )    Fα ,−μν     ( r0 ),        r > r0
+                                                                                                      with
+    The last three formulas constitute explicit expressions of the se-
+ries expansion of the DGF in Eq. (2) of the main text.                                                s
+                                                                                                          Bα ,μν (r0 ) = ik(−1 )μ
+                                                                                                                                                                                                          
+                                                                                                                                × s Fα(1,−
+                                                                                                                                         )
+                                                                                                                                                                ˆ × ∇ × Esca (r0 )
+                                                                                                                                           μν (r0 − rσ (r0 )) · n
+                                                                                                                                                                                                       
+Appendix C. Explicit expressions for the
+                                                                                                                                                                                    
+topological-skeleton-based representations of the scattered                                                                     +k s Fβ(1,)−μν (r0 − rσ (r0 )) · n
+                                                                                                                                                                 ˆ × Esca (r0 )                         .            (C.6)
+ﬁelds.
+                                                                                                      For ﬁnite dimensional representations, i.e. for a discretized topo-
+    In this Appendix, we provide explicit expressions for the                                         logical skeleton, the above expressions take the following form:
+topological-skeleton-based representations of the scattered ﬁelds,
+as they are given by Eqs. (5) and (6) of the main text.                                                                 
+                                                                                                                         N
+                                                                                                                                           Bα ,μν,i s Fα(3,μν
+                                                                                                                                                           )
+                                                                                                                    s
+    For 2D scatterers, i.e. for scatterers that have continuous trans-                                Esca (r ) ≡                      s
+                                                                                                                                                              ( r − ri ),                                            (C.7)
+                                                                                                                        α ,μν i=1
+lation symmetry along the z-axis, we can get the following repre-
+sentation of the scattered ﬁeld as a series expansion of cylindrical                                                                   for          |r − ri | > Ri , ∀ i,
+waves distributed on top of the topological skeleton of the scat-
+                                                                                                      with
+terer. By making use of Eq. (1) and the second branch of Eq. (B.18),                                                                       
+we get the following expressions:                                                                     s
+                                                                                                          Bα ,μν,i = ik(−1 )μ                       d2 r0
+                c      +∞                   
+                                                                                                                            
+                                                                                                                                               Si
+                                                                                                                                                                                                  
+  Esca (r ) ≡                          dkz        dr0 c Bα ,μkz (r0 )                                                    × s Fα(1,−
+                                                                                                                                  )
+                                                                                                                                                    ˆ × ∇ × Esca (r0 )
+                                                                                                                                    μν (r0 − ri ) · n
+                      α ,μ −∞
+                                                                                                                                                                                            
+                                              C
+                                                                                                                                                                        
+                     × c Fα(3,μ
+                              )
+                                  (r − rσ (r0 )), for                 r ∈ VSout ,        (C.1)                           +k s Fβ(1,)−μν (r0 − ri ) · n
+                                                                                                                                                     ˆ × Esca (r0 )                            .                     (C.8)
+                                k  z
+
+
+
+
+                                                                                                 12
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                                             Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+
+
+Fig. D.1. Statistical analysis of the convergence among several instances of 2D scatterers with varying geometry [illustrated with blue color in (a)], illuminated by TE-polarized
+plane waves propagating along varying directions on the xy-plane. In (b), we plot the statistics of the log. relative errors E (r ) recorded for the topological-skeleton-based
+representations [the topological skeleton of the 2D scatterers is illustrated with red color in (a)], as a function of the distance (in terms of free space wavelengths) between
+the observation point and the surface of the scatterer, and for varying truncation orders of the multipolar series (|μ|max ). The angle of the illuminating plane waves is varied
+with a step of 5o (for all non-trivial excitation angles with respect to the geometry of the scatterer). The scatterers are again considered to be inscribed inside a circle of
+radius half the free space wavelength. They are made of a material of refractive index n = 3.477 and embedded in free space. Eleven rectangular scatterers are considered
+with varying aspect ratios from one to ten. The surface and the topological skeleton of each scatterer are ﬁnely discretized using a large number of 12.0 0 0 points. We can
+observe that a smaller optical distance between the observation point and the scatterer generally requires a larger number of multipoles for suﬃcient convergence. Note,
+also, the different rates of convergence that we characteristically can observe, e.g., in the case of |μ|max = 5, which is indicative of the additional role of the distance between
+the centers of multipolar expansion and the surface of the scatterer (or, to be more precise, the singularities of the analytic continuation of the ﬁelds that they represent)
+when it comes to the convergence of the multipolar-series representation of the ﬁelds; a larger such distance also requires a larger number of multipoles for convergence.
+(For interpretation of the references to colour in this ﬁgure legend, the reader is referred to the web version of this article.)
+
+
+
+Appendix D. On the convergence of representations of the                                     observed that the rate of such convergence is not unique. As dis-
+scattered ﬁeld based on a multipolar series                                                  cussed already, the convergence also depends on the distance be-
+                                                                                             tween the multipolar center of expansion and the surface of the
+   In this Appendix, we provide with the following three ﬁg-                                 scatterer. For the cases of scatterers where such distance between
+ures some extra material that supports our remarks in the main                               the topological skeleton and the surface of the scatterer becomes
+text regarding the convergence of representations of the scattered                           large (like for rectangular scatterers of low aspect ratio), we ob-
+ﬁeld based on multipolar series.                                                             serve a slower convergence rate.
+   In the ﬁrst ﬁgure (Fig. D.1), we perform a statistical analysis                               In the second ﬁgure (Fig. D.2), we demonstrate the rate of con-
+of the convergence among several instances of 2D scatterers with                             vergence for the case of a cylinder illuminated by a dipolar emit-
+varying geometry, illuminated by TE-polarized plane waves propa-                             ter placed in close proximity on top of it. The emitter is known
+gating along varying directions. There, we plot the statistics of the                        to induce an image singularity in the analytic continuation of the
+log. relative errors recorded for the topological-skeleton-based rep-                        scattered ﬁelds of the cylinder at a small distance from its sur-
+resentations, as a function of the distance between the observation                          face. In this case, we observe a slower convergence rate for the
+point and the surface of the scatterer. We observe that there is a                           topological-skeleton-based representation of the scattered ﬁeld in
+slower convergence rate recorded for smaller distances. The closer                           multipolar series. Although, theoretically, we can still achieve con-
+the observation point to the surface of the scatterer, the larger the                        vergence all over the near-ﬁeld region, we observe that a larger
+number of multipoles needed for convergence. However, it is also                             number of multipoles are needed for convergence. That holds es-
+
+
+
+
+Fig. D.2. Checking the convergence of the topological-skeleton-based representation of a radiating ﬁeld with a singularity located closely to the physical domain. A cylinder
+with axial symmetry to the z-axis and with an aspect ratio of six, inscribed inside a sphere of radius one third of the free space wavelength λ, made of a material of
+refractive index n = 3.477 and embedded in free space, is excited by a z-oriented electric dipole placed at a distance of λ/50 on top of the disk [illustrated with a magenta
+star in (a)]. In (a), we plot the logarithm of the norm of the scattered by the disk ﬁeld upon such an excitation. We can observe the strong gradients of the ﬁeld. In (b), we
+plot maps of the log. relative error E (r ) for the topological-skeleton-based representation of the ﬁelds for increasing truncation orders of the multipolar series. The magenta
+line denotes the topological skeleton of the cylinder. Here we use 8.250 unevenly distributed (we considered a denser discretization at the region of strong gradients of the
+incident ﬁeld) points for the ﬁne discretization of both the surface of the cylinder and the topological skeleton over the meridian plane. We observe that, in this case, the
+convergence is relatively poorer compared with what we observed before due to the strongly singular radiated ﬁelds.
+
+
+                                                                                        13
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                                             Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+
+
+Fig. D.3. Study of the number of multipoles required to achieve convergence for the reconstruction of the ﬁelds radiated by a dipolar emitter in free space, as a function of
+1) the optical distance between the emitter and the observation point (R0 /λ), and 2) the optical distance between the emitter and a center of multipolar expansion that is
+used to represent the radiation of the emitter (dz /λ). a) The geometry of the problem. The magenta star indicates the position of the multipolar expansion. The blue vector
+indicates the position and orientation of the dipolar emitter. The red curve indicates the cross-section of a spherical cap over which we calculate the convergence of the
+representation of the radiated ﬁelds. b-e) Maps of the minimum multipolar order needed (νmin ) to achieve an average error below either 1% (b,d), or 10% (b,d), for the case
+of either an electric dipole (b,c) or a magnetic dipole (d,e) emitter. We observe that, as dz /λ increases and R0 /λ decreases, the minimum number of multipoles needed for
+convergence increases. Moreover, for a ﬁxed value of dz /λ, the number of multipoles needed for convergence remains practically invariant to R0 /λ beyond some value of
+R0 /λ. (For interpretation of the references to colour in this ﬁgure legend, the reader is referred to the web version of this article.)
+
+
+
+pecially in the region in the vicinity of the image singularity inside                            vier Science; 2015. ISBN 9780128037485, https://books.google.de/books?id=
+the disk, which locally induces strong gradients to the near-ﬁelds.                               gHy8BwAAQBAJ.
+                                                                                             [11] Voronovich AG. Rayleigh hypothesis. Boston, MA: Springer US; 2007.
+    Finally, in the third ﬁgure (Fig. D.3), we demonstrate the num-                               p. 93–105.
+ber of multipoles needed to achieve convergence for the recon-                               [12] Kalhor H. Numerical evaluation of Rayleigh hypothesis for analyzing scat-
+struction of the ﬁelds radiated by a dipolar emitter in free space as                             tering from corrugated gratings–TE polarization. IEEE Trans Antennas Propag
+                                                                                                  1976;24(6):884–9. doi:10.1109/TAP.1976.1141432.
+a function of 1) the optical distance between the emitter and the                            [13] Soto-Crespo JM, Nieto-Vesperinas M, Friberg AT. Scattering from slightly rough
+observation point (R0 /λ), and 2) the optical distance between the                                random surfaces: a detailed study on the validity of the small perturbation
+emitter and a center of multipolar expansion that is used to repre-                               method. J Opt Soc Am A 1990;7(7):1185–201. doi:10.1364/JOSAA.7.001185.
+                                                                                             [14] Christiansen S, Kleinman R. On a misconception involving point collocation
+sent the radiation of the emitter (dz /λ). The ﬁelds radiated by the
+                                                                                                  and the Rayleigh hypothesis. IEEE Trans Antennas Propag 1996;44(10):1309–
+emitter have a singularity at its position. There, we observe that:                               16. doi:10.1109/8.537324.
+1) the larger the optical distance dz /λ, the larger the number of                           [15] Zaridze R, Bit-Babik G, Tavzarashvili K, Economou D, Uzunoglu N. Wave ﬁeld
+                                                                                                  singularity aspects in large-size scatterers and inverse problems. IEEE Trans
+multipoles needed for convergence, and 2) the larger the distance
+                                                                                                  Antennas Propag 2002;50(1):50–8. doi:10.1109/8.992561.
+R0 /λ, the smaller the number of multipoles that are needed for                              [16] Watanabe T, Choyal Y, Minami K, Granatstein VL. Range of validity of the
+convergence. Note that, after some value of R0 /λ, as we move away                                Rayleigh hypothesis. Phys Rev E 2004;69:056606. doi:10.1103/PhysRevE.69.
+from the singularity, i.e., as we move away from the near-ﬁeld re-                                056606.
+                                                                                             [17] Tishchenko AV. Numerical demonstration of the validity of the Rayleigh hy-
+gion of the radiated ﬁelds, the number of multipoles needed for                                   pothesis. Opt Express 2009;17(19):17102–17. doi:10.1364/OE.17.017102.
+convergence (for a particular dz /λ), remains practically unchanged                          [18] Petoev I, Tabatadze V, Kakulia D, Zaridze R. About scattered ﬁeld’s singularities
+concerning R0 /λ.                                                                                 and Rayleigh hypothesis. In: 2012 XVIIth International Seminar/Workshop on
+                                                                                                  Direct and Inverse Problems of Electromagnetic and Acoustic Wave Theory -
+References                                                                                        (DIPED); 2012. p. 17–22.
+                                                                                             [19] Martin PA. Two-dimensional acoustic scattering, conformal mapping, and
+                                                                                                  the Rayleigh hypothesis. J Acoust Soc Am 2012;132(4):2184–8. doi:10.1121/1.
+ [1] Rayleigh L. On the dynamical theory of gratings. Proc R Soc London SerA                      4747004.
+     1907;79(532):399–416. http://www.jstor.org/stable/92655.                                [20] Rother T, Kahnert M. The Rayleigh hypothesis. Berlin, Heidelberg: Springer
+ [2] Millar RF. On the Rayleigh assumption in scattering by a periodic sur-                       Berlin Heidelberg; 2014. p. 171–201. ISBN 978-3-642-36745-8
+     face. Math Proc Cambridge Philos Soc 1969;65(3):773–91. doi:10.1017/                    [21] Antonov AA, Gorkunov MV. Corrugated silicon metasurface optimized within
+     S03050 0410 0 0 03613.                                                                       the Rayleigh hypothesis for anomalous refraction at large angles. J Opt Soc Am
+ [3] Millar RF. The Rayleigh hypothesis and a related least-squares solution to scat-             B 2019;36(8):2118–25. doi:10.1364/JOSAB.36.002118.
+     tering problems for periodic surfaces and other scatterers. Radio Sci 1973;8(8–         [22] Rother T, Hawkins SC. Notes on Rayleigh’s hypothesis and the extended bound-
+     9):785–96. doi:10.1029/RS0 08i0 08p0 0785.                                                   ary condition method. J Acoust Soc Am 2021;149(4):2179–88. doi:10.1121/10.
+ [4] TBates R. Analytic constraints on electromagnetic ﬁeld computations.                         0 0 03958.
+     IEEE Trans Microw Theory Tech 1975;23(8):605–23. doi:10.1109/TMTT.1975.                 [23] Auguié B, Somerville WRC, Roache S, Ru ECL. Numerical investigation of
+     1128639.                                                                                     the Rayleigh hypothesis for electromagnetic scattering by a particle. J Opt
+ [5] van den Berg PM, Fokkema JT. The Rayleigh hypothesis in the theory of reﬂec-                 2016;18(7):075007. doi:10.1088/2040-8978/18/7/075007.
+     tion by a grating. J Opt Soc Am 1979;69(1):27–31. doi:10.1364/JOSA.69.0 0 0 027.        [24] Schebarchov D, Ru ECL, Grand J, Auguié B. Mind the gap: testing the rayleigh
+ [6] van den Berg PM, Fokkema JT. The Rayleigh hypothesis in the theory of                        hypothesis in t-matrix calculations with adjacent spheroids. Opt Express
+     diffraction by a perturbation in a plane surface. Radio Sci 1980;15(4):723–32.               2019;27(24):35750–60. doi:10.1364/OE.27.035750.
+     doi:10.1029/RS015i0 04p0 0723.                                                          [25] Tittl A, Leitis A, Liu M, Yesilkoy F, Choi D-Y, Neshev DN, Kivshar YS, Al-
+ [7] Maystre D, Cadilhac M. Singularities of the continuation of ﬁelds and validity               tug H. Imaging-based molecular barcoding with pixelated dielectric metasur-
+     of Rayleighs hypothesis. J Math Phys 1985;26(9):2201–4. doi:10.1063/1.526847.                faces. Science 2018;360(6393):1105–9. doi:10.1126/science.aas9768.
+ [8] Burrows M. Equivalence of the rayleigh solution and the extended-boundary-              [26] Scott P, Garcia-Santiago X, Beutel D, Rockstuhl C, Wegener M, Fernandez-
+     condition solution for scattering problems. Electron Lett 1969;5:277–8. https:               Corbaton I. On enhanced sensing of chiral molecules in optical cavities. Appl
+     //digital-library.theiet.org/content/journals/10.1049/el_19690210.                           Phys Rev 2020;7(4):041413. doi:10.1063/5.0 0250 06.
+ [9] Kyurkchan AG, Sternin BY, Shatalov VE. Singularities of continu-                        [27] Donie YJ, Smeets M, Egel A, Lentz F, Preinfalk JB, Mertens A, Smirnov V,
+     ation of wave ﬁelds. Phys Usp 1996;39(12):1221–42. doi:10.1070/                              Lemmer U, Bittkau K, Gomard G. Light trapping in thin ﬁlm silicon solar
+     pu1996v039n12abeh0 0 0184.                                                                   cells via phase separated disordered nanopillars. Nanoscale 2018;10:6651–9.
+[10] Kyurkchan A, Smirnova N. Mathematical modeling in diffraction theory: based                  doi:10.1039/C8NR00455B.
+     on a priori information on the analytical properties of the solution. Else-
+
+
+                                                                                        14
+A.G. Lamprianidis, C. Rockstuhl and I. Fernandez-Corbaton                                               Journal of Quantitative Spectroscopy & Radiative Transfer 296 (2023) 108455
+
+
+[28] Piechulla PM, Slivina E, Bätzner D, Fernandez-Corbaton I, Dhawan P,                       [51] Pulbere S, Wriedt T. Light scattering by cylindrical ﬁbers with high aspect ratio
+     Wehrspohn RB, Sprafke AN, Rockstuhl C. Antireﬂective huygens’ metasurface                      using the null-ﬁeld method with discrete sources. Particle Particle Syst. Char-
+     with correlated disorder made from high-index disks implemented into sili-                     acter. 2004;21(3):213–18. doi:10.10 02/ppsc.20 040 0864.
+     con heterojunction solar cells. ACS Photonics 2021;8(12):3476–85. doi:10.1021/            [52] Wriedt T. Review of the null-ﬁeld method with discrete sources. J Quant Spec-
+     acsphotonics.1c00601.                                                                          trosc Radiat Transf 2007;106(1):535– 545. doi:10.1016/j.jqsrt.2007.01.043. IX
+[29] Pratesi F, Burresi M, Riboli F, Vynck K, Wiersma DS. Disordered photonic                       Conference on Electromagnetic and Light Scattering by Non-Spherical Particles
+     structures for light harvesting in solar cells. Opt Express 2013;21(S3):A460–8.           [53] Doicu A.. Acoustic and electromagnetic scattering analysis using discrete
+     doi:10.1364/OE.21.00A460.                                                                      sources. 20 0 0. 10.1016/B978-012219740-6/50 0 0 0-9
+[30] Vynck K, Burresi M, Riboli F, Wiersma DS. Photon management in two-                       [54] Eremin J, Orlov N, Rozenberg V. Scattering by non-spherical particles. Comput
+     dimensional disordered media. Nat Mater 2012;11(12):1017–22. doi:10.1038/                      Phys Commun 1994;79(2):201–14. doi:10.1016/0010- 4655(94)90068- X.
+     nmat3442.                                                                                 [55] Moreno E, Erni D, Hafner C, Vahldieck R. Multiple multipole method with
+[31] Gomard G, Preinfalk JB, Egel A, Lemmer U. Photon management in solution-                       automatic multipole setting applied to the simulation of surface plasmons
+     processed organic light-emitting diodes: a review of light outcoupling micro-                  in metallic nanostructures. J Opt Soc Am A 2002;19(1):101–11. doi:10.1364/
+     and nanostructures. J Photonics Energy 2016;6(3):030901. doi:10.1117/1.JPE.6.                  JOSAA.19.0 0 0101.
+     030901.                                                                                   [56] Blum H. A transformation for extracting new descriptors of shape. MIT Press;
+[32] Arslan D, Rahimzadegan A, Fasold S, Falkner M, Zhou W, Kroychuk M, Rock-                       1967. https://books.google.de/books?id=0Jl5zQEACAAJ.
+     stuhl C, Pertsch T, Staude I. Toward perfect optical diffusers: dielectric huygens        [57] Saha P, Borgefors G, di Baja G. Skeletonization: theory, methods and appli-
+     metasurfaces with critical positional disorder. Adv Mater 2022;34(5):2105868.                  cations. Elsevier Science; 2017. ISBN 9780081012925, https://books.google.de/
+     doi:10.1002/adma.202105868.                                                                    books?id=x7oIDgAAQBAJ.
+[33] Zhelyeznyakov MV, Zhan A, Majumdar A. Design and optimization of ellipsoid                [58] Stratton JA, Chu LJ. Diffraction theory of electromagnetic waves. Phys Rev
+     scatterer-based metasurfaces via the inverse T-matrix method. OSA Continuum                    1939;56:99–107. doi:10.1103/PhysRev.56.99.
+     2020;3(1):89–103. doi:10.1364/OSAC.376537.                                                [59] Tai C, Antennas I, Society P, Theory IM, Society T. Dyadic green functions in
+[34] Kim J, Yang Y, Badloe T, Kim I, Yoon G, Rho J. Geometric and physical                          electromagnetic theory. IEEE Press Publication Series. IEEE Press; 1994. ISBN
+     conﬁgurations of meta-atoms for advanced metasurface holography. InfoMat                       9780780304499, https://books.google.de/books?id=wiNRAAAAMAAJ.
+     2021;3(7):739–54. doi:10.1002/inf2.12191.                                                 [60] Morse P, Feshbach H. Methods of theoretical physics. International series in
+[35] Stefanou N, Yannopapas V, Modinos A. MULTEM 2: a new version of the                            pure and applied physics. McGraw-Hill; 1953. https://books.google.de/books?
+     program for transmission and band-structure calculations of photonic crys-                     id=l8ENAQAAIAAJ.
+     tals. Comput Phys Commun 20 0 0;132(1):189–96. doi:10.1016/S0010-4655(00)                 [61] Miller W. Symmetry and separation of variables. Encyclopedia of Mathematics
+     00131-4.                                                                                       and its Applications. Cambridge University Press; 2012. ISBN 9780521177399,
+[36] Egel A, Pattelli L, Mazzamuto G, Wiersma DS, Lemmer U. CELES: CUDA-                            https://books.google.de/books?id=ct6iSgAACAAJ.
+     accelerated simulation of electromagnetic scattering by large ensembles of                [62] Egel A, Theobald D, Donie Y, Lemmer U, Gomard G. Light scattering by oblate
+     spheres. J Quant Spectrosc Radiat Transf 2017a;199:103–10. doi:10.1016/j.jqsrt.                particles near planar interfaces: on the validity of the t-matrix approach. Opt
+     2017.05.010.                                                                                   Express 2016;24(22):25154–68. doi:10.1364/OE.24.025154.
+[37] Egel A, Czajkowski KM, Theobald D, Ladutenko K, Kuznetsov AS, Pattelli L.                 [63] Theobald D, Egel A, Gomard G, Lemmer U. Plane-wave coupling formalism for
+     SMUTHI: a python package for the simulation of light scattering by multiple                    t-matrix simulations of light scattering by nonspherical particles. Phys Rev A
+     particles near or between planar interfaces. J Quant Spectrosc Radiat Transf                   2017;96:033822. doi:10.1103/PhysRevA.96.033822.
+     2021;273:107846. doi:10.1016/j.jqsrt.2021.107846.                                         [64] Egel A, Eremin Y, Wriedt T, Theobald D, Lemmer U, Gomard G. Extending the
+[38] Theobald D, Beutel D, Borgmann L, Mescher H, Gomard G, Rockstuhl C, Lem-                       applicability of the T-matrix method to light scattering by ﬂat particles on
+     mer U. Simulation of light scattering in large, disordered nanostructures using                a substrate via truncation of sommerfeld integrals. J Quant Spectrosc Radiat
+     a periodic T-matrix method. J Quant Spectrosc Radiat Transf 2021;272:107802.                   Transf 2017b;202:279– 285. doi:10.1016/j.jqsrt.2017.08.016.
+     doi:10.1016/j.jqsrt.2021.107802.                                                          [65] Martin T. T-matrix method for closely adjacent obstacles. J Quant Spectrosc
+[39] Bertrand M, Devilez A, Hugonin J-P, Lalanne P, Vynck K. Global polarizability                  Radiat Transf 2019;234:40– 46. doi:10.1016/j.jqsrt.2019.06.001.
+     matrix method for eﬃcient modeling of light scattering by dense ensembles of              [66] Tsitsas NL, Zouros GP, Fikioris G, Leviatan Y. On methods employing aux-
+     non-spherical particles in stratiﬁed media. J Opt Soc Am A 2020;37(1):70–83.                   iliary sources for 2-D electromagnetic scattering by noncircular shapes.
+     doi:10.1364/JOSAA.37.0 0 0 070.                                                                IEEE Trans Antennas Propag 2018;66(10):5443–52. doi:10.1109/TAP.2018.
+[40] Skarda J, Trivedi R, Su L, Ahmad-Stein D, Kwon H, Han S, Fan S,                                2855963.
+     Vučković J. Low-overhead distribution strategy for simulation and optimiza-             [67] Zaridze R, Jobava R, Bit-Banik G, Karkasbadze D, Economou D, Uzunoglu N. The
+     tion of large-area metasurfaces. npj Comput Mater 2022;8(1):78. doi:10.1038/                   method of auxiliary sources and scattered ﬁeld singularities (caustics). J Elec-
+     s41524- 022- 00774- y.                                                                         tromagn Waves Appl 1998;12(11):1491–507. doi:10.1163/156939398X00430.
+[41] Beutel D, Groner A, Rockstuhl C, Fernandez-Corbaton I. Eﬃcient simulation of              [68] Kaklamani DI, Anastassiu HT. Aspects of the method of auxiliary sources (MAS)
+     biperiodic, layered structures based on the T-matrix method. J Opt Soc Am B                    in computational electromagnetics. IEEE Antennas Propag Mag 2002;44(3):48–
+     2021;38(6):1782–91. doi:10.1364/JOSAB.419645.                                                  64. doi:10.1109/MAP.2002.1028734.
+[42] Rahimzadegan A, Karamanos TD, Alaee R, Lamprianidis AG, Beutel D, Boyd RW,                [69] Kern AM, Martin OJF. Surface integral formulation for 3D simulations of plas-
+     Rockstuhl C. A comprehensive multipolar theory for periodic metasurfaces.                      monic and high permittivity nanostructures. J Opt Soc Am A 2009;26(4):732–
+     Adv Opt Mater 2022;10(10):2102059. doi:10.1002/adom.202102059.                                 40. doi:10.1364/JOSAA.26.0 0 0732.
+[43] Wiecha PR. pyGDM–a python toolkit for full-ﬁeld electro-dynamical simula-                 [70] Tagliasacchi A, Delame T, Spagnuolo M, Amenta N, Telea A. 3D skeletons:
+     tions and evolutionary optimization of nanostructures. Comput Phys Commun                      a state-of-the-art report. Comput Graphics Forum 2016;35(2):573–97. doi:10.
+     2018;233:167–92. doi:10.1016/j.cpc.2018.06.017.                                                1111/cgf.12865.
+[44] Mie G. Beitrge zur optik trber medien, speziell kolloidaler metallsungen. Ann             [71] Sun F, Choi Y, Yu Y, Wang W. Medial meshes a compact and accu-
+     Phys 1908;330(3):377–445. doi:10.10 02/andp.1908330 0302.                                      rate representation of medial axis transform. IEEE Trans Vis Comput Graph
+[45] Fruhnert M, Fernandez-Corbaton I, Yannopapas V, Rockstuhl C. Computing the                     2016;22:1278–90.
+     T-matrix of a scattering object with multiple plane wave illuminations. Beil-             [72] Zou JJ, Chang H-H, Yan H. A new skeletonization algorithm based on
+     stein J Nanotechnol 2017;8:614–26. doi:10.3762/bjnano.8.66.                                    constrained Delaunay triangulation. In: ISSPA ’99: Proceedings of the
+[46] Demésy G, Auger J-C, Stout B. Scattering matrix of arbitrarily shaped ob-                      Fifth International Symposium on Signal Processing and its Applications
+     jects: combining ﬁnite elements and vector partial waves. J Opt Soc Am A                       (IEEE Cat. No.99EX359), vol. 2; 1999. p. 927–30. doi:10.1109/ISSPA.1999.
+     2018;35(8):1401–9. doi:10.1364/JOSAA.35.001401.                                                815823.
+[47] Wriedt T. Generalized multipole techniques for electromagnetic and light                  [73] Burger S, Zschiedrich L, Pomplun J, Schmidt F. JCMsuite: an adaptive FEM
+     scattering. Elsevier Science; 1999. ISSN; ISBN 9780080532370, https://books.                   solver for precise simulations in nano-optics. In: Integrated Photonics and
+     google.de/books?id=I96l3oULCkwC.                                                               Nanophotonics Research and Applications. Optica Publishing Group; 2008.
+[48] Wriedt T, Eremin Y. The generalized multipole technique for light scattering:                  p. ITuE4. doi:10.1364/IPNRA.2008.ITuE4.
+     recent developments. Springer Series on Atomic, Optical, and Plasma Physics.              [74] Barnett A, Betcke T. Stability and convergence of the method of fundamen-
+     Springer International Publishing; 2018. ISBN 9783319748900, https://books.                    tal solutions for Helmholtz problems on analytic domains. J Comput Phys
+     google.de/books?id=_49QDwAAQBAJ.                                                               20 08;227(14):70 03–26. doi:10.1016/j.jcp.20 08.04.0 08.
+[49] Doicu A, Wriedt T, Eremin Y. Light scattering by systems of particles: null-ﬁeld          [75] Lakhtakia A, Iskander M, Durney C. An iterative extended boundary condition
+     method with discrete sources: theory and programs. Springer Series in Op-                      method for solving the absorption characteristics of lossy dielectric objects of
+     tical Sciences. Springer Berlin Heidelberg; 2006. ISBN 9783540336976, https:                   large aspect ratios. IEEE Trans Microw Theory Tech 1983;31(8):640–7. doi:10.
+     //books.google.de/books?id=NXK7BQAAQBAJ.                                                       1109/TMTT.1983.1131562.
+[50] Mishchenko M, Andrew A Lacis M, Travis L, Lacis A. Scattering, absorption, and            [76] Novotny L, Hecht B. Principles of nano-optics. 2nd ed. Cambridge University
+     emission of light by small particles. Cambridge University Press; 2002. ISBN                   Press; 2012. doi:10.1017/CBO9780511794193.
+     9780521782524, https://books.google.de/books?id=i6r1YFyK_g8C.
+
+
+
+
+                                                                                          15
+

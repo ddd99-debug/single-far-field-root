@@ -1,0 +1,1033 @@
+                                                               The linear sampling method for random sources∗
+                                                            Josselin Garnier† , Houssem Haddar‡ , and Hadrien Montanelli‡
+
+
+                                           Abstract. We present an extension of the linear sampling method for solving the sound-soft inverse acoustic
+                                                     scattering problem with randomly distributed point sources. The theoretical justification of our
+                                                     sampling method is based on the Helmholtz–Kirchhoff identity, the cross-correlation between mea-
+arXiv:2210.15560v2 [math.NA] 20 Mar 2023
+
+
+
+
+                                                     surements, and the volume and imaginary near-field operators, which we introduce and analyze.
+                                                     Implementations in MATLAB using boundary elements, the SVD, Tikhonov regularization, and
+                                                     Morozov’s discrepancy principle are also discussed. We demonstrate the robustness and accuracy
+                                                     of our algorithms with several numerical experiments in two dimensions.
+
+                                           Key words. inverse acoustic scattering problem, Helmholtz equation, linear sampling method, passive imag-
+                                                      ing, singular value decomposition, Tikhonov regularization, ill-posed problems
+
+                                           MSC codes. 35J05, 35R30, 35R60, 65M30, 65M32
+
+                                               1. Introduction. A typical inverse scattering problem is the identification of the shape
+                                           of a defect inside a medium by sending waves that propagate within. In the data acquisi-
+                                           tion step, several receivers record the medium’s response that forms the data of the inverse
+                                           problem; in the data processing step, numerical algorithms are used to recover an approxi-
+                                           mation of the shape from the measurements. What we have just described is an example of
+                                           active imaging, where both the sources and the receivers are controlled. In passive imaging,
+                                           only receivers are employed and the illumination comes from uncontrolled, random sources.
+                                           In this setup, it is the cross-correlations between the recorded signals that convey infor-
+                                           mation about the medium through which the waves propagate [23, 25]. This information
+                                           can be exploited, e.g., for velocity estimation [17] or reflector imaging [21, 22]. Particularly
+                                           important applications include crystal tomography and volcano monitoring by seismic in-
+                                           terferometry [30, 35]. In seismology applications, the sources are typically microseisms and
+                                           ocean swells. Passive imaging has also been successful in other domains, such as structural
+                                           health monitoring [19, 34], oceanography [24, 36, 40], or medical elastography [20].
+                                               We deal, in this paper, with the data processing step for the sound-soft inverse acoustic
+                                           scattering problem, around resonance, in passive imaging. While there are many techniques
+                                           available for this problem in active imaging, including PDE-constrained optimization [8],
+                                           Newton [27, 28], level-set [18], factorization [29] and sampling methods [12, 13], only lin-
+                                           earization approaches have been developed so far in passive imaging [1, 2]. However, around
+                                           resonance, inverse scattering problems are highly nonlinear—linearization strategies cannot
+                                           be employed. On top of their long reconstruction times, PDE-constrained optimization,
+                                              ∗
+                                                Submitted to the editors 27 October 2022.
+                                                Funding: This work was supported by the Interdisciplinary Centre for Defence and Security (CIEDS).
+                                              †
+                                                CMAP, École Polytechnique, IP Paris, 91120 Palaiseau, France.
+                                              ‡
+                                                Inria, UMA, Ensta Paris, IP Paris, 91120 Palaiseau, France.
+                                                                                                1
+2                                                            J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+and Newton and level-set methods rely on some a priori information to initialize the corre-
+sponding iterative procedures. This is not the case for factorization and sampling methods,
+which have notable computational speed and require very little a priori information on the
+scatterer. The linear sampling method (LSM) goes back to Colton and Kirsch in 1996 [13];
+regularization was introduced the following year [16], and significant numerical validation
+was reported in 2003 [12]. Several extensions to the LSM have been proposed in the last two
+decades, including the generalized LSM, based on an exact characterization of the target’s
+shape in terms of the far-field operator, for full- [3] and limited-aperture measurements [4].
+Details about the history and the evolution of the LSM can be found in the 2018 SIAM re-
+view article of Colton and Kress [14]; details about the mathematics in the books [9, 10, 15].
+For factorization methods, we refer to the book of Kirsch and Grinberg [29]. Links between
+sampling and factorization methods can be found in [10]. To conclude this paragraph, it is
+worth highlighting that when it comes to high-definition reconstructions, iterative methods
+may prove to be the most suitable approach. Combining sampling and iterative methods
+can be advantageous in such cases, e.g., using the former to initialize the latter, as it allows
+for the benefits of both methods to be leveraged [7].
+    We propose, in this paper, an extension of the LSM for solving the sound-soft inverse
+acoustic scattering problem with randomly distributed point sources. The theoretical justifi-
+cation of our method is based on the Helmholtz–Kirchhoff identity and the cross-correlation
+between measurements (section 2), and on the mathematical properties of the volume (sec-
+tion 3) and imaginary near-field operators (section 4). Implementations in MATLAB using
+boundary elements, the SVD, Tikhonov regularization, and Morozov’s discrepancy principle
+are also discussed, together with numerical experiments in two dimensions (section 5).
+   2. The Helmholtz–Kirchhoff identity and cross-correlation. Acoustic scattering is
+governed by the Helmholtz equation ∆u + k 2 u = 0, whose Green’s function is1
+
+                          i (1)                                                 eik|x−y|
+(2.1)            φ(x, y) = H0 (k|x − y|) (d = 2),                  φ(x, y) =               (d = 3).
+                          4                                                    4π|x − y|
+                                                       (1)
+The number k > 0 is the wavenumber and H0 denotes the Hankel function of the first kind
+of order 0. The Helmholtz–Kirchhoff identity for the Green’s function reads [23, Thm. 2.2]
+                                             Z
+(2.2)                φ(x, y) − φ(x, y) = 2ik    φ(x, z)φ(y, z)dS(z),
+                                                             Σ
+
+where the surface Σ encloses x and y and is far from them. The identity (2.2) connects the
+imaginary part of the measurements at x of point sources located at y (left) to the cross-
+correlation between the measurements at x and y of point sources located on Σ (right).
+    The Helmholtz–Kirchhoff identity applies to total fields, too. Let D ⊂ Rd be a bounded
+domain whose complement is connected and y ∈ Rd . A point source located at y ∈ Rd \ D
+    1
+        The Green’s function is the solution to ∆u(x, y) + k2 u(x, y) = δ(x − y) in Rd .
+THE LINEAR SAMPLING METHOD FOR RANDOM SOURCES                                                  3
+
+
+transmits a unit-amplitude time-harmonic signal that generates the incident field φ(·, y).
+The scattered field us (·, y) ∈ Hloc1 (Rd \ D) for a sound-soft defect D is the solution to
+
+                                 s          2 s                d
+                           ∆u (·, y) + k u (·, y) = 0 in R \ D,
+                          
+(2.3)                         φ(·, y) + us (·, y) = 0 on ∂D,
+                          
+                           s
+                              u (·, y) is radiating.
+Note that the (Sommerfeld) radiation condition in (2.3) reads
+                         s         
+                    d−1  ∂u       s
+(2.4)          lim r 2      − iku = 0, r = |x| (uniformly in x/|x|).
+              r→∞        ∂r
+The total field is then defined as u(x, y) = φ(x, y) + us (x, y). Similar arguments to those
+used in the proof of [23, Thm. 2.2] lead to the Helmholtz–Kirchhoff identity for total fields,
+                                               Z
+(2.5)                  u(x, y) − u(x, y) = 2ik    u(x, z)u(y, z)dS(z).
+                                                  Σ
+This immediately implies the following relationship for the scattered fields,
+                                     Z                         h               i
+           s           s
+(2.6)     u (x, y) − u (x, y) = 2ik     u(x, z)u(y, z)dS(z) − φ(x, y) − φ(x, y) .
+                                         Σ
+    Let xj , 1 ≤ j ≤ J, and y m , 1 ≤ m ≤ M , be measurement points and point sources both
+located on a surface ∂B that encloses D. The standard LSM for near-field measurements,
+in active imaging, relies on the construction of the near-field matrix N ac with entries
+                        ac
+(2.7)                  Njm = us (xj , y m ),   1 ≤ j ≤ J,   1 ≤ m ≤ M.
+The matrix N ac corresponds to the medium’s response, measured at xj , to the illumination
+by point sources located at y m ; see Figure 1. Here, the positions of both measurement
+points and point sources are known and controlled. This matrix is filled out in the data
+acquisition step, which entails the solution of (2.3) for each y m . In the processing step, we
+numerically probe the medium by solving the linear system N ac gz = φz for various z ∈ Rd .
+(The right-hand side is defined by (φz )j = φ(xj , z), 1 ≤ j ≤ J.) The boundary ∂D of the
+defect D coincides with those points z for which the value of kgz k2 is large [15, sect. 5.6].
+    We now turn our attention to passive imaging. In the first setup, we assume that the
+measurement points xj are located in some bounded volume B ⊂ Rd \ D (as opposed to a
+surface ∂B; we shall justify this later). Let Σ be a surface that encloses B and D, and let
+us assume that there are L > 0 point sources z ` randomly distributed on Σ. These sources
+can transmit a unit-amplitude time-harmonic signal, one by one, so that it is possible to
+measure the total fields u(xj , z ` ). Moreover, it is possible to compute φ(xj , xm ), so we can
+evaluate the cross-correlation matrix C with entries
+                       L
+               2ik|Σ| X                             h                         i
+(2.8) Cjm =               u(xj , z ` )u(xm , z ` ) − φ(xj , xm ) − φ(xj , xm ) , 1 ≤ j, m ≤ J,
+                  L
+                       `=1
+4                                                         J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+                                                     ∂B
+
+
+
+
+                              ym                      D                      xj
+
+
+
+
+     Figure 1. In active imaging, the defect D is illuminated by controlled, deterministic point sources located
+at y m ; the medium’s response is recorded at xj . Here, the y m ’s and the xj ’s are located on a surface ∂B
+that encloses D—more general configurations, including limited-aperture measurements, are allowed [4].
+
+
+where |Σ| is the area of Σ. The matrix (2.8) corresponds to the discretization of the right-
+hand side of (2.6) at points z ` with uniform weights and evaluated at xj and xm , i.e.,
+                        Z                            h                        i
+(2.9)        Cjm ≈ 2ik     u(xj , z)u(xm , z)dS(z) − φ(xj , xm ) − φ(xj , xm ) .
+                              Σ
+                                         √
+The quadrature error in (2.9) is O(1/ L) in general, in both two and three dimensions.
+In two dimensions, if the z ` ’s correspond to a β-perturbed trapezoidal rule, then the error
+improves to O(1/Lσ−4β ) whenever the integrand has σ > 4β + 1/2 derivatives [5, Thm. 1].
+We will come back to this in section 5. Combining (2.9) with (2.6) we obtain
+
+(2.10)                            Cjm ≈ Njm − Njm ,          1 ≤ j, m ≤ J,
+
+where the matrix N is the near-field matrix (2.7) for co-located receivers and sources:
+
+(2.11)                             Njm = us (xj , xm ),      1 ≤ j, m ≤ J.
+
+Note that the relationship (2.10) relates the imaginary part of the near-field matrix (right)
+to the cross-correlation between the total fields generated by the random sources z ` (left).
+This motivates the introduction of the imaginary near-field matrix I,
+
+(2.12)           Ijm = Njm − Njm = us (xj , xm ) − us (xj , xm ),             1 ≤ j, m ≤ J.
+
+In the rest of the paper, we will justify the utilization of the matrix (2.12) for the LSM in
+active imaging. If the LSM works for (2.12) in active imaging, then, via (2.10), it will work
+for (2.8) in passive imaging. The setup we have just described is illustrated in Figure 2.
+THE LINEAR SAMPLING METHOD FOR RANDOM SOURCES                                                              5
+
+
+                                                                Σ
+
+
+
+                                                        xm
+
+                                 z`            B               D
+                                                        xj
+
+
+
+
+    Figure 2. In passive imaging, the defect D is illuminated by uncontrolled, random sources located at
+points z ` , which we assume to be distributed on a surface Σ. The medium’s response is recorded at points
+xj and xm , contained in some volume B; cross-correlation between these measurements is then carried out.
+This is equivalent, via the relationship (2.10), to recording at xj the imaginary part of the illumination by
+controlled, deterministic sources located at xm .
+
+
+    It is possible to consider another setup. We still assume that the measurement points xj
+are located in some bounded volume B ⊂ Rd \D. We assume that a noise source distribution
+localized on a surface Σ enclosing B and D transmits random signals (n(z))z∈Σ such that
+(2.13)                                n(z)n(z 0 ) = δ(z − z 0 )δΣ (z),
+where h·i stands for a statistical average. In other words, the noise source distribution is
+delta-correlated in space and uniformly distributed on the surface Σ. This random source
+generates the random incident field
+                                        Z
+                                 i
+(2.14)                         U (x) =     φ(x, z)n(z)dS(z).
+                                                Σ
+
+The random scattered field U s for a sound-soft defect D is the solution to
+                                       s     2 s        d
+                                   ∆U + k U = 0 in R \ D,
+                                  
+(2.15)                              U i + U s = 0 on ∂D,
+                                  
+                                   s
+                                    U is radiating.
+
+The total field is U = U i + U s and it is of the form
+                                          Z
+(2.16)                           U(x) =      u(x, z)n(z)dS(z).
+                                                Σ
+
+It is a random field with mean zero and covariance
+                         D           E Z
+(2.17)                     U(x)U(x0 ) =    u(x, z)u(x0 , z)dS(z).
+                                                    Σ
+6                                               J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+From the measurements U(xj ) of the total field U(x) and the computed φ(xj , xm ), we can
+compute the covariance matrix
+                      D             E h                         i
+(2.18)      Cjm = 2ik U(xj )U(xm ) − φ(xj , xm ) − φ(xj , xm ) , 1 ≤ j, m ≤ J,
+
+where the statistical average can be estimated by an empirical over repeated measurements
+with independent realizations of the source term (n(z))z∈Σ . By (2.6) we have that
+
+(2.19)                           Cjm = Njm − Njm = Ijm ,
+
+where I is the imaginary near-field matrix (2.12).
+     Let us conclude this section with a few comments. The reason why we need to consider
+a volume B, as opposed to a surface ∂B, is because the scattered fields us − us in the right-
+hand side of (2.10) do not satisfy the radiation condition (2.4). We will study the properties
+of the volume near-field operator in a volume B in the next section (the near-field operator
+is the continuous analogue of the near-field matrix (2.11)); the imaginary volume near-field
+operator will be studied in the following section (the continuous analogue of (2.12)).
+    3. The volume near-field operator. Let B ⊂ Rd \ D be a bounded domain and define
+
+(3.1)                   W (B) = {g ∈ L2 (B) : ∆g + k 2 g = 0 in B},
+
+which is a Hilbert space equipped with the L2 (B)-scalar product. We assume that ∂D
+and ∂B are smooth enough to allow the forming of Dirichlet and Neumann traces and the
+application of partial integration formulas (Lipschitz continuity is a sufficient condition).
+We start by introducing so-called volume potentials, which play the role of Herglotz wave
+functions in the standard LSM [15, Def. 3.26].
+    Definition 3.1 (Volume potential). A volume potential is a function
+                                   Z
+(3.2)                      v(x) =      φ(x, y)g(y)dy, x ∈ Rd ,
+                                     B
+
+for some g ∈ W (B). It satisfies the inhomogeneous Helmholtz equation ∆v + k 2 v = −gχB
+in Rd , where χB denotes the characteristic function of the domain B.
+    In the rest of the paper, we will denote by us (·, y) ∈ Hloc
+                                                             1 (Rd \ D) the solution to the
+
+scattering problem (2.3) for the incident wave φ(·, y). By linearity with respect to φ(·, y),
+for a given kernel g ∈ W (B), the solution v s ∈ Hloc
+                                                  1 (Rd \ D) to the scattering problem
+
+                                   s     2 s        d
+                               ∆v + k v = 0 in R \ D,
+                              
+(3.3)                           v i + v s = 0 on ∂D,
+                              
+                               s
+                                v is radiating,
+THE LINEAR SAMPLING METHOD FOR RANDOM SOURCES                                                  7
+
+
+for the incident wave
+                                          Z
+                                i
+(3.4)                          v (x) =        φ(x, y)g(y)dy,    x ∈ Rd ,
+                                          B
+
+is given by
+                                      Z
+(3.5)                     v s (x) =       us (x, y)g(y)dy,     x ∈ Rd \ D,
+                                      B
+
+and has near-field pattern v s |B .
+   We are now ready to introduce near-field operators in a volume B, which we call volume
+near-field operators (near-field operators are usually defined on surfaces ∂B; see [4, sect. 5]).
+The following theorem mirrors that of the far-field operator F [15, Thm. 3.30].
+    Theorem 3.2 (Volume near-field operator). The volume near-field operator N ,
+
+(3.6)                      N : W (B) → W (B),
+                                      Z
+                           (N g)(x) =   us (x, y)g(y)dy,            x ∈ B,
+                                              B
+
+is injective and has dense range if k 2 is not a Dirichlet eigenvalue of −∆ in D.
+    Proof. We first show that N is injective. Let g ∈ W (B) and consider the scattered field
+                                Z
+                          s
+(3.7)                   v (x) =     us (x, y)g(y)dy, x ∈ Rd \ D.
+                                      B
+
+It is a radiating solution to the Helmholtz equation in Rd \ D for the incident wave
+                                     Z
+                              i
+(3.8)                        v (x) =   φ(x, y)g(y)dy, x ∈ Rd ,
+                                          B
+
+with near-field pattern v s |B = N g. Suppose that N g = 0. This leads to v s = 0 in Rd \ D
+by the unique continuation principle. Moreover, the regularity of v s ∈ Hloc 1 (Rd \ D) at the
+
+boundary implies that v s = 0 on ∂D, and the boundary condition v i + v s = 0 on ∂D leads
+to v i = 0 on ∂D. Since v i is a solution to the Helmholtz equation in D, vi |∂D = 0 gives
+vi = 0 in D (since k 2 is not a Dirichlet eigenvalue of −∆ in D). Furthermore, since v i is a
+solution to the Helmholtz equation in Rd \B, this means that v i = 0 in Rd \B (by the unique
+continuation principle). Besides, the regularity of v i ∈ Hloc
+                                                           2 (Rd ) yields v i = ∂v i /∂n = 0 on
+
+∂B, i.e., v i ∈ H02 (B). Now, taking the L2 (B)-scalar product of
+
+(3.9)                                 ∆v i + k 2 v i = −g    in B
+
+with g ∈ W (B), we obtain
+                      Z
+(3.10)                   (∆v i (x) + k 2 v i (x))g(x)dx = −kgk2L2 (B) .
+                           B
+8                                                     J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+                                                       V : W (B) → H 1/2 (∂D)
+
+
+
+                                                                                  ∂D
+                                                 B                        D
+
+                   N : W (B) → W (B)
+
+                                                       A : H 1/2 (∂D) → W (B)
+
+    Figure 3. The near-field operator N is related to the operators V and A via the factorization N = −AV .
+The operator V corresponds to a superposition of point sources located in B and evaluated on ∂D, while the
+operator A maps the boundary values on ∂D of radiating solutions to the Helmholtz equation onto near-field
+measurements in B.
+
+
+Since v i ∈ H02 (B) and ∆g + k 2 g = 0 in B, the left-hand side vanishes—and so does g.
+    To show that N has dense range, we note that the dual operator N ∗ ,
+(3.11)                       N ∗ : W (B) → W (B),
+                                         Z
+                                ∗
+                             (N g)(x) =    us (x, y)g(y)dy,          x ∈ B,
+                                             B
+
+is injective since N ∗ g = N g.
+    The conjugate operator N ,
+(3.12)                       N : W (B) → W (B),
+                                        Z
+                             (N g)(x) =   us (x, y)g(y)dy,           x ∈ B,
+                                            B
+coincides with the dual operator N ∗ and indeed shares the same properties as N .
+    A key step in the analysis of the LSM is to factorize N . We shall prove in Theorem 3.5
+that N admits the factorization N = −AV , with V and A described in Theorem 3.3 and
+Theorem 3.4 below. These operators are the analogues of the Herglotz operator H and the
+boundary-to-far-field operator A characterized in [15, Cor. 5.32] and [15, Cor. 5.33] for the
+far-field operator F = −AH. Their domain and range are illustrated in Figure 3.
+    Theorem 3.3 (Volume operator). The volume operator V ,
+(3.13)                       V : W (B) → H 1/2 (∂D),
+                                        Z
+                             (V g)(x) =   φ(x, y)g(y)dy,           x ∈ ∂D,
+                                            B
+
+is injective and has dense range if k 2 is not a Dirichlet eigenvalue of −∆ in D.
+THE LINEAR SAMPLING METHOD FOR RANDOM SOURCES                                                         9
+
+
+       Proof. We start with the injectivity. Let g ∈ W (B) and consider the volume potential
+                                        Z
+                                   i
+(3.14)                        v (x) =           φ(x, y)g(y)dy,   x ∈ Rd .
+                                            B
+
+It is a solution to the Helmholtz equation in D with boundary data v i |∂D = V g. Suppose
+that V g = 0. This implies that v i = 0 in D since k 2 is not a Dirichlet eigenvalue of −∆
+in D. We conclude that g = 0 with the same arguments as those used to prove Theorem 3.2.
+     We now show that V has dense range by showing that the dual operator V ∗ ,
+
+(3.15)                      V ∗ : H −1/2 (∂D) → W (B),
+                                          Z
+                            (V ∗ ϕ)(x) =      φ(x, y)ϕ(y)dy,        x ∈ B,
+                                                ∂D
+
+is injective. Let ϕ ∈ H −1/2 (∂D) and consider the conjugate single-layer potential,
+                                        Z
+                               i
+(3.16)                        v (y) =           φ(x, y)ϕ(x)dx,   y ∈ Rd .
+                                         ∂D
+
+It is a solution to the Helmholtz equation in both Rd \D and D, which satisfies the absorption
+condition,2 and with near-field pattern v i |B = V ∗ ϕ. Suppose that V ∗ ϕ = 0. By the unique
+continuation principle, one has v i = 0 in Rd \ D, and the regularity of v i ∈ Hloc1 (Rd \ D)
+          i                         i                        2
+yields v = 0 on ∂D, and hence v = 0 in all of D (since k is not a Dirichlet eigenvalue of
+−∆ in D). Therefore, we have that v i = 0 in Rd , and ϕ = 0 follows from the jump relations
+of the conormal derivative of the single-layer potential [15, Eqn. (3.2)].
+       Again, it follows immediately that the conjugate operator V ,
+
+(3.17)                      V : W (B) → H 1/2 (∂D),
+                                       Z
+                            (V g)(x) =   φ(x, y)g(y)dy,           x ∈ ∂D,
+                                            B
+
+shares the same properties as V .
+    We now introduce the operator A, which maps the boundary values on ∂D of radiating
+solutions onto the near-field measurements in B; see Figure 3.
+    Theorem 3.4 (Boundary-values-to-near-field operator). Let A : H 1/2 (∂D) → W (B) be
+                                                                                1 (Rd \D)
+the operator that maps the boundary values f = w|∂D of radiating solutions w ∈ Hloc
+to the Helmholtz equation onto the near-field pattern Af = w|B . It is bounded, injective,
+and has dense range.
+   2
+    The absorption condition is the conjugate condition of the Sommerfeld radiation condition (2.4), and
+              d−1
+reads limr→∞ r 2 ∂w
+                            
+                   ∂r
+                      + ikw = 0 for r = |x| (uniformly in x/|x|).
+10                                               J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+    Proof. It is bounded because the exterior Helmholtz Dirichlet problem is well-posed.
+To prove that it is injective, let f ∈ H 1/2 (∂D) and suppose that Af = 0. This implies
+that the radiating solution w to the Helmholtz equation with near-field pattern w|B = Af
+vanishes in Rd \ D by the unique continuation principle. The regularity of w ∈ Hloc
+                                                                                 1 (Rd \ D)
+
+leads to w|∂D = f = 0.
+    To show that A has dense range, we write it as an integral operator using Green’s for-
+mula [15, Eqn. (2.9)], Green’s second theorem [15, Eqn. (2.3)], and the radiation condition,
+                                   Z
+                                       ∂u(x, y)
+(3.18)                 (Af )(x) =               f (y)dS(y), x ∈ B,
+                                    ∂D ∂n(y)
+
+where u(·, y) denotes the total field associated with the Helmholtz scattering problem (2.3)
+for the incident wave φ(·, y). Let g ∈ W (B) and suppose that
+                         Z
+(3.19)                      (Af )(x)g(x)dx = 0, ∀f ∈ H 1/2 (∂D).
+                          B
+
+Interchanging the orders of integration gives
+                Z Z
+                       ∂u(x, y)
+(3.20)                           g(x)dxf (y)dS(y) = 0,        ∀f ∈ H 1/2 (∂D).
+                 ∂D B ∂n(y)
+
+Consider the volume potential
+                                      Z
+                              i
+(3.21)                     v (y) =        φ(x, y)g(x)dx,   y ∈ Rd ,
+                                      B
+
+whose corresponding scattered and total fields are
+                               Z
+                        s
+(3.22)                 v (y) =    us (x, y)g(x)dx, y ∈ Rd \ D,
+                              Z B
+
+(3.23)                 v(y) =    u(x, y)g(x)dx, y ∈ Rd \ D.
+                                  B
+
+We rewrite the density relation (3.20) as
+                     Z
+                          ∂v(x, y)
+(3.24)                             f (y)dS(y) = 0,     ∀f ∈ H 1/2 (∂D).
+                      ∂D ∂n(y)
+
+This implies that ∂v/∂n = 0 on ∂D, and since v = 0 on ∂D, one has v = 0 in Rd \ {D ∪ B}
+via Holmgren’s theorem. Since v is as smooth as v i ∈ Hloc
+                                                       2 (Rd ), one has v = ∂v/∂n = 0 on
+                                       s
+the boundary ∂B. Moreover, because v satisfies the Helmholtz equation in B, we have
+
+(3.25)                     ∆v + k 2 v = ∆v i + k 2 v i = −g   in B.
+
+We conclude the proof by taking the L2 (B)-scalar product with g ∈ W (B).
+THE LINEAR SAMPLING METHOD FOR RANDOM SOURCES                                               11
+
+
+   The operator A : H 1/2 (∂D) → W (B), which maps the boundary values g = w|∂D of
+                         1 (Rd \ D) of the Helmholtz equation onto the near-field pattern
+absorbing solutions w ∈ Hloc
+Ag = w|B , shares the same properties as A.
+   Theorem 3.5 (Factorization). The near-field operator N may be factored as N = −AV .
+Similarly, the operators N , V , and A are related via the factorization N = −A V .
+      Proof. Since v s |B = N g represents the near-field pattern of the scattered field corre-
+sponding to the incident wave v i |∂D = V g, we clearly have that N g = A(−V g) using
+v s |∂D = −v i |∂D . The same proof holds for the conjugate operators.
+    Another key ingredient in the analysis of the LSM is the characterization of the range
+of the operator A. We show in the following lemma that the near-field measurements of a
+point source belong to the range of A if and only if that point source is located inside D.
+Once again, this lemma mirrors that of far-field measurements [15, Lem. 5.34].
+    Lemma 3.6 (Range). φ|B (·, z) ∈ range(A) if and only if z ∈ D.
+    Proof. If z ∈ D, then φ|∂D (·, z) ∈ H 1/2 (∂D) and φ|B (·, z) = Aφ|∂D (·, z). If z ∈/ D,
+assume that there exists f ∈ H 1/2 (∂D) such that Af = φ|B (·, z). Therefore, by the unique
+continuation principle in (Rd \ D) \ {z}, the solution u ∈ Hloc    1 (Rd \ D) to the exterior
+
+Dirichlet problem with u|∂D = f must coincide with φ(·, z) in (Rd \ D) \ {z}. If z ∈ Rd \ D,
+this contradicts the regularity of u. If z ∈ ∂D, from the boundary condition one has that
+φ|∂D (·, z) = f ∈ H 1/2 (∂D), which is a contradiction to φ(·, z) ∈
+                                                                  / H 1 (D) when z ∈ ∂D.
+    4. The imaginary near-field operator. In the previous section, we explored the prop-
+erties of the near-field operator N in a volume B, as well as those of its factors V and A.
+The various results we proved, in particular Lemma 3.6, will be essential to justify the use
+of the LSM for the imaginary near-field operator I, which we introduce next.
+    Theorem 4.1 (Imaginary near-field operator). The imaginary near-field operator I,
+
+(4.1)              I : W (B) → W (B),
+                             Z h                     i
+                   (Ig)(x) =    us (x, y) − us (x, y) g(y)dy,      x ∈ B,
+                                B
+
+is injective and has dense range if k 2 is not a Dirichlet eigenvalue of −∆ in D.
+    Proof. We first show that I is injective. Let us define the scattered fields
+                                  Z
+(4.2)                   v s (x) =    us (x, y)g(y)dy, x ∈ Rd \ D,
+                                  ZB
+(4.3)                   ws (x) =     us (x, y)g(y)dy, x ∈ Rd \ D.
+                                    B
+
+Note that v s is a radiating solution to the Helmholtz equation in Rd \ D for the incident
+wave v i |∂D = V g with near-field pattern v s |B = N g, while ws is an absorbing solution to
+12                                               J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+the Helmholtz equation in Rd \ D for the incident wave wi |∂D = V g with conjugate near-
+field pattern ws |B = N g. Suppose that Ig = 0, which yields v s |B = ws |B . Since v s and
+ws are both solutions to the Helmholtz equation in Rd \ D, this implies v s = ws in Rd \ D
+by the unique continuation principle. Finally, v s is radiating while ws is absorbing, hence
+both v s = 0 and ws = 0 in Rd \ D, and in particular in B; g = 0 follows from Theorem 3.2.
+     To show that I has dense range, we observe that the dual operator I ∗ ,
+
+(4.4)               I ∗ : W (B) → W (B),
+                                 Z h                      i
+                    (I ∗ g)(x) =     us (x, y) − us (x, y) g(y)dy,   x ∈ B,
+                                  B
+
+verifies I ∗ g = −Ig and, hence, is injective.
+    A very last result is needed before we can prove our main result—it concerns the density
+of the image of the so-called product volume operator.
+     Theorem 4.2 (Product volume operator). The product volume operator V,
+
+(4.5)                        V : W (B) → H 1/2 (∂D) × H 1/2 (∂D),
+                             Vg = (V g, V g),
+
+is injective and has dense range if k 2 is not a Dirichlet eigenvalue of −∆ in D.
+   Proof. The operator V is trivially injective via Theorem 3.3 for V and V . To show that
+V has dense range, we prove that the dual operator V ∗
+
+(4.6)                      V ∗ : H −1/2 (∂D) × H −1/2 (∂D) → W (B)
+                                                 ∗
+                           V ∗ (ϕ, ψ) = V ∗ ϕ + V ψ,
+
+is injective. Let ϕ, ψ ∈ H −1/2 (∂D) and consider the conjugate single-layer potential v i and
+the single-layer potential wi defined by
+                                   Z
+                           i
+(4.7)                     v (y) =      φ(x, y)ϕ(x)dS(x), y ∈ Rd ,
+                                   Z∂D
+(4.8)                     wi (y) =     φ(x, y)ψ(x)dS(x), y ∈ Rd .
+                                      ∂D
+
+Note that v i and wi are solutions to the Helmholtz equation in Rd \ D and D, with near-
+field patterns v i |B = V ∗ ϕ and wi |B = V ∗ ψ. Suppose that V ∗ (ϕ, ψ) = 0. This implies that
+v i +wi = 0 in Rd \D (unique continuation principle). The regularity of v i +wi ∈ Hloc1 (Rd \D)
+
+yields v i + wi = 0 on ∂D, and hence v i + wi = 0 in D (since k 2 is not a Dirichlet eigenvalue
+for −∆ in D). Therefore, v i + wi = 0 in Rd . Since v i is absorbing while wi is radiating, we
+further have that v i = wi = 0 in Rd . Finally, the jump relations of the single-layer potential
+through ∂D imply that ϕ = ψ = 0.
+THE LINEAR SAMPLING METHOD FOR RANDOM SOURCES                                                13
+
+
+    We have collected all the necessary ingredients to prove the main result of our paper,
+which justifies the use of the LSM with the imaginary near-field operator I. The following
+theorem echoes that of the far-field operator [15, Thm. 5.35].
+    Theorem 4.3 (Linear sampling method for I). Let us assume that k 2 is not a Dirichlet
+eigenvalue of −∆ in D. For any z ∈ D and  > 0, there exists gz ∈ W (B) such that
+
+(4.9)                               kIgz − φ|B (·, z)kL2 (B) < .
+
+Moreover, the volume potential V gz and the conjugate volume potential V gz remain bounded
+in the H 1/2 (∂D)-norm as  → 0.
+    For any z ∈/ D, every gz ∈ W (B) that satisfies (4.9) for any  > 0 is such that
+
+(4.10)            lim kV gz kH 1/2 (∂D) = ∞       or   lim kV gz kH 1/2 (∂D) = ∞.
+                  →0                                   →0
+
+   Proof. Let z ∈ D, which implies that φ|∂D (·, z) ∈ H 1/2 (∂D). Under our assumption
+on k, from Theorem 4.2, given any  > 0, there exists a sequence gz ∈ W (B) such that
+                                                                   
+(4.11)                  kV gz + φ|∂D (·, z)kH 1/2 (∂D) <                   ,
+                                                            2 max(kAk, kAk)
+                                                      
+(4.12)                  kV gz kH 1/2 (∂D) <                   .
+                                               2 max(kAk, kAk)
+
+The factorizations N = −AV and N = −A V , combined with the triangle inequality, yield
+
+(4.13)                              kIgzn − φ|B (·, z)kL2 (B) ≤ .
+
+                       / D and consider gz ∈ W (B) that satisfies (4.9) such that
+    Suppose now that z ∈
+
+(4.14)        lim sup kV gz kH 1/2 (∂D) < ∞ and        lim sup kV gz kH 1/2 (∂D) < ∞.
+               →0                                          →0
+
+Without loss of generality, we assume that V gz and V gz weakly converge to some functions
+f and g in H 1/2 (∂D) as  → 0. Let v s ∈ Hloc   1 (Rd \ D) be the radiating solution to the
+
+Helmholtz equation with v s = f on ∂D, and let v s |B be its near-field pattern. Similarly,
+let ws ∈ Hloc
+            1 (Rd \ D) be the absorbing solution to the Helmholtz equation with w s = g on
+
+∂D, and let ws |B be its near-field pattern. Since N gz and N gz are the near-field patterns
+for the incident fields −V gz and −V gz , we conclude that φ|B (·, z) = −v s |B − ws |B at the
+limit  → 0. Using the unique continuation principle, and equating radiating and absorbing
+solutions, this yields φ(·, z) = −v s and ws = 0 in Rd \ D, and in particular in B. This
+means that φ|B (·, z) ∈ range(A), which contradicts Lemma 3.6.
+   Theorem 4.3 legitimizes the utilization of the imaginary near-field matrix (2.12) for the
+LSM in active imaging. As a byproduct, it also supports the LSM with the cross-correlation
+14                                                 J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+matrix (2.8) in passive imaging. Note that it is possible to prove the same theorem with
+αφ|B (·, z) + βφ|B (·, z) for some α, β ∈ C instead of φ|B (·, z) in (4.9).
+    We would like to emphasize that Theorem 4.3 does not fully justify the numerical algo-
+rithms of section 5, in which the approximate solution is built using Tikhonov regularization
+and Morozov’s discrepancy principle. This is a well-known shortcoming of the LSM, which
+motivated the introduction of factorization methods [29] and the GLSM [3]. It would be in-
+deed interesting to generalize the latter methods to random sources and cross-correlations.
+In the case of point scatterers, however, one can provide a rigorous justification of the LSM;
+see, e.g., [26]. We provide such a proof for the imaginary near-field operator in Appendix A.
+     5. Numerical experiments. We mentioned in section 2 that the solution to the sound-
+soft inverse acoustic scattering problem with the LSM consists of two steps. (We will focus
+on the cross-correlation matrix, but what we will describe below applies to the near-field
+and imaginary near-field matrices, too.) First, the cross-correlation matrix C is filled out
+in the data acquisition step (direct problem). Second, we probe the medium by solving the
+linear system Cgz = φz , for various z ∈ Rd , in the data processing step (inverse problem).
+The boundary ∂D of the defect D coincides with those points z for which kgz k2 is large.
+     Solving the direct problem. To fill out the matrix C in (2.8), we must solve the exterior
+Dirichlet problem (2.3) for L random sources z ` , and then evaluate the total field at mea-
+surement points xj . Our implementations in MATLAB employ gypsilab, an open-source
+MATLAB toolbox for fast numerical computation with finite and boundary elements in 2D
+and 3D. We utilize the single-layer formulation of the exterior Dirichlet problem—weakly
+singular and near-singular integrals may be computed with the method described in [32].
+(It is preferable, in general, to utilize a combined integral equation approach, with both the
+single- and double-layer potentials, which is coercive when the wavenumber is large [37].
+For our experiments, computations with the single-layer potential are completely fine.)
+     Solving the inverse problem. Once the matrix C has been filled out, we add some random
+noise to it to generate a matrix Cδ (this simulates noisy measurements). To solve Cδ gz = φz ,
+we compute the SVD of the matrix Cδ , Cδ = Uδ Sδ Vδ∗ , and apply Tikhonov regularization
+with parameter α > 0. We arrive at the following equation for each component 1 ≤ j ≤ J,
+                                                  σj
+(5.1)                              (Vδ∗ gz )j =        (U ∗ φz )j ,
+                                                α + σj2 δ
+where the σj ’s are the singular values. To choose the regularization parameter α, we use
+Morozov’s discrepancy principle, which enforces
+(5.2)                             kCδ gz − φz k22 = δ 2 kgz k22 ,
+where δ = kCδ − Ck2 . Since kCδ gz − φz k2 = kUδ∗ (Cδ gz − φz ) k2 and kgz k2 = kVδ∗ gz k2 , by
+combining (5.1) with (5.2), we end up with the following equation to solve for α,
+                                J
+                                X α2 − δ 2 σj2
+(5.3)                                             |(Uδ∗ φ)j |2 = 0.
+                                j=1
+                                    (α + σj2 )2
+THE LINEAR SAMPLING METHOD FOR RANDOM SOURCES                                               15
+
+
+Once α has been computed, the norm of gz is computed via
+
+(5.4)                         kgz k2 = kVδ∗ gz k2 = kSα Uδ∗ φz k2 ,
+
+where Sα is the diagonal matrix with entries σj /(α + σj2 ).
+    Full-aperture measurements. We consider the scattering of points sources by an ellipse
+and a kite of size λ/2 centered at −2λ − 2λi and 2λ + 2λi for k = 2π (wavelength λ = 1).
+The ellipse has axes a = 1.5 and b = 1, while the kite is that of [15, sect. 3.6]. We compare
+the results obtained for the near-field matrix N of (2.11), the imaginary near-field matrix
+I of (2.12), and the cross-correlation matrix C of (2.8). For N and I, we take J = 80
+equispaced co-located sources and receivers on the circle of radius 5λ,
+
+                                                 2π
+(5.5)                   xj = 5λeiθj ,    θj =       (j − 1),   1 ≤ j ≤ J.
+                                                 J
+For the matrix C, the L = 80 random sources are located on the circle of radius 50λ,
+
+                                               2π
+(5.6)                z ` = 50λeiθ` ,    θ` =      (` − 1 + β` ),   1 ≤ ` ≤ L,
+                                               L
+where β` is drawn from the uniform distribution on [0, β] with β = 0.1, and we measure at
+the J = 80 equispaced points xj defined in (5.5). Finally, we add some white noise with
+amplitude 5 × 10−2 to each matrix, and probe the medium on a 100 × 100 uniform grid on
+[−6λ, 6λ] × [−6λ, 6λ]. The results are shown in Figure 4 and Figure 5 for the ellipse and the
+kite. The defect is well identified by our novel sampling method, based on cross-correlations
+and random sources. This illustrates that the LSM can be utilized in passive imaging.
+    Influence of the perturbation β. We investigate the influence of β in (5.6) in Figure 6. We
+perform the experiment of the previous paragraph for the cross-correlation matrix C with
+the kite of Figure 5 for β = 0.3, β = 0.6, and β = 0.9. We observe there that the quality of
+the reconstruction of the shape deteriorates when the value of β increases. This is expected
+since C is the trapezoidal rule approximation to I. Therefore, when the distribution of
+sources in (5.6) deviates from the equispaced distribution, the accuracy in computing C
+decreases—using a larger number of random sources improves the reconstruction process.
+(The trapezoidal rule is exponentially convergent for analytic functions and equispaced
+points [39]; for functions with σ derivatives, it converges at the rate O(N σ ) [41, Thm. 4.3].
+For β-perturbed points, algebraic convergence for differentiable functions has only been
+proven for β < 1/2, at a slower rate O(N σ−4β ) [5, Thm. 1]. For details about computations
+with trigonometric interpolants, we refer to [6, 31, 33, 38].)
+    Influence of the shape of Σ and the wavenumber k. The shape of Σ where the ran-
+dom sources are positioned has little impact on the reconstructions. However, accurately
+computing its area is crucial to appropriately scale the matrix C in (2.8). Regarding the
+wavenumber k, our numerical experiments revealed that doubling the value of k necessitates
+doubling the number of point sources and measurement points; see Figure 7.
+16                                                     J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+
+
+     Figure 4. The ellipse is well reconstructed by all three methods—the LSM with the standard near-field
+matrix (2.11) (first row), with the imaginary near-field matrix (2.12) (second row), and with the cross-
+correlation matrix (2.8) (third row). The first column displays the corresponding matrices and the second
+column the indicator function (values outside of the circle of radius 5λ were zeroed out). The sources
+are represented by dots, and the measurement points by crosses (for N and I, we plotted every other
+source/measurement point; for C, the random sources are outside of the plot). Our novel sampling method,
+based on cross-correlations and random sources, shows similar results to the LSM with deterministic sources.
+
+
+
+
+    Second setup. In the last experiment for full-aperture measurements, we test the second
+passive-image setup of section 2. We consider the same measurement points xj as before
+but this time we select deterministic sources z ` (by taking β` = 0 in (5.6)), and compute
+THE LINEAR SAMPLING METHOD FOR RANDOM SOURCES                                                                 17
+
+
+
+
+     Figure 5. In this experiment, too, the defect (a kite) is well identified by the LSM with the standard near-
+field matrix (2.11) (first row), with the imaginary near-field matrix (2.12), and with the cross-correlation
+matrix (2.8) (third row). This demonstrates that the LSM can be utilized in passive imaging with random
+sources using the cross-correlation of the measurements.
+
+
+
+the total fields u(xj , z ` ). We then discretize the random process U(x) as follows:
+
+                                   Z                             L
+                                                                 X
+(5.7)                    U(x) =          u(x, z)n(z)dS(z) ≈            u(x, z ` )n(z ` ).
+                                     Σ                           `=1
+
+
+To generate a realization of U(x), we draw 2L independent samples (u1 , . . . , uL , v1 , . . . , vL )
+from the normal distribution N (0, |Σ|/2) and set n(z ` ) = u` + iv` , 1 ≤ ` ≤ L. (The scaling
+of the distribution ensures that the sources verify (2.13) so that (2.17) holds.) Finally, the
+18                                                     J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+
+
+     Figure 6. Numerical results for a fixed number L = 80 of random sources (first two columns) deteriorate
+as β grows from β = 0.3 (first row) to β = 0.6 and β = 0.9 (second/third rows). This is because the
+distribution of random sources is less and less equispaced as β increases. Consequently, the entries (2.8) of
+the matrix C, which are computed with the trapezoidal rule, become a less and less accurate approximation
+to the entries (2.12) of I as β grows. To improve accuracy, one may increase the number of sources—this
+is what we did in the third column, using L = 200 random sources for all values of the parameter β.
+
+
+statistical average is computed via M realizations U (r) (x) evaluated at xj and xm :
+                                      M
+                 D               E  1 X (r)
+(5.8)                U(xj )U(xm ) ≈     U (xj )U (r) (xm ),                1 ≤ j, m ≤ J.
+                                    M
+                                           r=1
+
+We show the results in Figure 8 for J = L = M = 200—the results are not as good as for
+the first setup. The reason is that the empirical average in the right-hand side of (5.8) is a
+rather poor approximation
+                      √     to the statistical average in the left-hand side (the relative error
+is proportional to 1/ M ). As we can see in Figure 8 (left), the entries of the matrix are
+very noisy approximations to the entries of the matrix of Figure 5 (second row, left).
+THE LINEAR SAMPLING METHOD FOR RANDOM SOURCES                                                              19
+
+
+
+
+    Figure 7. In order to achieve accurate reconstructions at higher wavenumbers k = 4π (first row)
+and k = 8π (second row), we have found that it is essential to increase the number of point sources and
+measurement points to 160 (first row) and 320 (second row).
+
+
+
+
+    Figure 8. In the second setup, the entries of the cross-correlation√matrix C are computed via an empirical
+average from M = 200 realizations, which generates an error O(1/ M ) (left). The corresponding image is
+not as crisp as before (middle). Increasing the value of M to 800 improves the resolution (right).
+
+
+
+    Limited-aperture measurements. In this experiment, we consider limited-aperture mea-
+surements, as in [4]. We show the results in Figure 9. This setup yields poorer reconstruc-
+tions for all three methods (it is a much harder problem), but our method based on the
+cross-correlation matrix C gives comparable results to the method with N . The code that
+20                                                     J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+
+
+     Figure 9. For limited-aperture measurements, a perfect reconstruction of the shape should not be ex-
+pected. However, our sampling method based on the first setup with cross-correlations (third row) gives
+comparable results to the LSM with the near-field and imaginary near-field matrices (first and second rows).
+
+
+
+was used to generate the figures is available on the third author’s GitHub page.
+
+    6. Conclusions. We have presented in this article an extension of the linear sampling
+method for solving the sound-soft inverse acoustic scattering problem with random sources.
+To prove our main theoretical result (Theorem 4.3), we have followed the standard recipe,
+including factoring the near-field operator (Theorem 3.5) and characterizing the range of the
+operator that maps boundary data to measurements (Lemma 3.6). We have demonstrated
+the robustness and accuracy of our algorithms in section 5 by considering both full- and
+limited-aperture measurements for different shapes.
+    How far are we from real-life applications? The primary hurdle is the assumption that
+THE LINEAR SAMPLING METHOD FOR RANDOM SOURCES                                                   21
+
+
+the background is homogeneous and known, which may not be true in practical scenarios.
+This leads to noise in the data, the accurate modeling of which is nontrivial as it is not a
+simple additive noise [23, Chap. 12]. Moreover, the idealistic placement of sources needs to
+be customized for every experiment. Despite these limitations, the method is robust and
+presents compelling alternatives to existing techniques.
+    There are many ways in which this work could be profitably continued. For instance,
+one could look at the sound-hard inverse scattering problem—this entails using Neumann
+boundary conditions in (2.3)—as well as penetrable objects. One could also try and extend
+our procedure to configurations with deterministic sources and randomly distributed small
+scatterers (simulating a random medium) illuminating a defect.
+    Acknowledgments. We thank the Interdisciplinary Centre for Defence and Security of
+the Polytechnic Institute of Paris for funding this work (PRODIPO project). We also thank
+the members of the Inria Idefix research team, in particular Lorenzo Audibert and Fabien
+Pourre, for fruitful discussions about the LSM. Finally, we are thankful to Julie Tran from
+Western University for her significant contribution to figure clarity.
+     Appendix A. Proof for the asymptotic model of small obstacles. Consider L spheres
+of radii r` centered at points c` ∈ Rd , 1 ≤ ` ≤ L. For small radii r` ’s, the scattered field
+us (·, y) generated by a source point φ(·, y) located at y may be approximated by
+                                                 L
+                                                 X
+(A.1)                             us (x, y) ≈          λ` φ(c` , y)φ(x, c` ),
+                                                 `=1
+
+with reflection coefficients
+                        4i
+(A.2)         λ` = (1)       (d = 2),           λ` = −4πr` e−ikr` (d = 3),         1 ≤ ` ≤ L.
+                   H0 (kr` )
+We refer to [11] for details. In this case, the imaginary near-field operator I has the form
+                                    L h
+                                    X                                    i
+(A.3)                     (Ig)(x) ≈    Λ` (g)φ(x, c` ) − Λ` (g) φ(x, c` ) ,
+                                      `=1
+
+with coefficients
+                                           Z
+(A.4)                        Λ` (g) = λ`        φ(c` , y)g(y)dy,      1 ≤ ` ≤ L.
+                                            B
+
+Here the imaginary near-field equation Igz = φ|B (·, z) reads
+                    L h
+                    X                                           i
+(A.5)                     Λ` (gz )φ(x, c` ) − Λ` (gz ) φ(x, c` ) = φ(x, z),        x ∈ B.
+                    `=1
+
+Since both sides of (A.5) satisfy the Helmholtz equation in B, it follows from the unique
+continuation principle that the equation (A.5) is also valid for x ∈ Rd \ ∪{c` , z}.
+22                                                     J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+   Proposition A.1. The imaginary near-field equation (A.5) has a solution if and only if
+z ∈ {c` , ` = 1, . . . , L}. If z = c`0 for some 1 ≤ `0 ≤ L and gz is a solution of (A.5), then
+                         Z
+                                                   1
+(A.6)                       φ(c`0 , y)gz (y)dy =      ,               ` = `0 ,
+                                                 λ `0
+                         ZB
+(A.7)                       φ(c` , y)gz (y)dy = 0,                    ` 6= `0 ,
+                         ZB
+(A.8)                       φ(c` , y)gz (y)dy = 0,                    ∀`.
+                       B
+
+    Proof. The proof is similar to that of [26, Thm. 2]. Firstly, we note that if z 6= c` for
+all 1 ≤ ` ≤ L, then we cannot obtain a solution of (A.5) since the left-hand side remains
+bounded as x approaches z, while the right-hand side is singular. Secondly, we observe
+that the φ(·, c` )’s and φ(·, c` )’s are linearly independent functions. Lastly, if z = c`0 for
+some `0 and gz solves (A.5), then the independence yields
+                                Z
+(A.9)           Λ`0 (gz ) = λ`0      φ(c`0 , y)gz (y)dy = 1,             ` = `0 ,
+                              Z B
+(A.10)          Λ` (gz ) = λ`      φ(c` , y)gz (y)dy = 0,                ` 6= `0 ,
+                              ZB
+(A.11)          Λ` (gz ) = λ`      φ(c` , y)gz (y)dy = 0,                ∀`.
+                                 B
+
+For the existence of solutions, we may take a function gz that is a linear combination of
+the φ(·, c` )’s and φ(·, c` )’s such that the previous system of equations is satisfied.
+
+                                              REFERENCES
+
+ [1] H. Ammari, J. Garnier, V. Jugnon, and H. Kang, Stability and resolution analysis for a topo-
+        logical derivative based imaging functional, SIAM J. Control Optim., 50 (2012), pp. 48–76.
+ [2] H. Ammari, J. Garnier, H. Kang, M. Lim, and K. Sølna, Multistatic imaging of extended
+        targets, SIAM J. Imaging Sci., 5 (2012), pp. 564–600.
+ [3] L. Audibert and H. Haddar, A generalized formulation of the linear sampling method with exact
+        characterization of targets in terms of farfield measurements, Inverse Probl., 30 (2014), p. 035011.
+ [4] L. Audibert and H. Haddar, The generalized linear sampling method for limited aperture measure-
+        ments, SIAM J. Imaging Sci., 10 (2017), pp. 845–870.
+ [5] A. P. Austin and L. N. Trefethen, Trigonometric interpolation and quadrature in perturbed
+        points, SIAM J. Numer. Anal., 55 (2017), pp. 2113–2122.
+ [6] A. P. Austin and K. Xu, On the numerical stability of the second barycentric formula for trigono-
+        metric interpolation in shifted equispaced points, IMA J. Numer. Anal., 37 (2017), pp. 1355–1374.
+ [7] G. Bao, S. Hou, and P. Li, Inverse scattering by a continuation method with initial guesses from
+        a direct imaging algorithm, J. Comput. Phys., 227 (2007), pp. 755–762.
+ [8] L. Bourgeois, N. Chaulet, and H. Haddar, On simultaneous identification of the shape and
+        generalized impendance boundary conditions in obstacle scattering, SIAM J. Sci. Comput., 34
+        (2012), pp. A1824–A1848.
+THE LINEAR SAMPLING METHOD FOR RANDOM SOURCES                                                          23
+
+
+ [9] F. Cakoni and D. Colton, A Qualitative Approach to Inverse Scattering Theory, Applied Mathe-
+         matical Sciences, Springer, New York, 2014.
+[10] F. Cakoni, D. Colton, and H. Haddar, Inverse Scattering Theory and Transmission Eigenvalues,
+         CBMS-NSF Regional Conference Series on Mathematics, SIAM, Philadelphia, 2016.
+[11] M. Cassier and C. Hazard, Multiple scattering of acoustic waves by small sound-soft obstacles
+         in two dimensions: Mathematical justification of the Foldy–Lax model, Wave Motion, 50 (2013),
+         pp. 18–28.
+[12] D. Colton, H. Haddar, and M. Piana, The linear sampling method in inverse electromagnetic
+         scattering theory, Inverse Probl., 19 (2003), pp. S105–S137.
+[13] D. Colton and A. Kirsch, A simple method for solving inverse scattering problems in the resonance
+         region, Inverse Probl., 12 (1996), pp. 383–393.
+[14] D. Colton and R. Kress, Looking back on inverse scattering theory, SIAM Rev., 60 (2018), pp. 779–
+         807.
+[15] D. Colton and R. Kress, Inverse Acoustic and Electromagnetic Scattering Theory, Springer, New
+         York, 4th ed., 2019.
+[16] D. Colton, M. Piana, and R. Potthast, A simple method using Morozov’s discrepancy principle
+         for solving inverse scattering problems, Inverse Probl., 13 (1997), pp. 1477–1493.
+[17] A. Curtis, P. Gerstoft, H. Sato, R. Snieder, and K. Wapenaar, Seismic interferometry
+         turning noise into signal, Lead. Edge, 25 (2006), pp. 1082–1092.
+[18] O. Dorn and D. Lesselier, Level set methods for inverse scattering, Inverse Probl., 22 (2006),
+         pp. R67–R131.
+[19] A. Duroux, K. Sabra, J. Ayers, and M. Ruzzene, Using cross-correlations of elastic diffuse fields
+         for attenuation tomography of structural damage, J. Acoust. Soc. Am., 127 (2010), pp. 3311–3314.
+[20] T. Gallot, S. Catheline, P. Roux, J. Brum, N. Benech, and C. Negreira, Passive elas-
+         tography: shear-wave tomography from physiological-noise correlation in soft tissues, IEEE Trans.
+         Ultrason. Ferroelectr. Freq. Control, 58 (2011), pp. 1122–1126.
+[21] J. Garnier and G. Papanicolaou, Passive sensor imaging using cross correlations of noisy signals
+         in a scattering medium, SIAM J. Imaging Sci., 2 (2009), pp. 396–437.
+[22] J. Garnier and G. Papanicolaou, Resolution analysis for imaging with noise, Inverse Probl., 26
+         (2010), p. 074001.
+[23] J. Garnier and G. Papanicolaou, Passive Imaging with Ambient Noise, Cambridge University
+         Press, Cambridge, 2016.
+[24] O. A. Godin, N. A. Zabotin, and V. V. Goncharov, Ocean tomography with acoustic daylight,
+         Geophys. Res. Lett., 37 (2010), p. L13605.
+[25] P. Gouédard, L. Stehly, F. Brenguier, M. Campillo, Y. Colin de Verdière, E. Larose,
+         L. Margerin, P. Roux, F. J. Sanchez-Sesma, N. M. Shapiro, and R. L. Weaver, Cross-
+         correlation of random fields: Mathematical approach and applications, Geophys. Prospect., 56
+         (2008), pp. 375–393.
+[26] H. Haddar and R. Mdimagh, Identification of small inclusions from multistatic data using the
+         reciprocity gap concept, Inverse Probl., 28 (2012), p. 045011.
+[27] T. Hohage, Convergence rates of a regularized Newton method in sound-hard inverse scattering,
+         SIAM J. Numer. Anal., 36 (1998), pp. 125–142.
+[28] A. Kirsch, The domain derivative and two applications in inverse scattering theory, Inverse Probl.,
+         9 (1993), pp. 81–96.
+[29] A. Kirsch and N. Grinberg, The Factorization Method for Inverse Problems, Oxford Lecture Series
+         in Mathematics and its Applications, Oxford University Press, Oxford, 2007.
+[30] I. Koulakov and N. Shapiro, Seismic Tomography of Volcanoes, Springer, Berlin, 2014, pp. 1–18.
+[31] H. Montanelli, Numerical Algorithms for Differential Equations with Periodicity, PhD thesis, Uni-
+         versity of Oxford, 2017.
+[32] H. Montanelli, M. Aussal, and H. Haddar, Computing weakly singular and near-singular inte-
+24                                                 J. GARNIER, H. HADDAR, AND H. MONTANELLI
+
+
+        grals over curved boundary elements, SIAM J. Sci. Comput., 44 (2022), pp. A3728–A3753.
+[33] H. Montanelli and N. Bootland, Solving periodic semilinear stiff PDEs in 1D, 2D and 3D with
+        exponential integrators, Math. Comput. Simul., 178 (2020), pp. 307–327.
+[34] K. G. Sabra and S. Huston, Passive structural health monitoring of a high-speed naval ship from
+        ambient vibrations, J. Acoust. Soc. Am., 129 (2011), pp. 2991–2999.
+[35] N. Shapiro, M. Campillo, L. Stehly, and M. H. Ritzwoller, High-resolution surface-wave
+        tomography from ambient seismic noise, Science, 307 (2005), pp. 1615–1618.
+[36] M. Siderius, H. Song, P. Gerstoft, W. S. Hodgkiss, P. Hursky, and C. H. Harrison,
+        Adaptive passive fathometer processing, J. Acoust. Soc. Am., 127 (2010), pp. 2193–2200.
+[37] E. A. Spence, I. V. Kamotski, and V. P. Smyshlyaev, Coercivity of combined boundary integral
+        equations in high-frequency scattering, Comm. Pure Appl. Math., 68 (2015).
+[38] L. N. Trefethen, Approximation Theory and Approximation Practice, SIAM, Philadelphia, ex-
+        tended ed., 2019.
+[39] L. N. Trefethen and J. A. C. Weideman, The exponentially convergent trapezoidal rule, SIAM
+        Rev., 56 (2014), pp. 385–458.
+[40] K. F. Woolfe, S. Lani, K. G. Sabra, and W. A. Kuperman, Monitoring deep-ocean temperatures
+        using acoustic ambient noise, Geophys. Res. Lett., 42 (2015), pp. 2878–2884.
+[41] G. B. Wright, M. Javed, H. Montanelli, and L. N. Trefethen, Extension of Chebfun to
+        periodic functions, SIAM J. Sci. Comput., 37 (2015), pp. C554–C573.
+

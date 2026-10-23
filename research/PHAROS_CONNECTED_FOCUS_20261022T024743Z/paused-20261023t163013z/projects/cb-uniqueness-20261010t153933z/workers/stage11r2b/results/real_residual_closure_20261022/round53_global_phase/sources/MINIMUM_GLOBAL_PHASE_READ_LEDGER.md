@@ -1,0 +1,58 @@
+ADVICE_ONLY — sub66 — 2026-10-23 UTC. Complete direct ledger for [MINIMUM_GLOBAL_PHASE_ADVICE.md](MINIMUM_GLOBAL_PHASE_ADVICE.md).
+
+This is one bounded same-home continuation. Full-file hashes bind bytes, not reading coverage or correctness. The original MINIMUM_STATIONARITY packet and every R51 source remain unchanged. No fresh fact-status query, gate or native-store operation was made.
+
+Paths below are relative to project root /home/ddd/src/Pharos/runtime/projects/cb-uniqueness-20261010t153933z. Abbreviations: A = activations/PHAROS_CB_REAL_RESIDUAL_CLOSURE_20261022; H = subagents/sub66; N = H/reading_sources/minimum_global_phase_20261023. [MINIMUM_GLOBAL_PHASE_SOURCES.sha256](MINIMUM_GLOBAL_PHASE_SOURCES.sha256) binds the exact sources below with project-relative paths.
+
+**Current instruction and scope.** The inline user assignment controls: ADVICE_ONLY, same home/account/model/main Goal, no Goal tools, actors, gate, credentials, private memory, mathematical computation, publication or automatic successor. Current live COMMON and the controlling GUIDANCE opening were consulted once; later copies were documentary snapshots, not a new refresh. No skill or standing main-agent workflow was used to expand this bounded assignment.
+
+| Direct source | Personally read scope this continuation | Use and limitation |
+|---|---|---|
+| N/PARALLEL24_COMMON.md | Entire 27-line current file, including 13:21 single-consumer update | Current provenance and helper boundaries. The earlier 12:58 local copy was also read during initial discovery; its old no-gate sentence does not control other actors now. No gate was used here. |
+| N/GUIDANCE.md | Current controlling opening, lines 1–48 of 499, in the combined display | Same task, current account, protected Goal/2D, exact physical interface. Historical remainder is not credited as a whole fresh read. Snapshot hash equals the already preserved current version. |
+| H/reading_sources/minimum_stationarity_20261023/PROBLEM.md | Complete fixed mathematical statement, 1–74 | Unit plane, full CB conditions and fixed original goal. |
+| H/reading_sources/minimum_stationarity_20261023/OPERATOR.md | Controlling 1–80 of the preserved current-direction copy | Same task/account and protection boundaries; later historical text in the oversized display is not credited as a complete read. |
+| H/reading_sources/minimum_stationarity_20261023/SIX_RETURNS_SYNTHESIS_1248.md | Complete 1–108, separately displayed | Prior failure boundaries and the original Hessian question. Its underlying sibling proofs were not thereby reread. |
+| A/MINIMUM_STATIONARITY_ADVICE.md | Complete 1–282, recovered in a separate untruncated display | The assigned sign (19), undivided symbol (16), and complete constant-phase radiation formula (20). Foundational attainment/KKT/Hessian work remains for R52; it is not re-proved or promoted here. |
+| A/MINIMUM_STATIONARITY_READ_HASH_LEDGER.md | Complete 1–47 | Exact prior source and failure scope. Prior personal proof-reading credit is not inherited as a fresh whole read. |
+| A/FOUR_FRONTIERS_SYNTHESIS_1334.md | Complete direct synthesis | Confirms the new global question and its separation from R51/R52. Reception is not verification. |
+| N/R51_NATURAL_133939.md | Complete 1–193 | Whole R51 result, source/transmission conventions, the unresolved C_lambda, and the tautological trace. |
+| N/R51_S.md | Complete 1–261 | Full ordinary two-wall interface, actual source, tensor and nodal scope. New report neither repeats the tensor argument nor imports the quadratic nodal energy claim. |
+| N/R51_SOURCE_PARAMETER_COST_LEDGER.md | Complete 1–150, separately redisplayed | Whole source/domain/cost/quantifier ledger, including its exact native reading and literature mismatch. Its external paper was not read or used here. |
+| N/R51_P.md | Lines 1–285 through overlapping displays; not 286–413 | Complete carrying transfer/jump/source derivation, tensor failure and optical check; opening linear source discussion. The unused later nodal proof is not credited as freshly read. |
+| H/reading_sources/direct_minimization_20261023/ac6edaca56e3ddfa.S.md | Complete 1–262 | Same finite original member, actual residual and fixed X, actual marked inner zeros, and complete first-H scope. |
+| H/reading_sources/r31_whole_20261023/ac6edaca56e3ddfa_P.md | Lines 558–710, §§6–7 | Actual transverse-zero persistence predicate and already strict first-output angle. Hence the first output itself is not a new stationary example. No entire 900-plus-line proof claim. |
+| H/reading_sources/direct_minimization_20261023/9c6765dbbdd8695f.P.md | Lines 350–446 | Complete reciprocal Green/Poisson/FF4 identities and full imaginary-DtN identity, including its real symmetric kernel. No new reading of its whole inverse or genericity proof. |
+| H/reading_sources/r45_whole_20261023/edce6d1507222d53_S.md | Lines 1–180 displayed; only one-obstacle parts 1–4 (through 125) used | Original source/optical identity, outgoing translation field and complete radiation. No two-obstacle uniqueness hypothesis is imported from its later statement. |
+| H/reading_sources/r45_whole_20261023/edce6d1507222d53_P.md | Lines 1–110 and 240–308 | Interior analytic continuation/complete outgoing uniqueness and the exact Green/source sign. No new reading of its named external PDFs is claimed. |
+| A/OUTER_CHART_OCCUPANCY_ADVICE.md | Entire 1–108 | Explicit missing outer zero/spatial-rank entry on the actual moved wall; only inner zeros are supplied by ac6. Its underlying native retrieval is not claimed as a fresh retrieval by sub66. |
+
+The ac6/9c/edce copies retain original manuscript headings. Their accepted membership is attributed to current COMMON and the preserved native bindings/read ledgers, not inferred from a heading and not newly queried. R51 and all helper results remain author/advice sources. The new derivations reconstruct their needed Green/optical interfaces from the displayed native identities and keep the Hessian input explicitly conditional.
+
+**Discovery and reading limits.** Initial read-only pwd, ls and rg searched this home and explicitly relevant public paths within this same project to locate A and the named natural report. Public R52 TASK and routing/roster snippets established the current division of work. Early attempted paths did not exist; no path outside this project/deployment was searched. The broad initial file discovery exposed filenames from the local hidden tool home, but no credential, conversation, private-memory or account file was opened. Public ACTUAL_SUBLEVEL_STABILITY and CONORMAL_HALFPLANE search snippets were orientation only and supply no premise.
+
+Some early combined displays were truncated. MINIMUM_STATIONARITY and its ledger, the full R51 ledger, and all carrying optical/interface portions were subsequently recovered in bounded displays as listed above. Historical control text, unused R51 P lines 286–413, sibling proof packets and external papers are not included in the fresh reading claim. The previous INTERFACE file was present in an oversized initial display; no new complete-reading credit is assigned to it. The actual norm is freshly read in the complete ac6 statement.
+
+**New derivation and dependency ledger.**
+
+| New conclusion | Exact load-bearing inputs | Scope |
+|---|---|---|
+| A transverse zero or strictly positive phase loop forces an open constant-b patch | Assigned all-tangent sign; actual q-chart/loop; single-valued ratio off zeros | Direct circle integration plus the rank-one quadratic-form argument. No global phase/log or conjectured outer zero. |
+| The constant propagates to the entire physical wall | Complete reciprocal Green lift of a bounded dual; zero Cauchy continuation; connected own exterior | The report constructs the lift and explains zero extension through a wall patch. All other zeros and topology remain. |
+| Inner constant identifies the dual on every O_B observation | Complete T_DB transfer and actual Sigma layer jump; connected shell; full outgoing uniqueness | The report proves the zero-transfer implication. It does not identify arbitrary unused elements of X. |
+| b=e²/(gamma P), the complex source equation, and e>=rho_D | Actual residual Riesz dual; both original optical laws; test V=R and V=S_D; exact master norm | Applies to actual residual generation. A general common-kernel dual does not have these self-pairings. |
+| Undivided outer source cone | Actual t=T_B tau=-gamma F_B*F_R; full radiation identity; the supplied undivided symbol | At zeros the derivative tensor is retained, rather than a denominator-cleared quotient. Still necessary, not sufficient. |
+| Two constant walls exclude nonzero R | Both optical lift identities; complete angular tests using poles inside B | Multipoles and shrinking smooth bumps are proved as mathematical tests; no new physical illumination or external density theorem is invoked. |
+| Inner Rayleigh test | Supplied full physical Hessian at constant b; actual full radiation and Gauss–Newton terms | On genuinely admissible directions; active finite constraints may restrict the test subspace. No physical ellipticity. |
+
+**Parameter, cost and occupancy ledger.**
+
+- The physical k,d, unit coefficient, full source/Gram/load/background, roots, complete operators and X remain fixed. No retuning, new design, new observer, missing fluid branch or source-mass surrogate occurs. The result can be evaluated at an actual candidate pair; it is not a new occupancy claim about a minimizer.
+- The inner transverse zero is occupied at the frozen ac6 reference/output and is part of ac6's explicit actual class predicate. Persistence in any new relaxation must use its complete conormal/inverse/geometry guards. R52 owns the relaxation foundation.
+- After a candidate is fixed, its residual determines both adjoints. Only then does the sign/circulation argument force b, and (14) fixes its value. The outer multiplier and t are consequences of that same source, never free choices.
+- rho_D uses the full actual scattered-field X norm and full FF4 L² norm. It is strictly positive for a fixed nonempty obstacle, but the comparison e<rho_D was not established. Uniform m_D/M_D bounds require a paid class and full forward-continuity constants; an artificially smaller empty sublevel proves no occupancy.
+- Outer transverse zeros or increasing-phase cycles are not certified. Transversality of an arbitrary nearby body, meridional nonconstant phase, or a nonzero period on an arbitrary loop is not a substitute.
+- Characteristic null covectors, conormal zeros, full physical areas and radiation are retained. Finite-frequency Hessian positivity, including cross-wall terms, remains beyond the principal sign. The example translation test is not automatically feasible through active caps.
+- R51's C_lambda remains the signed full tensor remainder; no new trace equation is claimed. At a hypothetical common residual stationary dual its value would be k²e². The new mechanism can exclude that candidate under stated additional tests; it does not prove source cancellation for all first-order annihilators.
+
+No mathematical computation, numerical sampling or symbolic script was used. Shell work was documentary reading/copying, text writing and checksums. No external search or new external theorem was needed; local native-source arguments provide the continuation and radiation inputs. No Goal tool, actor operation, native-store mutation, gate, credential access, private-memory read, publication or automatic successor occurred. [MINIMUM_GLOBAL_PHASE_OUTPUTS.sha256](MINIMUM_GLOBAL_PHASE_OUTPUTS.sha256) binds the final report, this ledger and its source manifest; it is not a correctness certificate.

@@ -1,0 +1,20 @@
+# Complete R2 preflight
+
+execution_backend: PHAROS. Whole-object consumer, verification-only.
+Source: AUTHOR0f7a52b8f864b0b5. Release: ADJOINT4_GATE_RELEASE.json.
+Decision: no substantive gap found in the complete stated conditional proposition. Exactly one whole native submission is released; no retry, fragment or automatic successor.
+
+The complete author S/P/RESULT, all ten WHOLE components, cost/source/parameter/self-audit records, exact natural, whole advice and its direct/attached ledgers, and main-received synthesis with its entire SOURCES/READ_LEDGER were read. Fresh native statements and the carrying proof passages listed in READ_LEDGER.md were checked. Advice is not correctness authority.
+
+1. The optical normalization uses complete FF4 with gamma=k/(16 pi^2). The actual outer factor is q_B. The whole Green pairing gives ell_D(R)=Pi>0, the exact b formula and scalar payment. No scattered cross term or actual source component is omitted.
+2. The range argument starts with every continuous real X dual, pulls it back through the complete B observation operator, solves the weak incoming source, and classifies its restriction to H_B. It reconstructs strong-X closure; it does not cite the weak3079 closure as a strong result. The b=0 branch retains the exact distance and strict-tolerance qualifications.
+3. The quantitative argument uses an independent real H4 space. Its two supported real dual tests have paid H4 norms. The physical-area average cancels the phase cross term and gives d_lambda<=C sqrt(Lambda t).
+4. Zero extension and the auxiliary coercive ball produce the initial homogeneous crossing problem. All subsequent paths lie in actual connected fluid. Four-dimensional lift comparisons cost finite constants; the complete number J of square-root steps includes the crossing and cover, giving beta=2^(-J-1). No physical-shell nonresonance or inward trace inverse is used.
+5. The target pairing is on sphere47/k within the paid Yplus domain, with the source at sphere48/k. Every X-dual FF4 contribution is in O1*. The c_lambda ell_D(Z) term is canceled only for compatible targets.
+6. Compact Hilbert-ball image and real separation produce the initial H4 controls. Density-weighted convolution preserves exact physical mean and support, charges its response error, and supplies all fixed derivative bounds for the same smooth profiles. H4->C2 is applied on a two-dimensional surface with fixed chart constants.
+7. The finite-h source error uses the native shifted O(s^3) estimate, full aperture measures, all three coefficients, full Gram/load, background and six roots. The current residual includes the whole already executed outer integral. The bound e>=47e0/64 and the full Yplus error give exactly L_* without a new seed or threshold.
+8. The explicit real outer payer is conditional on the actual B2>0. Its normalized profile prices are preserved in full. The unconditional analytic target projection pays its entire debit and certifies raw epsilon approximation only under the stated strict debit test.
+9. N37 is used only for the fixed-profile positive sequence with its full real compensator and norm transfer. No exact finite effective realization, zero finite-carrier defect, useful prescribed amplitude, simultaneous mixed-response allowance, remaining budget or renewed trajectory is inferred.
+10. The native accepted deep result60541 is context only, not a premise. The five ordered predecessors are exactly ac6edaca56e3ddfa, 3079f11ab880c409, 91c17995419db195, 9c6765dbbdd8695f, edce6d1507222d53. No new external theorem or external_refs entry is used.
+
+The consumer changes only operational wrapper text, explicit F_D/F_B and annular definitions, the domain notation for K after smoothing, and the inclusion of the complete cost definitions and audit details in its proof. The entire original mathematical S/P remains preserved in source/packet. No conclusion or quantifier is dropped or weakened. All figures above are documentary or written deductions, not numerical computation.
