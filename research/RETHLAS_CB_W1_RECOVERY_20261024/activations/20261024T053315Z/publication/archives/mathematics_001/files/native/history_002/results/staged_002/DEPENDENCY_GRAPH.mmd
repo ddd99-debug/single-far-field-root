@@ -1,0 +1,14 @@
+flowchart TD
+    Contract[READING_AMENDMENT and EXECUTION_CONTRACT plus finite user scope] --> Queue[Exact two-item QUEUE]
+    Queue --> BE[be009 original: 62369 bytes / 1279 lines]
+    Queue --> N37[91c original including C127 appendix: 99917 bytes / 1593 lines]
+    BE --> BReceipt[Personal full-file receipt and scoped summary]
+    N37 --> NReceipt[Personal full-file receipt and scoped summary]
+    Delivery[Machine delivery metadata: not a personal read] -. byte and interval cross-check only .-> BReceipt
+    Delivery -. byte and interval cross-check only .-> NReceipt
+    Memory[Current personal MCP chunk attestations] --> BReceipt
+    Memory --> NReceipt
+    BReceipt --> Done[BATCH_DONE: exactly two originals]
+    NReceipt --> Done
+    Done --> Coordinator[Current coordinator archives and integrates]
+    Done --> Limit[History IN_PROGRESS; verification NOT_RUN; no W1 claim]

@@ -1,0 +1,1 @@
+Initial staging looked only in prior readers and failed for root-only sources (ac6). No model dispatched. Restored original bytes from existing authorized read-only corpus, verified SHA, then staged within own workspaces. Fallback names corrected to expected SHA filenames before launch. No permission policy or source changed.

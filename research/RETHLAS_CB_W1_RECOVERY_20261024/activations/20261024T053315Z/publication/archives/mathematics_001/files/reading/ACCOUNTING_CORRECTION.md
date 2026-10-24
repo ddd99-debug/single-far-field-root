@@ -1,0 +1,3 @@
+# Receipt accounting correction before publication
+
+The first generated root-response receipt list incorrectly iterated all nine historical matcher rows. One is an older wrong N37 response with the same statement but a different proof (proof_exact_substring=false), not one of the eight actual correct responses personally read by the root in this turn. That draft is retained as ROOT_NEW_RESPONSE_READ_RECEIPTS_draft001.jsonl and is NOT valid reading coverage. The corrected ROOT_NEW_RESPONSE_READ_RECEIPTS.jsonl has only the eight actual full responses. The inherited original rejection and its source binding remain preserved; it is neither deleted nor turned into an accepted dependency. No new theorem or native submission was changed by this accounting correction.
