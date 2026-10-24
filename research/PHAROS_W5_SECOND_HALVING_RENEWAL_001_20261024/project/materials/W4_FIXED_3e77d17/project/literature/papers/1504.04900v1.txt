@@ -1,0 +1,1403 @@
+                                               Sensitivity analysis for active control of the Helmholtz
+                                                                       equation
+                                                                    Mark Hubenthal1 and Daniel Onofrei1
+arXiv:1504.04900v1 [math.AP] 19 Apr 2015
+
+
+
+
+                                           1
+                                               Department of Mathematics, University of Houston, Houston, Texas 77004
+
+                                                                                 November 9, 2018
+
+                                                                                        Abstract
+                                                      The results in [36] (see [35] for the quasistatics regime) consider the Helmholtz
+                                                  equation with fixed frequency k and, in particular imply that, for k outside a discrete
+                                                  set of resonant frequencies and given a source region Da ⊂ Rd (d = 2, 3) and u0 , a
+                                                  solution of the homogeneous scalar Helmholtz equation in a set containing the control
+                                                  region Dc ⊂ Rd , there exists an infinite class of boundary data on ∂Da so that the ra-
+                                                  diating solution to the corresponding exterior scalar Helmholtz problem in Rd \ Da will
+                                                  closely approximate u0 in Dc . Moreover, it will have vanishingly small values beyond
+                                                  a certain large enough “far-field” radius R (see Figure 1 for a geometric description).
+                                                      In this paper we study the minimal energy solution of the above problem (e.g.
+                                                  the solution obtained by using Tikhonov regularization with the Morozov discrepancy
+                                                  principle) and perform a detailed sensitivity analysis. In this regard we discuss the
+                                                  stability of the the minimal energy solution with respect to measurement errors as well
+                                                  as the feasibility of the active scheme (power budget and accuracy) depending on: the
+                                                  mutual distances between the antenna, control region and far field radius R, value of
+                                                  regularization parameter, frequency, location of the source.
+
+
+                                           1      Introduction
+                                           During recent years, there has been a growing interest in the development of feasible strate-
+                                           gies for the control of acoustic and electromagnetic fields with one possible application being
+                                           the construction of robust schemes for sonar or radar cloaking.
+                                               One main approach controls fields in the regions of interest by changing the material
+                                           properties of the medium in certain surrounding regions ([3, 4, 6, 11, 12, 13, 38] and ref-
+                                           erences therein). Several alternative techniques are proposed in the literature (other than
+                                           transformation optics strategies) such as: plasmonic designs (see [1] and references therein),
+                                           strategies based on anomalous resonance phenomena (see [30, 31, 32]), conformal mapping
+                                           techniques (see [22, 23]), and complementary media strategies (see [21]).
+                                               In the applied community, active designs for the manipulation of fields appear to have
+                                           occurred initially in the context of low-frequency acoustics (or active noise cancellation).
+
+                                                                                            1
+Especially notable are the pioneering works of Lueg [26] (feed-forward control of sound) and
+Olson & May [34] (feedback control of sound). The reviews [8, 10, 24, 25, 37, 39], provide
+detailed accounts of past and recent developments in acoustic active control.
+    In the context of cloaking, the interior strategy proposed in [29] employs a continuous
+active layer on the boundary of the control region while the exterior scheme discussed
+in [17, 14, 15, 16] (see also [42]), uses a discrete number of active sources located in the
+exterior of the control region to manipulate the fields. The active exterior strategy for 2D
+quasistatics cloaking was introduced in [14], and, based on a priori information about the
+incoming field, the authors constructively described how one can create an almost zero field
+control region with very small effect in the far field. However, the proposed strategy did
+not work for control regions close to the active source. It “cloaked” large objects only when
+they are far enough from the source region (see [17]) and was not adaptable to three space
+dimensions. The finite frequency case was studied in the last section of [14] and in [16] (see
+also [17] for a recent review) where three (or four in 3D) active sources were needed to create
+a zero field region in the interior of their convex hull, while creating a very small scattering
+effect in the far field. The broadband character of the proposed scheme was numerically
+observed in [15]. All the above results were obtained assuming large amplitude and highly
+oscillatory currents on the active source regions. In this regard, in [33] (see also [28, 29]) the
+authors presented theoretical and numerical evidence that increasing the number of sources
+will decrease the power needed on each source and thus increase the feasibility of the scheme.
+Experimental designs and testing of active cloaking schemes in various regimes are reported
+in [7, 27, 40, 41].
+    In a recent development in [35], a general analytical approach based on the theory of
+boundary layer potentials is proposed for the active control problem in the quasi-static
+regime. By using the same integral equation approach, in [36] we extended the results
+presented in [35] to the active control problem for the exterior scalar Helmholtz equation.
+In particular, we characterized an infinite class of boundary functions on the source boundary
+∂Da so that we achieve the desired manipulation effects in several mutually disjoint exterior
+regions. The method is novel in the sense that instead of using microstructures, exterior
+active sources modeled with the help of the above boundary controls are employed for the
+desired control effects. Such exterior active sources can represent velocity potential, pressure
+or currents.
+    In the current paper we study the active control problem in the context of cloaking,
+where one antenna Da protects a given control region Dc from far field interrogation on
+∂BR (0), with R  1 (see Figure 1). We make use of the results in [36] and present a
+detailed sensitivity and feasibility study for the minimal norm solution of the problem.
+    The paper is organized as follows: In Section 2 we recall the general result obtained in
+[36] in the context of exterior active cloaking. In Section 3 we present an L2 conditional
+stability result for the minimal norm solution with respect to measurement errors of the
+incoming field. In Section 4 we present the numerical details of the Tikhonov regularization
+algorithm with the Morozov discrepancy principle for the computation of the minimal norm
+solution of the exterior active cloaking problem in two dimensions. We will numerically
+observe the fact that the scheme requires large antenna powers in the far field and we will
+provide numerical support for our theoretical stability results. An important part of this
+
+
+                                                2
+                                              BR
+
+
+
+
+                                     Dc             Da
+
+
+
+
+Figure 1: An antenna defined by ∂Da with a control region Dc and far field region BR (0).
+
+section will be focused on the sensitivity analysis, where we will study: the dependence of
+the control results as a function of mutual distances between the antenna, control region
+and far field region; and the broadband character of our scheme in the near field region.
+Finally, in Section 5 we highlight the main results of the paper and discuss current and
+future challenges and extensions of our research.
+
+
+2    Background
+In this section we will recall the main result regarding the active exterior control problem
+for the Helmholtz equation obtained in [36]. We will focus only on the case where one active
+external source (antenna) Da protects a control region Dc from an interrogating far field
+and maintains an overall small signature beyond a disk of large enough radius R.
+    The general setup for this question will be as follows. Let BR ⊂ Rd be the ball of radius
+R > 0. We assume 0 ∈ Da ⊂ BR is the region inside a single antenna with sufficiently
+smooth boundary ∂Da . We also let Dc b BR be the control region, which is assumed
+to satisfy Dc ∩ Da = ∅ (see Figure 1). The numerical simulations in the current work
+are performed for the two dimensional case but the methods are adaptable to the three
+dimensional setting as well. Consider the function space
+
+                                    Ξ = L2 (∂Dc ) × L2 (∂BR ),
+
+endowed with the scalar product
+                           Z                        Z
+                 (φ, ψ)Ξ =      φ1 (y)ψ 1 (y) dSy +            φ2 (y)ψ 2 (y) dSy ,      (2.1)
+                              ∂Dc                        ∂BR
+
+which is a Hilbert space. For the remainder of the paper we will assume that every L2
+space of complex valued functions will be endowed with the usual inner product. As in [36]
+consider K : L2 (∂Da ) → Ξ, the double layer potential operator restricted to ∂Dc and ∂BR ,
+
+
+                                                3
+respectively, defined by
+
+                       Kφ(x, z) = (K1 φ(x), K2 φ(z)),              φ ∈ L2 (∂Da ),               (2.2)
+
+where
+                                             Z
+              2            2                       ∂Φ(x, y)
+     K1 : L (∂Da ) → L (∂Dc ), K1 φ(x) =                    dsy , for x ∈ ∂Dc ,
+                                                         φ(y)
+                                          ∂Da        ∂ν y
+                                         Z
+           2          2                            ∂Φ(z, y)
+     K2 : L (∂Da ) → L (∂BR ), K2 φ(z) =      φ(y)          dsy , for z ∈ ∂BR (0).              (2.3)
+                                          ∂Da        ∂ν y
+
+Here Φ(x, y) represents the fundamental solution of the relevant Helmholtz operator, i.e.,
+                                         ik|x−y|
+                                           e
+                                        
+                                                  , for d = 3
+                               Φ(x, y) = 4π|x − y|                                              (2.4)
+                                        
+                                         i (1)
+                                           H (k|x − y|), for d = 2
+                                          4 0
+
+        (1)
+with H0 = J0 + iY0 representing the Hankel function of first type. Note that in (2.3) the
+integrals are to be understood as singular integrals defined through an operator extension
+from C(∂Da ). We will also consider k such that
+
+        1) − k 2 is not a Neumann eigenvalue for the Laplace operator in Da or BR (0),
+        2) − k 2 is not a Dirichlet eigenvalue for the Laplace operator in Dc .        (2.5)
+
+As in [36] we introduce the adjoint operator K ∗ : Ξ → L2 (∂Da ), which can be shown to
+satisfy
+                  Z                              Z
+         ∗                  ∂Φ(y, x)                               ∂Φ(y, x)
+        K ψ(x) =     ψ1 (y)          dSy +                ψ2 (y)            dSy ,   x ∈ ∂Da .   (2.6)
+                 ∂Dc          ∂νx                ∂BR                 ∂νx
+
+   This paper proposes a sensitivity study for the following problem: Let V b Dc and
+ 0
+R > R. For a fixed wave number k > 0 and fixed 0 < µ  1, find a function h ∈ C(∂Da )
+such that there exists u ∈ C 2 (Rn \ Da ) ∩ C 1 (Rn \ Da ) solving
+                   
+                    (∆ + k 2 )u(x) = 0 x ∈ Rn \ Da
+                                   u = h on ∂Da                                 (2.7)
+                       ku − f1 kC(V ) = O(µ) and kukC(Rn \BR0 (0)) = O(µ),
+                   
+
+where f1 is a solution of the Helmholtz equation in a neighborhood of the control region Dc .
+In fact, by using the operator K and regularity arguments it is shown in [36] that a class
+of solutions for problem (2.7) can be obtained by considering the following problem: for a
+fixed wave number k > 0 satisfying conditions (2.5), a given function f = (f1 , 0) ∈ Ξ and
+µ > 0, find a density function φ ∈ C(∂Da ) such that
+
+                                         kKφ − f kΞ ≤ µ.                                        (2.8)
+
+
+                                                     4
+    Problem (2.8) is in fact a Fredholm integral equation of the first kind, and it was studied
+in a very general setting in [36]. There the authors proved that the bounded and compact
+operator K is also one-to-one and has a dense (but not closed) range, thus proving the
+existence of a class of solutions for (2.8) (and thus for (2.7)). However, the fact that K is
+compact and that its range is not closed also implies that problem (2.8) is ill-posed. By
+using regularization, one can approximate a solution to problem (2.8) with an arbitrary level
+of accuracy µ  1. There are several methods known in the literature, but we will use in
+this paper the Tikhonov regularization method [9, 2]. This method, when applied to the
+operator K : L2 (∂Da ) → Ξ, proposes a solution φα ∈ C(∂Da ) of the form
+
+                           φα = (αI + K ∗ K)−1 K ∗ f, for 0 < α  1,                              (2.9)
+
+where α is a suitably chosen regularization parameter.
+    It is known that kKφα − f kΞ → 0 as α → 0, (see [19], Theorem 2.16), but the optimal
+choice of α is an essential step in designing a feasible method (e.g., finding a minimal norm
+solution), and there are various modalities to do this. In this paper we will use the Morozov
+discrepancy principle associated to the following weighted residual:
+                                 1                                       1
+               E(φ, h) =                     kK1 φ − h1 k2L2 (∂Dc ) +       kK2 φk2L2 (∂BR ) ,   (2.10)
+                           kh1 k2L2 (∂Dc )                              2πR
+
+for every given h = (h1 , 0) ∈ Ξ. The reasoning behind using the weighted residual discrep-
+ancy functional defined at 2.10 is as follows. Due to the asymptotic behavior of ∂Φ(x,∂νy
+                                                                                          y)
+                                                                                             =
+          −1/2
+O(|x − y|      ) as |x − y| → ∞, we have that given a fixed density φ, kKφkL2 (∂BR ) = O(1)
+as R → ∞. In other words, using the space L2 (∂BR ) with the standard surface measure
+is not really suited to the decay properties of double layer potential solutions, because the
+decay of the normal derivative ∂ν Φ is too weak. Similarly, we use the relative norm
+
+                                             kK1 φ − h1 kL2 (∂Dc )
+                                                                                                 (2.11)
+                                                kh1 kL2 (∂Dc )
+
+on ∂Dc because this is a useful quantity for determining how good the control is, regardless
+of the norm of h1 . Thus our procedure for finding an approximate solution for problem (2.8)
+is to first make use of the Tikhonov regularization for the operator K : L2 (∂Da ) → Ξ as
+described in (2.9) to obtain φα and then apply the Morozov’s discrepancy principle for the
+unique choice of α ([20]), i.e. such that
+
+                                              E(φα , f ) = δ 2 ,                                 (2.12)
+                    (                        )
+                          1          1
+with δ 2 ≤ µ2 min          2
+                                   ,    .
+                    2kf1 kL2 (∂Dc ) 4πR
+    In what follows, we will account for noise and measurement errors and will consider
+(2.12) with f = (f1 , 0) ∈ Ξ replaced by f = (f,1 , f,2 ) ∈ Ξ, given by
+
+                                        f = (f1 + s, 0) ∈ Ξ,                                   (2.13)
+
+
+                                                      5
+where s ∈ L2 (∂Dc ) is a random perturbation with kskL2 (∂Dc ) ≤ 2kf1 kL2 (∂Dc ) and f1 is a
+solution of the Helmholtz equation in a neighborhood of the control region Dc . We mention
+that in the numerical experiments of Section 4, f1 denotes the k frequency component of
+the far field of a far field observer. Note that this assumption about the interrogating signal
+ensures that f1 is a solution of the Helmholtz equation in BR . In the noisy case (i.e. when
+f is replaced by f ) equation (2.12) becomes
+
+                                               E(φα , f ) = δ 2 ,                                      (2.14)
+
+where φα = (αI + K ∗ K)−1 K ∗ f is the Tikhonov regularization solution. From the defini-
+tion of E and classical results, [19, 20], it follows that (2.14) admits at least a solution α.
+Moreover, as we will discuss in Section 3, motivated by numerical evidence, we formulate
+the hypothesis that there exists 0 > 0 such that for each  ∈ (0, 0 ), problem (2.14) has
+a unique solution α() which uniquely defines a differentiable function         α(). We will
+study the minimal norm solution uniquely determined by (2.14), discuss its stability for
+given noisy data in Ξ and, in the case of data corresponding to a point source, analyze its
+sensitivity with respect to parameters such as: mutual distances between Da , Dc and BR (0);
+wave number k; and the location of the point source.
+
+
+3    Stability estimate for the Tikhonov regularization
+In this section we present analytical and numerical arguments which indicate the stability
+of the minimum norm solution φα with respect to noise level  for a given fixed discrepancy
+level δ. Next, we present below Lemma 3.1 which will provide bounds for kf1 kL2 (∂DC ) and
+α in terms of the operatorial norm of K1∗ .
+Lemma 3.1. Let 0 < δ < √12 and z = (z1 , 0) ∈ Ξ0 with z1 6= 0. Consider the Tikhonov
+regularization solution φα = (αI +K ∗ K)−1 K ∗ z ∈ C(∂Da ), with α such that kKφα −zkΞ0 ≤ δ.
+Then we have
+
+                                   kz1 kL2 (∂Dc ) ≤ 4kK1∗ kO kφα kL2 (∂Da ) ,                           (3.15)
+                                              α ≤ 4δkK1∗ k2O ,                                          (3.16)
+
+where K1∗ is the adjoint operator for K1 defined by (2.3) and k · kO denotes the operatorial
+norm.
+Proof. We will start with the proof of (3.15). Note that since E(φα , z) = δ 2 , we have
+
+                                  kK1 φα − z1 k2L2 (∂Dc ) ≤ δ 2 kz1 k2L2 (∂Dc ) .                       (3.17)
+
+From (3.17) we obtain
+
+         kK1 φα k2L2 (∂Dc ) − 2 Re(K1 φα , z1 )L2 (∂Dc ) + kz1 k2L2 (∂Dc ) ≤ δ 2 kz1 k2L2 (∂Dc ) ,      (3.18)
+
+and this implies
+
+      kz1 k2L2 (∂Dc ) (1 − δ 2 ) ≤ 2 Re(φα , K1∗ z1 )L2 (∂Da ) ≤ 2kφα kL2 (∂Da ) kK1∗ z1 kL2 (∂Da ) .   (3.19)
+
+                                                        6
+Then (3.19) gives
+                           kz1 k2L2 (∂Dc ) (1 − δ 2 )        1 − δ2         kz1 kL2 (∂Dc )
+                                                                                             
+        kφα kL2 (∂Da ) ≥                      =                                                     kz1 kL2 (∂Dc )
+                         2kK1∗ z1 kL2 (∂Da )                   2           kK1∗ z1 kL2 (∂Da )
+                       1 − δ 2 kz1 kL2 (∂Dc )
+                                             
+                     ≥
+                          2          kK1∗ kO
+                       kz1 kL2 (∂Dc )
+                     ≥                .                                                                              (3.20)
+                        4kK1∗ kO
+   Next we proceed towards proving (3.16). From the definition of φα we have
+                                    αφα + K ∗ Kφα = K ∗ z = K1∗ z1 ,
+                                   αφα + K2∗ K2 φα = K1∗ (z1 − K1 φα ).                                              (3.21)
+Here we have used from (2.3) and (2.6) that
+                                 K ∗ ψ = K1∗ ψ1 + K2∗ ψ2 , for all ψ ∈ Ξ,
+                       K ∗ Kv = K1∗ K1 v + K2∗ K2 v, for all v ∈ L2 (∂Da ).                                          (3.22)
+Multiplying (3.21) with φα in the sense of the usual scalar product in L2 (∂Da ), we obtain
+                αkφα k2L2 (∂Da ) + kK2 φα k2L2 (∂Da ) = (K1∗ (z1 − K1 φα ), φα )L2 (∂Da ) .                          (3.23)
+Using (3.17), (3.20) and (3.22) in (3.23) we then have
+                    αkφα kL2 (∂Da ) ≤ δkK1∗ kO kz1 kL2 (∂Dc ) =⇒ α ≤ 4δkK1∗ k2O .
+
+
+    Next, before presenting the main stability result of this section, i.e., Proposition 3.1
+below, we must understand the conditions on  > 0 under which (2.14) admits a unique
+solution α() with the property that the resulting function      α() is differentiable. For
+this, we consider the function g : (0, ∞) × (0, ∞) → (0, ∞) defined by
+                                              g(α, ) = E(φα , f ),                                                 (3.24)
+where f ∈ Ξ was introduced in (2.13), and φα is the Tikhonov regularization solution
+introduced in (2.14). With this notation, (2.14) can be rewritten as
+                                                   g(α, ) = δ 2 ,                                                   (3.25)
+where δ is the desired fixed discrepancy level. By using classical results (e.g., [19, 20]) it can
+be observed that for every , (3.25) admits at least one solution in (0, ∞) and that g defined
+by (3.24) is differentiable with respect to positive α and , respectively. In fact, it follows
+from classical arguments that a maximum value of α for a given  exists. This solution of
+(3.25) corresponds to the L2 minimal energy solution and we will further refer to it as the
+Morozov solution.
+    For the remainder of the paper, unless otherwise specified, C will denote a generic con-
+stant which depends only on the operator K, dc = diam(Dc ) and d = dist(∂Dc , ∂Da ). The
+next Proposition states a central stability result concerning the Morozov solution of (3.25).
+We have,
+
+                                                         7
+Proposition 3.1. Let 0 < δ be as above, and f and f1 as defined in (2.13). For every
+ ≥ 0 consider φα = (α I + K ∗ K)−1 K ∗ f ∈ C(∂Da ) with α = α() the Morozov solution
+of (3.25). Then we have,
+                                      s
+                                                 2
+                             α            α           (2δ + Cδ + C)
+                                −1 +          − 1 + 16                   kK1∗ kO
+     kφα − φα0 kL2 (∂Da )   α0            α0                  α0
+                           ≤                                                     .  (3.26)
+        kφα kL2 (∂Da )                              2
+
+Proof. Fix  > 0 and let f = f for  = 0. Let us recall that α() is uniquely implicitly
+defined by the equation E((α I + K ∗ K)−1 K ∗ f , f ) = δ 2 and by Lemma 3.2 it will be
+differentiable in some interval (0, 0 ) for all wavenumbers k. Next consider
+                                           α φα + K ∗ Kφα = K ∗ f ,
+                                           α0 φα0 + K ∗ Kφα0 = K ∗ f.
+Subtracting, we obtain
+                                α0 φα0 − α φα + K ∗ K(φα0 − φα ) = K ∗ (f − f ),
+                α0 (φα0 − φα ) + (α0 − α )φα + K ∗ K(φα0 − φα ) = K ∗ (f − f ).              (3.27)
+Integrating both sides of (3.27) against φα0 − φα yields
+         α0 kφα0 − φα k2L2 (∂Da ) + (α0 − α )(φα , φα0 − φα )L2 (∂Da ) + kK(φα0 − φα )k2Ξ
+               = (K(φα0 − φα ), f − f )Ξ = (K1 (φα0 − φα ), f1 − f,1 )L2 (∂Dc ) .             (3.28)
+where, we have used (2.3) and the fact that f2 = f,2 = 0 in the last equality above. Thus,
+             α0 kφα0 − φα k2L2 (∂Da ) ≤ |α0 − α |kφα kL2 (∂Da ) kφα0 − φα kL2 (∂Da )
+                                       + kf1 − f,1 kL2 (∂Dc ) kK1 (φα0 − φα )kL2 (∂Dc )         (3.29)
+Observe that
+ kK1 (φα0 − φα )kL2 (∂Dc ) ≤ kK1 φα0 − f1 kL2 (∂Dc ) + kK1 φα − f,1 kL2 (∂Dc ) + kf1 − f,1 kL2 (∂Dc )
+                            ≤ δkf1 kL2 (∂Dc ) + δkf,1 kL2 (∂Dc ) + Ckf1 kL2 (∂Dc )
+                            = (2δ + Cδ + C) kf1 kL2 (∂Dc ) .                                    (3.30)
+where f,1 = f1 + s with kskL2 (∂Dc ) ≤ Ckf1 kL2 (∂Dc ) , and we have used the definition of φα
+and (2.10) in the inequalities above. Using (3.30) in (3.29) we obtain
+                α0 kφα0 − φα k2L2 (∂Da ) ≤ |α0 − α |kφα kL2 (∂Da ) kφα0 − φα kL2 (∂Da )
+                                             +  (2δ + Cδ + C) kf1 k2L2 (∂Dc ) .                (3.31)
+                    kφα −φα0 kL2 (∂Da )
+If we define A :=      kφα kL2 (∂Da )
+                                           , inequality (3.31) implies that
+
+                             2
+                                                      (2δ + Cδ + C) kf1 k2L2 (∂Dc )
+                       α0 A ≤ |α0 − α |A +
+                                                              kφα k2L2 (∂Da )
+                                 ≤ |α0 − α |A + 16 (2δ + Cδ + C) kK1∗ k2O ,                   (3.32)
+
+                                                        8
+         0.0002775                                                          0.007
+                   δ = 0.02, ² = 0.005
+                   r1 = 0.011, r2 = 0.015
+                   θ ∈[0.75π, 1.25π]
+         0.0002780 R = 10.0
+                                                                            0.006
+
+                   k = 10.0                                                 0.005
+                   a = 0.01, x0 =[10000.0, 0.0]T
+         0.0002785
+                                                                            0.004
+F( α )
+
+
+
+
+                                                                   F( α )
+         0.0002790                                                          0.003
+
+                                                                            0.002
+         0.0002795
+                                                                            0.001
+         0.0002800
+                                                                            0.000
+
+         0.0002805   5.4      5.2      5.0         4.8   4.6                0.0014.5   4.0   3.5   3.0    2.5   2.0   1.5   1.0   0.5 0.0
+                                    log10(α)                                                             log10(α)
+
+Figure 2: Plot of F (α) = E(φα , f ) − δ 2 for  = 0.005 and α in a range where one can see
+its non-monotonic behavior below a particular threshold.
+
+where we have used (3.15) of Lemma 3.1 in the last inequality above. Next, consider
+
+                                               α                     (2δ + Cδ + C)
+                           h(A) := A2 −           − 1 A − 16kK1∗ k2O                   .
+                                               α0                            α0
+
+Then, from (3.32) we have h(A) ≤ 0 and this implies that
+                               s
+                                         2
+                      α          α                    (2δ + Cδ + C)
+                         −1 +        − 1 + 64kK1∗ k2O
+                     α0           α0                           α0
+                A≤
+                                             2
+which completes the proof.
+    Regarding the monotonic character of g, we note that, as suggested by the numerics, g
+is not in general globally monotonic with respect to α as can be seen in Figure 2, which
+considers an antenna of radius a = 0.01, region of control characterized in polar coordinates
+by r1 = 0.011, r2 = 0.015, θ ∈ [3π/4, 5π/4], wave number k = 10, f given by (2.13) with
+          (1)
+f1 = 41 H0 (k|x − x0 |) with x0 = [10000, 0]T , and noise level  = 0.005. But on the other
+hand, for the same geometry and functional settings as in Figure 2, we observe in Figure 3
+that for each  < 0.015, g(α, ) = E(φα , f ) is strictly increasing with respect to α in the
+interval (10−4 , 1). Moreover, for every  < 0.015 the Morozov solution α() is the unique
+solution of (3.25) in (10−4 , 1).
+    In fact, for the same geometry and functional settings as in Figure 3 and for k ∈ [1, 100]
+and  = 0.005, Table 1 summarizes the values of pk > 0 for which g(α, ) is locally strictly
+monotonic with respect to α in an interval (10−pk , 1), as well as the value of the Morozov
+
+                                                               9
+                                              ∂
+Figure 3: Plot of g(α, ) = E(φα , f ) and ∂α g(α, ) with respect to α,  together with the
+unique largest value α() such that E(φα , f ) = δ 2 , where δ = 0.02 is fixed.
+
+solution for each k (also see Figure 4). Together with Figure 3 where k = 10 and  is varied
+in the interval [0, 0.015], this suggests that the Morozov solution α() of (3.25) satisfies
+α() ∈ (10−pk , 1) at least for  < 0.015. This in turn together with the strict monotonicity
+g implies the existence of a unique solution α() for (3.25). Then, uniqueness together with
+               ∂
+the fact that ∂α g(α, ) 6= 0 in (10−pk , 1) × (0, 0.015) (for k = 10 shown in Figure 3) implies
+the differentiability of the Morozov solution α() by using the implicit function theorem.
+    For simplicity of notation, in what follows we will write sometimes α instead of α = α()
+                                                      df
+and we will use α0 and f,i  0
+                                to denote dα d
+                                                and d,i respectively. Motivated by the above
+numerics, we formulate the following more general hypothesis:
+Hypothesis 1. Assume the same geometrical setup as in Section 2 and let f , f1 be as in
+                                                       ∂
+(2.13). Then there exists p0 > 0 and 0 > 0 such that ∂α g(α, ) 6= 0 in (10−p0 , 1) × (0, 0 )
+for all wave numbers k, and the Morozov solution α() is the unique solution of (3.25) in
+(10−p0 , 1).
+    For example, as shown in Table 1 and Figure 4, for f , f1 as in (2.13) with s = νbkf1 kL2 (∂Dc )
+where νb ∈ L2 (∂Dc ) is a random perturbation with kb
+                                                    ν kL2 (∂Dc ) = 1, and for the same geometry
+and data as in Figure 3, we have that Hypothesis 1 is satisfied for p0 = 10−4 and 0 = 0.015
+for all k = 1, 100. Thus, whenever Hypothesis 1 is satisfied, the definition of α() and the
+implicit function theorem imply:
+Lemma 3.2. There exists 0 > 0 such that for every  ∈ (0, 0 ), the function α : (0, 0 ) →
+(0, ∞), where for each  ∈ (0, 0 ), α() represents the Morozov solution of (3.25), will be
+differentiable for all wave numbers k.
+    The next Lemma is a technical result needed in the stability estimate obtained in Corol-
+lary 3.1.
+
+                                                 10
+               k     −pk              Morozov α        k      −pk              Morozov α
+               1.0 -5.74057337341 0.0021397            51.0   -5.63387601498 0.023987
+               6.0 -5.15371857022 0.0022445            56.0   -5.5538513243 0.028226
+               11.0 -4.61487654411 0.0027985           61.0   -5.58052339557 0.032734
+               16.0 -4.43348001737 0.0037643           66.0   -7.93866063316 0.038053
+               21.0 -7.22374205154 0.0052228           71.0   -7.78393971408 0.043891
+               26.0 -6.73292218326 0.0072707           76.0   -7.60786606025 0.048884
+               31.0 -6.41280555768 0.0098052           81.0   -7.41580451387 0.05425
+               36.0 -6.18339417827 0.012607            86.0   -7.2077344143 0.060871
+               41.0 -5.97530913764 0.015782            91.0   -7.00500135956 0.066982
+               46.0 -5.78858575492 0.01971             96.0   -6.90364624001 0.07278
+
+
+Table 1: Table of values −pk such that g(α, ) is increasing with respect to α for α ≥ 10−pk .
+ is fixed at 0.005 in this case.
+
+
+
+                0
+                     −pk
+                     optimal α
+                2
+
+
+                4
+      log10α
+
+
+
+
+                6
+
+
+                8
+                                                                       δ = 0.02, ² = 0.005
+                                                                       a = 0.01, R = 10.0
+               10                                                      r1 = 0.011, r2 = 0.015
+                                                                       θ ∈[0.75π, 1.25π]
+                                                                       x0 =[10000.0, 0.0]T
+               120               20       40                  60          80                    100
+                                                   k
+
+Figure 4: Threshold value pk for which F (α) is increasing when α > 10−pk . Also shows the
+value of α for which F (α) = δ 2 with the same setting as in Figure 3, where δ = 0.02 and
+the noise level  = 0.005.
+
+
+
+
+                                                  11
+Lemma 3.3. Let f1 be a solution of the Helmholtz equation in a neighborhood of Dc satisfying
+the following source type condition:
+                   f1
+    K1 ψ0 −                         ≤ Cδ for some ψ0 ∈ L2 (∂Da ) with kψ0 kL2 (∂Da ) ≤ Cδ. (3.33)
+              kf1 kL2 (∂Dc ) L2 (∂Dc )
+
+Assume R (radius of BR (0)) is such that,
+                                                             √
+                                          kf1 kL2 (∂Dc ) ≤    πR.                                    (3.34)
+
+Consider s = f1 + 2 νbkf1 kL2 (∂Dc ) where νb ∈ L2 (∂Dc ) is a random perturbation with kb
+                                                                                           ν k ≤ 1.
+Assume the same functional framework as in Proposition 3.1 and that Hypothesis 1 holds
+true in the case when f is given by
+
+                                    f = (f,1 , f,2 ) = (f1 + s , 0).                            (3.35)
+
+Then, there exists 0 > 0 such that the Morozov solution of equation (3.25) α = α() satisfies
+
+                                               δ2
+                                    α|α0 | ≤ C √ , for all  < 0 .                                  (3.36)
+                                                α
+Proof. Define the weights
+                                                        1
+                                          w1 :=
+                                                kf,1 k2L2 (∂Dc )
+                                                 1
+                                          w2 :=       .
+                                                2πR
+and denote Tα := (K ∗ K + αI)−1 , Rα := Tα K ∗ . Then using the Einstein summation conven-
+tion, we may write
+
+           E(φα , f ) = wi kKi φα − f,i k2L2 (Wi ) = wi (Ki φα − f,i , Ki φα − f,i )L2 (Wi ) ,
+
+where W1 = ∂Dc , W2 = ∂BR . Next, as in Lemma 3.2, we observe that Hypothesis 1
+together with the implicit function theorem imply the uniqueness and differentiability of
+α(), on the interval  ∈ (0, 0 ) for some 0 > 0, where α() is uniquely and implicitly
+defined by the equation E((α I + K ∗ K)−1 K ∗ f , f ) = δ 2 . Differentiating the equation
+E((α I + K ∗ K)−1 K ∗ f , f ) = δ 2 with respect to  and noting that δ is fixed, we obtain
+
+            0 = ∂ E(φα , f ) = 2wi Re Ki φ0α − f,i 0
+                                                                      
+                                                        , Ki φα − f,i L2 (W )
+                                                                            i
+                                                  0
+                                   − 2(w1 ) Re f,1 , f,1 L2 (∂D ) kK1 φα − f,1 k2L2 (∂Dc ) .
+                                            2
+                                                          
+                                                                                                (3.37)
+                                                                     c
+
+
+   Next, from (K ∗ K + αI)φα = K ∗ f we observe that
+
+                                         φ0α = Rα f0 − α0 Tα φα .                                   (3.38)
+
+Thus, we may write
+                                      0
+                            Ki φ0α − f,i = −α0 Ki Tα φα + Ki Rα f0 − f,i
+                                                                        0
+                                                                            .                        (3.39)
+
+                                                     12
+ By using (3.39) and (3.38) we obtain that
+               2 Ki φ0α − f,i
+                           0
+                               , Ki φα L2 (W ) = −2α0 (Tα φα , Ki∗ Ki φα )L2 (∂Da )
+                                      
+                                            i
+                                                                0
+                                               + 2 Ki Rα f0 − f,i
+                                                                           
+                                                                    , Ki φα L2 (W ) ,                           (3.40)
+                                                                                             i
+
+
+ and
+−2 f,i , Ki φ0α − f,i
+                    0                  0                                                   0     0
+                                                                                                   
+                         L2 (Wi )
+                                  = 2α   (f ,i , K i Tα φα )  2
+                                                              L (Wi ) − 2 f ,i , K i Rα f  − f ,i L2 (Wi )
+                                       0      ∗                                              0      0
+                                                                                                      
+                                  = 2α (Ki f,i , Tα φα )L2 (∂Da ) − 2 f,i , Ki Rα f − f,i           L2 (W )
+                                                                                                                . (3.41)
+                                                                                                          i
+
+
+     Let P, Q be defined by
+            h                                                                                       i
+    P = 2wi Ki φα − f,i , Ki Rα f0 − f,i0                0    ∗         ∗
+                                             
+                                               L2 (Wi )
+                                                        + α   (K   f
+                                                                 i ,i − K i K  φ
+                                                                               i α , T  φ )
+                                                                                       α α L (∂Da )
+                                                                                            2         (3.42)
+                  0
+    Q = 2(w1 )2 f,1 , f,1 L2 (∂D ) kK1 φα − f,1 k2 .
+                           
+                                                                                                      (3.43)
+                                      c
+
+
+ Then from (3.40), (3.41) used in (3.37) we obtain
+                                      0 = ∂ E(φα , f ) = Re(P ) − Re(Q).                                      (3.44)
+ We focus first on P introduced in (3.42). In this regard, let us define
+                          Li := Ki φα − f,i , Ki Rα f0 − f,i
+                                                            0
+                                                                
+                                                                  L2 (W )
+                                                                          .                                     (3.45)
+                                                                                   i
+
+
+ Observe that (3.35) implies
+                                  f0 = (f,1
+                                          0      0
+                                              , f,2            ν kf1 kL2 (∂Dc ) , 0).
+                                                     ) = (f1 + b                                               (3.46)
+ First note that by using classical arguments based on the singular value decomposition for
+ K : L2 (∂Da ) → Ξ, one can adapt the results in [19] (Theorem 2.7) and obtain,
+                                           √
+                 kKRα Kz − KzkΞ ≤ C αkzkL2 (∂Da ) , for every z ∈ L2 (∂Da ).                    (3.47)
+                                                    f0
+                                  
+                      f1
+     Let f =                    , 0 and v =                   − f . By using the definition of E and
+                 kf1 kL2 (∂Dc )                kf1 kL2 (∂Dc )
+ Ξ, (2.10), (3.33), (3.34), (3.46), (3.47), Cauchy’s inequality and the triangle inequality in
+ (3.45), we obtain
+                    √                                 √
+   2|wi Li | ≤ Cδ( w1 kK1 Rα f0 − f,10
+                                         kL2 (∂Dc ) + w2 kK2 Rα f0 − f,2
+                                                                         0
+                                                                           kL2 (∂BR (0)) )
+             ≤ Cδ(kK1 Rα (v + f ) − (v1 + f1 )kL2 (∂Dc ) + kK2 Rα (v + f ) − (v2 + f2 )kL2 (∂BR (0)) )
+             ≤ CδkKRα (v + f ) − (v + f )kΞ
+             ≤ Cδ(kKRα f − f kΞ +kKRα v−vkΞ )
+                                                                                           δ
+             ≤ Cδ(kKRα Kψ0 − Kψ0 kΞ + kKRα (Kψ0 − f )kΞ +kKψ0 − f kΞ ) + C √
+                                                                                            α
+                    √          δ 2
+                                               δ
+             ≤ Cδ 2 α + C √ + Cδ 2 + C √
+                                  α             α
+                    2
+                  δ
+             ≤ C√ ,                                                                             (3.48)
+                    α
+
+                                                           13
+where Einstein summation convention was used and where, in the second inequality above
+                               q
+                                 w2        √
+we make use of (3.34) to obtain w1 ≤ 1 and w1 kf1 kL2 (∂Dc ) < C for small enough , and
+in the fourth and fifth inequalities above we have used that ||Rα ||O ≤ 2√1 α (e.g. see [19]),
+and respectively, that  < δ and ψ0 satisfies the source condition (3.33).
+    Expanding P defined in (3.42) and using the fact that f,2 = 0 and φα = Tα K ∗ f =
+Tα K1∗ f,1 , we obtain
+                 2α0            ∗                               2α0
+     P =                     (K   f
+                                1 ,1 , T  φ )
+                                          α α L2 (∂Da ) −                   (K1∗ K1 φα , Tα φα )L2 (∂Da )
+           kf,1 k2L2 (∂Dc )                              kf,1 k2L2 (∂Dc )
+             2α0
+           −         (K ∗ K2 φα , Tα φα )L2 (∂Da ) + 2wi Li
+            2πR 2
+            2α0         −1                                 2α0
+                                                                  (K1∗ K1 φα , Tα φα )L2 (∂Da )
+                                        
+        =             T    φ α , T  φ
+                                   α α L2 (∂Da )    −
+          kf,1 k2 α                                     kf,1 k2
+             2α0
+          −          (K ∗ K2 φα , Tα φα )L2 (∂Da ) + 2wi Li
+            2πR 2
+            2α0                  ∗                                  2α0
+        =          2
+                     ((αI  +  K  2 K 2 )φ α , T α φα )   2
+                                                      L (∂Da )    −       (K2∗ K2 φα , Tα φα )L2 (∂Da ) + 2wi Li
+          kf,1 k                                                   2πR
+                 0                                     0
+           2αα                                      α
+        =          2
+                     (φα , Tα φα )L2 (∂Da ) +               B (K2∗ K2 φα , Tα φα )L2 (∂Da ) + 2wi Li ,         (3.49)
+          kf,1 k                                kf,1 k2
+                   kf,1 k2L2 (∂Dc )
+where B = 2 −                    and we have used that Tα−1 = αI + K1∗ K1 + K2∗ K2 in the third
+                     πR                                                                             √
+equality above. Observe that (3.34) implies B ≥ 0. Introduce the notation K                   e 2 := BK2 ,
+                        φα
+and denote vα :=                   . Then (3.49) becomes
+                  kf,1 kL2 (∂Dc )
+                                                                  
+       P = 2αα0 (vα , Tα vα )L2 (∂Da ) + α0 K e 2∗ K
+                                                   e 2 vα , Tα vα              + 2wi Li
+                                                                     L2 (∂Da )
+                                                                          
+          = αα0 (vα , Tα vα )L2 (∂Da ) + α0 (αI + K   e ∗K
+                                                        2
+                                                           e 2 )vα , Tα vα           + 2wi Li .      (3.50)
+                                                                               L2 (∂Da )
+
+From [18] (see Section V.3.10), for any self-adjoint linear operator A : H → H, where H is
+a given Hilbert space (real or complex), we have that:
+                               0<γ=         inf    λ =⇒ (Ax, x)H ≥ γ(x, x)H ,                                (3.51)
+                                         λ∈Sp(A)
+
+where (·, ·) in (3.51) denotes the usual Hilbert product and where Sp(A) denotes the real
+spectrum of the operator A. Then, by using (3.51) for the operator Tα we obtain
+                                              1                          1
+                   (vα , Tα vα )L2 (∂Da ) ≥       2
+                                                    kvα k2L2 (∂Da ) ≥         kvα k2L2 (∂Da )
+                                            α + µ1                    1 + µ21
+                                          ≥ Ckvα k2L2 (∂Da ) ,                                               (3.52)
+                                   1
+where we have used that                 = inf λ with µ1 denoting the largest singular value of
+                                 α + µ21 λ∈Sp(Tα )
+K.
+
+                                                        14
+    Next consider Dα := αI + K   e ∗K
+                                  2 2 . Then, because Dα and Tα are linear, bounded, self-
+                                    e
+adjoint, invertible and positive definite operators, we have that Dα Tα will also be linear,
+bounded, self-adjoint, invertible and have strictly positive eigenvalues. Indeed, for any
+eigenvalue-eigenvector pair (x, λ) of Dα T α we have
+
+                                                                          (Tα x, x)
+                      Dα Tα x = λx ⇒ Tα x = λDα−1 x ⇒ λ =                            ≥ 0.
+                                                                         (Dα−1 x, x)
+
+Observing that 0 ∈ / Sp(Dα Tα ) we have the claim, and the positive definiteness of Dα Tα
+follows. Thus we have
+                                         
+                          ∗ e
+                  (αI + K2 K2 )vα , Tα vα
+                        e                      = (Dα vα , Tα vα )L2 (∂Da ) ≥ 0      (3.53)
+                                                   L2 (∂Da )
+
+   From (3.50), (3.52) and (3.53) used in (3.44), we obtain
+
+                |2wi Li | + |Q| ≥ |α0 | α (vα , Tα vα )L2 (∂Da ) + (Dα vα , Tα vα )L2 (∂Da )
+                                  ≥ |α0 |Cαkvα k2L2 (∂Da )
+                                  ≥ Cα|α0 |kvα k2L2 (∂Da ) .                                           (3.54)
+
+From (3.43) and elementary algebraic manipulations we obtain,
+
+                2kf1 kL2 (∂Dc )                       2        2          2kf1 kL2 (∂Dc ) δ 2
+        |Q| ≤                     kf    k 2
+                                     ,1 L (∂Dc ) · δ   kf    k
+                                                           ,1 L (∂Dc )
+                                                                 2      =                     ≤ Cδ 2   (3.55)
+                kf,1 k4L2 (∂Dc )                                          kf,1 kL2 (∂Dc )
+
+                               φα
+Recalling that vα :=                      , Lemma 3.1 implies
+                         kf,1 kL2 (∂Dc )
+
+                                              kvα kL2 (∂Da ) ≥ C.                                      (3.56)
+
+Then from (3.48), (3.55), and (3.56) used in (3.54) we finally obtain the statement of the
+Lemma:
+                                          δ2      δ2
+                        α|α0 | ≤ Cδ 2 + C √ ≤ C √ , for  < 0 .                    (3.57)
+                                           α        α
+
+
+Remark 3.1. Note that ks kL2 (∂Dc ) ≤ (1+ 2 )kf1 kL2 (∂Dc ) and thus f as defined above satisfies
+(2.13).
+
+   The next result is a simple consequence of Proposition 3.1 and Lemma 3.3. We have,
+
+Corollary 3.1. Assume the same notation and the same framework as in Proposition 3.1.
+Assume also that for dc = diam(Dc ) small enough there exists d = dist(∂Dc , ∂Da ) small
+enough so that α(0) = α0 ≈ δ. Then we have
+
+                                        kφα − φα0 kL2 (∂Da )    √
+                                                              ≤ C .                                   (3.58)
+                                           kφα kL2 (∂Da )
+
+                                                        15
+Proof. From Lemma 3.3 we obtain that
+                                                  3
+                                            |α0 |α2 ≤ Cδ 2 .                         (3.59)
+
+Estimate (3.59) and Cauchy’s theorem implies that
+                          5
+                        α2     5          3
+                                               −5           −5     √
+                          5− 1 =  α0 ∗ α2∗ α0 2 ≤ Cδ 2 α0 2 ≤ C ,                 (3.60)
+                        α02     2
+
+where ∗ ∈ (0, ) and we used that  < δ. Next, simple algebraic manipulation and (3.60)
+imply
+                                            5     !
+             α          α5         √ α2             √         √      √
+                  −1 ≤ 5 −1 ≤C             5 + 1   ≤ C (2 + C ) ≤ C .         (3.61)
+             α0          α0               α 2
+                                                      0
+    This together with Proposition 3.1 imply the statement of the Corollary.
+Remark 3.2. We note that all the above results can be adapted to three dimensions. The
+proof follows exactly the same steps by considering the natural extension of the definition of
+the discrepancy function E in three dimensions.
+Remark 3.3. The assumption made in Corollary 3.1 that α0 ≈ δ for dc = diam(Dc ) and
+dist(∂Dc , ∂Da ) = d small enough is based on (3.16) of Lemma 3.1 and on the numerical
+results presented in Section 4. In particular, for the same settings as in Figure 2, Figure
+5 shows that given small dc for small enough d, we have roughly that 10−2.5 ≤ α0 ≤ 10−1 .
+Since δ = 2 · 10−2 we have in this case that 2√1 5 δ . α0 . 5δ.
+Remark 3.4. As suggested by our numerical results in Section 4 we beleive that the constants
+(denoted by C) in Proposition 3.1, Lemma 3.3 and Corollary 3.1 will only have small values
+for dc = diam(Dc ) and dist(∂Dc , ∂Da ) = d small enough.
+
+
+4     Numerics
+In this section we proceed with the numerical study of the minimal norm solution for (2.12)
+obtained through Tikhonov regularization with the Morozov discrepancy principle for the
+choice of the regularization parameter in two dimensions. First we focus on the general
+setup of our numerical approach, and then in Section 4.1 we discuss more specifically the
+parameters used in our numerical examples. In Sections 4.2 and 4.3 we present numerical
+data which demonstrates how stably φ depends on f and various control statistics for a
+spherical point source. All figures generally display their respective parameters in an offset
+legend.
+    For all of the numerical computations done in this section, we discretize the integral
+operator K via the method of moment collocation. We refer to ([20], §17.4) for more details
+on the method. First we choose an approximate basis of functions for L2 (∂Da ). To do this
+we suppose the domain Da can be parametrized in polar coordinates by points
+
+                              (s(τ ) cos τ, s(τ ) sin τ )),      τ ∈ [0, 2π],
+
+                                                   16
+                  Figure 5: Plot of α0 with respect to k and µ with δ = 0.02.
+
+where s : R → R+ is a 2π-periodic smooth function. Using these coordinates, any function
+φ defined on ∂Da can be realized via the pullback as a function of τ :
+
+                                        φ(s(τ ) cos τ, s(τ ) sin τ ).
+
+For convenience, let us use the notation τb = (cos τ, sin τ ) and τb⊥ = (− sin τ, cos τ ).
+    Now let na ∈ N and let τj = 2πj na
+                                       , 0 ≤ j ≤ na − 1 be na equally spaced points on the
+                                                                              a −1
+interval [0, 2π). We then use the exponential basis functions {eilτ }nl=0           for L2 ([0, 2π]) and
+                                                                                   a −1
+approximate a given φ ∈ L2 (∂Da ) via interpolation at the points {τj }nj=0             ⊂ [0, 2π]. Note
+that
+    Z                           Z 2π
+               ∂Φ                                                 ∂Φ
+          φ(y)     (x, y) dSy =      φ(s(τ ) cos τ, s(τ ) sin τ )     (x, (s(τ ) cos τ, s(τ ) sin τ ))
+     ∂Da       ∂νy               0                                ∂νy
+                                 p
+                                · s(τ )2 + s0 (τ )2 dθ.                                            (4.62)
+
+Furthermore, since (s0 (τ ) cos τ − s(τ ) sin τ, s(τ ) cos τ + s0 (τ ) sin τ ) is a tangent vector to
+∂Da , we have that
+
+                                (s(τ ) cos τ + s0 (τ ) sin τ, s(τ ) sin τ − s0 (τ ) cos τ )
+                 ν(y) = ν(τ ) =                    p
+                                                      s(τ )2 + s0 (τ )2
+                                     τ − s0 (τ )b
+                                s(τ )b          τ⊥
+                              =p
+                                  s(τ )2 + s0 (τ )2
+
+is the unit outward normal vector to ∂Da . It is then straightforward to compute in the case
+
+
+                                                     17
+                                             BR
+
+
+
+
+                                                    r2
+
+                                         d
+                         Dc                              Da
+
+
+                                                   r1
+
+
+
+
+     Figure 6: Antenna and control region geometry used for numerical experiments.
+
+of the Helmholtz equation in 2D that
+             ∂Φ
+                (x, (s(τ ) cos τ, s(τ ) sin τ ))
+            ∂νy
+           = ∇y Φ(x, (s(τ ) cos τ, s(τ ) sin τ )) · ν(τ )
+               ik (1)0                             τ −x
+                                              s(τ )b                      τ − s0 (τ )b
+                                                                     s(τ )b          τ⊥
+           =      H0 (k|x − s(τ )b
+                                 τ |) p                             ·p                   .
+                4                      s(τ )2 + |x|2 − 2s(τ )x · τb    s(τ )2 + s0 (τ )2
+   Let na ∈ N be the number of sample points on the antenna, ∂Da , and let nc ∈ N be the
+total number of sample points on ∂Dc . Also let nR be the total number of sample points on
+∂BR . We write the 2 × (nc + nR ) matrix of points
+
+                                      X := [x1 , . . . , xnc +nR ],
+
+where each xj is a 2-vector, {xj }nj=1
+                                    c
+                                       ⊂ ∂Dc and {xj }nj=n c +nR
+                                                               c +1
+                                                                     ⊂ ∂BR . Approximations of
+all the integrals involved are then computed using a standard left endpoint sum with the
+appropriate quadrature weights. All the numerical examples presented herein take Dc to be
+an annular sector parametrized by r ∈ [r1 , r2 ] and θ ∈ [θ1 , θ2 ]. See Figure 6 for details.
+    For each 1 ≤ j ≤ nc + nR and each 0 ≤ l ≤ na − 1, we compute K[eilτ ](xj ) via the
+approximation
+               n −1
+               a
+           2π X   ∂Φ(xj , [s(τm ) cos (τm ) , s(τm ) sin τm ]T ) ilτm p
+                                                                e      s(τm )2 + s0 (τm )2 .
+           na m=0                     ∂νy
+
+                                                  18
+If we fix j and vary l, we see that the above sum is equivalent to computing the discrete
+Fourier transform of the na -vector
+                                                                                    na −1
+                    ∂Φ(xj , [s(τm ) cos τm , s(τm ) sin τm ]T ) p
+                  
+            vj :=                                                      2   0
+                                                                 s(τm ) + s (τm ) 2        , (4.63)
+                                      ∂νy                                            m=0
+
+which can be computed efficiently using the Fast Fourier Transform algorithm. In particular,
+for the vector vj in (4.63)
+                                                  a −1
+                                 [K{eilτ }(xj )]nl=0   ≈ 2πFFT(vj ),
+
+where FFT is defined on na -vectors w = [w1 , . . . , wna ]T ∈ Cna by
+                                     "     na
+                                                                    #na
+                                       1 X            2πi(j−1)(l−1)
+                          FFT(w) =              wj e       na           .                                      (4.64)
+                                       na j=1
+                                                                               l=1
+
+So the matrix representation of K is then the na × (nc + nR ) matrix
+
+                               A := 2π[FFT(v1 ), · · · , FFT(vnc +nR )].                                       (4.65)
+
+    Now, in order to approximately solve the ill-posed problem Kφ = (f1 , f2 ), we attempt
+to solve the linear system
+
+                           K1 φ(xj ) = f1 (xj ),      1 ≤ j ≤ nc
+                           K2 φ(xj ) = f2 (xj ),      nc + 1 ≤ j ≤ nc + nR .
+
+Since A is computed with respect to the functions eilθ , we first consider the approximate
+                                                            a −1
+coefficients of φ with respect to the finite basis {eilτ }nl=0   , given by
+          n −1
+          a                                                                  Z 2π
+      1 X                                                     1
+cl :=        e−ilτm φ(s(τm ) cos(τm ), s(τm ) sin(τm )) dτ ≈                        e−ilτ φ(s(τ ) cos(τ ), s(τ ) sin(τ )) dτ.
+      na m=0                                                 2π               0
+                                                                                                               (4.66)
+Let
+                                   h = [c0 , c1 , . . . , cna −1 ]T ∈ Cna .
+      We then numerically compute the Tikhonov regularized solution
+
+                                      hα := (A∗ A + αI)−1 A∗ f,
+
+with α > 0. The solution vector hα yields the approximate coefficients cl of the desired
+                                                 a −1
+density φ with respect to the functions {eilτ }nl=0   . We obtain the density φα corresponding
+to hα sampled at the angles τm on ∂Da by the formula
+                                                      a −1
+                                                     nX
+                                      φα (τm ) :=           [hα ]l eilτm .
+                                                      l=0
+
+
+
+
+                                                     19
+   After computing the residual Kφ − f (e.g. for φ = φα ), we will then need to compute
+                                 1                                       1
+            E(φα , f ) =                     kK1 φ − f1 k2L2 (∂Dc ) +       kK2 φ − f2 k2L2 (∂BR ) .
+                           kf1 k2L2 (∂Dc )                              2πR
+
+Recall that the discrepancy function F (α) was defined by
+                                         F (α) = E(φα , f ) − δ 2 ,                                    (4.67)
+where δ > 0 is a fixed error parameter. As discussed in Section 3, the mapping
+                                                 α 7→ E(φα , f )
+is not globally increasing, as can be numerically demonstrated. However, for certain feasible
+regions of (α, ), F is increasing. And in this case, there is a unique αδ such that F (αδ ) = 0.
+To find αδ , we use Newton’s method combined with an initial coarse line search to identify
+a good starting point.
+    First note that if we split the matrix A into two blocks Anear (nc by na ) and Af ar (nR
+by na ) so that                                      
+                                                Anear
+                                         A=             ,
+                                                Af ar
+then [Aφ]1 = Anear φ, [Aφ]2 = Af ar φ, and A∗ A = A∗near Anear + A∗f ar Af ar . In the discretized
+setting, instead of (2.11) we take
+                    1                                   1
+        F (α) =         2
+                          kAnear hα − f1 k2L2 (∂Dc ) +     kAf ar hα − f2 k2L2 (∂BR ) − δ 2            (4.68)
+                  kf1 k                                2πR
+with
+   hα = (A∗ A + αI)−1 A∗ f = (A∗near Anear + A∗f ar Af ar + αI)−1 A∗near f1 + A∗f ar f2 .
+                                                                                       
+                                                                                                       (4.69)
+Then in the same spirit as that presented in [5] for Tikhonov regularization with respect to
+the standard L2 norm, we compute
+                                                  
+              0          −2α              ∂hα
+            F (α) =                  Re       , hα
+                     kf1 k2L2 (∂Dc )       ∂α
+                                                !                                  
+                           1             2           ∂hα ∗                  ∗
+                    +           −                 Re    , Af ar Af ar hα − Af ar f2   (4.70)
+                          πR kf1 k2L2 (∂Dc )         ∂α
+               ∂hα
+                   = −(A∗ A + αI)−1 hα ,                                                               (4.71)
+               ∂α
+where (·, ·) denotes the L2 inner product on ∂Da .
+   The function f1 defined on ∂Dc could be, for example, the trace of a plane wave, or of
+the fundamental solution to the Helmholtz equation based at some fixed point x0 , i.e. a
+point source. For this paper, we focus on the case where f1 is a point source and where
+f2 ≡ 0 on ∂BR . A spherical point source is represented as
+                                               i (1)
+                                                H (k|x − x0 |),                                        (4.72)
+                                               4 0
+                                                        20
+where x0 is the source point (typically outside of BR ).
+    For such an f1 , there are some quantities in which we will be interested so as to determine
+the effectiveness of a given density φ in solving the problem Kφ = f . These are: the relative
+error of Kφ on ∂Dc ; the L2 average of Kφ on ∂BR ; the relative and absolute stability of φ
+when applying a small perturbation to f1 ; the norm of φ on ∂Da . In other words, we will
+measure
+                           kK1 φ − f1 kL2 (∂Dc )      1
+                                                 , √     kK2 φkL2 (∂BR ) ,                 (4.73)
+                               kf1 kL2 (∂Dc )        2πR
+                          kφα − φα0 kL2 (∂Da )
+                                                ,     kφα − φα0 kL2 (∂Da ) ,             (4.74)
+                            kφα0 kL2 (∂Da )
+and
+                                           kφkL2 (∂Da ) ,                                 (4.75)
+where φα is the Tikhonov regularization solution to Kφ = (f1, , 0) with kf1 − f1, kL2 (∂Dc ) =
+kf1 kL2 (∂Dc ) , and φα0 is the solution with unperturbed f1 . The Morozov solution α0 and α
+are computed via Newton’s Method using (4.70) and (4.71) such that
+
+                                         E(φα0 , f ) = δ 2
+                                         E(φα , f ) = δ 2 .                             (4.76)
+
+See also the discussion following (4.67). Recall from (2.13), that when adding noise to the
+data (f1 , 0), we choose a random perturbation η ∈ L2 (∂Dc ) and set
+
+                                                η kf1 kL2 (∂Dc ) ,
+                                   f1, = f1 + b                                         (4.77)
+
+where  > 0 represents the relative percentage of noise added. In the discrete case, the
+noise is chosen to be a complex nc -vector ν whose real and imaginary components are
+pseudorandom numbers (we used uniformly distributed noise, but any distribution would
+yield similar results) on the interval (−1, 1). Furthermore, for reproducibility, whenever
+generating ν using a pseudorandom number generator, we always reset the seed to the same
+value.
+
+4.1    Parameters Used for Numerical Experiments
+Here we describe some of the parameters used for the various numerical experiments pre-
+sented. In Section 4.3 we always assume that ∂Da is a circle with radius given by a = 0.01,
+and that ∂Dc is a sector of an annulus with θ1 = 3π/4 and θ2 = 5π/4. We also take R = 10
+in all computational examples. We remark that we always restrict the distance from Dc to
+Da to be no smaller than 10−3 due to the numerical limitations of our approach. This is
+due to the fact that Kφ is a singular integral when evaluating at points very near to ∂Da .
+Therefore, at points on ∂Dc that are near ∂Da the limitations of machine precision become
+more and more apparent. Numerically, we observed that our direct approach starts to break
+down near d = dist(∂Dc , ∂Da ) = 10−4 . However, we stress that one could most likely obtain
+high accuracy in computing Kφ for d ≤ 10−4 by using the Nyström method as discussed in
+[20].
+
+                                                 21
+    For the collocation method, we use na = 256 sample points on ∂Da , and narc1 = 256
+points on the inner arc of ∂Dc , with the remaining points chosen so as to keep the quadrature
+weights approximately constant. Thus for a very thin region, nc ≈ 512. We also take
+nR = 256 (number of sample points on ∂BR ). Note that increasing nc or nR will put more
+emphasis on matching f on ∂Dc or ∂BR , respectively. The discrepancy parameter δ used for
+Tikhonov regularization will typically be fixed at 0.02. The key variables under consideration
+are d = r1 − a, k, and  (perturbation parameter for adding noise to f1 ). All of the plots
+presented in the following sections involve varying two of the aforementioned parameters
+and plotting different quantities of interest, as stated in (4.73)-(4.75).
+    When evaluating the relative change in φ given a perturbation of f1 , denoted by f,1 , we
+remark that for the parameter choices we used, a 0.5% change ( = 0.005) in f1 yielded a
+roughly 5% change in φ. However, one must keep in mind that this depends quite a lot on
+the parameters used. In particular, setting the discrepancy δ = 0.02 in all the simulations
+had an important effect on the numerical results. If we had used δ = 0.05 instead (which
+leads to approximately a 5% mismatch on the region ∂Dc ), then the relative change in φ
+given  = 0.005 would be noticeably smaller. So ultimately there is a tradeoff between µ, R,
+k, δ, and  which is not entirely trivial, but this still can be examined experimentally as we
+have done.
+
+4.2    Near field stability
+We present below Figure 7, which shows how the first 50 singular values of the operator
+K = (K1 , K2 ) vary with d. It is clear that for d small (i.e. for control in the nearfield
+of the antenna), the rate of decay of the singular values of K is considerably slower than
+for larger d. This in turn provides some experimental evidence for the fact that nearfield
+control seems to be more feasible in terms of stable dependence of the solution φ on f . We
+also show Figure 8, which shows the behavior of the first and sixth singular value of K with
+respect to d and k.
+
+4.3    Control for a Spherical Point Source
+We now consider the case that
+                                         i (1)
+                                 f1 (x) = H0 (k|x − x0 |),
+                                         4
+where x0 is the source point. In all examples presented in this section, we have R = 10
+unless otherwise noted, and x0 = [20, 0]T or x0 = [10000, 0]T (to approximate a source at
+infinity).
+    First we observe how the frequency k and distance d from ∂Dc to ∂Da affects the various
+control criteria. In figures 9 and 10 we vary k from 0.1 to 100 and d from 0.001 to 0.003
+with a = 0.01. With the error discrepancy set at δ = 0.02, we have in both figures that
+relative error on ∂Dc is very close to 2% for all data points. Moreover, with 0.5% noise
+added to f , roughly a 5% change in φ is observed at all frequencies when d is near its lower
+limit. A bit more sensitivity is observed for frequencies k < 20 when d increases beyond
+
+
+                                             22
+Figure 7: Plot of first 50 singular values of K : L2 (∂Da ) → Ξ for ∂Da a circular antenna of
+radius a = 0.01 and ∂Dc an annular region of varying distance from ∂Da .
+
+
+
+
+Figure 8: Plot of first singular value of K : L2 (∂Da ) → Ξ as well as the relative difference of
+the first and sixth singular values with respect to d and k. Again, ∂Da is a circular antenna
+of radius a = 0.01 and ∂Dc an annular region.
+
+
+                                               23
+Figure 9: Plot vs. k and d for f1 a spherical point source at x0 = [10000, 0]T .
+
+
+
+
+ Figure 10: Plot vs. k and d for f1 a spherical point source at x0 = [20, 0]T .
+
+
+
+                                      24
+      Figure 11: Plot vs. d and  for f1 a spherical point source at x0 = [10000, 0]T .
+
+0.01. Interestingly, for k > 20 the optimal parameter α is larger and corresponding power
+budget smaller in order to achieve discrepancy δ.
+    In figures 9 and 10 it is clear that for smaller d values the sensitivity of φ to 0.5% noise
+added to f is close to 5%. As d increases, sensitivity of φ to noise increases as expected.
+Having x0 nearer or farther from ∂BR does not have a very significant effect on the overall
+shape of each subplot.
+    Figures 11 and 12 show how the quantities of interest change with d and the noise factor
+, both with k = 10. The reason for choosing k = 10 instead of, e.g., k = 1 is that from
+figure 9 we see a slightly higher sensitivity of φ to noise for approximately 1 < k < 20
+when d starts to increase. So the goal was to capture the worst case scenario for the control
+stability. For smaller values of d we see as before that a roughly 0.5% change in f1 yields
+about a 5% change in φ. Moreover, the dependence on  for fixed d is superlinear, consistent
+with the illposedness of the problem. Interestingly, sensitivity of φ at d ≈ 0.015 is better
+than at nearby values, but of course such a value depends on the other parameters of the
+problem setup.
+    Finally, we consider Figure 13, which shows the dependence on R and k for a source at
+x0 = [10000, 0]T . Overall, one can see that R can be decreased to around R = 3 at any
+frequency between 0.1 and 100 and still achieve the same approximate level of sensitivity
+for φ as in the previous plots with R = 10.
+
+
+
+
+                                              25
+  Figure 12: Plot vs. d and  for f1 a spherical point source at x0 = [20, 0]T .
+
+
+
+
+Figure 13: Plot vs. k and R for f1 a spherical point source at x0 = [10000, 0]T .
+
+
+
+                                       26
+5    Conclusions and Future Work
+In this paper we studied the feasibility of the active control scheme for the scalar Helmholtz
+equation. In the L2 setting, we presented analytic conditional stability results as well as
+detailed numerical sensitivity studies for the minimal energy solution. We provided several
+analytic and numerical arguments for the scheme’s feasibility and broadband character in
+the near field when the interrogating field is a far field of a far field observer.
+    We focused our discussion in this paper only on the case of an interrogating far field
+point source (i.e. similar to a plane wave with corresponding decay) because we believe that
+this situation is relevant in usual radar or sonar detection problems. In contrast, the case of
+an interrogating plane wave corresponds to a different problem, where the observer is close
+to the source and control region and thus the interrogating signal does not have sufficient
+decay.
+    In fact, we have numerically studied the case when the interrogating field is a plane wave
+without decay or a given uniform field. We observed the scheme does not behave well for
+the uniform field and that although the stability and accuracy of the near field scheme are
+essentially independent of the plane wave direction, the overall performance of the scheme
+is not as good when compared to the case of an interrogating signal coming from a far field
+observer presented above. In fact, for the same settings as in Figure 2 when comparing the
+case of an interrogating far field point source with an interrogating plane wave, we obtained
+5% versus 8% stability error and power budget levels of ≈ 10−1 versus ≈ 10. We conclude
+that the scheme performance depends not only on the location of the control region with
+respect to the source region but also on the amplitude and oscillatory pattern of the incoming
+field.
+    Currently we are considering a more localized basis for L2 (∂Da ) (e.g. delta function
+basis, or splines) in order to better observe the field characteristics in the control region
+Dc and around the antenna Da . We also plan to study the active control scheme for linear
+arrays and for large elongated antennas. Then, as a next step in our research efforts, we
+will work on the extension of the current numerical sensitivity study to three dimensions
+and full Maxwell system and on the study of near field control with planar and conformal
+arrays.
+
+
+References
+ [1] Andrea Alú and Nader Engheta. Plasmonic and metamaterial cloaking: Physical mech-
+     anisms and potentials. J. Integral Equations Appl., 10(9), 2008.
+
+ [2] A. Bakushinsky and A. Goncharsky. Ill-posed problems: theory and applications, vol-
+     ume 301 of Mathematics and its Applications. Kluwer Academic Publishers Group,
+     Dordrecht, 1994. Translated from the Russian by I. V. Kochikov.
+
+ [3] Huanyang Chen and C.T. Chan. Acoustic cloaking and transformation acoustics. J.
+     Phys. D: Appl. Phys., 43(11), 2010.
+
+
+
+
+                                              27
+ [4] Huanyang Chen, C.T. Chan, and Ping Sheng. Transformation optics and metamaterials.
+     Nature Mater., 9(5):387, 2010.
+
+ [5] David Colton and Rainer Kress. Inverse Acoustic and Electromagnetic Scattering The-
+     ory, volume 93 of Applied Mathematical Sciences. Springer-Verlag, Berlin, second edi-
+     tion, 1998.
+
+ [6] S.A. Cummer, B.I. Popa, D. Schurig, D.R. Smith, J. Pendry, M. Rahm, and A. Starr.
+     Scattering theory derivation of a 3d acoustic cloaking shell. Phys. Rev. Lett., 100(2),
+     2008.
+
+ [7] Junjie Du, Shiyang Liu, and Zhifang Lin. Broadband optical cloak and illusion created
+     by the low order active sources. Optics Express, 20(8):8608–17, 2012.
+
+ [8] S.J. Elliot and P.A. Nelson. Integral equation methods in scattering theory. Electronics
+     and Comm. Engineering Journal, 2(4):127–136, 1990.
+
+ [9] Heinz W. Engl, Martin Hanke, and Andreas Neubauer. Regularization of Inverse Prob-
+     lems, volume 375 of Mathematics and its Applications. Kluwer Academic Publishers
+     Group, Dordrecht, 1996.
+
+[10] C.R. Fuller and A.H. von Flotow. Active control of sound and vibration. IEEE, 15(6):9–
+     19, 1995.
+
+[11] Allan Greenleaf, Yaroslav Kurylev, Matti Lassas, and Gunther Uhlmann. Invisibility
+     and inverse problems. Bull. Amer. Math. Soc. (N.S.), 46(1):55–97, 2009.
+
+[12] Allan Greenleaf, Matti Lassas, and Gunther Uhlmann. Anisotropic conductivities that
+     cannot be detected by eit. Physiol. Meas, 24(2), 2003.
+
+[13] Allan Greenleaf, Matti Lassas, and Gunther Uhlmann. On nonuniqueness for Calderón’s
+     inverse problem. Math. Res. Lett., 10(5-6):685–693, 2003.
+
+[14] Fernando Guevara Vasquez, Graeme W. Milton, and Daniel Onofrei. Active exte-
+     rior cloaking for the 2d laplace and helmholtz equations. Physical Review Letters,
+     103(7):073901+, August 2009.
+
+[15] Fernando Guevara Vasquez, Graeme W. Milton, and Daniel Onofrei. Broadband exte-
+     rior cloaking. Opt. Express, 17(17):14800–14805, Aug 2009.
+
+[16] Fernando Guevara Vasquez, Graeme W. Milton, and Daniel Onofrei. Exterior cloaking
+     with active sources in two dimensional acoustics. Wave Motion, 48(6):515–524, 2011.
+     Special Issue on Cloaking of Wave Motion.
+
+[17] Fernando Guevara Vasquez, Graeme W. Milton, Daniel Onofrei, and Pierre Seppecher.
+     Transformation elastodynamics and active exterior acoustic cloaking. In Richard V.
+     Craster and Sbastien Guenneau, editors, Acoustic Metamaterials, volume 166 of
+     Springer Series in Materials Science, pages 289–318. Springer Netherlands, 2013.
+
+
+                                             28
+[18] Tosio Kato. Perturbation Theory for Linear Operators. Classics in Mathematics.
+     Springer-Verlag, Berlin, 1995. Reprint of the 1980 edition.
+
+[19] Andreas Kirsch. An introduction to the mathematical theory of inverse problems, volume
+     120 of Applied Mathematical Sciences. Springer, New York, second edition, 2011.
+
+[20] Rainer Kress. Linear Integral Equations, volume 82 of Applied Mathematical Sciences.
+     Springer, New York, third edition, 2014.
+
+[21] Yun Lai, Huanyang Chen, Zhao Q. Zhang, and C.T. Chan. Complementary media
+     invisibility cloak that cloaks objects at a distance outside the cloaking shell. Physical
+     Review Letters, 102:093901+, March 2009.
+
+[22] Ulf Leonhardt. Notes on conformal invisibility devices. New Journal of Physics, 8(118),
+     July 2006.
+
+[23] Ulf Leonhardt. Optical conformal mapping. Science, 312(5781):1777–1780, June 2006.
+
+[24] J. Loncaric, V.S. Ryaben’kii, and S.V. Tsynkov. Active shielding and control of envi-
+     ronmental noise. Technical report, Institute for Computer Applications in Science and
+     Engineering (ICASE), 2000.
+
+[25] J. Loncaric and S.V. Tsynkov. Quadratic optimization in the problems of active control
+     of sound. Applied Numerical Mathematics, 52(4):381–400, 2005.
+
+[26] Paul Lueg. Process of silencing sound oscillations, June 1936. US Patent 2,043,416.
+
+[27] Qian Ma, Zhong Lei Mei, Shou Kui Zhu, Tian Yu Jin, and Tie Jun Cui. Experiments
+     on active cloaking and illusion for laplace equation. Phys. Rev. Lett., 111:173901, Oct
+     2013.
+
+[28] E.A. Marengo and A.J. Devaney. The inverse source problem of electromagnetics: linear
+     inversion formulation and minimum energy solution. Antennas and Propagation, IEEE
+     Transactions on, 47(2):410–412, Feb 1999.
+
+[29] David A. B. Miller. On perfect cloaking. Opt. Express, 14(25):12457–12466, Dec 2006.
+
+[30] Graeme W. Milton and Nicolae-Alexandru P. Nicorovici. On the cloaking effects as-
+     sociated with anomalous localized resonance. Proc. R. Soc. Lond. Ser. A Math. Phys.
+     Eng. Sci., 462(2074):3027–3059, 2006.
+
+[31] G.W. Milton, N.-A. P. Nicorovici, R.C. McPhedran, K. Cherednichenko, and Z. Jacob.
+     Solutions in folded geometries, and associated cloaking due to anomalous resonance.
+     New Journal of Physics, 10, Nov 2008.
+
+[32] N.-A. P. Nicorovici, G.W. Milton, R.C. McPhedran, and L.C. Botten. Quasistatic
+     cloaking of two-dimensional polarizable discrete systems by anomalous resonance. Opt.
+     Express, 15(10):6314–6323, May 2007.
+
+
+                                             29
+[33] Andrew N. Norris, Feruza A. Amirkulova, and William J. Parnell. Source amplitudes
+     for active exterior cloaking. Inverse Problems, 28(10):105002, 20, 2012.
+
+[34] Harry F. Olson and Everett G. May. Electronic sound absorber. The Journal of the
+     Acoustical Society of America, 25(4):829–829, 1953.
+
+[35] Daniel Onofrei. On the active manipulation of fields and applications: I. The quasistatic
+     case. Inverse Problems, 28(10):105009, 15, 2012.
+
+[36] Daniel Onofrei. Active manipulation of fields modeled by the Helmholtz equation. J.
+     Integral Equations Appl., 26(4):553–579, 2014.
+
+[37] N. Peake and D.G. Crighton. Active control of sound. Annual Review of Fluid Me-
+     chanics, 32(1):137–164, 2000.
+
+[38] J.B. Pendry, D. Schurig, and D.R. Smith. Controlling electromagnetic fields. Science,
+     312(5781):1780–1782, 2006.
+
+[39] A.W. Peterson and S.V. Tsynkov. Active control of sound for composite regions. SIAM
+     J. Appl. Math., 67(6):1582–1609, 2007.
+
+[40] M. Selvanayagam and G.V. Eleftheriades. An active electromagnetic cloak using the
+     equivalence principle. Antennas and Wireless Propagation Letters, IEEE, 11:1226–1229,
+     2012.
+
+[41] Michael Selvanayagam and George V. Eleftheriades. Experimental demonstration of
+     active electromagnetic cloaking. Phys. Rev. X, 3:041011, Nov 2013.
+
+[42] H.H. Zheng, J.J. Xiao, Y. Lai, and C.T. Chan. Exterior optical cloaking and illusions
+     by using active sources: A boundary element perspective. Phys. Rev. B, 81:195116,
+     May 2010.
+
+
+
+
+                                             30
+

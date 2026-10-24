@@ -1,0 +1,13 @@
+# Preparing one exact scoped W5 review
+
+2026-10-24 14:04 UTC. This is a coordination decision, not a freeze, review verdict, stage success, or stop receipt.
+
+The completed max2 report at worker_report/max2/20261024T140057Z.md has been read. Its conditional eta<=1/2 source block and full fixed-B inner consumer are useful candidate content, but the actual frozen eta has not been shown to satisfy that condition. The stronger 1/32 certificate diagnostic is now distinguished from the earlier coarse example.
+
+max's actual entry-price candidate e_in>=203S/1920 has a named strong-norm/control-price consumer. Its general +Q repair still lacks actual response and q/root safety. max3's public ordinary-lift draft reports no actual target gain adequate within its independently reconstructed safety radius, and still leaves nonlinear response unpaid. The narrow historical/literature follow-up locates new quantitative forced-receiver/moving-cell/root lemmas, not a hidden paid estimate. No physical obstruction or unconditional half-block is established.
+
+Decision: let max and max3 finish their current public packages and timestamped reports, with graceful stop at their round boundaries; max2 has already stopped after its completed report. Consume the scope digest, then give the carrying author one final integration assignment for a complete scoped partial statement/proof incorporating the strongest conditional source result and actual endpoint-price improvement. No new broad normalized-transmission or generic carrier campaign is launched here. This preserves meaningful new partial information and the exact first unpaid physical arrow.
+
+No fact_submit is authorized by this file. The integration package must be complete and frozen by main first. The sole subsequent review must explicitly assess the whole scoped claim, current source safety/cost/finite termination/consumer, new original-selector use and exact historical dependency limits; it must not classify the original full W5 goal as solved merely because a partial or conditional statement is correct. The response, accepted or rejected, is the phase event and permits no automatic repair/resubmission.
+
+Prospective classification is W5_ENDPOINT_PRICE_PARTIAL only if the actual entry-price relation survives the one independent review. Otherwise preserve the actual verdict, errors, drafts and unpaid formulas at their true status. General CB, unconditional second halving and all historical foundational recertification remain open. Phase stop/archive is handled by the exact-project guard after the mathematical package is frozen; do not claim a paused Goal, zero processes or a remote archive before readback.
