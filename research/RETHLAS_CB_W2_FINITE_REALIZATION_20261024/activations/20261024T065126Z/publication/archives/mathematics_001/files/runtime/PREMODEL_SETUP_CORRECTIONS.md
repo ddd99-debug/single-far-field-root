@@ -1,0 +1,9 @@
+# Pre-model setup corrections
+
+1. The first prepare_w2.py attempt stopped before activation creation because its read-only process filter also matched the currently executing non-model Python preparation script. Actual output was `AssertionError: Potential own W1/W2 model process; inspect before starting`. A subsequent separate read-only process inspection returned no matching existing model process. The corrected check excludes only its own preparation PID, retains all other matching Python/Codex processes, and succeeded. No model or conflicting activation was terminated, and no state was overwritten.
+2. While staging the independent public reviewer, replacing the old workspace prefix also changed the verification Python executable path to a nonexistent own-workspace .venv. This was corrected before any model dispatch or capability probe, restoring the unchanged existing `C:/Users/dell/src/Rethlas/agents/verification/.venv-win/Scripts/python.exe`. No runtime install or shared configuration edit occurred.
+3. Neither correction changes the inherited W1 registration denial. Formal native persistence has not been retried. The approved review scope is independent public mathematics only, with blocked registration actions disabled in the new role's command vector and no approval-policy override.
+
+The first review freeze check used the packet root for author CHECKSUMS, whose names are relative to the author workspace. It raised FileNotFoundError before any review dispatch. Corrected only the check base, verified every original hash and the identical packet copies; no author bytes changed.
+
+The non-model historical reconciliation first used an unrecognized Python encoding alias utf8-sig, then a platform-default read_text encoding on UTF-8 JSONL. Both failed before ledger mutation and were corrected to explicit UTF-8; existing source bytes and reading claims were unchanged.
