@@ -1,0 +1,11 @@
+# W3 execution binding
+
+The complete controlling user task is TASK.txt (SHA-256 5e017d014e11ed4909e114fc7d4c83647f321c8a40eae6c48effd60bccb0a23f), supplemented by the user's actual activation message in USER_ACTIVATION.txt. This summary does not reduce its mathematical duties.
+
+T0=2026-10-24T08:14:22Z. No fixed research deadline or quota-spend target. One finite W3 batch: at most four author jobs and two independent public reviews, second review only for substantive revision. At most three simultaneous model roles including root and recursive descendants; at most one independent review in flight. All native model roles explicitly request gpt-6-astra/ultra, existing priority tier, no fallback. Backend model identity remains UNKNOWN unless directly attested.
+
+The unique starting state is the actual W2 finite endpoint, fixed B and original physical problem. Do not reinitialize n,h or invent a later strong-norm ratio. Full scope and mathematical outcomes are in TASK.txt. No W4, Pharos, old Goal resume, reset, account or permission change, service restart, paid API switch, or additional purchase.
+
+Old W1/W2 public correct judgments remain in their exact conditional scopes. Native registration is BLOCKED. Previously denied memory/validation/persistence actions are not replayed through another route. The current user explicitly permits independent public mathematical review with this limitation. No native verification file or service result is fabricated. Own generation memory initialization is separately permitted and does not unblock old verification registration. Horizon launch capabilities currently false; no formalization claim.
+
+Only this activation's owned native threads/processes may be managed. Stop after the finite task's honest mathematical/execution outcome and review/closeout, with no autonomous next batch. Publish only new authorized W3 bytes on the independent private author branch using the existing single-writer Git-data flow; unchanged long dependencies use immutable bindings. Mathematical snapshot and raw byte readback precede a separate terminal receipt and its readback. Preserve main, PR91, canonical/control, C064, the divergent local branch/index, old frozen evidence and other projects.
