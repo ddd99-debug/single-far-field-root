@@ -1,0 +1,15 @@
+# Cross-dimensional transfer map — partial reading, no transferred theorem
+
+This map covers the actually read helper summaries listed in COORDINATOR_SUMMARY_READS.json. It is NOT a full review of all 2D results. All other items remain in REMAINING_UNIQUE_CONTENT.json. No 2D research was dispatched.
+
+| Source | Actual scope | What could be reused methodologically | Missing bridge to 3D |
+|---|---|---|---|
+| 2D PROBLEM files | One fixed unit plane; complete complex far field; smooth connected boundary | Distinguishing one incident column from a full response operator | Replace the logarithmic/Hankel kernel, radiation normalization, trace spaces, source normals and Jordan topology by proved 3D counterparts; no direct theorem transfer |
+| 0535d8ff0f63926f | Exact zero pressure rows and a positive matrix bound on a fixed compact rescaled-weight interval of a particular actual planar family | Need to retain all physical remainders and quantifier order | Full 3D high-frequency/glancing analysis and actual geometry; these finite tests are not equal far fields in either dimension |
+| 0cd40f0fda527b7d; 16c7be934476f547 | Actual-current upper bounds and fixed/subcritical Airy-scale planar comparisons, assuming analytic strictly convex positive-curvature reference families | Keep both shadow paths, exact residuals, and the real characteristic constraint | Neither general C-infinity 3D geometry nor a same-state physical update follows; the 2D kernel/collar construction and estimates require rebuilding |
+| 209e370a8eed8fc1 | Author-stage exact-action polynomial error estimate with shrinking collar; actual eventual review unbound in this reading | Explicit width and forcing costs; do not infer a relative lower bound from an absolute upper bound | Need original return binding and full 3D collar/trace analysis; no unqualified accepted or transferable theorem is recorded here |
+| 105d0fab9fdbe98a | Author-stage full three-edge screen inverse and corrected residual; paired tip response still unpaid | Keep node/tip terms and the actual residual consumer | A zero-thickness planar screen is not a smooth positive-thickness 3D CB body; source/kernel/topology realization is missing |
+| 1a8e9272aeee0a0b | Local analytic two-wall section for a controlled auxiliary incident family, with repaired conformal slice | Track both signs of all modes, the scalar mean, transport and analytic-width loss | The original unit-plane realization is absent; planar conformal geometry is not a 3D wall parametrization |
+| 0e9e4b0317bb0e20 | Conditional harmonic-majorant estimates on a supplied normalization; original measure retains joint-exit terms | Never replace the original endpoint measure by one from an auxiliary coordinate-bounded disk | The assumed complex planar source interface and global measure-control hypotheses are not proved for the 3D object |
+
+No external paper cited in these sources is counted read merely because a reader summarized its citation. No mathematical status is upgraded. Full source summaries state the remaining dependency-reading obligations.
