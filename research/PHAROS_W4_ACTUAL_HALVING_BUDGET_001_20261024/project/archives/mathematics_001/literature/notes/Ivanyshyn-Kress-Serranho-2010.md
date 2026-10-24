@@ -1,0 +1,11 @@
+# Ivanyshyn–Kress–Serranho · published version · 2026-10-24
+
+**Huygens' principle and iterative methods in inverse obstacle scattering.** Olha Ivanyshyn, Rainer Kress, Pedro Serranho. Advances in Computational Mathematics 33 (2010), 413–429. [Publisher and DOI](https://doi.org/10.1007/s10444-009-9135-6). Downloaded publisher PDF, first published online 2009-07-22; local PDF/text: `../papers/Ivanyshyn-Kress-Serranho-2010.*`. No arXiv identifier was established. Literature lead only.
+
+**Statements and hypotheses.** Sections 2–3 use a smooth surface parameterized globally by a sphere and a density incorporating physical area. Theorem 3.3 assumes `k²` is not an interior Dirichlet eigenvalue and that the starting density satisfies the exact forward field equation. Simultaneous linearization in shape and density is then equivalent to the Newton equation for the far-field map. Corollary 3.4 additionally excludes Neumann eigenvalues for its injectivity/dense-range statement.
+
+**Proof mechanism.** Solve the linearized field equation for the density increment and substitute it into the data equation. This retains the source derivative and operator derivative together. Remark 3.5 explains that a raw density update generally ceases to satisfy the new body's forward equation; recomputing the physical density restores that constraint. The 2010 convergence discussion states limits of the results then available, not a current impossibility theorem.
+
+**W4 transfer proposal.** Repeat this elimination in W3's complete weak formulation or an independently justified combined-field formulation. Do not import the nonresonant single-layer inverse or spherical topology. The actual field must always be recomputed for the new obstacle. The method suggests where to seek correlation, but neither density elimination nor dense range bounds the norm of the particular W4 control.
+
+**Checks / search.** No exclusion in GUIDANCE.md. Repository download failed; publisher download succeeded. Searches also located second-degree Newton and multi-frequency continuation papers. The former was not fully read; the latter changes a frozen W4 input and supplies no automatic continuation argument here. No fixed-D0 paid estimate was found in the inspected sections.
