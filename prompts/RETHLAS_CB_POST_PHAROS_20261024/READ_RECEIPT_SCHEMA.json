@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Final per-content Pharos reading receipt",
+  "type": "object",
+  "required": [
+    "source_commit",
+    "canonical_content_id",
+    "logical_paths",
+    "sha256",
+    "bytes",
+    "reader",
+    "coverage",
+    "status",
+    "summary_path",
+    "claim_evidence_status"
+  ],
+  "properties": {
+    "source_commit": {
+      "const": "4f0041b4e47e4bc56b90c3a48788cb9bf2d8a71f"
+    },
+    "canonical_content_id": {
+      "type": "string"
+    },
+    "logical_paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reader": {
+      "type": "object",
+      "required": [
+        "id",
+        "mode"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "CURRENT_FULL_READ",
+            "REUSED_VERIFIABLE_PRIOR_FULL_READ"
+          ]
+        },
+        "prior_receipt_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "unit",
+        "intervals",
+        "eof_reached",
+        "complete"
+      ],
+      "properties": {
+        "unit": {
+          "enum": [
+            "bytes",
+            "lines"
+          ]
+        },
+        "intervals": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "eof_reached": {
+          "type": "boolean"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "batch_receipts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "FULL_READ",
+        "UNREAD",
+        "PARTIAL",
+        "TRUNCATED",
+        "MISSING"
+      ]
+    },
+    "summary_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claim_evidence_status": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "FULL_READ"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "properties": {
+              "complete": {
+                "const": true
+              },
+              "eof_reached": {
+                "const": true
+              }
+            }
+          },
+          "summary_path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ],
+  "description": "Schema validation alone does not prove reading. Intervals must cover the actual file without gaps, EOF/reader/summary must be truthful, and prior receipts must themselves be verifiable."
+}
