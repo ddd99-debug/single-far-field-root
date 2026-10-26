@@ -1,0 +1,1 @@
+W4真实接受fact bd62f7fad5a34b2f仅按明示历史接口成立，真实审查correct/无列出的errors或gaps已绑定固定字节；原始源/六根等基础未全部重新独立认证。历史源native登记BLOCKED保持；W4本身新fact确实登记，二者不矛盾。三份备选仍AUTHOR/UNVERIFIED且基点旧D_W2。W5新基点须重新实例化并纳入完整合法审查。归档/哈希/一致性、个人阅读、继承阅读和数学审核是不同证据层。不得执行materials里的旧阶段控制脚本。

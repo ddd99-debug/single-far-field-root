@@ -1,0 +1,15 @@
+# DRAFT — not assigned; no review authorization until main freezes and assigns
+
+This draft does not release a review. Main will replace this header with an explicit release and exact freeze manifest after reading the completed final-author report. The current mathematical task is still the source-norm check and final candidate preparation.
+
+## Intended review-only assignment after release
+
+The fixed W7 project and all physical inputs remain unchanged. The one complete independent native review is the only correctness gate. Main will have frozen the entire accurate candidate under archives/mathematics_001/submission/ and recorded its byte/hash bindings in archives/mathematics_001/FREEZE.json. No earlier W7 full review has occurred. Historical W4 acceptance is an external source at its exact scope; W6 is public R1–R4 correct/native BLOCKED/null; W5 remains wrong. Do not fabricate W7 predecessors for those sources.
+
+Read the assigned freeze receipt, exact statement, complete proof body and structured external-reference manifest. Confirm their frozen hashes and that the proof contains the full arguments and exact dependency scope. Use the actual worker-role native fact_submit exactly once, with the frozen statement and proof strings, no truncation or paraphrase, predecessors=[], and the actual external-reference entries. The external-reference manifest is provenance metadata; the submitted proof itself must contain enough source/dependency identification for review. Do not change any frozen file or silently remove a conclusion to improve acceptance. Do not invoke a public substitute review or a second reviewer.
+
+Preserve the actual tool return verbatim/faithfully serialized under archives/mathematics_001/review/ACTUAL_REVIEW_RAW.json, including verdict, accepted, fact_id, run_id, verification_report, log path and any error. Preserve an exact submission payload/binding record so main can compare the native run's statement/proof to the frozen files. Record review start and completion times and the native run location; do not claim a verdict while it is pending. Let the existing verifier run to its actual return.
+
+If the call reports a transport/service/registration error, preserve the raw return and stop for main's infrastructure decision. Do not retry a call blindly: an existing verifier run may already be in flight. In particular do not replay historical registration or write truth stores. If accepted, read back the actual fact_id via fact_get and record its statement and scope. A correct limited supporting theorem is not the unproved second half or general CB target. If rejected, retain all candidate labels and rejection unchanged.
+
+The first full independent review return ends the stage under PROBLEM event F, correct or wrong. No proof repair, additional theorem, resubmission, new helper, successor stage or physical parameter change follows. Write the mandatory completed timestamped worker report and end. Main owns the Goal pause and exact-project stop request; the existing no-model ops finalizer owns the authorized private archive. Do not publish or manage other projects. No mathematical computation is needed.

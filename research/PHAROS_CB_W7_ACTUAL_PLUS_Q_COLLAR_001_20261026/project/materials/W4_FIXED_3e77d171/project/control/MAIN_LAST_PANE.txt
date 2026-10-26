@@ -1,0 +1,124 @@
+  └ index-cb-w4-halving-20261024: not running
+
+• Ran pharos monitor down cb-w4-halving-20261024
+  └ (no output)
+
+• Ran pharos verify down cb-w4-halving-20261024
+  └ verify-cb-w4-halving-20261024: stopped (was pid 2807330)
+
+• Ran cat control/STOP_GUARD_READY.json && ps -p 2802697 -o pid,stat,etime,comm
+  │ && pharos status cb-w4-halving-20261024
+  └ {
+      "stage": "PHAROS_W4_ACTUAL_HALVING_BUDGET_001",
+    … +23 lines (ctrl + t to view transcript)
+    max3          stopped     stopped           1    2702s  2704s ago  —
+    max4          stopped     stopped           1    2568s  2574s ago  —
+
+• Edited 2 files (+21 -0)
+  └ archives/terminal_receipt_001/SERVICES_STOPPED_BEFORE_MAIN.json (+14 -0)
+     1 +{
+     2 +  "observed_utc": "2026-10-24T11:49:53Z",
+     3 +  "project": "cb-w4-halving-20261024",
+     4 +  "workers": "max/max2/max3/max4 stopped; all helper sessions ended",
+     5 +  "independent_review": "completed; native reviewer processes exited",
+     6 +  "verify_service": "stopped, was PID2807330, command exit0",
+     7 +  "index_service": "not running, command exit0",
+     8 +  "monitor": "stopped, was PID2802742, command exit0",
+     9 +  "goal": "paused, confirmed by native API and independent get_goal read
+        back",
+    10 +  "main": "finishing final response; exact-project guard will terminate
+        it",
+    11 +  "guard_pid": 2802697,
+    12 +  "guard_observed_alive": true,
+    13 +  "not_a_final_zero_process_claim": true
+    14 +}
+
+  └ control/FINAL_RESPONSE.md (+7 -0)
+    1 +W4 的有限减半块已通过独立核验：0<e_M<(1152/2315)e0<e0/2，完整路径费用与终
+       点重启证书同时闭合。新事实 bd62f7fad5a34b2f；结论限于明示继承的历史前件。
+    2 +
+    3 +四名工人、四名助手的真实研究已完成。W4 Goal 已原生暂停，所有工人、助手、
+       审查进程及 verifier/index/monitor 服务均已停止。main 的最终退出与零进程回
+       执核对交给本项目既有无模型 guard 和短暂回执脚本；它们的最终状态以 archive
+       s/terminal_receipt_001/STOPPED.json、TERMINAL_COMPLETE.json 为准，不在此
+       提前宣称尚未观测的零进程状态。
+    4 +
+    5 +数学结果：archives/mathematics_001/RESULT.md。
+    6 +独立终场回执：archives/terminal_receipt_001/INDEX.md。
+    7 +一般 CB、无限重复和第二个可负担减半块仍未解决；历史源 native 登记仍 BLOCK
+       ED。没有自动后继阶段、外部发布或旧项目恢复。
+
+• Ran set -euo pipefail
+  │ jq '.condition="Whole new gate completed correct and persisted; zero
+  │ in-flight reviews"' control/REVIEW_SLOT.json > control/REVIEW_SLOT.tmp
+  │ … +18 lines
+  └ true
+    {"frozen_at_utc":"2026-10-24T11:48:08Z","classification":"W4_FINITE_HALF_BLO
+    … +5 lines (ctrl + t to view transcript)
+    manifest entries passed","historical_source_registration":"BLOCKED
+    unchanged","general_CB":"UNRESOLVED","outward_publication":false}
+
+• Edited archives/terminal_receipt_001/INDEX.md (+1 -1)
+    17
+    18 -可见用量保存在 [USAGE_BEFORE_PAUSE](USAGE_BEFORE_PAUSE.txt)，停止后追加
+        USAGE_AFTER_STOP.txt。pharos usage 的输入包含缓存 token；不能把总输入误
+        当全新输入或账单。金额和未暴露的底层服务身份为 UNKNOWN。没有数学计算作业
+        。监控记录的 API-error 四次均为文本文字误匹配，worker-death 计数来自正常
+        要求的 graceful stop，详见 [行政错误记录](control/ADMIN_ERRORS.md)。
+    18 +最终退出前的可见用量保存在 [USAGE_BEFORE_FINAL_STOP](USAGE_BEFORE_FINAL_
+        STOP.txt)，该快照在 Goal 原生暂停后、main 退出前取得；停止后追加 USAGE_A
+        FTER_STOP.txt。pharos usage 的输入包含缓存 token；不能把总输入误当全新输
+        入或账单。金额和未暴露的底层服务身份为 UNKNOWN。没有数学计算作业。监控记
+        录的 API-error 四次均为文本文字误匹配，worker-death 计数来自正常要求的 g
+        raceful stop，详见 [行政错误记录](control/ADMIN_ERRORS.md)。
+    19
+
+• Ran set -euo pipefail
+  │ mv archives/terminal_receipt_001/USAGE_BEFORE_PAUSE.txt archives/
+  │ terminal_receipt_001/USAGE_BEFORE_FINAL_STOP.txt
+  │ … +9 lines
+  └ true
+        PID STAT COMMAND
+    2802697 Ss   python
+
+• Ran setsid env -u CODEX_HOME bash /home/ddd/src/Pharos/runtime/projects/
+  │ cb-w4-halving-20261024/control/finalize_terminal_receipt.sh > /home/ddd/
+  │ src/Pharos/runtime/projects/cb-w4-halving-20261024/control/logs/
+  │ … +13 lines
+  └ {"started_at_utc":"2026-10-24T11:52:28Z","pid":2850379,"project":"cb-w4-halv
+    ing-20261024","role":"model-free final stop and receipt readback
+    … +2 lines (ctrl + t to view transcript)
+    ervices_already_stopped":true,"request_after_seconds":15,"log":"control/
+    logs/terminal-finalizer.log"}
+
+────────────────────────────────────────────────────────────────────────────────
+
+• W4 有限减半块已通过独立核验：
+
+  [
+  0<e_M<\frac{1152}{2315}e_0<\frac12e_0.
+  ]
+
+  完整路径费用及终点重启证书同时闭合，新事实为 bd62f7fad5a34b2f，明示的历史前件
+  范围保持不变。
+
+  八名研究角色已完成任务；Goal 已原生暂停，工人及服务已停止，主会话退出与最终回
+  执核对流程已启动。
+
+  数学结果与证明 (archives/mathematics_001/RESULT.md) · 终场回执 (archives/
+  terminal_receipt_001/INDEX.md)
+
+  一般 CB 和第二个可负担减半块仍未解决，未启动后继阶段。
+
+─ Worked for 1h 22m 20s ────────────────────────────────────────────────────────
+
+
+» Ask Codex to do anything
+
+  gpt-6-astra ultra · ~/src/Pharos/runtime/projects/cb… Pursuing goal (1h 18m)
+
+
+
+
+
+

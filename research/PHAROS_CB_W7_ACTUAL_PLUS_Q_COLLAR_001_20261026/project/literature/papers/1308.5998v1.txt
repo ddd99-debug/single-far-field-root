@@ -1,0 +1,1245 @@
+                                              A spectrally accurate direct solution technique for frequency-domain scattering problems
+                                                                                  with variable media
+                                                                           A. Gillman1 , A. H. Barnett1 , and P. G. Martinsson2
+                                          1
+                                              Department of Mathematics, Dartmouth College 2 Department of Applied Mathematics, University of Colorado at
+                                                                                                Boulder
+                                                      Abstract: This paper presents a direct solution technique for the scattering of time-
+                                                      harmonic waves from a bounded region of the plane in which the wavenumber varies
+arXiv:1308.5998v1 [math.NA] 27 Aug 2013
+
+
+
+
+                                                      smoothly in space. The method constructs the interior Dirichlet-to-Neumann (DtN) map
+                                                      for the bounded region via bottom-up recursive merges of (discretization of) certain
+                                                      boundary operators on a quadtree of boxes. These operators take the form of impedance-
+                                                      to-impedance (ItI) maps. Since ItI maps are unitary, this formulation is inherently nu-
+                                                      merically stable, and is immune to problems of artificial internal resonances. The ItI
+                                                      maps on the smallest (leaf) boxes are built by spectral collocation on tensor-product
+                                                      grids of Chebyshev nodes. At the top level the DtN map is recovered from the ItI map
+                                                      and coupled to a boundary integral formulation of the free space exterior problem, to
+                                                      give a provably second kind equation. Numerical results indicate that the scheme can
+                                                      solve challenging problems 70 wavelengths on a side to 9-digit accuracy with 4 million
+                                                      unknowns, in under 5 minutes on a desktop workstation. Each additional solve corre-
+                                                      sponding to a different incident wave (right-hand side) then requires only 0.04 seconds.
+
+                                                                                            1. I NTRODUCTION
+                                          1.1. Problem formulation. Consider time-harmonic waves propagating in a medium where the wave speed
+                                          varies smoothly, but is constant outside of a bounded domain Ω ⊂ R2 . This manuscript presents a technique for
+                                          numerically solving the scattering problem in such a medium. Specifically, we seek to compute the scattered
+                                          wave us that results when a given incident wave ui (which satisfies the free space Helmholtz equation) impinges
+                                          upon the region with variable wave speed, as in Figure 1. Mathematically, the scattered field us satisfies the
+                                          variable coefficient Helmholtz equation
+                                          (1)                         ∆us (xx) + κ 2 (1 − b(xx))us (xx) = κ 2 b(xx)ui (xx),   x ∈ R2 ,
+                                          and the outgoing Sommerfeld radiation condition
+                                                                              ∂ us
+                                          (2)                                      − iκ us = o(r−1/2 ),       r := |xx| → ∞,
+                                                                              ∂r
+                                          uniformly in angle. The real number κ in (1) and (2) is the free space wavenumber (or frequency), and the
+                                          so called “scattering potential” b = b(xx ) is a given smooth function that specifies how the wave speed (phase
+                                          velocity) v(xx) at the point x ∈ R2 deviates from the free space wave speed vfree ,
+                                                                                                        vfree 2
+                                                                                                             
+                                          (3)                                            b(xx) = 1 −             .
+                                                                                                        v(xx)
+                                                               √
+                                          One may interpret 1 − b as a spatially-varying refractive index. Observe that b is identically zero outside Ω.
+                                          Together, equations (1) and (2) completely specify the problem. When 1 − b(xx ) is real and positive for all x ,
+                                          the problem is known to have a unique solution for each positive κ [10, Thm. 8.7].
+                                              The transmission problem (1)-(2), and its generalizations, have applications in acoustics, electromagnetics,
+                                          optics, and quantum mechanics. Some specific applications include underwater acoustics [3], ultrasound and
+                                          microwave tomography [14, 35], wave propagation in metamaterials and photonic crystals, and seismology
+                                          [36]. The solution technique in this paper is high-order accurate, robust and computationally highly efficient.
+                                          It is based on a direct (as opposed to iterative) solver, and thus is particularly effective when the response
+                                          of a given potential b to multiple incident waves ui is desired, as arises in optical device characterization, or
+                                          computing radar scattering cross-sections. The complexity of the method is O(N 3/2 ) where N is the number of
+                                                                                                       1
+2
+
+
+
+
+         incident field ui
+                                                             support of b
+                                                                                              scattered field us
+
+
+
+                artificial domain Ω
+        F IGURE 1. Geometry of scattering problem. Waves propagate in a medium with constant
+        wave speed vp   free everywhere except in the shaded areas, where the wave speed is given by
+        v(xx ) = vfree / 1 − b(xx) where b = b(xx ) is a given, smooth, compactly supported “scattering
+        potential.” An incident field ui hits the scattering potential and induces the scattered field us .
+        The dashed line marks the artificial domain Ω which encloses the support of the scattering
+        potential.
+
+discretization points in Ω. Additional solves with the same scattering potential b and wavenumber κ require
+only O(N) operations. (Further reductions in asymptotic complexity can sometimes be attained; see section
+4.2.) For simplicity of presentation, the solution technique is presented in R2 ; however, the method can be
+directly extended to R3 .
+Remark 1.1. Equation (1) is derived by requiring that the total field u = us + ui satisfy the variable coefficient
+Helmholtz equation
+                                              vfree 2
+                                                   
+(4)                            ∆u(xx) + κ 2
+                                                      u(xx) = 0,       x ∈ R2 .
+                                              v(xx)
+Plugging the condition that the incident field ui satisfies the free space equation (∆ + κ 2 )ui = 0 inside Ω, and
+the definition of the scattering potential (3) into (4) results in (1).
+
+1.2. Outline of proposed method. We solve (1)-(2) by splitting the problem into two parts, namely a
+variable-coefficient problem on the bounded domain Ω, and a constant coefficient problem on the exterior
+domain Ωc := R2 \Ω. For each of the two domains, a solution operator in the form of a Dirichlet-to-Neumann
+(DtN) map on the boundary ∂ Ω is constructed. These operators are then “glued” together on ∂ Ω to form a
+solution operator for the full problem. The end result is a discretized boundary integral operator that takes as
+input the restriction of the incoming field ui (and its normal derivative) to ∂ Ω, and constructs the restriction
+of the scattered field us on ∂ Ω (and its normal derivative). Once these quantities are known, the total field can
+rapidly be computed at any point x ∈ R2 .
+
+1.2.1. Solution technique for the variable-coefficient problem on Ω. For the interior domain Ω, we construct
+a solution operator for the following homogeneous variable-coefficient boundary value problem where the
+unknown total field u = us + ui satisfies
+(5)                    ∆u(xx) + κ 2 (1 − b(xx))u(xx ) = 0,                         x ∈ Ω,
+(6)                                            u(xx ) = h(xx)                      x ∈ ∂ Ω.
+Note that, for now, we specify the Dirichlet data h; when we consider the full problem h will become an
+unknown that will also be solved for. It is known that, for all but a countable set of wavenumbers, the interior
+Dirichlet BVP (5)-(6) has a unique solution u [26, Thm. 4.10]. The values {κ j }∞j=1 at which the solution is
+                                                                                                               3
+
+not unique are (the square roots of) the interior Dirichlet eigenvalues of the penetrable domain Ω; we will call
+them resonant wavenumbers.
+Definition 1.1 (interior Dirichlet-to-Neumann map). Suppose that κ > 0 is not a resonant wavenumber of Ω.
+Then the interior Dirichlet-to-Neumann (DtN) operator1 Tint : H 1 (∂ Ω) → L2 (∂ Ω) is defined by
+(7)                                                         Tint h = un ,
+where u the solution to (5)–(6) corresponding to Dirichlet data h, for any h ∈ H 1 (∂ Ω).
+Remark 1.2. The operator Tint is a pseudo-differential operator of order +1 [15]; that is, in the limit of
+high-frequency boundary data it behaves like a differentiation operator on ∂ Ω. The boundedness as a map
+Tint : H 1 (∂ Ω) → L2 (∂ Ω) holds for Ω any bounded Lipschitz domain since the PDE is strongly elliptic [26,
+Thm. 4.25].
+    In this paper, a discrete approximation to Tint is constructed via a variation of recent composite spectral
+methods in [16, 25] (which are also similar to [9]). These methods partition Ω into a collection of small “leaf”
+boxes and construct approximate DtN operators for each box via a brute force calculation on a local spectral
+grid. The DtN operator for Ω is then constructed via a hierarchical merge process. Unfortunately, at any
+given κ , each of the many leaves and merging subdomains may hit a resonance as described above, causing
+its DtN to fail to exist. As κ approaches any such resonance the norm of the DtN grows without bound. Thus
+a technique based on the DtN alone is not robust.
+Remark 1.3. We remind the reader that any such “box” resonance is purely artificial and is caused by the
+introduction of the solution regions. It is important to distinguish these from resonances that the physical
+scattering problem (1)-(2) itself might possess (e.g. due to nearly trapped rays), whose effect of course cannot
+be avoided in any accurate numerical method.
+   One contribution of the present work is to present a robust improvement to the methods of [16, 25], built
+upon hierarchical merges of impedance-to-impedance (ItI) rather than DtN operators; see section 2. The idea
+of using impedance coupling builds upon the work of Kirsch–Monk [22]. ItI operators are inherently stable,
+with condition number O(1), and thus exclude the possibility of inverting arbitrarily ill-conditioned matrices
+as in the original DtN formulation. For instance, in the lens experiment of section 5, the DtN method has
+condition numbers as large as 2 × 105 , while for the new ItI method the condition number never grows larger
+than 20. The DtN of the whole domain Ω is still needed; however, if Ω has a resonance, the size of Ω can be
+changed slightly to avoid the resonance (see remark 2.6).
+   The discretization methods in [16, 25], and in this paper are related to earlier work on spectral collocation
+methods on composite (“multi-domain”) grids, such as, e.g., [23, 39], and in particular Pfeiffer et al [29]. For
+a detailed review of the similarities and differences, see [25].
+
+1.2.2. Solution technique for the constant coefficient problem on Ωc . On the exterior domain, we build a
+solution operator for the constant coefficient problem
+(8)                      ∆us (xx) + κ 2 us (xx) = 0,                        x ∈ Ωc ,
+(9)                                     us (xx) = s(xx ),                   x ∈ ∂ Ω,
+                              ∂ us
+(10)                               − iκ us = o(r−1/2 ),                       r := |x| → ∞,
+                               ∂r
+obtained by restricting (1)-(2) to Ωc . (Again, the Dirichlet data s later will become an unknown that is solved
+for.) It is known that (8)-(10) has a unique solution for every wavenumber κ [10, Ch. 3]. This means that the
+following DtN for the exterior domain is always well-defined.
+
+  1this is also known as the Steklov–Poincaré operator [26].
+4
+
+Definition 1.2 (exterior Dirichlet-to-Neumann map). Suppose that κ > 0. The exterior DtN operator Text :
+H 1 (∂ Ω) → L2 (∂ Ω) is defined by
+(11)                                                   Text s = usn
+for us the unique solution to the exterior Dirichlet BVP (8)-(10).
+   Numerically, we construct an approximation to Text by reformulating (8)-(10) as a boundary integral equa-
+tion (BIE), as described in section 3.1, and then discretizing it using a Nyström method based on a high order
+Gaussian composite quadrature [19].
+
+1.2.3. Combining the two solution operators. Once the DtN operators Tint and Text have been determined (as
+described in sections 1.2.1 and 1.2.2), and the restriction of the incident field to ∂ Ω is given, it is possible to
+determine the scattered field on ∂ Ω as follows. First observe that the total field u = us + ui must satisfy
+(12)                                      Tint (ui |∂ Ω + us |∂ Ω ) = uin + usn .
+We also know that the scattered field us satisfies
+(13)                                                Text us |∂ Ω = usn .
+Combining (12) and (13) to eliminate usn results in the equation (analogous to [22, Eq. (2.12)]),
+(14)                                    (Tint − Text )us |∂ Ω = uin − Tint ui |∂ Ω .
+   As discussed in Remark 1.2, both Tint and Text have order +1. Lamentably, this behavior adds rather than
+cancels in (14), so that (Tint − Text ) also has order +1, and is therefore unbounded. This makes any numerical
+discretization of (14) ill-conditioned, with condition number growing linearly in the number of boundary
+nodes. To remedy this, we present in section 3 a new method for combining Tint and Text to give a provably
+second kind integral equation, which thus gives a well-conditioned linear system.
+   Once the scattered field is known on the boundary, the field at any exterior point may be found via Green’s
+representation formula; see section 3.3. The interior transmitted wave u may be reconstructed anywhere in Ω
+by applying solution operators which were built as part of the composite spectral method.
+
+1.3. Prior work. Perhaps the most common technique for solving the scattering problem stated in Section 1.1
+is to discretize the variable coefficient PDE (1) via a finite element or finite difference method, while approxi-
+mating the radiation condition in one of many ways, including perfectly matched layers (PML) [20], absorbing
+boundary conditions (ABC) [12], separation of variables or their perturbations [27], local impedance condi-
+tions [7], or a Nyström method [22] (as in the present work). However, the accuracy of finite element and finite
+difference schemes for the Helmholtz equation is limited by so-called “pollution” (dispersion) error [2, 4], de-
+manding an increasing number of degrees of freedom per wavelength in order to maintain fixed accuracy as
+wavenumber κ grows. In addition, while the resulting linear system is sparse, it is also large and is often
+ill-conditioned in such a way that standard pre-conditioning techniques fail, although hybrid direct-iterative
+solvers such as [13] have proven effective in certain environments. While there do exist fast direct solvers for
+such linear systems (for low wavenumbers κ ) [32, 31, 37, 24], the accuracy of the solution is limited by the
+discretization. The performance of the solver worsens when increasing the order of the discretization—thus it
+is not feasible to use a high order discretization that would overcome the above-mentioned pollution error.
+    Scattering problems on infinite domains are also commonly handled by rewriting them as volume integral
+equations (e.g. the Lippmann–Schwinger equation) defined on a domain (such as Ω) that contains the support
+of the scattering potential [1, 8]. This approach is appealing in that the Sommerfeld condition (2) is enforced
+analytically, and in that high-order discretizations can be implemented without loss of stability [11]. Principal
+drawbacks are that the resulting linear systems have dense coefficient matrices, and tend to be challenging to
+solve using iterative solvers [11].
+                                                                                                                                   5
+
+1.4. Outline. Section 2 describes in detail the stable hierarchical procedure for constructing an approxima-
+tion to the DtN map Tint for the interior problem (5)-(6). Section 3 describes how boundary integral equation
+techniques are used to approximate the DtN map Text for the exterior problem (8)-(10), how to couple the
+DtN maps Tint and Text to solve the full problem (1)-(2), and the proof (Theorem 3.1) that the formulation is
+second kind. Section 4 details the computational cost of the method and explains the reduced cost for multiple
+incident waves. Finally, section 5 illustrates the performance of the method in several challenging scattering
+potential configurations.
+
+                   2. C ONSTRUCTING AND MERGING IMPEDANCE - TO - IMPEDANCE MAPS
+   This section describes a technique for building a discrete approximation to the Dirichlet-to-Neumann (DtN)
+operator for the interior variable coefficient BVP (5)-(6) on a square domain Ω. It relies on the hierarchical
+construction of impedance-to-impedance (ItI) maps; these are defined in section 2.1. Section 2.2 defines a
+hierarchical tree on the domain Ω. Section 2.3 explains how the ItI maps are built on the (small) leaf boxes
+in the tree. Section 2.4 describes the merge procedure whereby the global ItI map is built, and then how the
+global DtN map is recovered from the global ItI map.
+2.1. The impedance-to-impedance map. We start by defining the ItI map on a general Lipschitz domain,
+and giving some of its properties. (In this section only, Ω will refer to such a general domain.)
+Proposition 2.1. Let Ω ⊂ R2 be a bounded Lipschitz domain, and b(xx ) be real. Let η ∈ C, and Re η 6= 0.
+Then the interior Robin BVP,
+(15)                              [∆ + κ 2(1 − b(xx))]u(xx ) = 0              x∈Ω,
+(16)                                         un + iη u|∂ Ω = f                on ∂ Ω ,
+has a unique solution u for all real κ > 0.
+Proof. We first prove uniqueness. Consider u a solution to the homogeneous problem f ≡ 0. Then using
+Green’s 1st identity and (15), (16),
+                                    Z            Z             Z
+                              −iη          2
+                                         |u| =         uun =       |∇u|2 − κ 2 (1 − b)|u|2 .
+                                    ∂Ω            ∂Ω           Ω
+Taking the imaginary part shows that u, and hence un , vanishes on ∂ Ω, hence u ≡ 0 in Ω by unique continu-
+ation of the Cauchy data. Existence of u ∈ H 1 (Ω) now follows for data f ∈ H −1/2 (∂ Ω) from the Fredholm
+alternative, as explained in this context by McLean [26, Thm. 4.11].                                     
+Definition 2.1 (interior impedance-to-impedance map). Fix η ∈ C, and Re η 6= 0. Let
+(17)                                             f := un + iη u|∂ Ω
+(18)                                             g := un − iη u|∂ Ω
+be Robin traces of u. We refer to f and g as the “incoming” and “outgoing” (respectively) impedance data.
+For any κ > 0, the interior ItI operator R : L2 (∂ Ω) → L2 (∂ Ω) is defined by
+(19)                                                    Rf = g
+for f and g the Robin traces of u the solution of (15)–(16), for all f ∈ L2 (∂ Ω).
+   We choose the impedance parameter η (on dimensional grounds) to be η = κ . Numerically, in what
+follows, we observe very little sensitivity to the exact value or sign of η .
+   For the following, we need the result that the DtN map Tint is self-adjoint for real κ and b(xx ). This holds
+since, for any functions u and v satisfying (∆ + κ 2(1 − b))u = 0 in Ω and (∆ + κ (1 − b))v = 0 in Ω,
+       Z                                                 Z
+  0=        v(∆ + ω (1 − b))u − u(∆ + κ 2 (1 − b))v =
+                    2
+                                                               vun − uvn
+        Ω                                                 ∂Ω
+                                                                                 = (v|∂ Ω , Tint u|∂ Ω ) − (Tint v|∂ Ω , u|∂ Ω )
+6
+
+
+
+                                                                                               21 23 29 31
+                                                    5         7           10 11 14 15
+                                                                                               20 22 28 30
+         1                 2         3
+                                                                                               17 19 25 27
+                                                    4         6           8       9   12 13
+                                                                                               16 18 24 26
+
+        F IGURE 2. The square domain Ω shown split hierarchically into boxes. The case where there
+        are 4 × 4 leaf boxes is shown, ie there are M = 2 levels. These are then gathered into a binary
+        tree of successively larger boxes as described in Section 2. One possible enumeration of the
+        boxes in the tree is shown, but note that the only restriction is that if box τ is the parent of
+        box σ , then τ < σ .
+
+by Green’s second identity. This allows us to prove the following property of the ItI map that will be the key
+to the numerical stability of the method.
+Proposition 2.2. Let Ω be a bounded Lipschitz domain, let b(xx) be real, and let η ∈ C and Re η 6= 0. Then
+the ItI map R for Ω exists for all real frequencies κ , and is unitary whenever η is also real.
+Proof. Existence of R for all real κ follows from Proposition 2.1. To prove R is unitary, we insert the defini-
+tions of f and g into (19) and use the definition of the DtN to rewrite un = Tint u|∂ Ω , giving
+(20)                                   R(Tint + iη )u|∂ Ω = (Tint − iη )u|∂ Ω ,
+which holds for any data u|∂ Ω ∈ H 1 (∂ Ω). Thus the ItI map is given in operator form by
+(21)                                      R = (Tint − iη )(Tint + iη )−1 .
+Since Tint is self-adjoint and η is real, this formula shows that R is unitary.                                 
+
+   As a unitary operator, R has unit operator L2 -norm, pseudo-differential order 0, and eigenvalues lying on
+the unit circle. From (21) and the pseudo-differential order of Tint one may see that the eigenvalues of R
+accumulate only at +1.
+
+2.2. Partitioning of Ω into hierarchical tree of boxes. Recall that Ω is the square domain containing the
+support of b. We partition Ω into a collection of 4M equally-sized square boxes called leaf boxes, where M
+sets the number of levels; see Figure 2. We place q Gauss–Legendre interpolation nodes on each edge of each
+leaf, which will serve to discretize all interactions of this leaf with its neighbors; see Figure 3(a). The size of
+the leaf boxes, and the parameter q, should be chosen so that any potential transmitted wave u, as well as its
+first derivatives, can be accurately interpolated on each box edge from their values at these nodes.
+    Next we construct a binary tree over the collection of leaf boxes. This is achieved by forming the union of
+adjacent pairs boxes (forming rectangular boxes), then forming the pairwise union of the rectangular boxes.
+The result is a collection of squares with twice the side length of a leaf box. The process is continued until
+the only box is Ω itself, as in Figure 2. The boxes should be ordered so that if τ is a parent of a box σ , then
+τ < σ . We also assume that the root of the tree (i.e. the full box Ω) has index τ = 1. Let Ωτ denote the domain
+associated with box τ .
+Remark 2.1. The method easily generalizes to rectangular boxes, and to more complicated domains Ω in the
+same manner as [25].
+2.3. Spectral approximation of the ItI map on a leaf box. Let Ωτ denote a single leaf box, and let f = f τ
+and g = gτ be a pair of vectors of associated incoming and outgoing impedance data, sampled at the 4q Gauss–
+Legendre boundary nodes, with entries ordered in a counter-clockwise fashion starting from the leftmost node
+                                                                                                                    7
+
+
+                                                                                                Jn
+(a)                                                                  (b)
+
+
+
+                     Ωτ                                                  Jw                  Ji                    Je
+
+
+                                         q+2
+  4q                                     q+1
+       12 3                          q
+                                                                                           Js
+        F IGURE 3. (a) The set of 4q Gauss–Legendre points used to represent the ItI on the boundary
+        of a leaf box Ωτ . The case q = 14 is shown. (b) Chebyshev discretization used for the PDE
+        spectral solution on the same leaf box, for the case p = 16. Interior nodes Ji are shown
+        by small black dots. The four sets of p − 1 Chebyshev boundary nodes are shown (each a
+        different color); each set includes the start corner (in counter-clockwise ordering) but not the
+        end corner. The set of all Chebyshev boundary nodes is Jb = [Js , Je , Jn , Jw ].
+
+of the bottom edge of the box, as in Figure 3(a). In this section, we describe a technique for constructing a
+matrix approximation to the ItI operator on this leaf box. Namely, we build a 4 q × 4 q matrix R such that
+                                                       g ≈ Rf
+holds to high-order accuracy, for all incoming data vectors f ∈ R4q corresponding to smooth transmitted wave
+solutions u.
+   First, we discretize the PDE (15) on the square leaf box Ωτ using a spectral method on a p × p tensor
+product Chebyshev grid filling the box, as in Figure 3(b), comprised of the nodes at locations
+                                                              
+                                  a+b               c+d
+                                            + hxi ,      + hx j ,    i, j = 1, . . . , p
+                                     2                2
+where x j := cos π (p−1
+                         
+                     j−1)
+                           , j = 1, . . . , p are the Chebyshev points on [−1, 1]. We label the Chebyshev node
+locations x j ∈ R2 , for j = 1, . . . , p2 . For notational purposes, we order these nodes in the following fashion:
+the indices Jb = {1, 2, . . . , 4(p − 1)} correspond to the Chebyshev nodes lying on the boundary of Ωτ , ordered
+counter-clockwise starting from the node located at the south-west corner (a, c). The remaining (p − 2)2
+interior nodes have indices Ji = {4(p − 1) + 1, . . . , p2 } and may be ordered arbitrarily (a Cartesian ordering is
+convenient).
+                        2     2
+   Let D(1) , D(2) ∈ R p ×p be the standard spectral differentiation matrices constructed on the full set of Cheby-
+shev nodes, which approximate the ∂ /∂ x1 (horizontal) and ∂ /∂ x2 (vertical) derivative operators, respectively.
+As explained in [33, Ch. 7], these are constructed from Kronecker products of the p × p identity matrix and
+                                                                                                       p
+h−1 D, where D ∈ R p×p is the usual one-dimensional differentiation matrix on the nodes {xi }i=1          . Namely D
+                       wj                     p                                  p      p−1
+has entries Di j = wi (xi −x j ) where {w j } j=1 = [1/2, −1, 1, −1, . . . , (−1) , (−1) /2] is the vector of barycen-
+                                                                                                         2   2
+tric weights for the Chebyshev nodes (see [33, Ch. 6] and [30, Eqn.(8)].) Let the matrix A ∈ R p ×p be the
+spectral discretization of the operator ∆ + κ 2 (1 − b(x)) on the product Chebyshev grid, namely
+                                                                                    2
+                               A = (D(1) )2 + (D(2) )2 + diag {κ 2 (1 − b(x j ))} pj=1 ,
+where “diag S” indicates the diagonal matrix whose entries are the elements of the ordered set S.
+8
+
+
+Remark 2.2. The matrices D(1) , D(2) , and A must have rows and columns ordered as explained above (i.e.
+boundary then interior) for the Chebyshev nodes; this requires permuting rows and columns of the matrices
+constructed by Kronecker products. For example, the structure of A is
+                                                         
+                                               Abb Abi
+                                                             ,
+                                               Aib Aii
+where the notation Abi indicates the submatrix block A(Jb , Ji ), etc.
+    We now break the 4(p − 1) boundary Chebyshev nodes into four sets Jb = [Js , Je , Jn , Jw ], denoting the
+south, east, north, and west edges, as in Figure 3(b). Note that Js includes the south-western corner Js (1) but
+not the south-eastern corner (which in turn is the first element of Je ), etc.
+    We are now ready to derive the linear system required for constructing the approximate ItI operator. We
+                                   2
+first build a matrix N ∈ R4(p−1)×p which maps values of u at all Chebyshev nodes to the outgoing normal
+derivatives at the boundary Chebyshev nodes, as follows,
+                                                                   
+                                                     −D(2) (Js , :)
+                                                  D(1) (Je , :) 
+                                                                   
+(22)                                        N=                     ,
+                                                  D(2) (Jn , :) 
+                                                     −D(1) (Jw , :)
+where (as is standard in MATLAB) the notation A(S, :) denotes the matrix formed from the subset of rows of
+                                                                                   2
+a matrix A given by the index set S. Then, recalling (16), the matrix F ∈ R4(p−1)×p which maps the values of
+u at all Chebyshev nodes to incoming impedance data on the boundary Chebyshev nodes is
+(23)                                         F = N + iη I p2 (Jb , :) ,
+                                                                    2
+where I p2 denotes the identity matrix of size p2 . Using u ∈ R p for the vector of u values at all Chebyshev
+nodes, the linear system for the unknown u that imposes the spectral discretization of the PDE at all interior
+nodes, and incoming impedance data f c ∈ R4(p−1) at the boundary Chebyshev nodes, is
+                                                            
+                                                          fc
+(24)                                             Bu =
+                                                          0
+where 0 is an appropriate column vector of zeros, and the square size-p2 system matrix is
+                                                              
+                                                     F
+                                             B :=                .
+                                                     A(Ji , :)
+Remark 2.3. At each of the four corner nodes, only one boundary condition is imposed, namely the one
+associated with the edge lying in the counter-clockwise direction. This results in a square linear system,
+which we observe is around twice as fast to solve as a similar-sized rectangular one.
+   To construct the p2 × 4(p − 1) “solution matrix” X for the linear system, we solve (24) for each unit vector
+in R4(p−1) , namely                                              
+                                                  I4p−4
+                                          BX =                       .
+                                                  0(p−2)2 ×(4p−4)
+In practice, X is found using the backwards-stable solver available via MATLAB’s mldivide command. If
+desired, the tabulated solution u can now be found at all the Chebyshev nodes by applying X to the right hand
+side of (24).
+   Recall that the goal is to construct matrices that act on boundary data on Gauss (as opposed to Chebyshev)
+nodes. With this in mind, let P be the matrix which performs Lagrange polynomial interpolation [34, Ch. 12]
+from q Gauss to p Chebyshev points on a single edge, and let Q be the matrix from Chebyshev to Gauss
+points. Let P0 ∈ R(p−1)×q be P with the last row omitted. For example, P0 maps from Gauss points on the
+south edge to the Chebyshev points Js .
+                                                                                                                              9
+
+   Then the solution matrix which takes incoming impedance data on Gauss nodes to the values u at all
+Chebyshev nodes is
+                                                            
+                                             P0
+                                                 P0         
+(25)                                 Y = X                  .
+                                                    P0      
+                                                         P0
+Finally, we must extract outgoing impedance data on Gauss nodes from the vector u, to construct an approxi-
+mation R to the full ItI map on the Gauss nodes. This is done by extracting (as in (22)) the relevant rows of the
+spectral differentiation matrices, then interpolating back to Gauss points. Let Js′ := [Js , Je (1)] be the indices of
+all p Chebyshev nodes on the south edge, and correspondingly for the other three edges. Then the index set
+                                                                                    2
+Jb′ := [Js′ , Je′ , Jn′ , Jw′ ] counts each corner twice.2 Then let G ∈ R4p×p be the matrix mapping values of u to the
+outgoing impedance data with respect to each edge, given by
+                                                                      
+                                                       −D(2) (Js′ , :)
+                                                     D(1) (Je′ , :) 
+                                                                      
+                                               G=                      − iη I p2 (Jb′ , :) .
+                                                     D(2) (Jn′ , :) 
+                                                       −D(1) (Jw′ , :)
+Then, in terms of (25),                                                  
+                                                        Q
+                                                           Q             
+                                               R=                         GY
+                                                                Q        
+                                                              Q
+is the desired spectral approximation to the ItI map on the leaf box.
+    The computation time is dominated by the solution step for X, which takes effort O(p6 ). We observe
+empirically that one must choose p > q + 1 in order that R not acquire a spurious numerical null space. We
+typically choose q = 14 and p = 16.
+2.4. Merging ItI maps. Once the approximate ItI maps are constructed on the boundary Gauss nodes on the
+leaf boxes, the ItI map defined on Ω is constructed by merging two boxes at a time, moving up the binary tree
+as described in section 2.2. This section demonstrates the purely local construction of an ItI operator for a box
+from the ItI operators of its children.
+   We begin by introducing some notation. Let Ωτ denote a box with children Ωα and Ωβ where Ωτ =
+Ω ∪ Ωβ . For concreteness, consider the case where Ωα and Ωβ share a vertical edge. As shown in Figure 4,
+  α
+
+the Gauss points on ∂ Ωα and ∂ Ωβ are partitioned into three sets:
+    J1 : Boundary nodes of Ωα that are not boundary nodes of Ωβ .
+    J2 : Boundary nodes of Ωβ that are not boundary nodes of Ωα .
+    J3 : Boundary nodes of both Ωα and Ωβ that are not boundary nodes of the union box Ωτ .
+Define interior and exterior outgoing data via
+                                                                   α 
+                                        i   α                e      g1
+                                       g = g3      and      g =      β    .
+                                                                    g2
+The incoming vectors f i and f e are defined similarly. The goal is to obtain an equation mapping f e to ge . Since
+the ItI operators for Ωα and Ωβ have previously been constructed, we have the following two equations
+                     α                                         β      β        β         β
+                      R11 Rα13
+                                  α   α                "             #"      # "       #
+                                      f1        g1            R22 R23          f2        g1
+(26)                                       =          ;                             =         .
+                      Rα31 Rα33       f α3      gα3             β
+                                                              R32 R33
+                                                                       β        β
+                                                                               f3
+                                                                                          β
+                                                                                         g3
+
+   2Including both endpoints allows more accurate interpolation back to Gauss nodes; functions on each edge are available at all
+Chebyshev nodes for that edge.
+10
+
+                                                                                               β      β
+Since the normals of the two leaf boxes are opposed on the interior “3” edge, gα3 = −f 3 and f α3 = −g3 (using
+the definitions (17)-(18)). This allows the bottom row equations to be rewritten using only α on the interior
+edge, namely
+(27)                                              Rα31 f α1 + Rα33 f α3 = gα3
+and
+                                                  β       β       β
+(28)                                             R32 f 2 − R33 gα3 = −f α3 .
+                           −1
+                   β
+     Let W := I − R33 Rα33
+             
+                               . Plugging (27) into (28) results in the following equation
+                                         β   β        β
+                                       R32 f 2 − R33 (Rα31 f α1 + Rα33 f α3 ) = −f α3 .
+By collecting like terms and solving for f α3 , we find
+                                                     β         β β
+                                     f α3 = W R33 Rα31 f α1 − R32 f 2
+                                                                     
+
+(29)                                                              i  fα 
+                                                    β α        β
+                                               h
+                                                                         1
+                                          = WR33 R31 −WR32               β .
+                                                                        f2
+                                 β                β
+Note that the matrix Sα := WR33 Rα31 −WR32 maps the incoming impedance data on Ωτ to the incoming
+                            h                        i
+
+(with respect to α ) impedance data on the interior edge. By combiningh the relationship betweeni the impedance
+                                                                                β             β
+boundary data on neighbor boxes and (27), the matrix S = − Rα33 + WR33 Rα31 −WR32 computes the
+                                                             β
+
+                   β
+impedance data f 3 .
+   The outgoing impedance data gα3 is found by plugging f α3 into equation (27). Now the top row equations of
+(26) can be rewritten without reference to the interior edge. The top row equation of (26) from Ωα is now
+                                                 β                    β β
+                                  Rα11 + Rα13 WR33 Rα31 f α1 − Rα13 QR32 f 2 = gα1
+                                                      
+
+
+and the top row equation of (26) from Ωβ is
+                          β      β        β    β    β                                    β
+                         R22 + R23 Rα33 WR32 f 2 − R23 (Rα31 + Rα33 WRα33 Rα31 ) f α1 = g2 .
+                                           
+
+                                                                  β
+Writing these equations as a system, we find f α1 and f 2 satisfy
+                                     β                            β
+                                                                           f α1
+                                                                                  α 
+                       Rα11 + Rα13 WR33 Rα31             −Rα13 WR32
+                 "                                                      #
+                                                                                   g1
+(30)                   β    α      α     α α            β      β α   β        β  =  β   .
+                   −R23 (R31 + R33 WR33 R31 )        R22 + R23 R33 QR32    f2      g2
+Thus the block matrix on the left hand side of (30) is Rτ , the ItI operator for Ωτ .
+                                                              β                 β
+Remark 2.4. In practice, the matrix products WR33 Rα31 and WR32 should be computed once per merge.
+Remark 2.5. Note that the formula (30) is quite different from that for merging DtN maps appearing in prior
+work [16, 25]. The root cause is the way the equivalence of incoming and outgoing data on the interior edge
+differs from the case of Dirichlet and Neumann data.
+   Algorithm 1 outlines the implementation of the hierarchical construction of the impedance operators, by
+repeated application of the above merge operation. Algorithm 2 illustrates the downwards sweep to construct
+from incoming impedance data f the solution at all Chebyshev discretization points in Ω. Note that the latter
+requires the solution matrices S at each level, and Y for each of the leaf boxes, that were precomputed by
+Algorithm 1.
+   The resulting approximation to the top-level ItI operator R = R1 is a square matrix which acts on incoming
+impedance data living on the total of 4q2M composite Gauss nodes on ∂ Ω. An approximation Tint to the
+interior DtN map on these same nodes now comes from inverting equation (20) for Tint , to give
+(31)                                         Tint = −iη (R − I)−1 (R + I) ,
+                                                                                                                         11
+
+
+
+
+                                J1                      Ωα                  J3                 Ωβ                J2
+
+
+
+
+        F IGURE 4. Notation for the merge operation described in Section 2.4. The rectangular do-
+        main Ωτ is the union of two squares Ωα and Ωβ . The sets J1 and J2 form the exterior Gauss
+        nodes (black), while J4 consists of the interior Gauss nodes (white). (An unrealistically small
+        node number q = 7 is used for visual clarity.)
+
+where I is the identity matrix of size 4q2M . The need for conversion from the ItI to the DtN for the domain Ω
+will become clear in the next section.
+Remark 2.6. Due to the pseudo-differential order +1 of Tint , we expect the norm of Tint to grow linearly in the
+number of boundary nodes. However, it is also possible that κ falls close enough to a resonant wavenumber
+of Ω that the norm of Tint is actually much larger, resulting in a loss of accuracy due to the inversion of the
+nearly-singular matrix R − I in (31). In our extensive numerical experiments, this latter problem has never
+happened. However, it is important to include a condition number check when formula (31) is evaluated.
+Should there be a problem, it would be a simple matter to modify slightly the domain to avoid a resonance.
+For instance, one can add a column of leaf boxes to the side of Ω, and then inexpensively update the computed
+ItI operator for Ω to the enlarged domain.
+
+
+            3. W ELL - CONDITIONED BOUNDARY INTEGRAL FORMULATION FOR SCATTERING
+   In this section, we present an improved boundary integral equation alternative to the scattering formulation
+(14) from the introduction.
+
+3.1. Formula for the exterior DtN operator Text . We first construct the exterior DtN operator Text via po-
+tential theory. The starting point is Green’s exterior representation formula [10, Thm. 2.5], which states that
+any radiative solution us to the Helmholtz equation in Ωc may be written,
+(32)                                  us (xx) = (Dus |∂ Ω ) (xx) − (S usn ) (xx),   for x ∈ Ωc ,
+                                ∂     i (1)                                                  i (1)
+where (D φ ) (xx) :=                  4 H0 (κ |x − y |) φ (y )dsy and (S φ ) (x ) := ∂ Ω 4 H0 (κ |x − y |)φ (y )dsy are re-
+                       R                                                                R
+                           ∂ Ω ∂ ny              x             y                  x                x         y
+                                                                                                               (1)
+spectively the frequency-κ Helmholtz double- and single-layer potentials with density φ , with H0 the out-
+going Hankel function of order zero. , The vector ny denotes the outward unit normal at y ∈ ∂ Ω,
+   Letting x approach ∂ Ω in (32), one finds via the jump relations,
+(33)                                    1 s x         s                 s
+                                        2 u (x ) = (Du |∂ Ω ) (x ) − (Sun ) (x ),
+                                                               x             x      x ∈ ∂ Ω,
+where D and S are the double- and single-layer boundary integral operators on ∂ Ω. See [10,Ch. 3.1] for an
+introduction to these representations and operators. Rearranging (33) gives usn = S−1 D − 21 I us |∂ Ω , thus the
+exterior DtN operator is given in terms of the operators of potential theory by
+                                             Text = S−1 D − 12 I .
+                                                                
+(34)
+12
+
+
+                                      A LGORITHM 1 (build solution matrices)
+          This algorithm builds the global Dirichlet-to-Neumann matrix Tint for (5)-(6). For τ a leaf
+          box, the algorithm builds the solution matrix Yτ that maps impedance data at Gauss nodes
+          to the solution at the interior Chebyshev nodes. For non-leaf boxes Ωτ , it builds the matrices
+          Sτ required for constructing f impedance data on interior Gauss nodes. It is assumed that if
+          box Ωτ is a parent of box Ωσ , then τ < σ .
+
+          (1) for τ = Nboxes , Nboxes − 1, Nboxes − 2, . . . , 1
+          (2)      if (Ωτ is a leaf)
+          (3)           Construct Rτ and Yτ via the process described in Section 2.3.
+          (4)      else
+          (5)           Let Ωα and Ωβ be the children of Ωτ .
+                                        β
+          (6)           Split Jbα and Jb into vectors J1 , J2 , and J3 as shown in Figure 4.
+                                            −1
+                                     β
+                        W = I − R33 Rα33
+                              
+          (7)
+                                        α      α     β α                    α      β
+                              "                                                           #
+                                     R     + R    WR   R                −R     WR
+          (8)           Rτ =         β
+                                        11
+                                           α
+                                               13
+                                                  α
+                                                     33 31
+                                                        α α            β
+                                                                            13
+                                                                               β α
+                                                                                   32
+                                                                                       β
+                                  −R 23 (R 31 +  R  WR
+                                                  33 i 33 31R    )   R 22 + R    R
+                                                                               23 33 QR32
+                                     β              β
+                         Sα = WR33 Rα31 −WR32 .
+                               h
+          (9)
+                                         β          β
+                         Sβ = − Rα33 + WR33 Rα31 −WR32 .
+                               h                      i
+          (10)
+          (10)          Delete Rα and Rβ .
+          (11)      end if
+          (12) end for
+          (13) Tint = −iη (R1 − I)−1 (R1 + I)
+
+                 A LGORITHM 2 (solve BVP (15)-(16) once solution matrices have been built)
+          This program constructs an approximation u to the solution u of (15)-(16). It assumes that
+          all matrices Sτ , Yτ have already been constructed. It is assumed that if box Ωτ is a parent
+          of box Ωσ , then τ < σ . We call J τ the indices of nodes in box Ωτ .
+
+          (1) for τ = 1, 2, 3, . . . , Nboxes
+          (2)      if (Ωτ is a leaf)
+          (3)           u(J τ ) = Yτ f τ .
+          (4)      else
+          (5)           Let Ωα and Ωβ be the children of Ωτ .
+                                          β
+          (6)           f α3 = Sα f τ , f 3 = Sβ f τ .
+          (7)      end if
+          (8) end for
+
+3.2. The new integral formulation. We apply from the left the single layer integral operator S to both sides
+of (14), and use (34), to obtain
+                                 1
+                                                 s          i         i
+                                                                            
+(35)                             2 I − D + STint u |∂ Ω = S un − Tint u |∂ Ω ,
+a linear equation for us |∂ Ω , the restriction of the scattered wave to the domain boundary ∂ Ω. Let
+(36)                                            A := 12 I − D + STint
+be the boundary integral operator appearing in the above formulation. In the trivial case b ≡ 0 (no scattering
+potential) it is easy to check that A = I, by using Tint = S−1 (D + 21 I) which can be derived in this case similarly
+                                                                                                                13
+
+to (34). Now we prove that introducing a general scattering potential perturbs A only compactly, that is, our
+left-regularization of the original ill-conditioned (14) has produced a well-conditioned equation.
+
+Theorem 3.1. Let Ω ⊂ R2 be a bounded Lipschitz domain containing the support of a bounded scattering
+potential function b. Let κ > 0 not be a resonant wavenumber of Ω. Then the operator (36) takes the form
+
+                                                        A = I +K
+
+where K : L2 (∂ Ω) → L2 (∂ Ω) is compact; thus the integral formulation (35) is of Fredholm second kind.
+
+Proof. Let u satisfy (5) in Ω, then by Green’s interior representation formula (third identity) [10, Eq. (2.4)],
+
+(37)                     u(xx) = (S un ) (xx) − (Du|∂ Ω ) (xx) − κ 2 (V bu)(xx )       for x ∈ Ω ,
+                             (1)
+where (V φ )(xx) := Ω 4i H0 (κ |xx − y |)φ (yy)dyy denotes the Helmholtz volume potential [10, Sec. 8.2] acting on
+                    R
+
+a function φ with support in Ω. Define P to be the solution operator for the interior Dirichlet problem (5)-(6),
+i.e. u(yy) = (Pu|∂ Ω )(yy) for y ∈ Ω, and let B denote the operator that multiplies a function pointwise by b(yy),
+we can write the last term in (37) as −κ 2 V BPu|∂ Ω . Taking x to ∂ Ω from inside in (37), the jump relations
+give
+
+                        2 u(x ) = (Sun ) (x ) − (Du|∂ Ω ) (x ) − κ (V BPu|∂ Ω )(x ),      x ∈ ∂Ω ,
+                        1                                         2
+(38)                        x             x                x                    x
+
+where V is V restricted to evaluation on ∂ Ω. Recall un = Tint u∂ Ω . Plugging this definition into (38), we find
+
+                                               STint = 12 I + D + κ 2V BP.
+
+When substituted into (36) results in cancellation of the D terms, giving
+
+                                                    A = I + κ 2V BP .
+
+Now P : L2 (∂ Ω) → L2 (Ω) is bounded [26, Thm. 4.25], and B is bounded. V is two orders of smoothing: it is
+bounded from L2 (Ω) to H 2 (W ) for W any bounded domain [10, Thm. 8.2], and thus also bounded to H 1 (W ).
+While the Sobolev trace theorem has certain restrictions on the order [26, Thm. 3.38] for ∂ Ω Lipschitz,
+the trace operator is bounded from H 1 (Ω) to H 1/2 (∂ Ω). Thus V : L2 (Ω) → H 1/2 (∂ Ω) is bounded. Since
+H 1/2 (∂ Ω) compactly imbeds into L2 (∂ Ω) on a Lipschitz boundary [26, Thm. 3.27 and p.99], the operator
+V BP is compact and the proof complete.                                                                  
+
+   Note that D in (36) is not compact when ∂ Ω has corners [10, Sec. 3.5], yet the theorem holds with corners
+since D is canceled in the proof.
+   Figure 5 compares the spectrum of the unregularized (14) and regularized (35) operators, in a simple
+computational example. The improvement in the eigenvalue distribution is dramatic: the spectrum of (14)
+has small eigenvalues but extends to large eigenvalues of order 105 , while the spectrum of (35) is tightly
+clustered around +1 with no eigenvalues of magnitude larger than 2.
+
+3.3. Reconstructing the scattered field on the exterior. Once equation (35) is solved for the scattered wave
+on ∂ Ω, the scattered wave can be found at any point in Ωc via the representation (32). All that is needed is the
+normal derivative of us on ∂ Ω, which from equation (12) is found to be
+
+                                        usn = Tint ui |∂ Ω + us |∂ Ω − uin .
+                                                                    
+(39)
+
+For evaluation of (32), the native Nyström quadrature on ∂ Ω is sufficient for 10-digit accuracy for all points
+further away from Ω than the size of one leaf box; however, as with any boundary integral method, for highly
+accurate evaluation very close to ∂ Ω a modified quadrature would be needed.
+ 14
+
+
+            800                                                                     0.6
+
+            600                                                                     0.4
+
+                                                                                    0.2
+            400
+imag(λ )
+
+
+
+
+                                                                        imag(λ )
+                                                                                     0
+            200
+                                                                                   −0.2
+              0
+                                                                                   −0.4
+           −200
+                                                                                   −0.6
+           −400
+                                                                                   −0.8
+
+           −600                                                                     −1
+
+           −800                                                                    −1.2
+              −2         0       2          4    6             8                      −1   −0.5   0      0.5     1    1.5      2
+                                 real(λ )                                                             real(λ )
+                                                           4
+                                                        x 10
+
+                                   (a)                                                                  (b)
+                   F IGURE 5. Eigenvalues of the discretized operators plotted in the complex plane. (a) shows
+                   the operator Tint − Text from (14), whilst (b) shows the new regularized operator A from (35).
+                   In both cases Ω = (−0.5, 0.5)2 , κ = 20 and b(xx ) = −1.5e−160|xx | .
+                                                                                      2
+
+
+
+
+ 3.4. Numerical discretization of the boundary integral equation. We discretize the BIE (35) on ∂ Ω via a
+ Nyström method with composite (panel-based) quadrature with n nodes in total. The panels on ∂ Ω coincide
+ with the edges of the leaf boxes from the interior discretization, apart from the eight panels touching corners,
+ where six levels of dyadic panel refinement are used on each to achieve around 10-digit accuracy.3 On each
+ of these panels, a 10-point Gaussian rule is used.
+    For building n × n matrix approximations to the operators S and D in (35), the plain Nyström method is
+ used for matrix elements corresponding to non-neighboring panels, while generalized Gaussian quadrature
+ for matrix elements corresponding to the self- or neighbor-interaction of each panel [19]. The matrix Tint
+ computed by (31) must also be interpolated from the 4q2M Gauss nodes on ∂ Ω to the n new nodes; since the
+ panels mostly coincide, this is a local operation analogous to the use of P and Q matrices in section 2.3.
+
+                                                4. C OMPUTATIONAL COMPLEXITY
+    The computational cost of the solution technique is determined by the cost of constructing the approximate
+ DtN operator Tint and the cost of solving the boundary integral equation (35). Let N denote the total number
+ of discretization points in Ω required for constructing R. As there are p2 Chebyshev points for each leaf box,
+ the total number of discretization points is roughly 4M p2 (to be precise, since points are shared on leaf box
+                                      √− 1) + 1). Recall that n is the number of points on ∂ Ω required to solve
+ edges, it is N = 4M (p − 1)2 + 2M+1 (p
+ the integral equation. Note that n ∼ N.
+ 4.1. Using dense linear algebra. Using dense linear algebra, the cost of constructing
+                                                                                  √      √ R via the technique
+ in section 2 is dominated by the cost at the top level where a matrix of size N × N is inverted. Thus the
+ computational cost is O(N 3/2 ). The cost of approximating the DtN operator Tint is also O(N 3/2 ). However,
+ the computational cost of applying Tint is O(N). If the solution in the interior of Ω is desired, the computation
+ cost of the solve is O(N) as well.
+    The cost of inverting the linear system resulting from the (eg. Nyström) discretization of (35) is O(n3 ). It
+ is possible to accelerate the solve by using iterative methods such as GMRES, which, given its second kind
+ nature, would converge in O(1) iterations.
+    When there are multiple incident waves at the same wavenumber κ , the solution technique should be
+ separated into two steps: precomputation and solve. The precomputation step consist of constructing the
+       3We note that some refinement is necessary even though the solution is smooth near the (fictitious) corners. However, the extra
+ cost of refinement, as opposed to, say, local corner rounding, is negligible.
+                                                                                                                 15
+
+approximate ItI, and DtN operators R and Tint , respectively. Also included in the precomputation should
+be the discretization and inversion of the BIE (35). The solve step then consists of applying the inverse of
+the system in (35). The precomputation need only be done once per wavenumber with a computational cost
+O(N 3/2 ). The cost of each solve (one for each incident wave) is simply the cost of applying an n × n dense
+matrix ∼ O(N).
+4.2. Using fast algorithms. The matrices Rτ in Algorithm 1 that approximate ItI operators, as well as the
+matrices Tint and Text approximating DtN operators, all have internal structure that could be exploited to ac-
+celerate the matrix algebra. Specifically, the off-diagonal blocks of these matrices tend to have low numerical
+ranks, which means that they can be represented efficiently in so called “data-sparse” formats such as, e.g., H
+or H 2 -matrices [18, 6, 5], or, even better, the Hierarchically Block Separable (HBS) format [17, 21] (which
+is closely related to the “HSS” format [38]). If the wavenumber κ is kept fixed as N increases, it turns out
+to be possible to accelerate all computations in the build stage to optimal O(N) asymptotic complexity, and
+the solve stage to optimal O(N 1/2 ) complexity, see [16]. However, the scaling constants suppressed by the
+big-O notation depend on κ in such a way that the use of accelerated matrix algebra is worthwhile primarily
+for problems of only moderate size (say a few dozen wavelengths across). Moreover, for high-order methods
+such as ours, it is common to keep the number of discretization nodes per wavelength fixed as N increases (so
+that κ ∼ N 1/2 ), and in this environment, the scaling of the “accelerated” methods revert to O(N 3/2 ) and O(N)
+for the build and the solve stages, respectively.
+
+                                        5. N UMERICAL EXPERIMENTS
+    This section reports on the performance of the new solution technique for several choices of potential b(xx)
+where the (numerical) support of b is contained in Ω = (−0.5, 0.5)2 . The incident wave is a plane wave
+ui (xx) = eiκ w·xx with incident unit direction vector w ∈ R2 .
+    Firstly, in section 5.1 the method is applied to problems where b(xx) is a single Gaussian “bump.” In this case
+the radial symmetry allows for an independent semi-analytic solution, which we use to verify the accuracy of
+the method. Then section 5.2 reports on the performance of the method when applied to more complicated
+problems. Finally, section 5.3 illustrates the computational cost in practice.
+    For all the experiments, for the composite spectral method described in section 2 we use on each leaf a
+p × p Chebyshev tensor product grid with p = 16, and the number of Gaussian nodes per side of a leaf is
+q = 14.
+    We implemented the methods based on dense matrix algebra with O(N 3/2 ) asymptotic complexity de-
+scribed in section 4.1. (We do not use the O(N) accelerated techniques of section 4.2 since we are primarily
+interested in scatterers that are large in comparison to the wavelength.)
+    All experiments were executed on a desktop workstation with two quad-core Intel Xeon E5-2643 processors
+and 128 GB of RAM. All computations were done in MATLAB (version 2012b), apart from the evaluation of
+Hankel functions in the Nyström and scattered wave calculations, which use Fortran. We expect that, careful
+implementation of the whole scheme in a compiled language can improve execution times substantially.
+5.1. Accuracy of the method. In this section, we consider problems where the scattering potential b(xx ) is
+given by a Gaussian bump. Since b has radial symmetry, we may compute an accurate reference scattering
+solution by solving a series of ODEs, as explained in Appendix A. With κ = 40 (so that the square Ω is around
+six free-space wavelengths on a side), and w = (1, 0), we consider two problems given as follows,
+                                    2
+    Bump 1: b(xx) = −1.5e−160|xx | ,
+                                   2
+    Bump 2: b(xx) = 1.5e−160|xx | .
+   For Bump 1, the bump region has an increased refractive index, varying from 1 to around 1.58, which can
+be interpreted as an attractive potential. For Bump 2, the potential is repulsive, causing the waves to become
+slightly evanescent near the origin (here the refractive index decreases to zero then becomes purely imaginary,
+but note that this does not correspond to absorption.) Figure 6 illustrates the geometry and the resulting real
+part of the total field for each experiment.
+16
+
+
+
+
+                                  (a)                                         (b)
+
+
+
+
+                                  (c)                                         (d)
+
+        F IGURE 6. Plots (a) and (b) illustrate b(xx) for experiments Bumps 1 and Bumps 2 in section
+        5.1. Plots (c) and (d) illustrate the real part of the total field for each experiment respectively.
+
+
+
+
+   Let ũ denote the approximate total field constructed via the proposed method, and u denote the reference
+total field computed as in Appendix A. Table 1 reports
+               N: the number of discretization points used by the composite spectral method in Ω,
+                n: the number of discretization points used for discretizing the BIE,
+    Re ũ(0.5, 0): real part of the approximate solution at (0.5, 0) (on ∂ Ω),
+               e1 : = |u(0.5, 0) − ũ(0.5, 0)|,
+    Re ũ(1, 0.5): real part of the approximate solution at (1, 0.5) (outside of Ω),
+               e2 : = |u(1, 0.5) − ũ(1, 0.5)|.
+   In the table, the number of levels M grows from 2 to 5, roughly quadrupling N each time. High-order
+convergence is apparent, reaching an accuracy of 9-10 digits (accuracy does not increase much beyond 10
+digits). At the highest N, there are about 50 gridpoints per wavelength at the shortest wavelength occurring at
+the center of Bump 1.
+
+
+
+
+5.2. Performance for challenging scattering potentials. This section illustrates the performance of the nu-
+merical method for problems with smoothly varying wave speed inside of Ω.
+   We consider three different test cases of scattering potential b. They are
+                                                                                                           17
+
+                  N           n          Re ũ(0.5, 0)          e1          Re ũ(1, 0.5)          e2
+                3721        640      -0.98792561833285       7.75e-05   -1.12207402682737       5.09e-05
+                14641       800     -0.987981264965721       1.78e-07   -1.12205758254400       8.18e-08
+        Bump 1
+                58081       1120    -0.987981217277174       2.56e-09   -1.12205766387011       1.15e-10
+               231361       1760    -0.987981215350216       9.31e-10   -1.12205766378840       7.90e-11
+                3721        640    -0.0470314782486572       4.82e-05   -1.01063677552351       3.23e-05
+                14641       800    -0.0470619180279044       4.25e-08   -1.01065022958956       7.32e-08
+        Bump 2
+                58081       1120   -0.0470619010992819       1.32e-09   -1.01065028579517       1.29e-10
+               231361       1760   -0.0470619007119554       5.07e-10   -1.01065028569638       4.36e-11
+
+           TABLE 1. Approximate solutions and pointwise errors for the experiments in section 5.1
+
+
+
+
+                                 (a)                                         (b)
+
+
+
+
+                                                       (c)
+
+                F IGURE 7. Plots of the different scattering potentials b inside Ω in section 5.2.
+
+
+           Lens: A vertically-graded lens (Figure 7(a)), at wavenumber κ = 300.
+                  Specifically, b(xx ) = 4(x2 − 0.2)[1 − erf(25(|xx | − 0.3))], where x = (x1 , x2 ).
+                  The maximum refractive index is around 2.1
+ Random bumps: The sum of 200 wide Gaussian bumps randomly placed in Ω, rolled off to zero
+                  (see Figure 7(b)) giving a smooth random potential at wavenumber κ = 160.
+                  The maximum refractive index is around 4.3.
+Photonic crystal: 20 × 20 square array of small Gaussian bumps (with peak refractive index 6.7)
+                  with a “waveguide” channel removed (Figure 7(c)). The wavenumber κ = 77.1
+                  is chosen carefully to lie in the first complete bandgap of the crystal.
+18
+
+   For the first two cases, Ω is around 70 wavelengths on a side, measured using the typical wavelength
+occurring in the medium (for the lens case, it is 100 wavelengths on a side at the minimum wavelength). This
+is quite a high frequency for a variable-medium problem at the accuracies we achieve. In these two cases the
+waves mostly propagate; in contrast, in the third case the waves mostly resonate within each small bump, in
+such a way that large-scale propagation through the crystal is impossible (hence evanescent), except in the
+channel.4
+   For each choice of varying wave speed, the incident wave is in the direction w = (1, 0) (we remind the
+reader that the method works for√arbitrary √ incident direction). For the photonic crystal, we also consider the
+incident wave direction w = (− 2/2, 2/2). There are no reference solutions available for these problems,
+hence we study convergence.
+   In addition to the number of discretization points N and n, Table 2 reports
+    Re ũ(0.25, 0): real part of the approximate solution at (0.25, 0) (inside of Ω),
+                e1 : = |ũN (0.25, 0) − ũ4N (0.25, 0)|, an estimate of the pointwise error,
+     Re ũ(1, 0.5): real part of the approximate solution at (1, 0.5) (outside of Ω),
+                e2 : = |ũN (1, 0.5) − ũ4N (1, 0.5)|, an estimate of the pointwise error.
+
+                    N                       n        Re ũ(0.5, 0)   e1                             Re ũ(1, 0.5)               e2
+                  58081                   1120 -0.373405022283892 2.02e-01                     -0.547735180732198           5.09e-01
+                 231361                   1760 -0.221345395796661 3.53e-03                     0.161212542340161            2.86e-03
+      Lens       923521                   3040 -0.218651605400620 1.61e-07                     0.158422280450864            1.87e-07
+                3690241                   5600 -0.218651458554288 6.85e-10                     0.158422464920298            6.99e-10
+                14753281                 10720 -0.218651458391577     -                        0.158422464625727                 -
+                  58081                   1120   1.29105948477323   1.91                       -0.612141744074168              0.44
+                 231361                   1760  0.359271869087464 1.99e-02                     -0.931198083868205           1.87e-02
+     Bumps       923521                   3040  0.374697595070227 2.76e-06                     -0.945752835546445           7.95e-07
+                3690241                   5600  0.374698518812982 3.06e-09                     -0.945753626496863           1.58e-09
+                14753281                 10720 0.374698518930658      -                        -0.945753627849080                -
+                  58081                   1120 -0.406418011063883   2.03                       -0.129067996215635           3.42e-01
+                 231361                   1760 0.0424527158875615 1.53e-03                      0.195870563479998            1.82e-4
+     Crystal     923521                   3040 0.0437392735790711 7.30e-07                      0.195981633749759           2.81e-07
+                3690241                   5600 0.0437393320806644 4.84e-10                     0.195981570696692            7.56e-10
+                14753281                 10720 0.0437393324622741     -                        0.195981570519668                 -
+                  58081                   1120 -0.0420633119821246  1.28                        -1.20915538109562           1.37e-01
+     Crystal
+                 231361                   1760 0.0367128964251903 3.47e-03                      -1.09529393341122            1.10e-3
+      √ √  923521                       3040 0.0376839447575234 1.58e-06                      -1.09445429347097           7.25e-07
+  w = − 22 , 22 3690241                   5600 0.0376833752064704 6.79e-10                      -1.09445431363369            4.90e-9
+                14753281                 10720 0.0376833752704930     -                         -1.09445430874556                -
+
+                           TABLE 2. Convergence results for the experiments in section 5.2.
+
+
+   Table 2 shows that typically 9-digit accuracy is reached when N ≈ 3.7 × 106 (M = 7), which corresponds
+to 1921 Chebyshev nodes in each direction, or around 20 nodes per wavelength at the shortest wavelengths in
+each medium.
+5.3. Scaling of the method. Recall that in the case of multiple incident waves, the solution technique should
+be broken into two steps: precomputation and solve. Since a direct solver is used, the timing results are
+independent of the particular scattering potential.
+     4The choice of bump height and width needs to be made carefully to ensure that a usable bandgap exists; this was done by creating
+a separate spectral solver for the band structure of the periodic problem.
+                                                                                                             19
+
+
+
+
+                            (a)                                          (b)
+
+
+
+
+                            (c)                                          (d)
+
+        F IGURE 8. Plots of the real part of the total field for the four experiments in section 5.2
+        whose scattering potentials are shown in Figure 7: (a) lens, (b) random bumps, (c) and (d)
+        photonic crystal with different incident wave directions.
+
+
+
+   For each choice of N and n, Table 3 reports
+     Tbuild : Time in seconds to building the approximate ItI and DtN,
+     Tsolve : Time in seconds to discretize and invert the BIE (35),
+    Tapply : Time in seconds to apply the inverse A−1 of the discretized integral equation
+    Rbuild : Memory in MB required to store the ItI and solution operators in the hierarchical scheme,
+    Rsolve : Memory in MB required to store the discretized inverse A−1 .
+   Figure 9 plots the timings against the problem size N. (The total precomputation time is the sum of Tbuild
+and Tsolve .) The results show that even at the largest N tested, the precomputation time has not reached its
+asymptotic O(N 3/2 ); the large dense linear algebra has not yet started to dominate Tbuild (this may be due to
+MATLAB overheads). However, the cost for solving (35) and applying the inverse scale closer to expectations.
+   The memory usage scales as the expected O(N log N). We are not able to test beyond 15 million unknowns
+(M = 8) since by that point the memory usage approaches 100 GB. However, note that if all that is needed is
+the far-field solution for arbitrary incident waves at one wavenumber, the Sτ and Yτ solution matrices need
+not be stored, reducing memory significantly, and the final solution matrix only requires 2 GB. We note that,
+                        20
+
+                        extrapolating from the convergence study, this N should be sufficient for 9-digit accuracy for problems up to
+                        200 wavelengths on a side.
+
+                                              N       n   Tbuild  Tsolve                         Tapply   Rbuild  Rsolve
+                                            3721     640  0.506   1.78                         5.39e-04    9.71    6.25
+                                            14641    800  0.709   2.01                         8.28e-04   48.07    9.77
+                                            58081   1120   2.90   3.01                         1.73e-03 229.05    19.14
+                                           231361   1760  12.09   5.40                         3.32e-03 1063.23   47.37
+                                           923521   3040  51.67   13.23                        1.05e-02 4841.01 141.02
+                                          3690241 5600 231.18 40.79                            4.03e-02 21716.21 478.52
+                                          14753281 10720 1081.09 185.54                        1.13e-01 96273.17 1753.52
+
+                                TABLE 3. Tbuild and Rbuild report the time in seconds and memory in MB, respectively, re-
+                                quired for building the interior ItI operator and constructing the discretized integral equation
+                                (35). Tsolve reports the time in seconds required to invert the discretized system, while Rsolve
+                                reports the memory in MB to store the inverse. Tapply reports the time in seconds required to
+                                apply the inverse to the incident wave dependent data. This table is independent of the choice
+                                of potential or wavenumber.
+
+
+
+
+                   5                                                                                 4
+                  10                                                                                10
+                              Tbuild                                                                      Tsolve
+                   4
+                  10                                                                                      Tapply
+                              C1 N 3/2
+                   3
+                                                                                                     2
+                                                                                                    10
+                                                                                                          C2 n3
+Time in seconds
+
+
+
+
+                                                                                  Time in seconds
+
+
+
+
+                  10
+                                                                                                          C2 n2
+                   2
+                  10
+                                                                                                     0
+                                                                                                    10
+                   1
+                  10
+
+                   0
+                  10                                                                                 −2
+                                                                                                    10
+                   −1
+                  10
+
+                   −2                                                                                −4
+                  10    3          4         5          6         7
+                                                                                                    10        3                     4
+                       10        10        10          10        10                                         10                     10
+                                                 N                                                                    n
+                                                 (a)                                                                 (b)
+
+                                F IGURE 9. Time in seconds for each step in the proposed method. (For the comparison
+                                power law graphs, the prefactors are C1 = 2 × 10−7 and C2 = 2 × 10−9 .)
+
+
+                                                                6. C ONCLUDING REMARKS
+                           This paper presents a robust, high accuracy direct method for solving scattering problems involving smoothly
+                        varying media. Numerical results show that the method converges to high order, as expected, for choices of
+                        refractive index that are representative of challenging problems that occur in applications. Namely, for prob-
+                        lems dominated either by propagation (lenses) or by resonances (a bandgap photonic crystal), with of order
+                        100 wavelengths on a side, the method converges to around 9-digit accuracy with 3.7 million unknowns. The
+                        method is ideal for problems where the far field scattering is desired for multiple incident waves, since each
+                                                                                                                21
+
+additional incident wave requires merely applying a dense matrix to its boundary data. For example, a prob-
+lem involving 14 million unknowns requires 21 minutes of precomputation (to build the necessary operators),
+but each additional solve takes approximately 0.1 seconds. As discussed in section 4.2, for low frequency
+problems, these timings, and asymptotic behavior, could be improved by replacing the dense linear algebra
+by faster algorithms exploiting compressed representations. One remaining open question is the existence of
+a convenient second-kind formulation which involves the ItI map (and not the DtN map) of the domain Ω.
+
+                                                 ACKNOWLEDGMENTS
+   We are grateful for a helpful discussion with Michael Weinstein. The work of AHB is supported by NSF
+grant DMS-1216656; the work of PGM is supported by NSF grants DMS-0748488 and DMS-0941476.
+
+   A PPENDIX A. R EFERENCE SOLUTION FOR PLANE WAVE SCATTERING FROM RADIAL POTENTIALS
+   In this appendix we describe how we generate reference solutions with around 13 digits of accuracy for the
+scattering problem from smooth radially-symmetric potentials such as
+                                                                         2
+(40)                                              b(r) = ±1.5e−160r ,
+which are needed in section 5.1. Here (r, θ ) are polar coordinates; in what follows (x1 , x2 ) ∈ R2 indicate
+Cartesian coordinates. We choose a solution domain radius R > 0 such that b is numerically negligible outside
+the ball r < R. A plane wave incident in the positive x1 -direction is decomposed into a polar Fourier (“angular
+momentum”) basis via the Jacobi–Anger expansion [28, 10.12.5],
+                                                               ∞
+                                        eiκ x1 = J0 (κ r) + 2 ∑ il Jl (κ r) cos l θ .
+                                                              l=1
+                      (1)         (2)
+We write Jl (z) = (Hl (z) + Hl (z))/2, and then notice that the effect of the potential b on this field is
+to modify only the outgoing scattering coefficients. Thus, restricting to a maximum order L, the full field
+becomes
+                                                         L
+            u(r, θ ) ≈ 21 [H0 (κ r) + a0 H0 (κ r)] + ∑ il [Hl (κ r) + al Hl (κ r)] cos l θ ,
+                            (1)            (2)                     (1)           (2)
+(41)                                                                                           r>R.
+                                                        l=1
+The coefficients {al } are known as scattering phases; by flux conservation they lie on the unit circle if b(r) is
+a real-valued function. Convergence with respect to L is exponential, once L exceeds κ R. For the case of (40)
+we choose R = 0.5 and L = 30.
+   The phases are found in the following way. For each l = 0, . . . L we solve the homogeneous radial ODE,
+                                       2                    
+                                1 ′       l
+                            ul + ul + − 2 + (1 − b(r)) κ ul = 0,
+                             ′′                            2
+                                                                           0<r<R
+                                r         r
+with initial conditions that correspond to a regular solution of the form ul (r) ∼ crl as r → 0+ (we implement
+the initial condition by restricting the domain to [r0 , R] for some small number r0 > 0 chosen such that the
+solution growing with increasing r dominates sufficiently over the decaying one). For the numerical solution
+we use MATLAB’s ode45 with machine precision requested for absolute and relative tolerances. (We note that
+the standard transformation u(r) = rl U (r) which mollifies the behavior at r = 0 resulted in no improvement
+in accuracy.) After extracting each interior solution’s Robin constant βl := u′l (R)/ul (R), and matching value
+and derivative to (41) at r = R, we get after simplification,
+                                     α∗                       (1) ′       (1)
+                            al = − l ,       where αl = κ Hl (κ R) − Hl (κ R)βl ,
+                                     αl
+which completes the recipe for the phases. The computation time required is a few seconds, due to the large
+number of steps required by ode45. A simple accuracy test is independence of the phases with respect to
+variation in R. Values of u(r, θ ) for r ≥ R may then be found via evaluating the sum in (41), and for r < R by
+summation of the interior solutions {ul (r)}.
+22
+
+                                                          R EFERENCES
+[1] W. Ang. A beginner’s course in boundary element methods. Universal Publishers, USA, 2007.
+[2] I. M. Babuska and S. A. Sauter. Is the pollution effect of the FEM avoidable for the Helmholtz equation considering high wave
+ numbers? SIAM J. Numer. Anal., 34(6):2392–2423, 1997.
+[3] A. Bayliss, C. I. Goldstein, and E. Turkel. The numerical solution of the Helmholtz equation for wave propagation problems in
+ underwater acoustics. Comput. Math. Appl., 11(7–8):655–665, 1985.
+[4] A. Bayliss, C. I. Goldstein, and E. Turkel. On accuracy conditions for the numerical computation of waves. J. Comput. Phys.,
+ 59(3):396–404, 1985.
+[5] M. Bebendorf. Hierarchical matrices, volume 63 of Lecture Notes in Computational Science and Engineering. Springer-Verlag,
+ Berlin, 2008.
+[6] S. Börm. Efficient numerical methods for non-local operators, volume 14 of EMS Tracts in Mathematics. European Mathematical
+ Society (EMS), Zürich, 2010.
+[7] S. Britt, S. Tsynkov, and E. Turkel. Numerical simulation of time-harmonic waves in inhomogeneous media using compact high
+ order schemes. Commun. Comput. Phys., 9(3):520–541, 2011.
+[8] Y. Chen. A fast, direct algorithm for the Lippmann-Schwinger integral equation in two dimensions. Adv. Comput. Math., 16(2-
+ 3):175–190, 2002.
+[9] Y. Chen. Total wave based fast direct solver for volume scattering problems. arxiv.org., #1302.2101, 2013.
+[10] D. Colton and R. Kress. Inverse acoustic and electromagnetic scattering theory, volume 93 of Applied Mathematical Sciences.
+ Springer-Verlag, Berlin, second edition, 1998.
+[11] R. Duan and V. Rokhlin. High-order quadratures for the solution of scattering problems in two dimensions. J. Comput. Physics,
+ 228(6):2152–2174, 2009.
+[12] B. Engquist and A. Majda. Absorbing boundary conditions for the numerical simulation of waves. Math. Comp., 31:629–651,
+ 1977.
+[13] B. Engquist and L. Ying. Sweeping preconditioner for the Helmholtz equation: Moving perfectly matched layers. Multiscale
+ Mod. Sim., 9(2):686–710, 2011.
+[14] Q. Fang, P. M. Meaney, and K. D. Paulsen. Viable three-dimensional medical microwave tomography: Theory and numerical
+ experiments. IEEE Trans. Antennas Propag., 58(2):449–458, 2010.
+[15] L. Friedlander. Some inequalities between Dirichlet and Neumann eigenvalues. Arch. Rational Mech. Anal., 116(2):153–160,
+ 1991.
+[16] A. Gillman and P. Martinsson. A direct solver with O(N) complexity for variable coefficient elliptic PDEs discretized via a
+ high-order composite spectral collocation method, 2013. In review.
+[17] A. Gillman, P. Young, and P. Martinsson. A direct solver O(N) complexity for integral equations on one-dimensional domains.
+ Front. Math. China, 7:217–247, 2012. 10.1007/s11464-012-0188-3.
+[18] W. Hackbusch. A sparse matrix arithmetic based on H-matrices; Part I: Introduction to H-matrices. Computing, 62:89–108,
+ 1999.
+[19] S. Hao, A. H. Barnett, P. G. Martinsson, and P. Young. High-order accurate Nyström discretization of integral equations with
+ weakly singular kernels on smooth curves in the plane, 2013. in press, Adv. Comput. Math.
+[20] E. Heikkola, T. Rossi, and J. Toivanen. Fast direct solution of the Helmholtz equation with a perfectly matched layer/an absorbing
+ boundary condition. Int. J. Numer. Meth. Engng, 57:2007–2025, 2003.
+[21] K. Ho and L. Greengard. A fast direct solver for structured linear systems by recursive skeletonization. SIAM J. Sci. Comput.,
+ 34(5):A2507–A2532, 2012.
+[22] A. Kirsch and P. Monk. An analysis of the coupling of finite-element and Nyström methods in acoustic scattering. IMA J. Numer.
+ Anal., 14:523–544, 1994.
+[23] D. Kopriva. A staggered-grid multidomain spectral method for the compressible Navier-Stokes equations. J. Comput. Phys,
+ 143(1):125–158, 1998.
+[24] P. Martinsson. A fast direct solver for a class of elliptic partial differential equations. J. Sci. Comput., 38(3):316–330, 2009.
+[25] P. Martinsson. A direct solver for variable coefficient elliptic PDEs discretized via a composite spectral collocation method. J.
+ Comput. Phys., 242:460–479, 2013.
+[26] W. McLean. Strongly elliptic systems and boundary integral equations. Cambridge University Press, Cambridge, 2000.
+[27] D. P. Nicholls and N. Nigam. Exact non-reflecting boundary conditions on general domains. J. Computat. Phys., 194(1):278–
+ 303, 2004.
+[28] F. Olver, D. Lozier, R. Boisvert, and C. Clark, editors. NIST Handbook of Mathematical Functions. Cambridge University Press,
+ 2010. http://dlmf.nist.gov.
+[29] H. Pfeiffer, L. Kidder, M. Scheel, and S. Teukolsky. A multidomain spectral method for solving elliptic equations. Comput.
+ Phys. Commun., 152(3):253–273, 2003.
+[30] H. E. Salzer. Lagrangian interpolation at the Chebyshev points xn,ν ≡ cos(νπ /n), ν = 0(1)n; some unnoted advantages. Comput.
+ J., 15:156–159, 1972.
+[31] P. Schmitz and L. Ying. A fast direct solver for elliptic problems on Cartesian meshes in 3D, 2011. preprint.
+                                                                                                                              23
+
+[32] P. Schmitz and L. Ying. A fast direct solver for elliptic problems on general meshes in 2D. J. Comput. Phys., 231(4):1314 –
+ 1338, 2012.
+[33] L. Trefethen. Spectral Methods in MATLAB. SIAM, Philadelphia, 2000.
+[34] E. E. Tyrtyshnikov. A brief introduction to numerical analysis. Birkhäuser Boston, 1997.
+[35] E. Wadbro and M. Berggren. High contrast microwave tomography using topology optimization techniques. J. Comput. Appl.
+ Math., 234:1773–1780, 2010.
+[36] S. Wang, M. V. de Hoop, and J. Xia. On 3D modeling of seismic wave propagation via a structured parallel multifrontal direct
+ Helmholtz solver. Geophysical Prospecting, 59(5):857–873, 2011.
+[37] J. Xia, S. Chandrasekaran, M. Gu, and X. Li. Superfast multifrontal method for large structured linear systems of equations.
+ SIAM J. Matrix Anal. Appl., 31(3):1382–1411, 2009.
+[38] J. Xia, S. Chandrasekaran, M. Gu, and X. S. Li. Fast algorithms for hierarchically semiseparable matrices. Numer. Linear
+ Algebra Appl., 17(6):953–976, 2010.
+[39] B. Yang and J. Hesthaven. Multidomain pseudospectral computation of Maxwell’s equations in 3-D general curvilinear coordi-
+ nates. Appl. Numer. Math., 33(1–4):281 – 289, 2000.
+

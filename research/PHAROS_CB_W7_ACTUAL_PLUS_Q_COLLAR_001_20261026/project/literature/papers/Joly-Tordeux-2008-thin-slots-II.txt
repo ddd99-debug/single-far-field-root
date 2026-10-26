@@ -1,0 +1,2419 @@
+ESAIM: M2AN 42 (2008) 193–221                          ESAIM: Mathematical Modelling and Numerical Analysis
+DOI: 10.1051/m2an:2008004                                                                 www.esaim-m2an.org
+
+   0.5 setgray0 0.5 setgray1
+
+
+
+
+   MATCHING OF ASYMPTOTIC EXPANSIONS FOR WAVES PROPAGATION
+        IN MEDIA WITH THIN SLOTS II: THE ERROR ESTIMATES
+
+
+                               Patrick Joly 1 and Sébastien Tordeux 2
+
+         Abstract. We are concerned with a 2D time harmonic wave propagation problem in a medium
+         including a thin slot whose thickness ε is small with respect to the wavelength. In a previous article,
+         we derived formally an asymptotic expansion of the solution with respect to ε using the method
+         of matched asymptotic expansions. We also proved the existence and uniqueness of the terms of the
+         asymptotics. In this paper, we complete the mathematical justiﬁcation of our work by deriving optimal
+         error estimates between the exact solutions and truncated expansions at any order.
+
+         Mathematics Subject Classification. 35J05, 34E05, 78A45, 78A50.
+         Received February 7, 2007. Revised September 20, 2007.
+
+
+
+
+                                                  1. Introduction
+   Many practical applications concerning time harmonic electromagnetic or acoustic wave propagation involve
+structures with at least one space dimension of characteristic length ε which is very small with respect to the
+wave length λ. In this paper, we consider 2D thin slots which typically correspond to the geometry of Figure 1.
+   One interesting situation in applications corresponds to:
+
+                        λ/1000 < ε < λ/10,           ε < L/10,        and     λ/10 < L < 10 λ,                          (1.1)
+
+where λ is the wave length, ε is the width of the slot, and L the length of the slot. This is typical for microwave
+shielding of thin slots [13] or ﬂanged waveguide antennas [11] (see [20] for more examples).
+   For numerical simulations of wave propagation in media with thin slots, a natural idea is to derive an
+approximate “1D-2D” model: a 1D model for the propagation inside the slot and a 2D model for the rest
+of the computational domain. The 1D model is posed on the curve that materializes the limit of the slot
+when ε goes to 0. The main diﬃculty consists in ﬁnding a good method for coupling the two models. Such
+models have been designed in the engineering literature (see [2,6,7,19,20] for a review) and are commonly used
+in various computational codes. However, the complete understanding and evaluation of such models suﬀer,
+to our opinion, from a lack of mathematical analysis. In [9] we considered the case of the scalar Helmholtz
+
+   Keywords and phrases. Slit, slot, wave equation, Helmholtz equation, approximate model, matching of asymptotic expansions.
+   1 Projet POEMS, Bâtiment 13, INRIA, Domaine de Voluceau - Rocquencourt - B.P. 105, 78153 Le Chesnay Cedex, France.
+
+   patrick.joly@inria.fr
+   2 Institut de Mathématiques de Toulouse, Université de Toulouse, 135 avenue de Rangueil, 31077 Toulouse Cedex 4, France.
+
+   sebastien.tordeux@insa-toulouse.fr
+
+Article published by EDP Sciences                                                                
+                                                                                                 c EDP Sciences, SMAI 2008
+194                                             P. JOLY AND S. TORDEUX
+
+
+
+
+                               Figure 1. Geometry of the domain of propagation.
+
+equations with homogeneous Neumann boundary conditions (the interesting case from the physical point of
+view). We proposed a particular 2D-1D technique that we were able to analyze: the obtained accuracy is O(ε2 ).
+   To improve this accuracy, we need a more complete description of the asymptotic behaviour of the solution.
+In [10], we derived formal asymptotic expansions of the exact solution using the technique of matched asymptotic
+expansions (see, for instance, [5,8,16,24]).
+Remark 1.1. An alternative approach is the multiscale technique [3,14,15,17,25]. We refer the reader to [23]
+for the connection between the two approaches.
+  The objective of the present article is to justify theoretically these formal asymptotic expansions.
+  The propagation domain is deﬁned by (see Fig. 2)
+
+                                                  Ωε = ΩH ∪ ΩεS ,                                            (1.2)
+
+                              ΩεS = {(x, y) ∈ R2 | 0 < x and − ε/2 < y < ε/2},                               (1.3)
+                                  ΩH = {x = (x, y) ∈ R2 | x < 0 and x ∈  / B},                               (1.4)
+where B is a regular obstacle included in the left half-space x < 0. We consider the problem1
+                                   ⎧
+                                   ⎪
+                                   ⎪ Find uε ∈ Hloc
+                                                1
+                                                    (Ωε ) outgoing solution of
+                                   ⎪
+                                   ⎪
+                                   ⎪
+                                   ⎨
+                                     ∆uε + ω 2 uε = −f in Ωε ,                                               (1.5)
+                                   ⎪
+                                   ⎪
+                                   ⎪
+                                   ⎪    ε
+                                   ⎩ ∂u = 0 on ∂Ωε ,
+                                   ⎪
+                                     ∂n
+
+where the source term f ∈ L2 (ΩH ) is compactly supported in the half-space ΩH and ω = 2π/λ is the pulsation.
+The term outgoing solution refers to a prescribed behavior at inﬁnity, needed for ensuring uniqueness result,
+namely
+       • in ΩH , uε satisﬁes the Sommerfeld radiation condition (see [18] for a review);
+       • inside the slot, the solution is the superposition of modes which are either evanescent or propagating in
+         the direction x > 0 (see, for example, [9]).
+   The outline of the paper is as follows. In Section 2.1, we ﬁrst recall the results obtained in [10]. Namely, we
+give three diﬀerent asymptotic expansions in three regions: the half-space (also called the far-ﬁeld zone), the
+slot, and the near-ﬁeld zone which is a transition zone between the slot and the half-space. The terms of the
+asymptotic expansions are deﬁned as the solutions of coupled problems that have been proved to be uniquely
+solvable. In Section 2.2, we state our main results (Thms. 2.2, 2.3, and 2.4) which explain in which sense our
+  1We have chosen to use the deﬁnition u ∈ H 1 (D) ⇐⇒ ϕu ∈ H 1 (D), ∀ϕ ∈ D(R2 ).
+                                            loc
+                                     MATCHING OF ASYMPTOTIC EXPANSIONS II                                         195
+
+
+                                 y
+
+
+
+                                              x                                                         ΩεS
+                       Ωε                                                              ΩH
+
+
+
+
+                                     Figure 2. Domain for the model problem.
+
+asymptotic expansions are generalized Taylor expansions of the exact solution. Section 3 is devoted to the proof
+of the local approximation Theorems 2.2, 2.3, and 2.4, which will appear (Sect. 3.2) as corollaries of a global
+approximation result (Thm. 3.2, Sect. 3.1). The proof of Theorem 3.2, Section 3.3, relies on a stability property
+(Lem. 3.4 and Sect. 3.4 for the proof) and on a consistency result (Lem. 3.5 and Sect. 3.5 for the proof). In
+Section 4 we conclude with some forthcoming and interesting issues.
+
+                 2. The asymptotic expansions and associated estimates
+2.1. The formal expansions
+2.1.1. Preliminaries
+Bessel functions and related results. In what follows, we shall make an extensive use of the Bessel functions
+Jp (z) and Yp (z) for p ∈ N (see, for example, [12]). We shall use more particularly the generalized Taylor series
+expansion of these functions (one of their possible deﬁnitions)
+                            ⎧
+                            ⎪
+                            ⎪
+                                            +∞
+                                                         z l
+                            ⎪
+                            ⎪ Jp (z)   =          Jp,l              ,
+                            ⎪
+                            ⎪
+                            ⎨              l=−∞
+                                                            2
+                                                                                                                 (2.1)
+                            ⎪
+                            ⎪               +∞
+                                                           z l         +∞
+                                                                                    z l
+                            ⎪
+                            ⎪                                                2                z
+                            ⎪
+                            ⎪ Y (z) =             Yp,l                  +      Jp,l        log ,
+                            ⎩ p                             2                π        2       2
+                                           l=−∞                           l=−∞
+
+
+where the numbers Jp,l are given by
+                                  ⎧
+                                  ⎪ J             =   0,                   if l < 0 or l odd,
+                                  ⎨ p,p+l
+                                                        (−1)l                                                    (2.2)
+                                  ⎪
+                                  ⎩ Jp,p+2l       =              ,         if l ≥ 0,
+                                                      l!(l + p)!
+
+and the numbers Yp,l are given by
+                 ⎧
+                 ⎪
+                 ⎪ Yp,−p+l = 0,                                                             if l < 0 or l odd,
+                 ⎪
+                 ⎪
+                 ⎪
+                 ⎪
+                 ⎨              1 (p − l − 1)!
+                   Yp,−p+2l = −                 ,                                           if 0 ⩽ l < p,        (2.3)
+                 ⎪              π       l!
+                 ⎪
+                 ⎪
+                 ⎪
+                 ⎪             1 (−1)l
+                 ⎪
+                 ⎩ Yp,p+2l = −              (ψ(l + 1) + ψ(l + p + 1)),                      if p ⩽ l,
+                               π l!(l + p)!
+196                                                P. JOLY AND S. TORDEUX
+
+
+with (γ is the Euler number)
+                                                                               k
+                                                                                1
+                          ψ(1) = −γ,                  ψ(k + 1) = −γ +                  ,   ∀k ∈ N∗ .         (2.4)
+                                                                              m=1
+                                                                                  m
+
+Next, we introduce two particular sequences of functions (jp,l , yp,l , p ∈ N, l ∈ Z), playing a central role in
+the forthcoming modal expansions, see (2.9) and (2.26). They are identically zero for odd l or l < 0, and are
+constructed from the numbers (Jp,l , Yp,l )
+                        ⎧                        p+l
+                        ⎨ jp,l (ρ, θ) = Jp,p+l ρ
+                        ⎪                            cos pθ,
+                                                                                                         (2.5)
+                        ⎪
+                        ⎩ yp,l (ρ, θ) = Yp,−p+l + 2 Jp,−p+l log ρ ρ−p+l cos pθ.
+                                                      π
+
+
+Local modal expansions of solutions of the Helmholtz equation in the half-space. In this paragraph,
+we consider particular solutions of Helmholtz equation in the half-space in which the origin 0 plays a particular
+role.
+                                1                        1
+   To this end, we introduce H0,loc (ΩH ) the space of “Hloc (ΩH ) functions except at the origin”
+
+                           1
+                          H0,loc (ΩH ) = {u ∈ D (ΩH ) / ∀ϕ ∈ C00
+                                                               ∞
+                                                                  (ΩH ),             ϕu ∈ H 1 (ΩH )},        (2.6)
+
+       ∞
+with C00 (ΩH ) = {ϕ ∈ C ∞ (ΩH ) / ∃ r1 > r0 > 0 such that r0 ⩾ |x| or |x| ⩾ r1 ⇒ ϕ(x) = 0}.
+                                                      1
+   We are more speciﬁcally concerned in a space of H0,loc  functions which satisfy the homogeneous Helmholtz
+equation and the Neumann condition only in a neighborhood of the origin. More precisely, we introduce
+         ⎧ R
+         ⎨ ΩH = {x ∈ ΩH and 0 < |x| < R}, (⇐⇒ 0 < r < R, 0 < θ < π)
+         ⎪
+                                                                                                       (2.7)
+         ⎩ V(ΩR ) = {u ∈ H 1 (ΩH ) / ∆u + ω 2 u = 0 in ΩR and ∂u (r, θ = 0, π) = 0, 0 < r < R},
+         ⎪
+                H           0,loc                           H
+                                                                   ∂θ
+with (r, θ) the polar coordinates so that x = −r sin θ, y = r cos θ. In what follows, R will be chosen small
+enough in such a way that                   
+                                             supp f ∪ B̄ ∩ ΩR H = ∅.                                     (2.8)
+The method of separation of variables in (r, θ) naturally introduces the functions (cos pθ, p ∈ N), which are
+the eigenfunctions of the operator −d2 /dθ2 in the interval ]0, π[ with Neumann conditions at θ = 0 or π. Any
+u ∈ V(ΩR H ) admits the following expansion (the convergence holds uniformly in any domain r0 < r < R)
+                      ⎧                  +∞                                                
+                      ⎪                  
+                      ⎪
+                      ⎪ u(r, θ)              L0p (u) Yp (ωr) cos pθ + L1p (u) Jp (ωr) cos pθ ,
+                      ⎪
+                      ⎨
+                                   =
+                                         p=0
+                                        +∞ 
+                                     +∞                                                                    (2.9)
+                      ⎪
+                      ⎪              
+                      ⎪
+                      ⎪            =        L0p (u) yp,l ( ωr , θ) + L1
+                                                                        (u) j    ( ωr
+                                                                                      , θ)  ,
+                      ⎩                                    2          p      p,l   2
+                                         p=0 l=0
+
+
+where the complex coeﬃcients L0p (u) and L1p (u) deﬁne linear forms in V(ΩR
+                                                                          H ) that can be also deﬁned as (setting
+δ0 = 1 and δp = 2 for p > 0)
+                 ⎧                                        π
+                 ⎪  0                      δp
+                 ⎪
+                 ⎨ Lp (u) =        lim                        [u(r, θ) cos pθ] dθ,
+                                   r→0 π Yp (ωr)      0
+                                                          π                                                 (2.10)
+                 ⎪
+                 ⎪                        δp
+                 ⎩ L1p (u) =       lim                        u(r, θ) − L0p (u) Yp (ωr) cos pθ cos pθ dθ.
+                                   r→0 π Jp (ωr)      0
+                                    MATCHING OF ASYMPTOTIC EXPANSIONS II                                            197
+
+                            k =0     1      2       3   4                                                  y
+                            0
+                                                                                                   θ
+                            1
+                                                                                                   r
+                         i=2                                                            ΩH                 x
+                                                                                                       0
+                            3
+                            4
+
+
+                     Figure 3. The index set J.                                 Figure 4. Far-ﬁeld domain.
+
+
+Remark 2.1. All functions of V(ΩR                      ∞
+                                     H ) are regular (C ) except in a neighborhood of the origin. These singu-
+larities are due to the presence of Yp (ωr) cos pθ
+
+                           Y0 (z) = O(log(z))               and       Yp (z) = O(z −p ),      for z → 0.          (2.11)
+
+2.1.2. Definition of the terms of the asymptotic expansions
+Asymptotic expansion of the far-field. By far-ﬁeld expansion we mean the expansion with respect to ε of
+the exact solution uε in the far-ﬁeld domain ΩH (the half-space without the obstacle B, see Fig. 4) suﬃciently
+far away from the origin. This expansion uses two indices lying in the set (see Fig. 3)
+
+                                                    J = {(i, k) ∈ N2 / k ⩽ i},                                    (2.12)
+
+and is of the form
+                                     i 
+                                         ωε i                  ωε 
+                                  +∞ 
+                                  
+                           uε =                         logk            uki + o(ε∞ ),            in ΩH .          (2.13)
+                                  i=0 k=0
+                                                2                 2
+
+The function u00 ∈ Hloc
+                    1
+                        (Ω) is the limit solution in the half-space
+
+                                                                  ∂u00
+                        ∆u00 + ω 2 u00 = −f in ΩH ,                    = 0 on ∂ΩH ,          u00 is outgoing.     (2.14)
+                                                                  ∂n
+
+For each (i, k) = (0, 0), the function uki only belongs to H0,loc
+                                                            1
+                                                                  (ΩH ) and satisﬁes
+
+                                                             ∂uki
+                      ∆uki + ω 2 uki = 0 in ΩH ,                  = 0 on ∂ΩH \ {0},            uki is outgoing.   (2.15)
+                                                             ∂n
+
+Moreover, the singularity at the origin of uki is limited “at order i − k”, namely
+
+                                                    L0p (uki ) = 0,      ∀p > i − k.                              (2.16)
+
+Remark 2.2. As f is compactly supported in ΩH and due to equation (2.15), the functions uki ’s belong to
+V(ΩR                                       0      1
+   H ) and therefore are in the domain of Lp and Lp , for p ∈ N.
+
+
+Remark 2.3. For convenience, we set
+                                                        uki ≡ 0 for (i, k) ∈
+                                                                           / J.                                   (2.17)
+198                                                    P. JOLY AND S. TORDEUX
+
+
+                                                                                            Y        ΩS
+                                                                                        1
+                             y             ΩεS            x        (x, yε ) = (x, Y )                              x
+                       ε
+
+
+
+
+                                                 Figure 5. Slot-ﬁeld domain.
+
+
+Asymptotic expansion of the slot-field. This expansion holds in the slot-ﬁeld domain ΩεS , see Figure 5. In
+such a domain, it is natural to introduce the scaling (x, Y ) = (x, y/ε), so that
+
+                           (x, y) ∈ ΩεS      ⇐⇒        (x, y/ε) ∈ ΩS = ] 0, +∞ [ × ] − 1/2, 1/2 [,
+
+where ΩS is a normalized (or canonical) slot of width 1. If we introduce the functions
+
+                                                       U ε (x, Y ) = uε (x, εY ),                                      (2.18)
+
+we have
+                                         i 
+                                             ωε i                    ωε 
+                                      +∞ 
+                                      
+                    U ε (x, Y ) =                             logk            Uik (x) + o(ε∞ ),   (x, Y ) ∈ ΩS ,       (2.19)
+                                      i=0 k=0
+                                                   2                   2
+where the functions Uik ’s solutions of the 1D-Helmholtz equation deﬁned on R+
+
+                                                         d2 Uik
+                                                                + ω 2 Uik = 0.                                         (2.20)
+                                                          dx2
+Taking into account the outgoing condition, we have
+
+                                                  Uik (x) = Uik (0) exp (iωx).                                         (2.21)
+
+Remark 2.4. The reader will notice that the y-dependence of uε is contained in the o(ε∞ ) term.
+Remark 2.5. By convention, we set
+                                                       Uik ≡ 0 for (i, k) ∈
+                                                                          / J.                                         (2.22)
+The near-field expansion. This expansion will be valid in a small neighborhood of the origin. To deﬁne it
+properly we introduce the domain ΩεN (it coincides with Ωε in the absence of obstacle, see Fig. 6)
+                                                                                                   1 1 
+            (x, y) ∈ ΩεN      ⇐⇒      (x/ε, y/ε) ∈ ΩN =                ] − ∞, 0 [ × R ∪ [0, +∞ [ × ] − , [ .           (2.23)
+                                                                                                      2 2
+
+The domain ΩN is its normalized version. In [10], it was shown that there exists a family of functions Uik ∈
+ 1
+Hloc (ΩN ) such that one has the formal asymptotic expansion
+
+                                    i 
+                                        ωε i              ωε             x y
+                                 +∞ 
+                                 
+                uε (x, y) =                        logk               Uik     ,   + o(ε∞ ),       for (x, y) < R.    (2.24)
+                                 i=0 k=0
+                                             2                 2             ε ε
+
+
+                                                   Uik ≡ 0,          with (i, k) ∈
+                                                                                 / J,                                  (2.25)
+                                        MATCHING OF ASYMPTOTIC EXPANSIONS II                                             199
+
+
+                                          y                                                                Y
+                                    θ                                                               θ
+                                              ε                                                                1
+                                    r                               ( xε , yε ) = (X, Y )           ρ          2
+                                              2            x                                                       X
+                                  ΩεN     − 2ε                      ( rε , θ) = (ρ, θ)            ΩN    − 21
+
+
+
+                                                  Figure 6. Near-ﬁeld domain.
+
+the function Uik satisﬁes the embedded Laplace equation
+
+                                                                                  ∂Uik
+                                 ∆Uik = −4 Ui−2
+                                            k
+                                                in ΩN                   and            = 0 on ∂ ΩN .                   (2.26)
+                                                                                   ∂n
+Moreover, they are related to the far-ﬁelds through the following matching conditions
+                             +∞ 
+                                +∞                                                                     
+                                                      2
+              Uik (ρ, θ) =            L1p (uki−p−l ) + L0p (uk−1
+                                                             i−p−l )  jp,l (ρ, θ) + L0 k
+                                                                                      (u
+                                                                                     p i+p−l ) y p,l (ρ, θ)  ,         (2.27)
+                             p=0
+                                                      π
+                                 l=0
+
+
+for ρ > 12 , θ ∈ [0; π] where (ρ, θ) are the polar coordinates associated to X and Y , and to the slot-ﬁelds via the
+matching conditions
+                                   i−k
+                                                     (2iX)l                                               1     1
+                  Uik (X, Y ) =           k
+                                         Ui−l (0)            + δUik (X, Y ),                for X > 0, −     <Y < ,    (2.28)
+                                                         l!                                                2     2
+                                   l=0
+
+                    Cm
+with |δUik (X, Y )| ⩽   .
+                   Xm
+Remark 2.6. In the right hand side of (2.27), we have explicitly used the convention uki ≡ 0 for (i, k) ∈
+                                                                                                        / J.
+The convergence of this series is proved in [22].
+The existence and uniqueness result. In [10], Theorem 4.1, we have proved the following result.
+Theorem 2.1. There exists a unique family of functions uki ∈ H0,loc  1
+                                                                         (ΩH ), Uik ∈ Hloc
+                                                                                        1
+                                                                                           (ΩN ), and Uik ∈ C ∞ (R+ )
+with (i, k) ∈ J satisfying equations (2.14), (2.15), (2.16), (2.21), (2.26), (2.27), and (2.28). Moreover,
+      • the near-fields have the following asymptotic behaviours at infinity
+                                 
+                                    (i) Uik (X, Y ) ⩽ C X i−k ,         for X > 0,
+                                                                                                               (2.29)
+                                    (ii) Uik (ρ, θ) ⩽ C ρi−k ,          for X < 0;
+
+      • the far-fields satisfy
+                                                  L0p (uki ) = 0,      for all p ⩾ i − k.                              (2.30)
+
+2.2. The main results
+  In this section, we state three theorems which specify the sense to be given to the expansions (2.13), (2.19)
+and (2.24). Note that the proofs of these theorems are postponed to Section 3.
+  The following theorem concerns the far-ﬁeld approximation.
+200                                                P. JOLY AND S. TORDEUX
+
+
+Theorem 2.2. For any compact set FH ⊂ ΩH \ {0} and any p ∈ N, there exists a positive constant Cp =
+Cp (ω, FH , supp(f )) such that
+
+                    p  i           ωε                     ωε p+1       ωε p
+                ε   ωε i                                                        
+               u −             logk       uki           ⩽ Cp            log        f L2 .              (2.31)
+                    i=0
+                            2          2        H 1 (FH )        2               2
+                          k=0
+
+
+   The second result concerns the slot-ﬁeld approximation in scaled variables.
+                                                                                   
+Theorem 2.3. With U ε defined by (2.18), for any compact set FS ⊂ (x, y) ∈ ΩS /x = 0 and any p ∈ N,
+there exists a positive constant Cp = Cp (ω, FS , supp(f )) > 0 such that
+
+                  p  i           ωε                    ωε p+1       ωε  p+1
+              ε   ωε i                                                        
+             U −             logk        Uik  1      ⩽ Cp            log            f L2 .             (2.32)
+                  i=0
+                          2          2         H (FS )        2               2
+                        k=0
+
+
+  For the near-ﬁeld approximation result, we ﬁrst notice that for any compact FN of ΩN and for ε small enough
+εFN is included in Ωε and we can deﬁne
+
+                                      U ε (X, Y ) = uε (εX, εY ),        ∀(X, Y ) ∈ FN .                     (2.33)
+
+Theorem 2.4. For any compact subset FN of ΩN and any p ∈ N, there exists a positive constant Cp =
+Cp (ω, FN , supp(f )) > 0 such that
+
+                  p  i           ωε                    ωε p+1       ωε p+1
+              ε   ωε i                                                       
+             U −             logk        Uik  1      ⩽ Cp            log           f L2 .              (2.34)
+                  i=0
+                          2          2         H (FN )        2               2
+                         k=0
+
+
+Remark 2.7. We cannot claim that the formal series (2.13), (2.19), and (2.24) converge, since the constants Cp
+depend on p.
+Remark 2.8. Due to the uniqueness of the generalized Taylor expansion, there exists a unique family of far-
+ﬁelds {uki }(i,k)∈J — resp. slot-ﬁelds {Uik }(i,k)∈J and near-ﬁelds {Uik }(i,k)∈J — satisfying inequalities (2.31) —
+resp. (2.32) and (2.34) — for all p ∈ N.
+
+
+                                                 3. Error analysis
+3.1. A global approximation result
+                                             εn of uε is to construct a function that coincides
+  A natural way for deﬁning an approximation u
+(i) outside a small neighborhood of the origin and x < 0, with the truncated far-ﬁeld expansion uεn
+
+                                                 i 
+                                                     ωε i             ωε k k
+                                               n 
+                                               
+                               uεH,n (x) :=                       log        ui (x),       in ΩH ;             (3.1)
+                                               i=0 k=0
+                                                             2          2
+
+(ii) inside a small neighborhood of the origin, with the truncated near-ﬁeld expansion
+
+                                             i 
+                                                 ωε i                ωε k k  x 
+                                           n 
+                                           
+                           uεN,n (x) :=                          log        Ui       ,      in ΩεN ;           (3.2)
+                                              i=0 k=0
+                                                         2             2         ε
+                                  MATCHING OF ASYMPTOTIC EXPANSIONS II                                         201
+
+(iii) inside the slot and x “large” enough, with the truncated slot-ﬁeld expansion Unε
+
+                                             i 
+                                                 ωε i              ωε k k
+                                           n 
+                                           
+                            uεS,n (x) :=                       log        Ui (x),        in ΩεS ;             (3.3)
+                                           i=0 k=0
+                                                      2              2
+
+(iv) a linear combination of these three ﬁelds in the intermediate zones.
+   This can be done via a partition of unity. To do so, we ﬁrst introduce ηH (ε) > 0 and ηS (ε) > 0 for deﬁning
+the size of a small neighborhood of the origin. These are a prior i quantities that we authorize to vary with ε in
+order to optimize the resulting error estimate. Obviously ηH (ε) and ηS (ε) are devoted to tend to zero with ε
+to have a good approximation for the near ﬁeld. However ηH (ε) can not vanish too quickly because of the
+singularity of the far-ﬁelds uki . This will clearly appear in the proof and will be more precise in (3.12). Let us
+introduce the domains                ⎧                                         
+                                     ⎪    ε                     
+                                     ⎪
+                                     ⎪  B    =    (r, θ) ∈ Ω H   0 ⩽ r ⩽ 2ηH (ε)  ,
+                                     ⎨ H                                      
+                                                               
+                                     ⎪  BSε = (x, y) ∈ ΩS  0 ⩽ x ⩽ 2ηS (ε) ,                                 (3.4)
+                                     ⎪
+                                     ⎪
+                                     ⎩ ε          ε
+                                        BN = BH      ∪ BSε .
+Next, we introduce a 1D-cut-oﬀ function χ
+
+                       χ ∈ C ∞ (R+ ; R+ ) with χ(z) = 0 if z ≤ 1 and χ(z) = 1 if z ≥ 2.                       (3.5)
+
+We deﬁne the function χεH ∈ C ∞ (Ωε ) such that
+                                   ⎧ ε                                          ε
+                                   ⎪
+                                   ⎪ χ (x) = 1,                        in ΩH \ BH ,
+                                   ⎨ H
+                                     χεH (x) = 0,                      in ΩεS ,                               (3.6)
+                                   ⎪
+                                   ⎪            
+                                   ⎩ ε                                     ε
+                                     χH (x) = χ |x|/ηH (ε) ,           in BH .
+
+Similarly, we introduce χεS ∈ C ∞ (Ωε ) such that
+                                    ⎧ ε
+                                    ⎪
+                                    ⎪ χ (x, y) = 0,                     in ΩH ,
+                                    ⎨ S
+                                      χεS (x, y) = 1,                   in ΩεS \ BSε ,                        (3.7)
+                                    ⎪
+                                    ⎪
+                                    ⎩ ε
+                                      χS (x, y) = χ(x/ηS (ε)),          in BSε .
+
+The reader will notice that by construction
+
+                                               ∂χεH   ∂χεS
+                                                    =      =0         on ∂Ωε .                                (3.8)
+                                                ∂n     ∂n
+
+Definition 3.1. The global approximation of order n is the function ũεn from Ωε to C deﬁned by
+
+                                ũεn = χεH uεH,n + χεS uεS,n + (1 − χεH − χεS ) uεN,n .                       (3.9)
+
+By construction, one has
+                                           
+                                               εn = uεH,n ,
+                                               u                         ε
+                                                                in ΩH \ BH ,
+                                                                                                            (3.10)
+                                               εn = uεS,n,
+                                               u                in ΩεS \ BSε ,
+    εn coincides with uεN,n in a neighborhood of the origin. The following theorem will be proved in Section 3.3.
+and u
+202                                           P. JOLY AND S. TORDEUX
+
+
+Theorem 3.2. Assume that ηH (ε) < R/2 with R such that (2.8) holds. For all bounded open O ⊂ R2 , for all m
+and n in N, and for all f compactly supported in ΩH , there exist a real Cn = Cn (O, m, f, ω) > 0 and ε0 > 0
+satisfying for ε < ε0 :
+       ⎧                               
+       ⎪   ε
+          u − u
+                                           ωε n    ωηH (ε) 3/2  ωηH (ε) n+1  ε n+1 
+       ⎪
+       ⎪
+       ⎪         εn H 1 (O∩Ωε ) ⩽ Cn  log       log                              +
+       ⎨                                     2               2              2             ηH (ε)
+                                                                                                       (3.11)
+       ⎪
+       ⎪                                      ωε   n √ε  ωη (ε) n+1  ε m 
+       ⎪
+       ⎪                                                          S
+       ⎩                            + Cn  log                                +            .
+                                                 2     ηS (ε)        2             ηS (ε)
+
+   We see on estimate (3.11) that, in order to deduce a convergence result when ε goes to zero, we need that
+the functions ηS and ηH satisfy the double property
+
+                                       lim η(ε) = 0 and lim ε/η(ε) = 0.                                   (3.12)
+                                       ε→0                 ε→0
+
+To optimize the choice of ηH (ε) and ηS (ε) we ﬁrst choose ηH (ε) in order to minimize the quantity
+                                          ωη (ε) n+1  ε n+1
+                                             H
+                                                      +                                                   (3.13)
+                                             2          ηH (ε)
+
+which appear in the right hand side of (3.11). This leads to
+
+                                              ωηH (ε)    ωε 1/2
+                                                      =           .                                       (3.14)
+                                                2         2
+Next, it suﬃces to adjust the choice of ηS (ε) and m in such a way that the second term in (3.11) decays to zero
+with approximately the same speed. This is obtained by choosing
+
+                                  ωηS (ε)    ωε 1/2
+                                          =                and    m = n + 1.                              (3.15)
+                                    2         2
+Finally, applying Theorem 3.2 (note that ηH (ε) < R/2 for ε small enough), we have proved the following
+corollary.
+Corollary 3.3. For any n and any compact set O ⊂ R2 , there exists a constant Cn = Cn (O, f, ω) such that:
+
+                               ε                          ωε n+ 32  ωε  2
+                                                                              n+1
+                              u − u                   
+                                   εn  1
+                                        H (O∩Ωε )
+                                                  ⩽ Cn  log                     .                       (3.16)
+                                                             2            2
+3.2. Local error estimates: proof of Theorems 2.2, 2.3, and 2.4
+   In this section, we show that the Theorems 2.2, 2.3, and 2.4 are corollaries of Theorem 3.2 (more precisely
+of estimate (3.16) of Cor. 3.3).
+Proof of Theorem 2.2. Let FH be a compact set of ΩH \ {0}. We choose O = FH and n = 2p + 2 in Corollary 3.3
+to obtain
+                 ε                               ωε 2p+ 72  ωε p+ 32           ωε p  ωε p+1
+                u − u                                                          
+                       ε2p+3 H 1 (FH ) ⩽ Cp  log                        ⩽ Cp  log                 , (3.17)
+                                                    2             2                    2        2
+                              p+ 72 ωε 12
+where we have used | log ωε2 |     ( 2 ) ⩽ Cp and where the Cp ’s denote generically the constants depending
+on p. Since FH does not include a small neighborhood of 0, one has for ε small enough
+                                              ε                             ωε p  ωε p+1
+                                             u − uεH,2p+3  1           
+                  ε2p+3 = uεH,2p+3
+                  u                   ⇒                     H (FH )
+                                                                    ⩽ Cp  log                 .         (3.18)
+                                                                               2        2
+                                      MATCHING OF ASYMPTOTIC EXPANSIONS II                                             203
+
+Moreover, we remark that (the uki ’s do not depend on ε)
+
+                                                   ωε i      ωε k k                       ωε p  ωε p+1
+                                      2p+3
+                                         i−1 
+                                                                                          
+     uεH,2p+3 − uεH,p H 1 (FH ) ⩽                        log      ui H 1 (FH ) ⩽ Cp  log                 .   (3.19)
+                                      i=p+1 k=0
+                                                   2            2                               2        2
+
+The conclusion follows by triangular inequality from (3.18) and (3.19).                                                  
+Proof of Theorem 2.4. Let O ⊂ R2 be an open subset containing the point 0. We choose n = 2p + 4 and we
+apply Corollary 3.3
+
+               ε                               ωε 2p+ 11  ωε p+ 52           ωε p+1  ωε p+2
+              u − u                                                          
+                   ε2p+4 H 1 (O∩Ωε ) ⩽ Cp  log
+                                                           2
+                                                                         ⩽ Cp  log                   .            (3.20)
+                                                  2             2                    2          2
+
+Let FN be a compact set of the closure of ΩN . Since for ε small enough, εFN ⊂ O ∩ Ωε , one has
+                                 ε                              ωε p+1  ωε p+2
+                                u − u                       
+                                     ε2p+4 H 1 (εFN ) ⩽ Cp  log                   .                              (3.21)
+                                                                   2          2
+Moreover, for ε small enough, one has in εFN
+                                                     ε                                ωε p+1  ωε p+2
+                                                    u − uεN,2p+4  1              
+            ε2p+4 (x) = uεN,2p+4 (x)
+            u                              =⇒                        H (εFN )
+                                                                              ⩽ Cp  log                   .        (3.22)
+                                                                                         2          2
+With U ε (X) = uε (εX) and UN,n
+                            ε
+                                (X) = uεN,n(εX), scaling this equation (x = εX)
+                            
+                             U ε − U ε
+                                            
+                                            
+                                                                     
+                                                                   1  ε  ε     
+                                                                                      
+                                     N,2p+4 L2 (FN )          =    ε u − uN,2p+4 L2 (εFN )
+                                                                  ε                                              (3.23)
+                             ∇U ε − U ε                     =    ∇u − uε     
+                                        N,2p+4 L2 (FN )                   N,2p+4 L2 (εFN )
+
+
+leads to                                                
+                              ε
+                             U − UN,2p+4
+                                   ε
+                                          
+                                           1                ωε p+1  ωε p+1
+                                           H (FN )
+                                                   ⩽ Cp  log                   .                                   (3.24)
+                                                              2          2
+Since none of the Uik depends on ε
+                   ⎧
+                                                                        ωε i      ωε k k
+                   ⎪                                        2p+4
+                                                               i 
+                   ⎪
+                   ⎪
+                   ⎨ U ε           ε
+                          N,2p+4 − UN,p H 1 (FN )     ⩽                        log      Ui H 1 (FN )
+                                                           i=p+1 k=0
+                                                                          2          2                               (3.25)
+                   ⎪
+                   ⎪                                               ωε p+1  ωε p+1
+                   ⎪
+                   ⎩                                          
+                                                       ⩽   Cp  log                      .
+                                                                    2            2
+We conclude by triangular inequality from (3.24) and (3.25).                                                             
+Proof of Theorem 2.3. It combines the arguments of Theorems 2.2 and 2.4. The details are left to the reader. 
+
+3.3. Proof of the global error estimate (Thm. 3.2)
+Reduction to a bounded domain. The forthcoming analysis, in particular the stability analysis, will use
+compactness results that require to work in spaces of functions deﬁned in a bounded domain. That is why we
+need to characterize the restriction of the solution uε of our problem to a bounded domain. This can de done,
+if the domain is chosen large enough, by exploiting the outgoing nature of the solution.
+    Let A > 0 be chosen suﬃciently large in order that
+
+                                            ∀x ∈ supp(f ) ∪ B,        |x| < A.                                       (3.26)
+204                                             P. JOLY AND S. TORDEUX
+
+                                                            y
+
+                                                             Γbε
+                                                A
+                                                                δ        x
+                                                                Σε,δ
+                                                ΓA
+                                                             Γbε
+
+
+                                           Figure 7. The domain Ωbε .
+
+
+Let δ > 0. We deﬁne the bounded open set Ωbε , see Figure 7, such that
+
+                                                                 ε,δ
+                                                     Ωbε = ΩA
+                                                            H ∪ ΩS                                            (3.27)
+
+              ε,δ
+where ΩA
+       H and ΩS are deﬁned by
+
+                                       ⎧                               
+                                       ⎨ ΩA
+                                          H       =   x ∈ ΩH / |x| < A ,
+                                                                                                            (3.28)
+                                       ⎩ Ωε,δ     =   x ∈ ΩεS / x < δ .
+                                            S
+
+
+In our notation b means “bounded” but also represents the couple (A, δ). The boundary of Ωbε is split into three
+parts:
+                                           ∂Ωbε = ΓA ∪ Σε,δ ∪ Γbε                                         (3.29)
+where ΓA = {x ∈ ΩH / |x| = A}, Σε,δ = {x ∈ ΩεS / x = δ}, and Γbε = ∂Ωbε ∩ ∂Ωε .
+   Let us point out that, in order to prove Theorem 3.2, we simply have to prove that the H 1 -norm of uε − u     εn
+is bounded by the same expression as in right hand side of (3.11) where the constant Cn depends on A and δ.
+Indeed, for any bounded open set O, O ∩ Ωε is included in some Ωbε for A and δ appropriately chosen.
+   It is classical result that the restriction to Ωbε of the solution uε can be characterized as the unique solution
+(still denoted uε for simplicity), of the boundary value problem
+                                ⎧
+                                ⎪
+                                ⎪ ∆uε + ω 2 uε = −f,                             in Ωbε ,
+                                ⎪
+                                ⎪
+                                ⎪
+                                ⎪
+                                ⎪
+                                ⎪ ∂uε
+                                ⎪
+                                ⎪                                                on Γbε ,
+                                ⎨ ∂n = 0,
+                                                                                                              (3.30)
+                                ⎪
+                                ⎪ ∂uε
+                                ⎪
+                                ⎪     + TA uε = 0,                               on ΓA ,
+                                ⎪
+                                ⎪ ∂n
+                                ⎪
+                                ⎪
+                                ⎪   ε
+                                ⎩ ∂u + Tε,δ uε = 0,
+                                ⎪
+                                                                                 on Σε,δ ,
+                                  ∂n
+where TA and Tε,δ are nonlocal boundary operators. More precisely:
+                             
+    (i) The operator Tε,δ ∈ L H 1/2 (Σε,δ ); H −1/2 (Σε,δ ) is constructed such that the condition
+
+                                          ∂uε
+                                              + Tε,δ uε = 0,           on Σε,δ                                (3.31)
+                                          ∂n
+
+        is a transparent (or exact) boundary condition for any outgoing solution u of the Helmholtz equation
+        in the semi-strip ΩεS . This operator is explicitly constructed, in diagonal form, by using the separation
+                                       MATCHING OF ASYMPTOTIC EXPANSIONS II                                                     205
+
+        of variables in cartesian coordinates for the expression of such solutions. Introducing the orthonormal
+        basis of L2 (Σε,δ ) (Σε,δ is parametrized by y ∈ ] − L/2, L/2[ )
+                                             1                       1
+                                                                              nπ            ε 
+                       w0ε (y) = (1/ε) 2 ,         wnε (y) = (2/ε) 2 cos              y+           ,         for n ≥ 1,       (3.32)
+                                                                               ε              2
+
+        the operator Tε,δ is given for any ϕ in H 1/2 (Σε,δ ) by
+                                                       +∞
+                                                                                                    ε
+                                                                                                     2
+                  Tε,δ ϕ =   −iω ϕε,δ
+                                  0 w0
+                                      ε
+                                                   +         ξnε (ω) ϕε,δ ε
+                                                                      n wn ,       ϕε,δ
+                                                                                    n       =             ϕ(δ, y) wnε (y)dy   (3.33)
+                                                       n=1                                         − ε2
+
+
+        where, assuming that εω < 1, we have for n ∈ N
+                                                                                       12
+                                                                         π 2 n2
+                             ξ0ε (ω)    = −iω,         ξnε (ω)   =              − ω2          ,    ∀n ∈ N∗ .                  (3.34)
+                                                                           ε2
+
+        As Re(ξnε (ω)) ⩾ 0 and Im(ξnε (ω)) ⩽ 0, Tε,δ has the important properties
+
+                           Re Tε,δ ϕ; ϕΣε,δ ⩾ 0                 and       Im Tε,δ ϕ; ϕΣε,δ ⩽ 0                            (3.35)
+
+                                                                                                         1                1
+        where we use the notation ·, ·Γ for the duality pairing between H − 2 (Γ) and H 2 (Γ).
+   (ii) The operator TA ∈ L(H 1/2 (ΓA ); H −1/2 (ΓA )) is constructed such that the condition
+
+                                                    ∂u
+                                                       + TA u = 0,             on ΓA                                          (3.36)
+                                                    ∂n
+        is a transparent (or exact) boundary condition for any outgoing solution u of the Helmholtz equation
+        in the half-space ΩH . Once again, this operator is explicitly constructed, in diagonal form, by using
+        the separation of variables in polar coordinates for the expression of such solutions. We refer the reader
+        to [9] for the analytic expression and only emphasize the important properties
+
+                              Re TA ϕ; ϕΓA ⩾ 0                  and       Im TA ϕ; ϕΓA ⩽ 0.                               (3.37)
+
+The error analysis. It is easy to show that the boundary value problem (3.30) is equivalent to the following
+variational problem
+
+                      Find uε ∈ H 1 (Ωbε ) such that: abε (uε , v) =                        f v,       ∀v ∈ H 1 (Ωbε )        (3.38)
+                                                                                      Ωbε
+
+
+where abε : H 1 (Ωbε ) × H 1 (Ωbε ) −→ C is the bilinear form given by
+                                                                    
+                     abε (u; v) =                ∇u ∇v − ω 2 u v          + Tε,δ u, vΣε,δ + TA u, vΓA .                   (3.39)
+                                       Ωbε
+
+Now, we associate an operator equation to this variational formulation
+
+                                    Find uε ∈ H 1 (Ωbε ) such that                 Aεb uε = Lεb ,                             (3.40)
+             
+where Aεb ∈ L H 1 (Ωbε ) is the continuous operator associated to abε (·, ·) via Riesz theorem
+
+                                 (Aεb u, v)H 1 (Ωbε ) = abε (u, v),           ∀(u, v) ∈ H 1 (Ωbε )2 ,                         (3.41)
+206                                               P. JOLY AND S. TORDEUX
+
+
+and the vector Lεb ∈ H 1 (Ωbε ) is deﬁned via Riesz theorem
+
+                                     (Lεb , v)H 1 (Ωbε ) =          f v,   ∀v ∈ H 1 (Ωbε ).                             (3.42)
+                                                              Ωbε
+
+
+From the well-posedness of (1.5), which is equivalent to (3.30), we deduce that Aεb is an isomorphism in H 1 (Ωbε ).
+Subtracting Aεb u  εn to the two members of equation, we get the following equation for the error we wish to
+estimate
+                                         Aεb (
+                                              uεn − uε ) = Aεb uεn − Lεb .                                (3.43)
+Therefore, the error analysis relies on two fundamental results which will be proven in the next two sections
+     (i) a stability result (Lem. 3.4) which provides an upper bound for the norm of the solution opera-
+         tor (Aεb )−1
+Lemma 3.4 (stability). There exists a positive constant C = C(ω, A, δ) (independent of ε) such that
+                                               ε −1 
+                                               Ab                       ⩽ C;                                         (3.44)
+                                                          1  L H (Ωbε )
+
+
+      (ii) a consistency estimate (Lem. 3.5) which provides an estimate of the residue Aεb u
+                                                                                           εn − Lεb
+Lemma 3.5 (consistency). For any n > 0 and m > 0, there exists a constant Cn,m = Cn,m (ω, R, δ, f )
+(independent of ε) such that
+         ⎧                                    
+         ⎪
+         ⎪
+             ε ε
+            A u
+                           
+                          ε                       ωε n      ωηH  32   ωηH n+1  ε n+1 
+         ⎪
+         ⎪       
+                b n  −  L b H 1 (Ωbε ) ⩽ Cn,m  log         log                      +
+         ⎨                                          2              2             2        ηH
+                                                                                                    (3.45)
+         ⎪
+         ⎪                                           ωε   n  √ε    ωη n+1  ε m 
+         ⎪
+         ⎪                                                                        S
+         ⎩                               + Cn,m  log                                  +         .
+                                                        2         ηS (ε)          2        ηS
+
+Finally, the proof of Theorem 3.2 follows from the inequality (deduced from (3.43))
+                                                                                      
+                                                     −1                       
+                        uεn − uε H 1 (Ωbε ) ⩽  Aεb
+                                                      
+                                                            1 b
+                                                                      εn − Lεb H 1 (Ωb ) .
+                                                                 Aεb u                                                 (3.46)
+                                                              L H (Ωε )                                ε
+
+
+
+3.4. The stability result: proof of the Lemma 3.4
+   We make a proof by contradiction. If (Aεb )−1 is not bounded independently of ε, then for ε tending to zero,
+there exists a family of functions {uε } parametrized by ε such that
+
+                            uε H 1 (Ωbε ) = 1    and       Aεb uε H 1 (Ωbε ) → 0      for ε → 0.                    (3.47)
+
+Next, we decompose the proof into three steps.
+
+Step 1. We ﬁrst show that uε does converge to zero weakly in H 1 (ΩA
+                                                                   H ) so that, by compactness
+
+                                                  lim uε L2 (ΩA
+                                                                H)
+                                                                   = 0.                                                 (3.48)
+                                                  ε→0
+
+Indeed, as ΩA    b
+            H ⊂ Ωε , one has
+                                              uε H 1 (ΩA
+                                                         H)
+                                                            ⩽ uε H 1 (Ωbε ) .                                         (3.49)
+                                ε                                                   1
+Hence, one can extract from u a family which converges weakly in H                      (ΩA           1  A
+                                                                                          H ) to u ∈ H (ΩH ). Let us introduce
+                              1
+the space of test functions H00 (ΩA
+                                  H ) deﬁned by
+
+                          1
+                                                                                         
+                        H00 (ΩA
+                              H) =     v ∈ H 1 (ΩA
+                                                 H ) / ∃ ε0 (v) > 0, v(x) = 0 for |x| < ε0 .                            (3.50)
+                                           MATCHING OF ASYMPTOTIC EXPANSIONS II                                              207
+
+             1
+For all v ∈ H00 (ΩR
+                  H ) and for ε < ε0 (v), one has (use (3.39), (3.41) and the property of v)
+
+                                                                            
+                         (Aεb uε ; v)H 1 (Ωbε ) =           ∇uε ∇v − ω 2 uε v + TA uε , vΓA .                            (3.51)
+                                                      ΩA
+                                                       H
+
+
+
+When ε tends to 0, this leads to
+                                                      
+                                   ∇u ∇v − ω 2 u v         + TA u, vΓA = 0,                          1
+                                                                                                 ∀v ∈ H00 (ΩA
+                                                                                                            H ).           (3.52)
+                          ΩA
+                           H
+
+
+                     1
+Thus, by density of H00 (ΩA       1  A
+                          H ) in H (ΩH ), see [22], u solves the variational problem
+
+                                                          
+                                       ∇u ∇v − ω 2 u v         + TA u, vΓA = 0,               ∀v ∈ H 1 (ΩA
+                                                                                                           H ).            (3.53)
+                           ΩA
+                            H
+
+
+
+This means that u is the restriction to ΩA
+                                         H of the outgoing solution, still denoted u for simplicity, of the boundary
+value problem in the domain ΩH :
+                                           ⎧       2
+                                           ⎨ ∆u + ω u = 0,                              in ΩH ,
+                                                                                                                           (3.54)
+                                           ⎩ ∂u = 0,                                    on ∂ΩH .
+                                             ∂n
+
+This problem only admits the trivial solution as outgoing solution. Hence u ≡ 0.
+
+Step 2. In Ωε,δ
+            S , we prove that
+                                                      lim uε L2 (Ωε,δ ) = 0.                                             (3.55)
+                                                     ε→0                S
+
+The proof is based on the orthogonal decomposition
+
+                                                    uε = Pε uε + (uε − Pε uε )                                             (3.56)
+
+where Pε is the orthogonal projector in L2 onto y-independent functions
+
+                                                                                      ε/2
+                                                                              1
+                                   ∀v ∈ H 1 ,   Pε v(x, y) = Pε v(x) =                       v(x, y  ) dy  .             (3.57)
+                                                                              ε       −ε/2
+
+
+Using for instance the expansion on the basis wnε (see (3.32)), one easily proves the inequality
+                                                                                    ε
+                           ∀v ∈ H 1 (Ωε,δ
+                                      S ),          v − Pε vL2 (Ωε,δ ) ≤ √             uε H 1 (Ωε,δ ) .                (3.58)
+                                                                        S         1 + π2            S
+
+
+
+Using Pythagoras theorem and (3.58), we have
+
+                 uε 2L2 (Ωε,δ ) = uε − Pε uε 2L2 (Ωε,δ ) + Pε uε 2L2 (Ωε,δ ) ≤ Pε uε 2L2 (Ωε,δ ) + C ε2 .          (3.59)
+                           S                               S                      S                              S
+
+
+
+On the other hand, we remark that
+
+                                                                                                     ε/2
+                                                                                      1
+                    Pε uε 2L2 (Ωε,δ ) = U ε 2L2 (0,δ) ,      with       U ε (x) = √                    uε (x, y) dy.   (3.60)
+                                       S                                               ε           −ε/2
+208                                                      P. JOLY AND S. TORDEUX
+
+
+Therefore, to prove (3.55), one has just to show that
+
+                                                         lim U ε L2 (0,δ) = 0.                                      (3.61)
+                                                         ε→0
+
+Since Pε is a projection, we get
+
+                U ε H 1 (Ωε,δ ) ⩽ Pε uε H 1 (Ωε,δ ) ⩽ uε L2 (Ωε,δ ) ⩽ uε H 1 (Ωε,δ ) ⩽ uε H 1 (Ωbε ) = 1.   (3.62)
+                           S                         S                   S                S
+
+
+Moreover, since ∂/∂x and Pε commute, we have
+                     dU ε          ∂uε           ∂uε 
+                                                     
+                           2    = Pε    2 ε,δ ⩽             ⩽ uε H 1 (Ωbε ) = 1.                              (3.63)
+                       dx L (0,δ)       ∂x L (ΩS )    ∂x L2 (Ωε,δ
+                                                              S )
+
+
+By (3.62) and (3.63), U ε is bounded in H 1 (0, δ). We can extract from U ε a subsequence with ε → 0 which
+weakly converges to U in H 1 (0, δ) for ε → 0. We prove below that
+                                     ⎧ 2
+                                     ⎪
+                                     ⎪   d U
+                                     ⎨        + ω 2 U = 0,       in ]0, δ[,
+                                         dx2                                                         (3.64)
+                                     ⎪
+                                     ⎪   dU
+                                     ⎩      (δ) − iω U (δ) = 0,
+                                         dx
+
+                                          U (0) = 0.                                                       (3.65)
+As the system (3.64), (3.65) only admits the trivial solution, we conclude that U ≡ 0. Thus, U ε does weakly
+converge to 0 in H 1 (0, δ), and strongly in L2 (0, δ) by compactness. This proves (3.61) and thus (3.55).
+   To show (3.64), let V = {ϕ ∈ H 1 (0, δ) / ϕ(0) = 0}. If ϕ ∈ V, its extension by 0 for x ≤ 0, that we denote ϕ,
+                                                                                                               
+belongs to H 1 (−∞, δ), so that the test function v deﬁned in Ωbε by
+
+                                                                       1
+                                           v ε (x, y) = ϕ(x)
+                                                            w0ε (y) = √ ϕ(x)
+                                                                                                                     (3.66)
+                                                                        ε
+
+belongs to H 1 (Ωbε ). Moreover, v ε is bounded independently of ε
+
+                                                    v ε 2H 1 (Ωbε ) = ϕ2H 1 (0,δ) .                               (3.67)
+
+By deﬁnition of Aεb , one has
+
+                 ε ε ε                        δ
+                                                   dU ε     dϕ
+                 Ab u ; v H 1 (Ωb ) =                   (x)    (x) − ω 2 U ε (x) ϕ(x) dx − i ω U ε (δ) ϕ(δ).          (3.68)
+                                  ε
+                                           0        dx      dx
+
+By Cauchy-Schwarz inequality, we have
+                     ε ε ε                                 
+                     Ab u ; v H 1 (Ωb ) ⩽ Aεb uε H 1 (Ωb ) v ε H 1 (Ωb ) → 0                (ε → 0),              (3.69)
+                                           ε                         ε               ε
+
+
+thanks to (3.47), and (3.67). By weak convergence of U ε in H 1 (0, δ), taking the limit of (3.68) when ε goes
+to 0, we get
+                        δ
+                          dU     dϕ
+                             (x)    (x) − ω 2 U (x) ϕ(x) dx − i ω U (δ) ϕ(δ) = 0, ∀ϕ ∈ V.               (3.70)
+                      0   dx     dx
+This leads to (3.64).
+   To prove (3.65), we remark that, by weak convergence of U ε in H 1 (0, δ), we have
+
+                                                         U (0) = lim U ε (0).                                         (3.71)
+                                                                    ε→0
+                                           MATCHING OF ASYMPTOTIC EXPANSIONS II                                                        209
+
+By deﬁnition of U ε , we have
+                                                                        ε/2
+                                                        1
+                                              U ε (0) = √                     uε (0, y) dy =: (uε )ε0 .                              (3.72)
+                                                         ε           −ε/2
+
+In [9], Lemma 4.1, we proved that (with C independent of ε)
+                                                                     
+                                                    |(uε )ε0 | ⩽ C    ε | log ε| uε H 1 (ΩA
+                                                                                            H)
+                                                                                               .                                     (3.73)
+
+Thanks to (3.47), we deduce (3.65) from (3.71) and (3.73).
+
+Step 3. To get a contradiction, we compute (Aεb uε ; uε )H 1 (Ωbε )
+                                                                      
+              (Aεb uε ; uε )H 1 (Ωbε ) =                 ∇uε 2 − ω 2 uε 2 + TA uε , uε              + Tε,δ uε ; uε Σε,δ, .   (3.74)
+                                                                                                    ΓA
+                                                  Ωbε
+
+
+Due to properties (3.35) and (3.37) of TA and Tε,δ , taking the real value of (3.74), one has
+
+                                           ε 2                         ε 2                           
+                                          ∇u  ⩽ ω 2                   u  + Re (Aε uε , uε )H 1 (Ωb ) .                         (3.75)
+                                                                                            b              ε
+                                    Ωbε                           Ωbε
+
+
+It follows from Cauchy-Schwarz inequality and from (3.47)
+                                                        
+                              Re (Aε uε , uε )H 1 (Ωb )  ⩽ Aε uε H 1 (Ωb ) uε H 1 (Ωb ) −→ 0.                                  (3.76)
+                                          b                   ε               b         ε             ε   ε→0
+
+
+Moreover, (3.48) and (3.55) imply lim uε L2 (Ωbε ) = 0. Hence, from (3.75), we deduce that
+                                              ε→0
+
+
+                                  lim ∇uε L2 (Ωbε ) = 0                     =⇒      lim uε H 1 (Ωbε ) = 0.                       (3.77)
+                                  ε→0                                                ε→0
+
+
+This contradicts (3.47).                                                                                                                 
+
+3.5. The consistency result: proof of Lemma 3.5
+3.5.1. Matching error between far-field and near-field
+  We denote by Enε , the matching error of order n between the far-ﬁeld and the near-ﬁeld, namely the function
+deﬁned in the domain                                                     
+                                   ε                  
+                                 CH   = (r, θ) ∈ ΩH  ηH (ε) ⩽ r ⩽ 2ηH (ε)                              (3.78)
+by
+                                                               Enε = uεN,n − uεH,n .                                                 (3.79)
+Using polar coordinates, we have
+
+                               i 
+                                   ωε i                     ωε k k  r     ωε i      ωε k k
+                             n 
+                                                                               n  i
+              Enε (r, θ) =                                log      Ui     ,θ −            log      ui (r, θ).                        (3.80)
+                             i=0 k=0
+                                              2               2         ε      i=0
+                                                                                     2        2
+                                                                                            k=0
+
+As its name suggests, the function Enε measures the lack of matching between the truncated near-ﬁeld expan-
+sion Unε and the truncated far-ﬁeld expansion uεn . In fact by construction of the matching condition, see [10],
+the non truncated expansion corresponding to n = +∞ matched up to o(ε∞ ). The fact that uεn and Unε fails to
+match is due to the truncation.
+210                                                     P. JOLY AND S. TORDEUX
+
+
+                                        y                                               ηH /ε Y
+                                                                             2ηH /ε
+                                   ηH
+                                  2ηH
+                                                         x                                                         X
+
+
+
+
+                        Figure 8. The intermediate zone between far-ﬁeld and near-ﬁeld.
+
+  As it will be proved in Lemma 3.6, this quantity is small in the transition zone, see Figure 8,
+                                                                                   η         ηH (ε) 
+                                                                                     H
+                      (r, θ) ∈ [ηH (ε), 2ηH (ε)] × [0; π]        ⇐⇒     (ρ, θ) ∈         ;2            × [0; π],       (3.81)
+                                                                                     ε          ε
+which tends to zero in the physical coordinates and to inﬁnity in the near-ﬁeld coordinates, see (3.12).
+Lemma 3.6. For any n ∈ N, there exist a real C(ω, n, f ) and ε0 > 0 such that, for ε < ε0 ,
+                 ⎧                             
+                 ⎪  ε                               ωε n    ωηH   ε n+1    ωη n+1 
+                                                                                          H
+                 ⎨ En L∞ (C ε )
+                 ⎪
+                                   H
+                                             ⩽ C  log
+                                                       2
+                                                             log
+                                                                    2
+                                                                        
+                                                                            ηH
+                                                                                    +
+                                                                                         2
+                                                                                                 ,
+                                                                                                                      (3.82)
+                 ⎪
+                 ⎪      
+                 ⎩ ∇Enε  ∞                          ωε n    ωηH  1  ε n+1      ωη n+1 
+                                                                                              H
+                              L     ε )
+                                  (CH
+                                             ⩽ C  log       log                    +             .
+                                                       2            2     ηH    ηH           2
+
+Proof. Here, we prove the estimate of the ﬁrst line of (3.82). The same technique can be applied to the second
+line.
+   In what follows, we will skip the question of convergence of the series. The details, can be found in [22].
+   Let n be a ﬁxed integer and consider (i, k) ∈ J with i ⩽ n. Let us recall that
+                                                                                           
+                           uki (r, θ) =     L0p (uki ) yp,l ( ωr
+                                                              2  , θ) + L1 k
+                                                                          (u
+                                                                         p i ) jp,l ( ωr
+                                                                                      2  , θ)  ,           (3.83)
+                                                 p,l
+
+
+                                           +∞ 
+                                              +∞
+where by convention           denotes             .
+                        p,l                 p=0 l=0
+   In the transition zone, the argument r is supposed to be small. We are going to separate in the series above
+the terms that decay faster than rM . To do this, we observe that
+                              
+                                 jp,l (z) ⩽ Cp,l z M+1 ,        if p + l ⩾ M + 1,
+                                                                                                          (3.84)
+                                                   M+1
+                                 yp,l (z) ⩽ Cp,l z       log z, if − p + l ⩾ M + 1.
+
+Thus, we write
+        ⎧                                                   ωr                                      ωr  
+        ⎪ ui (r, θ)
+        ⎪  k
+                       =                     L0p (uki ) yp,l     ,θ     +                 L1p (uki ) jp,l     ,θ
+        ⎪
+        ⎨                                                      2                                            2
+                              l−p⩽M                                          p+l⩽M
+
+        ⎪                                                      ωr                                   ωr       (3.85)
+        ⎪
+        ⎪                     +                 L0p (uki ) yp,l     ,θ   +                L1p (uki ) jp,l     ,θ .
+        ⎩                                                         2                                         2
+                                  l−p⩾M+1                                    p+l⩾M+1
+                                          MATCHING OF ASYMPTOTIC EXPANSIONS II                                              211
+
+Each term of the series in the second line of (3.85) is bounded by Cp,l (ωr/2)M+1 log(ωr/2). Checking care-
+fully the convergence of these series — we omit this tedious detail — one proves that they are bounded by
+C(ωr/2)M+1 log(ωr/2).
+   Next, we choose M = n − i, so that
+                                                ωr                        ωr 
+              uki (r, θ) =       L0p (uki ) yp,l     ,θ +       L1p (uki ) jp,l ( , θ) + δuki (r, θ) (3.86)
+                                                   2                             2
+                            l−p⩽n−i                                     p+l⩽n−i
+
+where                                         n−i+1       ωη 
+                         k       
+                        δu (r, θ) ⩽ C ωηH           
+                                                       log
+                                                                H 
+                                                                  , ∀r ⩽ 2ηH (ε).                                       (3.87)
+                           i
+                                            2                  2
+On the other hand, we have (this is nothing but the matching condition (2.27))
+                                                          2 0 k−1                                               
+                 Uik (ρ, θ) =             L1p (uki−p−l ) +     Lp (ui−p−l ) jp,l (ρ, θ) + L0p (uki+p−l ) yp,l (ρ, θ) .   (3.88)
+                                                             π
+                                 p,l
+
+
+In the expression (3.79) the argument ρ is equal to rε which is large in the transition zone. That is why in the
+sum (3.88) we separate the terms that decay faster than ρ−M from the others. The only terms of this type are
+provided by the yp,l for l − p ⩽ − M − 1. Indeed
+
+                                         yp,l (z, θ) ⩽ C z −M−1          for l − p ⩽ − M − 1.                            (3.89)
+
+As a consequence if we write
+     ⎧                                                 
+     ⎪    k                   0 k                               1 k         2 0 k−1               
+     ⎪
+     ⎪ iU   (ρ, θ) =         L (u        ) y p,l (ρ, θ) +      L (u     ) +  L (u     ) jp,l (ρ, θ)
+     ⎪
+     ⎨
+                              p i+p−l                           p i−p−l
+                                                                            π p i−p−l
+                      l−p⩾−M                               p,l
+
+     ⎪                                                                                                                (3.90)
+     ⎪
+     ⎪                           L0p (uki+p−l ) yp,l (ρ, θ) ,
+     ⎪
+     ⎩
+                      +
+                            l−p⩽−M−1
+
+
+the term in the second line (once again convergence details has to be checked) is bounded by C ρ−M−1 . Next
+we choose M = n − i so that we can write
+   ⎧                                              r                                   
+   ⎪   k r                                                                      2                    r 
+   ⎪
+   ⎨ Ui ( , θ) =               L0p (uki+p−l ) yp,l     ,θ +     L1p (uki−p−l ) + L0p (uk−1
+                                                                                       i−p−l ) jp,l ( , θ)
+          ε                                          ε                          π                    ε
+                    l−p⩾−n+i                                p,l                                            (3.91)
+   ⎪
+   ⎪
+   ⎩                      k r
+                    + δU ( , θ),
+                             i   ε
+
+where                                               n−i+1
+                                       
+                               k r                  ε
+                              δUi     ,θ  ⩽ C                                      for r ⩾ ηH (ε).                     (3.92)
+                                     ε               ηH
+Next, we substitute (3.86) and (3.91) in (3.79) to obtain2
+
+                                                   Enε (r, θ) = Sεn (r, θ) + Rεn (r, θ)                                  (3.93)
+
+with
+                                                i 
+                                                    ωε i               ωε            r                   
+                                              n 
+                                              
+                           Rεn (r, θ) =                         logk              δUik        , θ − δuki (r, θ) ,        (3.94)
+                                              i=0 k=0
+                                                         2               2                ε
+
+   2A tedious study of the series Aε , Bε , Cε , and Dε shows that Sε only contains a ﬁnite number of nonvanishing terms. Hence,
+                                     n    n    n        n                n
+the following algebraic transforms are allowed without convergence consideration.
+212                                                   P. JOLY AND S. TORDEUX
+
+      ⎧ ε
+      ⎪
+      ⎪ Sn (r, θ) = Aεn (r, θ) + Bεn (r, θ) − Cεn (r, θ) − Dεn (r, θ),      with
+      ⎪
+      ⎪
+      ⎪
+      ⎪
+      ⎪                    i 
+                                ωε i        ωε k   0 k                         r  
+      ⎪              n 
+      ⎪
+      ⎪   ε
+      ⎪ A
+      ⎪ n   (r, θ) =                      log                L  (u
+                                                               p i+p−l     ) y p,l     ,θ     ,
+      ⎪
+      ⎪                          2             2                                     ε
+      ⎪
+      ⎪              i=0 k=0                        l−p⩾i−n
+      ⎪
+      ⎪                    i 
+                                ωε i        ωε k   1 k                                         r  
+                     n 
+      ⎪
+      ⎨ ε                                                                    2
+        Bn (r, θ) =                       log             Lp (ui−p−l ) + L0p (uk−1    i−p−l )   jp,l     ,θ  ,
+                                 2             2                             π                         ε         (3.95)
+      ⎪
+      ⎪              i=0 k=0                         p,l
+      ⎪
+      ⎪                    i 
+                                ωε i        ωε k   0 k                   ωr  
+                     n 
+      ⎪
+      ⎪
+      ⎪
+      ⎪ Cε
+            (r, θ) =                      log                L  (u  )  y           ,θ     ,
+      ⎪
+      ⎪  n
+                                 2            2                p i       p,l
+                                                                                2
+      ⎪
+      ⎪              i=0 k=0                        l−p⩽n−i
+      ⎪
+      ⎪                    i 
+      ⎪                         ωε i        ωε k   1 k                   ωr  
+                     n 
+      ⎪
+      ⎪
+      ⎪
+      ⎪ D ε
+            (r, θ) =                      log                L  (u   ) jp,l        ,θ     .
+      ⎩ n                        2             2               p i
+                                                                                2
+                     i=0     k=0                            p+l⩽n−i
+
+It follows from (3.87) and (3.92) that for ηH ⩽ r ⩽ 2ηH
+
+                                      ωε i      ωε k   ωηH n−i+1      ωηH 
+                              n i                                                      ε n−i+1 
+               ε       
+              Rn (r, θ) ⩽ C                 log                        log       +             .           (3.96)
+                              i=0
+                                      2            2           2                 2        ηH
+                                      k=0
+
+
+Since 1 ⩽ log ωη2H and ωε ωηH
+                       2 ⩽ 2 , we have
+
+      ⎧
+                                         ωηH i      ωε k     ωηH    ωηH n−i+1
+                              n  i                                                             ε n−i+1 
+      ⎪
+      ⎪  ε       
+      ⎪
+      ⎪ Rn (r, θ)   ⩽     C                     log       log                          +
+      ⎪
+      ⎪                                   2            2              2         2                 ηH
+      ⎪
+      ⎪                       i=0 k=0
+      ⎪
+      ⎨                                                                            
+                                                                                     ωηH i ε n−i+1 
+                                                                                             
+                               n
+                                i
+                                            ωε k      ωηH         ωηH n+1
+                      ⩽     C          log      log                         +                                (3.97)
+      ⎪
+      ⎪                                     2            2            2                2       ηH
+      ⎪
+      ⎪                       i=0 k=0
+      ⎪
+      ⎪                        n
+                                i                                                 
+      ⎪
+      ⎪                                     ωε k      ωηH         ωηH n+1          ε n+1
+      ⎪
+      ⎩               ⩽     C          log      log                         +               ,
+                              i=0
+                                            2            2            2              ηH
+                                      k=0
+
+                       ωη i  ε n−i+1              ωη n+1             ε n+1
+                            H                            H
+where we have used                               ⩽                    +              .
+                          2       ηH                    2                  ηH
+  Finally, with | log ωε
+                      2  |k
+                            ⩽ | log ωε n
+                                    2 | , we get
+
+                            ε                                  n  ωη n+1    ε n+1 
+                           Rn (r, θ) ⩽ C  log ωηH   log ωε        H
+                                                                                  +           .                  (3.98)
+                                                   2            2          2         ηH
+
+To conclude the proof, it suﬃces to check that Sεn vanishes identically. This is due to the fact that Sεn is composed
+of terms that cancel each others thanks to the matching conditions. The veriﬁcation of this is essentially a matter
+of transforming and manipulating (3.95) deﬁning Aεn , Bεn , Cεn , and Dεn . There is not a unique way to do it but
+we present below the one which appear to us as the simplest.
+                                           i                         +∞
+                                                                      
+   The ﬁrst observation is that in (3.95),     can be replaced by          .
+                                                k=0                             k=−∞
+  For the sums Cεn and Dεn this is simply a consequence of the convention (2.17), uki ≡ 0 for all (i, k) ∈
+                                                                                                         / J.
+  For Aεn this follows from the property (2.30), namely L0p (uki ) = 0 for i − k ⩽ p. Indeed,
+                      
+                          if k < 0,    L0p (uki+p−l ) = 0 by (2.17)
+                                                                                                                 (3.99)
+                          if k > i,    L0p (uki+p−l ) = 0 since (i + p − l) − k = p − l + (i − k) ⩽ p.
+                                       MATCHING OF ASYMPTOTIC EXPANSIONS II                                          213
+
+Finally for the sum Bεn , the same argument works. The details are left to the reader. Therefore we can write
+        ⎧
+        ⎪
+        ⎪
+                        +∞ 
+                            n      ωε i         ωε k 0 k               r  
+        ⎪   ε
+        ⎪ An (r, θ) =                             log       Lp (ui+p−l ) yp,l     ,θ ,
+        ⎪
+        ⎪                                                                      ε
+        ⎪
+        ⎪              k=−∞ i=0 l−p⩾i−n
+                                           2           2
+        ⎪
+        ⎪
+        ⎪
+        ⎪                    n  
+        ⎪                             ωε i      ωε k  1 k            2 0 k−1             r  
+                        +∞ 
+                        
+        ⎪
+        ⎪
+        ⎪ Bεn (r, θ) =
+        ⎪                                     log        L  (u       ) +   L  (u       ) jp,l    ,θ ,
+        ⎪
+        ⎨                              2          2       p    i−p−l
+                                                                         π  p    i−p−l
+                                                                                               ε
+                       k=−∞ i=0      l,p
+                                                                                                                  (3.100)
+        ⎪
+        ⎪               +∞ 
+                            n      ωε i      ωε k 0 k            ωr  
+        ⎪
+        ⎪  ε
+        ⎪
+        ⎪ Cn  (r, θ) =                         log      L (u
+                                                         p i   ) y p,l     ,θ ,
+        ⎪
+        ⎪                               2          2                     2
+        ⎪
+        ⎪              k=−∞ i=0 l−p⩽n−i
+        ⎪
+        ⎪
+        ⎪                           ωε i 
+        ⎪                                          ωε k 1 k            ωr  
+                        +∞ 
+                            n
+        ⎪
+        ⎪   ε
+        ⎪
+        ⎪ D   (r, θ) =                         log      Lp (ui ) jp,l      ,θ .
+        ⎩   n
+                                        2           2                    2
+                       k=−∞ i=0 l+p⩽n−i
+
+
+To conclude, we simply has to transform the expression Aεn and Dεn by using a change of index of summation
+and the properties of jp,l and yp,l .
+Transformation of Dεn . We observe that
+                                                                                     
+                                                                         
+                   (i, p, l) ∈ N3  i ⩽ n, p + l ⩽ n − i = (i, p, l) ∈ N3  i + p + l ⩽ n                         (3.101)
+
+so that
+                                       +∞
+                                                  ωε i 
+                                               n−l−p                              ωε k 1 k           ωr  
+                      Dεn (r, θ) =                                           log        Lp (ui ) jp,l     ,θ .    (3.102)
+                                                     i=0
+                                                                   2               2                    2
+                                      k=−∞ l+p⩽n
+The function jp,l , given by (2.5), is homogeneous of degree p + l
+
+                                            jp,l (ωr/2, θ) = (ωε/2)p+l jp,l (r/ε, θ).                             (3.103)
+
+
+                                      +∞
+                                                 ωε i+p+l 
+                                              n−l−p                                 ωε k 1 k          r 
+                    Dεn (r, θ) =                                               log        Lp (ui ) jp,l    ,θ .   (3.104)
+                                                   i=0
+                                                               2                     2                   ε
+                                    k=−∞ l+p⩽n
+Using the change of index i + p + l → i, we get
+                                                   n 
+                                                        ωε i                 ωε k 1 k              r  
+                                      +∞
+                                                 
+                     Dεn (r, θ) =                                       log         Lp (ui−p−l ) jp,l    ,θ .     (3.105)
+                                                               2               2                       ε
+                                     k=−∞ l+p⩽n i=l+p
+
+
+Since                                                                                       
+                                                                              
+                    (i, p, l) ∈ N3  p + l ⩽ n, l + p ⩽ i ⩽ n = (i, p, l) ∈ N3  i ⩽ n, l + p ⩽ i ,               (3.106)
+we have
+                                          n  
+                                                 ωε i                       ωε k 1 k              r  
+                                       +∞ 
+                                       
+                      Dεn (r, θ) =                                      log        Lp (ui−p−l ) jp,l    ,θ        (3.107)
+                                                               2              2                       ε
+                                      k=−∞ i=0 l+p⩽i
+
+which we can rewrite, since uki−p−l ≡ 0 for p + l > i, as
+
+                                              n  
+                                                     ωε i                  ωε k 1 k              r  
+                                           +∞ 
+                                           
+                       Dεn (r, θ) =                                    log        Lp (ui−p−l ) jp,l    ,θ .       (3.108)
+                                                           2                 2                       ε
+                                      k=−∞ i=0 l,p
+214                                                         P. JOLY AND S. TORDEUX
+
+
+Computation of Aεn . Since yp,l is given by (2.5), we obtain
+                              r                ωε p−l           ωr               2      ωε           r 
+                       yp,l        ,θ       =               yp,l          ,θ       −     log        jp,−2p+l    ,θ .                (3.109)
+                               ε                  2                  2                 π       2              ε
+
+Hence, Aεn can be transformed to
+       ⎧                                                ωε i+p−l 
+                                                          ωε k 0 k               ωr  
+                              +∞ 
+                                n              
+       ⎪
+       ⎪
+       ⎪
+       ⎪ Aε (r, θ)   =                                         Lp (ui+p−l ) yp,l
+                                                                               log   ,θ
+       ⎨ n                                 2              2                        2
+                          k=−∞ i=0 p−l⩽n−i
+                                                                                                                                    (3.110)
+       ⎪
+       ⎪
+                               n
+                            2  
+                                   +∞      ωε i      ωε k+1 0 k                   r  
+       ⎪
+       ⎪                  −                           log         Lp (ui+p−l ) jp,−2p+l    ,θ .
+       ⎩                    π i=0             2            2                             ε
+                                            k=−∞ p−l⩽n−i
+
+
+Rewriting the second sum, we get
+  ⎧
+  ⎪
+  ⎪
+                     n
+                      +∞
+                                                 ωε i+p−l                ωε k 0 k                ωr  
+  ⎪
+  ⎪ Aε (r, θ)    =                                                    log            Lp (ui+p−l ) yp,l      ,θ
+  ⎪
+  ⎨ n                                                  2                       2                         2
+                      i=0 k=−∞ p−l⩽n−i
+                                   +∞                                          ωε i      ωε k+1 0 k                      r  
+                           n  +∞ 
+                                                             
+  ⎪
+  ⎪                      2
+  ⎪
+  ⎪                  −                                                                    log           Lp (ui+p−l ) jp,−2p+l     ,θ   .
+  ⎪
+  ⎩                      π i=0                                                     2          2                                 ε
+                                   k=−∞ p=0           l⩾max(0,p−(n−i))
+                                                                                                          (3.111)
+Since for all l such that max(0, p − (n − i)) ⩽ l < 2p, jp,l−2p ≡ 0, one can restrict the last sum of the second
+line to the l ⩾ 2p
+       ⎧                                                 ωε i+p−l 
+                                                      ωε k 0 k               ωr  
+                                n
+                              +∞               
+       ⎪
+       ⎪
+       ⎪
+       ⎪ Aε (r, θ)    =                                    Lp (ui+p−l ) yp,l     ,θ
+                                                                               log
+       ⎨ n                                   2         2                       2
+                           k=−∞ i=0 p−l⩽n−i
+                                                                                                                                    (3.112)
+                             2      ωε i      ωε k+1 0 k                  r  
+                               +∞     n +∞
+       ⎪
+       ⎪
+       ⎪
+       ⎪                   −                      log        Lp (ui+p−l ) jp,−2p+l    ,θ .
+       ⎩                     π                 2      2                             ε
+                                     i=0 p=0
+                                   k=−∞                l⩾2p
+
+
+Applying the change of index of summation
+      • i + p − l → i in the ﬁrst sum
+      • k + 1 → k, −2p + l → l in the second sum
+Aεn can be expressed as
+                 ⎧                                                    ωε i 
+                                                                     ωε k 0 k           ωr  
+                                                  n
+                                                +∞         
+                 ⎪
+                 ⎪
+                 ⎪
+                 ⎪ Aε (r, θ)        =                                     Lp (ui ) yp,llog   ,θ
+                 ⎨ n                                         2        2                   2
+                                            k=−∞ i=0 l−p⩽n−i
+                                                                                                                                    (3.113)
+                                              2     ωε i      ωε k 0 k−1            r  
+                                                +∞     n
+                 ⎪
+                 ⎪
+                 ⎪
+                 ⎪                          −                    log      Lp (ui−p−l ) jp,l     ,θ .
+                 ⎩                            π              2       2                        ε
+                                                  k=−∞i=0      p,l
+
+
+Conclusion. Looking at the expression of Bεn (r, θ) and Cεn (r, θ) in (3.100), of Aεn (r, θ) in (3.113), and of Dεn (r, θ)
+in (3.108), the reader can check that
+
+                                                Aεn (r, θ) + Dεn (r, θ) = Bεn (r, θ) + Cεn (r, θ)                                   (3.114)
+
+and the proof is complete.                                                                                                                 
+                                         MATCHING OF ASYMPTOTIC EXPANSIONS II                                                      215
+
+                y                                                                        Y
+                                                                                                  2ηS (ε)/ε
+               2ηS (ε)
+                                            x                                                                           X
+               ηS (ε)
+                                                                                             ηS (ε)/ε
+
+
+                        Figure 9. The intermediate zone between slot-ﬁeld and near-ﬁeld.
+
+
+3.5.2. Matching error between the slot-field and the near-field
+   We denote by Enε the matching error between the slot-ﬁeld and the near-ﬁeld, i.e. the function deﬁned in
+the domain, see Figure 9,
+                                                                       
+                               CSε = (x, y) ∈ ΩεS | ηS (ε) ⩽ x ⩽ 2ηS (ε)                            (3.115)
+by
+                          i 
+                              ωε i                  ωε k k
+                                                                               i 
+                                                                                   ωε i      ωε k k
+                        n 
+                                                                          n 
+         Enε (x, y) =                           log        Ui (x/ε, y/ε) −                 log      Ui (x).                     (3.116)
+                         i=0 k=0
+                                     2                2                    i=0
+                                                                                   2           2
+                                                                                         k=0
+
+ As it will be shown in Lemma 3.7, this quantity is small in the intermediate region CSε which tends to zero in
+the physical coordinates and to inﬁnity in the near-ﬁeld coordinates (see (3.12)).
+Lemma 3.7. For any n and m in N, there exist a constant Cn,m = Cn,m (f, ω) ∈ R and ε0 > 0 satisfying, for
+all 0 < ε < ε0 :
+                    ⎧                                         
+                    ⎪                                          ωε n  ωηS n+1    ε m 
+                    ⎪   ε
+                    ⎨ En L∞ (CSε )             ⩽     Cn,m       log            +         ,
+                                                                 2       2           ηS
+                    ⎪                                           ωε n 1  ωηS n+1     ε m                                 (3.117)
+                    ⎪
+                    ⎩ ∇Enε L∞ (C ε )           ⩽      Cn,m log                      +          .
+                                           S
+                                                                   2   ηS     2          ηS
+
+Proof. The proof of this lemma is rather similar to the proof of Lemma 3.6. We only prove the ﬁrst line
+of (3.117), the second one is left to the reader.
+   Let (i, k) ∈ J with i ⩽ n.
+   Due to (2.21) and to Taylor expansion of exp (iωx), one has
+
+                                                                                +∞
+                                                                                                 (iωx)l
+                                       Uik (x) = Uik (0) exp iωx =                    Uik (0)            ·                      (3.118)
+                                                                                                    l!
+                                                                                l=0
+
+
+Truncating this series at order n − i, one gets
+
+                             n−i
+                                              (iωx)l                                                          ωx n−i+1
+                Uik (x) =           Uik (0)           + δUik (x),            with     |δUik (x)| ⩽ Cn                       .   (3.119)
+                                                 l!                                                             2
+                              l=0
+
+
+The near-ﬁeld Uik is expanded using (2.28)
+                                   ⎧                      i−k
+                                   ⎪
+                                   ⎨                                        (2iX)l
+                                         Uik (X, Y ) =             k
+                                                                  Ui−l (0)          + δUik (X, Y ),
+                                                                                l!                                              (3.120)
+                                   ⎪
+                                   ⎩                      l=0
+                                         with     |δUik (X, Y )|     ⩽ Cm X         −m
+                                                                                         ,       ∀m ∈ N.
+216                                                        P. JOLY AND S. TORDEUX
+
+
+Given                      ⎧ ε
+                           ⎪
+                           ⎪ Sn (x, y)       = Aεn (x, y) − Bεn (x, y),
+                           ⎪
+                           ⎪                         i 
+                                                           ωε i       ωε k  k           (2ix/ε)l 
+                                               n                            i−k
+                           ⎪
+                           ⎪
+                           ⎨ Aεn (x, y)      =                     log            Ui−l (0)             ,
+                                               i=0 k=0
+                                                           2            2                        l!                    (3.121)
+                                                                              l=0
+                           ⎪
+                           ⎪                         i 
+                                                           ωε i       ωε k  k          (iωx)l 
+                           ⎪                   n                            n−i
+                           ⎪
+                           ⎪  ε
+                           ⎪
+                           ⎩ Bn (x, y)       =                     log            Ui (0)             ,
+                                               i=0
+                                                           2            2                     l!
+                                                         k=0                         l=0
+the matching error Enε can be decomposed in
+                                            i 
+                                                ωε i               ωε k  k  x y            
+                                          n 
+                                          
+        Enε (x, y)   =   Sεn (x, y)   +                        log          δUi   ,    − δUik (x) ,   (x, y) ∈ CSε .   (3.122)
+                                          i=0 k=0
+                                                     2               2           ε ε
+
+In the intermediate zone CSε , the remainders are bounded as follows
+                                 ⎧        x y
+                                                  
+                                 ⎨ δUi,k       ,  ⩽ Cm ( ηεS )m , ∀m ∈ N,
+                                              ε ε                                                                      (3.123)
+                                 ⎩
+                                     |δUi,k (x)|    ⩽ Cn ( ωη2S )n−i+1 .
+
+Hence, one has similarly to (3.98)
+      ⎧
+                                                      ωε i      ωε k  ωηS n−i+1
+      ⎪                                      n i                                        ε m 
+      ⎪
+      ⎪
+      ⎨ |Enε (x, y)| ⩽ |Sεn (x, y)| + Cm,n                    log                     +
+                                                       2            2         2            ηS                          (3.124)
+      ⎪                                    i=0 k=0 
+                                                 ωε n  ωηS    n+1        ε  m 
+      ⎪
+      ⎪                                    
+      ⎩              ⩽ |Sεn (x, y)| + Cm,n  log                       +            .
+                                                 2         2                 ηS
+
+To conclude the proof, it suﬃces to show that Sεn is equal to zero. We show that Aεn = Bεn , see (3.121). Starting
+from Aεn , we get with two discreet Fubiny formulas for k and l (second line) and i and l (third line)
+                           ⎧                            i−k 
+                                                               ωε i         ωε k k        (2ix/ε)l 
+                                                    n 
+                                                     i 
+                           ⎪
+                           ⎪
+                           ⎪
+                           ⎪ Aεn (x, y)      =                               log    Ui−l (0)
+                           ⎪
+                           ⎪                                       2          2                 l!
+                           ⎪
+                           ⎪                        i=0 k=0 l=0
+                           ⎪
+                           ⎨                                i−l                           (iωx)l 
+                                                    n  i 
+                                                                   ωε i−l       ωε k k
+                                             =                              log       Ui−l (0)                         (3.125)
+                           ⎪
+                           ⎪                                       2             2                l!
+                           ⎪
+                           ⎪                        i=0 l=0 k=0
+                           ⎪                            ωε i−l 
+                           ⎪                                                    ωε k k        (iωx)l 
+                                                     n   n  i−l
+                           ⎪
+                           ⎪
+                           ⎪
+                           ⎩                 =                              log       Ui−l (0)          .
+                                                                   2             2                l!
+                                                    l=0 i=l k=0
+
+The change of index of summation i − l → i leads to
+                       ⎧                        i 
+                                                     ωε i      ωε k k       (iωx)l 
+                                       n n−l 
+                       ⎪
+                       ⎪
+                       ⎪ Aεn (x, y) =
+                       ⎪                                     log       U   (0)
+                       ⎪
+                       ⎪                             2           2       i
+                                                                                 l!
+                       ⎪
+                       ⎪               l=0 i=0 k=0
+                       ⎪
+                       ⎨                        i                         (iωx)l 
+                                       n n−i 
+                                                     ωε  i       ωε  k
+                                    =                        log       Uik (0)                                         (3.126)
+                       ⎪
+                       ⎪                             2           2               l!
+                       ⎪
+                       ⎪               i=0 l=0 k=0
+                       ⎪                   ωε i 
+                       ⎪                                         ωε k k       (iωx)l 
+                                        n    i n−i
+                       ⎪
+                       ⎪
+                       ⎪
+                       ⎩            =                        log       Ui (0)
+                                       i=0
+                                                     2           2               l!
+                                                           k=0 l=0
+
+  where we have used again two discreet Fubiny formulas. Comparing with (3.121), it follows
+
+                                                          Aεn (x, y) = Bεn (x, y).                                     (3.127)
+                                   MATCHING OF ASYMPTOTIC EXPANSIONS II                                             217
+
+This ends the proof.                                                                                                  
+3.5.3. Proof of Lemma 3.5
+  We will obtain the consistency estimate (3.45) by duality
+                                                                             ε ε
+                            ε ε                                               n − Lεb ; v H 1 (Ωb )
+                                                                             Ab u
+                           Ab u
+                               n − Lεb  1          ⩽        sup                                    ε
+                                                                                                         ·       (3.128)
+                                         H (Ωbε )                                  vH 1 (Ωbε )
+                                                         v∈H 1 (Ωbε )\{0}
+
+
+By deﬁnition of Aεb and Lεb — see (3.39), (3.41), and (3.42) — one has
+                    ⎧                                   ε                         
+                    ⎨ Aεb u εn − Lεb ; v H 1 (Ωb ) = Ωε ∇  un ∇v − ω 2 u
+                                                                         εn v − f v
+                                                    ε             b
+                                                                                                                 (3.129)
+                       ⎩
+                                                                       εn ; vΣε,δ + TR u
+                                                               + Tε,δ u                  εn ; vΓR .
+
+To go further, we shall use some properties of the function uεn .
+Lemma 3.8. The function u    εn satisfies
+             ε      2 ε                      ε                   ε
+     (i) ∆un + ω u  n = −f,       in Ωε \ BN , (see (3.4) for BN );
+             ε
+          ∂
+           un
+    (ii)       = 0, on ∂Ωε ;
+          ∂n
+           uεn
+          ∂
+   (iii)            εn = 0,
+               + TA u            on ΓA ;
+          ∂n
+           uεn
+          ∂
+   (iv)        + Tε,δ u εn = 0, on Σε,δ .
+          ∂n
+Proof. We ﬁrst notice that the function uεH,n deﬁned in ΩH by (3.1) satisﬁes
+                                       ⎧
+                                       ⎪ ∆uεH,n + ω 2 uεH,n = −f                in ΩH
+                                       ⎨
+                                           ε                                                                     (3.130)
+                                       ⎩ ∂uH,n + T uε = 0
+                                       ⎪
+                                                                                on ΓA .
+                                                  A H,n
+                                          ∂n
+This is simply a consequence of the equations satisﬁed by the uki ’s.
+  On the other hand, the function uεS,n deﬁned in ΩεS by (3.3) satisﬁes:
+                                    ⎧
+                                    ⎪ ∆uεS,n + ω 2 uεS,n = −f ≡ 0, in ΩεS ,
+                                    ⎨
+                                        ε                                                                        (3.131)
+                                    ⎩ ∂uS,n + T ε,δ uε = 0,
+                                    ⎪
+                                                                                 on Σε,δ ,
+                                                     S,n
+                                       ∂n
+as a consequence of the properties of the Uik ’s.
+   Thus, (i), (iii), and (iv) are a consequence of (cf. (3.10), Sect. 3.1)
+
+                               εn = uεH,n , in ΩH \ BH
+                               u                      ε
+                                                        ,             εn = uεS,n , in ΩεS \ BSε .
+                                                                      u                                          (3.132)
+
+Then, to check whether (ii) is also satisﬁed, it suﬃces to remark that the Neumann boundary conditions is
+satisﬁed by the uki ’s, Uik ’s, and Uik ’s
+
+               ∂uεH,n                               ∂uεS,n                                ∂uεN,n
+                      =0      on ∂Ωε ∩ ∂ΩH ,               =0         on ∂Ωε ∩ ∂ΩεS ,            = 0 on ∂ΩεN .   (3.133)
+                ∂n                                   ∂n                                    ∂n
+                                       εn , the properties (3.8) of the cut-oﬀ functions χεH , and χεS .
+Finally, we use the deﬁnition (3.9) of u                                                                             
+218                                              P. JOLY AND S. TORDEUX
+
+                                                                     ε
+  Using Green’s formula and Lemma 3.8, we obtain, since supp (f ) ∩ BN = ∅,
+
+                              ε ε                                            
+                                 n − Lεb ; v H 1 (Ωb ) = −
+                              Ab u                                                 uεn + ω 2 u
+                                                                                  ∆         εn v.               (3.134)
+                                                          ε               ε
+                                                                         BN
+
+                                   ε
+As a consequence, by deﬁnition of BN , we have
+                   ⎧  ε ε                                                           
+                        n − Lεb ; v H 1 (Ωb )
+                   ⎨ Ab u                                           εn L∞ (B ε ) v L1 (B ε )
+                                                          uεn + ω 2 u
+                                                      ⩽ ∆
+                                           ε                                               H              H
+
+                   ⎩                                                                                            (3.135)
+                                                                            εn L∞ (B ε ) v L1 (B ε ) .
+                                                                  uεn + ω 2 u
+                                                              + ∆
+                                                                                               S              S
+
+
+
+Finally, the consistency estimate (3.45) of Lemma 3.5 is a consequence of the following two lemmas.
+Lemma 3.9. One has the estimates
+      ⎧          ε
+                ∆
+                                           C     ωε n    ωηH    ωηH n+1  ε n+1 
+      ⎪
+      ⎪ (i)
+      ⎪                    εn L∞ (B ε ) ⩽ 2  log
+                  un + ω 2 u                              log                   +          ,
+      ⎨                              H      ηH      2            2          2        ηH
+                                                                                                                  (3.136)
+      ⎪
+      ⎪
+      ⎪          ε
+                ∆
+                                           C     ωε n+1   ωηS n+1    ε m 
+      ⎩ (ii)               εn L∞ (B ε ) ⩽ 2  log
+                  un + ω 2 u                                             +         .
+                                     S      ηS      2             2          ηS
+
+Lemma 3.10. There exists a constant CR independent of ε such that
+                                                                                    
+                       ∀v ∈ H 1 (BR ),   v L1 (B ε ) ⩽ C [ηH (ε)]2 | log ηH (ε)| v H 1 (BR ) .                (3.137)
+                                                  H
+
+
+There exists a constant Cδ independent of ε such that
+                                                                        √     
+                              ∀v ∈ H 1 (Sδε ),   v L1 (B ε ) ⩽ C ηs (ε) ε v H 1 (S ε ) .                      (3.138)
+                                                              S                                    δ
+
+
+
+Proof of Lemma 3.9. We ﬁrst prove (3.136)(i). In the domain ΩH , we have
+
+                                         εn = χεH uεH,n + (1 − χεH ) uεN,n .
+                                         u                                                                        (3.139)
+
+    ε
+In BH , ∆uεH,n + ω 2 uεH,n = 0, and, thus, we obtain
+                                                                                       
+                  uεn + ω 2 u
+                 ∆         εn = −∆χεH Enε − 2∇χεH ∇Enε + (1 − χεH ) ∆uεN,n + ω 2 uεN,n .                        (3.140)
+
+By deﬁnition of χεH (3.6), we have
+
+                                                   C                                               C
+                             ∇χH
+                                ε L∞ (BH
+                                        ε ) ⩽                 and       ∆χH
+                                                                           ε L∞ (BH
+                                                                                   ε ) ⩽
+                                                                                                    2 ·           (3.141)
+                                                   ηH                                              ηH
+
+Moreover, the deﬁnition (3.2) of uεN,n leads to
+                   ⎧
+                                                              1    ωε i      ωε k
+                                                                 n  i
+                   ⎪
+                   ⎪  ε                                                                      x
+                   ⎪
+                   ⎪  ∆uN,n + ω 2 uεN,n (x)           =                       log       ∆Uik ( )
+                   ⎨                                           2
+                                                              ε i=0   2           2           ε
+                                                                        k=0
+                                                                         i 
+                                                                                                                  (3.142)
+                   ⎪                                                         ωε i            ωε k k x
+                                                                       n 
+                                                                       
+                   ⎪
+                   ⎪
+                   ⎪
+                   ⎩                                          +ω   2
+                                                                                           log      Ui ( ).
+                                                                       i=0 k=0
+                                                                                    2          2        ε
+                                   MATCHING OF ASYMPTOTIC EXPANSIONS II                                                     219
+
+That is to say using the embedded Laplace equations (2.26)
+                   ⎧
+                                                              1    ωε i      ωε k k x
+                                                                     n     i
+                   ⎪
+                   ⎪  ε
+                   ⎪
+                   ⎪  ∆uN,n + ω 2 uεN,n (x)           =     − 2               log      Ui−2 ( )
+                   ⎨                                         ε i=0    2           2          ε
+                                                                         k=0
+                                                                       i 
+                                                                                                                         (3.143)
+                   ⎪                                                       ωε i                    ωε k k x
+                                                                     n 
+                                                                     
+                   ⎪
+                   ⎪
+                   ⎪
+                   ⎩                                        +ω   2
+                                                                                                 log      Ui ( ).
+                                                                     i=0 k=0
+                                                                                       2             2        ε
+
+Most of the terms in this sums cancel and it remains
+                                                          i 
+                                                              ωε i      ωε k k  x 
+                                                     n   
+                        ε
+                        ∆uN,n + ω 2 uεN,n (x) = ω 2                   log      Ui       .                                (3.144)
+                                                    i=n−1
+                                                              2           2         ε
+                                                                     k=0
+
+                                                                                 ε
+                                                         ε                     BH
+Combining (3.140), (3.141), and (3.144), we obtain with BH =
+                                                                                ε
+          ⎧                                  C                       
+          ⎪
+          ⎪ ∆         εn L∞ (B ε )
+              uεn + ω 2 u                 ⩽       ∇E ε  ∞ ε + C E ε  ∞ ε
+          ⎪
+          ⎨                       H            ηH    n L (C )
+                                                             H     ηH2    n L (C )
+                                                                                 H
+
+
+          ⎪                                                  n    i
+                                                        ωε n   ωε i                                              (3.145)
+          ⎪
+          ⎪                                    + C log                        Uik  ∞ ε .
+          ⎩                                              2                2         L (BH )
+                                                             i=n−1                     k=0
+
+
+As a consequence of property (2.29)(i) of Uik
+                                                                          η i−k
+                                                                               H
+                                          Uik L∞ (BH
+                                                     ε ) ⩽ C
+                                                            i
+                                                             k
+                                                                                             ,                           (3.146)
+                                                                               ε
+we have
+                  i 
+                       ωε i                                                   ωε k  ωη i−k 
+                n
+                                                         n
+                                                            i
+                                                                                                  H               n−1
+                                 Uik L∞ (BH
+                                            ε )       ⩽               Ci,k                                   ⩽ Cn ηH     (3.147)
+               i=n−1 k=0
+                             2                            i=n−1 k=0
+                                                                                       2          2
+where for the last inequality we have used the brute estimate ε ⩽ CηH (ε).
+   We deduce the ﬁnal estimate (3.136)(i) from (3.145), (3.147), and the estimates (3.82) of Lemma 3.6.
+   The proof of the second estimate (3.136)(ii) follows exactly the same lines and uses the property (2.29)(i) of
+the function uki . The details are left to the reader.
+
+Proof of Lemma 3.10. We shall restrict ourselves to prove the ﬁrst estimate (3.137). The proof of the second
+one (3.138) follows the same lines and is left to the reader.                                              
+  Let us introduce a cut-oﬀ function
+                                                  Ψ(x) = ψ(|x|),                                      (3.148)
+where ψ ∈ C ∞ (R) is equal to 1 in the interval [0, R/2] and vanishes in [3R/4, +∞[. We assume that ε is small
+enough in order that ηH (ε) < R/2. Using polar coordinates, we have
+
+                                                                     2ηH (ε)           π
+                           vL1 (BH
+                                   ε ) = Ψ vL (B ε ) =
+                                               1  H
+                                                                                           |Ψv(r, θ)| r dr dθ.           (3.149)
+                                                                 0                 0
+
+Since Ψv(R, θ) = 0, we can write                                          
+                                                       R ∂Ψv              
+                                                                          
+                                         |Ψv(r, θ)| =        (r , θ) dr  .                                           (3.150)
+                                                       r ∂r               
+220                                                                    P. JOLY AND S. TORDEUX
+
+
+By Cauchy-Schwarz inequality, one has
+                            ⎧                                                                  12 
+                            ⎪
+                            ⎪                                               R      2
+                                                                                                         r0          12
+                            ⎪
+                            ⎪                                            ∂Ψv                            1     
+                            ⎨ |Ψv(r, θ)|
+                            ⎪                             ≤              ∂r (r , θ) r dr                   r
+                                                                                                                dr
+                                                                      r                                 r
+                            ⎪
+                            ⎪                                         12  R                              1                                                               (3.151)
+                            ⎪                                           R                ∂Ψv  2   2
+                            ⎪
+                            ⎪                                                                        
+                            ⎩                             =         log
+                                                                         r               ∂r (r , θ) r dr           .
+                                                                                   0
+
+
+Substituting this inequality in (3.149), we get (with η = ηH (ε))
+                                                                                               1/2    1
+                                               2η            π           R           2
+                                                                                         
+                    v  1                                                    ∂Ψv                    R 2
+
+                            ε )       ≤                                       ∂r (r , θ) r dr       log     r dr dθ.
+                        L (BH
+                                             0             0           0                                  r
+
+By Cauchy-Schwarz inequality, we obtain (still with η = ηH (ε))
+
+                                                                                       ! 12 
+                                  2η         π         R           2
+                                                                                            2η                                    π                              12
+           v  1                                                ∂v
+                                                                (r , θ) r dr dθ r dr
+                                                                                                                                                   R
+                  ε )   ≤                                       ∂r                                                                      log               r dr dθ          ,
+              L (BH
+                                0           0         0                                       0                                   0                 r
+
+which yields immediately
+                                                                                                                       12
+                                     √                                              2ηH (ε)
+                                                                                                          R                      ∂(Ψv) 
+                      v  1                                                                                                           
+                             L (B ε )
+                                      ≤ 2π ηH (ε)                                               log               r dr                  2      .
+                                    H
+                                                                                  0                       r                         ∂r   L (BR )
+
+
+                                             ∂(Ψv) 
+                                                   
+The ﬁnal result follows from the inequality         2      ≤ CR vH 1 (BR ) and the identity
+                                                ∂r   L (BR )
+
+                                         2ηH (ε)                                                                               
+                                                                   R                                                         R
+                                                    log                     r dr = 2 ηH (ε) 1 + log                                   .
+                                     0                             r                                                       2ηH (ε)
+
+                                                                           4. Conclusion
+   In the context of acoustic waves in frequency domain, we have seen that the technique of matching of
+asymptotic expansions can be applied to derive approximate models for thin slot problems. These models are
+validated by error estimates obtained by techniques similar to those used for the justiﬁcation of multiscale
+expansions.
+   There remains a lot of open questions. We propose below a (non exhaustive) list of such questions.
+      • Extension of the 2D analysis. We think that the forthcoming problems should be addressed.
+         – The case of a slot of ﬁnite length. Except for a countable set of lengths of slot (multiples of the
+            half of the wave length), the results are essentially identical to the ones of this article. This work
+            has already been partly achieved and can be found in [4]. The proof is similar except for the
+            “resonances” of the ﬁnite slot, see [1], where this problem remains open.
+         – The case of a curved slot. Provided that the slot remains straight for 0 < x < δ, this case should
+            be possible to treat thanks to a perturbation analysis with respect to the straight slot case.
+         – The theory in the case of the Dirichlet condition. In this case, the situation is quite diﬀerent since
+            the wave which is transmitted in the slot is purely evanescent and the pure half-space solution
+            already provides a much better approximation than for the Neumann condition.
+                                       MATCHING OF ASYMPTOTIC EXPANSIONS II                                                   221
+
+      • Generalizations of the 2D model.
+         – The 3D case. There are several geometrical conﬁgurations that should be analyzed. We add a third
+           dimension associated with the z-direction. The case where the slot is inﬁnite in the z-direction is
+           practically equivalent to the 2D case. However, one can expect diﬀerent results depending on the
+           fact that the z-dimension of the slot is O(1) or O(ε).
+         – Maxwell’s system. The interesting case would correspond to the perfectly conducting boundary
+           condition. In such a case, one must expect diﬀerent behaviours of the diﬀerent components of the
+           electric ﬁeld since one has to consider either the Dirichlet or Neumann condition depending on the
+           polarization of the electromagnetic ﬁeld (this is already mentioned in [21]).
+
+                                                       References
+ [1] J. Beale, Scattering frequencies of reasonators. Comm. Pure Appl. Math. 26 (1973) 549–563.
+ [2] C. Butler and D. Wilton, General analysis of narrow strips and slots. IEEE Trans. Antennas Propag. 28 (1980) 42–48.
+ [3] G. Caloz, M. Costabel, M. Dauge and G. Vial, Asymptotic expansion of the solution of an interface problem in a polygonal
+     domain with thin layer. Asymptotic Anal. 50 (2006) 121–173.
+ [4] M. Clausel, M. Duruﬂé, P. Joly and S. Tordeux, A mathematical analysis of the resonance of the ﬁnite thin slots. Appl. Numer.
+     Math. 56 (2006) 1432–1449.
+ [5] D. Crighton, A. Dowling, J.F. Williams, M. Heckl and F. Leppington, An asymptotic analysis, in Modern Methods in Analytical
+     acoustics, Lecture Notes, Springer-Verlag, London (1992).
+ [6] J. Gilbert and R. Holland, Implementation of the thin-slot formalism in the ﬁnite-diﬀerence EMP code THREEDII. IEEE
+     Trans. Nucl. Sci. 28 (1981) 4269–4274.
+ [7] P. Harrington and D. Auckland, Electromagnetic transmission through narrow slots in thick conducting screens. IEEE Trans.
+     Antennas Propag. 28 (1980) 616–622.
+ [8] A.M. Il in, Matching of Asymptotic Expansions of Solutions of Boundary Value Problems, Translations of Mathematical
+     Monographs 102. American Mathematical Society, Providence, RI (1992). Translated from the Russian by V. Minachin
+     [V.V. Minakhin].
+ [9] P. Joly and S. Tordeux, Asymptotic analysis of an approximate model for time harmonic waves in media with thin slots.
+     ESAIM: M2AN 40 (2006) 63–97.
+[10] P. Joly and S. Tordeux, Matching of asymptotic expansions for wave propagation in media with thin slots I: The asymptotic
+     expansion. Multiscale Model. Simul. 5 (2006) 304–336.
+[11] G. Kriegsmann, The ﬂanged waveguide antenna: discrete reciprocity and conservation. Wave Motion 29 (1999) 81–95.
+[12] N. Lebedev, Special functions and their applications. Revised English edition, translated and edited by Richard A. Silverman,
+     Prentice-Hall Inc., Englewood Cliﬀs, N.J. (1965).
+[13] M. Li, J. Nuebel, J. Drewniak, R. DuBroﬀ, T. Hubing and T. Van Doren, EMI from cavity modes of shielding enclosures-fdtd
+     modeling and measurements. IEEE Trans. Electromagn. Compat. 42 (2000) 29–38.
+[14] V. Maz’ya, S. Nazarov and B. Plamenevskii, Asymptotische Theorie elliptischer Randwertaufgaben in singulär gestörten
+     Gebieten I, in Mathematische Monographien, Band 82, Akademie Verlag, Berlin (1991).
+[15] V. Maz’ya, S. Nazarov and B. Plamenevskii, Asymptotische Theorie elliptischer Randwertaufgaben in singulär gestörten
+     Gebieten II, in Mathematische Monographien, Band 83, Akademie Verlag, Berlin (1991).
+[16] B. Noble, Methods based on the Wiener-Hopf technique for the solution of partial diﬀerential equations, International Series
+     of Monographs on Pure and Applied Mathematics 7. Pergamon Press, New York (1958).
+[17] O. Oleinik, A. Shamaev and G. Yosiﬁan, Mathematical Problems in Elasticity and Homogenization, Studies in Mathematics
+     and Its Applications. North-Holland, Amsterdam (1992).
+[18] S. Schot, Eighty years of Sommerfeld’s radiation condition. Historia Math. 19 (1992) 385–401.
+[19] A. Taﬂove, Computational Electrodynamics: The Finite-Diﬀerence Time-Domain Method. Artech House Inc., Boston, MA
+     (1995).
+[20] A. Taﬂove, K. Umashankar, B. Becker, F. Harfoush and K. Yee, Detailed fdtd analysis of electromagnetic ﬁelds penetrating
+     narrow slots ans lapped joints in thick conducting screens. IEEE Trans. Antennas Propag. 36 (1988) 247–257.
+[21] F. Tatout, Propagation d’une onde électromagnétique dans une fente mince. Propagation et réﬂexion d’ondes en élasticité.
+     Application au contrôle. Ph.D. thesis, École normale supérieure de Cachan, France (1996).
+[22] S. Tordeux, Méthodes asymptotiques pour la propagation des ondes dans les milieux comportant des fentes. Ph.D. thesis,
+     Université de Versailles, France (2004).
+[23] S. Tordeux and G. Vial, Matching of asymptotic expansions and multiscale expansion for the rounded corner problem. Tech.
+     Rep. 2006-04, ETHZ, Seminar for applied mathematics (2006).
+[24] M. Van Dyke, Perturbation methods in ﬂuid mechanics. The Parabolic Press, Stanford, California (1975).
+[25] G. Vial, Analyse multiéchelle et conditions aux limites approchées pour un problème de couche mince dans un domaine à
+     coin. Ph.D. thesis, Université de Rennes I, France (2003).
+

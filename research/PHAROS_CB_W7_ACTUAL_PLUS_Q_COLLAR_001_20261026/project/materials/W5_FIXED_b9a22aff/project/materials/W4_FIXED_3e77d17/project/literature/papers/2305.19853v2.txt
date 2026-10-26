@@ -1,0 +1,2465 @@
+                                          1
+
+
+                                                    PARAMETRIC SHAPE HOLOMORPHY OF BOUNDARY
+                                                      INTEGRAL OPERATORS WITH APPLICATIONS
+                                                                 JÜRGEN DÖLZ∗ AND FERNANDO HENRÍQUEZ†
+
+                                               Abstract. We consider a family of boundary integral operators supported on a collection of
+                                          parametrically defined bounded Lipschitz boundaries. Consequently, the boundary integral opera-
+                                          tors themselves also depend on the parametric variables, thus leading to a parameter-to-operator
+                                          map. The main result of this article is to establish the analytic or holomorphic dependence of said
+                                          boundary integral operators upon the parametric variables, i.e., of the parameter-to-operator map.
+arXiv:2305.19853v2 [math.NA] 7 Jul 2024
+
+
+
+
+                                          As a direct consequence we also establish holomorphic dependence of solutions to boundary integral
+                                          equations, i.e., holomorphy of the parameter-to-solution map. To this end, we construct a holo-
+                                          morphic extension to complex-valued boundary deformations and investigate the complex Fréchet
+                                          differentiability of boundary integral operators with respect to each parametric variable. The estab-
+                                          lished parametric holomorphy results have been identified as a key property to overcome the so-called
+                                          curse of dimensionality in the approximation of parametric maps with distributed, high-dimensional
+                                          inputs.
+                                               To demonstrate the applicability of the derived results, we consider as a concrete example the
+                                          sound-soft Helmholtz acoustic scattering problem and its frequency-robust boundary integral for-
+                                          mulations. For this particular application, we explore the consequences of our results in reduced
+                                          order modelling, Bayesian shape inversion, and the construction of efficient surrogates using artificial
+                                          neural networks.
+
+
+                                              1. Introduction. In this article, we focus on shape-parametric boundary inte-
+                                          gral operators (BIOs) of the form
+
+                                          (1.1)                                 Ay : L2 (Γy ) → L2 (Γy ),
+
+                                          where Γy ⊂ R3 is assumed to be a bounded Lipschitz boundary depending on the
+                                          parametric input y ∈ U := [−1, 1]N . The BIO in (1.1) is assumed to be of the form
+                                                                          Z
+                                          (1.2)              (Ay φ)(x) :=     a(y, x − y)φ(y)dsy , x ∈ Γy ,
+                                                                                 Γy
+
+
+                                          for any φ ∈ L2 (Γy ), where the kernel function a : Γy × R3 \{0} → C is bounded in
+                                          the first argument, and possibly singular when x = y in the second one. A typical
+                                          example application is the L2 (Γy )-based frequency-stable formulation for the acoustic
+                                          scattering by random surfaces, wherein the boundary’s randomness is encoded through
+                                          a Karhunen-Loève-type expansion of a given random field. This is, for example, the
+                                          setting considered in [23, 5, 25, 4].
+                                               In the following, we are interested in the regularity of the parameter-to-operator
+                                          map
+
+                                                                    U ∋ y 7→ Ay ∈ L L2 (Γy ), L2 (Γy )
+                                                                                                        
+                                          (1.3)
+
+                                          and, assuming Ay to be boundedly invertible for each y ∈ U, of the parameter-to-
+                                          solution map
+
+                                          (1.4)                           U ∋ y 7→ uy := A−1      2
+                                                                                          y fy ∈ L (Γy ),
+
+                                              ∗ Institute
+                                                       for Numerical Simulation, University of Bonn, Friedrich-Hirzebruch-Allee 7, 53115
+                                          Bonn, Germany (doelz@ins.uni-bonn.de).
+                                            † Chair of Computational Mathematics and Simulation Science, École Polytechnique Fédérale de
+
+                                          Lausanne, 1015 Lausanne, Switzerland (fernando.henriquez@epfl.ch)
+2
+
+where fy ∈ L2 (Γy ) for each y ∈ U. For these maps, constructing efficient surrogates is
+a central task in computational uncertainty quantification and reduced order model-
+ling of parametric partial differential and boundary integral equations. However, it is
+well-known that the so-called curse of dimensionality in the parameter space renders
+most naı̈ve approximation methods computationally unfeasible. To overcome this
+challenge and effectively design dimension-robust algorithms for the approximation
+of the maps in (1.3) and (1.4) one requires a better understanding of the parametric
+regularity of the BIOs upon the shape-parametric representations.
+     In [10], it is proposed to construct a holomorphic extension over a tensor prod-
+uct of ellipses in the complex domain as a key step to finally break the curse of
+dimensionality in the sparse polynomial approximation of high-dimensional paramet-
+ric problems. Indeed, by varying the size of these ellipses on each parameter, i.e. by
+exploiting the anisotropic parameter dependence, this (b, p, ε)-holomorphy allows to
+state provable convergence rates that do not depend on the input’s parametric dimen-
+sion. From a computational point of view, (b, p, ε)-holomorphy constitutes a stepping
+stone in the analysis and implementation of a plethora of approximation techniques
+such as sparse grid interpolation and quadrature [61, 54, 46, 27], higher-order Quasi-
+Monte Carlo [21, 22, 19, 20] integration (HoQMC), construction of artificial neural
+network (ANN) surrogates [58, 33, 47, 32, 1], and to establish sparsity of parametric
+posterior densities in Bayesian inverse problems [9, 54, 56].
+     The main objective of this work is to derive shape-parametric regularity results
+for BIOs of the form (1.1). In addition, we aim to demonstrate the usefulness of this
+property by studying its implications in reduced order modelling, expression rates of
+ANN surrogates, and Bayesian shape inversion.
+
+     1.1. Previous Work. The analytic dependence of the parameter-to-operator
+and parameter-to-solution map is the primary object of study in many recent works
+tackling parametric shape deformations. In the context of volume-based variational
+formulations, this property has been established for subsurface flows [6, 28, 29], time-
+harmonic electromagnetic wave scattering by perfectly conducting and dielectric ob-
+stacles [38, 3], stationary Stokes and Navier-Stokes equation [11], volume formulations
+for acoustic wave scattering by a penetrable obstacle in a low-frequency regime [36],
+and high-frequency Helmholtz formulations [59, 24].
+     As pointed out previously, to establish the sought parametric holomorphy prop-
+erty one verifies complex Fréchet differentiability of the parameter-to-operator or
+parameter-to-solution map. This approach is strongly connected to the notion of
+shape differentiability of the domain/boundary-to-solution map. In [49, 51] and [8],
+the shape differentiability in the Fréchet sense of BIOs for acoustic and elastic prob-
+lems is studied. This result is extended in [50, 13, 14] to the BIOs that arise in
+electromagnetic wave scattering. The same approach used to obtain these results is
+also employed in [13, 14, 60] to establish the infinite differentiability of a collection
+of BIOs characterized by a class of pseudo-homogeneous kernels. In [39, 43] shape
+differentiability the elastic obstacle scattering is analysed. The technique presented
+in [39] is subsequently extended in [26] to acoustic and electromagnetic scattering
+problems equipped impedance boundary conditions. However, regardless of the spe-
+cific setting considered on the previous works, none of them imply an analytic or
+holomorphic dependance upon shape perturbations. Another drawback of the previ-
+ously discussed results is that none of them are capable of systematically account for
+polygons/polyhedra.
+     Recently, in [31, 30] the holomorphic dependence of the Calderón projector upon
+3
+
+boundaries of class C 2 has been established. Therein, the two-dimensional analysis
+for both the Laplace and Helmholtz BIOs is thoroughly analyzed. In [48] this work
+has been extended to address the case of multiple open arcs in two-dimensions. In
+[16, 17, 18], based on [40, 41], an analytic shape differentiability result is established,
+and this approach is extended in [15] to the layer potentials for the heat equation.
+Yet useful in the three dimensional case, these works still rule out the possibility of
+polygonal/polyhedral boundaries in the analysis.
+     In summary, current results in the literature are based on various smoothness
+assumptions on the considered boundaries. These smoothness assumptions are a used
+to deal with the singularities in the kernel function of the BIOs. Lipschitz boundaries,
+let alone polygonal/polyhedral ones, are not covered by these results.
+     1.2. Contributions. We establish parametric holomorphy by verifying complex
+Fréchet differentiability of suitable complex extensions of the parameter-to-operator
+map (1.3) and parameter-to-solution map (1.4) for BIOs on boundaries of Lipschitz
+domains in three dimensions. This is a substantial relaxation compared to previous
+results. The considered maps are viewed as elements of the complex Banach space of
+bounded linear operators or functions, with respect to a collection of affine-parametric
+bounded Lipschitz boundaries.
+     The contribution of this article is two-fold:
+      1. By considering a collection of affine shape-parametric boundaries and suitable
+         assumptions on the integral kernel a(·, ·), we prove that the parameter-to-
+         operator map (1.3) is (b, p, ε)-holomorphic in the sense of [10, Definition 2.1]
+         in a L2 -based setting. This is achieved by taking the limit of a family of
+         BIOs where the singularity is suitably regularized. We conclude that the
+         parameter-to-solution map (1.4) is also (b, p, ε)-holomorphic.
+      2. We demonstrate the practical applicability of our (b, p, ε)-holomorphy results
+         by exemplarily applying our result to frequency-stable integral equations used
+         in the boundary reduction of acoustic wave propagation in unbounded do-
+         mains. This, in turn, serves a theoretical foundation for the analysis of the
+         computational technique introduced in [23].
+     We conclude this work by demonstrating the theoretical usability of our (b, p, ε)-
+holomorphy results to obtain best n-term approximation rates for (1.3) and (1.4).
+In addition, we explore the consequence of our result in reduced order modelling,
+Bayesian shape inversion, and in the construction of efficient surrogates using ANNs.
+     1.3. Outline. The remainder of the article is structured as follows. First, in sec-
+tion 2, we recall some preliminary facts on holomorphy in Banach spaces, parametrized
+surfaces, and boundary integral operators. (b, p, ε)-holomorphy of the boundary inte-
+gral operators is established in section 3, whereas the illustration to boundary integral
+equations from acoustic scattering is done in section 4. Section 5 demonstrates how
+the established (b, p, ε)-holomorphy leads to various best-n-term approximation rates
+and is followed by concluding remarks in section 6.
+
+     2. Preliminaries. Let D ⊂ R3 be a bounded Lispchitz domain [37, Definition
+3.3.1]. We denote by Lp (D), p ∈ [1, ∞), the set of p-integrable functions over D and by
+H s (D), s ≥ 0, standard Sobolev spaces in D. Let C 0,1 (∂D) be the space of Lipschitz
+continuous functions on ∂D and, assuming sufficient regularity of ∂D, C 1,1 (∂D) be
+the space of continuously differentiable functions with Lipschitz continuous derivative
+on ∂D. In addition, let H s (∂D), for s ∈ [0, 1], be the Sobolev space of traces on
+∂D ([53, Section 2.4], [37, Section 4.2]). As is customary, we identify H 0 (∂D) with
+4
+
+L2 (∂D) and, for s ∈ [0, 1], H −s (∂D) with the dual space of H s (∂D) in the L2 (∂D)
+duality pairing.
+    For (complex) Banach spaces X and Y , we denote by L (X, Y ) the space of
+bounded linear operators from X into Y and by Liso (X, Y ) the (open) subset of
+isomorphisms, i.e. bounded linear operators with a bounded inverse. Recall that
+L (X, Y ) is a (complex) Banach space equipped with the standard operator norm [52,
+Theorem III.2].
+    Finally, we equip U = [−1, 1]N with the product topology. According to Ty-
+chonoff’s theorem, this renders U compact with this topology.
+    2.1. Holomorphy in Banach Spaces. For the convenience of the reader, we
+recall the basic facts of holomorphy in Banach spaces. To this end, let X and Y be
+complex Banach spaces equipped with the norms ∥·∥X and ∥·∥Y , respectively.
+    Definition 2.1 ([44, Definition 13.1]). Let U be an open, nonempty subset of
+X. A map M : U → Y is said to be complex Fréchet differentiable if for each r ∈ U
+                      d
+there exists a map ( dr M)(r, ·) ∈ L (X, Y ) such that
+                                               
+                                           d
+(2.1)              M(r + ξ) − M(r) −          M (r, ξ)     = o (∥ξ∥X ) .
+                                           dr            Y
+                d
+                    
+We say that dr    M (r, ξ) is the Fréchet derivative of the map M : U → Y at r ∈ U
+in the direction ξ ∈ X.
+    The following results are extensions of some classical results from complex analysis
+to Banach spaces.
+    Theorem 2.2 ([44, Theorem 14.7]). Let U be an open, nonempty subset of E.
+For the map M : U → F the following conditions are equivalent:
+     1. M is complex Fréchet differentiable.
+     2. M is infinitely complex Fréchet differentiable.
+     3. M is holomorphic.
+    Remark 2.3. In view of Theorem 2.2 it sufficies to show complex Fréchet dif-
+ferentiability to establish a holomorphic dependence.
+    Lemma 2.4 ([34, Theorem 3.1.5, item c)]). Let U be an open, nonempty subset of
+X, and let (Mn )n∈N be a sequence of holomorphic maps from U ⊂ X to Y . Assume
+that Mn converges uniformly to M in U . Then M : U ⊂ X → Y is holomorphic.
+    Proposition 2.5 ([3, Proposition 4.2],[31, Proposition 4.20]). Let X, Y be com-
+plex Banach spaces and denote by Liso (X, Y ) the (open) subset of operators with
+bounded inverse in L (X, Y ).
+     1. Let M ∈ Liso (X, Y ). Then with
+                          n                                          −1
+                                                                           o
+        (2.2)      CM := T ∈ L (X, Y ) : ∥M − T∥L (X,Y ) < M−1 L (Y,X)
+
+        CM ⊂ Liso (X, Y ) and for all T ∈ CM it holds
+                                                       M−1 L (Y,X)
+                          −1
+        (2.3)          T       L (Y,X)
+                                         ≤                                       .
+                                             1 − ∥M − T∥L (X,Y ) ∥M−1 ∥L (Y,X)
+     2. The inversion map
+        (2.4)              inv : Liso (X, Y ) 7→ Liso (Y, X) : M 7→ M−1
+        is holomorphic.
+5
+
+        3. The application map
+
+          (2.5)             app : (L (X, Y ), X) → Y : (M, g) 7→ M g
+
+          is holomorphic.
+    2.2. Parametric Holomorphy. We proceed to define precisely the notion of
+parametric holomorphy to be used throughout this work. To this end, for s > 1 we
+define the so-called Bernstein ellipse as
+
+                                  z + z −1
+                                                       
+(2.6)                    Es :=             : 1 ≤ |z| ≤ s ⊂ C.
+                                     2
+
+In other words, this domain corresponds to the part of the complex domain which is
+enclosed by the ellipse with foci at z = ±1 and semi-axes of length a := (s + s−1 )/2
+and b := (s − s−1 )/2. In addition, we define the tensorized poly-ellipse
+                                           O
+(2.7)                              Eρ :=         Eρj ⊂ CN ,
+                                           j≥1
+
+
+where ρ := (ρj )j≥1 is such that ρj > 1, for j ∈ N. We adopt the convention E1 :=
+[−1, 1] to include the limit case ρj = 1.
+    The next definition, originally introduced in [10], constitutes the precise notion
+of parametric holomorphy to be used throughout this work.
+    Definition 2.6 ([10, Definition 2.1]). Let X be a complex Banach space equipped
+with the norm ∥·∥X . For ε > 0 and p ∈ (0, 1), we say that the map
+
+(2.8)                               U ∋ y 7→ uy ∈ X
+
+is (b, p, ε)-holomorphic if and only if
+      1. The map U ∋ y 7→ uy ∈ X is uniformly bounded, i.e.
+
+          (2.9)                            sup ∥uy ∥X ≤ C0 ,
+                                           y∈U
+
+
+           for some finite constant C0 > 0.
+        2. There exists a positive sequence b := (bj )j≥1 ∈ ℓp (N) and a constant Cε > 0
+           such that for any sequence ρ := (ρj )j≥1 of numbers strictly larger than one
+           that is (b, ε)-admissible, i.e. satisfying
+                                        X
+          (2.10)                              (ρj − 1)bj ≤ ε,
+                                        j≥1
+
+
+          the map y 7→ uy admits a complex extension z 7→ uz that is holomorphic with
+          respect to each variable zj on a set of the form
+                                                    O
+          (2.11)                            Oρ :=         Oρj ,
+                                                    j≥1
+
+
+          where
+
+          (2.12)             Oρj = {z ∈ C : dist(z, [−1, 1]) < ρj − 1}.
+6
+
+     3. This extension is bounded on Eρ according to
+         (2.13)                            sup ∥uz ∥X ≤ Cε .
+                                          z∈Eρ
+
+    According to [10, Lemma 4.4], for any s > 1, it holds Es ⊂ Os . This fact will be
+used extensively throughout this work.
+     Remark 2.7. Let ρ := (ρj )j≥1 be any sequence of numbers strictly larger than
+one that is (b, ε)-admissible. In view of Definition 2.1 and Theorem 2.2, Item 2 in
+Definition 2.6 is equivalent to stating that for each j ∈ N and z ∈ Oρ there exists
+∂zj uz ∈ X, referred to as the derivative in the direction zj , such that
+(2.14)            uz+hej − uz − ∂zj uz h X = o (|h|) ,    as |h| → 0+ , h ∈ C,
+where ej signifies the j-th unit vector.
+     2.3. Affine-Parametric Boundary Transformations. Let Γ̂ ⊂ R3 , in the
+following referred to as the reference boundary, be a bounded Lipschitz boundary. To
+define parametrized families of bounded Lipschitz boundaries in R3 , we consider affine-
+parametric vector fields of Karhunen-Loève type. To this end, we set ry : Γ̂ → R3 ,
+depending on the parametric input y ∈ U, as
+                                  X
+(2.15)        ry (x̂) = φ0 (x̂) +   yj φj (x̂), x̂ ∈ Γ̂, y = (yj )j≥1 ∈ U,
+                                   j≥1
+
+with φj : Γ̂ → R3 for j ∈ N. This gives rise to a collection of parametric boundaries
+(Γy )y∈U of the form
+
+(2.16)                     Γy := {x ∈ R3 : x = ry (x̂),     x̂ ∈ Γ̂}.
+This family of affinely parametrized boundaries have recently been investigated in the
+context of forward and inverse uncertainty quantification. We refer to [23] for a de-
+tailed discussion on their construction using non-uniform rational B-splines (NURBS).
+     We make the following assumptions on ry :
+    Assumption 2.8. Let Γ̂ be the reference Lipschitz boundary.
+     1. The functions (φi )i∈N ⊂ C 0,1 (Γ̂; R3 ) are such that for each y ∈ U one has
+        that ry : Γ̂ → Γy is bijective and bi-Lipschitz, and Γy is the boundary of a
+        bounded Lipschitz domain.
+     2. There exists p ∈ (0, 1) such that
+                                                      
+        (2.17)                b := ∥φj ∥C 0,1 (Γ̂,R3 )   ∈ ℓp (N).
+                                                          j∈N
+
+    Remark 2.9. Item 2 of Assumption 2.8 yields absolute uniform convergence of
+the series (2.15) as an element of C 0,1 (Γ̂, R3 ).
+    Example 2.10 (Example of affine-parametric transformations). A common ap-
+proach in the uncertainty quantification
+                                p             of partial differential equations on random
+domains is to choose φj = λj ψj , where (λj , ψj ), j ≥ 1, are the eigenfunctions
+of a covariance integral operator with covariance kernel C : Γ      b×Γ b → R3×3 . Such a
+kernel can, for example be obtained by taking the traces of matrix-valued covariance
+kernels in the whole of R3 , see, e.g., [23] for details. An illustration of possible domain
+transformations where the covariance function was chosen to be a diagonal Gaussian
+kernel is shown in Figure 2.1.
+7
+
+
+
+
+    Reference boundary Γ̂.
+
+
+
+                                       Examples of affine parametrically deformed
+                                                     boundary Γy .
+
+     Fig. 2.1: Illustration of a reference boundary Γ
+                                                    b and parametric boundaries Γy .
+
+
+
+    We are interested in extending the set of affine-parametric boundary parametriza-
+tions to a complex set of the form Oρ , and establishing its holomorphic dependence
+upon the parametric variables, in the sense of Definition 2.6.
+    Let us set
+                                  ⋆  n                     o
+(2.18)                      Γ̂ × Γ̂ := x̂, ŷ ∈ Γ̂ : x̂ ̸= ŷ .
+
+    Lemma 2.11. Let Assumption 2.8 be satisfied with b ∈ ℓp (N) and p ∈ (0, 1).
+There exists η > 0 and ε > 0 such that for any (b, ε)–admisible sequence ρ = (ρj )j≥1
+of numbers strictly larger than one it holds
+                                    (                                           )
+                                      (rz (x̂) − rz (ŷ)) · (rz (x̂) − rz (ŷ))
+(2.19)       inf        inf       ℜ                            2                  ≥ η > 0,
+            z∈Oρ (x̂×ŷ)∈(Γ̂×Γ̂)⋆                    ∥x̂ − ŷ∥
+
+   Proof. The proof of this result follows the exact same steps as in the proof of [30,
+Proposition 3.2]. For the sake of brevity, we skip it.
+    Lemma 2.12. Let Assumption 2.8 be satisfied. Then, there exists ε > 0 such that
+the map U ∋ y 7→ ry ∈ C 0,1 (Γ̂, R3 ) defined in (2.15) is (b, p, ε)-holomorphic and
+continuous.
+   Proof. The proof of this result follows the exact same steps as in the proof of [11,
+Lemma 5.8]. For the sake of brevity, we skip it.
+    2.4. Parametric Holomorphy of Boundary Functions. We study the para-
+metric holomorphy property for a variety of functions appearing in the parametric
+holomorphy analysis of BIOs to be carried out in section 3.
+8
+
+     2.4.1. Parametric Holomorphy of the Gram determinant. Let y ∈ U,
+f : Γy → C a measurable function. Since we assume Γ̂ to be Lipschitz, there exists a
+decomposition G of Γ̂ into finitely many open and disjoint patches τ , i.e.,
+                                           [
+(2.20)                                Γ̂ =   τ,
+                                                   τ ∈G
+
+such that each τ ∈ G is the image of a Lipschitz diffeomorphism χτ : τe → τ with
+τe ⊂ R2 . We remark that χτ is defined for each τe.
+     For each τ ∈ G, we set χτ,y = ry ◦ χτ and feτ,y = f ◦ ry ◦ χτ . Then, the surface
+integral of f over Γy can be written as
+                       Z            XZ              q
+(2.21)                   f (x)dsx =               u) gτ,y (e
+                                           feτ,y (e        u)de
+                                                              u,
+                       Γy                τ ∈G τe
+
+
+with the Gram determinant
+
+(2.22)                      gτ,y (e
+                                  u) = det Gτ,y (e
+                                                 u),            e ∈ τe,
+                                                                u
+
+of the Gram matrix
+                                                   ⊤               
+(2.23)              Gτ,y (e
+                          u) = Due χτ,y (e
+                                         u)             Due χτ,y (e
+                                                                  u) ,    e ∈ τe,
+                                                                          u
+
+                u) ∈ R3×2 signifies the Jacobian of χτ,y .
+where Due χτ,y (e
+     Lemma 2.13. Let Assumption 2.8 be satisfied. Then there exists ε > 0 such that
+for each τ ∈ G the maps
+
+(2.24)                            U ∋ y 7→ gτ,y ∈ L∞ (e
+                                                      τ)
+
+and
+                                              √
+(2.25)                            U ∋ y 7→         gτ,y ∈ L∞ (e
+                                                              τ)
+
+are (b, p, ε)-holomorphic and continuous. Moreover, for any (b, ε)–admisible sequence
+ρ = (ρj )j≥1 of numbers strictly larger than one, for the extension
+
+(2.26)                            Oρ ∋ z 7→ gτ,z ∈ L∞ (e
+                                                       τ)
+
+there exist 0 < ζ ≤ ζ < ∞ such that
+
+(2.27)       0 < ζ ≤ inf inf ℜ(gτ,z (e
+                                     u)) ≤ sup sup ℜ(gτ,z (e
+                                                           u)) ≤ ζ < ∞.
+                           e ∈e
+                      z∈Oρ u  τ                          e ∈e
+                                                    z∈Oρ u  τ
+
+In addition, for each τ ∈ G it holds
+                                         √
+(2.28)                            sup        gτ,z L∞ (eτ ) < ∞.
+                                  z∈Oρ
+
+      Proof. It follows from Item 2 in Assumption 2.8 that for each τ ∈ G we have that
+
+(2.29)                      U ∋ y 7→ Dxe χτ,y ∈ [L∞ (e
+                                                     τ )]3×2
+
+and, thus, also
+                                                                 2×2
+(2.30)                        U ∋ y 7→ Gτ,y ∈ [L∞ (e
+                                                   τ )]
+9
+
+is (b, p, ε′ )-holomorphic and continuous with (b, p, ε′ ) as in Lemma 2.12. Since the
+determinant is a polynomial, this yields (b, p, ε′ )-holomorphy of gτ,z . Moreover, for
+each y ∈ U, the Gram matrix Gτ,y is positive definite and symmetric. Thus, it has
+real and positive eigenvalues whose product coincides with gτ,y . Since the eigenvalues
+depend continuosly on Gτ,y , this yields that gτ,y is bounded uniformly from below
+and above. Thus, there is ε > 0 such that (2.27) and (2.28) hold, which implies the
+(b, p, ε)-holomorphy and continuity of (2.25).
+      2.4.2. The Pullback Operator. For each y ∈ U and φ ∈ L2 (Γy ), we set
+
+(2.31)                              τy φ := φ ◦ ry ∈ L2 (Γ̂).
+
+      Lemma 2.14. Let Assumption 2.8 be satisfied. Then, for each y ∈ U the map
+
+(2.32)                        L2 (Γy ) ∋ φ 7→ φ̂ := τy φ ∈ L2 (Γ̂)
+
+defines an isomorphism, i.e. τy ∈ Liso (L2y (Γ), L2 (Γ̂)) for each y ∈ U.
+    Proof. As a consequence of Assumption 2.8 for each y ∈ U we obtain
+                Z               XZ                       q
+                        2                              2
+(2.33)            |φ(x)| dsx =       |(τy φ ◦ χτ ) (e
+                                                    u)|    gτ,y (e
+                                                                 u)de
+                                                                    u,
+                 Γy                   τ ∈G τe
+
+
+and
+                Z                           XZ
+                                2                                          2
+                                                                               p
+(2.34)               |(τy φ) (x̂)| dsx̂ =             |(τy φ ◦ χτ ) (e
+                                                                     u)|           gτ (e
+                                                                                       u)de
+                                                                                          u,
+                                            τ ∈G τe
+                Γ̂
+
+where gτ is the Gram determinant of χτ . Using (2.27) on U ⊂ Oρ yields the assertion.
+    2.4.3. Parametric Shape Holomorphy of the Normal Vector. Certain
+integral operators, such as the double layer operator in potential layer theory, depend
+on the outward pointing normal. To this end, we establish parametric holomorphy of
+the outward pointing normal vector.
+   Lemma 2.15. Let Assumption 2.8 be fulfilled and (b, p, ε) as in Lemma 2.13.
+Then, pullback of the outward pointing normal
+
+(2.35)                         U ∋ y 7→ n̂y := τy nΓy ∈ L∞ (Γ̂)
+
+is (b, p, ε)-holomorphic and continuous.
+     Proof. Let τ ∈ G, χτ,y = ry ◦ χτ , and x̂ = χτ (e   u). Then, the non-normalized
+outward-pointing normal
+                                                         
+(2.36)                       m̂y (x̂) = ∂1 χτ,y × ∂2 χτ,y (û)
+                                                                          p
+is (b, p, ε)-holomorphic due to Lemma 2.12. Moreover, due to ∥m̂y (x̂)∥ = gτ,y (e u) for
+all y ∈ U, Lemma 2.13 implies that also ∥m̂y ∥ is (b, p, ε)-holomorphic and continuous.
+Thus, since
+                                               m̂y (x̂)
+(2.37)                           n̂y (x̂) =              ,     x̂ ∈ Γ̂,
+                                              ∥m̂y (x̂)∥
+
+(2.27) implies the assertion.
+10
+
+    2.5. Riesz-Thorin Interpolation Theorem. We briefly recall a result con-
+cerning the boundedness of BIOs in a L2 -based setting, to be used in the parametric
+holomorphy analysis in section 3. To this end, let Γ be a bounded Lipschitz boundary
+in R3 and
+                                  Z
+(2.38)             (TΓ φ)(x)  :=    t(y, x − y)φ(y)dsy , x ∈ Γ,
+                                    Γ
+
+an integral operator with kernel t : Γ × R3 \{0} → C. In the following, to show
+the mapping property TΓ : L2 (Γ) → L2 (Γ), we rely on the Riesz-Thorin interpolation
+theorem [42, Theorem 2.b.14], which states that the operator norm of TΓ : L2 (Γ) →
+L2 (Γ) is bounded according to
+                                              1                       1
+(2.39)        ∥TΓ ∥L (L2 (Γ),L2 (Γ)) ≤ ∥TΓ ∥L
+                                            2
+                                              (L1 (Γ),L1 (Γ)) ∥TΓ ∥L (L∞ (Γ),L∞ (Γ)) .
+                                                                   2
+
+
+
+To estimate the operator norms in the upper bound of (2.39) we use their explicit
+characterizations
+                                                  Z
+(2.40)            ∥TΓ ∥L (L1 (Γ),L1 (Γ)) = ess sup |t(y, x − y)|dsx ,
+                                                  y∈Γ
+                                                        Γ
+                                                        Z
+(2.41)            ∥TΓ ∥L (L∞ (Γ),L∞ (Γ)) = ess sup          |t(y, x − y)|dsy .
+                                                  x∈Γ
+                                                        Γ
+
+     3. Parametric Shape Holomorphy of Boundary Integral Operators.
+In this section, we present and prove the parametric holomorphy property for the
+parameter-to-operator (1.3) and parameter-to-solution maps (1.4) in an L2 -based set-
+ting. To this end, for each y ∈ U and by using the pullback operator τy : L2 (Γy ) →
+L2 (Γ̂), we can transport the BIO Ay : L2 (Γy ) → L2 (Γy ) introduced in (1.2) to the
+reference boundary Γ̂ as follows
+(3.1)                                Ây := τy Ay τy−1 .
+As a consequence of Lemma 2.14, for each y ∈ U, one has that Ay : L2 (Γy ) → L2 (Γy )
+is a bounded linear operator if and only if Ây : L2 (Γ̂) → L2 (Γ̂) is so as well.
+     The remainder of the section is structured as follows. In subsection 3.1, assuming
+that the kernel function a : Γy × R → C is bounded, we prove parametric holomorphy
+the map y 7→ Ây , in the sense of Definition 2.6. Next, in subsection 3.2, we no
+longer assume a(·, ·) to be bounded, but only integrable, and extend the parametric
+holomorphy result to this scenario. Finally, in subsection 3.3, we establish parametric
+holomorphy of the parameter-to-solution map.
+    3.1. Parametric Shape Holomorphy for BIOs with Bounded Kernel.
+We proceed to establish parametric shape holomorphy of a class of BIOs characterized
+by a bounded kernel function.
+    Theorem 3.1. Let Assumption 2.8 be fulfilled with b ∈ ℓp (N) and p ∈ (0, 1). For
+each τ ∈ G we define
+(3.2)                e ) := a (ry ◦ χτ (e
+           kτ,y (x̂, u                  u) , ry (x̂) − ry ◦ χτ (e
+                                                                u)) ,          e ) ∈ Γ̂ × τe.
+                                                                          (x̂, u
+In addition, for each τ ∈ G we assume that the map
+                                                     
+(3.3)                       U ∋ y 7→ kτ,y ∈ L∞ Γ̂ × τe
+11
+
+is (b, p, ε)-holomorphic and continuous for some ε > 0. Then, the map
+                                                  
+(3.4)                    A : U → L L2 (Γ̂), L2 (Γ̂) : y 7→ Ây
+
+with Ây as in (3.1) is (b, p, ε)-holomorphic and continuous.
+    Proof. Throughout, let ρ := (ρj )j≥1 be any (b, ε)-admissible sequence of numbers
+of numbers strictly larger than one. For the sake of readability, we divide the proof
+into three steps.
+
+    Step A : Localization of Ây to a patch. Using the decomposition into
+patches G of the reference boundary Γ̂ as introduced in (2.20), for any φ̂ ∈ L2 (Γ̂) and
+y ∈ U one has
+                                     X         
+(3.5)                    Ây φ̂ (x̂) =    Âτ,y φ̂ (x̂) , x̂ ∈ Γ̂,
+                                              τ ∈G
+
+
+where, for φ̂ ∈ L2 (Γ̂), we set
+                                        Z
+(3.6)                                                e ) (φ̂ ◦ χτ ) (e
+                          Âτ,y φ̂ (x̂) := bτ,y (x̂, u               u) de
+                                                                         u,
+                                              τe
+
+with
+                                                   q
+(3.7)                      e ) := kτ,y (x̂, u
+                 bτ,y (x̂, u                e)      gτ,y (e
+                                                          u),          (x̂, û) ∈ Γ̂ × τe.
+
+To obtain an extension of (3.6) in y ∈ U to complex-valued inputs z ∈ Oρ , for each
+τ ∈ G, let kτ,z denote the holomorphic extension of kτ,y to z ∈ Oρ and define
+                                                q
+(3.8)                       e ) := kτ,z (x̂, u
+                  bτ,z (x̂, u                e ) gτ,z (e        e ) ∈ Γ̂ × τe,
+                                                       u), (x̂, u
+
+and
+                                        Z
+(3.9)                                                e ) (φ̂ ◦ χτ ) (e
+                          Âτ,z φ̂ (x̂) := bτ,z (x̂, u               u) de
+                                                                         u,
+                                              τe
+
+for φ̂ ∈ L2 (Γ̂). This induces the map
+                                                   
+(3.10)                   Aτ : U → L L2 (Γ̂), L2 (Γ̂) : y 7→ Âτ,y .
+
+    Step B : (b, p, ε)-holomorphy of Aτ . Now, for each τ ∈ G, the (b, p, ετ,g )-
+holomorphy and continuity of (2.25) and the (b, p, ετ,k )-holomorpy and continuity of
+(3.3) imply that the map
+                                                        
+(3.11)                     U ∋ y 7→ bτ,y ∈ L∞ Γ̂ × τe
+
+is (b, p, ετ )-holomorphic with ετ = min{ετ,g , ετ,k } > 0 and continuous. Moreover, for
+all z ∈ Eρ it holds
+
+(3.12)                     Âτ,z                         ≤ Cτ ∥bτ,z ∥L∞ (Γ̂×eτ ) ,
+                                   L (L2 (Γ̂),L2 (Γ̂))
+12
+
+which, together with the (b, p, ε)-holomorphy of the map y 7→ bτ,y from (3.11), allows
+to verify Item 1 and Item 3 in the Definition 2.6 of (b, p, ε)-holomorphy for the map
+(3.10).
+     To verify Item 2 we note that the (b, p, ε)-holomorphy of (3.11) implies that for
+all z ∈ Oρ we have that bτ,z is holomorphic, i.e., it holds
+                                 bτ,z+hej − bτ,z − h∂zj bτ,z L∞ (Γ̂×eτ )
+(3.13)                   lim +                                                    = 0.
+                       |h|→0                        |h|
+From the linearity of the integral and in analogy to (3.12) we obtain
+
+                  Âτ,z+hej − Âτ,z − h∂zj Âτ,z
+                                                   L2 (Γ̂)→L2 (Γ̂)
+
+                                     ≤ Cτ bτ,z+hej − bτ,z − h∂zj bτ,z L∞ (Γ̂×eτ ) ,
+where Cτ > 0 does not depend on h, which implies
+
+                               Âτ,z+hej − Âτ,z − h∂zj Âτ,z
+                                                                     L2 (Γ̂)→L2 (Γ̂)
+(3.14)                 lim +                                                           = 0,
+                     |h|→0                          |h|
+i.e., that Âτ,z is holomorphic for each z ∈ Oρ . Therefore, we have verified Item 2 in
+Definition 2.6 and (3.10) is (b, p, ε)-holomorphic for each τ ∈ G.
+Step C : (b, p, ε)-holomorphy of A. It remains to conclude that A is (b, p, ε)-
+holomorphic with ε taken as the minimum ε of all patches (whose number is finite),
+thus rendering a strictly positive value. It follows from (3.5) that
+                                            X
+(3.15)                                  A=      Aτ
+                                                   τ ∈G
+
+and since the addition of a finite number of holomorphic maps preserves holomorphy,
+this yields the desired result.
+    3.2. Parametric Shape Holomorphy of BIOs with Singular Kernel. We
+now address the case in which the kernel function a : Γy × R3 → C of (1.2) is allowed
+to have a singularity in the second variable, however we assume that is integrable.
+Let us define
+(3.16)                             U := {z ∈ C3 : ℜ{z · z} > 0}.
+
+
+    Theorem 3.2. Let Assumption 2.8 be fulfilled with b ∈ ℓp (N) and p ∈ (0, 1). In
+addition, assume that
+      1. There exists ε > 0 such that for each τ ∈ G, u
+                                                      e ∈ τe and for all z ∈ U the map
+           (3.17)                     U ∋ y 7→ a (ry ◦ χτ (e
+                                                           u) , z) ∈ C
+          is (b, p, ε)-holomorphic and continuous.
+       2. Let ρ := (ρj )j≥1 be any (b, ε)-admissible sequence of numbers strictly larger
+          than one. For any z ∈ Oρ , u e ∈ τe, and τ ∈ G, the map1
+           (3.18)                      U ∋ z 7→ a (rz ◦ χτ (e
+                                                            u) , z) ∈ C
+           is holomorphic.
+     1 We note the subtle difference in notation between the parametric variable z ∈ U and the spatial
+
+variable z ∈ U.
+13
+
+       3. Again, let ρ := (ρj )j≥1 be any (b, ε)-admissible sequence of numbers strictly
+          larger than one. There exists Ca > 0 and  ν ∈ (0,
+                                                            2) such that for any τ ∈ G,
+                                                                            ⋆
+         e ∈ τe, and z ∈ Oρ one has for (x̂, ŷ) ∈ Γ̂ × Γ̂
+         u
+
+                                                                                   Ca
+         (3.19)         |a (rz ◦ χτ (ŷ) , rz (x̂) − rz (ŷ))| ≤                             ν.
+                                                                          ∥rz (x̂) − rz (ŷ)∥
+      Then, the map
+                                                      
+(3.20)                       A : U → L L2 (Γ̂), L2 (Γ̂) : y 7→ Ây
+
+with Ây as in (3.1) is (b, p, ε)-holomorphic and continuous.
+For the proof of the theorem, we follow the general strategy of the proof of Theorem 3.1
+and make the necessary modifications for singular kernel functions.
+    Proof of Theorem 3.2. As per usual, throughout this proof let ρ := (ρj )j≥1 be
+any sequence of numbers strictly larger than one that is (b, ε)-admissible for some
+ε > 0.
+
+   Step A : Localization of Ây to a patch. In analogy to the proof of Theo-
+rem 3.1 we set
+
+(3.21)                          e ) := a (ry ◦ χτ (e
+                      kτ,y (x̂, u                  u) , ry (x̂) − ry ◦ χτ (e
+                                                                           u))
+
+and
+                                                                   q
+(3.22)                                    e ) := kτ,z (x̂, u
+                                bτ,z (x̂, u                e)          gτ,z (e
+                                                                             u)
+
+              e ) ∈ Γ̂ × τe with x̂ ̸= χτ (e
+for each (x̂, u                            u), τ ∈ G, and z ∈ Oρ and define
+                                         Z
+(3.23)                     Âτ,z φ̂ (x̂) := bτ,z (x̂, û) (φ̂ ◦ χτ ) (e
+                                                                      u) de
+                                                                          u,
+                                                 τe
+
+for φ̂ ∈ L2 (Γ̂). Using the Riesz-Thorin interpolation introduced in subsection 2.5 we
+obtain for each τ ∈ G
+                                                      1                              1
+                                                      2                              2
+(3.24)        Âτ,z                         ≤ Âτ,z                          Âτ,z                         .
+                      L (L2 (Γ̂),L2 (Γ̂))             L (L1 (Γ̂),L1 (Γ̂))            L (L∞ (Γ̂),L∞ (Γ̂))
+
+Lemma 2.11 yields for each τ ∈ G and for any z ∈ Oρ
+                                      2
+          ∥rz (x̂) − rz ◦ χτ (e
+                              u)∥ ≥ ℜ{(rz (x̂) − rz ◦ χτ (e
+                                                          u)) · (rz (x̂) − rz ◦ χτ (e
+                                                                                    u))}
+(3.25)                                                         2
+                                          ≥ η ∥x̂ − χτ (e
+                                                        u)∥
+                                          > 0.
+
+This, together with Item 3 from the assumptions, yields
+                                                  Ca
+                                                                  q
+                      |bτ,z (x̂, û)| ≤                        ν    gτ,z (e
+                                                                          u)
+                                       ∥rz (x̂) − rz ◦ χτ (e
+                                                           u)∥
+(3.26)
+                                              C
+                                              ea        q
+                                     ≤               ν    gτ,z (e
+                                                                u) ,
+                                       ∥x̂ − χτ (e
+                                                 u)∥
+14
+
+with Cea = Ca η −ν/2 and for any (x̂, û) ∈ Γ̂×e   τ with x̂ ̸= χτ (e u). Thus, for each z ∈ Oρ ,
+it holds
+                                               Z
+          Âτ,z                      = ess sup   |bτ,z (x̂, u
+                                                            e )| dsx̂
+                 L (L1 (Γ̂),L1 (Γ̂))     e ∈e
+                                         u  τ
+                                                     Γ̂
+(3.27)                                                                            Z
+                                                                                                   1
+                                                           q
+                                     ≤C
+                                      ea ess sup                     u) ess sup
+                                                               gτ,z (e                                    ν dsx̂ ,
+                                               e ∈e
+                                               u  τ                      e ∈e
+                                                                         u  τ               ∥x̂ − χτ (e
+                                                                                                      u)∥
+                                                                                  Γ̂
+
+where the latter integral is finite for any u e ∈ τe since ν ∈ (0, 2).
+    Furthermore, for each z ∈ Oρ , it holds
+                                             Z
+         Âτ,z                     = ess sup |bτ,z (x̂, u e )| de
+                                                                u
+               L (L∞ (Γ̂),L∞ (Γ̂))     x̂∈Γ̂
+                                             τe
+                                                                       Z
+                                                                                                    1
+                                                 q
+(3.28)                             ≤ C
+                                     ea ess sup gτ,z (e  u )   ess sup                                    ν de
+                                                                                                             u
+                                                    û∈e
+                                                       τ                  x̂∈Γ̂              ∥x̂ − χτ (e
+                                                                                                       u)∥
+                                                                                       τe
+                                                                     Z
+                                                                                                  1
+                                                   q
+                                        ≤C                u) ess sup
+                                         ea ess sup gτ,z (e                                           ν dsŷ ,
+                                                    û∈e
+                                                       τ                  x̂∈Γ̂              ∥x̂ − ŷ∥
+                                                                                       Γ̂
+
+where the assumptions on ν imply again that latter integral is uniformly bounded for
+all x̂ ∈ Γ̂. This shows that Âτ,z : L2 (Γ̂) → L2 (Γ̂) is a bounded linear operator and
+allows us to define for each τ ∈ G
+                                                     
+(3.29)                 Aτ : Oρ → L L2 (Γ̂), L2 (Γ̂) : z 7→ Âτ,z .
+
+    Step A’ : Regularization of localized operators Âτ,z . Let ϕ : [0, ∞) → R
+be a C 1 ([0, ∞)) function with
+                                   
+                                   = 0
+                                            t ∈ [0, 21 ],
+(3.30)                         ϕ(t) ∈ [0, 1] t ∈ ( 21 , 1),
+                                   
+                                    =1       t ∈ [1, ∞).
+                                   
+
+For each n ∈ N, τ ∈ G, and z ∈ Oρ define
+                                                                                   ν
+(3.31)                    b(n)
+                           τ,z (x̂, u                e ) ϕ(n ∥x̂ − χτ (e
+                                    e ) := bτ,z (x̂, u                 u)∥ )
+
+and
+                                      Z
+(3.32)                Â(n)
+                        τ,z φ̂  (x̂) :=   b(n)      e ) (φ̂ ◦ χτ ) (e
+                                           τ,z (x̂, u               u) de
+                                                                        u,              x̂ ∈ Γ̂,
+                                        τe
+
+
+for all φ̂ ∈ L2 (Γ̂). Using the Riesz-Thorin interpolation theorem (2.39) we obtain
+
+             Âτ,z − Â(n)
+                       τ,z
+                              L (L2 (Γ̂),L2 (Γ̂))
+(3.33)                                          1                                            1
+                                                2                                            2
+                          ≤ Âτ,z − Â(n)
+                                      τ,z                            Âτ,z − Â(n)
+                                                                               τ,z                                .
+                                               L (L1 (Γ̂),L1 (Γ̂))                          L (L∞ (Γ̂),L∞ (Γ̂))
+15
+
+To estimate this quantity, we note that for x̂ ∈ Γ̂ it holds
+                                  
+            Âτ,z φ̂ (x̂) − Â(n)
+                               τ,z φ̂  (x̂)
+(3.34)
+                             Z
+                                                                    ν
+                           = bτ,z (x̂, u  e ) (1 − ϕ(n ∥x̂ − χτ (e
+                                                                 u)∥ )) (φ̂ ◦ χτ ) (e
+                                                                                    u) de
+                                                                                        u.
+                                 τe
+
+
+Therein, along the lines of step A , the integrand can be estimated as
+(3.35)
+                                                                        ν
+                                               ea (1 − ϕ(n ∥x̂ − χτ (e
+                                                                     u)∥ ))
+                                                                            q
+                                        ν
+   |bτ,z (x̂, u
+              e ) (1 − ϕ(n ∥x̂ − χτ (e
+                                     u)∥ ))| ≤ C                     ν             u) ,
+                                                                             gτ,z (e
+                                                       ∥x̂ − χτ (e
+                                                                 u)∥
+
+for (x̂, û) ∈ Γ̂ × τe with x̂ ̸= χτ (e
+                                      u). Thus, it holds
+
+                Âτ,z − Â(n)
+                          τ,z
+                                L (L1 (Γ̂),L1 (Γ̂))
+                                            Z
+                                                                                                    ν
+                           = ess sup             |bτ,z (x̂, u
+                                                            e )| (1 − ϕ(n ∥x̂ − χτ (e
+                                                                                    u)∥ )) dsx̂
+(3.36)                          e ∈e
+                                u  τ
+                                            Γ̂
+                                                                                                        ν
+                                                                                 1 − ϕ(n ∥x̂ − ŷ∥ )
+                                                 q                          Z
+                           ≤C
+                            ea ess sup                     u) ess sup
+                                                     gτ,z (e                                  ν      dsx̂ .
+                                      e ∈e
+                                      u  τ                      ŷ∈Γ̂                ∥x̂ − ŷ∥
+                                                                            Γ̂
+
+On the other hand, it holds
+
+              Âτ,z − Â(n)
+                        τ,z
+                              L (L∞ (Γ̂),L∞ (Γ̂))
+                                       Z
+                                                                                                ν
+                          ≤ ess sup          |bτ,z (x̂, u
+                                                        e ) (1 − ϕ(n ∥x̂ − χτ (e
+                                                                               u)∥ ))| de
+                                                                                        u
+                              x̂∈Γ̂
+                                       τe
+                                                                                  ν
+(3.37)                                                     1 − ϕ(n ∥x̂ − χτ (e
+                                                        Z
+                                                                               u)∥ )
+                                     q
+                          ≤C
+                           ea ess sup       u) ess sup
+                                      gτ,z (e                                 ν       de
+                                                                                       u
+                                e ∈e
+                                u  τ              x̂∈Γ̂         ∥x̂ − χτ (eu)∥
+                                                        τe
+                                                                            ν
+                                                           1 − ϕ(n ∥x̂ − ŷ∥ )
+                                     q                  Z
+                          ≤C                u) ess sup
+                           ea ess sup gτ,z (e                            ν     dsŷ .
+                                e ∈e
+                                u  τ             x̂∈Γ̂         ∥x̂ − ŷ∥
+                                                                       Γ̂
+
+Upon noting that the integrals in (3.36) and (3.37) are equal, it remains to estimate
+the essential supremum of this integral. Let us calculate
+                                        ν
+                       1 − ϕ(n ∥x̂ − ŷ∥ )
+                     Z                                      Z
+                                                                        1
+             ess sup                ν      dsŷ ≤ ess sup                    ν dsŷ
+               x̂∈Γ̂       ∥x̂ − ŷ∥                x̂∈Γ̂          ∥x̂ −  ŷ∥
+                                                                                          1
+                     Γ̂                                                     Γ̂∩B x̂,n− ν
+                                                                 Z
+                                                                                           1
+                                                            ≤C                                 de
+                                                                                                u
+                                                                                  1
+                                                                                           u∥ν
+                                                                                          ∥e
+                                                                                     
+                                                                   B        x̂,n− ν
+(3.38)
+                                                                    −   1
+                                                                  n
+                                                                  Z ν Z2π
+                                                            ≤C                   r1−ν drdθ
+                                                                   0        0
+                                                                2π ν−2
+                                                            ≤C     n ν ,
+                                                               2−ν
+16
+
+where the constant C > 0 depends only on Γ̂, and not on n or ν.
+   Next, recalling (3.33) we get
+
+                                                                      2π
+                                                                                                   q             ν−2
+(3.39)   sup    Âτ,z − Â(n)
+                          τ,z                              ≤ CC
+                                                              ea            sup ess sup                      u) n ν .
+                                                                                                       gτ,z (e
+         z∈Oρ                   L(   L2 (Γ̂),L2 (Γ̂)   )             2 − ν z∈Oρ ue∈eτ
+                                                                           |          {z                     }
+                                                                                             (♠)
+
+
+As a consequence of Lemma 2.13, the term (♠) in (3.39) is bounded. Recalling that
+we have assumed ν ∈ (0, 2) implies
+
+                                                   (n)
+(3.40)                    lim sup        Âτ,z − Âτ,z                                = 0.
+                        n→∞ z∈Oρ                                L (L2 (Γ̂),L2 (Γ̂))
+
+
+This implies that for each τ ∈ G
+                                                     
+(3.41)                  A(n)
+                         τ   : Oρ → L L2 (Γ̂), L2 (Γ̂) : z 7→ Â(n)
+                                                                τ,z
+
+
+converges uniformly in Oρ to Aτ from (3.29).
+                                                                        (n)
+    Step B : (b, p, ε)-holomorphy of localized, regularized operators Âτ,y .
+We aim to verify the assumptions of Theorem 3.1 to show that
+                                                 
+(3.42)               A(n)
+                       τ  : U → L L2 (Γ̂), L2 (Γ̂) : y 7→ Â(n)
+                                                            τ,y
+
+
+is (b, p, ε)-holomorphic with ε > 0 independent of n ∈ N. Thus, by setting
+                                                                                       ν
+(3.43)                  k(n)
+                         τ,y (x̂, u                e ) ϕ(n ∥x̂ − χτ (e
+                                  e ) := kτ,y (x̂, u                 u)∥ )
+
+with kτ,y from (3.21) we need to show that
+                                                            
+                                                  ∞
+(3.44)                           U ∋ y 7→ k(n)
+                                           τ,y ∈ L    Γ̂ × τe
+
+is (b, p, ε)-holomorphic with ε > 0, again, independent of n and continuous. To this
+end, due to (3.25), for each fixed (x̂, û) ∈ Γ̂ × τe such that x ̸= χτ (e
+                                                                         u) and any z ∈ Oρ
+it holds
+
+(3.45)              (rz (x̂) − rz ◦ χτ (e
+                                        u)) · (rz (x̂) − rz ◦ χτ (e
+                                                                  u)) ∈ U.
+
+Thus, due to Item 3 in the assumptions and (3.25), it follows that
+                                                                                           ν
+                                                          ϕ(n ∥x̂ − χτ (eu)∥ )
+                    sup k(n)
+                         τ,z (x̂, û) ≤ Ca sup                                 ν
+                   z∈Oρ                            z∈Oρ ∥rz (x̂) − ry ◦ χτ (e
+                                                                            u)∥
+                                                                               ν
+(3.46)                                             ϕ(n ∥x̂ − χτ (e
+                                                                 u)∥ )
+                                           ≤C
+                                            ea                     ν
+                                                     ∥x̂ − χτ (e
+                                                               u)∥
+                                            ea n sup |ϕ′ (t)| .
+                                           ≤C
+                                                           t∈[0,∞)
+
+
+Thus,
+
+(3.47)                    sup    k(n)
+                                  τ,z
+                                                             ea n sup |ϕ′ (t)| .
+                                                            ≤C
+                          z∈Oρ             L∞ (Γ̂×e
+                                                  τ)                 t∈[0,∞)
+17
+
+This allows to verify Item 1 and Item 3 in the Definition 2.6 of (b, p, ε)-holomorphy
+and it only remains to verify Item 2.
+    Unfortunately,
+                 we cannot proceed as in step B of the proof of Theorem 3.1 as
+     / L∞ Γ̂ × τe due to the singularity of the kernel function and, thus, Oρ ∋
+kτ,z ∈
+                     
+z 7→ kτ,z ∈ L∞ Γ̂ × τe is not a holomorphic map. Instead, we observe that for each
+(x̂, û) ∈ Γ̂ × τe the map U ∋ y 7→ ry (x̂) − ry ◦ χτ (e
+                                                       u) ∈ C is (b, p, ε)-holomorphic as a
+consequence of Lemma 2.12, with ε > 0 independent of (x̂, û) ∈ Γ̂ × τe. Consequently,
+recalling Item 1 and Item 2 in the assumptions, we may conclude that for each fixed
+(x̂, û) ∈ Γ̂ × τe such x̂ ̸= χτ (e
+                                  u) that the map
+
+(3.48)                                        U ∋ y 7→ kτ,y (x̂, û) ∈ C
+
+is (b, p, ε)-holomorphic for some ε > 0 that does not depend on (x̂, û) ∈ Γ̂ × τe. To
+show parametric holomorphy on Γ̂ × τe, let z ∈ Oρ , j ∈ N and consider h ∈ C small
+enough such that z + hej ∈ Oρ . Using Taylor’s expansion in the direction zj we get
+           (n)                                                                    ν
+          kτ,z+hej (x̂, û) = k(n)
+                                                        
+                               τ,z (x̂, û) + h ∂zj kτ,z (x̂, û)ϕ(n ∥x̂ − χτ (e
+                                                                               u)∥ )
+
+(3.49)                                        Z1                        
+                                          2                                                        ν
+                                     +h            (1 − η) ∂z2j kτ,z+ηhej (x̂, û)ϕ(n ∥x̂ − χτ (e
+                                                                                                u)∥ )dη.
+                                              0
+
+    Let ρej < ρj . For each z ∈ Oρe with ρe = (ρ1 , ρ2 , . . . , ρej , . . . ) there exists y ∈ U
+such that |zj − yj | < ρej − 1. Consider h ∈ C satisfying 0 < |h| < ρj − ρej . Set
+
+(3.50)                                             ζh = ρj − ρej − |h|
+
+We need to ensure B(zj + ηh, ζh ) ⊂ Oρj for any η ∈ [0, 1]. For zej ∈ B(zj + ηh, ζh ) we
+have
+                              |e
+                               zj − yj | ≤ |e
+                                            zj − zj − ηh| + |h| + |zj − yj |
+(3.51)
+                                              ≤ ζh + |h| + ρej − 1 ≤ ρj − 1.
+
+Thus, for ζh as in (3.51) Cauchy’s integral formula yields
+                           
+                                                          ν
+              ∂z2j kτ,z+ηhej (x̂, û)ϕ(n ∥x̂ − χτ (eu)∥ )
+                                     Z
+(3.52)                     1                       kτ,z′ (x̂, û)                  ν
+                        =                                                       u)∥ )dzj′ ,
+                                                                  ϕ(n ∥x̂ − χτ (e
+                           πı                  (zj′ − zj − ηh)3
+                                    zj′ ∈∂B(zj +hη,ζh )
+
+
+with z ′ = (z1 , . . . , zj′ , . . . ), and
+                                    
+                                                               ν    2
+(3.53)                 ∂z2j kτ,z+ηhej (x̂, û)ϕ(n ∥x̂ − χτ (e
+                                                            u)∥ ) ≤ 2 sup k(n) (x̂, û) .
+                                                                   ζh z∈Oρ τ,z
+
+     Hence, from (3.49),
+                       (n)          (n)
+                   kτ,z+hej − kτ,z           (n)                      |h|
+(3.54)                                    − gτ,z                  ≤        sup k(n)            ,
+                             h                                        ζh2 z∈Oρ τ,z L∞ (Γ̂×eτ )
+                                                      L∞ (Γ̂×e
+                                                             τ)
+18
+                      
+       (n)
+where gτ,z ∈ L∞ Γ̂ × τe is defined for each n ∈ N as
+
+                           (n)
+                                                                            ν
+(3.55)                    gτ,z (x̂, û) := ∂zj kτ,z (x̂, û)ϕ(n ∥x̂ − χτ (e
+                                                                          u)∥ ),
+
+and using (3.47) we obtain
+                    (n)           (n)
+                   kτ,z+hej − kτ,z
+(3.56)                                     (n)
+                                        − gτ,z                  ea |h| n sup |ϕ′ (t)| .
+                                                             ≤ CC
+                            h                                      ζh2 t∈[0,∞)
+                                                 L∞ (Γ̂×e
+                                                        τ)
+
+                                                          
+                                           (n)
+Hence, for each n ∈ N, the map Oρe ∋ z 7→ kτ,z ∈ L∞ Γ̂ × τe is holomorphic at each
+z ∈ Oρe in the direction zj .                 
+                                        (n)
+    To show that U ∋ y 7→ kτ,y ∈ L∞ Γ̂ × τe is (b, p, ε)-holomorphic, we observe
+that for any ρ > 1 one has
+                                     [
+(3.57)                          Oρ =      Oρe
+                                                     ρ
+                                                     e:e
+                                                       ρ<ρ
+
+and one can extend the aforementioned property to z ∈ Oρ . Therefore, we have
+verified Item 2 in Definition 2.6 and (3.10) is (b, p, ε)-holomorphic for each τ ∈ G with
+ε > 0 independent of n ∈ N.
+     Step C : (b, p, ε)-holomorphy of A. Now, fix τ ∈ G, and consider
+                                                             
+                               τ : Oρ → L L (Γ̂), L (Γ̂)
+                             A(n)                2       2
+
+
+         (n)                                                                (n)
+with Aτ        as defined in (3.41). Then, A and A’ show that Aτ                  converges uniformly
+                                                                        (n)
+to Aτ on Oρ with Aτ as in (3.29). Step B                    shows that Aτ is (b, p, ε)-holomorphic
+with ε > 0 independent of n. Thus, Lemma 2.4 yields that Aτ is (b, p, ε)-holomorphic.
+    In the same way as in Step C in the proof of Theorem 3.1, we now conclude that
+                                        X
+(3.58)                              A=      Aτ
+                                                     τ ∈G
+
+with A as in (3.20) is (b, p, ε)-holomorphic for some ε > 0, which is the assertion.
+    3.3. Parametric Shape Holomorphy of the Parameter–to–Solution Map.
+A key consequence of the presently obtained parametric holomorphy result of the
+parameter-to-operator map (1.3) is that of the parameter-to-solution map (1.4).
+     Corollary 3.3. Let Assumption 2.8 be satisfied with b ∈ ℓp (N) and p ∈ (0, 1),
+and let the assumptions of Theorem 3.2 be fulfilled as well. In addition, assume that
+Ây ∈ Liso (L2 (Γ̂), L2 (Γ̂)) for each y ∈ U and that the map U ∋ y 7→ fˆy ∈ L2 (Γ̂) is
+(b, p, ε)-holomorphic and continuous for some ε > 0. Then there exists ε′ > 0 such
+that the parameter-to-solution map
+
+(3.59)                           S : U → L2 (Γ̂) : y 7→ uy := Â−1 ˆ
+                                                                y fy ,
+
+is (b, p, ε′ )-holomorphic and continuous.
+    Proof. The assertion then follows as a direct consequence from Item 2 and Item 3
+in Proposition 2.5.
+19
+
+    4. Applications to Boundary Integral Equations on Parametric Bound-
+aries. In this section, we explore the applicability of the main result of section 3, i.e.
+Theorem 3.2, to the boundary integral operators obtained from the boundary reduc-
+tion of the sound-soft Helmholtz scattering problem.
+    4.1. Model Problem: Sound-Soft Acoustic Scattering. Let D ⊂ R3 be a
+bounded Lipschitz domain with boundary Γ := ∂D and denote by Dc := R3 \D the
+corresponding exterior domain. Given κ > 0 and dˆinc ∈ S2 := {x ∈ R3 : ∥x∥ = 1}, we
+define an incident plane wave uinc (x) := exp(ıκx · dˆinc ) and aim to find the scattered
+wave uscat ∈ Hloc
+               1
+                  (Dc ) such that the total field u := uinc + uscat satisfies
+
+(4.1a)                            ∆u + κ2 u = 0,           in Dc ,
+(4.1b)                                         u = 0,      on Γ,
+
+and the scattered field additionally satisfies the Sommerfeld radiation conditions
+                              ∂uscat
+                                     (x) − ıκuscat (x) = o r−1
+                                                               
+(4.2)
+                               ∂r
+as r := ∥x∥ → ∞, uniformly in x̂ := x/r. Thus, since uinc satisfies (4.1a) on its own,
+we seek uscat ∈ Hloc
+                 1
+                     (Dc ) such that
+
+(4.3a)                       ∆uscat + κ2 uscat = 0,         in Dc ,
+(4.3b)                                       uscat = −uinc ,       on Γ,
+
+and (4.2) holds.
+    4.2. Boundary Integral Operators. We proceed to perform a boundary re-
+duction of (4.2) and (4.3) by means of boundary potentials in order to obtain a
+equivalent boundary integral formulation. To this end, we first introduce the Green’s
+function of the Helmholtz operator with leading frequency κ ∈ R in R3
+                                           exp(ıκ ∥z∥)
+(4.4)                      G(κ) (z) :=                 ,    z ∈ R3 \{0},
+                                             4π ∥z∥
+
+with ı2 = −1 being the imaginary complex unit. Next, we define the acoustic single
+                 (κ)      1
+layer potential SΓ : H − 2 (Γ) → Hloc
+                                   1
+                                      (Dc )
+                               Z
+                      (κ)
+(4.5)                SΓ φ (x) := G(κ) (x − y)φ(y)dsy , x ∈ Dc ,
+                                         Γ
+
+                                       (κ)      1
+and the double layer potential DΓ : H 2 (Γ) → H 1 (∆, Dc )
+
+                                     ∂G(κ) (x − y)
+                                 Z
+                        (κ)
+(4.6)                  DΓ ϕ (x) :=                 ϕ(y)dsy ,               x ∈ Dc .
+                                       ∂nΓ (y)
+                                       Γ
+
+By nΓ (y) we denote the outward pointing normal on y ∈ Γ. Both operators are
+continuous and satisfy (4.3a) and the Sommerfeld radiation condition (4.2), see, e.g.,
+[53].
+     By taking exterior Dirichlet and Neumann traces
+                                   1                  ∂                       1
+(4.7)        γΓc : Hloc
+                    1
+                        (Dc ) → H 2 (Γ)       and        : H 1 (∆, Dc ) → H − 2 (Γ)
+                                                     ∂nΓ
+20
+
+we obtain the single layer operator
+                          (κ)       (κ)             1           1
+(4.8)                    VΓ := γΓc SΓ : H − 2 (Γ) → H 2 (Γ),
+
+the double layer operator
+                       1       (κ)       (κ)   1         1
+(4.9)                    Id + KΓ := γΓc DΓ : H 2 (Γ) → H 2 (Γ),
+                       2
+and the adjoint double layer operator
+                    1       (κ)′  ∂ (κ)     1           1
+(4.10)                Id − KΓ :=    S : H − 2 (Γ) → H − 2 (Γ).
+                    2            ∂nΓ Γ
+The double layer operator and the adjoint double layer operator are indeed adjoint
+operators in the bilinear L2 (Γ)-duality product [53].
+    4.3. Combined Boundary Integral Formulation. By means of the intro-
+duced potentials and boundary integral operators, the sound-soft scattering problem
+from subsection 4.1 can be cast into an equivalent boundary integral formulation.
+Here, we explore two widely well-know approaches.
+    4.3.1. Direct Boundary Integral Formulation. According to Green’s repre-
+sentation formula, the total field u : Dc → C admits the expression
+                                                  
+                                         (κ)    ∂u
+(4.11)                        inc
+                    u(x) = u (x) − SΓ                (x), x ∈ Dc .
+                                               ∂nΓ
+                            ∂u
+The unknown boundary data ∂n  Γ
+                                can, for example, be obtained by applying Dirichlet
+and Neumann traces to (4.11) and solving
+
+                                 (κ) ∂u
+(4.12a)                        VΓ        = γΓc uinc , on Γ,          and,
+                                     ∂nΓ
+                                           ∂uinc
+                                  
+                      1       (κ)′    ∂u
+(4.12b)                 Id + KΓ          =        , on Γ.
+                      2              ∂nΓ    ∂nΓ
+However, well–posedness of (4.12a) and (4.12b) collapses when κ2 corresponds to a
+Dirichlet or Neumann eigenvalue of the Laplacian in D, respectively. A fix to this
+issue consists in taking a suitable linear combination of (4.12a) and (4.12b). Provided
+η ∈ R\{0}, the so–called coupling parameter, we define
+                               (κ,η)′        1       (κ)′   (κ)
+(4.13)                       AΓ         :=     Id + KΓ − ıηVΓ .
+                                             2
+                 ∂u
+Exploiting that ∂n Γ
+                      ∈ L2 (Γ), see, e.g., [45], a new boundary integral formulation of
+(4.1a) using the direct approach reads as follows.
+                             ∂u
+     Problem 4.1. Seek ϕ := ∂n Γ
+                                 ∈ L2 (Γ) such that
+
+                            (κ,η)′        ∂uinc
+(4.14)                  AΓ           ϕ=         − ıηγΓc uinc ∈ L2 (Γ).
+                                          ∂nΓ
+Thus, one may establish that for each κ ∈ R+ it holds
+                                 (κ,η)′
+(4.15)                         AΓ         ∈ Liso (L2 (Γ), L2 (Γ)),
+
+thereby implying that Problem 4.1 is well–posed as an operator equation set in L2 (Γ).
+21
+
+    4.3.2. Indirect Boundary Integral Formulation. Another approach to ob-
+tain a boundary integral formulation for the sound-soft scattering problem consists
+in expressing u by means of a combined single and double layer potential, namely we
+                                           1
+use the following ansatz to represent u ∈ Hloc (Dc ):
+                                                       
+                                  (κ)                 (κ)
+(4.16)        u(x) = uinc (x) + DΓ φ (x) − ıη SΓ φ (x), x ∈ Dc ,
+
+where φ ∈ L2 (Γ) is an unknown boundary density and η ∈ R\{0} is the coupling pa-
+rameter. Application of the exterior Dirichlet trace to (4.16) leads us to the following
+equivalent boundary integral formulation for (4.1a):
+     Problem 4.2. We seek φ ∈ L2 (Γ) such that
+                               (κ,η)
+(4.17)                       AΓ        φ = −γΓc uinc ∈ L2 (Γ),
+
+where
+                              (κ,η)        1       (κ)    (κ)
+(4.18)                      AΓ        :=     Id + KΓ − ıηVΓ .
+                                           2
+We readily remark that the operators (4.13) and (4.18) are adjoint to each other in
+the bilinear L2 (Γ)-duality pairing. Thus, using similar tools to the ones as for the
+direct approach in Problem 4.1, one can show that for each κ ∈ R+ and η ∈ R\{0} it
+holds
+                               (κ,η)
+(4.19)                       AΓ        ∈ Liso (L2 (Γ), L2 (Γ)).
+
+In the following, to show shape holomorphy of the boundary combined boundary
+integral operators (4.13) and (4.18) from Problem 4.1 and Problem 4.2. To this end,
+we first show shape holomorphy for each of the involved operators (4.8)–(4.10).
+    4.4. Parametric Shape Holomorphy of the Single Layer Operator. For
+each y ∈ U we set
+                                                            
+                                 (κ)
+(4.20)             V̂y(κ) := τy VΓy τy−1 ∈ L L2 (Γ̂), L2 (Γ̂) .
+
+The mapping property stated in (4.20) follows straightforwardly from Lemma 2.14
+                   (κ)
+and the fact that VΓy : L2 (Γy ) → L2 (Γy ) defines a bounded linear operator, see e.g.
+[7, Theorem 3]. The following results establishes the parametric holomorphy of the
+single layer BIO.
+    Theorem 4.3. Let Assumption 2.8 be fulfilled with b ∈ ℓp (N) and p ∈ (0, 1).
+Then, the map
+                                                
+(4.21)             V (κ) : U → L L2 (Γ̂), L2 (Γ̂) : y 7→ V̂y(κ)
+
+is (b, p, ε)-holomorphic and continuous.
+                                                                  (κ)
+    Proof. We first construct a complex extension of V̂y and then show that this
+extension satisfies all assumptions of Theorem 3.2. The single layer operator admits
+the representation (1.2) with
+                                      exp(ıκ ∥z∥)
+(4.22)                   a(y, z) =                ,   z ∈ R3 \{0}.
+                                        4π ∥z∥
+22
+                       √        √
+Thus, setting ∥z∥C := z · z with · signifiying the principal branch of the square
+root yields a complex extension
+                                                exp(ıκ ∥z∥C )
+(4.23)                             a(y, z) =
+                                                  4π ∥z∥C
+for all z ∈ U. Thus, it remains to verify each item of the assumptions of Theorem 3.2.
+As per usual, let ρ := (ρj )j≥1 be any sequence of numbers strictly larger than one
+that is (b, ε)-admissible.
+Item 1: Our first observation is that a(·, ·) as in (4.23) is independent of the first
+          argument. Consequently, in this particular case, for each fixed z ∈ U the
+          map U ∋ y 7→ a (ry ◦ χτ (e  u) , z) ∈ C is trivially (b, p, ε)-holomorphic in each
+          direction, as it is constant.
+Item 2: We first note that the principal branch of the square root is holomorphic in
+          C\(−∞, 0] and that the map z 7→ z · z is a multivariate polynomial, and thus
+          holomorphic. Thus, the map U ∋ z 7→ ∥z∥C ∈ C is holomorphic. Moreover,
+          the function t 7→ exp(ıκt) is entire and thus holomorphic and t 7→ 1t is
+          holomorphic as well, except at t = 0. Consequently, for any z ∈ Oρ the
+          map
+         (4.24)                    U ∋ z 7→ a (rz ◦ χτ (e
+                                                        u) , z) ∈ C
+       is holomorphic.
+Item 3: For each τ ∈ G, ue ∈ τe, z ∈ Oρ , and x̂ ∈ Γ̂ and abbreviating z = rz (x̂) −
+       rz ◦ χτ (e
+                u) one has
+                                                exp(ıκℜ{∥z∥C } − κℑ{∥z∥C })
+         (4.25)         a (rz ◦ χτ (e
+                                    u) , z) =                               .
+                                                         4π ∥z∥C
+         Observing that |∥z∥C | = ∥z∥ yields
+                                          exp(κ |ℑ{∥z∥C }|)   exp(κ ∥z∥)
+         (4.26)             |a(y, z)| ≤                     ≤            .
+                                              4π |∥z∥C |        4π ∥z∥
+         We remark that at this point the bound in (4.26) does not completely fulfil
+         Item 3 in the assumptions of Theorem 3.2. It follows from the definition of
+         Oρ that for each z ∈ Oρ there exists y ∈ U such that |zj − yj | ≤ ρj − 1, for
+         all j ∈ N. Next, we observe that for any x̂, ŷ ∈ Γ̂ one has
+                        ∥rz (x̂) − rz (ŷ)∥ ≤ ∥rz (x̂) − ry (x̂)∥ + ∥ry (x̂) − ry (ŷ)∥
+         (4.27)
+                                                + ∥ry (ŷ) − rz (ŷ)∥ .
+
+         It follows from (2.15) that for any x̂ ∈ Γ̂
+                                               X
+                         ∥rz (x̂) − ry (x̂)∥ ≤    |zj − yj | ∥φj ∥L∞ (Γ̂;R3 )
+                                                    j≥1
+                                                    X
+         (4.28)                                 ≤         (ρj − 1) ∥φj ∥C 0,1 (Γ̂;R3 )
+                                                    j≥1
+
+                                                ≤ ε,
+         where the last inequality comes from the fact that the sequence ρ := (ρj )j≥1
+         is (b, ε)-admissible. In addition, for any x̂, ŷ ∈ Γ̂ and each y ∈ U one has
+         (4.29)             ∥ry (x̂) − ry (ŷ)∥ ≤ ∥x̂ − ŷ∥ ∥ry ∥C 0,1 (Γ̂;R3 ) .
+23
+
+         The map U ∋ y 7→ ry ∈ C 0,1 (Γ̂; R3 ) is continuous according to Lemma 2.12,
+         thus rendering the map U ∋ y 7→ ∥ry ∥C 0,1 (Γ̂;R3 ) continuous as well, as any
+         norm depends continuoulsy on its argument. As pointed out previously, U de-
+         fines a compact subset when equipped with the product topology. Therefore,
+         the map y 7→ ∥ry ∥C 0,1 (Γ̂;R3 ) attains a maximum. Consequently, by collecting
+         (4.27) and (4.28), one has that for any x̂, ŷ ∈ Γ̂ and each y ∈ U it holds
+
+         (4.30)        ∥rz (x̂) − rz (ŷ)∥ ≤ 2ε + diam(Γ̂) max ∥ry ∥C 0,1 (Γ̂;R3 ) .
+                                                             y∈U
+
+         Hence, with
+                                                                        
+         (4.31)         Ca := exp κ 2ε + diam(Γ̂) max ∥ry ∥C 0,1 (Γ̂;R3 )
+                                                          y∈U
+
+
+        a(·, ·) as in (4.25) satisfies Item 3 in the assumptions of Theorem 3.2.
+Therefore, it follows from Theorem 3.2 that the map in (4.21) is (b, p, ε)-holomorphic
+and continuous.
+    4.5. Parametric Shape Holomorphy of the Double Layer Operator. For
+each y ∈ U we define
+                                                       
+                                (κ) −1
+                       y := τy KΓy τy ∈ L L (Γ̂), L (Γ̂) .
+                     K̂(κ)                 2       2
+(4.32)
+
+Again, as argued previously for the single layer operator, the mapping property stated
+in (4.32) follows straightforwardly from Lemma 2.14 and the fact that for each y ∈ U
+            (κ)
+one has KΓy : L2 (Γy ) → L2 (Γy ) defines a bounded linear operator, see e.g. [7,
+Theorem 3.5]
+     However, unlike in the analysis for the single layer operator, we can not directly
+                                                                      (κ)
+argue using solely Assumption 2.8 and Theorem 4.3 as the term ∂G     ∂n does not yield
+an integrable kernel when considering the double layer operator set on a Lipschitz
+boundary. The latter difficulty can be overcome by assuming that all surfaces are
+piecewise C 1,1 as in the following assumption.
+    Assumption 4.4. There is a decomposition G of Γ̂ such that for each y ∈ U and
+each τ ∈ G one has that ry ◦ χτ ∈ C 1,1 (e
+                                         τ ; R3 ).
+   Next, we proceed to prove the parametric holomorphy result for the double layer
+BIO.
+    Theorem 4.5. Let Assumption 2.8 and Assumption 4.4 be fulfilled with b ∈ ℓp (N)
+and p ∈ (0, 1). Then, there exists ε > 0 such that the map
+                                                   
+(4.33)                K(κ) : U → L L2 (Γ̂), L2 (Γ̂) : y 7→ K̂(κ)
+                                                             y
+
+
+is (b, p, ε)-holomorphic and continuous.
+    Proof. As in the analysis of the parametric holomorphy result for single layer
+operator, we start by constructing a complex extension of K̂y . To this end, we start
+by remarking that the double layer operator has the representation (1.2) with
+                                  exp(ıκ ∥z∥)
+(4.34)      a(y, z) = n(y) · z               3   (ıκ ∥z∥ − 1) ,    y ∈ Γ̂,   z ∈ R3 \{0}.
+                                     4π ∥z∥
+24
+
+Thus, for each τ ∈ G, u
+                      e ∈ τe, z ∈ Oρ , and x̂ ∈ Γ̂ and abbreviating z = x̂ − rz ◦ χτ (e
+                                                                                      u)
+we obtain the complex extension
+                                             exp(ıκ ∥z∥C )
+(4.35)       a(rz (x̂), z) = n̂z (x̂) · z               3     (ıκ ∥z∥C − 1) ,   z ∈ U.
+                                                4π ∥z∥C
+
+As per usual, let ρ := (ρj )j≥1 be any sequence of numbers strictly larger than one
+that is (b, ε)-admissible. We verify each item of the assumptions of Theorem 3.2.
+Item 1: Follows directly from Lemma 2.15.
+Item 2: As in the proof of Theorem 4.3, the maps U ∋ z 7→ ∥z∥C ∈ C and C \
+         {0} ∋ t 7→ 1t ∈ C are holomorphic. Consequently, for any z ∈ Oρ the map
+         U ∋ z 7→ a (rz (x̂), z) ∈ C is holomorphic as well.
+                                                                  (κ)
+Item 3: We first need to address the non-integrability of ∂G    ∂n . To this end, it is
+         well known that for each τ ∈ G, x̂, ŷ ∈ τ , and y ∈ U it holds
+                                                                    2                           2
+         (4.36) c(τ ) |n̂y (ŷ) · (ry (x̂) − ry (ŷ))| ≤ ∥x̂ − ŷ∥ ≤ c(τ ) ∥ry (x̂) − ry (ŷ)∥ ,
+
+         for some 0 < c ≤ c < ∞ depending on the patch τ , see, e.g., [53, Lemma
+         2.2.14]. As there are only finitely many patches, the constants in (4.36) can be
+         made independent of τ ∈ G by taking c = minτ ∈G c(τ ) and c = maxτ ∈G c(τ ).
+         We note particularly that the proof together with our assumptions guarantee
+         that the constant can be chosen independently of y ∈ U. By a perturbation
+         argument we can conclude that there is ε > 0 and two possibly different
+         constants 0 < c ≤ c < ∞ such that
+                                                                    2                     2
+         (4.37)      c |n̂z (ŷ) · (rz (x̂) − rz (ŷ))| ≤ ∥x̂ − ŷ∥ ≤ c ∥rz (x̂) − rz (ŷ)∥ ,
+
+         for all z ∈ Oρ . Abbreviating z = rz (x̂) − rz (ŷ) and proceeding as in the
+         proof of Theorem 4.3 implies
+
+                                                     c exp(κ ∥z∥)
+         (4.38)                |a (rz (ŷ), z) | ≤                (κ ∥z∥ + 1) ,
+                                                     c 4π ∥z∥
+
+          i.e., the singularity of the complex extension of the double layer operator
+          behaves similarly to the single layer operator case. The conclusion follows in
+          complete analogy to the proof of Theorem 4.3.
+Finally, recalling Theorem 3.2 one may conclude that the map introduced in (4.33) is
+(b, p, ε)-holomorphic and continuous.
+     Remark 4.6. Assumption 4.4 only enters when using [53, Lemma 2.2.14] to state
+(4.36). A careful inspection of its proof shows that the patch-wise C 1,1 smoothness
+requirement in Assumption 4.4 may be relaxed to C 1,α with α ∈ (0, 1). More precisely,
+it suffices to assume that for each y ∈ U and each τ ∈ G one requires ry ◦ χτ ∈
+C 1,α (e
+       τ ; R3 ) for some α ∈ (0, 1).
+     4.6. Parametric Shape Holomorphy of the Adjoint Double Layer Op-
+erator. In order to establish the parametric holomorphy result for the adjoint double
+layer operator from the double layer operator itself, we consider for each y ∈ U the
+bilinear L2 (Γy )-inner product (·, ·)L2 (Γy ) . For all φ, ϕ ∈ L2 (Γy ) it holds that
+
+                                                        (κ)′
+                                                          
+                               (κ)
+(4.39)                        KΓy φ, ϕ 2          = φ, KΓy ϕ 2              .
+                                        L (Γy )                   L (Γy )
+25
+
+For each y ∈ U we define
+                                             ′
+                                 ′
+                                                                 
+(4.40)                      K̂(κ)
+                              y    := τy K(κ)
+                                          Γy τy ∈ L L (Γ̂), L (Γ̂) ,
+                                               −1    2       2
+
+
+
+where the mapping properties are immediate. In fact, defining a modified, real-valued
+inner product on L2 (Γ̂), yet still depending on y ∈ U, by
+                           Z
+           (φ, ϕ)L2 (Γy ) = φ(y)ϕ(y)dsy
+                                   Γy
+                                   XZ                                          q
+(4.41)                        =               (τy φ ◦ χτ ) (e
+                                                            u) (τy ϕ ◦ χτ ) (e
+                                                                             u) gτ,y (e
+                                                                                      u)de
+                                                                                         u
+                                   τ ∈G τe
+                                      
+                              =: φ̂, ϕ̂ 2                     ,
+                                              L (Γ̂),y
+
+                                                                                                 (κ)′
+with φ̂ = τy φ, ϕ̂ = τy ϕ ∈ L2 (Γ̂) and y ∈ U, one readily verifies that K̂y is indeed
+                           (κ)
+the adjoint operator of K̂y with respect to (·, ·)L2 (Γ̂),y . I.e., for each y ∈ U and any
+φ̂, ϕ̂ ∈ L2 (Γ̂) it holds
+                                                                       ′
+                                                                             
+(4.42)                           K̂(κ)
+                                   y φ̂, ϕ̂                   = φ̂, K̂y(κ) ϕ̂ 2            .
+                                                  L2 (Γ̂),y                    L (Γ̂),y
+
+
+Using (4.39), parametric holomorphy of the adjoint double layer operator can be
+derived from the corresponding result for the double layer operator as thoroughly
+described in the following result.
+    Theorem 4.7. Let Assumption 2.8 and Assumption 4.4 be fulfilled with b ∈ ℓp (N)
+and p ∈ (0, 1). Then, there exists ε > 0 such that the map
+                          ′
+                                                               ′
+(4.43)               K(κ) : U → L L2 (Γ̂), L2 (Γ̂) : y 7→ K̂y(κ)
+
+is (b, p, ε)-holomorphic and continuous.
+    Proof. The complex extension of the modified inner product (4.41) to z ∈ Oρ
+reads
+                         XZ                            q
+(4.44)        φ̂, ϕ̂     =       (φ̂ ◦ χτ ) (e
+                                             u) ϕ̂ ◦ χτ (e
+                                                         u) gτ,z (e
+                                                                  u)de
+                                                                     u
+                       2
+                       L (Γ̂),z
+                                        τ ∈G τe
+
+
+and takes arguments φ̂, ϕ̂ ∈ L2 (Γ̂). Thus, in accordance with (4.42), we can extend
+  (κ)′                                                           (κ)′
+K̂y into Oρ as the (unique) bounded linear operator satisfying K̂z : L2 (Γ̂) → L2 (Γ̂)
+                                                                      ′
+                                                                           
+(4.45)                           K̂(κ)
+                                   z φ̂, ϕ̂                   = φ̂, K̂(κ)
+                                                                      z ϕ̂                 ,
+                                                  L2 (Γ̂),z                    L2 (Γ̂),z
+
+
+for all φ̂, ϕ̂ ∈ L2 (Γ̂) and z ∈ Oρ . The map U ∋ y 7→ (·, ·)y,L2 (Γ̂) into the Banach space
+of complex-valued bilinear forms on L2 (Γ̂) × L2 (Γ̂) is (b, p, ε)-holomorphic
+                                                                            and contin-
+                                                                                       
+                                                                                           (κ)
+uous as a consequence of Lemma 2.13, and so is U ∋ y 7→ K̂y ∈ L L2 (Γ̂), L2 (Γ̂)
+as stated in Theorem 4.5.
+26
+
+    4.7. Parametric Shape holomorphy of Combined Field Integral Equa-
+tions. With the shape holomorphy results of the single, double, and adjoint double
+layer operator available, we can now conclude that (4.13) and (4.18), i.e.,
+                 (κ,η)                                (κ,η)′
+(4.46)          AΓ       : L2 (Γ) → L2 (Γ)     and AΓ          : L2 (Γ) → L2 (Γ),
+are shape holomorphic as well.
+     Corollary 4.8. Let Assumption 2.8 and Assumption 4.4 be satisfied with b ∈
+ℓp (N) and p ∈ (0, 1). Then there exists ε > 0 such that
+                                              
+(4.47a)         A(κ,η) : U → L L2 (Γ̂), L2 (Γ̂) : y 7→ Â(κ,η)
+                                                         y      := τy A(κ,η)
+                                                                        Γy τy ,
+                                                                                 −1
+
+                                                                               ′
+                       ′
+                                                            ′
+(4.47b)         A(κ,η) : U → L L2 (Γ̂), L2 (Γ̂) : y 7→ Â(κ,η)
+                                                         y       := τy AΓ(κ,η)
+                                                                          y
+                                                                                 τy−1 ,
+
+are (b, p, ε)-holomorphic and continuous.
+   Proof. This result is a consequence of Theorem 4.3, Theorem 4.5, and Theo-
+rem 4.7.
+    4.8. Parametric Shape Holomorphy of the Parameter-to-Solution Map.
+We are interested in the depedence of the solution to Problem 4.1 and Problem 4.2
+upon the parametric boundary shape. More precisely, we are interested in establishing
+holomorphy of the parameter-to-solution maps
+                                              ′ −1
+                                              
+(4.48)                U ∋ y 7→ ϕ̂y := Â(κ,η)
+                                        y          fˆy ∈ L2 (Γ̂),
+
+and
+                                                  −1
+(4.49)                     U ∋ y 7→ φ̂y := Â(κ,η)
+                                             y         ĝy ∈ L2 (Γ̂),
+
+where
+(4.50)               fˆy := τy fΓy ∈ L2 (Γ̂)   and ĝy := τy gΓy ∈ L2 (Γ̂).
+With the results stated in Theorem 4.3, Theorem 4.5, and Theorem 4.7, together with
+Proposition 2.5, one can establish the following result.
+     Corollary 4.9. Let Assumption 2.8 and Assumption 4.4 be satisfied with b ∈
+ℓp (N) and p ∈ (0, 1). Then there exists ε > 0 such that the parameter-to-solution
+maps introduced in (4.48) and (4.49) are (b, p, ε)-holomorphic and continuous.
+     Proof. The proof is in complete analogy to the proof of Corollary 3.3. To this
+end, we remark that Corollary 4.8 implies that there exists an ε > 0 such that the
+                ′
+maps A(κ,η) and A(κ,η) are (b, p, ε)-holomorphic and continuous. Moreover, it holds
+       ′
+  (κ,η)     (κ,η)
+AΓ       , AΓ     ∈ Liso (Γy , Γy ) for all y ∈ U. Thus, Lemma 2.14 implies that
+                                                                          
+                                          (κ,η)′
+(4.51)                        Â(κ,η)
+                                y     , Ây      ∈ L iso   L2
+                                                              (Γ̂), L2
+                                                                       (Γ̂)
+
+for each y ∈ U.
+     It only remains to show the parametric holomorphy of y 7→ fˆy and y 7→ ĝy . To
+this end, in Problem 4.1, the right-hand side is given through a plane incident wave
+ui (x) := exp(ıκx · dˆinc ), yielding
+                                                                                       
+(4.52)       fˆy (x̂) = κn̂y (x̂) · dˆinc exp ıκry (x̂) · dˆinc − ıη exp ıκry (x̂) · dˆinc .
+27
+
+Lemmas 2.12 and 2.15 imply that that U ∋ y 7→ fˆy ∈ L2 (Γ̂) is indeed (b, p, ε)-
+holomorphic and continuous for some ε > 0. Similarly, for Problem 4.2, we have
+                                                      
+(4.53)               ĝy (x̂) = − exp ıκry (x̂) · dˆinc , x̂ ∈ Γ̂,
+
+for which it follows with Lemma 2.12 that U ∋ y 7→ ĝy ∈ L2 (Γ̂) is (b, p, ε)-holomorphic
+and continuous for some ε > 0.
+     4.9. Parametric Shape Holomorphy of the Far-Field Pattern. For later
+reference, following [12, Chapter 5], we also consider the far-field patterns of the single
+                              (κ)        (κ)
+and double layer potentials SΓ and DΓ introduced in subsection 4.2. For λ ∈ L2 (Γ)
+                                      2
+and an observation direction do ∈ S they are defined as
+                                  Z
+                    (κ)        1
+(4.54)           FFS,Γ (λ) :=       exp(−ıκ do · y)λ(y)dsy ,
+                              4π
+                                  Γ
+                                    Z
+                   (κ)            κ
+(4.55)           FFD,Γ (λ) := −ı        (do · nΓ ) exp(−ıκ do · y)λ(y)dsy ,
+                                 4π
+                                       Γ
+
+respectively. In the following, we show that these far-field patterns are shape holo-
+morphic as well. To this end, for each y ∈ U, we set
+
+(4.56)           ˆ (κ)
+                FF
+                               (κ)   −1
+                   S,y := τy FFS,Γy τy         and FF
+                                                      (κ)
+                                                    ˆ D,y := τy FF(κ)   −1
+                                                                  D,Γy τy .
+
+
+
+     Lemma 4.10. Let Assumption 2.8 and Assumption 4.4 be satisfied with b ∈ ℓp (N)
+and p ∈ (0, 1). Assume that there exists ε′ > 0 such that the map U ∋ y 7→ λ̂y ∈ L2 (Γ̂)
+is (b, p, ε′ )-holomorphic and continuous. Then there exists ε > 0 such that
+                          ˆ (κ) λ̂y ∈ C and U ∋ y 7→ FF    ˆ (κ) λ̂y ∈ C
+                                                                
+(4.57)          U ∋ y 7→ FF S,y                              D,y
+
+are (b, p, ε)-holomorphic and continuous.
+    Proof. For each y ∈ U, the explicit representation of (4.56) is
+                                        Z
+                 ˆ (κ)          1 X           (κ)
+                                                                   
+(4.58)          FF     (
+                   S,y yλ̂ ) =             k̂ S,y  (e
+                                                    u )   λ̂y  ◦ χ τ (e
+                                                                      u)de
+                                                                         u,
+                               4π
+                                   τ ∈G τe
+                                           Z
+                 ˆ (κ)             κ X            (κ)
+                                                                     
+(4.59)          FFD,y (λ̂y ) = −ı               k̂D,y (eu) λ̂y ◦ χτ (e  u)deu,
+                                  4π
+                                           τ ∈G τe
+
+
+where λ̂y := τy λ ∈ L2 (Γ̂) and
+                                                     q
+                  (κ)
+(4.60)                 u) = exp(−ıκ do · ry ◦ χτ (e
+                k̂S,y (e                          u)) gτ,y (e
+                                                            u)
+                                                                             q
+                  (κ)
+(4.61)                 u) = (do · n̂y ) (χτ (e
+                k̂D,y (e                     u)) exp(−ıκ do · ry ◦ χτ (e
+                                                                       u))       gτ,y (e
+                                                                                       u).
+
+Therein, according to Lemma 2.15 and Lemma 2.13 the maps U ∋ y 7→ n̂y ∈
+                           √
+L∞ (Γ̂, R3 ) and U ∋ y 7→ gτ,y ∈ L∞ (e   τ ) are (b, p, ε)-holomorphic and continuous,
+respectively. Consequently, for each τ ∈ G the maps
+                          (κ)                                    (κ)
+(4.62)                        u) ∈ L2 (e
+              U ∋ y 7→ k̂S,y (e        τ)                           u) ∈ L2 (e
+                                                and U ∋ y 7→ k̂D,y (e        τ)
+are (b, p, ε)-holomorphic and continuous, thus rendering the maps in (4.57) as well.
+28
+
+    5. Implications in High-dimensional Approximation. In this section, we
+explore the implications of the presently established parametric holomorphy result
+on examples in sparse polynomial approximation and reduced order modelling, in
+Bayesian shape inversion, and in expression rates of artificial neural networks.
+    5.1. Sparse Polynomial Approximation and Reduced Order Modelling.
+Our aim in the following is to derive best n-term polynomial approximation results
+to the parameter-to-solution maps (4.48) and (4.49) of Problem 4.1 and Problem 4.2
+and discuss its consequences. That is, we aim to approximate
+(5.1)                           Φ : U → L2 (Γ̂) : y 7→ ϕ̂y , φ̂y ,
+by polynomials of finite degree by truncating the infinite expansion
+                                        X
+(5.2)                            Φ(y) =     cν Pν (y)
+                                              ν∈F
+
+where
+                                     
+(5.3)                            F := ν ∈ NN
+                                           0 : |ν| < ∞
+                Q
+and Pν (y) :=     j≥1 Pνj (yj ), with Pn denoting univariate polynomials of degree n.
+                                                                               (q)
+Aiming to recall a result from [10], we consider Legendre polynomials Pn = Pn on
+                                                        (q)
+the interval [−1, 1] with normalization constraints ∥Pn ∥Lq ([−1,1]) = 1, q ∈ {2, ∞}.
+                                           (q)
+The coefficients in (5.3) are denoted by (cν )ν∈F accordingly.
+     We say that a set Λ ⊂ F is downward closed if ν ∈ Λ and µ ≤ ν implies µ ∈ Λ. To
+state the sought result, we define for c := (cν )ν∈F ⊂ R its downward closed envelope
+as cν := supµ≥ν ∥cµ ∥L2 (Γ̂) for ν ∈ F, where µ ≥ ν signifies that the inequality
+is satisfied
+           component
+                     wise. It is the smallest monotone decreasing sequence which
+bounds ∥cν ∥L2 (Γ̂)       element wise. In addition, for p > 0 we define ℓpm (F) as the
+                     ν∈F
+space of sequences with downward closed envelope in ℓp (F).
+    For 1 ≤ p ≤ ∞, we denote by Lp (U; V ) the Lebesgue-Bochner space consisting of
+strongly ϱ-measurable functions f : U → V satisfying ∥f ∥Lp (U;V ) < ∞, with
+                                Z                  1/p
+                                             p
+                                
+                                      ∥f (y)∥V dϱ(y)      1≤p<∞
+                                
+                                
+(5.4)          ∥f ∥Lp (U;V ) :=     U
+                                ess sup∥f (y)∥V          p = ∞,
+                                
+                                
+                                      y∈U
+
+where dϱ(y) signifies the tensor product of the uniform measure in [−1, 1], which in
+turn defines a measure in U. In particular, we set Lp (U) = Lp (U; R), for 1 ≤ p ≤ ∞.
+    The next result, which is an application of the main result presented in [10],
+addresses the best n-term polynomial approximation of the map in (5.1).
+    Theorem 5.1 ([10, Theorem 2.2, ff.]). Let Assumption
+                                                           2.8 and Assumption 4.4
+                                                            
+                                                      (q)
+be satisfied with b ∈ ℓp (N) and p ∈ (0, 1). Then,   cν   2
+                                                                  , q ∈ {2, ∞}, from
+                                                                   L (Γ̂)   ν∈F
+(5.2) belong to ℓpm (F) and there exists C > 0 such that for each n ∈ N there are finite,
+downward closed sets Λ2n , Λ∞n ∈ F of cardinality n such that
+
+
+
+                                                             ≤ C(n + 1)−( p −1) ,
+                         X                                                   1
+(5.5)               Φ−          c(∞)
+                                 ν Pν
+                                     (∞)
+
+                         ν∈Λ∞
+                            n               L∞ (U;L2 (Γ̂))
+29
+
+and
+
+
+                                                            ≤ C(n + 1)−( p − 2 ) .
+                        X                                                  1   1
+(5.6)             Φ−           c(2)
+                                ν Pν
+                                    (2)
+
+                       ν∈Λ2n
+                                           L2 (U;L2 (Γ̂))
+
+
+     We explore the implications of our parametric holomorphy result in the context
+of reduced order modelling. There, the goal is to find a low-dimensional affine space
+approximating the solution manifold
+
+(5.7)                             M := {Φ(y) : y ∈ U}
+
+to (5.1) up to a given accuracy. A commonly used concept in nonlinear approxima-
+tion to quantify the approximation error to such solution manifolds is the so-called
+Kolmogorov’s n-width. For a compact subset K of a Banach space X it is defined for
+n ∈ N as
+
+(5.8)                dn (K)X :=           inf     sup inf ∥v − w∥X .
+                                     Xn ⊂X    v∈K w∈Xn
+                                   dim(Xn )≤n
+
+
+As a direct consequence of Theorem 5.1 we obtain the following bound on Kol-
+mogorov’s n-width, giving an upper bound on the minimal number of dimensions
+to reach a certain approximation accuracy to the solution manifold.
+     Corollary 5.2. Let Assumption 2.8 and Assumption 4.4 be satisfied with b ∈
+ℓp (N) and p ∈ (0, 1). Then
+
+                          dn (M)L2 (Γ̂) ≤ C(n + 1)−( p −1) .
+                                                                 1
+(5.9)
+
+    5.2. Bayesian Shape Inversion. We proceed to discuss the significance of
+the parametric holomorphy results in the context of computational Bayesian shape
+inversion.
+    5.2.1. Bayesian Inverse Problems. Provided a parameter–to–solution map
+G : U → X with X being a separable Banach space over C and a prior probability
+measure µ0 on U, one seeks to update the prior measure from observational data.
+In the following we will assume that µ0 is the uniform probability measure in the
+sense of [57, Section 2]. To obtain observations from solutions in X, an observation
+operator O : X → RK is assumed to be given, allowing to introduce the uncertainty–
+to–observation map as
+
+(5.10)                           J := O ◦ G : U → RK .
+
+Further, the observations Υ ∈ RK to update the prior measure are assumed to be
+distorted by additive Gaussian noise,
+
+(5.11)                               Υ = J (y ⋆ ) + η,
+
+where η ∼ N (0, Σ), Σ ∈ RK×K
+                           sym   is a symmetric, positive definite covariance matrix
+and y is the ground truth. The updated posterior probability measure µΥ can then
+     ⋆
+
+be expressed with respect to the prior measure as follows.
+30
+
+    Theorem 5.3 ([57, Theorem 2.1]). Assume that J : U → RK is bounded and
+continuous. Then µΥ (dy), the distribution of y ∈ U given the data Υ ∈ RK , is
+absolutely continuous with respect to µ0 (dy), i.e. there exists a parametric density
+Θ(y) such that for each y ∈ U the Radon-Nikodym derivative is given by
+                                          dµΥ      1
+(5.12)                                        (y) = Θ(y)
+                                          dµ0      Z
+with the posterior density
+                                                                Z
+(5.13)            Θ(y) := exp (−ΦΣ (Υ, y))        and    Z :=       Θ(y)µ0 (dy) > 0,
+                                                                U
+
+with
+                                         1            ⊤
+(5.14)                     ΦΣ (Υ, y) =     (Υ − J (y)) Σ−1 (Υ − J (y)) .
+                                         2
+Given a quantity of interest ϕ : U → Y , being Y a separable Banach space over C,
+Theorem 5.3 allows us to compute statistical moments of a quantity of interest with
+respect to the posterior measure. For example, one can compute the mean with
+respect to µΥ (dy) as follows
+                            Z                  Z
+                    Υ                        1
+(5.15)           Eµ [ϕ] =      ϕ(y)µΥ (dy) =     ϕ(y)Θ(y)µ0 (dy),
+                             U               Z
+                                                          U
+
+with Z as in (5.13).
+     5.2.2. Bayesian Shape Inversion in Acoustic Scattering. Equipped with
+the frequency-robust boundary integral formulations for the sound-soft acoustic scat-
+tering problem introduced in section 4, the uncertainty–to–solution and observation
+operators of the Bayesian shape inversion problem are
+                                     
+                                                    ′ −1
+                                                    
+                                     ϕ̂y = Â(κ,η)
+                                     
+                                              y           fˆy for Problem 4.1,
+(5.16)        G : U → L2 (Γ̂) : y 7→                −1
+                                     φ̂y = Ây(κ,η)
+                                                        ĝy for Problem 4.2,
+
+         (κ,η)        (κ,η)′
+with Ây         and Ây       as in (4.47) and fˆy and ĝy as in (4.50) and
+
+                                                          ℜ(u∞
+                                                                 
+                                              2               y )
+(5.17)                              O : U → R , y 7→
+                                                          ℑ(u∞y )
+
+with
+                        
+                          ˆ (κ) ϕ̂y
+                                   
+                        FF                                for Problem 4.1,
+                            S,Γ
+(5.18)             u∞
+                    y =     (κ)
+                                y
+                                                (κ)
+                          ˆ                   ˆ
+                            S,Γy (φ̂y ) − ιη FFD,Γy (φ̂y ) for Problem 4.2,
+                        FF
+
+
+and FFˆ (κ)        ˆ (κ)
+        S,Γy and FFD,Γy as in (4.56). Multiple observation directions or directions
+of incident waves could also be considered with the straightforward adaptions. The
+quantity of interest for our Bayesian shape inversion problem is
+(5.19)                             ϕ : U → C 0,1 (Γ̂; R3 ) : y 7→ ry ,
+with ry is as in (2.15). Other quantities of interest could also be considered.
+31
+
+     5.2.3. Parametric Regularity of the Posterior Distribution. In this sec-
+tion, we present the parametric regularity results for the posterior density as defined
+in (5.13). Prior research conducted in [25] and [55] has also investigated this topic
+and arrived at similar conclusions. Specifically, in [25, Theorem 4 and Corollary 5],
+the authors established parametric regularity estimates for the posterior distribution
+using a real-valued differentiation approach.
+     In contrast, our approach centers on the sparsity of the posterior distribution.
+We observe that it can be expressed as the composition of an entire function and
+a (b, p, ε)-holomorphic map, which in turn implies that the posterior density is also
+(b, p, ε)-holomorphic. This finding provides a useful way to derive the sparsity of the
+posterior density.
+     Corollary 5.4. Let Assumption 2.8 and Assumption 4.4 be fulfilled with b ∈
+ℓp (N) and p ∈ (0, 1). In addition, let G : U → L2 (Γ̂), O : U → R2 , and ϕ : U →
+C 0,1 (Γ̂, R3 ) be as in (5.16), (5.17), and (5.19), respectively. Then the maps
+(5.20)       U ∋ y 7→ Θ(y) ∈ R       and   U ∋ y 7→ ϕ(y)Θ(y) ∈ C 0,1 (Γ̂, R3 )
+with Θ : U → C as in (5.13) are (b, p, ε)-holomorphic and continuous.
+     Proof. We show that O is indeed (b, p, ε)-holomorphic, which yields (b, p, ε)-
+holomorphy of J = O ◦ G. The remainder of the proof is in complete analogy to
+[55, Theorem 4.1]. Using Lemma 4.10, the (b, p, ε)-holomorphy of O is immediate,
+once we show that taking the real and the imaginary part of a complex function is
+holomorphic. Indeed, we provide a proof of this statement in Lemma A.1.
+    This result justifies the sparse polynomial interpolation results and HoQMC meth-
+ods also for the posterior distribution of the acoustic scattering problem. Moreover,
+along the lines of the following section, it also allows to construct surrogates of the
+posterior distribution using artificial neural networks.
+     Remark 5.5. Although the theoretical results justify the application of these re-
+sults, there may be computational issues when the posterior concentrates too much.
+This for example the case when the noise level, i.e., the eigenvalues of Σ, are small,
+see [56] for a discussion.
+    5.3. Approximation of the Far-Field using Artificial Neural Networks.
+Let L ∈ N, ℓ0 , . . . , ℓL ∈ N and let σ : R → R be a non-linear function, referred
+                                                                                    ℓk ×ℓk−1
+to in the following as the activation function. Given (Wk , bk )L      k=1 , Wk ∈ R          ,
+        ℓk                                               ℓk−1       ℓk
+bk ∈ R , define the affine transformation Ak : R              → R : x 7→ Wk x + bk for
+k ∈ {1, . . . , L}. We define an artificial neural network (ANN) with activation function
+σ as a map ΨN N : Rℓ0 → RℓL with
+                             (
+                               A1 (x),                                   L = 1,
+(5.21)           ΨN N (x) :=
+                               (AL ◦ σ ◦ AL−1 ◦ σ · · · ◦ σ ◦ A1 ) (x), L ≥ 2,
+
+where the activation function σ : R → R is applied componentwise. We define the
+depth and the width of an ANN as
+(5.22)        width(ΨN N ) = max{ℓ1 , . . . , ℓL }   and   depth(ΨN N ) = L.
+In the present work, we consider as activation function the hyperbolic tangent
+                                              exp(x) − exp(−x)
+(5.23)                    σ(x) = tanh(x) =                     .
+                                              exp(x) + exp(−x)
+32
+
+When this particular function is used, we refer to (5.21) as a tanh ANN. However we
+remark that other choices exist, such as the Rectified Linear Unit (ReLU), Rectified
+Power Unit (RePU), and the swish activation function.
+    We are interested in the tanh ANN approximation of the far-field at a specific
+observation direction dobs ∈ S2 using the mathematical tools of [1]. To this end, we
+define
+                                                                2
+(5.24)                            Φ : U → R : y 7→ u∞
+                                                    y ,
+
+where, for each y ∈ U, u∞y is given as in (5.18). In the following, we present a stream-
+lined and tailored-to-our-purposes version of the results presented in [1] to this par-
+ticular application, which allows for a straightforward generalization to more involved
+examples. To this end, we first recall the approximation of Legendre polynomials by
+means of tanh ANNs.
+    Lemma 5.6 ([1, Theorem 7.4]). Let Λ ⊂ F with F as in (5.3) be a finite multi-
+index set, m(Λ) = maxν∈Λ ∥ν∥1 , and ϑ ⊂ N, |ϑ| = n satisfying
+                                       [
+(5.25)                                      supp(ν) ⊆ ϑ.
+                                      ν∈Λ
+
+
+Then, for any δ ∈ (0, 1) there exists a tanh ANN ΨΛ,δ : Rn → R|Λ| with ΨΛ,δ =
+(Ψν,δ )ν∈Λ such that
+
+(5.26)                       Pν(2) − Ψν,δ ◦ Tϑ             ≤ δ,     ν ∈ Λ,
+                                                  L∞ (U)
+
+
+with width (Ψν,δ ) = O (|Λ| m(Λ)) and depth (Ψν,δ ) = O (log2 (m(Λ))), where Tϑ :
+RN → R|ϑ| : y = (yj )j∈N 7→ (yj )j∈ϑ .
+    In combination with the sparse polynomial approximation results from subsec-
+tion 5.1 this result allows to derive expression rates of tanh ANNs.
+    Lemma 5.7. Let Assumption 2.8 and Assumption 4.4 be fulfilled with b ∈ ℓp (N)
+and p ∈ (0, 1). Let Φ : U → R be as in (5.24). Assume that b has a minimal monotone
+majorant in ℓp (N). There exists a sequence of tanh neural network (Ψ(n) )n∈N and
+C > 0 such that
+
+                                                          ≤ Cn−( p − 2 )
+                                                                    1   1
+(5.27)                         Φ − Ψ(n) ◦ Tϑ
+                                                 L2 (U)
+
+                                   
+with width Ψ(n) = O(n2 ), depth Ψ(n) = O (log2 (n)), and ϑ = {1, . . . , n}.
+     Proof. In analogy to Corollary 5.4, it follows from Assumption 2.8, Assump-
+tion 4.4, and Lemma A.1 that the map Φ : U 7→ R from (5.24) is (b, p, ε)-holomorphic
+and continuous. Let e b be the monotone majorant of b. Then, as discussed in the proof
+of [1, Corollary 8.2], Φ as in is also (e
+                                        b, p, ε)-holomorphic
+                                                           and continuous. In analogy
+                       P       (2) (2)            (2)
+to (5.2), we set Φ = ν∈F cν Pν , with cν                 being the Legendre coefficients
+                                                            ν∈F
+of (5.24). Set
+                                                                                    
+                                            Y                                       
+          e n :=
+          Λ            ν = (νk )k∈N ∈ F :              (νk + 1) ≤ n, νk = 0, k > n       .
+                                                                                    
+                                            k:νk ̸=0
+33
+
+This set contains all anchored sets of a size at most n as pointed out in [2, Proposition
+2.18]. By anchored set we mean a downward closed set satisfying for each j ∈ N
+
+(5.28)                    ej ∈ Λ
+                               e n ⇒ {e1 , . . . , ej } ∈ Λ e n.
+                                                          
+                                                       (2)
+Thus, recalling that Theorem 5.1 implies that cν                 belong to ℓpm (F) and ac-
+                                                                             ν∈F
+cording to [2, Theorem 3.33] it holds
+                         v
+                         uX            2
+                                         ≤ C(n + 1)−( p − 2 ) .
+                                   (2)                1   1
+(5.29)                            cν
+                         u
+                         t
+                                    ν∈
+                                     /Λen
+
+
+Moreover, as a consequence of Theorem 5.1, for each n ∈ N there exists a downward
+closed set Λn of cardinality n such that
+                                           s
+                                             X (2) 2
+                                                       ≤ C(n + 1)−( p − 2 ) ,
+                      X                                              1  1
+(5.30)           Φ−        c(2) P (2)
+                                ν     ν  =       cν
+                        ν∈Λn                   L2 (U)         ν ∈Λ
+                                                                / n
+        
+     (2)
+and cν             ∈ ℓpm (F). Being e
+                                    b monotonically increasing implies that the set Λn is
+             ν∈F
+anchored as well. Set Λ = Λn ∩ Λ
+                               e n . Then,
+
+                                 X
+(5.31)                    Φ−            c(2)
+                                         ν Φν,δ ◦ Tϑ                   ≤ (♠) + (♣),
+                                 ν∈Λ                          L2 (U)
+
+where
+                                                    2
+                                X                                 X              2
+                    2
+                  (♠) = Φ −           c(2)
+                                       ν Pν
+                                           (2)
+                                                              =           c(2)
+                                                                           ν
+                                ν∈Λ                 L2 (U)        ν ∈Λ
+                                                                    /
+
+(5.32)                                                            X                  2           X          2
+                                                              <            c(2)
+                                                                            ν            +           c(2)
+                                                                                                      ν
+                                                                  ν ∈Λ
+                                                                    / n                      ν∈
+                                                                                              /Λen
+
+                                                                                 −2( p
+                                                                                     1
+                                                                                       − 12 )
+                                                              ≤ C(n + 1)
+and
+                                    X                     X
+                        (♣) =             c(2) (2)
+                                           ν Pν −               c(2)
+                                                                 ν Φν,δ ◦ Tϑ
+                                  ν∈Λ                     ν∈Λ                            L2 (U)
+(5.33)
+                                X
+                           ≤            c(2)
+                                         ν        Pν(2) − Φν,δ ◦ Tϑ                          .
+                                                                             L∞ (U)
+                                ν∈Λ
+
+
+                      that for any ν ∈ Λ ⊂ Λn , one has supp(ν) = {1, . . . , n}.
+To conclude, we observe                      e
+                                (2)
+Hence, observing that       cν                 belongs to ℓpm (F) ⊂ ℓ1m (F), Lemma 5.6 with δ =
+                                      ν∈F
+(n+1)−( p − 2 ) and ϑ = {1, . . . , n} yields the final result. Also, since any ν ∈ Λ implies
+         1    1
+
+
+
+ν∈Λe n , we have
+
+(5.34)                                 m(Λ) = max ∥ν∥1 ≤ n,
+                                                        ν∈Λ
+
+thus yielding the width and depth estimates stated in this result.
+34
+
+     6. Conclusion and Outlook. In this work, we consider a class of boundary
+integral operators set on a collection of parametrically defined boundaries. In this
+setting, we establish the holomorphic dependence of said operators–as an element of
+a Banach spaces of bounded linear operators–upon the parametric variables, i.e., we
+show that the parameter-to-operator map is holomorphic. This result allows us to
+establish parametric holomorphy results for the solution of boundary integral equa-
+tions involving the aforementioned operators, provided the invertibility of the oper-
+ator for each parametric input, i.e., we show that the parameter-to-solution map is
+holomorphic. Though we only consider BIOs in a L2 -based setting, this results en-
+ables parametric holomorphy analysis in three dimensional domains defined on affinely
+parametrized polygonal/polyhedral domains.
+     To show the applicability of our parametric holomorphy results, we explore the
+implications on the boundary integral formulation of the sound-soft acoustic wave
+scattering. In particular, herein we discussed the implications in sparse polynomial
+approximation of the parameter-to-solution map, reduced order modelling, in estab-
+lishing parametric regularity of the posterior distribution in Bayesian shape inversion,
+and in the construction of efficient surrogates with artificial neural networks for the
+approximation of the far-field pattern. Even though not thoroughly discussed, us-
+ing the parametric regularity and examples established in this article allows to prove
+dimension-independent convergence rates for multilevel algorithms in forward and in-
+verse acoustic domain uncertainty quantification such as in [23], where the domain
+deformations were implemented using NURBS.
+     Further work comprises exploring the implications of the parametric holomorphy
+result for BIOs. A canonical example is the analysis and implementation of the
+Galerkin proper orthogonal decomposition-ANN as in [35] for the sound-soft acoustic
+scattering problem.
+     Acknowledgement. The authors acknowledge the support by the Deutsche
+Forschungsgemeinschaft (DFG, German Research Foundation) under Germany’s Ex-
+cellence Strategy – GZ 2047/1, Projekt-ID 390685813.
+     Appendix A. Auxilliary results.
+    Lemma A.1. Let f : U → C be (b, p, ε)-holomorphic and continuous for some
+ε > 0. Then ℜ(f ) and ℑ(f ), i.e, real and imaginary part of f , are (b, p, ε)-holomorphic
+and continuous.
+     Proof. For each y ∈ U we define
+
+                                                     f (y) + f (y)
+(A.1)                      fℜ (y) := ℜ(f (y)) =
+                                                           2
+and claim that y 7→ fℜ (y) is (b, p, ε)-holomorphic and continuous. To this end, for
+z ∈ Oρ , we define the complex extension
+
+                                              f (z) + f (z)
+(A.2)                            fℜC (z) :=                 ,
+                                                    2
+
+and claim that for each z ∈ Oρ the complex derivative of z 7→ fℜC (z) in direction zj
+is
+
+                                      ∂zj f (z) + ∂zj f (z)
+(A.3)                 ∂zj fℜC (z) =                         ,   z ∈ Oρ .
+                                                2
+35
+
+Therein, ∂zj f (z) corresponds to the derivative of f (z) in the direction zj and evalu-
+ated at z ∈ Oρ (observe that if z ∈ Oρ , then z ∈ Oρ ). Now, we compute
+
+          fℜC (z + hej ) − fℜC (z) − ∂zj fℜC (z)   1 f (z + hej ) − f (z) − ∂zj f (z)
+                                                 ≤
+                            h                      2                h
+(A.4)
+                                                         1 f (z + hej ) − f (z) − ∂zj f (z)
+                                                     +                                      .
+                                                         2                h
+
+On the one hand, for any z ∈ Oρ
+                                 f (z + hej ) − f (z) − ∂zj f (z)
+(A.5)                     lim                                     = 0.
+                        |h|→0+                  h
+On the other hand, for any z ∈ Oρ
+(A.6)
+        f (z + hej ) − f (z) − ∂zj f (z)         f (z + hej ) − f (z) − ∂zj f (z)
+   lim                                   = lim +                                  = 0.
+ |h|→0+                h                  |h|→0                 h
+
+Thus ℜ (f (y)) is (b, p, ε)-holomorphic. Similarly, one can argue that ℑ (f (y)) is
+(b, p, ε)-holomorphic and continuous.
+
+                                         REFERENCES
+
+ [1] B. Adcock, S. Brugiapaglia, N. Dexter, and S. Moraga, Near-optimal learning of
+         banach-valued, high-dimensional functions via deep neural networks, arXiv preprint
+         arXiv:2211.12633, (2022).
+ [2] B. Adcock, S. Brugiapaglia, and C. G. Webster, Sparse Polynomial Approximation of
+         High-dimensional Functions, vol. 25, SIAM, 2022.
+ [3] R. Aylwin, C. Jerez-Hanckes, C. Schwab, and J. Zech, Domain uncertainty quantification
+         in computational electromagnetics, SIAM/ASA J. Uncertainty Quantification, 8 (2020),
+         pp. 301–341.
+ [4] T. Bui-Thanh and O. Ghattas, Analysis of the Hessian for inverse scattering problems: I.
+         inverse shape scattering of acoustic waves, Inverse Problems, 28 (2012), p. 055001.
+ [5]       , An analysis of infinite dimensional Bayesian inverse shape acoustic scattering and its
+         numerical approximation, SIAM/ASA Journal on Uncertainty Quantification, 2 (2014),
+         pp. 203–222.
+ [6] J. E. Castrillón-Candás, F. Nobile, and R. F. Tempone, Analytic regularity and collo-
+         cation approximation for elliptic PDEs with random domain deformations, Computers &
+         Mathematics with Applications, 71 (2016), pp. 1173–1197.
+ [7] S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and M. Lindner, Condition number
+         estimates for combined potential boundary integral operators in acoustic scattering, The
+         Journal of Integral Equations and Applications, (2009), pp. 229–279.
+ [8] A. Charalambopoulos, On the Fréchet differentiability of boundary integral operators in the
+         inverse elastic scattering problem, Inverse Problems, 11 (1995), p. 1137.
+ [9] P. Chen and C. Schwab, Adaptive sparse grid model order reduction for fast Bayesian es-
+         timation and inversion, in Sparse Grids and Applications-Stuttgart 2014, Springer, 2016,
+         pp. 1–27.
+[10] A. Chkifa, A. Cohen, and C. Schwab, Breaking the curse of dimensionality in sparse polyno-
+         mial approximation of parametric PDEs, Journal de Mathématiques Pures et Appliquées,
+         103 (2015), pp. 400–428.
+[11] A. Cohen, C. Schwab, and J. Zech, Shape Holomorphy of the stationary Navier–Stokes
+         equations, SIAM Journal on Mathematical Analysis, 50 (2018), pp. 1720–1752.
+[12] D. Colton and R. Kress, Inverse acoustic and electromagnetic scattering theory, vol. 93,
+         Springer Science &amp; Business Media, 2012.
+[13] M. Costabel and F. Le Louër, Shape derivatives of boundary integral operators in elec-
+         tromagnetic scattering. Part I: Shape differentiability of pseudo-homogeneous boundary
+         integral operators, Integral Equations and Operator Theory, 72 (2012), pp. 509–535.
+36
+
+[14]        , Shape derivatives of boundary integral operators in electromagnetic scattering. Part
+          II: Application to scattering by a homogeneous dielectric obstacle, Integral Equations and
+          Operator Theory, 73 (2012), pp. 17–48.
+[15] M. Dalla Riva and P. Luzzini, Dependence of the layer heat potentials upon support pertur-
+          bations, arXiv e-prints, (2023), pp. arXiv–2303.
+[16] M. Dalla Riva, P. Luzzini, and P. Musolino, Multi-parameter analysis of the obstacle scat-
+          tering problem, Inverse Problems, 38 (2022), p. 055004.
+[17]        , Shape analyticity and singular perturbations for layer potential operators, ESAIM:
+          Mathematical Modelling and Numerical Analysis, 56 (2022), pp. 1889–1910.
+[18] M. Dalla Riva, J. Morais, and P. Musolino, A family of fundamental solutions of elliptic
+          partial differential operators with quaternion constant coefficients, Mathematical Methods
+          in the Applied Sciences, 36 (2013), pp. 1569–1582.
+[19] J. Dick, R. N. Gantner, Q. Le Gia, and C. Schwab, Higher-order quasi-Monte Carlo in-
+          tegration for Bayesian PDE inversion, Computers & Mathematics with Applications, 77
+          (2019), pp. 144–172.
+[20] J. Dick, R. N. Gantner, Q. T. Le Gia, and C. Schwab, Multilevel higher order Quasi-Monte
+          Carlo Bayesian estimation, Mathematical Models and Methods in Applied Sciences, 27
+          (2017), pp. 953–995.
+[21] J. Dick, F. Y. Kuo, Q. T. Le Gia, D. Nuyens, and C. Schwab, Higher order QMC Petrov–
+          Galerkin discretization for affine parametric operator equations with random field inputs,
+          SIAM Journal on Numerical Analysis, 52 (2014), pp. 2676–2702.
+[22] J. Dick, Q. T. Le Gia, and C. Schwab, Higher–order Quasi–Monte Carlo integration for
+          holomorphic, parametric operator equations, SIAM/ASA Journal on Uncertainty Quantifi-
+          cation, 4 (2016), pp. 48–79.
+[23] J. Dölz, H. Harbrecht, C. Jerez-Hanckes, and M. Multerer, Isogeometric multilevel
+          quadrature for forward and inverse random acoustic scattering, Computer Methods in
+          Applied Mechanics and Engineering, 388 (2022), p. 114242.
+[24] M. Ganesh, F. Y. Kuo, and I. H. Sloan, Quasi-Monte Carlo finite element analysis for
+          wave propagation in heterogeneous random media, SIAM/ASA Journal on Uncertainty
+          Quantification, 9 (2021), pp. 106–134.
+[25] R. N. Gantner and M. D. Peters, Higher-order quasi-Monte Carlo for Bayesian shape
+          inversion, SIAM/ASA Journal on Uncertainty Quantification, 6 (2018), pp. 707–736.
+[26] H. Haddar and R. Kress, On the fréchet derivative for obstacle scattering with an impedance
+          boundary condition, SIAM Journal on Applied Mathematics, 65 (2004), pp. 194–208.
+[27] A.-L. Haji-Ali, H. Harbrecht, M. Peters, and M. Siebenmorgen, Novel results for the
+          anisotropic sparse grid quadrature, Journal of Complexity, 47 (2018), pp. 62–85.
+[28] H. Harbrecht, M. Peters, and M. Siebenmorgen, Analysis of the domain mapping method
+          for elliptic diffusion problems on random domains, Numerische Mathematik, 134 (2016),
+          pp. 823–856.
+[29] H. Harbrecht and M. Schmidlin, Multilevel quadrature for elliptic problems on random
+          domains by the coupling of FEM and BEM, Stochastics and Partial Differential Equations:
+          Analysis and Computations, 10 (2022), pp. 1619–1650.
+[30] F. Henrı́quez, Shape Uncertainty Quantification in Acoustic Scattering, PhD thesis, ETH
+          Zurich, 2021.
+[31] F. Henrı́quez and C. Schwab, Shape holomorphy of the Calderón projector for the Laplacian
+          in R2 , Integral Equations and Operator Theory, 93 (2021), p. 43.
+[32] L. Herrmann, J. A. Opschoor, and C. Schwab, Constructive deep ReLU neural network
+          approximation, Journal of Scientific Computing, 90 (2022), pp. 1–37.
+[33] L. Herrmann, C. Schwab, and J. Zech, Deep neural network expression of posterior expec-
+          tations in Bayesian PDE inversion, Inverse Problems, 36 (2020), p. 125011.
+[34] M. Hervé, Analyticity in infinite dimensional spaces, vol. 10, Walter de Gruyter, 2011.
+[35] J. S. Hesthaven and S. Ubbiali, Non-intrusive reduced order modeling of nonlinear problems
+          using neural networks, Journal of Computational Physics, 363 (2018), pp. 55–78.
+[36] R. Hiptmair, L. Scarabosio, C. Schillings, and C. Schwab, Large deformation shape un-
+          certainty quantification in acoustic scattering, Advances in Computational Mathematics,
+          44 (2018), pp. 1475–1518.
+[37] G. Hsiao and W. Wendland, Boundary Integral Equations, vol. 164, Springer Berlin Heidel-
+          berg, 2008.
+[38] C. Jerez-Hanckes, C. Schwab, and J. Zech, Electromagnetic wave scattering by random
+          surfaces: Shape holomorphy, Mathematical Models and Methods in Applied Sciences, 27
+          (2016), pp. 2229–2259.
+[39] R. Kress and L. Päivärinta, On the far field in obstacle scattering, SIAM Journal on Applied
+37
+
+         Mathematics, 59 (1999), pp. 1413–1426.
+[40] M. Lanza De Cristoforis and L. Rossi, Real analytic dependence of simple and double layer
+         potentials upon perturbation of the support and of the density, The Journal of Integral
+         Equations and Applications, (2004), pp. 137–174.
+[41]       , Real analytic dependence of simple and double layer potentials for the helmholtz equa-
+         tion upon perturbationof the support and of the density, in Analytic Methods of Analysis
+         and Differential Equations, AMADE 2006, Cambridge Scientific Publishers, 2008, pp. 193–
+         220.
+[42] J. Linderstrauss and L. Tzafriri, Classical Banach Spaces I: sequence spaces, Springer-
+         Verlag, 1977.
+[43] F. L. Louër, On the fréchet derivative in elastic obstacle scattering, SIAM Journal on Applied
+         Mathematics, 72 (2012), pp. 1493–1507.
+[44] J. Mujica, Complex analysis in Banach spaces, vol. 120, North-Holland Publishing Co., Ams-
+         terdam, 1986.
+[45] J. Nečas, Les méthodes directes en théorie des équations elliptiques, Masson Academia, Paris
+         Prague, 1967.
+[46] F. Nobile, R. Tempone, and C. G. Webster, An anisotropic sparse grid stochastic colloca-
+         tion method for partial differential equations with random input data, SIAM Journal on
+         Numerical Analysis, 46 (2008), pp. 2411–2442.
+[47] J. A. Opschoor, C. Schwab, and J. Zech, Exponential ReLU DNN expression of holomorphic
+         maps in high dimension, Constructive Approximation, 55 (2022), pp. 537–582.
+[48] J. Pinto, F. Henrı́quez, and C. Jerez-Hanckes, Shape holomorphy of boundary integral oper-
+         ators on multiple open arcs, The Journal of Fourier Analysis and Applications (Accepted),
+         (2024).
+[49] R. Potthast, Fréchet differentiability of boundary integral operators in inverse acoustic scat-
+         tering, Inverse Problems, 10 (1994), pp. 431–447.
+[50]       , Domain derivatives in electromagnetic scattering, Mathematical Methods in the Ap-
+         plied Sciences, 19 (1996), pp. 1157–1175.
+[51]       , Fréchet differentiability of the solution to the acoustic Neumann scattering problem
+         with respect to the domain, Journal of Inverse and Ill-Posed Problems, 4 (1996), pp. 67–84.
+[52] M. Reed and B. Simon, Functional Analysis, vol. I, New York: Academic press, 1980.
+[53] S. Sauter and C. Schwab, Boundary Element Methods, Springer, Berlin, Heidelberg, 2010.
+[54] C. Schillings and C. Schwab, Sparse, adaptive Smolyak quadratures for Bayesian inverse
+         problems, Inverse Problems, 29 (2013), p. 065011.
+[55]       , Sparsity in bayesian inversion of parametric operator equations, Inverse Problems, 30
+         (2014), p. 065007.
+[56]       , Scaling limits in computational Bayesian inversion, ESAIM: Mathematical Modelling
+         and Numerical Analysis, 50 (2016), pp. 1825–1856.
+[57] C. Schwab and A. M. Stuart, Sparse deterministic approximation of Bayesian inverse prob-
+         lems, Inverse Problems, 28 (2012), p. 045003.
+[58] C. Schwab and J. Zech, Deep learning in high dimension: Neural network expression rates
+         for generalized polynomial chaos expansions in UQ, Analysis and Applications, 17 (2019),
+         pp. 19–55.
+[59] E. A. Spence and J. Wunsch, Wavenumber-explicit parametric holomorphy of helmholtz so-
+         lutions in the context of uncertainty quantification, SIAM/ASA Journal on Uncertainty
+         Quantification, 11 (2023), pp. 567–590.
+[60] O. Yaman and F. Le Louër, Material derivatives of boundary integral operators in electro-
+         magnetism and application to inverse scattering problems, Inverse Problems, 32 (2016),
+         p. 095003.
+[61] J. Zech and C. Schwab, Convergence rates of high dimensional Smolyak quadrature, ESAIM:
+         Mathematical Modelling and Numerical Analysis, 54 (2020), pp. 1259–1307.
+

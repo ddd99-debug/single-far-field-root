@@ -1,0 +1,1108 @@
+                                                    Explicit Runge approximation for Helmholtz equation with
+                                                                                      cylindrical harmonics
+
+                                                                               Yu Chen1 , Jin Cheng∗2 , and Tingyue Li1
+
+                                                      1
+                                                          School of Mathematics, Shanghai University of Finance and Economics, Shanghai, China
+                                                                  2
+                                                                      School of Mathematical Sciences, Fudan University, Shanghai, China
+arXiv:2607.23699v1 [math.NA] 26 Jul 2026
+
+
+
+
+                                                                                                 Abstract
+
+                                                           Originating from the complex approximation of holomorphic functions, the Runge ap-
+                                                     proximation for elliptic equations has evolved into a fundamental tool for inverse problems
+                                                     and even learning-based numerical methods since its proposition by Lax [12] and Malgrange
+                                                     [16], with quantitative characterizations further established by Rüland and Salo [18]. It
+                                                     should be remarked here that Runge approximation is ill-posed. In numerical analysis, ex-
+                                                     plicit quantitative estimates are required to characterize the dependence of the approximant’s
+                                                     growth on the outward continuation distance of the original solution. This paper investigates
+                                                     the spatial dependent quantitative Runge approximation for the Helmholtz equation using
+                                                     cylindrical harmonics, considering both interior and exterior boundary value problems. We
+                                                     explicitly derive the relevant indices for the three-circle configuration and obtain asymptotic
+                                                     indices for general geometric settings. The derived results provide norm estimates for the
+                                                     expansion coeﬀicients, which are crucial for the implementation of regularization methods.
+                                                     Furthermore, the established bounds enable the construction of spectrally accurate numerical
+                                                     approximations for solutions to the Helmholtz equation.
+
+                                                   Keywords: Runge approximation, quantitative estimate, Helmholtz equation, ill-posedness
+                                           and regularization, learning-based numerical method.
+
+
+                                           1        Introduction
+                                                   Runge approximation for elliptic equations, since being proposed by Lax [12] and Malgrange
+                                           [16], has become an increasingly significant tool in various inverse problems such as sampling
+                                           method [6], Calderón problem [7], electromagnetic field control [9], etc. It states that a solution
+                                           to an elliptic equation can be approximated by a solution in a larger domain. The expense is
+                                           the growth of the approximant outside the original domain. Recently, the quantitative Runge
+                                           approximation proposed by Rüland and Salo [18] reveals that, generally such growth is expo-
+                                           nentially against the approximation error, and polynomially when the original solution can be
+                                               ∗
+                                                   Corresponding author: jcheng@fudan.edu.cn
+
+
+                                                                                                     1
+extended outward. It has been shown to be important in the stability estimate of inverse prob-
+lems [7], even in the numerical analysis of learning based numerical method [4]. The related
+quantitative results have also been extended to various systems, e.g. [19] [17] [15].
+    In numerical computations, Runge approximation allows considerable freedom in the choice
+basis. Solutions defined in a larger and regular domain can be used to approximate the solution
+in the original domain, e.g. fundamental solutions [1], cylindrical harmonics [2], etc, providing
+adaptability and flexibility. Such an advantage is prominent in learning based methods, since
+the learning samples need not to be confined to the original domain, allowing a wide variety
+of existing data solutions to be employed. A learning based method for Helmholtz equations
+is proposed in [4] where the solution operator is reconstructed using fundamental solutions as
+learning samples. There, the quantitative Runge approximation in [18] was adopted in sample
+choice, regularization, and convergence analysis, to ensure interpretability and generalizabil-
+ity. The learning based method shows eﬀiciency and accuracy in applications such as acoustic
+simulation [14].
+    In numerical analysis, it should be noted that the growth of the approximant in Runge
+approximation leads to ill-posedness. A numerically feasible case is one in which the compu-
+tational domain Ω is compactly contained in Ωδ , the domain of existence of the solution. The
+corresponding bound for the approximant uε on the larger domain Ω̃ takes the form
+
+                                 ∥uε ∥H 1/2 (∂ Ω̃) ≤ Cε−µ ∥u∥L2 (∂Ω) ,
+
+which depends on some constant µ [18]. Qualitatively, µ may increase as the continuation
+distance δ tends to zero. However, for numerical analysis, a characterization of this dependence
+is desirable. Basically, the exponent is associated with some quantitative stability estimate of
+Cauchy problems, which, in the harmonic case, can be related to the harmonic measure [3][10].
+The corresponding relation in the Helmholtz case remains to be clarified.
+    In this work, we first derive a detailed estimate to illustrate that in the three-circle geome-
+try, µ is explicitly related to the harmonic measure. In more general settings, we obtain that
+asymptotically µ ∼ Cδ . In practice, cylindrical harmonics (Fourier-Bessel)
+                                         X
+                                            cn Jn (k|x|)einθ
+
+is a convenient choice of basis functions [8] or learning samples for interior problems. It is
+therefore natural to study the convergence rate, when approximated by this basis. Based on the
+above estimate, we can further derive bounds for the coeﬀicients cn , which are essential to apply
+the regularization method and the choice of regularization parameter [6]. With these results,
+we present an application to the numerical approximation of solutions in complex domains.
+
+
+2    Main result
+Theorem 2.1. Assume that Ω is a star-shaped domain with smooth boundary. Ωδ = {x ∈ R2 :
+dist(x, Ω) < δ} (δ > 0) and Ω ⋐ Ωδ ⋐ OR . u satisfies Helmholtz equation ∆u + k 2 u = 0 in Ωδ
+
+                                                  2
+                                                                             R
+and there exists µ ∈ L2 (∂Ωδ ) with ∥µ∥L2 (∂Ωδ ) < M such that u =   ∂Ωδ Φk (x, y)µ(y)dy, where
+Φk (x, y) is the fundamental solution.   Assume that k is not a Dirichlet eigen value of −∆ in
+                                                      2
+
+these domains. Then for any ε > 0, u|Ω can be approximated by a series converging in OR as
+                                               X
+                                    uε (x) =         cn Jn (k|x|)einθ ,
+                                               n∈Z
+
+such that
+                                                         ∥uε ∥H 1/2 (∂OR ) ≤ Cε− δ M,
+                                                                                     c
+                    ∥u|∂Ω − uε |∂Ω ∥L2 (∂Ω) ≤ εM,
+
+where c and C are constants independent of u and δ.
+
+Remark 2.1. Applying [[11], Eq. (7)], the boundary L2 error controls the interior error of the
+solution as
+                                                     CΩ
+                               ∥u − uε ∥L2 (Ω) ⩽        ∥u − uε ∥L2 (∂Ω)
+                                                      d
+where d := minj |k 2 − Ej |/Ej , Ej are the Dirichlet eigenvalues of the domain and CΩ is a
+domain-dependent constant.
+
+   The domains are illustrated in Fig.1(a). The estimates are not trivial since u is not assumed
+to be extended to the larger domain OR . The norm of uε is revealed to increase against ε
+polynomially. The dependence of δ indicates that the further a solution in Ω can be extended
+(with larger δ), the slower growth of the approximant. Moreover, the series expression facilitates
+numerical computation.
+   Similarly, for the exterior problem (Fig.1(b)), we have the following quantitative approxima-
+tion.
+
+Theorem 2.2. Assume that Ω is a shape domain with smooth boundary. u is a radiating solution
+to the Helmholtz equation in R2 \ Ω, and there exists µ ∈ L2 (∂Ωδ ) with ∥µ∥L2 (∂Ωδ ) < M such
+         R
+that u = ∂Ωδ Φk (x, y)µ(y)dy. Let Ωδ ⋑ Ω be a smooth domain such that dist(∂Ωδ , Ω) ≥ δ and
+Dδ = R2 \Ωδ . Then for any ε > 0, u|Dδ can be approximated by a series converging in R2 \ Oρ
+with Oρ ⋐ Ω as
+                                             X
+                                  uε (x) =         cn Hn(1) (k|x|)einθ ,
+                                             n∈Z
+
+such that
+                                                         ∥uε ∥H 1/2 (∂Oρ ) ≤ Cε− δ M,
+                                                                                 c
+                     ∥u − uε |∂Ωδ ∥L2 (∂Ωδ ) ≤ εM,
+
+where c and C are constants independent of u and δ.
+
+
+
+
+                                                     3
+                  (a) Interior problem                              (b) Exterior problem
+
+                                      Figure 1: Sketch of the domains
+
+    To the authors’ knowledge, existing results on quantitative Runge approximation usually
+consider cases with bounded domains. The present result regarding the exterior problem has
+potential applications in scattering problems, both theoretically and computationally.
+    Cauchy-Kovalevskaya theorem indicates that if the boundary is analytic with analytic data,
+the solution is extendable. For a domain with corners, in general the solution may not be
+extendable. Our future work will illustrate how to decompose the corner singularity and further
+extend the solution. Then, the present theory on the extendable case can be applied.
+
+
+3    Proof of main result
+    First, the following lemma gives the basic case of the exterior problem with circles.
+
+Lemma 3.1. Assume that u is the solution to
+
+                                              ∆u + k 2 u = 0,            in R2 \ OR                                    (1)
+                                                       u = f (x)   on ∂OR                                              (2)
+                                                      
+                                  √           ∂u
+                            lim       r          − iku   = 0,    r = |x|                                               (3)
+                            r→∞               ∂r
+and that f ∈ H 1/2 (∂OR ). Then there exists {cn }n∈Z , such that
+                                              ∞
+                                              X
+                             u(x) =               cn Hn(1) (kr)einθ ,   x ∈ R2 \OR .
+                                          n=−∞
+
+Moreover, for ε ∈ (0, 1),
+i) There exists a radiating solution ũ in R2 \Oρ with ρ ∈ (0, R), such that
+                                                                                    (         )
+                                                                                        log R   ε−2
+        ∥u − ũ|∂OR ∥L2 (∂OR ) ≤ ε∥u∥H 1/2 (∂OR ) ,         ∥ũ∥H 1/2 (∂Oρ ) ≤ Ce           ρ
+                                                                                                      ∥u∥L2 (∂OR ) .   (4)
+
+ii) If u can be extended to R2 \Oσ , 0 < ρ < σ < R, then there exists a radiating solution ũ in
+R2 \Oρ , such that
+                                                                                                 ρ
+                                                                                           log
+                                                                                        −c log R
+                                                                                               σ
+          ∥u − ũ|∂OR ∥L2 (∂OR ) ≤ ε∥u∥H 1/2 (∂Oσ ) ,          ∥ũ∥H 1/2 (∂Oρ ) ≤ Cε             R   ∥u∥L2 (∂OR ) .    (5)
+
+                                                           4
+Proof. Denote the trace g = γu|∂OR and f (θ), θ ∈ [0, 2π] the parameterization of g. Considering
+that {einθ }n∈Z forms a complete basis for L2 (0, 2π), there is
+                          X                                     Z 2π
+                                                             1
+                  f (θ) =   fˆm eimθ , θ ∈ [0, 2π]; fˆm =            f (θ)e−inθ dθ.
+                                                            2π 0
+                             m∈Z
+                       (1)
+The Hankel functions Hm (kr) naturally satisfy the radiation condition as r → +∞. Meanwhile,
+ (1)
+Hm (kr) ̸= 0, r > 0. Therefore, due to the uniqueness of the exterior scattering problem,
+                             X                                        fˆm
+                u(x) =                (1)
+                                 C m Hm   (kr)eimθ ,    Cm =         (1)
+                                                                                ,    x ∈ R2 \ O R .
+                           m∈Z                                      Hm (kR)
+Define
+                                                X         fˆm        (1)
+                                 ũN (r, θ) =          (1)
+                                                                    Hm   (kr)eimθ .
+                                                |m|≤N Hm (kR)
+                      1
+For ε > 0, take N =     ε2
+                              + 1, then
+                                                                            r
+                                                   X            1     m2
+               ∥u − ũN |∂OR ∥2L2 (∂OR ) = 2π        q       R 1 + 2 |fˆm |2
+                                                          m2          R
+                                              |m|>N R 1 + R2
+                                                    r
+                                            2πR X        m2
+                                          ≤          1 + 2 |fˆm |2 ≤ ε2 ∥g∥2H 1/2 (∂OR ) ,
+                                             N           R
+                                                    m∈Z
+i.e., ∥u − ũN |∂OR ∥L2 (∂OR ) ≤ ε∥g∥H 1/2 (∂OR ) . Then, for the norm of ũ on ∂Oρ with ρ < R,
+                           s                           2          2N X
+                      X                       (1)
+                                   m2 ˆ Hm (kρ)                    R
+                               1 + 2 fm (1)              ≤ C1 N                 |fˆm |2 ,
+                                   ρ        Hm (kR)                ρ
+                   |m|≤N                                                            |m|≤N
+                    (1)      n (n−1)!
+where we have used Hn (t) = 2 πit n   (1 + O( n1 )), n → ∞ uniformly on compact subsets of
+(0, +∞). As a result,
+                                                                (      )
+                                    √ N log R                  c log R   ε−2
+              ∥ũN ∥H 1/2 (∂Oρ ) ≤ C N e    ρ ∥g∥ 2
+                                                 L (∂OR ) ≤ Ce       ρ
+                                                                             ∥g∥L2 (∂OR ) .
+
+   For case ii), when u is a solution to the exterior problem in Oσ , 0 < ρ < σ < R, we have
+proved above that there exist coeﬀicients {Cm }m∈Z , such that
+                                    X
+                            u(x) =           (1)
+                                        C m Hm   (kr)eimθ , x ∈ Oσ .
+                                          m∈Z
+                                                                                                (1)
+Let g = γu|∂Oσ and f (θ) = g(x(θ)) its parameterization, then fˆ(m) = Cm Hm (kσ). Define the
+finite sum
+                                      X                                             fˆ(m)
+                                                  (1)
+                        ũN (x) =            C m Hm   (kr)eimθ ,      Cm =          (1)
+                                                                                            ,
+                                     |m|⩽N                                      Hm (kσ)
+which satisfies the Helmholtz equation in R2 \Oρ and the radiation condition. Similarly, there
+exists constant C > 0 such that
+                                                                     r                                2
+                                             X          1      m2  fˆ(m)
+         ∥u − ũN |∂OR ∥2L2 (∂OR ) = 2π         q       R 1+ 2     (1)
+                                                                           (1)
+                                                                          Hm   (kR)
+                                                    m 2        R  Hm (kσ)
+                                        |m|>N R 1 + R2
+                                                  r
+                                      C  σ 2N X        m2
+                                    ≤               1 + 2 |fˆm |2
+                                      N R                R
+                                                    m∈Z
+
+
+                                                        5
+For the constant C and any given 0 < ε0 < 1, there exists a constant c1 such that εc1 ≤ Cε ,
+                                                    
+                                                  σ N
+∀ε ∈ (0, ε0 ). Then, for suﬀiciently large N that R   ≤ εc1 ≤ Cε , e.g., N = [c1 log ε/ log R
+                                                                                            σ
+                                                                                              ] + 1.
+This gives
+                                  ∥u − ũN |∂OR ∥L2 (∂OR ) ≤ ε∥g∥H 1/2 (∂OR ) .
+
+Then, for the increase of ∥ũ∥H 1/2 (∂Oρ ) one has,
+                     s                          2
+                                                                s                                                 2
+              X           m2    Hm (kρ)
+                                       (1)               X            m2
+                                                                                      (1)
+                                                                            Hm (kρ) Hm (kR)
+                                                                                                           (1)
+                       1 + 2 fˆm (1)                =              1 + 2 fˆm (1)     (1)
+                          ρ     Hm (kσ)                               ρ     Hm (kR) Hm (kσ)
+             |m|⩽N                                      |m|⩽N
+                  2N X                    (1)       2               ( )
+                  R                       H m   (kR)         2c2 N log R
+             ≲N                  |fˆm | 2
+                                             (1)
+                                                        ≲ e             ρ
+                                                                          ∥u∥2L2 (∂OR )
+                   ρ                      Hm (kσ)
+                          |m|⩽N
+                                    !                           ρ
+                             log Rρ                         log
+                                                         −c log R
+                                                                σ
+             ≲ exp c log ε ·      σ     ∥u∥L2 (∂OR ) ≲ ε
+                                           2                    R ∥u∥ 2
+                                                                       2
+                                                                       L (∂OR ) .
+                             log R
+
+This completes the proof.
+                                                    log σ
+    We remark that the function ϕ(σ, θ) = log Rρ in the exponential is the same as the harmonic
+                                                         R
+measure in the annulus, satisfying
+
+                                             ∆ϕ = 0,     in OR \ Oρ ,
+                                              ϕ = 1,     on ∂Oρ ,
+                                              ϕ = 0,     on ∂OR .
+
+    For the interior problem case, we have the corresponding estimate.
+
+Proposition 3.2. Assume that u satisfies
+
+                                    ∆u + k 2 u = 0,                 in OR ,                                            (6)
+                                               u = f (x)              on    ∂OR ,                                      (7)
+
+and that f ∈ H 1/2 (∂OR ). Assume that k 2 is not a Dirichlet eigen value for −∆ on OR . Then
+there exists {cn }n∈Z , s.t.
+                                              ∞
+                                              X
+                                   u(x) =           cn Jn (kr)einθ ,       x ∈ OR .
+                                             n=−∞
+
+Moreover, for ε ∈ (0, 1),
+i) There exists ũ that satisfies the problem in Oρ with ρ > R, such that
+                                                                                             ρ        −2
+         ∥u − ũ|∂OR ∥L2 (∂OR ) ≤ ε∥u∥H 1/2 (∂OR ) ,         ∥ũ∥H 1/2 (∂Oρ ) ≤ Ce(log R )ε ∥u∥L2 (∂OR ) .             (8)
+
+ii) If u can be extended to Oσ , R < σ < ρ, then there exists ũ satisfying the equation in Oρ ,
+such that
+                                                                                                  ρ
+                                                                                            log
+                                                                                        − log R
+                                                                                              σ
+             ∥u − ũ|∂OR ∥L2 (∂OR ) ≤ ε∥u∥H 1/2 (∂Oσ ) ,        ∥ũ∥H 1/2 (∂Oρ ) ≤ Cε             R   ∥u∥L2 (∂OR ) .   (9)
+
+                                                            6
+   The proof is similar to the previous case and can be found in Appendix. Note that let
+δ = σ − R, then there exists a constant C such that
+
+                                       log Rρ      log Rρ     C
+                                    0<      σ =           δ
+                                                            ≤ .
+                                       log R    log 1 + R     δ
+
+   The following lemma gives the quantitative approximation of a solution outside a disk by
+the one outside another disk.
+
+Lemma 3.3. Assume that y0 , · · · , yK are uniformly spaced points along the straight line segment
+L connecting y0 and yK , such that |yk − yk−1 | = h/3, k = 1, · · · , K. U = {x ∈ R2 , |x − y| <
+h, ∀y ∈ L}. Assume that u satisfies Helmholtz equation in R2 \ O(y0 , h/3) and Sommerfeld
+radiation condition at ∞ and
+                                        ∥u∥H 1/2 (∂O(y0 ,h/3)) ≤ M.
+
+Then u can be approximated by
+                                         X
+                                  uK =         cn Hn(1) (k|x − yK |)einθyK ,
+                                         n∈Z
+
+which converges in R2 \ O(yK , h/3), and such that
+
+                                                                                    − CK
+                      ∥uK − u∥L2 (∂U ) ≤ εM,          ∥uK ∥L2 (∂O(yK ,h/3)) ≤ ε      h     M,
+
+for some constant C.
+
+Proof. Since u satisfies the equation in (O(y1 , 2h/3))c ⊂ (O(y0 , h/3))c (Fig.2), we apply Lemma
+3.1 with radii R = h, σ = 2h/3, ρ = h/3 and the center y1 , there exist {c1,n }n∈Z such that u
+can be approximated by
+                                            X
+                                 u1 (x) =         c1,n Hn(1) (k|x − y1 |)einθy1 ,
+                                            n∈Z
+
+with error
+                          ∥u1 − u∥L2 (∂O(y1 ,h)) ≤ ε∥u∥H 1/2 (∂O(y0 ,h/3)) =: εM
+
+while there exists a constant α ∼ Ch such that
+
+             ∥u1 ∥H 1/2 (∂O(y1 ,h/3)) ≲ ε−α ∥u∥L2 (∂O(y1 ,h)) ≲ ε−α ∥u∥L2 (∂O(y0 ,h/3)) ≲ ε−α M.
+
+
+
+
+                  Figure 2: Sketch of the circle chain in the proof of Lemma 3.3.
+
+                                                         7
+   Next, since u1 satisfies the equation in (O(y2 , 2h/3))c ⊂ (O(y1 , h/3))c , we apply Lemma 3.1
+again with R = h, σ = 2h/3, ρ = h/3 and the center y2 , there exist {c2,n }n∈Z such that u can
+be approximated by
+                                            X
+                                 u2 (x) =         c2,n Hn(1) (k|x − y2 )|)einθy2 ,
+                                            n∈Z
+with relative error ε1+α1 , α   1 = α. Then
+
+             ∥u2 − u1 ∥L2 (∂O(y2 ,h)) ≤ ε1+α1 ∥u1 ∥H 1/2 (∂O(y1 ,h/3)) ≤ Cε−α1 ε1+α1 M = CεM.
+
+This yields that
+
+                ∥u − u2 ∥L2 (∂U ) ≤ ∥u − u1 ∥L2 (∂U ) + ∥u1 − u2 ∥L2 (∂U )
+                                 ≲ ∥u − u1 ∥L2 (∂O(y1 ,h)) + ∥u1 − u2 ∥L2 (∂O(y2 ,h)) ≲ εM
+
+Meanwhile, the bound increase is
+
+        ∥u2 ∥∂O(y2 ,h/3) ≤ C(ε1+α1 )−α ∥u1 ∥L2 (∂O(y1 ,2h/3)) = Cε−(1+α1 )α−α1 M =: Cε−α2 M.
+
+   By a similar argument, u2 can be approximated by u3 in (O(y3 , h))c with error order ε1+α2
+while bounded of order
+
+                      ε−α(1+α2 ) ∥u2 ∥L2 (∂O(y2 ,2h/3)) ≤ ε−α(1+α2 )−α2 M =: ε−α3 M.
+
+We have αi = α(1 + αi−1 ) + αi−1 = α + (1 + α)αi−1 .
+   Finally, uK−1 , and subsequently u, can be approximated by
+                                   X
+                             uK =      cK,n Hn(1) (k|x − yK |)einθyK ,
+                                        n∈Z
+
+in R2 \ U with the same order of error εM and bounded by ε−αK M for some constant C and
+αK ∼ hCK depends on h.
+
+
+
+Remark 3.1. By the above proof, the conclusion also holds for the case that y0 , · · · , yK form a
+poly-line.
+   Now we move to the proof of the main results. As can be seen in the following, the main
+ideas for interior and exterior problems are the same. So we present details for the interior case.
+
+
+
+
+                     Figure 3: Sketch of domains in the proof of Theorem 2.1.
+
+                                                         8
+Proof of Theorem 2.1
+
+Proof. By partitioning the smooth boundary curve ∂Ωδ into sub-arcs of length at most δ/2, we
+can have that ∂Ωδ = ∪N
+                     i=1 li with N = O(1/δ) and li ∩ lj = ∅ for i ̸= j. Denote yi ∈ ∂Ωδ the arc
+length center of each li , then the sub-arc li ⋐ O(yi , δ/2) . By smoothness of ∂Ωδ , there exist
+r > 0, and yi,0 such that O(yi,0 , r) is an exterior ball of Ωδ tangent to ∂Ωδ at yi , and such r
+also uniformly holds for i = 1, · · · , N . Let h = r + δ, then O(yi,0 , h) ⊂ R2 \ Ω according to the
+assumption on Ωδ and Ω.
+    Consider                                      Z
+                                                            (1)
+                                      ui (x) =             H0 (k|x − y|)µ(y)dy.
+                                                      li
+
+It satisfies Helmholtz equation in R2 \O(y             i,0 , h − δ/2). The geometries are as sketched in Fig. 3.
+
+Therefore, applying Lemma 3.1 with R = h, σ = h − δ/2, ρ = h/3 (the conclusions in Lemma
+3.1 still holds for ρ > σ or even ρ = R), ui (x) can be approximated by
+                                X                         inθyi,0
+                                       n Hn (k|x − yi |)e
+                                      ci,0                                       x ∈ R2 \O(yi,0 , h/3),
+                                           (1)
+                   ui,0 (x) =                                     ,
+                                n∈Z
+
+in Dδ = R2 \O(yi,0 , h) such that
+
+                          ∥ui,0 − ui ∥L2 (∂O(yi,0 ,h)) ≤ ε∥ui ∥H 1/2 (∂O(yi,0 ,h−δ/2)) .
+
+By Lemma A.1,
+                                                                        √               √
+         ∥ui ∥H 1/2 (∂O(yi,0 , h − δ/2)) ≤ C∥ui ∥H 1/2 (∂O(yi ,δ/2)) ≤ C δ∥µ∥L2 (li ) =: δMi,0 .
+
+Therefore,
+                                                                      √
+                                      ∥ui,0 − ui ∥L2 (∂O(yi,0 ,h)) ≤ ε δMi,0 .
+
+Meanwhile, the bound increase is
+                                                                                 √
+          ∥ui,0 ∥H 1/2 (∂O(yi,0 ,h/3)) ≤ Cε−α0 ∥ui ∥L2 (∂O(yi,0 ,h−δ/2)) ≤ Cε−C/δ δMi,0 =: Mi,1 .
+
+By the star-shaped geometry, there exists a line segment L connecting y0 and yK , partitioned by
+yi,0 , yi,2 , · · · , yi,K so that |yi,k −yi,k−1 | = h/3 and yi,K−2 ∈ R2 \O(0, ρ0 ), where ρ0 = maxx∈∂Ωδ |x|,
+and meanwhile O(yi,k , h) ⊂ Ωc (star-shaped).
+    According to Lemma 3.3, there exists
+                                            X
+                                 ui,K =           cn Hn(1) (k|x − yi,K |)einθyi,K ,
+                                            n∈Z
+
+such that with α0 = Cδ there is
+                                                                   √
+                            ∥ui,K − ui,0 ∥L2 (∂Ω) ≤ ε1+α0 Mi,1 = Cε δMi,0 ,
+
+and
+                                                 − CK
+                                                                             ′
+                                                                      −α0 CK −α0
+                                                                                    √              C(r)   √
+          ∥ui,K ∥L2 (∂O(yK ,h/3)) ≤ (ε1+α0 )       h       Mi,1 ≤ ε      r              δMi,0 ≤ ε− δ          δMi,0 ,
+
+                                                                  9
+for some constant C. Notice that the exterior ball constant r is dominantly affected by the
+curvature of ∂Ω so that δ is a higher order factor as δ → 0.
+    On the other hand, ui,K satisfies Helmholtz equation in O(0, ρ0 + h/3) ⊂ (O(yi,K , h/3))c .
+Then, by completeness of {einθ }n∈Z in L2 (0, 2π), ui,K can be expressed by
+                                                       X
+                                            ũi =            cin Jn (k|x|)einθ .
+                                                       n∈Z
+
+Consequently, u can be approximated by
+
+                                             X
+                                             N               X
+                                     ũ =          ũi =            cn Jn (k|x|)einθ ,
+                                             i=1             n∈Z
+
+in Ω with error
+                                                                                                               !1/2
+                                  X
+                                  N                                     √          X
+                                                                                   N
+              ∥u − ũ∥L2 (∂Ω) ≤         ∥ui − ũi ∥L2 (∂Ω) ≤                N            ∥ui − ũi ∥2L2 (∂Ω)
+                                  i=1                                              i=1
+                                                                !1/2                                         !1/2
+                                  √          X
+                                             N
+                                                                            C     X         N
+                              ≤       N            ε2 δMi,0
+                                                        2
+                                                                           =√ ε δ     ∥µ∥2L2 (li )
+                                             i=1
+                                                                             δ    i=1
+
+                              = CεM.
+
+and bounded on ∂Oρ0 by
+                                                                                                             !1/2
+                                     X
+                                     N                             √        X
+                                                                            N
+                ∥ũ∥L2 (∂Oρ0 ) = ∥         ũi ∥L2 (∂Oρ0 ) ≤           N           ∥ũi ∥2L2 ∂O(yi,K ,h/3)
+                                     i=1                                     i=1
+                                                                    !1/2
+                               C                       X
+                                                       N
+                             ≤ √ ε− δ                                       = Cε− δ M.
+                                    C                                                 C
+                                                              2
+                                                   δ         Mi,0
+                                δ                      i=1
+
+    We have obtained the quantitative approximation by solutions on Oρ0 . For those on OR with
+R > ρ0 , one can further applying Proposition 3.2 for ũ with δ-independent exponents involved
+and thus complete the proof.
+
+
+
+Remark 3.2. The case of the exterior problem (Theorem 2.2) can be proved in an almost similar
+way, while choosing the path yi,0 , · · · , yi,K ∈ Ω in the inward direction.
+
+Remark 3.3. For the case of non-star shape with simply connected domain, the proved can be
+adapted by using a poly-line connect yi,0 to yi,K .
+
+
+4    Application in numerical computation
+    In the following, we illustrate that with the Runge approximation, a solution that is con-
+tinuable can be approximated by cylindrical harmonics with spectral accuracy.
+
+
+                                                               10
+Theorem 4.1. With the assumptions in Theorem 2.2, further assume that Oρ ⋐ OR ⋐ Ω ⋐ Ωδ .
+Then, for suﬀiciently large N , there exist {cn }N
+                                                 n=−N such that
+
+                                                       X
+                                                       N
+                                                      Hn (kr) inθ
+                                                                         (1)
+                                      uN (x) =      cn (1)    e                                                          (10)
+                                               n=−N   Hn (kρ)
+approximates u with
+                                                                                                ! 21       N · β
+                              ρ N · 1                            N p
+                                                                   X                                       R    1+β
+                                      1+β
+      ∥u − uN ∥L2 (∂Ωδ ) ≤                  M, and                    1 + n2 |cn |2                    ≤C           M,
+                              R                                                                            ρ
+                                                               n=−N
+
+where β = Cδ for some constant C.
+
+Proof. By the quantitative Runge’s approximation in Theorem 2.2, for ∀ε > 0 there exists
+{Cn }n∈Z ,
+                                                   X
+                                            uε =         Cn Hn(1) (kr)einθ
+                                                   n∈Z
+
+satisfying Helmholtz equation in R2 \ Oρ such that
+
+                     ∥u − uε ∥L2 (∂Ωδ ) ≤ εM,            and         ∥uε ∥H 1/2 (∂Oρ ) ≤ Cε−β M,
+                                                                    (1)
+where β = Cδ for some constant C. Let cn = Cn Hn (kρ), the series read
+                                                   X               (1)
+                                                              Hn (kr) inθ
+                                            uε =         cn    (1)
+                                                                      e ,
+                                                   n∈Z        Hn (kρ)
+which converges in R2 \ Oρ . Take
+                                                       X
+                                                       N                 (1)
+                                                                    Hn (kr) inθ
+                                      uN (x) =                cn     (1)
+                                                                            e ,
+                                                   n=−N             Hn (kρ)
+then for ρ < R and OR ⋐ Ωδ ,
+                                                                          ∞
+                                                                          X               (1)
+                                                                                         Hn (kR)
+      ∥uε − uN ∥L2 (∂Ωδ ) ≤ C∥uε − uN ∥L∞ (OR ) ≤ C                                |cn    (1)
+                                                                                                       |
+                                                                     |n|=N +1            Hn (kρ)
+                                                                              1/2
+                                      ∞
+                                      X                  ∞
+                                                         X           ρ2n                                     ρ N
+                         ≤C                  |cn |2                                 ≤ C∥uε ∥L2 (∂Oρ ) ·            .   (11)
+                                                                     R2n                                     R
+                                   |n|=N +1            |n|=N +1
+
+Meanwhile,
+                                  ∥uN ∥L2 (∂Oρ ) ≤ ∥uε ∥L2 (∂Oρ ) ≤ Cε−β M.                                              (12)
+As a result,
+
+                    ∥u − uN |∂Ωδ ∥L2 (∂Ω) ⩽ ∥u − uε ∥L2 (∂Ωδ ) + ∥uε − uN ∥L2 (∂Ωδ )
+                                                      ρ N
+                                          ≤ εM + C             ε−β M.
+                                                      R
+                                                              N · 1+β
+                                                                   1
+Due to the arbitrariness of ε, taking ε ∼ (ρ/R)                            yields
+                                                                          ρ N · 1
+                                                                                   1+β
+                                   ∥u − uN ∥L2 (∂Ωδ ) ≤ C                                M.
+                                                                          R
+Substituting β = Cδ gives the result.
+
+                                                              11
+   The following proposition states that, for the analytic boundary case, the collocation method
+gives numerical results with exponential convergence.
+
+Proposition 4.2. Follow the assumptions and notations in Theorem 4.1. Further assume
+that ∂Ω is analytic parameterized by an analytic function r(θ), and ∂Ωδ is parameterized by
+rδ (θ) = r(θ) + δ (in this setting dist(Ω, ∂Ωδ ) ≥ Cδ for some C > 0). Let g(θ) = u|∂Ωδ ,
+gj = g(θj ), θj = 2πj                                   ∗ N
+                   J , j = 0, · · · , J − 1. Let c∗ = {cn }n=−N be the minimizer to
+
+
+                                   1X                        X
+                                        J−1                                N
+                           F (c) =    |gj − u(c) (θj )|2 + α   |cn |2 ,
+                                   J
+                                        j=0                              n=−N
+
+where u(c) is the finite sum as (10). Then
+                                                              κ
+                                                      ρ N    −aJ
+                          ∥u(c∗ ) − u∥L2 (∂Ωδ ) ≤ C       +e        M,
+                                                      R
+                                                     ρ 2N
+provided that the regularization parameter α ∼       R     + e−2aJ . C, a > 0 are constants depending
+           1
+on Ω. κ = 1+β with β ≲ 1δ .
+
+Proof. By the quantitative Runge approximation, for ∀ε > 0, there exists a solution uε that
+satisfies Helmholtz equation in R2 \ Oρ such that,
+
+                ∥u − uε ∥L2 (∂Ωδ/2 ) ≤ εM,      and ∥uε ∥H 1/2 (∂Oρ ) ≤ Cε−β M =: M,
+
+where β ≲ 1δ and ∂Ωδ/2 is parameterized by r(θ) + δ/2.
+   For uε , by (11) and (12), there exists {c̃n }N
+                                                 n=−N such that
+
+                                                X
+                                                N        (1)
+                                                   Hn (kr) inθ
+                                  uN (x) =      c̃n (1)    e ,                                              (13)
+                                           n=−N    Hn (kρ)
+
+converges to uε with
+                                                                         ! 12
+                                       ρ N             X
+                                                         N
+            ∥uε − uN ∥L2 (∂Ωδ/2 ) ≲            M,              |c̃n |2          ≍ ∥uN ∥L2 (∂Oρ ) ≤ M.
+                                       R
+                                                     n=−N
+
+                                        ρ 2N
+                                                                                                        β
+                                                                     1
+                                                                                           −
+Denote rj = r(θj )+δ. Denote η 2 =      R     +e−2aJ and take ε = η 1+β , which gives M ≲ η 1+β M .
+Combining interior regularity we have
+
+               1X
+                   J−1
+                     |gj − uN (rj , θj )|2 ≤ C∥u − uN ∥2L2 (∂Ωδ/2 )
+               J
+                 j=0
+                                                               
+              ≤C ∥u − uε ∥2L2 (∂Ωδ/2 ) + ∥uε − uN ∥2L2 (∂Ωδ/2 )
+                           ρ 2N                                   2
+              ≤C ε M +
+                   2    2
+                                      M ≤ C ε2 M 2 + η 2 ε−2β M 2 = Cη 1+β M 2 .
+                                          2
+                                                                                                            (14)
+                             R
+
+
+
+
+                                                    12
+By definition of the minimizer and choice of α ∼ η 2 , there is
+                  1X                             1X                           X
+                    J−1                                 J−1                               N
+                     |gj − u(c∗ ) (rj , θj )|2 ≤    |gj − uN (rj , θj )|2 + α   |c̃n |2
+                  J                              J
+                    j=0                                 j=0                            n=−N
+                                                        2                           2
+                                                  ≲η   1+β   M 2 + αε−2β M 2 ≲ η   1+β   M 2.             (15)
+
+Meanwhile,
+             X
+             N
+                               1 1X
+                                       J−1                  X          N
+                                                                         − 2β
+                   |c∗n |2 ≤    ·   |gj − uN (rj , θj )|2 +   |c̃n |2 ≲ η 1+β M 2 ≲ M2 .                  (16)
+                               α J
+            n=−N                       j=0                         n=−N
+
+   Complexify the function
+
+                                f (z) = uN (rδ (z), z) − u(c∗ ) (rδ (z), z),   z∈C
+
+where rδ (z) = r(z) + δ. Then f (z) is holomorphic in a neighborhood of [0, 2π] × {0} in C,
+periodic in the real-axis direction, and
+
+                                   f |Im(z)=0 = uN (rδ (θ), θ) − u(c∗ ) (rδ (θ), θ).
+
+Moreover, by interior analyticity estimates [13], there is |f | ≤ CM in the complex neighborhood,
+where C depends on the analytic function of boundary parameterization, dist(∂Ωδ , ∂Oρ ) and
+is independent of u. Thus, by the exponential convergence of the trapezoidal rule for periodic
+analytic functions (see, e.g., [20]),
+
+                               2π X
+                                    J−1
+                                    |f (θj )|2 − ∥f |[0,2π] ∥L2 (0,2π) ≤ CMe−aJ ,
+                               J
+                                    j=0
+
+where C and a depend on r(θ).
+   As a result,
+                                   2π X
+                                      J−1
+    ∥u(c∗ ) − uN ∥2L2 (∂Ωδ ) ≤          |uN (rj , θj ) − u(c∗ ) (rj , θj )|2 + CM2 e−2aJ
+                                   J
+                                      j=0
+
+                                   CX                              CX
+                                     J−1                                J−1
+                               ≤      |u(c∗ ) (rj , θj ) − gj |2 +    |gj − uN (rj , θj )|2 + CM2 e−2aJ
+                                   J                               J
+                                     j=0                                 j=0
+                                       2                          2
+                               ≤ Cη   1+β   M 2 + CM2 η 2 ≲ η    1+β   M 2.                               (17)
+
+Combining (17) and (14) yields
+                                                                                                1
+             ∥u(c∗ ) − u∥L2 (∂Ωδ ) ≤ ∥u(c∗ ) − uN ∥L2 (∂Ωδ ) + ∥uN − u∥L2 (∂Ωδ ) ≤ Cη 1+β M,
+
+which completes the proof.
+
+
+Remark 4.1. If ∂Ωδ is not analytic, one can get the numerical estimate similarly, while e−aJ
+here is weakened by h, the maximum distance between two adjacent collocation points.
+   By Graf’s addition theorem, the cylindrical harmonics can be converted to fundamental
+solutions with poles distributed along a circle. Both kinds of basis can be taken as learning
+samples in the learning based numerical method [4].
+
+                                                          13
+Numerical validation We use a numerical example to illustrate the approximation result.
+The boundary of the domain Ωδ is parameterized by (rδ (θ) cos θ, rδ (θ) sin θ) where
+
+                                             rδ (θ) = 1 + 0.15 cos(6θ),
+
+is analytic.
+   The exact solution is taken as
+                        X
+                        3
+                u=            Φ(xi , yi ),   (xi , yi ) = (cos(2(i − 1)π/3), sin(2(i − 1)π/3)),
+                        i=1
+
+with three point sources placed inside the flower domain. Φ(x, y) is the fundamental solution
+corresponding to k = 6. Then it satisfies the Helmholtz equation in R2 \ Ω and the radiation
+condition. Here, ∂Ω is parameterized by r(θ) = 0.85 + 0.15 cos(6θ).
+   In numerical computation, we set N = 60, J = 360, ρ = 0.45. with the algorithm in
+Proposition 4.2. Fig 4 presents the exact solution, the approximation solution, and the error
+distribution. It can be seen that, in such an irregular domain, the exterior solution can be
+approximated by cylindrical harmonics. The numerical approximant satisfies the equation in
+a larger domain. Inside the computational domain (R2 \ Ωδ ) the numerical result shows high
+approximation accuracy, while it grows significantly in R2 \ Ω (Fig 4(b)).
+   For comparison, when the source is placed further to the boundary (Fig 5(a)), with
+
+                X
+                3
+         ub =         Φ(xb,i , yb,i ),   (xb,i , yb,i ) = (0.5 cos(2(i − 1)π/3), 0.5 sin(2(i − 1)π/3)),
+                i=1
+
+and other settings are fixed, the numerical error is significantly reduced to an order of 10−16
+(Fig 5(c)), which is consistent with the estimate that β gets lower as δ increases.
+
+
+
+
+     (a) Exact solution Re(u)                     (b) Approximant                   (c) Error distribution
+
+Figure 4: Comparison of the exact solution u, the approximated solution, and the pointwise
+error distribution.
+
+
+
+
+                                                         14
+     (a) Exact solution Re(ub )         (b) Approximaant              (c) Error distribution
+
+Figure 5: Comparison of the exact solution ub , the approximated solution, and the pointwise
+error distribution.
+
+
+
+5    Concluding remark
+    In this work, a quantitative Runge approximation for Helmholtz equation is provided, rep-
+resented by cylindrical harmonics. The index depends explicitly on the distance to which the
+solutions can be extended. The estimate can be used in the numerical approximation of solutions
+to Helmholtz equations with spectral accuracy.
+    The related results can be extended to the three dimensional case in a similar way, by
+using spherical Hankel functions and spherical harmonic basis. Similar results hold for Laplace
+equation.
+    According to the idea of the learning based method for Helmholtz equation with high fre-
+quency [4], the present result provides a choice of learning samples. Moreover, if the solution
+cannot be extended, we can decompose the singularities, lift the regularities, and further using
+the present approximation result, which will be discussed in our forthcoming paper.
+
+
+Acknowledgments
+    This work was supported by China’s National Key Research and Development Programs (No.
+2024YFA1012401), China’s National Natural Science Foundation (Nos. 12241103, 12571458),
+Program for Innovative Research Team of Shanghai University of Finance and Economics (No.
+2022110917), the Fundamental Research Funds for the Central Universities (No. 2025110603),
+and funds from Laboratory of Mathematics for Nonlinear Science, Fudan University.
+
+
+A    Appendix
+
+Proof of Proposition 3.2
+
+Proof. Denote g = γu|∂OR and f (θ), θ ∈ [0, 2π] its parameterization. Since {einθ }n∈Z forms
+                                                                  P     ˆ imθ . Therefore, by
+a complete basis for L2 (0, 2π), then for f ∈ L2 (0, 2π), f (θ) =   m∈Z fm e
+
+
+                                              15
+uniqueness of the boundary value problem,
+                          X                                           fˆm
+                   u(x) =     Cm Jm (kr)eimθ ,               Cm =           ,    x ∈ OR .
+                                                                    Jm (kR)
+                               m∈Z
+Define
+                                                 X        fˆm
+                                 ũN (r, θ) =                   Jm (kr)einθ .
+                                                        Jm (kR)
+                                                |m|≤N
+
+For ε > 0, take N ≥ ε12 , then
+                                           r
+                          X          1             m2 ˆ 2 2πR X p
+∥u−ũN ∥2L2 (∂OR ) = 2π         q           1+        |fm | ≤    1 + m2 |fˆm |2 ≤ ε2 ∥g∥2H 1/2 (∂OR ) ,
+                                 1+ m
+                                      2            R2         N
+                          |m|>N     R2                                  m∈Z
+
+i.e., ∥u − ũN |∂OR ∥L2 (∂OR ) ≤ ε∥u∥H 1/2 (∂OR ) . Then the norm of ũ on ∂Oρ with ρ > 1 has the
+estimate as,                 s
+                      X        m2 ˆ Jm (kρ) 2       ρ 2N X
+                           1 + 2 fm           ≤ CN              |fˆm |2 ,
+                                ρ     Jm (kR)       R
+                  |m|≤N                                   |m|≤N
+                                     n
+where we have used Jn (x) ∼ √2πn 2n , n → ∞ uniformly on compact subsets of (0, +∞). As
+                              1   ex
+
+a result,
+                                     √         ρ                       ρ   −2
+               ∥ũN ∥H 1/2 (∂Oρ ) ≤ C N eN log R ∥g∥L2 (∂OR ) ≤ Ce(log R )ε ∥u∥L2 (∂OR ) .
+   For case ii), if u is a solution to the boundary value problem in Oσ , R < σ < ρ, then we
+have proved that
+                                           X
+                                 u(x) =         Cm Jm (kr)eimθ ,      x ∈ Oσ .
+                                          m∈Z
+Let g = γu|∂Oσ , then ĝ(m) = Cm Jm (kσ). Still, define
+                                           X
+                                ũN (x) =        Cn Jm (kr)eimθ ,
+                                                 |m|⩽N
+
+which satisfies the equation in Oρ and the radiation condition. Similarly,
+                                                      r                              2
+                                         X       1          m2      fˆm
+          ∥u − ũN |∂OR ∥L2 (∂OR ) = 2π
+                         2
+                                              q         1+ 2             Jm (kR)
+                                               1 + m2       R Jm (kσ)
+                                        |m|>N      R2
+                                           2N X r
+                                        1 R                m2
+                                   ≤C                  1 + 2 |fˆm |2 ≤ ε2 ∥g∥2H 1/2 (∂OR )
+                                       N σ                 R
+                                                         m∈Z
+                                      
+                                     R N
+                                                                          
+Take suﬀiciently large N that C      σ     ≤ ε, e.g., N = 2 log Cε / log R
+                                                                         σ +1, and ∥u−ũN |∂OR ∥L2 (∂OR ) ≤
+ε∥g∥H 1/2 (∂OR ) holds. Then,
+                   s                                    s                                   
+             X           m2 ˆ Jm (kρ) 2          X              m2 ˆ 2 Jm (kρ) Jm (kR) 2
+                     1 + 2 fm                =             1 + 2 |fm |
+                          ρ      Jm (kσ)                        ρ            Jm (kR) Jm (kσ)
+            |m|⩽N                               |m|⩽N
+                     ρ 2N X                       2
+                                         2 Jm (kR)                       ρ
+             ≤ CN                   ˆ
+                                  | fm |                  ≤ Ce2N log( R ) ∥u∥2L2 (∂OR )
+                      R                     Jm (kσ)
+                            |m|⩽N
+                                         !              ρ
+                                      ρ             log
+                             ε log R             −2 log R
+                                                        σ
+             ≤ C exp 2 log ·               = Cε         R ∥u∥ 2
+                                                              2
+                                                              L (∂OR ) .
+                             C ln R  σ
+
+
+
+
+                                                        16
+Lemma A.1. Assume that δ > 0 is a constant, l is a smooth arc segment such that l ⊂ Oδ/2 .
+                       R (1)
+Γ = ∂Oδ . Define u(x) = l H0 (k|x − y|)µ(y)dy, where µ ∈ L2 (l). Then there is
+                                                                   √
+                                                ∥u∥H 1/2 (∂Oδ ) ≤ C δ∥µ∥L2 (l) ,
+
+where C > 0 is a constant independent of δ and µ.
+
+Proof. For 0 < s < 1, u ∈ L2 (Γ) where Γ is a closed smooth curve,
+
+                                           ∥u∥2H s (Γ) = ∥u∥2L2 (Γ) + |u|2H s (Γ) ,
+
+where                                                  Z Z
+                                                                   |u(x) − u(y)|2
+                                  |u|2H s (Γ) =                                   dsx dsy .
+                                                                  Γ |x − y|
+                                                                            1+2s
+                                                          Γ
+For                               Z
+                                                                                    i (1)
+                        u(x) =            Φ(x, z)µ(z)dz,                  Φ(x, z) = H0 (k|x − z|),
+                                      l                                            4
+there is                                             Z                                      
+                         |u(x) − u(y)| ≤        2
+                                                              |Φ(x, z) − Φ(y, z)| dz ∥µ∥2L2 (l) .
+                                                                                        2
+                                                          l
+
+Then for s = 1/2, we have
+                                                          Z Z R
+                                                                          l |Φ(x, z) − Φ(y, z)| dz
+                                                                                               2
+                    |u(x)|2H 1/2 (Γ) ≤ ∥µ∥2L2 (l)                                                  dsx dsy ,
+                                                              Γ     Γ             |x − y|2
+
+in which
+                                                                                                    1     C
+           |Φ(x, z) − Φ(y, z)| ≤ |x − y| sup |∇x Φ(ξ, z)| ≤ C|x − y| sup                                 ≤ |x − y|.
+                                                    ξ∈Γ                                      ξ∈Γ |ξ − z|  d
+
+with d = dist(l, Γ). Therefore,
+
+                                                                             2 |l|
+                                                |u|H
+                                                   2
+                                                     1/2 (Γ) ≤ ∥µ∥L2 (l) |Γ|
+                                                                  2
+                                                                                   .
+                                                                               d2
+For Γ = ∂Oδ , l ⊂ Oδ/2 , d ≥ δ,
+
+                                                |u|2H 1/2 (∂O             ≤ Cδ∥µ∥2L2 (l) .
+                                                                  δ/2 )
+
+
+                                          (1)
+Consider the L2 term, since H0 (|x|) ∼ C ln |x| as |x| → 0, then
+
+                                           ∥u∥2L2 (∂Oδ/2 ) ≤ Cδ 2 ln2 δ∥µ∥L2 (l) .
+
+We finally get
+                                                                 √
+                                            ∥u∥H 1/2 (∂Oδ/2 ) ≤ C δ∥µ∥L2 (l) .
+
+
+
+
+                                                                        17
+References
+ [1] A. H. Barnett and T. Betcke. Stability and convergence of the method of fundamental
+    solutions for Helmholtz problems on analytic domains. J. Comput. Phys., 227(14): 7003-
+    7026, 2008.
+
+ [2] P. D. Brubeck and L. N. Trefethen. Lightning Stokes solver. SIAM J. Sci. Comput., 44(3):
+    A1205-A1226, 2022.
+
+ [3] Y. Chen, J. Cheng, S. Lu, and M. Yamamoto. Harmonic measures and numerical computa-
+    tion of Cauchy problems for Laplace equations. Chinese Ann. Math. Ser. B, 44(6): 913-928,
+    2023.
+
+ [4] Y. Chen, J. Cheng, T. Li, and Y. Miao. A learning based numerical method for Helmholtz
+    equations with high frequency. J. Comput. Phys., 520: 113478, 2025.
+
+ [5] J. Cheng and M. Yamamoto. One new strategy for a priori choice of regularizing parameters
+    in Tikhonov’s regularization. Inverse Problems, 16(4): L31-L38, 2000.
+
+ [6] J. Cheng, J. J. Liu, and G. Nakamura. The numerical realization of the probe method for
+    the inverse scattering problems from the near-field data. Inverse Problems, 21(3) :839-855,
+    2005.
+
+ [7] M. García-Ferrero, A. Rüland, and W. Zatoń. Runge approximation and stability improve-
+    ment for a partial data Calderón problem for the acoustic Helmholtz equation. Inverse
+    Problems and Imaging, 16: 251-281, 2022.
+
+ [8] A. Gopal and L. N. Trefethen. New Laplace and Helmholtz solvers. PNAS, 116(21): 10223-
+    10225, 2019.
+
+ [9] B. Harrach, Y. Lin, and H. Liu. On localizing and concentrating electromagnetic fields.
+    SIAM J. Appl. Math., 78(5): 2558-2574, 2018.
+
+[10] S. Kabanikhin, M. Shishlenin, G. Bakanov, S. Liu, L. Yuan, and Y. Zhang. Continuation
+    problems: Theory, numerics, neural networks and applications. J. Inverse Ill-Posed Probl.,
+    34(3): 455-479, 2026.
+
+[11] J. R. Kuttler and V. G. Sigillito. Bounding eigenvalues of elliptic operators. SIAM J. Math.
+    Anal., 9: 768-773, 1978.
+
+[12] P. D. Lax. A stability theorem for solutions of abstract differential equations, and its appli-
+    cation to the study of the local behavior of solutions of elliptic equations. Commun. Pure
+    Appl. Math., 9(4): 747-766, 1956.
+
+
+
+
+                                                18
+[13] C. B. Morrey, Jr. and L. Nirenberg. On the analyticity of the solutions of linear elliptic
+    systems of partial differential equations. Communications on Pure and Applied Mathematics
+    10 (1957), 271-290, 1957.
+
+[14] T. Li, Y. Chen, Y. Miao, and D. Ma. Learning based numerical methods for acoustic
+    frequency-domain simulation with high frequency. Engineering Analysis with Boundary
+    Elements, 163: 200-210, 2024.
+
+[15] T. Li, Y. Chen, and J. Cheng. Quantitative Runge approximation for Lamé system. Math.
+    Methods Appl. Sci., 49:13568–13585, 2026.
+
+[16] B. Malgrange. Existence et approximation des solutions des équations aux dérivées partielles
+    et des équations de convolution. Ann. Inst. Fourier (Grenoble), 6: 271-355, 1955/56.
+
+[17] V. Pohjola. On quantitative Runge approximation for the time harmonic Maxwell equations.
+    Trans. Amer. Math. Soc., 375(8): 5727-5751, 2022.
+
+[18] A. Rüland and M. Salo. Quantitative Runge approximation and inverse problems. Int. Math.
+    Res. Not. IMRN, 2019(20): 6216-6234, 2019.
+
+[19] A. Rüland and M. Salo. Quantitative approximation properties for the fractional heat equa-
+    tion. Math. Control Relat. Fields, 10(1): 1-26, 2020.
+
+[20] L. N. Trefethen and J. A. C. Weideman. The exponentially convergent trapezoidal rule.
+    SIAM Review, 56(3): 385-458, 2014.
+
+
+
+
+                                               19
+

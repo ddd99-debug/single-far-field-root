@@ -1,0 +1,5 @@
+Relative to `e_in = ||Obs(U_Ba-U_Dsrc(3/5))||_X`, W7 did **not** establish the second halving or endpoint reentry. New accepted facts: **0**. The sole native review returned **wrong / accepted=false** because the submitted statement omitted the physical moment definitions required by its operator claims. No repair or resubmission followed the one-review limit.
+
+The required response bound `||F_a-F_0||_Y <= S/48` remains unproved, and the general CB target remains unresolved. The complete candidate, exact native rejection and earlier attempts are preserved in archives/mathematics_001 and RESULT.md; favorable review prose is not partial acceptance.
+
+The Goal is natively **paused**. Authors, helpers and the reviewer have stopped. Final main/service shutdown and the authorized private archive are handed to the existing exact-project ops guard; their success is not yet claimed here. Actual receipts will be control/STOPPED.json and control/FINAL_UPLOAD_VERIFIED.json. No next stage is started.

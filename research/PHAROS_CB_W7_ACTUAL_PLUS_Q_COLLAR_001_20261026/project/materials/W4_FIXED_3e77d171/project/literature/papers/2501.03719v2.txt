@@ -1,0 +1,1528 @@
+                                                 SHAPE TAYLOR EXPANSION FOR WAVE SCATTERING PROBLEMS
+
+                                                                       GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+                                                   Abstract. The Taylor expansion of wave ﬁelds with respect to shape parameters has a wide range
+arXiv:2501.03719v2 [math.NA] 21 Mar 2025
+
+
+
+
+                                                   of applications in wave scattering problems, including inverse scattering, optimal design, and uncer-
+                                                   tainty quantiﬁcation. However, deriving the high order shape derivatives required for this expansion
+                                                   poses signiﬁcant challenges with conventional methods. This paper addresses these diﬃculties by
+                                                   introducing elegant recurrence formulas for computing high order shape derivatives. The derivation
+                                                   employs tools from exterior diﬀerential forms, Lie derivatives, and material derivatives. The work
+                                                   establishes a uniﬁed framework for computing the high order shape perturbations in scattering prob-
+                                                   lems. In particular, the recurrence formulas are applicable to both acoustic and electromagnetic
+                                                   scattering models under a variety of boundary conditions, including Dirichlet, Neumann, impedance,
+                                                   and transmission types.
+
+
+
+
+                                                                                          1. Introduction
+                                              As a fundamental tool to explore the effect of shape perturbations, the shape derivative plays
+                                           a crucial role in wave scattering. Its applications span a wide range of areas, including shape
+                                           optimizations [3, 29], inverse scattering [21, 23], uncertainty quantification [11, 18, 19], and more.
+                                           One standard approach to solving inverse obstacle problems is the iterative method based on first
+                                           order shape gradient [16]. However, there are many applications requiring higher order perturbations
+                                           for more accurate approximations, especially in wave scattering from scatterers with small scale
+                                           structures and inverse scattering problems requiring faster convergence rates [6, 7, 17]. Despite this
+                                           need, research on the theory of second or higher order shape derivatives is extremely limited due to
+                                           the complicated derivation process by standard approaches. To bridge this gap, this paper focuses
+                                           on developing the high order shape differential theory for scattering problems.
+                                              Analogous to classical differential calculus, the concept of differentiability of wave fields with re-
+                                           spect to (w.r.t.) the boundaries of scatterers has a long history [8]. Early work on shape derivatives
+                                           in wave scattering mainly focused on acoustics. For instance, [27] employed the domain deriva-
+                                           tive method to solve the inverse obstacle scattering problem with a sound soft boundary condition,
+                                           and [21] investigated the existence and characterization of Fréchet derivatives for transmission and
+                                           Robin boundary problems. Subsequently, shape derivatives for electromagnetic fields were devel-
+                                           oped in works such as [9, 15, 32]. In particular, [32] proved that the solution to the scattering
+                                           problem is infinitely differentiable w.r.t. the boundary of the obstacle based on the integral equa-
+                                           tion approach, and [15] established Fréchet differentiability of the solution under the impedance
+                                           boundary condition. Currently, a large number of related works [4, 5, 13, 16, 28] show that shape
+                                           derivatives are crucial tools for applications requiring sensitivity analysis. However, methods for
+                                           deriving shape derivatives remain relatively limited. In particular, the material derivative method
+                                           introduced by [27] continues to be a primary tool, but it is often tailored to specific equations and
+                                           boundary conditions. Even for the same equation, methods based on variational formulations [22],
+                                           and boundary integral equations [9] may have very different (albeit equivalent) forms, resulting in
+                                           unnecessary confusion.
+
+                                           2020 Mathematics Subject Classification. 35Q61, 35J05, 35R30, 49J50, 78M50.
+                                           Key words and phrases. shape derivatives, domain derivatives, shape optimizations, wave scattering, inverse wave
+                                           scattering.
+
+
+                                                                                                    1
+2                           GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+
+   In contrast to the extensive attention given to first order shape derivatives, significantly less focus
+has been placed on second order or higher order derivatives [2, 6]. Nevertheless, high order expansions
+are essential in many applications [7, 11, 24, 17]. For example, [24] demonstrated that the inverse
+scattering algorithm based on second order shape derivatives achieves greater efficiency compared to
+first order methods. Similarly, [11] showed that higher order expansion techniques exhibit improved
+stability in random scattering problems. However, computing the higher order shape Taylor expan-
+sion of scattered fields remains a significant challenge. A primary reason is the increased complexity
+of deriving higher order shape perturbations, which is considerably more tedious than first order
+derivations. The intricacy can be found, for instance, in [11, 24]. This computational complexity
+has hindered the broader development and adoption of higher order perturbation methods. Thus,
+in this paper, we aim to provide a systematic approach for high order shape derivatives in acoustic
+and electromagnetic scattering problems.
+   Our work is motivated by [25], which introduced an elegant geometric approach using differential
+forms and Lie derivatives to study the shape derivatives of boundary value problems. Based on
+these geometric tools, [26] systematically extended the derivation and established results for first
+order shape derivatives in acoustic and electromagnetic scattering models under various commonly
+used boundary conditions. The contribution of our work lies in generalizing this approach to higher
+order shape derivatives and proposing formulas for the shape Taylor expansion in scattering prob-
+lems.The significance of Taylor expansions for the scattered field with respect to the boundaries of
+scatterers is analogous to that of Taylor expansions in classical differential theory: they fully reveal
+the connection between the local properties of a shape functional and its shape derivatives. The
+primary challenge of this task is the derivation complexity raised from surface differential operators,
+including surface gradient, divergence, and curl. While surface gradient operators effectively simplify
+the expression of first order derivatives [26], they are less suitable for deriving higher order cases.
+To address this difficulty, we employ the trace operator decomposition, which eliminates the need
+for surface differential operators. This approach facilitates the recursive derivation of higher order
+shape derivatives, significantly simplifying the process.
+   In the context of shape optimization, it is important to distinguish between shape sensitivity and
+shape derivatives, as they represent related but distinct concepts [1]. Shape sensitivity refers to
+the gradient of an objective function, which depends on the scattered field, with respect to shape
+parameters. Its primary computational tool is the adjoint-state method [1, 29], which relies on shape
+derivatives during the derivation for shape optimizations. Another related concept is the topological
+derivative, which studies the perturbation effect of topological changes on the scattered field. This
+concept has found applications in shape reconstruction [12] and topology optimization [33]. Shape
+derivatives serve as an important theoretical basis for topological derivatives [31]. However, this
+paper does not address topological derivative theory, as its focus is exclusively on the derivation of
+high order shape derivatives for scattered fields.
+   This paper is organized as follows: in Section 2, we introduce the definitions and essential geo-
+metric tools related to shape derivatives and shape Taylor expansion. Section 3 provides a detailed
+derivation of recursive shape derivative formulas using exterior differential forms. This section
+consists of two subsections, where subsection 3.1 focuses on wave equations with Dirichlet bound-
+ary conditions, also referred to as sound soft boundary in acoustics and perfect electric conductor
+(PEC) in electromagnetics. Subsection 3.2 addresses the shape derivative for Neumann boundary
+conditions, known as sound hard boundary in acoustics and perfect magnetic conductor (PMC) in
+electromagnetics. Extension of the analysis to impedance and transmission boundary conditions is
+given in Section 4. Section 5 presents formulas for the second order shape derivatives under the vec-
+tor proxies in Euclidean space for acoustics and electromagnetic equations. The paper is concluded
+in Section 6.
+                                                                                                      3
+
+
+
+
+                      Figure 1. The scattering model with a perturbed boundary.
+
+
+                                  2. Notations and definitions
+    In this section, we recall some necessary notations and tools related to differential forms and
+other essential concepts introduced by [26, 25] to describe the main conclusions of shape derivatives
+in scattering problems. Detailed definitions and operating rules for these forms can also be found
+in [34].
+    Suppose that Ω is a bounded domain in Rd with a smooth boundary Γ := ∂Ω, where d ≥ 1 is the
+dimension. Let l be an integer satisfying 0 ≤ l ≤ d. The set containing all l−forms is abbreviated as
+∧l . The scattered field for acoustics and electromagnetics can be represented as a differential l−form
+ω defined in Ω e := Rd \Ω̄, with the corresponding equation given by
+                          (−1)d−l d(⋆α dω) + (−1)d ⋆k2 ω = 0        in Ω e ,                      (2.1)
+where ⋆α and ⋆k2 are Hodge-⋆ operators. The subscript α and k2 of ⋆ indicate different Riemannian
+metrics, with α representing the medium parameter such as material density, permittivity, perme-
+ability, etc., and k representing the wavenumber. The bold symbol d denotes the exterior differential
+operator. Detailed definitions for the Hodge-⋆ operator, d, and exterior differential forms can be
+found in [14, 25].
+   The boundary condition on Γ , denoted by BC(·), depends on the types of scatterers. It is assumed
+to be given by
+                                       BC(ω) = φ        on    Γ,                                  (2.2)
+where the right-hand side, φ, is determined by the incident field.
+   In general, the scattered field is defined in an unbounded region and must satisfy radiation condi-
+tions as |x| → ∞. Here we employ a transparent boundary condition given on a truncated spherical
+boundary with radius R, denoted by ΓR with interior BR , to simplify the far field condition of the
+field:
+                                      T BC(ω) = ψ      on    ΓR .                                 (2.3)
+Without causing ambiguity, we slightly abuse the notation by denoting BR \Ω̄ as Ω e . A typical
+scattering model is illustrated in Fig. 1.
+Remark 2.1. When d = 2 and l = 0, equation (2.1) is equivalent to the planar acoustic field equation
+or the vertically polarized electric (magnetic) field equation in R2 . When d = 3 and l = 0, (2.1)
+corresponds to the spatial acoustic field equation in R3 . When d = 3 and l = 1, (2.1) represents the
+electric (magnetic) field equation in R3 .
+
+  We employ the velocity field method presented in [34] to study the perturbation effect of Γ .
+Specifically, given a time parameter t ∈ [0, T ] and a regular domain D ⊂ Rd , we introduce a velocity
+4                           GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+
+field v(t, x) ∈ C∞ ([0, T ] × Rd , Rd ). Let Ttv : Rd → Rd denote the diffeomorphism induced by v and
+t, which is given by
+                                           dx(t, X)
+                  Ttv (X) = x(t, X) with            = v(t, x) and x(0, X) = X ∈ Rd .                  (2.4)
+                                              dt
+Let Dt := Ttv (D). It yields that Ttv ⋆ : ∧l (Dt ) → ∧l (D) is a pull-back map induced by Ttv . For each
+velocity field v, denote the contraction operator induced by v as iv : ∧l (D) → ∧l−1 (D).
+   Now let us recall the definition and computational formula of Lie derivative [14]:
+Definition 2.2. For any l−form ω defined on D, the Lie derivative of ω w.r.t. a velocity field v is
+defined as
+                                                      Ttv ⋆ ω − ω
+                                         Lv ω := lim              ,                                   (2.5)
+                                                  t→0       t
+which can be calculated by Cartan’s formula [10]:
+                                          Lv ω = (iv d + div )ω.                                      (2.6)
+
+  The contraction operator iv and the exterior differential operator d satisfy the distributive law
+under the operation of exterior product ∧:
+                              iv (ω1 ∧ ω2 ) =iv ω1 ∧ ω2 + (−1)l1 ω1 ∧ iv ω2 ,                        (2.7a)
+                               d(ω1 ∧ ω2 ) =dω1 ∧ ω2 + (−1)l1 ω1 ∧ dω2 ,                             (2.7b)
+
+where ω1 ∈ ∧l1 , ω2 ∈ ∧l2 with l1 , l2 ∈ N. To simplify the discussion, all velocity fields are assumed to
+be time-independent, in which case we can rewrite v(t, x) as v(x). When D = Ω e in equation (2.1)
+and Ttv transforms D to Dt , ω(D) is also transformed to ω(Dt ). We are interested in finding the
+shape derivative of ω(Dt ) at t = 0. The precise definitions of first and second order shape derivatives
+are given by:
+Definition 2.3. Let v be a time-independent velocity field in Rd . For an l−form ω depending on
+Dt := Ttv (D), the shape derivative of ω w.r.t. v is defined as
+                                                   ω(Dt ) − ω(D)
+                                       δv ω = lim                .                                    (2.8)
+                                               t→0        t
+Definition 2.4. Let v1 and v2 be two time-independent velocity fields in Rd , and t1 and t2 be two
+independent time parameters. For an l−form ω depending on D[t1 ,t2 ] := Ttv22 ◦ Ttv11 (D), the second
+order shape derivative of ω w.r.t. v1 and v2 is defined as
+                                                           
+                                               ω D[t1 ,t2 ] − ω(D) − t1 δv1 ω − t2 δv2 ω
+                     δ[v1 ,v2 ] ω = 2 lim                                                .       (2.9)
+                                     t1 ,t2 →0                  t1 t2
+   Following the definitions above, one can inductively define the higher order shape derivatives
+δ[v1 ,...,vN ] ω for N time-independent velocity fields v1 , . . . , vN . In general, we assume the velocity
+field v has a compact support in Rd , with its support located within a strip-like region along the
+boundary Γ . Since v depends on Γ , we also need to define the shape derivative of a velocity field
+w.r.t. another velocity field:
+Definition 2.5. Let v and w be two time-independent velocity fields defined in Rd . The shape
+derivative of v w.r.t. w is defined as
+                                                 v(Ttw (D)) − v(D)
+                                     δw v = lim                    .                                 (2.10)
+                                             t→0         t
+                                                                                                                             5
+
+
+
+  After introducing the definitions of shape derivatives, we are ready to give the definition of the
+shape Taylor expansion. For a single velocity field v and time parameter t, the scattered fields
+induced by Γ and Γt := ∂Dt are denoted by ω and ωt , respectively. The shape Taylor expansion of
+ωt based on ω, v, and t is given by
+
+
+                                                 t2                    tN
+                       ωt = ω + tδv ω +             δ[v,v] ω + · · · +    δ             ω + o(tN ).                     (2.11)
+                                                 2                     N ! [v,...,v]1×N
+
+
+Further, let {v1 , v2 , . . . , vm } be m time-independent velocity fields defined in Rd and {t1 , t2 , . . . , tm }
+be m independent time parameters. The perturbed boundary is given by
+
+                                                                    v
+                                   Γ[t1 ,...,tm ] := Ttvmm ◦ Ttm−1
+                                                                m−1
+                                                                    ◦ · · · ◦ Ttv11 (Γ ).                               (2.12)
+
+
+Denote ω[t1 ,...,tm ] as the scattered field induced by the perturbed boundary Γ[t1 ,...,tm ] . The multivari-
+able Taylor expansion is then given by
+
+                                        m                                   m             N
+                                        X                           1       X            Y       
+                  ω[t1 ,...,tm ] =ω +         tj δvj ω + · · · +                               tjk δ[vj1 ,...,vjN ] ω
+                                                                    N!                                                  (2.13)
+                                        j=1                              j1 ,...,jN =1   k=1
+                                                        
+                                + o PN (t1 , . . . , tm ) ,
+
+
+where PN (·) is a polynomial of order N in m variables .
+   According to equations (2.11) and (2.13), it is evident that shape derivatives are the key compo-
+nents of the shape Taylor expansions. In the following, we will derive the shape derivatives under four
+types of boundary conditions: Dirichlet, Neumann, impedance, and transmission conditions. The
+results for Dirichlet and Neumann conditions represent the main contributions of this paper, while
+the results for impedance and transmission conditions can be seen as corollaries of the Dirichlet and
+Neumann cases. Consequently, we provide a detailed derivation for the Dirichlet and Neumann cases
+in Section 3, and the discussion of the impedance and transmission cases is presented in Section 4.
+
+
+
+
+          3. Shape derivatives for Dirichlet and Neumann boundary conditions
+  This section provides the derivation of shape derivatives of all orders under the Dirichlet and
+Neumann boundary conditions. The following lemma is fundamental to the derivation.
+                                                        R
+Lemma 3.1. Given a velocity field w, define Jt (ω) := Dt iv(Dt ) ω(Dt ) as a domain functional on
+the moving geometry Dt . The material derivative of Jt (ω) w.r.t. w at t = 0 is given by
+
+
+
+                              Jt (ω) − J0 (ω)
+                                                          Z                                      Z
+                          lim                 =                   iδw v ω + iv δw ω + Lw                 iv ω.           (3.1)
+                          t→0        t                        D                                      D
+6                          GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+
+Proof. Recall the definitions of i, Ttw ⋆ and Lw given in Section 2. The material derivative at t = 0
+can be computed by [25]
+                                                 Z                                     
+                      Jt (ω) − J0 (ω)          1
+                                                                          Z
+                  lim                   = lim           iv(Dt ) ω(Dt ) −      iv(D) ω(D)
+                  t→0         t            t→0 t     D                      D
+                                                 Z t                                    
+                                               1          w⋆
+                                        = lim          Tt iv(Dt ) ω(Dt ) − iv(D) ω(D)
+                                           t→0 t     D
+                                                       ⋆ iv(Dt ) − iv(D)
+                                               Z
+                                        = lim      Ttw                   ω(Dt )
+                                           t→0 D                 t
+                                                                                                 (3.2)
+                                                                   ω(Dt ) − ω(D)
+                                                  Z
+                                                        w⋆
+                                           + lim      Tt iv(D)
+                                             t→0 D                        t
+                                                    Z                                    
+                                                  1          w⋆
+                                           + lim           Tt iv(D) ω(D) − iv(D) ω(D)
+                                             t→0 t      D
+                                           Z
+                                        =     iδw v ω + iv δw ω + Lw iv ω.
+                                           D
+
+                                                                                                      
+
+  The normal vector field n of the surface Γt can be Rtreated as a velocity field in Rd by smooth
+extension. Consider the surface functional Jt (ω) = Γt in ω(Γt ). According to Lemma 3.1, the
+material derivative of Jt (ω) w.r.t. w at t = 0 is given by
+
+                                Jt (ω) − J0 (ω)
+                                                              Z
+                            lim                 = Lw J0 (ω) +    δw (in ω),                  (3.3)
+                            t→0        t                       Γ
+
+where δw (in ω) = iδw n ω + in δw ω. More generally, we have the following corollary.
+
+Corollary 3.2. Suppose that F (ω; v, n) : ∧l → C is a linear functional of ω, with the dependence
+of v and n for F being through the contraction operator iv and in acting on the differential form
+ω. If F is shape differentiable w.r.t. another velocity field w, then the shape derivative operator δw
+applied to F is given by
+                    δw F (ω; v, n) =F (δw ω; v, n) + F (ω; δw v, n) + F (ω; v, δw n)
+                                                     v                n                            (3.4)
+                                  =δw
+                                    ω
+                                      F (ω; v, n) + δw F (ω; v, n) + δw F (ω; v, n).
+
+   Now we proceed to derive the recurrence formulas for the shape derivatives of scattered fields
+ω up to any order N . In particular, for the purpose of shape perturbation analysis, the normal
+velocity field (3.6) is sufficient to represent general velocity fields, since the tangential components
+of a general velocity field on Γ do not affect the shape of the boundary [34]. To ease the discussion,
+we first assume all velocity fields are restricted to the form
+
+                                      v(x) = vn(x),        x ∈ Γ,                                  (3.5)
+
+where v is a constant. This assumption ensures that δv n ≡ ~0 [30]. We then extend the conclusion
+to the general case:
+
+                                      v(x) = v(x)n(x),     x ∈ Γ.                                  (3.6)
+
+
+3.1. Dirichlet boundary. For a scattering problem with Dirichlet boundary conditions, also known
+as the sound soft boundary condition in acoustics and the perfect electric conductor (PEC) condition
+                                                                                                             7
+
+
+
+in electromagnetics, one can rewrite equations (2.1)-(2.3) as a system of first order equations
+                            dρ + (−1)l ⋆k2 ω = 0                   in Ω e ,
+                          
+                          
+                          
+                          
+                           ⋆ −1 ρ − (−1)(l+1)(d−1) dω = 0
+                          
+                                                                   in Ω e ,
+                             α
+                                                                                                (3.7)
+                             Γ    D        Γ    D        Γ
+                          
+                          
+                           ⋆  Tr   (ω) = ⋆  Tr   (φ) = ⋆  i n ⋆ φ on  Γ,
+                          
+                            F(ρ, ω) = 0                            on ΓR ,
+                          
+
+where ρ is a (d − l − 1)−form, and the metric α−1 is the inverse metric of α, satisfying:
+                              ρ = ⋆α dω     ⇔     ⋆α−1 ρ = (−1)(l+1)(d−1) dω.                           (3.8)
+The third equation in (3.7) represents the Dirichlet boundary condition, where we denote TrD := in ⋆
+the Dirichlet trace operator. It should be noted that if the metric of the Hodge-⋆ operator is the
+standard metric, we simply omit the subscript on ⋆. If ⋆ is defined on the surface Γ , we denote it
+by ⋆Γ : ∧l → ∧d−l−1 . The incident field is given by φ. The last equation in (3.7) represents the
+transparent boundary condition on ΓR , which is fixed during the derivation of the shape derivative.
+   Let us introduce the trace operator decomposition, which decompose the restriction of ω on Γ as
+                                      ω|Γ = ⋆Γ TrD (ω) + ⋆in ⋆ in ω.                                    (3.9)
+This is an orthogonal decomposition of ω into the normal and tangential components relative to Γ .
+Specifically, for a scalar field u and a vector field E, the corresponding decompositions are:
+                        u|Γ = n · nu − n × nu,      E|Γ = −n × n × E + n(n · E).                       (3.10)
+   The recurrence formula for the shape derivatives of ω under the Dirichlet boundary condition is
+given by the following theorem.
+Theorem 3.3. Suppose that ω is the solution of equation (3.7). Let δv[N] ω be the N th order shape
+derivative w.r.t v[N ] := [v1 , . . . , vN ] for N = 0, 1, . . . , and δv[N] ω = ω for N = 0. Then the N + 1th
+order shape derivative δv[N+1] ω satisfies the same equation (3.7), except that the boundary condition
+on Γ is replaced by
+                ⋆Γ TrD (δv[N+1] ω) =δvωN+1 ⋆Γ TrD (δv[N] ω) + δvnN+1 ⋆Γ TrD (δv[N] ω)
+                                                                                              
+
+                                           + ivN+1 d ⋆Γ TrD (δv[N] ω)
+                                                                          
+                                                                                                        (3.11)
+                                      − ivN+1 d ⋆Γ in ⋆ δv[N] ω − ⋆Γ iδvN+1 n ⋆ δv[N] ω,
+
+where ⋆Γ TrD (δv[N] ω) is the Dirichlet boundary condition for δv[N] ω on Γ .
+
+Proof. Given a test function τ ∈ ∧d−l−1 , the second equation in (3.7) gives
+                            Z
+                                ⋆α−1 ρ ∧ τ − (−1)(l+1)(d−1) dω ∧ τ = 0.                                (3.12)
+                                Ωe
+
+Let Γ − and ΓR+ be the oriented surfaces directed towards the interior of Ω and the exterior of BR ,
+respectively. By applying integration by parts and Stokes’ theorem, equation (3.12) becomes:
+                               Z                           Z
+                                                    (l+1)d
+                                   ⋆α−1 ρ ∧ τ − (−1)            ω ∧ dτ
+                                Ωe                           Ωe
+                                             h Z           Z          i                       (3.13)
+                             =(−1)(l+1)(d−1)      ω∧τ +          ω∧τ .
+                                                                   +
+                                                   Γ−             ΓR
+
+Denote M(ρ, ω; τ ) the left-hand side of equation (3.13), i.e.
+                                     Z                             Z
+                                                            (l+1)d
+                      M(ρ, ω; τ ) :=      ⋆α−1 ρ ∧ τ − (−1)                   ω ∧ dτ .                 (3.14)
+                                           Ωe                            Ωe
+8                          GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+
+By combining decomposition (3.9), equation (3.13) can be rewritten as
+                                                     hZ
+                      M(ρ, ω; τ ) =(−1)   (l+1)(d−1)
+                                                           ⋆Γ TrD (φ) ∧ τ
+                                                        Γ−
+                                        Z                      Z         i                       (3.15)
+                                     +       ⋆in ⋆ in ω ∧ τ +      ω∧τ .
+                                                                     +
+                                               Γ−                   ΓR
+
+Suppose Ω e is a moving domain w.r.t. the velocity field v given by equation (3.5). Since M(ρ, ω; τ )
+is a domain functional of Ω e , according to Lemma 3.1 and Cartan’s formula (2.6), the material
+derivative of M(ρ, ω; τ ) w.r.t. v is given by
+            δv M(ρ, ω; τ ) =M(δv ρ, δv ω; τ ) + Lv M(ρ, ω; τ )
+                                                                                                 (3.16)
+                                                Z                                   
+                           =M(δv ρ, δv ω; τ ) +     iv ⋆α−1 ρ ∧ τ − (−1)(l+1)d ω ∧ dτ .
+                                                     Γ−
+On the other hand, given the explicit form of the velocity field in equation (3.5),R taking the material
+derivative of equation (3.15) and making use of the facts that δv φ = 0 and iv d ΓR (·) = 0, we obtain
+                                                hZ
+                                     (l+1)(d−1)
+                                                      iv d (⋆Γ TrD (φ) + ⋆in ⋆ in ω) ∧ τ
+                                                                                         
+                δv M(ρ, ω; τ ) =(−1)
+                                                   Γ−
+                                   Z                        Z            i                       (3.17)
+                                 +      ⋆in ⋆ in δv ω ∧ τ +      δv ω ∧ τ .
+                                                                +
+                                     Γ−                        ΓR
+
+Combining equations (3.16), (3.17) and the distributive law (2.7) yields
+                                         Z
+       M(δv ρ, δv ω; τ ) =(−1)(l+1)(d−1)       iv d ⋆Γ TrD (φ) + iv d ⋆ in ⋆ in ω) − iv dω ∧ τ
+                                                                                          
+
+                                        ZΓ
+                                            −
+
+
+                           + (−1)(l+1)d        − dω + d ⋆Γ TrD (φ) + d ⋆ in ⋆ in ω ∧ iv τ
+                                                                                      
+
+                                        ZΓ
+                                           −
+
+
+                           + (−1)(l+1)d      iv ω − ⋆Γ TrD (φ) − ⋆in ⋆ in ω ∧ dτ
+                                                                              
+                                         Γ−
+                                            Z
+                                 (l+1)(d−1)
+                                                   ω − ⋆Γ TrD (φ) − ⋆in ⋆ in ω ∧ iv dτ
+                                                                                
+                           + (−1)                                                                (3.18)
+                                              Γ−
+                                            hZ                         Z            i
+                           + (−1)(l+1)(d−1)        ⋆in ⋆ in δv ω ∧ τ +     δv ω ∧ τ
+                                                                          +
+                                                    Γ−                   ΓR
+                                          hZ
+                         =(−1)(l+1)(d−1)        iv d ⋆Γ TrD (φ) − iv d ⋆Γ in ⋆ ω ∧ τ
+                                                                                
+                                            Γ−
+                             Z                        Z          i
+                           +     ⋆in ⋆ in δv ω ∧ τ +     δv ω ∧ τ ,
+                                                           +
+                                Γ−                        ΓR
+
+where the second step in equation (3.18) utilizes the following identities on Γ
+                             − dω + d ⋆ in ⋆ in ω = −d ⋆Γ in ⋆ ω,
+                          
+                          
+                          
+                                                                  
+                            in ⋆ d ⋆Γ Tr(φ) − d ⋆Γ in ⋆ ω ∧ iv τ = 0,
+                                                             
+                                                                                                 (3.19)
+                          
+                          
+                            ω − ⋆Γ TrD (φ) − ⋆in ⋆ in ω = 0.
+                          
+
+According to equations (3.7) and (3.15), the variational form (3.18) is equivalent to
+                      dδv ρ + (−1)l ⋆k2 δv ω = 0                       in Ω e ,
+                    
+                    
+                    
+                    
+                     ⋆−1 δ ρ − (−1)(l+1)(d−1) dδ ω = 0
+                    
+                                                                       in Ω e ,
+                        α   v                     v
+                                                                                                 (3.20)
+                    
+                    
+                     ⋆Γ TrD (δv ω) = iv d ⋆Γ in ⋆ φ − iv d ⋆Γ in ⋆ ω on Γ,
+                    
+                      F(δv ρ, δv ω) = 0                                on ΓR ,
+                    
+                                                                                                        9
+
+
+
+which is the equation satisfied by the first order shape derivative δv ω.
+   To derive the second order shape derivative, we further introduce another velocity field w and
+assume Γt with Γ0 = Γ is a moving boundary given by (2.12) with v1 = v and v2 = w. In order
+to calculate δw M(δv ρ, δv ω; τ ), we proceed in a manner similar to the derivation of the first order
+shape derivative. Based on Lemma 3.1 and Corollary 3.2, let us take the material derivative w.r.t.
+w on both sides of equation (3.18):
+            M(δ[v,w] ρ, δ[v,w] ω; τ ) + M(δδw v ρ, δδw v ω; τ ) + Lw M(δv ρ, δv ω; τ )
+                           hZ                                                  Z
+           =(−1)(l+1)(d−1)        iw d (⋆Γ TrD (δv ω) + ⋆in ⋆ in δv ω) ∧ τ +
+                                                                          
+                                                                                    δ[v,w] ω ∧ τ
+                                                                                      +
+                               Γ−                                                    ΓR
+                                                                                                   (3.21)
+                 Z
+             +      δw (⋆ TrD (δv ω)) ∧ τ + ⋆in ⋆ in δ[v,w] ω ∧ τ
+                     ω Γ
+
+               ZΓ
+                  −
+                                           Z                         Z                    i
+             +      ⋆Γ TrD (δδw v ω) ∧ τ +    ⋆in ⋆ in δδw v ω ∧ τ +           δδw v ω ∧ τ .
+                                                                          +
+                 Γ−                           Γ−                         ΓR
+
+Considering that ⋆Γ TrD (δv ω) satisfies the third equation in (3.20), and the incident field φ is
+independent of the boundary perturbation, we obtain
+                          δw (⋆ TrD (δv ω)) =δw
+                           ω Γ                ω
+                                                (iv d ⋆Γ in ⋆ φ − iv d ⋆Γ in ⋆ ω)
+                                                                                                   (3.22)
+                                            = − iv d ⋆Γ in ⋆ δw ω.
+
+In equation (3.21), δw v can also be seen as a velocity field defined in Rd . By replacing v with δw v
+in equation (3.18), it yields
+                                                          hZ
+                 M(δδw v ρ, δδw v ω; τ ) =(−1) (l+1)(d−1)
+                                                                 ⋆Γ TrD (δδw v ω) ∧ τ
+                                                             Γ−
+                                             Z                           Z                i     (3.23)
+                                           +      ⋆in ⋆ in δδw v ω ∧ τ +       δδw v ω ∧ τ .
+                                                                           +
+                                              Γ−                          ΓR
+
+By plugging equation (3.23) into equation (3.21), one can eliminate the terms containing δw v, and
+equation (3.21) is simplified as
+             M(δ[v,w] ρ, δ[v,w] ω; τ )
+               Z
+            =−     iw (⋆α− 1 δv ρ ∧ τ − (−1)(l+1)d δv ω ∧ dτ )
+                 Γ
+                                hZ                                                                 (3.24)
+                     (l+1)(d−1)
+                                       iw d (⋆Γ TrD (δv ω) + ⋆in ⋆ in δv ω) ∧ τ
+                                                                                
+             + (−1)
+                                   Γ−
+               Z                                Z                            Z                i
+                      ω Γ       D
+             +      δw (⋆ Tr (δv ω)) ∧ τ +           ⋆in ⋆ in δ[v,w] ω ∧ τ +      δ[v,w] ω ∧ τ .
+                                                                                 +
+                     Γ−                            Γ−                           ΓR
+
+Now let us make use of the following identities on Γ :
+                         − dδv ω + d ⋆ in ⋆ in δv ω = −d ⋆Γ in ⋆ δv ω,
+                     
+                     
+                     
+                                                                     
+                        in ⋆ d ⋆Γ TrD (δv ω) − d ⋆Γ in ⋆ δv ω ∧ iw τ = 0,
+                                                                
+                                                                                                   (3.25)
+                     
+                     
+                        δv ω − ⋆Γ TrD (δv ω) − ⋆in ⋆ in δv ω = 0,
+                     
+
+and introduce the boundary term on Γ
+                      ⋆Γ TrD (δ[v,w] ω) =iw div d ⋆Γ in ⋆ φ − iw div d ⋆Γ in ⋆ ω
+                                                                                                   (3.26)
+                                          − iw d ⋆Γ in ⋆ δv ω − iv d ⋆Γ in ⋆ δw ω.
+10                               GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+
+One can then rewrite equation (3.24) as
+                                                                  hZ
+                 M(δ[v,w] ρ, δ[v,w] ω; τ ) =(−1)     (l+1)(d−1)
+                                                                        ⋆Γ TrD (δ[v,w] ω) ∧ τ
+                                                                       Γ−
+                                               Z                                 Z                 i           (3.27)
+                                             +           ⋆in ⋆ in δ[v,w] ω ∧ τ +       δ[v,w] ω ∧ τ ,
+                                                                                           +
+                                                    Γ−                                    ΓR
+
+which implies that the second order shape derivative δ[v,w] ω satisfies the equation
+                                           l
+                                                                        in Ω e ,
+                       
+                       dδ[v,w] ρ + (−1) ⋆k2 δ[v,w] ω = 0
+                       
+                       
+                        ⋆−1 δ
+                                              (l+1)(d−1)
+                                                          dδ[v,w] ω = 0 in Ω e ,
+                           α   [v,w] ρ − (−1)
+                                                                                                               (3.28)
+                       
+                       
+                         ⋆Γ in ⋆ δ[v,w] ω = ⋆Γ TrD (δ[v,w] ω)          on Γ,
+                       
+                         F(δ[v,w] ρ, δ[v,w] ω) = 0                      on ΓR .
+                       
+
+  We now inductively derive the higher order shape derivatives w.r.t a sequence of velocity fields
+v[N +1] := [v1 , v2 , . . . , vN +1 ]. Suppose that the boundary condition of δv[N] ω on Γ has been given
+by ⋆Γ TrD (δv[N] ω), which means
+                                                                 hZ
+                       M(δv[N] ρ, δv[N] ω; τ ) =(−1)  (l+1)(d−1)
+                                                                        ⋆Γ TrD (δv[N] ω) ∧ τ
+                                                                    Γ −
+                                                    Z                       Z               i      (3.29)
+                                                  +      ⋆in ⋆ in ω ∧ τ +       δv[N] ω ∧ τ .
+                                                                                      +
+                                                       Γ−                            ΓR
+
+To derive the equation satisfied by δv[N+1] ω, let us take the material derivative w.r.t. vN +1 in
+equation (3.29). Following the same procedure as deriving the second order shape derivative in
+equation (3.21), we obtain
+         M(δv[N+1] ρ, δv[N+1] ω; τ )
+           Z                                                          
+                ivN+1 ⋆α−1 δv[N] ρ − (−1)(l+1)(d−1) dδv[N] ω ∧ τ
+                                                                  
+        =−
+             Γ−
+                          hZ                                                                i
+         + (−1)(l+1)(d−1)        δvωN+1 ⋆Γ TrD (δv[N] ω) ∧ τ + ivN+1 d ⋆Γ TrD (δv[N] ω) ∧ τ
+                                                                
+                              Γ−
+                          hZ                                                             i
+         + (−1)(l+1)(d−1)        ivN+1 d(⋆in ⋆ in δv[N] ω ∧ τ ) + ⋆in ⋆ in δv[N+1] ω ∧ τ
+                          Z Γ
+                               −
+                                                                                               (3.30)
+         + (−1)(l+1)(d−1)       δv[N+1] ω ∧ τ
+                                   +
+                                  ΓR
+               N
+               X                                                    N Z
+                                                                    X
+           −         M(δv[j,N] ρ, δv[j,N] ω; τ ) + (−1)(l+1)(d−1)                 ⋆Γ TrD (δv[j,N] ω) ∧ τ
+               j=1                                                  j=1      Γ−
+
+                                N hZ
+                                X                                       Z                     i
+           + (−1)(l+1)(d−1)                 ⋆in ⋆ in δv[j,N] ω ∧ τ +             δv[j,N] ω ∧ τ ,
+                                                                             +
+                                j=1    Γ−                                   ΓR
+
+where we denote v[j,N ] = [v1 , . . . , vj−1 , δvN+1 vj , vj+1 , . . . , vN ]. By assumption, it holds the identities
+                                                       Z
+      M(δv[j,N] ρ, δv[j,N] ω; τ ) =(−1)    (l+1)(d−1)
+                                                            ⋆Γ TrD (δv[j,N] ω) ∧ τ
+                                                         Γ−
+                                                          hZ                               Z                  i (3.31)
+                                               (l+1)(d−1)
+                                      + (−1)                      ⋆in ⋆ in δv[j,N] ω ∧ τ +      δv[j,N] ω ∧ τ
+                                                                                                    +
+                                                              Γ−                                   ΓR
+                                                                                                                    11
+
+
+
+for j = 1, . . . , N . The integrals with integrands iv[N+1] τ , dτ and iv[N+1] dτ can be eliminated by the
+similar identities as equations in (3.25). Then equation (3.30) can be rewritten as
+                                                             hZ
+                M(δv[N+1] ρ, δv[N+1] ω; τ ) =(−1) (l+1)(d−1)
+                                                                   ⋆Γ TrD (δv[N+1] ω) ∧ τ
+                                                                Γ−
+                                                Z                             Z                 i    (3.32)
+                                              +      ⋆in ⋆ in δv[N+1] ω ∧ τ +      δv[N+1] ω ∧ τ ,
+                                                                                 +
+                                                  Γ−                            ΓR
+
+where we denote
+               ⋆Γ TrD (δv[N+1] ω) :=δvωN+1 ⋆Γ TrD (δv[N] ω) + ivN+1 d ⋆Γ TrD (δv[N] ω)
+                                                                                     
+                                                                                                                (3.33)
+                                       − ivN+1 d ⋆Γ in ⋆ δv[N] ω.
+
+It implies the (N + 1)th order shape derivative δv[N+1] ω satisfies
+                      
+                      
+                       dδv[N+1] ρ + (−1)l ⋆k2 δv[N+1] ω = 0                   in    Ωe,
+                      
+                      
+                       ⋆−1 δ                 (l+1)(d−1)
+                                                                                     Ωe,
+                             v[N+1] ρ − (−1)             dδv[N+1] ω = 0        in
+                      
+                          α
+                                                                                                                (3.34)
+                          Γ                   Γ    D
+                       ⋆ in ⋆ δv
+                      
+                                  [N+1]
+                                         ω = ⋆ Tr (δv[N+1] ω)                  on    Γ,
+                      
+                      F(δ
+                      
+                                  ρ, δ      ω) = 0                             on    ΓR .
+                              v[N+1]     v[N+1]
+
+   Equation (3.33) provides the recurrence formula for the boundary condition on Γ when transi-
+tioning from the N th to the N + 1th order shape derivative under the velocity field (3.5). For the
+general velocity field given by equation (3.6), one must consider the perturbation on the normal
+vector n in equations (3.17), (3.21) and (3.30). The corresponding material derivative (3.17) is then
+replaced by
+       δv M(ρ, ω; τ ) =M(δv ρ, δv ω; τ ) + Lv M(ρ, ω; τ )
+                                      hZ                                       Z                            i
+                           (l+1)(d−1)              Γ  D
+                                                                            
+                      =(−1)                 iv d (⋆ Tr (φ) + ⋆in ⋆ in ω) ∧ τ +                   δv ω ∧ τ
+                                            Γ−                                               +
+                                                                                            ΓR                  (3.35)
+                                            Z
+                         + (−1)(l+1)(d−1)          δvn (⋆Γ TrD (φ) + ⋆in ⋆ in ω) ∧ τ ,
+                                              Γ−
+
+which introduces a new term δvn (⋆Γ TrD (φ) + ⋆in ⋆ in ω). Since the scattered field ω restricted on Γ
+is independent of the perturbation on the normal direction, it holds
+                             0 = δvn (ω|Γ ) = δvn ⋆Γ TrD (ω) + δvn ⋆ in ⋆ in ω.                                 (3.36)
+By the identities
+                     δvn (⋆Γ TrD (φ) = ⋆Γ iδv n ⋆ φ,       δvn ⋆Γ TrD (ω) = ⋆Γ iδv n ⋆ ω,                       (3.37)
+the boundary condition on Γ in equation (3.20) becomes
+
+              ⋆Γ TrD (δv ω)) = iv d ⋆Γ in ⋆ φ + ⋆Γ iδv n ⋆ φ − iv d ⋆Γ in ⋆ ω − ⋆Γ iδv n ⋆ ω.                   (3.38)
+Similarly, the recurrence (3.33) is also modified as
+                ⋆Γ TrD (δv[N+1] ω) =δvωN+1 ⋆Γ TrD (δv[N] ω) + δvnN+1 ⋆Γ TrD (δv[N] ω)
+                                                                                    
+
+                                     + ivN+1 d ⋆Γ TrD (δv[N] ω)
+                                                               
+                                                                                                                (3.39)
+                                       − ivN+1 d ⋆Γ in ⋆ δv[N] ω − ⋆Γ iδvN+1 n ⋆ δv[N] ω,
+
+which completes the proof.                                                                                          
+12                         GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+
+3.2. Neumann boundary. For a scattering problem with Neumann boundary condition, also
+known as the sound hard boundary condition in acoustics and perfect magnetic conductor (PMC)
+condition in electromagnetics, one can rewrite equations (2.1)-(2.3) as
+                                               l
+                                                               in Ω e ,
+                            
+                            d(⋆α dω) + (−1) ⋆k2 ω = 0
+                            
+                               TrN (ω) = TrN (φ) = ⋆Γα in dφ on Γ,                      (3.40)
+                            
+                               F(ω, ⋆α dω) = 0                 on ΓR ,
+                            
+
+where we denote TrN := ⋆Γα in d the Neumann trace operator. It holds the following trace operator
+decomposition on Γ
+                                  ⋆α dω|Γ = ⋆in ⋆ in ⋆α dω + TrN (ω).                           (3.41)
+In particular, the decompositions for a scalar field u and a vector field E on Γ are given by
+                        (
+                          α∇u|Γ = −n × n × α∇u + n(n · α∇u),
+                                                                                                (3.42)
+                           α∇ × E|Γ = n(n · α∇ × E) − n × n × α∇ × E.
+
+The recurrence formula for the shape derivative of ω under the Neumann boundary condition is
+given by the following theorem.
+Theorem 3.4. Let ω be the solution of equation (3.40) and δv[N] ω be the N th order shape derivative
+w.r.t. v[N ] for N = 0, 1, . . . , and δv[N] ω = ω for N = 0. Then the N + 1th order shape derivative
+δv[N+1] ω satisfies the same equation (3.40), except that the boundary condition on Γ is replaced by
+
+          TrN (δv[N+1] ω) =ivN+1 dTrN (δv[N] ω) + δvωN+1 TrN (δv[N] ω) + δvnN+1 TrN (δv[N] ω)
+                                                                                                (3.43)
+                            − ivN+1 d ⋆Γα in dδv[N] ω − ⋆Γα iδvN+1 n dδv[N] ω,
+
+where TrN (δv[N] ω) is the Neumann boundary condition for δv[N] ω on Γ .
+
+Proof. Given a test form τ ∈ ∧l , the first equation in (3.40) yields
+                             Z
+                                  d(⋆α dω) ∧ τ + (−1)l ⋆k2 ω ∧ τ = 0.                           (3.44)
+                                  Ωe
+
+Based on integration by parts and Stokes’ theorem, equation (3.44) can be rewritten as
+                                      Z                       Z
+                                (d−l)                       l
+                          (−1)            ⋆α dω ∧ dτ + (−1)        ⋆k2 ω ∧ τ
+                                       Ωe                       Ωe
+                              Z                 Z                                               (3.45)
+                         =−        ⋆α dω ∧ τ −      ⋆α dω ∧ τ .
+                                                    +
+                                  Γ−               ΓR
+
+Denote M(ω; τ ) the left-hand side of equation (3.45). Substituting the decomposition (3.41) into
+the right-hand side of (3.45) yields
+                            Z                         Z               Z
+                                                          N
+             M(ω; τ ) = −        ⋆in ⋆ in ⋆α dω ∧ τ −   Tr (φ) ∧ τ −      ⋆α dω ∧ τ .      (3.46)
+                                                                                  +
+                             Γ−                          Γ−                      ΓR
+
+Under the condition (3.5), taking the material derivative w.r.t. v on both sides of (3.46) gives
+                                       Z                                Z
+       M(δv ω; τ ) + Lv M(ω; τ ) = −        iv d(⋆in ⋆ in ⋆α dω ∧ τ ) −      iv d(TrN (φ) ∧ τ )
+                                         Γ−                              Γ−
+                                       Z                             Z                          (3.47)
+                                    −       ⋆in ⋆ in ⋆α dδv ω ∧ τ −       ⋆α dδv ω ∧ τ .
+                                                                          +
+                                          Γ−                             ΓR
+                                                                                                  13
+
+
+
+Based on the Lie derivative of M(ω; τ ), equation (3.47) becomes
+                          Z
+                                 (−1)l iv ⋆k2 ω + iv d ⋆ in ⋆ in ⋆α dω + iv dTrN (φ) ∧ τ
+                                                                                    
+         M(δv ω; τ ) = −
+                           Γ−
+                                    Z
+                                d−l
+                                          (−1)l ⋆k2 ω + d ⋆ in ⋆ in ⋆α dω + dTrN (φ) ∧ iv τ
+                                                                                      
+                       − (−1)
+                                     Γ−
+                          Z
+                       −       (−1)d−1 (iv ⋆α dω − iv ⋆ in ⋆ in ⋆α dω − iv TrN (φ)) ∧ dτ      (3.48)
+                          ZΓ
+                             −
+
+
+                       −       (⋆in ⋆ in ⋆α dω + TrN (φ) − ⋆α dω) ∧ iv dτ
+                          ZΓ
+                             −
+                                                         Z
+                       −       ⋆in ⋆ in ⋆α dδv ω ∧ τ −         ⋆α dδv ω ∧ τ .
+                                                            +
+                            Γ−                             ΓR
+
+Employing the following identities on Γ :
+                           (−1)l ⋆k2 ω + d ⋆ in ⋆ in ⋆α dω = −d ⋆Γα in dω,
+                         
+                         
+                         
+                                                             
+                           in ⋆ dTrN (φ) − d ⋆Γα in dω ∧ iv τ = 0,
+                                                         
+                                                                                              (3.49)
+                         
+                         
+                            ⋆ in ⋆ in ⋆α dω + TrN (φ) − ⋆α dω = 0,
+                         
+
+equation (3.48) can be rewritten as
+                                      Z
+                    M(δv ω; τ ) = −        (−iv d ⋆Γα in dω + iv dTrN (φ)) ∧ τ
+                                      Γ−
+                                      Z                             Z                         (3.50)
+                                  −        ⋆in ⋆ in ⋆α dδv ω ∧ τ −      ⋆α dδv ω ∧ τ .
+                                                                      +
+                                      Γ−                             ΓR
+
+Equation (3.50) implies that the first order shape derivative δv ω satisfies the equation
+                                            l
+                                                                      in Ω e ,
+                      
+                      d(⋆α dδv ω) + (−1) ⋆k2 δv ω = 0
+                      
+                        TrN (δv ω) = −iv d ⋆Γα in dω + iv dTrN (φ) on Γ,                      (3.51)
+                      
+                        F(δv ω, ⋆α dδv ω) = 0                         on ΓR .
+                      
+
+  Following the same procedure as the Dirichlet case, the second order shape derivative δ[v,w] ω can
+be obtained by taking material derivative of equation (3.50) w.r.t. the second velocity field w:
+                       M(δ[v,w] ω; τ ) + Lw M(δv ω, τ )
+                         Z                                               
+                      =−      iw d (−iv d ⋆Γα in dω + iv dTrN (φ)) ∧ τ
+                         ZΓ
+                            −
+
+
+                       −      iw d(⋆in ⋆ in ⋆α dδv ω ∧ τ )
+                          Γ−                                                                  (3.52)
+                         Z
+                               (−1)l iv ⋆k2 δw ω + iv d ⋆ in ⋆ in ⋆α dδw ω ∧ τ
+                                                                            
+                       −
+                         ZΓ
+                            −
+                                                           Z
+                       −      ⋆in ⋆ in ⋆α dδ[v,w] ω ∧ τ −       ⋆α dδ[v,w] ω ∧ τ .
+                                                                 +
+                            Γ−                                  ΓR
+
+Here we omit the terms containing δw v in equation (3.52) by using the same argument as in equa-
+tion (3.23). According to the following identities on Γ :
+                        (−1)l ⋆k2 δv ω + d ⋆ in ⋆ in ⋆α dδv ω = −d ⋆Γα in dδv ω,
+                      
+                      
+                      
+                                                                 
+                        in ⋆ dTrN (δv ω) − d ⋆Γα in dδv ω ∧ iw τ = 0,
+                                                            
+                                                                                          (3.53)
+                      
+                      
+                         ⋆ in ⋆ in ⋆α dδv ω + TrN (δv ω) − ⋆α dδv ω = 0,
+                      
+14                          GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+
+equation (3.52) can be rewritten as
+                                   Z
+               M(δ[v,w] ω, τ ) = −      TrN (δ[v,w] ω) ∧ τ
+                                     Γ−
+                                   Z                                Z                                 (3.54)
+                                 −      ⋆in ⋆ in ⋆α dδ[v,w] ω ∧ τ −          ⋆α dδ[v,w] ω ∧ τ ,
+                                                                         +
+                                     Γ−                                 ΓR
+
+where the trace operator TrN (δ[v,w] ω) is given by
+                     TrN (δ[v,w] ω) = − iw div d ⋆Γα in dω + iw div dTrN (φ)
+                                      + (−1)l iv ⋆k2 δw ω + iv d ⋆ in ⋆ in ⋆α dδw ω
+                                      + (−1)l iw ⋆k2 δv ω + iw d ⋆ in ⋆ in ⋆α dδv ω                   (3.55)
+                                    = − iw div d ⋆Γα in dω + iw div dTrN (φ)
+                                      − iv d ⋆Γα in dδw ω − iw d ⋆Γα in dδv ω.
+Therefore, the equation for the second order shape derivative is formulated as
+                                                 l                     e
+                        d(⋆α dδ[v,w] ω) + (−1) ⋆k2 δ[v,w] ω = 0 in Ω ,
+                        
+                           ⋆Γα in dδ[v,w] = TrN (δ[v,w] ω)         on Γ,                              (3.56)
+                        
+                          F(δ[v,w] ω, ⋆α dδ[v,w] ω) = 0            on ΓR .
+                        
+
+   We inductively prove the boundary conditions for higher order shape derivatives w.r.t. the velocity
+fields v[N +1] . Suppose that the boundary condition for δv[N] ω has been given by TrN (δv[N] ω). Then
+δv[N+1] ω satisfies
+               M(δv[N+1] ω, τ ) + LvN+1 M(δv[N] ω, τ )
+                 Z                                  Z
+                                  N
+                                                
+              =−      ivN+1 d Tr (δv[N] ω) ∧ τ −         ivN+1 d(⋆in ⋆ in ⋆α dδv[N] ω ∧ τ )
+                 ZΓ                              Z Γ
+                    −                                  −
+
+                                                                                                      (3.57)
+               −      δvωN+1 TrN (δv[N] ω) ∧ τ −     ⋆in ⋆ in ⋆α dδv[N+1] ω ∧ τ
+                  Γ−                              Γ−
+                 Z
+               −      ⋆α dδv[N+1] ω ∧ τ .
+                     +
+                    ΓR
+
+According to the definition of Lie derivative for M(δv[N] ω, τ ) and the following identities on Γ
+                  
+                  
+                   (−1)l ⋆k2 δv[N] ω + d ⋆ in ⋆ in ⋆α dδv[N] ω = −d ⋆Γα in dδv[N] ω,
+                  
+                                                                      
+                    in ⋆ dTrN (δv[N] ω) − d ⋆Γα in dδv[N] ω ∧ ivN+1 τ = 0,
+                                                              
+                                                                                                 (3.58)
+                  
+                  
+                                               N
+                                    v[N] ω + Tr (δv[N] ω) − ⋆α dδv[N] ω = 0,
+                  
+                   ⋆ i ⋆ i ⋆ dδ
+                        n   n α
+
+equation (3.57) can be rewritten as
+                                  Z
+             M(δv[N+1] ω, τ ) = −      TrN (δ[N +1] ω) ∧ τ
+                                  ZΓ
+                                     −
+                                                                    Z                                 (3.59)
+                                −      ⋆in ⋆ in ⋆α dδv[N+1] ω ∧ τ −           ⋆α dδv[N+1] ω ∧ τ ,
+                                                                          +
+                                    Γ−                                   ΓR
+
+with
+          TrN (δ[N +1] ω) =ivN+1 dTrN (δv[N] ω) + δvωN+1 TrN (δv[N] ω)
+                           + ivN+1 d ⋆ in ⋆ in ⋆α dδv[N] ω − ivN+1 d ⋆α dδv[N] ω                      (3.60)
+                                     N                     N
+                         =ivN+1 dTr (δv[N] ω) + δvN+1 Tr       (δv[N] ω) − ivN+1 d ⋆Γα in dδv[N] ω.
+                                                                                                       15
+
+
+
+Therefore, the equation for the (N + 1)th order shape derivative is given by
+                       
+                       
+                        d(⋆α dδv[N+1] ω) + (−1)l ⋆k2 δv[N+1] ω = 0 in Ω e ,
+                       
+                          ⋆Γα in dδv[N+1] ω = TrN (δv[N+1] ω)       on Γ,                         (3.61)
+                       
+                       F(δ
+                       
+                                    ω, ⋆ dδ      ω) = 0             on Γ .
+                                v[N+1]   α   v[N+1]                               R
+
+  Note that equation (3.61) is derived under the velocity fields of the form given in equation (3.5).
+For the general case given by equation (3.6), equation (3.47) is replaced by:
+                      M(δv ω; τ ) + Lv M(ω; τ )
+                        Z                                 Z
+                     =−      iv d(⋆in ⋆ in ⋆α dω ∧ τ ) −         iv d(TrN (φ) ∧ τ )
+                        ZΓ                            Z Γ
+                           −                                  −
+
+                                                                                                  (3.62)
+                      −      ⋆in ⋆ in ⋆α dδv ω ∧ τ −        δvn (⋆in ⋆ in ⋆α dω) ∧ τ
+                        ZΓ                             Γ
+                           −                             −
+                                                   Z
+                      −      δvn (⋆Γα in dφ) ∧ τ −    ⋆α dδv ω ∧ τ .
+                                                       +
+                           Γ−                         ΓR
+
+Since ⋆α dω restricted on Γ is independent of the normal direction, one has
+                   0 = δvn (⋆α dω|Γ ) = δvn (⋆in ⋆ in ⋆α dω) + δvn TrN (ω)        on   Γ.         (3.63)
+Thus, the boundary condition on Γ for the first order shape derivative δv ω is modified to
+                                TrN (δv ω) = − iv d ⋆Γα in dω − ⋆Γα iδv n dω
+                                                                                                  (3.64)
+                                              + iv dTrN (φ) + ⋆Γα iδv n dφ.
+
+Analogously, the recurrence formula in (3.61) for the N + 1th order shape derivative is replaced by
+
+           TrN (δv[N+1] ω) =ivN+1 dTrN (δv[N] ω) + δvωN+1 TrN (δv[N] ω) + δvnN+1 TrN (δv[N] ω)
+                                                                                                  (3.65)
+                             − ivN+1 d ⋆Γα in dδv[N] ω − ⋆Γα iδvN+1 n dδv[N] ω.
+
+                                                                                                       
+
+
+            4. Extension to impedance and transmission boundary conditions
+   The derivations of the shape derivatives for the impedance and transmission boundary conditions
+closely follow the procedures used for the Dirichlet and Neumann cases. In this section, we provide
+a brief derivation of the shape derivatives for these two boundary conditions.
+
+4.1. Impedance boundary. Consider the total field ω on Γ that satisfies the impedance boundary
+condition
+                                     TrN (ω) + (−1)l iλTrD (ω) = 0.                                 (4.1)
+It is important to note that there is no essential difference between the shape derivatives of the total
+field and the scattered field, as the incident field remains unaffected by the perturbations of Γ . The
+recurrence formula of shape derivatives for ω under the impedance boundary condition is given by
+the following theorem.
+Theorem 4.1. Let ω be the solution of equation (3.40) with boundary condition (4.1) on Γ and
+δv[N] ω be the N th order shape derivative w.r.t. v[N ] , with δv[N] ω = ω for N = 0. Then the recurrence
+16                           GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+
+formula for the boundary condition on Γ of the N + 1th shape derivative δv[N+1] ω on Γ is given by
+
+                              TrN (δv[N+1] ω) + (−1)l iλTrD (δv[N+1] ω)
+                          = − ivN+1 d TrN (δv[N] ω) + (−1)l iλTrD (δv[N] ω)
+                                                                               
+
+                            − δvωN+1 TrN (δv[N] ω) + (−1)l iλTrD (δv[N] ω)
+                                                                             
+
+                                n      N                  l      D
+                                                                                                 (4.2)
+                            − δN  +1 Tr (δv[N] ω) + (−1) iλTr (δv[N] ω)
+
+                            − ivN+1 d ⋆Γα in dδv[N] ω + (−1)l iλin ⋆ δv[N] ω
+                                                                             
+
+                            − δvnN+1 ⋆Γα in dδv[N] ω + (−1)l iλin ⋆ δv[N] ω .
+                                                                           
+
+
+Proof. For simplicity, we still begin by assuming that the velocity field v is given by equation (3.5).
+Replacing the term TrN (φ) in equation (3.46) by −(−1)l iλTrD (ω), it yields
+                          Z                                                Z
+                                                         l    D
+            M(ω, τ ) = −        ⋆in ⋆ in ⋆α dω ∧ τ − (−1) iλTr (ω) ∧ τ −         ⋆α dω ∧ τ .      (4.3)
+                                                                                    +
+                             Γ−                                                    ΓR
+
+Take the material derivative of equation (4.3). Based on the same argument as in the Neumann
+case, we obtain
+                        Z
+        M(δv ω; τ ) = −      (−1)d−l iv (⋆α dω ∧ dτ ) + (−1)l iv (⋆k2 ω ∧ τ )
+                          Γ−
+                        Z
+                      −      iv d(⋆in ⋆ in ⋆α dω ∧ τ ) − iv d(iλTrD (ω) ∧ τ )
+                        ZΓ
+                           −
+                                                                              Z
+                      −      ⋆in ⋆ in ⋆α dδv ω ∧ τ − (−1)l iλTrD (δv ω) ∧ τ −   ⋆α δv ω ∧ τ (4.4)
+                                                                                         +
+                             Γ−                                                         ΓR
+                         Z
+                              −iv d TrN (ω) + (−1)l iλTrD (ω) ∧ τ − (−1)l iλTrD (δv ω) ∧ τ
+                                                             
+                    =−
+                         ZΓ
+                            −
+                                                      Z
+                       −      ⋆in ⋆ in ⋆α dδv ω ∧ τ −   ⋆α dω ∧ τ .
+                                                          +
+                             Γ−                          ΓR
+
+Thus the boundary condition of δv ω on Γ is given by
+             TrN (δv ω) + (−1)l iλTrD (δv ω) = −(−1)l iv d TrN (ω) + (−1)l iλTrD (ω) .
+                                                                                    
+                                                                                                  (4.5)
+Analogously, the recurrence formula from the N th order shape derivative to the (N + 1)th order is
+given by
+                              TrN (δv[N+1] ω) + (−1)l iλTrD (δv[N+1] ω)
+                          = − ivN+1 d TrN (δv[N] ω) + (−1)l iλTrD (δv[N] ω)
+                                                                               
+                                                                                                  (4.6)
+                            − δvωN+1 TrN (δv[N] ω) + (−1)l iλTrD (δv[N] ω)
+                                                                             
+
+                            − ivN+1 d ⋆Γα in dδv[N] ω + (−1)l iλin δv[N] ω .
+                                                                          
+
+For general perturbations defined by equation (3.6), the proof is completely the same as in the
+Neumann case. The boundary condition on Γ given by (4.5) is replaced by
+              TrN (δv ω) + (−1)l iλTrD (δv ω) = − iv d TrN (ω) + (−1)l iλTrD (ω)
+                                                                                
+                                                                                           (4.7)
+                                                − δvnN+1 TrN (ω) + (−1)l iλTrD (ω) ,
+                                                                                  
+
+and the recurrence formula (4.2) is obtained based on the same derivation as equation (3.65).
+                                                                                                     
+                                                                                                                                    17
+
+
+
+4.2. Transmission boundary. The transmission boundary condition on Γ consists of [⋆Γ TrD (ω)]
+and [TrN (ω)], where [·] represents the jump across Γ defined by
+                          [f (x)] =         lim         f (xe ) −      lim        f (xi ),    x ∈ Γ.                             (4.8)
+                                       xe ∈Ω e ,xe →x               xi ∈Ω,xi →x
+
+Here the total field ω is an l-form defined on Ω ∪ Ω e and satisfies
+                              dρ + (−1)l ⋆k2 ω = 0           in Ω ∪ Ω e ,
+                            
+                            
+                            
+                            
+                             ⋆−1 ρ − (−1)(l+1)(d−1) dω = 0 in Ω ∪ Ω e ,
+                            
+                                α
+                                                                                                                                 (4.9)
+                            [⋆Γ TrD (ω)] = [TrN (ω)] = 0
+                                                            on Γ,
+                            
+                            
+                              F(ρ, ω) = 0                    on ΓR .
+                            
+
+The recurrence formula for the shape derivatives of ω under the transmission boundary condition is
+given by the following theorem.
+Theorem 4.2. Let ω be the solution of equation (4.9) and δv[N] ω be the N th order shape derivative
+w.r.t. v[N ] , with δv[N] ω = ω for N = 0. Assume that the boundary conditions for δv[N] ω on Γ
+are given by ⋆Γ TrD (δv[N] ω) and TrN (δv[N] ω) . Then the recurrence formulas for the boundary
+                                                 
+
+conditions on Γ of the N + 1th order shape derivative δv[N+1] ω on Γ are given by
+
+                ⋆ TrD (δv[N+1] ω) = ivN+1 d ⋆Γ TrD (δv[N] ω)
+               Γ                                            
+
+                                     + δvωN+1 ⋆Γ TrD (δv[N] ω) + δvnN+1 ⋆Γ TrD (δv[N] ω)
+                                                                                        
+                                                                                             (4.10)
+                                     − ivN+1 d ⋆Γ in ⋆ δv[N] ω − ⋆Γ iδvN+1 n ⋆ δv[N] ω ,
+                                                                                      
+
+and
+                      TrN (δv[N+1] ω) = ivN+1 dTrN (δv[N] ω)
+                                     
+
+                                             + δvωN+1 TrN (δv[N] ω) + δvnN+1 TrN (δv[N] ω)                                      (4.11)
+                                             − ivN+1 d ⋆Γα in dδv[N] ω − ⋆Γα iδvN+1 n dδv[N] ω .
+                                                                                                             
+
+
+Proof. To find the equation satisfied by the shape derivative of ω, one needs to extend the equa-
+tions (3.15) and (3.46) to the domain Ω ∪ Ω e . Let us define
+                                    Z                              Z
+                                                            (l+1)d
+                    M1 (ρ, ω; τ ) =       ⋆α−1 ρ ∧ τ − (−1)            ω ∧ dτ ,             (4.12)
+                                            Ω∪Ω e                                          Ω∪Ω e
+and
+                                                  Z                                     Z
+                 M2 (ω; τ ) = (−1)(d−l)                     ⋆α dω ∧ dτ + (−1)l                      ⋆k2 ω ∧ τ .                 (4.13)
+                                                   Ω∪Ω e                                    Ω∪Ω e
+Following the derivation of equations (3.15) and (3.46), we obtain
+                                       Z                   Z                    Z                                          
+                            (l+1)(d−1)      Γ   D
+        M1 (ρ, ω; τ ) =(−1)                ⋆ Tr (ω) ∧ τ +       ⋆in ⋆ in ω ∧ τ +                                      ω∧τ
+                                                                                                                  +
+                                                  Γ−                             Γ−                              ΓR
+                                                  Z                               Z                                           (4.14)
+                                   (l+1)(d−1)               Γ   D
+                          + (−1)                            ⋆ Tr (ω) ∧ τ +                 ⋆in ⋆ in ω ∧ τ ,
+                                                       Γ+                             Γ+
+and
+                                   Z                                                           Z
+                                                                             N
+               M2 (ω; τ ) = −              ⋆in ⋆ in ⋆α dω ∧ τ + Tr (ω) ∧ τ −                            ⋆α dω ∧ τ
+                                                                                                    +
+                                      Γ−                                                           ΓR
+                                   Z                                                                                            (4.15)
+                                                                             N
+                               −           ⋆in ⋆ in ⋆α dω ∧ τ + Tr (ω) ∧ τ .
+                                      Γ+
+18                          GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+
+Here, since the unit normal vectors on Γ + and Γ − are opposite, the integrands on Γ + and Γ − give
+the jump conditions in equation (4.9). By taking material derivatives of both sides of equation (4.14)
+w.r.t. v and using the same technique as in the derivation of equation (3.18), one obtains
+                                            Z                           Z
+        M1 (δv ρ, δv ω; τ ) =(−1)(l+1)(d−1)      −iv d ⋆Γ in ⋆ ω ∧ τ +        ⋆in ⋆ in δv ω ∧ τ
+                                              Γ+                           Γ+
+                                Z                         Z                         Z              (4.16)
+                                            Γ
+                              +     −iv d ⋆ in ⋆ ω ∧ τ +       ⋆in ⋆ in δv ω ∧ τ +        δv ω ∧ τ .
+                                                                                     +
+                                Γ−                           Γ−                     ΓR
+
+It implies
+                                   [⋆Γ TrD (δv ω)] = [−iv d ⋆Γ in ⋆ ω],                            (4.17)
+which gives the jump condition for the Dirichlet data for the first order shape derivative.
+  On the other hand, the jump condition for the Neumann data can be derived from equation (4.15).
+By mimicking the derivation of equation (3.48), one can find
+                        Z                          Z                            Z
+      M2 (δv ω; τ ) = −      −iv d ⋆Γα in dω ∧ τ −      ⋆in ⋆ in ⋆α dδv ω ∧ τ −     ⋆α dδv ω ∧ τ
+                                                                                  +
+                          Γ−                         Γ−                          ΓR
+                        Z                          Z                                             (4.18)
+                                    Γ
+                      −      −iv d ⋆α in dω ∧ τ −       ⋆in ⋆ in ⋆α dδv ω ∧ τ ,
+                          Γ+                          Γ+
+which implies
+                                     [TrN (δv ω)] = [−iv d ⋆Γα in dω].                             (4.19)
+   From equations (4.17) and (4.19), we observe that the two jump conditions for the transmission
+boundary in the shape derivatives are simply the differences between the interior and exterior Dirich-
+let and Neumann boundary conditions on Γ . Therefore, the recurrence relations for the transmission
+boundary conditions, as given in Theorems 3.3 and 3.4, lead to equations (4.10) and (4.11).
+                                                                                                    
+
+                 5. Vector proxies of the second order shape derivatives
+   The first order shape derivative formulas have been summarized in [26] using surface differential
+operators. This part summarizes the boundary conditions for the second order shape derivatives
+in the vector proxies of Euclidean space. The corresponding proxies of ω, d, i and ∧ in Rd , with
+d = 2, 3, are provided in Appendix A. Given two velocity fields v1 and v2 in Rd , we define the three
+directional differential operators w.r.t. vj for j = 1, 2 as
+                  gradj u = vj · ∇u,    divj E = vj ∇ · E,    curlj E = −vj × ∇ × E.                (5.1)
+
+5.1. Vecter proxies for acoustic scattering problems. For the cases of d = 2, 3, l = 0, we
+denote φ the incident field and u the acoustic scattered field. Recall that the total field ut := u + φ
+in the impenetrable scattering problems (including Dirichlet, Neumann, and impedance boundaries)
+is only defined in Ω e , while in the penetrable scattering problems, ut is defined as
+                                                u + φ in Ω e ,
+                                              
+                                           t
+                                         u =                                                       (5.2)
+                                                u       in Ω.
+The equations for the acoustic scattered fields are:
+                   Impenetrable scattering : ∇ · (α∇u) + k2 u = 0 in Ω e .
+                                               ∇ · (α− ∇u) + k2 u = 0 in Ω,
+                                             (
+                                                                                                    (5.3)
+                   Penetrable scattering :
+                                               ∇ · (α+ ∇u) + k2 u = 0 in Ω e ,
+                                                                                                    19
+
+
+
+with four different boundary conditions on Γ = ∂Ω:
+                     Sound soft :   u = −φ.
+                    Sound hard :     α(∇u · n)n = −α(∇φ · n)n.
+                    Impedance :      α(∇u · n)n + iλun = −α(∇φ · n)n − iλφn.                     (5.4)
+                                     (
+                                       [u] = −φ,
+                    Transmission :
+                                       [α(∇u · n)n] = −α+ (∇φ · n)n.
+The boundary conditions on Γ for the second order shape derivatives are:
+   Sound soft(2)
+   δv1 ,v2 u           = −grad2 grad1 u − grad2 grad1 φ
+                          −grad1 δv2 u − grad2 δv1 u
+   Sound hard(2)
+   α(∇δv1 ,v2 u · n)n  = −div2 div1 (α(∇u · n)n) + α(∇u · δv1 ,v2 n)n
+                          −div2 (α(∇u · δv1 n)n) − div1 (α(∇u · δv2 n)n)
+                          −div2 (α(∇δv1 u · n)n) + α(∇δv1 u · δv2 n)n
+                          −div1 (α(∇δv2 u · n)n) + α(∇δv2 u · δv1 n)n
+                          −div2 div1 (α(∇φ · n)n) + α(∇φ · δv1 ,v2 n)n
+                          −div2 (α(∇φ · δv1 n)n) − div1 (α(∇φ · δv2 n)n)
+   Impedance(2)
+   iλδv1 ,v2 un        = Sound hard(2) − iλdiv2 div1 φn
+   +α(∇δv1 ,v2 u · n)n    −iλ(div2 div1 un + div2 δv1 un + div1 δv2 un)
+   Transmission   (2)
+
+   [δv1 u]             = [Sound soft(2) ]
+   [α(∇δv1 u · n)n]    = [Sound hard(2) ]
+
+5.2. Vector proxies for electromagnetic scattering problems. For the case of d = 3 and l = 1,
+we denote Φ the incident field E and the scattered electric field. Similar to the acoustics cases, the
+total field Et := E + Φ in the impenetrable scattering problem is defined in Ω e . In the penetrable
+scattering problem, Et is defined as
+                                             E + Φ in Ω e ,
+                                           
+                                     Et =                                                        (5.5)
+                                             E       in Ω.
+The equations for the electromagnetic scattered fields are:
+               Impenetrable scattering : ∇ × (α∇ × E) − k2 E = 0 in Ω e .
+                                           ∇ × (α− ∇ × E) − k2 E = 0 in Ω,
+                                         (
+                                                                                                 (5.6)
+               Penetrable scattering :
+                                           ∇ × (α+ ∇ × E) − k2 E = 0 in Ω e ,
+with four different boundary conditions on Γ :
+                   PEC : − n × n × E           =n × n × Φ.
+                   PMC : − n × n × α∇ × E      =n × n × α∇ × Φ.
+                   Impedance :
+                    − n × n × α∇ × E + iλn × E =n × n × α∇ × Φ − iλn × Φ.                        (5.7)
+                   Transmission :
+                   [−n × n × E]                     =n × n × Φ.
+                   [−n × n × α∇ × E]                =n × n × α∇ × Φ.
+The boundary conditions on Γ for the second order shape derivatives are:
+20                            GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+
+      PEC(2)
+      −n × n × δv1 ,v2 E          = curl2 curl1 n × n × E + n × δv1 ,v2 n × E
+                                    +curl2 curl1 n × n × Φ + n × δv1 ,v2 n × Φ
+                                    +curl2 n × δv1 n × E + curl1 n × δv2 n × E
+                                    +curl2 n × δv1 n × Φ + curl1 n × δv2 n × Φ
+                                    +curl2 n × n × δv1 E + n × δv2 n × δv1 E
+                                    +curl1 n × n × δv2 E + n × δv1 n × δv2 E
+      PMC(2)
+      −n × n × α∇ × δv1 ,v2 E     = Substitute :
+                                    E ← α∇ × E, Φ ← α∇ × Φ,
+                                    δv1 E ← α∇ × δv1 E, δv2 E ← α∇ × δv2 E
+                                    in PEC(2)
+      Impedance(2)
+      iλn × δv1 ,v2 E             = PMC(2)
+      −n × n × α∇ × δv1 ,v2 E       +curl2 curl1 (−iλn × E) − iλδv1 ,v2 n × E
+                                    +curl2 curl1 (−iλn × Φ) − iλδv1 ,v2 n × Φ
+                                    −curl2 (−iλδv1 n × E) − curl1 (−iλδv2 n × E)
+                                    −curl2 (−iλδv1 n × Φ) − curl1 (−iλδv2 n × Φ)
+                                    +curl2 (−iλn × δv1 E) − iλδv2 n × δv1 E
+                                    +curl1 (−iλn × δv2 E) − iλδv1 n × δv2 E
+      Transmission(2)
+      [−n × n × δv1 ,v2 E]      = [PEC(2) ]
+      [−n × n × α∇ × δv1 ,v2 E] = [PMC(2) ]
+
+Remark 5.1. Some of the second order formulas can be verified through the work of [17, 20].
+
+
+                                             6. Conclusion
+   In this work, we derive the shape Taylor expansion for scattering problems based on exterior
+differential forms. Specifically, for acoustic and electromagnetic scattering problems with Dirichlet,
+Neumann, impedance, and transmission conditions, we present the recurrence formulas for shape
+derivatives up to any order. In the derivation, we introduce the trace operator decomposition to
+overcome the complexity induced by surface differential operators. We also provide vector proxies
+for the second order shape derivatives for acoustic and electromagnetic scattering problems. Results
+of this work can be applied to inverse scattering problems, optimal design problems, uncertainty
+quantification, and other problems involving shape parameters. The efficient algorithms for the
+shape Taylor formulas and their applications in optimizations will be explored in future work.
+
+
+                                     Appendix A. Vector proxies
+     In this appendix, we give the vector proxies for the differential forms in Rd , with d = 2, 3.
+
+A.1. Exterior Derivative and Contraction.
+In R2 :
+                    ω ∈ ∧0 ⇔ u : R2 → R,   dω ⇔ ∇u,       iv ω ⇔ 0,
+                                                ∂u2 ∂u1
+                    ω ∈ ∧1 ⇔ u : R2 → R2 , dω ⇔     −   , iv ω ⇔ v · u,                               (A.1)
+                                                ∂x1 ∂x2
+                    ω ∈ ∧2 ⇔ u : R2 → R, dω ⇔ 0,          iv ω ⇔ u[−v2 , v1 ]T .
+                                                                                                                       21
+
+
+
+In R3 :
+                           ω ∈ ∧0 ⇔ u : R3 → R,               dω ⇔ ∇u,        iv ω ⇔ 0,
+                                  1              3       3
+                           ω ∈ ∧ ⇔ u : R → R , dω ⇔ ∇ × u, iv ω ⇔ v · u,
+                                                                                                                   (A.2)
+                           ω ∈ ∧2 ⇔ u : R3 → R3 , dω ⇔ ∇ · u,                 iv ω ⇔ u × v,
+                           ω ∈ ∧3 ⇔ u : R3 → R,               dω ⇔ 0,         iv ω ⇔ uv.
+
+A.2. Exterior product.
+In R2 :
+                                   ω ∈ ∧0 , β ∈ ∧0,1,2 , ω ∧ β ⇔ uv,
+                                                                                                                   (A.3)
+                                   ω ∈ ∧1 , β ∈ ∧1 ,           ω ∧ β ⇔ u1 v2 − u2 v1 .
+In R3 :
+                                      ω ∈ ∧0 , β ∈ ∧0,1,2,3 , ω ∧ β ⇔ uv,
+                                      ω ∈ ∧1 , β ∈ ∧1 ,           ω ∧ β ⇔ u × v,                                   (A.4)
+                                             1            2
+                                      ω ∈ ∧ ,β ∈ ∧ ,              ω ∧ β ⇔ u · v.
+
+A.3. Trace operators.
+Dirichlet trace:
+                                   d = 2, 3, ω ∈ ∧0 , TrD (ω) ⇔ nu|Γ ,
+                                                                                                                   (A.5)
+                                   d = 3,            ω ∈ ∧1 , TrD (ω) ⇔ −n × u|Γ .
+Neumann trace:
+                            d = 2, 3, ω ∈ ∧0 , TrN (ω) ⇔ n(n · α∇u)|Γ ,
+                                                                                                                   (A.6)
+                            d = 3,       ω ∈ ∧1 , TrN (ω) ⇔ −n × n × α∇ × u|Γ .
+
+                                                        References
+ [1] Xavier Adriaens, François Henrotte, and Christophe Geuzaine. Adjoint state method for time-harmonic scattering
+     problems with boundary perturbations. Journal of Computational Physics, 428, January 2021.
+ [2] Lekbir Afraites, Michel Dambrine, and Djalil Kateb. On second order shape optimization methods for electrical
+     impedance tomography. SIAM journal on control and optimization, 47(3):1556–1590, May 2008.
+ [3] Gang Bao and Jun Lai. Optimal shape design of a cavity for radar cross section reduction. SIAM Journal on
+     Control and Optimization, 52(4):2122–2140, July 2014.
+ [4] Gang Bao, Peijun Li, Junshan Lin, and Faouzi Triki. Inverse scattering problems with multi-frequencies. Inverse
+     Problems, 31(9), August 2015.
+ [5] Gang Bao, Huayan Liu, Peijun Li, and Lei Zhang. Inverse obstacle scattering in an unbounded structure. Com-
+     munications in Computational Physics, 26(5):1274–1306, August 2019.
+ [6] Tan Bui-Thanh and Omar Ghattas. Analysis of the Hessian for inverse scattering problems: I. inverse shape
+     scattering of acoustic waves. Inverse Problems, 28(5), April 2012.
+ [7] Tan Bui-Thanh and Omar Ghattas. Analysis of the Hessian for inverse scattering problems. part iii: Inverse
+     medium scattering of electromagnetic waves in three dimensions. Inverse Probl. Imaging, 7(4):1139–1155, Novem-
+     ber 2013.
+ [8] David Colton and Rainer Kress. Inverse Acoustic and Electromagnetic Scattering Theory. Springer Nature, 4th
+     edition, 2019.
+ [9] Martin Costabel and Frédérique Le Louër. Shape derivatives of boundary integral operators in electromagnetic
+     scattering. part i: Shape diﬀerentiability of pseudo-homogeneous boundary integral operators. Integral Equations
+     and Operator Theory, 72:509–535, February 2012.
+[10] Michel C Delfour and J-P Zolésio. Shapes and geometries: metrics, analysis, differential calculus, and optimization.
+     SIAM, 2011.
+[11] Jürgen Dölz. A higher order perturbation approach for electromagnetic scattering problems on random domains.
+     SIAM/ASA Journal on Uncertainty Quantification, 8(2):748–774, June 2020.
+22                             GANG BAO, HAORAN MA, JUN LAI, AND JINGZHI LI
+
+
+
+[12] Gonzalo R Feijóo. A new method in inverse scattering based on the topological derivative. Inverse Problems,
+     20(6):1819–1840, September 2004.
+[13] Gonzalo R Feijóo, Assad A Oberai, and Peter M Pinsky. An application of shape optimization in the solution of
+     inverse acoustic scattering problems. Inverse problems, 20(1):199–228, December 2003.
+[14] Theodore Frankel. The geometry of physics: an introduction. Cambridge university press, 2011.
+[15] Houssem Haddar and Rainer Kress. On the fréchet derivative for obstacle scattering with an impedance boundary
+     condition. SIAM Journal on Applied Mathematics, 65(1):194–208, September 2004.
+[16] Felix Hagemann, Tilo Arens, Timo Betcke, and Frank Hettlich. Solving inverse electromagnetic scattering problems
+     via domain derivatives. Inverse Problems, 35(8), July 2019.
+[17] Felix Hagemann and Frank Hettlich. Application of the second domain derivative in inverse electromagnetic
+     scattering. Inverse Problems, 36(12), December 2020.
+[18] Yongle Hao, Fengdai Kang, Jingzhi Li, and Kai Zhang. Computation of moments for maxwell’s equations with
+     random interfaces via pivoted low-rank approximation. Journal of Computational Physics, 371:1–19, May 2018.
+[19] Helmut Harbrecht and Jingzhi Li. First order second moment analysis for stochastic interface problems based
+     on low-rank approximation. ESAIM: Mathematical Modelling and Numerical Analysis, 47(5):1533–1552, August
+     2013.
+[20] Helmut Harbrecht and Michael D Peters. The second order perturbation approach for elliptic partial diﬀerential
+     equations on random domains. Applied Numerical Mathematics, 125:159–171, March 2018.
+[21] Frank Hettlich. Fréchet derivatives in inverse obstacle scattering. Inverse problems, 11(2):371–382, 1995.
+[22] Frank Hettlich. The domain derivative of time-harmonic electromagnetic waves at interfaces. Mathematical Meth-
+     ods in the Applied Sciences, 35(14):1681–1689, June 2012.
+[23] Frank Hettlich and William Rundell. Iterative methods for the reconstruction of an inverse potential problem.
+     Inverse problems, 12(3):251–266, 1996.
+[24] Frankk Hettlich and Williamm Rundell. A second degree method for nonlinear inverse problems. SIAM Journal
+     on Numerical Analysis, 37(2):587–602, January 1999.
+[25] Ralf Hiptmair and Jingzhi Li. Shape derivatives in diﬀerential forms i: an intrinsic perspective. Annali di matem-
+     atica pura ed applicata, 192:1077–1098, February 2013.
+[26] Ralf Hiptmair and Jingzhi Li. Shape derivatives for scattering problems. Inverse Problems, 34(10), July 2018.
+[27] Andreas Kirsch. The domain derivative and two applications in inverse scattering theory. Inverse problems,
+     9(1):81–96, September 1993.
+[28] Rainer Kress and William Rundell. Inverse scattering for shape and impedance revisited. The Journal of Integral
+     Equations and Applications, 30(2):293–311, 2018.
+[29] Haoran Ma, Gang Bao, Jun Lai, and Junshan Lin. Inverse design of a grating metasurface for enhancing sponta-
+     neous emission through hyperbolic metamaterials. J. Opt. Soc. Am. B, 41(2):A79–A85, February 2024.
+[30] Jean-Claude Nédélec. Acoustic and electromagnetic equations: integral representations for harmonic problems,
+     volume 144. Springer, 2001.
+[31] Antonio André Novotny, Jan Sokolowski, and Antoni Żochowski. Applications of the topological derivative method.
+     Springer, 2019.
+[32] Roland Potthast. Domain derivatives in electromagnetic scattering. Mathematical Methods in the Applied sciences,
+     19(15):1157–1175, October 1996.
+[33] Agustı́n E Sisamón, Silja C Beck, Adrián P Cisilino, and Sabine Langer. Acoustic barrier optimization using the
+     topological derivative and the boundary elementh method. Mecánica Computacional, 31(20):3265–3283, November
+     2012.
+[34] Jan Sokolowski, Jean-Paul Zolésio, Jan Sokolowski, and Jean-Paul Zolesio. Introduction to shape optimization.
+     Springer, 1992.
+
+     School of Mathematical Sciences, Zhejiang University, Hangzhou, Zhejiang 310027, China
+     Email address: baog@zju.edu.cn
+
+     School of Mathematical Sciences, Zhejiang University, Hangzhou, Zhejiang 310027, China
+     Email address: MaHaoran77@zju.edu.cn
+
+     School of Mathematical Sciences, Zhejiang University, Hangzhou, Zhejiang 310027, China
+     Email address: laijun6@zju.edu.cn
+
+  Department of Mathematics, Southern University of Science and Technology, Shenzhen, Guangdong
+518055, China
+  Email address: li.jz@sustech.edu.cn
+

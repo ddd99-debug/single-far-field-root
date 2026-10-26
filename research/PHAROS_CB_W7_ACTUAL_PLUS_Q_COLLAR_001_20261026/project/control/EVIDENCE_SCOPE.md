@@ -1,0 +1,1 @@
+W6 public review correct仅R1–R4及声明支持推导，native_registration=BLOCKED_INHERITED_NOT_RETRIED、native_accepted=false、fact_id=null；不得登记重放或把public当native。W4 fact bd62f7fad5a34b2f真实接受但按历史接口范围；W5整包wrong与原字节保留，宏观流/响应/消费者本轮重证。获取/哈希绑定不是本人阅读或独立证明。物理原题和一般CB尚未解决。

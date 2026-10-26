@@ -1,0 +1,1256 @@
+                                               Wavenumber-explicit parametric holomorphy of Helmholtz
+                                                 solutions in the context of uncertainty quantification
+                                                                                 E. A. Spence∗, J. Wunsch†
+                                                                                     September 21, 2022
+
+                                                                                            Abstract
+arXiv:2203.10270v2 [math.AP] 20 Sep 2022
+
+
+
+
+                                                      A crucial role in the theory of uncertainty quantification (UQ) of PDEs is played by the
+                                                  regularity of the solution with respect to the stochastic parameters; indeed, a key property one
+                                                  seeks to establish is that the solution is holomorphic with respect to (the complex extensions
+                                                  of) the parameters. In the context of UQ for the high-frequency Helmholtz equation, a natural
+                                                  question is therefore: how does this parametric holomorphy depend on the wavenumber k?
+                                                      The recent paper [35] showed for a particular nontrapping variable-coefficient Helmholtz
+                                                  problem with affine dependence of the coefficients on the stochastic parameters that the solu-
+                                                  tion operator can be analytically continued a distance ∼ k−1 into the complex plane.
+                                                      In this paper, we generalise the result in [35] about k-explicit parametric holomorphy to
+                                                  a much wider class of Helmholtz problems with arbitrary (holomorphic) dependence on the
+                                                  stochastic parameters; we show that in all cases the region of parametric holomorphy decreases
+                                                  with k, and show how the rate of decrease with k is dictated by whether the unperturbed
+                                                  Helmholtz problem is trapping or nontrapping. We then give examples of both trapping and
+                                                  nontrapping problems where these bounds on the rate of decrease with k of the region of
+                                                  parametric holomorphy are sharp, with the trapping examples coming from the recent results
+                                                  of [31].
+                                                      An immediate implication of these results is that the k-dependent restrictions imposed on
+                                                  the randomness in the analysis of quasi-Monte Carlo (QMC) methods in [35] arise from a
+                                                  genuine feature of the Helmholtz equation with k large (and not, for example, a suboptimal
+                                                  bound).
+
+
+                                           1      Introduction
+                                           1.1     Motivation: wavenumber-explicit uncertainty quantification for the
+                                                   Helmholtz equation
+                                           The importance of parametric analytic regularity in uncertainty quantification (UQ).
+                                           The last ∼15 years has seen sustained interest in UQ of PDEs; i.e., the construction of algorithms
+                                           (backed up by theory) for computing statistics of quantities of interest involving PDEs either posed
+                                           on a random domain or having random coefficients. These PDE problems can be posed in the
+                                           abstract form
+                                                                                     P (y)u(y) = f                                         (1.1)
+                                           where P is a differential or integral operator, and y is a vector of parameters governing the
+                                           randomness. A crucial role in UQ theory is understanding regularity of u with respect to the
+                                           parameters y. Indeed, proving that u is holomorphic with respect to (the complex extensions of)
+                                           these parameters (see, e.g., [15, Theorem 4.3], [16], [50, Section 2.3]) is crucial for proving rates of
+                                           convergence, independent of the number of the stochastic parameters, of
+                                               • stochastic collocation or sparse grid schemes, see, e.g., [14, 10],
+                                               • Smolyak quadratures, see, e.g., [81, 82],
+                                               1 Department of Mathematical Sciences, University of Bath, Bath, BA2 7AY, UK, E.A.Spence@bath.ac.uk
+                                              2 Department of Mathematics, Northwestern University, 2033 Sheridan Road, Evanston IL 60208-2730, US,
+
+                                           jwunsch@math.northwestern.edu
+
+
+                                                                                                 1
+    • quasi-Monte Carlo (QMC) methods, see, e.g., [70, 20, 21, 51, 41], and
+
+    • deep-neural-network approximations of the solution, see, e.g., [71, 63, 55].
+
+UQ for the Helmholtz equation and k-explicit parametric regularity. Whilst a large
+amount of initial UQ theory concerned Poisson’s equation ∇ · (A(x, y)∇u(x, y)) = −f (x), there
+has been increasing interest in UQ of Helmholtz equation with (large) wavenumber k (see, e.g.,
+[26, 44, 23, 64, 39, 6, 35]) and the time-harmonic Maxwell equations [46, 47, 27, 1]. The Helmholtz
+equation with wavenumber k and random coefficients is
+
+                            k −2 ∇ · (A(x, y)∇u(x, y)) + n(x, y)u(x, y) = −f (x)                                (1.2)
+
+where A and n depend on both the spatial variable x and the stochastic variable y.
+    Given the importance of holomorphy of u with respect to y for the parametric operator equation
+(1.1), a natural question in the context of the Helmholtz equation (1.2) is:
+      How does the holomorphy with respect to y depend on k as k → ∞?
+
+The recent paper [35] considers the Helmholtz equation (1.2) posed for x in a star-shaped domain
+D, with an impedance boundary condition on ∂D, and with
+                                                                       ∞
+                                                                       X
+                               A≡I       and     n(x, y) = n0 (x) +          yj ψj (x),                         (1.3)
+                                                                       j=1
+
+where n0 and {ψj }∞ j=1 satisfy conditions so that, for every y, the coefficient n does not trap
+geometric-optic rays and thus the solution operator has the best-possible dependence on k (see
+[35, Assumption A1]). The result [35, Theorem 4.2] 1 then shows that given k0 > 0 there exist
+C0 , Cj > 0 (with Cj depending on kψj kW 1,∞ (D) ) such that for all k ≥ k0 , all y, and all finitely-
+supported multiindices α,
+                                               Y           
+                         α                               αj
+                        ∂y u(·, y) L2 (D) ≤ C0     (kCj )    |α|! k kf kL2 (D) .                 (1.4)
+                                                          j
+
+(In fact, [35] control a stronger norm of ∂yα u(·, y), and allow non-zero impedance data, with the
+norm of this data then appearing with kf kL2 (D) on the right-hand side, but this is not important
+for our discussion here.)
+    If Cj (which depends on kψj kW 1,∞ (D) ) is independent of k for all j, then the bound (1.4)
+implies that, as a function of each yj , the power series of u has radius of convergence proportional
+to k −1 ; this follows by bounding the Taylor series remainder using (1.4). Therefore, restricting
+attention to any finite set of the y variables, u (and hence also the solution operator f 7→ u) has a
+holomorphic extension to a polydisc (i.e., a tensor product of discs in each y coordinate) with radii
+∼ k −1 and centred at the origin in the complex y plane. Alternatively, to work with y variables
+whose size does not decrease with k, the analysis of QMC methods in [35] requires that Cj ∼ k −1
+for all j, meaning that kψj kW 1,∞ decreases with k (see [35, Equations 5.6 and 5.7]). In either case,
+less random variation is allowed as k increases.
+    A similar result in the context of shape UQ for the Helmholtz equation is proved in [45]. Indeed,
+for the Helmholtz transmission problem with parametric interface, [45] proves that the solution
+operator is holomorphic in the interface parameters in a region ∼ k −1 when the basis functions
+describing the interface are independent of k.
+
+1.2     Informal summary of the results of this paper
+The main message of this paper is the following:
+  1 Note that the f in [35, Theorem 4.2] is k 2 times the f on the right-hand side of (1.2) because [35] considers the
+
+Helmholtz equation ∆u(x, y) + k2 n(x, y)u(x, y) = −f (x); see Remark 2.13 below for why we choose to write the
+Helmholtz equation as (1.2)).
+
+
+
+
+                                                          2
+       The region of parametric holomorphy of the Helmholtz solution operator decreases as
+       k → ∞, even when the solution operator has the best-possible dependence on k (when
+       the problem is nontrapping). When the problem is trapping (e.g., when the Helmholtz
+       equation is posed outside an obstacle that traps geometric-optic rays), the region of
+       parametric holomorphy can be exponentially-small for a sequence of k’s.
+To show this, this paper contains the following results.
+  1. Lower bounds on the region of parametric holomorphy for a wide class of Helmholtz problems
+     for arbitrary holomorphic perturbations, with the region of parametric holomorphy bounded
+     in terms of the solution operator of the unperturbed problem; see §1.3 below.
+  2. Two examples of the Helmholtz equation with a coefficient depending in an affine way on
+     the parameter where, at least through an increasing sequence of k’s, the bounds in Point 1
+     are sharp. These two examples are the following:
+         • A simple 1-d nontrapping example where explicit calculation shows that analytic exten-
+           sion to a ball of radius k −1 is the largest possible; see §1.4 below
+         • The Helmholtz equation posed in the exterior of a strongly-trapping obstacle in d ≥ 2,
+           where analytic extension to a ball whose radius is exponentially-small in k is the largest
+           possible. This example follows directly from the recent results of [31]; see §1.5 below.
+The bounds in Point 1 generalise the parametric holomorphy result given by the bound (1.4) to
+a much wider class of scattering problems, and the 1-d nontrapping example in Point 2 implies
+sharpness of this parametric holomorphy result from [35].
+    The fact that the region of parametric holomorphy of the Helmholtz solution operator decreases
+with k implies that when UQ algorithms relying on parametric holomorphy are applied to the
+Helmholtz equation (at least without further modification) either the performance will degrade as
+k → ∞, or constraints on the randomness that become more severe as k → ∞ must be imposed
+(as in [35, Equations 5.6 and 5.7]) for the performance to be unaffected as k → ∞.
+
+1.3     k-explicit lower bounds on the region of parametric holomorphy for
+        general Helmholtz problems
+Informal description of the quantities in the statement of the result. (For the precise
+definitions, see §2.) Ω− is a bounded Lipschitz domain (allowed to be the empty set) such that its
+open complement Ω+ := Rd \ Ω− is connected. A0 is the operator corresponding to the variational
+formulation of the Helmholtz equation
+
+                                k −2 ∇ · A0 ∇u + n0 u = −f in Ω+ ,
+                                              
+                                                                                            (1.5)
+
+with
+                             either     γu = 0      or       ∂ν,A0 u = 0 on ∂Ω−                  (1.6)
+and satisfying the Sommerfeld radiation condition
+                                                                              
+                                     −1 ∂u                             1
+                                 k           (x) − iu(x) = o                                     (1.7)
+                                       ∂r                           r(d−1)/2
+
+as r := |x| → ∞, uniformly in x b := x/r (see Corollary 2.6 below). In this definition, γ is the trace
+operator and ∂ν,A u is the conormal derivative of u – recall this is such that ∂ν,A u = ν · γ(A∇u)
+when u ∈ H 2 near ∂Ω− , where ν is the outward-pointing unit normal vector on ∂Ω− . Similarly,
+A is the operator corresponding to the variational formulation of
+
+                        k −2 ∇ · (A0 + Ap )∇u + (n0 + np )u = −f in Ω+ ,
+                                              
+
+                           either     γu = 0       or       ∂ν,A0 +Ap u = 0 on ∂Ω−
+with u also satisfying the Sommerfeld radiation condition (1.7) (i.e., we consider the Helmholtz
+equation (1.2) with A = A0 + Ap and n = n0 + np ).
+
+
+                                                        3
+    We assume that both A0 and n0 are bounded above and below in Ω+ , A ≡ I outside a compact
+set contained in BR (the ball of radius R centred at the origin), and n ≡ 1 outside BR (i.e., the
+support of 1 − n can go up to ∂BR , but the support of I − A can’t – this is imposed so that, on
+∂BR , ∂ν,A = ∂ν ) . Further conditions on A0 are needed to ensure that the solution of (1.5) exists
+and is unique; sufficient conditions are given in Theorem 2.10, allowing discontinuous A0 . This
+set-up therefore covers scattering by either a Dirichlet or Neumann impenetrable obstacle and/or
+scattering by a penetrable obstacle (modelled by discontinuous A0 and/or n0 ).
+    We assume that both Ap and np are L∞ and supported in BR , with the subscript “p” standing
+for “perturbation”. We assume that Ap and np are holomorphic functions of a parameter y in a
+subset of CN , where N is arbitrary; recall that, by Hartog’s theorem on separate analyticity (see,
+e.g., [42, Definition 2.1.1]), this is equivalent to Ap and np being holomorphic functions of each yj ,
+1 ≤ j ≤ N.
+    The operators A0 and A are defined using the variational formulations of the problems on
+ΩR := Ω+ ∩ BR (with the radiation condition realised via the exact Dirichlet-to-Neumann map on
+∂BR ). We work with the weighted norms
+                                   2                                 2
+                                                 X
+                               kvkH m (ΩR ) :=         k −2|α| kDα vkL2 (ΩR ) ;                  (1.8)
+                                   k
+                                                       0≤|α|≤m
+
+the rationale for using these norms is that if a function v oscillates with frequency k, then we
+expect k −|α| |∂ α v| ∼ |v| (this is true, e.g., if v(x) = exp(ikx · a) with |a| = 1). Let H be the Hilbert
+space defined by either
+
+                      H := v ∈ H 1 (ΩR ) : γv = 0 on ∂Ω−            or H := H 1 (ΩR ),
+                             
+                                                                                                      (1.9)
+
+for, respectively, Dirichlet and Neumann boundary conditions, with the weighted norm
+                             2             2                      2                 2
+                         kvkH := kvkH 1 (ΩR ) := k −2 k∇vkL2 (ΩR ) + kvkL2 (ΩR ) .                  (1.10)
+                                               k
+
+
+Let H∗ be the space of antilinear functionals on H, with the norm
+                                                                  |F (v)|
+                                           kF kH∗ :=        sup             .
+                                                           v∈H\{0} kvkH
+
+The solution operator A−1                           ∗
+                       0 is then well defined from H → H.
+
+Theorem 1.1 (Lower bounds on regions of parametric holomorphy in terms of solution
+operator of unperturbed problem) Suppose that Ω− , A0 , n0 , and R0 satisfy Assumption 2.1
+and A0 is piecewise Lipschitz. Suppose that Ap and np are holomorphic in y for y ∈ Y0 ⊂ CN with
+values in L∞ (ΩR , Rd ×Rd ) and L∞ (ΩR , R), respectively. Suppose further that Ap (0) = 0, np (0) = 0,
+and, for all y ∈ Y0 , supp np (y) ⊂ BR and supp Ap (y) b K ⊂ BR , where K is independent of y.
+    (i) Let Y1 (k) ⊂ CN be an open subset of Y0 such that, for all y ∈ Y1 (k),
+                                        n                                   o 1
+                     A−1
+                       0 (k) H∗ →H max kAp (y)kL∞ (ΩR ) , knp (y)kL∞ (ΩR )    ≤ .                (1.11)
+                                                                                 2
+Then, for all k > 0, the map y 7→ A−1 (k, y) : H∗ → H is holomorphic for y ∈ Y1 (k) with
+
+                                 A−1 (k, y) H∗ →H ≤ 2 A−1
+                                                       0 (k) H∗ →H .                                (1.12)
+
+    (ii) Assume further that Ω− is C 1,1 , A0 ∈ W 1,∞ (ΩR , SPD), and Ap is holomorphic in y for
+y ∈ Y0 ⊂ CN with values in W 1,∞ (ΩR , Rd ×Rd ). Then given k0 > 0 there exists C > 0 (independent
+of k and y) such that the following is true. Let Y2 (k) ⊂ CN be an open subset of Y0 such that, for
+all y ∈ Y2 (k),
+                                          n                                         o 1
+          A−1
+            0 (k) L2 (ΩR )→H 2 (ΩR )∩H max C kAp (y)kW 1,∞ (ΩR ) , knp (y)kL∞ (ΩR )  ≤ .     (1.13)
+                            k                                                         2
+Then, for all k ≥ k0 , the map y 7→ A−1 (k, y) : L2 (ΩR ) → Hk2 (ΩR )∩H is holomorphic for y ∈ Y2 (k)
+with
+                   A−1 (k, y) L2 (Ω )→H 2 (Ω )∩H ≤ 2 A−1  0 (k) L2 (Ω )→H 2 (Ω )∩H .
+                                       R           k   R                        R       k   R
+
+
+
+
+                                                            4
+   We make the following six remarks.
+
+   • Since Ap (0) = 0, np (0) = 0, the left-hand sides of (1.11) and (1.13) are zero when y = 0, and
+     thus the sets Y1 (k) and Y2 (k) are non-empty.
+   • Theorem 1.1 is a lower bound on the region where y 7→ A−1 (k, y) is holomorphic since the
+     theorem shows that (under the assumptions in Parts (i) and (ii), respectively) Y1 (k) and
+     Y2 (k) lie inside this region, thus bounding this region from below.
+   • The matrix L∞ norm appearing in (1.11) is defined by kBkL∞ (ΩR ) := esssupx∈ΩR kB(x)k2 ,
+     where k · k2 denotes the spectral/operator norm on matrices induced by the Euclidean
+     norm on vectors. The matrix W 1,∞ norm appearing in (1.13) is defined by kBkL∞ (ΩR ) +
+     Pd
+       j=1 k∂j BkL∞ (ΩR ) .
+
+   • In Part (ii), the assumption that A0 ∈ W 1,∞ implies H 2 regularity of Helmholtz solu-
+     tions with data in L2 ; thus A−1            2        2
+                                       0 (k) : L (ΩR ) → Hk (ΩR ) ∩ H is well defined. The defi-
+                                                       −1
+     nitions of the weighted norms implies that kA0 (k)kH∗ →H has the same k-dependence as
+     kA−1
+        0 (k)kL2 (ΩR )→Hk2 (ΩR )∩H (see (2.14) below).
+
+   • Holomorphy of A−1 (k, y) for y ∈ Y1 (k) or Y2 (k) then implies derivative bounds similar
+     to (1.4) (but with different constants and potentially-different k-dependence) by Cauchy’s
+     integral formula; see, e.g., [42, Theorem 2.1.2], [82, Proposition 2.2].
+
+   • We have restricted attention to y ∈ CN , instead of considering, say, y ∈ CN , to avoid dis-
+     cussing the technicalities of what it means for a function of infinitely-many complex variables
+     to be holomorphic (see, e.g., [61]). We emphasise, however, that N is arbitrary, and all the
+     dependence of the conditions (1.11) and (1.13) on N is contained in Ap and np .
+
+The k-dependence of Theorem 1.1. The k-dependence of the conditions (1.11) and (1.13)
+is determined by the k-dependence of kA−1
+                                       0 (k)k. We now recap this k-dependence, omitting the
+spaces in this norm since each of
+
+kA−1              −1                             −1                       −1
+  0 (k)kH∗ →H , kA0 (k)kL2 (ΩR )→Hk2 (ΩR )∩H , kA0 (k)kL2 (ΩR )→H , and kA0 (k)kL2 (ΩR )→L2 (ΩR )
+
+has the same k-dependence thanks to the definition of the weighted norms (1.8) (see (2.12) and
+(2.14) below). In this next result we write a . b if there exists C > 0 (independent of k) such that
+a ≤ Cb; below we write a ∼ b if a . b and b . a.
+
+Theorem 1.2 (Informal statement of bounds on kA−1             0 (k)k for large k)
+    (i) kA−10   (k)k &  k.
+    (ii) kA−10 (k)k . exp(Ck).
+    (iii) If the problem is nontrapping, then kA−1 0 (k)k . k.
+    (iv) kA−1 0  (k)k is polynomially bounded in k for “most” frequencies; i.e., given k0 , δ, ε > 0, there
+exists J ⊂ [k0 , ∞) with |J| ≤ δ such that
+
+                           kA−1
+                             0 (k)k . k
+                                        5d/2+2+ε
+                                                        for all k ∈ [k0 , ∞) \ J.
+
+    Regarding (i): when A0 ≡ I and n0 ≡ 1 this lower bound can be proved by considering u(x) =
+eikx1 χ(|x|/R) for χ ∈ C ∞ supported in [0, 1); see, e.g., [11, Lemma 3.10]/[72, Lemma 4.12].
+    Regarding (ii): this exponential upper bound is proved in [7, Theorem 2] (for smooth A0 and
+n0 , Dirichlet boundary conditions), [79] (for smooth A0 and n0 , Neumann boundary conditions),
+and [3, Theorem 1.1] (A0 and n0 with one jump). This exponential bound is sharp through a
+sequence of k’s by [66, 74] (for certain smooth n0 ), [65] (for certain A0 and n0 with a jump), and
+[5, Proof of Theorem 2.8] (for A0 ≡ I, n0 ≡ 1 and a certain Dirichlet Ω− ).
+    Regarding (iii): A0 , n0 , and Ω− are nontrapping if the generalisations for variable A0 and n0 of
+geometric-optic rays propagating in a neighbourhood of Ω− leave this neighbourhood in a uniform
+time. The concept of nontrapping is only rigorously well-defined when A0 , n0 are both C 1,1 and
+Ω− is C ∞ , and the bound kA−1   0 (k)k . k is proved in this set-up in [33] (with the omitted constant
+
+
+
+                                                    5
+given explicitly in terms of the longest ray in ΩR ). This bound for smooth A0 , n0 , and Ω− goes
+back to [78, 58]; see [22, Theorem 4.4.3] and the discussion in [22, §4.7]. The bound kA−1 0 (k)k . k
+can also be established for certain discontinuous A0 and n0 which heuristically are “nontrapping”,
+see [9, 38, 60], although defining this concept rigorously for discontinuous coefficients is difficult.
+    Regarding (iv): this was recently proved in [52, Theorem 1.1].
+
+Example 1.3 (Theorem 1.1 applied to the set-up in [35] of (1.3)) Applied to the set-up in
+[35] of (1.3) (and assuming further that y ∈ CN for N large), the condition (1.11) is ensured if
+                                                      N
+                                                      X                       1
+                                    A−1
+                                     0 (k) H∗ →H            |yj | kψj kL∞ ≤     .
+                                                      j=1
+                                                                              2
+
+When A0 , n0 , and Ω− are nontrapping, Part (iii) of Theorem 1.2 implies that, given k0 > 0, there
+exists Csol > 0 such that kA−1
+                            0 (k)kH∗ →H ≤ Csol k for all k ≥ k0 (with Csol given explicitly in terms
+of the longest ray in ΩR by [33] when A0 , n0 , and Ω− are sufficiently smooth). Thus (1.11) is
+ensured if
+                                      N
+                                     X                     1
+                                   k     |yj | kψj kL∞ ≤       ;                               (1.14)
+                                     j=1
+                                                         2Csol
+
+i.e., applied to the set-up of (1.3), Theorem 1.1 shows holomorphy of y 7→ A−1 (k, y) : H∗ → H
+under the condition (1.14).
+    There are (at least) two ways to proceed from here: (i) assume that the norms of the basis
+functions {ψj }∞ j=1 decrease with k, and obtain holomorphy for y in a k-independent polydisc, or
+(ii) assume that the norms of {ψj }∞  j=1 are independent of k, and obtain holomorphy for y in a
+polydisc with radii ∼ k −1 .            PN
+    Regarding (i): given C > 0, if k j=1 kψj kL∞ ≤ (2Csol C)−1 then, for all k ≥ k0 , y 7→
+A−1 (k, y) : H∗ → H is holomorphic in the polydisc {y ∈ CN : |yj | ≤ C for all j}. When
+                                     PN
+yj ∈ [−1/2, 1/2], this condition “k j=1 kψj kL∞ sufficiently small” was obtained in [35, Appendix
+A, last line] (see the discussion below), and a similar condition imposed as [35, Equation 5.6].
+                                        PN                         −1
+    Regarding (ii): given C > 0, if       j=1 kψj kL∞ ≤ (2Csol C)     , then, for all k ≥ k0 , y 7→
+A (k, y) : H → H is holomorphic in the polydisc {y ∈ C : |yj | ≤ Ck −1 for all j}.
+  −1           ∗                                            N
+
+
+
+The ideas behind Theorem 1.1 and relationship to [70, 35]. The basic idea behind the
+proof of Theorem 1.1 is to treat A as a perturbation of A0 and use Neumann series. This idea was
+also central to the abstract theory in [70] of parametric operator equations with affine parameter
+dependence; this theory was then reviewed for the Helmholtz problem considered in [35] in [35,
+Appendix A] (although the bound (1.4) is proved in [35, §4] by repeatedly differentiating the PDE
+with respect to y and essentially applying the solution operator 2 ). This type of perturbation
+argument is also implicitly used in the Helmholtz context in [26, 34, 39].
+    The novelty of Theorem 1.1 is that it applies these abstract arguments to general Helmholtz
+problems (covering scattering by penetrable and impenetrable obstacles) with general holomorphic
+perturbations (in both the highest- and lowest-order term). Furthermore, Part (ii) of Theorem
+1.1 gives conditions for parametric holomorphy of the solution operator mapping into H 2 ; recall
+that, first, H 2 spatial regularity is important for the analysis of finite-element approximations to
+solutions of the Helmholtz problem (see, e.g., [53] and the references therein, and, e.g., [70, §5]
+for a discussion of this in a non-Helmholtz-specific UQ setting) and, second, the more regularity
+possessed by the image space of the solution operator as an analytic function, the better the result
+one can prove in the error analysis of multilevel QMC methods; see, e.g., [19, §4.3.1].
+   2 A slight complication is that [35] use a non-standard variational formulation of the Helmholtz equation from
+
+[36, 37, 59].
+
+
+
+
+                                                       6
+1.4     A 1-d nontrapping example showing k-explicit upper bounds on the
+        region of parametric holomorphy through a sequence of k’s
+The 1-d Helmholtz problem. We consider the following 1-d Helmholtz operator on R+ with
+a zero Dirichlet boundary condition at x = 0,
+                                                               
+                                                  1
+                            P := k −2 ∂x2 + 1 −     + y 1[0,1] (x) ;             (1.15)
+                                                  2
+
+i.e.,                                 (
+                                          k −2 ∂x2 + 1 u(x),
+                                                      
+                                                                 x > 1,
+                          P u(x) :=         −2 2
+                                                                                                   (1.16)
+                                          k ∂x + (1/2 − y) u(x), 0 < x ≤ 1.
+The 1-d analogue of the Sommerfeld radiation condition (1.7) is that
+
+                                           u(x) = eikx for x  1
+
+and this is equivalent to the impedance boundary condition (k −1 ∂x − i)u|x=2 = 0 (i.e., in 1-d, the
+outgoing Dirichlet-to-Neumann map is an impedance boundary condition).
+   Observe that this problem falls into the framework used in Theorem 1.1 with Ω− = {0},
+ΩR = (0, 2) (i.e., we truncate the “exterior domain” (0, ∞) at x = 2 and apply the outgoing
+Dirichlet-to-Neumann map there), A0 ≡ I, Ap ≡ 0,
+                              (
+                               1    x>1
+                    n0 (x) :=                  , and np (x) := y 1[0,1] (x).                  (1.17)
+                               1/2 0 ≤ x ≤ 1/2
+
+Physical interpretation and link to [35]. The physical interpretation of P is that there is a
+penetrable obstacle in 0 < x ≤ 1, with y controlling the wave speed inside the obstacle. We assume
+that |y| ≤ 1/4 so that the wave speed inside the obstacle is bigger than the wave speed outside, but
+analogous results hold also in the opposite case. This 1-d Helmholtz operator is therefore a simple
+model of the situation in [35] where the coefficient depends in an affine way on a parameter (here
+y). Since the lower-order term in brackets in (1.15) is always > 0, this 1-d problem is nontrapping;
+with the bound on the solution operator in Part (iii) of Theorem 1.2 proved in, e.g., [12, §2.1.5],
+[13, Theorem 1], [40, Theorem 5.10].
+
+The solution operator and its meromorphic continuation. It is standard that the solution
+operator A−1 (k, y) : L2 (ΩR ) → L2 (ΩR ) is a meromorphic family of operators for k ∈ C with
+y ∈ R fixed; see, e.g., [22, §§2.2, 3.2, 4.2]. The same arguments also show that, for fixed k,
+A−1 (k, y) : L2 (ΩR ) → L2 (ΩR ) defines a meromorphic family of operators as a function of y ∈ C;
+this is proved in a multi-dimensional setting in [31, Lemma 1.12] (see §1.5 below) and in the current
+1-d setting in §4.
+
+Theorem 1.4 (Non-zero solutions to P u = 0 with complex y for certain increasing
+sequences of k’s) There exists m0 ∈ Z+ and C1 , C2 > 0 such that if
+                                                 √
+                                       k = 2πm 2,                          (1.18)
+                                                       1
+with m ≥ m0 then there exists a non-zero solution u ∈ Hloc (R) to
+
+                    P u = 0 on R+ ,       u(0) = 0,       and   u(x) = eikx for x ≥ 2,
+
+with y ∈ C such that
+                                             C1 ≤ k|y| ≤ C2 .                                       (1.19)
+
+Corollary 1.5 (Limits to analytic continuation of A−1 (k, y) with respect to y for cer-
+tain increasing sequences of ks) Under the assumptions of Theorem 1.4, the solution operator
+A−1 (k, y) : L2 ([0, 2]) → L2 ([0, 2]) cannot be analyticity continued as a function of y to a ball centred
+at the origin of radius  k −1 in the complex y-plane.
+
+
+                                                      7
+   The proofs of Theorem 1.4 and Corollary 1.5 are contained in §4.
+Corollary 1.6 (Theorem 1.1 applied to this 1-d example is sharp) When applied to the Helmholtz
+problem with P defined by (1.15), the k-dependence of the condition (1.11) in Theorem 1.1 is sharp
+through the sequence of k’s in Theorem 1.4.
+Proof. As noted above, the Helmholtz problem with P defined by (1.15) falls into the framework
+of Theorem 1.1 with A0 ≡ I, Ap ≡ 0, and n0 and np given by (1.17). Since knp kL∞ = |y| and
+kA−1
+   0 (k)k ∼ k by, e.g., [12, §2.1.5], [13, Theorem 1], [40, Theorem 5.10], the bound (1.11) implies
+that there exists C > 0 (independent of k) such that the solution operator A−1 (k, y) is holomorphic
+in y for k|y| ≤ C. By Theorem 1.4, when k is given by (1.18), there is a pole with C1 ≤ k|y| ≤ C2 ,
+with C1 , C2 > 0 independent of k.
+Remark 1.7 (The idea behind Theorem 1.4: treating y as a spectral parameter) A heuris-
+tic explanation of the limited analytic continuation in y in Theorem 1.4 can be obtained by viewing
+the operator P as a quantum Hamiltonian
+                                          k −2 ∂x2 + E − V
+on R+ , where k = ~−1 is the inverse Planck’s constant, E is a spectral parameter (with this notation
+indicating that it can also be considered as the energy of the system), and
+                                       V = (1/2 + y)1[0,1] (x)
+is a family of potentials, real-valued when y ∈ R. It is well known in such simple cases that en-
+ergy reflects off the potential discontinuities at the boundary of the support, which yields a kind of
+weak trapping. When we then analytically continue the spectral parameter E across the continuous
+spectrum, this results in resonances, i.e., poles of the meromorphic continuation of the solution op-
+erator (see [22, Sections 2.2–2.3] for the description of this meromorphic continuation). The main
+observation used in the present paper is that y is behaving equivalently to the spectral parameter
+over a large enough region, so we also get poles in y.
+    The resonant states, i.e., outgoing solutions to the ODE, can be viewed as losing considerable
+energy from each reflection off the edge of the barrier at x = 1. (Note that E > V , so there is no
+trapping of orbits in the underlying classical system with Hamiltonian p2 + V at energy E.) The
+energy then gets amplified by the nonzero imaginary part of y as we propagate across supp(V ),
+with the necessary balance of the effects of loss and amplification constraining the location of the
+poles in y.
+Remark 1.8 (How would Theorem 1.4 change if the coefficient was continuous?) The dis-
+continuity of the coefficients in the example in Theorem 1.4 might make the reader wonder if this
+discontinuity is the sole cause of the failure of holomorphic extension. The analysis of [4], how-
+ever, shows that some reflection of energy still takes place in the semiclassical (k → ∞) limit if
+some derivative of V is discontinuous at the boundary of its support, or, indeed, even from the
+necessary failure of analyticity of V near the boundary of its support (albeit more weakly). Similar
+reflection coefficients arise in the analysis of scattering by δ-potentials and of conic diffraction, and
+this very weak trapping of energy turns out to yield resonances with imaginary part ∼ Ck −1 log k
+[32, 28, 43, 18]. It thus seems reasonable to conjecture that the role of y continues to be analogous
+to a spectral parameter in the setting of [4] and that therefore the limits of analytic continuation
+in y should be no better than Ck −1 log k even when V is C N – see [68, 83] for the analogous study
+of resonance poles.
+
+1.5    A trapping example with region of parametric analyticity exponentially-
+       small in k (taken from [31])
+We use the notation outlined in §1.3 (and precisely defined in §2). Let
+                      A0 ≡ I,   Ap ≡ 0,   n0 ≡ 1, and np (x, y) := y 1ΩR (x).                  (1.20)
+We consider the case of zero Dirichlet boundary conditions on ∂Ω− (i.e., the first boundary condi-
+tion in (1.6)).
+
+
+                                                  8
+Lemma 1.9 (Meromorphy of the solution operator as a function of y [31, Lemma 1.12])
+Let A and n be defined by (1.20) and let the space H be defined by the first equation in (1.9). Then,
+for all k > 0, y 7→ A−1 (k, y) : L2 (ΩR ) → L2 (ΩR ) is a meromorphic family of operators for y ∈ C.
+
+   It is well-known (see Lemma 1.12 below) that domains with strong trapping have so-called
+quasimodes, and the results of [31] are most-easily stated using this concept.
+
+Definition 1.10 (Quasimodes) A family of quasimodes of quality ε(k) is a sequence {(u` , k` )}∞
+                                                                                              `=1 ⊂
+H 2 (ΩR ) ∩ H × R such that k` → ∞ as ` → ∞ and there is a compact subset K b BR such that,
+for all `, supp u` ⊂ K,
+
+                        (−k −2 ∆ − 1)u` L2 (Ω ) ≤ ε(k` ),        and     ku` kL2 (ΩR ) = 1.
+                                                R
+
+
+Theorem 1.11 (From quasimodes to poles of the solution operator in y [31, Theorem
+2.2]) Let α > 3(d + 1)/2. Suppose there exists a family of quasimodes in the sense of Definition
+1.10 such that the quality ε(k) satisfies
+
+                                       ε(k) = o(k −1−α )      as k → ∞.                                     (1.21)
+
+Then there exists k0 > 0 (depending on α) such that, if ` is such that k` ≥ k0 then there exists
+y` ∈ C with
+                                       |y` | ≤ k`α ε(k` )                                 (1.22)
+such that y 7→ A−1 (k, y) : L2 (ΩR ) → L2 (ΩR ) has a pole at y` .
+
+    In §5 we explain how Lemma 1.9 and Theorem 1.11 follow from the results of [31]. We note that
+[31] in fact proves the stronger result that quasimodes imply poles in y with the same multiplicities;
+see [31, Theorems 1.8 and 2.4].
+    The following lemma gives three specific cases when the assumptions of Theorem 1.11 hold;
+this result uses the notation that B = O(k −∞ ) as k → ∞ if, given N > 0, there exists CN and k0
+such that |B| ≤ CN k −N for all k ≥ k0 , i.e. B decreases superalgebraically in k.
+
+Lemma 1.12 (Specific cases when the assumptions of Theorem 1.11 hold)
+  (i) Let d = 2. Given a1 > a2 > 0, let
+                               (             2  2   )
+                                             x1   x2
+                          E := (x1 , x2 ) :     +     <1 .                                                  (1.23)
+                                             a1   a2
+
+If ∂Ω− coincides with the boundary of E in the neighborhoods of the points (0, ±a2 ), and if Ω+
+contains the convex hull of these neighbourhoods, then the assumptions of Theorem 1.11 hold with
+
+                                              ε(k) = exp(−C1 k)
+
+for some C1 > 0 (independent of k).3
+    (ii) Suppose d ≥ 2, ΓD ∈ C ∞ , and Ω+ contains an elliptic closed orbit (roughly speaking, a
+trapped ray that is stable under perturbation4 ) such that (a) ∂Ω− is analytic in a neighbourhood of
+the ray and (b) the ray satisfies the stability and nondegeneracy condition [8, (H1)]. If q > 11/2
+when d = 2 and q > 2d + 1 when d ≥ 3, then the assumptions of Theorem 1.11 hold with
+
+                                             ε(k) = exp(−C2 k 1/q )
+
+for some C2 > 0 (independent of k).
+    (iii) Suppose there exists a sequence of resonances {λ` }∞
+                                                             `=1 of the exterior Dirichlet problem
+with
+                  0 ≤ − Im λ` = O |λ` |−∞
+                                          
+                                               and   Re λ` → ∞ as ` → ∞.
+   3 In [5, Theorem 2.8], Ω
+                            + is assumed to contain the whole ellipse E. However, inspecting the proof, we see that
+the result remains unchanged if E is replaced with the convex hull of the neighbourhoods of (0, ±a2 ). Indeed,
+the idea of the proof is to consider a family of eigenfunctions of the ellipse localising around the periodic orbit
+{(0, x2 ) : |x2 | ≤ a2 }.
+   4 More precisely, the eigenvalues of the linearized Poincaré map have moduli ≤ 1.
+
+
+
+
+                                                        9
+Then there exists a family of quasimodes of quality
+                                           ε(k) = O(k −∞ ),
+and thus the assumptions of Theorem 1.11 hold.
+References for the proof. Parts (i) and (ii) are via the quasimode constructions of [5, Theorem 2.8,
+Equations 2.20 and 2.21] and [8, Theorem 1] for obstacles whose exteriors support elliptic-trapped
+rays. Part (iii) is via the “resonances to quasimodes” result of [74, Theorem 1]; recall that the
+resonances of the exterior Dirichlet problem are the poles of the meromorphic continuation of the
+solution operator from Im k ≥ 0 to Im k < 0; see, e.g., [22, Theorem 4.4 and Definition 4.6].
+                                              x2
+
+                                                        1
+
+                                                 0.5
+                                                                             x1
+
+
+
+
+Figure 1.1: An example of an Ω− (shaded) satisfying Part (i) of Lemma 1.12 with a1 = 1 and
+a2 = 1/2. The part of the boundary of the ellipse (1.23) that is not part of ∂Ω− is denoted by a
+dashed line
+
+Corollary 1.13 (Theorem 1.4 applied to certain trapping Ω− ) Suppose that Ω− is as in
+Part (i) of Lemma 1.12, with ∂Ω− additionally C ∞ (i.e., Ω− can be the obstacle in Figure 1.1
+with the corners smoothed). Let A and n defined by (1.20) and let the space H be defined by the
+first equation in (1.9). Let (k` )∞
+                                  `=0 be the wavenumbers in the quasimode for this Ω− (which exists
+by Lemma 1.12).
+    Then there exists C3 > 0 and `0 such that, for ` ≥ `0 , the map y 7→ A−1
+                                                                          0 (k` , y) has a pole at y`
+with
+                                           |y` | ≤ exp(−C3 k` ).                               (1.24)
+    Corollary 1.13 shows that Theorem 1.1 applied to the set-up of Corollary 1.13 is sharp through
+the sequence k` (for ` sufficiently large). Indeed, in the set-up of Corollary 1.13, knp kL∞ = |y|, and
+kA−1
+   0 k . exp(C4 k) for some C4 > 0 (independent of k) by the result of [7] in Part (ii) of Theorem
+1.2. The condition (1.11) for holomorphy therefore becomes
+                                          |y| . exp(−C4 k),
+which is then sharp in its k-dependence when k = k` by the presence of the pole satisfying (1.24).
+
+Outline of the rest of the paper. §2 defines the Helmholtz sesquilinear form and variational
+problem. §3 proves Proof of Theorem 1.1. §4 proves Theorem 1.4 and Corollary 1.5.
+
+
+2     Definition of the Helmholtz sesquilinear form and varia-
+      tional problem
+2.1    Notation and assumptions on the domain and the coefficients
+Notation: Lp (Ω) denotes complex-valued Lp functions on a Lipschitz open set Ω. When the
+range of the functions is not C, it will be given in the second argument; e.g. L∞ (Ω, Rd×d ) denotes
+
+
+                                                   10
+the space of d × d matrices with each entry a real-valued L∞ function on Ω. We use γ to denote
+the trace operator H 1 (Ω) → H 1/2 (∂Ω) and ∂ν to denote the normal derivative trace operator
+H 1 (Ω, ∆) → H −1/2 (∂Ω), where H 1 (Ω, ∆) := {v ∈ H 1 (Ω) : ∆v ∈ L2 (Ω)}.
+Assumption 2.1 (Assumptions on the domain and coefficients)
+    (i) Ω− ⊂ Rd , d = 2, 3, is a bounded open Lipschitz set such that its open complement Ω+ :=
+  d
+R \ Ω− is connected.
+    (ii) A0 ∈ L∞ (Ω+ , SPD) (where SPD is the set of d×d real, symmetric, positive-definite matrices)
+is such that supp(I − A0 ) is bounded and there exist 0 < A0,min ≤ A0,max < ∞ such that, for all
+ξ ∈ Rd ,
+                    A0,min |ξ|2 ≤ A0 (x)ξ · ξ ≤ A0,max |ξ|2 for every x ∈ Ω+ .
+                                         
+
+  (iii) n0 ∈ L∞ (Ω+ , R) is such that supp(1−n0 ) is bounded and there exist 0 < n0,min ≤ n0,max <
+∞ such that
+                       n0,min ≤ n0 (x) ≤ n0,max for almost every x ∈ Ω+ .
+    (iv) R > 0 is such that Ω− ∪ supp(I − A) b BR and supp(1 − n) ⊂ BR , where BR denotes the
+ball of radius R about the origin.
+   Let ΩR := Ω+ ∩ BR , and let ΓR := ∂BR .
+
+2.2       The Sommerfeld radiation condition and the Dirichlet-to-Neumann
+          map
+We say that u ∈ C 1 (Rd \ BR0 ) for some R0 > 0 is outgoing if it satisfies the Sommerfeld radiation
+condition (1.7).
+Lemma 2.2 (Explicit Helmholtz solution in the exterior of a ball) Given g ∈ H 1/2 (ΓR ),
+the outgoing solution v of
+                     (−k −2 ∆ − 1)u = 0     in Rd \ BR        and    γu = g on ΓR                      (2.1)
+is unique and is given when d = 2 by
+                 ∞    (1)                                                 Z 2π
+             1 X Hn (kr)
+  u(r, θ) =                    exp(inθ)b
+                                       g (n),        where     gb(n) :=          exp(−inθ)g(R, θ) dθ   (2.2)
+            2π n=−∞ Hn(1) (kR)                                             0
+
+(an analogous expression is available for d = 3 – see, e.g., [49, Theorem 2.37], [11, §3], [57, §3]).
+References for the proof. The uniqueness result is Rellich’s uniqueness theorem; see, e.g., [17,
+Theorem 3.13]. For the proof that (2.2) is an outgoing solution to (2.1), see, e.g., [49, Theorem
+2.37].
+
+  Given g ∈ H 1/2 (ΓR ), let v be the outgoing solution of (2.1). Define the map DtNk : H 1/2 (∂BR ) →
+  −1/2
+H   (∂BR ) by
+                                         DtNk g := k −1 ∂ν v,                                   (2.3)
+where ν := x/R = x
+                 b (i.e., ν is the outward-pointing unit normal vector to BR ), so that, when
+d = 2, by (2.2),
+                                         ∞     (1)0
+                                     1 X Hn (kR)
+                       DtNk g(θ) =                      exp(inθ)b
+                                                                g (n).                   (2.4)
+                                    2π n=−∞ Hn(1) (kR)
+
+Lemma 2.3 (Key properties of DtNk )
+  (i) Given k0 , R0 > 0 there exists CDtN1 = CDtN1 (k0 R0 ) such that for all k ≥ k0 and R ≥ R0 ,
+             DtNk γu, γvi∂BR   ≤ k CDtN1 kukH 1 (ΩR ) kvkH 1 (ΩR )        for all u, v ∈ H 1 (ΩR ).
+                                                k             k
+
+
+   (ii)
+                      Im DtNk φ, φ ∂B > 0           for all φ ∈ H 1/2 (∂BR ) \ {0}.                    (2.5)
+                                        R
+
+   (iii)
+                        − Re DtNk φ, φ ∂B ≥ 0            for all φ ∈ H 1/2 (∂BR ).                     (2.6)
+                                            R
+
+
+
+
+                                                    11
+References for the proof of Lemma 2.3. Each of (i), (ii), and (iii) are proved using the expression
+for DtNk in terms of Bessel and Hankel functions (i.e., (2.4) when d = 2) in [57, Lemma 3.3] (see
+also [62, Theorem 2.6.4] and [11, Lemma 2.1] for (2.5) and (2.6)).
+
+2.3    The Helmholtz sesquilinear form and associated operators
+Definition 2.4 (Helmholtz sesquilinear forms and associated operators) Given A0 , n0 , Ω− ,
+and R satisfying Assumption 2.1, let
+                             Z                           
+                a0 (u, v) :=     k −2 (A0 ∇u) · ∇v − n0 uv − k −1 DtNk γu, γv Γ .   (2.7)
+                                                                                        R
+                               ΩR
+
+Given Ap ∈ L∞ (ΩR , Rd × Rd ) and np ∈ L∞ (ΩR , R) with supp Ap ∪ supp np b BR , let
+                                       Z                            
+                          ap (u, v) :=     k −2 (Ap ∇u) · ∇v − np uv                                     (2.8)
+                                            ΩR
+
+(the subscript “p” standing for “perturbation”). Let
+
+                                               a := a0 + ap .
+
+   The following lemma is proved using Parts (i) and (ii) of Lemma 2.3, the Cauchy-Schwarz
+inequality, and the definition of k · kHk1 (ΩR ) (1.10).
+
+Lemma 2.5 (Properties of a0 and ap )
+   (i) (Continuity of a0 ) Given k0 , R0 > 0 there exists Ccont > 0 such that for all k ≥ k0 and
+R ≥ R0 ,
+                |a0 (u, v)| ≤ Ccont kukH 1 (ΩR ) kvkH 1 (ΩR ) for all u, v ∈ H 1 (ΩR ).
+                                           k             k
+
+    (ii) (Continuity of ap )
+
+                                                                                for all u, v ∈ H 1 (ΩR ).
+                    
+   |ap (u, v)| ≤ max kAp kL∞ (ΩR ) , knp kL∞ (ΩR ) kukH 1 (ΩR ) kvkH 1 (ΩR )
+                                                             k        k
+
+
+   (ii) (Gårding inequality for a0 )
+                                2                              2
+                                                                               for all v ∈ H 1 (ΩR ).
+                                                           
+       Re a0 (v, v) ≥ A0,min kvkH 1 (ΩR ) − n0,max + A0,min kvkL2 (ΩR )
+                                    k
+
+
+    Recall the definition of the space H (1.9) and k · kHk1 (ΩR ) (1.10). Lemma 2.5 combined with,
+e.g., [69, Lemma 2.1.38] implies the following corollary.
+
+Corollary 2.6 (The operators A0 and Ap ) There exist unique A0 , Ap : H → H∗ such that,
+with j equal either 0 or p,
+
+                             hAj u, viH∗ ×H = aj (u, v)
+                                                      for all u, v ∈ H,                                  (2.9)
+                                                       n                             o
+       kA0 kH→H∗ ≤ Ccont        and     kAp kH→H∗ ≤ max kAp kL∞ (ΩR ) , knp kL∞ (ΩR ) .                 (2.10)
+
+Remark 2.7 (Approximating DtNk ) Implementing the operator DtNk appearing in a(·, ·) (2.7)
+is computationally expensive, and so in practice one seeks to approximate this operator by either
+imposing an absorbing boundary condition on ∂BR , or using a perfectly-matched layer (PML), or
+using boundary integral equations (so-called “FEM-BEM coupling”). Recent k-explicit results on
+the error incurred (on the PDE level) by approximating DtNk by absorbing boundary conditions or
+PML can be found in [29] and [30], respectively.
+
+
+
+
+                                                    12
+2.4    The variational formulation and the solution operator
+Definition 2.8 (Variational formulation) Given Ω− , A0 , n0 , and R0 satisfying Assumption
+2.1 and F ∈ H∗ ,
+
+                      find u
+                           e ∈ H such that        a0 (e
+                                                      u, v) = F (v)   for all v ∈ H             (2.11)
+
+          e = F in H∗ ).
+(i.e., A0 u
+
+Lemma 2.9 (From the variational formulation to the standard weak form) Suppose
+                                                                             0,1
+that Ω− , A0 , n0 , and R0 satisfy AssumptionR 2.1 and, in addition, A0 ∈ C (ΩR , SPD). Given
+       2
+f ∈ L (ΩR ) with supp f ⊂ BR , let F (v) := ΩR f v.
+              1
+    If u ∈ Hloc (Ω+ ) is an outgoing solution of (1.5) and (1.6) (where the PDE is understood in
+the standard weak sense), then u|BR is a solution of the variational problem (2.11).
+    Conversely, if ue is a solution of this variational problem, then there exists a solution u of
+(1.2)-(1.7) such that u|BR = ue.
+
+Sketch of the proof.    This follows from Green’s identity (see, e.g., [56, Lemma 4.3]) and the
+definitions of DtNk and a0 (·, ·) (2.7). Note that it is crucial that A ≡ I in a neighbourhood of ∂BR ,
+so that the conormal derivative ∂ν,A equals ∂ν on ∂BR (with the latter appearing in the definition
+of DtNk (2.3)).
+
+Theorem 2.10 (Invertibility of A0 ) Suppose that Ω− , A0 , n0 , and R0 satisfy Assumption 2.1
+and, in addition, A0 is piecewise Lipschitz (in the sense described in [54, Proposition 2.13]). Then
+A−1     ∗
+  0 : H → H is bounded.
+
+Sketch of the proof. Under these assumptions, the Helmholtz equation satisfies a unique continu-
+ation principle (UCP); indeed, a UCP for n0 ∈ L3/2 is proved in [48, 80], and a UCP for piecewise
+Lipschitz A0 is proved in [54, Proposition 2.13] using the results of [2]. The UCP combined with
+Part (ii) of Lemma 2.3 imply that the solution of the variational problem (2.11) is unique; i.e. A0
+is injective.
+    Since the sesquilinear form is continuous (by Lemma 2.5) and satisfies a Gårding inequality,
+Fredholm theory implies that existence of a solution to the variational problem and continuous
+dependence of the solution on the data both follow from uniqueness; see, e.g., [56, Theorem 2.34],
+[24, §6.2.8].
+
+Lemma 2.11 (Norms of solution operators between different spaces) Suppose that Ω− ,
+A0 , n0 , and R satisfy Assumption 2.1. Then
+
+                                          1 + 2n0,max A−1
+                                                                        
+                          −1                           0 (k) L2 (ΩR )→H
+                         A0 (k) H∗ →H ≤                                   ,  (2.12)
+                                                min{A0,min , n0,min }
+
+and                              s
+                                     3n0,max                                    1
+          A−1
+           0 (k) L2 (ΩR )→H ≤                + 1 A−1
+                                                  0 (k) L2 (ΩR )→L2 (ΩR ) +             .       (2.13)
+                                     2A0,min                                2n0,min k 2
+
+References for the proof. For (2.12), see, e.g., [11, Text between Lemmas 3.3 and 3.4] or [38,
+Lemma 5.1]. For (2.13), see, e.g., [38, Lemma 3.10, Part (i)].
+
+Theorem 2.12 (H 2 regularity) Suppose that Ω− , A0 , n0 , and R0 satisfy Assumption 2.1 and,
+in addition, Ω− is C 1,1 and A0 is W 1,∞ . Then A−10  : L2 (ΩR ) → H 2 (ΩR ) ∩ H is bounded, and
+there exists C > 0 (independent of k but depending on A0 and n0 ) such that
+
+                      A−1                            −1
+                       0 (k) L2 (Ω )→H 2 (Ω )∩H ≤ C A0 (k) H∗ (R+1)→H(R+1)                      (2.14)
+                                     R    k   R
+
+
+
+where (i) on the space Hk2 (ΩR ) ∩ H we use the Hk2 (ΩR ) norm defined by (1.8), and (ii) we write
+H∗ (R + 1) for the space H defined by (1.9) with R replaced by R + 1.
+
+
+
+                                                    13
+Proof. Given f ∈ L2 (ΩR ), let u be the outgoing solution of (1.5). By elliptic regularity (see, e.g.,
+[56, Theorem 4.18], [24, §6.3.2]), there exists C > 0 (depending on the W 1,∞ norm of A0 ) such
+that
+                                                                                        
+        |u|H 2 (ΩR ) ≤ C k∇ · (A0 ∇u)kL2 (ΩR+1 ) + R−1 k∇ukL2 (ΩR+1 ) + R−2 kukL2 (ΩR+1 ) .
+
+The result then follows by bounding the right-hand side in terms of kf kL2 (ΩR ) and kA−1
+                                                                                       0 (k)kH∗ (R+1)→H(R+1) .
+
+
+
+Remark 2.13 (The rationale behind writing the Helmholtz equation as (1.2) and work-
+ing in the weighted norms (1.8)) When using these norms,
+    (i) the solution operator has the nice property that its k-dependence is the same regardless of
+the spaces it is considered on (by Lemma 2.11 and Theorem 2.12), and
+    (ii) with the Helmholtz equation written as (1.2), the continuity constants of the resulting
+sesquilinear form a0 (2.7) and also the perturbation ap (2.8) are then independent of k (Parts
+(i) and (ii) of Lemma 2.5).
+                                              usually writes the Helmholtz equation as ∇ · (A∇u) +
+    In the numerical-analysis literature, one q
+k 2 nu = −f and uses the weighted H 1 norm         k∇vk2L2 + k 2 kvk2L2 . In this norm, the k-dependence
+of the solution operator as a map from L2 → L2 and as a map from L2 → H 1 is different, i.e.,
+we lose the desirable property (i) above. One could still work in the weighted norms (1.8), and
+write the Helmholtz equation as ∇ · (A∇u) + k 2 nu = −f , however, the continuity constant of the
+sesquilinear form a is then proportional to k, i.e., we lose the desirable property (ii) above.
+
+
+3     Proof of Theorem 1.1
+Proof of Part (i). By definition
+                                                                       
+                    A(k, y) = A0 (k) + Ap (k, y) = I + Ap (k, y)A−1
+                                                                 0  (k)   A0 (k)                   (3.1)
+
+so that, at least formally,
+                                                                        −1
+                              A−1 (k, y) = A−1
+                                            0  (k)  I + Ap (k, y)A−1
+                                                                  0  (k)     .                     (3.2)
+
+Since A0 : H → H∗ is invertible by Theorem 2.10, to show that A : H → H∗ is invertible, it
+is sufficient to show that I + Ap (k, y)A−1                            ∗
+                                          0 (k) is invertible on H , and by Neumann series it is
+sufficient to show that kAp (k, y)A−1
+                                    0 (k)k ∗
+                                          H →H   ∗ < 1.
+    By Theorem 2.10 and Corollary 2.6, Ap (k, y)A−1            ∗       ∗
+                                                    0 (k) : H → H is bounded, and by the second
+bound in (2.10)
+                                        n                                      o
+         Ap (k, y)A−1
+                   0  (k)  ∗
+                          H →H  ∗ ≤ max   kA p (y)k ∞
+                                                   L (ΩR ) , kn p (y)k  ∞
+                                                                       L (ΩR )   A−1
+                                                                                  0 (k) H∗ →H .
+
+The condition (1.11) therefore implies that kAp (k, y)A−1                                  −1
+                                                       0 (k)kH→H∗ ≤ 1/2; thus I +Ap (k, y)A0 (k)
+is invertible with
+                                (I + Ap (k, y)A−1
+                                               0 (k))
+                                                      −1
+                                                          H∗ →H∗
+                                                                 ≤ 2,
+and the bound (1.12) on kA−1 (k)kH∗ →H follow from (3.2).
+    The bound (2.10) and the assumptions that the maps y 7→ Ap (·, y) and y 7→ np (·, y) are
+holomorphic for y ∈ Y0 imply Ap (k, y) : H → H∗ is holomorphic for y ∈ Y0 . Thus Ap (k, y)A−10 (k)
+is a holomorphic family in y of bounded operators on H∗ for y ∈ Y0 . The claim that A−1 (k, y) is
+holomorphic as a function of y for y ∈ Y1 (k) then follows by Neumann series, since the Neumann
+series converges uniformly if (1.11) holds, and a uniformly-converging sum of holomorphic functions
+is holomorphic.
+
+Proof of Part (ii). By Theorem 2.12, the assumptions that Ω− is C 1,1 and A0 ∈ W 1,∞ (ΩR , Rd ×Rd )
+implies that A−1        2     2
+               0 (k) : L → Hk (ΩR ) ∩ H. The proof is then essentially identical to that above once
+we have shown that
+    Ap (k, y)A−1
+              0 (k) L2 (Ω )→L2 (Ω )
+                         R          R
+
+
+
+
+                                                    14
+                             n                                         o
+                        ≤ max C kAp (y)kW 1,∞ (ΩR ) , knp (y)kL∞ (ΩR )   A−1
+                                                                          0 (k) L2 (Ω )→H 2 (Ω )∩H .
+                                                                                            R    k   R
+
+
+To prove this inequality, by (2.9), it is sufficient to show that
+
+    |hAp (k, y)A−1                                    −1
+                0 (k)f, viL2 (ΩR )×L2 (ΩR ) | = |ap (A0 f, v)|
+             n                                         o
+     ≤ max C kAp (y)kW 1,∞ (ΩR ) , knp (y)kL∞ (ΩR )      A−10  L2 (Ω )→H 2 (Ω )∩H
+                                                                                  kf kL2 (ΩR ) kvkL2 (ΩR )
+                                                                    R     k   R
+
+                                                                                                         (3.3)
+
+for all v in a dense subset of L2 (ΩR ). When Ap ∈ W 1,∞ (ΩR , Rd ×Rd ) = C 0,1 (ΩR , Rd ×Rd ) (by, e.g.,
+[25, §4.2.3, Theorem 5]), u ∈ H 2 (ΩR ), and v ∈ Ccomp
+                                                     ∞
+                                                          (ΩR ), by using integration by parts/Green’s
+identity (see [56, Lemma 4.1]) in the definition of Ap (2.8), we have
+                                            Z                            
+                              ap (u, v) = −     k −2 v∇ · (Ap ∇u) + np uv ,
+                                              ΩR
+
+where we have used that supp v b ΩR so that there are no integrals on ∂BR or ∂Ω− . Therefore,
+given k0 > 0, there exists C > 0 such that, for all f ∈ L2 (ΩR ) and k ≥ k0 for all v ∈ Ccomp
+                                                                                         ∞
+                                                                                              (ΩR ),
+                             n                                         o
+    |ap (A−1
+          0  (k)f, v)| ≤ max  C kAp (y)kW 1,∞ (ΩR ) , kn p (y)k ∞
+                                                               L (ΩR )   A−1
+                                                                          0 (k)f H 2 (Ω ) kvkL2 (ΩR ) ,
+                                                                                        k   R
+
+
+which implies (3.3) and the proof is complete.
+
+
+4      Proofs of Theorem 1.4 and Corollary 1.5
+Proof of Theorem 1.4. Solving the PDEs in (1.16) and imposing the boundary condition at x = 0
+and the outgoing condition, we obtain that
+                           p           
+              u(x) = A sin kx 1/2 − y , 0 ≤ x ≤ 1,       u(x) = Beikx , x > 1.
+
+For this to be a weak solution of P u = 0, we require that both u and ∂x be continuous at x = 1
+(see, e.g., [56, Lemma 4.19]), and this leads to the condition that
+                                          r       !      r
+                                             1              1
+                                   tan k       − y = −i       − y.                         (4.1)
+                                             2              2
+
+Let ω(y, k) ∈ C (with y ∈ C) be such that
+                                  r
+                                    1        1
+                                      − y = √ − k −1 ω(y, k);
+                                    2         2
+
+observe that, as k → ∞, y = O(k −1 ) iff ω = O(1). The equation (4.1) then becomes
+                                                                  
+                              k                       1     −1
+                        tan   √   − ω(y, k) = −i     √   − k ω(y, k) ,
+                                2                      2
+and simplifies further to                                           
+                                                        1   −1
+                                  tan ω(y, k) = i       √ − k ω(y, k) ,                                  (4.2)
+                                                          2
+with k as in (1.18). When k −1 = 0, (4.2) has a solution ω = ω ∗ ≈ 0.88i(1 + z)−1 . By the inverse
+function theorem, for k sufficiently large (i.e., for m in (1.18) sufficiently large), (4.2) has a solution
+ω(y, k) contained in k-independent neighbourhood of ω ∗ . Moving back from the ω(y, k) variable
+to the y variable, we see that there exist C1 , C2 > 0, independent of k, such that (1.16) has a
+non-zero solution for y satisfying (1.19) and k sufficiently large.
+
+Proof of Corollary 1.5. We show that
+
+
+                                                     15
+   (i) A−1 (k, y) : L2 ([0, 2]) → L2 ([0, 2]) is meromorphic for y ∈ C, and
+   (ii) if there exists a non-zero u ∈ H such that A(k, y0 )u = 0, then the map y 7→ A−1 (k, y) has
+a pole at y = y0 .
+   (As noted in §1.4, the proof of (i) is essentially contained in [31, Lemma 1.12], but since the
+proof is relatively short, we include it for completeness here.)
+   After having shown (i) and (ii), the result of Corollary 1.5 follows by noting that Theorem 1.1
+shows that if k satisfies (1.18) then there exists u ∈ H such that, when y = y0 , a(u, v) = 0 for all
+v ∈ H, and thus A(k, y0 )u = 0 by (2.9).
+   For (i), by (3.1), it is sufficient to show that
+                                    −1
+              I + Ap (k, y)A−1 0 (k)     : L2 ([0, 2]) → L2 ([0, 2]) is meromorphic for y ∈ C. (4.3)
+Since Ap (k, y) is holomorphic for y ∈ C, the analytic Fredholm theorem (see, e.g., [67, Theorem
+VI:14], [22, Theorem C.8]) implies that (4.3) holds if
+    (a) Ap (k, y)A−1           2             2                                            −1
+                    0 (k) : L ([0, 2]) → L ([0, 2]) is compact (and thus I + Ap (k, y)A0 (k) is Fred-
+holm) and
+    (b) there exists y0 ∈ C such that (I + Ap (k, y)A−1    0 (k))
+                                                                  −1
+                                                                     exists.
+    The condition in (b) holds with y0 = 0, since Ap (k, 0) = 0. The condition in (a) follows since
+Ap (k, y) : L2 ([0, 2]) → L2 ([0, 2]), A−1          2                                         2
+                                           0 (k) : L ([0, 2]) → H, and the injection H → L ([0, 2]) is
+compact by the Rellich–Kondrachov theorem; see, e.g., [56, Theorem 3.27].
+    For (ii), by (3.2), it is sufficient to show that (I + Ap (k, y0 )A−1
+                                                                       0 (k)) has a non-empty nullspace.
+By assumption A(k, y0 )u = 0 for u 6= 0; thus (I + Ap (k, y0 )A−1      0 (k))e
+                                                                             u = 0 by (3.1), where u
+                                                                                                   e :=
+A0 (k)u 6= 0 (since A0 (k) is invertible).
+
+
+5    How Lemma 1.9 and Theorem 1.11 follow from the results
+     of [31]
+The idea behind the results of [31] is the following.
+    Recall that resonances are poles of the meromorphic continuation of the Helmholtz solution
+operator as a function of k from Im k ≥ 0 to Im k < 0; see [22, Theorem 4.4 and Definition 4.6].
+There has been a large amount of research showing that existence of quasimodes (in the sense
+of Definition 1.10) with super-algebraically-small quality implies existence of resonances super-
+algebraically close to Im k = 0, and vice versa; see [77, 73, 74] (following [75, 76]) and [22, Theorem
+7.6].
+    The paper [31] investigates eigenvalues of the truncated Helmholtz solution operator for the
+exterior Dirichlet problem, where µ ∈ C is an eigenvalue of the truncated exterior Dirichlet problem
+at wavenumber k > 0, with corresponding eigenfunction u ∈ H 1 (ΩR ) with γu = 0 on ∂Ω− , if
+                   (−k −2 ∆ − 1)u = µu on ΩR        and    ∂ν u = DtNk γu on ∂BR
+(where DtNk is defined in §2.2); see [31, Definition 1.1].
+   These eigenvalues are therefore poles in y of the solution operator of the problem
+     (−k −2 ∆ − 1 − y)u = f on ΩR ,      γu = 0 on ∂Ω− , and ∂ν u = DtNk γu on ∂BR .              (5.1)
+In the notation of §1.3 with A ≡ I, n0 ≡ 1, and np (x, y) := y 1ΩR (x), these are then poles of
+y 7→ A−1 (k, y).
+    The paper [31] repeats the “quasimode-to-resonances” arguments of [77, 73, 74] for the solution
+operator of (5.1) thought of as a function of y, rather than k; see the overview discussion in [31,
+§1.5]. In particular, meromorphy of the solution operator of (5.1) as a function of y, i.e., Lemma
+1.9, in proved in [31, Lemma 1.12], with the “quasimodes to eigenvalues” (i.e., “quasimodes to
+poles in y”) result of Theorem 1.11 proved in [31, Theorems 1.5 and 2.2].
+    While [31] is concerned with the eigenvalues of the constant-coefficient Helmholtz equation
+outside a Dirichlet obstacle Ω− , we expect the arguments to carry over to (1.2) with Ω− = ∅ and
+smooth A0 and n0 supporting quasimodes with superalgebraically-small quality. Indeed, the key
+result to prove is the bound in [31, Lemma 1.14] on the solution operator away from the poles in
+y, and the proof of this in the boundaryless case should be easier than the proof with boundary in
+[31, §3].
+
+
+                                                  16
+Acknowledgements
+Both authors thank the anonymous referees for their constructive comments on a previous version
+of the paper. EAS thanks Christoph Schwab (ETH Zürich) for useful discussions on parametric
+holomorphy in UQ. EAS was supported by EPSRC grant EP/1025995/1. JW was partially sup-
+ported by Simons Foundation grant 631302, NSF grant DMS–2054424, and a Simons Fellowship.
+
+
+References
+ [1] R. Aylwin, C. Jerez-Hanckes, C. Schwab, and J. Zech. Domain uncertainty quantification in computational
+     electromagnetics. SIAM/ASA Journal on Uncertainty Quantification, 8(1):301–341, 2020.
+ [2] J. M. Ball, Y. Capdeboscq, and B. Tsering-Xiao. On uniqueness for time harmonic anisotropic Maxwell’s
+     equations with piecewise regular coefficients. Mathematical Models and Methods in Applied Sciences,
+     22(11):1250036, 2012.
+ [3] M. Bellassoued. Carleman estimates and distribution of resonances for the transparent obstacle and application
+     to the stabilization. Asymptotic Analysis, 35(3, 4):257–279, 2003.
+ [4] M. V. Berry. Semiclassically weak reflections above analytic and nonanalytic potential barriers. J. Phys. A,
+     15(12):3693–3704, 1982.
+ [5] T. Betcke, S. N. Chandler-Wilde, I. G. Graham, S. Langdon, and M. Lindner. Condition number estimates
+     for combined potential boundary integral operators in acoustics and their boundary element discretisation.
+     Numer. Methods Partial Differential Eq., 27(1):31–69, 2011.
+ [6] F. Bonizzoni, F. Nobile, I. Perugia, and D. Pradovera. Least-Squares Padé approximation of parametric and
+     stochastic Helmholtz maps. Advances in Computational Mathematics, 46(3):1–28, 2020.
+ [7] N. Burq. Décroissance des ondes absence de de l’énergie locale de l’équation pour le problème extérieur et
+     absence de resonance au voisinage du réel. Acta Math., 180:1–29, 1998.
+ [8] F. Cardoso and G. Popov. Quasimodes with exponentially small errors associated with elliptic periodic rays.
+     Asymptotic Analysis, 30(3, 4):217–247, 2002.
+ [9] F. Cardoso, G. Popov, and G. Vodev. Distribution of resonances and local energy decay in the transmission
+     problem II. Mathematical Research Letters, 6:377–396, 1999.
+[10] J. E. Castrillon-Candas, F. Nobile, and R. R. Tempone. Analytic regularity and collocation approximation for
+     elliptic PDEs with random domain deformations. Computers & Mathematics with Applications, 71(6):1173–
+     1197, 2016.
+[11] S. N. Chandler-Wilde and P. Monk. Wave-number-explicit bounds in time-harmonic scattering. SIAM J. Math.
+     Anal., 39(5):1428–1455, 2008.
+[12] T. Chaumont Frelet. Approximation par éléments finis de problèmes d’Helmholtz pour la propagation d’ondes
+     sismiques. PhD thesis, Rouen, INSA, 2015.
+[13] T. Chaumont-Frelet. On high order methods for the heterogeneous Helmholtz equation. Computers & Math-
+     ematics with Applications, 72(9):2203–2225, 2016.
+[14] A. Chkifa, A. Cohen, and C. Schwab. Breaking the curse of dimensionality in sparse polynomial approximation
+     of parametric PDEs. Journal de Mathématiques Pures et Appliquées, 103(2):400–428, 2015.
+[15] A. Cohen, R. DeVore, and C. Schwab. Convergence rates of best N -term Galerkin approximations for a class
+     of elliptic sPDEs. Foundations of Computational Mathematics, 10(6):615–646, 2010.
+[16] A. Cohen, R. Devore, and C. Schwab. Analytic regularity and polynomial approximation of parametric and
+     stochastic elliptic PDE’s. Analysis and Applications, 9(01):11–47, 2011.
+[17] D. Colton and R. Kress. Integral Equation Methods in Scattering Theory. Wiley, New York, 1983.
+[18] K. Datchev and N. Malawo. Semiclassical resonance asymptotics for the delta potential on the half line. arXiv
+     preprint arXiv:2104.13356, 2021.
+[19] J. Dick, R. N. Gantner, Q. T. Le Gia, and Ch. Schwab. Multilevel higher-order quasi-Monte Carlo Bayesian
+     estimation. Mathematical Models and Methods in Applied Sciences, 27(05):953–995, 2017.
+[20] J. Dick, F. Y. Kuo, Q. T. Le Gia, D. Nuyens, and C. Schwab. Higher order QMC Petrov–Galerkin discretization
+     for affine parametric operator equations with random field inputs. SIAM Journal on Numerical Analysis,
+     52(6):2676–2702, 2014.
+[21] J. Dick, F. Y. Kuo, Q. T. Le Gia, and C. Schwab. Multilevel higher order QMC Petrov–Galerkin discretization
+     for affine parametric operator equations. SIAM Journal on Numerical Analysis, 54(4):2541–2568, 2016.
+[22] S. Dyatlov and M. Zworski. Mathematical theory of scattering resonances, volume 200 of Graduate Studies in
+     Mathematics. American Mathematical Society, 2019.
+[23] P. Escapil-Inchauspé and C. Jerez-Hanckes. Helmholtz scattering by random domains: first-order sparse bound-
+     ary element approximation. SIAM Journal on Scientific Computing, 42(5):A2561–A2592, 2020.
+[24] L. C. Evans. Partial differential equations. American Mathematical Society Providence, RI, 1998.
+
+
+                                                        17
+[25] L. C. Evans and R. F. Gariepy. Measure theory and fine properties of functions. CRC, 1992.
+[26] X. Feng, J. Lin, and C. Lorton. An efficient numerical method for acoustic wave scattering in random media.
+     SIAM/ASA Journal on Uncertainty Quantification, 3(1):790–822, 2015.
+[27] X. Feng, J. Lin, and C. Lorton. A Multi-modes Monte Carlo Interior Penalty Discontinuous Galerkin Method
+     for the Time-Harmonic Maxwell’s Equations with Random Coefficients. Journal of Scientific Computing,
+     80(3):1498–1528, 2019.
+[28] J. Galkowski. A quantitative Vainberg method for black box scattering. Comm. Math. Phys., 349(2):527–549,
+     2017.
+[29] J. Galkowski, D. Lafontaine, and E. A. Spence. Local absorbing boundary conditions on fixed domains give
+     order-one errors for high-frequency waves. arXiv preprint 2101.02154, 2021.
+[30] J. Galkowski, D. Lafontaine, and E. A. Spence. Perfectly-matched-layer truncation is exponentially accurate
+     at high frequency. arXiv preprint 2105.07737, 2021.
+[31] J. Galkowski, P. Marchand, and E. A. Spence. Eigenvalues of the truncated Helmholtz solution operator under
+     strong trapping. SIAM Journal on Mathematical Analysis, 53(6):6724–6770, 2021.
+[32] J. Galkowski and H. F. Smith. Restriction bounds for the free resolvent and resonances in lossy scattering. Int.
+     Math. Res. Not. IMRN, (16):7473–7509, 2015.
+[33] J. Galkowski, E. A. Spence, and J. Wunsch. Optimal constants in nontrapping resolvent estimates. Pure and
+     Applied Analysis, 2(1):157–202, 2020.
+[34] M. J. Gander, I. G. Graham, and E. A. Spence. Applying GMRES to the Helmholtz equation with shifted
+     Laplacian preconditioning: What is the largest shift for which wavenumber-independent convergence is guar-
+     anteed? Numer. Math., 131(3):567–614, 2015.
+[35] M. Ganesh, F. Y. Kuo, and I. H. Sloan. Quasi-Monte Carlo finite element analysis for wave propagation in
+     heterogeneous random media. SIAM/ASA Journal on Uncertainty Quantification, 9(1):106–134, 2021.
+[36] M. Ganesh and C. Morgenstern. A sign-definite preconditioned high-order FEM. Part 1: Formulation and
+     simulation for bounded homogeneous media wave propagation. SIAM J. Sci. Comp., 39(5):S563–S586, 2017.
+[37] M. Ganesh and C. Morgenstern. A coercive heterogeneous media Helmholtz model: formulation, wavenumber-
+     explicit analysis, and preconditioned high-order FEM. Numerical Algorithms, 83:1441–1487, 2020.
+[38] I. G. Graham, O. R. Pembery, and E. A. Spence. The Helmholtz equation in heterogeneous media: a priori
+     bounds, well-posedness, and resonances. Journal of Differential Equations, 266(6):2869–2923, 2019.
+[39] I. G. Graham, O. R. Pembery, and E. A. Spence. Analysis of a Helmholtz preconditioning problem motivated
+     by uncertainty quantification. Advances in Computational Mathematics, 47(5):1–39, 2021.
+[40] I. G. Graham and S. A. Sauter. Stability and finite element error analysis for the Helmholtz equation with
+     variable coefficients. Math. Comp., 89(321):105–138, 2020.
+[41] H. Harbrecht, M. Peters, and M. Siebenmorgen. Analysis of the domain mapping method for elliptic diffusion
+     problems on random domains. Numerische Mathematik, 134(4):823–856, 2016.
+[42] M. Hervé. Analyticity in infinite-dimensional spaces, volume 10 of de Gruyter Studies in Mathematics. de
+     Gruyter, 1989.
+[43] L. Hillairet and J. Wunsch. On resonances generated by conic diffraction. Ann. Inst. Fourier (Grenoble),
+     70(4):1715–1752, 2020.
+[44] R. Hiptmair, L. Scarabosio, C. Schillings, and C. Schwab. Large deformation shape uncertainty quantification
+     in acoustic scattering. Adv. Comput. Math., 44(5):1475–1518, 2018.
+[45] R. Hiptmair, C. Schwab, and E.A. Spence. Frequency-explicit shape uncertainty quantification for acoustic
+     scattering. in preparation, 2022.
+[46] C. Jerez-Hanckes and C. Schwab. Electromagnetic wave scattering by random surfaces: uncertainty quantifi-
+     cation via sparse tensor boundary elements. IMA Journal of Numerical Analysis, 37(3):1175–1210, 2017.
+[47] C. Jerez-Hanckes, C. Schwab, and J. Zech. Electromagnetic wave scattering by random surfaces: Shape
+     holomorphy. Mathematical Models and Methods in Applied Sciences, 27(12):2229–2259, 2017.
+[48] D. Jerison and C. E. Kenig. Unique continuation and absence of positive eigenvalues for schrodinger operators.
+     Annals of Mathematics, 121(3):463–488, 1985.
+[49] A. Kirsch and F. Hettlich. Mathematical theory of time-harmonic Maxwell’s equations. Springer, 2015.
+[50] A. Kunoth and C. Schwab. Analytic regularity and GPC approximation for control problems constrained by
+     linear parametric elliptic and parabolic PDEs. SIAM Journal on Control and Optimization, 51(3):2442–2471,
+     2013.
+[51] F. Y. Kuo and D. Nuyens. Application of quasi-Monte Carlo methods to elliptic PDEs with random diffusion
+     coefficients: a survey of analysis and implementation. Foundations of Computational Mathematics, 16(6):1631–
+     1696, 2016.
+[52] D. Lafontaine, E. A. Spence, and J. Wunsch. For most frequencies, strong trapping has a weak effect in
+     frequency-domain scattering. Communications on Pure and Applied Mathematics, 74(10):2025–2063, 2021.
+[53] D. Lafontaine, E. A. Spence, and J. Wunsch. A sharp relative-error bound for the Helmholtz h-FEM at high
+     frequency. Numerische Mathematik, 150:137–178, 2022.
+
+
+                                                         18
+[54] H. Liu, L. Rondi, and J. Xiao. Mosco convergence for H(curl) spaces, higher integrability for Maxwell’s
+     equations, and stability in direct and inverse EM scattering problems. J. Eur. Math. Soc. (JEMS), 21(10):2945–
+     2993, 2019.
+[55] M. Longo, S. Mishra, T. K. Rusch, and C. Schwab. Higher-order Quasi-Monte Carlo training of deep neural
+     networks. SIAM Journal on Scientific Computing, 43(6):A3938–A3966, 2021.
+[56] W. McLean. Strongly elliptic systems and boundary integral equations. Cambridge University Press, 2000.
+[57] J. M. Melenk and S. Sauter. Convergence analysis for finite element discretizations of the Helmholtz equation
+     with Dirichlet-to-Neumann boundary conditions. Math. Comp, 79(272):1871–1914, 2010.
+[58] R. B. Melrose and J. Sjöstrand. Singularities of boundary value problems. II. Communications on Pure and
+     Applied Mathematics, 35(2):129–168, 1982.
+[59] A. Moiola and E. A. Spence. Is the Helmholtz equation really sign-indefinite? SIAM Review, 56(2):274–312,
+     2014.
+[60] A. Moiola and E. A. Spence. Acoustic transmission problems: wavenumber-explicit bounds and resonance-free
+     regions. Mathematical Models & Methods in Applied Sciences, 29(2):317–354, 2019.
+[61] J. Mujica. Complex analysis in Banach spaces. Courier Corporation, 2010.
+[62] J. C. Nédélec. Acoustic and electromagnetic equations: integral representations for harmonic problems.
+     Springer Verlag, 2001.
+[63] J.A.A. Opschoor, C. Schwab, and J. Zech. Exponential ReLU DNN expression of holomorphic maps in high
+     dimension. Constructive Approximation, pages 1–46, 2021.
+[64] O. R. Pembery and E. A. Spence. The Helmholtz equation in random media: well-posedness and a priori
+     bounds. SIAM/ASA Journal on Uncertainty Quantification, 8(1):58–87, 2020.
+[65] G. Popov and G. Vodev. Resonances near the real axis for transparent obstacles. Communications in Mathe-
+     matical Physics, 207(2):411–438, 1999.
+[66] J. V. Ralston. Trapped rays in spherically symmetric media and poles of the scattering matrix. Communications
+     on Pure and Applied Mathematics, 24(4):571–582, 1971.
+[67] M. Reed and B. Simon. Methods of Modern Mathematical Physics Volume 1: Functional analysis. New
+     York-London: Academic Press, Inc, 1972.
+[68] T. Regge. Analytic properties of the scattering matrix. Nuovo Cimento (10), 8:671–679, 1958.
+[69] S. A. Sauter and C. Schwab. Boundary Element Methods. Springer-Verlag, Berlin, 2011.
+[70] C. Schwab. QMC Galerkin discretization of parametric operator equations. In Monte Carlo and Quasi-Monte
+     Carlo Methods 2012, pages 613–629. Springer, 2013.
+[71] C. Schwab and J. Zech. Deep learning in high dimension: Neural network expression rates for generalized
+     polynomial chaos expansions in UQ. Analysis and Applications, 17(01):19–55, 2019.
+[72] E. A. Spence. Wavenumber-explicit bounds in time-harmonic acoustic scattering. SIAM Journal on Mathe-
+     matical Analysis, 46(4):2987–3024, 2014.
+[73] P. Stefanov. Quasimodes and resonances: sharp lower bounds. Duke mathematical journal, 99(1):75–92, 1999.
+[74] P. Stefanov. Resonances near the real axis imply existence of quasimodes. Comptes Rendus de l’Académie des
+     Sciences-Series I-Mathematics, 330(2):105–108, 2000.
+[75] P. Stefanov and G. Vodev. Distribution of resonances for the neumann problem in linear elasticity outside a
+     strictly convex body. Duke Mathematical Journal, 78(3):677–714, 1995.
+[76] P. Stefanov and G. Vodev. Neumann resonances in linear elasticity for an arbitrary body. Communications in
+     mathematical physics, 176(3):645–659, 1996.
+[77] S. H. Tang and M. Zworski. From quasimodes to resonances. Mathematical Research Letters, 5:261–272, 1998.
+[78] B. R. Vainberg. On the short wave asymptotic behaviour of solutions of stationary problems and the asymptotic
+     behaviour as t → ∞ of solutions of non-stationary problems. Russian Mathematical Surveys, 30(2):1–58, 1975.
+[79] G. Vodev. On the exponential bound of the cutoff resolvent. Serdica Mathematical Journal, 26(1):49p–58p,
+     2000.
+[80] T. H. Wolff. A property of measures in RN and an application to unique continuation. Geometric & Functional
+     Analysis, 2(2):225–284, 1992.
+[81] J. Zech, D. Dũng, and C. Schwab. Multilevel approximation of parametric and stochastic PDEs. Mathematical
+     Models and Methods in Applied Sciences, 29(09):1753–1817, 2019.
+[82] J. Zech and C. Schwab. Convergence rates of high dimensional Smolyak quadrature. ESAIM: Mathematical
+     Modelling and Numerical Analysis, 54(4):1259–1307, 2020.
+[83] M. Zworski. Distribution of poles for scattering on the real line. J. Funct. Anal., 73(2):277–296, 1987.
+
+
+
+
+                                                        19
+

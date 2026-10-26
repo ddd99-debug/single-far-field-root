@@ -1,0 +1,9 @@
+# Coordinator diagnostic during author job1 — not a reviewed theorem
+
+The useful distinction is positive but arbitrarily small progress versus a nonzero block progress budget. In the proposed homogeneous variables, if normalized prices are temporarily fixed and a fixed tau is desired, delta=sqrt(e tau N). The three displayed normalized error terms scale as C_leak N^(1/2-L)/(sqrt(e tau)), C_osc/N and C_nl sqrt(e tau)N^(13/2). A C^m leading cost scales as A_h,m sqrt(e tau)N^(m+1/2). Thus fixed tau produces both a frequency lower bound from leakage and upper bounds from nonlinear and geometric allowances. Merely taking N large cannot pay all of them.
+
+For frozen constants a large integration-by-parts order L can improve the residual exponent of a hypothetical small-e window, but its full kernel/amplitude derivatives and constants are not free. The actual starting e is the W2 finite endpoint's residual, not an adjustable asymptotic parameter. No conclusion that its window is empty follows from not proving these inequalities.
+
+The old X-control proof approximates an outgoing target in X using a stronger Y+ target norm. If endpoint errors satisfy only X-relative accuracy, a bounded absolute Y+ norm gives at best L=O(1/e); it does not give bounded normalized control price. A stronger observation-space scheme may improve the normalized recurrence, but must rebuild the source sphere, adjoint incoming inverse, separating collars and optical correction. It cannot import an X result as a relative Y+ estimate. Shrinking observation separations also changes propagation steps/exponents and trace constants, so is not automatically a cure.
+
+This diagnostic does not prove an actual obstruction, a halving block, or an exact endpoint. It identifies what the finite author candidate and subsequent independent reviewer must make explicit. No historical evidence is revised.

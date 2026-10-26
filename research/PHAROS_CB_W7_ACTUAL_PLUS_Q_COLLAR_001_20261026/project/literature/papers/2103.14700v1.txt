@@ -1,0 +1,1650 @@
+                                             QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS
+                                                 WITH APPLICATIONS TO FAST DIRECT SOLVERS FOR PDES
+
+                                                                 THOMAS BECK, YAIZA CANZANI, AND JEREMY L. MARZUOLA
+arXiv:2103.14700v1 [math.AP] 26 Mar 2021
+
+
+
+
+                                                   Abstract. We prove quantitative norm bounds for a family of operators involving impedance bound-
+                                                   ary conditions on convex, polygonal domains. A robust numerical construction of Helmholtz scat-
+                                                   tering solutions in variable media via the Dirichlet-to-Neumann operator involves a decomposition of
+                                                   the domain into a sequence of rectangles of varying scales and constructing impedance-to-impedance
+                                                   boundary operators on each subdomain. Our estimates in particular ensure the invertibility, with
+                                                   quantitative bounds in the frequency, of the merge operators required to reconstruct the original
+                                                   Dirichlet-to-Neumann operator in terms of these impedance-to-impedance operators of the sub-
+                                                   domains. A key step in our proof is to obtain Neumann and Dirichlet boundary trace estimates
+                                                   on solutions of the impedance problem, which are of independent interest. In addition to the vari-
+                                                   able media setting, we also construct bounds for similar merge operators in the obstacle scattering
+                                                   problem.
+
+                                                                        1. Introduction and statement of results
+                                               In this article we prove norm bounds for a family of elliptic operators in convex, polygonal domains
+                                           with impedance boundary conditions. Our framework is motivated by the recent need for studying
+                                           the effect of impedance boundary conditions in implementations of numerical methods that compute
+                                           the Dirichlet-to-Neumann map for Schrödinger operators on planar domains. The computation of the
+                                           Dirichlet-to-Neumann map is an important problem in the study of elliptic boundary value problems,
+                                           with applications in imaging ([Nac96, FMP09, WB10, FSU19], [WdHX11]), computation of high energy
+                                           eigenvalues ([BH14]), boundary trace estimates ([HT15, BHT18]), and in scattering theory for solutions
+                                           to the Helmholtz equation ([GBM15, PTB17, GPS19]).
+                                               Constructing numerical methods that solve elliptic problems with impedance boundary conditions
+                                           on planar domains is a fundamental problem in numerical analysis. For instance, they arise when
+                                           computing single frequency scattering solutions of the Helmholtz equation. There are a large number
+                                           of methods that treat the latter problem, see for instance the classical results [DT83, KM90, KM94,
+                                           Mel95, MW99], as well as the more recent results [BB10, BSW16, BHT18, PTB17, FHT20, MMPR20].
+                                           The recent book [Mar19] contains a very thorough overview of the subject. The approach to solving
+                                           elliptic boundary value and scattering problems using Impedance-to-Impedance operators has become
+                                           known as the hierarchical Poincare-Steklov method.
+                                               One robust approach for numerically constructing scattering solutions via the Dirichlet-to-Neumann
+                                           (DtN) map is a divide and conquer approach, which involves domain decomposition through splitting
+                                           the domain into smaller more manageable sub-domains. One of the first results that used impedance
+                                           boundary conditions in these methods was [BD97]. Impedance boundary conditions arise both in
+                                           classical domain domain decomposition methods, where an elliptic boundary problem is solved as a
+                                           standard linear system, as well as in the building of direct solvers as in [GBM15, PTB17], where an ap-
+                                           proximate inverse is constructed. The key feature of these numerical constructions of the DtN operator
+                                           is the decomposition of the large rectangular domain containing the scatterers into small polygonal
+                                           components. Computing the DtN operator of each small component is ill-conditioned numerically, due
+                                           to the possibility of hitting a resonance of the DtN operator. Therefore, one instead imposes impedance
+                                           boundary conditions on each sub-domain and computes the resulting impedance-to-impedance oper-
+                                           ators (see Definition 1.1 for the precise definition of these operators). Working with these operators
+
+                                             Date: March 30, 2021.
+                                                                                                    1
+2                              T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+
+removes the possibility of artificially introducing a resonance to the problem. These domains are then
+merged back together through a canonical process to recover the impedance-to-impedance and DtN
+operators of the original domain. We describe this process in Section 1.1.
+   A version of the divide and conquer approach described above referred to as the hierarchical
+Poincare-Steklov method was implemented very successfully in the work of Gillman-Barnett-Martinsson
+[GBM15], where the authors study a single frequency Helmholtz scattering problem in the presence of
+an inhomogeneous medium. Using a spectral discretization on a Chebyshev grid, one can thus solve
+the elliptic problem on each sub-domain to high accuracy. The merge process is done on a sequence of
+rectangles of varying scales in order to reconstruct the exterior DtN operator (see [GBM15, Figure 2]).
+A similar merge procedure using domain decomposition with impedance boundary conditions has also
+been applied in obstacle scattering problems, with multiple disjoint scatterers, see [PTB17]. A similar
+approach was developed in [GM14] using DtN maps instead of Impedance-to-Impedance maps.
+   The procedure given in [GBM15] requires the invertibility of a merge operator, derived from equa-
+tions (2.15) and (2.16) of Section 2.4 of that paper, coming from impedance-to-impedance operators
+on adjacent domains. The invertibility of this operator is assumed in [GBM15], and holds for all of
+their numerical computations. As a consequence of our main theorems, we prove that this operator is
+indeed invertible and establish frequency dependent estimates on its inverse.
+   Impedance boundary conditions and impedance-to-impedance operators have also been used in
+many other numerical schemes. For example, when computing scattering solutions of the Helmholtz
+equation in variable media, an important model problem is to replace the outgoing Sommerfeld ra-
+diation condition satisfied by the scattering field by an impedance boundary condition. In this case,
+impedance boundary conditions are used as first order absorbing boundary conditions and were pro-
+posed in [EM77b, EM77a, EM79, BGT82]. Estimates on such models have been derived recently in
+[GPS19], as well as in [GLS21] in the high frequency limit. The key feature of this model is that this
+boundary condition is imposed on the boundary of a large rectangular domain outside of which the
+wave speed is constant, and allows for a numerical study of the problem. Impedance-to-impedance
+operators have also been used in [JLF06] when calculating periodic wave-guides with perturbations
+and in [FKS15] for computing modes in photonic crystal wave-guides.
+1.1. Set-up of the problem and statement of results. We study the impedance-to-impedance
+(ItI) operator for a domain Ω ⊂ R2 , defined as follows. Given f ∈ L2 (∂Ω), consider the problem
+                                     (
+                                       ∆u + k 2 V u = 0 in Ω,
+                                                                                                 (1)
+                                       ∂ν u + iku = f     on ∂Ω,
+where ∆ is the negative definite Laplacian, k > 0, and V ∈ L∞ (Ω) is a positive scattering potential.
+Then, under suitable assumptions on the domain Ω and potential V , problem (1) has a unique solution
+u ∈ H 1 (Ω) such that ∂ν u − iku ∂Ω ∈ L2 (∂Ω). Here ν is a unit normal vector to ∂Ω. The ItI operator
+RΩ is then defined by
+                                                          
+                                       RΩ f = ∂ν u − iku       .
+                                                             ∂Ω
+An important feature of the ItI operator is that, unlike the DtN operator, it is a unitary transformation
+and hence numerically very well-conditioned. Our main results concern the case where Ω is the
+rectangle [0, 2] × [0, 1], or the unit squares which are the two halves of this rectangle. We begin with
+the following set-up.
+   Let S = [0, 1] × [0, 1] be the unit square, and V1 , V2 ∈ L∞ (S) be non-negative potentials. Writing
+the right hand edge as A = {1} × [0, 1], and given f ∈ L2 (A), k > 0, suppose that for j = 1, 2, uj solve
+the problem                            
+                                                2
+                                       (∆ + k Vj )uj = 0 in S,
+                                       
+                                         ∂ν uj + ikuj = 0    on ∂S\A,                                 (2)
+                                       
+                                         ∂ν uj + ikuj = f    on A.
+                                       
+Here ν is the outward pointing unit normal to ∂S. We view the potentials V1 , V2 as coming from the
+smooth potential on the rectangle [0, 2] × [0, 1], in the following sense.
+                  QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                                  3
+
+
+Assumption 1 (Vj are non-trapping with respect to (1, 0)). There exist V ∈ C 1 ([0, 2] × [0, 1]) and
+c > 0 such that the potentials V1 , V2 ∈ C 1 (S) defined by
+                             V1 (x, y) = V (x, y),      V2 (x, y) = V (2 − x, y),
+satisfy
+                                     2Vj (x, y) + (x − 1, y)·∇Vj (x, y) ≥ c                              (3)
+for all (x, y) ∈ S, and j = 1, 2.
+   In particular, the condition in (3) ensures that Vj (x, y) ≥ 12 c for all (x, y) ∈ S. Assumption 1 implies
+that both V1 and V2 are non-trapping with respect to the vertex (1, 0) in a way which we will make
+precise in Remark 2.1 below. The problem (2) has a unique solution uj ∈ H 1 (S) (see Proposition 2.1
+in [GBM15]). Under Assumption 1, this solution uj satisfies ∂ν uj A ∈ L2 (A) and an elliptic estimate
+giving L2 -norm bounds on the boundary data (see Proposition 2.1 below). Therefore, we may now
+define the operators Rj on L2 (A):
+Definition 1.1. Let V1 , V2 satisfy Assumption 1, and let k > 0. For j = 1, 2 we define the impedance-
+to-impedance operator Rj on L2 (A) by
+                                                           
+                                       Rj f = ∂ν uj − ikuj    ,                                    (4)
+                                                                  A
+where uj is as in (2).
+   By Assumption 1 on the potentials Vj , the operators Rj satisfy boundedness properties involving
+the following modified versions of the Sobolev H 1 -norm, adapted to the size of the k parameter. For
+functions h ∈ L2 (A) and k > 0 we define the norm
+                                    khkH1 (A) := kkhkL2 (A) + k∂τ hkL2 (A) .                             (5)
+                                         k
+
+Here ∂τ = ∂y is the tangential derivative on A. In addition, we let Hk1 (A) ⊂ L2 (A) be the Sobolev
+space defined using the norm k·kH1 (A) .
+                                  k
+   Our main theorems concern the invertibility of the operator I − R1 R2 on appropriately chosen
+function spaces. When this inverse exists, we denote it by
+                                             W = (I − R1 R2 )−1 .                                        (6)
+  Before stating our estimates on W , we first explain how W appears when constructing the ItI
+operator, RΩ , on Ω = [0, 2] × [0, 1] by a merge procedure involving ItI operators on the two squares.
+Denoting S1 and S2 to be the two square halves of Ω, we consider the two elliptic problems
+                                                         
+                   2                                               2
+          (∆ + k V )vj = 0 in Sj ,
+                                                         (∆ + k V )wj = 0 in Sj ,
+                                                          
+            ∂ν vj + ikvj = 0      on ∂Sj \A,                ∂ν wj + ikwj = g     on ∂Sj \A,
+                                                         
+            ∂ν vj + ikvj = f      on A                      ∂ν wj + ikwj = 0     on A.
+                                                         
+
+for f ∈ L2 (A) and g ∈ L2 (∂Sj \A). We can then define the ItI operators Rj and Qj on L2 (A) and
+L2 (∂Sj \A) respectively by
+                            Rj f = ∂ν vj − ikvj A ,       Qj g = ∂ν wj − ikwj A .
+An illustration of this set-up is given in a simple setting in Figure 1.
+   The operators Rj and Qj are given in terms of the ItI operators RSj of the two unit squares. Note
+that the operators Rj are the same as those in Definition 1.1, which can be seen by transforming the
+square S2 onto S = [0, 1] × [0, 1] via the transformation (x, y) 7→ (2 − x, y). Then, to construct the
+ItI operator, RΩ , of the rectangle Ω in terms of the operators Rj , Qj , there is the following merge
+procedure: Given h ∈ L2 (∂Ω), we define u ∈ H 1 (Ω) to be the solution of
+                                       (
+                                         (∆ + k 2 V )u = 0 in Ω,
+                                         ∂ν u + iku = h      on ∂Ω,
+4                              T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+
+
+                                Ω
+
+
+                                         S1                           S2
+                                                        A
+
+
+
+
+        Figure 1. An example rectangle Ω formed by regions S1 and S2 merged together
+        on edge A. We distinguish between ∂Ω\A and A by using circles and dots respectively.
+
+so that RΩ h = ∂ν u − iku ∂Ω . To recover RΩ h, we set fj = ∂νj u + iku A and gj = ∂νj u − iku A to be
+incoming and outgoing data on the boundary A shared by the two squares Sj . Here νj is the outward
+pointing unit normal to Sj on A, so that ∂ν1 = −∂ν2 = ∂x , and in particular f1 = −g2 , f2 = −g1 .
+Then, to construct RΩ in terms of Rj and Qj , it is necessary to express the data fj on A in terms of
+h. Writing hj = h ∂Ω∩∂S gives the system of equations
+                         j
+
+                                    Q1 h1 + R1 f1 = ∂ν1 u − iku A = g1
+                                                                                                     (7)
+                                    Q2 h2 + R2 f2 = ∂ν2 u − iku A = g2 .
+Using f1 = −g2 , f2 = −g1 , we can rewrite the system in (7) as
+                                        Q1 h1 + R1 f1 = −f2
+                                                                                                     (8)
+                                              Q2 h2 + R2 f2 = −f1 .
+This system is invertible, in that one can write f1 and f2 in terms of h1 and h2 , precisely when the
+operator I − R1 R2 is invertible. In this case, setting W = (I − R1 R2 )−1 as above, the system of
+equations in (8) can be inverted to write f2 as
+                                       f2 = −W Q1 h1 + W R1 Q2 h2 .                                  (9)
+The function f1 can then be recovered from the second equation in (8). Now that f1 and f2 are
+prescribed in terms of h, we can immediately use RS1 applied to h|∂Ω∩∂S1 and f1 on ∂S1 and RS2
+applied to h|∂Ω∩∂S2 and f2 on ∂S2 in order to define RΩ h. This procedure is precisely the merge
+procedure given in [GBM15], where the invertibility of I − R1 R2 is assumed. Our main theorems give
+the existence of W = (I − R1 R2 )−1 , with quantitative bounds in the frequency k, which then allows
+for the full recovery of the RΩ map. In addition, in Section 5 we show that our results also give bounds
+on the operators W Q1 and W R1 Q2 appearing in (9). We hope that our main theorems shed some
+more light into why impedance boundary conditions work so well in classical domain decompositions
+in numerical methods.
+   We now state our main results on the invertibility of I − R1 R2 .
+Theorem 1.1. Let V1 , V2 satisfy Assumption 1, and let k > 0. Then, for R1 , R2 as defined in (4),
+the operator
+                                      I − R1 R2 : L2 (A) → Hk1 (A)
+is a bijection, and the inverse operator, W defined in (6), is bounded.
+  In particular, this theorem allows for RΩ to be recovered from the ItI operators of S1 and S2 . Next,
+we obtain explicit estimates on the operator norm of W under control on the difference kV2 − V1 kL∞ (S) .
+Theorem 1.2. Let V1 , V2 satisfy Assumption 1 and let δ > 0. Then, there exist ǫδ > 0 and Cδ > 0
+such that the following holds. Given k > 0, suppose that
+                                    kV2 − V1 kL∞ (S) ≤ ǫδ (1 + k)−3(1+δ) .                          (10)
+Then, for R1 , R2 as defined in (4), the operator W in (6) satisfies
+                                                                                
+                       kW gkL2 (A) ≤ Cδ (1 + k)3(1+δ) kgkL2 (A) + k1 ∂τ g L2 (A)                    (11)
+                  QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                              5
+
+
+for all g ∈ Hk1 (A). In addition, the constant Cδ depends only on δ, the constant in (3), and the
+C 1 (S)-norms of V1 , V2 .
+   In the theorems above, and throughout this work, ∂τ g denotes the tangential derivative of g. We
+note that the bound (11) is equivalent to stating that W = (I − R1 R2 )−1 : Hk1 (A) → L2 (A) is bounded
+with operator norm
+                                     kW k ≤ Cδ k −1 (1 + k)3(1+δ) .
+We emphasize here that our estimate on W is explicit in the frequency k. Using (10), the estimate on
+W in Theorem 1.2 will follow from estimates on the operators I ± R. We will prove these estimates on
+I ± R in a more general setting, for convex polygons and a potential with a non-trapping assumption
+(see Theorem 3.1 below). In Section 5.1, we compute explicit solutions to the impedance problem on
+the square (with a constant potential) in order to discuss the sharpness of the spaces and frequency
+bounds in our theorems. In particular, we show that W is not bounded as an operator from L2 (A) to
+itself. We also show that the constant (1 + k)3(1+δ) appearing in Theorem 1.2 cannot be replaced by
+(1 + k)α for any power α < 12 . The factor of (1 + k)3(1+δ) appears when bounding the Dirichlet data
+of uj on A in terms of its Neumann data on A, where uj satisfies (2) (see Proposition 3.2). In Remark
+3.2 below we pinpoint the estimates in the proof where an improved dependence on k would lead to a
+smaller power of 1 + k in the estimate in (11).
+   We prove a very similar statement to Theorem 1.2 in Section 4 for the setting of scattering obstacles
+inside the regions S1 and S2 instead of potentials. Obstacle scattering is widely used in applications,
+and see, for example, [PTB17], where a similar merge procedure to the above is used in this setting.
+For the obstacle scattering problem, it is not possible to obtain bounds on the impedance problem that
+are uniform in small k (see Theorem A.6 in [GPS19]). For k bounded below, in Section 4 we obtain
+quantitative (non-sharp) estimates in terms of k on the analogous merge operators in this setting.
+   A key step in the proof of these theorems is to obtain a lower bound on the Neumann and Dirichlet
+traces on A of the solutions, uj , to the impedance problem. We carry this out for a class of convex
+polygons in the proofs of Propositions 3.1 and 3.2. The bounds are obtained using appropriately chosen
+vector fields, adapted to the polygon, and Green’s function estimates. These estimates are new and
+of independent interest, as estimating the Dirichlet and Neumann boundary data of Laplace eigen-
+functions (for example, [BHT18], [Chr17]) and solutions of the wave equation (for example, [BLR92],
+[Tat98]) are well studied questions. We in particular highlight [BHT18], where these estimates are
+used for another numerical purpose, namely to show how to obtain tight inclusion bounds for Dirichlet
+and Neumann eigenvalues.
+
+1.2. Applications to the [GBM15] merge procedure. Recall that the merge process described
+above in (7), (8), and (9) is the procedure given in [GBM15]. There, they propose a numerical method
+for constructing the Dirichlet-to-Neumann operator of the problem
+                                     (
+                                       ∆u + k 2 (1 − b)u = 0 in Ω,
+                                       u=h                   on ∂Ω,
+where b specifies the deviation of the wave speed from the wave speed of a constant background and
+V = 1 − b plays the role of the non-trapping potential above. This problem has a unique solution
+u ∈ H 1 (Ω) for each h ∈ H 1 (∂Ω) and for k away from a discrete set of resonant wavenumbers. The
+method proposed in [GBM15] involves solving this Dirichlet problem when Ω is a square or rectangular
+planar domain, in terms of its ItI operator RΩ . To construct RΩ , they partition Ω into a hierarchical
+tree of square or rectangular boxes {Ωτ }τ (see [GBM15, Figure 2]), and spectrally approximate the ItI
+operator on each leaf box. To approximate RΩ they then use the above merge process. More precisely,
+if Ωα and Ωβ are squares or rectangles with one common side such that Ωτ = Ωα ∪ Ωβ , then RΩτ is
+constructed in terms of RΩα and RΩβ via a merge operator W αβ .
+   In Section 5.2, we show an important application of our main theorems to this merge procedure.
+Namely, we will show that estimate (11) implies that the operators W Q1 and W R1 Q2 appearing in (9)
+6                              T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+
+are bounded from L2 (A) to itself, with operator norm uniformly bounded for small k. This is crucial
+in order to allow the merge process to be applied iteratively.
+   For simplicity, we consider the case of merging two squares, but our methods allow for merging
+rectangles works in exactly the same way. To instead merge two squares Ωα , Ωβ of side length r < 1
+(instead of r = 1), we can first rescale the problem to unit scale. This has the effect of changing k to
+rk and the potentials Vj (x, y) to Vj (rx, ry) for which Assumptions 1 and (10) continue to hold. Since
+the constant in Theorem 1.2 is uniform in small k, the estimate in the theorem remains valid for the
+merge operator W αβ of all smaller squares. This is crucial because, for example, in [GBM15], they use
+these merge operators for their hierarchical tree of rectangular boxes of decreasing size. Our theorems
+therefore provide estimates that guarantee the existence and boundedness of W αβ on appropriate
+spaces. In [GBM15], the invertibility and boundedness of W αβ is simply assumed, whereas here we
+are able to provide quantitative bounds on the operators of the type W αβ . Boundedness of a similar
+merge operator for an obstacle scattering problem was established in [PTB17], but without quantitative
+control, as we provide in Section 4.
+Outline of the paper. For the rest of the paper we proceed as follows. In Section 2, we discuss the
+proofs of the two theorems and record some of the elliptic estimates satisfied by the impedance-to-
+impedance operators Rj . In particular, we show that the proofs of the theorems reduce to estimates on
+the boundary behavior of solutions of the impedance problem on the square. In Section 3, we establish
+this boundary behavior for the impedance problem for a class of convex polygons. This involves a
+lower bound on the Dirichlet traces for solutions of a related Neumann problem. We consider some
+quantitative bounds that follow from our analysis for the case of scattering by a convex obstacle in
+Section 4, and to do this, we require some microlocal analytic bounds that we discuss in Appendix
+A. In Section 5, we discuss the sharpness of the estimates in Theorems 1.1 and 1.2, and provide a
+further discussion of how the estimates relate to the use of the operator W in the numerical scheme
+in [GBM15].
+Acknowledgements. TB was supported by NSF Grant DMS-2042654. YC was supported by the
+Alfred P. Sloan Foundation and NSF Grant DMS-1900519. JLM was supported in part by NSF
+CAREER Grant DMS-1352353 and NSF Applied Math Grant DMS-1909035. JLM also thanks MSRI
+for hosting him during the outset of this research project. The authors would like to thank Alex
+Barnett for introducing us to the problem and giving valuable feedback on a draft of the result. We
+also thank Dean Baskin, Adrianna Gillman and Euan Spence for helpful discussions on numerical
+methods for the Helmholtz equation and comments on early versions of the results. We also thank
+Nicolas Burq for insightful conversations about his work on boundary control theory that allowed us
+to extend to the obstacle case.
+
+                   2. Discussion of the estimates for the merge operator W
+   In this section we show how Theorems 1.1 and 1.2 reduce to estimates on the boundary behavior of
+solutions of the impedance problem. Before considering the merge operator W we first record estimates
+for the operators Rj from Definition 1.1.
+Proposition 2.1. Let V ∈ C ∞ (S) satisfy (3) in Assumption 1, and let k > 0. Then, for G ∈ L2 (S),
+g ∈ L2 (∂S), the problem          (
+                                    (∆ + k 2 V )u = G in S
+                                                                                             (12)
+                                    ∂ν u + iku = g     on ∂S
+has a unique solution u ∈ H 1 (S). Moreover, there exists a constant C (independent of k) such that
+                                                                                          
+         kukH1 (S) + kkukL2 (∂S) + k∂ν ukL2 (∂S) + k∂τ ukL2 (∂S) ≤ C kGkL2 (S) + kgkL2 (∂S) .
+               k
+
+
+    In the above proposition, we use the norm
+                                 kvkH1 (S) = kkvkL2 (S) + k∇vkL2 (S) ,
+                                      k
+                   QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                                     7
+
+
+for functions v ∈ H 1 (S). We also let Hk1 (S) ⊂ L2 (S) be the Sobolev space defined using the norm
+k·kH1 (S) .
+     k
+
+
+Proof. In the case of constant potential V , the control on kukH1 (S) is given in [Mel95, Proposition
+                                                                    k
+8.1.4]. Also, in this case, the control on u and ∇u on ∂S follow from equation (8.1.5) and the displayed
+equation above (8.1.7) in [Mel95].
+   The method of proof from [Mel95] still applies in the case of non-constant potential, provided
+Assumption 1 holds. To see this, as in [Mel95], one uses the bilinear form
+                                    ˆ                   ˆ              ˆ
+                         B(u, v) =      ∇u · ∇v dv −k 2   V u v dv +ik    u v ds,
+                                      S                    S                     ∂S
+
+where we write x = (x, y), dv for the Euclidean measure on S, and ds for the induced measure on ∂S.
+The estimates on u are obtained by using the test function v(x) = z · ∇u(x), and an integration by
+parts argument, where z is in the interior of S. Here we choose z = (x − 1 + ǫ, y − ǫ) ∈ S, with ǫ > 0
+a small constant chosen to ensure that Assumption 1 guarantees that
+                               2V (x, y) + (x − 1 + ǫ, y − ǫ) · ∇V (x, y) ≥ 12 c.
+Then, the only change in the proof when V is non-constant is that when integrating by parts one needs
+to differentiate the potential. Indeed, one obtains
+                                               k2                       1
+                                ˆ                  ˆ                      ˆ
+                              2         2                        2
+                ReB(u, v) = k      V |u| dv +        (z · ∇V )|u| dv +        |∇u|2 (z · ν) ds
+                                 S              2 S                     2 ∂S
+                             k2
+                                ˆ                            ˆ
+                                          2
+                          −         V |u| (z · ν) ds + Re ik     u(z · ∇u) ds.                   (13)
+                             2 ∂S                             ∂S
+
+To obtain the same bound as in the estimate displayed right before [Mel95, (8.1.7)] one now uses that
+Assumption 1 yields
+                                        k2
+                        ˆ                  ˆ                             ˆ
+                     k2     V |u|2 dv +       (z · ∇V )|u|2 dv ≥ 21 ck 2    |u|2 dv,
+                          S             2   S                             S
+and that z · ν ≥ ǫ > 0 on ∂S. The rest of the proof remains unchanged.                                         
+
+Remark 2.1. The estimate on V coming from (3) in Assumption 1 is used in a crucial way in the
+above proof. This assumption is natural because it guarantees that V is non-trapping in the following
+sense. Let q0 = (1, 0) ∈ S and r > 0 be such that B(q0 , r) ⊂ S. Then, there exists a time tr > 0
+such that any trajectory q(t) with q(0) = q0 and corresponding to a bicharacteristic (q(t), ξ(t)) ∈ T ∗ R2
+associated to the Hamiltonian flow induced by H(q, ξ) = |ξ|2 − V (q) will leave the ball B(q0 , r) for all
+time t > tr . To see this we note that
+                          d2
+                               |q(t) − q0 |2 = 4 2V (q(t)) + (q(t) − q0 ) · ∇V (q(t)) .
+                                                                                     
+                          dt 2
+                                                                             2
+        d                                                                d
+Indeed, dt |q(t) − q0 |2 = {H,          2
+                              |q − q0 | } = 4(q(t) − q0 ) · ξ(t), and
+                                                                                         2
+                                                                     so dt2 |q(t) − q0 | = {H, 4(q − q0 ) · ξ} =
+4(2|ξ|2 + (q − q0 ) · ∇V ) = 4 2V (q(t)) + (q(t) − q0 ) · ∇V (q(t)) . It then follows that Assumption 1 yields
+ d              2                                            2    2          2
+dt |q(t) − q(0)| ≥ c for all time t. Therefore, |q(t) − q(0)| ≥ ct − t|q̇(0)| , and so there exists tr > 0
+such that |q(t) − q0 | > r for all t > tr .
+  We note that for k bounded away from 0, the estimates in Proposition 2.1 are also contained in
+Theorem A.6 in [GPS19], where they obtain estimates on the solution to the impedance problem under
+Assumption 1 on Vj and a class of variable coefficient operators.
+Lemma 2.1. Let V1 , V2 satisfy Assumption 1, and let k > 0. Then, there exists C > 0, depending
+only on the constant in (3), such that for j = 1, 2, and f ∈ L2 (A),
+                 kRj f kL2 (A) ≤ C kf kL2 (A) ,          k(I − Rj )f kH1 (A) ≤ C kkf kL2 (A) .
+                                                                         k
+8                              T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+                                    
+Proof. Note that Rj f = ∂ν uj − ikuj A and (I − Rj )f = 2ikuj A . Therefore, the result follows from
+applying Proposition 2.1 with G = 0 in S and g = f on A and g = 0 on S\A.                          
+
+  To prove Theorems 1.1 and 1.2, for f ∈ L2 (A) we obtain a lower bound on g = (I − R1 R2 )f by
+writing
+                       (I − R1 R2 )f = (I − R1 )(I + R2 )f − (R2 − R1 )f.                   (14)
+Together with a straightforward upper bound on R2 − R1 , the key ingredient in the proof is a lower
+bound on I ± Rj . We will prove the following.
+Proposition 2.2. Let V1 , V2 satisfy Assumption 1, and let k > 0. Given δ > 0, there exist constants
+c∗ > 0, c∗δ > 0, depending only on δ and the constant in (3), such that for all j = 1, 2, and f ∈ L2 (A),
+                            k(I − Rj )f kH1 (A) ≥ c∗ kkf kL2 (A) ,
+                                           k
+
+                            k(I + Rj )f kL2 (A) ≥ c∗δ (1 + k)−3(1+δ) kf kL2 (A) .
+
+In addition, the image of (I + Rj ) on L2 (A) is Hk1 (A), and the image of (I − Rj ) on L2 (A) is L2 (A).
+   Since (I − Rj )f = 2ikuj A and (I + Rj )f = 2∂ν uj A , Proposition 2.2 provides a lower estimate on
+the Dirichlet and Neumann traces of uj on A. This proposition in fact holds for a wider class of convex
+polygons, and so in Section 3 we will prove a more general version of this proposition (see Theorem
+3.1). We also have an upper bound on R2 − R1 .
+Lemma 2.2. Let V1 , V2 satisfy Assumption 1, and let k > 0. There exists a constant C > 0, depending
+only on the constant in (3), such that
+                         k(R2 − R1 )f kH1 (A) ≤ C kV2 − V1 kL∞ (S) kkf kL2 (A) .
+                                          k
+
+
+Moreover, R2 − R1 : L2 (A) → Hk1 (A) is a compact operator.
+    We next prove Theorems 1.1 and 1.2 using Proposition 2.2 and Lemma 2.2.
+Proof of Theorem 1.1: We first show that I − R1 R2 : L2 (A) → L2 (A) is injective. Suppose that
+f ∈ L2 (A) with (I − R1 R2 )f = 0. Let u2 be the solution of (12) with V = V2 , G = 0, and with g = f
+on A, g = 0 on S\A. Also, let w1 be the solution of (12) with V = V1 , G = 0, g = R2 f on A, g = 0
+on S\A. We then define the function v on the rectangle Ω = [0, 2] × [0, 1] by
+                                   (
+                                     w1 (x, y)       for (x, y) ∈ [0, 1] × [0, 1],
+                        v(x, y) =
+                                     −u2 (2 − x, y) for (x, y) ∈ [1, 2] × [0, 1].
+Then, recalling the relation between V1 and V2 and the function V stated in Assumption 1, v(x, y)
+satisfies                           (
+                                      (∆ + k 2 V )v = 0 in Ω\A,
+                                      ∂ν v + ikv = 0    on ∂Ω,
+where we continue to write A = {1} × [0, 1].
+  By the uniqueness of solutions to the impedance problem (see Proposition 8.1.3 in [Mel95]), to
+conclude that f = 0 it is sufficient to show that v and ∂x v are continuous across the line A.
+  By the definitions of u2 , w1 , and R2 , we have that on A
+                                  ∂x u2 − iku2 = R2 f = ∂x w1 + ikw1 .                              (15)
+Moreover, since we are assuming that (I − R1 R2 )f = 0 on A, we also have the equality on A of
+                              ∂x u2 + iku2 = f = R1 R2 f = ∂x w1 − ikw1 .                           (16)
+Combining equations (15) and (16) implies that ∂x u2 = ∂x w1 and u2 = −w1 on A. This ensures that
+v and ∂x v are continuous across the line A. Hence, f = 0 and so I − R1 R2 is injective.
+                      QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                            9
+
+
+  To prove that I − R1 R2 : L2 (A) → Hk1 (A) is bijective we use the decomposition given in (14). By
+Proposition 2.2 the operator T := (I − R1 )(I + R2 ) : L2 (A) → Hk1 (A) is invertible and T −1 is bounded.
+Therefore, using (14) we have
+                                    T −1 (I − R1 R2 ) = I − T −1 (R2 − R1 ).                          (17)
+Note that R2 − R1 : L2 (A) → Hk1 (A) is compact by Lemma 2.2. Hence, since T −1 : Hk1 (A) → L2 (A)
+is bounded, T −1 (R2 − R1 ) : L2 (A) → L2 (A) is compact. Using (17) this implies that T −1 (I − R1 R2 ) :
+L2 (A) → L2 (A) is a Fredholm operator of index 0, and also has trivial kernel. Therefore, the range of
+T −1 (I − R1 R2 ) is L2 (A), and so I − R1 R2 : L2 (A) → Hk1 (A) is bijective.
+    We also note that combining Lemma 2.1, Lemma 2.2, and (14), the operator I − R1 R2 : L2 (A) →
+   1
+Hk (A) is bounded. The fact that its inverse W is bounded therefore follows from the bounded inverse
+theorem.
+.                                                                                                      
+Proof of Theorem 1.2: From (14), with f = W g we have
+                      k(I − R1 )(I + R2 )W gkH1 (A) ≤ kgkH1 (A) + k(R2 − R1 )W gkH1 (A) .
+                                               k            k                        k
+
+Applying Proposition 2.2 and Lemma 2.2 thus gives
+              c∗ c∗δ k(1 + k)−3(1+δ) kW gkL2 (A) ≤ kgkH1 (A) + C kV2 − V1 kL∞ (S) kkW gkL2 (A) .
+                                                        k
+
+Here, c , c∗δ , and C, are positive constants that depend only on δ and the constant in (3). In particular,
+         ∗
+
+for kV2 − V1 kL∞ (S) ≤ ǫδ (1 + k)−3(1+δ) ,
+                                                                           −1
+                 kW gkL2 (A) ≤ c∗ c∗δ k(1 + k)−3(1+δ) − Cǫδ k(1 + k)−3(1+δ)     kgkH1 (A) .
+                                                                                         k
+
+
+The estimate in the theorem follows from choosing ǫδ > 0 such that Cǫδ ≤ 21 c∗ c∗δ .
+.                                                                                                        
+  It remains to prove Proposition 2.2 and Lemma 2.2. In Section 3 we prove Theorem 3.1 which is a
+more general version of Proposition 2.2 for a class of convex polygons. We end this section by proving
+Lemma 2.2 which follows in a straightforward manner from Proposition 2.1.
+Proof of Lemma 2.2: Let u1 , u2 be the solutions of (12) with potentials V1 , V2 respectively, and with
+g = f and G = 0. Then, setting v := u2 − u1 we have
+                                                       
+                              (R2 − R1 )f = ∂ν v − ikv A = −2ikv A .                               (18)
+Since,
+                                  (
+                                   (∆ + k 2 V2 )v = k 2 (V1 − V2 )u1   in S,
+                                   ∂ν v + ikv = 0                      on ∂S.
+Proposition 2.1 with V = V2 , G = k 2 (V1 − V2 )u1 , and g = 0 yields
+             kvkH1 (S) + kkvkL2 (∂S) + k∂ν vkL2 (∂S) + k∂τ vkL2 (∂S) ≤ C k 2 (V1 − V2 )u1 L2 (S) .
+                  k
+
+
+Applying Proposition 2.1 again also ensures that kku1 kL2 (S) ≤ C kf kL2 (A) , and so the claimed estimate
+on the norm of (R2 − R1 )f follows from (18).
+   In addition, these estimates ensure that ∆v is in L2 (S), with ∂ν v ∂S ∈ H 1 (∂S). Since S is a convex
+polygon, by Theorem 1.6.1.5 in [Gri11], there exists a function w in H 2 (S) with normal derivative ∂ν v
+on ∂S. The function v − w satisfies Neumann boundary conditions on ∂S, with ∆(v − w) ∈ L2 (S),
+and as S is convex, applying Theorem 4.3.1.4 in [Gri11] to v − w ensures that v ∈ H 2 (S). Another
+application of Theorem 1.6.1.5 then gives v A ∈ H 3/2 (A). Therefore, for each k > 0 fixed, R2 − R1 is
+bounded from L2 (A) to H 3/2 (A), and so for each fixed k, R2 − R1 is a compact operator from L2 (A)
+to Hk1 (A).
+.                                                                                                       
+10                               T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+
+                           3. Bounds on I ± R in the general setting
+  In this section we complete the proofs of the main theorems by proving Proposition 2.2. Since this
+proposition in fact holds in more generality, we work in the following setting.
+  Let Ω ⊂ R2 be a convex polygon and A ⊂ ∂Ω a side of the polygon. Given f ∈ L2 (A), k > 0, and
+V ∈ C 1 (Ω), suppose that u solves the elliptic problem
+                                    
+                                              2
+                                    (∆ + k V )u = 0 in Ω,
+                                    
+                                      ∂ν u + iku = 0     on ∂Ω\A,                               (19)
+                                    
+                                      ∂ν u + iku = f     on A.
+                                    
+
+Here ν is the outward pointing unit normal to ∂Ω. Analogously to Definition 1.1, for k > 0 we define
+the operator R on L2 (A) by
+                                                       
+                                       Rf = ∂ν u − iku A .                                      (20)
+  We will again use the modified spaces, k·kH1 (Ω) and k·kH1 (A) from (5) (with the square S replaced
+                                              k            k
+by Ω). We now state the main result of this section.
+Theorem 3.1. Let (a0 , b0 ) be a vertex on the side A and let V ∈ C 1 (Ω) be a non-negative, real valued
+potential, for which there exists c > 0 such that
+                       2V (x, y) + (x − a0 , y − b0 )·∇V (x, y) ≥ c,         (x, y) ∈ Ω,            (21)
+i.e. in the language of Assumption 1, V is non-trapping with respect to (a0 , b0 ). Then, given δ > 0,
+there exist constants c∗ > 0, c∗δ > 0, such that for all k > 0 and R as defined in (20)
+                              k(I − R)f kH1 (A) ≥ c∗ kkf kL2 (A) ,
+                                            k
+
+                              k(I + R)f kL2 (A) ≥ c∗δ (1 + k)−3(1+δ) kf kL2 (A) ,
+for all f ∈ L2 (A). The constants c∗ and c∗δ depend additionally only on the diameter and inner radius
+of the polygon Ω and the interior angles at the vertices on A.
+   In addition, the images of (I − R) and (I + R) on L2 (A) are Hk1 (A) and L2 (A) respectively.
+   In the special case that Ω is the unit square and A is the side {1} × [0, 1], this theorem implies
+Proposition 2.2. For the rest of this section we prove the theorem. The main part of the proof is to
+establish the lower bound estimates, and then we end the proof by determining the ranges of I ± R.
+Proof of Theorem 3.1: Let f ∈ L2 (A). Without loss of generality we assume that kf kL2 (A) = 1. After
+a rotation, reflection, and dilation, we also assume that A = {1} × [0, 1], Ω is contained within the set
+{(x, y) ∈ R2 : x ≤ 1} and the vertex (a0 , b0 ) = (1, 0). First, we claim that estimates in Theorem 3.1
+are a consequence of the following two propositions.
+Proposition 3.1. Let u solve (19). There exists C > 0, independent of k, such that
+                                                                1/4
+                                         k∂ν ukL2 (A) ≤ C kukH1 (A) .
+                                                                  k
+
+Proposition 3.2. Let u solve (19), and let δ > 0 be given. There exists Cδ > 0, independent of k,
+such that
+                                                                          1/2
+                               kkukL2 (A) ≤ Cδ (1 + k)3(1+δ)/2 k∂ν ukL2 (A) .
+   To see that the estimates in Theorem 3.1 follow from these two propositions, note that using the
+definition of R, we have
+                 1                                         1
+                2k k(I − R)f kH1k (A) = kukH1k (A) ,       2 k(I + R)f kL2 (A) = k∂ν ukL2 (A) .
+
+Therefore, to prove the estimates in Theorem 3.1 we need to show that there exist c∗ > 0 and cδ > 0,
+independent of k, such that
+                     kukH1 (A) ≥ 21 c∗      and        k∂ν ukL2 (A) ≥ 12 c∗δ (1 + k)−3(1+δ) .       (22)
+                          k
+                  QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                                    11
+
+
+Now, since kf kL2 (A) = 1, we have
+                             1 ≤ kkukL2 (A) + k∂ν ukL2 (A) ≤ kukH1 (A) + k∂ν ukL2 (A) .
+                                                                   k
+
+Therefore, the estimates in the Propositions above yield
+                                   1/4                                            1/2
+        1 ≤ kukH1 (A) + C kukH1 (A) ,               1 ≤ Cδ (1 + k)3(1+δ)/2 k∂ν ukL2 (A) + k∂ν ukL2 (A) .
+                  k                  k
+
+Rearranging these inequalities proves the claimed estimates in (22). We prove Propositions 3.1 and
+3.2 in Sections 3.1 and 3.2 respectively.
+    With Propositions 3.1 and 3.2 in place, it only remains to find the ranges of I ± R. We first consider
+I + R: By Lemma 3.1 below, this operator maps L2 (A) into itself, and so we need to show that the
+range of I + R contains L2 (A). Given g ∈ L2 (A), we let v be the unique H 1 (Ω) weak solution to the
+elliptic problem                    
+                                               2
+                                    (∆ + k V )v = 0 in Ω,
+                                    
+                                       ∂ν v + ikv = 0     on ∂Ω\A,
+                                       ∂ν v = 12 g
+                                    
+                                                          on A.
+                                    
+
+By the trace theorem, in particular kv ∈ L2 (A). Setting f to be 21 g + ikv|A ∈ L2 (A), we therefore
+have (I + R)f = 2∂ν v|A = g. This means that the range of I + R on L2 (A) is given by L2 (A).
+
+We now turn to I − R. We first record the analogous elliptic estimates to Proposition 2.1 that
+are satisfied by the solution u in (19), with an identical proof to that of Proposition 2.1. From now on
+we write ds to denote the measure on ∂Ω induced by the Euclidean measure dv = dxdy in R2 .
+Lemma 3.1. The elliptic equation with boundary conditions in (19) has a unique solution u ∈ H 1 (Ω),
+and there exists C > 0, independent of k, such that
+                 kukH1 (Ω) + kkukL2 (∂Ω) + k∂ν ukL2 (∂Ω) + k∂τ ukL2 (∂Ω) ≤ C kf kL2 (A) .
+                         k
+
+Here τ is the unit tangent vector to ∂Ω.
+  By Lemma 3.1, the operator I − R : L2 (A) → Hk1 (A) is bounded, and we will show that its image
+contains Hk1 (A). Given g ∈ Hk1 (A), let w be the unique H 1 (Ω) weak solution to the elliptic problem
+                                    
+                                              2
+                                    (∆ + k V )w = 0 in Ω,
+                                    
+                                       ∂ν w + ikw = 0    on ∂Ω\A,
+                                       ikw = 12 g
+                                    
+                                                         on A.
+                                    
+
+Again, by the trace theorem, w ∈ H 1/2 (∂Ω). The normal derivative of w is in L2 (∂Ω\A), while w is
+itself in H 1 (A). Since Ω is a convex polygon, the interior angles where A meets its adjacent sides is
+strictly less than π. Therefore, by the estimates on solutions to elliptic equations with mixed Dirichlet-
+Neumann boundary conditions given in [Bro94], ∇w is in L2 (∂Ω). In particular, ∂ν w|A ∈ L2 (A).
+Setting f to be ∂ν w|A + 12 g ∈ L2 (A), we therefore have (I − R)f = 2ikw = g. This means that the
+range of I − R on L2 (A) is given by Hk1 (A), and this completes the proof of Theorem 3.1.
+.                                                                                                       
+3.1. Proof of Proposition 3.1. Using Lemma 3.1 above, it is straightforward to show that kukH1 (A)
+                                                                                             k
+and k∂ν ukL2 (A) provide control on the boundary data of u on ∂Ω\A in the following sense.
+Lemma 3.2. There exists a constant C > 0, independent of k, such that for u solving (19),
+                                                                       1/2          1/2
+                      kkukL2 (∂Ω\A) + k∂ν ukL2 (∂Ω\A) ≤ C min{kukH1 (A) , k∂ν ukL2 (A) }.
+                                                                        k
+
+Proof of Lemma 3.2: We use the weak formulation of (19), which states that
+                             ˆ                   ˆ            ˆ
+                       0=−      ∇u · ∇v̄ dv +k 2   V uv̄ dv +    ∂ν uv̄ ds                                 (23)
+                                         Ω                 Ω             ∂Ω
+12                                T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+
+for all v ∈ H 1 (Ω). Setting v = u and using the boundary conditions yields
+                          ˆ                ˆ               ˆ             ˆ
+                   0=−       |∇u|2 dv +k 2   V |u|2 dv −ik     |u|2 ds +    ∂ν uū ds.
+                            Ω                  Ω                  ∂Ω\A               A
+
+Taking the imaginary part of the equation above, and using that iku = −∂ν u on ∂Ω\A, we have
+                                                   ˆ
+                   2               2
+             k∂ν ukL2 (∂Ω\A) = kkukL2 (∂Ω\A) = kIm   ∂ν uū ds ≤ k∂ν ukL2 (A) kkukL2 (A) .
+                                                           A
+The result follows from Lemma 3.1.
+.                                                                                                      
+   We will see below that Lemma 3.2 provides sufficient control on kkukL2 (A) in terms of k∂ν ukL2 (A) in
+order to prove Proposition 3.2. First, we use Lemma 3.2 together with the elliptic estimates in Lemma
+3.1 to immediately bound k∂ν ukL2 (A) in terms of kukH1 (A) and obtain Proposition 3.1. To do this we
+                                                          k
+use the weak formulation again with a different choice of test function v.
+Proof of Proposition 3.1: We prove this proposition by choosing appropriate test functions in (23),
+following the same ideas as for the original regularity estimates of the impedance problem in Propo-
+sition 8.1.4 in [Mel95]. Let z := (x − a, y − b) with (a, b) to be specified later in the proof, and let
+v = z · ∇u. We shall use that
+                         Re(uv̄) = 12 (x − a)∂x |u|2 + 21 (y − b)∂y |u|2 ,
+                                                                       
+
+                   Re(∇u · ∇v̄) = |∇u|2 + 21 (x − a)∂x |∇u|2 + 12 (y − b)∂y |∇u|2 .
+                                                                                   
+
+Integrating by parts in (23), using the above equations and (19), gives
+                     ˆ                     ˆ                         ˆ
+            0 = −k 2    V |u|2 dv − 21 k 2    |u|2 (z · ∇V ) dv − 21     (z · ν)|∇u|2 ds
+                      Ω                     Ω                         ∂Ω
+                    ˆ                                   ˆ                       ˆ                  
+                1 2                 2
+              + 2k      (z · ν)V |u| ds + Re − ik              u(z · ∇ū) ds +      ∂x u(z · ∇ū) ds .
+                       ∂Ω                                ∂Ω\A                    A
+
+Therefore, there exists C > 0, depending only on the diameter of Ω, such that
+             ˆ                     ˆ                         ˆ                     ˆ
+        − k2    V |u|2 dv − 12 k 2    |u|2 (z · ∇V ) dv − 21     (z · ν)|∇u|2 ds +    ∂x u(x − a)∂x ū ds
+              Ω                     Ω                         ∂Ω                    A
+                                                                                            
+            ≤ C kkuk2L2(∂Ω) + kkukL2(∂Ω\A) k∇ukL2 (∂Ω\A) + k∂τ ukL2 (A) k∂ν ukL2 (A) .
+
+Using Lemma 3.2, and that kukH1 (A) is bounded, we can rearrange this as
+                                 k
+          ˆ                               ˆ                  ˆ
+                                                                                       1/2
+     −k 2   V + 12 (z · ∇V ) |u|2 dv − 21   (z · ν)|∇u|2 ds + (x − a)|∂x u|2 ds ≤ C kukH1 (A) .
+                            
+                                                                                                         k
+             Ω                                 ∂Ω                        A
+
+Expanding the second integral on the left hand side into the parts on ∂Ω\A and A, using that z · ν =
+(x − a) on A, and incorporating more terms on the right hand side, we can rewrite the above as
+        ˆ                             ˆ                        ˆ
+      2
+                           2                                                          1/2
+   −k           1                   1
+           V + 2 (z · ∇V ) |u| dv − 2      (z · ν)|∇u| ds + 2 (z · ν)|∂x u|2 ds ≤ C kukH1 (A) . (24)
+                                                      2      1
+                                                                                                         k
+         Ω                                 ∂Ω\A                          A
+
+To conclude the proof, we need to choose (a, b) such that each term on the right hand side of (24) is
+strictly negative. To do this we first note that for each ǫ > 0, there exists c0 = c0 (ǫ) > 0 such that
+                   (x − 1, y − ǫ) · ν ≥ c0 > 0 on ∂Ω\A,          (x − 1, y − ǫ) · ν = 0 on A.
+Therefore, we set z = (x − 1 − c20 , y − ǫ), and this has the property that z · ν ≥ c20 on ∂Ω\A, while
+z · ν = − c20 < 0 on A. Finally, for ǫ > 0 sufficiently small, and decreasing ǫ and c0 > 0 if necessary,
+by the assumption on the potential V in (21), we have the lower bound 2V + z · ∇V ≥ 12 c on Ω. This
+is because the non-trapping assumption on V in (21) also holds for all points (a, b) sufficiently close
+to (a0 , b0 ) = (1, 0), with c replaced by 12 c. Therefore, each term on the left hand side of (24) has the
+                    QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                              13
+
+                                                                1/2
+same sign, and is each individually bounded by C kukH1 (A) , concluding the proof.
+                                                     k
+.                                                                                                        
+
+3.2. Proof of Proposition 3.2. We start the proof by noting that we may assume, without loss of
+                                      1/2
+generality, that k∂ν ukL2 (A) ≤ k∂ν ukL2 (A) . Indeed, if this were not the case, then 1 ≤ k∂ν ukL2 (A) and
+we would be done. It then follows that by Lemma 3.2
+                                                                               1/2
+                               k∂ν ukL2 (∂Ω) + kkukL2 (∂Ω\A) ≤ C k∂ν ukL2 (A) .                       (25)
+
+Therefore, we wish to show that the estimate in (25) implies that
+                                                                            1/2
+                                 kkukL2 (A) ≤ Cδ (1 + k)3(1+δ)/2 k∂ν ukL2 (A) .                       (26)
+
+Let {λm }m≥0 be the eigenvalues of the problem
+                                 (
+                                    (∆ + λm V )wm = 0                 in Ω
+                                    ∂ν wm = 0                         on ∂Ω,
+with corresponding orthonormal eigenfunctions wm (with respect to the (V ·, ·)-inner product on Ω).
+In particular λ0 = 0 and w0 is constant in Ω.
+   For k 2 ∈
+           / {λm }m≥0 , let G(x; x′ ) be the Neumann Green’s function for ∆ + k 2 V . That is,
+                                                   ∞
+                                           ′
+                                                   X      1
+                                   G(x; x ) =            2−λ
+                                                              wm (x)wm (x′ ).                         (27)
+                                                   m=0
+                                                       k    m
+
+Here, we adopt the notation x = (x, y), x′ = (x′ , y ′ ) for points in R2 .
+   To prove (26) we will split into two cases: k large and small. Indeed, let c∗ > 0 be such that 2c∗ is
+a lower bound for the spectral gap. That is,
+                                               λ1 − λ0 = λ1 ≥ 2c∗ .
+In Case 1 below we deal with values of k such that k 2 ≤ c∗ , and in Case 2 we deal with k 2 > c∗ .
+
+Case 1: (k 2 small)
+
+For this case we assume that k 2 ≤ c∗ . Since λ0 = 0 is a Neumann eigenvalue, with correspond-
+ing constant eigenfunction w0 , we first subtract a constant u0 from u, so that u is orthogonal to u0 in
+the (V ·, ·) inner product. Then, setting ũ = u − u0 , it satisfies
+                                   (
+                                     (∆ + k 2 V )ũ = −k 2 V u0 in Ω,
+                                                                                                    (28)
+                                     ∂ν ũ = ∂ν u                  on ∂Ω.
+   Let G0 (x; x′ ) be the part of the Green’s function G from (27) which is orthogonal to the constant
+eigenfunction w0 in the (V ·, ·) inner product. That is,
+                                                   ∞
+                                                   X        1
+                                   G0 (x; x′ ) =                  wm (x)wm (x′ ).
+                                                   m=1
+                                                       k 2 − λm
+
+Then, since −k 2 u0 Ω G0 (x; x′ )V (x′ ) dx′ = 0, we have
+                   ´
+                                             ˆ
+                                  ũ(x) = −       G0 (x; x′ )∂ν u(x′ ) ds(x′ ).                       (29)
+                                                   ∂Ω
+
+To bound the right hand side of (29), we first consider
+                                               ˆ
+                                  F0 (x′ ) = −    G0 (x; x′ )g(x) dx,
+                                                        Ω
+14                              T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+                                                                                                           −1
+where g is L2 (Ω)-normalized. Using λm − k 2 ≥ c∗ for m ≥ 1, we have kF0 kL2 (Ω) ≤ (c∗ )                        , and F0
+satisfies the equation
+                           (∆ + k 2 V )F0 = −Π0 g in Ω,                ∂ν F0 = 0 on ∂Ω.
+Here Π0 is the projection operator to the orthogonal complement of the constant eigenfunction. This
+                                  −1/2
+means that k∇F0 kL2 (Ω) ≤ C (c∗ )      , and by a Sobolev trace estimate, the same holds for kF0 kL2 (∂Ω) .
+Returning to the expression in (29), we therefore have that
+                             ˆ                    ˆ
+                                  ũ(x)g(x) dx =     F0 (x′ )∂ν u(x′ ) ds(x′ )
+                                Ω                      ∂Ω
+
+can be bounded in absolute value by
+                                                                                     1/2
+                           kF0 kL2 (∂Ω) k∂ν ukL2 (∂Ω) ≤ C (c∗ )−1/2 k∂ν ukL2 (A) .
+
+Here we have also used the estimate on ∂ν u from (25). Therefore, by duality,
+                                                            −1/2          1/2
+                                    kũkL2 (Ω) ≤ C (c∗ )           k∂ν ukL2 (A) .
+
+Combining this with the equation in (28) thus gives
+                                                                                      ˆ
+                  kũk2L2 (∂Ω) ≤ C kũk2H 1 (Ω) ≤ C (c∗ )−1 k∂ν ukL2 (A) + C                 ũ∂ν u ds .
+                                                                                        ∂Ω
+
+Therefore, using (25) again we have
+                                                                                           1/2
+                       |u0 | − kukL2 (∂Ω\A) ≤ kũkL2 (∂Ω) ≤ C (c∗ )−1/2 k∂ν ukL2 (A) .
+                                          1/2
+The estimate kkukL2 (∂Ω\A) ≤ C k∂ν ukL2 (A) from (25), thus implies the bound
+                                                            −1/2         1/2
+                                      |u0 | ≤ Ck −1 (c∗ )          k∂ν ukL2 (A) .
+
+Therefore,
+                                                                            −1/2           1/2
+                      kkukL2 (A) ≤ kkũkL2 (A) + Ck|u0 | ≤ C (c∗ )                  k∂ν ukL2 (A) ,                  (30)
+
+and this implies the claim in (26).
+
+Case 2: (k 2 bounded away from zero)
+
+For this case we assume that k 2 > c∗ . To deal with this, we need to consider Neumann eigenmodes
+with frequencies centered at k 2 . In particular, we want to rule out a Neumann eigenfunction having
+small Dirichlet data on ∂Ω\A relative to the Dirichlet data on A. To do this we prove the following
+proposition (using analogous techniques to those for triangles in [Chr17], [CX19]).
+Lemma 3.3. Let V ∈ C 1 (Ω) be as in Theorem 3.1. Let w be L2 (Ω)-normalized and satisfy
+                                (∆ + k 2 V )w = h in Ω,            ∂ν w = 0 on ∂Ω,
+
+for some function h ∈ H 1 (Ω), and k 2 > c∗ . Then, there exists a constant c > 0, independent of k,
+such that, if khkH1 (Ω) ≤ ck 2 , then
+                  k
+                                         ˆ
+                                               |w|2 ds ≥ c.
+                                                ∂Ω\A
+
+Remark 3.1. In the course of proving Lemma 3.3 we will in fact show that the lower bound holds for
+the Dirichlet trace on the part of ∂Ω complement to any two adjacent sides of the convex polygon.
+                   QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                             15
+
+
+Proof of Lemma 3.3: The idea of the proof is to integrate the equation for w against an appropriately
+chosen test function. For the vector field X = (x − 1)∂x + y∂y , we have
+                                      [∆, X] = 2∆,            [V, X] = −X(V ).
+Therefore,
+ ˆ                            ˆ
+     ∆(Xw)w̄ − (Xw)(∆w̄) dv =    X(∆w)w̄ − (Xw)∆w̄ + 2(∆w)w̄ dv
+   Ω                           Ω
+                                   ˆ                        ˆ
+                            = −k 2   (2V + X(V )) |w|2 dv +   X(h)w̄ − (Xw)h̄ + 2hw̄ dv . (31)
+                                            Ω                                  Ω
+We first obtain an upper bound on the right hand side of (31). Using the assumption (21) on V ,
+together with the L2 (Ω)-boundedness of w, the first integral on the right hand side is at most −c1 k 2 .
+For the second integral, we first note that kwkH1 (Ω) is bounded by Ck. Therefore, by choosing the
+                                                     k
+constant c in the statement of the lemma to be sufficiently small, we can bound the second integral
+from above by 12 c1 k 2 . This choice of c thus ensures that
+                                  ˆ
+                                      ∆(Xw)w̄ − (Xw)(∆w̄) dv ≤ − 12 c1 k 2 .                        (32)
+                                    Ω
+                                                          ´                           ´
+´ now turn to the left hand side. By Green’s identity, Ω ∆(Xw)w̄−(Xw)(∆w̄) dv = ∂Ω ∂ν (Xw)w̄ ds−
+We
+ ∂Ω (Xw)∂ν w̄ ds. Therefore, since the second integral on the right hand side vanishes (w satisfies Neu-
+mann boundary conditions), (32) can be written as
+                                         ˆ
+                                             ∂ν (Xw)w̄ ds ≤ − 21 c1 k 2 .                           (33)
+                                          ∂Ω
+Next, we break up ∂Ω into the pieces A1 , A2 , . . . Am , with A = A1 and Aj the remaining sides of the
+polygon going counter-clockwise. Since ∂ν = ∂x , ∂x w = 0, and x − 1 = 0 on A the contribution to the
+integral in (33) on A vanishes.
+
+The contribution to (33) from the side Aj is equal to
+                       ˆ                   ˆ                  ˆ
+                            ∂ν (Xw)w̄ ds =     (∂ν w) w̄ ds +                 (X∂ν w) w̄ ds
+                            Aj                     Aj                    Aj
+                                                   ˆ
+                                               =         (x − 1, y) · (∇∂ν w) w̄ ds.
+                                                   Aj
+
+Since ∂τ ∂ν w = 0 on Aj , we can rewrite this as
+                                     ˆ
+                                          (x − 1, y) · ν ∂ν2 w w̄ ds.
+                                                              
+                                          Aj
+
+As Aj is a side of the convex polygon, and (1, 0) is a point on the boundary, the quantity (x − 1, y) · ν
+is a non-negative constant on Aj . Moreover, as (1, 0) is the vertex joining the sides A1 and Am , this
+constant is 0 for j = m, and a strictly positive constant for 2 ≤ j ≤ m − 1. We thus have
+                          ˆ                   m−1
+                                               Xˆ
+                                                      (x − 1, y) · ν ∂ν2 w w̄ ds.
+                                                                          
+                              ∂ν (Xw)w̄ ds =                                                        (34)
+                              ∂Ω                       j=2   Aj
+
+Using the equation that w satisfies, we can therefore write (33) as
+                     m−1
+                     Xˆ
+                             (x − 1, y) · ν −∂τ2 w − k 2 V w + h w̄ ds ≤ − 21 c1 k 2 ,
+                                                                
+                        j=2      Aj
+
+and by integrating by parts along Aj this becomes
+                    m−1
+                    Xˆ                                             
+                                                 2
+                            (x − 1, y) · ν |∂τ w| − k 2 V |w|2 + hw̄ ds ≤ − 21 c1 k 2 .
+                      j=2     Aj
+16                                 T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+
+In the above, the Neumann boundary conditions and the convexity of Ω ensure that the gradient of
+vm is continuous at each vertex, and hence vanishes there. Therefore, the boundary terms from the
+integration by parts vanish. We have (x − 1, y) · ν > 0 on Aj for 2 ≤ j ≤ m − 1, V is bounded below
+on Ω, and khkH1 (Ω) ≤ ck 2 . Therefore, again taking c > 0 sufficiently small ensures that we must have
+                 k
+
+                                             m−1
+                                             Xˆ
+                                                         k 2 |w|2 ds ≥ c2 k 2 ,
+                                              j=2   Aj
+
+for some constant c2 > 0. This completes the proof of the lemma.
+.                                                                                                              
+   We now use Lemma 3.3 to handle Case 2. In this case, we set ũ = u − w, where
+                                            X
+                                   w=             (V wm , u)wm ,                                             (35)
+                                                 |λm −k2 |≤c0
+
+and c0 = c0 (k) > 0 will be specified below. Since we are in Case 2, we will in particular choose c0 so
+that this sum does not contain m = 0. Then,
+                                                     X
+                 (∆ + k 2 V )w = h,          h :=           (k 2 − λm )(V wm , u)V wm .            (36)
+                                                            |λm −k2 |≤c0
+
+Note that
+                                                                                       ˆ
+                     khk2H1 (Ω) ≤ Ck 2 c20                  |(V wm , u)|2 = Ck 2 c20
+                                                 X
+                                                                                               V |w|2 dv .
+                           k
+                                             |λm −k2 |≤c0                                  Ω
+
+Therefore, we will take c0 = c1 k, with c1 sufficiently small, depending only on c∗ , so that Lemma 3.3
+can be applied. This then implies that
+                                     ˆ                   ˆ
+                                            |w|2 ds ≥ c2    |w|2 dv .                              (37)
+                                            ∂Ω\A                     Ω
+
+Using (36), we see that ũ = u − w satisfies the equation
+                          (∆ + k 2 V )ũ = −h in Ω,                      ∂ν ũ = ∂ν u on ∂Ω.                 (38)
+                      ′                                                                2
+We now let Gk (x; x ) be the part of the Green’s function for ∆ + k V which is orthogonal (in the
+(V ·, ·) inner product) to {wm : |λm − k 2 | ≤ c0 }. That is,
+                                              X          1
+                             Gk (x; x′ ) =              2−λ
+                                                                wm (x)wm (x′ ).
+                                                2
+                                                      k       m
+                                                |λm −k |>c0
+
+Then, since
+                                       ˆ
+                                             V (x′ )wm (x′ )Gk (x; x′ ) dx′ = 0
+                                        Ω
+for those wm with |λm − k 2 | ≤ c0 , from (38) we have
+                                            ˆ
+                                 ũ(x) = −      Gk (x; x′ )∂ν u(x′ ) ds(x′ ).                                (39)
+                                                    ∂Ω
+Analogously to Case 1, to bound the right hand side of (39) we first consider
+                                              ˆ
+                                 Fk (x′ ) = −   Gk (x; x′ )g(x) dx,
+                                                          Ω
+where g is L2 (Ω)-normalized. Using |λm − k 2 | ≥ c0 for those m appearing in the sum in the definition
+of Gk (x; x′ ), we have kFk kL2 (Ω) ≤ c−1   −1 −1
+                                       0 = c1 k   . The function Fk also satisfies the equation
+                               (∆ + k 2 V )Fk = −Πk g in Ω,              ∂ν Fk = 0 on ∂Ω.
+In this case, we use Πk to denote the projection operator away from the eigenfunctions wm , with
+|λm − k 2 | ≤ c0 . This means that k∇Fk kL2 (Ω) ≤ Ckc−1    −1
+                                                     0 = Cc1 . In a Lipschitz domain, the Sobolev
+                  QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                                     17
+
+
+trace estimate states that the L2 (∂Ω) norm of a function is controlled by its H 1/2+δ/2 (Ω)-norm for
+any δ > 0. Therefore, returning to the expression in (39), for any δ > 0, there therefore exists Cδ > 0
+such that
+                             ˆ                 ˆ
+                                ũ(x)g(x) dx =      Fk (x′ )∂ν u(x′ ) ds(x′ )
+                                 Ω                      ∂Ω
+
+can be bounded in absolute value by
+                                                                                                  1/2
+    kFk kL2 (∂Ω) k∂ν ukL2 (∂Ω) ≤ Cδ kFk kH 1/2+δ/2 (Ω) k∂ν ukL2 (∂Ω) ≤ Cδ c−1
+                                                                           1 k
+                                                                               −1/2+δ/2
+                                                                                        k∂ν ukL2 (A) .     (40)
+
+Here we have again also used the estimate on ∂ν u from (25), and Sobolev interpolation to bound
+kFk kH 1/2+δ/2 (Ω) . This gives the bound
+
+                                                                         1/2
+                                 kũkL2 (Ω) ≤ Cδ c−1
+                                                  1 k
+                                                      −1/2+δ/2
+                                                               k∂ν ukL2 (A) .
+
+Since ũ and h are orthogonal in L2 (Ω), we can integrate the equation in (38) against ũ and integrate
+by parts to obtain
+                                                                     ˆ
+                                        −1 −1/2+δ/2         1/2
+                      k∇ũkL2 (Ω) ≤ Cδ c1 k         k k∂ν ukL2 (A) +   ũ∂ν u ds .
+                                                                               ∂Ω
+
+                                                       1/2
+Thus, k∇ũkL2 (Ω) ≤ Cδ c−1           1/2+δ/2
+                                             
+                        1  1+k                   k∂ν ukL2 (A) , and using the Sobolev trace estimate again gives
+
+                                                                               1/2
+                     kũkL2 (∂Ω) ≤ Cδ kũkH 1/2+δ/2 (Ω) ≤ Cδ c−1 1 + k δ k∂ν ukL2 (A) ,
+                                                                        
+                                                              1                                            (41)
+
+for some possibly modified Cδ > 0. Therefore, for c1 sufficiently small, depending on c∗ , we can use
+(37) to see that, since ũ = u − w,
+                                                                                  1/2
+                c kwkL2 (Ω) − kukL2 (∂Ω\A) ≤ kũkL2 (∂Ω\A) ≤ Cδ c−1 1 + k δ k∂ν ukL2 (A) .
+                                                                           
+                                                                 1
+
+                                                                                           1/2
+Thus, the estimate on u from (25) implies that kwkL2 (Ω) ≤ Cδ k −1 + (1 + k δ )c−1
+                                                                                   
+                                                                                1    k∂ν ukL2 (A) . Then,
+integrating the equation in (36) against w and integrating by parts, we obtain
+                                                                          1/2
+                                kwkH 1 (Ω) ≤ Cδ (1 + k)1+δ c−1
+                                                            1 k∂ν ukL2 (A) .
+
+We use the Sobolev trace estimate a final time to get
+                                                                                      1/2
+                   kwkL2 (∂Ω) ≤ Cδ kwkH 1/2+δ/2 (Ω) ≤ Cδ (1 + k)1/2+δ c−1
+                                                                       1 k∂ν ukL2 (A) .                    (42)
+
+Combining this with (41) therefore implies that
+                                                                                            1/2
+             kkukL2 (∂Ω) ≤ kkũkL2 (∂Ω) + kkwkL2 (∂Ω) ≤ Cδ (1 + k)3(1+δ)/2 c−1
+                                                                            1 k∂ν ukL2 (A) ,               (43)
+
+which completes the proof of the estimate in (26).
+                                                                                                              
+
+Remark 3.2. From the proof above, we see that any improvement in the dependence on k in the upper
+bounds in (40), (41), and (42) coming from an application of the trace theorem, or an improvement in
+the lower bound in Lemma 3.2, will lead to a sharper bound in Theorem 1.2. Note that from [Tat98]
+the sharp estimate for the L2 (∂Ω) Dirichlet trace of a L2 (Ω)-normalized Neumann eigenfunction of
+frequency k 2 is O((1 + k)1/3 ) (with this bound attained for a sequence of eigenfunctions on the disc),
+compared to the bound of O((1 + k)1/2+δ ) that one obtains from a direct application of the Sobolev
+trace estimate.
+18                                T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+
+                4. (Non-sharp) Estimates for Obstacles using our machinery
+     Consider the following boundary value problem on Ω described in Figure 2
+                ∆u + k 2 u = 0,          u|∂Ω5 = 0,        ∂ν u + iku|∂Ωj = fj for j = 1, 2, 3, 4.
+We will demonstrate that comparable results to those in Theorem 3.1 hold in this case, though we will
+restrict ourselves to the case of k > c∗ > 0 uniformly bounded below away from 0 and we will have
+less explicit constants arising in the estimates for large k. We prove for any 0 < γ < 12 the slightly
+modified bounds
+                                  k(I − R)f kH 1+γ (A) ≥ c− (k) kf kH γ (A) ,                         (44)
+                                        k(I + R)f kH γ (A) ≥ c+ (k) kf kH γ (A) ,                     (45)
+where c± (k) are constants depending only on k. Here the operator R is defined analogously to before,
+now with Dirichlet boundary conditions on the obstacle ∂Ω5 = ∂K for Ω5 an open, convex set contained
+in Ω, and A = ∂Ω4 is the right side of the square. The proof of these bounds involve a boundary control
+estimate using microlocal analysis. With more careful microlocal methods, these bounds can likely
+be improved and optimized, though we do not pursue this here. As we are not trying to track the
+dependence of the estimates on k, we now use the standard fractional Sobolev spaces H γ (A) on the
+boundary.
+
+                                                          ∂Ω1
+
+
+
+
+                                                                ∂Ω5
+                                  ∂Ω2                                          ∂Ω4
+
+
+
+
+                                                          ∂Ω3
+
+
+                            Figure 2. A schematic of the obstacle problem.
+
+   First, we consider estimate (44). Following the first steps of the proof in Section 3, we may assume
+that kf kH γ (A) = 1, and so
+                      1 ≤ kkukH γ (A) + k∂ν ukH γ (A) ≤ kkukH 1+γ (A) + k∂ν ukH γ (A) .
+Therefore, the desired estimates on I ± R will follow once we prove the existence of C± (k) > 0 such
+that
+                                                1                                           1
+                 k∂ν ukH γ (A) ≤ C− (k)kukH
+                                          4
+                                            1+γ (A) ,           kkukH γ (A) ≤ C+ (k)k∂ν ukH
+                                                                                          4
+                                                                                            γ (A) .   (46)
+
+   We now proceed to replicate the rest of the proof from Section 3. Under the restriction to k > c∗
+and since the obstacle is star-shaped, Theorem A.6 in [GPS19] ensures that the analogous elliptic
+estimates to Lemma 3.1 continue to hold. Lemma 3.2 also follows using the same proof since we have
+Dirichlet boundary conditions on the obstacle. We emphasize however that the bounds on the normal
+derivatives only hold on Ω1,2,3 := ∂Ω1 ∪ ∂Ω2 ∪ ∂Ω3 , as the proof gives bounds only on the normal
+derivatives of the components of the boundary with impedance boundary conditions. Even with these
+lemmas in hand, the proof of Proposition 3.1 involves integration by parts estimates with well chosen
+vector fields to fit the polygonal nature of the problem. In particular, the proof of Proposition 3.1
+would now pick up an error term involving the normal derivative of u on the obstacle. As a result, we
+cannot in general use these techniques when there is an obstacle, and a modification is required.
+                  QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                              19
+
+
+   Therefore, we will establish both estimates in (46) using the strategy of the proof of Proposition
+3.2. Note that we have restricted here to k uniformly bounded away from 0, and hence, we only
+need to consider Case 2 of the proof. The other key difference, needed to allow for obstacles in our
+estimates, is that we need to generalize the results in Lemma 3.3 to give boundary control on the
+three quadrilateral walls ∂Ω1,2,3 away from the shared wall A = ∂Ω4 and the obstacle itself ∂Ω5 . The
+resulting boundary control estimates that we require are of the following form. We similarly write
+∂Ω1,2,3,4 := ∂Ω1 ∪ ∂Ω2 ∪ ∂Ω3 ∪ ∂Ω4 to refer to the full set of boundaries for the quadrilateral.
+Proposition 4.1. Let c∗ > 0 and w be an L2 (Ω)-normalized function satisfying
+                 (∆ + k 2 V )w = h in Ω,         ∂ν w = 0 on ∂Ω1,2,3 ,                w = 0 on ∂Ω5   (47)
+
+for some h ∈ H 1 (Ω) and k 2 > c∗ . Suppose that either w = 0 on ∂Ω4 , or ∂ν w = 0 on ∂Ω4 . Then, for
+each ǫ > 0 there exists C > 0 (depending only on c∗ and ǫ) such that
+                            kwkH 1 (Ω) ≤ Ck ǫ khkH 1 (Ω) + kwkH 1 (∂Ω1,2,3 ) .
+                                                                            
+                                                                                                 (48)
+   This estimate does not appear in the literature to our knowledge, but it is very similar to estimates
+derived in [Bur91, BZ04] related to observability/control theory for Schrödinger equations in various
+geometries. The key components required to prove such estimates are dynamical control of geodesics
+that intersect the control region and a resolvent estimate that determines how much one can concentrate
+on a non-degenerate hyperbolic orbit. The proof of this estimate involves some technical microlocal
+analysis tools that exceed the scope of this section, but we give an overview of the proof in Appendix A.
+   We now demonstrate how to obtain the first estimate in (46) by adapting the proof of Proposition
+3.2. Using Proposition 4.1 instead of Lemma 3.3, we can approach the proof of this estimate using
+a Green’s function very similarly to the proof of Proposition 3.2. The main difference is due to the
+gradient of w on ∂Ω1,2,3 appearing in the right hand side of the estimate in Proposition 4.1. This means
+that we require control on a higher order derivative of u on ∂Ω1,2,3 , and this is why our estimates on
+I ± R require fractional Sobolev spaces.
+   We now begin our adaptation of the proof of Proposition 3.2. Namely, let us take {µm }m≥0 to be
+the eigenvalues of the problem
+                                    
+                                    (∆ + µm )wm = 0 in Ω,
+                                    
+                                      ∂ν wm = 0             on ∂Ω1,2,3 ,
+                                    
+                                      wm = 0                on ∂Ω4,5 ,
+                                    
+
+with corresponding orthonormal eigenfunctions wm , where ∂Ω4,5 := ∂Ω4 ∪ ∂Ω5 . We note that we take
+Dirichlet boundary conditions on A = ∂Ω4 since we wish to observe control on the normal derivatives
+there.
+   To prove the first estimate in (46), we may assume without loss of generality that
+                                                                     1
+                                       kukH 1+γ (A) < kukH
+                                                         4
+                                                           1+γ (A) .
+
+
+By the analogous statement to Lemma 3.2, it therefore follows that
+                                                                                  1
+                         k∂ν ukL2 (∂Ω1,2,3 ) + kkukL2(∂Ω1,2,3 ) ≤ C(k)kukH
+                                                                         2
+                                                                           1+γ (A) ,
+
+
+where here and throughout C(k) is a constant depending only on k (and which may change from
+line-to-line). Since ∂ν u = −iku on ∂Ω1,2,3 and ∇u is bounded on ∂Ω1,2,3 , by interpolation we have
+                                                                                  1
+                            k∇ukH γ (∂Ω1,2,3 ) + kkukL2(∂Ω) ≤ C(k)kukH
+                                                                     4
+                                                                       1 (A) .                       (49)
+
+To now prove the first estimate in (46), let us take
+                                               X
+                                     w=                            (wm , u)wm ,
+                                           |µm   −k2 |<c   0 (k)
+20                                      T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+
+and note then that
+                                                                     X
+                               (∆ + k 2 )w = h, h =                                (k 2 − µm )(wm , u)wm                    (50)
+                                                              |µm   −k2 |≤c    0
+
+and
+                                                                                                          2
+                                                           X
+                         khk2H 1 (Ω) ≤ Ck 2 c20                          |(wm , u)|2 = Ck 2 c20 kwkL2 (Ω) .                 (51)
+                                                     |µm   −k2 |≤c   0
+
+
+Here c0 = c0 (k) is a constant depending on k to be prescribed below. Defining the modified Green’s
+function
+                                             X         1
+                           G̃k,c0 (x, x′ ) =         2 − µ2
+                                                            wm (x)wm (x′ ),
+                                              2
+                                                   k      m
+                                                      |µm −k |>c0
+                           2
+we see that for |µm − k | ≤ c0 , we have
+                                     ˆ
+                                        wm (x′ )G̃k,c0 (x, x′ )dx′ = 0.
+                                                Ω
+Letting ũ = u − w gives
+                                             (∆ + k 2 )ũ = −h
+                                            
+                                            
+                                                                              in Ω
+                                            
+                                            ∂ ũ = ∂ u
+                                               ν      ν                        on ∂Ω1,2,3 ,
+                                            
+                                            
+                                            ũ = 0                            on ∂Ω5 ,
+                                             ũ = u                            on A = ∂Ω4 .
+                                            
+
+Thus,                            ˆ                                                   ˆ
+                   ũ(x) = −                 G̃k,c0 (x, x′ )∂ν u(x′ )dx′ −                  ∂ν G̃k,c0 (x, x′ )u(x′ )dx′
+                                  ∂Ω1,2,3                                               A
+                                   2
+since (ũ, wm ) = 0 for |µm − k | ≤ c0 .
+   Following the proof of Proposition 3.2 mutatis mutandis, taking kgkL2 (Ω) = 1, we construct the
+function                                       ˆ
+                                    Fk (x) = −   G̃k,c0 (x, x′ )g(x′ )dx′
+                                                              Ω
+satisfying the equation
+               (∆ + k 2 )Fk = −Π̃k g in Ω,                  ∂ν Fk = 0 on ∂Ω1,2,3 ,                    Fk = 0 on ∂Ω4,5 .
+Once again, we use Π̃k to denote the projection operator away from the eigenfunctions wm , with
+|µm − k 2 | ≤ c0 . Using elliptic estimates in the square [Gri11], this ensures that kFk kH 2 (Ω) ≤ C(k).
+Combining this estimate with the expression
+                   ˆ                  ˆ                             ˆ
+                      ũ(x)g(x)dx =          Fk (x′ )∂ν u(x′ )dx′ +   ∂ν Fk (x′ )u(x′ )dx′ ,
+                     Ω                          ∂Ω1,2,3                                       A
+                                                                                                          1/4
+the estimates in (49) thus give the k-dependent bound kũkL2 (Ω) ≤ C(k) kukH 1+γ (A) . Using the equation
+for ũ, and applying the elliptic estimate
+                                                                                                
+            kũk 32 +γ  ≤ C(k) kũkL2 (Ω) + khk − 21 +γ   + kũkH 1+γ (A) + k∂ν ũkH γ (∂Ω1,2,3 ) ,  (52)
+               H     (Ω)                                       H            (Ω)
+
+we also have the bound
+                                                                                                     
+                                                                                             1/4
+                                kũk     3          ≤ C(k) khk               1          + kukH 1+γ (A) .                    (53)
+                                       H 2 +γ (Ω)                        H − 2 +γ (Ω)
+
+The estimate (52) is stated in [Gri11], Section 1.5 (specifically following the discussion of the proof
+Theorem 1.5.2.4) and is proved using interpolation estimates established in [Gri66]. Recalling that
+ũ = u − w, and applying the trace estimate for convex polygons, this implies that
+                                                                                                                1/4
+                kwkH 1+γ (∂Ω1,2,3 ) − kukH 1+γ (∂Ω1,2,3 ) ≤ C(k)[khk                           1        + kukH 1+γ (A) ].
+                                                                                         H − 2 +γ (Ω)
+                   QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                                   21
+
+
+Using (51), we can choose c0 = c0 (k) > 0 sufficiently small so that the factor of Ck ǫ khkH 1 (Ω) in the
+right hand side of (48) can be incorporated in the left hand side of the inequality. Therefore, applying
+Proposition 4.1 for this choice of c0 , we have
+                    kwkH 1 (Ω) ≤ Ck ǫ kwkH 1 (∂Ω1,2,3 )
+                                                                  1/4
+                               ≤ C(k)[khk        1          + kukH 1+γ (A) + kukH 1+γ (∂Ω1,2,3 ) ].
+                                             H − 2 +γ (Ω)
+
+Again choosing c0 = c0 (k) > 0 sufficiently small to absorb khk − 12 +γ into the left hand side, and using
+                                                               H
+(49), we obtain
+                                                                    1/4
+                                       kwkH 1 (Ω) ≤ C(k) kukH 1+γ (A) .                                    (54)
+The function w satisfies mixed Dirichlet-Neumann boundary conditions and the elliptic equation in
+(50). From this elliptic equation satisfied by w, we can therefore convert the estimate in (54) into an
+estimate on w in H 3/2+γ (Ω), and inserting this in (53) implies that
+                                                                        1/4
+                                     kukH 3/2+γ (Ω) ≤ C(k) kukH 1+γ (A) .
+Finally, the trace theorem implies the first estimate in (46).
+  The second estimate in (46),
+                                                                          1/4
+                                      kkukH γ (A) ≤ C+ (k) k∂ν ukH γ (A) ,
+follows using the same strategy of proof both as above and in the proof of Proposition 3.2, again using
+the estimate in Proposition 4.1 in place of Lemma 3.3.
+
+                                       5. Remarks and Examples
+5.1. Impedance eigenfunctions on the square. In this subsection, we discuss the estimates in
+Theorems 1.1, 1.2, and 3.1 both in terms of the spaces appearing and the dependence of the estimates
+on the frequency k. To do this, we will consider the special case where Ω is the unit square [0, 1] × [0, 1]
+and the potential V ≡ 1. We write down some explicit solutions to
+                                            (∆ + k 2 )u = 0 in S
+                                            ∂ν u + iku = 0 on ∂S\A                                         (55)
+                                            ∂ν u + iku = f on A,
+by first separating variables and looking at the eigenvalues and eigenfunctions of the impedance problem
+on [0, 1].
+Lemma 5.1. The eigenvalues of
+                                             w′′ (y) = −λ2 w(y) in [0, 1]
+                                  w′ (1) + ikw(1) = −w′ (0) + ikw(0) = 0
+are given by the solutions λ = λn of
+                                                       (1 − kλ−1 )2
+                                              e2iλ =                ,
+                                                       (1 + kλ−1 )2
+with corresponding eigenfunctions
+                              wn (y) = An (λn + k)eiλn y + (λn − k)e−iλn y .
+                                         
+
+    This lemma follows immediately from solving the ODE on [0, 1] with the impedance boundary
+conditions. The solution of (55) with fn = wn from Lemma 5.1 is then given by un (x, y) = vn (x)wn (y),
+with vn (x) satisfying vn′′ (x) = (λ2n −k 2 )vn (x) on [0, 1] and the boundary conditions −vn′ (0)+ikvn (0) = 0,
+vn′ (1) + ikvn (1) = 1. Solving this ODE, and setting µ2n = λ2n − k 2 gives
+                                            (µn + ik)eµn x + (µn − ik)e−µn x
+                                 vn (x) =                                    .                             (56)
+                                            (µn + ik)2 eµn − (µn − ik)2 e−µn
+22                             T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+
+We use this construction to study the type of bounds that we can and cannot obtain on the operators
+I ± R.
+    1) We first show that for any fixed k, the operator I −R is not bounded from below as an operator
+       from L2 (A) to itself: For k fixed and n large, the eigenvalues λn from Lemma 5.1 have the
+       asymptotics
+                               λn = nπ + Ok (n−1 ),         µn = nπ + Ok (1).
+        Therefore, the functions vn (x) from (56) satisfy
+                                      1
+                            vn (1) = nπ + Ok (n−2 ),        vn′ (1) = 1 + Ok (n−1 ).
+        As a result of these asymptotics, since (I − R)fn (y) = 2kun (1, y) = 2kvn (1)wn (y), we have
+                                  k(I − R)fn kL2 (A)         2k
+                                                        =       + Ok (n−2 ).
+                                      kfn kL2 (A)            nπ
+        Since n can be any positive integer, we indeed see that I − R is not bounded from below as
+        an operator from L2 (A) to itself.
+     2) We next use the functions un (x, y) to show that the constant appearing in the lower bound on
+        the operator I + R in Theorem 3.1 cannot be taken independent of k, for large k. Since
+                   (I + R)fn (y) = 2∂x un (1, y) = 2vn′ (1)wn (y),            fn (y) = wn (y),       (57)
+        we will do this by choosing n (depending only on k) to make vn′ (1) small.  By the definition
+        of vn from (56), we therefore want to make µn as small as possible. Given a small α > 0, we
+        consider the sequence of k = kn such that k + k α is equal to nπ, and write
+                                            λn = k + k α + iδn .
+        Then, λn is an eigenvalue provided δn satisfies
+                                            α             (k α + iδn )2
+                                   e2ik+2ik −2δn =                         .
+                                                        (2k + k α + iδn )2
+        For large k, we therefore require
+                                                    k 2α
+                                   e−2δn =                   + O(δn k −2 ),
+                                                (2k + k α )2
+        which has a solution for δn with δn = O(log(k)). In particular, µ2n = λ2n −k 2 = 2k 1+α +O(k 2α ),
+        and so from (56),
+                                 |vn′ (1)| = O(µn k −1 ) = O(k −1/2+α/2 ).
+        Using this in (57) shows that
+                                   k(I + R)fn kL2 (A)
+                                                          ≤ Ck −1/2+α/2 ,
+                                        kfn kL2 (A)
+        and hence the constant in the second estimate in Theorem 3.1 must tend to 0 at least at this
+        rate as k increases.
+
+5.2. Use of W in the numerical scheme. As we described in the Introduction, our motivation for
+analysing the operator W is in its use in merge operations in numerical schemes. In the scheme used
+in [GBM15], the operator W is only applied to operators Qj that take the following form:
+   Given h ∈ L2 (∂S\A), let vj solve
+                                   
+                                            2
+                                   (∆ + k Vj )wj = 0 in S
+                                   
+                                     ∂ν wj + ikwj   = h on ∂S\A
+                                   
+                                     ∂ν wj + ikwj   = 0 on A.
+                                   
+                  QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                              23
+
+
+We again then define the operator Qj on L2 (A) by Qj h = ∂ν wj − ikwj A . Then, under Assumption 1
+on the potential Vj , using Proposition 2.1, the functions wj satisfy the following elliptic estimates,
+                             kkwj kL2 (A) + k∂y wj kL2 (A) ≤ C khkL2 (∂S\A) .
+
+In particular, kQj hkL2 (A) ≤ C khkL2 (∂S\A) . Moreover, since ∂x wj + ikwj = 0 on A, we have
+
+                          k −1 ∂y Qj h = k −1 ∂y ∂x wj − i∂y wj A = −2i∂y wj A .
+Therefore, using Theorem 1.2 we obtain
+                                                                                      
+                 kW Qj hkL2 (A) ≤ Cδ∗ (1 + k)3(1+δ) kQj hkL2 (A) + k −1 ∂y Qj h L2 (A)
+                                ≤ Cδ∗ (1 + k)3(1+δ) khkL2 (∂S\A) .
+
+In particular, for this composition of operators we do not have the loss of a derivative in the estimate.
+Moreover, this bound is uniform in k, for small frequency k. Since, from Lemma 2.1, Rj is uniformly
+bounded as an operator from L2 (A) to itself, the above estimates for W Qj also hold for the operators
+W Rm Qj . This is important because in the merge process from [GBM15], as shown in the expressions
+in (8) and (9), it is these compositions of operators that are used iteratively to reconstruct the ItI
+operators in the original domain in terms of those of the hierarchical tree of square or rectangular
+boxes in the partition.
+
+
+                    Appendix A. The Obstacle Control Theory Estimate
+   In this appendix we provide an overview of the microlocal analysis results and tools required to
+establish the boundary control estimate in Proposition 4.1. In particular, we recall here the black box
+control theory and observability machinery from the work of Burq-Zworski [BZ04], which in turn relies
+on resolvent estimates for exterior scattering problems. Resolvent estimates for various scattering
+settings can be read about, for example, in [DZ19], though we will recall the necessary literature for
+our setting below. Hence, we especially refer the reader to Section 6 of [BZ04] for several applications
+that begin with resolvent estimates of the form considered here.
+   The results from [BZ04] are designed to apply to a wide variety of situations and the proofs involve
+microlocal analytic techniques such as propagation of singularities estimates and semiclassical defect
+measures that are beyond the scope of the current study. Hence, we will state the estimates that can
+be inferred in our setting of a domain with mixed boundary conditions and an obstacle with Dirichlet
+boundary conditions, but with notation simplified to that we have used above in our analysis. While the
+estimate (48) in Proposition 4.1 does not appear in the literature to our knowledge, it is a relatively
+straightforward, albeit technically challenging, application of the black box machinery. Hence, we
+forego some details here for clarity.
+   As in Section 4 (see Figure 2), we will consider the operator −∆ on the rectangle Ω. Here, we
+are imposing Dirichlet boundary conditions on the obstacle boundary, referred to as ∂Ω5 , Dirichlet or
+Neumann boundary conditions on the gluing side, referred to as ∂Ω4 , and imposing Neumann boundary
+conditions on the remaining exterior boundary components ∂Ω1,2,3 . In addition, we will consider the
+domain, X, which denotes a properly selected double of Ω that is a compact manifold having reflected
+across ∂Ω4 , and Y , an open subset of this manifold X containing the resulting obstacles. See Figure 3
+for a sketch of what we intend with X and Y . For simplicity, we will still refer to the outer boundary
+of the manifold X as ∂Ω1,2,3 .
+   The proofs of the main Theorems 1 and 8 in [BZ04] are given in Section 6 of that work and are
+related to observability of time-dependent equations, though they are closely related to our desired
+estimates. Indeed, the observability estimates in these theorems are seen to be equivalent to a family of
+resolvent estimates that are related to underlying geometry of the domains in question. For solutions
+w of the equations in (47), the resolvent estimates in [BZ04] are very similar to the estimates given in
+(48). The main results that we require to obtain such an estimate are those found in Theorem 6 of
+24                                T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+
+[BZ04], which allow us to establish the following estimate,
+                                                 1
+                                                                                              
+               kwkH 1 (Ω) ≤ log(1 + k 2 ) hk 2 i− 2 k(−∆ − k 2 )wkH 1 (Ω) + kwkH 1 (∂Ω1,2,3 )         (58)
+for our specific geometry. Proving this estimate will clearly result in the proof of Proposition 4.1. The
+logarithm in the above estimates will be related to a natural logarithmic loss in a resolvent estimate
+in the exterior to convex obstacles (see (62) below).
+   In order to prove (58), one must establish first that elliptic estimates hold on the region away from
+Y corresponding to boundary control results of the form
+                               1
+                                                                                                    
+    kχX\Y wkH 1 (Ω) ≤ C hk 2 i− 2 k(−∆ − k 2 )wkH 1 (Ω) + kwkH 1 (∂Ω1,2,3 ) + O(hk 2 i−∞ )kwkH 1 (Ω) , (59)
+where χX\Y is a smooth cut-off function supported in a neighborhood X \ Y and χX\Y = 1 on X \ Y .
+Second, we require a resolvent estimate on the black box exterior region given by taking the obstacles
+in Y embedded in all of R2 . More precisely, take Ω′5 to be the union of the obstacle with boundary
+∂Ω5 and its reflection about A, then take
+                              (−∆ − k 2 )v = h in R2 \ Ω′5 ,      v = 0 on ∂Ω′5 ,
+where the operator −∆ − k 2 is taken to have outgoing radiation conditions. Then, we require that for
+a similarly defined cut-off function χY to a neighborhood of the black box region Y that
+                                                      1
+                                                                                           
+             kvkH 1 (R2 \Ω′5 ) ≤ log(1 + k 2 ) hk 2 i− 2 kχY (−∆ − k 2 )χY vkH 1 (R2 \Ω′5 ) , |k| → ∞, (60)
+where v is taken to be a smooth function, compactly supported within the support of χY , and again
+the logarithmic dependence upon k is related to the geometry of the black box region.
+   The estimate (48) will therefore follow directly from Theorem 6 of [BZ04] provided we can establish
+the necessary elliptic estimates on X \ Y to establish (59) and apply a resolvent estimate exterior to
+convex obstacles for (60).
+   Estimate (59) follows from a series of operations involving reflection operations on the domain and
+applying the Lifting Lemma of Bardos-Lebeau-Rauch [BLR92, Theorem 2.2]. We recall the statement
+of the result here for solutions of the wave equation.
+Lemma A.1 ([BLR92], Theorem 2.1). Let M be a compact Riemannian manifold with smooth bound-
+ary, ∂M . Suppose that q ∈ T ∗ (∂M ) is a non-diffractive point and that u is a distribution defined in a
+sufficiently small neighborhood of q in M , say U , such that
+                   − ∆u ∈ C ∞ (U ), u|∂M ∈ H s (U ∩ ∂M ), ∇u|∂M ∈ H s−1 (U ∩ ∂M ).                    (61)
+              s
+Then, u ∈ H (U ) with the proper interpretation of microlocal regularity up to the boundary.
+   The result essentially states that anything near a smooth part of the boundary is controlled by
+the boundary. Trivially, this extends to eigenfunctions. Estimate (59) and its classical analog would
+both follow from (61) were the boundary of our quadrilateral domain smooth, as discussed in [BZ04].
+Since our boundary is piecewise smooth and in Proposition 4.1 we are studying mixed homogeneous
+Neumann and Dirichlet boundary conditions, we need a slight modification. To handle our domain
+and boundary conditions, on a rectangle with Neumann (resp. Dirichlet) boundary conditions, we
+can do a series of even (resp. odd) reflections and explore boundary control in a domain with joint
+Neumann/periodic boundary conditions. First, we perform an odd reflection about ∂Ω4 when it is
+a Dirichlet exterior boundary or an even reflection when it is Neumann such that we have a domain
+with two obstacles and care as such only about boundary control on all 4 sides of the new domain, see
+Figure 3.
+   In the region X \ Y , we thus have the boundary control in (59) if the boundary were smooth. In
+our case, we must simply do another even reflection first in the vertical direction, giving a cylindrical
+domain with Neumann boundary conditions on the vertical edges and periodic on the horizontal edges,
+see the Left panel of Figure 4 where we represent periodic boundary conditions with red and Neumann
+with blue (color online). This gives boundary control for all components of the function that will hit the
+now smooth Neumann boundaries. A symmetric reflection gives a cylindrical domain with Neumann
+                   QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                                  25
+
+
+                                 X
+                                                   Y
+
+
+
+
+ Figure 3. A schematic of the obstacle problem after the reflection to remove the ∂Ω4 boundary.
+
+boundary conditions on the horizontal edges and periodic on the vertical edges, see the Right panel
+of Figure 4 where we represent periodic boundary conditions with red and Neumann with blue (color
+online). Applying this sequentially proves the boundary control from all remaining geodesics that
+would only intersect the horizontal boundary.
+
+
+
+
+         Figure 4. A schematic of the obstacle problem after horizontal reflection (Left) and
+         vertical reflection (Right).
+
+   The estimate in (60) for the black box in a neighborhood of the obstacle and shared domain wall,
+follows from the work of Ikawa ([Ika83]) and Gérard ([Gér88]). This states that the resolvent R(k) =
+(−∆ − k 2 )−1 exterior to a collection of Dirichlet convex obstacles satisfies
+                                                               loghki
+                                       kχR(k)χkL2 →L2 ≤ C0            .                                   (62)
+                                                                 hki
+See also the recent book of Dyatlov-Zworski [DZ19], Chapter 6 and specifically related estimates in
+Section 6.3. In the case of single obstacle scattering, one has
+                                                                1
+                                       kχR(k)χkL2 →L2 ≤ C0
+                                                              hki
+see [TZ00].
+   Therefore, we have established the appropriate estimates (59) and (60), and hence the proof of (48)
+thus follows from Theorem 6 of [BZ04].
+
+                                                References
+[BB10]     Alex H Barnett and Timo Betcke. An exponentially convergent nonpolynomial finite element method for
+           time-harmonic scattering from polygons. SIAM Journal on Scientific Computing, 32(3):1417–1441, 2010.
+[BD97]     Jean-David Benamou and Bruno Desprès. A domain decomposition method for the Helmholtz equation and
+           related optimal control problems. Journal of Computational Physics, 136(1):68–82, 1997.
+26                                 T. BECK, Y. CANZANI, AND J.L. MARZUOLA
+
+
+[BGT82]    Alvin Bayliss, Max Gunzburger, and Eli Turkel. Boundary conditions for the numerical solution of elliptic
+           equations in exterior regions. SIAM Journal on Applied Mathematics, 42(2):430–451, 1982.
+[BH14]     Alex H Barnett and Andrew Hassell. Fast computation of high-frequency Dirichlet eigenmodes via spec-
+           tral flow of the interior Neumann-to-Dirichlet map. Communications on Pure and Applied Mathematics,
+           67(3):351–407, 2014.
+[BHT18]    Alex H Barnett, Andrew Hassell, and Melissa Tacy. Comparable upper and lower bounds for boundary values
+           of Neumann eigenfunctions and tight inclusion of eigenvalues. Duke Mathematical Journal, 167(16):3059–
+           3114, 2018.
+[BLR92]    Claude Bardos, Gilles Lebeau, and Jeffrey Rauch. Sharp sufficient conditions for the observation, control,
+           and stabilization of waves from the boundary. SIAM journal on control and optimization, 30(5):1024–1065,
+           1992.
+[Bro94]    Russell Brown. The mixed problem for Laplace’s equation in a class of Lipschitz domains. Comm. Partial
+           Differential Equations, 19(7-8):1217–1233, 1994.
+[BSW16]    Dean Baskin, Euan A Spence, and Jared Wunsch. Sharp high-frequency estimates for the Helmholtz equation
+           and applications to boundary integral equations. SIAM Journal on Mathematical Analysis, 48(1):229–267,
+           2016.
+[Bur91]    Nicolas Burq. Contrôle de l’équation de Schrödinger en présence d’obstacles strictement convexes. In
+           Journées “Équations aux Dérivées Partielles” (Saint Jean de Monts, 1991), pages Exp. No. XIV, 11. École
+           Polytech., Palaiseau, 1991.
+[BZ04]     Nicolas Burq and Maciej Zworski. Geometric control in the presence of a black box. Journal of the American
+           Mathematical Society, 17(2):443–471, 2004.
+[Chr17]    Hans Christianson. Equidistribution of Neumann data mass on triangles. Proc. Amer. Math. Soc.,
+           145(12):5247–5255, 2017.
+[CX19]     Hans Christianson and Jin Xi. Neumann data mass on perturbed triangles. 2019.
+[DT83]     Jean Descloux and Michael Tolley. An accurate algorithm for computing the eigenvalues of a polygonal
+           membrane. Computer Methods in Applied Mechanics and Engineering, 39(1):37–53, 1983.
+[DZ19]     Semyon Dyatlov and Maciej Zworski. Mathematical theory of scattering resonances, volume 200. American
+           Mathematical Soc., 2019.
+[EM77a]    Björn Engquist and Andrew Majda. Absorbing boundary conditions for numerical simulation of waves.
+           Proceedings of the National Academy of Sciences, 74(5):1765–1766, 1977.
+[EM77b]    Björn Engquist and Andrew Majda. Absorbing boundary conditions for the numerical simulation of waves.
+           Math. Comp., 31(139):629–651, 1977.
+[EM79]     Bjorn Engquist and Andrew Majda. Radiation boundary conditions for acoustic and elastic wave calculations.
+           Communications on pure and applied mathematics, 32:313–357, 1979.
+[FHT20]    Daniel Fortunato, Nicholas Hale, and Alex Townsend. The ultraspherical spectral element method. Journal
+           of Computational Physics, page 110087, 2020.
+[FKS15]    Sonia Fliss, Dirk Klindworth, and Kersten Schmidt. Robin-to-Robin transparent boundary conditions for
+           the computation of guided modes in photonic crystal wave-guides. BIT, 55(1):81–115, 2015.
+[FMP09]    Qianqian Fang, Paul M Meaney, and Keith D Paulsen. Viable three-dimensional medical microwave tomog-
+           raphy: Theory and numerical experiments. IEEE transactions on antennas and propagation, 58(2):449–458,
+           2009.
+[FSU19]    Joel Feldman, Mikko Salo, and Gunther Uhlmann. Calderón problem: An introduction to inverse problems.
+           Preliminary notes on the book in preparation, 2019.
+[GBM15]    Adrianna Gillman, Alex H Barnett, and Per-Gunnar Martinsson. A spectrally accurate direct solution
+           technique for frequency-domain scattering problems with variable media. BIT Numerical Mathematics,
+           55(1):141–170, 2015.
+[Gér88]   Christian Gérard. Asymptotique des pôles de la matrice de scattering pour deux obstacles strictement con-
+           vexes, volume 111. Société mathématique de France, 1988.
+[GLS21]    Jeffrey Galkowski, David Lafontaine, and Euan A Spence. Local absorbing boundary conditions on fixed
+           domains give order-one errors for high-frequency waves. arXiv preprint arXiv:2101.02154, 2021.
+[GM14]     Adrianna Gillman and Per-Gunnar Martinsson. A direct solver with o(n) complexity for variable coefficient
+           elliptic pdes discretized via a high-order composite spectral collocation method. SIAM Journal on Scientific
+           Computing, 36(4):A2023–A2046, 2014.
+[GPS19]    Ivan G Graham, Owen R Pembery, and Euan A Spence. The Helmholtz equation in heterogeneous media:
+           a priori bounds, well-posedness, and resonances. Journal of Differential Equations, 266(6):2869–2923, 2019.
+[Gri66]    Pierre Grisvard. Commutativité de deux foncteurs d’interpolation et applications. J. Math. Pures Appl. (9),
+           45:143–206, 1966.
+[Gri11]    Pierre Grisvard. Elliptic problems in nonsmooth domains. SIAM, 2011.
+[HT15]     Xiaolong Han and Melissa Tacy. Sharp norm estimates of layer potentials and operators at high frequency.
+           Journal of Functional Analysis, 269(9):2890–2926, 2015.
+[Ika83]    Mitsuru Ikawa. On the poles of the scattering matrix for two strictly convex obstacles. Journal of mathematics
+           of Kyoto university, 23(1):127–194, 1983.
+                    QUANTITATIVE BOUNDS ON IMPEDANCE-TO-IMPEDANCE OPERATORS                                         27
+
+
+[JLF06]    Patrick Joly, Jing-Rebecca Li, and Sonia Fliss. Exact boundary conditions for periodic waveguides containing
+           a local perturbation. Commun. Comput. Phys., 1(6):945–973, 2006.
+[KM90]     Andreas Kirsch and Peter Monk. Convergence analysis of a coupled finite element and spectral method in
+           acoustic scattering. IMA journal of numerical analysis, 10(3):425–447, 1990.
+[KM94]     Andreas Kirsch and Peter Monk. An analysis of the coupling of finite-element and Nyström methods in
+           acoustic scattering. IMA Journal of numerical analysis, 14(4):523–544, 1994.
+[Mar19]    Per-Gunnar Martinsson. Fast direct solvers for elliptic PDEs. SIAM, 2019.
+[Mel95]    Jens Markus Melenk. On generalized finite element methods. PhD thesis, research directed by Dept. of
+           Mathematics.University of Maryland at College Park, 1995.
+[MMPR20] Lorenzo Mascotto, Jens M Melenk, Ilaria Perugia, and Alexander Rieder. FEM–BEM mortar coupling for
+           the Helmholtz problem in three dimensions. Computers & Mathematics with Applications, 80(11):2351–2378,
+           2020.
+[MW99]     Peter Monk and Da-Qing Wang. A least-squares method for the Helmholtz equation. Computer Methods in
+           Applied Mechanics and Engineering, 175(1-2):121–136, 1999.
+[Nac96]    Adrian I Nachman. Global uniqueness for a two-dimensional inverse boundary value problem. Annals of
+           Mathematics, pages 71–96, 1996.
+[PTB17]    Michael Pedneault, Catalin Turc, and Yassine Boubendir. Schur complement domain decomposition methods
+           for the solution of multiple scattering problems. IMA Journal of Applied Mathematics, 82(5):1104–1134,
+           2017.
+[Tat98]    Daniel Tataru. On the regularity of boundary traces for the wave equation. Ann. Scuola Norm. Sup. Pisa
+           Cl. Sci., 26(1):185–206, 1998.
+[TZ00]     Siu-Hung Tang and Maciej Zworski. Resonance expansions of scattered waves. In Comm. Pure Appl. Math.
+           Citeseer, 2000.
+[WB10]     Eddie Wadbro and Martin Berggren. High contrast microwave tomography using topology optimization
+           techniques. Journal of computational and applied mathematics, 234(6):1773–1780, 2010.
+[WdHX11] Shen Wang, Maarten V de Hoop, and Jianlin Xia. On 3d modeling of seismic wave propagation via a
+           structured parallel multifrontal direct Helmholtz solver. Geophysical Prospecting, 59(Modelling Methods for
+           Geophysical Imaging: Trends and Perspectives):857–873, 2011.
+   Email address: tbeck7@fordham.edu
+
+   Department of Mathematics, Fordham University, John Mulcahy Hall, Bronx, NY 10458
+
+   Email address: canzani@email.unc.edu
+
+  Department of Mathematics, University of North Carolina at Chapel Hill, CB#3250 Phillips Hall,
+Chapel Hill, NC 27599
+
+   Email address: marzuola@math.unc.edu
+
+  Department of Mathematics, University of North Carolina at Chapel Hill, CB#3250 Phillips Hall,
+Chapel Hill, NC 27599
+

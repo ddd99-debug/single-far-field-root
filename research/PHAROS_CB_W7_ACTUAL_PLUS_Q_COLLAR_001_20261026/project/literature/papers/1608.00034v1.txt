@@ -1,0 +1,1734 @@
+                                           Schur complement Domain Decomposition Methods for the solution
+                                                           of multiple scattering problems
+                                                                 Michael Pedneault, Catalin Turc, Yassine Boubendir
+arXiv:1608.00034v1 [math.NA] 29 Jul 2016
+
+
+
+
+                                                                                            Abstract
+                                                     We present a Schur complement Domain Decomposition (DD) algorithm for the solution
+                                                 of frequency domain multiple scattering problems. Just as in the classical DD methods we
+                                                 (1) enclose the ensemble of scatterers in a domain bounded by an artificial boundary, (2) we
+                                                 subdivide this domain into a collection of nonoverlapping subdomains so that the boundaries
+                                                 of the subdomains do not intersect any of the scatterers, and (3) we connect the solutions of
+                                                 the subproblems via Robin boundary conditions matching on the common interfaces between
+                                                 subdomains. We use subdomain Robin-to-Robin maps to recast the DD problem as a sparse
+                                                 linear system whose unknown consists of Robin data on the interfaces between subdomains—two
+                                                 unknowns per interface. The Robin-to-Robin maps are computed in terms of well-conditioned
+                                                 boundary integral operators. Unlike classical DD, we do not reformulate the Domain Decompo-
+                                                 sition problem in the form a fixed point iteration, but rather we solve the ensuing linear system
+                                                 by Gaussian elimination of the unknowns corresponding to inner interfaces between subdomains
+                                                 via Schur complements. Once all the unknowns corresponding to inner subdomains interfaces
+                                                 have been eliminated, we solve a much smaller linear system involving unknowns on the inner
+                                                 and outer artificial boundary. We present numerical evidence that our Schur complement DD
+                                                 algorithm can produce accurate solutions of very large multiple scattering problems that are
+                                                 out of reach for other existing approaches.
+                                                     Keywords: multiple scattering, domain decomposition methods.
+
+                                                    AMS subject classifications: 65N38, 35J05, 65T40,65F08
+
+
+                                           1    Introduction
+                                           The numerical simulation of interaction of acoustic, electromagnetic, and elastic waves with large
+                                           ensembles/clouds of scatterers, collectively referred to as multiple scattering, plays an important
+                                           role in a variety of applied fields such as seismology, meteorology, remote sensing, and underwater
+                                           acoustics, to name but a few. The excellent monograph of Martin [29] contains a comprehensive
+                                           account of both theoretical and numerical developments in this field.
+                                               While the direct extension of single scatterer solvers to multiple scatterers is in principle straight-
+                                           forward, solvers in the latter case are confronted by considerably larger-sized problems that exhibit
+                                           increasingly worse conditioning properties which can be attributed to the need to resolve com-
+                                           plicated multiple reflections between scatterers. Thus, Krylov subspace iterative solvers for the
+                                           associated linear algebra problems typically require very large numbers of iterations. Although cer-
+                                           tain preconditioning strategies can alleviate this issue to some extent in the diffuse case (e.g. when
+                                           the distances between scatterers are large with respect to the wavelength of the probing incident
+                                           wave) [3, 4], general purpose preconditioners that work effectively throughout the frequency range
+                                           are difficult to construct for boundary integral solvers for multiple scattering problems.
+
+
+                                                                                                1
+    On account of the limitations recounted above, the solution of multiple scattering problems
+involving large ensembles of scatterers has been approached through various approximations that
+render the computations tractable yet do not control the errors incurred. One of the most popular
+approaches is the Lax-Foldy method [16, 27] in which a multiple scattering scheme is set up to
+account for contributions on any one of the scatterers by the rest of the scatterers wherein the
+scatterers are replaced by point isotropic scatterers. Another widely used algorithm for solution
+of multiple scattering problems is the T-matrix method pioneered by Waterman [38]. The main
+idea in this method is to use particular solutions of Helmholtz equation to construct functional
+bases for incoming fields and outgoing (i.e. radiative) fields and to assign an operator between
+incoming fields impinging on a given scatterer and fields scattered by it using decompositions in
+those incoming/outgoing bases. This operator describes completely the geometrical and material
+properties of a single scatterer. Using the T-matrix framework, the solution of multiple scattering
+problems consists of combining the T-matrices for each individual scatterer in the ensemble in a
+large linear system. Truncated T-matrices can be computed by null-fields methods [38] or more
+reliably and whenever possible by boundary integral equation methods [21, 29, 26]. However,
+the T-matrix method that uses spherical multipole expansions suffers from numerical instabilities
+associated with fast growth of Hankel functions [29], and it was only recently that robust bases
+functions for T-matrix methods have been proposed and analyzed [18].
+    We approach the multiple scattering problem with Domain Decomposition Methods (DDM)
+which are divide and conquer strategies for solution of large-sized problems whose direct solutions
+is too costly or out of reach to existing resources. In a nutshell, DDM decompose the original
+problem (typically associated to a PDE) to be solved in a certain computational domain into
+subproblems associated to subdomains, so that each subproblem can be solved efficiently with
+existing methods. The solutions of each of these subproblems are interconnected via boundary
+conditions that reflect properties of the solution of the original problem. The latter solution is
+typically retrieved through a fixed point iterative procedure from the subproblem solutions [11, 32].
+However, the rate of convergence of the fixed point iterations is very slow [6]. In order to accelerate
+the speed of convergence of iterative DD algorithms, carefully designed transmission operators have
+been incorporated in the Robin data [17, 6].
+    We apply the DD strategy to multiple scattering problems by enclosing the ensemble/cloud
+of scatterers in a domain bounded by an artificial boundary, and we proceed by subdividing this
+domain into a collection of nonoverlapping subdomains so that the (artificial) boundaries of the
+subdomains do not intersect any of the scatterers. The original scattering problems is thus decom-
+posed into a sequence of multiple scattering subproblems in each of the subdomains. Following the
+common practice in DD methods for wave problems we connect the solutions of the subproblems
+via Robin boundary conditions matching on the common interfaces between subdomains [11]. Our
+DD approach is a direct solver that uses subdomain Robin-to-Robin maps defined as the operators
+that return outgoing Robin data on the boundary of the subdomain corresponding to solutions of
+the Helmholtz equation in that subdomain with (a) relevant physical boundary conditions on the
+scatterers included in the subdomain and (b) incoming Robin boundary conditions on the bound-
+ary of the subdomain. We use these Robin to Robin maps associated to each of the subdomains
+to recast the DD formulation for the solution of the multiple scattering problem into the form of
+a linear system whose unknown consists of global Robin data defined on the interfaces between
+subdomains—two unknowns per each interface. The matrix corresponding to this linear system
+has a block-sparse structure, the distributions of the populated blocks in the global matrix cor-
+responding to the interconnectivity between the subdomains. Harkening back to ideas pertaining
+
+
+                                                  2
+to nested dissection methods [19] and multifrontal methods [13] for the solution of sparse linear
+algebra problems related to finite difference/finite element discretizations, we solve the ensuing
+linear system by Gaussian elimination of the unknowns corresponding to inner interfaces between
+subdomains via Schur complements. We prove rigorously that the Schur complement elimination
+procedure does not break down. Once all the unknowns corresponding to inner subdomains inter-
+faces have been eliminated, we reduce the original linear system of equations to a much smaller
+one involving unknowns on the inner and outer artificial boundary. Basically, if O(N ) unknowns
+are needed for the solution of the global multiple scattering problem, our final stage linear system
+requires only O(N 1/2 ) unknowns.
+    The idea of using Robin-to-Robin maps as robust alternative to the more popular Dirichlet to
+Neumann maps can be traced back to the work [22] where it was used to good effect for calculations
+involving periodic waveguides containing defects/perturbations; see also [15] for a more recent
+application to computation of guided modes in photonic crystal waveguides. The ideas of using
+Schur complements for solution of DDM for wave propagation problems was presented in [5] in the
+context of scattering by deep cavities. The Schur complement elimination procedure that is central
+to our algorithm is equivalent to a hierarchical merging of the subdomains Robin-to-Robin maps
+to compute the global interior Robin-to-Robin map of the domain that contains inside the cloud of
+scatterers. The same idea was used in [20] for the solution of scattering problems in variable media,
+where subdomain spectral solvers are merged via Robin-to-Robin maps. This idea harkens back
+to the multidomain spectral solvers introduced in [34, 23, 35]. Similar ideas were used recently for
+multiple scattering problems [31] by random arrays of circular scatterers where the authors merge
+subdomain (slabs in their case) solutions via Dirichlet-to-Neumann operators. The authors in [31]
+refer to their algorithm as slab-clustering technique, and solve each slab (subdomain) problems
+with addition theorem multipole techniques for circular scatterers. Another application of DD
+Schur complement techniques can be found in computing in a stable manner the impedance of
+layered elastic media [33].
+    The central component of our algorithm is the use of Robin-to-Robin maps for subdomain
+problems that involve a collection of scatterers enclosed by an artificial boundary. The Robin data
+is exchanged on the artificial boundary and physically relevant boundary conditions are imposed
+on the scatterers, assumed to be homogeneous. We present a robust boundary integral operators
+based representation of the Robin-to-Robin maps that uses the regularization ideas developed
+in [8, 2]. We show that the polynomially graded mesh Nyström method introduced in [2, 12, 37]
+for discretization of Helmholtz boundary integral operators in Lipschitz domains leads to efficient
+calculations via direct solvers of subdomain Robin-to-Robin maps for two-dimensional multiple
+scattering problems. Once each subdomain Robin-to-Robin map is computed, we proceed with the
+hierarchical Schur complement elimination procedure that involves computing inverses of small and
+well conditioned matrices. In the final stage of our algorithm we solve directly a linear system that
+involves interior and exterior Robin-to-Robin maps on the boundary of the domain that encloses
+the ensemble of scatterers. This last inversion turns out to be the dominant contributor to the
+computational cost of our algorithm: if O(N ) discretization points are needed on the scatterers,
+the cost of our Schur complement DD algorithm is O(N 3/2 ). More importantly, since we essentially
+construct a direct solver for multiple scattering problems, multiple incidences can be treated with
+virtually no additional overhead. We present numerical evidence that our Schur complement DD
+algorithm gives rise to important computational savings over direct methods for the solution of
+multiple scattering problems.
+
+
+
+
+                                                 3
+2    Domain decomposition approach for multiple scattering prob-
+     lems
+We consider the problem of scattering by an ensemble of multiple disjoint scatterers Sp , p = 1, . . . , P ,
+that is find the scattered field us such that
+
+                                        ∆us + k 2 us = 0 in R2 \ ∪Pp=1 Sp
+                                           us + uinc = 0 on ∂Sp , p = 1, . . . , P
+                         lim r1/2 (∂us /∂r − ikus ) = 0                                                    (2.1)
+                        |r|→∞
+
+where k is a positive wavenumber and uinc is an incident field assumed to be a solution of the
+Helmholtz equation. The method of solution proposed in this paper can be extended to more
+general physical boundary conditions of the form Bp (us + uinc , ∂np us + ∂np uinc ) = 0 on ∂Sp (e.g.
+Neumann, mixed Dirichlet-Neumann, transmission) where the operators Bp , p = 1, . . . , P are
+assumed to be linear and to give rise to well posed Helmholtz problems (2.1). In equation (2.1),
+the exterior unit normals to the domains Sp are denoted by np . The scatterers Sp are assumed to
+be either closed Lipschitz scatterers or open scatterers (e.g. cracks).
+   Assumption: We assume that the collection of scatterers Sp , p = 1, . . . , P is contained in a box
+B0 that is the union of L non-overlapping boxes Bj , j = 1, . . . , 
+                                                                     L such that a given box Bj contains
+                                                              Q
+in its interior the scatterers Sj1 , . . . , SjQ , with ∪L
+                                                         j=1 ∪q=1 Sjq = ∪Pp=1 Sp . This assumption can
+be made more general by requiring that the box B0 is a union of non-overlapping subdomains Ωj
+such that none of the boundaries of those subdomains intersects one of scatterers. We also assume
+that the arrangement of boxes Bj , j = 1, . . . , L is two-dimensional, that is there are points on the
+skeleton ∪Lj=1 ∂Bj that belong to the boundaries of four distinct subdomains.
+    A Domain Decomposition (DD) approach for the scattering problem (2.1) consists of defining
+the subdomain solutions
+
+                       uj := (us + uinc )|Bj \∪Q Sj , 1 ≤ j ≤ L,         u0 := us |R2 \B0                  (2.2)
+                                                 q=1   q
+
+
+with Robin boundary conditions matching on the common interfaces between the subdomains Bj .
+More precisely, for two adjacent subdomains Bj and B` , with 1 ≤ j, ` ≤ L that share a common
+interface we denote by nj is the unit normal on ∂Bj ∩ ∂B` pointing toward the domain B` , and
+n` is the unit normal on ∂B` ∩ ∂Bj pointing toward the domain Bj respectively, so that nj = −n`
+on ∂Bj ∩ ∂B` . We enforce the continuity of us + uinc and its normal derivative on the common
+interfaces between adjacent boxes Bj and B`
+
+    uj |∂Bj ∩∂B` = u` |∂Bj ∩∂B` = u|∂Bj ∩∂B` ,         ∂nj uj |∂Bj ∩∂B` = −∂n` u` |∂Bj ∩∂B` = ∂nj u|∂Bj ∩∂B`
+
+in the classical form of Robin boundary conditions matching on the interfaces between subdomains
+
+                  ∆uj + k 2 uj    = 0 in Bj \ ∪Q
+                                               q=1 Sjq         uj = 0 on ∂Sjq , q = 1, . . . , Q           (2.3)
+                ∂nj uj − iη uj    = −∂n` u` − iη u` on ∂Bj ∩ ∂B` ,              η>0
+
+for all 1 ≤ j, ` ≤ L such that the subdomains Bj and B` share a common edge. For subdomains
+Bj , 1 ≤ j ≤ L that share an edge with ∂B0 we use the additional Robin boundary data matching
+
+                   ∂nj uj − iη uj = −∂n0 (u0 + uinc ) − iη (u0 + uinc ) on ∂Bj ∩ ∂B0                       (2.4)
+
+                                                           4
+where u0 is the solution to the following Helmholtz equation in R2 \ B0
+                            ∆u0 + k 2 u0 = 0 in R2 \ B0
+                           ∂n0 u0 − iηu0 = −∂nj (uj − uinc ) − iη(uj − uinc )         on ∂B0 ∩ ∂Bj
+                  1/2
+          lim r         (∂u0 /∂r − iku0 ) = 0
+         |r|→∞
+
+and ∂n0 is the normal derivative on ∂B0 with respect to the unit normal exterior n0 to B0 . Given
+that each of the subproblems in the subdomains Bj , j = 1, . . . , L and R2 \ B0 are well posed (see
+Section 2.2), the DD formulation is equivalent to the original problem (2.1). Classicaly, the DD
+formulation is solved via fixed point iterations [11, 32]. However, the rate of convergence of iterative
+DD is very slow, a possible remedy being the use of carefully designed transmission operators [6]
+in matching of Robin data. In contrast, our DD approach computes the global data g defined as
+              g = {gj` := (∂nj uj − iη uj )|∂Bj ∩∂B` , 0 ≤ j, ` ≤ L, meas(∂Bj ∩ ∂B` ) 6= 0}
+through a direct solver of the linear system whose unknown is g
+                                                   Dg = G                                                 (2.5)
+which results from rewriting equations (2.3) and (2.4). The matrix operator D can be written ex-
+plicitly in terms of subdomain Robin-to-Robin (RtR) maps/operators which we show in Section 2.2
+to be well defined for all wavenumbers k. Indeed, to each of these subproblems we associate a RtR
+map
+                                  S j (ψj ) := (∂nj uj + iη uj )|∂Bj                         (2.6)
+where uj is the solution of the following problem:
+
+                   ∆uj + k 2 uj    = 0 in Bj \ ∪Q
+                                                q=1 Sjq      uj = 0 on ∂Sjq , q = 1, . . . , Q
+                  ∂nj uj − iηuj    = ψj on ∂Bj .
+In addition to the RtR operators S j we will make use of subdomain to scatterer Robin-to-Cauchy
+data operators
+                                 Y j (ψj ) := (uj , ∂njq uj )|∪Q Sj .                      (2.7)
+                                                                 q=1   q
+
+We note that knowledge of subdomain Robin data g and the operators Y j allows us to compute the
+solution of the problem (2.1) via Green’s identities. In order to make the notation more suggestive,
+we will refer in what follows to the argument of the operator S j defined in equation (2.6) in the
+form
+                            S j (∂nj uj − iη uj )|∂Bj = (∂nj uj + iη uj )|∂Bj .
+ With the aid of these operators, we show next how the inner interface data (gj` , g`j ), (gj 0 ,`0 , g`0 j 0 ,
+(gjj 0 , gj 0 j ), and (g``0 , g`0 ,` ) corresponding to a four subdomain configuration depicted in Figure 1 (we
+assume that this is a subset of a bigger subdomain ensemble and that none of the four subdomains
+has an edge in common with ∂B0 ) can be eliminated via Schur complements from the linear
+system (2.5). To that end we define next interface subdomain RtR maps. For the sake of brevity
+we present these in the case of the subdomain j in which case these maps amount to splitting the
+operator S j in block form as                         j          j           j
+                                                                                        
+                                                       S`j,j` S`j,jj     0  S`j,j   ĵ 
+                                                 j
+                                                      j         j            j
+                                                      S
+                                                S =  j 0 j,j` S j 0 j,jj 0 S           
+                                                                             j 0 j,j ĵ 
+                                                         j        j           j
+                                                       Sĵj,j` Sĵj,jj 0 Sĵj,j ĵ
+
+                                                       5
+                                                                  j'       l'
+
+
+                                                                  j        l
+
+
+
+
+                                         Figure 1: A four subdomain configuration.
+
+so that the block components of the operator S j have the precise definition
+                    j           j           j
+                                                    
+                     S`j,j` S`j,jj     0  S`j,j ĵ
+                                                        
+                                                       gj`   (∂nj uj + iηuj )|∂Bj ∩∂B`
+                                                                                         
+                    j
+                   Sj 0 j,j` Sjj0 j,jj 0 S j0  gjj 0  = (∂nj uj + iηuj )|∂Bj ∩∂Bj 0 
+                                                    
+                                          j j,j ĵ 
+                                                                                                                                         (2.8)
+                     Sj       Sj          Sj           gj ĵ   (∂nj uj + iηuj )|∂Bĵ
+                                ĵj,j`     ĵj,jj 0    ĵj,j ĵ
+
+where we denoted ∂Bĵ := ∂Bj \ (∂B` ∪ ∂Bj 0 ). Alternatively, the interface subdomain RtR maps
+can be defined by considering Helmoltz problems with Robin data that is equal to zero on the com-
+plement of the interface on the boundary of the subdomain. Reordering conveniently the interface
+unknowns gj` we present in detail the block of the matrix D featuring in the linear system (2.5)
+from which the unknowns (gj` , g`j ), (gj 0 ,`0 , g`0 j 0 , (gjj 0 , gj 0 j ), and (g``0 , g`0 ,` ) are eliminated:
+                `                                                       `
+                                                                                                                      
+        I      Sj`,`j         0               0              0        Sj`,``  0         0              0        ... 
+                                                                                                                       gj`            0
+                                                                                                                                    
+     j                                                    j
+     S`j,j`      I           0               0          S`j,jj 0          0            0              0        . . . 
+                                                                                                                          g`j      0
+                                                                                                                                        
+    
+     0           0          I          S `0                 0             0            0         S `0          . . .
+                                                                                                                      
+                                                                                                                      
+                                         j 0 `0 ,`0 j 0                                            j 0 `0 ,`0 `         g  0   0
+                                                                                                                       j `      0
+                          j0                                                        j0
+    
+     0
+                 0     S`0 j 0 ,j 0 `0      I               0             0      S `0 j 0 ,j 0 j      0        . . .   0 0  
+                                                                                                                       g` j   0 
+                            0                                                          0
+                                                                                                                                          
+                          j                                                          j                                    gjj 0    = 0 .
+                                                                                                                     
+     0           0     S     0
+                          jj ,j ` 0   0       0              I             0      S      0
+                                                                                    jj ,j j  0         0        . . .             
+                                            0                                                         0
+                                                                                                                          g``   0 
+                                                                                                                     
+     0           0           0           `
+                                        S``0 ,`0 j 0         0             I            0           `
+                                                                                                  S``0 ,`0 ` . . .            0    
+                                                                                                                                        
+                                                                                                                        gj 0 j    0
+    
+     j                                                   j                                                             
+    Sj 0 j,j`    0           0               0          Sj 0 j,jj 0       0           I               0        . . .             
+                `                                                        `                                             g`0 `   0 
+               S`0 `,`j                                               S`0 `,``0
+    
+     0                       0               0              0                          0              I        . . .
+                                                                                                                          ...         ...
+       ...      ...        ...             ...             ...           ...         ...             ...        ...
+                                                                                                                                           (2.9)
+The pairs of unknowns (gj` , g`j ) and (gj 0 `0 , g`0 ,j 0 ) can be eliminated simultaneously from the linear
+system (2.9) via Schur complements. To this end we define
+                                                                  "                    #
+                                                                       I        `
+                                                                               Sj`,`j
+                                                        Dj` =         j                                                                   (2.10)
+                                                                     S`j,j`      I
+
+whose inverse is given by
+                      "                                                                          #
+                              `           `      j     −1 S j        `           `      j     −1
+                 −1     I + Sj`,`j (I − S      S
+                                          j`,`j `j,j` )     `j,j` −Sj`,`j (I − S      S
+                                                                                 j`,`j `j,j` )
+              Dj`   =                       j           j                           j                                                  (2.11)
+                                      `
+                            −(I − Sj`,`j  S`j,j` )−1 S`j,j`                  `
+                                                                     (I − Sj`,`j S`j,j` )−1
+
+                                                                       6
+                                                  `   j
+under the assumption that the operators I − Sj`,`j   S`j,j`  are invertible; similar considerations apply
+to the matrix counterpart Dj 0 `0 . Using the Schur complement of the matrix
+                                                          
+                                                Dj`   0
+                                                 0 Dj 0 `0
+
+in equations (2.9) we obtain
+                                         
+                                               I             2
+                                                            Sj`j            ...
+                                                                                              
+                                                                 0 `0               gjj 0 ``0     0
+                                         S 1 0 0             I             . . . gj 0 j`0 ` = 0 
+                                                                                                                                                         (2.12)
+                                           j`j `
+                                            ...              ...            ...      ...         ...
+
+where                                                                                                      
+                                                          g 0                                  g0
+                                             gjj 0 ``0 := jj                     gj 0 j`0 ` := j j
+                                                          g``0                                 g`0 `
+with                          "                                  #      "                 #     "                                                #
+                   1           Sjj0 j,jj 0              0              Sjj0 j,j`   0         −1     0                                `
+                                                                                                                                    Sj`,``0
+                  Sj`j 0 `0 =                                        −                      Dj`    j                                                         (2.13)
+                                   0                S``0 `,``0            0       `
+                                                                                 S`0 `,`j         S`j,jj 0                            0
+and                       "     0
+                                                          #      "      0
+                                                                                                #             "                          0
+                                                                                                                                                     #
+                           j
+                          Sjj                    0              Sj 0 0 0                 0                                 0         Sj`0 `0 ,`0 `
+                                                                                                    Dj−1
+               2              0 ,j 0 j
+              Sj`j 0 `0 =                       0             − jj ,j `              0                 0 `0            0                                 .   (2.14)
+                             0                `
+                                             S``0 ,`0 `            0              `
+                                                                                 S``0 ,`0 j 0                     S`j0 j 0 ,j 0 j            0
+The pair of unknowns (gjj 0 ``0 , gj 0 j`0 ` ), in turn, can be eliminated from the linear system (2.12)
+by applying yet one more Schur complement corresponding to the submatrix in the upper left
+corner of the matrix in equation (2.12). Remarkably, both matrices Sj`j       1           2
+                                                                                0 `0 and Sj`j 0 `0 turn out to
+
+be subdomain interface RtR maps, as we explain in Section 2.1. Therefore, the upper left corner
+submatrix that features in equations (2.12) is of the same type as its counterpart in equations (2.9),
+and thus the Schur elimination procedure is repeated in a recursive manner to eliminate all the
+unknowns corresponding to Robin data on all the subdomain interfaces that are in the interior of
+B0 . In the final stage of the algorithm the interior Robin data on ∂B0 is connected to the exterior
+Robin data on ∂B0 via the reduced linear system
+                                                            
+                                                      gint,0
+                                         Dreduced              = Greduced .                             (2.15)
+                                                     g0,ext
+
+Using the matching of gint,0 and g0,ext on ∂B0 through the exterior RtR map S0 and the incident field
+uinc , the linear system (2.15) can be further reduced to a half-sized linear system whose unknown
+is the interior Robin data g0,ext . We mention that the Schur complement elimination is carried
+out in practice without storing the matrix D in the linear system (2.5). It is only the reduced
+matrix Dreduced that is stored in practice. Once the Robin data g0,ext is computed, backward
+substitution delivers all the interface Robin data gj` . In order to compute the solution us of the
+multiple scattering problem (2.1), we use for each subdomain operators that map the corresponding
+Robin subdomain data to Dirichlet and/or Neumann boundary data on the scatterers. The latter
+operators can be computed as byproducts of computations of RtR subdomain maps S j with modest
+additional computational costs—see Section 2.3.
+    We explain next an equivalent interpretation of the Schur complement elimination algorithm in
+terms of subdomain RtR map merging. In particular, the merging procedure will clarify the nature
+of the matrices in equations (2.13) and (2.14).
+
+                                                                             7
+2.1    Subdomain RtR map merging
+We explain next in more detail the equivalence between (a) the Schur complement elimination of
+the unknowns gj` and g`j from the linear system (2.5) and (b) an algebraic merging of the RtR
+maps S j and S ` of the two adjacent subdomains Bj and B` that delivers the RtR map of the box
+Bj∪` := Bj ∪ B` containing in its interior the union of scatterers from Bj and B` . To this end, we
+start by defining the counterpart of the splitting in equations (2.8) for the subdomain B` :
+                          `
+                          Sj`,`j       `
+                                      Sj`,``         `
+                                                   Sj`,`
+                                                                                                  
+                                            0
+                                                           `ˆ    g`j       (∂n` u` + iηu` )|∂B` ∩∂Bj
+                      S `            S``0 `,``0   S``0 `,``ˆ
+                       `0 `,`j                                g``0  = (∂n` u` + iηu` )|∂B` ∩∂B`0                            (2.16)
+                           `
+                          S``,`j       `
+                                      S``,``          `
+                                                   Sˆ ˆ          g``ˆ        (∂n` u` + iηu` )|∂B`ˆ
+                           ˆ           ˆ 0            ``,``
+
+where we denoted ∂B`ˆ := ∂B` \ (∂Bj ∪ ∂B`0 ). The equations corresponding to using the first rows
+of the matrices in formulas (2.8) and (2.16) amount to
+                        j            j                 j
+                       S`j,j` gj` + S`j,jj 0 gjj 0 + S       g
+                                                      `j,j ĵ j ĵ
+                                                                             = (∂nj uj + iηuj )|∂Bj ∩∂B`
+                        `            `               `
+                       Sj`,`j g`j + Sj`,``0 g``0 + S      g
+                                                    j`,``ˆ ``ˆ
+                                                               = (∂nj uj + iηuj )|∂B` ∩∂Bj .
+
+Using the fact that nj = −n` on ∂Bj ∩ ∂B` the Robin data matching on ∂Bj ∩ ∂B` implies that
+
+                     (∂nj uj + iηuj )|∂Bj ∩∂B`                = −(∂n` u` − iηu` )|∂Bj ∩∂B` = −g`j ,
+                      (∂n` u` + iηu` )|∂Bj ∩∂B`               = −(∂nj uj − iηuj )|∂Bj ∩∂B` = −gj`
+
+and hence we obtain
+                                                                                                       `
+                                         "                              #          " 0                     # 
+                             
+                                 gj`
+                                     
+                                            0                  `
+                                                              Sj`,``0        gjj 0                    Sj`,``ˆ  g
+                      Dj`              =− j                                         − j                         j ĵ
+                                 g`j      S`j,jj 0              0            g``0     S`j,j ĵ         0       g``ˆ
+
+from which it follows that
+                                                                                                         `
+                              "                                    #           "                             # 
+                  
+                  gj`             0                       `
+                                                         Sj`,``0     gjj 0            0                 Sj`,``ˆ  g
+                           −1                                                 −1                                       j ĵ
+                       = −Dj`    j                                         − Dj`     j                                        .   (2.17)
+                  g`j           S`j,jj 0                   0         g``0          S                       0       g``ˆ
+                                                                                            `j,j ĵ
+
+Inserting the newly found formula (2.17) in the remaining two row equations in formulas (2.8)
+and (2.16) results in a relation between the Robin data gj ĵ , g``ˆ, gjj 0 , g``0 and the quantities ((∂nj uj +
+iηuj )|∂Bĵ , (∂n` u` +iηu` )|∂B`ˆ, (∂nj uj +iηuj )|∂Bj ∩∂Bj0 , (∂n` u` +iηu` )|∂B` ∩∂B`0 ) respectively. Given that
+subdomain RtR maps are well defined (see Section 2.2), the latter relationship is in effect a block
+decomposition of the RtR map corresponding to the subdomain Bj∪` containing in its interior
+the union of scatterers from Bj and B` . We emphasize that the RtR map corresponding to the
+subdomain Bj∪` was derived from merging the Bj subdomain RtR map and the B` subdomain
+RtR map. We are interested in particular in deriving an explicit formula for the merged subdomain
+Bj∪` RtR map corresponding to the interface (∂Bj ∩ ∂Bj 0 ) ∪ (∂B` ∩ ∂B`0 ). To that end we make
+use of the equations that use the second rows in formulas (2.8) and (2.16):
+
+                     Sjj0 j,j` gj` + Sjj0 j,jj 0 gjj 0 + Sjj0 j,j ĵ gj ĵ    = (∂nj uj + iηuj )|∂Bj ∩∂Bj 0
+                      S``0 `,`j g`j + S``0 `,``0 g``0 + S``0 `,``ˆg``ˆ = (∂nj uj + iηuj )|∂B` ∩∂B`0 .
+
+
+                                                                        8
+We insert formula (2.17) in the relation above and we find
+                     "                       # "                       #      "                     #!  
+                      Sjj0 j,jj 0     0           Sjj0 j,j`      0        −1       0         `
+                                                                                          Sj`,``  0       gjj 0
+                                               −                         Dj`      j
+                          0       S``0 `,``0           0     S``0 `,`j          S`j,jj 0      0           g``0
+                     " j                   # "                       #       "            `
+                                                                                                 #!
+                      Sj 0 j,j ĵ   0            Sjj0 j,j`    0                  0       Sj`,` `ˆ
+                                                                                                      
+                                                                                                      gj ĵ
+                                                                         −1
+              +                    `          −              `         Dj`      j                                 (2.18)
+                         0        S`0 `,``ˆ         0       S`0 `,`j          S`j,j ĵ     0          g``ˆ
+                                                    
+                   (∂nj uj + iηuj )|∂Bj ∩∂Bj 0
+              =                                         .
+                    (∂nj uj + iηuj )|∂B` ∩∂B`0
+
+Clearly, the matrix multiplying the Robin data (gjj 0 , g``0 ) in equation (2.18) coincides with the
+          1
+matrix Sj`j                                                                 1
+              0 `0 defined in equation (2.13). Furthermore, the matrix Sj`j 0 `0 can be construed as the
+
+restriction on (∂Bj ∩ ∂Bj 0 ) ∪ (∂B` ∩ ∂B`0 ) of the subdomain Bj∪` RtR map corresponding to the
+interface (∂Bj ∩∂Bj 0 )∪(∂B` ∩∂B`0 ). By the same token, the matrix Sj`j   2
+                                                                              0 `0 defined in equation (2.14)
+
+can be construed as the restriction on (∂Bj ∩ ∂Bj 0 ) ∪ (∂B` ∩ ∂B`0 ) of the subdomain Bj 0 ∪`0 RtR
+map corresponding to the interface (∂Bj ∩ ∂Bj 0 ) ∪ (∂B` ∩ ∂B`0 ). Thus, the application of the Schur
+complement of the upper left corner submatrix of the matrix featured in equation (2.12) can be
+viewed as a merging of the Bj∪` subdomain RtR map and the Bj 0 ∪`0 subdomain RtR map.
+     The conclusion of the discussion above is that the Gaussian elimination/Schur complement pro-
+cedure applied to the linear system (2.5) can be recast into the equivalent framework of computing
+the RtR map on ∂B0 corresponding to the Helmholtz equation in B0 and the ensemble of scatterers
+Sp , p = 1, . . . , P starting from subdomain RtR maps S j . Specifically, we define an interior RtR
+map in the domain B0 that takes into account the relevant boundary conditions on each boundary
+∂Sp , p = 1, . . . , P ; we show in Section 2.2 that the map S int is well defined for all wavenumbers k.
+The latter map is defined as
+                                         S int (ψ) := (∂n0 u + iηu)|∂B0                                (2.19)
+where u is a solution of the Helmholtz equation
+
+                        ∆u + k 2 u = 0 in B0 \ ∪Pp=1 Sp              u = 0 on ∂Sp , p = 1, . . . , P
+                       ∂n0 u − iηu = ψ on ∂B0 .
+
+The map S int is computed by mergings of subdomain RtR maps S j per the prescriptions above. The
+RtR operator merging procedure was used recently in [20] for the solution of volumetric scattering
+problems. At the same time we merge the operators Y j defined in equation (2.7) to compute
+the operator Y int that maps the Robin data (∂n0 u − iηu)|∂B0 to the Cauchy data (u, ∂n u) on the
+collection of scatterers included in B0 . We also define the exterior RtR map for the domain B0 as
+
+                                            S ext (ϕ) := (∂n0 u0 + iηu0 )|∂B0                                     (2.20)
+
+where u0 is the solution to the following Helmholtz equation in R2 \ B0 with Robin data ϕ on ∂B0 :
+
+                                                      ∆u0 + k 2 u0 = 0 in R2 \ B0
+                                                     ∂n0 u0 − iηu0 = ϕ on ∂B0
+                                            1/2
+                                    lim r         (∂u0 /∂r − iku0 ) = 0
+                                   |r|→∞
+
+and ∂n0 is the normal derivative on ∂B0 with respect to the unit normal exterior n0 to B0 . We
+note that the solution u0 of the Robin boundary value problem described above is unique as long
+
+                                                               9
+as η < 0 [10] for all positive wavenumbers k and data ϕ ∈ L2 (∂Ω0 ). The last stage of our algorithm
+consists of solving the reduced system (2.15). In the language of RtR maps, this last stage consists
+of using the relations
+
+           S int (∂n0 us − iη us )|∂B0 + S int (∂n0 uinc − iη uinc )|∂B0     = (∂n0 us + iη us )|∂B0
+                                                                             + (∂n0 uinc + iη uinc )|∂B0   (2.21)
+                                                 ext        s       s                 s       s
+                                             S         (∂n0 u − iη u )|∂B0   = (∂n0 u + iη u )|∂B0         (2.22)
+
+to derive the following equation for the Robin data on ∂B0 :
+
+      (S ext − S int )(∂n0 us − iη us )|∂B0 = S int (∂n0 uinc − iη uinc )|∂B0 − (∂n0 us + iη us )|∂B0 .    (2.23)
+
+The solution us of the scattering problem (2.1) can be then retrieved both in the exterior of the
+box B0 (and hence in the far field) and the interior of the box B0 from knowledge of us |∂B0 and
+∂n us |∂B0 , which, in turn, can be computed through the following sequence:
+
+   1. (∂n0 us − iη us )|∂B0 = (S ext − S int )−1 S int (∂n0 uinc − iη uinc )|∂B0 − (∂n0 uinc + iη uinc )|∂B0
+                                                                                                             
+
+   2. (∂n0 us + iη us )|∂B0 = S ext (∂n0 us − iη us )|∂B0
+                 1
+   3. us |∂B0 = 2iη [(∂n0 us + iη us )|∂B0 − (∂n0 us − iη us )|∂B0 ]
+
+   4. ∂n0 us |∂B0 = 12 [(∂n0 us + iη us )|∂B0 + (∂n0 us − iη us )|∂B0 ].
+
+In order to carry out Step 1 in the four step program above we pursue the following approach:
+
+   • Compute each of the RtR maps for the subdomains Bj , j = 1, . . . , L via well-conditioned
+     boundary integral equations and then use the merging procedure outlined above to com-
+     pute S int . The merging procedure is performed in a hierarchical manner that optimizes the
+     computational cost of this stage
+
+   • Compute S ext using well conditioned boundary integral equations
+
+   • Solve for the quantity (∂n0 us − iη us )|∂B0 from equation (2.23).
+
+The validity of the Gaussian elimination algorithm/RtR map merging described above hinges on
+two important questions: (I) the fact that the RtR maps S j and S int are well defined for all real
+wavenumbers k, and (II) the validity of equations (2.11). We start by establishing the fact that the
+subdomain RtR maps S j are well defined for all real wavenumbers k.
+
+2.2     Well posedness of the subdomain Robin problems
+Before we establish the main results about the well posedness of Helmholtz equation with Robin
+boundary conditions we briefly review the definition of Sobolev spaces in Lipschitz domains. For
+any D ⊂ R2 domain with bounded Lipschitz boundary Γ, we denote by H s (D) the classical Sobolev
+space of order s on D (see for example in the monographs [30, Ch. 3] or [1, Ch. 2]). We consider
+in addition the Sobolev spaces defined on the boundary Γ, H s (Γ), which are well defined for any
+s ∈ [−1, 1]. We recall that for any s > t, H s (Σ) ⊂ H t (Σ), Σ ∈ {D1 , D2 , Γ} with compact support.
+                          0
+Moreover, and H t (Γ) = H −t (Γ) when the inner product of H 0 (Γ) = L2 (Γ) is used as duality
+                        
+
+product. Let Γ0 ⊂ Γ such that meas(Γ0 ) > 0. For 0 < s ≤ 1/2 we define by H s (Γ0 ) be the space
+
+                                                             10
+of distributions that are restrictions to Γ0 of functions in H s (Γ). The space H
+                                                                                e s (Γ0 ) is defined as
+the closed subspace of H s (Γ0 )
+                          e s (Γ0 ) = {u ∈ H s (Γ0 ) : u
+                          H                            e ∈ H s (Γ)}, 0 < s ≤ 1/2
+
+where                                          (
+                                                u, on Γ
+                                          u
+                                          e :=
+                                                0, on Γ \ Γ0 .
+                                           e −t (Γ0 ) for −1/2 ≤ t < 0, and H
+We define then H t (Γ0 ) to be the dual of H                                e t (Γ0 ) the dual of H −t (Γ0 )
+for −1/2 ≤ t < 0.
+    In order to keep the notations simple, we consider the case of one closed Lipschitz scatterer S
+inside of a box subdomain B and the following Helmholtz boundary value problem
+
+                                      ∆u + k 2 u = 0,        in B \ S
+                                               u = 0,        on ∂S                                   (2.24)
+                                      ∂n u − iηu = f,        on ∂B
+
+where the wavenumber k is assumed to be positive, f is data defined on ∂B and f ∈ H −1/2 (∂B),
+and η is assumed to have the properties η ∈ R, ±η > 0. In equations (2.24) the normal derivative
+is taken with respect to the unit normal pointing outside of the domain B. The first result we
+establish is:
+
+Theorem 2.1 For data f ∈ H −1/2 (∂B) the equations (2.24) has a unique solution u ∈ H∆
+                                                                                     1 (B \
+            1                2
+S) := {U ∈ H (B \ S) : ∆U ∈ L (B \ S)}.
+
+    Proof. We settle here the issue of uniqueness. For existence results we refer to the proof of
+Theorem 3.2. In order to establish uniqueness of solutions, we show that if f = 0, then a function
+u that satisfies equations (2.24) must be identically zero in the domain B \ S. We have that
+                              Z                              Z
+                                        2    2   2
+                                   (|∇u| − k |u| )dx = −iη       |u|2 ds,
+                                B\S                               ∂B
+
+from which it follows that u|∂B = 0. Given that f = 0 on ∂B, the last fact implies in turn
+that ∂n u|∂B = 0. Let x0 ∈ ∂B that is not a corner point, and choose ε small enough so that
+Bε (x0 ) = {y ∈ R2 : |y − x0 | < } does not contain a corner point of ∂B. Denote by
+                                           (
+                                            u(x), x ∈ Bε (x0 ) ∩ B
+                                   v(x) :=
+                                            0,      x ∈ Bε (x0 ) \ B.
+
+Given that both u and ∂n u vanish on Bε (x0 ) ∩ ∂B, it follows that v is weak solution of the
+Helmholtz equation in Bε (x0 ), and thus it is a strong solution. Since v is identically zero in an
+open set, analyticity arguments imply that v is zero everywhere, so in particular u is identically
+zero in open set. The latter implies that u is zero in B \ S. 
+
+    In the case when B are convex domains, standard interior elliptic estimates imply that the solu-
+tion u of equations (2.24) has improved regularity in a neighborhood of ∂B, that is u ∈ H 2 (∂B(δ))
+with ∂B(δ) = {x ∈ B : dist(x, ∂B) < δ} for small enough δ. This improved regularity implies that
+u|∂B ∈ H 1 (∂B) and ∂n u|∂B ∈ L2 (∂B). Thus, it makes sense to look at problems (2.24) with Robin
+
+                                                    11
+data f ∈ L2 (∂B), so that (∂n u + iηu)|∂B ∈ L2 (∂B). As previously mentioned, a central role in our
+DDM method is played by the RtR operator S : L2 (∂B) → L2 (∂B) defined as
+
+                                          S(f ) := ∂n u + iηu                                 (2.25)
+
+where u is the solution of equations (2.24). The operator S can be easily seen to be unitary in
+L2 (∂B), a property that is essential in establishing the convergence of fixed point iterative DD
+methods [11]. Having proved these basic facts about the RtR maps S j , we investigate next the
+validity of the Schur complement elimination procedure.
+
+2.3     Merging of RtR maps theoretical considerations
+The central issue in the Schur complement/RtR merger procedure is the validity of formula (2.11).
+We investigate this problem in the representatitve case of a left/right merging of RtR maps for two
+subdomains (boxes) arranged as in Figure 2 so that Bj is the subdomain on the left containing
+the scatterer Sj and B` is the subdomain on the right containing the scatterer S` . The top down
+merging is amenable to a similar treatment. We denote ∂Bj \ ∂B` by L, ∂B` \ ∂Bj by R, and the
+common edge ∂Bj ∩ ∂B` by C. The maps S j and S ` were expressed in block form in the following
+manner                            "           #
+                                      j    j               `        `
+                                                                        
+                              j     SLL  S LC         `     SRR SRC
+                            S =       j    j        S = `            `
+                                   SCL   SCC                SCR SCC
+
+where the block operators are defined informally as
+                     "            #
+                        j      j                                             
+                       SLL   SLC     (∂nj uj − iηuj )|L     (∂nj uj + iηuj )|L
+                        j      j                         =                                    (2.26)
+                      SCL    SCC     (∂nj uj − iηuj )|C    (∂nj uj + iηuj )|C
+
+and                     `   `
+                                                                         
+                        SRR SRC    (∂n` u` − iηu` )|R     (∂n` u` + iηu` )|R
+                         `   `                         =                       .              (2.27)
+                        SCR SCC   (∂n` u` − iηu` )|C      (∂n` u` + iηu` )|C
+A more precise definition of the block operators in equations (2.26) and (2.27) can be given by
+considering the partial RtR maps:
+
+                                  SCj (0, ϕC ) := (∂nj wj + iηwj )|∂Bj ,
+
+where
+
+                           ∆wj + k 2 wj   = 0 in Bj \ Sj ,      wj = 0 on ∂Sj
+                          ∂nj wj − iηwj   = ϕC on C,                                          (2.28)
+                          ∂nj wj − iηwj   = 0 on L.
+
+In equations (2.28) the data ϕC is such that ϕC ∈ H       e −1/2 (C), which implies that (0, ϕC ) ∈
+                                                   j
+H −1/2 (∂Bj ). We use the restriction operators RC : H −1/2 (∂Bj ) → H −1/2 (C) defined via du-
+                              j
+ality pairings in the form hRC  ψ, ϕi = hf, ECj ϕi, where ψ ∈ H −1/2 (∂Bj ), ϕ ∈ H    e 1/2 (C), and
+  j      −1/2           1/2                                                                   j
+EC : H e      (C) → H (∂Bj ) is the extension by zero operator. Then the operators SCC            are
+                     j      j j            j        −1/2           −1/2                       j
+simply defined as SCC := RC SC , so that SCC : H  e      (C) → H        (C). The operators SLC are
+then similarly defined.
+
+
+                                                   12
+                         L                      R                       L                    R
+
+
+                                Bj                    Bl
+
+                          Sj         C         Sl                       Sj                        R
+                  L                                        R        L             Bj [ B l   Sl
+
+
+
+
+                          L                R                                                  R
+                                                                         L
+
+
+
+
+                                         Figure 2: Typical box domain.
+
+   Using the same procedure we define the operators
+
+                                         SLj (ϕL , 0) := (∂nj vj + iηvj )|∂Bj ,
+
+where
+
+                                ∆vj + k 2 vj         = 0 in Bj \ Sj ,   vj = 0 on ∂Sj
+                               ∂nj vj − iηvj         = ϕL on L
+                               ∂nj vj − iηvj         = 0 on C.
+                j                                j                                                 j
+Denoting by RL    the restriction operator RL        : H −1/2 (∂Bj ) → H −1/2 (L), the operators SLL   and
+  j                            j          j j          j        j j                   `     `    `
+SCL are simply defined as SLL = RL SL and SCL = RC SL . The operators SRR , SRC , SCR , and
+  `
+SCC  are defined similarly.
+    Applying the procedure of eliminating the Robin data on the common interface C from equa-
+tions (2.26) and (2.27) we derive the merged expression for the RtR operator for the domain Bj ∪B`
+which is akin to that in formula (2.18):
+                                                                                 
+                            j∪` (∂n uj,` − iηuj,` )|L         (∂n uj,` + iηuj,` )|L
+                          S                               =                                          (2.29)
+                                   (∂n uj,` − iηuj,` )|R      (∂n uj,` + iηuj,` )|R
+where
+                                                                j
+                                                    S c = (SCC
+                                                            `
+                                                               SCC − I)−1
+and                     "                                                     #
+                              j      j    cS ` S j              j    cS `
+                            S    − S    S                     S    S
+                S j∪` =      LL      LC     CC CL
+                          ` S j + S ` S j S cS ` S j
+                                                               LC      CR
+                                                           ` − S ` S j S cS `   .
+                        −SRC   CL     RC CC        CC CL SRR      RC CC    CR
+
+
+Remark 2.2 Formulas (2.29) also appear in [20]. The merging procedure above also delivers a
+merged map of Robin data on the boundary of Bj ∪ B` to Neumann traces on the scatterers inside
+of Bj ∪ B` . Indeed, splitting the maps Y j [∂Bj , ∂Sj ] defined in equations (3.10) so that to account
+for the left (L) and common (C) contributions, we get
+                                                     "                       #
+                             j∪`                       YLj − YCj S c SCC
+                                                                       ` Sj
+                                                                          CL
+                           Y [∂(Bj ∪ B` ), ∂Sj ] =                             .                 (2.30)
+                                                             YCj S c SCR
+                                                                      `
+
+
+Similar equations can be derived for the merged maps Y j∪` [∂(Bj ∪ B` ), ∂S` ]. We note that the
+merged maps S j∪` and Y j∪` allow us to retrieve the values of the fields uj and u` everywhere in
+the interior of the box B j ∪ B ` from knowledge of Robin data on the boundary of B j ∪ B ` .
+
+                                                               13
+Clearly, the central issue in the merging procedure above is the invertibility of the operator
+  ` Sj
+SCC   CC − I, which we establish in Theorem 2.4. We begin with a result that sheds light into
+                                          j       ` :
+the spectral properties of the operators SCC and SCC
+                                j          `
+Theorem 2.3 The operators SCC        and SCC  can be expressed as I + Kj and I + K` respectively,
+                e −1/2 (C) → H 1/2 (C) continuously.
+where Kj , K` : H
+
+   Proof. Clearly we have that
+                                   j
+                                  SCC ϕC = ϕC + 2iη wj           on   C
+
+where wj is the solution of equations (2.28). Since wj ∈ H 1 (B \ S) it follows that wj ∈ H 1/2 (∂B)
+            j
+and hence RC  wj ∈ H 1/2 (C). 
+                                                                                             ` Sj −
+    An immediate consequence of the result established in Theorem 2.3 is that the operator SCC   CC
+I :He −1/2 (C) → H 1/2 (C) continuously. In order to establish the invertibility of this operator we
+make use of the four boundary integral operators associated with the Calderon calculus for a Lip-
+schitz domain. Let D be a bounded domain in R2 whose boundary Γ is a closed Lipschitz curve.
+Given a wavenumber k such that <k > 0 and =k ≥ 0, and a density ϕ defined on Γ, we define the
+single layer potential as
+                                          Z
+                        [SLΓ,k (ϕ)](z) :=   Gk (z − y)ϕ(y)ds(y), z ∈ R2 \ Γ
+                                               Γ
+
+and the double layer potential as
+                                             ∂Gk (z − y)
+                                           Z
+                       [DLΓ,k (ϕ)](z) :=                 ϕ(y)ds(y), z ∈ R2 \ Γ
+                                           Γ   ∂n(y)
+                     (1)
+where Gk (x) = 4i H0 (k|x|) represents the two-dimensional Green’s function of the Helmholtz
+equation with wavenumber k. Applying Dirichlet and Neumann exterior and interior traces on Γ
+(denoted by γΓD,1 and γΓD,2 and respectively γΓN,1 and γΓN,2 ) to the single and double layer potentials
+corresponding to the wavenumber k and a density ϕ we define the four Helmholtz boundary integral
+operators
+
+  γΓD,1 SLΓ,k (ϕ) = γΓD,2 SLΓ,k (ϕ) = SΓ,k ϕ, γΓN,1 DLΓ,k (ϕ) = γΓN,2 DLk (ϕ) = NΓ,k ϕ
+                           ϕ                                               ϕ
+  γΓN,j SLΓ,k (ϕ) = (−1)j + KΓ,k  >
+                                     ϕ j = 1, 2, γΓD,j DLΓ,k (ϕ) = (−1)j + KΓ,k ϕ j = 1, 2.
+                           2                                               2
+
+2.3.1                                  ` Sj − I
+        Invertibility of the operator SCC CC
+
+We are now ready to prove the main theoretical result that guarantees that the Schur complement
+procedure does not break down:
+                           ` Sj
+Theorem 2.4 The operator SCC           e −1/2 (C) → H 1/2 (C) is injective and onto, and thus
+                              CC − I : H
+its inverse is continuous.
+
+   Proof. Let ψ ∈ H 1/2 (C) and consider the equation
+                                `   j                           e −1/2 (C).
+                               SCC SCC ϕ−ϕ=ψ            for ϕ ∈ H                                (2.31)
+
+                                                   14
+Let vj be the solution of the following Helmholtz equation
+
+                            ∆vj + k 2 vj       =     0 in Bj \ Sj ,   vj = 0 on ∂Sj
+                          ∂nj vj − iη vj       =     ϕ on C,                                           (2.32)
+                          ∂nj vj − iη vj   =0        on      L.
+
+and v` be the solution of the following Helmholtz equation
+
+                            ∆v` + k 2 v`       =     0 in B` \ S` ,   v` = 0 on ∂S`
+                          ∂n` v` − iη v`       =     ∂nj vj + iη vj on   C,                            (2.33)
+                          ∂n` v` − iη v` = 0         on      R.
+
+Eliminating ϕ from equations (2.31), (2.32), and (2.33) we obtain
+
+                             ∂n` v` + iη v` = ∂nj vj − iη vj + ψ on           C,
+                             ∂n` v` − iη v` = ∂nj vj + iη vj on C.
+
+Defining ṽ` := −v` in B` \ S` , we see that the last two equations imply that
+                                                            i
+                                           ṽ` = vj +         ψ on C                                   (2.34)
+                                                           2η
+                                                              1
+                                    −∂n` ṽ`       = ∂nj vj + ψ on C.                                  (2.35)
+                                                              2
+We assume in what follows that the boundary conditions on the scatterers are of Dirichlet type.
+General types of boundary conditions can be treated similarly. We apply Green’s identities in the
+domain Bj \ Sj and obtain
+
+      vj (x) = iη[SLL,k (vj )](x) − [DLL,k (vj )](x) + [SLC,k (∂nj vj )](x) − [DLC,nj ,k (vj )](x)
+              − [SLSj ,k ∂n vj ](x), x ∈ Bj \ Sj .                                                     (2.36)
+
+On the other hand, applying the Green’s identities in the domain B` \ S` for the functions ṽ` and
+Gk (x − ·) with x ∈ Bj \ Sj we obtain
+
+         0 = iη[SLR,k (ṽ` )](x) − [DLR,k (ṽ` )](x) + [SLC,k (∂n` ṽ` )](x) − [DLC,n` ,k (ṽ` )](x)
+            − [SLS` ,k ∂n ṽ` ](x), x ∈ Bj \ Sj .                                                      (2.37)
+
+We chose to include the normals in the definition of the double layer potentials on C in order to
+emphasize the fact that those are different (opposite one another) in formulas (3.1) and (2.37). We
+add equations (3.1) and (2.37), and we take into account the relations (2.34) to obtain
+
+vj (x) = iη[SLL,k (vj )](x) + iη[SLR,k (ṽ` )](x) − [DLL,k (vj )](x) − [DLR,k (ṽ` )](x)
+          i                      1
+       +    [DLC,n,k (ψ)](x) − [SLC,k (ψ)](x) − [SLSj ,k ∂n vj ](x) − [SLS` ,k ∂n ṽ` ](x), x ∈ Bj \ Sj
+         2η                      2
+                                                                                                 (2.38)
+
+where we used one more time the notation n = nj = −n` . A similar relation can be derived for ṽ`
+in the domain B` \ S` . If we define
+                                          
+                                            vj   in Bj
+                                     w :=
+                                            ṽ`  in B`
+
+                                                        15
+the formula (2.38) and its B` counterpart can be expressed as
+                                                             i                   1
+     w(x) = iη[SLL∪R,k (w)](x) − [DLL∪R,k (w)](x) +            [DLC,n,k (ψ)](x) − [SLC,k (ψ)](x)
+                                                            2η                   2
+             − [SLSj ∪S` ,k ∂n w](x), x ∈ (Bj ∪ B` ) \ (Sj ∪ S` ) \ C.                         (2.39)
+
+At this stage we apply to both sides of equation (2.39) (1) first the interior Dirichlet and Neumann
+traces on ΓLR := L ∪ R (note that ΓLR is a Lipschitz domain); (2) we combine the Dirichlet trace
+with the regularizing operator 2SΓLR ,κ , =(κ) > 0 applied to the Neumann trace; and then (3) the
+Dirichlet and Neumann traces on SLR := Sj ∪ S` and we combine the latter in the typical Burton
+Miller fashion. Applying the interior Dirichlet trace on ΓLR to both sides of equation (2.39) leads
+to the relation
+                                                                                              
+    1                          D,2                    N,1            1               i
+      I + KΓLR ,k − iηSΓLR ,k γΓLR w + SLSLR ,ΓLR ,k γSLR w|SLR =      SLC,ΓLR ,k − DLC,ΓLR ,k ψ.
+    2                                                                2              2η
+                                                                                                (2.40)
+On the other hand, applying the interior Neumann trace on ΓLR to both sides of equation (2.39)
+while taking into account the fact that ∂n w + iηw = 0 on ΓLR leads to the relation
+                                    
+           iη
+              I − iηKΓLR ,k + NΓLR ,k γΓD,2
+                      >
+                                            w + γΓNLR SLSLR ,ΓLR ,k γSN,1   w|SLR
+            2                            LR                              LR
+                                                                                        
+                                                       N,2   1                i
+                                               = γΓLR          SLC,ΓLR ,k − DLC,ΓLR ,k ψ. (2.41)
+                                                             2               2η
+Adding up the two sides of equation (2.40) and the two sides of equation (2.41) multiplied on the
+left by −2SΓLR ,κ , =(κ > 0), <(κ) > 0 we obtain the following relation
+
+      C11 γΓD,2
+             LR
+                w + C12 γSN,1
+                           LR
+                              w|SLR   = D1 ψ                                                        (2.42)
+                                        1
+                                C11   =   I + KΓLR ,k − iηSΓLR ,k − iηSΓLR ,κ + 2iηSΓLR ,κ KΓ>LR ,k
+                                        2
+                                      − 2SΓLR ,κ NΓLR ,k
+                                C12 = SLSLR ,ΓLR ,k − 2SΓLR ,κ γΓN,2
+                                                                  LR
+                                                                     SLSLR ,ΓLR ,k
+                                                                     
+                                        1               i
+                                D1 =      SLC,ΓLR ,k − DLC,ΓLR ,k
+                                        2              2η
+                                                                                 
+                                                 N,2   1                i
+                                    − 2SΓLR ,κ γΓLR      SLC,ΓLR ,k − DLC,ΓLR ,k .
+                                                       2               2η
+On the other hand, applying the exterior Neumann trace on SLR to equation (2.39) and combining
+it with −iµ, µ 6= 0, µ ∈ R multiplied by the exterior Dirichlet trace on SLR applied to the same
+equation we obtain a second relation of the form
+
+C21 γΓD,2
+       LR
+          w + C22 γSN,1
+                     LR
+                        w|SLR   = D2 ψ                                                              (2.43)
+                       −C21 = iηγSN,1
+                                   LR
+                                      SLΓLR ,SLR ,k − γSN,1
+                                                         LR
+                                                            DLΓLR ,SLR ,k
+                                + ηµSLΓLR ,SLR ,k + iµDLΓLR ,SLR ,k
+                                  1
+                         C22    =   I + KS>LR ,k − iµSSLR ,k
+                                  2
+                                   i N,1                1                  µ            iµ
+                          D2    =    γSLR DLC,SLR ,k − γSN,1    SC,SLR ,k + DLC,SLR ,k + SLC,SLR ,k .
+                                  2η                    2    LR            2η            2
+
+                                                    16
+The pair of equations (2.42) and (2.43) constitutes a linear system of boundary integral equations
+written in the form                      " D,2        #  
+                                C11 C12       γΓLR w         D1
+                                             N,1         =        ψ.
+                                C21 C22 γS w|SLR             D2
+                                                     LR
+
+We establish the fact that the system of boundary integral equations above is Fredholm of index
+zero in the space H 1/2 (ΓLR ) × L2 (SLR ). First, we express the operator C11 in the form
+
+     C11   =    C11 + C11
+                                                              
+      1                                           1
+     C11   :=   I + KΓLR ,0 − 2KΓ2LR ,0 = 2         I + KΓLR ,0 (I − KΓLR ,0 )
+                                                  2
+      2
+     C11 := 2SΓLR ,κ (NΓLR ,κ − NΓLR ,k ) − iηSΓLR ,k − iηSΓLR ,κ + 2iηSΓLR ,κ KΓ>LR ,k
+           +    2(KΓLR ,0 − KΓLR ,κ )KΓLR ,κ + 2KΓLR ,0 (KΓLR ,0 − KΓLR ,κ ) + (KΓLR ,k − KΓLR ,0 ).
+
+Invoking classical results about the smoothing properties of differences of boundary integral oper-
+ators [12] we obtain that the operator C11  2 : H 1/2 (Γ          1                                  2
+                                                        LR ) → H (ΓLR ) continuously, and thus C11 is
+                                 1                                                 1/2
+compact. Also, the operator C11 is Fredholm of index zero in the space H (ΓLR ) since (a) the
+operator 12 I + KΓLR ,0 is Fredholm of index zero [14], (b) the operator I − KΓLR ,0 is invertible [14],
+and (c) the two operators commute. Thus, the operator C11 : H 1/2 (ΓLR ) → H 1/2 (ΓLR ) is Fredholm
+of index zero. Similar arguments deliver the fact that the operator C22 : L2 (SLR ) → L2 (SLR ) is
+also Fredholm of index zero (note that SLR is a union of disjoint Lipschitz domains). Finally, the
+kernels of the diagonal operators C12 : L2 (SLR ) → H 1/2 (ΓLR ) and C21 : H 1/2 (ΓLR ) → L2 (SLR ) are
+smooth as ΓLR∩ SLR = ∅, and thus both those operators are compact. Thus, the matrix operator
+       C     C
+C := 11 12 is Fredholm of index zero in the space H 1/2 (ΓLR ) × L2 (SLR ). In order to establish
+       C21 C22
+the invertibility of this operators, it therefore suffices to prove its injectivity. The latter, in turn,
+is settled via duality arguments with respect to the real duality                   2            2
+                                                                    pairings
+                                                                      >    >
+                                                                               in L (SLR ) and L (ΓLR ).
+                                                                    C     C21
+The dual of the matrix operator C can be seen to equal C > = 11       > C > where
+                                                                    C12    22
+
+
+      >
+     C21 = −iηDLΓLR ,SLR ,k + γΓN,2
+                                 LR
+                                    DLSLR ,ΓLR ,k − iµ(−iηSLΓLR ,SLR ,k + γΓN,2
+                                                                             LR
+                                                                                SLΓLR ,SLR ,k )
+      >
+     C12 = SLSLR ,ΓLR ,k − 2DLSLR ,ΓLR ,k SΓLR ,κ
+      >    1
+     C22 =   I + KSLR ,k − iµSSLR ,k .
+           2
+Let (ϕ0 , ψ0 ) ∈ Ker((C)> ) and let us define
+
+  v := SLΓLR ,k ϕ0 − DLΓLR ,k [2SΓLR ,κ ]ϕ0 − iµSLSLR ,k ψ0 + DLSLR ,k ψ0 ,      in R2 \ (ΓLR ∪ SLR ).
+
+We have that
+
+                      γΓD,2
+                         LR
+                            v = SΓLR ,κ ϕ0 + SΓLR ,k ϕ0 − 2KΓLR ,k SΓLR ,κ ϕ0
+                              − iµSLSLR ,ΓLR ,k ψ0 + DLSLR ,ΓLR ,k ψ0
+                                1
+                      γΓN,2 v =   ϕ0 + KΓ>LR ,k ϕ0 − 2NΓLR ,k SΓLR ,κ ϕ0
+                         LR     2
+                              − iµγΓN,2
+                                     LR
+                                        SLSLR ,ΓLR ,k ψ0 + γΓN,2
+                                                              LR
+                                                                 DLSLR ,ΓLR ,k ψ0 .
+
+
+                                                      17
+               > ϕ + C > ψ = 0 translates thus into
+The fact that C11 0   21 0
+
+                                               γΓN,2
+                                                  LR
+                                                     v − iηγΓD,2
+                                                              LR
+                                                                 v = 0.
+
+Similarly we have that
+                  1
+         γSD,1 v = ψ0 + KSLR ,k ψ0 − iµSSLR ,k ψ0 + SLΓLR ,SLR ,k ϕ0 − 2DLΓLR ,SLR ,k SΓLR ,κ ϕ0 .
+            LR    2
+               > ϕ + C > ψ = 0 translates thus into
+The fact that C12 0   22 0
+
+                                                      γSD,1
+                                                         LR
+                                                            v = 0.
+
+Now v is a solution of Helmholtz equation in (Bj ∪B` )\(Sj ∪S` ) satisfying the impedance boundary
+condition γΓN,2
+             LR
+                v − iηγΓD,2
+                         LR
+                            v = 0 on ΓLR and the Dirichlet boundary condition γSD,1 LR
+                                                                                        v = 0 on SLR .
+According to the result in Theorem 2.1 it follows that v is identically 0 in (Bj ∪ B` ) \ (Sj ∪ S` ) and
+hence
+                                      γSD,1
+                                         LR
+                                            v=0     γSN,1
+                                                       LR
+                                                          v=0                                    (2.44)
+and
+                                          γΓD,2
+                                             LR
+                                                v=0            γΓN,2
+                                                                  LR
+                                                                     v = 0.                          (2.45)
+Using the jump conditions of Dirichlet and Neumann traces across SLR and equation (2.44) we
+obtain
+                               γSD,2
+                                  LR
+                                     v = −ψ0   γSN,2
+                                                  LR
+                                                     v = iµψ0 .
+Since v is a solution of the Helmholtz equation in the domain Sj ∪ S` we have that
+                             Z                           Z
+                                       2      2
+                                 (|∇v| − k|v| )dx = −iµ       |ψ0 |2 ds
+                                   SLR                                     SLR
+
+which implies that ψ0 = 0 on SLR . Using the jump conditions of Dirichlet and Neumann traces
+across ΓLR and equation (2.45) we obtain
+
+                                   γΓD,1
+                                      LR
+                                         v = −2SΓLR ,κ ϕ0            γΓN,1
+                                                                        LR
+                                                                           v = −ϕ0 .
+
+We have then                   Z                                 Z
+                           =         γΓD,1
+                                        LR
+                                           v γΓN,1
+                                                LR
+                                                   v ds = 2 =              SΓLR ,κ ϕ0 ϕ0 ds
+                               ΓLR                                   ΓLR
+
+Using the fact that for any closed Lipschitz curve Γ [7]
+                                    Z
+                                  = (SΓ,κ ϕ) ϕ ds > 0,                     ϕ 6= 0
+                                           Γ
+
+when <κ > 0 and =κ > 0 we obtain that v is a radiative solution of the Helmholtz equation in
+R2 \ (Bj ∪ B` ) satisfying      Z
+                                         =           γΓD,1
+                                                        LR
+                                                           v γΓN,1
+                                                                LR
+                                                                   v ds ≥ 0
+                                               ΓLR
+                                                                        N,1
+and hence v = 0 in R2 \ (B   j ∪ B` ). In particular this implies that γΓLR v = 0, and thus ϕ0 = 0 on
+ΓLR   . Consequently, the operator C > is injective, and thus the operator C is injective as well, which
+completes the proof of the theorem.            
+
+
+
+                                                          18
+3     Representations of the RtR operators S j in terms of well con-
+      ditioned boundary integral operators
+Our goal is to derive an explicit expression of subdomain RtR operators in terms of well-conditioned
+boundary integral operators. We mention that alternative robust boundary integral formulations
+for solutions of Helmholtz equations with Robin boundary conditions that feature in DDM were
+introduced in [36].
+
+3.1   Calculation of the RtR maps via boundary integral operators
+For the sake of ease of exposition we focus on the simplified setting from Section 2.2, that is one
+scatterer S surrounded by a box B; extensions to multiple scatterers inside B is straightforward.
+Applying Green identities in the domain B \ S we get
+                               N              D              N
+                u(x) = SL∂B,k γ∂B u − DL∂B,k γ∂B u − SL∂S,k γ∂S u,       x∈B\S
+        N denotes the Neumann trace with respect to the normal on ∂S exterior to S applied to
+where γ∂S
+                                                   N u = iηγ D u + f in the equation above and
+functions defined in the domain B \ S. We replace γ∂B         ∂B
+obtain
+                                        D              N
+           u(x) = [iη SL∂B,k − DL∂B,k ]γ∂B u − SL∂S,k γ∂S u + SL∂B,k f,   x ∈ B \ S.      (3.1)
+The main idea is to apply Dirichlet and Neumann traces of equation (3.1) on the boundaries ∂B
+and ∂S respectively, and to combine these traces in a regularized combined manner on ∂B and in
+the classical combined manner of Burton-Miller on ∂S. We first apply the Dirichlet trace on ∂B
+on both sides of equation (3.1) and obtain
+                    1 D                       D               N
+                     γ u − [iηS∂B,k − K∂B,k ]γ∂B + SL∂S,∂B,k γ∂S u = S∂B,k f,                  (3.2)
+                    2 ∂B
+where SL∂S,∂B,k ψ denotes the single layer potential applied to the density ψ defined on ∂S and
+evaluated on ∂B. Similarly, we apply the Neumann trace on ∂B on both sides of equation (3.1)
+and obtain
+             iη D           >              D     N             N       1     >
+                γ∂B u − [iηK∂B,k − N∂B,k ]γ∂B + γ∂B SL∂S,∂B,k γ∂S u = − f + K∂B,k f.           (3.3)
+              2                                                        2
+We combine equation (3.2) with equation (3.3) preconditioned on the left by −2S∂B,k+iε with ε > 0
+and obtain
+                                                                          
+             D              N                                 >
+     A∂B,∂B γ∂B u + A∂B,∂S γ∂S u =      S∂B,k+iε − 2S∂B,k+iε K∂B,k + S∂B,k f
+                                        1
+                          A∂B,∂B :=       I − 2S∂B,k+iε N∂B,k − iηS∂B,k+iε − iηS∂B,k + K∂B,k
+                                        2
+                                                     >
+                                   +    2iηS∂B,k+iε K∂B,k
+                                                             N
+                          A∂B,∂S   := SL∂S,∂B,k − 2S∂B,k+iε γ∂B SL∂S,∂B,k .                    (3.4)
+
+We now turn to applying traces of equation (3.1) on ∂S and combining them in the usual Burton-
+Miller manner. First we apply the Dirichlet trace on ∂S to equation (3.1) and obtain
+                                               D             N
+                   (−iηSL∂B,∂S,k + DL∂B,∂S,k )γ∂B u + S∂S,k γ∂S u = SL∂B,∂S,k f                (3.5)
+
+                                                19
+where SL∂B,∂S,k ϕ denotes the single layer potential applied to the density ϕ defined on ∂B and
+evaluated on ∂S; the meaning of the notation for the double layer potential DL∂B,∂S,k is similar.
+Applying the Neumann trace on ∂S to equation (3.1) we obtain
+                                                             
+            N              N              D        1      >      N       N
+      (−iηγ∂S SL∂B,∂S,k + γ∂S DL∂B,∂S,k )γ∂B u +     I + K∂S,k γ∂S u = γ∂S SL∂B,∂S,k f.     (3.6)
+                                                   2
+We combine equation (3.6) and equation (3.5) multiplied by −iµ, µ 6= 0 and obtain
+                        D              N            N
+                A∂S,∂B γ∂B u + A∂S,∂S γ∂S u   =   (γ∂S SL∂B,∂S,k − iµSL∂B,∂S,k )f
+                                                 N               N
+                                   A∂S,∂B := −iηγ∂S SL∂B,∂S,k + γ∂S DL∂B,∂S,k
+                                              −  iµ(−iηSL∂B,∂S,k + DL∂B,∂S,k )
+                                                 1      >
+                                    A∂S,∂S    :=   I + K∂S,k − iµS∂S,k .                     (3.7)
+                                                 2
+
+
+Remark 3.1 The cases of other types of boundary conditions on ∂S can be treated by suitably
+combining Dirichlet and Neumann traces, possibly using regularizing operators according to the
+prescriptions in [8, 2], so that to formulate a direct well conditioned boundary integral equation
+on ∂S. Different boundary conditions call for different types of unknowns on ∂S (e.g. Neumann
+boundary conditions call for γ∂SD u as an unknown, etc.). In the case when S is an open curve,
+
+only one type of traces is used, and the resulting boundary integral equations are preconditioned
+according to the methodology presented in [9].
+   Combining then equations (3.4) and (3.7) we get the following system of boundary integral
+                            D u and γ N u:
+equations for the unknowns γ∂B       ∂S
+                                                                  >
+                               D                                         
+                A∂B,∂B A∂B,∂S γ∂B u        S∂B,k+iε − 2S∂B,k+iε K∂B,k + S∂B,k
+                 A∂S,∂B A∂S,∂S γ∂SN u =        N SL                             f.     (3.8)
+                                              γ∂S    ∂B,∂S,k − iµSL∂B,∂S,k
+
+We state a central result whose proof follows along the same arguments as in the proof of Theo-
+rem 2.4:
+Theorem 3.2 The system of equations (3.8) has a unique solution in the space L2 (∂B) × L2 (∂S)
+for any data f ∈ L2 (∂B). The solution of this system of boundary integral equations depends
+continuously on the data f .
+If we denote                               −1                
+                             A∂B,∂B A∂B,∂S       S       S∂B,∂S
+                                               = ∂B,∂B
+                              A∂S,∂B A∂S,∂S       S∂S,∂B S∂S,∂S
+it follows that an explicit representation of the RtR operator S is given in the form
+                                                             >
+                    S = I + 2iηS∂B,∂B (S∂B,k+iε − 2S∂B,k+iε K∂B,k + S∂B,k )
+                                      N
+                        + 2iηS∂B,∂S (γ∂S SL∂B,∂S,k − iµSL∂B,∂S,k ).                          (3.9)
+                                                                      N u − iηγ D u to γ N u, this
+In addition, if we denote by Y the operator that maps the Robin data γ∂B       ∂B       ∂S
+operator can also be computed in explicit form
+                                                            >
+                        Y   = S∂S,∂B (S∂B,k+iε − 2S∂B,k+iε K∂B,k + S∂B,k )
+                                       N
+                            + S∂S,∂S (γ∂S SL∂B,∂S,k − iµSL∂B,∂S,k ).                        (3.10)
+
+
+                                                  20
+3.2    Calculation of the exterior RtR operator S ext
+We apply Green’s identities in R2 \ B for the scattered field
+                                             N,1 s          D,1 s
+                               us = −SL∂B,k γ∂B u + DL∂B,k γ∂B u
+       D,1      N,1
+where γ∂B  and γ∂B  denote the Dirichlet and respectively Neumann traces in the domain exterior
+                  N,1 s      D,1 s
+to B. We replace γ∂B u = iηγ∂B  u + ϕ in the equation above and obtain
+                                               D,1 s
+                us (x) = [−iηSL∂B,k + DL∂B,k ]γ∂B u − SL∂B,k ϕ,          x ∈ R2 \ B.           (3.11)
+
+Applying the exterior Dirichlet and Neumann traces on ∂B to equation (3.11) we obtain
+                 1 D,1 s          D,1 s               D,1 s
+                  γ u − K∂B,k (γ∂B    u ) + iηS∂B,k (γ∂B u ) = −S∂B,k ϕ
+                 2 ∂B
+                   iη D,1 s      >     D,1 s           D,1 s    1       >
+                      γ∂B u + iηK∂B,k γ∂B u − N∂B,k γ∂B   u = − ϕ − K∂B,k ϕ.
+                    2                                           2
+Following the strategy introduced in [2] we add the first equation above to the second equation
+above composed on the left with the operator −2S∂B,k+iε , ε > 0 and we obtain a representation of
+the operator S ext that involves well conditioned boundary integral operators
+                                                                             
+                                     −1                           >
+        S ext = I + 2iη(Aext  ∂B,∂B )     S ∂B,k+iε + 2S        K
+                                                         ∂B,k+iε ∂B,k − S∂B,k              (3.12)
+                   1                                                                   >
+      Aext
+       ∂B,∂B :=      I − 2S∂B,k+iε N∂B,k − iηS∂B,k+iε + iηS∂B,k − K∂B,K − 2iηS∂B,k+iε K∂B,k .
+                   2
+
+3.3    High-order Nyström discretizations of RtR maps
+
+We use a Nyström discretization of the RtR maps computed as in equations (3.9) and (3.12) that
+relies on discretizations of the four boundary integral operators in the Calderón calculus. The lat-
+ter, in turn, rely on (a) use of graded meshes based on sigmoid transforms that cluster polynomially
+discretization points toward corners, (b) splitting of the kernels of the parametrized versions of the
+boundary integral operators that feature in equations (3.9) and (3.12) into sums of regular quanti-
+ties and products of periodized logarithms and regular quantities, (c) trigonometric interpolation of
+the densities of the boundary integral operators, and (d) analytical expressions for the integrals of
+products of periodic singular and weakly singular kernels and Fourier harmonics. These discretiza-
+tions were introduced in [37] where the full details of this methodology were presented. The main
+idea of our Nyström discretization is to incorporate sigmoid transforms [24] in the parametrization
+of a closed Lipschitz curve Γ and then split the kernels of the Helmholtz boundary integral operators
+into smooth and singular components. Using graded meshes that avoid corner points and classical
+singular quadratures of Kusmaul and Martensen [25, 28], we employ the Nyström discretization
+presented in [37] to produce high-order approximations of the boundary integral operators that
+enter equations (3.9) and (3.12).
+
+The Nyström discretization of the Helmholtz boundary integral operators presented above delivers
+naturally a discretization of the RtR operators S j per equations (3.9). Indeed, for each of the
+subdomains Bj , j = 1, . . . , L we employ graded meshes xjm , m = 0, . . . , Nj − 1 on ∂Bj together
+with appropriate meshes on the scatterers inside the subdomain Bj (say of size Mj ) which we use
+
+
+                                                 21
+to discretize all the boundary integral operators that feature in equations (3.9) according to the
+prescriptions above. The discretization of the RtR map corresponding to ∂Bj is constructed then
+                                    j
+as a Nj × Nj collocation matrix SN    . We note that formula (3.9) also features inverses of boundary
+integral operators, whose discretization is obtained through direct linear algebra solvers. We note
+                                                         j
+that the cost of obtaining the collocation matrix SN        is O((Nj + Mj )3 ). Thus, the subdomain
+decomposition of the computational domain B0 has to be performed with care so that the size of
+subdomain discretizations Nj +Mj is amenable to direct linear algebra solvers. Once the collocation
+           j
+matrices SN   are constructed, the discretization of the interface subdomain RtR maps (e.g. the maps
+  j
+Sj`,`j and all the other ones defined in equation (2.8)) is straightforward since it simply amounts to
+                                              j                                                j
+extracting suitable blocks from the matrices SN . Indeed, the discretization of the operators Sj`,`j
+                                                    j
+consists of extracting from the collocation matrix SN the block that corresponds to self-interactions
+of the grid points on the interface/edge ∂Bj ∩ ∂B` (this is possible since none of these mesh points
+xjm corresponds to a corner of Bj ). We also mention that all the matrix inversions needed in the
+Schur complement algorithm (cf. formula (2.11)) are performed by direct linear algebra methods
+as well.
+
+The elimination of the interface unknowns gj` from the linear system (2.5) via Schur complements
+is performed in a hierarchical fashion that optimizes the computational cost of the linear algebra
+manipulations. In a nutshell, and referring to the case depicted in Figure 1, the collocated values of
+the Robin data unknowns (gj` , g`,j ) and (gj 0 `0 , g`0 j 0 ) (and all their counterparts) are eliminated in the
+first stage, then the collocated values of the lumped Robin data unknowns (gjj 0 ``0 , gj 0 j`0 ` ) (together
+with their counterparts) are eliminated in the second stage, and the procedure is repeated until all
+the Robin interface unknowns are eliminated. Equivalently, the RtR maps corresponding to the
+subdomains Bj are merged hierarchically: in the first stage the discretizations of the RtR maps
+corresponding to the subdomains Bj and B` as well as Bj 0 and B`0 (and all of their counterparts)
+are merged to produce discretizations of the RtR maps corresponding to the subdomains Bj∪` ,
+Bj 0 ∪`0 , etc.; in the second stage the merging procedure is in turn applied to the discretizations
+of the RtR maps for the subdomains Bj∪` and Bj 0 ∪`0 (and all of their counterparts) to deliver
+discretizations of the RtR maps corresponding to the subdomains Bj∪`∪j 0 ∪`0 := Bj ∪ B` ∪ Bj 0 ∪ B`0
+(and similar other subdomains); the merging procedure is repeated until a discretization of the RtR
+map corresponding to the interior domain B0 is calculated.
+
+We present in the next Section numerical results obtained from our Schur complement DD algo-
+rithm.
+
+
+4    Numerical results
+
+In this section we present a variety of numerical results that highlight the performance of our Schur
+complement DDM algorithm for solution of multiple scattering problems. All the results presented
+here were produced on a single core (3.7 GHz Intel Xeon processor) of a MacPro machine with 64Gb
+of memory by a MATLAB implementation of our algorithm. We present results for scattering from
+clouds of sound-soft scatterers (e.g. Dirichlet boundary conditions on the scatterers). The extension
+to other types of boundary conditions is straightforward. We create clouds of scatterers by choosing
+a large box that we subdivide into L subdomains (boxes) and then we place inside each subdomain
+P scatterers whose position is random, while ensuring that the scatterers do not intersect each
+
+                                                       22
+other and do not intersect the boundary of the domain. In all the experiments in this section we
+used η = k in the RtR maps.
+
+Our DD algorithm proceeds in two stages: an offline (precomputation) stage whereby all the
+subdomain RtR maps are computed using the Nyström discretization presented in Section 3.3, and
+a stage where the linear system (2.5) is solved via hierarchical Schur complements. Finally, in the
+solution stage, we solve a linear system involving a dense matrix that corresponds to connecting
+the unknowns on the inner/outer artificial boundary through interior and respectively exterior RtR
+maps. We note that although the algorithm is highly parallelizable, our current implementation
+does not take advantage of these possibilities.
+
+We comment next on the computational complexity of our Schur complement elimination algo-
+rithm. Assuming a collection of L = `1 × `2 of identical square subdomains, each one containing PL
+scatterers inside. If nP collocation points are used per each scatterer to resolve the solution (say
+that these amount to 6 pts/wavelength which is typical for Nyström discretizations of boundary
+                                                    1/2 1/2
+integral equations) then we argue that about PL nP collocation points are needed per side of
+each subdomain. Since there are overall 2`1 `2 + `1 + `2 common interfaces in the DD algorithm, the
+                                                                                   1/2 1/2
+discretization of the linear system (2.5) would require about 2(2`1 `2 + `1 + `2 )PL nP unknowns
+(recall that there are two unknowns per interface). However, the matrix corresponding to the lin-
+ear system (2.5), although sparse, is never stored in practice, and the solution of that system is
+performed by employing hierarchical Schur complements of small size. The cost of our Schur com-
+plement elimination algorithm is thus dominated by that of the solution of the linear system (2.15)
+that features a dense matrix corresponding to unknowns on the inner/outer interface, and as such
+                             1/2 1/2
+the cost is O((2(`1 + `2 )PL nP )3 ). Thus, if we denote NT = `1 `2 PL nP , the computational cost
+of our Schur complement solver is roughly O((4NT )3/2 ). In addition, the precomputation/offline
+stage of our algorithm requires a computational cost of O(`1 `2 (PL nP )3 ) in order to compute the
+L subdomain RtR maps, assuming that the distribution of scatterers inside each box is different.
+Nevertheless, in the important case of photonic crystal applications, the distribution of scatterers
+inside the subdomains is identical, in which instance the precomputation cost can be significantly
+reduced. The cost of computing a single subdomain RtR map can be further reduced if fast com-
+pression algorithms such as H-matrices are used. In contrast, the cost of a direct boundary integral
+solver for the solution of the multiple scattering problem would be O(NT3 ) with a O(NT2 ) amount of
+memory needed. Consequently, in multiple scattering applications that involve very large numbers
+of scatterers, the direct approach is simply too costly. In case Krylov subspace iterative solvers
+are employed for the solution of the very large linear algebra problem resulting from the direct
+approach, the numbers of iterations is prohibitive. Clearly, our algorithm is competitive when the
+number of scatterers per subdomain (i.e. PL ) is large. We emphasize that our DD algorithm is a
+direct method, and as such multiple incidence can be treated with virtually no additional cost.
+
+We present in Table 1 a comparison between the global BIE approach and our DD algorithm.
+The multiple scattering configuration in this experiment consists of a cloud of 640 lines segment
+scatterers, a configuration that is challenging to volumetric discretizations (e.g. finite differences,
+finite elements). More precisely, our configuration is enclosed by a square box of size 16 by 16 which
+is divided in a collection of 4 × 4 subdomains, each a a square box of size 4 in which we placed
+a collection of 40 line segments of length 0.4 whose centers and orientations are chosen randomly
+(yet avoiding self intersections and intersections with the boundary of the box). The distribution of
+scatterers is different in each subdomain, and thus the subdomain RtR maps are different. In all the
+
+
+                                                  23
+              Unknowns   BIE solver   Unknowns DD    Offline                        DDM                         Error far-field
+                                                               Hierarchical elimination Solution   Total time
+               5,120      13.24         2,560/512    2.00                0.12             0.22        0.34       1.0 × 10−1
+               10,240     66.56         3,840/768    5.90                0.18             0.47        1.05       3.1 × 10−3
+               20,480     419.74       5,760/1,152   21.61               0.42             1.10        1.52       9.9 × 10−5
+
+
+Table 1: Comparison of our Schur complement DD solver with the BIE direct solver for a 20λ × 20λ
+cloud of 640 line segment scatterers, each scatterer being of size 0.4λ. The DD uses 16 subdomains
+with 40 scatterers in each subdomain. The offline time refers to the time needed to compute the
+four subdomain RtR maps, which were computed sequentially. Solution time is the time it takes to
+solve the final linear system after the unknowns on the interior interfaces have been eliminated. All
+times are in seconds. The BIE iterative solver required 912 iterations to reach a GMRES tolerance
+of 10−6 in the case of the coarsest discretization. Given that the BIE formulation is of the first
+kind, the numbers of GMRES iterations grow with the size of the discretization.
+
+
+
+
+Figure 3: Total field scattered by a cloud of 640 line segment scatterers as an incident plane wave
+making an angle of 45◦ with the vertical impinges on the cloud.
+
+
+numerical results presented, we report in the column “Unknowns” the total number of unknowns
+needed to discretize the scatterers in the cloud; in the column “Unknowns DD” we report the
+number of unknowns in the DD linear system (2.5) and the number of unknowns in the reduced
+system (2.15). We emphasize that the matrix related to the DD system (2.5) is not stored, it is
+only the matrix in the reduced system (2.15) obtained after applications of the Schur complements
+that is stored. Our DD algorithm uses 4 × 4 subdomains. We chose a wavenumber k = 8 such that
+the scattering ensemble has size 20λ × 20λ and we compared the far-field results produced by each
+method, and we observe excellent agreement. As it can be seen from the results in Table 1, our
+solver is more competitive than the solver based on the global first kind boundary integral equation
+(BIE) formulation of the multiple scattering problem, even when accounting for the offline cost.
+We present in Figure 3 a depiction of the total field in a neighborhood of the scatterer cloud.
+
+We present in Table 2 an illustration of the performance of our algorithm for large clouds of
+scatterers (e.g. made up of 10,240 and respectively 40,960 scatterers) that span domains of size
+80λ×80λ and respectively 160λ×160λ, each scatterer being of size 0.4λ. Again, the arrangement of
+scatterers in the subdomains was produced in the same manner as in Table 1 (there are 16 × 16 and
+
+                                                                  24
+                           Size                      Unknowns          Unknowns DDM     Offline                         DDM                                Error far-field
+                                                                                                   Hierarchical elimination Solution       Total time
+                     10,240/80λ × 80λ                  81,920            34,816/2,048   26.6                 3.2               4.1            7.3           7.3 × 10−1
+                     10,240/80λ × 80λ                 163,840            52,224/3,072   88.9                 8.9              10.6            19.5          6.5 × 10−2
+                     10,240/80λ × 80λ                 327,680            78,336/4,608   337.1                25.4             30.4            55.8          6.9 × 10−3
+                     10,240/80λ × 80λ                 655,360           117,504/6,912   1,388                79.7             85.1           164.8          4.2 × 10−6
+                    40,960/160λ × 160λ               1,310,720          304,128/6,144   1,473               208.1            197.8           405.9          6.4 × 10−3
+
+
+Table 2: Performance of our Schur complement DD solver for the multiple scattering off of (1) a
+cloud of 10,240 line segment scatterers each of size 0.4λ spanning 80λ × 80λ; and (2) a cloud of
+40,960 line segment scatterers each of size 0.4λ spanning 160λ × 1600λ . The DD algorithm uses
+16 × 16 and respectively 32 × 32 subdomains with 40 scatterers in each subdomain. All times are in
+seconds. The reference solutions were obtained using 655, 360 unknowns to discretize the scatterers
+and 139, 264 DD unknowns in the case (1) and 2, 621, 440 unknowns to discretize the scatterers and
+456, 192 DD unknowns in case (2). The computational times to produce the reference solution in
+case (2) was 5,372 sec for the offline computations, and 1,119 sec for the DD algorithm.          90
+                                                                                                               150
+                                                                            120                                        60
+
+
+                                                                                                                                                                    90
+                                                                                                                                                                                    100
+                          90                                                                                 100                                     120                                  60
+                                         100
+              120                              60                                                                                                                               80
+
+                                     80                150                                                                                 30
+                                                                                                                                                                               60
+                                                                                                                                     150                                                        30
+                                    60
+        150                                                  30                                         50
+                                                                                                                                                                           40
+
+                                40
+
+                                                                                                                                                                          20
+                               20
+
+
+                                                                                                                               180                                                                    0
+  180                                                              0
+                                               180                                                                                               0
+
+
+
+
+        210                                                  330                                                                     210                                                        330
+
+
+
+
+              240                              300     210                                                                                 330
+                                                                                                                                                     240                                  300
+
+                         270
+                                                                                                                                                                    270
+
+
+
+
+Figure 4: RCS for 10,240 line segment scatterers occupying regions of sizes (a) 80λ × 80λ (left),
+                                                                            240                                       300
+
+each scatterer is about 0.4λ; (b) 160λ × 160λ (center), each scatterer is about 0.8λ; and (c) 40,960
+                                                                                                  270
+line segment scatterers occupying a region of size 160λ × 160λ (right), each scatterer is about 0.4λ;
+for a plane wave incident field making an angle of 45◦ with the y-axis.
+
+
+respectively 32 × 32 subdomains), and the distribution of scatterers is different in each subdomain.
+These configurations could model rain drops or possibly foliage. Given the large size of the cloud,
+global BIE based methods are beyond the limits of the computational resources we used in these
+experiments. The number of collocation points used for the discretization of the RtR maps was
+                   1/2
+chosen to be O(NT ) where NT is the number of discretization points needed on the scatterers.
+We present in Figure 4 Radar Cross Section (RCS) plots (in dB) for (a) the configuration used in
+Table 2 and (b) for the same geometric arrangement but doubling the frequency (this makes the
+cloud of scatterers to span a domain of size 160λ × 1600λ) when a plane wave whose direction is
+making a 45◦ angle with the vertical impinges on the ensemble of scatterers.
+
+We conclude with an illustration in Figure 5 of the performance of our DD solver for simulation of
+wave propagation in photonic crystal like structures such as those depicted therein. The geometric
+configuration is made up of a collection of circles such that the distance between them equals their
+diameter and a channel defect 0.6λ.
+
+
+                                                                                                  25
+Figure 5: Simulation of propagation through a channel defect and partitioning in subdomains.
+Computational cost of our DD algorithm was 3 sec. The angle of incidence was −90◦ (left), 45◦
+(center), and 90◦ (right) with the vertical y-axis.
+
+5    Conclusions
+
+We presented a Schur complement DD solver based on integral equations for the solution of two
+dimensional frequency domain multiple scattering problems. Our algorithm provides a direct solver
+for the solution of large multiple scattering problems for which the direct BIE approach is out of
+reach. Extensions to three dimension configurations are currently underway.
+
+
+
+Acknowledgments
+
+Catalin Turc gratefully acknowledge support from NSF through contract DMS-1312169. Yassine
+Boubendir gratefully acknowledge support from NSFthrough contract DMS-1319720.
+
+
+
+References
+ [1] R.A. Adams and J.J.F. Fournier. Sobolev spaces, volume 140 of Pure and Applied Mathematics
+     (Amsterdam). Elsevier/Academic Press, Amsterdam, second edition, 2003.
+
+ [2] A. Anand, J. S. Ovall, and C. Turc. Well-conditioned boundary integral equations for two-
+     dimensional sound-hard scattering problems in domains with corners. J. Integral Equations
+     Appl., 24(3):321–358, 2012.
+
+ [3] Xavier Antoine, Chokri Chniti, and Karim Ramdani. On the numerical approximation of
+     high-frequency acoustic multiple scattering problems by circular cylinders. Journal of Com-
+     putational Physics, 227(3):1754–1771, 2008.
+
+ [4] Xavier Antoine, Karim Ramdani, and Bertrand Thierry. Wide frequency band numerical
+     approaches for multiple scattering problems by disks. Journal of Algorithms & Computational
+     Technology, 6(2):241–260, 2012.
+
+ [5] Nolwenn Balin, Abderrahmane Bendali, and Francis Collino. Domain decomposition and
+     additive schwarz techniques in the solution of a te model of the scattering by an electrically
+
+                                                26
+    deep cavity. In Domain Decomposition Methods in Science and Engineering, pages 149–156.
+    Springer, 2005.
+
+ [6] Y. Boubendir, X. Antoine, and C. Geuzaine. A quasi-optimal non-overlapping domain decom-
+     position algorithm for the Helmholtz equation. J. Comput. Phys., 231(2):262–280, 2012.
+
+ [7] Y. Boubendir, O. Bruno, C. Levadoux, and C. Turc. Integral equations requiring small num-
+     bers of Krylov-subspace iterations for two-dimensional smooth penetrable scattering problems.
+     Appl. Numer. Math., 95:82–98, 2015.
+
+ [8] Y. Boubendir and C. Turc. Wave-number estimates for regularized combined field boundary
+     integral operators in acoustic scattering problems with neumann boundary conditions. IMA
+     Journal of Numerical Analysis, 33(4):1176–1225, 2013.
+
+ [9] Oscar P Bruno and Stéphane K Lintner. A high-order integral solver for scalar problems of
+     diffraction by screens and apertures in three-dimensional space. Journal of Computational
+     Physics, 252:250–274, 2013.
+
+[10] D. Colton and R. Kress. Integral equation methods in scattering theory. Pure and Applied
+     Mathematics (New York). John Wiley & Sons Inc., New York, 1983. A Wiley-Interscience
+     Publication.
+
+[11] Bruno Després. Décomposition de domaine et problème de Helmholtz. C. R. Acad. Sci. Paris
+     Sér. I Math., 311(6):313–316, 1990.
+
+[12] Victor Dominguez, Mark Lyon, and Catalin Turc. Well-posed boundary integral equation for-
+     mulations and nystr\” om discretizations for the solution of helmholtz transmission problems
+     in two-dimensional lipschitz domains. arXiv preprint arXiv:1509.04415, 2015.
+
+[13] I. S. Duff and J. K. Reid. The multifrontal solution of indefinite sparse symmetric linear. ACM
+     Trans. Math. Softw., 9(3):302–325, September 1983.
+
+[14] L. Escauriaza, E. B. Fabes, and G. Verchota. On a regularity theorem for weak solu-
+     tions to transmission problems with internal Lipschitz boundaries. Proc. Amer. Math. Soc.,
+     115(4):1069–1076, 1992.
+
+[15] Sonia Fliss, Dirk Klindworth, and Kersten Schmidt. Robin-to-Robin transparent boundary
+     conditions for the computation of guided modes in photonic crystal wave-guides. BIT, 55(1):81–
+     115, 2015.
+
+[16] Leslie L Foldy. The multiple scattering of waves. i. general theory of isotropic scattering by
+     randomly distributed scatterers. Physical Review, 67(3-4):107, 1945.
+
+[17] Martin J. Gander, Frédéric Magoulès, and Frédéric Nataf. Optimized Schwarz methods without
+     overlap for the Helmholtz equation. SIAM J. Sci. Comput., 24(1):38–60 (electronic), 2002.
+
+[18] M Ganesh, SC Hawkins, and R Hiptmair. Convergence analysis with parameter estimates
+     for a reduced basis acoustic scattering t-matrix method. IMA Journal of Numerical Analysis,
+     page drr041, 2012.
+
+[19] Alan George. Nested dissection of a regular finite element mesh. 10(2):345–363, April 1973.
+
+
+                                                27
+[20] Adrianna Gillman, Alex H. Barnett, and Per-Gunnar Martinsson. A spectrally accurate di-
+     rect solution technique for frequency-domain scattering problems with variable media. BIT,
+     55(1):141–170, 2015.
+
+[21] L Gürel and WC Chew. A recursive t-matrix algorithm for strips and patches. Radio science,
+     27(3):387–401, 1992.
+
+[22] Patrick Joly, Jing-Rebecca Li, and Sonia Fliss. Exact boundary conditions for periodic waveg-
+     uides containing a local perturbation. Commun. Comput. Phys, 1(6):945–973, 2006.
+
+[23] David A Kopriva. A staggered-grid multidomain spectral method for the compressible navier–
+     stokes equations. Journal of Computational Physics, 143(1):125–158, 1998.
+
+[24] R. Kress. A Nyström method for boundary integral equations in domains with corners. Numer.
+     Math., 58(2):145–161, 1990.
+
+[25] R. Kussmaul. Ein numerisches Verfahren zur Lösung des Neumannschen Neumannschen
+     Aussenraumproblems für die Helmholtzsche Schwingungsgleichung. Computing (Arch. Elek-
+     tron. Rechnen), 4:246–273, 1969.
+
+[26] Jun Lai, Motoki Kobayashi, and Leslie Greengard. A fast solver for multi-particle scattering
+     in a layered medium. Optics express, 22(17):20481–20499, 2014.
+
+[27] Melvin Lax. Multiple scattering of waves. Reviews of Modern Physics, 23(4):287, 1951.
+
+[28] E. Martensen. Über eine Methode zum räumlichen Neumannschen Problem mit einer Anwen-
+     dung für torusartige Berandungen. Acta Math., 109:75–135, 1963.
+
+[29] Paul A Martin. Multiple scattering: interaction of time-harmonic waves with N obstacles,
+     volume 107. Cambridge University Press, 2006.
+
+[30] W. McLean. Strongly elliptic systems and boundary integral equations. Cambridge University
+     Press, Cambridge, 2000.
+
+[31] Fabien Montiel, Vernon A. Squire, and Luke G. Bennetts. Evolution of directional wave
+     spectra through finite regular and randomly perturbed arrays of scatterers. SIAM J. Appl.
+     Math., 75(2):630–651, 2015.
+
+[32] Frédéric Nataf. Interface connections in domain decomposition methods. In Modern methods
+     in scientific computing and applications (Montréal, QC, 2001), volume 75 of NATO Sci. Ser.
+     II Math. Phys. Chem., pages 323–364. Kluwer Acad. Publ., Dordrecht, 2002.
+
+[33] Andrew N Norris, Adam J Nagy, and Feruza A Amirkulova. Stable methods to solve the
+     impedance matrix for radially inhomogeneous cylindrically anisotropic structures. Journal of
+     Sound and Vibration, 332(10):2520–2531, 2013.
+
+[34] Steven A Orszag. Spectral methods for problems in complex geometries. Journal of Compu-
+     tational Physics, 37(1):70–92, 1980.
+
+[35] Harald P Pfeiffer, Lawrence E Kidder, Mark A Scheel, and Saul A Teukolsky. A multidomain
+     spectral method for solving elliptic equations. Computer physics communications, 152(3):253–
+     273, 2003.
+
+                                               28
+[36] O Steinbach and M Windisch. Stable boundary element domain decomposition methods for
+     the helmholtz equation. Numerische Mathematik, 118(1):171–195, 2011.
+
+[37] Catalin Turc, Yassine Boubendir, and Mohamed Kamel Riahi. Well-conditioned boundary
+     integral equation formulations and nystr\” om discretizations for the solution of helmholtz
+     problems with impedance boundary conditions in two-dimensional lipschitz domains. arXiv
+     preprint arXiv:1607.00769, 2016.
+
+[38] PC Waterman. Matrix formulation of electromagnetic scattering. Proceedings of the IEEE,
+     53(8):805–812, 1965.
+
+
+
+
+                                              29
+
