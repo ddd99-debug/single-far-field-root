@@ -1,0 +1,16 @@
+# W6 frozen-source comparison immutable object index
+
+W6_NO_NEW_CARRYING_ESTIMATE; CHECKPOINT; closed after one public review; native registration BLOCKED
+
+Publication does not upgrade mathematical evidence.
+
+- [terminal/FINAL_RECEIPT.json](files/terminal/FINAL_RECEIPT.json) — SHA-256 `d7022513e31f8b7bb764c7956b1f097d02a56b7ed783a43ec64c03609a2d5b4d`
+- [terminal/FINAL_RECEIPT.md](files/terminal/FINAL_RECEIPT.md) — SHA-256 `d21b21f60d90c9829c9293a858b5976b2ab70e072a4e1d846d389c09fda0e157`
+- [terminal/FINAL_RUN_CONTRACT.json](files/terminal/FINAL_RUN_CONTRACT.json) — SHA-256 `2f403ad82c3852d58710e47c1269511e736c08f24cbb50cc47830581c15ce350`
+- [terminal/MATHEMATICS_PUBLICATION.json](files/terminal/MATHEMATICS_PUBLICATION.json) — SHA-256 `68d045937db19f96f9c2178ccd05d1999fba106f0740c873014070ecefba3295`
+- [terminal/MATHEMATICS_RAW_READBACK.json](files/terminal/MATHEMATICS_RAW_READBACK.json) — SHA-256 `67cd5261d967ea9caad136ab493b6dc42cec2c1433fec6782c79c91c85feef9d`
+- [terminal/OWNED_TERMINATION_READBACK.json](files/terminal/OWNED_TERMINATION_READBACK.json) — SHA-256 `e7b494906b30c08d85b29d1ade144eae57287e5e9ca102198f0643c3b08b22fb`
+- [terminal/PROTECTED_GOAL_READONLY.json](files/terminal/PROTECTED_GOAL_READONLY.json) — SHA-256 `17b2d75667c00ae826315571078a07d0d0f91bf85a3e685463d2d04704919cef`
+- [terminal/QUOTA_OBSERVATION.json](files/terminal/QUOTA_OBSERVATION.json) — SHA-256 `47fe6cf0312fc232b03720f570fc2db12a86d6c1da2f9e727717eca977888554`
+- [terminal/TERMINAL_PREPARATION_REPAIR.json](files/terminal/TERMINAL_PREPARATION_REPAIR.json) — SHA-256 `3b90bf9e619023f7b8965a5ba7474c73e7dde7bf5d8b167bddcc6a26464c86fb`
+- [terminal/USED_PREPARE_TERMINAL.py](files/terminal/USED_PREPARE_TERMINAL.py) — SHA-256 `3d7237599f796def32635a0fa2ad14217672576f0aa964824f43ea56d7d983ec`
