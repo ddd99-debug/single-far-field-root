@@ -1,0 +1,3 @@
+# Use one angular measure for ordinary and nonpersistent contacts
+
+Apply the free-word interval bound to the open portions of ordinary transverse contacts and the regular positive-slope joint graphs. At a graph, the sign is the side reached first by lowering the real log coordinate. Use the off-edge real smooth inverse too; otherwise the two parameterizations might fail to choose compatible signs. Approximate by compact families separated as incidences on the cover, not necessarily separated at a single angle. Charge the contacts in the closure of open persistent arcs separately. Include an independent saturation argument when the real contacts account for the whole angular circle. No claim of a smooth natural meridian core in the general physical problem.

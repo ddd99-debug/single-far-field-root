@@ -1,0 +1,83 @@
+# A spanning surface for the physical phase vortices and the phase Hessian on a common wall
+
+Fix a smooth sound-soft reference \(A\) in \(\mathbb R^3\) with connected material, connected full wall, and connected exterior \(G\). Fix one \(k>0,d\in S^2\). Write \(U=u+iv\) for its true total field and \(J=\operatorname{Im}(\bar U\nabla U)\). The unique unbounded component of \(\{U\ne0\}\) in \(G\) will be denoted by \(E\). At infinity \(U=e^{ikd\cdot x}+O(|x|^{-1})\) uniformly.
+
+## A finite spanning-surface test for an analytic reference
+
+Suppose the reference wall is real analytic. The fixed physical field determines a compact finite weighted graph of vortex curves in the fluid, after cancellation of real common factors of \(u\) and \(v\). Arcs and cycles in the material complete it to a closed rectifiable chain \(L\). Fluid edge weights are integers, and material cycles may have half-integer weights. For any compact piecewise subanalytic spanning two-chain \(S\) of \(2L\) with compact subanalytic parametrizations, the following statements are equivalent.
+
+1. The nonzero set of \(U\) in the physical fluid is connected.
+2. Every connected piece of the parameter domains of \(S\) on which the image lies in \(G\) and \(U\ne0\) has at least one image point connected to infinity through nonzero physical field.
+
+There are only finitely many such pieces. One can take \(S\) to be the cone on \(2L\) from an arbitrary point, with one parametrized face for each weighted arc. The test requires only one path per piece. It allows vortex curves of nonzero winding. Each path is in the fixed physical fluid. Under the test every competitor with the given column is contained in \(\bar A\). Strictly interior matching is a separate issue.
+
+The same chain construction and the sufficiency of the path condition hold for a smooth reference if every zero of its physical conormal \(q=\partial_\nu U\) on the wall is transverse as a map to \(\mathbb R^2\). This includes a nowhere-zero conormal. Finiteness of the pieces cut out on \(S\) is asserted in the analytic case. For every smooth reference, without a condition on \(q\), there is also the period test below that uses locally defined vortex residues in the open fluid.
+
+### Removing common real factors
+
+Near a real point of \(G\) factor \(u=h u_1,\ v=h v_1\), with \(h\) real analytic and the complexifications of \(u_1,v_1\) relatively prime as analytic germs. To obtain the factor at a common zero, choose a real coordinate line on which both nontrivial germs restrict nontrivially, apply Weierstrass preparation in this coordinate, and take the monic greatest common divisor of the two Weierstrass polynomials. Uniqueness of factorization for convergent complex power series and uniqueness of Weierstrass preparation ensure that every common divisor is removed. Complex conjugation preserves the monic divisor because the original polynomials have real coefficients. The residual complex common zero set has complex dimension at most one after shrinking the chart. Hence no new common hypersurface divisor occurs at nearby points. Overlaps change \(u_1,v_1\) by a common nonzero real analytic unit. The case of a point where \(U\ne0\) needs no division.
+
+The reduced zero set \(Z=\{u_1=v_1=0\}\) is thus well-defined, closed relative to \(G\) and locally real analytic of real dimension at most one. The real locus of a conjugation-invariant complex curve has real dimension at most one, as one can also see by its smooth complex branches away from isolated singularities. On \(G\setminus Z\) there is a well-defined projective phase and a real closed one-form
+\[
+ \chi=\frac{u_1+i v_1}{u_1-i v_1},\qquad
+ \omega=\tfrac12\operatorname{Im}(\bar\chi\,d\chi).
+\]
+On \(\{U\ne0\}\), \(\omega=d\arg U=J^\flat/|U|^2\). The flat symbol identifies vectors and covectors in Euclidean space. The periods of \(\omega/(2\pi)\) on \(G\setminus Z\) are half-integers. On a small positive meridian of a smooth oriented one-dimensional stratum of \(Z\), the period is the **integer** local degree of \(u_1+i v_1\) on a transverse disk. It is constant along a connected oriented smooth edge. The residual degree may be zero. A local analytic branch through a common divisor can be measured even if the original \(U\) vanishes at some points of the meridian.
+
+These meridians together with any lifts of a basis of \(H_1(G;\mathbb Z)\) determine all periods. Indeed \(G\setminus Z\) is path connected by general position. Represent the difference of homologous one-cycles by a compact singular two-chain in \(G\), smooth its simplices relatively to the boundary, and put them in general position with respect to a locally finite Whitney stratification of \(Z\). Their edges avoid \(Z\), their interiors avoid zero-dimensional strata and meet the one-dimensional strata transversely in finitely many points. Compactness, local finiteness and avoidance of the zero-dimensional frontier yield this finiteness. Removing small parameter disks at the intersections expresses the difference as a sum of meridians in \(G\setminus Z\). This also proves the following criterion for an arbitrary smooth reference. If every fluid residue and every chosen exterior basis period are zero, \(\omega\) is exact on \(G\setminus Z\). The energy argument below then gives \(\{U\ne0\}=E\). No finite total number of edges near a nonanalytic wall with degenerate \(q\) is needed for this assertion. [Local real analytic stratification and uniformization](https://www.numdam.org/item/PMIHES_1988__67__5_0/)
+
+### Completion of the vortex chain
+
+For analytic \(\partial A\), analytic Dirichlet boundary regularity and Cauchy–Kowalevski continue \(U\) through the compact wall to a single real inner collar. Local extensions agree by uniqueness. Apply the same reductions in this larger fluid. The physical far field has no zeros outside a ball. On a compact slab including the complete original wall, \(Z\) has a finite stratification into points and rectifiable real analytic arcs, with subanalytic closures. On a sufficiently small inner parallel surface choose the depth to be a regular value on the arc strata, avoiding the depths of all vertices. This gives a smooth inner cut transverse to the finitely many arcs it meets. The shortened material bounded by this cut is connected by the collar theorem. The edges between the cut and infinity are finite and rectifiable; one-dimensional compact subanalytic branches admit rectifiable parametrizations up to their ends, also directly from uniformization. [Analytic elliptic boundary regularity](https://doi.org/10.1002/cpa.3160100204) and [subanalytic uniformization](https://www.numdam.org/item/PMIHES_1988__67__5_0/)
+
+Give each edge its signed meridian degree. At an interior vertex the signed sum of incident weights is zero. Restrict \(\chi\) to a sufficiently small transverse sphere punctured at the finitely many incident arcs. The boundary loops of the punctured sphere sum to zero in homology, and their orientations give precisely the incoming and outgoing edge signs. The weighted edges form a cycle apart from the endpoints on the inner cut. These endpoint coefficients sum to zero. Join positive to negative coefficients by finitely many paths in the closed shortened material, with interiors in its interior. This yields a closed integer chain \(L_0\) with the desired fluid edge weights.
+
+For a smooth wall with transverse conormal zeros, the same construction works by ending the graph on the physical wall. In signed distance coordinates \(t>0\) on the fluid side, \(U=tW\) with \(W\) smooth up to the wall and \(W|_{t=0}=q\). The equation on the wall gives \(2\partial_tW=-(\Delta t)W\) there. Near a simple zero of \(q\) the map of its two tangential coordinates to \((\Re W,\Im W)\) has invertible derivative. The only fluid zeros in that patch form a smooth arc with endpoint on the wall, normal to the wall at the endpoint. Each arc has meridian degree \(+1\) or \(-1\). Away from these finitely many patches a compact fluid collar has no zeros. The remaining graph is finite and subanalytic on a compact subset of the genuine analytic fluid. Complete the chain through the connected material as above.
+
+For a compact closed weighted chain \(C\) in \(\mathbb R^3\), normalize its Biot–Savart field by
+\[
+ B_C(x)=\frac1{4\pi}\int_C \frac{dy\times(x-y)}{|x-y|^3}.
+\]
+On its complement, the period of \(B_C^\flat\) on an oriented loop is its linking number with \(C\). This is the Euclidean Gauss degree formula and extends by additivity to the finitely many rectifiable arcs forming closed cycles here. Both the period and the linking number can equally be computed by smooth approximation away from a fixed disjoint loop. [Gauss linking integral and its normalization](https://arxiv.org/abs/math/0510388)
+
+The periods of \(\omega/(2\pi)-B_{L_0}^\flat\) vanish on every fluid meridian, and hence define a half-integral homomorphism on \(H_1(G;\mathbb Z)\). Alexander duality for the smooth compact material in \(S^3\), including the harmless compactification point of the exterior, identifies this homomorphism with linking by a half-integral one-cycle in \(A\). In detail, the integer linking map induces \(H_1(A;\mathbb Z)\cong H^1(G;\mathbb Z)\), where one may use a closed inner copy of \(A\) in its collar. This is Alexander duality in the other direction applied to the compact exterior; both compact sides retract onto suitable nested or slightly enlarged copies. Equivalently, it is the perfect linking pairing between the first homologies of the two complementary sides. Multiply the homomorphism by two, realize the resulting integral class by finitely many oriented loops pushed into the material, and take half their sum. After adding these cycles to \(L_0\) the completed chain \(L\) satisfies
+\[
+                   \omega-2\pi B_L^\flat=dH\qquad\text{on }G\setminus Z.    \tag{1}
+\]
+For a ball-type material no extra cycles are needed. At a nowhere-zero conormal, generators can be represented on a sufficiently close outer collar where \(U\ne0\); their original periods are integers, so integer weights throughout suffice in that case. The chain and its material completion need not be unique.
+
+### Linking, phase energy and finitely many paths
+
+Every bounded nonzero component \(V\) satisfies the exact identity
+\[
+           0<\int_V\frac{|J|^2}{|U|^2}\,dx
+                 =2\pi\int_V J\cdot B_L\,dx .                              \tag{2}
+\]
+The Biot–Savart integral on the right is absolutely integrable since \(J\) is bounded on \(\bar V\) and \(|x-y|^{-2}\) is locally integrable in three dimensions, uniformly in \(y\) when integrated on a fixed bounded \(x\)-set; \(L\) has finite mass. On \(V\), \(J\cdot\nabla H=|J|^2/|U|^2-2\pi J\cdot B_L\) is consequently integrable. Integrate \(\operatorname{div}J=0\) against a bounded smooth truncation of \(H\), cutting off where \(|U|<2\delta\) as in the [fixed-field vorticity proof](./2026-12-02-fixed-wall-phase-vorticity-and-arbitrarily-large-trapped-volume.md). The cutoff error tends to zero for each truncation. Then let the truncation levels increase, choosing uniformly bounded derivatives that tend pointwise to one. Dominated convergence gives \(\int_V J\cdot\nabla H=0\). Since \(J\) is analytic and tends to \(kd\), the positive left side of (2) follows. The same argument with a phase primitive and no Biot–Savart term proves that each such \(V\) has a nonzero phase period.
+
+If all the indicated pieces of \(S\) reach \(E\), the support of \(S\) misses every bounded nonzero component. Any loop in a putative \(V\) is disjoint from \(S\), so its linking with \(2L=\partial S\) is zero by the intersection characterization of linking. Equation (1) makes all of its phase periods zero, contradicting the preceding paragraph. Conversely, connectedness of \(\{U\ne0\}\) immediately gives the required paths since every point outside a large ball already lies in \(E\). In the analytic case the fluid condition and nonvanishing test on each compact face are subanalytic: use the analytic extension across the wall on its collar and finitely many charts over the face image. The parameter preimages consequently have finitely many path-connected pieces. The graph may be parametrized by finitely many compact subanalytic arcs, making the cone a permissible choice. Finally any competitor with a point outside \(\bar A\) gives a bounded nonzero component, by the unbounded-common-exterior argument in the linked proof.
+
+The link alone need not be empty for an identifiable reference. The physical one-aperture example, whose reference can be identifiable in all experiments, has genuine charged vortex circles even for a simply connected material. Locally the exact Helmholtz field \(U=\sin(kz)(x+iy)\) shows why one must retain a vortex crossing an entire common divisor. The exact field \(U=\sin(kx)+i(\cos(kx)-\cos(ky))\) shows why one must allow zero charge on an isolated residual transverse zero: near the origin its residual zero set is the \(z\)-axis and its transverse degree is zero. These two polynomial/trigonometric checks concern local Helmholtz structure. [Physical vortex example](./single-aperture-three-physical-vortices-genus-zero-review-02/verification.json)
+
+## The phase Hessian at zero amplitude
+
+Let \(x_0\in G\setminus Z\) be a zero of \(U\) at which \(\omega(x_0)=0\). In local Euclidean coordinates centered there, write \(U=h H_1\) with \(h\) real analytic, \(H_1\) analytic and nonzero. Put \(\vartheta=\arg H_1\) for a local real lift, \(D=\nabla^2\vartheta(x_0)\), and denote the first nonzero homogeneous term of \(h\) by \(P_m\), \(m\ge1\). Changing the real unit in this decomposition changes \(P_m\) by a constant real factor and leaves \(D\) unchanged. The fixed physical field satisfies
+\[
+       \Delta P_m=0,\qquad 2\nabla P_m(x)\cdot D x+
+                               (\operatorname{tr}D)P_m(x)=0.               \tag{3}
+\]
+The leading term of the Helmholtz equation for \(U\) gives harmonicity for \(m\ge2\); it is automatic for \(m=1\). The exact identity \(\operatorname{div}(h^2|H_1|^2\nabla\vartheta)=0\), together with \(\nabla\vartheta(x_0)=0\), gives the other equation in its degree \(2m\) part after canceling \(P_m|H_1(x_0)|^2\).
+
+If \(D\) has three different eigenvalues \(\lambda_i\), there is a nonempty subset \(I\subset\{1,2,3\}\) of cardinality \(m\) with
+\[
+ P_m=c\prod_{i\in I} x_i,\qquad
+             2\sum_{i\in I}\lambda_i+\sum_{i=1}^3\lambda_i=0             \tag{4}
+\]
+in orthonormal eigen-coordinates. Indeed the operator \(\mathcal E=\sum\lambda_i x_i\partial_i\) acts diagonally on polynomials, and (3) makes \(P_m\) its eigenfunction. Each nonzero \(\partial_i^2P_m\) is an eigenfunction with shifted eigenvalue \(-\frac12\operatorname{tr}D-2\lambda_i\). Because the shifts are distinct and \(\sum_i\partial_i^2P_m=0\), each second derivative is zero. Every exponent is at most one. In three variables the weights of the subsets of any one nonzero cardinality are distinct when the three \(\lambda_i\) are distinct. This gives (4). Thus at such a stationary point the leading real nodal divisor has one, two or three mutually orthogonal eigenplanes. For a simple divisor of unit normal \(n\), even with repeated eigenvalues, (3) gives
+\[
+                  (2D+(\operatorname{tr}D)I)n=0 .
+\]
+
+On any smooth compact nodal wall \(M\subset G\) disjoint from \(Z\), the vector dual to \(\omega\) is tangent to the wall. In signed-distance coordinates write \(U=tW\). At a wall point with \(W\ne0\), \(2\partial_tW=-(\Delta t)W\) implies \(\partial_t\arg W=0\). Such points are dense on the wall by elliptic boundary uniqueness. The analytic extension of \(\omega\) across the divisor proves tangency also at the other points of \(M\). If every residual point in \(G\) has \(\operatorname{rank}D(u,v)=2\), any smooth nodal wall automatically avoids \(Z\), since its tangent plane would otherwise annihilate both differentials. If the wall has no stationary point of the extended phase, it must be a torus by Poincaré–Hopf. The restriction of \(\chi\) is then a submersion to the circle, with a nonzero period on the torus, since a global real lift would have an extremum. Consequently at least one torus loop has nonzero linking with the completed chain \(L\) whenever (1) is available. Every other genus forces a stationary point obeying (3). These geometric restrictions allow arbitrary frequency and a fixed reference; they do not themselves rule out every embedded torus.
+
+The spanning test and Hessian identities are author deductions. No independent native verdict or Lean formalization is attached to this manuscript.

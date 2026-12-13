@@ -1,0 +1,6 @@
+# Can a general two-form remove the switching term at no boundary cost?
+
+In P302 the ordinary transported contact volume already charges an entire enclosing real wall by projection. P303–304 rule out scalar interpolation even for auxiliary circles of genuine physical fields. Check the more general correction by an arbitrary smooth real two-form B on the switching hypersurface itself, including its boundary value at the corner where both signed heights vanish. If all transverse physical slices pay no positive price from B at the corner, variation of the tangent plane near the complex tangent to the switch should force B there to be a nonpositive scalar multiple of the product of the contact forms. Positivity of the derivative on the switch should force its remaining three-form to vanish on complex tangencies. Unequal curvature of the two tips may instead determine the scalar as +1. Test with the same prescribed physical plane and a single fixed auxiliary geometry using local analytic shape deformations. Do not confuse auxiliary continuation with another true Dirichlet realization.
+
+This is a decision on viability of a count for general domains; do not persist with local variants if the whole proposed class fails.
+

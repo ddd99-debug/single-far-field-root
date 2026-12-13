@@ -1,0 +1,83 @@
+# First angular separation simultaneously against all protruding rivals, and boundary sources in closed rooms
+
+## Statement
+
+Take any fixed original sound-soft solid \(A\subset\mathbb R^3\), with bounded connected nonempty open material, compact connected smooth embedded one-sided complete boundary and connected own exterior \(G\), of unrestricted topology. For a given \(k>0\) write \(U(d,x)\) for its true Dirichlet total for \(e^{ikd\cdot x}\) of coefficient one, with outgoing scattered part \(e^{ikr}F_A(\hat x;d)/(4\pi r)+O(r^{-2})\).
+
+There is a set \(Z_A(k)\subset S^2\) contained in a **countable union of regular real analytic curves** with the following simultaneous property. For each \(d\notin Z_A(k)\), no nonempty bounded open \(W\subset G\) has, on the entire relative boundary \(\partial W\cap G\),
+\[
+                U(d,\cdot)=0,\qquad
+       \Re\big(e^{-i\alpha}\partial_v U(d,\cdot)\big)=0                \tag{1}
+\]
+for any real \(\alpha\) and any \(0\ne v\in T_dS^2\). The derivative is at fixed spatial points. There is no regularity assumption on \(\partial W\). Moreover on **any** specified immersed real analytic curve \(d=d(t)\), failure for its own tangent \(v=d'(t)\), even allowing variable \(W,\alpha\), occurs at at most countably many parameters.
+
+In particular, for each such nonexceptional \(d\), for **every** original \(B\) protruding outside \(\bar A\) that matches the one complete column at \(d\), the differential at \(d\) of the mathematical map
+\[
+              d'\longmapsto F_A(\cdot;d')-F_B(\cdot;d')
+\]
+is injective even after complexifying the two-dimensional tangent space. Its two derivative columns remain complex linearly independent on any open observation aperture. The norm of the column difference on that aperture grows at least linearly in angular distance locally for the fixed pair. At all but countably many parameters on the specified curve the corresponding derivative along the curve is nonzero for every such \(B\). Hidden bounded components of the joint fluid are allowed. No derivative is presumed measured. These statements do not rule out equality of the columns themselves at the prescribed \(d\).
+
+There is a second conclusion with smooth parameter dependence only. Let \(Q\) be a bounded connected \(C^\infty\) domain in three-space, and \(k^2\) outside its Dirichlet spectrum. Let \(P(x;s)\) be its real Helmholtz Poisson kernel, with \(s\) on a smooth boundary patch \(M\), taken against surface area. Outside a countable union of regular **smooth** curves in \(M\), for **every** real \(0\ne v\in T_sM\) there is no nonempty open \(W\subset Q\) with \(s\notin\bar W\) and
+\[
+                  P(\cdot;s)=\partial_v P(\cdot;s)=0
+                       \quad\text{on }\partial W\cap Q.               \tag{2}
+\]
+If the patch is planar, at every such \(s\) the complement in \(Q\) of the simultaneous zero set in (2) is connected, for all these \(v\). Along any specified immersed smooth curve the exception for its own tangent is at most countable. This part concerns tests of the possible leading two real fields behind a shrinking opening.
+
+## Proof
+
+**A countable graph argument.** We give the common reasoning. Use local parameter coordinates \(\sigma\) of dimension two, or one on a prescribed curve. The spatial domain is fixed. Write \(u_\sigma=\Re U(d,\cdot)\) in the first problem and \(u_\sigma=P(\cdot;s)\) in the second. It is real analytic in the spatial interior, solves the real Helmholtz equation, and is nontrivial. In the physical problem it is jointly real analytic in the parameter and interior point: the incident wave has a convergent local analytic parameter expansion in every smooth norm on compacts, the outgoing Dirichlet solution depends continuously and linearly on those boundary data, and the local analytic estimates for Helmholtz give convergent spatial expansions with uniform bounds on smaller compact sets. In the Poisson problem the dependence is smooth by boundary regularity for the Green function away from its diagonal. The spatial derivatives of all parameter derivatives are locally smooth. The tangent to the curve in the one-dimensional case is assumed nonzero.
+
+Cover the set \(u_\sigma(x)=0,\ \nabla_x u_\sigma(x)\ne0\) by countably many regular graph charts
+\[
+                  x_j=f(\sigma,y),\qquad y\in B\subset\mathbb R^2,
+\]
+where \(j\) is one of the three coordinates and \(B\) is an open connected ball. The chart domains are products of an open parameter patch and \(B\). This follows by the implicit function theorem and second countability. Shrink as needed so the transverse derivative is nonzero. Use a countable dense set of \(y\)'s in each chart, with graphs \(g(\sigma)=f(\sigma,y)\) for these fixed samples. These \(g\)'s are analytic or smooth in the respective problems. At every fixed parameter the spatial graphs are real analytic in \(y\).
+
+Here and below, for any countable list of smooth scalar functions on open parameter patches we may exclude a countable union of smooth regular hypersurfaces so that **every zero of any listed function at a remaining parameter is flat** in the parameter. Indeed at a nonflat zero a derivative of one order below the first nonzero order vanishes with nonzero gradient. Use the regular zero loci of the countably many derivatives, covered by countable charts. The excluded hypersurfaces can be taken analytic for analytic functions. In dimension one they consist of at most countably many points.
+
+Include the following countable lists in this exclusion.
+* For the physical problem include the values of \(\Im U\) on all the sampled graphs.
+* Include every coordinate derivative \(\partial_{\sigma_i}g\). Include every \(Xg\) for \(X\) a coordinate field, and, in dimension two, for every vector field \(X=(-\partial_{\sigma_2}\tilde g,\partial_{\sigma_1}\tilde g)\) from any sampled graph \(\tilde g\) in the same parameter coordinates. Use all overlapping domains, pulling the graphs to a common countable coordinate atlas. In dimension one use \(X=\partial_\sigma\).
+
+Fix a remaining parameter \(\sigma_0\) and suppose a \(W\) as in (1) or (2) exists. Call a graph chart active if its fiber at \(\sigma_0\) contains a nonempty relatively open piece of \(\partial W\) in that graph. On each active graph the conditions of (1) or (2) hold on the whole spatial graph at \(\sigma_0\) by analyticity in \(y\). In the physical case, at every sampled point the imaginary value on that graph is flat in the parameter. In particular the derivative of the whole complex field along the moving graph vanishes at the parameter (the real part vanishes identically there by definition). By continuity in \(y\),
+\[
+      \partial_v U+(\partial_{x_j}U)\,\partial_v f=0
+\]
+on every active graph. The normal derivative of \(\Re(e^{-i\alpha}U)\) cannot vanish on any open piece of this graph. Otherwise zero Cauchy data would force that quadrature to vanish throughout \(G\), impossible for the incident plane and a decaying remainder. All tangential derivatives of \(U\) vanish on the graph; the transverse coordinate is not tangent. Thus the projection condition in (1) gives \(\partial_v f=0\) throughout the graph. In the Poisson case this follows directly by differentiation of the real graph and (2).
+
+It follows that at \(\sigma_0\) all sampled **active** graph differentials kill the same nonzero real vector. In dimension two, if any of them is nonzero, use the rotated gradient of that one as \(X\); if all vanish use a coordinate field. In dimension one use the coordinate field. We have obtained a single smooth field \(X\) near \(\sigma_0\), nonzero at that parameter, such that \(Xg=0\) there for every active sample. If there are no active charts take a coordinate field. By the exclusions these zeros of \(Xg\) are flat. Therefore \(X^l g(\sigma_0)=0\) for every \(l\ge1\) and every active sample. Equivalently the sampled heights are stationary to all orders at time zero on the integral curve of \(X\) starting at \(\sigma_0\). The graph equation for the real solution and the chain rule give
+\[
+                 w_l(x)=(X^l u)_{{\sigma_0}}(x)=0,\qquad l\ge0,       \tag{3}
+\]
+on every active graph at that parameter. Here \(X\) acts at fixed \(x\). We used density of the samples to pass to the full spatial graph. The exclusions were made before choosing \(W,v,\alpha\).
+
+**Boundary of an arbitrary room.** At a regular point of \(u=0\) in the spatial interior, the local graph splits a small cylinder into two connected sides. Because \(\partial W\) in the cylinder is contained in the graph, each side is entirely in \(W\) or entirely outside \(W\). At points of the graph where either of the two conditions defining the common zeros fails, the point is not in \(\partial W\). If the sides have different membership then the graph is an active graph locally. If both are outside, no graph point is on the boundary, by openness of \(W\). If both are inside, boundary points may lie on a slit. If the tested functions vanish identically on the graph, the same graph argument above applies to this chart even if the slit has empty relative interior, by including **all** such identically vanishing graph charts in the active list from the start. Otherwise the slit is contained in the zero set of a nonidentically zero real analytic function of the two graph coordinates. This set is locally covered by countably many smooth curves and points. The same is true of the singular set \(u=\nabla u=0\) in the spatial interior: real analytic stratification and Cauchy uniqueness rule out a two-dimensional stratum. Thus (3) holds on the interior boundary except for sets of \(H^1\) capacity zero. Indeed smooth compact curve pieces in three dimensions have zero capacity by logarithmic cylindrical cutoffs, and we may take countable unions. More formally in the graph argument one always takes as active the entire subset of charts where the tested equations hold identically on the fiber. This includes every chart with a relatively open boundary piece by spatial analyticity.
+
+On the fixed exterior wall all physical \(w_l\) vanish, since the wall is fixed for the angular derivatives. On \(\partial Q\) away from the pole, all Poisson \(w_l\) vanish by the fixed zero Dirichlet trace there. The point \(s\) stays off \(\bar W\). Thus the restrictions \(w_l|_W\) belong to \(H^1_0(W)\). For clarity, extend these smooth functions across the smooth fixed boundary locally, with a cutoff equal to one near the bounded \(\bar W\), avoiding the pole. They are bounded with bounded gradients there. The sets on \(\partial W\) where \(|w_l|\ge\delta>0\) are compact of capacity zero. First truncate the values towards zero by replacing \(w_l\) with \(\operatorname{sgn}(w_l)(|w_l|-\delta)_+\); then use cutoffs with arbitrarily small \(H^1\) norm equal to one near the indicated compact set to remove a neighborhood of it. The resulting functions on \(W\) have compact support in \(W\) and can be smoothed there. Letting \(\delta\downarrow0\) gives the conclusion. This argument also applies if \(W\) is disconnected.
+
+All \(w_l\) solve Helmholtz at exactly the same \(k\) in \(W\). Their restrictions would therefore lie in one finite-dimensional Dirichlet eigenspace, by volume boundedness and compactness of the zero-extension \(H^1_0(W)\) embedding into \(L^2(W)\) in a ball.
+
+**Independence.** A real linear relation on \(W\) would continue throughout the fixed connected spatial domain. For the physical field use the parameter flow of \(X\). If \(d_0\) has nonzero velocity \(b\) on that flow, the incident term of the \(l\)-th derivative before taking real part is
+\[
+         e^{ikd_0\cdot x}\big((ik b\cdot x)^l+
+                  \text{a polynomial of degree less than }l\big)
+\]
+with the unit leading term for \(l=0\). The differentiated scattered part remains outgoing and \(O(1/|x|)\) for each fixed \(l\), by the compact layer representation with smoothly differentiated data. Take a ray with both \(b\) and \(d_0\) having nonzero projection on it, and a sequence of radii realizing maximal real part for the leading oscillation. The top degree of a nontrivial relation is impossible.
+
+For the Poisson kernel the boundary distributions of these successive derivatives are independent, because they act on smooth boundary data as iterated differentiation at \(s\) along a flow of nonzero velocity. One need not take any singular pointwise trace. For every smooth \(h\) on \(\bar Q\) zero on its boundary, the Poisson representation or Green's formula gives
+\[
+             \int_Q P(x;s)(\Delta+k^2)h(x)\,dx
+                       =\partial_{\nu}h(s)
+\]
+with the outward normal and the positive Poisson convention. To apply this to derivatives of possibly high order it suffices to choose \(h\) with \((\Delta+k^2)h\) flat on the boundary. Prescribe any smooth normal derivative along with zero value, solve recursively for all higher normal Taylor coefficients by the equation in a collar, and realize this jet by smooth Borel extension with a cutoff. Pairing against a flat function justifies differentiation: on compact boundary charts the Poisson kernel and each fixed number of pole derivatives grow at most polynomially in inverse distance of \(x\) to the boundary. For instance the Dirichlet Green function for the positive Laplacian is bounded by \(1/(4\pi|x-y|)\); its kernel sections have uniformly bounded \(L^2(Q)\) norm in dimension three. The resolvent identity gives this same uniform \(L^2\) bound for the Helmholtz Dirichlet Green sections at the nonresonant \(k^2\). Apply scaled boundary elliptic estimates to the section in the pole variable in balls of radius a fixed fraction of \(\operatorname{dist}(x,\partial Q)\) to obtain the polynomial bounds for the normal derivative and every tangential derivative. A relation would consequently annihilate every smooth normal derivative at the pole by a linear combination of iterates of \(X\), contradicting the nonzero highest symbol. This proves the two room exclusions.
+
+On a planar patch the Poisson function is strictly positive in a sufficiently small interior half-ball at its pole. Subtract the local Dirichlet image kernel obtained from the real free fundamental solution \(\cos(k|x-y|)/(4\pi|x-y|)\) and its reflection. The difference in the Green function is smooth locally up to the patch including the diagonal by cancellation of the pole, zero boundary and odd reflection in each variable (equivalently localize the image kernel and correct its remote smooth residual by the fixed Dirichlet inverse). Taking the pole normal derivative gives the leading positive inward distance \(h\) times \((1+O(|x-s|^2))/(2\pi|x-s|^3)\), with smooth error \(O(h)\). Thus all of that half-ball belongs to one component of the nonzero pair set. Any other component would stay away from the pole and have boundary satisfying (2), already excluded.
+
+**Passage to exact original comparisons.** For fixed \(A,B\), let \(E\) be the unbounded joint fluid. If the columns agree at \(d\), the fields agree on \(E\). If a complex combination \((\partial_v+i\partial_w)\) of their angular derivatives also agrees in far field, the corresponding derivative totals agree in \(E\) by Rellich, since the incident derivatives cancel. Assume \(v,w\) real and not both zero. Take \(W=G\setminus\bar E\), nonempty because \(B\) protrudes and bounded since both solids are bounded. Its relative boundary lies on \(\partial E\cap G\subset\partial B\). The common total and the complex derivative combination vanish on that relative boundary by the fixed Dirichlet condition of \(B\).
+
+Use again the countable regular graphs of \(\Re U\). On each chart where the total and the combination vanish identically on the spatial graph at \(d\), flatness of the imaginary samples gives
+\[
+                 (\partial_{x_j}U)(\partial_v f+i\partial_w f)=0.
+\]
+The transverse derivative has nonzero real part. Since \(f\) is real, both real graph derivatives vanish. In the boundary argument above take these charts as the tested ones and use the nonzero one of \(v,w\); all remaining slit and singular loci are again polar. The same construction (3) and independence give a contradiction. The argument on a prescribed curve uses just its real derivative. This also explains why the excluded sets are independent of the competitor. Real analyticity in observation extends any zero on an open aperture to the entire sphere. Finally the injective differential on a finite-dimensional tangent space has a positive minimum norm on the unit sphere. First-order expansion into \(L^2\) of the aperture gives the stated local linear lower bound.

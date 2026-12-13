@@ -1,0 +1,6 @@
+# A local transport calculation supplementary to refs 1764 and 1791
+
+On the acute tangent offsets of a nonorthogonal exposed crossing the earlier whole-circle analytic argument required nonzero twist times leading phase derivative. The two directions normal to the rim in the tangent plane accounted for this loss. Test these directions on the scale v_longitudinal=delta times u. Work with independent real quadratures of possibly different leading transverse orders m and l, using the Fermi half-density and the formal derivative with respect to b=t-iX. The equation transports that derivative in a=t+iX by an explicit integral, avoiding inversion of a resonant transverse Laplacian. In particular the result should be uniform for any rational angle.
+
+At second order expect a real quadratic and an imaginary transport law for two distinct orders; for the same order and no twist the first residual is real linear and a third-order discriminant is needed. Check the latter separately using the two transverse wall graphs and the exact complex chord. This approach does not concern positive ordinary contacts at right angles or solve strict nesting. Do not impose a pressure or curvature hypothesis on the original goal.
+

@@ -1,0 +1,59 @@
+# The exposed intersection link and a periodic spectral restriction on the wall jet
+
+Let \(A,B\) be distinct original three-dimensional sound-soft obstacles with equal complete complex far field for one unit plane \(e^{ikd\cdot x}\). Write \(E\) for the unbounded common fluid. In the crossing case the exposed intersections form a finite union \(L=C_1\cup\cdots\cup C_a\) of embedded closed curves. Each curve has a constant rational common-fluid angle \(\alpha=p\pi/q\) in lowest terms, \(0<p<q\). The angles may differ on different components. The rational angle and the exclusion of exposed nontransverse contacts for distinct connected full walls are the [archived exposed-contact theorem](./pharos/facts/e069ec44db95bf21.md). No regularity of the intersections concealed from \(E\) is required below.
+
+## A framing constraint from the full exposed link
+
+Orient the curves by \(T=(\nu_A\times\nu_B)/|\nu_A\times\nu_B|\), where \(\nu_A,\nu_B\) point out of material. On every component, independently of its knot type, genus of the walls, or whether it separates either wall,
+\[
+ \operatorname{Wr}(C_i)
+ +\frac{1}{2\pi}\int_{C_i}(T\times\nu_A)\cdot\partial_s\nu_A\,ds
+ =-\sum_{j\ne i}\operatorname{lk}(C_i,C_j).                    \tag{1}
+\]
+The same formula holds with \(\nu_B\). The writhe is the signed Gauss self-integral; linking uses the displayed component orientations.
+
+Indeed the closure \(S_A\) of \(\Gamma_A\cap\partial E\cap G_B\) in \(\Gamma_A\) is a compact smooth surface with boundary exactly \(L\). At a wall point outside \(\bar B\) the local fluid half-chart is connected, so its membership in \(E\) either holds on the half-chart or fails throughout. No interior point of \(B\) can be approached from \(E\). On the intersection of the two walls a limit point of this face belongs to \(\partial E\). There the transverse local quadrant is connected and contained in \(E\), so exactly one smooth half of \(\Gamma_A\) is in the face. Conversely this gives exposed face points at every point of \(L\). With the orientation of \(S_A\) induced by \(\nu_A\), its boundary orientation is \(-T\), since its outward tangent conormal points in the direction of the negative tangent-plane projection of \(\nu_B\). The corresponding surface \(S_B\) on the other wall has boundary orientation \(T\). This construction uses only exposed faces, including in the presence of hidden bounded common fluid.
+
+The closed curve \(C_i^\epsilon=C_i+\epsilon\nu_A\) is disjoint from the entire original wall \(\Gamma_A\) for sufficiently small \(\epsilon>0\), by its compact embedded tubular neighborhood. Its linking with the full boundary chain of \(S_A\) is therefore zero. Its linking with each \(C_j,\ j\ne i\), is unchanged from that of \(C_i\). Its linking with \(C_i\) is the framing number on the left of (1), by the twist–writhe formula. Repeating with \(S_B\) proves the second identity. The two normal fields differ by a constant rotation in the two-dimensional normal bundle along each component, so their twist densities agree pointwise. [Dennis and Hannay, *Geometry of Călugăreanu's theorem*, equations (1.1), (2.2) and (3.4)](https://arxiv.org/abs/math-ph/0503012)
+
+For an orthogonal component use \(\tau=\nu_A'\cdot\nu_B\); here \(T\times\nu_A=\nu_B\). If the right hand side of (1) equals \(\operatorname{Wr}(C_i)\), then \(\int_{C_i}\tau=0\). In particular the twist must vanish somewhere, and this conclusion uses the total exposed link even when individual components fail to separate a wall. If the cubic mismatch \(\Delta\) of the two walls vanishes identically on this component, the physical orthogonal transport equation forces \(\tau=0\) everywhere on it. In fact on any interval of nonzero \(\tau\) carrying the least normal coefficient \(a\) the equation is \(2\tau a'+\tau'a=0\), giving a nonzero multiple of \(|\tau|^{-1/2}\). At an endpoint zero of \(\tau\) this cannot be the smooth coefficient of a physical wall jet. The existence of a finite least normal degree on each interval follows from boundary strong unique continuation. Thus either \(\tau\) is nowhere zero, contrary to its zero mean, or it vanishes throughout. Formula (1) alone is a property of the exposed faces; this concluding implication also uses the true sound-soft field.
+
+## A spectral test at every rational angle with a regular first equation
+
+Fix one exposed closed curve, its arclength and the periodic normal frame of [the full rational-angle recurrence](./pharos/facts/97a3c2ad3e87809a.md). Write \(\ell_1=(1,0)\), \(\ell_2=(\cos\alpha,\sin\alpha)\), let \(J\) denote positive right-angle rotation, and use its actual wall graphs \(t\ell_i+f_i(s,t)J\ell_i\). Fix the curve, the frame, both wall jets through normal order \(q\), and the order \(q+1\) coefficient of \(f_1\). Take the order \(q+1\) coefficient of \(f_2\) equal to a fixed function plus \(\lambda w(s)\), where \(w>0\) is a fixed smooth periodic function and \(\lambda\in\mathbb R\). The unrestricted higher wall coefficients, the rest of either obstacle and \(d\) may depend on \(\lambda\). The wave number is fixed.
+
+For \(q\) even suppose the twist of the frame is nowhere zero. For \(q\) odd suppose the following real function is nowhere zero:
+\[
+ c_1-(-1)^p c_2-(-1)^p\sin\alpha\,\kappa_1
+                 -(1-(-1)^p\cos\alpha)\kappa_2 .                  \tag{2}
+\]
+Here \(c_i=\partial_t^2f_i(s,0)\), and \(\kappa_1,\kappa_2\) are the curvature components in the cited frame. Then at most countably many real \(\lambda\) can admit an original matching pair. For each possible transverse origin \(m\in q\mathbb N\) its set of candidates is a discrete spectrum with finite multiplicities, finite on bounded subsets. For the true complex field the sum of the dimensions of the corresponding real eigenspaces over the possible origins must be at least two. This test uses the actual full closed curve and allows completely arbitrary \(s\) dependence in all the fixed jets.
+
+For the proof take \(\sigma=\cos(m\alpha)\) and let \(L_m\) denote the real periodic differential expression for the first resonant row at \(\lambda=0\), in normalization (3), (6) of the cited recurrence. The first nonzero transverse harmonic is \(a(s)\operatorname{Im}(x+iy)^m\). No earlier row changes when the jet moves. At degree \(m+q\) displacement of wall two acts directly on the leading term by the normal derivative \(m\sigma a\). Terms of larger transverse degree are not involved in this displacement. The compatibility equation therefore becomes
+\[
+                     L_m a=m\sigma\lambda w a .                    \tag{3}
+\]
+The leading coefficient of \(L_m\), of order \(q-1\), is a nonzero constant times the twist for even \(q\), and times (2) for odd \(q\), by (7), (8) in that recurrence. The operator \(P_m=L_m/(m\sigma w)\), initially on periodic \(H^{q-1}\), consequently has compact resolvent. Here is a direct check. If \(b_r(s)\partial_s^r\) is its leading term, set \(t(s)=\int_0^s |b_r|^{-1/r}\,ds\). The resulting period is positive and the leading coefficient in \(t\) is the constant \(\operatorname{sign}(b_r)\). The Fourier eigenvalues of this constant leading differential operator \(D\) lie on a straight line. Along a perpendicular ray tending to infinity, \(\|\partial_t^j(D-z)^{-1}\|_{2\to2}=O(|z|^{j/r-1})\) for \(0\le j<r\), by Fourier multipliers. The smooth lower terms are then a small perturbation after right multiplication by \((D-z)^{-1}\). Inversion by a Neumann series gives a resolvent into \(H^r\), which is compact into \(L^2\). A closed operator with one compact resolvent has discrete spectrum with finite algebraic multiplicities in bounded sets. This proves the asserted countable union. The two real phases have zero common flat kernel and give a two-dimensional filtered space: at each decrease of its dimension, the leading coefficient injects its graded piece into the real kernel in (3), as in (11) of the archived recurrence. Summing gives the stated rank requirement.
+
+For odd \(q\), (2) can be arranged on every smooth framed closed curve by a constant shift of the quadratic coefficient of just one wall, before making the independent variation in (3). The shift must be sufficiently large compared with the oscillation and magnitude of the unshifted expression. No smoothness or curvature of the curve beyond the given embedded smooth geometry is needed. For any fixed shift one can realize the changed wall jets by a smooth localized addition in the tubular graph, with arbitrarily small \(C^1\) norm after reducing its support in \(t\); the higher coefficient variation has the same property. Smooth embeddedness and topology are thus preserved for these local deformations. Equation (3) only asserts necessity when the specified component is indeed exposed in a proposed equal pair.
+
+## The right angle, including all possible twist zero sets
+
+At \(q=2\) the scalar shift restriction holds without the regularity condition on the twist. Use the conventions of [the orthogonal transport theorem](./pharos/facts/e134fee5ad2d6fa8.md), with cubic mismatch \(\Delta=\beta_1-\beta_2\) and \(\tau=\nu_A'\cdot\nu_B\). Fix both lower jets and vary \(\Delta\) as \(\Delta_0+\lambda w\) with \(w>0\). This can be arranged by varying just one cubic graph coefficient. The results in the remainder are independent of \(k,d\). If \(\tau\ne0\) everywhere then
+\[
+                    \lambda=-\frac{\int\Delta_0/\tau}
+                                      {\int w/\tau}
+\]
+is the sole candidate, because the denominator has constant nonzero sign.
+
+If a twist zero \(s_0\) has finite order \(h\), write \(t=s-s_0\) and
+\(\tau=t^h b_0+O(t^{h+1})\), \(b_0\ne0\). For some \(m\in2\mathbb N,\ v\in\mathbb Z_{\ge0}\), the first nonzero coefficient of the cubic mismatch there must be
+\[
+             \Delta_0+\lambda w
+              =\frac{3(h+2v)b_0}{m+1}\,t^{h-1}+O(t^h).           \tag{4}
+\]
+At a flat twist point the mismatch must itself be flat. These pointwise facts, including nonzero physical jets with lower sections only tangentially flat, are already in [the archived arbitrary-order orthogonal theorem](./pharos/facts/352e15c5acb74e86.md). To see the leading relation, work in the ring of formal arclength germs at the one foot. The finite full jet of a physical nonzero real phase gives a least transverse \(m\) with nonzero coefficient \(a(t)=a_vt^v+\cdots\). All smaller transverse sections are zero in this formal ring, allowing the leading transport \(2\tau a'+\tau'a=(m+1)\Delta a/3\) there. Taking leading coefficients gives (4). If \(\tau\) is flat, the same ring has no zero divisors, so \(\Delta\) is flat.
+
+Thus any zero of order at least two, including any flat zero, fixes the sole candidate \(\lambda=-\Delta_0(s_0)/w(s_0)\). If the twist has only simple zeros, each such point gives the countable list (4) evaluated at zero; all lists must hold simultaneously. The zero-free, finite-order and flat cases exhaust all smooth twist functions on every closed orthogonal exposed component. These consequences combine the archived jet result with one global geometric variation; they do not assert that a surviving value matches.
+
+The spectral reduction has not excluded arbitrary degenerate higher-angle coefficients. A smooth differential expression without leading ellipticity need not have countable smooth point spectrum. For example \(L=\sin^2 s\,\partial_s+b(s)\) on the circle, with \(b(0)<b(\pi)\), has for every \(b(0)<\lambda<b(\pi)\) a smooth eigenfunction supported in \([0,\pi]\). On \((0,\pi)\) take \(\exp(\int_{\pi/2}^s(\lambda-b(t))/\sin^2 t\,dt)\) and extend by zero. It decays exponentially in reciprocal distance to each endpoint with all derivatives. The example is a test of the spectral inference, not a Helmholtz seam or an obstacle pair. The full original conjecture remains open.

@@ -1,0 +1,47 @@
+# A silent piece of a genuine hard material contains physical Dirichlet chambers
+
+## Statement
+
+Fix \(k>0,d\in S^2\) and the unit incident plane. Let \(K\) be any compact weak hard Dirichlet scatterer with connected complement in \(\mathbb R^3\), with its \(H^1_{\rm loc}\) zero-extended true total \(U_K\). Use the canonical outgoing source \(\tau=-(\Delta+k^2)(U_K-p)\). A compact subset \(D\) relatively open and closed in \(K\) will be called silent here if the restriction of \(\tau\) to \(D\), defined by a separating smooth cutoff, has zero FF4.
+
+If \(D\) is silent, then \(|D\setminus\operatorname{int}D|=0\). If \(|D|=0\), its canonical source is zero. Otherwise for **every** connected component \(\Omega\) of \(\operatorname{int}D\) there are two independent real Dirichlet eigenfunctions in \(H_0^1(\Omega)\) at \(k^2\), with a strictly smaller ground eigenvalue. In particular
+\[
+               |\Omega|\ \ge\ \frac{8\pi^4}{3k^3}.                           \tag{1}
+\]
+Neither regularity of \(D\) nor an a priori interior domain is required.
+
+If a connected smooth bounded open housing \(A\) contains \(K\) in its closure and \(A\setminus K\) contains a ball, then for any finite clopen partition with \(q\) interior components of its silent sectors,
+\[
+  3q\le n_A(k^2),\qquad q\frac{8\pi^4}{3k^3}\le |K|,                          \tag{2}
+\]
+where \(n_A(k^2)\) counts material Dirichlet eigenvalues strictly below \(k^2\).
+
+Suppose also that \(A\) is an original smooth CB realization of this same prescribed FF4. Use any continued physical wall disk and source carrier \(K\) satisfying the complete wall propagation hypotheses of exact-removal-of-silent-hard-components-and-finite-physical-reduction-under-all-continued-wall-loops.md. They include a connected dense analytic part of the actual wall with an accessible base disk disjoint from \(K\), or a connected dense wall complement \(\partial A\setminus K\) containing the base disk. Let \(r\) be the dimension of the span of all nontrivial sign-sector far fields and their reciprocal conjugates in a finite family of wall loops. For every enclosing ball \(\overline A\subset B(c,R)\),
+\[
+                      3q+r\le {\cal Y}(kR),                                   \tag{3}
+\]
+where \({\cal Y}(s)\) counts the positive spherical Neumann zeros \(y_\ell(z)=0,\ z<s\), with weight \(2\ell+1\). In particular Lebesgue measure on \(K\) is concentrated on finitely many classes of points with identical signs on **every** wall loop. If \(K=\overline{\operatorname{int}K}\), even the partition of all of \(K\) by these signs is finite and is already obtained from finitely many loops. When \(|K|<8\pi^4/(3k^3)\), every positive-volume sector radiates, and when in addition \(S_A\) has no eigenvalue \(-1\), all of the positive volume has positive sign on every loop.
+
+## Proof
+
+Put \(L=\Delta+k^2\) and decompose the outgoing potential into \(s_D\) from the canonical source on \(D\) and \(s'\) from \(K\setminus D\). The latter and \(V=p+s'\) are regular on the entire complement of \(K\setminus D\). Every clopen subset of \(K\) has connected complement: any bounded component of its complement disjoint from the unbounded connected \(\mathbb R^3\setminus K\) would be contained in the other closed sector, with closure meeting the first, contradicting their separation. By Rellich and unique continuation the silent \(s_D\) vanishes off \(D\). Globally the zero-extended \(U_K=p+s_D+s'\) as distributions, by the outgoing fundamental solution and uniqueness of an entire outgoing homogeneous field. In a neighborhood of \(D\) separated from the other sources, therefore,
+\[
+                  s_D\in H^1_{\rm loc},\qquad
+                  s_D=-V\,{\bf1}_D\quad\hbox{almost everywhere}.               \tag{4}
+\]
+Here \(U_K\) is zero almost everywhere on \(K\) by the weak Dirichlet condition. If \(D\) is null, (4) gives a vanishing distribution and \(-Ls_D=0\).
+
+On the connected open complement of \(K\setminus D\), \(V\) is real analytic and no nonzero real quadrature \(\Re(\zeta V)\), \(|\zeta|=1\), vanishes identically. Indeed at infinity the correction is outgoing and \(O(1/|x|)\), while the true unit plane has real quadratures of amplitude one on suitable real rays or sequences. Thus the real zero locus of \(V\) has Lebesgue measure zero. Near any point of \(D\) where \(V\ne0\), (4) implies \({\bf1}_D\in H^1\) on a sufficiently small ball by smooth division. An \(H^1\) characteristic function on a connected ball is constant almost everywhere: its gradient vanishes on each of its two level sets and these exhaust its values almost everywhere. If its constant is one, closedness of \(D\) implies the whole ball is in \(D\). If it is zero, that ball contributes no volume to \(D\). A countable subcover away from the analytic zero set proves \(|D\setminus\operatorname{int}D|=0\).
+
+For each connected component \(\Omega\) of \(\operatorname{int}D\), the same ball argument shows \(V=0\) everywhere on \(\partial\Omega\). If \(V\ne0\) at such a point then a connected small ball meets the open \(\Omega\) and must be contained in \(\operatorname{int}D\), hence in \(\Omega\), a contradiction. Both real quadratures of \(V\) now lie in \(H_0^1(\Omega)\). To see this on an arbitrary bounded open \(\Omega\), truncate the positive and negative parts of either smooth real field above \(\epsilon\). Their supports are compactly contained in \(\Omega\) by the continuous zero boundary values, and they approach the field's two parts in \(H^1\) as \(\epsilon\downarrow0\). They can be approximated by smooth compact interior tests. The interior equation and density give the Dirichlet eigenvalue equation in the full form domain. The two real eigenfunctions are independent as any annihilating quadrature would vanish on open \(\Omega\) and hence on the entire connected open complement of \(K\setminus D\), contrary to the plane at infinity. The lowest Dirichlet eigenvalue of a bounded connected open set is simple with a strictly positive eigenfunction, so it is strictly below \(k^2\). Any of the real eigenfunctions at \(k^2\) changes sign by orthogonality to this ground state. Testing with its positive and negative parts and applying the three-dimensional Faber–Krahn inequality to their disjoint open sign sets gives volume at least \((4\pi/3)(\pi/k)^3\) for each. This proves (1). The three-mode and two-nodal-volume calculation for open chambers is the mechanism already used in spectral-budget-of-the-entire-single-column-fiber-v2.md; (4) provides it here on silent pieces of an unrestricted rough physical hard set.
+
+All the \(\Omega\) lie inside \(A\) by one-sided smoothness of its boundary. Extend the two eigenfields and one normalized ground mode from each \(\Omega\) by zero. In \(H_0^1(A)\) the resulting \(3q\)-dimensional space is nonpositive for \(\int|\nabla v|^2-k^2\int|v|^2\), with cross terms between different open components zero. Any vector in it with zero projection to the strictly negative spectral subspace of \(A\) would be an eigenfunction of \(A\) at \(k^2\), since its quadratic form is nonpositive and all its remaining positive spectral contributions are nonnegative. It vanishes in the open ball \(A\setminus K\), hence vanishes throughout connected \(A\). This proves the first bound of (2); summing (1) gives the other. The argument also excludes infinitely many positive-volume chambers by application to arbitrary finite selections.
+
+For the last part, finite cosine-kernel sign projection on the disk gives a true zero-wall standing wave \(s_T-ibH_{f_T}\) for each nontrivial joint character, with \(\chi=+1\) on every loop defining the trivial sector. Complete wall continuation gives \(S_A f_T=-f_T\); time reversal gives \(S_A Jf_T=-Jf_T\). These are exactly the physical finite-family identities in the cited hard-component proof. Every finite clopen partition has linearly independent nonzero sector far fields, also proved there by continuation separately through each disjoint sector of a radiating linear combination with zero far field. Thus \(r\le\dim\ker(I+S_A)\) and the number of nontrivial radiating sectors is at most \(r\). Combining (2) with the fixed-body comparison
+\[
+ \#\{\lambda_j(A)\le k^2\}+\dim\ker(I+S_A)\le {\cal Y}(kR)
+\]
+from a-spherical-neumann-zero-count-and-extra-incident-fields-for-two-competing-bodies.md proves (3).
+
+There are only countably many different sign functions on \(K\), since their positive sets are clopen and hence finite unions of members of a fixed countable basis. Enumerate them and take successively finer finite partitions. Each has at most \(1+\dim\ker(I+S_A)+\lfloor 3k^3|K|/(8\pi^4)\rfloor\) positive-volume sectors, by the independent radiation bound and (1). The number of positive-volume sectors cannot decrease and thus stabilizes. Beyond that depth each such sector has just one positive-volume daughter, of exactly the same measure. Its full nested intersection has that measure by continuity from above. The finitely many resulting full sign classes carry all of \(|K|\). If \(K\) is regular closed, every nonempty relative clopen subset has positive volume because it contains a point of the open interior and a small ball. The finite sector partitions themselves must stabilize. The last small-volume statements follow since (1) forbids a silent positive-volume sector at every finite depth and \(L_-=\{0\}\) forbids a radiating nontrivial one. Countability of the distinct sign functions passes this assertion to all loops simultaneously.
+

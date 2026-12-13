@@ -1,0 +1,51 @@
+# A single calibrated boundary datum excludes all distinct spherical rivals of a compact family
+
+## Statement
+
+Let \(\mathcal K\) be a compact family of original three-dimensional smooth sound-soft solids in the smooth boundary topology with bounded material sides. Materials, complete embedded one-sided walls and own exteriors are connected; genera are unrestricted. Fix a compact band \(J\Subset(0,\infty)\). There exist an integer \(s\ge0\) and \(\epsilon>0\) depending only on \(\mathcal K,J\) with the following property. For \(A\in\mathcal K,k\in J,d\in S^2\), let \(p=e^{ikd\cdot x}\) with unit coefficient and let \(I\) be any entire solution of \((\Delta+k^2)I=0\) satisfying
+\[
+ \|(\partial_{\nu_A}-ik)(I-p)\|_{H^s(\partial A)}<\epsilon .             \tag{1}
+\]
+If a ball \(B(o,R)\), with any center and positive radius, has the same complete complex Dirichlet far field as \(A\) for \(I\), then \(A=B(o,R)\). The sphere may initially cross \(A\), and the incidence may have arbitrarily large growth outside the reference material. All statements compare the physical responses for the *same* illumination. The pure-plane singleton theorem for a sphere used below is the original archived result.
+
+The same exclusion holds for a distinct strictly enclosing smooth original body \(B\) whose complete wall has a positive-surface-measure subset on one sphere, with no lower bound on that measure or on the wall clearance. The sphere and the subset are allowed to depend on the experiment. If the entire field is calibrated to \(p\) in \(L^2\) on one fixed open ball containing the closure of every member of \(\mathcal K\) compactly, a sufficiently small error there also suffices.
+
+## Proof
+
+We first locate an exact center without estimates on \(I\). About \(o\) expand \(I\) in regular harmonics \(a_{\ell m}j_\ell(kr)Y_{\ell m}(\theta)\). The scattered wave of the ball has outgoing coefficients
+\[
+ b_{\ell m}=-a_{\ell m}j_\ell(kR)/h_\ell^{(1)}(kR).
+\]
+This outgoing expansion extends as a Helmholtz solution throughout \(r>0\). Indeed on an arbitrary fixed test sphere \(r=L\) the regular coefficients times \(j_\ell(kL)\) have bounded \(\ell^2\) norm. For all sufficiently large \(\ell\) this Bessel factor is nonzero. At bounded positive arguments the large-order ratios \(j_\ell(kR)/j_\ell(kL)\) and \(h_\ell^{(1)}(kr)/h_\ell^{(1)}(kR)\) are bounded by constants times \((R/L)^\ell\) and \((R/r)^{\ell+1}\), uniformly on a compact positive radial band in \(r\). Choose \(L>R^2/\min r\). Polynomial factors for angular and radial differentiation are harmless by choosing \(L\) larger. Normal convergence on real compact bands with derivatives gives the asserted continuation by elliptic analyticity. This works for every entire incident solution. A nonzero such scattered wave has a nonremovable singularity at \(o\), since an entire outgoing solution is zero.
+
+Consequently for a nonzero common pattern \(o\in\overline A\). Otherwise \(G_A\setminus\{o\}\) is connected and the physical scattered field of \(A\) and the punctured-space field just constructed agree there by continuation from infinity. The physical field of \(A\) would remove the singularity. No nesting or common-fluid hypothesis enters.
+
+Argue by contradiction using \(s=j\) and errors tending to zero on a subsequence of a purported family of failures. Use intrinsic Sobolev norms defined by \(1-\Delta_{\partial A}\), or equivalently use fixed smooth charts in a finite covering of the compact family, so that convergence in every fixed order follows. Pass to \(A_j\to A\), \(k_j\to k>0\), \(d_j\to d\). Write \(p_j=e^{ik_jd_j\cdot x}\), \(I_j\) for the illuminations. The interior impedance problem with \(\partial_\nu-ik_j\) is invertible at all these frequencies. The imaginary part of Green's formula for homogeneous data gives zero trace and then zero Cauchy data for the homogeneous solution; Fredholm solvability follows from the elliptic Robin problem. Pullback under smooth domain perturbations and elliptic estimates yield
+\[
+       \|I_j-p_j\|_{C^m(\overline A_j)}\longrightarrow0
+                   \qquad\hbox{for each fixed }m .                         \tag{2}
+\]
+Here estimates are on the bounded material with boundary; the imaginary impedance also controls frequencies that are interior Dirichlet eigenfrequencies. The exterior Dirichlet problem for the scattered wave depends only on the trace of \(I_j\) on the same complete wall. Hence the scattered fields \(v_j\) of \(A_j\) converge, with all derivatives outside a fixed enclosing ball, locally, to the genuine scattered field \(v\) of \(A\) for \(p\). Their full patterns converge in every smooth norm, by the outgoing representation on a common sphere. The limit pattern is nonzero since a vanishing scattered field would force \(p=0\) on the wall. We may assume all patterns are nonzero.
+
+The centers \(o_j\in\overline A_j\) thus stay in a compact set and converge, on a subsequence, to \(o\in\overline A\). In the expansions about \(o_j\) the regular coefficients converge for each fixed degree and index to
+\[
+ a_{\ell m}=4\pi i^\ell e^{ikd\cdot o}\overline{Y_{\ell m}(d)}.           \tag{3}
+\]
+This uses only (2), including when \(o_j\) is on the wall. Indeed the degree-\(\ell\) harmonic projection of the homogeneous Taylor term of degree \(\ell\) at \(o_j\) is \(k_j^\ell\sum_m a_{j,\ell m}Y_{\ell m}/(2\ell+1)!!\) on the unit sphere, since lower angular degrees are orthogonal to it. The outgoing coefficients \(b_{j,\ell m}\to b_{\ell m}\) likewise, by projecting \(v_j\) on a fixed sufficiently large sphere about \(o_j\) and dividing by its nonzero outgoing radial function. These are coefficients of \(v\) about \(o\).
+
+If \(R_j\to0\), the sphere multiplier tends to zero in each fixed degree. Equations (2)–(3) give \(b_{\ell m}=0\) for all \(\ell,m\), a contradiction. If \(R_j\to\infty\), pass to \(e^{-2ik_jR_j}\to\tau\), \(|\tau|=1\). The fixed-order Hankel asymptotic and \(j_\ell=(h_\ell^{(1)}+\overline{h_\ell^{(1)}})/2\) on the positive axis give
+\[
+ b_{\ell m}=-\tfrac12[1+(-1)^{\ell+1}\tau]\,a_{\ell m}.
+\]
+Multiplying by \(4\pi(-i)^{\ell+1}/k\) gives the centered FF4 coefficients. Formula (3) and parity of spherical harmonics identify this angular distribution with
+\((8\pi^2 i/k)e^{ikd\cdot o}(\delta_d-\tau\delta_{-d})\).
+The actual centered pattern \(e^{ik\theta\cdot o}F_A[p](\theta)\) is smooth. The two distinct nonzero atoms give a contradiction. This fixed-degree argument is the bounded-center argument of the archived compactness theorem; the center bound here is forced by the actual data.
+
+The remaining subsequence has \(R_j\to R\in(0,\infty)\). The exact sphere multiplier then gives equality between the full pure-plane columns of \(A\) and \(B(o,R)\) by (3). The original sphere singleton theorem implies \(A=B(o,R)\). In particular both \(A_j\) and \(S_j=B(o_j,R_j)\) contain \(B(o,R-\eta_j)\) and are contained in \(B(o,R+\eta_j)\) for some \(\eta_j\to0\).
+
+We rule out a sequence of distinct matched bodies converging this way. For two distinct such smooth bodies at least one of their fluids has a bounded, nonempty open component of \(G_i\setminus\overline{E}\), where \(E\) is the unbounded common fluid. Indeed at least one material has an open portion outside the other closure. That portion belongs to the indicated open set for the opposite body. Both true totals coincide on \(E\). On each component of \(G_i\setminus\overline E\) the corresponding analytic total solves Helmholtz and vanishes on its full boundary. At the body's own wall this is the Dirichlet condition. A boundary point in its own open fluid is in \(\partial E\) and must be on the other wall, where the common exterior trace vanishes. This follows also by taking a small ball avoiding both walls at any supposed interior joint-fluid point of \(\partial E\). A nontrivial real quadrature restricts to \(H^1_0\) on the component. For detail, the physical quadrature is smooth up to its own wall, its gradient is bounded in the housing, and it is zero on the component boundary. Truncate it above and below at absolute value \(\varepsilon\), approximating the resulting compactly supported Sobolev functions in the component, then let \(\varepsilon\downarrow0\). The gradient convergence uses that the gradient of a Sobolev function vanishes almost everywhere on its zero set. Unique continuation and a nonzero physical total provide a nonzero quadrature. The weak equation and Faber–Krahn give volume at least \((4\pi/3)(\pi/k_j)^3\). Every such component lies in the annulus between \(R-\eta_j\) and \(R+\eta_j\), whose volume tends to zero. This contradiction proves (1), including the existence of a finite order and positive tolerance.
+
+For the strictly enclosing variant the inner total is analytic across the whole outer wall and vanishes there. Take a nontrivial real quadrature. At every wall point its real-analytic zero set has dimension at most two, and contains the smooth two-dimensional wall germ there. Malgrange's equal-dimension theorem for a smooth submanifold in a real analytic set makes the wall germ analytic even at critical zeros (chapter VI, proposition 3.11 in the original reference). The restriction of the sphere equation to the connected analytic wall vanishes on a set of positive surface measure, hence identically. A compact embedded two-manifold contained in one sphere is open and closed there, so is the full sphere. Finally interior elliptic estimates on the fixed calibration ball control the stated finite boundary norm by the \(L^2\) calibration error, uniformly over the compact family and the frequency band.
+
+The original pure-plane sphere field and all-size sheet proof are in C139, archived blob fa0f19f0edd7bb0c12aa9c95128b6c926b7b0b87. The single-wall datum, the treatment of centers at the material boundary, and the quantification over all sphere centers and radii under unrestricted entire illumination are used here to control an auxiliary construction. See [NIST, spherical Bessel functions](https://dlmf.nist.gov/10.52) and [B. Malgrange, *Ideals of Differentiable Functions*](https://mathweb.tifr.res.in/Documents/Publications/Studies/SM_03-Ideals-of-Differentiable-Functions.pdf).
+

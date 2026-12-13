@@ -1,0 +1,55 @@
+# High-frequency size and volume of the unrestricted fiber of an arbitrary fixed smooth obstacle
+
+## Statement
+
+Let \(A\) be any fixed original three-dimensional smooth sound-soft obstacle, in a fixed coordinate system, with connected bounded material, connected compact complete one-sided wall and connected individual exterior. For each \(k>0,d\in S^2\) illuminate by just \(p=e^{ikd\cdot x}\), and use its complete complex FF4, normalized by \(s=e^{ikr}F/(4\pi r)+O(r^{-2})\). All constants below can depend on \(A\) and the origin and are uniform in direction and frequency. There are no trapping or joint-exterior hypotheses. For every original smooth \(B\) giving this same one column, even if the shape and topology of \(B\) vary without prior bounds,
+\[
+ |x|\le C_A(1+k),\qquad |x-(d\cdot x)d|\le C_A\sqrt{1+k}\quad(x\in\bar B).
+\]
+The volume of the **union of all original matching materials** is at most \(C_A(1+k)\); the number of distinct original realizers is at most \(C_A(1+k)^4\). The more precise volume bound applies to \(K=\mathbb R^3\setminus O\), where \(O\) is the unbounded component of the nonzero set of the actual total field of \(A\) in its own fluid. In particular arbitrarily narrow high-frequency resonances of a fixed reference do not remove these requirements on all matched competitors.
+
+For \(k\ge1\) the actual field satisfies, for one fixed \(R_A\) and all \(r\ge R_A\),
+\[
+ \|F\|_{L^2(S^2)}\le C_A,\qquad
+ \int_{S_r}(|s|^2+k^{-2}|\nabla s|^2)\,dS\le C_A,\qquad
+ |s(x)|\le C_A k/r,\quad
+ |\nabla s(x)-ik\hat x\,s(x)|\le C_A k^2/r^2.                   \tag{1}
+\]
+The \(L^2\) constant is shape dependent. In particular it need not give the sharp geometrical cross section bound of Lakshtanov and Vainberg, whose Theorem 4 for general trapping geometry is frequency averaged.
+
+## Proof
+
+**The angular tail beyond a fixed exterior radius.** We detail the uniform estimates since the boundary field may grow exponentially for a trapping geometry. Burq's real-axis cutoff resolvent estimate for the smooth connected Dirichlet exterior, *Acta Math.* 180 (1998), Theorem 2, in particular (3.13), gives a compact free-space volume source \(f_k\) of the genuine scattered field outside a fixed ball, with \(\operatorname{supp}f_k\subset B_a\) and \(\|f_k\|_{L^1}\le C e^{Ck}\) for \(k\ge1\), uniformly in the unit plane direction. Explicitly, subtract from the true total the function \((1-\chi)p\) with \(\chi=1\) near \(\bar A\), compactly supported. The difference has homogeneous Dirichlet data, is outgoing, and its smooth compact forcing on the transition annulus is \(O(1+k)\) in \(L^2\). The cutoff estimate bounds its \(L^2\) norm and its first derivatives on bounded exterior annuli by \(Ce^{Ck}\) (absorb polynomial factors). Now cut the true scattered field to zero near the whole body, equal to itself outside a fixed sphere; the free-space compact commutator forcing with the appropriate minus sign gives \(f_k\) and the outgoing potential equals the cutoff field. This construction uses just the one incident wave.
+
+Put \(T=4\pi r e^{-ikr}s(r\theta)\). For \(r\ge R_1\gg a\) its kernel against \(f_k(y)\) is
+\[
+ (1-2u t+u^2)^{-1/2}
+ \exp\{ik(r\sqrt{1-2ut+u^2}-r)\},\quad
+ u=|y|/r,\quad t=\theta\cdot\hat y .
+\]
+For all complex \(|t|\le2\) take the root near one. The phase difference is bounded by \(C a\), uniformly for \(r\ge R_1\), by rationalizing the difference. The kernel and \(r^2(1+k)^{-1}\) times its \(r\)-derivative are bounded there by \(C_a e^{C_a k}\). For the derivative, the phase difference is analytic in \(1/r\) through zero on one fixed larger disk with uniformly bounded coefficients for \(|t|\le2\), since its removable value there is \(-|y|t\). Cauchy on a smaller disk gives the claimed differentiated bound. At \(y=0\) the kernel is identically one. The limiting kernel for \(F\) is \(e^{-ik|y|t}\) and has the same bound. Taylor truncation in \(t\) therefore approximates \(T,F,r^2(1+k)^{-1}\partial_rT\), on the real unit sphere and uniformly in \(r\), by spherical polynomials of degrees \(l-1\) with error at most \(C e^{Ck}2^{-l}\). The free-source bound has been absorbed in \(C\).
+
+For spherical harmonics orthonormal in usual surface area let \(P_l\) denote projection onto degree \(l\). The approximation implies \(\|P_l X\|_2\le C e^{Ck}2^{-l}\) for each of these three angular functions \(X\). The addition formula bounds each value by \(C\sqrt{l+1}\|P_l X\|_2\) and its angular gradient by \(C(l+1)^{3/2}\|P_l X\|_2\). Thus with \(N=\lceil Mk\rceil\), \(M=M_A\) large enough, all three tails and their angular gradients are \(O(e^{-ck})\) in sup norm. None of these estimates averages over frequencies.
+
+**Optical identity and outward propagation.** The physical optical identity in FF4 gives \(k\|F\|_2^2=16\pi^2\operatorname{Im}F(d)\). The addition formula gives \(|P_{\le N}F(d)|\le (N+1)\|F\|_2/\sqrt{4\pi}\). The last tail estimate bounds the remaining term by \(Ce^{-ck}\), proving \(\|F\|_2\le C_A\) by this scalar quadratic inequality. This avoids invoking a sharp cross section estimate for a trapping body.
+
+In the outgoing expansion the degree-\(l\) block of \(T\) is exactly \(b_l(kr)P_lF\), where \(b_l(z)=i^{l+1} e^{-iz}v_l(z)\) and \(v_l(z)=z h_l^{(1)}(z)\). This follows by radial separation, radiation and the FF4 at infinity. If \(z\ge2(l+1)\), write \(q=1-l(l+1)/z^2\). The radial equation and its outgoing unit-amplitude asymptotic give
+\[
+ E=|v_l'|^2+q|v_l|^2,\quad E'=q'|v_l|^2\ge0,\quad E(\infty)=2,\quad
+ \operatorname{Im}(\bar v_l v_l')=1 .
+\]
+Hence \(|b_l|\le C\) and \(|b_l'|^2=|v_l'-iv_l|^2=E-2+(1-q)|v_l|^2\le C(l+1)^2/z^2\). Choose \(R_A\) large enough that \(kr\ge2(N+1)\) for all \(r\ge R_A,k\ge1\), and also \(R_A>R_1\) encloses \(\bar A\). Orthogonality gives \(\|T\|_2\le C,\ \|\nabla_\theta T\|_2\le C k,\ \|\partial_rT\|_2\le C k/r\) after adding the tails. Pointwise the addition formula and Cauchy–Schwarz in the full low subspace give \(\|T\|_\infty\le C k,\ \|\nabla_\theta T\|_\infty\le C k^2,\ \|\partial_r T\|_\infty\le C k^2/r\). For the last bound sum squared point-evaluation weights \(C(l+1)^2/r^2\) times \((2l+1)/(4\pi)\). The differentiated tail is at most \(C(1+k)e^{-ck}/r^2\). Recovering \(s=e^{ikr}T/(4\pi r)\) proves (1), including its surface measure convention.
+
+**Support points.** Outside \(C_A k\), increasing the constant as needed, \(|s|<1/2\) and \(U_A=p+s\ne0\). Its whole exterior there lies in \(O\). Every path in \(O\) from the far exterior misses the material closure of a matching \(B\): up to a first wall hit it belongs to the unbounded common fluid, where the two true totals agree by Rellich. At a first hit that total has its continuous zero trace from the fluid of \(B\), contradicting the nonzero value on the path. Thus every such \(\bar B\subset K\), and \(K\subset\overline B(0,C_A k)\).
+
+To bound the transverse width choose a point \(x\) where the distance \(\rho=|x-(d\cdot x)d|\) is maximal on \(\bar B\). If \(\rho\le R_A\) there is nothing further to prove. Otherwise \(x\) supports \(B\) in the transverse direction \(n=(x-(d\cdot x)d)/\rho\) and \(n\cdot y\le R_A<\rho\) for \(y\in\bar A\). The ray from \(x\) towards \(n\) avoids both bodies, and the local fluid side of \(B\) is accessible. Hence \(U_A\), analytic on a ball about \(x\), vanishes on an open piece of the true \(B\)-wall there. The direction \(d\) is tangent to this piece at \(x\), since the outward normal is \(n\). Thus \(s(x)=-p(x)\) and \(\partial_d s(x)=-ikp(x)\). Applying the pointwise transport estimate in (1) gives \(r^2(1-d\cdot\hat x)\le C_A k\). Therefore \(\rho^2=r^2(1-d\cdot\hat x)(1+d\cdot\hat x)\le2C_A k\), as required.
+
+**Volume via the exact bounded-component current.** Let \(D\) be the union of the bounded components of \(\{U_A\ne0\}\) in \(G_A\). This is open, bounded by the housing just obtained, and \(U_A\) has zero trace on its entire boundary (on the true wall from the fluid, elsewhere by continuity). The real and imaginary parts of \(V=U_A|_D\) belong to \(H^1_0(D)\): truncate separately at levels \(\pm\epsilon\), obtaining compactly supported functions on \(D\), and pass in \(H^1\) using bounded gradients up to the true smooth wall and vanishing of the gradient almost everywhere on each zero level. The argument does not require regularity of \(\partial D\). The weak eigen-equation extends by density. Testing it against \(\eta V\) for real smooth compactly supported \(\eta\) proves that \(J=\mathbf1_D\operatorname{Im}(\bar U_A\nabla U_A)\) is divergence free in all of space. Its compact support then gives \(\int J\cdot d=0\) by testing against a cutoff of \(x\cdot d\).
+
+Choose \(0\le\chi\le1\) smooth, one on \(B_{R_A}\), zero outside \(B_{R_A+1}\). Using \((x\cdot d)\chi\) as a test gives \(|\int \chi J\cdot d|\le C_A k\), since the derivative term involving \(\nabla\chi\) lies on a fixed exterior shell and (1) plus the unit plane bounds the local \(L^2\) norms of \(U_A,\nabla U_A/k\) there. The same bound holds for \(\int(1-\chi)J\cdot d\) by the global identity. On \(D\), the pure plane contributes \(k\) to the current component. Every other term is bounded in magnitude by \(k|s|+|\nabla s|+|s||\nabla s|\). The square-integral of \(|s|+|\nabla s|/k\) throughout \(R_A\le r\le C_A k\) is at most \(C_A k\) by integration of (1) in \(r\). Thus for \(v=\int_D(1-\chi)\), Cauchy–Schwarz gives
+\[
+ v\le C_A+C_A\sqrt{k v}+C_A k,\qquad |D|\le C_A(1+k).
+\]
+The real analytic zero set of \(U_A\) inside its connected fluid has three-dimensional measure zero. Hence \(|K|=|A|+|D|\), which bounds also the volume occupied by all candidate materials.
+
+Finally use the disjoint-domain conclusion of the established *A spectral bound linear in the number of distinct realizers of one full column*, spectral-budget-of-the-entire-single-column-fiber-v2.md. For any finite collection of \(m\) distinct original realizers ordered by distinct directional support heights in a generic direction, its proof selects \(m-1\) disjoint open sets from successive differences of the unbounded joint exteriors \(E_j\). Each carries two independent real Dirichlet eigenfunctions at \(k^2\), with volume at least \(8\pi^4/(3k^3)\) by the second Dirichlet eigenvalue lower bound. The whole \(O\) is connected, reaches infinity and misses every one of the material closures by the path argument above. Consequently \(O\subset E_j\) for every \(j\) even if \(A\) is not in this ordering. All the disjoint selected sets lie inside \(K\), giving \((m-1)8\pi^4/(3k^3)\le |K|\), and the claimed count. The \(k\ge1\) proof is complete. For \(0<k\le1\), the fixed smooth exterior Dirichlet solution map extends regularly to the static exterior Dirichlet experiment in three dimensions. The standard fixed-geometry compact annulus estimates and compactness in \(k,d\) bound the equivalent cutoff forcing in \(L^1\) there, and the free kernel bound \(O(1/r)\) gives a uniform exterior nonzero region. The geometry, volume, and same cardinality estimates follow after increasing \(C_A\).

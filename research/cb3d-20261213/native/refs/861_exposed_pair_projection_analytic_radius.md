@@ -1,0 +1,58 @@
+# The local graph of a matched pair and the cost of continuing it through a shape perturbation
+
+Fix a positive frequency \(k\), a real unit vector \(d\), the coefficient-one incident plane \(p=e^{ikd\cdot x}\), and two original smooth sound-soft solids \(A\ne B\). The results below assume their full complex far fields agree at this experiment. They describe the local geometry of such a hypothetical pair and apply to smooth walls of arbitrary topology. No unequal original pair is constructed.
+
+## A normal family on the exposed side
+
+After interchanging the two bodies if necessary, there is a disk in \(\partial A\) with compact closure in the open fluid of \(B\), whose \(A\)-exterior side is accessible from infinity through the common unbounded fluid. One elementary choice is available whenever \(A\setminus\bar B\ne\varnothing\). Connect a point in this open set to infinity by a path in the connected fluid of \(B\), transverse to \(\partial A\) and with compact moving portion. Such a transverse perturbation can be made with positive clearance from \(\bar B\). The last exit from \(\bar A\) gives the required disk, since transversality gives a free exterior half-neighborhood connecting to the remaining path. Distinct regular open smooth solids have at least one nonempty directed difference. This also provides a fixed small free corridor from the disk's outer side, stable under small \(C^1\) perturbations of both walls.
+
+Rellich and unique continuation identify \(U_A=U_B\) on that side. The true \(B\)-field is analytic across the whole disk; it vanishes there. On a smaller disk choose a point \(y_0\) and one real quadrature \(u_B=\Re(cU_B)\), \(|c|=1\), so \(\partial_{\nu_A}u_B(y_0)>0\). This is possible because the physical conormal cannot vanish on a full open wall patch: it would supply zero Cauchy data for the total, contradicting the unit plane at infinity. Choose vertical Cartesian direction \(e_3=\nu_A(y_0)\), translate \(y_0\) to the origin, and shrink to a fixed neighborhood on which
+\[
+             \partial A:\quad x_3=g(x_1,x_2).
+\]
+The graph \(g\) is real analytic by the ordinary implicit function theorem applied to \(u_B\). The fixed Cartesian neighborhood is contained in a somewhat larger closed fluid ball of \(B\).
+
+There are neighborhoods of \(A,B,(k,d)\), and numbers \(r,C>0\), with the following property. If \(A',B'\) in these neighborhoods match at the same perturbed experiment \(e'=(k',d')\), the smaller real disk of \(\partial A'\) is the graph of a particular function \(g_{B',e'}\). All of these functions are holomorphic and bounded by \(C\) on the **same** complex transverse bidisk of radius \(r\). The graph depends only on \(B'\), \(e'\), and the fixed quadrature. Thus this necessary condition remains valid even for reference shapes \(A'\) that are smooth but possibly nonanalytic elsewhere.
+
+Indeed, on the slightly larger fixed fluid ball \(U_{B',e'}\) tends in \(C^2\) to \(U_B\) when the parameters tend to their base values. In a graph chart this follows by fixed-domain perturbation of the unique exterior Dirichlet problem on an enclosing housing and interior elliptic estimates in the common ball. The physical fields also extend holomorphically there to a fixed smaller complex ball, with common \(C^2\) bound on a further smaller ball. One direct proof uses an ordinary Green representation on a real intermediate sphere inside the fluid ball. Local interior estimates bound its Cauchy data by the outer ball \(L^2\) norm, and all complex target-to-sphere squared distances remain separated from zero in the chosen smaller ball. Reflected conjugation gives the same bound for the holomorphic complexification of the real quadrature. At the original point its vertical derivative is bounded away from zero, and the same holds in a smaller box for nearby fields. Its real value tends to zero there at the original center. The quantitative analytic implicit function theorem gives a unique nearby real graph and its bounded holomorphic extension on the fixed transverse bidisk. In a matched pair the common unbounded fluid continues to the outside of the perturbed disk through the retained corridor. Hence the true \(B'\)-field vanishes on all of the real \(A'\)-graph, so this graph must be the selected implicit graph.
+
+Its restriction to a smaller closed disk is a relatively compact subset of \(C^\infty\) by Montel and Cauchy estimates. Its closure has empty interior in the ambient space of smooth real graphs, since every member is analytic and one can perturb by an arbitrarily small nonanalytic smooth bump. Even entire modes witness empty interior in the induced smooth topology on analytic graphs. With \(g\) as above, the real analytic perturbations \(g+b_N\cos(Nx_1)\), \(b_N=e^{-\sqrt N}\), converge to \(g\) in every real smooth norm on compact sets; their value at \(x_1=i r/2\) has unbounded modulus. They cannot be the selected graph for all sufficiently large \(N\). Globally such reference perturbations may be made by the ambient shear \(x_3\mapsto x_3+b_N\cos(Nx_1)\), with inverse subtracting the same displacement. This preserves every original smooth and connectedness condition. The perturbations preserve real analyticity when the original full wall was analytic. Thus at every hypothetical non-diagonal match there are explicit legitimate analytic-coordinate perturbations of its exposed side for which no arbitrarily close perturbation of the other side can continue the equality, even after varying the experiment slightly.
+
+This local conclusion concerns a particular false step one might try in using the verified density theorem: a matched pair need not allow a prescribed small change of its exposed wall to be realized by moving the other wall. The previously proved smooth residual theorem already gives the broader meagreness conclusion for arbitrary shapes admitting some competitor. The fixed bidisk and its quantitative continuation cost below give information about each actual putative pair. [Compact-band density in every smooth wall class](./all-topologies-analytic-band-singletons-by-local-null-characteristics.md) [Residual smooth uniqueness for all single planes](./simultaneous-all-planes-generic.md)
+
+## Infinitesimal transfer
+
+In any differentiable family of exact pairs through this point, let \(h_A,h_B\) be the real normal velocities, with material-outward normal and fixed physical coordinates. If the experiment also varies, write \(\dot e\) for its velocity. On a still smaller exposed disk one has
+\[
+ h_A=
+ -\frac{\Re\!\left(c[\,U'_B[h_B]+D_eU_B[\dot e]\,]\right)}
+        {\partial_{\nu_A}\Re(cU_B)} .
+ \tag{1}
+\]
+Indeed differentiate \(U_{B_t,e_t}(y_t)=0\) at material points of the moving \(A\)-wall; its tangential spatial derivatives vanish on the initial wall. For fixed \(e\), the Eulerian derivative \(U'_B\) is outgoing with actual \(B\)-wall datum \(-h_B\partial_{\nu_B}U_B\). This follows by differentiating the exterior Dirichlet boundary condition and the fixed outgoing problem. The directional and frequency derivatives are evaluated in the fixed common ball, where they are spatially real analytic; the \(k\)-derivative may solve an inhomogeneous equation but its local complex bounds also follow by differentiating the true boundary representation near the real \(k\).
+
+Formula (1) is a compact smoothing transfer on the exposed disk. For instance smooth \(h_B\) with bounded \(H^{1/2}(\partial B)\) norm have uniformly bounded Dirichlet derivative data there, and the usual bounded exterior Poisson operator gives a uniform local \(H^1\) bound; the fixed-ball complex estimate then gives a uniform holomorphic bound on a smaller complex transverse disk. The fixed denominator is analytic and nonzero after this further shrinking. A bounded \(\dot e\) adds only finitely many fixed functions. In particular a normal velocity not analytic on this disk cannot be continued by a differentiable move of the other original wall. The reasoning does not assert that every permitted analytic velocity actually continues the complex equality. Even the real-quadrature implicit graph still has to be a zero wall of the orthogonal quadrature.
+
+## Quantitative cost for a singular compensating sequence
+
+The same perturbations test putative sequences of competitors that need not approach \(B\). More generally let \(b_N>0\), \(N^m b_N\to0\) for every fixed \(m\), and let \(A_N\) be the ambiently sheared \(A\). Suppose \(e_N\to(k,d)\) and \(B_N\) matches \(A_N\) at \(e_N\). Assume the \(B_N\) all avoid a fixed larger real ball about \(y_0\) and that the \(A_N\)-exterior side of the indicated disk is reached from infinity through the unbounded common fluid. These are automatic if \(B_N\) stay near the original \(B\) in a smooth shape chart, but no other bounds on \(B_N\) are now imposed. In that larger free ball \({\cal O}\), set
+\[
+                   M_N=1+\|U_{B_N,e_N}\|_{L^2({\cal O})}.
+\]
+For all large \(N\),
+\[
+                    M_N\ \ge\ \frac{c_0 N}{\log(C_0/b_N)}
+ \tag{2}
+\]
+with constants independent of the candidate geometries. Thus for \(b_N=e^{-\sqrt N}\) the physical local norm would grow at least as a constant times \(\sqrt N\).
+
+At the center of the new graph \(y_N=(0,0,g(0)+b_N)\), the fixed quadrature \(u_N=\Re(cU_{B_N,e_N})\) has vertical derivative of modulus \(\ge a>0\) independently of \(N\). This bound comes from \(A_N\to A\) and smooth true conormal continuity at the moving wall point, since the two total fields agree on the exterior side. It requires no forward estimates on \(B_N\). The real gradient of \(u_N\) at \(y_N\) is normal to the actual perturbed graph. Write \(p=\nabla g(0)\), also equal to \(\nabla(g+b_N\cos(Nx_1))(0)\). In local holomorphic coordinates \((w,v)\in\mathbb C^2\times\mathbb C\) with \(x'=w,\ x_3=g(0)+b_N+p\cdot w+v\), the linear expansion is \(a_N v\), \(|a_N|\ge a\). On a fixed small complex ball the bounds for the Hessian of \(u_N\) are \(C M_N\) by the real intermediate sphere representation above, uniformly in \(k_N\).
+
+Write the function as \(a_Nv+R_N(w,v)\). For \(|w|,|v|\le r_N=c_1/M_N\), Taylor's formula gives \(|R_N|\le C M_N r_N^2\), \(|\partial_vR_N|\le C M_N r_N\). Choose \(c_1>0\) sufficiently small that \(v\mapsto-R_N/a_N\) contracts this \(v\)-disk strictly into itself for all such \(w\). Its unique fixed point is holomorphic in \(w\) and bounded by \(r_N\). On a small real neighborhood it equals the known wall graph minus its displayed affine part by implicit uniqueness and matching. Thus
+\[
+ \left|g(w)+b_N\cos(Nw_1)-g(0)-b_N-p\cdot w\right|\le r_N
+ \quad (|w|<r_N).
+\]
+The original analytic \(g\) is bounded on a fixed bidisk containing these disks, after reducing \(c_1\). Taking \(w=(ir_N/2,0)\) gives \(b_N\cosh(Nr_N/2)\le C\), and the exponential lower bound for the hyperbolic cosine proves (2). In particular a compensating family with bounded local field must either lose the free ball or lose the required accessibility (or cease to match).
+
+Finally, if the conjecture fails at the original pair, the compact-band density theorem provides unique analytic materials \(A_j\to A\) and \(B_j\to B\) for any fixed compact band containing \(k\). Forward continuity gives \(F_{A_j}(k,d)-F_{B_j}(k,d)\to0\), while their wall separation tends to that of the distinct \(A,B\). The differences are nonzero for all sufficiently large \(j\) because each reference is unique. This is a conditional loss of any inverse modulus on the union of these dense unique shapes as one approaches a self-intersection; neither this argument nor (2) provides an unequal original pair. Accordingly, closing the dense class by itself proves no uniqueness at an arbitrary preassigned reference.

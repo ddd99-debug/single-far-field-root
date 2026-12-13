@@ -1,0 +1,36 @@
+# From the angular mean to meridian planes
+
+Current target after 2034, replacing the near-null construction in 2033 by a global contour. This is a research plan with working derivations. Always retain the precise assumptions on algebraic patches and isolated sources.
+
+For a generic \(\omega\) on a component of \(f_0(\omega)=0\), \(\omega\cdot\omega=1\), choose a Puiseux approach on \(F(t\omega(t),t)=0\) and a bounded holomorphic choice of spinors. This follows by a transverse analytic disk and local matrix factorization. On the \(\pi\)-periodic angular cylinder \(y=e^{2i\theta}\) let \(f(y)=P(v_0(\theta))\) in 2034. With \(s\) the projective coordinate of the spinor, a Möbius function of y, \(A=d\cdot V(1,s)=2s\) in a polar frame. Put \(B=H(V(1,s))\), \(G=A B^2\), \(D(s)=2 V(1,s)\cdot\omega\). Then \(f=G/D^\gamma\), because \(v_0(\theta)\cdot\omega=1/2\). Generically it has two poles, at zero and infinity in y. Indeed D has two distinct simple roots; real coefficients of H imply every zero multiplicity of G is at most \(\gamma\) by pairing antipodal directions. Equality requires \(G\propto A^\gamma\), and can cancel a pole at exactly a pole latitude \(d\cdot\omega=\pm1\).
+
+## Separating contour
+
+For a rational f with two poles, take the highest positive level M at which the two components above the level about the poles first join on lowering it. For noncritical levels each superlevel component contains a pole by the maximum principle. Just above the meeting, the boundary of the component about zero, oriented as the boundary of that component, is a union of cycles homologous in total to the real angular circle. Push regular edges in at level M, staying in \(|f|<M\). At each critical point where high sectors from both components meet, route the oriented boundary of the zero component through the saddle using low sectors leading away from the two transitions. At an ordinary simple critical point there is a single passage. At a cubic critical point there are three high sectors, so again just one passage if both colors occur, bypass the two equal adjacent colors via the intervening low sector. Use the real part with the common phase of one selected meeting point rotated to be positive real. The only other maxima are passages with identical complex value. Need justify this contour rigorously by local coordinates \(\log(f/f_j)=u^p\), compact collars on residual regular edges, and homology. Extra null-homologous loops allowed by Cauchy. The statement of 2034 concerns a contour; disconnected contours or cycles can also be joined by opposite paths avoiding high growth when possible, or just use the same proof summing contours.
+
+## Generic classification along the angular curve
+
+On an open complex parameter arc away from finite exceptional loci, label nonzero critical points, orders and equalities of critical values holomorphically by algebraic continuation. For one group of identical critical values normalize \(D\) by the \(\gamma\)-th root of that value to a quadratic \(Q_0\); choose local branches \(g(s)=G(s)^{1/\gamma}\) individually so \(g-Q_0\) vanishes to the critical order. Differentiating in the family parameter gives a quadratic \(\dot Q_0\) vanishing at the points to orders at least critical order minus one. This quadratic is not identically zero at generic parameter because \(\omega\) is nonconstant of unit square. Thus one may have only an isolated simple saddle, a pair of simple saddles, or a single cubic one per complex value. The first is excluded by 2034. For the last use a cubic extension of that proof.
+
+## Cubic contact
+
+On a contour passing through a single cubic stationary point of positive real maximum between distinct descending sectors, use a holomorphic normal form for the scaled full phase with Puiseux parameters
+\[
+                C(t)+b^3/3-\nu(t)b,\qquad \nu(0)=0 .
+\]
+One proof of the normal form is the analytic implicit function theorem on the Banach algebra of functions holomorphic on a small disk and continuous to the closed disk, varying the coordinate in the identity, after normalizing the initial cubic by a local cube root. Linearization maps \((c,a,h)\) to \(c+a b+b^2 h\), an isomorphism. Normalize the sector by a cube root of unity and reverse orientation if needed to take the descent rays with angles \(\pm\pi/3\). After \(b\) scaling by \(R^{\gamma/3}\), the integral is Airy with argument \(R^{2\gamma/3}\nu(t)\) up to fixed phase factors. The leading amplitude from 2034 is nonzero. If the argument stays bounded use both signs, changing \(\arg x\) by \(\pi/\gamma\). At a nonzero finite limit the argument rotates by \(e^{-2\pi i/3}\). Ai and this rotated Ai have no common zero by the Wronskian at zero (compute both initial integrals on the rays). At zero Ai is nonzero. If unbounded, slightly perturb the fixed ray to avoid the negative real axis of the Airy argument (if the power of t in the full normalized argument is nonzero). Shift to the vertical line through its principal square root. The real quadratic decay there is exact; extend to the edges of a fixed small disk using descent arcs. Control the amplitude locally at the moving saddle rather than allowing exponential loss on the original rays. A single nonzero contribution contradicts (11) of 2034.
+
+## A pair forces reflection
+
+Formula (5) of 2034 for two stationary points \(s,t\) in projective spinor coordinates is equivalent to
+\[
+               A(s)(g''(s)-Q_0'')=A(t)(g''(t)-Q_0'')
+\]
+since \(ds/d\theta\) is proportional to D. Use tangency of the same quadratic to both local branches of g. The quadratic trapezoidal identity
+\[
+            2(g(t)-g(s))=(t-s)(g'(s)+g'(t))
+\]
+on differentiation gives \(ds/A(s)+dt/A(t)=0\). Neither parameter is constant on an arc (else both are, fixing \(Q_0\)). Hence \(st=C\ne0\). The same identity gives \(W'=2s W/(s^2-C)\) for \(W=g(s)-s^2 g(C/s)/C\), so \(W=K(s^2-C)\). If \(K\ne0\), analytic continuation around a zero of G with nontrivial monodromy contradicts this additive law between two multiplicatively branching germs: subtract the continued equation and deduce proportionality, hence no genuine branching. If g is single valued it is a polynomial of degree at most two. Since G contains A and is real in the null-frame sense it must then be proportional to \(A^\gamma\), and each branch is proportional to s; W cannot be a nonzero multiple of \(s^2-C\). Thus W vanishes. The quadratic also satisfies \(Q_0(s)=s^2 Q_0(C/s)/C\) by its paired tangencies. This forces the whole angular component into a meridian plane through d. In the axial polynomial case Q would touch the very same linear polynomial at two distinct points, impossible. Otherwise reality makes the meridian plane real: its complex reflection permutes the nonpolar zeros of G, as does its conjugate. A generated dilation of modulus different from one cannot preserve that finite nonempty set. As a result only a union of real meridians, or in the special axial case only the two pole latitudes, should remain. Then exploit agreement of all polar terms of the critical phases, the first subleading amplitudes, and the polynomial structure of the small equation. A meridian is a factor of the leading angular equation, not necessarily a plane in the physical wall.
+
+No unconditional solution or original-problem submission here.
+
